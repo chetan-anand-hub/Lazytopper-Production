@@ -209,16 +209,23 @@ function createPackRoutes(deps = {}) {
     }
     // BP-CBQBOOKS-1: a running PAID Board Pass also gets both CBQ complete books. A separate additive field (subjects present), so the
     // `bonusBooks` shape old clients read is unchanged. Never fails the response.
+    // N3: the paid-pass read happens once per /mine and is shared by the CBQ books and the Crash Course ladder.
+    let paid = null;
+    try {
+      paid = await paidBoardPass(uid);
+    } catch {
+      paid = null;
+    }
     let boardPassBooks = [];
     try {
-      boardPassBooks = await boardPassBookSubjects(uid);
+      boardPassBooks = await boardPassBookSubjects(packs, paid);
     } catch {
       boardPassBooks = [];
     }
     // CC27-SITE-1: the Crash Course 2027 file keys this caller is entitled to AND that are uploaded (absent = no rows). Never fails the response.
     let cc27 = [];
     try {
-      cc27 = await cc27EntitledPresent(packs, uid);
+      cc27 = await cc27EntitledPresent(packs, paid);
     } catch {
       cc27 = [];
     }
@@ -321,16 +328,19 @@ function createPackRoutes(deps = {}) {
    * BP-CBQBOOKS-1 (owner 29 Nov 2026): the subjects whose CBQ complete book a running paid Board Pass holder may download and that are
    * uploaded. Board Pass ONLY (paidBoardPass: trial / lapsed / unknown are not entitled); Test Series and other packs are not included.
    */
-  async function boardPassBookSubjects(uid) {
+  async function boardPassBookSubjects(openPacks, paid) {
     if (isBonusBookDisabled(env) || isServerPdfDisabled(env) || !packPdf || typeof packPdf.bonusBooksPresent !== 'function') return [];
-    if ((await paidBoardPass(uid)) !== true) return [];
-    return packPdf.bonusBooksPresent(['maths', 'science']);
+    if (paid !== true) return [];
+    // B1: a subject already covered by an open CBQ pack keeps its pack-card row (bonusBooks) - never listed twice.
+    const covered = new Set(openPacks.filter((p) => p && p.sku === 'pack_cbq' && typeof p.packId === 'string').map((p) => bonusSubjectOf(p.packId)));
+    const subjects = ['maths', 'science'].filter((x) => !covered.has(x));
+    return subjects.length === 0 ? [] : packPdf.bonusBooksPresent(subjects);
   }
 
   /** CC27-SITE-1: the entitled file keys (ladder in cc27Bonus.cjs) whose object is uploaded. Off while CC27_BONUS_DISABLED or the server PDFs are off. */
-  async function cc27EntitledPresent(openPacks, uid) {
+  async function cc27EntitledPresent(openPacks, paid) {
     if (isCc27Disabled(env) || isServerPdfDisabled(env) || !packPdf || typeof packPdf.cc27FilesPresent !== 'function') return [];
-    const keys = entitledFileKeys(openPacks.map((p) => p && p.packId), await paidBoardPass(uid));
+    const keys = entitledFileKeys(openPacks.map((p) => p && p.packId), paid);
     return keys.length === 0 ? [] : packPdf.cc27FilesPresent(keys);
   }
 
@@ -375,10 +385,13 @@ function createPackRoutes(deps = {}) {
     const subject = bonusSubjectOf(packId);
     if (!subject) return sendJson(res, 404, { ok: false, error: 'unknown_file' });
     // BP-CBQBOOKS-1: the CBQ pack owner (unchanged) OR a running paid Board Pass holder; anything else keeps the ownsOpen refusal.
-    if (!buyer.open.some((p) => p.packId === packId) && (await paidBoardPass(buyer.uid)) !== true) {
+    const owner = buyer.open.some((p) => p.packId === packId);
+    // N2: the hourly cap is charged before the Firestore pass read for a non-owner.
+    if (!owner && limited(`b:${buyer.uid}`, LINKS_PER_HOUR)) return sendJson(res, 429, { ok: false, error: 'too_many_requests' });
+    if (!owner && (await paidBoardPass(buyer.uid)) !== true) {
       if (!ownsOpen(res, buyer, packId)) return undefined;
     }
-    if (limited(`b:${buyer.uid}`, LINKS_PER_HOUR)) return sendJson(res, 429, { ok: false, error: 'too_many_requests' });
+    if (owner && limited(`b:${buyer.uid}`, LINKS_PER_HOUR)) return sendJson(res, 429, { ok: false, error: 'too_many_requests' });
     try {
       const link = await packPdf.bonusLink({ uid: buyer.uid, subject });
       await packPdf.recordDownloads(buyer.uid, 1);

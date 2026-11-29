@@ -798,6 +798,17 @@ test('BP-CBQBOOKS-1: only uploaded books are listed; kill switches hide the rows
   }
 });
 
+test('BP-CBQBOOKS-1 B1: a CBQ pack owner who also holds a pass sees each subject once (pack row for owned, pass row for the rest)', async () => {
+  const h = await bpBooks({ owned: [['u1', CBQ_M]], subscription: BP });
+  const mine = (await h.mine()).body;
+  assert.deepEqual(mine.bonusBooks, [CBQ_M]);
+  assert.deepEqual(mine.boardPassBooks, ['science']);
+  const both = await bpBooks({ owned: [['u1', CBQ_M], ['u1', 'pack_cbq:science']], subscription: BP });
+  const b = (await both.mine()).body;
+  assert.deepEqual(b.bonusBooks, [CBQ_M, 'pack_cbq:science']);
+  assert.equal('boardPassBooks' in b, false);
+});
+
 // ---- CC27-SITE-1: the Crash Course 2027 bonus ladder ------------------------------------------------------------------------
 const CC = 'packs/bonus/cc27/';
 const BP = { tier: 'premium', passType: 'till_boards', passEnd: new Date(NOW + 90 * 86400000) };
