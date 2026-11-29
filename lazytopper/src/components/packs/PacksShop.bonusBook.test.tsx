@@ -110,3 +110,23 @@ describe("BONUS-BOOK-1 - the CBQ Pack's complete-book row", () => {
     await waitFor(() => expect(screen.queryAllByTestId("bonus-book-row")).toHaveLength(0));
   });
 });
+
+describe("BP-CBQBOOKS-1 - the Board Pass holder's CBQ book rows (My packs)", () => {
+  it("rows for both subjects when the server lists boardPassBooks (no pack owned); a tap downloads that subject's book; old bonus row absent", async () => {
+    fetchMine.mockResolvedValue({ packs: [], licensee: { name: "Asha", email: "a@b.in" }, boardPassCredit: null, boardPassBooks: ["maths", "science"] });
+    dl.book.mockResolvedValue({ ok: true });
+    shop();
+    expect((await screen.findByTestId("cbq-book-row-maths")).textContent).toContain("Bonus: CBQ complete book — Maths (PDF)");
+    expect(screen.getByTestId("cbq-book-row-science").textContent).toContain("Bonus: CBQ complete book — Science (PDF)");
+    expect(screen.queryAllByTestId("bonus-book-row")).toHaveLength(0);
+    fireEvent.click(screen.getByTestId("cbq-book-download-science"));
+    await waitFor(() => expect(dl.book).toHaveBeenCalledWith({ packId: "pack_cbq:science" }));
+  });
+
+  it("no rows for a non-holder (server sent no boardPassBooks), including a CBQ pack owner", async () => {
+    fetchMine.mockResolvedValue({ packs: [cbq], licensee: { name: "Asha", email: "a@b.in" }, boardPassCredit: null, bonusBooks: ["pack_cbq:maths"] });
+    shop();
+    await screen.findAllByText("Download files");
+    expect(screen.queryAllByTestId("cbq-books-section")).toHaveLength(0);
+  });
+});

@@ -5,6 +5,8 @@ import { isPaidPremium } from "../../services/subscriptionService";
 import { fetchMyPacks } from "../../services/packs";
 import { isCc27ClientEnabled } from "../../config/crashCourse";
 import Cc27Rows from "./Cc27Rows";
+import CbqBookRows from "./CbqBookRows";
+import type { BoardPassBookSubject } from "../../services/packs";
 
 /**
  * CC27-SITE-1 - the bonus download rows on the Board Pass / Test Series page, for HOLDERS only (same Cc27Rows as My packs).
@@ -19,14 +21,16 @@ export default function Cc27HolderSection({ holder }: { holder: "pass" | "series
   const paid = Boolean(user) && subscription.hydrated && isPaidPremium(subscription.status);
   const [keys, setKeys] = useState<string[] | null>(null);
   const [series, setSeries] = useState(false);
+  const [books, setBooks] = useState<BoardPassBookSubject[]>([]);
   const uid = user?.uid ?? "";
   useEffect(() => {
-    if (!uid || !isCc27ClientEnabled()) return;
+    if (!uid) return;
     let live = true;
     fetchMyPacks()
       .then((m) => {
         if (!live) return;
-        setKeys(m.cc27 ?? []);
+        setKeys(isCc27ClientEnabled() ? (m.cc27 ?? []) : []);
+        setBooks(m.boardPassBooks ?? []);
         setSeries(m.ownsTestSeries === true);
       })
       .catch(() => {
@@ -38,5 +42,11 @@ export default function Cc27HolderSection({ holder }: { holder: "pass" | "series
   }, [uid]);
   const holds = holder === "pass" ? paid : paid || series;
   if (!holds || !keys) return null;
-  return <Cc27Rows keys={keys} />;
+  return (
+    <>
+      <Cc27Rows keys={keys} />
+      {/* BP-CBQBOOKS-1: the Board Pass holder's CBQ books (the server lists them for a running paid pass only). */}
+      {holder === "pass" && <CbqBookRows subjects={books} />}
+    </>
+  );
 }

@@ -30,6 +30,14 @@ export const CC27_CHIP_SCOPE: Readonly<Record<Cc27Product, string>> = {
   bank: "in Bundle, Subject & Chapter Packs",
 };
 
+/** BP-CBQBOOKS-1: the Board Pass chip names the two CBQ books too; kept short so the chip stays ONE line at 360 px. */
+export const CC27_CHIP_TEXT: Readonly<Partial<Record<Cc27Product, string>>> = {
+  pass: `+ ${CC27_NAME} + CBQ books`,
+};
+
+/** BP-CBQBOOKS-1: the one extra sentence on the Board Pass detail block. No price. */
+export const BOARD_PASS_CBQ_BOOKS_LINE = "Also includes the complete CBQ books for Maths and Science (100+ CBQs per chapter).";
+
 /** What is inside (the detail block). */
 export const CC27_INSIDE: readonly string[] = [
   "A 1-page revision sheet for every chapter",
