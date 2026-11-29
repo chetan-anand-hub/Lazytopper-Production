@@ -207,6 +207,14 @@ function createPackRoutes(deps = {}) {
     } catch {
       bonusBooks = [];
     }
+    // BP-CBQBOOKS-1: a running PAID Board Pass also gets both CBQ complete books. A separate additive field (subjects present), so the
+    // `bonusBooks` shape old clients read is unchanged. Never fails the response.
+    let boardPassBooks = [];
+    try {
+      boardPassBooks = await boardPassBookSubjects(uid);
+    } catch {
+      boardPassBooks = [];
+    }
     // CC27-SITE-1: the Crash Course 2027 file keys this caller is entitled to AND that are uploaded (absent = no rows). Never fails the response.
     let cc27 = [];
     try {
@@ -224,6 +232,7 @@ function createPackRoutes(deps = {}) {
       ...(testSeries ? { testSeries } : {}),
       ...(freeTest ? { freeTest } : {}),
       ...(bonusBooks.length > 0 ? { bonusBooks } : {}),
+      ...(boardPassBooks.length > 0 ? { boardPassBooks } : {}),
       ...(cc27.length > 0 ? { cc27 } : {}),
     });
   }
@@ -308,6 +317,16 @@ function createPackRoutes(deps = {}) {
     return cbq.filter((p) => present.has(bonusSubjectOf(p.packId))).map((p) => p.packId);
   }
 
+  /**
+   * BP-CBQBOOKS-1 (owner 29 Nov 2026): the subjects whose CBQ complete book a running paid Board Pass holder may download and that are
+   * uploaded. Board Pass ONLY (paidBoardPass: trial / lapsed / unknown are not entitled); Test Series and other packs are not included.
+   */
+  async function boardPassBookSubjects(uid) {
+    if (isBonusBookDisabled(env) || isServerPdfDisabled(env) || !packPdf || typeof packPdf.bonusBooksPresent !== 'function') return [];
+    if ((await paidBoardPass(uid)) !== true) return [];
+    return packPdf.bonusBooksPresent(['maths', 'science']);
+  }
+
   /** CC27-SITE-1: the entitled file keys (ladder in cc27Bonus.cjs) whose object is uploaded. Off while CC27_BONUS_DISABLED or the server PDFs are off. */
   async function cc27EntitledPresent(openPacks, uid) {
     if (isCc27Disabled(env) || isServerPdfDisabled(env) || !packPdf || typeof packPdf.cc27FilesPresent !== 'function') return [];
@@ -355,7 +374,10 @@ function createPackRoutes(deps = {}) {
     if (typeof packId !== 'string' || !ID_PATTERN.test(packId)) return sendJson(res, 400, { ok: false, error: 'bad_request' });
     const subject = bonusSubjectOf(packId);
     if (!subject) return sendJson(res, 404, { ok: false, error: 'unknown_file' });
-    if (!ownsOpen(res, buyer, packId)) return undefined;
+    // BP-CBQBOOKS-1: the CBQ pack owner (unchanged) OR a running paid Board Pass holder; anything else keeps the ownsOpen refusal.
+    if (!buyer.open.some((p) => p.packId === packId) && (await paidBoardPass(buyer.uid)) !== true) {
+      if (!ownsOpen(res, buyer, packId)) return undefined;
+    }
     if (limited(`b:${buyer.uid}`, LINKS_PER_HOUR)) return sendJson(res, 429, { ok: false, error: 'too_many_requests' });
     try {
       const link = await packPdf.bonusLink({ uid: buyer.uid, subject });

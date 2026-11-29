@@ -744,6 +744,60 @@ test('/mine bonusBooks: listed only for an owned CBQ Pack whose book is uploaded
   assert.equal('bonusBooks' in (await off.mine()).body, false);
 });
 
+// ---- BP-CBQBOOKS-1: a running paid Board Pass also gets both CBQ complete books -----------------------------------------------
+const BONUS_S = 'packs/bonus/cbq-science-complete-book.pdf';
+async function bpBooks(opts = {}, upload = 'both') {
+  const h = await bonusHarness(opts, upload !== 'none');
+  if (upload === 'both') h.objects.set(BONUS_S, { bytes: Buffer.from('%PDF-1.4 sci'), metadata: {} });
+  return h;
+}
+const LAPSED = { tier: 'premium', passType: 'till_boards', passEnd: new Date(NOW - 86400000) };
+const TRIAL = { tier: 'trial', trialStartDate: new Date(NOW - 86400000) };
+
+test('BP-CBQBOOKS-1: a running paid Board Pass gets a link to BOTH CBQ books (no CBQ pack owned); /mine lists the subjects', async () => {
+  const h = await bpBooks({ subscription: BP });
+  const m = await h.bonus({ packId: CBQ_M });
+  assert.equal(m.status, 200);
+  assert.equal(h.signed[0].path, BONUS_M);
+  const s = await h.bonus({ packId: 'pack_cbq:science' });
+  assert.equal(s.status, 200);
+  assert.equal(h.signed[1].path, BONUS_S);
+  const mine = (await h.mine()).body;
+  assert.deepEqual(mine.boardPassBooks, ['maths', 'science']);
+  assert.equal('bonusBooks' in mine, false); // the shape old clients read is unchanged
+});
+
+test('BP-CBQBOOKS-1: trial, lapsed pass, no subscription, Test Series-only, bundle/subject owners get 403 and no field', async () => {
+  const cases = [{ subscription: TRIAL }, { subscription: LAPSED }, {}, { owned: [['u1', 'test_series:all']] }, { owned: [['u1', 'pack_bundle:all'], ['u1', 'pack_subject:maths']] }];
+  for (const o of cases) {
+    const h = await bpBooks(o);
+    const r = await h.bonus({ packId: CBQ_M });
+    assert.equal(r.status, 403, JSON.stringify(o));
+    assert.equal(h.signed.length, 0);
+    assert.equal('boardPassBooks' in (await h.mine()).body, false, JSON.stringify(o));
+  }
+});
+
+test('BP-CBQBOOKS-1: a CBQ pack owner is unchanged (own subject only, /mine bonusBooks as before, no boardPassBooks)', async () => {
+  const h = await bpBooks({ owned: [['u1', CBQ_M]] });
+  assert.equal((await h.bonus({ packId: CBQ_M })).status, 200);
+  assert.equal((await h.bonus({ packId: 'pack_cbq:science' })).status, 403);
+  const mine = (await h.mine()).body;
+  assert.deepEqual(mine.bonusBooks, [CBQ_M]);
+  assert.equal('boardPassBooks' in mine, false);
+});
+
+test('BP-CBQBOOKS-1: only uploaded books are listed; kill switches hide the rows and 404 the route for a Board Pass holder', async () => {
+  const one = await bpBooks({ subscription: BP }, 'maths');
+  assert.deepEqual((await one.mine()).body.boardPassBooks, ['maths']);
+  assert.equal((await one.bonus({ packId: 'pack_cbq:science' })).status, 503);
+  for (const env of [{ BONUS_BOOK_DISABLED: '1' }, { PACK_SERVER_PDF_DISABLED: 'true' }]) {
+    const off = await bpBooks({ subscription: BP, env });
+    assert.equal((await off.bonus({ packId: CBQ_M })).status, 404);
+    assert.equal('boardPassBooks' in (await off.mine()).body, false);
+  }
+});
+
 // ---- CC27-SITE-1: the Crash Course 2027 bonus ladder ------------------------------------------------------------------------
 const CC = 'packs/bonus/cc27/';
 const BP = { tier: 'premium', passType: 'till_boards', passEnd: new Date(NOW + 90 * 86400000) };

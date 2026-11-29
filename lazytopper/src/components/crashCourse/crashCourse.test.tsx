@@ -4,6 +4,8 @@ import { MemoryRouter } from "react-router-dom";
 import Cc27Chip from "./Cc27Chip";
 import Cc27DetailBlock from "./Cc27DetailBlock";
 import Cc27Rows from "./Cc27Rows";
+import CbqBookRows from "./CbqBookRows";
+import { readBoardPassBooks } from "../../services/packs";
 import CrashCourse2027Page from "../../pages/CrashCourse2027Page";
 import { cc27FileLabel, groupCc27, isCc27FileKey } from "../../config/crashCourse";
 import { SEO_PAGE_SPECS, CRASH_COURSE_PATH, SEO_PAGE_TITLE_CAP, SEO_PAGE_DESCRIPTION_CAP } from "../seoPages/seoPages";
@@ -12,11 +14,18 @@ afterEach(() => vi.unstubAllEnvs());
 
 describe("CC27-SITE-1 chips and blocks", () => {
   it("a chip renders on every product with its scope, and nothing when VITE_CC27_DISABLED=1", () => {
-    for (const [p, scope] of [["pass", "Maths & Science"], ["ts", "Maths & Science"], ["bundle", "Maths & Science"], ["cbq", "for your subject"], ["subject", "for your subject"], ["chapter", "chapter sheet"]] as const) {
+    for (const [p, scope] of [["ts", "Maths & Science"], ["bundle", "Maths & Science"], ["cbq", "for your subject"], ["subject", "for your subject"], ["chapter", "chapter sheet"]] as const) {
       const { unmount } = render(<Cc27Chip product={p} />);
       expect(screen.getByTestId(`cc27-chip-${p}`).textContent).toContain(`+ Crash Course 2027 · ${scope}`);
       unmount();
     }
+    // BP-CBQBOOKS-1: the Board Pass chip also names the CBQ books, still ONE short line (no price).
+    const pass = render(<Cc27Chip product="pass" />);
+    const chip = screen.getByTestId("cc27-chip-pass").textContent ?? "";
+    expect(chip).toContain("+ Crash Course 2027 + CBQ books");
+    expect(chip.length).toBeLessThanOrEqual(36);
+    expect(chip).not.toMatch(/₹/);
+    pass.unmount();
     vi.stubEnv("VITE_CC27_DISABLED", "1");
     const { container } = render(<Cc27Chip product="pass" />);
     expect(container.textContent).toBe("");
@@ -28,6 +37,35 @@ describe("CC27-SITE-1 chips and blocks", () => {
     expect(t).toContain("Included free with the Board Pass");
     expect(t).not.toMatch(/₹|\bAI\b|answer key|solutions/i);
     expect(t.match(/free/gi)?.length).toBe(1);
+  });
+});
+
+describe("BP-CBQBOOKS-1 Board Pass CBQ books", () => {
+  it("only the Board Pass detail block carries the CBQ books sentence", () => {
+    const { unmount } = render(<Cc27DetailBlock product="pass" />);
+    expect(screen.getByTestId("cc27-block-pass-cbq-books").textContent).toBe("Also includes the complete CBQ books for Maths and Science (100+ CBQs per chapter).");
+    unmount();
+    for (const p of ["ts", "cbq", "bundle", "subject", "chapter"] as const) {
+      const r = render(<Cc27DetailBlock product={p} />);
+      expect(screen.queryByTestId("cc27-block-pass-cbq-books")).toBeNull();
+      r.unmount();
+    }
+  });
+  it("rows render only for the subjects the server listed; empty / absent -> nothing", () => {
+    const a = render(<CbqBookRows subjects={undefined} />);
+    expect(a.container.textContent).toBe("");
+    a.unmount();
+    const b = render(<CbqBookRows subjects={[]} />);
+    expect(b.container.textContent).toBe("");
+    b.unmount();
+    render(<CbqBookRows subjects={["maths", "science"]} />);
+    expect(screen.getByTestId("cbq-book-row-maths").textContent).toContain("Bonus: CBQ complete book \u2014 Maths (PDF)");
+    expect(screen.getByTestId("cbq-book-row-science").textContent).toContain("Bonus: CBQ complete book \u2014 Science (PDF)");
+  });
+  it("readBoardPassBooks keeps only maths / science, de-duplicated, stable order", () => {
+    expect(readBoardPassBooks(["science", "junk", "maths", "maths", 3])).toEqual(["maths", "science"]);
+    expect(readBoardPassBooks(undefined)).toEqual([]);
+    expect(readBoardPassBooks("maths")).toEqual([]);
   });
 });
 

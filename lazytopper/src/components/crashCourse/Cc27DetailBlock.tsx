@@ -1,4 +1,4 @@
-import { CC27_COVER, CC27_INCLUDED, CC27_INSIDE, CC27_NAME, isCc27ClientEnabled, type Cc27Product } from "../../config/crashCourse";
+import { BOARD_PASS_CBQ_BOOKS_LINE, CC27_COVER, CC27_INCLUDED, CC27_INSIDE, CC27_NAME, isCc27ClientEnabled, type Cc27Product } from "../../config/crashCourse";
 import "./crashCourse.css";
 
 /**
@@ -36,6 +36,7 @@ export default function Cc27DetailBlock({ product, headingLevel = 2 }: { product
       ) : (
         <p className="lt-cc27-block__incl">{CC27_INCLUDED[product]}</p>
       )}
+      {product === "pass" && <p className="lt-cc27-block__incl" data-testid="cc27-block-pass-cbq-books">{BOARD_PASS_CBQ_BOOKS_LINE}</p>}
     </aside>
   );
 }

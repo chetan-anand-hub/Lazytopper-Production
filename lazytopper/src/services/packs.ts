@@ -272,8 +272,18 @@ export interface MyPacks {
   freeTest?: TestSeriesFreeTest;
   /** BONUS-BOOK-1 - the owned CBQ Packs (`pack_cbq:<subject>`) whose complete-book bonus PDF the server can hand out; absent until uploaded. */
   bonusBooks?: string[];
+  /** BP-CBQBOOKS-1 - the subjects whose CBQ complete book a running paid Board Pass holder may download (uploaded only); absent otherwise. */
+  boardPassBooks?: BoardPassBookSubject[];
   /** CC27-SITE-1 - the Crash Course 2027 file keys (`book:<subject>`, `ch:<subject>-<chapter>`) the SERVER says this account may download and that are uploaded; absent otherwise. */
   cc27?: string[];
+}
+
+export type BoardPassBookSubject = "maths" | "science";
+
+/** BP-CBQBOOKS-1 - the server's `boardPassBooks` -> only "maths" / "science", de-duplicated, stable order. PURE. */
+export function readBoardPassBooks(raw: unknown): BoardPassBookSubject[] {
+  if (!Array.isArray(raw)) return [];
+  return (["maths", "science"] as const).filter((s) => raw.includes(s));
 }
 
 /** BONUS-BOOK-1 - the server's `bonusBooks` -> only CBQ Pack ids, or an empty list. PURE. */
@@ -521,7 +531,7 @@ export async function fetchMyPacks(): Promise<MyPacks> {
     }
     throw new Error(`request failed: ${res.status}`);
   }
-  const json = (await res.json()) as { packs?: unknown; licensee?: { name?: unknown; email?: unknown; phone?: unknown }; boardPassCredit?: unknown; tutorTaste?: unknown; ownsTestSeries?: unknown; testSeries?: unknown; freeTest?: unknown; bonusBooks?: unknown; cc27?: unknown };
+  const json = (await res.json()) as { packs?: unknown; licensee?: { name?: unknown; email?: unknown; phone?: unknown }; boardPassCredit?: unknown; tutorTaste?: unknown; ownsTestSeries?: unknown; testSeries?: unknown; freeTest?: unknown; bonusBooks?: unknown; boardPassBooks?: unknown; cc27?: unknown };
   const packs = Array.isArray(json.packs) ? json.packs.map(readOwned).filter((p): p is OwnedPack => p !== null) : [];
   const licensee: PackLicensee = {
     name: typeof json.licensee?.name === "string" ? json.licensee.name : "",
@@ -541,6 +551,7 @@ export async function fetchMyPacks(): Promise<MyPacks> {
   const freeTest = json.ownsTestSeries === true ? null : readTestSeriesFreeTest(json.freeTest);
   // BONUS-BOOK-1: only for a CBQ Pack this response also lists as owned.
   const bonusBooks = readBonusBooks(json.bonusBooks).filter((id) => packs.some((p) => p.packId === id));
+  const boardPassBooks = readBoardPassBooks(json.boardPassBooks);
   // CC27-SITE-1: only well-formed file keys, and nothing at all while the client kill switch is on.
   const cc27 = isCc27ClientEnabled() && Array.isArray(json.cc27) ? [...new Set(json.cc27.filter(isCc27FileKey))] : [];
   return {
@@ -553,6 +564,7 @@ export async function fetchMyPacks(): Promise<MyPacks> {
     ...(testSeriesUpgrade ? { testSeriesUpgrade } : {}),
     ...(freeTest ? { freeTest } : {}),
     ...(bonusBooks.length > 0 ? { bonusBooks } : {}),
+    ...(boardPassBooks.length > 0 ? { boardPassBooks } : {}),
     ...(cc27.length > 0 ? { cc27 } : {}),
   };
 }
