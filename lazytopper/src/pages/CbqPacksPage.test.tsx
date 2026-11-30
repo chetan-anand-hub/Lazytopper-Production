@@ -49,7 +49,7 @@ import CbqPacksPage from "./CbqPacksPage";
 import { currentSalesPageSurface } from "../analytics/analytics";
 import * as packs from "../services/packs";
 import { CBQ_CHAPTER_CLAIM, CBQ_SUBJECT_CLAIM } from "../lib/packs/packLabels";
-import { CBQ_H1 } from "../components/salesPages/salesPagesCopy";
+import { CBQ_H1, CBQ_LEDE } from "../components/salesPages/salesPagesCopy";
 import { packBuyLabel, packPriceLabel } from "../services/packs";
 
 const buyMock = packs.buyPack as unknown as ReturnType<typeof vi.fn>;
@@ -91,6 +91,11 @@ describe("PRICING-PAGES-1 /cbq-packs", () => {
     const h1s = screen.getAllByRole("heading", { level: 1 });
     expect(h1s).toHaveLength(1);
     expect(h1s[0].textContent).toBe(CBQ_H1);
+    // LP-KEYWORD-COPY-1: the line under the H1 carries the searchers' "case study / case based" and "chapter-wise CBQs ... 2027 boards".
+    expect(CBQ_LEDE).toBe("Half your board paper is competency-based. Case study and case based questions, chapter-wise CBQs for the 2027 boards, to practise on paper.");
+    expect(document.querySelector(".lt-cq-hero__lede")?.textContent).toBe(CBQ_LEDE);
+    expect(CBQ_H1).toContain("competency-based questions for Class 10 Maths and Science");
+    expect(`${CBQ_H1} ${CBQ_LEDE}`).not.toMatch(/\b(answers?|answer key|solutions?|hack|trick|crack|leak)\b/i);
     expect(screen.getByTestId("cq-tile-subject").textContent).toContain(CBQ_SUBJECT_CLAIM);
     expect(screen.getByTestId("cq-tile-chapter").textContent).toContain(CBQ_CHAPTER_CLAIM);
     expect(screen.getByTestId("cbq-band").textContent).toContain(packPriceLabel("pack_cbq"));
