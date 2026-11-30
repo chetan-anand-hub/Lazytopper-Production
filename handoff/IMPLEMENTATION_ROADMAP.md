@@ -1,3 +1,12 @@
+## 2026-11-29/30 (daily; covers IST merges 29 Nov 06:41 to 30 Nov 18:15, i.e. 01:11 UTC 29 Nov to 12:45 UTC 30 Nov; written 30 Nov evening IST) - #1928 - #1931 - #1936 - #1935 - #1937 - #1938 - MERGED
+
+- DONE, crash course. `#1928` (`9e18f075`) CC27-SITE-1 (bonus ladder, rows, chips, landing page); `#1938` (`0d6be7e8`) CC27-FREE-SCIENCE-1 (free Science sample + buy ladder). Closes the "in progress" line of the previous block for `#1928`. Live downloads owed.
+- DONE, pass benefit. `#1931` (`66f7562d`) BP-CBQBOOKS-1 (Board Pass holders get both CBQ books).
+- DONE, speed and ad rank. `#1935` (`85c6440f`) SPEED-SEO-ISLANDS-1; `#1937` (`e7a3d904`) LP-KEYWORD-COPY-1.
+- DONE, tests. `#1936` (`8b288506`) E2E-TRIAL-BADGE-1 (trunk's signed-in e2e green again).
+- NEXT: the ad-rank lane (landing-page experience re-read; `[FU-SEO-ISLAND-IDLE-TBT]`), live downloads, `[FU-28-29NOV-LIVE-VERIFIES]`, the owner to-dos.
+
+
 ## 2026-11-28/29 (daily; covers IST merges 28 Nov 15:57 to 29 Nov 00:34, i.e. 10:27 to 19:04 UTC 28 Nov; written 29 Nov early morning IST) - #1833 - #1920 - #1919 - #1921 - #1922 - #1924 - #1923 - #1925 - #1927 - #1926 - #1929 - MERGED
 
 - DONE, grading transport. `#1833` (`242b9bb`) GRADE-SINGLE-JOB-1 (single Answer Checker as a job; `GRADING_SINGLE_JOBS` default OFF). Closes the "in progress" line of the previous block. Live verify owed before the flag is switched on.
