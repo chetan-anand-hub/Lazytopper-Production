@@ -1,3 +1,18 @@
+## 2026-11-29/30 (daily; covers IST merges 29 Nov 06:41 to 30 Nov 18:15, i.e. 01:11 UTC 29 Nov to 12:45 UTC 30 Nov; written 30 Nov evening IST) - #1928 - #1931 - #1936 - #1935 - #1937 - #1938: DECISIONS AND RULINGS (RECORDED UNDER CLAUDE.md section 10)
+
+> **SCOPE.** No D number is minted. Rulings are the owner's **[owner]** with the date and IST time given; the rest are the cofounder's calls under them **[coordinator]**.
+
+| decision | what it says | the reason |
+|---|---|---|
+| **1. Ad rank first: improve every product page's landing-page experience** [owner, 30 Nov 16:09] | "start with improving ad rank of every page of our product, as per google ad rank." `#1935` (five SEO pages as islands), `#1937` (searcher-phrase copy). | Google Ads landing-page experience is "Below average" on 62 of 63 enabled keywords (30 Nov, last 30 days) [coordinator]; page speed and heading match both feed it. |
+| **2. Five SEO pages become islands; four idle-upgrade, marking-scheme plain** [coordinator, `#1935`] | /mock-test-class-10, /question-bank-class-10, /sample-paper-class-10, /class-10-crash-course-2027 upgrade on idle; /cbse-marking-scheme-class-10 upgrades on tap / peek / footer. | The four carry the hero Buy link that takes gclid / utm from the location, pack prices and app-owned pack events; the marking-scheme page has no Buy and no price. Live FCP and LCP roughly halved; the two pages whose score fell are `[FU-SEO-ISLAND-IDLE-TBT]` (idle-upgrade TBT is noisy), not reverted. |
+| **3. /packs and /cbq-packs headings follow the searcher's phrase** [owner, 30 Nov about 17:36, after screenshots] | `#1937`: /packs H1 "Class 10 Sample Papers, Important Questions & Practice Papers 2026-27", /cbq-packs lede names case study / case based questions. | The only "Above average" keyword ("cbse test series class 10" to /test-series) lands on a page whose heading matches it. |
+| **4. One free Maths and one free Science crash-course chapter, with a buy ladder** [owner, 30 Nov 17:01] | `#1938`: Science Electricity beside Maths Triangles; "Liked it?" ladder to /board-pass, /test-series, /packs, /cbq-packs; no price typed. | A free chapter is promotion and a step up the ladder to the paid products; the crash course is still never sold alone. |
+| **5. No "7-Day Free Trial" on any ad; the trial is 3 days** [owner, 30 Nov 16:58; 28 Nov ruling] | Ad lines removed or replaced; price assets and "Types" snippets added. | Decision 2 of the 28-29 Nov block (3-day trial for new accounts) made the 7-day line false. |
+| **6. Board Pass holders also get both CBQ complete books** [owner, 29 Nov] | `#1931`: a running PAID Board Pass (trial, lapsed or unknown refused); Test Series and other packs not included. | Board Pass is the top plan; the books are the existing BONUS-BOOK-1 files. |
+| **7. The signed-in e2e accepts any trial-length badge** [coordinator, `#1936`] | `/^\d+d trial$/` replaces the literal "7d trial". | The assertion's intent is "a trial badge is shown"; the length is a product ruling that changed on 30 Nov 00:00 IST. |
+
+
 ## 2026-11-28/29 (daily; covers IST merges 28 Nov 15:57 to 29 Nov 00:34, i.e. 10:27 to 19:04 UTC 28 Nov; written 29 Nov early morning IST) - #1833 - #1920 - #1919 - #1921 - #1922 - #1924 - #1923 - #1925 - #1927 - #1926 - #1929: DECISIONS AND RULINGS (RECORDED UNDER CLAUDE.md section 10)
 
 > **SCOPE.** No D number is minted. Rulings are the owner's **[owner]** with the date and IST time given; the rest are the cofounder's calls under them **[coordinator]**.

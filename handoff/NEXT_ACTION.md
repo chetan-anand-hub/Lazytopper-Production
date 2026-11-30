@@ -1,3 +1,15 @@
+## 2026-11-29/30 (daily; covers IST merges 29 Nov 06:41 to 30 Nov 18:15, i.e. 01:11 UTC 29 Nov to 12:45 UTC 30 Nov; written 30 Nov evening IST) - #1928 - #1931 - #1936 - #1935 - #1937 - #1938
+
+*(The owner items of every block below stand, except where this block narrows them.)* Trunk at writing: **`0d6be7e8`** (`#1938`) [git: `git ls-remote origin base/approved-thru-437`].
+
+- **Done since the last block:** `#1928` (Crash Course 2027 on the site) and `#1931` (Board Pass holders get both CBQ books) are merged; `#1936` fixed trunk's red signed-in e2e (trial badge); `#1935`, `#1937`, `#1938` moved the SEO landing pages, the /packs and /cbq-packs copy and the free Science sample.
+- **Owner, still open [owner]:** the earlier list stands (GitHub repo back to PRIVATE; Resend paid plan; Vercel 2FA; AI Studio backup card; GoDaddy auto-renew; disable the two 1 Dec scheduled tasks). The CBQ bonus-book PDFs and the 29 Crash Course files must exist under `packs/bonus/` and `packs/bonus/cc27/` for the download rows to show: confirm they are uploaded [owner].
+- **Next lane, in order [coordinator]:** (1) the ad-rank work the owner set on 30 Nov 16:09 IST: re-read the Google Ads landing-page experience in 3-7 days for the keywords whose pages changed (`#1935`, `#1937`); the remaining "Below average" pages are the next copy / speed lane; (2) `[FU-SEO-ISLAND-IDLE-TBT]` (/sample-paper-class-10 and /class-10-crash-course-2027 lost performance score on idle-upgrade TBT); (3) live downloads for `#1928` / `#1931`; (4) `[FU-28-29NOV-LIVE-VERIFIES]` (the 3-day trial after the 30 Nov cutover first).
+- **Search Console [owner; coordinator]:** watch the ten pages whose indexing was requested on 30 Nov; look into `[FU-NOTES-REAL-NUMBERS-NOT-INDEXED]` and `[FU-CBQ-MERCHANT-LISTING-INVALID]`.
+- **Visibility [coordinator]:** `[FU-LLM-VISIBILITY-GAPS]`: LazyTopper is absent from LLM answers on CBQ, sample-paper, handwritten-check and crash-course questions.
+- **Process:** merge only on an explicit `quality-gate:success` on the PR head; CLAUDE.md section 5 still says "7-day trial" (`[FU-TRIAL-3DAY-CLAUDEMD]`).
+
+
 ## 2026-11-28/29 (daily; covers IST merges 28 Nov 15:57 to 29 Nov 00:34, i.e. 10:27 to 19:04 UTC 28 Nov; written 29 Nov early morning IST) - #1833 - #1920 - #1919 - #1921 - #1922 - #1924 - #1923 - #1925 - #1927 - #1926 - #1929
 
 *(The owner items of every block below stand, except where this block narrows or cancels them.)* Trunk at writing: **`cfa18a88`** (`#1929`) [git: `git ls-remote origin base/approved-thru-437`].

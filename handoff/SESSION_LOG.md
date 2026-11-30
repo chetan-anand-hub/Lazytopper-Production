@@ -1,3 +1,16 @@
+## 2026-11-29/30 (daily; covers IST merges 29 Nov 06:41 to 30 Nov 18:15, i.e. 01:11 UTC 29 Nov to 12:45 UTC 30 Nov; written 30 Nov evening IST) - #1928 - #1931 - #1936 - #1935 - #1937 - #1938 (trunk `0d6be7e8`)
+
+**PROVENANCE.** *(Merge SHAs and times [git: REST `pulls/<N>` `merged_at`; IST = UTC + 5:30]. Everything else: this cofounder session [coordinator]; owner messages quoted by IST time.)*
+
+- **29 Nov 06:41-07:48.** `#1928` (CC27-SITE-1, Crash Course 2027 as a bonus inside paid products, with the landing page and two samples) merged 06:41; `#1931` (BP-CBQBOOKS-1, Board Pass holders also get both CBQ books) merged 07:48. Both were missing from `#1930`'s block, which ended at `#1929`.
+- **30 Nov 00:00.** The 3-day trial of `#1925` took effect; trunk's ui-e2e-signed-in went red because the Board Pass e2e asserted the literal "7d trial". `#1936` (E2E-TRIAL-BADGE-1) merged 17:19 with `/^\d+d trial$/`.
+- **30 Nov 16:09.** Owner: "start with improving ad rank of every page of our product, as per google ad rank". `#1935` (SPEED-SEO-ISLANDS-1) merged 17:29: five SEO landing pages served as islands; live Lighthouse mobile FCP about 2.7 s to 1.2-1.3 s, LCP 2.9-3.0 s to 1.24-1.41 s; two pages lost performance score to idle-upgrade TBT.
+- **30 Nov 16:58-17:01.** Owner: no "7-Day Free Trial" on ads (the trial is 3 days); one free Maths and one free Science crash-course chapter as promotion and a ladder to purchase.
+- **30 Nov about 17:36.** Owner approved the `/packs` and `/cbq-packs` wording after screenshots; `#1937` (LP-KEYWORD-COPY-1) merged 18:06 (baselines re-recorded by ui-e2e run 46418086394). `#1938` (CC27-FREE-SCIENCE-1) merged 18:15.
+- **Off-repo, 30 Nov.** Search Console indexing requested for ten pages; CrUX /board-pass passes Core Web Vitals; Google Ads assets updated; the LLM visibility check (2 of 6, 2 of 6, 2 of 4). Details in `CURRENT_STATE.md`.
+- **Not verified live in this window:** the `#1928` / `#1931` downloads; a desktop-UA read of `#1935`.
+
+
 ## 2026-11-28/29 (daily; covers IST merges 28 Nov 15:57 to 29 Nov 00:34, i.e. 10:27 to 19:04 UTC 28 Nov; written 29 Nov early morning IST) - #1833 - #1920 - #1919 - #1921 - #1922 - #1924 - #1923 - #1925 - #1927 - #1926 - #1929 (trunk `cfa18a88`)
 
 **PROVENANCE.** *(Merge SHAs and times [git: REST `pulls/<N>` `merged_at`; IST = UTC + 5:30]. Everything else: this cofounder session [coordinator]; owner messages quoted by IST time.)*

@@ -23,6 +23,28 @@ The check is cheap and should be standing: for every `[FU-...]` referenced anywh
 **3 · Do not rewrite a dated entry to match today's facts.** Record the correction in the current section and leave the old entry as written — it was true on its date, and a log that is silently updated stops being evidence of what was known when. See `[FU-COMMIT-SUBJECT-AT]`, corrected from three instances to four in the 2026-07-26 section rather than edited in place.
 
 
+## 2026-11-29/30 (daily; covers IST merges 29 Nov 06:41 to 30 Nov 18:15, i.e. 01:11 UTC 29 Nov to 12:45 UTC 30 Nov; written 30 Nov evening IST) - #1928 - #1931 - #1936 - #1935 - #1937 - #1938 FOLLOW-UPS (recorded by the docs builder under CLAUDE.md section 10)
+
+**Status of existing entries.** `[FU-CC27-SITE-1928]`: `#1928` is MERGED (29 Nov 06:41 IST); it stays OPEN only for the owner's upload of the 29 files and the live downloads. `[FU-28-29NOV-LIVE-VERIFIES]` stays OPEN (the `#1925` check is now due: the cutover has passed).
+
+### [FU-SEO-ISLAND-IDLE-TBT] (minted)
+OPEN. After `#1935` the live Lighthouse mobile performance score fell on /sample-paper-class-10 (89 to 83) and /class-10-crash-course-2027 (87 to 76) although FCP and LCP improved; Total Blocking Time is noisy after the idle app upgrade (per-run TBT 178-1202 ms). Proposal: upgrade those two pages on interaction instead of idle, keeping ad-id stamping (gclid / utm) on Buy. [coordinator, 30 Nov]
+
+### [FU-NOTES-REAL-NUMBERS-NOT-INDEXED] (minted)
+OPEN. Search Console reads /notes/real-numbers as "Crawled - currently not indexed" (30 Nov); indexing was requested. Re-read in a week; if still not indexed, review the page's content and internal links. [coordinator]
+
+### [FU-CBQ-MERCHANT-LISTING-INVALID] (minted)
+OPEN. Search Console Merchant listings shows "2 invalid items" on the /cbq-packs Product JSON-LD (30 Nov). Open the two items, name the missing or invalid fields, fix in the JSON-LD source. [coordinator]
+
+### [FU-LLM-VISIBILITY-GAPS] (minted)
+OPEN. Logged-out check, 30 Nov: ChatGPT 2 of 6, Gemini 2 of 6 and Perplexity 2 of 4 answers named LazyTopper; it was absent on CBQ, sample-paper, handwritten-check and crash-course questions. Re-run the same questions after the new pages are indexed. [coordinator]
+
+### [FU-ADRANK-LP-REREAD] (minted)
+OPEN. Re-read the Google Ads landing-page experience in 3-7 days for the keywords whose pages `#1935` and `#1937` changed; the remaining "Below average" keywords decide the next copy / speed lane. [coordinator; owner]
+
+### [FU-1928-1931-LIVE-DOWNLOADS] (minted)
+OPEN. `#1928` / `#1931` live check once the owner's uploads exist: a Board Pass holder, a Test Series holder, a Chapter Pack buyer and a CBQ buyer each download; a non-entitled account sees no rows; a trial account gets no CBQ book row. [coordinator; owner]
+
 ## 2026-11-28/29 (daily; covers IST merges 28 Nov 15:57 to 29 Nov 00:34, i.e. 10:27 to 19:04 UTC 28 Nov; written 29 Nov early morning IST) - #1833 - #1920 - #1919 - #1921 - #1922 - #1924 - #1923 - #1925 - #1927 - #1926 - #1929 FOLLOW-UPS (recorded by the docs builder under CLAUDE.md section 10)
 
 **Status of existing entries.** The 1 Dec price-switch items (the 1 Dec 00:00 IST switch list, the "till 30 Nov" ad text of the dated entry above, the static-paint shell gate) are CANCELLED or moot by `#1921`; the owner disables the two 1 Dec scheduled tasks. `[FU-GRADING-SINGLE-JOBS-1833]`: `#1833` is MERGED (flag OFF); it stays OPEN for the live check and the Quick Practice job path (N1, N4).
