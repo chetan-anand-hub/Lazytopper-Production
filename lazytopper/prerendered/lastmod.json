@@ -4,8 +4,8 @@
     "lastmod": "2026-11-28"
   },
   "/board-pass": {
-    "sha256": "869268f449ac3ec578db4150774a538a2d1e15e88dc494dacf8fa5b264d1453e",
-    "lastmod": "2026-11-29"
+    "sha256": "c6fdee2ecd6bab8658c8e3b2ae5f2652f3a1d57397b62a4d2b48deca75aaaf0f",
+    "lastmod": "2026-11-30"
   },
   "/cbq-class-10": {
     "sha256": "cf510590b3a4f9e38da6670f5e77d8126113d010e5cbf38f67dc8829ef70ddad",
@@ -268,52 +268,176 @@
     "lastmod": "2026-11-28"
   },
   "/important-question-of-the-day": {
-    "sha256": "88c42ffa64aa618c97dfe5f8ac5fad3fd872743702857ab13d24ec73845bf327",
-    "lastmod": "2026-11-28"
+    "sha256": "0e2a7aa74fa263f9211a4ac069b0985f57fc1610cc66ae54c7c38bc54304a9a9",
+    "lastmod": "2026-11-30"
+  },
+  "/important-question-of-the-day/acids-bases-salts-ph-of-solutions-x-and-y-3-marks": {
+    "sha256": "631f6f75bc4c7cf9908be6bcccdd1ac7566e012f469880059587b78efd89160a",
+    "lastmod": "2026-11-30"
+  },
+  "/important-question-of-the-day/areas-related-to-circles-car-wipers-3-marks": {
+    "sha256": "2e893996f6999afa930d5cd982934ba097deab7c920ed6eb6e6c2551dc9a378f",
+    "lastmod": "2026-11-30"
+  },
+  "/important-question-of-the-day/arithmetic-progression-shot-put-practice-case-4-marks": {
+    "sha256": "52f2dc17f337303fdffe21c8086a26c55efb937db2d12b434b38f5daae852a5d",
+    "lastmod": "2026-11-30"
   },
   "/important-question-of-the-day/arithmetic-progression-sum-double-answer-5-marks": {
     "sha256": "e91bc00d15b07e28bc9e765138cc3d3f159bd392fb947536afd986844c94e363",
     "lastmod": "2026-11-28"
   },
+  "/important-question-of-the-day/carbon-compounds-ethanoic-acid-esterification-5-marks": {
+    "sha256": "78c33d095da6529d73aa230d51c360ec9e672e48f5e9c2816bb87ab12326c5c1",
+    "lastmod": "2026-11-30"
+  },
+  "/important-question-of-the-day/chemical-reactions-balance-zinc-nitrate-equation-1-mark": {
+    "sha256": "26245daac91ef59283ac68f4b8500457de81fd6b7d48fa5072f334b9e96ab25c",
+    "lastmod": "2026-11-30"
+  },
   "/important-question-of-the-day/chemical-reactions-lead-nitrate-potassium-iodide-3-marks": {
     "sha256": "92a045d90a4df7c9802b7a9a1586cba647e40fcd5e78a46f5fbf7a11aedb0ec4",
     "lastmod": "2026-11-28"
   },
+  "/important-question-of-the-day/circles-tangents-find-ab-and-pa-5-marks": {
+    "sha256": "c904d5072e328a0ad6ace48283530f8dfd8fa1b12e4e5dad2a8fc2f0bd2da2e8",
+    "lastmod": "2026-11-30"
+  },
+  "/important-question-of-the-day/circles-tangents-inclined-at-60-degrees-2-marks": {
+    "sha256": "871db81ae399d1595b34cf89a8c2756a196d8f0b8a69881da6a8ce533c9aa4a1",
+    "lastmod": "2026-11-30"
+  },
+  "/important-question-of-the-day/control-and-coordination-nervous-vs-hormonal-5-marks": {
+    "sha256": "dace612828cb4bc9d7a6313ea96480f99436d991e75ab1edcfef05582fad99f1",
+    "lastmod": "2026-11-30"
+  },
+  "/important-question-of-the-day/control-and-coordination-plant-movements-case-4-marks": {
+    "sha256": "25bcef04feadf183f0ce4b3b299383aedfeb5d333e08537dd734c1db58596b80",
+    "lastmod": "2026-11-30"
+  },
   "/important-question-of-the-day/coordinate-geometry-distance-between-points-1-mark": {
-    "sha256": "621c45b918bd49c95a29768a7b6c119568515db89ad2cf1a03584e6192d9ada5",
-    "lastmod": "2026-11-28"
+    "sha256": "dcd1decceedc7348bc1562481e6ab4b44d39c77027236f47e687fae0f0c6c14f",
+    "lastmod": "2026-11-30"
+  },
+  "/important-question-of-the-day/coordinate-geometry-ratio-x-axis-divides-3-marks": {
+    "sha256": "d986d41e5be059cc08992dc217f08a7f24d725d03163f57dcb7e178b38e662d0",
+    "lastmod": "2026-11-30"
+  },
+  "/important-question-of-the-day/electricity-three-resistors-in-parallel-5-marks": {
+    "sha256": "436285b1e09e8b791a53838c8c98e380fd448f24b4519098a096b5429c73cc3f",
+    "lastmod": "2026-11-30"
   },
   "/important-question-of-the-day/electricity-wire-cut-in-five-parts-1-mark": {
     "sha256": "b090fbd5c7027b93e3ea5c9647cdd693a862b91d1888d55ea39a43b5eadc823d",
     "lastmod": "2026-11-28"
   },
+  "/important-question-of-the-day/heredity-blue-and-white-flower-cross-3-marks": {
+    "sha256": "824bb6caaf64b9f4e199774fa36a41fa9c48abee8ddc372d9de2636c7d86032e",
+    "lastmod": "2026-11-30"
+  },
   "/important-question-of-the-day/heredity-pure-tall-pure-short-cross-3-marks": {
     "sha256": "a9f09f531ae4525f6e1e80b81053dac6dcd674e8e0980c5680d69d6230cbfa71",
     "lastmod": "2026-11-28"
+  },
+  "/important-question-of-the-day/how-do-organisms-reproduce-asexual-reproduction-case-4-marks": {
+    "sha256": "f3aca395fcc130fe6501d24a16fc37d29c8a84b6150e1e1576ff75ed38b19496",
+    "lastmod": "2026-11-30"
+  },
+  "/important-question-of-the-day/human-eye-far-point-defect-and-correction-3-marks": {
+    "sha256": "18e09de513d35383a786b9169ed88e25041fdd733d3c0776268a7bd50640b67d",
+    "lastmod": "2026-11-30"
   },
   "/important-question-of-the-day/life-processes-left-ventricle-wall-1-mark": {
     "sha256": "c67549c8f974f381da73790ca95a6b19353b23960a2c5fd831561cbe605e861b",
     "lastmod": "2026-11-28"
   },
+  "/important-question-of-the-day/life-processes-respiratory-system-diagram-3-marks": {
+    "sha256": "94d21dc842cb40104012e064d27c503fdf93d5bed2813f28f032b94c04dba027",
+    "lastmod": "2026-11-30"
+  },
   "/important-question-of-the-day/light-concave-mirror-image-3-marks": {
     "sha256": "f195b26eec2498595ab5d4e1524925ad14a9342a065aa4f3502ceebc218115d6",
     "lastmod": "2026-11-28"
+  },
+  "/important-question-of-the-day/light-convex-lens-object-at-2f-5-marks": {
+    "sha256": "b92bca74520a9fc1d34d555e54de00a749c3a597d113bf117045c17710391d92",
+    "lastmod": "2026-11-30"
+  },
+  "/important-question-of-the-day/light-power-of-lens-combination-case-4-marks": {
+    "sha256": "f5d7a62276ccfdceb1640428cdc18d445440f783f71fefddc77b4eada8e4da8c",
+    "lastmod": "2026-11-30"
+  },
+  "/important-question-of-the-day/magnetic-effects-solenoid-field-pattern-5-marks": {
+    "sha256": "a6416d0db35e86b4e7d6598042fee6af836a2db1a1bb21c2d55b736a89e3b521",
+    "lastmod": "2026-11-30"
+  },
+  "/important-question-of-the-day/magnetic-effects-solenoid-like-bar-magnet-1-mark": {
+    "sha256": "0a71205dcde1b0b91667302de90c9379895706fea8e15e5aae12e30841e62270",
+    "lastmod": "2026-11-30"
+  },
+  "/important-question-of-the-day/metals-electrolytic-refining-of-copper-case-4-marks": {
+    "sha256": "0718a0f924008ffedab85097e92a05508f6781fdd5603dd08690987fdbdb6c14",
+    "lastmod": "2026-11-30"
+  },
+  "/important-question-of-the-day/our-environment-energy-at-producer-level-2-marks": {
+    "sha256": "3f0d903a8e6ec35b80d440e4fb2d8e620ff3a9d3b2343a962dda2360fa9d4c59",
+    "lastmod": "2026-11-30"
   },
   "/important-question-of-the-day/pair-of-linear-equations-two-digit-number-3-marks": {
     "sha256": "0b0613150aedfa164c80a68481d2d0cbbe18b86b24c1146f46a05b533cb90868",
     "lastmod": "2026-11-28"
   },
+  "/important-question-of-the-day/polynomials-alpha-by-beta-plus-beta-by-alpha-3-marks": {
+    "sha256": "1400e38d58c2b8602b31df5e256ce43a9e401bee5efd5adaeaa0ba9aa32e0950",
+    "lastmod": "2026-11-30"
+  },
   "/important-question-of-the-day/probability-prime-on-a-die-1-mark": {
     "sha256": "25891883c60681b217923bee0d0599b90ac1e155b8a4294849ae9d9bfa0f1fbf",
     "lastmod": "2026-11-28"
+  },
+  "/important-question-of-the-day/probability-red-and-white-balls-case-4-marks": {
+    "sha256": "e18770be5a1f4030527c601c14ab75e433014409638f0d929f4c94a65fb80854",
+    "lastmod": "2026-11-30"
+  },
+  "/important-question-of-the-day/quadratic-equations-equal-roots-find-k-5-marks": {
+    "sha256": "67eb9ce76c1daee0dae219c2e9dd5e7f55a0b7b3c0e0e3e971d475d80d7be396",
+    "lastmod": "2026-11-30"
   },
   "/important-question-of-the-day/quadratic-equations-find-roots-1-mark": {
     "sha256": "3e144a7ecf11518ca2416d9ae77f7f140f3cd86dfd7440ee43c61a08d42eb1db",
     "lastmod": "2026-11-28"
   },
+  "/important-question-of-the-day/real-numbers-hcf-lcm-of-96-and-120-2-marks": {
+    "sha256": "d1c9157984621e80534546c26f246095411c66153a0190b7cbd1eaf5b0aba3dd",
+    "lastmod": "2026-11-30"
+  },
+  "/important-question-of-the-day/statistics-mean-and-median-grouped-data-5-marks": {
+    "sha256": "eac396e18af1d8aba2bd77349f63b345e9499819cbfb536d0db267c850fcc53f",
+    "lastmod": "2026-11-30"
+  },
+  "/important-question-of-the-day/surface-areas-cylinder-with-conical-cavity-5-marks": {
+    "sha256": "38796c8fbbdb741f13347d6d98726e6d11fafc02f755f372a0f6094a7942dd5d",
+    "lastmod": "2026-11-30"
+  },
+  "/important-question-of-the-day/triangles-ad-perpendicular-to-bc-prove-right-angle-5-marks": {
+    "sha256": "201a873c86408ae1dfda27c8c0e7b56e641640579aa0f6dbfb67819e9504e38b",
+    "lastmod": "2026-11-30"
+  },
+  "/important-question-of-the-day/trigonometry-bird-on-tree-case-4-marks": {
+    "sha256": "8e3550bbd50b1e5417160c358845c01c7248a4342c7c4a15a303ea3bfce214da",
+    "lastmod": "2026-11-30"
+  },
+  "/important-question-of-the-day/trigonometry-pole-shadow-sun-elevation-1-mark": {
+    "sha256": "2381beff0fb8e8981a3c5949844b377dda9211dad8463cbc256e1300306c515d",
+    "lastmod": "2026-11-30"
+  },
   "/important-question-of-the-day/trigonometry-simplify-sec-a-tan-a-1-mark": {
     "sha256": "af85667c157ce790af60fe17a971705db3d969abc38dc89210595f8c32b22edf",
     "lastmod": "2026-11-28"
+  },
+  "/important-question-of-the-day/trigonometry-tower-elevation-60-and-30-5-marks": {
+    "sha256": "697b2926965e87e0531fce6db66918328fa7695e7e1c9117a5702b96615053e5",
+    "lastmod": "2026-11-30"
   },
   "/legal/privacy": {
     "sha256": "a039345f89a525878e563c46e38492aa34c738e727bc401918e496cce050907a",

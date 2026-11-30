@@ -58,8 +58,8 @@ export const BP_WHAT_YOU_GET: ReadonlyArray<{ id: string; kicker?: string; title
   },
   {
     id: "tests",
-    title: "Graded chapter tests, full mocks and worksheets",
-    body: "Chapter tests and full board-pattern mocks, each with a scorecard by section and question type.",
+    title: "Pre-Boards Test Series, chapter tests and full mocks",
+    body: "The full Pre-Boards Test Series (180 tests) is included, plus chapter tests, board-pattern mocks and worksheets, each with a scorecard by section and question type.",
   },
   {
     id: "mi",
@@ -74,7 +74,7 @@ export const BP_WHAT_YOU_GET: ReadonlyArray<{ id: string; kicker?: string; title
   {
     id: "bank",
     title: "Every question and solution",
-    body: `Maths and Science, ${BANK_QUESTIONS_CLAIM} questions including ${BANK_CBQS_CLAIM} CBQs, valid till 28 Feb 2027.`,
+    body: `Maths and Science, ${BANK_QUESTIONS_CLAIM} questions including previous-year board questions (PYQs) and ${BANK_CBQS_CLAIM} CBQs, valid till 28 Feb 2027.`,
   },
 ];
 
