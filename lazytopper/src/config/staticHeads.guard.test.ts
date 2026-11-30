@@ -7,9 +7,11 @@ import {
   applyHead,
   escapeAttr,
   escapeText,
+  HEAD_DESCRIPTION_FLOOR,
   headForPath,
   ncertLabel,
   templateDescription,
+  topicHubDescription,
   templateTitle,
 } from "../../scripts/seo/writeStaticHeads";
 import { canonicalFor } from "./canonicalUrl";
@@ -478,10 +480,11 @@ describe("static heads — the writer refuses to no-op silently", () => {
       expect(head?.title.endsWith(` PDF (${pinnedFileCode(slug)}) | LazyTopper`), `${path} title: ${head?.title}`).toBe(true);
       expect((head?.title.length ?? 0) - " | LazyTopper".length, `${path} title over 60`).toBeLessThanOrEqual(60);
       // The description names the chapter number and code, rebuilt from the pin (not from the writer).
-      expect(head?.description).toBe(
+      // BING-FIX-1 — the lead (chapter number + code) is rebuilt from the pin, not from the writer.
+      expect(head?.description.startsWith(
         `Read NCERT Class 10 ${topic?.subject} Ch ${NCERT_CHAPTER_PIN[slug]} (${pinnedFileCode(slug)}) online, then ` +
-          `${topic?.name} notes, formulas and board questions — free.`,
-      );
+          `CBSE ${topic?.name} notes: `,
+      ), `${path} description: ${head?.description}`).toBe(true);
       expect(head?.title, `${path} shares its topic hub's title`).not.toBe(
         headForPath(`/topic-hub/${slug}`)?.title,
       );
@@ -596,11 +599,89 @@ describe("SEO-4 S2 — every notes page title and description names its NCERT ch
   it("CONTROL — a wrong chapter number is caught", () => {
     const head = headForPath("/notes/trigonometry");
     expect(head?.description.includes(" Ch 9 ")).toBe(false);
-    expect(head?.description.startsWith("Read NCERT Class 10 Maths Ch 8 (jemh108) online, then Trigonometry notes")).toBe(true);
+    expect(head?.description.startsWith("Read NCERT Class 10 Maths Ch 8 (jemh108) online, then CBSE Trigonometry notes")).toBe(true);
     expect(head?.title).toBe("Trigonometry Class 10 Notes + NCERT PDF (jemh108) | LazyTopper");
   });
 
   it("ncertLabel throws for a slug with no spec, rather than dropping the chapter", () => {
     expect(() => ncertLabel("does-not-exist")).toThrow(/no note spec/);
+  });
+});
+
+/**
+ * BING-FIX-1 (owner-approved 30 Nov 2026) — Bing Webmaster flagged "Meta descriptions too
+ * short" on /topic-hub/{chemical-reactions-and-equations, trigonometry, heredity,
+ * pair-of-linear-equations, areas-related-to-circles} and /notes/metals-and-non-metals. The
+ * topic hubs carried the bare blurb (29–94 characters); the notes line ran 106–119. Every
+ * topic-hub and notes description is now 120–155 rendered characters, and every claim in it
+ * is checked against the COMMITTED prerender of that page, so the copy cannot promise a
+ * section the page does not render.
+ */
+describe("BING-FIX-1 — topic-hub and notes descriptions are 120–155 characters and say only what the page has", () => {
+  const ROOT = process.cwd(); // vitest runs with cwd = lazytopper/
+  const topics = allDesktopTopics();
+  const len = (v: string) => [...v].length;
+
+  it("names its subject on every run", () => {
+    // eslint-disable-next-line no-console
+    console.log(`BING_FIX_SCOPE: topics=${topics.length} floor=${HEAD_DESCRIPTION_FLOOR} cap=155`);
+    expect(topics.length).toBe(26);
+    expect(HEAD_DESCRIPTION_FLOOR).toBe(120);
+  });
+
+  it.each(topics.map((t) => [t.slug]))("/topic-hub/%s and /notes/%s: 120–155, not the bare blurb, never \"free\"", (slug) => {
+    const topic = topics.find((t) => t.slug === slug)!;
+    for (const path of [`/topic-hub/${slug}`, `/notes/${slug}`]) {
+      const d = headForPath(path)!.description;
+      expect(len(d), `${path}: ${d}`).toBeGreaterThanOrEqual(120);
+      expect(len(d), `${path}: ${d}`).toBeLessThanOrEqual(155);
+      expect(d).not.toBe(topic.blurb);
+      expect(d).not.toMatch(/\bfree\b/i);
+      expect(d).toContain("CBSE");
+      expect(d).toContain("Class 10");
+      expect(d).toContain(topic.name);
+    }
+  });
+
+  it.each(topics.map((t) => [t.slug]))("%s: every section the descriptions name is in the committed prerender", (slug) => {
+    for (const variant of ["", "__desktop"]) {
+      const hub = readFileSync(join(ROOT, "prerendered", variant, "topic-hub", `${slug}.html`), "utf8");
+      // "board concepts with (their) marks" / "examiner's tips" / "notes" / "practice" / "worksheet" / "chapter test"
+      for (const marker of ["Learn the ", "Examiner", "formulae · proofs", "Practise", "Worksheet", "Chapter test"]) {
+        expect(hub, `${variant || "mobile"} /topic-hub/${slug} lacks "${marker}"`).toContain(marker);
+      }
+      const notes = readFileSync(join(ROOT, "prerendered", variant, "notes", `${slug}.html`), "utf8");
+      // "what the board asks" / "formulae" / "competency-based questions"
+      for (const marker of ["What the board actually asks", "Formulae", "Competency-based questions"]) {
+        expect(notes, `${variant || "mobile"} /notes/${slug} lacks "${marker}"`).toContain(marker);
+      }
+    }
+  });
+
+  it("pins the six Bing-flagged pages verbatim", () => {
+    const hubTail = "board concepts with their marks, examiner's tips, notes, practice, a worksheet and a chapter test.";
+    expect(headForPath("/topic-hub/chemical-reactions-and-equations")!.description).toBe(
+      `Chemical Reactions & Equations, CBSE Class 10 Science: ${hubTail}`,
+    );
+    expect(headForPath("/topic-hub/trigonometry")!.description).toBe(`Trigonometry, CBSE Class 10 Maths: ${hubTail}`);
+    expect(headForPath("/topic-hub/heredity")!.description).toBe(`Heredity, CBSE Class 10 Science: ${hubTail}`);
+    expect(headForPath("/topic-hub/pair-of-linear-equations")!.description).toBe(
+      `Pair of Linear Equations, CBSE Class 10 Maths: ${hubTail}`,
+    );
+    expect(headForPath("/topic-hub/areas-related-to-circles")!.description).toBe(
+      "Areas Related to Circles, CBSE Class 10 Maths: Area of sectors and segments. " +
+        "Board concepts with marks, examiner's tips, practice and a chapter test.",
+    );
+    expect(headForPath("/notes/metals-and-non-metals")!.description).toBe(
+      "Read NCERT Class 10 Science Ch 3 (jesc103) online, then CBSE Metals & Non-metals notes: " +
+        "what the board asks, formulae and competency-based questions.",
+    );
+  });
+
+  it("CONTROL — the ladder throws rather than ship a stub under the floor or a line over the cap", () => {
+    const tiny = { slug: "x", name: "X", subject: "Maths", blurb: "Short." };
+    expect(() => topicHubDescription(tiny)).toThrow(/under the 120 floor/);
+    const huge = { slug: "y", name: "Y".repeat(80), subject: "Maths", blurb: "Short." };
+    expect(() => topicHubDescription(huge)).toThrow(/155 cap/);
   });
 });

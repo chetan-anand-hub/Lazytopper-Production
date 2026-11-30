@@ -115,11 +115,16 @@ describe("SEO-NOTES-LINK-2 — notes titles carry the NCERT file code", () => {
     // the hand-written CODE_PIN and the topic name, never from the writer.
     expect(head.title).toBe(expectedNotesTitle(topic.name, CODE_PIN[slug]));
     expect(head.title.length - TITLE_SUFFIX.length).toBeLessThanOrEqual(60);
-    expect(head.description).toBe(
+    // BING-FIX-1 — rebuilt here from the pins, never from the writer: the richer rung when it fits
+    // the 155 cap, else the shorter one; never "free"; always 120–155 (Bing: "too short").
+    const lead =
       `Read NCERT Class 10 ${topic.subject} Ch ${pinnedChapter(slug)} (${CODE_PIN[slug]}) online, then ` +
-        `${topic.name} notes, formulas and board questions — free.`,
-    );
-    expect(head.description.length).toBeLessThanOrEqual(155);
+      `CBSE ${topic.name} notes:`;
+    const rich = `${lead} what the board asks, formulae and competency-based questions.`;
+    expect(head.description).toBe([...rich].length <= 155 ? rich : `${lead} formulae and competency-based questions.`);
+    expect([...head.description].length).toBeLessThanOrEqual(155);
+    expect([...head.description].length).toBeGreaterThanOrEqual(120);
+    expect(head.description).not.toMatch(/\bfree\b/i);
   });
 
   it("pins sample titles verbatim (Maths + Science) and logs every chapter's visible title length", () => {
@@ -130,7 +135,7 @@ describe("SEO-NOTES-LINK-2 — notes titles carry the NCERT file code", () => {
     expect(headForPath("/notes/electricity")!.title).toBe("Electricity Class 10 Notes + NCERT PDF (jesc111) | LazyTopper");
     expect(headForPath("/notes/real-numbers")!.title).toBe("Real Numbers Class 10 Notes + NCERT PDF (jemh101) | LazyTopper");
     expect(headForPath("/notes/electricity")!.description).toBe(
-      "Read NCERT Class 10 Science Ch 11 (jesc111) online, then Electricity notes, formulas and board questions — free.",
+      "Read NCERT Class 10 Science Ch 11 (jesc111) online, then CBSE Electricity notes: what the board asks, formulae and competency-based questions.",
     );
     const lengths = notes.map((p) => {
       const t = headForPath(p)!.title;
