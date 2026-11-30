@@ -89,8 +89,14 @@ describe("PacksPage", () => {
     page();
     // PACKS-TIDY-2: ONE h1 names the product (the ads' words); the old h1 is the hero sentence right under it.
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Class 10 Mock Tests, Chapter-wise Question Bank & PYQs");
-    expect(document.querySelector(".lt-pk-hero__line")?.textContent).toBe("Board-pattern practice papers, worksheets and important questions for CBSE 2027, each with step-by-step explanations and CBSE step marking.");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Class 10 Sample Papers, Important Questions & Practice Papers 2026-27");
+    expect(document.querySelector(".lt-pk-hero__line")?.textContent).toBe("Chapter-wise PYQs, worksheets, pre-board papers and extra questions for CBSE Class 10 Maths and Science, with step-by-step worked solutions and CBSE step marking.");
+    // LP-KEYWORD-COPY-1: the searchers' phrases (Google Ads, 30 Nov) are in the visible H1 + hero line; the ad-landing banned words are not.
+    const heroText = `${screen.getByRole("heading", { level: 1 }).textContent} ${document.querySelector(".lt-pk-hero__line")?.textContent}`;
+    for (const phrase of ["Sample Papers", "Important Questions", "Practice Papers", "2026-27", "PYQs", "worksheets", "pre-board papers", "extra questions"]) {
+      expect(heroText, phrase).toContain(phrase);
+    }
+    expect(heroText.replace(/worked solutions/gi, "")).not.toMatch(/\b(answers?|answer key|solutions?|hack|trick|crack|leak)\b/i);
     // A2: the H1 is three fixed lines (one height in every font); joined they are the heading's text, word for word.
     expect(PACKS_H1_LINES.join("")).toBe(PACKS_H1);
     expect(document.querySelectorAll("h1 .lt-pk-hero__l")).toHaveLength(3);

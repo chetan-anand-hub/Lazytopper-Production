@@ -49,6 +49,14 @@ export const ISLAND_PATH_PREFIXES: readonly string[] = [
   // TS-PAGE-2 (owner 18 Nov: "as fast as our best pages, for Google Ads landing-page rank"): the Test Series sales page, served
   // exactly like /board-pass (idle upgrade below: its Buy, prices, tabs/accordions and signed-in progress are the app's).
   "/test-series",
+  // SPEED-SEO-ISLANDS-1 (owner 30 Nov: "improve ad rank of every page of our product"): the five SEO landing pages (SEO-PAGES-1, CC27-SITE-1)
+  // served exactly like /packs. Four carry a Buy (SeoBuyCta: the app adds the ad ids to its href) and pack prices, so they idle-upgrade;
+  // /cbse-marking-scheme-class-10 sells nothing (links, native <details>, a table), so it upgrades like the content pages (tap, peek, footer).
+  "/mock-test-class-10",
+  "/question-bank-class-10",
+  "/sample-paper-class-10",
+  "/cbse-marking-scheme-class-10",
+  "/class-10-crash-course-2027",
 ];
 
 /**
@@ -56,7 +64,18 @@ export const ISLAND_PATH_PREFIXES: readonly string[] = [
  * waiting for a tap or a scroll: the app owns the pack events (pack_view, pack_checkout, guest_pay_*) and the offer
  * strip, and a visitor who read the page and left without touching it must still be counted.
  */
-export const IDLE_UPGRADE_PATHS: readonly string[] = ["/packs", "/board-pass", "/cbq-packs", "/for-parents", "/test-series"];
+export const IDLE_UPGRADE_PATHS: readonly string[] = [
+  "/packs",
+  "/board-pass",
+  "/cbq-packs",
+  "/for-parents",
+  "/test-series",
+  // SPEED-SEO-ISLANDS-1: the four SEO landings with a hero Buy + pack price lines (SeoBuyCta / SeoPriceLine). NOT /cbse-marking-scheme-class-10.
+  "/mock-test-class-10",
+  "/question-bank-class-10",
+  "/sample-paper-class-10",
+  "/class-10-crash-course-2027",
+];
 /** The idle wait (requestIdleCallback timeout, ms) after `load` (SPEED-PACKS-3 round 3: 200, so the app-rendered Buy buttons appear soon) before an idle-upgrade page loads the app. */
 export const IDLE_UPGRADE_TIMEOUT_MS = 200;
 
