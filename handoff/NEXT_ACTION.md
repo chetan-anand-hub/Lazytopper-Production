@@ -1,3 +1,12 @@
+## 2026-11-30b (daily, second block; covers IST merges 30 Nov 19:00 to 22:00, i.e. 13:30 to 16:30 UTC 30 Nov; written 30 Nov night IST) - #1940 - #1941 - #1942 - #1944 - #1943 - #1945 - #1946
+
+*(The owner items of every block below stand.)* Trunk at writing: **`3b751ee1`** (`#1946`).
+
+1. **With the owner at the laptop:** Kindle Create, then KDP upload of the two Crash Course 2027 books (₹249, DRM on, no Select, sources page included). Add Kindle link pages inside the two CBQ books and re-upload them. Put the 5 tagged buying-page links in the bios or pinned posts of WhatsApp, Discord, Instagram, Facebook, X and LinkedIn.
+2. Recheck Tracxn. When its public page is live, add it to `SAME_AS`, `index.html` and the guard, as in `#1946`.
+3. Fix the F6S software-listing plan label, which is cut off at "one-t". Retry DIKSHA.
+4. Watch the 1 Dec 07:30 IST Telegram post and its 07:41 WhatsApp/Discord copy.
+
 ## 2026-11-29/30 (daily; covers IST merges 29 Nov 06:41 to 30 Nov 18:15, i.e. 01:11 UTC 29 Nov to 12:45 UTC 30 Nov; written 30 Nov evening IST) - #1928 - #1931 - #1936 - #1935 - #1937 - #1938
 
 *(The owner items of every block below stand, except where this block narrows them.)* Trunk at writing: **`0d6be7e8`** (`#1938`) [git: `git ls-remote origin base/approved-thru-437`].

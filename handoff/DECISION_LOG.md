@@ -1,3 +1,13 @@
+## 2026-11-30b (daily, second block; covers IST merges 30 Nov 19:00 to 22:00, i.e. 13:30 to 16:30 UTC 30 Nov; written 30 Nov night IST) - #1940 - #1941 - #1942 - #1944 - #1943 - #1945 - #1946: DECISIONS AND RULINGS
+
+> **SCOPE.** No D number is minted. **[owner]** rulings with IST time; the rest **[coordinator]**.
+
+- [owner 19:12] /board-pass names the Test Series and PYQs (`#1942`). Reason: Board Pass buyers did not see that the Test Series is included.
+- [owner 20:26] AI-VISIBILITY-2 goes live (`#1943`); the Bing fixes are done as a small PR (`#1945`); listings gaps are fixed; every channel points at the same 5 buying pages with tracking tags. Reason: marketing channels must reinforce each other toward purchase.
+- [owner 21:26] Crash Course 2027 goes on Kindle as is, with sources cited (as for the CBQ books), at ₹249. [coordinator] added a sources-and-credits page because KDP rejects freely available copyrighted content not supplied by its owner.
+- [coordinator] `#1945` merged after a failed-jobs re-run, because the failing test is unrelated to SEO heads and pins its own clock. Logged as `[FU-FLAKY-TRIAL-TUTOR-SUMMARY]`.
+- [coordinator] Tracxn left out of `#1946` because its page is a 404, and an identity claim should point at a live page.
+
 ## 2026-11-29/30 (daily; covers IST merges 29 Nov 06:41 to 30 Nov 18:15, i.e. 01:11 UTC 29 Nov to 12:45 UTC 30 Nov; written 30 Nov evening IST) - #1928 - #1931 - #1936 - #1935 - #1937 - #1938: DECISIONS AND RULINGS (RECORDED UNDER CLAUDE.md section 10)
 
 > **SCOPE.** No D number is minted. Rulings are the owner's **[owner]** with the date and IST time given; the rest are the cofounder's calls under them **[coordinator]**.

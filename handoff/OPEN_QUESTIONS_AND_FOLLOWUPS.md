@@ -23,6 +23,14 @@ The check is cheap and should be standing: for every `[FU-...]` referenced anywh
 **3 · Do not rewrite a dated entry to match today's facts.** Record the correction in the current section and leave the old entry as written — it was true on its date, and a log that is silently updated stops being evidence of what was known when. See `[FU-COMMIT-SUBJECT-AT]`, corrected from three instances to four in the 2026-07-26 section rather than edited in place.
 
 
+## 2026-11-30b (daily, second block; covers IST merges 30 Nov 19:00 to 22:00, i.e. 13:30 to 16:30 UTC 30 Nov; written 30 Nov night IST) - #1940 - #1941 - #1942 - #1944 - #1943 - #1945 - #1946 FOLLOW-UPS
+
+- `[FU-FLAKY-TRIAL-TUTOR-SUMMARY]` OPEN. `src/components/tutorSticky/TrialTutorSummary.test.tsx`, "shows the real counts and the Board Pass offer on the last trial days": the `trial_summary_shown` spy was not called on `#1945`'s first run, then passed on a failed-jobs re-run. The test sets fake Date timers, so the failure is not caused by the calendar date. Investigate before it blocks a money PR.
+- `[FU-SAMEAS-TRACXN]` OPEN. Add Tracxn to `SAME_AS` when its public company page resolves (404 on 30 Nov).
+- `[FU-KINDLE-CC27-UPLOAD]` OPEN. Owner KDP upload of the two Crash Course 2027 books (files in `Downloads\LT_kindle\cc27\`), then Amazon badges on the crash-course page.
+- `[FU-CHANNEL-BIOS-BUY-LINKS]` OPEN. Tagged buying-page links still missing from WhatsApp, Discord, Instagram, Facebook, X and LinkedIn (owner logins needed). YouTube and Telegram are done.
+- `[FU-ALT-EMPTY-BRAND-LOGO]` OPEN, owner decision. Bing flagged images without alt text. The only empty `alt=""` is on decorative logos inside globally forbidden files; changing it needs owner scope.
+
 ## 2026-11-29/30 (daily; covers IST merges 29 Nov 06:41 to 30 Nov 18:15, i.e. 01:11 UTC 29 Nov to 12:45 UTC 30 Nov; written 30 Nov evening IST) - #1928 - #1931 - #1936 - #1935 - #1937 - #1938 FOLLOW-UPS (recorded by the docs builder under CLAUDE.md section 10)
 
 **Status of existing entries.** `[FU-CC27-SITE-1928]`: `#1928` is MERGED (29 Nov 06:41 IST); it stays OPEN only for the owner's upload of the 29 files and the live downloads. `[FU-28-29NOV-LIVE-VERIFIES]` stays OPEN (the `#1925` check is now due: the cutover has passed).
