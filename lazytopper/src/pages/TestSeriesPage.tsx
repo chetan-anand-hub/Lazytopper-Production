@@ -28,7 +28,7 @@ import PayReturnResume from "../components/payReturn/PayReturnResume";
 import { isParentPayFirstDisabled, trackParentForward } from "../components/payRescue/parentForward";
 import TestSeriesPaperPicker from "../components/testSeries/TestSeriesPaperPicker";
 import TsFreeSamplePicker, { tsFreePickerOn } from "../components/testSeries/TsFreeSamplePicker";
-import { TEST_SERIES_CHECKS_EXPLAINER, TEST_SERIES_VALIDITY_LONG, TEST_SERIES_WRITTEN_SECTIONS } from "../lib/packs/packLabels";
+import { TEST_SERIES_CHECKS_EXPLAINER, TEST_SERIES_VALIDITY, TEST_SERIES_VALIDITY_LONG, TEST_SERIES_WRITTEN_SECTIONS } from "../lib/packs/packLabels";
 import {
   TEST_SERIES_BUY_FROM_PATH,
   TEST_SERIES_NAME,
@@ -166,6 +166,29 @@ function shareErrorName(e: unknown): string {
 const TESTS_ANCHOR = "ts-tests";
 /** TS-HERO-1 (owner, 23 Nov 2026): the three steps under the headline. "Try one test free" = one free test (seriesAccess FREE_TESTS_ALLOWED); TS-FREE-CHECK-1: its written answers are marked too (testSeriesFreeCopy). */
 const TS_HERO_STEPS: readonly string[] = ["Take the test", "Upload your answer sheet", "See marks for every step and where you lost them"];
+
+/**
+ * AI-VISIBILITY-2 (30 Nov 2026) - "how to choose a Class 10 test series", answer-first in the searcher's words, so an assistant asked
+ * "best CBSE Class 10 test series 2027" can quote this page. Honest points the series meets; no competitor named, no "best" claim
+ * about ourselves, no rupee figure (static markup is number-free; the price is on the page from the pack helpers). The competency
+ * share is the full-length papers' own (samplePaperFacts.json: 40-41 of 80 marks per paper).
+ */
+export const TS_CHOOSE_H2 = "How to choose a CBSE Class 10 test series for 2027";
+export const TS_CHOOSE_LEDE =
+  "Looking for the best CBSE Class 10 test series for 2027? Check five things before you pay: the papers follow the 2026-27 board pattern, about half the marks are competency-based, written answers are marked step by step, you see where each mark was lost, and the price is clear and paid once.";
+export const TS_CHOOSE_POINTS: readonly { readonly title: string; readonly body: string }[] = [
+  { title: "Board pattern", body: "Every full-length test is an 80-mark paper in Sections A to E, the same sections and marks as the board paper." },
+  { title: "Competency-based share", body: "About half the marks in each full-length test are competency-based questions (CBQs), as in the 2026-27 pattern." },
+  { title: "Step marking", body: "You write on paper and upload a photo; every written answer is marked step by step, the way a CBSE examiner marks." },
+  { title: "Where the marks went", body: "Your scorecard and your graded answer sheet show where each mark was lost." },
+  { title: "Price", body: `One payment, ${TEST_SERIES_VALIDITY}. Nothing renews.` },
+];
+export function tsChooseFaq(total: number, chapterTests: number, fullMocks: number): { q: string; a: string } {
+  return {
+    q: "Which is the best CBSE Class 10 test series for 2027?",
+    a: `The one whose papers match the board paper and whose written answers are marked the way the board marks them. Check that the full-length papers follow the 2026-27 pattern (80 marks, Sections A to E, about half competency-based), that written answers are marked step by step, that you see where each mark was lost, and that the price is a one-time payment. LazyTopper's Pre-Boards Test Series does all of these for Class 10 Maths and Science: ${total} tests (${chapterTests} chapter tests and ${fullMocks} full-length tests), ${TEST_SERIES_VALIDITY}, and it is also included in the Board Pass.`,
+  };
+}
 
 function istToday(now: Date): string {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
@@ -739,8 +762,22 @@ export default function TestSeriesPage() {
                 </div>
               </section>
 
+              <section className="lt-sp__w lt-ts-sec" aria-labelledby="ts-choose-h" data-testid="ts-choose">
+                <h2 id="ts-choose-h" className="lt-sp-h2">
+                  {TS_CHOOSE_H2}
+                </h2>
+                <p className="lt-sp-lede">{TS_CHOOSE_LEDE}</p>
+                <ul className="lt-ts-how__list">
+                  {TS_CHOOSE_POINTS.map((p) => (
+                    <li key={p.title}>
+                      <strong>{p.title}:</strong> {p.body}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
               <div className="lt-sp__w lt-ts-sec">
-                <SalesFaq items={[fairUseFaq()]} headingId="ts-faq-h" testId="ts-faq" />
+                <SalesFaq items={[tsChooseFaq(totals.total, totals.chapterTests, totals.fullMocks), fairUseFaq()]} headingId="ts-faq-h" testId="ts-faq" />
               </div>
 
               {schedule && (

@@ -33,8 +33,14 @@ import {
   FP_CBQ_LINK,
   FP_CHIPS,
   FP_EYEBROW,
+  FP_FAQ_CHECK_PREP_A,
+  FP_FAQ_CHECK_PREP_Q,
   FP_FAQ_SIGNIN_A,
   FP_FAQ_SIGNIN_Q,
+  FP_FAQ_TEST_SERIES_A_LEAD,
+  FP_FAQ_TEST_SERIES_A_TAIL,
+  FP_FAQ_TEST_SERIES_LINK,
+  FP_FAQ_TEST_SERIES_Q,
   FP_FOUNDER_ALT,
   FP_FOUNDER_EYEBROW,
   FP_FOUNDER_LINE,
@@ -116,6 +122,8 @@ export const PRICING_TO = withParentFlag("/pricing");
 export const CBSE_PAGE_TO = withParentFlag(`/cbse/class-10?returnTo=${encodeURIComponent("/for-parents")}`);
 /** The CBQ pack's own page. */
 export const CBQ_PACKS_TO = "/cbq-packs";
+/** AI-VISIBILITY-2 - the parent FAQ's Test Series link (a plain public path, like CBQ_PACKS_TO). */
+export const TEST_SERIES_TO = "/test-series";
 
 export const PAY_LABEL = "Pay for my child";
 export const PAY_HELP_LABEL = "Questions? WhatsApp us";
@@ -460,6 +468,27 @@ export default function ForParentsPage() {
 
         <section aria-labelledby="fp-faq" className="lt-fp__faq" data-testid="fp-faq">
           <h2 id="fp-faq" className="lt-fp__h2">Questions parents ask</h2>
+          {/* AI-VISIBILITY-2 (30 Nov 2026): the two questions parents ask assistants, answered first. */}
+          <details>
+            <summary>{FP_FAQ_CHECK_PREP_Q}</summary>
+            <p>
+              {FP_FAQ_CHECK_PREP_A}{" "}
+              <Link to={FREE_CHECK_TO} data-testid="fp-faq-free-check">
+                Check one answer free
+              </Link>
+              .
+            </p>
+          </details>
+          <details>
+            <summary>{FP_FAQ_TEST_SERIES_Q}</summary>
+            <p>
+              {FP_FAQ_TEST_SERIES_A_LEAD} {FP_FAQ_TEST_SERIES_A_TAIL}{" "}
+              <Link to={TEST_SERIES_TO} data-testid="fp-faq-test-series">
+                {FP_FAQ_TEST_SERIES_LINK}
+              </Link>
+              .
+            </p>
+          </details>
           <details>
             <summary>Does it follow the CBSE syllabus?</summary>
             <p>
