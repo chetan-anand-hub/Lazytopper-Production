@@ -116,7 +116,7 @@ export function fairUseFaq(topupsOn: boolean = import.meta.env?.VITE_TOPUP_LIVE 
 
 export const CBQ_EYEBROW = "CBQ PACKS · CBSE CLASS 10 · BOARDS 2027";
 export const CBQ_H1 = "CBQ Packs: competency-based questions for Class 10 Maths and Science";
-export const CBQ_LEDE = "Half your board paper is competency-based. Practise every type on paper.";
+export const CBQ_LEDE = "Half your board paper is competency-based. Case study and case based questions, chapter-wise CBQs for the 2027 boards, to practise on paper.";
 export const CBQ_TILES: ReadonlyArray<{ id: string; figure: string; label: string }> = [
   { id: "subject", figure: CBQ_SUBJECT_CLAIM, label: "in each subject pack" },
   { id: "chapter", figure: CBQ_CHAPTER_CLAIM, label: "chapter-wise and topic-wise" },
