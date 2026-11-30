@@ -1,3 +1,10 @@
+## 2026-11-30b (daily, second block; covers IST merges 30 Nov 19:00 to 22:00, i.e. 13:30 to 16:30 UTC 30 Nov; written 30 Nov night IST) - #1940 - #1941 - #1942 - #1944 - #1943 - #1945 - #1946 - MERGED
+
+- DONE, AI visibility: `#1940` AI-ANSWER-PAGES-1, `#1941` LLMS-BP-INCLUDES-1 and `#1943` AI-VISIBILITY-2 make llms.txt and the pages answer-first.
+- DONE, sales copy: `#1942` BP-INCLUDES-LINE-1.
+- DONE, SEO: `#1944` SEO-DAILY-3 (December daily questions) and `#1945` BING-FIX-1 (meta descriptions 120-155 characters).
+- DONE, identity: `#1946` SAMEAS-2 (F6S and Product Hunt).
+
 ## 2026-11-29/30 (daily; covers IST merges 29 Nov 06:41 to 30 Nov 18:15, i.e. 01:11 UTC 29 Nov to 12:45 UTC 30 Nov; written 30 Nov evening IST) - #1928 - #1931 - #1936 - #1935 - #1937 - #1938 - MERGED
 
 - DONE, crash course. `#1928` (`9e18f075`) CC27-SITE-1 (bonus ladder, rows, chips, landing page); `#1938` (`0d6be7e8`) CC27-FREE-SCIENCE-1 (free Science sample + buy ladder). Closes the "in progress" line of the previous block for `#1928`. Live downloads owed.

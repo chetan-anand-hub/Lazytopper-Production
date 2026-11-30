@@ -1,3 +1,11 @@
+## 2026-11-30b (daily, second block; covers IST merges 30 Nov 19:00 to 22:00, i.e. 13:30 to 16:30 UTC 30 Nov; written 30 Nov night IST) - #1940 - #1941 - #1942 - #1944 - #1943 - #1945 - #1946 (trunk `3b751ee1`)
+
+**PROVENANCE.** Merge SHAs and times [git: REST `pulls/<N>`]. Everything else is from this cofounder session [coordinator].
+
+- Merged: `#1940` (e18395ff), `#1941` (73dba839), `#1942` (a945829e), `#1944` (2bc35073), `#1943` (63f4031b), `#1945` (6d979ce3), `#1946` (3b751ee1). All CI green; `#1945` needed a failed-jobs re-run.
+- Off-repo: YouTube description and channel links; Telegram pin and December schedule; GA4 AI channel group; F6S profile; Product Hunt confirmed; Crash Course 2027 Kindle files prepared.
+- Owed with the owner at the laptop: KDP upload, Kindle links in the CBQ books, bios on the other channels.
+
 ## 2026-11-29/30 (daily; covers IST merges 29 Nov 06:41 to 30 Nov 18:15, i.e. 01:11 UTC 29 Nov to 12:45 UTC 30 Nov; written 30 Nov evening IST) - #1928 - #1931 - #1936 - #1935 - #1937 - #1938 (trunk `0d6be7e8`)
 
 **PROVENANCE.** *(Merge SHAs and times [git: REST `pulls/<N>` `merged_at`; IST = UTC + 5:30]. Everything else: this cofounder session [coordinator]; owner messages quoted by IST time.)*

@@ -1,3 +1,16 @@
+> **2026-11-30b (daily, second block; covers IST merges 30 Nov 19:00 to 22:00, i.e. 13:30 to 16:30 UTC 30 Nov; written 30 Nov night IST) - #1940 - #1941 - #1942 - #1944 - #1943 - #1945 - #1946 (CLAUDE.md section 10).**
+
+| surface | what moved (PR) | state | owed |
+|---|---|---|---|
+| /check-your-answer | answer-first copy, FAQ 8 (`#1940`, `#1943`) | live | none |
+| /board-pass | Test Series and PYQs named (`#1942`) | live | none |
+| /test-series, /mock-test-class-10, /class-10-crash-course-2027, /for-parents, /contact | answer-first copy (`#1943`) | live | none |
+| Important Question of the Day pages | #16-#46 (`#1944`) | live | none |
+| topic hubs, notes | meta descriptions 120-155 characters (`#1945`) | live | none |
+| shell JSON-LD | sameAs + F6S, Product Hunt (`#1946`) | live | Tracxn later |
+
+No grading surface moved. No scope discovered.
+
 > **2026-11-29/30 (daily; covers IST merges 29 Nov 06:41 to 30 Nov 18:15, i.e. 01:11 UTC 29 Nov to 12:45 UTC 30 Nov; written 30 Nov evening IST) - #1928 - #1931 - #1936 - #1935 - #1937 - #1938 (CLAUDE.md section 10).** Merge SHAs and times [git]; rulings and live reads [owner; coordinator]. Scope discovered: none. **Grading surfaces moved: none** (no prompt, mark, mistake type or objective clamp changed on Answer Checker single / multi, Worksheet, Chapter Test, Full Mock or Quick Practice).
 
 | surface | what moved (PR) | state | owed |
