@@ -411,7 +411,7 @@ export function headForPath(path: string): PageHead | null {
       // entries — and no notes surface. Titling it "Notes" would promise a page
       // that is not there, which is the search-result equivalent of fake data.
       title: `${topic.name} — CBSE Class 10 ${topic.subject} | LazyTopper`,
-      description: topic.blurb,
+      description: topicHubDescription(topic),
     };
   }
 
@@ -432,15 +432,7 @@ export function headForPath(path: string): PageHead | null {
     // (NCERT-ENTRY-1, #1184, Note.tsx) and the official ncert.nic.in PDF (SEO-LLM-1); both are
     // pinned per page by notesHeads.guard / llmSurfaces.guard.
     const code = ncertFileCode(slug);
-    const description =
-      `Read NCERT Class 10 ${topic.subject} Ch ${ncertChapterNo(slug)} (${code}) online, then ` +
-      `${topic.name} notes, formulas and board questions — free.`;
-    if (description.length > NOTES_DESCRIPTION_CAP) {
-      throw new Error(
-        `writeStaticHeads: ${path} description is ${description.length} characters, over the ` +
-          `${NOTES_DESCRIPTION_CAP} cap (owner: shorter text, never a cap exception).`,
-      );
-    }
+    const description = notesDescription(topic, ncertChapterNo(slug), code);
     return { title: notesTitle(topic.name, code), description };
   }
 
@@ -449,6 +441,75 @@ export function headForPath(path: string): PageHead | null {
 
 /** The description cap `domain.guard` / `staticHeads.guard` hold every page to. */
 const NOTES_DESCRIPTION_CAP = 155;
+
+/**
+ * BING-FIX-1 (owner-approved 30 Nov 2026) — the floor under every topic-hub and notes
+ * description. Bing Webmaster flagged "Meta descriptions too short" on pages whose
+ * description was the bare topic blurb (29–94 characters) or the short notes line
+ * (106–119). Every description is now 120–155 rendered characters; a ladder that cannot
+ * reach the floor THROWS, so a new chapter cannot quietly ship a stub.
+ */
+export const HEAD_DESCRIPTION_FLOOR = 120;
+
+/** Rendered length in code points (an em-dash or `√` is one character, as a SERP shows it). */
+function descriptionLength(value: string): number {
+  return [...value].length;
+}
+
+/**
+ * First rung of a ladder that fits the 155 cap, checked against the 120 floor. The ladder
+ * is ordered richest-first, so a short chapter name keeps the most detail and a long one
+ * steps down deterministically — never an ellipsis, never a cut word.
+ */
+function firstFittingDescription(path: string, ladder: readonly string[]): string {
+  const fit = ladder.find((candidate) => descriptionLength(candidate) <= NOTES_DESCRIPTION_CAP);
+  if (!fit) {
+    throw new Error(
+      `writeStaticHeads: no description for ${path} fits the ${NOTES_DESCRIPTION_CAP} cap ` +
+        `(owner: shorter text, never a cap exception).`,
+    );
+  }
+  if (descriptionLength(fit) < HEAD_DESCRIPTION_FLOOR) {
+    throw new Error(
+      `writeStaticHeads: ${path} description is ${descriptionLength(fit)} characters, under the ` +
+        `${HEAD_DESCRIPTION_FLOOR} floor (Bing: "Meta descriptions too short").`,
+    );
+  }
+  return fit;
+}
+
+type TopicForHead = { slug: string; name: string; subject: string; blurb: string };
+
+/**
+ * BING-FIX-1 — the `/topic-hub/<slug>` description. Factual to what the hub renders on
+ * EVERY chapter (pinned by staticHeads.guard against the committed prerenders): the
+ * chapter's board concepts each with its marks band, the examiner's tips, the Notes entry,
+ * per-concept practice, and the Worksheet + Chapter test buttons. It never says "notes"
+ * as the page's own content type — the title stays "<Topic> — CBSE Class 10 <Subject>".
+ */
+export function topicHubDescription(topic: TopicForHead): string {
+  const blurb = topic.blurb.trim().replace(/\.?$/, ".");
+  const lead = `${topic.name}, CBSE Class 10 ${topic.subject}:`;
+  return firstFittingDescription(`/topic-hub/${topic.slug}`, [
+    `${lead} ${blurb} Board concepts with marks, examiner's tips, practice and a chapter test.`,
+    `${lead} board concepts with their marks, examiner's tips, notes, practice, a worksheet and a chapter test.`,
+    `${lead} board concepts with marks, examiner's tips, notes, practice and a chapter test.`,
+  ]);
+}
+
+/**
+ * BING-FIX-1 — the `/notes/<slug>` description. Keeps the NCERT chapter number and file
+ * code (llmSurfaces.guard requires the code in the description) and names what every
+ * notes page renders: "What the board actually asks", Formulae & Tricks and
+ * Competency-based questions.
+ */
+export function notesDescription(topic: TopicForHead, chapterNo: number, code: string): string {
+  const lead = `Read NCERT Class 10 ${topic.subject} Ch ${chapterNo} (${code}) online, then CBSE ${topic.name} notes:`;
+  return firstFittingDescription(`/notes/${topic.slug}`, [
+    `${lead} what the board asks, formulae and competency-based questions.`,
+    `${lead} formulae and competency-based questions.`,
+  ]);
+}
 
 /** NOTES-TITLE-NCERT-1 — the most characters a notes title may show before " | LazyTopper". */
 export const NOTES_TITLE_VISIBLE_CAP = 60;

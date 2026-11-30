@@ -125,7 +125,7 @@ describe("SEO-LLM-1 — every notes page offers the official NCERT chapter PDF, 
     // NOTES-TITLE-NCERT-1 — the shipped head shape: the code in parentheses in both.
     const head = {
       title: "Areas Related to Circles Class 10 Notes + NCERT PDF (jemh111) | LazyTopper",
-      description: "Read NCERT Class 10 Maths Ch 11 (jemh111) online, then Areas Related to Circles notes, formulas and board questions — free.",
+      description: "Read NCERT Class 10 Maths Ch 11 (jemh111) online, then CBSE Areas Related to Circles notes: what the board asks, formulae and competency-based questions.",
     };
     const good =
       '<a href="https://ncert.nic.in/textbook/pdf/jemh111.pdf" target="_blank" rel="noopener">Official NCERT chapter PDF (jemh111) — ncert.nic.in</a>';
