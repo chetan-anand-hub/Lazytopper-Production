@@ -44,7 +44,7 @@ describe("/check-your-answer — the page renders, signed out, with one way into
   it("names the page in its h1 and sends both CTAs to /check-improve", () => {
     renderPage();
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
-      "How CBSE examiners mark Class 10 answers",
+      "Check your handwritten CBSE Class 10 answers, marked step by step like a CBSE examiner",
     );
     for (const id of ["cya-cta-hero", "cya-cta-check"]) {
       expect(screen.getByTestId(id).getAttribute("href"), id).toBe("/check-improve");
@@ -70,8 +70,11 @@ describe("/check-your-answer — the page renders, signed out, with one way into
     console.log(`CYA_WORDS: ${words}`);
     expect(words).toBeGreaterThanOrEqual(600);
     // SEO-QUICK-1: the cap moved 900 -> 1100 for the visible 5-question FAQ (about 215 words; the guide itself is 875).
-    expect(words).toBeLessThanOrEqual(1100);
+    expect(words).toBeLessThanOrEqual(1400); // AI-ANSWER-PAGES-1: answer-first intro + 8-question FAQ
     expect(text).toContain("not affiliated with CBSE");
+    // AI-ANSWER-PAGES-1: the first paragraph answers the searcher's question in their words.
+    expect(text).toContain("Write your answer on paper, take a photo");
+    expect(text).toContain("first check is free with no account");
     expect(text.toLowerCase()).not.toContain("official marking scheme");
   });
 });
@@ -146,7 +149,7 @@ describe("/check-your-answer — advertised, self-canonical, headed and routed (
 
   it("has its own title and a description within the 155 cap, and preloads its own chunk", () => {
     const head = headForPath(PATH);
-    expect(head?.title).toBe("CBSE Class 10 Step Marking Explained | LazyTopper");
+    expect(head?.title).toBe("Check Handwritten CBSE Class 10 Answers Online | LazyTopper");
     expect(head?.description.length).toBeGreaterThan(0);
     expect(head?.description.length).toBeLessThanOrEqual(155);
     expect(routeChunkModulesFor(PATH)).toEqual(["CheckYourAnswerPage"]);

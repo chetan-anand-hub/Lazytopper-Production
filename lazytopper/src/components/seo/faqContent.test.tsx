@@ -15,9 +15,9 @@ describe("SEO-QUICK-1 — FAQ content and FAQPage JSON-LD", () => {
     ["/check-your-answer", CHECK_ANSWER_FAQ, <CheckYourAnswerPage />],
     ["/cbq-class-10", CBQ_HUB_FAQ, <CbqHubPage />],
   ] as const) {
-    it(`${path}: 4 to 6 Q&As, every one visible on the page, JSON-LD is the same strings`, () => {
+    it(`${path}: 4 to 8 Q&As, every one visible on the page, JSON-LD is the same strings`, () => {
       expect(items.length).toBeGreaterThanOrEqual(4);
-      expect(items.length).toBeLessThanOrEqual(6);
+      expect(items.length).toBeLessThanOrEqual(8); // AI-ANSWER-PAGES-1: /check-your-answer has 8
       const html = decode(render(page));
       for (const item of items) {
         expect(html).toContain(item.question);
