@@ -8,6 +8,7 @@ export const CC27_FULL_NAME = "Class 10 Crash Course 2027 — PYQs & Important Q
 export const CC27_PATH = "/class-10-crash-course-2027";
 export const CC27_SAMPLE_START_HERE = "/crash-course/cc27-start-here.pdf";
 export const CC27_SAMPLE_CHAPTER = "/crash-course/cc27-maths-triangles-sample.pdf";
+export const CC27_SAMPLE_SCIENCE_CHAPTER = "/crash-course/cc27-science-electricity-sample.pdf";
 export const CC27_COVER = { maths: "/packs/cc27-cover-maths.webp", science: "/packs/cc27-cover-science.webp" } as const;
 export const CC27_CREDIT = "Made by an IITian · IIT Kanpur";
 
