@@ -127,7 +127,7 @@ describe("PARENTS-V2-1 - the page renders every spec block in order, and none of
     });
     it(`${name}: the removed blocks are gone`, () => {
       for (const r of REMOVED) expect(h, `${name}: ${r}`).not.toContain(r);
-      expect(h.match(/<details>/g)?.length).toBe(4);
+      expect(h.match(/<details>/g)?.length).toBe(6); // AI-VISIBILITY-2: + the two parent questions (check prep at home, which test series)
     });
     it(`${name}: the owner's words (H1, lead, chips, pills, tagline, quote, panel)`, () => {
       expect(h).toContain("Your child’s answers, marked the way a CBSE examiner marks them.");

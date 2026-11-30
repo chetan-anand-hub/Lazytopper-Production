@@ -30,7 +30,8 @@ export const CHECK_ANSWER_FAQ: readonly FaqItem[] = [
       "Write the answer on paper as you would in the board exam, then photograph or upload it on LazyTopper. Each step is marked against CBSE's step-marking rules, so you see which steps earned marks and which lost them. Check one answer at a time, in Maths or Science.",
   },
   {
-    question: "How does CBSE step marking work in Class 10?",
+    // AI-VISIBILITY-2 (30 Nov 2026): the question is asked as "What is CBSE step marking?"; the answer is unchanged.
+    question: "What is CBSE step marking, and how does it work in Class 10?",
     answer:
       "A Class 10 board answer worth 2, 3 or 5 marks is not marked as simply right or wrong. The marking scheme breaks it into value points and each one carries part of the marks, so writing the correct formula usually earns a step mark even if a later step goes wrong. A mistake is charged once, and your own correct method is accepted.",
   },
@@ -51,7 +52,7 @@ export const CHECK_ANSWER_FAQ: readonly FaqItem[] = [
   {
     question: "Is LazyTopper the official CBSE marking?",
     answer:
-      "No. LazyTopper is an independent platform and is not affiliated with CBSE. The marking principles on this page come from the general instructions printed with CBSE's published marking schemes.",
+      "No. LazyTopper (lazytopper.com) is a CBSE Class 10 Maths and Science preparation website. It is an independent platform and is not affiliated with CBSE. The marking principles on this page come from the general instructions printed with CBSE's published marking schemes.",
   },
 ];
 
@@ -105,9 +106,10 @@ export const CRASH_COURSE_FAQ: readonly FaqItem[] = [
       "Yes. It follows the CBSE 2026-27 Class 10 Maths and Science syllabus. Topics removed from that syllabus are not in it.",
   },
   {
-    question: "Can I try a sample before buying?",
+    // AI-VISIBILITY-2: answers "free class 10 crash course 2027" - the two sample chapters are free; the full set is included, never sold alone.
+    question: "Is there a free Class 10 crash course for 2027?",
     answer:
-      "Yes. The Start Here guide and one full chapter sheet (Triangles) can be downloaded from this page.",
+      "Two chapters of the Crash Course 2027 are free to download from this page with no sign-up: Maths (Triangles) and Science (Electricity), with the Start Here guide. The full Crash Course for both subjects is included with the Board Pass and the Pre-Boards Test Series.",
   },
 ];
 
@@ -120,9 +122,10 @@ export const MOCK_TEST_FAQ: readonly FaqItem[] = [
       "A mock test is a full practice paper in the board pattern, with the same sections and marks as the real paper, that you attempt in one sitting before the exam. LazyTopper has full mocks for Maths and for Science.",
   },
   {
-    question: "Can I take a Class 10 mock test free on LazyTopper?",
+    // AI-VISIBILITY-2 (30 Nov 2026): asked in the searcher's words, and says plainly what is free and what is paid.
+    question: "Can I take a Class 10 Maths mock test free online?",
     answer:
-      "Yes. A few Test Series papers open free each week, with no payment. Your first test is free, marking included.",
+      "Yes. On LazyTopper your first Class 10 Maths or Science test is free, and its written answers are marked step by step like a CBSE examiner. After that, the free plan opens a few Test Series papers each week with the MCQs marked, and written answers are checked with the Test Series or the Board Pass. The printable Mock Pack is a one-time paid PDF.",
   },
   {
     question: "Can I print the mock papers?",
