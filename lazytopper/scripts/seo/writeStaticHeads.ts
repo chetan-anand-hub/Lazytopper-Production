@@ -214,10 +214,11 @@ export const STATIC_PAGE_HEADS: Readonly<Record<string, PageHead>> = {
   "/check-your-answer": {
     // SEO-QUICK-1 (owner 1 Nov 2026): "step marking" is the searcher's phrase; the page explains it and
     // offers the free check (its own h1 / hero CTA).
-    title: "CBSE Class 10 Step Marking Explained | LazyTopper",
+    // AI-ANSWER-PAGES-1 (owner 30 Nov 2026): answers "check my handwritten CBSE Class 10 answers" first.
+    title: "Check Handwritten CBSE Class 10 Answers Online | LazyTopper",
     description:
-      "How CBSE step marking works in Class 10 Maths and Science: where marks are earned and lost, " +
-      "with past-paper examples. Check your answer free.",
+      "Photo-upload your handwritten Class 10 answer and get every step marked like a CBSE examiner. " +
+      "First check free, no account. Maths and Science.",
   },
   // PARENTS-1 — the parent landing page. Both strings restate the page's own h1 and sub-line
   // (src/pages/ForParentsPage.tsx); nothing is added. Title kept to 60 characters or fewer.

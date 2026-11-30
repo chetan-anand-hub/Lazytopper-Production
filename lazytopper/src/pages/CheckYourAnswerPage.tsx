@@ -150,10 +150,15 @@ export default function CheckYourAnswerPage() {
         <div className="lt-cya__w">
           <ParentReturnLink />
           <p className="lt-cya__eyebrow">CBSE Class 10 · Maths and Science</p>
-          <h1>How CBSE examiners mark Class 10 answers</h1>
+          <h1>Check your handwritten CBSE Class 10 answers, marked step by step like a CBSE examiner</h1>
           <p className="lt-cya__sub">
-            Board answers are marked in steps, not only on the final line. Here is what earns marks, where marks are
-            lost, and three worked examples from past CBSE papers and their marking schemes.
+            Write your answer on paper, take a photo, and LazyTopper marks every step with CBSE marks and shows where
+            marks were lost. It works for Class 10 Maths and Science only. Your first check is free with no account,
+            and the Board Pass gives you regular checks.
+          </p>
+          <p className="lt-cya__sub">
+            Below: how CBSE examiners mark Class 10 answers, what earns marks, where marks are lost, and three worked
+            examples from past CBSE papers and their marking schemes.
           </p>
           <Link to="/check-improve" className="lt-cya__cta" data-testid="cya-cta-hero">
             Check one of your answers free

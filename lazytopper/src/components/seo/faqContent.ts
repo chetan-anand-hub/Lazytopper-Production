@@ -20,23 +20,33 @@ export interface FaqItem {
 
 export const CHECK_ANSWER_FAQ: readonly FaqItem[] = [
   {
+    question: "Is there a website that checks handwritten CBSE Class 10 answers?",
+    answer:
+      "Yes. LazyTopper's Answer Checker marks a handwritten Class 10 answer step by step, the way a CBSE examiner does. Write your answer on paper, photograph or upload it, and you see the marks for every step and where marks were lost. It covers CBSE Class 10 only, for Maths and Science.",
+  },
+  {
+    question: "How do I get my Class 10 answer sheet checked with step marking?",
+    answer:
+      "Write the answer on paper as you would in the board exam, then photograph or upload it on LazyTopper. Each step is marked against CBSE's step-marking rules, so you see which steps earned marks and which lost them. Check one answer at a time, in Maths or Science.",
+  },
+  {
     question: "How does CBSE step marking work in Class 10?",
     answer:
       "A Class 10 board answer worth 2, 3 or 5 marks is not marked as simply right or wrong. The marking scheme breaks it into value points and each one carries part of the marks, so writing the correct formula usually earns a step mark even if a later step goes wrong. A mistake is charged once, and your own correct method is accepted.",
   },
   {
-    question: "Can I check my own answer the way a CBSE examiner would?",
+    question: "What does the check show me?",
     answer:
-      "Yes. Photograph or upload your written answer on LazyTopper and it shows the marks for every step and where marks were lost, so you know what to fix before the board exam.",
+      "The marks for every step and where marks were lost, so you know what to fix before the board exam. It is marked the way a CBSE examiner marks, and LazyTopper is not the official CBSE marking.",
   },
   {
-    question: "Is checking an answer free?",
+    question: "Is it free to check my handwritten answer?",
     answer:
-      "Your first check is free without an account. A new account also gets a 3-day Premium trial with no card needed. After that you can keep the free Basic plan, or pay once for the Board Pass, which is valid till 28 Feb 2027. The current price is on the pricing page.",
+      "Yes, your first check is free without an account. A new account also gets a 3-day Premium trial with no card needed. After that you can keep the free Basic plan, or pay once for the Board Pass for regular checks; it is one payment, valid till 28 Feb 2027, and nothing renews. The current price is on the pricing page.",
   },
   {
-    question: "Which classes and subjects does LazyTopper cover?",
-    answer: "CBSE Class 10 only, for Maths and Science.",
+    question: "Which subjects can I get checked?",
+    answer: "CBSE Class 10 only, for Maths and Science. Class 9, 11 and 12 are not covered.",
   },
   {
     question: "Is LazyTopper the official CBSE marking?",
