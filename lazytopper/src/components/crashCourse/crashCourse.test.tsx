@@ -100,6 +100,10 @@ describe("CC27-SITE-1 landing", () => {
     expect(screen.getByTestId("cc27-ladder-table")).toBeTruthy();
     expect(screen.getByTestId("cc27-sample-start").getAttribute("href")).toBe("/crash-course/cc27-start-here.pdf");
     expect(screen.getByTestId("cc27-sample-chapter").getAttribute("href")).toBe("/crash-course/cc27-maths-triangles-sample.pdf");
+    expect(screen.getByTestId("cc27-sample-science").getAttribute("href")).toBe("/crash-course/cc27-science-electricity-sample.pdf");
+    const ladder = screen.getByTestId("cc27-sample-ladder");
+    expect(Array.from(ladder.querySelectorAll("a")).map((a) => a.getAttribute("href"))).toEqual(["/board-pass", "/test-series", "/packs", "/cbq-packs"]);
+    expect(ladder.textContent).not.toMatch(/₹|Rs\.?\s?\d|\d{3}/);
     expect(screen.getAllByText(/Made by an IITian/).length).toBeGreaterThan(0);
     expect(screen.getByTestId("cc27-buy-bundle").getAttribute("href")).toContain("buy=pack_bundle");
   });

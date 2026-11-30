@@ -4,7 +4,7 @@ import SeoBuyCta from "../components/seoPages/SeoBuyCta";
 import { CRASH_COURSE_PATH } from "../components/seoPages/seoPages";
 import { CRASH_COURSE_FAQ } from "../components/seo/faqContent";
 import { BUNDLE_NAME } from "../lib/packs/packLabels";
-import { CC27_COVER, CC27_CREDIT, CC27_INSIDE, CC27_NAME, CC27_SAMPLE_CHAPTER, CC27_SAMPLE_START_HERE } from "../config/crashCourse";
+import { CC27_COVER, CC27_CREDIT, CC27_INSIDE, CC27_NAME, CC27_SAMPLE_CHAPTER, CC27_SAMPLE_SCIENCE_CHAPTER, CC27_SAMPLE_START_HERE } from "../config/crashCourse";
 import "../components/crashCourse/crashCourse.css";
 
 /**
@@ -106,16 +106,38 @@ export default function CrashCourse2027Page() {
 
       <section aria-labelledby="cc27-sample-h" id="cc27-sample">
         <h2 id="cc27-sample-h">Try a sample</h2>
-        <p>See the style before you decide. Download the Start Here guide and one full chapter sheet (Maths, Triangles).</p>
+        <p>See the style before you decide. Download the Start Here guide and one full chapter sheet from each subject: Maths (Triangles) and Science (Electricity).</p>
         <div className="lt-seol__actions">
           <a className="lt-seol__btn" href={CC27_SAMPLE_START_HERE} download data-testid="cc27-sample-start">
             Start Here guide (PDF)
           </a>
           <a className="lt-seol__btn" href={CC27_SAMPLE_CHAPTER} download data-testid="cc27-sample-chapter">
-            Triangles chapter sheet (PDF)
+            Maths: Triangles chapter sheet (PDF)
+          </a>
+          <a className="lt-seol__btn" href={CC27_SAMPLE_SCIENCE_CHAPTER} download data-testid="cc27-sample-science">
+            Science: Electricity chapter sheet (PDF)
           </a>
         </div>
         <p className="lt-seol__fine">{CC27_CREDIT}</p>
+        <h3 id="cc27-liked-h">Liked it? Get the full Crash Course</h3>
+        <p>
+          The Board Pass and the Test Series include the Crash Course for both subjects, and the PDF packs include their own chapters. All of it is free with the purchase. A CBQ Pack includes only its own
+          subject&rsquo;s book.
+        </p>
+        <div className="lt-seol__actions" data-testid="cc27-sample-ladder">
+          <Link className="lt-seol__btn" to="/board-pass" data-testid="cc27-ladder-board-pass">
+            See the Board Pass
+          </Link>
+          <Link className="lt-seol__btn" to="/test-series" data-testid="cc27-ladder-test-series">
+            See the Test Series
+          </Link>
+          <Link className="lt-seol__btn lt-seol__btn--ghost" to="/packs" data-testid="cc27-ladder-packs">
+            See the PDF packs
+          </Link>
+          <Link className="lt-seol__btn lt-seol__btn--ghost" to="/cbq-packs" data-testid="cc27-ladder-cbq">
+            See the CBQ Packs
+          </Link>
+        </div>
       </section>
     </SeoLandingShell>
   );
