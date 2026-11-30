@@ -118,7 +118,7 @@ export function salesPageHeads(now: number): Record<string, PageHead> {
         `${BANK_QUESTIONS_CLAIM} questions, ${BANK_CBQS_CLAIM} CBQs, a personal tutor.`,
     },
     "/cbq-packs": {
-      title: "CBQ Packs: Class 10 Competency Based & Case Study Questions | LazyTopper",
+      title: "Class 10 CBQs & Case Study Questions | LazyTopper",
       description:
         `Printable CBSE Class 10 CBQ packs: ${CBQ_SUBJECT_CLAIM} per subject, ${CBQ_CHAPTER_CLAIM}, step-wise worked solutions. ` +
         `${displayPlusGst(HEAD_CBQ_PACK_PRICE_INR, now)} per subject.`,
@@ -162,7 +162,7 @@ export const STATIC_PAGE_HEADS: Readonly<Record<string, PageHead>> = {
       "CBSE Class 10 Maths and Science prep.",
   },
   "/packs": {
-    title: "CBSE Class 10 Sample Papers, Important Questions & Practice Papers 2026-27 | LazyTopper",
+    title: "Class 10 Sample Papers & Important Questions | LazyTopper",
     description:
       "CBSE Class 10 Maths & Science sample papers, important questions, worksheets, chapter-wise PYQs and mock tests as PDFs. From ₹49, one-time payment.",
   },
