@@ -78,7 +78,7 @@ describe("ORG-SAMEAS-1 (a) — the shell's Organization sameAs equals config/soc
     expect(ldJsonBlocks(html).length).toBe(1);
   });
 
-  it("sameAs is the 10 profile URLs, in order, and equals SAME_AS", () => {
+  it("sameAs is the 12 profile URLs, in order, and equals SAME_AS", () => {
     const org = organizationNode(html);
     expect(org, "no Organization node in the shell's ld+json").not.toBeNull();
     expect(org!.sameAs).toEqual([...SAME_AS]);
@@ -93,6 +93,8 @@ describe("ORG-SAMEAS-1 (a) — the shell's Organization sameAs equals config/soc
       "https://discord.gg/rqv5vGxwYX",
       "https://www.crunchbase.com/organization/lazytopper",
       "https://wellfound.com/company/lazytopper",
+      "https://www.f6s.com/lazytopper",
+      "https://www.producthunt.com/products/lazytopper",
     ]);
   });
 
