@@ -3,7 +3,7 @@
  * its tests and the guards read the same strings. Prices and dates are NOT here: they come from `config/pricing.ts`.
  */
 
-import { VALIDITY_LONG } from "./validity";
+import { VALIDITY_LONG, VALIDITY_SHORT } from "./validity";
 
 /**
  * The Google Business Profile line. UPDATE BY HAND from the Google profile; NEVER INVENT. Read 12 Nov 2026 (owner): 5.0 stars,
@@ -67,6 +67,19 @@ export const FP_PILLS = ["Pay once, no auto-debit", "GST invoice by email", "Wor
 
 export const FP_CBQ_LINE = "Smaller budget? CBQ pack";
 export const FP_CBQ_LINK = "See it →";
+
+/**
+ * AI-VISIBILITY-2 (30 Nov 2026) - two parent questions answered in the words parents type into an assistant. Number-free except the
+ * fixed validity date (config/validity); "no account" is not a sign-up prompt (the FORBIDDEN rules in forParents.guard).
+ */
+export const FP_FAQ_CHECK_PREP_Q = "How can I check my child’s Class 10 CBSE preparation at home?";
+export const FP_FAQ_CHECK_PREP_A =
+  "Ask your child to write one board-style answer on paper and photograph it on LazyTopper. Every step is marked the way a CBSE examiner marks, and you both see where marks were lost. The first check is free, with no account. For the fuller picture, a full-length 80-mark mock shows which chapters, and which kind of mistake (concept, calculation, silly slip or presentation), cost the most marks.";
+export const FP_FAQ_TEST_SERIES_Q = "Which online test series should I choose for my child in Class 10 CBSE?";
+export const FP_FAQ_TEST_SERIES_A_LEAD =
+  "Choose one whose papers follow the 2026-27 board pattern and whose written answers are marked step by step, not only the MCQs. LazyTopper’s Pre-Boards Test Series has chapter tests and full-length board-pattern tests for Class 10 Maths and Science; your child writes on paper, uploads a photo, and every written answer is marked like a CBSE examiner.";
+export const FP_FAQ_TEST_SERIES_A_TAIL = `It is one payment, ${VALIDITY_SHORT}, and it is also included in the Board Pass.`;
+export const FP_FAQ_TEST_SERIES_LINK = "See the Test Series";
 
 export const FP_FAQ_SIGNIN_Q = "How does my child sign in after I pay?";
 export const FP_FAQ_SIGNIN_A =

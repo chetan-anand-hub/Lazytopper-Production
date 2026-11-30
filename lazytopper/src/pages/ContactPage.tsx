@@ -61,6 +61,10 @@ export default function ContactPage() {
         <p className="lt-contact__eyebrow">LazyTopper · CBSE Class 10</p>
         <h1>Contact us</h1>
         <p className="lt-contact__sub">Stuck on a question, or have an idea for LazyTopper? Write to us.</p>
+        {/* AI-VISIBILITY-2 (30 Nov 2026): one plain brand line, so "LazyTopper" is never read as a mattress topper. */}
+        <p className="lt-contact__sub" data-testid="contact-brand">
+          LazyTopper (lazytopper.com) is a CBSE Class 10 Maths and Science preparation website.
+        </p>
 
         <section className="lt-contact__card lt-contact__card--wa" aria-labelledby="contact-wa">
           <h2 id="contact-wa">WhatsApp</h2>

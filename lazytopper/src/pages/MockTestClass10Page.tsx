@@ -21,7 +21,9 @@ export default function MockTestClass10Page() {
       path={MOCK_TEST_PATH}
       testId="mock-test-page"
       eyebrow="CBSE Class 10 · Maths and Science · 2026-27"
-      sub="Practise a full board-pattern paper in one sitting, then learn exactly where the marks went. Take a full mock free online, or print eight mock papers per subject."
+      // AI-VISIBILITY-2 (30 Nov 2026): the first sentence answers "Class 10 Maths mock test free online" in the searcher's words, and
+      // says plainly what is free and what is paid (seriesAccess FREE_TESTS_ALLOWED = 1, written answers marked; TEST_SERIES_ACCESS_LINE).
+      sub="Take a CBSE Class 10 Maths or Science mock test free online: a full 80-mark board-pattern paper, Sections A to E, in one sitting. Your first test is free with its written answers marked step by step; after that, the free plan opens a few papers a week with the MCQs marked, and written answers are checked with the Test Series or the Board Pass. Prefer paper? Print eight mock papers per subject."
       cta={{ to: "/full-mock/10/Maths", label: "Start a free Maths full mock", testId: "mock-cta-hero" }}
       faq={MOCK_TEST_FAQ}
       heroBuy={
@@ -95,7 +97,7 @@ export default function MockTestClass10Page() {
           </Link>
         </div>
         <p>
-          On Basic your written answers are not checked. To have a full mock graded, use the Board Pass, which grades
+          After your first test, written answers are not checked on Basic. To have every full mock graded, use the Board Pass, which grades
           chapter tests, full mocks and worksheets; the current plans are on the <Link to="/pricing">pricing page</Link>.
         </p>
       </section>

@@ -21,7 +21,9 @@ export default function CrashCourse2027Page() {
       path={CRASH_COURSE_PATH}
       testId="crash-course-page"
       eyebrow="CBSE Class 10 · Maths and Science · 2026-27"
-      sub="A last-stretch revision set for the 2027 boards: one page per chapter, the most-asked board questions with marking schemes, and a 75-day plan. Included free with the Board Pass, the Test Series, the Bundle, Subject, CBQ and Chapter Packs."
+      // AI-VISIBILITY-2 (30 Nov 2026): the first sentence answers "class 10 crash course 2027" in the searcher's words; the second
+      // names the two free sample chapters (the #cc27-sample downloads) and what includes the full course.
+      sub="The Class 10 Crash Course 2027 is a last-stretch revision set for the CBSE 2027 boards in Maths and Science: one page per chapter, the most-asked board questions with marking schemes, and a 75-day plan. Two chapters are free to download below, Maths (Triangles) and Science (Electricity); the full course is included free with the Board Pass, the Test Series, the Bundle, Subject, CBQ and Chapter Packs."
       cta={{ to: "#cc27-sample", label: "Try a sample", testId: "cc27-cta-hero" }}
       faq={CRASH_COURSE_FAQ}
       heroBuy={
