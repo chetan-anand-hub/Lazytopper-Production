@@ -101,7 +101,8 @@ test("signed in: /board-pass Pay opens Razorpay on the server's order, unpaid", 
   for (const asked of statusAsked) {
     if (asked.offer !== true) expect(asked.orderId).toBe("order_uiE2eUnpaid01");
   }
-  await expect(page.getByText("7d trial").first()).toBeVisible();
+  // TRIAL-3D-1 (#1925): trials started from 30 Nov 2026 00:00 IST are 3 days, older ones 7 — the badge reads "<N>d trial".
+  await expect(page.getByText(/^\d+d trial$/).first()).toBeVisible();
 
   // ONE order, made by the signed-in student (Bearer token), for the Board Pass.
   expect(orderCalls.map((c) => c.path)).toEqual(["/api/pay/order"]);
