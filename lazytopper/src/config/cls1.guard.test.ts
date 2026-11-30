@@ -29,6 +29,13 @@ describe("CLS-1 first paint", () => {
     expect(INLINE_MARKUP_CSS).toEqual({ "/packs": ["WhatsAppFab"], "/for-parents": ["WhatsAppFab"] });
   });
 
+  it("SPEED-SEO-ISLANDS-1: the five SEO landings inline the shared landing shell + FAQ sheets; the crash course also its own (no blocking sheet)", () => {
+    for (const m of ["MockTestClass10Page", "QuestionBankClass10Page", "SamplePaperClass10Page", "MarkingSchemeClass10Page", "CrashCourse2027Page"]) {
+      expect(INLINE_ROUTE_CSS[m]).toEqual(expect.arrayContaining(["SeoLandingShell", "faqContent"]));
+    }
+    expect(INLINE_ROUTE_CSS.CrashCourse2027Page).toContain("crashCourse");
+  });
+
   it("never inlines KaTeX CSS (it delayed first paint on the notes pages)", () => {
     for (const prefixes of Object.values(INLINE_ROUTE_CSS)) expect(prefixes.join(",")).not.toMatch(/katex/i);
   });

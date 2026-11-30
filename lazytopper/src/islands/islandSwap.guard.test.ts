@@ -30,6 +30,8 @@ const shell = (body = "") =>
   `<!doctype html><html><head><link rel="canonical" href="https://www.lazytopper.com/notes/x" />` +
   `<script type="application/ld+json">{"@type":"Article"}</script>${ENTRY}</head><body><div id="root">${body}</div></body></html>`;
 const ON = { islandPrefixes: ISLAND_PATH_PREFIXES };
+/** SPEED-SEO-ISLANDS-1: the five SEO landing pages served as islands. */
+const SEO_ISLANDS = ["/mock-test-class-10", "/question-bank-class-10", "/sample-paper-class-10", "/cbse-marking-scheme-class-10", "/class-10-crash-course-2027"];
 
 describe("which paths are islands", () => {
   const advertised = applicablePaths();
@@ -37,7 +39,7 @@ describe("which paths are islands", () => {
 
   it("exactly the notes, NCERT-solutions and Exemplar chapter pages (phase 1), Important Questions, CBQ chapters and the NCERT Hub (phase 2), and the PDF Packs landing (SPEED-PACKS-3) and the two sales pages (PRICING-PAGES-1)", () => {
     const expected = advertised.filter(
-      (p) => /^\/(notes|ncert-solutions|ncert-exemplar|highly-probable|cbq-class-10|important-question-of-the-day|free-mcq-class-10)\/.+$/.test(p) || p === "/important-question-of-the-day" || p === "/free-mcq-class-10" || p === "/ncert-class-10" || p === "/packs" || p === "/board-pass" || p === "/cbq-packs" || p === "/for-parents" || p === "/test-series",
+      (p) => /^\/(notes|ncert-solutions|ncert-exemplar|highly-probable|cbq-class-10|important-question-of-the-day|free-mcq-class-10)\/.+$/.test(p) || p === "/important-question-of-the-day" || p === "/free-mcq-class-10" || p === "/ncert-class-10" || p === "/packs" || p === "/board-pass" || p === "/cbq-packs" || p === "/for-parents" || p === "/test-series" || SEO_ISLANDS.includes(p),
     );
     expect([...islands].sort()).toEqual(expected.sort());
     // CONTROL — the families are really advertised, so the equality above is not vacuous.
@@ -58,6 +60,7 @@ describe("which paths are islands", () => {
     expect(islands.has("/cbq-packs")).toBe(true);
     expect(islands.has("/for-parents")).toBe(true); // PARENTS-V2-1
     expect(islands.has("/test-series")).toBe(true); // TS-PAGE-2
+    for (const p of SEO_ISLANDS) expect(islands.has(p)).toBe(true); // SPEED-SEO-ISLANDS-1: control, the five are really advertised
   });
 
   it("never the root, pricing, the CBQ landing (its chooser stays on the app), the hubs or topic hubs", () => {
@@ -65,7 +68,7 @@ describe("which paths are islands", () => {
       expect(islands.has(p)).toBe(false);
     }
     for (const p of advertised) {
-      if (/^\/(topic-hub|legal|cbse)\b/.test(p)) expect(islands.has(p)).toBe(false);
+      if (/^\/(topic-hub|legal|cbse)\b/.test(p) && !SEO_ISLANDS.includes(p)) expect(islands.has(p)).toBe(false);
     }
     expect(isIslandPath("/notes/")).toBe(false);
     expect(isIslandPath("/notes")).toBe(false);
@@ -86,7 +89,7 @@ describe("which paths are islands", () => {
     // The family allowlist is the per-family switch.
     expect([...islandPathsFor(advertised, { islandPrefixes: ["/notes/"] }, {})].every((p) => p.startsWith("/notes/"))).toBe(true);
     // Each phase-2 family turns off on its own.
-    for (const off of ["/highly-probable/", "/cbq-class-10/", "/important-question-of-the-day", "/important-question-of-the-day/", "/free-mcq-class-10", "/free-mcq-class-10/", "/ncert-class-10", "/packs", "/board-pass", "/cbq-packs", "/for-parents"]) {
+    for (const off of ["/highly-probable/", "/cbq-class-10/", "/important-question-of-the-day", "/important-question-of-the-day/", "/free-mcq-class-10", "/free-mcq-class-10/", "/ncert-class-10", "/packs", "/board-pass", "/cbq-packs", "/for-parents", "/test-series", ...SEO_ISLANDS]) {
       const rest = islandPathsFor(advertised, { islandPrefixes: ISLAND_PATH_PREFIXES.filter((p) => p !== off) }, {});
       expect([...rest].some((p) => (off.endsWith("/") ? p.startsWith(off) : p === off))).toBe(false);
       expect(rest.size).toBeGreaterThan(0);
