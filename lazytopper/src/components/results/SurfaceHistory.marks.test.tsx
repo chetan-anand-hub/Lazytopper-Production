@@ -195,4 +195,24 @@ describe("PDF-FEEDBACK-1 · history download progress + honest failure", () => {
     await screen.findByRole("button", { name: /Download graded sheet/ });
     expect(screen.queryByTestId("scorecard-pdf-error")).toBeNull();
   });
+
+  it("★★ PDF-FEEDBACK-2: close the card and re-open a record -> the old failure line is gone", async () => {
+    h.grade = V1_GRADE;
+    h.exportPdf.mockImplementationOnce(async () => {
+      throw new Error("pdf_blank_capture");
+    });
+    render(<SurfaceHistory surface="worksheet" uid="u-1" />);
+    const row = screen.getByRole("button", { name: /Re-open the Real Numbers · Worksheet scorecard/ });
+    fireEvent.click(row);
+    const download = await screen.findByRole("button", { name: /Download graded sheet/ });
+    await act(async () => {
+      fireEvent.click(download);
+    });
+    await screen.findByTestId("scorecard-pdf-error");
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    await waitFor(() => expect(screen.queryByRole("button", { name: /Download graded sheet/ })).toBeNull());
+    fireEvent.click(screen.getByRole("button", { name: /Re-open the Real Numbers · Worksheet scorecard/ }));
+    await screen.findByRole("button", { name: /Download graded sheet/ });
+    expect(screen.queryByTestId("scorecard-pdf-error")).toBeNull();
+  });
 });

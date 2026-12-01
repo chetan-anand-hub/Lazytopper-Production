@@ -30,7 +30,7 @@ import { gradingStageLabel, type GradingStage } from "../../ai/gradingTransport"
 import { resumableJob, sessionJobStore, type GradingJobInterruptedError } from "../../ai/gradingJobs";
 import { recordableInterruptedRows, recordedIndicesOf } from "../../ai/gradingJobRecords";
 import GradingJobRows from "../../components/grading/GradingJobRows";
-import { usePdfDownload } from "../../components/worksheet/pdfExportStatus";
+import { PDF_EXPORT_FAILED_LINE, PDF_EXPORT_FAILED_LINE_DESKTOP, usePdfDownload } from "../../components/worksheet/pdfExportStatus";
 import { isGradingJobGone, useGradingJob } from "../../components/grading/useGradingJob";
 import MobileShell from "../../components/mobile/MobileShell";
 import MobileSignUpButton from "../../components/mobile/MobileSignUpButton";
@@ -1594,7 +1594,9 @@ const DesktopCheckImprovePageInner: React.FC<{
   // card's graded-sheet download, gated by the same server lock as the card.
   const [reopenTexts, setReopenTexts] = useState<string[] | null>(null);
   // PDF-FEEDBACK-1: the re-opened card's download - busy, "page X of N", and the honest failure line (was a silent catch).
-  const reopenPdf = usePdfDownload();
+  // PDF-FEEDBACK-2: on a laptop / desktop the line is "Please try again." (no "use a laptop"); a phone keeps the phone wording.
+  const pdfFailedLine = coarsePointer ? PDF_EXPORT_FAILED_LINE : PDF_EXPORT_FAILED_LINE_DESKTOP;
+  const reopenPdf = usePdfDownload(pdfFailedLine);
   const reopenDownloading = reopenPdf.busy;
   const reopenSheetOpen =
     useDetailLock(
@@ -1751,7 +1753,7 @@ const DesktopCheckImprovePageInner: React.FC<{
 
   // ── PART B: graded-solution download + read-on-screen (both C&I paths) ──
   // PDF-FEEDBACK-1: one download at a time, "page X of N" while it is made, PDF_EXPORT_FAILED_LINE when it cannot be.
-  const livePdf = usePdfDownload();
+  const livePdf = usePdfDownload(pdfFailedLine);
   const downloading = livePdf.busy;
   const downloadError = livePdf.error;
   const [readProps, setReadProps] = useState<CheckImproveGradedPrintDocProps | null>(null);

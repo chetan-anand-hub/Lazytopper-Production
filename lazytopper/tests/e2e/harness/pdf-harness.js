@@ -9,6 +9,14 @@ import {
   renderElementToPdf,
 } from "/src/components/worksheet/worksheetPdfExport.ts";
 import { WorksheetGradedPrintDoc } from "/src/components/worksheet/WorksheetGradedPrintDoc.tsx";
+// PDF-FEEDBACK-2 - two TEST-ONLY instances of the same module, made by the spec's Vite plugin (pdf-export.spec.ts
+// `harnessVariants`): `?banding=off` captures every body in ONE canvas (the pre-#1957 path, the control), and `?doc=markers` prints
+// a pack's sets with markerPrintDoc.js. The product module itself is untouched.
+import { exportGradedWorksheetPdf as exportGradedBandingOff } from "/src/components/worksheet/worksheetPdfExport.ts?banding=off";
+import { exportWorksheetSetsPdf as exportMarkerSets } from "/src/components/worksheet/worksheetPdfExport.ts?doc=markers";
+import { assertCanvasPainted } from "/src/components/worksheet/worksheetPdfExport.ts";
+import html2canvas from "html2canvas";
+import { markerColour, MARKER_BAR } from "./markerColours.js";
 import { pdfProgressLabel, PDF_EXPORT_FAILED_LINE } from "/src/components/worksheet/pdfExportStatus.ts";
 
 const LONG =
@@ -90,11 +98,6 @@ async function measureSheet(n) {
 
 /** Marker document: `n` blocks of `blockH` CSS px, each starting with a 24 px full-width bar in its own colour, then three black
  *  rules (at ~224, ~532 and ~840 px) - drawn 40 px in from each side, so the centre-column scan reads only the coloured bars. */
-export const MARKER_BAR = 24;
-export function markerColour(i) {
-  const lv = [40, 100, 160, 220];
-  return [lv[i % 4], lv[Math.floor(i / 4) % 4], i < 16 ? 60 : i < 32 ? 200 : 130];
-}
 function MarkerDoc({ n, blockH }) {
   const blocks = [];
   for (let i = 0; i < n; i += 1) {
@@ -141,6 +144,44 @@ window.__pdf = {
       }
       return exportWorksheetSetsPdf(sets, "answers", { filename: "sets.pdf", rasterScale: 2 });
     }),
+  /** CONTROL (PDF-FEEDBACK-2): the same 38-question sheet with banding OFF - one canvas for the whole body, as before #1957. */
+  gradedSheetBandingOff: (n) => settle(() => exportGradedBandingOff({ ...longSheet(n), onProgress })),
+  /** A pack file of `n` marker sets, each `perSet` blocks of `blockH` px; set s uses colours s*perSet .. s*perSet+perSet-1. */
+  markerSets: (n, perSet, blockH) =>
+    settle(() => {
+      const sets = [];
+      for (let s = 0; s < n; s += 1) {
+        const ws = { ...longSheet(1).ws, worksheetId: `e2e-marker-set-${s + 1}`, title: `Marker set ${s + 1}`, markers: { base: s * perSet, n: perSet, blockH } };
+        sets.push({ code: `PK-M-MRK-${s + 1}`, ws });
+      }
+      return exportMarkerSets(sets, "answers", { filename: "marker-sets.pdf", rasterScale: 2 });
+    }),
+  /**
+   * The transparent-pixel guard on a REAL refused canvas: capture the whole long sheet in ONE html2canvas call (past Chromium's
+   * canvas limits), report what the browser handed back, and run the shipped assertCanvasPainted on it.
+   */
+  async wholeCanvasProbe(n) {
+    const host = document.createElement("div");
+    host.style.cssText = "position:absolute;left:-10000px;top:0;width:760px;background:#fff";
+    document.body.appendChild(host);
+    const root = createRoot(host);
+    root.render(h(WorksheetGradedPrintDoc, longSheet(n)));
+    await new Promise((r) => setTimeout(r, 600));
+    const cssH = host.getBoundingClientRect().height;
+    const c = await html2canvas(host, { scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false, windowWidth: 760 });
+    root.unmount();
+    host.remove();
+    const ctx = c.getContext("2d");
+    const alphas = [];
+    if (ctx) for (const fy of [0.02, 0.5, 0.98]) alphas.push(ctx.getImageData(Math.floor(c.width / 2), Math.floor(c.height * fy), 1, 1).data[3]);
+    let guard = "passed";
+    try {
+      assertCanvasPainted(c, "probe");
+    } catch (e) {
+      guard = `${e.name}: ${e.message}`;
+    }
+    return { cssH, width: c.width, height: c.height, hasCtx: Boolean(ctx), alphas, guard };
+  },
   /** Force the failure a refused canvas gives on a real phone: every capture comes back 0 x 0. */
   breakCanvas: () => {
     HTMLCanvasElement.prototype.toDataURL = () => "data:,";

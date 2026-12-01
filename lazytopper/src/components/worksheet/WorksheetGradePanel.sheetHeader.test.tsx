@@ -107,3 +107,36 @@ describe("SHEET-HEADER-1 · Worksheet graded sheet header", () => {
     expect(args.gradedAt).toBeNull();
   });
 });
+
+// PDF-FEEDBACK-2 - review nit: a failed download showed the honest line TWICE (the scorecard's alert and the panel's line).
+describe("PDF-FEEDBACK-2 · one failure line at a time", () => {
+  const HONEST = "Couldn't make the PDF on this device. Please try again or use a laptop.";
+  it("★ fresh grade (scorecard open): the download fails -> the line shows exactly once", async () => {
+    h.grade.mockResolvedValue({ response: GRADED, miOutcomes: [] });
+    h.exportPdf.mockImplementationOnce(async () => {
+      throw new Error("pdf_blank_capture");
+    });
+    mount();
+    fireEvent.click(screen.getByRole("button", { name: "qr-deliver" }));
+    fireEvent.click(screen.getByRole("button", { name: /Grade my answers/ }));
+    await waitFor(() => expect(h.grade).toHaveBeenCalledTimes(1));
+    await clickDownload();
+    await waitFor(() => expect(screen.getAllByText(HONEST)).toHaveLength(1));
+    // re-open the scorecard over the panel: still ONE line (the scorecard's), never two
+    fireEvent.click(screen.getByRole("button", { name: /View scorecard/ }));
+    await screen.findByTestId("scorecard-pdf-error");
+    expect(screen.getAllByText(HONEST)).toHaveLength(1);
+    expect(screen.queryByTestId("wg-pdf-error")).toBeNull();
+  });
+
+  it("★ cached grade (panel button): the download fails -> the line shows exactly once, on the panel", async () => {
+    h.cached = GRADED;
+    h.exportPdf.mockImplementationOnce(async () => {
+      throw new Error("pdf_blank_capture");
+    });
+    mount();
+    await clickDownload();
+    await waitFor(() => expect(screen.getAllByText(HONEST)).toHaveLength(1));
+    expect(screen.queryByTestId("scorecard-pdf-error") === null || screen.queryByTestId("wg-pdf-error") === null).toBe(true);
+  });
+});

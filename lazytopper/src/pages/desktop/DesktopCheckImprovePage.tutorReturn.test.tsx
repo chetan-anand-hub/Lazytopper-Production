@@ -12,6 +12,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, cleanup, fireEvent, waitFor, act } from "@testing-library/react";
 import { MemoryRouter, Routes, Route, useLocation, useNavigate, useNavigationType } from "react-router-dom";
 import { useEffect } from "react";
+import { setMatchMediaMatches } from "../../test/setup";
 
 const H = vi.hoisted(() => ({
   auth: { user: null as null | Record<string, unknown>, loading: false },
@@ -286,7 +287,24 @@ describe("QP-SCORECARD-2 C · Check & Improve — the tutor returns to the SAVED
       await open();
       fireEvent.click(await screen.findByRole("button", { name: DL }));
       const alert = await screen.findByTestId("scorecard-pdf-error", {}, { timeout: 10_000 });
-      expect(alert.textContent).toBe("Couldn't make the PDF on this device. Please try again or use a laptop.");
+      // PDF-FEEDBACK-2: a laptop / desktop (fine pointer) is not told to "use a laptop"
+      expect(alert.textContent).toBe("Couldn't make the PDF on this device. Please try again.");
+    });
+
+    it("★ PDF-FEEDBACK-2: on a phone (coarse pointer) the line keeps the phone wording", async () => {
+      setMatchMediaMatches((q) => q === "(pointer: coarse)");
+      try {
+        H.payload = { response: response([g(1, 3, 2)]), questionTexts: ["Prove that root 2 is irrational."] };
+        H.exportCi.mockImplementationOnce(async () => {
+          throw new Error("pdf_blank_capture");
+        });
+        await open();
+        fireEvent.click(await screen.findByRole("button", { name: DL }));
+        const alert = await screen.findByTestId("scorecard-pdf-error", {}, { timeout: 10_000 });
+        expect(alert.textContent).toBe("Couldn't make the PDF on this device. Please try again or use a laptop.");
+      } finally {
+        setMatchMediaMatches(false);
+      }
     });
 
     it("★★ PDF-FEEDBACK-1: 'page X of N' on the button while the PDF is made; disabled, so no double tap", async () => {

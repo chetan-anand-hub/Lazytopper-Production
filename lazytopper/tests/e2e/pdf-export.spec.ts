@@ -19,7 +19,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { expect, test, type Page } from "@playwright/test";
-import type { ViteDevServer } from "vite";
+import type { Plugin, ViteDevServer } from "vite";
 
 import { readPdf } from "./support/pdfFile";
 
@@ -37,6 +37,36 @@ const pagesFor = (cssH: number) => Math.ceil(Math.floor(Math.ceil(cssH) * 2) / S
 
 let server: ViteDevServer | null = null;
 
+/**
+ * PDF-FEEDBACK-2 - TEST-ONLY variants of worksheetPdfExport.ts, made by THIS dev server for the harness and nowhere else (no flag in
+ * product code). The harness imports the module with a query; the query picks a rewrite of that one instance:
+ *   ?banding=off  - every body captured in ONE canvas, as before #1957 (the control: the long-sheet test must fail without bands);
+ *   ?doc=markers  - a pack's sets printed with tests/e2e/harness/markerPrintDoc.js (the per-bar check on the sets path).
+ * A rewrite whose anchor is gone throws, so a refactor can never turn a control into a silent no-op.
+ */
+function harnessVariants(): Plugin {
+  const swap = (code: string, from: string, to: string, what: string) => {
+    if (!code.includes(from)) throw new Error(`pdf harness: the ${what} anchor is gone from worksheetPdfExport.ts - update pdf-export.spec.ts`);
+    return code.replace(from, to);
+  };
+  return {
+    name: "pdf-harness-variants",
+    enforce: "pre",
+    transform(code, id) {
+      const [file, query = ""] = id.split("?");
+      if (!file.endsWith("/src/components/worksheet/worksheetPdfExport.ts") || !query) return null;
+      let out = code;
+      if (query.includes("banding=off")) {
+        out = swap(out, "const banded = hostH > 0 && !captureFits(HOST_WIDTH, hostCssH, scale);", "const banded = false && hostCssH > 0;", "banding");
+      }
+      if (query.includes("doc=markers")) {
+        out = swap(out, 'import { WorksheetPrintDoc } from "./WorksheetPrintDoc";', 'import { WorksheetPrintDoc } from "/tests/e2e/harness/markerPrintDoc.js";', "print doc");
+      }
+      return out === code ? null : { code: out, map: null };
+    },
+  };
+}
+
 test.describe.configure({ mode: "serial" });
 
 test.beforeAll(async ({}, testInfo) => {
@@ -45,6 +75,7 @@ test.beforeAll(async ({}, testInfo) => {
   const { createServer } = await import("vite");
   server = await createServer({
     configFile: join(APP, "vite.config.ts"),
+    plugins: [harnessVariants()],
     root: APP,
     logLevel: "warn",
     server: { host: "127.0.0.1", port: PORT, strictPort: true, hmr: false, proxy: {} },
@@ -95,6 +126,9 @@ type Harness = {
     markerDoc: (n: number, blockH: number) => Promise<{ ok: boolean; labels: string[]; error?: string }>;
     sets: (n: number, perSet: number) => Promise<{ ok: boolean; error?: string }>;
     breakCanvas: () => void;
+    gradedSheetBandingOff: (n: number) => Promise<{ ok: boolean; error?: string; message?: string }>;
+    markerSets: (n: number, perSet: number, blockH: number) => Promise<{ ok: boolean; error?: string }>;
+    wholeCanvasProbe: (n: number) => Promise<{ cssH: number; width: number; height: number; hasCtx: boolean; alphas: number[]; guard: string }>;
   };
 };
 
@@ -193,4 +227,56 @@ test("a refused canvas: no PDF is saved, the error is PdfBlankCaptureError and t
   expect(result.error).toBe("PdfBlankCaptureError");
   await expect(page.getByTestId("pdf-status")).toHaveText("Couldn't make the PDF on this device. Please try again or use a laptop.");
   expect(downloaded).toBe(false);
+});
+
+// PDF-FEEDBACK-2 (review) - the CONTROL as a real test: the same 38-question sheet through the same code with banding switched OFF
+// (harness-only rewrite) must fail. If it ever passes, the long-sheet test above has stopped proving anything about bands.
+test("CONTROL: banding OFF, the same 38-question sheet is refused (PdfBlankCaptureError), no file saved", async ({ page }) => {
+  test.setTimeout(180_000);
+  await openHarness(page);
+  let downloaded = false;
+  page.on("download", () => (downloaded = true));
+  const result = await page.evaluate(() => (window as unknown as Harness).__pdf.gradedSheetBandingOff(38));
+  console.log(`[pdf-export] control (banding off): ok=${result.ok} ${result.error}: ${result.message}`);
+  expect(result.ok).toBe(false);
+  expect(result.error).toBe("PdfBlankCaptureError");
+  expect(downloaded).toBe(false);
+});
+
+// PDF-FEEDBACK-2 (review) - assertCanvasPainted's TRANSPARENT-pixel branch on a canvas Chromium really refused, not a stub.
+test("the transparent-pixel guard: a whole-sheet canvas Chromium refused reads back transparent and is rejected", async ({ page }) => {
+  test.setTimeout(180_000);
+  await openHarness(page);
+  const p = await page.evaluate(() => (window as unknown as Harness).__pdf.wholeCanvasProbe(38));
+  console.log(`[pdf-export] whole canvas probe: ${JSON.stringify(p)}`);
+  expect(p.cssH * 2).toBeGreaterThan(32_767); // past Chromium's per-side canvas limit at 2x
+  // the browser handed back a canvas of the asked size WITH a context - only its pixels are empty (the silent failure)
+  expect(p.width).toBeGreaterThan(0);
+  expect(p.height).toBeGreaterThan(0);
+  expect(p.hasCtx).toBe(true);
+  expect(p.alphas.every((a) => a === 0)).toBe(true);
+  // ... and it is the transparent check (not the size or context check) that refuses it
+  expect(p.guard).toMatch(/^PdfBlankCaptureError: pdf_blank_capture: the probe came back blank/);
+});
+
+// PDF-FEEDBACK-2 (review) - the per-bar no-duplication check on the SETS path (C): 2 sets x 20 blocks of 1,000 px (each set
+// 40,000 raster px, so banded), the real exportWorksheetSetsPdf with a marker print doc.
+test("(C) sets path: each of 40 bars across 2 long sets appears exactly once; every page has ink", async ({ page }) => {
+  test.setTimeout(240_000);
+  await openHarness(page);
+  const { result, pdf } = await exportAndDownload(page, () => page.evaluate(() => (window as unknown as Harness).__pdf.markerSets(2, 20, 1000)));
+  expect(result.ok, `export failed: ${result.error}`).toBe(true);
+  const { pages, jpegs } = readPdf(pdf!);
+  const bodies = jpegs.filter((j) => j.width >= 1000);
+  expect(bodies).toHaveLength(pages);
+  const scans = await scanBodies(page, bodies);
+  for (const [i, s] of scans.entries()) expect(s.nonWhiteShare, `page ${i + 1} body is blank`).toBeGreaterThan(0.002);
+  const rows = new Map<number, number>();
+  for (const s of scans) for (const [k, v] of Object.entries(s.rows)) rows.set(Number(k), (rows.get(Number(k)) ?? 0) + v);
+  const perBar = Array.from({ length: 40 }, (_, i) => rows.get(i) ?? 0);
+  console.log(`[pdf-export] marker sets: ${pages} pages; rows per bar (1 bar = 48): ${perBar.join(" ")}`);
+  for (const [i, r] of perBar.entries()) {
+    expect(r, `bar ${i}`).toBeGreaterThanOrEqual(44);
+    expect(r, `bar ${i}`).toBeLessThanOrEqual(50);
+  }
 });
