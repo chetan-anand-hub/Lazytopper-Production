@@ -4,7 +4,7 @@
  */
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { act, cleanup, renderHook } from "@testing-library/react";
-import { PDF_EXPORT_FAILED_LINE, PDF_MAKING_LINE, pdfProgressLabel, usePdfDownload } from "./pdfExportStatus";
+import { PDF_EXPORT_FAILED_LINE, PDF_EXPORT_FAILED_LINE_DESKTOP, PDF_MAKING_LINE, pdfProgressLabel, usePdfDownload } from "./pdfExportStatus";
 
 afterEach(() => cleanup());
 
@@ -79,5 +79,14 @@ describe("usePdfDownload", () => {
     });
     act(() => result.current.clearError());
     expect(result.current.error).toBeNull();
+  });
+
+  it("PDF-FEEDBACK-2: a desktop surface's own line (no 'use a laptop')", async () => {
+    const { result } = renderHook(() => usePdfDownload(PDF_EXPORT_FAILED_LINE_DESKTOP));
+    await act(async () => {
+      await result.current.run(async () => { throw new Error("x"); });
+    });
+    expect(result.current.error).toBe("Couldn't make the PDF on this device. Please try again.");
+    expect(result.current.error).not.toMatch(/laptop/);
   });
 });

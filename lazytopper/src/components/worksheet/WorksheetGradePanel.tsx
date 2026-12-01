@@ -882,7 +882,8 @@ export default function WorksheetGradePanel({
               Practise this topic
             </button>
           </div>
-          {downloadError && <div className="lt-wg__err" role="alert">{downloadError}</div>}
+          {/* PDF-FEEDBACK-2: ONE failure line at a time - the scorecard shows its own while it is open, this one otherwise. */}
+          {downloadError && !scorecardOpen && <div className="lt-wg__err" role="alert" data-testid="wg-pdf-error">{downloadError}</div>}
 
           <button type="button" className="lt-wg__again" onClick={handleReset}>
             Upload a different scan

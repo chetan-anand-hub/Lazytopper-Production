@@ -5,7 +5,8 @@
  *     made, the browser saves a PDF whose every page body has ink, and its page count is the N the button showed. Then a refused
  *     canvas (toDataURL -> "data:,", what an out-of-memory phone gives) shows the honest line instead of a silent nothing.
  *   Answer Checker (single-question path): the same refused canvas on the scorecard's "Download graded solution (PDF)" shows the
- *     honest line ON the scorecard (it used to go to a line hidden under the sheet).
+ *     honest line ON the scorecard (it used to go to a line hidden under the sheet) - on this desktop, without "or use a laptop"
+ *     (PDF-FEEDBACK-2).
  *
  * The student owns a Maths Mock Pack (GET /api/packs/mine), which is what lets a non-Board-Pass student print a series mock's
  * graded sheet (PACK-DOWNLOAD-RESTORE). No model is called: the grade is the recorded reply (support/gradeWorksheet.ts).
@@ -23,6 +24,7 @@ import { readPdf } from "./support/pdfFile";
 import { expect, routeApi, signInThroughLogin, test } from "./support/signedIn";
 
 const HONEST = "Couldn't make the PDF on this device. Please try again or use a laptop.";
+const HONEST_DESKTOP = "Couldn't make the PDF on this device. Please try again.";
 const PAPER_TOTAL = 80;
 
 test.beforeEach(({}, testInfo) => {
@@ -168,7 +170,8 @@ test("signed in: Answer Checker scorecard download - a refused canvas shows the 
   await watchText(page, "button");
   await page.getByRole("button", { name: /Download graded solution \(PDF\)/ }).first().click();
   const alert = page.getByTestId("scorecard-pdf-error");
-  await expect(alert).toHaveText(HONEST, { timeout: 60_000 });
+  // PDF-FEEDBACK-2: the desktop Answer Checker (a fine pointer) says "Please try again." - no "use a laptop"
+  await expect(alert).toHaveText(HONEST_DESKTOP, { timeout: 60_000 });
   await expect(alert).toBeVisible();
   expect(downloaded).toBe(false);
   const labels = (await seenTexts(page)).filter((t) => t.includes("Making your PDF"));

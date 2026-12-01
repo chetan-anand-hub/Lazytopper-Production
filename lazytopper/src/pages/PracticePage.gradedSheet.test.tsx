@@ -244,6 +244,21 @@ describe("QP-GRADED-SHEET-1 · the live Quick Practice scorecard", () => {
     expect(screen.queryByTestId("scorecard-pdf-error")).toBeNull();
   });
 
+  // PDF-FEEDBACK-2 (review): the failure line belongs to the scorecard it happened on.
+  it("★★ PDF-FEEDBACK-2: close the scorecard and open it again -> the old failure line is gone", async () => {
+    await gradeSet();
+    spies.exportPdf.mockImplementationOnce(async () => {
+      throw new Error("pdf_blank_capture");
+    });
+    fireEvent.click(await screen.findByRole("button", { name: DOWNLOAD }));
+    await screen.findByTestId("scorecard-pdf-error", {}, { timeout: 10_000 });
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    await waitFor(() => expect(screen.queryByTestId("scorecard-pdf-error")).toBeNull());
+    fireEvent.click(await screen.findByRole("button", { name: /Finish session/i }));
+    await screen.findByRole("button", { name: DOWNLOAD });
+    expect(screen.queryByTestId("scorecard-pdf-error")).toBeNull();
+  });
+
   it("★ CONTROL: nothing graded (0 attempted) ⇒ no download is offered", async () => {
     await renderAt(SET_URL(), [mkItem(1), mkItem(2)]);
     fireEvent.click(screen.getByRole("button", { name: /Finish session/i }));

@@ -9,6 +9,9 @@ import { useCallback, useRef, useState } from "react";
 /** Student-facing line for a PDF that could not be made (PDF-BANDS-1; every graded-sheet download since PDF-FEEDBACK-1). */
 export const PDF_EXPORT_FAILED_LINE = "Couldn't make the PDF on this device. Please try again or use a laptop.";
 
+/** PDF-FEEDBACK-2 (review): the same line for a student who is ALREADY on a laptop / desktop - "use a laptop" would be no help. */
+export const PDF_EXPORT_FAILED_LINE_DESKTOP = "Couldn't make the PDF on this device. Please try again.";
+
 /** Shown on the download button from the tap until the first page is ready (the page count is not known yet). */
 export const PDF_MAKING_LINE = "Making your PDF…";
 
@@ -39,8 +42,9 @@ export interface PdfDownloadState {
   clearError: () => void;
 }
 
-/** One graded-sheet download: busy flag, progress text and the honest failure line. Never throws. */
-export function usePdfDownload(): PdfDownloadState {
+/** One graded-sheet download: busy flag, progress text and the honest failure line. Never throws. `failedLine` is the line shown
+ *  on a failure (default PDF_EXPORT_FAILED_LINE; a desktop surface passes PDF_EXPORT_FAILED_LINE_DESKTOP). */
+export function usePdfDownload(failedLine: string = PDF_EXPORT_FAILED_LINE): PdfDownloadState {
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -55,14 +59,14 @@ export function usePdfDownload(): PdfDownloadState {
       await job((done, total) => setProgress(pdfProgressLabel(done, total)));
       return true;
     } catch {
-      setError(PDF_EXPORT_FAILED_LINE);
+      setError(failedLine);
       return false;
     } finally {
       busyRef.current = false;
       setBusy(false);
       setProgress(null);
     }
-  }, []);
+  }, [failedLine]);
   const clearError = useCallback(() => setError(null), []);
   return { busy, progress, error, run, clearError };
 }

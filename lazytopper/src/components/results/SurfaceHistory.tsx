@@ -190,6 +190,16 @@ export default function SurfaceHistory({ surface, uid, embedded, pendingOnly, on
   const pdf = usePdfDownload();
   const downloading = pdf.busy;
   const pdfRun = pdf.run;
+  const pdfClearError = pdf.clearError;
+  // PDF-FEEDBACK-2: a failure line belongs to the card it happened on - closing (or opening another) clears it.
+  const closeReopen = useCallback(() => {
+    pdfClearError();
+    setReopen(null);
+  }, [pdfClearError]);
+  const openReopen = useCallback((r: SessionRecord) => {
+    pdfClearError();
+    setReopen(r);
+  }, [pdfClearError]);
   // SCORECARD-SECTION-TYPE-1 - the re-opened record's stored per-question grade, so the restored card
   // shows the SAME section / type lenses the live card showed. The device's cached grade answers at once;
   // the durable payload (cross-device) fills in after. Absent -> no lens, as before.
@@ -264,7 +274,7 @@ export default function SurfaceHistory({ surface, uid, embedded, pendingOnly, on
     return m;
   }, [records]);
 
-  const closeReopen = useCallback(() => setReopen(null), []);
+
 
   // C3 — a "Download graded sheet" closure ONLY when the local caches resolve (honest).
   const gradedSheetHandler = useCallback(
@@ -325,11 +335,11 @@ export default function SurfaceHistory({ surface, uid, embedded, pendingOnly, on
                   className="lt-sh__row"
                   onClick={() => {
                     if (r.status === "graded" && onOpen) return onOpen(r);
-                    if (r.status === "graded" || !onUpload) return setReopen(r);
+                    if (r.status === "graded" || !onUpload) return openReopen(r);
                     // The host returns false when it has no paper to upload against: the row then
                     // keeps its read-only stored scorecard (a partial grade's marks stay reachable).
                     void Promise.resolve(onUpload(r)).then((handled) => {
-                      if (!handled) setReopen(r);
+                      if (!handled) openReopen(r);
                     });
                   }}
                   aria-label={`Re-open the ${r.title} scorecard`}

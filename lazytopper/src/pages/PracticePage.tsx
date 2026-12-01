@@ -3293,15 +3293,20 @@ const packTopicKey = useMemo(() => {
    *  The scorecard is DISMISSED (not merely un-finished): on a set where every question is
    *  attempted, `allDone` alone would re-raise it at once and the student could never get
    *  back to the list. "Finish session" un-dismisses it, so the result is one tap away. */
+  // PDF-FEEDBACK-1 - the graded-sheet download's busy / progress / failure line (used further down). PDF-FEEDBACK-2: a failure
+  // line belongs to the scorecard it happened on - it is cleared whenever a scorecard opens or closes, never carried onto the next.
+  const qpPdf = usePdfDownload();
+  const qpClearPdfError = qpPdf.clearError;
   /** Show the scorecard (the Finish tap's own work; the gate's Continue / Skip lands here too). */
   const finishNow = useCallback(() => {
+    qpClearPdfError();
     // QP-NO-REVIEW-GRADE-1 — the gradable working is fixed at the first Finish (never in review).
     if (!reviewMode) setWorkingAtFinish({ ...savedAnswers });
     setFinishGate(null);
     setScorecardDismissed(false);
     setSessionFinished(true);
     setReviewMode(true);
-  }, [reviewMode, savedAnswers]);
+  }, [reviewMode, savedAnswers, qpClearPdfError]);
   /**
    * QP-WORKING-AFTER-1 (owner design) — "Finish session": if any WRITTEN (subjective) question has
    * no saved working, the gate first (once per Finish tap; never a loop — its Continue and Skip go
@@ -3724,8 +3729,7 @@ const packTopicKey = useMemo(() => {
   // reopened scorecards. Display / export only: it renders the response already on screen through
   // the SHARED graded print doc; nothing is graded, scored or recorded. One download at a time.
   // PDF-FEEDBACK-1: the button says "Making your PDF… page X of N" while the sheet is made, and a PDF that could not be made
-  // says so on the scorecard (was a silent catch: the student tapped and nothing happened).
-  const qpPdf = usePdfDownload();
+  // says so on the scorecard (was a silent catch: the student tapped and nothing happened). `qpPdf` is declared above `finishNow`.
   const qpSheetDownloading = qpPdf.busy;
   const qpPdfRun = qpPdf.run;
   const downloadQpGradedSheet = useCallback((sheet: QuickPracticeGradedSheet | null) => {
@@ -3751,11 +3755,12 @@ const packTopicKey = useMemo(() => {
         /* the bank chapter could not load (offline, not cached): the rows show what the record holds */
       }
       if (seq !== reopenSeqRef.current) return;
+      qpClearPdfError();
       setQpReopen({ record, payload, bank });
     } catch {
       /* honest fallback: the plain page */
     }
-  }, [reopenUid]);
+  }, [reopenUid, qpClearPdfError]);
 
   // C — ONE reopen per return: the `review` param is consumed once, then stripped with
   // `replace` (no extra history entry). Waits for auth to resolve; signed-out / overlay → just
@@ -4591,6 +4596,7 @@ const packTopicKey = useMemo(() => {
   };
   const showMissed = firstMissedId && !overlay ? () => openSolutionFor(firstMissedId) : null;
   const closeScorecard = () => {
+    qpClearPdfError(); // PDF-FEEDBACK-2: never carry a failure line onto the next result
     setScorecardDismissed(true);
     setSessionFinished(false);
     setSignInToGrade(false);
@@ -5107,7 +5113,10 @@ const packTopicKey = useMemo(() => {
   const recTopic = (record.topicKeys || []).find((k) => k && !k.startsWith("mixed:")) || canonicalTopicKey || topicParam;
   const recSubject: "Maths" | "Science" = record.subject === "science" ? "Science" : "Maths";
   const navBack = { state: { back: here, backLabel: "Back to practice" } };
-  const close = () => setQpReopen(null);
+  const close = () => {
+    qpClearPdfError(); // PDF-FEEDBACK-2
+    setQpReopen(null);
+  };
   // "Where marks slipped": every stored result that lost marks, with the bank's right option and
   // steps. "Your answer" is the STORED pick (FOLLOWUPS-1 C2); an older record has none, so the line is left out.
   const rows: ScorecardWrongAnswer[] = [];
