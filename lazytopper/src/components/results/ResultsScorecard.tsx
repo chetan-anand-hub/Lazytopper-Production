@@ -95,6 +95,12 @@ interface ResultsScorecardProps {
   /** ASK-FIX-1 — set by a history RE-OPEN of a stored result: the upgrade line may still show, but its
    *  "shown" event is not counted (it would inflate the funnel with old results). */
   reopened?: boolean;
+  /** PDF-FEEDBACK-1 — while the host is making a graded-sheet PDF: the busy download button reads this
+   *  ("Making your PDF… page X of N") instead of its fixed busy label. Absent → unchanged. */
+  pdfProgress?: string | null;
+  /** PDF-FEEDBACK-1 — the host's honest "couldn't make the PDF" line, shown under the actions (the sheet
+   *  covers the page, so a line on the page itself would be hidden). Absent → unchanged. */
+  pdfError?: string | null;
 }
 
 // The locked card is its own lazy chunk (PERF-3 entry budget); it loads only when a lock shows.
@@ -641,7 +647,7 @@ const PAPER_NOUN: Partial<Record<ScorecardVariant["surface"], string>> = {
   "full-mock": "mock paper",
 };
 
-export default function ResultsScorecard({ variant, onClose, belowScore, hideShare, askFirstFeedback, allPendingSlot, limitKey, reopened }: ResultsScorecardProps) {
+export default function ResultsScorecard({ variant, onClose, belowScore, hideShare, askFirstFeedback, allPendingSlot, limitKey, reopened, pdfProgress, pdfError }: ResultsScorecardProps) {
   // FEEDBACK-2 - the in-flow slot BELOW the buttons where "Was this useful?" sits on a phone, so it can
   // never cover the scorecard's own buttons. Empty (and hidden) unless the card is portaled into it.
   const feedbackSlotRef = useRef<HTMLDivElement | null>(null);
@@ -920,7 +926,7 @@ export default function ResultsScorecard({ variant, onClose, belowScore, hideSha
                   disabled={a.disabled || a.busy}
                 >
                   {a.tag && <span className="lt-sc__mitag">{a.tag}</span>}
-                  <span className="lt-sc__milbl">{a.busy ? a.busyLabel : a.label}</span>
+                  <span className="lt-sc__milbl">{a.busy ? (pdfProgress || a.busyLabel) : a.label}</span>
                 </button>
               ))}
             </div>
@@ -941,11 +947,16 @@ export default function ResultsScorecard({ variant, onClose, belowScore, hideSha
                 onClick={a.onClick}
                 disabled={a.disabled || a.busy}
               >
-                {a.busy ? a.busyLabel : a.label}
+                {a.busy ? (pdfProgress || a.busyLabel) : a.label}
               </button>
             ))}
           </div>
         )}
+        {pdfError ? (
+          <p className="lt-sc__pdferr" role="alert" data-testid="scorecard-pdf-error">
+            {pdfError}
+          </p>
+        ) : null}
         <div ref={feedbackSlotRef} className="lt-sc__fbslot" data-lt-feedback-slot="" />
       </div>
     </div>
@@ -1255,6 +1266,7 @@ const SC_CSS = `
 .lt-sc__milbl { flex: 1; }
 .lt-sc__fbslot:empty { display: none; }
 .lt-sc__foot { font-size: 11.5px; color: #6b7a90; margin: 14px 0 0; line-height: 1.5; }
+.lt-sc__pdferr { font-size: 13px; color: #b42318; margin: 12px 0 0; line-height: 1.45; }
 
 /* ── Mobile: bottom sheet + stacked groups/buttons (reflow at 1024px) ── */
 @media (max-width: 1023px) {

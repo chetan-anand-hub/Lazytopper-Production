@@ -5,6 +5,7 @@ import type { PersistedWorksheet } from "../../services/worksheetSessionStore";
 import { getWorksheetGrade, listStoredWorksheetsLite } from "../../services/worksheetSessionStore";
 import { worksheetNomenclature } from "./worksheetModel";
 import { exportGradedWorksheetPdf } from "./worksheetPdfExport";
+import { usePdfDownload } from "./pdfExportStatus";
 import { GRADED_SHEET_KIND } from "./WorksheetGradedPrintDoc";
 import ResultsScorecard from "../results/ResultsScorecard";
 import LockedDetailLazy from "../results/LockedDetailLazy";
@@ -293,9 +294,13 @@ export default function WorksheetGradePanel({
   const freshGradedAtRef = useRef<number | null>(null);
   // PR-A: the auto scorecard popup + the tap-to-reveal sheet state.
   const [scorecardOpen, setScorecardOpen] = useState(false);
-  const [downloading, setDownloading] = useState(false);
   const [openSecs, setOpenSecs] = useState<Record<string, boolean>>({});
-  const [downloadError, setDownloadError] = useState<string | null>(null);
+  // PDF-FEEDBACK-1: one download at a time, "page X of N" while it is made, the honest line when it cannot be.
+  const gradedPdf = usePdfDownload();
+  const downloading = gradedPdf.busy;
+  const downloadError = gradedPdf.error;
+  const clearDownloadError = gradedPdf.clearError;
+  const runGradedPdf = gradedPdf.run;
   // GRADING-JOBS-1 J2 — a background grade: rows as they land, resume after a reload, and
   // "grade the remaining N" after an interruption. One slot per worksheet (sessionStorage).
   const jobUi = useGradingJob();
@@ -431,11 +436,9 @@ export default function WorksheetGradePanel({
   }, [sections]);
 
   const handleDownload = useCallback(async () => {
-    if (!response || downloading) return;
-    setDownloadError(null);
-    setDownloading(true);
-    try {
-      await exportGradedWorksheetPdf({
+    if (!response) return;
+    await runGradedPdf((onProgress) =>
+      exportGradedWorksheetPdf({
         ws,
         response,
         name: nomen.name,
@@ -443,13 +446,10 @@ export default function WorksheetGradePanel({
         coaching: buildCoaching(response),
         kindLabel: GRADED_SHEET_KIND.worksheet,
         gradedAt: fromCache ? null : freshGradedAtRef.current,
-      });
-    } catch {
-      setDownloadError("Couldn’t build the PDF — please try again.");
-    } finally {
-      setDownloading(false);
-    }
-  }, [response, downloading, ws, nomen, fromCache]);
+        onProgress,
+      }),
+    );
+  }, [response, runGradedPdf, ws, nomen, fromCache]);
 
   const handlePractise = useCallback(() => {
     const subjectLower = /sci/i.test(ws.subject) ? "science" : "maths";
@@ -590,9 +590,9 @@ export default function WorksheetGradePanel({
     setStage(null);
     setError(null);
     setScorecardOpen(false);
-    setDownloadError(null);
+    clearDownloadError();
     if (fileInputRef.current) fileInputRef.current.value = "";
-  }, [tray.clear]);
+  }, [tray.clear, clearDownloadError]);
 
   const hasFile = !!imageBase64;
 
@@ -698,6 +698,8 @@ export default function WorksheetGradePanel({
         <ResultsScorecard
           askFirstFeedback // FIRST-FEEDBACK-1 — live, just-graded scorecard only
           limitKey={{ kind: "worksheet", resultKey: nomen.code }} // LIMITS-1 PR-2 — Worksheet surface
+          pdfProgress={gradedPdf.progress} // PDF-FEEDBACK-1
+          pdfError={gradedPdf.error}
           variant={withMarkOnPhoto(withPaperTutorAsks(
             withGuideTarget(
               worksheetScorecardVariant({
@@ -873,7 +875,7 @@ export default function WorksheetGradePanel({
           <div className="lt-wg__actions">
             {detailOpen && (
             <button type="button" className="lt-wg__act lt-wg__act--primary" onClick={handleDownload} disabled={downloading}>
-              {downloading ? "Preparing PDF…" : "↓ Download graded sheet (PDF)"}
+              {downloading ? (gradedPdf.progress ?? "Preparing PDF…") : "↓ Download graded sheet (PDF)"}
             </button>
             )}
             <button type="button" className="lt-wg__act lt-wg__act--ghost" onClick={handlePractise}>

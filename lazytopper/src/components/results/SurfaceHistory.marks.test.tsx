@@ -152,3 +152,47 @@ describe("SHEET-HEADER-1 · history download header", () => {
     expect(args.gradedAt).toBe(RECORD.gradedAt);
   });
 });
+
+// PDF-FEEDBACK-1 — the history list's re-download was a silent catch: a failed PDF ended the spinner and said nothing.
+describe("PDF-FEEDBACK-1 · history download progress + honest failure", () => {
+  it("★★ a PDF that cannot be made shows the honest line on the re-opened scorecard", async () => {
+    h.grade = V1_GRADE;
+    h.exportPdf.mockImplementationOnce(async () => {
+      throw new Error("pdf_blank_capture");
+    });
+    render(<SurfaceHistory surface="worksheet" uid="u-1" />);
+    fireEvent.click(screen.getByRole("button", { name: /Re-open the Real Numbers · Worksheet scorecard/ }));
+    const download = await screen.findByRole("button", { name: /Download graded sheet/ });
+    await act(async () => {
+      fireEvent.click(download);
+    });
+    const alert = await screen.findByTestId("scorecard-pdf-error");
+    expect(alert.textContent).toBe("Couldn't make the PDF on this device. Please try again or use a laptop.");
+  });
+
+  it("★★ while the PDF is made the button reads 'page X of N' and a second tap does nothing", async () => {
+    h.grade = V1_GRADE;
+    let finish: () => void = () => {};
+    h.exportPdf.mockImplementationOnce((async (args: { onProgress?: (d: number, t: number) => void }) => {
+      args.onProgress?.(0, 4);
+      args.onProgress?.(2, 4);
+      await new Promise<void>((r) => (finish = r));
+      return "file.pdf";
+    }) as unknown as (a: { coaching: string }) => Promise<string>);
+    render(<SurfaceHistory surface="worksheet" uid="u-1" />);
+    fireEvent.click(screen.getByRole("button", { name: /Re-open the Real Numbers · Worksheet scorecard/ }));
+    const download = await screen.findByRole("button", { name: /Download graded sheet/ });
+    await act(async () => {
+      fireEvent.click(download);
+    });
+    const busy = await screen.findByRole("button", { name: /Making your PDF… page 3 of 4/ }, { timeout: 10_000 });
+    expect((busy as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(busy);
+    await act(async () => {
+      finish();
+    });
+    expect(h.exportPdf).toHaveBeenCalledTimes(1);
+    await screen.findByRole("button", { name: /Download graded sheet/ });
+    expect(screen.queryByTestId("scorecard-pdf-error")).toBeNull();
+  });
+});

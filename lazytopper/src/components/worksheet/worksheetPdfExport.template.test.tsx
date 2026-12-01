@@ -63,7 +63,9 @@ beforeEach(() => {
   for (const m of [addImageMock, addPageMock, textMock]) m.mockClear();
   document.body.innerHTML = `<div id="root"></div>`;
   html2canvasMock.mockReset();
-  html2canvasMock.mockResolvedValue({ width: 1520, height: 5000, toDataURL: () => "data:image/jpeg;base64,AAA" });
+  // a FRESH canvas per capture, as the real html2canvas returns (PDF-FEEDBACK-1: a several-paper file releases each set's raster,
+  // so one shared object would read back 0 x 0 on the next set)
+  html2canvasMock.mockImplementation(async () => ({ width: 1520, height: 5000, toDataURL: () => "data:image/jpeg;base64,AAA" }));
   vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({ fillStyle: "", fillRect: vi.fn(), drawImage: vi.fn() } as unknown as CanvasRenderingContext2D);
   vi.spyOn(HTMLCanvasElement.prototype, "toDataURL").mockReturnValue("data:image/jpeg;base64,AAA");
 });

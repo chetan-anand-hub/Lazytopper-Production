@@ -98,6 +98,7 @@ vi.mock("../analytics/analytics", async (importActual) => {
 
 import PracticePage from "./PracticePage";
 import { UNTYPED_MARKS_NOTE } from "../lib/mistakeDisplay";
+import { PDF_EXPORT_FAILED_LINE } from "../components/worksheet/pdfExportStatus";
 import { buildPracticeQuestionsWithAiTopup } from "../components/practice/practiceQuestionBuilder";
 import { gradeWorksheet } from "../ai/aiClient";
 
@@ -207,6 +208,40 @@ describe("QP-GRADED-SHEET-1 · the live Quick Practice scorecard", () => {
     // ★ Display only: the download recorded nothing.
     expect([spies.writeSessionRecord.mock.calls.length, spies.writeSessionPerQuestion.mock.calls.length,
       spies.recordAttempt.mock.calls.length, spies.recordMistake.mock.calls.length]).toEqual(writesBefore);
+  });
+
+  // PDF-FEEDBACK-1 — the download was a silent catch (the student tapped and nothing happened).
+  it("★★ PDF-FEEDBACK-1: a PDF that cannot be made shows the honest line on the scorecard", async () => {
+    await gradeSet();
+    spies.exportPdf.mockImplementationOnce(async () => {
+      throw new Error("pdf_blank_capture");
+    });
+    fireEvent.click(await screen.findByRole("button", { name: DOWNLOAD }));
+    const alert = await screen.findByTestId("scorecard-pdf-error");
+    expect(alert.textContent).toBe(PDF_EXPORT_FAILED_LINE);
+    expect(alert.getAttribute("role")).toBe("alert");
+  });
+
+  it("★★ PDF-FEEDBACK-1: while the PDF is made the button reads 'page X of N' and is disabled (no double tap)", async () => {
+    await gradeSet();
+    let finish: () => void = () => {};
+    spies.exportPdf.mockImplementationOnce(
+      (async (args: { onProgress?: (d: number, t: number) => void }) => {
+        args.onProgress?.(0, 3);
+        args.onProgress?.(1, 3);
+        await new Promise<void>((r) => (finish = r));
+        return "file.pdf";
+      }) as unknown as () => Promise<string>,
+    );
+    fireEvent.click(await screen.findByRole("button", { name: DOWNLOAD }));
+    // the PDF module is imported on the tap: give it time to load
+    const busy = await screen.findByRole("button", { name: /Making your PDF… page 2 of 3/ }, { timeout: 10_000 });
+    expect((busy as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(busy);
+    expect(spies.exportPdf).toHaveBeenCalledTimes(1);
+    finish();
+    await screen.findByRole("button", { name: DOWNLOAD });
+    expect(screen.queryByTestId("scorecard-pdf-error")).toBeNull();
   });
 
   it("★ CONTROL: nothing graded (0 attempted) ⇒ no download is offered", async () => {

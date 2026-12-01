@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   getSurfaceHistory,
   getSubjectProgress,
@@ -15,6 +15,7 @@ import { getWorksheetSession, getWorksheetGrade } from "../../services/worksheet
 import type { WorksheetGradeResponse } from "../../ai/aiClient";
 import { lazySheet } from "../../lib/lazySheet";
 import type { SurfaceHistoryReopenProps } from "./SurfaceHistoryReopen";
+import { usePdfDownload } from "../worksheet/pdfExportStatus";
 import {
   MISTAKES_BY_KIND_HEADING,
   STORED_MISTAKE_TYPES,
@@ -185,8 +186,10 @@ const cloudRefreshInFlight = new Map<string, Promise<void>>();
 
 export default function SurfaceHistory({ surface, uid, embedded, pendingOnly, onUpload, onOpen, cloud }: SurfaceHistoryProps) {
   const [reopen, setReopen] = useState<SessionRecord | null>(null);
-  const [downloading, setDownloading] = useState(false);
-  const downloadingRef = useRef(false);
+  // PDF-FEEDBACK-1: busy + "page X of N" + the honest failure line (was a silent catch).
+  const pdf = usePdfDownload();
+  const downloading = pdf.busy;
+  const pdfRun = pdf.run;
   // SCORECARD-SECTION-TYPE-1 - the re-opened record's stored per-question grade, so the restored card
   // shows the SAME section / type lenses the live card showed. The device's cached grade answers at once;
   // the durable payload (cross-device) fills in after. Absent -> no lens, as before.
@@ -273,31 +276,24 @@ export default function SurfaceHistory({ surface, uid, embedded, pendingOnly, on
       const grade = getWorksheetGrade<WorksheetGradeResponse>(record.worksheetId);
       if (!ws || !grade || !grade.ok) return undefined;
       return () => {
-        if (downloadingRef.current) return;
-        downloadingRef.current = true;
-        setDownloading(true);
-        // SPEED-PH-1 - the PDF engine loads on the tap (the scorecard shows "Preparing..." while
-        // `downloading`), not with the page; a failed chunk ends the spinner like a failed export.
-        void Promise.all([import("../worksheet/worksheetPdfExport"), import("../worksheet/WorksheetGradedPrintDoc")])
-          .then(([pdf, doc]) =>
-            pdf.exportGradedWorksheetPdf({
-              ws,
-              response: grade,
-              name: record.title,
-              code: record.id,
-              coaching: storedCoaching(record, grade),
-              kindLabel: doc.gradedSheetKindFor(record.surface),
-              gradedAt: record.gradedAt,
-            }),
-          )
-          .catch(() => undefined)
-          .finally(() => {
-            downloadingRef.current = false;
-            setDownloading(false);
+        // SPEED-PH-1 - the PDF engine loads on the tap (the scorecard shows the progress while
+        // `downloading`), not with the page. PDF-FEEDBACK-1: a failed chunk or export shows the honest line.
+        void pdfRun(async (onProgress) => {
+          const [mod, doc] = await Promise.all([import("../worksheet/worksheetPdfExport"), import("../worksheet/WorksheetGradedPrintDoc")]);
+          await mod.exportGradedWorksheetPdf({
+            ws,
+            response: grade,
+            name: record.title,
+            code: record.id,
+            coaching: storedCoaching(record, grade),
+            kindLabel: doc.gradedSheetKindFor(record.surface),
+            gradedAt: record.gradedAt,
+            onProgress,
           });
+        });
       };
     },
-    [],
+    [pdfRun],
   );
 
   const copy = SURFACE_COPY[surface];
@@ -369,6 +365,8 @@ export default function SurfaceHistory({ surface, uid, embedded, pendingOnly, on
           onClose={closeReopen}
           onDownload={gradedSheetHandler(reopen)}
           downloading={downloading}
+          pdfProgress={pdf.progress}
+          pdfError={pdf.error}
           response={reopenGrade && reopenGrade.id === reopen.id ? reopenGrade.response : null}
           questions={getWorksheetSession(reopen.worksheetId)?.questions}
           onUploadSheet={

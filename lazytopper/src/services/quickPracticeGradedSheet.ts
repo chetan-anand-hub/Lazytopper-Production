@@ -201,7 +201,11 @@ export function buildQuickPracticeGradedSheet(args: {
 
 /** Download it through the SHARED graded-sheet export (imported on click, as Check & Improve does,
  *  so the PDF libraries never load with the practice page). */
-export async function downloadQuickPracticeGradedSheet(sheet: QuickPracticeGradedSheet): Promise<string> {
+export async function downloadQuickPracticeGradedSheet(
+  sheet: QuickPracticeGradedSheet,
+  /** PDF-FEEDBACK-1: the download button's "page X of N". */
+  onProgress?: (done: number, total: number) => void,
+): Promise<string> {
   const { exportGradedWorksheetPdf } = await import("../components/worksheet/worksheetPdfExport");
-  return exportGradedWorksheetPdf(sheet);
+  return exportGradedWorksheetPdf(onProgress ? { ...sheet, onProgress } : sheet);
 }

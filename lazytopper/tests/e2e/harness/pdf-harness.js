@@ -1,0 +1,178 @@
+// PDF-FEEDBACK-1 - the real-browser harness. Drives the REAL export code (src/components/worksheet/worksheetPdfExport.ts) in
+// Chromium through the spec's own Vite dev server, so html2canvas, jsPDF and the print docs are the ones that ship. Exposes
+// window.__pdf for tests/e2e/pdf-export.spec.ts; the PDF itself is taken from the browser's download (jsPDF save()).
+import { createElement as h } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  exportGradedWorksheetPdf,
+  exportWorksheetSetsPdf,
+  renderElementToPdf,
+} from "/src/components/worksheet/worksheetPdfExport.ts";
+import { WorksheetGradedPrintDoc } from "/src/components/worksheet/WorksheetGradedPrintDoc.tsx";
+import { pdfProgressLabel, PDF_EXPORT_FAILED_LINE } from "/src/components/worksheet/pdfExportStatus.ts";
+
+const LONG =
+  "A ladder 15 m long reaches a window 12 m above the ground on one side of a street. Keeping its foot at the same point, the " +
+  "ladder is turned to the other side of the street to reach a window 9 m high. Find the width of the street, showing every step " +
+  "of the Pythagoras working, the units at each line, and the final answer in metres with a one-line justification. ";
+
+/** A synthetic graded sheet: `n` questions, each with long question text, five long model steps and five long marked steps. */
+export function longSheet(n, tag = "") {
+  const questions = [];
+  const results = [];
+  for (let i = 1; i <= n; i += 1) {
+    questions.push({
+      qNumber: i,
+      id: `q${i}`,
+      subject: "Maths",
+      topicKey: "triangles",
+      topicLabel: "Triangles",
+      section: i <= 20 ? "A" : "C",
+      questionText: `${tag}Q${i}. ${LONG}${LONG}`,
+      marks: 3,
+      solutionSteps: [1, 2, 3, 4, 5].map((k) => `${tag}Step ${k} of Q${i}: ${LONG}`),
+      finalAnswer: "21 m",
+    });
+    results.push({
+      qNumber: i,
+      couldNotRead: false,
+      totalMarks: 3,
+      marksAwarded: i % 3,
+      teacherNote: `Q${i}: ${LONG}`,
+      annotatedSteps: [1, 2, 3, 4, 5].map((k) => ({ stepNumber: k, description: `Q${i} marked step ${k}: ${LONG}`, marksAwarded: 0.5, correct: k % 2 === 0 })),
+      mistakeSummary: { conceptual: 0, calculation: 1, silly: 0, presentation: 0 },
+    });
+  }
+  const ws = {
+    worksheetId: "e2e-long-sheet",
+    createdAt: "2026-12-01T00:00:00Z",
+    title: "Maths · Full-Length Test (synthetic)",
+    subject: "Maths",
+    grade: "10",
+    sectionFilter: "All sections (A–E)",
+    totalMarks: n * 3,
+    questions,
+  };
+  const response = {
+    ok: true,
+    results,
+    totalQuestions: n,
+    gradedCount: n,
+    pendingCount: 0,
+    gradedMarksAwarded: results.reduce((a, r) => a + r.marksAwarded, 0),
+    gradedMarksTotal: n * 3,
+    worksheetTotalMarks: n * 3,
+  };
+  return { ws, response, name: "Synthetic long sheet", code: "FM-M-E2E", coaching: "Synthetic coaching line.", kindLabel: "Full Mock" };
+}
+
+const labels = [];
+function onProgress(done, total) {
+  const l = pdfProgressLabel(done, total);
+  labels.push(l);
+  document.getElementById("progress").textContent = l;
+}
+
+/** The laid-out height of the graded doc at the export's 760 px width (for the expected page count). */
+async function measureSheet(n) {
+  const host = document.createElement("div");
+  host.style.cssText = "position:absolute;left:-10000px;top:0;width:760px;background:#fff";
+  document.body.appendChild(host);
+  const root = createRoot(host);
+  const sheet = longSheet(n);
+  root.render(h(WorksheetGradedPrintDoc, sheet));
+  await new Promise((r) => setTimeout(r, 600));
+  const height = host.getBoundingClientRect().height;
+  root.unmount();
+  host.remove();
+  return height;
+}
+
+/** Marker document: `n` blocks of `blockH` CSS px, each starting with a 24 px full-width bar in its own colour, then three black
+ *  rules (at ~224, ~532 and ~840 px) - drawn 40 px in from each side, so the centre-column scan reads only the coloured bars. */
+export const MARKER_BAR = 24;
+export function markerColour(i) {
+  const lv = [40, 100, 160, 220];
+  return [lv[i % 4], lv[Math.floor(i / 4) % 4], i < 16 ? 60 : i < 32 ? 200 : 130];
+}
+function MarkerDoc({ n, blockH }) {
+  const blocks = [];
+  for (let i = 0; i < n; i += 1) {
+    const [r, g, b] = markerColour(i);
+    blocks.push(
+      h("div", { key: i, style: { height: `${blockH}px`, boxSizing: "border-box", background: "#ffffff" } },
+        h("div", { style: { height: `${MARKER_BAR}px`, background: `rgb(${r},${g},${b})` } }),
+        // black rules every ~300 px (incl. near the block's end), so every page of the file has ink on it
+        h("div", { style: { height: "8px", margin: "200px 40px 0", background: "#000000" } }),
+        h("div", { style: { height: "8px", margin: "300px 40px 0", background: "#000000" } }),
+        h("div", { style: { height: "8px", margin: "300px 40px 0", background: "#000000" } }),
+      ),
+    );
+  }
+  return h("div", { style: { background: "#ffffff", width: "760px" } }, blocks);
+}
+
+async function settle(fn) {
+  labels.length = 0;
+  document.getElementById("status").textContent = "";
+  try {
+    const file = await fn();
+    document.getElementById("status").textContent = `saved ${file}`;
+    return { ok: true, file, labels: [...labels] };
+  } catch (e) {
+    document.getElementById("status").textContent = PDF_EXPORT_FAILED_LINE;
+    return { ok: false, error: String(e && e.name), message: String(e && e.message), labels: [...labels] };
+  }
+}
+
+window.__pdf = {
+  measureSheet,
+  markerColour,
+  MARKER_BAR,
+  gradedSheet: (n) => settle(() => exportGradedWorksheetPdf({ ...longSheet(n), onProgress })),
+  markerDoc: (n, blockH) => settle(() => renderElementToPdf(h(MarkerDoc, { n, blockH }), "markers.pdf", { onProgress })),
+  sets: (n, perSet) =>
+    settle(() => {
+      const sets = [];
+      for (let s = 1; s <= n; s += 1) {
+        // each set's own text, so no two pages are the same image (jsPDF stores an identical image once)
+        const one = longSheet(perSet, `Set ${s} · `).ws;
+        sets.push({ code: `PK-M-E2E-${s}`, ws: { ...one, worksheetId: `e2e-set-${s}`, title: `Set ${s}` } });
+      }
+      return exportWorksheetSetsPdf(sets, "answers", { filename: "sets.pdf", rasterScale: 2 });
+    }),
+  /** Force the failure a refused canvas gives on a real phone: every capture comes back 0 x 0. */
+  breakCanvas: () => {
+    HTMLCanvasElement.prototype.toDataURL = () => "data:,";
+  },
+  /** Decode a JPEG (base64) and count, per marker colour, the rows whose centre pixel is that colour; and the non-white share. */
+  async scanJpeg(b64) {
+    const img = new Image();
+    img.src = `data:image/jpeg;base64,${b64}`;
+    await img.decode();
+    const c = document.createElement("canvas");
+    c.width = img.naturalWidth;
+    c.height = img.naturalHeight;
+    const ctx = c.getContext("2d");
+    ctx.drawImage(img, 0, 0);
+    const { data } = ctx.getImageData(0, 0, c.width, c.height);
+    let nonWhite = 0;
+    for (let k = 0; k < data.length; k += 4 * 7) if (data[k] < 235 || data[k + 1] < 235 || data[k + 2] < 235) nonWhite += 1;
+    const sampled = Math.ceil(data.length / (4 * 7));
+    const rows = {};
+    const x = Math.floor(c.width / 2);
+    for (let y = 0; y < c.height; y += 1) {
+      const o = (y * c.width + x) * 4;
+      const px = [data[o], data[o + 1], data[o + 2]];
+      for (let i = 0; i < 48; i += 1) {
+        const m = markerColour(i);
+        if (Math.abs(px[0] - m[0]) + Math.abs(px[1] - m[1]) + Math.abs(px[2] - m[2]) < 36) {
+          rows[i] = (rows[i] || 0) + 1;
+          break;
+        }
+      }
+    }
+    return { width: c.width, height: c.height, nonWhiteShare: nonWhite / sampled, rows };
+  },
+};
+document.getElementById("status").textContent = "ready";
