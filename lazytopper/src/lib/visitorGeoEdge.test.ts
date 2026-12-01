@@ -41,6 +41,9 @@ describe("GET /__geo", () => {
     expect(res).toBeDefined();
     expect(res!.status).toBe(200);
     expect(res!.headers.get("cache-control")).toBe("private, no-store");
+    // The CDN must never store it either (measured: without these the preview edge cached it).
+    expect(res!.headers.get("cdn-cache-control")).toBe("no-store");
+    expect(res!.headers.get("vercel-cdn-cache-control")).toBe("no-store");
     const text = await res!.text();
     expect(JSON.parse(text)).toEqual({ country: "IN", region: "MH", city: "Navi Mumbai" });
     for (const leak of ["203.0.113.9", "19.03", "73.02", "400703"]) expect(text).not.toContain(leak);

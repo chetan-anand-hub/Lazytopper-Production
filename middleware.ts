@@ -274,7 +274,8 @@ export function serveRequest(
  *   -> 200 {}                          no country header (local dev, a non-Vercel host): the client stores nothing
  *
  * ★ NEVER the IP, latitude / longitude or postal code — only these three fields are ever read. `Cache-Control: private,
- *   no-store` so no shared cache can hand one visitor another's city. A GET only; anything else falls through untouched.
+ *   no-store` + `CDN-Cache-Control` / `Vercel-CDN-Cache-Control: no-store`, so no shared cache (Vercel's edge included) can
+ *   hand one visitor another's city. A GET only; anything else falls through untouched.
  * ★ FAIL OPEN: any fault answers `{}`; the rest of the middleware never sees this path.
  */
 export const GEO_PATH = "/__geo";
@@ -327,6 +328,10 @@ export function geoResponse(request: Request): Response | undefined {
     headers: {
       "content-type": "application/json; charset=utf-8",
       "cache-control": "private, no-store",
+      // Measured on the preview: with Cache-Control alone Vercel's CDN answered `x-vercel-cache: HIT` (one visitor's city
+      // could be served to another). These two are the CDN-only directives Vercel honours; they are not sent to the browser.
+      "cdn-cache-control": "no-store",
+      "vercel-cdn-cache-control": "no-store",
       "x-robots-tag": "noindex",
     },
   });
