@@ -1397,6 +1397,8 @@ server.listen(config.PORT, () => {
   }
   // CLICKID-1 — the daily sweep that nulls ad click ids 90 days after the order (AD_CLICK_SWEEP_DISABLED=1 arms nothing).
   require('./services/adClick.cjs').createAdClickSweeper({ db: adminFirestore, log: (line) => console.log(line) }).start();
+  // VISITOR-GEO-1 — the daily sweep that deletes approxCities rows not seen for 365 days (APPROX_CITY_SWEEP_DISABLED=1 arms nothing).
+  require('./routes/visitorGeo.cjs').createApproxCitySweeper({ db: adminFirestore, log: (line) => console.log(line) }).start();
   // GST-INVOICE-BACKDATE-1 — the hourly drain of state forms + reminders; armed only with invoicing, email and the link secret.
   gstBackdate.startRunner();
 

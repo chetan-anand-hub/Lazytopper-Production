@@ -19,7 +19,9 @@
  *   no id, and the per-student row is written only from a signed-in call.
  * ★ STRICT INPUT: unknown fields 400; country must be 2 capital letters, region 1-3 capitals/digits (ISO 3166-2 suffix), city
  *   letters / spaces / . ' ( ) - only, <= 60 chars. Nothing is "fixed"; a bad value is refused. Missing country -> 204, nothing.
- * ★ BOUNDED: at most MAX_PLACES_PER_DAY distinct places per day per process; beyond that the city becomes "(other)".
+ * ★ BOUNDED: at most MAX_PLACES_PER_DAY distinct places per day per process; beyond that the place becomes "<CC>||(other)".
+ * ★ RETENTION: approxCities rows whose latest sighting is more than 365 days old are deleted by a daily unref'd sweep
+ *   (createApproxCitySweeper; APPROX_CITY_SWEEP_DISABLED=1 arms nothing).
  * ★ Bots 204; per-IP cap 429; KILL SWITCH VISITOR_GEO_DISABLED=1 -> 204, nothing read or written.
  */
 const { clientIp, resolveTrustedHops } = require('../services/emailCode.cjs');
@@ -124,7 +126,9 @@ function createVisitorGeoRoutes(deps = {}) {
       placesSeen.add(id);
       return data;
     }
-    return { ...data, city: data.city ? OTHER_CITY : null };
+    // Past the cap BOTH region and city collapse, so a day's keys stay bounded by MAX_PLACES_PER_DAY plus at most
+    // two per country (`<CC>||(other)` / `<CC>||`) per metric - far below Firestore's per-document field limit.
+    return { ...data, region: null, city: data.city ? OTHER_CITY : null };
   }
   function overCap(key, nowMs) {
     let e = hits.get(key);
@@ -214,6 +218,50 @@ function createVisitorGeoRoutes(deps = {}) {
   return { handle };
 }
 
+/* ── retention: the daily sweep ──────────────────────────────────────────────────────────────────────────────── */
+
+const RETENTION_MS = 365 * 24 * 60 * 60 * 1000;
+const SWEEP_BATCH = 300;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Deletes approxCities rows whose `last.at` (ms) is more than 365 days old - a single-field range query, no composite
+ *  index. At most SWEEP_BATCH per run; the next run takes the rest. Returns { deleted }. Throws only if a read fails. */
+async function purgeStaleApproxCities(db, nowMs) {
+  const snap = await db.collection(APPROX_CITIES_COLLECTION).where('last.at', '<=', nowMs - RETENTION_MS).limit(SWEEP_BATCH).get();
+  const docs = [];
+  snap.forEach((d) => docs.push(d));
+  for (const d of docs) await d.ref.delete();
+  return { deleted: docs.length };
+}
+
+/** The daily timer (unref'd): one run a minute after boot, then every 24 h. APPROX_CITY_SWEEP_DISABLED=1 arms nothing. */
+function createApproxCitySweeper({ db, env = process.env, now = () => Date.now(), log = () => {}, setTimeoutFn = setTimeout, setIntervalFn = setInterval } = {}) {
+  async function runOnce() {
+    if (!db) return { deleted: 0 };
+    try {
+      const r = await purgeStaleApproxCities(db, now());
+      if (r.deleted) log(`[visitor-geo] deleted ${r.deleted} city row(s) not seen for a year`);
+      return r;
+    } catch (e) {
+      log(`[visitor-geo] retention sweep failed: ${(e && e.code) || 'error'}`);
+      return { deleted: 0, failed: true };
+    }
+  }
+  function start() {
+    if (!db || /^(1|true|on|yes)$/i.test(String((env && env.APPROX_CITY_SWEEP_DISABLED) || '').trim())) {
+      log('[visitor-geo] retention sweep OFF');
+      return null;
+    }
+    const first = setTimeoutFn(() => void runOnce(), 60 * 1000);
+    const every = setIntervalFn(() => void runOnce(), DAY_MS);
+    if (first && typeof first.unref === 'function') first.unref();
+    if (every && typeof every.unref === 'function') every.unref();
+    log('[visitor-geo] retention sweep ON (daily)');
+    return { first, every };
+  }
+  return { start, runOnce };
+}
+
 let mounted = null;
 /** The ONE-LINE mount used by server/index.cjs; built once, on the first request. */
 function handleVisitorGeoRequest(req, res, deps) {
@@ -224,6 +272,9 @@ function handleVisitorGeoRequest(req, res, deps) {
 module.exports = {
   createVisitorGeoRoutes,
   handleVisitorGeoRequest,
+  createApproxCitySweeper,
+  purgeStaleApproxCities,
+  RETENTION_MS,
   validateGeo,
   placeKey,
   isVisitorGeoDisabled,

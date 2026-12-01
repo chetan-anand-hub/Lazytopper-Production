@@ -1,8 +1,8 @@
 // VISITOR-GEO-1 — the island's copy of the visit half of visitorGeo.ts: same edge / endpoint / tab keys as the original, one
 // anonymous visit per tab (shared with the app), nothing when the edge has no country, never a token.
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { ISLAND_GEO, islandVisitorGeo } from "./islandAnalytics";
-import { GEO_EDGE_PATH, GEO_ENDPOINT, GEO_PLACE_KEY, GEO_VISIT_SENT_KEY, __resetVisitorGeoForTests, startVisitorGeo } from "../analytics/visitorGeo";
+import { ISLAND_GEO, ISLAND_GEO_SHAPE, islandVisitorGeo } from "./islandAnalytics";
+import { GEO_EDGE_PATH, GEO_FIELD_SHAPE, GEO_ENDPOINT, GEO_PLACE_KEY, GEO_VISIT_SENT_KEY, __resetVisitorGeoForTests, startVisitorGeo } from "../analytics/visitorGeo";
 
 function fake(edge: unknown) {
   const calls: Array<{ url: string; init?: RequestInit }> = [];
@@ -24,12 +24,19 @@ describe("islandVisitorGeo", () => {
     expect(ISLAND_GEO).toEqual({ edge: GEO_EDGE_PATH, endpoint: GEO_ENDPOINT, placeKey: GEO_PLACE_KEY, visitKey: GEO_VISIT_SENT_KEY });
   });
 
+  it("PARITY: the three field regexes are identical to visitorGeo.ts", () => {
+    for (const k of ["country", "region", "city"] as const) {
+      expect(ISLAND_GEO_SHAPE[k].source).toBe(GEO_FIELD_SHAPE[k].source);
+      expect(ISLAND_GEO_SHAPE[k].flags).toBe(GEO_FIELD_SHAPE[k].flags);
+    }
+  });
+
   it("PARITY: posts the same body the app would, with no Authorization header", async () => {
-    const edge = { city: "M%C3%BCnchen-bad", region: "MH", country: "IN", ip: "1.2.3.4" };
-    const a = fake({ ...edge, city: "Pune" });
+    const edge = { city: "Pune", region: "MH", country: "IN", ip: "1.2.3.4" };
+    const a = fake(edge);
     await islandVisitorGeo(a.f);
     sessionStorage.clear();
-    const b = fake({ ...edge, city: "Pune" });
+    const b = fake(edge);
     await startVisitorGeo({ fetchImpl: b.f });
     const post = (c: typeof a.calls) => c.find((x) => x.url === GEO_ENDPOINT)!;
     expect(post(a.calls).init?.body).toBe(post(b.calls).init?.body);

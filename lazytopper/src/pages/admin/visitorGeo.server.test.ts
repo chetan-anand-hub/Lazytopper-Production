@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { EventEmitter } from "node:events";
 import { createRequire } from "node:module";
 const req_ = createRequire(import.meta.url);
-const { createVisitorGeoRoutes, validateGeo, placeKey, MAX_PLACES_PER_DAY, RATE_MAX } = req_("../../../server/routes/visitorGeo.cjs");
+const { createVisitorGeoRoutes, createApproxCitySweeper, validateGeo, placeKey, MAX_PLACES_PER_DAY, RATE_MAX, RETENTION_MS } = req_("../../../server/routes/visitorGeo.cjs");
 const { createAdminVisitorsByCityRoutes, aggregateVisitorsByCity, parseDays } = req_("../../../server/routes/adminVisitorsByCity.cjs");
 const { approxCityFields } = req_("../../../server/routes/adminStudents.cjs");
 
@@ -151,17 +151,47 @@ test("bots, the kill switch, oversize and per-IP cap", async () => {
   assert.equal(over.statusCode, 429);
 });
 
-test("bounded: past MAX_PLACES_PER_DAY distinct places a new city counts as (other)", async () => {
+test("bounded: >MAX_PLACES_PER_DAY distinct places (distinct regions AND cities) keep the day's key count bounded", async () => {
   const w = world();
   const r = mk(w);
-  // Fill the per-day set without the rate cap getting in the way (one IP per call).
-  for (let i = 0; i < MAX_PLACES_PER_DAY; i += 1) {
-    const name = `C${String.fromCharCode(97 + (i % 26))}${String.fromCharCode(97 + Math.floor(i / 26) % 26)}${String.fromCharCode(97 + Math.floor(i / 676))}`;
-    await r.handle(makeReq({ ...PUNE, city: name }, { "x-forwarded-for": `10.0.${Math.floor(i / 250)}.${i % 250}` }), makeRes());
+  const keys = new Set<string>();
+  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const extra = 600;
+  // Every call is a NEW place: a distinct 3-character region and a distinct city (one IP per call, clear of the rate cap).
+  for (let i = 0; i < MAX_PLACES_PER_DAY + extra; i += 1) {
+    const region = letters[i % 26] + letters[Math.floor(i / 26) % 26] + letters[Math.floor(i / 676) % 26];
+    const city = `C${region.toLowerCase()}`;
+    const before = w.sets.length;
+    await r.handle(makeReq({ city, region, country: "IN", visit: true }, { "x-forwarded-for": `10.${Math.floor(i / 62500)}.${Math.floor(i / 250) % 250}.${i % 250}` }), makeRes());
+    for (const s of w.sets.slice(before)) for (const k of Object.keys(s.data.counts)) keys.add(k);
   }
+  // MAX_PLACES_PER_DAY real places + ONE overflow key for the country, never one per extra region.
+  assert.equal(keys.size, MAX_PLACES_PER_DAY + 1);
+  assert.ok(keys.has("IN||(other)|v"));
   w.sets.length = 0;
-  await r.handle(makeReq({ ...PUNE, city: "Newtown" }, { "x-forwarded-for": "9.9.9.9" }), makeRes());
-  assert.deepEqual(w.sets[0].data.counts, { "IN|MH|(other)|v": { inc: 1 } });
+  await r.handle(makeReq({ city: "Newtown", region: "ZZ", country: "IN", visit: true }, { "x-forwarded-for": "9.9.9.9" }), makeRes());
+  assert.deepEqual(w.sets[0].data.counts, { "IN||(other)|v": { inc: 1 } });
+});
+
+test("retention: the sweep deletes approxCities rows last seen > 365 days ago; switch off arms nothing", async () => {
+  const deleted: string[] = [];
+  let queried: any = null;
+  const docs = [{ ref: { delete: async () => void deleted.push("old1") } }, { ref: { delete: async () => void deleted.push("old2") } }];
+  const db = {
+    collection: (c: string) => ({
+      where: (f: string, op: string, v: number) => ((queried = { c, f, op, v }), { limit: () => ({ get: async () => ({ forEach: (fn: any) => docs.forEach(fn) }) }) }),
+    }),
+  };
+  const s = createApproxCitySweeper({ db, now: () => NOW, env: {} });
+  assert.deepEqual(await s.runOnce(), { deleted: 2 });
+  assert.deepEqual(queried, { c: "approxCities", f: "last.at", op: "<=", v: NOW - RETENTION_MS });
+  assert.deepEqual(deleted, ["old1", "old2"]);
+  const armed: any[] = [];
+  const fakeTimer = (fn: any) => (armed.push(fn), { unref() {} });
+  assert.equal(createApproxCitySweeper({ db, env: { APPROX_CITY_SWEEP_DISABLED: "1" }, setTimeoutFn: fakeTimer, setIntervalFn: fakeTimer }).start(), null);
+  assert.equal(armed.length, 0);
+  assert.ok(createApproxCitySweeper({ db, env: {}, setTimeoutFn: fakeTimer, setIntervalFn: fakeTimer }).start());
+  assert.equal(armed.length, 2);
 });
 
 /* ── admin aggregate ──────────────────────────────────────────────────────────────── */

@@ -52,6 +52,8 @@ export function isVisitorGeoDisabled(): boolean {
 const COUNTRY = /^[A-Z]{2}$/;
 const REGION = /^[A-Z0-9]{1,3}$/;
 const CITY = /^[\p{L}\p{M}][\p{L}\p{M} .'()-]{0,59}$/u;
+/** The three field checks, exported so the island's copy is pinned to them (islandVisitorGeo.test.ts). */
+export const GEO_FIELD_SHAPE = { country: COUNTRY, region: REGION, city: CITY } as const;
 
 /** PURE. Whatever the edge answered -> the three allowed fields, or null when there is no usable country (store nothing). */
 export function sanitisePlace(raw: unknown): GeoPlace | null {

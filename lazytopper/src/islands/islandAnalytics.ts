@@ -766,10 +766,10 @@ function onIdle(fn: () => void, timeout: number, fallback: number): void {
  * VISITOR-GEO-1 — the VISIT half of `startVisitorGeo` (src/analytics/visitorGeo.ts), copied rather than dynamically imported:
  * a dynamic import here makes Rollup split Vite's preload helper out of the app entry into a chunk the island would then load
  * eagerly (one more request before the island runs). Same edge path, endpoint, sessionStorage keys and field checks;
- * islandAnalytics.parity.test.ts pins them to the original. Never throws.
+ * islandVisitorGeo.test.ts pins all of them (and the three field regexes) to the original. Never throws.
  */
 export const ISLAND_GEO = { edge: "/__geo", endpoint: "/api/metrics/geo", placeKey: "lazytopper.geoPlace", visitKey: "lazytopper.geoVisit" } as const;
-const GEO_SHAPE = { country: /^[A-Z]{2}$/, region: /^[A-Z0-9]{1,3}$/, city: /^[\p{L}\p{M}][\p{L}\p{M} .'()-]{0,59}$/u } as const;
+export const ISLAND_GEO_SHAPE = { country: /^[A-Z]{2}$/, region: /^[A-Z0-9]{1,3}$/, city: /^[\p{L}\p{M}][\p{L}\p{M} .'()-]{0,59}$/u } as const;
 
 export async function islandVisitorGeo(f: typeof fetch = (u, i) => window.fetch(u, i)): Promise<void> {
   try {
@@ -785,7 +785,7 @@ export async function islandVisitorGeo(f: typeof fetch = (u, i) => window.fetch(
       if (!res.ok) return;
       raw = (await res.json()) as Record<string, unknown>;
     }
-    const pick = (k: keyof typeof GEO_SHAPE) => (raw && typeof raw[k] === "string" && GEO_SHAPE[k].test(raw[k] as string) ? (raw[k] as string) : undefined);
+    const pick = (k: keyof typeof ISLAND_GEO_SHAPE) => (raw && typeof raw[k] === "string" && ISLAND_GEO_SHAPE[k].test(raw[k] as string) ? (raw[k] as string) : undefined);
     const country = pick("country");
     const place = country ? { city: pick("city"), region: pick("region"), country } : {};
     s.setItem(ISLAND_GEO.placeKey, JSON.stringify(place));

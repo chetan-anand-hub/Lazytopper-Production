@@ -748,7 +748,8 @@ export const STUDENT_DATA_MAP: readonly StudentDataLocation[] = [
     holds:
       "The student's APPROXIMATE city, state code and country, worked out by our hosting provider " +
       "from the internet connection — the first time and the latest time we saw it (city, state, " +
-      "country and when). Never the IP address, GPS or an exact location.",
+      "country and when). Never the IP address, GPS or an exact location. Deleted once it has " +
+      "not been seen for a year.",
     mechanism: "admin-sdk-required",
     exportable: true,
     notes:

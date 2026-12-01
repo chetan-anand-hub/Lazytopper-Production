@@ -138,7 +138,7 @@ function createAdminVisitorsByCityRoutes(deps = {}) {
       const [snaps, created, paid] = await Promise.all([
         Promise.all(keys.map((k) => adminFirestore.collection(GEO_DAILY_COLLECTION).doc(k).get())),
         adminFirestore.collection(PAY_ORDERS).where('createdAt', '>=', new Date(fromMs)).orderBy('createdAt', 'desc').limit(ORDER_READ_CAP).get(),
-        adminFirestore.collection(PAY_ORDERS).orderBy('paidAt', 'desc').limit(ORDER_READ_CAP).get(),
+        adminFirestore.collection(PAY_ORDERS).where('paidAt', '>=', new Date(fromMs)).orderBy('paidAt', 'desc').limit(ORDER_READ_CAP).get(),
       ]);
       const counts = snaps.filter((s) => s && s.exists).map((s) => (s.data() || {}).counts);
       const admins = adminUidSet(env);
