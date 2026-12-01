@@ -2,6 +2,7 @@ import { packGstBreakdown, packBuyLabel, packPriceLabel, subjectLabel, type Pack
 import { OTHER_PAYMENT_BUSY_COPY, type PacksShopApi } from "./PacksShop";
 import type { SampleBuy } from "./PackSampleLink";
 import InAppPayChoice from "../payRescue/InAppPayChoice";
+import PayTrustRow from "../pricing/PayTrustRow";
 import "./packTileBuy.css";
 
 /**
@@ -80,6 +81,7 @@ export default function PackTileBuy({ sku, api, tone = "light", subject }: { sku
     const blocked = api.blockedBy(sku);
     return (
       <div className={cls}>
+        <PayTrustRow testId="tile-trust-pack_chapter" />
         <BuyButton blocked={blocked} onClick={api.chooseChapter} dialog testId="tile-buy-pack_chapter">{`Choose chapter & buy · ${price}`}</BuyButton>
         <GstNote sku={sku} show />
         <BusyNote show={blocked} />
@@ -90,6 +92,7 @@ export default function PackTileBuy({ sku, api, tone = "light", subject }: { sku
     const blocked = api.blockedBy(sku);
     return (
       <div className={cls}>
+        {!api.ownsPack(sku) && <PayTrustRow testId={`tile-trust-${sku}`} />}
         {api.ownsPack(sku) ? (
           <Owned testId={`tile-owned-${sku}`} />
         ) : (
@@ -106,6 +109,7 @@ export default function PackTileBuy({ sku, api, tone = "light", subject }: { sku
   const anyBlocked = shown.some((s) => !api.ownsPack(sku, s) && api.blockedBy(sku, s));
   return (
     <div className={subject ? cls : `${cls} lt-ptb--pair`}>
+      {shown.some((s) => !api.ownsPack(sku, s)) && <PayTrustRow testId={`tile-trust-${sku}`} />}
       {shown.map((s) =>
         api.ownsPack(sku, s) ? (
           <Owned key={s} label={subjectLabel(s)} testId={`tile-owned-${sku}-${s}`} />
@@ -138,6 +142,7 @@ export function PackCbqBuy({ subject, api, testPrefix }: { subject: PackSubject;
   }
   return (
     <div className="lt-ptb lt-ptb--dark lt-ptb--cbq">
+      {!api.ownsPack("pack_cbq", subject) && <PayTrustRow testId={`tile-trust-pack_cbq-${subject}`} />}
       {api.ownsPack("pack_cbq", subject) ? (
         <Owned testId={`tile-owned-pack_cbq-${subject}`} />
       ) : (

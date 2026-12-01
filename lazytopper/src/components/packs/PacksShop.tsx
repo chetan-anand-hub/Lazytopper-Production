@@ -55,6 +55,7 @@ import { preloadCheckoutScript } from "../../services/checkout";
 import { CHECKOUT_OPENING_COPY, CHECKOUT_SLOW_COPY } from "../../services/checkoutTiming";
 import { useCheckoutSlow } from "../../hooks/useCheckoutSlow";
 import PayRescueCard from "../payRescue/PayRescueCard";
+import PayTrustRow from "../pricing/PayTrustRow";
 import InAppPayChoice, { inAppChoiceSurface } from "../payRescue/InAppPayChoice";
 import { inAppPayFirstHop } from "../../utils/inAppPayFirst";
 import { inAppPayGuard } from "../../utils/inAppPayGuard";
@@ -976,6 +977,8 @@ export default function PacksShop({ returnPath = PACKS_RETURN_PATH, embedded = f
       <>
         {/* WHATSAPP-OPTIN-1: number + tick ABOVE Buy; no extra tap; Buy works with it empty. */}
         {enabled && ready && !isOwned && <WhatsAppOptInCheckout testIdPrefix="packs-wa" />}
+        {/* CHECKOUT-LEAK-2: one trust line right above Pay (text only, no step). */}
+        {enabled && ready && !isOwned && <PayTrustRow testId={`packs-pay-trust-${sku}`} />}
         <button
           type="button"
           className={`${prefix}__btn`}
@@ -1334,6 +1337,8 @@ export default function PacksShop({ returnPath = PACKS_RETURN_PATH, embedded = f
     else if (busy) label = buy.phase === "checking" ? PACK_CHECKING_COPY : CHECKOUT_OPENING_COPY;
     return (
       <>
+        {/* CHECKOUT-LEAK-2: the trust line above Pay; two buttons for one pack on a page -> only the one that shows the status lines. */}
+        {enabled && !isOwned && o.showStatus !== false && <PayTrustRow testId={`${o.testId}-trust`} />}
         <button type="button" className={o.className} disabled={off} aria-disabled={off} onClick={() => {
             o.onTap?.();
             void handleBuy(sku, undefined);

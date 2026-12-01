@@ -1,0 +1,21 @@
+/* CHECKOUT-LEAK-2 - the one-line trust row above Pay. Small, muted, never wraps the button's width; fits 320-360 px on one line. */
+.lt-pay-trust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  font-weight: 500;
+  color: inherit; /* light and navy surfaces both: the host's text colour, softened */
+  opacity: 0.8;
+  letter-spacing: 0.01em;
+  text-align: center;
+  white-space: nowrap;
+}
+.lt-pay-trust__lock {
+  font-size: 0.85em;
+  line-height: 1;
+}
+.lt-ptb > .lt-pay-trust { margin: 0; } /* the tile column already spaces its rows */
