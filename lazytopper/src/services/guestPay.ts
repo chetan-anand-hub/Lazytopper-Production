@@ -19,7 +19,7 @@ import { maskIndianMobile, normaliseIndianMobile } from "../lib/maskContact";
 import { confirmServerPrice, serverPriceFields, razorpaySheetDescription } from "./priceConfirm";
 import { razorpayUpiFirstOption } from "./razorpayDisplay";
 import { waOptInOrderFields } from "./waOptIn";
-import { orderSourceFields } from "../analytics/visitSource";
+import { adClickBody, hasAdClick, orderSourceFields } from "../analytics/visitSource";
 import { adSignalFields, metaIcAfterOrder } from "../analytics/adSignals";
 import { gstBuyerOrderFields, gstStateFieldOn, isGstBuyerCancelled } from "./gstBuyerOrder";
 import { beginPendingCheckout, razorpayHangOption, successFromReceipt } from "./payReturn";
@@ -161,7 +161,7 @@ export async function createGuestOrder(item: GuestItem, phone: string): Promise<
     phone,
     ...gst,
     ...waOptInOrderFields(), // WHATSAPP-OPTIN-1: only a valid number + the tick
-    ...orderSourceFields(), // ORDER-SOURCE-1
+    ...orderSourceFields(), ...(hasAdClick() ? await adClickBody() : {}), // ORDER-SOURCE-1
     ...signals, // SERVER-EVENTS-1
   });
   const { orderId, keyId, amountPaise } = json;

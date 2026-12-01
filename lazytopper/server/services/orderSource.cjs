@@ -10,10 +10,15 @@
  *   - click ids (gclid / fbclid / gbraid / wbraid) are kept ONLY as the boolean `true`; a string value is dropped, never stored;
  *   - nothing usable -> `{}` so the order document is byte-identical to today.
  * INAPP-GAP-1: `ua` (UaClass enum) and `hop` (none|hopped|stuck|bypass) are kept only as exact enum members.
- * Never stored: a click-id value, an email, a phone, a full URL, a query string.
+ * Never stored IN `source`: a click-id value, an email, a phone, a full URL, a query string.
+ * CLICKID-1 (owner ruling 1 Dec 2026): the Google click-id VALUES travel in a SEPARATE body field `adClick` and are stored
+ * as a separate order field `adClick` (services/adClick.cjs: validated, 90-day expiry). `source` keeps its booleans exactly
+ * as before, so the source reporting is unchanged; orderSourceField returns both fields.
  *
  * Server kill switch: ORDER_SOURCE_DISABLED=1 -> never stored.
  */
+
+const { adClickField } = require('./adClick.cjs'); // CLICKID-1
 
 const MAX_LEN = 100;
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
@@ -65,11 +70,15 @@ function sanitiseOrderSource(raw) {
   return out;
 }
 
-/** The order-document field `{ source: {...} }`, or {} (invalid / absent / kill switch). Spread into the order write. */
-function orderSourceField(body, env = process.env) {
+/**
+ * The order-document fields `{ source?: {...}, adClick?: {...} }`, or {} (invalid / absent / kill switch). Spread into the
+ * order write. CLICKID-1: `adClick` (the click-id values, services/adClick.cjs) rides along; absent unless the body sent a
+ * valid one, so an order without it is byte-identical to before.
+ */
+function orderSourceField(body, env = process.env, nowMs = Date.now()) {
   if (isOrderSourceDisabled(env)) return {};
   const s = sanitiseOrderSource(body && typeof body === 'object' ? body.source : null);
-  return Object.keys(s).length ? { source: s } : {};
+  return { ...(Object.keys(s).length ? { source: s } : {}), ...adClickField(body, env, nowMs) };
 }
 
 module.exports = { UA_CLASSES, HOP_STATES, MAX_LEN, isOrderSourceDisabled, sanitiseOrderSource, orderSourceField };

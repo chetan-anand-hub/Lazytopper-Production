@@ -23,7 +23,7 @@
  * to a server, never appears in a Referer, and no analytics vendor receives it (GA4 and
  * Vercel get a redacted path; Meta sends nothing from an address with a hash).
  */
-import { orderSourceFields } from "../analytics/visitSource";
+import { adClickBody, hasAdClick, orderSourceFields } from "../analytics/visitSource";
 import { adSignalFields, metaIcAfterOrder } from "../analytics/adSignals";
 import { loadCheckoutScript, watchPaymentFailed, type PassType, type RazorpayConstructor, type RazorpaySuccess } from "./checkout";
 // PARENT-PACKS-1: the pack half lives in ./parentPayPack (a lazy chunk); only types are shared here (erased at build).
@@ -154,7 +154,7 @@ export interface MintedParentLink {
 
 /** The signed-in child mints a link. Sends NOTHING but the child's own ID token. (A pack link: parentPayPack.) */
 export async function mintParentLink(): Promise<MintedParentLink> {
-  const json = await postJson(PARENT_LINK_ENDPOINT, {}, await childAuthHeaders());
+  const json = await postJson(PARENT_LINK_ENDPOINT, { ...(hasAdClick() ? await adClickBody() : {}) }, await childAuthHeaders()); // CLICKID-1: the child's ad click rides on the link
   if (typeof json.token !== "string" || !PARENT_TOKEN_PATTERN.test(json.token) || typeof json.expiresAt !== "string") {
     throw new ParentLinkError("failed");
   }
@@ -226,7 +226,7 @@ export async function createParentOrder(token: string, passType: PassType) {
   // GST-INVOICE-1: the PARENT (the payer) confirms their state.
   const gst = gstStateFieldOn() ? await gstBuyerOrderFields(null, { postPay: true }) : {}; // host: ParentPayPanel's paid / pending screen mounts PostPayGst
   const signals = adSignalFields(); // META-IC-1
-  const json = await postJson(PARENT_ORDER_ENDPOINT, { token, passType, ...gst, ...orderSourceFields(), ...signals });
+  const json = await postJson(PARENT_ORDER_ENDPOINT, { token, passType, ...gst, ...orderSourceFields(), ...(hasAdClick() ? await adClickBody() : {}), ...signals });
   const { orderId, keyId, amountPaise } = json;
   if (typeof orderId !== "string" || typeof keyId !== "string" || typeof amountPaise !== "number") {
     throw new ParentLinkError("failed");

@@ -867,3 +867,130 @@ test('ORDER-SOURCE-1: source is on paid and abandoned rows; a click-id value nev
   assert.equal('source' in ab.c3, false);
   assert.equal(JSON.stringify(res.body).includes('LEAKED-VALUE'), false);
 });
+
+/* ── CLICKID-1: GET /api/admin/purchases/click-conversions (Google Ads offline click conversions) ──
+ * MUTATIONS: M1 gate after the read -> "non-admin" red; M2 admin/test orders kept -> "exclusions" red;
+ *            M3 value from baseInr (ex-GST) -> "value" red; M4 guestPaidAt ignored -> "guest" red.
+ */
+const GCLID = 'Cj0KCQiA-clickid_ABC123';
+const GBRAID = '0AAAAADz-gbraid_value9';
+const live = (extra = {}) => ({ adClick: { gclid: GCLID, clickAt: new Date(NOW - 2 * DAY), expiresAt: new Date(NOW + 80 * DAY), ...extra } });
+
+function clickFirestore(orders) {
+  let reads = 0;
+  const snap = (docs) => ({ size: docs.length, forEach: (fn) => docs.forEach((o) => fn({ id: o.id, data: () => o.data })) });
+  return {
+    get reads() { return reads; },
+    collection(name) {
+      assert.equal(name, 'payOrders');
+      return {
+        where(field, op, value) {
+          return {
+            limit: (n) => ({
+              async get() {
+                reads += 1;
+                if (field === 'status') { assert.equal(op, '=='); return snap(orders.filter((o) => o.data.status === value).slice(0, n)); }
+                assert.equal(field, 'paidAt'); assert.equal(op, '>=');
+                return snap(orders.filter((o) => o.data.paidAt instanceof Date && o.data.paidAt >= value).slice(0, n));
+              },
+            }),
+          };
+        },
+      };
+    },
+  };
+}
+
+function clickHarness({ ok = true, orders = [], env = {} } = {}) {
+  process.env.ADMIN_FIREBASE_UIDS = 'admin1';
+  const fs = clickFirestore(orders);
+  const route = createAdminPurchasesRoutes({
+    sendJson: (res, status, body) => { res.status = status; res.body = body; },
+    adminFirestore: fs, firebaseAdmin: fakeAuth, now: () => NOW, env,
+    requireAdmin: async () => (ok ? { ok: true, uid: 'admin1' } : { ok: false, status: 403, error: 'Forbidden' }),
+  });
+  const call = async (qs = '') => {
+    const res = { headers: null, writeHead(s, h) { this.status = s; this.headers = h; }, end(b) { this.text = String(b); } };
+    await route.clickConversions({ url: `/api/admin/purchases/click-conversions${qs}` }, res);
+    return res;
+  };
+  return { call, fs };
+}
+
+test('CLICKID-1 · non-admin is refused before any read; bad params are 400', async () => {
+  const { call, fs } = clickHarness({ ok: false, orders: [paid('o1', 'u1', 'till_boards', 999, DAY, live())] });
+  const r = await call();
+  assert.equal(r.status, 403);
+  assert.equal(fs.reads, 0);
+  const ok = clickHarness();
+  for (const qs of ['?from=2026-13-45&to=2026-10-31', '?from=31-10-2026', '?from=2026-10-31&to=2026-10-01', '?from=2026-01-01&to=2026-10-31', '?format=xml']) {
+    assert.equal((await ok.call(qs)).status, 400, qs);
+  }
+});
+
+test('CLICKID-1 · legacy CSV of PAID orders with a live gclid; value = amount charged (GST-inclusive); IST time; env conversion name', async () => {
+  const orders = [
+    paid('o1', 'u1', 'till_boards', 1178.82, DAY, { baseInr: 999, gstInr: 180, ...live() }),
+    paid('o2', 'u2', 'pack_cbq', 299, 2 * DAY), // no click id
+    { id: 'o3', data: { uid: 'u3', passType: 'till_boards', amountPaise: 99900, status: 'created', createdAt: new Date(NOW), ...live() } }, // not paid
+  ];
+  const { call } = clickHarness({ orders, env: { GOOGLE_ADS_OFFLINE_CONVERSION_NAME: 'LT purchase (offline)' } });
+  const r = await call('?from=2026-10-01&to=2026-10-31');
+  assert.equal(r.status, 200);
+  assert.equal(r.headers['Content-Type'], 'text/csv; charset=utf-8');
+  assert.equal(r.headers['Cache-Control'], 'no-store');
+  assert.equal(r.headers['X-Conversion-Rows'], '1');
+  assert.deepEqual(r.text.split('\r\n'), [
+    'Parameters:TimeZone=Asia/Calcutta',
+    'Google Click ID,Conversion Name,Conversion Time,Conversion Value,Conversion Currency',
+    `${GCLID},LT purchase (offline),2026-10-30 11:30:00,1178.82,INR`,
+    '',
+  ]);
+  // default name; default window = the last 7 IST days (includes o1)
+  const d = await clickHarness({ orders }).call();
+  assert.ok(d.text.includes(',Offline purchase,2026-10-30 11:30:00,'));
+});
+
+test('CLICKID-1 · exclusions: admin / test accounts, admin payer, erased, refunded / duplicate, expired or purged ids, outside the range', async () => {
+  process.env.TEST_ACCOUNT_EMAILS = 'tester@x.in';
+  const orders = [
+    paid('keep', 'u1', 'till_boards', 999, DAY, live()),
+    paid('admin', 'admin1', 'till_boards', 999, DAY, live()),
+    paid('payer', 'u5', 'till_boards', 999, DAY, { payerUid: 'admin1', ...live() }),
+    paid('erased', 'erased', 'till_boards', 999, DAY, live()),
+    paid('refund', 'u6', 'till_boards', 999, DAY, { refunded: true, ...live() }),
+    paid('dup', 'u7', 'pack_cbq', 299, DAY, { duplicate: true, ...live() }),
+    paid('expired', 'u8', 'till_boards', 999, DAY, live({ expiresAt: new Date(NOW - 1) })),
+    paid('purged', 'u9', 'till_boards', 999, DAY, { adClick: null }),
+    paid('old', 'u10', 'till_boards', 999, 40 * DAY, live()),
+    { id: 'g-test', data: { uid: null, payer: 'guest', guestEmail: 'Tester@x.in', passType: 'pack_cbq', amountPaise: 29900, status: 'paid_unclaimed', paymentId: 'pay_g', guestPaidAt: new Date(NOW - DAY), ...live() } },
+  ];
+  const fakeTestAuth = { auth: () => ({ ...fakeAuth.auth(), getUserByEmail: async () => { const e = new Error('nf'); e.code = 'auth/user-not-found'; throw e; } }) };
+  process.env.ADMIN_FIREBASE_UIDS = 'admin1';
+  const fs = clickFirestore(orders);
+  const route = createAdminPurchasesRoutes({ sendJson: (res, s, b) => { res.status = s; res.body = b; }, adminFirestore: fs, firebaseAdmin: fakeTestAuth, now: () => NOW, env: {}, requireAdmin: async () => ({ ok: true, uid: 'admin1' }) });
+  const res = { writeHead(s, h) { this.status = s; this.headers = h; }, end(b) { this.text = String(b); } };
+  await route.clickConversions({ url: '/x?from=2026-10-25&to=2026-10-31' }, res);
+  delete process.env.TEST_ACCOUNT_EMAILS;
+  assert.equal(res.status, 200);
+  assert.equal(res.headers['X-Conversion-Rows'], '1');
+  assert.equal(res.text.split('\r\n').filter((l) => l.startsWith(GCLID)).length, 1);
+});
+
+test('CLICKID-1 · guest money (paid_unclaimed / claimed) is dated by guestPaidAt; a claimed-then-paid order appears once; braid-only rows', async () => {
+  const orders = [
+    { id: 'g1', data: { uid: null, payer: 'guest', passType: 'pack_cbq', amountPaise: 29900, status: 'paid_unclaimed', paymentId: 'pay_g1', guestPaidAt: new Date(NOW - DAY), ...live() } },
+    paid('g2', 'u2', 'till_boards', 999, 0, { payer: 'guest', guestPaidAt: new Date(NOW - 2 * DAY), ...live() }),
+    paid('b1', 'u3', 'till_boards', 999, DAY, { adClick: { gbraid: GBRAID, expiresAt: new Date(NOW + DAY) } }),
+  ];
+  const { call } = clickHarness({ orders });
+  const legacy = await call('?from=2026-10-25&to=2026-10-31');
+  assert.equal(legacy.headers['X-Conversion-Rows'], '2');
+  assert.equal(legacy.headers['X-Skipped-Braid-Only'], '1');
+  const lines = legacy.text.split('\r\n');
+  assert.equal(lines[2], `${GCLID},Offline purchase,2026-10-29 11:30:00,999.00,INR`, 'g2 at guestPaidAt, not the claim time');
+  assert.equal(lines[3], `${GCLID},Offline purchase,2026-10-30 11:30:00,299.00,INR`);
+  const dm = await call('?from=2026-10-25&to=2026-10-31&format=datamanager');
+  assert.equal(dm.headers['X-Conversion-Rows'], '3');
+  assert.ok(dm.text.split('\r\n').includes(`,${GBRAID},,Offline purchase,2026-10-30T11:30:00+05:30,999.00,INR`));
+});

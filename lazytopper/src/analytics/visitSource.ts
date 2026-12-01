@@ -1,6 +1,7 @@
 import { getAdditionalUserInfo, type UserCredential } from "firebase/auth";
 import { normalisePath } from "./analytics";
 import { uaClass, type UaClass } from "../utils/inAppBrowser";
+import type { AdClick } from "./adClick";
 import { START_HERE_SUBJECT_HINT_KEY, subjectHintFromLanding } from "../components/startHere/startHereModel";
 
 /**
@@ -55,6 +56,51 @@ import { START_HERE_SUBJECT_HINT_KEY, subjectHintFromLanding } from "../componen
  *     document, and shown only in the admin Purchases card;
  *   - KILL SWITCHES: client VITE_ORDER_SOURCE_DISABLED=1 (never send), server ORDER_SOURCE_DISABLED=1 (never store).
  */
+
+/*
+ * ★★ CLICKID-1 (owner ruling, 1 Dec 2026): "store the click-id VALUES and build the offline upload; NO PII to Google".
+ * The Google Ads tag only sees a purchase made in the same browser; a parent who pays on another device is invisible to it.
+ * So the VALUE of a Google click id (gclid / gbraid / wbraid; never fbclid, which Meta already gets via its `_fbc` cookie)
+ * is now kept, SEPARATELY from the coarse touch above (whose shape, booleans and sign-up POST are unchanged):
+ *   - WHERE: localStorage `lazytopper.adClick` (AD_CLICK_KEY) = { gclid?, gbraid?, wbraid?, at, exp }, 7 days (the same
+ *     limit as the ATTRIB-1 tagged copy); the LATEST ad click replaces an earlier one; a value outside 10-200 chars of
+ *     [A-Za-z0-9_.-] or holding a mobile-number-shaped run is never kept;
+ *   - SENT: only inside an order-create body (`adClick`) and a parent-link mint body, to OUR server; nothing to any vendor
+ *     from here. The server (server/services/adClick.cjs) re-validates it, deletes it 90 days after the order, and the
+ *     admin export turns paid orders into a Google Ads offline click-conversion file the owner uploads;
+ *   - KILL SWITCH: the same client VITE_ORDER_SOURCE_DISABLED=1 (never sent).
+ * The code lives in src/analytics/adClick.ts, loaded on demand (a landing that carries a click id; an order or parent
+ * link being created), because this module is in the entry chunk (PERF-3 budget).
+ */
+/** CLICKID-1: the whole click-id module is LAZY (src/analytics/adClick.ts): this file is in the entry chunk (PERF-3). */
+const loadAdClick = () => import("./adClick");
+
+/** CLICKID-1: the localStorage key the lazy module writes (adClick.ts re-exports it). */
+export const AD_CLICK_KEY = "lazytopper.adClick";
+/** CLICKID-1: the most an order / parent link ever waits for the lazy module (a stalled chunk fetch must never hang Pay). */
+export const AD_CLICK_WAIT_MS = 1500;
+
+/** CLICKID-1: is a click stored? Synchronous, never throws (unreadable storage = no). */
+export const hasAdClick = (): boolean => {
+  try {
+    return window.localStorage.getItem(AD_CLICK_KEY) !== null;
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * CLICKID-1: `{ adClick }` or `{}`, never rejects. Spread as `...(hasAdClick() ? await adClickBody() : {})`: with no stored
+ * click the order body is built exactly as before (no await, nothing loaded - review N1, and it keeps the request's own
+ * timing unchanged). Otherwise the lazy module, raced against AD_CLICK_WAIT_MS -> `{}`, so a stalled chunk never hangs Pay.
+ */
+export const adClickBody = (): Promise<{ adClick?: AdClick }> =>
+  hasAdClick()
+    ? Promise.race([
+        loadAdClick().then((m) => m.adClickFields(), () => ({})),
+        new Promise<{ adClick?: AdClick }>((resolve) => setTimeout(() => resolve({}), AD_CLICK_WAIT_MS)),
+      ])
+    : Promise.resolve({});
 
 /** The one sessionStorage key. Listed under the device-local entry in studentDataMap.ts. */
 export const VISIT_SOURCE_KEY = "lazytopper.visitSource";
@@ -455,7 +501,7 @@ function currentUaClass(): UaClass | undefined {
 }
 
 /** Client kill switch: VITE_ORDER_SOURCE_DISABLED=1 -> no `source` is ever sent. */
-function isOrderSourceClientDisabled(): boolean {
+export function isOrderSourceClientDisabled(): boolean {
   try {
     const raw: unknown = import.meta.env.VITE_ORDER_SOURCE_DISABLED;
     return /^(1|true|on|yes)$/i.test(raw === undefined || raw === null ? "" : String(raw).trim());
@@ -502,7 +548,7 @@ export function orderSourceForCheckout(): OrderSource | undefined {
   }
 }
 
-/** Spread into an order-create body: `{ source }` or `{}`. */
+/** Spread into an order-create body: `{ source }` or `{}`. (CLICKID-1: the click-id values come from `adClickBody()`.) */
 export function orderSourceFields(): { source?: OrderSource } {
   const source = orderSourceForCheckout();
   return source ? { source } : {};
@@ -533,6 +579,13 @@ export function rememberVisitSourceOnce(
     if (captured) rememberLongKeep(captured);
   } catch {
     /* blocked storage: the source simply is not recorded */
+  }
+  // CLICKID-1: its own try, so a sessionStorage failure above never skips it. Only a landing that carries a Google click id
+  // loads the (lazy) writer.
+  try {
+    if (/[?&](gclid|[gw]braid)=/.test(location.search)) void loadAdClick().then((m) => m.rememberAdClick(location.search), () => {});
+  } catch {
+    /* nothing recorded */
   }
 }
 
