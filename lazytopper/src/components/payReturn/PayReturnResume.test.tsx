@@ -108,6 +108,17 @@ describe("PAY-RETURN-1 PayReturnResume", () => {
     window.history.pushState({}, "", "/");
   });
 
+  it("CHECKOUT-LEAK-1 FAILED: the parent hand-off (forward link / QR) shows for the same product, never an 'ask' label", async () => {
+    note();
+    answer(ANSWER.failed);
+    render(<PayReturnResume />);
+    const pf = await screen.findByTestId("parent-forward");
+    expect(pf.getAttribute("data-product")).toBe("pack");
+    expect(screen.getByTestId("parent-forward-send")).toBeTruthy();
+    expect(screen.getByTestId("parent-forward-qr")).toBeTruthy();
+    expect(pf.textContent ?? "").not.toMatch(/\bask\b/i);
+  });
+
   it("FAILED inside Instagram: the INAPP-PAY-1 rescue actions show immediately", async () => {
     const ua = vi.spyOn(window.navigator, "userAgent", "get").mockReturnValue("Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36 Instagram 300.0.0.0.0 Android");
     note();

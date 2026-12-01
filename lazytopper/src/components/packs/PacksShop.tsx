@@ -81,6 +81,7 @@ import SigninLinkCardLazy from "../signinLink/SigninLinkCardLazy";
 import PostPayGstLazy from "../gstInvoice/PostPayGstLazy";
 import PaidSheetLazy, { paidSheetEnabled, paidSheetReceiptLine, preloadPaidSheet } from "../checkoutWho/PaidSheetLazy";
 import PayReturnResume from "../payReturn/PayReturnResume";
+import UnpaidOrderNudge from "../payRescue/UnpaidOrderNudge";
 import { maskEmail as maskReceiptEmail } from "../../lib/maskContact";
 // PARENT-PACKS-1: "Forward link to parents" for a pack - the SAME light paywall gate (dark-ship parity; its view is a lazy chunk).
 import PaywallActions from "../pricing/PaywallActions";
@@ -1232,6 +1233,7 @@ export default function PacksShop({ returnPath = PACKS_RETURN_PATH, embedded = f
     <>
       {/* PAY-RETURN-1: a buyer back from the UPI app on a reset /packs finds the purchase card (not on an embedded shop: the page hosts it once). */}
       {!embedded && !hideMyPacks && <PayReturnResume />}
+      {!embedded && !hideMyPacks && <UnpaidOrderNudge />}
       {restoredProof && !user && !authLoading && slotEnabled && (
         <div className="lt-packs__w" data-testid="packs-restored-receipt">
           <Suspense fallback={null}>

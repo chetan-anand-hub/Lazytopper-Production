@@ -51,6 +51,8 @@ const displaySheet = (c: HTMLElement) => {
 const tick = (ms = 100) => void vi.advanceTimersByTime(ms);
 
 beforeEach(() => {
+  // CHECKOUT-LEAK-1's per-sheet outcome events ride on the same wrapper; they are covered in ./checkoutLeak.test.ts, off here.
+  vi.stubEnv("VITE_CHECKOUT_LEAK_DISABLED", "1");
   vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval"] });
   track.mockReset();
   made.length = 0;
@@ -62,6 +64,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   vi.useRealTimers();
+  vi.unstubAllEnvs();
 });
 
 describe("checkout_open_ms", () => {

@@ -22,6 +22,7 @@ import type { InAppBuyTarget } from "../utils/inAppPay";
 import { currentInAppPay, inAppRescueUrl } from "../utils/inAppPay";
 import { mountHangBar, type HangBar } from "../components/payReturn/payHangBar";
 import { storeReceiptProof, type ReceiptProof } from "./paidReceiptProof";
+import { noteCheckoutItem } from "./checkoutLeak";
 
 export const ORDER_STATUS_ENDPOINT = "/api/pay/guest/order-status";
 export const PENDING_STORE_KEY = "lt.payReturn.v1";
@@ -343,6 +344,8 @@ function razorpaySheetVisible(): boolean {
 }
 
 export function watchSheetForHang(args: { order: { orderId: string; statusProof?: string }; item?: { kind: "pass" | "pack"; sku?: string; target?: string } } & SheetWatchDeps): SheetWatch {
+  // CHECKOUT-LEAK-1: every student checkout passes here before its sheet opens - tell the outcome watch which product the order is for.
+  noteCheckoutItem(args.order.orderId, args.item);
   if (isPayHangDisabled() || typeof window === "undefined" || typeof document === "undefined") return NOOP_WATCH;
   const { order, item, signedInStatus, fetchImpl = fetch, armMs = HANG_ARM_MS } = args;
   const proof = order.statusProof && PROOF_RE.test(order.statusProof) && ID_RE.test(order.orderId) ? order.statusProof : undefined;

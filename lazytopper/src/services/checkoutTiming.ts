@@ -17,6 +17,7 @@
  */
 
 import { trackOnboardingEvent } from "../analytics/analytics";
+import { CLOSE_ON_FAILED_SURFACES, isCheckoutLeakDisabled, reportSheetOutcome, type SheetOutcome } from "./checkoutLeak";
 
 declare module "../analytics/analytics" {
   interface OnboardingEventParams {
@@ -233,26 +234,31 @@ export function instrumentRazorpay<C>(Ctor: C): C {
     }
     const attempt = a as Attempt | null;
     const patched: AnyOptions = { ...options };
+    // CHECKOUT-LEAK-1: one outcome record per sheet (see ./checkoutLeak). `orderId` is the server order the sheet charges.
+    const orderId = typeof options.order_id === "string" ? options.order_id : "";
+    const leak = attempt && !isCheckoutLeakDisabled() ? createLeakWatch(orderId, attempt.surface) : null;
     if (attempt) {
       const userHandler = options.handler;
       patched.handler = (response: unknown) => {
         finish(attempt);
+        leak?.settle("paid");
         userHandler?.(response);
       };
       const userDismiss = options.modal?.ondismiss;
-      patched.modal = {
-        ...(options.modal ?? {}),
-        ondismiss: () => {
-          if (!attempt.done) {
-            const openMs = attempt.openedAt ? clock() - attempt.openedAt : 0;
-            finish(attempt);
-            emitSafe(() => trackOnboardingEvent("checkout_dismissed", { surface: attempt.surface, ds: ds(openMs) }));
-          }
-          userDismiss?.();
-        },
+      const runDismiss = () => {
+        if (!attempt.done) {
+          const openMs = attempt.openedAt ? clock() - attempt.openedAt : 0;
+          finish(attempt);
+          emitSafe(() => trackOnboardingEvent("checkout_dismissed", { surface: attempt.surface, ds: ds(openMs) }));
+        }
+        leak?.settle("dismissed");
+        userDismiss?.();
       };
+      patched.modal = { ...(options.modal ?? {}), ondismiss: runDismiss };
+      if (leak) leak.runDismiss = runDismiss;
     }
     const instance = new Raw(patched as never);
+    if (leak) leak.instance = instance as unknown as { close?: () => void };
     if (attempt) {
       const callbacks: Array<(r: unknown) => void> = [];
       let registered = false;
@@ -268,6 +274,7 @@ export function instrumentRazorpay<C>(Ctor: C): C {
             /* one listener must not starve the others */
           }
         }
+        leak?.failed();
       };
       const originalOn = typeof instance.on === "function" ? instance.on.bind(instance) : null;
       const register = () => {
@@ -297,6 +304,7 @@ export function instrumentRazorpay<C>(Ctor: C): C {
         attempt.opened = true;
         attempt.openedAt = clock();
         originalOpen();
+        leak?.opened();
         emitSafe(() => watchForSheet(attempt));
       };
     }
@@ -304,6 +312,69 @@ export function instrumentRazorpay<C>(Ctor: C): C {
   } as unknown as C;
   wrapped.set(Ctor as unknown as object, Wrapped);
   return Wrapped;
+}
+
+/** CHECKOUT-LEAK-1: after we close a failed sheet, Razorpay's own ondismiss is waited for this long before we run it ourselves. */
+export const FAILED_CLOSE_FALLBACK_MS = 1500;
+
+interface LeakWatch {
+  instance: { close?: () => void } | null;
+  runDismiss: (() => void) | null;
+  opened: () => void;
+  failed: () => void;
+  settle: (outcome: "paid" | "dismissed") => void;
+}
+
+/**
+ * CHECKOUT-LEAK-1 - the per-sheet outcome watch: opened / failed / returned_unpaid / dismissed / paid, each reported ONCE per sheet
+ * (paid and dismissed end it). On a student selling page a `payment.failed` CLOSES the sheet, so the page's existing rescue
+ * (Try again + the parent hand-off) shows at once; if Razorpay's own ondismiss does not follow, ours runs (once) after a short wait.
+ */
+function createLeakWatch(orderId: string, surface: string): LeakWatch {
+  const sent = new Set<SheetOutcome>();
+  let ended = false;
+  let wentAway = false;
+  const report = (o: SheetOutcome) => {
+    if (sent.has(o)) return;
+    sent.add(o);
+    emitSafe(() => reportSheetOutcome(orderId, o, surface));
+  };
+  const onVis = () => {
+    if (ended || typeof document === "undefined") return;
+    if (document.visibilityState === "hidden") wentAway = true;
+    else if (wentAway) report("returned_unpaid"); // back from the UPI app (or anywhere) with the sheet still not paid
+  };
+  const stop = () => {
+    ended = true;
+    if (typeof document !== "undefined") document.removeEventListener("visibilitychange", onVis);
+  };
+  const w: LeakWatch = {
+    instance: null,
+    runDismiss: null,
+    opened: () => {
+      report("opened");
+      if (typeof document !== "undefined") document.addEventListener("visibilitychange", onVis);
+    },
+    failed: () => {
+      if (ended) return;
+      report("failed");
+      if (!CLOSE_ON_FAILED_SURFACES.has(surface)) return;
+      try {
+        w.instance?.close?.();
+      } catch {
+        /* the sheet may already be gone */
+      }
+      setTimeout(() => {
+        if (!ended) w.runDismiss?.();
+      }, FAILED_CLOSE_FALLBACK_MS);
+    },
+    settle: (outcome) => {
+      if (ended) return;
+      stop();
+      report(outcome);
+    },
+  };
+  return w;
 }
 
 /** Test seam: forget the current attempt and click tracking state. */

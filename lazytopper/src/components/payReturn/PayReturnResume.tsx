@@ -35,6 +35,10 @@ import {
 } from "../../services/payReturn";
 import { inAppRescueUrl } from "../../utils/inAppPay";
 import InAppPayRescue from "../payRescue/InAppPayRescue";
+import ParentForwardGuest from "../payRescue/ParentForwardGuest";
+import { parentPackName } from "../../services/parentPayPack";
+import type { PackSku } from "../../services/packs";
+import { isCheckoutLeakDisabled } from "../../services/checkoutLeak";
 import "./payReturn.css";
 
 const PurchaseCard = lazy(() => import("../checkoutWho/PurchaseCard"));
@@ -51,6 +55,12 @@ type View =
   | { name: "paid"; proof: ReceiptProof }
   | { name: "failed"; entry: PendingOrder }
   | { name: "pending" };
+
+/** CHECKOUT-LEAK-1: the parent hand-off's item for a pending order's product. */
+export function forwardItemOf(buy: NonNullable<PendingOrder["buy"]>): { kind: "pass" | "pack"; sku: string; target?: string; label: string } {
+  if (buy.kind === "pass") return { kind: "pass", sku: "till_boards", label: "Board Pass" };
+  return { kind: "pack", sku: buy.sku, ...(buy.target ? { target: buy.target } : {}), label: parentPackName(buy.sku as PackSku, buy.target) };
+}
 
 /** The same page with `?buy=` set: every host already opens that checkout on arrival (signed out too). Relative, so it stays in the app. */
 export function tryAgainHref(entry: PendingOrder, href: string): string | null {
@@ -220,6 +230,8 @@ export default function PayReturnResume() {
         </div>
         {/* INAPP-PAY-1: inside Instagram / Facebook the way out is shown at once (renders nothing in a normal browser). */}
         <InAppPayRescue buy={view.entry.buy} />
+        {/* CHECKOUT-LEAK-1: back from the UPI app, not paid -> the same parent hand-off as after a closed sheet. */}
+        {view.entry.buy && !isCheckoutLeakDisabled() && <ParentForwardGuest item={forwardItemOf(view.entry.buy)} flow="attach" surface="pay_return" />}
       </div>
     );
   }
