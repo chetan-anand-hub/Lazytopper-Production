@@ -75,6 +75,17 @@ test("signed in: /board-pass Pay opens Razorpay on the server's order, unpaid", 
     },
   );
 
+  // CHECKOUT-LEAK-1: every Razorpay sheet reports its outcome per order (services/checkoutLeak.ts, a beacon). Answered here and
+  // recorded: the sheet that opens below must report "opened" for THIS order, with a coarse browser family and nothing else.
+  const outcomes: Array<Record<string, unknown>> = [];
+  await page.route(
+    (url) => url.pathname === "/api/pay/checkout-outcome",
+    (route) => {
+      outcomes.push((route.request().postDataJSON() ?? {}) as Record<string, unknown>);
+      return route.fulfill({ contentType: "application/json", body: JSON.stringify({ ok: true }) });
+    },
+  );
+
   await test.step("sign in", async () => {
     await signInThroughLogin(page, student);
   });
@@ -96,6 +107,10 @@ test("signed in: /board-pass Pay opens Razorpay on the server's order, unpaid", 
     expect(rzp.options.key).toBe("rzp_test_uiE2e");
     expect(rzp.options.amount).toBe(shownRupees * 100);
   });
+
+  // CHECKOUT-LEAK-1: the open was reported once, for this order (the stub sheet is never closed, failed or paid here).
+  await expect.poll(() => outcomes.length, { timeout: 10_000 }).toBeGreaterThan(0);
+  expect(outcomes).toEqual([{ orderId: "order_uiE2eUnpaid01", outcome: "opened", browser: expect.stringMatching(/^(chrome|instagram|facebook|safari|other)$/) }]);
 
   // Every order-status question was about THIS order, and the order stayed unpaid: the trial badge is still there.
   for (const asked of statusAsked) {

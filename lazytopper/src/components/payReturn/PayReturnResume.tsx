@@ -35,10 +35,13 @@ import {
 } from "../../services/payReturn";
 import { inAppRescueUrl } from "../../utils/inAppPay";
 import InAppPayRescue from "../payRescue/InAppPayRescue";
+
 import "./payReturn.css";
 
 const PurchaseCard = lazy(() => import("../checkoutWho/PurchaseCard"));
 const PostPayGst = lazy(() => import("../gstInvoice/PostPayGst"));
+// CHECKOUT-LEAK-1: the parent hand-off on the failed view - its own chunk (rare view).
+const ReturnParentForward = lazy(() => import("./ReturnParentForward"));
 
 /** Only one mounted instance acts (RestoredPurchaseCard and PacksShop can share a page). */
 let owner: symbol | null = null;
@@ -220,6 +223,12 @@ export default function PayReturnResume() {
         </div>
         {/* INAPP-PAY-1: inside Instagram / Facebook the way out is shown at once (renders nothing in a normal browser). */}
         <InAppPayRescue buy={view.entry.buy} />
+        {/* CHECKOUT-LEAK-1: back from the UPI app, not paid -> the same parent hand-off as after a closed sheet. */}
+        {view.entry.buy && (
+          <Suspense fallback={null}>
+            <ReturnParentForward buy={view.entry.buy} />
+          </Suspense>
+        )}
       </div>
     );
   }

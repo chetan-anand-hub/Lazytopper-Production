@@ -26,6 +26,7 @@ import { trackPackViewItem } from "../lib/packs/ecommerceAnalytics";
 import { openWhatsAppLink, type ShareNavigator } from "../components/results/share/shareScore";
 import { whatsAppShareUrl } from "../components/results/share/shareCardModel";
 import PayReturnResume from "../components/payReturn/PayReturnResume";
+import UnpaidOrderNudge from "../components/payRescue/UnpaidOrderNudgeSlot";
 import { isParentPayFirstDisabled, trackParentForward } from "../components/payRescue/parentForward";
 import TestSeriesPaperPicker from "../components/testSeries/TestSeriesPaperPicker";
 import TsFreeSamplePicker, { tsFreePickerOn } from "../components/testSeries/TsFreeSamplePicker";
@@ -585,6 +586,7 @@ export default function TestSeriesPage() {
       <main className="lt-sp lt-ts" aria-label={`LazyTopper ${TEST_SERIES_NAME}`}>
         {/* PAY-RETURN-1 (review N3): the Meta ad landing page; PacksShop is embedded here so it does not mount the resume itself. */}
         <PayReturnResume />
+        <UnpaidOrderNudge />
         <PacksShop embedded hideMyPacks skipView inPlace returnPath={TEST_SERIES_PATH}>
           {(api) => (
             <>

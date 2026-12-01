@@ -9,6 +9,7 @@ import { useAuth } from "../../context/AuthContext";
 import { clearReceiptProof, readReceiptProof, type ReceiptProof } from "../../services/paidReceiptProof";
 import { isPacksClientEnabled } from "../../services/packs";
 import PayReturnResume from "../payReturn/PayReturnResume";
+import UnpaidOrderNudge from "../payRescue/UnpaidOrderNudgeSlot";
 
 import "./restoredPurchaseCard.css";
 
@@ -18,10 +19,17 @@ export default function RestoredPurchaseCard() {
   const { user, loading } = useAuth();
   const [proof, setProof] = useState<ReceiptProof | null>(() => (isPacksClientEnabled() ? readReceiptProof() : null));
   // PAY-RETURN-1: the same slot also answers a buyer who came back from the UPI app on a reset page (its own switch; renders nothing otherwise).
-  if (!proof || user || loading) return <PayReturnResume />;
+  // CHECKOUT-LEAK-1: the next-visit parent hand-off for a recent unpaid order sits in the same slot (renders nothing otherwise).
+  if (!proof || user || loading) return (
+    <>
+      <PayReturnResume />
+      <UnpaidOrderNudge />
+    </>
+  );
   return (
     <>
     <PayReturnResume />
+    <UnpaidOrderNudge />
     <div className="lt-rpc" data-testid="restored-purchase-card">
       <Suspense fallback={null}>
         <PurchaseCard
