@@ -10,6 +10,7 @@ import { WHATSAPP_URL } from "../../config/socialProfiles";
 import { clearReceiptProof, readReceiptProof, type ReceiptProof } from "../../services/paidReceiptProof";
 import { newCheckoutAttemptId, type PaywallSurface } from "../../analytics/analytics";
 import { trackPackCheckout, trackPackEvent, trackPackPurchase, type PackCheckoutDetails, type PackCheckoutFrom } from "../../lib/packs/packAnalytics";
+import { trackPackSelectItem } from "../../lib/packs/ecommerceAnalytics";
 import { chargedValueInr } from "../../config/pricing";
 import {
   PACK_ALREADY_OWNED_COPY,
@@ -622,6 +623,11 @@ export default function PacksShop({ returnPath = PACKS_RETURN_PATH, embedded = f
   function onChapter(slug: string) {
     setChapter(slug);
     if (slug) requestCounts(slug);
+  }
+  /** TRACK-1A: a TAP on a card that opens one pack's pop-up = GA4 `select_item` (once per tap). Not for entry links or a Buy (begin_checkout covers it). */
+  function selectPack(sku: PackSku) {
+    trackPackSelectItem(sku);
+    openPack(sku);
   }
   function openPack(sku: PackSku) {
     sampleChapterBuy.current = false;
@@ -1372,10 +1378,10 @@ export default function PacksShop({ returnPath = PACKS_RETURN_PATH, embedded = f
 
   const api: PacksShopApi = {
     buyButton: inPlaceBuy,
-    openPack,
+    openPack: selectPack,
     openCbq: (s) => {
       setSubject(s);
-      openPack("pack_cbq");
+      selectPack("pack_cbq");
     },
     buyNow: (sku, target, opts) => {
       // INAPP-PAY-FIRST-1b: a signed-out Instagram/Facebook-Android tap hops BEFORE the pack pop-up opens (no dialog flash before navigating); `from=sample` rides along.
@@ -1387,7 +1393,8 @@ export default function PacksShop({ returnPath = PACKS_RETURN_PATH, embedded = f
       void handleBuy(sku, packHasNoTarget(sku) ? undefined : target, opts?.from ? { from: opts.from } : {});
     },
     chooseChapter: (opts) => {
-      openPack("pack_chapter");
+      if (opts?.from === "sample") openPack("pack_chapter"); // the sample's "Liked it? Buy" is a buy, not a card pick (begin_checkout covers it)
+      else selectPack("pack_chapter");
       if (opts?.subject) {
         setPickerSubject(opts.subject);
         setSubject(opts.subject);
@@ -1408,7 +1415,7 @@ export default function PacksShop({ returnPath = PACKS_RETURN_PATH, embedded = f
     subject,
     openPackWith: (sku, s) => {
       setSubject(s);
-      openPack(sku);
+      selectPack(sku);
     },
   };
 

@@ -197,6 +197,52 @@ describe("PRICING-PAGES-2 F4 - sales-page surface on the money events", () => {
             },
           ],
           [
+            "view_item",
+            {
+              "currency": "INR",
+              "items": [
+                {
+                  "item_category": "pdf_pack",
+                  "item_id": "pack_chapter",
+                  "item_name": "Chapter Pack · 1 chapter",
+                  "price": 49,
+                },
+                {
+                  "item_category": "pdf_pack",
+                  "item_id": "pack_mock",
+                  "item_name": "Mock Pack · 5 board mocks",
+                  "price": 99,
+                },
+                {
+                  "item_category": "pdf_pack",
+                  "item_id": "pack_subject",
+                  "item_name": "Subject Pack · all chapters",
+                  "price": 199,
+                },
+                {
+                  "item_category": "pdf_pack",
+                  "item_id": "pack_bundle",
+                  "item_name": "Maths + Science Bundle",
+                  "price": 299,
+                },
+                {
+                  "item_category": "cbq_pack",
+                  "item_id": "pack_cbq",
+                  "item_name": "CBQ Pack",
+                  "price": 199,
+                },
+                {
+                  "item_category": "test_series",
+                  "item_id": "test_series",
+                  "item_name": "Test Series Pack",
+                  "price": 999,
+                },
+              ],
+              "page_location": "https://www.lazytopper.com/packs",
+              "page_referrer": "",
+            },
+          ],
+          [
             "pack_checkout",
             {
               "currency": "INR",
@@ -530,5 +576,73 @@ describe("META-PURCHASE-UNIFY-1 - a paid pack is Meta's standard Purchase", () =
     // The pass is not affected by the pack switch.
     trackPurchase({ passType: "till_boards", itemName: "Board Pass", valueInr: 599, transactionId: "order_K3" });
     expect(metaCalls[2]).toEqual(["track", "Purchase", { currency: "INR", value: 599 }, { eventID: "order_K3" }]);
+  });
+});
+
+/**
+ * TRACK-1A - GA4 ecommerce view step. `view_item` rides on `pack_view` (once per call, GA4 only); `select_item` is a card tap; ids are the
+ * ones begin_checkout / purchase already use (item_id = sku; the Board Pass = till_boards), so GA4's item funnel joins.
+ */
+import { trackBoardPassViewItem, trackPackSelectItem, trackPackViewItem } from "./ecommerceAnalytics";
+import { packBaseInr } from "../../services/packs";
+
+describe("TRACK-1A - view_item / select_item", () => {
+  const ga4 = () => gtagCalls.filter((c) => c[0] === "event").map((c) => [c[1], c[2] as Record<string, unknown>] as const);
+  const only = (n: string) => ga4().filter(([name]) => name === n);
+
+  it("a pack_view that names a pack sends ONE view_item for that pack, GA4 only (not Vercel, Meta or the first-party log)", () => {
+    trackPackEvent("pack_view", "pack_bundle", "pass_me");
+    const v = only("view_item");
+    expect(v).toHaveLength(1);
+    expect(v[0][1].items).toEqual([{ item_id: "pack_bundle", item_name: "Maths + Science Bundle", price: packBaseInr("pack_bundle"), item_category: "pdf_pack" }]);
+    expect(v[0][1].currency).toBe("INR");
+    expect(names()).toEqual(["pack_view"]); // first-party log: unchanged
+    expect(vendorCalls.map((c) => (c[1] as { name: string }).name)).toEqual(["pack_view"]);
+  });
+
+  it("a shop-level pack_view lists what the page sells: all six on /packs and /pricing, only the CBQ Pack on /cbq-packs", () => {
+    trackPackEvent("pack_view", undefined, "packs");
+    expect((only("view_item")[0][1].items as Array<{ item_id: string }>).map((i) => i.item_id)).toEqual(["pack_chapter", "pack_mock", "pack_subject", "pack_bundle", "pack_cbq", "test_series"]);
+    gtagCalls.length = 0;
+    setSalesPageSurface("cbq-packs");
+    trackPackEvent("pack_view", undefined, "packs");
+    const items = only("view_item")[0][1].items as Array<Record<string, unknown>>;
+    expect(items.map((i) => i.item_id)).toEqual(["pack_cbq"]);
+    expect(items[0].item_category).toBe("cbq_pack");
+  });
+
+  it("item ids match the ones begin_checkout sends, and the Test Series is its own category", () => {
+    trackPackCheckout({ sku: "test_series", itemName: "Test Series Pack", valueInr: 999 }, { signedIn: true });
+    trackPackViewItem(["test_series"]);
+    const begin = only("begin_checkout")[0][1].items as Array<{ item_id: string }>;
+    const view = only("view_item")[0][1].items as Array<{ item_id: string; item_category: string; price: number }>;
+    expect(view[0].item_id).toBe(begin[0].item_id);
+    expect(view[0].item_category).toBe("test_series");
+    expect(view[0].price).toBe(packBaseInr("test_series"));
+  });
+
+  it("the Board Pass view_item uses till_boards (what begin_checkout / purchase send) with the quoted price", () => {
+    trackBoardPassViewItem({ itemName: "Premium pass till your boards", valueInr: 2499 });
+    expect(only("view_item")[0][1]).toMatchObject({ currency: "INR", value: 2499, items: [{ item_id: "till_boards", item_name: "Premium pass till your boards", price: 2499, item_category: "board_pass" }] });
+    gtagCalls.length = 0;
+    trackBoardPassViewItem({ itemName: "Premium pass till your boards", valueInr: null }); // an unknown price is left out, never invented
+    expect(only("view_item")[0][1].items).toEqual([{ item_id: "till_boards", item_name: "Premium pass till your boards", item_category: "board_pass" }]);
+  });
+
+  it("select_item names the one pack tapped; pack_download sends no view_item", () => {
+    trackPackSelectItem("pack_cbq");
+    expect(only("select_item")[0][1].items).toEqual([{ item_id: "pack_cbq", item_name: "CBQ Pack", price: packBaseInr("pack_cbq"), item_category: "cbq_pack" }]);
+    gtagCalls.length = 0;
+    trackPackEvent("pack_download", "pack_chapter");
+    expect(only("view_item")).toHaveLength(0);
+  });
+
+  it("nothing is sent on /admin or with analytics off", () => {
+    Object.defineProperty(window, "location", { configurable: true, writable: true, value: { href: "https://www.lazytopper.com/admin/x", origin: "https://www.lazytopper.com", hostname: "www.lazytopper.com", pathname: "/admin/x", search: "", hash: "" } });
+    trackPackViewItem(["pack_bundle"]);
+    trackPackSelectItem("pack_bundle");
+    trackBoardPassViewItem({ itemName: "x", valueInr: 1 });
+    expect(only("view_item")).toHaveLength(0);
+    expect(only("select_item")).toHaveLength(0);
   });
 });

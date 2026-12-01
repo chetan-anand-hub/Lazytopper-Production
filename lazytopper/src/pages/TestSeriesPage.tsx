@@ -22,6 +22,7 @@ import { ASK_PARENT_LABEL } from "../components/pricing/PaywallActions";
 import { isCheckoutWhoClientEnabled } from "../services/checkoutWhoFlag";
 import { buildParentSeriesShareMessage } from "../services/parentPayPack";
 import { trackPaywallAction } from "../analytics/analytics";
+import { trackPackViewItem } from "../lib/packs/ecommerceAnalytics";
 import { openWhatsAppLink, type ShareNavigator } from "../components/results/share/shareScore";
 import { whatsAppShareUrl } from "../components/results/share/shareCardModel";
 import PayReturnResume from "../components/payReturn/PayReturnResume";
@@ -272,6 +273,14 @@ export default function TestSeriesPage() {
   // TS-THEMES-1: the BONUS focus sets (not in `totals`: the series' own counts and copy are unchanged). None under the kill switch.
   const focusSets = useMemo(() => (tsFocusSetsDisabled() ? [] : allFocusSets()), []);
   const schedule = useMemo(() => seriesSchedule(predictCbseExamDate("10")), []);
+
+  // TRACK-1A: GA4 `view_item` for the Test Series, once per visit to this page (this page sends no `pack_view`: its shop mounts with skipView).
+  const viewSent = useRef(false);
+  useEffect(() => {
+    if (viewSent.current) return;
+    viewSent.current = true;
+    trackPackViewItem(["test_series"]);
+  }, []);
 
   // After mount only: today's schedule row, the founding line and the prices (the capture strips every price and clock node).
   const [current, setCurrent] = useState<SeriesScheduleRow["id"] | null>(null);
