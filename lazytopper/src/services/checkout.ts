@@ -24,7 +24,7 @@ import { razorpayUpiFirstOption, type RazorpayDisplayConfig } from "./razorpayDi
 // GST-INVOICE-1: "Your state" before the order (off by default: the body is byte-identical).
 import { gstBuyerOrderFields, gstStateFieldOn, isGstBuyerCancelled } from "./gstBuyerOrder";
 import { waOptInOrderFields } from "./waOptIn";
-import { adClickBody, orderSourceFields } from "../analytics/visitSource";
+import { adClickBody, hasAdClick, orderSourceFields } from "../analytics/visitSource";
 import { adSignalFields, metaIcAfterOrder } from "../analytics/adSignals";
 import { dedupeSignedInBuy } from "./orderInFlight";
 // CHECKOUT-FAST-1: checkoutTiming.ts and packsMobilePreload.ts are loaded with dynamic import() - they stay OUT of the entry chunk (PERF-3 budget).
@@ -342,7 +342,7 @@ async function postJson(url: string, body: unknown): Promise<Record<string, unkn
 export async function createPayOrder(passType: PassType, opts: { postPay?: boolean } = {}): Promise<PayOrder> {
   const gst = gstStateFieldOn() ? await gstBuyerOrderFields(authHeaders, opts) : {};
   const signals = adSignalFields(); // META-IC-1: the attempt id rides the body and the InitiateCheckout below
-  const json = await postJson(PAY_ORDER_ENDPOINT, { passType, ...gst, ...waOptInOrderFields(), ...orderSourceFields(), ...(await adClickBody()), ...signals }); // WHATSAPP-OPTIN-1: only a valid number + the tick
+  const json = await postJson(PAY_ORDER_ENDPOINT, { passType, ...gst, ...waOptInOrderFields(), ...orderSourceFields(), ...(hasAdClick() ? await adClickBody() : {}), ...signals }); // WHATSAPP-OPTIN-1: only a valid number + the tick
   const { orderId, keyId, amountPaise } = json;
   if (typeof orderId !== "string" || typeof keyId !== "string" || typeof amountPaise !== "number") {
     throw new Error("malformed order");
@@ -391,7 +391,7 @@ export async function createPackOrder(sku: string, packTarget?: string, opts: { 
     ...(packTarget !== undefined ? { packTarget } : {}),
     ...gst,
     ...waOptInOrderFields(), // WHATSAPP-OPTIN-1: only a valid number + the tick
-    ...orderSourceFields(), ...(await adClickBody()), // ORDER-SOURCE-1
+    ...orderSourceFields(), ...(hasAdClick() ? await adClickBody() : {}), // ORDER-SOURCE-1
     ...signals, // SERVER-EVENTS-1
   });
   const { orderId, keyId, amountPaise } = json;

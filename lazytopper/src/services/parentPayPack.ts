@@ -9,7 +9,7 @@
  * figure), names the one pack the link carries, and says nothing about the Board Pass or "Premium". No proof line: the
  * proof is about answers checked, which a PDF pack does not do.
  */
-import { adClickBody, orderSourceFields } from "../analytics/visitSource";
+import { adClickBody, hasAdClick, orderSourceFields } from "../analytics/visitSource";
 import { adSignalFields, metaIcAfterOrder } from "../analytics/adSignals";
 import { formatInr, foundingOfferOpen } from "../config/pricing";
 import { BOARD_CHAPTER_KEYS, chapterUnit } from "../config/syllabusUnits2026-27";
@@ -81,7 +81,7 @@ export function readPack(v: unknown): ParentPackRef | undefined {
  * on the link. The server's echoed pack (sku AND target - the Bundle's is "all") must match, or no message can quote a price.
  */
 export async function mintParentPackLink(pack: { sku: PackSku; target?: string }): Promise<MintedParentLink> {
-  const json = await postJson(PARENT_LINK_ENDPOINT, { pack: { sku: pack.sku, ...(pack.target ? { target: pack.target } : {}) }, ...(await adClickBody()) }, await childAuthHeaders()); // CLICKID-1: the child's ad click rides on the link
+  const json = await postJson(PARENT_LINK_ENDPOINT, { pack: { sku: pack.sku, ...(pack.target ? { target: pack.target } : {}) }, ...(hasAdClick() ? await adClickBody() : {}) }, await childAuthHeaders()); // CLICKID-1: the child's ad click rides on the link
   if (typeof json.token !== "string" || !PARENT_TOKEN_PATTERN.test(json.token) || typeof json.expiresAt !== "string") {
     throw new ParentLinkError("failed");
   }
@@ -122,7 +122,7 @@ export async function createParentPackOrder(token: string) {
   // GST-INVOICE-1: the PARENT (the payer) confirms their state.
   const gst = gstStateFieldOn() ? await gstBuyerOrderFields(null, { postPay: true }) : {}; // host: ParentPayPanel's paid / pending screen mounts PostPayGst
   const signals = adSignalFields(); // META-IC-1
-  const json = await postJson(PARENT_ORDER_ENDPOINT, { token, product: "pack", ...gst, ...orderSourceFields(), ...(await adClickBody()), ...signals });
+  const json = await postJson(PARENT_ORDER_ENDPOINT, { token, product: "pack", ...gst, ...orderSourceFields(), ...(hasAdClick() ? await adClickBody() : {}), ...signals });
   const { orderId, keyId, amountPaise } = json;
   if (typeof orderId !== "string" || typeof keyId !== "string" || typeof amountPaise !== "number") throw new ParentLinkError("failed");
   metaIcAfterOrder(signals, json, null); // the server names the pack sku in its reply

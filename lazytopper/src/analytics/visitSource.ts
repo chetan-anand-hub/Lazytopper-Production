@@ -75,8 +75,32 @@ import { START_HERE_SUBJECT_HINT_KEY, subjectHintFromLanding } from "../componen
 /** CLICKID-1: the whole click-id module is LAZY (src/analytics/adClick.ts): this file is in the entry chunk (PERF-3). */
 const loadAdClick = () => import("./adClick");
 
-/** CLICKID-1: spread `...(await adClickBody())` into an order-create / parent-link body: `{ adClick }` or `{}`. Never rejects. */
-export const adClickBody = (): Promise<{ adClick?: AdClick }> => loadAdClick().then((m) => m.adClickFields(), () => ({}));
+/** CLICKID-1: the localStorage key the lazy module writes (adClick.ts re-exports it). */
+export const AD_CLICK_KEY = "lazytopper.adClick";
+/** CLICKID-1: the most an order / parent link ever waits for the lazy module (a stalled chunk fetch must never hang Pay). */
+export const AD_CLICK_WAIT_MS = 1500;
+
+/** CLICKID-1: is a click stored? Synchronous, never throws (unreadable storage = no). */
+export const hasAdClick = (): boolean => {
+  try {
+    return window.localStorage.getItem(AD_CLICK_KEY) !== null;
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * CLICKID-1: `{ adClick }` or `{}`, never rejects. Spread as `...(hasAdClick() ? await adClickBody() : {})`: with no stored
+ * click the order body is built exactly as before (no await, nothing loaded - review N1, and it keeps the request's own
+ * timing unchanged). Otherwise the lazy module, raced against AD_CLICK_WAIT_MS -> `{}`, so a stalled chunk never hangs Pay.
+ */
+export const adClickBody = (): Promise<{ adClick?: AdClick }> =>
+  hasAdClick()
+    ? Promise.race([
+        loadAdClick().then((m) => m.adClickFields(), () => ({})),
+        new Promise<{ adClick?: AdClick }>((resolve) => setTimeout(() => resolve({}), AD_CLICK_WAIT_MS)),
+      ])
+    : Promise.resolve({});
 
 /** The one sessionStorage key. Listed under the device-local entry in studentDataMap.ts. */
 export const VISIT_SOURCE_KEY = "lazytopper.visitSource";
@@ -553,10 +577,15 @@ export function rememberVisitSourceOnce(
     }
     if (captured) rememberOrderSource(captured);
     if (captured) rememberLongKeep(captured);
-    // CLICKID-1: only a landing that carries a Google click id loads the (lazy) writer.
-    if (/[?&](gclid|[gw]braid)=/.test(location.search)) void loadAdClick().then((m) => m.rememberAdClick(location.search), () => {});
   } catch {
     /* blocked storage: the source simply is not recorded */
+  }
+  // CLICKID-1: its own try, so a sessionStorage failure above never skips it. Only a landing that carries a Google click id
+  // loads the (lazy) writer.
+  try {
+    if (/[?&](gclid|[gw]braid)=/.test(location.search)) void loadAdClick().then((m) => m.rememberAdClick(location.search), () => {});
+  } catch {
+    /* nothing recorded */
   }
 }
 

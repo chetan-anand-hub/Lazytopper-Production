@@ -1,4 +1,4 @@
-import { isOrderSourceClientDisabled, looksLikeMobile } from "./visitSource";
+import { AD_CLICK_KEY, isOrderSourceClientDisabled, looksLikeMobile } from "./visitSource";
 
 /**
  * CLICKID-1 (owner ruling 1 Dec 2026) - the Google Ads click-id VALUES on this device. visitSource.ts's header gives the
@@ -7,8 +7,8 @@ import { isOrderSourceClientDisabled, looksLikeMobile } from "./visitSource";
  * (islands/islandAnalytics.ts), checked by islandAnalytics.parity.test.ts.
  */
 
-/** localStorage key: { gclid?, gbraid?, wbraid?, at, exp }. Listed under the device-local entry in studentDataMap.ts. */
-export const AD_CLICK_KEY = "lazytopper.adClick";
+/** localStorage key: { gclid?, gbraid?, wbraid?, at, exp }. Defined in visitSource.ts (adClickBody checks it before loading this). */
+export { AD_CLICK_KEY };
 const AD_CLICK_MS = 7 * 24 * 60 * 60 * 1000;
 const AD_CLICK_ID_KEYS = ["gclid", "gbraid", "wbraid"] as const;
 const AD_CLICK_ID_RE = /^[A-Za-z0-9_.-]{10,200}$/;
