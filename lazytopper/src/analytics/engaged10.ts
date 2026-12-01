@@ -270,11 +270,34 @@ function removeListeners(): void {
 }
 
 /** Start watching, ONCE per document. Later calls (every route change) are no-ops. */
+/**
+ * VISITOR-GEO-1 — the approximate-city capture rides on THIS late chunk (loaded on idle after the first page view), so it adds
+ * nothing to the entry chunk and never runs before first paint. Its own module is a further dynamic import; Firebase Auth is
+ * injected the activityClient way (dynamic import of firebaseClient), only to stamp a signed-in student's city.
+ */
+function startVisitorGeoLate(): void {
+  try {
+    import("./visitorGeo")
+      .then((m) =>
+        m.startVisitorGeo({
+          loadAuth: async () => {
+            const { authClient } = await import("../services/firebaseClient");
+            return (authClient as unknown as import("./visitorGeo").GeoAuth | null) ?? null;
+          },
+        }),
+      )
+      .catch(() => undefined);
+  } catch {
+    /* analytics must never break the page */
+  }
+}
+
 export function startEngaged10Watch(): void {
   if (started) return;
   if (typeof window === "undefined" || typeof document === "undefined") return;
   started = true;
   startBuyerScore();
+  startVisitorGeoLate();
   try {
     for (const ev of ACTIVITY_EVENTS) window.addEventListener(ev, onActivity, LISTEN);
     document.addEventListener("visibilitychange", onVisibility);

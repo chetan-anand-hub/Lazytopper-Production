@@ -264,7 +264,82 @@ export function serveRequest(
   }
 }
 
+/**
+ * VISITOR-GEO-1 (owner approved 1 Dec 2026) — `GET /__geo`: the visitor's APPROXIMATE city, from the geo headers Vercel's
+ * edge adds to every request (https://vercel.com/docs/headers/request-headers). Vercel documents forwarding only
+ * x-real-ip / x-forwarded-for / x-forwarded-host / x-forwarded-proto to an EXTERNAL rewrite origin (our Railway API), so the
+ * API cannot see the city itself; this edge answer is the one place it is known. The browser relays it to /api/metrics/geo.
+ *
+ *   -> 200 { city, region, country }   (each a sanitised string, or omitted when Vercel gave none / it fails the check)
+ *   -> 200 {}                          no country header (local dev, a non-Vercel host): the client stores nothing
+ *
+ * ★ NEVER the IP, latitude / longitude or postal code — only these three fields are ever read. `Cache-Control: private,
+ *   no-store` + `CDN-Cache-Control` / `Vercel-CDN-Cache-Control: no-store`, so no shared cache (Vercel's edge included) can
+ *   hand one visitor another's city. A GET only; anything else falls through untouched.
+ * ★ FAIL OPEN: any fault answers `{}`; the rest of the middleware never sees this path.
+ */
+export const GEO_PATH = "/__geo";
+
+export interface VisitorGeo {
+  city?: string;
+  region?: string;
+  country?: string;
+}
+
+const GEO_COUNTRY = /^[A-Z]{2}$/;
+const GEO_REGION = /^[A-Z0-9]{1,3}$/;
+const GEO_CITY = /^[\p{L}\p{M}][\p{L}\p{M} .'()-]{0,59}$/u;
+
+/** PURE. Vercel's three geo headers -> the sanitised place. The city header is RFC 3986 percent-encoded; a malformed
+ *  encoding or any value outside the allowed shape is dropped, never "fixed". No country -> {} (nothing usable). */
+export function visitorGeoFrom(headers: Headers): VisitorGeo {
+  const country = (headers.get("x-vercel-ip-country") ?? "").trim().toUpperCase();
+  if (!GEO_COUNTRY.test(country)) return {};
+  const out: VisitorGeo = { country };
+  const region = (headers.get("x-vercel-ip-country-region") ?? "").trim().toUpperCase();
+  if (GEO_REGION.test(region)) out.region = region;
+  let city = "";
+  try {
+    city = decodeURIComponent(headers.get("x-vercel-ip-city") ?? "")
+      .replace(/\s+/g, " ")
+      .trim();
+  } catch {
+    city = "";
+  }
+  if (GEO_CITY.test(city)) out.city = city;
+  return out;
+}
+
+/** The `/__geo` answer, or undefined for any other request (the caller then serves the page as before). */
+export function geoResponse(request: Request): Response | undefined {
+  try {
+    if (request.method !== "GET" || new URL(request.url).pathname !== GEO_PATH) return undefined;
+  } catch {
+    return undefined;
+  }
+  let body: VisitorGeo = {};
+  try {
+    body = visitorGeoFrom(request.headers);
+  } catch {
+    body = {};
+  }
+  return new Response(JSON.stringify(body), {
+    status: 200,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "private, no-store",
+      // Measured on the preview: with Cache-Control alone Vercel's CDN answered `x-vercel-cache: HIT` (one visitor's city
+      // could be served to another). These two are the CDN-only directives Vercel honours; they are not sent to the browser.
+      "cdn-cache-control": "no-store",
+      "vercel-cdn-cache-control": "no-store",
+      "x-robots-tag": "noindex",
+    },
+  });
+}
+
 export default function middleware(request: Request): Response | undefined {
+  const geo = geoResponse(request);
+  if (geo) return geo;
   return serveRequest(request, processEnv);
 }
 

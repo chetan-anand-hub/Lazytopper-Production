@@ -70,6 +70,19 @@ const {
 } = require('../services/usageLedger.cjs');
 const { AI_TRIAL_COUNTER_FIELDS } = require('../services/fairUse.cjs');
 const { SIGNUP_SOURCES_COLLECTION } = require('./signupSource.cjs');
+const { APPROX_CITIES_COLLECTION } = require('./visitorGeo.cjs'); // VISITOR-GEO-1
+
+/** VISITOR-GEO-1 — PURE. approxCities/{uid} -> { first, last } of { city, region, country, atMs }; anything malformed is null. */
+function approxCityFields(d) {
+  const one = (p) => {
+    if (!p || typeof p !== 'object' || typeof p.country !== 'string' || !/^[A-Z]{2}$/.test(p.country)) return null;
+    const str = (v, max) => (typeof v === 'string' && v.length <= max ? v : null);
+    return { city: str(p.city, 60), region: str(p.region, 3), country: p.country, atMs: typeof p.at === 'number' && Number.isFinite(p.at) ? p.at : null };
+  };
+  const first = one(d && d.first);
+  const last = one(d && d.last);
+  return first || last ? { first, last } : null;
+}
 
 const ADMIN_STUDENTS_PATH = '/api/admin/students';
 const ADMIN_STUDENTS_SUMMARY_PATH = '/api/admin/students/summary';
@@ -540,6 +553,25 @@ function createAdminStudentsRoutes(deps = {}) {
     return out;
   }
 
+  /** VISITOR-GEO-1 — approxCities/{uid} for many uids: { uid: { first, last } | null }. Approximate city / state code /
+   *  country + when, nothing else; null = none recorded OR a failed read (the page shows both as "—"). Admin-only (this
+   *  route's gate). */
+  async function readApproxCities(uids) {
+    const out = Object.create(null);
+    for (let i = 0; i < uids.length; i += GET_ALL_CHUNK) {
+      const chunk = uids.slice(i, i + GET_ALL_CHUNK);
+      try {
+        const snaps = await db().getAll(...chunk.map((uid) => db().collection(APPROX_CITIES_COLLECTION).doc(uid)));
+        chunk.forEach((uid, j) => {
+          out[uid] = snaps[j] && snaps[j].exists ? approxCityFields(snaps[j].data()) : null;
+        });
+      } catch {
+        for (const uid of chunk) out[uid] = null;
+      }
+    }
+    return out;
+  }
+
   function activityDays(uid) {
     return db().collection(ACTIVITY_COLLECTION).doc(uid).collection(ACTIVITY_SEGMENTS.days);
   }
@@ -659,6 +691,7 @@ function createAdminStudentsRoutes(deps = {}) {
     }
 
     const sources = await readSignupSources(pageRows.map((r) => r.uid));
+    const cities = await readApproxCities(pageRows.map((r) => r.uid)); // VISITOR-GEO-1
 
     // COST-1: each row's AI cost over the last ROW_COST_DAYS IST days, by day key.
     const todayKey = istDayKey(nowMs);
@@ -674,6 +707,7 @@ function createAdminStudentsRoutes(deps = {}) {
           ...r,
           plan: planOf(subs[r.uid], nowMs),
           source: sources[r.uid] || null,
+          approxCity: cities[r.uid] || null, // VISITOR-GEO-1
           // BUYER-SCORE-1: omitted entirely when BUYER_SCORE_ADMIN_DISABLED=1; null = no source recorded.
           ...(buyerScore.isDisabled() ? {} : { buyerScore: buyerScore.buyerScoreForRow(sources[r.uid], r.createdMs) }),
           ...(await rowActivity(r)),
@@ -936,7 +970,7 @@ function createAdminStudentsRoutes(deps = {}) {
     const profile = authRow(user);
     const studentDoc = (name) => db().collection(name).doc(uid);
 
-    const [subSnap, payments, actDays, usageDays, sessions, attempts, mocks] = await Promise.all([
+    const [subSnap, payments, actDays, usageDays, sessions, attempts, mocks, approxCity] = await Promise.all([
       studentDoc(SUBSCRIPTIONS_COLLECTION).get().then((s) => (s && s.exists ? s.data() || {} : undefined)).catch(() => null),
       safeDocs(studentDoc(SUBSCRIPTIONS_COLLECTION).collection(READ_SEGMENTS.payments)
         .orderBy('grantedAt', 'desc').limit(DETAIL_LIMITS.payments).select('passType', 'pricePaidInr', 'grantedAt')),
@@ -952,6 +986,7 @@ function createAdminStudentsRoutes(deps = {}) {
       safeDocs(studentDoc(MOCK_SCORE_HISTORY_COLLECTION).collection(READ_SEGMENTS.entries)
         .orderBy('timestamp', 'desc').limit(DETAIL_LIMITS.mockEntries)
         .select('subject', 'totalMarks', 'maxMarks', 'percent', 'timestamp')),
+      readApproxCities([uid]).then((m) => m[uid] || null), // VISITOR-GEO-1
     ]);
 
     const days = Object.create(null);
@@ -1132,7 +1167,7 @@ function createAdminStudentsRoutes(deps = {}) {
     return send(res, 200, {
       ok: true,
       generatedAtMs: nowMs,
-      student: { ...profile, plan: planOf(raw, nowMs) },
+      student: { ...profile, plan: planOf(raw, nowMs), approxCity },
       timeline,
       aiCost30d,
       readErrors,
@@ -1199,6 +1234,7 @@ function handleAdminStudents(req, res, deps) {
 
 module.exports = {
   createAdminStudentsRoutes,
+  approxCityFields, // VISITOR-GEO-1
   handleAdminStudents,
   authRow,
   planOf,

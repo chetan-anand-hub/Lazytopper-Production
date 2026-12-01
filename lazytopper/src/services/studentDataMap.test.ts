@@ -226,7 +226,7 @@ describe("studentDataMap — drift guard", () => {
     // OPS-REPORT-1: `opsReports` - the daily health email's send claim, one per IST day, no uid.
     // GST-INVOICE-1: `gstInvoiceCounters` - the last tax-invoice number issued, one doc per financial year, no uid.
     // GST-INVOICE-BACKDATE-1: `gstInvoiceEmailDaily` - the per-IST-day count of later invoice emails (form, reminder, invoice).
-    expect([...NON_STUDENT_COLLECTIONS]).toEqual(["freeCheckDaily", "trialEmailDaily", "nudgeEmailDaily", "opsReports", "gstInvoiceCounters", "gstInvoiceEmailDaily", "adminMoves", "aiCostDaily", "visitDaily"]);
+    expect([...NON_STUDENT_COLLECTIONS]).toEqual(["freeCheckDaily", "trialEmailDaily", "nudgeEmailDaily", "opsReports", "gstInvoiceCounters", "gstInvoiceEmailDaily", "adminMoves", "aiCostDaily", "visitDaily", "geoDaily"]);
     // An exempt name must never ALSO be a student-data location.
     const mapped = new Set(firestoreCollectionNames());
     expect(NON_STUDENT_COLLECTIONS.filter((c) => mapped.has(c))).toEqual([]);
@@ -346,7 +346,9 @@ describe("studentDataMap — drift guard", () => {
     // server/services/gstInvoice.cjs inside the issuing transaction; uid-free and exempt (NON_STUDENT_COLLECTIONS).
     // ★ `adminMoves` JOINED this set with ADMIN-MOVE-1: the admin purchase-move audit trail, uids only, written only by
     // server/services/adminMovePurchase.cjs through the Admin SDK (deny-all catch-all); exempt (NON_STUDENT_COLLECTIONS).
-    expect(undeclared).toEqual(["activityLog", "adminMoves", "aiCostDaily", "emailSuppression", "freeCheckDaily", "gradingResults", "gstInvoiceCounters", "gstInvoiceEmailDaily", "guestNudgeEmails", "keyDisputeReports", "nudgeEmailDaily", "nudgeEmails", "opsReports", "packEntitlements", "parentPayLinks", "parentReports", "payOrders", "qrUploadSlots", "signupSources", "trialEmailDaily", "trialEmails", "usageCredits", "usageLedger", "visitDaily"]);
+    // ★ `approxCities` (student data, mapped) and `geoDaily` (uid-free city counters, exempt) JOINED this set with
+    // VISITOR-GEO-1: written only by server/routes/visitorGeo.cjs through the Admin SDK (deny-all catch-all).
+    expect(undeclared).toEqual(["activityLog", "adminMoves", "aiCostDaily", "approxCities", "emailSuppression", "freeCheckDaily", "geoDaily", "gradingResults", "gstInvoiceCounters", "gstInvoiceEmailDaily", "guestNudgeEmails", "keyDisputeReports", "nudgeEmailDaily", "nudgeEmails", "opsReports", "packEntitlements", "parentPayLinks", "parentReports", "payOrders", "qrUploadSlots", "signupSources", "trialEmailDaily", "trialEmails", "usageCredits", "usageLedger", "visitDaily"]);
   });
 
   it("★★ the map still declares `users` even though no code writes it (OWNER RULING)", () => {
@@ -776,5 +778,19 @@ describe("studentDataMap — email-address-keyed locations (GUEST-ABANDON-1 revi
     // CONTROL: the scanner really finds both (it did not before the module.CONST fix).
     const found = scanCollectionsFromSource();
     expect(found.has("guestNudgeEmails") && found.has("emailSuppression")).toBe(true);
+  });
+});
+
+// VISITOR-GEO-1 — a student's approximate city is student data: mapped (so erasure deletes it and the export includes it),
+// never exempt; the city-level counters are exempt (no id). MUTATION: drop the `approxCities` entry => RED.
+describe("studentDataMap — VISITOR-GEO-1", () => {
+  it("approxCities is mapped, admin-only, exportable; geoDaily is exempt and not mapped", () => {
+    const loc = STUDENT_DATA_MAP.find((l) => l.id === "approxCities");
+    expect(loc?.path).toBe("approxCities/{uid}");
+    expect(loc?.mechanism).toBe("admin-sdk-required");
+    expect(loc?.exportable).toBe(true);
+    expect(NON_STUDENT_COLLECTIONS).not.toContain("approxCities");
+    expect(NON_STUDENT_COLLECTIONS).toContain("geoDaily");
+    expect(firestoreCollectionNames()).not.toContain("geoDaily");
   });
 });

@@ -48,6 +48,34 @@ export interface StudentRow {
   aiCost?: RowAiCost;
   /** BUYER-SCORE-1: source + landing + sign-up hour only (no behaviour). null = no source recorded; absent = switched off on the server. */
   buyerScore?: { points: number; tier: "hot" | "warm" | "cold" } | null;
+  /** VISITOR-GEO-1: approximate city (first + latest seen), admin-only. null = none recorded / unreadable; absent = older server. */
+  approxCity?: ApproxCity | null;
+}
+
+/** VISITOR-GEO-1 — one approximate place from the hosting provider's connection geo (never the IP, never GPS). */
+export interface ApproxPlace {
+  city: string | null;
+  region: string | null;
+  country: string;
+  atMs: number | null;
+}
+export interface ApproxCity {
+  first: ApproxPlace | null;
+  last: ApproxPlace | null;
+}
+
+/** VISITOR-GEO-1 — "Pune, MH, IN"; "—" when nothing is recorded. Never a guess. */
+export function placeText(p: { city?: string | null; region?: string | null; country?: string | null } | null | undefined): string {
+  if (!p || !p.country) return "—";
+  return [p.city, p.region, p.country].filter((x) => typeof x === "string" && x.length > 0).join(", ");
+}
+
+/** VISITOR-GEO-1 — the list cell: the latest city, plus the first one when it differs. */
+export function approxCityText(a: ApproxCity | null | undefined): string {
+  if (!a) return "—";
+  const last = placeText(a.last ?? a.first);
+  const first = placeText(a.first);
+  return a.first && a.last && first !== last ? `${last} (first: ${first})` : last;
 }
 
 export interface RowAiCost {

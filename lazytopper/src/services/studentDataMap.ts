@@ -740,6 +740,27 @@ export const STUDENT_DATA_MAP: readonly StudentDataLocation[] = [
       "device half of the same capture is the sessionStorage key listed under `local-storage`.",
   },
 
+  // ── Firestore: the student's approximate city (server-only, VISITOR-GEO-1) ───────
+  {
+    id: "approxCities",
+    kind: "firestore-collection",
+    path: "approxCities/{uid}",
+    holds:
+      "The student's APPROXIMATE city, state code and country, worked out by our hosting provider " +
+      "from the internet connection — the first time and the latest time we saw it (city, state, " +
+      "country and when). Never the IP address, GPS or an exact location. Deleted once it has " +
+      "not been seen for a year.",
+    mechanism: "admin-sdk-required",
+    exportable: true,
+    notes:
+      "★★ Written ONLY by server/routes/visitorGeo.cjs (POST /api/metrics/geo) through the Admin " +
+      "SDK, keyed on the VERIFIED uid of a signed-in caller — never a body field, never an anonymous " +
+      "visit. Owner ruling 1 Dec 2026 (VISITOR-GEO-1): shown on the admin Students page only. NOT " +
+      "declared in firestore.rules — browsers fall through to the deny-all catch-all. Erased with the " +
+      "account and included in the export. The city-level visit counters (`geoDaily`) carry no id " +
+      "and are NON_STUDENT_COLLECTIONS.",
+  },
+
   // ── Firestore: the one trial-ending email (server-only, TRIAL-END-1) ─────────────
   {
     id: "trialEmails",
@@ -1069,6 +1090,12 @@ export const STUDENT_DATA_MAP: readonly StudentDataLocation[] = [
       "TS-ANALYSIS-1: plus localStorage `lazytopper.questionTimes.v1` (time on screen per question, in ms, " +
       "of the newest 40 chapter tests and full mocks taken on this device, keyed by the paper's " +
       "worksheet id; never the uid, never a mark). " +
+      "VISITOR-GEO-1: plus, in THIS TAB's sessionStorage, `lazytopper.geoPlace` (the approximate " +
+      "city, state code and country our own server worked out from the connection, so it is asked " +
+      "once per tab), `lazytopper.geoVisit` (the single character 1 once this tab's visit was " +
+      "counted) and `lazytopper.geoUid` (the uid whose city was already sent this tab, so a sign-in is " +
+      "stamped once). The place is the one exception to the line below: it is sent to our own server " +
+      "only (see `approxCities`). " +
       "None is ever sent anywhere.",
     mechanism: "client-local",
     exportable: true,
@@ -1165,7 +1192,7 @@ export const STUDENT_DATA_MAP: readonly StudentDataLocation[] = [
 // COST-TRUTH-1: `aiCostDaily/{IST day}` holds ONLY global per-day totals of Gemini calls (counts, token sums, micro-INR cost) split by
 // workload and call class - no uid, no student, nothing joinable to one. Written only by server/services/aiCostDaily.cjs through the Admin SDK;
 // no client rule matches it, so browsers are denied by the catch-all.
-export const NON_STUDENT_COLLECTIONS: readonly string[] = Object.freeze(["freeCheckDaily", "trialEmailDaily", "nudgeEmailDaily", "opsReports", "gstInvoiceCounters", "gstInvoiceEmailDaily", "adminMoves", "aiCostDaily", "visitDaily"]);
+export const NON_STUDENT_COLLECTIONS: readonly string[] = Object.freeze(["freeCheckDaily", "trialEmailDaily", "nudgeEmailDaily", "opsReports", "gstInvoiceCounters", "gstInvoiceEmailDaily", "adminMoves", "aiCostDaily", "visitDaily", "geoDaily"]);
 
 /** ★ Locations no browser can erase — the proof that erasure needs a server path. */
 export function adminOnlyLocations(): readonly StudentDataLocation[] {

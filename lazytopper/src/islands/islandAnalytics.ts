@@ -760,6 +760,48 @@ function onIdle(fn: () => void, timeout: number, fallback: number): void {
   else window.setTimeout(fn, fallback);
 }
 
+/* ------------------------------------------------------------------ approximate city (visitorGeo.ts) */
+
+/**
+ * VISITOR-GEO-1 — the VISIT half of `startVisitorGeo` (src/analytics/visitorGeo.ts), copied rather than dynamically imported:
+ * a dynamic import here makes Rollup split Vite's preload helper out of the app entry into a chunk the island would then load
+ * eagerly (one more request before the island runs). Same edge path, endpoint, sessionStorage keys and field checks;
+ * islandVisitorGeo.test.ts pins all of them (and the three field regexes) to the original. Never throws.
+ */
+export const ISLAND_GEO = { edge: "/__geo", endpoint: "/api/metrics/geo", placeKey: "lazytopper.geoPlace", visitKey: "lazytopper.geoVisit" } as const;
+export const ISLAND_GEO_SHAPE = { country: /^[A-Z]{2}$/, region: /^[A-Z0-9]{1,3}$/, city: /^[\p{L}\p{M}][\p{L}\p{M} .'()-]{0,59}$/u } as const;
+
+export async function islandVisitorGeo(f: typeof fetch = (u, i) => window.fetch(u, i)): Promise<void> {
+  try {
+    if (/^(1|true|on|yes)$/i.test(String(import.meta.env.VITE_VISITOR_GEO_DISABLED ?? "").trim())) return;
+    if (window.localStorage.getItem("lazytopper.internal") === "1") return;
+    const s = window.sessionStorage;
+    if (s.getItem(ISLAND_GEO.visitKey) === "1") return;
+    let raw: Record<string, unknown> | null = null;
+    const cached = s.getItem(ISLAND_GEO.placeKey);
+    if (cached) raw = JSON.parse(cached) as Record<string, unknown>;
+    else {
+      const res = await f(ISLAND_GEO.edge, { cache: "no-store", credentials: "omit" });
+      if (!res.ok) return;
+      raw = (await res.json()) as Record<string, unknown>;
+    }
+    const pick = (k: keyof typeof ISLAND_GEO_SHAPE) => (raw && typeof raw[k] === "string" && ISLAND_GEO_SHAPE[k].test(raw[k] as string) ? (raw[k] as string) : undefined);
+    const country = pick("country");
+    const place = country ? { city: pick("city"), region: pick("region"), country } : {};
+    s.setItem(ISLAND_GEO.placeKey, JSON.stringify(place));
+    if (!country) return;
+    s.setItem(ISLAND_GEO.visitKey, "1");
+    await f(ISLAND_GEO.endpoint, {
+      method: "POST",
+      keepalive: true,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ city: pick("city") ?? null, region: pick("region") ?? null, country, visit: true }),
+    });
+  } catch {
+    /* analytics must never break the page */
+  }
+}
+
 /* ------------------------------------------------------------------ the island's page view */
 
 let pageviewSent = false;
@@ -779,6 +821,9 @@ export function startIslandAnalytics(): void {
       startEngagedVisit();
       // analytics.ts starts the minute counter on idle (timeout 2 s), after loading its chunk.
       onIdle(startEngaged10, 2000, 2000);
+      // VISITOR-GEO-1: the approximate-city visit count, late (no Firebase on the island: no account stamp here; the app
+      // stamps a signed-in student). One count per tab session, shared with the app through sessionStorage.
+      if (!ADMIN_PATH.test(path)) onIdle(() => void islandVisitorGeo(), 5000, 4000);
     }
   } catch {
     /* analytics must never break the page */
