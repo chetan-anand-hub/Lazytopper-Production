@@ -1,3 +1,12 @@
+## 2026-12-01 (daily; covers IST merges 1 Dec 18:15 to 22:26, i.e. 12:45 to 16:56 UTC 1 Dec; written 1 Dec night IST) - #1952 - #1954 - #1950 - #1953 - #1957 - #1951 - #1955 - #1956 - #1958 - #1949 - MERGED
+
+- DONE, graded-sheet PDF: `#1957` PDF-BANDS-1 (banded capture, no blank long sheets) and `#1958` PDF-FEEDBACK-1 (progress, honest failure line). PDF-FEEDBACK-2 in flight.
+- DONE, checkout leak: `#1950` CHECKOUT-LEAK-2 (trust row) and `#1949` CHECKOUT-LEAK-1 (sheet outcome, close on 2nd failure, unpaid nudge).
+- DONE, tracking: `#1951` CLICKID-1, `#1955` TRACK-1a, `#1954` TRACK-1b, `#1952` SPEED-TS-1.
+- DONE, geo: `#1953` BUYER-GEO-1 and `#1956` VISITOR-GEO-1.
+- OPEN: `[FU-PERF3-TRIM-400]`.
+
+
 ## 2026-11-30b (daily, second block; covers IST merges 30 Nov 19:00 to 22:00, i.e. 13:30 to 16:30 UTC 30 Nov; written 30 Nov night IST) - #1940 - #1941 - #1942 - #1944 - #1943 - #1945 - #1946 - MERGED
 
 - DONE, AI visibility: `#1940` AI-ANSWER-PAGES-1, `#1941` LLMS-BP-INCLUDES-1 and `#1943` AI-VISIBILITY-2 make llms.txt and the pages answer-first.

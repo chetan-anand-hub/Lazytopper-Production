@@ -1,3 +1,15 @@
+## 2026-12-01 (daily; covers IST merges 1 Dec 18:15 to 22:26, i.e. 12:45 to 16:56 UTC 1 Dec; written 1 Dec night IST) - #1952 - #1954 - #1950 - #1953 - #1957 - #1951 - #1955 - #1956 - #1958 - #1949
+
+*(The owner items of every block below stand.)* Trunk at writing: **`6874c792`** (`#1949`) [git: `git ls-remote origin base/approved-thru-437`].
+
+1. **PDF-FEEDBACK-2** (in flight): the stale error line on SurfaceHistory / PracticePage, the duplicate error line in WorksheetGradePanel, e2e controls, desktop copy (`[FU-PDF-FEEDBACK-2]`).
+2. **iPhone live check:** a long Full Mock graded sheet (38 questions) downloaded on an iPhone; every page has its questions (`[FU-PDF-IPHONE-LONG-SHEET]`).
+3. **`[FU-PERF3-TRIM-400]`:** win back the +400 B gz. Entry headroom is now about 100 B, so any entry growth fails CI until this lands.
+4. **Dependabot `#1948`:** parked as draft; rebase on trunk and re-review before it is made ready (`[FU-DEPENDABOT-1948-PARKED]`).
+5. **Dated checks:** **7-14 Dec** Quality Score re-read; **about 15 Dec** judge the geo tests [coordinator].
+6. Owner decisions owed: the duplicate Full-Length Test 1 record on one student's account (`[FU-DUP-FM-RECORD-1DEC]`).
+
+
 ## 2026-11-30b (daily, second block; covers IST merges 30 Nov 19:00 to 22:00, i.e. 13:30 to 16:30 UTC 30 Nov; written 30 Nov night IST) - #1940 - #1941 - #1942 - #1944 - #1943 - #1945 - #1946
 
 *(The owner items of every block below stand.)* Trunk at writing: **`3b751ee1`** (`#1946`).

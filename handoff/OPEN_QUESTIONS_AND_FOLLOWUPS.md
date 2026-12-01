@@ -23,6 +23,20 @@ The check is cheap and should be standing: for every `[FU-...]` referenced anywh
 **3 · Do not rewrite a dated entry to match today's facts.** Record the correction in the current section and leave the old entry as written — it was true on its date, and a log that is silently updated stops being evidence of what was known when. See `[FU-COMMIT-SUBJECT-AT]`, corrected from three instances to four in the 2026-07-26 section rather than edited in place.
 
 
+## 2026-12-01 (daily; covers IST merges 1 Dec 18:15 to 22:26, i.e. 12:45 to 16:56 UTC 1 Dec; written 1 Dec night IST) - #1952 - #1954 - #1950 - #1953 - #1957 - #1951 - #1955 - #1956 - #1958 - #1949 FOLLOW-UPS
+
+- `[FU-PERF3-TRIM-400]` OPEN. Win back the +400 B gz added to the PERF-3 entry budget on 1 Dec (`#1951`, `#1949`). Entry headroom is now about 100 B (e.g. `#1958` measured 170,927 against 171,027), so any entry growth fails CI.
+- `[FU-PDF-FEEDBACK-2]` IN FLIGHT. Stale error line on SurfaceHistory / PracticePage; duplicate error line in WorksheetGradePanel; e2e controls; desktop copy.
+- `[FU-PDF-IPHONE-LONG-SHEET]` OPEN, live-verify. Download a long Full Mock graded sheet (38 questions) on an iPhone; every page should show its questions (`#1957`, `#1958`).
+- `[FU-FLAKY-1DEC-SET]` OPEN, CI flakes seen on 1 Dec, each passed on re-run: `DesktopCheckImprovePage` acTyped (vitest shard 1); `TrialTutorSummary` (see `[FU-FLAKY-TRIAL-TUTOR-SUMMARY]`); `ChapterTestPage` uploadNow (timeout under load); prerender-capture "1 page failed validation". If one fails again, find the race instead of re-running.
+- `[FU-ADMIN-PURCHASES-TEST-SERIES-KIND]` OPEN. `adminPurchases` `kindOf` treats `passType` `test_series` as 'other', so the Purchases card under-counts Test Series.
+- `[FU-BUYER-GEO-DIFFERENCING]` OPEN. Residual differencing risk in buyer areas (`#1953`): fold PIN-prefix rows with fewer than 3 buyers before any CSV leaves the admin team.
+- `[FU-VISITOR-GEO-NITS]` OPEN (`#1956`). The per-process place cap resets on restart; the `geoDaily` doc is hot, so shard it if sustained traffic exceeds about 1 visit/s; guest orders show "City not known".
+- `[FU-DEPENDABOT-1948-PARKED]` OPEN. Dependabot `#1948` is parked as draft; rebase and re-review before making it ready.
+- `[FU-DUP-FM-RECORD-1DEC]` OPEN, owner decision. One student (phone account) has two FM-S-01 / FM-S-03 records of the same Full-Length Test 1, from a re-upload of written answers only. Owner to decide whether to remove one. Names are in the cofounder's 1 Dec messages, not here.
+- `[FU-FM-REGRADE-56-55]` OPEN. Another student's FM-S-01 was re-graded at 20:11 IST on 1 Dec (56 to 55). The cause was not investigated.
+
+
 ## 2026-11-30b (daily, second block; covers IST merges 30 Nov 19:00 to 22:00, i.e. 13:30 to 16:30 UTC 30 Nov; written 30 Nov night IST) - #1940 - #1941 - #1942 - #1944 - #1943 - #1945 - #1946 FOLLOW-UPS
 
 - `[FU-FLAKY-TRIAL-TUTOR-SUMMARY]` OPEN. `src/components/tutorSticky/TrialTutorSummary.test.tsx`, "shows the real counts and the Board Pass offer on the last trial days": the `trial_summary_shown` spy was not called on `#1945`'s first run, then passed on a failed-jobs re-run. The test sets fake Date timers, so the failure is not caused by the calendar date. Investigate before it blocks a money PR.

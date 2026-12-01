@@ -1,3 +1,21 @@
+> **2026-12-01 (daily; covers IST merges 1 Dec 18:15 to 22:26, i.e. 12:45 to 16:56 UTC 1 Dec; written 1 Dec night IST) - #1952 - #1954 - #1950 - #1953 - #1957 - #1951 - #1955 - #1956 - #1958 - #1949 (CLAUDE.md section 10).** Merge SHAs and times [git]; live reads [coordinator]. Scope discovered: none.
+
+| surface | what moved (PR) | state | owed |
+|---|---|---|---|
+| **Graded-sheet PDF: Answer Checker (single)** | banded capture (`#1957`); progress + failure line on the scorecard (`#1958`) | **merged, live** | live download (PDF-FEEDBACK-2 desktop copy) |
+| **Graded-sheet PDF: Answer Checker (multi), incl. reopen** | same (`#1957`, `#1958`) | **merged, live** | live reopen download |
+| **Graded-sheet PDF: Worksheet** | same (`#1957`, `#1958`) | **merged, live** | duplicate error line in WorksheetGradePanel (PDF-FEEDBACK-2) |
+| **Graded-sheet PDF: Chapter Test** | same, plus honest line on paper / key / sheet downloads (`#1957`, `#1958`) | **merged, live** | live long-sheet download |
+| **Graded-sheet PDF: Full Mock** | same (`#1957`, `#1958`) | **merged, live; Science Mock #10 paper read back, 11 pages inked** | **a long graded sheet on an iPhone** |
+| **Graded-sheet PDF: Quick Practice** | same (`#1957`, `#1958`) | **merged, live** | stale error line on PracticePage (PDF-FEEDBACK-2) |
+| **Admin Students** | buyer areas by state / PIN, k >= 3 (`#1953`); "Visitors by city" card and "City (approx.)" column (`#1956`) | **merged, live** | read the card after a real visit; `[FU-BUYER-GEO-DIFFERENCING]` |
+| **Pricing / pay trust row** (PassCheckout, PacksShop, PackTileBuy) | "Secured by Razorpay · Instant access" (`#1950`) | **merged, live** | none |
+| **Checkout sheet / unpaid nudge** | outcome beacon, close on 2nd failure, next-visit nudge (`#1949`) | **merged, live** | owner payment round-trip |
+| **/admin/funnel, Purchases** | this-device honesty (`#1954`); click-id CSV (`#1951`) | **merged, live** | `[FU-ADMIN-PURCHASES-TEST-SERIES-KIND]` |
+
+Grading surfaces: the six graded-sheet PDF rows above moved (export and display only). Marks, prompts, mistake types and the objective clamp did not move on any surface.
+
+
 > **2026-11-30b (daily, second block; covers IST merges 30 Nov 19:00 to 22:00, i.e. 13:30 to 16:30 UTC 30 Nov; written 30 Nov night IST) - #1940 - #1941 - #1942 - #1944 - #1943 - #1945 - #1946 (CLAUDE.md section 10).**
 
 | surface | what moved (PR) | state | owed |

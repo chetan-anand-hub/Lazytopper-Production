@@ -1,3 +1,15 @@
+## 2026-12-01 (daily; covers IST merges 1 Dec 18:15 to 22:26, i.e. 12:45 to 16:56 UTC 1 Dec; written 1 Dec night IST) - #1952 - #1954 - #1950 - #1953 - #1957 - #1951 - #1955 - #1956 - #1958 - #1949 (trunk `6874c792`)
+
+**PROVENANCE.** Merge SHAs and times [git: REST `pulls/<N>`]. Bug reports, rulings and live checks: the owner's and the cofounder's messages of 1 Dec [owner; coordinator].
+
+- Merged: `#1952` (b1215da2), `#1954` (e26e5dab), `#1950` (bdb4d56c), `#1953` (594d668d), `#1957` (a2d51342), `#1951` (31c5ff47), `#1955` (0a0dc34d), `#1956` (33d01a32), `#1958` (3c376cf2), `#1949` (6874c792). No other PR merged on 1 Dec IST.
+- Owner bug of the day: blank graded-sheet PDFs on 38-question Full Mock papers for 3 students. Fixed by `#1957` (banded capture) and `#1958` (progress + honest errors); production Science Mock #10 paper read back with 11 inked pages.
+- Money and tracking: trust row above Pay, Razorpay sheet outcomes and close-on-2nd-failure, unpaid nudge, click ids on orders, GA4 ecommerce events and user properties (custom dimensions registered, user scope).
+- Geo: buyer areas (k >= 3) and approximate visitor / student city with one privacy line; `/__geo` live.
+- PERF-3 entry budget +400 B gz (171,027). Dependabot `#1948` moved to draft to clear Lane Overlap on `#1949`.
+- CI flakes on re-run: DesktopCheckImprovePage acTyped, TrialTutorSummary, ChapterTestPage uploadNow, prerender-capture.
+
+
 ## 2026-11-30b (daily, second block; covers IST merges 30 Nov 19:00 to 22:00, i.e. 13:30 to 16:30 UTC 30 Nov; written 30 Nov night IST) - #1940 - #1941 - #1942 - #1944 - #1943 - #1945 - #1946 (trunk `3b751ee1`)
 
 **PROVENANCE.** Merge SHAs and times [git: REST `pulls/<N>`]. Everything else is from this cofounder session [coordinator].
