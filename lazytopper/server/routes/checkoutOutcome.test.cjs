@@ -35,15 +35,34 @@ const sendJson = (res, status, body) => {
 };
 function makeDb() {
   const store = new Map();
+  const failReads = new Set(); // collection paths whose reads throw (fail-closed tests)
+  const docsUnder = (prefix) =>
+    [...store.entries()].filter(([k]) => k.startsWith(`${prefix}/`) && !k.slice(prefix.length + 1).includes('/')).map(([, v]) => ({ data: () => ({ ...v }) }));
+  const collection = (c) => ({
+    where: (field, op, value) => ({
+      get: async () => {
+        if (failReads.has(c)) throw new Error('read failed');
+        return { docs: docsUnder(c).filter((d) => d.data()[field] === value) };
+      },
+    }),
+    get: async () => {
+      if (failReads.has(c)) throw new Error('read failed');
+      return { docs: docsUnder(c) };
+    },
+    doc: (id) => ({
+      id,
+      get: async () => {
+        if (failReads.has(c)) throw new Error('read failed');
+        return { exists: store.has(`${c}/${id}`), data: () => ({ ...store.get(`${c}/${id}`) }) };
+      },
+      set: async (data, opts) => store.set(`${c}/${id}`, opts && opts.merge ? { ...(store.get(`${c}/${id}`) || {}), ...data } : { ...data }),
+      collection: (sub) => collection(`${c}/${id}/${sub}`),
+    }),
+  });
   return {
     store,
-    collection: (c) => ({
-      doc: (id) => ({
-        id,
-        get: async () => ({ exists: store.has(`${c}/${id}`), data: () => ({ ...store.get(`${c}/${id}`) }) }),
-        set: async (data, opts) => store.set(`${c}/${id}`, opts && opts.merge ? { ...(store.get(`${c}/${id}`) || {}), ...data } : { ...data }),
-      }),
-    }),
+    failReads,
+    collection,
     async runTransaction(fn) {
       const pending = [];
       const tx = { get: (ref) => ref.get(), set: (ref, d, o) => { pending.push(() => ref.set(d, o)); return tx; } };
@@ -128,16 +147,56 @@ test('order-open: created -> open + product; paid / parent / unknown -> false; n
   const { db, call } = setup();
   db.store.set('payOrders/order_A1', order());
   db.store.set('payOrders/order_B1', order({ passType: 'till_boards' }));
-  db.store.set('payOrders/order_P1', order({ status: 'paid' }));
-  db.store.set('payOrders/order_G1', order({ status: 'paid_unclaimed' }));
-  db.store.set('payOrders/order_R1', order({ payer: 'parent' }));
-  db.store.set('payOrders/order_M1', order({ passType: 'month' }));
+  // Other accounts' orders (a paid order of the SAME account + product is "paid elsewhere": see the N1 tests).
+  db.store.set('payOrders/order_P1', order({ uid: 'u2', status: 'paid' }));
+  db.store.set('payOrders/order_G1', order({ uid: 'u3', status: 'paid_unclaimed' }));
+  db.store.set('payOrders/order_R1', order({ uid: 'u4', payer: 'parent' }));
+  db.store.set('payOrders/order_M1', order({ uid: 'u5', passType: 'month' }));
   assert.deepEqual((await call('handleOrderOpen', { orderId: 'order_A1' })).body, { ok: true, open: true, product: { kind: 'pack', sku: 'pack_cbq', target: 'maths' } });
   assert.deepEqual((await call('handleOrderOpen', { orderId: 'order_B1' })).body, { ok: true, open: true, product: { kind: 'pass' } });
   for (const id of ['order_P1', 'order_G1', 'order_R1', 'order_M1', 'order_X']) {
     assert.deepEqual((await call('handleOrderOpen', { orderId: id })).body, { ok: true, open: false }, id);
   }
   assert.equal((await call('handleOrderOpen', { orderId: 'order_A1', uid: 'x' })).statusCode, 400);
+});
+
+test('N1 order-open: the student already OWNS the pack (bought on another order) -> false', async () => {
+  const { db, call } = setup();
+  db.store.set('payOrders/order_A1', order());
+  db.store.set('packEntitlements/u1/packs/pack_cbq:maths', { packId: 'pack_cbq:maths', sku: 'pack_cbq', target: 'maths', paidAt: NOW - HOUR });
+  assert.deepEqual((await call('handleOrderOpen', { orderId: 'order_A1' })).body, { ok: true, open: false });
+});
+
+test('N1 order-open: a parent paid the same product through a separate order -> false', async () => {
+  const { db, call } = setup();
+  db.store.set('payOrders/order_A1', order());
+  db.store.set('payOrders/order_PARENT', order({ payer: 'parent', status: 'paid', createdAt: new Date(NOW - HOUR) }));
+  assert.deepEqual((await call('handleOrderOpen', { orderId: 'order_A1' })).body, { ok: true, open: false });
+});
+
+test('N1 order-open: a signed-out order paid again by the same guest phone -> false; a DIFFERENT pack paid -> still open', async () => {
+  const { db, call } = setup();
+  db.store.set('payOrders/order_G0', order({ uid: null, guestPhone: '+919800000001' }));
+  db.store.set('payOrders/order_G2', order({ uid: null, guestPhone: '+919800000001', packTarget: 'science', status: 'paid_unclaimed' }));
+  assert.deepEqual((await call('handleOrderOpen', { orderId: 'order_G0' })).body, { ok: true, open: true, product: { kind: 'pack', sku: 'pack_cbq', target: 'maths' } });
+  db.store.set('payOrders/order_G3', order({ uid: null, guestPhone: '+919800000001', status: 'paid_unclaimed' }));
+  assert.deepEqual((await call('handleOrderOpen', { orderId: 'order_G0' })).body, { ok: true, open: false });
+});
+
+test('N1 order-open: Board Pass already covered till the boards -> false; not covered -> open', async () => {
+  const { db, call } = setup();
+  db.store.set('payOrders/order_B1', order({ passType: 'till_boards' }));
+  db.store.set('subscriptions/u1', { tier: 'free', trialStartDate: new Date(NOW - 2 * HOUR).toISOString() });
+  assert.deepEqual((await call('handleOrderOpen', { orderId: 'order_B1' })).body, { ok: true, open: true, product: { kind: 'pass' } });
+  db.store.set('subscriptions/u1', { tier: 'premium', passType: 'till_boards', passEnd: Date.parse('2027-02-28T23:59:59+05:30') });
+  assert.deepEqual((await call('handleOrderOpen', { orderId: 'order_B1' })).body, { ok: true, open: false });
+});
+
+test('N1 order-open: an ownership read that fails answers "not open" (never a nudge on a guess)', async () => {
+  const { db, call } = setup();
+  db.store.set('payOrders/order_A1', order());
+  db.failReads.add('packEntitlements/u1/packs');
+  assert.deepEqual((await call('handleOrderOpen', { orderId: 'order_A1' })).body, { ok: true, open: false });
 });
 
 test('productOf: closed list', () => {

@@ -13,7 +13,7 @@
  */
 import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
-import { checkOrderOpen, forgetUnpaidOrder, isUnpaidNudgeDisabled, readRecentUnpaidOrder, type OrderOpenAnswer } from "../../services/unpaidNote";
+import { checkOrderOpen, forgetUnpaidOrder, isUnpaidNudgeDisabled, noteIsFor, readRecentUnpaidOrder, type OrderOpenAnswer } from "../../services/unpaidNote";
 import { isCheckoutSheetOpen, readPendingOrders } from "../../services/payReturn";
 import { parentPackName } from "../../services/parentPayPack";
 import type { PackSku } from "../../services/packs";
@@ -72,6 +72,8 @@ export default function UnpaidOrderNudge({ check = checkOrderOpen, navigate }: U
     if (loading || owner !== me || isUnpaidNudgeDisabled()) return undefined;
     const found = readRecentUnpaidOrder();
     if (!found || isCheckoutSheetOpen()) return undefined;
+    // Review N6: another account's (or a signed-out visitor's) order is never shown; the note stays for its owner.
+    if (!noteIsFor(found, user?.uid)) return undefined;
     // PayReturnResume (signed out, 30 min) is already answering this order: it owns the moment.
     if (!user && readPendingOrders().some((p) => p.orderId === found.orderId)) return undefined;
     let live = true;

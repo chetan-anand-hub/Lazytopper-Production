@@ -10,7 +10,9 @@
  *     "paid" here is NOT a payment (verify / the webhook stay the only source of `status`).
  *
  *   POST /api/pay/order-open { orderId } -> { ok, open: false } | { ok, open: true, product }
- *     Is the order still unpaid (`status === 'created'`), a student's (not a parent link's) and at most 48 h old? Then also what it
+ *     Is the order still unpaid (`status === 'created'`), a student's (not a parent link's), at most 48 h old, and still NEEDED (the
+ *     account does not already own / hold it - the same checks /api/pay/order refuses a second purchase with - and no other order of
+ *     the same account or guest phone for the same product has moved past `created`)? Then also what it
  *     is for (`{ kind: 'pass' }` | `{ kind: 'pack', sku, target? }`, the browser's `?buy=` terms), so the browser keeps only the
  *     order id and a time. Lets the next-visit hand-off stay silent for an order that was paid (another device, a parent's link).
  *
@@ -22,6 +24,11 @@
  */
 
 const { createRateLimiter, ANONYMOUS_CLASS } = require('../services/rateLimiter.cjs');
+// Review N1: the SAME ownership checks /api/pay/order uses to refuse a second purchase (payments.cjs: `already_owned` for a pack via
+// listPacks + isAlreadyOwned, `already_covered` for the Board Pass via parentPay's coveredTillBoards) - not a copy.
+const { listPacks } = require('../services/packGrant.cjs');
+const { isAlreadyOwned } = require('../services/packProducts.cjs');
+const SUBSCRIPTIONS_COLLECTION = 'subscriptions';
 
 const CHECKOUT_OUTCOME_PATH = '/api/pay/checkout-outcome';
 const ORDER_OPEN_PATH = '/api/pay/order-open';
@@ -192,6 +199,43 @@ function createCheckoutOutcomeRoutes(deps = {}) {
     }
   }
 
+  /** The same account (`uid`), or for a signed-out order the same guest phone: the orders a later payment could live on. */
+  async function relatedOrders(order) {
+    const col = adminFirestore.collection(PAY_ORDERS_COLLECTION);
+    const reads = [];
+    if (typeof order.uid === 'string' && order.uid) reads.push(col.where('uid', '==', order.uid).get());
+    if (typeof order.guestPhone === 'string' && order.guestPhone) reads.push(col.where('guestPhone', '==', order.guestPhone).get());
+    const snaps = await Promise.all(reads);
+    return snaps.flatMap((qs) => (qs && Array.isArray(qs.docs) ? qs.docs.map((d) => d.data() || {}) : []));
+  }
+
+  /** PURE. Another order for the same product that is no longer `created` (paid, claimed, paid_unclaimed, a duplicate...). */
+  function paidElsewhere(order, others, product) {
+    return others.some((o) => {
+      if (!o || o.status === 'created' || typeof o.status !== 'string') return false;
+      const p = productOf(o);
+      if (!p || p.kind !== product.kind) return false;
+      if (p.kind === 'pass') return true;
+      return p.sku === product.sku && (p.target || '') === (product.target || '');
+    });
+  }
+
+  /** Does the student still need to pay for `product`? false on any failed read (fail CLOSED: no nudge). */
+  async function stillNeeded(order, product) {
+    try {
+      if (paidElsewhere(order, await relatedOrders(order), product)) return false;
+      const uid = typeof order.uid === 'string' && order.uid ? order.uid : '';
+      if (!uid) return true; // a signed-out order: no account to own anything yet; the order record is the whole truth
+      if (product.kind === 'pack') return !isAlreadyOwned(await listPacks(adminFirestore, uid), product.sku, product.target);
+      const snap = await adminFirestore.collection(SUBSCRIPTIONS_COLLECTION).doc(uid).get();
+      const stored = snap && snap.exists ? snap.data() || {} : {};
+      return !require('./parentPay.cjs').coveredTillBoards(stored, now());
+    } catch {
+      emit('payments.order_open.check_failed');
+      return false;
+    }
+  }
+
   async function handleOrderOpen(req, res) {
     try {
       const body = await admit(req, res, openLimiter, ORDER_OPEN_PATH);
@@ -201,7 +245,10 @@ function createCheckoutOutcomeRoutes(deps = {}) {
       const order = recentOrder(await adminFirestore.collection(PAY_ORDERS_COLLECTION).doc(body.orderId).get());
       // A parent's own order is never nudged (the hand-off is for the student); nor one whose product we cannot reopen.
       const product = order && order.status === 'created' && order.payer !== 'parent' ? productOf(order) : null;
-      return sendJson(res, 200, product ? { ok: true, open: true, product } : { ok: true, open: false });
+      // Review N1: nor one the student no longer needs to pay - already owned / covered, or paid through ANOTHER order (a parent's
+      // link, another device). A read that fails answers "not open": the hand-off never invites a second payment on a guess.
+      const open = product ? await stillNeeded(order, product) : false;
+      return sendJson(res, 200, open ? { ok: true, open: true, product } : { ok: true, open: false });
     } catch {
       console.error('[pay/order-open] read failed');
       return sendJson(res, 500, { ok: false, error: 'unavailable' });

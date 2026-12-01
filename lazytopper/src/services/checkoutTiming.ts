@@ -245,7 +245,12 @@ export function instrumentRazorpay<C>(Ctor: C): C {
         userHandler?.(response);
       };
       const userDismiss = options.modal?.ondismiss;
-      const runDismiss = () => {
+      // CHECKOUT-LEAK-1 (review N2): once OUR fallback has run the caller's ondismiss (Razorpay did not report the close we asked
+      // for), a late ondismiss from Razorpay must not run it a second time. Razorpay's own repeated calls pass through as before.
+      let fallbackRan = false;
+      const runDismiss = (fromFallback = false) => {
+        if (fallbackRan) return;
+        if (fromFallback) fallbackRan = true;
         if (!attempt.done) {
           const openMs = attempt.openedAt ? clock() - attempt.openedAt : 0;
           finish(attempt);
@@ -254,8 +259,8 @@ export function instrumentRazorpay<C>(Ctor: C): C {
         leak?.settle("dismissed");
         userDismiss?.();
       };
-      patched.modal = { ...(options.modal ?? {}), ondismiss: runDismiss };
-      if (leak) leak.runDismiss = runDismiss;
+      patched.modal = { ...(options.modal ?? {}), ondismiss: () => runDismiss(false) };
+      if (leak) leak.runDismiss = () => runDismiss(true);
     }
     const instance = new Raw(patched as never);
     if (leak) leak.instance = instance as unknown as { close?: () => void };

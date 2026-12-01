@@ -23,6 +23,8 @@ export function isUnpaidNudgeDisabled(): boolean {
 export interface UnpaidNote {
   orderId: string;
   at: number;
+  /** The account that left it (null: signed out). The nudge shows only to the same account, or signed out to signed out. */
+  uid: string | null;
 }
 
 const ID_RE = /^[A-Za-z0-9_]{1,64}$/;
@@ -42,16 +44,21 @@ export function readRecentUnpaidOrder(nowMs?: number, store: Storage | null = st
     const raw = store.getItem(UNPAID_STORE_KEY);
     if (!raw) return null;
     const now = nowMs ?? Date.now();
-    const r = JSON.parse(raw) as { orderId?: unknown; at?: unknown } | null;
+    const r = JSON.parse(raw) as { orderId?: unknown; at?: unknown; uid?: unknown } | null;
     const ok = r && typeof r.orderId === "string" && ID_RE.test(r.orderId) && typeof r.at === "number" && Number.isFinite(r.at);
     if (!ok || now - (r.at as number) < 0 || now - (r.at as number) > UNPAID_TTL_MS) {
       store.removeItem(UNPAID_STORE_KEY);
       return null;
     }
-    return { orderId: r.orderId as string, at: r.at as number };
+    return { orderId: r.orderId as string, at: r.at as number, uid: typeof r.uid === "string" && r.uid ? r.uid : null };
   } catch {
     return null;
   }
+}
+
+/** Review N6: is this note for the visitor now on the page? The same account, or signed out on both sides. */
+export function noteIsFor(note: UnpaidNote, uid: string | null | undefined): boolean {
+  return (note.uid ?? null) === (uid || null);
 }
 
 /** Drop the note: any order (no id), or only when it is this order. */

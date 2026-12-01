@@ -3,9 +3,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const track = vi.hoisted(() => vi.fn());
 vi.mock("../analytics/analytics", () => ({ trackOnboardingEvent: track }));
+// The signed-in account the default uid reader sees (review N6). Mutable per test.
+const authState = vi.hoisted(() => ({ uid: "u1" as string | null }));
+vi.mock("./firebaseClient", () => ({ authClient: { get currentUser() { return authState.uid ? { uid: authState.uid } : null; } } }));
 
 import { CHECKOUT_OUTCOME_ENDPOINT, UNPAID_NOTE_KEY, browserFamily, reportSheetOutcome } from "./checkoutLeak";
-import { UNPAID_STORE_KEY, UNPAID_TTL_MS, forgetUnpaidOrder, parseOrderOpen, readRecentUnpaidOrder } from "./unpaidNote";
+import { UNPAID_STORE_KEY, UNPAID_TTL_MS, forgetUnpaidOrder, noteIsFor, parseOrderOpen, readRecentUnpaidOrder } from "./unpaidNote";
 import { FAILED_CLOSE_FALLBACK_MS, instrumentRazorpay, resetCheckoutTimingForTests } from "./checkoutTiming";
 
 /**
@@ -17,6 +20,7 @@ const T0 = Date.parse("2026-12-01T10:00:00+05:30");
 beforeEach(() => {
   localStorage.clear();
   track.mockReset();
+  authState.uid = "u1";
 });
 
 describe("browserFamily", () => {
@@ -39,7 +43,7 @@ describe("the 48 h unpaid note (order id + time only)", () => {
   });
   it("is read for 48 h, then expires and is removed", () => {
     localStorage.setItem(UNPAID_STORE_KEY, JSON.stringify({ orderId: "order_A1", at: T0 }));
-    expect(readRecentUnpaidOrder(T0 + UNPAID_TTL_MS)).toEqual({ orderId: "order_A1", at: T0 });
+    expect(readRecentUnpaidOrder(T0 + UNPAID_TTL_MS)).toEqual({ orderId: "order_A1", at: T0, uid: null });
     expect(readRecentUnpaidOrder(T0 + UNPAID_TTL_MS + 1)).toBeNull();
     expect(localStorage.getItem(UNPAID_STORE_KEY)).toBeNull();
   });
@@ -65,23 +69,35 @@ describe("reportSheetOutcome", () => {
   const deps = () => {
     const sent: Array<[string, unknown]> = [];
     const tracked: string[] = [];
-    return { sent, tracked, d: { send: (u: string, b: string) => void sent.push([u, JSON.parse(b)]), track: (o: string) => void tracked.push(o), now: () => T0 } };
+    return { sent, tracked, d: { send: (u: string, b: string) => void sent.push([u, JSON.parse(b)]), track: (o: string) => void tracked.push(o), now: () => T0, uid: async () => "u7" } };
   };
-  it("sends outcome + browser; on a selling page a dismiss remembers { orderId, at } only; paid drops it", () => {
+  it("sends outcome + browser; on a selling page a dismiss remembers { orderId, at, uid } only; paid drops it", async () => {
     const { sent, tracked, d } = deps();
     reportSheetOutcome("order_A1", "opened", "board_pass", d);
     expect(localStorage.getItem(UNPAID_STORE_KEY)).toBeNull();
     reportSheetOutcome("order_A1", "dismissed", "board_pass", d);
-    expect(JSON.parse(localStorage.getItem(UNPAID_STORE_KEY) as string)).toEqual({ orderId: "order_A1", at: T0 });
+    await vi.waitFor(() => expect(JSON.parse(localStorage.getItem(UNPAID_STORE_KEY) as string)).toEqual({ orderId: "order_A1", at: T0, uid: "u7" }));
     reportSheetOutcome("order_A1", "paid", "board_pass", d);
     expect(localStorage.getItem(UNPAID_STORE_KEY)).toBeNull();
     expect(tracked).toEqual(["opened", "dismissed", "paid"]);
     expect(sent[0]).toEqual([CHECKOUT_OUTCOME_ENDPOINT, { orderId: "order_A1", outcome: "opened", browser: expect.any(String) }]);
   });
-  it("off a student selling page (a parent's link page) nothing is remembered", () => {
+  it("N6: signed out -> the note carries uid null; the nudge side matches only the same account (or signed out to signed out)", async () => {
+    const { d } = deps();
+    reportSheetOutcome("order_A1", "dismissed", "packs", { ...d, uid: async () => null });
+    await vi.waitFor(() => expect(readRecentUnpaidOrder(T0)).toEqual({ orderId: "order_A1", at: T0, uid: null }));
+    const note = readRecentUnpaidOrder(T0)!;
+    expect(noteIsFor(note, null)).toBe(true);
+    expect(noteIsFor(note, "u1")).toBe(false);
+    expect(noteIsFor({ ...note, uid: "u1" }, "u1")).toBe(true);
+    expect(noteIsFor({ ...note, uid: "u1" }, "u2")).toBe(false);
+    expect(noteIsFor({ ...note, uid: "u1" }, null)).toBe(false);
+  });
+  it("off a student selling page (a parent's link page) nothing is remembered", async () => {
     const { d } = deps();
     reportSheetOutcome("order_P1", "failed", "other", d);
     reportSheetOutcome("order_P1", "dismissed", "for_parents", d);
+    await new Promise((r) => setTimeout(r, 0));
     expect(localStorage.getItem(UNPAID_STORE_KEY)).toBeNull();
   });
 });
@@ -137,7 +153,7 @@ describe("instrumentRazorpay - CHECKOUT-LEAK-1", () => {
     expect(rz.closed).toBe(0);
     expect(ondismiss).not.toHaveBeenCalled();
     await vi.waitFor(() => expect(outcomes()).toEqual(["opened", "failed"]));
-    expect(readRecentUnpaidOrder()?.orderId).toBe("order_S1");
+    await vi.waitFor(() => expect(readRecentUnpaidOrder()).toMatchObject({ orderId: "order_S1", uid: "u1" }));
     rz.opts.modal.ondismiss(); // the buyer closes it: the watch ends
   });
 
@@ -162,6 +178,41 @@ describe("instrumentRazorpay - CHECKOUT-LEAK-1", () => {
     expect(ondismiss).toHaveBeenCalledTimes(1);
   });
 
+  it("N2: after OUR fallback ran the caller's ondismiss, a late ondismiss from Razorpay does not run it again", () => {
+    vi.useFakeTimers();
+    const { rz, ondismiss } = openSheet("/packs", { dismissOnClose: false });
+    rz.fail.forEach((cb) => cb({}));
+    rz.fail.forEach((cb) => cb({}));
+    vi.advanceTimersByTime(FAILED_CLOSE_FALLBACK_MS);
+    expect(ondismiss).toHaveBeenCalledTimes(1);
+    rz.opts.modal.ondismiss(); // Razorpay reports the close late
+    expect(ondismiss).toHaveBeenCalledTimes(1);
+  });
+
+  it("N5: one failure, then a successful retry inside the sheet -> no close and no fallback dismiss, ever", async () => {
+    vi.useFakeTimers();
+    const { rz, ondismiss, handler } = openSheet("/packs", { dismissOnClose: false });
+    rz.fail.forEach((cb) => cb({}));
+    rz.opts.handler({ razorpay_payment_id: "pay_1" });
+    vi.advanceTimersByTime(FAILED_CLOSE_FALLBACK_MS * 3);
+    expect(rz.closed).toBe(0);
+    expect(handler).toHaveBeenCalledTimes(1);
+    expect(ondismiss).not.toHaveBeenCalled();
+    vi.useRealTimers();
+    await vi.waitFor(() => expect(outcomes()).toEqual(["opened", "failed", "paid"]));
+  });
+
+  it("N5: two failures close the sheet, but a success that lands before the fallback keeps the fallback silent", () => {
+    vi.useFakeTimers();
+    const { rz, ondismiss, handler } = openSheet("/packs", { dismissOnClose: false });
+    rz.fail.forEach((cb) => cb({}));
+    rz.fail.forEach((cb) => cb({}));
+    rz.opts.handler({ razorpay_payment_id: "pay_2" });
+    vi.advanceTimersByTime(FAILED_CLOSE_FALLBACK_MS * 3);
+    expect(handler).toHaveBeenCalledTimes(1);
+    expect(ondismiss).not.toHaveBeenCalled();
+  });
+
   it("off a student selling page (a parent's link page) the sheet stays open for Razorpay's own retry", () => {
     const { rz, ondismiss } = openSheet("/pay");
     rz.fail.forEach((cb) => cb({}));
@@ -181,7 +232,7 @@ describe("instrumentRazorpay - CHECKOUT-LEAK-1", () => {
     vis("visible");
     vis("hidden");
     vis("visible");
-    expect(readRecentUnpaidOrder()?.orderId).toBe("order_S1");
+    await vi.waitFor(() => expect(readRecentUnpaidOrder()?.orderId).toBe("order_S1"));
     rz.opts.handler({ razorpay_payment_id: "pay_1" });
     await vi.waitFor(() => expect(outcomes()).toEqual(["opened", "returned_unpaid", "paid"]));
     expect(readRecentUnpaidOrder()).toBeNull();

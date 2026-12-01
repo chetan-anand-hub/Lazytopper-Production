@@ -5,8 +5,9 @@
  *
  *   1. MEASURE every sheet per order: opened / dismissed / failed / paid / returned_unpaid, plus a coarse browser family. A GA4 event
  *      (`checkout_sheet_outcome`) and a fire-and-forget POST to the server, which stores it on the order record (additive fields).
- *   2. REMEMBER, on this browser only, the last order a student left unpaid on a selling page: `{ orderId, at }` - an order id and a
- *      time, nothing else (never premium / trial state, a phone, an email or a payment id). Dropped on "paid". The next-visit hand-off
+ *   2. REMEMBER, on this browser only, the last order a student left unpaid on a selling page: `{ orderId, at, uid }` - an order id,
+ *      a time and the signed-in account's uid (null when signed out; review N6: a shared phone never shows one student's order to
+ *      another), nothing else (never premium / trial state, a phone, an email or a payment id). Dropped on "paid". The next-visit hand-off
  *      (./unpaidNote + components/payRescue/UnpaidOrderNudge) reads it and asks the SERVER whether the order is still unpaid and what it
  *      was for.
  *   3. CLOSE-ON-FAILED (in ./checkoutTiming): the SECOND `payment.failed` in one sheet on a student selling page closes it, so the
@@ -17,6 +18,8 @@
  * the two equal. Kill switch: VITE_CHECKOUT_LEAK_DISABLED=1 -> nothing sent, nothing remembered, the sheet never closed by us.
  */
 import { trackOnboardingEvent } from "../analytics/analytics";
+// Static: firebaseClient is already in the entry chunk, and this module loads only after a Buy tap (in ./checkoutTiming's chunk).
+import { authClient } from "./firebaseClient";
 
 export const CHECKOUT_OUTCOME_ENDPOINT = "/api/pay/checkout-outcome";
 /** Same value as ./unpaidNote UNPAID_STORE_KEY (pinned by checkoutLeak.test.ts). */
@@ -80,6 +83,17 @@ export interface OutcomeDeps {
   send?: (url: string, body: string) => void;
   now?: () => number;
   store?: Storage | null;
+  /** The signed-in account's uid, or null (signed out / unknown). Default: Firebase Auth's current user. */
+  uid?: () => Promise<string | null>;
+}
+
+async function currentUid(): Promise<string | null> {
+  try {
+    const uid = authClient?.currentUser?.uid;
+    return typeof uid === "string" && uid ? uid : null;
+  } catch {
+    return null;
+  }
 }
 
 function defaultSend(url: string, body: string): void {
@@ -100,7 +114,7 @@ function defaultTrack(outcome: SheetOutcome, surface: string, browser: BrowserFa
 /**
  * One sheet outcome for one order: the GA4 event, the server record and the 48 h note. Never throws.
  *   paid -> the note for this order is dropped
- *   dismissed / failed / returned_unpaid on a STUDENT selling page -> `{ orderId, at }` is remembered
+ *   dismissed / failed / returned_unpaid on a STUDENT selling page -> `{ orderId, at, uid }` is remembered (written once the uid is read)
  */
 export function reportSheetOutcome(orderId: string, outcome: SheetOutcome, surface: string, deps: OutcomeDeps = {}): void {
   if (isCheckoutLeakDisabled()) return;
@@ -117,7 +131,16 @@ export function reportSheetOutcome(orderId: string, outcome: SheetOutcome, surfa
       return;
     }
     if (outcome === "opened" || !STUDENT_SELLING_SURFACES.has(surface)) return;
-    store.setItem(UNPAID_NOTE_KEY, JSON.stringify({ orderId, at: (deps.now ?? Date.now)() }));
+    const at = (deps.now ?? Date.now)();
+    void (deps.uid ?? currentUid)()
+      .catch(() => null)
+      .then((uid) => {
+        try {
+          store.setItem(UNPAID_NOTE_KEY, JSON.stringify({ orderId, at, uid: uid ?? null }));
+        } catch {
+          /* blocked storage: no next-visit hand-off */
+        }
+      });
   } catch {
     /* measurement must never break a payment; blocked storage simply means no next-visit hand-off */
   }
