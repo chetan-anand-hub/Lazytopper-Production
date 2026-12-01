@@ -22,6 +22,7 @@ import { WorksheetGradedPrintDoc } from "./WorksheetGradedPrintDoc";
 import { loadKatex } from "../question/MathText";
 import type { RenderSolutionFigure } from "./printFigures";
 import { planSlices, type Span } from "./worksheetPagination";
+import { PDF_EXPORT_FAILED_LINE, type PdfProgressFn } from "./pdfExportStatus";
 import {
   CheckImproveGradedPrintDoc,
   type CheckImproveGradedPrintDocProps,
@@ -206,6 +207,37 @@ interface CoreOptions extends WorksheetPdfOptions {
   paperCode?: string;
   /** GRADE-ROUTE-2 - print a small QR of `paperCode` (code only) in every page footer. Questions sheets only. */
   paperQr?: boolean;
+  /** PDF-FEEDBACK-1 - called with (0, pages) once the body page count is known, then (k, pages) after body page k is in the file. */
+  onProgress?: PdfProgressFn;
+}
+
+/**
+ * PDF-FEEDBACK-1 - give the page one task to show the progress (React commits it, the browser can paint) before the next page is
+ * encoded; without it every page of a band is made in one task and the button jumps from "page 1" to the end. A MessageChannel
+ * task, not setTimeout: a background tab clamps timers to 1 s, which would cost a 50-page sheet most of a minute.
+ */
+function yieldToPage(): Promise<void> {
+  return new Promise<void>((resolve) => {
+    if (typeof MessageChannel === "undefined") {
+      setTimeout(resolve, 0);
+      return;
+    }
+    const ch = new MessageChannel();
+    ch.port1.onmessage = () => {
+      ch.port1.close();
+      resolve();
+    };
+    ch.port2.postMessage(null);
+  });
+}
+
+/** PDF-FEEDBACK-1 - a progress listener never stops the PDF. */
+function reportProgress(fn: PdfProgressFn | undefined, done: number, total: number): void {
+  try {
+    fn?.(done, total);
+  } catch {
+    /* a progress listener never stops the PDF */
+  }
 }
 
 const BRAND_WORDMARK_SRC = BRAND_MARK_SRC.replace(/[^/]+$/, "lazytopper-wordmark.png");
@@ -619,8 +651,9 @@ export class PdfBlankCaptureError extends Error {
   }
 }
 
-/** Student-facing line for a PDF that could not be made (PDF-BANDS-1). */
-export const PDF_EXPORT_FAILED_LINE = "Couldn't make the PDF on this device. Please try again or use a laptop.";
+/** Student-facing line for a PDF that could not be made (PDF-BANDS-1). It lives in pdfExportStatus.ts (PDF-FEEDBACK-1) so a page
+ *  can show it without loading this module; re-exported here for the existing importers. */
+export { PDF_EXPORT_FAILED_LINE };
 
 type CanvasLike = { width: number; height: number; toDataURL: (type?: string, q?: number) => string; getContext?: unknown };
 
@@ -652,13 +685,91 @@ function assertJpeg(dataUrl: unknown, what: string): string {
   return dataUrl;
 }
 
+type CaptureFn = (el: HTMLElement, o: Record<string, unknown>) => Promise<unknown>;
+const BODY_CAPTURE_OPTS = { backgroundColor: "#ffffff", useCORS: true, logging: false, windowWidth: HOST_WIDTH } as const;
+
+/**
+ * PDF-BANDS-1 / PDF-FEEDBACK-1 - capture a laid-out body host. A body that fits the canvas budget is captured in ONE piece (same
+ * raster, same cuts as ever). A longer one is NOT captured here: `whole` is null and width/height are the raster it WOULD have had
+ * (the numbers html2canvas would give it), on which the page cuts are planned; `eachBodyPage` then captures it band by band.
+ */
+async function captureBody(html2canvas: CaptureFn, host: HTMLElement, hostH: number, scale: number): Promise<{ whole: CanvasLike | null; width: number; height: number }> {
+  const hostCssH = Math.ceil(hostH);
+  const banded = hostH > 0 && !captureFits(HOST_WIDTH, hostCssH, scale);
+  if (banded) return { whole: null, width: Math.floor(HOST_WIDTH * scale), height: Math.floor(hostCssH * scale) };
+  const whole = (await html2canvas(host, { scale, ...BODY_CAPTURE_OPTS })) as CanvasLike;
+  assertCanvasPainted(whole, "page image");
+  return { whole, width: whole.width, height: whole.height };
+}
+
+/**
+ * PDF-BANDS-1 / PDF-FEEDBACK-1 - hand every body page to `onPage` as its own white-backed canvas, in order. `edges` are the integer
+ * page edges in full-raster px (page p spans edges[p]..edges[p+1]). With `whole` the pages are cut from it; without, runs of whole
+ * pages (bands, each inside the canvas budget) are captured one at a time with html2canvas's y/height crop and released before the
+ * next. Shared by the single-paper core and the several-paper (pack) file, so neither can capture a long paper in one blank canvas.
+ */
+async function eachBodyPage(
+  html2canvas: CaptureFn,
+  host: HTMLElement,
+  body: { whole: CanvasLike | null; width: number },
+  edges: readonly number[],
+  scale: number,
+  onPage: (page: number, slice: HTMLCanvasElement, hPx: number) => void,
+  /** PDF-FEEDBACK-1: yield a task after every page (only when someone is showing the progress). */
+  yieldEachPage = false,
+): Promise<void> {
+  const { whole } = body;
+  const pages = edges.length - 1;
+  const bands = whole ? [{ from: 0, to: pages }] : planBands(edges, body.width);
+  for (let b = 0; b < bands.length; b += 1) {
+    const { from, to } = bands[b];
+    let src: CanvasLike;
+    let k = 1; // band-raster px per full-raster px (1 unless the band's scale had to be lowered)
+    if (whole) {
+      src = whole;
+    } else {
+      const yCss = edges[from] / scale;
+      const hCss = Math.max(1, (edges[to] - edges[from]) / scale);
+      const bandScale = scaleToFit(HOST_WIDTH, hCss, scale);
+      src = (await html2canvas(host, { scale: bandScale, ...BODY_CAPTURE_OPTS, x: 0, y: yCss, width: HOST_WIDTH, height: hCss })) as CanvasLike;
+      assertCanvasPainted(src, `page image (part ${b + 1} of ${bands.length})`);
+      k = src.height / Math.max(1, edges[to] - edges[from]);
+    }
+    const base = whole ? 0 : edges[from];
+    for (let page = from; page < to; page += 1) {
+      const hPx = edges[page + 1] - edges[page];
+      const sy = Math.round((edges[page] - base) * k);
+      const sh = Math.max(1, Math.min(Math.round((edges[page + 1] - base) * k), src.height) - sy);
+      const slice = document.createElement("canvas");
+      slice.width = src.width;
+      slice.height = sh;
+      const sctx = slice.getContext("2d");
+      // no 2d context (a device out of canvas memory) would be an empty page: say so instead of saving it
+      if (!sctx) throw new PdfBlankCaptureError(`page ${page + 1}`);
+      sctx.fillStyle = "#ffffff";
+      sctx.fillRect(0, 0, slice.width, slice.height);
+      sctx.drawImage(src as unknown as CanvasImageSource, 0, sy, src.width, sh, 0, 0, src.width, sh);
+      onPage(page, slice, hPx);
+      slice.width = 0; // release the page canvas now (iOS counts live canvas memory)
+      slice.height = 0;
+      if (yieldEachPage) await yieldToPage();
+    }
+    if (!whole) {
+      // release this band's raster before the next band is drawn
+      src.width = 0;
+      src.height = 0;
+    }
+  }
+}
+
 /**
  * Shared core: render a React element into a DETACHED offscreen host containing
  * ONLY that element, rasterise it, paginate across A4 with crisp jsPDF page chrome,
  * and save as `filename`. Every worksheet PDF (questions / answer-key / graded
  * sheet) goes through this one path - no per-variant PDF mechanism.
+ * Exported for the real-browser band test only (PDF-FEEDBACK-1, tests/e2e/harness): callers use the export functions below.
  */
-async function renderElementToPdf(element: ReactElement, filename: string, opts: CoreOptions = {}): Promise<string> {
+export async function renderElementToPdf(element: ReactElement, filename: string, opts: CoreOptions = {}): Promise<string> {
   const [{ default: html2canvas }, { jsPDF }] = await Promise.all([
     import("html2canvas"),
     import("jspdf"),
@@ -704,18 +815,10 @@ async function renderElementToPdf(element: ReactElement, filename: string, opts:
     const hostH = host.getBoundingClientRect().height;
 
     const bodyTune = rasterTuning(Boolean(opts.template), 2, 0.95);
-    const captureOpts = { backgroundColor: "#ffffff", useCORS: true, logging: false, windowWidth: HOST_WIDTH };
     // PDF-BANDS-1: a body that fits the canvas budget is captured in ONE piece exactly as before (same raster, same cuts). A longer
-    // one is never captured whole: its page cuts are planned on the raster it WOULD have had (the same numbers html2canvas would
-    // give it), then it is captured band by band (runs of whole pages, each inside the budget) with html2canvas's y/height crop.
-    const hostCssH = Math.ceil(hostH);
-    const banded = hostH > 0 && !captureFits(HOST_WIDTH, hostCssH, bodyTune.scale);
-    let whole: CanvasLike | null = null;
-    if (!banded) {
-      whole = (await html2canvas(host, { scale: bodyTune.scale, ...captureOpts })) as unknown as CanvasLike;
-      assertCanvasPainted(whole, "page image");
-    }
-    const canvas = whole ?? { width: Math.floor(HOST_WIDTH * bodyTune.scale), height: Math.floor(hostCssH * bodyTune.scale) };
+    // one is never captured whole: its page cuts are planned on the raster it WOULD have had, then it is captured band by band.
+    const body = await captureBody(html2canvas as unknown as CaptureFn, host, hostH, bodyTune.scale);
+    const canvas = { width: body.width, height: body.height };
 
     // 2. Paginate the tall raster across A4, leaving room for the crisp jsPDF page chrome.
     const pdf = new jsPDF(pdfCtorOptions(Boolean(opts.template)));
@@ -764,50 +867,16 @@ async function renderElementToPdf(element: ReactElement, filename: string, opts:
       const nextY = page + 1 < slices.length ? Math.round(slices[page + 1].y) : canvas.height;
       edges.push(yPx + Math.max(1, Math.min(nextY, canvas.height) - yPx));
     }
-    // One band (the whole raster) when it was captured whole; else runs of pages inside the budget, one capture each.
-    const bands = whole ? [{ from: 0, to: bodyPages }] : planBands(edges, canvas.width);
-
-    for (let b = 0; b < bands.length; b += 1) {
-      const { from, to } = bands[b];
-      let src: CanvasLike;
-      let k = 1; // band-raster px per full-raster px (1 unless the band's scale had to be lowered)
-      if (whole) {
-        src = whole;
-      } else {
-        const yCss = edges[from] / bodyTune.scale;
-        const hCss = Math.max(1, (edges[to] - edges[from]) / bodyTune.scale);
-        const scale = scaleToFit(HOST_WIDTH, hCss, bodyTune.scale);
-        src = (await html2canvas(host, { scale, ...captureOpts, x: 0, y: yCss, width: HOST_WIDTH, height: hCss })) as unknown as CanvasLike;
-        assertCanvasPainted(src, `page image (part ${b + 1} of ${bands.length})`);
-        k = src.height / Math.max(1, edges[to] - edges[from]);
-      }
-      const base = whole ? 0 : edges[from];
-      for (let page = from; page < to; page += 1) {
-        const hPx = edges[page + 1] - edges[page];
-        const sy = Math.round((edges[page] - base) * k);
-        const sh = Math.max(1, Math.min(Math.round((edges[page + 1] - base) * k), src.height) - sy);
-        const slice = document.createElement("canvas");
-        slice.width = src.width;
-        slice.height = sh;
-        const sctx = slice.getContext("2d");
-        // no 2d context (a device out of canvas memory) would be an empty page: say so instead of saving it
-        if (!sctx) throw new PdfBlankCaptureError(`page ${page + 1}`);
-        sctx.fillStyle = "#ffffff";
-        sctx.fillRect(0, 0, slice.width, slice.height);
-        sctx.drawImage(src as unknown as CanvasImageSource, 0, sy, src.width, sh, 0, 0, src.width, sh);
-        const jpeg = assertJpeg(slice.toDataURL("image/jpeg", opts.sample ? 0.78 : bodyTune.quality), `page ${page + 1}`);
-        slice.width = 0; // release the page canvas now (iOS counts live canvas memory)
-        slice.height = 0;
-        if (page > 0 || coverJpeg) pdf.addPage();
-        pdf.addImage(jpeg, "JPEG", MARGIN_X, geom.top, imgW, hPx / pxPerMm);
-        drawChrome(pdf, page + 1 + offset, totalPages, page, opts, brand, qrRows);
-      }
-      if (!whole) {
-        // release this band's raster before the next band is drawn
-        src.width = 0;
-        src.height = 0;
-      }
-    }
+    // PDF-FEEDBACK-1: the page count is known now; the download button says "page X of N" from here.
+    reportProgress(opts.onProgress, 0, bodyPages);
+    if (opts.onProgress) await yieldToPage();
+    await eachBodyPage(html2canvas as unknown as CaptureFn, host, body, edges, bodyTune.scale, (page, slice, hPx) => {
+      const jpeg = assertJpeg(slice.toDataURL("image/jpeg", opts.sample ? 0.78 : bodyTune.quality), `page ${page + 1}`);
+      if (page > 0 || coverJpeg) pdf.addPage();
+      pdf.addImage(jpeg, "JPEG", MARGIN_X, geom.top, imgW, hPx / pxPerMm);
+      drawChrome(pdf, page + 1 + offset, totalPages, page, opts, brand, qrRows);
+      reportProgress(opts.onProgress, page + 1, bodyPages);
+    }, Boolean(opts.onProgress));
 
     if (coverJpeg2) {
       pdf.addPage();
@@ -896,7 +965,10 @@ export async function exportWorksheetPdf(
   ws: PersistedWorksheet,
   kind: "questions" | "answers",
   code?: string,
-  opts?: WorksheetPdfOptions,
+  opts?: WorksheetPdfOptions & {
+    /** PDF-FEEDBACK-1: (0, pages) once the page count is known, then (k, pages) after page k. */
+    onProgress?: PdfProgressFn;
+  },
 ): Promise<string> {
   const suffix = kind === "answers" ? "answer-key" : "questions";
   const filename = opts?.filename || `lazytopper-${slug(ws.title)}-${codeToken(code)}${suffix}.pdf`;
@@ -1042,7 +1114,10 @@ export async function exportWorksheetSetsPdf(
         atomsCss.push({ top: r.top - top0, bottom: r.bottom - top0 });
       });
       const hostH = host.getBoundingClientRect().height;
-      const canvas = await html2canvas(host, { scale: setsTune.scale, backgroundColor: "#ffffff", useCORS: true, logging: false, windowWidth: HOST_WIDTH });
+      // PDF-FEEDBACK-1 (C): each set goes through the SAME banded capture as a single paper, so a long set (a CBQ chapter part) is
+      // never squeezed into one over-budget canvas that comes back blank. A set that fits is captured in one piece, as before.
+      const body = await captureBody(html2canvas as unknown as CaptureFn, host, hostH, setsTune.scale);
+      const canvas = { width: body.width, height: body.height };
       const pxPerMm = canvas.width / imgW || 1;
       const sliceHpx = Math.max(1, Math.floor(usableH * pxPerMm));
       const yScale = hostH > 0 ? canvas.height / hostH : 1;
@@ -1056,26 +1131,24 @@ export async function exportWorksheetSetsPdf(
       if (opts.template) {
         recordBodyMarks(opts.template.marks, host, { slices, yScale, pxPerMm, topMm: geom.top, firstPage: (coverJpeg ? 1 : 0) + bridgePages.length + pages.length + 1, set: si });
       }
+      // integer page edges from ONE rounding of each cut (page p spans edges[p]..edges[p+1]), as the single-paper core
+      const edges: number[] = [0];
       for (let page = 0; page < n; page += 1) {
-        const yPx = page === 0 ? 0 : Math.round(slices[page].y);
+        const yPx = edges[page];
         const nextY = page + 1 < slices.length ? Math.round(slices[page + 1].y) : canvas.height;
-        const hPx = Math.max(1, Math.min(nextY, canvas.height) - yPx);
-        const slice = document.createElement("canvas");
-        slice.width = canvas.width;
-        slice.height = hPx;
-        const sctx = slice.getContext("2d");
-        if (sctx) {
-          sctx.fillStyle = "#ffffff";
-          sctx.fillRect(0, 0, slice.width, slice.height);
-          sctx.drawImage(canvas, 0, yPx, canvas.width, hPx, 0, 0, canvas.width, hPx);
-        }
+        edges.push(yPx + Math.max(1, Math.min(nextY, canvas.height) - yPx));
+      }
+      await eachBodyPage(html2canvas as unknown as CaptureFn, host, body, edges, setsTune.scale, (page, slice, hPx) => {
         // Review 1643: 0.80 at the same scale (2x) - about 40% smaller than 0.95 with no visible loss; the QR is drawn as vector
         // squares by the page chrome, never through this JPEG.
-        pages.push({ jpeg: slice.toDataURL("image/jpeg", opts.sample ? 0.78 : setsTune.quality), hMm: hPx / pxPerMm, set: si, bodyIndex: page });
-      }
+        const jpeg = assertJpeg(slice.toDataURL("image/jpeg", opts.sample ? 0.78 : setsTune.quality), `set ${si + 1} page ${page + 1}`);
+        pages.push({ jpeg, hMm: hPx / pxPerMm, set: si, bodyIndex: page });
+      });
       // Release this set's raster before the next set is drawn.
-      canvas.width = 0;
-      canvas.height = 0;
+      if (body.whole) {
+        body.whole.width = 0;
+        body.whole.height = 0;
+      }
     });
   }
 
@@ -1128,8 +1201,10 @@ export async function exportGradedWorksheetPdf(args: {
   kindLabel?: string;
   /** SHEET-HEADER-1 — when the answers were marked (ms or ISO); absent ⇒ the sheet prints no date. */
   gradedAt?: number | string | null;
+  /** PDF-FEEDBACK-1 - (0, pages) once the page count is known, then (k, pages) after page k: the button's "page X of N". */
+  onProgress?: PdfProgressFn;
 }): Promise<string> {
-  const { ws, response, name, code, coaching, kindLabel, gradedAt } = args;
+  const { ws, response, name, code, coaching, kindLabel, gradedAt, onProgress } = args;
   const filename = `lazytopper-${slug(name || ws.title)}-${codeToken(code)}graded.pdf`;
   return renderElementToPdf(
     createElement(WorksheetGradedPrintDoc, {
@@ -1138,7 +1213,7 @@ export async function exportGradedWorksheetPdf(args: {
       ...(gradedAt !== undefined && gradedAt !== null ? { gradedAt } : {}),
     }),
     filename,
-    { runningHeader: `${ws.subject} \u00b7 ${name || ws.title} \u00b7 Graded sheet` },
+    { runningHeader: `${ws.subject} \u00b7 ${name || ws.title} \u00b7 Graded sheet`, ...(onProgress ? { onProgress } : {}) },
   );
 }
 
@@ -1152,9 +1227,11 @@ export async function exportGradedWorksheetPdf(args: {
  */
 export async function exportGradedCheckImprovePdf(
   props: CheckImproveGradedPrintDocProps,
+  opts: { onProgress?: PdfProgressFn } = {},
 ): Promise<string> {
   const filename = `lazytopper-${slug(props.name || props.code || "check-improve")}-graded.pdf`;
   return renderElementToPdf(createElement(CheckImproveGradedPrintDoc, props), filename, {
     runningHeader: `Answer Checker \u00b7 ${props.name || props.code || "Graded sheet"}`,
+    ...(opts.onProgress ? { onProgress: opts.onProgress } : {}),
   });
 }

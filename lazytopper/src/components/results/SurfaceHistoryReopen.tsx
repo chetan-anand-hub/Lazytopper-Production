@@ -22,6 +22,9 @@ export interface SurfaceHistoryReopenProps {
   response: WorksheetGradeResponse | null;
   questions: WorksheetQuestions | undefined;
   onUploadSheet: (() => void) | undefined;
+  /** PDF-FEEDBACK-1 - the download's "page X of N" and its honest failure line. */
+  pdfProgress?: string | null;
+  pdfError?: string | null;
 }
 
 export default function SurfaceHistoryReopen({
@@ -33,6 +36,8 @@ export default function SurfaceHistoryReopen({
   response,
   questions,
   onUploadSheet,
+  pdfProgress,
+  pdfError,
 }: SurfaceHistoryReopenProps) {
   return (
     <ResultsScorecard
@@ -53,6 +58,8 @@ export default function SurfaceHistoryReopen({
         onUploadSheet,
       })}
       onClose={onClose}
+      pdfProgress={pdfProgress}
+      pdfError={pdfError}
     />
   );
 }

@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- PDF-FEEDBACK-1: the real-browser PDF harness (tests/e2e/pdf-export.spec.ts). Served ONLY by that spec's own Vite dev server;
+     it is not part of the app build (vite.config.ts inputs are index.html + the content island). -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>PDF harness</title>
+  </head>
+  <body>
+    <p id="progress" data-testid="pdf-progress"></p>
+    <p id="status" data-testid="pdf-status"></p>
+    <script type="module" src="./pdf-harness.js"></script>
+  </body>
+</html>

@@ -732,6 +732,7 @@ import {
   type QuickPracticeGradedSheet,
   type QuickPracticeUngradedRow,
 } from "../services/quickPracticeGradedSheet";
+import { usePdfDownload } from "../components/worksheet/pdfExportStatus";
 import type { SolutionCheckerSavedWorking } from "../components/question/SolutionChecker";
 import { UpgradeSheet, labelForFeature } from "../components/subscription/UpgradeSheet";
 import QpBoardPassWall from "../components/practice/QpBoardPassWall";
@@ -3722,21 +3723,15 @@ const packTopicKey = useMemo(() => {
   // QP-GRADED-SHEET-1 — "Download graded answer sheet (PDF)" on the live, batch-graded and
   // reopened scorecards. Display / export only: it renders the response already on screen through
   // the SHARED graded print doc; nothing is graded, scored or recorded. One download at a time.
-  const [qpSheetDownloading, setQpSheetDownloading] = useState(false);
-  const qpSheetDownloadingRef = useRef(false);
+  // PDF-FEEDBACK-1: the button says "Making your PDF… page X of N" while the sheet is made, and a PDF that could not be made
+  // says so on the scorecard (was a silent catch: the student tapped and nothing happened).
+  const qpPdf = usePdfDownload();
+  const qpSheetDownloading = qpPdf.busy;
+  const qpPdfRun = qpPdf.run;
   const downloadQpGradedSheet = useCallback((sheet: QuickPracticeGradedSheet | null) => {
-    if (!sheet || qpSheetDownloadingRef.current) return;
-    qpSheetDownloadingRef.current = true;
-    setQpSheetDownloading(true);
-    void downloadQuickPracticeGradedSheet(sheet)
-      .catch(() => {
-        /* best-effort, as on Chapter Test / Full Mock: the scorecard stays as it is */
-      })
-      .finally(() => {
-        qpSheetDownloadingRef.current = false;
-        setQpSheetDownloading(false);
-      });
-  }, []);
+    if (!sheet) return;
+    void qpPdfRun((onProgress) => downloadQuickPracticeGradedSheet(sheet, onProgress));
+  }, [qpPdfRun]);
   const reopenSeqRef = useRef(0);
   const reopenUid = !overlay && authUserForJourney?.uid && !authUserForJourney.isLocalSession ? authUserForJourney.uid : null;
   const openSavedSession = useCallback(async (recordId: string) => {
@@ -4823,6 +4818,8 @@ const packTopicKey = useMemo(() => {
       <ResultsScorecard
         askFirstFeedback={!overlay} // FIRST-FEEDBACK-1 — live, just-graded scorecard only
         limitKey={{ kind: "quick-practice", resultKey: qpSetKey }} // LIMITS-1 PR-2 — Quick Practice (graded batch)
+        pdfProgress={qpPdf.progress} // PDF-FEEDBACK-1
+        pdfError={qpPdf.error}
         variant={withGuideTarget(gradedVariant, qpGuideTarget)}
         onClose={closeScorecard}
         // QP-UPLOAD-LATER — written questions with nothing checked can be uploaded later.
@@ -5052,6 +5049,8 @@ const packTopicKey = useMemo(() => {
     <ResultsScorecard
       askFirstFeedback={!overlay && !isGuest} // FIRST-FEEDBACK-1 — live, just-graded scorecard only
       limitKey={{ kind: "quick-practice", resultKey: qpSetKey }} // LIMITS-1 PR-2 — Quick Practice (taps only)
+      pdfProgress={qpPdf.progress} // PDF-FEEDBACK-1
+      pdfError={qpPdf.error}
       variant={tapOnlyVariant}
       onClose={closeScorecard}
       hideShare={isGuest} // SHARE-SCORE-1 — no "Share my score" on a signed-out guest's scorecard
@@ -5195,6 +5194,8 @@ const packTopicKey = useMemo(() => {
     <ResultsScorecard
       limitKey={{ kind: "quick-practice", resultKey: practiceSetPaperKey(record.questionIds) }} // LIMITS-1 PR-2 — stored re-open
       reopened
+      pdfProgress={qpPdf.progress} // PDF-FEEDBACK-1
+      pdfError={qpPdf.error}
       variant={withGuideTarget(reopenVariant, singleChapterPracticeTarget(recSubject, record.topicKeys || []))}
       onClose={close}
       // QP-UPLOAD-LATER — this set still has written questions waiting.

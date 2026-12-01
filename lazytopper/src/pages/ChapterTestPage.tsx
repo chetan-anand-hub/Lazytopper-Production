@@ -128,6 +128,7 @@ import {
   withScorecardReviewParam,
 } from "./tutor/tutorRoundTrip";
 import { exportWorksheetPdf, exportGradedWorksheetPdf, PDF_EXPORT_FAILED_LINE } from "../components/worksheet/worksheetPdfExport";
+import { PDF_MAKING_LINE, pdfProgressLabel } from "../components/worksheet/pdfExportStatus";
 import { GRADED_SHEET_KIND } from "../components/worksheet/WorksheetGradedPrintDoc";
 import { resultCardParts } from "../components/results/scoreTotals";
 import { CT_CSS } from "../components/chaptertest/chapterTestStyles";
@@ -590,6 +591,9 @@ export default function ChapterTestPage() {
   const [paperNotice, setPaperNotice] = useState<string | null>(null);
   // PDF-BANDS-1: a PDF that could not be made says so (was a silent catch: the student saw nothing, or an empty file).
   const [pdfError, setPdfError] = useState<string | null>(null);
+  // PDF-FEEDBACK-1: "Making your PDF… page X of N" on the graded-sheet buttons while the sheet is made.
+  const [pdfProgress, setPdfProgress] = useState<string | null>(null);
+  const onPdfProgress = useCallback((done: number, total: number) => setPdfProgress(pdfProgressLabel(done, total)), []);
   // CT-RESUME-2: a daily-paper-limit refusal, shown right under the button that was tapped.
   const [limitNotice, setLimitNotice] = useState<string | null>(null);
   // `openStored` is declared further down; the picks guard reaches it through this ref.
@@ -629,14 +633,16 @@ export default function ChapterTestPage() {
     if (!reopen || reopenDownloading) return;
     setReopenDownloading(true);
     setPdfError(null);
+    setPdfProgress(PDF_MAKING_LINE);
     try {
-      await downloadStoredPaperGradedSheet(reopen.record, reopen.response);
+      await downloadStoredPaperGradedSheet(reopen.record, reopen.response, onPdfProgress);
     } catch {
       setPdfError(PDF_EXPORT_FAILED_LINE); // PDF-BANDS-1, as the live download
     } finally {
       setReopenDownloading(false);
+      setPdfProgress(null);
     }
-  }, [reopen, reopenDownloading]);
+  }, [reopen, reopenDownloading, onPdfProgress]);
 
   // GRADING-JOBS-1 J2 — a background grade of this chapter's test survives a reload: the paper,
   // its frozen objective score and its code are stored WITH the job (the answers were already
@@ -1416,6 +1422,7 @@ export default function ChapterTestPage() {
     if (!paper || !nomen || !fullResponse || downloading || !gradedSheetOpen) return;
     setDownloading(true);
     setPdfError(null);
+    setPdfProgress(PDF_MAKING_LINE);
     try {
       await exportGradedWorksheetPdf({
         ws: paper,
@@ -1425,13 +1432,15 @@ export default function ChapterTestPage() {
         coaching: coachingLine(fullResponse),
         kindLabel: GRADED_SHEET_KIND["chapter-test"],
         gradedAt: fullGradedAtRef.current,
+        onProgress: onPdfProgress,
       });
     } catch {
       setPdfError(PDF_EXPORT_FAILED_LINE); // PDF-BANDS-1: honest, never a silent no-op
     } finally {
       setDownloading(false);
+      setPdfProgress(null);
     }
-  }, [paper, nomen, fullResponse, downloading, gradedSheetOpen]);
+  }, [paper, nomen, fullResponse, downloading, gradedSheetOpen, onPdfProgress]);
 
   // GUIDE-SCORE-1 — ONE practice route for this chapter: the menu's "Practise the marks you
   // lost" and Byte's link on the scorecard both go here.
@@ -1735,6 +1744,8 @@ export default function ChapterTestPage() {
       {reopen && (
         <ResultsScorecard
           limitKey={{ kind: "chapter-test", resultKey: reopen.record.id, worksheetId: reopen.record.worksheetId }} // LIMITS-1 PR-2 — stored re-open
+          pdfProgress={pdfProgress} // PDF-FEEDBACK-1
+          pdfError={pdfError}
           variant={withMarkOnPhoto(withPaperTutorAsks(withGuideTarget(storedChapterTestScorecardVariant(reopen.record, {
             gradedDateLabel: new Date(reopen.record.gradedAt).toLocaleDateString("en-GB", {
               day: "numeric",
@@ -2362,7 +2373,7 @@ export default function ChapterTestPage() {
                     onClick={downloadGraded}
                     disabled={downloading}
                   >
-                    {downloading ? "Preparing…" : "↓ Graded sheet"}
+                    {downloading ? (pdfProgress ?? "Preparing…") : "↓ Graded sheet"}
                   </button>
                   )}
                   </>

@@ -277,6 +277,36 @@ describe("QP-SCORECARD-2 C · Check & Improve — the tutor returns to the SAVED
       for (const q of printed().questions) expect(q.questionText).toBe("Question text not saved for this older paper");
     });
 
+    // PDF-FEEDBACK-1 — the re-opened card's download was a silent catch ("best-effort"): the student saw nothing.
+    it("★★ PDF-FEEDBACK-1: a PDF that cannot be made shows the honest line on the re-opened card", async () => {
+      H.payload = { response: response([g(1, 3, 2)]), questionTexts: ["Prove that root 2 is irrational."] };
+      H.exportCi.mockImplementationOnce(async () => {
+        throw new Error("pdf_blank_capture");
+      });
+      await open();
+      fireEvent.click(await screen.findByRole("button", { name: DL }));
+      const alert = await screen.findByTestId("scorecard-pdf-error", {}, { timeout: 10_000 });
+      expect(alert.textContent).toBe("Couldn't make the PDF on this device. Please try again or use a laptop.");
+    });
+
+    it("★★ PDF-FEEDBACK-1: 'page X of N' on the button while the PDF is made; disabled, so no double tap", async () => {
+      H.payload = { response: response([g(1, 3, 2)]), questionTexts: ["Prove that root 2 is irrational."] };
+      let finish: () => void = () => {};
+      H.exportCi.mockImplementationOnce((async (_props: unknown, opts?: { onProgress?: (d: number, t: number) => void }) => {
+        opts?.onProgress?.(0, 2);
+        await new Promise<void>((r) => (finish = r));
+        return "x.pdf";
+      }) as unknown as () => Promise<string>);
+      await open();
+      fireEvent.click(await screen.findByRole("button", { name: DL }));
+      const busy = await screen.findByRole("button", { name: /Making your PDF… page 1 of 2/ }, { timeout: 10_000 });
+      expect((busy as HTMLButtonElement).disabled).toBe(true);
+      fireEvent.click(busy);
+      expect(H.exportCi).toHaveBeenCalledTimes(1);
+      finish();
+      await screen.findByRole("button", { name: DL });
+    });
+
     it("★ a LOCKED card, or one with nothing graded, offers no download", async () => {
       H.payload = { response: response([g(1, 3, 2)]) };
       H.lock = "locked";

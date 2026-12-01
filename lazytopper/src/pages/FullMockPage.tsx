@@ -153,6 +153,7 @@ import ResultsScorecard, { revealGradedSheet } from "../components/results/Resul
 import { useDetailLock } from "../components/results/useDetailLock";
 import { downloadStoredPaperGradedSheet, hasStoredPaperSheet } from "../services/storedPaperGradedSheet";
 import { exportWorksheetPdf, exportGradedWorksheetPdf, PDF_EXPORT_FAILED_LINE } from "../components/worksheet/worksheetPdfExport";
+import { PDF_MAKING_LINE, pdfProgressLabel } from "../components/worksheet/pdfExportStatus";
 import { GRADED_SHEET_KIND } from "../components/worksheet/WorksheetGradedPrintDoc";
 import { buildDesktopWorksheetPath } from "../lib/desktop/navigation";
 import { formatScoreNumber } from "../components/results/scoreNumber";
@@ -725,6 +726,9 @@ export default function FullMockPage() {
   const [paperNotice, setPaperNotice] = useState<string | null>(null);
   // PDF-BANDS-1: a PDF that could not be made says so (was a silent catch: the student saw nothing, or an empty file).
   const [pdfError, setPdfError] = useState<string | null>(null);
+  // PDF-FEEDBACK-1: "Making your PDF… page X of N" on the graded-sheet buttons while the sheet is made.
+  const [pdfProgress, setPdfProgress] = useState<string | null>(null);
+  const onPdfProgress = useCallback((done: number, total: number) => setPdfProgress(pdfProgressLabel(done, total)), []);
   const downloadedRef = useRef(false);
   const [reopen, setReopen] = useState<{
     record: SessionRecord;
@@ -760,14 +764,16 @@ export default function FullMockPage() {
     if (!reopen || reopenDownloading) return;
     setReopenDownloading(true);
     setPdfError(null);
+    setPdfProgress(PDF_MAKING_LINE);
     try {
-      await downloadStoredPaperGradedSheet(reopen.record, reopen.response);
+      await downloadStoredPaperGradedSheet(reopen.record, reopen.response, onPdfProgress);
     } catch {
       setPdfError(PDF_EXPORT_FAILED_LINE); // PDF-BANDS-1, as the live download
     } finally {
       setReopenDownloading(false);
+      setPdfProgress(null);
     }
-  }, [reopen, reopenDownloading]);
+  }, [reopen, reopenDownloading, onPdfProgress]);
 
   // ── History panel + banner ───────────────────────────────────────────────────
   const [panelOpen, setPanelOpen] = useState(false);
@@ -1856,6 +1862,7 @@ export default function FullMockPage() {
     if (!a || !fullResponse || downloading || !gradedSheetOpen) return;
     setDownloading(true);
     setPdfError(null);
+    setPdfProgress(PDF_MAKING_LINE);
     try {
       await exportGradedWorksheetPdf({
         ws: a.paper,
@@ -1865,13 +1872,15 @@ export default function FullMockPage() {
         coaching: coachingLine(fullResponse),
         kindLabel: GRADED_SHEET_KIND["full-mock"],
         gradedAt: fullGradedAtRef.current,
+        onProgress: onPdfProgress,
       });
     } catch {
       setPdfError(PDF_EXPORT_FAILED_LINE); // PDF-BANDS-1: honest, never a silent no-op
     } finally {
       setDownloading(false);
+      setPdfProgress(null);
     }
-  }, [fullResponse, downloading, gradedSheetOpen]);
+  }, [fullResponse, downloading, gradedSheetOpen, onPdfProgress]);
 
   // ── Scorecard inputs (delta honest-or-silent · §8b focus line) ───────────────
   const deltaLine = useMemo(() => {
@@ -1989,6 +1998,8 @@ export default function FullMockPage() {
       {reopen && (
         <ResultsScorecard
           limitKey={{ kind: "full-mock", resultKey: reopen.record.id, worksheetId: reopen.record.worksheetId }} // LIMITS-1 PR-2 — stored re-open
+          pdfProgress={pdfProgress} // PDF-FEEDBACK-1
+          pdfError={pdfError}
           variant={withMarkOnPhoto(withPaperTutorAsks(storedFullMockScorecardVariant(reopen.record, {
             gradedDateLabel: new Date(reopen.record.gradedAt).toLocaleDateString("en-GB", {
               day: "numeric",
@@ -2782,7 +2793,7 @@ export default function FullMockPage() {
                     onClick={downloadGraded}
                     disabled={downloading}
                   >
-                    {downloading ? "Preparing…" : "⤓ Graded sheet"}
+                    {downloading ? (pdfProgress ?? "Preparing…") : "⤓ Graded sheet"}
                   </button>
                   )}
                   </>

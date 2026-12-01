@@ -30,6 +30,7 @@ import { gradingStageLabel, type GradingStage } from "../../ai/gradingTransport"
 import { resumableJob, sessionJobStore, type GradingJobInterruptedError } from "../../ai/gradingJobs";
 import { recordableInterruptedRows, recordedIndicesOf } from "../../ai/gradingJobRecords";
 import GradingJobRows from "../../components/grading/GradingJobRows";
+import { usePdfDownload } from "../../components/worksheet/pdfExportStatus";
 import { isGradingJobGone, useGradingJob } from "../../components/grading/useGradingJob";
 import MobileShell from "../../components/mobile/MobileShell";
 import MobileSignUpButton from "../../components/mobile/MobileSignUpButton";
@@ -1592,7 +1593,9 @@ const DesktopCheckImprovePageInner: React.FC<{
   // TUTOR-RETURN-SHEET-1 - the stored question texts (absent on an older payload) and the restored
   // card's graded-sheet download, gated by the same server lock as the card.
   const [reopenTexts, setReopenTexts] = useState<string[] | null>(null);
-  const [reopenDownloading, setReopenDownloading] = useState(false);
+  // PDF-FEEDBACK-1: the re-opened card's download - busy, "page X of N", and the honest failure line (was a silent catch).
+  const reopenPdf = usePdfDownload();
+  const reopenDownloading = reopenPdf.busy;
   const reopenSheetOpen =
     useDetailLock(
       reopen ? { kind: "check-improve", resultKey: reopen.id } : undefined,
@@ -1747,8 +1750,10 @@ const DesktopCheckImprovePageInner: React.FC<{
   }, [ladderPending, ciMomentUid, ciInProgress, ciShownResultHere, status, isFreeMode, overlay]);
 
   // ── PART B: graded-solution download + read-on-screen (both C&I paths) ──
-  const [downloading, setDownloading] = useState(false);
-  const [downloadError, setDownloadError] = useState<string | null>(null);
+  // PDF-FEEDBACK-1: one download at a time, "page X of N" while it is made, PDF_EXPORT_FAILED_LINE when it cannot be.
+  const livePdf = usePdfDownload();
+  const downloading = livePdf.busy;
+  const downloadError = livePdf.error;
   const [readProps, setReadProps] = useState<CheckImproveGradedPrintDocProps | null>(null);
   // ── PART A: which multi-question cards are expanded to show per-step working ──
   const [expandedQ, setExpandedQ] = useState<Record<number, boolean>>({});
@@ -2190,7 +2195,7 @@ const DesktopCheckImprovePageInner: React.FC<{
     setWsResult(null);
     // Clear the graded-solution download/read state for the next grade.
     setReadProps(null);
-    setDownloadError(null);
+    livePdf.clearError();
     setExpandedQ({});
     // C&I PR-1: never carry an open scorecard back to the input view. The session
     // nomenclature/provenance state stays (same-session re-grade reuses the code).
@@ -2333,32 +2338,21 @@ const DesktopCheckImprovePageInner: React.FC<{
   }
   async function downloadReopenSheet() {
     const props = buildReopenPrintProps();
-    if (!props || reopenDownloading) return;
-    setReopenDownloading(true);
-    try {
+    if (!props) return;
+    await reopenPdf.run(async (onProgress) => {
       const { exportGradedCheckImprovePdf } = await import("../../components/worksheet/worksheetPdfExport");
-      await exportGradedCheckImprovePdf(props);
-    } catch {
-      /* best-effort, as the live download */
-    } finally {
-      setReopenDownloading(false);
-    }
+      await exportGradedCheckImprovePdf(props, { onProgress });
+    });
   }
 
   // Download the branded graded-solution PDF. Never blocks the shown grade: a
   // failure only surfaces a small inline notice.
   async function downloadGraded(props: CheckImproveGradedPrintDocProps | null) {
     if (!props) return;
-    setDownloadError(null);
-    setDownloading(true);
-    try {
+    await livePdf.run(async (onProgress) => {
       const { exportGradedCheckImprovePdf } = await import("../../components/worksheet/worksheetPdfExport");
-      await exportGradedCheckImprovePdf(props);
-    } catch {
-      setDownloadError("Couldn't build the PDF — please try again.");
-    } finally {
-      setDownloading(false);
-    }
+      await exportGradedCheckImprovePdf(props, { onProgress });
+    });
   }
 
   // Toggle the on-screen "Read" view of the same branded graded solution. `build`
@@ -3457,6 +3451,8 @@ const DesktopCheckImprovePageInner: React.FC<{
           <ResultsScorecard
             limitKey={{ kind: "check-improve", resultKey: reopen.id }} // LIMITS-1 PR-2 — stored re-open
             reopened
+            pdfProgress={reopenPdf.progress} // PDF-FEEDBACK-1
+            pdfError={reopenPdf.error}
             variant={storedCheckImproveScorecardVariant(reopen, {
               gradedDateLabel: new Date(reopen.gradedAt).toLocaleDateString("en-GB", {
                 day: "numeric",
@@ -4464,6 +4460,8 @@ const DesktopCheckImprovePageInner: React.FC<{
           <ResultsScorecard
             askFirstFeedback={!overlay} // FIRST-FEEDBACK-1 — live, just-graded scorecard only
             limitKey={{ kind: "check-improve", resultKey: ciCode }} // LIMITS-1 PR-2 — multi-question upload
+            pdfProgress={livePdf.progress} // PDF-FEEDBACK-1
+            pdfError={livePdf.error}
             // MOMENTS-1 M6 — "We couldn't read any answers": Ziggy, then Byte (guide arm, every time).
             allPendingSlot={(ap) => <GuideMomentSlot show={ciProblemMoments && isUnreadAllPending(ap)} moment="m6" step="unread" />}
             variant={withGuideTarget(checkImproveScorecardVariant({
@@ -4560,7 +4558,7 @@ const DesktopCheckImprovePageInner: React.FC<{
             disabled={downloading}
             onClick={() => void downloadGraded(buildMultiPrintProps())}
           >
-            {downloading ? "Preparing PDF…" : "↓ Download graded solution"}
+            {downloading ? (livePdf.progress ?? "Preparing PDF…") : "↓ Download graded solution"}
           </button>
           <button type="button" style={buttonOutline} onClick={() => toggleRead(buildMultiPrintProps)}>
             {readProps ? "Hide graded sheet" : "Read on screen"}
@@ -4857,6 +4855,8 @@ const DesktopCheckImprovePageInner: React.FC<{
         <ResultsScorecard
           askFirstFeedback={!overlay} // FIRST-FEEDBACK-1 — live, just-graded scorecard only
           limitKey={{ kind: "check-improve", resultKey: ciCode }} // LIMITS-1 PR-2 — single question
+          pdfProgress={livePdf.progress} // PDF-FEEDBACK-1
+          pdfError={livePdf.error}
           // MOMENTS-1 M6 — "We couldn't read any answers": Ziggy, then Byte (guide arm, every time).
           allPendingSlot={(ap) => <GuideMomentSlot show={ciProblemMoments && isUnreadAllPending(ap)} moment="m6" step="unread" />}
           variant={withGuideTarget(checkImproveScorecardVariant({
@@ -4964,7 +4964,7 @@ const DesktopCheckImprovePageInner: React.FC<{
               disabled={downloading}
               onClick={() => void downloadGraded(buildSinglePrintProps())}
             >
-              {downloading ? "Preparing PDF…" : "↓ Download graded solution"}
+              {downloading ? (livePdf.progress ?? "Preparing PDF…") : "↓ Download graded solution"}
             </button>
             <button type="button" style={buttonOutline} onClick={() => toggleRead(buildSinglePrintProps)}>
               {readProps ? "Hide graded sheet" : "Read on screen"}

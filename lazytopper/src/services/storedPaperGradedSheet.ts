@@ -72,6 +72,8 @@ async function servedRowsFor(record: SessionRecord): Promise<Map<string, Canonic
 export async function downloadStoredPaperGradedSheet(
   record: SessionRecord,
   response: WorksheetGradeResponse | null | undefined,
+  /** PDF-FEEDBACK-1: the download button's "page X of N". */
+  onProgress?: (done: number, total: number) => void,
 ): Promise<void> {
   if (!response || !hasStoredPaperSheet(response)) return;
   const rows = await servedRowsFor(record);
@@ -102,5 +104,6 @@ export async function downloadStoredPaperGradedSheet(
     // SHEET-HEADER-1 — the record's own kind (Chapter Test / Full Mock, never the doc default) and marking time.
     kindLabel: record.surface === "full-mock" ? "Full Mock" : "Chapter Test",
     gradedAt: record.gradedAt,
+    ...(onProgress ? { onProgress } : {}),
   });
 }
