@@ -22,7 +22,7 @@ import type { InAppBuyTarget } from "../utils/inAppPay";
 import { currentInAppPay, inAppRescueUrl } from "../utils/inAppPay";
 import { mountHangBar, type HangBar } from "../components/payReturn/payHangBar";
 import { storeReceiptProof, type ReceiptProof } from "./paidReceiptProof";
-import { noteCheckoutItem } from "./checkoutLeak";
+import { noteCheckoutItem } from "./checkoutItems";
 
 export const ORDER_STATUS_ENDPOINT = "/api/pay/guest/order-status";
 export const PENDING_STORE_KEY = "lt.payReturn.v1";

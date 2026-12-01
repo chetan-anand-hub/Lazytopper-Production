@@ -26,7 +26,7 @@ import { trackPackViewItem } from "../lib/packs/ecommerceAnalytics";
 import { openWhatsAppLink, type ShareNavigator } from "../components/results/share/shareScore";
 import { whatsAppShareUrl } from "../components/results/share/shareCardModel";
 import PayReturnResume from "../components/payReturn/PayReturnResume";
-import UnpaidOrderNudge from "../components/payRescue/UnpaidOrderNudge";
+import UnpaidOrderNudge from "../components/payRescue/UnpaidOrderNudgeSlot";
 import { isParentPayFirstDisabled, trackParentForward } from "../components/payRescue/parentForward";
 import TestSeriesPaperPicker from "../components/testSeries/TestSeriesPaperPicker";
 import TsFreeSamplePicker, { tsFreePickerOn } from "../components/testSeries/TsFreeSamplePicker";

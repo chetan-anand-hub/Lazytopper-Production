@@ -19,6 +19,7 @@
  */
 import { trackOnboardingEvent } from "../analytics/analytics";
 import type { InAppBuyTarget } from "../utils/inAppPay";
+import { checkoutItemFor, resetCheckoutItemsForTests } from "./checkoutItems";
 
 export const CHECKOUT_OUTCOME_ENDPOINT = "/api/pay/checkout-outcome";
 export const ORDER_OPEN_ENDPOINT = "/api/pay/order-open";
@@ -71,29 +72,8 @@ export function currentBrowserFamily(): BrowserFamily {
 
 const ID_RE = /^[A-Za-z0-9_]{1,64}$/;
 
-/* ── which product an open order is for (told by the checkout, read by the instrumentation) ───────────────────────────────── */
-
-type CheckoutItem = { kind: "pass" | "pack"; sku?: string; target?: string };
-const items = new Map<string, InAppBuyTarget>();
-
-function toBuy(item: CheckoutItem | undefined): InAppBuyTarget | undefined {
-  if (!item) return undefined;
-  if (item.kind === "pass") return { kind: "pass" };
-  return item.sku ? { kind: "pack", sku: item.sku, ...(item.target ? { target: item.target } : {}) } : undefined;
-}
-
-/** Called by every student checkout (payReturn.watchSheetForHang) before its sheet opens. A parent's checkout passes no item. */
-export function noteCheckoutItem(orderId: string, item: CheckoutItem | undefined): void {
-  const buy = toBuy(item);
-  if (!buy || !ID_RE.test(orderId)) return;
-  items.set(orderId, buy);
-  while (items.size > 20) items.delete(items.keys().next().value as string);
-}
-
-export function checkoutItemFor(orderId: string): InAppBuyTarget | undefined {
-  return items.get(orderId);
-}
-
+// Which product an open order is for: ./checkoutItems (a bare Map, kept out of this module so the entry chunk stays small).
+export { noteCheckoutItem, checkoutItemFor } from "./checkoutItems";
 /* ── the last unpaid order of THIS browser (48 h) ─────────────────────────────────────────────────────────────────────── */
 
 export interface UnpaidOrder {
@@ -230,5 +210,5 @@ export async function checkOrderOpen(orderId: string, fetchImpl: typeof fetch | 
 
 /** Test seam. */
 export function resetCheckoutLeakForTests(): void {
-  items.clear();
+  resetCheckoutItemsForTests();
 }

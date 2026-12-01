@@ -744,6 +744,9 @@ describe("SPEED-CI-3 — in-app browsers get the door; a web view without storag
       // INAPP-PAY-CHOICE-1: the up-front "Pay in Chrome / Safari" option. Rendered only by PacksShop, PassCheckout, /cbq-packs and
       // /for-parents (lazy) buy areas - none mounts on /check-improve's first frame, so its parity is unaffected.
       "components/payRescue/InAppPayChoice.tsx",
+      // CHECKOUT-LEAK-1: read only when a Razorpay sheet reports an outcome (coarse browser family for the order record / GA4);
+      // nothing renders from it, and no sheet opens on /check-improve's first frame.
+      "services/checkoutLeak.ts",
       "utils/authSignal.ts",
       "utils/inAppBrowserLinks.ts",
       // INAPP-PAY-1: read when a checkout starts (event flag) or after a closed pay sheet (rescue card). INAPP-PAY-CHOICE-1: also when a

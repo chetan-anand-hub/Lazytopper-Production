@@ -9,7 +9,7 @@ import { useAuth } from "../../context/AuthContext";
 import { clearReceiptProof, readReceiptProof, type ReceiptProof } from "../../services/paidReceiptProof";
 import { isPacksClientEnabled } from "../../services/packs";
 import PayReturnResume from "../payReturn/PayReturnResume";
-import UnpaidOrderNudge from "../payRescue/UnpaidOrderNudge";
+import UnpaidOrderNudge from "../payRescue/UnpaidOrderNudgeSlot";
 
 import "./restoredPurchaseCard.css";
 

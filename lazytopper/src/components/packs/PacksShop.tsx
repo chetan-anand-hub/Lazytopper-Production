@@ -81,7 +81,7 @@ import SigninLinkCardLazy from "../signinLink/SigninLinkCardLazy";
 import PostPayGstLazy from "../gstInvoice/PostPayGstLazy";
 import PaidSheetLazy, { paidSheetEnabled, paidSheetReceiptLine, preloadPaidSheet } from "../checkoutWho/PaidSheetLazy";
 import PayReturnResume from "../payReturn/PayReturnResume";
-import UnpaidOrderNudge from "../payRescue/UnpaidOrderNudge";
+import UnpaidOrderNudge from "../payRescue/UnpaidOrderNudgeSlot";
 import { maskEmail as maskReceiptEmail } from "../../lib/maskContact";
 // PARENT-PACKS-1: "Forward link to parents" for a pack - the SAME light paywall gate (dark-ship parity; its view is a lazy chunk).
 import PaywallActions from "../pricing/PaywallActions";

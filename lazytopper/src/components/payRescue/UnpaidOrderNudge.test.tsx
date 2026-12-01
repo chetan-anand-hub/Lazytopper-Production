@@ -108,3 +108,15 @@ describe("UnpaidOrderNudge", () => {
     expect(container.innerHTML).toBe("");
   });
 });
+
+describe("UnpaidOrderNudgeSlot", () => {
+  it("reads the same note key as the service (the slot keeps the nudge out of the entry chunk)", async () => {
+    const { UNPAID_NOTE_KEY } = await import("./UnpaidOrderNudgeSlot");
+    expect(UNPAID_NOTE_KEY).toBe(UNPAID_STORE_KEY);
+  });
+  it("no note -> renders nothing (the nudge chunk is never loaded)", async () => {
+    const { default: Slot } = await import("./UnpaidOrderNudgeSlot");
+    const { container } = render(<Slot />);
+    expect(container.innerHTML).toBe("");
+  });
+});
