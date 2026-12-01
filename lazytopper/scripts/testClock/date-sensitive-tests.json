@@ -540,6 +540,7 @@
     "src/analytics/metaClickId.test.ts",
     "src/analytics/orderIc.test.ts",
     "src/analytics/speedInsights.test.ts",
+    "src/analytics/userProperties.test.ts",
     "src/analytics/visitSource.test.tsx",
     "src/components/UpgradeModal.friction.test.tsx",
     "src/components/account/AccountDataControls.test.tsx",
