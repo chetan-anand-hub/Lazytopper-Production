@@ -490,7 +490,8 @@ describe("CI-TUTOR-RETURN-1 · come back from the tutor to the same graded paper
     render(page("/check-improve?review=CI-M-REAL-07&source=tutor&keep=1"));
     await screen.findByText(/CI-M-REAL-07 · graded/);
     await waitFor(() => expect(askButtons()).toHaveLength(3));
-    expect(H.url).toBe("/check-improve?source=tutor&keep=1");
+    // the review param is stripped (replace) a render after the card opens: wait for it (CI flaked on a bare read, #1959)
+    await waitFor(() => expect(H.url).toBe("/check-improve?source=tutor&keep=1"));
     fireEvent.click(askButtons()[0]);
     await waitFor(() => expect(H.url).toMatch(/^\/tutor\//));
     await act(async () => H.nav!(-1));
