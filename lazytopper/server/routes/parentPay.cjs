@@ -95,6 +95,8 @@ const { grantPack, listPacks, PackGrantInputError } = require('../services/packG
 // GST-INVOICE-1 (DARK): the parent's confirmed state on the order, and the tax invoice after a verified capture.
 const { gstBuyerFromBody, afterCapture } = require('../services/gstInvoice.cjs');
 const { orderSourceField } = require('../services/orderSource.cjs'); // ORDER-SOURCE-1
+// CLICKID-1: the child's ad click is kept on the link at mint time and copied onto the parent's order (another device).
+const { adClickField, adClickFromLink } = require('../services/adClick.cjs');
 const { fire: fireServerEvent, signalsFor } = require('../services/serverEvents.cjs'); // SERVER-EVENTS-1
 const { decideManualCapture, LATE_AUTHORISATION, AWAITING_BANK } = require('../services/lateAuthGuard.cjs'); // LATE-AUTH-GUARD-1
 
@@ -573,7 +575,7 @@ function createParentPayRoutes(deps = {}) {
     }
     const keys = readKeys();
     if (!keys.keyId || !keys.keySecret || !adminFirestore) return unavailable(res);
-    if (hasPack) return mintPackLink(res, uid, mintBody.pack);
+    if (hasPack) return mintPackLink(res, uid, mintBody.pack, mintBody);
 
     let prices;
     try {
@@ -604,6 +606,7 @@ function createParentPayRoutes(deps = {}) {
         expiresAt: new Date(expiresMs),
         orderIds: [],
         orderSlots: 0,
+        ...adClickField(mintBody, env, createdMs), // CLICKID-1: the child's own ad click, if the mint body carried a valid one
       });
     } catch (e) {
       emit('payments.parent.link.store_failed');
@@ -615,7 +618,7 @@ function createParentPayRoutes(deps = {}) {
   }
 
   /** PARENT-PACKS-1: the pack link. The sku + target are validated here and stored; the parent can never change them. */
-  async function mintPackLink(res, uid, wanted) {
+  async function mintPackLink(res, uid, wanted, mintBody = {}) {
     if (!packsEnabled(env) || (isPackProduct(wanted.sku) && !isPackOnSale(wanted.sku, env))) {
       emit('payments.parent.link.packs_unavailable');
       return sendJson(res, 409, { ok: false, error: 'packs_unavailable' });
@@ -662,6 +665,7 @@ function createParentPayRoutes(deps = {}) {
         product: PACK_PRODUCT,
         packSku: pack.sku,
         packTarget: pack.target,
+        ...adClickField(mintBody, env, createdMs), // CLICKID-1
       });
     } catch (e) {
       emit('payments.parent.link.store_failed');
@@ -828,6 +832,7 @@ function createParentPayRoutes(deps = {}) {
         ...gstOrderFields(quote),
         ...gstBuyerFields(body),
         ...orderSourceField(body, env), // ORDER-SOURCE-1
+        ...adClickFromLink(resolved.link, env, now()), // CLICKID-1: the child's click (minted on the link) wins over the parent's device
         ...signalsFor(serverEvents, body, req), // SERVER-EVENTS-1: only when server events are ON
         offerKey: quote.offerKey,
         status: 'created',
@@ -910,6 +915,7 @@ function createParentPayRoutes(deps = {}) {
         ...gstOrderFields(packQuote),
         ...gstBuyerFields(body),
         ...orderSourceField(body, env), // ORDER-SOURCE-1
+        ...adClickFromLink(resolved.link, env, now()), // CLICKID-1: the child's click (minted on the link) wins over the parent's device
         ...signalsFor(serverEvents, body, req), // SERVER-EVENTS-1: only when server events are ON
         packTarget: pack.target,
         offerKey: null,

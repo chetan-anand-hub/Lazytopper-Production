@@ -127,7 +127,7 @@ import {
   searchWithoutReview,
   withScorecardReviewParam,
 } from "./tutor/tutorRoundTrip";
-import { exportWorksheetPdf, exportGradedWorksheetPdf } from "../components/worksheet/worksheetPdfExport";
+import { exportWorksheetPdf, exportGradedWorksheetPdf, PDF_EXPORT_FAILED_LINE } from "../components/worksheet/worksheetPdfExport";
 import { GRADED_SHEET_KIND } from "../components/worksheet/WorksheetGradedPrintDoc";
 import { resultCardParts } from "../components/results/scoreTotals";
 import { CT_CSS } from "../components/chaptertest/chapterTestStyles";
@@ -588,6 +588,8 @@ export default function ChapterTestPage() {
   const [downloadedNote, setDownloadedNote] = useState<{ code: string; name: string } | null>(null);
   const [pickPaper, setPickPaper] = useState<ChapterTestPaperSnapshot | null>(null);
   const [paperNotice, setPaperNotice] = useState<string | null>(null);
+  // PDF-BANDS-1: a PDF that could not be made says so (was a silent catch: the student saw nothing, or an empty file).
+  const [pdfError, setPdfError] = useState<string | null>(null);
   // CT-RESUME-2: a daily-paper-limit refusal, shown right under the button that was tapped.
   const [limitNotice, setLimitNotice] = useState<string | null>(null);
   // `openStored` is declared further down; the picks guard reaches it through this ref.
@@ -626,10 +628,11 @@ export default function ChapterTestPage() {
   const downloadReopenSheet = useCallback(async () => {
     if (!reopen || reopenDownloading) return;
     setReopenDownloading(true);
+    setPdfError(null);
     try {
       await downloadStoredPaperGradedSheet(reopen.record, reopen.response);
     } catch {
-      /* best-effort, as the live download */
+      setPdfError(PDF_EXPORT_FAILED_LINE); // PDF-BANDS-1, as the live download
     } finally {
       setReopenDownloading(false);
     }
@@ -1275,12 +1278,15 @@ export default function ChapterTestPage() {
       return;
     }
     setDownloading(true); // busy BEFORE the guard: it can take a moment, and a second tap must do nothing
+    setPdfError(null);
     if (!(await guardDownload("chapter-test", paper.worksheetId, chapterCover(topicKey)))) {
       setDownloading(false);
       return;
     }
+    let exported = false;
     try {
       await exportWorksheetPdf(paper, "questions", nomen.code);
+      exported = true;
       markServed(paper);
       // AWAIT-1-PAPERS: the downloaded paper is kept under the code PRINTED on it — a
       // pending-upload record (nothing graded) + the paper with no Section A result yet — so
@@ -1314,7 +1320,8 @@ export default function ChapterTestPage() {
           });
       }
     } catch {
-      /* best-effort */
+      // PDF-BANDS-1: honest, never a silent no-op (the bookkeeping after a saved PDF stays best-effort)
+      if (!exported) setPdfError(PDF_EXPORT_FAILED_LINE);
     } finally {
       setDownloading(false);
     }
@@ -1385,6 +1392,7 @@ export default function ChapterTestPage() {
   const downloadSolution = useCallback(async () => {
     if (!paper || !nomen || downloading || !seriesDownloadAccess) return;
     setDownloading(true);
+    setPdfError(null);
     if (!(await guardDownload("chapter-test", paper.worksheetId, chapterCover(topicKey)))) {
       setDownloading(false);
       return;
@@ -1392,7 +1400,7 @@ export default function ChapterTestPage() {
     try {
       await exportWorksheetPdf(paper, "answers", nomen.code);
     } catch {
-      /* best-effort */
+      setPdfError(PDF_EXPORT_FAILED_LINE); // PDF-BANDS-1: honest, never a silent no-op
     } finally {
       setDownloading(false);
     }
@@ -1407,6 +1415,7 @@ export default function ChapterTestPage() {
   const downloadGraded = useCallback(async () => {
     if (!paper || !nomen || !fullResponse || downloading || !gradedSheetOpen) return;
     setDownloading(true);
+    setPdfError(null);
     try {
       await exportGradedWorksheetPdf({
         ws: paper,
@@ -1418,7 +1427,7 @@ export default function ChapterTestPage() {
         gradedAt: fullGradedAtRef.current,
       });
     } catch {
-      /* best-effort */
+      setPdfError(PDF_EXPORT_FAILED_LINE); // PDF-BANDS-1: honest, never a silent no-op
     } finally {
       setDownloading(false);
     }
@@ -1959,6 +1968,12 @@ export default function ChapterTestPage() {
                       )}
                       {seriesDownloadAccess && !hideDownloadChip && <LimitChip />}
                     </div>
+                    {pdfError && (
+                      <div className="lt-ct__honest" role="alert" data-testid="pdf-error">
+                        <span>·</span>
+                        <span>{pdfError}</span>
+                      </div>
+                    )}
                     {isSignedIn && !seriesPaperAccess && !seriesAccess.checking && freeTestPaperKey !== null && countTestsTaken(records) < FREE_TESTS_ALLOWED && <FreeTestNote written={freeWritten} />}
                     {signedOutSitting && (
                       <p className="lt-wcg__line" data-testid="ts-signed-out-note">
@@ -2368,6 +2383,12 @@ export default function ChapterTestPage() {
                   </button>
                   )}
                 </div>
+                {pdfError && (
+                  <div className="lt-ct__honest" role="alert" data-testid="pdf-error">
+                    <span>·</span>
+                    <span>{pdfError}</span>
+                  </div>
+                )}
                 <div className="lt-ct__startrow">
                   <button type="button" className="lt-ct__btn lt-ct__btn--ghost lt-ct__btn--sm" onClick={practiseTopic}>
                     Practise this chapter

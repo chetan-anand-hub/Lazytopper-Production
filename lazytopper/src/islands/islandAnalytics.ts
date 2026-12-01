@@ -449,6 +449,21 @@ export function rememberVisitSource(
   } catch {
     /* blocked storage: the source simply is not recorded */
   }
+  // CLICKID-1 (mirrors visitSource.ts rememberAdClick; its own try, like the app): the Google click-id VALUES, latest click wins, 7 days.
+  try {
+    const params = new URLSearchParams(location.search || "");
+    const ids: Record<string, string> = {};
+    for (const k of ["gclid", "gbraid", "wbraid"]) {
+      const v = (params.get(k) ?? "").trim();
+      if (/^[A-Za-z0-9_.-]{10,200}$/.test(v) && !MOBILE_SHAPE.test(v)) ids[k] = v;
+    }
+    if (Object.keys(ids).length) {
+      const nowMs = Date.now();
+      window.localStorage.setItem("lazytopper.adClick", JSON.stringify({ ...ids, at: nowMs, exp: nowMs + LONG_KEEP_MS }));
+    }
+  } catch {
+    /* blocked storage: the order simply carries no click id */
+  }
 }
 
 /* ------------------------------------------------------------------ engaged_visit (engagedVisit.ts) */

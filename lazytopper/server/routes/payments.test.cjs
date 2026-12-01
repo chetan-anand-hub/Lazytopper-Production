@@ -3214,3 +3214,27 @@ test('SERVER-EVENTS-1 · SERVER_EVENTS_DISABLED=1 is a kill switch even with eve
     assert.deepEqual(lines, ['[pay] left late authorisation uncaptured pay=ABCDEFGH order=MNOPQRST']);
   });
 }
+
+/* ── CLICKID-1: the order also stores `adClick` (the Google click-id VALUES), separately from the boolean `source` ── */
+test('CLICKID-1 · a valid adClick is stored on the order with a 90-day expiry; junk / kill switch -> no field; source unchanged', async (t) => {
+  const GCLID = 'Cj0KCQiA-order_click_ID1';
+  const srv = await startRoutes();
+  t.after(srv.close);
+  const before = Date.now();
+  const out = await createOrder(srv, 'u1', 'till_boards', { source: { utm_source: 'google', gclid: true }, adClick: { gclid: GCLID, wbraid: 'bad id', clickAt: before - 1000, junk: 1 } });
+  const stored = srv.db.read(`payOrders/${out.orderId}`);
+  assert.deepEqual(stored.source, { utm_source: 'google', gclid: true });
+  assert.equal(stored.adClick.gclid, GCLID);
+  assert.equal(stored.adClick.wbraid, undefined);
+  assert.equal(stored.adClick.junk, undefined);
+  assert.equal(stored.adClick.clickAt.getTime(), before - 1000);
+  const ttl = stored.adClick.expiresAt.getTime() - before;
+  assert.ok(ttl >= 90 * 86400000 && ttl < 90 * 86400000 + 60000, String(ttl));
+  const junk = await createOrder(srv, 'u2', 'month', { adClick: { gclid: 'x' } });
+  assert.deepEqual(Object.keys(srv.db.read(`payOrders/${junk.orderId}`)).sort(), ['amountPaise', 'createdAt', 'offerKey', 'passType', 'status', 'uid']);
+  const off = await startRoutes({ env: { ...ENV_ON, AD_CLICK_IDS_DISABLED: '1' } });
+  t.after(off.close);
+  const o2 = await createOrder(off, 'u3', 'till_boards', { source: { utm_source: 'google' }, adClick: { gclid: GCLID } });
+  assert.equal(off.db.read(`payOrders/${o2.orderId}`).adClick, undefined);
+  assert.deepEqual(off.db.read(`payOrders/${o2.orderId}`).source, { utm_source: 'google' });
+});

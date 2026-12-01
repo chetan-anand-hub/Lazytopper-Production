@@ -567,6 +567,92 @@ function recordFooterMarks(marks: TemplateMarks, geom: PageGeometry, withQr: boo
 }
 
 /**
+ * PDF-BANDS-1 (owner, 1 Dec 2026: two of three students got an EMPTY graded sheet for a 38-question Full Mock) - browsers cap a
+ * canvas. iOS Safari refuses one over ~16.7M pixels of area; Chrome / Firefox over 32,767 px on a side. Past the cap the canvas
+ * does not throw: it comes back unpainted, and the PDF got its page chrome around an empty body. So no capture of the body may
+ * exceed this budget (kept under both caps with a margin).
+ */
+export const CAPTURE_MAX_AREA = 16_000_000;
+export const CAPTURE_MAX_SIDE = 16_000;
+
+/** Would an html2canvas capture of `wCss` x `hCss` CSS px at `scale` stay inside the canvas budget? (html2canvas floors w*scale, h*scale.) */
+export function captureFits(wCss: number, hCss: number, scale: number): boolean {
+  const w = Math.floor(wCss * scale);
+  const h = Math.floor(hCss * scale);
+  return w <= CAPTURE_MAX_SIDE && h <= CAPTURE_MAX_SIDE && w * h <= CAPTURE_MAX_AREA;
+}
+
+/** The largest scale (never above `scale`) at which a `wCss` x `hCss` capture fits the budget. */
+export function scaleToFit(wCss: number, hCss: number, scale: number): number {
+  if (captureFits(wCss, hCss, scale)) return scale;
+  const byArea = Math.sqrt(CAPTURE_MAX_AREA / Math.max(1, wCss * hCss));
+  let s = Math.min(scale, CAPTURE_MAX_SIDE / Math.max(1, wCss), CAPTURE_MAX_SIDE / Math.max(1, hCss), byArea);
+  // step down until the floored canvas really fits (floating point at the edge)
+  for (let i = 0; i < 8 && !captureFits(wCss, hCss, s); i += 1) s *= 0.995;
+  return s;
+}
+
+/**
+ * PDF-BANDS-1 - group pages into capture bands. `edges` are the integer page edges in full-raster px (page p spans
+ * edges[p]..edges[p+1]); `widthPx` is the full raster's width. A band is a run of whole pages whose raster stays inside the budget;
+ * a single page that is itself over it is a band of one (its capture scale is then lowered). Returns [from, to) page index ranges.
+ */
+export function planBands(edges: readonly number[], widthPx: number): Array<{ from: number; to: number }> {
+  const maxH = Math.max(1, Math.min(CAPTURE_MAX_SIDE, Math.floor(CAPTURE_MAX_AREA / Math.max(1, widthPx))));
+  const out: Array<{ from: number; to: number }> = [];
+  const pages = edges.length - 1;
+  let from = 0;
+  while (from < pages) {
+    let to = from + 1;
+    while (to < pages && edges[to + 1] - edges[from] <= maxH) to += 1;
+    out.push({ from, to });
+    from = to;
+  }
+  return out;
+}
+
+/** Thrown instead of saving a PDF whose body would be empty. Callers show an honest "couldn't make the PDF" line. */
+export class PdfBlankCaptureError extends Error {
+  constructor(what: string) {
+    super(`pdf_blank_capture: the ${what} came back blank on this device, so no PDF was saved`);
+    this.name = "PdfBlankCaptureError";
+  }
+}
+
+/** Student-facing line for a PDF that could not be made (PDF-BANDS-1). */
+export const PDF_EXPORT_FAILED_LINE = "Couldn't make the PDF on this device. Please try again or use a laptop.";
+
+type CanvasLike = { width: number; height: number; toDataURL: (type?: string, q?: number) => string; getContext?: unknown };
+
+/**
+ * PDF-BANDS-1 blank guard. A capture that failed silently is 0-sized, has no 2d context, or is fully TRANSPARENT - html2canvas
+ * paints the white background over the whole canvas first, so a real page (even an empty white one) has opaque pixels. A few
+ * sampled points are enough. Objects that are not real canvases (test doubles) are checked for size only. A canvas whose pixels
+ * cannot be read (tainted) is not judged blank.
+ */
+export function assertCanvasPainted(canvas: CanvasLike | null | undefined, what: string): void {
+  if (!canvas || !(canvas.width > 0) || !(canvas.height > 0)) throw new PdfBlankCaptureError(what);
+  if (typeof canvas.getContext !== "function") return;
+  const ctx = (canvas as unknown as HTMLCanvasElement).getContext("2d");
+  if (!ctx) throw new PdfBlankCaptureError(what);
+  if (typeof ctx.getImageData !== "function") return;
+  const xs = [0.02, 0.5, 0.98].map((f) => Math.min(canvas.width - 1, Math.floor(canvas.width * f)));
+  const ys = [0.02, 0.25, 0.5, 0.75, 0.98].map((f) => Math.min(canvas.height - 1, Math.floor(canvas.height * f)));
+  try {
+    for (const y of ys) for (const x of xs) if (ctx.getImageData(x, y, 1, 1).data[3] > 0) return;
+  } catch {
+    return; // unreadable (tainted) - not evidence of a blank capture
+  }
+  throw new PdfBlankCaptureError(what);
+}
+
+/** A page JPEG that is not an image (a failed canvas encodes as "data:,") is a blank page. */
+function assertJpeg(dataUrl: unknown, what: string): string {
+  if (typeof dataUrl !== "string" || !dataUrl.startsWith("data:image/")) throw new PdfBlankCaptureError(what);
+  return dataUrl;
+}
+
+/**
  * Shared core: render a React element into a DETACHED offscreen host containing
  * ONLY that element, rasterise it, paginate across A4 with crisp jsPDF page chrome,
  * and save as `filename`. Every worksheet PDF (questions / answer-key / graded
@@ -618,13 +704,18 @@ async function renderElementToPdf(element: ReactElement, filename: string, opts:
     const hostH = host.getBoundingClientRect().height;
 
     const bodyTune = rasterTuning(Boolean(opts.template), 2, 0.95);
-    const canvas = await html2canvas(host, {
-      scale: bodyTune.scale,
-      backgroundColor: "#ffffff",
-      useCORS: true,
-      logging: false,
-      windowWidth: HOST_WIDTH,
-    });
+    const captureOpts = { backgroundColor: "#ffffff", useCORS: true, logging: false, windowWidth: HOST_WIDTH };
+    // PDF-BANDS-1: a body that fits the canvas budget is captured in ONE piece exactly as before (same raster, same cuts). A longer
+    // one is never captured whole: its page cuts are planned on the raster it WOULD have had (the same numbers html2canvas would
+    // give it), then it is captured band by band (runs of whole pages, each inside the budget) with html2canvas's y/height crop.
+    const hostCssH = Math.ceil(hostH);
+    const banded = hostH > 0 && !captureFits(HOST_WIDTH, hostCssH, bodyTune.scale);
+    let whole: CanvasLike | null = null;
+    if (!banded) {
+      whole = (await html2canvas(host, { scale: bodyTune.scale, ...captureOpts })) as unknown as CanvasLike;
+      assertCanvasPainted(whole, "page image");
+    }
+    const canvas = whole ?? { width: Math.floor(HOST_WIDTH * bodyTune.scale), height: Math.floor(hostCssH * bodyTune.scale) };
 
     // 2. Paginate the tall raster across A4, leaving room for the crisp jsPDF page chrome.
     const pdf = new jsPDF(pdfCtorOptions(Boolean(opts.template)));
@@ -666,23 +757,56 @@ async function renderElementToPdf(element: ReactElement, filename: string, opts:
       if (typeof pdf.link === "function") for (const l of bp.links) pdf.link(l.x, l.y, l.w, l.h, { url: l.url });
     }
 
+    // integer page edges taken from ONE rounding of each cut, so a page never drops or repeats a canvas pixel
+    const edges: number[] = [0];
     for (let page = 0; page < bodyPages; page += 1) {
-      // integer page edges taken from ONE rounding of each cut, so a page never drops or repeats a canvas pixel
-      const yPx = page === 0 ? 0 : Math.round(slices[page].y);
+      const yPx = edges[page];
       const nextY = page + 1 < slices.length ? Math.round(slices[page + 1].y) : canvas.height;
-      const hPx = Math.max(1, Math.min(nextY, canvas.height) - yPx);
-      const slice = document.createElement("canvas");
-      slice.width = canvas.width;
-      slice.height = hPx;
-      const sctx = slice.getContext("2d");
-      if (sctx) {
+      edges.push(yPx + Math.max(1, Math.min(nextY, canvas.height) - yPx));
+    }
+    // One band (the whole raster) when it was captured whole; else runs of pages inside the budget, one capture each.
+    const bands = whole ? [{ from: 0, to: bodyPages }] : planBands(edges, canvas.width);
+
+    for (let b = 0; b < bands.length; b += 1) {
+      const { from, to } = bands[b];
+      let src: CanvasLike;
+      let k = 1; // band-raster px per full-raster px (1 unless the band's scale had to be lowered)
+      if (whole) {
+        src = whole;
+      } else {
+        const yCss = edges[from] / bodyTune.scale;
+        const hCss = Math.max(1, (edges[to] - edges[from]) / bodyTune.scale);
+        const scale = scaleToFit(HOST_WIDTH, hCss, bodyTune.scale);
+        src = (await html2canvas(host, { scale, ...captureOpts, x: 0, y: yCss, width: HOST_WIDTH, height: hCss })) as unknown as CanvasLike;
+        assertCanvasPainted(src, `page image (part ${b + 1} of ${bands.length})`);
+        k = src.height / Math.max(1, edges[to] - edges[from]);
+      }
+      const base = whole ? 0 : edges[from];
+      for (let page = from; page < to; page += 1) {
+        const hPx = edges[page + 1] - edges[page];
+        const sy = Math.round((edges[page] - base) * k);
+        const sh = Math.max(1, Math.min(Math.round((edges[page + 1] - base) * k), src.height) - sy);
+        const slice = document.createElement("canvas");
+        slice.width = src.width;
+        slice.height = sh;
+        const sctx = slice.getContext("2d");
+        // no 2d context (a device out of canvas memory) would be an empty page: say so instead of saving it
+        if (!sctx) throw new PdfBlankCaptureError(`page ${page + 1}`);
         sctx.fillStyle = "#ffffff";
         sctx.fillRect(0, 0, slice.width, slice.height);
-        sctx.drawImage(canvas, 0, yPx, canvas.width, hPx, 0, 0, canvas.width, hPx);
+        sctx.drawImage(src as unknown as CanvasImageSource, 0, sy, src.width, sh, 0, 0, src.width, sh);
+        const jpeg = assertJpeg(slice.toDataURL("image/jpeg", opts.sample ? 0.78 : bodyTune.quality), `page ${page + 1}`);
+        slice.width = 0; // release the page canvas now (iOS counts live canvas memory)
+        slice.height = 0;
+        if (page > 0 || coverJpeg) pdf.addPage();
+        pdf.addImage(jpeg, "JPEG", MARGIN_X, geom.top, imgW, hPx / pxPerMm);
+        drawChrome(pdf, page + 1 + offset, totalPages, page, opts, brand, qrRows);
       }
-      if (page > 0 || coverJpeg) pdf.addPage();
-      pdf.addImage(slice.toDataURL("image/jpeg", opts.sample ? 0.78 : bodyTune.quality), "JPEG", MARGIN_X, geom.top, imgW, hPx / pxPerMm);
-      drawChrome(pdf, page + 1 + offset, totalPages, page, opts, brand, qrRows);
+      if (!whole) {
+        // release this band's raster before the next band is drawn
+        src.width = 0;
+        src.height = 0;
+      }
     }
 
     if (coverJpeg2) {
