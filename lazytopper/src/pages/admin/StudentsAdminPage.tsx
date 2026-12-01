@@ -22,6 +22,7 @@ import KeyDisputesCard from "./KeyDisputesCard";
 import PurchasesCard from "./PurchasesCard";
 import UnpaidOrdersCard from "./UnpaidOrdersCard";
 import VisitQualityCard from "./VisitQualityCard";
+import VisitorsByCityCard from "./VisitorsByCityCard";
 import MergeAccountsCard from "./MergeAccountsCard";
 import GstInvoicesCard from "./GstInvoicesCard";
 import AiCostSummaryCard, { useAiCostSummary } from "./AiCostSummaryCard";
@@ -38,6 +39,7 @@ import {
   planLabel,
   PERIOD_OPTIONS,
   PLAN_OPTIONS,
+  approxCityText,
   rowCostCell,
   summaryUrl,
   type ListResponse,
@@ -409,6 +411,9 @@ export default function StudentsAdminPage() {
           {/* QUICK-LEAVE-1: left-without-engaging rate by source x landing page, counts only, loads on request. */}
           {list.status === "ok" && <VisitQualityCard getToken={stableGetToken} />}
 
+          {/* VISITOR-GEO-1: visits / sign-ups / checkouts / buyers / revenue by approximate city, counts only, loads on request. */}
+          {list.status === "ok" && <VisitorsByCityCard getToken={stableGetToken} />}
+
           {/* ADMIN-MERGE-REAL-1: merge two real accounts (keep one, remove the other). Collapsed; typed confirmation; the server decides. */}
           {list.status === "ok" && <MergeAccountsCard getToken={stableGetToken} />}
 
@@ -466,6 +471,7 @@ export default function StudentsAdminPage() {
                         <th scope="col">Practice answers (QP + taps)</th>
                         <th scope="col">Last active</th>
                         <th scope="col">AI cost (30 days, INR)</th>
+                        <th scope="col">City (approx.)</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -549,6 +555,7 @@ export default function StudentsAdminPage() {
                           <td data-label="AI cost (30 days, INR)" className="sa-num" data-testid="sa-ai-cost">
                             <CostCell row={row} since={list.data.sources.usageLedger.since} />
                           </td>
+                          <td data-label="City (approx.)" data-testid="sa-city">{approxCityText(row.approxCity)}</td>
                         </tr>
                       ))}
                     </tbody>

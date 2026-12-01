@@ -252,6 +252,7 @@ const PAGES: Record<LegalSlug, PageDef> = {
           <li>Display name (optional)</li>
           <li>Learning progress data (questions attempted, scores, mastery levels)</li>
           <li>Answers you submit for checking or explanation — typed text, or photos of your handwritten working</li>
+          <li>Your approximate city, from your internet connection (we never store your IP address or exact location)</li>
         </ul>
         <h2>How We Use Your Data</h2>
         <ul>

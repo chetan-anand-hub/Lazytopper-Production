@@ -7,6 +7,7 @@
 import { useEffect, useState } from "react";
 import {
   AI_COST_NOTE,
+  approxCityText,
   addDayKeys,
   detailUrl,
   fetchAdmin,
@@ -427,6 +428,13 @@ export default function StudentDetailPanel({
             <div>
               <dt>Last sign-in</dt>
               <dd>{formatIstDateTime(state.data.student.lastSignInMs)}</dd>
+            </div>
+            <div data-testid="sd-city">
+              <dt>City (approx.)</dt>
+              <dd>
+                {approxCityText(state.data.student.approxCity)}
+                {state.data.student.approxCity?.last?.atMs ? ` · last seen ${formatIstDateTime(state.data.student.approxCity.last.atMs)}` : ""}
+              </dd>
             </div>
           </dl>
           <ExtendPremiumControl

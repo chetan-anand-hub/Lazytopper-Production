@@ -1158,3 +1158,18 @@ test('review D9: a guest order left `claimed` (grant never finished) on the eras
   await e2.eraseAccount(UID);
   assert.equal(s2.docs.get('payOrders/order_P').status, 'paid');
 });
+
+/* VISITOR-GEO-1 — approxCities/{uid} is a single server-only document keyed on the uid; erasure removes it (and only it).
+   MUTATION: drop the `approxCities` entry from studentDataMap.ts => RED. */
+test('★ VISITOR-GEO-1: erasure deletes approxCities/{uid}, and only that one', async () => {
+  const seed = {
+    [`approxCities/${UID}`]: { first: { city: 'Pune', region: 'MH', country: 'IN', at: 1 } },
+    [`approxCities/${OTHER}`]: { first: { city: 'Mumbai', region: 'MH', country: 'IN', at: 1 } },
+  };
+  const { service, store } = makeService({ seed, files: [], users: [] });
+  const result = await service.eraseAccount(UID);
+  assert.ok(store.deleted.includes(`approxCities/${UID}`), 'the city document was never targeted');
+  assert.equal(store.docs.has(`approxCities/${UID}`), false, 'the city is still readable after erasure');
+  assert.equal(byId(result, 'approxCities').status, STATUS.DELETED);
+  assert.equal(store.docs.has(`approxCities/${OTHER}`), true, "another student's city was touched");
+});
