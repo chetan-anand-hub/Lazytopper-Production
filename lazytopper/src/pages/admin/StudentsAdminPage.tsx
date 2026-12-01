@@ -22,6 +22,7 @@ import KeyDisputesCard from "./KeyDisputesCard";
 import PurchasesCard from "./PurchasesCard";
 import UnpaidOrdersCard from "./UnpaidOrdersCard";
 import VisitQualityCard from "./VisitQualityCard";
+import BuyerAreasCard from "./BuyerAreasCard";
 import MergeAccountsCard from "./MergeAccountsCard";
 import GstInvoicesCard from "./GstInvoicesCard";
 import AiCostSummaryCard, { useAiCostSummary } from "./AiCostSummaryCard";
@@ -408,6 +409,9 @@ export default function StudentsAdminPage() {
 
           {/* QUICK-LEAVE-1: left-without-engaging rate by source x landing page, counts only, loads on request. */}
           {list.status === "ok" && <VisitQualityCard getToken={stableGetToken} />}
+
+          {/* BUYER-GEO-1: paying buyers by state / PIN area (counts + revenue only, a full PIN only when 3+ buyers share it), loads on request. */}
+          {list.status === "ok" && <BuyerAreasCard getToken={stableGetToken} />}
 
           {/* ADMIN-MERGE-REAL-1: merge two real accounts (keep one, remove the other). Collapsed; typed confirmation; the server decides. */}
           {list.status === "ok" && <MergeAccountsCard getToken={stableGetToken} />}
