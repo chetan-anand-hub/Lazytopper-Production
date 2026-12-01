@@ -6,14 +6,14 @@
  *   M1 create a record for an unknown order                      -> "unknown order -> 200, nothing written"
  *   M2 overwrite `status` / money fields                          -> "merge is additive: money fields untouched"
  *   M3 accept an outcome outside the closed list                  -> "unknown outcome -> 400"
- *   M4 answer open for a paid order                               -> "order-open: paid -> false"
+ *   M4 answer open for a paid or a parent's order                 -> "order-open: created -> open + product; paid / parent ..."
  *   M5 drop the 48 h window                                       -> "an order older than 48 h is never touched"
  */
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { EventEmitter } = require('node:events');
 
-const { createCheckoutOutcomeRoutes, validateOutcomeBody, MAX_COUNT } = require('./checkoutOutcome.cjs');
+const { createCheckoutOutcomeRoutes, validateOutcomeBody, productOf, MAX_COUNT } = require('./checkoutOutcome.cjs');
 
 const NOW = Date.parse('2026-12-01T06:30:00.000Z');
 const HOUR = 60 * 60 * 1000;
@@ -63,7 +63,7 @@ function setup(env = {}) {
   };
   return { db, call };
 }
-const order = (extra = {}) => ({ uid: 'u1', passType: 'pack_cbq', amountPaise: 23500, status: 'created', createdAt: new Date(NOW - 2 * HOUR), ...extra });
+const order = (extra = {}) => ({ uid: 'u1', passType: 'pack_cbq', packTarget: 'maths', amountPaise: 23500, status: 'created', createdAt: new Date(NOW - 2 * HOUR), ...extra });
 
 test('validateOutcomeBody: closed lists; unknown browser -> other', () => {
   assert.deepEqual(validateOutcomeBody({ orderId: 'order_A1', outcome: 'failed', browser: 'instagram' }), { ok: true, orderId: 'order_A1', outcome: 'failed', browser: 'instagram' });
@@ -124,16 +124,26 @@ test('an order older than 48 h is never touched', async () => {
   assert.deepEqual(res.body, { ok: true, open: false });
 });
 
-test('order-open: created -> true; paid -> false; unknown -> false; nothing else returned', async () => {
+test('order-open: created -> open + product; paid / parent / unknown -> false; nothing else returned', async () => {
   const { db, call } = setup();
   db.store.set('payOrders/order_A1', order());
+  db.store.set('payOrders/order_B1', order({ passType: 'till_boards' }));
   db.store.set('payOrders/order_P1', order({ status: 'paid' }));
   db.store.set('payOrders/order_G1', order({ status: 'paid_unclaimed' }));
-  assert.deepEqual((await call('handleOrderOpen', { orderId: 'order_A1' })).body, { ok: true, open: true });
-  assert.deepEqual((await call('handleOrderOpen', { orderId: 'order_P1' })).body, { ok: true, open: false });
-  assert.deepEqual((await call('handleOrderOpen', { orderId: 'order_G1' })).body, { ok: true, open: false });
-  assert.deepEqual((await call('handleOrderOpen', { orderId: 'order_X' })).body, { ok: true, open: false });
+  db.store.set('payOrders/order_R1', order({ payer: 'parent' }));
+  db.store.set('payOrders/order_M1', order({ passType: 'month' }));
+  assert.deepEqual((await call('handleOrderOpen', { orderId: 'order_A1' })).body, { ok: true, open: true, product: { kind: 'pack', sku: 'pack_cbq', target: 'maths' } });
+  assert.deepEqual((await call('handleOrderOpen', { orderId: 'order_B1' })).body, { ok: true, open: true, product: { kind: 'pass' } });
+  for (const id of ['order_P1', 'order_G1', 'order_R1', 'order_M1', 'order_X']) {
+    assert.deepEqual((await call('handleOrderOpen', { orderId: id })).body, { ok: true, open: false }, id);
+  }
   assert.equal((await call('handleOrderOpen', { orderId: 'order_A1', uid: 'x' })).statusCode, 400);
+});
+
+test('productOf: closed list', () => {
+  assert.deepEqual(productOf({ passType: 'test_series' }), { kind: 'pack', sku: 'test_series' });
+  assert.equal(productOf({ passType: 'topup_checks' }), null);
+  assert.deepEqual(productOf({ passType: 'pack_chapter', packTarget: 'bad target!' }), { kind: 'pack', sku: 'pack_chapter' });
 });
 
 test('kill switch -> 404 and nothing written', async () => {

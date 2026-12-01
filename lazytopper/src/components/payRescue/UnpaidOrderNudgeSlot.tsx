@@ -5,7 +5,7 @@
  */
 import { lazy, Suspense, useState } from "react";
 
-/** Same key as services/checkoutLeak UNPAID_STORE_KEY (pinned by UnpaidOrderNudge.test.tsx). */
+/** Same key as services/unpaidNote UNPAID_STORE_KEY and services/checkoutLeak UNPAID_NOTE_KEY (pinned by the tests). */
 export const UNPAID_NOTE_KEY = "lt.unpaidOrder.v1";
 
 const UnpaidOrderNudge = lazy(() => import("./UnpaidOrderNudge"));

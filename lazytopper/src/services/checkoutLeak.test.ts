@@ -4,18 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const track = vi.hoisted(() => vi.fn());
 vi.mock("../analytics/analytics", () => ({ trackOnboardingEvent: track }));
 
-import {
-  CHECKOUT_OUTCOME_ENDPOINT,
-  UNPAID_STORE_KEY,
-  UNPAID_TTL_MS,
-  browserFamily,
-  forgetUnpaidOrder,
-  noteCheckoutItem,
-  readRecentUnpaidOrder,
-  rememberUnpaidOrder,
-  reportSheetOutcome,
-  resetCheckoutLeakForTests,
-} from "./checkoutLeak";
+import { CHECKOUT_OUTCOME_ENDPOINT, UNPAID_NOTE_KEY, browserFamily, reportSheetOutcome } from "./checkoutLeak";
+import { UNPAID_STORE_KEY, UNPAID_TTL_MS, forgetUnpaidOrder, parseOrderOpen, readRecentUnpaidOrder } from "./unpaidNote";
 import { FAILED_CLOSE_FALLBACK_MS, instrumentRazorpay, resetCheckoutTimingForTests } from "./checkoutTiming";
 
 /**
@@ -26,7 +16,6 @@ const T0 = Date.parse("2026-12-01T10:00:00+05:30");
 
 beforeEach(() => {
   localStorage.clear();
-  resetCheckoutLeakForTests();
   track.mockReset();
 });
 
@@ -44,24 +33,31 @@ describe("browserFamily", () => {
   });
 });
 
-describe("the 48 h unpaid note", () => {
-  it("keeps only order id + product + time, and expires after 48 h", () => {
-    rememberUnpaidOrder("order_A1", { kind: "pack", sku: "pack_cbq", target: "maths" }, T0);
-    expect(JSON.parse(localStorage.getItem(UNPAID_STORE_KEY) as string)).toEqual({ orderId: "order_A1", buy: { kind: "pack", sku: "pack_cbq", target: "maths" }, at: T0 });
-    expect(readRecentUnpaidOrder(T0 + UNPAID_TTL_MS)?.orderId).toBe("order_A1");
+describe("the 48 h unpaid note (order id + time only)", () => {
+  it("the sheet side and the nudge side use the SAME key (kept apart for the entry-chunk budget)", () => {
+    expect(UNPAID_NOTE_KEY).toBe(UNPAID_STORE_KEY);
+  });
+  it("is read for 48 h, then expires and is removed", () => {
+    localStorage.setItem(UNPAID_STORE_KEY, JSON.stringify({ orderId: "order_A1", at: T0 }));
+    expect(readRecentUnpaidOrder(T0 + UNPAID_TTL_MS)).toEqual({ orderId: "order_A1", at: T0 });
     expect(readRecentUnpaidOrder(T0 + UNPAID_TTL_MS + 1)).toBeNull();
     expect(localStorage.getItem(UNPAID_STORE_KEY)).toBeNull();
   });
-  it("forget(orderId) only drops that order", () => {
-    rememberUnpaidOrder("order_A1", { kind: "pass" }, T0);
+  it("forget(orderId) only drops that order; malformed notes are ignored", () => {
+    localStorage.setItem(UNPAID_STORE_KEY, JSON.stringify({ orderId: "order_A1", at: T0 }));
     forgetUnpaidOrder("order_OTHER");
     expect(readRecentUnpaidOrder(T0)?.orderId).toBe("order_A1");
     forgetUnpaidOrder("order_A1");
     expect(readRecentUnpaidOrder(T0)).toBeNull();
-  });
-  it("malformed notes are ignored", () => {
-    localStorage.setItem(UNPAID_STORE_KEY, JSON.stringify({ orderId: "x y", buy: { kind: "pass" }, at: T0 }));
+    localStorage.setItem(UNPAID_STORE_KEY, JSON.stringify({ orderId: "x y", at: T0 }));
     expect(readRecentUnpaidOrder(T0)).toBeNull();
+  });
+  it("parseOrderOpen: only a known product reopens; anything else is 'show nothing'", () => {
+    expect(parseOrderOpen({ ok: true, open: true, product: { kind: "pack", sku: "pack_cbq", target: "maths" } })).toEqual({ open: true, buy: { kind: "pack", sku: "pack_cbq", target: "maths" } });
+    expect(parseOrderOpen({ ok: true, open: true, product: { kind: "pass" } })).toEqual({ open: true, buy: { kind: "pass" } });
+    expect(parseOrderOpen({ ok: true, open: false })).toEqual({ open: false });
+    expect(parseOrderOpen({ ok: true, open: true })).toBeNull();
+    expect(parseOrderOpen(null)).toBeNull();
   });
 });
 
@@ -71,22 +67,22 @@ describe("reportSheetOutcome", () => {
     const tracked: string[] = [];
     return { sent, tracked, d: { send: (u: string, b: string) => void sent.push([u, JSON.parse(b)]), track: (o: string) => void tracked.push(o), now: () => T0 } };
   };
-  it("sends the outcome + browser for the order; remembers a STUDENT order on dismiss; paid drops it", () => {
-    noteCheckoutItem("order_A1", { kind: "pass" });
+  it("sends outcome + browser; on a selling page a dismiss remembers { orderId, at } only; paid drops it", () => {
     const { sent, tracked, d } = deps();
     reportSheetOutcome("order_A1", "opened", "board_pass", d);
-    expect(readRecentUnpaidOrder(T0)).toBeNull();
+    expect(localStorage.getItem(UNPAID_STORE_KEY)).toBeNull();
     reportSheetOutcome("order_A1", "dismissed", "board_pass", d);
-    expect(readRecentUnpaidOrder(T0)).toEqual({ orderId: "order_A1", buy: { kind: "pass" }, at: T0 });
+    expect(JSON.parse(localStorage.getItem(UNPAID_STORE_KEY) as string)).toEqual({ orderId: "order_A1", at: T0 });
     reportSheetOutcome("order_A1", "paid", "board_pass", d);
-    expect(readRecentUnpaidOrder(T0)).toBeNull();
+    expect(localStorage.getItem(UNPAID_STORE_KEY)).toBeNull();
     expect(tracked).toEqual(["opened", "dismissed", "paid"]);
     expect(sent[0]).toEqual([CHECKOUT_OUTCOME_ENDPOINT, { orderId: "order_A1", outcome: "opened", browser: expect.any(String) }]);
   });
-  it("a parent's order (no product told) is never remembered", () => {
+  it("off a student selling page (a parent's link page) nothing is remembered", () => {
     const { d } = deps();
     reportSheetOutcome("order_P1", "failed", "other", d);
-    expect(readRecentUnpaidOrder(T0)).toBeNull();
+    reportSheetOutcome("order_P1", "dismissed", "for_parents", d);
+    expect(localStorage.getItem(UNPAID_STORE_KEY)).toBeNull();
   });
 });
 
@@ -126,7 +122,6 @@ describe("instrumentRazorpay - CHECKOUT-LEAK-1", () => {
 
   function openSheet(path: string, opts: Partial<{ dismissOnClose: boolean }> = {}) {
     window.history.pushState({}, "", path);
-    noteCheckoutItem("order_S1", { kind: "pack", sku: "pack_cbq", target: "maths" });
     const ondismiss = vi.fn();
     const handler = vi.fn();
     const rz = new (Ctor())({ order_id: "order_S1", handler, modal: { ondismiss } });
@@ -142,7 +137,7 @@ describe("instrumentRazorpay - CHECKOUT-LEAK-1", () => {
     expect(rz.closed).toBe(0);
     expect(ondismiss).not.toHaveBeenCalled();
     await vi.waitFor(() => expect(outcomes()).toEqual(["opened", "failed"]));
-    expect(readRecentUnpaidOrder()?.buy).toEqual({ kind: "pack", sku: "pack_cbq", target: "maths" });
+    expect(readRecentUnpaidOrder()?.orderId).toBe("order_S1");
     rz.opts.modal.ondismiss(); // the buyer closes it: the watch ends
   });
 

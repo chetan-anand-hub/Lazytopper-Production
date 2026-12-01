@@ -17,7 +17,7 @@
  */
 
 import { trackOnboardingEvent } from "../analytics/analytics";
-import { CLOSE_ON_FAILED_SURFACES, isCheckoutLeakDisabled, reportSheetOutcome, type SheetOutcome } from "./checkoutLeak";
+import { STUDENT_SELLING_SURFACES, isCheckoutLeakDisabled, reportSheetOutcome, type SheetOutcome } from "./checkoutLeak";
 
 declare module "../analytics/analytics" {
   interface OnboardingEventParams {
@@ -364,7 +364,7 @@ function createLeakWatch(orderId: string, surface: string): LeakWatch {
       report("failed"); // the outcome is sent once per sheet; every failure is still counted below
       failures += 1;
       // Owner ruling (1 Dec 2026): the FIRST failure keeps the sheet open (Razorpay's own retry); the SECOND closes it.
-      if (failures < CLOSE_AFTER_FAILURES || !CLOSE_ON_FAILED_SURFACES.has(surface)) return;
+      if (failures < CLOSE_AFTER_FAILURES || !STUDENT_SELLING_SURFACES.has(surface)) return;
       try {
         w.instance?.close?.();
       } catch {

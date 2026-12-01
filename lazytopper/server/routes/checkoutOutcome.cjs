@@ -9,12 +9,14 @@
  *     Analytics only. These fields decide nothing: no route that grants, verifies, refunds or lists money reads them. A browser
  *     "paid" here is NOT a payment (verify / the webhook stay the only source of `status`).
  *
- *   POST /api/pay/order-open { orderId } -> { ok, open }
- *     Is the order still unpaid (`status === 'created'`) and at most 48 h old? Lets the next-visit parent hand-off stay silent
- *     for an order that was paid (another device, a parent's link). Answers only that one boolean.
+ *   POST /api/pay/order-open { orderId } -> { ok, open: false } | { ok, open: true, product }
+ *     Is the order still unpaid (`status === 'created'`), a student's (not a parent link's) and at most 48 h old? Then also what it
+ *     is for (`{ kind: 'pass' }` | `{ kind: 'pack', sku, target? }`, the browser's `?buy=` terms), so the browser keeps only the
+ *     order id and a time. Lets the next-visit hand-off stay silent for an order that was paid (another device, a parent's link).
  *
  * No auth: the browser that opened the sheet may be signed out. Bounded instead: a closed list of values, a 256-byte body, an
- * existing order of at most 48 h, per-client daily limits, and no data from the order is ever returned. A stranger would need a
+ * existing order of at most 48 h, per-client daily limits; nothing from the order is returned but `open` and, for an open
+ * order, its product (sku / chapter-or-subject). A stranger would need a
  * Razorpay order id (random, never published) to touch a record, and could then only bump an analytics counter.
  * Kill switch: CHECKOUT_OUTCOME_DISABLED=1 -> both routes answer 404 and write nothing.
  */
@@ -85,6 +87,17 @@ function timeMs(v) {
   if (v && typeof v.toMillis === 'function') return v.toMillis();
   if (v && typeof v.toDate === 'function') return v.toDate().getTime();
   return NaN;
+}
+
+const PACK_SKU = /^(pack_[a-z]{1,20}|test_series)$/;
+const TARGET = /^[A-Za-z0-9_-]{1,64}$/;
+/** PURE. What an order is for, in the browser's `?buy=` terms: the Board Pass, or a pack (+ target); null for anything else. */
+function productOf(order) {
+  const sku = typeof order.passType === 'string' ? order.passType : '';
+  if (sku === 'till_boards') return { kind: 'pass' };
+  if (!PACK_SKU.test(sku)) return null;
+  const target = typeof order.packTarget === 'string' && TARGET.test(order.packTarget) ? order.packTarget : '';
+  return { kind: 'pack', sku, ...(target ? { target } : {}) };
 }
 
 function createCheckoutOutcomeRoutes(deps = {}) {
@@ -186,7 +199,9 @@ function createCheckoutOutcomeRoutes(deps = {}) {
       if (!body || typeof body !== 'object' || Array.isArray(body) || Object.keys(body).some((k) => k !== 'orderId')) return sendJson(res, 400, { ok: false, error: 'bad body' });
       if (typeof body.orderId !== 'string' || !ID_PATTERN.test(body.orderId)) return sendJson(res, 400, { ok: false, error: 'bad orderId' });
       const order = recentOrder(await adminFirestore.collection(PAY_ORDERS_COLLECTION).doc(body.orderId).get());
-      return sendJson(res, 200, { ok: true, open: Boolean(order && order.status === 'created') });
+      // A parent's own order is never nudged (the hand-off is for the student); nor one whose product we cannot reopen.
+      const product = order && order.status === 'created' && order.payer !== 'parent' ? productOf(order) : null;
+      return sendJson(res, 200, product ? { ok: true, open: true, product } : { ok: true, open: false });
     } catch {
       console.error('[pay/order-open] read failed');
       return sendJson(res, 500, { ok: false, error: 'unavailable' });
@@ -212,6 +227,7 @@ module.exports = {
   handleCheckoutOutcomeRequest,
   handleOrderOpenRequest,
   validateOutcomeBody,
+  productOf,
   isCheckoutOutcomeDisabled,
   CHECKOUT_OUTCOME_PATH,
   ORDER_OPEN_PATH,

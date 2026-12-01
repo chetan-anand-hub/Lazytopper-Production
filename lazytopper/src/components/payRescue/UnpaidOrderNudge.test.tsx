@@ -23,7 +23,12 @@ vi.mock("./PayRescueCard", async (importOriginal) => {
 });
 
 import UnpaidOrderNudge, { UNPAID_NUDGE_PAY_LABEL, resetUnpaidNudgeOwnerForTests } from "./UnpaidOrderNudge";
-import { UNPAID_STORE_KEY, readRecentUnpaidOrder, rememberUnpaidOrder } from "../../services/checkoutLeak";
+import { UNPAID_STORE_KEY, readRecentUnpaidOrder } from "../../services/unpaidNote";
+
+/** The note the sheet side writes: an order id and a time, nothing else. */
+const leaveUnpaid = (orderId: string, at = Date.now()) => localStorage.setItem(UNPAID_STORE_KEY, JSON.stringify({ orderId, at }));
+const CBQ = { open: true as const, buy: { kind: "pack" as const, sku: "pack_cbq", target: "maths" } };
+const PASS = { open: true as const, buy: { kind: "pass" as const } };
 import { PENDING_STORE_KEY } from "../../services/payReturn";
 import { PARENT_FORWARD_LABEL, PARENT_FORWARD_QR_LABEL } from "./parentForward";
 
@@ -38,7 +43,7 @@ afterEach(() => cleanup());
 
 describe("UnpaidOrderNudge", () => {
   it("nothing without a recent unpaid order (and the server is not asked)", async () => {
-    const check = vi.fn(async () => true);
+    const check = vi.fn(async () => PASS);
     const { container } = render(<UnpaidOrderNudge check={check} />);
     await Promise.resolve();
     expect(container.innerHTML).toBe("");
@@ -46,27 +51,29 @@ describe("UnpaidOrderNudge", () => {
   });
 
   it("signed out + server says unpaid: forward link / QR, Pay reopens the same checkout via ?buy=", async () => {
-    rememberUnpaidOrder("order_A1", { kind: "pack", sku: "pack_cbq", target: "maths" });
+    leaveUnpaid("order_A1");
     const navigate = vi.fn();
-    render(<UnpaidOrderNudge check={async () => true} navigate={navigate} />);
+    const check = vi.fn(async () => CBQ);
+    render(<UnpaidOrderNudge check={check} navigate={navigate} />);
     await screen.findByTestId("unpaid-nudge");
     expect(screen.getByText(PARENT_FORWARD_LABEL)).toBeTruthy();
     expect(screen.getByText(PARENT_FORWARD_QR_LABEL)).toBeTruthy();
     expect(screen.queryByText(/ask/i)).toBeNull();
     fireEvent.click(screen.getByText(UNPAID_NUDGE_PAY_LABEL));
+    expect(check).toHaveBeenCalledWith("order_A1");
     expect(navigate).toHaveBeenCalledWith("/packs?buy=pack_cbq&t=maths");
     expect(readRecentUnpaidOrder()).toBeNull();
   });
 
   it("server says paid -> nothing shown and the note is dropped (never nudge a payer)", async () => {
-    rememberUnpaidOrder("order_A1", { kind: "pass" });
-    const { container } = render(<UnpaidOrderNudge check={async () => false} />);
+    leaveUnpaid("order_A1");
+    const { container } = render(<UnpaidOrderNudge check={async () => ({ open: false as const })} />);
     await waitFor(() => expect(localStorage.getItem(UNPAID_STORE_KEY)).toBeNull());
     expect(container.innerHTML).toBe("");
   });
 
   it("server cannot say -> nothing shown, note kept", async () => {
-    rememberUnpaidOrder("order_A1", { kind: "pass" });
+    leaveUnpaid("order_A1");
     const check = vi.fn(async () => null);
     const { container } = render(<UnpaidOrderNudge check={check} />);
     await waitFor(() => expect(check).toHaveBeenCalled());
@@ -76,8 +83,8 @@ describe("UnpaidOrderNudge", () => {
 
   it("signed in -> the existing PayRescueCard; Not now drops the note", async () => {
     auth = { user: { uid: "u1" }, loading: false };
-    rememberUnpaidOrder("order_A1", { kind: "pass" });
-    render(<UnpaidOrderNudge check={async () => true} />);
+    leaveUnpaid("order_A1");
+    render(<UnpaidOrderNudge check={async () => PASS} />);
     const card = await screen.findByTestId("pay-rescue");
     expect(card.getAttribute("data-kind")).toBe("pass");
     fireEvent.click(screen.getByText("close"));
@@ -86,11 +93,11 @@ describe("UnpaidOrderNudge", () => {
   });
 
   it("only ONE instance on a page renders", async () => {
-    rememberUnpaidOrder("order_A1", { kind: "pass" });
+    leaveUnpaid("order_A1");
     render(
       <>
-        <UnpaidOrderNudge check={async () => true} />
-        <UnpaidOrderNudge check={async () => true} />
+        <UnpaidOrderNudge check={async () => PASS} />
+        <UnpaidOrderNudge check={async () => PASS} />
       </>,
     );
     await screen.findByTestId("unpaid-nudge");
@@ -99,9 +106,9 @@ describe("UnpaidOrderNudge", () => {
 
   it("signed out, PayReturnResume already answering the same order -> stays silent", async () => {
     const at = Date.now();
-    rememberUnpaidOrder("order_A1", { kind: "pass" }, at);
+    leaveUnpaid("order_A1", at);
     localStorage.setItem(PENDING_STORE_KEY, JSON.stringify([{ orderId: "order_A1", proof: "p".repeat(24), host: "packs", startedAt: at }]));
-    const check = vi.fn(async () => true);
+    const check = vi.fn(async () => PASS);
     const { container } = render(<UnpaidOrderNudge check={check} />);
     await Promise.resolve();
     expect(check).not.toHaveBeenCalled();
