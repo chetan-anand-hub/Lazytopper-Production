@@ -669,4 +669,5 @@ function handleAdminMergeReal(req, res, deps) {
   return mountedMergeReal.mergeReal(req, res);
 }
 
-module.exports = { createAdminPurchasesRoutes, handleAdminPurchases, handleAdminMovePurchase, handleAdminMergeAccount, handleAdminMergeReal, DUPLICATE_FLAG };
+// BUYER-GEO-1: adminUidSet / testEmailSet are also exported so adminBuyerAreas.cjs excludes exactly the same admin + test accounts.
+module.exports = { createAdminPurchasesRoutes, handleAdminPurchases, handleAdminMovePurchase, handleAdminMergeAccount, handleAdminMergeReal, DUPLICATE_FLAG, adminUidSet, testEmailSet };

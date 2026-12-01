@@ -39,6 +39,7 @@ import { predictCbseExamDate } from "../../services/cbseExamDate";
 import { fetchMyPacks, type BoardPassCredit, type TestSeriesUpgrade } from "../../services/packs";
 import { useMonthPassAvailable } from "./useMonthPassAvailable";
 import PayRescueCard from "../payRescue/PayRescueCard";
+import PayTrustRow from "./PayTrustRow";
 import InAppPayChoice, { inAppChoiceSurface } from "../payRescue/InAppPayChoice";
 import { inAppPayFirstHop } from "../../utils/inAppPayFirst";
 import { inAppPayGuard } from "../../utils/inAppPayGuard";
@@ -738,6 +739,8 @@ export function PassCheckoutView({
       )}
       {/* WHATSAPP-OPTIN-1: number + tick ABOVE Pay; no extra tap; Pay works with it empty. */}
       {!activeLabel && !compact && <WhatsAppOptInCheckout testIdPrefix="pass-wa" />}
+      {/* CHECKOUT-LEAK-2: one trust line right above Pay (text only, no step). */}
+      {!activeLabel && <PayTrustRow testId="pass-pay-trust" />}
       <button
         type="button"
         ref={boardsPayRef}

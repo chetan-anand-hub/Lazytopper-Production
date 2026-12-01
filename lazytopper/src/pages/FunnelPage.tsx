@@ -1,14 +1,22 @@
 import { useMemo } from "react";
+import { Link } from "react-router-dom";
 import { getUxTelemetryEvents } from "../services/uxTelemetry";
 
-const FUNNEL_STEPS = [
-  { key: "landing_page_visit", label: "Landing Page Visit", color: "#3b82f6" },
-  { key: "login_start", label: "Login Started", color: "#6366f1" },
-  { key: "login_complete", label: "Login Completed", color: "#8b5cf6" },
-  { key: "onboarding_start", label: "Onboarding Started", color: "#a855f7" },
-  { key: "onboarding_complete", label: "Onboarding Completed", color: "#d946ef" },
-  { key: "first_practice_start", label: "First Practice Started", color: "#ec4899" },
-  { key: "first_practice_complete", label: "First Practice Completed", color: "#f43f5e" },
+/**
+ * TRACK-1B (FU-ADMIN-FUNNEL-STALE). This page reads `getUxTelemetryEvents()`: the LAST 200 events written to THIS BROWSER's localStorage
+ * (`lazytopper.ux.telemetry.v1`, services/uxTelemetry.ts). It never read the server, so it can only ever show what the admin's own device
+ * did - which is why it showed "Landing 0" and a newest event from the last day the owner used this device. `tracked: false` = no code
+ * emits that event at all (landing_page_visit, onboarding_*, first_practice_complete have no sender), so a "0" there was never a measurement;
+ * it now says "not recorded". The real, server-side numbers are on /admin/students. FunnelPage.test.tsx pins `tracked` to the senders.
+ */
+export const FUNNEL_STEPS = [
+  { key: "landing_page_visit", label: "Landing Page Visit", color: "#3b82f6", tracked: false },
+  { key: "login_start", label: "Login Started", color: "#6366f1", tracked: true },
+  { key: "login_complete", label: "Login Completed", color: "#8b5cf6", tracked: true },
+  { key: "onboarding_start", label: "Onboarding Started", color: "#a855f7", tracked: false },
+  { key: "onboarding_complete", label: "Onboarding Completed", color: "#d946ef", tracked: false },
+  { key: "first_practice_start", label: "First Practice Started", color: "#ec4899", tracked: true },
+  { key: "first_practice_complete", label: "First Practice Completed", color: "#f43f5e", tracked: false },
 ] as const;
 
 export default function FunnelPage() {
@@ -28,6 +36,11 @@ export default function FunnelPage() {
   }, [events]);
 
   const maxCount = Math.max(1, ...Object.values(stepCounts));
+  // The newest funnel event this browser holds (events are stored oldest-first), so a stale page says HOW stale.
+  const newestTs = useMemo(() => {
+    const last = [...events].reverse().find((e) => FUNNEL_STEPS.some((s) => s.key === e.name));
+    return last ? new Date(last.ts).toLocaleString() : null;
+  }, [events]);
 
   const recentEvents = useMemo(() => {
     return events
@@ -44,7 +57,9 @@ export default function FunnelPage() {
           Onboarding Funnel
         </h1>
         <p style={{ fontSize: "0.82rem", color: "var(--text-muted)", marginBottom: 24 }}>
-          Internal analytics — tracking conversion through key onboarding steps.
+          This device only: the last 200 events recorded in THIS browser. It is not a count of students.
+          {" "}Newest event here: {newestTs ?? "none"}.
+          {" "}Real sign-up and activity numbers are on <Link to="/admin/students">Students</Link>.
         </p>
 
         <div style={{
@@ -59,9 +74,12 @@ export default function FunnelPage() {
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             {FUNNEL_STEPS.map((step, i) => {
               const count = stepCounts[step.key];
-              const prevCount = i > 0 ? stepCounts[FUNNEL_STEPS[i - 1].key] : count;
+              const prev = i > 0 ? FUNNEL_STEPS[i - 1] : null;
+              const prevCount = prev ? stepCounts[prev.key] : count;
+              // A step (or its predecessor) no code records has no honest rate.
+              const showRate = i > 0 && step.tracked && Boolean(prev?.tracked);
               const convRate = prevCount > 0 ? Math.round((count / prevCount) * 100) : 0;
-              const barWidth = maxCount > 0 ? Math.max(4, (count / maxCount) * 100) : 4;
+              const barWidth = step.tracked && maxCount > 0 ? Math.max(4, (count / maxCount) * 100) : 4;
 
               return (
                 <div key={step.key}>
@@ -70,7 +88,7 @@ export default function FunnelPage() {
                       {i + 1}. {step.label}
                     </span>
                     <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                      {i > 0 && (
+                      {showRate && (
                         <span style={{
                           fontSize: "0.68rem", fontWeight: 700,
                           color: convRate >= 70 ? "#22c55e" : convRate >= 40 ? "#f59e0b" : "#ef4444",
@@ -78,8 +96,8 @@ export default function FunnelPage() {
                           {convRate}%
                         </span>
                       )}
-                      <span style={{ fontSize: "0.88rem", fontWeight: 800, color: step.color, minWidth: 30, textAlign: "right" }}>
-                        {count}
+                      <span style={{ fontSize: "0.88rem", fontWeight: 800, color: step.color, minWidth: 30, textAlign: "right" }} data-testid={`funnel-count-${step.key}`}>
+                        {step.tracked ? count : "not recorded"}
                       </span>
                     </div>
                   </div>
