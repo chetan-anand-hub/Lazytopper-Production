@@ -316,6 +316,8 @@ export function instrumentRazorpay<C>(Ctor: C): C {
 
 /** CHECKOUT-LEAK-1: after we close a failed sheet, Razorpay's own ondismiss is waited for this long before we run it ourselves. */
 export const FAILED_CLOSE_FALLBACK_MS = 1500;
+/** CHECKOUT-LEAK-1 (owner ruling 1 Dec 2026): a sheet is closed on its SECOND `payment.failed`, never the first. */
+export const CLOSE_AFTER_FAILURES = 2;
 
 interface LeakWatch {
   instance: { close?: () => void } | null;
@@ -327,13 +329,15 @@ interface LeakWatch {
 
 /**
  * CHECKOUT-LEAK-1 - the per-sheet outcome watch: opened / failed / returned_unpaid / dismissed / paid, each reported ONCE per sheet
- * (paid and dismissed end it). On a student selling page a `payment.failed` CLOSES the sheet, so the page's existing rescue
+ * (paid and dismissed end it). On a student selling page the SECOND `payment.failed` in one sheet CLOSES it (the first keeps
+ * Razorpay's own retry), so the page's existing rescue
  * (Try again + the parent hand-off) shows at once; if Razorpay's own ondismiss does not follow, ours runs (once) after a short wait.
  */
 function createLeakWatch(orderId: string, surface: string): LeakWatch {
   const sent = new Set<SheetOutcome>();
   let ended = false;
   let wentAway = false;
+  let failures = 0;
   const report = (o: SheetOutcome) => {
     if (sent.has(o)) return;
     sent.add(o);
@@ -357,8 +361,10 @@ function createLeakWatch(orderId: string, surface: string): LeakWatch {
     },
     failed: () => {
       if (ended) return;
-      report("failed");
-      if (!CLOSE_ON_FAILED_SURFACES.has(surface)) return;
+      report("failed"); // the outcome is sent once per sheet; every failure is still counted below
+      failures += 1;
+      // Owner ruling (1 Dec 2026): the FIRST failure keeps the sheet open (Razorpay's own retry); the SECOND closes it.
+      if (failures < CLOSE_AFTER_FAILURES || !CLOSE_ON_FAILED_SURFACES.has(surface)) return;
       try {
         w.instance?.close?.();
       } catch {

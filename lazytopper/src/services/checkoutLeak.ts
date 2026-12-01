@@ -10,8 +10,9 @@
  *      time. Never premium / trial state, never a phone, email or payment id. Kept 48 h; dropped on "paid" and on "Not now".
  *      ./payRescue/UnpaidOrderNudge reads it on the next visit to a selling page and, if the SERVER says the order is still unpaid,
  *      shows the existing parent hand-off.
- *   3. CLOSE-ON-FAILED: on a student selling page, Razorpay's `payment.failed` (a UPI timeout included) closes the sheet so the page's
- *      existing rescue (Try again + the parent hand-off) shows at once, instead of the student sitting on Razorpay's error screen.
+ *   3. CLOSE-ON-FAILED: on a student selling page, the SECOND Razorpay `payment.failed` (a UPI timeout included) in one sheet closes
+ *      it so the page's existing rescue (Try again + the parent hand-off) shows. The first failure leaves the sheet open for
+ *      Razorpay's own retry (owner ruling 1 Dec 2026).
  *
  * Nothing here decides money or access: the server's verify / webhook still do. Kill switch: VITE_CHECKOUT_LEAK_DISABLED=1 -> no
  * outcome is sent, nothing is remembered, the sheet is never closed by us (exactly the behaviour before this lane).

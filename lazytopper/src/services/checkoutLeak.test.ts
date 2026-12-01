@@ -136,18 +136,29 @@ describe("instrumentRazorpay - CHECKOUT-LEAK-1", () => {
     return { rz, ondismiss, handler };
   }
 
-  it("on a selling page a failed payment closes the sheet: the caller's ondismiss runs (-> its rescue) and the order is remembered", async () => {
+  it("ONE failure on a selling page: the sheet stays open (Razorpay's own retry); `failed` is recorded and the order remembered", async () => {
     const { rz, ondismiss } = openSheet("/packs");
+    rz.fail.forEach((cb) => cb({ error: { code: "BAD_REQUEST_ERROR" } }));
+    expect(rz.closed).toBe(0);
+    expect(ondismiss).not.toHaveBeenCalled();
+    await vi.waitFor(() => expect(outcomes()).toEqual(["opened", "failed"]));
+    expect(readRecentUnpaidOrder()?.buy).toEqual({ kind: "pack", sku: "pack_cbq", target: "maths" });
+    rz.opts.modal.ondismiss(); // the buyer closes it: the watch ends
+  });
+
+  it("TWO failures in one sheet: it is closed, the caller's ondismiss runs (-> its rescue)", async () => {
+    const { rz, ondismiss } = openSheet("/packs");
+    rz.fail.forEach((cb) => cb({ error: { code: "BAD_REQUEST_ERROR" } }));
     rz.fail.forEach((cb) => cb({ error: { code: "BAD_REQUEST_ERROR" } }));
     expect(rz.closed).toBe(1);
     expect(ondismiss).toHaveBeenCalledTimes(1);
     await vi.waitFor(() => expect(outcomes()).toEqual(["opened", "failed", "dismissed"]));
-    expect(readRecentUnpaidOrder()?.buy).toEqual({ kind: "pack", sku: "pack_cbq", target: "maths" });
   });
 
   it("if Razorpay does not report the close, our ondismiss runs once after the fallback wait", () => {
     vi.useFakeTimers();
     const { rz, ondismiss } = openSheet("/board-pass", { dismissOnClose: false });
+    rz.fail.forEach((cb) => cb({}));
     rz.fail.forEach((cb) => cb({}));
     expect(ondismiss).not.toHaveBeenCalled();
     vi.advanceTimersByTime(FAILED_CLOSE_FALLBACK_MS);
@@ -158,6 +169,7 @@ describe("instrumentRazorpay - CHECKOUT-LEAK-1", () => {
 
   it("off a student selling page (a parent's link page) the sheet stays open for Razorpay's own retry", () => {
     const { rz, ondismiss } = openSheet("/pay");
+    rz.fail.forEach((cb) => cb({}));
     rz.fail.forEach((cb) => cb({}));
     expect(rz.closed).toBe(0);
     expect(ondismiss).not.toHaveBeenCalled();
