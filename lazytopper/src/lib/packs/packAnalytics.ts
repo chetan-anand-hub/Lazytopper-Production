@@ -16,6 +16,11 @@
  *                              { value, currency } (flip with the server's META_PACK_AS_PURCHASE_DISABLED).
  *                              GA4 ALSO gets its recommended `purchase` hit
  *                              (transaction_id, items[item_id = sku]), GA4 only.
+ *   view_item / select_item    TRACK-1A: GA4's recommended ecommerce top-of-funnel steps, GA4 only, with the SAME item ids as
+ *                              begin_checkout / purchase (item_id = sku; the Board Pass is `till_boards`), so GA4's item funnel
+ *                              joins view -> select -> checkout -> purchase. view_item rides on `pack_view` (once per mount) and on
+ *                              the Board Pass / Test Series page views; select_item on a card tap that opens ONE pack. They live in
+ *                              ./ecommerceAnalytics.ts (own module: tests that mock this one are unaffected).
  */
 
 import {
@@ -35,6 +40,7 @@ import {
 import { rememberCheckoutAttempt } from "../../analytics/adSignals";
 import { metaIcAtOrderDisabled } from "../../analytics/metaIcFlag";
 import { priceWithGst } from "../../config/pricing";
+import { ALL_PACK_SKUS, trackPackViewItem } from "./ecommerceAnalytics";
 import { currentInAppPay } from "../../utils/inAppPay";
 import { reportPackSampleSeen, signedInHint } from "./packSampleSeen";
 
@@ -114,6 +120,9 @@ export function trackPackEvent(name: "pack_view" | "pack_download", sku?: PackSk
     const data: Record<string, string> = { ...(sku ? { sku } : {}), ...(where ? { surface: where } : {}) };
     const has = Object.keys(data).length > 0;
     sendAnalyticsHit("event", { name, ...(has ? { data } : {}) }, has ? { ga4: data } : {});
+    // TRACK-1A: the GA4 ecommerce view step, once per pack_view. A pack_view that names its pack is that one item; a shop-level view
+    // lists what the page sells.
+    if (name === "pack_view") trackPackViewItem(sku ? [sku] : where === "cbq-packs" ? ["pack_cbq"] : ALL_PACK_SKUS);
   } catch {
     /* analytics must never break the page */
   }

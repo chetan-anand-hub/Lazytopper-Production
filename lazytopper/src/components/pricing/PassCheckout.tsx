@@ -36,6 +36,7 @@ import {
 } from "../../config/pricing";
 import { BOARD_PASS_BUY_PARAM, BOARD_PASS_BUY_PATH, BOARD_PASS_BUY_VALUE, readBoardPassBuy } from "./boardPassBuy";
 import { predictCbseExamDate } from "../../services/cbseExamDate";
+import { trackBoardPassViewItem } from "../../lib/packs/ecommerceAnalytics";
 import { fetchMyPacks, type BoardPassCredit, type TestSeriesUpgrade } from "../../services/packs";
 import { useMonthPassAvailable } from "./useMonthPassAvailable";
 import PayRescueCard from "../payRescue/PayRescueCard";
@@ -943,6 +944,19 @@ function PassCheckoutConnected({ compact = false }: { compact?: boolean }) {
     hydrated && status.tier === "premium" && Number.isFinite(passEndMs) && passEndMs > Date.now()
       ? (status.passEnd as string)
       : null;
+
+  // TRACK-1A: GA4 `view_item` for the Board Pass card, once per mount, once auth is known and only for someone without a live pass.
+  const viewSent = useRef(false);
+  useEffect(() => {
+    if (viewSent.current || authLoading || activePassEnd) return;
+    viewSent.current = true;
+    try {
+      const d = checkoutEventDetails("till_boards", foundingRateApplies(Date.now(), status.foundingMember));
+      trackBoardPassViewItem({ itemName: d.itemName, valueInr: d.valueInr });
+    } catch {
+      /* analytics must never break the page */
+    }
+  }, [authLoading, activePassEnd, status.foundingMember]);
 
   return (
     <>

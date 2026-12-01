@@ -806,6 +806,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const outboxUid = user && user.uid && !user.isLocalSession && user.uid !== "anonymous" ? user.uid : null;
   useEffect(() => (outboxUid ? startOutboxSync(outboxUid) : undefined), [outboxUid]);
 
+  // TRACK-1A (owner approved 1 Dec 2026): the GA4 user properties `signed_in` / `plan` / `trial_day` - three coarse facts, no id of any kind
+  // (analytics/userProperties.ts). Set once auth is known, again on sign-in / sign-out, and on every cloud-reconciled subscription (a
+  // purchase or a trial start hydrates it). A signed-in student whose subscription is still the unreconciled Basic default gets `plan`
+  // cleared, never guessed. Only a change reaches GA4.
+  const propsUid = user?.uid && !user.isLocalSession ? user.uid : null; // (the lazy module also drops the "anonymous" dev uid)
+  useEffect(() => {
+    if (!firebaseLoaded) return;
+    let cancelled = false;
+    let off: () => void = () => {};
+    // Lazy (the entry chunk has almost no headroom, PERF-3): the logic lives in analytics/userProperties.ts.
+    import("../analytics/userProperties")
+      .then((m) => {
+        if (!cancelled) off = m.syncUserProperties(propsUid);
+      })
+      .catch(() => {
+        /* analytics must never break the page */
+      });
+    return () => {
+      cancelled = true;
+      off();
+    };
+  }, [firebaseLoaded, propsUid]);
+
   // Tear down any live reCAPTCHA widget when the provider unmounts.
   useEffect(() => resetPhone, [resetPhone]);
 
