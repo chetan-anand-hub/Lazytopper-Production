@@ -674,13 +674,16 @@ function startEngaged10(): void {
 
 const KNOWN_TOP_LEVEL = new Set([
   "/", "/welcome", "/browse", "/login", "/sign-up", "/pricing", "/packs", "/board-pass", "/cbq-packs", "/exam-trends", "/practice-hub",
-  "/check-improve", "/check-your-answer", "/for-parents", "/contact", "/cbq-class-10", "/highly-probable",
+  "/check-improve", "/check-your-answer", "/mock-test-class-10", "/question-bank-class-10", "/cbse-marking-scheme-class-10", "/sample-paper-class-10",
+  "/for-parents", "/contact", "/test-series", "/cbq-class-10", "/important-question-of-the-day", "/free-mcq-class-10", "/highly-probable",
   "/ncert-class-10", "/topic-hub", "/me", "/tutor", "/intent", "/practice", "/notes", "/funnel", "/admin",
 ]);
 const STATIC_MULTI_SEGMENT = new Set(["/cbse/class-10", "/practice/worksheets", "/practice/worksheets/ready"]);
 const FAMILY: ReadonlyArray<[RegExp, string]> = [
   [/^\/notes\/[^/]+$/, "/notes/[chapter]"],
   [/^\/cbq-class-10\/[^/]+$/, "/cbq-class-10/[chapter]"],
+  [/^\/important-question-of-the-day\/[^/]+$/, "/important-question-of-the-day/[question]"],
+  [/^\/free-mcq-class-10\/[^/]+$/, "/free-mcq-class-10/[chapter]"],
   [/^\/topic-hub\/[^/]+$/, "/topic-hub/[chapter]"],
   [/^\/topic-hub\/[^/]+\/[^/]+$/, "/topic-hub/[grade]/[subject]"],
   [/^\/topic-hub\/[^/]+\/[^/]+\/[^/]+$/, "/topic-hub/[grade]/[subject]/[topic]"],

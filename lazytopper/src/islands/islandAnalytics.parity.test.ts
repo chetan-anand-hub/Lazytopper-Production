@@ -6,7 +6,8 @@ vi.mock("../services/activityClient", () => ({ recordActivity: vi.fn() }));
 
 import * as real from "../analytics/analytics";
 import { captureVisitSource as realCapture, rememberVisitSourceOnce, resetVisitSourceAttempt } from "../analytics/visitSource";
-import { scrubSpeedEvent as realScrub, speedRouteFor as realRoute } from "../analytics/speedInsights";
+import { KNOWN_TOP_LEVEL, scrubSpeedEvent as realScrub, speedRouteFor as realRoute } from "../analytics/speedInsights";
+import { ISLAND_PATH_PREFIXES } from "./islandConfig";
 import * as island from "./islandAnalytics";
 
 /**
@@ -99,6 +100,18 @@ describe("pure copies match the originals", () => {
       expect(island.speedRouteFor(p || "/")).toBe(realRoute(p || "/"));
       const ev = { url: `${ORIGIN}${p}`, route: "?" };
       expect(island.scrubSpeedEvent(ev)).toEqual(realScrub(ev));
+    }
+  });
+
+  // SPEED-TS-1: the island's route table was a copy that missed /test-series and six other pages added after it, so every island
+  // visit to them reached Speed Insights under route "/[other]" while the app's visits sat under "/test-series" (its score read
+  // 62, the app-boot population alone). Every page the app names, and every advertised island path, must get the SAME route.
+  it("speedRouteFor agrees on every known page and every island path", () => {
+    const paths = new Set<string>([...KNOWN_TOP_LEVEL, ...ISLAND_PATH_PREFIXES.map((p) => (p.endsWith("/") ? `${p}x` : p))]);
+    expect(paths.has("/test-series")).toBe(true);
+    for (const p of paths) {
+      expect(island.speedRouteFor(p)).toBe(realRoute(p));
+      if (KNOWN_TOP_LEVEL.has(p)) expect(island.speedRouteFor(p)).toBe(p);
     }
   });
 
