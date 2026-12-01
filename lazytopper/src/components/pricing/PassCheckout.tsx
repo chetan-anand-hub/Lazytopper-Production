@@ -950,8 +950,12 @@ function PassCheckoutConnected({ compact = false }: { compact?: boolean }) {
   useEffect(() => {
     if (viewSent.current || authLoading || activePassEnd) return;
     viewSent.current = true;
-    const d = checkoutEventDetails("till_boards", foundingRateApplies(Date.now(), status.foundingMember));
-    trackBoardPassViewItem({ itemName: d.itemName, valueInr: d.valueInr });
+    try {
+      const d = checkoutEventDetails("till_boards", foundingRateApplies(Date.now(), status.foundingMember));
+      trackBoardPassViewItem({ itemName: d.itemName, valueInr: d.valueInr });
+    } catch {
+      /* analytics must never break the page */
+    }
   }, [authLoading, activePassEnd, status.foundingMember]);
 
   return (

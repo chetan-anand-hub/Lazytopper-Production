@@ -78,8 +78,9 @@ export function sendUserProperties(props: Ga4UserProperties): void {
  * What AuthProvider calls (through a lazy import, so none of this is in the entry chunk): report the state for `uid` (null = signed out),
  * and, for a signed-in student, again on every cloud-reconciled subscription. Returns the unsubscribe. Never throws.
  */
-export function syncUserProperties(uid: string | null): () => void {
+export function syncUserProperties(rawUid: string | null): () => void {
   try {
+    const uid = rawUid && rawUid !== "anonymous" ? rawUid : null;
     if (!uid) {
       sendUserProperties(userPropertiesFor(false, null));
       return () => {};

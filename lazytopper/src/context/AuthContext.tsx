@@ -810,7 +810,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // (analytics/userProperties.ts). Set once auth is known, again on sign-in / sign-out, and on every cloud-reconciled subscription (a
   // purchase or a trial start hydrates it). A signed-in student whose subscription is still the unreconciled Basic default gets `plan`
   // cleared, never guessed. Only a change reaches GA4.
-  const propsUid = firebaseLoaded && user && user.uid && !user.isLocalSession && user.uid !== "anonymous" ? user.uid : null;
+  const propsUid = user?.uid && !user.isLocalSession ? user.uid : null; // (the lazy module also drops the "anonymous" dev uid)
   useEffect(() => {
     if (!firebaseLoaded) return;
     let cancelled = false;
