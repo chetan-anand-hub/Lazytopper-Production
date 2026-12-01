@@ -929,6 +929,7 @@
     "src/pages/FullMockPage.tsUxScore.test.tsx",
     "src/pages/FullMockPage.tutorReturn.test.tsx",
     "src/pages/FullMockPage.uploadParam.test.tsx",
+    "src/pages/FunnelPage.test.tsx",
     "src/pages/HighlyProbableQuestions.mathNotes.test.tsx",
     "src/pages/HighlyProbableQuestions.offers.test.tsx",
     "src/pages/HighlyProbableQuestions.seo.test.tsx",
