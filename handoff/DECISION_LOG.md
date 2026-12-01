@@ -1,3 +1,15 @@
+## 2026-12-01 (daily; covers IST merges 1 Dec 18:15 to 22:26, i.e. 12:45 to 16:56 UTC 1 Dec; written 1 Dec night IST) - #1952 - #1954 - #1950 - #1953 - #1957 - #1951 - #1955 - #1956 - #1958 - #1949: DECISIONS AND RULINGS
+
+> **SCOPE.** No D number is minted. **[owner]** rulings; the rest **[coordinator]**.
+
+- [coordinator] PERF-3 entry budget raised +400 B gz (170,627 to 171,027), shared by `#1951` CLICKID-1 and `#1949` CHECKOUT-LEAK-1, with a ledger line in `perf3_entry_chunk_acceptance.mjs`. Reason: marketing priority; click-id capture and checkout-leak instrumentation are worth more now than the bytes. `[FU-PERF3-TRIM-400]` wins them back.
+- [owner] The Razorpay sheet closes on the 2nd payment failure, not the 1st (`#1949`). Reason: after the 1st failure Razorpay's own in-sheet retry should stay available; after the 2nd, the student is better served by the page's rescue (parent hand-off).
+- [owner] Per-student approximate city is kept, with exactly one privacy-page line (`#1956`). Reason: ruled after a DPDP / minors pushback; the city is approximate, admin-only, in the student's export and erased with the account. No IP is stored.
+- [coordinator] `approxCities` rows are deleted after 365 days unseen. Reason: a bounded retention period instead of keeping rows forever; a cofounder call that the owner may change.
+- [coordinator] Dependabot `#1948` converted to draft. Reason: it held the Lane Overlap block on `#1949`. It must be rebased and re-reviewed before it is made ready.
+- [coordinator] Buyer areas suppress cells under 3 buyers (`#1953`). Reason (the PR's design): an area with one or two buyers could point to a single student.
+
+
 ## 2026-11-30b (daily, second block; covers IST merges 30 Nov 19:00 to 22:00, i.e. 13:30 to 16:30 UTC 30 Nov; written 30 Nov night IST) - #1940 - #1941 - #1942 - #1944 - #1943 - #1945 - #1946: DECISIONS AND RULINGS
 
 > **SCOPE.** No D number is minted. **[owner]** rulings with IST time; the rest **[coordinator]**.
