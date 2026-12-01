@@ -1628,3 +1628,46 @@ test('META-IC-1 · a parent pass order and a parent pack order each fire ONE ord
     assert.equal(captures(srv).length, 1);
   });
 }
+
+/* ── CLICKID-1: the CHILD's ad click is kept on the link at mint and copied onto the PARENT's order (another device) ── */
+test('CLICKID-1 · mint stores the child\'s adClick on the link; the parent order carries it (the parent body cannot replace it)', async (t) => {
+  const CHILD = 'Cj0KCQiA-child_click_ID1';
+  const srv = await startRoutes();
+  t.after(srv.close);
+  const r = await request(srv.port, PARENT_LINK_PATH, { body: { adClick: { gclid: CHILD, clickAt: NOW - 1000, junk: 1 } }, headers: asUid('child1') });
+  assert.equal(r.status, 200, r.text);
+  const linkId = crypto.createHash('sha256').update(r.json.token).digest('hex');
+  const link = srv.db.read(`parentPayLinks/${linkId}`);
+  assert.equal(link.adClick.gclid, CHILD);
+  assert.equal(link.adClick.junk, undefined);
+  const o = await parentOrder(srv, r.json.token, 'month', { adClick: { gclid: 'Cj0KCQiA-PARENT_device_1' } }, asUid('parentOwnAccount'));
+  assert.equal(o.status, 200, o.text);
+  const order = srv.db.read(`payOrders/${o.json.orderId}`);
+  assert.equal(order.adClick.gclid, CHILD);
+  assert.equal(order.adClick.clickAt.getTime(), NOW - 1000);
+  assert.equal(order.adClick.expiresAt.getTime(), NOW + 90 * 86400000);
+  // a link minted WITHOUT a click: the order keeps the parent's own valid click, else nothing
+  const { token } = await mint(srv);
+  const own = await parentOrder(srv, token, 'month', { adClick: { gclid: 'Cj0KCQiA-PARENT_device_1' } });
+  assert.equal(srv.db.read(`payOrders/${own.json.orderId}`).adClick.gclid, 'Cj0KCQiA-PARENT_device_1');
+  const none = await parentOrder(srv, token, 'month', {});
+  assert.equal(srv.db.read(`payOrders/${none.json.orderId}`).adClick, undefined);
+});
+
+test('CLICKID-1 · a PACK link carries the child\'s click too; kill switch -> neither link nor order stores it', async (t) => {
+  const CHILD = 'Cj0KCQiA-child_pack_ID12';
+  const srv = await startRoutes({ env: ENV_PACKS });
+  t.after(srv.close);
+  const m = await request(srv.port, PARENT_LINK_PATH, { body: { pack: { sku: 'pack_cbq', target: 'maths' }, adClick: { gclid: CHILD } }, headers: asUid('child1') });
+  assert.equal(m.status, 200, m.text);
+  const o = await request(srv.port, PARENT_ORDER_PATH, { body: { token: m.json.token, product: 'pack' } });
+  assert.equal(o.status, 200, o.text);
+  assert.equal(srv.db.read(`payOrders/${o.json.orderId}`).adClick.gclid, CHILD);
+  const off = await startRoutes({ env: { ...ENV_PACKS, AD_CLICK_IDS_DISABLED: '1' } });
+  t.after(off.close);
+  const m2 = await request(off.port, PARENT_LINK_PATH, { body: { pack: { sku: 'pack_cbq', target: 'maths' }, adClick: { gclid: CHILD } }, headers: asUid('child1') });
+  const linkId = crypto.createHash('sha256').update(m2.json.token).digest('hex');
+  assert.equal(off.db.read(`parentPayLinks/${linkId}`).adClick, undefined);
+  const o2 = await request(off.port, PARENT_ORDER_PATH, { body: { token: m2.json.token, product: 'pack' } });
+  assert.equal(off.db.read(`payOrders/${o2.json.orderId}`).adClick, undefined);
+});

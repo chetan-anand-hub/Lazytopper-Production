@@ -41,6 +41,8 @@ const { sanitiseOrderSource } = require('../services/orderSource.cjs'); // ORDER
 const { movePackOrder, MoveError } = require('../services/adminMovePurchase.cjs');
 const { mergeAccount, retireAccount } = require('../services/adminMergeAccount.cjs');
 const { resolveAccount, describeAccount, pendingParentLinks } = require('../services/adminMergeReal.cjs'); // ADMIN-MERGE-REAL-1
+// CLICKID-1: the Google Ads offline click-conversion export.
+const { readStoredAdClick, buildConversionCsv } = require('../services/adClick.cjs');
 
 /**
  * GST-EXCL-1 - an order created at/after the GST cut-off (00:00 IST 7 Nov 2026) stores its breakup; the admin rows carry base and GST
@@ -84,6 +86,15 @@ const PREMIUM_TYPES = Object.freeze(['month', 'till_boards']);
 const { ALERT_AFTER_MS } = require('../services/unclaimedOrders.cjs');
 const GUEST_MONEY_STATUSES = Object.freeze([GUEST_STATUS.paidUnclaimed, 'erased_unclaimed', GUEST_STATUS.claimed]);
 const GUEST_PAYER = 'guest';
+/** CLICKID-1: the export's window and read caps. Google Ads accepts clicks up to 90 days old. */
+const CLICK_EXPORT_MAX_DAYS = 90;
+const CLICK_EXPORT_READ_CAP = 2000;
+const CLICK_EXPORT_FORMATS = Object.freeze(['legacy', 'datamanager']);
+/** Statuses whose money arrived: a granted order, or a guest payment waiting for / in its claim (erased_unclaimed is left out). */
+const CLICK_EXPORT_GUEST_STATUSES = Object.freeze([GUEST_STATUS.paidUnclaimed, GUEST_STATUS.claimed]);
+/** An order flagged any of these is not a conversion (packCredit.cjs EXCLUDING_FLAGS). */
+const CLICK_EXPORT_EXCLUDING_FLAGS = Object.freeze(['refunded', 'duplicate', 'revoked']);
+const DATE_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 const msOf = (v) => (v instanceof Date ? v.getTime() : v && typeof v.toMillis === 'function' ? v.toMillis() : typeof v === 'number' && Number.isFinite(v) ? v : null);
 
@@ -642,7 +653,89 @@ function createAdminPurchasesRoutes(deps = {}) {
       return send(res, 500, { ok: false, error: 'Could not merge the accounts' });
     }
   }
-  return { list, move, merge, mergeReal };
+  /**
+   * CLICKID-1 - GET /api/admin/purchases/click-conversions?from=YYYY-MM-DD&to=YYYY-MM-DD[&format=legacy|datamanager]
+   * ADMIN-ONLY (the same gate, FIRST). A CSV of PAID orders that carry a Google click id, for Google Ads "Import conversions
+   * from clicks". Dates are IST days, inclusive, at most 90 days; default the last 7 IST days. Conversion time = when the money
+   * arrived (guestPaidAt for a guest order, else paidAt); value = the amount actually charged (GST-inclusive, rupees).
+   * Left out, the same way as the Purchases totals: admin / TEST_ACCOUNT_EMAILS accounts (uid, payerUid, guest email), erased
+   * accounts, refunded / duplicate / revoked orders, kind 'other', expired or purged click ids. READ-ONLY: nothing is written,
+   * nothing is sent to Google from here; the owner uploads the file. Conversion name: env GOOGLE_ADS_OFFLINE_CONVERSION_NAME.
+   */
+  async function clickConversions(req, res) {
+    if (!(await gate(req, res))) return;
+    const env = deps.env || process.env;
+    const query = new URL(String(req.url || ''), 'http://local').searchParams;
+    const nowMs = now();
+    const today = istDayKey(nowMs);
+    const fromKey = query.get('from') || addIstDays(today, -6);
+    const toKey = query.get('to') || today;
+    const format = query.get('format') || 'legacy';
+    if (!DATE_KEY_RE.test(fromKey) || !DATE_KEY_RE.test(toKey)) return send(res, 400, { ok: false, error: 'from and to must be YYYY-MM-DD' });
+    if (!CLICK_EXPORT_FORMATS.includes(format)) return send(res, 400, { ok: false, error: 'format must be legacy or datamanager' });
+    const fromMs = istDayStartMs(fromKey);
+    const toMs = istDayStartMs(toKey) + 86400000; // NaN for an impossible date, refused below
+    if (!Number.isFinite(fromMs) || !Number.isFinite(toMs) || toMs <= fromMs || toMs - fromMs > CLICK_EXPORT_MAX_DAYS * 86400000) {
+      return send(res, 400, { ok: false, error: `from must not be after to, at most ${CLICK_EXPORT_MAX_DAYS} days` });
+    }
+    try {
+      const admins = await flaggedUids();
+      const docs = [];
+      // A granted order: paidAt is the grant time (for a claimed guest order the claim, which is never before the money).
+      const paidSnap = await adminFirestore.collection(PAY_ORDERS_COLLECTION).where('paidAt', '>=', new Date(fromMs)).limit(CLICK_EXPORT_READ_CAP).get();
+      paidSnap.forEach((d) => docs.push(d));
+      let truncated = paidSnap.size >= CLICK_EXPORT_READ_CAP;
+      for (const status of CLICK_EXPORT_GUEST_STATUSES) {
+        const snap = await adminFirestore.collection(PAY_ORDERS_COLLECTION).where('status', '==', status).limit(CLICK_EXPORT_READ_CAP).get();
+        if (snap.size >= CLICK_EXPORT_READ_CAP) truncated = true;
+        snap.forEach((d) => docs.push(d));
+      }
+      const seen = new Set();
+      const rows = [];
+      for (const d of docs) {
+        if (seen.has(d.id)) continue;
+        seen.add(d.id);
+        const v = d.data() || {};
+        const isGuest = v.payer === GUEST_PAYER;
+        if (v.status === 'paid') {
+          if (typeof v.uid !== 'string' || !v.uid) continue;
+        } else if (!(isGuest && CLICK_EXPORT_GUEST_STATUSES.includes(v.status))) continue;
+        if (typeof v.paymentId !== 'string' || !v.paymentId) continue;
+        if (v.uid === 'erased' || CLICK_EXPORT_EXCLUDING_FLAGS.some((f) => v[f] === true)) continue;
+        if ((typeof v.uid === 'string' && admins.has(v.uid)) || (typeof v.payerUid === 'string' && admins.has(v.payerUid)) || isTestGuestEmail(admins, v)) continue;
+        if (kindOf(v.passType) === 'other' || !Number.isFinite(v.amountPaise) || v.amountPaise <= 0) continue;
+        const conversionMs = (isGuest ? msOf(v.guestPaidAt) : null) ?? msOf(v.paidAt);
+        if (conversionMs === null || conversionMs < fromMs || conversionMs >= toMs) continue;
+        const ids = readStoredAdClick(v.adClick, nowMs);
+        if (!ids) continue;
+        rows.push({ ids, conversionMs, valueInr: v.amountPaise / 100 });
+      }
+      rows.sort((a, b) => a.conversionMs - b.conversionMs);
+      const conversionName = String((env && env.GOOGLE_ADS_OFFLINE_CONVERSION_NAME) || '').trim() || 'Offline purchase';
+      const out = buildConversionCsv(rows, { conversionName, format });
+      const body = Buffer.from(out.csv, 'utf8');
+      res.writeHead(200, {
+        'Content-Type': 'text/csv; charset=utf-8',
+        'Content-Disposition': `attachment; filename="google-ads-click-conversions-${format}-${fromKey}-to-${toKey}.csv"`,
+        'Content-Length': String(body.length),
+        'Cache-Control': 'no-store',
+        'X-Conversion-Rows': String(out.rows),
+        'X-Skipped-Braid-Only': String(out.skipped),
+        'X-Read-Truncated': truncated ? '1' : '0',
+      });
+      return res.end(body);
+    } catch (e) {
+      console.error('[admin-click-conversions] failed:', (e && e.code) || 'error');
+      return send(res, 500, { ok: false, error: 'Could not build the export' });
+    }
+  }
+  return { list, move, merge, mergeReal, clickConversions };
+}
+
+let mountedClick = null;
+function handleAdminClickConversions(req, res, deps) {
+  if (!mountedClick) mountedClick = createAdminPurchasesRoutes(deps);
+  return mountedClick.clickConversions(req, res);
 }
 
 let mounted = null;
@@ -670,4 +763,4 @@ function handleAdminMergeReal(req, res, deps) {
 }
 
 // BUYER-GEO-1: adminUidSet / testEmailSet are also exported so adminBuyerAreas.cjs excludes exactly the same admin + test accounts.
-module.exports = { createAdminPurchasesRoutes, handleAdminPurchases, handleAdminMovePurchase, handleAdminMergeAccount, handleAdminMergeReal, DUPLICATE_FLAG, adminUidSet, testEmailSet };
+module.exports = { createAdminPurchasesRoutes, handleAdminPurchases, handleAdminClickConversions, CLICK_CONVERSIONS_PATH: '/api/admin/purchases/click-conversions', handleAdminMovePurchase, handleAdminMergeAccount, handleAdminMergeReal, DUPLICATE_FLAG, adminUidSet, testEmailSet };

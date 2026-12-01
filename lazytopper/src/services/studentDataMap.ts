@@ -472,7 +472,9 @@ export const STUDENT_DATA_MAP: readonly StudentDataLocation[] = [
     holds:
       "★ Checkout orders keyed by the Razorpay order id, with the student's `uid` as a " +
       "FIELD: pass type, amount in paise, offer, status (created / paid), payment id and " +
-      "timestamps. No card or bank details — those never reach LazyTopper.",
+      "timestamps. No card or bank details — those never reach LazyTopper. CLICKID-1: when the buyer arrived from a " +
+      "Google ad, `adClick` holds that ad's click id (gclid / gbraid / wbraid) and when it landed, set to null 90 days " +
+      "after the order (a daily sweep, server/services/adClick.cjs).",
     mechanism: "admin-sdk-required",
     exportable: true,
     onErase: "anonymise-uid",
@@ -1009,6 +1011,10 @@ export const STUDENT_DATA_MAP: readonly StudentDataLocation[] = [
       "ORDER-SOURCE-1: plus, in THIS TAB's sessionStorage, `lazytopper.orderSource` (the same coarse visit source as " +
       "`lazytopper.visitSource`, kept after sign-up so an order can say where the buyer came from; never a click-id value, a " +
       "query string, a full URL or the uid; ends with the tab; sent only inside an order-create request to our own server). " +
+      "CLICKID-1: plus localStorage `lazytopper.adClick` (the Google Ads click id(s) of the latest ad click that brought " +
+      "this device here - gclid / gbraid / wbraid values only - and when it landed; kept 7 days; never a phone number, email " +
+      "or the uid; sent only inside an order-create or parent-link request to our own server, which keeps it with the order " +
+      "for 90 days so paid ads can be measured). " +
       "PAY-PHONE-1: plus localStorage `lazytopper.packNameSkipped.<tag>` (the single character 1 once a phone-only " +
       "account skipped the \"Student's name for your PDFs\" question in My packs, so it is not asked again on this device; " +
       "<tag> is an 8-hex hash of the uid, never the uid; never a name, never pack state). " +

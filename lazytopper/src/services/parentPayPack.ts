@@ -9,7 +9,7 @@
  * figure), names the one pack the link carries, and says nothing about the Board Pass or "Premium". No proof line: the
  * proof is about answers checked, which a PDF pack does not do.
  */
-import { orderSourceFields } from "../analytics/visitSource";
+import { adClickFields, orderSourceFields } from "../analytics/visitSource";
 import { adSignalFields, metaIcAfterOrder } from "../analytics/adSignals";
 import { formatInr, foundingOfferOpen } from "../config/pricing";
 import { BOARD_CHAPTER_KEYS, chapterUnit } from "../config/syllabusUnits2026-27";
@@ -81,7 +81,7 @@ export function readPack(v: unknown): ParentPackRef | undefined {
  * on the link. The server's echoed pack (sku AND target - the Bundle's is "all") must match, or no message can quote a price.
  */
 export async function mintParentPackLink(pack: { sku: PackSku; target?: string }): Promise<MintedParentLink> {
-  const json = await postJson(PARENT_LINK_ENDPOINT, { pack: { sku: pack.sku, ...(pack.target ? { target: pack.target } : {}) } }, await childAuthHeaders());
+  const json = await postJson(PARENT_LINK_ENDPOINT, { pack: { sku: pack.sku, ...(pack.target ? { target: pack.target } : {}) }, ...adClickFields() }, await childAuthHeaders()); // CLICKID-1: the child's ad click rides on the link
   if (typeof json.token !== "string" || !PARENT_TOKEN_PATTERN.test(json.token) || typeof json.expiresAt !== "string") {
     throw new ParentLinkError("failed");
   }
