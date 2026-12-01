@@ -152,7 +152,7 @@ import {
 import ResultsScorecard, { revealGradedSheet } from "../components/results/ResultsScorecard";
 import { useDetailLock } from "../components/results/useDetailLock";
 import { downloadStoredPaperGradedSheet, hasStoredPaperSheet } from "../services/storedPaperGradedSheet";
-import { exportWorksheetPdf, exportGradedWorksheetPdf } from "../components/worksheet/worksheetPdfExport";
+import { exportWorksheetPdf, exportGradedWorksheetPdf, PDF_EXPORT_FAILED_LINE } from "../components/worksheet/worksheetPdfExport";
 import { GRADED_SHEET_KIND } from "../components/worksheet/WorksheetGradedPrintDoc";
 import { buildDesktopWorksheetPath } from "../lib/desktop/navigation";
 import { formatScoreNumber } from "../components/results/scoreNumber";
@@ -723,6 +723,8 @@ export default function FullMockPage() {
   const [downloadedNote, setDownloadedNote] = useState<{ code: string; name: string } | null>(null);
   const [pickSnap, setPickSnap] = useState<FullMockPaperSnapshot | null>(null);
   const [paperNotice, setPaperNotice] = useState<string | null>(null);
+  // PDF-BANDS-1: a PDF that could not be made says so (was a silent catch: the student saw nothing, or an empty file).
+  const [pdfError, setPdfError] = useState<string | null>(null);
   const downloadedRef = useRef(false);
   const [reopen, setReopen] = useState<{
     record: SessionRecord;
@@ -757,10 +759,11 @@ export default function FullMockPage() {
   const downloadReopenSheet = useCallback(async () => {
     if (!reopen || reopenDownloading) return;
     setReopenDownloading(true);
+    setPdfError(null);
     try {
       await downloadStoredPaperGradedSheet(reopen.record, reopen.response);
     } catch {
-      /* best-effort, as the live download */
+      setPdfError(PDF_EXPORT_FAILED_LINE); // PDF-BANDS-1, as the live download
     } finally {
       setReopenDownloading(false);
     }
@@ -1663,12 +1666,15 @@ export default function FullMockPage() {
       return;
     }
     setDownloading(true); // busy BEFORE the guard: it can take a moment, and a second tap must do nothing
+    setPdfError(null);
     if (!(await guardDownload("full-mock", paperForExport.worksheetId, { subject: sessionSubject }))) {
       setDownloading(false);
       return;
     }
+    let exported = false;
     try {
       await exportWorksheetPdf(paperForExport, "questions", codeForExport);
+      exported = true;
       recordServed(servedOwnerId, {
         surface: "full-mock",
         scope: sessionSubject,
@@ -1719,7 +1725,8 @@ export default function FullMockPage() {
         }
       }
     } catch {
-      /* best-effort */
+      // PDF-BANDS-1: honest, never a silent no-op (the bookkeeping after a saved PDF stays best-effort)
+      if (!exported) setPdfError(PDF_EXPORT_FAILED_LINE);
     } finally {
       setDownloading(false);
     }
@@ -1824,6 +1831,7 @@ export default function FullMockPage() {
   const downloadSolution = useCallback(async () => {
     if (!paperForExport || downloading || !seriesDownloadAccess) return;
     setDownloading(true);
+    setPdfError(null);
     if (!(await guardDownload("full-mock", paperForExport.worksheetId, { subject: sessionSubject }))) {
       setDownloading(false);
       return;
@@ -1831,7 +1839,7 @@ export default function FullMockPage() {
     try {
       await exportWorksheetPdf(paperForExport, "answers", codeForExport);
     } catch {
-      /* best-effort */
+      setPdfError(PDF_EXPORT_FAILED_LINE); // PDF-BANDS-1: honest, never a silent no-op
     } finally {
       setDownloading(false);
     }
@@ -1847,6 +1855,7 @@ export default function FullMockPage() {
     const a = activeRef.current;
     if (!a || !fullResponse || downloading || !gradedSheetOpen) return;
     setDownloading(true);
+    setPdfError(null);
     try {
       await exportGradedWorksheetPdf({
         ws: a.paper,
@@ -1858,7 +1867,7 @@ export default function FullMockPage() {
         gradedAt: fullGradedAtRef.current,
       });
     } catch {
-      /* best-effort */
+      setPdfError(PDF_EXPORT_FAILED_LINE); // PDF-BANDS-1: honest, never a silent no-op
     } finally {
       setDownloading(false);
     }
@@ -2294,6 +2303,12 @@ export default function FullMockPage() {
                       )}
                       {seriesDownloadAccess && !hideDownloadChip && <LimitChip />}
                     </div>
+                    {pdfError && (
+                      <div className="lt-ct__honest" role="alert" data-testid="pdf-error">
+                        <span>·</span>
+                        <span>{pdfError}</span>
+                      </div>
+                    )}
                     {/* TS-THEMES-1: on a focus set the free-test note shows only when its written answers WILL be marked (no "MCQs marked free"
                         line on a paper with no MCQs); otherwise starting it shows the upgrade card below. */}
                     {isSignedIn && !seriesPaperAccess && !seriesAccess.checking && freeTestPaperKey !== null && countTestsTaken(records) < FREE_TESTS_ALLOWED && (!focusActive || freeWritten) && <FreeTestNote written={freeWritten} />}
@@ -2788,6 +2803,12 @@ export default function FullMockPage() {
                   </button>
                   )}
                 </div>
+                {pdfError && (
+                  <div className="lt-ct__honest" role="alert" data-testid="pdf-error">
+                    <span>·</span>
+                    <span>{pdfError}</span>
+                  </div>
+                )}
                 <div className="lt-ct__honest">
                   <span>·</span>
                   <span>

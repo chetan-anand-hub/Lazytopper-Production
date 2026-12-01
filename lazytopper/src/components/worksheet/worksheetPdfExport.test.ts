@@ -84,7 +84,17 @@ vi.mock("html2canvas", () => ({
   },
 }));
 
-import { exportWorksheetPdf } from "./worksheetPdfExport";
+import {
+  exportWorksheetPdf,
+  pageGeometry,
+  planBands,
+  scaleToFit,
+  captureFits,
+  CAPTURE_MAX_AREA,
+  CAPTURE_MAX_SIDE,
+  PdfBlankCaptureError,
+} from "./worksheetPdfExport";
+import { planSlices } from "./worksheetPagination";
 
 const ws: PersistedWorksheet = {
   worksheetId: "ws-test",
@@ -182,5 +192,172 @@ describe("exportWorksheetPdf — real file download (Option B)", () => {
     const before = document.body.childElementCount;
     await exportWorksheetPdf(ws, "questions");
     expect(document.body.childElementCount).toBe(before);
+  });
+});
+
+// PDF-BANDS-1 (owner, 1 Dec 2026) - a long sheet (a 38-question Full Mock graded sheet) came out with an EMPTY body: the whole
+// document was captured in ONE canvas, past the browser's canvas cap (iOS ~16.7M px area; 32,767 px a side), and the browser hands
+// back an unpainted canvas without an error. A host 20,000 CSS px tall is ~2.6x past that budget at the 2x raster scale.
+describe("PDF-BANDS-1 - a long document is captured in page bands inside the canvas budget", () => {
+  const HOST_W = 760;
+  const IMG_W = 210 - 12 * 2; // PAGE_W - 2 * MARGIN_X (mm)
+
+  /** Make the offscreen host (and only it) report a laid-out height of `hostH` CSS px; every other box is 0-sized. */
+  function hostHeight(hostH: number) {
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (this: HTMLElement) {
+      const isHost = this.getAttribute("aria-hidden") === "true" && this.style.width === `${HOST_W}px`;
+      const h = isHost ? hostH : 0;
+      return { top: 0, left: 0, right: isHost ? HOST_W : 0, bottom: h, width: isHost ? HOST_W : 0, height: h, x: 0, y: 0, toJSON: () => ({}) } as DOMRect;
+    });
+  }
+
+  /** html2canvas as the real one sizes its canvas: floor(width * scale) x floor(height * scale), height = crop or the host's. */
+  function realSizedCanvas(hostH: number, painted = true) {
+    html2canvasMock.mockImplementation(async (_el: HTMLElement, o: { scale: number; height?: number }) => {
+      const width = Math.floor(HOST_W * o.scale);
+      const height = Math.floor((o.height ?? Math.ceil(hostH)) * o.scale);
+      return {
+        width,
+        height,
+        toDataURL: () => "data:image/jpeg;base64,AAA",
+        // a real canvas: html2canvas paints the white background (alpha 255); a refused one reads back transparent
+        getContext: () => ({ getImageData: () => ({ data: new Uint8ClampedArray([255, 255, 255, painted ? 255 : 0]) }) }),
+      };
+    });
+  }
+
+  /** The cuts the single-capture path makes on a full raster of `fullH` px (no atoms in these docs). */
+  function plannedPages(fullH: number): number {
+    const g = pageGeometry({});
+    const pxPerMm = (HOST_W * 2) / IMG_W;
+    return planSlices([], fullH, Math.max(1, Math.floor((297 - g.top - g.footerH) * pxPerMm))).length;
+  }
+
+  it("never asks html2canvas for more than the area / side budget, and makes one body page per planned slice", async () => {
+    hostHeight(20000);
+    realSizedCanvas(20000);
+    await exportWorksheetPdf(ws, "questions");
+
+    const calls = html2canvasMock.mock.calls as Array<[HTMLElement, { scale: number; y?: number; height?: number }]>;
+    expect(calls.length).toBeGreaterThan(1); // banded, not one whole capture
+    for (const [, o] of calls) {
+      expect(o.height).toBeDefined(); // every body capture is a crop, never the whole 20,000 px host
+      const w = Math.floor(HOST_W * o.scale);
+      const h = Math.floor((o.height as number) * o.scale);
+      expect(w * h).toBeLessThanOrEqual(CAPTURE_MAX_AREA);
+      expect(Math.max(w, h)).toBeLessThanOrEqual(CAPTURE_MAX_SIDE);
+      expect(o.scale).toBe(2); // whole pages fit at the normal 2x scale: no quality was given up
+    }
+    // the bands tile the document top to bottom, with no gap and no overlap
+    let y = 0;
+    for (const [, o] of calls) {
+      expect(o.y).toBeCloseTo(y, 6);
+      y += o.height as number;
+    }
+    expect(y).toBeCloseTo(20000, 6);
+
+    const expected = plannedPages(40000);
+    expect(expected).toBeGreaterThan(10);
+    expect(addImageMock).toHaveBeenCalledTimes(expected);
+    expect(addPageMock).toHaveBeenCalledTimes(expected - 1);
+    expect(saveMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("lays out the long document's pages exactly as the one-capture path would (same page heights)", async () => {
+    hostHeight(20000);
+    realSizedCanvas(20000);
+    await exportWorksheetPdf(ws, "questions");
+    const banded = addImageMock.mock.calls.map((c) => c[5] as number);
+
+    // the old path: one 1520 x 40000 raster (what html2canvas returns where the browser allows it), host height unmeasured
+    vi.restoreAllMocks();
+    addImageMock.mockClear();
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({ fillStyle: "", fillRect: vi.fn(), drawImage: vi.fn() } as unknown as CanvasRenderingContext2D);
+    vi.spyOn(HTMLCanvasElement.prototype, "toDataURL").mockReturnValue("data:image/jpeg;base64,AAA");
+    html2canvasMock.mockReset();
+    html2canvasMock.mockResolvedValue({ width: 1520, height: 40000, toDataURL: () => "data:image/jpeg;base64,AAA" });
+    await exportWorksheetPdf(ws, "questions");
+    const single = addImageMock.mock.calls.map((c) => c[5] as number);
+    expect(banded).toEqual(single);
+  });
+
+  it("an ordinary short document is still captured ONCE, whole, with the same page count as before", async () => {
+    hostHeight(3000); // 1520 x 6000 = 9.1M px: inside the budget
+    realSizedCanvas(3000);
+    await exportWorksheetPdf(ws, "questions");
+    expect(html2canvasMock).toHaveBeenCalledTimes(1);
+    const [, o] = html2canvasMock.mock.calls[0] as [HTMLElement, { y?: number; height?: number }];
+    expect(o.y).toBeUndefined();
+    expect(o.height).toBeUndefined();
+    expect(addImageMock).toHaveBeenCalledTimes(plannedPages(6000));
+  });
+
+  it("a band that comes back blank throws a clear error and saves NO PDF", async () => {
+    hostHeight(20000);
+    realSizedCanvas(20000, false);
+    await expect(exportWorksheetPdf(ws, "questions")).rejects.toBeInstanceOf(PdfBlankCaptureError);
+    expect(saveMock).not.toHaveBeenCalled();
+  });
+
+  it("a 0-sized capture (short document too) throws instead of saving an empty PDF", async () => {
+    html2canvasMock.mockResolvedValue({ width: 0, height: 0, toDataURL: () => "data:," });
+    await expect(exportWorksheetPdf(ws, "questions")).rejects.toThrow(/pdf_blank_capture/);
+    expect(saveMock).not.toHaveBeenCalled();
+  });
+
+  it("a page canvas with no 2d context (device out of canvas memory) throws instead of adding an empty page", async () => {
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+    await expect(exportWorksheetPdf(ws, "questions")).rejects.toBeInstanceOf(PdfBlankCaptureError);
+    expect(saveMock).not.toHaveBeenCalled();
+  });
+
+  it("planBands groups whole pages under the budget and gives an over-budget page a band of its own", () => {
+    // 1520 px wide: at most floor(16e6 / 1520) = 10526 px tall per band
+    expect(planBands([0, 4000, 8000, 12000, 16000], 1520)).toEqual([
+      { from: 0, to: 2 },
+      { from: 2, to: 4 },
+    ]);
+    expect(planBands([0, 30000, 31000], 1520)).toEqual([
+      { from: 0, to: 1 },
+      { from: 1, to: 2 },
+    ]);
+  });
+
+  it("scaleToFit lowers the scale of a band that would still exceed the budget, and only then", () => {
+    expect(scaleToFit(760, 3000, 2)).toBe(2);
+    const s = scaleToFit(760, 15000, 2); // one page taller than the budget allows at 2x
+    expect(s).toBeLessThan(2);
+    expect(captureFits(760, 15000, s)).toBe(true);
+    expect(captureFits(760, 15000, 2)).toBe(false);
+  });
+
+  // Live evidence (coordinator, 1 Dec): a student's FM-S-03 graded sheet on desktop Edge was 38 pages, ~40,800 CSS px tall =
+  // 81,600 px at 2x, past Chromium's 32,767 px per side; every body page was the same all-white image. Desktop fails too.
+  it("a ~42,000 CSS px sheet (a long Full Mock) is captured in bands, every band canvas released after use", async () => {
+    hostHeight(42000);
+    const made: Array<{ width: number; height: number }> = [];
+    html2canvasMock.mockImplementation(async (_el: HTMLElement, o: { scale: number; height?: number }) => {
+      const c = {
+        width: Math.floor(HOST_W * o.scale),
+        height: Math.floor((o.height ?? 42000) * o.scale),
+        toDataURL: () => "data:image/jpeg;base64,AAA",
+        getContext: () => ({ getImageData: () => ({ data: new Uint8ClampedArray([255, 255, 255, 255]) }) }),
+      };
+      made.push(c);
+      return c;
+    });
+    await exportWorksheetPdf(ws, "questions");
+    const calls = html2canvasMock.mock.calls as Array<[HTMLElement, { scale: number; height?: number }]>;
+    expect(calls.length).toBeGreaterThanOrEqual(8); // 84,000 px of raster / at most 10,526 px a band
+    for (const [, o] of calls) {
+      const h = Math.floor((o.height as number) * o.scale);
+      expect(Math.floor(HOST_W * o.scale) * h).toBeLessThanOrEqual(CAPTURE_MAX_AREA);
+      expect(h).toBeLessThanOrEqual(CAPTURE_MAX_SIDE);
+    }
+    expect(addImageMock).toHaveBeenCalledTimes(plannedPages(84000));
+    expect(plannedPages(84000)).toBeGreaterThanOrEqual(38);
+    // memory: no band raster is left alive once its pages are in the PDF
+    for (const c of made) expect([c.width, c.height]).toEqual([0, 0]);
+    expect(saveMock).toHaveBeenCalledTimes(1);
   });
 });
