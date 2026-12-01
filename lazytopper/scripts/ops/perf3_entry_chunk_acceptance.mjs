@@ -60,9 +60,15 @@ export const FIRESTORE_MARKERS = ["firestore.googleapis.com", "webchannel"];
  *  2026-11-07 SPEED-CHUNKS-1: TIGHTENED 249,110 -> 155,116 (budget 274,021 -> 170,627). vite.config.ts manualChunks moved
  *  React (+ react-router, scheduler) and Firebase App/Auth out of the entry FILE into vendor-react-* / vendor-firebase-*,
  *  which the entry imports statically. The code still loads eagerly (entry closure 273,816 B gz at level 9 vs 272,915
- *  before); only the entry FILE shrank. Leaving the old figure would have left ~119 KB gz of silent headroom here. */
+ *  before); only the entry FILE shrank. Leaving the old figure would have left ~119 KB gz of silent headroom here.
+ *  2026-12-01 CLICKID-1 + CHECKOUT-LEAK-1 (1 Dec 2026): +400 B gz shared by two money lanes (click-id lazy capture ~+144,
+ *  checkout-leak lazy nudge ~+150); owner asked for the cofounder's call; ad traffic lands on island pages that don't load
+ *  this chunk at first paint; follow-up [FU-PERF3-TRIM-400] to win the bytes back. Budget 170,627 -> 171,027
+ *  (trunk b0b53e3b measured 170,596 with tests/e2e/buildEnv.json flags; CLICKID-1 lazy build 170,740). */
 export const MEASURED_ENTRY_GZ = 155116;
-export const ENTRY_GZ_BUDGET = Math.floor(MEASURED_ENTRY_GZ * 1.1);
+/** CLICKID-1 + CHECKOUT-LEAK-1: the 10% headroom over MEASURED_ENTRY_GZ, plus the +400 B gz raise above. */
+export const ENTRY_GZ_RAISE_2026_12_01 = 400;
+export const ENTRY_GZ_BUDGET = Math.floor(MEASURED_ENTRY_GZ * 1.1) + ENTRY_GZ_RAISE_2026_12_01;
 
 /** SPEED-ISLANDS-1 (tighten only): the no-React island content pages load instead of the entry.
  *  Measured 8.47 kB gz at its first build (7 Nov 2026); the lane's target is <= 15 KB gz, enforced

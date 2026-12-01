@@ -3,7 +3,8 @@
  * click ids as `true` only), and carries nothing when there is none or the kill switch VITE_ORDER_SOURCE_DISABLED=1 is on.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { AD_CLICK_KEY, ORDER_SOURCE_KEY, VISIT_SOURCE_KEY, captureAdClickIds, orderSourceForCheckout, readAdClick, rememberVisitSourceOnce, resetVisitSourceAttempt } from "../analytics/visitSource";
+import { ORDER_SOURCE_KEY, VISIT_SOURCE_KEY, orderSourceForCheckout, rememberVisitSourceOnce, resetVisitSourceAttempt } from "../analytics/visitSource";
+import { AD_CLICK_KEY, captureAdClickIds, readAdClick } from "../analytics/adClick";
 import { createSelfOrder, createWhoOrder } from "./checkoutWho";
 import { createGuestOrder } from "./guestPay";
 import { createPackOrder, createPayOrder } from "./checkout";
@@ -98,8 +99,9 @@ describe("CLICKID-1 · adClick", () => {
     expect(captureAdClickIds(`?gclid=${GCLID}&gbraid=0AAAAADz_gbraid1&fbclid=IwAR_fbclid_long_value&wbraid=short`)).toEqual({ gclid: GCLID, gbraid: "0AAAAADz_gbraid1" });
     for (const q of ["", "?gclid=", "?gclid=abc", "?gclid=has%20space%20inside", "?gclid=Cj0KCQ9876543210xyz", `?gclid=${"a".repeat(201)}`]) expect(captureAdClickIds(q)).toBeNull();
   });
-  it("a landing with a click id stores it for 7 days; the latest ad click wins; a landing without one keeps it", () => {
+  it("a landing with a click id stores it for 7 days (lazy writer); the latest ad click wins; a landing without one keeps it", async () => {
     rememberVisitSourceOnce({ pathname: "/packs", search: `?gclid=${GCLID}` }, "", "lazytopper.com");
+    await vi.dynamicImportSettled();
     const first = readAdClick();
     expect(first).toMatchObject({ gclid: GCLID });
     expect(typeof first?.clickAt).toBe("number");
@@ -107,9 +109,11 @@ describe("CLICKID-1 · adClick", () => {
     expect(stored.exp - stored.at).toBe(7 * 24 * 60 * 60 * 1000);
     resetVisitSourceAttempt();
     rememberVisitSourceOnce({ pathname: "/", search: "?utm_source=x" }, "", "lazytopper.com");
+    await vi.dynamicImportSettled();
     expect(readAdClick()?.gclid).toBe(GCLID);
     resetVisitSourceAttempt();
     rememberVisitSourceOnce({ pathname: "/", search: "?gclid=Cj0KCQiA-second_click_9" }, "", "lazytopper.com");
+    await vi.dynamicImportSettled();
     expect(readAdClick()).toMatchObject({ gclid: "Cj0KCQiA-second_click_9" });
     expect(readAdClick()?.gclid).not.toBe(GCLID);
   });

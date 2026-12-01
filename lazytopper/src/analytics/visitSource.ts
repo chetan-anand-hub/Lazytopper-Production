@@ -1,6 +1,7 @@
 import { getAdditionalUserInfo, type UserCredential } from "firebase/auth";
 import { normalisePath } from "./analytics";
 import { uaClass, type UaClass } from "../utils/inAppBrowser";
+import type { AdClick } from "./adClick";
 import { START_HERE_SUBJECT_HINT_KEY, subjectHintFromLanding } from "../components/startHere/startHereModel";
 
 /**
@@ -68,89 +69,14 @@ import { START_HERE_SUBJECT_HINT_KEY, subjectHintFromLanding } from "../componen
  *     from here. The server (server/services/adClick.cjs) re-validates it, deletes it 90 days after the order, and the
  *     admin export turns paid orders into a Google Ads offline click-conversion file the owner uploads;
  *   - KILL SWITCH: the same client VITE_ORDER_SOURCE_DISABLED=1 (never sent).
+ * The code lives in src/analytics/adClick.ts, loaded on demand (a landing that carries a click id; an order or parent
+ * link being created), because this module is in the entry chunk (PERF-3 budget).
  */
-export const AD_CLICK_KEY = "lazytopper.adClick";
-const AD_CLICK_MS = 7 * 24 * 60 * 60 * 1000;
-const AD_CLICK_ID_KEYS = ["gclid", "gbraid", "wbraid"] as const;
-const AD_CLICK_ID_CHARSET = /^[A-Za-z0-9_.-]{10,200}$/;
+/** CLICKID-1: the whole click-id module is LAZY (src/analytics/adClick.ts): this file is in the entry chunk (PERF-3). */
+const loadAdClick = () => import("./adClick");
 
-/** CLICKID-1: what an order-create / parent-link mint body carries as `adClick`. */
-export interface AdClick {
-  gclid?: string;
-  gbraid?: string;
-  wbraid?: string;
-  /** When the ad click landed (ms, device clock). */
-  clickAt: number;
-}
-
-function cleanAdClickId(raw: unknown): string | null {
-  if (typeof raw !== "string") return null;
-  const v = raw.trim();
-  return AD_CLICK_ID_CHARSET.test(v) && !MOBILE_SHAPE.test(v) ? v : null;
-}
-
-/** CLICKID-1 PURE: the Google click-id values on a landing's query, or null when there is none valid. */
-export function captureAdClickIds(search: string): Partial<Record<(typeof AD_CLICK_ID_KEYS)[number], string>> | null {
-  let params: URLSearchParams;
-  try {
-    params = new URLSearchParams(search || "");
-  } catch {
-    return null;
-  }
-  const out: Partial<Record<(typeof AD_CLICK_ID_KEYS)[number], string>> = {};
-  for (const k of AD_CLICK_ID_KEYS) {
-    const v = cleanAdClickId(params.get(k));
-    if (v) out[k] = v;
-  }
-  return Object.keys(out).length ? out : null;
-}
-
-/** CLICKID-1: a landing that carries a click id replaces the stored one (a new ad click is a new click). Never throws. */
-function rememberAdClick(search: string): void {
-  try {
-    const ids = captureAdClickIds(search);
-    if (!ids) return;
-    const nowMs = Date.now();
-    window.localStorage.setItem(AD_CLICK_KEY, JSON.stringify({ ...ids, at: nowMs, exp: nowMs + AD_CLICK_MS }));
-  } catch {
-    /* blocked storage: the order simply carries no click id */
-  }
-}
-
-/** CLICKID-1: the unexpired stored click, re-validated, or null. Expired / unreadable copies are removed. Never throws. */
-export function readAdClick(): AdClick | null {
-  try {
-    const raw = window.localStorage.getItem(AD_CLICK_KEY);
-    if (raw === null) return null;
-    const nowMs = Date.now();
-    const v = JSON.parse(raw) as Record<string, unknown> | null;
-    const exp = v && typeof v.exp === "number" ? v.exp : 0;
-    const at = v && typeof v.at === "number" && Number.isFinite(v.at) ? v.at : NaN;
-    if (!v || exp <= nowMs || exp > nowMs + AD_CLICK_MS + 60_000 || !Number.isFinite(at)) {
-      window.localStorage.removeItem(AD_CLICK_KEY);
-      return null;
-    }
-    const out: AdClick = { clickAt: at };
-    let any = false;
-    for (const k of AD_CLICK_ID_KEYS) {
-      const id = cleanAdClickId(v[k]);
-      if (id) {
-        out[k] = id;
-        any = true;
-      }
-    }
-    return any ? out : null;
-  } catch {
-    return null;
-  }
-}
-
-/** CLICKID-1: spread into a parent-link mint body (the child's device saw the ad; the parent pays elsewhere). */
-export function adClickFields(): { adClick?: AdClick } {
-  if (isOrderSourceClientDisabled()) return {};
-  const adClick = readAdClick();
-  return adClick ? { adClick } : {};
-}
+/** CLICKID-1: spread `...(await adClickBody())` into an order-create / parent-link body: `{ adClick }` or `{}`. Never rejects. */
+export const adClickBody = (): Promise<{ adClick?: AdClick }> => loadAdClick().then((m) => m.adClickFields(), () => ({}));
 
 /** The one sessionStorage key. Listed under the device-local entry in studentDataMap.ts. */
 export const VISIT_SOURCE_KEY = "lazytopper.visitSource";
@@ -551,7 +477,7 @@ function currentUaClass(): UaClass | undefined {
 }
 
 /** Client kill switch: VITE_ORDER_SOURCE_DISABLED=1 -> no `source` is ever sent. */
-function isOrderSourceClientDisabled(): boolean {
+export function isOrderSourceClientDisabled(): boolean {
   try {
     const raw: unknown = import.meta.env.VITE_ORDER_SOURCE_DISABLED;
     return /^(1|true|on|yes)$/i.test(raw === undefined || raw === null ? "" : String(raw).trim());
@@ -598,10 +524,10 @@ export function orderSourceForCheckout(): OrderSource | undefined {
   }
 }
 
-/** Spread into an order-create body: `{ source?, adClick? }` or `{}`. CLICKID-1: `adClick` = the stored Google click-id values. */
-export function orderSourceFields(): { source?: OrderSource; adClick?: AdClick } {
+/** Spread into an order-create body: `{ source }` or `{}`. (CLICKID-1: the click-id values come from `adClickBody()`.) */
+export function orderSourceFields(): { source?: OrderSource } {
   const source = orderSourceForCheckout();
-  return { ...(source ? { source } : {}), ...adClickFields() };
+  return source ? { source } : {};
 }
 
 /**
@@ -627,7 +553,8 @@ export function rememberVisitSourceOnce(
     }
     if (captured) rememberOrderSource(captured);
     if (captured) rememberLongKeep(captured);
-    rememberAdClick(location.search); // CLICKID-1
+    // CLICKID-1: only a landing that carries a Google click id loads the (lazy) writer.
+    if (/[?&](gclid|[gw]braid)=/.test(location.search)) void loadAdClick().then((m) => m.rememberAdClick(location.search), () => {});
   } catch {
     /* blocked storage: the source simply is not recorded */
   }

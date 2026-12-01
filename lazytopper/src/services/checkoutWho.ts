@@ -23,7 +23,7 @@ import { razorpayUpiFirstOption } from "./razorpayDisplay";
 import { gstBuyerOrderFields, gstStateFieldOn, isGstBuyerCancelled } from "./gstBuyerOrder";
 import { isCheckoutSelfClientEnabled } from "./checkoutWhoFlag";
 import { waOptInOrderFields } from "./waOptIn";
-import { orderSourceFields } from "../analytics/visitSource";
+import { adClickBody, orderSourceFields } from "../analytics/visitSource";
 import { adSignalFields, metaIcAfterOrder } from "../analytics/adSignals";
 import { dedupeInFlight } from "./orderInFlight";
 
@@ -465,7 +465,7 @@ export async function createWhoOrder(item: GuestItem, recipient: Recipient, sign
       recipient: { ...(recipient.phone ? { phone: recipient.phone } : {}), ...(recipient.email ? { email: recipient.email } : {}), first: recipient.first },
       ...gst,
       ...waOptInOrderFields(), // WHATSAPP-OPTIN-1: the payer's own number + tick, never the recipient's
-      ...orderSourceFields(), // ORDER-SOURCE-1
+      ...orderSourceFields(), ...(await adClickBody()), // ORDER-SOURCE-1
       ...signals, // SERVER-EVENTS-1
     },
     headers,
@@ -603,7 +603,7 @@ export interface SelfBuyDeps {
 export async function createSelfOrder(item: GuestItem): Promise<WhoOrder> {
   const gst = gstStateFieldOn() ? await gstBuyerOrderFields(null, { postPay: true }) : {}; // host: CheckoutSheet (attach / paidSelf steps mount PostPayGst)
   const signals = adSignalFields(); // META-IC-1
-  const json = await postJson(GUEST_ORDER_ENDPOINT, { sku: item.sku, ...(item.kind === "pack" && item.target ? { target: item.target } : {}), self: true, ...(isSelfAttachClientEnabled() ? { attach: true } : {}), ...gst, ...waOptInOrderFields(), ...orderSourceFields(), ...signals });
+  const json = await postJson(GUEST_ORDER_ENDPOINT, { sku: item.sku, ...(item.kind === "pack" && item.target ? { target: item.target } : {}), self: true, ...(isSelfAttachClientEnabled() ? { attach: true } : {}), ...gst, ...waOptInOrderFields(), ...orderSourceFields(), ...(await adClickBody()), ...signals });
   const { orderId, keyId, amountPaise } = json;
   if (typeof orderId !== "string" || typeof keyId !== "string" || typeof amountPaise !== "number") throw new WhoError("failed");
   metaIcAfterOrder(signals, json, item.sku);

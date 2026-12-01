@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, onTestFinished, vi } from "vitest";
 
 const { getAdditionalUserInfo } = vi.hoisted(() => ({ getAdditionalUserInfo: vi.fn() }));
 vi.mock("firebase/auth", () => ({ getAdditionalUserInfo }));
@@ -128,13 +128,20 @@ describe("storage effects match (the app reads these after the island wrote them
     session: Object.fromEntries(Object.keys(window.sessionStorage).sort().map((k) => [k, window.sessionStorage.getItem(k)])),
     local: Object.fromEntries(Object.keys(window.localStorage).sort().map((k) => [k, window.localStorage.getItem(k)])),
   });
-  it("rememberVisitSourceOnce", () => {
+  it("rememberVisitSourceOnce", async () => {
+    // CLICKID-1: the app's click-id write is async (lazy module); freeze the clock so both stamp the same `at` / `exp`.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-01T06:30:00Z"));
+    onTestFinished(() => {
+      vi.useRealTimers();
+    });
     for (const s of SEARCHES) for (const r of REFERRERS) {
       const loc = { pathname: "/notes/real-numbers", search: s };
       window.sessionStorage.clear();
       window.localStorage.clear();
       resetVisitSourceAttempt();
       rememberVisitSourceOnce(loc, r, "www.lazytopper.com");
+      await vi.dynamicImportSettled(); // CLICKID-1: the app's click-id writer is a lazy module
       const want = snapshot();
       window.sessionStorage.clear();
       window.localStorage.clear();
