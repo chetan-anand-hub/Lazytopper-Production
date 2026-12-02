@@ -185,6 +185,7 @@ describe("LOW-END-3 (d): a route's own CSS is inlined into its prerendered page"
         "QuestionBankClass10Page",
         "MarkingSchemeClass10Page",
         "SamplePaperClass10Page", // SEO-SELL-3: the sample-paper landing shares the same sheet
+        "FreeStudyMaterialClass10Page", // FREE-DL-1: the free downloads page shares the same sheet
         "CrashCourse2027Page", // SPEED-SEO-ISLANDS-1: the crash-course landing, an island like the four above
         "ForParentsPage",
         "NcertBooksPage",

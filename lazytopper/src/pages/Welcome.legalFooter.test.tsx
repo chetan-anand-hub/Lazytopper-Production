@@ -247,6 +247,7 @@ describe("every slug the landing's legal links point at renders real policy cont
       "/cbse/class-10",
       "/check-your-answer",
       "/for-parents", // PARENTS-1 — the fourth internal page link, before the social row
+      "/free-study-material-class-10", // FREE-DL-1
       ...hrefs,
       "/contact", // CONTACT-INDEX-1 — the contact page, right after the legal links, before the social row
       // ORG-SAMEAS-1 — the fourth kind of link: our own profiles, external, in config order.

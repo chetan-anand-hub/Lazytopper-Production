@@ -57,6 +57,8 @@ export const ISLAND_PATH_PREFIXES: readonly string[] = [
   "/sample-paper-class-10",
   "/cbse-marking-scheme-class-10",
   "/class-10-crash-course-2027",
+  // FREE-DL-1: the free downloads page sells nothing (download links and plain links), so it upgrades like the marking-scheme page.
+  "/free-study-material-class-10",
 ];
 
 /**

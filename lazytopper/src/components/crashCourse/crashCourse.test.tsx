@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import Cc27Chip from "./Cc27Chip";
 import Cc27DetailBlock from "./Cc27DetailBlock";
 import Cc27Rows from "./Cc27Rows";
@@ -101,6 +103,9 @@ describe("CC27-SITE-1 landing", () => {
     expect(screen.getByTestId("cc27-sample-start").getAttribute("href")).toBe("/crash-course/cc27-start-here.pdf");
     expect(screen.getByTestId("cc27-sample-chapter").getAttribute("href")).toBe("/crash-course/cc27-maths-triangles-sample.pdf");
     expect(screen.getByTestId("cc27-sample-science").getAttribute("href")).toBe("/crash-course/cc27-science-electricity-sample.pdf");
+    // FREE-DL-1: the free all-chapters keywords PDF, committed under public/ and open to everyone.
+    expect(screen.getByTestId("cc27-keywords").getAttribute("href")).toBe("/crash-course/cc27-keywords-all-chapters.pdf");
+    expect(existsSync(resolve(process.cwd(), "public/crash-course/cc27-keywords-all-chapters.pdf"))).toBe(true);
     const ladder = screen.getByTestId("cc27-sample-ladder");
     expect(Array.from(ladder.querySelectorAll("a")).map((a) => a.getAttribute("href"))).toEqual(["/board-pass", "/test-series", "/packs", "/cbq-packs"]);
     expect(ladder.textContent).not.toMatch(/₹|Rs\.?\s?\d|\d{3}/);

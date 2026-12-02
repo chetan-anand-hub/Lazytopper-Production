@@ -689,7 +689,7 @@ function startEngaged10(): void {
 
 const KNOWN_TOP_LEVEL = new Set([
   "/", "/welcome", "/browse", "/login", "/sign-up", "/pricing", "/packs", "/board-pass", "/cbq-packs", "/exam-trends", "/practice-hub",
-  "/check-improve", "/check-your-answer", "/mock-test-class-10", "/question-bank-class-10", "/cbse-marking-scheme-class-10", "/sample-paper-class-10",
+  "/check-improve", "/check-your-answer", "/mock-test-class-10", "/question-bank-class-10", "/cbse-marking-scheme-class-10", "/sample-paper-class-10", "/free-study-material-class-10",
   "/for-parents", "/contact", "/test-series", "/cbq-class-10", "/important-question-of-the-day", "/free-mcq-class-10", "/highly-probable",
   "/ncert-class-10", "/topic-hub", "/me", "/tutor", "/intent", "/practice", "/notes", "/funnel", "/admin",
 ]);

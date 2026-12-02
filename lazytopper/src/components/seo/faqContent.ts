@@ -151,6 +151,30 @@ export const MOCK_TEST_FAQ: readonly FaqItem[] = [
 
 // SEO-SELL-3 (owner, 28 Nov 2026) - the FAQ on /sample-paper-class-10 (src/pages/SamplePaperClass10Page.tsx). Number-free like the rest; the
 // banned words (free, answer key, solutions, app) never appear. Every sentence restates the paper pattern or a rule the product already shows.
+/** FREE-DL-1 - the free downloads page. Every fact here is a fact the page itself shows (sizes, sources, what is free). */
+export const FREE_STUDY_FAQ: readonly FaqItem[] = [
+  {
+    question: "Are these Class 10 PDFs really free?",
+    answer:
+      "Yes. The syllabus weightage sheet, the must-write keywords for all 27 chapters, the examiner-style grading rubric and the Crash Course sample chapters download with no sign-up and no payment.",
+  },
+  {
+    question: "Are they for the 2026-27 syllabus and the 2027 boards?",
+    answer:
+      "Yes. The unit marks and chapters follow the CBSE Class 10 curriculum for 2026-27, the question types follow the CBSE 2026-27 sample papers, and the exam dates are from the CBSE date sheet for 2027. Topics removed from the syllabus are left out.",
+  },
+  {
+    question: "Is the grading rubric an official CBSE document?",
+    answer:
+      "No. It is a LazyTopper revision guide based on CBSE marking schemes and the way examiners mark step by step. CBSE publishes its own marking schemes on its website.",
+  },
+  {
+    question: "Can I get my own written answers checked?",
+    answer:
+      "Yes. Write an answer on paper, photograph it and upload it to the Answer Checker. It is marked step by step, the way a CBSE examiner marks, and shows where marks were lost. Your first check is free.",
+  },
+];
+
 export const SAMPLE_PAPER_FAQ: readonly FaqItem[] = [
   {
     question: "Where can I find CBSE Class 10 sample papers for 2026-27?",
@@ -347,6 +371,7 @@ export function faqItemsForPath(path: string): readonly FaqItem[] | null {
   if (path === "/mock-test-class-10") return MOCK_TEST_FAQ;
   if (path === "/question-bank-class-10") return QUESTION_BANK_FAQ;
   if (path === "/sample-paper-class-10") return SAMPLE_PAPER_FAQ;
+  if (path === "/free-study-material-class-10") return FREE_STUDY_FAQ;
   if (path === "/cbse-marking-scheme-class-10") return MARKING_SCHEME_FAQ;
   if (path === "/class-10-crash-course-2027") return CRASH_COURSE_FAQ; // CC27-SITE-1
   // SEO-LLM-2 — the pack pages and the two important-questions pages.

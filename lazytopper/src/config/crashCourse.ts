@@ -9,6 +9,8 @@ export const CC27_PATH = "/class-10-crash-course-2027";
 export const CC27_SAMPLE_START_HERE = "/crash-course/cc27-start-here.pdf";
 export const CC27_SAMPLE_CHAPTER = "/crash-course/cc27-maths-triangles-sample.pdf";
 export const CC27_SAMPLE_SCIENCE_CHAPTER = "/crash-course/cc27-science-electricity-sample.pdf";
+/** FREE-DL-1 (owner ruling 2 Dec 2026): the must-write keywords of all 27 chapters, free to everyone (no sign-up), taken word for word from the reviewed chapter sheets. */
+export const CC27_KEYWORDS_PDF = "/crash-course/cc27-keywords-all-chapters.pdf";
 export const CC27_COVER = { maths: "/packs/cc27-cover-maths.webp", science: "/packs/cc27-cover-science.webp" } as const;
 export const CC27_CREDIT = "Made by an IITian · IIT Kanpur";
 
