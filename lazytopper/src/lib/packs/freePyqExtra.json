@@ -1,0 +1,2049 @@
+[
+ {
+  "id": "FPQ-M-2019-30-3-1-Q17",
+  "subject": "Maths",
+  "topicKey": "real-numbers",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "Prove that √3 is an irrational number.",
+  "solutionSteps": [
+   "[1 mark] Let us assume that √3 is a rational number equal to p/q where p and q are co-primes and q ≠ 0, leading to p² = 3q².",
+   "[1 mark] Show that 3 divides p² and hence 3 divides p as well, substituting p = 3m to get q² = 3m².",
+   "[1 mark] Show that 3 divides q² and q, which contradicts the fact that p and q are co-primes, thus proving √3 is irrational."
+  ],
+  "finalAnswer": "√3 is proved to be an irrational number.",
+  "pyqYear": "2019",
+  "answer": "√3 is proved to be an irrational number.",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/3/1 Q17"
+ },
+ {
+  "id": "FPQ-M-2020-30-5-1-Q22",
+  "subject": "Maths",
+  "topicKey": "real-numbers",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "Show that 5 + 2√7 is an irrational number, where √7 is given to be an irrational number.",
+  "solutionSteps": [
+   "[1 mark] Let us assume that 5 + 2√7 is a rational number, so 5 + 2√7 = p/q where p and q are coprime integers and q ≠ 0.",
+   "[1 mark] Rearranging gives √7 = (p - 5q) / 2q. Since p, q, 5, and 2 are integers, the RHS is rational, which contradicts the given fact that √7 is irrational. Hence, 5 + 2√7 is an irrational number."
+  ],
+  "finalAnswer": "5 + 2√7 is an irrational number",
+  "pyqYear": "2020",
+  "answer": "5 + 2√7 is an irrational number",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/5/1 Q22"
+ },
+ {
+  "id": "FPQ-M-2020-30-1-1-Q2",
+  "subject": "Maths",
+  "topicKey": "real-numbers",
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The total number of factors of a prime number is",
+  "solutionSteps": [
+   "[1 mark] By definition, a prime number is a positive integer greater than 1 that has exactly two distinct positive divisors: 1 and itself. Therefore, the total number of factors of a prime number is 2, corresponding to option (c)."
+  ],
+  "finalAnswer": "(c) 2",
+  "pyqYear": "2020",
+  "options": [
+   "1",
+   "0",
+   "2",
+   "3"
+  ],
+  "answer": "2",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/1/1 Q2"
+ },
+ {
+  "id": "FPQ-M-2019-30-5-1-Q10",
+  "subject": "Maths",
+  "topicKey": "real-numbers",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "Find the HCF of 612 and 1314 using prime factorisation.",
+  "solutionSteps": [
+   "[1 mark] Find prime factorisation of 612 and 1314: 612 = 2² × 3² × 17 and 1314 = 2 × 3² × 73.",
+   "[1 mark] Calculate HCF by taking the product of the smallest power of each common prime factor: HCF(612, 1314) = 2 × 3² = 18."
+  ],
+  "finalAnswer": "18",
+  "pyqYear": "2019",
+  "answer": "18",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/5/1 Q10"
+ },
+ {
+  "id": "FPQ-M-2019-30-3-1-Q9",
+  "subject": "Maths",
+  "topicKey": "real-numbers",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "If HCF of 65 and 117 is expressible in the form 65n - 117, then find the value of n.",
+  "solutionSteps": [
+   "[1 mark] Find the HCF of 65 and 117. Prime factorization: 65 = 5 × 13, 117 = 3² × 13. HCF (65, 117) = 13.",
+   "[1 mark] Equate the expression 65n - 117 to 13 and solve for n: 65n - 117 = 13 → 65n = 130 → n = 2."
+  ],
+  "finalAnswer": "n = 2",
+  "pyqYear": "2019",
+  "answer": "n = 2",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/3/1 Q9"
+ },
+ {
+  "id": "FPQ-M-2020-30-2-2-Q4",
+  "subject": "Maths",
+  "topicKey": "real-numbers",
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The sum of exponents of prime factors in the prime-factorisation of 196 is",
+  "solutionSteps": [
+   "[1 mark] The prime-factorisation of 196 is 196 = 2² × 7², so the sum of exponents is 2 + 2 = 4, which corresponds to option (b)."
+  ],
+  "finalAnswer": "(b) 4",
+  "pyqYear": "2020",
+  "options": [
+   "3",
+   "4",
+   "5",
+   "2"
+  ],
+  "answer": "4",
+  "pyqSet": "2",
+  "ncertRef": "PYQ 30/2/2 Q4"
+ },
+ {
+  "id": "FPQ-M-2019S-30-1-1-Q9",
+  "subject": "Maths",
+  "topicKey": "real-numbers",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "Show that (3 + √7) / 5 is an irrational number, given that √7 is irrational.",
+  "solutionSteps": [
+   "[1 mark] Let us assume to the contrary that (3 + √7) / 5 is a rational number. That is, we can find co-prime integers a and b (b ≠ 0) such that (3 + √7) / 5 = a / b.",
+   "[1 mark] Rearranging the equation gives √7 = (5a / b) - 3. Since a and b are integers, (5a / b) - 3 is a rational number, which implies √7 is rational. This contradicts the given fact that √7 is irrational. Hence, our assumption is false and (3 + √7) / 5 is an irrational number."
+  ],
+  "finalAnswer": "(3 + √7) / 5 is proved to be an irrational number.",
+  "pyqYear": "2019",
+  "answer": "(3 + √7) / 5 is proved to be an irrational number.",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/1/1 Q9"
+ },
+ {
+  "id": "FPQ-M-2020-30-3-1-Q2",
+  "subject": "Maths",
+  "topicKey": "real-numbers",
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The exponent of 2 in the prime factorization of 144, is",
+  "solutionSteps": [
+   "[1 mark] Prime factorization of 144 is 2 × 2 × 2 × 2 × 3 × 3 = 2⁴ × 3², so the exponent of 2 is 4, which corresponds to option (b)."
+  ],
+  "finalAnswer": "(b) 4",
+  "pyqYear": "2020",
+  "options": [
+   "2",
+   "4",
+   "1",
+   "6"
+  ],
+  "answer": "4",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/3/1 Q2"
+ },
+ {
+  "id": "FPQ-M-2020-30-4-1-Q16",
+  "subject": "Maths",
+  "topicKey": "real-numbers",
+  "section": "A",
+  "marks": 1,
+  "format": "Short",
+  "questionText": "Given that HCF (135, 225) = 45, find the LCM (135, 225).",
+  "solutionSteps": [
+   "[1 mark] Using the relation LCM(a, b) × HCF(a, b) = a × b, LCM = (135 × 225) / 45 = 675"
+  ],
+  "finalAnswer": "675",
+  "pyqYear": "2020",
+  "answer": "675",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/4/1 Q16"
+ },
+ {
+  "id": "FPQ-M-2020-30-5-1-Q18",
+  "subject": "Maths",
+  "topicKey": "real-numbers",
+  "section": "A",
+  "marks": 1,
+  "format": "Short",
+  "questionText": "The LCM of two numbers is 182 and their HCF is 13. If one of the numbers is 26, find the other.",
+  "solutionSteps": [
+   "[1 mark] Using the relation Product of two numbers = LCM × HCF, let the other number be x. Then 26 × x = 182 × 13, which gives x = (182 × 13) / 26 = 91."
+  ],
+  "finalAnswer": "91",
+  "pyqYear": "2020",
+  "answer": "91",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/5/1 Q18"
+ },
+ {
+  "id": "FPQ-M-2019-30-1-1-Q6",
+  "subject": "Maths",
+  "topicKey": "real-numbers",
+  "section": "A",
+  "marks": 1,
+  "format": "Short",
+  "questionText": "Find a rational number between √2 and √3.",
+  "solutionSteps": [
+   "[1 mark] Identify approximate values of √2 (1.41) and √3 (1.73), and state any rational number between them such as 1.5."
+  ],
+  "finalAnswer": "1.5",
+  "pyqYear": "2019",
+  "answer": "1.5",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/1/1 Q6"
+ },
+ {
+  "id": "FPQ-M-2018S-30-1-Q1",
+  "subject": "Maths",
+  "topicKey": "real-numbers",
+  "section": "A",
+  "marks": 1,
+  "format": "Short",
+  "questionText": "Write whether (2√45 + 3√20) / (2√5) on simplification gives an irrational or a rational number.",
+  "solutionSteps": [
+   "[1 mark] (2√45 + 3√20) / (2√5) = (6√5 + 6√5) / (2√5) = 12√5 / (2√5) = 6, which is a rational number."
+  ],
+  "finalAnswer": "Rational number",
+  "pyqYear": "2018",
+  "answer": "Rational number",
+  "ncertRef": "PYQ 30/1 Q1"
+ },
+ {
+  "id": "FPQ-M-2020-30-4-2-Q17",
+  "subject": "Maths",
+  "topicKey": "real-numbers",
+  "section": "A",
+  "marks": 1,
+  "format": "Short",
+  "questionText": "Given that HCF (120, 160) = 40, find LCM (120, 160).",
+  "solutionSteps": [
+   "[1 mark] Using the relation LCM(a, b) × HCF(a, b) = a × b, substitute the given values: LCM(120, 160) × 40 = 120 × 160, which gives LCM(120, 160) = (120 × 160) / 40 = 480."
+  ],
+  "finalAnswer": "480",
+  "pyqYear": "2020",
+  "answer": "480",
+  "pyqSet": "2",
+  "ncertRef": "PYQ 30/4/2 Q17"
+ },
+ {
+  "id": "FPQ-M-2019S-30-1-3-Q3",
+  "subject": "Maths",
+  "topicKey": "real-numbers",
+  "section": "A",
+  "marks": 1,
+  "format": "Short",
+  "questionText": "The LCM of two numbers is 9 times their HCF. The sum of LCM and HCF is 500. Find the HCF of the two numbers.",
+  "solutionSteps": [
+   "[1 mark] Let HCF be x and LCM be 9x. Given that LCM + HCF = 500, so 9x + x = 500 which gives 10x = 500, and x = 50."
+  ],
+  "finalAnswer": "50",
+  "pyqYear": "2019",
+  "answer": "50",
+  "pyqSet": "3",
+  "ncertRef": "PYQ 30/1/3 Q3"
+ },
+ {
+  "id": "FPQ-M-2019-30-1-1-Q14",
+  "subject": "Maths",
+  "topicKey": "polynomials",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "Find the value of k such that the polynomial x² - (k + 6)x + 2(2k - 1) has sum of its zeros equal to half of their product.",
+  "solutionSteps": [
+   "[1 mark] For the quadratic polynomial x² - (k + 6)x + 2(2k - 1), sum of zeroes = k + 6",
+   "[1 mark] Product of zeroes = 2(2k - 1)",
+   "[1 mark] According to the question, k + 6 = (1 / 2) × 2(2k - 1) ⇒ k + 6 = 2k - 1 ⇒ k = 7"
+  ],
+  "finalAnswer": "k = 7",
+  "pyqYear": "2019",
+  "answer": "k = 7",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/1/1 Q14"
+ },
+ {
+  "id": "FPQ-M-2020-30-1-1-Q3",
+  "subject": "Maths",
+  "topicKey": "polynomials",
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The quadratic polynomial, the sum of whose zeroes is -5 and their product is 6, is",
+  "solutionSteps": [
+   "[1 mark] A quadratic polynomial with sum of zeroes S and product of zeroes P is given by x² - Sx + P. Substituting S = -5 and P = 6, we get x² - (-5)x + 6 = x² + 5x + 6, which matches option (a)."
+  ],
+  "finalAnswer": "(a) x² + 5x + 6",
+  "pyqYear": "2020",
+  "options": [
+   "x² + 5x + 6",
+   "x² – 5x + 6",
+   "x² – 5x – 6",
+   "–x² + 5x + 6"
+  ],
+  "answer": "x² + 5x + 6",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/1/1 Q3"
+ },
+ {
+  "id": "FPQ-M-2020-30-1-3-Q5",
+  "subject": "Maths",
+  "topicKey": "polynomials",
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "If one of the zeroes of the quadratic polynomial x² + 3x + k is 2, then the value of k is",
+  "solutionSteps": [
+   "[1 mark] Substitute x = 2 in the polynomial x² + 3x + k = 0, giving (2)² + 3(2) + k = 0, which simplifies to 4 + 6 + k = 0, so 10 + k = 0, yielding k = -10, which matches option (b)."
+  ],
+  "finalAnswer": "(b) -10",
+  "pyqYear": "2020",
+  "options": [
+   "10",
+   "-10",
+   "-7",
+   "-2"
+  ],
+  "answer": "-10",
+  "pyqSet": "3",
+  "ncertRef": "PYQ 30/1/3 Q5"
+ },
+ {
+  "id": "FPQ-M-2019-30-4-2-Q22",
+  "subject": "Maths",
+  "topicKey": "polynomials",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "Find the quadratic polynomial, sum and product of whose zeroes are -1 and -20 respectively. Also find the zeroes of the polynomial so obtained.",
+  "solutionSteps": [
+   "[1 mark] Write the general form of a quadratic polynomial as p(x) = x² - (sum of zeroes)x + (product of zeroes), and substitute the given values to get x² - (-1)x + (-20) = x² + x - 20.",
+   "[1 mark] Equate the polynomial to zero to find its zeroes: x² + x - 20 = 0, and factorize it as (x + 5)(x - 4) = 0.",
+   "[1 mark] Solve for x to find the zeroes: x = -5 and x = 4."
+  ],
+  "finalAnswer": "Quadratic polynomial is x² + x - 20 and its zeroes are -5 and 4.",
+  "pyqYear": "2019",
+  "answer": "Quadratic polynomial is x² + x - 20 and its zeroes are -5 and 4.",
+  "pyqSet": "2",
+  "ncertRef": "PYQ 30/4/2 Q22"
+ },
+ {
+  "id": "FPQ-M-2020-30-5-1-Q27",
+  "subject": "Maths",
+  "topicKey": "pair-of-linear-equations",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "A fraction becomes 1/3 when 1 is subtracted from the numerator and it becomes 1/4 when 8 is added to its denominator. Find the fraction.",
+  "solutionSteps": [
+   "[1 mark] Let the fraction be x/y. According to the question, (x - 1)/y = 1/3 and x/(y + 8) = 1/4.",
+   "[1 mark] Simplifying the equations gives 3x - y = 3 and 4x - y = 8.",
+   "[1 mark] Solving the simultaneous equations yields x = 5 and y = 12, so the fraction is 5/12."
+  ],
+  "finalAnswer": "5/12",
+  "pyqYear": "2020",
+  "answer": "5/12",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/5/1 Q27"
+ },
+ {
+  "id": "FPQ-M-2019-30-3-1-Q8",
+  "subject": "Maths",
+  "topicKey": "pair-of-linear-equations",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "Solve the following pair of linear equations : 3x - 5y = 4 and 2y + 7 = 9x",
+  "solutionSteps": [
+   "[1 mark] Rearranging the equations to standard form: 3x - 5y = 4 and 9x - 2y = 7. Solving the simultaneous equations by elimination gives y = -5/13.",
+   "[1 mark] Substituting y = -5/13 into the first equation to find x = 9/13."
+  ],
+  "finalAnswer": "x = 9/13, y = -5/13",
+  "pyqYear": "2019",
+  "answer": "x = 9/13, y = -5/13",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/3/1 Q8"
+ },
+ {
+  "id": "FPQ-M-2020-30-3-1-Q5",
+  "subject": "Maths",
+  "topicKey": "pair-of-linear-equations",
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The value of k, for which the pair of linear equations kx + y = k² and x + ky = 1 have infinitely many solutions is",
+  "solutionSteps": [
+   "[1 mark] For infinitely many solutions, a1/a2 = b1/b2 = c1/c2, so k/1 = 1/k = k²/1. From k/1 = 1/k, k² = 1 which gives k = ±1. From 1/k = k²/1, k³ = 1 which gives k = 1. Common value satisfying both is k = 1. Therefore, option (b) is correct."
+  ],
+  "finalAnswer": "(b) 1",
+  "pyqYear": "2020",
+  "options": [
+   "± 1",
+   "1",
+   "−1",
+   "2"
+  ],
+  "answer": "1",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/3/1 Q5"
+ },
+ {
+  "id": "FPQ-M-2019-30-1-1-Q15",
+  "subject": "Maths",
+  "topicKey": "pair-of-linear-equations",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "The age of a father is equal to three times the sum of the ages of his two children. After 5 years, his age will be equal to two times the sum of the ages of the children. Find the present age of the father.",
+  "solutionSteps": [
+   "[1 mark] Let sum of the ages of two children be x years and father's age be y years. Formulate the first equation y = 3x.",
+   "[1 mark] Formulate the second equation after 5 years as y + 5 = 2(x + 10).",
+   "[1 mark] Solve equations (1) and (2) to get x = 15 and y = 45. Father's present age is 45 years."
+  ],
+  "finalAnswer": "45 years",
+  "pyqYear": "2019",
+  "answer": "45 years",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/1/1 Q15"
+ },
+ {
+  "id": "FPQ-M-2019-30-1-2-Q7",
+  "subject": "Maths",
+  "topicKey": "pair-of-linear-equations",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "Find the value of k for which the following pair of linear equations have infinitely many solutions. 2x + 3y = 7, (k + 1)x + (2k - 1)y = 4k + 1",
+  "solutionSteps": [
+   "[1 mark] Write the condition for infinitely many solutions as a1 / a2 = b1 / b2 = c1 / c2 and substitute the coefficients: 2 / (k + 1) = 3 / (2k - 1) = 7 / (4k + 1).",
+   "[1 mark] Solve any two ratios to find k. Taking 2 / (k + 1) = 3 / (2k - 1), we get 4k - 2 = 3k + 3, which gives k = 5."
+  ],
+  "finalAnswer": "k = 5",
+  "pyqYear": "2019",
+  "answer": "k = 5",
+  "pyqSet": "2",
+  "ncertRef": "PYQ 30/1/2 Q7"
+ },
+ {
+  "id": "FPQ-M-2019-30-5-2-Q2",
+  "subject": "Maths",
+  "topicKey": "pair-of-linear-equations",
+  "section": "A",
+  "marks": 1,
+  "format": "Short",
+  "questionText": "Find the value of 'a' so that the point (3, a) lies on the line represented by 2x - 3y = 5.",
+  "solutionSteps": [
+   "[1 mark] Substitute x = 3 and y = a in the given equation 2x - 3y = 5 to get 2(3) - 3a = 5, which simplifies to 6 - 3a = 5, and solve for a to get a = 1/3."
+  ],
+  "finalAnswer": "a = 1/3",
+  "pyqYear": "2019",
+  "answer": "a = 1/3",
+  "pyqSet": "2",
+  "ncertRef": "PYQ 30/5/2 Q2"
+ },
+ {
+  "id": "FPQ-M-2022-30-4-1-Q8",
+  "subject": "Maths",
+  "topicKey": "quadratic-equations",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "Find the value of 'p' for which the quadratic equation p(x - 4)(x - 2) + (x - 1)² = 0 has real and equal roots.",
+  "solutionSteps": [
+   "[1 mark] Simplifying the given equation to standard quadratic form (p + 1)x² - (6p + 2)x + (8p + 1) = 0 and identifying a = p + 1, b = -(6p + 2), c = 8p + 1.",
+   "[1 mark] Applying the condition for real and equal roots, b² - 4ac = 0, and substituting the coefficients to get (6p + 2)² - 4(p + 1)(8p + 1) = 0.",
+   "[1 mark] Expanding and simplifying to obtain 4p² - 12p = 0, or 4p(p - 3) = 0, which yields p = 0, 3."
+  ],
+  "finalAnswer": "p = 0, 3",
+  "pyqYear": "2022",
+  "answer": "p = 0, 3",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/4/1 Q8"
+ },
+ {
+  "id": "FPQ-M-2020-30-5-1-Q4",
+  "subject": "Maths",
+  "topicKey": "quadratic-equations",
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The value(s) of k for which the quadratic equation 2x² + kx + 2 = 0 has equal roots, is",
+  "solutionSteps": [
+   "[1 mark] For equal roots, the discriminant D = b² - 4ac = 0. Substituting a = 2, b = k, and c = 2 gives k² - 4(2)(2) = 0, which yields k² = 16, so k = ± 4."
+  ],
+  "finalAnswer": "± 4",
+  "pyqYear": "2020",
+  "options": [
+   "4",
+   "± 4",
+   "- 4",
+   "0"
+  ],
+  "answer": "± 4",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/5/1 Q4"
+ },
+ {
+  "id": "FPQ-M-2022-30-2-1-Q1",
+  "subject": "Maths",
+  "topicKey": "quadratic-equations",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "Solve the quadratic equation : x² + 2√2x - 6 = 0 for x.",
+  "solutionSteps": [
+   "[1 mark] Using discriminant formula D = b² - 4ac = (2√2)² - 4(1)(-6) = 8 + 24 = 32",
+   "[1 mark] Finding roots x = (-b ± √D) / (2a) = (-2√2 ± √32) / 2 = (-2√2 ± 4√2) / 2, giving x = √2, -3√2"
+  ],
+  "finalAnswer": "x = √2, -3√2",
+  "pyqYear": "2022",
+  "answer": "x = √2, -3√2",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/2/1 Q1"
+ },
+ {
+  "id": "FPQ-M-2020-30-1-2-Q32",
+  "subject": "Maths",
+  "topicKey": "quadratic-equations",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "A train covers a distance of 480 km at a uniform speed. If the speed had been 8 km/h less, then it would have taken 3 hours more to cover the same distance. Find the original speed of the train.",
+  "solutionSteps": [
+   "[1 mark] Let the speed of train be x km/h and the reduced speed be (x - 8) km/h. Setting up the equation: (480 / (x - 8)) - (480 / x) = 3.",
+   "[1 mark] Simplifying the equation to quadratic form: 480x - 480(x - 8) = 3x(x - 8) which gives x² - 8x - 1280 = 0.",
+   "[1 mark] Solving the quadratic equation: (x - 40)(x + 32) = 0, so x = 40 (ignoring negative speed). Therefore, the speed of the train is 40 km/h."
+  ],
+  "finalAnswer": "40 km/h",
+  "pyqYear": "2020",
+  "answer": "40 km/h",
+  "pyqSet": "2",
+  "ncertRef": "PYQ 30/1/2 Q32"
+ },
+ {
+  "id": "FPQ-M-2022-30-3-2-Q4",
+  "subject": "Maths",
+  "topicKey": "quadratic-equations",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "For what value of m, the quadratic equation mx² - 2 (m - 1) x + (m + 2) = 0 has two real and equal roots ?",
+  "solutionSteps": [
+   "[1 mark] For real and equal roots, discriminant D = b² - 4ac = 0. Substituting values: [-2(m-1)]² - 4(m)(m+2) = 0.",
+   "[1 mark] Expanding and simplifying: 4(m² - 2m + 1) - 4(m² + 2m) = 0, leading to 4 - 16m = 0, which gives m = 1/4."
+  ],
+  "finalAnswer": "m = 1/4",
+  "pyqYear": "2022",
+  "answer": "m = 1/4",
+  "pyqSet": "2",
+  "ncertRef": "PYQ 30/3/2 Q4"
+ },
+ {
+  "id": "FPQ-M-2019-30-5-1-Q2",
+  "subject": "Maths",
+  "topicKey": "quadratic-equations",
+  "section": "A",
+  "marks": 1,
+  "format": "Short",
+  "questionText": "Find the value of k for which x = 2 is a solution of the equation kx² + 2x - 3 = 0.",
+  "solutionSteps": [
+   "[1 mark] Substitute x = 2 in the given equation: k(2)² + 2(2) - 3 = 0, which gives 4k + 4 - 3 = 0, leading to 4k + 1 = 0 and k = -1/4."
+  ],
+  "finalAnswer": "k = -1/4",
+  "pyqYear": "2019",
+  "answer": "k = -1/4",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/5/1 Q2"
+ },
+ {
+  "id": "FPQ-M-2022-30-3-3-Q5",
+  "subject": "Maths",
+  "topicKey": "quadratic-equations",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "Solve the quadratic equation for x : x² - 2ax - (4b² - a²) = 0",
+  "solutionSteps": [
+   "[1 mark] Rewrite the equation as x² - 2ax + a² - 4b² = 0, which gives (x - a)² - (2b)² = 0",
+   "[1 mark] Factorise as (x - a - 2b)(x - a + 2b) = 0 to get the roots x = a + 2b and x = a - 2b"
+  ],
+  "finalAnswer": "x = a + 2b and x = a - 2b",
+  "pyqYear": "2022",
+  "answer": "x = a + 2b and x = a - 2b",
+  "pyqSet": "3",
+  "ncertRef": "PYQ 30/3/3 Q5"
+ },
+ {
+  "id": "FPQ-M-2020-30-4-3-Q2",
+  "subject": "Maths",
+  "topicKey": "quadratic-equations",
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The quadratic equation x² - 4x + k = 0 has distinct real roots if",
+  "solutionSteps": [
+   "[1 mark] For distinct real roots, the discriminant D must be greater than zero (b² - 4ac > 0). Substituting the values, (-4)² - 4(1)(k) > 0, which gives 16 - 4k > 0, leading to k < 4, matching option (D)."
+  ],
+  "finalAnswer": "(D) k < 4",
+  "pyqYear": "2020",
+  "options": [
+   "k = 4",
+   "k > 4",
+   "k = 16",
+   "k < 4"
+  ],
+  "answer": "k < 4",
+  "pyqSet": "3",
+  "ncertRef": "PYQ 30/4/3 Q2"
+ },
+ {
+  "id": "FPQ-M-2018-30-1-Q16",
+  "subject": "Maths",
+  "topicKey": "quadratic-equations",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "A plane left 30 minutes late than its scheduled time and in order to reach the destination 1500 km away in time, it had to increase its speed by 100 km/h from the usual speed. Find its usual speed.",
+  "solutionSteps": [
+   "[1 mark] Let the usual speed of the plane be x km/hr. Formulating the equation: (1500/x) - (1500/(x + 100)) = 30/60",
+   "[1 mark] Simplifying the equation to quadratic form: x² + 100x - 300000 = 0 and solving by factorization (x + 600)(x - 500) = 0",
+   "[1 mark] Rejecting negative speed, x = 500 km/hr as the usual speed of the plane."
+  ],
+  "finalAnswer": "500 km/hr",
+  "pyqYear": "2018",
+  "answer": "500 km/hr",
+  "ncertRef": "PYQ 30/1 Q16"
+ },
+ {
+  "id": "FPQ-M-2022-30-4-1-Q3",
+  "subject": "Maths",
+  "topicKey": "quadratic-equations",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "If the sum of the roots of the quadratic equation ky² − 11y + (k − 23) = 0 is 13/21 more than the product of the roots, then find the value of k.",
+  "solutionSteps": [
+   "[1 mark] Write the sum of roots as 11/k and the product of roots as (k - 23)/k.",
+   "[1 mark] Set up the equation 11/k = (k - 23)/k + 13/21 and solve to get k = 21."
+  ],
+  "finalAnswer": "k = 21",
+  "pyqYear": "2022",
+  "answer": "k = 21",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/4/1 Q3"
+ },
+ {
+  "id": "FPQ-M-2018S-30-1-Q14",
+  "subject": "Maths",
+  "topicKey": "quadratic-equations",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "Divide 27 into two parts such that the sum of their reciprocals is 3/20.",
+  "solutionSteps": [
+   "[1 mark] Let the two parts be x and 27 - x. According to the question, 1/x + 1/(27 - x) = 3/20.",
+   "[1 mark] Simplifying the equation gives x² - 27x + 150 = 0, which factorises as (x - 15)(x - 12) = 0, yielding x = 12 or x = 15.",
+   "[1 mark] Therefore, the two parts are 12 and 15."
+  ],
+  "finalAnswer": "The two parts are 12 and 15.",
+  "pyqYear": "2018",
+  "answer": "The two parts are 12 and 15.",
+  "ncertRef": "PYQ 30/1 Q14"
+ },
+ {
+  "id": "FPQ-M-2022S-30-6-1-Q2",
+  "subject": "Maths",
+  "topicKey": "quadratic-equations",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "Solve for x : 2x² - 2√2 x + 1 = 0",
+  "solutionSteps": [
+   "[1 mark] Using quadratic formula x = (-b ± √(b² - 4ac)) / 2a, substitute values to get x = (2√2 ± √((2√2)² - 4(2)(1))) / 4",
+   "[1 mark] Simplify to get x = (2√2 ± √(8 - 8)) / 4 = 2√2 / 4 = 1/√2, 1/√2"
+  ],
+  "finalAnswer": "x = 1/√2, 1/√2",
+  "pyqYear": "2022",
+  "answer": "x = 1/√2, 1/√2",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/6/1 Q2"
+ },
+ {
+  "id": "FPQ-M-2019-30-4-2-Q1",
+  "subject": "Maths",
+  "topicKey": "quadratic-equations",
+  "section": "A",
+  "marks": 1,
+  "format": "Short",
+  "questionText": "For what values of k does the quadratic equation 4x² - 12x - k = 0 have no real roots ?",
+  "solutionSteps": [
+   "[1 mark] For no real roots, the discriminant D < 0. Here a = 4, b = -12, c = -k. So, b² - 4ac = (-12)² - 4(4)(-k) < 0. Thus, 144 + 16k < 0, which gives 16k < -144, or k < -9."
+  ],
+  "finalAnswer": "k < -9",
+  "pyqYear": "2019",
+  "answer": "k < -9",
+  "pyqSet": "2",
+  "ncertRef": "PYQ 30/4/2 Q1"
+ },
+ {
+  "id": "FPQ-M-2020-30-1-3-Q32",
+  "subject": "Maths",
+  "topicKey": "quadratic-equations",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "A man can row a boat downstream 20 km in 2 hours and upstream 4 km in 2 hours. Find his speed of rowing in still water. Also find the speed of the stream.",
+  "solutionSteps": [
+   "[1 mark] Let the speed of the man in still water be x km/h and the speed of the stream be y km/h. Then downstream speed = (x + y) km/h and upstream speed = (x - y) km/h.",
+   "[1 mark] Using speed = distance / time, x + y = 20 / 2 = 10 and x - y = 4 / 2 = 2.",
+   "[1 mark] Solving the linear equations gives 2x = 12, so x = 6, and y = 4. Speed in still water is 6 km/h and speed of stream is 4 km/h."
+  ],
+  "finalAnswer": "Speed of rowing in still water is 6 km/h and speed of the stream is 4 km/h.",
+  "pyqYear": "2020",
+  "answer": "Speed of rowing in still water is 6 km/h and speed of the stream is 4 km/h.",
+  "pyqSet": "3",
+  "ncertRef": "PYQ 30/1/3 Q32"
+ },
+ {
+  "id": "FPQ-M-2019S-30-1-1-Q3",
+  "subject": "Maths",
+  "topicKey": "quadratic-equations",
+  "section": "A",
+  "marks": 1,
+  "format": "Short",
+  "questionText": "For what values of 'a' the quadratic equation 9x² - 3ax + 1 = 0 has equal roots ?",
+  "solutionSteps": [
+   "[1 mark] For equal roots, the discriminant D must be equal to zero. Therefore, (-3a)² - 4(9)(1) = 0, which gives 9a² - 36 = 0, leading to a² = 4, and hence a = ±2."
+  ],
+  "finalAnswer": "a = ±2",
+  "pyqYear": "2019",
+  "answer": "a = ±2",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/1/1 Q3"
+ },
+ {
+  "id": "FPQ-M-2022-30-4-1-Q10",
+  "subject": "Maths",
+  "topicKey": "arithmetic-progression",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "If the last term of an A.P. of 30 terms is 119 and the 8th term from the end (towards the first term) is 91, then find the common difference of the A.P. Hence, find the sum of all the terms of the A.P.",
+  "solutionSteps": [
+   "[1 mark] Given that the last term of the A.P. of 30 terms is 119, so a_30 = a + 29d = 119.",
+   "[1 mark] The 8th term from the end is the 23rd term from the beginning, so a_23 = a + 22d = 91. Solving these two equations gives a = 3 and d = 4.",
+   "[1 mark] Finding the sum of all 30 terms using the formula S_n = (n/2)(a + l), S_30 = (30/2)(3 + 119) = 1830."
+  ],
+  "finalAnswer": "Common difference is 4 and sum of 30 terms is 1830",
+  "pyqYear": "2022",
+  "answer": "Common difference is 4 and sum of 30 terms is 1830",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/4/1 Q10"
+ },
+ {
+  "id": "FPQ-M-2022-30-1-1-Q1",
+  "subject": "Maths",
+  "topicKey": "arithmetic-progression",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "Find the sum of first 30 terms of AP : - 30, - 24, - 18, ...... .",
+  "solutionSteps": [
+   "[1 mark] Identify a = -30, d = (-24) - (-30) = 6, and n = 30, and write the formula S_n = (n/2)[2a + (n - 1)d].",
+   "[1 mark] Substitute the values to get S_30 = (30/2)[2(-30) + (30 - 1)6] = 15[-60 + 174] = 1710."
+  ],
+  "finalAnswer": "1710",
+  "pyqYear": "2022",
+  "answer": "1710",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/1/1 Q1"
+ },
+ {
+  "id": "FPQ-M-2020-30-1-1-Q6",
+  "subject": "Maths",
+  "topicKey": "arithmetic-progression",
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The value of x for which 2x, (x + 10) and (3x + 2) are the three consecutive terms of an AP, is",
+  "solutionSteps": [
+   "[1 mark] Since 2x, (x + 10) and (3x + 2) are in AP, 2(x + 10) = 2x + (3x + 2), which gives 2x + 20 = 5x + 2, leading to 3x = 18 and x = 6, matching option (a)."
+  ],
+  "finalAnswer": "(a) 6",
+  "pyqYear": "2020",
+  "options": [
+   "6",
+   "-6",
+   "18",
+   "-18"
+  ],
+  "answer": "6",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/1/1 Q6"
+ },
+ {
+  "id": "FPQ-M-2022-30-4-2-Q10",
+  "subject": "Maths",
+  "topicKey": "arithmetic-progression",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "In an A.P., the sum of first n terms is (n/2)(3n + 5). Find the 25th term of the A.P.",
+  "solutionSteps": [
+   "[1 mark] Given Sn = (n/2)(3n + 5). Substituting n = 1, we get S1 = a1 = (1/2)(3(1) + 5) = 4.",
+   "[1 mark] Substituting n = 2, S2 = (2/2)(3(2) + 5) = 11. Therefore, the second term a2 = S2 - S1 = 11 - 4 = 7, and the common difference d = a2 - a1 = 7 - 4 = 3.",
+   "[1 mark] Using the formula an = a + (n - 1)d, a25 = a + 24d = 4 + 24(3) = 4 + 72 = 76."
+  ],
+  "finalAnswer": "76",
+  "pyqYear": "2022",
+  "answer": "76",
+  "pyqSet": "2",
+  "ncertRef": "PYQ 30/4/2 Q10"
+ },
+ {
+  "id": "FPQ-M-2022-30-2-1-Q6",
+  "subject": "Maths",
+  "topicKey": "arithmetic-progression",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "Find the sum of first 20 terms of an A.P. whose nth term is given as aₙ = 5 – 2n.",
+  "solutionSteps": [
+   "[1 mark] Find the first term a₁ = 5 - 2(1) = 3 and the twentieth term a₂₀ = 5 - 2(20) = -35.",
+   "[1 mark] Calculate the sum using the formula Sₙ = (n/2)(a₁ + aₙ), so S₂₀ = (20/2)(3 + (-35)) = 10(-32) = -320."
+  ],
+  "finalAnswer": "-320",
+  "pyqYear": "2022",
+  "answer": "-320",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/2/1 Q6"
+ },
+ {
+  "id": "FPQ-M-2020-30-1-1-Q7",
+  "subject": "Maths",
+  "topicKey": "arithmetic-progression",
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The first term of an AP is p and the common difference is q, then its 10th term is",
+  "solutionSteps": [
+   "[1 mark] Using the nth term formula a_n = a + (n - 1)d, substituting a = p, d = q, and n = 10 gives a_10 = p + (10 - 1)q = p + 9q, which corresponds to option (c)."
+  ],
+  "finalAnswer": "(c) p + 9q",
+  "pyqYear": "2020",
+  "options": [
+   "q+9p",
+   "p-9q",
+   "p+9q",
+   "2p+9q"
+  ],
+  "answer": "p+9q",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/1/1 Q7"
+ },
+ {
+  "id": "FPQ-M-2022-30-4-3-Q8",
+  "subject": "Maths",
+  "topicKey": "arithmetic-progression",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "The sum of the first three terms of an A.P. is 33. If the product of first and third term exceeds the second term by 29, find the A.P.",
+  "solutionSteps": [
+   "[1 mark] Let the three terms of A.P. be a - d, a, a + d. Their sum is (a - d) + a + (a + d) = 3a = 33, which gives a = 11.",
+   "[1 mark] According to the question, (a - d)(a + d) = a + 29, which simplifies to a² - d² = a + 29. Substituting a = 11 gives 121 - d² = 11 + 29 = 40, so d² = 81 and d = ±9.",
+   "[1 mark] When a = 11 and d = 9, the A.P. is 2, 11, 20, ... When a = 11 and d = -9, the A.P. is 20, 11, 2, ..."
+  ],
+  "finalAnswer": "A.P. is 2, 11, 20, ... or 20, 11, 2, ...",
+  "pyqYear": "2022",
+  "answer": "A.P. is 2, 11, 20, ... or 20, 11, 2, ...",
+  "pyqSet": "3",
+  "ncertRef": "PYQ 30/4/3 Q8"
+ },
+ {
+  "id": "FPQ-M-2022-30-2-2-Q3",
+  "subject": "Maths",
+  "topicKey": "arithmetic-progression",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "Which term of the A.P. -11/2, -3, -1/2, ...., is 49/2 ?",
+  "solutionSteps": [
+   "[1 mark] Identified first term a = -11/2, common difference d = -3 - (-11/2) = 5/2, and nth term a_n = 49/2.",
+   "[1 mark] Applied the formula a_n = a + (n - 1)d to find 49/2 = -11/2 + (n - 1)(5/2), leading to n = 13."
+  ],
+  "finalAnswer": "13th term",
+  "pyqYear": "2022",
+  "answer": "13th term",
+  "pyqSet": "2",
+  "ncertRef": "PYQ 30/2/2 Q3"
+ },
+ {
+  "id": "FPQ-M-2020-30-4-1-Q28",
+  "subject": "Maths",
+  "topicKey": "arithmetic-progression",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "The sum of the first 30 terms of an A.P. is 1920. If the fourth term is 18, find its 11th term.",
+  "solutionSteps": [
+   "[1 mark] Using the formula for the sum of n terms, S_30 = 30/2 (2a + 29d) = 1920, which simplifies to 2a + 29d = 128.",
+   "[1 mark] Using the formula for the nth term, a_4 = a + 3d = 18. Solving 2a + 29d = 128 and a + 3d = 18 simultaneously gives a = 6 and d = 4.",
+   "[1 mark] Finding the 11th term using a_11 = a + 10d = 6 + 10(4) = 46."
+  ],
+  "finalAnswer": "46",
+  "pyqYear": "2020",
+  "answer": "46",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/4/1 Q28"
+ },
+ {
+  "id": "FPQ-M-2022-30-3-1-Q5",
+  "subject": "Maths",
+  "topicKey": "arithmetic-progression",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "For what value of 'n', are the nᵗʰ terms of the APs : 9, 7, 5, ..... and 15, 12, 9, ..... the same ?",
+  "solutionSteps": [
+   "[1 mark] Write the expressions for the nᵗʰ terms of both APs: 9 + (n - 1)(-2) and 15 + (n - 1)(-3).",
+   "[1 mark] Equate the two nᵗʰ terms and solve for n: 9 - 2(n - 1) = 15 - 3(n - 1), which gives n = 7."
+  ],
+  "finalAnswer": "n = 7",
+  "pyqYear": "2022",
+  "answer": "n = 7",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/3/1 Q5"
+ },
+ {
+  "id": "FPQ-M-2020-30-3-2-Q10",
+  "subject": "Maths",
+  "topicKey": "arithmetic-progression",
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The value of p for which (2p + 1), 10 and (5p + 5) are three consecutive terms of an AP is",
+  "solutionSteps": [
+   "[1 mark] Since (2p + 1), 10 and (5p + 5) are in AP, 10 - (2p + 1) = (5p + 5) - 10, which gives 9 - 2p = 5p - 5, leading to 7p = 14 and p = 2, matching option (d)."
+  ],
+  "finalAnswer": "(d) 2",
+  "pyqYear": "2020",
+  "options": [
+   "-1",
+   "-2",
+   "1",
+   "2"
+  ],
+  "answer": "2",
+  "pyqSet": "2",
+  "ncertRef": "PYQ 30/3/2 Q10"
+ },
+ {
+  "id": "FPQ-M-2020-30-2-3-Q32",
+  "subject": "Maths",
+  "topicKey": "arithmetic-progression",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "Which term of the A.P. 20, 19 1/4, 18 1/2, 17 3/4, ..... is the first negative term.",
+  "solutionSteps": [
+   "[1 mark] Identify the first term a = 20 and the common difference d = 19 1/4 - 20 = -3/4 = -0.75.",
+   "[1 mark] Set up the inequality for the nth term to be less than zero: a + (n - 1)d < 0, which gives 20 + (n - 1)(-3/4) < 0.",
+   "[1 mark] Solve the inequality: 80 - 3n + 3 < 0 => 3n > 83 => n > 27 2/3, so the first negative term is the 28th term."
+  ],
+  "finalAnswer": "28th term",
+  "pyqYear": "2020",
+  "answer": "28th term",
+  "pyqSet": "3",
+  "ncertRef": "PYQ 30/2/3 Q32"
+ },
+ {
+  "id": "FPQ-M-2020-30-4-1-Q2",
+  "subject": "Maths",
+  "topicKey": "arithmetic-progression",
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The first term of an A.P. is 5 and the last term is 45. If the sum of all the terms is 400, the number of terms is",
+  "solutionSteps": [
+   "[1 mark] Using the formula for the sum of n terms of an A.P., Sn = (n / 2) × (a + l), we get 400 = (n / 2) × (5 + 45), which gives 400 = 25n, and hence n = 16."
+  ],
+  "finalAnswer": "(D) 16",
+  "pyqYear": "2020",
+  "options": [
+   "20",
+   "8",
+   "10",
+   "16"
+  ],
+  "answer": "16",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/4/1 Q2"
+ },
+ {
+  "id": "FPQ-M-2022-30-4-3-Q4",
+  "subject": "Maths",
+  "topicKey": "arithmetic-progression",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "Find the sum of all 11 terms of an A.P. whose 6th term is 30.",
+  "solutionSteps": [
+   "[1 mark] Given 6th term is 30, so a + 5d = 30.",
+   "[1 mark] Using the sum formula S_n = (n/2)[2a + (n - 1)d], S_11 = (11/2)[2a + 10d] = 11(a + 5d) = 11 × 30 = 330."
+  ],
+  "finalAnswer": "330",
+  "pyqYear": "2022",
+  "answer": "330",
+  "pyqSet": "3",
+  "ncertRef": "PYQ 30/4/3 Q4"
+ },
+ {
+  "id": "FPQ-M-2022S-30-6-1-Q3",
+  "subject": "Maths",
+  "topicKey": "arithmetic-progression",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "Find the number of terms of the A.P. : 293, 285, 277, ..., 53",
+  "solutionSteps": [
+   "[1 mark] Identify the first term a = 293 and common difference d = 285 - 293 = -8, and apply the nth term formula tn = a + (n - 1)d = 53.",
+   "[1 mark] Substitute the values to get 293 + (n - 1)(-8) = 53, solve for n to get 8n = 248, which gives n = 31."
+  ],
+  "finalAnswer": "31",
+  "pyqYear": "2022",
+  "answer": "31",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/6/1 Q3"
+ },
+ {
+  "id": "FPQ-M-2019-30-1-1-Q4",
+  "subject": "Maths",
+  "topicKey": "arithmetic-progression",
+  "section": "A",
+  "marks": 1,
+  "format": "Short",
+  "questionText": "How many two digits numbers are divisible by 3?",
+  "solutionSteps": [
+   "[1 mark] The two-digit numbers divisible by 3 form an AP: 12, 15, 18, ..., 99. Using the AP formula a_n = a + (n - 1)d, we get 99 = 12 + (n - 1) × 3, which gives n = 30."
+  ],
+  "finalAnswer": "30",
+  "pyqYear": "2019",
+  "answer": "30",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/1/1 Q4"
+ },
+ {
+  "id": "FPQ-M-2022S-30-6-2-Q1",
+  "subject": "Maths",
+  "topicKey": "arithmetic-progression",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "How many terms are there in the A.P. : 12x, 10x, 8x, ..., - 2x ?",
+  "solutionSteps": [
+   "[1 mark] Identify a = 12x, d = -2x, an = -2x and apply the formula an = a + (n - 1)d to write -2x = 12x + (n - 1)(-2x)",
+   "[1 mark] Simplify to get -14x = (n - 1)(-2x), solve for n - 1 = 7, leading to n = 8"
+  ],
+  "finalAnswer": "8 terms",
+  "pyqYear": "2022",
+  "answer": "8 terms",
+  "pyqSet": "2",
+  "ncertRef": "PYQ 30/6/2 Q1"
+ },
+ {
+  "id": "FPQ-M-2018S-30-3-Q9",
+  "subject": "Maths",
+  "topicKey": "triangles",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "X is a point on the side BC of △ABC. XM and XN are drawn parallel to AB and AC respectively meeting AB in N and AC in M. MN produced meets CB produced at T. Prove that TX² = TB × TC",
+  "solutionSteps": [
+   "[1 mark] Prove triangle TXN similar to triangle TCM and triangle TBN similar to triangle TXM to write TX / TC = XN / CM = TN / TM and TB / TX = BN / TN = XM / TM, leading to TX times TM = TC times TN and TM = TX times TN / TB.",
+   "[1 mark] Substitute TM into the first relation to get TX² = TC times TB."
+  ],
+  "finalAnswer": "TX² = TB × TC",
+  "pyqYear": "2018",
+  "answer": "TX² = TB × TC",
+  "ncertRef": "PYQ 30/3 Q9"
+ },
+ {
+  "id": "FPQ-M-2019-30-1-1-Q9",
+  "subject": "Maths",
+  "topicKey": "coordinate-geometry",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "Find the ratio in which the segment joining the points (1, - 3) and (4, 5) is divided by x-axis ? Also find the coordinates of this point on x-axis.",
+  "solutionSteps": [
+   "[1 mark] Let the required point on x-axis be (a, 0) and the ratio be k : 1. Using the section formula for the y-coordinate, 0 = (5k - 3) / (k + 1), which gives k = 3 / 5. Thus, the required ratio is 3 : 5.",
+   "[1 mark] Substituting k = 3/5 into the x-coordinate formula, a = (4(3/5) + 1) / ((3/5) + 1) = 17/8. Therefore, the coordinates of the point on the x-axis are (17/8, 0)."
+  ],
+  "finalAnswer": "Ratio is 3 : 5 and the point is (17/8, 0)",
+  "pyqYear": "2019",
+  "answer": "Ratio is 3 : 5 and the point is (17/8, 0)",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/1/1 Q9"
+ },
+ {
+  "id": "FPQ-M-2020-30-1-1-Q9",
+  "subject": "Maths",
+  "topicKey": "coordinate-geometry",
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "If the point P(k, 0) divides the line segment joining the points A(2, -2) and B(-7, 4) in the ratio 1 : 2, then the value of k is",
+  "solutionSteps": [
+   "[1 mark] Using the section formula for the y-coordinate, 0 = (1(4) + 2(-2)) / (1 + 2) or for the x-coordinate, k = (1(-7) + 2(2)) / (1 + 2) = (-7 + 4) / 3 = -3 / 3 = -1, which matches option (d)."
+  ],
+  "finalAnswer": "-1",
+  "pyqYear": "2020",
+  "options": [
+   "1",
+   "2",
+   "-2",
+   "-1"
+  ],
+  "answer": "-1",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/1/1 Q9"
+ },
+ {
+  "id": "FPQ-M-2020-30-4-3-Q34",
+  "subject": "Maths",
+  "topicKey": "coordinate-geometry",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "Find the co-ordinates of the points of trisection of the line segment joining the points (3, - 1) and (6, 8).",
+  "solutionSteps": [
+   "[1 mark] Let C and D be the points of trisection of the line segment joining A(3, -1) and B(6, 8) such that AC = CD = DB. Point C divides AB in the ratio 1 : 2.",
+   "[1 mark] Using the section formula, the co-ordinates of C are x = (1 × 6 + 2 × 3) / (1 + 2) = 4 and y = (1 × 8 + 2 × (-1)) / (1 + 2) = 2, so C is (4, 2).",
+   "[1 mark] Point D divides AB in the ratio 2 : 1. Using the section formula, the co-ordinates of D are x = (2 × 6 + 1 × 3) / (2 + 1) = 5 and y = (2 × 8 + 1 × (-1)) / (2 + 1) = 5, so D is (5, 5)."
+  ],
+  "finalAnswer": "The co-ordinates of the points of trisection are (4, 2) and (5, 5).",
+  "pyqYear": "2020",
+  "answer": "The co-ordinates of the points of trisection are (4, 2) and (5, 5).",
+  "pyqSet": "3",
+  "ncertRef": "PYQ 30/4/3 Q34"
+ },
+ {
+  "id": "FPQ-M-2020-30-3-1-Q11",
+  "subject": "Maths",
+  "topicKey": "coordinate-geometry",
+  "section": "A",
+  "marks": 1,
+  "format": "Short",
+  "questionText": "√2 times the distance between (0, 5) and (-5, 0) is ______.",
+  "solutionSteps": [
+   "[1 mark] Distance = √((-5 - 0)² + (0 - 5)²) = √(25 + 25) = √50 = 5√2. Required value = √2 × 5√2 = 10."
+  ],
+  "finalAnswer": "10",
+  "pyqYear": "2020",
+  "answer": "10",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/3/1 Q11"
+ },
+ {
+  "id": "FPQ-M-2020-30-2-1-Q34",
+  "subject": "Maths",
+  "topicKey": "areas-related-to-circles",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "The area of a circular play ground is 22176 cm². Find the cost of fencing this ground at the rate of ₹ 50 per metre.",
+  "solutionSteps": [
+   "[1 mark] Let the radius of the playground be r cm. Area = πr² = 22176 cm², which gives r = 84 cm.",
+   "[1 mark] Circumference = 2πr = 2 × (22 / 7) × 84 = 528 cm.",
+   "[1 mark] Cost of fencing = 528 × (50 / 100) = ₹ 264."
+  ],
+  "finalAnswer": "₹ 264",
+  "pyqYear": "2020",
+  "answer": "₹ 264",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/2/1 Q34"
+ },
+ {
+  "id": "FPQ-M-2020-30-1-1-Q24",
+  "subject": "Maths",
+  "topicKey": "areas-related-to-circles",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "A piece of wire 22 cm long is bent into the form of an arc of a circle subtending an angle of 60° at its centre. Find the radius of the circle. [Use π = 22/7]",
+  "solutionSteps": [
+   "[1 mark] Length of arc = (θ / 360°) × 2 × π × r, so (60° / 360°) × 2 × (22 / 7) × r = 22",
+   "[1 mark] Solving for r, we get r = 21 cm"
+  ],
+  "finalAnswer": "21 cm",
+  "pyqYear": "2020",
+  "answer": "21 cm",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/1/1 Q24"
+ },
+ {
+  "id": "FPQ-M-2020-30-1-2-Q26",
+  "subject": "Maths",
+  "topicKey": "areas-related-to-circles",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "The perimeter of a sector of a circle of radius 5.2 cm is 16.4 cm. Find the area of the sector.",
+  "solutionSteps": [
+   "[1 mark] Perimeter of sector = 2r + l = 16.4 cm. Substituting r = 5.2 cm, 2(5.2) + l = 16.4 gives arc length l = 6 cm.",
+   "[1 mark] Area of sector = (1/2) × l × r = (1/2) × 6 × 5.2 = 15.6 cm²."
+  ],
+  "finalAnswer": "15.6 cm²",
+  "pyqYear": "2020",
+  "answer": "15.6 cm²",
+  "pyqSet": "2",
+  "ncertRef": "PYQ 30/1/2 Q26"
+ },
+ {
+  "id": "FPQ-M-2020-30-5-1-Q8",
+  "subject": "Maths",
+  "topicKey": "surface-areas-and-volumes",
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "The radius of a sphere (in cm) whose volume is 12π cm³, is",
+  "solutionSteps": [
+   "[1 mark] Volume of sphere = (4/3)πr³ = 12π, so r³ = (12π × 3) / (4π) = 9, therefore r = 9¹/³ = (3²)¹/³ = 3²/³, matching option (c)."
+  ],
+  "finalAnswer": "(C) 3²/³",
+  "pyqYear": "2020",
+  "options": [
+   "3",
+   "3√3",
+   "3²/³",
+   "3¹/³"
+  ],
+  "answer": "3²/³",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/5/1 Q8"
+ },
+ {
+  "id": "FPQ-M-2022-30-4-1-Q6",
+  "subject": "Maths",
+  "topicKey": "surface-areas-and-volumes",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "The curved surface area of a right circular cylinder is 176 sq cm and its volume is 1232 cu cm. What is the height of the cylinder ?",
+  "solutionSteps": [
+   "[1 mark] Writing CSA formula 2πrh = 176 and volume formula πr²h = 1232, and dividing them to find radius r = 14 cm.",
+   "[1 mark] Substituting r = 14 cm in CSA formula to get height h = 2 cm."
+  ],
+  "finalAnswer": "2 cm",
+  "pyqYear": "2022",
+  "answer": "2 cm",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/4/1 Q6"
+ },
+ {
+  "id": "FPQ-M-2020-30-1-1-Q17",
+  "subject": "Maths",
+  "topicKey": "surface-areas-and-volumes",
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "Two cones have their heights in the ratio 1:3 and radii in the ratio 3:1. What is the ratio of their volumes?",
+  "solutionSteps": [
+   "[1 mark] Volume of cone = (1/3)πr²h. Ratio of volumes = ((1/3)πr₁²h₁) / ((1/3)πr₂²h₂) = (r₁/r₂)² × (h₁/h₂) = (3/1)² × (1/3) = 9/1 × (1/3) = 3/1, i.e., 3:1."
+  ],
+  "finalAnswer": "3:1",
+  "pyqYear": "2020",
+  "options": [
+   "1:3",
+   "3:1",
+   "1:1",
+   "9:1"
+  ],
+  "answer": "3:1",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/1/1 Q17"
+ },
+ {
+  "id": "FPQ-M-2018S-30-2-Q3",
+  "subject": "Maths",
+  "topicKey": "surface-areas-and-volumes",
+  "section": "A",
+  "marks": 1,
+  "format": "Short",
+  "questionText": "Two cubes have their volumes in the ratio 1 : 27. Find the ratio of their surface areas.",
+  "solutionSteps": [
+   "[1 mark] Let the side of the first cube be a and the second be A. Given a³ / A³ = 1 / 27, so a / A = 1 / 3. The ratio of their surface areas is 6a² / 6A² = (a / A)² = (1 / 3)² = 1 / 9 or 1 : 9."
+  ],
+  "finalAnswer": "1 : 9",
+  "pyqYear": "2018",
+  "answer": "1 : 9",
+  "ncertRef": "PYQ 30/2 Q3"
+ },
+ {
+  "id": "FPQ-M-2019-30-2-2-Q20",
+  "subject": "Maths",
+  "topicKey": "surface-areas-and-volumes",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "A solid is in the form of a cylinder with hemispherical ends. The total height of the solid is 20 cm and the diameter of the cylinder is 7 cm. Find the total volume of the solid. (Use π = 22 / 7)",
+  "solutionSteps": [
+   "[0.5 mark] Radius of cylinder = radius of hemisphere = 7 / 2 cm",
+   "[0.5 mark] Height of cylinder = 20 - (7 / 2) - (7 / 2) = 13 cm",
+   "[1 mark] Total volume of solid = Volume of cylinder + 2 × Volume of hemisphere = (22 / 7) × (7 / 2)² × 13 + 2 × (2 / 3) × (22 / 7) × (7 / 2)³",
+   "[1 mark] Calculation and final answer: (22 / 7) × (49 / 4) × (13 + 14 / 3) = 4081 / 6 = 680.1 cm³ (approx.)"
+  ],
+  "finalAnswer": "680.1 cm³ (approx.)",
+  "pyqYear": "2019",
+  "answer": "680.1 cm³ (approx.)",
+  "pyqSet": "2",
+  "ncertRef": "PYQ 30/2/2 Q20"
+ },
+ {
+  "id": "FPQ-M-2020-30-5-1-Q26",
+  "subject": "Maths",
+  "topicKey": "surface-areas-and-volumes",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "2 cubes, each of volume 125 cm³, are joined end to end. Find the surface area of the resulting cuboid.",
+  "solutionSteps": [
+   "[0.5 mark] Side of cube = ∛125 = 5 cm",
+   "[0.5 mark] Dimensions of the resulting cuboid: 10 cm, 5 cm, 5 cm",
+   "[1 mark] Surface area of cuboid = 2(10 × 5 + 5 × 5 + 10 × 5) = 2(50 + 25 + 50) = 250 cm²"
+  ],
+  "finalAnswer": "250 cm²",
+  "pyqYear": "2020",
+  "answer": "250 cm²",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/5/1 Q26"
+ },
+ {
+  "id": "FPQ-M-2020-30-5-3-Q21",
+  "subject": "Maths",
+  "topicKey": "surface-areas-and-volumes",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "A cone and a cylinder have the same radii but the height of the cone is 3 times that of the cylinder. Find the ratio of their volumes.",
+  "solutionSteps": [
+   "[1 mark] Write the formula for the volume of the cone (1/3 × π × r² × h₁) and the cylinder (π × r² × h₂), and substitute h₁ = 3h₂.",
+   "[1 mark] Simplify the ratio to get the final answer as 1:1."
+  ],
+  "finalAnswer": "1:1",
+  "pyqYear": "2020",
+  "answer": "1:1",
+  "pyqSet": "3",
+  "ncertRef": "PYQ 30/5/3 Q21"
+ },
+ {
+  "id": "FPQ-M-2022-30-4-1-Q1",
+  "subject": "Maths",
+  "topicKey": "statistics",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "The mode of a grouped frequency distribution is 75 and the modal class is 65-80. The frequency of the class preceding the modal class is 6 and the frequency of the class succeeding the modal class is 8. Find the frequency of the modal class.",
+  "solutionSteps": [
+   "[1 mark] Write the mode formula and substitute the given values: Mode = l + ((f1 - f0) / (2f1 - f0 - f2)) × h, giving 75 = 65 + ((f1 - 6) / (2f1 - 6 - 8)) × 15.",
+   "[1 mark] Solve the equation to find the frequency of the modal class f1 = 10."
+  ],
+  "finalAnswer": "10",
+  "pyqYear": "2022",
+  "answer": "10",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/4/1 Q1"
+ },
+ {
+  "id": "FPQ-M-2020-30-1-1-Q20",
+  "subject": "Maths",
+  "topicKey": "statistics",
+  "section": "A",
+  "marks": 1,
+  "format": "Short",
+  "questionText": "If the mean of the first n natural number is 15, then find n.",
+  "solutionSteps": [
+   "[1 mark] Using the formula for the mean of first n natural numbers, [n(n + 1)] / [2n] = 15, which simplifies to (n + 1) / 2 = 15, giving n = 29."
+  ],
+  "finalAnswer": "n = 29",
+  "pyqYear": "2020",
+  "answer": "n = 29",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/1/1 Q20"
+ },
+ {
+  "id": "FPQ-M-2020-30-1-1-Q25",
+  "subject": "Maths",
+  "topicKey": "probability",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "If a number x is chosen at random from the numbers -3, -2, -1, 0, 1, 2, 3. What is probability that x² ≤ 4?",
+  "solutionSteps": [
+   "[1 mark] Total number of possible outcomes = 7, and favourable outcomes where x² ≤ 4 are -2, -1, 0, 1, 2, which is 5 in total.",
+   "[1 mark] Probability P(x² ≤ 4) = 5 / 7."
+  ],
+  "finalAnswer": "5 / 7",
+  "pyqYear": "2020",
+  "answer": "5 / 7",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/1/1 Q25"
+ },
+ {
+  "id": "FPQ-M-2020-30-1-1-Q18",
+  "subject": "Maths",
+  "topicKey": "probability",
+  "section": "A",
+  "marks": 1,
+  "format": "Short",
+  "questionText": "A letter of English alphabet is chosen at random. What is the probability that the chosen letter is a consonant.",
+  "solutionSteps": [
+   "[1 mark] Total number of letters in English alphabet = 26. Number of vowels = 5, so number of consonants = 21. Therefore, P(consonant) = 21 / 26."
+  ],
+  "finalAnswer": "21 / 26",
+  "pyqYear": "2020",
+  "answer": "21 / 26",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/1/1 Q18"
+ },
+ {
+  "id": "FPQ-M-2020-30-1-1-Q19",
+  "subject": "Maths",
+  "topicKey": "probability",
+  "section": "A",
+  "marks": 1,
+  "format": "Short",
+  "questionText": "A die is thrown once. What is the probability of getting a number less than 3?",
+  "solutionSteps": [
+   "[1 mark] Total possible outcomes when a die is thrown = 6. Favorable outcomes for getting a number less than 3 (1 and 2) = 2. Probability = 2 / 6 = 1 / 3."
+  ],
+  "finalAnswer": "1 / 3",
+  "pyqYear": "2020",
+  "answer": "1 / 3",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 30/1/1 Q19"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2022-31_2_1-Q02",
+  "subject": "Science",
+  "topicKey": "metals-and-non-metals",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "The atomic number of an element 'X' is 11.\n(i) Write the electronic configurations of X and find its valency.\n(ii) Write the formula and nature of its oxide.",
+  "solutionSteps": [
+   "[0.5 mark] Electronic configuration of X is 2, 8, 1.",
+   "[0.5 mark] Valency of X is 1.",
+   "[0.5 mark] Formula of its oxide is X2O (or Na2O).",
+   "[0.5 mark] Nature of the oxide is basic."
+  ],
+  "finalAnswer": "Electronic configuration: 2, 8, 1; Valency: 1; Oxide formula: X2O; Nature: Basic",
+  "pyqYear": "2022",
+  "answer": "Electronic configuration: 2, 8, 1; Valency: 1; Oxide formula: X2O; Nature: Basic",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 31/2/1 Q2"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2020-31_1_2-Q25",
+  "subject": "Science",
+  "topicKey": "metals-and-non-metals",
+  "section": "D",
+  "marks": 5,
+  "format": "Long",
+  "questionText": "(a) What is thermit process ? Where is this process used? Write balanced chemical equation for the reaction involved. (b) Where does the metal aluminium, used in the process, occurs in the reactivity series of metals? (c) Name the substances that are getting oxidised and reduced in the process.",
+  "solutionSteps": [
+   "[1 mark] Definition of thermit process: The reduction of a metal oxide to metal using aluminium powder as a reducing agent, which is a highly exothermic displacement reaction.",
+   "[1 mark] Use of thermit process: It is used to join cracked railway tracks or machine parts.",
+   "[1 mark] Balanced chemical equation: Fe₂O₃ (s) + 2Al (s) → 2Fe (l) + Al₂O₃ (s) + Heat",
+   "[1 mark] Position of aluminium in reactivity series: Aluminium is placed high up in the reactivity series of metals, above iron, zinc, lead, etc.",
+   "[1 mark] Substances oxidised and reduced: Aluminium (Al) is getting oxidised to Al₂O₃, and ferric oxide (Fe₂O₃) is getting reduced to iron (Fe)."
+  ],
+  "finalAnswer": "Thermit process uses Al to reduce metal oxides like Fe₂O₃; Al is oxidised, Fe₂O₃ is reduced, and Al is high in the reactivity series.",
+  "pyqYear": "2020",
+  "answer": "Thermit process uses Al to reduce metal oxides like Fe₂O₃; Al is oxidised, Fe₂O₃ is reduced, and Al is high in the reactivity series.",
+  "pyqSet": "2",
+  "ncertRef": "PYQ 31/1/2 Q25"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2020-31_1_1-Q01",
+  "subject": "Science",
+  "topicKey": "carbon-and-its-compounds",
+  "section": "A",
+  "marks": 1,
+  "format": "Short",
+  "questionText": "Name a cyclic unsaturated carbon compound.",
+  "solutionSteps": [
+   "[1 mark] Benzene (C₆H₆) or Cyclohexene (C₆H₁₀)"
+  ],
+  "finalAnswer": "Benzene",
+  "pyqYear": "2020",
+  "answer": "Benzene",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 31/1/1 Q1"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2022-31_1_2-Q07",
+  "subject": "Science",
+  "topicKey": "carbon-and-its-compounds",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "The molecular formulae of two alkynes, A and B are CxH2 and C3Hy respectively. (a) Find the values of x and y. (b) Write the names of A and B.",
+  "solutionSteps": [
+   "[1 mark] For part (a), the general formula for alkynes is CnH2n-2. For CxH2, 2x - 2 = 2, so 2x = 4, giving x = 2. For C3Hy, n = 3, so y = 2(3) - 2 = 4, giving y = 4.",
+   "[1 mark] For part (b), alkyne A with molecular formula C2H2 is Ethyne, and alkyne B with molecular formula C3H4 is Propyne."
+  ],
+  "finalAnswer": "x = 2, y = 4; A is Ethyne, B is Propyne",
+  "pyqYear": "2022",
+  "answer": "x = 2, y = 4; A is Ethyne, B is Propyne",
+  "pyqSet": "2",
+  "ncertRef": "PYQ 31/1/2 Q7"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2020-31_1_1-Q17",
+  "subject": "Science",
+  "topicKey": "carbon-and-its-compounds",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "3 mL of ethanol is taken in a test tube and warmed gently in a water bath. A 5% solution of alkaline potassium permanganate is added first drop by drop to this solution, then in excess.\n(i) How is 5% solution of KMnO₄ prepared?\n(ii) State the role of alkaline potassium permanganate in this reaction. What happens on adding it in excess?\n(iii) Write chemical equation of this reaction.",
+  "solutionSteps": [
+   "[1 mark] (i) 5 g of potassium permanganate (KMnO₄) is dissolved in 95 mL of water to make 100 mL of 5% solution by mass.",
+   "[1 mark] (ii) Alkaline KMnO₄ acts as an oxidising agent (it oxidises ethanol to ethanoic acid). On adding it in excess, the pink colour of KMnO₄ does not disappear and the solution retains its pink colour because no more ethanol is left to be oxidised.",
+   "[1 mark] (iii) CH₃CH₂OH + 2[O] -> (Alkaline KMnO₄ / Heat) -> CH₃COOH + H₂O"
+  ],
+  "finalAnswer": "Ethanol is oxidised to ethanoic acid by alkaline potassium permanganate.",
+  "pyqYear": "2020",
+  "answer": "Ethanol is oxidised to ethanoic acid by alkaline potassium permanganate.",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 31/1/1 Q17"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2022-31_2_1-Q01",
+  "subject": "Science",
+  "topicKey": "carbon-and-its-compounds",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "Carbon prefers to share its valence electrons with other atoms of carbon or with atoms of other elements rather than gaining or losing the valence electrons in order to attain noble gas configuration. Give reasons to justify this statement.",
+  "solutionSteps": [
+   "[1 mark] It cannot gain four electrons to form C⁴⁻ anion because it would be difficult for its nucleus with six protons to hold on to ten electrons.",
+   "[1 mark] It cannot lose four electrons to form C⁴⁺ cation because it would require a large amount of energy to remove four electrons leaving behind a carbon cation with six protons holding on to just two electrons."
+  ],
+  "finalAnswer": "Carbon shares electrons to form covalent bonds because gaining or losing four electrons is energetically unfavorable.",
+  "pyqYear": "2022",
+  "answer": "Carbon shares electrons to form covalent bonds because gaining or losing four electrons is energetically unfavorable.",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 31/2/1 Q1"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2020-31_1_2-Q01",
+  "subject": "Science",
+  "topicKey": "carbon-and-its-compounds",
+  "section": "A",
+  "marks": 1,
+  "format": "Short",
+  "questionText": "Name the functional group present in propanone.",
+  "solutionSteps": [
+   "[1 mark] The functional group present in propanone is the ketone group (-CO-)."
+  ],
+  "finalAnswer": "Ketone group (-CO-)",
+  "pyqYear": "2020",
+  "answer": "Ketone group (-CO-)",
+  "pyqSet": "2",
+  "ncertRef": "PYQ 31/1/2 Q1"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2020-31_4_1-Q17",
+  "subject": "Science",
+  "topicKey": "carbon-and-its-compounds",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "Carbon, a member of group 14, forms a large number of carbon compounds estimated to be about three million. Why is this property not exhibited by other elements of this group ? Explain.",
+  "solutionSteps": [
+   "[1 mark] Mention the two unique properties of carbon responsible for the formation of a large number of compounds: catenation and tetravalency.",
+   "[1 mark] Explain catenation: Carbon has the unique ability to form bonds with other atoms of carbon, giving rise to long chains, branched chains and rings of various sizes due to its small size and strong carbon-carbon covalent bond strength.",
+   "[1 mark] Explain why other group 14 elements do not exhibit this property to the same extent: As we go down the group, atomic size increases, and due to the larger size of atoms (like silicon, germanium), the interatomic bonds become much weaker, making catenation very weak."
+  ],
+  "finalAnswer": "Carbon shows catenation and tetravalency due to its small size, which leads to strong covalent bonding. Other group 14 elements have larger atoms with weaker interatomic bonds.",
+  "pyqYear": "2020",
+  "answer": "Carbon shows catenation and tetravalency due to its small size, which leads to strong covalent bonding. Other group 14 elements have larger atoms with weaker interatomic bonds.",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 31/4/1 Q17"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2022-COMPTT-31_6_3-Q02",
+  "subject": "Science",
+  "topicKey": "carbon-and-its-compounds",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "Carbon forms compounds mainly by covalent bonding. Why ?",
+  "solutionSteps": [
+   "[1 mark] Carbon has 4 valence electrons in its outermost shell and it cannot gain 4 electrons to form C^4- anion because it would be difficult for the nucleus with 6 protons to hold on to 10 electrons.",
+   "[1 mark] It cannot lose 4 electrons to form C^4+ cation because it requires a large amount of energy to remove 4 electrons; hence it shares electrons to form covalent compounds."
+  ],
+  "finalAnswer": "Carbon shares electrons to achieve a noble gas configuration because losing or gaining 4 electrons is not possible due to energy considerations.",
+  "pyqYear": "2022",
+  "answer": "Carbon shares electrons to achieve a noble gas configuration because losing or gaining 4 electrons is not possible due to energy considerations.",
+  "pyqSet": "3",
+  "ncertRef": "PYQ 31/6/3 Q2"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2020-31_3_1-Q01",
+  "subject": "Science",
+  "topicKey": "carbon-and-its-compounds",
+  "section": "A",
+  "marks": 1,
+  "format": "Short",
+  "questionText": "How are covalent bonds formed?",
+  "solutionSteps": [
+   "[1 mark] Covalent bonds are formed by the sharing of one or more pairs of electrons between two atoms so that both atoms achieve a stable nearest noble gas electronic configuration (complete octet or duplet)."
+  ],
+  "finalAnswer": "Covalent bonds are formed by the sharing of electron pairs between atoms.",
+  "pyqYear": "2020",
+  "answer": "Covalent bonds are formed by the sharing of electron pairs between atoms.",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 31/3/1 Q1"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2019-31_1_1-Q23",
+  "subject": "Science",
+  "topicKey": "carbon-and-its-compounds",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "In three test tubes A, B, and C, three different liquids namely, distilled water, underground water and distilled water in which a pinch of calcium sulphate is dissolved, respectively are taken. Equal amount of soap solution is added to each test tube and the contents are shaken. In which test tube will the length of the foam (lather) be longest ? Justify your answer.",
+  "solutionSteps": [
+   "[1 mark] The length of the foam will be longest in test tube A.",
+   "[1 mark] Distilled water in test tube A is free from dissolved calcium and magnesium salts, hence it does not form scum and forms lather easily with soap. Test tubes B and C contain dissolved salts making the water hard, which reacts with soap to form insoluble precipitates (scum) instead of lather."
+  ],
+  "finalAnswer": "Test tube A will have the longest foam as distilled water is soft water.",
+  "pyqYear": "2019",
+  "answer": "Test tube A will have the longest foam as distilled water is soft water.",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 31/1/1 Q23"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2020-31_2_3-Q23",
+  "subject": "Science",
+  "topicKey": "human-eye-and-colourful-world",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "List three common refractive defects of vision. Suggest the ways of correcting these defects.",
+  "solutionSteps": [
+   "[1 mark] 1. Myopia (near-sightedness): Corrected using a concave lens of suitable focal length.",
+   "[1 mark] 2. Hypermetropia (far-sightedness): Corrected using a convex lens of suitable focal length.",
+   "[1 mark] 3. Presbyopia: Corrected using a bifocal lens or suitable converging/diverging lenses."
+  ],
+  "finalAnswer": "Myopia (concave lens), Hypermetropia (convex lens), and Presbyopia (bifocal lens).",
+  "pyqYear": "2020",
+  "answer": "Myopia (concave lens), Hypermetropia (convex lens), and Presbyopia (bifocal lens).",
+  "pyqSet": "3",
+  "ncertRef": "PYQ 31/2/3 Q23"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2020-31_4_3-Q23",
+  "subject": "Science",
+  "topicKey": "human-eye-and-colourful-world",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "Which defect of the eye is known as far-sightedness ? When does this defect arise ? State two reasons. How is this defect corrected ?",
+  "solutionSteps": [
+   "[1 mark] The defect of the eye known as far-sightedness is Hypermetropia. A person with this defect can see distant objects clearly but cannot see nearby objects distinctly as the near point recedes away from 25 cm.",
+   "[1 mark] Two reasons for this defect are: (1) Focal length of the eye lens is too long. (2) Eyeball has become too small.",
+   "[1 mark] This defect is corrected by using a convex lens of appropriate power, which converges the light rays before they enter the eye so that the image is formed on the retina."
+  ],
+  "finalAnswer": "Hypermetropia; caused by long focal length or small eyeball; corrected using a convex lens.",
+  "pyqYear": "2020",
+  "answer": "Hypermetropia; caused by long focal length or small eyeball; corrected using a convex lens.",
+  "pyqSet": "3",
+  "ncertRef": "PYQ 31/4/3 Q23"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2022-31_1_1-Q12",
+  "subject": "Science",
+  "topicKey": "electricity",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "(a)(i) Define Electric Power and write its SI unit.(ii) Two bulbs rated 100 W; 220 V and 60 W; 220 V are connected in parallel to an electric mains of 220 V. Find the current drawn by the bulbs from the mains.",
+  "solutionSteps": [
+   "[1 mark] Electric power is defined as the rate at which electric energy is dissipated or consumed in an electric circuit. Its S.I. unit is watt.",
+   "[1 mark] Current drawn by the first bulb (I1) = 100 W / 220 V = 100/220 A, and current drawn by the second bulb (I2) = 60 W / 220 V = 60/220 A.",
+   "[1 mark] Total current drawn from the mains = I1 + I2 = (100/220) + (60/220) = 160/220 A = 0.73 A."
+  ],
+  "finalAnswer": "0.73 A",
+  "pyqYear": "2022",
+  "answer": "0.73 A",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 31/1/1 Q12"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2022-31_3_2-Q07",
+  "subject": "Science",
+  "topicKey": "electricity",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "An electric heater rated 1100 W operates at 220 V. Calculate (i) its resistance, and (ii) the current drawn by it.",
+  "solutionSteps": [
+   "[1 mark] For calculating current: P = V × I, so I = P / V = 1100 W / 220 V = 5 A.",
+   "[1 mark] For calculating resistance: R = V / I = 220 V / 5 A = 44 Ω, or using R = V² / P = (220)² / 1100 = 44 Ω."
+  ],
+  "finalAnswer": "Resistance is 44 Ω and current is 5 A.",
+  "pyqYear": "2022",
+  "answer": "Resistance is 44 Ω and current is 5 A.",
+  "pyqSet": "2",
+  "ncertRef": "PYQ 31/3/2 Q7"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2020-31_3_2-Q29",
+  "subject": "Science",
+  "topicKey": "electricity",
+  "section": "D",
+  "marks": 5,
+  "format": "Long",
+  "questionText": "(a) Define Power and state its SI unit. (b) A torch bulb is rated 5 V and 500 mA. Calculate its (i) Power (ii) Resistances (iii) Energy consumed when it is lighted for 2½ hours.",
+  "solutionSteps": [
+   "[1 mark] Definition of Power: The rate of doing work or rate of consumption of electrical energy. SI unit of power is Watt (W).",
+   "[1 mark] Given data: Potential difference V = 5 V, Current I = 500 mA = 0.5 A. Formula for power P = V × I = 5 V × 0.5 A = 2.5 W.",
+   "[1 mark] Formula for resistance R = V / I = 5 V / 0.5 A = 10 Ω.",
+   "[1 mark] Time t = 2.5 hours = 2.5 × 3600 s = 9000 s. Energy E = P × t = 2.5 W × 9000 s = 22500 J.",
+   "[1 mark] Alternative unit for Energy: E = 2.5 W × 2.5 h = 6.25 Wh or 0.00625 kWh."
+  ],
+  "finalAnswer": "Power = 2.5 W, Resistance = 10 Ω, Energy = 22500 J",
+  "pyqYear": "2020",
+  "answer": "Power = 2.5 W, Resistance = 10 Ω, Energy = 22500 J",
+  "pyqSet": "2",
+  "ncertRef": "PYQ 31/3/2 Q29"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2020-31_3_1-Q06",
+  "subject": "Science",
+  "topicKey": "electricity",
+  "section": "A",
+  "marks": 1,
+  "format": "MCQ",
+  "questionText": "A cylindrical conductor of length ‘l’ and uniform area of cross section ‘A’ has resistance ‘R’. The area of cross section of another conductor of same material and same resistance but of length ‘2l’ is",
+  "solutionSteps": [
+   "[1 mark] Since resistance R = Ζ × (l / A), for the second conductor with length 2l and same resistance and material (same resistivity Ζ), R = Ζ × (2l / A') which implies A' = 2A."
+  ],
+  "finalAnswer": "2A",
+  "pyqYear": "2020",
+  "options": [
+   "A",
+   "3A",
+   "2A",
+   "3A"
+  ],
+  "answer": "2A",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 31/3/1 Q6"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2020-31_3_3-Q30",
+  "subject": "Science",
+  "topicKey": "electricity",
+  "section": "D",
+  "marks": 5,
+  "format": "Long",
+  "questionText": "(a) An electric bulb is rated at 200 V; 100 W. What is its resistance ? (b) Calculate the energy consumed by 3 such bulbs if they glow continuously for 10 hours for complete month of November. (c) Calculate the total cost if the rate is Rs. 6.50 per unit.",
+  "solutionSteps": [
+   "[1 mark] For part (a), using formula R = V² / P, substituting V = 200 V and P = 100 W to find resistance.",
+   "[1 mark] Calculating resistance R = (200 × 200) / 100 = 400 Ω with correct unit.",
+   "[1 mark] For part (b), total hours in November = 30 days × 10 hours/day = 300 hours, and total power for 3 bulbs = 3 × 100 W = 300 W = 0.3 kW.",
+   "[1 mark] Calculating electrical energy consumed E = Power × Time = 0.3 kW × 300 h = 90 kWh (or units).",
+   "[1 mark] For part (c), calculating total cost = 90 units × Rs. 6.50 per unit = Rs. 585.00."
+  ],
+  "finalAnswer": "Resistance = 400 Ω, Energy consumed = 90 kWh, Total cost = Rs. 585.00",
+  "pyqYear": "2020",
+  "answer": "Resistance = 400 Ω, Energy consumed = 90 kWh, Total cost = Rs. 585.00",
+  "pyqSet": "3",
+  "ncertRef": "PYQ 31/3/3 Q30"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2020-31_4_3-Q02",
+  "subject": "Science",
+  "topicKey": "electricity",
+  "section": "A",
+  "marks": 1,
+  "format": "Short",
+  "questionText": "When is the potential difference between two points in a current carrying conductor said to be 1 volt ?",
+  "solutionSteps": [
+   "[1 mark] The potential difference between two points is said to be 1 volt when 1 joule of work is done in moving a charge of 1 coulomb from one point to the other."
+  ],
+  "finalAnswer": "When 1 joule of work is done to move 1 coulomb of charge.",
+  "pyqYear": "2020",
+  "answer": "When 1 joule of work is done to move 1 coulomb of charge.",
+  "pyqSet": "3",
+  "ncertRef": "PYQ 31/4/3 Q2"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2022-31_2_1-Q12",
+  "subject": "Science",
+  "topicKey": "electricity",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "(a) List the factors on which the resistance of a uniform cylindrical conductor of a given material depends. (b) The resistance of a wire of 0.01 cm radius is 10 Ω. If the resistivity of the wire is 50 × 10⁻⁸ Ω m, find the length of this wire.",
+  "solutionSteps": [
+   "[1 mark] (a) Factors on which resistance depends: (i) Length of the conductor (l), (ii) Area of cross-section of the conductor (A) (or nature of material and temperature).",
+   "[1 mark] (b) Given r = 0.01 cm = 0.01 × 10⁻² m, R = 10 Ω, ρ = 50 × 10⁻⁸ Ω m. Formula: R = ρ(l / A) = ρ(l / (πr²))",
+   "[1 mark] Substituting values: l = (R × π × r²) / ρ = (10 × (22 / 7) × (0.01 × 10⁻²)²) / (50 × 10⁻⁸) = 0.628 m"
+  ],
+  "finalAnswer": "Length of the wire is 0.628 m",
+  "pyqYear": "2022",
+  "answer": "Length of the wire is 0.628 m",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 31/2/1 Q12"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2022-31_2_3-Q10",
+  "subject": "Science",
+  "topicKey": "electricity",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "(a) What is the heating effect of electric current ?\n(b) Write an expression for the amount of heat produced in a resistor when an electric current is passed through it stating the meanings of the symbols used.\n(c) Name two appliances based on heating effect of electric current.",
+  "solutionSteps": [
+   "[1 mark] When an electric current is passed through a high resistance conductor, the conductor becomes very hot and produces heat. This is known as the heating effect of electric current.",
+   "[1 mark] Expression for heat produced: H = I²Rt. Meanings of symbols: H = Heat produced, I = Electric current, R = Resistance, t = Time.",
+   "[1 mark] Two appliances based on the heating effect of electric current are Electric iron and Electric heater."
+  ],
+  "finalAnswer": "H = I²Rt; Electric iron and Electric heater",
+  "pyqYear": "2022",
+  "answer": "H = I²Rt; Electric iron and Electric heater",
+  "pyqSet": "3",
+  "ncertRef": "PYQ 31/2/3 Q10"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2022-31_4_2-Q08",
+  "subject": "Science",
+  "topicKey": "magnetic-effects-of-electric-current",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "State giving reason : (a) What is observed when a current is passed through the aluminum rod from end B to end A ? (b) What change is observed in a situation in which the axis of the rod AB is moved and aligned parallel to the magnetic field and current is passed in the rod in the same direction ?",
+  "solutionSteps": [
+   "[1 mark] (a) When current is passed through the aluminum rod from end B to end A placed in a magnetic field, the rod experiences a displacement or force perpendicular to both the magnetic field and the direction of current, as given by Fleming's Left-Hand Rule.",
+   "[1 mark] Reason: A current-carrying conductor placed in a magnetic field experiences a magnetic force.",
+   "[1 mark] (b) When the axis of the rod is aligned parallel to the magnetic field, no force acts on the rod, and hence no displacement or change is observed because the force on a current-carrying conductor in a magnetic field is zero when it is parallel to the field."
+  ],
+  "finalAnswer": "(a) The rod is displaced due to magnetic force. (b) No force acts on the rod, hence no displacement is observed.",
+  "pyqYear": "2022",
+  "answer": "(a) The rod is displaced due to magnetic force. (b) No force acts on the rod, hence no displacement is observed.",
+  "pyqSet": "2",
+  "ncertRef": "PYQ 31/4/2 Q8"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2022-COMPTT-31_6_1-Q06",
+  "subject": "Science",
+  "topicKey": "magnetic-effects-of-electric-current",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "(a)(i) A magnetic compass shows a deflection when placed near a current carrying wire. How will the deflection of the compass get affected if the current in the wire is increased ? What does it indicate ?(ii) State Right hand thumb rule.",
+  "solutionSteps": [
+   "[1 mark] The deflection will increase. It indicates that the magnitude of the magnetic field produced at a given point increases as the current through the wire increases.",
+   "[1 mark] Right Hand Thumb Rule: If a current carrying conductor is imagined to be held in the right hand such that the thumb points along the direction of current, then the direction of the wrapped fingers will give the direction of magnetic field lines."
+  ],
+  "finalAnswer": "Deflection increases with current, indicating a stronger magnetic field; Right hand thumb rule gives the direction of magnetic field lines around a current-carrying conductor.",
+  "pyqYear": "2022",
+  "answer": "Deflection increases with current, indicating a stronger magnetic field; Right hand thumb rule gives the direction of magnetic field lines around a current-carrying conductor.",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 31/6/1 Q6"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2019-31_5_2-Q04",
+  "subject": "Science",
+  "topicKey": "magnetic-effects-of-electric-current",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "List four properties of magnetic field lines.",
+  "solutionSteps": [
+   "[1 mark] 1. Magnetic field lines emerge from the north pole and enter the south pole outside the magnet, and inside the magnet they move from the south pole to the north pole, forming closed loops.",
+   "[1 mark] 2. The tangent at any point on a magnetic field line gives the direction of the magnetic field at that point. 3. No two magnetic field lines can intersect each other because if they did, there would be two directions of the magnetic field at that point, which is impossible. 4. The relative strength of the magnetic field is shown by the degree of closeness of the field lines."
+  ],
+  "finalAnswer": "Magnetic field lines form closed loops, never intersect, point from north to south outside the magnet, and their crowding indicates field strength.",
+  "pyqYear": "2019",
+  "answer": "Magnetic field lines form closed loops, never intersect, point from north to south outside the magnet, and their crowding indicates field strength.",
+  "pyqSet": "2",
+  "ncertRef": "PYQ 31/5/2 Q4"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2022-31_1_1-Q10",
+  "subject": "Science",
+  "topicKey": "how-do-organisms-reproduce",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "(a) Mention one function each of the following organs in human male reproductive system : (i) Testis (ii) Scrotum (iii) Vas deferens (iv) Prostate gland (b) Name the type of germ cell which (i) is motile, and (ii) stores food.",
+  "solutionSteps": [
+   "[1 mark] (a) (i) Testis: To produce male gametes or sperms and testosterone hormone. (ii) Scrotum: To provide lower temperature for sperm formation. (iii) Vas deferens: Transport of sperms. (iv) Prostate gland: Secretion of fluid for easier transport and nutrition of sperms.",
+   "[1 mark] (b) (i) Sperm is the motile germ cell.",
+   "[1 mark] (b) (ii) Egg or Ovum is the germ cell that stores food."
+  ],
+  "finalAnswer": "(a) Functions of testis, scrotum, vas deferens, and prostate gland respectively. (b) (i) Sperm (ii) Egg / Ovum",
+  "pyqYear": "2022",
+  "answer": "(a) Functions of testis, scrotum, vas deferens, and prostate gland respectively. (b) (i) Sperm (ii) Egg / Ovum",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 31/1/1 Q10"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2022-31_1_1-Q04",
+  "subject": "Science",
+  "topicKey": "how-do-organisms-reproduce",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "Which one of the two multicellular organisms Spirogyra and Planaria reproduces by regeneration and why ? Give an example of any other organism which can also reproduce by the same process.",
+  "solutionSteps": [
+   "[0.5 mark] Planaria.",
+   "[1 mark] Regeneration is carried out by specialised cells which proliferate and make large numbers of cells, a capability not present in Spirogyra.",
+   "[0.5 mark] Hydra (or any other correct example)."
+  ],
+  "finalAnswer": "Planaria reproduces by regeneration using specialised cells, and Hydra is another example of an organism that reproduces by regeneration.",
+  "pyqYear": "2022",
+  "answer": "Planaria reproduces by regeneration using specialised cells, and Hydra is another example of an organism that reproduces by regeneration.",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 31/1/1 Q4"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2022-COMPTT-31_6_2-Q11",
+  "subject": "Science",
+  "topicKey": "how-do-organisms-reproduce",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "(a) Explain the surgical method of contraception used by (i) males, and (ii) females to prevent fertilisation. (b) Write the role of oral pills taken by women as a contraceptive.",
+  "solutionSteps": [
+   "[1 mark] (a) (i) In males, the vas deferens is blocked surgically (vasectomy), which prevents the transfer of sperms.",
+   "[1 mark] (a) (ii) In females, the fallopian tube is blocked surgically (tubectomy), so the egg cannot reach the uterus and fertilisation does not take place.",
+   "[1 mark] (b) Oral pills change the hormonal balance in females, which prevents the release of eggs and thereby prevents fertilisation."
+  ],
+  "finalAnswer": "Vasectomy blocks vas deferens, tubectomy blocks fallopian tubes, and oral pills alter hormonal balance to prevent egg release.",
+  "pyqYear": "2022",
+  "answer": "Vasectomy blocks vas deferens, tubectomy blocks fallopian tubes, and oral pills alter hormonal balance to prevent egg release.",
+  "pyqSet": "2",
+  "ncertRef": "PYQ 31/6/2 Q11"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2022-31_1_3-Q04",
+  "subject": "Science",
+  "topicKey": "how-do-organisms-reproduce",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "(a) What happens when in a human female the egg released by the ovary is not fertilised? (b) Name one bacterial and one viral infection caused due to unsafe sex.",
+  "solutionSteps": [
+   "[1 mark] If the egg is not fertilized, it lives for about one day and the thickened uterine lining slowly breaks and comes out through the vagina as blood and mucous along with the unfertilized egg (menstruation).",
+   "[0.5 mark] Bacterial infection caused due to unsafe sex: Gonorrhoea or Syphilis.",
+   "[0.5 mark] Viral infection caused due to unsafe sex: Warts or AIDS."
+  ],
+  "finalAnswer": "Menstruation occurs; Bacterial: Gonorrhoea, Viral: Warts or AIDS.",
+  "pyqYear": "2022",
+  "answer": "Menstruation occurs; Bacterial: Gonorrhoea, Viral: Warts or AIDS.",
+  "pyqSet": "3",
+  "ncertRef": "PYQ 31/1/3 Q4"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2020-31_4_3-Q28",
+  "subject": "Science",
+  "topicKey": "how-do-organisms-reproduce",
+  "section": "D",
+  "marks": 5,
+  "format": "Long",
+  "questionText": "(a) List the sequence of events in the uterus of a human female from fertilisation of egg till childbirth. (b) State the changes that are observed in the uterus if fertilisation of egg does not occur.",
+  "solutionSteps": [
+   "[1 mark] The zygote gets implanted in the lining of the uterus and receives nourishment from the mother's blood through the placenta.",
+   "[1 mark] The embryo develops into a foetus and the period of intrauterine development is called gestation, lasting for about 9 months.",
+   "[1 mark] Childbirth or parturition occurs due to rhythmic contractions of the muscles of the uterus.",
+   "[1 mark] If fertilisation does not occur, the thick and spongy lining of the uterus is no longer needed.",
+   "[1 mark] This lining slowly breaks and comes out through the vagina as blood and mucous, a process known as menstruation."
+  ],
+  "finalAnswer": "Implantation and gestation lead to childbirth, while lack of fertilisation leads to menstruation.",
+  "pyqYear": "2020",
+  "answer": "Implantation and gestation lead to childbirth, while lack of fertilisation leads to menstruation.",
+  "pyqSet": "3",
+  "ncertRef": "PYQ 31/4/3 Q28"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2022-31_2_1-Q03",
+  "subject": "Science",
+  "topicKey": "how-do-organisms-reproduce",
+  "section": "B",
+  "marks": 2,
+  "format": "Short",
+  "questionText": "Give reasons : (i) Placenta is extremely essential for foetal development. (ii) Uterine lining becomes thick and spongy after fertilisation.",
+  "solutionSteps": [
+   "[1 mark] Placenta provides nutrients, glucose, and oxygen to the growing embryo and removes wastes generated by the embryo by transferring them into the mother's blood.",
+   "[1 mark] Uterine lining becomes thick and spongy to provide nourishment and rich blood supply required for the implantation and development of the fertilised egg (embryo)."
+  ],
+  "finalAnswer": "Placenta supplies nutrients and oxygen while removing wastes, and the thick uterine lining nourishes the developing embryo.",
+  "pyqYear": "2022",
+  "answer": "Placenta supplies nutrients and oxygen while removing wastes, and the thick uterine lining nourishes the developing embryo.",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 31/2/1 Q3"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2020-31_1_2-Q19",
+  "subject": "Science",
+  "topicKey": "how-do-organisms-reproduce",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "(a) List in tabular form two differences between binary fission and multiple fission. (b) What happens when a mature Spirogyra filament attains",
+  "solutionSteps": [
+   "[1 mark] Binary fission: Parent organism divides into two equal individuals. Multiple fission: Parent organism divides into many daughter cells simultaneously.",
+   "[1 mark] Binary fission: Occurs under favourable conditions. Multiple fission: Occurs during unfavourable conditions, often protected by a cyst.",
+   "[1 mark] Spirogyra maturation: When a mature Spirogyra filament attains considerable length, it breaks up into two or smaller fragments or pieces, and each fragment grows into a new individual through fragmentation."
+  ],
+  "finalAnswer": "Binary fission produces two cells under favourable conditions; multiple fission produces many cells under unfavourable conditions; mature Spirogyra undergoes fragmentation to form new filaments.",
+  "pyqYear": "2020",
+  "answer": "Binary fission produces two cells under favourable conditions; multiple fission produces many cells under unfavourable conditions; mature Spirogyra undergoes fragmentation to form new filaments.",
+  "pyqSet": "2",
+  "ncertRef": "PYQ 31/1/2 Q19"
+ },
+ {
+  "id": "FPQ-SCI-PYQ-2022-31_1_1-Q13",
+  "subject": "Science",
+  "topicKey": "our-environment",
+  "section": "C",
+  "marks": 3,
+  "format": "Short",
+  "questionText": "(a) Name the group of organisms which form in the first trophic level of all food chains. Why are they called so ? (b) Why are the human beings most adversely affected by bio-magnification ? (c) State one ill-effect of the absence of decomposers from a natural ecosystem.",
+  "solutionSteps": [
+   "[1 mark] (a) Producers form the first trophic level because they can manufacture food by the process of photosynthesis.",
+   "[1 mark] (b) Human beings occupy the top trophic level in food chains, resulting in the maximum accumulation of harmful non-degradable chemicals due to bio-magnification.",
+   "[1 mark] (c) In the absence of decomposers, recycling of minerals will not take place and the earth would be covered with dead bodies and foul smell."
+  ],
+  "finalAnswer": "Producers form the first trophic level, humans accumulate maximum toxins due to bio-magnification, and absence of decomposers stops nutrient recycling.",
+  "pyqYear": "2022",
+  "answer": "Producers form the first trophic level, humans accumulate maximum toxins due to bio-magnification, and absence of decomposers stops nutrient recycling.",
+  "pyqSet": "1",
+  "ncertRef": "PYQ 31/1/1 Q13"
+ }
+]

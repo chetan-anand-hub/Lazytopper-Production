@@ -30,12 +30,27 @@ describe("FREE-DL-1 /free-study-material-class-10", () => {
   it("every download is a committed file under public/, saved with the download attribute", () => {
     const { container } = page();
     const downloads = [...container.querySelectorAll("a[download]")].map((a) => a.getAttribute("href") as string);
-    expect(downloads.length).toBe(6);
+    expect(downloads.length).toBe(6 + 26);
     for (const href of downloads) {
       expect(href.startsWith("/")).toBe(true);
       expect(existsSync(resolve(process.cwd(), "public", href.slice(1))), href).toBe(true);
     }
     for (const id of ["free-dl-syllabus", "free-dl-keywords", "free-dl-rubric"]) expect(screen.getByTestId(id)).toBeTruthy();
+  });
+
+  it("FREE-PYQ-2: 26 chapter PYQ files are open; the two whole-subject files go through a free sign-in back to this page", () => {
+    page();
+    expect(screen.getByTestId("free-pyq-list-maths").querySelectorAll("a[download]").length).toBe(13);
+    expect(screen.getByTestId("free-pyq-list-science").querySelectorAll("a[download]").length).toBe(13);
+    for (const subject of ["maths", "science"]) {
+      const a = screen.getByTestId(`free-pyq-all-${subject}`);
+      expect(a.getAttribute("data-state")).toBe("sign-in");
+      expect(a.hasAttribute("download")).toBe(false);
+      const href = a.getAttribute("href") as string;
+      expect(href.startsWith("/login?reason=login&redirect=")).toBe(true);
+      expect(decodeURIComponent(href.split("redirect=")[1])).toBe(`${FREE_STUDY_PATH}?pyq=${subject}`);
+      expect(existsSync(resolve(process.cwd(), "public", `free/pyq/lazytopper-class-10-${subject}-all-chapters-pyqs.pdf`))).toBe(true);
+    }
   });
 
   it("sells nothing, claims no affiliation, and uses none of the banned words", () => {

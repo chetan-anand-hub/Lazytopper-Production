@@ -98,7 +98,7 @@ export const SEO_PAGE_SPECS: Readonly<Record<string, SeoPageSpec>> = {
     h1: "Free Class 10 Study Material 2027 \u2014 Maths & Science PDFs",
     title: "Free Class 10 Study Material 2027 (PDF) | LazyTopper",
     description:
-      "Free CBSE Class 10 PDFs for 2027: syllabus weightage, must-write keywords for all 27 chapters, an examiner-style grading rubric and more. No sign-up.",
+      "Free CBSE Class 10 PDFs for 2027: chapter-wise PYQs with solutions, syllabus weightage, must-write keywords of all 27 chapters, grading rubric. No sign-up.",
     linkLabel: "Free Class 10 study material",
   },
   // CC27-SITE-1: no price, no "free" in the head (a bonus inside paid products).

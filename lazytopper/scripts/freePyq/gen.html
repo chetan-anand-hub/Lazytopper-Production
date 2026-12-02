@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>Free PYQ generator (dev only)</title>
+    <style>
+      body { margin: 0; background: #fff; }
+      #doc { width: 760px; margin: 0 auto; }
+      .free-pyq-break { break-before: page; }
+      /* print as text: keep a question (and a worked answer) on one page where it fits */
+      .lt-wsp__q { break-inside: avoid; }
+      .lt-wsp__sol { break-inside: avoid; }
+      .lt-wsp__wm { display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="doc"></div>
+    <script type="module" src="./genEntry.ts"></script>
+  </body>
+</html>

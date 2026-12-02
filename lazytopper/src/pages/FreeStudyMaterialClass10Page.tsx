@@ -3,6 +3,8 @@ import SeoLandingShell from "../components/seoPages/SeoLandingShell";
 import { FREE_STUDY_PATH } from "../components/seoPages/seoPages";
 import { GRADING_RUBRIC_PDF, SYLLABUS_2027_PDF } from "../config/freeDownloads";
 import { FREE_STUDY_FAQ } from "../components/seo/faqContent";
+import FreePyqBundleLink from "../components/seoPages/FreePyqBundleLink";
+import { FREE_PYQ_YEARS, freePyqChapters } from "../lib/packs/freePyq";
 import { CC27_CREDIT, CC27_KEYWORDS_PDF, CC27_SAMPLE_CHAPTER, CC27_SAMPLE_SCIENCE_CHAPTER, CC27_SAMPLE_START_HERE } from "../config/crashCourse";
 
 /**
@@ -21,6 +23,13 @@ interface FreePdf {
   pages: string;
   testId: string;
 }
+
+/** The free channels (short links on our domain: vercel.json redirects to the WhatsApp channel, Telegram and Discord). */
+const CHANNELS: ReadonlyArray<{ label: string; href: string }> = [
+  { label: "WhatsApp", href: "/whatsapp" },
+  { label: "Telegram", href: "/telegram" },
+  { label: "Discord", href: "/discord" },
+];
 
 const PDFS: readonly FreePdf[] = [
   {
@@ -47,12 +56,14 @@ const PDFS: readonly FreePdf[] = [
 ];
 
 export default function FreeStudyMaterialClass10Page() {
+  const chapters = freePyqChapters();
+  const total = chapters.reduce((n, c) => n + c.count, 0);
   return (
     <SeoLandingShell
       path={FREE_STUDY_PATH}
       testId="free-study-page"
       eyebrow="CBSE Class 10 · Maths and Science · 2026-27"
-      sub="Free PDFs for the 2027 boards: the syllabus with unit marks, the must-write keywords of every chapter, an examiner-style grading rubric and sample Crash Course chapters. No sign-up needed to download."
+      sub="Free PDFs for the 2027 boards: chapter-wise previous year questions with solutions, the syllabus with unit marks, the must-write keywords of every chapter, an examiner-style grading rubric and sample Crash Course chapters. No sign-up needed to download."
       cta={{ to: "#free-pdfs", label: "Download the free PDFs", testId: "free-cta-hero" }}
       faq={FREE_STUDY_FAQ}
     >
@@ -71,6 +82,38 @@ export default function FreeStudyMaterialClass10Page() {
           ))}
         </ul>
         <p className="lt-seol__fine">{CC27_CREDIT}</p>
+      </section>
+
+      <section aria-labelledby="free-pyqs-h" id="free-pyqs">
+        <h2 id="free-pyqs-h">Chapter-wise PYQs with solutions (free PDFs)</h2>
+        <p>
+          {total} real CBSE board questions from the {FREE_PYQ_YEARS} papers, up to 30 per chapter, most-asked first. Every question is
+          followed by its worked solution with CBSE step marks, and only questions on the 2026-27 syllabus are included. Each chapter
+          file is free to download, no sign-up needed.
+        </p>
+        {(["maths", "science"] as const).map((subject) => (
+          <div key={subject}>
+            <h3 id={`free-pyqs-${subject}`}>{subject === "maths" ? "Maths" : "Science"} PYQs, chapter-wise</h3>
+            <ul data-testid={`free-pyq-list-${subject}`}>
+              {chapters
+                .filter((c) => c.subject === subject)
+                .map((c) => (
+                  <li key={c.slug}>
+                    <a href={c.href} download data-testid={`free-pyq-${c.slug}`}>
+                      {c.label} PYQs (PDF)
+                    </a>{" "}
+                    · {c.count} questions
+                  </li>
+                ))}
+            </ul>
+            <div className="lt-seol__actions">
+              <FreePyqBundleLink subject={subject} pathname={FREE_STUDY_PATH} />
+            </div>
+          </div>
+        ))}
+        <p className="lt-seol__fine">
+          Want every chapter in one file? Sign in free and download all Maths or all Science PYQs as a single PDF.
+        </p>
       </section>
 
       <section aria-labelledby="free-cc27-h">
@@ -111,6 +154,18 @@ export default function FreeStudyMaterialClass10Page() {
             <Link to="/packs">PDF packs</Link> and <Link to="/cbq-packs">CBQ packs</Link>: each has a free sample.
           </li>
         </ul>
+      </section>
+
+      <section aria-labelledby="free-channels-h">
+        <h2 id="free-channels-h">New free PDFs on our channels</h2>
+        <p>Every new free PDF and the daily important question are posted on our WhatsApp, Telegram and Discord channels first.</p>
+        <div className="lt-seol__actions" data-testid="free-channels">
+          {CHANNELS.map((l) => (
+            <a key={l.href} className="lt-seol__btn" href={l.href} target="_blank" rel="noopener">
+              {l.label} channel
+            </a>
+          ))}
+        </div>
       </section>
 
       <section aria-labelledby="free-check-h">
