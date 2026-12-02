@@ -100,6 +100,7 @@ export default function PackMiniSampleLink({ sku, target, surface, tone = "light
       data-testid={`pack-mini-${mini.id}`}
       data-surface={surface}
       data-state="sign-in"
+      data-signin-cta=""
     >
       <span className="lt-psm__icon" aria-hidden="true">&#8681;</span>
       {words}
