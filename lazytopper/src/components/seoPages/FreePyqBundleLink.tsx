@@ -14,7 +14,8 @@ import {
  *   signed in  -> a same-origin download of the subject file;
  *   signed out -> /login, returning to THIS page with `?pyq=<subject>`; back on the page the link says the file is ready.
  * The prerendered page is signed out, so it always paints the sign-in link; the app swaps in the download once it knows the user.
- * Plain anchors, no router. Nothing here grants access to a paid file.
+ * Plain anchors, no router. Nothing here grants access to a paid file. `data-signin-cta` keeps the link (and its section) in the
+ * prerendered page: the capture strips every other /login link with its whole <section>.
  */
 function useAuthIfAny(): { user: unknown; loading: boolean } | null {
   try {
@@ -69,6 +70,7 @@ export default function FreePyqBundleLink({ subject, pathname }: FreePyqBundleLi
       }}
       data-testid={testId}
       data-state="sign-in"
+      data-signin-cta=""
     >
       {label} in one file (free sign-in)
     </a>
