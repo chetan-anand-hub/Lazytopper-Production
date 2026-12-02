@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import SeoLandingShell from "../components/seoPages/SeoLandingShell";
-import { CBSE_MARKING_SCHEME_SOURCE_URL, MARKING_SCHEME_PATH, PAPER_SECTIONS } from "../components/seoPages/seoPages";
+import { CBSE_MARKING_SCHEME_SOURCE_URL, GRADING_RUBRIC_PDF, MARKING_SCHEME_PATH, PAPER_SECTIONS } from "../components/seoPages/seoPages";
 import { MARKING_SCHEME_FAQ } from "../components/seo/faqContent";
 
 /**
@@ -139,6 +139,20 @@ export default function MarkingSchemeClass10Page() {
           If your later steps show that you know the method, the mistake is not a concept gap. Sorting your lost marks
           this way tells you whether to revise the chapter or just slow down and write the unit.
         </p>
+      </section>
+
+      <section aria-labelledby="mscheme-rubric">
+        <h2 id="mscheme-rubric">Free download: examiner-style grading rubric</h2>
+        <p>
+          A three-page PDF for Maths and Science: the checkpoints in each type of answer, the typical marks at each, what
+          earns full marks and where marks get cut, and a 10-point self-check scorecard to run on your own practice paper.
+          It is a LazyTopper revision guide, not a CBSE document. No sign-up needed.
+        </p>
+        <div className="lt-seol__actions">
+          <a className="lt-seol__btn" href={GRADING_RUBRIC_PDF} download data-testid="mscheme-rubric-download">
+            Download the grading rubric (PDF)
+          </a>
+        </div>
       </section>
 
       <section aria-labelledby="mscheme-check">
