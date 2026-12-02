@@ -161,7 +161,7 @@ export const FREE_STUDY_FAQ: readonly FaqItem[] = [
   {
     question: "Which years do the chapter-wise PYQs cover?",
     answer:
-      "Each chapter file has up to 30 real CBSE board questions from the 2023 to 2026 papers, most-asked first, each with a worked solution showing the CBSE step marks. Questions on topics removed from the 2026-27 syllabus are left out.",
+      "Each chapter file has up to 30 real CBSE board questions from the 2018 to 2026 papers (there was no board exam in 2021), most-asked first, each with a worked solution showing the CBSE step marks. Questions on topics removed from the 2026-27 syllabus are left out.",
   },
   {
     question: "Are they for the 2026-27 syllabus and the 2027 boards?",

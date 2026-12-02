@@ -8,6 +8,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { FREE_PYQ_MAX, FREE_PYQ_RANK, freePyqChapters, freePyqHref, freePyqBundleHref, yearsLabel } from "./freePyq";
 import { chapterPackRows, isStepMarked, loadChapter } from "./packContent";
+import extraRows from "./freePyqExtra.json";
 import { PACK_CHAPTER_SLUGS } from "../../services/packs";
 import { SURFACE_BANNED_PHRASES, scanContentForPhrases } from "../../../../scripts/src/syllabusGuard";
 
@@ -31,7 +32,8 @@ describe("FREE-PYQ-1 ranking", () => {
     const texts: string[] = [];
     for (const [slug, rows] of Object.entries(FREE_PYQ_RANK)) {
       await loadChapter(slug);
-      const byId = new Map(chapterPackRows(slug).map((q) => [q.id, q]));
+      const extras = (extraRows as Array<{ id: string; topicKey: string }>).filter((q) => q.topicKey === slug);
+      const byId = new Map([...chapterPackRows(slug), ...extras].map((q) => [q.id, q as ReturnType<typeof chapterPackRows>[number]]));
       for (const r of rows) {
         const q = byId.get(r.id);
         expect(q, `${slug} ${r.id}`).toBeTruthy();
@@ -44,6 +46,19 @@ describe("FREE-PYQ-1 ranking", () => {
     const hits = scanContentForPhrases(texts.join("\n"), SURFACE_BANNED_PHRASES);
     expect([...hits.keys()]).toEqual([]);
   }, 300000);
+
+  it("FREE-PYQ-3: every 2018-22 row is a step-marked board question of its own year with its paper reference, never a bank id", () => {
+    const rows = extraRows as Array<{ id: string; pyqYear: string; marks: number; section: string; ncertRef: string; options?: string[]; answer: string; solutionSteps: string[] }>;
+    expect(rows.length).toBeGreaterThan(0);
+    for (const q of rows) {
+      expect(q.id.startsWith("FPQ-"), q.id).toBe(true);
+      expect(["2018", "2019", "2020", "2022"]).toContain(q.pyqYear);
+      expect(isStepMarked(q), q.id).toBe(true);
+      expect(q.ncertRef.startsWith("PYQ "), q.id).toBe(true);
+      if (q.options) expect(q.options).toContain(q.answer);
+      expect(JSON.stringify(q)).not.toMatch(/[\u0900-\u097F]|\\frac|\$/);
+    }
+  });
 
   it("every chapter's PDF is committed under public/free/pyq/", () => {
     const chapters = freePyqChapters();

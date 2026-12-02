@@ -10,11 +10,22 @@
 import { chapterName, chapterPackRows, loadChapter, toWorksheetQuestion, bankSubjectOf } from "./packContent";
 import { FREE_PYQ_RANK, FREE_PYQ_YEARS, yearsLabel } from "./freePyq";
 import type { PersistedWorksheet } from "../../services/worksheetSessionStore";
+import type { CanonicalQuestion } from "../../data/predictionTypes";
+import extra from "./freePyqExtra.json";
+
+/**
+ * FREE-PYQ-3 (owner 2 Dec 2026 19:03 "start from 2018-2026"; 19:07 "go"): the 2018-2022 board questions that fill a chapter's file
+ * up to 30. They are NOT bank rows (the bank holds 2023-26): each was read from the official CBSE paper (scanned papers re-read
+ * from the page image and checked against the OCR text), and its step-marked solution was written to the official marking scheme
+ * where CBSE published one, then solved again independently and kept only when both agree and the step marks add up. Questions
+ * needing a figure, 4-mark questions of the old pattern, and topics outside the 2026-27 syllabus are left out.
+ */
+export const FREE_PYQ_EXTRA: readonly CanonicalQuestion[] = extra as unknown as CanonicalQuestion[];
 
 export async function freePyqWorksheet(slug: string, nowIso: string): Promise<PersistedWorksheet> {
   await loadChapter(slug);
   const ranked = FREE_PYQ_RANK[slug] ?? [];
-  const byId = new Map(chapterPackRows(slug).map((q) => [q.id, q]));
+  const byId = new Map([...chapterPackRows(slug), ...FREE_PYQ_EXTRA.filter((q) => q.topicKey === slug)].map((q) => [q.id, q]));
   const name = chapterName(slug);
   const questions = ranked.map((r, i) => {
     const row = byId.get(r.id);

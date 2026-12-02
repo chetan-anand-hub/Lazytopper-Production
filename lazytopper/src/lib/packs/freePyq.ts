@@ -17,7 +17,8 @@ import { packChapterLabel } from "./packLabels";
 
 export const FREE_PYQ_DIR = "/free/pyq";
 export const FREE_PYQ_MAX = 30;
-export const FREE_PYQ_YEARS = "2023–2026";
+/** FREE-PYQ-3 (owner 2 Dec 2026): 2018-2026 (no board exam in 2021). */
+export const FREE_PYQ_YEARS = "2018–2026";
 
 export interface FreePyqRankRow {
   id: string;
