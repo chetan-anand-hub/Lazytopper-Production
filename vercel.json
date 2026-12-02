@@ -133,6 +133,10 @@
       "destination": "/__shell.html"
     },
     {
+      "source": "/:path(free-study-material-class-10/?)",
+      "destination": "/__shell.html"
+    },
+    {
       "source": "/:path(for-parents/?)",
       "destination": "/__shell.html"
     },

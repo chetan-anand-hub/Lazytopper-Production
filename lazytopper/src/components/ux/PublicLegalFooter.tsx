@@ -135,6 +135,8 @@ export default function PublicLegalFooter({ className, fromParents = false, pack
       <Link to={to("/check-your-answer")}>How CBSE marks answers</Link>
       {/* PARENTS-1 — the parent landing page, same crawl-path reason as the guide above. */}
       <Link to="/for-parents">For parents</Link>
+      {/* FREE-DL-1 (owner, 2 Dec 2026) - the free downloads page, same crawl-path reason as the guide above. */}
+      <Link to={to("/free-study-material-class-10")}>Free PDFs</Link>
       {/* PACKS-ENTRY-1 (c) — a quiet link to the PDF packs, beside the legal links (this footer has no Pricing link). Flag off: absent. */}
       <PacksEntry kind="footer-link" href={to(packsHref)} />
       {LEGAL_LINKS.map(({ label, slug }) => (
