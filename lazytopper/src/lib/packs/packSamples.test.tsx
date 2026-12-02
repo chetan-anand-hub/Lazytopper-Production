@@ -84,7 +84,8 @@ describe("the sample catalogue", () => {
   });
 
   it("public/samples holds exactly the catalogue's files, nothing else", () => {
-    const onDisk = fs.readdirSync(SAMPLES_DIR).sort();
+    // SAMPLE-MINI-1: the mini samples live in their own folder (public/samples/mini/, pinned by packMiniSamples.test.ts).
+    const onDisk = fs.readdirSync(SAMPLES_DIR).filter((f) => f !== "mini").sort();
     expect(onDisk).toEqual(PACK_SAMPLES.map((s) => `${s.id}.pdf`).sort());
   });
 
@@ -153,7 +154,9 @@ describe("/packs", () => {
     // subject-less tiles offer BOTH subjects (never a hard-coded Maths under a generic label); the bundle has one file, labelled
     // PACKS-TIDY-1: the Chapter Pack still offers both; Subject and Mock rows have a Maths / Science switch and ONE sample for the chosen subject.
     const chapterCell = screen.getByTestId("packs-card-chapter").parentElement as HTMLElement;
-    expect(chapterCell.textContent).toContain("Free sample:");
+    // SAMPLE-MINI-1: the open one-page pair is the preview; the mini sample pair (free sign-in) sits above it.
+    expect(chapterCell.textContent).toContain("1-page preview, no sign-in:");
+    expect(chapterCell.textContent).toContain("Free sample pack:");
     expect(hrefOf("lazytopper-sample-chapter-science")).toBe("/samples/lazytopper-sample-chapter-science.pdf");
     expect(chapterCell.querySelectorAll("a.lt-psl")).toHaveLength(2);
     fireEvent.click(screen.getByTestId("packs-subject-science")); // PACKS-TIDY-2: ONE switch for both rows

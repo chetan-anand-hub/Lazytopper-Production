@@ -470,7 +470,11 @@ export function stripAuthChrome(root: Element): number {
   //    <section> goes, since its copy is signed-out-only; for the card the CTA and
   //    its explanatory <p> go, leaving the card's own header, which a signed-in
   //    visitor sees too.
-  for (const anchor of Array.from(root.querySelectorAll('a[href*="/login"]'))) {
+  //    EXCEPT a content sign-in CTA marked `data-signin-cta` (FREE-PYQ-2 / SAMPLE-MINI-1, 2 Dec 2026): a "free sign-in to
+  //    download" link that is part of the page's offer, which the app swaps for the download once it knows the visitor.
+  //    Unmarked, its link took the WHOLE enclosing <section> (the /packs hero card, the free page's PYQ list) out of the
+  //    captured page. The marker is opt-in, so every other login link is still stripped.
+  for (const anchor of Array.from(root.querySelectorAll('a[href*="/login"]:not([data-signin-cta])'))) {
     const section = anchor.closest("section");
     if (section && section !== root && root.contains(section)) {
       doomed.push(section);
@@ -533,7 +537,7 @@ export function stripAuthChrome(root: Element): number {
  * a bare login button.
  */
 export function countResidualAuthNodes(root: Element): number {
-  let residual = root.querySelectorAll('a[href*="/login"]').length;
+  let residual = root.querySelectorAll('a[href*="/login"]:not([data-signin-cta])').length;
   residual += root.querySelectorAll('[data-testid="shell-greeting"]').length;
   // Clock-derived figures (strip rule 4, PRICING-TB-1 OR-P1) — none may survive.
   residual += root.querySelectorAll(
