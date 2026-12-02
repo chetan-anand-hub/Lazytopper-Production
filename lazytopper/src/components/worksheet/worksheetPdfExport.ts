@@ -184,7 +184,16 @@ export interface WorksheetPdfOptions {
    * stays), marked "Sample - lazytopper.com", with `line` printed as the last line of the page (it carries the pack's price,
    * so it is drawn as an image: the rupee sign is not in the PDF font). Used only by the sample generator script.
    */
-  sample?: { line: string; meta?: string };
+  sample?: {
+    line: string;
+    meta?: string;
+    /**
+     * SAMPLE-MINI-1 (owner ruling 2 Dec 2026) - a several-page "mini pack" sample: the pack's own cover and EVERY body page (not page 1
+     * only), each body page still marked "Sample" with the price line. Still no buyer, no bridge pages, no paper code or QR. Honoured
+     * by the single-paper exporter only (exportWorksheetPdf). Absent/false: the one-page sample exactly as before.
+     */
+    full?: boolean;
+  };
   /**
    * BRIDGE-PDF-1 - pages 2 and 3 of a PURCHASED pack file ("Get this paper marked like a CBSE examiner" + the sample scorecard),
    * placed right after the cover. Only with a cover and never on a sample. buildPackFiles passes it only on the buyer's download.
@@ -777,7 +786,7 @@ export async function renderElementToPdf(element: ReactElement, filename: string
 
   // The cover (PDF-REBRAND-1) is its own full-bleed page; loaded only when asked for.
   let coverJpeg: string | null = null;
-  if (opts.cover && !opts.sample) {
+  if (opts.cover && (!opts.sample || opts.sample.full)) {
     const { PrintCover, COVER_W } = await import("./PrintCover");
     const cover = opts.cover;
     coverJpeg = await withHost(COVER_W, createElement(PrintCover, {
@@ -823,7 +832,7 @@ export async function renderElementToPdf(element: ReactElement, filename: string
     // 2. Paginate the tall raster across A4, leaving room for the crisp jsPDF page chrome.
     const pdf = new jsPDF(pdfCtorOptions(Boolean(opts.template)));
     // PACK-SAMPLE-1: the sample's pack + price travel in the PDF's Subject field (the price line itself is an image).
-    if (opts.sample) pdf.setProperties({ title: "LazyTopper free sample page", subject: opts.sample.meta ?? "", author: "LazyTopper" });
+    if (opts.sample) pdf.setProperties({ title: opts.sample.full ? "LazyTopper free sample" : "LazyTopper free sample page", subject: opts.sample.meta ?? "", author: "LazyTopper" });
     // GRADE-ROUTE-2 - the paper's code travels in the file itself (Title/Subject/Keywords), so a renamed file still
     // names its paper; the Answer Checker reads it back in the browser. Code only, nothing personal.
     if (opts.paperCode && !opts.sample && typeof pdf.setProperties === "function") {
@@ -843,8 +852,8 @@ export async function renderElementToPdf(element: ReactElement, filename: string
       canvas.height,
       sliceHpx,
     );
-    // A free sample is the document's FIRST page only (PACK-SAMPLE-1).
-    const bodyPages = opts.sample ? 1 : Math.max(1, slices.length);
+    // A free sample is the document's FIRST page only (PACK-SAMPLE-1) - unless it is a mini-pack sample (SAMPLE-MINI-1).
+    const bodyPages = opts.sample && !opts.sample.full ? 1 : Math.max(1, slices.length);
     const offset = (coverJpeg ? 1 : 0) + bridgePages.length;
     const totalPages = bodyPages + offset;
     if (opts.template) {
@@ -974,7 +983,7 @@ export async function exportWorksheetPdf(
   const filename = opts?.filename || `lazytopper-${slug(ws.title)}-${codeToken(code)}${suffix}.pdf`;
   const renderSolutionFigure = kind === "answers" ? await loadSolutionFigureRenderer() : undefined;
   return renderElementToPdf(
-    createElement(WorksheetPrintDoc, { ws, kind, code, renderSolutionFigure, watermark: !opts?.licensee, packFile: Boolean(opts?.licensee) && !opts?.sample, ...(opts?.template ? { templateMode: true } : {}) }),
+    createElement(WorksheetPrintDoc, { ws, kind, code, renderSolutionFigure, watermark: !opts?.licensee, packFile: Boolean(opts?.licensee) && !opts?.sample, ...(opts?.template ? { templateMode: true } : {}), ...(opts?.sample?.full ? { noEndCta: true } : {}) }),
     filename,
     {
       ...opts,

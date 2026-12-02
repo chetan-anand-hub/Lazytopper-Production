@@ -174,6 +174,22 @@ describe("stripAuthChrome removes NODES, never text", () => {
     expect(root.textContent).toContain("Quick Practice");
   });
 
+  it("keeps a content sign-in CTA marked data-signin-cta AND its section (SAMPLE-MINI-1 / FREE-PYQ-2); an unmarked one still goes", () => {
+    const root = document.createElement("div");
+    root.innerHTML =
+      "<main><section><h3>Maths + Science Bundle</h3>" +
+      '<a href="/login?reason=login&redirect=%2Fpacks%3Fsample%3Dx" data-signin-cta="">Free sample pack</a>' +
+      "</section><section><p>Upsell</p>" +
+      '<a href="/login?reason=mistake-aware">Start free trial</a></section></main>';
+
+    stripAuthChrome(root);
+
+    expect(root.textContent).toContain("Maths + Science Bundle");
+    expect(root.textContent).toContain("Free sample pack");
+    expect(root.textContent).not.toContain("Start free trial");
+    expect(countResidualAuthNodes(root)).toBe(0);
+  });
+
   /**
    * ★ PRICING-TB-1 (owner ruling OR-P1) — CLOCK-DERIVED FIGURES. /pricing's
    * till-boards price and the landing's boards countdown are computed from today's

@@ -152,12 +152,14 @@ export interface WorksheetPrintDocProps {
    * not painted, and is tagged so the generator can measure it. Never set on a buyer's device; absent -> markup exactly as before.
    */
   templateMode?: boolean;
+  /** SAMPLE-MINI-1 - a mini-pack sample: leave out the closing "Self-check done?" box (the sample's own last page says it). Default false. */
+  noEndCta?: boolean;
 }
 
 /** Template render: the blanked text keeps its box (visibility only - nothing reflows). */
 const TEMPLATE_CSS = `.lt-wsp [${STAMP_ATTR}="generated"] { visibility: hidden; }`;
 
-export function WorksheetPrintDoc({ ws, kind, code, renderSolutionFigure, watermark = true, packFile = false, templateMode = false }: WorksheetPrintDocProps) {
+export function WorksheetPrintDoc({ ws, kind, code, renderSolutionFigure, watermark = true, packFile = false, templateMode = false, noEndCta = false }: WorksheetPrintDocProps) {
   const isAnswers = kind === "answers";
   const groups = groupBySection(ws.questions);
   // Enough watermark tiles to cover a multi-page worksheet (overflow clips extras).
@@ -265,7 +267,7 @@ export function WorksheetPrintDoc({ ws, kind, code, renderSolutionFigure, waterm
           </section>
         ))}
 
-        {isAnswers && (
+        {isAnswers && !noEndCta && (
           <div className="lt-wsp__cta">
             <div className="lt-wsp__ctatext">
               <div className="lt-wsp__ctah">{code ? "Want an examiner to mark this?" : "Self-check done?"}</div>
