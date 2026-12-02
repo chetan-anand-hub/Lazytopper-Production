@@ -24,6 +24,13 @@ interface FreePdf {
   testId: string;
 }
 
+/** The free channels (short links on our domain: vercel.json redirects to the WhatsApp channel, Telegram and Discord). */
+const CHANNELS: ReadonlyArray<{ label: string; href: string }> = [
+  { label: "WhatsApp", href: "/whatsapp" },
+  { label: "Telegram", href: "/telegram" },
+  { label: "Discord", href: "/discord" },
+];
+
 const PDFS: readonly FreePdf[] = [
   {
     href: SYLLABUS_2027_PDF,
@@ -147,6 +154,18 @@ export default function FreeStudyMaterialClass10Page() {
             <Link to="/packs">PDF packs</Link> and <Link to="/cbq-packs">CBQ packs</Link>: each has a free sample.
           </li>
         </ul>
+      </section>
+
+      <section aria-labelledby="free-channels-h">
+        <h2 id="free-channels-h">New free PDFs on our channels</h2>
+        <p>Every new free PDF and the daily important question are posted on our WhatsApp, Telegram and Discord channels first.</p>
+        <div className="lt-seol__actions" data-testid="free-channels">
+          {CHANNELS.map((l) => (
+            <a key={l.href} className="lt-seol__btn" href={l.href} target="_blank" rel="noopener">
+              {l.label} channel
+            </a>
+          ))}
+        </div>
       </section>
 
       <section aria-labelledby="free-check-h">
