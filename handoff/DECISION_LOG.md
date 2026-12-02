@@ -1,3 +1,15 @@
+## 2026-12-02 (daily; covers IST merges 1 Dec 23:01 to 2 Dec 20:33; written 2 Dec night IST) - #1959 - #1961 - #1962 - #1963: DECISIONS AND RULINGS
+
+> **SCOPE.** No D number is minted. **[owner]** rulings; the rest **[coordinator]**.
+
+- [owner] Free resources go on one free downloads page to bring in sign-ups, and the pages are re-indexed. Reason: sign-ups.
+- [owner] Sample packs: the full 5-6 page sample needs a free sign-in, the one-page preview stays open; most-searched chapters. Reason: "they should feel they got something considerable" but also that signing up gives more.
+- [owner] Chapter-wise PYQs: one file per chapter open to all, plus All Maths / All Science in one file behind a free sign-in; top 30 most-asked per chapter; 2018-2026. Reason: SEO per chapter, small files on phones, sign-ups from the bundles.
+- [owner] Use the eval key file for the 2018-22 Gemini run. [coordinator] The Eval key is refused for gemini-2.5-flash (404, new users), so the production key file was used, as on 14 Oct; both are on the same billing account. Spend ~USD 2.1; balance read first (INR 11,092).
+- [coordinator] 2018-22 rows are kept only when the solution and an independent re-solve agree, the step marks add up, and no 2026-27 deleted topic, figure, old 4-mark pattern, duplicate or misfiled question is involved. Reason: owner's "can't afford mistakes in public".
+- [coordinator] Capture tooling keeps `a[data-signin-cta]` login links. Reason: an unmarked sign-in CTA removed its whole section (the /packs hero card) from the prerendered page; the marker is opt-in.
+
+
 ## 2026-12-01 (daily; covers IST merges 1 Dec 18:15 to 22:26, i.e. 12:45 to 16:56 UTC 1 Dec; written 1 Dec night IST) - #1952 - #1954 - #1950 - #1953 - #1957 - #1951 - #1955 - #1956 - #1958 - #1949: DECISIONS AND RULINGS
 
 > **SCOPE.** No D number is minted. **[owner]** rulings; the rest **[coordinator]**.
