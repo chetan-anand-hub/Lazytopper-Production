@@ -68,7 +68,13 @@ export const FIRESTORE_MARKERS = ["firestore.googleapis.com", "webchannel"];
 export const MEASURED_ENTRY_GZ = 155116;
 /** CLICKID-1 + CHECKOUT-LEAK-1: the 10% headroom over MEASURED_ENTRY_GZ, plus the +400 B gz raise above. */
 export const ENTRY_GZ_RAISE_2026_12_01 = 400;
-export const ENTRY_GZ_BUDGET = Math.floor(MEASURED_ENTRY_GZ * 1.1) + ENTRY_GZ_RAISE_2026_12_01;
+/** FREE-DL-1 (2 Dec 2026, cofounder call under the owner's standing merge approval): +150 B gz for the free downloads page's
+ *  entry-side registrations (its path in the canonical / route-parent / island lists, the App route and the public footer's
+ *  "Free PDFs" link - the footer is the crawl path Google follows). Measured like-for-like (local, no e2e flags): trunk 2d6e58c
+ *  170,426 -> branch 170,549 (+123); CI e2e build 171,059 vs 171,027. The page's own text is NOT in the entry (lazy route).
+ *  Win it back with [FU-PERF3-TRIM-400]. */
+export const ENTRY_GZ_RAISE_2026_12_02 = 150;
+export const ENTRY_GZ_BUDGET = Math.floor(MEASURED_ENTRY_GZ * 1.1) + ENTRY_GZ_RAISE_2026_12_01 + ENTRY_GZ_RAISE_2026_12_02;
 
 /** SPEED-ISLANDS-1 (tighten only): the no-React island content pages load instead of the entry.
  *  Measured 8.47 kB gz at its first build (7 Nov 2026); the lane's target is <= 15 KB gz, enforced

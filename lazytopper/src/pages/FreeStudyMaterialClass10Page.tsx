@@ -1,0 +1,125 @@
+import { Link } from "react-router-dom";
+import SeoLandingShell from "../components/seoPages/SeoLandingShell";
+import { FREE_STUDY_PATH } from "../components/seoPages/seoPages";
+import { GRADING_RUBRIC_PDF, SYLLABUS_2027_PDF } from "../config/freeDownloads";
+import { FREE_STUDY_FAQ } from "../components/seo/faqContent";
+import { CC27_CREDIT, CC27_KEYWORDS_PDF, CC27_SAMPLE_CHAPTER, CC27_SAMPLE_SCIENCE_CHAPTER, CC27_SAMPLE_START_HERE } from "../config/crashCourse";
+
+/**
+ * FreeStudyMaterialClass10Page - `/free-study-material-class-10` (FREE-DL-1, owner ruling 2 Dec 2026).
+ *
+ * The ONE page that collects LazyTopper's free downloads (no sign-up) and the free practice pages, so a student searching for free
+ * Class 10 material lands somewhere useful and meets the Answer Checker and the packs. Same signed-out, prerendered shell as the
+ * other search landings. Sells nothing itself (no price, no Buy): every file is free and committed under public/. Each PDF's facts
+ * were checked before it was published (the syllabus sheet against the CBSE 2026-27 curriculum and the 2027 date sheet); the
+ * rubric says on its face that it is a LazyTopper guide, not a CBSE document. No "AI", no "answer key".
+ */
+interface FreePdf {
+  href: string;
+  title: string;
+  what: string;
+  pages: string;
+  testId: string;
+}
+
+const PDFS: readonly FreePdf[] = [
+  {
+    href: SYLLABUS_2027_PDF,
+    title: "Syllabus 2027: unit weightage and high-yield portions",
+    what: "How many of the 80 marks each Maths and Science unit carries, the chapters in each unit, the portions most often asked in past CBSE papers, and the 2027 exam dates.",
+    pages: "2 pages",
+    testId: "free-dl-syllabus",
+  },
+  {
+    href: CC27_KEYWORDS_PDF,
+    title: "Must-write keywords for all 27 chapters",
+    what: "The exact terms examiners look for in every Maths and Science chapter, the NCERT terms you may be asked to define, and common slips to avoid.",
+    pages: "15 pages",
+    testId: "free-dl-keywords",
+  },
+  {
+    href: GRADING_RUBRIC_PDF,
+    title: "Examiner-style grading rubric and self-check scorecard",
+    what: "Where the step marks are in each type of Maths and Science answer, what earns full marks, where marks get cut, and a 10-point check to run on your own paper.",
+    pages: "3 pages",
+    testId: "free-dl-rubric",
+  },
+];
+
+export default function FreeStudyMaterialClass10Page() {
+  return (
+    <SeoLandingShell
+      path={FREE_STUDY_PATH}
+      testId="free-study-page"
+      eyebrow="CBSE Class 10 · Maths and Science · 2026-27"
+      sub="Free PDFs for the 2027 boards: the syllabus with unit marks, the must-write keywords of every chapter, an examiner-style grading rubric and sample Crash Course chapters. No sign-up needed to download."
+      cta={{ to: "#free-pdfs", label: "Download the free PDFs", testId: "free-cta-hero" }}
+      faq={FREE_STUDY_FAQ}
+    >
+      <section aria-labelledby="free-pdfs-h" id="free-pdfs">
+        <h2 id="free-pdfs-h">Free PDFs to download</h2>
+        <ul className="lt-seol__cards" data-testid="free-pdf-list">
+          {PDFS.map((p) => (
+            <li key={p.href}>
+              <b>{p.title}</b> ({p.pages}). {p.what}
+              <div className="lt-seol__actions">
+                <a className="lt-seol__btn" href={p.href} download data-testid={p.testId}>
+                  Download PDF
+                </a>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="lt-seol__fine">{CC27_CREDIT}</p>
+      </section>
+
+      <section aria-labelledby="free-cc27-h">
+        <h2 id="free-cc27-h">Free Crash Course 2027 sample chapters</h2>
+        <p>
+          One full revision sheet from each subject of the <Link to="/class-10-crash-course-2027">Class 10 Crash Course 2027</Link>, plus
+          the Start Here guide with the revision plan.
+        </p>
+        <div className="lt-seol__actions">
+          <a className="lt-seol__btn" href={CC27_SAMPLE_START_HERE} download data-testid="free-dl-cc27-start">
+            Start Here guide (PDF)
+          </a>
+          <a className="lt-seol__btn" href={CC27_SAMPLE_CHAPTER} download data-testid="free-dl-cc27-maths">
+            Maths: Triangles (PDF)
+          </a>
+          <a className="lt-seol__btn" href={CC27_SAMPLE_SCIENCE_CHAPTER} download data-testid="free-dl-cc27-science">
+            Science: Electricity (PDF)
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="free-practice-h">
+        <h2 id="free-practice-h">Free practice online</h2>
+        <ul data-testid="free-practice-links">
+          <li>
+            <Link to="/free-mcq-class-10">Free chapter-wise MCQs</Link> for every Maths and Science chapter.
+          </li>
+          <li>
+            <Link to="/important-question-of-the-day">Important question of the day</Link>, with its step-marked answer.
+          </li>
+          <li>
+            <Link to="/sample-paper-class-10">Class 10 sample papers</Link> in the 2026-27 board pattern.
+          </li>
+          <li>
+            <Link to="/cbse-marking-scheme-class-10">How the CBSE marking scheme works</Link>: section marks, step marks and where marks are lost.
+          </li>
+          <li>
+            <Link to="/packs">PDF packs</Link> and <Link to="/cbq-packs">CBQ packs</Link>: each has a free sample.
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="free-check-h">
+        <h2 id="free-check-h">Get your own answer marked</h2>
+        <p>
+          Write any answer on paper, photograph it and upload it to the <Link to="/check-improve">Answer Checker</Link>. It marks your
+          answer step by step, the way a CBSE examiner marks, and shows exactly where the marks were cut. Your first check is free.
+        </p>
+      </section>
+    </SeoLandingShell>
+  );
+}

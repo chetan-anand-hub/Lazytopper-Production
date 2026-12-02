@@ -504,6 +504,7 @@ export const INLINE_ROUTE_CSS: Readonly<Record<string, readonly string[]>> = {
   QuestionBankClass10Page: ["SeoLandingShell", "faqContent"],
   MarkingSchemeClass10Page: ["SeoLandingShell", "faqContent"],
   SamplePaperClass10Page: ["SeoLandingShell", "faqContent"],
+  FreeStudyMaterialClass10Page: ["SeoLandingShell", "faqContent"], // FREE-DL-1
   // SPEED-SEO-ISLANDS-1: /class-10-crash-course-2027 shares the shell with the four above; its own sheet (crashCourse-*.css, a shared chunk sheet: lower-case prefix) is inlined too, so no stylesheet blocks its first paint.
   CrashCourse2027Page: ["SeoLandingShell", "faqContent", "crashCourse"],
   ForParentsPage: OWN_ONLY,

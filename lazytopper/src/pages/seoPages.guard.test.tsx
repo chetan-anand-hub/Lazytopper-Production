@@ -3,13 +3,14 @@ import type { ReactElement } from "react";
 import { describe, it, expect, afterEach } from "vitest";
 import { cleanup, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import MockTestClass10Page from "./MockTestClass10Page";
 import QuestionBankClass10Page from "./QuestionBankClass10Page";
 import MarkingSchemeClass10Page from "./MarkingSchemeClass10Page";
 import { CBSE_MARKING_SCHEME_URL } from "./CheckYourAnswerPage";
+import { GRADING_RUBRIC_PDF } from "../config/freeDownloads";
 import {
   CBSE_MARKING_SCHEME_SOURCE_URL,
   MARKING_SCHEME_PATH,
@@ -185,6 +186,7 @@ describe("SEO-PAGES-1 — the pages", () => {
         // The public footer's own link row is shared by every page and is not this page's content.
         const hrefs = [...container.querySelectorAll("a[href]")]
           .filter((a) => !a.closest(".lt-public-legal") && !a.closest(".lt-seol__buy")) // PACKS-LPX-2: the hero Buy links are checked below
+          .filter((a) => !a.hasAttribute("download")) // FREE-DL-1: a static file download, checked against public/ below
           .map((a) => a.getAttribute("href") as string);
         expect(hrefs.length).toBeGreaterThan(8);
         const advertised = new Set(sitemapPaths());
@@ -326,6 +328,18 @@ describe("SEO-PAGES-1 — the marking-scheme page's facts and source", () => {
     ]) {
       expect(text, fragment).toContain(fragment);
     }
+  });
+});
+
+describe("FREE-DL-1 — the marking-scheme page's free rubric download", () => {
+  it("links the committed rubric PDF, labelled as a LazyTopper guide and not a CBSE document", () => {
+    const { getByTestId, container } = renderPage(MarkingSchemeClass10Page, MARKING_SCHEME_PATH);
+    const a = getByTestId("mscheme-rubric-download") as HTMLAnchorElement;
+    expect(a.getAttribute("href")).toBe(GRADING_RUBRIC_PDF);
+    expect(a.hasAttribute("download")).toBe(true);
+    expect(GRADING_RUBRIC_PDF.startsWith("/free/")).toBe(true);
+    expect(existsSync(resolve(LAZYTOPPER, "public", GRADING_RUBRIC_PDF.slice(1)))).toBe(true);
+    expect(container.textContent).toContain("not a CBSE document");
   });
 });
 

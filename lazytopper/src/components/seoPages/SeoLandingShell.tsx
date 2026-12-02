@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import PublicLegalFooter from "../ux/PublicLegalFooter";
 import SeoFaq from "../seo/SeoFaq";
 import type { FaqItem } from "../seo/faqContent";
-import { SAMPLE_PAPER_PATH, SEO_PAGE_SPECS, SEO_PAGES_PATHS } from "./seoPages";
+import { FREE_STUDY_PATH, SAMPLE_PAPER_PATH, SEO_PAGE_SPECS, SEO_PAGES_PATHS } from "./seoPages";
 import "./seoLanding.css";
 
 /**
@@ -60,6 +60,11 @@ export default function SeoLandingShell({ path, testId, eyebrow, sub, cta, heroB
             {path !== SAMPLE_PAPER_PATH && (
               <li>
                 <Link to={SAMPLE_PAPER_PATH}>{SEO_PAGE_SPECS[SAMPLE_PAPER_PATH].linkLabel}</Link>
+              </li>
+            )}
+            {path !== FREE_STUDY_PATH && (
+              <li>
+                <Link to={FREE_STUDY_PATH}>{SEO_PAGE_SPECS[FREE_STUDY_PATH].linkLabel}</Link>
               </li>
             )}
             <li>

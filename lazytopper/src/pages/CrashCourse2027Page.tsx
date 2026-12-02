@@ -4,7 +4,7 @@ import SeoBuyCta from "../components/seoPages/SeoBuyCta";
 import { CRASH_COURSE_PATH } from "../components/seoPages/seoPages";
 import { CRASH_COURSE_FAQ } from "../components/seo/faqContent";
 import { BUNDLE_NAME } from "../lib/packs/packLabels";
-import { CC27_COVER, CC27_CREDIT, CC27_INSIDE, CC27_NAME, CC27_SAMPLE_CHAPTER, CC27_SAMPLE_SCIENCE_CHAPTER, CC27_SAMPLE_START_HERE } from "../config/crashCourse";
+import { CC27_COVER, CC27_CREDIT, CC27_INSIDE, CC27_KEYWORDS_PDF, CC27_NAME, CC27_SAMPLE_CHAPTER, CC27_SAMPLE_SCIENCE_CHAPTER, CC27_SAMPLE_START_HERE } from "../config/crashCourse";
 import "../components/crashCourse/crashCourse.css";
 
 /**
@@ -103,6 +103,20 @@ export default function CrashCourse2027Page() {
           <Link className="lt-seol__btn lt-seol__btn--ghost" to="/packs" data-testid="cc27-get-packs">
             See the PDF packs
           </Link>
+        </div>
+      </section>
+
+      <section aria-labelledby="cc27-keywords-h" id="cc27-keywords">
+        <h2 id="cc27-keywords-h">Free: must-write keywords for all 27 chapters</h2>
+        <p>
+          Examiners look for exact terms. This free PDF lists the must-write keywords of every Maths and Science chapter,
+          taken from the Crash Course chapter sheets, plus the NCERT terms you may be asked to define and the common slips
+          to avoid (oesophagus, not &ldquo;food pipe&rdquo;). No sign-up needed.
+        </p>
+        <div className="lt-seol__actions">
+          <a className="lt-seol__btn" href={CC27_KEYWORDS_PDF} download data-testid="cc27-keywords">
+            Download the keywords PDF (all 27 chapters)
+          </a>
         </div>
       </section>
 
