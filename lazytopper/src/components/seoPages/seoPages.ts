@@ -18,8 +18,6 @@ import { SOLUTIONS_PAGES, solutionsPath } from "../../config/solutionsPages";
 export const MOCK_TEST_PATH = "/mock-test-class-10";
 export const QUESTION_BANK_PATH = "/question-bank-class-10";
 export const MARKING_SCHEME_PATH = "/cbse-marking-scheme-class-10";
-/** FREE-DL-1 (owner ruling 2 Dec 2026): the examiner-style grading rubric, a free LazyTopper PDF linked from the marking-scheme page (no sign-up). */
-export const GRADING_RUBRIC_PDF = "/free/lazytopper-cbse-class-10-grading-rubric.pdf";
 /** CC27-SITE-1: the Crash Course 2027 landing. It shares the shell, head and breadcrumb model but is NOT one of the three cross-linked pages. */
 export const CRASH_COURSE_PATH = "/class-10-crash-course-2027";
 /**
@@ -33,8 +31,6 @@ export const SAMPLE_PAPER_PATH = "/sample-paper-class-10";
  * and head model as the pages above, NOT in SEO_PAGES_PATHS; SeoLandingShell and the public footer link it.
  */
 export const FREE_STUDY_PATH = "/free-study-material-class-10";
-/** FREE-DL-1: the syllabus weightage + high-yield portions PDF (facts checked against CBSE 2026-27 curriculum and the 2027 date sheet). */
-export const SYLLABUS_2027_PDF = "/free/lazytopper-class-10-syllabus-2027-weightage.pdf";
 
 /** The three paths, in the order the cross-links list them. */
 export const SEO_PAGES_PATHS: readonly string[] = [MOCK_TEST_PATH, QUESTION_BANK_PATH, MARKING_SCHEME_PATH];

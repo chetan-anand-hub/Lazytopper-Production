@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import SeoLandingShell from "../components/seoPages/SeoLandingShell";
-import { FREE_STUDY_PATH, GRADING_RUBRIC_PDF, SYLLABUS_2027_PDF } from "../components/seoPages/seoPages";
+import { FREE_STUDY_PATH } from "../components/seoPages/seoPages";
+import { GRADING_RUBRIC_PDF, SYLLABUS_2027_PDF } from "../config/freeDownloads";
 import { FREE_STUDY_FAQ } from "../components/seo/faqContent";
 import { CC27_CREDIT, CC27_KEYWORDS_PDF, CC27_SAMPLE_CHAPTER, CC27_SAMPLE_SCIENCE_CHAPTER, CC27_SAMPLE_START_HERE } from "../config/crashCourse";
 

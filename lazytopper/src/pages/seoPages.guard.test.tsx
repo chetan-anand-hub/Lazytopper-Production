@@ -10,9 +10,9 @@ import MockTestClass10Page from "./MockTestClass10Page";
 import QuestionBankClass10Page from "./QuestionBankClass10Page";
 import MarkingSchemeClass10Page from "./MarkingSchemeClass10Page";
 import { CBSE_MARKING_SCHEME_URL } from "./CheckYourAnswerPage";
+import { GRADING_RUBRIC_PDF } from "../config/freeDownloads";
 import {
   CBSE_MARKING_SCHEME_SOURCE_URL,
-  GRADING_RUBRIC_PDF,
   MARKING_SCHEME_PATH,
   MOCK_TEST_PATH,
   QUESTION_BANK_PATH,

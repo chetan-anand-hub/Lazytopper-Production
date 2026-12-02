@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
 import SeoLandingShell from "../components/seoPages/SeoLandingShell";
-import { CBSE_MARKING_SCHEME_SOURCE_URL, GRADING_RUBRIC_PDF, MARKING_SCHEME_PATH, PAPER_SECTIONS } from "../components/seoPages/seoPages";
+import { CBSE_MARKING_SCHEME_SOURCE_URL, MARKING_SCHEME_PATH, PAPER_SECTIONS } from "../components/seoPages/seoPages";
 import { MARKING_SCHEME_FAQ } from "../components/seo/faqContent";
+import { GRADING_RUBRIC_PDF } from "../config/freeDownloads";
 
 /**
  * MarkingSchemeClass10Page — `/cbse-marking-scheme-class-10`, "CBSE Class 10 Marking Scheme 2027 — how step marks are given" (SEO-PAGES-1).
