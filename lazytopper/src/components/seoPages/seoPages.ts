@@ -28,6 +28,13 @@ export const CRASH_COURSE_PATH = "/class-10-crash-course-2027";
  * set. SeoLandingShell links it from "More for Class 10" separately.
  */
 export const SAMPLE_PAPER_PATH = "/sample-paper-class-10";
+/**
+ * FREE-DL-1 (owner, 2 Dec 2026): the one page that collects LazyTopper's FREE downloads (no sign-up) and free practice. Same shell
+ * and head model as the pages above, NOT in SEO_PAGES_PATHS; SeoLandingShell and the public footer link it.
+ */
+export const FREE_STUDY_PATH = "/free-study-material-class-10";
+/** FREE-DL-1: the syllabus weightage + high-yield portions PDF (facts checked against CBSE 2026-27 curriculum and the 2027 date sheet). */
+export const SYLLABUS_2027_PDF = "/free/lazytopper-class-10-syllabus-2027-weightage.pdf";
 
 /** The three paths, in the order the cross-links list them. */
 export const SEO_PAGES_PATHS: readonly string[] = [MOCK_TEST_PATH, QUESTION_BANK_PATH, MARKING_SCHEME_PATH];
@@ -88,6 +95,15 @@ export const SEO_PAGE_SPECS: Readonly<Record<string, SeoPageSpec>> = {
     description:
       "How CBSE Class 10 marking works for 2027: marks by section, step marking, error carried forward, units and diagrams, with the official source.",
     linkLabel: "CBSE marking scheme",
+  },
+  [FREE_STUDY_PATH]: {
+    path: FREE_STUDY_PATH,
+    crumb: "Free Class 10 Study Material",
+    h1: "Free Class 10 Study Material 2027 \u2014 Maths & Science PDFs",
+    title: "Free Class 10 Study Material 2027 (PDF) | LazyTopper",
+    description:
+      "Free CBSE Class 10 PDFs for 2027: syllabus weightage, must-write keywords for all 27 chapters, an examiner-style grading rubric and more. No sign-up.",
+    linkLabel: "Free Class 10 study material",
   },
   // CC27-SITE-1: no price, no "free" in the head (a bonus inside paid products).
   [CRASH_COURSE_PATH]: {

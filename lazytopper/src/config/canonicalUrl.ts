@@ -127,6 +127,8 @@ export const SELF_CANONICAL_EXACT: readonly string[] = [
   "/class-10-crash-course-2027",
   // SEO-SELL-3 (owner, 28 Nov 2026) - the sample-paper landing ("class 10 maths sample paper"): public, indexable.
   "/sample-paper-class-10",
+  // FREE-DL-1 (owner, 2 Dec 2026) - the free downloads page: public, signed-out readable, indexable.
+  "/free-study-material-class-10",
 ];
 
 /**

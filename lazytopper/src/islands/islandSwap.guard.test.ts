@@ -31,7 +31,7 @@ const shell = (body = "") =>
   `<script type="application/ld+json">{"@type":"Article"}</script>${ENTRY}</head><body><div id="root">${body}</div></body></html>`;
 const ON = { islandPrefixes: ISLAND_PATH_PREFIXES };
 /** SPEED-SEO-ISLANDS-1: the five SEO landing pages served as islands. */
-const SEO_ISLANDS = ["/mock-test-class-10", "/question-bank-class-10", "/sample-paper-class-10", "/cbse-marking-scheme-class-10", "/class-10-crash-course-2027"];
+const SEO_ISLANDS = ["/mock-test-class-10", "/question-bank-class-10", "/sample-paper-class-10", "/cbse-marking-scheme-class-10", "/class-10-crash-course-2027", "/free-study-material-class-10"]; // FREE-DL-1
 
 describe("which paths are islands", () => {
   const advertised = applicablePaths();

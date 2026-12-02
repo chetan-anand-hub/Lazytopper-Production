@@ -176,6 +176,7 @@ describe("the footer links to Exam Trends (the chapter index) on every public su
       "CBSE 2027",
       "How CBSE marks answers",
       "For parents", // PARENTS-1
+      "Free PDFs", // FREE-DL-1
       ...FOOTER_LINKS.map(([label]) => label),
       "Contact", // CONTACT-INDEX-1
       ...FOOTER_SOCIAL.map((s) => s.label), // ORG-SAMEAS-1
@@ -233,6 +234,7 @@ describe("every slug a legal link points at renders real policy content", () => 
       "/cbse/class-10",
       "/check-your-answer",
       "/for-parents", // PARENTS-1 — the fourth internal page link, before the social row
+      "/free-study-material-class-10", // FREE-DL-1
       ...hrefs,
       "/contact", // CONTACT-INDEX-1 — the contact page, right after the legal links, before the social row
       // ORG-SAMEAS-1 — the fourth kind of link: our own profiles, external, in config order.
