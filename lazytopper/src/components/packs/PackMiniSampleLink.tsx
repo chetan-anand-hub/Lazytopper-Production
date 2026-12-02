@@ -63,7 +63,8 @@ export default function PackMiniSampleLink({ sku, target, surface, tone = "light
   }, [ready, mini]);
   if (!one || !mini || !miniSamplesEnabled()) return null;
   const cls = ["lt-psm", tone === "on-dark" ? "lt-psm--dark" : "", ready ? "lt-psm--ready" : ""].filter(Boolean).join(" ");
-  const words = ready ? "Your free sample is ready: download" : label ?? MINI_SAMPLE_LINK_TEXT;
+  // In a Maths / Science pair the label is the subject: keep it, so the student knows which file is ready.
+  const words = ready ? (label ? `${label}: ready, download` : "Your free sample is ready: download") : label ?? MINI_SAMPLE_LINK_TEXT;
 
   if (signedIn) {
     return (
@@ -103,6 +104,7 @@ export default function PackMiniSampleLink({ sku, target, surface, tone = "light
       <span className="lt-psm__icon" aria-hidden="true">&#8681;</span>
       {words}
       <span className="lt-psm__tag">free sign-in</span>
+      <span className="lt-psl__sr"> (sign in free to download: real questions with the marks for every step)</span>
     </a>
   );
 }

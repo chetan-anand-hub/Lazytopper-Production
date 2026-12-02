@@ -3,7 +3,7 @@
  *
  *   cd lazytopper && pnpm run gen:pack-samples            # all samples
  *   cd lazytopper && pnpm run gen:pack-samples -- lazytopper-sample-cbq-maths   # one
- *   cd lazytopper && pnpm run gen:pack-samples -- --mini [id ...]   # SAMPLE-MINI-1: the 5-6 page mini samples -> public/samples/mini/
+ *   cd lazytopper && pnpm run gen:pack-samples -- --mini [id ...]   # SAMPLE-MINI-1: the 6-7 page mini samples -> public/samples/mini/
  *
  * HOW: the paid PDFs are made in the browser (React -> html2canvas -> jsPDF), so the samples are made by the same code in a
  * headless Chrome. This script starts the Vite dev server, opens scripts/samples/gen.html (dev only, never built), and for each
@@ -139,7 +139,7 @@ function closingHtml(c: { headline: string; packName: string; price: string; row
   <h1>Liked this sample?</h1>
   <p class="lede">${esc(c.headline)}</p>
   <div class="card check"><h2>Get your answers marked like a CBSE examiner</h2>
-  <p>Write your answers to these questions on paper, take a photo and upload it to the LazyTopper Answer Checker. Every step is marked the CBSE way, and you see exactly where marks were cut and why. Your first check is free.</p>
+  <p>Write your answers to these questions on paper, take a photo and upload it to the LazyTopper Answer Checker. Every step is marked the CBSE way, and you see exactly where marks were cut and why.</p>
   <p><a href="https://www.lazytopper.com/check-improve">lazytopper.com/check-improve</a></p></div>
   <div class="card full"><h2>The full ${esc(c.packName)} · ${esc(c.price)}</h2>
   <table>${rows}</table>

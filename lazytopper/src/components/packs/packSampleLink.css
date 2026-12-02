@@ -39,4 +39,3 @@ a.lt-psb, a.lt-psb:visited { color: #0f1b2d; text-decoration: none; }
 .lt-psm--dark:hover { color: #9cf0c6; }
 .lt-psm--dark .lt-psm__tag { color: #0f1b2d; }
 .lt-psm--ready { color: #0f1b2d; background: #3fbf82; border: 2px solid #136b43; border-radius: 12px; padding: 8px 12px; text-decoration: none; }
-.lt-psm-wrap { display: flex; flex-direction: column; align-items: center; gap: 0; }

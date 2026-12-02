@@ -4,8 +4,8 @@
  * The one-page samples (packSamples.ts, PACK-SAMPLE-1) were all page 1 of a question paper: Section A MCQs only, no solutions, so
  * every pack's sample looked the same and the CBQ sample showed no CBQs. A mini sample is a 5-6 page PDF: the pack's own cover, a
  * short mixed set of REAL questions from the pack's own file (one per section, so a student sees every question type), the
- * step-marked worked solutions of exactly those questions, and a last page saying what the full pack holds. It sits behind a free
- * sign-in (the one-page sample stays open to everyone as the preview).
+ * step-marked worked solutions of exactly those questions, and a last page saying what the full pack holds (6-7 pages). It sits behind a free
+ * sign-in (the one-page sample stays open to everyone as the preview). 6-7 pages each.
  *
  * LIGHT on purpose (no bank, no jsPDF): the sample links import it. The files are produced by
  * `scripts/samples/generatePackSamples.ts --mini` through the SAME pipeline as the paid PDF (buildPackFiles -> exportWorksheetPdf)
