@@ -156,7 +156,12 @@ export const FREE_STUDY_FAQ: readonly FaqItem[] = [
   {
     question: "Are these Class 10 PDFs really free?",
     answer:
-      "Yes. The syllabus weightage sheet, the must-write keywords for all 27 chapters, the examiner-style grading rubric and the Crash Course sample chapters download with no sign-up and no payment.",
+      "Yes. The chapter-wise PYQ files, the syllabus weightage sheet, the must-write keywords for all 27 chapters, the examiner-style grading rubric and the Crash Course sample chapters download with no sign-up and no payment. Only the all-chapters PYQ file for a subject asks for a free sign-in.",
+  },
+  {
+    question: "Which years do the chapter-wise PYQs cover?",
+    answer:
+      "Each chapter file has up to 30 real CBSE board questions from the 2023 to 2026 papers, most-asked first, each with a worked solution showing the CBSE step marks. Questions on topics removed from the 2026-27 syllabus are left out.",
   },
   {
     question: "Are they for the 2026-27 syllabus and the 2027 boards?",

@@ -54,3 +54,31 @@ export function freePyqChapters(): FreePyqChapter[] {
 export function yearsLabel(years: readonly number[]): string {
   return [...years].sort((a, b) => a - b).join(", ");
 }
+
+/**
+ * FREE-PYQ-2 (owner ruling 2 Dec 2026 19:01 IST): the whole subject in one file, "All Maths PYQs" / "All Science PYQs", behind a
+ * FREE sign-in to bring in sign-ups; every chapter file stays open to everyone. Built by scripts/freePyq/buildFreePyqBundles.ts.
+ * The files are public static files like the chapter PDFs: the sign-in is a sign-up nudge, not a lock, and nothing here grants
+ * access to a paid file.
+ */
+export type FreePyqBundleSubject = "maths" | "science";
+export const FREE_PYQ_BUNDLE_PARAM = "pyq";
+
+export function freePyqBundleHref(subject: FreePyqBundleSubject): string {
+  return `${FREE_PYQ_DIR}/lazytopper-class-10-${subject}-all-chapters-pyqs.pdf`;
+}
+
+/** /login, returning to `pathname` with `?pyq=<subject>` so the page can say the file is ready. Same-origin paths only. */
+export function freePyqBundleSignInPath(pathname: string, search: string, subject: FreePyqBundleSubject): string {
+  const params = new URLSearchParams(search);
+  params.set(FREE_PYQ_BUNDLE_PARAM, subject);
+  const path = `${pathname || "/"}?${params.toString()}`;
+  const safe = path.startsWith("/") && !path.startsWith("//") ? path : "/";
+  return `/login?reason=login&redirect=${encodeURIComponent(safe)}`;
+}
+
+/** The subject a page was returned to after sign-in (`?pyq=maths|science`), or null. */
+export function freePyqBundleFromSearch(search: string): FreePyqBundleSubject | null {
+  const v = new URLSearchParams(search).get(FREE_PYQ_BUNDLE_PARAM);
+  return v === "maths" || v === "science" ? v : null;
+}

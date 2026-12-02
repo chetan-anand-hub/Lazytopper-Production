@@ -6,7 +6,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { FREE_PYQ_MAX, FREE_PYQ_RANK, freePyqChapters, freePyqHref, yearsLabel } from "./freePyq";
+import { FREE_PYQ_MAX, FREE_PYQ_RANK, freePyqChapters, freePyqHref, freePyqBundleHref, yearsLabel } from "./freePyq";
 import { chapterPackRows, isStepMarked, loadChapter } from "./packContent";
 import { PACK_CHAPTER_SLUGS } from "../../services/packs";
 import { SURFACE_BANNED_PHRASES, scanContentForPhrases } from "../../../../scripts/src/syllabusGuard";
@@ -52,6 +52,8 @@ describe("FREE-PYQ-1 ranking", () => {
       expect(c.href).toBe(freePyqHref(c.slug));
       expect(fs.existsSync(path.join(process.cwd(), "public", c.href.slice(1))), c.href).toBe(true);
     }
-    expect(fs.readdirSync(path.join(process.cwd(), "public/free/pyq")).sort()).toEqual(chapters.map((c) => path.basename(c.href)).sort());
+    expect(fs.readdirSync(path.join(process.cwd(), "public/free/pyq")).sort()).toEqual(
+      [...chapters.map((c) => c.href), freePyqBundleHref("maths"), freePyqBundleHref("science")].map((h) => path.basename(h)).sort(),
+    );
   });
 });
