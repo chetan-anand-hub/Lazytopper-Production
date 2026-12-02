@@ -32,7 +32,7 @@ describe("FREE-PYQ-1 ranking", () => {
     const texts: string[] = [];
     for (const [slug, rows] of Object.entries(FREE_PYQ_RANK)) {
       await loadChapter(slug);
-      const extras = (extraRows as Array<{ id: string; topicKey: string }>).filter((q) => q.topicKey === slug);
+      const extras = extraRows as Array<{ id: string }>; // ids are unique (FPQ-*); the ranking decides the chapter
       const byId = new Map([...chapterPackRows(slug), ...extras].map((q) => [q.id, q as ReturnType<typeof chapterPackRows>[number]]));
       for (const r of rows) {
         const q = byId.get(r.id);

@@ -25,7 +25,7 @@ export const FREE_PYQ_EXTRA: readonly CanonicalQuestion[] = extra as unknown as 
 export async function freePyqWorksheet(slug: string, nowIso: string): Promise<PersistedWorksheet> {
   await loadChapter(slug);
   const ranked = FREE_PYQ_RANK[slug] ?? [];
-  const byId = new Map([...chapterPackRows(slug), ...FREE_PYQ_EXTRA.filter((q) => q.topicKey === slug)].map((q) => [q.id, q]));
+  const byId = new Map([...chapterPackRows(slug), ...FREE_PYQ_EXTRA].map((q) => [q.id, q]));
   const name = chapterName(slug);
   const questions = ranked.map((r, i) => {
     const row = byId.get(r.id);
