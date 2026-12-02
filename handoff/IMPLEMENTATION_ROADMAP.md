@@ -1,3 +1,11 @@
+## 2026-12-02 (daily; covers IST merges 1 Dec 23:01 to 2 Dec 20:33; written 2 Dec night IST) - #1959 - #1961 - #1962 - #1963 - MERGED
+
+- DONE, free resources: `#1961` FREE-DL-1, `#1963` FREE-PYQ-1/2/3.
+- DONE, samples: `#1962` SAMPLE-MINI-1.
+- DONE, graded-sheet PDF: `#1959` PDF-FEEDBACK-2.
+- OPEN: `[FU-PERF3-TRIM-400]`, `[FU-PYQ-2018-22-REST]`.
+
+
 ## 2026-12-01 (daily; covers IST merges 1 Dec 18:15 to 22:26, i.e. 12:45 to 16:56 UTC 1 Dec; written 1 Dec night IST) - #1952 - #1954 - #1950 - #1953 - #1957 - #1951 - #1955 - #1956 - #1958 - #1949 - MERGED
 
 - DONE, graded-sheet PDF: `#1957` PDF-BANDS-1 (banded capture, no blank long sheets) and `#1958` PDF-FEEDBACK-1 (progress, honest failure line). PDF-FEEDBACK-2 in flight.

@@ -23,6 +23,21 @@ The check is cheap and should be standing: for every `[FU-...]` referenced anywh
 **3 · Do not rewrite a dated entry to match today's facts.** Record the correction in the current section and leave the old entry as written — it was true on its date, and a log that is silently updated stops being evidence of what was known when. See `[FU-COMMIT-SUBJECT-AT]`, corrected from three instances to four in the 2026-07-26 section rather than edited in place.
 
 
+
+## 2026-12-02 (daily; covers IST merges 1 Dec 23:01 to 2 Dec 20:33; written 2 Dec night IST) - #1959 - #1961 - #1962 - #1963
+
+### OPEN - [FU-FREE-SIGNIN-LIVE] live sign-in round trip for the free sign-in links
+The mini sample packs (`#1962`) and the All Maths / All Science PYQ files (`#1963`) send a signed-out visitor to /login and back with `?sample=` / `?pyq=`. Static gates pass; one live run on a phone is owed (signed out -> sign in -> back -> download; and a signed-in direct download).
+
+### OPEN - [FU-PYQ-2018-22-SPOTCHECK] owner spot-check of the 2018-22 PYQ rows
+108 rows (`freePyqExtra.json`) were transcribed and solved by Gemini 2.5 Flash, independently re-solved, then filtered for the 2026-27 syllabus, figures, duplicates and misfiles; the cofounder checked every Maths final answer by hand. The owner reads two chapter files before the files are promoted on ads.
+
+### OPEN - [FU-PYQ-2018-22-REST] the rest of 2018-22
+231 Maths transcriptions failed the automatic check (needs human), figure questions and old 4-mark questions were left out, and Science 2018-20 has no official marking scheme. Files: `Downloads\LT_crash_course\pyq\gemini_check\out_v2\`, `solved_v2.json`.
+
+### OPEN - [FU-PERF3-TRIM-400] (updated) now +550 B gz
+FREE-DL-1 (`#1961`) added `ENTRY_GZ_RAISE_2026_12_02 = 150` on top of the 1 Dec +400. Win both back.
+
 ## 2026-12-01 (daily; covers IST merges 1 Dec 18:15 to 22:26, i.e. 12:45 to 16:56 UTC 1 Dec; written 1 Dec night IST) - #1952 - #1954 - #1950 - #1953 - #1957 - #1951 - #1955 - #1956 - #1958 - #1949 FOLLOW-UPS
 
 - `[FU-PERF3-TRIM-400]` OPEN. Win back the +400 B gz added to the PERF-3 entry budget on 1 Dec (`#1951`, `#1949`). Entry headroom is now about 100 B (e.g. `#1958` measured 170,927 against 171,027), so any entry growth fails CI.

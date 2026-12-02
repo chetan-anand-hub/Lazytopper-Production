@@ -1,3 +1,12 @@
+> **2026-12-02 (daily; covers IST merges 1 Dec 23:01 to 2 Dec 20:33; written 2 Dec night IST) - #1959 - #1961 - #1962 - #1963 (CLAUDE.md section 10).** Merge SHAs and times [git]. Scope discovered: none. No grading surface moved.
+
+| surface | what moved (PR) | state | owed |
+|---|---|---|---|
+| **/free-study-material-class-10** | new page, 3 free PDFs (`#1961`); chapter PYQs, whole-subject files, channel links (`#1963`) | **merged, live** | `[FU-FREE-SIGNIN-LIVE]` |
+| **/packs, /cbq-packs, pack sample links** | mini sample pack behind a free sign-in (`#1962`) | **merged, live** | `[FU-FREE-SIGNIN-LIVE]` |
+| **/class-10-crash-course-2027, /cbse-marking-scheme-class-10** | keywords PDF / rubric download (`#1961`) | **merged, live** | none |
+
+
 > **2026-12-01 (daily; covers IST merges 1 Dec 18:15 to 22:26, i.e. 12:45 to 16:56 UTC 1 Dec; written 1 Dec night IST) - #1952 - #1954 - #1950 - #1953 - #1957 - #1951 - #1955 - #1956 - #1958 - #1949 (CLAUDE.md section 10).** Merge SHAs and times [git]; live reads [coordinator]. Scope discovered: none.
 
 | surface | what moved (PR) | state | owed |

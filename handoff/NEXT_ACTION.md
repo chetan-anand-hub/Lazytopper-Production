@@ -1,3 +1,13 @@
+## 2026-12-02 (daily; covers IST merges 1 Dec 23:01 to 2 Dec 20:33; written 2 Dec night IST) - #1959 - #1961 - #1962 - #1963
+
+*(The owner items of every block below stand.)* Trunk at writing: **`54e9557d`** (`#1963`).
+
+1. **Live checks (owner, phone):** the sample-pack sign-in round trip on /packs (signed out: tap "Free sample pack", sign in, back on /packs the link says ready, download) and the All Maths PYQs link on /free-study-material-class-10 (`[FU-FREE-SIGNIN-LIVE]`).
+2. **Spot-check (owner):** two chapter PYQ files, especially the 2018-22 questions (`[FU-PYQ-2018-22-SPOTCHECK]`).
+3. **`[FU-PERF3-TRIM-400]`:** now +550 B gz to win back (FREE-DL-1 added 150).
+4. **More 2018-22 coverage:** 231 Maths transcriptions went to needs-human and figure questions were left out (`[FU-PYQ-2018-22-REST]`).
+
+
 ## 2026-12-01 (daily; covers IST merges 1 Dec 18:15 to 22:26, i.e. 12:45 to 16:56 UTC 1 Dec; written 1 Dec night IST) - #1952 - #1954 - #1950 - #1953 - #1957 - #1951 - #1955 - #1956 - #1958 - #1949
 
 *(The owner items of every block below stand.)* Trunk at writing: **`6874c792`** (`#1949`) [git: `git ls-remote origin base/approved-thru-437`].

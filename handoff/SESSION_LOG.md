@@ -1,3 +1,14 @@
+## 2026-12-02 (daily; covers IST merges 1 Dec 23:01 to 2 Dec 20:33; written 2 Dec night IST) - #1959 - #1961 - #1962 - #1963 (trunk `54e9557d`)
+
+**PROVENANCE.** Merge SHAs and times [git: REST `pulls/<N>`]. Rulings: the owner's messages of 2 Dec [owner].
+
+- Merged: `#1959` (2d6e58c5), `#1961` (f5733d0a), `#1962` (c206a7fe), `#1963` (54e9557d). No other PR merged.
+- Free resources for sign-ups: one free downloads page; keywords, rubric (labelled not a CBSE document) and syllabus 2027 sheet (facts checked against the CBSE 2026-27 curriculum and the 2027 date sheet).
+- Sample packs: mini samples behind a free sign-in; capture tooling fix (`data-signin-cta`).
+- PYQs 2018-22: the 27 Nov Gemini transcription checker was run for the first time (2018-22 only, ~USD 1.0, prod key file with owner's OK); solutions written + independently re-solved (~USD 1.1). 108 accepted after syllabus, figure, duplicate and misfile filters. Repo syllabus scanner 0 hits on all 28 PDFs.
+- Search: Google indexing requested for /class-10-crash-course-2027, /cbse-marking-scheme-class-10, /packs, /cbq-packs, /free-study-material-class-10; IndexNow sent.
+
+
 ## 2026-12-01 (daily; covers IST merges 1 Dec 18:15 to 22:26, i.e. 12:45 to 16:56 UTC 1 Dec; written 1 Dec night IST) - #1952 - #1954 - #1950 - #1953 - #1957 - #1951 - #1955 - #1956 - #1958 - #1949 (trunk `6874c792`)
 
 **PROVENANCE.** Merge SHAs and times [git: REST `pulls/<N>`]. Bug reports, rulings and live checks: the owner's and the cofounder's messages of 1 Dec [owner; coordinator].
