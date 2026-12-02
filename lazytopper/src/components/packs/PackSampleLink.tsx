@@ -2,8 +2,10 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { packSampleFor, packSampleHref, PACK_SAMPLE_LINK_TEXT, type PackSampleSurface } from "../../lib/packs/packSamples";
 import { trackPackSampleDownload } from "../../lib/packs/packAnalytics";
+import { MINI_SAMPLE_LINK_TEXT, miniSamplesEnabled } from "../../lib/packs/packMiniSamples";
 import { BUNDLE_NAME, TEST_SERIES_NAME } from "../../lib/packs/packLabels";
 import { packBuyLabel, subjectLabel, type PackSku, type PackSubject } from "../../services/packs";
+import PackMiniSampleLink from "./PackMiniSampleLink";
 import "./packSampleLink.css";
 
 /**
@@ -25,12 +27,14 @@ export interface PackSampleLinkProps {
   label?: string;
   /** PACKS-CONVERT-1: told after the tap (after `pack_sample_download`), so the caller can show the "Liked the sample?" buy button. */
   onTapped?: () => void;
+  /** SAMPLE-MINI-1: put the "Free sample pack" (sign-in) link first. Default true; a Maths / Science pair sets false. */
+  mini?: boolean;
 }
 
-export default function PackSampleLink({ sku, target, surface, tone = "light", label, onTapped }: PackSampleLinkProps) {
+export default function PackSampleLink({ sku, target, surface, tone = "light", label, onTapped, mini = true }: PackSampleLinkProps) {
   const sample = packSampleFor(sku, target);
   if (!sample) return null;
-  return (
+  const page = (
     <a
       className={tone === "on-dark" ? "lt-psl lt-psl--dark" : "lt-psl"}
       href={packSampleHref(sample)}
@@ -48,6 +52,14 @@ export default function PackSampleLink({ sku, target, surface, tone = "light", l
       {label ?? PACK_SAMPLE_LINK_TEXT}
       <span className="lt-psl__sr"> (PDF, one page, no sign-up needed)</span>
     </a>
+  );
+  if (!mini) return page;
+  // SAMPLE-MINI-1: the mini sample (sign-in) first, the open one-page sample after it as the preview.
+  return (
+    <>
+      <PackMiniSampleLink sku={sku} target={target} surface={surface} tone={tone} onTapped={onTapped} />
+      {page}
+    </>
   );
 }
 
@@ -122,11 +134,19 @@ export function PackSampleChoice({ sku, surface, buy }: { sku: PackSku; surface:
   }
   return (
     <>
+      {miniSamplesEnabled() && (
+        <div className="lt-psl-pair" data-testid={`pack-mini-choice-${sku}`}>
+          <span className="lt-psl-pair__cap">{MINI_SAMPLE_LINK_TEXT}:</span>
+          <PackMiniSampleLink sku={sku} target="maths" surface={surface} label="Maths" onTapped={() => setTapped("maths")} />
+          <span className="lt-psl-pair__dot" aria-hidden="true">&middot;</span>
+          <PackMiniSampleLink sku={sku} target="science" surface={surface} label="Science" onTapped={() => setTapped("science")} />
+        </div>
+      )}
       <div className="lt-psl-pair" data-testid={`pack-sample-choice-${sku}`}>
-        <span className="lt-psl-pair__cap">Free sample:</span>
-        <PackSampleLink sku={sku} target="maths" surface={surface} label="Maths" onTapped={() => setTapped("maths")} />
+        <span className="lt-psl-pair__cap">{miniSamplesEnabled() ? "1-page preview, no sign-in:" : "Free sample:"}</span>
+        <PackSampleLink sku={sku} target="maths" surface={surface} label="Maths" onTapped={() => setTapped("maths")} mini={false} />
         <span className="lt-psl-pair__dot" aria-hidden="true">&middot;</span>
-        <PackSampleLink sku={sku} target="science" surface={surface} label="Science" onTapped={() => setTapped("science")} />
+        <PackSampleLink sku={sku} target="science" surface={surface} label="Science" onTapped={() => setTapped("science")} mini={false} />
       </div>
       {next}
     </>

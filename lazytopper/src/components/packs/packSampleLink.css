@@ -28,3 +28,15 @@
 a.lt-psb, a.lt-psb:visited { color: #0f1b2d; text-decoration: none; }
 @keyframes lt-psb-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .lt-psb { animation: none; } }
+
+/* SAMPLE-MINI-1 - "Free sample pack" (free sign-in): the PRIMARY sample link, still quieter than the Buy button. */
+.lt-psm { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 6px 4px; font: inherit; font-size: 15px; font-weight: 800; color: #0e6a3e; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.lt-psm:hover { color: #0a4f2e; }
+.lt-psm:focus-visible { outline: 3px solid #0e7c47; outline-offset: 2px; border-radius: 6px; }
+.lt-psm__icon { font-size: 17px; line-height: 1; text-decoration: none; }
+.lt-psm__tag { display: inline-block; font-size: 12px; font-weight: 700; color: #3c4b60; background: #e8f6ee; border: 1px solid #b7e2c8; border-radius: 999px; padding: 1px 8px; text-decoration: none; }
+.lt-psm--dark { color: #6fe0a8; }
+.lt-psm--dark:hover { color: #9cf0c6; }
+.lt-psm--dark .lt-psm__tag { color: #0f1b2d; }
+.lt-psm--ready { color: #0f1b2d; background: #3fbf82; border: 2px solid #136b43; border-radius: 12px; padding: 8px 12px; text-decoration: none; }
+.lt-psm-wrap { display: flex; flex-direction: column; align-items: center; gap: 0; }
