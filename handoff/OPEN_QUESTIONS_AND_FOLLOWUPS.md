@@ -24,6 +24,17 @@ The check is cheap and should be standing: for every `[FU-...]` referenced anywh
 
 
 
+## 2026-12-03 (daily; covers IST merges 3 Dec 09:24 to 10:51; written 3 Dec evening IST) - #1965 - #1966
+
+### OPEN - [FU-FREE-TRACK-LIVE] GA4 live read of the FREE-TRACK-1 events
+`#1966` is covered by unit tests that run the `index.html` block as written. Owed: one real tap on a /free/*.pdf link, one signed-out "All Maths PYQs" tap and its signed-in return, then GA4 Realtime shows the three events with `file_name` / `resource_type` / `item`.
+
+### OPEN - [FU-NOTES-OFF-PAGE1] notes pages just off page 1, two notes pages not indexed
+GSC 28 days to 2 Dec: "our environment class 10 notes" average position 8 (209 impressions), "electricity class 10 notes" 13, "heredity class 10 notes" 17. Titles are already keyword-led, so the lane is content depth and internal links. /notes/real-numbers and /notes/metals-and-non-metals are "Crawled - currently not indexed" (indexing re-requested 3 Dec); find out whether they are thin or near-duplicate. Needs a spec, the notes validator and the owner's pedagogy check.
+
+### OPEN - [FU-ORDER-TO-PAYMENT-DROP] orders that never get paid
+`payOrders` 28 Nov 22:21 to 3 Dec: 50 orders, 2 paid, 0 paid from ads; 43 signed-out, 19 from Facebook / Instagram in-app browsers. The failure reasons sit in the Razorpay dashboard (owner sign-in). Decide the fix after reading them; owner rulings stand (no contact form before Razorpay).
+
 ## 2026-12-02 (daily; covers IST merges 1 Dec 23:01 to 2 Dec 20:33; written 2 Dec night IST) - #1959 - #1961 - #1962 - #1963
 
 ### OPEN - [FU-FREE-SIGNIN-LIVE] live sign-in round trip for the free sign-in links

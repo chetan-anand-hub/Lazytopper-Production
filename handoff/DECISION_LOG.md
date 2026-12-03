@@ -1,3 +1,14 @@
+## 2026-12-03 (daily; covers IST merges 3 Dec 09:24 to 10:51; written 3 Dec evening IST) - #1965 - #1966: DECISIONS AND RULINGS
+
+> **SCOPE.** No D number is minted. **[owner]** rulings; the rest **[coordinator]**.
+
+- [owner] Rewrite the /cbq-class-10 Google title and description and add content for chapter pages just off page 1 ("yes do it"). Reason: organic search growth.
+- [owner] Create tracking events for the free resources. [coordinator] GA4 only, from an inline listener so prerendered-page taps count; no PII. Reason: the free files had no measurement at all (no `file_download`; enhanced measurement is off).
+- [owner] Pause the 3 "answer" keywords in Board Pass | Purchases and replace them; "board exam copy checking" added with teacher / job negatives. Reason: "answer" is banned in ad copy, so those ads could not reach Excellent.
+- [owner] Show ads in the Gulf (UAE incl. Dubai, Qatar, Saudi Arabia, Oman, Kuwait, Bahrain); parents there pay with Indian banking. [coordinator] As a separate campaign at Rs 1,000/day so no existing campaign relearns. Reason: owner ruling; about 22,500 Gulf CBSE Class 10 candidates a year.
+- [owner] PDF Packs budget step 2 waits for the owner's word.
+- [coordinator] Correction: "10,000+ questions" and "1,400+ CBQs per subject" are verified, CI-guarded floors (`BANK_QUESTIONS_MIN`, `CBQ_MIN_PER_SUBJECT` in `lib/packs/packLabels.ts`) and owner-approved; removing them from ads on 3 Dec morning was a mistake.
+
 ## 2026-12-02 (daily; covers IST merges 1 Dec 23:01 to 2 Dec 20:33; written 2 Dec night IST) - #1959 - #1961 - #1962 - #1963: DECISIONS AND RULINGS
 
 > **SCOPE.** No D number is minted. **[owner]** rulings; the rest **[coordinator]**.

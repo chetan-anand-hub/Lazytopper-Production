@@ -1,3 +1,16 @@
+## [CURRENT - 2026-12-03 (daily; covers IST merges 3 Dec 09:24 to 10:51; written 3 Dec evening IST) - #1965 - #1966: the /cbq-class-10 Google title and description lead with the searched words; GA4 events for free PDFs and the free sign-in funnel] `#1965` `#1966`
+
+*(Daily docs PR for 3 Dec under CLAUDE.md section 10. No other PR merged to trunk on 3 Dec IST by writing [git: REST `pulls/<N>`]. Trunk at writing: **`c3ce4082`** (`#1966`) [git: `git fetch origin base/approved-thru-437`]. Rulings: the owner's messages of 3 Dec [owner]. Stage: product trunk only; no stage change. Earlier `[CURRENT ...]` blocks are left as written.)*
+
+| PR | merge SHA | merged (IST) | what it changed |
+|---|---|---|---|
+| `#1965` | `b6192373` | 3 Dec 09:24 | CBQ-CTR-1: `CBQ_HUB_HEAD` in `components/cbq/cbqSeo.ts` -> title "CBQ Questions Class 10 2027 (Maths & Science) \| LazyTopper", description names free CBSE-style CBQs for every Maths and Science chapter; a test pins both. Why: GSC 28 days to 2 Dec, CBQ searches at average position 6.7, 300 impressions, 1 click. Head is stamped at build, no re-capture needed; live verified; Google indexing requested and IndexNow sent [coordinator]. 2 files [git]. |
+| `#1966` | `c3ce4082` | 3 Dec 10:51 | FREE-TRACK-1: GA4 `free_pdf_download` {file_name, resource_type} and `free_signin_tap` {resource_type, item} from a small inline capture-phase listener in `index.html` (uses the GA4 block's `window.gtag`, so it is silent on `/u/` links and automated contexts and counts taps on prerendered pages before the app loads); `free_signin_return` from `lib/packs/freeSigninAnalytics.ts`, sent once per resource per page load by `FreePyqBundleLink` and `PackMiniSampleLink`. No uid, email, phone or query string. GA4 custom dimensions `resource_type` and `free_item` (param `item`) registered by the cofounder [coordinator]. 5 files [git]. |
+
+**Live checks.** `#1965` live title read on www [coordinator]. `#1966`: GA4 Realtime check of the three events after a real tap is owed (`[FU-FREE-TRACK-LIVE]`).
+
+**Grading surface check (CLAUDE.md section 4a).** Neither PR touches grading.
+
 ## [CURRENT - 2026-12-02 (daily; covers IST merges 1 Dec 23:01 to 2 Dec 20:33; written 2 Dec night IST) - #1959 - #1961 - #1962 - #1963: free downloads page + free PDFs; 6-7 page sample packs behind a free sign-in; chapter-wise PYQs 2018-2026 (712 questions, 26 chapter files + 2 whole-subject files)] `#1959` `#1961` `#1962` `#1963`
 
 *(Daily docs PR for 2 Dec under CLAUDE.md section 10. `#1959` merged 1 Dec 23:01 IST, after `#1960`'s block, so it is recorded here. Trunk at writing: **`54e9557d`** (`#1963`) [git: `git ls-remote origin base/approved-thru-437`]. Merge SHAs and times [git: REST `pulls/<N>`]. Rulings: the owner's messages of 2 Dec [owner]. Stage: product trunk only; no stage change. Earlier `[CURRENT ...]` blocks are left as written.)*

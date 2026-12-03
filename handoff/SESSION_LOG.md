@@ -1,3 +1,13 @@
+## 2026-12-03 (daily; covers IST merges 3 Dec 09:24 to 10:51; written 3 Dec evening IST) - #1965 - #1966 (trunk `c3ce4082`)
+
+**PROVENANCE.** Merge SHAs and times [git: REST `pulls/<N>`]. Rulings: the owner's messages of 3 Dec [owner]. Ads changes: Project doc `claude/ADS_CHANGE_LOG.md` [coordinator].
+
+- Merged: `#1965` (b6192373), `#1966` (c3ce4082). No other PR merged.
+- Organic: /cbq-class-10 title and description rewritten for the searched words; Google indexing requested for every selling page not yet indexed and for the two "crawled, not indexed" notes pages; IndexNow sent for selling pages, llms.txt and the sitemap.
+- Tracking: GA4 events for the free PDFs and the free sign-in funnel; GA4 custom dimensions added. The `#1949` checkout-outcome beacons are confirmed landing in `payOrders` (`sheetOutcomes`, `sheetLastOutcome`).
+- Data: 51 pack buyers 14 Oct - 2 Dec, 3 later bought Board Pass / Test Series (~6%). Last purchase 29 Nov; traffic fall after the 1 Dec ad cuts and Meta going quiet.
+- Ads (all learning-safe, logged in the change log): Board Pass "online test" negative removed; 3 "answer" keywords paused; "board exam copy checking" added with teacher/job negatives; Pre-Boards Package RSA paused in Ad group 1 of three campaigns; many RSAs raised to Excellent; new "Search | PDF Packs | Gulf" campaign (UAE, Saudi Arabia, Qatar, Oman, Kuwait, Bahrain) at Rs 1,000/day on the owner's word.
+
 ## 2026-12-02 (daily; covers IST merges 1 Dec 23:01 to 2 Dec 20:33; written 2 Dec night IST) - #1959 - #1961 - #1962 - #1963 (trunk `54e9557d`)
 
 **PROVENANCE.** Merge SHAs and times [git: REST `pulls/<N>`]. Rulings: the owner's messages of 2 Dec [owner].
