@@ -487,7 +487,7 @@ describe("PRICING-B-1 — What you get with each", () => {
     expect(Array.from(table.querySelectorAll("tbody tr")).map(tr => Array.from(tr.children).map(visibleText))).toEqual([
       ["Answers checked like a CBSE examiner", "✓", "—", "—"],
       ["Graded tests, mocks, personal tutor", "✓", "—", "—"],
-      ["Practise on paper, offline", "—", "✓", "✓"],
+      ["Practise on paper, offline", "✓", "✓", "✓"],
       ["What's inside", "Everything, online", "1,400+ CBQs, one subject", "26 chapters + 16 mocks"],
       ["Price", "₹1,917", "₹199", "₹299"],
     ]);
