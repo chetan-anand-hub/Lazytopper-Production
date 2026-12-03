@@ -1,3 +1,9 @@
+## 2026-12-03b (daily, second block; covers IST merges 3 Dec 18:05 to 19:31; written 3 Dec night IST) - #1968 - #1969 - #1970 - MERGED
+
+- DONE, checkout: `#1968` PARENT-BESIDE-PAY-1, `#1969` PARENT-BESIDE-PAY-2.
+- DONE, selling pages: `#1970` SELL-FIX-1.
+- OPEN: `[FU-SELL-AUDIT-REST]`, `[FU-PARENT-BESIDE-MEASURE]`, `[FU-FREE-TRACK-LIVE]`, `[FU-NOTES-OFF-PAGE1]`, `[FU-ORDER-TO-PAYMENT-DROP]`.
+
 ## 2026-12-03 (daily; covers IST merges 3 Dec 09:24 to 10:51; written 3 Dec evening IST) - #1965 - #1966 - MERGED
 
 - DONE, organic: `#1965` CBQ-CTR-1.

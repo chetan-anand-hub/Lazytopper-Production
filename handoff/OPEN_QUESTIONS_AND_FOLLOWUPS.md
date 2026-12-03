@@ -24,6 +24,23 @@ The check is cheap and should be standing: for every `[FU-...]` referenced anywh
 
 
 
+## 2026-12-03b (daily, second block; covers IST merges 3 Dec 18:05 to 19:31; written 3 Dec night IST) - #1968 - #1969 - #1970
+
+### OPEN - [FU-PARENT-BESIDE-MEASURE] does the beside-Pay parent hand-off get used and paid?
+`#1968` / `#1969` put "Forward link to parents" next to Pay for signed-out visitors. From ~5 Dec read GA4 `paywall_action` (surface `beside_pay`), `parent_forward_shown` / `_clicked` / `_qr_shown` with surface `bp_beside_pay` / `pack_beside_pay`, and orders with `utm_source=parent_forward`. Review nits left: a panel opened before Pay stays expanded behind the Who sheet; a guest who just paid still sees the button on the tile (`ownsPack` is signed-in only); no host-level test of the gates.
+
+### OPEN - [FU-SELL-AUDIT-REST] selling-pages audit items not yet done
+From `claude/AUDIT_SELLING_PAGES_2026-12-03.md` (Project): signed-out app bottom nav on /test-series, /for-parents, /mock-test, /question-bank; no sticky Pay bar on /board-pass (Pay at the fold); no-sign-up sample pages show questions only (no worked solution); Razorpay shows a grey "L" (owner uploads the logo in Razorpay Branding); /contact has no address or GSTIN; one product, five names (Bundle); forwarded parent link lands on student copy; /question-bank "many questions come with a solution" vs /packs "every"; legacy 3-column compare row (owner to rule); 16 vs 17 Feb dates.
+
+### UPDATE - [FU-ORDER-TO-PAYMENT-DROP]
+Razorpay read 3 Dec (owner signed in): no payment attempt since 30 Nov 11:13; 24 of the latest 25 orders 0 attempts; the only failures (26-30 Nov) were 5 UPI time-outs. 1-2 Dec orders read in Firestore: mostly desktop, none in-app. GA4 (CHECKOUT-FAST-1 events, 23 Nov-3 Dec): 153 Buy taps, sheet shown 136, closed 47, ~80 left with the sheet open. Not a broken path: buyers (mostly students who cannot pay) walk away. Answer shipped: `#1968`/`#1969`; measure under `[FU-PARENT-BESIDE-MEASURE]`.
+
+### UPDATE - [FU-NOTES-OFF-PAGE1]
+GSC URL inspection 3 Dec: /notes/metals-and-non-metals is now indexed; /notes/real-numbers last crawl 10 Nov (before the notes rework), not thin (~3,000 words, self-canonical, indexable). The depth spec for Our Environment / Electricity / Heredity is still owed.
+
+### UPDATE - [FU-FREE-TRACK-LIVE]
+Not verifiable from the owner's laptop Chrome: an ad blocker stops GA collection there. Needs one tap on the owner's phone.
+
 ## 2026-12-03 (daily; covers IST merges 3 Dec 09:24 to 10:51; written 3 Dec evening IST) - #1965 - #1966
 
 ### OPEN - [FU-FREE-TRACK-LIVE] GA4 live read of the FREE-TRACK-1 events
