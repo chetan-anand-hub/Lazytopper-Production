@@ -6,6 +6,7 @@ import {
   freePyqBundleSignInPath,
   type FreePyqBundleSubject,
 } from "../../lib/packs/freePyq";
+import { trackFreeSigninReturn } from "../../lib/packs/freeSigninAnalytics";
 
 /**
  * FreePyqBundleLink - "All Maths PYQs" / "All Science PYQs" in one file (FREE-PYQ-2, owner ruling 2 Dec 2026 19:01 IST).
@@ -44,8 +45,11 @@ export default function FreePyqBundleLink({ subject, pathname }: FreePyqBundleLi
   const ready = signedIn && freePyqBundleFromSearch(search) === subject;
   const testId = `free-pyq-all-${subject}`;
   useEffect(() => {
-    if (ready && typeof document !== "undefined") document.querySelector(`[data-testid="${testId}"]`)?.scrollIntoView?.({ block: "center" });
-  }, [ready, testId]);
+    if (!ready) return;
+    // FREE-TRACK-1: back from the free sign-in with the file offered: the sign-up this free file brought in.
+    trackFreeSigninReturn("pyq_all", subject);
+    if (typeof document !== "undefined") document.querySelector(`[data-testid="${testId}"]`)?.scrollIntoView?.({ block: "center" });
+  }, [ready, testId, subject]);
 
   if (signedIn) {
     return (

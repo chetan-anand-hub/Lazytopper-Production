@@ -10,6 +10,7 @@ import {
   packMiniSampleHref,
 } from "../../lib/packs/packMiniSamples";
 import { trackPackSampleDownload } from "../../lib/packs/packAnalytics";
+import { trackFreeSigninReturn } from "../../lib/packs/freeSigninAnalytics";
 import type { PackSku } from "../../services/packs";
 import "./packSampleLink.css";
 
@@ -59,7 +60,10 @@ export default function PackMiniSampleLink({ sku, target, surface, tone = "light
   const ready = Boolean(mini) && signedIn && miniSampleFromSearch(loc.search) === mini?.id;
   useEffect(() => {
     // back from sign-in: bring the link into view (once per page load)
-    if (ready && mini && typeof document !== "undefined") document.querySelector(`[data-testid="pack-mini-${mini.id}"]`)?.scrollIntoView?.({ block: "center" });
+    if (!ready || !mini) return;
+    // FREE-TRACK-1: the sign-up this free sample brought in.
+    trackFreeSigninReturn("mini_sample", mini.id);
+    if (typeof document !== "undefined") document.querySelector(`[data-testid="pack-mini-${mini.id}"]`)?.scrollIntoView?.({ block: "center" });
   }, [ready, mini]);
   if (!one || !mini || !miniSamplesEnabled()) return null;
   const cls = ["lt-psm", tone === "on-dark" ? "lt-psm--dark" : "", ready ? "lt-psm--ready" : ""].filter(Boolean).join(" ");
