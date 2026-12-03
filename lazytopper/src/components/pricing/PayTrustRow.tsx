@@ -11,6 +11,11 @@
 import "./payTrustRow.css";
 
 export const PAY_TRUST_LINE = "Secured by Razorpay · Instant access";
+/** SELL-FIX-1 (owner 3 Dec 2026): the no-refund line, seen BEFORE paying. "all payments final" links to the existing Cancellation Policy page. */
+export const PAY_FINAL_LEAD = "One-time payment · nothing renews · ";
+export const PAY_FINAL_LINK = "all payments final";
+export const PAY_FINAL_LINE = `${PAY_FINAL_LEAD}${PAY_FINAL_LINK}`;
+export const PAY_FINAL_HREF = "/legal/refund";
 
 export function isPayTrustRowDisabled(): boolean {
   try {
@@ -24,11 +29,19 @@ export function isPayTrustRowDisabled(): boolean {
 export default function PayTrustRow({ testId = "pay-trust" }: { testId?: string }) {
   if (isPayTrustRowDisabled()) return null;
   return (
-    <p className="lt-pay-trust" data-testid={testId}>
-      <span className="lt-pay-trust__lock" aria-hidden="true">
-        {"\u{1F512}"}
-      </span>
-      {PAY_TRUST_LINE}
-    </p>
+    <>
+      <p className="lt-pay-trust" data-testid={testId}>
+        <span className="lt-pay-trust__lock" aria-hidden="true">
+          {"\u{1F512}"}
+        </span>
+        {PAY_TRUST_LINE}
+      </p>
+      <p className="lt-pay-trust lt-pay-trust--final" data-testid={`${testId}-final`}>
+        {PAY_FINAL_LEAD}
+        <a className="lt-pay-trust__link" href={PAY_FINAL_HREF} target="_blank" rel="noopener noreferrer">
+          {PAY_FINAL_LINK}
+        </a>
+      </p>
+    </>
   );
 }

@@ -179,6 +179,9 @@ const rupees = (n: number): string => `\u20b9${n}`;
 /** PACKS-CLS-1: the value of the "Questions" row while the bank is still being counted (never a guessed number). */
 export const PACK_QUESTIONS_COUNTING = "Counting\u2026";
 
+/** SELL-FIX-1: why the NCERT chapter count is one more than the chapter-pack count (packLabels: Trigonometry = Ch 8 + Ch 9, one pack). */
+const TRIG_NOTE = "Trigonometry is 2 NCERT chapters, 1 pack";
+
 /**
  * The short "What you get" rows of the pop-up: a label and a value, in the order the owner approved. `questions` is the exact
  * question count when the bank has been read (lazy), otherwise null and the row shows the sections instead of a made-up number.
@@ -208,7 +211,7 @@ export function packSummaryRows(sku: PackSku, target?: string, questions: number
     case "pack_subject": {
       const ncert = subject === "maths" ? MATHS_NCERT_CHAPTERS : SCIENCE_NCERT_CHAPTERS;
       return [
-        { label: `Chapter packs (${ncert} NCERT chapters)`, value: String(chaptersOfSubject(subject).length) },
+        { label: `Chapter packs (${ncert} NCERT chapters)`, value: subject === "maths" ? `${chaptersOfSubject(subject).length} (${TRIG_NOTE})` : String(chaptersOfSubject(subject).length) },
         ...questionsRow,
         { label: "Mock papers with marking guide", value: String(MOCKS_PER_SUBJECT) },
         { label: "You save", value: rupees(subjectSaving(subject)) },
@@ -224,7 +227,7 @@ export function packSummaryRows(sku: PackSku, target?: string, questions: number
     case "pack_bundle":
       return [
         { label: "Chapter packs, both subjects", value: String(PACK_CHAPTER_SLUGS.length) },
-        { label: "NCERT chapters covered", value: String(ALL_NCERT_CHAPTERS) },
+        { label: "NCERT chapters covered", value: `${ALL_NCERT_CHAPTERS} (${TRIG_NOTE})` },
         ...questionsRow,
         { label: "Mock papers with marking guide", value: String(MOCKS_PER_SUBJECT * PACK_SUBJECTS.length) },
         { label: `Instead of 2 \u00d7 ${rupees(PACK_PRICE_INR.pack_subject)}`, value: rupees(bundleSavingBase()) },

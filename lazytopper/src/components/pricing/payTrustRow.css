@@ -19,3 +19,5 @@
   line-height: 1;
 }
 .lt-ptb > .lt-pay-trust { margin: 0; } /* the tile column already spaces its rows */
+.lt-pay-trust--final { white-space: normal; flex-wrap: wrap; margin-top: -0.1rem; opacity: 0.85; }
+.lt-pay-trust__link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }

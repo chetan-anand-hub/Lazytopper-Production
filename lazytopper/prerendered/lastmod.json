@@ -4,8 +4,8 @@
     "lastmod": "2026-12-02"
   },
   "/board-pass": {
-    "sha256": "871624f81f576d1d4cee247efd57b7ebb8984585f8556b023d2fd0fc811bf451",
-    "lastmod": "2026-12-02"
+    "sha256": "62eb233f95b17d6fae03fe1f79d328f429b4bd242c3496996c38c47545925cdc",
+    "lastmod": "2026-12-03"
   },
   "/cbq-class-10": {
     "sha256": "d8f38b346d2a1ebfbf1595110d5fb3ec29ccb8d6255eabe6bf3a5d983c3a8485",
@@ -132,8 +132,8 @@
     "lastmod": "2026-12-02"
   },
   "/class-10-crash-course-2027": {
-    "sha256": "6eeb2dec902040ee11b9314332004f56033087d989e45deb9cc74fc82fd4b326",
-    "lastmod": "2026-12-02"
+    "sha256": "bc16e7960621230e0e3be45c2701fa1f2d138bc19951a35a9a3bcf8202f25bc1",
+    "lastmod": "2026-12-03"
   },
   "/contact": {
     "sha256": "f1323736287ff3e0a72168fb71bebf79c9928d075fda5365a3a19f2f937104b6",
@@ -144,8 +144,8 @@
     "lastmod": "2026-11-14"
   },
   "/for-parents": {
-    "sha256": "30b7ee6c6daa1acebff6720b08e75497553365ac30fd7f547d2f0aed7d760f1d",
-    "lastmod": "2026-12-02"
+    "sha256": "7d5f86f76be19c971da698cfdd9b773795bf82ef37b215605f082e562da215ba",
+    "lastmod": "2026-12-03"
   },
   "/free-mcq-class-10": {
     "sha256": "0ec15d08c488e78e318219764e3f7ac43a565c2d5bdc1b2446dfa123b2b202ad",
@@ -456,8 +456,8 @@
     "lastmod": "2026-11-05"
   },
   "/mock-test-class-10": {
-    "sha256": "46d5dc841c80ff6d5f99e1d5a34f7ce9ad2d0268d04363f343238f2d2c11d518",
-    "lastmod": "2026-12-02"
+    "sha256": "0c9a521fc51afb2b2ae9affc4fc008458725475aaec642b7ab89a077aa0d08ef",
+    "lastmod": "2026-12-03"
   },
   "/ncert-class-10": {
     "sha256": "190bda8c8853b74c554a49bc016df60a1413c8f9ae75ea6370e15423d4da76ff",
@@ -780,16 +780,16 @@
     "lastmod": "2026-11-28"
   },
   "/pricing": {
-    "sha256": "d53c7bfacdab3797f903edbf9942b88e7b9c4b97030d69a8e2d1cd9c4de49c52",
-    "lastmod": "2026-12-02"
+    "sha256": "28d0897b410592d2009084a2440324adc927844c74e796ad1ba77a37457b5255",
+    "lastmod": "2026-12-03"
   },
   "/question-bank-class-10": {
-    "sha256": "005756cf7e3cf258416718f3b5732e2d7d87f61ddfabc4c56312e3986973578d",
-    "lastmod": "2026-12-02"
+    "sha256": "bed55d0f23270f5918f379664fd699185b597b5d9b6f5900fb4c6fd61aa224de",
+    "lastmod": "2026-12-03"
   },
   "/sample-paper-class-10": {
-    "sha256": "ec4ba36110173daa1145c6f3ad9146ebaa1f2ef318d471506c351dc3f669b88c",
-    "lastmod": "2026-12-02"
+    "sha256": "418e5cfc1fcd391224e34297a38e68286d8c0337c30010e3f51cc1364c63980a",
+    "lastmod": "2026-12-03"
   },
   "/test-series": {
     "sha256": "24c7b64879a5e03e22bc96ee36557d97ce48733cdbc8ddffa6c0810b0644483c",

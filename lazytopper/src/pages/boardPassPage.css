@@ -425,3 +425,8 @@
     min-height: 3.6em;
   }
 }
+
+/* SELL-FIX-1: the WhatsApp opt-in sits on the navy Pay card here; its default (navy) label and tick text were unreadable on it. */
+.lt-bp-pay .lt-waopt__label,
+.lt-bp-pay .lt-waopt__tick { color: #ffffff; }
+.lt-bp-pay .lt-waopt__error { color: #ffb4ab; }

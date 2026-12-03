@@ -170,9 +170,9 @@ describe("SEO-SELL-3 - the page", () => {
         <SamplePaperClass10Page />
       </MemoryRouter>,
     );
-    expect(getByTestId("sample-price-mock").textContent).toBe(`Mock Pack · ${packPriceLabel("pack_mock")}`);
-    expect(getByTestId("sample-price-series").textContent).toBe(`Test Series Pack · ${packPriceLabel("test_series")}`);
-    expect(getByTestId("sample-price-bundle").textContent).toBe(`Maths + Science Bundle · ${packPriceLabel("pack_bundle")}`);
+    expect(getByTestId("sample-price-mock").firstElementChild?.textContent).toBe(`Mock Pack · ${packPriceLabel("pack_mock")}`);
+    expect(getByTestId("sample-price-series").firstElementChild?.textContent).toBe(`Test Series Pack · ${packPriceLabel("test_series")}`);
+    expect(getByTestId("sample-price-bundle").firstElementChild?.textContent).toBe(`Maths + Science Bundle · ${packPriceLabel("pack_bundle")}`);
     expect(container.textContent).toMatch(/Mock Pack · ₹\d+ \+ GST/);
     const href = (id: string) => (getByTestId(id) as HTMLAnchorElement).getAttribute("href") as string;
     expect(href("sample-buy-mock")).toMatch(/^\/packs\?buy=pack_mock&t=maths&utm_source=google&gclid=abc$/);
@@ -181,7 +181,7 @@ describe("SEO-SELL-3 - the page", () => {
     expect(href("sample-buy-bundle")).toMatch(/^\/packs\?buy=pack_bundle&utm_source=google/);
     expect(href("sample-buy-board-pass")).toBe("/pricing?buy=board_pass");
     expect(href("sample-buy-mock")).not.toContain("junk");
-    expect(getByTestId("sample-buy-mock").textContent).toMatch(/^Buy Mock Pack · ₹\d+ \+ GST$/);
+    expect(getByTestId("sample-buy-mock").textContent).toMatch(/^Buy Mock Pack · ₹\d+ \+ GST(?: \(₹\d+ total\))?$/);
   });
 
   it("no source of the page holds a rupee literal (prices are read, never typed)", () => {

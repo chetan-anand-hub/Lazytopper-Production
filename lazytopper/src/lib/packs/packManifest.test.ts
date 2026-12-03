@@ -49,9 +49,9 @@ describe("packManifest", () => {
     expect(packSummaryRows("pack_chapter", "real-numbers", 120)[0].value).toMatch(/120 questions/);
     expect(packSummaryRows("pack_mock", "maths").map((r) => r.value)).toEqual(["8", "8", "80", "Standard (041)"]);
     expect(packSummaryRows("pack_mock", "science")).toHaveLength(3);
-    expect(packSummaryRows("pack_subject", "maths").map((r) => r.value)).toEqual(["13", "8", "\u20b9537"]);
+    expect(packSummaryRows("pack_subject", "maths").map((r) => r.value)).toEqual(["13 (Trigonometry is 2 NCERT chapters, 1 pack)", "8", "\u20b9537"]);
     expect(packSummaryRows("pack_subject", "science", 1234).some((r) => r.label === "Questions" && r.value === "1,234")).toBe(true);
-    expect(packSummaryRows("pack_bundle").map((r) => r.value)).toEqual(["26", "27", "16", "\u20b9398"]);
+    expect(packSummaryRows("pack_bundle").map((r) => r.value)).toEqual(["26", "27 (Trigonometry is 2 NCERT chapters, 1 pack)", "16", "\u20b9398"]);
   });
   it("a CBQ pack lists a marking-rules page and one group per chapter of the subject; the summary count is shown only when known", () => {
     const m = packManifest("pack_cbq", "science");

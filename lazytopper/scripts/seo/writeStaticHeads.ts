@@ -153,13 +153,11 @@ export function salesPageHeads(now: number): Record<string, PageHead> {
  */
 export const STATIC_PAGE_HEADS: Readonly<Record<string, PageHead>> = {
   "/pricing": {
-    // SEO-QUICK-1 (owner 1 Nov 2026): title only — leads with the searcher's words; number-free (the price depends on the
-    // date). "Free plan" and "Board Pass" are the pricing page's own names.
-    title: "Class 10 CBSE Pricing: Free Plan & Board Pass | LazyTopper",
-    // The description is OWNER WORDING (OR-P7, 26 Sep 2026; pinned word for word by passesNotSubscriptions.orP7.test) — unchanged.
+    // SELL-FIX-1 (owner 3 Dec 2026, audit): title and description name what is SOLD now (Board Pass, Test Series, CBQ Packs, PDF packs);
+    // number-free (prices depend on the date), no free-trial claim, no "Premium". Replaces the SEO-QUICK-1 / OR-P7 wording.
+    title: "Class 10 CBSE Pricing: Board Pass & Test Series | LazyTopper",
     description:
-      "What the free tier includes, what Premium adds, and how passes work. " +
-      "CBSE Class 10 Maths and Science prep.",
+      "Class 10 CBSE prices: Board Pass, Pre-Boards Test Series, CBQ Packs and PDF packs (Chapter, Mock, Subject, Bundle). One payment, nothing renews.",
   },
   "/packs": {
     title: "Class 10 Sample Papers & Important Questions | LazyTopper",
