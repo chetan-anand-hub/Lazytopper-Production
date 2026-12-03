@@ -889,7 +889,7 @@ describe("PRICING-4CARD-1 - four cards, Test Series second (owner 18 Nov 2026 22
       "Download the paper and your graded sheet": ["Y", "Y", "N", "N"],
       "Answer Checker: any answer, checked like a CBSE examiner": ["Y", "N", "N", "N"],
       "Personal tutor": ["Y", "N", "3 questions", "N"],
-      "Printable PDF packs, to practise on paper": ["CBQ books", "N", "Y", "Y"],
+      "Printable PDF packs, to practise on paper": ["Y", "N", "Y", "Y"],
       "What's inside": [
         "Everything, online",
         `${series.chapterTests} chapter tests + ${series.fullMocks} full-length papers`,
@@ -908,14 +908,14 @@ describe("PRICING-4CARD-1 - four cards, Test Series second (owner 18 Nov 2026 22
     const four = Object.fromEntries(whatYouGetRows4("₹X", { price: "₹Y", inside: "Z" }).map((r) => [r.label, r.cells.map((c) => c.kind)]));
     const drop = (cells: string[]) => [cells[0], cells[2], cells[3]];
     // "Answers checked like a CBSE examiner" (Y N N) is the Answer Checker row; "Graded tests, mocks, personal tutor" (Y N N) is split into
-    // the tests row and the tutor row; "Practise on paper, offline" (N Y Y) is the printable PDF packs row.
+    // the tests row and the tutor row; "Practise on paper, offline" (Y Y Y) is the printable PDF packs row.
     expect(drop(four["Answer Checker: any answer, checked like a CBSE examiner"])).toEqual(three["Answers checked like a CBSE examiner"]);
     expect(drop(four["Chapter tests and full mocks, written answers checked"])).toEqual(three["Graded tests, mocks, personal tutor"]);
-    // SELL-FIX-1: the tutor row's CBQ Pack cell is "3 questions" (a CBQ Pack buyer gets 3 tutor questions), and the Board Pass cell of the
-    // printable-packs row is "CBQ books" (the Board Pass includes them): text cells where the legacy rows say no.
+    // SELL-FIX-1: the tutor row's CBQ Pack cell is "3 questions" (a CBQ Pack buyer gets 3 tutor questions): a text cell where the legacy
+    // row says no. Owner 3 Dec 2026 "Board Pass is yes for everything": the printable / paper rows are Y for the Board Pass in both tables.
     expect(drop(four["Personal tutor"])).toEqual(["yes", "text", "no"]);
-    expect(drop(four["Printable PDF packs, to practise on paper"])).toEqual(["text", "yes", "yes"]);
-    expect(three["Practise on paper, offline"]).toEqual(["no", "yes", "yes"]);
+    expect(drop(four["Printable PDF packs, to practise on paper"])).toEqual(three["Practise on paper, offline"]);
+    expect(three["Practise on paper, offline"]).toEqual(["yes", "yes", "yes"]);
     // The legacy page (kill switch on) keeps its three columns.
     expect(WHAT_YOU_GET_COLUMNS).toEqual(["Board Pass", "CBQ Pack", "Bundle"]);
   });
