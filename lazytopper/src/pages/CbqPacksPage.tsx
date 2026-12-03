@@ -171,7 +171,7 @@ function CbqBuyCard({ api, subject, onSubject }: { api: PacksShopApi; subject: P
         {/* R4: the shop's own button (packs off: /packs' neutral "<Subject> CBQ Pack · <price>"; on: Buy). F1: `data-lt-twin` lets
             the island replay a tap made on the static copy onto the app's button here even though their labels differ. */}
         <div className="lt-cq-card__buy" data-lt-twin={`cq-buy-${subject}`}>
-          <PackCbqBuy subject={subject} api={api} testPrefix="cq-card" />
+          <PackCbqBuy subject={subject} api={api} testPrefix="cq-card" parentBeside />
         </div>
         <p className="lt-cbq__count">{CBQ_SUBJECT_CLAIM} · {chaptersOfSubject(subject).length} chapters, {CBQ_CHAPTER_CLAIM} · 1- to 5-mark questions · step-wise worked solutions</p>
         <div className="lt-cbq__sample">

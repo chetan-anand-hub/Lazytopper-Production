@@ -3,6 +3,8 @@ import { OTHER_PAYMENT_BUSY_COPY, type PacksShopApi } from "./PacksShop";
 import type { SampleBuy } from "./PackSampleLink";
 import InAppPayChoice from "../payRescue/InAppPayChoice";
 import PayTrustRow from "../pricing/PayTrustRow";
+import ParentBesidePay, { PARENT_BESIDE_PAY_SURFACE_PACK } from "../payRescue/ParentBesidePay";
+import { parentPackName } from "../../services/parentPayPack";
 import "./packTileBuy.css";
 
 /**
@@ -48,6 +50,24 @@ function BuyButton({ blocked, onClick, testId, className = "lt-ptb__btn", childr
 }
 
 /**
+ * PARENT-BESIDE-PAY-1 (follow-up): the signed-out "Forward link to parents" under a TILE Buy (the /packs tiles and the /cbq-packs
+ * cards buy straight from here, without the pop-up where #1968 first put it). Same gates as TileChoice; keyed by pack so a subject
+ * switch never keeps a QR drawn for the other subject. Never for the Chapter Pack tile (its Buy opens the chapter picker, whose
+ * pop-up Buy has its own) or a two-subject pair (one per pack; the pop-up offers it once a subject is chosen).
+ */
+function TileParent({ api, sku, target }: { api: PacksShopApi; sku: PackSku; target?: string }) {
+  if (!api.signedOut || api.blockedBy(sku, target) || api.rescueShowing?.(sku, target) || api.ownsPack(sku, target)) return null;
+  return (
+    <ParentBesidePay
+      key={`${sku}:${target ?? ""}`}
+      item={{ kind: "pack", sku, ...(target ? { target } : {}), label: parentPackName(sku, target) }}
+      surface={PARENT_BESIDE_PAY_SURFACE_PACK}
+      testId={`tile-parent-beside-${sku}${target ? `-${target}` : ""}`}
+    />
+  );
+}
+
+/**
  * INAPP-PAY-CHOICE-1: the extra "Pay in Chrome / Safari" under a tile Buy. In-app browsers and SIGNED-OUT visitors only (the component
  * renders nothing elsewhere); never while the pack's own rescue card shows or another payment is open. `target` only for targeted packs.
  */
@@ -71,7 +91,7 @@ function GstNote({ sku, show }: { sku: PackSku; show: boolean }) {
   return line ? <span className="lt-ptb__gst" data-testid={`tile-gst-${sku}`}>{line}</span> : null;
 }
 
-export default function PackTileBuy({ sku, api, tone = "light", subject }: { sku: PackSku; api: PacksShopApi; tone?: "light" | "on-dark"; /** PACKS-TIDY-1 (opt-in): Subject / Mock Pack - show the Buy of ONE chosen subject instead of both. */ subject?: PackSubject }) {
+export default function PackTileBuy({ sku, api, tone = "light", subject, parentBeside = false }: { sku: PackSku; api: PacksShopApi; tone?: "light" | "on-dark"; /** PACKS-TIDY-1 (opt-in): Subject / Mock Pack - show the Buy of ONE chosen subject instead of both. */ subject?: PackSubject; /** PARENT-BESIDE-PAY-1 (opt-in, the pack's own page; off on the /pricing strip, which has the Board Pass one): the signed-out parent hand-off under Buy. */ parentBeside?: boolean }) {
   if (!api.buyEnabled) return null;
   // GST-EXCL-1: a Buy button names the amount CHARGED (base + GST from 7 Nov 2026).
   const price = packBuyLabel(sku);
@@ -99,6 +119,7 @@ export default function PackTileBuy({ sku, api, tone = "light", subject }: { sku
           <BuyButton blocked={blocked} onClick={() => api.buyNow(sku)} testId={`tile-buy-${sku}`}>{`Buy · ${price}`}</BuyButton>
         )}
         <TileChoice api={api} sku={sku} />
+        {parentBeside && <TileParent api={api} sku={sku} />}
         <GstNote sku={sku} show={!api.ownsPack(sku)} />
         <BusyNote show={blocked && !api.ownsPack(sku)} />
       </div>
@@ -120,6 +141,7 @@ export default function PackTileBuy({ sku, api, tone = "light", subject }: { sku
         ),
       )}
       {shown.map((s) => <TileChoice key={s} api={api} sku={sku} target={s} />)}
+      {parentBeside && subject && <TileParent api={api} sku={sku} target={subject} />}
       <GstNote sku={sku} show={shown.some((s) => !api.ownsPack(sku, s))} />
       <BusyNote show={anyBlocked} />
     </div>
@@ -127,7 +149,7 @@ export default function PackTileBuy({ sku, api, tone = "light", subject }: { sku
 }
 
 /** The CBQ card's actions (one card per subject): Buy first, then "See inside". */
-export function PackCbqBuy({ subject, api, testPrefix }: { subject: PackSubject; api: PacksShopApi; testPrefix: string }) {
+export function PackCbqBuy({ subject, api, testPrefix, parentBeside = false }: { subject: PackSubject; api: PacksShopApi; testPrefix: string; /** PARENT-BESIDE-PAY-1 (opt-in): see PackTileBuy. */ parentBeside?: boolean }) {
   const see = (
     <button type="button" className="lt-ptb__see" onClick={() => api.openCbq(subject)} aria-haspopup="dialog" data-testid={`${testPrefix}-${subject}`}>
       See inside &rarr;
@@ -156,6 +178,7 @@ export function PackCbqBuy({ subject, api, testPrefix }: { subject: PackSubject;
         </BuyButton>
       )}
       <TileChoice api={api} sku="pack_cbq" target={subject} />
+      {parentBeside && <TileParent api={api} sku="pack_cbq" target={subject} />}
       <GstNote sku="pack_cbq" show={!api.ownsPack("pack_cbq", subject)} />
       <BusyNote show={!api.ownsPack("pack_cbq", subject) && api.blockedBy("pack_cbq", subject)} />
       {see}
