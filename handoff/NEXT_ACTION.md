@@ -1,3 +1,12 @@
+## 2026-12-03 (daily; covers IST merges 3 Dec 09:24 to 10:51; written 3 Dec evening IST) - #1965 - #1966
+
+*(The owner items of every block below stand.)* Trunk at writing: **`c3ce4082`** (`#1966`).
+
+1. **Sales (owner + cofounder):** last purchase 29 Nov. Sessions fell from about 1,070/day (26-29 Nov) to about 425/day (1-2 Dec): Meta paid social 354 -> 4/day, YouTube 315 -> 124, Google search ads 266 -> 128. Of 50 orders from 28 Nov night to 3 Dec, 2 were paid, none from ads; 19 came from Instagram / Facebook in-app browsers. Owner decisions pending: Meta back on (Pallabi), YouTube Students back to Rs 1,500/day, Razorpay failure reasons (owner reads the dashboard). See Project doc `claude/ADS_CHANGE_LOG.md`.
+2. **`[FU-FREE-TRACK-LIVE]`:** after a real tap, GA4 Realtime shows `free_pdf_download`, `free_signin_tap`, `free_signin_return` with their parameters.
+3. **`[FU-NOTES-OFF-PAGE1]`:** notes pages just off page 1 (Our Environment position 8, Electricity 13, Heredity 17) and /notes/real-numbers, /notes/metals-and-non-metals "Crawled - currently not indexed"; needs a spec + the notes validator + the owner's pedagogy check.
+4. **Judge ~17 Dec:** `#1965` CBQ click-through in GSC.
+
 ## 2026-12-02 (daily; covers IST merges 1 Dec 23:01 to 2 Dec 20:33; written 2 Dec night IST) - #1959 - #1961 - #1962 - #1963
 
 *(The owner items of every block below stand.)* Trunk at writing: **`54e9557d`** (`#1963`).

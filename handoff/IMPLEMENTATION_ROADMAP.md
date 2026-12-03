@@ -1,3 +1,9 @@
+## 2026-12-03 (daily; covers IST merges 3 Dec 09:24 to 10:51; written 3 Dec evening IST) - #1965 - #1966 - MERGED
+
+- DONE, organic: `#1965` CBQ-CTR-1.
+- DONE, tracking: `#1966` FREE-TRACK-1.
+- OPEN: `[FU-FREE-TRACK-LIVE]`, `[FU-NOTES-OFF-PAGE1]`, `[FU-PERF3-TRIM-400]`, `[FU-PYQ-2018-22-REST]`.
+
 ## 2026-12-02 (daily; covers IST merges 1 Dec 23:01 to 2 Dec 20:33; written 2 Dec night IST) - #1959 - #1961 - #1962 - #1963 - MERGED
 
 - DONE, free resources: `#1961` FREE-DL-1, `#1963` FREE-PYQ-1/2/3.

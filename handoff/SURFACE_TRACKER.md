@@ -1,3 +1,10 @@
+> **2026-12-03 (daily; covers IST merges 3 Dec 09:24 to 10:51; written 3 Dec evening IST) - #1965 - #1966 (CLAUDE.md section 10).** Merge SHAs and times [git]. Scope discovered: none. No grading surface moved.
+
+| surface | what moved (PR) | state | owed |
+|---|---|---|---|
+| **/cbq-class-10 (head only)** | title + meta description (`#1965`) | **merged, live** | judge CTR ~17 Dec |
+| **Free PDF links, free sign-in links (/free-study-material-class-10, /packs, /cbq-packs)** | GA4 events (`#1966`); no visible change | **merged, live** | `[FU-FREE-TRACK-LIVE]` |
+
 > **2026-12-02 (daily; covers IST merges 1 Dec 23:01 to 2 Dec 20:33; written 2 Dec night IST) - #1959 - #1961 - #1962 - #1963 (CLAUDE.md section 10).** Merge SHAs and times [git]. Scope discovered: none. No grading surface moved.
 
 | surface | what moved (PR) | state | owed |
