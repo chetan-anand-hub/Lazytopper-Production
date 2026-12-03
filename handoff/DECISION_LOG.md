@@ -1,3 +1,13 @@
+## 2026-12-03b (daily, second block; covers IST merges 3 Dec 18:05 to 19:31; written 3 Dec night IST) - #1968 - #1969 - #1970: DECISIONS AND RULINGS
+
+> **SCOPE.** No D number is minted. **[owner]** rulings; the rest **[coordinator]**.
+
+- [owner] Meta back on (owner asks Pallabi); YouTube Students Rs 500 -> Rs 1,000/day (middle option); PDF Packs step 2 held at Rs 7,000. Reason: traffic fell ~60% after 1 Dec and checkouts followed.
+- [owner] "yes and implement it": the parent hand-off beside Pay before Razorpay opens. [coordinator] A link, not a form (no contact field before Razorpay, owner 22 Nov), signed-out only (signed-in already had PARENT-PACKS-1 / PaywallActions). Reason: ~80 of 136 sheet openers left without closing it, so the after-close rescue never reached them.
+- [owner] /test-series "Ask Mummy/Papa to pay" -> "Forward link to parents". Reason: standing rule, never "ask".
+- [owner] Board Pass includes the CBQ books (compare table corrected); /for-parents claim "2000+ students are using it" (admin: 2,084 sign-ups) replaces the unverifiable 1,500; free-trial lines STAY on the selling pages (the no-trial rule is for ad copy); "fix all of them" for the audit's clear items.
+- [coordinator] A measurement PR for the order-to-payment drop was proposed and withdrawn: CHECKOUT-FAST-1 (`#1809`) already records tap -> sheet shown -> closed / abandoned.
+
 ## 2026-12-03 (daily; covers IST merges 3 Dec 09:24 to 10:51; written 3 Dec evening IST) - #1965 - #1966: DECISIONS AND RULINGS
 
 > **SCOPE.** No D number is minted. **[owner]** rulings; the rest **[coordinator]**.

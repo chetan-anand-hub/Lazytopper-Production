@@ -1,3 +1,10 @@
+> **2026-12-03b (daily, second block; covers IST merges 3 Dec 18:05 to 19:31; written 3 Dec night IST) - #1968 - #1969 - #1970 (CLAUDE.md section 10).** Merge SHAs and times [git]. Scope discovered: none. No grading surface moved.
+
+| surface | what moved (PR) | state | owed |
+|---|---|---|---|
+| Checkout (Board Pass Pay, pack pop-up Buy, pack tile Buy) | signed-out "Forward link to parents" beside Pay (`#1968`, `#1969`) | live | measure `[FU-PARENT-BESIDE-MEASURE]` |
+| Selling pages (/pricing, /board-pass, /for-parents, SEO landings) | audit fixes (`#1970`) | live | `[FU-SELL-AUDIT-REST]` |
+
 > **2026-12-03 (daily; covers IST merges 3 Dec 09:24 to 10:51; written 3 Dec evening IST) - #1965 - #1966 (CLAUDE.md section 10).** Merge SHAs and times [git]. Scope discovered: none. No grading surface moved.
 
 | surface | what moved (PR) | state | owed |

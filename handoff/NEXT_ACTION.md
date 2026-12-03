@@ -1,3 +1,12 @@
+## 2026-12-03b (daily, second block; covers IST merges 3 Dec 18:05 to 19:31; written 3 Dec night IST) - #1968 - #1969 - #1970
+
+*(The owner items of every block below stand.)* Trunk at writing: **`a401a4b1`** (`#1970`).
+
+1. **Sales:** still no purchase since 29 Nov 15:14; 0 orders on 3 Dec. Razorpay: 0 payment attempts since 30 Nov 11:13; 24 of the latest 25 orders have 0 attempts; the 5 failures 26-30 Nov were all UPI "Customer - Payment Timed Out". GA4 23 Nov-3 Dec: 153 Buy taps -> sheet shown 136 -> 47 closed it -> ~80 left with the sheet open. The parent hand-off now sits beside Pay (`#1968`/`#1969`); judge `parent_forward_*` with surfaces `bp_beside_pay` / `pack_beside_pay` and `paywall_action {ask, beside_pay}` from ~5 Dec.
+2. **Traffic is the bigger lever:** Meta back on (owner asks Pallabi); YouTube Students Rs 1,000/day from 3 Dec; PDF Packs held at Rs 7,000. See `claude/ADS_CHANGE_LOG.md`.
+3. **Owner answers owed:** keep "Shaped by 2,000+ students" (`#1970` extra heading)? legacy 3-column compare table Board Pass "practise on paper" -> "CBQ books"? /pricing description wording (replaced an OR-P7 owner-pinned sentence).
+4. **`[FU-SELL-AUDIT-REST]`:** remaining audit items (bottom nav for signed-out visitors, sticky Pay bar on /board-pass, sample pages without a solution, Razorpay logo, /contact address + GSTIN, one name per product, parent landing for forwarded links, FAQ "many" vs "every" solution).
+
 ## 2026-12-03 (daily; covers IST merges 3 Dec 09:24 to 10:51; written 3 Dec evening IST) - #1965 - #1966
 
 *(The owner items of every block below stand.)* Trunk at writing: **`c3ce4082`** (`#1966`).

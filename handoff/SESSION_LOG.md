@@ -1,3 +1,13 @@
+## 2026-12-03b (daily, second block; covers IST merges 3 Dec 18:05 to 19:31; written 3 Dec night IST) - #1968 - #1969 - #1970 (trunk `a401a4b1`)
+
+**PROVENANCE.** Merge SHAs and times [git: REST `pulls/<N>`]. Rulings: the owner's messages of 3 Dec [owner]. Payment data: Razorpay dashboard (owner signed in for the session) + Firestore `payOrders` + GA4 [coordinator]. Reviews: independent Opus agents [coordinator].
+
+- Merged: `#1968` (5b536500), `#1969` (f85186f0), `#1970` (a401a4b1).
+- Sales check: no purchase since 29 Nov; orders/day 23, 18, 16 (28-30 Nov) -> 8, 2, 0 (1-3 Dec). The payment step is not broken: people leave the Razorpay sheet without trying; recent orders mostly desktop, not in-app.
+- Independent selling-pages audit (signed out, phone + desktop, three lenses): Project doc `claude/AUDIT_SELLING_PAGES_2026-12-03.md`; the owner-approved items shipped in `#1970`.
+- Ads (learning-safe, owner's word): YouTube Students Rs 500 -> Rs 1,000/day; one Delhi NCR CBQ RSA near-duplicate headline -> "1,400+ CBQs Per Subject" (still Excellent).
+- GSC: /notes/metals-and-non-metals now indexed; /notes/real-numbers last crawled 10 Nov (before the notes rework), re-request stands.
+
 ## 2026-12-03 (daily; covers IST merges 3 Dec 09:24 to 10:51; written 3 Dec evening IST) - #1965 - #1966 (trunk `c3ce4082`)
 
 **PROVENANCE.** Merge SHAs and times [git: REST `pulls/<N>`]. Rulings: the owner's messages of 3 Dec [owner]. Ads changes: Project doc `claude/ADS_CHANGE_LOG.md` [coordinator].
