@@ -61,6 +61,7 @@ import InAppPayChoice, { inAppChoiceSurface } from "../payRescue/InAppPayChoice"
 import { inAppPayFirstHop } from "../../utils/inAppPayFirst";
 import { inAppPayGuard } from "../../utils/inAppPayGuard";
 import InAppPayGuardHost from "../payRescue/InAppPayGuardHost";
+import ParentBesidePay, { PARENT_BESIDE_PAY_SURFACE_PACK } from "../payRescue/ParentBesidePay";
 import PackSampleLink, { type SampleBuy } from "./PackSampleLink";
 import PackNamePrompt from "./PackNamePrompt";
 import { packNameSkipped } from "../../services/studentName";
@@ -1001,6 +1002,14 @@ export default function PacksShop({ returnPath = PACKS_RETURN_PATH, embedded = f
         {/* INAPP-PAY-CHOICE-1: in an in-app browser only, an extra "Pay in Chrome / Safari" under Buy (never replaces it). */}
         {enabled && ready && !isOwned && !busy && !confirming && !blocked && !dismissed && !signedIn && !authLoading && (
           <InAppPayChoice buy={{ kind: "pack", sku, ...(target && !packHasNoTarget(sku) ? { target } : {}) }} onPayHere={() => void handleBuy(sku, target)} />
+        )}
+        {/* PARENT-BESIDE-PAY-1: signed out, "Forward link to parents" under Buy, before Razorpay opens (signed in has parentAskFor below). */}
+        {enabled && ready && !isOwned && !busy && !confirming && !blocked && !dismissed && !signedIn && !authLoading && (
+          <ParentBesidePay
+            item={{ kind: "pack", sku, ...(target && !packHasNoTarget(sku) ? { target } : {}), label: parentPackName(sku, packHasNoTarget(sku) ? undefined : target, sku === "pack_chapter" && target ? chapterLabel(target) : undefined) }}
+            surface={PARENT_BESIDE_PAY_SURFACE_PACK}
+            testId={`packs-parent-beside-${sku}`}
+          />
         )}
         {whoEnabled && !checkoutAudience && signedIn && enabled && ready && !isOwned && !busy && !confirming && !blocked && (
           <SomeoneElseLink testId={`packs-someone-else-${sku}`} onOpen={() => setWho({ sku, target })} />
