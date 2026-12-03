@@ -370,6 +370,43 @@
         else window.addEventListener("load", afterLoad);
       })();
     </script>
+    <!-- FREE-TRACK-1 (owner, 3 Dec 2026): GA4 events for the FREE files, counted even before the app has loaded (the free
+         pages are prerendered). Uses the window.gtag queue defined ONLY by the GA4 block above, so on a /u/ hand-off link and in
+         an automated context it does nothing. Sends a file name and a type, never a uid, email, phone or the page's query string.
+           free_pdf_download { file_name, resource_type: pyq_chapter | pyq_all | free_pdf }  a tap on a /free/*.pdf link
+           free_signin_tap   { resource_type: pyq_all | mini_sample, item }              a "free sign-in" link for a free file
+         The return from sign-in (free_signin_return) is sent by the app: src/lib/packs/freeSigninAnalytics.ts. -->
+    <script>
+      (function () {
+        if (typeof window.gtag !== "function" || !document.addEventListener) return;
+        document.addEventListener(
+          "click",
+          function (ev) {
+            try {
+              var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+              if (!a) return;
+              var u = new URL(a.getAttribute("href"), window.location.href);
+              if (u.origin !== window.location.origin) return;
+              var p = u.pathname;
+              if (/^\/free\/.+\.pdf$/i.test(p)) {
+                var f = p.split("/").pop();
+                var t = /^\/free\/pyq\//.test(p) ? (/all-chapters/.test(f) ? "pyq_all" : "pyq_chapter") : "free_pdf";
+                window.gtag("event", "free_pdf_download", { file_name: f, resource_type: t });
+                return;
+              }
+              if (p === "/login" && a.hasAttribute("data-signin-cta")) {
+                var r = u.searchParams.get("redirect") || "";
+                var m = /[?&](pyq|sample)=([a-z0-9_-]{1,60})/i.exec(r);
+                if (m) window.gtag("event", "free_signin_tap", { resource_type: m[1] === "pyq" ? "pyq_all" : "mini_sample", item: m[2] });
+              }
+            } catch (err) {
+              /* analytics must never break the page */
+            }
+          },
+          true
+        );
+      })();
+    </script>
     <!-- META (FACEBOOK) PIXEL (META-PIXEL-1, owner request 2026-10-10). Measures ad
          conversions and feeds Meta remarketing. It sets cookies; the Privacy Policy says so.
 
