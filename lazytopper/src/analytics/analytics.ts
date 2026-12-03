@@ -1939,7 +1939,9 @@ export type PaywallSurface =
   // PRICING-PAGES-2 F4 - the dedicated Board Pass page's Pay buttons.
   | "board-pass"
   // TS-PARENT-FORWARD-1 - "Forward link to parents" beside the /test-series Buy.
-  | "test_series";
+  | "test_series"
+  // PARENT-BESIDE-PAY-1 - signed out: "Forward link to parents" beside a Board Pass Pay or a pack Buy, before Razorpay opens.
+  | "beside_pay";
 
 const PAYWALL_ACTIVITY_NAME: Record<PaywallAction, NamedAnalyticsEvent> = {
   pay: "paywall_action_pay",

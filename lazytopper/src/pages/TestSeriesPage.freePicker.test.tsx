@@ -1,7 +1,7 @@
 /**
  * TS-FREE-PICKER - /test-series, signed out: "Take 1 test free", the four sample papers #1897 opens without sign-in (SIGNED_OUT_SAMPLES).
  * Each link is the exact URL the paper page accepts as a sample; a tap sends ts_free_sample_pick; signed in -> no picker (the page as
- * before); VITE_TS_FREE_PICKER_DISABLED=1 or VITE_TS_FREE_SIGNEDOUT_DISABLED=1 -> no picker. The Buy and "Ask Mummy/Papa to pay" come first.
+ * before); VITE_TS_FREE_PICKER_DISABLED=1 or VITE_TS_FREE_SIGNEDOUT_DISABLED=1 -> no picker. The Buy and "Forward link to parents" come first.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
@@ -110,7 +110,7 @@ describe("TS-FREE-PICKER · the picks", () => {
 });
 
 describe("TS-FREE-PICKER · signed out", () => {
-  it("shows 'Take 1 test free' with four links, after the Buy and 'Ask Mummy/Papa to pay'", async () => {
+  it("shows 'Take 1 test free' with four links, after the Buy and 'Forward link to parents'", async () => {
     await mount();
     const box = screen.getByTestId("ts-free-picker");
     expect(within(box).getByText(TS_FREE_PICKER_TITLE)).toBeTruthy();

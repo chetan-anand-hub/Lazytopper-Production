@@ -1,5 +1,5 @@
 /**
- * TS-PAYPATH-1 - the hero's "Ask Mummy/Papa to pay": an equal action beside the Test Series Buy, reusing PARENT-PAY-FIRST-1's
+ * TS-PAYPATH-1 - the hero's "Forward link to parents": an equal action beside the Test Series Buy, reusing PARENT-PAY-FIRST-1's
  * machinery (signed out: ParentForwardGuest - WhatsApp, then a QR; signed in: the shop's parent link, parent-first). The forwarded
  * message never names a rupee figure. The fallback (prerendered) Buy stays on this page. VITE_TS_PARENT_HERO_DISABLED=1: today's hero.
  */
@@ -102,7 +102,7 @@ afterEach(() => {
 });
 
 describe("TS-PAYPATH-1 · signed out", () => {
-  it("the hero shows 'Ask Mummy/Papa to pay' right after the Buy (the Buy unchanged); the plan card keeps today's button", async () => {
+  it("the hero shows 'Forward link to parents' right after the Buy (the Buy unchanged); the plan card keeps today's button", async () => {
     await mount();
     const buy = hero().getByTestId("ts-hero-buy");
     expect(buy.textContent).toBe(`Get the Test Series · ${packBuyLabel("test_series")}`);
@@ -181,7 +181,7 @@ describe("TS-PAYPATH-1 · signed out", () => {
     expect(buy.getAttribute("href")).toBeNull();
   });
 
-  it("#1896 nit: the hero's signed-out 'Ask Mummy/Papa to pay' sends paywall_action {ask, test_series} once per opening tap, never on close", async () => {
+  it("#1896 nit: the hero's signed-out 'Forward link to parents' sends paywall_action {ask, test_series} once per opening tap, never on close", async () => {
     const pay = vi.spyOn(analytics, "trackPaywallAction");
     await mount();
     const ask = hero().getByTestId("ts-hero-parent");
@@ -233,7 +233,7 @@ describe("TS-PAYPATH-1 · signed out", () => {
 });
 
 describe("TS-PAYPATH-1 · signed in, not an owner", () => {
-  it("the hero's parent action is the shop's parent link, parent-first, labelled 'Ask Mummy/Papa to pay', events tagged ts_hero", async () => {
+  it("the hero's parent action is the shop's parent link, parent-first, labelled 'Forward link to parents', events tagged ts_hero", async () => {
     mockAuth.user = { uid: "u1" };
     await mount();
     const probe = await waitFor(() => within(screen.getByTestId("ts-hero-forward")).getByTestId("ask-parent"));
@@ -245,7 +245,9 @@ describe("TS-PAYPATH-1 · signed in, not an owner", () => {
     expect(track).toHaveBeenCalledWith("parent_forward_clicked", { signed_in: "true", product: "test_series", surface: "ts_hero" });
     fireEvent.click(within(probe).getByTestId("paywall-qr"));
     expect(track).toHaveBeenCalledWith("parent_forward_qr_shown", { signed_in: "true", product: "test_series", surface: "ts_hero" });
-    // The plan card below keeps its own (non parent-first) forward.
-    expect(within(within(screen.getByTestId("ts-offer-ts")).getByTestId("ask-parent")).getByTestId("paywall-forward").textContent).not.toBe(TS_PARENT_HERO_LABEL);
+    // The plan card below keeps its own (non parent-first) forward: a separate button. Since 3 Dec 2026 both read "Forward link to
+    // parents" (owner: never "ask"), so the check is that it is a different element, not different words.
+    const planForward = within(within(screen.getByTestId("ts-offer-ts")).getByTestId("ask-parent")).getByTestId("paywall-forward");
+    expect(planForward).not.toBe(btn);
   });
 });

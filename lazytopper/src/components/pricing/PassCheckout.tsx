@@ -45,6 +45,7 @@ import InAppPayChoice, { inAppChoiceSurface } from "../payRescue/InAppPayChoice"
 import { inAppPayFirstHop } from "../../utils/inAppPayFirst";
 import { inAppPayGuard } from "../../utils/inAppPayGuard";
 import InAppPayGuardHost from "../payRescue/InAppPayGuardHost";
+import ParentBesidePay, { PARENT_BESIDE_PAY_SURFACE_PASS } from "../payRescue/ParentBesidePay";
 import SigninLinkCardLazy from "../signinLink/SigninLinkCardLazy";
 import PostPayGstLazy from "../gstInvoice/PostPayGstLazy";
 import PaidSheetLazy, { paidSheetEnabled, paidSheetReceiptLine, preloadPaidSheet } from "../checkoutWho/PaidSheetLazy";
@@ -755,6 +756,12 @@ export function PassCheckoutView({
       {busy !== null && slowOpen && <p className="lt-pricing-plan-desc lt-pricing-checkout-note" role="status" data-testid="pass-slow-open">{CHECKOUT_SLOW_COPY}</p>}
       {/* INAPP-PAY-CHOICE-1: in an in-app browser only, an extra "Pay in Chrome / Safari" under Pay (never replaces it). */}
       {inAppChoice && !signedIn && !rescue && busy === null && recovery === null && <InAppPayChoice buy={{ kind: "pass" }} onPayHere={() => void handleBuy("till_boards")} />}
+      {/* PARENT-BESIDE-PAY-1: signed out, "Forward link to parents" next to Pay, before Razorpay opens (not only after it closes).
+          `inAppChoice` here is the host's "auth settled and signed out" (PassCheckout passes !authLoading && !uid), not in-app only.
+          Hidden while the "Who will use it?" sheet is open: that sheet has its own parent hand-off after a close. */}
+      {inAppChoice && !signedIn && !rescue && busy === null && recovery === null && !activeLabel && !compact && !whoOpen && (
+        <ParentBesidePay item={{ kind: "pass", sku: "till_boards", label: "Board Pass" }} surface={PARENT_BESIDE_PAY_SURFACE_PASS} testId="pass-parent-beside" />
+      )}
       {gstBreakdown && !activeLabel && !compact && (
         <p className="lt-pricing-plan-desc lt-pricing-checkout-note lt-pricing-checkout-note--bottom" data-testid="pass-checkout-gst">
           {gstBreakdown}
