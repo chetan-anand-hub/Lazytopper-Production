@@ -24,3 +24,6 @@
 .lt-pay-trust--final { white-space: normal; flex-wrap: wrap; margin-top: -0.1rem; opacity: 1; }
 .lt-pay-trust a.lt-pay-trust__link,
 .lt-pay-trust a.lt-pay-trust__link:visited { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+/* In a pack tile (a flex column) the policy line sits at the END of the column, under Buy, so the Buy stays inside the first phone
+   screen (e2e "primary CTA inside the first viewport": /packs Bundle Buy at 360x740). */
+.lt-ptb > .lt-pay-trust--final { order: 10; }
