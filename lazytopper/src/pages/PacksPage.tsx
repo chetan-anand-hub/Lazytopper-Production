@@ -304,7 +304,7 @@ function Hero({ api }: { api: PacksShopApi }) {
             <span className="lt-pk-bundle__per"> · both subjects · pay once</span>
           </p>
           <BuyBox twin="pk-buy-bundle" api={api} neutral={`Bundle · ${packBuyLabel("pack_bundle")}`} gstSku="pack_bundle" onNeutral={() => api.openPack("pack_bundle")}>
-            <PackTileBuy sku="pack_bundle" api={api} />
+            <PackTileBuy sku="pack_bundle" api={api} parentBeside />
           </BuyBox>
           {/* v1.2 L1: "See inside" and the free sample side by side on one line. */}
           <div className="lt-pk-bundle__links">
@@ -428,7 +428,7 @@ function TestSeriesCard({ api }: { api: PacksShopApi }) {
               </Link>
             ) : (
             <BuyBox twin="pk-buy-test-series" api={api} neutral={<>Test Series · <TsClockSlot variant="buy">{packBuyLabel("test_series")}</TsClockSlot></>} gstSku="test_series" onNeutral={() => api.openPack("test_series")}>
-              <PackTileBuy sku="test_series" api={api} />
+              <PackTileBuy sku="test_series" api={api} parentBeside />
             </BuyBox>
             )}
           </div>
