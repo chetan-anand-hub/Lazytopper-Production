@@ -39,7 +39,7 @@ const TERMS_OLD_SENTENCES = [
   "You can cancel your subscription at any time.",
 ];
 const PRICING_HEAD_DESCRIPTION =
-  "What the free tier includes, what Premium adds, and how passes work. CBSE Class 10 Maths and Science prep.";
+  "Class 10 CBSE prices: Board Pass, Pre-Boards Test Series, CBQ Packs and PDF packs (Chapter, Mock, Subject, Bundle). One payment, nothing renews.";
 
 function renderTerms(): Element {
   const { container } = render(

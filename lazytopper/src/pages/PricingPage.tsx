@@ -1,4 +1,4 @@
-import { VALIDITY_LONG } from "../config/validity";
+import { VALIDITY_LONG, VALIDITY_SHORT } from "../config/validity";
 import { freeTsWeeklyDisabled } from "../config/mockViewLimits";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import RestoredPurchaseCard from "../components/checkoutWho/RestoredPurchaseCard";
@@ -133,7 +133,7 @@ const FAQ_ITEMS = [
   {
     // PRICE-FIXED-1 (owner, 31 Oct 2026): NO FIGURE here (the price sits in the post-mount figures node).
     q: "What is the Board Pass?",
-    a: "The Board Pass is one payment that covers you until your first board paper. There are no renewals and nothing is charged automatically.",
+    a: `The Board Pass is one payment, ${VALIDITY_SHORT}. There are no renewals and nothing is charged automatically.`,
   },
   {
     // COPY-AIFAQ-1 (owner, 8 Nov 2026 20:40): the one plain disclosure that marking uses an AI language model. Never says a human

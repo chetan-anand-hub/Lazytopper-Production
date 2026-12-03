@@ -59,6 +59,8 @@ export const WHO_HAVE_ACCOUNT = "Have an account? Sign in first";
 
 /* ── CHECKOUT-SELF-2 (owner 11 Nov 2026): signed out, "Buy for yourself" comes first ─────────────────────────── */
 export const SELF_TITLE = "Buy for yourself";
+/** SELL-FIX-1: the same step opened from /for-parents ("Pay for my child"): the buyer is the parent. */
+export const SELF_TITLE_PARENT = "Pay for your child";
 /** TS-UX-PAGE-1: the same step's heading when the product is the Test Series ("Buy for yourself" read as a different product). */
 export const SELF_TITLE_TEST_SERIES = "Buy the Test Series";
 export const SELF_HELP = "Pay first. Then sign in with the same mobile number or email you give at payment to open it.";

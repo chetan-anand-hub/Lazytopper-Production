@@ -27,7 +27,7 @@ import { MARKING_SCHEME_FAQ, MOCK_TEST_FAQ, QUESTION_BANK_FAQ, faqItemsForPath, 
 import { canonicalFor, canonicalPathFor } from "../config/canonicalUrl";
 import { sitemapPaths, sitemapUrls } from "../config/sitemapUrls";
 import { solutionsPaths } from "../config/solutionsPages";
-import { PACK_PRICE_INR, packPriceLabel } from "../services/packs";
+import { PACK_PRICE_INR, packBuyLabel, packPriceLabel } from "../services/packs";
 import { STATIC_PAGE_HEADS, headForPath, pageJsonLd, routeChunkModulesFor } from "../../scripts/seo/writeStaticHeads";
 import { allDesktopTopics } from "../lib/desktop/topics";
 
@@ -221,17 +221,26 @@ describe("SEO-PAGES-1 — the pages", () => {
 describe("SEO-PAGES-1 — prices come from the pack helpers, never typed", () => {
   it("the mock page prints the Mock Pack and the Bundle exactly as the helper names them, '₹X + GST'", () => {
     const { container, getByTestId } = renderPage(MockTestClass10Page, MOCK_TEST_PATH);
-    expect(getByTestId("mock-price-mock").textContent).toBe(`Mock Pack · ${packPriceLabel("pack_mock")}`);
-    expect(getByTestId("mock-price-bundle").textContent).toBe(`Maths + Science Bundle · ${packPriceLabel("pack_bundle")}`);
+    expect(getByTestId("mock-price-mock").firstElementChild?.textContent).toBe(`Mock Pack · ${packPriceLabel("pack_mock")}`);
+    expect(getByTestId("mock-price-bundle").firstElementChild?.textContent).toBe(`Maths + Science Bundle · ${packPriceLabel("pack_bundle")}`);
     expect(getByTestId("mock-price-mock").getAttribute("data-price")).toBe(String(PACK_PRICE_INR.pack_mock));
     expect(container.textContent).toMatch(/Mock Pack · ₹\d+ \+ GST/);
   });
 
+  it("SELL-FIX-1: every hero price carries the GST total from packBuyLabel, and the hero Buy / links do not set their own navy colour", () => {
+    const { getByTestId } = renderPage(MockTestClass10Page, MOCK_TEST_PATH);
+    const total = (sku: "pack_mock" | "pack_bundle") => packBuyLabel(sku).slice(packPriceLabel(sku).length).trim();
+    expect(getByTestId("mock-price-mock").textContent).toBe(`Mock Pack · ${packPriceLabel("pack_mock")}${total("pack_mock") ? ` ${total("pack_mock")}` : ""}`);
+    expect(getByTestId("mock-price-bundle").textContent).toContain(total("pack_bundle"));
+    const css = readFileSync(resolve(LAZYTOPPER, "src/components/seoPages/seoLanding.css"), "utf8");
+    expect(css).toMatch(/\.lt-seol__buy \.lt-seol__price\s*\{\s*color:\s*inherit/);
+  });
+
   it("the question-bank page prints the Chapter, Subject and Bundle prices from the helper", () => {
     const { container, getByTestId } = renderPage(QuestionBankClass10Page, QUESTION_BANK_PATH);
-    expect(getByTestId("qbank-price-chapter").textContent).toBe(`Chapter Pack · ${packPriceLabel("pack_chapter")}`);
-    expect(getByTestId("qbank-price-subject").textContent).toBe(`Subject Pack · ${packPriceLabel("pack_subject")}`);
-    expect(getByTestId("qbank-price-bundle").textContent).toBe(`Maths + Science Bundle · ${packPriceLabel("pack_bundle")}`);
+    expect(getByTestId("qbank-price-chapter").firstElementChild?.textContent).toBe(`Chapter Pack · ${packPriceLabel("pack_chapter")}`);
+    expect(getByTestId("qbank-price-subject").firstElementChild?.textContent).toBe(`Subject Pack · ${packPriceLabel("pack_subject")}`);
+    expect(getByTestId("qbank-price-bundle").firstElementChild?.textContent).toBe(`Maths + Science Bundle · ${packPriceLabel("pack_bundle")}`);
     expect(container.textContent).toMatch(/Chapter Pack · ₹\d+ \+ GST/);
   });
 

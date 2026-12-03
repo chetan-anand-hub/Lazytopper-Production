@@ -20,7 +20,7 @@ export const FP_H1 = "Your child’s answers, marked the way a CBSE examiner mar
 /** Owner copy change 12 Nov 10:04: "exam-preparation platform", no "on the phone". */
 export const FP_LEAD =
   "LazyTopper is a Class 10 exam-preparation platform. Your child writes an answer on paper, takes a photo, and sees exactly where marks were lost, and how to win them back.";
-export const FP_CHIPS = ["Built by a teacher", "IIT Kanpur graduate", "Tested with 1,500 students"] as const;
+export const FP_CHIPS = ["Built by a teacher", "IIT Kanpur graduate", "2,000+ students using it"] as const;
 // VALIDITY-FEB27: the long form (config/validity.ts VALIDITY_LONG) + the no-auto-debit promise.
 export const FP_ONE_PAYMENT = `${VALIDITY_LONG} No auto-debit.`;
 export const FP_PAY_NOTE = "You choose who uses it after paying. No account needed.";
@@ -48,8 +48,8 @@ export const FP_FOUNDER_QUOTE =
   "When I taught, students didn’t need one more solution. They needed someone to check what went wrong in their own. They needed doubts cleared the moment they had them, not hours lost on the internet. And only a few could ever reach a teacher like me. LazyTopper is that platform, for every Class 10 student preparing for the boards, anywhere, any time.";
 export const FP_FOUNDER_LINE = "Chetan Anand · IIT Kanpur graduate · 10+ years teaching · students to BITS, IITs and NITs";
 
-export const FP_STUDENTS_TITLE = "Shaped by 1,500 students";
-export const FP_STUDENTS_BODY = "For 8 months, 1,500 Class 10 students have used every feature. Every feature was improved on their feedback.";
+export const FP_STUDENTS_TITLE = "Shaped by 2,000+ students";
+export const FP_STUDENTS_BODY = "2,000+ Class 10 students are using LazyTopper. Every feature was improved on their feedback.";
 export const FP_OSFO = "Every child gets practice and a tutor built on their own mistakes, not one plan for everyone.";
 
 export const FP_HELPS_TITLE = "How it helps your child";

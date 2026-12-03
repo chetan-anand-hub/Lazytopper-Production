@@ -1,4 +1,4 @@
-import { WA_BAD_NUMBER, WA_NUMBER_LABEL, WA_OPTIN_LABEL, waTenDigits } from "../../services/waOptIn";
+import { WA_BAD_NUMBER, WA_NUMBER_PLACEHOLDER, WA_NUMBER_LABEL, WA_OPTIN_LABEL, waTenDigits } from "../../services/waOptIn";
 import "./whatsAppOptIn.css";
 
 /**
@@ -30,7 +30,7 @@ export default function WhatsAppOptInFields({ phone, ticked, onPhone, onTick, di
           inputMode="numeric"
           autoComplete="tel-national"
           maxLength={16}
-          placeholder="98765 43210"
+          placeholder={WA_NUMBER_PLACEHOLDER}
           value={phone}
           disabled={disabled}
           onChange={(e) => onPhone(e.target.value)}

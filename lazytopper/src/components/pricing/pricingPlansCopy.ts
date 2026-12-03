@@ -177,7 +177,10 @@ export function whatYouGetRows(boardPassPrice: string): ReadonlyArray<{ label: s
  *   - tests checked: the Board Pass and the Test Series (seriesAccess.canCheckSeriesPapers: paid premium OR the test_series pack);
  *   - the Answer Checker and the tutor: the Board Pass only (owner 18 Nov 19:44: no tutor and no Answer Checker in the series);
  *   - "download the paper and the graded sheet": the Board Pass and the Test Series (the same seriesAccess rule);
- *   - printable PDF packs to practise on paper: the CBQ Pack and the Bundle only (the legacy row's own N / Y / Y, unchanged).
+ *   - printable PDF packs to practise on paper: the CBQ Pack and the Bundle (Y); the Board Pass reads "CBQ books" because it INCLUDES the
+ *     CBQ books (owner 3 Dec 2026, SELL-FIX-1); the Test Series N. (The legacy three-column row's own N / Y / Y is unchanged.)
+ *   - personal tutor: the Board Pass (Y); a CBQ Pack buyer gets 3 tutor questions (PackDialog "Includes 3 tutor questions"), so that cell
+ *     reads "3 questions" and not N (SELL-FIX-1).
  * The Test Series figures (price, contents) come in from the series config; nothing is typed here.
  */
 export const WHAT_YOU_GET_COLUMNS_4 = [BOARD_PASS_NAME, "Test Series", "CBQ Pack", "Bundle"] as const;
@@ -191,8 +194,8 @@ export function whatYouGetRows4(
     { label: "Chapter tests and full mocks, written answers checked", cells: [Y, Y, N, N] },
     { label: "Download the paper and your graded sheet", cells: [Y, Y, N, N] },
     { label: "Answer Checker: any answer, checked like a CBSE examiner", cells: [Y, N, N, N] },
-    { label: "Personal tutor", cells: [Y, N, N, N] },
-    { label: "Printable PDF packs, to practise on paper", cells: [N, N, Y, Y] },
+    { label: "Personal tutor", cells: [Y, N, { kind: "text", text: "3 questions" }, N] },
+    { label: "Printable PDF packs, to practise on paper", cells: [{ kind: "text", text: "CBQ books" }, N, Y, Y] },
     {
       label: "What's inside",
       cells: [

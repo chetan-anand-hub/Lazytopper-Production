@@ -51,7 +51,9 @@ const FORBIDDEN: ReadonlyArray<[string, RegExp]> = [
 function copyProblems(full: string): string[] {
   // The shared public footer (its own legal links, e.g. /legal/refund) is not this page's copy.
   const cut = full.indexOf("<footer");
-  const html = cut > 0 ? full.slice(0, cut) : full;
+  // SELL-FIX-1: the Pay area's "all payments final" link points at /legal/refund; the URL is registered with Razorpay and Google and is
+  // not copy (the visible words never promise a refund), so the href alone is not scanned.
+  const html = (cut > 0 ? full.slice(0, cut) : full).replace(/href="\/legal\/refund"/g, 'href="#policy"');
   return FORBIDDEN.filter(([, re]) => re.test(html)).map(([name]) => name);
 }
 function mediaProblems(html: string): string[] {
@@ -134,12 +136,12 @@ describe("PARENTS-V2-1 - the page renders every spec block in order, and none of
       expect(FP_LEAD).toBe("LazyTopper is a Class 10 exam-preparation platform. Your child writes an answer on paper, takes a photo, and sees exactly where marks were lost, and how to win them back.");
       expect(h).toContain("LazyTopper is a Class 10 exam-preparation platform. Your child writes an answer on paper, takes a photo, and sees exactly where marks were lost, and how to win them back.");
       expect(h).not.toMatch(/on the phone/);
-      for (const c of ["Built by a teacher", "IIT Kanpur graduate", "Tested with 1,500 students"]) expect(h).toContain(c);
+      for (const c of ["Built by a teacher", "IIT Kanpur graduate", "2,000+ students using it"]) expect(h).toContain(c);
       expect(FP_PILLS).toEqual(["Pay once, no auto-debit", "GST invoice by email", "Works on phone or laptop", "Pre-boards start in December"]);
       expect(h).toContain("Works on phone or laptop");
       expect(h).not.toContain("Works on any phone");
       expect(h).toContain("One Size Fits One");
-      expect(h).toContain("Shaped by 1,500 students");
+      expect(h).toContain("Shaped by 2,000+ students");
       expect(h).toContain("English, Hindi, Hinglish or 7 more Indian languages.");
       expect(h).toContain("10,000+ questions with worked solutions, about half competency-based.");
       expect(h).toContain("See it work: check one answer free");

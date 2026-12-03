@@ -290,6 +290,13 @@ describe("CHECKOUT-SELF-2 - signed out opens at \"Buy for yourself\"", () => {
     expect(analytics.trackNamedEvent).toHaveBeenCalledWith("guest_pay_option_shown", { recipient: "self" });
   });
 
+  it("SELL-FIX-1: opened from /for-parents (audience parent, pay-first) the same step is titled \"Pay for your child\"; the student side keeps \"Buy for yourself\"", () => {
+    mount({ item: CBQ_GST, selfFirst: true, buySelf: selfPaid(), attachOn: true, audience: "parent", attachPreselect: "other" });
+    expect(screen.getByText("Pay for your child")).toBeTruthy();
+    expect(screen.queryByText("Buy for yourself")).toBeNull();
+    expect(screen.getByTestId("who-pay-self-out").textContent).toBe("Pay ₹58");
+  });
+
   it("Pay: Razorpay straight away (no typed identifier), events in order, then the existing 'sign in with that number' screen", async () => {
     const buySelf = selfPaid();
     mount({ item: CBQ_GST, selfFirst: true, buySelf, buy: vi.fn() });

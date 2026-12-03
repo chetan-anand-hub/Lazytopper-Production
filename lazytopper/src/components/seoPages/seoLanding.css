@@ -291,3 +291,10 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* SELL-FIX-1: hero Buy links: the price tag inherits the button / link colour (it was navy on the green button and on navy); the gap
+   restores the space the flex layout drops between "Buy" and the pack name. */
+.lt-seol .lt-seol__cta--buy { gap: 0.3em; flex-wrap: wrap; }
+.lt-seol__buymore a { gap: 0.25em; }
+.lt-seol__buy .lt-seol__price { color: inherit; }
+.lt-seol__buy .lt-seol__price-total { font-weight: 600; }

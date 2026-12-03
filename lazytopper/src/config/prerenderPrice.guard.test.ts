@@ -98,6 +98,13 @@ export function scanSnapshot(file: string, html: string, now: Date, boardIso: st
   take(new RegExp(`class="lt-pt__sname">(${LABELS})</span><span class="lt-pt__sprice">${AMT}`), (m) => m[1], (m) => packExp(m[1]));
   take(new RegExp(`class="lt-cbq__name">(${LABELS})</h3><p class="lt-cbq__price">${AMT}`), (m) => m[1], (m) => packExp(m[1]));
   take(new RegExp(`(?:>|\\. |^)(${LABELS}) · ${AMT}<`), (m) => m[1], (m) => packExp(m[1]));
+  // SELL-FIX-1: the GST total beside a SEO landing page's price tag ("(₹117 total)"), a separate span after the tag; checked against the
+  // total the pack helper (buyDisplay) quotes for that pack.
+  take(
+    new RegExp(`>(${LABELS}) · ₹[\\d,]+(?: \\+ GST)?</span><span class="lt-seol__price-total"> \\(₹([\\d,]+) total\\)<`),
+    (m) => `${m[1]} (GST total)`,
+    (m) => `₹${/\(₹([\d,]+) total\)/.exec(packPay(m[1]))?.[1] ?? "?"}`,
+  );
   take(new RegExp(`(${LABELS}) ${AMT}(?: ·|\\.)`), (m) => m[1], (m) => packExp(m[1]));
   // BYTE-CBQ-1: the one-tap "Buy Maths CBQ · ₹199" buttons (hub hero + every CBQ chapter page) and the hub hero's price line.
   take(new RegExp(`Buy (Maths|Science) CBQ · ${AMTB}<`), (m) => `${m[1]} CBQ Pack (one-tap button)`, (m) => packPay(`${m[1]} CBQ Pack`));

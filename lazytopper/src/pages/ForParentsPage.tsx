@@ -68,6 +68,7 @@ import { currentInAppPayChoice } from "../utils/inAppPay";
 import { inAppPayFirstHop } from "../utils/inAppPayFirst";
 import { inAppPayGuard } from "../utils/inAppPayGuard";
 import InAppPayGuardHost from "../components/payRescue/InAppPayGuardHost";
+import PayTrustRow from "../components/pricing/PayTrustRow";
 
 /** The signed-out Board Pass checkout (pay first, then "Who will use it?"), lazy: fetched when the page is idle, opened on a Pay tap. */
 const CheckoutSheet = lazy(() => import("../components/checkoutWho/CheckoutSheet"));
@@ -217,6 +218,7 @@ function PriceCard({ onPay }: { onPay: (placement: PayPlacement) => void }) {
       </p>
       <p className="lt-fp__card-once">{card?.once ?? ""}</p>
       <p className="lt-fp__card-deadline" data-testid="fp-price-deadline">{card?.deadline ?? ""}</p>
+      <PayTrustRow testId="fp-pay-trust-hero" />
       <PayButton placement="hero" onPay={onPay} />
       <InAppChoiceSlot onPay={() => onPay("hero")} />
       <p className="lt-fp__card-note">{FP_PAY_NOTE}</p>
@@ -400,6 +402,7 @@ export default function ForParentsPage() {
 
   const second = (
     <div className="lt-fp__second" data-testid="fp-pay-area-second" data-lt-pay-area="second">
+      <PayTrustRow testId="fp-pay-trust-second" />
       <PayButton placement="second" onPay={onPay} />
       <InAppChoiceSlot onPay={() => onPay()} />
       <p className="lt-fp__card-note lt-fp__card-note--dark">{FP_PAY_NOTE}</p>
@@ -507,7 +510,7 @@ export default function ForParentsPage() {
           <details>
             <summary>Is it safe?</summary>
             <p>
-              There is no chat with other users, and no ads inside the app. How we handle your child’s data is in the{" "}
+              There is no chat with other users, and no ads on the website. How we handle your child’s data is in the{" "}
               <Link to={withParentFlag("/legal/privacy")}>privacy policy</Link>.
             </p>
           </details>

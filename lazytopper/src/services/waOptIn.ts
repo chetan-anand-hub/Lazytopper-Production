@@ -16,6 +16,8 @@ export const WA_OPTIN_LABEL = "Send me updates on WhatsApp";
 export const WA_OPTIN_VERSION = "wa-optin-v1";
 export const WA_OPTIN_ENDPOINT = "/api/whatsapp/optin";
 export const WA_NUMBER_LABEL = "WhatsApp number";
+/** SELL-FIX-1: not a digit string (a sample number read like a pre-filled value). */
+export const WA_NUMBER_PLACEHOLDER = "Your WhatsApp number";
 export const WA_BAD_NUMBER = "Enter a 10-digit mobile number.";
 export const WA_SAMPLE_OPEN = "Get this pack's link on WhatsApp";
 export const WA_SAMPLE_SEND = "Send";

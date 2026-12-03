@@ -888,8 +888,8 @@ describe("PRICING-4CARD-1 - four cards, Test Series second (owner 18 Nov 2026 22
       "Chapter tests and full mocks, written answers checked": ["Y", "Y", "N", "N"],
       "Download the paper and your graded sheet": ["Y", "Y", "N", "N"],
       "Answer Checker: any answer, checked like a CBSE examiner": ["Y", "N", "N", "N"],
-      "Personal tutor": ["Y", "N", "N", "N"],
-      "Printable PDF packs, to practise on paper": ["N", "N", "Y", "Y"],
+      "Personal tutor": ["Y", "N", "3 questions", "N"],
+      "Printable PDF packs, to practise on paper": ["CBQ books", "N", "Y", "Y"],
       "What's inside": [
         "Everything, online",
         `${series.chapterTests} chapter tests + ${series.fullMocks} full-length papers`,
@@ -911,8 +911,11 @@ describe("PRICING-4CARD-1 - four cards, Test Series second (owner 18 Nov 2026 22
     // the tests row and the tutor row; "Practise on paper, offline" (N Y Y) is the printable PDF packs row.
     expect(drop(four["Answer Checker: any answer, checked like a CBSE examiner"])).toEqual(three["Answers checked like a CBSE examiner"]);
     expect(drop(four["Chapter tests and full mocks, written answers checked"])).toEqual(three["Graded tests, mocks, personal tutor"]);
-    expect(drop(four["Personal tutor"])).toEqual(three["Graded tests, mocks, personal tutor"]);
-    expect(drop(four["Printable PDF packs, to practise on paper"])).toEqual(three["Practise on paper, offline"]);
+    // SELL-FIX-1: the tutor row's CBQ Pack cell is "3 questions" (a CBQ Pack buyer gets 3 tutor questions), and the Board Pass cell of the
+    // printable-packs row is "CBQ books" (the Board Pass includes them): text cells where the legacy rows say no.
+    expect(drop(four["Personal tutor"])).toEqual(["yes", "text", "no"]);
+    expect(drop(four["Printable PDF packs, to practise on paper"])).toEqual(["text", "yes", "yes"]);
+    expect(three["Practise on paper, offline"]).toEqual(["no", "yes", "yes"]);
     // The legacy page (kill switch on) keeps its three columns.
     expect(WHAT_YOU_GET_COLUMNS).toEqual(["Board Pass", "CBQ Pack", "Bundle"]);
   });
@@ -1202,7 +1205,7 @@ describe("PRICING-CTA-UP-1 - price + Buy near the top of every card; an honest b
     // ONE Buy per face (the CBQ card's Buy is its per-subject pair).
     expect(v11("pass").foot.querySelectorAll("button")).toHaveLength(1);
     expect(v11("pass").foot.querySelector(".lt-pricing-pay--boards")).not.toBeNull();
-    expect(v11("ts").foot.querySelectorAll("button, a")).toHaveLength(1);
+    expect(v11("ts").foot.querySelectorAll("button, a:not(.lt-pay-trust__link)")).toHaveLength(1); // SELL-FIX-1: the no-refund line's policy link is not a Buy
     expect(v11("cbq").foot.querySelectorAll("button")).toHaveLength(2);
     expect(v11("bank").foot.querySelectorAll("button, a")).toHaveLength(1);
     // Nothing else on the Board Pass face: no WhatsApp box, no GST breakup, no "Buying for someone else?", no trial, no payline.
