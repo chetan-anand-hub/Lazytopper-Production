@@ -19,5 +19,8 @@
   line-height: 1;
 }
 .lt-ptb > .lt-pay-trust { margin: 0; } /* the tile column already spaces its rows */
-.lt-pay-trust--final { white-space: normal; flex-wrap: wrap; margin-top: -0.1rem; opacity: 0.85; }
-.lt-pay-trust__link { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+/* The policy line stays at full strength (no opacity) and its link takes the HOST's text colour, never a page-wide link green:
+   axe flagged green-on-white 3.95, green-on-mint 3.83 and green-on-navy 2.67 (e2e contrast gate, 3 Dec 2026). */
+.lt-pay-trust--final { white-space: normal; flex-wrap: wrap; margin-top: -0.1rem; opacity: 1; }
+.lt-pay-trust a.lt-pay-trust__link,
+.lt-pay-trust a.lt-pay-trust__link:visited { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
