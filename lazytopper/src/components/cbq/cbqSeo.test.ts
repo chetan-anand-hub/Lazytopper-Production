@@ -156,6 +156,15 @@ describe("CBQ-SEO-1 heads and JSON-LD", () => {
     expect(descriptions.size).toBe(all.length);
   });
 
+  // CBQ-CTR-1 (3 Dec 2026): the hub title must LEAD with the words people search ("cbq questions",
+  // "cbq class 10") — GSC showed 300 impressions / 1 click when it led with "Step-by-Step Explanations".
+  it("the hub title leads with the searched words and names both subjects", () => {
+    expect(CBQ_HUB_HEAD.title).toMatch(/^CBQ Questions Class 10 2027\b/);
+    expect(CBQ_HUB_HEAD.title).toContain("Maths & Science");
+    expect(CBQ_HUB_HEAD.description).toMatch(/\bCBQs\b/);
+    expect(CBQ_HUB_HEAD.description).toMatch(/Maths and Science chapter/);
+  });
+
   it("a stamped page carries its own canonical, og:url and a JSON-LD block that parses", () => {
     const shell = [
       "<html><head>",

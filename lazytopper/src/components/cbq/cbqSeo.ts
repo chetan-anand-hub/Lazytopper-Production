@@ -45,10 +45,16 @@ export const CBQ_DESCRIPTION_CAP = 155;
 
 export const CBQ_HUB_H1 = "CBSE Class 10 CBQs 2027 — competency-based questions with step-by-step explanations";
 
+// CBQ-CTR-1 (owner OK 3 Dec 2026): GSC, 28 days to 2 Dec — CBQ searches ("cbqs", "cbse cbq class 10",
+// "cbq questions", "cbqs class 10") showed this page at avg position 6.7 with 300 impressions and 1
+// click (0.3% CTR). The old title led with "Step-by-Step Explanations", which is not what anyone
+// searched. The new title leads with the searched words ("CBQ Questions Class 10 2027") and names
+// both subjects; the description says what is really on the page: free sample CBQs (5 per chapter,
+// CBQ_SAMPLE_COUNT) for every Maths and Science chapter, with their step marks.
 export const CBQ_HUB_HEAD = {
-  title: "Class 10 CBQs 2027: Step-by-Step Explanations | LazyTopper",
+  title: "CBQ Questions Class 10 2027 (Maths & Science) | LazyTopper",
   description:
-    "Competency-based questions (CBQs) for CBSE Class 10 Maths and Science 2027, chapter by chapter, with step-by-step explanations and marks.",
+    "Free CBSE Class 10 CBQs for 2027: competency-based and case study questions for every Maths and Science chapter, with CBSE-style step marks.",
 } as const;
 
 /**
