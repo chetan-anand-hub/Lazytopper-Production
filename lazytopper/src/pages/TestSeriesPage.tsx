@@ -139,7 +139,7 @@ export const TS_PARENT_SHARE_FALLBACK = "Send it on WhatsApp";
 
 /**
  * TS-PAYPATH-1 (24-26 Nov 2026: 22 Test Series checkouts, 0 payment attempts; 21 signed out, mostly a student who cannot pay). The
- * hero's parent action is an EQUAL action beside Buy, not a secondary link: "Ask Mummy/Papa to pay".
+ * hero's parent action is an EQUAL action beside Buy, not a secondary link: "Forward link to parents".
  *   Signed out -> opens PARENT-PAY-FIRST-1's own panel (ParentForwardGuest: WhatsApp first, then a QR the parent scans). Its message
  *                 names NO rupee figure (a page link outlives the 1 Dec price switch); the parent pays signed out, then "Who will use
  *                 it?" puts the series on the child's number.
@@ -157,7 +157,8 @@ export function tsParentHeroDisabled(): boolean {
     return false;
   }
 }
-export const TS_PARENT_HERO_LABEL = "Ask Mummy/Papa to pay";
+/** Owner rule (never "ask"; 3 Dec 2026 "make it Forward link to parents"): the same words as every other parent hand-off. */
+export const TS_PARENT_HERO_LABEL = "Forward link to parents";
 export const TS_PARENT_HERO_SURFACE = "ts_hero";
 /** The pre-hydration Buy: this page, with the in-place resume PacksShop honours (readBuyResume). Never /packs. */
 export const TS_SELF_BUY_PATH = `${TEST_SERIES_PATH}?buy=test_series`;
@@ -310,7 +311,7 @@ export default function TestSeriesPage() {
   const freePickerOn = tsFreePickerOn();
   // Review blocker (#1898): shown only once auth has RESOLVED to signed out (PricingPage's showFreeCheck rule), never while it loads.
   const freePickerShown = !authLoading && !signedIn;
-  // TS-PAYPATH-1: the signed-out hero's parent panel, opened by "Ask Mummy/Papa to pay" (a tap: no first-paint shift).
+  // TS-PAYPATH-1: the signed-out hero's parent panel, opened by "Forward link to parents" (a tap: no first-paint shift).
   const [parentPanel, setParentPanel] = useState(false);
 
   // CHECKOUT-FAST-1: the Buy opens the checkout sheet / Razorpay. On INTENT only (the first touch, or the Buy scrolling into view; never on idle) fetch the
@@ -670,7 +671,7 @@ export default function TestSeriesPage() {
                     </div>
                   </div>
                   {/* TS-FREE-PICKER: signed out only - "Take 1 test free", the four sample papers that open without sign-in. After the
-                      Buy / Ask Mummy/Papa box on a phone (never pushes them down); under the headline column on desktop (CSS grid area
+                      Buy / parent-forward box on a phone (never pushes them down); under the headline column on desktop (CSS grid area
                       "free").
                       ★ Review blocker (#1898): while auth is still loading `user` is null, so a paying student would have been told "no
                       sign-in needed". The box is IN the DOM (space reserved: no shift when it shows) but INVISIBLE - `visibility: hidden`

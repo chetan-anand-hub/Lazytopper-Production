@@ -1004,8 +1004,9 @@ export default function PacksShop({ returnPath = PACKS_RETURN_PATH, embedded = f
           <InAppPayChoice buy={{ kind: "pack", sku, ...(target && !packHasNoTarget(sku) ? { target } : {}) }} onPayHere={() => void handleBuy(sku, target)} />
         )}
         {/* PARENT-BESIDE-PAY-1: signed out, "Forward link to parents" under Buy, before Razorpay opens (signed in has parentAskFor below). */}
-        {enabled && ready && !isOwned && !busy && !confirming && !blocked && !dismissed && !signedIn && !authLoading && (
+        {enabled && ready && !isOwned && !busy && !confirming && !blocked && !dismissed && !signedIn && !authLoading && !who && (
           <ParentBesidePay
+            key={packIdOf(sku, packHasNoTarget(sku) ? undefined : target)}
             item={{ kind: "pack", sku, ...(target && !packHasNoTarget(sku) ? { target } : {}), label: parentPackName(sku, packHasNoTarget(sku) ? undefined : target, sku === "pack_chapter" && target ? chapterLabel(target) : undefined) }}
             surface={PARENT_BESIDE_PAY_SURFACE_PACK}
             testId={`packs-parent-beside-${sku}`}
