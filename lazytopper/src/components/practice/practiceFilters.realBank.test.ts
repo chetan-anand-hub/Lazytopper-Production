@@ -248,7 +248,7 @@ describe("GUIDE-FILTER-1 · HOTS = higher-order at Medium / Hard (owner ruling 2
     // BANK-RETIRE-1 (19 Nov 2026): generated rows retired - Maths Hard 678 -> 611, Maths Medium 822 -> 792, Science Hard 768 -> 700, Science Medium 1,101 -> 1,095, total 3,369 -> 3,198.
     expect(by("Maths", "Hard")).toBe(609); // 611 -> 609 with the BANK-RETIRE-1 addendum (APQ-M-POLY-004, APQ-M-STAT-008 withheld); total 3,198 -> 3,196
     // BANK-RESIDUE-1 (2026-10-23): 25 residue rows withheld - Maths Medium 824 -> 822, Science Hard 769 -> 768, total 3,372 -> 3,369.
-    expect(by("Maths", "Medium")).toBe(792);
+    expect(by("Maths", "Medium")).toBe(791); // HELD-KEYS-1 (8 Dec 2026): RN-N-NCERT-1-MCQ-004 (Medium, Analysing, 1 mark) withheld - 792 -> 791, total 3,196 -> 3,195, 1-mark HOTS 971 -> 970
     expect(by("Science", "Hard")).toBe(700);
     expect(by("Science", "Medium")).toBe(1095);
     let any = 0;
@@ -257,7 +257,7 @@ describe("GUIDE-FILTER-1 · HOTS = higher-order at Medium / Hard (owner ruling 2
       // With HOTS chosen the Easy chip is a REAL zero in every chapter (it greys out via chipCounts).
       expect(n(slug, "all", "hots", "all", "Easy"), `${slug} HOTS + Easy`).toBe(0);
     }
-    expect(any).toBe(3196);
+    expect(any).toBe(3195);
     // Every HOTS row really is higher-order bloom at Medium / Hard (no Hard-only Applying row).
     for (const slug of BANK_CHAPTER_SLUGS) {
       for (const q of pools.get(slug)!) {
@@ -269,7 +269,7 @@ describe("GUIDE-FILTER-1 · HOTS = higher-order at Medium / Hard (owner ruling 2
     }
     // and the combinations the old chip tables blocked are really in the bank
     const sum = (m: string, s: string, d: string) => BANK_CHAPTER_SLUGS.reduce((t, slug) => t + n(slug, m, s, "all", d), 0);
-    expect(sum("1", "hots", "all")).toBe(971);
+    expect(sum("1", "hots", "all")).toBe(970);
     expect(sum("4", "hots", "all")).toBe(786); // BANK-RETIRE-1 (19 Nov 2026): 825 -> 786 (1-mark HOTS 971, Hard 1-mark 270, Easy 4-mark 81 unchanged)
     expect(sum("1", "all", "Hard")).toBe(270);
     expect(sum("4", "all", "Easy")).toBe(81);

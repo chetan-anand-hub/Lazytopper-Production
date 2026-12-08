@@ -861,7 +861,7 @@ export const AREAS_RELATED_TO_CIRCLES_SOLUTION_FIGURES: ComputedFigureBinding[] 
       {"param": "theta", "field": "questionText", "quote": "central angle of 60°"},
     ],
     expect: [
-      {"quantity": "segment", "value": 13.04, "tolPct": 0.5, "quote": "≈ 13.04 cm²"},
+      {"quantity": "segment", "value": 13.01, "tolPct": 0.5, "quote": "≈ 13.01 cm²"}, // HELD-KEYS-1: the question says π = 3.14 and the key uses √3 = 1.732: 75.36 − 62.352 = 13.008 (the old 13.04 is the exact-π value)
     ],
     confirmedBy: "opus-5.5 builder (PR-2d): row read in full + rendered figure eye-checked 2026-10-07",
   },
