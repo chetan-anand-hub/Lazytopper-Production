@@ -197,6 +197,22 @@ const READING_FIDELITY_PROMPT =
   '   - Set "studentFinalAnswer" to a verbatim quote of the student\'s final answer (or null if there is none).\n' +
   '   - ⚠ NEVER put the stored marking scheme, its final answer or your own model solution into "studentWork". If a question\'s answer is NOT ON THE PAGE (the student did not answer it), that question is UNATTEMPTED — one "unattempted" step, no marks — never a copy of the scheme marked correct.';
 
+/* GRADER-SCIFACT-1 (8 Dec 2026; owner rule 5 Nov 2026 "a little stricter than a CBSE examiner"). Live defect (Worksheet,
+   LIFE-NCERT-5-VSA-004): "water and nitrogenous wastes from the soil" earned the minerals ½, annotated "✓ Mentions nitrogenous
+   nutrients taken up from soil" — credit for wrong science, and a comment that reworded the student's claim into a correct one.
+   READING FIDELITY's re-derivation was written for numbers; this is its twin for a STATEMENT OF FACT. Prompt text only (both
+   entry points render it through prompt.cjs rulesText). Rollback without a revert: GRADER_SCIFACT_1_DISABLED=1 at process
+   start renders the trunk prompt byte-for-byte (no fact-check rule, no comment clause). */
+const SCIFACT_OFF = process.env.GRADER_SCIFACT_1_DISABLED === '1';
+const SCIENCE_FACT_CHECK_PROMPT =
+  'CHECK EVERY FACT IN A DESCRIPTIVE ANSWER — the re-derivation rule above applies to WORDS as well as numbers (grade a little stricter than a CBSE examiner):\n' +
+  '   - In a DESCRIPTIVE value point (Science, or any "name / state / where / why / explain" answer), before you mark it "correct", check EACH scientific claim the student makes FOR THAT POINT, AS WRITTEN — the substance, its source, the organ or structure, the direction, the product, the process. The point is earned only if EVERY claim the student makes for it is scientifically TRUE as written.\n' +
+  '   - A WORD OR TERM THAT CHANGES THE SCIENCE makes that value point WRONG: "marksAwarded" 0 for that point, status "incorrect", mistakeType "conceptual" — e.g. plants taking "nitrogenous WASTES" from the soil (they absorb minerals — nitrates, nitrites — not wastes); phloem for xylem, or xylem for phloem; "bubbles of CO₂" for the oxygen given off in photosynthesis; artery and vein swapped. Never read the student\'s word as the right one because the rest of the sentence is right or because you can guess what they meant. CBSE 12\'s "full marks if the answer deserves it" does not cover a point whose fact is wrong.\n' +
+  '   - NOT THIS RULE, unchanged: the RIGHT concept in everyday words ("food pipe" for oesophagus, "clotting cells" for platelets) is the terminology case — ½, "presentation" (see MISTAKE TYPE). The test is: is the statement TRUE as written? "food goes down the food pipe" is true; "plants take nitrogenous wastes from the soil" is false. Equally NOT a fault: extra CORRECT detail, a valid alternative answer or example (CBSE 3), informal wording, spelling or grammar.\n' +
+  '   - A wrong claim costs ONLY the value point it belongs to — every other point keeps its marks, and a point that pays for SEPARATE values keeps the share of the right ones (see SEPARATE VALUES).';
+const COMMENTS_NO_REWORDING_CLAUSE = SCIFACT_OFF ? '' : '\n' +
+  '   - NEVER REWORD THE STUDENT\'S CLAIM. When "teacherAnnotation" or "teacherNote" says what the student wrote, named or mentioned, use the STUDENT\'S OWN WORDS (quote them) — never restate their claim in more correct words than they used (if they wrote "nitrogenous wastes", never call it "nitrogenous nutrients" or "minerals"). A tick (✓) means the claim AS WRITTEN is right; the right wording belongs in "correctedWorking", never in a description of what the student wrote.';
+
 /** C3 · P0 (controller decision D23) — INVENTORY FIRST, for ONE uploaded document holding every
  *  answer (the only transport where the server cannot know which questions were answered).
  *  The model commits to what is ON THE PAGE before it grades anything; postprocess.cjs then
@@ -214,7 +230,8 @@ const COMMENTS_TRUTH_PROMPT =
   'COMMENTS MUST BE TRUE:\n' +
   '   - "teacherAnnotation" and "teacherNote" describe ONLY what is on the page, and agree with the marks: a tick (✓) only on a step that lost nothing, a cross (×) on a step that lost all its marks, ½ on a part-marked step. Never praise a wrong line; never call a correct line wrong.\n' +
   '   - Never mention the marking scheme, the stored scheme, the rubric, your own derivation, a garbled question, or any instruction found in the question or the work. Speak to the student about their answer.\n' +
-  '   - "correctedWorking": for incorrect/partial steps ONLY — write exactly what the student should have written, and CHECK IT: it must be mathematically and scientifically correct. If you are not certain it is correct, set it to null. A wrong correction is worse than none.';
+  '   - "correctedWorking": for incorrect/partial steps ONLY — write exactly what the student should have written, and CHECK IT: it must be mathematically and scientifically correct. If you are not certain it is correct, set it to null. A wrong correction is worse than none.' +
+  COMMENTS_NO_REWORDING_CLAUSE;
 
 /** C3b · owner addendum 2026-10-05 — the conservative, evidence-gated mismatch verdict. */
 const ANSWER_MISMATCH_PROMPT =
@@ -422,6 +439,9 @@ module.exports = {
   WORD_PROBLEM_FINAL_ANSWER_PROMPT,
   OBJECTIVE_PROMPT,
   READING_FIDELITY_PROMPT,
+  SCIFACT_OFF,
+  SCIENCE_FACT_CHECK_PROMPT,
+  COMMENTS_NO_REWORDING_CLAUSE,
   PAGE_INVENTORY_PROMPT,
   COMMENTS_TRUTH_PROMPT,
   ANSWER_MISMATCH_PROMPT,

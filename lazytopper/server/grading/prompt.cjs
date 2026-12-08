@@ -136,6 +136,9 @@ function rulesText({ transport, hasAnyTyped, anyScheme, subjectMode, nonce, docM
     'MARKS: marksAwarded (per question) = the sum of that question\'s annotatedSteps[].marksAwarded, never more than the question\'s stated marks.',
     R.MISTAKE_TAXONOMY_PROMPT,
     R.READING_FIDELITY_PROMPT,
+    // GRADER-SCIFACT-1: the fact check for descriptive value points, beside the numeric re-derivation it extends.
+    // In the ONE rulebook: every transport, both entry points. GRADER_SCIFACT_1_DISABLED=1 omits it (trunk byte-identical).
+    ...(R.SCIFACT_OFF ? [] : [R.SCIENCE_FACT_CHECK_PROMPT]),
     ...(transport === 'document' ? [R.PAGE_INVENTORY_PROMPT] : []),
     R.ECF_RULES_PROMPT,
     R.DEPARTURE_RULES_PROMPT,

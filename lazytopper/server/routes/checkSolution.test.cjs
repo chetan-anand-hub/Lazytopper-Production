@@ -966,9 +966,19 @@ const textOf = (h) => partsOf(h).filter((p) => typeof p.text === 'string').map((
 // transport only. GRADING_SECOND_LOOK_DISABLED=1 restores the previous request BYTE-FOR-BYTE (3c7f7797… / c9c7d082…, below).
 //   PREVIOUS 3c7f7797cf7f76dbeec275515c320bc2dff56b54a0fe46dee522e66d87503fa5 (default) · c9c7d082… (GRADER_TYPE_1_DISABLED=1)
 const LOOK2_OFF = /^(1|true|yes)$/i.test(String(process.env.GRADING_SECOND_LOOK_DISABLED || '').trim());
-const NO_UPLOADS_CONTENTS_SHA256 = process.env.GRADER_TYPE_1_DISABLED === '1'
-  ? (LOOK2_OFF ? 'c9c7d082996e62ca538d48ff795b3b0d58713dbbc6b0fb62e56dd4e60eb48860' : '30cafe67f5b295207dab42af6f5b87669cf74f7553409e4408e5466944b346be')
-  : (LOOK2_OFF ? '3c7f7797cf7f76dbeec275515c320bc2dff56b54a0fe46dee522e66d87503fa5' : 'd5d0008055c1c8b7b04ef835db3d7c3bf10c43a0981238ad5c865859a8d261fb');
+// GRADER-SCIFACT-1 (8 Dec 2026; d5d00080… → bc77fc14…): one new rule in the ONE rulebook (CHECK EVERY FACT IN A DESCRIPTIVE
+// ANSWER, after READING FIDELITY) and one clause in COMMENTS MUST BE TRUE (never reword the student's claim). Rule TEXT only;
+// every transport moved together. GRADER_SCIFACT_1_DISABLED=1 restores the PREVIOUS shas below BYTE-FOR-BYTE, in every
+// combination with the two older switches (measured: all four combinations pass against the previous pins).
+//   PREVIOUS d5d0008055c1c8b7b04ef835db3d7c3bf10c43a0981238ad5c865859a8d261fb (default)
+const SCIFACT_OFF = process.env.GRADER_SCIFACT_1_DISABLED === '1';
+const NO_UPLOADS_CONTENTS_SHA256 = SCIFACT_OFF
+  ? (process.env.GRADER_TYPE_1_DISABLED === '1'
+    ? (LOOK2_OFF ? 'c9c7d082996e62ca538d48ff795b3b0d58713dbbc6b0fb62e56dd4e60eb48860' : '30cafe67f5b295207dab42af6f5b87669cf74f7553409e4408e5466944b346be')
+    : (LOOK2_OFF ? '3c7f7797cf7f76dbeec275515c320bc2dff56b54a0fe46dee522e66d87503fa5' : 'd5d0008055c1c8b7b04ef835db3d7c3bf10c43a0981238ad5c865859a8d261fb'))
+  : (process.env.GRADER_TYPE_1_DISABLED === '1'
+    ? (LOOK2_OFF ? '448d77bdf4fcae3e4b586675d98ef9f4695d34c56d3e51c62503a8d6aa0516e6' : 'cded549a44062547f68b077157f76733631534b99866ea4ce903c261b0b797f7')
+    : (LOOK2_OFF ? 'beba2ee9f793f084fde0aa483a02051a735b43d24c8c5ea6f6d05c5f00934fe9' : 'bc77fc14d400271f5a51f995335699decad9959fad5159044b02030a5a3689e3'));
 
 const PINNED_REQ = () => ({
   worksheetId: 'ws-pin',
