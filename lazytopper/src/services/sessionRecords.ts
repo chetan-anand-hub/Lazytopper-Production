@@ -43,7 +43,6 @@
 // PERF-3 (owner ruling 18 Oct 2026): Firestore is obtained through the on-demand facade — the
 // SAME single instance (D32), loaded on the first call. Only HOW this module reaches the SDK
 // changed; every path, id, record shape and write is byte-identical.
-import { markCloudReadFailed } from "./recordsReadStatus";
 import { isFirestoreEnabled, withFirestore } from "./firestoreSdk";
 import { trackCloudWrite, readOutbox, type OutboxEntry, type ResendOutcome } from "./sessionRecordsOutbox";
 import { getActiveProgressUser } from "./studentProgressStore";
@@ -440,8 +439,7 @@ export async function getSessionRecordsFromCloud(uid?: string | null): Promise<S
     return merged;
   } catch (error) {
     console.warn("[sessionRecords] cloud read failed", { uid: id, error });
-    // TS-VERSION-1: the same local records, marked (non-enumerable) so a Test Series page can tell the history was not fully read.
-    return markCloudReadFailed(local);
+    return local;
   }
 }
 

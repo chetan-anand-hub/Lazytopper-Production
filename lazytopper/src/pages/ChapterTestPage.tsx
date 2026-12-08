@@ -56,7 +56,7 @@ import {
   type DrawnChapterTest,
 } from "../components/chaptertest/chapterTestBlueprint";
 import { CbqShareNote } from "../lib/cbq/CbqShareNote";
-import { cloudReadFailed } from "../services/recordsReadStatus";
+import { cloudHistoryReadable } from "../services/recordsReadStatus";
 import { CT_PROGRESS_PREFIX, paperRouteKey } from "../lib/papers/resumablePaper";
 import { freeTsWeeklyDisabled } from "../config/mockViewLimits";
 import { claimNewPaperView, NEW_PAPER_LIMIT_LINE, NEW_PAPER_LIMIT_SAVED_LINE } from "../components/auth/MockViewGate";
@@ -357,9 +357,10 @@ export default function ChapterTestPage() {
   const sittingRecordsRef = useRef<SessionRecord[] | null>(null);
   const loadRecords = useCallback(async () => {
     try {
-      const all = await getSessionRecordsFromCloud(user?.uid);
-      // TS-VERSION-1: a failed cloud read (local mirror only) is "history unknown" - the builders then serve version 1.
-      sittingRecordsRef.current = cloudReadFailed(all) ? null : all;
+      // TS-VERSION-1: alongside the (unchanged) read, whether the history could be read from the server; if not ("history unknown"),
+      // the Test Series builders serve the paper's ORIGINAL version.
+      const [all, readable] = await Promise.all([getSessionRecordsFromCloud(user?.uid), cloudHistoryReadable(user?.uid)]);
+      sittingRecordsRef.current = readable ? all : null;
       setRecords(all);
       return all;
     } catch {

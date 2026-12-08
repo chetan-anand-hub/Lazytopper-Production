@@ -1,23 +1,20 @@
 /**
- * TS-VERSION-1 - did a records read's CLOUD part fail? getSessionRecordsFromCloud never throws: on a Firestore error it returns the
- * local mirror alone, which can miss a sitting taken on another device. It marks THAT array (a non-enumerable symbol: invisible to
- * every other caller, dropped by any copy), and the Test Series pages read the mark here to serve a paper's ORIGINAL version when the
- * student's history could not be fully read. Its own module (no Firestore import), so a test that mocks sessionRecords still reads
- * an unmarked array as "read OK", exactly as before.
+ * TS-VERSION-1 - could this student's record history be read from the server? getSessionRecordsFromCloud never throws (it degrades to
+ * the local mirror on a cloud error, which can miss a sitting taken on another device) and is deliberately left untouched, so the
+ * Test Series pages ask separately, with the existing one-document probe cloudHasAnySessionRecord: `null` = could not tell (an error,
+ * an offline cached answer, no Firestore). Signed out (no uid) the local records ARE the whole history. A page that cannot read the
+ * history serves a paper's ORIGINAL version (paperVersions.servedPaperVersion with `sittings: null`). Never throws.
  */
-const CLOUD_READ_FAILED = Symbol.for("lazytopper.sessionRecords.cloudReadFailed");
+import { cloudHasAnySessionRecord } from "./sessionRecords";
 
-/** Mark a records array as the local fallback of a FAILED cloud read. Returns the same array. */
-export function markCloudReadFailed<T extends object>(records: T): T {
+export type HistoryProbe = (uid: string) => Promise<boolean | null>;
+
+export async function cloudHistoryReadable(uid: string | null | undefined, probe?: HistoryProbe): Promise<boolean> {
+  if (!uid || uid === "anonymous") return true;
   try {
-    Object.defineProperty(records, CLOUD_READ_FAILED, { value: true, enumerable: false, configurable: true });
+    const ask = probe ?? cloudHasAnySessionRecord;
+    return (await ask(uid)) !== null;
   } catch {
-    /* a frozen array: unmarked (read as OK) */
+    return false;
   }
-  return records;
-}
-
-/** True when this exact array is the local fallback of a failed cloud read. */
-export function cloudReadFailed(records: unknown): boolean {
-  return !!records && typeof records === "object" && (records as Record<symbol, unknown>)[CLOUD_READ_FAILED] === true;
 }
