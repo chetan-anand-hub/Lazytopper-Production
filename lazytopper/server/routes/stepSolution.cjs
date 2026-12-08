@@ -334,7 +334,9 @@ const SCIENCE_VALUE_POINTS_RULE_12 = '12. Value points follow the question\'s MA
   '3 marks = three; 4-mark case = the marks printed for each part; 5 marks = five. ' +
   'A point may be split into 0.5 halves where CBSE marks them separately: balanced equation 0.5 + state symbols/conditions 0.5; ' +
   'diagram 0.5–1 + labels 0.5 each; formula 0.5 + substitution + answer with unit 0.5. ' +
-  'NEVER lump two separately asked items into one point.';
+  'NEVER lump two separately asked items into one point. ' +
+  'A question worth 1 mark (and any MCQ, assertion-reason or other objective item) gets ONE value point of 1 mark, never 0.5 splits: ' +
+  'the 0.5 splits above apply only to questions of 2 marks or more.';
 const SCIENCE_ASKED_ONLY_RULE_16 = '\n16. Each point asks ONLY for what the question asks. A point is earned by what a full-marks CBSE answer of this mark value writes for that item; ' +
   'NEVER require detail the question does not ask for (for example where a source comes from, the organelle or location of a process, or an example) unless the question asks for it, ' +
   'and add a chemical equation only when the question asks for one or asks what happens in a reaction. ' +
@@ -588,6 +590,21 @@ async function generateModelSolution(fields, deps) {
         steps[steps.length - 1].marks = Math.round(steps[steps.length - 1].marks * 2) / 2;
       }
       for (let i = 0; i < steps.length; i++) steps[i].stepNumber = i + 1;
+    }
+  }
+
+  // SCHEME-SCOPE-1 (owner ruling 9 Dec 04:42, CLAUDE.md §13 objective invariant): a 1-mark question scores 0 or FULL, so
+  // its generated scheme is ONE 1-mark point. Rule 12 says so; this makes it deterministic should the model still split it.
+  // Science non-objective only (where rule 12 applies); objective schemes already have exactly one scored step.
+  if (valuePointRules && marks === 1) {
+    const scored = steps.filter((s) => s.marks > 0);
+    if (scored.length > 1) {
+      steps = [{
+        stepNumber: 1,
+        description: scored.map((s) => s.description).filter(Boolean).join('; '),
+        working: scored.map((s) => s.working).filter(Boolean).join(' '),
+        marks: 1,
+      }];
     }
   }
 

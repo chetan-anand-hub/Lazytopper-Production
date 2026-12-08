@@ -217,7 +217,9 @@ const RULE_12_VALUE_POINTS = '12. Value points follow the question\'s MARKS and 
   '3 marks = three; 4-mark case = the marks printed for each part; 5 marks = five. ' +
   'A point may be split into 0.5 halves where CBSE marks them separately: balanced equation 0.5 + state symbols/conditions 0.5; ' +
   'diagram 0.5–1 + labels 0.5 each; formula 0.5 + substitution + answer with unit 0.5. ' +
-  'NEVER lump two separately asked items into one point.';
+  'NEVER lump two separately asked items into one point. ' +
+  'A question worth 1 mark (and any MCQ, assertion-reason or other objective item) gets ONE value point of 1 mark, never 0.5 splits: ' +
+  'the 0.5 splits above apply only to questions of 2 marks or more.';
 const RULE_16_ASKED_ONLY = '16. Each point asks ONLY for what the question asks. A point is earned by what a full-marks CBSE answer of this mark value writes for that item; ' +
   'NEVER require detail the question does not ask for (for example where a source comes from, the organelle or location of a process, or an example) unless the question asks for it, ' +
   'and add a chemical equation only when the question asks for one or asks what happens in a reaction. ' +
@@ -334,4 +336,30 @@ test('SS6 marks structures survive normalisation and the quality gate: 1 -> 1 po
     assert.ok(p.includes(phrase), marks + ' marks: ' + phrase);
     assert.ok(p.includes('The marks of all steps MUST sum to EXACTLY ' + marks + '\n'));
   }
+}));
+
+test('SS7 owner ruling 9 Dec: a 1-mark question is ONE 1-mark point — the wording is in rule 12, and a 0.5 + 0.5 reply is collapsed (Science only)', () => withScopeEnv({}, async () => {
+  const ONE = { question: 'Write the balanced chemical equation, with state symbols, for the reaction of zinc with dilute sulphuric acid.', marks: 1, subject: 'Science', topic: 'Chemical Reactions', qType: '', section: '', isObjective: false };
+  const p = await promptFor(ONE);
+  assert.ok(p.includes('A question worth 1 mark (and any MCQ, assertion-reason or other objective item) gets ONE value point of 1 mark, never 0.5 splits: the 0.5 splits above apply only to questions of 2 marks or more.'));
+  const split = JSON.stringify({ totalMarks: 1, steps: [
+    { description: 'Balanced equation', working: 'Zn + H2SO4 -> ZnSO4 + H2', marks: 0.5 },
+    { description: 'State symbols', working: 'Zn(s) + H2SO4(aq) -> ZnSO4(aq) + H2(g)', marks: 0.5 }], commonMistakes: [], examTip: 't' });
+  const gen = await stepSolution.generateModelSolution(ONE, stubDeps({ text: split, finishReason: 'STOP' }));
+  assert.deepEqual(gen.solution.steps, [{ stepNumber: 1, description: 'Balanced equation; State symbols', working: 'Zn + H2SO4 -> ZnSO4 + H2 Zn(s) + H2SO4(aq) -> ZnSO4(aq) + H2(g)', marks: 1 }]);
+  const rendered = stepSolution.renderSolutionSchemeSteps(gen.solution);
+  assert.equal(rendered.length, 1); assert.ok(rendered[0].endsWith(' [1 mark]'), 'the grader sees ONE 1-mark point');
+  // a 2-mark question keeps its 0.5 splits
+  const two = await stepSolution.generateModelSolution({ ...ONE, marks: 2 }, stubDeps({ text: JSON.stringify({ totalMarks: 2, steps: [
+    { description: 'a', working: 'a', marks: 1 }, { description: 'b', working: 'b', marks: 0.5 }, { description: 'c', working: 'c', marks: 0.5 }] }), finishReason: 'STOP' }));
+  assert.deepEqual(two.solution.steps.map((x) => x.marks), [1, 0.5, 0.5]);
+  // kill switch -> the trunk behaviour (no collapse) and the trunk prompt
+  process.env.SCHEME_SCOPE_1_DISABLED = '1';
+  const off = await stepSolution.generateModelSolution(ONE, stubDeps({ text: split, finishReason: 'STOP' }));
+  assert.ok(!(await promptFor(ONE)).includes('A question worth 1 mark'));
+  delete process.env.SCHEME_SCOPE_1_DISABLED;
+  assert.deepEqual(off.solution.steps.map((x) => x.marks), [0.5, 0.5]);
+  // Maths is untouched (its prompt is pinned to trunk in SS2): no collapse either
+  const maths = await stepSolution.generateModelSolution({ ...ONE, subject: 'Maths' }, stubDeps({ text: split, finishReason: 'STOP' }));
+  assert.deepEqual(maths.solution.steps.map((x) => x.marks), [0.5, 0.5]);
 }));
