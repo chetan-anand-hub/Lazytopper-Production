@@ -45,7 +45,7 @@ import {
  *
  * ONE responsive component (desktop + mobile via CSS reflow, no useIsDesktop twin).
  * Mounted for Worksheet (WorksheetHistoryPanel) and, since QP-SCORECARD-2 B, Quick Practice
- * (the Practice hub + the Quick Practice page, host-owned reopen via `onOpen`).
+ * (its history panel on the Quick Practice page, host-owned reopen via `onOpen`).
  * Every other entry below is a DEFINED-BUT-UNMOUNTED seam: SURFACE_COPY is an
  * exhaustive Record<SessionSurface, …>, so each new surface is FORCED to declare its
  * copy here even when its live history lives elsewhere.
@@ -90,6 +90,15 @@ interface SurfaceHistoryProps {
    *  then the cloud merged in — `getSessionRecordsFromCloud`), so a session saved on another
    *  device is listed. Absent -> the local mirror only, exactly as before. */
   cloud?: boolean;
+  /** QP-HISTORY-1: host-owned "Download graded sheet" on each GRADED row (Quick Practice builds its
+   *  sheet from the stored payload + the bank). Absent -> no per-row action, every other mount unchanged.
+   *  `busy` / `progress` / `error` are the host's usePdfDownload lines. */
+  download?: {
+    onDownload: (record: SessionRecord) => void;
+    busy: boolean;
+    progress: string | null;
+    error: string | null;
+  };
 }
 
 function formatDate(ms: number): string {
@@ -184,8 +193,10 @@ function TrendChip({ subject, trend }: { subject: SessionSubject; trend: Progres
 const cloudRefreshedUids = new Set<string>();
 const cloudRefreshInFlight = new Map<string, Promise<void>>();
 
-export default function SurfaceHistory({ surface, uid, embedded, pendingOnly, onUpload, onOpen, cloud }: SurfaceHistoryProps) {
+export default function SurfaceHistory({ surface, uid, embedded, pendingOnly, onUpload, onOpen, cloud, download }: SurfaceHistoryProps) {
   const [reopen, setReopen] = useState<SessionRecord | null>(null);
+  // QP-HISTORY-1: which row's download the host's progress / failure line belongs to.
+  const [dlRowId, setDlRowId] = useState<string | null>(null);
   // PDF-FEEDBACK-1: busy + "page X of N" + the honest failure line (was a silent catch).
   const pdf = usePdfDownload();
   const downloading = pdf.busy;
@@ -362,6 +373,25 @@ export default function SurfaceHistory({ surface, uid, embedded, pendingOnly, on
                     {!pending && <DotStrip record={r} />}
                   </span>
                 </button>
+                {download && r.status === "graded" && (
+                  <div className="lt-sh__ract">
+                    <button
+                      type="button"
+                      className="lt-sh__dl"
+                      data-testid="sh-row-download"
+                      disabled={download.busy}
+                      onClick={() => {
+                        setDlRowId(r.id);
+                        download.onDownload(r);
+                      }}
+                    >
+                      {download.busy && dlRowId === r.id ? download.progress || "Making your PDF…" : "Download graded sheet"}
+                    </button>
+                    {!download.busy && download.error && dlRowId === r.id && (
+                      <span className="lt-sh__dlerr" role="alert">{download.error}</span>
+                    )}
+                  </div>
+                )}
               </li>
             );
           })}
@@ -452,6 +482,16 @@ const SH_CSS = `
   font-size: 12px; font-weight: 600; border-radius: 99px; padding: 5px 12px; white-space: nowrap;
   background: hsl(38, 92%, 94%); color: hsl(33, 70%, 32%); border: 1px solid hsl(38, 60%, 82%);
 }
+
+.lt-sh__ract { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 6px 4px 0; }
+.lt-sh__dl {
+  font-family: var(--sh-fb); font-size: 12.5px; font-weight: 700; cursor: pointer;
+  color: hsl(152, 55%, 26%); background: var(--sh-surface); border: 1px solid hsl(152, 40%, 78%);
+  border-radius: 9px; padding: 7px 12px; min-height: 36px;
+}
+.lt-sh__dl:hover:not(:disabled) { border-color: var(--sh-green); }
+.lt-sh__dl:disabled { opacity: 0.7; cursor: progress; }
+.lt-sh__dlerr { font-size: 12px; color: hsl(0, 65%, 42%); }
 
 .lt-sh__dots { display: inline-flex; align-items: center; gap: 5px; }
 .lt-sh__d {
