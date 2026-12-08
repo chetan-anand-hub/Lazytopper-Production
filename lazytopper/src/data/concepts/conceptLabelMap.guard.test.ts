@@ -122,7 +122,8 @@ const MAX_REVIEWED_LABELS = 138; // 14 Oct SCI-BACKLOG-1 batch 4 (F): +2 reviewe
 // re-measured by runtime import on the merged tree: 9730 of 10565 = 0.92097 -> pin 0.9210 -> 0.9209.
 // 17 Oct OUR-ENV-NCERT-1 (#1233), merged on trunk 9172cc80: 15 NCERT Ch 13 Our Environment rows, all under mapped labels (9730 -> 9745):
 // re-measured by runtime import on the merged tree: 9745 of 10580 = 0.92108 -> pin 0.9209 -> 0.9210.
-const MIN_ROWS_WITH_CONCEPT_FRACTION = 0.9194;
+// 9 Dec 2026 HELD-KEYS-1 (Maths #1983 + Science): RN-N-NCERT-1-MCQ-004 and ACID-EXMPLR-2-MCQ-011 withheld; measured 0.91939 on the merged tree -> pin 0.9194 -> 0.9193.
+const MIN_ROWS_WITH_CONCEPT_FRACTION = 0.9193;
 
 const isChapterEchoSubtopic = echoFromShape;
 
