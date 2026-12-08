@@ -1837,6 +1837,9 @@ export const WITHHELD_QUESTION_IDS: ReadonlySet<string> = new Set<string>([
   // magnetic-effects-of-electric-current — residual motor/EMI/generator
   "MAG-EXMPLR-12-MCQ-008",      // formative-only: Motor / electromagnetic induction / generator (owner ruling R7, 2026-10-06; Sci p6)
   "ME2-016",                    // formative-only: Motor / electromagnetic induction / generator (owner ruling R7, 2026-10-06; Sci p6)
+  // ---- HELD-KEYS-1 (8 Dec 2026, owner authorisation 22:35 IST: "check and correct them if they can be corrected"): rows the solutions
+  // ledgers hold for a wrong key that CANNOT be corrected without changing the question or options. Honest omission beats a wrong key.
+  "ACID-EXMPLR-2-MCQ-011",        // flawed MCQ: common salt is also the raw material for bleaching powder (Cl₂ from brine), so (i), (ii), (iii) are all right and no option is; key (i) and (iii) is incomplete
   // ---- BANK-FIX-1 PR-1 (2026-10-06): wrong answers that cannot be corrected without a different question ----
   "APQ-M-TRIG-010",             // figure: every part needs the source figure; the OR part uses a height absent from the stem
   "CG2-046",                    // answer-mismatch: diagonals cannot be found from two side mid-points; key was "insufficient information"

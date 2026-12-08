@@ -64,15 +64,25 @@ export const REPRODUCTION_NCERT: CanonicalQuestion[] = [
   { id: "REPR-NCERT-7-SA-008", subject: "Science", topicKey: "how-do-organisms-reproduce", subtopic: "Pollination vs Fertilisation", section: "C", marks: 3, format: "Short", difficulty: "Easy", bloomSkill: "Understanding",
     questionText: "How is the process of pollination different from fertilisation?",
     answer: "Pollination: transfer of pollen grains from anther (male part) to stigma (female part) of a flower, by agents like wind, water, insects, animals. Self-pollination (same flower) or cross-pollination (different flowers). Fertilisation: fusion of the male gamete (in pollen) with the female gamete (in ovule) inside the ovary → forms zygote. Pollination precedes fertilisation; pollination is external transfer, fertilisation is fusion of gametes.",
-    solutionSteps: ["[1 mark] Pollination = transfer of pollen from anther to stigma (by wind, insects, etc.).", "[1 mark] Fertilisation = fusion of male gamete (sperm in pollen) with female gamete (egg in ovule) → zygote.", "[0.5 mark] Pollination is external; fertilisation is internal in ovule.", "[0.5 mark] Pollination happens FIRST; then pollen tube grows → fertilisation occurs in ovule. Pollination = transfer; Fertilisation = fusion."],
+    solutionSteps: [
+      "[1 mark] Pollination = transfer of pollen from anther to stigma (by wind, insects, etc.).",
+      "[1 mark] Fertilisation = fusion of the male gamete (from the pollen grain) with the female gamete (egg in the ovule) → zygote.",
+      "[0.5 mark] Pollination is external; fertilisation is internal in ovule.",
+      "[0.5 mark] Pollination happens FIRST; then pollen tube grows → fertilisation occurs in ovule. Pollination = transfer; Fertilisation = fusion.",
+    ],
     finalAnswer: "Pollination: transfer of pollen (anther → stigma). Fertilisation: fusion of male + female gametes → zygote.",
     ncertRef: "In-text Q1 (after §7.3)", isCompetencyBased: true,
     strategyHint: "Common confusion — pollination is transfer, fertilisation is fusion." },
 
   { id: "REPR-NCERT-7-SA-009", subject: "Science", topicKey: "how-do-organisms-reproduce", subtopic: "Male Reproductive System", section: "B", marks: 2, format: "Short", difficulty: "Easy", bloomSkill: "Remembering",
     questionText: "What is the role of the seminal vesicles and the prostate gland?",
-    answer: "Seminal vesicles and prostate gland secrete fluids that mix with sperms during their transport through the vas deferens. These secretions: (i) provide a fluid medium for sperm transport (easier passage); (ii) provide nutrition (e.g., fructose for sperm energy); (iii) make the medium slightly alkaline to protect sperms from acidic vaginal environment; (iv) increase sperm motility.",
-    solutionSteps: ["[0.5 mark] Both glands secrete fluids into the vas deferens that mix with sperms.", "[0.5 mark] Fluid provides nutrition (especially fructose for sperm energy).", "[0.5 mark] Fluid creates an alkaline medium → neutralises vaginal acidity.", "[0.5 mark] Helps in sperm transport and motility."],
+    answer: "Along the path of the vas deferens, the seminal vesicles and prostate gland add their secretions to the sperms. These secretions: (i) provide a fluid medium for sperm transport (easier passage); (ii) provide nutrition (e.g., fructose for sperm energy); (iii) make the medium slightly alkaline to protect sperms from acidic vaginal environment; (iv) increase sperm motility.",
+    solutionSteps: [
+      "[0.5 mark] Along the path of the vas deferens, both glands add their secretions (fluids) to the sperms.",
+      "[0.5 mark] Fluid provides nutrition (especially fructose for sperm energy).",
+      "[0.5 mark] Fluid creates an alkaline medium → neutralises vaginal acidity.",
+      "[0.5 mark] Helps in sperm transport and motility.",
+    ],
     finalAnswer: "Provide fluid medium, nutrition, and alkaline environment to sperms — aids transport and survival.",
     ncertRef: "In-text Q2 (after §7.3)", isCompetencyBased: false },
 
@@ -118,7 +128,10 @@ export const REPRODUCTION_NCERT: CanonicalQuestion[] = [
     questionText: "The anther contains",
     options: ["sepals", "ovules", "pistil", "pollen grains"],
     answer: "pollen grains",
-    solutionSteps: ["Anther is the top of stamen (male part).", "It produces and contains pollen grains (male gametes). Answer: (D)"],
+    solutionSteps: [
+      "Anther is the top of stamen (male part).",
+      "It produces and contains pollen grains, which carry the male germ-cells. Answer: (D)",
+    ],
     finalAnswer: "(d) Pollen grains.", ncertRef: "Exercise Q3", isCompetencyBased: false },
 
   { id: "REPR-NCERT-7-SA-013", subject: "Science", topicKey: "how-do-organisms-reproduce", subtopic: "Sexual vs Asexual", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Analysing",

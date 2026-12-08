@@ -74,7 +74,7 @@ export const CHEM_REACTIONS_NCERT: CanonicalQuestion[] = [
     solutionSteps: [
       "[1 mark] Identify reactants and products with their state symbols: 'aq' for aqueous solution, 's' for solid, 'l' for liquid.",
       "[0.5 mark] (i) Ba: LHS=1, RHS=1 ✓. Cl: LHS=2, RHS=1 → put 2 before NaCl. Na: LHS=2 (in Na₂SO₄), RHS=2 ✓. SO₄: LHS=1, RHS=1 ✓.",
-      "[0.5 mark] (ii) Already balanced: Na 1=1, O 1+1=1+1, H 1+1=2, Cl 1=1.",
+      "[0.5 mark] (ii) Already balanced: Na 1 = 1, O 1 = 1 (in NaOH on the left, in H₂O on the right), H 1 + 1 = 2, Cl 1 = 1.",
       "[1 mark] Mark insoluble BaSO₄ as solid (s); all soluble salts and acid/base as aqueous (aq); water as liquid (l).",
     ],
     finalAnswer:
@@ -216,11 +216,11 @@ export const CHEM_REACTIONS_NCERT: CanonicalQuestion[] = [
     options: ["(a) and (b)", "(a) and (c)", "(a), (b) and (c)", "all"],
     answer: "(a) and (b)",
     solutionSteps: [
-      "(a) 'Lead is getting reduced' is misleading — it is lead oxide (PbO) that is reduced, not free lead. So (a) is incorrect.",
+      "(a) 'Lead is getting reduced' is incorrect — the substance that loses oxygen (is reduced) is lead oxide (PbO); lead (Pb) is the product.",
       "(b) CO₂ is the PRODUCT of carbon's oxidation, not the substance being oxidised. So (b) is incorrect.",
       "(c) 'Carbon is getting oxidised' is correct — C gains oxygen to form CO₂.",
       "(d) 'Lead oxide is getting reduced' is correct — PbO loses oxygen to form Pb.",
-      "Incorrect statements: (a) and (b). Answer: (i). Answer: (A)",
+      "Incorrect statements: (a) and (b). Answer: (A)",
     ],
     finalAnswer: "(a) and (b)",
     ncertRef: "Exercise Q1",
@@ -322,7 +322,7 @@ export const CHEM_REACTIONS_NCERT: CanonicalQuestion[] = [
       "(a) 3H₂ + N₂ → 2NH₃\n(b) 2H₂S + 3O₂ → 2H₂O + 2SO₂\n(c) 3BaCl₂ + Al₂(SO₄)₃ → 2AlCl₃ + 3BaSO₄\n(d) 2K + 2H₂O → 2KOH + H₂",
     solutionSteps: [
       "[1 mark] (a) N: LHS=2 → RHS needs 2 N → put 2 before NH₃. H: RHS=6 → put 3 before H₂. Balanced.",
-      "[0.5 mark] (b) S: LHS=1 → RHS needs 1; put 2 before H₂S and 2 before SO₂ to keep S equal. H: LHS=4 → put 2 before H₂O. O: RHS=2+2=4 → put 3 before O₂ on LHS. Final: 2H₂S+3O₂→2H₂O+2SO₂.",
+      "[0.5 mark] (b) H₂S + O₂ → H₂O + SO₂. O: LHS = 2, RHS = 1 + 2 = 3 (odd), so put 2 before H₂O and 2 before SO₂: RHS O = 2 + 4 = 6. Then S: RHS = 2 → put 2 before H₂S (H: 4 = 4). O: LHS needs 6 → put 3 before O₂. Final: 2H₂S + 3O₂ → 2H₂O + 2SO₂.",
       "[0.5 mark] (c) SO₄: 3 in Al₂(SO₄)₃ → put 3 BaSO₄. Ba: 3 → put 3 BaCl₂. Al: 2 → put 2 AlCl₃. Cl check: LHS=6, RHS=6 ✓.",
       "[1 mark] (d) K: LHS=1 → put 2 K, 2 KOH. H: LHS in H₂O=2; RHS=2(in 2KOH)+2(in H₂)=4 → put 2 H₂O. O: LHS=2, RHS=2 ✓.",
     ],
@@ -420,12 +420,12 @@ export const CHEM_REACTIONS_NCERT: CanonicalQuestion[] = [
     bloomSkill: "Understanding",
     questionText: "What does one mean by exothermic and endothermic reactions? Give examples.",
     answer:
-      "Exothermic reaction: releases heat (and sometimes light) along with formation of products. Example: CH₄ + 2O₂ → CO₂ + 2H₂O + heat (burning of methane).\nEndothermic reaction: absorbs heat from surroundings to proceed. Example: 2AgCl --(sunlight)--> 2Ag + Cl₂ (decomposition of silver chloride).",
+      "Exothermic reaction: releases heat (and sometimes light) along with formation of products. Example: CH₄ + 2O₂ → CO₂ + 2H₂O + heat (burning of methane).\nEndothermic reaction: absorbs energy (heat) from the surroundings to proceed. Example: CaCO₃ --(heat)--> CaO + CO₂ (decomposition of calcium carbonate).",
     solutionSteps: [
       "[1 mark] Exothermic reactions release energy to the surroundings. The reaction mixture becomes warm.",
       "[0.5 mark] Examples of exothermic: combustion of fuels (CH₄+2O₂→CO₂+2H₂O+heat); slaking of lime (CaO+H₂O→Ca(OH)₂+heat); respiration in cells.",
       "[0.5 mark] Endothermic reactions absorb energy from the surroundings. The reaction mixture cools or requires external heating.",
-      "[1 mark] Examples of endothermic: thermal decomposition of CaCO₃→CaO+CO₂ (requires heat); photochemical decomposition of AgCl→Ag+Cl₂ (requires sunlight).",
+      "[1 mark] Examples of endothermic: thermal decomposition of calcium carbonate, CaCO₃(s) --(heat)--> CaO(s) + CO₂(g); decomposition of silver chloride in sunlight, 2AgCl(s) --(sunlight)--> 2Ag(s) + Cl₂(g).",
     ],
     finalAnswer:
       "Exothermic: releases heat (e.g. CH₄+2O₂→CO₂+2H₂O). Endothermic: absorbs heat (e.g. CaCO₃→CaO+CO₂).",
@@ -523,9 +523,9 @@ export const CHEM_REACTIONS_NCERT: CanonicalQuestion[] = [
       "Displacement: a more reactive element displaces a less reactive element from its compound (one element changes places). Double displacement: two compounds exchange their ions to form two new compounds (two pairs of ions swap).\nDisplacement: Fe + CuSO₄ → FeSO₄ + Cu.\nDouble displacement: Na₂SO₄ + BaCl₂ → BaSO₄↓ + 2NaCl.",
     solutionSteps: [
       "[1 mark] Displacement involves ONE element replacing another. The more reactive metal kicks out the less reactive one from its salt.",
-      "[0.5 mark] Example: Zn(s) + CuSO₄(aq) → ZnSO₄(aq) + Cu(s).",
+      "[0.5 mark] Example: Fe(s) + CuSO₄(aq) → FeSO₄(aq) + Cu(s).",
       "[0.5 mark] Double displacement involves TWO compounds exchanging their ions simultaneously. Often produces a precipitate or gas.",
-      "[1 mark] Example: AgNO₃(aq) + NaCl(aq) → AgCl(s) + NaNO₃(aq). Or Na₂SO₄ + BaCl₂ → BaSO₄ + 2NaCl.",
+      "[1 mark] Example: Na₂SO₄(aq) + BaCl₂(aq) → BaSO₄(s) + 2NaCl(aq).",
     ],
     finalAnswer:
       "Displacement: one element replaces another (Fe+CuSO₄→FeSO₄+Cu). Double displacement: two compounds exchange ions (Na₂SO₄+BaCl₂→BaSO₄+2NaCl).",

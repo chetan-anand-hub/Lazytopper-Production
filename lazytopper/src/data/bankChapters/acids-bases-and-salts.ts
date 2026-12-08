@@ -2,7 +2,7 @@
 // Regenerate from lazytopper/ with: pnpm run gen:bank-chapters
 // src/data/bankChapters/bankChapters.guard.test.ts fails when this file disagrees with the aggregator.
 
-// Chapter "acids-bases-and-salts" (Science): 540 served rows from 26 source arrays, 38 withheld.
+// Chapter "acids-bases-and-salts" (Science): 539 served rows from 26 source arrays, 39 withheld.
 // Each source is [spread position in RAW_CANONICAL_QUESTION_BANK, the array, is it an AI pack].
 
 import { defineChapter } from "./defineChapter";
@@ -78,6 +78,7 @@ export default defineChapter("acids-bases-and-salts", [
   "ABS2-044",
   "ABS2-047",
   "ABS2-048",
+  "ACID-EXMPLR-2-MCQ-011",
   "ACID-EXMPLR-2-MCQ-015",
   "SCO-S-ACID-005",
   "SCO-S-ACID-014",

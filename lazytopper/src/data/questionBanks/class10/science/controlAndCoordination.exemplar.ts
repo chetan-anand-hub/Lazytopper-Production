@@ -125,7 +125,11 @@ export const CONTROL_COORDINATION_EXEMPLAR: CanonicalQuestion[] = [
     questionText: "The growth of tendril in pea plants is due to",
     options: ["effect of light", "effect of gravity", "rapid cell divisions in tendrillar cells that are away from the support", "rapid cell divisions in tendrillar cells in contact with the support"],
     answer: "rapid cell divisions in tendrillar cells that are away from the support",
-    solutionSteps: ["Cells on the side TOUCHING the support don't grow (auxin moves away).", "Cells on the side AWAY from support grow faster.", "Tendril coils around support."],
+    solutionSteps: [
+      "Cells on the side TOUCHING the support grow less (auxin shifts to the side away from the support).",
+      "Cells on the side AWAY from the support, with more auxin, grow faster.",
+      "Tendril coils around support.",
+    ],
     finalAnswer: "(c)", ncertRef: "Exemplar Q17", isCompetencyBased: true,
     strategyHint: "Mechanism mirrors phototropism — auxin moves AWAY from contact." },
 
@@ -175,7 +179,11 @@ export const CONTROL_COORDINATION_EXEMPLAR: CanonicalQuestion[] = [
     questionText: "When a person is suffering from severe cold, he or she cannot",
     options: ["differentiate the taste of an apple from that of an ice cream", "differentiate the smell of a perfume from that of an agarbatti", "differentiate red light from green light", "differentiate a hot object from a cold object"],
     answer: "differentiate the smell of a perfume from that of an agarbatti",
-    solutionSteps: ["A cold blocks the nose, affecting OLFACTORY receptors.", "So smell perception is impaired — cannot differentiate smells.", "Taste, sight, temperature receptors are unaffected by a cold."],
+    solutionSteps: [
+      "A cold blocks the nose, affecting OLFACTORY receptors.",
+      "So smell perception is impaired — cannot differentiate smells.",
+      "Red/green light and hot/cold objects are sensed by the eyes and the skin, which a cold does not affect. Answer: (B)",
+    ],
     finalAnswer: "(b)", ncertRef: "Exemplar Q24", isCompetencyBased: true,
     strategyHint: "Cold impairs olfactory receptors → loss of smell discrimination." },
 
@@ -388,7 +396,7 @@ export const CONTROL_COORDINATION_EXEMPLAR: CanonicalQuestion[] = [
 
   { id: "CTRL-EXMPLR-6-LA-009", subject: "Science", topicKey: "control-and-coordination", subtopic: "Synapse Direction", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Analysing",
     questionText: "Why is the flow of signals in a synapse from axonal end of one neuron to dendritic end of another neuron but not the reverse?",
-    answer: "Signal flow at the synapse is one-way because: (1) Neurotransmitter chemicals are stored ONLY at the axonal end (in synaptic vesicles) — not at the dendritic end; (2) Receptors for these neurotransmitters are present ONLY on the dendritic end of the next neuron — not on the axonal end; (3) The enzymes that release and break down neurotransmitters are arranged only one way. Therefore the chemical signal can travel only from axon terminal (pre-synaptic) → dendrite (post-synaptic), making the synapse unidirectional.",
+    answer: "Signal flow at the synapse is one-way because: (1) Neurotransmitter chemicals are stored ONLY at the axonal end (in synaptic vesicles) — not at the dendritic end; (2) Receptors for these neurotransmitters are present ONLY on the dendritic end of the next neuron — not on the axonal end. Therefore the chemical signal can travel only from axon terminal (pre-synaptic) → dendrite (post-synaptic), making the synapse unidirectional.",
     solutionSteps: ["[1 mark] Synaptic vesicles containing neurotransmitters are located ONLY at the axonal end.", "[1 mark] Neurotransmitter receptor proteins are located ONLY on the dendritic membrane of the next neuron.", "[1 mark] Hence chemicals can only be released from axonal end and only detected at dendritic end.", "[1 mark] Reverse flow impossible — no vesicles in dendrites, no receptors on axon terminals.", "[0.5 mark] This unidirectional flow ensures the signal travels in only one direction.", "[0.5 mark] It also prevents back-and-forth signals that would cause noise/confusion."],
     finalAnswer: "Synapse is unidirectional: vesicles are only in axonal end and receptors only on dendritic end — so reverse flow is impossible.",
     ncertRef: "Exemplar Q53", isCompetencyBased: true,
