@@ -119,8 +119,8 @@
    ]
   },
   "chemical-reactions-and-equations": {
-   "n": 502,
-   "sha256": "f3babe86f950251e461928d61c2281aae09f466fdf0d6268c88b9b77b7369254",
+   "n": 501,
+   "sha256": "37e39319139d97adbe251470657599f5ef07cb371d7a542a3a6a653cf1f41161",
    "head": [
     "BX-CHEM-E-063",
     "BX-CHEM-E-056",
@@ -137,8 +137,8 @@
    ]
   },
   "metals-and-non-metals": {
-   "n": 512,
-   "sha256": "27bb3c9649ccb4bd21588db683ffd8e1aaf50407db21ee8295f5ed469489c7cb",
+   "n": 511,
+   "sha256": "5fec1dc05480848c28837eef6c88370f640821d8d98d774127d9c4ef29708bc2",
    "head": [
     "BX-MNM-E-014",
     "SQP-S-2023-MNM-E-001",
@@ -356,7 +356,7 @@
   },
   "chemical-reactions-and-equations": {
    "n": 73,
-   "sha256": "28927ca81ac97d20741188148709cf87c3f3a4b2c8b284e79c3b58e4da336fa5",
+   "sha256": "6b4e7a7a860a6ab5d1b4f438161987266b1faba8677126b126d587ed2a354189",
    "head": [
     "Action of Heat on Ferrous Sulphate - Practical\tCBE-S-CHEM-D-001",
     "Assertion-Reasoning\tCR2-016,CR2-018,CR2-017",
@@ -373,8 +373,8 @@
    ]
   },
   "metals-and-non-metals": {
-   "n": 112,
-   "sha256": "169e7212fb7a88e9fabc7911d6746b0679c60a90dc4d13f848e6736ef774983d",
+   "n": 111,
+   "sha256": "f023706cea4092103b8f4b458c5a40fa52a55b578b39dfd7946f3701b2822eb7",
    "head": [
     "Acidic Oxides\tMETAL-EXMPLR-3-SA-021,METAL-NCERT-3-SA-006,METAL-NCERT-3-VSA-013",
     "Acids with Carbonates\tMETAL-NCERT-3-VSA-014",
