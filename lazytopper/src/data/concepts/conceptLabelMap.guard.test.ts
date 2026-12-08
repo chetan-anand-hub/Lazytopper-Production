@@ -96,6 +96,8 @@ const PAUSED_LABELS: ReadonlyArray<{ chapter: string; label: string }> = [
   // ledger bankFix/bankResidue1Ledger.ts). The PR that serves the row again drops the entry.
   { chapter: "electricity", label: "Case-Based — Parallel Circuit with Headlights and Sidelights" },
   { chapter: "life-processes", label: "Excretion — Urine and Urinary System (or Circulation — Arteries vs Veins)" },
+  // 8 Dec 2026 HELD-KEYS-2 (owner ruling): the label's only row, METAL-EXMPLR-3-MCQ-011, is withheld (two defensible options). A sound row under it drops this entry.
+  { chapter: "metals-and-non-metals", label: "Occurrence of Metals" },
 ];
 /** 19 Nov 2026 BANK-RETIRE-1: generic REVIEWED (unmapped) labels whose every row was a generated AI-pack row, now retired. They stay in conceptLabelMap.ts untouched
  *  and are allowed to be un-served ONLY here; the PR that serves a row again drops its entry. */
@@ -122,7 +124,8 @@ const MAX_REVIEWED_LABELS = 138; // 14 Oct SCI-BACKLOG-1 batch 4 (F): +2 reviewe
 // re-measured by runtime import on the merged tree: 9730 of 10565 = 0.92097 -> pin 0.9210 -> 0.9209.
 // 17 Oct OUR-ENV-NCERT-1 (#1233), merged on trunk 9172cc80: 15 NCERT Ch 13 Our Environment rows, all under mapped labels (9730 -> 9745):
 // re-measured by runtime import on the merged tree: 9745 of 10580 = 0.92108 -> pin 0.9209 -> 0.9210.
-const MIN_ROWS_WITH_CONCEPT_FRACTION = 0.9194;
+// 8 Dec 2026 HELD-KEYS-2: METAL-EXMPLR-3-MCQ-011 (mapped label "Occurrence of Metals") and CHEM-EXMPLR-1-MCQ-015 withheld; measured 0.91939 -> pin 0.9194 -> 0.9193.
+const MIN_ROWS_WITH_CONCEPT_FRACTION = 0.9193;
 
 const isChapterEchoSubtopic = echoFromShape;
 
