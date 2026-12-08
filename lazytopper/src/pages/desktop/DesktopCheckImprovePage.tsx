@@ -130,6 +130,8 @@ import {
   toSessionSubject,
 } from "../../services/checkImproveGradeService";
 import ResultsScorecard from "../../components/results/ResultsScorecard";
+import SubjectScopeNotice, { scopeSplit } from "../../components/checkimprove/SubjectScopeNotice";
+import { SUBJECTS_PHRASE } from "../../config/subjectScope";
 import LockedDetailLazy from "../../components/results/LockedDetailLazy";
 import { useDetailLock } from "../../components/results/useDetailLock";
 import { StepAnnotation } from "../../components/results/StepAnnotation";
@@ -1781,8 +1783,14 @@ const DesktopCheckImprovePageInner: React.FC<{
   // Grade only after the question has been read + confirmed AND an answer exists.
   // Multi-question grading REQUIRES an uploaded answer sheet (image or PDF) — the
   // whole-paper grader reads the answers from that one upload.
+  // SUBJECT-SCOPE-1 — the read placed EVERY question in a subject LazyTopper does not check (one
+  // question, or a whole paper): nothing is graded (no grade request, so nothing charged or recorded).
+  // A mixed paper grades: its other-subject rows are sent flagged and come back "Not checked", uncharged.
+  const scope = scopeSplit(detectedQuestions);
+  const scopeBlocked = Boolean(confirmed) && scope.allOutOfScope;
   const canGradeConfirmed =
     Boolean(confirmed) &&
+    !scopeBlocked &&
     (isMultiQuestion ? Boolean(imageBase64) : hasAnswer && singleQuestionText.length > 0) &&
     status !== "loading";
   // AC-TYPED-1: an unread question no longer blocks Grade - the tap reads it first (see handleGradeTap).
@@ -1798,7 +1806,9 @@ const DesktopCheckImprovePageInner: React.FC<{
   const [gradeAfterRead, setGradeAfterRead] = useState(false);
   const gradeHintText = gradeEnabled
     ? null
-    : gradeHint({
+    : scopeBlocked
+      ? `Only ${SUBJECTS_PHRASE} answers can be checked for now.`
+      : gradeHint({
         confirmed: Boolean(confirmed),
         hasQuestion,
         hasAnswer,
@@ -2291,6 +2301,7 @@ const DesktopCheckImprovePageInner: React.FC<{
         notAttemptedCount: ws.results.filter((g) => isQuestionNotAttempted(g)).length,
         mismatchCount: ws.results.filter((g) => gradeStateOf(g) === "answer-mismatch").length,
         notGradedCount: pendingBreakdown(ws.results, ws.pendingCount).notGraded,
+        outOfScopeCount: pendingBreakdown(ws.results, ws.pendingCount).outOfScope,
         pendingCount: ws.pendingCount,
       }),
     };
@@ -2334,6 +2345,7 @@ const DesktopCheckImprovePageInner: React.FC<{
         notAttemptedCount: ws.results.filter((g) => isQuestionNotAttempted(g)).length,
         mismatchCount: ws.results.filter((g) => gradeStateOf(g) === "answer-mismatch").length,
         notGradedCount: pendingBreakdown(ws.results, ws.pendingCount).notGraded,
+        outOfScopeCount: pendingBreakdown(ws.results, ws.pendingCount).outOfScope,
         pendingCount: ws.pendingCount,
       }),
     };
@@ -2644,6 +2656,8 @@ const DesktopCheckImprovePageInner: React.FC<{
           // request shape is fixed (spec §1). [FU-B15-FREECHECK-V2]
           // MCQ-KEY-TRUST-1 — with its source: a "derived" key never overrides the grader's verdict.
           ...detectedKeyFields(q, Boolean(freeCallOpts)),
+          // SUBJECT-SCOPE-1 — another subject: the server does not grade it (notGraded "outOfScope", uncharged).
+          ...(q.outOfScope === true ? { outOfScope: true } : {}),
         })),
         imageBase64: imageBase64 ?? "",
         imageMimeType: imageMime,
@@ -2941,7 +2955,8 @@ const DesktopCheckImprovePageInner: React.FC<{
     if (!canGrade || !confirmed) return;
     // FAIR-USE-UI-1 (UI2): fewer checks left than questions -> ask first; none left ->
     // the limit panel, and nothing is sent. Reads the snapshot already on the page.
-    const plan = fairUse.planGrade(isMultiQuestion && detectedQuestions ? detectedQuestions.length : 1);
+    // SUBJECT-SCOPE-1 — a question from another subject is never graded or charged, so it is not counted.
+    const plan = fairUse.planGrade(isMultiQuestion && detectedQuestions ? detectedQuestions.filter((q) => q.outOfScope !== true).length : 1);
     if (plan.action === "blocked") {
       fairUse.showLimit(plan.limit);
       return;
@@ -3799,9 +3814,13 @@ const DesktopCheckImprovePageInner: React.FC<{
                 </div>
               )}
 
+              {/* SUBJECT-SCOPE-1 — every question read is from another subject: the honest message, and
+                  no Detected chip (nothing will be graded). */}
+              {confirmed && scopeBlocked && <SubjectScopeNotice questions={detectedQuestions} />}
+
               {/* Multi-question summary chip — N questions detected; grade the whole
                   paper. Replaces the single-question correctable chip in this mode. */}
-              {confirmed && isMultiQuestion && detectedQuestions && (
+              {confirmed && isMultiQuestion && detectedQuestions && !scopeBlocked && (
                 <div
                   style={{
                     background: MUTED_BG,
@@ -3820,6 +3839,8 @@ const DesktopCheckImprovePageInner: React.FC<{
                   />
                   {/* GRADE-MARKS-1 — each question's marks, editable before grading; guesses flagged. */}
                   <PaperMarksEditor questions={detectedQuestions} onMarksChange={correctPaperMarks} />
+                  {/* SUBJECT-SCOPE-1 — a mixed paper names its other-subject questions (not checked, not charged). */}
+                  <SubjectScopeNotice questions={detectedQuestions} />
                   <div style={{ fontSize: 12, color: TEXT_MUTED, marginTop: 4 }}>
                     Upload your answer sheet (image or PDF) below to grade all {detectedQuestions.length}.
                   </div>
@@ -3827,7 +3848,7 @@ const DesktopCheckImprovePageInner: React.FC<{
               )}
 
               {/* Confirmation chip — the detected values, always visible + correctable */}
-              {confirmed && !isMultiQuestion && (
+              {confirmed && !isMultiQuestion && !scopeBlocked && (
                 <div
                   style={{
                     background: MUTED_BG,

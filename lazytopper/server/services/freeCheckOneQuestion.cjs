@@ -30,9 +30,10 @@ function isDisabled(env = process.env) {
   return v === '1' || v === 'true' || v === 'on' || v === 'yes';
 }
 
-/** The first question, in the body's own order, that the handler would keep (qNumber > 0 and text). */
+/** The first question, in the body's own order, that the handler would keep (qNumber > 0 and text) — and,
+ *  SUBJECT-SCOPE-1, would GRADE: a row flagged `outOfScope` (another subject) is never the one picked. */
 function firstGradableIndex(questions) {
-  const i = questions.findIndex((q) => q && Number(q.qNumber) > 0 && String(q.questionText || '').trim());
+  const i = questions.findIndex((q) => q && Number(q.qNumber) > 0 && String(q.questionText || '').trim() && q.outOfScope !== true);
   return i < 0 ? 0 : i;
 }
 

@@ -20,6 +20,8 @@
 //     only to a client that sends `acceptsV2: true` on the detect request (G2 pins the
 //     legacy detect shape).
 
+const SS = require('./subjectScope.cjs');
+
 /* ── prompt rules ───────────────────────────────────────────────────────── */
 
 const DETECT_FENCE_KIND = 'QUESTION';
@@ -40,6 +42,9 @@ const DETECT_SUBPART_RULE =
 
 const DETECT_PER_QUESTION_RULE =
   '- For EACH question in "questions" also give "subject" ("Maths" or "Science" — for THAT question; a paper may mix both) and "chapter" (the canonical topic key from the list above that fits THAT question, or null if none clearly fits). Never invent a key. Choose the chapter by what the question ASKS the student to show, not by a word it shares with another chapter: naming the TYPE of a reaction, or balancing an equation as the point of the question, is chemical-reactions-and-equations; how a metal or non-metal BEHAVES — its reaction with an acid, water or oxygen, the product formed, the test for the gas evolved — is metals-and-non-metals.\n';
+
+/** SUBJECT-SCOPE-1 · the per-question rule with "Other: <subject>" allowed (scope on). */
+const DETECT_PER_QUESTION_RULE_SCOPED = SS.scopedPerQuestionRule(DETECT_PER_QUESTION_RULE);
 
 function textLayerBlock(text, nonce, fence) {
   return 'THE PDF\'S TEXT LAYER (read from the file itself, not from its image): these are the exact printed characters of the document. Copy each question\'s text from HERE, symbol for symbol; use the image only for layout and anything the text layer does not contain.\n' +
@@ -327,7 +332,9 @@ const LATER_SUBPART = /^\s*\(?\s*(ii|iii|iv|v|vi|b|c|d|e)\s*[).]/i;
  * ({questionNumber, questionText, marks, marksSource, objective, answer}); `acceptsV2` adds
  * {questionId, subject, chapter} and reports a mark that fell back as marksSource "fallback".
  * @param {Array} rawQuestions  parsed.questions
- * @param {{ detectedMarks: number, acceptsV2?: boolean, vocabulary?: Array<{slug,subject}>, sources?: string[] }} o
+ * SUBJECT-SCOPE-1 · `subjectScope: true` adds {outOfScope: true, otherSubject?} to a question the model
+ * named as another subject ("Other: History"); an in-scope question is unchanged.
+ * @param {{ detectedMarks: number, acceptsV2?: boolean, vocabulary?: Array<{slug,subject}>, sources?: string[], subjectScope?: boolean }} o
  */
 function normaliseDetectedQuestions(rawQuestions, o) {
   const vocab = new Map((Array.isArray(o.vocabulary) ? o.vocabulary : []).map((t) => [String(t.slug), String(t.subject || '')]));
@@ -444,12 +451,22 @@ function normaliseDetectedQuestions(rawQuestions, o) {
       // for the route's single-question mirror; non-enumerable, so never in the response body
       Object.defineProperty(out, '_printedOptions', { value: true, enumerable: false });
     }
+    // SUBJECT-SCOPE-1 · a question the model says is from ANOTHER subject ("Other: History") is flagged
+    // out of scope — on every read (the client decides not to grade it), with the subject it named when
+    // clear. Additive: an in-scope question carries no new field, so the legacy shape is unchanged.
+    // Off (SUBJECT_SCOPE_DISABLED=1 → the route passes no `subjectScope`): nothing here runs.
+    const scope = o.subjectScope === true ? SS.readDetectedSubject(e.subject) : null;
+    if (scope && scope.outOfScope) {
+      out.outOfScope = true;
+      if (scope.otherSubject) out.otherSubject = scope.otherSubject;
+    }
     if (o.acceptsV2 === true) {
-      const chapter = e.chapter != null && vocab.has(String(e.chapter).trim()) ? String(e.chapter).trim() : null;
+      const chapter = scope && scope.outOfScope ? null
+        : e.chapter != null && vocab.has(String(e.chapter).trim()) ? String(e.chapter).trim() : null;
       const subj = chapter ? vocab.get(chapter) : String(e.subject || '');
       Object.assign(out, {
         questionId: 'q' + (i + 1),
-        subject: /sci/i.test(subj) ? 'Science' : /math/i.test(subj) ? 'Maths' : null,
+        subject: scope && scope.outOfScope ? null : /sci/i.test(subj) ? 'Science' : /math/i.test(subj) ? 'Maths' : null,
         chapter,
       });
       if (!inRange && !(bySection && bySection[i].marks !== null)) out.marksSource = 'fallback';
@@ -695,6 +712,7 @@ module.exports = {
   DETECT_SYMBOL_RULE,
   DETECT_SUBPART_RULE,
   DETECT_PER_QUESTION_RULE,
+  DETECT_PER_QUESTION_RULE_SCOPED,
   DETECT_RETRY_WINDOW_MS,
   DETECT_STREAM_DEADLINE_MS,
   detectFencePrompt,
