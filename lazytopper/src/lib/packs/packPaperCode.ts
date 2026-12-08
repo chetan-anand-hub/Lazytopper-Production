@@ -23,6 +23,11 @@ const letter = (s: PackSubject | null): "M" | "S" => (s === "science" ? "S" : "M
  * grading against that saved copy under the OLD code, and a re-download of the corrected paper must not overwrite it. Each of these
  * therefore prints `<old code>-V2` (same characters as every other pack code, so every consumer that treats a code as an opaque
  * id accepts it; `-V2` cannot collide with a WS-/CT-/FM-/PK- code). Every other paper keeps its code for good.
+ *
+ * KEY-ONLY CORRECTIONS THAT KEEP THEIR CODE (HELD-KEYS-1, 8 Dec 2026, owner authorisation to correct held bank keys):
+ * PK-S-LP-WS (LIFE-NCERT-5-VSA-006: amylase gives simple sugar, not glucose; pepsin/trypsin digest proteins, finally to amino acids) and
+ * PK-S-CRAE-WS (CHEM-EXMPLR-1-SA-011: part (c) written without the contradictory I₂(s) state symbol). Same question ids, stems, options
+ * and order; only the stored answer text changed, and the old text was wrong. Keeping the code lets a re-download replace the wrong key.
  */
 export const REVISED_PACK_PAPER_CODES: ReadonlyMap<string, string> = new Map([
   ["PK-M-PO-WS", "PK-M-PO-WS-V2"],
@@ -38,7 +43,10 @@ export const REVISED_PACK_PAPER_CODES: ReadonlyMap<string, string> = new Map([
   ["PK-S-CRAE-CT2", "PK-S-CRAE-CT2-V2"],
   ["PK-S-ABAS-CT2", "PK-S-ABAS-CT2-V2"],
   ["PK-S-MANM-CT1", "PK-S-MANM-CT1-V2"],
-  ["PK-S-MANM-WS", "PK-S-MANM-WS-V2"],
+  // HELD-KEYS-2 (owner ruling 8 Dec 2026 23:07 IST, "drop them if they are wrong"): the Worksheet's Q3, METAL-EXMPLR-3-MCQ-011, has two defensible
+  // options (NCERT 2026-27 §3.4 names copper as found free, so (i) and (ii) is as right as (ii) and (iv)); it is swapped in place for METAL-NCERT-3-MCQ-001
+  // (same chapter, Section A, 1-mark MCQ; ledger "publish"). Buyers holding the -V2 PDF keep grading against their saved copy under -V2.
+  ["PK-S-MANM-WS", "PK-S-MANM-WS-V3"],
   ["PK-S-ELE-CT2", "PK-S-ELE-CT2-V2"],
   ["PK-M-SV-CBQ2", "PK-M-SV-CBQ2-V2"],
   ["PK-M-SV-CBQ3", "PK-M-SV-CBQ3-V2"],

@@ -56,8 +56,8 @@ export const CHEM_REACTIONS_EXEMPLAR: CanonicalQuestion[] = [
     ],
     answer: "(i) and (iii)",
     solutionSteps: [
-      "Check redox: N in NH₃ is −3, becomes +2 in NO → N is oxidised. O in O₂ is 0, becomes −2 in H₂O/NO → O is reduced. Yes, it is a redox reaction. (iii) is true.",
-      "Check displacement: oxygen displaces hydrogen from ammonia — the H originally bonded to N is replaced and ends up in H₂O. NCERT classifies this as a displacement-type redox. (i) is true.",
+      "Check redox: NH₃ gains oxygen (its N ends up in NO) and loses hydrogen → oxidised; O₂ gains hydrogen (forms H₂O) → reduced. So it is a redox reaction. (iii) is true.",
+      "Check displacement: in NH₃ the nitrogen is combined with hydrogen; in the products oxygen has taken the place of hydrogen with nitrogen (NO), and the hydrogen ends up in H₂O. The NCERT Exemplar treats this as a displacement reaction. (i) is true.",
       "Not combination (multiple products), not neutralisation (no acid+base→salt+water).",
       "Answer: (c) (i) and (iii).",
     ],
@@ -206,7 +206,7 @@ export const CHEM_REACTIONS_EXEMPLAR: CanonicalQuestion[] = [
       "(i) Pb displaces Cu from CuCl₂ — single displacement, not double.",
       "(ii) Na₂SO₄ and BaCl₂ exchange ions (Na⁺ pairs with Cl⁻; Ba²⁺ pairs with SO₄²⁻) → double displacement ✓ (BaSO₄ precipitates).",
       "(iii) Combination reaction (C + O₂ → CO₂).",
-      "(iv) Combustion of methane (combination + redox).",
+      "(iv) Combustion of methane: CH₄ burns in oxygen (it gains oxygen) — no exchange of ions, so not double displacement.",
       "Only (ii) is a double displacement reaction. Answer: (b).",
     ],
     finalAnswer: "(ii) only — option (b)",
@@ -596,13 +596,13 @@ export const CHEM_REACTIONS_EXEMPLAR: CanonicalQuestion[] = [
     questionText:
       "Identify the reducing agent in the following reactions:\n(a) 4NH₃ + 5O₂ → 4NO + 6H₂O\n(b) H₂O + F₂ → HF + HOF\n(c) Fe₂O₃ + 3CO → 2Fe + 3CO₂\n(d) 2H₂ + O₂ → 2H₂O",
     answer:
-      "(a) NH₃ is the reducing agent (it loses H / gets oxidised, donating electrons to O₂).\n(b) H₂O is the reducing agent (loses H to form HOF and HF).\n(c) CO is the reducing agent (loses electrons, gets oxidised to CO₂; reduces Fe₂O₃ to Fe).\n(d) H₂ is the reducing agent (gets oxidised, loses electrons to O₂).",
+      "(a) NH₃ is the reducing agent (it loses hydrogen and gains oxygen — it gets oxidised).\n(b) H₂O is the reducing agent (it loses hydrogen and gets oxidised, while F₂ gains hydrogen and is reduced).\n(c) CO is the reducing agent (it gains oxygen and is oxidised to CO₂; it reduces Fe₂O₃ to Fe).\n(d) H₂ is the reducing agent (it gains oxygen and is oxidised to H₂O).",
     solutionSteps: [
-      "[1 mark] Reducing agent = substance that gets oxidised (loses H, gains O, or loses electrons) and thereby reduces another species.",
-      "[0.5 mark] (a) N in NH₃ goes from −3 to +2 (oxidised) → NH₃ is reducing agent; O₂ is oxidising agent.",
-      "[0.5 mark] (b) H in H₂O goes from +1 to … in HF/HOF the H is still +1 but O₂⁻ becomes O in HOF (0). Looking at electrons donated → H₂O reduces F₂.",
-      "[0.5 mark] (c) C in CO is +2; in CO₂ is +4 (oxidised). So CO is reducing agent; Fe₂O₃ is oxidising agent (Fe³⁺ → Fe⁰).",
-      "[0.5 mark] (d) H in H₂ is 0; in H₂O is +1 (oxidised). H₂ is reducing agent; O₂ is oxidising agent.",
+      "[1 mark] Reducing agent = the substance that gets oxidised (gains oxygen or loses hydrogen) and so reduces the other substance.",
+      "[0.5 mark] (a) NH₃ loses hydrogen and gains oxygen (its N ends up in NO) → oxidised; O₂ gains hydrogen (forms H₂O) → reduced. NH₃ is the reducing agent.",
+      "[0.5 mark] (b) H₂O loses hydrogen (its O ends up in HOF), so H₂O is oxidised; F₂ gains hydrogen (forms HF), so F₂ is reduced. Hence H₂O is the reducing agent.",
+      "[0.5 mark] (c) CO gains oxygen (→ CO₂) → oxidised; Fe₂O₃ loses oxygen (→ Fe) → reduced. CO is the reducing agent.",
+      "[0.5 mark] (d) H₂ gains oxygen (→ H₂O) → oxidised; O₂ is reduced. H₂ is the reducing agent.",
     ],
     finalAnswer:
       "(a) NH₃ (b) H₂O (c) CO (d) H₂",
@@ -696,12 +696,12 @@ export const CHEM_REACTIONS_EXEMPLAR: CanonicalQuestion[] = [
     questionText:
       "Write the balanced chemical equations for the following reactions and identify the type of reaction in each case.\n(a) Nitrogen gas is treated with hydrogen gas in the presence of a catalyst at 773 K to form ammonia gas.\n(b) Sodium hydroxide solution is treated with acetic acid to form sodium acetate and water.\n(c) Ethanol is warmed with ethanoic acid to form ethyl acetate in the presence of concentrated H₂SO₄.\n(d) Ethene is burnt in the presence of oxygen to form carbon dioxide, water and releases heat and light.",
     answer:
-      "(a) N₂(g) + 3H₂(g) --(773K, cat.)--> 2NH₃(g) — combination reaction.\n(b) NaOH(aq) + CH₃COOH(aq) → CH₃COONa(aq) + H₂O(l) — neutralisation / double displacement.\n(c) C₂H₅OH + CH₃COOH --(conc. H₂SO₄)--> CH₃COOC₂H₅ + H₂O — substitution (esterification, a combination-with-elimination).\n(d) C₂H₄(g) + 3O₂(g) → 2CO₂(g) + 2H₂O(g) + heat + light — combustion (combination / oxidation).",
+      "(a) N₂(g) + 3H₂(g) --(773K, cat.)--> 2NH₃(g) — combination reaction.\n(b) NaOH(aq) + CH₃COOH(aq) → CH₃COONa(aq) + H₂O(l) — neutralisation / double displacement.\n(c) C₂H₅OH + CH₃COOH --(conc. H₂SO₄)--> CH₃COOC₂H₅ + H₂O — esterification.\n(d) C₂H₄(g) + 3O₂(g) → 2CO₂(g) + 2H₂O(g) + heat + light — combustion (oxidation).",
     solutionSteps: [
       "[1 mark] (a) N: LHS=2, RHS in NH₃=1 → put 2 NH₃. H: RHS=6 → put 3 H₂. Two elements combine to give one product → combination reaction.",
       "[0.5 mark] (b) Already balanced. An acid (CH₃COOH) and a base (NaOH) react to give a salt + water → neutralisation, which is a special double displacement.",
-      "[0.5 mark] (c) Esterification: ethanol + ethanoic acid → ester + water. Carbon and oxygen balanced as written; H 6+4=4+6+2? Let's check: LHS H = 6(EtOH)+4(acid)=10; RHS H = 8(ester)+2(water)=10 ✓. Type: substitution-elimination (forms ester).",
-      "[1 mark] (d) Burn ethene: C₂H₄ + O₂ → CO₂ + H₂O. C: LHS=2 → put 2 CO₂. H: LHS=4 → put 2 H₂O. O: RHS=4+2=6 → put 3 O₂ on LHS. Type: combustion (a redox combination reaction).",
+      "[0.5 mark] (c) C₂H₅OH + CH₃COOH → CH₃COOC₂H₅ + H₂O (conc. H₂SO₄). Check: C 2 + 2 = 4; H 6 + 4 = 10 = 8 + 2; O 1 + 2 = 3 = 2 + 1 ✓. Type: esterification (acid + alcohol → ester + water).",
+      "[1 mark] (d) Burn ethene: C₂H₄ + O₂ → CO₂ + H₂O. C: LHS=2 → put 2 CO₂. H: LHS=4 → put 2 H₂O. O: RHS=4+2=6 → put 3 O₂ on LHS. Type: combustion (oxidation) reaction.",
     ],
     finalAnswer:
       "(a) N₂+3H₂→2NH₃ — combination. (b) NaOH+CH₃COOH→CH₃COONa+H₂O — neutralisation. (c) C₂H₅OH+CH₃COOH→CH₃COOC₂H₅+H₂O — esterification. (d) C₂H₄+3O₂→2CO₂+2H₂O — combustion.",
@@ -725,7 +725,7 @@ export const CHEM_REACTIONS_EXEMPLAR: CanonicalQuestion[] = [
     solutionSteps: [
       "[1 mark] (a) Mg: in Mg₃N₂ has 3, so put 3 Mg on LHS. N: in N₂ has 2, matches N₂ in Mg₃N₂. Two elements combine to give one product → combination.",
       "[1 mark] (b) Cl₂ + KI → KCl + I₂. K: 1=1, so put 2 KI and 2 KCl to match Cl 2 and I 2 (RHS I₂). Cl is more reactive than I → displaces I from KI → displacement reaction.",
-      "[1 mark] (c) Ethanol + O₂ → CO₂ + H₂O. C: LHS=2 → put 2 CO₂. H: LHS=6 → put 3 H₂O. O: RHS=4+3=7; LHS O in C₂H₅OH=1; remaining 6 must come from O₂ → put 3 O₂. Type: combustion (a redox combination releasing heat).",
+      "[1 mark] (c) Ethanol + O₂ → CO₂ + H₂O. C: LHS=2 → put 2 CO₂. H: LHS=6 → put 3 H₂O. O: RHS=4+3=7; LHS O in C₂H₅OH=1; remaining 6 must come from O₂ → put 3 O₂. Type: combustion (oxidation) reaction, releasing heat.",
     ],
     finalAnswer:
       "(a) 3Mg+N₂→Mg₃N₂ — combination. (b) Cl₂+2KI→2KCl+I₂ — displacement. (c) C₂H₅OH+3O₂→2CO₂+3H₂O — combustion.",
@@ -745,15 +745,15 @@ export const CHEM_REACTIONS_EXEMPLAR: CanonicalQuestion[] = [
     questionText:
       "Complete the missing components / variables given as x and y in the following reactions.\n(a) Pb(NO₃)₂(aq) + 2KI(aq) → PbI₂(x) + 2KNO₃(y)\n(b) Cu(s) + 2AgNO₃(aq) → Cu(NO₃)₂(aq) + x(s)\n(c) Zn(s) + H₂SO₄(aq) → ZnSO₄(x) + H₂(y)\n(d) CaCO₃(s) --x--> CaO(s) + CO₂(g)",
     answer:
-      "(a) x = s (PbI₂ is an insoluble yellow precipitate); y = aq (KNO₃ remains in solution).\n(b) x = Ag (silver, deposited as solid).\n(c) x = aq (ZnSO₄ is soluble); y = g (H₂ released as gas).\n(d) x = Heat (Δ) — thermal decomposition condition.",
+      "(a) x = s (PbI₂ is an insoluble yellow precipitate); y = aq (KNO₃ remains in solution).\n(b) x = 2Ag (silver, deposited as solid; 2 Ag balance the 2 Ag in 2AgNO₃).\n(c) x = aq (ZnSO₄ is soluble); y = g (H₂ released as gas).\n(d) x = Heat (Δ) — thermal decomposition condition.",
     solutionSteps: [
       "[1 mark] (a) PbI₂ is insoluble in water → state symbol is (s); the precipitate is bright yellow. KNO₃ is soluble → (aq).",
-      "[0.5 mark] (b) Cu displaces Ag from AgNO₃. The silver formed is a solid metal → x = Ag(s).",
+      "[0.5 mark] (b) Cu displaces Ag from AgNO₃. 2AgNO₃ has 2 Ag, so the solid silver formed is x = 2Ag(s).",
       "[0.5 mark] (c) ZnSO₄ is soluble → (aq). H₂ is liberated as gas (bubbles) → (g).",
       "[1 mark] (d) The arrow with x represents the condition. Heating limestone is required to decompose CaCO₃ — x = Heat (Δ).",
     ],
     finalAnswer:
-      "(a) x=s, y=aq. (b) x=Ag. (c) x=aq, y=g. (d) x=Heat (Δ).",
+      "(a) x=s, y=aq. (b) x=2Ag. (c) x=aq, y=g. (d) x=Heat (Δ).",
     ncertRef: "Exemplar Ex 1.2 Q21 (SA)",
     isCompetencyBased: false,
   },
@@ -796,11 +796,11 @@ export const CHEM_REACTIONS_EXEMPLAR: CanonicalQuestion[] = [
     questionText:
       "Write the balanced chemical equations for the following reactions:\n(a) Sodium carbonate on reaction with hydrochloric acid in equal molar concentrations gives sodium chloride and sodium hydrogencarbonate.\n(b) Sodium hydrogencarbonate on reaction with hydrochloric acid gives sodium chloride, water and liberates carbon dioxide.\n(c) Copper sulphate on treatment with potassium iodide precipitates cuprous iodide (Cu₂I₂), liberates iodine gas and also forms potassium sulphate.",
     answer:
-      "(a) Na₂CO₃(aq) + HCl(aq) → NaCl(aq) + NaHCO₃(aq) — 1:1 molar ratio gives partial neutralisation.\n(b) NaHCO₃(aq) + HCl(aq) → NaCl(aq) + H₂O(l) + CO₂(g).\n(c) 2CuSO₄(aq) + 4KI(aq) → Cu₂I₂(s) + I₂(s) + 2K₂SO₄(aq).",
+      "(a) Na₂CO₃(aq) + HCl(aq) → NaCl(aq) + NaHCO₃(aq).\n(b) NaHCO₃(aq) + HCl(aq) → NaCl(aq) + H₂O(l) + CO₂(g).\n(c) 2CuSO₄ + 4KI → Cu₂I₂ + I₂ + 2K₂SO₄.",
     solutionSteps: [
-      "[1 mark] (a) With 1:1 mole ratio, only one H from H₂CO₃ is exchanged: Na 2 LHS → 1 in NaCl + 1 in NaHCO₃ = 2 ✓. Cl 1=1 ✓. HCO₃: 1 formed from CO₃ + H ✓. Balanced as written.",
-      "[1 mark] (b) NaHCO₃ + HCl → NaCl + H₂CO₃; H₂CO₃ decomposes to H₂O + CO₂. Net: NaHCO₃ + HCl → NaCl + H₂O + CO₂. Na 1=1, H 1+1=2, C 1=1, O 3=3, Cl 1=1 ✓.",
-      "[1 mark] (c) Cu²⁺ is reduced to Cu⁺ (in Cu₂I₂); I⁻ is oxidised to I₂. Balance: 2 Cu (for Cu₂I₂); 4 I needed → 4 KI; 2 K₂SO₄ on RHS gives 4 K; 2 SO₄ on LHS = 2 on RHS ✓. Half of the I⁻ goes to Cu₂I₂ (2 I), half becomes I₂ (2 I) → balanced.",
+      "[1 mark] (a) Na₂CO₃ + HCl → NaCl + NaHCO₃ (equal amounts). Na 2 = 1 + 1 ✓; Cl 1 = 1 ✓; H 1 = 1 ✓; C 1 = 1 ✓; O 3 = 3 ✓. Balanced as written.",
+      "[1 mark] (b) NaHCO₃ + HCl → NaCl + H₂O + CO₂. Na 1 = 1; H 1 + 1 = 2; C 1 = 1; O: LHS 3, RHS 1 + 2 = 3; Cl 1 = 1 ✓.",
+      "[1 mark] (c) Cu₂I₂ needs 2 Cu → 2CuSO₄; Cu₂I₂ and I₂ together need 4 I → 4KI; 4 K → 2K₂SO₄; SO₄: 2 = 2 ✓. 2CuSO₄ + 4KI → Cu₂I₂ + I₂ + 2K₂SO₄.",
     ],
     finalAnswer:
       "(a) Na₂CO₃+HCl→NaCl+NaHCO₃. (b) NaHCO₃+HCl→NaCl+H₂O+CO₂. (c) 2CuSO₄+4KI→Cu₂I₂+I₂+2K₂SO₄.",
@@ -869,11 +869,11 @@ export const CHEM_REACTIONS_EXEMPLAR: CanonicalQuestion[] = [
     questionText:
       "Which among the following are physical or chemical changes?\n(a) Evaporation of petrol\n(b) Burning of Liquefied Petroleum Gas (LPG)\n(c) Heating of an iron rod to red hot.\n(d) Curdling of milk\n(e) Sublimation of solid ammonium chloride",
     answer:
-      "(a) Physical — only state changes (liquid → vapour), petrol molecules unchanged.\n(b) Chemical — LPG burns: hydrocarbon + O₂ → CO₂ + H₂O + heat. New substances formed.\n(c) Physical — heating iron changes its temperature/colour but no new substance forms (assuming no air access to cause oxidation).\n(d) Chemical — milk proteins denature; lactose converts to lactic acid (by bacteria). Irreversible; new substances formed.\n(e) Physical — NH₄Cl sublimes (solid → gas directly), molecules unchanged.",
+      "(a) Physical — only state changes (liquid → vapour), petrol molecules unchanged.\n(b) Chemical — LPG burns in oxygen to form carbon dioxide and water, releasing heat. New substances formed.\n(c) Physical — heating iron changes its temperature/colour but no new substance forms (assuming no air access to cause oxidation).\n(d) Chemical — milk proteins denature; lactose converts to lactic acid (by bacteria). Irreversible; new substances formed.\n(e) Physical — NH₄Cl sublimes (solid → gas directly), molecules unchanged.",
     solutionSteps: [
       "[0.5 mark] A physical change alters only state/form/appearance with no new substance formed and is usually reversible. A chemical change forms new substances and is usually irreversible, often with heat / light / colour / gas changes.",
       "[0.5 mark] (a) Evaporation: petrol stays petrol (just in gaseous form) → physical.",
-      "[0.5 mark] (b) Burning of LPG: butane (C₄H₁₀) + O₂ → CO₂ + H₂O → chemical change.",
+      "[0.5 mark] (b) Burning of LPG: the gas reacts with oxygen to form carbon dioxide and water, releasing heat → new substances → chemical change.",
       "[0.5 mark] (c) Red-hot iron: changes temperature and colour but the iron itself is still iron → physical.",
       "[0.5 mark] (d) Curdling: lactic acid bacteria convert milk sugar (lactose) to lactic acid; casein denatures and forms curd → new substances, chemical change.",
       "[0.5 mark] (e) Sublimation of NH₄Cl: solid → gas directly; the substance is still NH₄Cl → physical.",
@@ -947,15 +947,15 @@ export const CHEM_REACTIONS_EXEMPLAR: CanonicalQuestion[] = [
     questionText:
       "Write a balanced chemical equation for each of the following reactions and also classify them.\n(a) Lead acetate solution is treated with dilute hydrochloric acid to form lead chloride and acetic acid solution.\n(b) A piece of sodium metal is added to absolute ethanol to form sodium ethoxide and hydrogen gas.\n(c) Iron(III) oxide on heating with carbon monoxide gas reacts to form solid iron and liberates carbon dioxide gas.\n(d) Hydrogen sulphide gas reacts with oxygen gas to form solid sulphur and liquid water.",
     answer:
-      "(a) Pb(CH₃COO)₂(aq) + 2HCl(aq) → PbCl₂(s) + 2CH₃COOH(aq) — double displacement.\n(b) 2Na(s) + 2C₂H₅OH(l) → 2C₂H₅ONa + H₂(g) — displacement (Na displaces H of alcohol).\n(c) Fe₂O₃(s) + 3CO(g) → 2Fe(s) + 3CO₂(g) — displacement / redox.\n(d) 2H₂S(g) + O₂(g) → 2S(s) + 2H₂O(l) — combination / oxidation.",
+      "(a) Pb(CH₃COO)₂(aq) + 2HCl(aq) → PbCl₂(s) + 2CH₃COOH(aq) — double displacement.\n(b) 2Na(s) + 2C₂H₅OH(l) → 2C₂H₅ONa + H₂(g) — displacement (Na displaces H of alcohol).\n(c) Fe₂O₃(s) + 3CO(g) → 2Fe(s) + 3CO₂(g) — redox (Fe₂O₃ is reduced, CO is oxidised).\n(d) 2H₂S(g) + O₂(g) → 2S(s) + 2H₂O(l) — redox (H₂S is oxidised to S, O₂ is reduced to H₂O).",
     solutionSteps: [
       "[1 mark] (a) Acetate (CH₃COO) and Cl exchange — double displacement. Balance: Pb 1=1; CH₃COO 2 on LHS → 2 CH₃COOH on RHS; Cl 2 LHS → 2 in PbCl₂; H 2 LHS → 2 RHS ✓.",
       "[0.5 mark] (b) Na replaces the active H of ethanol: 2Na + 2C₂H₅OH → 2C₂H₅ONa + H₂. Na 2=2; C 4=4; H 12=10+2 ✓.",
-      "[0.5 mark] (c) CO reduces Fe₂O₃ to Fe; CO is oxidised to CO₂. Balance: Fe 2 in Fe₂O₃ → put 2 Fe on RHS. O: LHS=3(in Fe₂O₃)+3(in 3CO)=6; RHS=6 (in 3CO₂). C 3=3 ✓.",
-      "[1 mark] (d) Partial oxidation of H₂S: H balance gives 2 H₂S → 2 H₂O; S: LHS=2 → 2 S on RHS; O: LHS=2, RHS=2 ✓. This is a combination reaction with simultaneous redox (S in H₂S is -2 → 0 in S; O is 0 → -2 in H₂O).",
+      "[0.5 mark] (c) CO takes oxygen from Fe₂O₃: Fe₂O₃ loses oxygen (reduced to Fe), CO gains oxygen (oxidised to CO₂) → redox reaction. Balance: Fe 2 in Fe₂O₃ → put 2 Fe on RHS. O: LHS=3(in Fe₂O₃)+3(in 3CO)=6; RHS=6 (in 3CO₂). C 3=3 ✓.",
+      "[1 mark] (d) H₂S loses hydrogen (oxidised to S) and O₂ gains hydrogen (reduced to H₂O) → redox reaction. Balance: H gives 2 H₂S → 2 H₂O; S: LHS=2 → 2 S on RHS; O: LHS=2, RHS=2 ✓.",
     ],
     finalAnswer:
-      "(a) Pb(CH₃COO)₂+2HCl→PbCl₂+2CH₃COOH — double displacement. (b) 2Na+2C₂H₅OH→2C₂H₅ONa+H₂ — displacement. (c) Fe₂O₃+3CO→2Fe+3CO₂ — displacement/redox. (d) 2H₂S+O₂→2S+2H₂O — combination/oxidation.",
+      "(a) Pb(CH₃COO)₂+2HCl→PbCl₂+2CH₃COOH — double displacement. (b) 2Na+2C₂H₅OH→2C₂H₅ONa+H₂ — displacement. (c) Fe₂O₃+3CO→2Fe+3CO₂ — redox. (d) 2H₂S+O₂→2S+2H₂O — redox.",
     ncertRef: "Exemplar Ex 1.2 Q33 (SA)",
     isCompetencyBased: true,
   },
@@ -1076,10 +1076,10 @@ export const CHEM_REACTIONS_EXEMPLAR: CanonicalQuestion[] = [
       "(a) CO₂: turns lime water (Ca(OH)₂ solution) milky due to formation of insoluble CaCO₃. Excess CO₂ makes the milkiness disappear (Ca(HCO₃)₂ is soluble).\n(b) SO₂: turns acidified potassium dichromate (orange) green; or decolourises acidified KMnO₄. Also has a pungent smell of burning sulphur.\n(c) O₂: relights a glowing splinter (the splinter bursts into flame in pure O₂).\n(d) H₂: produces a 'pop' sound with a burning splinter — H₂ burns explosively in air to form water.",
     solutionSteps: [
       "[1 mark] (a) Pass the gas through fresh lime water. White milkiness = CaCO₃ formed. Test reaction: CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O.",
-      "[1 mark] (b) Pass gas through acidified K₂Cr₂O₇ solution. Orange → green colour change indicates SO₂ (Cr⁶⁺ reduced to Cr³⁺).",
+      "[1 mark] (b) Pass the gas through acidified potassium dichromate (K₂Cr₂O₇) solution. An orange → green colour change indicates SO₂.",
       "[1 mark] (c) Bring a glowing wooden splinter near the mouth of the test tube; in pure O₂ it bursts into flame because O₂ supports combustion vigorously.",
-      "[1 mark] (d) Bring a burning splinter near the mouth; H₂ + O₂(air) → H₂O with a characteristic 'pop' sound.",
-      "[1 mark] These are the standard four diagnostic gas tests taught in Class 10.",
+      "[1 mark] (d) Bring a burning splinter near the mouth of the test tube; hydrogen burns with a characteristic 'pop' sound.",
+      "[1 mark] The 'pop' is hydrogen burning in air: 2H₂(g) + O₂(g) → 2H₂O(l).",
     ],
     finalAnswer:
       "CO₂ — lime water milky; SO₂ — dichromate orange→green; O₂ — glowing splinter relights; H₂ — pop sound with burning splinter.",
@@ -1210,7 +1210,7 @@ export const CHEM_REACTIONS_EXEMPLAR: CanonicalQuestion[] = [
       "Copper container can store: dilute HCl, ZnCl₂ solution, and H₂O (Cu does not react with HCl since Cu is below H; Cu cannot displace Zn from ZnCl₂; Cu does not react with water). Copper CANNOT store dilute HNO₃ (HNO₃ is an oxidising acid and attacks Cu).\nAluminium container can store: only H₂O (the protective Al₂O₃ layer prevents corrosion). Aluminium CANNOT store dil HCl (Al + HCl → AlCl₃ + H₂), CANNOT store dil HNO₃ (Al may dissolve / react slowly), and CANNOT store ZnCl₂ (Al is more reactive than Zn — displaces Zn from ZnCl₂).",
     solutionSteps: [
       "[1 mark] Copper + dil HCl: Cu is below H in reactivity → no reaction. SAFE to store in Cu container.",
-      "[0.5 mark] Copper + dil HNO₃: HNO₃ is an oxidising acid that attacks Cu (Cu + 4HNO₃ → Cu(NO₃)₂ + 2NO₂ + 2H₂O). NOT safe in Cu container.",
+      "[0.5 mark] Copper + dil HNO₃: nitric acid attacks Cu (3Cu + 8HNO₃ → 3Cu(NO₃)₂ + 2NO + 4H₂O with dilute acid). NOT safe in Cu container.",
       "[0.5 mark] Copper + ZnCl₂: Cu is below Zn in reactivity series — cannot displace Zn. SAFE.",
       "[0.5 mark] Copper + H₂O: Cu does not react with water. SAFE.",
       "[0.5 mark] Aluminium + dil HCl: Al above H — reacts (2Al + 6HCl → 2AlCl₃ + 3H₂). NOT safe.",

@@ -19,7 +19,10 @@ export const REPRODUCTION_EXEMPLAR: CanonicalQuestion[] = [
     questionText: "In a flower, the parts that produce male and female gametes (germ cells) are",
     options: ["stamen and anther", "filament and stigma", "anther and ovary", "stamen and style"],
     answer: "anther and ovary",
-    solutionSteps: ["Male gametes (pollen) produced in ANTHER (top of stamen).", "Female gametes (egg) produced in OVARY (within ovules). Answer: (C)"],
+    solutionSteps: [
+      "Male germ-cells: produced in the pollen grains, which form in the ANTHER (top of stamen).",
+      "Female gametes (egg) produced in OVARY (within ovules). Answer: (C)",
+    ],
     finalAnswer: "(c) Anther and ovary.", ncertRef: "Exemplar Q2", isCompetencyBased: false },
 
   { id: "REPR-EXMPLR-7-MCQ-003", subject: "Science", topicKey: "how-do-organisms-reproduce", subtopic: "Sexual Reproduction Sequence", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Understanding",
@@ -75,7 +78,12 @@ export const REPRODUCTION_EXEMPLAR: CanonicalQuestion[] = [
     questionText: "The correct sequence of reproductive stages seen in flowering plants is",
     options: ["gametes, zygote, embryo, seedling", "zygote, gametes, embryo, seedling", "seedling, embryo, zygote, gametes", "gametes, embryo, zygote, seedling"],
     answer: "gametes, zygote, embryo, seedling",
-    solutionSteps: ["Gametes (pollen + egg) → fuse → zygote.", "Zygote → divides → embryo (within seed).", "Embryo germinates → seedling.", "Sequence: gametes → zygote → embryo → seedling. Answer: (A)"],
+    solutionSteps: [
+      "Male and female gametes (germ-cells) fuse → zygote.",
+      "Zygote → divides → embryo (within seed).",
+      "Embryo germinates → seedling.",
+      "Sequence: gametes → zygote → embryo → seedling. Answer: (A)",
+    ],
     finalAnswer: "(a) Gametes → zygote → embryo → seedling.", ncertRef: "Exemplar Q10", isCompetencyBased: false },
 
   { id: "REPR-EXMPLR-7-MCQ-011", subject: "Science", topicKey: "how-do-organisms-reproduce", subtopic: "Chromosome Constancy", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Understanding",
@@ -198,7 +206,11 @@ export const REPRODUCTION_EXEMPLAR: CanonicalQuestion[] = [
     questionText: "Which among the following diseases is not sexually transmitted?",
     options: ["Syphillis", "Hepatitis", "HIV - AIDS", "Gonorrhoea"],
     answer: "Hepatitis",
-    solutionSteps: ["Syphilis, HIV-AIDS, gonorrhoea = STDs.", "Hepatitis is primarily transmitted via contaminated food/water/blood (Hepatitis A/B/E) — NOT mainly sexual.", "Note: Hepatitis B CAN be sexually transmitted but is not primarily an STD; per NCERT it's not classified as STD. Answer: (B)"],
+    solutionSteps: [
+      "Syphilis, HIV-AIDS, gonorrhoea = STDs.",
+      "Hepatitis (e.g. hepatitis A and E) spreads mainly through contaminated food and water.",
+      "Of the four, only hepatitis is not one of the sexually transmitted diseases named in NCERT (gonorrhoea, syphilis, warts, HIV-AIDS). Answer: (B)",
+    ],
     finalAnswer: "(b) Hepatitis.", ncertRef: "Exemplar Q27", isCompetencyBased: false },
 
   // ===== Short Answers Q28-Q48 =====

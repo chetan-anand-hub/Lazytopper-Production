@@ -1841,6 +1841,9 @@ export const WITHHELD_QUESTION_IDS: ReadonlySet<string> = new Set<string>([
   // magnetic-effects-of-electric-current — residual motor/EMI/generator
   "MAG-EXMPLR-12-MCQ-008",      // formative-only: Motor / electromagnetic induction / generator (owner ruling R7, 2026-10-06; Sci p6)
   "ME2-016",                    // formative-only: Motor / electromagnetic induction / generator (owner ruling R7, 2026-10-06; Sci p6)
+  // ---- HELD-KEYS-1 (8 Dec 2026, owner authorisation 22:35 IST: "check and correct them if they can be corrected"): rows the solutions
+  // ledgers hold for a wrong key that CANNOT be corrected without changing the question or options. Honest omission beats a wrong key.
+  "ACID-EXMPLR-2-MCQ-011",        // flawed MCQ: common salt is also the raw material for bleaching powder (Cl₂ from brine), so (i), (ii), (iii) are all right and no option is; key (i) and (iii) is incomplete
   // ---- BANK-FIX-1 PR-1 (2026-10-06): wrong answers that cannot be corrected without a different question ----
   "APQ-M-TRIG-010",             // figure: every part needs the source figure; the OR part uses a height absent from the stem
   "CG2-046",                    // answer-mismatch: diagonals cannot be found from two side mid-points; key was "insufficient information"
@@ -2003,6 +2006,9 @@ export const WITHHELD_QUESTION_IDS: ReadonlySet<string> = new Set<string>([
   "SAV2P1-R02",                 // duplicate: duplicate of SAV-N-EXEM2-12-LA-010 (official exemplar kept)
   // BANK-FIX-3 PR-B (2026-10-07): nine figure-bound rows repaired to the official CBSE wording are served again after the
   // bf3b blind re-solve agreed (ledger: bankFix3Ledger.ts); APQ-M-CIRC-009 and PYQ-M-2024-CIRC-011a stay withheld above.
+  // ---- HELD-KEYS-2 (owner ruling 8 Dec 2026 23:07 IST: questions whose right answer is in doubt, "drop them if they are wrong"): defective MCQs, no single right option
+  "METAL-EXMPLR-3-MCQ-011",       // two defensible options: NCERT 2026-27 §3.4 says gold, silver, platinum AND copper are found free, so (i) and (ii) is as right as the key (ii) and (iv)
+  "CHEM-EXMPLR-1-MCQ-015",        // two defensible options: 2KClO₃ → 2KCl + 3O₂ releases heat overall (option (c)), while the Exemplar key (a) calls it endothermic because heat is supplied
   // ---- CBQ-1 C3 (owner ruling 2026-10-07, CI-1 13:0xZ) ----
   "LTG-M-QE-284",               // owner ruling 2026-10-07 (CI-1 13:0xZ): part (iii) 'greatest height' via equal roots = maxima, OUT (generated CBQ; withheld, not deleted)
   // BANK-FIX-5 (2026-10-10): BANK-AUDIT-2 wrong-key rows that cannot be re-keyed from the row (ledger: bankFix5Ledger.ts)

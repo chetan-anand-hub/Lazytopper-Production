@@ -91,9 +91,12 @@ export const ELEC_NCERT: CanonicalQuestion[] = [
 
   { id: "ELEC-NCERT-11-SA-012", subject: "Science", topicKey: "electricity", subtopic: "Alloys in Heating Devices", section: "B", marks: 2, format: "Short", difficulty: "Easy", bloomSkill: "Understanding",
     questionText: "Why are coils of electric toasters and electric irons made of an alloy rather than a pure metal?",
-    answer: "Alloys are preferred because: (i) the resistivity of an alloy is generally higher than that of its constituent pure metals, giving more heat (H = I²Rt) for the same current; (ii) alloys do not oxidise (burn) readily even at high temperatures, so the heating element has a long life; (iii) alloys (e.g., nichrome) have a high melting point so they can be operated red-hot without melting.",
-    solutionSteps: ["[1 mark] Resistivity of an alloy is generally much higher than that of pure metals ⇒ more heat generated per unit length for the same current.", "[0.5 mark] Alloys do not oxidise readily even at high temperatures, so the heating element has a long life.", "[0.5 mark] Alloys have high melting points, so the coil can be heated red-hot without melting."],
-    finalAnswer: "High resistivity + high melting point + does not oxidise at high temperature — ideal for heating elements.",
+    answer: "Alloys are preferred because: (i) the resistivity of an alloy is generally higher than that of its constituent pure metals, giving more heat (H = I²Rt) for the same current; (ii) alloys do not oxidise (burn) readily even at high temperatures, so the heating element has a long life.",
+    solutionSteps: [
+      "[1 mark] Resistivity of an alloy is generally much higher than that of pure metals ⇒ more heat generated per unit length for the same current.",
+      "[1 mark] Alloys do not oxidise (burn) readily even at high temperatures, so the heating element has a long life.",
+    ],
+    finalAnswer: "High resistivity + does not oxidise (burn) readily at high temperature — ideal for heating elements.",
     ncertRef: "In-text Q4 §11.5", isCompetencyBased: true },
 
   { id: "ELEC-NCERT-11-SA-013", subject: "Science", topicKey: "electricity", subtopic: "Resistivity Comparison", section: "B", marks: 2, format: "Short", difficulty: "Easy", bloomSkill: "Understanding",
@@ -240,9 +243,15 @@ export const ELEC_NCERT: CanonicalQuestion[] = [
   // Examples 11.10-11.11
   { id: "ELEC-NCERT-11-LA-008", subject: "Science", topicKey: "electricity", subtopic: "Power and Resistance", section: "D", marks: 5, format: "Long", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "An electric iron consumes energy at a rate of 840 W when heating is at the maximum rate and 360 W when the heating is at the minimum. The voltage is 220 V. What are the current and the resistance in each case?",
-    answer: "Use P = VI ⇒ I = P/V and R = V/I. (a) Maximum: I = 840/220 = 3.82 A; R = 220/3.82 ≈ 57.60 Ω. (b) Minimum: I = 360/220 = 1.64 A; R = 220/1.64 ≈ 134.15 Ω.",
-    solutionSteps: ["[1 mark] Power input P = V × I, so current I = P/V; resistance R = V/I.", "[1 mark] Case (a): P = 840 W, V = 220 V. I = 840/220 = 3.82 A.", "[1 mark] R = V/I = 220 / 3.82 ≈ 57.60 Ω.", "[1 mark] Case (b): P = 360 W, V = 220 V. I = 360/220 = 1.64 A.", "[1 mark] R = 220 / 1.64 ≈ 134.15 Ω."],
-    finalAnswer: "Max: I ≈ 3.82 A, R ≈ 57.6 Ω. Min: I ≈ 1.64 A, R ≈ 134.15 Ω.",
+    answer: "Use P = VI ⇒ I = P/V and R = V/I = V²/P. (a) Maximum: I = 840/220 ≈ 3.82 A; R = 220²/840 ≈ 57.6 Ω. (b) Minimum: I = 360/220 ≈ 1.64 A; R = 220²/360 ≈ 134.4 Ω.",
+    solutionSteps: [
+      "[1 mark] Power input P = V × I, so current I = P/V; resistance R = V/I.",
+      "[1 mark] Case (a): P = 840 W, V = 220 V. I = 840/220 = 3.82 A.",
+      "[1 mark] R = V/I = 220 ÷ (840/220) = 220²/840 = 48400/840 ≈ 57.6 Ω.",
+      "[1 mark] Case (b): P = 360 W, V = 220 V. I = 360/220 = 1.64 A.",
+      "[1 mark] R = V/I = 220 ÷ (360/220) = 220²/360 = 48400/360 ≈ 134.4 Ω.",
+    ],
+    finalAnswer: "Max: I ≈ 3.82 A, R ≈ 57.6 Ω. Min: I ≈ 1.64 A, R ≈ 134.4 Ω.",
     ncertRef: "Example 11.10", isCompetencyBased: true },
 
   { id: "ELEC-NCERT-11-SA-024", subject: "Science", topicKey: "electricity", subtopic: "Heat from Resistor", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
@@ -256,7 +265,12 @@ export const ELEC_NCERT: CanonicalQuestion[] = [
   { id: "ELEC-NCERT-11-SA-025", subject: "Science", topicKey: "electricity", subtopic: "Electric Power", section: "B", marks: 2, format: "Short", difficulty: "Easy", bloomSkill: "Remembering",
     questionText: "What determines the rate at which energy is delivered by a current?",
     answer: "The rate at which electrical energy is delivered to (or dissipated by) a circuit element is the electric power P. P = VI = I²R = V²/R, so the rate depends on the potential difference V across the element and the current I through it (or equivalently the resistance R).",
-    solutionSteps: ["[0.5 mark] Rate of energy delivery = electric power P.", "[0.5 mark] P = V × I (work done per unit time per unit charge × charge per second).", "[0.5 mark] Equivalently, using Ohm's law, P = I²R = V²/R.", "[0.5 mark] Thus the rate is determined by the potential difference and the current (or by R for a given V)."],
+    solutionSteps: [
+      "[0.5 mark] Rate of energy delivery = electric power P.",
+      "[0.5 mark] P = V × I: V is the work done per unit charge and I is the charge flowing per second, so VI is the energy delivered per second.",
+      "[0.5 mark] Equivalently, using Ohm's law, P = I²R = V²/R.",
+      "[0.5 mark] Thus the rate is determined by the potential difference and the current (or by R for a given V).",
+    ],
     finalAnswer: "Electric power P = VI = I²R = V²/R determines the rate.",
     ncertRef: "In-text Q1 §11.8", isCompetencyBased: false },
 

@@ -41,7 +41,7 @@ describe("packPaperCode", () => {
     for (const slug of PACK_CHAPTER_SLUGS) {
       for (const kind of ["ct1", "ct2", "ws"] as const) {
         const c = packPaperCode({ kind, chapter: slug });
-        expect(c).toMatch(/^PK-[MS]-[A-Z0-9]+-(CT1|CT2|WS)(-V2)?$/);
+        expect(c).toMatch(/^PK-[MS]-[A-Z0-9]+-(CT1|CT2|WS)(-V[23])?$/); // HELD-KEYS-2: PK-S-MANM-WS-V3
         codes.add(c);
       }
     }
@@ -51,9 +51,10 @@ describe("packPaperCode", () => {
 
   it("only the corrected graded papers carry a -V2 suffix (3 PACK-SYLLABUS-1 + 6 CBQ-PACK-HOLDS; the 14 CBQ sets are in packSyllabus.guard.test.ts)", () => {
     const v2: string[] = [];
-    for (const slug of PACK_CHAPTER_SLUGS) for (const kind of ["ct1", "ct2", "ws"] as const) if (packPaperCode({ kind, chapter: slug }).endsWith("-V2")) v2.push(packPaperCode({ kind, chapter: slug }));
+    for (const slug of PACK_CHAPTER_SLUGS) for (const kind of ["ct1", "ct2", "ws"] as const) if (packPaperCode({ kind, chapter: slug }).match(/-V[23]$/)) v2.push(packPaperCode({ kind, chapter: slug }));
     for (const subject of ["maths", "science"] as const) for (let n = 1; n <= 8; n += 1) if (packPaperCode({ kind: "mock", subject, n }).match(/-V[23]$/)) v2.push(packPaperCode({ kind: "mock", subject, n }));
-    expect(v2.sort()).toEqual(["PK-M-FULL-M8-V2", "PK-M-PO-WS-V2", "PK-S-ABAS-CT2-V2", "PK-S-CRAE-CT2-V2", "PK-S-ELE-CT2-V2", "PK-S-FULL-M5-V3", "PK-S-MANM-CT1-V2", "PK-S-MANM-WS-V2", "PK-S-MEOE-WS-V2"]); // TS-VERSION-1: Mock 5 is -V3 (second swap)
+    // HELD-KEYS-2: the Metals Worksheet is -V3; TS-VERSION-1: Mock 5 is -V3 (each a second swap)
+    expect(v2.sort()).toEqual(["PK-M-FULL-M8-V2", "PK-M-PO-WS-V2", "PK-S-ABAS-CT2-V2", "PK-S-CRAE-CT2-V2", "PK-S-ELE-CT2-V2", "PK-S-FULL-M5-V3", "PK-S-MANM-CT1-V2", "PK-S-MANM-WS-V3", "PK-S-MEOE-WS-V2"]);
   });
 });
 
