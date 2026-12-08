@@ -277,9 +277,10 @@ describe("(c) every published Science row is served, verified, and passes every 
       return [s.spec.slug, s.ncert.length, s.exemplar.length, by];
     });
     expect(counts).toEqual([
-      ["chemical-reactions-and-equations", 10, 10, { held: 12, "off-book-term": 33, "source-others": 3, syllabus: 1 }],
+      // HELD-KEYS-2 (8 Dec 2026): CHEM-EXMPLR-1-MCQ-015 and METAL-EXMPLR-3-MCQ-011 (both ledger "hold") withheld from the bank, so each chapter holds one fewer.
+      ["chemical-reactions-and-equations", 10, 10, { held: 11, "off-book-term": 33, "source-others": 3, syllabus: 1 }],
       ["acids-bases-and-salts", 15, 16, { "off-book-term": 37, held: 6, "source-others": 4, "needs-figure": 2 }],
-      ["metals-and-non-metals", 5, 30, { "off-book-term": 37, "ref-mismatch": 3, held: 13, "source-others": 2, "needs-figure": 1 }],
+      ["metals-and-non-metals", 5, 30, { "off-book-term": 37, "ref-mismatch": 3, held: 12, "source-others": 2, "needs-figure": 1 }],
       ["carbon-and-its-compounds", 6, 18, { "off-book-term": 51, held: 2, "needs-figure": 3 }],
       ["life-processes", 7, 9, { "off-book-term": 80, held: 4, "ref-mismatch": 14, "source-others": 1 }],
       ["control-and-coordination", 5, 21, { "off-book-term": 43, "source-others": 3, held: 2 }],

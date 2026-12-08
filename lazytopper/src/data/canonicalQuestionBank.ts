@@ -2070,6 +2070,9 @@ export const WITHHELD_QUESTION_IDS: ReadonlySet<string> = new Set<string>([
   "LT-H01",                       // wrong-content vs NCERT 2026-27 Table 9.1: concave mirror, part (v) object at F; step says "image at infinity, real, inverted, highly magnified". Its computed figures (lightSolutionFigures.ts) are repaired with the text
   "LT2-043",                      // wrong-content vs NCERT 2026-27 Table 9.1: concave mirror, part (iii) u = -20 cm = f (object at F); key says "image at infinity, highly magnified"
   "FND-L-SPM-026",                // wrong-content vs NCERT 2026-27 Table 9.1: concave mirror match-the-column; key pairs "At F" with "(a) At infinity, highly magnified"
+  // HELD-KEYS-2 (owner ruling 8 Dec 2026 23:07 IST: questions whose right answer is in doubt, "drop them if they are wrong"): defective MCQs, no single right option
+  "METAL-EXMPLR-3-MCQ-011",       // two defensible options: NCERT 2026-27 §3.4 says gold, silver, platinum AND copper are found free, so (i) and (ii) is as right as the key (ii) and (iv)
+  "CHEM-EXMPLR-1-MCQ-015",        // two defensible options: 2KClO₃ → 2KCl + 3O₂ releases heat overall (option (c)), while the Exemplar key (a) calls it endothermic because heat is supplied
   // WITHHOLD-METAL-007 (18 Oct, owner ruling ~23:52 IST, from a student report): PYQ-S-2026-METAL-007, a Biology PYQ served in Chemistry tests, was held here
   // REFILE-PYQ2026-1 (19 Oct): PYQ-S-2026-METAL-007 re-filed to control-and-coordination, both OR alternatives answered from the official 31/4/1 scheme, and served again (ledger: bankFix/refilePyq2026Ledger.ts; id leaves this block)
   // HIDE8-FIG8-1 Part A (19 Oct, owner rulings 06:54 + 07:08 IST, "Allow 'wrong chapter' as a reason to hide"): the 3 REFILE-PYQ2026-1 blocked-R rows, filed in the wrong chapter

@@ -34,7 +34,10 @@ export const REVISED_PACK_PAPER_CODES: ReadonlyMap<string, string> = new Map([
   ["PK-S-CRAE-CT2", "PK-S-CRAE-CT2-V2"],
   ["PK-S-ABAS-CT2", "PK-S-ABAS-CT2-V2"],
   ["PK-S-MANM-CT1", "PK-S-MANM-CT1-V2"],
-  ["PK-S-MANM-WS", "PK-S-MANM-WS-V2"],
+  // HELD-KEYS-2 (owner ruling 8 Dec 2026 23:07 IST, "drop them if they are wrong"): the Worksheet's Q3, METAL-EXMPLR-3-MCQ-011, has two defensible
+  // options (NCERT 2026-27 §3.4 names copper as found free, so (i) and (ii) is as right as (ii) and (iv)); it is swapped in place for METAL-NCERT-3-MCQ-001
+  // (same chapter, Section A, 1-mark MCQ; ledger "publish"). Buyers holding the -V2 PDF keep grading against their saved copy under -V2.
+  ["PK-S-MANM-WS", "PK-S-MANM-WS-V3"],
   ["PK-S-ELE-CT2", "PK-S-ELE-CT2-V2"],
   ["PK-M-SV-CBQ2", "PK-M-SV-CBQ2-V2"],
   ["PK-M-SV-CBQ3", "PK-M-SV-CBQ3-V2"],
