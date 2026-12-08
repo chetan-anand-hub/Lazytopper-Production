@@ -2095,6 +2095,9 @@ export const WITHHELD_QUESTION_IDS: ReadonlySet<string> = new Set<string>([
   ...BANK_RETIRE_1_WITHHELD_IDS,
   // BANK-RETIRE-1 addendum (19 Nov, owner-approved, separate from the 515 above): APQ-M-POLY-004, APQ-M-PLE-009, APQ-M-STAT-008, HERED-EXMPLR-8-LA-003 (reasons: bankFix/bankRetire1Withholds.ts)
   ...BANK_RETIRE_1_OWNER_WITHHOLD_IDS,
+  // HELD-KEYS-1 (8 Dec 2026, owner authorisation 22:35 IST: "check and correct them if they can be corrected"): rows the solutions
+  // ledgers hold for a wrong key that CANNOT be corrected without changing the question or options. Honest omission beats a wrong key.
+  "ACID-EXMPLR-2-MCQ-011",        // flawed MCQ: common salt is also the raw material for bleaching powder (Cl₂ from brine), so (i), (ii), (iii) are all right and no option is; key (i) and (iii) is incomplete
 ]);
 
 /**

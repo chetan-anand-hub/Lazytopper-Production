@@ -19,7 +19,12 @@ export const LIGHT_EXEMPLAR: CanonicalQuestion[] = [
     questionText: "A 10 mm long awl pin is placed vertically in front of a concave mirror. A 5 mm long image of the awl pin is formed at 30 cm in front of the mirror. The focal length of this mirror is",
     options: ["– 30 cm", "– 20 cm", "– 40 cm", "– 60 cm"],
     answer: "– 20 cm",
-    solutionSteps: ["Image is real and inverted (formed in front of mirror) → magnification m = –h'/h = –5/10 = –1/2.", "Also m = –v/u ⇒ –1/2 = –(–30)/u ⇒ u = –60 cm.", "Apply mirror formula: 1/f = 1/v + 1/u = 1/(–30) + 1/(–60) = –2/60 – 1/60 = –3/60 = –1/20.", "Therefore f = –20 cm (concave mirror, focal length is negative by sign convention). Answer: (B)"],
+    solutionSteps: [
+      "Image is real and inverted (formed in front of mirror), so h' = –5 mm → magnification m = h'/h = –5/10 = –1/2.",
+      "Also m = –v/u ⇒ –1/2 = –(–30)/u ⇒ u = –60 cm.",
+      "Apply mirror formula: 1/f = 1/v + 1/u = 1/(–30) + 1/(–60) = –2/60 – 1/60 = –3/60 = –1/20.",
+      "Therefore f = –20 cm (concave mirror, focal length is negative by sign convention). Answer: (B)",
+    ],
     finalAnswer: "f = –20 cm — option (b)", ncertRef: "Exemplar MCQ Q2", isCompetencyBased: true },
 
   { id: "LIGHT-EXMPLR-9-MCQ-003", subject: "Science", topicKey: "light-reflection-and-refraction", subtopic: "Concave Mirror Image Formation", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Understanding",
@@ -94,7 +99,12 @@ export const LIGHT_EXEMPLAR: CanonicalQuestion[] = [
     questionText: "A full length image of a distant tall building can definitely be seen by using",
     options: ["a concave mirror", "a convex mirror", "a plane mirror", "both concave as well as plane mirror"],
     answer: "a convex mirror",
-    solutionSteps: ["A convex mirror has a wide field of view and always forms a diminished image.", "Hence even a tall distant building can be seen FULL-LENGTH in a convex mirror.", "Plane mirror would need to be as tall as the building; concave mirror gives enlarged/inverted images depending on position.", "Therefore a convex mirror is the right choice. Answer: (B)"],
+    solutionSteps: [
+      "A convex mirror has a wide field of view and always forms a diminished image.",
+      "Hence even a tall distant building can be seen FULL-LENGTH in a convex mirror.",
+      "A plane mirror or a concave mirror may show only part of a tall building, depending on the mirror's size and position; a convex mirror always gives a diminished, erect image.",
+      "Therefore a convex mirror is the right choice. Answer: (B)",
+    ],
     finalAnswer: "Convex mirror — option (b)", ncertRef: "Exemplar MCQ Q11", isCompetencyBased: false },
 
   { id: "LIGHT-EXMPLR-9-MCQ-012", subject: "Science", topicKey: "light-reflection-and-refraction", subtopic: "Concave Mirror — Applications", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Remembering",

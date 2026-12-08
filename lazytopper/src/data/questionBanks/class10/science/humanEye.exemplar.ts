@@ -50,7 +50,12 @@ export const EYE_EXEMPLAR: CanonicalQuestion[] = [
     questionText: "Which of the following phenomena of light are involved in the formation of a rainbow?",
     options: ["Reflection, refraction and dispersion", "Refraction, dispersion and total internal reflection", "Refraction, dispersion and internal reflection", "Dispersion, scattering and total internal reflection"],
     answer: "Refraction, dispersion and internal reflection",
-    solutionSteps: ["When sunlight enters a water droplet, it undergoes refraction at the entry surface.", "Inside the droplet, dispersion splits the white light into its component colours.", "Light then undergoes internal reflection at the back surface of the droplet (not total internal reflection — light still emerges, just partly reflected).", "Finally, refraction again at exit. Hence rainbow involves refraction, dispersion and internal reflection. Answer: (C)"],
+    solutionSteps: [
+      "When sunlight enters a water droplet, it undergoes refraction at the entry surface.",
+      "Inside the droplet, dispersion splits the white light into its component colours.",
+      "Light is then reflected internally at the back surface of the droplet.",
+      "Finally, refraction again at exit. Hence rainbow involves refraction, dispersion and internal reflection. Answer: (C)",
+    ],
     finalAnswer: "Refraction, dispersion and internal reflection — option (c)",
     ncertRef: "Exemplar MCQ Q5", isCompetencyBased: false,
     strategyHint: "NCERT says 'reflect internally' (not TIR) — option (c), not (b)." },
