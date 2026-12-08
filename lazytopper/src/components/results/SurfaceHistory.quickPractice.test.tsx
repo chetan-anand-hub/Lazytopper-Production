@@ -92,6 +92,55 @@ describe("SurfaceHistory · quick-practice (QP-SCORECARD-2 B)", () => {
     expect(document.querySelector(".lt-sc__big")).toBeNull();
   });
 
+  it("QP-HISTORY-1 ★★ `download` adds a per-row 'Download graded sheet' on GRADED rows only; it hands THAT record to the host and never reopens", () => {
+    seed("uid-a", [
+      rec("uid-a", "QP-M-REAL-00000001", "Real Numbers · Practice set", 1_000),
+      rec("uid-a", "QP-M-TRIG-00000002", "Trigonometry · Practice set", 3_000, { status: "partial" }),
+    ]);
+    const onDownload = vi.fn();
+    const onOpen = vi.fn();
+    render(
+      <SurfaceHistory
+        surface="quick-practice"
+        uid="uid-a"
+        embedded
+        cloud
+        onOpen={onOpen}
+        download={{ onDownload, busy: false, progress: null, error: null }}
+      />,
+    );
+    const btns = screen.getAllByTestId("sh-row-download");
+    expect(btns).toHaveLength(1); // the partial row has no graded sheet to offer
+    fireEvent.click(btns[0]);
+    expect(onDownload).toHaveBeenCalledTimes(1);
+    expect(onDownload.mock.calls[0][0].id).toBe("QP-M-REAL-00000001");
+    expect(onOpen).not.toHaveBeenCalled();
+  });
+
+  it("QP-HISTORY-1: busy shows the host's progress on the tapped row and disables downloads; a failure shows the honest line on that row", () => {
+    seed("uid-a", [rec("uid-a", "QP-M-REAL-00000001", "Real Numbers · Practice set", 1_000)]);
+    const onDownload = vi.fn();
+    const { rerender } = render(
+      <SurfaceHistory surface="quick-practice" uid="uid-a" embedded cloud onOpen={() => {}} download={{ onDownload, busy: false, progress: null, error: null }} />,
+    );
+    fireEvent.click(screen.getByTestId("sh-row-download"));
+    rerender(
+      <SurfaceHistory surface="quick-practice" uid="uid-a" embedded cloud onOpen={() => {}} download={{ onDownload, busy: true, progress: "Making your PDF… page 1 of 2", error: null }} />,
+    );
+    expect(screen.getByTestId("sh-row-download")).toBeDisabled();
+    expect(screen.getByTestId("sh-row-download").textContent).toBe("Making your PDF… page 1 of 2");
+    rerender(
+      <SurfaceHistory surface="quick-practice" uid="uid-a" embedded cloud onOpen={() => {}} download={{ onDownload, busy: false, progress: null, error: "Couldn't make the PDF on this device." }} />,
+    );
+    expect(screen.getByRole("alert").textContent).toContain("Couldn't make the PDF");
+  });
+
+  it("CONTROL: without `download` (every other mount) no row action exists", () => {
+    seed("uid-a", [rec("uid-a", "QP-M-REAL-00000001", "Real Numbers · Practice set", 1_000)]);
+    render(<SurfaceHistory surface="quick-practice" uid="uid-a" cloud onOpen={() => {}} />);
+    expect(screen.queryByTestId("sh-row-download")).toBeNull();
+  });
+
   it("honest empty state: no records → the empty line; no uid → nothing listed", () => {
     render(<SurfaceHistory surface="quick-practice" uid="uid-a" cloud onOpen={() => {}} />);
     expect(screen.getByText("Your finished practice sessions will appear here.")).toBeInTheDocument();

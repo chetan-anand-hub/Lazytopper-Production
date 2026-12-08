@@ -71,8 +71,13 @@ export const PLE_NCERT: CanonicalQuestion[] = [
 
   { id: "PLE-N-NCERT-3-SA-004", subject: "Maths", topicKey: "pair-of-linear-equations", subtopic: "Elimination Method", section: "B", marks: 2, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Solve by the elimination method: 3x + 4y = 10 and 2x − 2y = 2.",
-    answer: "x = 2, y = 1. Simplify Eq2: x − y = 1, so x = y + 1. From Eq1 (×1): 3(y + 1) + 4y = 10 → 7y + 3 = 10 → y = 1. Then x = 2.",
-    solutionSteps: ["[0.5 mark] Eq2 ÷ 2: x − y = 1 → x = y + 1.", "[0.5 mark] Or eliminate y: multiply Eq2 by 2 → 4x − 4y = 4; add to Eq1 → 7x = 14 → x = 2.", "[0.5 mark] Substitute x = 2 in Eq2: 2(2) − 2y = 2 → 4 − 2y = 2 → y = 1.", "[0.5 mark] Solution: x = 2, y = 1."],
+    answer: "x = 2, y = 1. Multiply 2x − 2y = 2 by 2: 4x − 4y = 4. Add to 3x + 4y = 10: 7x = 14 → x = 2. Substitute in 2x − 2y = 2: 4 − 2y = 2 → y = 1.",
+    solutionSteps: [
+      "[0.5 mark] Multiply 2x − 2y = 2 by 2 to match the coefficients of y: 4x − 4y = 4 …(3).",
+      "[0.5 mark] Add (3) to 3x + 4y = 10 to eliminate y: 7x = 14 → x = 2.",
+      "[0.5 mark] Substitute x = 2 in 2x − 2y = 2: 4 − 2y = 2 → y = 1.",
+      "[0.5 mark] Solution: x = 2, y = 1.",
+    ],
     finalAnswer: "x = 2, y = 1.",
     ncertRef: "NCERT Ex 3.3 Q1(ii)", isCompetencyBased: false },
 
@@ -125,7 +130,7 @@ export const PLE_NCERT: CanonicalQuestion[] = [
 
   { id: "PLE-N-NCERT-3-SA-010", subject: "Maths", topicKey: "pair-of-linear-equations", subtopic: "Word Problems on Linear Equations", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "The coach of a cricket team buys 7 bats and 6 balls for ₹3800. Later, she buys 3 bats and 5 balls for ₹1750. Find the cost of each bat and each ball.",
-    answer: "Bat = ₹500, Ball = ₹50. Let bat = ₹x, ball = ₹y. Then 7x + 6y = 3800 and 3x + 5y = 1750. Multiply Eq2 by 7/3 or eliminate x: 3(7x + 6y) = 11400 → 21x + 18y = 11400; 7(3x + 5y) = 12250 → 21x + 35y = 12250. Subtract: 17y = 850 → y = 50. Then x = (3800 − 300)/7 = 500.",
+    answer: "Bat = ₹500, Ball = ₹50. Let bat = ₹x, ball = ₹y. Then 7x + 6y = 3800 and 3x + 5y = 1750. Multiply the first equation by 3 and the second by 7: 21x + 18y = 11400 and 21x + 35y = 12250. Subtract: 17y = 850 → y = 50. Then x = (3800 − 300)/7 = 500.",
     solutionSteps: ["[0.5 mark] Let cost of a bat = ₹x and cost of a ball = ₹y.", "[0.5 mark] Equations: 7x + 6y = 3800 …(1) and 3x + 5y = 1750 …(2).", "[0.5 mark] Multiply (1) by 3 and (2) by 7: 21x + 18y = 11400 and 21x + 35y = 12250.", "[1 mark] Subtract: 17y = 850 → y = 50.", "[0.5 mark] Substitute in (1): 7x + 300 = 3800 → 7x = 3500 → x = 500. Bat = ₹500, Ball = ₹50."],
     finalAnswer: "Bat costs ₹500 and each ball ₹50.",
     ncertRef: "NCERT Ex 3.2 Q3(iii)", isCompetencyBased: true,

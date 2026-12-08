@@ -115,7 +115,12 @@ export const RN_EXEMPLAR: CanonicalQuestion[] = [
   { id: "RN-N-EXMPLR-1-SA-008", subject: "Maths", topicKey: "real-numbers", subtopic: "Fundamental Theorem of Arithmetic", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Analysing",
     questionText: "Show that 12ⁿ cannot end with the digit 0 or 5 for any natural number n.",
     answer: "12ⁿ = (2² × 3)ⁿ = 2²ⁿ × 3ⁿ. The only prime factors of 12ⁿ are 2 and 3. For a number to end with 0 or 5, it must be divisible by 5, i.e., its prime factorisation must contain the prime 5. Since 5 is not a factor of 12ⁿ, by the uniqueness of prime factorisation (FTA), 12ⁿ cannot end with the digit 0 or 5.",
-    solutionSteps: ["[0.5 mark] Write 12 in prime factorised form: 12 = 2² × 3. So 12ⁿ = 2²ⁿ × 3ⁿ.", "[1 mark] A natural number ends with 0 ⇔ divisible by 10 = 2 × 5; ends with 5 ⇔ divisible by 5. Both cases require the prime 5 in the factorisation.", "[1 mark] By FTA, the prime factorisation of 12ⁿ is unique and contains only 2's and 3's — never a 5.", "[0.5 mark] Hence 12ⁿ has no factor of 5 → cannot end with 0 or 5 for any natural number n."],
+    solutionSteps: [
+      "[0.5 mark] Write 12 in prime factorised form: 12 = 2² × 3. So 12ⁿ = 2²ⁿ × 3ⁿ.",
+      "[1 mark] A natural number ends with 0 or 5 ⇔ it is divisible by 5 (ending in 0 means divisible by 10 = 2 × 5). Either way the prime 5 must appear in its factorisation.",
+      "[1 mark] By FTA, the prime factorisation of 12ⁿ is unique and contains only 2's and 3's — never a 5.",
+      "[0.5 mark] Hence 12ⁿ has no factor of 5 → cannot end with 0 or 5 for any natural number n.",
+    ],
     finalAnswer: "12ⁿ has no factor of 5 (it has only 2's and 3's) → cannot end with 0 or 5.",
     ncertRef: "Exemplar Ex 1.3 Q11", isCompetencyBased: true,
     strategyHint: "Ends-in-0 or ends-in-5 ⇒ must have prime 5; check FTA." },

@@ -2,8 +2,8 @@
  "targetYear": "2026",
  "chapters": {
   "real-numbers": {
-   "n": 316,
-   "sha256": "8298f12ad2247d7bbb0f2015e7433b253f04d6872e9015d0a1538b112164feb7",
+   "n": 315,
+   "sha256": "50489f757956f530c2f717b8359d3f9905b357f9a69dda4575b8d7cd76345e0e",
    "head": [
     "LTG-M-RN-285",
     "LTG-M-RN-292",
@@ -239,7 +239,7 @@
  "concepts": {
   "real-numbers": {
    "n": 33,
-   "sha256": "f20a0302c9cb44515d9fad23acc312245e9e578705d48b6c2ddbf638c17a8cd3",
+   "sha256": "c501a48f1be3b545216f1bd3021714a306fd60fb7cafcf8af27bea8516fe4c89",
    "head": [
     "Assertion-Reasoning\tRN2-040",
     "Divisibility\tSP-M-2022-RN-A-002,PB-M-2-RN-A-001,PYQ-M-RN-004,PYQ-M-2024-REALNUM-002",
@@ -475,16 +475,16 @@
  "practice": {
   "real-numbers::seed1": {
    "n": 10,
-   "sha256": "b4ba62713d0105206b7089fc7caa1cebf49781450d52a0b968f7160fe370dfd8",
+   "sha256": "3aef1dc816a65de0d0609727fe13bb93606b03f0ae2141d95f885c23717937a8",
    "head": [
-    "CFPQ-M-REALNUM-001",
+    "CFPQ-M-REALNUM-002",
     "LTG-M-RN-285",
     "LTG-M-RN-221"
    ]
   },
   "real-numbers::seed2": {
    "n": 10,
-   "sha256": "4b2508a0db236edcd12c62c509fbd98875894b4ed5de0de0c5b9272af75e92d9",
+   "sha256": "4a204c35b79a9b3744291b7074ea0deb63ea7afa90ba5be79668a8eaf129f72b",
    "head": [
     "LTG-M-RN-229",
     "LTG-M-RN-292",
@@ -493,11 +493,11 @@
   },
   "real-numbers::seed3": {
    "n": 10,
-   "sha256": "57d9ddbddc7402729a36795208e300065339faf6da91b3851f011a503a18e1a1",
+   "sha256": "a653151c4aa7e9987ca75911eecdb5e1797d3df6a0fb9d12d5bab222bfe76162",
    "head": [
     "LTG-M-RN-292",
     "RNX2-A-003",
-    "RN-N-NCERT-1-MCQ-004"
+    "CFPQ-M-REALNUM-001"
    ]
   },
   "polynomials::seed1": {

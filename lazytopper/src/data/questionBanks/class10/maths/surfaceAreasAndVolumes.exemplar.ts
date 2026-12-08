@@ -234,9 +234,9 @@ export const SAV_EXEMPLAR: CanonicalQuestion[] = [
       "[1 mark] Substituting: V = (1/3)(22/7)(4.5)²(3.5) = (1/3)(22/7)(20.25)(3.5) = 1559.25/21.",
       "[1 mark] Volume of rice V ≈ 74.25 m³.",
       "[1 mark] Slant height l = √(r² + h²) = √(20.25 + 12.25) = √32.5 ≈ 5.701 m.",
-      "[1 mark] Canvas needed = CSA = πrl = (22/7)(4.5)(5.701) ≈ 80.62 m² (canvas just covers the curved heap, no base)."
+      "[1 mark] Canvas needed = CSA = πrl = (22/7)(4.5)(5.701) ≈ 80.63 m² (canvas just covers the curved heap, no base).",
     ],
-    finalAnswer: "Volume ≈ 74.25 m³; canvas required ≈ 80.62 m².",
+    finalAnswer: "Volume = 74.25 m³; canvas required ≈ 80.63 m².",
     ncertRef: "Exemplar Ex 12.4 Q6", isCompetencyBased: true,
     strategyHint: "Canvas = curved surface only (cone is sitting on the ground)." },
 

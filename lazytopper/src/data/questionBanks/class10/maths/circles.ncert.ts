@@ -106,14 +106,19 @@ export const CIRC_NCERT: CanonicalQuestion[] = [
 
   { id: "CIRC-N-NCERT-10-SA-003", subject: "Maths", topicKey: "circles", subtopic: "Tangents at Chord Ends", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "PQ is a chord of length 8 cm of a circle of radius 5 cm. The tangents at P and Q intersect at a point T. Find the length TP.",
-    solutionSteps: ["[1 mark] Join OT meeting PQ at R. ∆TPQ is isosceles (TP = TQ), so OT bisects PQ at R ⇒ PR = 4.", "[1 mark] In ∆OPR: OR² = OP² − PR² = 25 − 16 = 9 ⇒ OR = 3.", "[0.5 mark] In ∆OPT, OP ⊥ PT. Using similar triangles or Pythagoras: TP × OR = OP × PR? More directly: TP/OP = PR/OR (from ∆TRP ∼ ∆PRO).", "[0.5 mark] TP = (PR × OP)/OR = (4 × 5)/3 = 20/3 cm."],
+    solutionSteps: [
+      "[1 mark] Join OT meeting PQ at R. ∆TPQ is isosceles (TP = TQ), so OT bisects PQ at R ⇒ PR = 4.",
+      "[1 mark] In ∆OPR: OR² = OP² − PR² = 25 − 16 = 9 ⇒ OR = 3.",
+      "[0.5 mark] In right ∆OPT (OP ⊥ PT) with PR ⊥ OT, ∆TRP ∼ ∆PRO, so TP/PO = RP/RO.",
+      "[0.5 mark] TP = (PR × OP)/OR = (4 × 5)/3 = 20/3 cm.",
+    ],
     finalAnswer: "TP = 20/3 cm.",
     ncertRef: "NCERT Example 3", isCompetencyBased: true },
 
   { id: "CIRC-N-NCERT-10-SA-004", subject: "Maths", topicKey: "circles", subtopic: "Circumscribed Quadrilateral", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Evaluating",
     questionText: "A quadrilateral ABCD is drawn to circumscribe a circle. Prove that AB + CD = AD + BC.",
     solutionSteps: ["[0.5 mark] Let the circle touch AB, BC, CD, DA at P, Q, R, S respectively.", "[1 mark] From equal tangents: AP = AS, BP = BQ, CR = CQ, DR = DS.", "[0.5 mark] AB + CD = (AP + PB) + (CR + RD) and AD + BC = (AS + SD) + (BQ + QC).", "[1 mark] Substituting equal tangent pairs gives AB + CD = AD + BC."],
-    finalAnswer: "Proved: opposite sides of the circumscribed quadrilateral are equal in pairs of sums.",
+    finalAnswer: "Proved: AB + CD = AD + BC (the sums of opposite sides of the circumscribed quadrilateral are equal).",
     ncertRef: "NCERT Ex 10.2 Q8", isCompetencyBased: true,
     strategyHint: "Use the equal-tangents theorem at each vertex." },
 
@@ -126,7 +131,17 @@ export const CIRC_NCERT: CanonicalQuestion[] = [
   // ===== Section D — Long Answer (5 marks) =====
   { id: "CIRC-N-NCERT-10-LA-001", subject: "Maths", topicKey: "circles", subtopic: "Triangle Circumscribing Circle", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Analysing",
     questionText: "A triangle ABC is drawn to circumscribe a circle of radius 4 cm such that the segments BD and DC into which BC is divided by the point of contact D are of lengths 8 cm and 6 cm respectively. Find the sides AB and AC.",
-    solutionSteps: ["[0.5 mark] Let the circle touch AB at F and AC at E. Then BD = BF = 8, DC = CE = 6, and let AF = AE = x.", "[0.5 mark] Area of ∆ABC by Heron-like decomposition using incircle: Area = r × s where s = semi-perimeter.", "[0.5 mark] Sides: AB = 8 + x, AC = 6 + x, BC = 14. s = (8 + x + 6 + x + 14)/2 = 14 + x.", "[0.5 mark] Compute area another way using ∆OBC, ∆OCA, ∆OAB each with height = r = 4: Area = (1/2)×4×(BC + CA + AB) = 2 × 2s = 4s? Actually Area = r·s.", "[0.5 mark] Also Area² = s(s − a)(s − b)(s − c) where a = BC = 14, b = CA = 6 + x, c = AB = 8 + x. s = 14 + x.", "[0.5 mark] s − a = x, s − b = 8, s − c = 6.", "[0.5 mark] (rs)² = s(s − a)(s − b)(s − c) ⇒ r²s = (s − a)(s − b)(s − c).", "[1 mark] 16(14 + x) = x × 8 × 6 = 48x ⇒ 16x + 224 = 48x ⇒ 32x = 224 ⇒ x = 7.", "[0.5 mark] AB = 8 + 7 = 15 cm and AC = 6 + 7 = 13 cm."],
+    solutionSteps: [
+      "[0.5 mark] Let the circle touch AB at F and AC at E. Then BD = BF = 8, DC = CE = 6, and let AF = AE = x.",
+      "[0.5 mark] Join O to A, B and C: ∆OBC, ∆OCA and ∆OAB each have height r, so Area of ∆ABC = r × s, where s = semi-perimeter.",
+      "[0.5 mark] Sides: AB = 8 + x, AC = 6 + x, BC = 14. s = (8 + x + 6 + x + 14)/2 = 14 + x.",
+      "[0.5 mark] Area = ½·r·BC + ½·r·CA + ½·r·AB = ½·r·(2s) = r·s = 4s.",
+      "[0.5 mark] Also Area² = s(s − a)(s − b)(s − c) where a = BC = 14, b = CA = 6 + x, c = AB = 8 + x. s = 14 + x.",
+      "[0.5 mark] s − a = x, s − b = 8, s − c = 6.",
+      "[0.5 mark] (rs)² = s(s − a)(s − b)(s − c) ⇒ r²s = (s − a)(s − b)(s − c).",
+      "[1 mark] 16(14 + x) = x × 8 × 6 = 48x ⇒ 16x + 224 = 48x ⇒ 32x = 224 ⇒ x = 7.",
+      "[0.5 mark] AB = 8 + 7 = 15 cm and AC = 6 + 7 = 13 cm.",
+    ],
     finalAnswer: "AB = 15 cm and AC = 13 cm.",
     ncertRef: "NCERT Ex 10.2 Q12", isCompetencyBased: true,
     strategyHint: "Combine 'equal tangents' with Area = r·s and Heron's formula." },

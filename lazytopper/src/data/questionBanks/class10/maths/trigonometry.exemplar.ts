@@ -362,10 +362,10 @@ export const TRIG_EXEMPLAR: CanonicalQuestion[] = [
   { id: "TRIG-N-EXMPLR-9-SA-005", subject: "Maths", topicKey: "trigonometry", subtopic: "Heights and Distances", section: "B", marks: 2, format: "Short", difficulty: "Easy", bloomSkill: "Applying",
     questionText: "A ladder 15 m long just reaches the top of a vertical wall. If the ladder makes an angle of 60° with the wall, find the height of the wall.",
     solutionSteps: [
-      "[0.5 mark] Important: the angle is with the WALL, so the angle with the ground is 90° − 60° = 30°.",
-      "[0.5 mark] Alternatively, work directly: cos 60° = adjacent/hypotenuse where 'adjacent to the 60° (measured at the top) is the wall' — equivalently, the wall is adjacent to the angle the ladder makes with the wall.",
+      "[0.5 mark] The wall, the ground and the 15 m ladder form a right triangle with the ladder as hypotenuse.",
+      "[0.5 mark] The ladder makes 60° with the WALL, so the wall is the side adjacent to this 60° angle.",
       "[0.5 mark] Let h = height of wall. Then cos 60° = h / 15 ⇒ h = 15 × 1/2 = 7.5.",
-      "[0.5 mark] Wall height = 7.5 m."
+      "[0.5 mark] Wall height = 7.5 m.",
     ],
     finalAnswer: "Height of the wall = 7.5 m.",
     ncertRef: "Exemplar Ch8 Ex 8.3 Q10", isCompetencyBased: true,
