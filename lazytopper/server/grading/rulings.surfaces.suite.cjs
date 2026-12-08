@@ -935,7 +935,9 @@ for (const s of SURFACES) {
    and that the server keeps the model's conceptual 0 on the wrong-fact point (no postprocess gives it back). */
 const SF_Q15_TEXT = 'Where do plants get each of the raw materials required for photosynthesis?';
 const SF_Q15_ANSWER = 'Plant capture solar energy through sunlight with the help of chlorophyll and water and nitrogenous wastes from the soil and CO2 through the air with the help of stomatal pore.';
-const sfQ15Target = (view) => { view.marks = 2; view.questionText = SF_Q15_TEXT; view.textAnswer = SF_Q15_ANSWER; if ('finalAnswer' in view) view.finalAnswer = null; };
+const sfQ15Target = (view, req) => { view.marks = 2; view.questionText = SF_Q15_TEXT; view.textAnswer = SF_Q15_ANSWER; if ('finalAnswer' in view) view.finalAnswer = null; if (req) req.subject = 'Science'; };
+// review 1: a Maths-only request (subject Maths) omits the fact-check rule; the no-rewording clause stays everywhere.
+const sfMathsTarget = (view, req) => { if (req) req.subject = 'Maths'; };
 const sfQ15Steps = () => [
   { description: 'CO2 from atmosphere via stomata', studentWork: 'CO2 through the air with the help of stomatal pore', status: 'correct', marksAvailable: 0.5, marksAwarded: 0.5, marksDeducted: 0, teacherAnnotation: '✓ CO2 through the air via stomatal pores.', mistakeType: null },
   { description: 'Water from soil via roots', studentWork: 'water ... from the soil', status: 'correct', marksAvailable: 0.5, marksAwarded: 0.5, marksDeducted: 0, teacherAnnotation: '✓ Water from the soil.', mistakeType: null },
@@ -948,7 +950,14 @@ for (const s of SURFACES) {
     const p = (await drive(s, { mutateTarget: sfQ15Target, targetSteps: sfQ15Steps })).calls[0].prompt;
     assert.ok(p.includes(R.SCIENCE_FACT_CHECK_PROMPT), s.id + ': the fact-check rule');
     assert.ok(p.indexOf(R.SCIENCE_FACT_CHECK_PROMPT) > p.indexOf('READING FIDELITY — QUOTE, NEVER RECONSTRUCT'), s.id + ': placed after the numeric re-derivation it extends');
-    assert.ok(p.includes('A WORD OR TERM THAT CHANGES THE SCIENCE makes that value point WRONG') && p.includes('mistakeType "conceptual"'), s.id + ': wrong science = 0, conceptual');
+    assert.ok(p.includes('A WORD OR TERM THAT CHANGES THE SCIENCE makes that value point WRONG'), s.id + ': wrong science = 0');
+    // review 2: the type follows the MISTAKE TYPE ruler — conceptual by default, silly where the right term is used elsewhere (tell-tale)
+    assert.ok(p.includes('mistakeType by the MISTAKE TYPE ruler — "conceptual" by default (the fact is not known); "silly" where the student uses the right term correctly elsewhere in the same answer (TELL-TALE)'), s.id + ': type by the ruler');
+    // review 1: scoped to SCIENCE — never Maths working / proofs, never an objective item; NCERT level
+    assert.ok(p.includes('In a SCIENCE descriptive value point') && p.includes('never Maths working or a Maths proof') && p.includes('never an objective item, whose mark is the option alone'), s.id + ': scope');
+    assert.ok(p.includes('a simplification NCERT itself uses is TRUE'), s.id + ': NCERT level');
+    // review 3: a wrong organ/law/process for the WHOLE question stays S2 (departure)
+    assert.ok(p.includes('is S2 (a departure), not this rule') && p.includes('S2. Naming the WRONG ORGAN'), s.id + ': S2 told apart');
     assert.ok(p.includes('"nitrogenous WASTES"') && p.includes('phloem for xylem'), s.id + ': the live defect and a second wrong-word example');
     // the limits: everyday words stay ½ presentation; extra correct detail / valid alternatives are never a fault
     assert.ok(p.includes('the terminology case — ½, "presentation"') && p.includes('is the statement TRUE as written?'), s.id + ': terminology case kept, told apart');
@@ -970,6 +979,14 @@ for (const s of SURFACES) {
       assert.ok(!/nutrient/i.test(st.teacherAnnotation), s.id + ': annotation keeps the student\'s words');
       assert.equal(r.result.marksAwarded, 1.5, s.id + ' v2=' + acceptsV2);
     }
+  });
+}
+
+for (const s of SURFACES) {
+  test('GRADER-SCIFACT-1 review 1 — ' + s.id + ': a MATHS-only request omits the fact-check rule (no Maths leak); the no-rewording clause stays', async () => {
+    const p = (await drive(s, { mutateTarget: sfMathsTarget, targetSteps: unitSteps })).calls[0].prompt;
+    assert.ok(!p.includes('CHECK EVERY FACT IN A SCIENCE DESCRIPTIVE ANSWER'), s.id + ': no fact-check rule on Maths');
+    assert.ok(p.includes(R.COMMENTS_NO_REWORDING_CLAUSE), s.id + ': comments clause still present');
   });
 }
 
