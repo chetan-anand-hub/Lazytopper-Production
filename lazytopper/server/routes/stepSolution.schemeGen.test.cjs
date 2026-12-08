@@ -199,3 +199,131 @@ test('T7b legacy config has no thinkingConfig, so a 400 about thinking is never 
   await captureWarn(() => assert.rejects(() => stepSolution.generateModelSolution(FIELDS, d)));
   assert.equal(seen.length, 1); assert.equal(counts['scheme_gen.thinking_retry'], undefined);
 }));
+
+// ── SCHEME-SCOPE-1 (owner 9 Dec 2026): Science value points follow the question's marks and the items it asks ─────────────
+// Live defect: "Where do plants get each of the raw materials required for photosynthesis?" [2] was generated as
+// 0.5 CO2 + 0.5 water + 1.0 "sunlight AND chlorophyll", and the grader docked that lumped point for detail never asked.
+const Q15_FIELDS = { question: 'Where do plants get each of the raw materials required for photosynthesis?', marks: 2, subject: 'Science', topic: 'Life Processes', qType: '', section: '', isObjective: false };
+// sha256 of the FULL prompt the trunk generator (04aeb6a3) builds for FIELDS, SCIENCE_FIELDS, GENETICS_FIELDS, Q15_FIELDS.
+const TRUNK_04AEB6A3_PROMPT_SHA256 = [
+  '99c7ed5030cef8a47d2908efbaf050e38cd4c23598040e00430f5211d7804171',
+  '08bcf1c502f7113832d5b9727aecb4408bae923a3fe949ff0b658639ebc408a8',
+  'bf6f312e6f10644ec154df4c5476b9e82e71e3523dfd21ce27a4a6924a0768b9',
+  'fc7f3cde0235aa9c94748b4868a620e7f30deda254b5626f1ebe962852b1f42e',
+];
+const RULE_12_VALUE_POINTS = '12. Value points follow the question\'s MARKS and the items it actually asks for, as in CBSE marking schemes: ' +
+  '1-mark Q -> ONE point; 2-mark Q -> two 1-mark points, or four 0.5-mark points when it asks for four items (one point per item); ' +
+  '3-mark Q -> three points (or 0.5-mark points matched one-to-one to the items asked); 4-mark case-based Q -> the marks printed for each part; ' +
+  '5-mark Q -> five points. When the question asks for several items ("each", "any two", "name the ...", "(i) ... (ii) ..."), give EVERY asked item its OWN point; ' +
+  'NEVER lump two separately-asked items into one point. The points always sum to the total marks. A numerical keeps its formula / substitution / answer-with-unit steps (rule 14).';
+const RULE_16_ASKED_ONLY = '16. Each point asks ONLY for what the question asks. A point is earned by what a full-marks CBSE answer of this mark value writes for that item; ' +
+  'NEVER require detail the question does not ask for (for example where the source itself comes from, the organelle or location where a process happens, a mechanism, an example or an equation) unless the question asks for it. ' +
+  'The "working" of a point states the answer that earns it and adds no further fact a student would have to write; rule 8 never adds requirements to a point.';
+const SCOPE_KEYS = ['SCHEME_SCOPE_1_DISABLED', 'SCHEME_GEN_LEGACY'];
+function withScopeEnv(env, fn) {
+  const saved = {}; for (const k of SCOPE_KEYS) { saved[k] = process.env[k]; delete process.env[k]; }
+  Object.assign(process.env, env);
+  const restore = () => { for (const k of SCOPE_KEYS) { if (saved[k] === undefined) delete process.env[k]; else process.env[k] = saved[k]; } };
+  return Promise.resolve().then(fn).then((r) => { restore(); return r; }, (e) => { restore(); throw e; });
+}
+
+test('SS1 Science non-objective prompt carries the marks-dependent value-point rule 12, the asked-only rule 16 and the 4 x 0.5 example', () => withScopeEnv({}, async () => {
+  for (const f of [Q15_FIELDS, SCIENCE_FIELDS, GENETICS_FIELDS]) {
+    const p = await promptFor(f);
+    assert.ok(p.includes('\n' + RULE_12_VALUE_POINTS + '\n13. '), 'rule 12 (value points) replaces the step-count rule, before rule 13');
+    assert.ok(!p.includes('12. Total steps:'), 'the old step-count rule 12 is gone for Science');
+    assert.ok(p.endsWith('\n' + RULE_16_ASKED_ONLY), 'rule 16 is the last rule');
+    assert.ok(p.includes('15. For "Can/Should/Is'), 'rules 13-15 are kept');
+    assert.match(p, /Step 1: desc="Function of salivary amylase"[^\n]*marks=0\.5\nStep 2: desc="Function of hydrochloric acid"[^\n]*marks=0\.5\nStep 3: desc="Function of bile juice"[^\n]*marks=0\.5\nStep 4: desc="Function of villi"[^\n]*marks=0\.5\n/);
+  }
+  const q15 = await promptFor(Q15_FIELDS);
+  assert.ok(!/photosynthesis|stomata|chlorophyll/i.test(q15.split('RESPOND with')[0].replace(Q15_FIELDS.question, '')), 'no example is the live defect question');
+}));
+
+test('SS2 Maths and objective prompts are byte-identical to trunk 04aeb6a3 (the change is Science-subjective only)', () => withScopeEnv({}, async () => {
+  assert.equal(sha(await promptFor(FIELDS)), TRUNK_04AEB6A3_PROMPT_SHA256[0]);
+  assert.equal(sha(await promptFor(MCQ_FIELDS)), TRUNK_PROMPT_SHA256[2]);
+  const nonScience = await promptFor({ ...Q15_FIELDS, subject: 'English' });
+  assert.ok(!nonScience.includes(RULE_12_VALUE_POINTS) && !nonScience.includes('16. Each point'), 'only a Science subject gets the new rules');
+}));
+
+test('SS3 SCHEME_SCOPE_1_DISABLED=1 -> every prompt byte-identical to trunk 04aeb6a3; SCHEME_GEN_LEGACY=1 still gives the 66ffe1f7 prompt', async () => {
+  const shapes = [FIELDS, SCIENCE_FIELDS, GENETICS_FIELDS, Q15_FIELDS];
+  for (const v of ['1', 'true', 'ON']) {
+    await withScopeEnv({ SCHEME_SCOPE_1_DISABLED: v }, async () => {
+      for (let i = 0; i < shapes.length; i++) assert.equal(sha(await promptFor(shapes[i])), TRUNK_04AEB6A3_PROMPT_SHA256[i], 'kill switch ' + v + ' prompt #' + i);
+    });
+  }
+  await withScopeEnv({ SCHEME_GEN_LEGACY: '1' }, async () => {
+    assert.equal(sha(await promptFor(SCIENCE_FIELDS)), TRUNK_PROMPT_SHA256[1]);
+    assert.ok(!(await promptFor(Q15_FIELDS)).includes('16. Each point'));
+  });
+  await withScopeEnv({}, async () => {
+    for (const i of [1, 2, 3]) assert.notEqual(sha(await promptFor(shapes[i])), TRUNK_04AEB6A3_PROMPT_SHA256[i]);
+  });
+});
+
+test('SS4 cache key: v5 by default; v4 (the pre-fix rows) under either kill switch; read at call time', () => withScopeEnv({}, async () => {
+  const crypto = require('node:crypto');
+  const h = (v) => crypto.createHash('sha256').update(v + '|solve x|3').digest('hex');
+  assert.equal(stepSolution.activeCacheVersion(), 'v5');
+  assert.equal(stepSolution.computeQuestionHash('Solve x', 3), h('v5'));
+  process.env.SCHEME_SCOPE_1_DISABLED = '1';
+  assert.equal(stepSolution.activeCacheVersion(), 'v4');
+  assert.equal(stepSolution.computeQuestionHash('Solve x', 3), h('v4'));
+  delete process.env.SCHEME_SCOPE_1_DISABLED;
+  process.env.SCHEME_GEN_LEGACY = '1';
+  assert.equal(stepSolution.computeQuestionHash('Solve x', 3), h('v4'));
+  delete process.env.SCHEME_GEN_LEGACY;
+  assert.equal(stepSolution.computeQuestionHash('Solve x', 3), h('v5'));
+}));
+
+test('SS5 a v4 row is never served under v5: the generator runs and the new scheme is stored under the v5 key only', () => withScopeEnv({}, async () => {
+  const crypto = require('node:crypto');
+  const norm = stepSolution.normalizeQuestionForKey(Q15_FIELDS.question);
+  const v4 = crypto.createHash('sha256').update('v4|' + norm + '|2').digest('hex');
+  const v5 = crypto.createHash('sha256').update('v5|' + norm + '|2').digest('hex');
+  const rows = new Map([[v4, { totalMarks: 2, steps: [{ description: 'CO2', working: 'air', marks: 0.5 }, { description: 'water', working: 'soil', marks: 0.5 }, { description: 'Source of sunlight and chlorophyll', working: 'Sun; chloroplasts', marks: 1 }] }]]);
+  stepSolution.__setPoolForTests({ query: async (sql, params) => {
+    if (/^SELECT/i.test(sql)) return { rows: rows.has(params[0]) ? [{ solution_json: rows.get(params[0]) }] : [] };
+    if (/^INSERT/i.test(sql)) { if (!rows.has(params[0])) rows.set(params[0], JSON.parse(params[1])); return { rows: [] }; }
+    return { rows: [] };
+  } });
+  try {
+    const FOUR = JSON.stringify({ totalMarks: 2, steps: [
+      { description: 'Source of carbon dioxide', working: 'From the air, through stomata.', marks: 0.5 },
+      { description: 'Source of water', working: 'From the soil, absorbed by roots.', marks: 0.5 },
+      { description: 'Source of minerals', working: 'From the soil, absorbed by roots.', marks: 0.5 },
+      { description: 'Source of light energy', working: 'Sunlight.', marks: 0.5 }], commonMistakes: [], examTip: 'x' });
+    let calls = 0;
+    const deps = stubDeps(() => { calls++; return { text: FOUR, finishReason: 'STOP' }; });
+    const r = await stepSolution.getOrCreateModelSolution(Q15_FIELDS, deps);
+    assert.equal(calls, 1, 'the v4 row is not a hit: the scheme is regenerated');
+    assert.equal(r.fromCache, false);
+    assert.equal(r.hash, v5);
+    assert.deepEqual(r.schemeSteps.map((s) => s.match(/\[(\S+) marks?\]$/)[1]), ['0.5', '0.5', '0.5', '0.5']);
+    assert.ok(rows.has(v5) && rows.has(v4), 'v5 written; the v4 row is left untouched (never deleted)');
+    // kill switch -> the v4 row is served again, no generation
+    process.env.SCHEME_SCOPE_1_DISABLED = '1';
+    const back = await stepSolution.getOrCreateModelSolution(Q15_FIELDS, deps);
+    delete process.env.SCHEME_SCOPE_1_DISABLED;
+    assert.equal(calls, 1); assert.equal(back.fromCache, true); assert.equal(back.hash, v4);
+  } finally { stepSolution.__setPoolForTests(null); }
+}));
+
+test('SS6 marks structures survive normalisation and the quality gate: 1 -> 1 point, 2 -> 4 x 0.5 or 2 x 1, 3 -> 3 x 1, 4 case -> per part, 5 -> 5 x 1', () => withScopeEnv({}, async () => {
+  const shapes = [[1, [1]], [2, [0.5, 0.5, 0.5, 0.5]], [2, [1, 1]], [3, [1, 1, 1]], [3, [0.5, 0.5, 0.5, 0.5, 0.5, 0.5]], [4, [1, 1, 1, 1]], [5, [1, 1, 1, 1, 1]]];
+  for (const [marks, pts] of shapes) {
+    const reply = JSON.stringify({ totalMarks: marks, steps: pts.map((m, i) => ({ stepNumber: i + 1, description: 'Item ' + (i + 1), working: 'Answer ' + (i + 1), marks: m })), commonMistakes: [], examTip: 't' });
+    const gen = await stepSolution.generateModelSolution({ ...Q15_FIELDS, marks }, stubDeps({ text: reply, finishReason: 'STOP' }));
+    assert.deepEqual(gen.solution.steps.map((s) => s.marks), pts, marks + '-mark ' + JSON.stringify(pts) + ' kept as generated');
+    assert.equal(gen.solution.steps.reduce((a, s) => a + s.marks, 0), marks, 'sum equals the marks');
+    if (marks >= 2) assert.deepEqual(stepSolution.validateSolutionQuality(gen.solution, marks, false), { ok: true, reasons: [] });
+  }
+  // the prompt states the structure for the question's own marks
+  for (const [marks, phrase] of [[1, '1-mark Q -> ONE point'], [2, 'four 0.5-mark points when it asks for four items'], [3, '3-mark Q -> three points'], [4, '4-mark case-based Q -> the marks printed for each part'], [5, '5-mark Q -> five points']]) {
+    const p = await promptFor({ ...Q15_FIELDS, marks });
+    assert.ok(p.includes(phrase), marks + ' marks: ' + phrase);
+    assert.ok(p.includes('The marks of all steps MUST sum to EXACTLY ' + marks + '\n'));
+  }
+}));

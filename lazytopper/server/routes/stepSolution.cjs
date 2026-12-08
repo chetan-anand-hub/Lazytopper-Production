@@ -33,7 +33,28 @@ function __setPoolForTests(pool) {
 // current generator (golden eval for #1822: truncated schemes 73 -> 0; targeted re-check 5 equal,
 // 1 better, 0 worse). Cost: one scheme generation per distinct question, spread over use; the first
 // check of a previously cached question waits for its scheme again (p95 ~9.5 s at #1822).
-const CACHE_VERSION = 'v4';
+// v5 (SCHEME-SCOPE-1, owner 9 Dec 2026): Science value points now follow the question's marks and the items it asks
+// (rules 12/16 + the value-point example below). Schemes generated under the v4 prompt (e.g. "Source of sunlight AND
+// chlorophyll" as ONE 1-mark point that the grader then docked for detail never asked) must not be served after the fix,
+// so the key moves to v5 — every keyless question regenerates ONCE. Rows are never deleted: the old v4 rows stay in
+// step_solutions untouched and simply stop being looked up. BANK schemes are not in this cache's key path at all (the
+// grader reads q.solutionSteps directly; the display endpoint rebuilds bank steps from the request). The kill switch
+// (SCHEME_SCOPE_1_DISABLED=1) — and SCHEME_GEN_LEGACY=1, which also drops the new rules — returns to 'v4', so a rollback
+// serves the old prompt's cached schemes again with no regeneration.
+const CACHE_VERSION = 'v5';
+const CACHE_VERSION_PRE_SCHEME_SCOPE = 'v4';
+
+/** SCHEME-SCOPE-1 kill switch: SCHEME_SCOPE_1_DISABLED=1 (or true/yes/on) -> the generator prompt is byte-identical to trunk 04aeb6a3. */
+function schemeScopeDisabled(env = process.env) {
+  return ['1', 'true', 'yes', 'on'].includes(String((env && env.SCHEME_SCOPE_1_DISABLED) || '').trim().toLowerCase());
+}
+function schemeGenLegacy(env = process.env) {
+  return ['1', 'true', 'yes', 'on'].includes(String((env && env.SCHEME_GEN_LEGACY) || '').trim().toLowerCase());
+}
+/** The cache-key version in force NOW (read at call time, like the generator config): v5 with the new rules, v4 without. */
+function activeCacheVersion(env = process.env) {
+  return schemeScopeDisabled(env) || schemeGenLegacy(env) ? CACHE_VERSION_PRE_SCHEME_SCOPE : CACHE_VERSION;
+}
 
 // CI-CACHE-BANKMATCH-1 PR-1 — the same question typed or photographed with different spacing,
 // width/ligature forms, minus/hyphen or times glyphs, or sentence case hits the same cache entry.
@@ -85,7 +106,7 @@ function normalizeQuestionForKey(question) {
 function computeQuestionHash(question, marks) {
   return crypto
     .createHash('sha256')
-    .update(CACHE_VERSION + '|' + normalizeQuestionForKey(question) + '|' + marks)
+    .update(activeCacheVersion() + '|' + normalizeQuestionForKey(question) + '|' + marks)
     .digest('hex');
 }
 
@@ -302,6 +323,26 @@ const PART_MARKS_RULE_13 = '\n13. If the question prints marks for its parts (e.
 const PART_MARKS_RULE_14 = '\n14. Marks go to what the question explicitly asks for (each asked value, ratio, decision, reason). Working the question does not ask for (for example a cross or Punnett diagram) earns at most 0.5. In a numerical, the correct formula still earns 0.5 and correct substitution/calculation steps earn their usual credit.';
 const PART_MARKS_RULE_15 = '\n15. For "Can/Should/Is ... ? Give reason" questions, the decision plus the reason together carry at least half the marks; each supporting calculated value carries at most 0.5.';
 
+// SCHEME-SCOPE-1 (owner 9 Dec 2026, Science non-objective only; Maths and objective prompts are untouched). Live defect:
+// "Where do plants get each of the raw materials required for photosynthesis?" [2] was generated as 0.5 CO2 + 0.5 water +
+// 1.0 "sunlight AND chlorophyll", and the grader docked that lumped point for detail the question never asked ("name the
+// Sun", "chlorophyll is in chloroplasts"). Rule 12 (Science variant) sizes the value points by the question's marks and
+// the items it asks; rule 16 keeps each point to what the question asks. SCHEME_SCOPE_1_DISABLED=1 -> trunk prompt.
+const SCIENCE_VALUE_POINTS_RULE_12 = '12. Value points follow the question\'s MARKS and the items it actually asks for, as in CBSE marking schemes: ' +
+  '1-mark Q -> ONE point; 2-mark Q -> two 1-mark points, or four 0.5-mark points when it asks for four items (one point per item); ' +
+  '3-mark Q -> three points (or 0.5-mark points matched one-to-one to the items asked); 4-mark case-based Q -> the marks printed for each part; ' +
+  '5-mark Q -> five points. When the question asks for several items ("each", "any two", "name the ...", "(i) ... (ii) ..."), give EVERY asked item its OWN point; ' +
+  'NEVER lump two separately-asked items into one point. The points always sum to the total marks. A numerical keeps its formula / substitution / answer-with-unit steps (rule 14).';
+const SCIENCE_ASKED_ONLY_RULE_16 = '\n16. Each point asks ONLY for what the question asks. A point is earned by what a full-marks CBSE answer of this mark value writes for that item; ' +
+  'NEVER require detail the question does not ask for (for example where the source itself comes from, the organelle or location where a process happens, a mechanism, an example or an equation) unless the question asks for it. ' +
+  'The "working" of a point states the answer that earns it and adds no further fact a student would have to write; rule 8 never adds requirements to a point.';
+const SCIENCE_VALUE_POINTS_EXAMPLE =
+  '--- Example: 2-mark question "State the function of each of the following in human digestion: (i) salivary amylase (ii) hydrochloric acid in the stomach (iii) bile juice (iv) villi" ---\n' +
+  'Step 1: desc="Function of salivary amylase", working="Salivary amylase breaks down starch into sugar.", marks=0.5\n' +
+  'Step 2: desc="Function of hydrochloric acid", working="Hydrochloric acid makes the medium in the stomach acidic, which activates pepsin.", marks=0.5\n' +
+  'Step 3: desc="Function of bile juice", working="Bile juice emulsifies fats (breaks large fat globules into smaller ones).", marks=0.5\n' +
+  'Step 4: desc="Function of villi", working="Villi increase the surface area for absorption of digested food.", marks=0.5\n';
+
 function schemeGenCount(deps, name) {
   try {
     const t = (deps && deps.telemetry) || require('../telemetry.cjs');
@@ -346,6 +387,8 @@ async function generateModelSolution(fields, deps) {
   const genCfg = resolveSchemeGenConfig();
   // SCHEME-GEN-1 follow-up: the part-marks rules + example below exist only when NOT on the SCHEME_GEN_LEGACY kill switch.
   const partMarkRules = !genCfg.legacy;
+  // SCHEME-SCOPE-1: Science non-objective only, and only when neither kill switch is set.
+  const valuePointRules = partMarkRules && !isMaths && /science/i.test(subject) && !isObj && !schemeScopeDisabled();
   const systemPrompt =
     'You are a CBSE Class 10 board exam evaluator who authors the OFFICIAL marking scheme for ' +
     subject + ' (Subject Code: ' + (isMaths ? '041' : '086') + '). ' +
@@ -382,7 +425,8 @@ async function generateModelSolution(fields, deps) {
       'Step 1: desc="Stating the positions in the reactivity series", working="Zinc is placed above iron in the reactivity series.", marks=0.5\n' +
       'Step 2: desc="Stating the decision", working="Yes, zinc displaces iron from iron sulphate solution.", marks=0.5\n' +
       'Step 3: desc="Giving the reason", working="Zinc is more reactive than iron, so it displaces iron: Zn(s) + FeSO₄(aq) → ZnSO₄(aq) + Fe(s).", marks=1\n'
-    ) : '');
+    ) : '') +
+    (valuePointRules ? SCIENCE_VALUE_POINTS_EXAMPLE : '');
 
   const mcqInstructions = isObj ? (
     '\n\nIMPORTANT — THIS IS AN OBJECTIVE/MCQ QUESTION (Section A, ' + marks + ' mark):\n' +
@@ -437,8 +481,10 @@ async function generateModelSolution(fields, deps) {
     '9. commonMistakes must be SPECIFIC to this question (not generic advice)\n' +
     '10. examTip must reference the CBSE board marking pattern for this question type\n' +
     (isObj ? '' : '11. For word problems: include step for framing the equation AND step for rejecting invalid values with reason\n') +
-    '12. Total steps: ' + (isObj ? '1-mark MCQ → 2 steps (1 scored + 1 explanatory)' : '2-mark Q → 3 steps, 3-mark Q → 4 steps, 5-mark Q → 5-6 steps (matching CBSE scheme density)') +
-    (partMarkRules && !isObj ? PART_MARKS_RULE_13 + (isMaths ? '' : PART_MARKS_RULE_14 + PART_MARKS_RULE_15) : '');
+    (valuePointRules ? SCIENCE_VALUE_POINTS_RULE_12 :
+    '12. Total steps: ' + (isObj ? '1-mark MCQ → 2 steps (1 scored + 1 explanatory)' : '2-mark Q → 3 steps, 3-mark Q → 4 steps, 5-mark Q → 5-6 steps (matching CBSE scheme density)')) +
+    (partMarkRules && !isObj ? PART_MARKS_RULE_13 + (isMaths ? '' : PART_MARKS_RULE_14 + PART_MARKS_RULE_15) : '') +
+    (valuePointRules ? SCIENCE_ASKED_ONLY_RULE_16 : '');
 
   const contents = [
     { role: 'user', parts: [{ text: systemPrompt + '\n\n' + userPrompt }] },
@@ -833,6 +879,8 @@ module.exports = {
   validateSolutionQuality,
   generateModelSolution,
   resolveSchemeGenConfig,
+  schemeScopeDisabled,
+  activeCacheVersion,
   renderSolutionSchemeSteps,
   getOrCreateModelSolution,
   __setPoolForTests,
