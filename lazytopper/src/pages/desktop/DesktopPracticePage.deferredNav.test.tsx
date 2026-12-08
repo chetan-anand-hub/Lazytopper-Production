@@ -1,6 +1,6 @@
 // SPEED-HUB-3 (review F1/F3) — the hub's deferred navigations, with the REAL afterNextPaint:
 //   · the tapped mode card shows its pressed state in the tap's own frame, before the route moves;
-//   · a "Your past sessions" row double-tapped inside the deferral frame pushes the route ONCE
+//   · the hub's "Your past sessions" link double-tapped inside the deferral frame pushes the route ONCE
 //     (Back returns to the hub, not to a second copy of the scorecard).
 
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
@@ -87,19 +87,16 @@ describe("SPEED-HUB-3 — deferred hub navigation", () => {
     expect((await screen.findByTestId("probe")).getAttribute("data-url")).toMatch(/^\/practice\/10\/Maths\?topic=real-numbers/);
   });
 
-  it("F3: a past-session row double-tapped inside the frame pushes the route once", async () => {
+  it("F3: the 'Your past sessions' link double-tapped inside the frame pushes the route once (QP-HISTORY-1)", async () => {
     auth.user = { uid: "u1" };
     await renderHub("/practice-hub");
-    const row = within(screen.getByRole("region", { name: "Your past sessions" })).getAllByRole("button", {
-      name: /Re-open/,
-    })[0];
-    fireEvent.click(row);
-    fireEvent.click(row);
-    expect((await screen.findByTestId("probe")).getAttribute("data-url")).toBe(
-      "/practice/10/Maths?topic=real-numbers&review=QP-M-REAL-00000001",
-    );
+    expect(screen.queryByRole("region", { name: "Your past sessions" })).toBeNull();
+    const link = screen.getByTestId("hub-qp-history-link");
+    fireEvent.click(link);
+    fireEvent.click(link);
+    expect((await screen.findByTestId("probe")).getAttribute("data-url")).toBe("/practice/10/Maths?history=1");
     fireEvent.click(screen.getByRole("button", { name: "back" }));
-    expect(await screen.findByRole("region", { name: "Your past sessions" })).toBeInTheDocument();
+    expect(await screen.findByTestId("hub-qp-history-link")).toBeInTheDocument();
     expect(screen.queryByTestId("probe")).toBeNull();
   });
 });

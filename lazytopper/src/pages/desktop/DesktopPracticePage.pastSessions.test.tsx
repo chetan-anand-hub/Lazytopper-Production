@@ -1,4 +1,5 @@
-// QP-SCORECARD-2 B — "Your past sessions" on the Practice hub (the Quick Practice hub).
+// QP-HISTORY-1 (was QP-SCORECARD-2 B) - the Practice hub's "Your past sessions" list is REMOVED; one link
+// opens the Quick Practice page's history panel.
 //
 //   · a signed-in student sees THEIR saved Quick Practice sessions, newest first, by name;
 //   · another account's sessions never appear;
@@ -85,33 +86,27 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
-describe("Practice hub — Your past sessions (QP-SCORECARD-2 B)", () => {
-  it("★★ lists the student's saved sessions newest first; another account's never appear", async () => {
+describe("Practice hub - past sessions moved to the Quick Practice page (QP-HISTORY-1)", () => {
+  it("★★ the hub no longer lists past sessions (no list, no rows, any width)", async () => {
     auth.user = { uid: "u1" };
     await renderHub();
-    const list = screen.getByRole("region", { name: "Your past sessions" });
-    const rows = within(list).getAllByRole("button", { name: /Re-open the .* scorecard/ });
-    expect(rows.map((r) => (r.textContent || "").match(/QP-M-REAL-\d{8}/)?.[0])).toEqual([
-      "QP-M-REAL-00000002",
-      "QP-M-REAL-00000001",
-    ]);
-    expect(within(list).queryByText(/Polynomials/)).toBeNull();
+    expect(screen.queryByRole("region", { name: "Your past sessions" })).toBeNull();
+    expect(screen.queryAllByRole("button", { name: /Re-open the .* scorecard/ })).toHaveLength(0);
+    expect(screen.queryByText(/QP-M-REAL-0000000/)).toBeNull();
   });
 
-  it("★★ a row opens the Quick Practice page that reopens THAT scorecard (review=<id>)", async () => {
+  it("★★ one small 'Your past sessions' link opens the Quick Practice page with its history panel (history=1)", async () => {
     auth.user = { uid: "u1" };
     await renderHub();
-    const list = screen.getByRole("region", { name: "Your past sessions" });
-    fireEvent.click(within(list).getAllByRole("button", { name: /Re-open/ })[0]);
-    expect(screen.getByTestId("probe").getAttribute("data-url")).toBe(
-      "/practice/10/Maths?topic=real-numbers&review=QP-M-REAL-00000002",
-    );
+    fireEvent.click(screen.getByTestId("hub-qp-history-link"));
+    expect(screen.getByTestId("probe").getAttribute("data-url")).toBe("/practice/10/Maths?history=1");
   });
 
-  it("CONTROL: signed-out (and a local browse session) → no past-sessions list", async () => {
+  it("CONTROL: signed-out (and a local browse session) -> no link, hub exactly as before", async () => {
     for (const who of [null, { uid: "u1", isLocalSession: true }]) {
       auth.user = who;
       await renderHub();
+      expect(screen.queryByTestId("hub-qp-history-link")).toBeNull();
       expect(screen.queryByRole("region", { name: "Your past sessions" })).toBeNull();
       cleanup();
     }
