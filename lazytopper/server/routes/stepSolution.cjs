@@ -328,14 +328,28 @@ const PART_MARKS_RULE_15 = '\n15. For "Can/Should/Is ... ? Give reason" question
 // 1.0 "sunlight AND chlorophyll", and the grader docked that lumped point for detail the question never asked ("name the
 // Sun", "chlorophyll is in chloroplasts"). Rule 12 (Science variant) sizes the value points by the question's marks and
 // the items it asks; rule 16 keeps each point to what the question asks. SCHEME_SCOPE_1_DISABLED=1 -> trunk prompt.
-const SCIENCE_VALUE_POINTS_RULE_12 = '12. Value points follow the question\'s MARKS and the items it actually asks for, as in CBSE marking schemes: ' +
-  '1-mark Q -> ONE point; 2-mark Q -> two 1-mark points, or four 0.5-mark points when it asks for four items (one point per item); ' +
-  '3-mark Q -> three points (or 0.5-mark points matched one-to-one to the items asked); 4-mark case-based Q -> the marks printed for each part; ' +
-  '5-mark Q -> five points. When the question asks for several items ("each", "any two", "name the ...", "(i) ... (ii) ..."), give EVERY asked item its OWN point; ' +
-  'NEVER lump two separately-asked items into one point. The points always sum to the total marks. A numerical keeps its formula / substitution / answer-with-unit steps (rule 14).';
+const SCIENCE_VALUE_POINTS_RULE_12 = '12. Value points follow the question\'s MARKS and the items it asks for, as in CBSE marking schemes. ' +
+  'Each separately asked item gets its OWN point, and the points sum to the total marks. ' +
+  'Typical shapes: 1 mark = one item; 2 marks = two 1-mark items, or 0.5-mark points one per item when it asks for more items (for example 1 + 0.5 + 0.5); ' +
+  '3 marks = three; 4-mark case = the marks printed for each part; 5 marks = five. ' +
+  'A point may be split into 0.5 halves where CBSE marks them separately: balanced equation 0.5 + state symbols/conditions 0.5; ' +
+  'diagram 0.5–1 + labels 0.5 each; formula 0.5 + substitution + answer with unit 0.5. ' +
+  'NEVER lump two separately asked items into one point.';
 const SCIENCE_ASKED_ONLY_RULE_16 = '\n16. Each point asks ONLY for what the question asks. A point is earned by what a full-marks CBSE answer of this mark value writes for that item; ' +
-  'NEVER require detail the question does not ask for (for example where the source itself comes from, the organelle or location where a process happens, a mechanism, an example or an equation) unless the question asks for it. ' +
+  'NEVER require detail the question does not ask for (for example where a source comes from, the organelle or location of a process, or an example) unless the question asks for it, ' +
+  'and add a chemical equation only when the question asks for one or asks what happens in a reaction. ' +
   'The "working" of a point states the answer that earns it and adds no further fact a student would have to write; rule 8 never adds requirements to a point.';
+// With the value-point rules on, the two worked Science examples follow rule 12 themselves (review of #1987, item C):
+// Fe + CuSO4 asks two items -> equation 1 (balanced 0.5 + state symbols 0.5) + type 1; the zinc question asks a decision
+// and a reason -> 1 + 1, with no unasked reactivity-series point and no unasked equation.
+const SCIENCE_FE_EXAMPLE_VALUE_POINTS =
+  'Step 1: desc="Balanced chemical equation", working="Fe + CuSO₄ → FeSO₄ + Cu", marks=0.5\n' +
+  'Step 2: desc="State symbols", working="Fe(s) + CuSO₄(aq) → FeSO₄(aq) + Cu(s)", marks=0.5\n' +
+  'Step 3: desc="Type of reaction", working="Displacement reaction.", marks=1\n';
+const SCIENCE_ZINC_EXAMPLE_VALUE_POINTS =
+  '--- Example: 2-mark question "Can zinc displace iron from iron sulphate solution? Give reason." ---\n' +
+  'Step 1: desc="Stating the decision", working="Yes, zinc displaces iron from iron sulphate solution.", marks=1\n' +
+  'Step 2: desc="Giving the reason", working="Zinc is more reactive than iron.", marks=1\n';
 const SCIENCE_VALUE_POINTS_EXAMPLE =
   '--- Example: 2-mark question "State the function of each of the following in human digestion: (i) salivary amylase (ii) hydrochloric acid in the stomach (iii) bile juice (iv) villi" ---\n' +
   'Step 1: desc="Function of salivary amylase", working="Salivary amylase breaks down starch into sugar.", marks=0.5\n' +
@@ -413,14 +427,15 @@ async function generateModelSolution(fields, deps) {
     (partMarkRules
       ? '--- Example: 2-mark question "Write the balanced chemical equation and name the type of reaction when iron reacts with copper sulphate" ---\n'
       : '--- Example: 2-mark question "Write the balanced chemical equation when iron reacts with copper sulphate" ---\n') +
+    (valuePointRules ? SCIENCE_FE_EXAMPLE_VALUE_POINTS : (
     'Step 1: desc="Writing reactants and products", working="Fe + CuSO₄ → FeSO₄ + Cu", marks=0.5\n' +
     'Step 2: desc="Balanced equation with state symbols", working="Fe(s) + CuSO₄(aq) → FeSO₄(aq) + Cu(s)", marks=1\n' +
-    'Step 3: desc="Identifying type of reaction", working="This is a displacement reaction (Fe displaces Cu).", marks=0.5\n' +
+    'Step 3: desc="Identifying type of reaction", working="This is a displacement reaction (Fe displaces Cu).", marks=0.5\n')) +
     '--- Example: 3-mark question "What is refraction? State Snell\'s law with formula" ---\n' +
     'Step 1: desc="Defining refraction", working="Refraction is the change in direction of light when it passes from one transparent medium to another.", marks=1\n' +
     'Step 2: desc="Stating Snell\'s law", working="The ratio of sine of angle of incidence to sine of angle of refraction is constant for a given pair of media. This constant is called refractive index.", marks=1\n' +
     'Step 3: desc="Writing the formula", working="sin i / sin r = n₂₁ (refractive index of medium 2 w.r.t. medium 1)", marks=1\n' +
-    (partMarkRules ? (
+    (valuePointRules ? SCIENCE_ZINC_EXAMPLE_VALUE_POINTS : partMarkRules ? (
       '--- Example: 2-mark question "Can zinc displace iron from iron sulphate solution? Give reason." ---\n' +
       'Step 1: desc="Stating the positions in the reactivity series", working="Zinc is placed above iron in the reactivity series.", marks=0.5\n' +
       'Step 2: desc="Stating the decision", working="Yes, zinc displaces iron from iron sulphate solution.", marks=0.5\n' +

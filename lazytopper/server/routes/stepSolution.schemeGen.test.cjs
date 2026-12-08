@@ -136,7 +136,7 @@ async function promptFor(fields) {
 }
 const sha = (t) => require('node:crypto').createHash('sha256').update(t).digest('hex');
 
-test('T5 rules a-d: part-marks rule (all non-objective), Science-only marks-to-asked-items and decision rules, and the zinc displacement example are in the prompt', () => withEnv({}, async () => {
+test('T5 rules a-d: part-marks rule (all non-objective), Science-only marks-to-asked-items and decision rules, and the zinc displacement example are in the prompt (SCHEME-SCOPE-1 off: the trunk examples)', () => withEnv({ SCHEME_SCOPE_1_DISABLED: '1' }, async () => {
   const sci = await promptFor(SCIENCE_FIELDS);
   assert.ok(sci.includes('13. If the question prints marks for its parts (e.g. "[1½]", "(1 mark)", "[2]", "1 mark"), the steps for each part MUST sum to exactly that part\'s printed marks; never move marks to working the question does not ask for.'));
   assert.ok(sci.includes('14. Marks go to what the question explicitly asks for (each asked value, ratio, decision, reason). Working the question does not ask for (for example a cross or Punnett diagram) earns at most 0.5. In a numerical, the correct formula still earns 0.5 and correct substitution/calculation steps earn their usual credit.'));
@@ -211,13 +211,16 @@ const TRUNK_04AEB6A3_PROMPT_SHA256 = [
   'bf6f312e6f10644ec154df4c5476b9e82e71e3523dfd21ce27a4a6924a0768b9',
   'fc7f3cde0235aa9c94748b4868a620e7f30deda254b5626f1ebe962852b1f42e',
 ];
-const RULE_12_VALUE_POINTS = '12. Value points follow the question\'s MARKS and the items it actually asks for, as in CBSE marking schemes: ' +
-  '1-mark Q -> ONE point; 2-mark Q -> two 1-mark points, or four 0.5-mark points when it asks for four items (one point per item); ' +
-  '3-mark Q -> three points (or 0.5-mark points matched one-to-one to the items asked); 4-mark case-based Q -> the marks printed for each part; ' +
-  '5-mark Q -> five points. When the question asks for several items ("each", "any two", "name the ...", "(i) ... (ii) ..."), give EVERY asked item its OWN point; ' +
-  'NEVER lump two separately-asked items into one point. The points always sum to the total marks. A numerical keeps its formula / substitution / answer-with-unit steps (rule 14).';
+const RULE_12_VALUE_POINTS = '12. Value points follow the question\'s MARKS and the items it asks for, as in CBSE marking schemes. ' +
+  'Each separately asked item gets its OWN point, and the points sum to the total marks. ' +
+  'Typical shapes: 1 mark = one item; 2 marks = two 1-mark items, or 0.5-mark points one per item when it asks for more items (for example 1 + 0.5 + 0.5); ' +
+  '3 marks = three; 4-mark case = the marks printed for each part; 5 marks = five. ' +
+  'A point may be split into 0.5 halves where CBSE marks them separately: balanced equation 0.5 + state symbols/conditions 0.5; ' +
+  'diagram 0.5–1 + labels 0.5 each; formula 0.5 + substitution + answer with unit 0.5. ' +
+  'NEVER lump two separately asked items into one point.';
 const RULE_16_ASKED_ONLY = '16. Each point asks ONLY for what the question asks. A point is earned by what a full-marks CBSE answer of this mark value writes for that item; ' +
-  'NEVER require detail the question does not ask for (for example where the source itself comes from, the organelle or location where a process happens, a mechanism, an example or an equation) unless the question asks for it. ' +
+  'NEVER require detail the question does not ask for (for example where a source comes from, the organelle or location of a process, or an example) unless the question asks for it, ' +
+  'and add a chemical equation only when the question asks for one or asks what happens in a reaction. ' +
   'The "working" of a point states the answer that earns it and adds no further fact a student would have to write; rule 8 never adds requirements to a point.';
 const SCOPE_KEYS = ['SCHEME_SCOPE_1_DISABLED', 'SCHEME_GEN_LEGACY'];
 function withScopeEnv(env, fn) {
@@ -236,6 +239,11 @@ test('SS1 Science non-objective prompt carries the marks-dependent value-point r
     assert.ok(p.includes('15. For "Can/Should/Is'), 'rules 13-15 are kept');
     assert.match(p, /Step 1: desc="Function of salivary amylase"[^\n]*marks=0\.5\nStep 2: desc="Function of hydrochloric acid"[^\n]*marks=0\.5\nStep 3: desc="Function of bile juice"[^\n]*marks=0\.5\nStep 4: desc="Function of villi"[^\n]*marks=0\.5\n/);
   }
+  // review item C: the worked examples obey rule 12 themselves (no unasked reactivity-series point, no unasked equation)
+  const sci = await promptFor(SCIENCE_FIELDS);
+  assert.match(sci, /Step 1: desc="Balanced chemical equation"[^\n]*marks=0\.5\nStep 2: desc="State symbols"[^\n]*marks=0\.5\nStep 3: desc="Type of reaction", working="Displacement reaction\.", marks=1\n/);
+  assert.match(sci, /Give reason\." ---\nStep 1: desc="Stating the decision"[^\n]*marks=1\nStep 2: desc="Giving the reason", working="Zinc is more reactive than iron\.", marks=1\n/);
+  assert.ok(!sci.includes('positions in the reactivity series') && !sci.includes('Zn(s) + FeSO'), 'the unasked point and equation are gone');
   const q15 = await promptFor(Q15_FIELDS);
   assert.ok(!/photosynthesis|stomata|chlorophyll/i.test(q15.split('RESPOND with')[0].replace(Q15_FIELDS.question, '')), 'no example is the live defect question');
 }));
@@ -311,8 +319,8 @@ test('SS5 a v4 row is never served under v5: the generator runs and the new sche
   } finally { stepSolution.__setPoolForTests(null); }
 }));
 
-test('SS6 marks structures survive normalisation and the quality gate: 1 -> 1 point, 2 -> 4 x 0.5 or 2 x 1, 3 -> 3 x 1, 4 case -> per part, 5 -> 5 x 1', () => withScopeEnv({}, async () => {
-  const shapes = [[1, [1]], [2, [0.5, 0.5, 0.5, 0.5]], [2, [1, 1]], [3, [1, 1, 1]], [3, [0.5, 0.5, 0.5, 0.5, 0.5, 0.5]], [4, [1, 1, 1, 1]], [5, [1, 1, 1, 1, 1]]];
+test('SS6 marks structures survive normalisation and the quality gate: 1 -> 1 point, 2 -> 4 x 0.5, 2 x 1 or 1 + 0.5 + 0.5, 3 -> 3 x 1, 4 case -> per part, 5 -> 5 x 1', () => withScopeEnv({}, async () => {
+  const shapes = [[1, [1]], [2, [0.5, 0.5, 0.5, 0.5]], [2, [1, 1]], [2, [1, 0.5, 0.5]], [3, [1, 1, 1]], [3, [0.5, 0.5, 0.5, 0.5, 0.5, 0.5]], [4, [1, 1, 1, 1]], [5, [1, 1, 1, 1, 1]]];
   for (const [marks, pts] of shapes) {
     const reply = JSON.stringify({ totalMarks: marks, steps: pts.map((m, i) => ({ stepNumber: i + 1, description: 'Item ' + (i + 1), working: 'Answer ' + (i + 1), marks: m })), commonMistakes: [], examTip: 't' });
     const gen = await stepSolution.generateModelSolution({ ...Q15_FIELDS, marks }, stubDeps({ text: reply, finishReason: 'STOP' }));
@@ -321,7 +329,7 @@ test('SS6 marks structures survive normalisation and the quality gate: 1 -> 1 po
     if (marks >= 2) assert.deepEqual(stepSolution.validateSolutionQuality(gen.solution, marks, false), { ok: true, reasons: [] });
   }
   // the prompt states the structure for the question's own marks
-  for (const [marks, phrase] of [[1, '1-mark Q -> ONE point'], [2, 'four 0.5-mark points when it asks for four items'], [3, '3-mark Q -> three points'], [4, '4-mark case-based Q -> the marks printed for each part'], [5, '5-mark Q -> five points']]) {
+  for (const [marks, phrase] of [[1, '1 mark = one item'], [2, '0.5-mark points one per item when it asks for more items (for example 1 + 0.5 + 0.5)'], [3, '3 marks = three'], [4, '4-mark case = the marks printed for each part'], [5, '5 marks = five']]) {
     const p = await promptFor({ ...Q15_FIELDS, marks });
     assert.ok(p.includes(phrase), marks + ' marks: ' + phrase);
     assert.ok(p.includes('The marks of all steps MUST sum to EXACTLY ' + marks + '\n'));
