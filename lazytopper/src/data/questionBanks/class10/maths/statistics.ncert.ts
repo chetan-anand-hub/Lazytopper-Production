@@ -85,7 +85,7 @@ export const STAT_NCERT: CanonicalQuestion[] = [
   { id: "STAT-N-NCERT-13-SA-001", subject: "Maths", topicKey: "statistics", subtopic: "Mean of Grouped Data", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Find the mean of the following frequency distribution: Class 0-2 has 1, 2-4 has 2, 4-6 has 1, 6-8 has 5, 8-10 has 6, 10-12 has 2, 12-14 has 3.",
     solutionSteps: ["[1 mark] Class marks: 1, 3, 5, 7, 9, 11, 13. Frequencies: 1, 2, 1, 5, 6, 2, 3. Σf = 20.", "[1 mark] Σfᵢxᵢ = 1×1 + 2×3 + 1×5 + 5×7 + 6×9 + 2×11 + 3×13 = 1 + 6 + 5 + 35 + 54 + 22 + 39 = 162.", "[1 mark] Mean = 162/20 = 8.1."],
-    finalAnswer: "Mean = 8.1 plants per house.",
+    finalAnswer: "Mean = 8.1.",
     ncertRef: "NCERT Ex 13.1 Q1", isCompetencyBased: true,
     strategyHint: "Direct method since class marks are small." },
 

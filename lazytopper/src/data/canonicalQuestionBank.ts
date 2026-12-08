@@ -2059,6 +2059,9 @@ export const WITHHELD_QUESTION_IDS: ReadonlySet<string> = new Set<string>([
   "SQP-S-MNM-003",                // residue: mark tags: the main path sums to 2 of 3 marks and the OR (alternative) question is one [1 mark] step; the SQP marking scheme is not in the repo (review of #1325)
   "SQP-S-LP-003",                 // residue: mark tags: the main path is one [1 mark] step on a 2-mark question and the OR (alternative) is one [1 mark] step; the SQP marking scheme is not in the repo (review of #1325)
   "SQP-S-ELEC-004",               // residue: mark tags: part (iii) is tagged 0.5 + 0.5 so the main path sums to 3 of 4 marks; the OR (alternative) is one [1 mark] step; the SQP marking scheme is not in the repo (review of #1325)
+  // HELD-KEYS-1 Maths (8 Dec 2026, owner authorisation 22:35 IST: "check and correct them if they can be corrected"): a row the solutions
+  // ledger holds for a key that CANNOT be corrected without changing the options. Honest omission beats a wrong key.
+  "RN-N-NCERT-1-MCQ-004",         // flawed MCQ: 6ⁿ always ends in 6, so it can end in none of 2, 4, 0, 8; the single key 0 is not the only correct option
   // BANK-STEPS-1 PAUSE — spliced-solution; each id leaves this block in the PR that repairs it
   // SCI-BACKLOG-1 batch 3 (F, 14 Oct, D252): GDR-L-CBJ-011 paused, repair is a diagrams-plus-text change [FU-GDR-L-CBJ-011-OBJECT-AT-F]
   "GDR-L-CBJ-011",                // wrong-content vs NCERT 2026-27: key says object at F gives a real, inverted, highly enlarged image at infinity; the 2026-27 table says "image would not be formed". Its computed figure (diagrams/registry/lightSolutionFigures.ts, opticsCase) expects an enlarged real image, so text and figure are repaired together later
