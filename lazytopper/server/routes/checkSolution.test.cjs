@@ -966,9 +966,21 @@ const textOf = (h) => partsOf(h).filter((p) => typeof p.text === 'string').map((
 // transport only. GRADING_SECOND_LOOK_DISABLED=1 restores the previous request BYTE-FOR-BYTE (3c7f7797… / c9c7d082…, below).
 //   PREVIOUS 3c7f7797cf7f76dbeec275515c320bc2dff56b54a0fe46dee522e66d87503fa5 (default) · c9c7d082… (GRADER_TYPE_1_DISABLED=1)
 const LOOK2_OFF = /^(1|true|yes)$/i.test(String(process.env.GRADING_SECOND_LOOK_DISABLED || '').trim());
-const NO_UPLOADS_CONTENTS_SHA256 = process.env.GRADER_TYPE_1_DISABLED === '1'
-  ? (LOOK2_OFF ? 'c9c7d082996e62ca538d48ff795b3b0d58713dbbc6b0fb62e56dd4e60eb48860' : '30cafe67f5b295207dab42af6f5b87669cf74f7553409e4408e5466944b346be')
-  : (LOOK2_OFF ? '3c7f7797cf7f76dbeec275515c320bc2dff56b54a0fe46dee522e66d87503fa5' : 'd5d0008055c1c8b7b04ef835db3d7c3bf10c43a0981238ad5c865859a8d261fb');
+// GRADER-SCIFACT-1 (8 Dec 2026; d5d00080… → bc77fc14…): one new rule in the ONE rulebook (CHECK EVERY FACT IN A DESCRIPTIVE
+// ANSWER, after READING FIDELITY) and one clause in COMMENTS MUST BE TRUE (never reword the student's claim). Rule TEXT only;
+// every transport moved together. GRADER_SCIFACT_1_DISABLED=1 restores the PREVIOUS shas below BYTE-FOR-BYTE, in every
+// combination with the two older switches (measured: all four combinations pass against the previous pins).
+// Review round 1 (bc77fc14… → b62ba756…): the rule is Science-scoped (this pinned paper is MATHS, so it now carries only the
+// no-rewording clause), its type follows the MISTAKE TYPE ruler, NCERT level, S2 told apart. Rule TEXT only.
+//   PREVIOUS d5d0008055c1c8b7b04ef835db3d7c3bf10c43a0981238ad5c865859a8d261fb (default)
+const SCIFACT_OFF = process.env.GRADER_SCIFACT_1_DISABLED === '1';
+const NO_UPLOADS_CONTENTS_SHA256 = SCIFACT_OFF
+  ? (process.env.GRADER_TYPE_1_DISABLED === '1'
+    ? (LOOK2_OFF ? 'c9c7d082996e62ca538d48ff795b3b0d58713dbbc6b0fb62e56dd4e60eb48860' : '30cafe67f5b295207dab42af6f5b87669cf74f7553409e4408e5466944b346be')
+    : (LOOK2_OFF ? '3c7f7797cf7f76dbeec275515c320bc2dff56b54a0fe46dee522e66d87503fa5' : 'd5d0008055c1c8b7b04ef835db3d7c3bf10c43a0981238ad5c865859a8d261fb'))
+  : (process.env.GRADER_TYPE_1_DISABLED === '1'
+    ? (LOOK2_OFF ? '7c9d1d79be49f0a4c8f3d09cfd122428190071fc2e2ffe5037570557fcdf3d38' : '5e61fbc54385554594757a3d4beef52a0ce61eab7aecd6f527569d9a045f998e')
+    : (LOOK2_OFF ? '9c9d2ad90a9d3aee669db04b4f96899d7a5e5a21a2a104b1564ef468375ce061' : 'b62ba756a93bf7197c9f2467a93151186f96113e901a201358ef34abfe26bf52'));
 
 const PINNED_REQ = () => ({
   worksheetId: 'ws-pin',

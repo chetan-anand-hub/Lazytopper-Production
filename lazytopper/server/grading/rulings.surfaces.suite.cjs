@@ -926,3 +926,80 @@ for (const s of SURFACES) {
     }
   });
 }
+
+/* ── GRADER-SCIFACT-1 (8 Dec 2026) — CHECK EVERY FACT IN A DESCRIPTIVE ANSWER, on EVERY grading surface ────────────
+   Live defect (Worksheet, LIFE-NCERT-5-VSA-004, gemini-3.8-flash): "water and nitrogenous wastes from the soil" earned the
+   minerals ½, annotated "✓ Mentions nitrogenous nutrients taken up from soil". PROMPT text only (rules.cjs
+   SCIENCE_FACT_CHECK_PROMPT + COMMENTS_NO_REWORDING_CLAUSE, rendered by prompt.cjs rulesText for BOTH entry points). These
+   pins prove the text reaches each surface's own request, beside the rule it extends, with the terminology case unchanged;
+   and that the server keeps the model's conceptual 0 on the wrong-fact point (no postprocess gives it back). */
+const SF_Q15_TEXT = 'Where do plants get each of the raw materials required for photosynthesis?';
+const SF_Q15_ANSWER = 'Plant capture solar energy through sunlight with the help of chlorophyll and water and nitrogenous wastes from the soil and CO2 through the air with the help of stomatal pore.';
+const sfQ15Target = (view, req) => { view.marks = 2; view.questionText = SF_Q15_TEXT; view.textAnswer = SF_Q15_ANSWER; if ('finalAnswer' in view) view.finalAnswer = null; if (req) req.subject = 'Science'; };
+// review 1: a Maths-only request (subject Maths) omits the fact-check rule; the no-rewording clause stays everywhere.
+const sfMathsTarget = (view, req) => { if (req) req.subject = 'Maths'; };
+const sfQ15Steps = () => [
+  { description: 'CO2 from atmosphere via stomata', studentWork: 'CO2 through the air with the help of stomatal pore', status: 'correct', marksAvailable: 0.5, marksAwarded: 0.5, marksDeducted: 0, teacherAnnotation: '✓ CO2 through the air via stomatal pores.', mistakeType: null },
+  { description: 'Water from soil via roots', studentWork: 'water ... from the soil', status: 'correct', marksAvailable: 0.5, marksAwarded: 0.5, marksDeducted: 0, teacherAnnotation: '✓ Water from the soil.', mistakeType: null },
+  { description: 'Sunlight absorbed by chlorophyll', studentWork: 'solar energy through sunlight with the help of chlorophyll', status: 'correct', marksAvailable: 0.5, marksAwarded: 0.5, marksDeducted: 0, teacherAnnotation: '✓ Sunlight with chlorophyll.', mistakeType: null },
+  { description: 'Minerals from soil via roots', studentWork: 'and nitrogenous wastes from the soil', status: 'incorrect', marksAvailable: 0.5, marksAwarded: 0, marksDeducted: 0.5, teacherAnnotation: '× You wrote "nitrogenous wastes from the soil" — plants absorb minerals such as nitrates from the soil, not wastes.', mistakeType: 'conceptual', correctedWorking: 'Minerals (e.g. nitrates, magnesium) are absorbed from the soil by the roots.' },
+];
+
+for (const s of SURFACES) {
+  test('GRADER-SCIFACT-1 — ' + s.id + ': the fact-check rule and the no-rewording clause reach THIS surface\'s prompt, after READING FIDELITY, the terminology case unchanged', async () => {
+    const p = (await drive(s, { mutateTarget: sfQ15Target, targetSteps: sfQ15Steps })).calls[0].prompt;
+    assert.ok(p.includes(R.SCIENCE_FACT_CHECK_PROMPT), s.id + ': the fact-check rule');
+    assert.ok(p.indexOf(R.SCIENCE_FACT_CHECK_PROMPT) > p.indexOf('READING FIDELITY — QUOTE, NEVER RECONSTRUCT'), s.id + ': placed after the numeric re-derivation it extends');
+    assert.ok(p.includes('A WORD OR TERM THAT CHANGES THE SCIENCE makes that value point WRONG'), s.id + ': wrong science = 0');
+    // review 2: the type follows the MISTAKE TYPE ruler — conceptual by default, silly where the right term is used elsewhere (tell-tale)
+    assert.ok(p.includes('mistakeType by the MISTAKE TYPE ruler — "conceptual" by default (the fact is not known); "silly" where the student uses the right term correctly elsewhere in the same answer (TELL-TALE)'), s.id + ': type by the ruler');
+    // review 1: scoped to SCIENCE — never Maths working / proofs, never an objective item; NCERT level
+    assert.ok(p.includes('In a SCIENCE descriptive value point') && p.includes('never Maths working or a Maths proof') && p.includes('never an objective item, whose mark is the option alone'), s.id + ': scope');
+    assert.ok(p.includes('a simplification NCERT itself uses is TRUE'), s.id + ': NCERT level');
+    // review 3: a wrong organ/law/process for the WHOLE question stays S2 (departure)
+    assert.ok(p.includes('is S2 (a departure), not this rule') && p.includes('S2. Naming the WRONG ORGAN'), s.id + ': S2 told apart');
+    assert.ok(p.includes('"nitrogenous WASTES"') && p.includes('phloem for xylem'), s.id + ': the live defect and a second wrong-word example');
+    // the limits: everyday words stay ½ presentation; extra correct detail / valid alternatives are never a fault
+    assert.ok(p.includes('the terminology case — ½, "presentation"') && p.includes('is the statement TRUE as written?'), s.id + ': terminology case kept, told apart');
+    assert.ok(p.includes('extra CORRECT detail, a valid alternative answer or example (CBSE 3)'), s.id + ': no harsher on right answers');
+    assert.ok(p.includes('"clotting cells" for platelets, "food pipe" for oesophagus — the ½ for the term is lost, and it is presentation, not conceptual'), s.id + ': taxonomy line untouched');
+    assert.ok(p.includes('A wrong claim costs ONLY the value point it belongs to'), s.id + ': bounded to its own point');
+    // comments: never reword
+    const comments = p.slice(p.indexOf('COMMENTS MUST BE TRUE:'));
+    assert.ok(comments.includes('NEVER REWORD THE STUDENT\'S CLAIM') && comments.includes('never call it "nitrogenous nutrients"'), s.id + ': the no-rewording clause sits in COMMENTS MUST BE TRUE');
+    assert.ok(p.includes(R.COMMENTS_NO_REWORDING_CLAUSE) && R.COMMENTS_NO_REWORDING_CLAUSE.length > 0, s.id);
+  });
+
+  test('GRADER-SCIFACT-1 — ' + s.id + ': Q15 (LIFE-NCERT-5-VSA-004) — the model\'s 0 / conceptual on "nitrogenous wastes" STANDS: 1.5/2, never given back', async () => {
+    for (const acceptsV2 of [false, true]) {
+      const r = await drive(s, { mutateTarget: sfQ15Target, targetSteps: sfQ15Steps, acceptsV2 });
+      const st = r.result.annotatedSteps.find((x) => /nitrogenous wastes/.test(x.studentWork || ''));
+      assert.ok(st, s.id + ': the minerals step is reported');
+      assert.deepEqual([st.status, st.marksAwarded, st.mistakeType], ['incorrect', 0, 'conceptual'], s.id + ' v2=' + acceptsV2);
+      assert.ok(!/nutrient/i.test(st.teacherAnnotation), s.id + ': annotation keeps the student\'s words');
+      assert.equal(r.result.marksAwarded, 1.5, s.id + ' v2=' + acceptsV2);
+    }
+  });
+}
+
+for (const s of SURFACES) {
+  test('GRADER-SCIFACT-1 review 1 — ' + s.id + ': a MATHS-only request omits the fact-check rule (no Maths leak); the no-rewording clause stays', async () => {
+    const p = (await drive(s, { mutateTarget: sfMathsTarget, targetSteps: unitSteps })).calls[0].prompt;
+    assert.ok(!p.includes('CHECK EVERY FACT IN A SCIENCE DESCRIPTIVE ANSWER'), s.id + ': no fact-check rule on Maths');
+    assert.ok(p.includes(R.COMMENTS_NO_REWORDING_CLAUSE), s.id + ': comments clause still present');
+  });
+}
+
+test('GRADER-SCIFACT-1 — GRADER_SCIFACT_1_DISABLED=1 at process start removes the rule and the clause (the pinned trunk sha is checked in routes/checkSolution.test.cjs §7.1)', () => {
+  const { spawnSync } = require('child_process');
+  const out = spawnSync(process.execPath, ['-e', `
+    process.env.GRADING_LOCATE_DISABLED = '1';
+    const R = require(${JSON.stringify(path.join(__dirname, 'rules.cjs'))});
+    const P = require(${JSON.stringify(path.join(__dirname, 'prompt.cjs'))});
+    const t = P.rulesText({ transport: 'typedOnly', hasAnyTyped: true, anyScheme: true, subjectMode: 'science' });
+    process.stdout.write(JSON.stringify({ off: R.SCIFACT_OFF, rule: t.includes('CHECK EVERY FACT IN A DESCRIPTIVE ANSWER'), clause: R.COMMENTS_TRUTH_PROMPT.includes('NEVER REWORD') }));
+  `], { encoding: 'utf8', env: { ...process.env, GRADER_SCIFACT_1_DISABLED: '1' } });
+  assert.deepEqual(JSON.parse(out.stdout), { off: true, rule: false, clause: false });
+  assert.equal(R.SCIFACT_OFF, false);
+  assert.ok(R.COMMENTS_TRUTH_PROMPT.includes('NEVER REWORD THE STUDENT\'S CLAIM'), 'on by default');
+});

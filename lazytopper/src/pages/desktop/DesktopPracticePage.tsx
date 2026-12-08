@@ -39,8 +39,6 @@ import PackPromoBase from "../../components/packs/PackPromoLazy";
 import ExamPracticeStrip from "../../components/seoPages/ExamPracticeStrip";
 import { firePackEntryClick } from "../../lib/packs/packEntry";
 import LandingOfferBase from "../../components/packs/LandingOfferLazy";
-import SurfaceHistoryBase from "../../components/results/SurfaceHistory";
-import { buildQuickPracticeReviewHref } from "../tutor/tutorRoundTrip";
 import { appendFullSubjectScope } from "../../components/practice/fullSubjectPractice";
 // BANK-LEAN-1 (P18): `import type`, NOT `import { type … }`. Under this repo's
 // `verbatimModuleSyntax`, the inline form is emitted as `import {} from "…"` — a
@@ -74,7 +72,6 @@ const StartHereCard = memo(StartHereCardBase);
 const PracticeHubSegRow = memo(PracticeHubSegRowBase);
 const PackPromo = memo(PackPromoBase);
 const LandingOffer = memo(LandingOfferBase);
-const SurfaceHistory = memo(SurfaceHistoryBase);
 
 /**
  * DesktopPracticePage — Level 2 (PR-C2: locked-prototype parity).
@@ -2361,9 +2358,12 @@ export default function DesktopPracticePage() {
   const openCtPicker = useCallback(() => setCtPickerOpen(true), []);
   const closeCbqPicker = useCallback(() => setCbqPickerOpen(false), []);
   const closeCtPicker = useCallback(() => setCtPickerOpen(false), []);
-  const openQuickPracticeReview = useCallback(
-    (r: Parameters<typeof buildQuickPracticeReviewHref>[0]) => navigateTo(buildQuickPracticeReviewHref(r)),
-    [navigateTo],
+  // QP-HISTORY-1 - the hub no longer lists past sessions; one small link opens the Quick Practice page
+  // with its "Your sessions" panel already open (`history=1`). Signed-in (cloud) students only.
+  const showQpHistoryLink = !!user?.uid && !user.isLocalSession;
+  const openQuickPracticeHistory = useCallback(
+    () => navigateTo(`/practice/${grade}/${scope.subject}?history=1`),
+    [navigateTo, grade, scope.subject],
   );
   const quickPracticeExtra = useMemo(
     () => (
@@ -2388,6 +2388,36 @@ export default function DesktopPracticePage() {
       </label>
     ),
     [timerOn],
+  );
+  const quickPracticeHistoryLink = useMemo(
+    () =>
+      showQpHistoryLink ? (
+        <button
+          type="button"
+          data-testid="hub-qp-history-link"
+          onClick={openQuickPracticeHistory}
+          style={{
+            marginTop: 9,
+            alignSelf: "flex-start",
+            background: "none",
+            border: "none",
+            padding: "6px 0",
+            minHeight: 32,
+            fontSize: 12,
+            fontWeight: 600,
+            color: PRIMARY_GREEN,
+            textDecoration: "underline",
+            cursor: "pointer",
+          }}
+        >
+          Your past sessions
+        </button>
+      ) : null,
+    [showQpHistoryLink, openQuickPracticeHistory],
+  );
+  const quickPracticeExtraWithHistory = useMemo(
+    () => (quickPracticeHistoryLink ? <>{quickPracticeExtra}{quickPracticeHistoryLink}</> : quickPracticeExtra),
+    [quickPracticeExtra, quickPracticeHistoryLink],
   );
   const hasTopRow = !!buckets.topRow;
   const worksheetExtra = useMemo(
@@ -2575,7 +2605,7 @@ export default function DesktopPracticePage() {
                   to={quickPracticeTarget}
                   disabledHint="Pick a topic to start"
                   onActivate={navigateTo}
-                  extra={quickPracticeExtra}
+                  extra={quickPracticeExtraWithHistory}
                 />
                 <ModeCard
                   accent="worksheet"
@@ -3230,19 +3260,6 @@ export default function DesktopPracticePage() {
                   </span>
                 </div>
               </section>
-            ) : null}
-
-            {/* QP-SCORECARD-2 B - "Your past sessions": this student's saved Quick Practice
-                sessions (name, date, score), newest first, local-first then the cloud. A row
-                reopens THAT scorecard read-only on the Quick Practice page (`review=<id>`).
-                Signed-in only: a signed-out / browse visitor sees the hub exactly as before. */}
-            {user?.uid && !user.isLocalSession ? (
-              <SurfaceHistory
-                surface="quick-practice"
-                uid={user.uid}
-                cloud
-                onOpen={openQuickPracticeReview}
-              />
             ) : null}
 
             {/* PACKS-VISIBLE-1 - the printable PDF packs, below the options; Board Pass stays first. */}

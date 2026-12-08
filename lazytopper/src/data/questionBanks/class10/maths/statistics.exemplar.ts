@@ -98,8 +98,11 @@ export const STAT_EXEMPLAR: CanonicalQuestion[] = [
 
   { id: "STAT-N-EXEM-13-VSA-002", subject: "Maths", topicKey: "statistics", subtopic: "Assumed Mean Choice", section: "B", marks: 2, format: "Short", difficulty: "Medium", bloomSkill: "Analysing",
     questionText: "In calculating the mean of grouped data using the assumed-mean method, must 'a' (the assumed mean) be one of the mid-points of the classes? Justify briefly.",
-    solutionSteps: ["[1 mark] No. The NCERT note (page 266) states that the assumed mean a (and step h) can be any non-zero numbers; the formula x̄ = a + (Σfd/Σf) still holds.", "[1 mark] Choosing a as a class mark is conventional because it keeps deviations small, but it is NOT a requirement."],
-    finalAnswer: "False — a can be any number; class-mark choice is conventional.",
+    solutionSteps: [
+      "[1 mark] No. The assumed mean a can be any convenient number; the formula x̄ = a + (Σfᵢdᵢ/Σfᵢ), with dᵢ = xᵢ − a, gives the same mean for every choice of a.",
+      "[1 mark] Choosing a as a class mark is conventional because it keeps deviations small, but it is NOT a requirement.",
+    ],
+    finalAnswer: "No — a can be any number; choosing a class mark is only a convenience.",
     ncertRef: "Exemplar Ex 13.2 Q2", isCompetencyBased: true },
 
   // ===== Section C — Short Answer (3 marks) =====

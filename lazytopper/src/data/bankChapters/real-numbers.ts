@@ -2,7 +2,7 @@
 // Regenerate from lazytopper/ with: pnpm run gen:bank-chapters
 // src/data/bankChapters/bankChapters.guard.test.ts fails when this file disagrees with the aggregator.
 
-// Chapter "real-numbers" (Maths): 312 served rows from 22 source arrays, 51 withheld.
+// Chapter "real-numbers" (Maths): 311 served rows from 22 source arrays, 52 withheld.
 // Each source is [spread position in RAW_CANONICAL_QUESTION_BANK, the array, is it an AI pack].
 
 import { defineChapter } from "./defineChapter";
@@ -90,6 +90,7 @@ export default defineChapter("real-numbers", [
   "RN2-060",
   "RN2-061",
   "RN-N-NCERT-1-MCQ-003",
+  "RN-N-NCERT-1-MCQ-004",
   "RN-N-NCERT-1-AR-001",
   "RN-N-NCERT-1-SA-004",
   "RN-N-NCERT-1-CB-002",

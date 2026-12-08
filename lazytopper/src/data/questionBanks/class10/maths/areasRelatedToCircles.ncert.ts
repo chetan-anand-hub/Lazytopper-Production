@@ -112,7 +112,11 @@ export const ARC_NCERT: CanonicalQuestion[] = [
 
   { id: "ARC-N-NCERT-11-SA-004", subject: "Maths", topicKey: "areas-related-to-circles", subtopic: "Grazing Area", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "A horse is tied to a peg at one corner of a square grass field of side 15 m by a 5 m long rope. Find the area of the field in which the horse can graze.",
-    solutionSteps: ["[1 mark] At the corner of a square the horse can graze along a quadrant of radius 5 m.", "[1 mark] Area = (1/4) × πr² = (1/4) × (22/7) × 25 = 550/28 = 275/14 cm² in our units, but using π = 22/7 here gives (1/4) × π × 25.", "[1 mark] Numerically with π = 22/7: area = (1/4) × (22/7) × 25 = 550/28 ≈ 19.64 m²."],
+    solutionSteps: [
+      "[1 mark] At the corner of a square the horse can graze along a quadrant of radius 5 m.",
+      "[1 mark] Area = (1/4) × πr² = (1/4) × (22/7) × 5² = 550/28 m².",
+      "[1 mark] Grazing area = 550/28 ≈ 19.64 m².",
+    ],
     finalAnswer: "Grazing area ≈ 19.64 m².",
     ncertRef: "NCERT Ex 11.1 Q8(i)", isCompetencyBased: true },
 

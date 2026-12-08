@@ -116,8 +116,12 @@ export const ARC_EXEMPLAR2: CanonicalQuestion[] = [
 
   { id: "ARC-N-EXEM2-11-SA-004", subject: "Maths", topicKey: "areas-related-to-circles", subtopic: "Area of a Segment", section: "C", marks: 3, format: "Short", difficulty: "Hard", bloomSkill: "Applying",
     questionText: "Find the area of the segment of a circle of radius 12 cm whose corresponding sector has a central angle of 60°. (Use π = 3.14)",
-    solutionSteps: ["[1 mark] Area of sector = (60/360) × π × 12² = (1/6) × 3.14 × 144 = 75.36 cm².", "[1 mark] The triangle formed by the two radii and the chord is equilateral (the included angle is 60°), with area (√3/4)(12²) = 36√3 cm².", "[1 mark] Area of segment = sector − triangle = (75.36 − 36√3) cm² ≈ 13.04 cm²."],
-    finalAnswer: "(75.36 − 36√3) cm² ≈ 13.04 cm².",
+    solutionSteps: [
+      "[1 mark] Area of sector = (60/360) × π × 12² = (1/6) × 3.14 × 144 = 75.36 cm².",
+      "[1 mark] The triangle formed by the two radii and the chord is equilateral (the included angle is 60°), with area (√3/4)(12²) = 36√3 cm².",
+      "[1 mark] Area of segment = sector − triangle = (75.36 − 36√3) cm² = 75.36 − 62.352 ≈ 13.01 cm² (taking √3 = 1.732).",
+    ],
+    finalAnswer: "(75.36 − 36√3) cm² ≈ 13.01 cm² (taking √3 = 1.732).",
     ncertRef: "Exemplar Ex 11.4 Q4", isCompetencyBased: true },
 
   { id: "ARC-N-EXEM2-11-SA-005", subject: "Maths", topicKey: "areas-related-to-circles", subtopic: "Area of a Circular Path + Cost", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",

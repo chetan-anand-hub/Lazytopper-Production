@@ -277,20 +277,23 @@ describe("(c) every published Science row is served, verified, and passes every 
       return [s.spec.slug, s.ncert.length, s.exemplar.length, by];
     });
     expect(counts).toEqual([
-      // HELD-KEYS-2 (8 Dec 2026): CHEM-EXMPLR-1-MCQ-015 and METAL-EXMPLR-3-MCQ-011 (both ledger "hold") withheld from the bank, so each chapter holds one fewer.
-      ["chemical-reactions-and-equations", 10, 10, { held: 11, "off-book-term": 33, "source-others": 3, syllabus: 1 }],
-      ["acids-bases-and-salts", 15, 16, { "off-book-term": 37, held: 6, "source-others": 4, "needs-figure": 2 }],
-      ["metals-and-non-metals", 5, 30, { "off-book-term": 37, "ref-mismatch": 3, held: 12, "source-others": 2, "needs-figure": 1 }],
-      ["carbon-and-its-compounds", 6, 18, { "off-book-term": 51, held: 2, "needs-figure": 3 }],
-      ["life-processes", 7, 9, { "off-book-term": 80, held: 4, "ref-mismatch": 14, "source-others": 1 }],
+      // HELD-KEYS-1 (8 Dec 2026): bank-key fixes to ledger-held rows removed some off-book terms, so those rows are now excluded
+      // as "held" (their ledger verdict) instead of "off-book-term"; one human-eye fix added a word outside the vocabulary (held -> off-book-term).
+      // Published counts are unchanged in every chapter.
+      // HELD-KEYS-2 (9 Dec 2026): CHEM-EXMPLR-1-MCQ-015 and METAL-EXMPLR-3-MCQ-011 (both ledger "hold") withheld, so chemical 16 -> 15 and metals 17 -> 16 held.
+      ["chemical-reactions-and-equations", 10, 10, { held: 15, "off-book-term": 29, "source-others": 3, syllabus: 1 }],
+      ["acids-bases-and-salts", 15, 16, { "off-book-term": 36, held: 6, "source-others": 4, "needs-figure": 2 }],
+      ["metals-and-non-metals", 5, 30, { "off-book-term": 33, "ref-mismatch": 3, held: 16, "source-others": 2, "needs-figure": 1 }],
+      ["carbon-and-its-compounds", 6, 18, { "off-book-term": 50, held: 3, "needs-figure": 3 }],
+      ["life-processes", 7, 9, { "off-book-term": 78, held: 6, "ref-mismatch": 14, "source-others": 1 }],
       ["control-and-coordination", 5, 21, { "off-book-term": 43, "source-others": 3, held: 2 }],
       ["how-do-organisms-reproduce", 5, 15, { "off-book-term": 50, held: 8, "source-others": 3 }],
       // BANK-RETIRE-1 addendum (19 Nov 2026): HERED-EXMPLR-8-LA-003 (not self-contained) withheld, so heredity off-book-term 25 -> 24.
-      ["heredity", 0, 8, { "off-book-term": 24, "ref-not-a-book-question": 2, held: 1 }],
+      ["heredity", 0, 8, { "off-book-term": 23, "ref-not-a-book-question": 2, held: 2 }],
       ["light-reflection-and-refraction", 28, 15, { held: 10, "source-others": 4, "needs-figure": 2, "off-book-term": 11, "step-marking": 1 }],
-      ["human-eye-and-colourful-world", 14, 13, { held: 4, "off-book-term": 10, "source-others": 1 }],
+      ["human-eye-and-colourful-world", 14, 13, { held: 3, "off-book-term": 11, "source-others": 1 }],
       ["electricity", 38, 11, { held: 14, "needs-figure": 3, "off-book-term": 16, "source-others": 6, syllabus: 1 }],
-      ["magnetic-effects-of-electric-current", 10, 0, { "off-book-term": 20, "source-others": 4, held: 8, "needs-figure": 1 }],
+      ["magnetic-effects-of-electric-current", 10, 0, { "off-book-term": 19, "source-others": 4, held: 9, "needs-figure": 1 }],
       ["our-environment", 6, 0, { "ref-stale-numbering": 7, "off-book-term": 2 }],
     ]);
   });

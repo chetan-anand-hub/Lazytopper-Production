@@ -36,6 +36,12 @@ vi.mock("../services/adaptivePracticeEngine", () => ({
   recordWrongAnswer: () => {},
 }));
 vi.mock("../services/guidedJourneyService", () => ({ recordDetour: () => {} }));
+// QP-HISTORY-1: the row download goes through the REAL sheet builder; only the PDF engine call is replaced.
+const pdfSpy = vi.hoisted(() => ({ download: vi.fn(async () => undefined) }));
+vi.mock("../services/quickPracticeGradedSheet", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../services/quickPracticeGradedSheet")>();
+  return { ...actual, downloadQuickPracticeGradedSheet: pdfSpy.download };
+});
 
 const spies = vi.hoisted(() => ({
   recordAttempt: vi.fn(() => "recorded"),
@@ -368,26 +374,88 @@ describe("QP-SCORECARD-2 C · the tutor round trip returns to the SAME scorecard
   });
 });
 
-describe("QP-SCORECARD-2 B · Your past sessions on the Quick Practice page", () => {
-  it("★★ the uid's saved session is listed by name and reopens read-only with ZERO recording calls", async () => {
+describe("QP-HISTORY-1 · Your sessions on the Quick Practice page (header control + panel)", () => {
+  it("★★ the header control opens the panel (rows, newest first); a row reopens read-only with ZERO recording calls", async () => {
     const { recordId } = await gradeAndAskTutor();
     cleanup();
     resetSpies();
     await renderAt(SET_URL(), [mkItem(1), mkItem(2), mkItem(3)]);
-    const list = await screen.findByTestId("qp-past-sessions");
-    expect(within(list).getByRole("heading", { name: "Your past sessions" })).toBeInTheDocument();
+    // Nothing at the bottom of the page any more; the control sits in the header row.
+    expect(screen.queryByTestId("qp-past-sessions")).toBeNull();
+    const control = await screen.findByTestId("qp-history-button");
+    expect(control.textContent).toContain("Your sessions");
+    expect(control.textContent).toContain("· 1");
+    fireEvent.click(control);
+    const panel = await screen.findByTestId("qp-history-panel");
+    const list = within(panel).getByTestId("qp-past-sessions");
     const row = within(list).getByRole("button", { name: /Re-open the .*Practice set scorecard/ });
     expect(row.textContent).toContain(recordId);
     fireEvent.click(row);
     expect(await screen.findByText(new RegExp(`${recordId} ·`))).toBeInTheDocument();
+    expect(screen.queryByTestId("qp-history-panel")).toBeNull(); // the panel closes behind the scorecard
     expect(await screen.findAllByTestId("sc-wrong-answer")).toHaveLength(2);
     expect(RECORDING()).toEqual(ZERO);
   });
 
-  it("CONTROL: a signed-out visitor sees no past-sessions list", async () => {
-    authUser.current = null;
+  it("panel closes on the close button and on Escape; the control stays", async () => {
+    await gradeAndAskTutor();
+    cleanup();
     await renderAt(SET_URL(), [mkItem(1)]);
+    fireEvent.click(await screen.findByTestId("qp-history-button"));
+    await screen.findByTestId("qp-history-panel");
+    fireEvent.click(screen.getByTestId("qp-history-close"));
+    expect(screen.queryByTestId("qp-history-panel")).toBeNull();
+    fireEvent.click(screen.getByTestId("qp-history-button"));
+    await screen.findByTestId("qp-history-panel");
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByTestId("qp-history-panel")).toBeNull();
+    expect(screen.getByTestId("qp-history-button")).toBeInTheDocument();
+  });
+
+  it("★★ each graded row has 'Download graded sheet' that builds the stored sheet through the existing download path", async () => {
+    const { recordId } = await gradeAndAskTutor();
+    cleanup();
+    resetSpies();
+    pdfSpy.download.mockClear();
+    await renderAt(SET_URL(), [mkItem(1), mkItem(2), mkItem(3)]);
+    fireEvent.click(await screen.findByTestId("qp-history-button"));
+    const btn = await screen.findByTestId("sh-row-download");
+    expect(btn.textContent).toBe("Download graded sheet");
+    fireEvent.click(btn);
+    await waitFor(() => expect(pdfSpy.download).toHaveBeenCalledTimes(1));
+    const sheet = (pdfSpy.download.mock.calls[0] as unknown[])[0] as { code: string };
+    expect(sheet.code).toBe(recordId);
+    // Read-only: a download writes nothing.
+    expect(RECORDING()).toEqual(ZERO);
+    // The row never reopened the scorecard.
+    expect(screen.getByTestId("qp-history-panel")).toBeInTheDocument();
+  });
+
+  it("a download that cannot be made shows the honest failure line on that row (no silent tap)", async () => {
+    await gradeAndAskTutor();
+    cleanup();
+    pdfSpy.download.mockRejectedValueOnce(new Error("pdf engine"));
+    await renderAt(SET_URL(), [mkItem(1), mkItem(2), mkItem(3)]);
+    fireEvent.click(await screen.findByTestId("qp-history-button"));
+    fireEvent.click(await screen.findByTestId("sh-row-download"));
+    expect(await screen.findByRole("alert")).toHaveTextContent(/Couldn't make the PDF/);
+  });
+
+  it("★ ?history=1 (the Practice hub link) opens the panel once on arrival and strips the flag", async () => {
+    await gradeAndAskTutor();
+    cleanup();
+    await renderAt(SET_URL("&history=1"), [mkItem(1)]);
+    expect(await screen.findByTestId("qp-history-panel")).toBeInTheDocument();
+    await waitFor(() => expect(lastLocation).not.toContain("history="));
+  });
+
+  it("CONTROL: a signed-out visitor has no control, no panel, no list (and ?history=1 is just stripped)", async () => {
+    authUser.current = null;
+    await renderAt(SET_URL("&history=1"), [mkItem(1)]);
+    expect(screen.queryByTestId("qp-history-button")).toBeNull();
+    expect(screen.queryByTestId("qp-history-panel")).toBeNull();
     expect(screen.queryByTestId("qp-past-sessions")).toBeNull();
+    await waitFor(() => expect(lastLocation).not.toContain("history="));
   });
 });
 

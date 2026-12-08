@@ -2,7 +2,7 @@
 // Regenerate from lazytopper/ with: pnpm run gen:bank-chapters
 // src/data/bankChapters/bankChapters.guard.test.ts fails when this file disagrees with the aggregator.
 
-// Served bank id -> {topicKey, subtopic, section} for 10173 rows, in aggregator order.
+// Served bank id -> {topicKey, subtopic, section} for 10171 rows, in aggregator order.
 // Ids and tags only, never question content. Read through ./bankIdIndex.ts.
 
 export const BANK_ID_INDEX_TOPIC_KEYS: readonly string[] = [
@@ -4596,7 +4596,6 @@ export const BANK_ID_INDEX_ROWS: ReadonlyArray<readonly [string, number, number,
   ["ACID-EXMPLR-2-MCQ-008", 14, 336, 0],
   ["ACID-EXMPLR-2-MCQ-009", 14, 342, 0],
   ["ACID-EXMPLR-2-MCQ-010", 14, 324, 0],
-  ["ACID-EXMPLR-2-MCQ-011", 14, 331, 0],
   ["ACID-EXMPLR-2-MCQ-012", 14, 343, 0],
   ["ACID-EXMPLR-2-MCQ-013", 14, 341, 0],
   ["ACID-EXMPLR-2-MCQ-014", 14, 329, 0],
@@ -5773,7 +5772,6 @@ export const BANK_ID_INDEX_ROWS: ReadonlyArray<readonly [string, number, number,
   ["MAG-EXMPLR-12-LA-007", 24, 819, 3],
   ["RN-N-NCERT-1-MCQ-001", 2, 21, 0],
   ["RN-N-NCERT-1-MCQ-002", 2, 22, 0],
-  ["RN-N-NCERT-1-MCQ-004", 2, 21, 0],
   ["RN-N-NCERT-1-MCQ-005", 2, 22, 0],
   ["RN-N-NCERT-1-AR-002", 2, 24, 0],
   ["RN-N-NCERT-1-SA-001", 2, 820, 1],

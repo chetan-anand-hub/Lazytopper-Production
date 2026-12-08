@@ -514,7 +514,9 @@ export const shouldResetBuiltOnPop = (
 type StrategyResolver = typeof import("../services/questionTypeFirstResolver");
 import { trackUxEvent } from "../services/uxTelemetry";
 import { stashGuestScore, takeGuestScore, type GuestScore } from "../services/guestScoreStash";
-import { isGradedQuestion, isHabitOnlyQuestion, mistakeTypeLabel, questionChipText } from "../lib/mistakeDisplay";
+import { isGradedQuestion, isHabitOnlyQuestion, mistakeTypeLabel, questionChipText, UNTYPED_MARKS_NOTE } from "../lib/mistakeDisplay";
+import { lazySheet } from "../lib/lazySheet";
+import QuickPracticeHistoryButton from "../components/practice/QuickPracticeHistoryButton";
 import {
   MISTAKE_KIND_LABEL,
   buildGradedAnswer,
@@ -589,7 +591,6 @@ import {
   type SessionPerQuestionPayload,
   type SessionRecord,
 } from "../services/sessionRecords";
-import SurfaceHistory from "../components/results/SurfaceHistory";
 import {
   SCORECARD_REVIEW_PARAM,
   recordBelongsToUid,
@@ -813,6 +814,18 @@ interface PracticeNavState {
   };
 }
 
+// QP-HISTORY-1 - the "Your sessions" overlay is its own lazy chunk (nothing in the entry chunk).
+const QuickPracticeHistoryPanel = lazySheet<{
+  uid: string;
+  onClose: () => void;
+  onOpen: (record: SessionRecord) => void;
+  onUpload?: (record: SessionRecord) => boolean | Promise<boolean>;
+  download: { onDownload: (record: SessionRecord) => void; busy: boolean; progress: string | null; error: string | null };
+}>(() => import("../components/practice/QuickPracticeHistoryPanel"));
+
+/** QP-HISTORY-1: `?history=1` opens the "Your sessions" panel once on arrival (the Practice hub's link). */
+export const QP_HISTORY_PARAM = "history";
+
 const FIRST_PRACTICE_KEY = "lazytopper.first_practice_tracked";
 
 /**
@@ -827,7 +840,7 @@ const FIRST_PRACTICE_KEY = "lazytopper.first_practice_tracked";
  * round-trip (QP already persists; the tutor already reads it via composePracticeRecordReturnOpener).
  */
 export interface PracticeOverlayProps {
-  /** Close the panel and return to the tutor. Called by the pinned ✕, and (via the host's
+/** Close the panel and return to the tutor. Called by the pinned ✕, and (via the host's
    *  nav-guard) by any in-panel navigation away from the practice route. Payload-free: the
    *  tutor reads the graded record back over storage, not over this channel (v1 — see
    *  [FU-QP-OVERLAY-INMEMORY-HANDBACK]). */
@@ -3738,29 +3751,81 @@ const packTopicKey = useMemo(() => {
   }, [qpPdfRun]);
   const reopenSeqRef = useRef(0);
   const reopenUid = !overlay && authUserForJourney?.uid && !authUserForJourney.isLocalSession ? authUserForJourney.uid : null;
+  // QP-HISTORY-1 - one loader for "reopen" and "download": the student's OWN stored record (local-first,
+  // then the cloud), its perQuestion payload and the bank's rows. Null = unreadable / another account's
+  // / another surface's record (callers stay silent, as before).
+  const loadSavedSession = useCallback(async (recordId: string) => {
+    if (!reopenUid || !recordId) return null;
+    let record = loadLocalSessionRecords(reopenUid).find((r) => r.id === recordId) ?? null;
+    if (!record) record = (await getSessionRecordsFromCloud(reopenUid)).find((r) => r.id === recordId) ?? null;
+    if (!record || record.surface !== "quick-practice" || !recordBelongsToUid(record, reopenUid)) return null;
+    const payload = await getSessionPerQuestion(reopenUid, record.perQuestionRef).catch(() => null);
+    const bank = new Map<string, BankRow>();
+    try {
+      const slugs = bankChaptersFor(record.topicKeys || []);
+      await ensureBankChapters(slugs);
+      for (const row of getBankRows(slugs)) bank.set(String(row.id), row);
+    } catch {
+      /* the bank chapter could not load (offline, not cached): the rows show what the record holds */
+    }
+    return { record, payload, bank };
+  }, [reopenUid]);
   const openSavedSession = useCallback(async (recordId: string) => {
     if (!reopenUid || !recordId) return;
     const seq = ++reopenSeqRef.current;
     try {
-      let record = loadLocalSessionRecords(reopenUid).find((r) => r.id === recordId) ?? null;
-      if (!record) record = (await getSessionRecordsFromCloud(reopenUid)).find((r) => r.id === recordId) ?? null;
-      if (!record || record.surface !== "quick-practice" || !recordBelongsToUid(record, reopenUid)) return;
-      const payload = await getSessionPerQuestion(reopenUid, record.perQuestionRef).catch(() => null);
-      const bank = new Map<string, BankRow>();
-      try {
-        const slugs = bankChaptersFor(record.topicKeys || []);
-        await ensureBankChapters(slugs);
-        for (const row of getBankRows(slugs)) bank.set(String(row.id), row);
-      } catch {
-        /* the bank chapter could not load (offline, not cached): the rows show what the record holds */
-      }
+      const loaded = await loadSavedSession(recordId);
+      if (!loaded) return;
       if (seq !== reopenSeqRef.current) return;
       qpClearPdfError();
-      setQpReopen({ record, payload, bank });
+      setQpReopen(loaded);
     } catch {
       /* honest fallback: the plain page */
     }
-  }, [reopenUid, qpClearPdfError]);
+  }, [reopenUid, loadSavedSession, qpClearPdfError]);
+
+  // QP-HISTORY-1 - "Your sessions" panel (header control, lazy overlay). `?history=1` (the Practice
+  // hub's "Your past sessions" link) opens it once on arrival, then the flag is stripped.
+  const [qpHistoryOpen, setQpHistoryOpen] = useState(false);
+  const historyParam = qp.get(QP_HISTORY_PARAM);
+  const historyConsumedRef = useRef(false);
+  useEffect(() => {
+    if (!historyParam || authLoading || historyConsumedRef.current) return;
+    historyConsumedRef.current = true;
+    const sp = new URLSearchParams(location.search);
+    sp.delete(QP_HISTORY_PARAM);
+    const search = sp.toString();
+    navigate({ pathname: location.pathname, search: search ? `?${search}` : "" }, { replace: true, state: location.state });
+    if (reopenUid && historyParam === "1") setQpHistoryOpen(true);
+  }, [historyParam, authLoading, reopenUid, location.pathname, location.search, location.state, navigate]);
+  // A row's "Download graded sheet": the SAME sheet the reopened scorecard offers, built from the stored
+  // payload + the bank's rows, through the SAME download path and progress / failure lines.
+  const downloadSavedSessionSheet = useCallback(async (record: SessionRecord) => {
+    qpClearPdfError();
+    const ok = await qpPdfRun(async (onProgress) => {
+      const loaded = await loadSavedSession(record.id);
+      const response = loaded?.payload?.response ?? null;
+      if (!loaded || !quickPracticeHasGradedSheet(response)) throw new Error("no graded sheet");
+      const sheet = buildQuickPracticeGradedSheet({
+        questions: (loaded.record.questionIds || []).map((qid) => loaded.bank.get(qid) ?? { id: qid }),
+        response,
+        name: loaded.record.title,
+        code: loaded.record.id,
+        subject: loaded.record.subject === "science" ? "Science" : "Maths",
+        grade: String(grade),
+        createdAt: new Date(loaded.record.gradedAt).toISOString(),
+        // The reopened scorecard's own note (variant.note): marks lost on a tap-only set with no typed four-type.
+        note:
+          (storedTapMarksLost(response?.results) ?? 0) > 0 &&
+          !(loaded.record.fourType && (loaded.record.fourType.conceptual || loaded.record.fourType.calculation || loaded.record.fourType.silly || loaded.record.fourType.presentation))
+            ? UNTYPED_MARKS_NOTE
+            : null,
+      });
+      if (!sheet) throw new Error("no graded sheet");
+      await downloadQuickPracticeGradedSheet(sheet, onProgress);
+    });
+    return ok;
+  }, [loadSavedSession, qpClearPdfError, qpPdfRun, grade]);
 
   // C — ONE reopen per return: the `review` param is consumed once, then stripped with
   // `replace` (no extra history entry). Waits for auth to resolve; signed-out / overlay → just
@@ -4113,6 +4178,14 @@ const packTopicKey = useMemo(() => {
           <span style={{ fontWeight: 700, color: "hsl(220, 25%, 12%)" }}>Practice</span>
           <span aria-hidden="true">/</span>
           <span>Class {grade} - {subjectTitle}</span>
+          {/* QP-HISTORY-1 - "Your sessions" (graded sheets + upload reminder), up here like Worksheet's. */}
+          {reopenUid && (
+            <QuickPracticeHistoryButton
+              user={authUserForJourney}
+              refreshKey={awaitingRefresh + (qpReopen ? 1 : 0) + (sessionFinished ? 1 : 0)}
+              onOpen={() => setQpHistoryOpen(true)}
+            />
+          )}
         </nav>
         )}
 
@@ -5237,12 +5310,31 @@ const packTopicKey = useMemo(() => {
   );
 })()}
 
-{/* QP-SCORECARD-2 B - "Your past sessions": this student's saved Quick Practice sessions,
-    newest first (signed-in only; never in the tutor overlay). A row reopens its scorecard. */}
-{reopenUid && (
-  <div data-testid="qp-past-sessions">
-    <SurfaceHistory surface="quick-practice" uid={reopenUid} cloud onOpen={(r) => void openSavedSession(r.id)} />
-  </div>
+{/* QP-HISTORY-1 - "Your sessions": the lazy overlay behind the header control (was the bottom "Your
+    past sessions" list). Signed-in only; never in the tutor overlay (reopenUid is null there). */}
+{reopenUid && qpHistoryOpen && (
+  <QuickPracticeHistoryPanel
+    uid={reopenUid}
+    onClose={() => setQpHistoryOpen(false)}
+    onFailed={() => setQpHistoryOpen(false)}
+    onOpen={(r) => {
+      setQpHistoryOpen(false);
+      void openSavedSession(r.id);
+    }}
+    onUpload={async (r) => {
+      const snap = await loadQuickPracticePaper(authUserForJourney, r.id).catch(() => null);
+      if (!snap || snap.pending.length === 0) return false;
+      setQpHistoryOpen(false);
+      openLaterPanel(snap);
+      return true;
+    }}
+    download={{
+      onDownload: (r) => void downloadSavedSessionSheet(r),
+      busy: qpSheetDownloading,
+      progress: qpPdf.progress,
+      error: qpPdf.error,
+    }}
+  />
 )}
 
 {/* \u2605\u2605 \u00a74b \u00b7 THE 402 REACHES THE STUDENT. GATE-2's sheet \u2014 the SAME component
@@ -5345,6 +5437,7 @@ export const practiceArrivalKey = (search: string): string => {
   const sp = new URLSearchParams(search);
   sp.delete(QP_BUILT_PARAM);
   sp.delete(SCORECARD_REVIEW_PARAM);
+  sp.delete(QP_HISTORY_PARAM); // QP-HISTORY-1: the hub link's one-shot "open Your sessions" flag, stripped by the page
   sp.sort();
   return sp.toString();
 };

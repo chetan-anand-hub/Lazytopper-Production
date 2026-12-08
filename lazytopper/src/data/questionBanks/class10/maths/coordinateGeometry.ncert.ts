@@ -114,9 +114,13 @@ export const CG_NCERT: CanonicalQuestion[] = [
 
   { id: "CG-N-NCERT-7-EX-014", subject: "Maths", topicKey: "coordinate-geometry", subtopic: "Distance Formula", section: "B", marks: 2, format: "Short", difficulty: "Easy", bloomSkill: "Applying",
     questionText: "Find the distance between the points (0, 0) and (36, 15).",
-    answer: "Distance = √[(36−0)² + (15−0)²] = √(1296 + 225) = √1521 = 39 units. (Hence the distance between towns A and B is 39 km.)",
-    solutionSteps: ["[1 mark] d = √[(36)² + (15)²] = √(1296 + 225) = √1521.", "[0.5 mark] √1521 = 39 since 39² = 1521.", "[0.5 mark] Therefore the distance between towns A and B is 39 km."],
-    finalAnswer: "39 units (39 km).",
+    answer: "Distance = √[(36−0)² + (15−0)²] = √(1296 + 225) = √1521 = 39 units.",
+    solutionSteps: [
+      "[1 mark] d = √[(36)² + (15)²] = √(1296 + 225) = √1521.",
+      "[0.5 mark] √1521 = 39 since 39² = 1521.",
+      "[0.5 mark] Therefore the distance between the points (0, 0) and (36, 15) is 39 units.",
+    ],
+    finalAnswer: "39 units.",
     ncertRef: "NCERT Ex 7.1 Q2", isCompetencyBased: true,
     strategyHint: "Recognise (15, 36, 39) as a Pythagorean triple — saves time." },
 
