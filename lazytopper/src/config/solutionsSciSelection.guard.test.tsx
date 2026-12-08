@@ -280,9 +280,9 @@ describe("(c) every published Science row is served, verified, and passes every 
       // HELD-KEYS-1 (8 Dec 2026): bank-key fixes to ledger-held rows removed some off-book terms, so those rows are now excluded
       // as "held" (their ledger verdict) instead of "off-book-term"; one human-eye fix added a word outside the vocabulary (held -> off-book-term).
       // Published counts are unchanged in every chapter.
-      ["chemical-reactions-and-equations", 10, 10, { held: 15, "off-book-term": 30, "source-others": 3, syllabus: 1 }],
+      ["chemical-reactions-and-equations", 10, 10, { held: 16, "off-book-term": 29, "source-others": 3, syllabus: 1 }],
       ["acids-bases-and-salts", 15, 16, { "off-book-term": 36, held: 6, "source-others": 4, "needs-figure": 2 }],
-      ["metals-and-non-metals", 5, 30, { "off-book-term": 34, "ref-mismatch": 3, held: 16, "source-others": 2, "needs-figure": 1 }],
+      ["metals-and-non-metals", 5, 30, { "off-book-term": 33, "ref-mismatch": 3, held: 17, "source-others": 2, "needs-figure": 1 }],
       ["carbon-and-its-compounds", 6, 18, { "off-book-term": 50, held: 3, "needs-figure": 3 }],
       ["life-processes", 7, 9, { "off-book-term": 78, held: 6, "ref-mismatch": 14, "source-others": 1 }],
       ["control-and-coordination", 5, 21, { "off-book-term": 43, "source-others": 3, held: 2 }],

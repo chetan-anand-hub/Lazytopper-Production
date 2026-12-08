@@ -596,13 +596,13 @@ export const CHEM_REACTIONS_EXEMPLAR: CanonicalQuestion[] = [
     questionText:
       "Identify the reducing agent in the following reactions:\n(a) 4NH₃ + 5O₂ → 4NO + 6H₂O\n(b) H₂O + F₂ → HF + HOF\n(c) Fe₂O₃ + 3CO → 2Fe + 3CO₂\n(d) 2H₂ + O₂ → 2H₂O",
     answer:
-      "(a) NH₃ is the reducing agent (it loses H / gets oxidised, donating electrons to O₂).\n(b) H₂O is the reducing agent (loses H to form HOF and HF).\n(c) CO is the reducing agent (loses electrons, gets oxidised to CO₂; reduces Fe₂O₃ to Fe).\n(d) H₂ is the reducing agent (gets oxidised, loses electrons to O₂).",
+      "(a) NH₃ is the reducing agent (it loses hydrogen and gains oxygen — it gets oxidised).\n(b) H₂O is the reducing agent (it loses hydrogen and gets oxidised, while F₂ gains hydrogen and is reduced).\n(c) CO is the reducing agent (it gains oxygen and is oxidised to CO₂; it reduces Fe₂O₃ to Fe).\n(d) H₂ is the reducing agent (it gains oxygen and is oxidised to H₂O).",
     solutionSteps: [
-      "[1 mark] Reducing agent = substance that gets oxidised (loses H, gains O, or loses electrons) and thereby reduces another species.",
-      "[0.5 mark] (a) N in NH₃ goes from −3 to +2 (oxidised) → NH₃ is reducing agent; O₂ is oxidising agent.",
+      "[1 mark] Reducing agent = the substance that gets oxidised (gains oxygen or loses hydrogen) and so reduces the other substance.",
+      "[0.5 mark] (a) NH₃ loses hydrogen and gains oxygen (its N ends up in NO) → oxidised; O₂ gains hydrogen (forms H₂O) → reduced. NH₃ is the reducing agent.",
       "[0.5 mark] (b) H₂O loses hydrogen (its O ends up in HOF), so H₂O is oxidised; F₂ gains hydrogen (forms HF), so F₂ is reduced. Hence H₂O is the reducing agent.",
-      "[0.5 mark] (c) C in CO is +2; in CO₂ is +4 (oxidised). So CO is reducing agent; Fe₂O₃ is oxidising agent (Fe³⁺ → Fe⁰).",
-      "[0.5 mark] (d) H in H₂ is 0; in H₂O is +1 (oxidised). H₂ is reducing agent; O₂ is oxidising agent.",
+      "[0.5 mark] (c) CO gains oxygen (→ CO₂) → oxidised; Fe₂O₃ loses oxygen (→ Fe) → reduced. CO is the reducing agent.",
+      "[0.5 mark] (d) H₂ gains oxygen (→ H₂O) → oxidised; O₂ is reduced. H₂ is the reducing agent.",
     ],
     finalAnswer:
       "(a) NH₃ (b) H₂O (c) CO (d) H₂",
@@ -798,9 +798,9 @@ export const CHEM_REACTIONS_EXEMPLAR: CanonicalQuestion[] = [
     answer:
       "(a) Na₂CO₃(aq) + HCl(aq) → NaCl(aq) + NaHCO₃(aq).\n(b) NaHCO₃(aq) + HCl(aq) → NaCl(aq) + H₂O(l) + CO₂(g).\n(c) 2CuSO₄ + 4KI → Cu₂I₂ + I₂ + 2K₂SO₄.",
     solutionSteps: [
-      "[1 mark] (a) With 1:1 mole ratio, only one H from H₂CO₃ is exchanged: Na 2 LHS → 1 in NaCl + 1 in NaHCO₃ = 2 ✓. Cl 1=1 ✓. HCO₃: 1 formed from CO₃ + H ✓. Balanced as written.",
-      "[1 mark] (b) NaHCO₃ + HCl → NaCl + H₂CO₃; H₂CO₃ decomposes to H₂O + CO₂. Net: NaHCO₃ + HCl → NaCl + H₂O + CO₂. Na 1=1, H 1+1=2, C 1=1, O 3=3, Cl 1=1 ✓.",
-      "[1 mark] (c) Cu²⁺ is reduced to Cu⁺ (in Cu₂I₂); I⁻ is oxidised to I₂. Balance: 2 Cu (for Cu₂I₂); 4 I needed → 4 KI; 2 K₂SO₄ on RHS gives 4 K; 2 SO₄ on LHS = 2 on RHS ✓. Half of the I⁻ goes to Cu₂I₂ (2 I), half becomes I₂ (2 I) → balanced.",
+      "[1 mark] (a) Na₂CO₃ + HCl → NaCl + NaHCO₃ (equal amounts). Na 2 = 1 + 1 ✓; Cl 1 = 1 ✓; H 1 = 1 ✓; C 1 = 1 ✓; O 3 = 3 ✓. Balanced as written.",
+      "[1 mark] (b) NaHCO₃ + HCl → NaCl + H₂O + CO₂. Na 1 = 1; H 1 + 1 = 2; C 1 = 1; O: LHS 3, RHS 1 + 2 = 3; Cl 1 = 1 ✓.",
+      "[1 mark] (c) Cu₂I₂ needs 2 Cu → 2CuSO₄; Cu₂I₂ and I₂ together need 4 I → 4KI; 4 K → 2K₂SO₄; SO₄: 2 = 2 ✓. 2CuSO₄ + 4KI → Cu₂I₂ + I₂ + 2K₂SO₄.",
     ],
     finalAnswer:
       "(a) Na₂CO₃+HCl→NaCl+NaHCO₃. (b) NaHCO₃+HCl→NaCl+H₂O+CO₂. (c) 2CuSO₄+4KI→Cu₂I₂+I₂+2K₂SO₄.",
@@ -1076,7 +1076,7 @@ export const CHEM_REACTIONS_EXEMPLAR: CanonicalQuestion[] = [
       "(a) CO₂: turns lime water (Ca(OH)₂ solution) milky due to formation of insoluble CaCO₃. Excess CO₂ makes the milkiness disappear (Ca(HCO₃)₂ is soluble).\n(b) SO₂: turns acidified potassium dichromate (orange) green; or decolourises acidified KMnO₄. Also has a pungent smell of burning sulphur.\n(c) O₂: relights a glowing splinter (the splinter bursts into flame in pure O₂).\n(d) H₂: produces a 'pop' sound with a burning splinter — H₂ burns explosively in air to form water.",
     solutionSteps: [
       "[1 mark] (a) Pass the gas through fresh lime water. White milkiness = CaCO₃ formed. Test reaction: CO₂ + Ca(OH)₂ → CaCO₃↓ + H₂O.",
-      "[1 mark] (b) Pass gas through acidified K₂Cr₂O₇ solution. Orange → green colour change indicates SO₂ (Cr⁶⁺ reduced to Cr³⁺).",
+      "[1 mark] (b) Pass the gas through acidified potassium dichromate (K₂Cr₂O₇) solution. An orange → green colour change indicates SO₂.",
       "[1 mark] (c) Bring a glowing wooden splinter near the mouth of the test tube; in pure O₂ it bursts into flame because O₂ supports combustion vigorously.",
       "[1 mark] (d) Bring a burning splinter near the mouth of the test tube; hydrogen burns with a characteristic 'pop' sound.",
       "[1 mark] The 'pop' is hydrogen burning in air: 2H₂(g) + O₂(g) → 2H₂O(l).",
