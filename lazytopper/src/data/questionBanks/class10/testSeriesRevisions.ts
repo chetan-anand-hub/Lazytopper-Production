@@ -51,8 +51,7 @@ export const TEST_SERIES_REVISION_ROWS: CanonicalQuestion[] = [
     ],
     answer: "(A) Both Assertion and Reason are true and Reason is the correct explanation of Assertion.",
     solutionSteps: [
-      "In ΔABC right-angled at B, for the acute angle A: sin A = BC/AC and cos A = AB/AC, so sin²A + cos²A = (BC² + AB²)/AC².",
-      "By the Reason (Pythagoras' theorem), AB² + BC² = AC², so sin²A + cos²A = AC²/AC² = 1. Both are true and the Reason explains the Assertion. Answer: (A)"
+      "(A) In ΔABC right-angled at B, sin A = BC/AC and cos A = AB/AC, so sin²A + cos²A = (BC² + AB²)/AC² = AC²/AC² = 1 by Pythagoras' theorem (the Reason): both are true and the Reason explains the Assertion. Answer: (A)"
     ],
     finalAnswer: "Option (A) — both true and Reason explains Assertion.",
     ncertRef: "Exemplar Ch8 (derived)", isCompetencyBased: true,

@@ -212,6 +212,7 @@ import { ACCESS_CHECKING_LINE, ACCESS_FAILED_LINE, AccessChecking, AccessFailed,
 import { FREE_TESTS_ALLOWED, countTestsTaken, isBeforeSeriesRules, scorecardUploadNotAllowed, seriesStartDecision } from "../lib/testSeries/seriesAccess";
 import SeriesCrumb from "../components/testSeries/SeriesCrumb";
 import { TEST_SERIES_NAV_PATH, seriesPaperBackTarget, seriesPaperPath, tsNavDisabled, withSeriesReturn } from "../lib/testSeries/seriesNav";
+import { cloudReadFailed } from "../services/recordsReadStatus";
 import { FM_PAPER_PARAM, fullMockSeriesLabel, seriesMockNumber, seriesMockWorksheetId, seriesPaperKeyOfWorksheetId } from "../lib/testSeries/testSeries";
 import { FOCUS_PARAM, focusSectionsLabel, focusSetCodeOfWorksheetId, focusSetLabel, focusSetOf, focusSetWorksheetId } from "../lib/testSeries/focusSets";
 import { useDerivedWrittenGraded } from "../hooks/useDerivedWrittenGraded";
@@ -381,7 +382,8 @@ export default function FullMockPage() {
   const loadRecords = useCallback(async () => {
     try {
       const all = await getSessionRecordsFromCloud(user?.uid);
-      sittingRecordsRef.current = all;
+      // TS-VERSION-1: a failed cloud read (local mirror only) is "history unknown" - the builders then serve version 1.
+      sittingRecordsRef.current = cloudReadFailed(all) ? null : all;
       setRecords(all);
       return all;
     } catch {

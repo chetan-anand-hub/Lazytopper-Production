@@ -56,6 +56,7 @@ import {
   type DrawnChapterTest,
 } from "../components/chaptertest/chapterTestBlueprint";
 import { CbqShareNote } from "../lib/cbq/CbqShareNote";
+import { cloudReadFailed } from "../services/recordsReadStatus";
 import { CT_PROGRESS_PREFIX, paperRouteKey } from "../lib/papers/resumablePaper";
 import { freeTsWeeklyDisabled } from "../config/mockViewLimits";
 import { claimNewPaperView, NEW_PAPER_LIMIT_LINE, NEW_PAPER_LIMIT_SAVED_LINE } from "../components/auth/MockViewGate";
@@ -357,7 +358,8 @@ export default function ChapterTestPage() {
   const loadRecords = useCallback(async () => {
     try {
       const all = await getSessionRecordsFromCloud(user?.uid);
-      sittingRecordsRef.current = all;
+      // TS-VERSION-1: a failed cloud read (local mirror only) is "history unknown" - the builders then serve version 1.
+      sittingRecordsRef.current = cloudReadFailed(all) ? null : all;
       setRecords(all);
       return all;
     } catch {
