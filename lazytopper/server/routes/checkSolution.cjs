@@ -1596,7 +1596,8 @@ function createCheckSolutionRoute(deps) {
     const gradedResults = results.filter(isGraded);
     const gradedMarksAwarded = gradedResults.reduce((s, r) => s + (Number(r.marksAwarded) || 0), 0);
     const gradedMarksTotal = gradedResults.reduce((s, r) => s + (Number(r.totalMarks) || 0), 0);
-    const worksheetTotalMarks = results.reduce((s, r) => s + (Number(r.totalMarks) || 0), 0);
+    // SUBJECT-SCOPE-1 · a question from another subject was never checked: it is not part of the paper's total.
+    const worksheetTotalMarks = results.filter((r) => r._reason !== 'outOfScope').reduce((s, r) => s + (Number(r.totalMarks) || 0), 0);
     return {
       ok: true,
       worksheetId,

@@ -249,3 +249,42 @@ test('§SS.8 copy comes from the ONE config', () => {
   assert.equal(SS.OUT_OF_SCOPE_ROW_COPY, 'Not checked — outside Maths and Science');
   assert.match(SS.DETECT_SUBJECT_SCOPE_RULE, /^- SUBJECT SCOPE — LazyTopper checks only CBSE Class 10 Maths and Science\. /);
 });
+
+/* §SS.9 — review fixes (9 Dec 2026): B1(b) a supported subject wrongly put after "Other:" reads back IN
+   scope; S1 the fair-use count skips out-of-scope rows; S2 the paper total counts only checked questions. */
+test('§SS.9 B1(b) "Other: Physics|Chemistry|Biology|Maths|Mathematics|Science" (any case) is IN scope — never refused', async () => {
+  const cases = [['Other: Physics', 'Science'], ['other: CHEMISTRY', 'Science'], ['Other - Biology', 'Science'], ['Other: Maths', 'Maths'],
+    ['OTHER: mathematics', 'Maths'], ['Other: Science', 'Science'], ['Other: Environmental Science', 'Science'], ['Other (Math)', 'Maths']];
+  for (const [label, subject] of cases) assert.deepEqual(SS.readDetectedSubject(label), { subject, outOfScope: false, otherSubject: null }, label);
+  // CONTROL — a real other subject is still out of scope.
+  assert.equal(SS.readDetectedSubject('Other: History').outOfScope, true);
+  // end to end through detect: no flag, and v2 carries the subject read back
+  const h = buildRoute([REPLY([Q(1, 'What is ozone and how is it depleted?', 'Other: Biology'), Q(2, 'Find x if 2x = 6.', 'Other: Mathematics')], { detectedSubject: 'Other: Biology' })]);
+  await h.route.handleDetectQuestion({ question: 'p', topicVocabulary: VOCAB, acceptsV2: true }, {});
+  assert.equal(h.body().detectedSubject, 'Science');
+  assert.equal(h.body().detectedOutOfScope, undefined);
+  assert.deepEqual(h.body().questions.map((q) => [q.outOfScope, q.subject]), [[undefined, 'Science'], [undefined, 'Maths']]);
+});
+
+test('§SS.10 S1 fair use counts only the questions that will be graded (a trial student with 2 left can send [History, Maths, Maths])', () => {
+  const { countQuestions } = require('../services/fairUse.cjs');
+  const body = { questions: [{ qNumber: 1, questionText: 'Salt March', outOfScope: true }, { qNumber: 2, questionText: 'Solve 2x = 4.' }, { qNumber: 3, questionText: 'Solve 3x = 9.' }] };
+  assert.equal(countQuestions('/api/grade-worksheet', body), 2);
+  // CONTROL — unflagged, all three count (and `outOfScope: false` is not a skip)
+  assert.equal(countQuestions('/api/grade-worksheet', { questions: body.questions.map((q) => ({ ...q, outOfScope: false })) }), 3);
+  assert.equal(countQuestions('/api/grade-worksheet', { questions: [{ qNumber: 1, questionText: 'x', outOfScope: true }] }), 0);
+});
+
+test('§SS.11 S2 the paper total counts only checked questions (an out-of-scope row is not in worksheetTotalMarks)', async () => {
+  const h = buildRoute([ONE_GRADED]);
+  await h.route.handleGradeWorksheet(WS_REQ([
+    { qNumber: 1, marks: 1, questionText: 'Solve 2x = 4.' },
+    { qNumber: 2, marks: 3, questionText: 'Describe the Salt March of 1930.', outOfScope: true },
+  ]), {});
+  assert.equal(h.body().worksheetTotalMarks, 1);
+  assert.equal(h.body().results[1].totalMarks, 3, 'the row keeps its own marks for display');
+  // CONTROL — without the flag both count.
+  const c = buildRoute([{ results: [ONE_GRADED.results[0], { qNumber: 2, couldNotRead: true }], summary: 'ok' }]);
+  await c.route.handleGradeWorksheet(WS_REQ([{ qNumber: 1, marks: 1, questionText: 'Solve 2x = 4.' }, { qNumber: 2, marks: 3, questionText: 'Describe the Salt March of 1930.' }]), {});
+  assert.equal(c.body().worksheetTotalMarks, 4);
+});

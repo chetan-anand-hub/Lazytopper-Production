@@ -239,7 +239,7 @@ describe("SUBJECT-SCOPE-1 — a question from another subject is never graded (A
       );
       const { container } = render(page());
       await typeAndReadQuestion("Two questions");
-      const line = await screen.findByTestId("ci-out-of-scope-rows");
+      const line = await screen.findByTestId("ci-out-of-scope-rows-line");
       expect(line.textContent).toBe("Q2: Not checked — outside Maths and Science. Only the Maths and Science answers will be marked.");
       expect(screen.queryByTestId("ci-out-of-scope")).toBeNull();
       const answerInput = container.querySelectorAll('input[type="file"]')[0] as HTMLInputElement;
@@ -254,4 +254,52 @@ describe("SUBJECT-SCOPE-1 — a question from another subject is never graded (A
       await waitFor(() => expect(screen.getByTestId("not-graded-list").textContent).toContain("Q2: Not checked — outside Maths and Science"));
     });
   }
+
+  it("★ review B1: a WRONG 'History' read of a real Maths question — 'It's Maths — check it anyway' re-enables Grade and GRADES it as Maths", async () => {
+    setWidth(360);
+    H.checkSolutionImage.mockResolvedValue({
+      ok: true, totalMarks: 3, marksAwarded: 3, percentage: 100, annotatedSteps: [],
+      mistakeSummary: { conceptual: 0, calculation: 0, silly: 0, presentation: 0 }, teacherNote: "Good.",
+    });
+    render(page());
+    await typeAndReadQuestion(HISTORY_TEXT);
+    typeAnswer("Working.");
+    await act(async () => {});
+    expect(gradeButton()).toBeDisabled();
+    fireEvent.click(screen.getByText("It's Maths — check it anyway"));
+    await act(async () => {});
+    expect(screen.queryByTestId("ci-out-of-scope")).toBeNull();
+    expect(document.body.textContent).toContain("Detected:");
+    await waitFor(() => expect(gradeButton()).not.toBeDisabled());
+    fireEvent.click(gradeButton());
+    await waitFor(() => expect(H.checkSolutionImage).toHaveBeenCalledTimes(1));
+    expect(JSON.stringify(H.checkSolutionImage.mock.calls[0][0])).toContain('"subject":"Maths"');
+  });
+
+  it("★ review B1: on a mixed paper a row's 'check it anyway' sends it UNFLAGGED (graded and charged like any other)", async () => {
+    setWidth(1280);
+    H.detectQuestion.mockImplementation(async (req: { purpose?: string }) => (req.purpose ? { ok: true, topics: [] } : MIXED_READ));
+    const { container } = render(page());
+    await typeAndReadQuestion("Two questions");
+    fireEvent.click(await screen.findByTestId("ci-check-anyway-1-Science"));
+    await act(async () => {});
+    expect(screen.queryByTestId("ci-out-of-scope-rows")).toBeNull();
+    const answerInput = container.querySelectorAll('input[type="file"]')[0] as HTMLInputElement;
+    fireEvent.change(answerInput, { target: { files: [new File(["png-bytes"], "answers.png", { type: "image/png" })] } });
+    const grade = await screen.findByRole("button", { name: /Grade my answer|Retry grading/ });
+    await waitFor(() => expect(grade).not.toBeDisabled());
+    fireEvent.click(grade);
+    await waitFor(() => expect(H.gradeWorksheet).toHaveBeenCalledTimes(1));
+    const sent = H.gradeWorksheet.mock.calls[0][0] as { questions: Array<Record<string, unknown>> };
+    expect(sent.questions.map((q) => Object.prototype.hasOwnProperty.call(q, "outOfScope"))).toEqual([false, false]);
+  });
+
+  it("nit: a mixed paper's chip counts only the questions it will grade", async () => {
+    setWidth(1280);
+    H.detectQuestion.mockImplementation(async (req: { purpose?: string }) => (req.purpose ? { ok: true, topics: [] } : MIXED_READ));
+    render(page());
+    await typeAndReadQuestion("Two questions");
+    await screen.findByTestId("ci-out-of-scope-rows");
+    expect(document.body.textContent).toContain("Upload your answer sheet (image or PDF) below to grade the 1 Maths and Science question.");
+  });
 });

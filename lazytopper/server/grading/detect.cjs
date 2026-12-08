@@ -463,7 +463,9 @@ function normaliseDetectedQuestions(rawQuestions, o) {
     if (o.acceptsV2 === true) {
       const chapter = scope && scope.outOfScope ? null
         : e.chapter != null && vocab.has(String(e.chapter).trim()) ? String(e.chapter).trim() : null;
-      const subj = chapter ? vocab.get(chapter) : String(e.subject || '');
+      // (an "Other: Physics" read back IN scope carries its subject: readDetectedSubject's mapping, which for
+      // every other label equals the legacy /sci/ · /math/ test below.)
+      const subj = chapter ? vocab.get(chapter) : (scope && scope.subject) || String(e.subject || '');
       Object.assign(out, {
         questionId: 'q' + (i + 1),
         subject: scope && scope.outOfScope ? null : /sci/i.test(subj) ? 'Science' : /math/i.test(subj) ? 'Maths' : null,

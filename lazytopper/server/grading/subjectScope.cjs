@@ -14,7 +14,9 @@
 // Do not add a subject without its banks, topics and grading rules.
 //
 // ★ KILL SWITCH: SUBJECT_SCOPE_DISABLED=1 restores the pre-lane detect prompt BYTE FOR BYTE and the
-// pre-lane subject mapping (checkSolution.test.cjs §SS pins both).
+// pre-lane subject mapping (grading/subjectScope.test.cjs §SS.1 pins both). IT COVERS DETECT ONLY: with it
+// on, no question is flagged out of scope, so nothing downstream fires — but the grade route's scope split,
+// the fair-use count and the client notice still honour an `outOfScope` flag that a client sends.
 
 const SUBJECT_SCOPE = Object.freeze({
   board: 'CBSE',
@@ -22,8 +24,10 @@ const SUBJECT_SCOPE = Object.freeze({
   /** The subjects LazyTopper checks, in display order. `match` reads a model's label (legacy order:
    *  Science is tested first, exactly as the pre-lane `/sci/i ? … : /math/i ? …` mapping). */
   subjects: Object.freeze([
-    Object.freeze({ name: 'Maths', match: /math/i, matchOrder: 2 }),
-    Object.freeze({ name: 'Science', match: /sci/i, matchOrder: 1 }),
+    // `inScopeNames`: a name the model may wrongly put after "Other:" that IS this subject (a branch of it,
+    // or the subject itself) — read back IN scope, never refused (review B1(b), 9 Dec 2026).
+    Object.freeze({ name: 'Maths', match: /math/i, matchOrder: 2, inScopeNames: Object.freeze(['maths', 'math', 'mathematics']) }),
+    Object.freeze({ name: 'Science', match: /sci/i, matchOrder: 1, inScopeNames: Object.freeze(['science', 'general science', 'physics', 'chemistry', 'biology', 'environmental science', 'environmental studies', 'evs']) }),
   ]),
 });
 
@@ -103,7 +107,13 @@ function readDetectedSubject(raw, opts = {}) {
   const s = raw == null ? '' : String(raw);
   if (opts.scoped !== false) {
     const m = OTHER_PREFIX.exec(s);
-    if (m) return { subject: null, outOfScope: true, otherSubject: cleanOtherName(s.slice(m[0].length)) };
+    if (m) {
+      const named = cleanOtherName(s.slice(m[0].length));
+      // "Other: Physics" / "Other: Mathematics" is a supported subject after all: read it IN scope.
+      const back = named ? SUBJECT_SCOPE.subjects.find((x) => x.inScopeNames.includes(named.toLowerCase())) : null;
+      if (back) return { subject: back.name, outOfScope: false, otherSubject: null };
+      return { subject: null, outOfScope: true, otherSubject: named };
+    }
     if (/\bsocial\s*(?:science|studies)\b/i.test(s)) return { subject: null, outOfScope: true, otherSubject: 'Social Science' };
   }
   return { subject: legacySubjectOf(s), outOfScope: false, otherSubject: null };

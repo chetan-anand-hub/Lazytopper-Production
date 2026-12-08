@@ -533,7 +533,9 @@ function resolveSurface(req, reqPath, body, pass) {
 function countQuestions(reqPath, body) {
   if (reqPath === CHECK_SOLUTION_PATH) return 1;
   const list = body && typeof body === 'object' && Array.isArray(body.questions) ? body.questions : [];
-  return list.filter((q) => (Number(q && q.qNumber) || 0) > 0 && String((q && q.questionText) || '').trim()).length;
+  // SUBJECT-SCOPE-1: a question flagged `outOfScope` (another subject) is never graded nor charged
+  // (checkSolution.cjs gradeStructuredSet), so it never counts against the allowance either.
+  return list.filter((q) => (Number(q && q.qNumber) || 0) > 0 && String((q && q.questionText) || '').trim() && !(q && q.outOfScope === true)).length;
 }
 
 /* ── The body, read once ───────────────────────────────────────────────────── */
