@@ -26,7 +26,11 @@ const letter = (s: PackSubject | null): "M" | "S" => (s === "science" ? "S" : "M
  */
 export const REVISED_PACK_PAPER_CODES: ReadonlyMap<string, string> = new Map([
   ["PK-M-PO-WS", "PK-M-PO-WS-V2"],
-  ["PK-S-FULL-M5", "PK-S-FULL-M5-V2"],
+  // TS-VERSION-1 (owner ruling 8 Dec 2026 23:07 IST, "drop them if they are wrong"): Mock 5's Q4, METAL-NCERT-3-MCQ-002, has no single right option
+  // (sources split between (c) zinc coating and (d) all of the above, and none is safely right for a frying pan); swapped in place for
+  // METAL-EXMPLR-3-MCQ-025 (same chapter, Section A, 1-mark MCQ; ledger "publish"), the same swap as Test Series FM-S5 version 2. Buyers holding
+  // the -V2 PDF keep grading against their saved copy under -V2.
+  ["PK-S-FULL-M5", "PK-S-FULL-M5-V3"],
   ["PK-S-MEOE-WS", "PK-S-MEOE-WS-V2"],
   // CBQ-PACK-HOLDS (cofounder ruling 27 Nov 2026): 14 ledger-held rows left the packs (PACK_LEDGER_HELD_IDS). Each paper or CBQ set that held
   // one drops a question, which renumbers the questions after it, so a student grading the OLD PDF must keep its saved copy under the OLD code.

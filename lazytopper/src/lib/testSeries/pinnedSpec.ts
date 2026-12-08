@@ -49,4 +49,6 @@ export interface PinnedResult<T> {
    * question) and the page says so. Empty for every paper today.
    */
   missingIds: string[];
+  /** TS-VERSION-1: the paper version this sitting was built from (1 = the pinned paper). Its worksheet id carries the same version. */
+  version?: number;
 }

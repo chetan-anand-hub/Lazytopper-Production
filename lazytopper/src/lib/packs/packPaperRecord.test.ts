@@ -52,8 +52,8 @@ describe("packPaperCode", () => {
   it("only the corrected graded papers carry a -V2 suffix (3 PACK-SYLLABUS-1 + 6 CBQ-PACK-HOLDS; the 14 CBQ sets are in packSyllabus.guard.test.ts)", () => {
     const v2: string[] = [];
     for (const slug of PACK_CHAPTER_SLUGS) for (const kind of ["ct1", "ct2", "ws"] as const) if (packPaperCode({ kind, chapter: slug }).endsWith("-V2")) v2.push(packPaperCode({ kind, chapter: slug }));
-    for (const subject of ["maths", "science"] as const) for (let n = 1; n <= 8; n += 1) if (packPaperCode({ kind: "mock", subject, n }).endsWith("-V2")) v2.push(packPaperCode({ kind: "mock", subject, n }));
-    expect(v2.sort()).toEqual(["PK-M-FULL-M8-V2", "PK-M-PO-WS-V2", "PK-S-ABAS-CT2-V2", "PK-S-CRAE-CT2-V2", "PK-S-ELE-CT2-V2", "PK-S-FULL-M5-V2", "PK-S-MANM-CT1-V2", "PK-S-MANM-WS-V2", "PK-S-MEOE-WS-V2"]);
+    for (const subject of ["maths", "science"] as const) for (let n = 1; n <= 8; n += 1) if (packPaperCode({ kind: "mock", subject, n }).match(/-V[23]$/)) v2.push(packPaperCode({ kind: "mock", subject, n }));
+    expect(v2.sort()).toEqual(["PK-M-FULL-M8-V2", "PK-M-PO-WS-V2", "PK-S-ABAS-CT2-V2", "PK-S-CRAE-CT2-V2", "PK-S-ELE-CT2-V2", "PK-S-FULL-M5-V3", "PK-S-MANM-CT1-V2", "PK-S-MANM-WS-V2", "PK-S-MEOE-WS-V2"]); // TS-VERSION-1: Mock 5 is -V3 (second swap)
   });
 });
 
@@ -163,18 +163,19 @@ describe("pack papers join the existing download -> pending -> upload path", () 
   // PACK-SYLLABUS-1 (owner ruling 5 Nov 2026): the three corrected graded papers print `<old code>-V2`. A student holding the OLD
   // PDF keeps grading against the copy saved under the OLD code; a re-download of the corrected paper files a separate record.
   it.each([
-    ["pack_chapter:polynomials", "Worksheet · Questions", "PK-M-PO-WS", "worksheet"],
-    ["pack_chapter:magnetic-effects-of-electric-current", "Worksheet · Questions", "PK-S-MEOE-WS", "worksheet"],
-    ["pack_mock:science", "Mock 5 · Questions", "PK-S-FULL-M5", "full-mock"],
-  ] as const)("%s %s: the corrected paper files under %s-V2 and leaves the old-code record alone", async (packId, label, oldCode, surface) => {
+    ["pack_chapter:polynomials", "Worksheet · Questions", "PK-M-PO-WS", "worksheet", "PK-M-PO-WS-V2"],
+    ["pack_chapter:magnetic-effects-of-electric-current", "Worksheet · Questions", "PK-S-MEOE-WS", "worksheet", "PK-S-MEOE-WS-V2"],
+    // TS-VERSION-1: Mock 5 was corrected twice; a -V2 buyer's record is the one the -V3 paper must leave alone.
+    ["pack_mock:science", "Mock 5 · Questions", "PK-S-FULL-M5-V2", "full-mock", "PK-S-FULL-M5-V3"],
+  ] as const)("%s %s: the corrected paper files under its new code and leaves the old-code record (%s) alone", async (packId, label, oldCode, surface, nowCode) => {
     const pack = owned(packId);
     const { ctx, exportPdf } = mk(pack);
     const f = (await buildPackFiles(ref(pack), ctx)).find((x) => x.label === label)!;
-    expect(f.code).toBe(`${oldCode}-V2`);
+    expect(f.code).toBe(nowCode);
     await f.build();
-    expect(exportPdf.mock.calls[0][2]).toBe(`${oldCode}-V2`);
+    expect(exportPdf.mock.calls[0][2]).toBe(nowCode);
     // The student's existing paper under the OLD code, already graded (modelled on the record just filed).
-    const filed = loadLocalSessionRecords("u1").find((r) => r.id === `${oldCode}-V2`)!;
+    const filed = loadLocalSessionRecords("u1").find((r) => r.id === nowCode)!;
     writeSessionRecord(user, { ...filed, id: oldCode, status: "graded", marksAwarded: 11, marksTotal: 20, questionIds: ["OLD-1", "OLD-2"] } as SessionRecord);
     await f.build(); // a re-download of the corrected paper
     const recs = loadLocalSessionRecords("u1");
@@ -182,13 +183,13 @@ describe("pack papers join the existing download -> pending -> upload path", () 
     expect(old.status).toBe("graded");
     expect(old.marksAwarded).toBe(11);
     expect(old.questionIds).toEqual(["OLD-1", "OLD-2"]);
-    const fresh = recs.find((r) => r.id === `${oldCode}-V2`)!;
+    const fresh = recs.find((r) => r.id === nowCode)!;
     expect(fresh.status).toBe("pending-upload");
     expect(fresh.surface).toBe(surface);
-    const row = pendingFromSessionRecords(recs).find((p) => p.code === `${oldCode}-V2`)!;
+    const row = pendingFromSessionRecords(recs).find((p) => p.code === nowCode)!;
     expect(row).toBeTruthy();
     expect(row.code.startsWith("PK-")).toBe(true);
-    expect(row.href).toContain(`${oldCode}-V2`);
+    expect(row.href).toContain(nowCode);
   });
 });
 

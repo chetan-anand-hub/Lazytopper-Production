@@ -15,6 +15,7 @@ import { buildPinnedFullMock, unservedMockIds, type PinnedMockIdentity } from ".
 import { loadRawBankRowsById } from "./rawBankRows";
 import { focusSetKey, focusSetMinutes, type FocusSet } from "./focusSets";
 import type { SeriesPinnedSpec } from "./paperManifest";
+import { paperVersionSpec, versionForBuild, withPaperVersion, type SittingsInput } from "./paperVersions";
 
 export interface FocusSetSpec extends SeriesPinnedSpec {
   /** Total marks of the set (the sum of its rows' marks; the guard pins it). */
@@ -65,11 +66,21 @@ export function buildFocusSetFromSpec(
 }
 
 /** The page's entry: the subject's bank must already be loaded (useBankSubject). Null when the set cannot be built. */
-export async function buildFocusSet(set: FocusSet, identity: PinnedMockIdentity): Promise<BuiltFocusSet | null> {
-  const spec = focusSetSpecOf(set.code);
+export async function buildFocusSet(set: FocusSet, identity: PinnedMockIdentity, versionInput?: SittingsInput): Promise<BuiltFocusSet | null> {
+  // TS-VERSION-1: a NEW sitting gets the version paperVersions.servedPaperVersion picks; its worksheet id carries that version.
+  const key = focusSetKey(set.code);
+  const version = versionForBuild(key, versionInput);
+  const spec = version > 1 ? focusVersionSpec(key, version) : focusSetSpecOf(set.code);
   if (!spec) return null;
   const unserved = unservedMockIds(spec, set.subject);
   const raw = unserved.length ? await loadRawBankRowsById(unserved) : new Map<string, CanonicalQuestion>();
-  const built = buildFocusSetFromSpec(set, spec, identity, raw);
-  return built.drawn.paper.questions.length > 0 ? built : null;
+  const built = buildFocusSetFromSpec(set, spec, { ...identity, worksheetId: withPaperVersion(identity.worksheetId, version) }, raw);
+  return built.drawn.paper.questions.length > 0 ? { ...built, version } : null;
+}
+
+/** TS-VERSION-1: a focus set's version-v spec, with the marks / minutes the set needs (null when the version lacks them). */
+function focusVersionSpec(key: string, v: number): FocusSetSpec | null {
+  const spec = paperVersionSpec(key, v);
+  if (!spec || !Number.isFinite(spec.marks) || !(Number(spec.marks) > 0) || !Number.isFinite(spec.minutes)) return null;
+  return { ids: spec.ids, sections: spec.sections, marks: Number(spec.marks), minutes: Number(spec.minutes) };
 }

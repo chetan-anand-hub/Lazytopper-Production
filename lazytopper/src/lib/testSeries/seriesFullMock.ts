@@ -16,6 +16,7 @@ import type { DrawnFullMock } from "../../components/fullmock/fullMockBlueprint"
 import type { SeriesSubject } from "./testSeries";
 import { allPinnedSpecs } from "./pinnedSpec";
 import { buildSeriesFullMockPinned } from "./pinnedFullMock";
+import type { SittingsInput } from "./paperVersions";
 
 const mockKey = (subject: SeriesSubject, n: number) => `TS-FM-${subject === "Maths" ? "M" : "S"}${n}`;
 
@@ -57,8 +58,9 @@ export async function buildSeriesFullMock(
   subject: SeriesSubject,
   n: number,
   identity: { worksheetId: string; code: string; name: string; createdAt?: string },
-): Promise<{ drawn: DrawnFullMock; missingIds: string[] } | null> {
-  const pinned = await buildSeriesFullMockPinned(subject, mockKey(subject, n), identity);
+  versionInput?: SittingsInput,
+): Promise<{ drawn: DrawnFullMock; missingIds: string[]; version?: number } | null> {
+  const pinned = await buildSeriesFullMockPinned(subject, mockKey(subject, n), identity, versionInput);
   if (pinned) return pinned;
   const seeded = drawSeriesFullMock(subject, n, identity);
   return seeded ? { drawn: seeded, missingIds: [] } : null;

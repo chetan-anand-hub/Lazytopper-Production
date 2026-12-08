@@ -19,6 +19,7 @@ import { drawPackChapterTests, drawPackMocks } from "./packDraws";
 import { chapterPackDrawRows, drawPackWorksheetRowsSafe, hashSeed, withProvenance, chapterPackRows } from "./packContent";
 import { allPackPins, packChapterTestPapers, packMockPapers, packPinSpec, packWorksheetRows, type PackPaperIds } from "./packPins";
 import { allPinnedSpecs } from "../testSeries/pinnedSpec";
+import { paperVersionSpec } from "../testSeries/paperVersions";
 
 /** BANK-RETIRE-1 (19 Nov 2026, owner ruling: retire, not repair): 515 generated AI-pack rows left the served bank, so the SEEDED draw of these 43 of the
  *  94 pack papers moved (a smaller candidate pool). The PINNED papers did not move: all 94 are rebuilt from packPaperIds.json and are byte-identical to
@@ -122,6 +123,14 @@ describe("PACK-PIN-1 pins file", () => {
           expect(pack.sections).toBe(ts.sections);
           expect(pack.ids.map((id) => (id === "SAV-N-EXEM2-12-LA-009" ? "SAV-N-EXEM2-12-LA-013" : id))).toEqual(ts.ids);
           expect(pack.ids).not.toContain("SAV-N-EXEM2-12-LA-013");
+          continue;
+        }
+        if (subject === "science" && n === 5) {
+          // TS-VERSION-1 (owner ruling 8 Dec 2026): METAL-NCERT-3-MCQ-002 has no single right option. The pack's Mock 5 and Test Series FM-S5
+          // make the SAME swap (-> METAL-EXMPLR-3-MCQ-025): the pack's pin changed in place (re-coded PK-S-FULL-M5-V3), the series paper by a
+          // VERSION (FM-S5 version 2; version 1 stays pinned for students who already sat it). So the pack equals the series' LATEST version.
+          expect(pack).toEqual({ ids: paperVersionSpec("TS-FM-S5", 2)!.ids, sections: paperVersionSpec("TS-FM-S5", 2)!.sections });
+          expect(pack.ids.map((id) => (id === "METAL-EXMPLR-3-MCQ-025" ? "METAL-NCERT-3-MCQ-002" : id))).toEqual(series["TS-FM-S5"].ids);
           continue;
         }
         expect(pack, `${subject} ${n}`).toEqual(series[`TS-FM-${letter}${n}`]);

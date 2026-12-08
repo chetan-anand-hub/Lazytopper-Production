@@ -575,6 +575,7 @@ import { OUR_ENVIRONMENT_C3_CBQ_LT_GENERATED } from './questionBanks/class10/sci
 // Authentic questions; authored solutions (registered in AI_GENERATED_SOLUTION_SOURCES below).
 import { OE_TEXTBOOK } from './questionBanks/class10/science/ourEnvironment.ncert';
 import { BANK_RETIRE_1_OWNER_WITHHOLD_IDS, BANK_RETIRE_1_WITHHELD_IDS } from "./bankFix/bankRetire1Withholds";
+import { TEST_SERIES_REVISION_ROWS } from './questionBanks/class10/testSeriesRevisions';
 
 // ★ EXPORTED FOR CONTROLS THAT MUST OUTLIVE WITHHOLDING (QUARANTINE-1, 2026-09-03).
 // The bank below is the raw concatenation, BEFORE `WITHHELD_QUESTION_IDS` is applied.
@@ -1111,6 +1112,9 @@ export const RAW_CANONICAL_QUESTION_BANK: CanonicalQuestion[] = [
   ...OE_TEXTBOOK,
   // PYQ-RESTORE-B (2026-10-23): CBSE 2025 Maths Standard Triangles (17 rows; appended last so no other array's spread position moves).
   ...TRIANGLES_PYQ_2025,
+  // TS-VERSION-1 (9 Dec 2026): corrected copies of 4 Test Series rows, served ONLY on their paper versions (withheld below). Appended
+  // last so no other array's spread position moves.
+  ...TEST_SERIES_REVISION_ROWS,
 ];
 
 // ---------------------------------------------------------------------------
@@ -2098,6 +2102,9 @@ export const WITHHELD_QUESTION_IDS: ReadonlySet<string> = new Set<string>([
   ...BANK_RETIRE_1_WITHHELD_IDS,
   // BANK-RETIRE-1 addendum (19 Nov, owner-approved, separate from the 515 above): APQ-M-POLY-004, APQ-M-PLE-009, APQ-M-STAT-008, HERED-EXMPLR-8-LA-003 (reasons: bankFix/bankRetire1Withholds.ts)
   ...BANK_RETIRE_1_OWNER_WITHHOLD_IDS,
+  // TS-VERSION-1 (owner rulings 8 Dec 23:07 / 9 Dec 03:12 IST): the corrected Test Series rows are SERIES-ONLY - not served in practice
+  // or any draw (so nothing else moves); the paper versions (lib/testSeries/paperVersionSwaps.ts) resolve them from the raw bank.
+  ...TEST_SERIES_REVISION_ROWS.map((q) => q.id),
 ]);
 
 /**

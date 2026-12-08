@@ -24,6 +24,7 @@ import type { PersistedWorksheet, PersistedWorksheetQuestion } from "../../servi
 import { loadRawBankRowsById } from "./rawBankRows";
 import { loadPinnedSpec, tsPinDisabledFor, type PinnedResult } from "./pinnedSpec";
 import type { SeriesPinnedSpec } from "./paperManifest";
+import { paperVersionSpec, versionForBuild, withPaperVersion, type SittingsInput } from "./paperVersions";
 
 export interface PinnedChapterArgs {
   subject: CTSubject;
@@ -133,12 +134,18 @@ export function buildPinnedChapterTest(
  * The page's entry (LAZY chunk): the pinned paper for `paperKey`, or null when it cannot be built (kill switch set, no spec, chapter
  * not loaded) - the caller then falls back to today's seeded draw. The chapter must already be loaded (ensureBankChapters).
  */
-export async function buildSeriesChapterTest(paperKey: string, args: PinnedChapterArgs): Promise<PinnedResult<DrawnChapterTest> | null> {
+export async function buildSeriesChapterTest(
+  paperKey: string,
+  args: PinnedChapterArgs,
+  versionInput?: SittingsInput,
+): Promise<PinnedResult<DrawnChapterTest> | null> {
   if (tsPinDisabledFor(paperKey)) return null;
-  const spec = await loadPinnedSpec(paperKey);
+  // TS-VERSION-1: a NEW sitting gets the version paperVersions.servedPaperVersion picks; its worksheet id carries that version.
+  const version = versionForBuild(paperKey, versionInput);
+  const spec = version > 1 ? paperVersionSpec(paperKey, version) : await loadPinnedSpec(paperKey);
   if (!spec) return null;
   const unserved = unservedChapterIds(spec, args.subject, args.topicKey);
   const raw = unserved.length ? await loadRawBankRowsById(unserved) : new Map<string, CanonicalQuestion>();
-  const built = buildPinnedChapterTest(args, spec, raw);
-  return built.drawn.paper.questions.length > 0 ? built : null;
+  const built = buildPinnedChapterTest({ ...args, worksheetId: withPaperVersion(args.worksheetId, version) }, spec, raw);
+  return built.drawn.paper.questions.length > 0 ? { ...built, version } : null;
 }

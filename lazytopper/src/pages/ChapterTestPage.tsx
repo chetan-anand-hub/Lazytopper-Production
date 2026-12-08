@@ -208,6 +208,26 @@ function formatClock(totalSeconds: number): string {
   const m = Math.floor(s / 60);
   return `${m}:${(s % 60).toString().padStart(2, "0")}`;
 }
+/** TS-VERSION-1: the worksheet ids of the chapter-test sittings this tab has saved in progress (CT-RELOAD-1 entries carry their paper). */
+function savedCtSittingIds(): string[] {
+  const out: string[] = [];
+  if (typeof window === "undefined") return out;
+  try {
+    for (let i = 0; i < window.sessionStorage.length; i += 1) {
+      const key = window.sessionStorage.key(i);
+      if (!key || !key.startsWith(CT_PROGRESS_PREFIX)) continue;
+      try {
+        const wid = (JSON.parse(window.sessionStorage.getItem(key) || "null") as { paper?: { worksheetId?: unknown } } | null)?.paper?.worksheetId;
+        if (typeof wid === "string") out.push(wid);
+      } catch {
+        /* skip an unreadable entry */
+      }
+    }
+  } catch {
+    /* storage unavailable */
+  }
+  return out;
+}
 function mintChapterTestId(): string {
   return `ct-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 }
@@ -332,12 +352,16 @@ export default function ChapterTestPage() {
   const [mintNonce, setMintNonce] = useState(0);
   const [drawNonce] = useState(0);
 
+  // TS-VERSION-1: the student's sittings as last read (null = the read failed) - which Test Series paper VERSION a new sitting gets.
+  const sittingRecordsRef = useRef<SessionRecord[] | null>(null);
   const loadRecords = useCallback(async () => {
     try {
       const all = await getSessionRecordsFromCloud(user?.uid);
+      sittingRecordsRef.current = all;
       setRecords(all);
       return all;
     } catch {
+      sittingRecordsRef.current = null;
       setRecords([]);
       return [] as SessionRecord[];
     }
@@ -405,6 +429,10 @@ export default function ChapterTestPage() {
     const done = (drawn: DrawnChapterTest | null, missingIds: string[]) => {
       if (live) setPinned({ key: pinKey, drawn, missingIds, failed: !drawn });
     };
+    // TS-VERSION-1: this student's saved records + this tab's in-progress sittings (null when the records could not be read - the
+    // builder then serves the paper's ORIGINAL version, never moving a paper under a student we cannot see).
+    const sittingRecords = sittingRecordsRef.current;
+    const versionInput = { sittings: sittingRecords ? [...sittingRecords.map((r) => r.worksheetId), ...savedCtSittingIds()] : null };
     import("../lib/testSeries/pinnedChapterTest")
       .then((m) =>
         m.buildSeriesChapterTest(`TS-${seriesTest.code}`, {
@@ -415,7 +443,7 @@ export default function ChapterTestPage() {
           worksheetId: seriesChapterWorksheetId(mintChapterTestId(), seriesTest.topicKey, seriesTest.paper),
           code: mintedNomen.code,
           name: mintedNomen.name,
-        }),
+        }, versionInput),
       )
       .then((r) => done(r ? r.drawn : null, r ? r.missingIds : []))
       .catch(() => done(null, []));

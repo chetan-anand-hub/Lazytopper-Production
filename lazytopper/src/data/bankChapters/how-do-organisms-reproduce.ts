@@ -2,7 +2,7 @@
 // Regenerate from lazytopper/ with: pnpm run gen:bank-chapters
 // src/data/bankChapters/bankChapters.guard.test.ts fails when this file disagrees with the aggregator.
 
-// Chapter "how-do-organisms-reproduce" (Science): 497 served rows from 22 source arrays, 34 withheld.
+// Chapter "how-do-organisms-reproduce" (Science): 497 served rows from 23 source arrays, 35 withheld.
 // Each source is [spread position in RAW_CANONICAL_QUESTION_BANK, the array, is it an AI pack].
 
 import { defineChapter } from "./defineChapter";
@@ -28,6 +28,7 @@ import { REPR_CFPQ } from "../questionBanks/class10/science/how-do-organisms-rep
 import { CURATED_INLINE_QUESTIONS } from "../questionBanks/class10/curatedInline";
 import { REPRODUCTION_CBQ_LT_GENERATED } from "../questionBanks/class10/science/how-do-organisms-reproduce.cbq.ltgen";
 import { REPRODUCTION_CBQ_B1_LT_GENERATED } from "../questionBanks/class10/science/how-do-organisms-reproduce.b1.cbq.ltgen";
+import { TEST_SERIES_REVISION_ROWS } from "../questionBanks/class10/testSeriesRevisions";
 
 export default defineChapter("how-do-organisms-reproduce", [
   [40, REPRODUCTION_PACK1, true],
@@ -52,6 +53,7 @@ export default defineChapter("how-do-organisms-reproduce", [
   [415, CURATED_INLINE_QUESTIONS, false],
   [421, REPRODUCTION_CBQ_LT_GENERATED, false],
   [446, REPRODUCTION_CBQ_B1_LT_GENERATED, false],
+  [461, TEST_SERIES_REVISION_ROWS, false],
 ], [
   "REP-E13",
   "REP-H10",
@@ -87,4 +89,5 @@ export default defineChapter("how-do-organisms-reproduce", [
   "PYQ-S-2025-REPR-010",
   "PYQ-S-2024-REPR-006",
   "PYQ-S-2024-REPR-007",
+  "REPR-EXMPLR-7-SA-009-R2",
 ]);
