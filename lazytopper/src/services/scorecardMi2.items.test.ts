@@ -631,8 +631,9 @@ describe("(vii) W2 — 'Some pages couldn't be read' only when EVERY not-graded 
   const recOf = (code: string, results: WorksheetQuestionGrade[]) =>
     buildCheckImproveSessionRecord({ code, title: code, subject: "maths", topicSlug: "real-numbers", topicSource: "confirmed", response: ciResp(results), uid: "u-w2" });
   const cardText = (records: SessionRecord[]) => {
-    const { container } = render(createElement(CheckImproveHistoryPanel, { records, loading: false, defaultSubject: "maths", onOpen: () => {}, onClose: () => {} }));
-    const out = Array.from(container.querySelectorAll('[data-testid="ci-hcard-partial"]')).map((e) => e.textContent);
+    // SESSIONS-PICKER-2: the panel is portalled to <body> (so a transformed <main> cannot trap it) - read it there.
+    render(createElement(CheckImproveHistoryPanel, { records, loading: false, defaultSubject: "maths", onOpen: () => {}, onClose: () => {} }));
+    const out = Array.from(document.body.querySelectorAll('[data-testid="ci-hcard-partial"]')).map((e) => e.textContent);
     cleanup();
     return out;
   };
