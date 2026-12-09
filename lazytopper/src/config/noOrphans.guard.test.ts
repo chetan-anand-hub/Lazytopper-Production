@@ -37,6 +37,10 @@ const TEST_DIR = resolve(SRC, "test");
 // that lane closed, by owner ruling. Every src file must now be reachable from a live root.
 // The reason-required rule below still applies to any entry a future lane adds.
 export const ALLOWED_ORPHANS: Record<string, string> = {
+  // SESSIONS-PICKER-1 (9 Dec 2026): the CANONICAL "Your sessions" key stylesheet. Each host carries a verbatim copy instead of
+  // importing it (a module shared by five route chunks became its own chunk whose name cost the entry +46 B gz, PERF-3);
+  // sessionsButtonStyle.test.tsx reads it and pins every host's copy to it byte-for-byte.
+  "src/components/results/sessionsButtonStyle.ts": "canonical source of the shared 'Your sessions' key CSS; hosts carry pinned verbatim copies (PERF-3), read by sessionsButtonStyle.test.tsx",
   // TS-VERSION-1 (9 Dec 2026): the SOURCE table of the Test Series paper versions. The app reads the GENERATED files (seriesPaperVersions.json,
   // server/data/testSeriesPaperVersions.json); this table is read only by paperVersions.guard.test.ts, which derives those files from it and proves they equal it.
   "src/lib/testSeries/paperVersionSwaps.ts": "source table of the Test Series paper versions; read by paperVersions.guard.test.ts, which generates and pins the JSON the app reads",
