@@ -466,6 +466,20 @@ function createLimits(deps = {}) {
     }
   }
   /**
+   * FM-CUSTOM-1: (uid, kind, worksheetId) -> Promise<boolean>, true for a live Test Series Pack owner's "Choose chapters" paper
+   * (testSeriesChecks.ownerCustomPaper). Used ONLY to keep that paper's scorecard breakdown open, as for a series paper; downloads
+   * and grading are not widened here. Absent -> exactly today's limits.
+   */
+  const customOwnerPaper = typeof deps.customOwnerPaper === 'function' ? deps.customOwnerPaper : null;
+  async function isCustomOwnerPaper(uid, kind, worksheetId) {
+    if (!customOwnerPaper || kind !== 'full-mock' || typeof worksheetId !== 'string' || !worksheetId) return false;
+    try {
+      return (await customOwnerPaper(uid, kind, worksheetId)) === true;
+    } catch {
+      return false;
+    }
+  }
+  /**
    * FREE-TS-WEEKLY: (kind, worksheetId) -> boolean, true when the id is a Test Series paper of that kind (testSeriesChecks.isSeriesPaperId);
    * (uid) -> true/false/null, a live Test Series Pack owner (testSeriesChecks.ownsActive; null = unreadable). Absent -> no weekly rule.
    */
@@ -933,6 +947,10 @@ function createLimits(deps = {}) {
     if (worksheetId && worksheetId.length <= PAPER_KEY_MAX && (await isSeriesFreeTestPaper(uid, kind, worksheetId))) {
       emit('limits.detail.test_series_free_test');
       return open({ testSeries: true, freeTest: true });
+    }
+    if (worksheetId && worksheetId.length <= PAPER_KEY_MAX && (await isCustomOwnerPaper(uid, kind, worksheetId))) {
+      emit('limits.detail.test_series_custom');
+      return open({ testSeries: true, custom: true });
     }
     const db = ledgerDb();
     if (!db || typeof db.runTransaction !== 'function') {

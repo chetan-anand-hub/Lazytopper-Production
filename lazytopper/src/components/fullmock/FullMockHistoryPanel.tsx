@@ -18,6 +18,16 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { isGradedPaperRecord, PAPER_NOT_GRADED_LINE, type SessionRecord, type SessionSubject } from "../../services/sessionRecords";
 import { ScoreRing, DotStrip } from "../chaptertest/ChapterTestHistoryRail";
+import { customPaperOfWorksheetId } from "../../lib/fullmock/customPaper";
+import { resolveTopicDisplayName } from "../../utils/topicResolver";
+
+/** FM-CUSTOM-1: a chosen-chapters paper compares only with the SAME chapters; full-syllabus papers only with each other. */
+const customCodeOf = (r: SessionRecord): string | null => customPaperOfWorksheetId(r.worksheetId)?.code ?? null;
+/** FM-CUSTOM-1: "Polynomials · Triangles · Statistics" for a chosen-chapters record, else null. */
+function customChaptersLine(r: SessionRecord): string | null {
+  const c = customPaperOfWorksheetId(r.worksheetId);
+  return c ? c.chapters.map((slug) => resolveTopicDisplayName(c.subject, slug)).join(" · ") : null;
+}
 
 type SubjectTab = SessionSubject | "all";
 
@@ -41,7 +51,8 @@ function relativeDate(ms: number): string {
  *  only when both are graded out of the same total (a fair comparison); else null. */
 function deltaVsPrevious(record: SessionRecord, ordered: SessionRecord[]): string | null {
   const later = ordered.filter(
-    (r) => r.subject === record.subject && r.status === "graded" && r.gradedAt < record.gradedAt,
+    (r) =>
+      r.subject === record.subject && r.status === "graded" && r.gradedAt < record.gradedAt && customCodeOf(r) === customCodeOf(record),
   );
   const prev = later[0];
   if (!prev || prev.marksTotal !== record.marksTotal || record.marksTotal <= 0) return null;
@@ -242,6 +253,11 @@ export default function FullMockHistoryPanel({
                   <div className="lt-ct__hcard-top">
                     <div>
                       <div className="lt-ct__hcard-name">{r.title}</div>
+                      {customChaptersLine(r) && (
+                        <div className="lt-ct__hcard-code" data-testid="fm-history-custom-chapters">
+                          {customChaptersLine(r)}
+                        </div>
+                      )}
                       <div className="lt-ct__hcard-code">
                         {r.id} · {relativeDate(r.gradedAt)}
                       </div>

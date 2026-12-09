@@ -297,6 +297,11 @@ const TEST_SERIES_FREE_TEST_USED_FEATURE = Object.freeze({
   feature: 'test-series-check',
   message: 'Your free test has had its written answers checked. The Test Series and the Board Pass check your written answers on every other paper.',
 });
+// FM-CUSTOM-1: a pack-only owner's "Choose chapters" paper over the week's custom-paper allowance (fullMockCustom.cjs).
+const TEST_SERIES_CUSTOM_WEEK_CAP_FEATURE = Object.freeze({
+  feature: 'test-series-check',
+  message: "You've had this week's chosen-chapter papers checked with your Test Series Pack. Your Test Series papers can still be checked, and the Board Pass checks every paper, every time.",
+});
 const TEST_SERIES_FREE_TEST_EXHAUSTED_FEATURE = Object.freeze({
   feature: 'test-series-check',
   message: `You've had your free test checked ${TEST_SERIES_CHECKS_PER_PAPER === 2 ? 'twice' : `${TEST_SERIES_CHECKS_PER_PAPER} times`}. The Test Series and the Board Pass check your written answers on every paper.`,
@@ -865,7 +870,9 @@ function createEntitlementGate(deps = {}) {
   async function applySeriesRule(req, res, verifiedUid, decision) {
     let verdict;
     try {
-      verdict = await testSeriesChecks.decide(req, res, verifiedUid);
+      // FM-CUSTOM-1: a custom ("Choose chapters") paper is admitted on the pack ONLY for a caller who is not entitled (a pack-only
+      // owner). A trial caller's custom paper is an ordinary full-mock grade under the trial's limits (owner ruling 9 Dec 2026).
+      verdict = await testSeriesChecks.decide(req, res, verifiedUid, { allowCustom: !(decision && decision.entitled) });
     } catch {
       verdict = { kind: 'refused', reason: 'unavailable' };
     }
@@ -887,7 +894,10 @@ function createEntitlementGate(deps = {}) {
       } else {
         const exhausted = verdict.reason === 'exhausted';
         const freeUsed = verdict.reason === 'free_test_used';
-        const spec = freeUsed
+        const weekCap = verdict.reason === 'custom_week_cap';
+        const spec = weekCap
+          ? TEST_SERIES_CUSTOM_WEEK_CAP_FEATURE
+          : freeUsed
           ? TEST_SERIES_FREE_TEST_USED_FEATURE
           : exhausted
             ? (verdict.freeTest ? TEST_SERIES_FREE_TEST_EXHAUSTED_FEATURE : TEST_SERIES_EXHAUSTED_FEATURE)
@@ -902,6 +912,8 @@ function createEntitlementGate(deps = {}) {
             left: exhausted ? 0 : null,
             ...(verdict.freeTest ? { freeTest: true } : {}),
             ...(freeUsed && typeof verdict.freePaperKey === 'string' ? { freePaperKey: verdict.freePaperKey } : {}),
+            ...(verdict.custom ? { custom: true } : {}),
+            ...(weekCap && Number.isInteger(verdict.perWeek) ? { customPerWeek: verdict.perWeek } : {}),
           },
         });
       }
@@ -1028,6 +1040,7 @@ module.exports = {
   testSeriesChecksDisabled,
   TEST_SERIES_FEATURE,
   TEST_SERIES_EXHAUSTED_FEATURE,
+  TEST_SERIES_CUSTOM_WEEK_CAP_FEATURE,
   TEST_SERIES_FREE_TEST_USED_FEATURE,
   TEST_SERIES_FREE_TEST_EXHAUSTED_FEATURE,
   STEP_SOLUTION_PATH,
