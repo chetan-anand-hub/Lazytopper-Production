@@ -5,6 +5,7 @@ import { createElement as h } from "react";
 import { createRoot } from "react-dom/client";
 import {
   exportGradedWorksheetPdf,
+  lastPdfRender,
   exportWorksheetSetsPdf,
   renderElementToPdf,
 } from "/src/components/worksheet/worksheetPdfExport.ts";
@@ -136,6 +137,7 @@ window.__pdf = {
   // fallback), so `gradedSheet` asks for it. `gradedSheetText` is the shipped default (text) for the same long sheet.
   gradedSheet: (n) => settle(() => exportGradedWorksheetPdf({ ...longSheet(n), onProgress, render: "raster" })),
   gradedSheetText: (n) => settle(() => exportGradedWorksheetPdf({ ...longSheet(n), onProgress })),
+  lastRender: () => lastPdfRender(),
   markerDoc: (n, blockH) => settle(() => renderElementToPdf(h(MarkerDoc, { n, blockH }), "markers.pdf", { onProgress })),
   sets: (n, perSet) =>
     settle(() => {

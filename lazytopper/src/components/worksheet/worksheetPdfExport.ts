@@ -1147,7 +1147,7 @@ async function textBody(host: HTMLElement, filename: string, opts: CoreOptions, 
       if (opts.onProgress) await yieldToPage();
     }
     lastPageEncodings = Array.from({ length: bodyPages }, () => "text" as const);
-    lastRender = { mode: "text", reason: null, stats: { ...list.stats, faces: fonts.faces.map((f) => f.pdfName), fontBytes: fonts.faces.reduce((s, f) => s + f.bytes.length, 0) } };
+    lastRender = { mode: "text", reason: null, stats: { ...list.stats, hostHeight: hostH, pageHeightsPx: edges.slice(1).map((e, i) => e - edges[i]), faces: fonts.faces.map((f) => f.pdfName), fontBytes: fonts.faces.reduce((s, f) => s + f.bytes.length, 0) } };
     pdf.save(filename);
     return filename;
   } finally {
