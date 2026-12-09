@@ -73,7 +73,7 @@ function openDesktopUrl(extra: string) {
 // student picks a set. The PYQ request must survive that pick, and the Customise panel.
 async function pickBoardMix() {
   fireEvent.click(await screen.findByText("Board mix", {}, { timeout: 60000 }));
-  fireEvent.click(screen.getByRole("button", { name: /Start practising/ }));
+  // QP-CARDS-1: a card tap starts its set (no separate Start tap).
   await screen.findAllByTestId("practice-question-card", {}, { timeout: 60000 });
 }
 
