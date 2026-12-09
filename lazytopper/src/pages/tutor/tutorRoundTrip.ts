@@ -21,6 +21,7 @@ import {
   isGradedQuestion,
   isWithdrawnStatus,
 } from "../../lib/mistakeDisplay";
+import { SCORECARD_REVIEW_PARAM } from "./scorecardReviewHref";
 
 /** Encode a query object into a `?a=b` suffix (URLSearchParams — safe-encodes). */
 function query(params: Record<string, string | undefined>): string {
@@ -788,28 +789,10 @@ export function buildScorecardReturnedWork(
    Improve: /check-improve). The id only — never an answer. The host reopens once and strips the
    param with `replace`; an unreadable record leaves the plain page, silently. */
 
-/** The query param that names the saved scorecard to reopen. */
-export const SCORECARD_REVIEW_PARAM = "review";
-
-/** `pathWithSearch` with `review=<recordId>` set (any earlier `review` replaced). */
-export function withScorecardReviewParam(pathWithSearch: string, recordId: string): string {
-  const at = pathWithSearch.indexOf("?");
-  const path = at < 0 ? pathWithSearch : pathWithSearch.slice(0, at);
-  const sp = new URLSearchParams(at < 0 ? "" : pathWithSearch.slice(at + 1));
-  sp.set(SCORECARD_REVIEW_PARAM, recordId);
-  return `${path}?${sp.toString()}`;
-}
-
-/** The Quick Practice page that reopens a saved session (the "Your past sessions" row on the
- *  Practice hub): the record's own subject and first topic, plus `review=<id>`. */
-export function buildQuickPracticeReviewHref(record: Pick<SessionRecord, "id" | "subject" | "topicKeys">): string {
-  const subject = record.subject === "science" ? "Science" : "Maths";
-  const sp = new URLSearchParams();
-  const topic = (record.topicKeys || []).find((k) => k && !k.startsWith("mixed:"));
-  if (topic) sp.set("topic", topic);
-  sp.set(SCORECARD_REVIEW_PARAM, record.id);
-  return `/practice/10/${subject}?${sp.toString()}`;
-}
+/** The query param that names the saved scorecard to reopen; `withScorecardReviewParam` and
+ *  `buildQuickPracticeReviewHref` live beside it in scorecardReviewHref.ts (ENTRY-SLIM-1: the
+ *  always-loaded Pending papers bell imports them from there, so this module stays out of the entry). */
+export { SCORECARD_REVIEW_PARAM, buildQuickPracticeReviewHref, withScorecardReviewParam } from "./scorecardReviewHref";
 
 /** The Check & Improve page that reopens a saved checked paper by its code. */
 export function buildCheckImproveReviewHref(code: string): string {

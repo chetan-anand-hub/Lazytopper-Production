@@ -40,7 +40,7 @@ import {
   listQuickPracticePapers,
   type QuickPracticePaperSnapshot,
 } from "../../services/quickPracticePaperStore";
-import { buildQuickPracticeReviewHref, withScorecardReviewParam } from "../../pages/tutor/tutorRoundTrip";
+import { buildQuickPracticeReviewHref, withScorecardReviewParam } from "../../pages/tutor/scorecardReviewHref";
 import { deriveWrittenGraded, withDerivedWrittenGradedLocal } from "../../services/legacyWrittenGraded";
 
 export type PendingPaperSurface = "worksheet" | "chapter-test" | "full-mock" | "quick-practice";
