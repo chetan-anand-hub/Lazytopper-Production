@@ -1409,14 +1409,30 @@ const formatOnceClasses = () => (R.STATESYM_OFF ? FORMAT_ONCE : FORMAT_ONCE_WITH
    the "not attempted" bucket. The student DID write the equation; only its CBSE format is missing: that step is
    "missing", typed "presentation" (CLAUDE.md §13 ruler). Science, a question worth 2 marks or more, a blank / missing
    step that earned nothing and whose annotation says state symbols are missing (the class above). Types and status only. */
+/* Review B3: retype ONLY where missing state symbols are the step's SOLE fault — the fixed comment, or ONE sentence that
+   says state symbols are missing and names no other fault. When in doubt the model's type stands ("ZnSO3 is the wrong
+   formula for zinc sulphate, and no state symbols" stays conceptual: it is never refunded as a "second" state-symbol ½). */
+const OTHER_FAULT_CUE = /\b(?:wrong|incorrect|not correct|error|mistake|formula|balanc\w*|species|reactant|product|coefficient|subscript|valency|charge|unit|also|but|however|and)\b|[;,]/i;
+function stateSymbolsSoleFault(annotation) {
+  const a = String(annotation || '').trim();
+  if (!a) return false;
+  if (a === R.STATE_SYMBOLS_COMMENT || a.replace(/^\s*(?:½|×|✗)\s*/, '') === R.STATE_SYMBOLS_COMMENT) return true;
+  // the symbols themselves, "(s), (l), (g) and (aq)", are not other faults: drop them with their separators
+  const body = a.replace(/^\s*(?:½|×|✗|\u2212\u00BD:?|-½:?)\s*/, '').replace(/\s*(?:,|\band\b|\bor\b)?\s*\([^)]*\)/g, '').trim();
+  if (!FORMAT_ONCE_STATESYM.re.test(body)) return false;
+  if ((body.match(/[.!?](?=\s|$)/g) || []).length > 1) return false; // more than one sentence: another remark
+  return !OTHER_FAULT_CUE.test(body.replace(/\bstate[\s-]+symbols?\b/gi, 'STATESYM'));
+}
 function typeStateSymbolSteps(steps, { totalMarks, subject }) {
-  if (R.STATESYM_OFF || !(Number(totalMarks) >= 2) || !/sci/i.test(String(subject || ''))) return 0;
+  // review N3: at ANY size — on a 1-mark question the owner's rule is "never a cost", and a presentation-only ½ is what
+  // lets R1 round it up to 1; on 2+ marks it is the ½ once (R2).
+  if (R.STATESYM_OFF || !(Number(totalMarks) >= 1) || !/sci/i.test(String(subject || ''))) return 0;
   let n = 0;
   for (const s of steps) {
-    // review should-fix 5: a state-symbol deduction the model TYPED otherwise (conceptual / calculation / silly) on worked
-    // step is exam technique too — but only where the step lost no more than that ½ (a bigger loss has another fault)
+    // review should-fix 5 + B3: a state-symbol deduction the model TYPED otherwise (conceptual / calculation / silly) on a
+    // worked step is exam technique — only where it is the SOLE fault and the step lost no more than that ½
     if (s.mistakeType && s.mistakeType !== 'presentation' && ['partial', 'incorrect'].includes(s.status)
-      && FORMAT_ONCE_STATESYM.re.test(String(s.teacherAnnotation || '')) && !/\bbalanc/i.test(String(s.teacherAnnotation || ''))) {
+      && stateSymbolsSoleFault(s.teacherAnnotation)) {
       const lost = half(Math.max(0, (s._available || 0) - s.marksAwarded, Number(s.marksDeducted) || 0));
       if (lost > 0 && lost <= 0.5) { s.mistakeType = 'presentation'; n += 1; }
       continue;
@@ -1424,7 +1440,7 @@ function typeStateSymbolSteps(steps, { totalMarks, subject }) {
     if (s.mistakeType || !['unattempted', 'missing'].includes(s.status)) continue;
     // earning nothing is enough: a step the model gave no "marksAvailable" / "marksDeducted" (5 Nov-style scheme steps,
     // B3X eval) has no loss to read yet — the ledger charges its ½ to it later (7b), and it must land as exam technique
-    if (s.marksAwarded > 0 || !FORMAT_ONCE_STATESYM.re.test(String(s.teacherAnnotation || ''))) continue;
+    if (s.marksAwarded > 0 || !stateSymbolsSoleFault(s.teacherAnnotation)) continue;
     s.status = 'missing';
     s.mistakeType = 'presentation';
     // the knowledge-evidence pass (omissionsInAttemptedWork) must not read "write the equation" as an asked deliverable
@@ -1618,10 +1634,11 @@ function isOptionList(text, style) {
  *  carries its own objectivity — section / format / qType / correctOption). */
 function uploadedMcqPicked(q, steps, totalMarks) {
   if (halfmark1mDisabled() || !(Number(totalMarks) <= 1) || !q) return false;
-  if (q.section || q.format || q.qType || q.correctOption) return false;
-  const options = Array.isArray(q.options) ? q.options.filter((o) => o != null && String(o).trim()) : [];
-  const printed = options.length > 0 || require('./detect.cjs').printedOptionsObjective(String(q.questionText || q.question || ''));
-  if (!printed) return false;
+  // review N1: the SAME identity test as the grade routes (routes/checkSolution.cjs hasBankObjectiveMeta) — an options[]
+  // list is bank identity (a bank row carries its own objectivity), never upgraded here. Only printed options in the text.
+  if (q.section || q.format || q.qType || q.correctOption || (Array.isArray(q.options) && q.options.some((o) => o != null && String(o).trim()))) return false;
+  const options = [];
+  if (!require('./detect.cjs').printedOptionsObjective(String(q.questionText || q.question || ''))) return false;
   const typed = q.textAnswer && String(q.textAnswer).trim() ? [{ studentWork: String(q.textAnswer) }] : [];
   return Boolean(extractOptionPick(steps, options).pick || (typed.length && extractOptionPick(typed, options).pick) || (q.pickedOption != null && String(q.pickedOption).trim()));
 }
@@ -1867,7 +1884,8 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
         qNumber: q.qNumber, couldNotRead: false, ok: true, totalMarks, marksAwarded: 0, percentage: 0,
         annotatedSteps: [],
         mistakeSummary: { conceptual: 0, calculation: 0, silly: 0, presentation: 0, departure: 0 },
-        teacherNote: R.UNREAD_OPTION_NOTE, questionDepartureError: false, objective: true,
+        // review N2: an upgraded MCQ whose pick WAS read but whose right option no one stated (no key, no verdict)
+        teacherNote: optionPickUpgraded ? R.OPTION_UNCONFIRMED_NOTE : R.UNREAD_OPTION_NOTE, questionDepartureError: false, objective: true,
         answerMismatch: null, departureKind: null, marksLostByType: zeroLost(), rubric: null, objectiveResolved: false,
         notGraded: null, // PR-3: v2 only — the state is objectiveResolved: false, never a notGraded reason
       };

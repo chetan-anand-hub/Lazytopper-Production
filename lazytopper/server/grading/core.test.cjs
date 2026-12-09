@@ -3579,11 +3579,13 @@ test('§GC1.7 SHOULD-FIX 4+5 and the owner calls — multi-line keys and another
 });
 
 test('§GC1.8 SHOULD-FIX 6+7 — the 1-mark split is for NON-objective items only (objective stays 0/full); answer-only separable values share the final-answer mark', () => {
-  // GRADER-HALFMARK-1 R1 (owner ruling 9 Dec 2026) supersedes the 1-mark split for a WHOLE 1-mark question (0 or 1); a
-  // 1-mark PART still shares. Trunk's sentences under GRADER_HALFMARK_1M_DISABLED=1 (read at load: asserted in its suite).
+  // GRADER-HALFMARK-1 R1 (owner ruling 9 Dec 2026): a WHOLE 1-mark question is 0 or 1 — DETERMINISTIC (postprocess). After
+  // the latency A/B the rulebook keeps trunk's SEPARATE VALUES / FINAL ANSWER wording and adds ONE clause (a right value
+  // lacking only its unit is correct), so the model is not asked to reconcile "never ½" with UNITS' "½".
   const p = require('./prompt.cjs').rulesText({ transport: 'typedOnly', hasAnyTyped: true, anyScheme: false, subjectMode: 'maths' });
-  assert.ok(p.includes('INCLUDING a 1-mark PART of a case study or multi-part question that asks for two separable values') && p.includes('NEVER a WHOLE QUESTION worth 1 mark') && p.includes('NEVER an OBJECTIVE item'), 'SEPARATE VALUES');
-  assert.ok(p.includes('A WHOLE QUESTION WORTH 1 MARK — objective or not, typed or uploaded — scores 0 OR 1, NEVER ½') && p.includes('an OBJECTIVE item — MCQ, Assertion-Reason, or a 1-mark item with printed options — NEVER does'), 'FINAL ANSWER');
+  assert.ok(p.includes('INCLUDING a 1-mark item or a 1-mark part of a case study that asks for two separable values') && p.includes('NEVER an OBJECTIVE item'), 'SEPARATE VALUES');
+  assert.ok(p.includes('EXCEPT a NON-objective 1-mark item or part that asks for TWO OR MORE SEPARABLE values') && p.includes('an OBJECTIVE item — MCQ, Assertion-Reason, or a 1-mark item with printed options — NEVER does'), 'FINAL ANSWER');
+  if (process.env.GRADER_HALFMARK_1M_DISABLED !== '1') assert.ok(p.includes('a right value that lacks only its unit IS correct here'), 'the R1 clause');
   assert.ok(p.includes('separable values in the FINAL ANSWER share the final-answer mark EVEN WITHOUT WORKING') && p.includes('"x = 4, 5" where the roots are 4 and −5'), 'answer only');
   // deterministic: a NON-objective 1-mark item keeps the model's ½; an OBJECTIVE 1-mark MCQ is 0 or full
   const half = nqr({ qNumber: 1, marks: 1, questionText: 'Write the zeroes of x² + x − 20.' }, { addressesQuestion: 'yes', finalAnswerCorrect: false, annotatedSteps: [

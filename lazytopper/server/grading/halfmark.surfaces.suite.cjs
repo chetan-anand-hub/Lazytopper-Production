@@ -125,17 +125,19 @@ for (const s of SURFACES) {
     };
     const pickStep = (pick) => () => [{ description: 'Answer', studentWork: 'Ans: ' + pick, status: 'partial', marksAvailable: 1, marksAwarded: 0.5, marksDeducted: 0.5,
       teacherAnnotation: '½ Right option, but no justification is written.', mistakeType: 'presentation' }];
-    for (const withOptionsField of [false, true]) {
-      for (const [pick, verdict, want] of [['(c) 7', true, 1], ['(b) 6', false, 0]]) {
-        const r = await drive(s, { mutateTarget: mcqTarget(withOptionsField), targetSteps: pickStep(pick), targetExtra: { finalAnswerCorrect: verdict }, acceptsV2: true });
-        assert.equal(r.result.marksAwarded, want, s.id + ' options-field=' + withOptionsField + ' ' + pick);
-        assert.equal(r.result.objective, true, s.id + ': scored as the objective question it is');
-        assert.equal(r.result.marksLostByType.presentation, 0, s.id + ': never a presentation loss on an MCQ');
-      }
+    for (const [pick, verdict, want] of [['(c) 7', true, 1], ['(b) 6', false, 0]]) {
+      const r = await drive(s, { mutateTarget: mcqTarget(false), targetSteps: pickStep(pick), targetExtra: { finalAnswerCorrect: verdict }, acceptsV2: true });
+      assert.equal(r.result.marksAwarded, want, s.id + ' ' + pick);
+      assert.equal(r.result.objective, true, s.id + ': scored as the objective question it is');
+      assert.equal(r.result.marksLostByType.presentation, 0, s.id + ': never a presentation loss on an MCQ');
     }
-    // the net itself (an options field blocks the grade route's printed-options upgrade): off → trunk's step-marked ½
-    const off = await withEnv('GRADER_HALFMARK_1M_DISABLED', '1', () => drive(s, { mutateTarget: mcqTarget(true), targetSteps: pickStep('(c) 7'), targetExtra: { finalAnswerCorrect: true }, acceptsV2: true }));
-    assert.equal(off.result.marksAwarded, 0.5, s.id + ': kill switch — trunk step-marks it');
+    // review N1: an options[] list is bank identity (as routes/checkSolution.cjs hasBankObjectiveMeta) — never upgraded
+    // here; R1 still keeps it 0 or 1
+    for (const [pick, verdict, want] of [['(c) 7', true, 1], ['(b) 6', false, 0]]) {
+      const r = await drive(s, { mutateTarget: mcqTarget(true), targetSteps: pickStep(pick), targetExtra: { finalAnswerCorrect: verdict }, acceptsV2: true });
+      assert.equal(r.result.marksAwarded, want, s.id + ' options[] ' + pick + ': never ½');
+      assert.ok(!r.result.objective, s.id + ': options[] is not upgraded');
+    }
   });
 
   test('GRADER-HALFMARK-1 R1 kill switch — ' + s.id + ': GRADER_HALFMARK_1M_DISABLED=1 keeps every 1-mark ½ exactly as trunk', async () => {
@@ -162,7 +164,7 @@ for (const s of SURFACES) {
       steps: [{ description: 'Equation', studentWork: 'Zn + H2SO4 → ZnSO4 + H2', status: 'correct', marksAvailable: 2, marksAwarded: 2, marksDeducted: 0, teacherAnnotation: '✓', mistakeType: null }], verdict: true })).calls[0].prompt;
     assert.ok(sci.includes(R.FINAL_ANSWER_PROMPT_R1) && sci.includes(R.SEPARATE_VALUES_PROMPT_R1), s.id + ': R1 sentences');
     for (const k of Object.keys(R.STATESYM_TEXT)) assert.ok(sci.includes(R.STATESYM_TEXT[k]), s.id + ': R2 ' + k);
-    assert.ok(sci.includes('ONLY on a QUESTION worth 2 MARKS OR MORE') && sci.includes('NEVER on a 1-mark question') && sci.includes(R.STATE_SYMBOLS_COMMENT), s.id + ': both limits and the one comment');
+    assert.ok(sci.includes('only on a question worth 2 MARKS OR MORE') && sci.includes('Never on a 1-mark question') && sci.includes(R.STATE_SYMBOLS_COMMENT), s.id + ': both limits and the one comment');
     assert.ok(!sci.includes('STATE SYMBOLS (s/l/g/aq): NEVER deduct for their absence'), s.id + ': the superseded sentence is gone on Science');
     const maths = (await run(s, { ...R1_CASES[0], marks: 2 })).calls[0].prompt;
     assert.ok(maths.includes('STATE SYMBOLS (s/l/g/aq): NEVER deduct for their absence') && !maths.includes(R.STATE_SYMBOLS_COMMENT), s.id + ': a Maths request keeps trunk\'s sentences');
@@ -200,6 +202,33 @@ for (const s of SURFACES) {
       eq('Fe(s) + CuSO4(aq) → FeSO4(aq) + Cu(s)', '✓', null, 1),
       { description: 'Type', studentWork: 'Displacement reaction', status: 'correct', marksAvailable: 1, marksAwarded: 1, marksDeducted: 0, teacherAnnotation: '✓', mistakeType: null }] });
     assert.equal(big.result.annotatedSteps[0].mistakeType, 'conceptual', s.id + ': a 1-mark loss is not a state-symbol ½');
+  });
+
+  test('GRADER-HALFMARK-1 review B3 — ' + s.id + ': a CONCEPTUAL step that ALSO mentions state symbols is never retyped or refunded (ZnSO3 probe: 2.0, as trunk); a state-symbol ½ that is the sole fault is', async () => {
+    const text = 'Write the balanced chemical equation for the reaction of zinc with dilute sulphuric acid, and name the type of reaction.';
+    const steps = (ann0) => [
+      { description: 'Equation', studentWork: 'Zn + H2SO4 → ZnSO3 + H2', status: 'partial', marksAvailable: 1, marksAwarded: 0.5, marksDeducted: 0.5, teacherAnnotation: ann0, mistakeType: 'conceptual' },
+      { description: 'State symbols', studentWork: 'Zn + H2SO4 → ZnSO3 + H2', status: 'partial', marksAvailable: 1, marksAwarded: 0.5, marksDeducted: 0.5, teacherAnnotation: R.STATE_SYMBOLS_COMMENT, mistakeType: 'presentation' },
+      { description: 'Type', studentWork: 'Displacement reaction', status: 'correct', marksAvailable: 1, marksAwarded: 1, marksDeducted: 0, teacherAnnotation: '✓', mistakeType: null }];
+    const probe = await run(s, { marks: 3, text, subject: 'Science', verdict: false, steps: steps('½ ZnSO3 is the wrong formula for zinc sulphate, and no state symbols.') });
+    assert.equal(probe.result.marksAwarded, 2, s.id + ': the wrong formula is never refunded');
+    assert.equal(probe.result.annotatedSteps[0].mistakeType, 'conceptual', s.id + ': and stays in Mistake Intelligence');
+    assert.equal(probe.result.marksLostByType.conceptual, 0.5, s.id);
+    const sole = await run(s, { marks: 3, text, subject: 'Science', verdict: true, steps: steps('½ State symbols are missing.').map((st) => ({ ...st, studentWork: st.studentWork.replace('ZnSO3', 'ZnSO4') })) });
+    assert.equal(sole.result.annotatedSteps[0].mistakeType, 'presentation', s.id + ': sole fault — retyped');
+    assert.equal(sole.result.marksAwarded, 2.5, s.id + ': and charged once');
+  });
+
+  test('GRADER-HALFMARK-1 review N3 — ' + s.id + ': on a 1-mark Science question a state-symbol-only ½ (even typed conceptual, or a blank step) rounds to 1, the slip typed presentation', async () => {
+    const text = 'Write the chemical equation for the reaction of zinc with dilute sulphuric acid.';
+    for (const [steps, label] of [
+      [[{ description: 'Equation', studentWork: 'Zn + H2SO4 → ZnSO4 + H2', status: 'partial', marksAvailable: 1, marksAwarded: 0.5, marksDeducted: 0.5, teacherAnnotation: '½ State symbols are missing.', mistakeType: 'conceptual' }], 'typed conceptual'],
+      [[{ description: 'Equation', studentWork: 'Zn + H2SO4 → ZnSO4 + H2', status: 'correct', marksAvailable: 0.5, marksAwarded: 0.5, marksDeducted: 0, teacherAnnotation: '✓', mistakeType: null },
+        { description: 'State symbols', studentWork: '', status: 'unattempted', marksAvailable: 0.5, marksAwarded: 0, marksDeducted: 0.5, teacherAnnotation: R.STATE_SYMBOLS_COMMENT, mistakeType: null }], 'blank step']]) {
+      const r = await run(s, { marks: 1, text, subject: 'Science', verdict: null, steps });
+      assert.equal(r.result.marksAwarded, 1, s.id + ' ' + label + ': never a cost at 1 mark');
+      assert.ok(r.result.annotatedSteps.some((st) => st.mistakeType === 'presentation'), s.id + ' ' + label + ': typed presentation');
+    }
   });
 
   test('GRADER-HALFMARK-1 R2 — ' + s.id + ': the scheme\'s own "State symbols" point reported as a BLANK step ("unattempted", untyped — 5 of 12 live results, this exact shape) is "missing", typed presentation; the same reply on a Maths request is left as trunk leaves it', async () => {
@@ -361,4 +390,21 @@ test('GRADER-HALFMARK-1 review should-fix 8 — GRADER_HALFMARK_1M_DISABLED=1 at
   assert.equal(spawnSync(process.execPath, ['-e', script], { encoding: 'utf8', env }).stdout, '0.5');
   delete env.GRADER_HALFMARK_1M_DISABLED;
   assert.equal(spawnSync(process.execPath, ['-e', script], { encoding: 'utf8', env }).stdout, '0');
+});
+
+test('GRADER-HALFMARK-1 review N1 — "Simplify: (a)…(d)" sub-parts in options[] with "Ans: (d)" are never upgraded to objective', () => {
+  const r = normaliseQuestionResult({ qNumber: 1, marks: 1, objective: false, questionText: 'Simplify: (a) (3+√3)(2+√2) (b) (√5+√2)² (c) (√11+√7)(√11−√7) (d) (3+√3)(3−√3)', options: ['(3+√3)(2+√2)', '(√5+√2)²', '(√11+√7)(√11−√7)', '(3+√3)(3−√3)'] },
+    { addressesQuestion: 'yes', finalAnswerCorrect: true, annotatedSteps: [{ description: 'Answer', studentWork: 'Ans: (d) 6', status: 'correct', marksAvailable: 1, marksAwarded: 1, marksDeducted: 0, teacherAnnotation: '✓', mistakeType: null }] }, { acceptsV2: true });
+  assert.ok(!r.objective);
+  const t = normaliseQuestionResult({ qNumber: 1, marks: 1, objective: false, questionText: 'Simplify: (a) (3+√3)(2+√2) (b) (√5+√2)² (c) (√11+√7)(√11−√7) (d) (3+√3)(3−√3)' },
+    { addressesQuestion: 'yes', finalAnswerCorrect: true, annotatedSteps: [{ description: 'Answer', studentWork: 'Ans: (d) 6', status: 'correct', marksAvailable: 1, marksAwarded: 1, marksDeducted: 0, teacherAnnotation: '✓', mistakeType: null }] }, { acceptsV2: true });
+  assert.ok(!t.objective, 'the text shape detect rejects is not upgraded either');
+});
+
+test('GRADER-HALFMARK-1 review N2 — an upgraded MCQ whose pick was read but whose right option no one stated says so honestly (not "we could not read your option")', () => {
+  const r = normaliseQuestionResult({ qNumber: 1, marks: 1, objective: false, questionText: 'Which of the following is a prime number?\n(a) 4\n(b) 6\n(c) 7\n(d) 9', textAnswer: 'Ans: (c) 7' },
+    { addressesQuestion: 'yes', annotatedSteps: [{ description: 'Answer', studentWork: 'Ans: (c) 7', status: 'correct', marksAvailable: 1, marksAwarded: 1, marksDeducted: 0, teacherAnnotation: '✓', mistakeType: null }] }, { acceptsV2: true });
+  assert.equal(r.objective, true);
+  assert.equal(r.objectiveResolved, false);
+  assert.equal(r.teacherNote, R.OPTION_UNCONFIRMED_NOTE);
 });

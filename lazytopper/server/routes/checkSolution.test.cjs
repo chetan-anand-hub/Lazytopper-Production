@@ -974,7 +974,7 @@ const LOOK2_OFF = /^(1|true|yes)$/i.test(String(process.env.GRADING_SECOND_LOOK_
 // no-rewording clause), its type follows the MISTAKE TYPE ruler, NCERT level, S2 told apart. Rule TEXT only.
 //   PREVIOUS d5d0008055c1c8b7b04ef835db3d7c3bf10c43a0981238ad5c865859a8d261fb (default)
 const SCIFACT_OFF = process.env.GRADER_SCIFACT_1_DISABLED === '1';
-// GRADER-HALFMARK-1 (owner rulings 9 Dec 2026; trunk c701fd66 b62ba756… → 97cde0e5…; review round 1: FINAL ANSWER says a right value lacking only its unit IS right): R1 rewrites two sentences of the ONE
+// GRADER-HALFMARK-1 (owner rulings 9 Dec 2026; trunk c701fd66 b62ba756… → 97cde0e5…; review round 2 (latency A/B): only ONE clause in FINAL ANSWER — a right value lacking only its unit is correct; SEPARATE VALUES is trunk's → d956afda…): R1 rewrites two sentences of the ONE
 // rulebook (FINAL ANSWER and SEPARATE VALUES: a WHOLE 1-mark question scores 0 or 1, never ½), every subject and transport.
 // R2 (state symbols ½ on a Science question worth 2 marks or more) is NOT in this MATHS paper's prompt (a Maths-only request
 // keeps trunk's state-symbol sentences), so it moves no pin here; its own trunk pin is in grading/halfmark.surfaces.suite.cjs.
@@ -983,11 +983,11 @@ const SCIFACT_OFF = process.env.GRADER_SCIFACT_1_DISABLED === '1';
 const HALFMARK_1M_OFF = process.env.GRADER_HALFMARK_1M_DISABLED === '1';
 const R1_CONTENTS_SHA256 = SCIFACT_OFF
   ? (process.env.GRADER_TYPE_1_DISABLED === '1'
-    ? (LOOK2_OFF ? 'dc7cbfcf53c99ccbe2b47858bb879dc56fe81604652409f4a9d25287a65a8273' : '9e9d041864a09036aef7667eb595d80969a7e3e848ea67cdfe65bf6b73aef0c7')
-    : (LOOK2_OFF ? '8f80e975e76d38c96d9a5583b9d5c92069f90fdc204bc05a96b855eda6a726fe' : '9a5097d66946c53b4b786ac9d96bf53ff16a883898a8efdb00708e8a9da0cba7'))
+    ? (LOOK2_OFF ? 'd68aad479637a17fd29496452e25b392e6c24ca51cece284e0e5f6e865125bc2' : '3761d00915933c6f4dbf77f87dbe4c063d1568a2c2ab33b1296e67b6602dd930')
+    : (LOOK2_OFF ? 'e910b894cd16c81e71cce61026c9930b9ee6d6ad723413809660f694ae7f375a' : '0713c5787f02a7a443b66ee564f6c802f5a9bebf418dce811c03eae286bac732'))
   : (process.env.GRADER_TYPE_1_DISABLED === '1'
-    ? (LOOK2_OFF ? 'd0bfd8bd758f7b6fdd173cc6f25ed75423729b52ff933291bd4e169bd8f463ef' : '9c44bdbd5d302718b56be1ab6675691d74a85977b18e1e53eb7b2a752e95adde')
-    : (LOOK2_OFF ? '51d4e68a72b764f02bdd1cd94baf5f64fbefe730b1934f43e93a369e0393fc43' : '97cde0e56b79d6f678957c10f609b2ec957af8c9ba81b34ab819823bd097f609'));
+    ? (LOOK2_OFF ? 'c4f9855805ddc763f9e1b7696944d1f42f42c0c643206bf3c7d42321b43c7e5c' : '67542043ea541042c1d5a52e7918fdf7e131c7054cbfbc5b26a9de8a218e049b')
+    : (LOOK2_OFF ? '4909d5ddbc5ce64a8e237e0d519cc3eede54962163dfeff0f5892f1ca28cf2d8' : 'd956afda5e8f82e333a203d02282656bd85176ac1da6f4b5a9d9b9444f08a504'));
 const NO_UPLOADS_CONTENTS_SHA256 = !HALFMARK_1M_OFF ? R1_CONTENTS_SHA256 : SCIFACT_OFF
   ? (process.env.GRADER_TYPE_1_DISABLED === '1'
     ? (LOOK2_OFF ? 'c9c7d082996e62ca538d48ff795b3b0d58713dbbc6b0fb62e56dd4e60eb48860' : '30cafe67f5b295207dab42af6f5b87669cf74f7553409e4408e5466944b346be')

@@ -1655,8 +1655,8 @@ const PORTED = [
 // GRADER-HALFMARK-1 R2 (owner ruling 9 Dec 2026) supersedes RULING 5 on a SCIENCE question worth 2 marks or more: missing
 // state symbols cost ½ once there. The Science checklist and the taxonomy say so; GRADER_STATESYM_DISABLED=1 restores RULING 5's text.
 const STATESYM_OFF = process.env.GRADER_STATESYM_DISABLED === '1';
-const SCI_STATESYM_NEEDLE = STATESYM_OFF ? 'state symbols are not required' : 'state symbols (s/l/g/aq) on the equations of an answer worth 2 marks or more — ½ once if absent; not on a 1-mark answer';
-const TAX_STATESYM_CLAUSE = STATESYM_OFF ? 'NEVER for missing state symbols' : 'MISSING STATE SYMBOLS on a chemical equation in a SCIENCE answer worth 2 MARKS OR MORE';
+const SCI_STATESYM_NEEDLE = STATESYM_OFF ? 'state symbols are not required' : 'state symbols on 2+ mark answers (½ once)';
+const TAX_STATESYM_CLAUSE = STATESYM_OFF ? 'NEVER for missing state symbols' : 'MISSING STATE SYMBOLS (Science, 2+ marks; see PRESENTATION)';
 
 test('§17.2 ★★★ THE LANE — a SCIENCE set on the STRUCTURED path is checked for balanced equations and state symbols', async () => {
   // ⚠ IMPOSSIBLE BEFORE THIS LANE, and the reason it exists: Worksheet, Chapter
