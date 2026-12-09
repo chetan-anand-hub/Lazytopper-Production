@@ -38,19 +38,19 @@ export default function GradeProgressPanel({ slowLabel = null }: Props) {
   const line = reduced ? GRADE_PROGRESS_LINES[0] : GRADE_PROGRESS_LINES[idx];
 
   return (
-    <div className="lt-gp" data-testid="grade-progress-panel" aria-live="polite">
-      <ul className="lt-gp__list">
-        <li className="lt-gp__done" data-testid="grade-progress-read">
+    <div className="lt-gprog" data-testid="grade-progress-panel" aria-live="polite">
+      <ul className="lt-gprog__list">
+        <li className="lt-gprog__done" data-testid="grade-progress-read">
           <span aria-hidden="true">&#10003;</span> Question read
         </li>
-        <li className="lt-gp__now" data-testid="grade-progress-line" key={reduced ? "static" : idx}>
-          <span className="lt-gp__dot" aria-hidden="true" /> {line}
+        <li className="lt-gprog__now" data-testid="grade-progress-line" key={reduced ? "static" : idx}>
+          <span className="lt-gprog__dot" aria-hidden="true" /> {line}
         </li>
       </ul>
       {slowLabel && (
-        <p className="lt-gp__slow" data-testid="grade-progress-slow">{slowLabel}</p>
+        <p className="lt-gprog__slow" data-testid="grade-progress-slow">{slowLabel}</p>
       )}
-      <p className="lt-gp__note">{GRADE_PROGRESS_TYPICAL}</p>
+      <p className="lt-gprog__note">{GRADE_PROGRESS_TYPICAL}</p>
     </div>
   );
 }

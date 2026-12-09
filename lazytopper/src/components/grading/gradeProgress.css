@@ -1,5 +1,5 @@
 /* GRADE-PROGRESS-1 - waiting panel. Mobile-first; colours from the shared tokens. */
-.lt-gp {
+.lt-gprog {
   width: 100%;
   margin-top: 12px;
   padding: 12px 14px;
@@ -11,22 +11,22 @@
   line-height: 1.5;
   box-sizing: border-box;
 }
-.lt-gp__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.lt-gp__done { font-weight: 700; color: hsl(152, 55%, 28%); }
-.lt-gp__now { color: hsl(222, 30%, 20%); display: flex; align-items: flex-start; gap: 8px; }
-.lt-gp__dot {
+.lt-gprog__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lt-gprog__done { font-weight: 700; color: hsl(152, 55%, 28%); }
+.lt-gprog__now { color: hsl(222, 30%, 20%); display: flex; align-items: flex-start; gap: 8px; }
+.lt-gprog__dot {
   flex: none;
   width: 8px;
   height: 8px;
   margin-top: 6px;
   border-radius: 50%;
   background: hsl(152, 55%, 38%);
-  animation: lt-gp-pulse 1.6s ease-in-out infinite;
+  animation: lt-gprog-pulse 1.6s ease-in-out infinite;
 }
-.lt-gp__slow { margin: 8px 0 0; font-weight: 700; }
-.lt-gp__note { margin: 8px 0 0; font-size: 12px; color: hsl(220, 10%, 40%); }
-@keyframes lt-gp-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.lt-gprog__slow { margin: 8px 0 0; font-weight: 700; }
+.lt-gprog__note { margin: 8px 0 0; font-size: 12px; color: hsl(220, 10%, 40%); }
+@keyframes lt-gprog-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 @media (prefers-reduced-motion: reduce) {
-  .lt-gp__dot { animation: none; }
+  .lt-gprog__dot { animation: none; }
 }
-@media (min-width: 720px) { .lt-gp { max-width: 520px; } }
+@media (min-width: 720px) { .lt-gprog { max-width: 520px; } }
