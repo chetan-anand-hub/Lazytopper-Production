@@ -291,6 +291,11 @@ interface CoreOptions extends WorksheetPdfOptions {
    * and (safety net) a trailing page that starts below the last ink is not emitted. Graded sheets only.
    */
   trimTail?: boolean;
+  /**
+   * PDF-TEXT-1 - draw the body as real text and vector shapes (pdfTextSheet.ts), falling back to the raster for a sheet the text path
+   * declines or fails at. Graded sheets only; never with a cover, bridge pages, a sample, a template or a licensee.
+   */
+  textPages?: boolean;
 }
 
 /**
@@ -307,7 +312,7 @@ export function isPdfLightOn(): boolean {
 }
 
 /** PDF-LIGHT-1 - what became of each body page (measurement / tests): "indexed", or the reason it stayed a JPEG. */
-export type PageEncoding = "indexed" | "jpeg" | "too_many_colours" | "palette_too_far" | "no_deflate";
+export type PageEncoding = "indexed" | "jpeg" | "too_many_colours" | "palette_too_far" | "no_deflate" | "text";
 
 /**
  * PDF-LIGHT-1 - one body page as a palette image (bytes for addImage with INDEXED_FORMAT), or why it stays a JPEG. The pixels are
@@ -914,7 +919,22 @@ export async function renderElementToPdf(element: ReactElement, filename: string
   // BRIDGE-PDF-1: pages 2-3, right after the cover (only a paid file with a cover; never a sample).
   const bridgePages = coverJpeg && opts.bridge && !opts.sample ? await bridgePagesOf(opts, html2canvas) : [];
 
+  // PDF-TEXT-1: a graded sheet is drawn as real text + vector shapes (pdfTextSheet.ts) when it can be done faithfully; anything the
+  // text path refuses or fails at falls back to the palette raster below, on the same host, for that sheet.
+  const wantText = Boolean(opts.textPages) && isPdfTextOn() && !opts.cover && !opts.bridge && !opts.sample && !opts.template && !opts.licensee;
+  lastRender = { mode: "raster", reason: wantText ? null : "not_requested" };
   return withHost(HOST_WIDTH, element, async (host) => {
+    if (wantText) {
+      try {
+        return await textBody(host, filename, opts, jsPDF as unknown as JsPdfCtor, html2canvas as unknown as CaptureFn);
+      } catch (e) {
+        lastRender = e instanceof PdfTextRefused ? { mode: "raster", reason: e.reason, stats: e.stats } : { mode: "raster", reason: `text_path_error: ${String((e as Error)?.message ?? e).slice(0, 160)}` };
+      }
+    }
+    return rasterBody(host);
+  });
+
+  async function rasterBody(host: HTMLElement): Promise<string> {
     // Where a page may be cut, measured now (the laid-out DOM) and converted to canvas pixels after the capture.
     const atomsCss = collectPrintAtoms(host);
     if (opts.sample || opts.licensee) {
@@ -1021,7 +1041,118 @@ export async function renderElementToPdf(element: ReactElement, filename: string
     lastPageEncodings = encodings;
     pdf.save(filename);
     return filename;
-  });
+  }
+}
+
+type JsPdfCtor = new (o: Record<string, unknown>) => Doc;
+
+/** PDF-TEXT-1 - the text path declined a sheet (it judged it could not draw it faithfully): the raster path makes it. */
+class PdfTextRefused extends Error {
+  readonly reason: string;
+  readonly stats: Record<string, unknown> | undefined;
+  constructor(reason: string, stats?: Record<string, unknown>) {
+    super(`pdf_text_refused: ${reason}`);
+    this.reason = reason;
+    this.stats = stats;
+    this.name = "PdfTextRefused";
+  }
+}
+
+/**
+ * PDF-TEXT-1 kill switch: build with VITE_PDF_TEXT_DISABLED=1 and every graded sheet is made by the PDF-LIGHT-1 palette raster
+ * again (exactly as before this lane).
+ */
+export function isPdfTextOn(): boolean {
+  try {
+    const raw: unknown = import.meta.env.VITE_PDF_TEXT_DISABLED;
+    return !/^(1|true|on|yes)$/i.test(raw === undefined || raw === null ? "" : String(raw).trim());
+  } catch {
+    return true;
+  }
+}
+
+/** PDF-TEXT-1 - how the last PDF made by renderElementToPdf was drawn (measurement harness / tests): text, or raster and why. */
+export interface PdfRenderInfo {
+  mode: "text" | "raster";
+  /** Raster: why not text (null: text was not asked for... or "not_requested"). */
+  reason: string | null;
+  stats?: Record<string, unknown>;
+}
+let lastRender: PdfRenderInfo = { mode: "raster", reason: "not_requested" };
+export function lastPdfRender(): PdfRenderInfo {
+  return lastRender;
+}
+
+/**
+ * PDF-TEXT-1 - the text path for one laid-out sheet. The host is switched to the PDF's own fonts (pdfTextFonts.ts) and laid out
+ * again; the page cuts are planned EXACTLY as rasterBody plans them (collectPrintAtoms + the tail glue + planSlices on the 2x raster
+ * the sheet would have had), so a page holds the same atoms either way; each page then draws its window of the display list as
+ * text and shapes. Throws (and leaves the host as it found it) when anything is off - the caller falls back to the raster.
+ */
+async function textBody(host: HTMLElement, filename: string, opts: CoreOptions, jsPDF: JsPdfCtor, html2canvas: CaptureFn): Promise<string> {
+  const t = await import("./pdfTextSheet");
+  const fonts = await t.applyPdfFonts(host);
+  try {
+    const atomsCss = collectPrintAtoms(host);
+    const hostH = host.getBoundingClientRect().height;
+    const ink = opts.trimTail ? measureInkEnd(host) : null;
+    if (ink && hostH - ink.end > 0.5 && hostH - ink.end <= TAIL_GLUE_MAX_CSS) atomsCss.push({ top: ink.lastTop, bottom: hostH });
+    const list = t.buildDisplayList(host, { faces: fonts.faces, metrics: fonts.metrics });
+    if (list.refusal) throw new PdfTextRefused(list.refusal, { ...list.stats });
+
+    // the raster the sheet would have had (captureBody's numbers) - the page cuts are planned on it, as rasterBody does
+    const scale = 2;
+    const canvas = { width: Math.floor(HOST_WIDTH * scale), height: Math.floor(Math.ceil(hostH) * scale) };
+    const imgW = PAGE_W - MARGIN_X * 2;
+    const geom = pageGeometry(opts);
+    const usableH = PAGE_H - geom.top - geom.footerH;
+    const pxPerMm = canvas.width / imgW || 1;
+    const sliceHpx = Math.max(1, Math.floor(usableH * pxPerMm));
+    const yScale = hostH > 0 ? canvas.height / hostH : 1;
+    const slices = planSlices(
+      atomsCss.map((a) => ({ top: a.top * yScale, bottom: a.bottom * yScale })),
+      canvas.height,
+      sliceHpx,
+    );
+    let bodyPages = Math.max(1, slices.length);
+    if (ink) while (bodyPages > 1 && Math.round(slices[bodyPages - 1].y) >= ink.end * yScale - 1) bodyPages -= 1;
+    const edges: number[] = [0];
+    for (let page = 0; page < bodyPages; page += 1) {
+      const yPx = edges[page];
+      const nextY = page + 1 < slices.length ? Math.round(slices[page + 1].y) : canvas.height;
+      edges.push(yPx + Math.max(1, Math.min(nextY, canvas.height) - yPx));
+    }
+
+    reportProgress(opts.onProgress, 0, bodyPages);
+    if (opts.onProgress) await yieldToPage();
+    await t.rasterizeIslands(list, host, html2canvas, yieldToPage);
+
+    registerIndexedImages(jsPDF as unknown as { API?: Record<string, unknown> });
+    const pdf = new jsPDF({ ...pdfCtorOptions(false), compress: true });
+    t.registerPdfFaces(pdf, fonts.faces);
+    const brand = bodyPages > 1 ? await loadBrandDataUrls() : null;
+    const k = imgW / HOST_WIDTH;
+    for (let page = 0; page < bodyPages; page += 1) {
+      if (page > 0) pdf.addPage();
+      const e0 = edges[page];
+      const hPx = edges[page + 1] - e0;
+      t.drawPage(pdf, list, {
+        y0: e0 / yScale,
+        y1: edges[page + 1] / yScale,
+        map: { x: (css) => MARGIN_X + css * k, y: (css) => geom.top + (css * yScale - e0) / pxPerMm, k },
+        clip: { x: MARGIN_X, y: geom.top, w: imgW, h: hPx / pxPerMm },
+      });
+      drawChrome(pdf, page + 1, bodyPages, page, opts, brand, null);
+      reportProgress(opts.onProgress, page + 1, bodyPages);
+      if (opts.onProgress) await yieldToPage();
+    }
+    lastPageEncodings = Array.from({ length: bodyPages }, () => "text" as const);
+    lastRender = { mode: "text", reason: null, stats: { ...list.stats, faces: fonts.faces.map((f) => f.pdfName), fontBytes: fonts.faces.reduce((s, f) => s + f.bytes.length, 0) } };
+    pdf.save(filename);
+    return filename;
+  } finally {
+    await fonts.restore();
+  }
 }
 
 /** PDF-LIGHT-1 - how the body pages of the last PDF made by renderElementToPdf were stored (measurement harness / tests). */
@@ -1355,6 +1486,8 @@ export async function exportGradedWorksheetPdf(args: {
   gradedAt?: number | string | null;
   /** PDF-FEEDBACK-1 - (0, pages) once the page count is known, then (k, pages) after page k: the button's "page X of N". */
   onProgress?: PdfProgressFn;
+  /** PDF-TEXT-1 - "raster" forces the PDF-LIGHT-1 palette raster (comparison harness / tests); absent: text, raster as fallback. */
+  render?: "raster";
 }): Promise<string> {
   const { ws, response, name, code, coaching, kindLabel, gradedAt, onProgress } = args;
   const filename = `lazytopper-${slug(name || ws.title)}-${codeToken(code)}graded.pdf`;
@@ -1365,7 +1498,7 @@ export async function exportGradedWorksheetPdf(args: {
       ...(gradedAt !== undefined && gradedAt !== null ? { gradedAt } : {}),
     }),
     filename,
-    { runningHeader: gradedRunningHeader([ws.subject, name || ws.title, "Graded sheet"]), lightPages: true, trimTail: true, ...(onProgress ? { onProgress } : {}) },
+    { runningHeader: gradedRunningHeader([ws.subject, name || ws.title, "Graded sheet"]), lightPages: true, trimTail: true, textPages: args.render !== "raster", ...(onProgress ? { onProgress } : {}) },
   );
 }
 
@@ -1379,13 +1512,14 @@ export async function exportGradedWorksheetPdf(args: {
  */
 export async function exportGradedCheckImprovePdf(
   props: CheckImproveGradedPrintDocProps,
-  opts: { onProgress?: PdfProgressFn } = {},
+  opts: { onProgress?: PdfProgressFn; render?: "raster" } = {},
 ): Promise<string> {
   const filename = `lazytopper-${slug(props.name || props.code || "check-improve")}-graded.pdf`;
   return renderElementToPdf(createElement(CheckImproveGradedPrintDoc, props), filename, {
     runningHeader: gradedRunningHeader([props.productLabel || "Answer Checker", props.name || props.code || "Graded sheet"]),
     lightPages: true,
     trimTail: true,
+    textPages: opts.render !== "raster",
     ...(opts.onProgress ? { onProgress: opts.onProgress } : {}),
   });
 }
