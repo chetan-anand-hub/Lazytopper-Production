@@ -309,6 +309,10 @@
   padding: 6px 0;
   font-size: 0.8rem;
 }
+/* TS-DIFF-2: the chapter difficulty filter and its "no paper of that label" line span the chapter | paper row on a wide screen. */
+.lt-ts-pick__span {
+  grid-column: 1 / -1;
+}
 /* TS-DIFF-1: the Easier / Standard / Harder chip and its one-line explainer (calm tones, no red: harder is not worse). */
 .lt-ts-diff {
   display: inline-block;

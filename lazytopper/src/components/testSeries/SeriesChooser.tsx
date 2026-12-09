@@ -8,6 +8,11 @@
  *   + the FRESH options (today's Chapter Test / Full Mock draw, unchanged).
  *
  * Nothing here gates or grants anything: access is the routes' own (MockViewGate, the series start/written-check gates).
+ *
+ * TS-DIFF-2 (owner, 9 Dec 2026: "Test Series papers everywhere"): every paper tile, chapter or full-length, carries its relative
+ * Easier / Standard / Harder label and each tab has the "All / Easier / Standard / Harder" filter, exactly as on /test-series. The
+ * labels (paperDifficulty.json) are fetched only once this dialog is open; until then - or under VITE_TS_DIFFICULTY_DISABLED, or on a
+ * failed load - the chooser is exactly as before. The FRESH options are never labelled (a fresh draw is not a pinned paper).
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -21,7 +26,7 @@ import { predictCbseExamDate } from "../../services/cbseExamDate";
 import { withQuery } from "../../lib/desktop/navigation";
 import { useNavigateAfterPaint } from "../../lib/useNavigateAfterPaint";
 import { FREE_TESTS_ALLOWED, countTestsTaken } from "../../lib/testSeries/seriesAccess";
-import { TEST_SERIES_PATH, seriesProgress, seriesSchedule, type SeriesProgress, type SeriesSubject } from "../../lib/testSeries/testSeries";
+import { TEST_SERIES_PATH, chapterPaperCode, seriesProgress, seriesSchedule, type SeriesProgress, type SeriesSubject } from "../../lib/testSeries/testSeries";
 import { chapterTestLandingPath } from "../practice/ChapterTestPicker";
 import { writtenCheckGateDisabled } from "./WrittenCheckGate";
 import { useTestSeriesOwnership } from "./testSeriesOwnership";
@@ -40,6 +45,17 @@ import {
 } from "./seriesChooserModel";
 import type { SeriesChooserTab } from "./hubTsFlag";
 import { withReturnTo } from "../../lib/testSeries/seriesNav";
+import {
+  DIFFICULTY_EXPLAINER,
+  DIFFICULTY_LABELS,
+  filterByDifficulty,
+  loadPaperDifficulty,
+  noPaperOfLabelLine,
+  tsDifficultyDisabled,
+  type DifficultyFilter,
+  type PaperDifficultyLabel,
+  type PaperDifficultyMap,
+} from "../../lib/testSeries/paperDifficulty";
 import "./seriesChooser.css";
 
 export interface SeriesChooserProps {
@@ -61,6 +77,29 @@ export interface SeriesChooserProps {
 
 const FOCUSABLE = 'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])';
 const SUBJECTS: readonly SeriesSubject[] = ["Maths", "Science"];
+
+const DIFF_FILTERS: ReadonlyArray<{ id: DifficultyFilter; text: string }> = [{ id: "all", text: "All" }, ...DIFFICULTY_LABELS.map((l) => ({ id: l, text: l }))];
+
+/** TS-DIFF-2: the "All / Easier / Standard / Harder" segment (same words as /test-series). */
+function DiffFilter({ value, onPick, label, idPrefix }: { value: DifficultyFilter; onPick: (f: DifficultyFilter) => void; label: string; idPrefix: string }) {
+  return (
+    <div className="lt-tsc-seg lt-tsc-seg--4" role="group" aria-label={label} data-testid={`${idPrefix}-filter`}>
+      {DIFF_FILTERS.map((f) => (
+        <button key={f.id} type="button" aria-pressed={value === f.id} data-testid={`${idPrefix}-${f.id}`} onClick={() => onPick(f.id)}>
+          {f.text}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function TileLabel({ label }: { label: PaperDifficultyLabel | undefined }) {
+  return label ? (
+    <span className={`lt-tsc-tile__d lt-tsc-tile__d--${label.toLowerCase()}`} data-testid="ts-tile-diff">
+      {label}
+    </span>
+  ) : null;
+}
 
 function statusWords(status: string, score: { awarded: number; total: number } | null): string {
   if (status === "graded" && score) return `graded ${score.awarded} of ${score.total}`;
@@ -91,6 +130,20 @@ export default function SeriesChooser({
   const [pickedChapter, setPickedChapter] = useState<string | null>(null);
   const [pickedPaper, setPickedPaper] = useState<number | null>(null);
   const [pickedMock, setPickedMock] = useState<number | null>(null);
+  // TS-DIFF-2: the labels arrive after the dialog opens (lazy chunk); null = not loaded, killed, or failed -> no chip, no filter.
+  const [diff, setDiff] = useState<PaperDifficultyMap | null>(null);
+  const [chFilter, setChFilter] = useState<DifficultyFilter>("all");
+  const [fullFilter, setFullFilter] = useState<DifficultyFilter>("all");
+  useEffect(() => {
+    if (!open || diff || tsDifficultyDisabled()) return undefined;
+    let live = true;
+    void loadPaperDifficulty().then((m) => {
+      if (live) setDiff(m);
+    });
+    return () => {
+      live = false;
+    };
+  }, [open, diff]);
 
   // ── The student's own records (the SAME source /test-series reads); signed out -> none, no progress text ──
   const [records, setRecords] = useState<SessionRecord[] | null>(null);
@@ -135,11 +188,20 @@ export default function SeriesChooser({
   const chapterKey = rows.some((r) => r.test.code === pickedChapter) ? (pickedChapter as string) : defaultChapterCode(rows, progress !== null);
   const chapter = rows.find((r) => r.test.code === chapterKey)?.test ?? null;
   const tiles = useMemo(() => (chapter ? chapterPaperTiles(chapter, papersPerChapter, paperProg, paperHref) : []), [chapter, papersPerChapter, paperProg, paperHref]);
-  const paperK = pickedPaper !== null && tiles.some((t) => t.k === pickedPaper) ? pickedPaper : defaultPaperK(tiles, progress !== null);
-  const chapterTile = tiles.find((t) => t.k === paperK) ?? null;
-  const groups = useMemo(() => mockGroups(subject, progress), [subject, progress]);
-  const mockN = pickedMock ?? defaultMockN(groups, progress);
-  const mockTile = groups.flatMap((g) => g.tiles).find((t) => t.n === mockN) ?? null;
+  // TS-DIFF-2: a paper's label by its series key (TS-CT-M01-3 / TS-FM-M7); the filters narrow the tiles, never to nothing.
+  const chLabel = (k: number): PaperDifficultyLabel | undefined => (diff && chapter ? diff[`TS-${chapterPaperCode(chapter.baseCode, k)}`]?.label : undefined);
+  const chShown = diff ? filterByDifficulty(tiles, chFilter, (t) => chLabel(t.k)) : null;
+  const chNoMatch = Boolean(diff && chFilter !== "all" && tiles.length > 0 && chShown === null);
+  const shownTiles = chShown ?? tiles;
+  const paperK = pickedPaper !== null && shownTiles.some((t) => t.k === pickedPaper) ? pickedPaper : defaultPaperK(shownTiles, progress !== null);
+  const chapterTile = shownTiles.find((t) => t.k === paperK) ?? null;
+  const allGroups = useMemo(() => mockGroups(subject, progress), [subject, progress]);
+  const mockLabel = (code: string): PaperDifficultyLabel | undefined => diff?.[`TS-${code}`]?.label;
+  const groups = diff && fullFilter !== "all" ? allGroups.map((g) => ({ ...g, tiles: g.tiles.filter((t) => mockLabel(t.code) === fullFilter) })).filter((g) => g.tiles.length > 0) : allGroups;
+  const shownGroups = groups.length ? groups : allGroups;
+  const visibleMocks = shownGroups.flatMap((g) => g.tiles);
+  const mockN = pickedMock !== null && visibleMocks.some((t) => t.n === pickedMock) ? pickedMock : (visibleMocks.find((t) => t.next) ?? visibleMocks[0])?.n ?? defaultMockN(allGroups, progress);
+  const mockTile = visibleMocks.find((t) => t.n === mockN) ?? null;
   const schedule = useMemo(() => seriesSchedule(predictCbseExamDate("10")), []);
   const manyPapers = tiles.length > 1;
 
@@ -148,6 +210,8 @@ export default function SeriesChooser({
     setPickedChapter(null);
     setPickedPaper(null);
     setPickedMock(null);
+    setChFilter("all");
+    setFullFilter("all");
   };
 
   const go = useCallback(
@@ -249,20 +313,29 @@ export default function SeriesChooser({
           {tab === "chapter" ? (
             <>
               {/* TS-UX-SCORE-1: the paper 1-5 picker sits ABOVE the chapter list, so a phone user sees papers 2-5 without scrolling past 13 chapters. */}
+              {manyPapers && diff ? (
+                <DiffFilter value={chFilter} onPick={(f) => setChFilter(f)} label="Filter chapter papers by difficulty" idPrefix="ts-ch-diff" />
+              ) : null}
+              {chNoMatch && chFilter !== "all" ? (
+                <p className="lt-tsc-diffnote" role="status" data-testid="ts-ch-diff-none">
+                  {noPaperOfLabelLine(chFilter)}
+                </p>
+              ) : null}
               {manyPapers ? (
-                <div className="lt-tsc-papers lt-tsc-papers--top" role="group" aria-label="Paper" data-testid="ts-papers">
-                  {tiles.map((t) => (
+                <div className={`lt-tsc-papers lt-tsc-papers--top${diff ? " lt-tsc-tiles--diff" : ""}`} role="group" aria-label="Paper" data-testid="ts-papers">
+                  {shownTiles.map((t) => (
                     <button
                       key={t.k}
                       type="button"
                       className="lt-tsc-tile"
                       aria-pressed={t.k === paperK}
-                      aria-label={`Paper ${t.k}, ${statusWords(t.status, t.score)}`}
+                      aria-label={`Paper ${t.k}, ${chLabel(t.k) ? `${chLabel(t.k)}, ` : ""}${statusWords(t.status, t.score)}`}
                       data-testid={`ts-paper-${t.k}`}
                       onClick={() => setPickedPaper(t.k)}
                     >
                       <span className="lt-tsc-tile__n">{t.k}</span>
                       <span className="lt-tsc-tile__s">{t.status === "graded" && t.score ? `${t.score.awarded}/${t.score.total}` : t.status === "attempted" ? "Done" : progress ? "New" : ""}</span>
+                      <TileLabel label={chLabel(t.k)} />
                     </button>
                   ))}
                 </div>
@@ -292,27 +365,29 @@ export default function SeriesChooser({
             </>
           ) : (
             <div data-testid="ts-fulls">
-              {groups.map((g) => {
+              {diff ? <DiffFilter value={fullFilter} onPick={(f) => setFullFilter(f)} label="Filter full-length papers by difficulty" idPrefix="ts-full-diff" /> : null}
+              {shownGroups.map((g) => {
                 const row = roundTitle(g.round.id);
                 return (
                   <section key={g.round.id} className="lt-tsc-round" aria-label={row?.title ?? g.round.id}>
                     <h3>
                       {row ? `${row.title} · ${row.when}` : `Tests ${g.round.from}–${g.round.to}`}
                     </h3>
-                    <div className="lt-tsc-tiles">
+                    <div className={`lt-tsc-tiles${diff ? " lt-tsc-tiles--diff" : ""}`}>
                       {g.tiles.map((t) => (
                         <button
                           key={t.n}
                           type="button"
                           className="lt-tsc-tile"
                           aria-pressed={t.n === mockN}
-                          aria-label={`Full-Length Test ${t.n}, ${subject}, ${t.next ? "next, " : ""}${statusWords(t.status, t.score)}`}
+                          aria-label={`Full-Length Test ${t.n}, ${subject}, ${mockLabel(t.code) ? `${mockLabel(t.code)}, ` : ""}${t.next ? "next, " : ""}${statusWords(t.status, t.score)}`}
                           data-testid={`ts-mock-${t.n}`}
                           data-status={t.status}
                           onClick={() => setPickedMock(t.n)}
                         >
                           <span className="lt-tsc-tile__n">{t.n}</span>
                           <span className="lt-tsc-tile__s">{t.status === "graded" && t.score ? `${t.score.awarded}/${t.score.total}` : t.status === "attempted" ? "Done" : t.next ? "Next" : ""}</span>
+                          <TileLabel label={mockLabel(t.code)} />
                         </button>
                       ))}
                     </div>
@@ -321,6 +396,11 @@ export default function SeriesChooser({
               })}
             </div>
           )}
+          {diff && (tab === "full" || manyPapers) ? (
+            <p className="lt-tsc-diffnote" data-testid="ts-diff-note">
+              {DIFFICULTY_EXPLAINER}
+            </p>
+          ) : null}
         </div>
 
         <div className="lt-tsc-foot">

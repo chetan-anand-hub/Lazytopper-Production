@@ -9,9 +9,17 @@
  * marks-weighted mean, which barely moves because every paper has the same A-E blueprint). The label is RELATIVE, never absolute:
  *   - Full-length (25 per subject): tertiles of Hard% within the subject (Science runs a little harder than Maths, so never compare
  *     across subjects). Lowest third Easier, middle Standard, top third Harder; ties broken by paper number.
- *   - Chapter tests (5 per chapter, ~32 marks): one 5-mark Hard question swings Hard% by ~15 points, so only the EXTREMES of a chapter
- *     are named: the lowest-Hard% paper is Easier and the highest Harder, and only when the gap between them is at least
- *     CHAPTER_MIN_GAP points and the extreme is unique. Everything else is Standard.
+ *   - Chapter tests (5 per chapter, ~32 marks) - TS-DIFF-2 (owner, 9 Dec 2026: "every paper gets a label"). Every chapter paper is
+ *     labelled RELATIVE TO ITS OWN CHAPTER, by where its Hard% sits in the chapter's range [lo, hi]:
+ *       Easier   when hard - lo <  (hi - lo) / 3    (the bottom third of the range)
+ *       Harder   when hi - hard <  (hi - lo) / 3    (the top third of the range)
+ *       Standard otherwise (the middle third, or exactly on a boundary).
+ *     Equal Hard% always gets the same label (the label is a function of the value alone, never of paper number or order). A FLAT
+ *     chapter - spread hi - lo below CHAPTER_FLAT_SPREAD points - is all Standard: its papers differ by at most about one 3-mark
+ *     question's worth of Hard marks, and naming a difference there would be inventing one. Thirds of the RANGE rather than thirds by
+ *     COUNT, because with 5 papers a count split names a paper near the top "Easier" whenever the others crowd above it (Science
+ *     ch.4: 15.2 / 37.5 / 39.4 / 43.8 / 46.9 - by count 37.5 would be "Easier"; by range it is Harder, with 15.2 the one Easier paper).
+ *     TS-DIFF-1's rule (extremes only, gap >= 15) is retired.
  * The tags are author/generator-assigned, not measured on students; the copy says "based on how many marks come from harder questions".
  *
  * Kill switch: VITE_TS_DIFFICULTY_DISABLED (any value but "", "0", "false") -> no chip, no filter, no caption; today's pickers.
@@ -27,8 +35,13 @@ export type PaperDifficultyMap = Record<string, PaperDifficultyEntry>;
 
 export const DIFFICULTY_LABELS: readonly PaperDifficultyLabel[] = ["Easier", "Standard", "Harder"];
 
-/** Chapter tests: the extremes are named only when the chapter's lowest and highest Hard% differ by at least this many points. */
-export const CHAPTER_MIN_GAP = 15;
+/**
+ * TS-DIFF-2 - chapter tests: a chapter whose highest and lowest Hard% differ by LESS than this many points is FLAT (all Standard).
+ * Why 10: a chapter paper is ~31-33 marks, so 1 mark is ~3 points and 10 points is ~one 3-mark question of Hard marks - the smallest
+ * difference a student would plausibly feel. On the pinned papers (9 Dec 2026) the measured spreads are 3.6 (Maths ch.11) and then
+ * 15.1 upward, so any threshold from 4 to 15 gives the same labels; 10 sits in the middle of that empty band.
+ */
+export const CHAPTER_FLAT_SPREAD = 10;
 
 export const DIFFICULTY_EXPLAINER = "Based on how many marks come from harder questions. Every paper follows the CBSE pattern.";
 
@@ -72,6 +85,19 @@ export function hardPctOf(questions: readonly DifficultyQuestion[]): number {
 const round1 = (n: number) => Math.round(n * 10) / 10;
 
 /** Compute every paper's label from the papers' own questions. Deterministic: same input, same output. */
+/**
+ * TS-DIFF-2 - the chapter rule on one chapter's Hard% values (same order out as in). Pure; see the header for the rule and why.
+ */
+export function chapterLabels(hardPcts: readonly number[]): PaperDifficultyLabel[] {
+  if (hardPcts.length === 0) return [];
+  const lo = Math.min(...hardPcts);
+  const hi = Math.max(...hardPcts);
+  const spread = hi - lo;
+  if (spread < CHAPTER_FLAT_SPREAD) return hardPcts.map(() => "Standard");
+  const third = spread / 3;
+  return hardPcts.map((h) => (h - lo < third ? "Easier" : hi - h < third ? "Harder" : "Standard"));
+}
+
 export function computePaperDifficulty(papers: readonly DifficultyPaperInput[]): PaperDifficultyMap {
   const scored = papers.map((p) => ({ p, hard: hardPctOf(p.questions) }));
   const out: PaperDifficultyMap = {};
@@ -88,7 +114,7 @@ export function computePaperDifficulty(papers: readonly DifficultyPaperInput[]):
     group.forEach((s, i) => put(s.p.key, i < low ? "Easier" : i >= n - high ? "Harder" : "Standard", s.hard));
   }
 
-  // Chapter tests: only the unique extremes of a chapter, and only when the gap is wide enough.
+  // Chapter tests (TS-DIFF-2): every paper, by thirds of its chapter's own Hard% range; a flat chapter is all Standard.
   const byChapter = new Map<string, typeof scored>();
   for (const s of scored) {
     if (s.p.kind !== "chapter") continue;
@@ -96,26 +122,34 @@ export function computePaperDifficulty(papers: readonly DifficultyPaperInput[]):
     byChapter.set(k, [...(byChapter.get(k) ?? []), s]);
   }
   for (const group of byChapter.values()) {
-    const lo = Math.min(...group.map((s) => s.hard));
-    const hi = Math.max(...group.map((s) => s.hard));
-    const wide = hi - lo >= CHAPTER_MIN_GAP;
-    const lows = group.filter((s) => s.hard === lo);
-    const highs = group.filter((s) => s.hard === hi);
-    for (const s of group) {
-      const label: PaperDifficultyLabel = wide && lows.length === 1 && s.hard === lo ? "Easier" : wide && highs.length === 1 && s.hard === hi ? "Harder" : "Standard";
-      put(s.p.key, label, s.hard);
-    }
+    const labels = chapterLabels(group.map((s) => s.hard));
+    group.forEach((s, i) => put(s.p.key, labels[i], s.hard));
   }
   return out;
 }
 
 /**
- * Should the picker SHOW a chip for this entry? Full-length: all three labels (the filter offers all three). Chapter tests: only the
- * two extremes - a "Standard" chip on most cards would be noise.
+ * Should a picker SHOW a chip for this entry? TS-DIFF-2: every labelled paper, chapter or full-length (the filters offer all three).
+ * Kept as a function so the policy has one home; `kind` stays in the signature for the callers.
  */
-export function showsChip(kind: "chapter" | "mock", label: PaperDifficultyLabel | undefined): label is PaperDifficultyLabel {
-  if (!label) return false;
-  return kind === "mock" ? true : label !== "Standard";
+export function showsChip(_kind: "chapter" | "mock", label: PaperDifficultyLabel | undefined): label is PaperDifficultyLabel {
+  return label === "Easier" || label === "Standard" || label === "Harder";
+}
+
+/**
+ * TS-DIFF-2 - the "All / Easier / Standard / Harder" filter, one rule for every picker: the items whose label matches. Null when
+ * NONE match (a flat chapter has no Easier paper): the caller then keeps the whole list and says so honestly, never an empty picker.
+ */
+export type DifficultyFilter = "all" | PaperDifficultyLabel;
+export function filterByDifficulty<T>(items: readonly T[], filter: DifficultyFilter, labelOf: (item: T) => PaperDifficultyLabel | undefined): T[] | null {
+  if (filter === "all") return [...items];
+  const out = items.filter((it) => labelOf(it) === filter);
+  return out.length ? out : null;
+}
+
+/** The honest line when a chapter has no paper of the chosen label. */
+export function noPaperOfLabelLine(label: PaperDifficultyLabel): string {
+  return `No paper in this chapter is labelled ${label}, so all of them are shown.`;
 }
 
 let cached: Promise<PaperDifficultyMap | null> | null = null;
