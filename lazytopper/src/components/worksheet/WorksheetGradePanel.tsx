@@ -14,6 +14,7 @@ import {
   singleChapterPracticeTarget,
   withGuideTarget,
   withMarkOnPhoto,
+  withRevealAnswer,
   withPaperTutorAsks,
   worksheetScorecardVariant,
   type ScorecardTutorAsk,
@@ -57,6 +58,7 @@ import { useGradingJob } from "../grading/useGradingJob";
 import {
   gradeWorksheetAndRecord,
   markWorksheetQuestion,
+  revealWorksheetQuestion,
   type WorksheetGradeOutcome,
 } from "../../services/worksheetGradeService";
 import { MARK_ON_PHOTO_ACTION, MARK_STILL_UNREAD_COPY, isBankMarkableRow, markErrorMessage } from "../../services/markOnPhoto";
@@ -387,6 +389,37 @@ export default function WorksheetGradePanel({
     [markIndex, response, canMark, markBusy, user, ws, fairUse.clearLimit, fairUse.noteGraded, fairUse.handleRefusal],
   );
 
+  // REVEAL-ANSWER-1 (owner ruling 9 Dec 2026, 22:41) — "I didn't answer this — show the answer", after the scorecard's confirm: on a
+  // fresh grade AND on a restored one (My results, weeks later included). Signed-in only (the server must record it first).
+  const [revealBusy, setRevealBusy] = useState(false);
+  const [revealError, setRevealError] = useState<string | null>(null);
+  const canReveal = !!response && response.ok && !!user?.uid && !user?.isLocalSession;
+  useEffect(() => {
+    setRevealError(null);
+  }, [ws.worksheetId]);
+  const revealQuestion = useCallback(
+    async (index: number) => {
+      if (!response || !canReveal || revealBusy) return;
+      setRevealBusy(true);
+      setRevealError(null);
+      try {
+        const out = await revealWorksheetQuestion({ user, worksheet: ws, response, index });
+        if (out.kind === "failed") {
+          setRevealError(out.message);
+          return;
+        }
+        setOutcome((prev) => (prev ? {
+          ...prev,
+          response: out.response,
+          ...(out.sessionCode ? { sessionCode: out.sessionCode, sessionName: out.sessionName } : {}),
+        } : prev));
+      } finally {
+        setRevealBusy(false);
+      }
+    },
+    [response, canReveal, revealBusy, user, ws],
+  );
+
   const miBanner = useMemo(() => miBannerFrom(outcome), [outcome]);
 
   // Worksheet nomenclature (name + code) for this worksheet (§A7). PR-1 makes the
@@ -700,7 +733,7 @@ export default function WorksheetGradePanel({
           limitKey={{ kind: "worksheet", resultKey: nomen.code }} // LIMITS-1 PR-2 — Worksheet surface
           pdfProgress={gradedPdf.progress} // PDF-FEEDBACK-1
           pdfError={gradedPdf.error}
-          variant={withMarkOnPhoto(withPaperTutorAsks(
+          variant={withRevealAnswer(withMarkOnPhoto(withPaperTutorAsks(
             withGuideTarget(
               worksheetScorecardVariant({
                 name: nomen.name,
@@ -720,7 +753,11 @@ export default function WorksheetGradePanel({
             ),
             response,
             tutorAskFor?.(nomen.code, response),
-          ), response, canMark ? openMark : null, markBusy)}
+          ), response, canMark ? openMark : null, markBusy), response, {
+            onReveal: canReveal ? (i: number) => void revealQuestion(i) : null,
+            busy: revealBusy,
+            error: revealError,
+          })}
           onClose={() => setScorecardOpen(false)}
         />
       )}
