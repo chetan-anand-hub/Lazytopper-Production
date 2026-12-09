@@ -21,7 +21,7 @@ import { fileURLToPath } from "node:url";
 import { expect, test, type Page } from "@playwright/test";
 import type { Plugin, ViteDevServer } from "vite";
 
-import { readPdf } from "./support/pdfFile";
+import { readPdf, readPdfText } from "./support/pdfFile";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const APP = join(HERE, "..", "..");
@@ -123,6 +123,8 @@ type Harness = {
   __pdf: {
     measureSheet: (n: number) => Promise<number>;
     gradedSheet: (n: number) => Promise<{ ok: boolean; file?: string; labels: string[]; error?: string }>;
+    gradedSheetText: (n: number) => Promise<{ ok: boolean; file?: string; labels: string[]; error?: string }>;
+    lastRender: () => { mode: string; reason: string | null; stats?: Record<string, unknown> };
     markerDoc: (n: number, blockH: number) => Promise<{ ok: boolean; labels: string[]; error?: string }>;
     sets: (n: number, perSet: number) => Promise<{ ok: boolean; error?: string }>;
     breakCanvas: () => void;
@@ -177,6 +179,32 @@ test("a 38-question graded sheet (~40,000 CSS px): every page has ink, page coun
   const seen = await page.evaluate(() => (window as unknown as { __seen: string[] }).__seen);
   expect(seen).toContain(`Making your PDF… page 1 of ${total}`);
   expect(seen).toContain(`Making your PDF… page ${total} of ${total}`);
+});
+
+// PDF-TEXT-1 - the same 38-question sheet through the shipped default (real text): the progress counts the file's pages, every page
+// carries body text, and the pages are cut by the raster's own rules (planSlices on the same atoms): never fewer pages than the
+// sheet's height needs, and no more than the atoms can add. (Not the raster's page COUNT: the raster lays the sheet out in the
+// device's font - this runner has no Inter - and the text PDF in Inter, so the two sheets are different heights.)
+test("a 38-question graded sheet as real text: every page has text, cut by the raster's rules, progress shown", async ({ page }) => {
+  test.setTimeout(300_000);
+  await openHarness(page);
+  const raster = await exportAndDownload(page, () => page.evaluate(() => (window as unknown as Harness).__pdf.gradedSheet(38)));
+  const rasterPages = readPdf(raster.pdf!).pages;
+  const { result, pdf } = await exportAndDownload(page, () => page.evaluate(() => (window as unknown as Harness).__pdf.gradedSheetText(38)));
+  expect(result.ok, `export failed: ${result.error}`).toBe(true);
+  const render = await page.evaluate(() => (window as unknown as Harness).__pdf.lastRender());
+  expect(render.mode, `text path (${render.reason})`).toBe("text");
+  const text = await readPdfText(pdf!);
+  const total = Number(/of (\d+)$/.exec(result.labels.at(-1) ?? "")?.[1]);
+  const planned = Math.ceil((Number(render.stats?.hostHeight) * 2) / SLICE_PX);
+  console.log(`[pdf-export] graded sheet as text: ${pdf!.length} B (raster ${raster.pdf!.length} B), ${text.pages.length} pages (raster ${rasterPages}, device font), sheet ${Number(render.stats?.hostHeight).toFixed(0)} CSS px, height-only plan ${planned}, progress total ${total}, body text runs per page ${text.pages.map((p) => p.bodyItems).join(" ")}`);
+  expect(readPdf(pdf!).jpegs.filter((j) => j.width >= 1500 && j.height >= 1000)).toHaveLength(0); // no page pictures
+  expect(text.pages.length).toBe(total);
+  expect(text.pages.length).toBeGreaterThanOrEqual(planned);
+  expect(text.pages.length).toBeLessThanOrEqual(Math.ceil(planned * 1.35) + 1);
+  for (const [i, p] of text.pages.entries()) expect(p.bodyItems, `page ${i + 1} has body text`).toBeGreaterThan(0);
+  const expected = Array.from({ length: total }, (_, i) => `Making your PDF… page ${i + 1} of ${total}`);
+  expect(result.labels).toEqual([...expected, expected[total - 1]]);
 });
 
 test("40,000 CSS px marker document: each of 40 bars appears exactly once across all pages (no band-boundary duplication)", async ({ page }) => {

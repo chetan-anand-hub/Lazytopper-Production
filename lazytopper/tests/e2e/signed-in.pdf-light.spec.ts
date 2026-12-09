@@ -4,7 +4,8 @@
  *   1. page 1's sheet printed as a narrow card (~60% of the page) - the Answer Checker page's grading-wait stylesheet styled the
  *      graded sheet's root class `.lt-gp` (max-width 520 px). Every page's ink must now span the page width, page 1 like the rest;
  *   2. the last page held only the sheet's closing padding and border line. The last page must carry text;
- * and the same download is a light file (palette pages, not ~450 KB JPEGs). Then the same checks on Important Questions' opened
+ * and the same download is a light file - PDF-TEXT-1: a real-text PDF (selectable text in embedded fonts, no page pictures; before it,
+ * PDF-LIGHT-1's palette pages, not ~450 KB JPEGs). Then the same checks on Important Questions' opened
  * saved check (the other stored-result path into the same printer).
  * Runs ONLY in the `e2e-desktop-signed-in` project (see signed-in.smoke.spec.ts for how to run it). Nothing is graded and nothing is
  * charged: the checked paper is seeded into this device's store.
@@ -14,7 +15,7 @@ import type { Page } from "@playwright/test";
 
 import { trialPacksMine } from "./support/gradeWorksheet";
 import { KNOWN_UNRECORDED_API } from "./support/paperJourney";
-import { measurePage, readPdf } from "./support/pdfFile";
+import { readPdf, readPdfText } from "./support/pdfFile";
 import { expect, routeApi, signInThroughLogin, test, type TestStudent } from "./support/signedIn";
 
 test.beforeEach(({}, testInfo) => {
@@ -86,23 +87,26 @@ async function dismissGuides(page: Page) {
   if (await gotIt.waitFor({ state: "visible", timeout: 2_000 }).then(() => true, () => false)) await gotIt.click();
 }
 
-/** Download through `click`, then check the file: palette pages, ink across the width on every full page, text on the last. */
+/** Download through `click`, then check the file: a real-text PDF (PDF-TEXT-1), its body text across the width on every full page
+ *  (the right-aligned marks column sits at ~0.91 of the A4 width; the squeezed sheet stopped near 0.6), text on the last page. */
 async function checkSheet(page: Page, click: () => Promise<void>, what: string) {
   const download = page.waitForEvent("download", { timeout: 120_000 });
   await click();
   const file = readFileSync((await (await download).path())!);
   const { pages, jpegs } = readPdf(file);
-  const bodies = jpegs.filter((j) => j.width >= 1000);
-  expect(bodies, `${what}: one body image per page`).toHaveLength(pages);
-  expect(bodies.every((b) => b.mime === "image/png"), `${what}: palette pages (PDF-LIGHT-1)`).toBe(true);
-  const m = bodies.map((b) => measurePage(b));
-  console.log(`[pdf-light] ${what}: ${file.length} B, ${pages} pages; ink extent ${m.map((x) => `${x.left.toFixed(2)}-${x.right.toFixed(2)}`).join(" ")}; text rows ${m.map((x) => x.textRows).join(" ")}`);
+  expect(jpegs.filter((j) => j.width >= 1500 && j.height >= 1000), `${what}: no page pictures (a real-text PDF)`).toHaveLength(0);
+  const text = await readPdfText(file);
+  expect(text.fontPrograms, `${what}: embedded fonts`).toBeGreaterThan(0);
+  expect(text.pages).toHaveLength(pages);
+  const m = text.pages;
+  console.log(`[pdf-light] ${what}: ${file.length} B, ${pages} pages; body text extent ${m.map((x) => `${x.left.toFixed(2)}-${x.right.toFixed(2)}`).join(" ")}; body text runs ${m.map((x) => x.bodyItems).join(" ")}`);
   for (const [i, x] of m.entries()) {
-    if (x.textRows < 100) continue;
-    expect(x.right - x.left, `${what}: page ${i + 1} spans the width (was ~0.6 for page 1)`).toBeGreaterThan(0.85);
+    if (x.bodyItems < 20) continue;
+    expect(x.right, `${what}: page ${i + 1} text reaches across (was ~0.6 for page 1)`).toBeGreaterThan(0.85);
+    expect(x.left, `${what}: page ${i + 1} starts at the margin`).toBeLessThan(0.15);
     expect(Math.abs(x.right - m[0].right), `${what}: page ${i + 1} vs page 1`).toBeLessThan(0.06);
   }
-  expect(m[m.length - 1].textRows, `${what}: the last page carries text, not just the sheet's closing border`).toBeGreaterThanOrEqual(10);
+  expect(m[m.length - 1].bodyItems, `${what}: the last page carries text, not just the sheet's closing border`).toBeGreaterThanOrEqual(2);
   return pages;
 }
 

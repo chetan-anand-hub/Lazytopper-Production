@@ -849,6 +849,7 @@
     "src/components/worksheet/WorksheetGradePanel.sheetHeader.test.tsx",
     "src/components/worksheet/WorksheetGradePanel.summary.test.tsx",
     "src/components/worksheet/WorksheetGradedPrintDoc.test.tsx",
+    "src/components/worksheet/pdfTextSheet.test.ts",
     "src/components/worksheet/worksheetDraw.guard.test.ts",
     "src/components/worksheet/worksheetMiSelector.test.ts",
     "src/components/worksheet/worksheetModel.test.ts",

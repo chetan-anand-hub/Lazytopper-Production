@@ -133,3 +133,42 @@ export function measurePage(img: PdfImage): { left: number; right: number; textR
   }
   return { left: right < 0 ? 0 : left / w, right: right < 0 ? 0 : (right + 1) / w, textRows, inkShare: ink / (w * h) };
 }
+
+/** PDF-TEXT-1 - one page of a REAL-TEXT PDF, read back with pdfjs-dist (the app's own PDF reader) in Node. */
+export interface PdfTextPage {
+  /** Every text run on the page (the page chrome too), in drawing order. */
+  text: string[];
+  /** Text runs inside the page BODY (between the running header and the footer: worksheetPdfExport.ts SCREEN_GEOMETRY). */
+  bodyItems: number;
+  /** Horizontal extent of the body text, as fractions of the page width (0 / 0 when the body has no text). */
+  left: number;
+  right: number;
+}
+
+/**
+ * PDF-TEXT-1 - the pages of a real-text PDF: the text a reader can select / search (pdfjs getTextContent: the embedded fonts'
+ * ToUnicode maps), and where the body text sits. Also the number of embedded TrueType font programs and their total bytes.
+ */
+export async function readPdfText(buf: Buffer): Promise<{ pages: PdfTextPage[]; fontPrograms: number; fontBytes: number }> {
+  const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+  const task = pdfjs.getDocument({ data: new Uint8Array(buf), disableFontFace: true, verbosity: 0 });
+  const doc = await task.promise;
+  const pages: PdfTextPage[] = [];
+  const PT = 72 / 25.4;
+  for (let p = 1; p <= doc.numPages; p += 1) {
+    const page = await doc.getPage(p);
+    const vp = page.getViewport({ scale: 1 });
+    const tc = await page.getTextContent();
+    const items = (tc.items as Array<{ str?: string; transform?: number[]; width?: number }>).filter((i) => typeof i.str === "string" && i.str.trim() && i.transform);
+    // body: above the 19 mm footer band and below the 15 mm header band (PDF y runs bottom-up)
+    const body = items.filter((i) => i.transform![5] > 19 * PT && i.transform![5] < vp.height - 15 * PT);
+    const xs = body.map((i) => i.transform![4]);
+    const xe = body.map((i) => i.transform![4] + (i.width ?? 0));
+    pages.push({ text: items.map((i) => i.str!), bodyItems: body.length, left: body.length ? Math.min(...xs) / vp.width : 0, right: body.length ? Math.max(...xe) / vp.width : 0 });
+  }
+  await task.destroy();
+  const latin = buf.toString("latin1");
+  // jsPDF writes every embedded TrueType stream with /Length1 (the program, and a small companion stream); all of them count as font bytes
+  const lens = Array.from(latin.matchAll(/\/Length (\d+)\s*\/Length1 (\d+)/g)).map((m) => ({ stored: Number(m[1]), raw: Number(m[2]) }));
+  return { pages, fontPrograms: lens.filter((l) => l.raw > 4000).length, fontBytes: lens.reduce((s, l) => s + l.stored, 0) };
+}
