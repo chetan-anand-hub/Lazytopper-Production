@@ -36,6 +36,9 @@ import { saveWorksheetGrade, listStoredWorksheetsLite } from "./worksheetSession
 import { recordMistake, type RecordMistakeOutcome } from "./mistakeIntelligence";
 import { isGradedQuestion, v2GradeFields, withEffectiveCounts } from "../lib/mistakeDisplay";
 import { conceptForBankQuestionId } from "./mistakeConcept";
+import { applyReveal, bankModelOf, revealPick, withRevealedModels } from "../lib/revealAnswer";
+import { REVEAL_FAILED_COPY, isAwaitingUploadRow } from "../lib/revealAnswerCopy";
+import { recordRevealOnServer } from "./revealAnswerClient";
 import { adoptBankMark } from "./markOnPhoto";
 import { recordAttempt } from "./practiceInsights";
 import {
@@ -128,6 +131,9 @@ export async function recordWorksheetQuestion(
   q: PersistedWorksheet["questions"][number] | undefined,
   g: WorksheetQuestionGrade,
 ): Promise<WorksheetMiOutcome | null> {
+  // REVEAL-ANSWER-1 — a question the student chose to see the answer to is not a mistake and not an attempt: nothing is recorded
+  // (the not-found / not-attempted rule). The server returns such a row on a later grade of the paper; it never reaches MI.
+  if (g && g.revealedAnswer === true) return null;
   // PR-2 — not graded (unreadable, option unread, answer does not match its question) feeds
   // nothing: no MI entry, no attempt, never a 0.
   if (!isGradedQuestion(g) || !q) return null;
@@ -261,7 +267,8 @@ export async function gradeWorksheetAndRecord(
   // SCORECARD-MI-1 — ONE set of counts for every reader of this grade (scorecard, PDF,
   // session record, MI): no type on a full-mark question (owner ruling).
   // SCORECARD-SECTION-TYPE-1 - stamp each row with its bank section and question type (display only).
-  const response = stampFromPaper(withEffectiveCounts(rawResponse), worksheet.questions, { blueprintFallback: true });
+  // REVEAL-ANSWER-1: a revealed question the server returned on this grade gets its bank answer back from the worksheet.
+  const response = withRevealedModels(stampFromPaper(withEffectiveCounts(rawResponse), worksheet.questions, { blueprintFallback: true }), worksheet.questions);
 
   // Persist so the student can revisit the grade later.
   saveWorksheetGrade(worksheet.worksheetId, response);
@@ -348,4 +355,43 @@ export async function markWorksheetQuestion(args: {
     console.warn("[worksheetGradeService] marked record write failed", error);
   }
   return { kind: "marked", response: merged, ...(sessionCode ? { sessionCode, sessionName } : {}) };
+}
+
+/**
+ * REVEAL-ANSWER-1 (owner ruling 9 Dec 2026, 22:41) — "I didn't answer this — show the answer" on a Worksheet result. The server
+ * records it first (the grade route then never marks this question of this worksheet again); only then is the row "Not attempted
+ * · 0" (final) and the worksheet re-saved through the SAME save path as a grade and a mark (device cache, the record under the
+ * same code, its per-question payload rewritten whole). No MI entry, no attempt, never a grade call or a charge.
+ */
+export async function revealWorksheetQuestion(args: {
+  user: AuthUser | null | undefined;
+  worksheet: PersistedWorksheet;
+  response: WorksheetGradeResponse;
+  /** One row, or several (the paper-level "show all answers"). */
+  index: number | number[];
+}): Promise<{ kind: "revealed"; response: WorksheetGradeResponse; sessionCode?: string; sessionName?: string } | { kind: "failed"; message: string }> {
+  const { user, worksheet, response } = args;
+  const picked = revealPick(response, args.index, worksheet.questions);
+  if (!picked) return { kind: "failed", message: REVEAL_FAILED_COPY };
+  const server = await recordRevealOnServer({ worksheetId: worksheet.worksheetId, questions: picked.questions });
+  if (!server.ok) return { kind: "failed", message: server.message };
+  // A worksheet nothing was uploaded for gets its section / type stamps like a graded one (the scorecard's lenses).
+  const merged = stampFromPaper(applyReveal(response, picked.indexes, (r) => bankModelOf(worksheet.questions.find((x) => x.qNumber === r.qNumber))), worksheet.questions, { blueprintFallback: true });
+  // The device's grade cache holds a GRADE: a worksheet with questions still waiting for their upload is not one yet (its reveals
+  // live in the record's per-question payload until the rest is uploaded or revealed).
+  if (!merged.results.some((r) => isAwaitingUploadRow(r))) saveWorksheetGrade(worksheet.worksheetId, merged);
+  let sessionCode: string | undefined;
+  let sessionName: string | undefined;
+  try {
+    const nomen = await ensureWorksheetSessionCode(worksheet, user, listStoredWorksheetsLite());
+    sessionCode = nomen.code;
+    sessionName = nomen.name;
+    const uid = user?.uid;
+    if (uid && !user?.isLocalSession) {
+      writeWorksheetRecord(user, uid, buildWorksheetSessionRecord(worksheet, merged, nomen, uid), nomen.code, worksheet.worksheetId, merged);
+    }
+  } catch (error) {
+    console.warn("[worksheetGradeService] revealed record write failed", error);
+  }
+  return { kind: "revealed", response: merged, ...(sessionCode ? { sessionCode, sessionName } : {}) };
 }

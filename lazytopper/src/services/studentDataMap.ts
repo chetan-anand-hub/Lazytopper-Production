@@ -819,6 +819,25 @@ export const STUDENT_DATA_MAP: readonly StudentDataLocation[] = [
       "the account and included in the export.",
   },
 
+  // ── Firestore: answers a student chose to see (server-only, REVEAL-ANSWER-1) ──────
+  {
+    id: "revealedAnswers",
+    kind: "firestore-collection",
+    path: "revealedAnswers/{uid}",
+    holds:
+      "For each paper (worksheet, chapter test, full mock, quick practice set or Answer Checker " +
+      "paper) on which the student tapped \"I didn't answer this — show the answer\": the paper's id, " +
+      "the numbers of those questions, a short hash of each question's text, and when. Never the " +
+      "student's answers, photos or marks.",
+    mechanism: "admin-sdk-required",
+    exportable: true,
+    notes:
+      "★★ Written ONLY by server/services/revealedAnswers.cjs (POST /api/reveal-answer) through the " +
+      "Admin SDK, from a verified sign-in; read by the grade routes so a revealed question of that " +
+      "paper is never marked again. NOT declared in firestore.rules — browsers fall through to the " +
+      "deny-all catch-all. Erased with the account and included in the export.",
+  },
+
   // ── Firestore: the guest checkout email ledger (server-only, GUEST-ABANDON-1) ─────
   {
     id: "guestNudgeEmails",

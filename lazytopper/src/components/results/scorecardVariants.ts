@@ -21,7 +21,7 @@
 // an invented insight. This module is PURE (no React, no I/O) so the flex-points are unit-
 // testable; <ResultsScorecard> is the shell that renders a variant.
 
-import type { CheckSolutionAnnotatedStep, WorksheetGradeResponse } from "../../ai/aiClient";
+import type { CheckSolutionAnnotatedStep, WorksheetGradeResponse, WorksheetQuestionGrade } from "../../ai/aiClient";
 import { buildGradedAnswersFromWorksheetResponse } from "../../services/gradedAnswerAssembly";
 import type {
   SessionFourType,
@@ -33,6 +33,7 @@ import { resolveCanonicalSlug } from "../../data/syllabus/canonicalTopicSlug";
 import { resolveTopicDisplayName } from "../../utils/topicResolver";
 import { formatScoreNumber } from "./scoreNumber";
 import { notFoundAddPageLine, notFoundLead, notFoundSummary } from "../../lib/notFoundNotAttempted";
+import { isRevealAnswerDisabled, isRevealedRow, revealableRows, revealedModelOf, type RevealedModel } from "../../lib/revealAnswer";
 import { bankMarkableRows } from "../../services/markOnPhoto";
 import type { BoardScoreView } from "../../lib/fullmock/boardEstimate";
 import { awaitingSheetScore, paperGradeStatus, paperMarksScore, type ScoreNotMarked } from "./scoreTotals";
@@ -382,6 +383,8 @@ export interface ScorecardVariant {
   /** MARK-ON-PHOTO-2 - Chapter Test / Full Mock / Worksheet: the questions the student may mark on their photo (not found,
    *  couldn't be read, answered as another question), each a button to the host's dialog. Absent/null -> nothing. */
   markOnPhoto?: ScorecardMarkOnPhoto | null;
+  /** REVEAL-ANSWER-1 — "I didn't answer this — show the answer" on the questions not marked yet, and the answers revealed. */
+  revealAnswer?: ScorecardRevealAnswer | null;
   allPending?: ScorecardAllPending | null;
   /** BATCH-2 · the set scorecard's MCQ/written split. Absent everywhere else. */
   split?: ScorecardSplit | null;
@@ -1525,6 +1528,57 @@ export function withMarkOnPhoto<V extends ScorecardVariant>(
   return items.length > 0 ? { ...variant, markOnPhoto: { items, onMark, ...(busy ? { busy } : {}) } } : variant;
 }
 
+/** REVEAL-ANSWER-1 (owner ruling 9 Dec 2026, 22:41) - the scorecard's "I didn't answer this — show the answer" block. */
+export interface ScorecardRevealAnswer {
+  /** One per question the student may give up (lib/revealAnswer.ts isRevealableRow): its index in the results and its label. */
+  items: Array<{ index: number; label: string }>;
+  /** The questions already given up: "Not attempted · 0 / N" and the answer (null = no answer on record — said honestly). */
+  revealed: Array<{ label: string; total: number; model: RevealedModel | null }>;
+  /** Called AFTER the student confirmed. The page records it on the server, then changes and saves the row. */
+  onReveal?: ((index: number) => void) | null;
+  /** Coordinator ruling (10 Dec 2026) - the paper-level "I didn't answer the written part — show all answers", for a paper whose
+   *  written answers were never uploaded: every listed question at once (after the same confirm, listing them). */
+  onRevealAll?: ((indexes: number[]) => void) | null;
+  busy?: boolean;
+  error?: string | null;
+}
+
+/** REVEAL-ANSWER-1 - the variant with its reveal block for `response` (nothing when there is nothing to offer or show). Buttons
+ *  only with a handler (a signed-in student on a paper the page can save) and while the kill switch is off; the revealed
+ *  answers are shown whenever there are some. PURE. */
+export function withRevealAnswer<V extends ScorecardVariant>(
+  variant: V,
+  response: WorksheetGradeResponse | null | undefined,
+  opts: {
+    onReveal?: ((index: number) => void) | null;
+    /** The paper-level reveal (a never-uploaded paper): offered when two or more questions are waiting. */
+    onRevealAll?: ((indexes: number[]) => void) | null;
+    /** The answer shown for a revealed row; default: the one saved with it (lib/revealAnswer.ts revealedModelOf). */
+    modelFor?: (row: WorksheetQuestionGrade, index: number) => RevealedModel | null;
+    busy?: boolean;
+    error?: string | null;
+  },
+): V {
+  if (!response || !Array.isArray(response.results)) return variant;
+  const canReveal = !!opts.onReveal && !isRevealAnswerDisabled();
+  const items = canReveal ? revealableRows(response).map((r) => ({ index: r.index, label: `Q${r.qNumber}` })) : [];
+  const revealed = response.results.flatMap((r, i) =>
+    isRevealedRow(r) ? [{ label: `Q${r.qNumber}`, total: Number(r.totalMarks) || 0, model: opts.modelFor ? opts.modelFor(r, i) : revealedModelOf(r) }] : [],
+  );
+  if (items.length === 0 && revealed.length === 0) return variant;
+  return {
+    ...variant,
+    revealAnswer: {
+      items,
+      revealed,
+      ...(canReveal ? { onReveal: opts.onReveal } : {}),
+      ...(canReveal && opts.onRevealAll && items.length >= 2 ? { onRevealAll: opts.onRevealAll } : {}),
+      ...(opts.busy ? { busy: true } : {}),
+      ...(opts.error ? { error: opts.error } : {}),
+    },
+  };
+}
+
 /** LIVE-FIX-1 #5 - the scorecard's block for the questions not found on the uploaded pages: "Not attempted · 0" when the check
  *  was counted, else still "not marked yet" (REVIEW S3), with the one helper line and the upload step. */
 export interface ScorecardNotFoundNotAttempted {
@@ -1592,14 +1646,16 @@ export function fullMockScorecardVariant(input: FullMockVariantInput): Scorecard
   const { name, code, response, phase, downloading = false } = input;
 
   if (phase === "partial") {
-    const objectiveMarks = `${response.gradedMarksAwarded}/${response.gradedMarksTotal}`;
+    // REVEAL-ANSWER-1: a written question the student revealed is graded (a final 0) but is not part of the objective section.
+    const revealedTotal = response.results.filter((r) => r.revealedAnswer === true).reduce((t, r) => t + (Number(r.totalMarks) || 0), 0);
+    const objectiveMarks = `${response.gradedMarksAwarded}/${Math.round(((Number(response.gradedMarksTotal) || 0) - revealedTotal) * 2) / 2}`;
     const notYetGraded = Math.max(
       0,
       (Number(response.worksheetTotalMarks) || 0) - (Number(response.gradedMarksTotal) || 0),
     );
     // TS-THEMES-1: a paper with NO objective section (a Test Series focus set: written questions only) has no "0/0" to report and
     // no MCQs to explain - its awaiting-sheet card names only the written marks it is waiting for.
-    const noObjective = (Number(response.gradedMarksTotal) || 0) === 0 && notYetGraded > 0;
+    const noObjective = (Number(response.gradedMarksTotal) || 0) - revealedTotal === 0 && notYetGraded > 0;
     const noUpload = input.uploadNotAllowed
       ? noObjective
         ? {

@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { isRecordKey, paperNameWithoutCode } from "../../lib/paperName";
+import { REVEALED_SHEET_LINE } from "../../lib/revealAnswerCopy";
 import { MathText } from "../question/MathText";
 import { StepAnnotation } from "./StepAnnotation";
 import { RubricBlock, WithdrawnWorkBlock } from "./GradeStateParts";
@@ -87,13 +89,12 @@ export function sheetQuestionTag(q: GradedQuestionLike): { label: string; cls: s
   return null;
 }
 
-/** An internal record key ("IQ-M-1A2B3C4D", "CI-S-LIFE-03") is never a sheet's title. */
-export function isRecordKey(s: unknown): boolean {
-  return /^[A-Z]{2,4}(?:-[A-Z0-9]+){1,4}$/.test(String(s ?? "").trim());
-}
+// Owner ruling (9 Dec 2026): pure name helpers live in a tiny module so a page that only needs them (SurfaceHistory) does not
+// pull this sheet's components into its first load.
+export { isRecordKey, paperNameWithoutCode };
 
-export function sheetTitle(name: unknown, fallback: string): string {
-  const n = String(name ?? "").trim();
+export function sheetTitle(name: unknown, fallback: string, code?: string | null): string {
+  const n = paperNameWithoutCode(name, code);
   return n && !isRecordKey(n) ? n : fallback;
 }
 
@@ -131,7 +132,9 @@ export function isFoundMissing(q: { notFoundOnPages?: unknown }): boolean {
 }
 
 /** The honest line under a question the student did not answer. */
-export function notAnsweredLine(q: { notFoundOnPages?: unknown }): string {
+export function notAnsweredLine(q: { notFoundOnPages?: unknown; revealedAnswer?: unknown }): string {
+  // REVEAL-ANSWER-1 — the student chose to see the answer: final, not attempted, never a mistake.
+  if (q.revealedAnswer === true) return REVEALED_SHEET_LINE;
   return isFoundMissing(q) ? "Not found on the pages you uploaded — not counted as a mistake." : NOT_ATTEMPTED.note;
 }
 
@@ -335,6 +338,8 @@ export interface SheetQuestionGrade extends GradedQuestionLike {
   rubric?: unknown;
   pickedOption?: unknown;
   notFoundOnPages?: unknown;
+  /** REVEAL-ANSWER-1 — the student chose to see the answer (Not attempted · 0, final). */
+  revealedAnswer?: unknown;
   /** AC-SOLUTION-1 — the step-marked solution the Answer Checker's scheme writer produced for this question (the on-screen
    *  "See the full solution"). Display only; absent on bank surfaces and on older records. */
   modelSolution?: { steps?: ReadonlyArray<{ description?: string; working?: string; marks?: number }> | null; totalMarks?: number } | null;

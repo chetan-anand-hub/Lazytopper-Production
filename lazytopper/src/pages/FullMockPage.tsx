@@ -19,6 +19,8 @@
 // page renders inside `.lt-ct.lt-fm`; FM_CSS carries only the deltas).
 // ONE responsive component — pure-CSS reflow, 360px verified.
 
+import { isRevealAnswerDisabled, revealableRows } from "../lib/revealAnswer";
+import { isAwaitingUploadRow, isRevealedRow } from "../lib/revealAnswerCopy";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -58,6 +60,7 @@ import {
   writeFullMockPartialRecord,
   gradeFullMockUpload,
   markFullMockQuestion,
+  revealFullMockQuestion,
 } from "../services/fullMockGradeService";
 import { MARK_ON_PHOTO_ACTION, MARK_STILL_UNREAD_COPY, bankMarkableRows, markErrorMessage, uploadedPhotoPages } from "../services/markOnPhoto";
 import {
@@ -126,6 +129,7 @@ import {
   withPaperTutorAsks,
   withGuideTarget,
   withMarkOnPhoto,
+  withRevealAnswer,
   type ScorecardTutorAsk,
   withSaleMock,
   withSeriesWorksheet,
@@ -860,6 +864,12 @@ export default function FullMockPage() {
   const [mark, setMark] = useState<{ index: number; where: "fresh" | "reopen" } | null>(null);
   const [markBusy, setMarkBusy] = useState(false);
   const [markError, setMarkError] = useState<string | null>(null);
+  // REVEAL-ANSWER-1 (owner ruling 9 Dec 2026) — "I didn't answer this — show the answer": one reveal at a time, its honest failure.
+  const [revealBusy, setRevealBusy] = useState(false);
+  const [revealError, setRevealError] = useState<string | null>(null);
+  // REVEAL-ANSWER-1 (coordinator ruling 10 Dec 2026) — a mock submitted with NO sheet uploaded: the written questions revealed,
+  // as the saved partial result of THIS paper (null = none; the partial result is then built as before).
+  const [partialRevealed, setPartialRevealed] = useState<{ worksheetId: string; response: WorksheetGradeResponse } | null>(null);
   const markSeq = useRef(0);
 
   // TUTOR-RETURN-SHEET-1 - the restored card's graded-sheet download (the page re-mounted on the
@@ -966,6 +976,7 @@ export default function FullMockPage() {
       const objQs = fullMockObjectiveQuestions(a.paper);
       const subjQs = fullMockSubjectiveQuestions(a.paper);
       const obj = scoreObjectiveSection(objQs, currentAnswers);
+      setPartialRevealed(null);
       const partialResponse = buildFullMockResponse({
         paper: a.paper,
         objective: obj,
@@ -1512,6 +1523,18 @@ export default function FullMockPage() {
         submittedRef.current = true; // already submitted — upload only
         downloadedRef.current = s.downloaded === true;
         setFullResponse(null);
+        // REVEAL-ANSWER-1: the written questions already revealed on this paper (its saved partial result), else none.
+        let revealedPartial: WorksheetGradeResponse | null = null;
+        if (record.status !== "pending-upload" || record.perQuestionRef) {
+          try {
+            const payload = await getSessionPerQuestion(user?.uid, record.perQuestionRef);
+            const r = payload?.response ?? null;
+            if (r && r.results.some((x) => isRevealedRow(x)) && r.results.some((x) => isAwaitingUploadRow(x))) revealedPartial = r;
+          } catch {
+            /* no saved partial result: none revealed */
+          }
+        }
+        setPartialRevealed(revealedPartial ? { worksheetId: s.paper.worksheetId, response: revealedPartial } : null);
         setResultsPhase("partial");
         setScorecardOpen(false);
         setPhase("results");
@@ -1543,6 +1566,12 @@ export default function FullMockPage() {
         const payload = await getSessionPerQuestion(user?.uid, record.perQuestionRef);
         response = payload?.response ?? null;
       }
+      // REVEAL-ANSWER-1: an "Awaiting sheet" mock on which some written questions were revealed has a saved partial result; the rest
+      // still wait for the sheet, so it opens on the upload step with those reveals in place.
+      if (record.status !== "graded" && response && response.results.some((r) => isAwaitingUploadRow(r))) {
+        await openPendingUpload(record);
+        return;
+      }
       // REVIEW NIT4: "Upload all pages again" only when this paper's saved copy is there to open (never the no-paper dead end).
       let canAddPages = false;
       // MARK-ON-PHOTO-2: the saved copy's paper (and the sitting's focus figures, as the record carries them) for a mark.
@@ -1559,6 +1588,18 @@ export default function FullMockPage() {
         }
         if (saved && record.focus) saved.focus = record.focus;
       }
+      // REVEAL-ANSWER-1: a re-opened result with a question still not marked can reveal it — that needs this paper's saved copy
+      // (the question, its bank answer). No saved copy -> no button.
+      if (!canAddPages && revealableRows(response).length > 0) {
+        const local = loadFullMockSession(sessionUid, record.id);
+        const snap = local && local.paper ? null : await fetchFullMockPaperSnapshot(user, record.id);
+        const paperCopy = local?.paper ?? snap?.paper ?? null;
+        if (paperCopy) {
+          setPanelOpen(false);
+          setReopen({ record, response, paper: paperCopy, ...(record.focus ? { focus: record.focus } : {}) });
+          return;
+        }
+      }
       setPanelOpen(false);
       setReopen({ record, response, ...(canAddPages ? { canAddPages, ...(saved ? saved : {}) } : {}) });
     },
@@ -1572,6 +1613,7 @@ export default function FullMockPage() {
     setMark(null);
     setMarkBusy(false);
     setMarkError(null);
+    setRevealError(null);
   }, [phase, resultsPhase, activeMock?.code, reopenId]);
 
   /** The result a mark is made on: the paper, its code, and the rows on screen; null when it is not there. */
@@ -1646,6 +1688,98 @@ export default function FullMockPage() {
       setMark({ index, where });
     },
     [fairUse.clearLimit],
+  );
+
+  // REVEAL-ANSWER-1 (owner ruling 9 Dec 2026, 22:41) — "I didn't answer this — show the answer", after the scorecard's confirm, on
+  // the fresh result or a re-opened one (Test Series papers included) whose paper copy is there, weeks later included.
+  const revealContext = useCallback(
+    (where: "fresh" | "reopen") => {
+      if (!user?.uid || user.isLocalSession) return null;
+      if (where === "fresh") return markContext("fresh");
+      return reopen && reopen.paper && reopen.response
+        ? { paper: reopen.paper, code: reopen.record.id, subject: reopen.record.subject, response: reopen.response, focus: reopen.focus }
+        : null;
+    },
+    [user, markContext, reopen],
+  );
+  const revealQuestion = useCallback(
+    (where: "fresh" | "reopen") => async (index: number) => {
+      const ctx = revealContext(where);
+      if (!ctx || revealBusy) return;
+      setRevealBusy(true);
+      setRevealError(null);
+      try {
+        const out = await revealFullMockQuestion({ user, ...ctx, index });
+        if (out.kind === "failed") {
+          setRevealError(out.message);
+          return;
+        }
+        void loadRecords();
+        if (notFoundSummary(out.response.results) === null && out.response.pendingCount === 0) {
+          deleteFullMockPaperSnapshot(user, ctx.code, ctx.paper.worksheetId);
+          if (out.savedCode && out.savedCode !== ctx.code) deleteFullMockPaperSnapshot(user, out.savedCode, ctx.paper.worksheetId);
+        }
+        if (where === "fresh") {
+          setFullResponse(out.response);
+          if (activeMock) adoptFmCode(out.savedCode, activeMock);
+        } else {
+          setReopen((r) => (r && r.record.id === ctx.code
+            ? { ...r, ...(out.record ? { record: out.record } : {}), response: out.response, canAddPages: r.canAddPages && notFoundSummary(out.response.results) !== null }
+            : r));
+        }
+      } finally {
+        setRevealBusy(false);
+      }
+    },
+    [revealContext, revealBusy, user, loadRecords, activeMock, adoptFmCode],
+  );
+
+  // REVEAL-ANSWER-1 (coordinator ruling 10 Dec 2026) — the partial result of a mock submitted with NO sheet uploaded (Test Series
+  // full-length papers included): Section A scored + the written questions waiting (or revealed). One, or the whole written part.
+  const partialResult = useMemo(() => {
+    if (!activeMock || !objective) return null;
+    if (partialRevealed && partialRevealed.worksheetId === activeMock.paper.worksheetId) return partialRevealed.response;
+    // A resumed / stored objective may carry no per-question results (the TS-ANALYSIS note above): nothing to build from then.
+    if (!Array.isArray(objective.results)) return null;
+    return buildFullMockResponse({ paper: activeMock.paper, objective, subjectiveQuestions: fullMockSubjectiveQuestions(activeMock.paper), subjectiveResponse: null });
+  }, [activeMock, objective, partialRevealed]);
+  const canRevealPartial = !!user?.uid && !user.isLocalSession && !!activeMock && !!partialResult && resultsPhase === "partial" && !addingPages;
+  const revealPartial = useCallback(
+    async (indexes: number | number[]) => {
+      if (!canRevealPartial || !activeMock || !partialResult || revealBusy) return;
+      setRevealBusy(true);
+      setRevealError(null);
+      try {
+        const out = await revealFullMockQuestion({
+          user,
+          paper: activeMock.paper,
+          code: activeMock.code,
+          subject: sessionSubject,
+          response: partialResult,
+          index: indexes,
+          focus: downloadedRef.current ? undefined : focusRef.current,
+        });
+        if (out.kind === "failed") {
+          setRevealError(out.message);
+          return;
+        }
+        void loadRecords();
+        adoptFmCode(out.savedCode, activeMock);
+        if (out.response.pendingCount === 0) {
+          // Every written question revealed: the mock is final (Section A + 0s) — the full result; its saved copy is done.
+          deleteFullMockPaperSnapshot(user, activeMock.code, activeMock.paper.worksheetId);
+          if (out.savedCode && out.savedCode !== activeMock.code) deleteFullMockPaperSnapshot(user, out.savedCode, activeMock.paper.worksheetId);
+          setPartialRevealed(null);
+          setFullResponse(out.response);
+          setResultsPhase("full");
+        } else {
+          setPartialRevealed({ worksheetId: activeMock.paper.worksheetId, response: out.response });
+        }
+      } finally {
+        setRevealBusy(false);
+      }
+    },
+    [canRevealPartial, activeMock, partialResult, revealBusy, user, sessionSubject, loadRecords, adoptFmCode],
   );
 
   // FOLLOWUPS-1 B — "Ask the tutor why I lost this mark" on a SAVED mock's scorecard (the QP /
@@ -2120,7 +2254,7 @@ export default function FullMockPage() {
           limitKey={{ kind: "full-mock", resultKey: reopen.record.id, worksheetId: reopen.record.worksheetId }} // LIMITS-1 PR-2 — stored re-open
           pdfProgress={pdfProgress} // PDF-FEEDBACK-1
           pdfError={pdfError}
-          variant={withMarkOnPhoto(withPaperTutorAsks(storedFullMockScorecardVariant(reopen.record, {
+          variant={withRevealAnswer(withMarkOnPhoto(withPaperTutorAsks(storedFullMockScorecardVariant(reopen.record, {
             gradedDateLabel: new Date(reopen.record.gradedAt).toLocaleDateString("en-GB", {
               day: "numeric",
               month: "short",
@@ -2162,7 +2296,11 @@ export default function FullMockPage() {
                   startTest();
                 }
               : undefined,
-          }), reopen.response, fmTutorAskFor(reopen.record, reopen.response)), reopen.response, markContext("reopen") ? openMark("reopen") : null, markBusy)}
+          }), reopen.response, fmTutorAskFor(reopen.record, reopen.response)), reopen.response, markContext("reopen") ? openMark("reopen") : null, markBusy), reopen.response, {
+            onReveal: revealContext("reopen") ? revealQuestion("reopen") : null,
+            busy: revealBusy,
+            error: revealError,
+          })}
           onClose={() => setReopen(null)}
         />
       )}
@@ -2977,6 +3115,16 @@ export default function FullMockPage() {
                     stageLabel={grading && gradeStage?.kind === "retrying" ? gradingStageLabel(gradeStage) : null}
                     onSkip={() => setPhase("setup")}
                   />
+                  {/* REVEAL-ANSWER-1 (coordinator ruling 10 Dec 2026) — never going to upload some written answers? The scorecard
+                      offers "show the answer" per question and for the whole written part (it asks first). */}
+                  {canRevealPartial && !isRevealAnswerDisabled() && revealableRows(partialResult).length > 0 && (
+                    <p className="lt-ct__nfna" data-testid="fm-reveal-entry">
+                      <b>Didn&rsquo;t answer some written questions?</b> You can see their answers — they then count as Not attempted · 0.
+                      <button type="button" className="lt-ct__nfna-btn" data-testid="fm-reveal-open" onClick={() => setScorecardOpen(true)}>
+                        See the answers
+                      </button>
+                    </p>
+                  )}
                 </>
               }
             />
@@ -3097,14 +3245,14 @@ export default function FullMockPage() {
           {scorecardOpen && resultsPhase === "partial" && (
             <ResultsScorecard
               askFirstFeedback // FIRST-FEEDBACK-1 — live, just-graded scorecard only
-              variant={withSeriesWorksheet(fullMockScorecardVariant({
+              variant={withRevealAnswer(withSeriesWorksheet(fullMockScorecardVariant({
                 // TS-UX-SCORE-1: the SAME allow-logic the paywall below uses (ResultAccessSlot `uploadAllowed`); while the read is
                 // pending or failed the page shows neither paywall nor card, so the scorecard keeps today's upload prompt.
                 uploadNotAllowed: scorecardUploadNotAllowed({ canCheck: seriesPaperAccess || freeWritten, createdMs: Date.parse(activeMock.paper.createdAt), checking: seriesAccess.checking, failed: seriesAccess.failed }),
                 name: activeMock.name,
                 code: activeMock.code,
                 phase: "partial",
-                response: buildFullMockResponse({
+                response: partialResult ?? buildFullMockResponse({
                   paper: activeMock.paper,
                   objective,
                   subjectiveQuestions: fullMockSubjectiveQuestions(activeMock.paper),
@@ -3116,7 +3264,12 @@ export default function FullMockPage() {
                   setScorecardOpen(false);
                   setPhase("setup");
                 },
-              }), activeMock.paper.worksheetId)}
+              }), activeMock.paper.worksheetId), partialResult, {
+                onReveal: canRevealPartial ? (i: number) => void revealPartial(i) : null,
+                onRevealAll: canRevealPartial ? (ix: number[]) => void revealPartial(ix) : null,
+                busy: revealBusy,
+                error: revealError,
+              })}
               onClose={() => setScorecardOpen(false)}
             />
           )}
@@ -3125,7 +3278,7 @@ export default function FullMockPage() {
             <ResultsScorecard
               askFirstFeedback // FIRST-FEEDBACK-1 — live, just-graded scorecard only
               limitKey={{ kind: "full-mock", resultKey: activeMock.code, worksheetId: activeMock.paper.worksheetId }} // LIMITS-1 PR-2 — Full Mock surface
-              variant={withMarkOnPhoto(withSeriesWorksheet(withSaleMock(withPaperTutorAsks(withGuideTarget(fullMockScorecardVariant({
+              variant={withRevealAnswer(withMarkOnPhoto(withSeriesWorksheet(withSaleMock(withPaperTutorAsks(withGuideTarget(fullMockScorecardVariant({
                 name: activeMock.name,
                 code: activeMock.code,
                 phase: "full",
@@ -3163,7 +3316,11 @@ export default function FullMockPage() {
                   : dlPaywallOn
                     ? { onDownloadSolution: openDlPaywall }
                     : {}),
-              }), worstChapterPractice().target), fullResponse, liveTutorAskFor), sessionSubject), activeMock.paper.worksheetId), fullResponse, openMark("fresh"), markBusy)}
+              }), worstChapterPractice().target), fullResponse, liveTutorAskFor), sessionSubject), activeMock.paper.worksheetId), fullResponse, openMark("fresh"), markBusy), fullResponse, {
+                onReveal: revealContext("fresh") ? revealQuestion("fresh") : null,
+                busy: revealBusy,
+                error: revealError,
+              })}
               onClose={() => setScorecardOpen(false)}
             />
           )}

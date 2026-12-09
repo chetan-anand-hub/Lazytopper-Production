@@ -324,7 +324,11 @@ const tutorCache = createTutorCache({
 });
 
 
+// REVEAL-ANSWER-1 (owner ruling 9 Dec 2026): the revealed-answer store — the route and the grade routes' lookup.
+const revealedAnswersLib = require('./services/revealedAnswers.cjs');
+const revealedAnswers = revealedAnswersLib.createRevealedAnswers({ sendJson, verifiedCaller: () => verifiedCaller, adminFirestore: () => adminFirestore, telemetry });
 const routeDeps = {
+  revealedAnswers,
   sendJson, sendJsonWithHeaders, readJson: cachedReadJson(readJson),
   callGemini, callClaude,
   GEMINI_MODEL: config.GEMINI_MODEL,
@@ -401,6 +405,8 @@ const fairUse = createFairUse({
   seriesOwnerPaper: (uid, surface, paperKey) => testSeriesChecks.ownerSeriesPaper(uid, surface, paperKey),
   // FM-CUSTOM-1: a pack-only owner's "Choose chapters" paper gets the same fair-use ceiling as a series paper.
   customOwnerPaper: (uid, surface, paperKey) => testSeriesChecks.ownerCustomPaper(uid, surface, paperKey),
+  // REVEAL-ANSWER-1 (review nit): a revealed question is never graded, so it never counts against the allowance either.
+  revealedCount: (req, body) => revealedAnswers.countRevealed(req, body),
 });
 // LIMITS-1: download limits (dark until LIMITS_ENFORCE=1). See services/limits.cjs.
 // TS-PACK-JOBFIX (review P0 #1): a Test Series Pack owner's series paper is not metered by LIMITS-1 (testSeriesChecks is created below;
@@ -744,6 +750,8 @@ async function handleRequest(req, res) {
       /^\/api\/admin\/question-reports\/\d+\/resolve$/.test(reqPath) ||
       reqPath === '/api/ai-questions' ||
       reqPath === '/api/qr-upload/new' ||
+      // REVEAL-ANSWER-1: a credentialed POST (the student's own reveal), preflighted like the others.
+      reqPath === revealedAnswersLib.REVEAL_ANSWER_PATH ||
       // ★ MOUNT IS NOT REACH. The browser sends Authorization on this POST, so
       // without a preflight entry the student's request never leaves the browser.
       reqPath === ACCOUNT_ERASE_PATH ||
@@ -821,6 +829,8 @@ async function handleRequest(req, res) {
     // server fault from a credential that is simply wrong.
     const verification = await verifiedCaller.resolveVerifiedCaller(req);
     const verifiedUid = verification.uid;
+    // REVEAL-ANSWER-1: the grade routes look up the questions THIS verified student revealed on the paper (never a body field).
+    if (verifiedUid) Object.defineProperty(req, revealedAnswersLib.VERIFIED_UID, { value: verifiedUid, enumerable: false, configurable: true });
     const tokenRejected = verification.reason === 'invalid';
 
     // ── A token that did not verify (AUTHGATE-FIX-1) ─────────────────────────
@@ -858,6 +868,8 @@ async function handleRequest(req, res) {
     // steps below (free check, limiter, limits reservation, entitlement) proceed, and fairUse awaits the same
     // promise later. No refusal, counter or reservation moves; the order of refusals is untouched.
     fairUse.warmTier(verifiedUid, req, reqPath);
+    // REVEAL-ANSWER-1 (review nit): the student's revealed-answer document, read early too (one doc per student; read-only).
+    revealedAnswers.warm(req, verifiedUid, reqPath);
 
     // ── Free check (FREE-CHECK-1a) ───────────────────────────────────────────
     // Decided HERE, between verification and the limiter, because R6 must reach
@@ -1016,6 +1028,8 @@ async function handleRequest(req, res) {
   if (req.method === 'POST' && reqPath === '/api/metrics/geo') return require('./routes/visitorGeo.cjs').handleVisitorGeoRequest(req, res, { sendJson, firebaseAdmin, adminFirestore, verifiedCaller }); // VISITOR-GEO-1: approximate city (city/state/country from our Vercel edge, never the IP) -> daily counters (geoDaily) + signed-in student's approxCities/{uid}; bots 204, per-IP cap, VISITOR_GEO_DISABLED=1 -> 204 (see the module)
   if (req.method === 'POST' && reqPath === '/api/pay/checkout-outcome') return require('./routes/checkoutOutcome.cjs').handleCheckoutOutcomeRequest(req, res, { sendJson, adminFirestore, telemetry }); // CHECKOUT-LEAK-1: the Razorpay sheet's outcome + coarse browser family, merged onto an EXISTING recent payOrders record (analytics only, decides nothing; see the module)
   if (req.method === 'POST' && reqPath === '/api/pay/order-open') return require('./routes/checkoutOutcome.cjs').handleOrderOpenRequest(req, res, { sendJson, adminFirestore, telemetry }); // CHECKOUT-LEAK-1: is a recent order still unpaid? one boolean, for the next-visit parent hand-off
+  // REVEAL-ANSWER-1: "I didn't answer this — show the answer" — recorded for the VERIFIED student; never a paid call.
+  if (req.method === 'POST' && reqPath === revealedAnswersLib.REVEAL_ANSWER_PATH) return revealedAnswers.handleReveal(req, res);
   if (req.method === 'POST' && reqPath === '/api/pack-sample-seen') return require('./routes/packSampleSeen.cjs').handlePackSampleSeenRequest(req, res, { sendJson, verifiedCaller, firebaseAdmin, adminFirestore }); // SAMPLE-FOLLOWUP-1: a SIGNED-IN student saved a pack's free sample - first save per pack, in their own nudgeEmails row (see the module)
   if ((req.method === 'GET' || req.method === 'POST') && reqPath === GUEST_EMAIL_UNSUBSCRIBE_PATH) return nudgeEmailer.handleGuestUnsubscribe(req, res, reqUrlRaw); // GUEST-ABANDON-1: the guest checkout email's stop link (HMAC over the email key; GET confirms, POST records emailSuppression/{key})
   if ((req.method === 'GET' || req.method === 'POST') && reqPath === TRIAL_EMAIL_UNSUBSCRIBE_PATH) return trialEndingEmailer.handleUnsubscribe(req, res, reqUrlRaw); // TRIAL-END-1: the trial email's unsubscribe link (HMAC token; GET confirms, POST records; see services/trialEndingEmail.cjs)

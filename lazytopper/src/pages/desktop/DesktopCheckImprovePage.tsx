@@ -128,6 +128,7 @@ import {
 import {
   deriveTopicSource,
   persistCheckImproveSession,
+  revealCheckImproveQuestion,
   singleCheckToWorksheetResponse,
   toSessionSubject,
 } from "../../services/checkImproveGradeService";
@@ -142,6 +143,7 @@ import {
   withGuideTarget,
   ciPaperMixLabel,
   storedCheckImproveScorecardVariant,
+  withRevealAnswer,
 } from "../../components/results/scorecardVariants";
 // FREE-CHECK-1b — one free marked upload for a signed-out visitor. Every import below is
 // reached only when VITE_FREE_CHECK_ENABLED is on and nobody is signed in (or a signed-in
@@ -193,6 +195,8 @@ import { FreeCheckLockedRows, FreeCheckOneQuestionLine } from "../../components/
 import PaperMarksEditor, { isLockedObjective, LockedMarksNote, sendAsObjective } from "../../components/checkimprove/PaperMarksEditor";
 import { MarkOnPhotoButton, MarkOnPhotoDialog } from "../../components/checkimprove/MarkOnPhoto";
 import { isMarkableRow, mergeMarkedRow } from "../../services/markOnPhoto";
+import { isRevealedRow } from "../../lib/revealAnswerCopy";
+import { carryRevealedAnswers } from "../../lib/revealAnswer";
 import { isTrialLimitRefusal } from "../../components/limits/limitsCopy";
 import { finalMarksSummary } from "../../components/results/finalMarksSummary";
 import { showPackLine } from "../../components/limits/packLine";
@@ -1496,6 +1500,10 @@ const DesktopCheckImprovePageInner: React.FC<{
   const [markIndex, setMarkIndex] = useState<number | null>(null);
   const [markBusy, setMarkBusy] = useState(false);
   const [markError, setMarkError] = useState<string | null>(null);
+  // REVEAL-ANSWER-1 (owner ruling 9 Dec 2026) — "I didn't answer this — show the answer" on a whole-paper check (fresh or re-opened).
+  const previousPaperRef = useRef<{ code: string; response: WorksheetGradeResponse } | null>(null);
+  const [revealBusy, setRevealBusy] = useState(false);
+  const [revealError, setRevealError] = useState<string | null>(null);
   // Bumped whenever the paper on screen is cleared, so a mark still in flight never puts it back.
   const markPaperSeq = useRef(0);
   const leaveMarkedPaper = () => {
@@ -1981,6 +1989,7 @@ const DesktopCheckImprovePageInner: React.FC<{
     setDetectedQuestions(null);
     leaveMarkedPaper();
     setWsResult(null);
+    previousPaperRef.current = null; // REVEAL-ANSWER-1: a new paper carries nothing from the last one
     setCiCode(null);
     // C&I PR-1: the fresh session also resets its nomenclature + provenance state.
     setCiName(null);
@@ -2271,6 +2280,8 @@ const DesktopCheckImprovePageInner: React.FC<{
     setResult(null);
     setResultCtx(null);
     setSaveStatus("idle");
+    // REVEAL-ANSWER-1: the paper on screen, kept so a re-check of the SAME paper can carry a revealed question's worked solution.
+    if (wsResult && ciCode) previousPaperRef.current = { code: ciCode, response: wsResult };
     // Drop the multi-question grade but KEEP ciCode/detectedQuestions so a re-grade
     // of the SAME session reuses the same code + stable MI ids (dedup). A brand-new
     // question (clearDetection) is what resets the code.
@@ -2351,6 +2362,7 @@ const DesktopCheckImprovePageInner: React.FC<{
       objective: g.objective,
       ...v2GradeFields(g),
       ...(g.modelSolution ? { modelSolution: g.modelSolution } : {}),
+      ...(g.revealedAnswer === true ? { revealedAnswer: true as const } : {}),
     }));
     // PR-2 (B7) — a v2 paper's coaching speaks in MARKS through the one coaching function.
     const pm = paperMarksLost(ws.results);
@@ -2573,6 +2585,75 @@ const DesktopCheckImprovePageInner: React.FC<{
     }
   }
 
+  /**
+   * REVEAL-ANSWER-1 (owner ruling 9 Dec 2026, 22:41) — the student confirmed "I didn't answer this — show the answer" on question
+   * `gi` of the paper on screen. Recorded on the server first (paper `ci:<code>`), then the row is "Not attempted · 0" with its
+   * stored worked solution, and the paper is re-saved under the same code. No MI entry (not a mistake), never a charge.
+   */
+  async function revealCiAnswer(gi: number) {
+    if (revealBusy || !wsResult || !confirmed || !ciCode || !detectedQuestions || isFreeMode || !user?.uid || user.isLocalSession) return;
+    setRevealBusy(true);
+    setRevealError(null);
+    try {
+      const paperMixed = isMixedPaper(wsResult.results);
+      const mixLabel = ciPaperMixLabel(wsResult);
+      const texts = boundedQuestionTexts(wsResult.results.map((_, i) => detectedTextForResult(detectedQuestions, wsResult.results, i)));
+      const out = await revealCheckImproveQuestion({
+        user,
+        code: ciCode,
+        title: mixLabel ? `${mixLabel} · ${ciCode}` : ciName ?? `Answer Checker · ${ciCode}`,
+        subject: toSessionSubject(confirmed.subject),
+        topicSlug: paperMixed ? "" : confirmed.topicSlug,
+        topicSource: paperMixed ? "mixed" : ciTopicSource ?? deriveTopicSource(confirmed.topicSlug, topicTouched),
+        response: wsResult,
+        index: gi,
+        questionText: detectedTextForResult(detectedQuestions, wsResult.results, gi),
+        questionTexts: texts,
+      });
+      if (out.kind === "failed") {
+        setRevealError(out.message);
+        return;
+      }
+      setWsResult(out.response);
+      setReadProps(null); // the "Read on screen" sheet was built from the paper before this reveal
+      if (out.persisted === "recorded") {
+        void loadCiRecords();
+        setCiSaved(true);
+      }
+    } finally {
+      setRevealBusy(false);
+    }
+  }
+
+  /** REVEAL-ANSWER-1 — the same, on a paper re-opened from My results (weeks later included). */
+  async function revealReopenAnswer(gi: number) {
+    if (revealBusy || !reopen || !reopenResponse || isFreeMode || !user?.uid || user.isLocalSession) return;
+    setRevealBusy(true);
+    setRevealError(null);
+    try {
+      const out = await revealCheckImproveQuestion({
+        user,
+        code: reopen.id,
+        title: reopen.title,
+        subject: reopen.subject,
+        topicSlug: reopen.topicKeys.length === 1 ? reopen.topicKeys[0] : "",
+        topicSource: reopen.topicSource ?? (reopen.topicKeys.length === 1 ? "inferred" : "mixed"),
+        response: reopenResponse,
+        index: gi,
+        questionText: reopenTexts?.[gi] ?? null,
+        questionTexts: reopenTexts ? [...reopenTexts] : null,
+      });
+      if (out.kind === "failed") {
+        setRevealError(out.message);
+        return;
+      }
+      setReopenResponse(out.response);
+      if (out.persisted === "recorded") void loadCiRecords();
+    } finally {
+      setRevealBusy(false);
+    }
+  }
+
   /** ONE graded C&I paper question → the MI front door + its score twin. Returns whether the
    *  front door took it (the save-status signal). Shared by a finished grade and, J2b (D30-2),
    *  by the FINAL graded rows of an interrupted background grade. */
@@ -2590,6 +2671,8 @@ const DesktopCheckImprovePageInner: React.FC<{
       // PR-2 — an answer that was not graded (option unread, or it does not match its
       // question) records nothing anywhere: no MI entry, no attempt (owner addendum).
       if (!isGradedQuestion(g)) return false;
+      // REVEAL-ANSWER-1 — a question the student chose to see the answer to is not a mistake and not an attempt.
+      if (isRevealedRow(g)) return false;
       const csr = multiQuestionToCsr(g);
       const questionId = questionIds[gi];
       // OR-LIVE L1 — the text of THIS question (two questions printed "Q5" keep their own).
@@ -2812,7 +2895,7 @@ const DesktopCheckImprovePageInner: React.FC<{
       // "check"). Display only: it is NOT sent to the grader, so no mark and no mistake type can move.
       // The stamp rides the saved response, so the restored card shows the same lens.
       const counted = withEffectiveCounts(response);
-      const shown = stampLens(counted, (_r, i) => {
+      const shownLens = stampLens(counted, (_r, i) => {
         const d = detectedItemForResult(detectedQuestions, counted.results, i);
         if (!d) return null;
         return {
@@ -2823,6 +2906,17 @@ const DesktopCheckImprovePageInner: React.FC<{
           format: readTypeOf(d.objective),
         };
       });
+      // REVEAL-ANSWER-1 (coordinator ruling 10 Dec 2026): a question revealed on this paper comes back as the server's final 0 with no
+      // worked solution; the one stored on the earlier saved row of this paper (on screen before, else its saved copy) goes with it.
+      let earlier: WorksheetGradeResponse | null = previousPaperRef.current && previousPaperRef.current.code === ciCode ? previousPaperRef.current.response : null;
+      if (!earlier && user?.uid && !user.isLocalSession && ciCode && shownLens.results.some((r) => isRevealedRow(r))) {
+        try {
+          earlier = (await getSessionPerQuestion(user.uid, `ci:${ciCode}`))?.response ?? null;
+        } catch {
+          earlier = null;
+        }
+      }
+      const shown = carryRevealedAnswers(earlier, shownLens);
       const paperMixed = isMixedPaper(shown.results);
       const paperFiling = { subject: confirmed.subject, topicName: confirmed.topicName, topicSlug: confirmed.topicSlug };
       const mixLabel = ciPaperMixLabel(shown);
@@ -3520,7 +3614,7 @@ const DesktopCheckImprovePageInner: React.FC<{
             reopened
             pdfProgress={reopenPdf.progress} // PDF-FEEDBACK-1
             pdfError={reopenPdf.error}
-            variant={storedCheckImproveScorecardVariant(reopen, {
+            variant={withRevealAnswer(storedCheckImproveScorecardVariant(reopen, {
               gradedDateLabel: new Date(reopen.gradedAt).toLocaleDateString("en-GB", {
                 day: "numeric",
                 month: "short",
@@ -3535,6 +3629,10 @@ const DesktopCheckImprovePageInner: React.FC<{
               ...(reopenSheetOpen && buildReopenPrintProps()
                 ? { onDownloadGraded: () => void downloadReopenSheet(), downloading: reopenDownloading }
                 : {}),
+            }), reopenResponse, {
+              onReveal: !isFreeMode && user?.uid && !user.isLocalSession && reopenResponse && reopenResponse.results.length > 1 ? (i: number) => void revealReopenAnswer(i) : null,
+              busy: revealBusy,
+              error: revealError,
             })}
             onClose={() => {
               setReopen(null);
@@ -4541,7 +4639,7 @@ const DesktopCheckImprovePageInner: React.FC<{
             pdfError={livePdf.error}
             // MOMENTS-1 M6 — "We couldn't read any answers": Ziggy, then Byte (guide arm, every time).
             allPendingSlot={(ap) => <GuideMomentSlot show={ciProblemMoments && isUnreadAllPending(ap)} moment="m6" step="unread" />}
-            variant={withGuideTarget(checkImproveScorecardVariant({
+            variant={withRevealAnswer(withGuideTarget(checkImproveScorecardVariant({
               returnTicket: overlay
                 ? { label: "Back to your tutor", onReturn: overlayReturn }
                 : returnTicketInput,
@@ -4579,7 +4677,11 @@ const DesktopCheckImprovePageInner: React.FC<{
             // GUIDE-SCORE-1 — Byte's link: the same topic worksheet as "Practise {topic}".
             confirmed.topicSlug && ciTopicSource !== "mixed"
               ? { to: worksheetForTopicPath(confirmed.subject, confirmed.topicSlug), chapter: confirmed.topicName }
-              : null)}
+              : null), ws, {
+              onReveal: !isFreeMode && user?.uid && !user.isLocalSession ? (i: number) => void revealCiAnswer(i) : null,
+              busy: revealBusy,
+              error: revealError,
+            })}
             onClose={() => setScorecardOpen(false)}
           />
         )}
@@ -4671,7 +4773,8 @@ const DesktopCheckImprovePageInner: React.FC<{
             // can't collide the React key or expand two cards in lockstep.
             // B8 — crossed-out attempts are drawn apart, struck; never inside the marked working.
             const { marked: steps, withdrawn } = splitWithdrawnSteps(g.annotatedSteps ?? []);
-            const canExpand = graded && steps.length + withdrawn.length > 0;
+            // REVEAL-ANSWER-1 — a question the student chose to see the answer to opens on its stored worked solution.
+            const canExpand = graded && (steps.length + withdrawn.length > 0 || (isRevealedRow(g) && !!g.modelSolution));
             const open = !!expandedQ[qi];
             // OR-LIVE L1 — by occurrence, so two questions printed "Q5" keep their own text.
             const qText = detectedTextForResult(detectedQuestions, ws.results, qi);

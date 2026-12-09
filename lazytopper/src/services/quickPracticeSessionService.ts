@@ -26,6 +26,8 @@
 //     (the shipped "no visible reasoning → no MI intel" invariant, D-PROG-2);
 //   • a session where NOTHING was attempted writes NO record — no fabricated history.
 
+import { asRevealedRow } from "../lib/revealAnswer";
+import type { RevealedModel } from "../lib/revealAnswerCopy";
 import { stampLens } from "../components/results/sectionTypeLens";
 import { noteFirstGraded } from "../analytics/firstGraded";
 import type { AuthUser } from "../context/AuthContext";
@@ -168,6 +170,9 @@ export interface QuickPracticeEntry {
    *  show its by-section / by-type lens. Display only; nothing grades on them. Absent on older entries. */
   section?: string;
   format?: string;
+  /** REVEAL-ANSWER-1 (coordinator ruling 10 Dec 2026) - the student chose "I didn't answer this — show the answer": Not attempted
+   *  · 0, final, never a mistake; the answer shown is kept with it. Wins over any other outcome on the entry. */
+  revealed?: { model: RevealedModel | null };
 }
 
 /**
@@ -191,6 +196,14 @@ export function buildQuickPracticeResponse(entries: QuickPracticeEntry[]): Works
   entries.forEach((entry, index) => {
     const qNumber = index + 1;
     worksheetTotalMarks += Number(entry.marks) || 0;
+
+    // REVEAL-ANSWER-1 - a revealed question: its final "Not attempted · 0" (in the graded total), with its answer.
+    if (entry.revealed) {
+      const row = asRevealedRow({ qNumber, couldNotRead: true, totalMarks: Number(entry.marks) || 0 } as WorksheetQuestionGrade, entry.revealed.model);
+      results.push(row);
+      gradedMarksTotal += Number(row.totalMarks) || 0;
+      return;
+    }
 
     if (entry.graded) {
       const totalMarks = Number(entry.graded.totalMarks) || 0;
@@ -866,6 +879,8 @@ export async function gradeQuickPracticeBatch(args: {
   const alreadyRecorded = recordedQNumbersOf(args.job?.continueFrom);
   /** ONE graded answer → the MI front door + its score twin (see §4a below). */
   const feedMi = async (answer: QuickPracticeSavedAnswer, result: WorksheetQuestionGrade): Promise<void> => {
+    // REVEAL-ANSWER-1 — a question the student chose to see the answer to (the server returns its final 0) is not a mistake.
+    if (result && result.revealedAnswer === true) return;
     // ★★★ SITE 2 of 2 — WHAT MISTAKE INTELLIGENCE STORES. This loop re-derives its own
     // grade rather than reading `entries`, so the local objective mark MUST be applied
     // here too or `recordAttempt` writes the model's wrong number into the store the

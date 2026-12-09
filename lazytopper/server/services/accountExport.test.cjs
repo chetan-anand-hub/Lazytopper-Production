@@ -230,6 +230,8 @@ function realSeed(uid = UID) {
     // TRIAL-END-1 — the one trial-ending email's ledger (server-only).
     [`trialEmails/${uid}`]: { trialStartMs: 1790000000000, trialEndsAtMs: 1790604800000, status: 'sent', providerMessageId: 'msg_1' },
     [`nudgeEmails/${uid}`]: { d1: { status: 'sent', providerMessageId: 'msg_2' }, lastClaimMs: 1790000000000 },
+    // REVEAL-ANSWER-1 — the questions a student chose to see the answer to, per paper.
+    [`revealedAnswers/${uid}`]: { papers: { abc: { k: 'ws-1', q: [7], h: ['0123456789abcdef'], at: 1790000000000 } }, updatedAt: 1790000000000 },
     // GUEST-ABANDON-1 review D2: keyed by emailKey(the account's auth email), not the uid.
     [`guestNudgeEmails/${require('./emailSuppression.cjs').emailKey('child@example.test')}`]: { abandoned_board_pass: { status: 'sent' }, lastClaimMs: 1 },
     [`emailSuppression/${require('./emailSuppression.cjs').emailKey('child@example.test')}`]: { optedOut: true, source: 'guest-email' },

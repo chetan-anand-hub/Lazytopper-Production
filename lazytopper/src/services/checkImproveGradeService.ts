@@ -25,9 +25,13 @@ import {
   buildCheckImproveSessionRecord,
   writeSessionRecord,
   writeSessionPerQuestion,
+  noteSessionQuestionTexts,
   type SessionSubject,
   type SessionTopicSource,
 } from "./sessionRecords";
+import { applyReveal, isRevealableRow } from "../lib/revealAnswer";
+import { REVEAL_FAILED_COPY } from "../lib/revealAnswerCopy";
+import { recordRevealOnServer } from "./revealAnswerClient";
 import { isGradedQuestion, v2GradeFields } from "../lib/mistakeDisplay";
 
 /** The page's DesktopSubject ("Maths" | "Science") → the record store's subject. */
@@ -175,4 +179,43 @@ export function persistCheckImproveSession(args: {
     console.warn("[checkImproveGradeService] session record write failed", error);
     return "skipped-error";
   }
+}
+
+/**
+ * REVEAL-ANSWER-1 (owner ruling 9 Dec 2026, 22:41) — "I didn't answer this — show the answer" on an Answer Checker whole-paper check
+ * (fresh, or re-opened from My results). The server records it first (paper `ci:<code>`; it then never marks that question of the
+ * paper again, "Mark it on your photo" included); only then is the row "Not attempted · 0" (final), its stored worked solution
+ * kept on it, and the paper re-saved under the SAME code (persistCheckImproveSession: the record + its per-question payload, with
+ * the question texts riding again). No MI entry, no attempt, never a grade call or a charge.
+ */
+export async function revealCheckImproveQuestion(args: {
+  user: AuthUser | null | undefined;
+  code: string;
+  title: string;
+  subject: SessionSubject;
+  topicSlug: string;
+  topicSource: SessionTopicSource;
+  response: WorksheetGradeResponse;
+  index: number;
+  questionText: string | null | undefined;
+  /** Every question's text in result order, re-noted for the payload write (TUTOR-RETURN-SHEET-1). */
+  questionTexts?: string[] | null;
+}): Promise<{ kind: "revealed"; response: WorksheetGradeResponse; persisted: PersistCheckImproveOutcome } | { kind: "failed"; message: string }> {
+  const row = args.response.results[args.index];
+  if (!row || !isRevealableRow(row)) return { kind: "failed", message: REVEAL_FAILED_COPY };
+  const server = await recordRevealOnServer({ worksheetId: `ci:${args.code}`, questions: [{ qNumber: row.qNumber, questionText: args.questionText }] });
+  if (!server.ok) return { kind: "failed", message: server.message };
+  const merged = applyReveal(args.response, [args.index]);
+  if (args.questionTexts) noteSessionQuestionTexts(`ci:${args.code}`, args.questionTexts);
+  const persisted = persistCheckImproveSession({
+    user: args.user,
+    code: args.code,
+    title: args.title,
+    subject: args.subject,
+    topicSlug: args.topicSlug,
+    topicSource: args.topicSource,
+    response: merged,
+    path: "multi",
+  });
+  return { kind: "revealed", response: merged, persisted };
 }

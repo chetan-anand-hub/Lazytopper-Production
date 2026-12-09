@@ -367,6 +367,14 @@ export function isDailyLimitError(err: unknown): err is DailyLimitError {
  * (No Object.setPrototypeOf, for the same reason DailyLimitError omits it:
  * tsconfig.app.json targets ES2022, so `instanceof` already works.)
  */
+/** REVEAL-ANSWER-1 - the server refused to mark a question the student revealed on this paper (409 `answer_revealed`). */
+export class AnswerRevealedError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "AnswerRevealedError";
+  }
+}
+
 export class PremiumRequiredError extends Error {
   readonly feature: string;
   readonly tier: string;
@@ -476,6 +484,12 @@ async function handleJsonResponse<T>(res: Pick<Response, "ok" | "status" | "text
     //    refusal, not a fault — no console.error, a typed throw carrying the server's
     //    numbers. The daily_limit branch above is untouched: a 429 is a fair-use limit
     //    only when its body says `usage_limit`.
+    // REVEAL-ANSWER-1 - a question the student chose to see the answer to is never marked on that paper again: the server's
+    //    own sentence ("You chose to see the answer to Q7, so it can't be marked now ..."), typed so every surface shows it as is.
+    if (res.status === 409 && (details as { code?: unknown })?.code === "answer_revealed") {
+      throw new AnswerRevealedError(details.error || "You chose to see the answer to this question, so it can't be marked now.");
+    }
+
     if (res.status === 409 && details?.error === "trial_limit") {
       throw new FairUseLimitError(
         "trial_limit",
@@ -1050,6 +1064,17 @@ export interface WorksheetQuestionGrade extends GradeV2Fields {
    *  to this question on the uploaded pages, and the paper counts it as "Not attempted · 0" (like a CBSE board paper) instead of
    *  "not marked yet". The row is GRADED (0, its whole loss not attempted - never a mistake). Never set by the grader. */
   notFoundOnPages?: true;
+  /** REVEAL-ANSWER-1 - the student chose "I didn't answer this — show the answer": Not attempted · 0, final, never a mistake,
+   *  and the server will not mark this question of this paper again. Set by the page (lib/revealAnswer.ts) and by the server
+   *  on a later grade of the paper (server/services/revealedAnswers.cjs). */
+  revealedAnswer?: true;
+  /** REVEAL-ANSWER-1 - the answer shown for that question, saved with the row (lib/revealAnswerCopy.ts RevealedModel). */
+  revealedModel?: {
+    steps: string[];
+    finalAnswer?: string | null;
+    options?: Array<{ letter: string; text: string; correct: boolean }> | null;
+    generated?: boolean;
+  };
   /** Check & Improve PR-2 per-question topic (client-populated AFTER grading — the
    *  grader NEVER emits these). Resolved by re-running the existing /detect-question
    *  read per question against the topics.ts vocabulary (A2), canonicalised through

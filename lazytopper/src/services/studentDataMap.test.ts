@@ -348,7 +348,9 @@ describe("studentDataMap — drift guard", () => {
     // server/services/adminMovePurchase.cjs through the Admin SDK (deny-all catch-all); exempt (NON_STUDENT_COLLECTIONS).
     // ★ `approxCities` (student data, mapped) and `geoDaily` (uid-free city counters, exempt) JOINED this set with
     // VISITOR-GEO-1: written only by server/routes/visitorGeo.cjs through the Admin SDK (deny-all catch-all).
-    expect(undeclared).toEqual(["activityLog", "adminMoves", "aiCostDaily", "approxCities", "emailSuppression", "freeCheckDaily", "geoDaily", "gradingResults", "gstInvoiceCounters", "gstInvoiceEmailDaily", "guestNudgeEmails", "keyDisputeReports", "nudgeEmailDaily", "nudgeEmails", "opsReports", "packEntitlements", "parentPayLinks", "parentReports", "payOrders", "qrUploadSlots", "signupSources", "trialEmailDaily", "trialEmails", "usageCredits", "usageLedger", "visitDaily"]);
+    // ★ `revealedAnswers` JOINED this set with REVEAL-ANSWER-1: written only by server/services/revealedAnswers.cjs through the
+    // Admin SDK from a verified sign-in (deny-all catch-all; firestore.rules NOT edited). Student data - mapped, erased, exported.
+    expect(undeclared).toEqual(["activityLog", "adminMoves", "aiCostDaily", "approxCities", "emailSuppression", "freeCheckDaily", "geoDaily", "gradingResults", "gstInvoiceCounters", "gstInvoiceEmailDaily", "guestNudgeEmails", "keyDisputeReports", "nudgeEmailDaily", "nudgeEmails", "opsReports", "packEntitlements", "parentPayLinks", "parentReports", "payOrders", "qrUploadSlots", "revealedAnswers", "signupSources", "trialEmailDaily", "trialEmails", "usageCredits", "usageLedger", "visitDaily"]);
   });
 
   it("★★ the map still declares `users` even though no code writes it (OWNER RULING)", () => {

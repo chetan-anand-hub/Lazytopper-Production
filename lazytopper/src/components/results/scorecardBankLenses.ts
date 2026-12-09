@@ -178,7 +178,9 @@ export function chapterTestScorecardVariant(input: ChapterTestVariantInput): Sco
   const { name, code, response, phase, downloading = false } = input;
 
   if (phase === "partial") {
-    const objectiveMarks = `${response.gradedMarksAwarded}/${response.gradedMarksTotal}`;
+    // REVEAL-ANSWER-1: a written question the student revealed is graded (a final 0) but is not part of the objective section.
+    const revealedTotal = response.results.filter((r) => r.revealedAnswer === true).reduce((t, r) => t + (Number(r.totalMarks) || 0), 0);
+    const objectiveMarks = `${response.gradedMarksAwarded}/${Math.round((response.gradedMarksTotal - revealedTotal) * 2) / 2}`;
     const noUpload = input.uploadNotAllowed ? noUploadPartial(objectiveMarks, "Sections B–D") : null;
     // TS-BOARDSCORE-1 - out of the test's FULL marks; the written sections are named as waiting for the answer sheet.
     const waiting = awaitingSheetScore(
