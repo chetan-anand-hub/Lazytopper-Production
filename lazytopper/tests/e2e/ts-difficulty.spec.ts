@@ -71,7 +71,10 @@ test.describe("TS-DIFF-2 difficulty labels", () => {
 
   test("/test-series picker: chapter papers carry labels and have the difficulty filter", async ({ page, pageErrors }) => {
     await page.goto("/test-series");
+    await page.waitForLoadState("networkidle");
+    // /test-series is prerendered: its static copy of the picker is shown until the live one mounts. Act on the live one only.
     const filter = page.getByTestId("ts-pick-ch-diff-filter");
+    await expect(filter).toHaveCount(1, { timeout: 15_000 });
     await filter.scrollIntoViewIfNeeded();
     await expect(filter).toBeVisible();
     const opts = await page.getByTestId("ts-pick-paper").locator("option").allTextContents();
