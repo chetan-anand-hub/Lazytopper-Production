@@ -1,0 +1,180 @@
+/**
+ * REVEAL-ANSWER-1 (owner ruling 9 Dec 2026, 22:41) — "I didn't answer this — show the answer", in a real browser at 1280 and 360.
+ *
+ * A signed-in trial student sits Real Numbers · Paper 1 (CT-M01, the Test Series free test), uploads ONE photo, and the recorded
+ * grade reply leaves Q14 and Q15 NOT FOUND on the pages (counted "Not attempted · 0", still re-uploadable) and Q13 unreadable.
+ * The scorecard offers the reveal on exactly those three. The student taps Q15's, sees the confirm ("You won't be able to upload
+ * an answer for this question afterwards."), cancels once, then confirms: the page tells the server FIRST (POST
+ * /api/reveal-answer, recorded here), then Q15 shows "Not attempted · 0 / 3 marks" with its model answer and its button is gone.
+ *
+ * Persisted: after a RELOAD the result re-opened from "My results" (read back from the Firestore emulator — the session record and
+ * its per-question payload) still shows Q15 revealed, with no button for it; Q13 / Q14 still offer theirs.
+ *
+ * Re-upload: "Upload all pages again" sends the paper; the recorded reply is what the server sends for a revealed question
+ * (server/routes/checkSolution.cjs + services/revealedAnswers.cjs — its refusal is proven in revealedAnswers.test.cjs): Q15 comes
+ * back as its final "Not attempted · 0" and stays revealed — never marked, its answer still shown.
+ *
+ * No model is called; nothing is charged. Runs ONLY in the `e2e-desktop-signed-in` project (see signed-in.smoke.spec.ts).
+ */
+import type { Page, Request } from "@playwright/test";
+import { trialPacksMine } from "./support/gradeWorksheet";
+import { submitPaper, uploadAndGrade } from "./support/paperJourney";
+import { expect, routeApi, signInThroughLogin, test } from "./support/signedIn";
+
+const NOT_FOUND_NOTE = "We couldn't find your answer to this question on the uploaded pages, so it has not been marked.";
+const REVEALED_NOTE = "Not attempted · 0 — you chose to see the answer, so this question is not marked.";
+const zeroLoss = () => ({ conceptual: 0, calculation: 0, silly: 0, presentation: 0, unattempted: 0, untyped: 0 });
+
+interface SentQ { qNumber: number; marks: number; questionText: string }
+
+function fullRow(q: SentQ) {
+  return {
+    qNumber: q.qNumber, couldNotRead: false, ok: true, totalMarks: q.marks, marksAwarded: q.marks, percentage: 100,
+    annotatedSteps: [{ stepNumber: 1, description: "Answer", studentWork: "worked answer", status: "correct", marksAwarded: q.marks, marksDeducted: 0, teacherAnnotation: "Correct.", marksAvailable: q.marks, mistakeType: null, correctedWorking: null }],
+    mistakeSummary: { conceptual: 0, calculation: 0, silly: 0, presentation: 0, departure: 0 },
+    marksLostByType: zeroLoss(), teacherNote: "Complete and well presented.",
+    answerMismatch: null, departureKind: null, rubric: null, objectiveResolved: null, notGraded: null,
+  };
+}
+const pendingRow = (q: SentQ, note: string) => ({ qNumber: q.qNumber, couldNotRead: true, totalMarks: q.marks, note });
+const revealedRow = (q: SentQ) => ({
+  qNumber: q.qNumber, couldNotRead: false, ok: true, totalMarks: q.marks, marksAwarded: 0, percentage: 0, annotatedSteps: [],
+  mistakeSummary: { conceptual: 0, calculation: 0, silly: 0, presentation: 0, departure: 0 }, teacherNote: REVEALED_NOTE,
+  questionDepartureError: false, revealedAnswer: true, marksLostByType: { ...zeroLoss(), unattempted: q.marks },
+  answerMismatch: null, departureKind: null, rubric: null, notGraded: null,
+});
+
+function body(worksheetId: string, results: Array<Record<string, unknown>>) {
+  const graded = results.filter((r) => r.couldNotRead !== true);
+  const half = (n: number) => Math.round(n * 2) / 2;
+  return {
+    ok: true, worksheetId, results, totalQuestions: results.length, gradedCount: graded.length, pendingCount: results.length - graded.length,
+    gradedMarksAwarded: half(graded.reduce((s, r) => s + Number(r.marksAwarded || 0), 0)),
+    gradedMarksTotal: half(graded.reduce((s, r) => s + Number(r.totalMarks || 0), 0)),
+    worksheetTotalMarks: half(results.reduce((s, r) => s + Number(r.totalMarks || 0), 0)),
+    summary: "", provider: "recorded", model: "recorded",
+  };
+}
+
+/** The grade route: the first paper grade leaves Q13 unreadable and Q14/Q15 not found; a later one answers as the SERVER does
+ *  for a revealed question (its final row; every other question graded). Records every request. */
+async function routeGrades(page: Page, revealed: Set<number>) {
+  const posts: Array<{ qNumbers: number[]; hasPhoto: boolean }> = [];
+  await page.route((url) => url.pathname === "/api/grade-worksheet", async (route) => {
+    const req = route.request();
+    const sent = req.postDataJSON() as { worksheetId: string; questions: SentQ[]; imageBase64?: string };
+    posts.push({ qNumbers: sent.questions.map((q) => q.qNumber), hasPhoto: !!sent.imageBase64 });
+    const first = posts.length === 1;
+    const results = sent.questions.map((q) => {
+      if (revealed.has(q.qNumber)) return revealedRow(q);
+      if (first && q.qNumber === 13) return pendingRow(q, "We couldn't read this answer.");
+      if (first && (q.qNumber === 14 || q.qNumber === 15)) return pendingRow(q, NOT_FOUND_NOTE);
+      return fullRow(q);
+    });
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body(sent.worksheetId, results)) });
+  });
+  return posts;
+}
+
+async function journey(page: Page, student: Parameters<typeof signInThroughLogin>[1], label: string) {
+  await routeApi(page, { "GET /api/packs/mine": { body: trialPacksMine(student) } });
+  const revealed = new Set<number>();
+  const posts = await routeGrades(page, revealed);
+  const reveals: Array<{ auth: boolean; body: { worksheetId: string; questions: Array<{ qNumber: number; questionText: string }> } }> = [];
+  await page.route((url) => url.pathname === "/api/reveal-answer", async (route) => {
+    const req: Request = route.request();
+    const b = req.postDataJSON() as (typeof reveals)[number]["body"];
+    reveals.push({ auth: /^Bearer\s+\S+/.test(req.headers()["authorization"] ?? ""), body: b });
+    for (const q of b.questions) revealed.add(q.qNumber);
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, worksheetId: b.worksheetId, revealed: [...revealed] }) });
+  });
+
+  await test.step(`${label}: sign in, sit Real Numbers · Paper 1, submit, upload one photo, grade`, async () => {
+    await signInThroughLogin(page, student);
+    await page.goto("/practice-hub?ct=1");
+    await page.getByRole("dialog", { name: "Test Series" }).getByRole("button", { name: "Start Real Numbers · Paper 1 →" }).click();
+    await expect(page.getByText(/This is your 1 free test — written answers marked step by step/)).toBeVisible({ timeout: 15_000 });
+    await page.getByRole("button", { name: "Start the test →" }).click();
+    await expect(page.getByText(/Section A · Q1 of 15/)).toBeVisible();
+    await submitPaper(page);
+    await uploadAndGrade(page);
+  });
+
+  const card = page.getByRole("dialog", { name: "Session scorecard" });
+  const block = card.getByTestId("sc-reveal-answer");
+  const btn = (q: number) => block.getByRole("button", { name: `I didn't answer this — show the answer for Q${q}` });
+
+  await test.step(`${label}: the reveal is offered on exactly the questions not marked (Q13 unreadable, Q14 + Q15 not found)`, async () => {
+    await expect(block).toBeVisible({ timeout: 30_000 });
+    await expect(block.getByTestId("sc-reveal-btn")).toHaveCount(3);
+    for (const q of [13, 14, 15]) await expect(btn(q)).toBeVisible();
+    await block.scrollIntoViewIfNeeded();
+    const box = await btn(15).boundingBox();
+    expect(box && box.height, "a >= 44 px tap target").toBeGreaterThanOrEqual(44);
+    const vw = page.viewportSize()!.width;
+    expect(box && box.x + box.width <= vw + 1, "the button fits the screen").toBe(true);
+  });
+
+  await test.step(`${label}: it asks first; Cancel changes nothing; 'Show the answer' tells the server, then shows the answer`, async () => {
+    await btn(15).click();
+    await expect(block.getByTestId("sc-reveal-confirm")).toContainText("You won't be able to upload an answer for this question afterwards.");
+    await block.getByTestId("sc-reveal-no").click();
+    expect(reveals, "Cancel sends nothing").toHaveLength(0);
+    await btn(15).click();
+    await block.getByTestId("sc-reveal-yes").click();
+    await expect(block.getByTestId("sc-revealed")).toContainText("Q15");
+    await expect(block.getByTestId("sc-revealed")).toContainText(/Not attempted · 0 \/ \d+ marks?/);
+    await expect(block.getByTestId("sc-revealed").getByText("Model answer", { exact: true })).toBeVisible();
+    await expect(btn(15)).toHaveCount(0);
+    await expect(btn(14)).toBeVisible();
+    expect(reveals).toHaveLength(1);
+    expect(reveals[0].auth, "the reveal carries the student's Bearer token").toBe(true);
+    expect(reveals[0].body.questions.map((q) => q.qNumber)).toEqual([15]);
+    expect(reveals[0].body.questions[0].questionText.length, "the question's text goes with it").toBeGreaterThan(10);
+    await page.screenshot({ path: test.info().outputPath(`${label}-revealed.png`), fullPage: false });
+  });
+
+  return { posts, reveals, block, btn, card };
+}
+
+test.beforeEach(({}, testInfo) => {
+  test.skip(testInfo.project.name !== "e2e-desktop-signed-in", "signed-in spec: e2e-desktop-signed-in project only");
+});
+
+test("signed in, 1280: reveal on the fresh result -> persisted after a reload (My results) -> a re-upload keeps it final", async ({ page, student }) => {
+  test.setTimeout(150_000);
+  const j = await journey(page, student, "1280");
+
+  await test.step("1280: after a reload, the result re-opened from My results still shows Q15 revealed (from Firestore)", async () => {
+    await page.reload();
+    await page.goto("/chapter-test/10/Maths/real-numbers?history=1");
+    const panel = page.getByRole("dialog", { name: /My results/ });
+    await expect(panel).toBeVisible({ timeout: 20_000 });
+    await panel.getByRole("button").filter({ hasText: /Real Numbers/ }).first().click();
+    const card = page.getByRole("dialog", { name: "Session scorecard" });
+    const block = card.getByTestId("sc-reveal-answer");
+    await expect(block.getByTestId("sc-revealed")).toContainText("Q15", { timeout: 20_000 });
+    await expect(block.getByTestId("sc-revealed")).toContainText(/Not attempted · 0 \/ \d+ marks?/);
+    await expect(block.getByRole("button", { name: "I didn't answer this — show the answer for Q15" })).toHaveCount(0);
+    await expect(block.getByRole("button", { name: "I didn't answer this — show the answer for Q14" })).toBeVisible();
+    await page.screenshot({ path: test.info().outputPath("1280-reopened.png") });
+  });
+
+  await test.step("1280: 'Upload all pages again' — the reply keeps Q15 Not attempted · 0 (never marked), its answer still shown", async () => {
+    const card = page.getByRole("dialog", { name: "Session scorecard" });
+    await card.getByTestId("sc-add-page").click();
+    await uploadAndGrade(page);
+    await expect.poll(() => j.posts.length, { timeout: 20_000 }).toBe(2);
+    const fresh = page.getByRole("dialog", { name: "Session scorecard" }).getByTestId("sc-reveal-answer");
+    await expect(fresh.getByTestId("sc-revealed")).toContainText("Q15", { timeout: 30_000 });
+    await expect(fresh.getByTestId("sc-revealed")).toContainText(/Not attempted · 0 \/ \d+ marks?/);
+    await expect(fresh.getByTestId("sc-revealed").getByText("Model answer", { exact: true })).toBeVisible();
+    expect(j.reveals, "no second reveal call").toHaveLength(1);
+  });
+});
+
+test("signed in, 360: the same reveal on a phone-width screen", async ({ page, student }) => {
+  test.setTimeout(150_000);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await journey(page, student, "360");
+});
