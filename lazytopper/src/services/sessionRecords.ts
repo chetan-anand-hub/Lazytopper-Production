@@ -44,6 +44,7 @@
 // SAME single instance (D32), loaded on the first call. Only HOW this module reaches the SDK
 // changed; every path, id, record shape and write is byte-identical.
 import { isFirestoreEnabled, withFirestore } from "./firestoreSdk";
+import { paperSessionSubject, repairRecordSubject } from "../lib/paperSubject";
 import { trackCloudWrite, readOutbox, type OutboxEntry, type ResendOutcome } from "./sessionRecordsOutbox";
 import { getActiveProgressUser } from "./studentProgressStore";
 import { resolveCanonicalSlug } from "../data/syllabus/canonicalTopicSlug";
@@ -396,7 +397,9 @@ export function loadLocalSessionRecords(uid?: string | null): SessionRecord[] {
     const raw = window.localStorage.getItem(recordsKey(id));
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed.filter(isSessionRecord) : [];
+    // REVEAL-SUBJECT-1: a record saved under the page's subject instead of its paper's (FM-M-02 filed as Science) reads back
+    // with the subject its own id / code encodes. Read-time only.
+    return Array.isArray(parsed) ? parsed.filter(isSessionRecord).map((r) => repairRecordSubject(r)) : [];
   } catch {
     return [];
   }
@@ -437,7 +440,8 @@ export async function getSessionRecordsFromCloud(uid?: string | null): Promise<S
   if (!isFirestoreEnabled()) return local;
   try {
     const snap = await withFirestore(({ fs, db }) => fs.getDocs(fs.collection(db, "sessionRecords", id, "records")));
-    const rows = snap.docs.map((d) => d.data()).filter(isSessionRecord) as SessionRecord[];
+    // REVEAL-SUBJECT-1: the same read-time subject repair as the device mirror (nothing is written back to Firestore here).
+    const rows = (snap.docs.map((d) => d.data()).filter(isSessionRecord) as SessionRecord[]).map((r) => repairRecordSubject(r));
     if (!rows.length) return local;
     const merged = mergeById(rows, local);
     writeLocalSessionRecords(id, merged);
@@ -1504,7 +1508,8 @@ export function buildChapterTestSessionRecord(args: {
     worksheetId: paper.worksheetId,
     surface: "chapter-test",
     title: paper.name ?? paper.title,
-    subject,
+    // REVEAL-SUBJECT-1: the PAPER's subject (the caller's — the page route's — only when the paper names none).
+    subject: paperSessionSubject(paper, code, subject),
     topicKeys: Array.from(
       new Set(
         [
@@ -1597,7 +1602,9 @@ export function buildFullMockSessionRecord(args: {
     worksheetId: paper.worksheetId,
     surface: "full-mock",
     title: paper.name ?? paper.title,
-    subject,
+    // REVEAL-SUBJECT-1: the PAPER's subject (the caller's — the page route's — only when the paper names none). A Maths mock
+    // opened from "My results" on the Science route was saved as Science by its reveal-all / grade / mark.
+    subject: paperSessionSubject(paper, code, subject),
     topicKeys: Array.from(
       new Set(paper.questions.map((q) => resolveCanonicalSlug(q.topicKey)).filter(Boolean)),
     ),

@@ -16,6 +16,7 @@
 // ★ BANK-LEAN-1: the bank lookups load on click (dynamic), never with the page chunk.
 
 import { paperNameWithoutCode } from "../lib/paperName";
+import { repairRecordSubject } from "../lib/paperSubject";
 import type { WorksheetGradeResponse } from "../ai/aiClient";
 import type { SessionRecord } from "./sessionRecords";
 import type { CanonicalQuestion } from "../data/predictionTypes";
@@ -84,7 +85,9 @@ export async function downloadStoredPaperGradedSheet(
     response,
     name: record.title,
     code: record.id,
-    subject: record.subject === "science" ? "Science" : "Maths",
+    // REVEAL-SUBJECT-1: the subject the paper's own code encodes wins over a stored one saved from the wrong page ("Science ·
+    // Maths · Mock #2" on the running header).
+    subject: repairRecordSubject(record).subject === "science" ? "Science" : "Maths",
     grade: "10",
     createdAt: new Date(record.gradedAt).toISOString(),
   });

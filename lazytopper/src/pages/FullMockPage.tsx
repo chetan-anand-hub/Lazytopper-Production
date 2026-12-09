@@ -20,6 +20,7 @@
 // ONE responsive component — pure-CSS reflow, 360px verified.
 
 import { isRevealAnswerDisabled, revealableRows } from "../lib/revealAnswer";
+import { paperSessionSubject } from "../lib/paperSubject";
 import { isAwaitingUploadRow, isRevealedRow } from "../lib/revealAnswerCopy";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
@@ -629,6 +630,11 @@ export default function FullMockPage() {
   const [phase, setPhase] = useState<Phase>("setup");
   useScrollTopOnChange(phase); // SCROLL-TOP-1 — each phase/view opens at the top
   const [activeMock, setActiveMock] = useState<ActiveMock | null>(null);
+  // REVEAL-SUBJECT-1 (live bug 10 Dec 2026): "My results" lists BOTH subjects' mocks, so the mock on screen can be a Maths paper
+  // on the Science route. Everything about THAT paper (its record, its scorecard comparisons, its practise link) uses the
+  // paper's own subject; the route's subject stays for what the route itself draws and mints.
+  const paperSubject: SessionSubject = activeMock ? paperSessionSubject(activeMock.paper, activeMock.code, sessionSubject) : sessionSubject;
+  const paperSubjectLabel = paperSubject === "science" ? "Science" : "Maths";
   // TS-FREE-CHECK-1 (owner ruling 23 Nov 2026): a free / trial account's ONE free test includes written-answer checking on a Test
   // Series paper - this paper's key (the sitting's, else the series paper opened) against the server's free-test pin + the
   // one-test rule's records. The SERVER pins the free paper and refuses every other one; this only decides what the page SHOWS.
@@ -921,8 +927,11 @@ export default function FullMockPage() {
         latest.questionIds.length === resp.results.length
       ) {
         const lens = deriveStoredFullMockChapterLens(resp, latest.questionIds);
-        const worst = lens?.[0];
-        setLatestWeakLine(worst && worst.lost > 0 ? `Weakest: ${worst.label} ·` : null);
+        // REVEAL-SUBJECT-1 (LIVE-FIX-1's rule, which this line missed): "Weakest" is the chapter that lost the most marks to
+        // MISTAKES. Not-attempted marks — a revealed answer, a question left blank or not found — never make a chapter weakest
+        // (a paper whose written part was all revealed showed "Weakest: Trigonometry").
+        const worst = biggestMistakeLossRow(lens);
+        setLatestWeakLine(worst ? `Weakest: ${worst.label} ·` : null);
       } else {
         setLatestWeakLine(null);
       }
@@ -1350,7 +1359,7 @@ export default function FullMockPage() {
           user,
           paper: a.paper,
           code: a.code,
-          subject: sessionSubject,
+          subject: paperSessionSubject(a.paper, a.code, sessionSubject), // REVEAL-SUBJECT-1: the paper's subject, not the route's
           objective,
           subjectiveQuestions: fullMockSubjectiveQuestions(a.paper),
           upload,
@@ -1624,7 +1633,7 @@ export default function FullMockPage() {
           ? {
               paper: activeMock.paper,
               code: activeMock.code,
-              subject: sessionSubject,
+              subject: paperSubject, // REVEAL-SUBJECT-1
               response: fullResponse,
               // AWAIT-1: a mock sat on paper has no measured focus — none is recorded (never zeros), as on its grade.
               focus: downloadedRef.current ? undefined : focusRef.current,
@@ -1635,7 +1644,7 @@ export default function FullMockPage() {
         ? { paper: reopen.paper, code: reopen.record.id, subject: reopen.record.subject, response: reopen.response, focus: reopen.focus }
         : null;
     },
-    [activeMock, fullResponse, resultsPhase, sessionSubject, reopen],
+    [activeMock, fullResponse, resultsPhase, paperSubject, reopen],
   );
 
   const submitMark = useCallback(
@@ -1754,7 +1763,7 @@ export default function FullMockPage() {
           user,
           paper: activeMock.paper,
           code: activeMock.code,
-          subject: sessionSubject,
+          subject: paperSubject, // REVEAL-SUBJECT-1: the reveal-all finalisation wrote the route's subject
           response: partialResult,
           index: indexes,
           focus: downloadedRef.current ? undefined : focusRef.current,
@@ -1779,7 +1788,7 @@ export default function FullMockPage() {
         setRevealBusy(false);
       }
     },
-    [canRevealPartial, activeMock, partialResult, revealBusy, user, sessionSubject, loadRecords, adoptFmCode],
+    [canRevealPartial, activeMock, partialResult, revealBusy, user, paperSubject, loadRecords, adoptFmCode],
   );
 
   // FOLLOWUPS-1 B — "Ask the tutor why I lost this mark" on a SAVED mock's scorecard (the QP /
@@ -1951,7 +1960,7 @@ export default function FullMockPage() {
             code: dl.code,
             paper: dlPaper,
             buildRecord: (response, uid) =>
-              buildFullMockSessionRecord({ paper: dlPaper, code: dl.code, subject: sessionSubject, response, uid }),
+              buildFullMockSessionRecord({ paper: dlPaper, code: dl.code, subject: paperSessionSubject(dlPaper, dl.code, sessionSubject), response, uid }),
             saveSnapshot: () =>
               saveFullMockPaperSnapshot(user, {
                 code: dl.code,
@@ -2013,7 +2022,7 @@ export default function FullMockPage() {
         user,
         paper: snap.paper,
         code: snap.code,
-        subject: sessionSubject,
+        subject: paperSessionSubject(snap.paper, snap.code, sessionSubject), // REVEAL-SUBJECT-1
         response: buildFullMockResponse({
           paper: snap.paper,
           objective: obj,
@@ -2132,7 +2141,7 @@ export default function FullMockPage() {
     if (!fullResponse || !activeMock) return null;
     const prev = mockRecords.find(
       (r) =>
-        r.subject === sessionSubject &&
+        r.subject === paperSubject && // REVEAL-SUBJECT-1: compared with this PAPER's subject
         r.status === "graded" &&
         r.id !== activeMock.code &&
         r.marksTotal === fullResponse.gradedMarksTotal &&
@@ -2147,7 +2156,7 @@ export default function FullMockPage() {
     if (d === 0) return null;
     // GUIDE-SCORE-1 — the hero's number format (no float noise), so Ziggy's line quotes it exactly.
     return `${d > 0 ? "▲" : "▼"} ${formatScoreNumber(Math.abs(d))} mark${Math.abs(d) === 1 ? "" : "s"} vs ${prev.title || prev.id}`;
-  }, [fullResponse, activeMock, mockRecords, sessionSubject]);
+  }, [fullResponse, activeMock, mockRecords, paperSubject]);
 
   // TS-BOARDSCORE-1 (owner ruling 23 Nov 2026, 19:04 IST) - the board view: the honest full-paper line, the trend and the board
   // estimate, from THIS student's fully graded 80-mark full tests of THIS subject (graded SessionRecords - never
@@ -2172,11 +2181,11 @@ export default function FullMockPage() {
     const ps = paperMarksScore(fullResponse);
     return buildBoardScoreView({
       paper: { awarded: ps.awarded, total: ps.total, pendingCount: fullResponse.pendingCount, notMarkedMarks: ps.notMarked?.marks ?? 0 },
-      scores: fullTestScores(mockRecords, sessionSubject, { current, includeCustom: customOnCard }),
+      scores: fullTestScores(mockRecords, paperSubject, { current, includeCustom: customOnCard }), // REVEAL-SUBJECT-1
       estimateDisabled: boardEstimateDisabled(),
       customLabel: current.custom ?? null,
     });
-  }, [fullResponse, activeMock, mockRecords, sessionSubject]);
+  }, [fullResponse, activeMock, mockRecords, paperSubject]);
 
   // Cheap per-render read: focusRef is frozen once the test ends, which is the
   // only time this line renders (partial + full scorecards).
@@ -2195,7 +2204,7 @@ export default function FullMockPage() {
     const single = !!worst;
     const built = buildDesktopWorksheetPath({
       ...(single ? { scope: "topic" as const, topic: worst!.key } : { scope: "full-subject" as const }),
-      subject,
+      subject: paperSubjectLabel, // REVEAL-SUBJECT-1: a Maths paper's chapter is practised in Maths
       source: "full-mock",
       returnTo: seriesPaperUrl ?? `/full-mock/${grade}/${subject}`,
     });
@@ -2206,7 +2215,7 @@ export default function FullMockPage() {
   const practiseWorstChapter = useCallback(() => {
     navigate(worstChapterPractice().to);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [navigate, subject, grade, fullResponse, seriesPaperUrl]);
+  }, [navigate, subject, paperSubjectLabel, grade, fullResponse, seriesPaperUrl]);
 
   // TS-THEMES-1 (review nit): the written section(s) the upload / upgrade cards name - a focus set's own (e.g. "Section D"), else B–E.
   const writtenSectionsLabel =
@@ -3316,7 +3325,7 @@ export default function FullMockPage() {
                   : dlPaywallOn
                     ? { onDownloadSolution: openDlPaywall }
                     : {}),
-              }), worstChapterPractice().target), fullResponse, liveTutorAskFor), sessionSubject), activeMock.paper.worksheetId), fullResponse, openMark("fresh"), markBusy), fullResponse, {
+              }), worstChapterPractice().target), fullResponse, liveTutorAskFor), paperSubject), activeMock.paper.worksheetId), fullResponse, openMark("fresh"), markBusy), fullResponse, {
                 onReveal: revealContext("fresh") ? revealQuestion("fresh") : null,
                 busy: revealBusy,
                 error: revealError,
