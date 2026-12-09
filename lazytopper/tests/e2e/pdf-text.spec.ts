@@ -51,6 +51,7 @@ const BUDGET: Record<string, number> = {
   "maths-heavy": 197_000, // measured 178,659
   "revealed-worksheet": 178_000, // measured 161,894 (REVEAL-ANSWER-1 row; raster 456,892)
   "revealed-answer-checker": 163_000, // measured 147,375 (raster 274,787)
+  "symbols-hindi": 170_000, // measured 153,791 (raster 275,945): + the two fallback faces, + the Hindi line as an image
 };
 const SHEETS = Object.keys(BUDGET);
 /** A words-on-the-sheet probe per sheet: what a student would search the file for. */
@@ -65,6 +66,7 @@ const MUST_READ: Record<string, string[]> = {
   "maths-heavy": ["A tent is a cylinder of radius", "Slant height l ="],
   "revealed-worksheet": ["You chose to see the answer — not attempted, not counted as a mistake.", "Question 5"],
   "revealed-answer-checker": ["You chose to see the answer — not attempted, not counted as a mistake."],
+  "symbols-hindi": ["AB ∥ CD and ∠ABC = 90°, so AB ⊥ BC ∴ triangle ABC is right-angled.", "x ∈ A ∪ B but x ∉ A ∩ B", "⇌ 2H₂O ✔ photosynthesis"],
 };
 
 /** The rule GRADE-PROGRESS-1's gradeProgress.css used to carry for its own `.lt-gp` panel (the width CONTROL re-adds it). */
@@ -115,7 +117,18 @@ test.beforeEach(({}, testInfo) => {
 });
 
 type Render = { mode: "text" | "raster"; reason: string | null; stats?: Record<string, unknown> };
-type Result = { ok: boolean; file?: string; ms?: number; encodings?: string[]; render?: Render; error?: string };
+type Result = { ok: boolean; file?: string; ms?: number; encodings?: string[]; render?: Render; error?: string; progress?: Array<[number, number]> };
+
+/** The button's progress never jumps backwards: within one page count it only moves on, and a change of page count (the text path
+ *  handing over to the raster) passes through (0, 0) - the plain "Making your PDF…" - first. */
+function expectCleanProgress(progress: Array<[number, number]>, what: string) {
+  for (let i = 1; i < progress.length; i += 1) {
+    const [d0, t0] = progress[i - 1];
+    const [d1, t1] = progress[i];
+    if (t1 === t0) expect(d1, `${what}: progress went backwards at ${i}: ${JSON.stringify(progress)}`).toBeGreaterThanOrEqual(d0);
+    else if (t0 > 0 && t1 > 0) throw new Error(`${what}: page count changed without a reset: ${JSON.stringify(progress)}`);
+  }
+}
 type Harness = { __gs: { setCss: (css: string | null) => void; pdf: (name: string, variant?: string) => Promise<Result> } };
 
 async function openHarness(page: Page) {
@@ -163,7 +176,9 @@ test("every sheet: real text (selectable), no page images, cut by the raster's r
     expect(text.fontPrograms).toBeGreaterThan(0);
     expect(text.fontBytes / text.fontPrograms, `${name}: per-face font bytes`).toBeLessThan(16_000);
     const all = text.pages.map((p) => p.text.join(" ")).join("\n");
-    for (const s of MUST_READ[name]) expect(all, `${name}: "${s}" is searchable`).toContain(s);
+    // white space is compared loosely: a reader joins a line's runs (a fallback-face symbol is its own run) with its own spacing
+    const squeeze = (t: string) => t.replace(/\s+/g, "");
+    for (const s of MUST_READ[name]) expect(squeeze(all), `${name}: "${s}" is searchable`).toContain(squeeze(s));
     expect(all).toContain(`Page 1 of ${pages}`);
     for (const [i, p] of text.pages.entries()) expect(p.bodyItems, `${name}: page ${i + 1} has body text`).toBeGreaterThan(0);
   }
@@ -228,6 +243,7 @@ test("fallback: a sheet the text path cannot draw faithfully is made by the pale
   await openHarness(page);
   // a shadow on the whole body makes it one image island (most of the sheet): the text path declines it
   const { buf, render, result } = await printSheet(page, "answer-checker-single", ".lt-gp__body { box-shadow: 0 0 0 1px #e1e6ee; }");
+  expectCleanProgress(result.progress ?? [], "island-share fallback");
   console.log(`[pdf-text] FALLBACK (island share): ${JSON.stringify(render).slice(0, 300)}`);
   expect(render.mode).toBe("raster");
   expect(render.reason).toMatch(/^island_share_/);
@@ -250,6 +266,48 @@ test("fallback: when the fonts cannot be fetched, the palette raster makes the s
   await page.unroute(/\.ttf$/);
   // and the host was left as it was found: the next sheet is text again
   expect((await printSheet(page, "important-questions")).render.mode).toBe("text");
+});
+
+test("CBSE maths symbols Inter lacks are real text (per-glyph fallback faces); a Hindi line is an image, never tofu", async ({ page }) => {
+  test.setTimeout(300_000);
+  await openHarness(page);
+  const { buf, render } = await printSheet(page, "symbols-hindi");
+  const st = render.stats ?? {};
+  console.log(`[pdf-text] symbols + Hindi: ${buf.length} B, faces ${JSON.stringify(st.faces)}, islands ${JSON.stringify(st.reasons)} ${JSON.stringify(st.unfit)}`);
+  expect(render.mode).toBe("text");
+  expect(st.faces).toEqual(expect.arrayContaining(["LTMath-400", "LTSymbols-400"]));
+  const all = (await readPdfText(buf)).pages.map((p) => p.text.join(" ")).join("\n");
+  // every symbol line is searchable text (and the soft hyphen in "photo\u00adsynthesis" is gone, not an image)
+  for (const s of MUST_READ["symbols-hindi"]) expect(all.replace(/\s+/g, "")).toContain(s.replace(/\s+/g, ""));
+  // the Hindi line: one image line (no PDF font has Devanagari), drawn from the browser's own rendering - never as text in a font
+  // without those glyphs (that would be tofu boxes or nothing)
+  expect(Object.keys(st.reasons as Record<string, number>).filter((k) => k.startsWith("glyph-missing:"))).toEqual(["glyph-missing:U+092A"]);
+  expect(st.unfitLines).toBe(1);
+  expect(all).not.toMatch(/[\u0900-\u097f]/);
+  expect(all).not.toContain("\ufffd");
+});
+
+test("a STALLED font download never hangs the PDF: the raster makes it within the stall bound", async ({ page }) => {
+  test.setTimeout(300_000);
+  await openHarness(page);
+  // hold every font-file request without answering (a stalled connection, not an error)
+  const held: Array<{ abort: () => Promise<void> }> = [];
+  await page.route(/\.ttf$/, (route) => {
+    held.push(route);
+  });
+  const t0 = Date.now();
+  const { buf, render, result } = await printSheet(page, "answer-checker-single");
+  const ms = Date.now() - t0;
+  expectCleanProgress(result.progress ?? [], "stalled fonts");
+  console.log(`[pdf-text] STALLED fonts: ${ms} ms, ${JSON.stringify(render).slice(0, 200)}, ${held.length} requests held`);
+  expect(held.length).toBeGreaterThan(0);
+  expect(render.mode).toBe("raster");
+  expect(render.reason).toMatch(/pdf_font_stalled_8000ms/);
+  expect(ms, "downloaded within the 8 s stall bound + the raster's own time").toBeLessThan(25_000);
+  const { pages, jpegs } = readPdf(buf);
+  expect(jpegs.filter((j) => j.width >= 1000)).toHaveLength(pages);
+  await page.unroute(/\.ttf$/);
+  for (const r of held) await r.abort().catch(() => undefined);
 });
 
 test("switch: built with VITE_PDF_TEXT_DISABLED=1, every graded sheet is the PDF-LIGHT-1 raster", async ({ page }) => {

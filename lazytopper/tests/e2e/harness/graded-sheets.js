@@ -48,6 +48,21 @@ const sheets = {
     res.results = res.results.map((r) => (r.qNumber === 3 ? { ...r, revealedAnswer: true } : r));
     return { kind: "ci", props: storedCheckImprovePrintProps({ code: "CI-S-MIX-02", name: "Life Processes · Answer Checker paper", response: withEffectiveCounts(res), questionTexts: texts }) };
   },
+  // PDF-TEXT-1 (review) - a student's working with CBSE maths symbols Inter lacks (∴ ∵ ∠ ⊥ ∥ ∈ ∪ ∩ ⇌ ✔, a soft hyphen) and a
+  // line in Hindi: the symbols are drawn as text in the per-glyph fallback faces; the Hindi line (no PDF font has Devanagari) is
+  // drawn as an image of the browser's own rendering.
+  "symbols-hindi": () => {
+    const { response, texts } = F.acMultiResponse();
+    const res = structuredClone(response);
+    const work = [
+      "AB ∥ CD and ∠ABC = 90°, so AB ⊥ BC ∴ triangle ABC is right-angled.",
+      "x ∈ A ∪ B but x ∉ A ∩ B; 2H₂ + O₂ ⇌ 2H₂O ✔ photo\u00adsynthesis",
+      "प्रकाश संश्लेषण में ऑक्सीजन निकलती है",
+    ];
+    res.results[1].annotatedSteps = res.results[1].annotatedSteps.map((s, i) => ({ ...s, studentWork: work[i % 2] }));
+    res.results[1].teacherNote = work[2];
+    return { kind: "ci", props: storedCheckImprovePrintProps({ code: "CI-M-TRI-01", name: "Triangles · Answer Checker paper", response: withEffectiveCounts(res), questionTexts: texts }) };
+  },
   // PDF-TEXT-1 - a maths-heavy Answer Checker paper: KaTeX in the question (the bank's \\( \\) shape) and in the student's working and
   // the corrections - the bare-TeX shape the grader really returns (recorded responses, server/eval/golden/responses: e.g.
   // "Slant height l = \\sqrt{14^2 + 10.5^2} = ..."; none of the 567 recorded files carries "$...$"). The text path draws these as
@@ -92,8 +107,11 @@ window.__gs = {
     const render = variant === "raster" || variant === "tail-off" ? "raster" : undefined;
     try {
       const t0 = performance.now();
-      const file = kind === "ws" ? await mod.exportGradedWorksheetPdf({ ...props, ...(render ? { render } : {}) }) : await mod.exportGradedCheckImprovePdf(props, render ? { render } : {});
-      return { ok: true, file, ms: Math.round(performance.now() - t0), encodings: [...mod.lastPdfPageEncodings()], render: mod.lastPdfRender() };
+      // the progress the download button would show: every (done, total) the export reports, in order
+      const progress = [];
+      const onProgress = (done, total) => progress.push([done, total]);
+      const file = kind === "ws" ? await mod.exportGradedWorksheetPdf({ ...props, onProgress, ...(render ? { render } : {}) }) : await mod.exportGradedCheckImprovePdf(props, { onProgress, ...(render ? { render } : {}) });
+      return { ok: true, file, ms: Math.round(performance.now() - t0), encodings: [...mod.lastPdfPageEncodings()], render: mod.lastPdfRender(), progress };
     } catch (e) {
       return { ok: false, error: String(e && e.stack) };
     }
