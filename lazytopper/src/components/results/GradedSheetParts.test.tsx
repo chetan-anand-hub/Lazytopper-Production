@@ -10,7 +10,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { WorksheetGradedPrintDoc } from "../worksheet/WorksheetGradedPrintDoc";
 import { CheckImproveGradedPrintDoc, storedCheckImprovePrintProps } from "../checkimprove/CheckImproveGradedPrintDoc";
-import { WRONG_OPTION_LABEL, isRecordKey, sheetTitle } from "./GradedSheetParts";
+import { WRONG_OPTION_LABEL, isRecordKey, sheetCoachingText, sheetTitle, withoutProduct } from "./GradedSheetParts";
+import { gradedRunningHeader } from "../worksheet/worksheetPdfExport";
 import type { PersistedWorksheet, PersistedWorksheetQuestion } from "../../services/worksheetSessionStore";
 import type { WorksheetGradeResponse, WorksheetQuestionGrade } from "../../ai/aiClient";
 
@@ -158,7 +159,7 @@ describe("one design on both docs (rule 1/4/5)", () => {
     expect(isRecordKey("Real Numbers · Answer Checker")).toBe(false);
     expect(sheetTitle("IQ-M-1A2B3C4D", "Answer Checker")).toBe("Answer Checker");
     render(<CheckImproveGradedPrintDoc code="IQ-M-1A2B3C4D" name="IQ-M-1A2B3C4D" questions={[{ questionText: "Q", ...g }]} gradedMarksAwarded={1} gradedMarksTotal={2} pendingCount={0} coaching="" />);
-    expect(document.querySelector(".lt-gp__meta b")!.textContent).toBe("Answer Checker");
+    expect(document.querySelector(".lt-gp__meta b")!.textContent).toBe("Graded answer sheet"); // design 9: the product is in the tag line only
   });
 
   it("both docs import the ONE stylesheet; neither carries its own", () => {
@@ -169,5 +170,151 @@ describe("one design on both docs (rule 1/4/5)", () => {
       expect(src, f).not.toMatch(/const \w+_CSS = `/);
       expect(src, f).not.toContain("lt-cigp");
     }
+  });
+});
+
+describe("review round (#2003) — blocking + medium", () => {
+  const mcq = (n: number) => q(n, { options: OPTS, answer: "cos θ", format: "MCQ" });
+  const objStep = (over: Record<string, unknown> = {}) => ({ stepNumber: 1, description: "Option chosen", studentWork: "", status: "incorrect" as const, marksAwarded: 0, marksDeducted: 0, teacherAnnotation: "", mistakeType: null, correctedWorking: null, ...over });
+
+  it("★ B1: a stored pick that contradicts the mark is neither marked nor printed as 'Your answer'", () => {
+    // stored pick = the key, but the row scored 0: the pick is dropped, and its text (the key) must not print as the answer
+    const results = [{ qNumber: 1, couldNotRead: false, totalMarks: 1, marksAwarded: 0, pickedOption: "cos θ", marksLostByType: mlb({ untyped: 1 }) } as WorksheetQuestionGrade];
+    render(<WorksheetGradedPrintDoc ws={paper([mcq(1)])} response={resp(results)} name="T" code="C" coaching="" />);
+    expect(chosen(1)).toEqual([]);
+    expect(correct(1)).toEqual(["b"]);
+    expect(document.querySelector('[data-testid="gp-picked"]')).toBeNull();
+    expect(qEl(1).querySelector('[data-testid="gp-objective-row"]')!.textContent).not.toContain("cos θ");
+  });
+
+  it("CONTROL B1: a stored pick that is not one of the options still prints as the student's answer", () => {
+    const results = [{ qNumber: 1, couldNotRead: false, totalMarks: 1, marksAwarded: 0, pickedOption: "none of these" } as WorksheetQuestionGrade];
+    render(<WorksheetGradedPrintDoc ws={paper([mcq(1)])} response={resp(results)} name="T" code="C" coaching="" />);
+    expect(document.querySelector('[data-testid="gp-picked"]')!.textContent).toBe("Your answer: “none of these”");
+  });
+
+  it("★ one 'Your answer' when a stored pick and the single answer step's own quote both exist", () => {
+    const results = [{ qNumber: 1, couldNotRead: false, totalMarks: 1, marksAwarded: 0, objective: true, pickedOption: "tan θ", annotatedSteps: [objStep({ studentWork: "(c)" })] } as WorksheetQuestionGrade];
+    render(<WorksheetGradedPrintDoc ws={paper([mcq(1)])} response={resp(results)} name="T" code="C" coaching="" />);
+    expect((qEl(1).textContent!.match(/Your answer:/g) ?? []).length).toBe(1);
+  });
+
+  it("★ step marks: a real fractional step prints 0.5/1; a legacy partial with no deduction prints an empty cell, never 0.5/0.5", () => {
+    const step = (o: Record<string, unknown>) => ({ stepNumber: 1, description: "d", studentWork: "w", status: "partial" as const, marksAwarded: 0.5, marksDeducted: 0, teacherAnnotation: "", mistakeType: null, correctedWorking: null, ...o });
+    const results = [
+      { qNumber: 1, couldNotRead: false, totalMarks: 3, marksAwarded: 0.5, annotatedSteps: [step({ marksAvailable: 1 })] },
+      { qNumber: 2, couldNotRead: false, totalMarks: 3, marksAwarded: 0.5, annotatedSteps: [step({})] },
+    ] as WorksheetQuestionGrade[];
+    render(<WorksheetGradedPrintDoc ws={paper([q(1, { marks: 3, section: "C" }), q(2, { marks: 3, section: "C" })])} response={resp(results)} name="T" code="C" coaching="" />);
+    expect(qEl(1).querySelector(".lt-gp__smk")!.textContent).toBe("0.5/1");
+    expect(qEl(2).querySelector(".lt-gp__smk")!.textContent).toBe("");
+  });
+
+  it("★ B3: the coaching names option-only losses for what they are; the rest stays 'reason not recorded'", () => {
+    const rows = [
+      { qNumber: 1, couldNotRead: false, totalMarks: 1, marksAwarded: 0, format: "MCQ", marksLostByType: mlb({ untyped: 1 }) },
+      { qNumber: 2, couldNotRead: false, totalMarks: 3, marksAwarded: 1, marksLostByType: mlb({ untyped: 2 }), annotatedSteps: [{ studentWork: "a" }, { studentWork: "b" }] },
+    ];
+    expect(sheetCoachingText("You scored 1 of 4. 3 marks lost, reason not recorded.", rows as never)).toBe(
+      "You scored 1 of 4. 1 mark lost to a wrong option. 2 marks lost, reason not recorded.",
+    );
+    expect(sheetCoachingText("1 mark lost, reason not recorded.", [rows[0]] as never)).toBe("1 mark lost to a wrong option.");
+    expect(sheetCoachingText("Keep going.", rows as never)).toBe("Keep going.");
+  });
+
+  it("★ R1 + design 9: the paper code is a small reference (never the title), the product is named once, IQ hides its id", () => {
+    render(<CheckImproveGradedPrintDoc code="CI-S-MIX-02" name="Life Processes · Answer Checker paper" metaLine="Answer Checker · 3 questions · 6 marks" questions={[{ questionText: "Q", totalMarks: 2, marksAwarded: 2, couldNotRead: false }]} gradedMarksAwarded={2} gradedMarksTotal={2} pendingCount={0} coaching="" />);
+    const head = document.querySelector(".lt-gp__head")!.textContent!;
+    expect(head.match(/answer checker/gi)).toHaveLength(1);
+    expect(document.querySelector(".lt-gp__meta b")!.textContent).toBe("Life Processes");
+    expect(document.querySelector('[data-testid="gp-ref"]')!.textContent).toBe("Ref CI-S-MIX-02");
+    expect(head).toContain("3 questions · 6 marks");
+    cleanup();
+    render(<CheckImproveGradedPrintDoc code="IQ-M-1A2B3C4D" name="Real Numbers · Important question" productLabel="Important Questions" showCode={false} questions={[{ questionText: "Q", totalMarks: 2, marksAwarded: 2, couldNotRead: false }]} gradedMarksAwarded={2} gradedMarksTotal={2} pendingCount={0} coaching="" />);
+    expect(document.querySelector('[data-testid="gp-ref"]')).toBeNull();
+    expect(document.body.textContent).not.toContain("IQ-M-1A2B3C4D");
+    expect(withoutProduct("Answer Checker", "Answer Checker")).toBe("");
+  });
+
+  it("design 1: the running header never repeats a part", () => {
+    expect(gradedRunningHeader(["Science", "Science · Full Mock 3", "Graded sheet"])).toBe("Science · Full Mock 3 · Graded sheet");
+    expect(gradedRunningHeader(["Answer Checker", "Real Numbers · Answer Checker paper"])).toBe("Real Numbers · Answer Checker paper");
+    expect(gradedRunningHeader(["Maths", "Real Numbers · Worksheet", "Graded sheet"])).toBe("Maths · Real Numbers · Worksheet · Graded sheet");
+  });
+
+  it("design 2/3/4/5: one option-only label; step types inside group chips; CBSE section names; coaching on page 1 and no footer", () => {
+    const steps = [{ stepNumber: 1, description: "d", studentWork: "w", status: "incorrect" as const, marksAwarded: 0, marksDeducted: 2, teacherAnnotation: "", mistakeType: "conceptual" as const, correctedWorking: null }];
+    const results = [
+      { qNumber: 1, couldNotRead: false, totalMarks: 1, marksAwarded: 0, pickedOption: "tan θ", marksLostByType: mlb({ untyped: 1 }) },
+      { qNumber: 2, couldNotRead: false, totalMarks: 3, marksAwarded: 1, annotatedSteps: steps, mistakeSummary: { ...z, conceptual: 1 }, marksLostByType: mlb({ conceptual: 2 }) },
+    ] as WorksheetQuestionGrade[];
+    render(<WorksheetGradedPrintDoc ws={paper([mcq(1), q(2, { marks: 3, section: "B" })])} response={resp(results)} name="T" code="WS-M-T-01" coaching="You scored 1 of 4. 1 mark lost, reason not recorded." />);
+    const chips = document.querySelector('[data-testid="gp-marks-chips"]')!;
+    expect(chips.querySelector('[data-group="option-only"]')!.textContent).toBe(`${WRONG_OPTION_LABEL} · 1 mark`);
+    expect(chips.querySelector('[data-group="knowledge"]')!.textContent).toBe("Knowledge gap · 2 marks (Concept gap)");
+    expect([...document.querySelectorAll(".lt-gp__qsech")].map((e) => e.textContent)).toEqual(["Section A · Objective", "Section B · Very short"]);
+    const summary = document.querySelector('[data-testid="gp-summary"]')!;
+    expect(summary.querySelector(".lt-gp__coach")!.textContent).toContain("1 mark lost to a wrong option.");
+    expect(document.querySelector(".lt-gp__foot")).toBeNull();
+    expect(qEl(2).querySelector(".lt-gp__qcat")!.textContent).toBe("Marks lost to: Concept gap");
+  });
+});
+
+describe("owner rulings 9 Dec 21:07 / 21:18 — model answers on every graded question, blanks labelled honestly", () => {
+  const blankMcq = { qNumber: 1, couldNotRead: false, totalMarks: 1, marksAwarded: 0, marksLostByType: mlb({ unattempted: 1 }) } as WorksheetQuestionGrade;
+  const blankWritten = { qNumber: 2, couldNotRead: false, totalMarks: 3, marksAwarded: 0, marksLostByType: mlb({ unattempted: 3 }) } as WorksheetQuestionGrade;
+  const pending = { qNumber: 3, couldNotRead: true, totalMarks: 1 } as WorksheetQuestionGrade;
+  const ws = paper([
+    q(1, { options: OPTS, answer: "cos θ", format: "MCQ", solutionSteps: ["cos = adj/hyp"], finalAnswer: "(b)" }),
+    q(2, { marks: 3, section: "C", solutionSteps: ["Step one", "Step two"], finalAnswer: "42" }),
+    q(3, { options: OPTS, answer: "cos θ", format: "MCQ", solutionSteps: ["hidden"], finalAnswer: "(b)" }),
+  ]);
+
+  it("★ a blank question: 'Not attempted · 0 / N', the options with ✓, and 'Model answer — learn this'; marks unchanged", () => {
+    render(<WorksheetGradedPrintDoc ws={ws} response={{ ...resp([blankMcq, blankWritten, pending]), gradedCount: 2, pendingCount: 1 }} name="T" code="C" coaching="" kindLabel="Full Mock" />);
+    expect(qEl(1).querySelector(".lt-gp__qmk")!.textContent).toBe("Not attempted · 0 / 1");
+    expect(correct(1)).toEqual(["b"]);
+    expect(qEl(1).querySelector('[data-testid="gp-model"]')!.textContent).toContain("Model answer — learn this");
+    // R2: on an MCQ the ✓ marker names the answer; "Answer: (b)" is not repeated
+    expect(qEl(1).querySelector(".lt-gp__final")).toBeNull();
+    expect(qEl(1).textContent).not.toContain("Not correct");
+    expect(qEl(1).querySelector(".lt-gp__qcat")).toBeNull(); // not a mistake
+    expect(qEl(2).querySelector(".lt-gp__qmk")!.textContent).toBe("Not attempted · 0 / 3");
+    expect(qEl(2).querySelector('[data-testid="gp-model"]')!.textContent).toContain("Answer: 42");
+    expect(qEl(2).querySelector('[data-testid="gp-not-answered"]')).not.toBeNull();
+  });
+
+  it("★ a question still PENDING (page not read) is not 'not attempted': no 0, no key, no model answer before the re-upload", () => {
+    render(<WorksheetGradedPrintDoc ws={ws} response={{ ...resp([blankMcq, blankWritten, pending]), gradedCount: 2, pendingCount: 1 }} name="T" code="C" coaching="" kindLabel="Full Mock" />);
+    expect(qEl(3).querySelector(".lt-gp__qmk")!.textContent).toBe("Not marked yet");
+    expect(qEl(3).querySelectorAll(".lt-gp__opt")).toHaveLength(4);
+    expect(correct(3)).toEqual([]);
+    expect(qEl(3).querySelector('[data-testid="gp-model"]')).toBeNull();
+  });
+
+  const sol = { steps: [{ description: "Filtration", working: "Blood is filtered in the glomerulus.", marks: 1 }, { description: "Reabsorption", working: "Useful substances return to blood.", marks: 2 }], totalMarks: 3 };
+  const acQ = (o: Record<string, unknown>) => ({ questionText: "Describe urine formation.", totalMarks: 3, couldNotRead: false, modelSolution: sol, ...o });
+
+  it.each([
+    ["wrong / part-wrong", { marksAwarded: 1, annotatedSteps: [{ stepNumber: 1, description: "d", studentWork: "w", status: "incorrect", marksAwarded: 0, marksDeducted: 2, teacherAnnotation: "", mistakeType: "conceptual", correctedWorking: null }] }, "Model solution — learn this"],
+    ["blank", { marksAwarded: 0, marksLostByType: mlb({ unattempted: 3 }) }, "Model solution — learn this"],
+    ["full marks", { marksAwarded: 3 }, "Model solution"],
+  ])("★ Answer Checker / Important Questions, %s: the stored worked solution with its step marks, labelled as LazyTopper's", (_k, o, heading) => {
+    render(<CheckImproveGradedPrintDoc code="CI-S-1" name="T" questions={[acQ(o) as never]} gradedMarksAwarded={Number((o as { marksAwarded: number }).marksAwarded)} gradedMarksTotal={3} pendingCount={0} coaching="" />);
+    const box = document.querySelector('[data-testid="gp-model-solution"]')!;
+    expect(box.querySelector(".lt-gp__blk")!.textContent).toBe(heading);
+    expect([...box.querySelectorAll(".lt-gp__solmk")].map((e) => e.textContent)).toEqual(["[1 mark]", "[2 marks]"]);
+    expect(box.textContent).toContain("not an official CBSE answer key");
+  });
+
+  it("★ the stored builder carries it (Important Questions / reopened Answer Checker); none on record -> nothing invented", () => {
+    const g = { qNumber: 1, couldNotRead: false, totalMarks: 3, marksAwarded: 1, modelSolution: sol } as WorksheetQuestionGrade;
+    const props = storedCheckImprovePrintProps({ code: "IQ-M-1", name: "N", response: resp([g]), questionTexts: ["Q"] })!;
+    render(<CheckImproveGradedPrintDoc {...props} />);
+    expect(document.querySelector('[data-testid="gp-model-solution"]')).not.toBeNull();
+    cleanup();
+    render(<CheckImproveGradedPrintDoc code="CI-S-1" name="T" questions={[acQ({ marksAwarded: 1, modelSolution: undefined }) as never]} gradedMarksAwarded={1} gradedMarksTotal={3} pendingCount={0} coaching="" />);
+    expect(document.querySelector('[data-testid="gp-model-solution"]')).toBeNull();
+    expect(document.querySelector('[data-testid="gp-model"]')).toBeNull();
   });
 });

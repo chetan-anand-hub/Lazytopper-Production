@@ -30,6 +30,9 @@ export interface SheetObjective {
   /** Where the choice came from: the stored pick, the grader's quote of the working, or nowhere. */
   pickSource: "picked" | "working" | null;
   keyKnown: boolean;
+  /** A stored or quoted pick named one of the options but contradicted the mark, so it is not drawn. A renderer must then
+   *  print no "Your answer" for it either (it would name the option the mark says was not chosen). */
+  pickDropped: boolean;
 }
 
 const LETTERS = "abcdefgh";
@@ -95,9 +98,11 @@ export function sheetObjective(args: {
     pickSource = pickIndex >= 0 ? "working" : null;
   }
   // A choice that contradicts the mark is not drawn (the mark stands; the sheet never argues with it).
+  let pickDropped = false;
   if (pickIndex >= 0 && keyIndex >= 0 && args.scored !== null && (pickIndex === keyIndex) !== args.scored) {
     pickIndex = -1;
     pickSource = null;
+    pickDropped = true;
   }
   return {
     options: options.map((o, i) => ({
@@ -108,5 +113,6 @@ export function sheetObjective(args: {
     })),
     pickSource,
     keyKnown: keyIndex >= 0,
+    pickDropped,
   };
 }

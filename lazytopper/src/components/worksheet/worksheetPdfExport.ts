@@ -159,6 +159,21 @@ export function collectPrintAtoms(host: HTMLElement): Span[] {
   // and a section heading keeps its first question header.
   host.querySelectorAll(".lt-gp__qhead").forEach((h) => glue(h, ".lt-gp__qtext, .lt-gp__srow, .lt-gp__pendnote", h.parentElement));
   host.querySelectorAll(".lt-gp__qsech").forEach((h) => glue(h, ".lt-gp__qhead", h.parentElement));
+  // Review (#2003): a label never sits alone at a page foot - the model-answer label keeps its first line, the diagnosis label
+  // and "Marks by section" keep their first row, and a question still waiting for a page keeps its header with its note.
+  host.querySelectorAll(".lt-gp__model > .lt-gp__blk").forEach((h) => glue(h, ".lt-gp__step, .lt-gp__final", h.parentElement));
+  host.querySelectorAll(".lt-gp__diag > .lt-gp__blk").forEach((h) => glue(h, ".lt-gp__srow", h.parentElement));
+  host.querySelectorAll(".lt-gp__seclbl").forEach((h) => glue(h, "tbody .lt-gp__secrow", h.parentElement));
+  host.querySelectorAll(".lt-gp__q--pending > .lt-gp__qhead").forEach((h) => glue(h, ".lt-gp__pendnote", h.parentElement));
+  // A shaded box (model answer, question box) never leaves an empty sliver of its padding alone on a page: its top padding
+  // stays with its first line and its bottom padding with its last.
+  host.querySelectorAll(".lt-gp__model, .lt-gp__qbox").forEach((box) => {
+    const first = box.firstElementChild;
+    const opts = box.querySelectorAll(".lt-gp__opt");
+    const last = opts.length > 0 ? opts[opts.length - 1] : box.lastElementChild;
+    if (first) atoms.push({ top: span(box).top, bottom: span(first).bottom });
+    if (last) atoms.push({ top: span(last).top, bottom: span(box).bottom });
+  });
   return atoms;
 }
 
@@ -1203,6 +1218,15 @@ export async function exportWorksheetSetsPdf(
   return filename;
 }
 
+/** GRADED-SHEET-V2 (design 1) - a graded sheet's running header with no part repeated: a part another part already contains
+ *  is dropped ("Science · Science · Full Mock 3" -> "Science · Full Mock 3"; "Answer Checker · Real Numbers · Answer Checker
+ *  paper" -> "Real Numbers · Answer Checker paper"). Exported for its test. */
+export function gradedRunningHeader(parts: ReadonlyArray<string | null | undefined>): string {
+  const xs = parts.map((p) => String(p ?? "").trim()).filter(Boolean);
+  const kept = xs.filter((p, i) => !xs.some((o, j) => j !== i && o.toLowerCase() !== p.toLowerCase() && o.toLowerCase().includes(p.toLowerCase())));
+  return kept.filter((p, i) => kept.findIndex((o) => o.toLowerCase() === p.toLowerCase()) === i).join(" \u00b7 ");
+}
+
 /**
  * PR-A: render + download the BRANDED GRADED sheet. Renders the SAME grade
  * `response` already on screen (a snapshot, never a re-grade — honesty §2(3)) via
@@ -1232,7 +1256,7 @@ export async function exportGradedWorksheetPdf(args: {
       ...(gradedAt !== undefined && gradedAt !== null ? { gradedAt } : {}),
     }),
     filename,
-    { runningHeader: `${ws.subject} \u00b7 ${name || ws.title} \u00b7 Graded sheet`, ...(onProgress ? { onProgress } : {}) },
+    { runningHeader: gradedRunningHeader([ws.subject, name || ws.title, "Graded sheet"]), ...(onProgress ? { onProgress } : {}) },
   );
 }
 
@@ -1250,7 +1274,7 @@ export async function exportGradedCheckImprovePdf(
 ): Promise<string> {
   const filename = `lazytopper-${slug(props.name || props.code || "check-improve")}-graded.pdf`;
   return renderElementToPdf(createElement(CheckImproveGradedPrintDoc, props), filename, {
-    runningHeader: `${props.productLabel || "Answer Checker"} \u00b7 ${props.name || props.code || "Graded sheet"}`,
+    runningHeader: gradedRunningHeader([props.productLabel || "Answer Checker", props.name || props.code || "Graded sheet"]),
     ...(opts.onProgress ? { onProgress: opts.onProgress } : {}),
   });
 }

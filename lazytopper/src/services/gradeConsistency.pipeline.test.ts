@@ -182,6 +182,14 @@ import { computeMiCardSummary } from "../components/desktop/MistakeIntelCard";
 import type { PersistedWorksheet } from "./worksheetSessionStore";
 import type { WorksheetGradeResponse } from "../ai/aiClient";
 
+/** GRADED-SHEET-V2 (design 3): a graded-sheet group chip also names its step types in a sub-span; the group text the
+ *  scorecard must match is the chip without it. */
+const chipGroupText = (e: Element): string | null => {
+  const c = e.cloneNode(true) as Element;
+  c.querySelectorAll(".lt-gp__chipsub").forEach((n) => n.remove());
+  return c.textContent;
+};
+
 /* ── fixtures ───────────────────────────────────────────────────────────────── */
 type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -392,7 +400,7 @@ describe("G3 · Check & Improve, whole paper (rendered)", () => {
     const g = groupsOf(shown);
     const subs = Array.from(document.querySelectorAll(".lt-sc__gsub")).map((e) => e.textContent);
     check(S, "scorecard.groups=owner", JSON.stringify(subs) === JSON.stringify(GROUP_ORDER.map((k) => `${GROUP_LABEL[k]} · ${unit(g[k])}`)), JSON.stringify(subs));
-    const pdfChips = Array.from(document.querySelectorAll(".lt-gp__chip[data-group]")).map((e) => e.textContent);
+    const pdfChips = Array.from(document.querySelectorAll(".lt-gp__chip[data-group]")).map(chipGroupText);
     check(S, "pdf.chips=scorecard.groups", JSON.stringify(pdfChips) === JSON.stringify(GROUP_ORDER.filter((k) => g[k] > 0).map((k) => `${GROUP_LABEL[k]} · ${unit(g[k])}`)), JSON.stringify(pdfChips));
 
     // ── not attempted: every "missing" step reads Not attempted, none carries "−N"
@@ -675,7 +683,7 @@ describe("G3 · Worksheet and Chapter Test (real grade services)", () => {
     await waitFor(() => expect(records().length).toBeGreaterThan(0));
     check(S, "record.fourType=shown", TYPES.every((t) => (records()[0].fourType?.[t] ?? 0) === shown[t]), JSON.stringify(records()[0].fourType));
     const html = render(createElement(WorksheetGradedPrintDoc as Any, { ws, response: first.response, name: "G3", code: "WS-G3", coaching: "" }));
-    const chips = Array.from(html.container.querySelectorAll(".lt-gp__chip[data-group]")).map((e) => e.textContent);
+    const chips = Array.from(html.container.querySelectorAll(".lt-gp__chip[data-group]")).map(chipGroupText);
     const g = groupsOf(shown);
     check(S, "pdf.chips=scorecard.groups", JSON.stringify(chips) === JSON.stringify(GROUP_ORDER.filter((k) => g[k] > 0).map((k) => `${GROUP_LABEL[k]} · ${unit(g[k])}`)), JSON.stringify(chips));
     check(S, "wording.noLegacyLabel", !LEGACY.test(html.container.textContent || ""), "");

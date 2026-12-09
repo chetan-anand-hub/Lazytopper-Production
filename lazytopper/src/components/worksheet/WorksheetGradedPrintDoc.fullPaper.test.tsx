@@ -64,8 +64,9 @@ describe("graded sheet - full-paper totals (TS-BOARDSCORE-1)", () => {
     paint(resp([answered, blank], 61, 80, 0), GRADED_SHEET_KIND["full-mock"]);
     expect(heroText()).toBe("61 / 80");
     expect(screen.getByText("MARKS")).toBeTruthy();
-    expect(pillOf(2)).toBe("0 / 5");
-    expect(document.body.textContent).toContain("Not attempted");
+    // owner ruling 9 Dec 21:07 — a blank question reads "Not attempted · 0 / 5" and still teaches the model answer
+    expect(pillOf(2)).toBe("Not attempted · 0 / 5");
+    expect(document.querySelector('.lt-gp__q[data-q="2"] [data-testid="gp-model"]')?.textContent).toContain("Model answer — learn this");
     expect(screen.queryByTestId("gp-not-marked")).toBeNull();
     expect(screen.queryByText("Not marked yet")).toBeNull();
   });
@@ -77,7 +78,7 @@ describe("graded sheet - full-paper totals (TS-BOARDSCORE-1)", () => {
       "3 marks not marked yet (1 question) — upload a clearer photo to complete",
     );
     expect(pillOf(3)).toBe("Not marked yet");
-    expect(pillOf(2)).toBe("0 / 5");
+    expect(pillOf(2)).toBe("Not attempted · 0 / 5");
   });
 
   it("Chapter Test gets the same treatment", () => {

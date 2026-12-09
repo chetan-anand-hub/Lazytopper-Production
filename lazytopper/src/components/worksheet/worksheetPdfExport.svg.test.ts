@@ -113,4 +113,29 @@ describe("collectPrintAtoms: where a page may not be cut", () => {
     }
     expect(atoms).toContainEqual({ top: 10, bottom: 60 }); // the header never sits alone at a page foot
   });
+
+  it("★ review (#2003): labels keep their first line, a pending header keeps its note, a shaded box never leaves a padding sliver", () => {
+    const host = document.createElement("div");
+    host.innerHTML =
+      '<div class="lt-gp__sec"><div class="lt-gp__blk lt-gp__seclbl">Marks by section</div><table><thead><tr class="lt-gp__secrow"></tr></thead><tbody><tr class="lt-gp__secrow"></tr></tbody></table></div>' +
+      '<div class="lt-gp__model"><div class="lt-gp__blk">Model answer</div><div class="lt-gp__step">s</div></div>' +
+      '<div class="lt-gp__q lt-gp__q--pending"><div class="lt-gp__qhead">Q3</div><div class="lt-gp__qbox"><div class="lt-gp__qtext">t</div></div><div class="lt-gp__pendnote">n</div></div>';
+    box(host, 0, 900);
+    box(host.querySelector(".lt-gp__seclbl")!, 0, 10);
+    box(host.querySelector("tbody .lt-gp__secrow")!, 30, 40);
+    box(host.querySelector("thead .lt-gp__secrow")!, 12, 28);
+    box(host.querySelector(".lt-gp__model")!, 100, 160);
+    box(host.querySelector(".lt-gp__model .lt-gp__blk")!, 107, 120);
+    box(host.querySelector(".lt-gp__model .lt-gp__step")!, 121, 150);
+    box(host.querySelector(".lt-gp__qhead")!, 200, 220);
+    box(host.querySelector(".lt-gp__qbox")!, 222, 260);
+    box(host.querySelector(".lt-gp__qtext")!, 228, 254);
+    box(host.querySelector(".lt-gp__pendnote")!, 262, 280);
+    const atoms = collectPrintAtoms(host);
+    expect(atoms).toContainEqual({ top: 0, bottom: 40 }); // "Marks by section" + its first row
+    expect(atoms).toContainEqual({ top: 107, bottom: 150 }); // the model label + its first line
+    expect(atoms).toContainEqual({ top: 100, bottom: 120 }); // the box's top padding + its first child
+    expect(atoms).toContainEqual({ top: 121, bottom: 160 }); // its last line + its bottom padding
+    expect(atoms).toContainEqual({ top: 200, bottom: 280 }); // a pending header + its note
+  });
 });

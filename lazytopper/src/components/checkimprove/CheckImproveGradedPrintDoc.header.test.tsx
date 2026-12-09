@@ -23,7 +23,9 @@ describe("CheckImproveGradedPrintDoc header", () => {
     const head = container.querySelector(".lt-gp__head")!.textContent ?? "";
     expect(head).toContain("CBSE · CLASS 10 · IMPORTANT QUESTIONS");
     expect(head).toContain("Real Numbers · Important question");
-    expect(head).toContain("Important Questions · 2 marks");
+    // GRADED-SHEET-V2 (design 9): the product is named once — in the tag line — so the meta line reads "2 marks".
+    expect(head).toContain("2 marks");
+    expect(head.match(/important questions/gi)).toHaveLength(1);
     expect(head).not.toContain("IQ-M-FA5F453F");
     expect(head).not.toContain("ANSWER CHECKER");
   });

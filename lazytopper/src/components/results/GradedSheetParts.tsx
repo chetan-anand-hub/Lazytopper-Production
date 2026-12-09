@@ -5,15 +5,17 @@ import { RubricBlock, WithdrawnWorkBlock } from "./GradeStateParts";
 import type { SectionLens } from "./sectionTypeLens";
 import { sheetObjective, type SheetObjective } from "../../lib/gradedSheetObjective";
 import {
+  MISTAKE_TYPE_LABEL,
   NOT_ATTEMPTED,
-  OPTION_ONLY_LABEL,
   UNTYPED_MARKS_LABEL,
   countWithUnit,
   effectivePaperCounts,
   effectiveStepStatus,
   groupRows,
+  effectiveTypeCounts,
   isGradedQuestion,
   isHabitOnlyQuestion,
+  isNotFoundOnPages,
   isOptionOnlyQuestion,
   isQuestionNotAttempted,
   marksGroupRows,
@@ -96,6 +98,33 @@ export function sheetTitle(name: unknown, fallback: string): string {
   return n && !isRecordKey(n) ? n : fallback;
 }
 
+function escapeRe(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/** A header line with the product name taken out where the tag line already says it ("Real Numbers · Answer Checker" →
+ *  "Real Numbers"; "Answer Checker · 3 marks" → "3 marks"), so the product is named ONCE. Empty when nothing else is left. */
+export function withoutProduct(text: unknown, product: string): string {
+  const p = escapeRe(product.trim());
+  if (new RegExp(`^\\s*${p}(?:\\s+paper)?\\s*$`, "i").test(String(text ?? ""))) return "";
+  return String(text ?? "")
+    .replace(new RegExp(`^\\s*${p}(?:\\s+paper)?\\s*·\\s*`, "i"), "")
+    .replace(new RegExp(`\\s*·\\s*${p}(?:\\s+paper)?\\s*$`, "i"), "")
+    .trim();
+}
+
+/** The small, de-emphasised paper reference under the title (owner R1: paper codes stay as a reference, never the title). */
+export function SheetRef({ code }: { code: string | null | undefined }) {
+  const c = String(code ?? "").trim();
+  return c ? <span className="lt-gp__ref" data-testid="gp-ref">Ref {c}</span> : null;
+}
+
+/** GRADED-SHEET-V2 (owner ruling 9 Dec 21:07) — a question the student did not answer (blank, or not found on a full upload):
+ *  graded 0, never a mistake. The sheet labels it and still teaches the model answer. Display only. */
+export function isNotAnswered(q: GradedQuestionLike & { notFoundOnPages?: unknown }): boolean {
+  return isGradedQuestion(q) && (Number(q.marksAwarded) || 0) <= 0 && (isQuestionNotAttempted(q) || isNotFoundOnPages(q));
+}
+
 /* ── summary ─────────────────────────────────────────────────────────────── */
 
 export interface SheetFact {
@@ -120,6 +149,13 @@ export function sheetFacts(rows: ReadonlyArray<GradedQuestionLike & { binary?: b
   return facts;
 }
 
+/** The step-type names inside a group chip ("Knowledge gap · 2 marks (Concept gap)"), so a student can map the summary's
+ *  groups to the type on each step. Only types that occur; nothing when the group has one type and it is that one. */
+function TypeNames({ parts }: { parts: ReadonlyArray<readonly [string, number]> }) {
+  const names = parts.filter(([, n]) => n > 0).map(([l]) => l);
+  return names.length > 0 ? <span className="lt-gp__chipsub"> ({names.join(", ")})</span> : null;
+}
+
 /** "Where your marks were lost": marks per group on a v2 paper (with option-only picks named), else counts. */
 export function SheetLossChips({ rows }: { rows: ReadonlyArray<GradedQuestionLike> }) {
   const pm = paperMarksLost(rows);
@@ -134,6 +170,7 @@ export function SheetLossChips({ rows }: { rows: ReadonlyArray<GradedQuestionLik
           .map(({ group, marks }) => (
             <span key={group.key} className={`lt-gp__chip lt-gp__chip--${group.cls}`} data-group={group.key} data-marks={marks}>
               {group.label} · {marksWithUnit(marks)}
+              <TypeNames parts={group.types.map((t) => [MISTAKE_TYPE_LABEL[t], pm.byType[t]] as const)} />
             </span>
           ))}
         {pm.byType.unattempted > 0 && (
@@ -143,7 +180,7 @@ export function SheetLossChips({ rows }: { rows: ReadonlyArray<GradedQuestionLik
         )}
         {optionOnly > 0 && (
           <span className="lt-gp__chip lt-gp__chip--na" data-group="option-only" data-marks={optionOnly}>
-            {OPTION_ONLY_LABEL} · {marksWithUnit(optionOnly)}
+            {WRONG_OPTION_LABEL} · {marksWithUnit(optionOnly)}
           </span>
         )}
         {untyped > 0 && (
@@ -162,6 +199,7 @@ export function SheetLossChips({ rows }: { rows: ReadonlyArray<GradedQuestionLik
       {groupChips.map(({ group, count }) => (
         <span key={group.key} className={`lt-gp__chip lt-gp__chip--${group.cls}`} data-group={group.key}>
           {group.label} · {countWithUnit(count)}
+          <TypeNames parts={group.types.map((t) => [MISTAKE_TYPE_LABEL[t], rows.reduce((n, q) => n + effectiveTypeCounts(q)[t], 0)] as const)} />
         </span>
       ))}
       {notAttempted > 0 && (
@@ -173,6 +211,20 @@ export function SheetLossChips({ rows }: { rows: ReadonlyArray<GradedQuestionLik
   );
 }
 
+/** The coaching line with option-only losses named for what they are. `coachingLine` (lib/mistakeDisplay, entry chunk — not
+ *  edited) says "N marks lost, reason not recorded." for EVERY untyped loss; on a paper whose untyped loss is (partly) wrong
+ *  option picks, that sentence is split here: "N marks lost to a wrong option." and only the rest stays "reason not recorded". */
+export function sheetCoachingText(coaching: string, rows: ReadonlyArray<GradedQuestionLike>): string {
+  const pm = paperMarksLost(rows);
+  const optionOnly = pm?.optionOnly ?? 0;
+  if (!pm || !(optionOnly > 0)) return coaching;
+  const sentence = `${marksWithUnit(pm.byType.untyped)} lost, reason not recorded.`;
+  if (!coaching.includes(sentence)) return coaching;
+  const rest = Math.round((pm.byType.untyped - optionOnly) * 100) / 100;
+  const wrong = `${marksWithUnit(optionOnly)} lost to a wrong option.`;
+  return coaching.replace(sentence, rest > 0 ? `${wrong} ${marksWithUnit(rest)} lost, reason not recorded.` : wrong);
+}
+
 /** The score summary that opens every sheet. `notes` sit under the score; `status` is the read/pending lines. */
 export function SheetSummary(props: {
   awarded: number;
@@ -182,8 +234,11 @@ export function SheetSummary(props: {
   status: ReactNode;
   facts: ReadonlyArray<SheetFact>;
   rows: ReadonlyArray<GradedQuestionLike>;
+  /** "What to work on next" — on page 1, in the summary (design 5). */
+  coaching?: { heading: string; text: string } | null;
 }) {
-  const { awarded, total, scoreLabel, notes, status, facts, rows } = props;
+  const { awarded, total, scoreLabel, notes, status, facts, rows, coaching } = props;
+  const coachText = coaching ? sheetCoachingText(coaching.text, rows) : "";
   const pct = total > 0 ? Math.round((awarded / total) * 100) : null;
   return (
     <div className="lt-gp__summary" data-testid="gp-summary">
@@ -214,6 +269,7 @@ export function SheetSummary(props: {
           <SheetLossChips rows={rows} />
         </div>
       </div>
+      {coaching && coachText.trim() ? <SheetCoaching heading={coaching.heading} text={coachText} /> : null}
     </div>
   );
 }
@@ -223,7 +279,7 @@ export function SheetSectionTable({ lens }: { lens: SectionLens | null | undefin
   if (!lens || lens.rows.length === 0) return null;
   return (
     <div className="lt-gp__sec" data-testid="gp-section-table">
-      <div className="lt-gp__blk">Marks by section</div>
+      <div className="lt-gp__blk lt-gp__seclbl">Marks by section</div>
       <table className="lt-gp__sectab">
         <thead>
           <tr className="lt-gp__secrow">
@@ -252,10 +308,10 @@ export function SheetSectionTable({ lens }: { lens: SectionLens | null | undefin
 export function SheetLegend() {
   return (
     <div className="lt-gp__legend">
-      <span><i className="lt-gp__dot lt-gp__dot--full" />full marks</span>
-      <span><i className="lt-gp__dot lt-gp__dot--part" />part marks</span>
-      <span><i className="lt-gp__dot lt-gp__dot--zero" />marks lost</span>
-      <span><i className="lt-gp__dot lt-gp__dot--pend" />not marked</span>
+      <span className="lt-gp__key lt-gp__key--full">✓ full marks</span>
+      <span className="lt-gp__key lt-gp__key--part">½ part marks</span>
+      <span className="lt-gp__key lt-gp__key--zero">× no marks</span>
+      <span className="lt-gp__key lt-gp__key--pend">– not marked yet</span>
       <span className="lt-gp__legendt">Each step shows what you wrote, the examiner&rsquo;s comment, and the correct answer where marks were lost.</span>
     </div>
   );
@@ -268,6 +324,16 @@ export interface SheetQuestionGrade extends GradedQuestionLike {
   teacherNote?: string | null;
   rubric?: unknown;
   pickedOption?: unknown;
+  /** AC-SOLUTION-1 — the step-marked solution the Answer Checker's scheme writer produced for this question (the on-screen
+   *  "See the full solution"). Display only; absent on bank surfaces and on older records. */
+  modelSolution?: { steps?: ReadonlyArray<{ description?: string; working?: string; marks?: number }> | null; totalMarks?: number } | null;
+}
+
+/** The generated solution's usable steps (a step with no words is dropped; nothing is invented). */
+function solutionSteps(g: SheetQuestionGrade) {
+  return (Array.isArray(g.modelSolution?.steps) ? g.modelSolution!.steps! : []).filter(
+    (x) => x && (String(x.working ?? "").trim() || String(x.description ?? "").trim()),
+  );
 }
 
 export interface SheetQuestionProps {
@@ -322,9 +388,12 @@ interface Verdict {
   marks: string;
   /** The stored pick, as printed ("(c)" when it is one of the options, else the stored text). */
   pick: string;
+  /** Not answered (blank / not found on a full upload): "Not attempted", never "Not correct". */
+  notAnswered?: boolean;
 }
 
 function VerdictBadge({ v }: { v: Verdict }) {
+  if (v.notAnswered) return <span className="lt-gp__bin lt-gp__bin--na">{NOT_ATTEMPTED.label}</span>;
   return <span className={`lt-gp__bin lt-gp__bin--${v.correct ? "yes" : "no"}`}>{v.correct ? "Correct" : "Not correct"}</span>;
 }
 
@@ -338,7 +407,10 @@ function PickLine({ pick }: { pick: string }) {
 
 function StepRow({ s, grade, marks, verdict }: { s: CheckSolutionAnnotatedStep; grade: SheetQuestionGrade; marks: boolean; verdict?: Verdict }) {
   const sd = stepDisplay(effectiveStepStatus(s), s.mistakeType);
-  const avail = stepAvailable(s);
+  const rawAvail = stepAvailable(s);
+  // A legacy partial / lost step that records no deduction and no `marksAvailable` cannot say what it could earn: an empty
+  // cell, never "0.5/0.5" beside "Partial".
+  const avail = rawAvail !== null && (sd.kind === "partial" || sd.kind === "lost") && rawAvail <= (Number(s.marksAwarded) || 0) ? null : rawAvail;
   const lost = verdict ? !verdict.correct || stepLostMarks(s) : stepLostMarks(s);
   const tone = verdict ? (verdict.correct ? "ok" : "bad") : sd.tone;
   return (
@@ -352,7 +424,7 @@ function StepRow({ s, grade, marks, verdict }: { s: CheckSolutionAnnotatedStep; 
           {verdict ? <VerdictBadge v={verdict} /> : <span className={`lt-gp__stbadge lt-gp__stbadge--${sd.tone}`}>{sd.label}</span>}
           <StepTypeTag step={s} grade={grade} />
         </div>
-        {verdict && <PickLine pick={verdict.pick} />}
+        {verdict && !s.studentWork && <PickLine pick={verdict.pick} />}
         {s.description && (
           <div className="lt-gp__stdesc"><MathText text={s.description} /></div>
         )}
@@ -398,12 +470,15 @@ export function SheetQuestion(props: SheetQuestionProps) {
   const noStepsLine = props.noStepsLine === undefined ? "No step-level annotation was returned for this answer." : props.noStepsLine;
   const graded = isGradedQuestion(grade);
   const tone = sheetToneOf(grade);
-  const tag = graded ? sheetQuestionTag(grade) : null;
+  const notAnswered = isNotAnswered(grade);
+  const tag = graded && !notAnswered ? sheetQuestionTag(grade) : null;
   const { marked: steps, withdrawn } = splitWithdrawnSteps<CheckSolutionAnnotatedStep>((grade.annotatedSteps ?? []).filter(Boolean));
   const pickedText = typeof grade.pickedOption === "string" ? grade.pickedOption.trim() : "";
   const obj = sheetObjective({
     options,
-    answerKey,
+    // A question still waiting for a page (not graded) shows its options but not the key: the answer is not handed over
+    // before the re-upload it asks for. Every graded question — a blank one included — shows the key.
+    answerKey: graded ? answerKey : null,
     pickedOption: pickedText,
     steps,
     scored: graded ? (Number(grade.marksAwarded) || 0) > 0 : null,
@@ -412,8 +487,13 @@ export function SheetQuestion(props: SheetQuestionProps) {
     <div className="lt-gp__qhead">
       <span className="lt-gp__qn">{qNumber == null ? "Question" : `Question ${qNumber}`}</span>
       {meta && <span className="lt-gp__qmeta">{meta}</span>}
-      {tag && <span className={`lt-gp__tag lt-gp__tag--${tag.cls}`}>{tag.label}</span>}
-      <span className={`lt-gp__qmk lt-gp__qmk--${tone}`}>{pill}</span>
+      {tag && (
+        <span className="lt-gp__qcat">
+          {tag.cls === "habit" ? null : <span className="lt-gp__qcatl">Marks lost to: </span>}
+          <span className={`lt-gp__tag lt-gp__tag--${tag.cls}`}>{tag.label}</span>
+        </span>
+      )}
+      <span className={`lt-gp__qmk lt-gp__qmk--${tone}`}>{notAnswered ? `${NOT_ATTEMPTED.label} · ${pill}` : pill}</span>
     </div>
   );
   const box =
@@ -436,11 +516,15 @@ export function SheetQuestion(props: SheetQuestionProps) {
   }
 
   const binaryCorrect = (Number(grade.marksAwarded) || 0) > 0;
+  const solSteps = solutionSteps(grade);
+  const lostAny = (Number(grade.marksAwarded) || 0) < (Number(grade.totalMarks) || 0);
   const chosen = obj?.pickSource === "picked" ? obj.options.find((o) => o.chosen) : undefined;
   const verdict: Verdict = {
     correct: binaryCorrect,
     marks: `${formatMark(grade.marksAwarded)}/${formatMark(grade.totalMarks)}`,
-    pick: chosen ? `(${chosen.letter})` : pickedText,
+    // B1 — a stored pick the sheet did not draw (it contradicted the mark) is not printed as "Your answer" either.
+    pick: chosen ? `(${chosen.letter})` : obj?.pickDropped ? "" : pickedText,
+    notAnswered,
   };
   return (
     <div className="lt-gp__q" data-q={qNumber ?? ""}>
@@ -479,12 +563,14 @@ export function SheetQuestion(props: SheetQuestionProps) {
             <StepRow key={i} s={s} grade={grade} marks />
           ))}
         </div>
+      ) : notAnswered ? (
+        <div className="lt-gp__nosteps" data-testid="gp-not-answered">{NOT_ATTEMPTED.note}</div>
       ) : noStepsLine ? (
         <div className="lt-gp__nosteps">{noStepsLine}</div>
       ) : null}
       {model && (
-        <div className="lt-gp__model">
-          <div className="lt-gp__blk">Model answer</div>
+        <div className="lt-gp__model" data-testid="gp-model">
+          <div className="lt-gp__blk">{notAnswered ? "Model answer — learn this" : "Model answer"}</div>
           {model.steps.length > 0 ? (
             model.steps.map((s, i) => (
               <div key={i} className="lt-gp__step"><MathText text={s} /></div>
@@ -493,14 +579,34 @@ export function SheetQuestion(props: SheetQuestionProps) {
             <div className="lt-gp__step">Worked solution not available for this question.</div>
           )}
           {model.figure}
-          {model.finalAnswer && (
+          {/* R2 — on an objective question the ✓ marker already names the answer; it is not repeated. */}
+          {model.finalAnswer && !obj?.keyKnown && (
             <div className="lt-gp__final">Answer: <MathText text={model.finalAnswer} /></div>
           )}
         </div>
       )}
-      {(grade.teacherNote || (!binary && steps.length === 0 && props.fallbackNote)) && (
+      {(grade.teacherNote || (!binary && !notAnswered && steps.length === 0 && props.fallbackNote)) && (
         <div className="lt-gp__note">
           <span className="lt-gp__notel">Teacher&rsquo;s note:</span> <span className="lt-gp__notet"><MathText text={grade.teacherNote || props.fallbackNote || ""} /></span>
+        </div>
+      )}
+      {/* Owner rulings 28 Nov + 9 Dec 21:18 — a student's own question (Answer Checker, Important Questions) prints the full
+          worked solution the check already carries, on every graded question; labelled as LazyTopper's, never as a CBSE key.
+          A bank row prints the bank's model answer above instead. No solution on record -> nothing. */}
+      {!model && solSteps.length > 0 && (
+        <div className="lt-gp__model lt-gp__model--gen" data-testid="gp-model-solution">
+          <div className="lt-gp__blk">{lostAny ? "Model solution — learn this" : "Model solution"}</div>
+          {solSteps.map((x, i) => (
+            <div key={i} className="lt-gp__step lt-gp__solstep">
+              <span className="lt-gp__soltxt">
+                {x.description ? <b><MathText text={String(x.description)} /></b> : null}
+                {x.description && x.working ? " " : null}
+                {x.working ? <MathText text={String(x.working)} /> : null}
+              </span>
+              {binary ? null : <span className="lt-gp__solmk">[{marksWithUnit(Number(x.marks) || 0)}]</span>}
+            </div>
+          ))}
+          <div className="lt-gp__solnote">LazyTopper&rsquo;s worked solution, written to CBSE step marking — not an official CBSE answer key.</div>
         </div>
       )}
       <WithdrawnWorkBlock steps={withdrawn} />
@@ -536,6 +642,7 @@ export const GRADED_SHEET_CSS = `
 .lt-gp__tg { font-size: 10.5px; color: #aab4c4; letter-spacing: 0.04em; }
 .lt-gp__meta { text-align: right; font-size: 12px; color: #cfd7e2; line-height: 1.55; display: flex; flex-direction: column; }
 .lt-gp__meta b { color: #fff; font-size: 14.5px; font-family: var(--gp-fd); }
+.lt-gp__ref { font-size: 10px; color: #8d99ab; letter-spacing: 0.03em; }
 
 .lt-gp__body { padding: 22px 28px 4px; }
 .lt-gp__hero { display: flex; align-items: stretch; gap: 16px; margin-bottom: 10px; }
@@ -558,6 +665,9 @@ export const GRADED_SHEET_CSS = `
 .lt-gp__chip--care { background: #eef0f7; color: #5b63b0; }
 .lt-gp__chip--tech { background: #e7f0fe; color: #2459a8; }
 .lt-gp__chip--na { background: #f1f3f6; color: #4b5563; }
+.lt-gp__chipsub { font-weight: 500; opacity: 0.85; }
+.lt-gp__coach .lt-gp__coachh { font-size: 14px; }
+.lt-gp__summary .lt-gp__coach { margin-top: 6px; padding: 11px 14px; }
 
 .lt-gp__blk { font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--gp-muted); margin-bottom: 4px; }
 .lt-gp__sec { margin: 12px 0 6px; }
@@ -571,12 +681,12 @@ export const GRADED_SHEET_CSS = `
 
 .lt-gp__legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11px; color: var(--gp-muted); margin: 10px 0 4px; }
 .lt-gp__legend span { display: inline-flex; align-items: center; gap: 5px; }
+.lt-gp__key { font-weight: 700; }
+.lt-gp__key--full { color: var(--gp-green-d); }
+.lt-gp__key--part { color: var(--gp-amber); }
+.lt-gp__key--zero { color: var(--gp-rose); }
+.lt-gp__key--pend { color: var(--gp-grey); }
 .lt-gp__legend .lt-gp__legendt { flex-basis: 100%; }
-.lt-gp__dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-.lt-gp__dot--full { background: var(--gp-green); }
-.lt-gp__dot--part { background: var(--gp-amber); }
-.lt-gp__dot--zero { background: var(--gp-rose); }
-.lt-gp__dot--pend { background: var(--gp-grey); }
 
 .lt-gp__qsec { margin-top: 18px; }
 .lt-gp__qsech { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gp-muted); margin-bottom: 6px; padding-bottom: 4px; }
@@ -597,13 +707,15 @@ export const GRADED_SHEET_CSS = `
 .lt-gp__optl { font-weight: 600; color: var(--gp-muted); }
 .lt-gp__optkey { color: var(--gp-green-d); font-weight: 700; }
 .lt-gp__optpick { color: #3f4856; font-weight: 700; }
-.lt-gp__tag { display: inline-block; font-weight: 700; font-size: 10.5px; padding: 1px 8px; border-radius: 20px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
-.lt-gp__tag--con { background: var(--gp-rose-bg); color: var(--gp-rose); }
-.lt-gp__tag--cal { background: var(--gp-amber-bg); color: var(--gp-amber); }
-.lt-gp__tag--care { background: #eef0f7; color: #5b63b0; }
-.lt-gp__tag--tech { background: #e7f0fe; color: #2459a8; }
-.lt-gp__tag--na { background: #f1f3f6; color: #4b5563; }
-.lt-gp__tag--habit { background: #fff4e0; color: #8a5a00; box-shadow: inset 0 0 0 1px #f0d49a; }
+/* The question's category is TEXT ("Marks lost to: Concept gap"); the step pills stay pills (design 8). */
+.lt-gp__qcat { font-size: 11.5px; color: var(--gp-muted); max-width: 100%; }
+.lt-gp__tag { display: inline; font-weight: 700; font-size: 11.5px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.lt-gp__tag--con { color: var(--gp-rose); }
+.lt-gp__tag--cal { color: var(--gp-amber); }
+.lt-gp__tag--care { color: #5b63b0; }
+.lt-gp__tag--tech { color: #2459a8; }
+.lt-gp__tag--na { color: #4b5563; }
+.lt-gp__tag--habit { color: #8a5a00; }
 
 .lt-gp__steps { display: flex; flex-direction: column; }
 .lt-gp__srow { display: grid; grid-template-columns: 1fr 58px; gap: 10px; padding: 5px 2px 6px; border-bottom: 1px solid var(--gp-line); }
@@ -620,6 +732,7 @@ export const GRADED_SHEET_CSS = `
 .lt-gp__stbadge--ok, .lt-gp__bin--yes { background: var(--gp-green-bg); color: var(--gp-green-d); }
 .lt-gp__stbadge--part { background: var(--gp-amber-bg); color: var(--gp-amber); }
 .lt-gp__stbadge--bad, .lt-gp__bin--no { background: var(--gp-rose-bg); color: var(--gp-rose); }
+.lt-gp__bin--na { background: #f1f3f6; color: #4b5563; }
 .lt-gp__stbadge--na, .lt-gp__stbadge--unk { background: #f1f3f6; color: #4b5563; }
 .lt-gp__sttag { font-size: 10.5px; font-weight: 600; padding: 1px 8px; border-radius: 20px; background: #eef0f7; color: #4a52a0; }
 .lt-gp__stdesc { font-size: 12px; font-weight: 600; color: var(--gp-ink); }
@@ -635,6 +748,10 @@ export const GRADED_SHEET_CSS = `
 
 .lt-gp__model { background: var(--gp-green-bg); border-radius: 7px; padding: 7px 11px; color: #234; margin-top: 7px; }
 .lt-gp__step { margin-bottom: 2px; }
+.lt-gp__solstep { display: flex; justify-content: space-between; gap: 10px; }
+.lt-gp__soltxt { min-width: 0; overflow-wrap: anywhere; white-space: pre-line; }
+.lt-gp__solmk { white-space: nowrap; font-weight: 700; color: var(--gp-green-d); }
+.lt-gp__solnote { margin-top: 5px; font-size: 10.5px; color: var(--gp-muted); font-style: italic; }
 .lt-gp__final { margin-top: 4px; font-weight: 600; color: var(--gp-green-d); }
 .lt-gp__note { margin-top: 7px; color: var(--gp-blue); font-size: 12.5px; }
 .lt-gp__notel { font-weight: 700; }
@@ -645,8 +762,6 @@ export const GRADED_SHEET_CSS = `
 .lt-gp__coachh { font-family: var(--gp-fd); font-weight: 600; font-size: 15px; color: var(--gp-navy); margin-bottom: 5px; }
 .lt-gp__coach p { font-size: 13px; color: #3c4654; line-height: 1.55; margin: 0; }
 
-.lt-gp__foot { border-top: 1px solid var(--gp-line); margin-top: 16px; padding: 14px 28px; display: flex; justify-content: space-between; gap: 12px; font-size: 11px; color: var(--gp-grey); }
-.lt-gp__foot b { color: var(--gp-muted); }
 
 /* "Read on screen" on a phone: the header and the hero stack (the PDF rasterises at 760 px, so it never reaches this rule). */
 @media (max-width: 560px) {
