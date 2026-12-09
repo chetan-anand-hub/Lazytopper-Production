@@ -355,4 +355,3 @@ describe("REVIEW B1 — two different questions printed with the same number", (
     expect(back.results[0].revealedModel).toBeUndefined();
   });
 });
-

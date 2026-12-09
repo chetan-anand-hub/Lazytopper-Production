@@ -366,4 +366,3 @@ test('review nit: an interrupted background job reports the revealed rows at the
   assert.equal(preset.q2.chargeable, false);
   assert.equal(JSON.parse(preset.q2.json).revealedAnswer, true);
 });
-
