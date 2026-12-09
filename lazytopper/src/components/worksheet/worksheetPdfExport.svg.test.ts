@@ -82,8 +82,35 @@ describe("collectPrintAtoms: where a page may not be cut", () => {
 
   it("CONTROL: a document with none of the print classes has no atoms (cut exactly as before)", () => {
     const host = document.createElement("div");
-    host.innerHTML = '<div class="lt-cigp__qtext">graded sheet text</div>';
+    host.innerHTML = '<div class="lt-other__qtext">some text</div>';
     box(host, 0, 500);
     expect(collectPrintAtoms(host)).toEqual([]);
+  });
+
+  // GRADED-SHEET-V2 — the graded sheets had NO text atoms, so a page cut could run through a line (the clipped words at the
+  // foot of a long Full Mock sheet). Every line-sized unit of the shared design is now an atom, and a question header keeps
+  // its first line with it.
+  it("★ a graded sheet's units are atoms: question header (glued to its first line), option, step row, model line, note", () => {
+    const host = document.createElement("div");
+    host.innerHTML =
+      '<div class="lt-gp__q" data-q="1"><div class="lt-gp__qhead">Question 1</div>' +
+      '<div class="lt-gp__qbox"><div class="lt-gp__qtext">Q text</div><ol class="lt-gp__opts"><li class="lt-gp__opt">(a) x</li></ol></div>' +
+      '<div class="lt-gp__steps"><div class="lt-gp__srow">Step 1</div></div>' +
+      '<div class="lt-gp__model"><div class="lt-gp__blk">Model answer</div><div class="lt-gp__step">m</div><div class="lt-gp__final">Answer</div></div>' +
+      '<div class="lt-gp__note">Teacher note</div></div>';
+    box(host, 0, 900);
+    box(host.querySelector(".lt-gp__qhead")!, 10, 30);
+    box(host.querySelector(".lt-gp__qtext")!, 35, 60);
+    box(host.querySelector(".lt-gp__opt")!, 62, 80);
+    box(host.querySelector(".lt-gp__srow")!, 90, 150);
+    box(host.querySelector(".lt-gp__blk")!, 160, 175);
+    box(host.querySelector(".lt-gp__step")!, 176, 190);
+    box(host.querySelector(".lt-gp__final")!, 191, 205);
+    box(host.querySelector(".lt-gp__note")!, 210, 240);
+    const atoms = collectPrintAtoms(host);
+    for (const a of [[10, 30], [35, 60], [62, 80], [90, 150], [160, 175], [176, 190], [191, 205], [210, 240]]) {
+      expect(atoms).toContainEqual({ top: a[0], bottom: a[1] });
+    }
+    expect(atoms).toContainEqual({ top: 10, bottom: 60 }); // the header never sits alone at a page foot
   });
 });

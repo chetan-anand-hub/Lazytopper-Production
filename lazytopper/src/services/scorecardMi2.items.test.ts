@@ -594,7 +594,7 @@ describe("(vi) notGraded — out of the score, the owner's words, nothing record
     const qs = [row(1, { totalMarks: 4, marksAwarded: 3 }), notGradedRow(2, "error")];
     const { container } = render(createElement(CheckImproveGradedPrintDoc, { code: "CI-M-RN-01", name: "Real Numbers · Check & Improve paper", questions: qs, gradedMarksAwarded: 3, gradedMarksTotal: 4, pendingCount: 1, coaching: "" }));
     expect(container.textContent).not.toContain("All answers read and graded");
-    expect(container.querySelector('.lt-cigp__pending[data-grade-state="not-graded"]')!.textContent).toBe(
+    expect(container.querySelector('.lt-gp__pending[data-grade-state="not-graded"]')!.textContent).toBe(
       // W1 — verbatim, singular
       "1 answer couldn't be graded this time — it's not in your score. Please try again.",
     );
@@ -711,7 +711,7 @@ describe("(ix) N7 — both graded sheets name a mismatched answer in the owner's
     expect(ws.container.querySelector('.lt-gp__pending[data-grade-state="answer-mismatch"]')!.textContent).toContain(`1 answer not marked: ${ANSWER_MISMATCH_COPY}.`);
     cleanup();
     const ci = render(createElement(CheckImproveGradedPrintDoc, { code: "CI-M-RN-01", name: "Real Numbers · Check & Improve paper", questions: [row(1, { totalMarks: 4, marksAwarded: 3 }), mism], gradedMarksAwarded: 3, gradedMarksTotal: 4, pendingCount: 1, coaching: "" }));
-    expect(ci.container.querySelector('.lt-cigp__pending[data-grade-state="answer-mismatch"]')!.textContent).toContain(`1 answer not marked: ${ANSWER_MISMATCH_COPY}.`);
+    expect(ci.container.querySelector('.lt-gp__pending[data-grade-state="answer-mismatch"]')!.textContent).toContain(`1 answer not marked: ${ANSWER_MISMATCH_COPY}.`);
     expect(mismatchSummaryLine(2)).toBe(`2 answers not marked: ${ANSWER_MISMATCH_COPY}.`);
   });
 });

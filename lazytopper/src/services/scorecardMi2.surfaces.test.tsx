@@ -493,11 +493,11 @@ describe("(a) Check & Improve — a 2-question paper, Q2 does not match its ques
 
     // the graded sheet (PDF on screen): Q2 pending, "not marked", the sentence
     fireEvent.click(screen.getByRole("button", { name: "Read on screen" }));
-    await waitFor(() => expect(document.querySelector(".lt-cigp")).not.toBeNull());
-    const pdfQ2 = document.querySelector('.lt-cigp__q--pending .lt-cigp__pendnote[data-grade-state="answer-mismatch"]')!;
+    await waitFor(() => expect(document.querySelector(".lt-gp--ci")).not.toBeNull());
+    const pdfQ2 = document.querySelector('.lt-gp__q--pending .lt-gp__pendnote[data-grade-state="answer-mismatch"]')!;
     expect(text(pdfQ2)).toContain(COPY);
     // no mark on its pill (it reads "pending" — see the report: markPill's "not marked" branch is unreachable)
-    expect(text(pdfQ2.closest(".lt-cigp__q")!.querySelector(".lt-cigp__qmk"))).toMatch(/^(pending|not marked)$/);
+    expect(text(pdfQ2.closest(".lt-gp__q")!.querySelector(".lt-gp__qmk"))).toMatch(/^(pending|not marked)$/);
   }, 45000);
 });
 
@@ -853,7 +853,7 @@ describe("honest states — the worksheet graded PDF", () => {
   it("couldNotRead / unread option / mismatch each say the owner's words; none carries a mark (R3)", () => {
     const c = renderPdf();
     const notes = Array.from(c.querySelectorAll(".lt-gp__q--pending .lt-gp__pendnote"));
-    const noteOf = (n: number) => notes.find((e) => text(e.closest(".lt-gp__q")!.querySelector(".lt-gp__qn")) === String(n));
+    const noteOf = (n: number) => notes.find((e) => e.closest(".lt-gp__q")!.getAttribute("data-q") === String(n));
     expect(notes).toHaveLength(KS_NOT_GRADED.length);
     for (const [n, state, copy] of KS_NOT_GRADED) {
       expect(noteOf(n)?.getAttribute("data-grade-state")).toBe(state);
@@ -864,17 +864,17 @@ describe("honest states — the worksheet graded PDF", () => {
 
   it("Not attempted carries no deduction; struck work is apart; the rubric is not inside the note", () => {
     const c = renderPdf();
-    const q1 = Array.from(c.querySelectorAll(".lt-gp__q")).find((q) => text(q.querySelector(".lt-gp__qn")) === "1")!;
-    const stp = Array.from(q1.querySelectorAll(".lt-gp__stp"));
+    const q1 = Array.from(c.querySelectorAll(".lt-gp__q")).find((q) => q.getAttribute("data-q") === "1")!;
+    const stp = Array.from(q1.querySelectorAll(".lt-gp__srow"));
     const s4 = stp.find((s) => text(s.querySelector(".lt-gp__stepn")) === "Step 4")!;
     expect(text(s4.querySelector(".lt-gp__stbadge"))).toBe("Not attempted");
-    expect(s4.querySelector(".lt-gp__stmk")).toBeNull();
+    expect(text(s4.querySelector(".lt-gp__smk"))).toBe(""); // GRADED-SHEET-V2: the marks column stays empty — no deduction
     expect(text(s4)).not.toMatch(/incorrect|−/i);
     expect(text(q1.querySelector(".lt-gp__steps"))).not.toContain(STRUCK);
     expect(text(q1.querySelector('[data-testid="grade-withdrawn"] s'))).toBe(STRUCK);
     const rubric = q1.querySelector('[data-testid="grade-rubric"]')!;
     expect(text(rubric)).toContain(RUBRIC_HEADING);
-    const fb = q1.querySelector(".lt-gp__fb")!;
+    const fb = q1.querySelector(".lt-gp__notet")!;
     expect(text(fb)).toBe(NOTE);
     expect(text(fb)).not.toContain(RUBRIC_A);
     expect(fb.contains(rubric)).toBe(false);
@@ -897,28 +897,28 @@ describe("honest states — the Check & Improve graded PDF", () => {
 
   it("couldNotRead / unread option / mismatch each say the owner's words; none carries a mark (R3)", () => {
     const c = renderPdf();
-    const notes = Array.from(c.querySelectorAll(".lt-cigp__q--pending .lt-cigp__pendnote"));
-    const noteOf = (n: number) => notes.find((e) => text(e.closest(".lt-cigp__q")!.querySelector(".lt-cigp__qn")) === String(n));
+    const notes = Array.from(c.querySelectorAll(".lt-gp__q--pending .lt-gp__pendnote"));
+    const noteOf = (n: number) => notes.find((e) => e.closest(".lt-gp__q")!.getAttribute("data-q") === String(n));
     expect(notes).toHaveLength(KS_NOT_GRADED.length);
     for (const [n, state, copy] of KS_NOT_GRADED) {
       expect(noteOf(n)?.getAttribute("data-grade-state")).toBe(state);
       expect(text(noteOf(n))).toContain(copy);
     }
-    for (const n of notes) expect(text(n.closest(".lt-cigp__q")!.querySelector(".lt-cigp__qmk"))).toMatch(/^(pending|not marked)$/);
+    for (const n of notes) expect(text(n.closest(".lt-gp__q")!.querySelector(".lt-gp__qmk"))).toMatch(/^(pending|not marked)$/);
   });
 
   it("Not attempted carries no deduction; struck work is apart; the rubric is not inside the note", () => {
     const c = renderPdf();
-    const q1 = Array.from(c.querySelectorAll(".lt-cigp__q")).find((q) => text(q.querySelector(".lt-cigp__qn")) === "1")!;
-    const st = Array.from(q1.querySelectorAll(".lt-cigp__step"));
-    const s4 = st.find((s) => text(s.querySelector(".lt-cigp__stepn")) === "Step 4")!;
-    expect(text(s4.querySelector(".lt-cigp__stbadge"))).toBe("Not attempted");
-    expect(s4.querySelector(".lt-cigp__stmk")).toBeNull();
-    expect(text(q1.querySelector(".lt-cigp__steps"))).not.toContain(STRUCK);
+    const q1 = Array.from(c.querySelectorAll(".lt-gp__q")).find((q) => q.getAttribute("data-q") === "1")!;
+    const st = Array.from(q1.querySelectorAll(".lt-gp__srow"));
+    const s4 = st.find((s) => text(s.querySelector(".lt-gp__stepn")) === "Step 4")!;
+    expect(text(s4.querySelector(".lt-gp__stbadge"))).toBe("Not attempted");
+    expect(text(s4.querySelector(".lt-gp__smk"))).toBe(""); // GRADED-SHEET-V2: the marks column stays empty — no deduction
+    expect(text(q1.querySelector(".lt-gp__steps"))).not.toContain(STRUCK);
     expect(text(q1.querySelector('[data-testid="grade-withdrawn"] s'))).toBe(STRUCK);
     const rubric = q1.querySelector('[data-testid="grade-rubric"]')!;
     expect(text(rubric)).toContain(RUBRIC_HEADING);
-    const note = q1.querySelector(".lt-cigp__note")!;
+    const note = q1.querySelector(".lt-gp__note")!;
     expect(text(note)).toContain(NOTE);
     expect(text(note)).not.toContain(RUBRIC_A);
     expect(note.contains(rubric)).toBe(false);
@@ -992,7 +992,7 @@ describe("OR-LIVE L1 — two questions printed 'Q5' keep their OWN text (rendere
     expect(byId.get(`ci:${code}:q5#2`)).toBe(QS[1].text);
     // the graded sheet on screen (the PDF's props builder)
     fireEvent.click(screen.getByRole("button", { name: "Read on screen" }));
-    await waitFor(() => expect(document.querySelector(".lt-cigp")).not.toBeNull());
-    expect(Array.from(document.querySelectorAll(".lt-cigp__qtext")).map((e) => text(e))).toEqual([QS[0].text, QS[1].text]);
+    await waitFor(() => expect(document.querySelector(".lt-gp--ci")).not.toBeNull());
+    expect(Array.from(document.querySelectorAll(".lt-gp__qtext")).map((e) => text(e))).toEqual([QS[0].text, QS[1].text]);
   }, 45000);
 });

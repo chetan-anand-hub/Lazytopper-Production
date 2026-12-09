@@ -56,10 +56,10 @@ const step = (over: Partial<Record<string, unknown>> = {}) => ({
   ...over,
 });
 
-/** The verdict block only — the header mark pill renders the same "0 / 1" string, so a
- *  bare getByText would be ambiguous. */
+/** GRADED-SHEET-V2 — the objective answer row only (its verdict badge and its 0-or-full mark); the header mark pill
+ *  renders the same marks, so a bare getByText would be ambiguous. */
 function verdict(): string {
-  return document.querySelector(".lt-gp__bin")?.textContent ?? "";
+  return document.querySelector('[data-testid="gp-objective-row"]')?.textContent ?? "";
 }
 
 function paint(r: WorksheetQuestionGrade, marks: number) {
@@ -89,18 +89,37 @@ describe("WorksheetGradedPrintDoc — rendering 1: written response WITH steps",
     expect(screen.queryByText("Graded against the marking scheme.")).not.toBeInTheDocument();
   });
 
-  it("renders a FRACTIONAL step mark rather than rounding or throwing", () => {
+  it("renders a FRACTIONAL step mark in the marks column rather than rounding or throwing", () => {
     paint(
       {
         qNumber: 1,
         couldNotRead: false,
         totalMarks: 3,
         marksAwarded: 0.5,
-        annotatedSteps: [step({ marksAwarded: 0.5, marksDeducted: 0, status: "partial" })] as never,
+        annotatedSteps: [step({ marksAwarded: 0.5, marksDeducted: 0.5, status: "partial" })] as never,
       },
       3,
     );
-    expect(screen.getByText("+0.5")).toBeInTheDocument();
+    // GRADED-SHEET-V2 — a marks column per step: awarded / what the step could earn.
+    expect(document.querySelector(".lt-gp__smk")?.textContent).toBe("0.5/1");
+  });
+
+  it("GRADED-SHEET-V2 — 'Your answer' quoted, the examiner comment, a green 'Correct answer' on the lost step and its category", () => {
+    paint(
+      { qNumber: 1, couldNotRead: false, totalMarks: 3, marksAwarded: 1, annotatedSteps: [step(), step({ stepNumber: 2, status: "correct", marksAwarded: 1, marksDeducted: 0, mistakeType: null, correctedWorking: "should not print" })] as never },
+      3,
+    );
+    const rows = [...document.querySelectorAll(".lt-gp__srow")];
+    expect(rows).toHaveLength(2);
+    expect(rows[0].textContent).toContain("Your answer:");
+    expect(rows[0].textContent).toContain("“c = -3”");
+    expect(rows[0].querySelector('[data-testid="gp-correct-answer"]')?.textContent).toContain("Correct answer: c = +3");
+    expect(rows[0].querySelector(".lt-gp__sttag")?.textContent).toBe("Calculation slip");
+    expect(rows[0].querySelector(".lt-gp__smk")?.textContent).toBe("0/1");
+    // a full-mark step carries no "Correct answer" line and no category
+    expect(rows[1].querySelector('[data-testid="gp-correct-answer"]')).toBeNull();
+    expect(rows[1].querySelector(".lt-gp__sttag")).toBeNull();
+    expect(screen.queryByText(/should not print/)).not.toBeInTheDocument();
   });
 });
 
@@ -116,7 +135,7 @@ describe("WorksheetGradedPrintDoc — rendering 2: objective, NO working uploade
   it("shows a binary verdict", () => {
     paint(bare, 1);
     expect(verdict()).toContain("Not correct");
-    expect(verdict()).toContain("0 / 1");
+    expect(verdict()).toContain("0/1");
   });
 
   it("shows NO step block and NO placeholder implying working was expected", () => {
@@ -132,7 +151,7 @@ describe("WorksheetGradedPrintDoc — rendering 2: objective, NO working uploade
   it("marks a correct objective answer as correct", () => {
     paint({ ...bare, marksAwarded: 1 }, 1);
     expect(verdict()).toContain("Correct");
-    expect(verdict()).toContain("1 / 1");
+    expect(verdict()).toContain("1/1");
   });
 });
 
@@ -146,17 +165,25 @@ describe("WorksheetGradedPrintDoc — rendering 3: objective WITH uploaded worki
     annotatedSteps: [step()] as never,
   };
 
-  it("shows the diagnosis so the student learns what went wrong", () => {
+  it("shows the diagnosis so the student learns what went wrong (one step IS the answer row; its category kept)", () => {
     paint(withWork, 1);
-    expect(screen.getByText(/What went wrong in your working/)).toBeInTheDocument();
     expect(screen.getByText("c = -3")).toBeInTheDocument();
     expect(screen.getByText(/the equation gives \+3/)).toBeInTheDocument();
+    expect(verdict()).toContain("Calculation slip");
+    expect(verdict()).toContain("Correct answer: c = +3");
+  });
+
+  it("several working lines: the answer row, then 'What went wrong in your working' with no step marks", () => {
+    paint({ ...withWork, annotatedSteps: [step(), step({ stepNumber: 2, studentWork: "x = 2" })] as never }, 1);
+    expect(screen.getByText(/What went wrong in your working/)).toBeInTheDocument();
+    const diagMarks = [...document.querySelectorAll(".lt-gp__diag .lt-gp__smk")].map((e) => e.textContent);
+    expect(diagMarks).toEqual(["", ""]);
   });
 
   it("keeps the mark BINARY and never renders a per-step mark tally", () => {
     paint(withWork, 1);
     expect(verdict()).toContain("Not correct");
-    expect(verdict()).toContain("0 / 1");
+    expect(verdict()).toContain("0/1");
     // A step tally on a 1-marker is the precise thing CBSE does not award.
     expect(screen.queryByText("Step 1")).not.toBeInTheDocument();
     expect(screen.queryByText(/^\+0$/)).not.toBeInTheDocument();

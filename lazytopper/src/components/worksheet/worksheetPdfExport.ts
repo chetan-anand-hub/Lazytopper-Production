@@ -130,10 +130,16 @@ export async function svgsToImages(host: HTMLElement): Promise<void> {
 }
 
 /** Units a page cut must not split: a question line, an option, a step, a figure, a heading. Class names are the print
- *  document's own (.lt-wsp__*) plus the shared figure class (.lt-pfig__fig). A sheet with none of them (the Check & Improve graded
- *  sheet) has no atoms and is cut exactly as before; a graded worksheet / test sheet that has figures gets those figures kept whole.
+ *  document's own (.lt-wsp__*) plus the shared figure class (.lt-pfig__fig); the graded sheets' units are GRADED_ATOM_SELECTOR
+ *  below. A document with none of them is cut exactly as before (every page height).
  *  A heading is glued to the first line after it so it is never stranded at the foot of a page. */
 const ATOM_SELECTOR = ".lt-wsp__qtext, .lt-wsp__opts li, .lt-wsp__step, .lt-wsp__final, .lt-wsp__solhead, .lt-wsp__sechead, .lt-wsp__instr, .lt-wsp__titlerow, .lt-wsp__src, .lt-wsp__cta, .lt-pfig__fig";
+/** GRADED-SHEET-V2 - the graded sheet's own units (components/results/GradedSheetParts, both graded print docs). Before this the
+ *  graded sheets had no text atoms, so a page cut could run through a line of text (the clipped words at the foot of a long Full
+ *  Mock sheet's pages). Every unit is one short block: a summary row, a section-table row, a question header, an option, a step
+ *  row, a model-answer line, a note. A unit taller than a page still breaks inside it (planSlices' minimum page fill). */
+const GRADED_ATOM_SELECTOR =
+  ".lt-gp__hero, .lt-gp__secrow, .lt-gp__legend, .lt-gp__qsech, .lt-gp__qhead, .lt-gp__qtext, .lt-gp__opt, .lt-gp__srow, .lt-gp__model .lt-gp__blk, .lt-gp__step, .lt-gp__final, .lt-gp__note, .lt-gp__pendnote, .lt-gp__nosteps, .lt-gp__coach, .lt-gsp__h, .lt-gsp__row, .lt-gsp__note";
 
 export function collectPrintAtoms(host: HTMLElement): Span[] {
   const top0 = host.getBoundingClientRect().top;
@@ -141,7 +147,7 @@ export function collectPrintAtoms(host: HTMLElement): Span[] {
     const r = el.getBoundingClientRect();
     return { top: r.top - top0, bottom: r.bottom - top0 };
   };
-  const atoms: Span[] = Array.from(host.querySelectorAll(ATOM_SELECTOR)).map(span);
+  const atoms: Span[] = Array.from(host.querySelectorAll(`${ATOM_SELECTOR}, ${GRADED_ATOM_SELECTOR}`)).map(span);
   const glue = (head: Element, nextSel: string, within: Element | null) => {
     const next = within?.querySelector(nextSel);
     if (next) atoms.push({ top: span(head).top, bottom: span(next).bottom });
@@ -149,6 +155,10 @@ export function collectPrintAtoms(host: HTMLElement): Span[] {
   host.querySelectorAll(".lt-wsp__solhead").forEach((h) => glue(h, ".lt-wsp__step, .lt-wsp__final, .lt-pfig__fig", h.parentElement));
   host.querySelectorAll(".lt-wsp__qtext").forEach((t) => glue(t, ".lt-pfig__fig", t.parentElement)); // "in the figure…" stays with its figure
   host.querySelectorAll(".lt-wsp__sechead").forEach((h) => glue(h, ".lt-wsp__qtext, .lt-wsp__solhead", h.nextElementSibling));
+  // GRADED-SHEET-V2: a question's header never sits alone at a page foot (it keeps the first line of its question with it),
+  // and a section heading keeps its first question header.
+  host.querySelectorAll(".lt-gp__qhead").forEach((h) => glue(h, ".lt-gp__qtext, .lt-gp__srow, .lt-gp__pendnote", h.parentElement));
+  host.querySelectorAll(".lt-gp__qsech").forEach((h) => glue(h, ".lt-gp__qhead", h.parentElement));
   return atoms;
 }
 

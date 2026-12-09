@@ -133,6 +133,10 @@ export const UNTYPED_MARKS_LABEL = "Marks lost, reason not recorded";
  *  working has nothing to diagnose; say so instead of "reason not recorded". Display copy only. */
 export const OPTION_ONLY_LABEL = "Option only \u2014 no working to diagnose";
 
+/** GRADED-SHEET-V2 (owner ruling 8 Dec 2026) - the per-question tag on the graded sheet for a wrong MCQ /
+ *  Assertion-Reason pick with no working: what happened, never "reason not recorded". Display copy only. */
+export const WRONG_OPTION_LABEL = "Wrong option chosen";
+
 /* ── honest states (PR-2 B8 + owner addendum 2026-10-05) — the owner's words, verbatim ── */
 
 /** couldNotRead — the answer was not graded. */

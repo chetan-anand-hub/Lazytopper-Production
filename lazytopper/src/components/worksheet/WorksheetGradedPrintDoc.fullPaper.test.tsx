@@ -49,9 +49,7 @@ function paint(response: WorksheetGradeResponse, kindLabel?: string) {
   );
 }
 const heroText = () => document.querySelector(".lt-gp__scoren")?.textContent ?? "";
-const pillOf = (q: number) =>
-  Array.from(document.querySelectorAll(".lt-gp__q")).find((el) => el.querySelector(".lt-gp__qn")?.textContent === String(q))?.querySelector(".lt-gp__qmk")
-    ?.textContent;
+const pillOf = (q: number) => document.querySelector(`.lt-gp__q[data-q="${q}"] .lt-gp__qmk`)?.textContent;
 
 describe("graded sheet - full-paper totals (TS-BOARDSCORE-1)", () => {
   it("the full-paper kinds are Full Mock and Chapter Test only", () => {
