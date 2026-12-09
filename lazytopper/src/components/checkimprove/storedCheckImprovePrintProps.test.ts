@@ -56,4 +56,18 @@ describe("storedCheckImprovePrintProps", () => {
     expect(at).toBeGreaterThan(0);
     expect(page.slice(at, at + 600)).toContain("storedCheckImprovePrintProps({ code: reopen.id, name: reopen.title, response: reopenResponse, questionTexts: reopenTexts })");
   });
+
+  it("IQ-RESULTS-3: a product label and a hidden code for Important Questions; absent -> the Answer Checker's sheet, unchanged", () => {
+    const iq = storedCheckImprovePrintProps({
+      code: "IQ-M-FA5F453F", name: "Real Numbers · Important question", response: resp([q(1, 2, 2)]), questionTexts: ["Q"],
+      productLabel: "Important Questions", showCode: false,
+    })!;
+    expect(iq.metaLine).toBe("Important Questions · 2 marks");
+    expect(iq.productLabel).toBe("Important Questions");
+    expect(iq.showCode).toBe(false);
+    const ac = storedCheckImprovePrintProps({ code: "CI-1", name: "Paper", response: resp([q(1, 2, 2)]), questionTexts: ["Q"] })!;
+    expect(ac.metaLine).toBe("Answer Checker · 2 marks");
+    expect("productLabel" in ac).toBe(false);
+    expect("showCode" in ac).toBe(false);
+  });
 });

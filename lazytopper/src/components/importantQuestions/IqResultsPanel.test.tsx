@@ -200,7 +200,12 @@ describe("IqResultsPanel", () => {
     // ResultsScorecard (the stored Answer Checker card): title, the marks, and its graded-sheet action.
     const card = await screen.findByRole("dialog", { name: "Session scorecard" }, { timeout: 10000 });
     expect(card.textContent).toContain("Prove that √2 is irrational.");
-    expect(card.textContent).toContain("IQ-M-");
+    // IQ-RESULTS-3 - the student-facing line, never the internal id; the step-by-step result on screen.
+    expect(card.textContent).toContain("Real Numbers · Important question · 3 marks · graded");
+    expect(card.textContent).not.toContain("IQ-M-");
+    expect(card.textContent).toContain("Your graded answers");
+    expect(card.textContent).toContain("Your answer");
+    expect(card.textContent).toContain("Your working, step by step");
     expect(card.textContent).toContain("Download graded solution (PDF)");
     fireEvent.keyDown(window, { key: "Escape" });
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "Session scorecard" })).toBeNull());
@@ -216,7 +221,10 @@ describe("IqResultsPanel", () => {
     const props = pdfCalls.props[0] as { code: string; name: string; metaLine: string; questions: Array<{ questionText: string; marksAwarded: number; totalMarks: number }>; gradedMarksAwarded: number; gradedMarksTotal: number };
     expect(props.code).toMatch(/^IQ-M-[0-9A-F]{8}$/);
     expect(props.name).toBe("Real Numbers · Important question");
-    expect(props.metaLine).toBe("Answer Checker · 3 marks");
+    // IQ-RESULTS-3 - an Important Questions sheet: its own product name, no internal id in the header.
+    expect(props.metaLine).toBe("Important Questions · 3 marks");
+    expect((props as unknown as { productLabel?: string }).productLabel).toBe("Important Questions");
+    expect((props as unknown as { showCode?: boolean }).showCode).toBe(false);
     expect(props.questions).toHaveLength(1);
     expect(props.questions[0].questionText).toBe("Prove that √2 is irrational.");
     expect(props.questions[0].marksAwarded).toBe(2);
