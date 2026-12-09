@@ -20,7 +20,7 @@ import type { Page } from "@playwright/test";
 
 import { routeGradeWorksheet, trialPacksMine } from "./support/gradeWorksheet";
 import { KNOWN_UNRECORDED_API, expectGradedResult, submitPaper, uploadAndGrade } from "./support/paperJourney";
-import { readPdf } from "./support/pdfFile";
+import { readPdf, readPdfText } from "./support/pdfFile";
 import { expect, routeApi, signInThroughLogin, test } from "./support/signedIn";
 
 const HONEST = "Couldn't make the PDF on this device. Please try again or use a laptop.";
@@ -42,26 +42,6 @@ async function watchText(page: Page, selector: string): Promise<void> {
 }
 const seenTexts = (page: Page) => page.evaluate(() => (window as unknown as { __seen: string[] }).__seen);
 
-/** Decode a page image (a JPEG, or a PDF-LIGHT-1 palette page as PNG) in the page; the share of sampled pixels that are not white. */
-const inkShare = (page: Page, b64: string, mime = "image/jpeg") =>
-  page.evaluate(async ([data, type]) => {
-    const img = new Image();
-    img.src = `data:${type};base64,${data}`;
-    await img.decode();
-    const c = document.createElement("canvas");
-    c.width = img.naturalWidth;
-    c.height = img.naturalHeight;
-    const ctx = c.getContext("2d")!;
-    ctx.drawImage(img, 0, 0);
-    const d = ctx.getImageData(0, 0, c.width, c.height).data;
-    let ink = 0;
-    let n = 0;
-    for (let k = 0; k < d.length; k += 4 * 11) {
-      n += 1;
-      if (d[k] < 235 || d[k + 1] < 235 || d[k + 2] < 235) ink += 1;
-    }
-    return ink / n;
-  }, [b64, mime] as const);
 
 test("signed in: Full Mock graded sheet - progress page X of N, every page has ink; a refused canvas shows the honest line", async ({ page, student, net, pageErrors }) => {
   test.setTimeout(180_000);
@@ -97,14 +77,14 @@ test("signed in: Full Mock graded sheet - progress page X of N, every page has i
     expect(labels.length, "the button showed the progress").toBeGreaterThan(0);
     expect(labels).toContain(`Making your PDF… page 1 of ${total}`);
     expect(labels).toContain(`Making your PDF… page ${total} of ${total}`);
+    // PDF-TEXT-1: the graded sheet is a real-text PDF - every page's body carries text (selectable, in embedded fonts)
     const { pages, jpegs } = readPdf(file);
-    const bodies = jpegs.filter((j) => j.width >= 1000);
     expect(pages).toBe(total);
-    expect(bodies).toHaveLength(pages);
-    const ink: number[] = [];
-    for (const b of bodies) ink.push(await inkShare(page, b.b64, b.mime));
-    console.log(`[pdf-feedback] Full Mock graded sheet: ${pages} pages, progress "page 1..${total} of ${total}", ink per page ${ink.map((x) => x.toFixed(4)).join(" ")}`);
-    for (const [i, x] of ink.entries()) expect(x, `page ${i + 1} body is blank`).toBeGreaterThan(0.002);
+    expect(jpegs.filter((j) => j.width >= 1500 && j.height >= 1000), "no page pictures (a real-text PDF)").toHaveLength(0);
+    const text = await readPdfText(file);
+    expect(text.pages).toHaveLength(pages);
+    console.log(`[pdf-feedback] Full Mock graded sheet: ${file.length} B, ${pages} pages, progress "page 1..${total} of ${total}", body text runs per page ${text.pages.map((p) => p.bodyItems).join(" ")}`);
+    for (const [i, p] of text.pages.entries()) expect(p.bodyItems, `page ${i + 1} body is blank`).toBeGreaterThan(0);
     await expect(sheetButton).toHaveText(/Graded sheet/);
     await expect(sheetButton).toBeEnabled();
   });

@@ -19,7 +19,7 @@ import type { Page } from "@playwright/test";
 
 import { trialPacksMine } from "./support/gradeWorksheet";
 import { KNOWN_UNRECORDED_API } from "./support/paperJourney";
-import { readPdf } from "./support/pdfFile";
+import { readPdf, readPdfText } from "./support/pdfFile";
 import { expect, routeApi, signInThroughLogin, test, type TestStudent } from "./support/signedIn";
 
 test.beforeEach(({}, testInfo) => {
@@ -85,26 +85,6 @@ async function dismissGuides(page: Page) {
   if (await gotIt.waitFor({ state: "visible", timeout: 2_000 }).then(() => true, () => false)) await gotIt.click();
 }
 
-/** Decode a page image (a JPEG, or a PDF-LIGHT-1 palette page as PNG) in the page; the share of sampled pixels that are not white. */
-const inkShare = (page: Page, b64: string, mime = "image/jpeg") =>
-  page.evaluate(async ([data, type]) => {
-    const img = new Image();
-    img.src = `data:${type};base64,${data}`;
-    await img.decode();
-    const c = document.createElement("canvas");
-    c.width = img.naturalWidth;
-    c.height = img.naturalHeight;
-    const ctx = c.getContext("2d")!;
-    ctx.drawImage(img, 0, 0);
-    const d = ctx.getImageData(0, 0, c.width, c.height).data;
-    let ink = 0;
-    let n = 0;
-    for (let k = 0; k < d.length; k += 4 * 11) {
-      n += 1;
-      if (d[k] < 235 || d[k + 1] < 235 || d[k + 2] < 235) ink += 1;
-    }
-    return ink / n;
-  }, [b64, mime] as const);
 
 async function expectRealPdf(page: Page, click: () => Promise<void>, what: string, filename: string) {
   const download = page.waitForEvent("download", { timeout: 120_000 });
@@ -114,15 +94,17 @@ async function expectRealPdf(page: Page, click: () => Promise<void>, what: strin
   expect(dl.suggestedFilename(), `${what}: the file name`).toBe(filename);
   const file = readFileSync((await dl.path())!);
   expect(file.subarray(0, 5).toString("latin1"), `${what}: a PDF`).toBe("%PDF-");
+  // PDF-TEXT-1: a real-text PDF - every page carries body text (selectable, in embedded fonts), no page pictures
   const { pages, jpegs } = readPdf(file);
-  const bodies = jpegs.filter((j) => j.width >= 1000);
   expect(pages, `${what}: at least one page`).toBeGreaterThan(0);
-  expect(bodies).toHaveLength(pages);
-  for (const [i, b] of bodies.entries()) expect(await inkShare(page, b.b64, b.mime), `${what}: page ${i + 1} has ink`).toBeGreaterThan(0.002);
-  // IQ-RESULTS-3 - the sheet's header is part of the page image (the print doc, unit-tested in
-  // CheckImproveGradedPrintDoc.header.test.tsx); keep page 1 as evidence when IQ2_SHOTS is set.
+  expect(jpegs.filter((j) => j.width >= 1500 && j.height >= 1000), `${what}: no page pictures`).toHaveLength(0);
+  const text = await readPdfText(file);
+  expect(text.pages).toHaveLength(pages);
+  for (const [i, p] of text.pages.entries()) expect(p.bodyItems, `${what}: page ${i + 1} has text`).toBeGreaterThan(0);
+  // IQ-RESULTS-3 - the sheet's header is on page 1 (the print doc, unit-tested in CheckImproveGradedPrintDoc.header.test.tsx); keep
+  // the file as evidence when IQ2_SHOTS is set.
   const shots = process.env.IQ2_SHOTS;
-  if (shots && bodies[0]) writeFileSync(join(shots, `${filename.replace(/\.pdf$/, "")}-p1.jpg`), Buffer.from(bodies[0].b64, "base64"));
+  if (shots) writeFileSync(join(shots, filename), file);
   return pages;
 }
 

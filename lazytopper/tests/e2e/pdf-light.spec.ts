@@ -102,8 +102,10 @@ async function openHarness(page: Page) {
   await expect(page.getByTestId("gs-status")).toHaveText("ready", { timeout: 120_000 });
 }
 
-/** Print one surface (with `css` on the page) and read the downloaded file back. */
-async function printSheet(page: Page, name: string, css: string | null = null, variant = "") {
+/** Print one surface (with `css` on the page) and read the downloaded file back. PDF-TEXT-1: graded sheets are real-text PDFs by
+ *  default now; this spec guards the palette RASTER, which stays as the text path's fallback, so it asks for it ("raster"; the
+ *  "tail-off" control is a raster too). The text path's own guards are tests/e2e/pdf-text.spec.ts. */
+async function printSheet(page: Page, name: string, css: string | null = null, variant = "raster") {
   await page.evaluate((c) => (window as unknown as Harness).__gs.setCss(c), css);
   const download = page.waitForEvent("download", { timeout: 170_000 });
   const result = await page.evaluate(([n, v]) => (window as unknown as Harness).__gs.pdf(n, v), [name, variant] as const);
@@ -194,12 +196,12 @@ test("last page: a SHORT closing tail that crosses the cut is glued to the last 
     // last ink (the last box's own padding/border + the sheet's) stays under TAIL_GLUE_MAX_CSS, so it is GLUED, not left off
     const room = (SLICE_PX - own.bodies[0].height) / 2;
     const css = `.lt-gp { padding-top: ${Math.floor(room - 6)}px; padding-bottom: 10px; border-bottom: 2px solid #c9d1dc; }`;
-    for (const variant of ["", "tail-off"]) {
+    for (const variant of ["raster", "tail-off"]) {
       const { pages, bodies } = await printSheet(page, name, css, variant);
       const last = measurePage(bodies[bodies.length - 1]);
-      console.log(`[pdf-light] ${name} short tail${variant ? " (CONTROL, fix off)" : ""}: ${pages} pages, last page text rows ${last.textRows}`);
+      console.log(`[pdf-light] ${name} short tail${variant === "tail-off" ? " (CONTROL, fix off)" : ""}: ${pages} pages, last page text rows ${last.textRows}`);
       expect(pages, `${name}: the tail crossed the cut`).toBe(2);
-      if (variant) expect(last.textRows, `${name}: the control's last page is the bare tail`).toBeLessThan(10);
+      if (variant === "tail-off") expect(last.textRows, `${name}: the control's last page is the bare tail`).toBeLessThan(10);
       else expect(last.textRows, `${name}: the tail travelled with its last block`).toBeGreaterThanOrEqual(10);
     }
   }

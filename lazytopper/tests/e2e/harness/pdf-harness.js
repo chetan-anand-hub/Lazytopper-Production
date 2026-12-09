@@ -132,7 +132,10 @@ window.__pdf = {
   measureSheet,
   markerColour,
   MARKER_BAR,
-  gradedSheet: (n) => settle(() => exportGradedWorksheetPdf({ ...longSheet(n), onProgress })),
+  // PDF-TEXT-1: graded sheets are real-text PDFs by default; the band proofs below are about the palette RASTER (the text path's
+  // fallback), so `gradedSheet` asks for it. `gradedSheetText` is the shipped default (text) for the same long sheet.
+  gradedSheet: (n) => settle(() => exportGradedWorksheetPdf({ ...longSheet(n), onProgress, render: "raster" })),
+  gradedSheetText: (n) => settle(() => exportGradedWorksheetPdf({ ...longSheet(n), onProgress })),
   markerDoc: (n, blockH) => settle(() => renderElementToPdf(h(MarkerDoc, { n, blockH }), "markers.pdf", { onProgress })),
   sets: (n, perSet) =>
     settle(() => {
@@ -145,7 +148,7 @@ window.__pdf = {
       return exportWorksheetSetsPdf(sets, "answers", { filename: "sets.pdf", rasterScale: 2 });
     }),
   /** CONTROL (PDF-FEEDBACK-2): the same 38-question sheet with banding OFF - one canvas for the whole body, as before #1957. */
-  gradedSheetBandingOff: (n) => settle(() => exportGradedBandingOff({ ...longSheet(n), onProgress })),
+  gradedSheetBandingOff: (n) => settle(() => exportGradedBandingOff({ ...longSheet(n), onProgress, render: "raster" })),
   /** A pack file of `n` marker sets, each `perSet` blocks of `blockH` px; set s uses colours s*perSet .. s*perSet+perSet-1. */
   markerSets: (n, perSet, blockH) =>
     settle(() => {

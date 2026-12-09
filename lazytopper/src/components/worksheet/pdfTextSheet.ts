@@ -271,7 +271,7 @@ export interface DisplayList {
   hostHeight: number;
   /** Why the sheet should go to the raster path instead (null: the text path can do it). */
   refusal: string | null;
-  stats: { lines: number; unfitLines: number; islands: number; islandShare: number; chars: number; drawnChars: number; reasons: Record<string, number>; largest: string[] };
+  stats: { lines: number; unfitLines: number; islands: number; islandShare: number; chars: number; drawnChars: number; reasons: Record<string, number>; largest: string[]; unfit: string[] };
 }
 
 interface Ctx {
@@ -403,6 +403,7 @@ export function buildDisplayList(host: HTMLElement, opts: BuildOptions): Display
   };
   let lines = 0;
   let unfitLines = 0;
+  const unfitSamples: string[] = [];
   let chars = 0;
   let drawnChars = 0;
   let islandArea = 0;
@@ -509,6 +510,7 @@ export function buildDisplayList(host: HTMLElement, opts: BuildOptions): Display
       const ink = line.reduce((s, p) => s + inkCount(text.slice(p.start, p.end)), 0);
       const lineIsland = (why: string) => {
         unfitLines += 1;
+        if (unfitSamples.length < 3) unfitSamples.push(`${why}: ${str.slice(0, 60)}`);
         addIsland(node.parentElement ?? host, why, { x: box.x - 1, y: box.y, w: box.w + 2, h: box.h }, "crop");
         drawnChars += ink;
       };
@@ -675,7 +677,7 @@ export function buildDisplayList(host: HTMLElement, opts: BuildOptions): Display
     .sort((a, b) => b.box.w * b.box.h - a.box.w * a.box.h)
     .slice(0, 3)
     .map((i) => `${i.why} ${Math.round(i.box.x)},${Math.round(i.box.y)} ${Math.round(i.box.w)}x${Math.round(i.box.h)}`);
-  return { items, hostWidth, hostHeight, refusal, stats: { lines, unfitLines, islands, islandShare, chars, drawnChars, reasons, largest } };
+  return { items, hostWidth, hostHeight, refusal, stats: { lines, unfitLines, islands, islandShare, chars, drawnChars, reasons, largest, unfit: unfitSamples } };
 }
 
 /** Characters that print (the collapsible white space excluded): the unit of the text-coverage check. */
@@ -778,13 +780,19 @@ export const PICTURE_JPEG_QUALITY = 0.92;
  */
 async function encodeCanvas(c: HTMLCanvasElement, alias: string, opaque: boolean, pause: () => Promise<void>, photo = false): Promise<NonNullable<Island["image"]>> {
   const ctx = c.getContext("2d");
-  if (opaque && ctx && canDeflate()) {
-    const px = ctx.getImageData(0, 0, c.width, c.height).data;
+  if (!ctx) throw new Error("pdf_text_canvas_refused");
+  // every island canvas was painted opaque before its picture went on: a transparent read-back is a refused canvas (a device out of
+  // canvas memory, a blocked read-back), never a picture - the text path stops and the raster path (with its own guard) takes over
+  const probe = ctx.getImageData(0, 0, c.width, c.height).data;
+  for (let o = 3; o < probe.length; o += 4 * 97) if (probe[o] === 0) throw new Error("pdf_text_canvas_refused");
+  if (opaque && canDeflate()) {
+    const px = probe;
     const page = await quantizePageAsync(px, c.width, c.height, pause);
     if (typeof page !== "string") return { data: packIndexedImage(page, await deflate(page.indices)), format: INDEXED_FORMAT, alias };
   }
-  if (photo) return { data: c.toDataURL("image/jpeg", PICTURE_JPEG_QUALITY), format: "JPEG", alias };
-  return { data: c.toDataURL("image/png"), format: "PNG", alias };
+  const url = photo ? c.toDataURL("image/jpeg", PICTURE_JPEG_QUALITY) : c.toDataURL("image/png");
+  if (!url.startsWith("data:image/")) throw new Error("pdf_text_canvas_refused");
+  return { data: url, format: photo ? "JPEG" : "PNG", alias };
 }
 
 /**

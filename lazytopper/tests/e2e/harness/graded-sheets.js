@@ -6,6 +6,8 @@ import "/src/styles.css";
 import "/src/components/grading/gradeProgress.css";
 import * as Light from "/src/components/worksheet/worksheetPdfExport.ts";
 import * as TailOff from "/src/components/worksheet/worksheetPdfExport.ts?tail=off";
+// PDF-TEXT-1: `?text=off` (tests/e2e/pdf-text.spec.ts's Vite plugin) is the module built with VITE_PDF_TEXT_DISABLED=1 (the switch).
+import * as TextOff from "/src/components/worksheet/worksheetPdfExport.ts?text=off";
 import { storedCheckImprovePrintProps } from "/src/components/checkimprove/CheckImproveGradedPrintDoc.tsx";
 import { buildQuickPracticeGradedSheet } from "/src/services/quickPracticeGradedSheet.ts";
 import { singleCheckToWorksheetResponse } from "/src/services/checkImproveGradeService.ts";
@@ -69,10 +71,11 @@ window.__gs = {
     }
   },
   /** Print one surface's sheet. `variant`: "tail-off" uses the control module (raster); "raster" forces the PDF-LIGHT-1 palette
-   *  raster (PDF-TEXT-1's fallback); "tail-off-text" is the control module on the text path; "" is the shipped default (text). */
+   *  raster (PDF-TEXT-1's fallback); "tail-off-text" is the control module on the text path; "text-off" is the module built with
+   *  the PDF-TEXT-1 switch on; "" is the shipped default (text). */
   async pdf(name, variant = "") {
     const { kind, props } = sheets[name]();
-    const mod = variant.startsWith("tail-off") ? TailOff : Light;
+    const mod = variant.startsWith("tail-off") ? TailOff : variant === "text-off" ? TextOff : Light;
     const render = variant === "raster" || variant === "tail-off" ? "raster" : undefined;
     try {
       const t0 = performance.now();
