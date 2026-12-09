@@ -220,14 +220,14 @@
 .lt-tsc-tile__d {
   max-width: 100%;
   margin-top: 2px;
-  padding: 0 3px; /* no border: "Standard" must fit a 360 px phone's five-a-row tile whole */
+  padding: 0 2px; /* no border: "Standard" must fit a 360 px phone's five-a-row tile whole */
   border-radius: 6px;
   background: #e8edf5;
   color: #28365a;
-  font-size: 10px;
+  font-size: 9.5px;
   line-height: 14px;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -240,8 +240,14 @@
   background: #fff1d6;
   color: #6b4500;
 }
+/* A labelled grid gives each tile the most width it can: a tighter gap, no side padding, so "Standard" fits whole in a five-a-row
+   tile on a 360 px phone even in a wide system font (measured in CI: DejaVu Sans; tests/e2e/ts-difficulty.spec.ts). */
+.lt-tsc-tiles--diff {
+  gap: 6px 4px;
+}
 .lt-tsc-tiles--diff .lt-tsc-tile {
   min-height: 64px;
+  padding: 4px 0;
 }
 .lt-tsc-diffnote {
   margin: 10px 0 0;
