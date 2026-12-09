@@ -61,6 +61,13 @@ const CALL_COST_REAL = 396000;
 
 function lenientExtract(text) { try { return JSON.parse(text); } catch { return null; } }
 
+/** GRADER-HALFMARK-1: run fn with one env var set (a per-call kill switch), restoring it after. */
+async function withEnv(name, value, fn) {
+  const old = process.env[name];
+  process.env[name] = value;
+  try { return await fn(); } finally { if (old === undefined) delete process.env[name]; else process.env[name] = old; }
+}
+
 /** The surface's request (a deep copy) and its target question. */
 function surfaceRequest(s, mutateTarget) {
   const job = PLAN[s.job];
@@ -135,7 +142,7 @@ async function drive(s, { mutateTarget, targetSteps, otherSteps, acceptsV2 = fal
 }
 
 // GRADER-BALANCE-1: the balancing suite (balancing.surfaces.suite.cjs) drives the SAME surfaces the same way.
-module.exports = { SURFACES, drive };
+module.exports = { SURFACES, drive, withEnv };
 // GRADER-TYPE-1 (owner rulings R1-R2, 22 Nov 2026): the same nine surfaces, the type-1 fixtures. Required AFTER the export above
 // (type1.surfaces.suite.cjs imports { SURFACES, drive } from this file), so it runs wherever this suite runs.
 require('./type1.surfaces.suite.cjs');
@@ -318,10 +325,16 @@ for (const s of SURFACES) {
     assert.equal(both.result.marksAwarded, both.targetMarks - 1, s.id + ': −1');
     assert.equal(etLost(both.result), 1);
     // a 1-mark answer with both → −½ only
+    // GRADER-HALFMARK-1 R1 (owner ruling 9 Dec 2026): a 1-mark question is 0 or 1 — a right answer with only format slips
+    // is 1; the slip stays typed (Mistake Intelligence). Trunk's ½ (the cap) under GRADER_HALFMARK_1M_DISABLED=1.
     const one = await drive(s, { mutateTarget: (q) => { vol(q); q.marks = 1; }, targetSteps: oneMarkUnit });
     assert.equal(one.targetMarks, 1);
-    assert.equal(one.result.marksAwarded, 0.5, s.id + ': ½ on a 1-mark answer');
-    assert.ok(one.result.annotatedSteps[0].teacherAnnotation.startsWith(R.unitComment('cm³')) && one.result.annotatedSteps[0].teacherAnnotation.includes(R.EXAM_TECHNIQUE_CAP_ANNOTATION), s.id + ': the unit comment stays; the cap is said');
+    assert.equal(one.result.marksAwarded, 1, s.id + ': a right 1-mark answer is 1, never ½');
+    assert.equal(one.result.annotatedSteps[0].mistakeType, 'presentation', s.id + ': the slip is still typed');
+    assert.ok(one.result.annotatedSteps[0].teacherAnnotation.endsWith(R.ONE_MARK_FULL_ANNOTATION) && !one.result.annotatedSteps[0].teacherAnnotation.includes(R.EXAM_TECHNIQUE_CAP_ANNOTATION), s.id + ': no ½ is claimed');
+    const oneOff = await withEnv('GRADER_HALFMARK_1M_DISABLED', '1', () => drive(s, { mutateTarget: (q) => { vol(q); q.marks = 1; }, targetSteps: oneMarkUnit }));
+    assert.equal(oneOff.result.marksAwarded, 0.5, s.id + ': kill switch — ½ on a 1-mark answer, as trunk');
+    assert.ok(oneOff.result.annotatedSteps[0].teacherAnnotation.startsWith(R.unitComment('cm³')) && oneOff.result.annotatedSteps[0].teacherAnnotation.includes(R.EXAM_TECHNIQUE_CAP_ANNOTATION), s.id + ': the unit comment stays; the cap is said');
     // content 0.5 and both → floor 0, never below
     const fl = await drive(s, { mutateTarget: (q) => { vol(q); q.marks = 3; }, targetSteps: floorSteps });
     assert.equal(fl.result.marksAwarded, 0, s.id + ': floor 0');
@@ -699,6 +712,14 @@ const carriesKey = (s) => {
   return Boolean(q) && 'finalAnswer' in q;
 };
 const modelSum = (id) => GC1[id].modelReply.reduce((a, st) => a + st.marksAwarded, 0);
+// GRADER-HALFMARK-1 R1 (owner ruling 9 Dec 2026): a WHOLE 1-mark question scores 0 or 1. These fixtures' model verdict is
+// "finalAnswerCorrect: false", so a ½ on a 1-mark fixture is 0 now; GRADER_HALFMARK_1M_DISABLED=1 restores trunk's ½.
+const R1_OFF = () => process.env.GRADER_HALFMARK_1M_DISABLED === '1';
+const r1Marks = (id, trunkMarks) => (!R1_OFF() && GC1[id].marks === 1 && trunkMarks > 0 && trunkMarks < 1 ? 0 : trunkMarks);
+// the steps of GC1-SIMPLIFY-ASKED under R1: the credited "correct" ½ is withheld (partial, 0, untyped), the loss stays typed
+const r1Steps = (id) => (r1Marks(id, GC1[id].expected.marksAwarded) !== GC1[id].expected.marksAwarded
+  ? GC1[id].expected.steps.map(([st, m, t]) => (m > 0 ? [st === 'correct' && !t ? 'partial' : 'incorrect', 0, t] : [st, m, t]))
+  : GC1[id].expected.steps);
 
 test('GRADER-CREDIT-1 §4a — which surfaces carry a stored key (the deterministic guard reaches exactly these; the prompt reaches all)', () => {
   const withKey = SURFACES.filter(carriesKey).map((s) => s.id).sort();
@@ -708,7 +729,7 @@ test('GRADER-CREDIT-1 §4a — which surfaces carry a stored key (the determinis
 for (const s of SURFACES) {
   test('GRADER-CREDIT-1 (A)+(B) — ' + s.id + ': both rulings reach THIS surface\'s prompt, each with the limits that tell the readings apart', async () => {
     const p = (await drive(s, { targetSteps: unitSteps })).calls[0].prompt;
-    assert.ok(p.includes(R.SEPARATE_VALUES_PROMPT), s.id + ': (A) shared credit');
+    assert.ok(p.includes(R.SEPARATE_VALUES_PROMPT_R1), s.id + ': (A) shared credit (GRADER-HALFMARK-1: never on a whole 1-mark question)');
     assert.ok(p.includes(R.EQUIVALENT_ANSWERS_PROMPT), s.id + ': (B) equivalent answers');
     // (A) the share — AND its limits: never a single indivisible result / a count (case law 12), never a wrong method
     assert.ok(p.includes('½ of a 1-mark point for one root of two') && p.includes('NEVER split a SINGLE indivisible result') && p.includes('earns NOTHING'), s.id);
@@ -747,7 +768,7 @@ for (const s of SURFACES) {
           assert.ok(!/simplif/i.test(r.result.teacherNote), s.id + ': the false note sentence goes');
           if (acceptsV2) assert.deepEqual(Object.values(r.result.marksLostByType).reduce((a, b) => a + b, 0), 0, s.id);
         } else {
-          assert.equal(r.result.marksAwarded, modelSum(id), s.id + ' ' + id + ': no key on this surface — the model decides, as on trunk');
+          assert.equal(r.result.marksAwarded, r1Marks(id, modelSum(id)), s.id + ' ' + id + ': no key on this surface — the model decides, as on trunk (a 1-mark ½ is 0 under GRADER-HALFMARK-1 R1)');
         }
       }
     }
@@ -756,8 +777,8 @@ for (const s of SURFACES) {
   test('GRADER-CREDIT-1 (B) — ' + s.id + ': a DEMANDED form or precision is enforced (lowest terms asked; "correct to two decimal places") — never given back; without the demand the same reply is', async () => {
     for (const id of ['GC1-SIMPLIFY-ASKED', 'GC1-DP-VIOLATED']) {
       const r = await drive(s, { mutateTarget: gcTarget(id), targetSteps: gcSteps(id), targetExtra: gcExtra(id), acceptsV2: true });
-      assert.equal(r.result.marksAwarded, GC1[id].expected.marksAwarded, s.id + ' ' + id);
-      assert.deepEqual(typesOf(r.result), GC1[id].expected.steps, s.id + ' ' + id);
+      assert.equal(r.result.marksAwarded, r1Marks(id, GC1[id].expected.marksAwarded), s.id + ' ' + id);
+      assert.deepEqual(typesOf(r.result), r1Steps(id), s.id + ' ' + id);
     }
     // CONTROL — the very same reply, the demand taken out of the question: given back where a key is sent
     const plain = GC1['GC1-DP-VIOLATED'].questionText.replace(' correct to two decimal places', '');

@@ -1626,8 +1626,9 @@ test('§C10.1 a mixed paper whose questions carry their OWN subject is graded un
   assert.equal(h.calls.length, 2, 'one Maths chunk (Q1, Q3) and one Science chunk (Q2)');
   const byQ = Object.fromEntries(h.calls.map((c, i) => [qNumsIn(h.prompt(i)).join(','), h.prompt(i)]));
   assert.deepEqual(Object.keys(byQ).sort(), ['1,3', '2']);
-  assert.ok(byQ['2'].includes(grading.subjectChecklistBody('science')), 'the Science question gets the Science checklist');
-  assert.ok(byQ['1,3'].includes(grading.subjectChecklistBody('maths')));
+  // GRADER-HALFMARK-1 R2: the rendered checklist is subjectChecklistBodyFor (the Science state-symbol sentence; Maths is trunk's)
+  assert.ok(byQ['2'].includes(grading.subjectChecklistBodyFor('science')), 'the Science question gets the Science checklist');
+  assert.ok(byQ['1,3'].includes(grading.subjectChecklistBodyFor('maths')) && grading.subjectChecklistBodyFor('maths') === grading.subjectChecklistBody('maths'));
   // CONTROL: the same questions WITHOUT per-question subjects are one group under the request's subject.
   const plain = harness({ reply: echoReply });
   await plain.sheet(sheet(qs.map(({ subject, ...q }) => q), { subject: 'Maths' }));
@@ -2024,6 +2025,7 @@ test('§MT1.1 MISSING-TYPE-1 — OBJECTIVE items are untouched: a wrong pick wit
    test:server:grading-core (package.json is outside the J0 lane). */
 require('./rulings.surfaces.suite.cjs');
 require('./balancing.surfaces.suite.cjs'); // GRADER-BALANCE-1 (owner ruling 5 Nov 2026): every surface
+require('./halfmark.surfaces.suite.cjs'); // GRADER-HALFMARK-1 (owner rulings R1 / R2, 9 Dec 2026): every surface
 
 /* ══ GRADER-FIX · TYPED LINES + EXAMINER-EQUIVALENT FORMS (owner-approved lane, 16 Oct 2026) ══ */
 
@@ -3548,7 +3550,9 @@ test('§GC1.5 ★ BLOCKING 1+2 — a wrong substitution, a rejected-root ½ and 
   const pres = nqr({ qNumber: 1, marks: 1, questionText: 'Find the probability that the card is a 2-digit number.', finalAnswer: '15/16' }, { addressesQuestion: 'yes', finalAnswerCorrect: false, annotatedSteps: [
     { description: 'Counts', studentWork: 'Total = 96, favourable = 90', status: 'correct', marksAvailable: 0.5, marksAwarded: 0.5, marksDeducted: 0, teacherAnnotation: '✓', mistakeType: null },
     { description: 'Probability', studentWork: 'P = 90/96 = 45/48', status: 'incorrect', marksAvailable: 0.5, marksAwarded: 0, marksDeducted: 0.5, teacherAnnotation: '× Simplify the fraction fully: 15/16.', mistakeType: 'presentation' }] }, { acceptsV2: true });
-  assert.equal(pres.marksAwarded, 0.5);
+  // GRADER-HALFMARK-1 R1 (owner ruling 9 Dec 2026): a WHOLE 1-mark question is 0 or 1 — the verdict says wrong, so 0 (the
+  // presentation loss is still never given back); trunk's ½ under GRADER_HALFMARK_1M_DISABLED=1.
+  assert.equal(pres.marksAwarded, process.env.GRADER_HALFMARK_1M_DISABLED === '1' ? 0.5 : 0);
 });
 
 test('§GC1.6 ★ BLOCKING 3 — FORM_DEMANDED recognises every way a form or a precision is demanded', () => {
@@ -3571,14 +3575,18 @@ test('§GC1.7 SHOULD-FIX 4+5 and the owner calls — multi-line keys and another
 });
 
 test('§GC1.8 SHOULD-FIX 6+7 — the 1-mark split is for NON-objective items only (objective stays 0/full); answer-only separable values share the final-answer mark', () => {
+  // GRADER-HALFMARK-1 R1 (owner ruling 9 Dec 2026) supersedes the 1-mark split for a WHOLE 1-mark question (0 or 1); a
+  // 1-mark PART still shares. Trunk's sentences under GRADER_HALFMARK_1M_DISABLED=1 (read at load: asserted in its suite).
   const p = require('./prompt.cjs').rulesText({ transport: 'typedOnly', hasAnyTyped: true, anyScheme: false, subjectMode: 'maths' });
-  assert.ok(p.includes('INCLUDING a 1-mark item or a 1-mark part of a case study that asks for two separable values') && p.includes('NEVER an OBJECTIVE item'), 'SEPARATE VALUES');
-  assert.ok(p.includes('EXCEPT a NON-objective 1-mark item or part that asks for TWO OR MORE SEPARABLE values') && p.includes('an OBJECTIVE item — MCQ, Assertion-Reason, or a 1-mark item with printed options — NEVER does'), 'FINAL ANSWER');
+  assert.ok(p.includes('INCLUDING a 1-mark PART of a case study or multi-part question that asks for two separable values') && p.includes('NEVER a WHOLE QUESTION worth 1 mark') && p.includes('NEVER an OBJECTIVE item'), 'SEPARATE VALUES');
+  assert.ok(p.includes('A WHOLE QUESTION WORTH 1 MARK — objective or not, typed or uploaded — scores 0 OR 1, NEVER ½') && p.includes('an OBJECTIVE item — MCQ, Assertion-Reason, or a 1-mark item with printed options — NEVER does'), 'FINAL ANSWER');
   assert.ok(p.includes('separable values in the FINAL ANSWER share the final-answer mark EVEN WITHOUT WORKING') && p.includes('"x = 4, 5" where the roots are 4 and −5'), 'answer only');
   // deterministic: a NON-objective 1-mark item keeps the model's ½; an OBJECTIVE 1-mark MCQ is 0 or full
   const half = nqr({ qNumber: 1, marks: 1, questionText: 'Write the zeroes of x² + x − 20.' }, { addressesQuestion: 'yes', finalAnswerCorrect: false, annotatedSteps: [
     { description: 'Zeroes', studentWork: 'x = 4, 5', status: 'partial', marksAvailable: 1, marksAwarded: 0.5, marksDeducted: 0.5, teacherAnnotation: '½ 4 is right; the other zero is −5.', mistakeType: 'calculation' }] }, { acceptsV2: true });
-  assert.equal(half.marksAwarded, 0.5, 'answer-only, non-objective: the share is kept');
+  assert.equal(half.marksAwarded, 0, 'GRADER-HALFMARK-1 R1: a whole 1-mark question, one of two zeroes right → 0, never ½');
+  assert.equal(half.annotatedSteps[0].mistakeType, 'calculation', 'the slip is still typed (Mistake Intelligence)');
+  assert.equal(half.marksLostByType.calculation, 1);
   const mcq = nqr({ qNumber: 1, marks: 1, objective: true, questionText: 'The zeroes of x² + x − 20 are (a) 4, 5 (b) 4, −5 (c) −4, 5 (d) −4, −5', options: ['4, 5', '4, −5', '−4, 5', '−4, −5'], correctOption: 'b' }, { addressesQuestion: 'yes', finalAnswerCorrect: false, annotatedSteps: [
     { description: 'Option', studentWork: '(a)', status: 'partial', marksAvailable: 1, marksAwarded: 0.5, marksDeducted: 0.5, teacherAnnotation: '½', mistakeType: null }] }, { acceptsV2: true });
   assert.ok(mcq.marksAwarded === 0 || mcq.marksAwarded === 1, 'objective invariant: never ½ (got ' + mcq.marksAwarded + ')');

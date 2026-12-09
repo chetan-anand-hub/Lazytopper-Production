@@ -974,7 +974,21 @@ const LOOK2_OFF = /^(1|true|yes)$/i.test(String(process.env.GRADING_SECOND_LOOK_
 // no-rewording clause), its type follows the MISTAKE TYPE ruler, NCERT level, S2 told apart. Rule TEXT only.
 //   PREVIOUS d5d0008055c1c8b7b04ef835db3d7c3bf10c43a0981238ad5c865859a8d261fb (default)
 const SCIFACT_OFF = process.env.GRADER_SCIFACT_1_DISABLED === '1';
-const NO_UPLOADS_CONTENTS_SHA256 = SCIFACT_OFF
+// GRADER-HALFMARK-1 (owner rulings 9 Dec 2026; trunk c701fd66 b62ba756… → b1675bca…): R1 rewrites two sentences of the ONE
+// rulebook (FINAL ANSWER and SEPARATE VALUES: a WHOLE 1-mark question scores 0 or 1, never ½), every subject and transport.
+// R2 (state symbols ½ on a Science question worth 2 marks or more) is NOT in this MATHS paper's prompt (a Maths-only request
+// keeps trunk's state-symbol sentences), so it moves no pin here; its own trunk pin is in grading/halfmark.surfaces.suite.cjs.
+// GRADER_HALFMARK_1M_DISABLED=1 restores the PREVIOUS (trunk c701fd66) shas below BYTE-FOR-BYTE, in all eight combinations
+// with the three older switches (measured 9 Dec 2026, every combination, with and without GRADER_STATESYM_DISABLED=1).
+const HALFMARK_1M_OFF = process.env.GRADER_HALFMARK_1M_DISABLED === '1';
+const R1_CONTENTS_SHA256 = SCIFACT_OFF
+  ? (process.env.GRADER_TYPE_1_DISABLED === '1'
+    ? (LOOK2_OFF ? '7e750d8fafe133e9483f259231eaea8ad0a437d08fdf4d5c5bc8564f8fb1fbed' : '49df95f6e96cdb6cf83a88875b2ad2a453d9e2d6c61b31b4e914fc41598aff61')
+    : (LOOK2_OFF ? '77375f5932d4c094ee441f4bcec0bc4120c628b26d8aa2114b257a39a189bf37' : '76314193a6eb3fbcab28b2ca8cf83ce05787a1a3c3c435afc5c104650c207a3c'))
+  : (process.env.GRADER_TYPE_1_DISABLED === '1'
+    ? (LOOK2_OFF ? '1aecd53b51961b2d12489300c9bc2d6d58fbfdd48116b63e934f4c7a4acc288a' : 'b214aace859611e35d7e6d41e666fac668cced745c8a9e854a3626e93223daad')
+    : (LOOK2_OFF ? 'd12f58cdc74fdbb1d44c40de578c81eaa2474baeb257dda0521d816a820557a2' : 'b1675bca39c547cde24a3fd91522a821616221c98ab6597e09e1b81643270889'));
+const NO_UPLOADS_CONTENTS_SHA256 = !HALFMARK_1M_OFF ? R1_CONTENTS_SHA256 : SCIFACT_OFF
   ? (process.env.GRADER_TYPE_1_DISABLED === '1'
     ? (LOOK2_OFF ? 'c9c7d082996e62ca538d48ff795b3b0d58713dbbc6b0fb62e56dd4e60eb48860' : '30cafe67f5b295207dab42af6f5b87669cf74f7553409e4408e5466944b346be')
     : (LOOK2_OFF ? '3c7f7797cf7f76dbeec275515c320bc2dff56b54a0fe46dee522e66d87503fa5' : 'd5d0008055c1c8b7b04ef835db3d7c3bf10c43a0981238ad5c865859a8d261fb'))
@@ -3751,14 +3765,25 @@ test('§DO.8 ★ review D1 on BOTH grade routes: an objective:false question in 
   const hc = buildRoute({ replies: [{ results: [{ qNumber: 1, ...raw }] }] });
   await hc.route.handleGradeWorksheet(WORKSHEET_REQ([{ qNumber: 1, marks: 1, questionText: DO_MCQ_Q1, objective: false }]), {});
   assert.ok([0, 1].includes(hc.body().results[0].marksAwarded), 'control clamped: ' + hc.body().results[0].marksAwarded);
-  for (const t of DO_REVIEW_D1) {
-    const hm = buildRoute({ replies: [{ results: [{ qNumber: 1, ...raw }] }] });
-    await hm.route.handleGradeWorksheet(WORKSHEET_REQ([{ qNumber: 1, marks: 1, questionText: t, objective: false }]), {});
-    assert.equal(hm.body().results[0].marksAwarded, 0.5, 'multi not clamped: ' + t.slice(0, 50));
-    const hs = buildRoute({ replies: [raw] });
-    await hs.route.handleCheckSolution({ question: t, subject: 'Maths', textAnswer: 'x' }, {});
-    assert.equal(hs.body().marksAwarded, 0.5, 'single not clamped: ' + t.slice(0, 50));
-  }
+  // GRADER-HALFMARK-1 R1 (owner ruling 9 Dec 2026) rounds a WHOLE 1-mark question's ½ by its verdict (here: none stated, the
+  // last step partial → 0). What this test proves — no OBJECTIVE upgrade — is read with R1's kill switch (the step-marked
+  // ½ survives) and, with R1 on, from the result's own `objective` flag and R1's 0.
+  const oldR1 = process.env.GRADER_HALFMARK_1M_DISABLED;
+  try {
+    for (const r1Off of [true, false]) {
+      if (r1Off) process.env.GRADER_HALFMARK_1M_DISABLED = '1'; else delete process.env.GRADER_HALFMARK_1M_DISABLED;
+      for (const t of DO_REVIEW_D1) {
+        const hm = buildRoute({ replies: [{ results: [{ qNumber: 1, ...raw }] }] });
+        await hm.route.handleGradeWorksheet(WORKSHEET_REQ([{ qNumber: 1, marks: 1, questionText: t, objective: false }]), {});
+        assert.equal(hm.body().results[0].marksAwarded, r1Off ? 0.5 : 0, 'multi not clamped: ' + t.slice(0, 50));
+        assert.ok(!hm.body().results[0].objective, 'multi: never objective');
+        const hs = buildRoute({ replies: [raw] });
+        await hs.route.handleCheckSolution({ question: t, subject: 'Maths', textAnswer: 'x' }, {});
+        assert.equal(hs.body().marksAwarded, r1Off ? 0.5 : 0, 'single not clamped: ' + t.slice(0, 50));
+        assert.ok(!hs.body().objective, 'single: never objective');
+      }
+    }
+  } finally { if (oldR1 === undefined) delete process.env.GRADER_HALFMARK_1M_DISABLED; else process.env.GRADER_HALFMARK_1M_DISABLED = oldR1; }
   // a 5-mark (a)/(b)/(c) question keeps its marks and step marking
   const r5 = { annotatedSteps: [{ description: 'Part (a)', studentWork: 'Tt', status: 'partial', marksAwarded: 3, marksDeducted: 2, teacherAnnotation: 'x', mistakeType: 'conceptual', correctedWorking: null }], addressesQuestion: 'yes', teacherNote: 'x' };
   const h5 = buildRoute({ replies: [{ results: [{ qNumber: 4, ...r5 }] }] });

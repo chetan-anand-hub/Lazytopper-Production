@@ -1652,6 +1652,12 @@ const PORTED = [
   ['WHAT THE ERROR REVEALS ABOUT THE STUDENT', 'systemPrompt cause-reasoning'],
 ];
 
+// GRADER-HALFMARK-1 R2 (owner ruling 9 Dec 2026) supersedes RULING 5 on a SCIENCE question worth 2 marks or more: missing
+// state symbols cost ½ once there. The Science checklist and the taxonomy say so; GRADER_STATESYM_DISABLED=1 restores RULING 5's text.
+const STATESYM_OFF = process.env.GRADER_STATESYM_DISABLED === '1';
+const SCI_STATESYM_NEEDLE = STATESYM_OFF ? 'state symbols are not required' : 'state symbols (s/l/g/aq) on the equations of an answer worth 2 marks or more — ½ once if absent; not on a 1-mark answer';
+const TAX_STATESYM_CLAUSE = STATESYM_OFF ? 'NEVER for missing state symbols' : 'MISSING STATE SYMBOLS on a chemical equation in a SCIENCE answer worth 2 MARKS OR MORE';
+
 test('§17.2 ★★★ THE LANE — a SCIENCE set on the STRUCTURED path is checked for balanced equations and state symbols', async () => {
   // ⚠ IMPOSSIBLE BEFORE THIS LANE, and the reason it exists: Worksheet, Chapter
   //   Test, Full Mock, Quick Practice and multi-question C&I graded Science with
@@ -1659,7 +1665,7 @@ test('§17.2 ★★★ THE LANE — a SCIENCE set on the STRUCTURED path is chec
   const b = await U_B_SCI();
   assert.ok(b.includes('balanced equations'), 'the structured prompt never asks for balanced equations');
   // RULING 5: state symbols are NOT required — the checklist says so instead of demanding them.
-  assert.ok(b.includes('state symbols are not required'), 'the structured prompt must say state symbols are not required');
+  assert.ok(b.includes(SCI_STATESYM_NEEDLE), 'the structured prompt must state the state-symbol rule (GRADER-HALFMARK-1 R2)');
   // A17 OWNER RULING 3: the check is the NCERT TERM, never the language (was "NCERT-standard language").
   assert.ok(b.includes('NCERT terminology'), 'the structured prompt never asks for NCERT terminology');
   assert.ok(!b.includes('NCERT-standard language'), 'A17 ruling 3: the language of an answer is never a check');
@@ -1690,7 +1696,7 @@ test('§17.4 the subject checklist reaches BOTH paths, for BOTH subjects', async
   const bSci = await U_B_SCI();
   // RULING 5: 'state symbols (s/l/g/aq)' (a demand) → 'state symbols are not required'.
   // A17 OWNER RULING 3: 'NCERT-standard language' → 'NCERT terminology' (the term, never the language).
-  for (const needle of ['terminology, balanced equations', 'state symbols are not required', 'NCERT terminology', 'diagrams labelled']) {
+  for (const needle of ['terminology, balanced equations', SCI_STATESYM_NEEDLE, 'NCERT terminology', 'diagrams labelled']) {
     assert.ok(aSci.includes(needle), 'SINGLE-QUESTION Science prompt lost: ' + needle);
     assert.ok(bSci.includes(needle), 'STRUCTURED Science prompt never states: ' + needle);
   }
@@ -1770,7 +1776,8 @@ test('§17.9 ★★★ CORRECTED CASE 2 — the THREE-WAY chemistry distinction,
     ['A CORRECT EQUATION LEFT UNBALANCED WITH NO COEFFICIENTS ATTEMPTED', 'presentation'],
     // RULING 5: missing state symbols are no longer a presentation fault — the presentation clause now
     // EXCLUDES them, and the old "balanced but missing state symbols ⇒ presentation" clause is gone.
-    ['NEVER for missing state symbols', 'presentation'],
+    // GRADER-HALFMARK-1 R2: on a 2-mark-or-more Science question missing state symbols ARE presentation (½ once).
+    [TAX_STATESYM_CLAUSE, 'presentation'],
   ];
   for (const [label, prompt] of [['SINGLE-QUESTION', await U_A_SCI()], ['STRUCTURED', await U_B_SCI()]]) {
     const tax = taxOf(prompt);

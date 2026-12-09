@@ -354,6 +354,72 @@ function subjectChecklistBody(mode) {
     '. Science: ' + SUBJECT_CHECKLIST_SCIENCE + '.';
 }
 
+/* ── GRADER-HALFMARK-1 (owner rulings, 9 Dec 2026) ─────────────────────────────────────────────────────────────
+   R1. "MCQs are always given either 1 or 0" — extended by the owner to ANY WHOLE QUESTION worth 1 mark (MCQ,
+       Assertion-Reason, or a typed / uploaded 1-mark question not flagged objective): 0 or FULL, never ½. The mark is
+       DETERMINISTIC (postprocess.cjs snapOneMarkQuestion); the two sentences below only stop the rulebook telling the
+       model the opposite (GRADER-CREDIT-1's "a NON-objective 1-mark item … shares that mark", which R1 supersedes for a
+       whole 1-mark QUESTION — a 1-mark PART of a case study still shares, unchanged). Every subject, every transport.
+   R2. "State symbol still counts for higher marks questions": missing state symbols on a chemical equation CBSE expects
+       cost ½ ONCE, typed presentation, on a SCIENCE question worth 2 MARKS OR MORE — never on a 1-mark question. This
+       supersedes ruling (5) above ("no deduction for missing state symbols") for those questions only. Rendered on
+       Science and mixed ('auto') requests; a Maths-only request keeps the trunk sentences byte-for-byte (prompt.cjs).
+   Kill switches, read at process start like GRADER_SCIFACT_1_DISABLED: GRADER_HALFMARK_1M_DISABLED=1 (R1: the
+   trunk sentences, and the postprocess snap off) and GRADER_STATESYM_DISABLED=1 (R2: the trunk sentences). With both
+   set, every request is byte-identical to trunk c701fd66 (pinned in routes/checkSolution.test.cjs §7.1). Each variant
+   is built by REPLACING one exact trunk sentence; a trunk sentence that has moved throws at load (never a silent
+   no-op). */
+const HALFMARK_1M_OFF = process.env.GRADER_HALFMARK_1M_DISABLED === '1';
+const STATESYM_OFF = process.env.GRADER_STATESYM_DISABLED === '1';
+function swapExact(text, from, to, label) {
+  const at = text.indexOf(from);
+  if (at < 0 || text.indexOf(from, at + 1) >= 0) throw new Error('GRADER-HALFMARK-1: trunk sentence not found exactly once in ' + label);
+  return text.slice(0, at) + to + text.slice(at + from.length);
+}
+
+const ONE_MARK_FINAL_ANSWER_TRUNK = 'so a wrong answer scores 0 for it (EXCEPT a NON-objective 1-mark item or part that asks for TWO OR MORE SEPARABLE values, which shares that mark — see SEPARATE VALUES; an OBJECTIVE item — MCQ, Assertion-Reason, or a 1-mark item with printed options — NEVER does: it is 0 or full on the option alone).';
+const ONE_MARK_FINAL_ANSWER_R1 = 'so a wrong answer scores 0 for it. ★ A WHOLE QUESTION WORTH 1 MARK — objective or not, typed or uploaded — scores 0 OR 1, NEVER ½ (owner ruling, 9 Dec 2026): 1 when its answer is right, 0 when it is not, and "finalAnswerCorrect" says which. A slip in it is still typed for the student\'s record. (Only a 1-mark PART of a case study or multi-part question that asks for TWO OR MORE SEPARABLE values shares its mark — see SEPARATE VALUES; an OBJECTIVE item — MCQ, Assertion-Reason, or a 1-mark item with printed options — NEVER does: it is 0 or full on the option alone.)';
+const ONE_MARK_SEPARATE_TRUNK = '   - WHICH ITEMS: any NON-objective item, INCLUDING a 1-mark item or a 1-mark part of a case study that asks for two separable values (½ each).';
+const ONE_MARK_SEPARATE_R1 = '   - WHICH ITEMS: any NON-objective item worth MORE than 1 mark, INCLUDING a 1-mark PART of a case study or multi-part question that asks for two separable values (½ each). NEVER a WHOLE QUESTION worth 1 mark (owner ruling, 9 Dec 2026): it scores 0 or 1 — every value it asks for right ⇒ 1, otherwise 0.';
+const FINAL_ANSWER_PROMPT_R1 = HALFMARK_1M_OFF ? FINAL_ANSWER_PROMPT
+  : swapExact(FINAL_ANSWER_PROMPT, ONE_MARK_FINAL_ANSWER_TRUNK, ONE_MARK_FINAL_ANSWER_R1, 'FINAL_ANSWER_PROMPT');
+const SEPARATE_VALUES_PROMPT_R1 = HALFMARK_1M_OFF ? SEPARATE_VALUES_PROMPT
+  : swapExact(SEPARATE_VALUES_PROMPT, ONE_MARK_SEPARATE_TRUNK, ONE_MARK_SEPARATE_R1, 'SEPARATE_VALUES_PROMPT');
+
+/** R2: the ONE comment a state-symbol deduction carries (U+2212 minus, U+00BD half). */
+const STATE_SYMBOLS_COMMENT = '−½: write the state symbols (s), (l), (g), (aq) in the equation.';
+const STATESYM_SWAPS = [
+  ['MISTAKE_TAXONOMY_PROMPT', ' ⚠ NEVER for missing state symbols (no deduction at all).',
+    ' MISSING STATE SYMBOLS on a chemical equation in a SCIENCE answer worth 2 MARKS OR MORE (−½ once per question; see PRESENTATION — STATE SYMBOLS) — never on a 1-mark question.'],
+  ['PRESENTATION_PROMPT', '   - STATE SYMBOLS (s/l/g/aq): NEVER deduct for their absence and never mention it as a fault.\n',
+    '   - STATE SYMBOLS (s/l/g/aq) — owner ruling, 9 Dec 2026: SCIENCE ONLY, and ONLY on a QUESTION worth 2 MARKS OR MORE (the question\'s own marks). Where the answer writes a chemical equation that CBSE expects — the question asks for a chemical equation, or its marking scheme has an equation point — and that equation is written WITHOUT state symbols (any species of it lacking one), deduct EXACTLY ½, ONCE per question however many equations lack them, typed "presentation" (the chemistry is right; the CBSE format is not), on the step that holds that equation — or on the scheme\'s own "state symbols" step where it has one — with that step\'s "teacherAnnotation" EXACTLY: ' + STATE_SYMBOLS_COMMENT + ' ⚠ NEVER on a 1-mark question; NEVER where the question did not ask for or expect an equation (a name, a type of reaction, a word answer); never on an equation the question itself prints; and an equation that HAS its state symbols loses nothing here. Missing state symbols are NEVER a balancing fault: they never change the balancing mark or its type (see CHEMICAL EQUATIONS).\n'],
+  ['SCIENCE_EQUATIONS_PROMPT', ' Missing state symbols cost nothing.',
+    ' Missing state symbols are NOT a balancing fault and never change this mark or its type: they are charged only under PRESENTATION — STATE SYMBOLS (½ once, on a question worth 2 marks or more).'],
+  ['SCIENCE_CASE_LAW_PROMPT', '         MISSING STATE SYMBOLS cost NOTHING — never a deduction and never a fault.\n',
+    '         MISSING STATE SYMBOLS are NOT a balancing fault (S4a / S4b are unchanged by them): on a SCIENCE question worth 2 MARKS OR MORE they cost ½ once, "presentation" (see PRESENTATION — STATE SYMBOLS); on a 1-mark question they cost nothing.\n'],
+  ['SUBJECT_CHECKLIST_SCIENCE', 'state symbols are not required',
+    'state symbols (s/l/g/aq) on the equations of an answer worth 2 marks or more — ½ once if absent; not on a 1-mark answer'],
+];
+const TRUNK_TEXT = { MISTAKE_TAXONOMY_PROMPT, PRESENTATION_PROMPT, SCIENCE_EQUATIONS_PROMPT, SCIENCE_CASE_LAW_PROMPT, SUBJECT_CHECKLIST_SCIENCE };
+// The R2 (Science / mixed request) texts; with GRADER_STATESYM_DISABLED=1 each is the trunk text itself.
+const STATESYM_TEXT = Object.freeze(Object.fromEntries(STATESYM_SWAPS.map(([k, from, to]) =>
+  [k, STATESYM_OFF ? TRUNK_TEXT[k] : swapExact(TRUNK_TEXT[k], from, to, k)])));
+/** The text of one R2-affected rule for a request's subject mode: Maths-only keeps the trunk sentence. */
+function stateSymbolsText(key, subjectMode) {
+  return subjectMode === 'maths' ? TRUNK_TEXT[key] : STATESYM_TEXT[key];
+}
+function subjectChecklistBodyFor(mode) {
+  if (mode === 'maths') return subjectChecklistBody(mode);
+  const sci = STATESYM_TEXT.SUBJECT_CHECKLIST_SCIENCE;
+  if (mode === 'science') return 'For Science: check ' + sci + '.';
+  return 'Apply the checks for the subject of each question — Maths: ' + SUBJECT_CHECKLIST_MATHS +
+    '. Science: ' + sci + '.';
+}
+// R1: the server sentences of the deterministic snap (postprocess.cjs snapOneMarkQuestion).
+const ONE_MARK_FULL_ANNOTATION = 'No mark is lost here: a 1-mark question scores 0 or 1, and your answer is right — but fix this for longer answers.';
+const ONE_MARK_WITHHELD_ANNOTATION = 'A 1-mark question scores 0 or 1 (no half marks), so this step earns no mark on its own while the answer is not right.';
+const ONE_MARK_NOTE = 'A 1-mark question is marked 0 or 1 — there are no half marks.';
+
 /* ── Server-produced sentences (appended / substituted after the model) ─────────────
    ★ P11 RETIRED: one fixed departure sentence used to be appended on ANY departure flag,
    so it was false on 13 of 31 outputs that showed it (an arithmetic slip, a calculator
@@ -481,4 +547,16 @@ module.exports = {
   unitComment,
   LANGUAGE_NOT_MARKED_ANNOTATION,
   NOT_GRADED_ERROR_NOTE,
+  // GRADER-HALFMARK-1 (owner rulings R1 / R2, 9 Dec 2026)
+  HALFMARK_1M_OFF,
+  STATESYM_OFF,
+  FINAL_ANSWER_PROMPT_R1,
+  SEPARATE_VALUES_PROMPT_R1,
+  STATE_SYMBOLS_COMMENT,
+  STATESYM_TEXT,
+  stateSymbolsText,
+  subjectChecklistBodyFor,
+  ONE_MARK_FULL_ANNOTATION,
+  ONE_MARK_WITHHELD_ANNOTATION,
+  ONE_MARK_NOTE,
 };

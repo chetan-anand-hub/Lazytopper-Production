@@ -134,7 +134,10 @@ function rulesText({ transport, hasAnyTyped, anyScheme, subjectMode, nonce, docM
   const rules = [
     rule1,
     'MARKS: marksAwarded (per question) = the sum of that question\'s annotatedSteps[].marksAwarded, never more than the question\'s stated marks.',
-    R.MISTAKE_TAXONOMY_PROMPT,
+    // GRADER-HALFMARK-1 R2 (owner ruling 9 Dec 2026): the five state-symbol sentences follow the request's subject — a
+    // Maths-only request keeps trunk's; Science and mixed ('auto') requests get the ruling (rules.cjs stateSymbolsText).
+    // GRADER_STATESYM_DISABLED=1 renders trunk's everywhere. ONE rulebook: both entry points, every transport.
+    R.stateSymbolsText('MISTAKE_TAXONOMY_PROMPT', subjectMode),
     R.READING_FIDELITY_PROMPT,
     // GRADER-SCIFACT-1: the fact check for SCIENCE descriptive value points, beside the numeric re-derivation it extends.
     // In the ONE rulebook: every transport, both entry points, on Science and mixed ('auto') requests; a Maths-only request
@@ -149,21 +152,23 @@ function rulesText({ transport, hasAnyTyped, anyScheme, subjectMode, nonce, docM
     honestHead + ' NEVER guess a mark, and NEVER record an unreadable/absent answer as 0. Only grade answers you can actually read. A legible non-attempt phrase ("Don\'t know") or an answer crossed out completely with nothing in its place is READ — it is unattempted, never couldNotRead.',
     R.ANSWER_MISMATCH_PROMPT,
     R.NO_WORKING_PROMPT,
-    R.PRESENTATION_PROMPT,
-    R.SCIENCE_EQUATIONS_PROMPT,
-    R.SCIENCE_CASE_LAW_PROMPT,
+    R.stateSymbolsText('PRESENTATION_PROMPT', subjectMode),
+    R.stateSymbolsText('SCIENCE_EQUATIONS_PROMPT', subjectMode),
+    R.stateSymbolsText('SCIENCE_CASE_LAW_PROMPT', subjectMode),
     R.DIAGRAM_FAILSAFE_PROMPT,
     R.WORD_PROBLEM_FINAL_ANSWER_PROMPT,
     R.OBJECTIVE_PROMPT,
-    R.FINAL_ANSWER_PROMPT,
+    // GRADER-HALFMARK-1 R1 (owner ruling 9 Dec 2026): a whole 1-mark question is 0 or 1 — every subject; the mark itself is
+    // deterministic (postprocess snapOneMarkQuestion). GRADER_HALFMARK_1M_DISABLED=1 renders trunk's two sentences.
+    R.FINAL_ANSWER_PROMPT_R1,
     // GRADER-CREDIT-1 (owner rulings A and B, 5 Nov 2026) — in the ONE rulebook, so every transport and both
     // entry points (handleCheckSolution and gradeStructuredSet, via core.gradeSet) carry them.
-    R.SEPARATE_VALUES_PROMPT,
+    R.SEPARATE_VALUES_PROMPT_R1,
     R.EQUIVALENT_ANSWERS_PROMPT,
     R.SCHEME_CORROBORATION_PROMPT,
     ...(anyScheme ? [R.SCHEME_ASSESSMENT_DIRECTIVES] : []),
     R.CBSE_GENERAL_INSTRUCTIONS_PROMPT,
-    R.subjectChecklistBody(subjectMode),
+    R.subjectChecklistBodyFor(subjectMode),
     R.COMMENTS_TRUTH_PROMPT,
     'teacherNote per question: 1–3 short plain-English sentences — what was done well and the single most important thing to fix, true of the page and of the marks. "summary": 2–3 encouraging, exam-useful sentences about the whole set (answer-writing tips where relevant).' +
       (transport === 'typedOnly' ? ' The student TYPED these answers, so the summary must NEVER mention handwriting, legibility, clarity of writing, scanning, photographing or re-uploading — advise on the MATHS/SCIENCE and on answer structure only.' : ''),
