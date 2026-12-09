@@ -157,7 +157,10 @@ export function withRevealedModels<R extends { results: WorksheetQuestionGrade[]
   questions: ReadonlyArray<Parameters<typeof bankModelOf>[0] & { qNumber: number }> | null | undefined,
 ): R {
   if (!response || !Array.isArray(response.results) || !response.results.some((r) => isRevealedRow(r) && !r.revealedModel)) return response;
-  const byNumber = new Map((questions ?? []).map((q) => [q.qNumber, q]));
+  // REVIEW B1: a number that two of the paper's questions share names neither of them — nothing is guessed for it.
+  const count = new Map<number, number>();
+  for (const q of questions ?? []) count.set(q.qNumber, (count.get(q.qNumber) ?? 0) + 1);
+  const byNumber = new Map((questions ?? []).filter((q) => count.get(q.qNumber) === 1).map((q) => [q.qNumber, q]));
   return {
     ...response,
     results: response.results.map((r) => {
@@ -225,13 +228,26 @@ export function carryRevealedAnswers<R extends { results: WorksheetQuestionGrade
   next: R,
 ): R {
   if (!previous || !next.results.some((r) => isRevealedRow(r) && !r.modelSolution && !r.revealedModel)) return next;
-  const byNumber = new Map(previous.results.map((r) => [r.qNumber, r]));
+  // REVIEW B1 — BY OCCURRENCE, never by number alone: an Answer Checker paper can print two different questions with the same
+  // number, and the k-th "Q5" of this check is the k-th "Q5" of the earlier one (the detect order, as detectedTextForResult reads
+  // it). Only a row that was itself REVEALED on the earlier check gives its answer away.
+  const key = (rows: ReadonlyArray<WorksheetQuestionGrade>) => {
+    const seen = new Map<number, number>();
+    return rows.map((r) => {
+      const k = seen.get(r.qNumber) ?? 0;
+      seen.set(r.qNumber, k + 1);
+      return `${r.qNumber}#${k}`;
+    });
+  };
+  const prevKeys = key(previous.results);
+  const before = new Map(previous.results.map((r, i) => [prevKeys[i], r]));
+  const nextKeys = key(next.results);
   return {
     ...next,
-    results: next.results.map((r) => {
+    results: next.results.map((r, i) => {
       if (!isRevealedRow(r) || r.modelSolution || r.revealedModel) return r;
-      const old = byNumber.get(r.qNumber);
-      if (!old) return r;
+      const old = before.get(nextKeys[i]);
+      if (!old || !isRevealedRow(old)) return r;
       return {
         ...r,
         ...(old.modelSolution ? { modelSolution: old.modelSolution } : {}),

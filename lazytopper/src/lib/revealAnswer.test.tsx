@@ -334,3 +334,25 @@ describe("never uploaded (coordinator ruling 10 Dec 2026): the partial result, t
     expect(carryRevealedAnswers(null, next)).toBe(next);
   });
 });
+
+describe("REVIEW B1 — two different questions printed with the same number", () => {
+  it("the carry-forward goes by occurrence and only from a row revealed before: the OTHER Q5 never takes the first one's solution", () => {
+    const solA = { steps: [{ description: "Ohm", working: "V = IR", marks: 1 }], totalMarks: 1 };
+    const solB = { steps: [{ description: "Mirror", working: "ray diagram", marks: 3 }], totalMarks: 3 };
+    const earlier = paper([
+      { ...asRevealedRow(unread(5, 1)), modelSolution: solA } as WorksheetQuestionGrade,
+      { ...graded(5, 2, 3), modelSolution: solB } as WorksheetQuestionGrade,
+    ]);
+    const next = paper([{ ...graded(5, 0, 1), revealedAnswer: true }, { ...graded(5, 0, 3), revealedAnswer: true }]);
+    const out = carryRevealedAnswers(earlier, next);
+    expect(out.results[0].modelSolution).toEqual(solA); // the revealed first Q5
+    expect(out.results[1].modelSolution).toBeUndefined(); // the second Q5 was not revealed before: nothing is guessed
+  });
+
+  it("a bank answer is never restored onto a number two questions share", () => {
+    const dup = [{ ...PAPER.questions[1], qNumber: 5 }, { ...PAPER.questions[2], qNumber: 5 }];
+    const back = withRevealedModels(paper([{ ...graded(5, 0, 3), revealedAnswer: true }]), dup as never);
+    expect(back.results[0].revealedModel).toBeUndefined();
+  });
+});
+
