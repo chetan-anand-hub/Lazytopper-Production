@@ -139,5 +139,5 @@ export default function IqResultsButton({
 }
 
 const IQRB_CSS = `
-.lt-iqrb { margin-top: 14px; }
+.lt-iqrb { margin: 2px 0 12px; }
 ${SESSIONS_BTN_CSS}`;

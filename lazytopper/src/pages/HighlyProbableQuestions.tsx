@@ -981,6 +981,15 @@ const HighlyProbableQuestionsPage: React.FC = () => {
               {/* IMPQ-PAGE-1 (owner ruling 23 Oct 2026): the H1 matches the search title. */}
               Class {grade} {subjectKey} Important Questions for 2027 Boards
             </h1>
+            {/* IQ-RESULTS-1 - "My results · N": this student's saved answer checks (signed-in only). Right under the
+                title, so a phone shows it without scrolling. */}
+            <IqResultsButton
+              uid={iqUid}
+              subjectLabel={subjectKey}
+              questions={iqPageQuestions}
+              practiceHistoryHref={`/practice/${grade}/${subjectKey}?history=1`}
+              refreshKey={iqResultsKey}
+            />
             <p
             style={{
               fontSize: "0.95rem",
@@ -1013,14 +1022,6 @@ const HighlyProbableQuestionsPage: React.FC = () => {
             </div>
             {/* NCERT-HUB-1 — the chapter's NCERT Hub card when a chapter is in scope, else the subject's hub. */}
             <NcertHubLink subject={subjectKey} topic={topicParam} />
-            {/* IQ-RESULTS-1 - "My results · N": this student's saved answer checks (signed-in only). */}
-            <IqResultsButton
-              uid={iqUid}
-              subjectLabel={subjectKey}
-              questions={iqPageQuestions}
-              practiceHistoryHref={`/practice/${grade}/${subjectKey}?history=1`}
-              refreshKey={iqResultsKey}
-            />
             {topicFilter !== "all" ? (
               <div
                 style={{
