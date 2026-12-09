@@ -153,6 +153,14 @@ for (const s of SURFACES) {
 const { readEquation } = require('./chemEquation.cjs');
 const { normaliseQuestionResult, applyBalancingRuling } = require('./postprocess.cjs');
 const Q = (text, marks, subject = 'Science') => ({ qNumber: 1, marks, questionText: text, subject });
+// GRADER-HALFMARK-1 R1 (owner ruling 9 Dec 2026): a WHOLE 1-mark question is 0 or 1. The 1-mark controls below test the
+// BALANCING ruling's ½, which R1 then rounds by the verdict; they run with R1's kill switch so they keep testing balancing,
+// and the R1 outcome of the same reply is asserted beside them.
+const trunkR1 = (fn) => {
+  const old = process.env.GRADER_HALFMARK_1M_DISABLED;
+  process.env.GRADER_HALFMARK_1M_DISABLED = '1';
+  try { return fn(); } finally { if (old === undefined) delete process.env.GRADER_HALFMARK_1M_DISABLED; else process.env.GRADER_HALFMARK_1M_DISABLED = old; }
+};
 const grade = (q, steps, ctx = {}) => normaliseQuestionResult(q, { annotatedSteps: clone(steps), finalAnswerCorrect: true, teacherNote: 'N.', addressesQuestion: 'yes' }, { acceptsV2: true, ...ctx });
 const S = (o) => ({ description: 'Equation', status: 'incorrect', marksAvailable: 1, marksAwarded: 0, marksDeducted: 1, mistakeType: 'conceptual', teacherAnnotation: '×', ...o });
 const OK = (o) => ({ description: 'Species', status: 'correct', marksAvailable: 1, marksAwarded: 1, marksDeducted: 0, mistakeType: null, teacherAnnotation: '✓', ...o });
@@ -200,8 +208,12 @@ test('§GB.4 a question that PRINTS the skeletal equation: the scheme mark stand
   assert.equal(copied.marksLostByType.unattempted, 1);
   const tried = grade(q, [S({ studentWork: 'Fe + 2H2O → Fe3O4 + 2H2', teacherAnnotation: '× Not balanced.', equationFault: 'not-balanced' })]);
   assert.deepEqual(typesOf(tried), [['incorrect', 0, 'calculation']], 'no ½ given back');
-  const words = grade(Q('Write the balanced chemical equation for the reaction of iron with steam.', 1), [S({ studentWork: 'Fe + H2O → Fe3O4 + H2', equationFault: 'not-balanced' })]);
+  const wordsQ = Q('Write the balanced chemical equation for the reaction of iron with steam.', 1);
+  const wordsSteps = [S({ studentWork: 'Fe + H2O → Fe3O4 + H2', equationFault: 'not-balanced' })];
+  const words = trunkR1(() => grade(wordsQ, wordsSteps));
   assert.deepEqual(typesOf(words), [['partial', 0.5, 'presentation']], 'CONTROL: named in words → the ½ cap');
+  // R1: the same 1-mark reply, verdict "right" → 1 (the slip kept as a typed habit), never ½
+  assert.deepEqual(typesOf(grade(wordsQ, wordsSteps)), [['partial', 1, 'presentation']], 'R1: 0 or 1, never ½');
 });
 
 test('§GB.5 balancing is OUTSIDE the exam-technique cap (coordinator ruling 1): three skeletal reactions cost 1½; a unit ½ beside them still counts on its own', () => {
@@ -238,7 +250,7 @@ test('§GB.8 REPRO 3 — Maths, and equations the reader gives NO verdict on, ar
   assert.equal(quad.marksAwarded, 0);
   const ionic = grade(Q('Write the ionic equation for the precipitation of iron(III) hydroxide.', 1), [S({ studentWork: 'Fe3+ + OH- → Fe(OH)3', equationFault: 'not-balanced' })]);
   assert.deepEqual(typesOf(ionic), [['incorrect', 0, 'conceptual']], 'no verdict: no give-back, no retype');
-  const sciNoSubject = grade({ qNumber: 1, marks: 1, questionText: AL }, [S({ studentWork: 'Al + H₂O → Al₂O₃ + H₂', equationFault: 'not-balanced' })]);
+  const sciNoSubject = trunkR1(() => grade({ qNumber: 1, marks: 1, questionText: AL }, [S({ studentWork: 'Al + H₂O → Al₂O₃ + H₂', equationFault: 'not-balanced' })]));
   assert.deepEqual(typesOf(sciNoSubject), [['partial', 0.5, 'presentation']], 'no subject given: the reader reading a chemical equation makes it Science');
   const mathsSubject = grade(Q(AL, 1, 'Maths'), [S({ studentWork: 'Al + H₂O → Al₂O₃ + H₂', equationFault: 'not-balanced' })]);
   assert.deepEqual(typesOf(mathsSubject), [['incorrect', 0, 'conceptual']], 'explicitly Maths: never touched');
@@ -247,7 +259,7 @@ test('§GB.8 REPRO 3 — Maths, and equations the reader gives NO verdict on, ar
   // delta review: with NO subject "=" is never an arrow — a tagged geometry line "CO = 2OC" keeps the model's grade
   const geo = grade({ qNumber: 1, marks: 1, questionText: 'In the figure, O is the centre of the circle. Prove that CO = 2OC.' }, [S({ studentWork: 'CO = 2OC', equationFault: 'wrong-coefficients' })]);
   assert.deepEqual(typesOf(geo), [['incorrect', 0, 'conceptual']], 'no subject, "=" only: nothing moves');
-  const sciEq = grade(Q('Write the balanced equation for the formation of water.', 1), [S({ studentWork: 'H2 + O2 = H2O', equationFault: 'not-balanced' })]);
+  const sciEq = trunkR1(() => grade(Q('Write the balanced equation for the formation of water.', 1), [S({ studentWork: 'H2 + O2 = H2O', equationFault: 'not-balanced' })]));
   assert.deepEqual(typesOf(sciEq), [['partial', 0.5, 'presentation']], 'CONTROL: a Science question keeps "=" as an arrow');
 });
 

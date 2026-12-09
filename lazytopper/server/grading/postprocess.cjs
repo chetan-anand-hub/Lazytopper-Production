@@ -24,6 +24,7 @@ const {
   isObjective,
   clampObjectiveResult,
   applyObjectiveMistakeGuard,
+  extractOptionPick,
 } = require('../routes/objectiveScoring.cjs');
 const R = require('./rules.cjs');
 const { falseEqualities, compareFinalAnswer, fudgedFactorisation, equivalentFinalValue } = require('./verify.cjs');
@@ -836,6 +837,7 @@ function omissionsInAttemptedWork(steps, { q, totalMarks, only = null }) {
   // "unattempted" — the model-typing pass already ran, so it is skipped.
   if (ENFORCE_EVIDENCE_ON_MODEL_TYPING && !only) for (const s of live) {
     if (s.status !== 'missing' || s.mistakeType !== 'presentation' || !isBlankWork(s.studentWork, s.status, true)) continue;
+    if (s._stateSymbols) continue; // GRADER-HALFMARK-1 R2: the equation is written; only its state symbols are missing
     // delta review item 2 (the MINIMUM fix): a step still holding marks — the model's own, or given back by the
     // exam-technique cap (capExamTechnique, step 5, runs BEFORE this) — keeps the model's typing, as on trunk, so
     // an "unattempted" step never holds marks. (Deciding the evidence before the cap would LOWER marks: owner
@@ -1392,6 +1394,69 @@ const FORMAT_ONCE = Object.freeze([
     noteClaim: /^(?=.*\barrow)(?=.*(?:\b(?:per|each|every)\s+(?:diagram|figure|ray)s?\b|\bboth\b|\btwice\b)).*$/i },
 ]);
 const FORMAT_ONCE_UNIT = FORMAT_ONCE[0];
+/* GRADER-HALFMARK-1 R2 (owner ruling 9 Dec 2026): missing state symbols cost ½ ONCE per question (a 2-mark-or-more Science
+   answer) — a second state-symbol deduction in the same question is given back, as a second unit deduction is.
+   GRADER_STATESYM_DISABLED=1 (read at process start, as the prompt's switch is): trunk's two classes only. */
+const FORMAT_ONCE_STATESYM = Object.freeze({
+  id: 'statesym',
+  re: /\bstate[\s-]+symbols?\b[^.;]*\b(?:missing|omitted|absent|not (?:written|stated|given|shown|included|mentioned))\b|\b(?:missing|no|without|omitted)\s+(?:the\s+|any\s+)?state[\s-]+symbols?\b|\bwrite the state symbols\b/i,
+  noteClaim: /^(?=.*\bstate[\s-]+symbols?\b)(?=.*(?:\b(?:per|each|every)\s+(?:equation|reaction)s?\b|\bboth\b|\btwice\b)).*$/i,
+});
+const FORMAT_ONCE_WITH_STATESYM = Object.freeze([...FORMAT_ONCE, FORMAT_ONCE_STATESYM]);
+const formatOnceClasses = () => (R.STATESYM_OFF ? FORMAT_ONCE : FORMAT_ONCE_WITH_STATESYM);
+/* R2 (eval, 9 Dec 2026: 5 of 12 live results): where the scheme lists "state symbols" as its own value point, the model
+   reports the student's missing symbols as a SEPARATE blank step — status "unattempted", no type — so the ½ landed in
+   the "not attempted" bucket. The student DID write the equation; only its CBSE format is missing: that step is
+   "missing", typed "presentation" (CLAUDE.md §13 ruler). Science, a question worth 2 marks or more, a blank / missing
+   step that earned nothing and whose annotation says state symbols are missing (the class above). Types and status only. */
+/* Review B3: retype ONLY where missing state symbols are the step's SOLE fault — the fixed comment, or ONE sentence that
+   says state symbols are missing and names no other fault. When in doubt the model's type stands ("ZnSO3 is the wrong
+   formula for zinc sulphate, and no state symbols" stays conceptual: it is never refunded as a "second" state-symbol ½). */
+const OTHER_FAULT_CUE = /\b(?:wrong|incorrect|not correct|error|mistake|formula|balanc\w*|species|reactant|product|coefficient|subscript|valency|charge|unit|also|but|however|and)\b|[;,]/i;
+function stateSymbolsSoleFault(annotation) {
+  const a = String(annotation || '').trim();
+  if (!a) return false;
+  if (a === R.STATE_SYMBOLS_COMMENT || a.replace(/^\s*(?:½|×|✗)\s*/, '') === R.STATE_SYMBOLS_COMMENT) return true;
+  // the symbols themselves, "(s), (l), (g) and (aq)", are not other faults: drop them with their separators
+  const body = a.replace(/^\s*(?:½|×|✗|\u2212\u00BD:?|-½:?)\s*/, '').replace(/\s*(?:,|\band\b|\bor\b)?\s*\([^)]*\)/g, '').trim();
+  if (!FORMAT_ONCE_STATESYM.re.test(body)) return false;
+  if ((body.match(/[.!?](?=\s|$)/g) || []).length > 1) return false; // more than one sentence: another remark
+  return !OTHER_FAULT_CUE.test(body.replace(/\bstate[\s-]+symbols?\b/gi, 'STATESYM'));
+}
+function typeStateSymbolSteps(steps, { totalMarks, subject }) {
+  // review N3: at ANY size — on a 1-mark question the owner's rule is "never a cost", and a presentation-only ½ is what
+  // lets R1 round it up to 1; on 2+ marks it is the ½ once (R2).
+  if (R.STATESYM_OFF || !(Number(totalMarks) >= 1) || !/sci/i.test(String(subject || ''))) return 0;
+  let n = 0;
+  for (const s of steps) {
+    // review should-fix 5 + B3: a state-symbol deduction the model TYPED otherwise (conceptual / calculation / silly) on a
+    // worked step is exam technique — only where it is the SOLE fault and the step lost no more than that ½
+    if (s.mistakeType && s.mistakeType !== 'presentation' && ['partial', 'incorrect'].includes(s.status)
+      && stateSymbolsSoleFault(s.teacherAnnotation)) {
+      const lost = half(Math.max(0, (s._available || 0) - s.marksAwarded, Number(s.marksDeducted) || 0));
+      if (lost > 0 && lost <= 0.5) { s.mistakeType = 'presentation'; n += 1; }
+      continue;
+    }
+    // follow-up A/B (raw reply captured, 9 Dec 2026): the model reported the blank state-symbol step EXACTLY right —
+    // "missing", "presentation" — and the knowledge-evidence pass still sent it to "unattempted" (it reads "the equation"
+    // as an asked deliverable with no proof). A blank step already typed presentation is tagged the same way.
+    if (s.mistakeType === 'presentation' && s.status === 'missing' && !(s.marksAwarded > 0) && stateSymbolsSoleFault(s.teacherAnnotation)) {
+      Object.defineProperty(s, '_stateSymbols', { value: true, enumerable: false, configurable: true, writable: true });
+      continue;
+    }
+    if (s.mistakeType || !['unattempted', 'missing'].includes(s.status)) continue;
+    // earning nothing is enough: a step the model gave no "marksAvailable" / "marksDeducted" (5 Nov-style scheme steps,
+    // B3X eval) has no loss to read yet — the ledger charges its ½ to it later (7b), and it must land as exam technique
+    if (s.marksAwarded > 0 || !stateSymbolsSoleFault(s.teacherAnnotation)) continue;
+    s.status = 'missing';
+    s.mistakeType = 'presentation';
+    // the knowledge-evidence pass (omissionsInAttemptedWork) must not read "write the equation" as an asked deliverable
+    // with no proof and send it back to "unattempted": the equation IS on the page; only its format is missing.
+    Object.defineProperty(s, '_stateSymbols', { value: true, enumerable: false, configurable: true, writable: true });
+    n += 1;
+  }
+  return n;
+}
 const FORMAT_ONCE_ANNOTATION = 'This was already charged once in this question, so no further mark is lost here.';
 const FUDGED_LATER_ANNOTATION = 'This follows from a factorisation that does not multiply out to your own equation, so it cannot earn marks.';
 const FUDGED_NOTE = 'Your factorisation does not multiply out to your own quadratic (which has no real roots), so the roots and the answer that follow from it cannot earn marks, even though the final number looks right. Check a factorisation by expanding it.';
@@ -1552,12 +1617,103 @@ function isOptionList(text, style) {
   return true;
 }
 
+/* ── GRADER-HALFMARK-1 R1 (owner ruling 9 Dec 2026) · a WHOLE 1-mark question is 0 or 1 ─────────────────────────
+   "MCQs are always given either 1 or 0" — extended by the owner to ANY 1-mark question: an objective one is already
+   0 / full (clampObjectiveResult, untouched); this covers the rest — a typed or uploaded 1-mark question not flagged
+   objective, which the subjective path could leave at ½. THE ROUNDING RULE (owner ruling 9 Dec 2026: "the right value
+   with only a format slip scores 1"), decided by WHAT WAS LOST, never by the steps' sum (oneMarkRoundsUp):
+     FULL (1) only when ALL hold — the model did NOT say the final answer is wrong (finalAnswerCorrect !== false; an
+       unstated verdict is allowed), the stored-key check is not a mismatch, no server finding stands against the
+       working (an accepted departure, a fudged factorisation, a false equality), and EVERY lost ½ is typed
+       "presentation" (a missing unit, the medium, state symbols …), with at least one such loss unless the model
+       stated the answer right. The ½ is given back; the step keeps its type as a 0-mark habit, so Mistake
+       Intelligence still records it (the MCQ-TYPE-2 shape: the mark is full, nothing is lost, the habit is kept).
+     ZERO otherwise — a conceptual / calculation / silly or untyped loss (one of two values, a wrong reason), a stated
+       wrong answer. The credited ½ is taken back; the loss is charged to the step that was wrong (its type).
+   Only a ½ moves: a 0 or a 1 is left exactly as it was, and a PART of a bigger question is never touched (its
+   question's total is not 1). Kill switch: GRADER_HALFMARK_1M_DISABLED=1. Set at PROCESS START (how production sets it)
+   it turns off the prompt sentences and this snap together (R.HALFMARK_1M_OFF, read at load like every prompt switch).
+   It is ALSO read per call here, so the in-process surface suites can prove the snap's kill switch on all nine rows
+   without a child process per row — the GRADER_TYPE_1_DISABLED precedent (graderType1Disabled). Per call it can only
+   turn the snap OFF, never on. */
+/** An uploaded 1-mark question with printed options (the detect / grade-route rule, detect.printedOptionsObjective, or
+ *  an options list the request carries) whose answer PICKS one of them, and no bank identity of its own (a bank row
+ *  carries its own objectivity — section / format / qType / correctOption). */
+function uploadedMcqPicked(q, steps, totalMarks) {
+  if (halfmark1mDisabled() || !(Number(totalMarks) <= 1) || !q) return false;
+  // review N1: the SAME identity test as the grade routes (routes/checkSolution.cjs hasBankObjectiveMeta) — an options[]
+  // list is bank identity (a bank row carries its own objectivity), never upgraded here. Only printed options in the text.
+  if (q.section || q.format || q.qType || q.correctOption || (Array.isArray(q.options) && q.options.some((o) => o != null && String(o).trim()))) return false;
+  const options = [];
+  if (!require('./detect.cjs').printedOptionsObjective(String(q.questionText || q.question || ''))) return false;
+  const typed = q.textAnswer && String(q.textAnswer).trim() ? [{ studentWork: String(q.textAnswer) }] : [];
+  return Boolean(extractOptionPick(steps, options).pick || (typed.length && extractOptionPick(typed, options).pick) || (q.pickedOption != null && String(q.pickedOption).trim()));
+}
+const halfmark1mDisabled = () => R.HALFMARK_1M_OFF || process.env.GRADER_HALFMARK_1M_DISABLED === '1';
+const lostOfStep = (s) => half(Math.max(0, (s._available || 0) - s.marksAwarded, Number(s.marksDeducted) || 0));
+function oneMarkRoundsUp(steps, { raw, keyCheck, findings }) {
+  if (findings || keyCheck === 'mismatch') return false;
+  const stated = raw && (raw.finalAnswerCorrect === true || raw.finalAnswerCorrect === 'true') ? true
+    : raw && (raw.finalAnswerCorrect === false || raw.finalAnswerCorrect === 'false') ? false : null;
+  // only a STATED "wrong" blocks: a silent model leaves finalAnswerCorrect derived from the last step's status, which a
+  // unit slip alone makes "partial" — that derivation must not zero a right value (review B2: V = 20, verdict null)
+  if (stated === false) return false;
+  const lossy = steps.filter((s) => s.status !== 'withdrawn' && lostOfStep(s) > 0);
+  if (lossy.some((s) => s.mistakeType !== 'presentation')) return false;
+  return lossy.length > 0 || stated === true;
+}
+const HALF_MARK_CLAIM = /½|\bhalf[\s-]+(?:a\s+)?marks?\b|\b0\.5\s*marks?\b/i;
+const OPEN_GLYPH = /^\s*(?:½|×|✗|✘|✓|✔|\u2212\u00BD:?|-½:?)\s*/;
+function snapOneMarkQuestion(steps, right) {
+  const live = steps.filter((s) => s.status !== 'withdrawn' && s.status !== 'unattempted');
+  if (right) {
+    let need = half(1 - live.reduce((a, s) => a + (Number(s.marksAwarded) || 0), 0));
+    for (const s of live) {
+      const lost = half(Math.max(0, (s._available || 0) - s.marksAwarded));
+      // a blank "missing" step holds no work to credit; its loss is released by the ledger (nothing is lost now)
+      if (!(lost > 0) || !(need > 0) || s.status === 'missing') continue;
+      const add = Math.min(lost, need);
+      s.marksAwarded = half(s.marksAwarded + add);
+      s.marksDeducted = 0;
+      need = half(need - add);
+      if (s.mistakeType) s._oneMarkHabit = true; else if (s.status === 'partial' || s.status === 'incorrect') s.status = 'correct';
+      // the deduction's own glyph ("½", "×", "−½:") and the exam-technique cap line are no longer true; the advice stays
+      let ann = String(s.teacherAnnotation || '').replace(R.EXAM_TECHNIQUE_CAP_ANNOTATION, '').replace(OPEN_GLYPH, '').trim();
+      ann = ann ? ann.charAt(0).toUpperCase() + ann.slice(1) : '';
+      s.teacherAnnotation = ((ann ? ann + ' ' : '') + R.ONE_MARK_FULL_ANNOTATION).replace(/\s+/g, ' ').trim();
+    }
+    const worked = live.filter((s) => s.status !== 'missing');
+    if (need > 0 && worked.length) {
+      // the model's ledger offered less than 1 in all: the rest goes on the last worked step, which can now earn it
+      const s = worked[worked.length - 1];
+      s.marksAwarded = half(s.marksAwarded + need);
+      s._available = Math.max(s._available || 0, s.marksAwarded);
+    }
+    return 'full';
+  }
+  for (const s of live) {
+    if (!(s.marksAwarded > 0)) continue;
+    const clean = !s.mistakeType && s.status === 'correct' && !(s.marksDeducted > 0);
+    s.marksAwarded = 0;
+    if (clean) {
+      s.status = 'partial';
+      s._oneMarkWithheld = true;
+      s.teacherAnnotation = (String(s.teacherAnnotation || '').trim() + ' ' + R.ONE_MARK_WITHHELD_ANNOTATION).trim();
+    } else {
+      s.status = 'incorrect';
+      s.teacherAnnotation = String(s.teacherAnnotation || '').replace(/^\s*½\s*/, '× ');
+    }
+  }
+  return 'zero';
+}
+
 function normaliseQuestionResult(q, raw, ctx = {}) {
   const v2 = ctx.acceptsV2 === true;
   const totalMarks = Number(q.marks) > 0 ? Number(q.marks) : 1;
   const typed = String((q && q.textAnswer) || '').trim().length > 0;
   const bankObjective = isObjective(q);
-  const questionIsObjective = bankObjective || (q.objective === true && totalMarks <= 1);
+  // GRADER-HALFMARK-1 (owner clarification 9 Dec 07:53): `let` — an uploaded MCQ that detect did not flag is upgraded below.
+  let questionIsObjective = bankObjective || (q.objective === true && totalMarks <= 1);
 
   const pending = (note, extra = {}) => {
     const out = { qNumber: q.qNumber, couldNotRead: true, totalMarks, marksAwarded: 0, note };
@@ -1633,6 +1789,11 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
   // 2 · steps — and genuinely unattempted work reported as "unattempted", never "missing" (D29)
   const all = normaliseSteps(raw.annotatedSteps);
   markGenuinelyUnattempted(all);
+  // GRADER-HALFMARK-1 (owner clarification, 9 Dec 2026 07:53): "an MCQ is always 1 or 0 — judged on the option chosen
+  // only, never on format / working", INCLUDING an uploaded one detect failed to flag objective. Where the question
+  // prints its options and the student's answer picks one, it is scored as the objective question it is.
+  let optionPickUpgraded = false;
+  if (!questionIsObjective && uploadedMcqPicked(q, all, totalMarks)) { questionIsObjective = true; optionPickUpgraded = true; }
 
   // C3 · P0 (D23) — held to the page inventory the model committed to before grading (one
   // document for the whole set only; ctx.inventory is null everywhere else and when the
@@ -1730,7 +1891,8 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
         qNumber: q.qNumber, couldNotRead: false, ok: true, totalMarks, marksAwarded: 0, percentage: 0,
         annotatedSteps: [],
         mistakeSummary: { conceptual: 0, calculation: 0, silly: 0, presentation: 0, departure: 0 },
-        teacherNote: R.UNREAD_OPTION_NOTE, questionDepartureError: false, objective: true,
+        // review N2: an upgraded MCQ whose pick WAS read but whose right option no one stated (no key, no verdict)
+        teacherNote: optionPickUpgraded ? R.OPTION_UNCONFIRMED_NOTE : R.UNREAD_OPTION_NOTE, questionDepartureError: false, objective: true,
         answerMismatch: null, departureKind: null, marksLostByType: zeroLost(), rubric: null, objectiveResolved: false,
         notGraded: null, // PR-3: v2 only — the state is objectiveResolved: false, never a notGraded reason
       };
@@ -1740,9 +1902,15 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
     }
   }
   applyObjectiveMistakeGuard(steps, { objective: questionIsObjective, options: q.options, typedAnswer: q.textAnswer });
+  // owner clarification (9 Dec 07:53): an MCQ / A-R is judged on the OPTION only, never on format — so on ANY objective
+  // question a format ("presentation") remark is never a type: not the lost mark's reason, not a habit. Kill switch: R1's.
+  if (questionIsObjective && !halfmark1mDisabled()) for (const s of steps) if (s.mistakeType === 'presentation') s.mistakeType = null;
   // GRADER-BALANCE-1 (owner ruling 5 Nov 2026): ½ per unbalanced equation, typed by what the student wrote
   // (applyBalancingRuling). Before the units / medium rulings and the exam-technique cap, which then count it.
   if (!questionIsObjective) applyBalancingRuling(steps, { q, siblings: ctx.siblings, subject: ctx.subjectHint || raw.subject || q.subject });
+  // GRADER-HALFMARK-1 R2: a state-symbol loss reported as its own blank step is exam technique ("missing", presentation),
+  // never "unattempted" — before the exam-technique cap, which then counts it. Types and status only; no mark moves.
+  if (!questionIsObjective) typeStateSymbolSteps(steps, { totalMarks, subject: ctx.subjectHint || raw.subject || q.subject });
   // A17 ruling 1, deterministic: a missing/wrong unit costs exactly ½ once per question, in Maths
   // AND Science, never on a pure number, and says so in one fixed comment (applyUnitRuling).
   const unitRuling = questionIsObjective ? { charged: 0, restored: 0 } : applyUnitRuling(steps, q);
@@ -1887,7 +2055,7 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
       if (zeroedBy.has(i) || s._flagged || s.mistakeType !== 'presentation') return;
       const lostHere = half(s._available - s.marksAwarded);
       if (!(lostHere > 0)) return;
-      const cls = FORMAT_ONCE.find((f) => f.re.test(s.teacherAnnotation));
+      const cls = formatOnceClasses().find((f) => f.re.test(s.teacherAnnotation));
       if (!cls) return;
       if (!formatSeen.has(cls.id)) { formatSeen.add(cls.id); return; }
       s._restore = { amount: Math.min(0.5, lostHere), why: 'formatOnce', cls };
@@ -1972,11 +2140,20 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
     }
   }
 
+  // 6b · GRADER-HALFMARK-1 R1 (owner ruling 9 Dec 2026): a WHOLE question worth 1 mark scores 0 or 1, never ½ — the
+  //      objective clamp's rule, extended to every 1-mark question the clamp does not already cover. Only a ½ moves.
+  let oneMarkSnap = null;
+  if (!questionIsObjective && totalMarks === 1 && marksAwarded > 0 && marksAwarded < 1 && !halfmark1mDisabled()) {
+    const right = oneMarkRoundsUp(steps, { raw, keyCheck, findings: departures.length > 0 || Boolean(fudged) || arithmeticFlags > 0 });
+    oneMarkSnap = snapOneMarkQuestion(steps, right);
+    marksAwarded = right ? 1 : 0;
+  }
+
   // 7b · deductions: what each step could earn minus what it earned; below a departure the
   //      charge is ONCE, on the departure step (CBSE 11), so zeroed steps carry no deduction.
   if (!questionIsObjective) {
     steps.forEach((s, i) => {
-      if (zeroedBy.has(i) || s._ecf) { s.marksDeducted = 0; return; }
+      if (zeroedBy.has(i) || s._ecf || s._oneMarkWithheld) { s.marksDeducted = 0; return; }
       if (s.status === 'unattempted') return;
       const ded = half(Math.max(0, s._available - s.marksAwarded));
       if (s._flagged || s.marksAvailable != null || ded > s.marksDeducted) s.marksDeducted = ded;
@@ -2005,7 +2182,10 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
       } else if (sum < lost) {
         // never onto an ECF step (CBSE 11): it carries no separate charge — nor onto a step zeroed
         // below a fudged step (PR-2b): its loss is already charged once, on the fudged step
-        const charge = steps.filter((s, i) => !s._ecf && !zeroedBy.has(i));
+        // GRADER-HALFMARK-1: a step withheld by the 1-mark snap carries no charge of its own while another step can
+        // (the loss goes to the step that was wrong); only when none can does it carry the loss (the ledger still sums).
+        const chargeable = steps.filter((s, i) => !s._ecf && !zeroedBy.has(i));
+        const charge = chargeable.some((s) => !s._oneMarkWithheld) ? chargeable.filter((s) => !s._oneMarkWithheld) : chargeable;
         const target = [...charge].reverse().find((s) => s.marksDeducted > 0 || s.status !== 'correct') || charge[charge.length - 1];
         if (target) target.marksDeducted = half(target.marksDeducted + (lost - sum));
       }
@@ -2039,6 +2219,8 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
     const departed = new Set(departures.map((d) => d.index));
     steps.forEach((s, i) => {
       if (departed.has(i)) return;
+      // GRADER-HALFMARK-1: a slip on a right 1-mark answer costs no mark, but its type stays for Mistake Intelligence.
+      if (s._oneMarkHabit) return;
       if (s.mistakeType && !(s.marksDeducted > 0) && s.marksAwarded >= s._available && s.status === 'correct') s.mistakeType = null;
     });
   }
@@ -2113,6 +2295,8 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
     note = note ? note + ' ' + line : line;
   }
   if (!v2 && rubric) note = note ? rubricLine(rubric) + ' ' + note : rubricLine(rubric);
+  // GRADER-HALFMARK-1: a note written for the ½ the snap removed says no ½; the fixed sentence says why.
+  if (oneMarkSnap) note = (scrubSentences(note, HALF_MARK_CLAIM) + ' ' + R.ONE_MARK_NOTE).trim();
   if (!note) note = 'You scored ' + marksAwarded + ' of ' + totalMarks + '.';
 
   // 9 · C6: a grade whose comments cite an injected instruction is withheld, never shipped.
@@ -2251,6 +2435,8 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
   Object.defineProperty(out, '_keyCheck', { value: keyCheck });
   Object.defineProperty(out, '_arithmeticFlags', { value: arithmeticFlags });
   Object.defineProperty(out, '_equivalentRestored', { value: Boolean(equivalentRestored) });
+  Object.defineProperty(out, '_oneMarkSnap', { value: oneMarkSnap });
+  Object.defineProperty(out, '_optionPickUpgraded', { value: optionPickUpgraded });
   return out;
 }
 
@@ -2267,6 +2453,7 @@ function pendingNote(q, modelNote) {
 
 module.exports = {
   normaliseQuestionResult,
+  FORMAT_ONCE_STATESYM, // GRADER-HALFMARK-1 R2 (tests)
   // GRADE-MARKS-1 · read by the grade routes' objective-marks guard (routes/checkSolution.cjs).
   objectiveOffersOptions,
   copiesScheme,

@@ -354,6 +354,88 @@ function subjectChecklistBody(mode) {
     '. Science: ' + SUBJECT_CHECKLIST_SCIENCE + '.';
 }
 
+/* ── GRADER-HALFMARK-1 (owner rulings, 9 Dec 2026) ─────────────────────────────────────────────────────────────
+   R1. "MCQs are always given either 1 or 0" — extended by the owner to ANY WHOLE QUESTION worth 1 mark (MCQ,
+       Assertion-Reason, or a typed / uploaded 1-mark question not flagged objective): 0 or FULL, never ½. The mark is
+       DETERMINISTIC (postprocess.cjs snapOneMarkQuestion), and it supersedes GRADER-CREDIT-1's "a NON-objective 1-mark
+       item … shares that mark" for a whole 1-mark QUESTION (a 1-mark PART still shares). The rulebook gains ONE clause
+       (FINAL ANSWER: a right value lacking only its unit is correct) — see the latency note at its definition. Every
+       subject, every transport.
+   R2. "State symbol still counts for higher marks questions": missing state symbols on a chemical equation CBSE expects
+       cost ½ ONCE, typed presentation, on a SCIENCE question worth 2 MARKS OR MORE — never on a 1-mark question. This
+       supersedes ruling (5) above ("no deduction for missing state symbols") for those questions only. Rendered on
+       Science and mixed ('auto') requests; a Maths-only request keeps the trunk sentences byte-for-byte (prompt.cjs).
+   Kill switches, read at process start like GRADER_SCIFACT_1_DISABLED: GRADER_HALFMARK_1M_DISABLED=1 (R1: the
+   trunk sentences, and the postprocess snap off) and GRADER_STATESYM_DISABLED=1 (R2: the trunk sentences). With both
+   set, every request is byte-identical to trunk c701fd66 (pinned in routes/checkSolution.test.cjs §7.1). Each variant
+   is built by REPLACING one exact trunk sentence; a trunk sentence that has moved is never a silent
+   no-op): it keeps that rule's trunk sentence and is recorded (swapExact). */
+const HALFMARK_1M_OFF = process.env.GRADER_HALFMARK_1M_DISABLED === '1';
+const STATESYM_OFF = process.env.GRADER_STATESYM_DISABLED === '1';
+// Review should-fix 1: grading is loaded eagerly by server/index.cjs, so a throw here would take down every route
+// (payments, auth). A trunk sentence that has moved is RECORDED (telemetry + a process warning) and that ONE rule
+// keeps its trunk sentence — the kill-switch behaviour — never a crash.
+const SWAP_MISSES = [];
+function swapExact(text, from, to, label, onMiss = recordSwapMiss) {
+  const at = text.indexOf(from);
+  if (at < 0 || text.indexOf(from, at + 1) >= 0) { onMiss(label); return text; }
+  return text.slice(0, at) + to + text.slice(at + from.length);
+}
+function recordSwapMiss(label) {
+  SWAP_MISSES.push(label);
+  try { require('../telemetry.cjs').increment('grading.halfmark_trunk_fallback.' + String(label).toLowerCase(), 1); } catch { /* never fatal */ }
+  try { process.emitWarning('GRADER-HALFMARK-1: trunk sentence not found exactly once in ' + label + ' — trunk text kept', 'GraderRulesWarning'); } catch { /* never fatal */ }
+}
+
+// Latency A/B (9 Dec 2026, review round 2): telling the model "a 1-mark question is 0 or 1, never ½" beside UNITS
+// ("loses EXACTLY ½") and the exam-technique cap ("½ on a 1-mark answer") made it deliberate — V = 20 single checks went
+// from a 17 s median (1.6k thinking tokens) to 50 s (6–15k). R1's mark is DETERMINISTIC (postprocess snapOneMarkQuestion),
+// so the rulebook no longer restates it: SEPARATE VALUES is trunk's, and FINAL ANSWER gains ONE clause the snap needs —
+// a right value lacking only its unit is a right answer (so "finalAnswerCorrect" is not false for a unit slip alone).
+const ONE_MARK_FINAL_ANSWER_TRUNK = 'set "finalAnswerCorrect" true only if the student\'s final answer is actually correct for the question AS SET.';
+const ONE_MARK_FINAL_ANSWER_R1 = 'set "finalAnswerCorrect" true only if the student\'s final answer is actually correct for the question AS SET (a right value that lacks only its unit IS correct here; the unit is charged under UNITS).';
+const FINAL_ANSWER_PROMPT_R1 = HALFMARK_1M_OFF ? FINAL_ANSWER_PROMPT
+  : swapExact(FINAL_ANSWER_PROMPT, ONE_MARK_FINAL_ANSWER_TRUNK, ONE_MARK_FINAL_ANSWER_R1, 'FINAL_ANSWER_PROMPT');
+const SEPARATE_VALUES_PROMPT_R1 = SEPARATE_VALUES_PROMPT;
+
+/** R2: the ONE comment a state-symbol deduction carries (U+2212 minus, U+00BD half). */
+const STATE_SYMBOLS_COMMENT = '−½: write the state symbols (s), (l), (g), (aq) in the equation.';
+const STATESYM_SWAPS = [
+  ['MISTAKE_TAXONOMY_PROMPT', ' ⚠ NEVER for missing state symbols (no deduction at all).',
+    ' MISSING STATE SYMBOLS (Science, 2+ marks; see PRESENTATION).'],
+  // Latency A/B (review round 2): the first wording (≈1.3k chars of conditions) raised a 3-question Science paper's
+  // thinking from a ~0.8k-token median to ~2.0k (+35% median wall time); the rule is restated in its shortest form.
+  ['PRESENTATION_PROMPT', '   - STATE SYMBOLS (s/l/g/aq): NEVER deduct for their absence and never mention it as a fault.\n',
+    '   - STATE SYMBOLS (s/l/g/aq), Science, only on a question worth 2 MARKS OR MORE: an asked-for chemical equation written without state symbols loses ½ ONCE per question, "presentation", annotation EXACTLY: ' + STATE_SYMBOLS_COMMENT + ' Never on a 1-mark question, never a balancing fault.\n'],
+  ['SCIENCE_EQUATIONS_PROMPT', ' Missing state symbols cost nothing.',
+    ' Missing state symbols are not a balancing fault (see PRESENTATION).'],
+  ['SCIENCE_CASE_LAW_PROMPT', '         MISSING STATE SYMBOLS cost NOTHING — never a deduction and never a fault.\n',
+    '         MISSING STATE SYMBOLS are not a balancing fault (see PRESENTATION).\n'],
+  ['SUBJECT_CHECKLIST_SCIENCE', 'state symbols are not required',
+    'state symbols on 2+ mark answers (½ once)'],
+];
+const TRUNK_TEXT = { MISTAKE_TAXONOMY_PROMPT, PRESENTATION_PROMPT, SCIENCE_EQUATIONS_PROMPT, SCIENCE_CASE_LAW_PROMPT, SUBJECT_CHECKLIST_SCIENCE };
+// The R2 (Science / mixed request) texts; with GRADER_STATESYM_DISABLED=1 each is the trunk text itself.
+const STATESYM_TEXT = Object.freeze(Object.fromEntries(STATESYM_SWAPS.map(([k, from, to]) =>
+  [k, STATESYM_OFF ? TRUNK_TEXT[k] : swapExact(TRUNK_TEXT[k], from, to, k)])));
+/** The text of one R2-affected rule for a request's subject mode: Maths-only keeps the trunk sentence. */
+function stateSymbolsText(key, subjectMode) {
+  return subjectMode === 'maths' ? TRUNK_TEXT[key] : STATESYM_TEXT[key];
+}
+function subjectChecklistBodyFor(mode) {
+  if (mode === 'maths') return subjectChecklistBody(mode);
+  const sci = STATESYM_TEXT.SUBJECT_CHECKLIST_SCIENCE;
+  if (mode === 'science') return 'For Science: check ' + sci + '.';
+  return 'Apply the checks for the subject of each question — Maths: ' + SUBJECT_CHECKLIST_MATHS +
+    '. Science: ' + sci + '.';
+}
+// R1: the server sentences of the deterministic snap (postprocess.cjs snapOneMarkQuestion).
+const ONE_MARK_FULL_ANNOTATION = 'No mark is lost here: a 1-mark question scores 0 or 1, and your answer is right — but fix this for longer answers.';
+const ONE_MARK_WITHHELD_ANNOTATION = 'A 1-mark question scores 0 or 1 (no half marks), so this step earns no mark on its own while the answer is not right.';
+// review N2: the note an upgraded MCQ gets when its pick was read but its correct option could not be confirmed.
+const OPTION_UNCONFIRMED_NOTE = "We couldn't confirm the correct option for this question, so it has not been marked — please check it again.";
+const ONE_MARK_NOTE = 'A 1-mark question is marked 0 or 1 — there are no half marks.';
+
 /* ── Server-produced sentences (appended / substituted after the model) ─────────────
    ★ P11 RETIRED: one fixed departure sentence used to be appended on ANY departure flag,
    so it was false on 13 of 31 outputs that showed it (an arithmetic slip, a calculator
@@ -481,4 +563,19 @@ module.exports = {
   unitComment,
   LANGUAGE_NOT_MARKED_ANNOTATION,
   NOT_GRADED_ERROR_NOTE,
+  // GRADER-HALFMARK-1 (owner rulings R1 / R2, 9 Dec 2026)
+  HALFMARK_1M_OFF,
+  STATESYM_OFF,
+  swapExact,
+  SWAP_MISSES,
+  FINAL_ANSWER_PROMPT_R1,
+  SEPARATE_VALUES_PROMPT_R1,
+  STATE_SYMBOLS_COMMENT,
+  STATESYM_TEXT,
+  stateSymbolsText,
+  subjectChecklistBodyFor,
+  ONE_MARK_FULL_ANNOTATION,
+  ONE_MARK_WITHHELD_ANNOTATION,
+  ONE_MARK_NOTE,
+  OPTION_UNCONFIRMED_NOTE,
 };
