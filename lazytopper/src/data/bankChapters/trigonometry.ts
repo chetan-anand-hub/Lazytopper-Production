@@ -2,7 +2,7 @@
 // Regenerate from lazytopper/ with: pnpm run gen:bank-chapters
 // src/data/bankChapters/bankChapters.guard.test.ts fails when this file disagrees with the aggregator.
 
-// Chapter "trigonometry" (Maths): 394 served rows from 20 source arrays, 142 withheld.
+// Chapter "trigonometry" (Maths): 394 served rows from 21 source arrays, 144 withheld.
 // Each source is [spread position in RAW_CANONICAL_QUESTION_BANK, the array, is it an AI pack].
 
 import { defineChapter } from "./defineChapter";
@@ -26,6 +26,7 @@ import { TRIGONOMETRY_PYQ_2024 } from "../questionBanks/class10/maths/trigonomet
 import { TRIGONOMETRY_PYQ_2025 } from "../questionBanks/class10/maths/trigonometry.pyq2025";
 import { CURATED_INLINE_QUESTIONS } from "../questionBanks/class10/curatedInline";
 import { TRIGONOMETRY_CBQ_LT_GENERATED } from "../questionBanks/class10/maths/trigonometry.cbq.ltgen";
+import { TEST_SERIES_REVISION_ROWS } from "../questionBanks/class10/testSeriesRevisions";
 
 export default defineChapter("trigonometry", [
   [2, TR3_PACK3, true],
@@ -48,6 +49,7 @@ export default defineChapter("trigonometry", [
   [353, TRIGONOMETRY_PYQ_2025, false],
   [415, CURATED_INLINE_QUESTIONS, false],
   [436, TRIGONOMETRY_CBQ_LT_GENERATED, false],
+  [461, TEST_SERIES_REVISION_ROWS, false],
 ], [
   "TR3-015",
   "TR3-059",
@@ -191,4 +193,6 @@ export default defineChapter("trigonometry", [
   "PYQ-M-2024-TRIG-010b",
   "PYQ-M-2024-TRIG-011a",
   "PYQ-M-2024-TRIG-013",
+  "TRIG-N-EXMPLR-8-LA-001-R2",
+  "TRIG-N-EXMPLR-8-AR-001-R2",
 ]);

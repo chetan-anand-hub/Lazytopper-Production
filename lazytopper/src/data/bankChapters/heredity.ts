@@ -2,7 +2,7 @@
 // Regenerate from lazytopper/ with: pnpm run gen:bank-chapters
 // src/data/bankChapters/bankChapters.guard.test.ts fails when this file disagrees with the aggregator.
 
-// Chapter "heredity" (Science): 298 served rows from 22 source arrays, 59 withheld.
+// Chapter "heredity" (Science): 298 served rows from 23 source arrays, 60 withheld.
 // Each source is [spread position in RAW_CANONICAL_QUESTION_BANK, the array, is it an AI pack].
 
 import { defineChapter } from "./defineChapter";
@@ -28,6 +28,7 @@ import { heredityPYQ2024 } from "../questionBanks/class10/science/heredity.pyq20
 import { CURATED_INLINE_QUESTIONS } from "../questionBanks/class10/curatedInline";
 import { HEREDITY_CBQ_LT_GENERATED } from "../questionBanks/class10/science/heredity.cbq.ltgen";
 import { HEREDITY_CBQ_B1_LT_GENERATED } from "../questionBanks/class10/science/heredity.b1.cbq.ltgen";
+import { TEST_SERIES_REVISION_ROWS } from "../questionBanks/class10/testSeriesRevisions";
 
 export default defineChapter("heredity", [
   [40, REPRODUCTION_PACK1, true],
@@ -52,6 +53,7 @@ export default defineChapter("heredity", [
   [415, CURATED_INLINE_QUESTIONS, false],
   [425, HEREDITY_CBQ_LT_GENERATED, false],
   [448, HEREDITY_CBQ_B1_LT_GENERATED, false],
+  [461, TEST_SERIES_REVISION_ROWS, false],
 ], [
   "HE-H04",
   "HE2-005",
@@ -112,4 +114,5 @@ export default defineChapter("heredity", [
   "LTG-S-HERED-297",
   "LTG-S-HERED-298",
   "LTG-S-HERED-299",
+  "HERED-EXMPLR-8-MCQ-002-R2",
 ]);

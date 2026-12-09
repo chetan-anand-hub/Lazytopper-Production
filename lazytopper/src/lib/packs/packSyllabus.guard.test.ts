@@ -416,12 +416,13 @@ describe("re-coded graded papers", () => {
     const holds = ["PK-M-FULL-M8", "PK-S-CRAE-CT2", "PK-S-ABAS-CT2", "PK-S-MANM-CT1", "PK-S-MANM-WS", "PK-S-ELE-CT2", "PK-M-SV-CBQ2", "PK-M-SV-CBQ3", "PK-M-SV-CBQ4", "PK-M-SV-CBQ5", "PK-M-SV-CBQ6", "PK-M-SV-CBQ7", "PK-M-SV-CBQ8", "PK-S-CRAE-CBQ2", "PK-S-ABAS-CBQ1", "PK-S-ABAS-CBQ4", "PK-S-MANM-CBQ1", "PK-S-MANM-CBQ2", "PK-S-MANM-CBQ3", "PK-S-ELE-CBQ3"];
     expect([...REVISED_PACK_PAPER_CODES.keys()]).toEqual([...syllabus, ...holds]);
     // HELD-KEYS-2 (owner ruling 8 Dec 2026): the Metals Worksheet swapped a second question (METAL-EXMPLR-3-MCQ-011 -> METAL-NCERT-3-MCQ-001), so it is -V3;
+    // TS-VERSION-1 (owner ruling 8 Dec 2026): Mock 5 swapped a second question (METAL-NCERT-3-MCQ-002 -> METAL-EXMPLR-3-MCQ-025), so it is -V3 too.
     // As with every re-code, the pin holds the built code only; a -V2 buyer's saved record (sessionRecords/{uid}/records/<code>) keeps grading.
-    const third = new Set(["PK-S-MANM-WS"]);
+    const third = new Set(["PK-S-MANM-WS", "PK-S-FULL-M5"]);
     for (const [old, now] of REVISED_PACK_PAPER_CODES) expect(now).toBe(`${old}-${third.has(old) ? "V3" : "V2"}`);
     expect(packPaperCode({ kind: "ws", chapter: "metals-and-non-metals" })).toBe("PK-S-MANM-WS-V3");
     expect(packPaperCode({ kind: "ws", chapter: "polynomials" })).toBe("PK-M-PO-WS-V2");
-    expect(packPaperCode({ kind: "mock", subject: "science", n: 5 })).toBe("PK-S-FULL-M5-V2");
+    expect(packPaperCode({ kind: "mock", subject: "science", n: 5 })).toBe("PK-S-FULL-M5-V3");
     expect(packPaperCode({ kind: "ws", chapter: "magnetic-effects-of-electric-current" })).toBe("PK-S-MEOE-WS-V2");
     expect(packPaperCode({ kind: "ws", chapter: "triangles" })).toBe("PK-M-TRI-WS");
     expect(packPaperCode({ kind: "ct1", chapter: "polynomials" })).toBe("PK-M-PO-CT1");

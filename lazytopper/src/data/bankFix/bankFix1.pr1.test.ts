@@ -14,6 +14,7 @@
  *      files it under Others only. Data invariant that keeps the two isPYQQuestion copies
  *      agreeing: no row with `sourceOverride` carries `pyqYear` / `pyqSet` / `isPYQ`.
  */
+import { TEST_SERIES_REVISION_ROWS } from "../questionBanks/class10/testSeriesRevisions";
 import { describe, it, expect } from "vitest";
 import {
   RAW_CANONICAL_QUESTION_BANK,
@@ -71,6 +72,8 @@ describe("BANK-FIX-1 PR-1 · ids unchanged", () => {
       "OE-NCERT-13-SA-011", "OE-NCERT-13-SA-012", "OE-NCERT-13-SA-013", "OE-NCERT-13-MCQ-001", "OE-NCERT-13-MCQ-002",
       // 2026-10-23 PYQ-RESTORE-B PR-1: the 17 CBSE 2025 Triangles rows of maths/triangles.pyq2025.ts (read from the ledger, not retyped).
       ...PYQ_RESTORE_B_MATHS.filter((e) => e.verdict === "added").map((e) => e.id),
+      // 2026-12-09 TS-VERSION-1: the 4 corrected Test Series rows (series-only, withheld), read from their own file.
+      ...TEST_SERIES_REVISION_ROWS.map((q) => q.id),
     ]);
     const preexisting = RAW_CANONICAL_QUESTION_BANK.filter(
       (q) => (q as CanonicalQuestion).origin !== "lt-generated" && !ADDED_AFTER_BANK_FIX_1.has(q.id),

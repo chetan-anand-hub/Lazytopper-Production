@@ -1064,8 +1064,9 @@ test('TS-THEMES-1 kill switch TS_FOCUS_SETS_DISABLED: focus sets are no longer a
 });
 
 test('TS-THEMES-1: the REAL files load as ONE manifest - 180 series papers + 30 focus sets, none dropped, no prefix is a prefix of another', () => {
-  const { MANIFEST_FILES, FOCUS_MANIFEST_PATH, isFocusPaper, isMorePaper } = require('./testSeriesChecks.cjs');
-  assert.deepEqual([...MANIFEST_FILES], [MANIFEST_PATH, FOCUS_MANIFEST_PATH]);
+  const { MANIFEST_FILES, FOCUS_MANIFEST_PATH, VERSIONS_MANIFEST_PATH, isFocusPaper, isMorePaper } = require('./testSeriesChecks.cjs');
+  // TS-VERSION-1: the paper-versions file loads with them; a version attaches to its paper and is never counted as one.
+  assert.deepEqual([...MANIFEST_FILES], [MANIFEST_PATH, FOCUS_MANIFEST_PATH, VERSIONS_MANIFEST_PATH]);
   assert.match(FOCUS_MANIFEST_PATH, /server[\\/]data[\\/]testSeriesFocusSets\.json$/);
   const logs = [];
   const m = loadManifest(MANIFEST_FILES, { error: (x) => logs.push(x) });
