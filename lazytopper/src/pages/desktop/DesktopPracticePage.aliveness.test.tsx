@@ -124,17 +124,21 @@ describe("Practice hub aliveness (guards the #492 grey-out class)", () => {
     expect(stripe!.style.background).toContain("linear-gradient");
   }, 30000);
 
-  it("the gated CTA still prompts — and is still inert (the gate is not styling)", async () => {
+  it("the gated CTA still prompts — and still never navigates (the gate is not styling)", async () => {
     await renderOnArrival();
-    // Gated: a non-button span with no navigation handler. If this ever becomes
-    // a <button>, the routing gate has been lost to a styling change.
-    const prompts = Array.from(
-      document.querySelectorAll<HTMLElement>(".lt-mode-card span[aria-disabled]"),
+    // HUB-UX-1: with no topic the CTA is a real <button> ("Choose a topic first ↑") — but it must
+    // never carry the card's destination. Tapping it opens step 1's topic list and stays on the hub.
+    const gated = Array.from(
+      document.querySelectorAll<HTMLElement>('.lt-mode-card[data-needs-topic="true"] .lt-mode-card__cta'),
     );
-    expect(prompts.length).toBeGreaterThan(0);
-    for (const p of prompts) {
-      expect(p.tagName).toBe("SPAN");
-      expect(p.textContent).toMatch(/pick a topic/i);
+    expect(gated.length).toBeGreaterThan(0);
+    for (const cta of gated) {
+      expect(cta.textContent).toMatch(/choose a topic first/i);
     }
+    await act(async () => {
+      gated[0].click();
+    });
+    expect(screen.getByLabelText("What to work on")).toBeInTheDocument();
+    expect(screen.getByTestId("hub-topic-trigger")).toHaveAttribute("aria-expanded", "true");
   }, 30000);
 });

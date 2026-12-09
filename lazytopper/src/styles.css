@@ -153,15 +153,19 @@
   color: var(--text);
 }
 
-/* Light mode: global form element overrides */
-[data-theme="light"] input,
+/* Light mode: global form element overrides.
+   HUB-UX-1 — TEXT-LIKE inputs only. `input:where(:not(...))` keeps the selector's specificity
+   exactly as before (:where adds none), so every component rule that beat it still does; it
+   just no longer reaches checkbox / radio / range / file / color / hidden inputs, which keep
+   their native look (the hub's "Add a timer" tick used to render as an empty bordered box). */
+[data-theme="light"] input:where(:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="hidden"])),
 [data-theme="light"] select {
   border: 1px solid var(--bg-card-border);
   background: var(--bg-card);
   color: var(--text);
 }
 
-[data-theme="light"] input:focus,
+[data-theme="light"] input:where(:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="hidden"])):focus,
 [data-theme="light"] select:focus {
   border-color: #22c55e;
   background: var(--bg-card);
@@ -304,7 +308,10 @@ label {
   font-weight: 700;
 }
 
-input,
+/* HUB-UX-1 — text-like inputs only (same :where scoping as the light-mode rule above; the
+   specificity is unchanged). A checkbox / radio / range / file / color input is never stretched
+   to 100% width, padded or given appearance:none here. */
+input:where(:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="hidden"])),
 select {
   width: 100%;
   padding: 12px 14px;
@@ -322,7 +329,7 @@ select {
   font-family: var(--font-body);
 }
 
-input:focus,
+input:where(:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="hidden"])):focus,
 select:focus {
   border-color: #22c55e;
   background: rgba(255,255,255,0.08);

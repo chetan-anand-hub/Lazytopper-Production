@@ -1,7 +1,7 @@
 // SPEED-HUB-3 (review F1/F3) — the hub's deferred navigations, with the REAL afterNextPaint:
 //   · the tapped mode card shows its pressed state in the tap's own frame, before the route moves;
-//   · the hub's QP-card "My results" link (was "Your past sessions") double-tapped inside the deferral frame pushes the route ONCE
-//     (Back returns to the hub, not to a second copy of the scorecard).
+//   · a mode card double-tapped inside the deferral frame pushes the route ONCE (Back returns to the hub,
+//     not to a second copy of the page). HUB-UX-1 retired the QP card's own "My results" link this used to pin.
 
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { render, screen, cleanup, fireEvent, act, within } from "@testing-library/react";
@@ -87,16 +87,19 @@ describe("SPEED-HUB-3 — deferred hub navigation", () => {
     expect((await screen.findByTestId("probe")).getAttribute("data-url")).toMatch(/^\/practice\/10\/Maths\?topic=real-numbers/);
   });
 
-  it("F3: the QP card's 'My results' link double-tapped inside the frame pushes the route once (QP-HISTORY-1)", async () => {
+  it("F3: a mode card double-tapped inside the frame pushes the route once (Back returns to the hub)", async () => {
+    // HUB-UX-1: the QP card's own "My results" link is gone (the page-level button covers it), so the
+    // once-per-gesture property is pinned on the card itself. u1's newest saved session is Real Numbers
+    // (seeded above), so step 1 opens on it and the card is ready without a pick.
     auth.user = { uid: "u1" };
     await renderHub("/practice-hub");
-    expect(screen.queryByRole("region", { name: "Your past sessions" })).toBeNull();
-    const link = screen.getByTestId("hub-qp-history-link");
-    fireEvent.click(link);
-    fireEvent.click(link);
-    expect((await screen.findByTestId("probe")).getAttribute("data-url")).toBe("/practice/10/Maths?history=1");
+    expect(screen.queryByTestId("hub-qp-history-link")).toBeNull();
+    const cta = screen.getByRole("button", { name: /start quick practice/i });
+    fireEvent.click(cta);
+    fireEvent.click(cta);
+    expect((await screen.findByTestId("probe")).getAttribute("data-url")).toMatch(/^\/practice\/10\/Maths\?topic=real-numbers&/);
     fireEvent.click(screen.getByRole("button", { name: "back" }));
-    expect(await screen.findByTestId("hub-qp-history-link")).toBeInTheDocument();
+    expect(await screen.findByRole("button", { name: /start quick practice/i })).toBeInTheDocument();
     expect(screen.queryByTestId("probe")).toBeNull();
   });
 });

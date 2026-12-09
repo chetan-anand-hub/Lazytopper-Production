@@ -95,11 +95,16 @@ describe("Practice hub - past sessions moved to the Quick Practice page (QP-HIST
     expect(screen.queryByText(/QP-M-REAL-0000000/)).toBeNull();
   });
 
-  it("★★ one small 'My results' link (was 'Your past sessions') opens the Quick Practice page with its history panel (history=1)", async () => {
+  it("★★ HUB-UX-1: the Quick Practice card has no 'My results' link of its own — the page-level 'My results' button covers every set", async () => {
     auth.user = { uid: "u1" };
     await renderHub();
-    fireEvent.click(screen.getByTestId("hub-qp-history-link"));
-    expect(screen.getByTestId("probe").getAttribute("data-url")).toBe("/practice/10/Maths?history=1");
+    expect(screen.queryByTestId("hub-qp-history-link")).toBeNull();
+    const qpCard = document.querySelector<HTMLElement>('.lt-mode-card[data-mode="quick"]');
+    expect(qpCard).not.toBeNull();
+    expect(qpCard!.textContent).not.toMatch(/My results/);
+    // The ONE "My results" entry on the hub: the page-level picker button (SESSIONS-PICKER-1).
+    expect(screen.getByTestId("hub-sessions-button")).toHaveTextContent("My results");
+    expect(screen.getAllByText("My results")).toHaveLength(1);
   });
 
   it("CONTROL: signed-out (and a local browse session) -> no link, hub exactly as before", async () => {
