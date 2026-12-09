@@ -51,7 +51,7 @@ import {
   type StudyReadModel,
 } from "../../services/progressReadModel";
 import { TOPIC_HUB_TREND_WINDOW, WINDOW_DAYS, getTopicTrendFromCloud, isShortSpan, type ConceptEvidence } from "../../services/progressStore";
-import { lostMarksOf, splitPaperMarks, viewRowsFrom } from "../../services/meSplit";
+import { attemptedLostMarksOf, lostMarksOf, splitPaperMarks, viewRowsFrom } from "../../services/meSplit";
 import { istDayKey } from "../../services/tutorSessionStore";
 import type { MistakeLogEntry } from "../../services/mistakeLogService";
 import type { TutorBrief, TutorBriefChapter, TutorBriefSubject } from "../../ai/tutorClient";
@@ -401,7 +401,7 @@ function chapterConceptActivity(
 function subjectBlockOf(model: StudyReadModel): Pick<TutorBriefSubject, "chapters" | "improved"> {
   const nameOf = (r: { key: string; label: string }): string => desktopTopicForWeakAreaKey(r.key)?.name || r.label || r.key;
   const lost = model.progress.topics
-    .map((r) => ({ r, lost: lostMarksOf(r) }))
+    .map((r) => ({ r, lost: attemptedLostMarksOf(r) })) // NOT-ATTEMPTED-1: attempted losses only
     .filter((x): x is { r: (typeof model.progress.topics)[number]; lost: number } => x.lost !== null && x.lost > 0)
     .sort((a, b) => b.lost - a.lost)
     .slice(0, 3);

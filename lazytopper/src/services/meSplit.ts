@@ -26,6 +26,19 @@ export function lostMarksOf(rung: RungTrend): number | null {
   return Math.max(0, round1(available - scored));
 }
 
+/**
+ * NOT-ATTEMPTED-1 (owner ruling 10 Dec 2026) — the marks a rung LOST ON WHAT WAS ATTEMPTED: `lostMarksOf` minus the marks of
+ * questions left blank / not attempted (`marksNotAttempted`). The one figure that RANKS a chapter as weak (Weak Area Practice,
+ * Me's chapter list, the tutor's "cost you the most"): a question not attempted is not a mistake and never makes a chapter weak.
+ * `lostMarksOf` stays the honest total for the paper split, where "not attempted" is its own group.
+ */
+export function attemptedLostMarksOf(rung: RungTrend): number | null {
+  const lost = lostMarksOf(rung);
+  if (lost === null) return null;
+  const notAttempted = Number(rung.marksNotAttempted) || 0;
+  return Math.max(0, round1(lost - (notAttempted > 0 ? notAttempted : 0)));
+}
+
 export interface PaperSplit {
   available: number;
   secured: number;

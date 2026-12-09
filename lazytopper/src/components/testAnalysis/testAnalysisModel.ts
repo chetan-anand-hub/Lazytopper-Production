@@ -282,9 +282,14 @@ export function chapterPracticePath(subject: DisplaySubject, chapter: string): s
   return `/practice/10/${subject}?topic=${encodeURIComponent(chapter)}`;
 }
 
+/** NOT-ATTEMPTED-1 (owner ruling 10 Dec 2026) — a question left blank, not uploaded or revealed ("show the answer") is not a
+ *  mistake and never makes a chapter weak: the weak-chapter ranking reads ATTEMPTED questions only. */
+const attemptedOnly = (rows: readonly AnalysedQuestion[]): AnalysedQuestion[] => rows.filter((r) => r.miss !== "not-attempted");
+
 export function weakestChapters(rows: readonly AnalysedQuestion[], limit = 3, minMarks = MIN_CHAPTER_MARKS): WeakChapter[] {
   const byKey = new Map<string, { chapter: string; label: string; subject: DisplaySubject; awarded: number; total: number }>();
-  for (const r of rows) {
+  // NOT-ATTEMPTED-1: attempted questions only (the MIN_CHAPTER_MARKS floor is then a floor of ATTEMPTED marks).
+  for (const r of attemptedOnly(rows)) {
     if (!r.chapter || r.total <= 0) continue;
     const key = `${r.subject}|${r.chapter}`;
     const b = byKey.get(key) ?? { chapter: r.chapter, label: r.chapterLabel ?? r.chapter, subject: r.subject, awarded: 0, total: 0 };
@@ -304,6 +309,40 @@ export function weakestChapters(rows: readonly AnalysedQuestion[], limit = 3, mi
     .slice(0, limit);
 }
 
+export interface NotAttemptedChapter {
+  chapter: string;
+  label: string;
+  subject: DisplaySubject;
+  /** Marks of the not-attempted questions in this chapter. */
+  marks: number;
+}
+
+/**
+ * NOT-ATTEMPTED-1 — chapters whose ONLY graded questions were not attempted (blank / not uploaded / revealed). Shown separately
+ * and honestly as "Not attempted yet", never as weak. A chapter with any attempted question is not listed here. Label-sorted.
+ */
+export function notAttemptedChapters(rows: readonly AnalysedQuestion[]): NotAttemptedChapter[] {
+  const attempted = new Set(attemptedOnly(rows).filter((r) => r.chapter).map((r) => `${r.subject}|${r.chapter}`));
+  const byKey = new Map<string, NotAttemptedChapter>();
+  for (const r of rows) {
+    if (r.miss !== "not-attempted" || !r.chapter) continue;
+    const key = `${r.subject}|${r.chapter}`;
+    if (attempted.has(key)) continue;
+    const b = byKey.get(key) ?? { chapter: r.chapter, label: r.chapterLabel ?? r.chapter, subject: r.subject, marks: 0 };
+    b.marks += r.total;
+    byKey.set(key, b);
+  }
+  return [...byKey.values()].sort((a, b) => a.label.localeCompare(b.label));
+}
+
+/** NOT-ATTEMPTED-1 — the honest empty state when too little was ATTEMPTED to rank chapters. */
+export const WEAK_EMPTY_LINE = "Not enough attempted to find weak chapters yet. Questions you didn't attempt are not counted as mistakes.";
+
+/** NOT-ATTEMPTED-1 — "Not attempted yet: Trigonometry, Real Numbers" (never "weak"). */
+export function notAttemptedYetLine(chapters: readonly Pick<NotAttemptedChapter, "label">[]): string {
+  return `Not attempted yet: ${chapters.map((c) => c.label).join(", ")}`;
+}
+
 /* ── 4. mistake notebook ────────────────────────────────────────────────────────────────── */
 
 export interface NotebookFilter {
@@ -313,7 +352,8 @@ export interface NotebookFilter {
 
 /** Lost-marks questions, newest test first, then question order. */
 export function notebookEntries(rows: readonly AnalysedQuestion[], filter: NotebookFilter): AnalysedQuestion[] {
-  return missedOnly(rows)
+  // NOT-ATTEMPTED-1: the MISTAKE notebook lists mistakes — a question not attempted is not one.
+  return missedOnly(attemptedOnly(rows))
     .filter((r) => filter.subject === "all" || r.subject === filter.subject)
     .filter((r) => filter.chapter === "all" || r.chapter === filter.chapter)
     .sort((a, b) => b.gradedAt - a.gradedAt || a.worksheetId.localeCompare(b.worksheetId) || a.qNumber - b.qNumber);
@@ -322,7 +362,7 @@ export function notebookEntries(rows: readonly AnalysedQuestion[], filter: Noteb
 /** The chapters present among lost-marks questions (for the filter), label-sorted. */
 export function notebookChapters(rows: readonly AnalysedQuestion[], subject: DisplaySubject | "all"): Array<{ chapter: string; label: string }> {
   const m = new Map<string, string>();
-  for (const r of missedOnly(rows)) {
+  for (const r of missedOnly(attemptedOnly(rows))) {
     if (!r.chapter) continue;
     if (subject !== "all" && r.subject !== subject) continue;
     m.set(r.chapter, r.chapterLabel ?? r.chapter);
