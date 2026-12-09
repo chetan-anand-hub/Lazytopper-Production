@@ -8,7 +8,6 @@ import {
   NOT_ATTEMPTED,
   OPTION_ONLY_LABEL,
   UNTYPED_MARKS_LABEL,
-  WRONG_OPTION_LABEL,
   countWithUnit,
   effectivePaperCounts,
   effectiveStepStatus,
@@ -46,6 +45,11 @@ import type { CheckSolutionAnnotatedStep } from "../../ai/aiClient";
  * per-step marks are the grader's own, and an objective question shows its 0-or-full mark only (CBSE: no method marks).
  * Every class is .lt-gp__* so the PDF exporter keeps whole lines together at a page cut (worksheetPdfExport ATOM_SELECTOR).
  */
+
+/** GRADED-SHEET-V2 (owner ruling 8 Dec 2026) - the per-question tag for a wrong MCQ / Assertion-Reason pick with no working:
+ *  what happened, never "reason not recorded". Display copy only. Kept HERE, not in lib/mistakeDisplay (which the entry chunk
+ *  loads), so the PERF-3 entry chunk is byte-unchanged; it sits beside OPTION_ONLY_LABEL's meaning. */
+export const WRONG_OPTION_LABEL = "Wrong option chosen";
 
 export type SheetTone = "full" | "part" | "zero" | "pend";
 

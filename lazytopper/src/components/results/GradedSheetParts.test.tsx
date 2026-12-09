@@ -10,8 +10,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { WorksheetGradedPrintDoc } from "../worksheet/WorksheetGradedPrintDoc";
 import { CheckImproveGradedPrintDoc, storedCheckImprovePrintProps } from "../checkimprove/CheckImproveGradedPrintDoc";
-import { isRecordKey, sheetTitle } from "./GradedSheetParts";
-import { WRONG_OPTION_LABEL } from "../../lib/mistakeDisplay";
+import { WRONG_OPTION_LABEL, isRecordKey, sheetTitle } from "./GradedSheetParts";
 import type { PersistedWorksheet, PersistedWorksheetQuestion } from "../../services/worksheetSessionStore";
 import type { WorksheetGradeResponse, WorksheetQuestionGrade } from "../../ai/aiClient";
 
