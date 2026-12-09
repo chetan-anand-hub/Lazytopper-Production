@@ -554,7 +554,7 @@ check("APP-TESTS: vitest actually RUNS in CI (quality-gate.yml has a required `v
    ★★ SCORECARD-MI-1 PR-2 (H6/H8) — the lifted tutorRoundTrip.ts ban, re-formed.
    superseded by owner ruling 2026-10-05: taxonomy and wording; marks not counts.
    The REAL openers are transpiled (TypeScript's transpileModule: no type-check, type-only imports
-   erased; the one runtime import is the pure lib/mistakeDisplay) and CALLED — never re-derived.
+   erased; the runtime imports are the pure lib/mistakeDisplay and scorecardReviewHref) and CALLED — never re-derived.
    ══════════════════════════════════════════════════════════════════════════ */
 check("FORBIDDEN(lifted): tutorRoundTrip.ts is NOT in the guarded set (owner ruling 2026-10-05; ban replaced by tutorRoundTrip.contract.test.ts + the opener pins)",
   !FORBIDDEN.includes("lazytopper/src/pages/tutor/tutorRoundTrip.ts"),
@@ -563,7 +563,9 @@ check("FORBIDDEN(lifted): tutorRoundTrip.ts is NOT in the guarded set (owner rul
   const requireCjs = createRequire(import.meta.url);
   const ts = requireCjs(path.join(LAZY, "node_modules", "typescript"));
   const out = mkdtempSync(path.join(tmpdir(), "lt-qpov-"));
-  for (const rel of ["pages/tutor/tutorRoundTrip.ts", "lib/mistakeDisplay.ts"]) {
+  // ENTRY-SLIM-1: tutorRoundTrip re-exports its three `review=` helpers from the pure
+  // pages/tutor/scorecardReviewHref.ts (no runtime imports), so it is transpiled beside it.
+  for (const rel of ["pages/tutor/tutorRoundTrip.ts", "pages/tutor/scorecardReviewHref.ts", "lib/mistakeDisplay.ts"]) {
     const js = ts.transpileModule(read(`src/${rel}`), {
       compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true },
     }).outputText;
