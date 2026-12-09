@@ -15,6 +15,7 @@
 //   (never an invented one); a response with nothing graded has no sheet (`hasStoredPaperSheet`).
 // ★ BANK-LEAN-1: the bank lookups load on click (dynamic), never with the page chunk.
 
+import { paperNameWithoutCode } from "../lib/paperName";
 import type { WorksheetGradeResponse } from "../ai/aiClient";
 import type { SessionRecord } from "./sessionRecords";
 import type { CanonicalQuestion } from "../data/predictionTypes";
@@ -97,7 +98,8 @@ export async function downloadStoredPaperGradedSheet(
   await exportGradedWorksheetPdf({
     ws,
     response: printedResponse,
-    name: sheet.name,
+    // Owner ruling (9 Dec 2026): the paper code is the sheet's Ref line only, never in its title or running header.
+    name: paperNameWithoutCode(sheet.name, sheet.code),
     code: sheet.code,
     // The live Chapter Test / Full Mock download prints the shared coaching line of the response.
     coaching: storedCoaching(record, response),

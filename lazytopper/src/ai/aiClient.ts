@@ -367,6 +367,14 @@ export function isDailyLimitError(err: unknown): err is DailyLimitError {
  * (No Object.setPrototypeOf, for the same reason DailyLimitError omits it:
  * tsconfig.app.json targets ES2022, so `instanceof` already works.)
  */
+/** REVEAL-ANSWER-1 - the server refused to mark a question the student revealed on this paper (409 `answer_revealed`). */
+export class AnswerRevealedError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "AnswerRevealedError";
+  }
+}
+
 export class PremiumRequiredError extends Error {
   readonly feature: string;
   readonly tier: string;
@@ -476,6 +484,12 @@ async function handleJsonResponse<T>(res: Pick<Response, "ok" | "status" | "text
     //    refusal, not a fault — no console.error, a typed throw carrying the server's
     //    numbers. The daily_limit branch above is untouched: a 429 is a fair-use limit
     //    only when its body says `usage_limit`.
+    // REVEAL-ANSWER-1 - a question the student chose to see the answer to is never marked on that paper again: the server's
+    //    own sentence ("You chose to see the answer to Q7, so it can't be marked now ..."), typed so every surface shows it as is.
+    if (res.status === 409 && (details as { code?: unknown })?.code === "answer_revealed") {
+      throw new AnswerRevealedError(details.error || "You chose to see the answer to this question, so it can't be marked now.");
+    }
+
     if (res.status === 409 && details?.error === "trial_limit") {
       throw new FairUseLimitError(
         "trial_limit",

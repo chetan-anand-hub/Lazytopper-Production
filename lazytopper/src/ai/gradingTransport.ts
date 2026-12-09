@@ -445,6 +445,7 @@ const STUDENT_FACING_ERRORS: ReadonlySet<string> = new Set([
   "FairUseLimitError",
   "PremiumRequiredError",
   "SignInAgainError",
+  "AnswerRevealedError", // REVEAL-ANSWER-1
 ]);
 
 /**

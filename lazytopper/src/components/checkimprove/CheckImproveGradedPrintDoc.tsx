@@ -26,6 +26,7 @@ import {
   SheetSummary,
   sheetFacts,
   sheetTitle,
+  paperNameWithoutCode,
   withoutProduct,
 } from "../results/GradedSheetParts";
 import type {
@@ -218,7 +219,8 @@ export function storedCheckImprovePrintProps(args: {
   const pm = paperMarksLost(ws.results);
   return {
     code,
-    name,
+    // Owner ruling (9 Dec 2026): the code is the Ref line only - never in the title, nor the running header built from `name`.
+    name: paperNameWithoutCode(name, code),
     metaLine: single
       ? `${product} · ${ws.results[0].totalMarks} mark${ws.results[0].totalMarks === 1 ? "" : "s"}`
       : `${product} · ${ws.totalQuestions} question${ws.totalQuestions === 1 ? "" : "s"} · ${ws.worksheetTotalMarks} marks`,
@@ -314,7 +316,7 @@ export function CheckImproveGradedPrintDoc({
         <div className="lt-gp__meta">
           {/* Design 9 — the product is named ONCE (the tag line); R1 — the paper code is a small reference, hidden for an
               Important Questions storage id (showCode false), never the title. */}
-          <b>{sheetTitle(withoutProduct(name, product), "Graded answer sheet")}</b>
+          <b>{sheetTitle(withoutProduct(name, product), "Graded answer sheet", code)}</b>
           {showCode ? <SheetRef code={code} /> : null}
           {withoutProduct(metaLine, product) && <span>{withoutProduct(metaLine, product)}</span>}
         </div>

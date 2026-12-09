@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { isRecordKey, paperNameWithoutCode } from "../../lib/paperName";
 import { MathText } from "../question/MathText";
 import { StepAnnotation } from "./StepAnnotation";
 import { RubricBlock, WithdrawnWorkBlock } from "./GradeStateParts";
@@ -87,13 +88,12 @@ export function sheetQuestionTag(q: GradedQuestionLike): { label: string; cls: s
   return null;
 }
 
-/** An internal record key ("IQ-M-1A2B3C4D", "CI-S-LIFE-03") is never a sheet's title. */
-export function isRecordKey(s: unknown): boolean {
-  return /^[A-Z]{2,4}(?:-[A-Z0-9]+){1,4}$/.test(String(s ?? "").trim());
-}
+// Owner ruling (9 Dec 2026): pure name helpers live in a tiny module so a page that only needs them (SurfaceHistory) does not
+// pull this sheet's components into its first load.
+export { isRecordKey, paperNameWithoutCode };
 
-export function sheetTitle(name: unknown, fallback: string): string {
-  const n = String(name ?? "").trim();
+export function sheetTitle(name: unknown, fallback: string, code?: string | null): string {
+  const n = paperNameWithoutCode(name, code);
   return n && !isRecordKey(n) ? n : fallback;
 }
 

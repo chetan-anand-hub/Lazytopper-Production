@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { paperNameWithoutCode } from "../../lib/paperName";
 import {
   getSurfaceHistory,
   getSubjectProgress,
@@ -304,7 +305,8 @@ export default function SurfaceHistory({ surface, uid, embedded, pendingOnly, on
           await mod.exportGradedWorksheetPdf({
             ws,
             response: grade,
-            name: record.title,
+            // Owner ruling (9 Dec 2026): the paper code is the sheet's Ref line only, never in its title or running header.
+            name: paperNameWithoutCode(record.title, record.id),
             code: record.id,
             coaching: storedCoaching(record, grade),
             kindLabel: doc.gradedSheetKindFor(record.surface),
