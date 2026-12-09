@@ -1,4 +1,4 @@
-import React, { lazy, memo, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { lazy, memo, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { MISTAKE_TYPE_LABEL, STORED_MISTAKE_TYPES, isHabitOnlyEntry } from "../../lib/mistakeDisplay";
 import type { TypeMarks } from "../../services/meHomeSummary";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
@@ -40,6 +40,8 @@ import ExamPracticeStrip from "../../components/seoPages/ExamPracticeStrip";
 import { firePackEntryClick } from "../../lib/packs/packEntry";
 import LandingOfferBase from "../../components/packs/LandingOfferLazy";
 import { appendFullSubjectScope } from "../../components/practice/fullSubjectPractice";
+import { lastPractisedScope } from "../../components/practice/lastPractisedScope";
+import { getSessionRecordsFromCloud, loadLocalSessionRecords } from "../../services/sessionRecords";
 // BANK-LEAN-1 (P18): `import type`, NOT `import { type … }`. Under this repo's
 // `verbatimModuleSyntax`, the inline form is emitted as `import {} from "…"` — a
 // side-effect import that kept predictionDataService → predictionCore →
@@ -432,6 +434,11 @@ interface TopicDropdownProps {
   onPickSingle: (slug: string) => void;
   onToggle: (slug: string) => void;
   label: string;
+  /** HUB-UX-1 — each increment opens the list and focuses its button (a mode card tapped with no
+   *  topic chosen asks for one). 0 = never asked. */
+  openSignal?: number;
+  /** HUB-UX-1 — told when the list opens or closes (not on mount). */
+  onOpenChange?: (open: boolean) => void;
 }
 function TopicDropdown({
   topics,
@@ -441,9 +448,27 @@ function TopicDropdown({
   onPickSingle,
   onToggle,
   label,
+  openSignal = 0,
+  onOpenChange,
 }: TopicDropdownProps) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const seenSignalRef = useRef(openSignal);
+  useEffect(() => {
+    if (openSignal === seenSignalRef.current) return;
+    seenSignalRef.current = openSignal;
+    setOpen(true);
+    triggerRef.current?.focus({ preventScroll: true });
+  }, [openSignal]);
+  const onOpenChangeRef = useRef(onOpenChange);
+  onOpenChangeRef.current = onOpenChange;
+  const wasOpenRef = useRef(open);
+  useEffect(() => {
+    if (wasOpenRef.current === open) return;
+    wasOpenRef.current = open;
+    onOpenChangeRef.current?.(open);
+  }, [open]);
 
   // Close on an outside click / Escape — the panel is inline, so it must not
   // linger once the learner moves on.
@@ -485,10 +510,12 @@ function TopicDropdown({
   return (
     <div ref={wrapRef} style={{ position: "relative", maxWidth: 340 }}>
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="listbox"
+        data-testid="hub-topic-trigger"
         style={{
           appearance: "none",
           WebkitAppearance: "none",
@@ -712,16 +739,29 @@ function StepHeaderImpl({ n, title, aside }: { n: number; title: string; aside?:
 // One of the four "How to practise" cards. Accent-coloured, icon tile,
 // hover-lift. It only RENDERS — the href it fires is computed by the frozen
 // builders in the page component and handed in as `to`.
+//
+// HUB-UX-1 (owner, 9 Dec 2026):
+//   - the WHOLE card is the tap target: the CTA <button> is the card's one interactive element and
+//     its ::after is stretched over the card (`.lt-mode-card__cta`), so a screen reader meets ONE
+//     button, never a button inside a button. The card's own controls (`extra`, the switches) sit
+//     above that layer and stay independently tappable.
+//   - with no topic chosen the CTA is a real button too ("Choose a topic first ↑"): it asks the page
+//     to open step 1's topic picker for this card (`onNeedTopic`), instead of an inert span.
+//   - the old pill "chips" are a plain muted line (`tags`) — nothing that looks tappable but isn't.
 interface ModeCardProps {
   accent: ModeAccent;
   icon: React.ReactElement;
   title: string;
   desc: string;
-  chips: string[];
+  /** Short descriptive words, shown as one muted line ("Presets · Board mix"). Not controls. */
+  tags: string[];
   cta: string;
   to: string | null;
+  /** The CTA's words when `to` is null (no topic yet), e.g. "Choose a topic first". */
   disabledHint?: string;
   onActivate: (to: string) => void;
+  /** Called with this card's accent when it is tapped while `to` is null. */
+  onNeedTopic?: (mode: ModeAccent) => void;
   extra?: React.ReactNode;
 }
 function ModeCardImpl({
@@ -729,11 +769,12 @@ function ModeCardImpl({
   icon,
   title,
   desc,
-  chips,
+  tags,
   cta,
   to,
   disabledHint,
   onActivate,
+  onNeedTopic,
   extra,
 }: ModeCardProps) {
   const [hover, setHover] = useState(false);
@@ -751,7 +792,9 @@ function ModeCardImpl({
   return (
     <article
       className="lt-mode-card"
+      data-mode={accent}
       data-pressed={pressed ? "true" : undefined}
+      data-needs-topic={disabled ? "true" : undefined}
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
       style={{
@@ -821,75 +864,91 @@ function ModeCardImpl({
       >
         {desc}
       </p>
-      {chips.length > 0 ? (
-        <div style={{ marginTop: 11, display: "flex", gap: 6, flexWrap: "wrap" }}>
-          {chips.map((c) => (
-            <span
-              key={c}
-              style={{
-                fontSize: 10.5,
-                fontWeight: 500,
-                padding: "4px 9px",
-                borderRadius: 7,
-                background: tone.tint,
-                color: tone.ink,
-              }}
-            >
-              {c}
-            </span>
-          ))}
-        </div>
+      {tags.length > 0 ? (
+        <p className="lt-mode-card__tags" data-testid={`hub-mode-tags-${accent}`}>
+          {tags.join(" · ")}
+        </p>
       ) : null}
-      {extra}
+      {extra ? <div className="lt-mode-card__extra">{extra}</div> : null}
       <div style={{ marginTop: "auto", paddingTop: 13 }}>
-        {disabled ? (
-          <span
-            aria-disabled
-            title={disabledHint}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              fontSize: 12.5,
-              fontWeight: 600,
-              color: tone.ink,
-              background: tone.tint,
-              padding: "6px 12px",
-              borderRadius: 9,
-            }}
-          >
-            {disabledHint ?? cta}
-            <IconArrowRight />
-          </span>
-        ) : (
-          <button
-            type="button"
-            onClick={() => {
-              setPressed(true);
-              onActivate(to);
-            }}
-            style={{
-              appearance: "none",
-              WebkitAppearance: "none",
-              border: "none",
-              background: "transparent",
-              padding: 0,
-              fontFamily: FONT_BODY,
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              fontSize: 12.5,
-              fontWeight: 600,
-              color: tone.ink,
-              cursor: "pointer",
-            }}
-          >
-            {cta}
-            <IconArrowRight />
-          </button>
-        )}
+        <button
+          type="button"
+          className={disabled ? "lt-mode-card__cta lt-mode-card__cta--need" : "lt-mode-card__cta"}
+          data-testid={`hub-mode-cta-${accent}`}
+          onClick={() => {
+            if (!to) {
+              onNeedTopic?.(accent);
+              return;
+            }
+            setPressed(true);
+            onActivate(to);
+          }}
+          style={{
+            color: tone.ink,
+            background: disabled ? tone.tint : "transparent",
+          }}
+        >
+          {disabled ? disabledHint ?? cta : cta}
+          {disabled ? <span aria-hidden="true">&#8593;</span> : <IconArrowRight />}
+        </button>
       </div>
     </article>
+  );
+}
+
+// ── HubSwitch (page-local) ───────────────────────────────────────────────
+// HUB-UX-1 — an on/off switch for a mode card's option ("Add a timer", "Add mistake-focus
+// mini-section"). It replaces a bare checkbox the global input rule used to flatten into an empty
+// rounded box. A real <button role="switch" aria-checked>: Enter / Space toggle it, the state is
+// visible (green track + knob when on), the tap target is 44 px tall, and it sits above the card's
+// stretched CTA so tapping it never opens the card. LOCKED: aria-disabled (it stays focusable, so
+// its reason is read out) and the reason is a visible line under it, not only a hover title.
+// Styled by class only (.lt-hub-switch*, in the page's <style> block).
+function HubSwitch({
+  checked,
+  onChange,
+  label,
+  icon,
+  locked = false,
+  lockedReason,
+  testId,
+}: {
+  checked: boolean;
+  onChange: (next: boolean) => void;
+  label: string;
+  icon?: React.ReactNode;
+  locked?: boolean;
+  lockedReason?: string | null;
+  testId: string;
+}) {
+  const reasonId = useId();
+  const showReason = locked && !!lockedReason;
+  return (
+    <div className="lt-hub-switch">
+      <button
+        type="button"
+        role="switch"
+        aria-checked={checked}
+        aria-disabled={locked ? "true" : undefined}
+        aria-describedby={showReason ? reasonId : undefined}
+        className="lt-hub-switch__btn"
+        data-testid={testId}
+        onClick={() => {
+          if (!locked) onChange(!checked);
+        }}
+      >
+        <span className="lt-hub-switch__track" aria-hidden="true">
+          <span className="lt-hub-switch__knob" />
+        </span>
+        {icon ? <span className="lt-hub-switch__icon" aria-hidden="true">{icon}</span> : null}
+        <span className="lt-hub-switch__label">{label}</span>
+      </button>
+      {showReason ? (
+        <p id={reasonId} className="lt-hub-switch__reason" data-testid={`${testId}-reason`}>
+          {lockedReason}
+        </p>
+      ) : null}
+    </div>
   );
 }
 
@@ -899,6 +958,11 @@ interface PracticeScopeBuilderProps {
   onChange: (next: DesktopScopeValue) => void;
   topics: ReturnType<typeof desktopTopicsBySubject>;
   summary: string;
+  /** HUB-UX-1 — see TopicDropdown.openSignal / onOpenChange. */
+  topicOpenSignal?: number;
+  onTopicPickerOpenChange?: (open: boolean) => void;
+  /** HUB-UX-1 — a one-line note while a tapped mode card waits for a topic, else null. */
+  pendingNote?: string | null;
 }
 const SCOPE_OPTIONS: { value: DesktopPaperScope; label: string }[] = [
   { value: "topic", label: "Single topic" },
@@ -949,6 +1013,9 @@ function PracticeScopeBuilderImpl({
   onChange,
   topics,
   summary,
+  topicOpenSignal = 0,
+  onTopicPickerOpenChange,
+  pendingNote = null,
 }: PracticeScopeBuilderProps) {
   const setSubject = (subject: DesktopSubject) =>
     onChange({
@@ -1060,6 +1127,8 @@ function PracticeScopeBuilderImpl({
             onPickSingle={setSingleTopic}
             onToggle={setSingleTopic}
             label="Choose a topic"
+            openSignal={topicOpenSignal}
+            onOpenChange={onTopicPickerOpenChange}
           />
         </div>
       ) : null}
@@ -1075,6 +1144,8 @@ function PracticeScopeBuilderImpl({
             onPickSingle={setSingleTopic}
             onToggle={toggleTopic}
             label="Select topics"
+            openSignal={topicOpenSignal}
+            onOpenChange={onTopicPickerOpenChange}
           />
           {value.selectedTopicSlugs.length < 2 ? (
             <p style={{ margin: "9px 0 0 0", fontSize: 11, color: TEXT_MUTED }}>
@@ -1095,6 +1166,11 @@ function PracticeScopeBuilderImpl({
           </p>
         </div>
       ) : null}
+
+      {/* HUB-UX-1 — while a tapped mode card waits for a topic, say what happens next. */}
+      <p className="lt-hub-pending" role="status" data-testid="hub-pending-note">
+        {pendingNote ?? ""}
+      </p>
 
       <p style={{ margin: "14px 0 0 0", fontSize: 11.5, color: TEXT_MUTED, lineHeight: 1.5 }}>
         {summary}
@@ -1681,10 +1757,18 @@ const MODE_ICON_QUICK = <IconLayers />;
 const MODE_ICON_WORKSHEET = <IconClipboard />;
 const MODE_ICON_HPQ = <IconSparkles />;
 const MODE_ICON_FULL = <IconGraduation />;
-const MODE_CHIPS_QUICK = ["Presets", "Board mix"];
-const MODE_CHIPS_WORKSHEET = ["Printable", "Sectioned"];
-const MODE_CHIPS_HPQ = ["Chapter-wise", "Board-pattern"];
-const MODE_CHIPS_FULL = ["3 hours", "80 marks"];
+// HUB-UX-1 — descriptive words under each card's line, rendered as ONE muted line (they were pill
+// "chips" that looked like buttons and did nothing).
+const MODE_TAGS_QUICK = ["Presets", "Board mix"];
+const MODE_TAGS_WORKSHEET = ["Printable", "Sectioned"];
+const MODE_TAGS_HPQ = ["Chapter-wise", "Board-pattern"];
+const MODE_TAGS_FULL = ["3 hours", "80 marks"];
+const MODE_TITLE: Record<ModeAccent, string> = {
+  quick: "Quick Practice",
+  worksheet: "Worksheet",
+  hpq: "Important Questions",
+  full: "Full Test",
+};
 
 // HUB-TS-1 — the Test Series chooser is its own lazy chunk: nothing of it loads until a tap / hover / `?ct=1` arrival.
 const loadSeriesChooser = () => import("../../components/testSeries/SeriesChooser");
@@ -1885,13 +1969,48 @@ export default function DesktopPracticePage() {
   const initialSubject: DesktopScopeValue["subject"] =
     subject === "Science" ? "Science" : "Maths";
 
-  const [scope, setScope] = useState<DesktopScopeValue>({
-    subject: initialSubject,
-    stream: "All",
-    scope: "topic",
-    topicSlug: null,
-    selectedTopicSlugs: [],
+  // HUB-UX-1 (owner, 9 Dec 2026) — step 1 opens on what the student LAST PRACTISED: the subject (and
+  // the chapter, when that session named exactly one) of their newest saved session record. Real
+  // data only (components/practice/lastPractisedScope.ts); with no record — signed out, a new
+  // account — the default above stands. A deep link's own scope (?subject= / ?topic= …) wins, and
+  // once the student touches step 1 nothing here overrides them.
+  const hasUrlScope = ["subject", "scope", "topic", "topics", "stream"].some((k) => !!params.get(k));
+  const scopeTouchedRef = useRef(hasUrlScope);
+  const [scope, setScope] = useState<DesktopScopeValue>(() => {
+    const last = !hasUrlScope && user?.uid ? lastPractisedScope(loadLocalSessionRecords(user.uid)) : null;
+    return {
+      subject: last?.subject ?? initialSubject,
+      stream: "All",
+      scope: "topic",
+      topicSlug: last?.topicSlug ?? null,
+      selectedTopicSlugs: [],
+    };
   });
+  const uidRef = useRef(user?.uid ?? null);
+  uidRef.current = user?.uid ?? null;
+  const lastReadForUidRef = useRef<string | null>(null);
+  useEffect(() => {
+    const uid = user?.uid;
+    if (!uid || scopeTouchedRef.current || lastReadForUidRef.current === uid) return;
+    lastReadForUidRef.current = uid;
+    const apply = (records: Parameters<typeof lastPractisedScope>[0]) => {
+      // A late answer for a student who has since signed out / switched, or who has already
+      // chosen something in step 1, changes nothing.
+      if (uidRef.current !== uid || scopeTouchedRef.current) return;
+      const last = lastPractisedScope(records);
+      if (!last) return;
+      setScope({ subject: last.subject, stream: "All", scope: "topic", topicSlug: last.topicSlug, selectedTopicSlugs: [] });
+    };
+    const local = loadLocalSessionRecords(uid);
+    if (local.length > 0) apply(local);
+    // This device holds no record yet (a new phone): one cloud read, which also fills the local copy.
+    else if (!user?.isLocalSession) void getSessionRecordsFromCloud(uid).then(apply, () => undefined);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.uid]);
+  const onScopeChange = useCallback((next: DesktopScopeValue) => {
+    scopeTouchedRef.current = true;
+    setScope(next);
+  }, []);
 
   // PR-K1B — Apply URL query parameters on mount to preselect context.
   // Supports: ?subject=Maths|Science &scope=topic|multi-topic|full-subject
@@ -2246,6 +2365,9 @@ export default function DesktopPracticePage() {
     if (scope.scope === "topic" && scope.topicSlug) sp.set("topic", scope.topicSlug);
     if (scope.scope === "multi-topic" && scope.selectedTopicSlugs.length)
       sp.set("topics", scope.selectedTopicSlugs.join(","));
+    // HUB-UX-1 — a Science stream chosen in step 1 travels too (the Important Questions page opens
+    // on that stream's chapters). "All" adds nothing, so every Maths / All-stream URL is unchanged.
+    if (scope.subject === "Science" && scope.stream !== "All") sp.set("stream", scope.stream);
     return withQuery(`/highly-probable/${grade}/${scope.subject}`, sp);
   };
   // Full Test — the NEW /full-mock surface. MockViewGate on the route is the
@@ -2413,13 +2535,10 @@ export default function DesktopPracticePage() {
   const openCtPicker = useCallback(() => setCtPickerOpen(true), []);
   const closeCbqPicker = useCallback(() => setCbqPickerOpen(false), []);
   const closeCtPicker = useCallback(() => setCtPickerOpen(false), []);
-  // QP-HISTORY-1 - the hub no longer lists past sessions; one small link opens the Quick Practice page
-  // with its "Your sessions" panel already open (`history=1`). Signed-in (cloud) students only.
+  // QP-HISTORY-1 / SESSIONS-PICKER-1 — signed-in (cloud) students get the page-level "My results"
+  // button. HUB-UX-1: the Quick Practice card's own underlined "My results" link is gone — it
+  // duplicated that button, whose picker covers every set (Quick Practice included).
   const showQpHistoryLink = !!user?.uid && !user.isLocalSession;
-  const openQuickPracticeHistory = useCallback(
-    () => navigateTo(`/practice/${grade}/${scope.subject}?history=1`),
-    [navigateTo, grade, scope.subject],
-  );
   // SESSIONS-PICKER-1 (owner ask, 9 Dec 2026) - "Your sessions" on the hub: a PICKER (Worksheets /
   // Quick Practice / Important Questions) whose choice opens that page with its history panel open.
   // Signed-in (cloud) students only, like the pages' own history controls. The picker is lazy.
@@ -2433,91 +2552,106 @@ export default function DesktopPracticePage() {
     },
     [navigateTo],
   );
+  // HUB-UX-1 — the two card options are switches (HubSwitch), not bare checkboxes.
   const quickPracticeExtra = useMemo(
     () => (
-      <label
-        style={{
-          marginTop: 11,
-          display: "flex",
-          alignItems: "center",
-          gap: 8,
-          fontSize: 11.5,
-          color: TEXT_MUTED,
-          cursor: "pointer",
-        }}
-      >
-        <input
-          type="checkbox"
-          checked={timerOn}
-          onChange={(e) => setTimerOn(e.target.checked)}
-          style={{ accentColor: PRIMARY_GREEN }}
-        />
-        <IconTimer size={14} /> Add a timer
-      </label>
+      <HubSwitch
+        checked={timerOn}
+        onChange={setTimerOn}
+        label="Add a timer"
+        icon={<IconTimer size={14} />}
+        testId="hub-switch-timer"
+      />
     ),
     [timerOn],
   );
-  const quickPracticeHistoryLink = useMemo(
-    () =>
-      showQpHistoryLink ? (
-        <button
-          type="button"
-          data-testid="hub-qp-history-link"
-          onClick={openQuickPracticeHistory}
-          style={{
-            marginTop: 9,
-            alignSelf: "flex-start",
-            background: "none",
-            border: "none",
-            padding: "6px 0",
-            minHeight: 32,
-            fontSize: 12,
-            fontWeight: 600,
-            color: PRIMARY_GREEN,
-            textDecoration: "underline",
-            cursor: "pointer",
-          }}
-        >
-          My results
-        </button>
-      ) : null,
-    [showQpHistoryLink, openQuickPracticeHistory],
-  );
-  const quickPracticeExtraWithHistory = useMemo(
-    () => (quickPracticeHistoryLink ? <>{quickPracticeExtra}{quickPracticeHistoryLink}</> : quickPracticeExtra),
-    [quickPracticeExtra, quickPracticeHistoryLink],
-  );
   const hasTopRow = !!buckets.topRow;
+  // The mistake-focus mini-section targets the student's top mistake type of the LAST 7 DAYS
+  // (`buckets.topRow`, from their own graded answers on any surface). Until there is one it is
+  // locked and the card says why — in words that match that rule (a student whose graded answers
+  // are older, or had no mistake, is not told "after your first graded answer"). Nothing is said
+  // while the mistakes are still loading.
+  const worksheetMiniLockedReason = hasTopRow
+    ? null
+    : !isSignedIn
+      ? "Sign in to unlock — it needs a graded mistake"
+      : mistakesLoading
+        ? null
+        : "Unlocks after a graded mistake (last 7 days)";
   const worksheetExtra = useMemo(
     () => (
-      <label
-        style={{
-          marginTop: 11,
-          display: "flex",
-          alignItems: "center",
-          gap: 8,
-          fontSize: 11.5,
-          color: hasTopRow ? TEXT_MUTED : "hsl(220, 15%, 62%)",
-          cursor: hasTopRow ? "pointer" : "not-allowed",
-        }}
-        title={
-          hasTopRow
-            ? "Adds a mini-section that targets your top mistake bucket"
-            : "Available after you save a graded answer in Answer Checker"
-        }
-      >
-        <input
-          type="checkbox"
-          checked={worksheetMistakeMini && hasTopRow}
-          onChange={(e) => setWorksheetMistakeMini(e.target.checked)}
-          disabled={!hasTopRow}
-          style={{ accentColor: PRIMARY_GREEN }}
-        />
-        Add mistake-focus mini-section
-      </label>
+      <HubSwitch
+        checked={worksheetMistakeMini && hasTopRow}
+        onChange={setWorksheetMistakeMini}
+        label="Add mistake-focus mini-section"
+        locked={!hasTopRow}
+        lockedReason={worksheetMiniLockedReason}
+        testId="hub-switch-mistake-mini"
+      />
     ),
-    [hasTopRow, worksheetMistakeMini],
+    [hasTopRow, worksheetMistakeMini, worksheetMiniLockedReason],
   );
+
+  // HUB-UX-1 — a mode card tapped with no topic chosen. Step 1 scrolls into view, its topic picker
+  // opens with focus on it, and the card waits: picking a single topic then opens THAT card (the one
+  // tapped); for "Multiple topics" the card is brought back into view with its button focused once
+  // the list is closed. Closing the list without a usable pick drops the wait (nothing opens).
+  const stepOneRef = useRef<HTMLElement | null>(null);
+  const [pendingMode, setPendingMode] = useState<ModeAccent | null>(null);
+  const pendingModeRef = useRef<ModeAccent | null>(null);
+  const [topicOpenSignal, setTopicOpenSignal] = useState(0);
+  const latestRef = useRef<{ scopeKind: DesktopPaperScope; targets: Record<ModeAccent, string | null> }>({
+    scopeKind: "topic",
+    targets: { quick: null, worksheet: null, hpq: null, full: null },
+  });
+  const requestTopic = useCallback((mode: ModeAccent) => {
+    pendingModeRef.current = mode;
+    setPendingMode(mode);
+    const el = stepOneRef.current;
+    if (el && typeof el.scrollIntoView === "function") {
+      const reduce =
+        typeof window !== "undefined" &&
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }
+    setTopicOpenSignal((n) => n + 1);
+  }, []);
+  const onTopicPickerOpenChange = useCallback(
+    (open: boolean) => {
+      if (open) return;
+      const mode = pendingModeRef.current;
+      if (!mode) return;
+      pendingModeRef.current = null;
+      setPendingMode(null);
+      const { scopeKind, targets } = latestRef.current;
+      const to = targets[mode];
+      if (!to) return;
+      if (scopeKind === "topic") {
+        navigateTo(to);
+        return;
+      }
+      const cta = document.querySelector<HTMLButtonElement>(`.lt-mode-card[data-mode="${mode}"] .lt-mode-card__cta`);
+      if (cta) {
+        cta.closest(".lt-mode-card")?.scrollIntoView?.({ block: "nearest", inline: "center" });
+        cta.focus({ preventScroll: true });
+      }
+    },
+    [navigateTo],
+  );
+  const pendingNote = pendingMode
+    ? scope.scope === "multi-topic"
+      ? `Pick your topics, then close the list — ${MODE_TITLE[pendingMode]} is ready below.`
+      : `Pick a topic — ${MODE_TITLE[pendingMode]} opens next.`
+    : null;
+  const needTopicHint = scope.scope === "multi-topic" ? "Choose 2+ topics first" : "Choose a topic first";
+
+  const predictedPath = buildPredictedPath();
+  const fullTestPath = buildFullTestPath();
+  latestRef.current = {
+    scopeKind: scope.scope,
+    targets: { quick: quickPracticeTarget, worksheet: worksheetPath, hpq: predictedPath, full: fullTestPath },
+  };
 
   // ── Render ─────────────────────────────────────────────────────────────
   const pageBody = (
@@ -2669,13 +2803,16 @@ export default function DesktopPracticePage() {
           </section>
         ) : null}
 
-        <section>
+        <section ref={stepOneRef} className="lt-hub-step1">
           <StepHeader n={1} title="What to work on" aside={scopeStepAside} />
           <PracticeScopeBuilder
             value={scope}
-            onChange={setScope}
+            onChange={onScopeChange}
             topics={topics}
             summary={scopeSummary}
+            topicOpenSignal={topicOpenSignal}
+            onTopicPickerOpenChange={onTopicPickerOpenChange}
+            pendingNote={pendingNote}
           />
         </section>
 
@@ -2694,23 +2831,25 @@ export default function DesktopPracticePage() {
                   icon={MODE_ICON_QUICK}
                   title="Quick Practice"
                   desc="A short, focused set of real questions — presets or your own filters."
-                  chips={MODE_CHIPS_QUICK}
+                  tags={MODE_TAGS_QUICK}
                   cta="Start quick practice"
                   to={quickPracticeTarget}
-                  disabledHint="Pick a topic to start"
+                  disabledHint={needTopicHint}
                   onActivate={navigateTo}
-                  extra={quickPracticeExtraWithHistory}
+                  onNeedTopic={requestTopic}
+                  extra={quickPracticeExtra}
                 />
                 <ModeCard
                   accent="worksheet"
                   icon={MODE_ICON_WORKSHEET}
                   title="Worksheet"
                   desc="A sectioned worksheet, ready for screen or print."
-                  chips={MODE_CHIPS_WORKSHEET}
+                  tags={MODE_TAGS_WORKSHEET}
                   cta="Open worksheet builder"
                   to={worksheetPath}
-                  disabledHint="Pick a topic to start"
+                  disabledHint={needTopicHint}
                   onActivate={navigateTo}
+                  onNeedTopic={requestTopic}
                   extra={worksheetExtra}
                 />
                 <ModeCard
@@ -2718,9 +2857,9 @@ export default function DesktopPracticePage() {
                   icon={MODE_ICON_HPQ}
                   title="Important Questions"
                   desc={`Chapter-wise important questions from ${EVIDENCE_BASE_YEARS} years of CBSE papers.`}
-                  chips={MODE_CHIPS_HPQ}
+                  tags={MODE_TAGS_HPQ}
                   cta="Open important questions"
-                  to={buildPredictedPath()}
+                  to={predictedPath}
                   onActivate={navigateTo}
                 />
                 {tsOn ? null : (
@@ -2729,9 +2868,9 @@ export default function DesktopPracticePage() {
                     icon={MODE_ICON_FULL}
                     title="Full Test"
                     desc="3-hour board paper · 80 marks."
-                    chips={MODE_CHIPS_FULL}
+                    tags={MODE_TAGS_FULL}
                     cta="Open full test"
-                    to={buildFullTestPath()}
+                    to={fullTestPath}
                     onActivate={navigateTo}
                   />
                 )}
@@ -3581,8 +3720,130 @@ export default function DesktopPracticePage() {
             outline: 2px solid hsla(222, 47%, 24%, 0.45);
             outline-offset: -2px;
           }
-          .lt-mode-card[data-pressed="true"] button {
+          .lt-mode-card[data-pressed="true"] .lt-mode-card__cta {
             opacity: 0.7;
+          }
+          /* ── HUB-UX-1 — the whole card is its CTA's tap target. The CTA button's ::after is
+             stretched over the card (one interactive element; no nested buttons). The card's own
+             options (.lt-mode-card__extra) sit above that layer and stay tappable on their own. */
+          .lt-mode-card__cta {
+            appearance: none;
+            -webkit-appearance: none;
+            border: none;
+            margin: 0;
+            padding: 0;
+            min-height: 32px;
+            border-radius: 9px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            line-height: 1.2;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+          }
+          .lt-mode-card__cta--need { padding: 6px 12px; }
+          .lt-mode-card__cta::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            border-radius: 16px;
+          }
+          .lt-mode-card__cta:focus { outline: none; }
+          .lt-mode-card__cta:focus-visible { outline: 2px solid hsl(222, 47%, 24%); outline-offset: 3px; }
+          .lt-mode-card:has(.lt-mode-card__cta:focus-visible) {
+            outline: 2px solid hsl(222, 47%, 24%);
+            outline-offset: -2px;
+          }
+          .lt-mode-card:has(.lt-mode-card__cta:active) {
+            outline: 2px solid hsla(222, 47%, 24%, 0.45);
+            outline-offset: -2px;
+          }
+          .lt-mode-card__tags {
+            margin: 9px 0 0;
+            font-size: 11.5px;
+            line-height: 1.4;
+            color: hsl(220, 15%, 42%);
+          }
+          .lt-mode-card__extra {
+            position: relative;
+            z-index: 2;
+            margin-top: 8px;
+            pointer-events: none;
+          }
+          /* ── HUB-UX-1 — HubSwitch: a real on/off switch (role=switch), 44px tall, green when on. */
+          .lt-hub-switch__btn {
+            appearance: none;
+            -webkit-appearance: none;
+            pointer-events: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            min-height: 44px;
+            margin: 0;
+            padding: 0 6px 0 0;
+            border: 0;
+            border-radius: 10px;
+            background: transparent;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            line-height: 1.25;
+            text-align: left;
+            color: hsl(220, 25%, 22%);
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+          }
+          .lt-hub-switch__track {
+            position: relative;
+            flex: none;
+            width: 38px;
+            height: 22px;
+            border-radius: 999px;
+            background: hsl(220, 10%, 56%);
+            transition: background-color 150ms ease;
+          }
+          .lt-hub-switch__knob {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 1px 2px rgba(10, 20, 40, 0.3);
+            transition: transform 150ms ease;
+          }
+          .lt-hub-switch__btn[aria-checked="true"] .lt-hub-switch__track { background: hsl(152, 60%, 30%); }
+          .lt-hub-switch__btn[aria-checked="true"] .lt-hub-switch__knob { transform: translateX(16px); }
+          .lt-hub-switch__icon { display: inline-flex; color: hsl(220, 15%, 42%); margin-right: -4px; }
+          .lt-hub-switch__btn:focus { outline: none; }
+          .lt-hub-switch__btn:focus-visible { outline: 2px solid hsl(222, 47%, 24%); outline-offset: 2px; }
+          .lt-hub-switch__btn[aria-disabled="true"] { cursor: not-allowed; color: hsl(220, 12%, 40%); }
+          .lt-hub-switch__btn[aria-disabled="true"] .lt-hub-switch__track { background: hsl(220, 14%, 86%); }
+          .lt-hub-switch__btn[aria-disabled="true"] .lt-hub-switch__knob { box-shadow: 0 1px 1px rgba(10, 20, 40, 0.15); }
+          .lt-hub-switch__reason {
+            margin: -4px 0 0 47px;
+            font-size: 11.5px;
+            line-height: 1.4;
+            color: hsl(220, 15%, 38%);
+          }
+          /* ── HUB-UX-1 — "Choose a topic first": step 1 scrolls clear of the sticky header, and a
+             one-line note says which card will open. */
+          .lt-hub-step1 { scroll-margin-top: 76px; }
+          .lt-hub-pending {
+            margin: 12px 0 0;
+            font-size: 12.5px;
+            font-weight: 600;
+            line-height: 1.45;
+            color: hsl(152, 60%, 26%);
+          }
+          .lt-hub-pending:empty { margin: 0; }
+          @media (prefers-reduced-motion: reduce) {
+            .lt-hub-switch__track, .lt-hub-switch__knob { transition: none; }
           }
           .lt-mode-grid > .lt-mode-card {
             scroll-snap-align: center;

@@ -218,11 +218,12 @@ describe("Practice hub routing parity (redesign — frozen interlink contract)",
   // the toggle instead adds `timed=1` to the same scoped builder, so the
   // learner's scope survives. Same builder, one additive frozen param.
   describe("timer toggle", () => {
-    const timerBox = () => screen.getByRole("checkbox", { name: /add a timer/i });
+    // HUB-UX-1: the timer is a role="switch" button (was a checkbox the global input rule flattened).
+    const timerBox = () => screen.getByRole("switch", { name: /add a timer/i });
 
     it("is OFF by default — the Quick Practice URL is byte-identical to trunk", async () => {
       await renderHub(SINGLE);
-      expect(timerBox()).not.toBeChecked();
+      expect(timerBox()).toHaveAttribute("aria-checked", "false");
       expect(fireAndCapture(CTA.quick)).toBe(
         `/practice/10/Maths?topic=real-numbers&source=practice&returnTo=${SINGLE_RT}`,
       );

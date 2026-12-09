@@ -73,6 +73,8 @@ type StreamFilterKey = "all" | HPQStream;
 type TierFilter = "all" | HPQTier;
 type DifficultyFilter = "all" | HPQDifficulty;
 type TopicFilter = "all" | string;
+/** HUB-UX-1 — the topic list's entry for a `?topics=` chapter set from the Practice hub. */
+const CHOSEN_TOPICS_VALUE = "__chosen_topics__";
 
 const EXAM_TRENDS_PATH = "/exam-trends";
 
@@ -478,12 +480,30 @@ const HighlyProbableQuestionsPage: React.FC = () => {
   // Capture current URL for back-navigation state.
   const currentURL = useCurrentURL();
 
+  // HUB-UX-1 — the Practice hub's step 1 travels here: `?stream=` (a Science stream) and `?topics=`
+  // (a multi-chapter choice, comma-separated slugs). `?topic=` (one chapter) was already read below.
+  const streamParam = searchParams.get("stream");
+  const initialStream: StreamFilterKey =
+    subjectKey === "Science" && (streamParam === "Physics" || streamParam === "Chemistry" || streamParam === "Biology")
+      ? streamParam
+      : "all";
+  const topicsParam = searchParams.get("topics");
+  const chosenTopics = useMemo(
+    () =>
+      (topicsParam ?? "")
+        .split(",")
+        .map((t) => t.trim())
+        .filter((t) => t.length > 0),
+    [topicsParam],
+  );
+
   // State for stream, tier, difficulty filters
-  const [activeStream, setActiveStream] = useState<StreamFilterKey>("all");
+  const [activeStream, setActiveStream] = useState<StreamFilterKey>(initialStream);
   const [tierFilter, setTierFilter] = useState<TierFilter>("all");
   const [difficultyFilter, setDifficultyFilter] =
     useState<DifficultyFilter>("all");
-  const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
+  // A stream that arrived from the hub is a live filter: show the filter panel so it is visible.
+  const [showAdvancedFilters, setShowAdvancedFilters] = useState(initialStream !== "all");
   const [competencyFilter, setCompetencyFilter] = useState<CompetencyFilter>("all");
 
   // Topic filter (dropdown + deep-link from Trends)
@@ -551,6 +571,13 @@ const HighlyProbableQuestionsPage: React.FC = () => {
       ),
     [subjectBuckets]
   );
+
+  // HUB-UX-1 — the chapter names a `?topics=` set resolved to (what the page shows as its scope).
+  const chosenTopicNames = useMemo(
+    () => (chosenTopics.length > 0 ? topicOptions.filter((o) => chosenTopics.some((t) => topicsMatch(t, o))) : []),
+    [chosenTopics, topicOptions],
+  );
+  const chosenSetActive = chosenTopicNames.length > 0;
 
   const resolvedTopicFilter = useMemo(
     () => resolveTopicFilterValue(topicParam, topicOptions),
@@ -705,6 +732,8 @@ const HighlyProbableQuestionsPage: React.FC = () => {
     setTopicFilter("all");
     const nextParams = new URLSearchParams(searchParams.toString());
     nextParams.delete("topic");
+    nextParams.delete("topics");
+    nextParams.delete("stream");
     setSearchParams(nextParams);
   };
 
@@ -714,6 +743,9 @@ const HighlyProbableQuestionsPage: React.FC = () => {
 
     if (topicFilter !== "all") {
       buckets = buckets.filter((bucket) => topicsMatch(topicFilter, bucket.topic));
+    } else if (chosenTopics.length > 0) {
+      // HUB-UX-1 — the chapters chosen in the hub's "Multiple topics" step.
+      buckets = buckets.filter((bucket) => chosenTopics.some((t) => topicsMatch(t, bucket.topic)));
     }
 
     // Stream filter - only for Science
@@ -767,6 +799,7 @@ const HighlyProbableQuestionsPage: React.FC = () => {
     difficultyFilter,
     competencyFilter,
     topicFilter,
+    chosenTopics,
   ]);
 
 
@@ -1003,8 +1036,9 @@ const HighlyProbableQuestionsPage: React.FC = () => {
             </div>
             {/* NCERT-HUB-1 — the chapter's NCERT Hub card when a chapter is in scope, else the subject's hub. */}
             <NcertHubLink subject={subjectKey} topic={topicParam} />
-            {topicFilter !== "all" ? (
+            {topicFilter !== "all" || chosenSetActive ? (
               <div
+                data-testid="hpq-scoped-topic"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -1019,7 +1053,7 @@ const HighlyProbableQuestionsPage: React.FC = () => {
                   fontWeight: 800,
                 }}
               >
-                Scoped topic: {topicFilter}
+                {topicFilter !== "all" ? `Scoped topic: ${topicFilter}` : `Scoped topics: ${chosenTopicNames.join(" + ")}`}
               </div>
             ) : null}
           </div>
@@ -1120,9 +1154,11 @@ const HighlyProbableQuestionsPage: React.FC = () => {
                   lineHeight: 1.55,
                 }}
               >
-                {topicFilter === "all"
-                  ? "Showing all important questions across all topics."
-                  : `Showing important questions for ${topicFilter}.`}
+                {topicFilter !== "all"
+                  ? `Showing important questions for ${topicFilter}.`
+                  : chosenSetActive
+                    ? `Showing important questions for ${chosenTopicNames.join(" + ")}.`
+                    : "Showing all important questions across all topics."}
               </p>
             </div>
 
@@ -1158,13 +1194,16 @@ const HighlyProbableQuestionsPage: React.FC = () => {
               </label>
               <select
                 id="hpq-topic-filter"
-                value={topicFilter}
+                value={topicFilter === "all" && chosenSetActive ? CHOSEN_TOPICS_VALUE : topicFilter}
                 onChange={(e) => {
+                  if (e.target.value === CHOSEN_TOPICS_VALUE) return;
                   const next = e.target.value as TopicFilter;
                   setTopicFilter(next);
                   const nextParams = new URLSearchParams(
                     searchParams.toString()
                   );
+                  // Any pick in this list replaces the hub's chapter set (HUB-UX-1).
+                  nextParams.delete("topics");
                   if (next === "all") nextParams.delete("topic");
                   else nextParams.set("topic", next);
                   setSearchParams(nextParams);
@@ -1182,6 +1221,9 @@ const HighlyProbableQuestionsPage: React.FC = () => {
                   margin: 0,
                 }}
               >
+                {topicFilter === "all" && chosenSetActive ? (
+                  <option value={CHOSEN_TOPICS_VALUE}>Your chapters ({chosenTopicNames.length})</option>
+                ) : null}
                 <option value="all">All topics</option>
                 {topicFilter !== "all" && !topicOptions.includes(topicFilter) ? (
                   <option value={topicFilter}>{topicFilter}</option>
