@@ -1,0 +1,11 @@
+/* TS-DIFF-2 - the setup screen's difficulty chip (Chapter Test / Full Mock, series papers only). Same calm tones as /test-series. */
+.lt-ts-setup-diff--easier {
+  border-color: #2e9d5b;
+  background: #dff7e8;
+  color: #0b5a2e;
+}
+.lt-ts-setup-diff--harder {
+  border-color: #c98a1b;
+  background: #fff1d6;
+  color: #6b4500;
+}

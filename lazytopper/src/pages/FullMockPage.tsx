@@ -214,6 +214,8 @@ import SeriesCrumb from "../components/testSeries/SeriesCrumb";
 import { TEST_SERIES_NAV_PATH, seriesPaperBackTarget, seriesPaperPath, tsNavDisabled, withSeriesReturn } from "../lib/testSeries/seriesNav";
 import { cloudHistoryReadable } from "../services/recordsReadStatus";
 import { FM_PAPER_PARAM, fullMockSeriesLabel, seriesMockNumber, seriesMockWorksheetId, seriesPaperKeyOfWorksheetId } from "../lib/testSeries/testSeries";
+import SeriesDifficultyChip from "../components/testSeries/SeriesDifficultyChip";
+import { tsPinDisabledFor } from "../lib/testSeries/tsPinFlag";
 import { FOCUS_PARAM, focusSectionsLabel, focusSetCodeOfWorksheetId, focusSetLabel, focusSetOf, focusSetWorksheetId } from "../lib/testSeries/focusSets";
 import { useDerivedWrittenGraded } from "../hooks/useDerivedWrittenGraded";
 
@@ -503,6 +505,12 @@ export default function FullMockPage() {
   }, [seriesKey, bank.ready]);
   const seriesState = series && series.key === seriesKey ? series : null;
   const seriesActive = onSeriesPaper && !seriesState?.failed;
+  // TS-DIFF-2: the key of the series full-length paper on screen, only when it is the PINNED paper (the labels describe pins).
+  const seriesFullDiffKey = (() => {
+    if (seriesN === null || focusSet || !seriesActive) return null;
+    const k = seriesPaperKeyOfWorksheetId(seriesState?.drawn?.paper.worksheetId);
+    return k && !tsPinDisabledFor(k) ? k : null;
+  })();
   // TS-THEMES-1: the focus set is what is on screen (not its fresh-mock fallback).
   const focusActive = !!focusSet && seriesActive;
   // TS-NAV-2: the name on screen and on the NEXT record - the paper's name while the series paper is what is drawn (its fresh-mock
@@ -2231,6 +2239,8 @@ export default function FullMockPage() {
                         {focusActive ? "Written answers" : <>Sections <b>A–E</b></>}
                       </span>
                       <span className="lt-ct__chip">⏱ always timed</span>
+                      {/* TS-DIFF-2: a pinned series full-length paper's relative difficulty (fresh draws / focus sets / unpinned -> nothing). */}
+                      <SeriesDifficultyChip paperKey={seriesFullDiffKey} />
                     </div>
 
                     <div className="lt-ct__blueprint">

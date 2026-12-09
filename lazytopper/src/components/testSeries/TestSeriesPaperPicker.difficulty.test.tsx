@@ -1,5 +1,5 @@
 /**
- * TS-DIFF-1 - the Easier / Standard / Harder chip, the full-length filter and the one-line explainer on the /test-series picker.
+ * TS-DIFF-1 / TS-DIFF-2 - the Easier / Standard / Harder chip, the full-length and chapter filters and the one-line explainer on the /test-series picker.
  * Uses the REAL committed paperDifficulty.json. The kill switch (VITE_TS_DIFFICULTY_DISABLED) restores today's picker exactly.
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -55,21 +55,44 @@ describe("TS-DIFF-1 picker", () => {
     expect(within(pick("ts-pick-full")).getAllByRole("option")).toHaveLength(maths.length);
   });
 
-  it("chapter tests: only the extremes are named (no 'Standard' chip), the explainer still shows, no filter", async () => {
+  it("TS-DIFF-2 chapter tests: every paper option carries its label (incl. Standard), matching the JSON, for every chapter", async () => {
     const { chapters } = mount();
     await screen.findByTestId("ts-pick-diff-note");
-    expect(screen.queryByTestId("ts-pick-diff-filter")).toBeNull();
-    const first = chapters.filter((c) => c.subject === "Maths" && c.paper === 1);
-    // Walk every Maths chapter: each paper option is named Easier/Harder exactly when the JSON says so, never "Standard".
-    for (const c of first) {
+    for (const subject of ["Maths", "Science"] as const) {
+      fireEvent.click(screen.getByTestId(`ts-pick-subject-${subject}`));
+      for (const c of chapters.filter((x) => x.subject === subject && x.paper === 1)) {
+        fireEvent.change(pick("ts-pick-chapter"), { target: { value: c.baseCode } });
+        const group = chapters.filter((x) => x.baseCode === c.baseCode);
+        const opts = within(pick("ts-pick-paper")).getAllByRole("option").map((o) => o.textContent ?? "");
+        expect(opts).toEqual(group.map((p) => `Paper ${p.paper} · ${MAP[`TS-${p.code}`].label}`));
+      }
+    }
+  });
+
+  it("TS-DIFF-2 chapter filter: All / Easier / Standard / Harder narrows the Paper list; a chapter with none keeps all + says so", async () => {
+    const { chapters } = mount();
+    await screen.findByTestId("ts-pick-ch-diff-filter");
+    const group = screen.getByRole("group", { name: "Filter chapter papers by difficulty" });
+    expect(within(group).getAllByRole("button").map((b) => b.textContent)).toEqual(["All", "Easier", "Standard", "Harder"]);
+    for (const c of chapters.filter((x) => x.subject === "Maths" && x.paper === 1)) {
       fireEvent.change(pick("ts-pick-chapter"), { target: { value: c.baseCode } });
-      const group = chapters.filter((x) => x.baseCode === c.baseCode);
-      const opts = within(pick("ts-pick-paper")).getAllByRole("option").map((o) => o.textContent ?? "");
-      group.forEach((p, i) => {
-        const l = MAP[`TS-${p.code}`].label;
-        expect(opts[i].includes(" · Easier") || opts[i].includes(" · Harder"), `${p.code}`).toBe(l !== "Standard");
-        expect(opts[i]).not.toContain("Standard");
-      });
+      const papers = chapters.filter((x) => x.baseCode === c.baseCode);
+      for (const label of ["Easier", "Standard", "Harder"] as const) {
+        fireEvent.click(screen.getByTestId(`ts-pick-ch-diff-${label}`));
+        const expected = papers.filter((p) => MAP[`TS-${p.code}`].label === label);
+        const opts = within(pick("ts-pick-paper")).getAllByRole("option");
+        if (expected.length) {
+          expect(opts.map((o) => o.textContent), `${c.baseCode} ${label}`).toEqual(expected.map((p) => `Paper ${p.paper} · ${label}`));
+          expect(screen.queryByTestId("ts-pick-ch-diff-none")).toBeNull();
+          expect(screen.getByTestId("ts-pick-diff-chip").textContent).toBe(label);
+          expect(screen.getByTestId("ts-start").getAttribute("data-code")).toBe(expected[0].code);
+        } else {
+          expect(opts).toHaveLength(papers.length);
+          expect(screen.getByTestId("ts-pick-ch-diff-none").textContent).toContain(`labelled ${label}`);
+        }
+      }
+      fireEvent.click(screen.getByTestId("ts-pick-ch-diff-all"));
+      expect(within(pick("ts-pick-paper")).getAllByRole("option")).toHaveLength(papers.length);
     }
   });
 
@@ -81,6 +104,9 @@ describe("TS-DIFF-1 picker", () => {
     expect(screen.queryByTestId("ts-pick-diff-filter")).toBeNull();
     expect(screen.queryByTestId("ts-pick-diff-note")).toBeNull();
     expect(within(pick("ts-pick-full")).getAllByRole("option")[0].textContent).toBe("Full-length 1");
+    fireEvent.click(screen.getByTestId("ts-pick-type-chapter"));
+    expect(screen.queryByTestId("ts-pick-ch-diff-filter")).toBeNull();
+    expect(within(pick("ts-pick-paper")).getAllByRole("option").map((o) => o.textContent)).toEqual(["Paper 1", "Paper 2", "Paper 3", "Paper 4", "Paper 5"]);
   });
 
   it("the picker shows nothing difficulty-related before the labels load", () => {
