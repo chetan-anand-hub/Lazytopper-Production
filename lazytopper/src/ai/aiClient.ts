@@ -1068,6 +1068,13 @@ export interface WorksheetQuestionGrade extends GradeV2Fields {
    *  and the server will not mark this question of this paper again. Set by the page (lib/revealAnswer.ts) and by the server
    *  on a later grade of the paper (server/services/revealedAnswers.cjs). */
   revealedAnswer?: true;
+  /** REVEAL-ANSWER-1 - the answer shown for that question, saved with the row (lib/revealAnswerCopy.ts RevealedModel). */
+  revealedModel?: {
+    steps: string[];
+    finalAnswer?: string | null;
+    options?: Array<{ letter: string; text: string; correct: boolean }> | null;
+    generated?: boolean;
+  };
   /** Check & Improve PR-2 per-question topic (client-populated AFTER grading — the
    *  grader NEVER emits these). Resolved by re-running the existing /detect-question
    *  read per question against the topics.ts vocabulary (A2), canonicalised through

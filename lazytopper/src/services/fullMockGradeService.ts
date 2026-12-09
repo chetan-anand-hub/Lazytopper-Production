@@ -45,6 +45,10 @@ import {
   type BankMarkOutcome,
   type ObjectiveScore,
 } from "./chapterTestGradeService";
+import { applyReveal, bankModelOf, isRevealableRow } from "../lib/revealAnswer";
+import { REVEAL_FAILED_COPY } from "../lib/revealAnswerCopy";
+import { recordRevealOnServer } from "./revealAnswerClient";
+import type { RevealOutcome } from "./chapterTestGradeService";
 import { adoptBankMark } from "./markOnPhoto";
 import {
   buildFullMockSessionRecord,
@@ -158,6 +162,9 @@ export async function recordFullMockQuestion(
   q: PersistedWorksheetQuestion | undefined,
   g: WorksheetQuestionGrade,
 ): Promise<FullMockMiOutcome | null> {
+  // REVEAL-ANSWER-1 — a question the student chose to see the answer to is not a mistake and not an attempt: nothing is recorded
+  // (the not-found / not-attempted rule). The server returns such a row on a later grade of the paper; it never reaches MI.
+  if (g && g.revealedAnswer === true) return null;
   // PR-2 — not graded (unreadable, option unread, answer does not match its question) feeds
   // nothing: no MI entry, no attempt, never a 0.
   if (!isGradedQuestion(g) || !q) return null;
@@ -375,4 +382,45 @@ export async function markFullMockQuestion(args: {
     console.warn("[fullMockGradeService] marked record write failed", error);
   }
   return { kind: "marked", response: merged, ...(savedCode ? { savedCode } : {}), ...(savedRecord ? { record: savedRecord } : {}) };
+}
+
+/**
+ * REVEAL-ANSWER-1 (owner ruling 9 Dec 2026, 22:41) — "I didn't answer this — show the answer" on a Full Mock result (Test Series
+ * full-length papers included). Exactly the Chapter Test rule (chapterTestGradeService.revealChapterTestQuestion): the server
+ * records it first; then the row is "Not attempted · 0" (final) and the paper is re-saved through the SAME save path as a grade
+ * and a mark. No MI entry, no attempt, never a grade call or a charge.
+ */
+export async function revealFullMockQuestion(args: {
+  user: AuthUser | null | undefined;
+  paper: PersistedWorksheet;
+  code: string;
+  subject: SessionSubject;
+  response: WorksheetGradeResponse;
+  index: number;
+  focus?: SessionFocusAggregates;
+}): Promise<RevealOutcome> {
+  const { user, paper, subject, response, index, focus } = args;
+  const row = response.results[index];
+  if (!row || !isRevealableRow(row)) return { kind: "failed", message: REVEAL_FAILED_COPY };
+  const q = paper.questions.find((x) => x.qNumber === row.qNumber);
+  const server = await recordRevealOnServer({ worksheetId: paper.worksheetId, questions: [{ qNumber: row.qNumber, questionText: q?.questionText }] });
+  if (!server.ok) return { kind: "failed", message: server.message };
+  const merged = applyReveal(response, [index], () => bankModelOf(q));
+  saveWorksheetGrade(paper.worksheetId, merged);
+  let savedCode: string | undefined;
+  let savedRecord: SessionRecord | undefined;
+  try {
+    const uid = user?.uid;
+    if (uid && !user?.isLocalSession) {
+      const code = currentCodeForPaper(user, paper.worksheetId, "full-mock", args.code);
+      const record = buildFullMockSessionRecord({ paper, code, subject, response: merged, uid, focus });
+      savedRecord = record;
+      const written = await writeFullRecord(user, uid, record, paper.worksheetId, merged);
+      savedCode = written.code;
+      savedRecord = written.record;
+    }
+  } catch (error) {
+    console.warn("[fullMockGradeService] revealed record write failed", error);
+  }
+  return { kind: "revealed", response: merged, ...(savedCode ? { savedCode } : {}), ...(savedRecord ? { record: savedRecord } : {}) };
 }

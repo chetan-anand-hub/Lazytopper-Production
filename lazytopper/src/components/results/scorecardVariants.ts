@@ -33,7 +33,7 @@ import { resolveCanonicalSlug } from "../../data/syllabus/canonicalTopicSlug";
 import { resolveTopicDisplayName } from "../../utils/topicResolver";
 import { formatScoreNumber } from "./scoreNumber";
 import { notFoundAddPageLine, notFoundLead, notFoundSummary } from "../../lib/notFoundNotAttempted";
-import { isRevealAnswerDisabled, isRevealedRow, revealableRows, type RevealedModel } from "../../lib/revealAnswer";
+import { isRevealAnswerDisabled, isRevealedRow, revealableRows, revealedModelOf, type RevealedModel } from "../../lib/revealAnswer";
 import { bankMarkableRows } from "../../services/markOnPhoto";
 import type { BoardScoreView } from "../../lib/fullmock/boardEstimate";
 import { awaitingSheetScore, paperGradeStatus, paperMarksScore, type ScoreNotMarked } from "./scoreTotals";
@@ -1548,7 +1548,8 @@ export function withRevealAnswer<V extends ScorecardVariant>(
   response: WorksheetGradeResponse | null | undefined,
   opts: {
     onReveal?: ((index: number) => void) | null;
-    modelFor: (row: WorksheetQuestionGrade, index: number) => RevealedModel | null;
+    /** The answer shown for a revealed row; default: the one saved with it (lib/revealAnswer.ts revealedModelOf). */
+    modelFor?: (row: WorksheetQuestionGrade, index: number) => RevealedModel | null;
     busy?: boolean;
     error?: string | null;
   },
@@ -1557,7 +1558,7 @@ export function withRevealAnswer<V extends ScorecardVariant>(
   const canReveal = !!opts.onReveal && !isRevealAnswerDisabled();
   const items = canReveal ? revealableRows(response).map((r) => ({ index: r.index, label: `Q${r.qNumber}` })) : [];
   const revealed = response.results.flatMap((r, i) =>
-    isRevealedRow(r) ? [{ label: `Q${r.qNumber}`, total: Number(r.totalMarks) || 0, model: opts.modelFor(r, i) }] : [],
+    isRevealedRow(r) ? [{ label: `Q${r.qNumber}`, total: Number(r.totalMarks) || 0, model: opts.modelFor ? opts.modelFor(r, i) : revealedModelOf(r) }] : [],
   );
   if (items.length === 0 && revealed.length === 0) return variant;
   return {

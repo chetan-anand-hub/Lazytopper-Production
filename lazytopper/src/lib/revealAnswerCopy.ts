@@ -18,3 +18,14 @@ export const REVEAL_SIGNED_OUT_COPY = "Please sign in again to see the answer.";
 export function isRevealedRow(row: { revealedAnswer?: unknown } | null | undefined): boolean {
   return !!row && row.revealedAnswer === true;
 }
+
+/** What the scorecard shows of a revealed question's answer. */
+export interface RevealedModel {
+  /** Bank model-answer steps, or the Answer Checker's stored worked solution as lines. */
+  steps: string[];
+  finalAnswer?: string | null;
+  /** An objective question's options with the correct one marked. */
+  options?: Array<{ letter: string; text: string; correct: boolean }> | null;
+  /** True when the solution is LazyTopper's own (Answer Checker), not a bank answer. */
+  generated?: boolean;
+}

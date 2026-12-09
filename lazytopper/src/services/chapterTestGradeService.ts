@@ -43,6 +43,9 @@ import { isGradedQuestion, objectiveMarksLost, v2GradeFields, withEffectiveCount
 // rule (options that differ only by case compared case-sensitively) once that lands there.
 import { scoreObjective } from "../lib/objectiveScoring";
 import { notFoundAsNotAttempted } from "../lib/notFoundNotAttempted";
+import { applyReveal, bankModelOf, isRevealableRow, withRevealedModels } from "../lib/revealAnswer";
+import { REVEAL_FAILED_COPY } from "../lib/revealAnswerCopy";
+import { recordRevealOnServer } from "./revealAnswerClient";
 import { adoptBankMark } from "./markOnPhoto";
 import { conceptForBankQuestionId } from "./mistakeConcept";
 import { recordAttempt } from "./practiceInsights";
@@ -202,7 +205,8 @@ export function buildChapterTestResponse(args: {
   // SCORECARD-SECTION-TYPE-1 - stamp each row with its bank section and question type (display only), so
   // the live card, the device cache and the stored payload all carry the SAME lens data. A Chapter Test
   // slot is a marks band, so there is no blueprint fallback: only the bank row's own section counts.
-  return stampFromPaper(built, paper.questions, { blueprintFallback: false });
+  // REVEAL-ANSWER-1: a revealed question the server returned on this grade gets its bank answer back from the paper.
+  return withRevealedModels(stampFromPaper(built, paper.questions, { blueprintFallback: false }), paper.questions);
 }
 
 /** Adapt one legible per-question grade into the CheckSolutionResponse shape the MI
@@ -303,6 +307,9 @@ export async function recordChapterTestQuestion(
   q: PersistedWorksheetQuestion | undefined,
   g: WorksheetQuestionGrade,
 ): Promise<ChapterTestMiOutcome | null> {
+  // REVEAL-ANSWER-1 — a question the student chose to see the answer to is not a mistake and not an attempt: nothing is recorded
+  // (the not-found / not-attempted rule). The server returns such a row on a later grade of the paper; it never reaches MI.
+  if (g && g.revealedAnswer === true) return null;
   // PR-2 — not graded (unreadable, option unread, answer does not match its question) feeds
   // nothing: no MI entry, no attempt, never a 0.
   if (!isGradedQuestion(g) || !q) return null;
@@ -532,4 +539,51 @@ export async function markChapterTestQuestion(args: {
     console.warn("[chapterTestGradeService] marked record write failed", error);
   }
   return { kind: "marked", response: merged, ...(savedCode ? { savedCode } : {}), ...(savedRecord ? { record: savedRecord } : {}) };
+}
+
+/** REVEAL-ANSWER-1 — what a reveal did: the paper with the row revealed (and, signed in, the record as re-saved), or why not. */
+export type RevealOutcome =
+  | { kind: "revealed"; response: WorksheetGradeResponse; savedCode?: string; record?: SessionRecord }
+  | { kind: "failed"; message: string };
+
+/**
+ * REVEAL-ANSWER-1 (owner ruling 9 Dec 2026, 22:41) — "I didn't answer this — show the answer" on a Chapter Test result. The reveal
+ * is recorded on the SERVER first (the grade route then never marks this question of this paper again); only then is the row made
+ * "Not attempted · 0" (final) and the paper re-saved through the SAME save path as a fresh grade and a mark (device cache, the
+ * record under the same code, its per-question payload rewritten whole). NO Mistake Intelligence entry and no attempt: a revealed
+ * question is not a mistake. Never a grade call, never charged.
+ */
+export async function revealChapterTestQuestion(args: {
+  user: AuthUser | null | undefined;
+  paper: PersistedWorksheet;
+  code: string;
+  subject: SessionSubject;
+  topicKey: string;
+  response: WorksheetGradeResponse;
+  index: number;
+}): Promise<RevealOutcome> {
+  const { user, paper, subject, topicKey, response, index } = args;
+  const row = response.results[index];
+  if (!row || !isRevealableRow(row)) return { kind: "failed", message: REVEAL_FAILED_COPY };
+  const q = paper.questions.find((x) => x.qNumber === row.qNumber);
+  const server = await recordRevealOnServer({ worksheetId: paper.worksheetId, questions: [{ qNumber: row.qNumber, questionText: q?.questionText }] });
+  if (!server.ok) return { kind: "failed", message: server.message };
+  const merged = applyReveal(response, [index], () => bankModelOf(q));
+  saveWorksheetGrade(paper.worksheetId, merged);
+  let savedCode: string | undefined;
+  let savedRecord: SessionRecord | undefined;
+  try {
+    const uid = user?.uid;
+    if (uid && !user?.isLocalSession) {
+      const code = currentCodeForPaper(user, paper.worksheetId, "chapter-test", args.code);
+      const record = buildChapterTestSessionRecord({ paper, code, subject, topicKey, response: merged, uid });
+      savedRecord = record;
+      const written = await writeFullRecord(user, uid, record, paper.worksheetId, merged);
+      savedCode = written.code;
+      savedRecord = written.record;
+    }
+  } catch (error) {
+    console.warn("[chapterTestGradeService] revealed record write failed", error);
+  }
+  return { kind: "revealed", response: merged, ...(savedCode ? { savedCode } : {}), ...(savedRecord ? { record: savedRecord } : {}) };
 }

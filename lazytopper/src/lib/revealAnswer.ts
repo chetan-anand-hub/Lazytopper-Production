@@ -17,7 +17,7 @@ import type { WorksheetGradeResponse, WorksheetQuestionGrade } from "../ai/aiCli
 import { isGradedQuestion, notGradedReasonOf, objectiveMarksLost, withEffectiveCounts } from "./mistakeDisplay";
 import { isNotFoundNotAttempted } from "./notFoundNotAttempted";
 
-import { REVEALED_NOTE, isRevealedRow } from "./revealAnswerCopy";
+import { REVEALED_NOTE, isRevealedRow, type RevealedModel } from "./revealAnswerCopy";
 
 export * from "./revealAnswerCopy";
 
@@ -52,7 +52,7 @@ export function revealableRows(response: WorksheetGradeResponse | null | undefin
 
 /** One row as its revealed "Not attempted · 0" row. Keeps the question's identity, its stamps and (Answer Checker) its stored
  *  worked solution; drops every not-graded marker. PURE. */
-export function asRevealedRow(row: WorksheetQuestionGrade): WorksheetQuestionGrade {
+export function asRevealedRow(row: WorksheetQuestionGrade, model?: RevealedModel | null): WorksheetQuestionGrade {
   const total = Number(row.totalMarks) || 0;
   const {
     couldNotRead: _c, notGraded: _n, note: _note, answerMismatch: _a, objectiveResolved: _o, notFoundOnPages: _f,
@@ -71,6 +71,9 @@ export function asRevealedRow(row: WorksheetQuestionGrade): WorksheetQuestionGra
     teacherNote: REVEALED_NOTE,
     marksLostByType: objectiveMarksLost({ totalMarks: total, marksAwarded: 0, attempted: false }),
     revealedAnswer: true,
+    // The answer shown, saved WITH the row (device cache + the per-question payload), so a reopen weeks later — on any device,
+    // after the paper's saved copy is gone — still shows it. Absent when none is on record (said honestly on screen).
+    ...(model ? { revealedModel: model } : {}),
   } as WorksheetQuestionGrade;
 }
 
@@ -81,10 +84,14 @@ const half = (n: number) => Math.round(n * 2) / 2;
  * rule, services/markOnPhoto.ts mergeMarkedRow). The paper's own full marks are kept. Returns `response` itself when nothing
  * changes. PURE.
  */
-export function applyReveal(response: WorksheetGradeResponse, indexes: ReadonlyArray<number>): WorksheetGradeResponse {
+export function applyReveal(
+  response: WorksheetGradeResponse,
+  indexes: ReadonlyArray<number>,
+  modelOf?: (row: WorksheetQuestionGrade, index: number) => RevealedModel | null,
+): WorksheetGradeResponse {
   const pick = new Set(indexes.filter((i) => isRevealableRow(response.results[i])));
   if (pick.size === 0) return response;
-  const results = response.results.map((r, i) => (pick.has(i) ? asRevealedRow(r) : r));
+  const results = response.results.map((r, i) => (pick.has(i) ? asRevealedRow(r, modelOf ? modelOf(r, i) : storedSolutionOf(r)) : r));
   const done = results.filter((r) => isGradedQuestion(r));
   return withEffectiveCounts({
     ...response,
@@ -96,17 +103,6 @@ export function applyReveal(response: WorksheetGradeResponse, indexes: ReadonlyA
     gradedMarksTotal: half(done.reduce((s, r) => s + (Number(r.totalMarks) || 0), 0)),
     worksheetTotalMarks: response.worksheetTotalMarks,
   });
-}
-
-/** What the scorecard shows of a revealed question's answer. */
-export interface RevealedModel {
-  /** Bank model-answer steps, or the Answer Checker's stored worked solution as lines. */
-  steps: string[];
-  finalAnswer?: string | null;
-  /** An objective question's options with the correct one marked. */
-  options?: Array<{ letter: string; text: string; correct: boolean }> | null;
-  /** True when the solution is LazyTopper's own (Answer Checker), not a bank answer. */
-  generated?: boolean;
 }
 
 /** A bank question's model answer (steps, final answer, options with the key ✓). Null when there is nothing to show. PURE. */
@@ -142,4 +138,32 @@ export function storedSolutionOf(row: WorksheetQuestionGrade | null | undefined)
     .map((x) => [String(x?.description ?? "").trim(), String(x?.working ?? "").trim()].filter(Boolean).join(" — "))
     .filter(Boolean);
   return steps.length > 0 ? { steps, generated: true } : null;
+}
+
+/** The answer a revealed row shows: the one saved with it, else (Answer Checker) its stored worked solution. PURE. */
+export function revealedModelOf(row: WorksheetQuestionGrade | null | undefined): RevealedModel | null {
+  const saved = (row as { revealedModel?: RevealedModel | null } | null | undefined)?.revealedModel;
+  if (saved && Array.isArray(saved.steps)) return saved;
+  return storedSolutionOf(row);
+}
+
+/**
+ * A later grade of the paper returns a revealed question as the SERVER's "Not attempted · 0" row, which carries no answer: the
+ * bank answer is put back on it from the paper's own questions (by number). Rows that are not revealed, or already carry their
+ * answer, are untouched; `response` itself is returned when nothing changes. PURE.
+ */
+export function withRevealedModels<R extends { results: WorksheetQuestionGrade[] }>(
+  response: R,
+  questions: ReadonlyArray<Parameters<typeof bankModelOf>[0] & { qNumber: number }> | null | undefined,
+): R {
+  if (!response || !Array.isArray(response.results) || !response.results.some((r) => isRevealedRow(r) && !r.revealedModel)) return response;
+  const byNumber = new Map((questions ?? []).map((q) => [q.qNumber, q]));
+  return {
+    ...response,
+    results: response.results.map((r) => {
+      if (!isRevealedRow(r) || r.revealedModel) return r;
+      const model = bankModelOf(byNumber.get(r.qNumber));
+      return model ? { ...r, revealedModel: model } : r;
+    }),
+  };
 }
