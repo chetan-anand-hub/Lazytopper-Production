@@ -179,3 +179,89 @@ test("signed in, 360: the same reveal on a phone-width screen", async ({ page, s
   await page.setViewportSize({ width: 360, height: 740 });
   await journey(page, student, "360");
 });
+
+/* ── Coordinator ruling (10 Dec 2026) — the paper whose written answers are NEVER uploaded ("⏳ Awaiting sheet"). ── */
+
+async function noUploadJourney(page: Page, student: Parameters<typeof signInThroughLogin>[1], label: string) {
+  await routeApi(page, { "GET /api/packs/mine": { body: trialPacksMine(student) } });
+  const revealed = new Set<number>();
+  const posts = await routeGrades(page, revealed);
+  const reveals: Array<{ questions: Array<{ qNumber: number }> }> = [];
+  await page.route((url) => url.pathname === "/api/reveal-answer", async (route) => {
+    const b = route.request().postDataJSON() as { worksheetId: string; questions: Array<{ qNumber: number }> };
+    reveals.push(b);
+    for (const q of b.questions) revealed.add(q.qNumber);
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true, worksheetId: b.worksheetId, revealed: [...revealed] }) });
+  });
+
+  await test.step(`${label}: sit Real Numbers · Paper 1 and submit — no sheet uploaded`, async () => {
+    await signInThroughLogin(page, student);
+    await page.goto("/practice-hub?ct=1");
+    await page.getByRole("dialog", { name: "Test Series" }).getByRole("button", { name: "Start Real Numbers · Paper 1 →" }).click();
+    await expect(page.getByText(/This is your 1 free test — written answers marked step by step/)).toBeVisible({ timeout: 15_000 });
+    await page.getByRole("button", { name: "Start the test →" }).click();
+    await expect(page.getByText(/Section A · Q1 of 15/)).toBeVisible();
+    await page.getByRole("button", { name: "Submit & exit →" }).click();
+    await page.getByRole("dialog", { name: "Confirm submit" }).getByRole("button", { name: "Submit now →" }).click();
+  });
+
+  const card = page.getByRole("dialog", { name: "Session scorecard" });
+  const block = card.getByTestId("sc-reveal-answer");
+  const btn = (q: number) => block.getByRole("button", { name: `I didn't answer this — show the answer for Q${q}` });
+
+  await test.step(`${label}: the submitted (awaiting) result offers the reveal on every written question; reveal Q15`, async () => {
+    await expect(block).toBeVisible({ timeout: 20_000 });
+    await expect(block.getByTestId("sc-reveal-btn")).toHaveCount(9);
+    await expect(block.getByTestId("sc-reveal-all")).toBeVisible();
+    await btn(15).click();
+    await block.getByTestId("sc-reveal-yes").click();
+    await expect(block.getByTestId("sc-revealed")).toContainText("Q15");
+    await expect(block.getByTestId("sc-revealed")).toContainText(/Not attempted · 0 \/ \d+ marks?/);
+    await expect(block.getByTestId("sc-reveal-btn")).toHaveCount(8);
+    await page.screenshot({ path: test.info().outputPath(`${label}-no-upload-one.png`) });
+  });
+
+  await test.step(`${label}: upload later -> reload -> My results ("Awaiting sheet") still shows Q15 revealed, the rest offered`, async () => {
+    await card.getByRole("button", { name: /^Upload later/ }).click();
+    await page.reload();
+    await page.goto("/chapter-test/10/Maths/real-numbers?series=1");
+    await page.getByTestId("ct-history-button").click();
+    await page.getByTestId("ct-history-panel").locator("button.lt-ct__hcard").first().click();
+    await page.getByTestId("ct-reveal-open").click();
+    await expect(block.getByTestId("sc-revealed")).toContainText("Q15", { timeout: 20_000 });
+    await expect(block.getByTestId("sc-reveal-btn")).toHaveCount(8);
+  });
+
+  await test.step(`${label}: "I didn't answer the written part — show all answers" (lists them, asks first) -> the paper is final`, async () => {
+    await block.getByTestId("sc-reveal-all").click();
+    await expect(block.getByTestId("sc-reveal-confirm")).toContainText("Q7, Q8, Q9, Q10, Q11, Q12, Q13, Q14:");
+    await expect(block.getByTestId("sc-reveal-confirm")).toContainText("You won't be able to upload an answer for these questions afterwards.");
+    await block.getByTestId("sc-reveal-yes").click();
+    const fin = page.getByRole("dialog", { name: "Session scorecard" }).getByTestId("sc-reveal-answer");
+    await expect(fin.getByTestId("sc-revealed")).toHaveCount(9, { timeout: 20_000 });
+    await expect(fin.getByTestId("sc-reveal-btn")).toHaveCount(0);
+    expect(reveals.map((r) => r.questions.map((q) => q.qNumber))).toEqual([[15], [7, 8, 9, 10, 11, 12, 13, 14]]);
+    expect(posts, "nothing was graded or charged").toHaveLength(0);
+    await page.screenshot({ path: test.info().outputPath(`${label}-no-upload-final.png`) });
+  });
+
+  await test.step(`${label}: after a reload, My results opens the final result with every written answer revealed`, async () => {
+    await page.reload();
+    await page.goto("/chapter-test/10/Maths/real-numbers?series=1");
+    await page.getByTestId("ct-history-button").click();
+    await page.getByTestId("ct-history-panel").locator("button.lt-ct__hcard").first().click();
+    const again = page.getByRole("dialog", { name: "Session scorecard" }).getByTestId("sc-reveal-answer");
+    await expect(again.getByTestId("sc-revealed")).toHaveCount(9, { timeout: 20_000 });
+  });
+}
+
+test("signed in, 1280: a paper never uploaded — reveal one, persisted (Awaiting sheet), then the whole written part -> final", async ({ page, student }) => {
+  test.setTimeout(180_000);
+  await noUploadJourney(page, student, "1280");
+});
+
+test("signed in, 360: a paper never uploaded — the same at phone width", async ({ page, student }) => {
+  test.setTimeout(180_000);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await noUploadJourney(page, student, "360");
+});
