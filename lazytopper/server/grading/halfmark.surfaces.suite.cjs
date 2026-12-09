@@ -90,6 +90,54 @@ for (const s of SURFACES) {
     });
   }
 
+  test('GRADER-HALFMARK-1 R1 review B1+B2 — ' + s.id + ': the LOSS TYPES decide — a ½ lost to a CONCEPTUAL slip is 0 even when the model says "right" (AgCl); a right value with only a unit slip is 1 even when the model states NO verdict (V = 20); an UNTYPED ½ is 0', async () => {
+    const agcl = await run(s, { marks: 1, subject: 'Science', verdict: true, text: 'Why is silver chloride stored in dark-coloured bottles?',
+      steps: [{ description: 'Reason', studentWork: 'Because silver chloride reacts with air and turns grey.', status: 'partial', marksAvailable: 1, marksAwarded: 0.5, marksDeducted: 0.5,
+        teacherAnnotation: '½ It decomposes in SUNLIGHT (photolytic decomposition), not by reacting with air.', mistakeType: 'conceptual' }] });
+    assert.equal(agcl.result.marksAwarded, 0, s.id + ': B1 — a conceptual ½ is never given back');
+    assert.equal(agcl.result.annotatedSteps[0].mistakeType, 'conceptual', s.id);
+    assert.equal(agcl.result.marksLostByType.conceptual, 1, s.id);
+    for (const verdict of [null, undefined]) {
+      const v20 = await run(s, { marks: 1, subject: 'Science', verdict, text: 'A current of 2 A flows through a resistor of 10 Ω. Find the potential difference across it.',
+        steps: [{ description: 'Potential difference', studentWork: 'V = IR = 2 × 10 = 20', status: 'partial', marksAvailable: 1, marksAwarded: 0.5, marksDeducted: 0.5,
+          teacherAnnotation: '½ Correct value, but the unit (V) is missing.', mistakeType: 'presentation' }] });
+      assert.equal(v20.result.marksAwarded, 1, s.id + ': B2 — verdict ' + verdict + ': a unit slip on a right value is 1');
+      assert.equal(v20.result.annotatedSteps[0].mistakeType, 'presentation', s.id + ': the slip stays typed');
+    }
+    const untyped = await run(s, { marks: 1, subject: 'Maths', verdict: true, text: ZEROES_Q,
+      steps: [{ description: 'Zeroes', studentWork: 'x = 4, −5', status: 'partial', marksAvailable: 1, marksAwarded: 0.5, marksDeducted: 0.5, teacherAnnotation: '½', mistakeType: null }] });
+    assert.equal(untyped.result.marksAwarded, 0, s.id + ': an untyped ½ is never given back');
+    const stated = await run(s, { ...R1_CASES[2], verdict: false });
+    assert.equal(stated.result.marksAwarded, 0, s.id + ': a STATED wrong answer is 0 even with only a format loss');
+  });
+
+  test('GRADER-HALFMARK-1 owner clarification 07:53 — ' + s.id + ': an UPLOADED MCQ not flagged objective (options printed, the answer picks one) is scored on the OPTION only: right → 1, wrong → 0, never ½, no presentation loss', async () => {
+    const MCQ = 'Which of the following is a prime number?\n(a) 4\n(b) 6\n(c) 7\n(d) 9';
+    const mcqTarget = (withOptionsField) => (view, req) => {
+      const q = req.questions ? view : req;
+      view.marks = 1;
+      view.questionText = MCQ;
+      for (const k of ['section', 'format', 'qType', 'correctOption', 'answer', 'finalAnswer']) if (k in q) delete q[k];
+      q.objective = false; // what DesktopCheckImprovePage sends when detect did not flag it
+      if (withOptionsField) q.options = ['4', '6', '7', '9'];
+      if ('textAnswer' in q) q.textAnswer = 'Ans: (c) 7';
+      if (req.questions) view.subject = 'Maths'; else req.subject = 'Maths';
+    };
+    const pickStep = (pick) => () => [{ description: 'Answer', studentWork: 'Ans: ' + pick, status: 'partial', marksAvailable: 1, marksAwarded: 0.5, marksDeducted: 0.5,
+      teacherAnnotation: '½ Right option, but no justification is written.', mistakeType: 'presentation' }];
+    for (const withOptionsField of [false, true]) {
+      for (const [pick, verdict, want] of [['(c) 7', true, 1], ['(b) 6', false, 0]]) {
+        const r = await drive(s, { mutateTarget: mcqTarget(withOptionsField), targetSteps: pickStep(pick), targetExtra: { finalAnswerCorrect: verdict }, acceptsV2: true });
+        assert.equal(r.result.marksAwarded, want, s.id + ' options-field=' + withOptionsField + ' ' + pick);
+        assert.equal(r.result.objective, true, s.id + ': scored as the objective question it is');
+        assert.equal(r.result.marksLostByType.presentation, 0, s.id + ': never a presentation loss on an MCQ');
+      }
+    }
+    // the net itself (an options field blocks the grade route's printed-options upgrade): off → trunk's step-marked ½
+    const off = await withEnv('GRADER_HALFMARK_1M_DISABLED', '1', () => drive(s, { mutateTarget: mcqTarget(true), targetSteps: pickStep('(c) 7'), targetExtra: { finalAnswerCorrect: true }, acceptsV2: true }));
+    assert.equal(off.result.marksAwarded, 0.5, s.id + ': kill switch — trunk step-marks it');
+  });
+
   test('GRADER-HALFMARK-1 R1 kill switch — ' + s.id + ': GRADER_HALFMARK_1M_DISABLED=1 keeps every 1-mark ½ exactly as trunk', async () => {
     for (const c of R1_CASES) {
       const r = await withEnv('GRADER_HALFMARK_1M_DISABLED', '1', () => run(s, c));
@@ -135,6 +183,23 @@ for (const s of SURFACES) {
       { description: 'Equation', studentWork: 'Fe(s) + CuSO4(aq) → FeSO4(aq) + Cu(s)', status: 'correct', marksAvailable: 1, marksAwarded: 1, marksDeducted: 0, teacherAnnotation: '✓', mistakeType: null },
       { description: 'Type', studentWork: 'Displacement reaction', status: 'correct', marksAvailable: 1, marksAwarded: 1, marksDeducted: 0, teacherAnnotation: '✓', mistakeType: null }] });
     assert.equal(withSym.result.marksAwarded, 3, s.id + ': with state symbols, full');
+  });
+
+  test('GRADER-HALFMARK-1 R2 review should-fix 5 — ' + s.id + ': a state-symbol ½ the model typed CONCEPTUAL / CALCULATION is exam technique, and charged ONCE; a bigger loss on the same step keeps its type', async () => {
+    const text = 'Write balanced chemical equations for (i) zinc with dilute sulphuric acid and (ii) iron with copper sulphate solution, and name the type of reaction.';
+    const eq = (w, ann, ty, aw = 0.5) => ({ description: 'Equation', studentWork: w, status: 'partial', marksAvailable: 1, marksAwarded: aw, marksDeducted: 1 - aw, teacherAnnotation: ann, mistakeType: ty });
+    const r = await run(s, { marks: 3, text, subject: 'Science', verdict: true, steps: [
+      eq('Zn + H2SO4 → ZnSO4 + H2', '½ State symbols are missing.', 'conceptual'),
+      eq('Fe + CuSO4 → FeSO4 + Cu', '½ Missing state symbols.', 'calculation'),
+      { description: 'Type', studentWork: 'Displacement reaction', status: 'correct', marksAvailable: 1, marksAwarded: 1, marksDeducted: 0, teacherAnnotation: '✓', mistakeType: null }] });
+    assert.equal(r.result.marksAwarded, 2.5, s.id + ': ½ once');
+    assert.equal(r.result.marksLostByType.presentation, 0.5, s.id + ': presentation');
+    assert.equal(r.result.marksLostByType.conceptual + r.result.marksLostByType.calculation, 0, s.id);
+    const big = await run(s, { marks: 3, text, subject: 'Science', verdict: false, steps: [
+      { ...eq('Zn + HCl → ZnCl + H2', '× Wrong reactant and formula; state symbols missing.', 'conceptual', 0), marksDeducted: 1 },
+      eq('Fe(s) + CuSO4(aq) → FeSO4(aq) + Cu(s)', '✓', null, 1),
+      { description: 'Type', studentWork: 'Displacement reaction', status: 'correct', marksAvailable: 1, marksAwarded: 1, marksDeducted: 0, teacherAnnotation: '✓', mistakeType: null }] });
+    assert.equal(big.result.annotatedSteps[0].mistakeType, 'conceptual', s.id + ': a 1-mark loss is not a state-symbol ½');
   });
 
   test('GRADER-HALFMARK-1 R2 — ' + s.id + ': the scheme\'s own "State symbols" point reported as a BLANK step ("unattempted", untyped — 5 of 12 live results, this exact shape) is "missing", typed presentation; the same reply on a Maths request is left as trunk leaves it', async () => {
@@ -272,4 +337,28 @@ test('GRADER-HALFMARK-1 R2 kill switch — GRADER_STATESYM_DISABLED=1 drops the 
   const marksUnder = (env) => spawnSync(process.execPath, ['-e', script], { encoding: 'utf8', env: { ...process.env, ...env } }).stdout;
   assert.equal(marksUnder({ GRADER_STATESYM_DISABLED: '1' }), '2', 'trunk: each deduction stands');
   assert.equal(marksUnder({ GRADER_STATESYM_DISABLED: '' }), '2.5', 'R2: ½ once');
+});
+
+test('GRADER-HALFMARK-1 review should-fix 1 — a trunk sentence that has MOVED never throws: the rule keeps its trunk text and the miss is recorded', () => {
+  const misses = [];
+  assert.equal(R.swapExact('abc trunk text', 'not here', 'NEW', 'X', (l) => misses.push(l)), 'abc trunk text');
+  assert.equal(R.swapExact('a b a', 'a', 'NEW', 'Y', (l) => misses.push(l)), 'a b a', 'twice is a miss too');
+  assert.deepEqual(misses, ['X', 'Y']);
+  assert.equal(R.swapExact('one sentence here', 'sentence', 'rule', 'Z', () => assert.fail('no miss')), 'one rule here');
+  // the default recorder never throws and does not record anything for this process's real rulebook
+  assert.deepEqual(R.SWAP_MISSES, [], 'every R1 / R2 trunk sentence was found exactly once at load');
+  assert.doesNotThrow(() => R.swapExact('x', 'y', 'z', 'TEST_LABEL'));
+  R.SWAP_MISSES.length = 0;
+});
+
+test('GRADER-HALFMARK-1 review should-fix 8 — GRADER_HALFMARK_1M_DISABLED=1 at PROCESS START turns the snap off too (not only the prompt)', () => {
+  const script = `
+    const { normaliseQuestionResult } = require(${JSON.stringify(path.join(__dirname, 'postprocess.cjs'))});
+    const r = normaliseQuestionResult({ qNumber: 1, marks: 1, questionText: 'Write the zeroes of x² + x − 20.' }, { addressesQuestion: 'yes', finalAnswerCorrect: false, annotatedSteps: [
+      { description: 'Zeroes', studentWork: 'x = 4, 5', status: 'partial', marksAvailable: 1, marksAwarded: 0.5, marksDeducted: 0.5, teacherAnnotation: '½', mistakeType: 'calculation' }] }, { acceptsV2: true });
+    process.stdout.write(String(r.marksAwarded));`;
+  const env = { ...process.env, GRADER_HALFMARK_1M_DISABLED: '1' };
+  assert.equal(spawnSync(process.execPath, ['-e', script], { encoding: 'utf8', env }).stdout, '0.5');
+  delete env.GRADER_HALFMARK_1M_DISABLED;
+  assert.equal(spawnSync(process.execPath, ['-e', script], { encoding: 'utf8', env }).stdout, '0');
 });

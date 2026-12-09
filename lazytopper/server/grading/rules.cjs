@@ -367,18 +367,27 @@ function subjectChecklistBody(mode) {
    Kill switches, read at process start like GRADER_SCIFACT_1_DISABLED: GRADER_HALFMARK_1M_DISABLED=1 (R1: the
    trunk sentences, and the postprocess snap off) and GRADER_STATESYM_DISABLED=1 (R2: the trunk sentences). With both
    set, every request is byte-identical to trunk c701fd66 (pinned in routes/checkSolution.test.cjs §7.1). Each variant
-   is built by REPLACING one exact trunk sentence; a trunk sentence that has moved throws at load (never a silent
-   no-op). */
+   is built by REPLACING one exact trunk sentence; a trunk sentence that has moved is never a silent
+   no-op): it keeps that rule's trunk sentence and is recorded (swapExact). */
 const HALFMARK_1M_OFF = process.env.GRADER_HALFMARK_1M_DISABLED === '1';
 const STATESYM_OFF = process.env.GRADER_STATESYM_DISABLED === '1';
-function swapExact(text, from, to, label) {
+// Review should-fix 1: grading is loaded eagerly by server/index.cjs, so a throw here would take down every route
+// (payments, auth). A trunk sentence that has moved is RECORDED (telemetry + a process warning) and that ONE rule
+// keeps its trunk sentence — the kill-switch behaviour — never a crash.
+const SWAP_MISSES = [];
+function swapExact(text, from, to, label, onMiss = recordSwapMiss) {
   const at = text.indexOf(from);
-  if (at < 0 || text.indexOf(from, at + 1) >= 0) throw new Error('GRADER-HALFMARK-1: trunk sentence not found exactly once in ' + label);
+  if (at < 0 || text.indexOf(from, at + 1) >= 0) { onMiss(label); return text; }
   return text.slice(0, at) + to + text.slice(at + from.length);
+}
+function recordSwapMiss(label) {
+  SWAP_MISSES.push(label);
+  try { require('../telemetry.cjs').increment('grading.halfmark_trunk_fallback.' + String(label).toLowerCase(), 1); } catch { /* never fatal */ }
+  try { process.emitWarning('GRADER-HALFMARK-1: trunk sentence not found exactly once in ' + label + ' — trunk text kept', 'GraderRulesWarning'); } catch { /* never fatal */ }
 }
 
 const ONE_MARK_FINAL_ANSWER_TRUNK = 'so a wrong answer scores 0 for it (EXCEPT a NON-objective 1-mark item or part that asks for TWO OR MORE SEPARABLE values, which shares that mark — see SEPARATE VALUES; an OBJECTIVE item — MCQ, Assertion-Reason, or a 1-mark item with printed options — NEVER does: it is 0 or full on the option alone).';
-const ONE_MARK_FINAL_ANSWER_R1 = 'so a wrong answer scores 0 for it. ★ A WHOLE QUESTION WORTH 1 MARK — objective or not, typed or uploaded — scores 0 OR 1, NEVER ½ (owner ruling, 9 Dec 2026): 1 when its answer is right, 0 when it is not, and "finalAnswerCorrect" says which. A slip in it is still typed for the student\'s record. (Only a 1-mark PART of a case study or multi-part question that asks for TWO OR MORE SEPARABLE values shares its mark — see SEPARATE VALUES; an OBJECTIVE item — MCQ, Assertion-Reason, or a 1-mark item with printed options — NEVER does: it is 0 or full on the option alone.)';
+const ONE_MARK_FINAL_ANSWER_R1 = 'so a wrong answer scores 0 for it. ★ A WHOLE QUESTION WORTH 1 MARK — objective or not, typed or uploaded — scores 0 OR 1, NEVER ½ (owner ruling, 9 Dec 2026): 1 when its answer is right, 0 when it is not, and "finalAnswerCorrect" says which — a RIGHT value that only lacks a format element (its unit, the medium) IS right: "finalAnswerCorrect": true, the format slip typed "presentation". A slip in it is still typed for the student\'s record. (Only a 1-mark PART of a case study or multi-part question that asks for TWO OR MORE SEPARABLE values shares its mark — see SEPARATE VALUES; an OBJECTIVE item — MCQ, Assertion-Reason, or a 1-mark item with printed options — NEVER does: it is 0 or full on the option alone.)';
 const ONE_MARK_SEPARATE_TRUNK = '   - WHICH ITEMS: any NON-objective item, INCLUDING a 1-mark item or a 1-mark part of a case study that asks for two separable values (½ each).';
 const ONE_MARK_SEPARATE_R1 = '   - WHICH ITEMS: any NON-objective item worth MORE than 1 mark, INCLUDING a 1-mark PART of a case study or multi-part question that asks for two separable values (½ each). NEVER a WHOLE QUESTION worth 1 mark (owner ruling, 9 Dec 2026): it scores 0 or 1 — every value it asks for right ⇒ 1, otherwise 0.';
 const FINAL_ANSWER_PROMPT_R1 = HALFMARK_1M_OFF ? FINAL_ANSWER_PROMPT
@@ -550,6 +559,8 @@ module.exports = {
   // GRADER-HALFMARK-1 (owner rulings R1 / R2, 9 Dec 2026)
   HALFMARK_1M_OFF,
   STATESYM_OFF,
+  swapExact,
+  SWAP_MISSES,
   FINAL_ANSWER_PROMPT_R1,
   SEPARATE_VALUES_PROMPT_R1,
   STATE_SYMBOLS_COMMENT,

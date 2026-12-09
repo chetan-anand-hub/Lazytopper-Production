@@ -2175,16 +2175,20 @@ test('§MCQ-TYPE-1.1 ★ THE PROBE: type on the bare "(c)" line + real working o
   }
 });
 
+// GRADER-HALFMARK-1 (owner clarification 9 Dec 07:53): an MCQ is judged on the OPTION only, never on format — 'presentation'
+// is no longer a type an objective question can carry (it reaches 'untyped'); trunk's four under GRADER_HALFMARK_1M_DISABLED=1.
 test('§MCQ-TYPE-1.2 multi-line working inside ONE step with the type on a separate answer step → kept; every type category survives', async () => {
+  const r1Off = process.env.GRADER_HALFMARK_1M_DISABLED === '1';
   for (const type of ['conceptual', 'calculation', 'silly', 'presentation']) {
+    const want = type === 'presentation' && !r1Off ? null : type;
     const steps = [
       S({ description: 'Working', studentWork: 'slope of line 1 = 4/2 = 2\nslope of line 2 = 6/3 = 3\nso they intersect', status: 'incorrect', marksAwarded: 0 }),
       S({ description: 'Option chosen', studentWork: '(b)', status: 'incorrect', marksAwarded: 0, mistakeType: type }),
     ];
     for (const r of await bothPaths(steps)) {
       assert.equal(r.marksAwarded, 0, type);
-      assert.equal(r.annotatedSteps[1].mistakeType, type);
-      assert.deepEqual(r.marksLostByType, { ...grading.zeroLost(), [type]: 1 }, type);
+      assert.equal(r.annotatedSteps[1].mistakeType, want);
+      assert.deepEqual(r.marksLostByType, { ...grading.zeroLost(), [want || 'untyped']: 1 }, type);
     }
   }
 });

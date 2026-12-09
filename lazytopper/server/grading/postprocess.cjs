@@ -24,6 +24,7 @@ const {
   isObjective,
   clampObjectiveResult,
   applyObjectiveMistakeGuard,
+  extractOptionPick,
 } = require('../routes/objectiveScoring.cjs');
 const R = require('./rules.cjs');
 const { falseEqualities, compareFinalAnswer, fudgedFactorisation, equivalentFinalValue } = require('./verify.cjs');
@@ -1412,6 +1413,14 @@ function typeStateSymbolSteps(steps, { totalMarks, subject }) {
   if (R.STATESYM_OFF || !(Number(totalMarks) >= 2) || !/sci/i.test(String(subject || ''))) return 0;
   let n = 0;
   for (const s of steps) {
+    // review should-fix 5: a state-symbol deduction the model TYPED otherwise (conceptual / calculation / silly) on worked
+    // step is exam technique too — but only where the step lost no more than that ½ (a bigger loss has another fault)
+    if (s.mistakeType && s.mistakeType !== 'presentation' && ['partial', 'incorrect'].includes(s.status)
+      && FORMAT_ONCE_STATESYM.re.test(String(s.teacherAnnotation || '')) && !/\bbalanc/i.test(String(s.teacherAnnotation || ''))) {
+      const lost = half(Math.max(0, (s._available || 0) - s.marksAwarded, Number(s.marksDeducted) || 0));
+      if (lost > 0 && lost <= 0.5) { s.mistakeType = 'presentation'; n += 1; }
+      continue;
+    }
     if (s.mistakeType || !['unattempted', 'missing'].includes(s.status)) continue;
     // earning nothing is enough: a step the model gave no "marksAvailable" / "marksDeducted" (5 Nov-style scheme steps,
     // B3X eval) has no loss to read yet — the ledger charges its ½ to it later (7b), and it must land as exam technique
@@ -1588,18 +1597,47 @@ function isOptionList(text, style) {
 /* ── GRADER-HALFMARK-1 R1 (owner ruling 9 Dec 2026) · a WHOLE 1-mark question is 0 or 1 ─────────────────────────
    "MCQs are always given either 1 or 0" — extended by the owner to ANY 1-mark question: an objective one is already
    0 / full (clampObjectiveResult, untouched); this covers the rest — a typed or uploaded 1-mark question not flagged
-   objective, which the subjective path could leave at ½. THE ROUNDING RULE, decided by the answer's correctness (the
-   same verdict the objective clamp reads), never by the steps' sum:
-     FULL (1) only when the final answer is RIGHT — the model's stated finalAnswerCorrect, after the stored-key check
-       (a key mismatch makes it wrong) — and no server finding stands against the working (an accepted departure, a
-       fudged factorisation, a false equality). A ½ lost only to a format slip on a right answer (a missing unit, the
-       medium) is given back; the step keeps its type as a 0-mark habit, so Mistake Intelligence still records it
-       (the MCQ-TYPE-2 shape: the mark is full, nothing is lost, the habit is kept).
-     ZERO otherwise — a partial answer, one of two values, an unstated verdict. The credited ½ is taken back; the loss
-       is charged to the step that was wrong (its type), never to a step that was right.
+   objective, which the subjective path could leave at ½. THE ROUNDING RULE (owner ruling 9 Dec 2026: "the right value
+   with only a format slip scores 1"), decided by WHAT WAS LOST, never by the steps' sum (oneMarkRoundsUp):
+     FULL (1) only when ALL hold — the model did NOT say the final answer is wrong (finalAnswerCorrect !== false; an
+       unstated verdict is allowed), the stored-key check is not a mismatch, no server finding stands against the
+       working (an accepted departure, a fudged factorisation, a false equality), and EVERY lost ½ is typed
+       "presentation" (a missing unit, the medium, state symbols …), with at least one such loss unless the model
+       stated the answer right. The ½ is given back; the step keeps its type as a 0-mark habit, so Mistake
+       Intelligence still records it (the MCQ-TYPE-2 shape: the mark is full, nothing is lost, the habit is kept).
+     ZERO otherwise — a conceptual / calculation / silly or untyped loss (one of two values, a wrong reason), a stated
+       wrong answer. The credited ½ is taken back; the loss is charged to the step that was wrong (its type).
    Only a ½ moves: a 0 or a 1 is left exactly as it was, and a PART of a bigger question is never touched (its
-   question's total is not 1). Kill switch: GRADER_HALFMARK_1M_DISABLED=1 (read per call) — every result as trunk. */
-const halfmark1mDisabled = () => process.env.GRADER_HALFMARK_1M_DISABLED === '1';
+   question's total is not 1). Kill switch: GRADER_HALFMARK_1M_DISABLED=1. Set at PROCESS START (how production sets it)
+   it turns off the prompt sentences and this snap together (R.HALFMARK_1M_OFF, read at load like every prompt switch).
+   It is ALSO read per call here, so the in-process surface suites can prove the snap's kill switch on all nine rows
+   without a child process per row — the GRADER_TYPE_1_DISABLED precedent (graderType1Disabled). Per call it can only
+   turn the snap OFF, never on. */
+/** An uploaded 1-mark question with printed options (the detect / grade-route rule, detect.printedOptionsObjective, or
+ *  an options list the request carries) whose answer PICKS one of them, and no bank identity of its own (a bank row
+ *  carries its own objectivity — section / format / qType / correctOption). */
+function uploadedMcqPicked(q, steps, totalMarks) {
+  if (halfmark1mDisabled() || !(Number(totalMarks) <= 1) || !q) return false;
+  if (q.section || q.format || q.qType || q.correctOption) return false;
+  const options = Array.isArray(q.options) ? q.options.filter((o) => o != null && String(o).trim()) : [];
+  const printed = options.length > 0 || require('./detect.cjs').printedOptionsObjective(String(q.questionText || q.question || ''));
+  if (!printed) return false;
+  const typed = q.textAnswer && String(q.textAnswer).trim() ? [{ studentWork: String(q.textAnswer) }] : [];
+  return Boolean(extractOptionPick(steps, options).pick || (typed.length && extractOptionPick(typed, options).pick) || (q.pickedOption != null && String(q.pickedOption).trim()));
+}
+const halfmark1mDisabled = () => R.HALFMARK_1M_OFF || process.env.GRADER_HALFMARK_1M_DISABLED === '1';
+const lostOfStep = (s) => half(Math.max(0, (s._available || 0) - s.marksAwarded, Number(s.marksDeducted) || 0));
+function oneMarkRoundsUp(steps, { raw, keyCheck, findings }) {
+  if (findings || keyCheck === 'mismatch') return false;
+  const stated = raw && (raw.finalAnswerCorrect === true || raw.finalAnswerCorrect === 'true') ? true
+    : raw && (raw.finalAnswerCorrect === false || raw.finalAnswerCorrect === 'false') ? false : null;
+  // only a STATED "wrong" blocks: a silent model leaves finalAnswerCorrect derived from the last step's status, which a
+  // unit slip alone makes "partial" — that derivation must not zero a right value (review B2: V = 20, verdict null)
+  if (stated === false) return false;
+  const lossy = steps.filter((s) => s.status !== 'withdrawn' && lostOfStep(s) > 0);
+  if (lossy.some((s) => s.mistakeType !== 'presentation')) return false;
+  return lossy.length > 0 || stated === true;
+}
 const HALF_MARK_CLAIM = /½|\bhalf[\s-]+(?:a\s+)?marks?\b|\b0\.5\s*marks?\b/i;
 const OPEN_GLYPH = /^\s*(?:½|×|✗|✘|✓|✔|\u2212\u00BD:?|-½:?)\s*/;
 function snapOneMarkQuestion(steps, right) {
@@ -1650,7 +1688,8 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
   const totalMarks = Number(q.marks) > 0 ? Number(q.marks) : 1;
   const typed = String((q && q.textAnswer) || '').trim().length > 0;
   const bankObjective = isObjective(q);
-  const questionIsObjective = bankObjective || (q.objective === true && totalMarks <= 1);
+  // GRADER-HALFMARK-1 (owner clarification 9 Dec 07:53): `let` — an uploaded MCQ that detect did not flag is upgraded below.
+  let questionIsObjective = bankObjective || (q.objective === true && totalMarks <= 1);
 
   const pending = (note, extra = {}) => {
     const out = { qNumber: q.qNumber, couldNotRead: true, totalMarks, marksAwarded: 0, note };
@@ -1726,6 +1765,11 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
   // 2 · steps — and genuinely unattempted work reported as "unattempted", never "missing" (D29)
   const all = normaliseSteps(raw.annotatedSteps);
   markGenuinelyUnattempted(all);
+  // GRADER-HALFMARK-1 (owner clarification, 9 Dec 2026 07:53): "an MCQ is always 1 or 0 — judged on the option chosen
+  // only, never on format / working", INCLUDING an uploaded one detect failed to flag objective. Where the question
+  // prints its options and the student's answer picks one, it is scored as the objective question it is.
+  let optionPickUpgraded = false;
+  if (!questionIsObjective && uploadedMcqPicked(q, all, totalMarks)) { questionIsObjective = true; optionPickUpgraded = true; }
 
   // C3 · P0 (D23) — held to the page inventory the model committed to before grading (one
   // document for the whole set only; ctx.inventory is null everywhere else and when the
@@ -1833,6 +1877,9 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
     }
   }
   applyObjectiveMistakeGuard(steps, { objective: questionIsObjective, options: q.options, typedAnswer: q.textAnswer });
+  // owner clarification (9 Dec 07:53): an MCQ / A-R is judged on the OPTION only, never on format — so on ANY objective
+  // question a format ("presentation") remark is never a type: not the lost mark's reason, not a habit. Kill switch: R1's.
+  if (questionIsObjective && !halfmark1mDisabled()) for (const s of steps) if (s.mistakeType === 'presentation') s.mistakeType = null;
   // GRADER-BALANCE-1 (owner ruling 5 Nov 2026): ½ per unbalanced equation, typed by what the student wrote
   // (applyBalancingRuling). Before the units / medium rulings and the exam-technique cap, which then count it.
   if (!questionIsObjective) applyBalancingRuling(steps, { q, siblings: ctx.siblings, subject: ctx.subjectHint || raw.subject || q.subject });
@@ -2072,7 +2119,7 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
   //      objective clamp's rule, extended to every 1-mark question the clamp does not already cover. Only a ½ moves.
   let oneMarkSnap = null;
   if (!questionIsObjective && totalMarks === 1 && marksAwarded > 0 && marksAwarded < 1 && !halfmark1mDisabled()) {
-    const right = finalAnswerCorrect === true && keyCheck !== 'mismatch' && departures.length === 0 && !fudged && arithmeticFlags === 0;
+    const right = oneMarkRoundsUp(steps, { raw, keyCheck, findings: departures.length > 0 || Boolean(fudged) || arithmeticFlags > 0 });
     oneMarkSnap = snapOneMarkQuestion(steps, right);
     marksAwarded = right ? 1 : 0;
   }
@@ -2364,6 +2411,7 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
   Object.defineProperty(out, '_arithmeticFlags', { value: arithmeticFlags });
   Object.defineProperty(out, '_equivalentRestored', { value: Boolean(equivalentRestored) });
   Object.defineProperty(out, '_oneMarkSnap', { value: oneMarkSnap });
+  Object.defineProperty(out, '_optionPickUpgraded', { value: optionPickUpgraded });
   return out;
 }
 
