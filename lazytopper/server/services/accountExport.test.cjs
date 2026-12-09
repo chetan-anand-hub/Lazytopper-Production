@@ -164,6 +164,8 @@ function realSeed(uid = UID) {
     [`sessionRecords/${uid}/fullMockPapers/p1`]: {},
     [`sessionRecords/${uid}/chapterTestPapers/c1`]: {},
     [`sessionRecords/${uid}/worksheetPapers/w1`]: {},
+    // IQ-RESULTS-1: each Important Questions answer check (question, marks, grade) is exported with the account.
+    [`sessionRecords/${uid}/iqChecks/iq1`]: { marksAwarded: 2 },
     [`practiceInsights/${uid}`]: {},
     [`practiceInsights/${uid}/attempts/at1`]: { correct: false },
     // FEEDBACK-2: the optional "Tell us more" note is student data, exported with the account.

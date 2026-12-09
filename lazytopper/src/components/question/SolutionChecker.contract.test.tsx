@@ -391,6 +391,17 @@ describe("SolutionChecker -- every rendering state still renders", () => {
     expect(screen.getByText("Examiner note")).toBeInTheDocument();
   });
 
+  it("IQ-RESULTS-1: a RESTORED result tells the host fromCache: true (the host saves nothing new)", async () => {
+    localStorage.setItem(
+      "lazytopper.checkResult.v2.test-uid:qid-cached",
+      JSON.stringify({ result: gradedResponse(), answerKey: "t:abc" }),
+    );
+    const onResult = vi.fn();
+    render(<SolutionChecker {...BASE_PROPS} questionId="qid-cached" onResult={onResult} />);
+    expect(await screen.findByText("Showing your previous check result")).toBeInTheDocument();
+    expect(onResult).toHaveBeenCalledWith(expect.objectContaining({ ok: true }), { fromCache: true, answerKey: "t:abc" });
+  });
+
   it("★ GA-26 — an UNSCOPED v1 grade and ANOTHER student's v2 grade are never restored", async () => {
     localStorage.setItem("lazytopper.checkResult.v1.qid-shared", JSON.stringify(gradedResponse()));
     localStorage.setItem(
@@ -526,7 +537,9 @@ describe("SolutionChecker -- the post-grade persistence twins", () => {
       grade: response,
     });
 
-    expect(onResult).toHaveBeenCalledWith(response);
+    // IQ-RESULTS-1: the additive second argument says the grade is FRESH and carries the answer's identity
+    // (the same key the attempt above files under); a host that takes only `result` is unchanged.
+    expect(onResult).toHaveBeenCalledWith(response, { fromCache: false, answerKey: `t:${hashAttemptString("working")}` });
   });
 
   it("persists the result under the versioned cache key so it survives a remount", async () => {

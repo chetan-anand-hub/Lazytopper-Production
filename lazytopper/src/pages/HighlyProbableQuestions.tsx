@@ -52,6 +52,7 @@ import OffersBlock from "../components/packs/OffersBlock";
 import OffersSummary from "../components/packs/OffersSummary";
 import { BOARD_PASS_BENEFIT } from "../components/packs/offersCopy";
 import { useKnownStatus, useOptionalUid } from "../components/packs/PackPromoCard";
+import IqResultsButton from "../components/importantQuestions/IqResultsButton";
 
 // BANK-LEAN-1 (H1) — the answer checker loads ON DEMAND. It mounts only when a student
 // opens "Check my answer" on one card, yet its static import put the checker (and, via
@@ -502,6 +503,9 @@ const HighlyProbableQuestionsPage: React.FC = () => {
   // (`checkedAnswers`, set from SolutionChecker's onResult). "Show all solutions" at the end
   // of the list unlocks every row at once (`allSolutionsUnlocked`).
   const [checkedAnswers, setCheckedAnswers] = useState<Record<string, boolean>>({});
+  // IQ-RESULTS-1 - "My results": a signed-in (cloud) student's checks are kept (see persistIqResult).
+  const iqUid = useOptionalUid();
+  const [iqResultsKey, setIqResultsKey] = useState(0);
   const [allSolutionsUnlocked, setAllSolutionsUnlocked] = useState<boolean>(false);
   const previousSubjectKeyRef = useRef(subjectKey);
 
@@ -541,6 +545,12 @@ const HighlyProbableQuestionsPage: React.FC = () => {
         (bucket) => (bucket.subject ?? subjectKey) === subjectKey
       ),
     [subjectKey]
+  );
+
+  // IQ-RESULTS-1 - this page's questions (id -> text): "My results" names an older check's question.
+  const iqPageQuestions = useMemo(
+    () => subjectBuckets.flatMap((b) => b.questions.map((q) => ({ id: String(q.id), text: String(q.question ?? "") }))),
+    [subjectBuckets],
   );
 
   // Topic options for dropdown (for current subject)
@@ -1003,6 +1013,14 @@ const HighlyProbableQuestionsPage: React.FC = () => {
             </div>
             {/* NCERT-HUB-1 — the chapter's NCERT Hub card when a chapter is in scope, else the subject's hub. */}
             <NcertHubLink subject={subjectKey} topic={topicParam} />
+            {/* IQ-RESULTS-1 - "My results · N": this student's saved answer checks (signed-in only). */}
+            <IqResultsButton
+              uid={iqUid}
+              subjectLabel={subjectKey}
+              questions={iqPageQuestions}
+              practiceHistoryHref={`/practice/${grade}/${subjectKey}?history=1`}
+              refreshKey={iqResultsKey}
+            />
             {topicFilter !== "all" ? (
               <div
                 style={{
@@ -1875,9 +1893,30 @@ const HighlyProbableQuestionsPage: React.FC = () => {
                                     finalAnswer={q.finalAnswer}
                                     // PRACTICE-HONESTY-1 — a checked written answer is an
                                     // attempt: it unlocks this row's steps.
-                                    onResult={() =>
-                                      setCheckedAnswers((prev) => (prev[q.id] ? prev : { ...prev, [q.id]: true }))
-                                    }
+                                    onResult={(result, meta) => {
+                                      setCheckedAnswers((prev) => (prev[q.id] ? prev : { ...prev, [q.id]: true }));
+                                      // IQ-RESULTS-1 - keep a FRESH graded check for "My results" (never a cache restore,
+                                      // never an ungraded one). Saving only: nothing here grades, charges or records an attempt.
+                                      if (iqUid && meta && !meta.fromCache && q.id) {
+                                        void import("../services/importantQuestionsResults")
+                                          .then((m) => {
+                                            const outcome = m.persistIqCheck(
+                                              { uid: iqUid, isLocalSession: false },
+                                              {
+                                                questionId: String(q.id),
+                                                questionText: q.question,
+                                                subject: bucket.subject ?? subjectKey,
+                                                topic: bucket.topic,
+                                                result,
+                                                fromCache: false,
+                                                answerKey: meta.answerKey,
+                                              },
+                                            );
+                                            if (outcome === "recorded") setIqResultsKey((k) => k + 1);
+                                          })
+                                          .catch(() => undefined);
+                                      }
+                                    }}
                                   />
                                 </Suspense>
                                 )}

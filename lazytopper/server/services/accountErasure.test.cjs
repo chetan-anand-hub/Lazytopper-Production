@@ -180,6 +180,7 @@ function realSeed(uid = UID) {
     [`sessionRecords/${uid}/fullMockPapers/p1`]: {},
     [`sessionRecords/${uid}/chapterTestPapers/c1`]: {},
     [`sessionRecords/${uid}/worksheetPapers/w1`]: {},
+    [`sessionRecords/${uid}/iqChecks/iq1`]: {}, // IQ-RESULTS-1
     [`practiceInsights/${uid}`]: {},
     [`practiceInsights/${uid}/attempts/at1`]: {},
     [`practiceInsights/${uid}/feedbackNotes/n1`]: {},
@@ -483,6 +484,7 @@ test('★ subcollections are deleted EXPLICITLY, by their own child path', async
     `sessionRecords/${UID}/fullMockPapers/p1`,
     `sessionRecords/${UID}/chapterTestPapers/c1`,
     `sessionRecords/${UID}/worksheetPapers/w1`,
+    `sessionRecords/${UID}/iqChecks/iq1`, // IQ-RESULTS-1
     `practiceInsights/${UID}/attempts/at1`,
     `practiceInsights/${UID}/feedbackNotes/n1`,
     `mockScoreHistory/${UID}/entries/e1`,
