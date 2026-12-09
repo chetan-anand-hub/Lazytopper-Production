@@ -732,7 +732,7 @@ export function scrubSpeedEvent<T extends { url: string; route?: string }>(event
   }
 }
 
-/** What `injectSpeedInsights({ beforeSend, sampleRate: 0.5, route })` (@vercel/speed-insights 2.0.0) does. */
+/** What `injectSpeedInsights({ beforeSend, sampleRate: 0.5, route })` (@vercel/speed-insights 2.1.1) does. */
 export function injectSpeedInsights(routerPath: string): void {
   const w = window as unknown as { si?: AnyFn; siq?: unknown[] };
   if (!w.si) {
@@ -748,7 +748,7 @@ export function injectSpeedInsights(routerPath: string): void {
   script.src = src;
   script.defer = true;
   script.dataset.sdkn = "@vercel/speed-insights";
-  script.dataset.sdkv = "2.0.0";
+  script.dataset.sdkv = "2.1.1";
   script.dataset.sampleRate = "0.5";
   script.dataset.route = speedRouteFor(routerPath);
   document.head.appendChild(script);
