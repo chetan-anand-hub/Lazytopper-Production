@@ -195,6 +195,7 @@ import PaperMarksEditor, { isLockedObjective, LockedMarksNote, sendAsObjective }
 import { MarkOnPhotoButton, MarkOnPhotoDialog } from "../../components/checkimprove/MarkOnPhoto";
 import { isMarkableRow, mergeMarkedRow } from "../../services/markOnPhoto";
 import { isRevealedRow } from "../../lib/revealAnswerCopy";
+import { carryRevealedAnswers } from "../../lib/revealAnswer";
 import { isTrialLimitRefusal } from "../../components/limits/limitsCopy";
 import { finalMarksSummary } from "../../components/results/finalMarksSummary";
 import { showPackLine } from "../../components/limits/packLine";
@@ -1499,6 +1500,7 @@ const DesktopCheckImprovePageInner: React.FC<{
   const [markBusy, setMarkBusy] = useState(false);
   const [markError, setMarkError] = useState<string | null>(null);
   // REVEAL-ANSWER-1 (owner ruling 9 Dec 2026) — "I didn't answer this — show the answer" on a whole-paper check (fresh or re-opened).
+  const previousPaperRef = useRef<{ code: string; response: WorksheetGradeResponse } | null>(null);
   const [revealBusy, setRevealBusy] = useState(false);
   const [revealError, setRevealError] = useState<string | null>(null);
   // Bumped whenever the paper on screen is cleared, so a mark still in flight never puts it back.
@@ -1984,6 +1986,7 @@ const DesktopCheckImprovePageInner: React.FC<{
     setDetectedQuestions(null);
     leaveMarkedPaper();
     setWsResult(null);
+    previousPaperRef.current = null; // REVEAL-ANSWER-1: a new paper carries nothing from the last one
     setCiCode(null);
     // C&I PR-1: the fresh session also resets its nomenclature + provenance state.
     setCiName(null);
@@ -2274,6 +2277,8 @@ const DesktopCheckImprovePageInner: React.FC<{
     setResult(null);
     setResultCtx(null);
     setSaveStatus("idle");
+    // REVEAL-ANSWER-1: the paper on screen, kept so a re-check of the SAME paper can carry a revealed question's worked solution.
+    if (wsResult && ciCode) previousPaperRef.current = { code: ciCode, response: wsResult };
     // Drop the multi-question grade but KEEP ciCode/detectedQuestions so a re-grade
     // of the SAME session reuses the same code + stable MI ids (dedup). A brand-new
     // question (clearDetection) is what resets the code.
@@ -2887,7 +2892,7 @@ const DesktopCheckImprovePageInner: React.FC<{
       // "check"). Display only: it is NOT sent to the grader, so no mark and no mistake type can move.
       // The stamp rides the saved response, so the restored card shows the same lens.
       const counted = withEffectiveCounts(response);
-      const shown = stampLens(counted, (_r, i) => {
+      const shownLens = stampLens(counted, (_r, i) => {
         const d = detectedItemForResult(detectedQuestions, counted.results, i);
         if (!d) return null;
         return {
@@ -2898,6 +2903,17 @@ const DesktopCheckImprovePageInner: React.FC<{
           format: readTypeOf(d.objective),
         };
       });
+      // REVEAL-ANSWER-1 (coordinator ruling 10 Dec 2026): a question revealed on this paper comes back as the server's final 0 with no
+      // worked solution; the one stored on the earlier saved row of this paper (on screen before, else its saved copy) goes with it.
+      let earlier: WorksheetGradeResponse | null = previousPaperRef.current && previousPaperRef.current.code === ciCode ? previousPaperRef.current.response : null;
+      if (!earlier && user?.uid && !user.isLocalSession && ciCode && shownLens.results.some((r) => isRevealedRow(r))) {
+        try {
+          earlier = (await getSessionPerQuestion(user.uid, `ci:${ciCode}`))?.response ?? null;
+        } catch {
+          earlier = null;
+        }
+      }
+      const shown = carryRevealedAnswers(earlier, shownLens);
       const paperMixed = isMixedPaper(shown.results);
       const paperFiling = { subject: confirmed.subject, topicName: confirmed.topicName, topicSlug: confirmed.topicSlug };
       const mixLabel = ciPaperMixLabel(shown);

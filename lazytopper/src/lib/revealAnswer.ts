@@ -213,3 +213,30 @@ export function awaitingUploadResponse(
     worksheetTotalMarks: Number(totalMarks) || all,
   };
 }
+
+/**
+ * A later check of the SAME paper returns a revealed question as the server's final 0, without the worked solution the earlier
+ * check stored (AC-SOLUTION-1) — so the answer is carried forward from the earlier saved row of that question (its
+ * `modelSolution` and the answer saved with the reveal). Rows that are not revealed, or already carry their answer, are untouched;
+ * `next` itself is returned when nothing changes. PURE.
+ */
+export function carryRevealedAnswers<R extends { results: WorksheetQuestionGrade[] }>(
+  previous: { results: ReadonlyArray<WorksheetQuestionGrade> } | null | undefined,
+  next: R,
+): R {
+  if (!previous || !next.results.some((r) => isRevealedRow(r) && !r.modelSolution && !r.revealedModel)) return next;
+  const byNumber = new Map(previous.results.map((r) => [r.qNumber, r]));
+  return {
+    ...next,
+    results: next.results.map((r) => {
+      if (!isRevealedRow(r) || r.modelSolution || r.revealedModel) return r;
+      const old = byNumber.get(r.qNumber);
+      if (!old) return r;
+      return {
+        ...r,
+        ...(old.modelSolution ? { modelSolution: old.modelSolution } : {}),
+        ...(old.revealedModel ? { revealedModel: old.revealedModel } : {}),
+      };
+    }),
+  };
+}
