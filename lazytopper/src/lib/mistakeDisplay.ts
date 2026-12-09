@@ -156,7 +156,7 @@ export const ANSWER_MISMATCH_COPY =
  * of the score ("X of Y graded"), no mistake recorded, no attempt. Absent / null = graded
  * normally, so this client is correct before AND after that server change ships.
  */
-export type NotGradedReason = "unreadable" | "withheld" | "timeout" | "error" | "interrupted";
+export type NotGradedReason = "unreadable" | "withheld" | "timeout" | "error" | "interrupted" | "outOfScope";
 
 /** notGraded "timeout" / "error" — the owner-approved wording, verbatim. */
 export const NOT_GRADED_TRY_AGAIN_COPY = "We couldn't grade this question this time — please try again";
@@ -165,6 +165,13 @@ export const NOT_GRADED_TRY_AGAIN_COPY = "We couldn't grade this question this t
  *  (server restart) before this question was marked. Not charged; the page offers "grade the
  *  remaining N". Wording from the contract's own example; owner wording check pending. */
 export const NOT_GRADED_INTERRUPTED_COPY = "Not graded — the check was interrupted before this question was marked. You have not been charged for it";
+
+/** SUBJECT-SCOPE-1 — the checked subjects and a mixed paper's row for another subject. MIRRORS of
+ *  config/subjectScope.ts (SUBJECTS_PHRASE / OUT_OF_SCOPE_ROW_COPY), kept here because this module
+ *  has no runtime imports (ops scripts transpile it alone); config/subjectScope.parity.test.ts fails if
+ *  they drift, so the config stays the ONE place the subjects are named. */
+export const SCOPE_SUBJECTS_PHRASE = "Maths and Science";
+export const OUT_OF_SCOPE_COPY = `Not checked — outside ${SCOPE_SUBJECTS_PHRASE}`;
 
 /** notGraded "withheld" — the owner-approved wording, verbatim. */
 export const NOT_GRADED_WITHHELD_COPY = "We couldn't grade this answer reliably — please try again";
@@ -428,7 +435,7 @@ export interface GradedQuestionLike {
 export function notGradedReasonOf(q: GradedQuestionLike | null | undefined): NotGradedReason | null {
   const v: unknown = q ? (q as { notGraded?: unknown }).notGraded : undefined;
   if (v === undefined || v === null || v === false || v === "") return null;
-  return v === "unreadable" || v === "withheld" || v === "timeout" || v === "error" || v === "interrupted" ? v : "error";
+  return v === "unreadable" || v === "withheld" || v === "timeout" || v === "error" || v === "interrupted" || v === "outOfScope" ? v : "error";
 }
 
 /* ── grade state: was this question GRADED at all? (PR-2 B8 + owner addendum) ──── */
@@ -492,6 +499,8 @@ export function gradeStateCopy(q: GradedQuestionLike | null | undefined): string
       {
       const reason = notGradedReasonOf(q);
       if (reason === "interrupted") return NOT_GRADED_INTERRUPTED_COPY;
+      // SUBJECT-SCOPE-1 — a question from another subject: never "try again" (it will not be checked).
+      if (reason === "outOfScope") return OUT_OF_SCOPE_COPY;
       return reason === "withheld" ? NOT_GRADED_WITHHELD_COPY : NOT_GRADED_TRY_AGAIN_COPY;
     }
     default:
@@ -505,24 +514,34 @@ export function gradeStateCopy(q: GradedQuestionLike | null | undefined): string
 export function pendingBreakdown(
   questions: ReadonlyArray<GradedQuestionLike> | null | undefined,
   pendingCount: number,
-): { unread: number; mismatch: number; notGraded: number; notFound: number } {
+): { unread: number; mismatch: number; notGraded: number; notFound: number; outOfScope: number } {
   let mismatch = 0;
   let notGraded = 0;
   let notFound = 0;
+  let outOfScope = 0;
   for (const q of questions ?? []) {
     const state = gradeStateOf(q);
     if (state === "answer-mismatch") mismatch += 1;
+    // SUBJECT-SCOPE-1 — another subject: counted apart, so it is never called "couldn't be graded this time".
+    else if (state === "not-graded" && notGradedReasonOf(q) === "outOfScope") outOfScope += 1;
     else if (state === "not-graded") notGraded += 1;
     else if (isNotFoundOnPages(q)) notFound += 1;
   }
   // GRADE-RESULT-COPY-1 — `unread` is the genuinely unreadable rest; `notFound` is counted apart.
-  return { unread: Math.max(0, (Number(pendingCount) || 0) - mismatch - notGraded - notFound), mismatch, notGraded, notFound };
+  return { unread: Math.max(0, (Number(pendingCount) || 0) - mismatch - notGraded - notFound - outOfScope), mismatch, notGraded, notFound, outOfScope };
 }
 
 /** A paper's summary line for its questions whose answer does not match the question — the owner's
  *  sentence VERBATIM (N7, verifier, controller fix round 2026-10-05: never paraphrased). */
 export function mismatchSummaryLine(count: number): string {
   return `${countWithUnit(count, "answer")} not marked: ${ANSWER_MISMATCH_COPY}.`;
+}
+
+/** SUBJECT-SCOPE-1 — a paper's summary line for its questions from another subject (not graded, not charged). */
+// ONE template (not a singular + a plural sentence): this module is in the entry chunk, whose gzip budget
+// (scripts/ops/perf3_entry_chunk_acceptance.mjs) this lane must stay inside.
+export function outOfScopeSummaryLine(count: number): string {
+  return `${countWithUnit(count, "question")} not checked (outside ${SCOPE_SUBJECTS_PHRASE}): not in your score, not charged.`;
 }
 
 /** A paper's summary line for its `notGraded` questions (withheld / timeout / error) — the
@@ -1003,6 +1022,9 @@ export interface CoachingInput {
   /** Questions the server did not grade (`notGraded` withheld / timeout / error — owner-approved
    *  2026-10-05). Also part of `pendingCount`; never told to "re-upload the page". */
   notGradedCount?: number;
+  /** SUBJECT-SCOPE-1 — questions from another subject (notGraded "outOfScope"). Also part of
+   *  `pendingCount`; named apart, never told to "re-upload" or "try again". */
+  outOfScopeCount?: number;
   /** What to call the thing being practised ("this topic", "this chapter"). */
   practiseWhat?: string;
 }
@@ -1050,7 +1072,9 @@ export function coachingLine(input: CoachingInput): string {
   }
   const notGraded = Number(input.notGradedCount) || 0;
   if (notGraded > 0) parts.push(notGradedSummaryLine(notGraded));
-  const pending = Math.max(0, (Number(input.pendingCount) || 0) - mismatch - notGraded);
+  const outOfScope = Number(input.outOfScopeCount) || 0;
+  if (outOfScope > 0) parts.push(outOfScopeSummaryLine(outOfScope));
+  const pending = Math.max(0, (Number(input.pendingCount) || 0) - mismatch - notGraded - outOfScope);
   if (pending > 0) {
     parts.push(`Re-upload the ${countWithUnit(pending, "pending page")} to complete your score.`);
   }

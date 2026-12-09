@@ -84,7 +84,7 @@ describe("isNotFoundOnPages — one predicate", () => {
 
   it("pendingBreakdown splits the count and the parts add back to pendingCount", () => {
     const rows = [gradedRow(1, 1, 1), pendingRow(2, 2, NOT_FOUND_MODEL), pendingRow(3, 2, NOT_FOUND_SERVER), pendingRow(4, 2, "pending")];
-    expect(pendingBreakdown(rows, 3)).toEqual({ unread: 1, mismatch: 0, notGraded: 0, notFound: 2 });
+    expect(pendingBreakdown(rows, 3)).toEqual({ unread: 1, mismatch: 0, notGraded: 0, notFound: 2, outOfScope: 0 });
   });
 });
 

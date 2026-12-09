@@ -714,7 +714,7 @@ export interface GradeV2Fields {
   /** GRADER-SPEED-1 (Controller A's PR-3) · non-null = NOT graded and NOT charged, with the
    *  reason. Absent / null = graded normally. Read only through lib/mistakeDisplay
    *  (`gradeStateOf`), which tolerates its absence and any reason it does not know yet. */
-  notGraded?: "unreadable" | "withheld" | "timeout" | "error" | null;
+  notGraded?: "unreadable" | "withheld" | "timeout" | "error" | "outOfScope" | null;
 }
 
 export interface CheckSolutionMistakeSummary {
@@ -881,6 +881,12 @@ export interface DetectedQuestion {
    *  out by the detect step). Present only on a read that sent `keySource: true` (paid Answer
    *  Checker); absent = treat the key as "derived". */
   answerSource?: "printed" | "derived" | null;
+  /** SUBJECT-SCOPE-1 — true when the read placed this question in a subject LazyTopper does not check
+   *  (config/subjectScope.ts). Such a question is never graded: a whole read of them sends no grade; on a
+   *  mixed paper it is sent with `outOfScope: true` and comes back notGraded "outOfScope", uncharged. */
+  outOfScope?: boolean;
+  /** SUBJECT-SCOPE-1 — the subject the read named for an out-of-scope question ("History"), when clear. */
+  otherSubject?: string;
 }
 
 export interface DetectQuestionResponse {
@@ -893,6 +899,9 @@ export interface DetectQuestionResponse {
   detectedObjective?: boolean;
   /** First question's detected answer key (mirror of questions[0].answer; #704). */
   detectedAnswer?: string | null;
+  /** SUBJECT-SCOPE-1 — present (true) only when the read's first question is from another subject. */
+  detectedOutOfScope?: boolean;
+  detectedOtherSubject?: string;
   /** Every question read from the upload. A single-question read yields a
    *  single-item array; `length > 1` drives the multi-question grade path. */
   questions?: DetectedQuestion[];
@@ -1006,6 +1015,10 @@ export interface WorksheetGradeQuestionInput {
    *  ⚠ THIS IS A TYPE, ERASED AT RUNTIME — the same constraint the field above
    *  carries. An interface field is safe here; a VALUE export would not be. */
   pickedOption?: string;
+  /** SUBJECT-SCOPE-1 — Answer Checker paper only: the read placed this question in another subject. The
+   *  server does not send it to the grader and returns it notGraded "outOfScope" (never charged). Absent
+   *  on every bank surface (Worksheet / Chapter Test / Full Mock / Quick Practice). */
+  outOfScope?: boolean;
 }
 
 /** A single per-question grade result, keyed to its worksheet question number.

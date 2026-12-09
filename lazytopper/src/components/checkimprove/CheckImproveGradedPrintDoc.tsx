@@ -18,6 +18,7 @@ import {
   marksWithUnit,
   mistakeTypeLabel,
   notGradedSummaryLine,
+  outOfScopeSummaryLine,
   paperMarksLost,
   pendingBreakdown,
   questionChipText,
@@ -78,7 +79,7 @@ export interface CiGradedQuestion {
   marksLostByType?: unknown;
   rubric?: unknown;
   /** A's PR-3 · non-null = the server did not grade it (owner-approved 2026-10-05). */
-  notGraded?: "unreadable" | "withheld" | "timeout" | "error" | null;
+  notGraded?: "unreadable" | "withheld" | "timeout" | "error" | "outOfScope" | null;
 }
 
 export interface CheckImproveGradedPrintDocProps {
@@ -139,6 +140,8 @@ export function buildCiCoaching(args: {
   mismatchCount?: number;
   /** Questions the server did not grade (notGraded withheld / timeout / error). */
   notGradedCount?: number;
+  /** SUBJECT-SCOPE-1 — questions from another subject (not graded, not charged). */
+  outOfScopeCount?: number;
   pendingCount: number;
   /** Questions not attempted (today's data: every step "missing"). Never a mistake. */
   notAttemptedCount?: number;
@@ -170,6 +173,7 @@ export function buildCiCoaching(args: {
     notAttemptedCount: args.notAttemptedCount,
     mismatchCount: args.mismatchCount,
     notGradedCount: args.notGradedCount,
+    outOfScopeCount: args.outOfScopeCount,
   });
   if (line) parts.push(line);
   return parts.join(" ");
@@ -194,7 +198,7 @@ export function CheckImproveGradedPrintDoc({
   const pm = paperMarksLost(questions);
   const markChips = pm ? marksGroupRows(pm.byType).filter((r) => r.marks > 0) : [];
   // notGraded (owner-approved 2026-10-05) — never called an unreadable page, never "all read".
-  const { unread: unreadCount, mismatch: mismatchCount, notGraded: notGradedCount, notFound: notFoundCount } = pendingBreakdown(questions, pendingCount);
+  const { unread: unreadCount, mismatch: mismatchCount, notGraded: notGradedCount, notFound: notFoundCount, outOfScope: outOfScopeCount } = pendingBreakdown(questions, pendingCount);
 
   return (
     <div className="lt-cigp">
@@ -226,7 +230,7 @@ export function CheckImproveGradedPrintDoc({
             <div className="lt-cigp__scorel">MARKS GRADED</div>
           </div>
           <div className="lt-cigp__heroright">
-            {unreadCount > 0 || mismatchCount > 0 || notGradedCount > 0 || notFoundCount > 0 ? (
+            {unreadCount > 0 || mismatchCount > 0 || notGradedCount > 0 || notFoundCount > 0 || outOfScopeCount > 0 ? (
               <>
                 {notFoundCount > 0 && (
                   <div className="lt-cigp__pending" data-grade-state="not-found">
@@ -251,6 +255,12 @@ export function CheckImproveGradedPrintDoc({
                 {notGradedCount > 0 && (
                   <div className="lt-cigp__pending" data-grade-state="not-graded">
                     {notGradedSummaryLine(notGradedCount)}
+                  </div>
+                )}
+                {/* SUBJECT-SCOPE-1 — questions from another subject: not checked, not charged, never "try again". */}
+                {outOfScopeCount > 0 && (
+                  <div className="lt-cigp__pending" data-grade-state="out-of-scope">
+                    {outOfScopeSummaryLine(outOfScopeCount)}
                   </div>
                 )}
               </>

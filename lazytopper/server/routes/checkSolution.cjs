@@ -30,6 +30,8 @@ const { chargeableCount, isChargeable, isUnreadable, setChargeableCount, unreada
 const markPassLib = require('../services/markPass.cjs');
 // PR-3 (C10): detection's rules + post-processing, and the typed-PDF text layer (no new deps).
 const D = require('../grading/detect.cjs');
+const SS = require('../grading/subjectScope.cjs');
+const { normaliseQuestionResult } = require('../grading/postprocess.cjs');
 // UPLOAD-READ-1 PR-B (D138): the ONE file ceiling and the largest body that reaches the app (see mentorImageSupport.cjs).
 const { FILE_ROUTE_MAX_BODY_BYTES, MAX_MENTOR_PDF_BYTES, formatLimitMb } = require('../mentorImageSupport.cjs');
 const { extractPdfText, usableQuestionText } = require('../grading/pdfTextLayer.cjs');
@@ -325,6 +327,8 @@ function createCheckSolutionRoute(deps) {
       const entry = slug && Array.isArray(ctx.topicVocabulary) ? ctx.topicVocabulary.find((t) => t.slug === slug) : null;
       if (!entry || !entry.name || (entry.subject !== 'Maths' && entry.subject !== 'Science')) return null;
       const dq = detectedQuestions[0];
+      // SUBJECT-SCOPE-1 · a question from another subject is never graded, so no scheme is prepared for it.
+      if (dq && dq.outOfScope === true) return null;
       const single = detectedQuestions.length === 1;
       const q = {
         questionText: (single && ctx.typedQuestion) ? ctx.typedQuestion : String((dq && dq.questionText) || '').trim(),
@@ -881,6 +885,10 @@ function createCheckSolutionRoute(deps) {
     // Checker read) is asked for section headers + printed marks and has its marks assigned by rule.
     // Without it the prompt, schema and response are exactly as before.
     const wantsSectionMarks = payload.sectionMarks === true;
+    // SUBJECT-SCOPE-1 · detect may answer "Other: <subject>" for a question LazyTopper does not check
+    // (grading/subjectScope.cjs). Kill switch SUBJECT_SCOPE_DISABLED=1: the prompt and the subject
+    // mapping are the pre-lane ones, byte for byte (checkSolution.test.cjs §SS).
+    const scoped = !SS.subjectScopeDisabled(process.env);
     const question = String(payload.question || '').trim();
     const imageBase64 = String(payload.imageBase64 || '').trim();
     const imageMimeType = String(payload.imageMimeType || 'image/jpeg').trim();
@@ -934,6 +942,8 @@ function createCheckSolutionRoute(deps) {
           .map((t) => '  - "' + t.slug + '"  (' + t.subject + ' — ' + t.name + ')')
           .join('\n') + '\n'
       : '';
+    // SUBJECT-SCOPE-1 · the RESPOND shape's subject alternatives ("Maths"|"Science" → + "Other: <subject>").
+    const scopedShape = (shape) => (scoped ? shape.split('"Maths"|"Science"').join(SS.JSON_SUBJECT_SHAPE) : shape);
 
     // C10 · a TYPED PDF carries its exact characters: offer them to the model (copy, don't
     // transcribe) and use them to restore any symbol the model still drops. A scanned PDF has
@@ -955,7 +965,7 @@ function createCheckSolutionRoute(deps) {
       '\nDETERMINE:\n' +
       '- detectedMarks: if the question prints/states a mark value (e.g. "[3]", "(2 marks)", "3 marks"), use THAT exact value and set "marksSource" to "stated". If NO mark is printed, infer a sensible CBSE mark from the question type and depth — 1 for one-line/MCQ/objective, 2 for very short, 3 for short-answer, 5 for long-answer/derivation/proof, 4 for a case-study — and set "marksSource" to "inferred". Never override a clearly-printed value, and never blindly default to 3.\n' +
       (wantsSectionMarks ? DETECT_SECTION_MARKS_RULE : '') +
-      '- detectedSubject: "Maths" or "Science".\n' +
+      (scoped ? SS.DETECT_SUBJECT_LINE + SS.DETECT_SUBJECT_SCOPE_RULE : '- detectedSubject: "Maths" or "Science".\n') +
       '- detectedTopic: the canonical topic key from the list below (exact string), or null if none clearly fits.\n' +
       '- objective: true ONLY if the question is a multiple-choice question (lettered options like (a)/(b)/(c)/(d)) or an assertion-reason question; false for any question that needs written working, a derivation, a proof, or step-by-step reasoning. Apply this per question.\n' +
       '- answer: for an OBJECTIVE question ONLY, the CORRECT option - its letter ("a"/"b"/"c"/"d") or its exact printed option text. Set it ONLY when the correct option is printed in the document (an answer key, a marked answer) or is unambiguously determinable from the question itself. If you are not certain, set it to null. NEVER guess: a wrong key is worse than no key, because it is used to mark the student. Set null for every non-objective question.\n' +
@@ -963,13 +973,13 @@ function createCheckSolutionRoute(deps) {
       D.DETECT_SYMBOL_RULE +
       D.DETECT_SUBPART_RULE +
       topicListBlock +
-      D.DETECT_PER_QUESTION_RULE +
+      (scoped ? D.DETECT_PER_QUESTION_RULE_SCOPED : D.DETECT_PER_QUESTION_RULE) +
       // The multi-question instruction is placed LAST (after the topic list, right
       // before RESPOND) so the model reads it most recently — recency keeps it from
       // stopping after the first question on a multi-question paper.
       '- questions: if the document contains MULTIPLE questions (e.g. Q1, Q2, Q3 …), identify ALL of them and list each in the "questions" array with its printed question number, FULL question text exactly as printed, marks (apply the SAME stated-vs-inferred rule per question), and its objective flag. List EVERY question you find — do not stop after the first. If only ONE question is present, still include it as a single-item array. Set the top-level detectedMarks/marksSource/detectedSubject/detectedTopic/detectedObjective to the FIRST question\'s values for backward compatibility.\n' +
       '\nRESPOND with this exact JSON:\n' +
-      '{ "detectedMarks": <first question marks>, "marksSource": "stated"|"inferred", "detectedSubject": "Maths"|"Science", "detectedTopic": "<canonical key or null>", "detectedObjective": <true|false>, "detectedAnswer": "<correct option or null>", "questions": [ { "questionNumber": 1, "questionText": "<full text of Q1 exactly as printed>", "marks": <number>, "marksSource": "stated"|"inferred", "objective": <true|false>, "answer": "<correct option or null>", "subject": "Maths"|"Science", "chapter": "<canonical key or null>" }, { "questionNumber": 2, "questionText": "<full text of Q2 exactly as printed>", "marks": <number>, "marksSource": "stated"|"inferred", "objective": <true|false>, "answer": "<correct option or null>", "subject": "Maths"|"Science", "chapter": "<canonical key or null>" }, ... one object per question found ] }';
+      scopedShape('{ "detectedMarks": <first question marks>, "marksSource": "stated"|"inferred", "detectedSubject": "Maths"|"Science", "detectedTopic": "<canonical key or null>", "detectedObjective": <true|false>, "detectedAnswer": "<correct option or null>", "questions": [ { "questionNumber": 1, "questionText": "<full text of Q1 exactly as printed>", "marks": <number>, "marksSource": "stated"|"inferred", "objective": <true|false>, "answer": "<correct option or null>", "subject": "Maths"|"Science", "chapter": "<canonical key or null>" }, { "questionNumber": 2, "questionText": "<full text of Q2 exactly as printed>", "marks": <number>, "marksSource": "stated"|"inferred", "objective": <true|false>, "answer": "<correct option or null>", "subject": "Maths"|"Science", "chapter": "<canonical key or null>" }, ... one object per question found ] }');
 
     try {
       const parts = hasImage
@@ -1100,11 +1110,10 @@ function createCheckSolutionRoute(deps) {
         detectedMarks = 3;
         marksSource = 'fallback';
       }
-      const detectedSubject = /sci/i.test(String(parsed.detectedSubject || ''))
-        ? 'Science'
-        : /math/i.test(String(parsed.detectedSubject || ''))
-          ? 'Maths'
-          : null;
+      // SUBJECT-SCOPE-1 · "Other: History" is out of scope (subject null + the additive fields below); every
+      // other label maps exactly as before (/sci/i → Science, /math/i → Maths, else null).
+      const topScope = SS.readDetectedSubject(parsed.detectedSubject, { scoped });
+      const detectedSubject = topScope.subject;
       const dt = parsed.detectedTopic;
       const detectedTopic =
         dt && String(dt).trim() && String(dt).trim().toLowerCase() !== 'null'
@@ -1142,6 +1151,7 @@ function createCheckSolutionRoute(deps) {
         vocabulary: topicVocabulary,
         sources: [question, layerText].filter(Boolean),
         ...(wantsSectionMarks ? { sectionMarks: true, sectionHeaders: parsed.sectionHeaders } : {}),
+        ...(scoped ? { subjectScope: true } : {}),
       });
       // GRADE-MARKS-1 · the top-level mark mirrors the first question (backward compatibility, as the
       // prompt asks) when the rule set it: a printed or section mark is a mark the paper states.
@@ -1197,6 +1207,8 @@ function createCheckSolutionRoute(deps) {
         marksSource,
         detectedObjective,
         detectedAnswer,
+        // SUBJECT-SCOPE-1 · ADDITIVE and absent unless the read's (first) question is from another subject.
+        ...(topScope.outOfScope ? { detectedOutOfScope: true, ...(topScope.otherSubject ? { detectedOtherSubject: topScope.otherSubject } : {}) } : {}),
         questions,
         // UPLOAD-READ-1 · ADDITIVE and absent on a complete read: the reply was cut off and these are
         // the complete questions before the cut. The client says "We read the first n questions".
@@ -1283,7 +1295,46 @@ function createCheckSolutionRoute(deps) {
   // Returns { ok, results, summary, modelUsed } where results is one normalised entry per
   // known question (graded OR couldNotRead) — or { ok:false } on a reply that could not be
   // used, or { gradingUnavailable:true } with no provider (the caller owns the HTTP status).
-  async function gradeStructuredSet({ questions, imageBase64, imageMimeType, subject, uploads, acceptsV2, startedAt, jobTiming, onPartSettled, timingSink, modelSolution }) {
+  // SUBJECT-SCOPE-1 · THE SCOPE SPLIT, for the structured path (the synchronous grade AND a background
+  // job both call this). A question the Answer Checker read as another subject arrives with
+  // `outOfScope: true`; it is NOT sent to the model and comes back as an honest pending row (notGraded
+  // "outOfScope", `_reason` 'outOfScope' → never charged, never graded, never recorded). Every other
+  // question is graded by the unchanged core, exactly as if it had been sent alone. A request with no
+  // such question (every Worksheet / Chapter Test / Full Mock / Quick Practice request, and every
+  // in-scope Answer Checker paper) takes the first branch: byte-identical to before.
+  async function gradeStructuredSet(args) {
+    const all = Array.isArray(args.questions) ? args.questions : [];
+    const outIdx = [];
+    const inIdx = [];
+    all.forEach((q, i) => (q && q.outOfScope === true ? outIdx : inIdx).push(i));
+    if (outIdx.length === 0 || isStubMode()) return gradeStructuredSetCore(args);
+    const v2 = args.acceptsV2 === true;
+    const outRow = (q) => normaliseQuestionResult(q, null, { acceptsV2: v2, notGraded: 'outOfScope' });
+    const outRows = new Map(outIdx.map((i) => [i, outRow(all[i])]));
+    if (typeof args.onPartSettled === 'function') {
+      try { args.onPartSettled(outIdx.map((i) => ({ index: i, final: true, result: outRows.get(i) }))); } catch { /* a progress hook never affects the grade */ }
+    }
+    if (inIdx.length === 0) {
+      return { ok: true, results: all.map((_q, i) => outRows.get(i)), summary: '', modelUsed: null };
+    }
+    const inQuestions = inIdx.map((i) => all[i]);
+    const inNumbers = new Set(inQuestions.map((q) => q.qNumber));
+    const graded = await gradeStructuredSetCore({
+      ...args,
+      questions: inQuestions,
+      uploads: Array.isArray(args.uploads) ? args.uploads.filter((u) => inNumbers.has(u.qNumber)) : args.uploads,
+      ...(typeof args.onPartSettled === 'function'
+        ? { onPartSettled: (rows) => args.onPartSettled(rows.map((r) => ({ ...r, index: inIdx[r.index] }))) }
+        : {}),
+    });
+    if (!graded || !graded.ok || !Array.isArray(graded.results)) return graded;
+    const merged = new Array(all.length);
+    outRows.forEach((r, i) => { merged[i] = r; });
+    inIdx.forEach((i, k) => { merged[i] = graded.results[k]; });
+    return { ...graded, results: merged };
+  }
+
+  async function gradeStructuredSetCore({ questions, imageBase64, imageMimeType, subject, uploads, acceptsV2, startedAt, jobTiming, onPartSettled, timingSink, modelSolution }) {
     // STUB-503 · GRADING PATH: signalled with a flag the caller turns into the 503, kept
     // DISTINCT from `{ ok: false }` (an unparseable model reply keeps its 200 copy).
     if (isStubMode()) {
@@ -1377,6 +1428,9 @@ function createCheckSolutionRoute(deps) {
         // and chapter key (a label only when the request carries no topic for it).
         subject: String((q && q.subject) || '').trim(),
         chapter: String((q && q.chapter) || '').trim(),
+        // SUBJECT-SCOPE-1: the Answer Checker read this question as another subject → not graded (see
+        // gradeStructuredSet). Present only when true, so every other request is byte-identical.
+        ...(q && q.outOfScope === true ? { outOfScope: true } : {}),
       }))
       .map((q) => (q.topic || q.topicLabel || !q.chapter ? q : { ...q, topicLabel: q.chapter }))
       // DETECT-OBJECTIVE-STABILITY-1 · a detect-read question that prints its options is objective (upgrade only).
@@ -1542,7 +1596,8 @@ function createCheckSolutionRoute(deps) {
     const gradedResults = results.filter(isGraded);
     const gradedMarksAwarded = gradedResults.reduce((s, r) => s + (Number(r.marksAwarded) || 0), 0);
     const gradedMarksTotal = gradedResults.reduce((s, r) => s + (Number(r.totalMarks) || 0), 0);
-    const worksheetTotalMarks = results.reduce((s, r) => s + (Number(r.totalMarks) || 0), 0);
+    // SUBJECT-SCOPE-1 · a question from another subject was never checked: it is not part of the paper's total.
+    const worksheetTotalMarks = results.filter((r) => r._reason !== 'outOfScope').reduce((s, r) => s + (Number(r.totalMarks) || 0), 0);
     return {
       ok: true,
       worksheetId,

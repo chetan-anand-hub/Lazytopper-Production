@@ -108,7 +108,7 @@
     "test:server:admin-merge-real": "node --test server/routes/adminMergeReal.test.cjs",
     "test:server:move-to-other": "node --test server/services/moveToOther.test.cjs server/routes/moveToOther.test.cjs",
     "test:server:verified-caller": "node --test server/services/verifiedCaller.test.cjs",
-    "test:server:check-solution": "node --test server/routes/checkSolution.test.cjs",
+    "test:server:check-solution": "node --test server/routes/checkSolution.test.cjs server/grading/subjectScope.test.cjs",
     "test:server:grading-core": "node --test server/grading/core.test.cjs",
     "test:server:ecf-august": "node --test server/routes/checkSolution.ecf-august.test.cjs",
     "test:server:entitlement": "node --test server/services/entitlement.test.cjs server/services/cbqTutorTaste.test.cjs server/services/testSeriesChecks.test.cjs server/services/testSeriesVersions.test.cjs",

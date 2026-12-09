@@ -85,12 +85,13 @@ export function isFreeCheckOneQuestionEnabled(): boolean {
  * FREECHECK-ONEQ-1 - the rows the server would keep: a question number above 0 and some question text. Mirrors
  * the server's `firstGradableIndex` (services/freeCheckOneQuestion.cjs) so client and server pick the SAME first question.
  */
-export function isGradableQuestionRow(q: { questionNumber?: number; questionText?: string } | null | undefined): boolean {
-  return Boolean(q && Number(q.questionNumber) > 0 && String(q.questionText ?? "").trim());
+export function isGradableQuestionRow(q: { questionNumber?: number; questionText?: string; outOfScope?: boolean } | null | undefined): boolean {
+  // SUBJECT-SCOPE-1 — a question from another subject is never the one the free check grades (server: same rule).
+  return Boolean(q && Number(q.questionNumber) > 0 && String(q.questionText ?? "").trim() && q.outOfScope !== true);
 }
 
 /** Index of the first gradable row, falling back to 0 exactly like the server. */
-export function firstGradableQuestionIndex(questions: Array<{ questionNumber?: number; questionText?: string }>): number {
+export function firstGradableQuestionIndex(questions: Array<{ questionNumber?: number; questionText?: string; outOfScope?: boolean }>): number {
   const i = questions.findIndex((q) => isGradableQuestionRow(q));
   return i < 0 ? 0 : i;
 }

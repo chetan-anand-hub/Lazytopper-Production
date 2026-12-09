@@ -2630,7 +2630,9 @@ test('§20.6 ★ v2 (acceptsV2 on the DETECT request): each question carries its
     ['q3', 'Science', null], // a key outside the vocabulary is never passed on
   ]);
   assert.deepEqual([q[2].marks, q[2].marksSource], [2, 'fallback'], 'v2 says when a mark fell back');
-  assert.ok(detectPrompt(v2).includes(DET.DETECT_PER_QUESTION_RULE));
+  // SUBJECT-SCOPE-1: the per-question rule now allows "Other: <subject>" (the legacy rule returns under
+  // SUBJECT_SCOPE_DISABLED=1 — grading/subjectScope.test.cjs §SS.1/§SS.2 pin both, byte for byte).
+  assert.ok(detectPrompt(v2).includes(DET.DETECT_PER_QUESTION_RULE_SCOPED));
   // CONTROL (G2): the same reply without the flag — the legacy entry shape exactly.
   const legacy = buildRoute({ replies: [reply] });
   await legacy.route.handleDetectQuestion({ question: 'paper', topicVocabulary: vocabulary }, {});

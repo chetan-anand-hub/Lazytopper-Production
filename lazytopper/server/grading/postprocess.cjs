@@ -1584,6 +1584,13 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
     return out;
   };
 
+  // 0a · SUBJECT-SCOPE-1: the question is from a subject LazyTopper does not check (detect said
+  // "Other: <subject>"). It was never sent to the model: honest pending, never a 0, never charged
+  // (charge.cjs keys on `_reason`), never recorded. Only the grade routes' scope split passes this.
+  if (ctx.notGraded === 'outOfScope') {
+    return pending(require('./subjectScope.cjs').OUT_OF_SCOPE_NOTE, { reason: 'outOfScope', notGraded: 'outOfScope' });
+  }
+
   // 0 · PR-3 (C8): the marking of this question did not FINISH (its chunk timed out, or the
   // model call / reply failed after its one retry). Honest pending, never a 0, never charged.
   if (ctx.notGraded === 'timeout' || ctx.notGraded === 'error') {

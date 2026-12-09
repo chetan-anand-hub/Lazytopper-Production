@@ -130,6 +130,8 @@ import {
   toSessionSubject,
 } from "../../services/checkImproveGradeService";
 import ResultsScorecard from "../../components/results/ResultsScorecard";
+import SubjectScopeNotice, { scopeSplit } from "../../components/checkimprove/SubjectScopeNotice";
+import { SUBJECTS_PHRASE } from "../../config/subjectScope";
 import LockedDetailLazy from "../../components/results/LockedDetailLazy";
 import { useDetailLock } from "../../components/results/useDetailLock";
 import { StepAnnotation } from "../../components/results/StepAnnotation";
@@ -1781,8 +1783,14 @@ const DesktopCheckImprovePageInner: React.FC<{
   // Grade only after the question has been read + confirmed AND an answer exists.
   // Multi-question grading REQUIRES an uploaded answer sheet (image or PDF) — the
   // whole-paper grader reads the answers from that one upload.
+  // SUBJECT-SCOPE-1 — the read placed EVERY question in a subject LazyTopper does not check (one
+  // question, or a whole paper): nothing is graded (no grade request, so nothing charged or recorded).
+  // A mixed paper grades: its other-subject rows are sent flagged and come back "Not checked", uncharged.
+  const scope = scopeSplit(detectedQuestions);
+  const scopeBlocked = Boolean(confirmed) && scope.allOutOfScope;
   const canGradeConfirmed =
     Boolean(confirmed) &&
+    !scopeBlocked &&
     (isMultiQuestion ? Boolean(imageBase64) : hasAnswer && singleQuestionText.length > 0) &&
     status !== "loading";
   // AC-TYPED-1: an unread question no longer blocks Grade - the tap reads it first (see handleGradeTap).
@@ -1798,7 +1806,9 @@ const DesktopCheckImprovePageInner: React.FC<{
   const [gradeAfterRead, setGradeAfterRead] = useState(false);
   const gradeHintText = gradeEnabled
     ? null
-    : gradeHint({
+    : scopeBlocked
+      ? `Only ${SUBJECTS_PHRASE} answers can be checked for now.`
+      : gradeHint({
         confirmed: Boolean(confirmed),
         hasQuestion,
         hasAnswer,
@@ -2156,6 +2166,19 @@ const DesktopCheckImprovePageInner: React.FC<{
     setConfirmed((c) => (c ? withSubjectCorrected(c, next) : c));
     setTopicTouched(true); // provenance tag: the student engaged the topic (C&I PR-1)
   }
+  // SUBJECT-SCOPE-1 (review B1) — the read said "another subject" but the student says it IS Maths / Science:
+  // clear that question's flag (it is then graded, and charged, exactly like any other) and, when nothing on
+  // the read was in scope before, file the check under the subject the student named.
+  function checkAnyway(index: number, subject: DesktopSubject) {
+    const wasAllOut = scope.allOutOfScope;
+    setDetectedQuestions((qs) =>
+      qs ? qs.map((q, i) => (i === index ? { ...q, outOfScope: undefined, otherSubject: undefined } : q)) : qs,
+    );
+    if (wasAllOut) {
+      setConfirmed((c) => (c ? withSubjectCorrected(c, subject) : c));
+      setTopicTouched(true);
+    }
+  }
   function correctTopic(slug: string) {
     const t = CANONICAL_TOPIC_VOCAB.find((x) => x.slug === slug);
     setConfirmed((c) =>
@@ -2291,6 +2314,7 @@ const DesktopCheckImprovePageInner: React.FC<{
         notAttemptedCount: ws.results.filter((g) => isQuestionNotAttempted(g)).length,
         mismatchCount: ws.results.filter((g) => gradeStateOf(g) === "answer-mismatch").length,
         notGradedCount: pendingBreakdown(ws.results, ws.pendingCount).notGraded,
+        outOfScopeCount: pendingBreakdown(ws.results, ws.pendingCount).outOfScope,
         pendingCount: ws.pendingCount,
       }),
     };
@@ -2334,6 +2358,7 @@ const DesktopCheckImprovePageInner: React.FC<{
         notAttemptedCount: ws.results.filter((g) => isQuestionNotAttempted(g)).length,
         mismatchCount: ws.results.filter((g) => gradeStateOf(g) === "answer-mismatch").length,
         notGradedCount: pendingBreakdown(ws.results, ws.pendingCount).notGraded,
+        outOfScopeCount: pendingBreakdown(ws.results, ws.pendingCount).outOfScope,
         pendingCount: ws.pendingCount,
       }),
     };
@@ -2597,11 +2622,14 @@ const DesktopCheckImprovePageInner: React.FC<{
     // FAIR-USE-UI-1 (UI2): the student agreed to "we'll mark the first R" - EXACTLY the
     // first R questions of the paper, in its own order, are sent. Null = all, as before.
     // FREECHECK-ONEQ-1: a free check's one question is the first GRADABLE row (the server's rule), not row 0.
+    // SUBJECT-SCOPE-1: "the first R" are the first R IN-SCOPE questions; other-subject rows ride along flagged
+    // (never graded or charged; the server returns them "Not checked").
+    const firstRInScope = limitTo !== null ? new Set(detectedQuestions.filter((q) => q.outOfScope !== true).slice(0, limitTo)) : null;
     const questionsToGrade =
       limitTo !== null
         ? isFreeMode && limitTo === 1
           ? [detectedQuestions[firstGradableQuestionIndex(detectedQuestions)]]
-          : detectedQuestions.slice(0, limitTo)
+          : detectedQuestions.filter((q) => q.outOfScope === true || firstRInScope?.has(q))
         : detectedQuestions;
 
     // One code per session; reuse it if this session was already graded once. The code is the
@@ -2644,6 +2672,8 @@ const DesktopCheckImprovePageInner: React.FC<{
           // request shape is fixed (spec §1). [FU-B15-FREECHECK-V2]
           // MCQ-KEY-TRUST-1 — with its source: a "derived" key never overrides the grader's verdict.
           ...detectedKeyFields(q, Boolean(freeCallOpts)),
+          // SUBJECT-SCOPE-1 — another subject: the server does not grade it (notGraded "outOfScope", uncharged).
+          ...(q.outOfScope === true ? { outOfScope: true } : {}),
         })),
         imageBase64: imageBase64 ?? "",
         imageMimeType: imageMime,
@@ -2941,7 +2971,8 @@ const DesktopCheckImprovePageInner: React.FC<{
     if (!canGrade || !confirmed) return;
     // FAIR-USE-UI-1 (UI2): fewer checks left than questions -> ask first; none left ->
     // the limit panel, and nothing is sent. Reads the snapshot already on the page.
-    const plan = fairUse.planGrade(isMultiQuestion && detectedQuestions ? detectedQuestions.length : 1);
+    // SUBJECT-SCOPE-1 — a question from another subject is never graded or charged, so it is not counted.
+    const plan = fairUse.planGrade(isMultiQuestion && detectedQuestions ? detectedQuestions.filter((q) => q.outOfScope !== true).length : 1);
     if (plan.action === "blocked") {
       fairUse.showLimit(plan.limit);
       return;
@@ -3799,9 +3830,13 @@ const DesktopCheckImprovePageInner: React.FC<{
                 </div>
               )}
 
+              {/* SUBJECT-SCOPE-1 — every question read is from another subject: the honest message, and
+                  no Detected chip (nothing will be graded). */}
+              {confirmed && scopeBlocked && <SubjectScopeNotice questions={detectedQuestions} onCheckAnyway={checkAnyway} />}
+
               {/* Multi-question summary chip — N questions detected; grade the whole
                   paper. Replaces the single-question correctable chip in this mode. */}
-              {confirmed && isMultiQuestion && detectedQuestions && (
+              {confirmed && isMultiQuestion && detectedQuestions && !scopeBlocked && (
                 <div
                   style={{
                     background: MUTED_BG,
@@ -3820,14 +3855,18 @@ const DesktopCheckImprovePageInner: React.FC<{
                   />
                   {/* GRADE-MARKS-1 — each question's marks, editable before grading; guesses flagged. */}
                   <PaperMarksEditor questions={detectedQuestions} onMarksChange={correctPaperMarks} />
+                  {/* SUBJECT-SCOPE-1 — a mixed paper names its other-subject questions (not checked, not charged). */}
+                  <SubjectScopeNotice questions={detectedQuestions} onCheckAnyway={checkAnyway} />
                   <div style={{ fontSize: 12, color: TEXT_MUTED, marginTop: 4 }}>
-                    Upload your answer sheet (image or PDF) below to grade all {detectedQuestions.length}.
+                    {scope.outOfScope.length > 0
+                      ? `Upload your answer sheet (image or PDF) below to grade the ${detectedQuestions.length - scope.outOfScope.length} ${SUBJECTS_PHRASE} ${detectedQuestions.length - scope.outOfScope.length === 1 ? "question" : "questions"}.`
+                      : `Upload your answer sheet (image or PDF) below to grade all ${detectedQuestions.length}.`}
                   </div>
                 </div>
               )}
 
               {/* Confirmation chip — the detected values, always visible + correctable */}
-              {confirmed && !isMultiQuestion && (
+              {confirmed && !isMultiQuestion && !scopeBlocked && (
                 <div
                   style={{
                     background: MUTED_BG,
@@ -4391,7 +4430,9 @@ const DesktopCheckImprovePageInner: React.FC<{
     const ws = wsResult;
     // TRIAL-PAPER-1 — a trial paper sent with "the first R": the questions after R were
     // never sent (never graded, charged or counted). Null for every whole-paper grade.
-    const paperCut = detectedQuestions ? trialPaperCut(detectedQuestions.length, ciPaperLimit) : null;
+    // SUBJECT-SCOPE-1: the cut is over the IN-SCOPE questions (other-subject rows are never graded or counted).
+    const cutRows = detectedQuestions ? detectedQuestions.filter((q) => q.outOfScope !== true) : null;
+    const paperCut = cutRows ? trialPaperCut(cutRows.length, ciPaperLimit) : null;
     const paperAllowance = fairUse.snapshot?.trial?.limits.checksPerDay ?? null;
     const paperNote = paperCut ? trialPaperNoteCopy(paperCut, paperAllowance) : null;
     // FREECHECK-ONEQ-1: a signed-out free check cut to its first question lists the rest as locked rows
@@ -4538,7 +4579,7 @@ const DesktopCheckImprovePageInner: React.FC<{
             <TrialPaperNote
               cut={paperCut}
               allowance={paperAllowance}
-              labels={detectedQuestions.map((q) => `Q${q.questionNumber}`)}
+              labels={(cutRows ?? detectedQuestions).map((q) => `Q${q.questionNumber}`)}
             />
           ) : null}
           {/* GRADE-MARKS-1 — the model's summary never states a score that disagrees with the final marks. */}
