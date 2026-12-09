@@ -69,7 +69,7 @@ const SESSIONS_BTN_CSS = `
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   min-height: 44px; padding: 10px 15px 10px 13px; margin: 0 0 4px;
   border: 1px solid hsl(156, 68%, 21%); border-radius: 13px;
-  background: linear-gradient(180deg, hsl(151, 56%, 37%) 0%, hsl(154, 64%, 29%) 100%);
+  background: linear-gradient(180deg, hsl(152, 55%, 33%) 0%, hsl(155, 64%, 26%) 100%);
   color: #fff; font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 13.5px; font-weight: 700; line-height: 1.1; letter-spacing: 0.005em; white-space: nowrap;
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.18); cursor: pointer;
@@ -78,7 +78,7 @@ const SESSIONS_BTN_CSS = `
     inset 0 1px 0 rgba(255, 255, 255, 0.3),
     0 4px 0 hsl(157, 70%, 18%),
     0 7px 14px rgba(14, 48, 34, 0.28);
-  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 .lt-sesbtn::before {
   content: ""; flex: none; width: 16px; height: 16px; background: currentColor;
@@ -86,14 +86,14 @@ const SESSIONS_BTN_CSS = `
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .lt-sesbtn:hover {
-  filter: brightness(1.07); transform: translateY(-1px);
+  transform: translateY(-1px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.3),
     0 5px 0 hsl(157, 70%, 18%),
     0 10px 18px rgba(14, 48, 34, 0.3);
 }
 .lt-sesbtn:active {
-  filter: none; transform: translateY(4px);
+  transform: translateY(4px);
   box-shadow:
     inset 0 2px 3px rgba(0, 0, 0, 0.22),
     0 0 0 hsl(157, 70%, 18%),

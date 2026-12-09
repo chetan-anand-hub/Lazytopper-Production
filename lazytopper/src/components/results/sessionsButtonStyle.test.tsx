@@ -37,7 +37,7 @@ describe("the shared stylesheet", () => {
   });
   it("coloured + raised: a green gradient and a darker bottom edge", () => {
     const base = rule(".lt-sesbtn");
-    expect(base).toMatch(/background: linear-gradient\(180deg, hsl\(151/);
+    expect(base).toMatch(/background: linear-gradient\(180deg, hsl\(152, 55%, 33%\) 0%, hsl\(155, 64%, 26%\) 100%\)/);
     expect(base).toMatch(/0 4px 0 hsl\(157, 70%, 18%\)/);
     expect(base).toMatch(/color: #fff/);
   });
