@@ -134,6 +134,7 @@ import {
 } from "./tutor/tutorRoundTrip";
 import { exportWorksheetPdf, exportGradedWorksheetPdf, PDF_EXPORT_FAILED_LINE } from "../components/worksheet/worksheetPdfExport";
 import { PDF_MAKING_LINE, pdfProgressLabel } from "../components/worksheet/pdfExportStatus";
+import { usePdfPreload } from "../components/worksheet/pdfPreload";
 import { GRADED_SHEET_KIND } from "../components/worksheet/WorksheetGradedPrintDoc";
 import { resultCardParts } from "../components/results/scoreTotals";
 import { CT_CSS } from "../components/chaptertest/chapterTestStyles";
@@ -630,6 +631,8 @@ export default function ChapterTestPage() {
   // PDF-FEEDBACK-1: "Making your PDF… page X of N" on the graded-sheet buttons while the sheet is made.
   const [pdfProgress, setPdfProgress] = useState<string | null>(null);
   const onPdfProgress = useCallback((done: number, total: number) => setPdfProgress(pdfProgressLabel(done, total)), []);
+  // PDF-LIGHT-1: a graded paper on screen -> fetch the PDF engine (html2canvas + jsPDF) when idle on a fast connection.
+  usePdfPreload(fullResponse !== null);
   // CT-RESUME-2: a daily-paper-limit refusal, shown right under the button that was tapped.
   const [limitNotice, setLimitNotice] = useState<string | null>(null);
   // `openStored` is declared further down; the picks guard reaches it through this ref.

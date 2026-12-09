@@ -23,6 +23,7 @@ import { loadKatex } from "../question/MathText";
 import type { RenderSolutionFigure } from "./printFigures";
 import { planSlices, type Span } from "./worksheetPagination";
 import { PDF_EXPORT_FAILED_LINE, type PdfProgressFn } from "./pdfExportStatus";
+import { canDeflate, deflate, INDEXED_FORMAT, packIndexedImage, quantizePageAsync, registerIndexedImages } from "./pdfIndexedPage";
 import {
   CheckImproveGradedPrintDoc,
   type CheckImproveGradedPrintDocProps,
@@ -177,6 +178,42 @@ export function collectPrintAtoms(host: HTMLElement): Span[] {
   return atoms;
 }
 
+/**
+ * PDF-LIGHT-1 (live finding, reopened Answer Checker paper: a last page holding nothing but the sheet's closing padding and border).
+ * Where a sheet's INK ends, in CSS px from the host's top: the lowest bottom of any text, or of any element with no element
+ * children (an image, a rule, a chip). A container's own padding or border below its last child is not ink. `lastTop` is the top
+ * of that lowest piece (the line the sheet's tail is glued to). Null when nothing could be measured.
+ */
+/** PDF-LIGHT-1 - the longest tail (CSS px of padding / border under the last ink) that is kept with the last line. */
+export const TAIL_GLUE_MAX_CSS = 48;
+
+export function measureInkEnd(host: HTMLElement): { end: number; lastTop: number } | null {
+  const top0 = host.getBoundingClientRect().top;
+  let end = -1;
+  let lastTop = 0;
+  const take = (r: { top: number; bottom: number; width: number; height: number }) => {
+    if (!(r.width > 0 && r.height > 0)) return;
+    if (r.bottom - top0 > end) {
+      end = r.bottom - top0;
+      lastTop = r.top - top0;
+    }
+  };
+  host.querySelectorAll("*").forEach((el) => {
+    if (el.tagName === "STYLE" || el.tagName === "SCRIPT" || el.childElementCount > 0) return;
+    take(el.getBoundingClientRect());
+  });
+  if (typeof document.createRange === "function") {
+    const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      if (!n.textContent || !n.textContent.trim() || n.parentElement?.tagName === "STYLE") continue;
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      if (typeof range.getBoundingClientRect === "function") take(range.getBoundingClientRect());
+    }
+  }
+  return end > 0 ? { end, lastTop } : null;
+}
+
 async function waitForRenderReady(): Promise<void> {
   // Fonts (Inter / Fraunces / KaTeX) must be loaded so symbols rasterise crisply.
   try {
@@ -243,6 +280,50 @@ interface CoreOptions extends WorksheetPdfOptions {
   paperQr?: boolean;
   /** PDF-FEEDBACK-1 - called with (0, pages) once the body page count is known, then (k, pages) after body page k is in the file. */
   onProgress?: PdfProgressFn;
+  /**
+   * PDF-LIGHT-1 - store each body page as a lossless palette image (pdfIndexedPage.ts) where it suits one, else the JPEG as ever;
+   * the file's streams are Flate-compressed. Graded sheets only (exportGradedWorksheetPdf / exportGradedCheckImprovePdf); never a
+   * sample or a template. Absent: byte-for-byte the old encoding.
+   */
+  lightPages?: boolean;
+  /**
+   * PDF-LIGHT-1 - a graded sheet never ends on a page with no ink: the sheet's closing padding/border is glued to its last line,
+   * and (safety net) a trailing page that starts below the last ink is not emitted. Graded sheets only.
+   */
+  trimTail?: boolean;
+}
+
+/**
+ * PDF-LIGHT-1 kill switch: off puts every graded sheet back on the old encoding (one JPEG per page at quality 0.95, streams not
+ * compressed): build with VITE_PDF_LIGHT_DISABLED=1.
+ */
+export function isPdfLightOn(): boolean {
+  try {
+    const raw: unknown = import.meta.env.VITE_PDF_LIGHT_DISABLED;
+    return !/^(1|true|on|yes)$/i.test(raw === undefined || raw === null ? "" : String(raw).trim());
+  } catch {
+    return true;
+  }
+}
+
+/** PDF-LIGHT-1 - what became of each body page (measurement / tests): "indexed", or the reason it stayed a JPEG. */
+export type PageEncoding = "indexed" | "jpeg" | "too_many_colours" | "palette_too_far" | "no_deflate";
+
+/**
+ * PDF-LIGHT-1 - one body page as a palette image (bytes for addImage with INDEXED_FORMAT), or why it stays a JPEG. The pixels are
+ * read from the white-backed slice canvas before it is released.
+ */
+async function indexedPageBytes(slice: HTMLCanvasElement, what: string): Promise<Uint8Array | Exclude<PageEncoding, "indexed" | "jpeg">> {
+  if (!canDeflate()) return "no_deflate";
+  const ctx = slice.getContext("2d");
+  if (!ctx || typeof ctx.getImageData !== "function") return "no_deflate";
+  const px = ctx.getImageData(0, 0, slice.width, slice.height).data;
+  // the slice was painted white before the page was drawn on it: a transparent read-back is a refused canvas, never a page
+  for (let o = 3; o < px.length; o += 4 * 997) if (px[o] === 0) throw new PdfBlankCaptureError(what);
+  // the work is cut into short tasks (yieldToPage between them): a low-end phone's page stays responsive while a page is encoded
+  const page = await quantizePageAsync(px, slice.width, slice.height, yieldToPage);
+  if (typeof page === "string") return page;
+  return packIndexedImage(page, await deflate(page.indices));
 }
 
 /**
@@ -748,7 +829,7 @@ async function eachBodyPage(
   body: { whole: CanvasLike | null; width: number },
   edges: readonly number[],
   scale: number,
-  onPage: (page: number, slice: HTMLCanvasElement, hPx: number) => void,
+  onPage: (page: number, slice: HTMLCanvasElement, hPx: number) => void | Promise<void>,
   /** PDF-FEEDBACK-1: yield a task after every page (only when someone is showing the progress). */
   yieldEachPage = false,
 ): Promise<void> {
@@ -783,7 +864,7 @@ async function eachBodyPage(
       sctx.fillStyle = "#ffffff";
       sctx.fillRect(0, 0, slice.width, slice.height);
       sctx.drawImage(src as unknown as CanvasImageSource, 0, sy, src.width, sh, 0, 0, src.width, sh);
-      onPage(page, slice, hPx);
+      await onPage(page, slice, hPx);
       slice.width = 0; // release the page canvas now (iOS counts live canvas memory)
       slice.height = 0;
       if (yieldEachPage) await yieldToPage();
@@ -847,6 +928,11 @@ export async function renderElementToPdf(element: ReactElement, filename: string
       });
     }
     const hostH = host.getBoundingClientRect().height;
+    // PDF-LIGHT-1: the sheet's closing padding / border (a short tail under its last line of ink) stays with that line, so it never
+    // starts a page alone. A longer tail is not glued (it would push the last line onto a page of its own): the safety net below
+    // simply leaves it off.
+    const ink = opts.trimTail ? measureInkEnd(host) : null;
+    if (ink && hostH - ink.end > 0.5 && hostH - ink.end <= TAIL_GLUE_MAX_CSS) atomsCss.push({ top: ink.lastTop, bottom: hostH });
 
     const bodyTune = rasterTuning(Boolean(opts.template), 2, 0.95);
     // PDF-BANDS-1: a body that fits the canvas budget is captured in ONE piece exactly as before (same raster, same cuts). A longer
@@ -855,7 +941,11 @@ export async function renderElementToPdf(element: ReactElement, filename: string
     const canvas = { width: body.width, height: body.height };
 
     // 2. Paginate the tall raster across A4, leaving room for the crisp jsPDF page chrome.
-    const pdf = new jsPDF(pdfCtorOptions(Boolean(opts.template)));
+    // PDF-LIGHT-1: graded sheets only, never a sample or a template (those keep their exact bytes).
+    // (registered before the constructor: jsPDF copies its API's plug-ins onto each new document)
+    const light =
+      Boolean(opts.lightPages) && isPdfLightOn() && !opts.sample && !opts.template && registerIndexedImages(jsPDF as unknown as { API?: Record<string, unknown> });
+    const pdf = new jsPDF(light ? { ...pdfCtorOptions(false), compress: true } : pdfCtorOptions(Boolean(opts.template)));
     // PACK-SAMPLE-1: the sample's pack + price travel in the PDF's Subject field (the price line itself is an image).
     if (opts.sample) pdf.setProperties({ title: opts.sample.full ? "LazyTopper free sample" : "LazyTopper free sample page", subject: opts.sample.meta ?? "", author: "LazyTopper" });
     // GRADE-ROUTE-2 - the paper's code travels in the file itself (Title/Subject/Keywords), so a renamed file still
@@ -878,7 +968,10 @@ export async function renderElementToPdf(element: ReactElement, filename: string
       sliceHpx,
     );
     // A free sample is the document's FIRST page only (PACK-SAMPLE-1) - unless it is a mini-pack sample (SAMPLE-MINI-1).
-    const bodyPages = opts.sample && !opts.sample.full ? 1 : Math.max(1, slices.length);
+    let bodyPages = opts.sample && !opts.sample.full ? 1 : Math.max(1, slices.length);
+    // PDF-LIGHT-1 safety net: a trailing page that starts at or below the last ink holds only padding / a border - not emitted (the
+    // page before it then ends at its own cut). Only when the glue above could not prevent it (a tail taller than a page).
+    if (ink) while (bodyPages > 1 && Math.round(slices[bodyPages - 1].y) >= ink.end * yScale - 1) bodyPages -= 1;
     const offset = (coverJpeg ? 1 : 0) + bridgePages.length;
     const totalPages = bodyPages + offset;
     if (opts.template) {
@@ -904,10 +997,19 @@ export async function renderElementToPdf(element: ReactElement, filename: string
     // PDF-FEEDBACK-1: the page count is known now; the download button says "page X of N" from here.
     reportProgress(opts.onProgress, 0, bodyPages);
     if (opts.onProgress) await yieldToPage();
-    await eachBodyPage(html2canvas as unknown as CaptureFn, host, body, edges, bodyTune.scale, (page, slice, hPx) => {
-      const jpeg = assertJpeg(slice.toDataURL("image/jpeg", opts.sample ? 0.78 : bodyTune.quality), `page ${page + 1}`);
+    const encodings: PageEncoding[] = [];
+    await eachBodyPage(html2canvas as unknown as CaptureFn, host, body, edges, bodyTune.scale, async (page, slice, hPx) => {
+      const indexed = light ? await indexedPageBytes(slice, `page ${page + 1}`) : null;
       if (page > 0 || coverJpeg) pdf.addPage();
-      pdf.addImage(jpeg, "JPEG", MARGIN_X, geom.top, imgW, hPx / pxPerMm);
+      if (indexed instanceof Uint8Array) {
+        // an explicit alias: jsPDF would otherwise hash the whole page to name it
+        pdf.addImage(indexed, INDEXED_FORMAT, MARGIN_X, geom.top, imgW, hPx / pxPerMm, `lt-body-${page}`);
+        encodings.push("indexed");
+      } else {
+        const jpeg = assertJpeg(slice.toDataURL("image/jpeg", opts.sample ? 0.78 : bodyTune.quality), `page ${page + 1}`);
+        pdf.addImage(jpeg, "JPEG", MARGIN_X, geom.top, imgW, hPx / pxPerMm);
+        encodings.push(indexed ?? "jpeg");
+      }
       drawChrome(pdf, page + 1 + offset, totalPages, page, opts, brand, qrRows);
       reportProgress(opts.onProgress, page + 1, bodyPages);
     }, Boolean(opts.onProgress));
@@ -916,9 +1018,16 @@ export async function renderElementToPdf(element: ReactElement, filename: string
       pdf.addPage();
       pdf.addImage(coverJpeg2, "JPEG", 0, 0, PAGE_W, PAGE_H);
     }
+    lastPageEncodings = encodings;
     pdf.save(filename);
     return filename;
   });
+}
+
+/** PDF-LIGHT-1 - how the body pages of the last PDF made by renderElementToPdf were stored (measurement harness / tests). */
+let lastPageEncodings: PageEncoding[] = [];
+export function lastPdfPageEncodings(): readonly PageEncoding[] {
+  return lastPageEncodings;
 }
 
 type Html2Canvas = (typeof import("html2canvas"))["default"];
@@ -1256,7 +1365,7 @@ export async function exportGradedWorksheetPdf(args: {
       ...(gradedAt !== undefined && gradedAt !== null ? { gradedAt } : {}),
     }),
     filename,
-    { runningHeader: gradedRunningHeader([ws.subject, name || ws.title, "Graded sheet"]), ...(onProgress ? { onProgress } : {}) },
+    { runningHeader: gradedRunningHeader([ws.subject, name || ws.title, "Graded sheet"]), lightPages: true, trimTail: true, ...(onProgress ? { onProgress } : {}) },
   );
 }
 
@@ -1275,6 +1384,8 @@ export async function exportGradedCheckImprovePdf(
   const filename = `lazytopper-${slug(props.name || props.code || "check-improve")}-graded.pdf`;
   return renderElementToPdf(createElement(CheckImproveGradedPrintDoc, props), filename, {
     runningHeader: gradedRunningHeader([props.productLabel || "Answer Checker", props.name || props.code || "Graded sheet"]),
+    lightPages: true,
+    trimTail: true,
     ...(opts.onProgress ? { onProgress: opts.onProgress } : {}),
   });
 }

@@ -39,6 +39,7 @@ import {
 import { isGradedQuestion } from "../../lib/mistakeDisplay";
 import { lazySheet } from "../../lib/lazySheet";
 import { PDF_EXPORT_FAILED_LINE, PDF_EXPORT_FAILED_LINE_DESKTOP, usePdfDownload } from "../worksheet/pdfExportStatus";
+import { usePdfPreload } from "../worksheet/pdfPreload";
 import type { SurfaceHistoryReopenProps } from "../results/SurfaceHistoryReopen";
 import {
   IQ_NO_CHAPTER,
@@ -101,6 +102,8 @@ export default function IqResultsPanel({ uid, subjectLabel, questions, practiceH
   const [dlRowId, setDlRowId] = useState<string | null>(null);
   const [failedLine] = useState(failedLineForDevice);
   const pdf = usePdfDownload(failedLine);
+  // PDF-LIGHT-1: an opened saved check on screen -> fetch the PDF engine when idle on a fast connection.
+  usePdfPreload(reopen !== null);
   const pdfRun = pdf.run;
   const pdfClearError = pdf.clearError;
   const reopenRef = useRef<IqCheckRecord | null>(null);
