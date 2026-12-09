@@ -103,7 +103,7 @@ export function adoptBankMark(
 
 /** Errors whose own sentence is written for the student (a paid-access or pass refusal, sign in again, the network, a too-large
  *  photo, the 4th mark of one question): shown as they are. */
-const OWN_SENTENCE_ERRORS = new Set(["PremiumRequiredError", "FairUseLimitError", "DailyLimitError", "SignInAgainError", "GradingNetworkError", "UploadTooLargeError"]);
+const OWN_SENTENCE_ERRORS = new Set(["AnswerRevealedError", "PremiumRequiredError", "FairUseLimitError", "DailyLimitError", "SignInAgainError", "GradingNetworkError", "UploadTooLargeError"]);
 
 /** MARK-ON-PHOTO-2 - what the dialog says when a mark did not go through (after the page's fair-use panel had its turn). A
  *  refusal reads its own words - never "try again" for something a retry cannot fix. PURE. */

@@ -26,6 +26,7 @@ import {
   SheetSummary,
   sheetFacts,
   sheetTitle,
+  paperNameWithoutCode,
   withoutProduct,
 } from "../results/GradedSheetParts";
 import type {
@@ -83,6 +84,8 @@ export interface CiGradedQuestion {
   rubric?: unknown;
   /** AC-SOLUTION-1 — the full worked solution the check carries (printed as "Model solution"; display only). */
   modelSolution?: WorksheetQuestionGrade["modelSolution"];
+  /** REVEAL-ANSWER-1 — the student chose to see the answer (Not attempted · 0, final; the sheet says so). */
+  revealedAnswer?: true;
   /** A's PR-3 · non-null = the server did not grade it (owner-approved 2026-10-05). */
   notGraded?: "unreadable" | "withheld" | "timeout" | "error" | "outOfScope" | null;
 }
@@ -214,11 +217,13 @@ export function storedCheckImprovePrintProps(args: {
     objective: g.objective,
     ...v2GradeFields(g),
     ...(g.modelSolution ? { modelSolution: g.modelSolution } : {}),
+    ...(g.revealedAnswer === true ? { revealedAnswer: true as const } : {}),
   }));
   const pm = paperMarksLost(ws.results);
   return {
     code,
-    name,
+    // Owner ruling (9 Dec 2026): the code is the Ref line only - never in the title, nor the running header built from `name`.
+    name: paperNameWithoutCode(name, code),
     metaLine: single
       ? `${product} · ${ws.results[0].totalMarks} mark${ws.results[0].totalMarks === 1 ? "" : "s"}`
       : `${product} · ${ws.totalQuestions} question${ws.totalQuestions === 1 ? "" : "s"} · ${ws.worksheetTotalMarks} marks`,
@@ -314,7 +319,7 @@ export function CheckImproveGradedPrintDoc({
         <div className="lt-gp__meta">
           {/* Design 9 — the product is named ONCE (the tag line); R1 — the paper code is a small reference, hidden for an
               Important Questions storage id (showCode false), never the title. */}
-          <b>{sheetTitle(withoutProduct(name, product), "Graded answer sheet")}</b>
+          <b>{sheetTitle(withoutProduct(name, product), "Graded answer sheet", code)}</b>
           {showCode ? <SheetRef code={code} /> : null}
           {withoutProduct(metaLine, product) && <span>{withoutProduct(metaLine, product)}</span>}
         </div>

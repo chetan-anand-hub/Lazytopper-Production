@@ -10,7 +10,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { WorksheetGradedPrintDoc } from "../worksheet/WorksheetGradedPrintDoc";
 import { CheckImproveGradedPrintDoc, storedCheckImprovePrintProps } from "../checkimprove/CheckImproveGradedPrintDoc";
-import { WRONG_OPTION_LABEL, isRecordKey, sheetCoachingText, sheetTitle, withoutProduct } from "./GradedSheetParts";
+import { WRONG_OPTION_LABEL, isRecordKey, paperNameWithoutCode, sheetCoachingText, sheetTitle, withoutProduct } from "./GradedSheetParts";
 import { gradedRunningHeader } from "../worksheet/worksheetPdfExport";
 import type { PersistedWorksheet, PersistedWorksheetQuestion } from "../../services/worksheetSessionStore";
 import type { WorksheetGradeResponse, WorksheetQuestionGrade } from "../../ai/aiClient";
@@ -160,6 +160,27 @@ describe("one design on both docs (rule 1/4/5)", () => {
     expect(sheetTitle("IQ-M-1A2B3C4D", "Answer Checker")).toBe("Answer Checker");
     render(<CheckImproveGradedPrintDoc code="IQ-M-1A2B3C4D" name="IQ-M-1A2B3C4D" questions={[{ questionText: "Q", ...g }]} gradedMarksAwarded={1} gradedMarksTotal={2} pendingCount={0} coaching="" />);
     expect(document.querySelector(".lt-gp__meta b")!.textContent).toBe("Graded answer sheet"); // design 9: the product is in the tag line only
+  });
+
+  it("★ owner ruling 9 Dec: a paper code baked into the paper name is stripped from the title and the running header (both docs)", () => {
+    const name = "Maths + Science · 2 chapters · CI-S-CHEM-03";
+    expect(paperNameWithoutCode(name, "CI-S-CHEM-03")).toBe("Maths + Science · 2 chapters");
+    expect(paperNameWithoutCode(name, null)).toBe("Maths + Science · 2 chapters"); // a record-key-shaped last part, code unknown
+    expect(paperNameWithoutCode("Real Numbers · Chapter Test", "CT-M-REAL-02")).toBe("Real Numbers · Chapter Test"); // nothing to strip
+    expect(paperNameWithoutCode("Light · Quiz 2", "CT-S-LIGHT-01")).toBe("Light · Quiz 2"); // an ordinary last part stays
+    expect(sheetTitle(name, "Answer Checker", "CI-S-CHEM-03")).toBe("Maths + Science · 2 chapters");
+    // Answer Checker family: the re-opened paper (title + running header both come from the builder's name).
+    const props = storedCheckImprovePrintProps({ code: "CI-S-CHEM-03", name, response: resp([{ qNumber: 1, ...g }]), questionTexts: ["Q"] })!;
+    expect(props.name).toBe("Maths + Science · 2 chapters");
+    expect(gradedRunningHeader(["Answer Checker", props.name])).not.toContain("CI-S-CHEM-03");
+    const ci = render(<CheckImproveGradedPrintDoc {...props} />);
+    expect(ci.container.querySelector(".lt-gp__meta b")!.textContent).toBe("Maths + Science · 2 chapters");
+    expect(ci.container.querySelector('[data-testid="gp-ref"]')!.textContent).toBe("Ref CI-S-CHEM-03"); // the code stays as the Ref line
+    cleanup();
+    // Worksheet family (Worksheet / Chapter Test / Full Mock / Quick Practice).
+    const ws = render(<WorksheetGradedPrintDoc ws={paper([q(1, { marks: 2, section: "B" })])} response={resp([{ qNumber: 1, ...g }])} name="Real Numbers · CT-M-REAL-02" code="CT-M-REAL-02" coaching="" kindLabel="Chapter Test" />);
+    expect(ws.container.querySelector(".lt-gp__meta b")!.textContent).toBe("Real Numbers");
+    expect(ws.container.querySelector('[data-testid="gp-ref"]')!.textContent).toBe("Ref CT-M-REAL-02");
   });
 
   it("both docs import the ONE stylesheet; neither carries its own", () => {

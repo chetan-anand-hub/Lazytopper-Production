@@ -116,8 +116,12 @@ function hasRealWork(r: WorksheetQuestionGrade): boolean {
  * stay "not marked yet", the record stays partial, and the free re-check note says the check was not counted. PURE.
  */
 export function notFoundAsNotAttempted(rows: ReadonlyArray<WorksheetQuestionGrade>): WorksheetQuestionGrade[] {
-  if (rows.length === 0 || !rows.some(hasRealWork)) return [...rows];
-  if (rows.filter(unreadableLike).length / rows.length >= UNREADABLE_SHARE) return [...rows];
+  // REVEAL-ANSWER-1: a question the student revealed is not part of this check at all (the server never graded it and left it
+  // out of its own share, server/routes/checkSolution.cjs), so it is left out of the share here too - never a lower share than
+  // the server's.
+  const checked = rows.filter((r) => r.revealedAnswer !== true);
+  if (checked.length === 0 || !checked.some(hasRealWork)) return [...rows];
+  if (checked.filter(unreadableLike).length / checked.length >= UNREADABLE_SHARE) return [...rows];
   return rows.map(asNotFoundNotAttempted);
 }
 

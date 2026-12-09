@@ -93,6 +93,20 @@ function isNotFound(err) {
   return Boolean(err) && (err.code === 5 || err.code === 'not-found' || /NOT_FOUND|no document to update/i.test(String(err.message || '')));
 }
 
+/**
+ * REVEAL-ANSWER-1 (review nit) — rows FINAL from the start: a question the student revealed is never graded; its "Not attempted · 0"
+ * row sits at its own index of the paper (so an interrupted job, a poll and "Grade the remaining N" all line up with the questions
+ * the client sent), never charged (isChargeable reads its `_reason`, kept non-enumerable on the object passed in). PURE.
+ */
+function presetRowsOf(preset) {
+  const out = {};
+  for (const r of Array.isArray(preset) ? preset : []) {
+    if (!r || !Number.isInteger(r.index) || r.index < 0 || !r.result) continue;
+    out[ROW_KEY(r.index)] = { final: true, chargeable: isChargeable(r.result), json: JSON.stringify(redactErrorDetails(r.result, 2)) };
+  }
+  return out;
+}
+
 /** The v2 "not graded" row for a question an interrupted job did not finish (postprocess pending shape). */
 function interruptedRow(meta) {
   const totalMarks = Number(meta && meta.totalMarks) > 0 ? Number(meta.totalMarks) : 1;
@@ -205,7 +219,7 @@ function createGradingJobs(deps = {}) {
    *   grading on its own clock (the core's), from the moment run() is called.
    *   finish(graded | { error }) → { body: string, graded: number, model: string|null }
    */
-  async function submit({ attempt, total, meta, deferred, run, finish, lane: laneName }) {
+  async function submit({ attempt, total, meta, deferred, run, finish, lane: laneName, presetRows = null }) {
     const db = database();
     if (!db || !attempt || !attempt.uid || !JOB_ID_RE.test(String(attempt.attemptId || ''))) return { ok: false };
     if (!(total > 0) || total > MAX_JOB_QUESTIONS) return { ok: false };
@@ -217,7 +231,7 @@ function createGradingJobs(deps = {}) {
         if (!data || data.state !== 'pending' || data.claimId !== attempt.claimId || data.job) return false;
         tx.update(ref, {
           job: {
-            v: 1, state: JOB_STATES.QUEUED, total, meta, rows: {}, submittedAtMs: nowMs, heartbeatAtMs: nowMs,
+            v: 1, state: JOB_STATES.QUEUED, total, meta, rows: presetRowsOf(presetRows), submittedAtMs: nowMs, heartbeatAtMs: nowMs,
             deferred: deferred || null, charged: false, model: null,
           },
         });
@@ -422,6 +436,7 @@ module.exports = {
   createGradingJobs,
   wantsAsync,
   interruptedRow,
+  presetRowsOf,
   JOB_STATES,
   MAX_INFLIGHT_JOBS,
   MAX_INFLIGHT_SINGLE_JOBS,

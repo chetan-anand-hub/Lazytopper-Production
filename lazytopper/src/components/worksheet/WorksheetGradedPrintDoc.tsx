@@ -206,7 +206,7 @@ export function WorksheetGradedPrintDoc({ ws, response, name, code, coaching, re
           </span>
         </div>
         <div className="lt-gp__meta">
-          <b>{sheetTitle(name, ws.title || kindLabel)}</b>
+          <b>{sheetTitle(name, ws.title || kindLabel, code)}</b>
           <SheetRef code={code} />
           <span>
             {kindLabel} · {ws.questions.length} question{ws.questions.length === 1 ? "" : "s"} · {ws.totalMarks} marks

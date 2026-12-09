@@ -1329,6 +1329,18 @@ function createFairUse(deps = {}) {
       return false;
     }
 
+    // REVEAL-ANSWER-1 (review nit): the questions this paper will actually grade — a question the student revealed is taken out
+    // by the grade route before any model call, so counting it here could refuse a student at the limit for nothing.
+    let revealedInBody = 0;
+    if (typeof deps.revealedCount === 'function' && reqPath !== CHECK_SOLUTION_PATH) {
+      try {
+        revealedInBody = Math.max(0, Number(await deps.revealedCount(req, body)) || 0);
+      } catch {
+        revealedInBody = 0;
+      }
+    }
+    const questionCount = Math.max(0, countQuestions(reqPath, body) - revealedInBody);
+
     const limitsNow = resolveLimits(env);
     let days;
     try {
@@ -1343,7 +1355,7 @@ function createFairUse(deps = {}) {
       decision = decide({
         tier,
         surface,
-        questionCount: countQuestions(reqPath, body),
+        questionCount,
         days,
         nowMs,
         limits: limitsNow,
@@ -1351,7 +1363,7 @@ function createFairUse(deps = {}) {
     } else {
       // Fail OPEN: an unreadable ledger is not a positive read of a spent allowance.
       // The trial use is still recorded, so the count stays honest once reads recover.
-      decision = { allowed: true, commit: tier === 'trial' ? trialCommitFor(surface, countQuestions(reqPath, body)) : undefined };
+      decision = { allowed: true, commit: tier === 'trial' ? trialCommitFor(surface, questionCount) : undefined };
     }
 
     if (!decision.allowed) {
@@ -1359,7 +1371,7 @@ function createFairUse(deps = {}) {
       if (tier === 'trial' && isEnforced(env) && (await nowPremium(uid, req))) return false;
       if (isEnforced(env)) {
         // TOPUP-1: a Premium request at cap is served from credit when it covers the call.
-        if (await creditServes(uid, tier, decision, PER_QUESTION_SURFACES.has(surface) && countQuestions(reqPath, body) <= 1 ? 'answer_check' : 'papers', countQuestions(reqPath, body), nowMs)) return false;
+        if (await creditServes(uid, tier, decision, PER_QUESTION_SURFACES.has(surface) && questionCount <= 1 ? 'answer_check' : 'papers', questionCount, nowMs)) return false;
         emit(`fair_use.refused.${decision.rule}`);
         if (typeof sendJson === 'function') sendJson(res, decision.status, decision.body);
         return true;
