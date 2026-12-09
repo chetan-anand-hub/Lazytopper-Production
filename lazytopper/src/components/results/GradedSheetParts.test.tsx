@@ -234,6 +234,7 @@ describe("review round (#2003) — blocking + medium", () => {
     expect(document.querySelector('[data-testid="gp-ref"]')).toBeNull();
     expect(document.body.textContent).not.toContain("IQ-M-1A2B3C4D");
     expect(withoutProduct("Answer Checker", "Answer Checker")).toBe("");
+    expect(withoutProduct("Real Numbers · Important question", "Important Questions")).toBe("Real Numbers");
   });
 
   it("design 1: the running header never repeats a part", () => {
@@ -316,5 +317,20 @@ describe("owner rulings 9 Dec 21:07 / 21:18 — model answers on every graded qu
     render(<CheckImproveGradedPrintDoc code="CI-S-1" name="T" questions={[acQ({ marksAwarded: 1, modelSolution: undefined }) as never]} gradedMarksAwarded={1} gradedMarksTotal={3} pendingCount={0} coaching="" />);
     expect(document.querySelector('[data-testid="gp-model-solution"]')).toBeNull();
     expect(document.querySelector('[data-testid="gp-model"]')).toBeNull();
+  });
+});
+
+describe("re-review (#2003) — not found on a full upload (Full Mock / Chapter Test)", () => {
+  const nf = (n: number, marks: number) => ({ qNumber: n, couldNotRead: false, totalMarks: marks, marksAwarded: 0, notFoundOnPages: true, marksLostByType: mlb({ unattempted: marks }) }) as WorksheetQuestionGrade;
+  it("★ the status line counts answered vs not found; each row says so; the MCQ row carries the same line as the written one", () => {
+    const ws = paper([q(1, { options: OPTS, answer: "cos θ", format: "MCQ" }), q(2, { marks: 3, section: "C", solutionSteps: ["s"] }), q(3, { marks: 1 })]);
+    const results = [nf(1, 1), nf(2, 3), { qNumber: 3, couldNotRead: false, totalMarks: 1, marksAwarded: 1 } as WorksheetQuestionGrade];
+    render(<WorksheetGradedPrintDoc ws={ws} response={resp(results)} name="FM" code="FM-M-01" coaching="" kindLabel="Full Mock" />);
+    const status = document.querySelector(".lt-gp__pending--clean")!.textContent!;
+    expect(status).toBe("1 answered question read and graded · 2 not found on your pages (scored 0)");
+    for (const n of [1, 2]) {
+      expect(qEl(n).querySelector('[data-testid="gp-not-answered"]')!.textContent).toBe("Not found on the pages you uploaded — not counted as a mistake.");
+      expect(qEl(n).querySelector(".lt-gp__qmk")!.textContent).toMatch(/^Not attempted · 0 \/ /);
+    }
   });
 });

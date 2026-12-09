@@ -181,7 +181,15 @@ export function WorksheetGradedPrintDoc({ ws, response, name, code, coaching, re
       </>
     ) : (
       <div className="lt-gp__pending lt-gp__pending--clean">
-        All {response.gradedCount} question{response.gradedCount === 1 ? "" : "s"} read and graded.
+        {notFoundQs.length > 0 ? (
+          // Review (#2003): a full paper with questions not found on a full upload never claims "All N read and graded".
+          <>
+            {countWithUnit(Math.max(0, response.gradedCount - notFoundQs.length), "answered question")} read and graded ·{" "}
+            {notFoundQs.length} not found on your pages (scored 0)
+          </>
+        ) : (
+          <>All {response.gradedCount} question{response.gradedCount === 1 ? "" : "s"} read and graded.</>
+        )}
       </div>
     );
 

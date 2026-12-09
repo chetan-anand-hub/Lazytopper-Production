@@ -89,6 +89,9 @@ export function singleCheckToWorksheetResponse(graded: CheckSolutionResponse): W
     teacherNote: graded.teacherNote ?? "",
     ...(graded.objective === true ? { objective: true } : {}),
     ...v2GradeFields(graded),
+    // GRADED-SHEET-V2 (owner 9 Dec 21:18) — the full worked solution the check returned (AC-SOLUTION-1) is kept on the
+    // saved result, so a re-opened check's graded sheet prints it too. Display only: no mark, type or MI reads it.
+    ...(graded.modelSolution ? { modelSolution: graded.modelSolution } : {}),
   };
   if (!isGradedQuestion(result)) {
     return {

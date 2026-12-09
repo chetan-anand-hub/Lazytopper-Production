@@ -15,7 +15,6 @@ import {
   effectiveTypeCounts,
   isGradedQuestion,
   isHabitOnlyQuestion,
-  isNotFoundOnPages,
   isOptionOnlyQuestion,
   isQuestionNotAttempted,
   marksGroupRows,
@@ -105,7 +104,8 @@ function escapeRe(s: string): string {
 /** A header line with the product name taken out where the tag line already says it ("Real Numbers · Answer Checker" →
  *  "Real Numbers"; "Answer Checker · 3 marks" → "3 marks"), so the product is named ONCE. Empty when nothing else is left. */
 export function withoutProduct(text: unknown, product: string): string {
-  const p = escapeRe(product.trim());
+  // "Important Questions" also matches its singular ("… · Important question").
+  const p = `${escapeRe(product.trim().replace(/s$/i, ""))}s?`;
   if (new RegExp(`^\\s*${p}(?:\\s+paper)?\\s*$`, "i").test(String(text ?? ""))) return "";
   return String(text ?? "")
     .replace(new RegExp(`^\\s*${p}(?:\\s+paper)?\\s*·\\s*`, "i"), "")
@@ -122,7 +122,17 @@ export function SheetRef({ code }: { code: string | null | undefined }) {
 /** GRADED-SHEET-V2 (owner ruling 9 Dec 21:07) — a question the student did not answer (blank, or not found on a full upload):
  *  graded 0, never a mistake. The sheet labels it and still teaches the model answer. Display only. */
 export function isNotAnswered(q: GradedQuestionLike & { notFoundOnPages?: unknown }): boolean {
-  return isGradedQuestion(q) && (Number(q.marksAwarded) || 0) <= 0 && (isQuestionNotAttempted(q) || isNotFoundOnPages(q));
+  return isGradedQuestion(q) && (Number(q.marksAwarded) || 0) <= 0 && (isQuestionNotAttempted(q) || isFoundMissing(q));
+}
+
+/** LIVE-FIX-1 — a Chapter Test / Full Mock question with NO answer on a full upload: graded 0 (client flag `notFoundOnPages`). */
+export function isFoundMissing(q: { notFoundOnPages?: unknown }): boolean {
+  return q.notFoundOnPages === true;
+}
+
+/** The honest line under a question the student did not answer. */
+export function notAnsweredLine(q: { notFoundOnPages?: unknown }): string {
+  return isFoundMissing(q) ? "Not found on the pages you uploaded — not counted as a mistake." : NOT_ATTEMPTED.note;
 }
 
 /* ── summary ─────────────────────────────────────────────────────────────── */
@@ -324,6 +334,7 @@ export interface SheetQuestionGrade extends GradedQuestionLike {
   teacherNote?: string | null;
   rubric?: unknown;
   pickedOption?: unknown;
+  notFoundOnPages?: unknown;
   /** AC-SOLUTION-1 — the step-marked solution the Answer Checker's scheme writer produced for this question (the on-screen
    *  "See the full solution"). Display only; absent on bank surfaces and on older records. */
   modelSolution?: { steps?: ReadonlyArray<{ description?: string; working?: string; marks?: number }> | null; totalMarks?: number } | null;
@@ -548,6 +559,8 @@ export function SheetQuestion(props: SheetQuestionProps) {
               <div className={`lt-gp__smk lt-gp__smk--${binaryCorrect ? "ok" : "bad"}`}>{verdict.marks}</div>
             </div>
           )}
+          {/* Review (#2003): an objective question left blank says so, the same way a written one does. */}
+          {notAnswered && <div className="lt-gp__nosteps" data-testid="gp-not-answered">{notAnsweredLine(grade)}</div>}
           {steps.length > 1 && (
             <div className="lt-gp__diag">
               <div className="lt-gp__blk">What went wrong in your working</div>
@@ -562,9 +575,10 @@ export function SheetQuestion(props: SheetQuestionProps) {
           {steps.map((s, i) => (
             <StepRow key={i} s={s} grade={grade} marks />
           ))}
+          {notAnswered && <div className="lt-gp__nosteps" data-testid="gp-not-answered">{notAnsweredLine(grade)}</div>}
         </div>
       ) : notAnswered ? (
-        <div className="lt-gp__nosteps" data-testid="gp-not-answered">{NOT_ATTEMPTED.note}</div>
+        <div className="lt-gp__nosteps" data-testid="gp-not-answered">{notAnsweredLine(grade)}</div>
       ) : noStepsLine ? (
         <div className="lt-gp__nosteps">{noStepsLine}</div>
       ) : null}

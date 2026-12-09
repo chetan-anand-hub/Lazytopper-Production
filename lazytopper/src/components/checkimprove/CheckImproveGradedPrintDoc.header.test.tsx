@@ -22,7 +22,9 @@ describe("CheckImproveGradedPrintDoc header", () => {
     const { container } = render(<CheckImproveGradedPrintDoc {...BASE} productLabel="Important Questions" showCode={false} />);
     const head = container.querySelector(".lt-gp__head")!.textContent ?? "";
     expect(head).toContain("CBSE · CLASS 10 · IMPORTANT QUESTIONS");
-    expect(head).toContain("Real Numbers · Important question");
+    // GRADED-SHEET-V2 (design 9 + re-review): the product (singular too) is named once, in the tag line.
+    expect(head).toContain("Real Numbers");
+    expect(head).not.toContain("Important question");
     // GRADED-SHEET-V2 (design 9): the product is named once — in the tag line — so the meta line reads "2 marks".
     expect(head).toContain("2 marks");
     expect(head.match(/important questions/gi)).toHaveLength(1);
