@@ -154,10 +154,10 @@ export interface LoadedFace extends PdfFace {
   bytes: Uint8Array;
 }
 
-const cache = new Map<string, Promise<Uint8Array>>();
+const cache = new Map<string, { promise: Promise<Uint8Array>; extend: () => void }>();
 
 /** One face's bytes, aborted when they stall (PDF_FONT_STALL_MS without a byte) or overrun PDF_FONT_TOTAL_MS. */
-async function download(url: string): Promise<Uint8Array> {
+function download(url: string): { promise: Promise<Uint8Array>; extend: () => void } {
   const ctl = typeof AbortController === "function" ? new AbortController() : null;
   let stall: ReturnType<typeof setTimeout> | undefined;
   let rejectAborted: (e: Error) => void = () => undefined;
@@ -173,7 +173,16 @@ async function download(url: string): Promise<Uint8Array> {
     clearTimeout(stall);
     stall = setTimeout(() => abort(`pdf_font_stalled_${PDF_FONT_STALL_MS}ms`), PDF_FONT_STALL_MS);
   };
-  const cap = setTimeout(() => abort(`pdf_font_slow_${PDF_FONT_TOTAL_MS}ms`), PDF_FONT_TOTAL_MS);
+  let cap: ReturnType<typeof setTimeout> | undefined;
+  let settled = false;
+  // the overall cap runs from the moment someone is WAITING for the face: a tap that joins a download the results-screen preload
+  // started earlier gets its own full PDF_FONT_TOTAL_MS (extend), so a crawl that is still moving is not cut off on the preload's clock
+  const extend = () => {
+    if (settled) return;
+    clearTimeout(cap);
+    cap = setTimeout(() => abort(`pdf_font_slow_${PDF_FONT_TOTAL_MS}ms`), PDF_FONT_TOTAL_MS);
+  };
+  extend();
   arm();
   const work = (async () => {
     const res = await fetch(url, ctl ? { signal: ctl.signal } : undefined);
@@ -198,22 +207,25 @@ async function download(url: string): Promise<Uint8Array> {
     return out;
   })();
   work.catch(() => undefined); // its own rejection after an abort is expected
-  try {
-    return await Promise.race([work, aborted]);
-  } finally {
+  aborted.catch(() => undefined); // handled through the race below
+  const promise = Promise.race([work, aborted]).finally(() => {
+    settled = true;
     clearTimeout(stall);
     clearTimeout(cap);
-  }
+  });
+  return { promise, extend };
 }
 
 async function fetchFace(f: PdfFace): Promise<Uint8Array> {
-  let p = cache.get(f.url);
-  if (!p) {
-    p = download(f.url);
-    cache.set(f.url, p);
-    p.catch(() => cache.delete(f.url));
+  const hit = cache.get(f.url);
+  if (hit) {
+    hit.extend();
+    return hit.promise;
   }
-  return p;
+  const d = download(f.url);
+  cache.set(f.url, d);
+  d.promise.catch(() => cache.delete(f.url));
+  return d.promise;
 }
 
 /**

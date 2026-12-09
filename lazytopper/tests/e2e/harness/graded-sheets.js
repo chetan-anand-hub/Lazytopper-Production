@@ -63,6 +63,15 @@ const sheets = {
     res.results[1].teacherNote = work[2];
     return { kind: "ci", props: storedCheckImprovePrintProps({ code: "CI-M-TRI-01", name: "Triangles · Answer Checker paper", response: withEffectiveCounts(res), questionTexts: texts }) };
   },
+  // PDF-TEXT-1 (re-review) - groups of fallback-face symbols separated by a space (the fallback faces carry no space): both groups
+  // and the words after them must print.
+  "symbol-groups": () => {
+    const { response, texts } = F.acMultiResponse();
+    const res = structuredClone(response);
+    res.results[1].annotatedSteps = res.results[1].annotatedSteps.map((s) => ({ ...s, studentWork: "Proof ∴∵∴∵∴∵∴∵ ∴∵∴∵∴∵∴∵ done" }));
+    res.results[1].teacherNote = "Dots ⋯⋯⋯⋯⋯⋯⋯⋯ ⋯⋯⋯⋯⋯⋯⋯⋯ end";
+    return { kind: "ci", props: storedCheckImprovePrintProps({ code: "CI-M-TRI-02", name: "Triangles · Answer Checker paper", response: withEffectiveCounts(res), questionTexts: texts }) };
+  },
   // PDF-TEXT-1 - a maths-heavy Answer Checker paper: KaTeX in the question (the bank's \\( \\) shape) and in the student's working and
   // the corrections - the bare-TeX shape the grader really returns (recorded responses, server/eval/golden/responses: e.g.
   // "Slant height l = \\sqrt{14^2 + 10.5^2} = ..."; none of the 567 recorded files carries "$...$"). The text path draws these as

@@ -287,6 +287,23 @@ test("CBSE maths symbols Inter lacks are real text (per-glyph fallback faces); a
   expect(all).not.toContain("\ufffd");
 });
 
+test("symbol groups separated by a space: both groups and the words after them print (a fallback run never swallows a space)", async ({ page }) => {
+  test.setTimeout(300_000);
+  await openHarness(page);
+  const { buf, render } = await printSheet(page, "symbol-groups");
+  const st = render.stats ?? {};
+  console.log(`[pdf-text] symbol groups: ${buf.length} B, mode ${render.mode}, islands ${JSON.stringify(st.reasons)} ${JSON.stringify(st.unfit)}`);
+  expect(render.mode).toBe("text");
+  const pages = (await readPdfText(buf)).pages;
+  const all = pages.map((p) => p.text.join(" ")).join("\n");
+  const squeezed = all.replace(/\s+/g, "");
+  expect(squeezed).toContain("Proof∴∵∴∵∴∵∴∵∴∵∴∵∴∵∴∵done");
+  expect(squeezed).toContain("Dots⋯⋯⋯⋯⋯⋯⋯⋯⋯⋯⋯⋯⋯⋯⋯⋯end");
+  // and the two groups are two separate runs on the page (the space between them is a gap, not a lost glyph)
+  expect(all.split("∴∵∴∵∴∵∴∵").length - 1).toBeGreaterThanOrEqual(2);
+  expect(all.split("⋯⋯⋯⋯⋯⋯⋯⋯").length - 1).toBeGreaterThanOrEqual(2);
+});
+
 test("a STALLED font download never hangs the PDF: the raster makes it within the stall bound", async ({ page }) => {
   test.setTimeout(300_000);
   await openHarness(page);

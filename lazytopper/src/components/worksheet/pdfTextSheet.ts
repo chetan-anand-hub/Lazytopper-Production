@@ -558,19 +558,7 @@ export function buildDisplayList(host: HTMLElement, opts: BuildOptions): Display
         if (!f) return lineIsland(`glyph-missing:U+${(ch.codePointAt(0) ?? 0).toString(16).toUpperCase().padStart(4, "0")}`);
         if (f !== face) mixed = true;
       }
-      /** Why `t` laid out `w` px wide was not laid out in `f` (null: it was). */
-      const misfit = (f: LoadedFace, t: string, w: number): string | null => {
-        const m = opts.metrics.get(f.pdfName)!;
-        let units = 0;
-        let glyphs = 0;
-        for (const ch of t) {
-          units += Math.max(0, m.advance(ch.codePointAt(0) ?? 0));
-          glyphs += 1;
-        }
-        const fontW = (units / m.unitsPerEm) * sizePx;
-        if (Math.abs((w - fontW) / Math.max(1, glyphs) - letterSpacing) <= FIT_TOLERANCE_EM * sizePx) return null;
-        return ` ${w.toFixed(1)}px laid out vs ${fontW.toFixed(1)}px in ${f.pdfName} at ${sizePx}px`;
-      };
+      const misfit = (f: LoadedFace, t: string, w: number): string | null => runMisfit(opts.metrics.get(f.pdfName)!, f.pdfName, t, w, sizePx, letterSpacing);
       const baseline = top - o.top + baselineOffset(cs);
       const runOf = (f: LoadedFace, t: string, x: number, w: number): TextRun => ({ kind: "text", face: f, sizePx, rgb, text: t, x, baseline, width: w, top: box.y, bottom: box.y + box.h });
       if (!mixed) {
@@ -580,21 +568,7 @@ export function buildDisplayList(host: HTMLElement, opts: BuildOptions): Display
         drawnChars += ink;
         return;
       }
-      // one run per face (never across pieces); white space and soft hyphens go with the run around them
-      const runs: Array<{ face: LoadedFace; start: number; end: number }> = [];
-      for (const p of line) {
-        let cur: (typeof runs)[number] | null = null;
-        for (let i = p.start; i < p.end; ) {
-          const cp = text.codePointAt(i) ?? 0;
-          const len = cp > 0xffff ? 2 : 1;
-          if (!/[ \t\n\r\f\u00ad]/.test(text[i])) {
-            const f = faceOf(cp)!;
-            if (cur && cur.face === f) cur.end = i + len;
-            else runs.push((cur = { face: f, start: i, end: i + len }));
-          }
-          i += len;
-        }
-      }
+      const runs = line.flatMap((p) => faceRuns(text, p.start, p.end, face, (cp) => faceOf(cp)!));
       const out: TextRun[] = [];
       for (const r of runs) {
         const rs = rectsOf(r.start, r.end);
@@ -753,6 +727,47 @@ export function buildDisplayList(host: HTMLElement, opts: BuildOptions): Display
     .slice(0, 3)
     .map((i) => `${i.why} ${Math.round(i.box.x)},${Math.round(i.box.y)} ${Math.round(i.box.w)}x${Math.round(i.box.h)}`);
   return { items, hostWidth, hostHeight, refusal, stats: { lines, unfitLines, islands, islandShare, chars, drawnChars, reasons, largest, unfit: unfitSamples } };
+}
+
+/**
+ * Why a run `t`, laid out `w` px wide at `sizePx` (with `letterSpacing`), cannot be drawn in the face `m` (null: it can). A character
+ * the face has no glyph for is always a misfit - drawn, it would print as nothing or a box - so its line becomes an image.
+ */
+export function runMisfit(m: FontMetrics, name: string, t: string, w: number, sizePx: number, letterSpacing: number): string | null {
+  let units = 0;
+  let glyphs = 0;
+  for (const ch of t) {
+    const a = m.advance(ch.codePointAt(0) ?? 0);
+    if (!(a >= 0)) return ` U+${(ch.codePointAt(0) ?? 0).toString(16).toUpperCase().padStart(4, "0")} has no glyph in ${name}`;
+    units += a;
+    glyphs += 1;
+  }
+  const fontW = (units / m.unitsPerEm) * sizePx;
+  if (Math.abs((w - fontW) / Math.max(1, glyphs) - letterSpacing) <= FIT_TOLERANCE_EM * sizePx) return null;
+  return ` ${w.toFixed(1)}px laid out vs ${fontW.toFixed(1)}px in ${name} at ${sizePx}px`;
+}
+
+/**
+ * The same-face runs of `text[start, end)` (one line piece). A run only ever holds characters its own face has: white space closes
+ * a fallback face's run (the fallbacks carry no space; the space belongs to the sheet's face `primary`, and each run is placed at
+ * its own measured position), and a character joins the current run only if that run's face is the face it is drawn in.
+ */
+export function faceRuns<F>(text: string, start: number, end: number, primary: F, faceOf: (cp: number) => F): Array<{ face: F; start: number; end: number }> {
+  const runs: Array<{ face: F; start: number; end: number }> = [];
+  let cur: { face: F; start: number; end: number } | null = null;
+  for (let i = start; i < end; ) {
+    const cp = text.codePointAt(i) ?? 0;
+    const len = cp > 0xffff ? 2 : 1;
+    if (/[ \t\n\r\f\u00ad]/.test(text[i])) {
+      if (cur && cur.face !== primary) cur = null;
+    } else {
+      const f = faceOf(cp);
+      if (cur && cur.face === f) cur.end = i + len;
+      else runs.push((cur = { face: f, start: i, end: i + len }));
+    }
+    i += len;
+  }
+  return runs;
 }
 
 /** Characters that print (the collapsible white space excluded): the unit of the text-coverage check. */

@@ -30,7 +30,9 @@ import {
   blend,
   boxRadii,
   drawPage,
+  faceRuns,
   parseCssColor,
+  runMisfit,
   parseFontMetrics,
   parseVerticalGradient,
   registerPdfFaces,
@@ -273,5 +275,51 @@ describe("never a hung download (review of #2007)", () => {
     const done = expect(p).rejects.toThrow(/pdf_font_stalled/);
     await vi.advanceTimersByTimeAsync(PDF_FONT_STALL_MS + 10);
     await done;
+  });
+});
+
+describe("fallback-face runs never swallow a space (re-review of #2007)", () => {
+  const inter = parseFontMetrics(new Uint8Array(readFileSync(join(FONT_DIR, "Inter-400.ttf"))));
+  const math = parseFontMetrics(new Uint8Array(readFileSync(join(FONT_DIR, "NotoSansMath-fallback.ttf"))));
+  const faceOf = (cp: number) => (inter.advance(cp) >= 0 ? "inter" : math.advance(cp) >= 0 ? "math" : "none");
+  const runsOf = (t: string) => faceRuns(t, 0, t.length, "inter", faceOf).map((r) => ({ face: r.face, text: t.slice(r.start, r.end) }));
+  it("'Proof ∴∵∴∵∴∵∴∵ ∴∵∴∵∴∵∴∵ done': two maths runs, the space between them is NOT in either", () => {
+    expect(runsOf("Proof ∴∵∴∵∴∵∴∵ ∴∵∴∵∴∵∴∵ done")).toEqual([
+      { face: "inter", text: "Proof" },
+      { face: "math", text: "∴∵∴∵∴∵∴∵" },
+      { face: "math", text: "∴∵∴∵∴∵∴∵" },
+      { face: "inter", text: "done" },
+    ]);
+  });
+  it("'Dots ⋯⋯⋯⋯⋯⋯⋯⋯ ⋯⋯⋯⋯⋯⋯⋯⋯ end': the same", () => {
+    expect(runsOf("Dots ⋯⋯⋯⋯⋯⋯⋯⋯ ⋯⋯⋯⋯⋯⋯⋯⋯ end").map((r) => r.text)).toEqual(["Dots", "⋯⋯⋯⋯⋯⋯⋯⋯", "⋯⋯⋯⋯⋯⋯⋯⋯", "end"]);
+  });
+  it("the sheet's own face keeps its spaces inside a run; every run holds only characters its face has", () => {
+    const t = "so AB ⊥ BC hence x ∈ A";
+    const runs = runsOf(t);
+    expect(runs.map((r) => r.text)).toEqual(["so AB", "⊥", "BC hence x", "∈", "A"]);
+    for (const r of runs) for (const ch of r.text.replace(/ /g, r.face === "inter" ? "" : " ")) expect(faceOf(ch.codePointAt(0)!), `${ch} in ${r.face}`).toBe(r.face);
+  });
+  it("a character with no glyph in its run's face is a misfit (the line becomes an image), never a 0-width glyph", () => {
+    expect(math.advance(0x20)).toBe(-1); // the fallback carries no space
+    expect(runMisfit(math, "LTMath-400", "∴∵ ∴∵", 40, 12, 0)).toMatch(/U\+0020 has no glyph in LTMath-400/);
+    const w = ((math.advance(0x2234) * 2) / math.unitsPerEm) * 12;
+    expect(runMisfit(math, "LTMath-400", "∴∴", w, 12, 0)).toBeNull();
+  });
+});
+
+describe("font downloads leave nothing behind (re-review)", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+  it("a completed download clears its stall and cap timers", async () => {
+    vi.useFakeTimers();
+    const bytes = new Uint8Array(readFileSync(join(FONT_DIR, "Inter-400.ttf")));
+    vi.stubGlobal("fetch", () => Promise.resolve(new Response(bytes, { status: 200 })));
+    const p = installPdfFaces([{ ...PDF_FACES[0], url: "/timers-test.ttf" }]).catch((e) => e);
+    await vi.advanceTimersByTimeAsync(10);
+    await p; // (jsdom has no FontFaceSet: installing stops after the download; only the download's timers matter here)
+    expect(vi.getTimerCount()).toBe(0);
   });
 });
