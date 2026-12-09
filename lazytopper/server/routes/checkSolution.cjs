@@ -28,6 +28,8 @@ const { createMeterGroup, runInMeterGroup, currentUid } = require('../services/u
 // every 2xx grading response (fair use commits exactly that; see grading/charge.cjs).
 const { chargeableCount, isChargeable, isUnreadable, setChargeableCount, unreadableSummary, setUnreadableSummary } = require('../grading/charge.cjs');
 const markPassLib = require('../services/markPass.cjs');
+// REVEAL-ANSWER-1: a question the student chose to see the answer to is never marked on that paper again.
+const revealedLib = require('../services/revealedAnswers.cjs');
 // PR-3 (C10): detection's rules + post-processing, and the typed-PDF text layer (no new deps).
 const D = require('../grading/detect.cjs');
 const SS = require('../grading/subjectScope.cjs');
@@ -523,6 +525,23 @@ function createCheckSolutionRoute(deps) {
       const imgCheck = validateMentorImagePayload(payload);
       if (!imgCheck || !imgCheck.ok) {
         return sendJson(res, 400, { error: imgCheck ? imgCheck.error : 'Invalid image' });
+      }
+    }
+
+    // REVEAL-ANSWER-1 · THE SINGLE-QUESTION PATH. A one-question check names a paper only when its caller sends that paper's
+    // `worksheetId` (optional; no live client sends one today — a standalone Answer Checker check is its own paper and never
+    // changes another paper's score). When it does, a question revealed on that paper (matched by its text) is refused here
+    // exactly as on /api/grade-worksheet: 409, before any model call, charged nothing.
+    if (deps.revealedAnswers && payload.worksheetId) {
+      const split = await deps.revealedAnswers.partitionForGrade(req, payload.worksheetId, [{ qNumber: Number(payload.qNumber) || 0, questionText: question }]);
+      if (split && split.keep.length === 0) {
+        setChargeableCount(res, 0);
+        const nums = split.revealed.map((q) => q.qNumber).filter((n) => n > 0);
+        return sendJson(res, 409, {
+          ok: false,
+          code: 'answer_revealed',
+          error: nums.length ? revealedLib.refusalMessage(nums) : "You chose to see the answer to this question, so it can't be marked now — it stays Not attempted · 0.",
+        });
       }
     }
 
@@ -1500,6 +1519,39 @@ function createCheckSolutionRoute(deps) {
       return sendJson(res, 400, { ok: false, error: 'This answer does not belong to the paper it was marked from. Please check the whole paper again.' });
     }
 
+    // REVEAL-ANSWER-1 (owner ruling 9 Dec 2026, 22:41): a question the student chose to SEE THE ANSWER to is never marked on
+    // this paper again — not on a re-upload of the whole paper, not on "Mark it on your photo". It is taken out of the grade
+    // (no model call, never charged: its row's `_reason` is 'revealed') and comes back as its final "Not attempted · 0". A
+    // request whose every question was revealed is refused (409, charged nothing: not a 2xx). Null when nothing applies.
+    const revealSplit = deps.revealedAnswers ? await deps.revealedAnswers.partitionForGrade(req, worksheetId, questions) : null;
+    const questionOrder = questions.map((q) => q.qNumber);
+    let revealedRows = [];
+    if (revealSplit) {
+      if (revealSplit.keep.length === 0) {
+        setChargeableCount(res, 0);
+        return sendJson(res, 409, {
+          ok: false,
+          code: 'answer_revealed',
+          revealed: revealSplit.revealed.map((q) => q.qNumber),
+          error: revealedLib.refusalMessage(revealSplit.revealed.map((q) => q.qNumber)),
+        });
+      }
+      revealedRows = revealSplit.revealed.map((q) => revealedLib.revealedRow(q, { acceptsV2 }));
+      const kept = new Set(revealSplit.keep.map((q) => q.qNumber));
+      questions.splice(0, questions.length, ...revealSplit.keep);
+      uploads.splice(0, uploads.length, ...uploads.filter((u) => kept.has(u.qNumber)));
+      if (!imageBase64 && uploads.length === 0 && !questions.some((q) => q.textAnswer.length > 0)) {
+        setChargeableCount(res, 0);
+        return sendJson(res, 409, {
+          ok: false,
+          code: 'answer_revealed',
+          revealed: revealSplit.revealed.map((q) => q.qNumber),
+          error: revealedLib.refusalMessage(revealSplit.revealed.map((q) => q.qNumber)),
+        });
+      }
+    }
+    const revealed = revealedRows.length > 0 ? { rows: revealedRows, order: questionOrder } : null;
+
     // ── GRADING-JOBS-1 J1 (owner ruling 7) · A BACKGROUND JOB, when — and only when — every
     // condition holds (controller decision D9): the client asked (`Prefer: respond-async`, or body
     // `async: true`); the switch GRADING_JOBS is on; the request was CLAIMED by idempotency (so it
@@ -1532,7 +1584,7 @@ function createCheckSolutionRoute(deps) {
             // 0-call job case replays stored replies, so it grades with the synchronous chunk plan.
             jobTiming: typeof deps.jobTimingFor === 'function' ? deps.jobTimingFor(questions.length) : timingLib.jobTiming(),
           })),
-          finish: (graded) => jobOutcome(graded, { worksheetId, acceptsV2, req, questions, slot: paperSlotOf(res) }),
+          finish: (graded) => jobOutcome(graded, { worksheetId, acceptsV2, req, questions, slot: paperSlotOf(res), revealed }),
         });
         if (job.ok) {
           // D12 · THE 202 CHARGES NOTHING: a chargeable count of 0 makes the fair-use `finish` hooks
@@ -1569,7 +1621,7 @@ function createCheckSolutionRoute(deps) {
       setChargeableCount(res, chargeableCount(graded.results));
       setUnreadableSummary(res, unreadableSummary(graded.results)); // TS-RECHECK-1
       // FREECHECK-ONEQ-1: an admitted free check was cut to its first question upstream (index.cjs); say so.
-      return sendJson(res, 200, { ...buildWorksheetBody(graded, { worksheetId, acceptsV2 }), ...freeCheckOneQuestion.fieldFor(payload), ...markPassField(req, graded, { worksheetId, questions, slot: paperSlotOf(res) }) });
+      return sendJson(res, 200, { ...buildWorksheetBody(graded, { worksheetId, acceptsV2, revealed }), ...freeCheckOneQuestion.fieldFor(payload), ...markPassField(req, graded, { worksheetId, questions, slot: paperSlotOf(res) }) });
     } catch (err) {
       console.error('[grade-worksheet]', err);
       return sendGradeFailure(sendJson, req, res, err, { ok: false, error: 'Failed to grade the worksheet. Please try again.' });
@@ -1586,8 +1638,10 @@ function createCheckSolutionRoute(deps) {
    * THE worksheet grade body — ONE builder for the synchronous 200 and a background job's `final`
    * (GRADING-JOBS-1 J1, D13: the job's final body is byte-identical to the synchronous one).
    */
-  function buildWorksheetBody(graded, { worksheetId, acceptsV2 }) {
-    const results = graded.results;
+  function buildWorksheetBody(graded, { worksheetId, acceptsV2, revealed = null }) {
+    // REVEAL-ANSWER-1: the revealed questions' final rows go back in the paper's order (in its total, never charged — the
+    // chargeable count and the unreadable summary were taken from the GRADED rows alone, before this).
+    const results = revealed ? revealedLib.mergeRevealedRows(graded.results, revealed.rows, revealed.order) : graded.results;
     // Honest totals: the graded subtotal is SEPARATE from the full paper total so a
     // question that was not marked never deflates a final mark presented as complete.
     // Legacy: "not marked" = couldNotRead (as before). v2: also an answer that does not
@@ -1645,7 +1699,7 @@ function createCheckSolutionRoute(deps) {
     return token ? { markPass: token } : {};
   }
 
-  function jobOutcome(graded, { worksheetId, acceptsV2, req = null, questions = null, slot = null }) {
+  function jobOutcome(graded, { worksheetId, acceptsV2, req = null, questions = null, slot = null, revealed = null }) {
     const asBytes = (body) => JSON.stringify(redactErrorDetails(body));
     if (!graded || graded.error || graded.gradingUnavailable) {
       if (graded && graded.error) console.error('[grade-worksheet job]', graded.error);
@@ -1653,7 +1707,7 @@ function createCheckSolutionRoute(deps) {
     }
     if (!graded.ok) return { body: asBytes(WORKSHEET_NOT_GRADED_BODY), graded: 0, model: graded.modelUsed || null };
     return {
-      body: asBytes({ ...buildWorksheetBody(graded, { worksheetId, acceptsV2 }), ...markPassField(req, graded, { worksheetId, questions, slot }) }),
+      body: asBytes({ ...buildWorksheetBody(graded, { worksheetId, acceptsV2, revealed }), ...markPassField(req, graded, { worksheetId, questions, slot }) }),
       graded: chargeableCount(graded.results),
       ...unreadableSummary(graded.results), // TS-RECHECK-1: { unreadable, total }
       model: graded.modelUsed || null,

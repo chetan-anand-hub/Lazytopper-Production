@@ -30,7 +30,7 @@ const crypto = require('crypto');
 const { textHash } = require('./markPass.cjs');
 
 const REVEAL_ANSWER_PATH = '/api/reveal-answer';
-const COLLECTION = 'revealedAnswers';
+const REVEALED_ANSWERS_COLLECTION = 'revealedAnswers';
 const DISABLED_ENV = 'REVEAL_ANSWER_DISABLED';
 const MAX_BODY_BYTES = 256 * 1024;
 const MAX_QUESTIONS_PER_CALL = 60;
@@ -200,7 +200,9 @@ function readBoundedJson(req, maxBytes) {
 }
 
 function createRevealedAnswers(deps = {}) {
-  const { sendJson, verifiedCaller } = deps;
+  const { sendJson } = deps;
+  // index.cjs builds the verifier after this service, so it may be handed over as a getter.
+  const callerOf = () => (typeof deps.verifiedCaller === 'function' ? deps.verifiedCaller() : deps.verifiedCaller) || null;
   const env = deps.env || process.env;
   const now = typeof deps.now === 'function' ? deps.now : () => Date.now();
   const db = () => (typeof deps.adminFirestore === 'function' ? deps.adminFirestore() : deps.adminFirestore) || null;
@@ -221,7 +223,7 @@ function createRevealedAnswers(deps = {}) {
   async function readEntry(uid, paperKey) {
     const store = db();
     if (!store || !uid || !paperKey) return null;
-    const snap = await store.collection(COLLECTION).doc(uid).get();
+    const snap = await store.collection(REVEALED_ANSWERS_COLLECTION).doc(uid).get();
     const papers = snap && snap.exists ? (snap.data() || {}).papers || {} : {};
     const entry = papers[paperField(paperKey)];
     return entry && entry.k === paperKey ? entry : null;
@@ -232,6 +234,7 @@ function createRevealedAnswers(deps = {}) {
     try {
       if (isDisabled(env)) return sendJson(res, 409, { ok: false, code: 'reveal_disabled', error: 'Showing answers is switched off right now.' });
       const store = db();
+      const verifiedCaller = callerOf();
       if (!verifiedCaller || !store) return sendJson(res, 503, { ok: false, error: "We couldn't save that right now — please try again." });
       const verification = await verifiedCaller.resolveVerifiedCaller(req);
       const uid = verification && typeof verification.uid === 'string' ? verification.uid.trim() : '';
@@ -244,7 +247,7 @@ function createRevealedAnswers(deps = {}) {
       const checked = validateBody(read.body);
       if (!checked.ok) return sendJson(res, 400, { ok: false, error: checked.error });
 
-      const ref = store.collection(COLLECTION).doc(uid);
+      const ref = store.collection(REVEALED_ANSWERS_COLLECTION).doc(uid);
       const field = paperField(checked.paperKey);
       let saved = null;
       let full = false;
@@ -291,7 +294,7 @@ function createRevealedAnswers(deps = {}) {
 
 module.exports = {
   REVEAL_ANSWER_PATH,
-  COLLECTION,
+  REVEALED_ANSWERS_COLLECTION,
   DISABLED_ENV,
   VERIFIED_UID,
   REVEALED_NOTE,
