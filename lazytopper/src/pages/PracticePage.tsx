@@ -1,5 +1,9 @@
 // src/pages/PracticePage.tsx
 /* eslint-disable react-hooks/exhaustive-deps */
+import type { WorksheetGradeResponse, WorksheetQuestionGrade } from "../ai/aiClient";
+import { asRevealedRow, bankModelOf, isRevealAnswerDisabled, revealPick } from "../lib/revealAnswer";
+import { AWAITING_UPLOAD_NOTE, type RevealedModel } from "../lib/revealAnswerCopy";
+import { recordRevealOnServer } from "../services/revealAnswerClient";
 import { stripStepMarks } from "../lib/marks/objectiveSteps";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
@@ -656,6 +660,40 @@ import {
   type FreshnessIndex,
 } from "../lib/practice/servedHistory";
 /** #1330 review — the longest a first draw waits for the cloud served history (then: device copy). */
+
+/* REVEAL-ANSWER-1 (coordinator ruling 10 Dec 2026) — Quick Practice's "I didn't answer this — show the answer". */
+/** The set's entries with each revealed question's outcome replaced by its reveal (Not attempted · 0, the answer kept). PURE. */
+function withQpReveals(entries: QuickPracticeEntry[], byId: Record<string, RevealedModel | null>): QuickPracticeEntry[] {
+  if (Object.keys(byId).length === 0) return entries;
+  return entries.map((e) => {
+    const id = String(e.questionId);
+    if (!(id in byId)) return e;
+    const { graded: _g, mcq: _m, notGraded: _n, notGradedReason: _r, pickedOption: _p, ...keep } = e;
+    return { ...keep, revealed: { model: byId[id] } };
+  });
+}
+
+/** The questions of a set the scorecard can offer the reveal on (a written question with nothing checked, or one the grader did not
+ *  mark) and the ones already revealed, as result rows numbered by their place in the set. PURE. */
+function qpRevealView(
+  displayed: ReadonlyArray<{ id: unknown; marks?: number; options?: ReadonlyArray<unknown> | null }>,
+  entries: ReadonlyArray<QuickPracticeEntry>,
+  byId: Record<string, RevealedModel | null>,
+): WorksheetGradeResponse {
+  const results: WorksheetQuestionGrade[] = [];
+  displayed.forEach((q, i) => {
+    const id = String(q.id);
+    const qNumber = i + 1;
+    const totalMarks = Number(q.marks) || 0;
+    const e = entries[i];
+    const written = !(Array.isArray(q.options) && q.options.length >= 2);
+    if (id in byId) results.push(asRevealedRow({ qNumber, couldNotRead: true, totalMarks } as WorksheetQuestionGrade, byId[id]));
+    else if (e?.notGraded && !e.graded) results.push({ qNumber, couldNotRead: true, totalMarks, note: "Not marked." } as WorksheetQuestionGrade);
+    else if (written && !e?.graded && !e?.mcq) results.push({ qNumber, couldNotRead: true, totalMarks, note: AWAITING_UPLOAD_NOTE } as WorksheetQuestionGrade);
+  });
+  return { ok: true, results, totalQuestions: results.length, gradedCount: 0, pendingCount: results.length, gradedMarksAwarded: 0, gradedMarksTotal: 0, worksheetTotalMarks: 0 };
+}
+
 const CLOUD_FRESHNESS_WAIT_MS = 1500;
 import { inferBoardPatternFromQuestion } from "../data/practiceSetGenerator";
 import { resolveCanonicalSlug } from "../data/syllabus/canonicalTopicSlug";
@@ -711,6 +749,7 @@ import {
   aggregateFourType,
   aggregateMarksLost,
   quickPracticeGradedScorecardVariant,
+  withRevealAnswer,
   quickPracticeScorecardVariant,
   reopenedQuickPracticeScorecardVariant,
   singleChapterPracticeTarget,
@@ -1620,6 +1659,11 @@ const PracticePage: React.FC<{ overlay?: PracticeOverlayProps; arrivalKey?: stri
   const [savedAnswers, setSavedAnswers] = useState<Record<string, SolutionCheckerSavedWorking>>({});
   /** The result of THE one batched call. Null until the student confirms. */
   const [batchResult, setBatchResult] = useState<QuickPracticeBatchResult | null>(null);
+  // REVEAL-ANSWER-1 (coordinator ruling 10 Dec 2026) — the questions of THIS set the student gave up with "I didn't answer this —
+  // show the answer" (question id -> the answer shown), keyed by the set so a fresh set starts with none.
+  const [qpRevealed, setQpRevealed] = useState<{ key: string; byId: Record<string, RevealedModel | null> }>({ key: "", byId: {} });
+  const [qpRevealBusy, setQpRevealBusy] = useState(false);
+  const [qpRevealError, setQpRevealError] = useState<string | null>(null);
   const [batchGrading, setBatchGrading] = useState<boolean>(false);
   /** GRADE-RESULT-COPY-1 - the batch call's transport stage; only a retry changes the button text. */
   const [batchStage, setBatchStage] = useState<GradingStage | null>(null);
@@ -3241,12 +3285,18 @@ const packTopicKey = useMemo(() => {
 
   /** \u2605\u2605 INCLUSION IS BY WORKING, NEVER BY TYPE \u2014 and the decision is the SERVICE's, not
    *  this page's. `selectQuickPracticeBatch` inspects only what the student produced. */
-  const batchSelection = useMemo(() => selectQuickPracticeBatch(sessionAnswers), [sessionAnswers]);
+  const qpSetKey4Reveal = `${filterSignature}::${sessionIdentityAt}::${freshSetNonce}`;
+  const revealedById = useMemo(() => (qpRevealed.key === qpSetKey4Reveal ? qpRevealed.byId : {}), [qpRevealed, qpSetKey4Reveal]);
+  /** REVEAL-ANSWER-1 — a revealed question is never sent for grading again (the server refuses it too). */
+  const batchSelection = useMemo(
+    () => selectQuickPracticeBatch(sessionAnswers.filter((a) => !(String(a.questionId) in revealedById))),
+    [sessionAnswers, revealedById],
+  );
   /** Displayed labels for the questions with nothing saved at all \u2014 named at the
    *  confirmation step so a student can go back rather than pay for a second call. */
   const unansweredLabels = useMemo(
-    () => batchSelection.skipped.map((a) => `Q${a.qNumber}`),
-    [batchSelection.skipped],
+    () => batchSelection.skipped.filter((a) => !(String(a.questionId) in revealedById)).map((a) => `Q${a.qNumber}`),
+    [batchSelection.skipped, revealedById],
   );
   /** ★ The SAME naming shape as `unansweredLabels`, deliberately — a student who is
    *  over the photo cap is told WHICH questions were held back, not a count. */
@@ -3389,7 +3439,7 @@ const packTopicKey = useMemo(() => {
    *  from the record's results exactly like an unanswered question (never a fabricated 0). */
   const scoredBatchEntries = useMemo<QuickPracticeEntry[] | null>(() => {
     if (!batchResult) return null;
-    return batchResult.entries.map((e) => {
+    return withQpReveals(batchResult.entries.map((e) => {
       const id = String(e.questionId);
       // QP-NO-REVIEW-GRADE-1 — no review WORKING is ever graded (it is never sent), so only a review
       // PICK is stripped here; a graded entry is always working as it stood at Finish.
@@ -3400,8 +3450,8 @@ const packTopicKey = useMemo(() => {
         delete next.pickedOption; // FOLLOWUPS-1 C1 — a review pick is never stored either
       }
       return next;
-    });
-  }, [batchResult, reviewMcqIds]);
+    }), revealedById);
+  }, [batchResult, reviewMcqIds, revealedById]);
 
   const handleSaveAnswer = useCallback((qId: string, working: SolutionCheckerSavedWorking) => {
     setSavedAnswers((prev) => ({ ...prev, [qId]: working }));
@@ -3583,7 +3633,8 @@ const packTopicKey = useMemo(() => {
     // failed grade still writes today's MCQ-only record; a successful RETRY must then be
     // allowed to write again (same idempotent doc id, now with the graded marks) instead
     // of being latched out by the failure. A second failure repeats no write.
-    const identityKey = `${filterSignature}::${displayed.map((q) => String(q.id)).join(",")}::${batchResult?.outcome ?? "none"}`;
+    // REVEAL-ANSWER-1: a reveal changes the set's result, so it re-writes the SAME record (the latch carries the revealed ids).
+    const identityKey = `${filterSignature}::${displayed.map((q) => String(q.id)).join(",")}::${batchResult?.outcome ?? "none"}::rv${Object.keys(revealedById).sort().join("|")}`;
     if (recordedSessionRef.current === identityKey) return;
     recordedSessionRef.current = identityKey;
 
@@ -3618,6 +3669,8 @@ const packTopicKey = useMemo(() => {
             ...(mcqResults[qId] && !reviewMcqIds[qId] ? { mcq: mcqResults[qId] } : {}),
             // FOLLOWUPS-1 C1 — the pick's option text, STORED ONLY (never a review pick).
             ...(!reviewMcqIds[qId] && pickById.get(qId) ? { pickedOption: pickById.get(qId)! } : {}),
+            // REVEAL-ANSWER-1 — a question the student gave up: its final 0, with the answer shown.
+            ...(qId in revealedById ? { revealed: { model: revealedById[qId] } } : {}),
           };
         });
 
@@ -3656,7 +3709,7 @@ const packTopicKey = useMemo(() => {
     authUserForJourney, topicLabel, subjectKey, canonicalTopicKey, topicParam,
     filterSignature, sessionIdentityAt, isMultiTopic, isFullSubject, multiTopics,
     batchResult, batchSelection.batch.length, scoredBatchEntries, reviewSavedIds, reviewMcqIds,
-    sessionAnswers, qpGate.status, navState.source,
+    sessionAnswers, qpGate.status, navState.source, revealedById,
   ]);
 
   // ── START-HERE-1 ────────────────────────────────────────────────────────────────────
@@ -3888,6 +3941,45 @@ const packTopicKey = useMemo(() => {
 
   /** The outcomes the record holds right now, one per displayed question — the same derivation
    *  (and the same review-mode exclusions) as the record effect above. */
+  // REVEAL-ANSWER-1 — record on the server FIRST (the set's own grading id), then the questions are given up in this set; the
+  // set's record is re-written by the save effect below (its latch carries the revealed ids). Signed-in students only.
+  const canRevealQp = !!authUserForJourney?.uid && !authUserForJourney.isLocalSession && !isRevealAnswerDisabled();
+  const revealQp = useCallback(
+    async (view: WorksheetGradeResponse, indexes: number[]) => {
+      if (!canRevealQp || qpRevealBusy) return;
+      const displayed = committedPoolSelection.displayed;
+      const picked = revealPick(view, indexes, displayed.map((q, i) => ({ qNumber: i + 1, questionText: q.questionText })));
+      if (!picked) return;
+      setQpRevealBusy(true);
+      setQpRevealError(null);
+      try {
+        const server = await recordRevealOnServer({ worksheetId: quickPracticeBatchId(filterSignature, sessionIdentityAt), questions: picked.questions });
+        if (!server.ok) {
+          setQpRevealError(server.message);
+          return;
+        }
+        const add: Record<string, RevealedModel | null> = {};
+        for (const pq of picked.questions) {
+          const q = displayed[pq.qNumber - 1];
+          if (q) add[String(q.id)] = bankModelOf(q);
+        }
+        setQpRevealed((prev) => ({ key: qpSetKey4Reveal, byId: { ...(prev.key === qpSetKey4Reveal ? prev.byId : {}), ...add } }));
+      } finally {
+        setQpRevealBusy(false);
+      }
+    },
+    [canRevealQp, qpRevealBusy, committedPoolSelection.displayed, filterSignature, sessionIdentityAt, qpSetKey4Reveal],
+  );
+  const withQpRevealBlock = (variant: ScorecardVariant, entries: QuickPracticeEntry[]): ScorecardVariant => {
+    const view = qpRevealView(committedPoolSelection.displayed, entries, revealedById);
+    return withRevealAnswer(variant, view, {
+      onReveal: canRevealQp ? (i: number) => void revealQp(view, [i]) : null,
+      onRevealAll: canRevealQp ? (ix: number[]) => void revealQp(view, ix) : null,
+      busy: qpRevealBusy,
+      error: qpRevealError,
+    });
+  };
+
   const liveEntriesSoFar = useMemo<QuickPracticeEntry[]>(() => {
     if (scoredBatchEntries) return scoredBatchEntries;
     const pickById = new Map(
@@ -3903,9 +3995,10 @@ const packTopicKey = useMemo(() => {
         ...(gradedResults[qId] && !reviewSavedIds[qId] ? { graded: gradedResults[qId] } : {}),
         ...(mcqResults[qId] && !reviewMcqIds[qId] ? { mcq: mcqResults[qId] } : {}),
         ...(!reviewMcqIds[qId] && pickById.get(qId) ? { pickedOption: pickById.get(qId)! } : {}),
+        ...(qId in revealedById ? { revealed: { model: revealedById[qId] } } : {}),
       };
     });
-  }, [scoredBatchEntries, sessionAnswers, committedPoolSelection.displayed, gradedResults, mcqResults, reviewSavedIds, reviewMcqIds]);
+  }, [scoredBatchEntries, sessionAnswers, committedPoolSelection.displayed, gradedResults, mcqResults, reviewSavedIds, reviewMcqIds, revealedById]);
 
   /** Written questions with no check yet. An answer already graded in review mode is not waiting. */
   const pendingWrittenNow = useMemo(
@@ -4912,7 +5005,7 @@ const packTopicKey = useMemo(() => {
         limitKey={{ kind: "quick-practice", resultKey: qpSetKey }} // LIMITS-1 PR-2 — Quick Practice (graded batch)
         pdfProgress={qpPdf.progress} // PDF-FEEDBACK-1
         pdfError={qpPdf.error}
-        variant={withGuideTarget(gradedVariant, qpGuideTarget)}
+        variant={withQpRevealBlock(withGuideTarget(gradedVariant, qpGuideTarget), scoredBatchEntries ?? withQpReveals(batchResult.entries, revealedById))}
         onClose={closeScorecard}
         // QP-UPLOAD-LATER — written questions with nothing checked can be uploaded later.
         belowScore={uploadLaterBlock ?? undefined}
@@ -5143,7 +5236,7 @@ const packTopicKey = useMemo(() => {
       limitKey={{ kind: "quick-practice", resultKey: qpSetKey }} // LIMITS-1 PR-2 — Quick Practice (taps only)
       pdfProgress={qpPdf.progress} // PDF-FEEDBACK-1
       pdfError={qpPdf.error}
-      variant={tapOnlyVariant}
+      variant={withQpRevealBlock(tapOnlyVariant, liveEntriesSoFar)}
       onClose={closeScorecard}
       hideShare={isGuest} // SHARE-SCORE-1 — no "Share my score" on a signed-out guest's scorecard
       // QP-UPLOAD-LATER — the guest card (unchanged) plus the "Upload later" block when written
