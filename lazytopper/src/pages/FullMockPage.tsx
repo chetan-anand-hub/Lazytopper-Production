@@ -2145,19 +2145,19 @@ export default function FullMockPage() {
                   </div>
                   <h1 className="lt-ct__fr" data-testid="fm-title">{paperName ?? `${subject} · Mock`}</h1>
                 </div>
-                <button type="button" className="lt-fm__hctl" onClick={() => setPanelOpen(true)}>
+                <button type="button" className="lt-fm__hctl lt-sesbtn" data-testid="fm-history-button" onClick={() => setPanelOpen(true)}>
                   <span>Your mocks</span>
-                  <span className="lt-fm__hctl-cnt">· {mockRecords.length}</span>
+                  <span className="lt-fm__hctl-cnt lt-sesbtn__cnt">· {mockRecords.length}</span>
                   {/* TS-NAV-2: "Your mocks · 2 · 1 awaiting" - not "· 21 awaiting". */}
                   {awaitingCount > 0 && !tsNav2Off && (
-                    <span className="lt-fm__hctl-cnt" data-testid="fm-hctl-sep">
+                    <span className="lt-fm__hctl-cnt lt-sesbtn__cnt" data-testid="fm-hctl-sep">
                       {" "}·{" "}
                     </span>
                   )}
                   {awaitingCount > 0 && (
-                    <span className="lt-fm__hctl-await">{awaitingCount} awaiting</span>
+                    <span className="lt-fm__hctl-await lt-sesbtn__await">{awaitingCount} awaiting</span>
                   )}
-                  <span className="lt-fm__hctl-caret">⌄</span>
+                  <span className="lt-fm__hctl-caret lt-sesbtn__caret" aria-hidden="true">⌄</span>
                 </button>
               </div>
 
