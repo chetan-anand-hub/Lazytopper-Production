@@ -1,4 +1,9 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { getSurfaceHistory } from "../../services/progressStore";
+import { getSessionPerQuestion } from "../../services/sessionRecords";
+import { StandaloneRevealAnswerBlock } from "../results/RevealAnswerBlock";
+import { awaitingUploadResponse, isRevealAnswerDisabled, revealableRows } from "../../lib/revealAnswer";
+import { isAwaitingUploadRow, isRevealedRow } from "../../lib/revealAnswerCopy";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import type { PersistedWorksheet } from "../../services/worksheetSessionStore";
@@ -15,6 +20,7 @@ import {
   withGuideTarget,
   withMarkOnPhoto,
   withRevealAnswer,
+  type ScorecardVariant,
   withPaperTutorAsks,
   worksheetScorecardVariant,
   type ScorecardTutorAsk,
@@ -420,6 +426,66 @@ export default function WorksheetGradePanel({
     [response, canReveal, revealBusy, user, ws],
   );
 
+  // REVEAL-ANSWER-1 (coordinator ruling 10 Dec 2026) — a worksheet downloaded and never uploaded ("⏳ Awaiting sheet"): before any
+  // grade, each question (or all of them) can be given up. The reveals live in the record's per-question payload (restored here
+  // on any device) until the rest is uploaded or revealed; once nothing is left waiting the worksheet is final (a grade).
+  const [pendingReveal, setPendingReveal] = useState<WorksheetGradeResponse | null>(null);
+  const [pendingRevealOpen, setPendingRevealOpen] = useState(false);
+  const awaitingRecord = useMemo(
+    () => (user?.uid && !user.isLocalSession
+      ? getSurfaceHistory("worksheet", user.uid).find((r) => r.worksheetId === ws.worksheetId && (r.status === "pending-upload" || r.status === "partial")) ?? null
+      : null),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [user?.uid, user?.isLocalSession, ws.worksheetId, pendingReveal],
+  );
+  useEffect(() => {
+    setPendingReveal(null);
+    setPendingRevealOpen(false);
+    if (!awaitingRecord || awaitingRecord.status !== "partial" || !user?.uid) return;
+    let live = true;
+    void getSessionPerQuestion(user.uid, awaitingRecord.perQuestionRef)
+      .then((payload) => {
+        const r = payload?.response;
+        if (live && r && r.results.some((x) => isRevealedRow(x)) && r.results.some((x) => isAwaitingUploadRow(x))) setPendingReveal(r);
+      })
+      .catch(() => undefined);
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ws.worksheetId, awaitingRecord?.id]);
+  const pendingBase = useMemo(
+    () => pendingReveal ?? awaitingUploadResponse(ws.worksheetId, ws.questions, ws.totalMarks),
+    [pendingReveal, ws],
+  );
+  const canRevealPending = !response && !!awaitingRecord && !!user?.uid && !user?.isLocalSession;
+  const revealPending = useCallback(
+    async (indexes: number | number[]) => {
+      if (!canRevealPending || revealBusy) return;
+      setRevealBusy(true);
+      setRevealError(null);
+      try {
+        const out = await revealWorksheetQuestion({ user, worksheet: ws, response: pendingBase, index: indexes });
+        if (out.kind === "failed") {
+          setRevealError(out.message);
+          return;
+        }
+        if (out.response.results.some((r) => isAwaitingUploadRow(r))) {
+          setPendingReveal(out.response);
+        } else {
+          // Nothing left waiting: the worksheet is final — shown as its grade (saved to the device cache by the service).
+          setPendingReveal(null);
+          setOutcome({ response: out.response, miOutcomes: [], ...(out.sessionCode ? { sessionCode: out.sessionCode, sessionName: out.sessionName } : {}) });
+          setFromCache(true);
+          setScorecardOpen(true);
+        }
+      } finally {
+        setRevealBusy(false);
+      }
+    },
+    [canRevealPending, revealBusy, user, ws, pendingBase],
+  );
+
   const miBanner = useMemo(() => miBannerFrom(outcome), [outcome]);
 
   // Worksheet nomenclature (name + code) for this worksheet (§A7). PR-1 makes the
@@ -649,6 +715,28 @@ export default function WorksheetGradePanel({
         onChange={handleFile}
         className="lt-wg__file"
       />
+
+      {/* REVEAL-ANSWER-1 (coordinator ruling 10 Dec 2026) — never going to upload some answers? See them (asks first). */}
+      {canRevealPending && !isRevealAnswerDisabled() && (revealableRows(pendingBase).length > 0 || pendingBase.results.some((r) => isRevealedRow(r))) && (
+        <div className="lt-wg__reveal" data-testid="wg-reveal-entry">
+          {!pendingRevealOpen ? (
+            <button type="button" className="lt-wg__drop" data-testid="wg-reveal-open" onClick={() => setPendingRevealOpen(true)}>
+              <span className="lt-wg__dropt">Didn&rsquo;t answer some questions? See the answers</span>
+              <span className="lt-wg__dropd">They then count as Not attempted · 0 — and can&rsquo;t be uploaded afterwards.</span>
+            </button>
+          ) : (
+            (() => {
+              const v = withRevealAnswer({ surface: "worksheet" } as unknown as ScorecardVariant, pendingBase, {
+                onReveal: (i: number) => void revealPending(i),
+                onRevealAll: (ix: number[]) => void revealPending(ix),
+                busy: revealBusy,
+                error: revealError,
+              });
+              return v.revealAnswer ? <StandaloneRevealAnswerBlock block={v.revealAnswer} /> : null;
+            })()
+          )}
+        </div>
+      )}
 
       {/* ── Upload + grade controls (hidden once results show) ── */}
       {!response && (

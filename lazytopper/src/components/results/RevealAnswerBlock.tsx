@@ -22,6 +22,40 @@ import type { ScorecardRevealAnswer } from "./scorecardVariants";
 
 const marks = (n: number) => `${n} mark${n === 1 ? "" : "s"}`;
 
+/** Outside the scorecard (a Worksheet nothing was uploaded for), the block brings its own navy card and the scorecard's classes. */
+const STANDALONE_CSS = `
+.lt-rvs { background: #14233a; border-radius: 14px; padding: 14px; margin-top: 16px; }
+.lt-rvs .lt-sc__nfna { background: rgba(255,255,255,0.06); border-left: 3px solid #8294ad; border-radius: 8px; padding: 11px 15px; font-size: 12.5px; color: #cfd7e2; line-height: 1.55; }
+.lt-rvs .lt-sc__nfna b { color: #e3e9f1; }
+.lt-rvs .lt-sc__nfna-btn { display: block; min-height: 44px; margin-top: 10px; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.28); background: transparent; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; }
+.lt-rvs .lt-sc__mop-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.lt-rvs .lt-sc__rv-btn { display: inline-block; text-align: left; }
+.lt-rvs .lt-sc__rv-all { display: block; margin-top: 12px; border-color: rgba(232,183,101,0.6); }
+.lt-rvs .lt-sc__rv-btn:disabled, .lt-rvs .lt-sc__rv-yes:disabled { opacity: 0.6; cursor: default; }
+.lt-rvs .lt-sc__rv-ask { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: rgba(232,183,101,0.12); border-left: 3px solid #e8b765; color: #f6dcab; }
+.lt-rvs .lt-sc__rv-ask p { margin: 0; }
+.lt-rvs .lt-sc__rv-yes { display: inline-block; background: #3daa6e; border-color: #3daa6e; }
+.lt-rvs .lt-sc__rv-err { margin: 10px 0 0; color: #f2d3d8; }
+.lt-rvs .lt-sc__rv-ans { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.1); }
+.lt-rvs .lt-sc__rv-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.lt-rvs .lt-sc__rv-mk { color: #9fb0c6; font-weight: 600; }
+.lt-rvs .lt-sc__rv-opts { margin: 8px 0 0; padding-left: 0; list-style: none; }
+.lt-rvs .lt-sc__rv-key { color: #cfeedd; font-weight: 700; }
+.lt-rvs .lt-sc__rv-lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #9fb0c6; margin: 8px 0 4px; }
+.lt-rvs .lt-sc__rv-step { margin: 3px 0; color: #e3e9f1; overflow-wrap: anywhere; }
+.lt-rvs .lt-sc__rv-final { margin-top: 6px; color: #cfeedd; font-weight: 600; }
+.lt-rvs .lt-sc__rv-note { margin-top: 6px; font-size: 11.5px; color: #9fb0c6; }
+`;
+
+export function StandaloneRevealAnswerBlock({ block }: { block: ScorecardRevealAnswer }) {
+  return (
+    <div className="lt-rvs" data-testid="reveal-standalone">
+      <style>{STANDALONE_CSS}</style>
+      <RevealAnswerBlock block={block} />
+    </div>
+  );
+}
+
 export default function RevealAnswerBlock({ block }: { block: ScorecardRevealAnswer }) {
   // The question being confirmed (its index), or "all" for the paper-level choice.
   const [asking, setAsking] = useState<number | "all" | null>(null);

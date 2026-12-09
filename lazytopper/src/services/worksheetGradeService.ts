@@ -37,7 +37,7 @@ import { recordMistake, type RecordMistakeOutcome } from "./mistakeIntelligence"
 import { isGradedQuestion, v2GradeFields, withEffectiveCounts } from "../lib/mistakeDisplay";
 import { conceptForBankQuestionId } from "./mistakeConcept";
 import { applyReveal, bankModelOf, revealPick, withRevealedModels } from "../lib/revealAnswer";
-import { REVEAL_FAILED_COPY } from "../lib/revealAnswerCopy";
+import { REVEAL_FAILED_COPY, isAwaitingUploadRow } from "../lib/revealAnswerCopy";
 import { recordRevealOnServer } from "./revealAnswerClient";
 import { adoptBankMark } from "./markOnPhoto";
 import { recordAttempt } from "./practiceInsights";
@@ -377,7 +377,9 @@ export async function revealWorksheetQuestion(args: {
   if (!server.ok) return { kind: "failed", message: server.message };
   // A worksheet nothing was uploaded for gets its section / type stamps like a graded one (the scorecard's lenses).
   const merged = stampFromPaper(applyReveal(response, picked.indexes, (r) => bankModelOf(worksheet.questions.find((x) => x.qNumber === r.qNumber))), worksheet.questions, { blueprintFallback: true });
-  saveWorksheetGrade(worksheet.worksheetId, merged);
+  // The device's grade cache holds a GRADE: a worksheet with questions still waiting for their upload is not one yet (its reveals
+  // live in the record's per-question payload until the rest is uploaded or revealed).
+  if (!merged.results.some((r) => isAwaitingUploadRow(r))) saveWorksheetGrade(worksheet.worksheetId, merged);
   let sessionCode: string | undefined;
   let sessionName: string | undefined;
   try {
