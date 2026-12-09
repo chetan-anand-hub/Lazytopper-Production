@@ -20,14 +20,25 @@
  * at: ms } }. Erased with the account and included in the export (studentDataMap.ts "revealedAnswers").
  *
  * IDENTITY. A paper is its `worksheetId` (the SAME id every grade of that paper sends; an Answer Checker mark's
- * `ci:<code>:mark:<row>` id belongs to paper `ci:<code>`). A question matches a revealed one by its NUMBER on that paper or by
- * its TEXT (sha256 of the trimmed text, the markPass.cjs hash), so renumbering a question does not get it marked.
+ * `ci:<code>:mark:<row>` id belongs to paper `ci:<code>`). Each revealed question is stored as a (number, text-hash) PAIR.
+ * REVIEW B1: an Answer Checker paper can carry two DIFFERENT questions under the same printed number (detect keeps both), so
+ * when the request carries text it matches by TEXT ONLY (any number — renumbering never gets it marked); the number alone
+ * decides only when either side has no text.
  *
  * KILL SWITCH: REVEAL_ANSWER_DISABLED=1 — the route answers 409 `reveal_disabled` and the grade routes look nothing up (today's
  * behaviour). FAIL-OPEN on a store read error: a grade is never blocked because Firestore hiccuped (logged).
  */
 const crypto = require('crypto');
-const { textHash } = require('./markPass.cjs');
+
+/** The canonical question text (fullMockCustom.cjs canonicalQuestionText: NFC, whitespace runs collapsed, trimmed). */
+function canonicalText(text) {
+  return String(text == null ? '' : text).normalize('NFC').replace(/\s+/g, ' ').trim();
+}
+/** The short hash a reveal binds a question's TEXT to (renumbering never gets it marked). '' for no text. */
+function textHash(text) {
+  const t = canonicalText(text);
+  return t ? crypto.createHash('sha256').update(t, 'utf8').digest('hex').slice(0, 16) : '';
+}
 
 const REVEAL_ANSWER_PATH = '/api/reveal-answer';
 const REVEALED_ANSWERS_COLLECTION = 'revealedAnswers';
@@ -36,6 +47,12 @@ const MAX_BODY_BYTES = 256 * 1024;
 const MAX_QUESTIONS_PER_CALL = 60;
 const MAX_QUESTIONS_PER_PAPER = 200;
 const MAX_PAPERS = 3000;
+/** The store is ONE Firestore document per student (1 MiB limit): a write that would pass this is refused honestly. */
+const MAX_DOC_BYTES = 900 * 1024;
+/** A grade never waits longer than this for the store (then it grades as before — fail open, counted). */
+const LOOKUP_TIMEOUT_MS = 1500;
+const WARM = Symbol.for('lazytopper.revealedAnswers.warm');
+const GRADE_PATHS = new Set(['/api/grade-worksheet', '/api/check-solution']);
 const PAPER_KEY_RE = /^[A-Za-z0-9][A-Za-z0-9:_.-]{0,159}$/;
 const MAX_CALLS_PER_WINDOW = 60;
 const CALL_WINDOW_MS = 10 * 60 * 1000;
@@ -84,37 +101,58 @@ function validateBody(body) {
   return { ok: true, paperKey, items };
 }
 
+/** The (number, text-hash) pairs of an entry — legacy entries (numbers and hashes kept apart) become number-only pairs plus
+ *  text-only pairs. PURE. */
+function pairsOf(entry) {
+  if (!entry) return [];
+  if (Array.isArray(entry.p)) return entry.p.filter((x) => Array.isArray(x) && Number.isInteger(x[0])).map((x) => [x[0], typeof x[1] === 'string' ? x[1] : '']);
+  const nums = Array.isArray(entry.q) ? entry.q.filter((n) => Number.isInteger(n)) : [];
+  const hashes = Array.isArray(entry.h) ? entry.h.filter((h) => typeof h === 'string' && h) : [];
+  return [...nums.map((n) => [n, '']), ...hashes.map((h) => [0, h])];
+}
+
 /** The entry of one paper, merged with `items`. PURE. */
 function mergeEntry(entry, paperKey, items, nowMs) {
-  const q = new Set(Array.isArray(entry && entry.q) ? entry.q.filter((n) => Number.isInteger(n)) : []);
-  const h = new Set(Array.isArray(entry && entry.h) ? entry.h.filter((s) => typeof s === 'string' && s) : []);
+  const pairs = pairsOf(entry);
+  const key = (x) => `${x[0]}|${x[1]}`;
+  const seen = new Set(pairs.map(key));
   for (const it of items) {
-    q.add(it.q);
-    if (it.h) h.add(it.h);
+    const pair = [it.q, it.h || ''];
+    if (!seen.has(key(pair))) {
+      pairs.push(pair);
+      seen.add(key(pair));
+    }
   }
+  const kept = pairs.slice(0, MAX_QUESTIONS_PER_PAPER);
   return {
     k: paperKey,
-    q: [...q].sort((a, b) => a - b).slice(0, MAX_QUESTIONS_PER_PAPER),
-    h: [...h].slice(0, MAX_QUESTIONS_PER_PAPER),
+    p: kept,
+    q: [...new Set(kept.map((x) => x[0]).filter((n) => n > 0))].sort((a, b) => a - b),
     at: nowMs,
   };
 }
 
 /**
- * Which of `questions` were revealed on this paper (entry = the stored one, or null). A question matches by its number or by
- * its text. PURE. Returns { revealed, keep } — both in the order given.
+ * Which of `questions` were revealed on this paper (entry = the stored one, or null). PURE. Returns { revealed, keep } — both in
+ * the order given. REVIEW B1 — the rule:
+ *   - the question's text hashes to a stored pair's hash (any number) -> revealed;
+ *   - else, with text, the number counts ONLY through a stored pair that has NO text (it was revealed without one);
+ *   - a question sent with no text matches any stored pair of its number.
+ * So a second, different question printed with the same number is never refused for the first one's reveal.
  */
 function partitionQuestions(entry, questions) {
   const list = Array.isArray(questions) ? questions : [];
-  if (!entry) return { revealed: [], keep: list.slice() };
-  const nums = new Set(Array.isArray(entry.q) ? entry.q : []);
-  const hashes = new Set(Array.isArray(entry.h) ? entry.h : []);
+  const pairs = pairsOf(entry);
+  if (pairs.length === 0) return { revealed: [], keep: list.slice() };
+  const hashes = new Set(pairs.map((x) => x[1]).filter(Boolean));
+  const textless = new Set(pairs.filter((x) => !x[1]).map((x) => x[0]));
+  const anyByNumber = new Set(pairs.map((x) => x[0]));
   const revealed = [];
   const keep = [];
   for (const q of list) {
     const n = Number(q && q.qNumber);
-    const text = String((q && q.questionText) || '').trim();
-    const hit = nums.has(n) || (text !== '' && hashes.has(textHash(text)));
+    const h = textHash(q && q.questionText);
+    const hit = h ? hashes.has(h) || textless.has(n) : anyByNumber.has(n);
     (hit ? revealed : keep).push(q);
   }
   return { revealed, keep };
@@ -145,19 +183,25 @@ function revealedRow(q, { acceptsV2 = false } = {}) {
   return out;
 }
 
-/** `results` with the revealed rows put back in the order of the request's questions. PURE. */
-function mergeRevealedRows(results, revealedRows, order) {
-  const all = [...(Array.isArray(results) ? results : []), ...(Array.isArray(revealedRows) ? revealedRows : [])];
-  if (!Array.isArray(revealedRows) || revealedRows.length === 0) return Array.isArray(results) ? results : [];
-  const rank = new Map((Array.isArray(order) ? order : []).map((n, i) => [n, i]));
-  return all
-    .map((r, i) => ({ r, i }))
-    .sort((a, b) => {
-      const ra = rank.has(a.r.qNumber) ? rank.get(a.r.qNumber) : Number.MAX_SAFE_INTEGER;
-      const rb = rank.has(b.r.qNumber) ? rank.get(b.r.qNumber) : Number.MAX_SAFE_INTEGER;
-      return ra - rb || a.i - b.i;
-    })
-    .map((x) => x.r);
+/**
+ * `results` (the graded rows, in the order of the kept questions) with the revealed rows put back at their place in the request:
+ * `mask[i]` is true where the i-th question SENT was revealed (revealed rows in that same order). Positional, so two questions
+ * printed with the same number keep their own places (REVIEW B1). PURE.
+ */
+function mergeRevealedRows(results, revealedRows, mask) {
+  const graded = Array.isArray(results) ? results : [];
+  const rows = Array.isArray(revealedRows) ? revealedRows : [];
+  if (rows.length === 0 || !Array.isArray(mask)) return graded;
+  const out = [];
+  let g = 0;
+  let r = 0;
+  for (const isRevealed of mask) {
+    if (isRevealed && r < rows.length) out.push(rows[r++]);
+    else if (!isRevealed && g < graded.length) out.push(graded[g++]);
+  }
+  while (g < graded.length) out.push(graded[g++]);
+  while (r < rows.length) out.push(rows[r++]);
+  return out;
 }
 
 /** The honest refusal sentence for a grade whose every question was revealed. PURE. */
@@ -206,6 +250,13 @@ function createRevealedAnswers(deps = {}) {
   const env = deps.env || process.env;
   const now = typeof deps.now === 'function' ? deps.now : () => Date.now();
   const db = () => (typeof deps.adminFirestore === 'function' ? deps.adminFirestore() : deps.adminFirestore) || null;
+  const telemetry = deps.telemetry && typeof deps.telemetry.increment === 'function' ? deps.telemetry : null;
+  const emit = (event) => {
+    try {
+      if (telemetry) telemetry.increment(event);
+    } catch { /* telemetry never fails a request */ }
+  };
+  const timeoutMs = Number(deps.lookupTimeoutMs) > 0 ? Number(deps.lookupTimeoutMs) : LOOKUP_TIMEOUT_MS;
   const callsByUid = new Map();
 
   function overCap(uid, nowMs) {
@@ -219,12 +270,42 @@ function createRevealedAnswers(deps = {}) {
     return entry.count > MAX_CALLS_PER_WINDOW;
   }
 
-  /** The stored entry of one paper for one student, or null (none, no store). Throws on a read error. */
-  async function readEntry(uid, paperKey) {
+  /** Every paper of one student (the one document), within the lookup budget. Throws on a read error or a timeout. */
+  async function readPapers(uid) {
     const store = db();
-    if (!store || !uid || !paperKey) return null;
-    const snap = await store.collection(REVEALED_ANSWERS_COLLECTION).doc(uid).get();
-    const papers = snap && snap.exists ? (snap.data() || {}).papers || {} : {};
+    if (!store || !uid) return {};
+    let timer = null;
+    const timeout = new Promise((_, reject) => {
+      // Not unref'd: it is always cleared below, and it must fire even when nothing else keeps the process awake.
+      timer = setTimeout(() => reject(new Error('reveal lookup timed out')), timeoutMs);
+    });
+    try {
+      const snap = await Promise.race([store.collection(REVEALED_ANSWERS_COLLECTION).doc(uid).get(), timeout]);
+      return snap && snap.exists ? (snap.data() || {}).papers || {} : {};
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  /** REVIEW nit — the read STARTED EARLY (index.cjs, beside fairUse.warmTier): one document per student, so it needs no body. */
+  function warm(req, uid, reqPath) {
+    try {
+      if (isDisabled(env) || !req || typeof req !== 'object' || !uid || !GRADE_PATHS.has(reqPath) || req[WARM]) return;
+      const promise = readPapers(uid);
+      promise.catch(() => undefined); // read later; an unread rejection is never an unhandled one
+      Object.defineProperty(req, WARM, { value: { uid, promise }, configurable: true });
+    } catch { /* a warm-up never fails a request */ }
+  }
+
+  function papersFor(req, uid) {
+    const w = req && typeof req === 'object' ? req[WARM] : null;
+    return w && w.uid === uid ? w.promise : readPapers(uid);
+  }
+
+  /** The stored entry of one paper for one student, or null (none, no store). Throws on a read error or a timeout. */
+  async function readEntry(uid, paperKey, req = null) {
+    if (!uid || !paperKey) return null;
+    const papers = await papersFor(req, uid);
     const entry = papers[paperField(paperKey)];
     return entry && entry.k === paperKey ? entry : null;
   }
@@ -259,9 +340,19 @@ function createRevealedAnswers(deps = {}) {
           return;
         }
         saved = mergeEntry(papers[field] && papers[field].k === checked.paperKey ? papers[field] : null, checked.paperKey, checked.items, nowMs);
+        // REVIEW nit — byte-aware: the whole document stays well inside Firestore's 1 MiB.
+        if (Buffer.byteLength(JSON.stringify({ ...papers, [field]: saved }), 'utf8') > MAX_DOC_BYTES) {
+          full = true;
+          saved = null;
+          return;
+        }
         tx.set(ref, { papers: { [field]: saved }, updatedAt: nowMs }, { merge: true });
       });
-      if (full) return sendJson(res, 409, { ok: false, code: 'reveal_store_full', error: "We couldn't save that — please contact support." });
+      if (full) {
+        emit('reveal_answer.store_full');
+        return sendJson(res, 409, { ok: false, code: 'reveal_store_full', error: "We couldn't save that — your account has too many saved answers. Please write to support and we'll sort it out." });
+      }
+      emit('reveal_answer.recorded');
       return sendJson(res, 200, { ok: true, worksheetId: checked.paperKey, revealed: saved ? saved.q : checked.items.map((i) => i.q) });
     } catch (e) {
       console.warn('[reveal-answer] not recorded', e && e.message ? e.message : e);
@@ -279,17 +370,31 @@ function createRevealedAnswers(deps = {}) {
       const uid = req && typeof req[VERIFIED_UID] === 'string' ? req[VERIFIED_UID] : '';
       const paperKey = paperKeyOf(worksheetId);
       if (!uid || !paperKey) return null;
-      const entry = await readEntry(uid, paperKey);
+      const entry = await readEntry(uid, paperKey, req);
       if (!entry) return null;
       const split = partitionQuestions(entry, questions);
+      if (split.revealed.length > 0) emit('reveal_answer.refused_questions');
       return split.revealed.length > 0 ? split : null;
     } catch (e) {
+      emit('reveal_answer.lookup_failopen');
       console.warn('[reveal-answer] lookup failed; grading as before', e && e.message ? e.message : e);
       return null;
     }
   }
 
-  return { handleReveal, partitionForGrade, readEntry };
+  /** REVIEW nit — fair use counts only what will be graded: how many of a grade body's questions are revealed. Never throws. */
+  async function countRevealed(req, body) {
+    try {
+      if (!body || typeof body !== 'object' || !Array.isArray(body.questions)) return 0;
+      const qs = body.questions.map((q) => ({ qNumber: Number(q && q.qNumber) || 0, questionText: String((q && q.questionText) || '') }));
+      const split = await partitionForGrade(req, body.worksheetId, qs);
+      return split ? split.revealed.length : 0;
+    } catch {
+      return 0;
+    }
+  }
+
+  return { handleReveal, partitionForGrade, readEntry, warm, countRevealed };
 }
 
 module.exports = {
@@ -300,6 +405,11 @@ module.exports = {
   REVEALED_NOTE,
   MAX_BODY_BYTES,
   isDisabled,
+  canonicalText,
+  textHash,
+  pairsOf,
+  MAX_DOC_BYTES,
+  LOOKUP_TIMEOUT_MS,
   paperKeyOf,
   paperField,
   validateBody,

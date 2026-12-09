@@ -326,7 +326,7 @@ const tutorCache = createTutorCache({
 
 // REVEAL-ANSWER-1 (owner ruling 9 Dec 2026): the revealed-answer store — the route and the grade routes' lookup.
 const revealedAnswersLib = require('./services/revealedAnswers.cjs');
-const revealedAnswers = revealedAnswersLib.createRevealedAnswers({ sendJson, verifiedCaller: () => verifiedCaller, adminFirestore: () => adminFirestore });
+const revealedAnswers = revealedAnswersLib.createRevealedAnswers({ sendJson, verifiedCaller: () => verifiedCaller, adminFirestore: () => adminFirestore, telemetry });
 const routeDeps = {
   revealedAnswers,
   sendJson, sendJsonWithHeaders, readJson: cachedReadJson(readJson),
@@ -405,6 +405,8 @@ const fairUse = createFairUse({
   seriesOwnerPaper: (uid, surface, paperKey) => testSeriesChecks.ownerSeriesPaper(uid, surface, paperKey),
   // FM-CUSTOM-1: a pack-only owner's "Choose chapters" paper gets the same fair-use ceiling as a series paper.
   customOwnerPaper: (uid, surface, paperKey) => testSeriesChecks.ownerCustomPaper(uid, surface, paperKey),
+  // REVEAL-ANSWER-1 (review nit): a revealed question is never graded, so it never counts against the allowance either.
+  revealedCount: (req, body) => revealedAnswers.countRevealed(req, body),
 });
 // LIMITS-1: download limits (dark until LIMITS_ENFORCE=1). See services/limits.cjs.
 // TS-PACK-JOBFIX (review P0 #1): a Test Series Pack owner's series paper is not metered by LIMITS-1 (testSeriesChecks is created below;
@@ -866,6 +868,8 @@ async function handleRequest(req, res) {
     // steps below (free check, limiter, limits reservation, entitlement) proceed, and fairUse awaits the same
     // promise later. No refusal, counter or reservation moves; the order of refusals is untouched.
     fairUse.warmTier(verifiedUid, req, reqPath);
+    // REVEAL-ANSWER-1 (review nit): the student's revealed-answer document, read early too (one doc per student; read-only).
+    revealedAnswers.warm(req, verifiedUid, reqPath);
 
     // ── Free check (FREE-CHECK-1a) ───────────────────────────────────────────
     // Decided HERE, between verification and the limiter, because R6 must reach

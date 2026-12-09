@@ -6,7 +6,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { EventEmitter } = require('node:events');
 const R = require('./revealedAnswers.cjs');
-const { textHash } = require('./markPass.cjs');
+const { textHash } = R;
 const { isChargeable, isUnreadable, chargeableCountOf } = require('../grading/charge.cjs');
 const { createCheckSolutionRoute } = require('../routes/checkSolution.cjs');
 
@@ -73,14 +73,24 @@ test('paperKeyOf: an Answer Checker mark belongs to its paper; junk is not a pap
   assert.equal(R.paperKeyOf('../etc'), '');
 });
 
-test('partitionQuestions: a revealed question matches by its NUMBER or by its TEXT (renumbering does not get it marked)', () => {
+test('partitionQuestions (REVIEW B1): with text, a question matches by its TEXT (any number); the number alone only without text', () => {
   const entry = R.mergeEntry(null, 'ws-1', [{ q: 7, h: textHash(Q7) }], 1);
-  const byNumber = R.partitionQuestions(entry, [{ qNumber: 7, questionText: 'anything' }, { qNumber: 8, questionText: Q8 }]);
-  assert.deepEqual(byNumber.revealed.map((q) => q.qNumber), [7]);
-  assert.deepEqual(byNumber.keep.map((q) => q.qNumber), [8]);
-  const byText = R.partitionQuestions(entry, [{ qNumber: 12, questionText: `  ${Q7} ` }]);
-  assert.deepEqual(byText.revealed.map((q) => q.qNumber), [12], 'the same text under another number is still refused');
+  const split = R.partitionQuestions(entry, [{ qNumber: 7, questionText: 'a different question printed as 7' }, { qNumber: 8, questionText: Q8 }]);
+  assert.deepEqual(split.revealed.map((q) => q.qNumber), [], 'same number, different text: NOT the revealed question');
+  const byText = R.partitionQuestions(entry, [{ qNumber: 12, questionText: `  ${Q7.replace(/ /g, '   ')} ` }]);
+  assert.deepEqual(byText.revealed.map((q) => q.qNumber), [12], 'the same text (whitespace collapsed) under another number is still refused');
+  const noText = R.partitionQuestions(entry, [{ qNumber: 7 }]);
+  assert.deepEqual(noText.revealed.map((q) => q.qNumber), [7], 'a question sent with no text falls back to its number');
+  const textless = R.mergeEntry(null, 'ws-1', [{ q: 9, h: '' }], 1);
+  assert.deepEqual(R.partitionQuestions(textless, [{ qNumber: 9, questionText: Q8 }]).revealed.map((q) => q.qNumber), [9], 'stored without text: the number decides');
   assert.deepEqual(R.partitionQuestions(null, [{ qNumber: 7 }]).revealed, [], 'nothing stored: nothing refused');
+});
+
+test('canonical text hash: whitespace runs collapsed, trimmed, NFC; case kept (the fullMockCustom canonical form)', () => {
+  assert.equal(textHash('  Find  the\nroots. '), textHash('Find the roots.'));
+  assert.equal(textHash('Caf\u0065\u0301'), textHash('Caf\u00e9'));
+  assert.notEqual(textHash('find the roots.'), textHash('Find the roots.'));
+  assert.equal(textHash('   '), '');
 });
 
 test('revealedRow: Not attempted · 0, final, in the total, NEVER charged and never "unreadable"', () => {
@@ -106,7 +116,7 @@ test('reveal route: a verified student records questions of a paper (merged, ded
   assert.deepEqual(r.last().body.revealed, [7, 8]);
   const entry = await r.svc.readEntry('stu-1', 'ct-paper-1');
   assert.deepEqual(entry.q, [7, 8]);
-  assert.ok(entry.h.includes(textHash(Q7)) && entry.h.includes(textHash(Q8)));
+  assert.deepEqual(entry.p, [[7, textHash(Q7)], [8, textHash(Q8)]], 'stored as (number, text-hash) pairs');
   assert.equal(await r.svc.readEntry('stu-2', 'ct-paper-1'), null, 'another student is untouched');
 });
 
@@ -270,3 +280,90 @@ test('never uploaded: the whole written part revealed in one call; a later uploa
   assert.equal(chargeableCountOf(res), 0);
   assert.equal(g.prompts.length, 0);
 });
+
+/* ── REVIEW B1 — two DIFFERENT questions printed with the same number (Answer Checker detect keeps both) ── */
+const Q5A = 'State Ohm\'s law.';
+const Q5B = 'Draw the ray diagram for a concave mirror with the object beyond C.';
+
+test('B1 re-check: revealing one "Q5" never refuses or zeros the OTHER answered "Q5"; positions kept', async () => {
+  const g = await gradeRig({ revealed: [{ worksheetId: 'ci:CI-55', questions: [{ qNumber: 5, questionText: Q5A }] }] });
+  const res = { setHeader() {} };
+  await g.route.handleGradeWorksheet(g.req(paperBody('ci:CI-55', [[5, Q5A], [5, Q5B], [8, Q8]])), res);
+  const { status, body } = g.captured();
+  assert.equal(status, 200);
+  assert.equal(g.prompts.some((p) => p.includes("Ohm's law")), false, 'the revealed Q5 never reaches the model');
+  assert.equal(g.prompts.some((p) => p.includes('concave mirror')), true, 'the other Q5 IS graded');
+  assert.deepEqual(body.results.map((r) => [r.qNumber, r.revealedAnswer === true]), [[5, true], [5, false], [8, false]], 'each in its own place');
+  assert.equal(chargeableCountOf(res), body.results.filter((r) => r.revealedAnswer !== true && r.couldNotRead !== true).length, 'only graded rows are charged');
+});
+
+test('B1 mark on the photo: the OTHER "Q5" can be marked; the revealed one is refused (409)', async () => {
+  const g = await gradeRig({ revealed: [{ worksheetId: 'ci:CI-55', questions: [{ qNumber: 5, questionText: Q5A }] }] });
+  const mark = (text) => ({ worksheetId: 'ci:CI-55:mark:1', subject: 'Science', acceptsV2: true, questions: [{ qNumber: 5, marks: 3, questionText: text }], uploads: [{ qNumber: 5, imageBase64: 'aGVsbG8=', imageMimeType: 'image/jpeg' }] });
+  await g.route.handleGradeWorksheet(g.req(mark(Q5B)), { setHeader() {} });
+  assert.equal(g.captured().status, 200, 'the other Q5 is marked');
+  assert.notEqual(g.captured().body.results[0].revealedAnswer, true);
+  await g.route.handleGradeWorksheet(g.req(mark(Q5A)), { setHeader() {} });
+  assert.equal(g.captured().status, 409, 'the revealed Q5 is refused');
+});
+
+test('review nit: a slow store never holds a grade — fail open after the timeout, counted in telemetry', async () => {
+  const events = [];
+  const svc = R.createRevealedAnswers({
+    sendJson() {},
+    telemetry: { increment: (e) => events.push(e) },
+    lookupTimeoutMs: 30,
+    adminFirestore: () => ({ collection: () => ({ doc: () => ({ get: () => new Promise(() => {}) }) }) }),
+    env: {},
+  });
+  const req = {};
+  Object.defineProperty(req, R.VERIFIED_UID, { value: 'stu-1' });
+  const warn = console.warn;
+  console.warn = () => {};
+  const t0 = Date.now();
+  try {
+    assert.equal(await svc.partitionForGrade(req, 'ws-1', [{ qNumber: 1, questionText: 'x' }]), null);
+  } finally { console.warn = warn; }
+  assert.ok(Date.now() - t0 < 1000, 'gave up promptly');
+  assert.deepEqual(events, ['reveal_answer.lookup_failopen']);
+});
+
+test('review nit: the warm read is started early and reused; fair use counts only the questions that will be graded', async () => {
+  let reads = 0;
+  const store = fakeFirestore();
+  const r = service({ store });
+  await r.svc.handleReveal(revealReq('stu-1', { worksheetId: 'ws-9', questions: [{ qNumber: 2, questionText: Q8 }] }), {});
+  const counting = { collection: (c) => ({ doc: (id) => ({ get: () => { reads += 1; return store.collection(c).doc(id).get(); } }) }) };
+  const svc = R.createRevealedAnswers({ sendJson() {}, adminFirestore: () => counting, env: {} });
+  const req = {};
+  Object.defineProperty(req, R.VERIFIED_UID, { value: 'stu-1' });
+  svc.warm(req, 'stu-1', '/api/grade-worksheet');
+  const n = await svc.countRevealed(req, { worksheetId: 'ws-9', questions: [{ qNumber: 1, questionText: Q7 }, { qNumber: 2, questionText: Q8 }] });
+  const split = await svc.partitionForGrade(req, 'ws-9', [{ qNumber: 2, questionText: Q8 }]);
+  assert.equal(n, 1);
+  assert.equal(split.revealed.length, 1);
+  assert.equal(reads, 1, 'one document read for the whole request');
+});
+
+test('review nit: a store past the byte budget is refused honestly (409 reveal_store_full), nothing written', async () => {
+  const big = { papers: {} };
+  for (let i = 0; i < 2000; i += 1) big.papers['f' + i] = { k: 'ws-' + i, p: [[1, 'a'.repeat(16)]], q: [1], at: 1, pad: 'x'.repeat(450) };
+  const store = fakeFirestore({ 'revealedAnswers/stu-1': big });
+  const r = service({ store });
+  await r.svc.handleReveal(revealReq('stu-1', { worksheetId: 'ws-new', questions: [{ qNumber: 1, questionText: Q7 }] }), {});
+  assert.equal(r.last().status, 409);
+  assert.equal(r.last().body.code, 'reveal_store_full');
+  assert.equal(await r.svc.readEntry('stu-1', 'ws-new'), null);
+});
+
+test('review nit: an interrupted background job reports the revealed rows at their SENT index (final, never charged)', () => {
+  const jobs = require('../grading/jobs.cjs');
+  assert.equal(typeof jobs.presetRowsOf, 'function');
+  const row = R.revealedRow({ qNumber: 7, marks: 3 }, { acceptsV2: true });
+  const preset = jobs.presetRowsOf([{ index: 2, result: row }]);
+  assert.deepEqual(Object.keys(preset), ['q2']);
+  assert.equal(preset.q2.final, true);
+  assert.equal(preset.q2.chargeable, false);
+  assert.equal(JSON.parse(preset.q2.json).revealedAnswer, true);
+});
+

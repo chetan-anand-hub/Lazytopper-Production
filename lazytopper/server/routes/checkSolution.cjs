@@ -1524,7 +1524,8 @@ function createCheckSolutionRoute(deps) {
     // (no model call, never charged: its row's `_reason` is 'revealed') and comes back as its final "Not attempted · 0". A
     // request whose every question was revealed is refused (409, charged nothing: not a 2xx). Null when nothing applies.
     const revealSplit = deps.revealedAnswers ? await deps.revealedAnswers.partitionForGrade(req, worksheetId, questions) : null;
-    const questionOrder = questions.map((q) => q.qNumber);
+    // The request's questions as sent (a background job keeps ITS indices: the client merges job rows by index).
+    const sentQuestions = questions.slice();
     let revealedRows = [];
     if (revealSplit) {
       if (revealSplit.keep.length === 0) {
@@ -1550,7 +1551,14 @@ function createCheckSolutionRoute(deps) {
         });
       }
     }
-    const revealed = revealedRows.length > 0 ? { rows: revealedRows, order: questionOrder } : null;
+    const revealedMask = revealSplit ? sentQuestions.map((q) => revealSplit.revealed.includes(q)) : null;
+    const revealed = revealedRows.length > 0 ? { rows: revealedRows, mask: revealedMask } : null;
+    // REVIEW nit — a job over a paper with revealed questions runs on the kept questions but reports on the SENT ones: the kept
+    // index -> sent index map, and the revealed rows final from the start at their sent index.
+    const keptToSent = revealed ? questions.map((q) => sentQuestions.indexOf(q)) : null;
+    const revealedPreset = revealed
+      ? revealedMask.flatMap((isRevealed, i) => (isRevealed ? [i] : [])).map((index, k) => ({ index, result: revealedRows[k] }))
+      : null;
 
     // ── GRADING-JOBS-1 J1 (owner ruling 7) · A BACKGROUND JOB, when — and only when — every
     // condition holds (controller decision D9): the client asked (`Prefer: respond-async`, or body
@@ -1570,8 +1578,9 @@ function createCheckSolutionRoute(deps) {
       if (attempt && attempt.path === '/api/grade-worksheet') {
         const job = await gradingJobs.submit({
           attempt,
-          total: questions.length,
-          meta: questions.map((q) => ({ qNumber: q.qNumber, totalMarks: q.marks })),
+          total: (revealed ? sentQuestions : questions).length,
+          meta: (revealed ? sentQuestions : questions).map((q) => ({ qNumber: q.qNumber, totalMarks: q.marks })),
+          ...(revealedPreset ? { presetRows: revealedPreset } : {}),
           // D12: what the fair-use `finish` hooks would have committed — settled once, at the end.
           // LIMITS-1: the per-kind grading reservation rides along, so the job's end confirms or releases it.
           deferred: withTestSeriesDeferred(withLimitsDeferred(deferredCommitOf(res), limitsDeferredOf(res)), testSeriesDeferredOf(res)),
@@ -1579,7 +1588,11 @@ function createCheckSolutionRoute(deps) {
           // THIS route's clock — the clock the grading core measures every deadline on.
           run: (onPartSettled) => runTimedJob(req, (timingSink, jobStartedAt) => gradeStructuredSet({
             questions, imageBase64, imageMimeType, subject, uploads, acceptsV2,
-            startedAt: jobStartedAt, onPartSettled, timingSink, modelSolution: isAnswerCheckerPaper(worksheetId),
+            startedAt: jobStartedAt,
+            onPartSettled: keptToSent && typeof onPartSettled === 'function'
+              ? (rows) => onPartSettled((rows || []).map((r) => ({ ...r, index: keptToSent[r.index] ?? r.index })))
+              : onPartSettled,
+            timingSink, modelSolution: isAnswerCheckerPaper(worksheetId),
             // The job budget (timing.cjs). `deps.jobTimingFor` is an EVAL/TEST seam only: the golden
             // 0-call job case replays stored replies, so it grades with the synchronous chunk plan.
             jobTiming: typeof deps.jobTimingFor === 'function' ? deps.jobTimingFor(questions.length) : timingLib.jobTiming(),
@@ -1641,7 +1654,7 @@ function createCheckSolutionRoute(deps) {
   function buildWorksheetBody(graded, { worksheetId, acceptsV2, revealed = null }) {
     // REVEAL-ANSWER-1: the revealed questions' final rows go back in the paper's order (in its total, never charged — the
     // chargeable count and the unreadable summary were taken from the GRADED rows alone, before this).
-    const results = revealed ? revealedLib.mergeRevealedRows(graded.results, revealed.rows, revealed.order) : graded.results;
+    const results = revealed ? revealedLib.mergeRevealedRows(graded.results, revealed.rows, revealed.mask) : graded.results;
     // Honest totals: the graded subtotal is SEPARATE from the full paper total so a
     // question that was not marked never deflates a final mark presented as complete.
     // Legacy: "not marked" = couldNotRead (as before). v2: also an answer that does not
