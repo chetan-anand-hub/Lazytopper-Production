@@ -1,0 +1,145 @@
+/**
+ * REVEAL-ANSWER-1 (owner ruling 9 Dec 2026, 22:41 IST) — "I didn't answer this — show the answer".
+ *
+ * A question of a multi-question paper whose answer was never marked (not found on the pages, could not be read, an answer to
+ * another question, not marked yet) can be given up by the student. After a confirm ("You won't be able to upload an answer
+ * for this question afterwards."), the question becomes "Not attempted · 0 / N" — FINAL, in the paper's total — and its model
+ * answer is shown on screen and on the graded sheet. The reveal is recorded on the SERVER first (POST /api/reveal-answer,
+ * server/services/revealedAnswers.cjs), which from then on refuses to mark that question of that paper; only then does the
+ * page change the row and save it through the surface's own save path (device cache + the session record + its per-question
+ * payload, synced to the cloud).
+ *
+ * Never a mistake (Mistake Intelligence gets no entry: the row is not attempted), never a paid check.
+ *
+ * Kill switch: VITE_REVEAL_ANSWER_DISABLED=1 hides the button (the server has its own, REVEAL_ANSWER_DISABLED).
+ */
+import type { WorksheetGradeResponse, WorksheetQuestionGrade } from "../ai/aiClient";
+import { isGradedQuestion, notGradedReasonOf, objectiveMarksLost, withEffectiveCounts } from "./mistakeDisplay";
+import { isNotFoundNotAttempted } from "./notFoundNotAttempted";
+
+import { REVEALED_NOTE, isRevealedRow } from "./revealAnswerCopy";
+
+export * from "./revealAnswerCopy";
+
+/** VITE_REVEAL_ANSWER_DISABLED=1 restores today's behaviour (no button). */
+export function isRevealAnswerDisabled(): boolean {
+  try {
+    const raw: unknown = import.meta.env.VITE_REVEAL_ANSWER_DISABLED;
+    return /^(1|true|on|yes)$/i.test(raw === undefined || raw === null ? "" : String(raw).trim());
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * A row the student may reveal: not marked (not found / could not be read / an answer to another question / an unread option /
+ * not graded) — or a Chapter Test / Full Mock question counted "Not attempted · 0" because it was NOT FOUND on the pages (it can
+ * still be uploaded again, so giving it up is a real choice). Never a question from another subject (the Answer Checker does not
+ * check it at all), never one already revealed, never a graded answer.
+ */
+export function isRevealableRow(row: WorksheetQuestionGrade | null | undefined): boolean {
+  if (!row || isRevealedRow(row)) return false;
+  if (isNotFoundNotAttempted(row)) return true;
+  if (isGradedQuestion(row)) return false;
+  return notGradedReasonOf(row) !== "outOfScope";
+}
+
+/** The revealable rows of a result, in paper order: their index in `results` and their question number. PURE. */
+export function revealableRows(response: WorksheetGradeResponse | null | undefined): Array<{ index: number; qNumber: number }> {
+  if (!response || !Array.isArray(response.results)) return [];
+  return response.results.flatMap((r, index) => (isRevealableRow(r) ? [{ index, qNumber: r.qNumber }] : []));
+}
+
+/** One row as its revealed "Not attempted · 0" row. Keeps the question's identity, its stamps and (Answer Checker) its stored
+ *  worked solution; drops every not-graded marker. PURE. */
+export function asRevealedRow(row: WorksheetQuestionGrade): WorksheetQuestionGrade {
+  const total = Number(row.totalMarks) || 0;
+  const {
+    couldNotRead: _c, notGraded: _n, note: _note, answerMismatch: _a, objectiveResolved: _o, notFoundOnPages: _f,
+    annotatedSteps: _s, rubric: _r, pickedOption: _p, ...keep
+  } = row as WorksheetQuestionGrade & Record<string, unknown>;
+  return {
+    ...(keep as Omit<WorksheetQuestionGrade, "couldNotRead">),
+    qNumber: row.qNumber,
+    couldNotRead: false,
+    ok: true,
+    totalMarks: total,
+    marksAwarded: 0,
+    percentage: 0,
+    annotatedSteps: [],
+    mistakeSummary: { conceptual: 0, calculation: 0, silly: 0, presentation: 0 },
+    teacherNote: REVEALED_NOTE,
+    marksLostByType: objectiveMarksLost({ totalMarks: total, marksAwarded: 0, attempted: false }),
+    revealedAnswer: true,
+  } as WorksheetQuestionGrade;
+}
+
+const half = (n: number) => Math.round(n * 2) / 2;
+
+/**
+ * The result with the rows at `indexes` revealed and its counts and graded totals recomputed from the rows (the mark-on-photo
+ * rule, services/markOnPhoto.ts mergeMarkedRow). The paper's own full marks are kept. Returns `response` itself when nothing
+ * changes. PURE.
+ */
+export function applyReveal(response: WorksheetGradeResponse, indexes: ReadonlyArray<number>): WorksheetGradeResponse {
+  const pick = new Set(indexes.filter((i) => isRevealableRow(response.results[i])));
+  if (pick.size === 0) return response;
+  const results = response.results.map((r, i) => (pick.has(i) ? asRevealedRow(r) : r));
+  const done = results.filter((r) => isGradedQuestion(r));
+  return withEffectiveCounts({
+    ...response,
+    results,
+    totalQuestions: results.length,
+    gradedCount: done.length,
+    pendingCount: results.length - done.length,
+    gradedMarksAwarded: half(done.reduce((s, r) => s + (Number(r.marksAwarded) || 0), 0)),
+    gradedMarksTotal: half(done.reduce((s, r) => s + (Number(r.totalMarks) || 0), 0)),
+    worksheetTotalMarks: response.worksheetTotalMarks,
+  });
+}
+
+/** What the scorecard shows of a revealed question's answer. */
+export interface RevealedModel {
+  /** Bank model-answer steps, or the Answer Checker's stored worked solution as lines. */
+  steps: string[];
+  finalAnswer?: string | null;
+  /** An objective question's options with the correct one marked. */
+  options?: Array<{ letter: string; text: string; correct: boolean }> | null;
+  /** True when the solution is LazyTopper's own (Answer Checker), not a bank answer. */
+  generated?: boolean;
+}
+
+/** A bank question's model answer (steps, final answer, options with the key ✓). Null when there is nothing to show. PURE. */
+export function bankModelOf(q: {
+  solutionSteps?: ReadonlyArray<string> | null;
+  finalAnswer?: string | null;
+  options?: ReadonlyArray<string> | null;
+  answer?: string | null;
+  correctOption?: string | null;
+} | null | undefined): RevealedModel | null {
+  if (!q) return null;
+  const steps = (q.solutionSteps ?? []).map((s) => String(s ?? "").trim()).filter(Boolean);
+  const opts = (q.options ?? []).map((o) => String(o ?? "").trim()).filter(Boolean);
+  const key = String(q.answer ?? "").trim();
+  const letterKey = String(q.correctOption ?? "").trim().toLowerCase().replace(/[^a-d]/g, "");
+  const strip = (s: string) => s.replace(/^\(?[a-dA-D][).:]\s*/, "").trim().toLowerCase();
+  const options = opts.length > 0
+    ? opts.map((text, i) => {
+        const letter = String.fromCharCode(97 + i);
+        const correct = (letterKey !== "" && letter === letterKey) || (key !== "" && (strip(text) === strip(key) || text.toLowerCase() === key.toLowerCase()));
+        return { letter, text: text.replace(/^\(?[a-dA-D][).:]\s*/, ""), correct };
+      })
+    : null;
+  const finalAnswer = String(q.finalAnswer ?? "").trim() || (options ? null : key || null);
+  if (steps.length === 0 && !finalAnswer && !(options && options.some((o) => o.correct))) return null;
+  return { steps, finalAnswer, options };
+}
+
+/** The Answer Checker's stored worked solution of a row (AC-SOLUTION-1), as lines. Null when none was stored. PURE. */
+export function storedSolutionOf(row: WorksheetQuestionGrade | null | undefined): RevealedModel | null {
+  const sol = (row as { modelSolution?: { steps?: ReadonlyArray<{ description?: string; working?: string }> | null } | null } | null)?.modelSolution;
+  const steps = (Array.isArray(sol?.steps) ? sol!.steps! : [])
+    .map((x) => [String(x?.description ?? "").trim(), String(x?.working ?? "").trim()].filter(Boolean).join(" — "))
+    .filter(Boolean);
+  return steps.length > 0 ? { steps, generated: true } : null;
+}

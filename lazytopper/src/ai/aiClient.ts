@@ -1064,6 +1064,10 @@ export interface WorksheetQuestionGrade extends GradeV2Fields {
    *  to this question on the uploaded pages, and the paper counts it as "Not attempted · 0" (like a CBSE board paper) instead of
    *  "not marked yet". The row is GRADED (0, its whole loss not attempted - never a mistake). Never set by the grader. */
   notFoundOnPages?: true;
+  /** REVEAL-ANSWER-1 - the student chose "I didn't answer this — show the answer": Not attempted · 0, final, never a mistake,
+   *  and the server will not mark this question of this paper again. Set by the page (lib/revealAnswer.ts) and by the server
+   *  on a later grade of the paper (server/services/revealedAnswers.cjs). */
+  revealedAnswer?: true;
   /** Check & Improve PR-2 per-question topic (client-populated AFTER grading — the
    *  grader NEVER emits these). Resolved by re-running the existing /detect-question
    *  read per question against the topics.ts vocabulary (A2), canonicalised through

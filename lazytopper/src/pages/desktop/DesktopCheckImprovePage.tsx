@@ -2348,6 +2348,7 @@ const DesktopCheckImprovePageInner: React.FC<{
       objective: g.objective,
       ...v2GradeFields(g),
       ...(g.modelSolution ? { modelSolution: g.modelSolution } : {}),
+      ...(g.revealedAnswer === true ? { revealedAnswer: true as const } : {}),
     }));
     // PR-2 (B7) — a v2 paper's coaching speaks in MARKS through the one coaching function.
     const pm = paperMarksLost(ws.results);

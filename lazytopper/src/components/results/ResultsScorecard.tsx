@@ -35,6 +35,7 @@ import { ScorecardGuide } from "../guide/lazyGuide";
 import { formatScoreNumber } from "./scoreNumber";
 import { NOT_FOUND_ADD_PAGE_ACTION } from "../../lib/notFoundNotAttempted";
 import { MARK_ON_PHOTO_ACTION } from "../../services/markOnPhoto";
+import RevealAnswerBlock from "./RevealAnswerBlock";
 import { useDetailLock, type DetailLimitKey } from "./useDetailLock";
 import type {
   ScorecardAllPending,
@@ -818,6 +819,12 @@ export default function ResultsScorecard({ variant, onClose, belowScore, hideSha
                 </div>
               )}
 
+              {/* REVEAL-ANSWER-1 (owner ruling 9 Dec 2026) - "I didn't answer this — show the answer" on the questions not marked
+                  yet (asks first), and the answers already revealed. Held with the rest of the answer detail when it is locked. */}
+              {variant.revealAnswer && !detailLocked && (variant.revealAnswer.items.length > 0 || variant.revealAnswer.revealed.length > 0) && (
+                <RevealAnswerBlock block={variant.revealAnswer} />
+              )}
+
               {variant.message && <p className="lt-sc__msg">{variant.message}</p>}
               {variant.note && <p className="lt-sc__note">{variant.note}</p>}
 
@@ -1052,6 +1059,24 @@ const SC_CSS = `
 .lt-sc__mop-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .lt-sc__mop-btn { display: inline-block; min-width: 56px; }
 .lt-sc__mop-btn:disabled { opacity: 0.6; cursor: default; }
+/* REVEAL-ANSWER-1 - "I didn't answer this — show the answer": the confirm in place, and each revealed answer. */
+.lt-sc__rv-btn { display: inline-block; text-align: left; }
+.lt-sc__rv-btn:disabled, .lt-sc__rv-yes:disabled { opacity: 0.6; cursor: default; }
+.lt-sc__rv-ask { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: rgba(232, 183, 101, 0.12); border-left: 3px solid #e8b765; color: #f6dcab; }
+.lt-sc__rv-ask p { margin: 0; }
+.lt-sc__rv-yes { display: inline-block; background: #3daa6e; border-color: #3daa6e; }
+.lt-sc__rv-err { margin: 10px 0 0; color: #f2d3d8; }
+.lt-sc__rv-ans { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.lt-sc__rv-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.lt-sc__rv-mk { color: #9fb0c6; font-weight: 600; }
+.lt-sc__rv-opts { margin: 8px 0 0; padding-left: 0; list-style: none; }
+.lt-sc__rv-opts li { margin: 3px 0; }
+.lt-sc__rv-key { color: #cfeedd; font-weight: 700; }
+.lt-sc__rv-steps { margin-top: 8px; }
+.lt-sc__rv-lbl { font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #9fb0c6; margin-bottom: 4px; }
+.lt-sc__rv-step { margin: 3px 0; color: #e3e9f1; overflow-wrap: anywhere; }
+.lt-sc__rv-final { margin-top: 6px; color: #cfeedd; font-weight: 600; }
+.lt-sc__rv-note { margin-top: 6px; font-size: 11.5px; color: #9fb0c6; }
 
 /* Quick-practice honest framing + nudge (navy body). */
 .lt-sc__msg { font-size: 13.5px; color: #e3e9f1; margin: 0 0 10px; line-height: 1.55; font-weight: 600; }

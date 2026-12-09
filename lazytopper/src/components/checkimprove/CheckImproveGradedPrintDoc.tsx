@@ -84,6 +84,8 @@ export interface CiGradedQuestion {
   rubric?: unknown;
   /** AC-SOLUTION-1 — the full worked solution the check carries (printed as "Model solution"; display only). */
   modelSolution?: WorksheetQuestionGrade["modelSolution"];
+  /** REVEAL-ANSWER-1 — the student chose to see the answer (Not attempted · 0, final; the sheet says so). */
+  revealedAnswer?: true;
   /** A's PR-3 · non-null = the server did not grade it (owner-approved 2026-10-05). */
   notGraded?: "unreadable" | "withheld" | "timeout" | "error" | "outOfScope" | null;
 }
@@ -215,6 +217,7 @@ export function storedCheckImprovePrintProps(args: {
     objective: g.objective,
     ...v2GradeFields(g),
     ...(g.modelSolution ? { modelSolution: g.modelSolution } : {}),
+    ...(g.revealedAnswer === true ? { revealedAnswer: true as const } : {}),
   }));
   const pm = paperMarksLost(ws.results);
   return {
