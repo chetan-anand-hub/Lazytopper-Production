@@ -925,11 +925,13 @@ export async function renderElementToPdf(element: ReactElement, filename: string
   lastRender = { mode: "raster", reason: wantText ? null : "not_requested" };
   return withHost(HOST_WIDTH, element, async (host) => {
     if (wantText) {
+      const told = { pages: false };
       try {
-        return await textBody(host, filename, opts, jsPDF as unknown as JsPdfCtor, html2canvas as unknown as CaptureFn);
+        return await textBody(host, filename, opts, jsPDF as unknown as JsPdfCtor, html2canvas as unknown as CaptureFn, told);
       } catch (e) {
-        // the progress restarts cleanly: back to the plain "Making your PDF…" (no page count) until the raster knows its pages
-        reportProgress(opts.onProgress, 0, 0);
+        // if the text path had shown a page count, the progress restarts cleanly: back to the plain "Making your PDF…" (no count)
+        // until the raster knows its pages - never "page 5 of 11" jumping back to "page 1 of 12"
+        if (told.pages) reportProgress(opts.onProgress, 0, 0);
         lastRender = e instanceof PdfTextRefused ? { mode: "raster", reason: e.reason, stats: e.stats } : { mode: "raster", reason: `text_path_error: ${String((e as Error)?.message ?? e).slice(0, 160)}` };
       }
     }
@@ -1117,7 +1119,7 @@ export function lastPdfRender(): PdfRenderInfo {
  * the sheet would have had), so a page holds the same atoms either way; each page then draws its window of the display list as
  * text and shapes. Throws (and leaves the host as it found it) when anything is off - the caller falls back to the raster.
  */
-async function textBody(host: HTMLElement, filename: string, opts: CoreOptions, jsPDF: JsPdfCtor, html2canvas: CaptureFn): Promise<string> {
+async function textBody(host: HTMLElement, filename: string, opts: CoreOptions, jsPDF: JsPdfCtor, html2canvas: CaptureFn, told: { pages: boolean }): Promise<string> {
   // a stalled chunk download must not hang the PDF either: the raster path needs nothing more than it already has
   const t = await raceTimeout(import("./pdfTextSheet"), PDF_TEXT_CHUNK_MS, "pdf_text_chunk");
   const fonts = await t.applyPdfFonts(host);
@@ -1153,6 +1155,7 @@ async function textBody(host: HTMLElement, filename: string, opts: CoreOptions, 
     }
 
     reportProgress(opts.onProgress, 0, bodyPages);
+    told.pages = true;
     if (opts.onProgress) await yieldToPage();
     await t.rasterizeIslands(list, host, html2canvas, yieldToPage);
 
