@@ -1,7 +1,8 @@
 /**
  * PDF-TEXT-1 - the graded sheets as REAL-TEXT PDFs, made by the REAL export code in a REAL Chromium (harness:
  * tests/e2e/harness/graded-sheets.html, with the app's own stylesheets loaded), for every surface - Worksheet, Chapter Test, Full
- * Mock, Quick Practice, Answer Checker single + multi, Important Questions - and a maths-heavy Answer Checker paper (KaTeX):
+ * Mock, Quick Practice, Answer Checker single + multi, Important Questions - a maths-heavy Answer Checker paper (KaTeX), and a
+ * REVEAL-ANSWER-1 "You chose to see the answer" row on both print-doc families:
  *   1. TEXT, NOT PICTURES: the sheet went through the text path (lastPdfRender().mode "text"), its words are selectable / searchable
  *      (pdfjs reads them back through the embedded fonts' ToUnicode maps), the page has no full-page image, and it is inside its byte
  *      budget (SIZE GUARD - a change that puts the sheets back on page images, or bloats the fonts, fails);
@@ -48,6 +49,8 @@ const BUDGET: Record<string, number> = {
   "answer-checker-multi": 163_000, // measured 147,396
   "important-questions": 82_000, // measured 73,947
   "maths-heavy": 197_000, // measured 178,659
+  "revealed-worksheet": 178_000, // measured 161,894 (REVEAL-ANSWER-1 row; raster 456,892)
+  "revealed-answer-checker": 163_000, // measured 147,375 (raster 274,787)
 };
 const SHEETS = Object.keys(BUDGET);
 /** A words-on-the-sheet probe per sheet: what a student would search the file for. */
@@ -60,6 +63,8 @@ const MUST_READ: Record<string, string[]> = {
   "answer-checker-multi": ["Question 1", "Teacher’s note:"],
   "important-questions": ["Your answer:"],
   "maths-heavy": ["A tent is a cylinder of radius", "Slant height l ="],
+  "revealed-worksheet": ["You chose to see the answer — not attempted, not counted as a mistake.", "Question 5"],
+  "revealed-answer-checker": ["You chose to see the answer — not attempted, not counted as a mistake."],
 };
 
 /** The rule GRADE-PROGRESS-1's gradeProgress.css used to carry for its own `.lt-gp` panel (the width CONTROL re-adds it). */

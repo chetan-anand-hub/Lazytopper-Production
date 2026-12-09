@@ -35,6 +35,19 @@ const sheets = {
     const r = buildIqCheckRecord({ uid: "sample-uid", questionId: "lp-iq-07", questionText: text, subject: "Science", topic: "Life Processes", result: csr, gradedAt: Date.UTC(2026, 11, 8, 6, 0) });
     return { kind: "ci", props: storedCheckImprovePrintProps({ code: r.id, name: iqSheetName(r), response: r.response, questionTexts: [r.questionText], productLabel: IQ_PRODUCT_LABEL, showCode: false }) };
   },
+  // PDF-TEXT-1 - REVEAL-ANSWER-1 (#2005) rows: a question whose answer the student chose to see ("Not attempted · 0", the revealed
+  // line, the model answer), on both print-doc families (Worksheet's and the Answer Checker paper's).
+  "revealed-worksheet": () => {
+    const props = structuredClone(F.worksheetSheet());
+    props.response.results = props.response.results.map((r) => (r.qNumber === 5 ? { ...r, revealedAnswer: true } : r));
+    return { kind: "ws", props };
+  },
+  "revealed-answer-checker": () => {
+    const { response, texts } = F.acMultiResponse();
+    const res = structuredClone(response);
+    res.results = res.results.map((r) => (r.qNumber === 3 ? { ...r, revealedAnswer: true } : r));
+    return { kind: "ci", props: storedCheckImprovePrintProps({ code: "CI-S-MIX-02", name: "Life Processes · Answer Checker paper", response: withEffectiveCounts(res), questionTexts: texts }) };
+  },
   // PDF-TEXT-1 - a maths-heavy Answer Checker paper: KaTeX in the question (the bank's \\( \\) shape) and in the student's working and
   // the corrections - the bare-TeX shape the grader really returns (recorded responses, server/eval/golden/responses: e.g.
   // "Slant height l = \\sqrt{14^2 + 10.5^2} = ..."; none of the 567 recorded files carries "$...$"). The text path draws these as
