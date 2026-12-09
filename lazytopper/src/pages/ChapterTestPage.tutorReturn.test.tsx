@@ -125,6 +125,11 @@ function mount(at = PAGE) {
     </MemoryRouter>,
   );
 }
+/** SESSIONS-PICKER-2: the saved tests live behind "My results" (the rail moved into its panel). */
+async function openSavedTest() {
+  fireEvent.click(await screen.findByTestId("ct-history-button"));
+  fireEvent.click(await screen.findByText(/Real Numbers · Test #7/));
+}
 const askButtons = () => screen.queryAllByRole("button", { name: "Ask the tutor why I lost this mark" });
 const noRecordingCalls = () => {
   expect(writes.record).not.toHaveBeenCalled();
@@ -153,7 +158,7 @@ afterEach(() => {
 describe("FOLLOWUPS-1 B · Chapter Test scorecard -> tutor -> the SAME scorecard", () => {
   it("★★ A+B: the saved scorecard shows ONE button (the lost-marks question) whose hop carries from, q and returnTo=…review=<id>", async () => {
     mount();
-    fireEvent.click(await screen.findByText(/Real Numbers · Test #7/));
+    await openSavedTest();
     await screen.findByRole("button", { name: "Done" });
     await waitFor(() => expect(askButtons()).toHaveLength(1));
     expect(document.body.textContent).toContain("Question 2");
@@ -170,7 +175,7 @@ describe("FOLLOWUPS-1 B · Chapter Test scorecard -> tutor -> the SAME scorecard
   it("★★ TEST-SERIES-1: without the Board Pass the button stays, and a tap opens the Board Pass card instead of the tutor", async () => {
     tsGate.boardPass = false;
     mount();
-    fireEvent.click(await screen.findByText(/Real Numbers · Test #7/));
+    await openSavedTest();
     await screen.findByRole("button", { name: "Done" });
     await waitFor(() => expect(askButtons()).toHaveLength(1));
     fireEvent.click(askButtons()[0]);
@@ -219,7 +224,7 @@ describe("FOLLOWUPS-1 B · Chapter Test scorecard -> tutor -> the SAME scorecard
   it("★ D: ids that do not align 1:1 with the stored results -> the scorecard opens with NO button", async () => {
     store.list = [record({ questionIds: ["q-c"] })];
     mount();
-    fireEvent.click(await screen.findByText(/Real Numbers · Test #7/));
+    await openSavedTest();
     await screen.findByRole("button", { name: "Done" });
     expect(askButtons()).toHaveLength(0);
   });
@@ -228,7 +233,7 @@ describe("FOLLOWUPS-1 B · Chapter Test scorecard -> tutor -> the SAME scorecard
     store.response = { ...RESPONSE, results: [grade(1, 1, 1), grade(2, 3, 3)], gradedMarksAwarded: 4 };
     store.list = [record({ marksAwarded: 4 })];
     mount();
-    fireEvent.click(await screen.findByText(/Real Numbers · Test #7/));
+    await openSavedTest();
     await screen.findByRole("button", { name: "Done" });
     expect(askButtons()).toHaveLength(0);
     expect(document.body.textContent).not.toContain("Where marks slipped");

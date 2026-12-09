@@ -136,7 +136,7 @@ import { CT_CSS } from "../components/chaptertest/chapterTestStyles";
 import NotFoundAddPageLine from "../components/chaptertest/NotFoundAddPageLine";
 import { ADD_PAGES_UPLOAD_BANNER, ADD_PAGES_USES_CHECK_LINE, notCountedReasonOf, notFoundSummary } from "../lib/notFoundNotAttempted";
 import ChapterTestNavigator from "../components/chaptertest/ChapterTestNavigator";
-import ChapterTestHistoryRail from "../components/chaptertest/ChapterTestHistoryRail";
+import ChapterTestResultsPanel, { ChapterTestResultsButton } from "../components/chaptertest/ChapterTestResultsPanel";
 import { useQuestionTimes } from "../components/testAnalysis/questionTimes";
 import { chapterTestSecondsPerMark } from "../components/testAnalysis/testAnalysisModel";
 // TS-ANALYSIS-1 — after-test analysis, its own chunk, mounted at the END of the results body.
@@ -1557,6 +1557,11 @@ export default function ChapterTestPage() {
     [user, fairUse.blockPaperStart, wallVerdictFor, seriesAccess.retry],
   );
 
+  // SESSIONS-PICKER-2 - the "My results" panel (the history rail, moved behind the header control).
+  const [resultsOpen, setResultsOpen] = useState(false);
+  const openResults = useCallback(() => setResultsOpen(true), []);
+  const closeResults = useCallback(() => setResultsOpen(false), []);
+
   const openStored = useCallback(
     async (record: SessionRecord) => {
       // A submitted-but-not-uploaded test is stored as "partial" (its objective rows count as
@@ -1857,16 +1862,23 @@ export default function ChapterTestPage() {
             <PageGuide id="ct_entry" step="page" uid={user && !user.isLocalSession ? user.uid : null} placement="end" bare />
           </div>
 
-          <div className="lt-ct__setup">
-            <ChapterTestHistoryRail
+          {/* SESSIONS-PICKER-2 - "My results": the history rail moved, unchanged, into this panel. */}
+          {resultsOpen && (
+            <ChapterTestResultsPanel
               topicLabel={topicName}
               records={railRecords}
               paperTag={seriesPaperTag}
               loading={recordsLoading}
-              onOpen={openStored}
+              onOpen={(r) => {
+                setResultsOpen(false);
+                void openStored(r);
+              }}
+              onClose={closeResults}
             />
-
+          )}
+          <div className="lt-ct__setup lt-ct__setup--one">
             <div className="lt-ct__setup-main">
+              <ChapterTestResultsButton records={railRecords} loading={recordsLoading} onOpen={openResults} />
               <div className="lt-ct__card">
                 <div className="lt-ct__eyebrow" data-testid={seriesTest ? "ct-series-label" : undefined}>
                   {seriesTest ? `${chapterTestSeriesLabel(seriesTest)} · ${topicName}` : `Chapter Test · ${topicName}`}

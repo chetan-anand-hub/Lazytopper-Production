@@ -1,4 +1,4 @@
-// SESSIONS-PICKER-1 - the Practice hub's "Your sessions" picker: its three choices, where each goes
+// SESSIONS-PICKER-1 - the Practice hub's "My results" picker: its three choices, where each goes
 // (that page with its history panel open), honest per-set counts from this device's records, the
 // Important Questions mapping (no history of its own -> Quick Practice, said plainly), and closing.
 
@@ -60,7 +60,7 @@ describe("<SessionsPicker>", () => {
 
   it("is a labelled dialog with the three practice sets, first choice focused", () => {
     mount();
-    const dlg = screen.getByRole("dialog", { name: "Your sessions" });
+    const dlg = screen.getByRole("dialog", { name: "My results" });
     expect(dlg.getAttribute("aria-modal")).toBe("true");
     const names = ["Worksheets", "Quick Practice", "Important Questions"];
     for (const n of names) expect(screen.getByText(n)).toBeTruthy();

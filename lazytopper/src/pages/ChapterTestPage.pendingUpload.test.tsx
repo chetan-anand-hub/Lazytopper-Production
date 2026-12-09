@@ -139,6 +139,7 @@ describe("PENDING-UPLOAD-1 · Chapter Test pending card -> upload step", () => {
     expect(records.list[0] as SessionRecord).toMatchObject({ status: "partial" }); // what real submit writes
     saveChapterTestPaper(USER as never, snap());
     await mount();
+    fireEvent.click(await screen.findByTestId("ct-history-button", undefined, { timeout: 30000 })); // SESSIONS-PICKER-2: the cards live behind "My results"
     fireEvent.click(await screen.findByText(/Awaiting sheet/));
     await waitFor(() => expect(document.body.textContent).toContain(CODE));
     // The upload step, not the read-only card: no "Done"-only dead end.
@@ -167,6 +168,7 @@ describe("PENDING-UPLOAD-1 · Chapter Test pending card -> upload step", () => {
     await waitFor(() => expect(vi.mocked(getDoc).mock.calls.length).toBeGreaterThan(0));
     await new Promise((r) => setTimeout(r, 50));
     const calls = vi.mocked(getDoc).mock.calls.length;
+    fireEvent.click(await screen.findByTestId("ct-history-button", undefined, { timeout: 30000 })); // SESSIONS-PICKER-2: the cards live behind "My results"
     fireEvent.click(await screen.findByText(/Awaiting sheet/));
     await waitFor(() => expect(screen.queryByRole("button", { name: "Done" })).not.toBeNull());
     expect(vi.mocked(getDoc).mock.calls.length - calls, "exactly one snapshot lookup").toBe(1);
@@ -176,6 +178,7 @@ describe("PENDING-UPLOAD-1 · Chapter Test pending card -> upload step", () => {
   it("★ (c) PAPER-REBUILD-1 D103a: no snapshot -> the owner's honest line, 'Start a new test' + Done, NO upload", async () => {
     records.list = [submittedRecord()];
     await mount();
+    fireEvent.click(await screen.findByTestId("ct-history-button", undefined, { timeout: 30000 })); // SESSIONS-PICKER-2: the cards live behind "My results"
     fireEvent.click(await screen.findByText(/Awaiting sheet/));
     await waitFor(() =>
       expect(document.body.textContent).toContain(
@@ -195,6 +198,7 @@ describe("PENDING-UPLOAD-1 · Chapter Test pending card -> upload step", () => {
     sessionPayload.response = { ...buildChapterTestResponse({ paper, objective, subjectiveQuestions: [], subjectiveResponse: null }) };
     saveChapterTestPaper(USER as never, snap());
     await mount();
+    fireEvent.click(await screen.findByTestId("ct-history-button", undefined, { timeout: 30000 })); // SESSIONS-PICKER-2: the cards live behind "My results"
     fireEvent.click(await screen.findByText(/Awaiting sheet/));
     await screen.findByRole("button", { name: "Done" });
     sessionPayload.response = null;
@@ -204,6 +208,7 @@ describe("PENDING-UPLOAD-1 · Chapter Test pending card -> upload step", () => {
     records.list = [record("graded")];
     saveChapterTestPaper(USER as never, snap());
     await mount();
+    fireEvent.click(await screen.findByTestId("ct-history-button", undefined, { timeout: 30000 })); // SESSIONS-PICKER-2: the cards live behind "My results"
     fireEvent.click(await screen.findByText(/Real Numbers · Test #7/));
     await screen.findByRole("button", { name: "Done" });
     expect(screen.queryByRole("button", { name: /Upload answer sheet/ })).toBeNull();

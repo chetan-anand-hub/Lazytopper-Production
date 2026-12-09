@@ -2478,7 +2478,7 @@ export default function DesktopPracticePage() {
             cursor: "pointer",
           }}
         >
-          Your past sessions
+          My results
         </button>
       ) : null,
     [showQpHistoryLink, openQuickPracticeHistory],
@@ -2556,7 +2556,7 @@ export default function DesktopPracticePage() {
               aria-expanded={sessionsPickerOpen}
               onClick={openSessionsPicker}
             >
-              <span>Your sessions</span>
+              <span>My results</span>
               <span className="lt-sesbtn__caret" aria-hidden="true">⌄</span>
             </button>
           ) : null}

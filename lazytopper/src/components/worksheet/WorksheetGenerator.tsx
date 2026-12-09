@@ -315,7 +315,7 @@ function parseEntryContext(search: string): EntryContext {
 
 /** WS-AWAIT-1 — the deep link that opens a pending worksheet's upload. */
 export const UPLOAD_PARAM = "upload";
-/** SESSIONS-PICKER-1: `?history=1` opens "Your worksheets" on arrival (the Practice hub's picker). */
+/** SESSIONS-PICKER-1: `?history=1` opens "My results" (worksheets) on arrival (the Practice hub's picker). */
 export const HISTORY_PARAM = "history";
 /** The reminder's link: this page (with its subject + scope, which the builder needs) plus `upload=<code>`. */
 export function uploadReminderPath(pathname: string, search: string, code: string): string {
@@ -1173,8 +1173,8 @@ function WorksheetGeneratorInner() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [uploadParam, authLoading, reviewUid]);
 
-  // ── SESSIONS-PICKER-1 — `?history=1` opens "Your worksheets" once on arrival (the Practice hub's
-  // "Your sessions" picker). Signed-in only (a signed-out visit keeps the link through login);
+  // ── SESSIONS-PICKER-1 — `?history=1` opens "My results" once on arrival (the Practice hub's
+  // "My results" picker). Signed-in only (a signed-out visit keeps the link through login);
   // consumed once and stripped with `replace`. Opens the list only - never grades or records.
   const historyParam = new URLSearchParams(location.search).get(HISTORY_PARAM) === "1";
   const historyConsumedRef = useRef(false);
@@ -1249,9 +1249,9 @@ function WorksheetGeneratorInner() {
   // The header history control renders across build + preview (shared chrome).
   const historyControl = (
     <button type="button" className={`lt-ws__histbtn ${SESSIONS_BTN}`} data-testid="ws-history-button" onClick={() => openHistory(false)}>
-      <span className="lt-ws__histmain">Your worksheets</span>
+      <span className="lt-ws__histmain">My results</span>{" "}
       <span className="lt-ws__histcnt lt-sesbtn__cnt">· {records.length}</span>
-      {pending.length > 0 && <span className="lt-ws__histawait lt-sesbtn__await">{pending.length} awaiting</span>}
+      {pending.length > 0 && <> <span className="lt-ws__histawait lt-sesbtn__await">{pending.length} awaiting</span></>}
       <span className="lt-ws__histcaret lt-sesbtn__caret" aria-hidden="true">⌄</span>
     </button>
   );

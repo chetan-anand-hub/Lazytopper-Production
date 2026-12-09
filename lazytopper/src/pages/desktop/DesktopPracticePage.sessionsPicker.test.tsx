@@ -1,4 +1,4 @@
-// SESSIONS-PICKER-1 - the Practice hub's "Your sessions" button opens a PICKER (lazy chunk); a
+// SESSIONS-PICKER-1 - the Practice hub's "My results" button opens a PICKER (lazy chunk); a
 // choice takes the student to that page with its history panel open (`history=1`).
 //   - signed-in only (a signed-out / local browse session sees the hub exactly as before);
 //   - Worksheets -> the builder (subject + whole-subject scope, else it bounces to the hub);
@@ -51,13 +51,13 @@ async function openPicker() {
   expect(btn.getAttribute("aria-haspopup")).toBe("dialog");
   expect(btn.className).toContain("lt-sesbtn");
   fireEvent.click(btn);
-  return screen.findByRole("dialog", { name: "Your sessions" }, { timeout: 20000 });
+  return screen.findByRole("dialog", { name: "My results" }, { timeout: 20000 });
 }
 
 beforeEach(() => window.localStorage.clear());
 afterEach(cleanup);
 
-describe("Practice hub - 'Your sessions' picker (SESSIONS-PICKER-1)", () => {
+describe("Practice hub - 'My results' picker (SESSIONS-PICKER-1)", () => {
   for (const desktop of [true, false]) {
     const w = desktop ? "desktop" : "mobile";
     it(`${w}: Worksheets -> the worksheet page with its list open`, async () => {
@@ -92,7 +92,7 @@ describe("Practice hub - 'Your sessions' picker (SESSIONS-PICKER-1)", () => {
     await renderHub();
     await openPicker();
     fireEvent.keyDown(window, { key: "Escape" });
-    expect(screen.queryByRole("dialog", { name: "Your sessions" })).toBeNull();
+    expect(screen.queryByRole("dialog", { name: "My results" })).toBeNull();
     expect(screen.queryByTestId("probe")).toBeNull();
   }, 30000);
 

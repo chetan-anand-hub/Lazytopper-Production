@@ -95,7 +95,7 @@ describe("Practice hub - past sessions moved to the Quick Practice page (QP-HIST
     expect(screen.queryByText(/QP-M-REAL-0000000/)).toBeNull();
   });
 
-  it("★★ one small 'Your past sessions' link opens the Quick Practice page with its history panel (history=1)", async () => {
+  it("★★ one small 'My results' link (was 'Your past sessions') opens the Quick Practice page with its history panel (history=1)", async () => {
     auth.user = { uid: "u1" };
     await renderHub();
     fireEvent.click(screen.getByTestId("hub-qp-history-link"));

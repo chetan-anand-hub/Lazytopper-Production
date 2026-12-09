@@ -1,11 +1,12 @@
 // SESSIONS-PICKER-1 (owner ask, 9 Dec 2026: "the 'your sessions' button ... is barely visible, and
 // its easy for students to miss. give it a color and 3d design so that students dont miss it").
 //
-// ONE style for every "Your sessions / Your worksheets / Your mocks / Your papers" history control:
+// ONE style for every "My results" history control (SESSIONS-PICKER-2; was "Your sessions / Your
+// worksheets / Your mocks / Your papers"):
 //   Worksheet (WorksheetGenerator) · Quick Practice (QuickPracticeHistoryButton) · Full Mock
 //   (FullMockPage, via fullMockStyles) · Answer Checker (DesktopCheckImprovePage) · the Practice
-//   hub's "Your sessions" picker button (DesktopPracticePage).
-// Chapter Test has no such button - its history is an always-visible rail on the setup screen.
+//   hub's "My results" picker button (DesktopPracticePage).
+// Chapter Test (SESSIONS-PICKER-2): components/chaptertest/ChapterTestResultsPanel.tsx - its history rail moved into the panel.
 //
 // A green, raised key on the soft-white page (both gradient stops >= 4.5:1 against the white label -
 // greenContrast.guard): a top-lit gradient, a darker bottom edge, and a press

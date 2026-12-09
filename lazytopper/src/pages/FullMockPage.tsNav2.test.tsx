@@ -2,7 +2,7 @@
 //   - a series paper `?paper=2` is titled "Maths · Full-Length Test 2" (eyebrow "Test Series · Maths"), not the student's personal
 //     attempt count "Maths · Mock #3"; the record it saves carries that same name (the FM code is unchanged);
 //   - a non-series mock keeps "Maths · Mock #N";
-//   - "Your mocks · 2 · 1 awaiting" has a separator between the count and the awaiting pill;
+//   - "My results · 2 · 1 awaiting" has a separator between the count and the awaiting pill;
 //   - kill switch VITE_TS_NAV2_DISABLED restores the personal name, the old eyebrow and no separator.
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { render, screen, cleanup, fireEvent, waitFor } from "@testing-library/react";
@@ -122,7 +122,7 @@ describe("TS-NAV-2 · one name per paper on the Full Mock page", () => {
     expect(call.paper.name).toBe("Maths · Mock #3");
   }, 300000);
 
-  it("'Your mocks · 2 · 1 awaiting': a separator between the count and the awaiting pill", async () => {
+  it("'My results · 2 · 1 awaiting': a separator between the count and the awaiting pill", async () => {
     mount("/full-mock/10/Maths?paper=2");
     await title();
     const sep = await screen.findByTestId("fm-hctl-sep", {}, { timeout: 60000 });

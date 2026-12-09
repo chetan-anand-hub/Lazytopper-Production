@@ -227,6 +227,7 @@ describe("AWAIT-1 · Upload on a downloaded Chapter Test", () => {
     });
     fs.writes = [];
     await mount();
+    fireEvent.click(await screen.findByTestId("ct-history-button", undefined, { timeout: 30000 })); // SESSIONS-PICKER-2: the cards live behind "My results"
     await screen.findByText(/Awaiting sheet/, undefined, { timeout: 30000 });
     // Item 2: the rail never reads "Objective scored (0/0)" for a downloaded paper.
     expect(document.body.textContent).toContain("Awaiting your answers — nothing graded yet.");
@@ -276,6 +277,7 @@ describe("AWAIT-1 · Upload on a downloaded Chapter Test", () => {
     };
     fs.writes = [];
     await mount();
+    fireEvent.click(await screen.findByTestId("ct-history-button", undefined, { timeout: 30000 })); // SESSIONS-PICKER-2: the cards live behind "My results"
     fireEvent.click(await screen.findByText(/Awaiting sheet/, undefined, { timeout: 30000 }));
     await screen.findByTestId("section-a-picker");
     records.list = [{ ...pendingRecord(), status: "partial", marksAwarded: 2, marksTotal: 2 }];
@@ -296,6 +298,7 @@ describe("AWAIT-1 · Upload on a downloaded Chapter Test", () => {
     });
     fs.writes = [];
     await mount();
+    fireEvent.click(await screen.findByTestId("ct-history-button", undefined, { timeout: 30000 })); // SESSIONS-PICKER-2: the cards live behind "My results"
     fireEvent.click(await screen.findByText(/Awaiting sheet/, undefined, { timeout: 30000 }));
     await screen.findByTestId("section-a-picker");
     vi.mocked(getDoc).mockResolvedValueOnce({ exists: () => true, data: () => pendingRecord(), metadata: { fromCache: true } } as never);
@@ -313,6 +316,7 @@ describe("AWAIT-1 · Upload on a downloaded Chapter Test", () => {
     });
     fs.writes = [];
     await mount();
+    fireEvent.click(await screen.findByTestId("ct-history-button", undefined, { timeout: 30000 })); // SESSIONS-PICKER-2: the cards live behind "My results"
     fireEvent.click(await screen.findByText(/Awaiting sheet/, undefined, { timeout: 30000 }));
     await new Promise((r) => setTimeout(r, 50));
     expect(screen.queryByTestId("section-a-picker")).toBeNull();
@@ -330,6 +334,7 @@ describe("AWAIT-1 · Upload on a downloaded Chapter Test", () => {
     records.list = [{ ...pendingRecord(), status: "partial" }];
     saveChapterTestPaper(auth.user as never, { code: CODE, name: paper.name!, subject: "Maths", topicKey: "real-numbers", paper, objective });
     await mount();
+    fireEvent.click(await screen.findByTestId("ct-history-button", undefined, { timeout: 30000 })); // SESSIONS-PICKER-2: the cards live behind "My results"
     fireEvent.click(await screen.findByText(/Awaiting sheet/, undefined, { timeout: 30000 }));
     const step = await screen.findByTestId("upload-step");
     expect(step.textContent).toContain(`${CODE} · objective 2/2`);
@@ -361,6 +366,7 @@ describe("SHEET-HEADER-1 · Chapter Test graded sheet header", () => {
     records.list = [{ ...pendingRecord(), status: "partial" }];
     saveChapterTestPaper(auth.user as never, { code: CODE, name: paper.name!, subject: "Maths", topicKey: "real-numbers", paper, objective });
     await mount();
+    fireEvent.click(await screen.findByTestId("ct-history-button", undefined, { timeout: 30000 })); // SESSIONS-PICKER-2: the cards live behind "My results"
     fireEvent.click(await screen.findByText(/Awaiting sheet/, undefined, { timeout: 30000 }));
     await screen.findByTestId("upload-step");
     const before = Date.now();

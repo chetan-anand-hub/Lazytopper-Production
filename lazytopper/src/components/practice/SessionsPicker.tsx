@@ -1,4 +1,5 @@
-// SESSIONS-PICKER-1 (owner ask, 9 Dec 2026) - the Practice hub's "Your sessions" PICKER.
+// SESSIONS-PICKER-1 (owner ask, 9 Dec 2026) - the Practice hub's "My results" PICKER (renamed from
+// "Your sessions" by SESSIONS-PICKER-2, owner ruling 9 Dec 08:22; portalled to <body> like the panels).
 //
 // "on practice hub page also there should be a 'your sessions' button, but it should be a picker,
 // which allows students to see the past session of a particular practice set (worksheet/quick
@@ -21,6 +22,7 @@
 // so the line says "on this device". Zero -> an honest "None saved on this device yet", never a
 // made-up number. Lazy-loaded by the hub: nothing here is in the entry chunk.
 import { useEffect, useMemo, useRef } from "react";
+import { createPortal } from "react-dom";
 import { getSurfaceHistory } from "../../services/progressStore";
 
 export type SessionsPickerSet = "worksheet" | "quick-practice" | "important-questions";
@@ -78,7 +80,8 @@ export default function SessionsPicker({ uid, grade, subject, onClose, onChoose 
 
   const choose = (set: SessionsPickerSet) => onChoose(sessionsPickerHref(set, grade, subject));
 
-  return (
+  if (typeof document === "undefined") return null;
+  return createPortal(
     <div className="lt-sesp__dim" data-testid="sessions-picker" onClick={onClose}>
       <style>{SESP_CSS}</style>
       <div
@@ -90,7 +93,7 @@ export default function SessionsPicker({ uid, grade, subject, onClose, onChoose 
       >
         <div className="lt-sesp__head">
           <div className="lt-sesp__ht">
-            <span className="lt-sesp__title" id="lt-sesp-title">Your sessions</span>
+            <span className="lt-sesp__title" id="lt-sesp-title">My results</span>
             <span className="lt-sesp__sub">Pick a practice set to see its scorecards and download graded sheets.</span>
           </div>
           <button type="button" className="lt-sesp__x" onClick={onClose} aria-label="Close" data-testid="sessions-picker-close">
@@ -142,7 +145,8 @@ export default function SessionsPicker({ uid, grade, subject, onClose, onChoose 
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

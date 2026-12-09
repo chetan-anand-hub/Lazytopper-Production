@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import SurfaceHistory from "../results/SurfaceHistory";
 import type { SessionRecord } from "../../services/sessionRecords";
 
@@ -13,6 +14,13 @@ import type { SessionRecord } from "../../services/sessionRecords";
  * The page stays visible behind a semi-transparent dim; Escape / dim-click / ✕ all
  * close. `z-index` sits BELOW the scorecard (1000) so a tapped row's scorecard layers
  * on top of the panel. `pendingOnly` powers the banner's "See all N →" deep-link.
+ *
+ * SESSIONS-PICKER-2 (owner, 9 Dec 2026: "the card doesnt open right there, i have to scroll down on
+ * mobile"): the panel is PORTALLED to <body>. Inside the app's <main class="animate-float-up"> (an
+ * identity transform left by the entrance animation) a `position: fixed` box is positioned against
+ * <main>, not the viewport, so at 360px the bottom sheet landed below the fold. From <body> it is a
+ * true viewport overlay - a bottom sheet on a phone - and focus moves to its heading on open.
+ * Headed "My results" (owner ruling, same day).
  */
 
 interface WorksheetHistoryPanelProps {
@@ -42,21 +50,30 @@ export default function WorksheetHistoryPanel({
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  return (
+  const headingRef = useRef<HTMLSpanElement | null>(null);
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, []);
+
+  if (typeof document === "undefined") return null;
+  return createPortal(
     <div
       className="lt-whp__dim"
       role="dialog"
       aria-modal="true"
-      aria-label="Your worksheets"
+      aria-label="My results · Worksheets"
+      data-testid="ws-history-panel"
       onClick={onClose}
     >
       <style>{WHP_CSS}</style>
       <div className="lt-whp__panel" onClick={(e) => e.stopPropagation()}>
         <div className="lt-whp__head">
           <div className="lt-whp__ht">
-            <span className="lt-whp__htmain">Your worksheets</span>
+            <span className="lt-whp__htmain" ref={headingRef} tabIndex={-1}>
+              My results
+            </span>
             <span className="lt-whp__hsub">
-              {pendingOnly ? "awaiting your answer sheet" : `${count} saved · newest first`}
+              {pendingOnly ? "Worksheets · awaiting your answer sheet" : `Worksheets · ${count} saved · newest first`}
             </span>
           </div>
           <button type="button" className="lt-whp__x" onClick={onClose} aria-label="Close">
@@ -67,7 +84,8 @@ export default function WorksheetHistoryPanel({
           <SurfaceHistory surface="worksheet" uid={uid} embedded pendingOnly={pendingOnly} onUpload={onUpload} />
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
@@ -92,6 +110,7 @@ const WHP_CSS = `
 }
 .lt-whp__ht { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .lt-whp__htmain { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 19px; color: #15233a; }
+.lt-whp__htmain:focus { outline: none; }
 .lt-whp__hsub { font-size: 12px; color: hsl(220, 15%, 42%); }
 .lt-whp__x {
   flex-shrink: 0; background: none; border: none; color: hsl(220, 12%, 55%);
