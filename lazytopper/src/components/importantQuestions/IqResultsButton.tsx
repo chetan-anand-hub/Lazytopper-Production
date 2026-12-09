@@ -74,7 +74,7 @@ export default function IqResultsButton({
   /** The signed-in (cloud) student's uid; empty -> no control at all. */
   uid: string;
   subjectLabel: string;
-  questions: ReadonlyArray<{ id: string; text: string }>;
+  questions: ReadonlyArray<{ id: string; text: string; topic?: string }>;
   practiceHistoryHref: string;
   /** Bump after a fresh check on this page, to re-read the count. */
   refreshKey?: number;

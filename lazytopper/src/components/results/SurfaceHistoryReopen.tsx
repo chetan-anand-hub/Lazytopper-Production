@@ -9,7 +9,7 @@ import type { WorksheetGradeResponse } from "../../ai/aiClient";
 import type { SessionRecord } from "../../services/sessionRecords";
 import { practiceSetPaperKey } from "../../services/limitsClient";
 import ResultsScorecard from "./ResultsScorecard";
-import { storedWorksheetScorecardVariant } from "./scorecardVariants";
+import { storedCheckImproveScorecardVariant, storedWorksheetScorecardVariant } from "./scorecardVariants";
 
 type WorksheetQuestions = NonNullable<Parameters<typeof storedWorksheetScorecardVariant>[1]["questions"]>;
 
@@ -25,6 +25,11 @@ export interface SurfaceHistoryReopenProps {
   /** PDF-FEEDBACK-1 - the download's "page X of N" and its honest failure line. */
   pdfProgress?: string | null;
   pdfError?: string | null;
+  /** IQ-RESULTS-2 - an Important Questions check re-opened from that page's "My results": the Answer
+   *  Checker's stored card (`storedCheckImproveScorecardVariant`, one question) from the stored grade, and
+   *  NO detail lock - the live check on that page has none, and it is not an Answer Checker paper, so it
+   *  must never spend (or be held by) the Answer Checker's free first-of-kind. Absent -> unchanged. */
+  importantQuestion?: boolean;
 }
 
 export default function SurfaceHistoryReopen({
@@ -38,7 +43,24 @@ export default function SurfaceHistoryReopen({
   onUploadSheet,
   pdfProgress,
   pdfError,
+  importantQuestion,
 }: SurfaceHistoryReopenProps) {
+  if (importantQuestion) {
+    return (
+      <ResultsScorecard
+        reopened
+        variant={storedCheckImproveScorecardVariant(record, {
+          gradedDateLabel,
+          onDone: onClose,
+          response,
+          ...(onDownload ? { onDownloadGraded: onDownload, downloading } : {}),
+        })}
+        onClose={onClose}
+        pdfProgress={pdfProgress}
+        pdfError={pdfError}
+      />
+    );
+  }
   return (
     <ResultsScorecard
       // LIMITS-1 PR-2 - a stored re-open obeys the same server lock as the live card; the free

@@ -27,6 +27,7 @@ import {
   effectiveStepStatus,
   stepAnnotationText,
   stepShowsType,
+  v2GradeFields,
   type MarksLostByType,
   type MistakeTypeCounts,
 } from "../../lib/mistakeDisplay";
@@ -36,6 +37,7 @@ import { BRAND_MARK_SRC } from "../../config/brandMark";
 import type {
   CheckSolutionAnnotatedStep,
   CheckSolutionMistakeSummary,
+  WorksheetGradeResponse,
 } from "../../ai/aiClient";
 
 /**
@@ -177,6 +179,61 @@ export function buildCiCoaching(args: {
   });
   if (line) parts.push(line);
   return parts.join(" ");
+}
+
+/**
+ * TUTOR-RETURN-SHEET-1 - the graded sheet of a STORED Answer Checker result, from the stored response
+ * (and its question texts) only: a snapshot of the stored grade, never a re-grade. Null when nothing
+ * was graded (there is no graded sheet to print). A result saved before the question texts were stored
+ * prints each question as "Question text not saved for this older paper".
+ * IQ-RESULTS-2: moved VERBATIM out of DesktopCheckImprovePage (`buildReopenPrintProps`) so the Answer
+ * Checker's re-opened card and Important Questions' "My results" print the SAME sheet from ONE builder.
+ */
+export function storedCheckImprovePrintProps(args: {
+  code: string;
+  name: string;
+  response: WorksheetGradeResponse | null | undefined;
+  questionTexts: ReadonlyArray<string> | null | undefined;
+}): CheckImproveGradedPrintDocProps | null {
+  const { code, name, response, questionTexts } = args;
+  if (!response || !response.results.some(isGradedQuestion)) return null;
+  const ws = response;
+  const single = ws.results.length === 1;
+  const questions: CiGradedQuestion[] = ws.results.map((g, gi) => ({
+    ...(single ? {} : { qNumber: g.qNumber }),
+    questionText: questionTexts?.[gi]?.trim() || "Question text not saved for this older paper",
+    totalMarks: g.totalMarks,
+    marksAwarded: g.marksAwarded,
+    couldNotRead: g.couldNotRead,
+    annotatedSteps: g.annotatedSteps,
+    mistakeSummary: g.mistakeSummary,
+    teacherNote: g.teacherNote,
+    objective: g.objective,
+    ...v2GradeFields(g),
+  }));
+  const pm = paperMarksLost(ws.results);
+  return {
+    code,
+    name,
+    metaLine: single
+      ? `Answer Checker · ${ws.results[0].totalMarks} mark${ws.results[0].totalMarks === 1 ? "" : "s"}`
+      : `Answer Checker · ${ws.totalQuestions} question${ws.totalQuestions === 1 ? "" : "s"} · ${ws.worksheetTotalMarks} marks`,
+    questions,
+    gradedMarksAwarded: ws.gradedMarksAwarded,
+    gradedMarksTotal: ws.gradedMarksTotal,
+    pendingCount: ws.pendingCount,
+    coaching: buildCiCoaching({
+      gradedMarksAwarded: ws.gradedMarksAwarded,
+      gradedMarksTotal: ws.gradedMarksTotal,
+      counts: effectivePaperCounts(ws.results),
+      ...(pm ? { marks: pm.byType } : {}),
+      notAttemptedCount: ws.results.filter((g) => isQuestionNotAttempted(g)).length,
+      mismatchCount: ws.results.filter((g) => gradeStateOf(g) === "answer-mismatch").length,
+      notGradedCount: pendingBreakdown(ws.results, ws.pendingCount).notGraded,
+      outOfScopeCount: pendingBreakdown(ws.results, ws.pendingCount).outOfScope,
+      pendingCount: ws.pendingCount,
+    }),
+  };
 }
 
 export function CheckImproveGradedPrintDoc({

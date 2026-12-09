@@ -107,6 +107,7 @@ import {
 import {
   CheckImproveGradedPrintDoc,
   buildCiCoaching,
+  storedCheckImprovePrintProps,
   type CiGradedQuestion,
   type CheckImproveGradedPrintDocProps,
 } from "../../components/checkimprove/CheckImproveGradedPrintDoc";
@@ -2377,44 +2378,10 @@ const DesktopCheckImprovePageInner: React.FC<{
   // record + payload only. A snapshot of the stored grade, never a re-grade. A paper saved before the
   // question texts were stored prints each question as "Question text not saved for this older paper".
   function buildReopenPrintProps(): CheckImproveGradedPrintDocProps | null {
-    if (!reopen || !reopenResponse || !reopenResponse.results.some(isGradedQuestion)) return null;
-    const ws = reopenResponse;
-    const single = ws.results.length === 1;
-    const questions: CiGradedQuestion[] = ws.results.map((g, gi) => ({
-      ...(single ? {} : { qNumber: g.qNumber }),
-      questionText: reopenTexts?.[gi]?.trim() || "Question text not saved for this older paper",
-      totalMarks: g.totalMarks,
-      marksAwarded: g.marksAwarded,
-      couldNotRead: g.couldNotRead,
-      annotatedSteps: g.annotatedSteps,
-      mistakeSummary: g.mistakeSummary,
-      teacherNote: g.teacherNote,
-      objective: g.objective,
-      ...v2GradeFields(g),
-    }));
-    const pm = paperMarksLost(ws.results);
-    return {
-      code: reopen.id,
-      name: reopen.title,
-      metaLine: single
-        ? `Answer Checker · ${ws.results[0].totalMarks} mark${ws.results[0].totalMarks === 1 ? "" : "s"}`
-        : `Answer Checker · ${ws.totalQuestions} question${ws.totalQuestions === 1 ? "" : "s"} · ${ws.worksheetTotalMarks} marks`,
-      questions,
-      gradedMarksAwarded: ws.gradedMarksAwarded,
-      gradedMarksTotal: ws.gradedMarksTotal,
-      pendingCount: ws.pendingCount,
-      coaching: buildCiCoaching({
-        gradedMarksAwarded: ws.gradedMarksAwarded,
-        gradedMarksTotal: ws.gradedMarksTotal,
-        counts: effectivePaperCounts(ws.results),
-        ...(pm ? { marks: pm.byType } : {}),
-        notAttemptedCount: ws.results.filter((g) => isQuestionNotAttempted(g)).length,
-        mismatchCount: ws.results.filter((g) => gradeStateOf(g) === "answer-mismatch").length,
-        notGradedCount: pendingBreakdown(ws.results, ws.pendingCount).notGraded,
-        outOfScopeCount: pendingBreakdown(ws.results, ws.pendingCount).outOfScope,
-        pendingCount: ws.pendingCount,
-      }),
-    };
+    // IQ-RESULTS-2 - the ONE stored-result builder (CheckImproveGradedPrintDoc), shared with
+    // Important Questions' "My results"; moved there verbatim from here.
+    if (!reopen) return null;
+    return storedCheckImprovePrintProps({ code: reopen.id, name: reopen.title, response: reopenResponse, questionTexts: reopenTexts });
   }
   async function downloadReopenSheet() {
     const props = buildReopenPrintProps();
