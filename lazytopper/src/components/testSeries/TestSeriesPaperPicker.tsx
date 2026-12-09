@@ -3,7 +3,9 @@ import { Link } from "react-router-dom";
 import {
   DIFFICULTY_EXPLAINER,
   DIFFICULTY_LABELS,
+  filterByDifficulty,
   loadPaperDifficulty,
+  noPaperOfLabelLine,
   showsChip,
   tsDifficultyDisabled,
   type PaperDifficultyLabel,
@@ -25,6 +27,9 @@ import { FOCUS_THEMES, loadFocusSetMeta, type FocusSet, type FocusSetMeta, type 
  *
  * TS-DIFF-1: an "Easier / Standard / Harder" chip + a filter on the full-length list. The labels are LAZY (paperDifficulty.json is its own
  * chunk, fetched after mount), so the first paint is unchanged; until they load - or under VITE_TS_DIFFICULTY_DISABLED - nothing shows.
+ * TS-DIFF-2 (owner, 9 Dec 2026): chapter papers too - every paper option carries its label (relative to its chapter) and the chapter's
+ * Paper list has the same "All / Easier / Standard / Harder" filter. A chapter with no paper of the chosen label keeps all its papers
+ * and says so (never an empty list).
  *
  * TS-THEMES-1: a third segment, "Focus sets" (a BONUS: short papers on one question type, not counted in the series' test count),
  * shown only when the page passes `focusSets` (none under VITE_TS_FOCUS_SETS_DISABLED). Theme (select), then set 1..5 (select, with
@@ -127,6 +132,18 @@ export function writePickerMemory(m: PickerMemory): void {
 type DiffFilter = "all" | PaperDifficultyLabel;
 const FILTERS: ReadonlyArray<{ id: DiffFilter; text: string }> = [{ id: "all", text: "All" }, ...DIFFICULTY_LABELS.map((l) => ({ id: l, text: l }))];
 
+function DiffFilterSeg({ value, onPick, label, testId, idPrefix, span }: { value: DiffFilter; onPick: (f: DiffFilter) => void; label: string; testId: string; idPrefix: string; span?: boolean }) {
+  return (
+    <div className={`lt-ts-pick__seg lt-ts-pick__seg--4${span ? " lt-ts-pick__span" : ""}`} role="group" aria-label={label} data-testid={testId}>
+      {FILTERS.map((f) => (
+        <button key={f.id} type="button" className="lt-ts-pick__segbtn" aria-pressed={value === f.id} onClick={() => onPick(f.id)} data-testid={`${idPrefix}-${f.id}`}>
+          {f.text}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function DifficultyChip({ label, testId }: { label: PaperDifficultyLabel; testId: string }) {
   return (
     <span className={`lt-ts-diff lt-ts-diff--${label.toLowerCase()}`} aria-label={`Difficulty: ${label}`} data-testid={testId}>
@@ -171,6 +188,7 @@ export default function TestSeriesPaperPicker({ chapters, mocks, rounds, progres
   // TS-DIFF-1: the labels arrive after mount (lazy chunk); null = not loaded, killed, or failed -> no chip, no filter.
   const [diff, setDiff] = useState<PaperDifficultyMap | null>(null);
   const [diffFilter, setDiffFilter] = useState<DiffFilter>("all");
+  const [chDiffFilter, setChDiffFilter] = useState<DiffFilter>("all");
   useEffect(() => {
     if (tsDifficultyDisabled()) return;
     let live = true;
@@ -243,7 +261,11 @@ export default function TestSeriesPaperPicker({ chapters, mocks, rounds, progres
   }, [progress, chapters, mocks]);
 
   const group = subjectGroups.find((g) => g[0].baseCode === chapterKey) ?? subjectGroups[0];
-  const chapterTest = group ? group.find((c) => c.paper === paper) ?? group[0] : undefined;
+  // TS-DIFF-2: the chapter's Paper list, narrowed by the chapter filter; no match -> every paper, with an honest line (chNoMatch).
+  const chFiltered = group && diff ? filterByDifficulty(group, chDiffFilter, (c) => labelOf(c.code)) : null;
+  const chNoMatch = Boolean(group && diff && chDiffFilter !== "all" && chFiltered === null);
+  const papersShown = group ? chFiltered ?? group : undefined;
+  const chapterTest = papersShown ? papersShown.find((c) => c.paper === paper) ?? papersShown[0] : undefined;
   // The filter only narrows the full-length list; an empty result (cannot happen with real labels) falls back to the whole list.
   const filteredMocks = useMemo(() => {
     if (!diff || diffFilter === "all") return subjectMocks;
@@ -355,6 +377,19 @@ export default function TestSeriesPaperPicker({ chapters, mocks, rounds, progres
 
       {shownType === "chapter" ? (
         <div className="lt-ts-pick__row" data-testid="ts-pick-chapter-row">
+          {diff && group && group.length > 1 && (
+            <DiffFilterSeg
+              value={chDiffFilter}
+              onPick={(f) => {
+                touch();
+                setChDiffFilter(f);
+              }}
+              label="Filter chapter papers by difficulty"
+              testId="ts-pick-ch-diff-filter"
+              span
+              idPrefix="ts-pick-ch-diff"
+            />
+          )}
           <label className="lt-ts-pick__fld lt-ts-pick__fld--wide">
             <span className="lt-ts-pick__lbl">Chapter</span>
             <select
@@ -386,13 +421,18 @@ export default function TestSeriesPaperPicker({ chapters, mocks, rounds, progres
                 }}
                 data-testid="ts-pick-paper"
               >
-                {group.map((p) => (
+                {(papersShown ?? group).map((p) => (
                   <option key={p.code} value={p.paper}>
                     {`Paper ${p.paper}${showsChip("chapter", labelOf(p.code)) ? ` · ${labelOf(p.code)}` : ""}${signedIn ? ` · ${statusWords(status(p.code), true)}` : ""}`}
                   </option>
                 ))}
               </select>
             </label>
+          )}
+          {chNoMatch && chDiffFilter !== "all" && (
+            <p className="lt-ts-diff__note lt-ts-pick__span" role="status" data-testid="ts-pick-ch-diff-none">
+              {noPaperOfLabelLine(chDiffFilter)}
+            </p>
           )}
         </div>
       ) : shownType === "focus" ? (
@@ -449,23 +489,16 @@ export default function TestSeriesPaperPicker({ chapters, mocks, rounds, progres
       ) : (
         <div className="lt-ts-pick__row" data-testid="ts-pick-full-row">
           {diff && (
-            <div className="lt-ts-pick__seg lt-ts-pick__seg--4" role="group" aria-label="Filter full-length papers by difficulty" data-testid="ts-pick-diff-filter">
-              {FILTERS.map((f) => (
-                <button
-                  key={f.id}
-                  type="button"
-                  className="lt-ts-pick__segbtn"
-                  aria-pressed={diffFilter === f.id}
-                  onClick={() => {
-                    touch();
-                    setDiffFilter(f.id);
-                  }}
-                  data-testid={`ts-pick-diff-${f.id}`}
-                >
-                  {f.text}
-                </button>
-              ))}
-            </div>
+            <DiffFilterSeg
+              value={diffFilter}
+              onPick={(f) => {
+                touch();
+                setDiffFilter(f);
+              }}
+              label="Filter full-length papers by difficulty"
+              testId="ts-pick-diff-filter"
+              idPrefix="ts-pick-diff"
+            />
           )}
           <label className="lt-ts-pick__fld lt-ts-pick__fld--wide">
             <span className="lt-ts-pick__lbl">Full-length paper (80 marks, 3 hours)</span>
