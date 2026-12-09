@@ -374,7 +374,7 @@ describe("QP-SCORECARD-2 C · the tutor round trip returns to the SAME scorecard
   });
 });
 
-describe("QP-HISTORY-1 · Your sessions on the Quick Practice page (header control + panel)", () => {
+describe("QP-HISTORY-1 · My results on the Quick Practice page (header control + panel)", () => {
   it("★★ the header control opens the panel (rows, newest first); a row reopens read-only with ZERO recording calls", async () => {
     const { recordId } = await gradeAndAskTutor();
     cleanup();
@@ -383,7 +383,7 @@ describe("QP-HISTORY-1 · Your sessions on the Quick Practice page (header contr
     // Nothing at the bottom of the page any more; the control sits in the header row.
     expect(screen.queryByTestId("qp-past-sessions")).toBeNull();
     const control = await screen.findByTestId("qp-history-button");
-    expect(control.textContent).toContain("Your sessions");
+    expect(control.textContent).toContain("My results");
     expect(control.textContent).toContain("· 1");
     fireEvent.click(control);
     const panel = await screen.findByTestId("qp-history-panel");

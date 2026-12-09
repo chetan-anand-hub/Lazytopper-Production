@@ -472,9 +472,9 @@ check('§4.6 state: imageBase64 is ONE string|null — never an array',
   /const \[imageBase64, setImageBase64\] = useState<string \| null>\(null\)/.test(converged) &&
   !/imageBase64.*useState<string\[\]/.test(converged));
 
-// item 9 — "Your papers" stays a header control (volume rule), not a rail.
-check('§4.9 Your papers: the history control + overlay panel survive',
-  /Your papers ·/.test(convergedRaw) && /<CheckImproveHistoryPanel/.test(converged));
+// item 9 — "Your papers" (renamed "My results", SESSIONS-PICKER-2) stays a header control (volume rule), not a rail.
+check('§4.9 My results (was Your papers): the history control + overlay panel survive',
+  /My results ·/.test(convergedRaw) && /<CheckImproveHistoryPanel/.test(converged));
 
 // ★ The regression the props-diff caught. The twins had drifted and the MOBILE one was
 // AHEAD: it lazily loaded a re-opened paper's per-question payload so the by-topic lens

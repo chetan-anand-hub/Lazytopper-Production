@@ -1,5 +1,5 @@
-// QP-HISTORY-1 - the header control that opens "Your sessions" on the Quick Practice page, the
-// twin of Worksheet's "Your worksheets" button. It is the only eager piece (a few hundred bytes);
+// QP-HISTORY-1 - the header control that opens "My results" (SESSIONS-PICKER-2; was "Your sessions") on
+// the Quick Practice page, the twin of Worksheet's button. It is the only eager piece (a few hundred bytes);
 // the panel it opens is a lazy chunk. Count = this device's saved Quick Practice sessions (the
 // panel itself also merges the cloud); "K awaiting" = sets saved with "Upload later".
 import { useEffect, useMemo, useState } from "react";
@@ -97,9 +97,10 @@ export default function QuickPracticeHistoryButton({
     <>
       <style>{QPHB_CSS}</style>
       <button type="button" className={`lt-qphb ${SESSIONS_BTN}`} data-testid="qp-history-button" onClick={onOpen}>
-        <span className="lt-qphb__main">Your sessions</span>
-        {count > 0 && <span className="lt-qphb__cnt lt-sesbtn__cnt">· {count}</span>}
-        {awaiting > 0 && <span className="lt-qphb__await lt-sesbtn__await">{awaiting} awaiting</span>}
+        <span className="lt-qphb__main">My results</span>
+        {/* SESSIONS-PICKER-2: spaces between the parts, so it reads "My results · 3 2 awaiting", never "· 32 awaiting". */}
+        {count > 0 && <> <span className="lt-qphb__cnt lt-sesbtn__cnt">· {count}</span></>}
+        {awaiting > 0 && <> <span className="lt-qphb__await lt-sesbtn__await">{awaiting} awaiting</span></>}
         <span className="lt-qphb__caret lt-sesbtn__caret" aria-hidden="true">⌄</span>
       </button>
     </>

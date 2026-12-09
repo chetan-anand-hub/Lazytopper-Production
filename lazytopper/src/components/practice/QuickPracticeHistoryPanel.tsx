@@ -1,9 +1,12 @@
-// QP-HISTORY-1 - the "Your sessions" overlay on the Quick Practice page: a placement wrapper that
+// QP-HISTORY-1 - the "My results" overlay on the Quick Practice page (SESSIONS-PICKER-2: renamed from
+// "Your sessions", and PORTALLED to <body> - inside <main class="animate-float-up"> a fixed box is
+// positioned against <main>, so at 360px the bottom sheet opened below the fold; focus moves to the heading): a placement wrapper that
 // embeds <SurfaceHistory surface="quick-practice"> (rows, score chip, dot-strip, honest trend) in
 // the same dim + panel (bottom sheet at <=640px) the Worksheet history uses. Lazy-loaded, so it
 // adds nothing to the entry chunk. The host owns the reopen (`onOpen`), the upload-later hop
 // (`onUpload`) and the graded-sheet download (`download`); this file only lays them out.
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import SurfaceHistory from "../results/SurfaceHistory";
 import type { SessionRecord } from "../../services/sessionRecords";
 
@@ -31,13 +34,21 @@ export default function QuickPracticeHistoryPanel({ uid, onClose, onOpen, onUplo
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
 
-  return (
-    <div className="lt-qphp__dim" role="dialog" aria-modal="true" aria-label="Your Quick Practice sessions" data-testid="qp-history-panel" onClick={onClose}>
+  const headingRef = useRef<HTMLSpanElement | null>(null);
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, []);
+
+  if (typeof document === "undefined") return null;
+  return createPortal(
+    <div className="lt-qphp__dim" role="dialog" aria-modal="true" aria-label="My results · Quick Practice" data-testid="qp-history-panel" onClick={onClose}>
       <style>{QPHP_CSS}</style>
       <div className="lt-qphp__panel" onClick={(e) => e.stopPropagation()}>
         <div className="lt-qphp__head">
           <div className="lt-qphp__ht">
-            <span className="lt-qphp__htmain">Your sessions</span>
+            <span className="lt-qphp__htmain" ref={headingRef} tabIndex={-1}>
+              My results
+            </span>
             <span className="lt-qphp__hsub">Quick Practice · newest first · download a graded sheet any time</span>
           </div>
           <button type="button" className="lt-qphp__x" onClick={onClose} aria-label="Close" data-testid="qp-history-close">
@@ -48,7 +59,8 @@ export default function QuickPracticeHistoryPanel({ uid, onClose, onOpen, onUplo
           <SurfaceHistory surface="quick-practice" uid={uid} embedded cloud onOpen={onOpen} onUpload={onUpload} download={download} />
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
@@ -71,6 +83,7 @@ const QPHP_CSS = `
 }
 .lt-qphp__ht { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .lt-qphp__htmain { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 19px; color: #15233a; }
+.lt-qphp__htmain:focus { outline: none; }
 .lt-qphp__hsub { font-size: 12px; color: hsl(220, 15%, 42%); }
 .lt-qphp__x {
   flex-shrink: 0; background: none; border: none; color: hsl(220, 12%, 55%);

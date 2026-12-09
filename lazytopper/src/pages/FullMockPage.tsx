@@ -2146,9 +2146,9 @@ export default function FullMockPage() {
                   <h1 className="lt-ct__fr" data-testid="fm-title">{paperName ?? `${subject} · Mock`}</h1>
                 </div>
                 <button type="button" className="lt-fm__hctl lt-sesbtn" data-testid="fm-history-button" onClick={() => setPanelOpen(true)}>
-                  <span>Your mocks</span>
+                  <span>My results</span>
                   <span className="lt-fm__hctl-cnt lt-sesbtn__cnt">· {mockRecords.length}</span>
-                  {/* TS-NAV-2: "Your mocks · 2 · 1 awaiting" - not "· 21 awaiting". */}
+                  {/* TS-NAV-2: "My results · 2 · 1 awaiting" - not "· 21 awaiting". */}
                   {awaitingCount > 0 && !tsNav2Off && (
                     <span className="lt-fm__hctl-cnt lt-sesbtn__cnt" data-testid="fm-hctl-sep">
                       {" "}·{" "}
@@ -2675,7 +2675,7 @@ export default function FullMockPage() {
                 <h3 className="lt-ct__confirm-h lt-ct__fr">Leave the mock?</h3>
                 <p className="lt-ct__confirm-p">
                   Your answers and timer are saved — you can resume exactly where you left off from
-                  “Your mocks”. <b>The clock keeps running</b>, just like the exam hall.
+                  “My results”. <b>The clock keeps running</b>, just like the exam hall.
                 </p>
                 <div className="lt-ct__confirm-row">
                   <button type="button" className="lt-ct__btn lt-ct__btn--ghost" onClick={() => setShowExitConfirm(false)}>
@@ -2847,7 +2847,7 @@ export default function FullMockPage() {
                   <span>·</span>
                   <span>
                     Solution-key marks follow the <b>real CBSE scheme per step</b> (variable, not a
-                    flat 1/step). Saved as <b>{activeMock.name}</b> — now in “Your mocks” and feeding
+                    flat 1/step). Saved as <b>{activeMock.name}</b> — now in “My results” and feeding
                     Me / Progress.
                   </span>
                 </div>

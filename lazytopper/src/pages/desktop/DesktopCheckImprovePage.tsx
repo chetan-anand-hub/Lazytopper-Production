@@ -3497,7 +3497,7 @@ const DesktopCheckImprovePageInner: React.FC<{
               <style>{SESSIONS_BTN_CSS}</style>
               <button type="button" className={SESSIONS_BTN} data-testid="ci-history-button" onClick={() => setPanelOpen(true)}>
                 <span>
-                  Your papers · {ciRecordsLoading ? "…" : ciRecords.length}
+                  My results · {ciRecordsLoading ? "…" : ciRecords.length}
                 </span>
                 <span className="lt-sesbtn__caret" aria-hidden="true">⌄</span>
               </button>
@@ -3537,7 +3537,7 @@ const DesktopCheckImprovePageInner: React.FC<{
                 setPanelOpen(true);
               }}
             >
-              Open Your papers
+              Open My results
             </button>
           </div>
         )}

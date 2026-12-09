@@ -4,7 +4,7 @@
 // Pins: the shared stylesheet carries the 3D look (gradient + bottom edge + pressed state), a visible
 // focus ring, a >=44px tap target, readable count / awaiting badge, and reduced-motion; the Quick
 // Practice control renders with it; and every surface's control uses it (Worksheet, Quick Practice,
-// Full Mock, Answer Checker, the Practice hub). Chapter Test has no button (its history is a rail).
+// Full Mock, Answer Checker, the Practice hub, and - SESSIONS-PICKER-2 - Chapter Test).
 
 import { describe, it, expect, afterEach, vi } from "vitest";
 import { render, screen, cleanup, waitFor, fireEvent } from "@testing-library/react";
@@ -94,6 +94,7 @@ describe("every surface's history control uses the shared key", () => {
     ["Full Mock", "pages/FullMockPage.tsx", /className="lt-fm__hctl lt-sesbtn"/],
     ["Answer Checker", "pages/desktop/DesktopCheckImprovePage.tsx", /className=\{SESSIONS_BTN\} data-testid="ci-history-button"/],
     ["Practice hub", "pages/desktop/DesktopPracticePage.tsx", /className=\{`lt-hub-sesbtn \$\{SESSIONS_BTN\}`\}/],
+    ["Chapter Test", "components/chaptertest/ChapterTestResultsPanel.tsx", /className=\{`lt-ctr__btn \$\{SESSIONS_BTN\}`\}/],
   ];
   for (const [name, file, re] of HOSTS) {
     it(`${name}: the control carries the class`, () => {
@@ -108,6 +109,7 @@ describe("every surface's history control uses the shared key", () => {
       "components/fullmock/fullMockStyles.ts",
       "pages/desktop/DesktopCheckImprovePage.tsx",
       "pages/desktop/DesktopPracticePage.tsx",
+      "components/chaptertest/ChapterTestResultsPanel.tsx",
     ]) {
       const text = src(file);
       expect(text.includes(copy), `${file}: its SESSIONS_BTN_CSS copy differs from sessionsButtonStyle.ts`).toBe(true);
@@ -126,6 +128,21 @@ describe("every surface's history control uses the shared key", () => {
     expect(src("components/fullmock/fullMockStyles.ts")).toContain("${SESSIONS_BTN_CSS}");
     expect(src("pages/desktop/DesktopCheckImprovePage.tsx")).toContain("<style>{SESSIONS_BTN_CSS}</style>");
     expect(src("pages/desktop/DesktopPracticePage.tsx")).toContain("${SESSIONS_BTN_CSS}");
+  });
+  it("SESSIONS-PICKER-2: every control reads 'My results' (owner ruling), none the old names", () => {
+    const LABELS: Array<[string, RegExp]> = [
+      ["components/worksheet/WorksheetGenerator.tsx", /<span className="lt-ws__histmain">My results<\/span>/],
+      ["components/practice/QuickPracticeHistoryButton.tsx", /<span className="lt-qphb__main">My results<\/span>/],
+      ["pages/FullMockPage.tsx", /<span>My results<\/span>/],
+      ["pages/desktop/DesktopCheckImprovePage.tsx", /My results · \{ciRecordsLoading/],
+      ["pages/desktop/DesktopPracticePage.tsx", /<span>My results<\/span>/],
+      ["components/chaptertest/ChapterTestResultsPanel.tsx", /<span>My results<\/span>/],
+    ];
+    for (const [file, re] of LABELS) {
+      const text = src(file);
+      expect(text, file).toMatch(re);
+      expect(text, file).not.toMatch(/>\s*Your (sessions|worksheets|mocks|papers)\b/);
+    }
   });
   it("the old flat looks are gone (no competing base rule)", () => {
     expect(src("components/fullmock/fullMockStyles.ts")).not.toMatch(/\.lt-fm__hctl \{ display: inline-flex/);

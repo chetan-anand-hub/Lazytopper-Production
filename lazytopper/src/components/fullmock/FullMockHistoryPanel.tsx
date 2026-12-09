@@ -1,6 +1,6 @@
 // src/components/fullmock/FullMockHistoryPanel.tsx
 //
-// "Your mocks" — the SUBJECT-SCOPED history in an OVERLAY PANEL (spec §4, the
+// "My results" (was "Your mocks") — the SUBJECT-SCOPED history in an OVERLAY PANEL (spec §4, the
 // locked WORKSHEET pattern: volume decides the container — mocks accumulate
 // across two subjects, so a header control opens a scrollable panel, not a
 // rail). Inside: subject filter tabs, then the LOCKED Chapter-Test card shape
@@ -15,7 +15,7 @@
 // dim-click / Escape close (fixed inset — anchored by the viewport, it cannot
 // drift with scroll).
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { isGradedPaperRecord, PAPER_NOT_GRADED_LINE, type SessionRecord, type SessionSubject } from "../../services/sessionRecords";
 import { ScoreRing, DotStrip } from "../chaptertest/ChapterTestHistoryRail";
 
@@ -133,20 +133,32 @@ export default function FullMockHistoryPanel({
     { key: "all", label: "All" },
   ];
 
+  // SESSIONS-PICKER-2 - focus moves to the "My results" heading on open. NOT portalled, unlike the
+  // other surfaces' panels: Full Mock is a bare full-screen route (no transformed <main> above it), so
+  // this fixed panel is already a viewport overlay (bottom sheet at 360px - the real-browser spec pins
+  // that), and its styles read the page's --ct-* tokens, which a <body> portal would lose.
+  const headingRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, []);
+
   return (
     <div
       className="lt-fm__dim"
       role="dialog"
       aria-modal="true"
-      aria-label="Your mocks"
+      aria-label="My results · Full mocks"
+      data-testid="fm-history-panel"
       onClick={onClose}
     >
       <div className="lt-fm__panel" onClick={(e) => e.stopPropagation()}>
         <div className="lt-fm__panel-h">
           <div>
-            <div className="lt-fm__panel-t">Your mocks</div>
+            <div className="lt-fm__panel-t" ref={headingRef} tabIndex={-1}>
+              My results
+            </div>
             <div className="lt-fm__panel-sub">
-              {ordered.length} saved · newest first
+              Full mocks · {ordered.length} saved · newest first
               {showPendingOnly ? " · showing awaiting-sheet only" : ""}
             </div>
           </div>

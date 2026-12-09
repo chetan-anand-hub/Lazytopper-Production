@@ -68,7 +68,7 @@ export const FM_CSS = `
 .lt-fm__headrow { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin: 0 0 14px; flex-wrap: wrap; }
 .lt-fm__headrow h1 { font-size: 24px; font-weight: 600; letter-spacing: -.02em; margin: 0; }
 
-/* ── History header control — "Your mocks · 7 · 1 awaiting ⌄" ── */
+/* ── History header control — "My results · 7 · 1 awaiting ⌄" ── */
 /* SESSIONS-PICKER-1: the look is the shared raised green key (sessionsButtonStyle). */
 ${SESSIONS_BTN_CSS}
 
@@ -123,6 +123,7 @@ ${SESSIONS_BTN_CSS}
 .lt-fm__panel { background: #fff; border: 1px solid var(--ct-line); border-radius: var(--ct-r); box-shadow: 0 12px 40px rgba(21,35,58,.2); width: 100%; max-width: 520px; max-height: 86vh; display: flex; flex-direction: column; overflow: hidden; color: var(--ct-ink); }
 .lt-fm__panel-h { display: flex; justify-content: space-between; align-items: center; padding: 15px 17px; border-bottom: 1px solid var(--ct-line); }
 .lt-fm__panel-t { font-family: var(--ct-fd); font-size: 16px; font-weight: 600; }
+.lt-fm__panel-t:focus { outline: none; }
 .lt-fm__panel-sub { color: var(--ct-ink-3); font-size: 11.5px; font-weight: 400; margin-top: 2px; }
 .lt-fm__panel-x { background: none; border: 0; font-size: 19px; color: var(--ct-ink-3); cursor: pointer; }
 .lt-fm__tabs { display: flex; gap: 6px; padding: 11px 15px 4px; }

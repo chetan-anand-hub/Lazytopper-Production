@@ -1,6 +1,6 @@
 // src/components/checkimprove/CheckImproveHistoryPanel.tsx
 //
-// "Your checked papers" — the C&I history in an OVERLAY PANEL (locked C&I spec §6,
+// "My results" (was "Your checked papers") — the C&I history in an OVERLAY PANEL (locked C&I spec §6,
 // the volume rule: checked papers accumulate fast across both subjects, so a header
 // control opens a scrollable panel — the Worksheet/Full-Mock pattern, not a rail).
 // Inside: subject filter tabs, then the LOCKED Chapter-Test card shape (ScoreRing +
@@ -19,7 +19,8 @@
 // re-declares the shared `--ct-*` tokens (the per-surface self-contained-tokens
 // pattern) and injects the CT + FM stylesheets it composes from.
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { sessionRecordSubjects, type SessionRecord, type SessionSubject } from "../../services/sessionRecords";
 import { ScoreRing, DotStrip } from "../chaptertest/ChapterTestHistoryRail";
 import { CT_CSS } from "../chaptertest/chapterTestStyles";
@@ -124,7 +125,16 @@ export default function CheckImproveHistoryPanel({
     { key: "all", label: "All" },
   ];
 
-  return (
+  // SESSIONS-PICKER-2 - PORTALLED to <body> (the whole token scope with it): inside the app's
+  // <main class="animate-float-up"> a fixed box is positioned against <main>, so at 360px the panel
+  // opened ~170px down and ran past the fold. Focus moves to the "My results" heading on open.
+  const headingRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, []);
+
+  if (typeof document === "undefined") return null;
+  return createPortal(
     <div className="lt-ci-scope">
       <style>{CT_CSS}</style>
       <style>{FM_CSS}</style>
@@ -133,14 +143,17 @@ export default function CheckImproveHistoryPanel({
         className="lt-fm__dim"
         role="dialog"
         aria-modal="true"
-        aria-label="Your checked papers"
+        aria-label="My results · Answer Checker"
+        data-testid="ci-history-panel"
         onClick={onClose}
       >
         <div className="lt-fm__panel" onClick={(e) => e.stopPropagation()}>
           <div className="lt-fm__panel-h">
             <div>
-              <div className="lt-fm__panel-t">Your checked papers</div>
-              <div className="lt-fm__panel-sub">{ordered.length} saved · newest first</div>
+              <div className="lt-fm__panel-t" ref={headingRef} tabIndex={-1}>
+                My results
+              </div>
+              <div className="lt-fm__panel-sub">Answer Checker · {ordered.length} saved · newest first</div>
             </div>
             <button type="button" className="lt-fm__panel-x" onClick={onClose} aria-label="Close">
               ✕
@@ -229,6 +242,7 @@ export default function CheckImproveHistoryPanel({
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
