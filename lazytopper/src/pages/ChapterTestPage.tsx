@@ -1750,6 +1750,8 @@ export default function ChapterTestPage() {
   const partialResult = useMemo(() => {
     if (!paper || !objective) return null;
     if (partialRevealed && partialRevealed.worksheetId === paper.worksheetId) return partialRevealed.response;
+    // A resumed / stored objective may carry no per-question results (the TS-ANALYSIS note above): nothing to build from then.
+    if (!Array.isArray(objective.results)) return null;
     return buildChapterTestResponse({ paper, objective, subjectiveQuestions: subjectiveQs, subjectiveResponse: null });
   }, [paper, objective, subjectiveQs, partialRevealed]);
   const canRevealPartial = !!user?.uid && !user.isLocalSession && !!paper && !!nomen && !!partialResult && resultsPhase === "partial" && !addingPages;

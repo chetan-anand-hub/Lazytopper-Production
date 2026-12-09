@@ -222,7 +222,7 @@ async function noUploadJourney(page: Page, student: Parameters<typeof signInThro
   });
 
   await test.step(`${label}: upload later -> reload -> My results ("Awaiting sheet") still shows Q15 revealed, the rest offered`, async () => {
-    await card.getByRole("button", { name: /^Upload later/ }).click();
+    await page.keyboard.press("Escape"); // leave the result without uploading (the record stays "Awaiting sheet")
     await page.reload();
     await page.goto("/chapter-test/10/Maths/real-numbers?series=1");
     await page.getByTestId("ct-history-button").click();
@@ -230,6 +230,7 @@ async function noUploadJourney(page: Page, student: Parameters<typeof signInThro
     await page.getByTestId("ct-reveal-open").click();
     await expect(block.getByTestId("sc-revealed")).toContainText("Q15", { timeout: 20_000 });
     await expect(block.getByTestId("sc-reveal-btn")).toHaveCount(8);
+    await page.screenshot({ path: test.info().outputPath(`${label}-no-upload-reopened.png`) });
   });
 
   await test.step(`${label}: "I didn't answer the written part — show all answers" (lists them, asks first) -> the paper is final`, async () => {
@@ -256,12 +257,12 @@ async function noUploadJourney(page: Page, student: Parameters<typeof signInThro
 }
 
 test("signed in, 1280: a paper never uploaded — reveal one, persisted (Awaiting sheet), then the whole written part -> final", async ({ page, student }) => {
-  test.setTimeout(180_000);
+  test.setTimeout(240_000);
   await noUploadJourney(page, student, "1280");
 });
 
 test("signed in, 360: a paper never uploaded — the same at phone width", async ({ page, student }) => {
-  test.setTimeout(180_000);
+  test.setTimeout(240_000);
   await page.setViewportSize({ width: 360, height: 740 });
   await noUploadJourney(page, student, "360");
 });

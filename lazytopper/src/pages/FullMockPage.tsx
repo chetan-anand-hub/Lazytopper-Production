@@ -1736,6 +1736,8 @@ export default function FullMockPage() {
   const partialResult = useMemo(() => {
     if (!activeMock || !objective) return null;
     if (partialRevealed && partialRevealed.worksheetId === activeMock.paper.worksheetId) return partialRevealed.response;
+    // A resumed / stored objective may carry no per-question results (the TS-ANALYSIS note above): nothing to build from then.
+    if (!Array.isArray(objective.results)) return null;
     return buildFullMockResponse({ paper: activeMock.paper, objective, subjectiveQuestions: fullMockSubjectiveQuestions(activeMock.paper), subjectiveResponse: null });
   }, [activeMock, objective, partialRevealed]);
   const canRevealPartial = !!user?.uid && !user.isLocalSession && !!activeMock && !!partialResult && resultsPhase === "partial" && !addingPages;
