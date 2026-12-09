@@ -568,8 +568,12 @@ const HighlyProbableQuestionsPage: React.FC = () => {
   );
 
   // IQ-RESULTS-1 - this page's questions (id -> text): "My results" names an older check's question.
+  // IQ-RESULTS-2 - and the chapter it is listed under, so an older check joins its chapter's summary.
   const iqPageQuestions = useMemo(
-    () => subjectBuckets.flatMap((b) => b.questions.map((q) => ({ id: String(q.id), text: String(q.question ?? "") }))),
+    () =>
+      subjectBuckets.flatMap((b) =>
+        b.questions.map((q) => ({ id: String(q.id), text: String(q.question ?? ""), topic: String(b.topic ?? "") })),
+      ),
     [subjectBuckets],
   );
 

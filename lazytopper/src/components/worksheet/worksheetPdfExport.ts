@@ -1244,3 +1244,7 @@ export async function exportGradedCheckImprovePdf(
     ...(opts.onProgress ? { onProgress: opts.onProgress } : {}),
   });
 }
+
+/** IQ-RESULTS-2 - the ONE stored-result builder, reachable from this (tap-loaded) module so a caller
+ *  that prints a stored Answer Checker result needs no second chunk. Same function, re-exported. */
+export { storedCheckImprovePrintProps } from "../checkimprove/CheckImproveGradedPrintDoc";
