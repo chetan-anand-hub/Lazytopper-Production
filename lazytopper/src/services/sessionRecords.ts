@@ -397,9 +397,7 @@ export function loadLocalSessionRecords(uid?: string | null): SessionRecord[] {
     const raw = window.localStorage.getItem(recordsKey(id));
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    // REVEAL-SUBJECT-1: a record saved under the page's subject instead of its paper's (FM-M-02 filed as Science) reads back
-    // with the subject its own id / code encodes. Read-time only.
-    return Array.isArray(parsed) ? parsed.filter(isSessionRecord).map((r) => repairRecordSubject(r)) : [];
+    return Array.isArray(parsed) ? parsed.filter(isSessionRecord) : [];
   } catch {
     return [];
   }
@@ -440,8 +438,7 @@ export async function getSessionRecordsFromCloud(uid?: string | null): Promise<S
   if (!isFirestoreEnabled()) return local;
   try {
     const snap = await withFirestore(({ fs, db }) => fs.getDocs(fs.collection(db, "sessionRecords", id, "records")));
-    // REVEAL-SUBJECT-1: the same read-time subject repair as the device mirror (nothing is written back to Firestore here).
-    const rows = (snap.docs.map((d) => d.data()).filter(isSessionRecord) as SessionRecord[]).map((r) => repairRecordSubject(r));
+    const rows = snap.docs.map((d) => d.data()).filter(isSessionRecord) as SessionRecord[];
     if (!rows.length) return local;
     const merged = mergeById(rows, local);
     writeLocalSessionRecords(id, merged);
@@ -1425,7 +1422,7 @@ export function chapterTestSequence(
   const count = records.filter(
     (r) =>
       r.surface === "chapter-test" &&
-      r.subject === subject &&
+      repairRecordSubject(r).subject === subject && // REVEAL-SUBJECT-1: a record saved under the wrong subject counts under its own
       r.topicKeys.some((k) => resolveCanonicalSlug(k) === slug),
   ).length;
   return count + 1;
@@ -1552,7 +1549,8 @@ export interface FullMockNomenclature {
 /** Durable #NN base: 1 + the count of this student's existing full-mock records
  *  for the subject. Pure — the caller supplies the fetched records. */
 export function fullMockSequence(records: SessionRecord[], subject: SessionSubject): number {
-  return records.filter((r) => r.surface === "full-mock" && r.subject === subject).length + 1;
+  // REVEAL-SUBJECT-1: a record saved under the wrong subject (FM-M-02 as science) counts under the subject its code encodes.
+  return records.filter((r) => r.surface === "full-mock" && repairRecordSubject(r).subject === subject).length + 1;
 }
 
 /** Build the FM code + name from a resolved sequence (pure). */

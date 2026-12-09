@@ -31,11 +31,13 @@ import {
   encodedSubject,
   paperSessionSubject,
   repairRecordSubject,
+  withPaperSubjects,
   subjectFromLabel,
   subjectOfCode,
   subjectOfWorksheetId,
 } from "./paperSubject";
-import { buildChapterTestSessionRecord, buildFullMockSessionRecord, loadLocalSessionRecords } from "../services/sessionRecords";
+import { buildChapterTestSessionRecord, buildFullMockSessionRecord, fullMockSequence, loadLocalSessionRecords } from "../services/sessionRecords";
+import { pendingFromSessionRecords } from "../components/home/pendingPapers";
 import { revealFullMockQuestion } from "../services/fullMockGradeService";
 import { revealChapterTestQuestion } from "../services/chapterTestGradeService";
 import { applyReveal, awaitingUploadResponse } from "./revealAnswer";
@@ -202,16 +204,25 @@ describe("one-time read repair of a record saved under the wrong subject", () =>
     expect(repairRecordSubject(custom).subject).toBe("maths"); // the paper's own id first
   });
 
-  it("the device mirror reads it back as Maths (display + the per-subject filters), nothing else changed", () => {
+  it("the frozen reads stay unchanged; the display / filter layer lists, counts and links it as Maths", () => {
     window.localStorage.setItem("lazytopper.user.u-test.sessionRecords.v1", JSON.stringify([wrong, { ...wrong, id: "FM-S-01", worksheetId: "fm-q", subject: "science" }]));
-    const rows = loadLocalSessionRecords("u-test");
-    expect(rows.find((r) => r.id === "FM-M-02")?.subject).toBe("maths");
-    expect(rows.find((r) => r.id === "FM-S-01")?.subject).toBe("science");
-    expect(rows.filter((r) => r.subject === "maths")).toHaveLength(1);
-    expect(rows.filter((r) => r.subject === "science")).toHaveLength(1);
+    // sessionRecords' read of an old record is frozen (overlay acceptance gates): it returns what was stored...
+    const raw = loadLocalSessionRecords("u-test");
+    expect(raw.find((r) => r.id === "FM-M-02")?.subject).toBe("science");
+    // ...and everything that SHOWS or FILTERS records goes through the repair.
+    const rows = withPaperSubjects(raw);
+    expect(rows.filter((r) => r.subject === "maths").map((r) => r.id)).toEqual(["FM-M-02"]);
+    expect(rows.filter((r) => r.subject === "science").map((r) => r.id)).toEqual(["FM-S-01"]);
     const { subject: _a, ...restRepaired } = rows.find((r) => r.id === "FM-M-02")!;
     const { subject: _b, ...restStored } = wrong;
     expect(restRepaired).toEqual(restStored);
+    // The next mock numbers count it under Maths.
+    expect(fullMockSequence(raw, "maths")).toBe(2);
+    expect(fullMockSequence(raw, "science")).toBe(2);
+    // Home's "Awaiting sheet" row of a mislabelled Maths paper links to the MATHS route.
+    const pending = pendingFromSessionRecords([{ ...wrong, status: "partial" } as SessionRecord]);
+    expect(pending[0].subject).toBe("maths");
+    expect(pending[0].href).not.toMatch(/Science/i);
   });
 });
 
@@ -226,7 +237,7 @@ describe("revealed (not attempted) questions are never a weakness", () => {
     expect(biggestMistakeLossRow(lens)).toBeNull();
     // And the record carries no mistake types for them (Mistake Intelligence's four-type split stays empty).
     const rec = buildFullMockSessionRecord({ paper: MATHS_MOCK, code: "FM-M-02", subject: "maths", response: final, uid: "u" });
-    const ft = rec.fourType as Record<string, number> | null;
+    const ft = rec.fourType as unknown as Record<string, number> | null;
     expect(ft === null || Object.values(ft).every((n) => n === 0)).toBe(true);
   });
 });

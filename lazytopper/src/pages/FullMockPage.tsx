@@ -20,7 +20,7 @@
 // ONE responsive component — pure-CSS reflow, 360px verified.
 
 import { isRevealAnswerDisabled, revealableRows } from "../lib/revealAnswer";
-import { paperSessionSubject } from "../lib/paperSubject";
+import { paperSessionSubject, withPaperSubjects } from "../lib/paperSubject";
 import { isAwaitingUploadRow, isRevealedRow } from "../lib/revealAnswerCopy";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
@@ -441,7 +441,9 @@ export default function FullMockPage() {
       // the Test Series builders serve the paper's ORIGINAL version.
       const [all, readable] = await Promise.all([getSessionRecordsFromCloud(user?.uid), cloudHistoryReadable(user?.uid)]);
       sittingRecordsRef.current = readable ? all : null;
-      setRecords(all);
+      // REVEAL-SUBJECT-1: a record saved under the wrong subject (a Maths mock as science) is listed, counted and re-opened under
+      // the subject its own code encodes (display + filters only; nothing is written).
+      setRecords(withPaperSubjects(all));
       return all;
     } catch {
       sittingRecordsRef.current = null;

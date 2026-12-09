@@ -10,6 +10,9 @@
  *     code encodes, else the caller's fallback (the page's subject — only ever reached by a paper that names none).
  *   · `repairRecordSubject` — read-time repair of a record already saved wrong: when its worksheet id or its code CLEARLY
  *     encodes a subject and the stored one disagrees, the code wins (display + filters). Nothing is written to Firestore.
+ *     Applied where records are SHOWN and FILTERED (Full Mock / Chapter Test "My results", Home's awaiting-sheet rows, the
+ *     next FM / CT number, the stored graded sheet) — never inside sessionRecords' read functions, whose read of an old
+ *     record is frozen by the overlay acceptance gates (check_improve_ / quick_practice_overlay_additive_acceptance.mjs).
  */
 
 export type PaperSubject = "maths" | "science";
@@ -72,4 +75,9 @@ export function repairRecordSubject<T extends { id?: unknown; worksheetId?: unkn
   const encoded = encodedSubject(record.worksheetId, record.id);
   if (!encoded || record.subject === encoded) return record;
   return { ...record, subject: encoded };
+}
+
+/** `repairRecordSubject` over a list (a record that needs no repair is the same object). PURE. */
+export function withPaperSubjects<T extends { id?: unknown; worksheetId?: unknown; subject?: unknown }>(records: readonly T[]): T[] {
+  return records.map((r) => repairRecordSubject(r));
 }

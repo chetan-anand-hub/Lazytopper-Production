@@ -28,6 +28,7 @@
 // DISPLAY ONLY (CLAUDE.md §4a): nothing here grades, scores, types a mistake or records.
 
 import type { AuthUser } from "../../context/AuthContext";
+import { repairRecordSubject } from "../../lib/paperSubject";
 import {
   getSessionRecordsFromCloud,
   isGradedPaperRecord,
@@ -132,7 +133,8 @@ export function pendingFromSessionRecords(records: readonly SessionRecord[]): Pe
     // RESULT-LIST-HONEST-1: a partial whose written sheet was graded is a graded paper, not one waiting for a sheet.
     if (isGradedPaperRecord(r)) continue;
     const surface = r.surface as PendingPaperSurface;
-    const subject: SessionSubject = r.subject === "science" ? "science" : "maths";
+    // REVEAL-SUBJECT-1: the subject the paper's own code encodes (a Maths mock saved as science opens on the Maths route).
+    const subject: SessionSubject = repairRecordSubject(r).subject === "science" ? "science" : "maths";
     out.push({
       surface,
       code: r.id,

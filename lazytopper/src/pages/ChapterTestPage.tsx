@@ -14,6 +14,7 @@
 // the by-section A–D lens). Records: sessionRecords surface "chapter-test" + durable
 // CT-{S}-{TOPIC}-{NN}. ONE responsive component (pure-CSS reflow, no useIsDesktop twin).
 
+import { withPaperSubjects } from "../lib/paperSubject";
 import { isRevealAnswerDisabled, revealableRows } from "../lib/revealAnswer";
 import { isAwaitingUploadRow, isRevealedRow } from "../lib/revealAnswerCopy";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -367,7 +368,9 @@ export default function ChapterTestPage() {
       // the Test Series builders serve the paper's ORIGINAL version.
       const [all, readable] = await Promise.all([getSessionRecordsFromCloud(user?.uid), cloudHistoryReadable(user?.uid)]);
       sittingRecordsRef.current = readable ? all : null;
-      setRecords(all);
+      // REVEAL-SUBJECT-1: a record saved under the wrong subject (a Maths mock as science) is listed, counted and re-opened under
+      // the subject its own code encodes (display + filters only; nothing is written).
+      setRecords(withPaperSubjects(all));
       return all;
     } catch {
       sittingRecordsRef.current = null;
