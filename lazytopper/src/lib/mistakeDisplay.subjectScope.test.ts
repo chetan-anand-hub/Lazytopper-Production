@@ -19,6 +19,7 @@ describe("notGraded outOfScope", () => {
     const line = coachingLine({ marksAwarded: 2, marksTotal: 2, counts: { conceptual: 0, calculation: 0, silly: 0, presentation: 0 }, pendingCount: 1, outOfScopeCount: 1 });
     expect(line).toContain(outOfScopeSummaryLine(1));
     expect(line).not.toMatch(/Re-upload/);
-    expect(outOfScopeSummaryLine(2)).toBe("2 questions not checked — they are outside Maths and Science, so they're not in your score and you weren't charged for them.");
+    expect(outOfScopeSummaryLine(2)).toBe("2 questions not checked (outside Maths and Science): not in your score, not charged.");
+    expect(outOfScopeSummaryLine(1)).toBe("1 question not checked (outside Maths and Science): not in your score, not charged.");
   });
 });

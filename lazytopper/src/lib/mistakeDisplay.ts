@@ -538,11 +538,10 @@ export function mismatchSummaryLine(count: number): string {
 }
 
 /** SUBJECT-SCOPE-1 — a paper's summary line for its questions from another subject (not graded, not charged). */
+// ONE template (not a singular + a plural sentence): this module is in the entry chunk, whose gzip budget
+// (scripts/ops/perf3_entry_chunk_acceptance.mjs) this lane must stay inside.
 export function outOfScopeSummaryLine(count: number): string {
-  const n = Number(count) || 0;
-  return n === 1
-    ? `1 question not checked — it is outside ${SCOPE_SUBJECTS_PHRASE}, so it's not in your score and you weren't charged for it.`
-    : `${n} questions not checked — they are outside ${SCOPE_SUBJECTS_PHRASE}, so they're not in your score and you weren't charged for them.`;
+  return `${countWithUnit(count, "question")} not checked (outside ${SCOPE_SUBJECTS_PHRASE}): not in your score, not charged.`;
 }
 
 /** A paper's summary line for its `notGraded` questions (withheld / timeout / error) — the
