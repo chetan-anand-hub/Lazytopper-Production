@@ -17,6 +17,9 @@ vi.mock("../services/worksheetSessionStore", async (orig) => ({ ...(await orig<t
 import {
   REVEALED_NOTE,
   applyReveal,
+  awaitingUploadResponse,
+  carryRevealedAnswers,
+  revealPick,
   asRevealedRow,
   bankModelOf,
   isRevealableRow,
@@ -30,7 +33,10 @@ import { isGradedQuestion, isQuestionNotAttempted } from "./mistakeDisplay";
 import { isBankMarkableRow } from "../services/markOnPhoto";
 import { withRevealAnswer } from "../components/results/scorecardVariants";
 import RevealAnswerBlock from "../components/results/RevealAnswerBlock";
-import { recordChapterTestQuestion, revealChapterTestQuestion } from "../services/chapterTestGradeService";
+import { buildChapterTestResponse, recordChapterTestQuestion, revealChapterTestQuestion, scoreObjectiveSection } from "../services/chapterTestGradeService";
+import { buildQuickPracticeResponse } from "../services/quickPracticeSessionService";
+import { chapterTestScorecardVariant } from "../components/results/scorecardBankLenses";
+import { isAwaitingUploadRow } from "./revealAnswerCopy";
 import { revealFullMockQuestion } from "../services/fullMockGradeService";
 import { revealWorksheetQuestion } from "../services/worksheetGradeService";
 import type { PersistedWorksheet } from "../services/worksheetSessionStore";
@@ -241,5 +247,90 @@ describe("the graded sheet shows a revealed question's answer", () => {
     const q2 = container.querySelector('.lt-gp__q[data-q="2"]')!;
     expect(q2.textContent).toContain(REVEALED_SHEET_LINE);
     expect(q2.querySelector('[data-testid="gp-model-solution"]')!.textContent).toContain("(x-2)(x-3)=0");
+  });
+});
+
+describe("never uploaded (coordinator ruling 10 Dec 2026): the partial result, the whole written part, Quick Practice, the Answer Checker re-check", () => {
+  const objective = () => scoreObjectiveSection([PAPER.questions[0]] as never, { 1: "2" } as never);
+  const partial = () => buildChapterTestResponse({ paper: PAPER, objective: objective(), subjectiveQuestions: PAPER.questions.slice(1), subjectiveResponse: null });
+
+  it("a submitted paper's written questions are 'awaiting upload' and revealable; Section A is not", () => {
+    const p = partial();
+    expect(p.results.map((r) => isAwaitingUploadRow(r))).toEqual([false, true, true]);
+    expect(revealableRows(p).map((r) => r.qNumber)).toEqual([2, 3]);
+  });
+
+  it("revealing ONE leaves the rest awaiting (partial); the objective line counts only Section A", async () => {
+    const out = await revealChapterTestQuestion({ user: null, paper: PAPER, code: "CT-1", subject: "maths", topicKey: "q", response: partial(), index: 2 });
+    expect(out.kind).toBe("revealed");
+    if (out.kind !== "revealed") return;
+    expect(out.response.pendingCount).toBe(1);
+    expect(out.response.results[2].revealedAnswer).toBe(true);
+    const v = chapterTestScorecardVariant({ name: "T", code: "CT-1", phase: "partial", response: out.response } as never);
+    expect(v.message).toContain("Objective section scored (1/1)");
+  });
+
+  it("'show all answers' reveals the whole written part in ONE server call; the paper is final: Section A + 0s, no MI", async () => {
+    const out = await revealChapterTestQuestion({ user: null, paper: PAPER, code: "CT-1", subject: "maths", topicKey: "q", response: partial(), index: [1, 2] });
+    expect(recordRevealOnServer).toHaveBeenCalledTimes(1);
+    expect((recordRevealOnServer.mock.calls[0][0] as { questions: Array<{ qNumber: number }> }).questions.map((q) => q.qNumber)).toEqual([2, 3]);
+    if (out.kind !== "revealed") throw new Error("not revealed");
+    expect([out.response.pendingCount, out.response.gradedMarksAwarded, out.response.gradedMarksTotal]).toEqual([0, 1, 7]);
+    expect(recordMistake).not.toHaveBeenCalled();
+    expect(recordAttempt).not.toHaveBeenCalled();
+  });
+
+  it("revealPick keeps only revealable rows and names each question's text", () => {
+    const p = partial();
+    expect(revealPick(p, [0, 1, 1], PAPER.questions)).toEqual({ indexes: [1], questions: [{ qNumber: 2, questionText: "Solve x^2 - 5x + 6 = 0." }] });
+    expect(revealPick(p, 0, PAPER.questions)).toBeNull();
+  });
+
+  it("a Worksheet nothing was uploaded for: every question awaiting; the device grade cache is written only once nothing is left waiting", async () => {
+    const base = awaitingUploadResponse(PAPER.worksheetId, PAPER.questions, 7);
+    expect([base.pendingCount, base.gradedCount, base.worksheetTotalMarks]).toEqual([3, 0, 7]);
+    const one = await revealWorksheetQuestion({ user: null, worksheet: PAPER, response: base, index: 0 });
+    if (one.kind !== "revealed") throw new Error("not revealed");
+    expect(saveWorksheetGrade).not.toHaveBeenCalled();
+    const all = await revealWorksheetQuestion({ user: null, worksheet: PAPER, response: one.response, index: [1, 2] });
+    if (all.kind !== "revealed") throw new Error("not revealed");
+    expect(all.response.pendingCount).toBe(0);
+    expect(saveWorksheetGrade).toHaveBeenCalledTimes(1);
+  });
+
+  it("the scorecard offers 'show all answers' for two or more waiting questions; its confirm lists them and reveals them together", () => {
+    const onRevealAll = vi.fn();
+    const v = withRevealAnswer({ surface: "chapter-test" } as never, partial(), { onReveal: vi.fn(), onRevealAll }) as { revealAnswer?: Parameters<typeof RevealAnswerBlock>[0]["block"] };
+    render(<RevealAnswerBlock block={v.revealAnswer!} />);
+    fireEvent.click(screen.getByTestId("sc-reveal-all"));
+    expect(screen.getByTestId("sc-reveal-confirm").textContent).toContain("Q2, Q3:");
+    expect(screen.getByTestId("sc-reveal-confirm").textContent).toContain("You won't be able to upload an answer for these questions afterwards.");
+    fireEvent.click(screen.getByTestId("sc-reveal-yes"));
+    expect(onRevealAll).toHaveBeenCalledWith([1, 2]);
+    cleanup();
+    const one = withRevealAnswer({ surface: "chapter-test" } as never, paper([unread(2, 3)]), { onReveal: vi.fn(), onRevealAll }) as { revealAnswer?: { onRevealAll?: unknown } };
+    expect(one.revealAnswer?.onRevealAll).toBeUndefined();
+    vi.stubEnv("VITE_REVEAL_ANSWER_DISABLED", "1");
+    const off = withRevealAnswer({ surface: "chapter-test" } as never, partial(), { onReveal: vi.fn(), onRevealAll }) as { revealAnswer?: { onRevealAll?: unknown; items: unknown[] } };
+    expect(off.revealAnswer).toBeUndefined();
+  });
+
+  it("Quick Practice: a revealed entry is its final Not attempted · 0, in the graded total, with its answer", () => {
+    const r = buildQuickPracticeResponse([
+      { questionId: "a", marks: 1, mcq: "correct" },
+      { questionId: "b", marks: 3, revealed: { model: bankModelOf(PAPER.questions[1]) } },
+      { questionId: "c", marks: 2 },
+    ]);
+    expect(r.results.map((x) => [x.qNumber, x.marksAwarded, x.revealedAnswer === true])).toEqual([[1, 1, false], [2, 0, true]]);
+    expect([r.gradedMarksAwarded, r.gradedMarksTotal, r.worksheetTotalMarks]).toEqual([1, 4, 6]);
+    expect(r.results[1].revealedModel?.finalAnswer).toBe("x = 2, 3");
+  });
+
+  it("an Answer Checker re-check carries the earlier row's stored worked solution onto the server's revealed row", () => {
+    const sol = { steps: [{ description: "Factorise", working: "(x-2)(x-3)=0", marks: 3 }], totalMarks: 3 };
+    const earlier = paper([{ ...asRevealedRow(unread(2, 3)), modelSolution: sol } as WorksheetQuestionGrade]);
+    const next = paper([{ ...graded(2, 0, 3), revealedAnswer: true }]);
+    expect(carryRevealedAnswers(earlier, next).results[0].modelSolution).toEqual(sol);
+    expect(carryRevealedAnswers(null, next)).toBe(next);
   });
 });

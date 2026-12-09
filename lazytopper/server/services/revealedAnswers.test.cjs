@@ -258,3 +258,15 @@ test('a store that cannot be read never blocks a grade (fail-open, logged)', asy
     assert.equal(await svc.partitionForGrade(req, 'ws-1', [{ qNumber: 1, questionText: 'x' }]), null);
   } finally { console.warn = warn; }
 });
+
+test('never uploaded: the whole written part revealed in one call; a later upload of that paper is refused (409), charged nothing', async () => {
+  const g = await gradeRig({ revealed: [{ worksheetId: 'ct-paper-2', questions: [{ qNumber: 7, questionText: Q7 }, { qNumber: 8, questionText: Q8 }] }] });
+  const res = { setHeader() {} };
+  const sheet = { ...paperBody('ct-paper-2', [[7, Q7], [8, Q8]]), questions: paperBody('ct-paper-2', [[7, Q7], [8, Q8]]).questions.map((q) => ({ ...q, textAnswer: '' })), imageBase64: 'JVBERi0xLjQK', imageMimeType: 'application/pdf' };
+  await g.route.handleGradeWorksheet(g.req(sheet), res);
+  assert.equal(g.captured().status, 409);
+  assert.match(g.captured().body.error, /You chose to see the answers to Q7, Q8/);
+  assert.deepEqual(g.captured().body.revealed, [7, 8]);
+  assert.equal(chargeableCountOf(res), 0);
+  assert.equal(g.prompts.length, 0);
+});
