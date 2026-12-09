@@ -332,10 +332,23 @@ function inkBox(el: Element, o: { left: number; top: number }): Box | null {
   };
   // every descendant's rect, clipped by its overflow-hidden ancestors (KaTeX draws a root's line as a 400em-wide SVG inside an
   // overflow:hidden box); KaTeX's MathML copy (.katex-mathml) is clipped to nothing on screen, so only .katex-html counts
+  // only what paints: text (its glyph boxes), SVG (roots, arrows) and ruled / filled boxes (fraction bars) - never KaTeX's invisible
+  // struts and vertical-list spacers, which reach well above and below the maths
+  const range = document.createRange();
   const visit = (e: Element, c: Clip) => {
     const cs = getComputedStyle(e);
-    if (cs.display === "none") return;
-    for (const x of Array.from(e.getClientRects())) take(x, c);
+    if (cs.display === "none" || cs.visibility === "hidden") return;
+    const paints =
+      e instanceof SVGElement ||
+      ["Top", "Right", "Bottom", "Left"].some((s) => cs[`border${s}Style` as "borderTopStyle"] !== "none" && (parseFloat(cs[`border${s}Width` as "borderTopWidth"]) || 0) > 0) ||
+      (parseCssColor(cs.backgroundColor)?.a ?? 0) > 0;
+    if (paints) for (const x of Array.from(e.getClientRects())) take(x, c);
+    if (e instanceof SVGElement) return;
+    for (const n of Array.from(e.childNodes)) {
+      if (n.nodeType !== Node.TEXT_NODE || !(n.textContent ?? "").trim()) continue;
+      range.selectNodeContents(n);
+      for (const x of Array.from(range.getClientRects())) take(x, c);
+    }
     let inner = c;
     if (cs.overflowX !== "visible" || cs.overflowY !== "visible") {
       const br = e.getBoundingClientRect();
@@ -345,7 +358,9 @@ function inkBox(el: Element, o: { left: number; top: number }): Box | null {
   };
   visit(el.querySelector(".katex-html") ?? el, { l: -Infinity, t: -Infinity, r: Infinity, b: Infinity });
   if (!Number.isFinite(l)) return null;
-  return { x: l - o.left, y: t - o.top, w: r - l, h: b - t };
+  // a glyph's ink may overhang its advance box (italic maths letters): a small margin all round
+  const pad = 1.5;
+  return { x: l - o.left - pad, y: t - o.top - pad, w: r - l + 2 * pad, h: b - t + 2 * pad };
 }
 
 function borderSide(cs: CSSStyleDeclaration, side: "Top" | "Right" | "Bottom" | "Left") {
@@ -808,6 +823,45 @@ export async function rasterizeIslands(list: DisplayList, host: HTMLElement, htm
   }
   const crops = islands.filter((i) => i.source === "crop").sort((a, b) => a.box.y - b.box.y);
   if (crops.length === 0) return;
+  // In the capture, only the islands' own content keeps its colour: every other text is made transparent in html2canvas's clone, so a
+  // crop never carries a raster copy of the vector text around it (which would sit under, or over, the real glyphs).
+  const marked = new Map<Element, string | null>();
+  const colours: string[] = [];
+  for (const isl of crops) {
+    if (marked.has(isl.el)) continue;
+    marked.set(isl.el, isl.el.getAttribute(ISLAND_ATTR));
+    isl.el.setAttribute(ISLAND_ATTR, String(colours.length));
+    colours.push(getComputedStyle(isl.el).color);
+  }
+  const onclone = (_doc: Document, clone: HTMLElement) => {
+    clone.setAttribute(CROP_ATTR, "");
+    const st = clone.ownerDocument.createElement("style");
+    st.textContent = `[${CROP_ATTR}] :not([${ISLAND_ATTR}], [${ISLAND_ATTR}] *) { color: transparent !important; }`;
+    clone.appendChild(st);
+    clone.querySelectorAll<HTMLElement>(`[${ISLAND_ATTR}]`).forEach((e) => {
+      const c = colours[Number(e.getAttribute(ISLAND_ATTR))];
+      if (c) e.style.color = c;
+    });
+  };
+  try {
+    await cropIslands(crops, list, host, html2canvas, pause, onclone, () => (n += 1));
+  } finally {
+    marked.forEach((prev, el) => (prev === null ? el.removeAttribute(ISLAND_ATTR) : el.setAttribute(ISLAND_ATTR, prev)));
+  }
+}
+
+const ISLAND_ATTR = "data-lt-pdf-island";
+const CROP_ATTR = "data-lt-pdf-crop";
+
+async function cropIslands(
+  crops: Island[],
+  list: DisplayList,
+  host: HTMLElement,
+  html2canvas: Capture,
+  pause: () => Promise<void>,
+  onclone: (doc: Document, clone: HTMLElement) => void,
+  nextId: () => number,
+): Promise<void> {
   const bandMax = Math.max(200, maxBandCss(list.hostWidth));
   let i = 0;
   while (i < crops.length) {
@@ -829,6 +883,7 @@ export async function rasterizeIslands(list: DisplayList, host: HTMLElement, htm
       y: top,
       width: list.hostWidth,
       height: Math.max(1, bottom - top),
+      onclone,
     })) as CanvasLike;
     if (!band || !(band.width > 0) || !(band.height > 0)) throw new Error("pdf_text_island_capture_blank");
     const k = band.width / list.hostWidth;
@@ -849,7 +904,7 @@ export async function rasterizeIslands(list: DisplayList, host: HTMLElement, htm
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, c.width, c.height);
       ctx.drawImage(band as unknown as CanvasImageSource, sx, sy, c.width, c.height, 0, 0, c.width, c.height);
-      isl.image = await encodeCanvas(c, `lt-isl-${(n += 1)}`, true, pause);
+      isl.image = await encodeCanvas(c, `lt-isl-${nextId()}`, true, pause);
       c.width = 0;
       c.height = 0;
     }
@@ -957,7 +1012,10 @@ export function drawPage(pdf: JsPdf, list: DisplayList, win: PageWindow): void {
   let font = "";
   let size = -1;
   let colour = "";
-  for (const it of list.items) {
+  // pass 1: boxes and images in paint order; pass 2: the text, over them (an island's crop holds no text of its neighbours, but its
+  // rectangle may reach under a neighbouring glyph - drawn first, it can never hide one)
+  const order = [...list.items.filter((i) => i.kind !== "text"), ...list.items.filter((i) => i.kind === "text")];
+  for (const it of order) {
     const top = it.kind === "shape" ? it.top : it.kind === "text" ? it.top : it.box.y;
     const bottom = it.kind === "shape" ? it.bottom : it.kind === "text" ? it.bottom : it.box.y + it.box.h;
     if (bottom <= win.y0 || top >= win.y1) continue;

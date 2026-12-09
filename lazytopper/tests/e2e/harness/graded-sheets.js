@@ -33,18 +33,25 @@ const sheets = {
     const r = buildIqCheckRecord({ uid: "sample-uid", questionId: "lp-iq-07", questionText: text, subject: "Science", topic: "Life Processes", result: csr, gradedAt: Date.UTC(2026, 11, 8, 6, 0) });
     return { kind: "ci", props: storedCheckImprovePrintProps({ code: r.id, name: iqSheetName(r), response: r.response, questionTexts: [r.questionText], productLabel: IQ_PRODUCT_LABEL, showCode: false }) };
   },
-  // PDF-TEXT-1 - a maths-heavy Answer Checker paper (KaTeX roots, powers, fractions in the question, the student's working and the
-  // corrections) - the shapes the text path draws as image islands.
+  // PDF-TEXT-1 - a maths-heavy Answer Checker paper: KaTeX in the question (the bank's \\( \\) shape) and in the student's working and
+  // the corrections - the bare-TeX shape the grader really returns (recorded responses, server/eval/golden/responses: e.g.
+  // "Slant height l = \\sqrt{14^2 + 10.5^2} = ..."; none of the 567 recorded files carries "$...$"). The text path draws these as
+  // image islands.
   "maths-heavy": () => {
     const { response, texts } = F.acMultiResponse();
     const res = structuredClone(response);
-    texts[1] = "Show that $3 + 2\\sqrt{5}$ is irrational, and simplify $\\frac{x^2 - 9}{x + 3}$ for $x \\neq -3$; find $\\sqrt{a^2 + b^2}$ when $a = 3$, $b = 4$.";
+    texts[1] = "A tent is a cylinder of radius \\(r = 14\\) m and height \\(h = 3\\) m surmounted by a cone of height \\(10.5\\) m. Find the slant height \\(l = \\sqrt{h^2 + r^2}\\) and show that \\(\\frac{22}{7} \\times 14 \\times 17.5 = 770\\).";
+    const work = [
+      "Slant height l = \\sqrt{14^2 + 10.5^2} = \\sqrt{196 + 110.25} = \\sqrt{306.25} = 17.5 m",
+      "CSA of cone = \\pi r l = \\frac{22}{7} \\times 14 \\times 17.5 = 770 m^2",
+      "CSA of cylinder = 2\\pi r h = 2 \\times \\frac{22}{7} \\times 14 \\times 3 = 264 m^2",
+    ];
     res.results[1].annotatedSteps = res.results[1].annotatedSteps.map((s, i) => ({
       ...s,
-      studentWork: i ? "$\\frac{(x-3)(x+3)}{x+3} = x - 3$" : "$\\sqrt{3^2 + 4^2} = \\sqrt{25} = 5$",
-      correctedWorking: "$x^2 - 9 = (x - 3)(x + 3)$",
+      studentWork: work[i % work.length],
+      correctedWorking: "R_A = \\frac{(220)^2}{50} = \\frac{48400}{50} = 968\\ \\Omega",
     }));
-    return { kind: "ci", props: storedCheckImprovePrintProps({ code: "CI-M-REAL-01", name: "Real Numbers · Answer Checker paper", response: withEffectiveCounts(res), questionTexts: texts }) };
+    return { kind: "ci", props: storedCheckImprovePrintProps({ code: "CI-M-SURF-01", name: "Surface Areas and Volumes · Answer Checker paper", response: withEffectiveCounts(res), questionTexts: texts }) };
   },
 };
 
