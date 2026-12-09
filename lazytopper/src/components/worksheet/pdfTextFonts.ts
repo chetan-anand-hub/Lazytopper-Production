@@ -8,9 +8,12 @@
 //   Inter 4.001 (OFL-1.1, src/assets/pdf-fonts/Inter-OFL.txt)     - 400, 400 italic, 500, 600, 600 italic, 700, 700 italic
 //   Fraunces 1.000 (OFL-1.1, src/assets/pdf-fonts/Fraunces-OFL.txt) - 600, 700
 // static TTFs from @expo-google-fonts/inter 0.4.2 / @expo-google-fonts/fraunces 0.4.1 (Google Fonts builds), subset with fontTools
-// pyftsubset to Latin / Latin Extended / Greek / punctuation / super- and subscripts / currency / letterlike / number forms / arrows /
-// maths operators / geometric shapes / dingbats (the ✓ ✗ × ½ – glyphs included), layout features and hinting dropped (the browser is
-// told not to kern or ligate the PDF host either, so its advances are the font's own advances - the ones jsPDF draws with).
+// 4.67 pyftsubset --unicodes="U+0000-017F,U+0192,U+0218-021B,U+02C6-02DD,U+0370-03FF,U+2000-206F,U+2070-209F,U+20A0-20CF,
+// U+2100-214F,U+2150-218F,U+2190-21FF,U+2200-22FF,U+2300-23FF,U+25A0-25FF,U+2600-26FF,U+2700-27BF" --layout-features='' --no-hinting
+// --drop-tables+=GDEF,GPOS,GSUB,STAT,gasp: Latin + Latin Extended-A, Greek, punctuation, super/subscripts, currency (₹), letterlike,
+// number forms (½), arrows, maths operators, technical, shapes, symbols (⚠) and dingbats (✓ ✗). A character outside the set is not
+// lost: its line is drawn as an image (pdfTextSheet.ts, "glyph-missing"). No kerning or ligature tables: the PDF host is told not to
+// kern or ligate either, so the browser lays text out with the font's own advances - the ones jsPDF draws with. 45-59 KB a face.
 //
 // LOADED ONLY WHEN A STUDENT TAPS DOWNLOAD: this module is imported by the text renderer, which worksheetPdfExport.ts imports
 // on demand. The `?url` imports below are file names, not bytes; a face is fetched only when the sheet being printed uses it.

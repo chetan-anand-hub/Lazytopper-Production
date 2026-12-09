@@ -252,8 +252,9 @@ export interface Island {
   kind: "island";
   why: string;
   box: Box;
-  /** "img": drawn from the element's own pixels; "crop": cut from the html2canvas capture of the host. */
-  source: "img" | "crop";
+  /** "img": drawn from the element's own pixels; "svg": the inline SVG redrawn from its own markup (identical icons share one image);
+   *  "crop": cut from the html2canvas capture of the host. */
+  source: "img" | "svg" | "crop";
   el: Element;
   radii?: Array<[number, number]>;
   /** The opaque colour under the island (an <img> is flattened onto it, so it can be stored without an alpha channel). */
@@ -627,6 +628,8 @@ export function buildDisplayList(host: HTMLElement, opts: BuildOptions): Display
         const img = el as HTMLImageElement;
         const plain = (cs.objectFit === "fill" || cs.objectFit === "") && !["Top", "Right", "Bottom", "Left"].some((s) => (parseFloat(cs[`border${s}Width` as "borderTopWidth"]) || 0) > 0 || (parseFloat(cs[`padding${s}` as "paddingTop"]) || 0) > 0);
         addIsland(el, why, box, plain && img.complete && img.naturalWidth > 0 && opacity >= 1 ? "img" : "crop", boxRadii(cs, box.w, box.h), ctx.bg);
+      } else if (why === "tag:svg") {
+        addIsland(el, why, rectBox(el.getBoundingClientRect(), o), opacity >= 1 ? "svg" : "crop", undefined, ctx.bg);
       } else {
         addIsland(el, why, why === "math" ? inkBox(el, o) : rectBox(el.getBoundingClientRect(), o), "crop");
       }
@@ -821,6 +824,40 @@ export async function rasterizeIslands(list: DisplayList, host: HTMLElement, htm
       isl.source = "crop";
     }
   }
+  const svgImages = new Map<string, NonNullable<Island["image"]>>();
+  for (const isl of islands) {
+    if (isl.source !== "svg") continue;
+    try {
+      const markup = standaloneSvg(isl.el as SVGSVGElement, isl.box);
+      const under = isl.under ?? [255, 255, 255];
+      const key = `${under.join(",")}|${Math.round(isl.box.w * 10)}x${Math.round(isl.box.h * 10)}|${markup}`;
+      const hit = svgImages.get(key);
+      if (hit) {
+        isl.image = hit;
+        continue;
+      }
+      const img = new Image();
+      await new Promise<void>((resolve, reject) => {
+        img.onload = () => resolve();
+        img.onerror = () => reject(new Error("svg"));
+        img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(markup)}`;
+      });
+      const c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(isl.box.w * IMAGE_SCALE));
+      c.height = Math.max(1, Math.round(isl.box.h * IMAGE_SCALE));
+      const ctx = c.getContext("2d");
+      if (!ctx) throw new Error("no 2d");
+      ctx.fillStyle = `rgb(${under.join(",")})`;
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      isl.image = await encodeCanvas(c, `lt-isl-${(n += 1)}`, true, pause);
+      svgImages.set(key, isl.image);
+      c.width = 0;
+      c.height = 0;
+    } catch {
+      isl.source = "crop";
+    }
+  }
   const crops = islands.filter((i) => i.source === "crop").sort((a, b) => a.box.y - b.box.y);
   if (crops.length === 0) return;
   // In the capture, only the islands' own content keeps its colour: every other text is made transparent in html2canvas's clone, so a
@@ -848,6 +885,26 @@ export async function rasterizeIslands(list: DisplayList, host: HTMLElement, htm
   } finally {
     marked.forEach((prev, el) => (prev === null ? el.removeAttribute(ISLAND_ATTR) : el.setAttribute(ISLAND_ATTR, prev)));
   }
+}
+
+/** SVG presentation properties copied from the computed style onto a standalone copy (the page's CSS does not travel with it). */
+const SVG_STYLE_PROPS = ["fill", "fill-opacity", "fill-rule", "stroke", "stroke-width", "stroke-opacity", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit", "stroke-dasharray", "opacity", "color", "display", "visibility"];
+
+/** The inline SVG as a standalone document at its laid-out size, with every element's computed paint inlined. */
+function standaloneSvg(svg: SVGSVGElement, box: Box): string {
+  const clone = svg.cloneNode(true) as SVGSVGElement;
+  const src = [svg, ...Array.from(svg.querySelectorAll("*"))];
+  const dst = [clone, ...Array.from(clone.querySelectorAll("*"))];
+  src.forEach((e, i) => {
+    const cs = getComputedStyle(e);
+    const d = dst[i] as SVGElement;
+    d.removeAttribute("class");
+    d.setAttribute("style", SVG_STYLE_PROPS.map((p) => `${p}:${cs.getPropertyValue(p)}`).join(";"));
+  });
+  clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  clone.setAttribute("width", String(box.w));
+  clone.setAttribute("height", String(box.h));
+  return new XMLSerializer().serializeToString(clone);
 }
 
 const ISLAND_ATTR = "data-lt-pdf-island";
