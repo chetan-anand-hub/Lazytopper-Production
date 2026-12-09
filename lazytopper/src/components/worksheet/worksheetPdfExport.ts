@@ -1048,6 +1048,19 @@ export async function renderElementToPdf(element: ReactElement, filename: string
 
 type JsPdfCtor = new (o: Record<string, unknown>) => Doc;
 
+/**
+ * PDF-TEXT-1 (review) - fetch the text renderer's chunk and warm the common Inter faces ahead of the tap. Called only by the
+ * on-intent preload of a results screen (pdfPreload.ts); a failure is ignored (the tap fetches again, or the raster makes the sheet).
+ */
+export async function preloadPdfText(): Promise<void> {
+  if (!isPdfTextOn()) return;
+  try {
+    (await import("./pdfTextSheet")).prefetchCommonPdfFaces();
+  } catch {
+    /* the tap tries again */
+  }
+}
+
 /** PDF-TEXT-1 (review) - the longest the text renderer's own chunk may take to arrive before the raster makes the sheet. */
 export const PDF_TEXT_CHUNK_MS = 15000;
 

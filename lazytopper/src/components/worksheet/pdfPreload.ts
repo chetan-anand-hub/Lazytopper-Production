@@ -41,10 +41,11 @@ export function preloadPdfEngine(): void {
   if (started) return;
   started = true;
   void Promise.all([
-    import("./worksheetPdfExport"),
+    // through the exporter's own dynamic import of the text renderer: no new import site here, so the build's preload map (which
+    // lives in the entry chunk) is unchanged (PERF-3)
+    import("./worksheetPdfExport").then((m) => m.preloadPdfText()),
     import("html2canvas"),
     import("jspdf"),
-    import("./pdfTextSheet").then((m) => m.prefetchCommonPdfFaces()),
   ]).catch(() => {
     started = false;
   });
