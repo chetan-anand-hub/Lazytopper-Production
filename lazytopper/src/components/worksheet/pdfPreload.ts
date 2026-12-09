@@ -5,8 +5,9 @@
 //   - only once a RESULTS screen is showing (each caller passes `active` = a grade is on screen); never on a landing page;
 //   - only when the browser is idle (requestIdleCallback; else a few seconds after);
 //   - only on a fast, unmetered connection: navigator.connection says effectiveType "4g" and not saveData. A browser that does not
-//     say (Safari, Firefox) counts only on a desktop-class device (a fine pointer, not a phone/tablet user agent); a phone that does
-//     not say is left alone (owner ruling: low-end phones on slow networks come first).
+//     say (Safari, Firefox) counts only on a desktop-class device (a mouse/trackpad: a fine pointer that can hover, the CSS media
+//     query - the user agent is never read); a phone that does not say is left alone (owner ruling: low-end phones on slow networks
+//     come first).
 // The chunks are the same ones the tap loads (dynamic imports), so nothing is fetched twice and nothing joins the entry chunk.
 // This file holds no PDF code itself.
 
@@ -18,18 +19,17 @@ interface ConnectionLike {
 }
 interface NavLike {
   connection?: ConnectionLike;
-  userAgent?: string;
 }
 
-/** Would a prefetch cost this student nothing? Pure (exported for its test). */
-export function pdfPreloadAllowed(nav: NavLike | undefined, finePointer: boolean): boolean {
+/** Would a prefetch cost this student nothing? `desktopPointer`: (pointer: fine) and (hover: hover). Pure (exported for its test). */
+export function pdfPreloadAllowed(nav: NavLike | undefined, desktopPointer: boolean): boolean {
   if (!nav) return false;
   const c = nav.connection;
   if (c && typeof c === "object" && (c.effectiveType !== undefined || c.saveData !== undefined)) {
     return c.saveData !== true && c.effectiveType === "4g";
   }
   // no connection information: a desktop-class device only
-  return finePointer && !/Mobi|Android|iPhone|iPad|iPod/i.test(nav.userAgent ?? "");
+  return desktopPointer;
 }
 
 let started = false;
@@ -43,9 +43,9 @@ export function preloadPdfEngine(): void {
   });
 }
 
-function finePointerNow(): boolean {
+function desktopPointerNow(): boolean {
   try {
-    return typeof window.matchMedia === "function" && window.matchMedia("(pointer: fine)").matches;
+    return typeof window.matchMedia === "function" && window.matchMedia("(pointer: fine) and (hover: hover)").matches;
   } catch {
     return false;
   }
@@ -55,7 +55,7 @@ function finePointerNow(): boolean {
 export function usePdfPreload(active: boolean): void {
   useEffect(() => {
     if (!active || started || typeof window === "undefined") return;
-    if (!pdfPreloadAllowed(typeof navigator === "undefined" ? undefined : (navigator as unknown as NavLike), finePointerNow())) return;
+    if (!pdfPreloadAllowed(typeof navigator === "undefined" ? undefined : (navigator as unknown as NavLike), desktopPointerNow())) return;
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
     if (typeof w.requestIdleCallback === "function") {
       const id = w.requestIdleCallback(() => preloadPdfEngine(), { timeout: 8000 });
