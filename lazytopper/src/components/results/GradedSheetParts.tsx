@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { isRecordKey, paperNameWithoutCode } from "../../lib/paperName";
+import { attemptedMarksLine, attemptedMarksOf, scorePercentLabel } from "../../lib/scorePercent";
 import { REVEALED_SHEET_LINE } from "../../lib/revealAnswerCopy";
 import { MathText } from "../question/MathText";
 import { StepAnnotation } from "./StepAnnotation";
@@ -238,6 +239,18 @@ export function sheetCoachingText(coaching: string, rows: ReadonlyArray<GradedQu
   return coaching.replace(sentence, rest > 0 ? `${wrong} ${marksWithUnit(rest)} lost, reason not recorded.` : wrong);
 }
 
+/** SCORE-PCT-1 — the attempted marks of a sheet's rows: the marked questions' marks, minus the not-attempted marks (the v2
+ *  marks split's "not attempted"; a count-only paper: the whole marks of each question not answered / revealed). */
+export function sheetAttemptedMarks(rows: ReadonlyArray<GradedQuestionLike & { revealedAnswer?: unknown; notFoundOnPages?: unknown }>) {
+  const graded = rows.filter((r) => isGradedQuestion(r));
+  const sum = (xs: typeof graded, k: "marksAwarded" | "totalMarks") => xs.reduce((n, r) => n + (Number(r[k]) || 0), 0);
+  const pm = paperMarksLost(graded);
+  const notAttempted = pm
+    ? pm.byType.unattempted
+    : sum(graded.filter((r) => r.revealedAnswer === true || isNotAnswered(r)), "totalMarks");
+  return attemptedMarksOf({ scored: sum(graded, "marksAwarded"), markedTotal: sum(graded, "totalMarks"), notAttempted });
+}
+
 /** The score summary that opens every sheet. `notes` sit under the score; `status` is the read/pending lines. */
 export function SheetSummary(props: {
   awarded: number;
@@ -252,7 +265,10 @@ export function SheetSummary(props: {
 }) {
   const { awarded, total, scoreLabel, notes, status, facts, rows, coaching } = props;
   const coachText = coaching ? sheetCoachingText(coaching.text, rows) : "";
-  const pct = total > 0 ? Math.round((awarded / total) * 100) : null;
+  // SCORE-PCT-1 (owner ruling 10 Dec 2026): the % never reads wrong next to the score (1 / 80 -> 1.3%, not 1%), and a paper
+  // with marks not attempted says what was scored on the marks that WERE attempted. One rule with the on-screen scorecard.
+  const pct = scorePercentLabel(awarded, total);
+  const attemptedLine = attemptedMarksLine(sheetAttemptedMarks(rows));
   return (
     <div className="lt-gp__summary" data-testid="gp-summary">
       <div className="lt-gp__hero">
@@ -262,7 +278,8 @@ export function SheetSummary(props: {
             <span className="lt-gp__scoreden"> / {formatMark(total)}</span>
           </div>
           <div className="lt-gp__scorel">{scoreLabel}</div>
-          {pct !== null && <div className="lt-gp__scorepct">{pct}%</div>}
+          {pct !== null && <div className="lt-gp__scorepct" data-testid="gp-score-pct">{pct}</div>}
+          {attemptedLine && <div className="lt-gp__attempted" data-testid="gp-attempted">{attemptedLine}</div>}
           {notes}
         </div>
         <div className="lt-gp__heroright">
@@ -670,6 +687,7 @@ export const GRADED_SHEET_CSS = `
 .lt-gp__scoreden { font-size: 22px; color: var(--gp-muted); }
 .lt-gp__scorel { font-size: 11px; color: var(--gp-green-d); margin-top: 4px; font-weight: 600; letter-spacing: 0.03em; }
 .lt-gp__scorepct { font-size: 12px; color: var(--gp-muted); font-weight: 600; margin-top: 1px; }
+.lt-gp__attempted { margin-top: 6px; font-size: 11.5px; line-height: 1.4; font-weight: 600; color: var(--gp-green-d); }
 .lt-gp__notmarked { font-size: 11px; color: #8a5a12; margin-top: 6px; font-weight: 600; line-height: 1.4; max-width: 190px; }
 .lt-gp__heroright { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
 .lt-gp__pending { background: var(--gp-grey-bg); border-left: 4px solid var(--gp-grey); border-radius: 8px; padding: 8px 13px; font-size: 12.5px; color: #4f5966; line-height: 1.5; }
