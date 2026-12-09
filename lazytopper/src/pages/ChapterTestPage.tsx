@@ -164,6 +164,7 @@ import { useScrollTopOnChange } from "../hooks/useScrollTopOnRouteChange";
 import { ACCESS_CHECKING_LINE, ACCESS_FAILED_LINE, AccessChecking, AccessFailed, DownloadPaywall, DownloadWithPlanLink, downloadPaywallOn, FreeTestNote, ResultAccessSlot, SeriesChecksLeftLine, SeriesOwnerNotice, SeriesOfferButtons, SeriesStartWall, TutorBoardPassWall, WrittenCheckUpgradeCard, seriesFreeTestWritten, useBoardPassHolder, useSeriesAccess } from "../components/testSeries/WrittenCheckGate";
 import { FREE_TESTS_ALLOWED, countTestsTaken, isBeforeSeriesRules, scorecardUploadNotAllowed, seriesStartDecision } from "../lib/testSeries/seriesAccess";
 import SeriesCrumb from "../components/testSeries/SeriesCrumb";
+import SeriesDifficultyChip from "../components/testSeries/SeriesDifficultyChip";
 import { TEST_SERIES_NAV_PATH, seriesPaperBackTarget, seriesPaperPath, tsNavDisabled, withSeriesReturn } from "../lib/testSeries/seriesNav";
 import { CT_PAPER_PARAM, CT_SERIES_PARAM, chapterTestSeriesLabel, chapterTestSeriesSeed, isChapterTestSeriesRequest, seriesChapterPaperNumber, seriesChapterTestOf, seriesChapterWorksheetId, seriesKeyOfWorksheetId, seriesPaperKeyOfWorksheetId } from "../lib/testSeries/testSeries";
 import { tsPinDisabledFor } from "../lib/testSeries/tsPinFlag";
@@ -1910,6 +1911,8 @@ export default function ChapterTestPage() {
                       <span className="lt-ct__chip">
                         Sections <b>A–D</b>
                       </span>
+                      {/* TS-DIFF-2: the pinned series paper's relative difficulty (null on a fresh draw / an unpinned paper -> nothing). */}
+                      <SeriesDifficultyChip paperKey={pinActive ? seriesPaperKeyOfWorksheetId(paper?.worksheetId) : null} />
                     </div>
 
                     <div className="lt-ct__blueprint" data-testid="ct-blueprint">
