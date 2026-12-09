@@ -1,4 +1,4 @@
-import React, { lazy, memo, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import React, { lazy, memo, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { MISTAKE_TYPE_LABEL, STORED_MISTAKE_TYPES, isHabitOnlyEntry } from "../../lib/mistakeDisplay";
 import type { TypeMarks } from "../../services/meHomeSummary";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
@@ -921,7 +921,9 @@ function HubSwitch({
   lockedReason?: string | null;
   testId: string;
 }) {
-  const reasonId = useId();
+  // A fixed id, NOT useId(): a client-rendered useId is a global counter (`_r_N_`), so its value
+  // depends on what rendered before — the prerender capture saw the hub's DOM change with API timing.
+  const reasonId = `${testId}-reason`;
   const showReason = locked && !!lockedReason;
   return (
     <div className="lt-hub-switch">
@@ -944,7 +946,7 @@ function HubSwitch({
         <span className="lt-hub-switch__label">{label}</span>
       </button>
       {showReason ? (
-        <p id={reasonId} className="lt-hub-switch__reason" data-testid={`${testId}-reason`}>
+        <p id={reasonId} className="lt-hub-switch__reason" data-testid={reasonId}>
           {lockedReason}
         </p>
       ) : null}
