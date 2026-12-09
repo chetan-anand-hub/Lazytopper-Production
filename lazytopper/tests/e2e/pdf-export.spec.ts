@@ -110,11 +110,11 @@ async function exportAndDownload<T>(page: Page, run: () => Promise<T>): Promise<
   return { result, pdf: path ? readFileSync(path) : null };
 }
 
-/** Decode every body JPEG in the page; returns per-page ink share and marker rows. */
-async function scanBodies(page: Page, jpegs: Array<{ width: number; b64: string }>) {
+/** Decode every body image (JPEG, or a PDF-LIGHT-1 palette page as PNG) in the page; returns per-page ink share and marker rows. */
+async function scanBodies(page: Page, jpegs: Array<{ width: number; b64: string; mime?: string }>) {
   const out: Array<{ nonWhiteShare: number; rows: Record<string, number>; height: number }> = [];
   for (const j of jpegs) {
-    out.push(await page.evaluate((b64) => (window as unknown as { __pdf: { scanJpeg: (s: string) => Promise<{ nonWhiteShare: number; rows: Record<string, number>; height: number }> } }).__pdf.scanJpeg(b64), j.b64));
+    out.push(await page.evaluate(([b64, mime]) => (window as unknown as { __pdf: { scanJpeg: (s: string, m?: string) => Promise<{ nonWhiteShare: number; rows: Record<string, number>; height: number }> } }).__pdf.scanJpeg(b64, mime), [j.b64, j.mime ?? "image/jpeg"] as const));
   }
   return out;
 }
@@ -155,7 +155,7 @@ test("a 38-question graded sheet (~40,000 CSS px): every page has ink, page coun
   // the raster the pages were cut from: the body images tile it top to bottom (full-raster px; 2 per CSS px)
   const rasterRows = bodies.reduce((sum, j) => sum + j.height, 0);
   const planned = Math.ceil(rasterRows / SLICE_PX);
-  console.log(`[pdf-export] graded sheet: measured ${cssH.toFixed(0)} CSS px in the page, printed ${rasterRows / 2} CSS px; ${pages} PDF pages, ${bodies.length} body JPEGs, progress total ${total}, height-only plan ${planned}`);
+  console.log(`[pdf-export] graded sheet: measured ${cssH.toFixed(0)} CSS px in the page, printed ${rasterRows / 2} CSS px; ${pages} PDF pages, ${bodies.length} body images, progress total ${total}, height-only plan ${planned}`);
   expect(pages).toBe(total); // the file has exactly the pages the progress counted
   expect(bodies).toHaveLength(pages); // one body image per page
   expect(rasterRows / 2).toBeGreaterThan(30_000); // the PRINTED sheet is the long one too (not cut short)
