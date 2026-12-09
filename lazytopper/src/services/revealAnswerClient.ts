@@ -41,4 +41,3 @@ export async function recordRevealOnServer(args: {
     return { ok: false, message: REVEAL_FAILED_COPY };
   }
 }
-

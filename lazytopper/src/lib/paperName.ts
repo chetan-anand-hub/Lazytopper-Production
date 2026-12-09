@@ -22,4 +22,3 @@ export function paperNameWithoutCode(name: unknown, code?: string | null): strin
   }
   return n;
 }
-
