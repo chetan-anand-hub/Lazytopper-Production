@@ -23,7 +23,7 @@ import { loadKatex } from "../question/MathText";
 import type { RenderSolutionFigure } from "./printFigures";
 import { planSlices, type Span } from "./worksheetPagination";
 import { PDF_EXPORT_FAILED_LINE, type PdfProgressFn } from "./pdfExportStatus";
-import { canDeflate, deflate, INDEXED_FORMAT, packIndexedImage, quantizePage, registerIndexedImages } from "./pdfIndexedPage";
+import { canDeflate, deflate, INDEXED_FORMAT, packIndexedImage, quantizePageAsync, registerIndexedImages } from "./pdfIndexedPage";
 import {
   CheckImproveGradedPrintDoc,
   type CheckImproveGradedPrintDocProps,
@@ -320,7 +320,8 @@ async function indexedPageBytes(slice: HTMLCanvasElement, what: string): Promise
   const px = ctx.getImageData(0, 0, slice.width, slice.height).data;
   // the slice was painted white before the page was drawn on it: a transparent read-back is a refused canvas, never a page
   for (let o = 3; o < px.length; o += 4 * 997) if (px[o] === 0) throw new PdfBlankCaptureError(what);
-  const page = quantizePage(px, slice.width, slice.height);
+  // the work is cut into short tasks (yieldToPage between them): a low-end phone's page stays responsive while a page is encoded
+  const page = await quantizePageAsync(px, slice.width, slice.height, yieldToPage);
   if (typeof page === "string") return page;
   return packIndexedImage(page, await deflate(page.indices));
 }

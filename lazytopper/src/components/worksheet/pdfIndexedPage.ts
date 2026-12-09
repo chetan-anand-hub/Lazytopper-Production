@@ -109,31 +109,70 @@ function medianCut(rgb: Int32Array, counts: Float64Array, n: number): Int32Array
   return pal;
 }
 
+/** Pixels handled between two pauses of quantizePageAsync (~0.4 M: a few tens of ms on a low-end phone). */
+export const QUANTIZE_CHUNK_PX = 400_000;
+
 /**
  * Turn an RGBA page (white-backed, opaque - eachBodyPage paints it on white) into a palette image, or say why it should stay a
  * JPEG. Deterministic: the same pixels always give the same bytes. Alpha is ignored (the slice is opaque).
  */
 export function quantizePage(rgba: Uint8ClampedArray | Uint8Array, width: number, height: number): IndexedPage | IndexedRefusal {
+  const run = quantizeSteps(rgba, width, height);
+  for (;;) {
+    const r = run.next();
+    if (r.done) return r.value;
+  }
+}
+
+/**
+ * The same, pausing (`pause()`, e.g. one task) every QUANTIZE_CHUNK_PX pixels and between its phases, so a low-end phone's page
+ * stays responsive while a page is encoded. Same result as quantizePage.
+ */
+export async function quantizePageAsync(
+  rgba: Uint8ClampedArray | Uint8Array,
+  width: number,
+  height: number,
+  pause: () => Promise<void>,
+): Promise<IndexedPage | IndexedRefusal> {
+  const run = quantizeSteps(rgba, width, height);
+  for (;;) {
+    const r = run.next();
+    if (r.done) return r.value;
+    await pause();
+  }
+}
+
+/** The quantiser as steps: it yields (nothing) between chunks of work; the caller decides whether to pause there. */
+function* quantizeSteps(rgba: Uint8ClampedArray | Uint8Array, width: number, height: number): Generator<void, IndexedPage | IndexedRefusal, void> {
   const px = width * height;
   const keys = new Int32Array(HASH_SIZE).fill(EMPTY);
+  const canon = new Int32Array(HASH_SIZE); // the slot's colour as 0xRRGGBB
   const counts = new Float64Array(HASH_SIZE);
   const pixSlot = new Uint16Array(px);
+  // one 32-bit read per pixel where the buffer allows it (the hash key is then the raw word without alpha; its byte order does not
+  // matter, it is only compared and hashed - the colour itself is read from the bytes once per distinct colour)
+  const words = rgba.byteOffset % 4 === 0 ? new Uint32Array(rgba.buffer, rgba.byteOffset, px) : null;
   let unique = 0;
   let lastKey = EMPTY;
   let lastSlot = 0;
-  for (let p = 0, o = 0; p < px; p += 1, o += 4) {
-    const key = (rgba[o] << 16) | (rgba[o + 1] << 8) | rgba[o + 2];
-    if (key !== lastKey) {
-      lastSlot = slotOf(keys, key);
-      if (keys[lastSlot] === EMPTY) {
-        if (unique >= INDEXED_MAX_UNIQUE) return "too_many_colours";
-        keys[lastSlot] = key;
-        unique += 1;
+  for (let start = 0; start < px; start += QUANTIZE_CHUNK_PX) {
+    if (start > 0) yield;
+    const end = Math.min(px, start + QUANTIZE_CHUNK_PX);
+    for (let p = start, o = start * 4; p < end; p += 1, o += 4) {
+      const key = words ? words[p] & 0xffffff : (rgba[o] << 16) | (rgba[o + 1] << 8) | rgba[o + 2];
+      if (key !== lastKey) {
+        lastSlot = slotOf(keys, key);
+        if (keys[lastSlot] === EMPTY) {
+          if (unique >= INDEXED_MAX_UNIQUE) return "too_many_colours";
+          keys[lastSlot] = key;
+          canon[lastSlot] = (rgba[o] << 16) | (rgba[o + 1] << 8) | rgba[o + 2];
+          unique += 1;
+        }
+        lastKey = key;
       }
-      lastKey = key;
+      counts[lastSlot] += 1;
+      pixSlot[p] = lastSlot;
     }
-    counts[lastSlot] += 1;
-    pixSlot[p] = lastSlot;
   }
   // the page's colours, in slot order
   const rgb = new Int32Array(unique);
@@ -141,7 +180,7 @@ export function quantizePage(rgba: Uint8ClampedArray | Uint8Array, width: number
   const slotToColour = new Int32Array(HASH_SIZE);
   for (let s = 0, u = 0; s < HASH_SIZE; s += 1) {
     if (keys[s] === EMPTY) continue;
-    rgb[u] = keys[s];
+    rgb[u] = canon[s];
     cnt[u] = counts[s];
     slotToColour[s] = u;
     u += 1;
@@ -149,7 +188,9 @@ export function quantizePage(rgba: Uint8ClampedArray | Uint8Array, width: number
   let pal: Int32Array | null = null;
   let colourToIndex: Uint8Array = new Uint8Array(unique);
   for (const n of unique <= INDEXED_MAX_COLOURS ? [unique] : [INDEXED_FIRST_COLOURS, INDEXED_MAX_COLOURS]) {
+    yield;
     const tryPal = unique <= n ? rgb.slice() : medianCut(rgb, cnt, n);
+    yield;
     const map = mapToPalette(rgb, cnt, tryPal);
     if (map.off <= px * INDEXED_MAX_OFF_FRACTION) {
       pal = tryPal;
@@ -158,8 +199,15 @@ export function quantizePage(rgba: Uint8ClampedArray | Uint8Array, width: number
     }
   }
   if (!pal) return "palette_too_far";
+  const slotIndex = new Uint8Array(HASH_SIZE);
+  for (let s = 0; s < HASH_SIZE; s += 1) if (keys[s] !== EMPTY) slotIndex[s] = colourToIndex[slotToColour[s]];
   const indices = new Uint8Array(px);
-  for (let p = 0; p < px; p += 1) indices[p] = colourToIndex[slotToColour[pixSlot[p]]];
+  yield;
+  for (let start = 0; start < px; start += QUANTIZE_CHUNK_PX * 4) {
+    if (start > 0) yield; // a cheap pass: bigger chunks
+    const end = Math.min(px, start + QUANTIZE_CHUNK_PX * 4);
+    for (let p = start; p < end; p += 1) indices[p] = slotIndex[pixSlot[p]];
+  }
   const palette = new Uint8Array(pal.length * 3);
   for (let j = 0; j < pal.length; j += 1) {
     palette[j * 3] = (pal[j] >> 16) & 255;
