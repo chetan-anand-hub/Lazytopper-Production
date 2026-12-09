@@ -171,7 +171,7 @@ describe('QP "Build a fresh set" — the second set must not be the first set', 
 
     // ── Set #1: the "Quick drill" preset (marks=1, count=5) on the full-page path ──
     fireEvent.click(await screen.findByRole("button", { name: /Quick drill/i }, { timeout: 30000 }));
-    fireEvent.click(screen.getByRole("button", { name: /Start practising/i }));
+    // QP-CARDS-1: a card tap starts its set (no separate Start tap).
     await screen.findAllByText(/^Question \d+: solve it\.$/);
     const first = displayedSet();
     expect(first).toHaveLength(5);
@@ -246,7 +246,7 @@ describe('QP "Build a fresh set" — the second set must not be the first set', 
       </MemoryRouter>,
     );
     fireEvent.click(await screen.findByRole("button", { name: /Quick drill/i }, { timeout: 30000 }));
-    fireEvent.click(screen.getByRole("button", { name: /Start practising/i }));
+    // QP-CARDS-1: a card tap starts its set (no separate Start tap).
     await screen.findAllByText(/^Question \d+: solve it\.$/);
     const first = displayedSet();
 

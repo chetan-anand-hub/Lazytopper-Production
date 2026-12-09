@@ -144,7 +144,7 @@ async function buildFirstSet() {
   // The preset chooser waits on `bank.ready` (the chapter chunk), so the 1 s default wait was a
   // race on a cold or loaded runner (FRESH-SET-QP: the flake). Wait as long as the page may take.
   fireEvent.click(await screen.findByRole("button", { name: /Quick drill/i }, { timeout: 60000 }));
-  fireEvent.click(screen.getByRole("button", { name: /Start practising/i }));
+  // QP-CARDS-1: a card tap starts its set (no separate Start tap).
   await screen.findAllByText(/^Question \d+: solve it\.$/, {}, { timeout: 60000 });
   return displayedSet();
 }
