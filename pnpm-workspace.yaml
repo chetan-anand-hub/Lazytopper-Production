@@ -35,8 +35,8 @@ packages:
   - lazytopper
 
 catalog:
-  '@tailwindcss/vite': ^4.3.3
-  '@tanstack/react-query': ^5.105.0
+  '@tailwindcss/vite': ^4.3.5
+  '@tanstack/react-query': ^5.108.4
   '@types/node': ^24.19.2
   '@types/react': ^19.3.0
   '@types/react-dom': ^19.3.0
@@ -45,14 +45,14 @@ catalog:
   clsx: ^2.1.1
   framer-motion: ^12.43.0
   lucide-react: ^0.577.0
-  # Must be this exact version because expo requires it
-  react: 19.1.0
-  # Must be this exact version because expo requires it
-  react-dom: 19.1.0
-  tailwind-merge: ^3.7.0
-  tailwindcss: ^4.3.3
+  # Exact pin, kept equal to lazytopper's react (DEPS-RUNTIME-1, 2026-12-09). The old pin
+  # (19.1.0, "because expo requires it") outlived expo: no expo package is left in the workspace.
+  react: 19.3.1
+  react-dom: 19.3.1
+  tailwind-merge: ^3.7.1
+  tailwindcss: ^4.3.5
   tsx: ^4.23.15
-  vite: ^7.3.7
+  vite: ^7.3.8
   zod: ^3.25.76
 
 autoInstallPeers: false
