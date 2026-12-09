@@ -10,6 +10,7 @@ import { jsPDF } from "jspdf";
 import { PDF_BODY_FAMILY, PDF_FACES, PDF_HEAD_FAMILY, bytesToBase64, matchFace, pdfFamilyOf, type LoadedFace } from "./pdfTextFonts";
 import {
   FIT_TOLERANCE_EM,
+  PDF_FONT_VARS,
   PDF_TEXT_HOST_CSS,
   blend,
   boxRadii,
@@ -58,9 +59,9 @@ describe("CSS font matching (the face drawn is the face the browser laid the lin
     expect(pdfFamilyOf(`Inter, ui-sans-serif`)).toBeNull();
     expect(pdfFamilyOf(`KaTeX_Main, serif`)).toBeNull();
   });
-  it("the host CSS points the sheet's two font variables at the PDF faces and turns kerning / ligatures / synthesis off", () => {
-    expect(PDF_TEXT_HOST_CSS).toContain(`--gp-fb: "${PDF_BODY_FAMILY}"`);
-    expect(PDF_TEXT_HOST_CSS).toContain(`--gp-fd: "${PDF_HEAD_FAMILY}"`);
+  it("the sheet's two font variables point at the PDF faces; the host CSS turns kerning / ligatures / synthesis off", () => {
+    expect(Object.fromEntries(PDF_FONT_VARS)).toEqual({ "--gp-fb": `"${PDF_BODY_FAMILY}", sans-serif`, "--gp-fd": `"${PDF_HEAD_FAMILY}", serif` });
+    expect(PDF_TEXT_HOST_CSS).not.toMatch(/\.lt-gp/); // the graded sheet's namespace has ONE stylesheet (gradedSheetCssNamespace.test.ts)
     expect(PDF_TEXT_HOST_CSS).toMatch(/font-kerning: none/);
     expect(PDF_TEXT_HOST_CSS).toMatch(/font-synthesis: none/);
     expect(PDF_TEXT_HOST_CSS).toMatch(/:not\(\.katex, \.katex \*\)/);

@@ -29,14 +29,21 @@ type RGB = [number, number, number];
 export const PDF_TEXT_HOST_CLASS = "lt-pdftext";
 
 /**
- * The sheet's two font variables point at the PDF's own faces inside the host only, and the host's text is laid out with the font's
- * plain advances (no kerning, ligatures or contextual alternates - jsPDF draws none of them) and no synthesised bold/italic. KaTeX
- * keeps its own fonts and features (it is drawn as an image).
+ * The host's text is laid out with the font's plain advances (no kerning, ligatures or contextual alternates - jsPDF draws none of
+ * them) and no synthesised bold/italic. KaTeX keeps its own fonts and features (it is drawn as an image). The sheet's own two font
+ * variables are pointed at the PDF faces on its root element(s) inline (PDF_FONT_VARS) - never by a `.lt-gp` rule here: that
+ * namespace's ONE stylesheet is GRADED_SHEET_CSS (gradedSheetCssNamespace.test.ts).
  */
 export const PDF_TEXT_HOST_CSS = `
-.${PDF_TEXT_HOST_CLASS} .lt-gp { --gp-fb: "${PDF_BODY_FAMILY}", sans-serif; --gp-fd: "${PDF_HEAD_FAMILY}", serif; }
 .${PDF_TEXT_HOST_CLASS} :not(.katex, .katex *) { font-kerning: none; font-variant-ligatures: none; font-feature-settings: "kern" 0, "liga" 0, "calt" 0, "clig" 0; font-synthesis: none; }
 `;
+/** The graded sheet's font variables (GRADED_SHEET_CSS --gp-fb body / --gp-fd headings), set inline on its root while it prints. */
+export const PDF_FONT_VARS: ReadonlyArray<[string, string]> = [
+  ["--gp-fb", `"${PDF_BODY_FAMILY}", sans-serif`],
+  ["--gp-fd", `"${PDF_HEAD_FAMILY}", serif`],
+];
+/** The graded sheet's root(s): the elements that define the two font variables. */
+const SHEET_ROOT_SELECTOR = ".lt-gp";
 
 /** The raster scale of the KaTeX / special-element crops: 3x = ~310 dpi across the A4 text width (the page raster was 2x). */
 export const ISLAND_SCALE = 3;
@@ -508,9 +515,9 @@ export function buildDisplayList(host: HTMLElement, opts: BuildOptions): Display
       const bottom = Math.max(...line.map((p) => p.r.bottom));
       const box = { x: left - o.left, y: top - o.top, w: right - left, h: bottom - top };
       const ink = line.reduce((s, p) => s + inkCount(text.slice(p.start, p.end)), 0);
-      const lineIsland = (why: string) => {
+      const lineIsland = (why: string, detail = "") => {
         unfitLines += 1;
-        if (unfitSamples.length < 3) unfitSamples.push(`${why}: ${str.slice(0, 60)}`);
+        if (unfitSamples.length < 3) unfitSamples.push(`${why}: "${str.slice(0, 60)}"${detail}`);
         addIsland(node.parentElement ?? host, why, { x: box.x - 1, y: box.y, w: box.w + 2, h: box.h }, "crop");
         drawnChars += ink;
       };
@@ -527,7 +534,9 @@ export function buildDisplayList(host: HTMLElement, opts: BuildOptions): Display
       }
       const fontW = (units / m.unitsPerEm) * sizePx;
       const perGlyph = (box.w - fontW) / Math.max(1, glyphs);
-      if (Math.abs(perGlyph - letterSpacing) > FIT_TOLERANCE_EM * sizePx) return lineIsland("width-mismatch");
+      if (Math.abs(perGlyph - letterSpacing) > FIT_TOLERANCE_EM * sizePx) {
+        return lineIsland("width-mismatch", ` ${box.w.toFixed(1)}px laid out vs ${fontW.toFixed(1)}px in ${face.pdfName} at ${sizePx}px`);
+      }
       const run: TextRun = { kind: "text", face, sizePx, rgb, text: str, x: box.x, baseline: top - o.top + baselineOffset(cs), width: box.w, top: box.y, bottom: box.y + box.h };
       items.push(run);
       drawnChars += ink;
@@ -727,9 +736,13 @@ export async function applyPdfFonts(host: HTMLElement): Promise<{ faces: LoadedF
   style.textContent = PDF_TEXT_HOST_CSS;
   host.prepend(style);
   host.classList.add(PDF_TEXT_HOST_CLASS);
+  const roots = Array.from(host.querySelectorAll<HTMLElement>(SHEET_ROOT_SELECTOR));
+  const before = roots.map((r) => PDF_FONT_VARS.map(([k]) => r.style.getPropertyValue(k)));
+  for (const r of roots) for (const [k, v] of PDF_FONT_VARS) r.style.setProperty(k, v);
   let removeFaces: (() => void) | null = null;
   const restore = async () => {
     host.classList.remove(PDF_TEXT_HOST_CLASS);
+    roots.forEach((r, i) => PDF_FONT_VARS.forEach(([k], j) => (before[i][j] ? r.style.setProperty(k, before[i][j]) : r.style.removeProperty(k))));
     style.remove();
     removeFaces?.();
     removeFaces = null;
