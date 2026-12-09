@@ -1155,6 +1155,8 @@ function createFairUse(deps = {}) {
    * TS-FAIRUSE-1: is this grade-worksheet request a live Test Series owner's grade of a series paper? Reads the body through the
    * shared pre-read (never twice) and asks testSeriesChecks.ownerSeriesPaper for each paper kind. False on any doubt.
    */
+  /** FM-CUSTOM-1: (uid, kind, worksheetId) -> true for a live pack owner's custom paper (testSeriesChecks.ownerCustomPaper). Absent -> unused. */
+  const customOwnerPaper = typeof deps.customOwnerPaper === 'function' ? deps.customOwnerPaper : null;
   async function tsOwnerOnSeriesPaper(uid, req) {
     try {
       const pending = req[BODY_KEY] || readJson(req, GRADE_WORKSHEET_MAX_BYTES);
@@ -1163,6 +1165,8 @@ function createFairUse(deps = {}) {
       const body = await pending;
       const paperKey = body && typeof body === 'object' ? String(body.worksheetId || '').trim() : '';
       if (!paperKey) return false;
+      // FM-CUSTOM-1: a pack-only owner's custom paper is held to the same ceiling as a series paper.
+      if (customOwnerPaper && (await customOwnerPaper(uid, SURFACES.FULL_MOCK, paperKey)) === true) return true;
       for (const surface of [SURFACES.CHAPTER_TEST, SURFACES.FULL_MOCK]) {
         if ((await seriesOwnerPaper(uid, surface, paperKey)) === true) return true;
       }

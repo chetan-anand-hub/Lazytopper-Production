@@ -20,6 +20,7 @@
  */
 
 import { isFocusSetRecord } from "../testSeries/focusSetFlags";
+import { isCustomPaperRecord } from "./customPaper";
 
 /** The theory paper's total in the CBSE pattern (A 20x1, B 5x2, C 6x3, D 4x5, E 3x4). */
 export const BOARD_THEORY_TOTAL = 80;
@@ -53,6 +54,9 @@ export function isFullyGradedFullPaper(r: FullTestRecordLike): boolean {
     // TS-THEMES-1: a focus set runs on the Full Mock page (surface "full-mock") but is a short one-type paper, never an 80-mark
     // board paper - it never feeds the trend or the estimate, whatever its marks.
     !isFocusSetRecord(r) &&
+    // FM-CUSTOM-1: a "Choose chapters" paper (`fm-cu1-` id) is an 80-mark paper of SOME chapters - never compared with
+    // full-syllabus papers in the trend or the estimate (it stays in history, activity counts and Mistake Intelligence).
+    !isCustomPaperRecord(r) &&
     r.status === "graded" && // "graded" = nothing pending (sessionRecords: pendingCount > 0 -> "partial")
     r.marksTotal === BOARD_THEORY_TOTAL &&
     Number.isFinite(r.marksAwarded) &&

@@ -184,6 +184,23 @@ import ChapterTestNavigator from "../components/chaptertest/ChapterTestNavigator
 import ChapterTestUploadPanel from "../components/chaptertest/ChapterTestUploadPanel";
 import PreSubmitConfirm from "../components/chaptertest/PreSubmitConfirm";
 import FullMockHistoryPanel from "../components/fullmock/FullMockHistoryPanel";
+// FM-CUSTOM-1 — "Choose chapters" full-length papers: the id/flag helpers are tiny and import-free; the picker, the draw and the
+// server-verifiable index are lazy chunks fetched only in custom mode.
+import {
+  FM_CHAPTERS_PARAM,
+  FM_MODE_CUSTOM,
+  FM_MODE_PARAM,
+  chaptersOfCode,
+  customChapterCode,
+  customPaperLabel,
+  customPaperOfWorksheetId,
+  customWorksheetId,
+  fmCustomDisabled,
+} from "../lib/fullmock/customPaper";
+const FullMockChapterPicker = lazy(() => import("../components/fullmock/FullMockChapterPicker"));
+const loadCustomDraw = () => import("../components/fullmock/customDraw");
+const customAvailabilityLazy: (typeof import("../components/fullmock/customDraw"))["customAvailability"] = (subject, chapters) =>
+  loadCustomDraw().then((m) => m.customAvailability(subject, chapters));
 import { useQuestionTimes } from "../components/testAnalysis/questionTimes";
 import { FULL_MOCK_SECONDS_PER_MARK } from "../components/testAnalysis/testAnalysisModel";
 // TS-ANALYSIS-1 — after-test analysis, its own chunk, mounted at the END of the results body.
@@ -302,6 +319,35 @@ export default function FullMockPage() {
   // focusSetOf) or VITE_TEST_SERIES_DISABLED -> the param is ignored and the ordinary fresh mock opens.
   const focusSet = seriesN !== null || import.meta.env?.VITE_TEST_SERIES_DISABLED === "1" ? null : focusSetOf(sp.get(FOCUS_PARAM), subject);
   const onSeriesPaper = seriesN !== null || focusSet !== null;
+  // FM-CUSTOM-1 (owner request + rulings 9 Dec 2026): beside the full-syllabus mock, a "Choose chapters" mode - `?mode=custom`, the
+  // chosen chapters in `&ch=<code>` (customPaper.ts). Never on a Test Series paper / focus set. Kill switch VITE_FM_CUSTOM_DISABLED:
+  // no option, no param read - the page is exactly today's.
+  const customOn = !fmCustomDisabled() && !onSeriesPaper;
+  const customMode = customOn && sp.get(FM_MODE_PARAM) === FM_MODE_CUSTOM;
+  const customChaptersCode = customMode ? sp.get(FM_CHAPTERS_PARAM) : null;
+  const customChapters = useMemo(
+    () => (customChaptersCode ? chaptersOfCode(subject, customChaptersCode) : null),
+    [customChaptersCode, subject],
+  );
+  /** FM-CUSTOM-1: move between the two modes / chapter sets by URL (replace - Back still leaves the page). */
+  const setCustomUrl = useCallback(
+    (next: { mode: "full" | "custom"; chapters?: readonly string[] | null; subject?: FMSubject }) => {
+      const params = new URLSearchParams(location.search);
+      params.delete(FM_MODE_PARAM);
+      params.delete(FM_CHAPTERS_PARAM);
+      params.delete("from-ch");
+      const targetSubject = next.subject ?? subject;
+      if (next.mode === "custom") {
+        params.set(FM_MODE_PARAM, FM_MODE_CUSTOM);
+        const code = next.chapters ? customChapterCode(targetSubject, next.chapters) : null;
+        if (code) params.set(FM_CHAPTERS_PARAM, code);
+      }
+      const q = params.toString();
+      navigate(`/full-mock/${grade}/${targetSubject}${q ? `?${q}` : ""}`, { replace: true });
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [location.search, subject, grade, navigate],
+  );
   // TS-NAV-2 (owner, 25 Nov 2026) - ONE name per paper: on a series paper the page and the record it saves name the PAPER
   // ("Maths · Full-Length Test 2"; a focus set "Maths · Long answers · Set 2"), never the student's personal attempt count
   // ("Maths · Mock #3"). The record CODE (FM-M-03) is unchanged; old records keep their names; a non-series mock is unchanged.
@@ -507,8 +553,40 @@ export default function FullMockPage() {
   const focusActive = !!focusSet && seriesActive;
   // TS-NAV-2: the name on screen and on the NEXT record - the paper's name while the series paper is what is drawn (its fresh-mock
   // fallback keeps the personal name).
-  const paperName = seriesActive && seriesPaperName ? seriesPaperName : nomen?.name;
+  const basePaperName = seriesActive && seriesPaperName ? seriesPaperName : nomen?.name;
+  // FM-CUSTOM-1: the chosen-chapters paper (lazy chunk; written questions only from server-verifiable rows - customDraw.ts).
+  const [customState, setCustomState] = useState<{ key: string; drawn: DrawnFullMock | null; failed: boolean } | null>(null);
+  const customKey =
+    customMode && customChapters && nomen && freshInputs ? `${nomen.code}|${subject}|${customChaptersCode}|${freshInputs.seed}` : null;
+  useEffect(() => {
+    if (!customKey || !customChapters || !nomen || !bank.ready || seriesActive) return undefined;
+    let live = true;
+    const worksheetId = customWorksheetId(subject, customChapters, mintFullMockId());
+    if (!worksheetId) return undefined;
+    loadCustomDraw()
+      .then((m) =>
+        m.drawCustomFullMock({
+          subject,
+          grade,
+          chapters: customChapters,
+          worksheetId,
+          code: nomen.code,
+          name: `${nomen.name} · ${customPaperLabel(customChapters.length)}`,
+          seed: freshInputs?.seed ?? mintDrawSeed({ owner: servedOwnerId, surface: "full-mock", scope: sessionSubject, attempt: 0 }),
+          servedAt: freshInputs?.servedAt,
+        }),
+      )
+      .then((drawn) => live && setCustomState({ key: customKey, drawn, failed: false }))
+      .catch(() => live && setCustomState({ key: customKey, drawn: null, failed: true }));
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [customKey, bank.ready, seriesActive]);
+  const customDraw = customState && customState.key === customKey ? customState : null;
   const freshDraw: DrawnFullMock | null = useMemo(() => {
+    // FM-CUSTOM-1: not drawn in custom mode (the custom paper is); with custom mode off this line is exactly as before.
+    if (customMode) return null;
     if (!nomen || !bank.ready || seriesActive) return null;
     return drawFullMock({
       subject,
@@ -522,8 +600,10 @@ export default function FullMockPage() {
       servedAt: freshInputs?.servedAt,
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [nomen, bank.ready, subject, grade, drawNonce, seriesActive]);
-  const draw: DrawnFullMock | null = seriesActive ? seriesState?.drawn ?? null : freshDraw;
+  }, [nomen, bank.ready, subject, grade, drawNonce, seriesActive, customMode]);
+  const draw: DrawnFullMock | null = seriesActive ? seriesState?.drawn ?? null : customMode ? customDraw?.drawn ?? null : freshDraw;
+  // FM-CUSTOM-1: a custom paper's name carries its label ("Maths · Mock #4 · Custom: 4 chapters") - on screen and on its record.
+  const paperName = customMode && draw?.custom ? draw.paper.name : basePaperName;
 
   // ── Test-taking state ────────────────────────────────────────────────────────
   const [phase, setPhase] = useState<Phase>("setup");
@@ -1906,7 +1986,9 @@ export default function FullMockPage() {
         r.marksTotal === fullResponse.gradedMarksTotal &&
         r.marksTotal > 0 &&
         // TS-THEMES-1: a full mock compares only with full mocks, a focus set only with an earlier sitting of the SAME set.
-        focusSetCodeOfWorksheetId(r.worksheetId) === focusSetCodeOfWorksheetId(activeMock.paper.worksheetId),
+        focusSetCodeOfWorksheetId(r.worksheetId) === focusSetCodeOfWorksheetId(activeMock.paper.worksheetId) &&
+        // FM-CUSTOM-1: a custom paper compares only with an earlier paper of the SAME chosen chapters; a full mock never with one.
+        (customPaperOfWorksheetId(r.worksheetId)?.code ?? null) === (customPaperOfWorksheetId(activeMock.paper.worksheetId)?.code ?? null),
     );
     if (!prev) return null;
     const d = fullResponse.gradedMarksAwarded - prev.marksAwarded;
@@ -1923,6 +2005,8 @@ export default function FullMockPage() {
     if (!fullResponse || !activeMock) return null;
     // TS-THEMES-1: a focus set is not a full board paper - no full-paper line, trend or board estimate on its scorecard.
     if (focusSetCodeOfWorksheetId(activeMock.paper.worksheetId)) return null;
+    // FM-CUSTOM-1: a chosen-chapters paper is not a full-syllabus board paper - no board trend or estimate on its scorecard.
+    if (customPaperOfWorksheetId(activeMock.paper.worksheetId)) return null;
     const current = {
       id: activeMock.code,
       score: fullResponse.gradedMarksAwarded,
@@ -2022,8 +2106,8 @@ export default function FullMockPage() {
             response: reopen.response,
             awaitingDetail: reopen.awaitingDetail,
             // TS-BOARDSCORE-1 - the board view as of THIS record (papers graded at or before it), so it reads as the live card did.
-            boardScore: focusSetCodeOfWorksheetId(reopen.record.worksheetId)
-              ? null // TS-THEMES-1: a re-opened focus set has no board view either.
+            boardScore: focusSetCodeOfWorksheetId(reopen.record.worksheetId) || customPaperOfWorksheetId(reopen.record.worksheetId)
+              ? null // TS-THEMES-1: a re-opened focus set has no board view either (FM-CUSTOM-1: nor a chosen-chapters paper).
               : buildBoardScoreView({
                   paper: reopenBoardPaper(reopen.record, reopen.response),
                   scores: fullTestScores(mockRecords, reopen.record.subject, { asOf: { id: reopen.record.id, gradedAt: reopen.record.gradedAt } }),
@@ -2178,11 +2262,64 @@ export default function FullMockPage() {
               )}
 
               <div className="lt-ct__card">
+                {/* FM-CUSTOM-1 (owner, 9 Dec 2026): two clear options side by side - today's full-syllabus board paper, unchanged, or a
+                    board-pattern paper from chosen chapters. Not on a Test Series paper; absent with VITE_FM_CUSTOM_DISABLED. */}
+                {customOn && (
+                  <div className="lt-fm__modes" role="group" aria-label="Kind of paper" data-testid="fm-modes">
+                    <button
+                      type="button"
+                      className="lt-fm__mode"
+                      aria-pressed={!customMode}
+                      data-testid="fm-mode-full"
+                      onClick={() => customMode && setCustomUrl({ mode: "full" })}
+                    >
+                      <b>Full syllabus (board pattern)</b>
+                      <span>Every chapter, CBSE&rsquo;s unit marks</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="lt-fm__mode"
+                      aria-pressed={customMode}
+                      data-testid="fm-mode-custom"
+                      onClick={() => !customMode && setCustomUrl({ mode: "custom" })}
+                    >
+                      <b>Choose chapters</b>
+                      <span>3 or more chapters · still 80 marks, A–E</span>
+                    </button>
+                  </div>
+                )}
+                {customMode && !customChapters ? (
+                  <Suspense fallback={<div className="lt-ct__empty">Loading the chapters…</div>}>
+                    {bank.ready ? (
+                      <FullMockChapterPicker
+                        key={subject}
+                        subject={subject}
+                        initial={chaptersOfCode(subject, sp.get("from-ch")) ?? undefined}
+                        onSubject={(s) => setCustomUrl({ mode: "custom", subject: s })}
+                        onConfirm={(chapters) => setCustomUrl({ mode: "custom", chapters })}
+                        onFullSyllabus={() => setCustomUrl({ mode: "full" })}
+                        availability={customAvailabilityLazy}
+                      />
+                    ) : bank.error ? (
+                      <div className="lt-ct__empty">
+                        We couldn’t load the {subject} questions. Check your connection and reload the page.
+                      </div>
+                    ) : (
+                      <div className="lt-ct__empty">Loading the chapters…</div>
+                    )}
+                  </Suspense>
+                ) : (
+                <>
                 {focusActive ? (
                   // TS-THEMES-1 — a focus set is one question type, written answers only: say so (no full-paper claims).
                   <div className="lt-ct__sub" data-testid="fm-focus-sub">
                     A short Test Series focus set: one question type, from different chapters, timed at board pace. Write your
                     answers on paper and upload them for step-by-step marking.
+                  </div>
+                ) : customMode ? (
+                  <div className="lt-ct__sub" data-testid="fm-custom-sub">
+                    A complete board paper from the chapters you chose — Sections A–E, 80 marks, real timing. Objective is scored
+                    the moment you submit; write the rest on paper and upload for the full result.
                   </div>
                 ) : (
                 <div className="lt-ct__sub">
@@ -2201,6 +2338,10 @@ export default function FullMockPage() {
                     <button type="button" className="lt-ct__btn" onClick={() => setMintNonce((n) => n + 1)}>
                       Try again
                     </button>
+                  </div>
+                ) : !draw && customMode && customDraw?.failed ? (
+                  <div className="lt-ct__empty" role="alert" data-testid="fm-custom-failed">
+                    We couldn’t build your paper just now. Check your connection and reload the page.
                   </div>
                 ) : !draw ? (
                   <div className="lt-ct__empty">Building your mock…</div>
@@ -2254,8 +2395,49 @@ export default function FullMockPage() {
                       ))}
                     </div>
 
+                    {/* FM-CUSTOM-1: a custom paper's legend is ITS chapters, with the marks this paper really puts on each (no CBSE
+                        unit claim - it covers only some units) - and a short section, if any, said plainly (Start stays off). */}
+                    {draw.custom && (
+                      <div data-testid="fm-custom-legend">
+                        <div className="lt-ct__histrail-h">
+                          Your chapters <span className="lt-fm__lbl-soft">— {customPaperLabel(draw.custom.chapters.length)}</span>
+                        </div>
+                        <div className="lt-fm__wlegend">
+                          {draw.custom.chapters.map((c, i) => (
+                            <div className="lt-fm__wlegend-item" key={c.slug}>
+                              <span className={`lt-fm__wlegend-sw lt-fm__c${i % WBAR_CLASSES}`} />
+                              {c.label} {c.marks} marks
+                            </div>
+                          ))}
+                        </div>
+                        {draw.custom.shortSections.length > 0 && (
+                          <div className="lt-fmc__short" role="alert" data-testid="fm-custom-short">
+                            {draw.custom.shortSections.map((r) => (
+                              <div key={r.section}>
+                                Section {r.section}: these chapters have {r.available} of the {r.target} questions a board paper needs.
+                              </div>
+                            ))}
+                            <div>Add another chapter to make a full 80-mark paper.</div>
+                          </div>
+                        )}
+                        <button
+                          type="button"
+                          className="lt-ct__btn lt-ct__btn--ghost lt-ct__btn--sm lt-fm__change"
+                          data-testid="fm-custom-change"
+                          onClick={() => {
+                            const params = new URLSearchParams(location.search);
+                            params.delete(FM_CHAPTERS_PARAM);
+                            params.set("from-ch", customChaptersCode ?? "");
+                            navigate(`${location.pathname}?${params.toString()}`, { replace: true });
+                          }}
+                        >
+                          Change chapters
+                        </button>
+                      </div>
+                    )}
+
                     {/* TS-THEMES-1: a one-type focus set has no unit-marks or CBQ-share target - those lines are for the full paper. */}
-                    {!focusActive && (
+                    {!focusActive && !draw.custom && (
                     <>
                     {/* SYLLABUS-FIX-CODE F3: marks per CBSE UNIT, the only split CBSE publishes
                         (src/config/syllabus2026-27.ts). No per-chapter claim. A unit the bank
@@ -2308,7 +2490,12 @@ export default function FullMockPage() {
                     {/* GUIDE-PAGES-1 — reserved for COMPANION-1's optional pre-test "breathe" moment (renders nothing today). */}
                     <PreTestSlot surface="full_mock" />
                     <div className="lt-ct__startrow">
-                      <button type="button" className="lt-ct__btn lt-ct__btn--primary" onClick={startTest}>
+                      <button
+                        type="button"
+                        className="lt-ct__btn lt-ct__btn--primary"
+                        onClick={startTest}
+                        disabled={!!draw.custom && draw.custom.shortSections.length > 0}
+                      >
                         Start the mock →
                       </button>
                       {seriesDownloadAccess ? (
@@ -2431,6 +2618,8 @@ export default function FullMockPage() {
                       </span>
                     </div>
                   </>
+                )}
+                </>
                 )}
               </div>
             </div>

@@ -399,6 +399,8 @@ const entitlementGate = createEntitlementGate({ adminFirestore, firebaseAdmin, t
 const fairUse = createFairUse({
   adminFirestore, telemetry, sendJson, verifiedCaller, readJson,
   seriesOwnerPaper: (uid, surface, paperKey) => testSeriesChecks.ownerSeriesPaper(uid, surface, paperKey),
+  // FM-CUSTOM-1: a pack-only owner's "Choose chapters" paper gets the same fair-use ceiling as a series paper.
+  customOwnerPaper: (uid, surface, paperKey) => testSeriesChecks.ownerCustomPaper(uid, surface, paperKey),
 });
 // LIMITS-1: download limits (dark until LIMITS_ENFORCE=1). See services/limits.cjs.
 // TS-PACK-JOBFIX (review P0 #1): a Test Series Pack owner's series paper is not metered by LIMITS-1 (testSeriesChecks is created below;
@@ -411,6 +413,8 @@ const limits = createLimits({
   // FREE-TS-WEEKLY: weekly Test Series opens + view-only downloads for Basic / trial.
   isSeriesPaperId: (kind, worksheetId) => testSeriesChecks.isSeriesPaperId(kind, worksheetId),
   ownsSeriesPack: (uid) => testSeriesChecks.ownsActive(uid),
+  // FM-CUSTOM-1: a pack owner's custom paper keeps its scorecard breakdown (downloads are not widened).
+  customOwnerPaper: (uid, kind, worksheetId) => testSeriesChecks.ownerCustomPaper(uid, kind, worksheetId),
 });
 // LOW-END-1 R4: a retried grade (same verified uid + Idempotency-Key, 24 h) is answered
 // from its stored result — never graded or charged twice. See fairUse.cjs.

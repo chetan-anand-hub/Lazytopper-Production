@@ -172,6 +172,16 @@ export interface DrawnFullMock {
   servedShare: number;
   /** Distinct sections the repeated rows sit in (copy wording). */
   repeatSections: number;
+  /** FM-CUSTOM-1 - present ONLY on a "Choose chapters" draw (`drawFullMock({ chapters })`); absent on every full-syllabus draw. */
+  custom?: FMCustomDraw;
+}
+
+/** FM-CUSTOM-1 - what a "Choose chapters" draw holds beyond the normal fields. */
+export interface FMCustomDraw {
+  /** The chosen chapters (registry order), each with the marks this paper actually puts on it. */
+  chapters: Array<FMChapterWeight & { marks: number }>;
+  /** Sections the chosen chapters could not fill to the board count (never padded, never invented). Empty = a full 80-mark paper. */
+  shortSections: Array<{ section: FMSection; available: number; target: number }>;
 }
 
 // ── The union pool ───────────────────────────────────────────────────────────
@@ -533,19 +543,34 @@ export function drawFullMock(args: {
    *  least-recently-served rows. The unit allocation reads the WHOLE pool, so the blueprint
    *  (sections, unit marks, counts) is exactly what it is without history. */
   servedAt?: ServedAt;
+  /** FM-CUSTOM-1 - a "Choose chapters" paper: draw ONLY from these chapter slugs (the subject's registry chapters; anything else is
+   *  dropped). The board blueprint (A 20x1 · B 5x2 · C 6x3 · D 4x5 · E 3x4 = 80) is unchanged; the CBSE unit split does not apply
+   *  (the paper covers only some units), so each section's count is shared between the chosen chapters by their estimated weight.
+   *  ABSENT -> the full-syllabus draw, byte for byte as before (fullMockCustom.test.ts pins it). */
+  chapters?: readonly string[];
+  /** FM-CUSTOM-1 - on a custom draw only: may this WRITTEN (Sections B-E) row be drawn? The page passes the server-verifiable index
+   *  test (customIndex.ts) so a Test Series owner's custom paper is always one the server can check. Ignored without `chapters`. */
+  writtenAllowed?: (q: FMPoolQuestion) => boolean;
 }): DrawnFullMock {
   const { subject, worksheetId, code, name, seed } = args;
+  const customSet = args.chapters ? new Set(args.chapters) : null;
   const servedAt = args.servedAt ?? EMPTY_SERVED;
   const idOf = (q: FMPoolQuestion) => String(q.id || q.questionText);
   const fresh = (cell: FMPoolQuestion[], count: number, salt: string) =>
     preferUnserved({ pool: cell, count, servedAt, idOf, keyOf: questionKey, rand: mulberry32(seed ^ hashCell(`fresh:${salt}`)) })
       .candidates;
-  const chapterWeights = fullMockChapterWeights(subject);
+  const chapterWeights = customSet
+    ? fullMockChapterWeights(subject).filter((c) => customSet.has(c.slug))
+    : fullMockChapterWeights(subject);
   const slugSet = new Set(chapterWeights.map((c) => c.slug));
-  const pool = buildUnionPool(subject, slugSet);
+  const pool = customSet && args.writtenAllowed
+    ? buildUnionPool(subject, slugSet).filter((q) => q.marks === 1 || args.writtenAllowed!(q))
+    : buildUnionPool(subject, slugSet);
   const labelBySlug = new Map(chapterWeights.map((c) => [c.slug, c.label]));
-  const units = fullMockUnits(subject);
-  const chaptersOfUnit = (unit: string) => chapterWeights.filter((c) => c.unit === unit);
+  // FM-CUSTOM-1: a custom paper is ONE pseudo-unit holding the chosen chapters and all 80 marks, so the same per-section loop below
+  // shares each section's board count between the chosen chapters (by weight, capped by what each really holds).
+  const units = customSet ? [{ unit: CUSTOM_UNIT, name: "Chosen chapters", marks: 80 }] : fullMockUnits(subject);
+  const chaptersOfUnit = (unit: string) => (customSet ? chapterWeights : chapterWeights.filter((c) => c.unit === unit));
 
   const used = new Set<string>();
   const notUsed = (q: FMPoolQuestion) => !used.has(q.id || q.questionText);
@@ -563,8 +588,9 @@ export function drawFullMock(args: {
   // Within the pool's real availability. If NO split fits the pool, the uncapped split
   // keeps the unit-marks shape and the thin cells simply come up short — reported
   // through `unitMarks` / `unitMarksExact`, never re-targeted to another unit.
-  const slots =
-    allocateUnitSlots({ units, available, seed }) ??
+  const slots = customSet
+    ? { [CUSTOM_UNIT]: FM_BLUEPRINT.map((s) => s.targetCount) }
+    : allocateUnitSlots({ units, available, seed }) ??
     allocateUnitSlots({
       units,
       available: Object.fromEntries(units.map((u) => [u.unit, FM_BLUEPRINT.map((s) => s.targetCount)])),
@@ -706,8 +732,9 @@ export function drawFullMock(args: {
   });
   const objectiveCount = questions.filter((q) => q.section === "A").length;
 
-  // Marks per CBSE unit, from the questions actually on the paper.
-  const unitMarks: FMUnitMarks[] = units.map((u) => ({
+  // Marks per CBSE unit, from the questions actually on the paper. FM-CUSTOM-1: none on a custom paper (it covers only some units;
+  // its legend is its chapters, `custom.chapters`).
+  const unitMarks: FMUnitMarks[] = customSet ? [] : units.map((u) => ({
     unit: u.unit,
     name: u.name,
     target: u.marks,
@@ -763,7 +790,43 @@ export function drawFullMock(args: {
     repeatSections: new Set(
       questions.filter((q) => servedAt.has(String(q.id || q.questionText))).map((q) => q.section),
     ).size,
+    ...(customSet
+      ? {
+          custom: {
+            chapters: chapterWeights.map((c) => ({
+              ...c,
+              marks: questions.filter((q) => resolveCanonicalSlug(String(q.topicKey)) === c.slug).reduce((s, q) => s + (Number(q.marks) || 0), 0),
+            })),
+            shortSections: blueprint
+              .filter((row) => row.actualCount < row.targetCount)
+              .map((row) => ({ section: row.section, available: row.actualCount, target: row.targetCount })),
+          },
+        }
+      : {}),
   };
+}
+
+/** FM-CUSTOM-1 - the pseudo-unit a custom paper's chosen chapters share (never a CBSE unit name). */
+const CUSTOM_UNIT = "custom";
+
+/**
+ * FM-CUSTOM-1 - before a custom paper is drawn: per section, how many eligible questions the chosen chapters hold against the
+ * board count. A section with fewer than its count is SHORT - the page says so and asks for another chapter (it never pads).
+ */
+export function customSectionAvailability(
+  subject: FMSubject,
+  chapters: readonly string[],
+  writtenAllowed?: (q: FMPoolQuestion) => boolean,
+): Array<{ section: FMSection; label: string; available: number; target: number }> {
+  const chosen = new Set(chapters);
+  const slugSet = new Set(fullMockChapterWeights(subject).map((c) => c.slug).filter((s) => chosen.has(s)));
+  const pool = buildUnionPool(subject, slugSet).filter((q) => q.marks === 1 || !writtenAllowed || writtenAllowed(q));
+  return FM_BLUEPRINT.map((spec) => ({
+    section: spec.section,
+    label: spec.label,
+    available: sectionPool(pool, spec.section).length,
+    target: spec.targetCount,
+  }));
 }
 
 /** The subjective (Sections B–E) questions — written on paper and uploaded. */
