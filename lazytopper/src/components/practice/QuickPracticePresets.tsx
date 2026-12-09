@@ -3,8 +3,13 @@
 // The Quick Practice progressive-disclosure preset picker (owner-approved prototype v4).
 // PRESENTATION-ONLY: a preset is a bundle of the EXISTING PracticePage setCommitted*
 // setters + setIsBuilt(true) (see PracticePage.applyPreset) — same shape as
-// WorksheetGenerator's PRESETS. This component only SELECTS + renders; PracticePage owns
-// the setter bundle and the build. No engine, no filter logic, no persistence, no MI here.
+// WorksheetGenerator's PRESETS. PracticePage owns the setter bundle and the build. No
+// engine, no filter logic, no persistence, no MI here.
+//
+// QP-CARDS-1 (owner, 9 Dec: "the cards are still not clickable"): a tap on a card STARTS that
+// set — the same `onStart(key)` the Start button sends for the selected card — so the card is
+// never a silent select whose Start sits below the fold. One start per tap: a latch drops the
+// second tap of a double tap. "Start practising" stays for the keyboard / Customise path.
 //
 // ONE responsive component — the 2-col grid becomes a mobile swipe carousel purely in CSS
 // (QP_ENTRY_CSS @media 640px), no useIsDesktop. Class-driven styling (§7): every value
@@ -17,7 +22,12 @@ import { Link, useNavigate } from "react-router-dom";
 import type { DifficultyChoice } from "./practiceQuestionBuilder";
 import { conceptSetClick } from "../../lib/desktop/conceptSetPath";
 import { PAPER_DESIGN } from "../../config/syllabus2026-27";
-import { WEAK_AREAS_LOCKED_COPY, type WeakAreasCard } from "./weakAreasCard";
+import {
+  WEAK_AREAS_ELSEWHERE_COPY,
+  WEAK_AREAS_LOCKED_COPY,
+  type WeakAreasCard,
+  type WeakAreasOpen,
+} from "./weakAreasCard";
 
 /** The committed-filter bundle a preset applies. Every field is a real PracticeControls
  *  value. `committedDifficulty` is intentionally "all" on every preset: the coarse
@@ -161,7 +171,8 @@ export interface QuickPracticePresetsProps {
   onSelect: (key: string) => void;
   /** false → the Competency card renders gated ("coming soon for this chapter"). */
   competencyAvailable: boolean;
-  onStart: () => void;
+  /** Start a set: a card tap passes its own key; the Start button passes none (the selected one). */
+  onStart: (presetKey?: string) => void;
   onCustomise: () => void;
   timerEnabled: boolean;
   onToggleTimer: () => void;
@@ -171,19 +182,33 @@ export interface QuickPracticePresetsProps {
 
 /** WEAK-AREA-DIRECT: the live card's Link. Its click resolves the concept's EXACT set (lazy bank
  *  index) and navigates; `to` is the honest fallback. Its own component so useNavigate is only
- *  called where a Link (and so a router) already is. */
+ *  called where a Link (and so a router) already is. QP-CARDS-1: `claim` is the picker's
+ *  one-start latch — a second tap while the first is resolving is dropped (one navigation). */
 function WeakAreasLink({
   open,
+  claim,
   ...props
-}: ComponentProps<typeof Link> & { open?: Extract<WeakAreasCard, { kind: "live" }>["open"] }) {
+}: ComponentProps<typeof Link> & { open?: WeakAreasOpen; claim: () => boolean }) {
   const navigate = useNavigate();
+  const go = open ? conceptSetClick(navigate, open.paper, open.concept, open.ctx) : null;
   return (
     <Link
       {...props}
-      onClick={open ? conceptSetClick(navigate, open.paper, open.concept, open.ctx) : undefined}
+      onClick={(e) => {
+        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // new tab: the href
+        if (!claim()) {
+          e.preventDefault();
+          return;
+        }
+        go?.(e);
+      }}
     />
   );
 }
+
+/** How long the one-start latch holds. Long enough to swallow a double tap; short enough that a
+ *  start the page refused (it never left the picker) does not leave the cards dead. */
+const START_LATCH_MS = 1200;
 
 export function QuickPracticePresets({
   presets: allPresets,
@@ -216,6 +241,28 @@ export function QuickPracticePresets({
     return () => el.removeEventListener("scroll", handleScroll);
   }, [handleScroll]);
 
+  // QP-CARDS-1 — one start per tap. The first start claims the latch; anything inside the window
+  // (the second tap of a double tap, a key repeat) is dropped. Released on a timer and on unmount.
+  const latchRef = useRef<number | null>(null);
+  useEffect(
+    () => () => {
+      if (latchRef.current !== null) window.clearTimeout(latchRef.current);
+    },
+    [],
+  );
+  const claimStart = useCallback((): boolean => {
+    if (latchRef.current !== null) return false;
+    latchRef.current = window.setTimeout(() => {
+      latchRef.current = null;
+    }, START_LATCH_MS);
+    return true;
+  }, []);
+  const start = (presetKey?: string) => {
+    if (!claimStart()) return;
+    if (presetKey) onSelect(presetKey);
+    onStart(presetKey);
+  };
+
   const selected = presets.find((p) => p.key === selectedKey && !p.gated);
   const isGated = (p: QpPresetConfig) =>
     Boolean(p.gated) || (p.key === "comp" && !competencyAvailable);
@@ -240,8 +287,10 @@ export function QuickPracticePresets({
                 key={p.key}
                 to={weakAreas.href}
                 open={weakAreas.open}
+                claim={claimStart}
                 className={`qp-preset ${p.accentClass}`}
                 data-testid="qp-weak-live"
+                aria-label={`${p.label}: start a set on ${top.label}`}
               >
                 <div className="qp-p-top">
                   <div className="qp-p-ic" aria-hidden="true">{p.icon}</div>
@@ -259,7 +308,42 @@ export function QuickPracticePresets({
                 <div className="qp-cbse">
                   One concept per set: your top one, from Me / Progress.
                 </div>
+                <span className="qp-p-go" aria-hidden="true">Start →</span>
               </WeakAreasLink>
+            );
+          }
+          if (p.key === "weak" && weakAreas.kind === "elsewhere") {
+            // QP-CARDS-1 — every named weak concept is in another chapter: the card does not start
+            // a set here (it would leave the chapter the student chose). It says why, and the
+            // switch link opens that concept's own set in its own chapter.
+            const c = weakAreas.concept;
+            return (
+              <div
+                key={p.key}
+                className={`qp-preset ${p.accentClass} gated qp-weak-off`}
+                data-testid="qp-weak-elsewhere"
+              >
+                <span className="qp-soon-tag">{WEAK_AREAS_ELSEWHERE_COPY}</span>
+                <div className="qp-p-top">
+                  <div className="qp-p-ic" aria-hidden="true">{p.icon}</div>
+                  <div className="qp-p-name">{p.label}</div>
+                </div>
+                <p className="qp-p-desc" data-testid="qp-weak-reason">
+                  Your top weak area is {c.label} ({marksWord(c.lost)} lost in the last month)
+                  {weakAreas.chapterName
+                    ? ` — it is in ${weakAreas.chapterName}, not this chapter.`
+                    : " — it is not part of this chapter."}
+                </p>
+                <WeakAreasLink
+                  to={weakAreas.href}
+                  open={weakAreas.open}
+                  claim={claimStart}
+                  className="qp-weak-switch"
+                  data-testid="qp-weak-switch"
+                >
+                  {weakAreas.chapterName ? `Practise it in ${weakAreas.chapterName} →` : "Practise it →"}
+                </WeakAreasLink>
+              </div>
             );
           }
           const gated = isGated(p);
@@ -270,10 +354,10 @@ export function QuickPracticePresets({
               type="button"
               key={p.key}
               className={`qp-preset ${p.accentClass}${gated ? " gated" : ""}${selectedNow ? " sel" : ""}`}
-              aria-pressed={selectedNow}
               aria-disabled={gated}
               disabled={gated}
-              onClick={() => { if (!gated) onSelect(p.key); }}
+              aria-label={gated ? undefined : `${p.label}: start this set`}
+              onClick={() => { if (!gated) start(p.key); }}
             >
               {selectedNow && <span className="qp-sel-check" aria-hidden="true">✓</span>}
               {p.gated && p.key !== "weak" && <span className="qp-soon-tag">Soon</span>}
@@ -295,6 +379,7 @@ export function QuickPracticePresets({
                 </div>
               )}
               <div className="qp-cbse">{p.cbse}</div>
+              {!gated && <span className="qp-p-go" aria-hidden="true">Start →</span>}
             </button>
           );
         })}
@@ -323,7 +408,7 @@ export function QuickPracticePresets({
       </div>
 
       <div className="qp-start">
-        <button type="button" className="qp-start-btn" onClick={onStart}>
+        <button type="button" className="qp-start-btn" onClick={() => start()}>
           Start practising →
         </button>
         {selected?.startNote && <span className="qp-start-note">{selected.startNote}</span>}
