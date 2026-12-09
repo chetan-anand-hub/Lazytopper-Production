@@ -432,3 +432,175 @@ describe("picker render — selection, gating, timer, bypass of gated cards", ()
     expect(onToggleTimer).toHaveBeenCalled();
   });
 });
+
+// ── QP-CARDS-1 — a card tap STARTS its set (owner, 9 Dec: "the cards are still not clickable") ──
+describe("QP-CARDS-1 — tapping a preset card starts that set", () => {
+  it("each live card starts ITS preset (select + start with its key), and shows a 'Start →' affordance", () => {
+    for (const key of ["quick", "board", "comp", "high"]) {
+      const label = QP_PRESETS.find((p) => p.key === key)!.label;
+      const { onSelect, onStart } = renderPicker();
+      const card = screen.getByText(label).closest("button")!;
+      expect(card.textContent).toContain("Start →");
+      fireEvent.click(card);
+      expect(onSelect).toHaveBeenCalledWith(key);
+      expect(onStart).toHaveBeenCalledTimes(1);
+      expect(onStart).toHaveBeenCalledWith(key);
+      cleanup();
+    }
+  });
+
+  it("the Start button still starts the SELECTED set (no key: the page uses its selection)", () => {
+    const { onStart, onSelect } = renderPicker({ selectedKey: "high" });
+    fireEvent.click(screen.getByText(/Start practising/));
+    expect(onStart).toHaveBeenCalledTimes(1);
+    expect(onStart).toHaveBeenCalledWith(undefined);
+    expect(onSelect).not.toHaveBeenCalled();
+  });
+
+  it("a double tap starts ONCE; after the latch window a fresh tap starts again", () => {
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    try {
+      const { onStart } = renderPicker();
+      const card = screen.getByText("Quick drill").closest("button")!;
+      fireEvent.click(card);
+      fireEvent.click(card);
+      fireEvent.click(screen.getByText(/Start practising/)); // inside the window too
+      expect(onStart).toHaveBeenCalledTimes(1);
+      act(() => {
+        vi.advanceTimersByTime(1300);
+      });
+      fireEvent.click(card);
+      expect(onStart).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("a gated card (Competency with no CBQs) neither selects nor starts, and shows no 'Start →'", () => {
+    const { onSelect, onStart } = renderPicker({ competencyAvailable: false });
+    const comp = screen.getByText("Competency").closest("button")!;
+    expect(comp.textContent).not.toContain("Start →");
+    fireEvent.click(comp);
+    expect(onSelect).not.toHaveBeenCalled();
+    expect(onStart).not.toHaveBeenCalled();
+  });
+
+  it("a card tap never touches the Timer switch (the page's timer state carries into the set)", () => {
+    const { onToggleTimer } = renderPicker({ timerEnabled: true });
+    fireEvent.click(screen.getByText("Board mix").closest("button")!);
+    expect(onToggleTimer).not.toHaveBeenCalled();
+    expect(screen.getByText(/^Timer/).closest("button")!.getAttribute("aria-pressed")).toBe("true");
+  });
+});
+
+describe("QP-CARDS-1 — 'My weak areas' on a one-chapter page", () => {
+  const FTA = "Fundamental Theorem of Arithmetic";
+  const TRIG = "Trig Identities/Proofs";
+  const here = (chapter: string | null) => ({
+    paper: "Maths" as const,
+    returnTo: "/practice/10/Maths?topic=real-numbers&source=practice",
+    chapter,
+  });
+
+  it("starts on the page's OWN chapter's top concept, even when another chapter's loss is bigger", () => {
+    const rows = [
+      { label: TRIG, lost: 16, chapter: "trigonometry", practisePath: "/x" },
+      { label: FTA, lost: 4, chapter: "real-numbers", practisePath: "/y" },
+    ];
+    const card = weakAreasCardFrom(true, rows, here("real-numbers"));
+    expect(card.kind).toBe("live");
+    if (card.kind !== "live") return;
+    expect(card.concepts).toEqual([{ label: FTA, lost: 4 }]);
+    expect(card.open?.concept).toEqual({ label: FTA, chapter: "real-numbers" });
+  });
+
+  it("every named concept in ANOTHER chapter → 'elsewhere' with that chapter's real name", () => {
+    const rows = [{ label: TRIG, lost: 16, chapter: "trigonometry", practisePath: "/x" }];
+    const card = weakAreasCardFrom(true, rows, here("real-numbers"));
+    expect(card.kind).toBe("elsewhere");
+    if (card.kind !== "elsewhere") return;
+    expect(card.concept).toEqual({ label: TRIG, lost: 16 });
+    expect(card.chapterName).toBe("Trigonometry");
+    expect(card.open?.concept.chapter).toBe("trigonometry");
+  });
+
+  it("a multi-chapter / whole-paper page (chapter null) keeps the paper-wide top concept", () => {
+    const rows = [
+      { label: TRIG, lost: 16, chapter: "trigonometry", practisePath: "/x" },
+      { label: FTA, lost: 4, chapter: "real-numbers", practisePath: "/y" },
+    ];
+    const card = weakAreasCardFrom(true, rows, here(null));
+    expect(card.kind).toBe("live");
+    if (card.kind === "live") expect(card.concepts[0].label).toBe(TRIG);
+  });
+
+  it("the 'elsewhere' card: not a button or link itself, shows its reason, never starts; its switch link opens the concept", () => {
+    const rows = [{ label: TRIG, lost: 16, chapter: "trigonometry", practisePath: "/x" }];
+    const onSelect = vi.fn();
+    const onStart = vi.fn();
+    render(
+      <MemoryRouter>
+        <QuickPracticePresets
+          presets={QP_PRESETS}
+          selectedKey="board"
+          onSelect={onSelect}
+          competencyAvailable
+          onStart={onStart}
+          onCustomise={vi.fn()}
+          timerEnabled={false}
+          onToggleTimer={vi.fn()}
+          weakAreas={weakAreasCardFrom(true, rows, here("real-numbers"))}
+        />
+      </MemoryRouter>,
+    );
+    const card = screen.getByTestId("qp-weak-elsewhere");
+    expect(card.tagName).toBe("DIV");
+    expect(card.textContent).toContain("Not in this chapter yet");
+    expect(screen.getByTestId("qp-weak-reason").textContent).toBe(
+      `Your top weak area is ${TRIG} (16 marks lost in the last month) — it is in Trigonometry, not this chapter.`,
+    );
+    expect(card.textContent).not.toContain("Start →");
+    fireEvent.click(card);
+    expect(onSelect).not.toHaveBeenCalled();
+    expect(onStart).not.toHaveBeenCalled();
+    const sw = screen.getByTestId("qp-weak-switch");
+    expect(sw.tagName).toBe("A");
+    expect(sw.textContent).toBe("Practise it in Trigonometry →");
+  });
+
+  it("the LIVE weak card navigates ONCE on a double tap (one history entry)", async () => {
+    const rows = [{ label: FTA, lost: 5, practisePath: "/practice/10/Maths?scope=full-subject" }];
+    const router = createMemoryRouter(
+      [
+        {
+          path: "/here",
+          element: (
+            <QuickPracticePresets
+              presets={QP_PRESETS}
+              selectedKey="board"
+              onSelect={vi.fn()}
+              competencyAvailable
+              onStart={vi.fn()}
+              onCustomise={vi.fn()}
+              timerEnabled={false}
+              onToggleTimer={vi.fn()}
+              weakAreas={weakAreasCardFrom(true, rows)}
+            />
+          ),
+        },
+        { path: "/practice/10/Maths", element: <div>SET</div> },
+      ],
+      { initialEntries: ["/here"] },
+    );
+    const navs: string[] = [];
+    router.subscribe((s) => navs.push(s.location.pathname + s.location.search));
+    render(<RouterProvider router={router} />);
+    const live = screen.getByTestId("qp-weak-live");
+    expect(live.textContent).toContain("Start →");
+    await act(async () => {
+      fireEvent.click(live);
+      fireEvent.click(live);
+    });
+    expect(navs).toEqual(["/practice/10/Maths?scope=full-subject"]);
+  });
+});

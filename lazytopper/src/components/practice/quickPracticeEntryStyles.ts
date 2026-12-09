@@ -99,6 +99,28 @@ export const QP_ENTRY_CSS = `
   outline: 2px solid var(--qp-accent, var(--qp-green));
   outline-offset: 2px;
 }
+/* QP-CARDS-1 — a tap STARTS the set: a pressed state, and the live weak-areas card is a link
+   that must read as a card (no browser underline / link colour on its text). */
+.qp-entry .qp-preset:active:not(.gated) {
+  transform: translateY(0) scale(0.985);
+  box-shadow: 0 2px 8px rgba(20, 40, 80, 0.08);
+}
+.qp-entry a.qp-preset {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.qp-entry .qp-p-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--qp-accent-fg, var(--qp-green-fg));
+}
+.qp-entry .qp-preset:hover .qp-p-go,
+.qp-entry .qp-preset:focus-visible .qp-p-go { text-decoration: underline; text-underline-offset: 3px; }
 .qp-entry .qp-preset.sel {
   border-color: var(--qp-accent, var(--qp-green));
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--qp-accent, var(--qp-green)) 16%, transparent), 0 8px 22px rgba(20, 40, 80, 0.08);
@@ -193,6 +215,22 @@ export const QP_ENTRY_CSS = `
   --qp-accent-fg: hsl(205, 55%, 38%);
 }
 .qp-entry .qp-preset.gated:hover { transform: none; box-shadow: none; }
+/* QP-CARDS-1 — the weak-areas card when its concepts are in another chapter: not a start, but its
+   reason and its switch link must stay readable (no fade, no not-allowed cursor on the link). */
+.qp-entry .qp-preset.qp-weak-off { opacity: 1; cursor: default; }
+.qp-entry .qp-weak-off .qp-soon-tag { position: static; display: inline-block; margin-bottom: 8px; }
+.qp-entry .qp-weak-switch {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--qp-green-fg);
+  text-decoration: none;
+}
+.qp-entry .qp-weak-switch:hover,
+.qp-entry .qp-weak-switch:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 .qp-entry .qp-soon-tag {
   position: absolute;
   top: 14px; right: 14px;

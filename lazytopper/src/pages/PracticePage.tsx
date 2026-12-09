@@ -1679,9 +1679,12 @@ const PracticePage: React.FC<{ overlay?: PracticeOverlayProps; arrivalKey?: stri
     Number(mistakeLogsHydratedForQp) || 0,
   );
   // WEAK-AREA-DIRECT — the card opens the top concept's own set (Me's builder); Back returns here.
+  // QP-CARDS-1 — on a one-chapter page it is that chapter's top concept; when every named concept
+  // is in another chapter the card says so (and offers that chapter) rather than leaving silently.
   const weakAreasCard: WeakAreasCard = weakAreasCardFrom(!isGuest, weakAreasRows.rows, {
     paper: subjectKey,
     returnTo: location.pathname + location.search,
+    chapter: isMultiTopic ? null : topicParam,
   });
   /** UI2 - R, while the student is being asked "we'll mark the first R". */
   const [fairUseConfirm, setFairUseConfirm] = useState<number | null>(null);
@@ -4327,7 +4330,12 @@ const packTopicKey = useMemo(() => {
             selectedKey={selectedPresetKey}
             onSelect={setSelectedPresetKey}
             competencyAvailable={competencyAvailable}
-            onStart={() => applyPreset(selectedPresetKey)}
+            onStart={(presetKey) => {
+              // QP-CARDS-1 — a card tap starts ITS set; the Start button starts the selected one.
+              const key = presetKey ?? selectedPresetKey;
+              setSelectedPresetKey(key);
+              applyPreset(key);
+            }}
             onCustomise={() => setEntryMode("custom")}
             timerEnabled={timerEnabled}
             onToggleTimer={() => setTimerEnabled((p) => !p)}

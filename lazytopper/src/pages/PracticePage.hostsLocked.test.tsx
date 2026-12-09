@@ -83,7 +83,7 @@ describe("PRACTICE-HONESTY-1 §1 · every practice host locks the steps", () => 
   it("★ Quick Practice (preset chooser → Quick drill)", async () => {
     mount("/practice/10/maths?source=practice&topic=real-numbers");
     fireEvent.click(await screen.findByRole("button", { name: /Quick drill/i }, { timeout: 60000 }));
-    fireEvent.click(screen.getByRole("button", { name: /Start practising/i }));
+    // QP-CARDS-1: a card tap starts its set (no separate Start tap).
     await expectEveryCardLocked();
   }, 120000);
 

@@ -162,7 +162,7 @@ async function arriveBoardMix(c: { subject: SubjectKey; slug: string }): Promise
   vi.setSystemTime(new Date(Date.now() + 60_000));
   mount(`/practice/10/${c.subject.toLowerCase()}?source=practice&topic=${c.slug}`);
   fireEvent.click(await screen.findByRole("button", { name: /Board mix/i }, { timeout: 60000 }));
-  fireEvent.click(screen.getByRole("button", { name: /Start practising/i }));
+  // QP-CARDS-1: a card tap starts its set (no separate Start tap).
   return settledIds();
 }
 
@@ -213,7 +213,7 @@ describe("FRESH-SET-QP · a new Quick Practice set on every arrival", () => {
     const first = await arriveBoardMix(RN);
     fireEvent.click(screen.getByRole("button", { name: /Back to quick practice/i }));
     fireEvent.click(await screen.findByRole("button", { name: /Board mix/i }, { timeout: 60000 }));
-    fireEvent.click(screen.getByRole("button", { name: /Start practising/i }));
+    // QP-CARDS-1: a card tap starts its set (no separate Start tap).
     const second = await settledIds();
     expect(second).toHaveLength(8);
     expect(overlap(second, first)).toBe(0);
