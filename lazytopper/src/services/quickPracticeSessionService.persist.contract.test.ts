@@ -252,3 +252,22 @@ describe("persistQuickPracticeSession — the multi-topic record carries every r
     expect(lastRecord().topicKeys).toEqual(["real-numbers"]);
   });
 });
+
+describe("IQ-RESULTS-1 — the Important Questions source tag", () => {
+  it("a set started from Important Questions carries practiceSource on its record, same code, same payload", () => {
+    run();
+    const plain = lastRecord();
+    run({ practiceSource: "important-questions" });
+    const tagged = lastRecord();
+    expect(tagged.practiceSource).toBe("important-questions");
+    // a display tag only: the session identity (doc id) and everything counted are unchanged
+    expect(tagged.id).toBe(plain.id);
+    expect({ ...tagged, practiceSource: undefined }).toEqual({ ...plain, practiceSource: undefined, gradedAt: tagged.gradedAt });
+    expect(lastPayload().surface).toBe("quick-practice");
+  });
+
+  it("CONTROL: every other set is byte-identical — no practiceSource key at all", () => {
+    run();
+    expect("practiceSource" in lastRecord()).toBe(false);
+  });
+});

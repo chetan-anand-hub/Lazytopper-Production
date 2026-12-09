@@ -12,11 +12,10 @@
 //                            (the builder needs a subject + scope in the URL or it sends the student
 //                            back to the hub - the same shape as pendingPapers' worksheet link)
 //   - Quick Practice      -> /practice/<grade>/<S>?history=1 (QP-HISTORY-1, #1984)
-//   - Important Questions -> NO history of its own. Its per-question answer checks are not saved as
-//                            sessions (they are practice attempts that feed Mistake Intelligence),
-//                            and its "practise more like this" sets run in Quick Practice and are
-//                            saved there. So this row says that plainly and opens Quick Practice's
-//                            list - it never invents an "Important Questions" history.
+//   - Important Questions -> /highly-probable/<grade>/<S>?history=1 (IQ-RESULTS-1): the page's own
+//                            "My results" - each saved answer check, with its scorecard and graded
+//                            sheet. (Before IQ-RESULTS-1 this row opened Quick Practice's list,
+//                            because no Important Questions check was kept.)
 //
 // Counts are this device's saved records (the same synchronous read the pages' own buttons use),
 // so the line says "on this device". Zero -> an honest "None saved on this device yet", never a
@@ -24,6 +23,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
 import { getSurfaceHistory } from "../../services/progressStore";
+import { loadLocalIqChecks } from "../../services/importantQuestionsResults";
 
 export type SessionsPickerSet = "worksheet" | "quick-practice" | "important-questions";
 
@@ -36,6 +36,7 @@ function subjectSegment(subject: string): "Maths" | "Science" {
 export function sessionsPickerHref(set: SessionsPickerSet, grade: string, subject: string): string {
   const s = subjectSegment(subject);
   if (set === "worksheet") return `/practice/worksheets?subject=${s}&scope=full-subject&history=1`;
+  if (set === "important-questions") return `/highly-probable/${encodeURIComponent(grade || "10")}/${s}?history=1`;
   return `/practice/${encodeURIComponent(grade || "10")}/${s}?history=1`;
 }
 
@@ -72,9 +73,10 @@ export default function SessionsPicker({ uid, grade, subject, onClose, onChoose 
       return {
         worksheet: getSurfaceHistory("worksheet", uid).length,
         quickPractice: getSurfaceHistory("quick-practice", uid).length,
+        importantQuestions: loadLocalIqChecks(uid).length,
       };
     } catch {
-      return { worksheet: 0, quickPractice: 0 };
+      return { worksheet: 0, quickPractice: 0, importantQuestions: 0 };
     }
   }, [uid]);
 
@@ -137,8 +139,8 @@ export default function SessionsPicker({ uid, grade, subject, onClose, onChoose 
             <span className="lt-sesp__spine" aria-hidden="true" />
             <span className="lt-sesp__txt">
               <span className="lt-sesp__name">Important Questions</span>
-              <span className="lt-sesp__meta" data-testid="sessions-note-important-questions">
-                Sets you practise from Important Questions are saved in Quick Practice
+              <span className="lt-sesp__meta" data-testid="sessions-count-important-questions">
+                {countLine(counts.importantQuestions)}
               </span>
             </span>
             <span className="lt-sesp__go" aria-hidden="true">›</span>

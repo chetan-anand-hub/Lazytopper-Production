@@ -198,6 +198,11 @@ export interface SessionRecord {
    *  `partial` record with this set is a graded paper with questions left, NOT "awaiting a sheet".
    *  false = only objective items are graded. Absent on every older record -> read as before. */
   writtenGraded?: boolean;
+  /** IQ-RESULTS-1 - ADDITIVE OPTIONAL. Quick Practice only: "important-questions" when the set was
+   *  started from an Important Questions "practise more like this" link. A tag for display only (the
+   *  Important Questions "My results" points to such sets); it changes no count. Absent on every
+   *  other record and on every record written before IQ-RESULTS-1. */
+  practiceSource?: "important-questions";
 }
 
 /** RESULT-LIST-HONEST-1 - a Chapter Test / Full Mock record that reads as a GRADED paper: `graded`, or

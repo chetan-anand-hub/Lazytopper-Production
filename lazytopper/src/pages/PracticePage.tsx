@@ -804,6 +804,8 @@ interface PracticeNavState {
   backLabel?: string;
   topicKey?: string;
   sectionFilter?: string;
+  /** Where the set was opened from (navigateToPractice: "hpq" / "hpq_similar" from Important Questions). */
+  source?: string;
   practiceFilters?: {
     subtopicHint?: string;
     focusBankIds?: string[];
@@ -3642,13 +3644,16 @@ const packTopicKey = useMemo(() => {
       filterSignature,
       startedAt: sessionIdentityAt,
       entries,
+      // IQ-RESULTS-1 - a set opened from Important Questions ("practise more like this" -> navigateToPractice,
+      // whose source is "hpq_similar" / "hpq") carries a display tag; every other set is unchanged.
+      ...(/^hpq/.test(String(navState.source ?? "")) ? { practiceSource: "important-questions" as const } : {}),
     });
   }, [
     showScorecard, committedPoolSelection.displayed, gradedResults, mcqResults,
     authUserForJourney, topicLabel, subjectKey, canonicalTopicKey, topicParam,
     filterSignature, sessionIdentityAt, isMultiTopic, isFullSubject, multiTopics,
     batchResult, batchSelection.batch.length, scoredBatchEntries, reviewSavedIds, reviewMcqIds,
-    sessionAnswers, qpGate.status,
+    sessionAnswers, qpGate.status, navState.source,
   ]);
 
   // ── START-HERE-1 ────────────────────────────────────────────────────────────────────

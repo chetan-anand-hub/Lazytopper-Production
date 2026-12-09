@@ -289,8 +289,11 @@ export function persistQuickPracticeSession(args: {
   /** When this VISIT began (ms epoch) — a new visit is a new session. */
   startedAt: number;
   entries: QuickPracticeEntry[];
+  /** IQ-RESULTS-1: the set was started from Important Questions ("practise more like this"). A
+   *  display tag on the record only — not part of the session identity, changes no count. */
+  practiceSource?: "important-questions";
 }): PersistQuickPracticeOutcome {
-  const { user, title, subject, topicSlug, topicKeys, filterSignature, startedAt, entries } = args;
+  const { user, title, subject, topicSlug, topicKeys, filterSignature, startedAt, entries, practiceSource } = args;
 
   const response = buildQuickPracticeResponse(entries);
   // Nothing attempted → no record. An opened-and-abandoned set leaves no history.
@@ -322,10 +325,12 @@ export function persistQuickPracticeSession(args: {
       topicKeys && topicKeys.length > 0
         ? Array.from(new Set(topicKeys.map((k) => resolveCanonicalSlug(k)).filter(Boolean)))
         : null;
-    const finalRecord =
+    const topicRecord =
       multiTopicKeys && multiTopicKeys.length > 0
         ? { ...record, topicKeys: multiTopicKeys }
         : record;
+    // IQ-RESULTS-1 - the source tag, only when there is one (every other record is byte-identical).
+    const finalRecord = practiceSource ? { ...topicRecord, practiceSource } : topicRecord;
     writeSessionRecord(user, finalRecord);
     noteFirstGraded(uid, finalRecord, "quick_practice"); // MEASURE-1 B — observe only
     writeSessionPerQuestion(user, {

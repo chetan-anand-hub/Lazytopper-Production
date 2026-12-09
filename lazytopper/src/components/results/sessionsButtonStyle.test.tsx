@@ -95,6 +95,7 @@ describe("every surface's history control uses the shared key", () => {
     ["Answer Checker", "pages/desktop/DesktopCheckImprovePage.tsx", /className=\{SESSIONS_BTN\} data-testid="ci-history-button"/],
     ["Practice hub", "pages/desktop/DesktopPracticePage.tsx", /className=\{`lt-hub-sesbtn \$\{SESSIONS_BTN\}`\}/],
     ["Chapter Test", "components/chaptertest/ChapterTestResultsPanel.tsx", /className=\{`lt-ctr__btn \$\{SESSIONS_BTN\}`\}/],
+    ["Important Questions", "components/importantQuestions/IqResultsButton.tsx", /className=\{`lt-iqrb \$\{SESSIONS_BTN\}`\}/],
   ];
   for (const [name, file, re] of HOSTS) {
     it(`${name}: the control carries the class`, () => {
@@ -110,6 +111,7 @@ describe("every surface's history control uses the shared key", () => {
       "pages/desktop/DesktopCheckImprovePage.tsx",
       "pages/desktop/DesktopPracticePage.tsx",
       "components/chaptertest/ChapterTestResultsPanel.tsx",
+      "components/importantQuestions/IqResultsButton.tsx",
     ]) {
       const text = src(file);
       expect(text.includes(copy), `${file}: its SESSIONS_BTN_CSS copy differs from sessionsButtonStyle.ts`).toBe(true);
@@ -137,6 +139,7 @@ describe("every surface's history control uses the shared key", () => {
       ["pages/desktop/DesktopCheckImprovePage.tsx", /My results · \{ciRecordsLoading/],
       ["pages/desktop/DesktopPracticePage.tsx", /<span>My results<\/span>/],
       ["components/chaptertest/ChapterTestResultsPanel.tsx", /<span>My results<\/span>/],
+      ["components/importantQuestions/IqResultsButton.tsx", /<span>My results<\/span>/],
     ];
     for (const [file, re] of LABELS) {
       const text = src(file);
