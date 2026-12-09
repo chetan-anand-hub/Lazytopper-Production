@@ -928,6 +928,8 @@ export async function renderElementToPdf(element: ReactElement, filename: string
       try {
         return await textBody(host, filename, opts, jsPDF as unknown as JsPdfCtor, html2canvas as unknown as CaptureFn);
       } catch (e) {
+        // the progress restarts cleanly: back to the plain "Making your PDF…" (no page count) until the raster knows its pages
+        reportProgress(opts.onProgress, 0, 0);
         lastRender = e instanceof PdfTextRefused ? { mode: "raster", reason: e.reason, stats: e.stats } : { mode: "raster", reason: `text_path_error: ${String((e as Error)?.message ?? e).slice(0, 160)}` };
       }
     }
@@ -1046,6 +1048,19 @@ export async function renderElementToPdf(element: ReactElement, filename: string
 
 type JsPdfCtor = new (o: Record<string, unknown>) => Doc;
 
+/** PDF-TEXT-1 (review) - the longest the text renderer's own chunk may take to arrive before the raster makes the sheet. */
+export const PDF_TEXT_CHUNK_MS = 15000;
+
+function raceTimeout<T>(p: Promise<T>, ms: number, what: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  return Promise.race([
+    p,
+    new Promise<never>((_, reject) => {
+      timer = setTimeout(() => reject(new Error(`${what}_timeout_${ms}ms`)), ms);
+    }),
+  ]).finally(() => clearTimeout(timer));
+}
+
 /** PDF-TEXT-1 - the text path declined a sheet (it judged it could not draw it faithfully): the raster path makes it. */
 class PdfTextRefused extends Error {
   readonly reason: string;
@@ -1090,14 +1105,15 @@ export function lastPdfRender(): PdfRenderInfo {
  * text and shapes. Throws (and leaves the host as it found it) when anything is off - the caller falls back to the raster.
  */
 async function textBody(host: HTMLElement, filename: string, opts: CoreOptions, jsPDF: JsPdfCtor, html2canvas: CaptureFn): Promise<string> {
-  const t = await import("./pdfTextSheet");
+  // a stalled chunk download must not hang the PDF either: the raster path needs nothing more than it already has
+  const t = await raceTimeout(import("./pdfTextSheet"), PDF_TEXT_CHUNK_MS, "pdf_text_chunk");
   const fonts = await t.applyPdfFonts(host);
   try {
     const atomsCss = collectPrintAtoms(host);
     const hostH = host.getBoundingClientRect().height;
     const ink = opts.trimTail ? measureInkEnd(host) : null;
     if (ink && hostH - ink.end > 0.5 && hostH - ink.end <= TAIL_GLUE_MAX_CSS) atomsCss.push({ top: ink.lastTop, bottom: hostH });
-    const list = t.buildDisplayList(host, { faces: fonts.faces, metrics: fonts.metrics });
+    const list = t.buildDisplayList(host, { faces: fonts.faces, metrics: fonts.metrics, fallbacks: fonts.fallbacks });
     if (list.refusal) throw new PdfTextRefused(list.refusal, { ...list.stats });
 
     // the raster the sheet would have had (captureBody's numbers) - the page cuts are planned on it, as rasterBody does
@@ -1129,7 +1145,7 @@ async function textBody(host: HTMLElement, filename: string, opts: CoreOptions, 
 
     registerIndexedImages(jsPDF as unknown as { API?: Record<string, unknown> });
     const pdf = new jsPDF({ ...pdfCtorOptions(false), compress: true });
-    t.registerPdfFaces(pdf, fonts.faces);
+    t.registerPdfFaces(pdf, [...fonts.faces, ...fonts.fallbacks]);
     const brand = bodyPages > 1 ? await loadBrandDataUrls() : null;
     const k = imgW / HOST_WIDTH;
     for (let page = 0; page < bodyPages; page += 1) {
@@ -1147,7 +1163,7 @@ async function textBody(host: HTMLElement, filename: string, opts: CoreOptions, 
       if (opts.onProgress) await yieldToPage();
     }
     lastPageEncodings = Array.from({ length: bodyPages }, () => "text" as const);
-    lastRender = { mode: "text", reason: null, stats: { ...list.stats, hostHeight: hostH, pageHeightsPx: edges.slice(1).map((e, i) => e - edges[i]), faces: fonts.faces.map((f) => f.pdfName), fontBytes: fonts.faces.reduce((s, f) => s + f.bytes.length, 0) } };
+    lastRender = { mode: "text", reason: null, stats: { ...list.stats, hostHeight: hostH, pageHeightsPx: edges.slice(1).map((e, i) => e - edges[i]), faces: [...fonts.faces, ...fonts.fallbacks].map((f) => f.pdfName), fontBytes: [...fonts.faces, ...fonts.fallbacks].reduce((s, f) => s + f.bytes.length, 0) } };
     pdf.save(filename);
     return filename;
   } finally {

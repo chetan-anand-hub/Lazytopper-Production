@@ -9,6 +9,8 @@
 //     query - the user agent is never read); a phone that does not say is left alone (owner ruling: low-end phones on slow networks
 //     come first).
 // The chunks are the same ones the tap loads (dynamic imports), so nothing is fetched twice and nothing joins the entry chunk.
+// PDF-TEXT-1 (review): the same moment also fetches the real-text renderer's chunk (pdfTextSheet) and warms the three Inter faces
+// most sheets use (400 / 600 / 700, ~56 KB each) into that chunk's cache - only here, on a results screen under the rules above.
 // This file holds no PDF code itself.
 
 import { useEffect } from "react";
@@ -38,7 +40,12 @@ let started = false;
 export function preloadPdfEngine(): void {
   if (started) return;
   started = true;
-  void Promise.all([import("./worksheetPdfExport"), import("html2canvas"), import("jspdf")]).catch(() => {
+  void Promise.all([
+    import("./worksheetPdfExport"),
+    import("html2canvas"),
+    import("jspdf"),
+    import("./pdfTextSheet").then((m) => m.prefetchCommonPdfFaces()),
+  ]).catch(() => {
     started = false;
   });
 }

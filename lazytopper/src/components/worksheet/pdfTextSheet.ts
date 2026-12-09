@@ -20,7 +20,23 @@
 // subset font with a ToUnicode map).
 
 import type { jsPDF as JsPdf } from "jspdf";
-import { PDF_BODY_FAMILY, PDF_HEAD_FAMILY, PDF_FACES, bytesToBase64, installPdfFaces, matchFace, pdfFamilyOf, type LoadedFace, type PdfFace } from "./pdfTextFonts";
+import {
+  PDF_BODY_FAMILY,
+  PDF_FACES,
+  PDF_FALLBACK_FACES,
+  PDF_FALLBACK_LIST,
+  PDF_HEAD_FAMILY,
+  bytesToBase64,
+  fallbacksFor,
+  installPdfFaces,
+  matchFace,
+  pdfFamilyOf,
+  type LoadedFace,
+  type PdfFace,
+} from "./pdfTextFonts";
+
+/** The on-intent preload of a results screen (pdfPreload.ts) warms the common faces through this (already-fetched) chunk. */
+export { prefetchCommonPdfFaces } from "./pdfTextFonts";
 import { canDeflate, deflate, INDEXED_FORMAT, packIndexedImage, quantizePageAsync } from "./pdfIndexedPage";
 
 type RGB = [number, number, number];
@@ -39,8 +55,8 @@ export const PDF_TEXT_HOST_CSS = `
 `;
 /** The graded sheet's font variables (GRADED_SHEET_CSS --gp-fb body / --gp-fd headings), set inline on its root while it prints. */
 export const PDF_FONT_VARS: ReadonlyArray<[string, string]> = [
-  ["--gp-fb", `"${PDF_BODY_FAMILY}", sans-serif`],
-  ["--gp-fd", `"${PDF_HEAD_FAMILY}", serif`],
+  ["--gp-fb", `"${PDF_BODY_FAMILY}", ${PDF_FALLBACK_LIST}, sans-serif`],
+  ["--gp-fd", `"${PDF_HEAD_FAMILY}", ${PDF_FALLBACK_LIST}, serif`],
 ];
 /** The graded sheet's root(s): the elements that define the two font variables. */
 const SHEET_ROOT_SELECTOR = ".lt-gp";
@@ -395,6 +411,8 @@ const isCollapsed = (cs: CSSStyleDeclaration) => cs.borderCollapse === "collapse
 export interface BuildOptions {
   faces: readonly LoadedFace[];
   metrics: ReadonlyMap<string, FontMetrics>;
+  /** The per-glyph fallback faces loaded for this sheet (pdfTextFonts.ts PDF_FALLBACK_FACES), in the font list's order. */
+  fallbacks?: readonly LoadedFace[];
 }
 
 /**
@@ -493,22 +511,29 @@ export function buildDisplayList(host: HTMLElement, opts: BuildOptions): Display
         }
       }
     }
-    // group the pieces into lines (same top) and draw each line as one run
+    const transform = (t: string): string => {
+      if (cs.textTransform === "uppercase") return t.toUpperCase();
+      if (cs.textTransform === "lowercase") return t.toLowerCase();
+      if (cs.textTransform === "capitalize") return t.replace(/(^|\s)(\S)/g, (_m, a: string, b: string) => a + b.toUpperCase());
+      return t;
+    };
+    /** What a run of the source prints: collapsible white space collapsed (where the CSS collapses it), soft hyphens (U+00AD:
+     *  zero width unless a line breaks at one) dropped, the CSS text-transform applied. */
+    const printed = (t: string): string => transform((collapse ? t.replace(/[ \t\n\r\f]+/g, " ") : t.replace(/\t/g, " ")).replace(/\u00ad/g, ""));
+    // group the pieces into lines (same top) and draw each line as one run - or, where it needs a fallback face for some of its
+    // characters (∴ ∈ ✔ ...), as one run per face, each measured on its own
     const flush = (line: Piece[]) => {
       if (line.length === 0) return;
       lines += 1;
-      let str = "";
+      let raw = "";
       for (let i = 0; i < line.length; i += 1) {
         if (i > 0) {
           const gap = text.slice(line[i - 1].end, line[i].start);
-          str += collapse ? (gap.length ? " " : "") : gap.replace(/\t/g, " ");
+          raw += collapse ? (gap.length ? " " : "") : gap;
         }
-        str += text.slice(line[i].start, line[i].end);
+        raw += text.slice(line[i].start, line[i].end);
       }
-      if (collapse) str = str.replace(/[ \t\n\r\f]+/g, " ");
-      if (cs.textTransform === "uppercase") str = str.toUpperCase();
-      else if (cs.textTransform === "lowercase") str = str.toLowerCase();
-      else if (cs.textTransform === "capitalize") str = str.replace(/(^|\s)(\S)/g, (_m, a: string, b: string) => a + b.toUpperCase());
+      const str = printed(raw);
       const left = Math.min(...line.map((p) => p.r.left));
       const right = Math.max(...line.map((p) => p.r.right));
       const top = Math.min(...line.map((p) => p.r.top));
@@ -522,23 +547,64 @@ export function buildDisplayList(host: HTMLElement, opts: BuildOptions): Display
         drawnChars += ink;
       };
       if (!face) return lineIsland(`font:${cs.fontFamily.split(",")[0]}`);
-      const m = opts.metrics.get(face.pdfName);
-      if (!m) return lineIsland("font:metrics");
-      let units = 0;
-      let glyphs = 0;
+      if (!opts.metrics.get(face.pdfName)) return lineIsland("font:metrics");
+      // the face each character is drawn in: the sheet's face, else the first fallback that has it (the browser's own order)
+      const chain = [face, ...(opts.fallbacks ?? [])];
+      const faceOf = (cp: number): LoadedFace | null => chain.find((f) => (opts.metrics.get(f.pdfName)?.advance(cp) ?? -1) >= 0) ?? null;
+      let mixed = false;
       for (const ch of str) {
-        const a = m.advance(ch.codePointAt(0) ?? 0);
-        if (a < 0) return lineIsland(`glyph-missing:U+${(ch.codePointAt(0) ?? 0).toString(16).toUpperCase().padStart(4, "0")}`);
-        units += a;
-        glyphs += 1;
+        if (ch === " ") continue;
+        const f = faceOf(ch.codePointAt(0) ?? 0);
+        if (!f) return lineIsland(`glyph-missing:U+${(ch.codePointAt(0) ?? 0).toString(16).toUpperCase().padStart(4, "0")}`);
+        if (f !== face) mixed = true;
       }
-      const fontW = (units / m.unitsPerEm) * sizePx;
-      const perGlyph = (box.w - fontW) / Math.max(1, glyphs);
-      if (Math.abs(perGlyph - letterSpacing) > FIT_TOLERANCE_EM * sizePx) {
-        return lineIsland("width-mismatch", ` ${box.w.toFixed(1)}px laid out vs ${fontW.toFixed(1)}px in ${face.pdfName} at ${sizePx}px`);
+      /** Why `t` laid out `w` px wide was not laid out in `f` (null: it was). */
+      const misfit = (f: LoadedFace, t: string, w: number): string | null => {
+        const m = opts.metrics.get(f.pdfName)!;
+        let units = 0;
+        let glyphs = 0;
+        for (const ch of t) {
+          units += Math.max(0, m.advance(ch.codePointAt(0) ?? 0));
+          glyphs += 1;
+        }
+        const fontW = (units / m.unitsPerEm) * sizePx;
+        if (Math.abs((w - fontW) / Math.max(1, glyphs) - letterSpacing) <= FIT_TOLERANCE_EM * sizePx) return null;
+        return ` ${w.toFixed(1)}px laid out vs ${fontW.toFixed(1)}px in ${f.pdfName} at ${sizePx}px`;
+      };
+      const baseline = top - o.top + baselineOffset(cs);
+      const runOf = (f: LoadedFace, t: string, x: number, w: number): TextRun => ({ kind: "text", face: f, sizePx, rgb, text: t, x, baseline, width: w, top: box.y, bottom: box.y + box.h });
+      if (!mixed) {
+        const bad = misfit(face, str, box.w);
+        if (bad) return lineIsland("width-mismatch", bad);
+        items.push(runOf(face, str, box.x, box.w));
+        drawnChars += ink;
+        return;
       }
-      const run: TextRun = { kind: "text", face, sizePx, rgb, text: str, x: box.x, baseline: top - o.top + baselineOffset(cs), width: box.w, top: box.y, bottom: box.y + box.h };
-      items.push(run);
+      // one run per face (never across pieces); white space and soft hyphens go with the run around them
+      const runs: Array<{ face: LoadedFace; start: number; end: number }> = [];
+      for (const p of line) {
+        let cur: (typeof runs)[number] | null = null;
+        for (let i = p.start; i < p.end; ) {
+          const cp = text.codePointAt(i) ?? 0;
+          const len = cp > 0xffff ? 2 : 1;
+          if (!/[ \t\n\r\f\u00ad]/.test(text[i])) {
+            const f = faceOf(cp)!;
+            if (cur && cur.face === f) cur.end = i + len;
+            else runs.push((cur = { face: f, start: i, end: i + len }));
+          }
+          i += len;
+        }
+      }
+      const out: TextRun[] = [];
+      for (const r of runs) {
+        const rs = rectsOf(r.start, r.end);
+        if (rs.length !== 1) return lineIsland("run-split");
+        const t = printed(text.slice(r.start, r.end));
+        const bad = misfit(r.face, t, rs[0].width);
+        if (bad) return lineIsland("width-mismatch", bad);
+        out.push(runOf(r.face, t, rs[0].left - o.left, rs[0].width));
+      }
+      items.push(...out);
       drawnChars += ink;
     };
     let line: Piece[] = [];
@@ -723,6 +789,8 @@ export function facesWanted(host: HTMLElement): PdfFace[] {
   // the regular body face always (the baseline probes and any stray text fall back to it)
   const regular = PDF_FACES.find((f) => f.family === PDF_BODY_FAMILY && f.weight === 400 && !f.italic);
   if (regular) out.set(regular.pdfName, regular);
+  // a per-glyph fallback only when the sheet holds one of its characters
+  for (const f of fallbacksFor(host.textContent ?? "")) out.set(f.pdfName, f);
   return Array.from(out.values());
 }
 
@@ -730,7 +798,7 @@ export function facesWanted(host: HTMLElement): PdfFace[] {
  * Switch the host to the PDF's fonts and wait until it is laid out in them. `restore()` puts the host back exactly (the raster
  * fallback then lays the sheet out as it always did).
  */
-export async function applyPdfFonts(host: HTMLElement): Promise<{ faces: LoadedFace[]; metrics: Map<string, FontMetrics>; restore: () => Promise<void> }> {
+export async function applyPdfFonts(host: HTMLElement): Promise<{ faces: LoadedFace[]; fallbacks: LoadedFace[]; metrics: Map<string, FontMetrics>; restore: () => Promise<void> }> {
   const style = document.createElement("style");
   style.setAttribute("data-lt-pdf-text", "");
   style.textContent = PDF_TEXT_HOST_CSS;
@@ -754,7 +822,9 @@ export async function applyPdfFonts(host: HTMLElement): Promise<{ faces: LoadedF
     const metrics = new Map<string, FontMetrics>();
     for (const f of installed.faces) metrics.set(f.pdfName, parseFontMetrics(f.bytes));
     await frames();
-    return { faces: installed.faces, metrics, restore };
+    const isFallback = (f: LoadedFace) => PDF_FALLBACK_FACES.some((x) => x.pdfName === f.pdfName);
+    const fallbacks = PDF_FALLBACK_FACES.map((x) => installed.faces.find((f) => f.pdfName === x.pdfName)).filter((f): f is LoadedFace => Boolean(f));
+    return { faces: installed.faces.filter((f) => !isFallback(f)), fallbacks, metrics, restore };
   } catch (e) {
     await restore();
     throw e;

@@ -5,9 +5,24 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { jsPDF } from "jspdf";
-import { PDF_BODY_FAMILY, PDF_FACES, PDF_HEAD_FAMILY, bytesToBase64, matchFace, pdfFamilyOf, type LoadedFace } from "./pdfTextFonts";
+import {
+  PDF_BODY_FAMILY,
+  PDF_FACES,
+  PDF_FALLBACK_FACES,
+  PDF_FONT_STALL_MS,
+  PDF_HEAD_FAMILY,
+  PDF_MATH_FALLBACK_CHARS,
+  PDF_SYMBOL_FALLBACK_CHARS,
+  bytesToBase64,
+  fallbacksFor,
+  installPdfFaces,
+  matchFace,
+  pdfFamilyOf,
+  withTimeout,
+  type LoadedFace,
+} from "./pdfTextFonts";
 import {
   FIT_TOLERANCE_EM,
   PDF_FONT_VARS,
@@ -26,6 +41,8 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const FONT_DIR = join(HERE, "..", "..", "assets", "pdf-fonts");
 const SRC = join(HERE, "..", "..");
 const fileOf = (f: { pdfName: string }) => {
+  if (f.pdfName.startsWith("LTMath")) return join(FONT_DIR, "NotoSansMath-fallback.ttf");
+  if (f.pdfName.startsWith("LTSymbols")) return join(FONT_DIR, "NotoSansSymbols2-fallback.ttf");
   const [fam, rest] = f.pdfName.split("-");
   const weight = rest.replace("i", "");
   return join(FONT_DIR, `${fam === "LTInter" ? "Inter" : "Fraunces"}-${weight}${rest.endsWith("i") ? "-italic" : ""}.ttf`);
@@ -60,7 +77,10 @@ describe("CSS font matching (the face drawn is the face the browser laid the lin
     expect(pdfFamilyOf(`KaTeX_Main, serif`)).toBeNull();
   });
   it("the sheet's two font variables point at the PDF faces; the host CSS turns kerning / ligatures / synthesis off", () => {
-    expect(Object.fromEntries(PDF_FONT_VARS)).toEqual({ "--gp-fb": `"${PDF_BODY_FAMILY}", sans-serif`, "--gp-fd": `"${PDF_HEAD_FAMILY}", serif` });
+    expect(Object.fromEntries(PDF_FONT_VARS)).toEqual({
+      "--gp-fb": `"${PDF_BODY_FAMILY}", "LT PDF Math", "LT PDF Symbols", sans-serif`,
+      "--gp-fd": `"${PDF_HEAD_FAMILY}", "LT PDF Math", "LT PDF Symbols", serif`,
+    });
     expect(PDF_TEXT_HOST_CSS).not.toMatch(/\.lt-gp/); // the graded sheet's namespace has ONE stylesheet (gradedSheetCssNamespace.test.ts)
     expect(PDF_TEXT_HOST_CSS).toMatch(/font-kerning: none/);
     expect(PDF_TEXT_HOST_CSS).toMatch(/font-synthesis: none/);
@@ -98,9 +118,11 @@ describe("the shipped font files", () => {
     for (const f of PDF_FACES) expect(existsSync(fileOf(f)), fileOf(f)).toBe(true);
     expect(readFileSync(join(FONT_DIR, "Inter-OFL.txt"), "utf8")).toMatch(/SIL Open Font License, Version 1\.1/);
     expect(readFileSync(join(FONT_DIR, "Fraunces-OFL.txt"), "utf8")).toMatch(/SIL Open Font License, Version 1\.1/);
+    expect(readFileSync(join(FONT_DIR, "Noto-OFL.txt"), "utf8")).toMatch(/SIL Open Font License, Version 1\.1/);
+    for (const f of PDF_FALLBACK_FACES) expect(existsSync(fileOf(f)), fileOf(f)).toBe(true);
     // nothing else in the folder (a font added without a face entry would never load; one removed would 404)
     const ttf = readdirSync(FONT_DIR).filter((n) => n.endsWith(".ttf")).sort();
-    expect(ttf).toEqual(PDF_FACES.map((f) => fileOf(f).split(/[\\/]/).pop()).sort());
+    expect(ttf).toEqual([...PDF_FACES, ...PDF_FALLBACK_FACES].map((f) => fileOf(f).split(/[\\/]/).pop()).sort());
   });
   it("Inter holds every glyph the graded sheet prints, incl. the glyph key ✓ ½ × – and ⚠ ₹ √ π", () => {
     for (const f of PDF_FACES.filter((x) => x.family === PDF_BODY_FAMILY)) {
@@ -116,6 +138,25 @@ describe("the shipped font files", () => {
       expect(m.unitsPerEm).toBe(2000);
       for (const ch of "LazyTopper What to work on next 1.5/3") expect(m.advance(ch.codePointAt(0)!)).toBeGreaterThan(0);
     }
+  });
+  it("the per-glyph fallbacks carry exactly the CBSE maths / tick characters Inter lacks (∴ ∵ ∠ ⊥ ∥ ∈ ∉ ⊂ ∪ ∩ ∛ ⇌ ✔ ✘)", () => {
+    const inter = parseFontMetrics(new Uint8Array(readFileSync(join(FONT_DIR, "Inter-400.ttf"))));
+    for (const ch of "∴∵∠⊥∥∈∉⊂∪∩∛⇌✔✘") {
+      expect(inter.advance(ch.codePointAt(0)!), `${ch} not in Inter`).toBe(-1);
+      expect(PDF_MATH_FALLBACK_CHARS + PDF_SYMBOL_FALLBACK_CHARS).toContain(ch);
+    }
+    expect(inter.advance(0x02bc)).toBeGreaterThan(0); // ʼ
+    for (const f of PDF_FALLBACK_FACES) {
+      const m = parseFontMetrics(new Uint8Array(readFileSync(fileOf(f))));
+      for (const ch of f.chars) {
+        expect(m.advance(ch.codePointAt(0)!), `${f.pdfName} ${ch}`).toBeGreaterThan(0);
+        expect(inter.advance(ch.codePointAt(0)!), `${ch} is Inter's own`).toBe(-1);
+      }
+      expect(readFileSync(fileOf(f)).length, f.pdfName).toBeLessThan(12_000);
+    }
+    expect(fallbacksFor("Hence x ∈ A ∴ proved").map((f) => f.pdfName)).toEqual(["LTMath-400"]);
+    expect(fallbacksFor("✔ done").map((f) => f.pdfName)).toEqual(["LTSymbols-400"]);
+    expect(fallbacksFor("plain text ✓ ½")).toEqual([]);
   });
   it("small: every face under 60 KB (subset)", () => {
     for (const f of PDF_FACES) expect(readFileSync(fileOf(f)).length, f.pdfName).toBeLessThan(60_000);
@@ -194,6 +235,43 @@ describe("module boundaries (nothing of the text path on a landing page or in th
       const staticImport = /^\s*import\s+(?!type)[^;]*from\s+["'][^"']*pdfText(Sheet|Fonts)["']/m.test(src);
       if (staticImport) expect(name, `${name} imports the text path statically`).toBe("pdfTextSheet.ts");
     }
-    expect(readFileSync(join(HERE, "worksheetPdfExport.ts"), "utf8")).toMatch(/await import\("\.\/pdfTextSheet"\)/);
+    expect(readFileSync(join(HERE, "worksheetPdfExport.ts"), "utf8")).toMatch(/import\("\.\/pdfTextSheet"\)/);
+  });
+});
+
+describe("never a hung download (review of #2007)", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+  it("withTimeout rejects a promise that never settles", async () => {
+    vi.useFakeTimers();
+    const p = withTimeout(new Promise(() => undefined), 8000, "x");
+    const done = expect(p).rejects.toThrow(/x_timeout_8000ms/);
+    await vi.advanceTimersByTimeAsync(8000);
+    await done;
+  });
+  it("a font whose bytes stop arriving is aborted after PDF_FONT_STALL_MS (the text path then throws -> raster)", async () => {
+    vi.useFakeTimers();
+    let aborted = false;
+    vi.stubGlobal("fetch", (_url: string, init?: { signal?: AbortSignal }) => {
+      init?.signal?.addEventListener("abort", () => (aborted = true));
+      // headers arrive, then one chunk, then nothing - ever
+      const body = new ReadableStream<Uint8Array>({ start: (c) => c.enqueue(new Uint8Array([0, 1, 0, 0])) });
+      return Promise.resolve(new Response(body, { status: 200 }));
+    });
+    const p = installPdfFaces([{ ...PDF_FACES[0], url: "/stall-test-1.ttf" }]);
+    const done = expect(p).rejects.toThrow(/pdf_font_stalled_8000ms/);
+    await vi.advanceTimersByTimeAsync(PDF_FONT_STALL_MS + 10);
+    await done;
+    expect(aborted).toBe(true);
+  });
+  it("a fetch that never even answers is aborted too", async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal("fetch", () => new Promise(() => undefined));
+    const p = installPdfFaces([{ ...PDF_FACES[0], url: "/stall-test-2.ttf" }]);
+    const done = expect(p).rejects.toThrow(/pdf_font_stalled/);
+    await vi.advanceTimersByTimeAsync(PDF_FONT_STALL_MS + 10);
+    await done;
   });
 });
