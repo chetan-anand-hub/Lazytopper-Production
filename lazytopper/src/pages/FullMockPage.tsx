@@ -19,7 +19,8 @@
 // page renders inside `.lt-ct.lt-fm`; FM_CSS carries only the deltas).
 // ONE responsive component — pure-CSS reflow, 360px verified.
 
-import { revealableRows } from "../lib/revealAnswer";
+import { isRevealAnswerDisabled, revealableRows } from "../lib/revealAnswer";
+import { isAwaitingUploadRow, isRevealedRow } from "../lib/revealAnswerCopy";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -863,6 +864,9 @@ export default function FullMockPage() {
   // REVEAL-ANSWER-1 (owner ruling 9 Dec 2026) — "I didn't answer this — show the answer": one reveal at a time, its honest failure.
   const [revealBusy, setRevealBusy] = useState(false);
   const [revealError, setRevealError] = useState<string | null>(null);
+  // REVEAL-ANSWER-1 (coordinator ruling 10 Dec 2026) — a mock submitted with NO sheet uploaded: the written questions revealed,
+  // as the saved partial result of THIS paper (null = none; the partial result is then built as before).
+  const [partialRevealed, setPartialRevealed] = useState<{ worksheetId: string; response: WorksheetGradeResponse } | null>(null);
   const markSeq = useRef(0);
 
   // TUTOR-RETURN-SHEET-1 - the restored card's graded-sheet download (the page re-mounted on the
@@ -969,6 +973,7 @@ export default function FullMockPage() {
       const objQs = fullMockObjectiveQuestions(a.paper);
       const subjQs = fullMockSubjectiveQuestions(a.paper);
       const obj = scoreObjectiveSection(objQs, currentAnswers);
+      setPartialRevealed(null);
       const partialResponse = buildFullMockResponse({
         paper: a.paper,
         objective: obj,
@@ -1515,6 +1520,18 @@ export default function FullMockPage() {
         submittedRef.current = true; // already submitted — upload only
         downloadedRef.current = s.downloaded === true;
         setFullResponse(null);
+        // REVEAL-ANSWER-1: the written questions already revealed on this paper (its saved partial result), else none.
+        let revealedPartial: WorksheetGradeResponse | null = null;
+        if (record.status !== "pending-upload" || record.perQuestionRef) {
+          try {
+            const payload = await getSessionPerQuestion(user?.uid, record.perQuestionRef);
+            const r = payload?.response ?? null;
+            if (r && r.results.some((x) => isRevealedRow(x)) && r.results.some((x) => isAwaitingUploadRow(x))) revealedPartial = r;
+          } catch {
+            /* no saved partial result: none revealed */
+          }
+        }
+        setPartialRevealed(revealedPartial ? { worksheetId: s.paper.worksheetId, response: revealedPartial } : null);
         setResultsPhase("partial");
         setScorecardOpen(false);
         setPhase("results");
@@ -1545,6 +1562,12 @@ export default function FullMockPage() {
       if (record.status !== "pending-upload") {
         const payload = await getSessionPerQuestion(user?.uid, record.perQuestionRef);
         response = payload?.response ?? null;
+      }
+      // REVEAL-ANSWER-1: an "Awaiting sheet" mock on which some written questions were revealed has a saved partial result; the rest
+      // still wait for the sheet, so it opens on the upload step with those reveals in place.
+      if (record.status !== "graded" && response && response.results.some((r) => isAwaitingUploadRow(r))) {
+        await openPendingUpload(record);
+        return;
       }
       // REVIEW NIT4: "Upload all pages again" only when this paper's saved copy is there to open (never the no-paper dead end).
       let canAddPages = false;
@@ -1706,6 +1729,52 @@ export default function FullMockPage() {
       }
     },
     [revealContext, revealBusy, user, loadRecords, activeMock, adoptFmCode],
+  );
+
+  // REVEAL-ANSWER-1 (coordinator ruling 10 Dec 2026) — the partial result of a mock submitted with NO sheet uploaded (Test Series
+  // full-length papers included): Section A scored + the written questions waiting (or revealed). One, or the whole written part.
+  const partialResult = useMemo(() => {
+    if (!activeMock || !objective) return null;
+    if (partialRevealed && partialRevealed.worksheetId === activeMock.paper.worksheetId) return partialRevealed.response;
+    return buildFullMockResponse({ paper: activeMock.paper, objective, subjectiveQuestions: fullMockSubjectiveQuestions(activeMock.paper), subjectiveResponse: null });
+  }, [activeMock, objective, partialRevealed]);
+  const canRevealPartial = !!user?.uid && !user.isLocalSession && !!activeMock && !!partialResult && resultsPhase === "partial" && !addingPages;
+  const revealPartial = useCallback(
+    async (indexes: number | number[]) => {
+      if (!canRevealPartial || !activeMock || !partialResult || revealBusy) return;
+      setRevealBusy(true);
+      setRevealError(null);
+      try {
+        const out = await revealFullMockQuestion({
+          user,
+          paper: activeMock.paper,
+          code: activeMock.code,
+          subject: sessionSubject,
+          response: partialResult,
+          index: indexes,
+          focus: downloadedRef.current ? undefined : focusRef.current,
+        });
+        if (out.kind === "failed") {
+          setRevealError(out.message);
+          return;
+        }
+        void loadRecords();
+        adoptFmCode(out.savedCode, activeMock);
+        if (out.response.pendingCount === 0) {
+          // Every written question revealed: the mock is final (Section A + 0s) — the full result; its saved copy is done.
+          deleteFullMockPaperSnapshot(user, activeMock.code, activeMock.paper.worksheetId);
+          if (out.savedCode && out.savedCode !== activeMock.code) deleteFullMockPaperSnapshot(user, out.savedCode, activeMock.paper.worksheetId);
+          setPartialRevealed(null);
+          setFullResponse(out.response);
+          setResultsPhase("full");
+        } else {
+          setPartialRevealed({ worksheetId: activeMock.paper.worksheetId, response: out.response });
+        }
+      } finally {
+        setRevealBusy(false);
+      }
+    },
+    [canRevealPartial, activeMock, partialResult, revealBusy, user, sessionSubject, loadRecords, adoptFmCode],
   );
 
   // FOLLOWUPS-1 B — "Ask the tutor why I lost this mark" on a SAVED mock's scorecard (the QP /
@@ -3041,6 +3110,16 @@ export default function FullMockPage() {
                     stageLabel={grading && gradeStage?.kind === "retrying" ? gradingStageLabel(gradeStage) : null}
                     onSkip={() => setPhase("setup")}
                   />
+                  {/* REVEAL-ANSWER-1 (coordinator ruling 10 Dec 2026) — never going to upload some written answers? The scorecard
+                      offers "show the answer" per question and for the whole written part (it asks first). */}
+                  {canRevealPartial && !isRevealAnswerDisabled() && revealableRows(partialResult).length > 0 && (
+                    <p className="lt-ct__nfna" data-testid="fm-reveal-entry">
+                      <b>Didn&rsquo;t answer some written questions?</b> You can see their answers — they then count as Not attempted · 0.
+                      <button type="button" className="lt-ct__nfna-btn" data-testid="fm-reveal-open" onClick={() => setScorecardOpen(true)}>
+                        See the answers
+                      </button>
+                    </p>
+                  )}
                 </>
               }
             />
@@ -3161,14 +3240,14 @@ export default function FullMockPage() {
           {scorecardOpen && resultsPhase === "partial" && (
             <ResultsScorecard
               askFirstFeedback // FIRST-FEEDBACK-1 — live, just-graded scorecard only
-              variant={withSeriesWorksheet(fullMockScorecardVariant({
+              variant={withRevealAnswer(withSeriesWorksheet(fullMockScorecardVariant({
                 // TS-UX-SCORE-1: the SAME allow-logic the paywall below uses (ResultAccessSlot `uploadAllowed`); while the read is
                 // pending or failed the page shows neither paywall nor card, so the scorecard keeps today's upload prompt.
                 uploadNotAllowed: scorecardUploadNotAllowed({ canCheck: seriesPaperAccess || freeWritten, createdMs: Date.parse(activeMock.paper.createdAt), checking: seriesAccess.checking, failed: seriesAccess.failed }),
                 name: activeMock.name,
                 code: activeMock.code,
                 phase: "partial",
-                response: buildFullMockResponse({
+                response: partialResult ?? buildFullMockResponse({
                   paper: activeMock.paper,
                   objective,
                   subjectiveQuestions: fullMockSubjectiveQuestions(activeMock.paper),
@@ -3180,7 +3259,12 @@ export default function FullMockPage() {
                   setScorecardOpen(false);
                   setPhase("setup");
                 },
-              }), activeMock.paper.worksheetId)}
+              }), activeMock.paper.worksheetId), partialResult, {
+                onReveal: canRevealPartial ? (i: number) => void revealPartial(i) : null,
+                onRevealAll: canRevealPartial ? (ix: number[]) => void revealPartial(ix) : null,
+                busy: revealBusy,
+                error: revealError,
+              })}
               onClose={() => setScorecardOpen(false)}
             />
           )}
