@@ -3396,8 +3396,7 @@ export default function DesktopPracticePage() {
             flex-wrap: wrap;
             gap: 12px 20px;
           }
-          .lt-hub-introrow > .lt-hub-sesbtn { flex-shrink: 0; margin-top: 6px; }
-          ${SESSIONS_BTN_CSS}
+          .lt-hub-introrow > .lt-hub-sesbtn { flex-shrink: 0; margin-top: 6px; }${SESSIONS_BTN_CSS}
           .lt-practice-fade-in { animation: lt-practice-fade 220ms ease-out; }
           @keyframes lt-practice-fade {
             from { opacity: 0; transform: translateY(2px); }
