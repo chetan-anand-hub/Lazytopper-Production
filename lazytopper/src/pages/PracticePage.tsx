@@ -734,6 +734,7 @@ import {
   type QuickPracticeUngradedRow,
 } from "../services/quickPracticeGradedSheet";
 import { usePdfDownload } from "../components/worksheet/pdfExportStatus";
+import { usePdfPreload } from "../components/worksheet/pdfPreload";
 import type { SolutionCheckerSavedWorking } from "../components/question/SolutionChecker";
 import { UpgradeSheet, labelForFeature } from "../components/subscription/UpgradeSheet";
 import QpBoardPassWall from "../components/practice/QpBoardPassWall";
@@ -3314,6 +3315,8 @@ const packTopicKey = useMemo(() => {
   // PDF-FEEDBACK-1 - the graded-sheet download's busy / progress / failure line (used further down). PDF-FEEDBACK-2: a failure
   // line belongs to the scorecard it happened on - it is cleared whenever a scorecard opens or closes, never carried onto the next.
   const qpPdf = usePdfDownload();
+  // PDF-LIGHT-1: a Quick Practice result on screen -> fetch the PDF engine when idle on a fast connection.
+  usePdfPreload(batchResult !== null);
   const qpClearPdfError = qpPdf.clearError;
   /** Show the scorecard (the Finish tap's own work; the gate's Continue / Skip lands here too). */
   const finishNow = useCallback(() => {

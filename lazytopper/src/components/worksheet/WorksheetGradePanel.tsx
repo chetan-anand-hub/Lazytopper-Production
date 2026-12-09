@@ -6,6 +6,7 @@ import { getWorksheetGrade, listStoredWorksheetsLite } from "../../services/work
 import { worksheetNomenclature } from "./worksheetModel";
 import { exportGradedWorksheetPdf } from "./worksheetPdfExport";
 import { usePdfDownload } from "./pdfExportStatus";
+import { usePdfPreload } from "./pdfPreload";
 import { GRADED_SHEET_KIND } from "./WorksheetGradedPrintDoc";
 import ResultsScorecard from "../results/ResultsScorecard";
 import LockedDetailLazy from "../results/LockedDetailLazy";
@@ -333,6 +334,8 @@ export default function WorksheetGradePanel({
   }, [reopen?.nonce, ws.worksheetId]);
 
   const response = outcome?.response ?? null;
+  // PDF-LIGHT-1: a grade on screen -> fetch the PDF engine when idle on a fast connection (never on a slow / metered one).
+  usePdfPreload(Boolean(response));
 
   // MARK-ON-PHOTO-2 (owner rulings 25 Nov 2026) — "Mark it on your photo" on a FRESH grade (a restored grade has no pages and
   // this surface offers no "Upload all pages again" on it). `index` is the row in the result on screen.

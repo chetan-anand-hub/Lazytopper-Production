@@ -42,11 +42,11 @@ async function watchText(page: Page, selector: string): Promise<void> {
 }
 const seenTexts = (page: Page) => page.evaluate(() => (window as unknown as { __seen: string[] }).__seen);
 
-/** Decode a JPEG in the page; the share of sampled pixels that are not white. */
-const inkShare = (page: Page, b64: string) =>
-  page.evaluate(async (data) => {
+/** Decode a page image (a JPEG, or a PDF-LIGHT-1 palette page as PNG) in the page; the share of sampled pixels that are not white. */
+const inkShare = (page: Page, b64: string, mime = "image/jpeg") =>
+  page.evaluate(async ([data, type]) => {
     const img = new Image();
-    img.src = `data:image/jpeg;base64,${data}`;
+    img.src = `data:${type};base64,${data}`;
     await img.decode();
     const c = document.createElement("canvas");
     c.width = img.naturalWidth;
@@ -61,7 +61,7 @@ const inkShare = (page: Page, b64: string) =>
       if (d[k] < 235 || d[k + 1] < 235 || d[k + 2] < 235) ink += 1;
     }
     return ink / n;
-  }, b64);
+  }, [b64, mime] as const);
 
 test("signed in: Full Mock graded sheet - progress page X of N, every page has ink; a refused canvas shows the honest line", async ({ page, student, net, pageErrors }) => {
   test.setTimeout(180_000);
@@ -102,7 +102,7 @@ test("signed in: Full Mock graded sheet - progress page X of N, every page has i
     expect(pages).toBe(total);
     expect(bodies).toHaveLength(pages);
     const ink: number[] = [];
-    for (const b of bodies) ink.push(await inkShare(page, b.b64));
+    for (const b of bodies) ink.push(await inkShare(page, b.b64, b.mime));
     console.log(`[pdf-feedback] Full Mock graded sheet: ${pages} pages, progress "page 1..${total} of ${total}", ink per page ${ink.map((x) => x.toFixed(4)).join(" ")}`);
     for (const [i, x] of ink.entries()) expect(x, `page ${i + 1} body is blank`).toBeGreaterThan(0.002);
     await expect(sheetButton).toHaveText(/Graded sheet/);
@@ -112,6 +112,10 @@ test("signed in: Full Mock graded sheet - progress page X of N, every page has i
   await test.step("a refused canvas: the honest line, no file", async () => {
     await page.evaluate(() => {
       HTMLCanvasElement.prototype.toDataURL = () => "data:,";
+      // PDF-LIGHT-1: a graded sheet's pages are read with getImageData (no JPEG); a refused canvas reads back transparent there
+      CanvasRenderingContext2D.prototype.getImageData = function (_x: number, _y: number, w: number, h: number) {
+        return new ImageData(Math.max(1, w), Math.max(1, h));
+      };
     });
     let downloaded = false;
     page.on("download", () => (downloaded = true));
@@ -164,6 +168,10 @@ test("signed in: Answer Checker scorecard download - a refused canvas shows the 
 
   await page.evaluate(() => {
     HTMLCanvasElement.prototype.toDataURL = () => "data:,";
+    // PDF-LIGHT-1: a graded sheet's pages are read with getImageData (no JPEG); a refused canvas reads back transparent there
+    CanvasRenderingContext2D.prototype.getImageData = function (_x: number, _y: number, w: number, h: number) {
+      return new ImageData(Math.max(1, w), Math.max(1, h));
+    };
   });
   let downloaded = false;
   page.on("download", () => (downloaded = true));

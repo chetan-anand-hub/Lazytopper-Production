@@ -182,14 +182,19 @@ window.__pdf = {
     }
     return { cssH, width: c.width, height: c.height, hasCtx: Boolean(ctx), alphas, guard };
   },
-  /** Force the failure a refused canvas gives on a real phone: every capture comes back 0 x 0. */
+  /** Force the failure a refused canvas gives on a real phone: every capture comes back 0 x 0. PDF-LIGHT-1: a graded sheet's page
+   *  is read with getImageData (no JPEG), so a refused canvas also reads back transparent there, as it does on a real phone. */
   breakCanvas: () => {
     HTMLCanvasElement.prototype.toDataURL = () => "data:,";
+    CanvasRenderingContext2D.prototype.getImageData = function (_x, _y, w, h) {
+      return new ImageData(Math.max(1, w), Math.max(1, h));
+    };
   },
-  /** Decode a JPEG (base64) and count, per marker colour, the rows whose centre pixel is that colour; and the non-white share. */
-  async scanJpeg(b64) {
+  /** Decode a page image (base64; a JPEG, or a palette page as PNG) and count, per marker colour, the rows whose centre pixel is
+   *  that colour; and the non-white share. */
+  async scanJpeg(b64, mime = "image/jpeg") {
     const img = new Image();
-    img.src = `data:image/jpeg;base64,${b64}`;
+    img.src = `data:${mime};base64,${b64}`;
     await img.decode();
     const c = document.createElement("canvas");
     c.width = img.naturalWidth;

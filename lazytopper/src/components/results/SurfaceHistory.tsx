@@ -16,6 +16,7 @@ import type { WorksheetGradeResponse } from "../../ai/aiClient";
 import { lazySheet } from "../../lib/lazySheet";
 import type { SurfaceHistoryReopenProps } from "./SurfaceHistoryReopen";
 import { usePdfDownload } from "../worksheet/pdfExportStatus";
+import { usePdfPreload } from "../worksheet/pdfPreload";
 import {
   MISTAKES_BY_KIND_HEADING,
   STORED_MISTAKE_TYPES,
@@ -199,6 +200,8 @@ export default function SurfaceHistory({ surface, uid, embedded, pendingOnly, on
   const [dlRowId, setDlRowId] = useState<string | null>(null);
   // PDF-FEEDBACK-1: busy + "page X of N" + the honest failure line (was a silent catch).
   const pdf = usePdfDownload();
+  // PDF-LIGHT-1: a re-opened result on screen -> fetch the PDF engine when idle on a fast connection.
+  usePdfPreload(reopen !== null);
   const downloading = pdf.busy;
   const pdfRun = pdf.run;
   const pdfClearError = pdf.clearError;
