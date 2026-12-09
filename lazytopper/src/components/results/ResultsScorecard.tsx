@@ -1061,6 +1061,7 @@ const SC_CSS = `
 .lt-sc__mop-btn:disabled { opacity: 0.6; cursor: default; }
 /* REVEAL-ANSWER-1 - "I didn't answer this — show the answer": the confirm in place, and each revealed answer. */
 .lt-sc__rv-btn { display: inline-block; text-align: left; }
+.lt-sc__rv-all { display: block; margin-top: 12px; border-color: rgba(232, 183, 101, 0.6); }
 .lt-sc__rv-btn:disabled, .lt-sc__rv-yes:disabled { opacity: 0.6; cursor: default; }
 .lt-sc__rv-ask { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: rgba(232, 183, 101, 0.12); border-left: 3px solid #e8b765; color: #f6dcab; }
 .lt-sc__rv-ask p { margin: 0; }

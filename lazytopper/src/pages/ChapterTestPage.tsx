@@ -14,7 +14,8 @@
 // the by-section A–D lens). Records: sessionRecords surface "chapter-test" + durable
 // CT-{S}-{TOPIC}-{NN}. ONE responsive component (pure-CSS reflow, no useIsDesktop twin).
 
-import { revealableRows } from "../lib/revealAnswer";
+import { isRevealAnswerDisabled, revealableRows } from "../lib/revealAnswer";
+import { isAwaitingUploadRow, isRevealedRow } from "../lib/revealAnswerCopy";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams, useLocation } from "react-router-dom";
 import { resolveTopicDisplayName, normalizeTopicKey } from "../utils/topicResolver";
@@ -654,6 +655,9 @@ export default function ChapterTestPage() {
   // REVEAL-ANSWER-1 (owner ruling 9 Dec 2026) — "I didn't answer this — show the answer": one reveal at a time, its honest failure.
   const [revealBusy, setRevealBusy] = useState(false);
   const [revealError, setRevealError] = useState<string | null>(null);
+  // REVEAL-ANSWER-1 (coordinator ruling 10 Dec 2026) — a paper submitted with NO sheet uploaded: the written questions the student
+  // revealed, as the saved partial result of THIS paper (null = none revealed; the partial result is then built as before).
+  const [partialRevealed, setPartialRevealed] = useState<{ worksheetId: string; response: WorksheetGradeResponse } | null>(null);
   // The result a mark belongs to: leaving it (another paper, another phase, the re-open closed) drops a reply still in flight
   // from the screen (the grade itself is real and is still saved).
   const markSeq = useRef(0);
@@ -923,6 +927,7 @@ export default function ChapterTestPage() {
     }
     // TS-FREE-PICKER (review nit, #1897): submitted - the time-up lock has done its job; the next sitting starts unlocked.
     setTimeUpLocked(false);
+    setPartialRevealed(null);
     setResultsPhase("partial");
     setScorecardOpen(true);
     setPhase("results");
@@ -1508,7 +1513,7 @@ export default function ChapterTestPage() {
   // copy, else the server snapshot). The grade then attaches to the existing record: same code,
   // same worksheetId (so the fair-use paper pass and MI identity are the same paper's).
   const openPendingUpload = useCallback(
-    async (record: SessionRecord) => {
+    async (record: SessionRecord, revealed?: WorksheetGradeResponse | null) => {
       let snap = await loadChapterTestPaper(user, record.id);
       // AWAIT-1: this device may hold the DOWNLOADED copy of a paper whose Section A was since
       // entered on another device (the record is no longer pending): read the server copy.
@@ -1541,6 +1546,8 @@ export default function ChapterTestPage() {
         setReopen(null);
         setFullResponse(null);
         setGradeError(null);
+        // REVEAL-ANSWER-1: the written questions already revealed on this paper (its saved partial result), else none.
+        setPartialRevealed(revealed && revealed.results.some((r) => isRevealedRow(r)) ? { worksheetId: snap.paper.worksheetId, response: revealed } : null);
         setResumedCt({ paper: snap.paper, objective: snap.objective, code: snap.code, name: snap.name });
         setNomen({ code: snap.code, name: snap.name });
         setObjective(snap.objective);
@@ -1580,6 +1587,12 @@ export default function ChapterTestPage() {
       const payload = await getSessionPerQuestion(user?.uid, record.perQuestionRef);
       if (record.status === "partial" && !payload?.response) {
         await openPendingUpload(record);
+        return;
+      }
+      // REVEAL-ANSWER-1: an "Awaiting sheet" paper on which some written questions were revealed has a saved partial result; the
+      // rest are still waiting for the sheet, so it opens on the upload step with those reveals in place.
+      if (record.status !== "graded" && payload?.response && payload.response.results.some((r) => isAwaitingUploadRow(r))) {
+        await openPendingUpload(record, payload.response);
         return;
       }
       // REVIEW NIT4: "Upload all pages again" only when this paper's saved copy is there to open (never the no-paper dead end).
@@ -1730,6 +1743,44 @@ export default function ChapterTestPage() {
       }
     },
     [revealContext, revealBusy, user, loadRecords, nomen, adoptSavedCode],
+  );
+
+  // REVEAL-ANSWER-1 (coordinator ruling 10 Dec 2026) — the partial result of a paper submitted with NO sheet uploaded: Section A
+  // scored + the written questions waiting (or revealed). One question, or the whole written part at once.
+  const partialResult = useMemo(() => {
+    if (!paper || !objective) return null;
+    if (partialRevealed && partialRevealed.worksheetId === paper.worksheetId) return partialRevealed.response;
+    return buildChapterTestResponse({ paper, objective, subjectiveQuestions: subjectiveQs, subjectiveResponse: null });
+  }, [paper, objective, subjectiveQs, partialRevealed]);
+  const canRevealPartial = !!user?.uid && !user.isLocalSession && !!paper && !!nomen && !!partialResult && resultsPhase === "partial" && !addingPages;
+  const revealPartial = useCallback(
+    async (indexes: number | number[]) => {
+      if (!canRevealPartial || !paper || !nomen || !partialResult || revealBusy) return;
+      setRevealBusy(true);
+      setRevealError(null);
+      try {
+        const out = await revealChapterTestQuestion({ user, paper, code: nomen.code, subject: sessionSubject, topicKey, response: partialResult, index: indexes });
+        if (out.kind === "failed") {
+          setRevealError(out.message);
+          return;
+        }
+        void loadRecords();
+        if (nomen) adoptSavedCode(out.savedCode, nomen);
+        if (out.response.pendingCount === 0) {
+          // Every written question revealed: the paper is final (Section A + 0s) — the full result, and its saved copy is done.
+          deleteChapterTestPaper(user, nomen.code, paper.worksheetId);
+          if (out.savedCode && out.savedCode !== nomen.code) deleteChapterTestPaper(user, out.savedCode, paper.worksheetId);
+          setPartialRevealed(null);
+          setFullResponse(out.response);
+          setResultsPhase("full");
+        } else {
+          setPartialRevealed({ worksheetId: paper.worksheetId, response: out.response });
+        }
+      } finally {
+        setRevealBusy(false);
+      }
+    },
+    [canRevealPartial, paper, nomen, partialResult, revealBusy, user, sessionSubject, topicKey, loadRecords, adoptSavedCode],
   );
 
   // FOLLOWUPS-1 B — "Ask the tutor why I lost this mark" on a SAVED test's scorecard (the QP /
@@ -2436,6 +2487,16 @@ export default function ChapterTestPage() {
                     stageLabel={grading && gradeStage?.kind === "retrying" ? gradingStageLabel(gradeStage) : null}
                     onSkip={() => navigate(backTo)}
                   />
+                  {/* REVEAL-ANSWER-1 (coordinator ruling 10 Dec 2026) — never going to upload some written answers? The scorecard
+                      offers "show the answer" per question and for the whole written part (it asks first). */}
+                  {canRevealPartial && !isRevealAnswerDisabled() && revealableRows(partialResult).length > 0 && (
+                    <p className="lt-ct__nfna" data-testid="ct-reveal-entry">
+                      <b>Didn&rsquo;t answer some written questions?</b> You can see their answers — they then count as Not attempted · 0.
+                      <button type="button" className="lt-ct__nfna-btn" data-testid="ct-reveal-open" onClick={() => setScorecardOpen(true)}>
+                        See the answers
+                      </button>
+                    </p>
+                  )}
                 </>
               }
             />
@@ -2570,14 +2631,14 @@ export default function ChapterTestPage() {
           {scorecardOpen && resultsPhase === "partial" && (
             <ResultsScorecard
               askFirstFeedback // FIRST-FEEDBACK-1 — live, just-graded scorecard only
-              variant={withSeriesWorksheet(chapterTestScorecardVariant({
+              variant={withRevealAnswer(withSeriesWorksheet(chapterTestScorecardVariant({
                 // TS-UX-SCORE-1: the SAME allow-logic the paywall below uses (ResultAccessSlot `uploadAllowed`); while the read is
                 // pending or failed the page shows neither paywall nor card, so the scorecard keeps today's upload prompt.
                 uploadNotAllowed: scorecardUploadNotAllowed({ canCheck: seriesPaperAccess || freeWritten, createdMs: Date.parse(paper.createdAt), checking: seriesAccess.checking, failed: seriesAccess.failed }),
                 name: nomen.name,
                 code: nomen.code,
                 phase: "partial",
-                response: buildChapterTestResponse({
+                response: partialResult ?? buildChapterTestResponse({
                   paper,
                   objective,
                   subjectiveQuestions: subjectiveQs,
@@ -2588,7 +2649,12 @@ export default function ChapterTestPage() {
                   setScorecardOpen(false);
                   navigate(backTo);
                 },
-              }), paper.worksheetId)}
+              }), paper.worksheetId), partialResult, {
+                onReveal: canRevealPartial ? (i: number) => void revealPartial(i) : null,
+                onRevealAll: canRevealPartial ? (ix: number[]) => void revealPartial(ix) : null,
+                busy: revealBusy,
+                error: revealError,
+              })}
               onClose={() => setScorecardOpen(false)}
             />
           )}

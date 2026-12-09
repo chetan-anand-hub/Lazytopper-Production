@@ -43,8 +43,8 @@ import { isGradedQuestion, objectiveMarksLost, v2GradeFields, withEffectiveCount
 // rule (options that differ only by case compared case-sensitively) once that lands there.
 import { scoreObjective } from "../lib/objectiveScoring";
 import { notFoundAsNotAttempted } from "../lib/notFoundNotAttempted";
-import { applyReveal, bankModelOf, isRevealableRow, withRevealedModels } from "../lib/revealAnswer";
-import { REVEAL_FAILED_COPY } from "../lib/revealAnswerCopy";
+import { applyReveal, bankModelOf, revealPick, withRevealedModels } from "../lib/revealAnswer";
+import { AWAITING_UPLOAD_NOTE, REVEAL_FAILED_COPY } from "../lib/revealAnswerCopy";
 import { recordRevealOnServer } from "./revealAnswerClient";
 import { adoptBankMark } from "./markOnPhoto";
 import { conceptForBankQuestionId } from "./mistakeConcept";
@@ -162,7 +162,7 @@ function pendingSubjectiveRows(
     qNumber: q.qNumber,
     couldNotRead: true,
     totalMarks: Number(q.marks) || 0,
-    note: "Written answer not uploaded yet.",
+    note: AWAITING_UPLOAD_NOTE,
   }));
 }
 
@@ -560,15 +560,15 @@ export async function revealChapterTestQuestion(args: {
   subject: SessionSubject;
   topicKey: string;
   response: WorksheetGradeResponse;
-  index: number;
+  /** One row, or several (the paper-level "show all answers"). */
+  index: number | number[];
 }): Promise<RevealOutcome> {
-  const { user, paper, subject, topicKey, response, index } = args;
-  const row = response.results[index];
-  if (!row || !isRevealableRow(row)) return { kind: "failed", message: REVEAL_FAILED_COPY };
-  const q = paper.questions.find((x) => x.qNumber === row.qNumber);
-  const server = await recordRevealOnServer({ worksheetId: paper.worksheetId, questions: [{ qNumber: row.qNumber, questionText: q?.questionText }] });
+  const { user, paper, subject, topicKey, response } = args;
+  const picked = revealPick(response, args.index, paper.questions);
+  if (!picked) return { kind: "failed", message: REVEAL_FAILED_COPY };
+  const server = await recordRevealOnServer({ worksheetId: paper.worksheetId, questions: picked.questions });
   if (!server.ok) return { kind: "failed", message: server.message };
-  const merged = applyReveal(response, [index], () => bankModelOf(q));
+  const merged = applyReveal(response, picked.indexes, (r) => bankModelOf(paper.questions.find((x) => x.qNumber === r.qNumber)));
   saveWorksheetGrade(paper.worksheetId, merged);
   let savedCode: string | undefined;
   let savedRecord: SessionRecord | undefined;

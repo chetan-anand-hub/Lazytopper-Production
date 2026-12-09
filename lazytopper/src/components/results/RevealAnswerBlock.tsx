@@ -11,7 +11,9 @@
 import { useState } from "react";
 import { MathText } from "../question/MathText";
 import {
+  REVEAL_ALL_ACTION,
   REVEAL_ANSWER_ACTION,
+  REVEAL_CONFIRM_ALL_COPY,
   REVEAL_CONFIRM_COPY,
   REVEAL_CONFIRM_NO,
   REVEAL_CONFIRM_YES,
@@ -21,8 +23,10 @@ import type { ScorecardRevealAnswer } from "./scorecardVariants";
 const marks = (n: number) => `${n} mark${n === 1 ? "" : "s"}`;
 
 export default function RevealAnswerBlock({ block }: { block: ScorecardRevealAnswer }) {
-  const [asking, setAsking] = useState<number | null>(null);
-  const askingItem = block.items.find((it) => it.index === asking) ?? null;
+  // The question being confirmed (its index), or "all" for the paper-level choice.
+  const [asking, setAsking] = useState<number | "all" | null>(null);
+  const askingItem = asking === "all" ? null : block.items.find((it) => it.index === asking) ?? null;
+  const allLabels = block.items.map((it) => it.label).join(", ");
   return (
     <div className="lt-sc__nfna lt-sc__rv" data-testid="sc-reveal-answer">
       {block.items.length > 0 && (
@@ -45,6 +49,42 @@ export default function RevealAnswerBlock({ block }: { block: ScorecardRevealAns
               </button>
             ))}
           </div>
+          {block.onRevealAll && (
+            <button
+              type="button"
+              className="lt-sc__nfna-btn lt-sc__rv-btn lt-sc__rv-all"
+              data-testid="sc-reveal-all"
+              aria-expanded={asking === "all"}
+              disabled={block.busy === true}
+              onClick={() => setAsking("all")}
+            >
+              {REVEAL_ALL_ACTION}
+            </button>
+          )}
+          {asking === "all" && block.onRevealAll && (
+            <div className="lt-sc__rv-ask" role="alertdialog" aria-label={REVEAL_ALL_ACTION} data-testid="sc-reveal-confirm">
+              <p>
+                <b>{allLabels}:</b> {REVEAL_CONFIRM_ALL_COPY}
+              </p>
+              <div className="lt-sc__mop-row">
+                <button
+                  type="button"
+                  className="lt-sc__nfna-btn lt-sc__rv-yes"
+                  data-testid="sc-reveal-yes"
+                  disabled={block.busy === true}
+                  onClick={() => {
+                    setAsking(null);
+                    block.onRevealAll?.(block.items.map((it) => it.index));
+                  }}
+                >
+                  {block.busy ? "Saving…" : "Show all answers"}
+                </button>
+                <button type="button" className="lt-sc__nfna-btn" data-testid="sc-reveal-no" onClick={() => setAsking(null)}>
+                  {REVEAL_CONFIRM_NO}
+                </button>
+              </div>
+            </div>
+          )}
           {askingItem && (
             <div className="lt-sc__rv-ask" role="alertdialog" aria-label={`${REVEAL_ANSWER_ACTION} for ${askingItem.label}`} data-testid="sc-reveal-confirm">
               <p>

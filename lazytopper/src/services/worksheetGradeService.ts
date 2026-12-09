@@ -36,7 +36,7 @@ import { saveWorksheetGrade, listStoredWorksheetsLite } from "./worksheetSession
 import { recordMistake, type RecordMistakeOutcome } from "./mistakeIntelligence";
 import { isGradedQuestion, v2GradeFields, withEffectiveCounts } from "../lib/mistakeDisplay";
 import { conceptForBankQuestionId } from "./mistakeConcept";
-import { applyReveal, bankModelOf, isRevealableRow, withRevealedModels } from "../lib/revealAnswer";
+import { applyReveal, bankModelOf, revealPick, withRevealedModels } from "../lib/revealAnswer";
 import { REVEAL_FAILED_COPY } from "../lib/revealAnswerCopy";
 import { recordRevealOnServer } from "./revealAnswerClient";
 import { adoptBankMark } from "./markOnPhoto";
@@ -367,15 +367,16 @@ export async function revealWorksheetQuestion(args: {
   user: AuthUser | null | undefined;
   worksheet: PersistedWorksheet;
   response: WorksheetGradeResponse;
-  index: number;
+  /** One row, or several (the paper-level "show all answers"). */
+  index: number | number[];
 }): Promise<{ kind: "revealed"; response: WorksheetGradeResponse; sessionCode?: string; sessionName?: string } | { kind: "failed"; message: string }> {
-  const { user, worksheet, response, index } = args;
-  const row = response.results[index];
-  if (!row || !isRevealableRow(row)) return { kind: "failed", message: REVEAL_FAILED_COPY };
-  const q = worksheet.questions.find((x) => x.qNumber === row.qNumber);
-  const server = await recordRevealOnServer({ worksheetId: worksheet.worksheetId, questions: [{ qNumber: row.qNumber, questionText: q?.questionText }] });
+  const { user, worksheet, response } = args;
+  const picked = revealPick(response, args.index, worksheet.questions);
+  if (!picked) return { kind: "failed", message: REVEAL_FAILED_COPY };
+  const server = await recordRevealOnServer({ worksheetId: worksheet.worksheetId, questions: picked.questions });
   if (!server.ok) return { kind: "failed", message: server.message };
-  const merged = applyReveal(response, [index], () => bankModelOf(q));
+  // A worksheet nothing was uploaded for gets its section / type stamps like a graded one (the scorecard's lenses).
+  const merged = stampFromPaper(applyReveal(response, picked.indexes, (r) => bankModelOf(worksheet.questions.find((x) => x.qNumber === r.qNumber))), worksheet.questions, { blueprintFallback: true });
   saveWorksheetGrade(worksheet.worksheetId, merged);
   let sessionCode: string | undefined;
   let sessionName: string | undefined;

@@ -17,7 +17,7 @@ import type { WorksheetGradeResponse, WorksheetQuestionGrade } from "../ai/aiCli
 import { isGradedQuestion, notGradedReasonOf, objectiveMarksLost, withEffectiveCounts } from "./mistakeDisplay";
 import { isNotFoundNotAttempted } from "./notFoundNotAttempted";
 
-import { REVEALED_NOTE, isRevealedRow, type RevealedModel } from "./revealAnswerCopy";
+import { AWAITING_UPLOAD_NOTE, REVEALED_NOTE, isRevealedRow, type RevealedModel } from "./revealAnswerCopy";
 
 export * from "./revealAnswerCopy";
 
@@ -165,5 +165,51 @@ export function withRevealedModels<R extends { results: WorksheetQuestionGrade[]
       const model = bankModelOf(byNumber.get(r.qNumber));
       return model ? { ...r, revealedModel: model } : r;
     }),
+  };
+}
+
+/** The rows a reveal names (one index or several), kept only when revealable, with each question's number and text for the
+ *  server (from the paper's questions, by number). Null when nothing is revealable. PURE. */
+export function revealPick(
+  response: WorksheetGradeResponse,
+  index: number | ReadonlyArray<number>,
+  questions: ReadonlyArray<{ qNumber: number; questionText?: string | null }> | null | undefined,
+): { indexes: number[]; questions: Array<{ qNumber: number; questionText: string | null }> } | null {
+  const want = (Array.isArray(index) ? index : [index]) as number[];
+  const indexes = [...new Set(want)].filter((i) => isRevealableRow(response.results[i]));
+  if (indexes.length === 0) return null;
+  return {
+    indexes,
+    questions: indexes.map((i) => {
+      const n = response.results[i].qNumber;
+      return { qNumber: n, questionText: (questions ?? []).find((q) => q.qNumber === n)?.questionText ?? null };
+    }),
+  };
+}
+
+/**
+ * REVEAL-ANSWER-1 (coordinator ruling, 10 Dec 2026) — a paper with NOTHING uploaded yet: every question "awaiting upload", so the
+ * reveal can be offered before any grade exists (a Worksheet the student downloaded and never uploaded). Totals: nothing graded.
+ * PURE.
+ */
+export function awaitingUploadResponse(
+  worksheetId: string,
+  questions: ReadonlyArray<{ qNumber: number; marks?: number | null }>,
+  totalMarks?: number | null,
+): WorksheetGradeResponse {
+  const results = [...questions]
+    .sort((a, b) => a.qNumber - b.qNumber)
+    .map((q) => ({ qNumber: q.qNumber, couldNotRead: true, totalMarks: Number(q.marks) || 0, note: AWAITING_UPLOAD_NOTE }) as WorksheetQuestionGrade);
+  const all = results.reduce((s, r) => s + (Number(r.totalMarks) || 0), 0);
+  return {
+    ok: true,
+    worksheetId,
+    results,
+    totalQuestions: results.length,
+    gradedCount: 0,
+    pendingCount: results.length,
+    gradedMarksAwarded: 0,
+    gradedMarksTotal: 0,
+    worksheetTotalMarks: Number(totalMarks) || all,
   };
 }

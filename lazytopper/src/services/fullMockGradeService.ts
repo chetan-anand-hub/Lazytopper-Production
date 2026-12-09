@@ -45,7 +45,7 @@ import {
   type BankMarkOutcome,
   type ObjectiveScore,
 } from "./chapterTestGradeService";
-import { applyReveal, bankModelOf, isRevealableRow } from "../lib/revealAnswer";
+import { applyReveal, bankModelOf, revealPick } from "../lib/revealAnswer";
 import { REVEAL_FAILED_COPY } from "../lib/revealAnswerCopy";
 import { recordRevealOnServer } from "./revealAnswerClient";
 import type { RevealOutcome } from "./chapterTestGradeService";
@@ -396,16 +396,16 @@ export async function revealFullMockQuestion(args: {
   code: string;
   subject: SessionSubject;
   response: WorksheetGradeResponse;
-  index: number;
+  /** One row, or several (the paper-level "show all answers"). */
+  index: number | number[];
   focus?: SessionFocusAggregates;
 }): Promise<RevealOutcome> {
-  const { user, paper, subject, response, index, focus } = args;
-  const row = response.results[index];
-  if (!row || !isRevealableRow(row)) return { kind: "failed", message: REVEAL_FAILED_COPY };
-  const q = paper.questions.find((x) => x.qNumber === row.qNumber);
-  const server = await recordRevealOnServer({ worksheetId: paper.worksheetId, questions: [{ qNumber: row.qNumber, questionText: q?.questionText }] });
+  const { user, paper, subject, response, focus } = args;
+  const picked = revealPick(response, args.index, paper.questions);
+  if (!picked) return { kind: "failed", message: REVEAL_FAILED_COPY };
+  const server = await recordRevealOnServer({ worksheetId: paper.worksheetId, questions: picked.questions });
   if (!server.ok) return { kind: "failed", message: server.message };
-  const merged = applyReveal(response, [index], () => bankModelOf(q));
+  const merged = applyReveal(response, picked.indexes, (r) => bankModelOf(paper.questions.find((x) => x.qNumber === r.qNumber)));
   saveWorksheetGrade(paper.worksheetId, merged);
   let savedCode: string | undefined;
   let savedRecord: SessionRecord | undefined;

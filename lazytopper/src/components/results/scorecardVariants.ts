@@ -1536,6 +1536,9 @@ export interface ScorecardRevealAnswer {
   revealed: Array<{ label: string; total: number; model: RevealedModel | null }>;
   /** Called AFTER the student confirmed. The page records it on the server, then changes and saves the row. */
   onReveal?: ((index: number) => void) | null;
+  /** Coordinator ruling (10 Dec 2026) - the paper-level "I didn't answer the written part — show all answers", for a paper whose
+   *  written answers were never uploaded: every listed question at once (after the same confirm, listing them). */
+  onRevealAll?: ((indexes: number[]) => void) | null;
   busy?: boolean;
   error?: string | null;
 }
@@ -1548,6 +1551,8 @@ export function withRevealAnswer<V extends ScorecardVariant>(
   response: WorksheetGradeResponse | null | undefined,
   opts: {
     onReveal?: ((index: number) => void) | null;
+    /** The paper-level reveal (a never-uploaded paper): offered when two or more questions are waiting. */
+    onRevealAll?: ((indexes: number[]) => void) | null;
     /** The answer shown for a revealed row; default: the one saved with it (lib/revealAnswer.ts revealedModelOf). */
     modelFor?: (row: WorksheetQuestionGrade, index: number) => RevealedModel | null;
     busy?: boolean;
@@ -1567,6 +1572,7 @@ export function withRevealAnswer<V extends ScorecardVariant>(
       items,
       revealed,
       ...(canReveal ? { onReveal: opts.onReveal } : {}),
+      ...(canReveal && opts.onRevealAll && items.length >= 2 ? { onRevealAll: opts.onRevealAll } : {}),
       ...(opts.busy ? { busy: true } : {}),
       ...(opts.error ? { error: opts.error } : {}),
     },
@@ -1640,14 +1646,16 @@ export function fullMockScorecardVariant(input: FullMockVariantInput): Scorecard
   const { name, code, response, phase, downloading = false } = input;
 
   if (phase === "partial") {
-    const objectiveMarks = `${response.gradedMarksAwarded}/${response.gradedMarksTotal}`;
+    // REVEAL-ANSWER-1: a written question the student revealed is graded (a final 0) but is not part of the objective section.
+    const revealedTotal = response.results.filter((r) => r.revealedAnswer === true).reduce((t, r) => t + (Number(r.totalMarks) || 0), 0);
+    const objectiveMarks = `${response.gradedMarksAwarded}/${Math.round(((Number(response.gradedMarksTotal) || 0) - revealedTotal) * 2) / 2}`;
     const notYetGraded = Math.max(
       0,
       (Number(response.worksheetTotalMarks) || 0) - (Number(response.gradedMarksTotal) || 0),
     );
     // TS-THEMES-1: a paper with NO objective section (a Test Series focus set: written questions only) has no "0/0" to report and
     // no MCQs to explain - its awaiting-sheet card names only the written marks it is waiting for.
-    const noObjective = (Number(response.gradedMarksTotal) || 0) === 0 && notYetGraded > 0;
+    const noObjective = (Number(response.gradedMarksTotal) || 0) - revealedTotal === 0 && notYetGraded > 0;
     const noUpload = input.uploadNotAllowed
       ? noObjective
         ? {
