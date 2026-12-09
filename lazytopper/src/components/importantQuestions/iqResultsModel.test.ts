@@ -5,6 +5,7 @@ import type { IqCheckRecord, IqOlderRow } from "../../services/importantQuestion
 import {
   IQ_NO_CHAPTER,
   checkedLine,
+  iqCardSubtitle,
   iqScorecardRecord,
   iqSheetName,
   marksPair,
@@ -122,5 +123,10 @@ describe("iqScorecardRecord / iqSheetName", () => {
   it("the graded sheet is named by its chapter", () => {
     expect(iqSheetName({ topic: "Real Numbers" })).toBe("Real Numbers · Important question");
     expect(iqSheetName({ topic: "" })).toBe("Important question");
+  });
+
+  it("IQ-RESULTS-3: the opened card's line is in the student's words, never the internal id", () => {
+    expect(iqCardSubtitle({ topic: "Real Numbers", marksTotal: 2 }, "9 Dec 2026")).toBe("Real Numbers · Important question · 2 marks · graded 9 Dec 2026");
+    expect(iqCardSubtitle({ topic: "", marksTotal: 1 }, "")).toBe("Important question · 1 mark");
   });
 });

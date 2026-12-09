@@ -166,3 +166,24 @@ export function iqSheetName(r: Pick<IqCheckRecord, "topic">): string {
   const t = String(r.topic || "").trim();
   return t ? `${t} · Important question` : "Important question";
 }
+
+/** IQ-RESULTS-3 - the product name an Important Questions graded sheet carries (header tag, meta line,
+ *  running header). Never "Answer Checker": the student checked an Important Question. */
+export const IQ_PRODUCT_LABEL = "Important Questions";
+
+/** "2 marks" / "1 mark" (halves kept). */
+function marksWord(n: number): string {
+  const v = roundMarks(n);
+  return `${v} mark${v === 1 ? "" : "s"}`;
+}
+
+/**
+ * IQ-RESULTS-3 - the line under the opened card's title, in the student's words: "Real Numbers ·
+ * Important question · 2 marks · graded 9 Dec 2026". Replaces the internal storage id
+ * (IQ-M-xxxxxxxx), which is never shown to a student.
+ */
+export function iqCardSubtitle(r: Pick<IqCheckRecord, "topic" | "marksTotal">, gradedDateLabel: string): string {
+  const parts = [iqSheetName(r), marksWord(Number(r.marksTotal) || 0)];
+  if (gradedDateLabel) parts.push(`graded ${gradedDateLabel}`);
+  return parts.join(" · ");
+}

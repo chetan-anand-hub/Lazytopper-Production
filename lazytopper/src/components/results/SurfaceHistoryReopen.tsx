@@ -10,6 +10,7 @@ import type { SessionRecord } from "../../services/sessionRecords";
 import { practiceSetPaperKey } from "../../services/limitsClient";
 import ResultsScorecard from "./ResultsScorecard";
 import { storedCheckImproveScorecardVariant, storedWorksheetScorecardVariant } from "./scorecardVariants";
+import { buildGradedAnswersFromWorksheetResponse } from "../../services/gradedAnswerAssembly";
 
 type WorksheetQuestions = NonNullable<Parameters<typeof storedWorksheetScorecardVariant>[1]["questions"]>;
 
@@ -30,6 +31,9 @@ export interface SurfaceHistoryReopenProps {
    *  NO detail lock - the live check on that page has none, and it is not an Answer Checker paper, so it
    *  must never spend (or be held by) the Answer Checker's free first-of-kind. Absent -> unchanged. */
   importantQuestion?: boolean;
+  /** IQ-RESULTS-3 (Important Questions mode only) - the line under the title, in the student's words
+   *  ("Real Numbers · Important question · 2 marks · graded 9 Dec 2026"), instead of the stored id. */
+  subtitle?: string;
 }
 
 export default function SurfaceHistoryReopen({
@@ -44,17 +48,29 @@ export default function SurfaceHistoryReopen({
   pdfProgress,
   pdfError,
   importantQuestion,
+  subtitle,
 }: SurfaceHistoryReopenProps) {
   if (importantQuestion) {
+    // IQ-RESULTS-3 - the step-by-step result ON SCREEN: the scorecard's own "Your graded answers" block
+    // (steps with their marks and annotations, "How this was marked", where the marks went, the examiner
+    // note), built by the SAME assembler the Chapter Test / Full Mock cards use, from the stored grade.
+    // One question, so it is "Your answer", not "Question 1". Nothing is generated.
+    const single = (response?.results?.length ?? 0) === 1;
+    const gradedAnswers = buildGradedAnswersFromWorksheetResponse(response).map((a) => (single ? { ...a, label: "Your answer" } : a));
+    const base = storedCheckImproveScorecardVariant(record, {
+      gradedDateLabel,
+      onDone: onClose,
+      response,
+      ...(onDownload ? { onDownloadGraded: onDownload, downloading } : {}),
+    });
     return (
       <ResultsScorecard
         reopened
-        variant={storedCheckImproveScorecardVariant(record, {
-          gradedDateLabel,
-          onDone: onClose,
-          response,
-          ...(onDownload ? { onDownloadGraded: onDownload, downloading } : {}),
-        })}
+        variant={{
+          ...base,
+          ...(subtitle ? { subtitle } : {}),
+          ...(gradedAnswers.length > 0 ? { gradedAnswers } : {}),
+        }}
         onClose={onClose}
         pdfProgress={pdfProgress}
         pdfError={pdfError}

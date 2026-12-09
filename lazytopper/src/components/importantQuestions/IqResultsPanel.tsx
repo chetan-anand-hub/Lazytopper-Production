@@ -42,7 +42,9 @@ import { PDF_EXPORT_FAILED_LINE, PDF_EXPORT_FAILED_LINE_DESKTOP, usePdfDownload 
 import type { SurfaceHistoryReopenProps } from "../results/SurfaceHistoryReopen";
 import {
   IQ_NO_CHAPTER,
+  IQ_PRODUCT_LABEL,
   checkedLine,
+  iqCardSubtitle,
   iqScorecardRecord,
   iqSheetName,
   marksPair,
@@ -190,6 +192,9 @@ export default function IqResultsPanel({ uid, subjectLabel, questions, practiceH
           name: iqSheetName(r),
           response: r.response,
           questionTexts: [r.questionText],
+          // IQ-RESULTS-3 - an Important Questions sheet: its own product name, no internal id.
+          productLabel: IQ_PRODUCT_LABEL,
+          showCode: false,
         });
         if (!props) throw new Error("nothing graded on this check");
         await mod.exportGradedCheckImprovePdf(props, { onProgress });
@@ -352,6 +357,7 @@ export default function IqResultsPanel({ uid, subjectLabel, questions, practiceH
             importantQuestion
             record={scorecardRecord}
             gradedDateLabel={iqDateLabel(reopen.gradedAt)}
+            subtitle={iqCardSubtitle(reopen, iqDateLabel(reopen.gradedAt))}
             onClose={closeCheck}
             onDownload={hasGradedSheet(reopen) ? () => downloadSheet(reopen) : undefined}
             downloading={pdf.busy}

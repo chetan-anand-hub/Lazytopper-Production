@@ -96,6 +96,12 @@ export interface CheckImproveGradedPrintDocProps {
   pendingCount: number;
   /** Product-voice coaching footer (derived from counts — never raw model prose). */
   coaching: string;
+  /** IQ-RESULTS-3 - the product named in the header tag and the PDF's running header. Absent ->
+   *  "Answer Checker" (every Answer Checker sheet is unchanged). Important Questions passes its own. */
+  productLabel?: string;
+  /** IQ-RESULTS-3 - false hides the internal code line under the title (an Important Questions check's
+   *  code is a storage id, never shown to a student). Absent -> shown, as before. */
+  showCode?: boolean;
 }
 
 function markPill(q: CiGradedQuestion): string {
@@ -182,8 +188,13 @@ export function storedCheckImprovePrintProps(args: {
   name: string;
   response: WorksheetGradeResponse | null | undefined;
   questionTexts: ReadonlyArray<string> | null | undefined;
+  /** IQ-RESULTS-3 - the product named on the sheet (header tag, meta line, running header) and whether the
+   *  code line shows. Absent -> "Answer Checker", code shown: the Answer Checker's sheet, unchanged. */
+  productLabel?: string;
+  showCode?: boolean;
 }): CheckImproveGradedPrintDocProps | null {
   const { code, name, response, questionTexts } = args;
+  const product = args.productLabel || "Answer Checker";
   if (!response || !response.results.some(isGradedQuestion)) return null;
   const ws = response;
   const single = ws.results.length === 1;
@@ -204,8 +215,10 @@ export function storedCheckImprovePrintProps(args: {
     code,
     name,
     metaLine: single
-      ? `Answer Checker · ${ws.results[0].totalMarks} mark${ws.results[0].totalMarks === 1 ? "" : "s"}`
-      : `Answer Checker · ${ws.totalQuestions} question${ws.totalQuestions === 1 ? "" : "s"} · ${ws.worksheetTotalMarks} marks`,
+      ? `${product} · ${ws.results[0].totalMarks} mark${ws.results[0].totalMarks === 1 ? "" : "s"}`
+      : `${product} · ${ws.totalQuestions} question${ws.totalQuestions === 1 ? "" : "s"} · ${ws.worksheetTotalMarks} marks`,
+    ...(args.productLabel ? { productLabel: args.productLabel } : {}),
+    ...(args.showCode === false ? { showCode: false } : {}),
     questions,
     gradedMarksAwarded: ws.gradedMarksAwarded,
     gradedMarksTotal: ws.gradedMarksTotal,
@@ -233,6 +246,8 @@ export function CheckImproveGradedPrintDoc({
   gradedMarksTotal,
   pendingCount,
   coaching,
+  productLabel,
+  showCode = true,
 }: CheckImproveGradedPrintDocProps) {
   // notGraded (owner-approved 2026-10-05) — never called an unreadable page, never "all read".
   const { unread: unreadCount, mismatch: mismatchCount, notGraded: notGradedCount, notFound: notFoundCount, outOfScope: outOfScopeCount } = pendingBreakdown(questions, pendingCount);
@@ -287,12 +302,12 @@ export function CheckImproveGradedPrintDoc({
           <img className="lt-gp__logo" src={BRAND_MARK_SRC} alt="" aria-hidden="true" />
           <span>
             <span className="lt-gp__nm">LazyTopper</span>
-            <span className="lt-gp__tg">CBSE · CLASS 10 · ANSWER CHECKER</span>
+            <span className="lt-gp__tg">CBSE · CLASS 10 · {(productLabel || "Answer Checker").toUpperCase()}</span>
           </span>
         </div>
         <div className="lt-gp__meta">
-          <b>{sheetTitle(name, "Answer Checker")}</b>
-          <span>{code}</span>
+          <b>{sheetTitle(name, productLabel || "Answer Checker")}</b>
+          {showCode ? <span>{code}</span> : null}
           {metaLine && <span>{metaLine}</span>}
         </div>
       </div>

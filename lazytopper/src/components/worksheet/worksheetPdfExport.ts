@@ -1250,7 +1250,7 @@ export async function exportGradedCheckImprovePdf(
 ): Promise<string> {
   const filename = `lazytopper-${slug(props.name || props.code || "check-improve")}-graded.pdf`;
   return renderElementToPdf(createElement(CheckImproveGradedPrintDoc, props), filename, {
-    runningHeader: `Answer Checker \u00b7 ${props.name || props.code || "Graded sheet"}`,
+    runningHeader: `${props.productLabel || "Answer Checker"} \u00b7 ${props.name || props.code || "Graded sheet"}`,
     ...(opts.onProgress ? { onProgress: opts.onProgress } : {}),
   });
 }

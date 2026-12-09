@@ -5,13 +5,15 @@
  *     chapter, marks with a bar, "Most marks lost to …" only where the saved grade carries the marks
  *     split; tapping a card filters the list (aria-pressed), "All chapters" resets;
  *   - a saved row opens the Answer Checker's STORED scorecard (the real ResultsScorecard);
- *   - "Download graded sheet" (on the row, and on the opened card) saves a real PDF with ink on every page.
+ *   - "Download graded sheet" (on the row, and on the opened card) saves a real PDF with ink on every page,
+ *     under its proper name (IQ-RESULTS-3: download.suggestedFilename()), with an Important Questions header;
+ *   - IQ-RESULTS-3: the opened card shows the step-by-step result and a student-facing line, never the id.
  *
  * Runs ONLY in the `e2e-desktop-signed-in` project (see signed-in.smoke.spec.ts for how to run it).
  * Nothing is graded and nothing is charged: the checks are seeded into this device's store.
  * Set IQ2_SHOTS=<dir> to also write the summary screenshots there (the PR's evidence).
  */
-import { mkdirSync, readFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Page } from "@playwright/test";
 
@@ -36,14 +38,17 @@ const PL_Q = "Find the zeroes of x² − 3x + 2 and verify the relationship with
 type Lost = Partial<Record<"conceptual" | "calculation" | "silly" | "presentation" | "unattempted" | "untyped", number>>;
 /** A graded one-question check in the shape the page saves (the Answer Checker single response). */
 function iqCheck(uid: string, id: string, questionId: string, questionText: string, topic: string, awarded: number, total: number, gradedAt: number, lost?: Lost) {
+  // The CheckSolutionAnnotatedStep shape the grader returns (ai/aiClient.ts).
   const steps = Array.from({ length: total }, (_, i) => ({
     stepNumber: i + 1,
-    studentText: i < awarded ? `Step ${i + 1} written correctly` : `Step ${i + 1} incomplete`,
+    description: i < awarded ? `Step ${i + 1} written correctly` : `Step ${i + 1} incomplete`,
+    studentWork: i < awarded ? `working line ${i + 1}` : `unfinished line ${i + 1}`,
     status: i < awarded ? "correct" : "incorrect",
     marksAwarded: i < awarded ? 1 : 0,
-    maxMarks: 1,
-    feedback: i < awarded ? "Correct" : "Write the reason in full",
-    ...(i < awarded ? {} : { mistakeType: "presentation" }),
+    marksDeducted: i < awarded ? 0 : 1,
+    teacherAnnotation: i < awarded ? "Correct" : "Write the reason in full",
+    mistakeType: i < awarded ? null : "presentation",
+    correctedWorking: null,
   }));
   const result = {
     qNumber: 1, couldNotRead: false, ok: true, totalMarks: total, marksAwarded: awarded, percentage: Math.round((awarded / total) * 100),
@@ -101,11 +106,12 @@ const inkShare = (page: Page, b64: string) =>
     return ink / n;
   }, b64);
 
-async function expectRealPdf(page: Page, click: () => Promise<void>, what: string) {
+async function expectRealPdf(page: Page, click: () => Promise<void>, what: string, filename: string) {
   const download = page.waitForEvent("download", { timeout: 120_000 });
   await click();
   const dl = await download;
-  expect(dl.suggestedFilename(), `${what}: the file name`).toMatch(/^lazytopper-.*-graded\.pdf$/);
+  // IQ-RESULTS-3 - the name Chrome is handed for the saved file (the <a download> attribute).
+  expect(dl.suggestedFilename(), `${what}: the file name`).toBe(filename);
   const file = readFileSync((await dl.path())!);
   expect(file.subarray(0, 5).toString("latin1"), `${what}: a PDF`).toBe("%PDF-");
   const { pages, jpegs } = readPdf(file);
@@ -113,6 +119,10 @@ async function expectRealPdf(page: Page, click: () => Promise<void>, what: strin
   expect(pages, `${what}: at least one page`).toBeGreaterThan(0);
   expect(bodies).toHaveLength(pages);
   for (const [i, b] of bodies.entries()) expect(await inkShare(page, b.b64), `${what}: page ${i + 1} has ink`).toBeGreaterThan(0.002);
+  // IQ-RESULTS-3 - the sheet's header is part of the page image (the print doc, unit-tested in
+  // CheckImproveGradedPrintDoc.header.test.tsx); keep page 1 as evidence when IQ2_SHOTS is set.
+  const shots = process.env.IQ2_SHOTS;
+  if (shots && bodies[0]) writeFileSync(join(shots, `${filename.replace(/\.pdf$/, "")}-p1.jpg`), Buffer.from(bodies[0].b64, "base64"));
   return pages;
 }
 
@@ -191,8 +201,21 @@ test("signed in: Important Questions 'My results' - chapter summary, the stored 
       const card = page.getByRole("dialog", { name: "Session scorecard" });
       await expect(card).toBeVisible({ timeout: 20_000 });
       await expect(card).toContainText(RN_Q);
-      await expect(card).toContainText("IQ-M-1A2B3C4D");
-      await expect(card).toContainText("2");
+      // IQ-RESULTS-3 - the student-facing line, never the internal id.
+      await expect(card).toContainText("Real Numbers · Important question · 3 marks · graded");
+      await expect(card).not.toContainText("IQ-M-1A2B3C4D");
+      // IQ-RESULTS-3 - the step-by-step result on screen: steps with their marks, the examiner note.
+      const sheet = card.getByText("Your graded answers");
+      await sheet.scrollIntoViewIfNeeded();
+      await expect(sheet).toBeVisible();
+      await expect(card).toContainText("Your working, step by step");
+      await expect(card).toContainText("Step 1 written correctly");
+      await expect(card).toContainText("Step 3 incomplete");
+      await expect(card).toContainText("Write the reason in full");
+      await expect(card).toContainText("Finish every step with its reason.");
+      if (shots) await page.screenshot({ path: join(shots, `iq-scorecard-steps-${vp.name}.png`) });
+      await testInfo.attach(`iq-scorecard-steps-${vp.name}`, { body: await page.screenshot(), contentType: "image/png" });
+      await card.getByText(RN_Q).first().scrollIntoViewIfNeeded();
       const { sw, iw } = await page.evaluate(() => ({ sw: document.scrollingElement!.scrollWidth, iw: window.innerWidth }));
       expect(sw, "no horizontal overflow with the card open").toBeLessThanOrEqual(iw);
       if (shots) await page.screenshot({ path: join(shots, `iq-scorecard-${vp.name}.png`) });
@@ -202,6 +225,7 @@ test("signed in: Important Questions 'My results' - chapter summary, the stored 
         page,
         () => card.getByRole("button", { name: "Download graded solution (PDF)" }).click(),
         `${vp.name} scorecard download`,
+        "lazytopper-real-numbers-important-question-graded.pdf",
       );
       console.log(`[iq-results-2] ${vp.name}: scorecard graded sheet ${pages} page(s)`);
       await page.keyboard.press("Escape");
@@ -213,7 +237,7 @@ test("signed in: Important Questions 'My results' - chapter summary, the stored 
       const row = panel.getByTestId("iq-result-row").filter({ hasText: PL_Q });
       const dlBtn = row.getByTestId("iq-result-download");
       await expect(dlBtn).toHaveText("Download graded sheet");
-      const pages = await expectRealPdf(page, () => dlBtn.click(), `${vp.name} row download`);
+      const pages = await expectRealPdf(page, () => dlBtn.click(), `${vp.name} row download`, "lazytopper-polynomials-important-question-graded.pdf");
       console.log(`[iq-results-2] ${vp.name}: row graded sheet ${pages} page(s)`);
       await expect(dlBtn).toHaveText("Download graded sheet");
       await expect(dlBtn).toBeEnabled();
