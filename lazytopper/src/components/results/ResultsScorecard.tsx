@@ -1,5 +1,6 @@
 import { stripStepMarks } from "../../lib/marks/objectiveSteps";
 import { lazy, Suspense, useEffect, useRef, type ReactNode } from "react";
+import { attemptedMarksLine, attemptedMarksOf, scorePercentLabel } from "../../lib/scorePercent";
 import { createPortal } from "react-dom";
 import type { CheckSolutionAnnotatedStep } from "../../ai/aiClient";
 import { MathText } from "../question/MathText";
@@ -119,8 +120,33 @@ function scoreLine(score: ScorecardScore): string {
 }
 
 /** The score hero + descriptor — marks (worksheet/tests) or attempts (quick practice). */
-function ScoreHero({ score }: { score: ScorecardScore }) {
+function ScoreHero({ score, marksLost }: { score: ScorecardScore; marksLost?: PaperMarksLost | null }) {
   if (score.kind === "marks") {
+    // SCORE-PCT-1 (owner ruling 10 Dec 2026) — the SAME percentage and attempted-marks line as the PDF graded sheet
+    // (lib/scorePercent.ts): X / total stays the headline; 1 / 80 reads 1.3%, never a rounded 1%.
+    const pct = scorePercentLabel(score.awarded, score.total);
+    const attemptedLine = attemptedMarksLine(
+      attemptedMarksOf({
+        scored: score.awarded,
+        markedTotal: score.total - (score.notMarked?.marks ?? 0),
+        notAttempted: marksLost?.byType.unattempted ?? null,
+      }),
+    );
+    const pctLines =
+      pct !== null || attemptedLine ? (
+        <div className="lt-sc__pctlines">
+          {pct !== null && (
+            <p className="lt-sc__pct" data-testid="score-pct">
+              {pct} of the total
+            </p>
+          )}
+          {attemptedLine && (
+            <p className="lt-sc__attempted" data-testid="score-attempted">
+              {attemptedLine}
+            </p>
+          )}
+        </div>
+      ) : null;
     // The "across G of T graded" descriptor renders only when both counts are present
     // (the LIVE worksheet variant always passes them; a stored re-open may omit them to
     // avoid a fabricated count — honest-or-silent).
@@ -143,10 +169,17 @@ function ScoreHero({ score }: { score: ScorecardScore }) {
     );
     // TS-BOARDSCORE-1 (owner ruling 23 Nov 2026, 19:59 IST) — Full Mock / Chapter Test: the hero is out of the paper's FULL
     // marks, and the marks that could not be marked are named right under it (never scored 0, never lost).
-    if (!score.notMarked) return top;
+    if (!score.notMarked)
+      return (
+        <>
+          {top}
+          {pctLines}
+        </>
+      );
     return (
       <>
         {top}
+        {pctLines}
         <p className="lt-sc__notmarked" data-testid="score-not-marked">{score.notMarked.line}</p>
       </>
     );
@@ -715,7 +748,7 @@ export default function ResultsScorecard({ variant, onClose, belowScore, hideSha
             </div>
           ) : (
             <>
-              <ScoreHero score={variant.score} />
+              <ScoreHero score={variant.score} marksLost={variant.marksLost} />
               {belowScore}
               {/* SHARE-SCORE-1 — a real graded score only; the image is drawn from an
                   allow-listed model on tap, never from this DOM. */}
@@ -1037,6 +1070,9 @@ const SC_CSS = `
 .lt-sc__big small { font-size: 28px; color: #8294ad; }
 .lt-sc__desc { font-size: 14px; color: #cfd7e2; padding-bottom: 6px; line-height: 1.3; }
 .lt-sc__mcq { color: #9fb0c6; }
+.lt-sc__pctlines { margin: -8px 0 14px; }
+.lt-sc__pct { margin: 0; font-size: 13px; line-height: 1.5; font-weight: 600; opacity: 0.8; }
+.lt-sc__attempted { margin: 2px 0 0; font-size: 13px; line-height: 1.5; font-weight: 600; color: #9fe0bd; }
 .lt-sc__notmarked { margin: -6px 0 16px; font-size: 13px; line-height: 1.5; font-weight: 600; color: #f0cf9a; }
 
 .lt-sc__pend {

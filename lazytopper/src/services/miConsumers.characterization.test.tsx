@@ -19,7 +19,7 @@
  *
  * NOT-ATTEMPTED-1 (owner ruling 10 Dec 2026, an OWNER-RULED move, not a test "fixed"): a chapter's ranking figure is the marks
  * lost on what was ATTEMPTED (meSplit.attemptedLostMarksOf). Five figures moved, and only by the fixture's not-attempted marks:
- * Maths Real Numbers 17 -> 15 (2 marks not attempted), Science 5 -> 4 (1 mark not attempted) — in Me's chapters, Home's
+ * Maths Real Numbers 17 -> 15 (2 marks not attempted), Science Chemical Reactions & Equations 5 -> 4 (1 mark not attempted) — in Me's chapters, Home's
  * biggest-win chapter, the tutor brief and weak-area practice. The paper split (hero) is unchanged: it keeps "not attempted"
  * as its own group.
  */
