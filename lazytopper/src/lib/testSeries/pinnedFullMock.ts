@@ -36,6 +36,7 @@ import type { PersistedWorksheet, PersistedWorksheetQuestion } from "../../servi
 import { loadRawBankRowsById } from "./rawBankRows";
 import { loadPinnedSpec, tsPinDisabledFor, type PinnedResult } from "./pinnedSpec";
 import type { SeriesPinnedSpec } from "./paperManifest";
+import { paperVersionSpec, versionForBuild, withPaperVersion, type SittingsInput } from "./paperVersions";
 
 export interface PinnedMockIdentity {
   worksheetId: string;
@@ -174,12 +175,15 @@ export async function buildSeriesFullMockPinned(
   subject: FMSubject,
   paperKey: string,
   identity: PinnedMockIdentity,
+  versionInput?: SittingsInput,
 ): Promise<PinnedResult<DrawnFullMock> | null> {
   if (tsPinDisabledFor(paperKey)) return null;
-  const spec = await loadPinnedSpec(paperKey);
+  // TS-VERSION-1: a NEW sitting gets the version paperVersions.servedPaperVersion picks; its worksheet id carries that version.
+  const version = versionForBuild(paperKey, versionInput);
+  const spec = version > 1 ? paperVersionSpec(paperKey, version) : await loadPinnedSpec(paperKey);
   if (!spec) return null;
   const unserved = unservedMockIds(spec, subject);
   const raw = unserved.length ? await loadRawBankRowsById(unserved) : new Map<string, CanonicalQuestion>();
-  const built = buildPinnedFullMock(subject, spec, identity, raw);
-  return built.drawn.paper.questions.length > 0 ? built : null;
+  const built = buildPinnedFullMock(subject, spec, { ...identity, worksheetId: withPaperVersion(identity.worksheetId, version) }, raw);
+  return built.drawn.paper.questions.length > 0 ? { ...built, version } : null;
 }

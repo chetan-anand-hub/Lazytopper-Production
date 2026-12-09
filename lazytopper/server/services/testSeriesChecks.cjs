@@ -108,7 +108,16 @@ const MANIFEST_PATH = path.join(__dirname, '..', 'data', 'testSeriesPapers.json'
  * (indexManifest's duplicate-key / duplicate-prefix rules apply across them). Kill switch: TS_FOCUS_SETS_DISABLED.
  */
 const FOCUS_MANIFEST_PATH = path.join(__dirname, '..', 'data', 'testSeriesFocusSets.json');
-const MANIFEST_FILES = Object.freeze([MANIFEST_PATH, FOCUS_MANIFEST_PATH]);
+/**
+ * TS-VERSION-1 (owner rulings 8 Dec 2026 23:07 IST / 9 Dec 2026 03:12 IST): paper VERSIONS. A pinned paper is never edited (students
+ * are mid-attempt); a paper whose question had to change gets version n (≥ 2), one entry in this file with the SAME key and prefix as
+ * the paper and its own written ids + hashes (generated from src/lib/testSeries/paperVersionSwaps.ts). A version is NOT a new paper:
+ * it is attached to its paper (`paper.versions`), the paper count stays the same, and the key - check count, holds, free-test pin -
+ * is the paper's. A sitting names its version by the `tsv<n>-` marker right after the prefix (`fm-ts1-s5--tsv2-…`); no marker =
+ * version 1 (every sitting minted before this lane), checked exactly as before.
+ */
+const VERSIONS_MANIFEST_PATH = path.join(__dirname, '..', 'data', 'testSeriesPaperVersions.json');
+const MANIFEST_FILES = Object.freeze([MANIFEST_PATH, FOCUS_MANIFEST_PATH, VERSIONS_MANIFEST_PATH]);
 
 /** ★ THE MANIFEST FIELD NAMES - in ONE place. */
 const F = Object.freeze({
@@ -118,6 +127,8 @@ const F = Object.freeze({
   questionIds: 'questionIds',
   writtenIds: 'sectionBEQuestionIds',
   textHashes: 'textHashes',
+  /** TS-VERSION-1: present (an integer ≥ 2) only on a paper VERSION entry (testSeriesPaperVersions.json). */
+  version: 'version',
 });
 /** The per-question id field the browser sends in each `questions[]` entry of a series grading request. */
 const REQUEST_ID_FIELD = 'questionId';
@@ -148,7 +159,11 @@ const str = (v) => (typeof v === 'string' && v.trim() && v.length <= ID_MAX ? v.
  * @returns {{ papers: object[], byKey: Map<string, object>, count: number, dropped: number }}
  */
 function indexManifest(raw) {
-  const list = Array.isArray(raw) ? raw : [];
+  const all = Array.isArray(raw) ? raw : [];
+  // TS-VERSION-1: version entries (`version` ≥ 2) are attached to their paper AFTER every paper is indexed; they are never papers.
+  const isVersionEntry = (p) => !!p && typeof p === 'object' && Object.prototype.hasOwnProperty.call(p, F.version);
+  const list = all.filter((p) => !isVersionEntry(p));
+  const versionEntries = all.filter(isVersionEntry);
   const papers = [];
   const byKey = new Map();
   const prefixes = new Set();
@@ -174,12 +189,65 @@ function indexManifest(raw) {
       paperCode: str(p[F.paperCode]) || null,
       prefix,
       written: new Map(writtenIds.map((id) => [id, hashes[id]])),
+      // TS-VERSION-1: version n (≥ 2) -> its written ids' hashes. Filled below; frozen paper, mutable map (server-only, built once).
+      versions: new Map(),
     });
     papers.push(paper);
     byKey.set(key, paper);
     prefixes.add(prefix);
   }
+  for (const p of versionEntries) {
+    const written = versionWrittenOf(p, byKey);
+    if (!written) {
+      dropped += 1;
+      continue;
+    }
+    byKey.get(str(p[F.key])).versions.set(Number(p[F.version]), written);
+  }
   return { papers, byKey, count: papers.length, dropped };
+}
+
+/**
+ * TS-VERSION-1: a version entry's written ids -> hashes, or null when it is not entirely well-formed (fail closed for THAT version only:
+ * its sittings are refused; the paper and its other versions are untouched). It must name an indexed paper by key AND that paper's
+ * exact prefix, carry an integer version 2..99 not seen before, and meet the paper rules (written ids unique, inside questionIds,
+ * each with a sha256 hex hash). PURE.
+ */
+function versionWrittenOf(p, byKey) {
+  const key = str(p && p[F.key]);
+  const paper = key ? byKey.get(key) : null;
+  const v = p && p[F.version];
+  if (!paper || !Number.isInteger(v) || v < 2 || v > 99 || paper.versions.has(v)) return null;
+  if (str(p[F.prefix]) !== paper.prefix) return null;
+  const questionIds = Array.isArray(p[F.questionIds]) ? p[F.questionIds].map(str) : null;
+  const writtenIds = Array.isArray(p[F.writtenIds]) ? p[F.writtenIds].map(str) : null;
+  const hashes = p[F.textHashes] && typeof p[F.textHashes] === 'object' && !Array.isArray(p[F.textHashes]) ? p[F.textHashes] : null;
+  const ok = questionIds && writtenIds && hashes && writtenIds.length > 0
+    && questionIds.every(Boolean) && writtenIds.every(Boolean)
+    && new Set(writtenIds).size === writtenIds.length
+    && writtenIds.every((id) => questionIds.includes(id) && Object.prototype.hasOwnProperty.call(hashes, id) && typeof hashes[id] === 'string' && HEX64.test(hashes[id]));
+  return ok ? new Map(writtenIds.map((id) => [id, hashes[id]])) : null;
+}
+
+/**
+ * TS-VERSION-1: the paper version a worksheet id names - n for a `tsv<n>-` marker right after the paper's prefix, else 1. The client
+ * mints the same marker (src/lib/testSeries/paperVersionId.ts; a parity test pins the two). A minted tail starts with an 8-character
+ * base-36 timestamp, so an id minted before this lane can never carry the marker. PURE.
+ */
+const VERSION_MARK = /^tsv([2-9]|[1-9][0-9])-/;
+function paperVersionOfWorksheetId(worksheetId, prefix) {
+  const id = typeof worksheetId === 'string' ? worksheetId.trim() : '';
+  const at = typeof prefix === 'string' && prefix && id.startsWith(prefix) ? prefix.length : id.indexOf('--') + 2;
+  if (at < 2) return 1;
+  const m = VERSION_MARK.exec(id.slice(at));
+  return m ? Number(m[1]) : 1;
+}
+
+/** TS-VERSION-1: the written ids -> hashes a request is checked against: its version's, or null for a version this paper does not have. PURE. */
+function writtenFor(body, paper) {
+  const v = paperVersionOfWorksheetId(body && body.worksheetId, paper.prefix);
+  if (v === 1) return paper.written;
+  return (paper.versions && paper.versions.get(v)) || null;
 }
 
 /**
@@ -256,15 +324,18 @@ function seriesPaperOf(body, manifest, opts) {
 function verifySubmission(body, paper) {
   const qs = body && Array.isArray(body.questions) ? body.questions : null;
   if (!qs || qs.length === 0) return { ok: false, reason: 'no_questions' };
-  if (qs.length > paper.written.size) return { ok: false, reason: 'too_many_questions' };
+  // TS-VERSION-1: checked against THIS sitting's version (no marker = version 1, exactly as before).
+  const written = writtenFor(body, paper);
+  if (!written) return { ok: false, reason: 'unknown_paper_version' };
+  if (qs.length > written.size) return { ok: false, reason: 'too_many_questions' };
   const seen = new Set();
   for (const q of qs) {
     const id = str(q && q[REQUEST_ID_FIELD]);
     if (!id) return { ok: false, reason: 'missing_question_id' };
-    if (!paper.written.has(id)) return { ok: false, reason: 'not_a_written_question' };
+    if (!written.has(id)) return { ok: false, reason: 'not_a_written_question' };
     if (seen.has(id)) return { ok: false, reason: 'duplicate_question' };
     seen.add(id);
-    if (canonicalQuestionTextHash(q && q.questionText) !== paper.written.get(id)) return { ok: false, reason: 'question_text_mismatch' };
+    if (canonicalQuestionTextHash(q && q.questionText) !== written.get(id)) return { ok: false, reason: 'question_text_mismatch' };
   }
   return { ok: true };
 }
@@ -771,7 +842,9 @@ module.exports = {
   testSeriesFocusSetsDisabled,
   isFocusPaper,
   FOCUS_MANIFEST_PATH,
+  VERSIONS_MANIFEST_PATH,
   MANIFEST_FILES,
+  paperVersionOfWorksheetId,
   setTestSeriesDeferred,
   testSeriesDeferredOf,
   TS_DEFERRED,

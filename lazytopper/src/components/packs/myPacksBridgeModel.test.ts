@@ -75,8 +75,9 @@ describe("packPapers - the pack's own printed codes, nothing more", () => {
       ["PK-M-RN-WS", "worksheet", "Worksheet"],
     ]);
   });
-  it("a Mock Pack is its 8 mocks; a Subject Pack is its chapters' papers + its mocks; revised codes keep their -V2", () => {
-    expect(packPapers({ sku: "pack_mock", target: "science" }).map((p) => p.code)).toContain("PK-S-FULL-M5-V2");
+  it("a Mock Pack is its 8 mocks; a Subject Pack is its chapters' papers + its mocks; revised codes keep their -V<n>", () => {
+    // TS-VERSION-1: Science Mock 5 was corrected a second time (PK-S-FULL-M5-V2 -> -V3); a -V2 buyer's saved record still routes (PaperCodeRouteBanner test).
+    expect(packPapers({ sku: "pack_mock", target: "science" }).map((p) => p.code)).toContain("PK-S-FULL-M5-V3");
     expect(packPapers({ sku: "pack_mock", target: "maths" })).toHaveLength(8);
     const subj = packPapers({ sku: "pack_subject", target: "maths" });
     expect(subj.filter((p) => p.kind === "full-mock")).toHaveLength(8);
