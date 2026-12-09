@@ -19,6 +19,7 @@
 // page renders inside `.lt-ct.lt-fm`; FM_CSS carries only the deltas).
 // ONE responsive component — pure-CSS reflow, 360px verified.
 
+import { revealableRows } from "../lib/revealAnswer";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -58,6 +59,7 @@ import {
   writeFullMockPartialRecord,
   gradeFullMockUpload,
   markFullMockQuestion,
+  revealFullMockQuestion,
 } from "../services/fullMockGradeService";
 import { MARK_ON_PHOTO_ACTION, MARK_STILL_UNREAD_COPY, bankMarkableRows, markErrorMessage, uploadedPhotoPages } from "../services/markOnPhoto";
 import {
@@ -126,6 +128,7 @@ import {
   withPaperTutorAsks,
   withGuideTarget,
   withMarkOnPhoto,
+  withRevealAnswer,
   type ScorecardTutorAsk,
   withSaleMock,
   withSeriesWorksheet,
@@ -857,6 +860,9 @@ export default function FullMockPage() {
   const [mark, setMark] = useState<{ index: number; where: "fresh" | "reopen" } | null>(null);
   const [markBusy, setMarkBusy] = useState(false);
   const [markError, setMarkError] = useState<string | null>(null);
+  // REVEAL-ANSWER-1 (owner ruling 9 Dec 2026) — "I didn't answer this — show the answer": one reveal at a time, its honest failure.
+  const [revealBusy, setRevealBusy] = useState(false);
+  const [revealError, setRevealError] = useState<string | null>(null);
   const markSeq = useRef(0);
 
   // TUTOR-RETURN-SHEET-1 - the restored card's graded-sheet download (the page re-mounted on the
@@ -1556,6 +1562,18 @@ export default function FullMockPage() {
         }
         if (saved && record.focus) saved.focus = record.focus;
       }
+      // REVEAL-ANSWER-1: a re-opened result with a question still not marked can reveal it — that needs this paper's saved copy
+      // (the question, its bank answer). No saved copy -> no button.
+      if (!canAddPages && revealableRows(response).length > 0) {
+        const local = loadFullMockSession(sessionUid, record.id);
+        const snap = local && local.paper ? null : await fetchFullMockPaperSnapshot(user, record.id);
+        const paperCopy = local?.paper ?? snap?.paper ?? null;
+        if (paperCopy) {
+          setPanelOpen(false);
+          setReopen({ record, response, paper: paperCopy, ...(record.focus ? { focus: record.focus } : {}) });
+          return;
+        }
+      }
       setPanelOpen(false);
       setReopen({ record, response, ...(canAddPages ? { canAddPages, ...(saved ? saved : {}) } : {}) });
     },
@@ -1569,6 +1587,7 @@ export default function FullMockPage() {
     setMark(null);
     setMarkBusy(false);
     setMarkError(null);
+    setRevealError(null);
   }, [phase, resultsPhase, activeMock?.code, reopenId]);
 
   /** The result a mark is made on: the paper, its code, and the rows on screen; null when it is not there. */
@@ -1643,6 +1662,50 @@ export default function FullMockPage() {
       setMark({ index, where });
     },
     [fairUse.clearLimit],
+  );
+
+  // REVEAL-ANSWER-1 (owner ruling 9 Dec 2026, 22:41) — "I didn't answer this — show the answer", after the scorecard's confirm, on
+  // the fresh result or a re-opened one (Test Series papers included) whose paper copy is there, weeks later included.
+  const revealContext = useCallback(
+    (where: "fresh" | "reopen") => {
+      if (!user?.uid || user.isLocalSession) return null;
+      if (where === "fresh") return markContext("fresh");
+      return reopen && reopen.paper && reopen.response
+        ? { paper: reopen.paper, code: reopen.record.id, subject: reopen.record.subject, response: reopen.response, focus: reopen.focus }
+        : null;
+    },
+    [user, markContext, reopen],
+  );
+  const revealQuestion = useCallback(
+    (where: "fresh" | "reopen") => async (index: number) => {
+      const ctx = revealContext(where);
+      if (!ctx || revealBusy) return;
+      setRevealBusy(true);
+      setRevealError(null);
+      try {
+        const out = await revealFullMockQuestion({ user, ...ctx, index });
+        if (out.kind === "failed") {
+          setRevealError(out.message);
+          return;
+        }
+        void loadRecords();
+        if (notFoundSummary(out.response.results) === null && out.response.pendingCount === 0) {
+          deleteFullMockPaperSnapshot(user, ctx.code, ctx.paper.worksheetId);
+          if (out.savedCode && out.savedCode !== ctx.code) deleteFullMockPaperSnapshot(user, out.savedCode, ctx.paper.worksheetId);
+        }
+        if (where === "fresh") {
+          setFullResponse(out.response);
+          if (activeMock) adoptFmCode(out.savedCode, activeMock);
+        } else {
+          setReopen((r) => (r && r.record.id === ctx.code
+            ? { ...r, ...(out.record ? { record: out.record } : {}), response: out.response, canAddPages: r.canAddPages && notFoundSummary(out.response.results) !== null }
+            : r));
+        }
+      } finally {
+        setRevealBusy(false);
+      }
+    },
+    [revealContext, revealBusy, user, loadRecords, activeMock, adoptFmCode],
   );
 
   // FOLLOWUPS-1 B — "Ask the tutor why I lost this mark" on a SAVED mock's scorecard (the QP /
@@ -2117,7 +2180,7 @@ export default function FullMockPage() {
           limitKey={{ kind: "full-mock", resultKey: reopen.record.id, worksheetId: reopen.record.worksheetId }} // LIMITS-1 PR-2 — stored re-open
           pdfProgress={pdfProgress} // PDF-FEEDBACK-1
           pdfError={pdfError}
-          variant={withMarkOnPhoto(withPaperTutorAsks(storedFullMockScorecardVariant(reopen.record, {
+          variant={withRevealAnswer(withMarkOnPhoto(withPaperTutorAsks(storedFullMockScorecardVariant(reopen.record, {
             gradedDateLabel: new Date(reopen.record.gradedAt).toLocaleDateString("en-GB", {
               day: "numeric",
               month: "short",
@@ -2159,7 +2222,11 @@ export default function FullMockPage() {
                   startTest();
                 }
               : undefined,
-          }), reopen.response, fmTutorAskFor(reopen.record, reopen.response)), reopen.response, markContext("reopen") ? openMark("reopen") : null, markBusy)}
+          }), reopen.response, fmTutorAskFor(reopen.record, reopen.response)), reopen.response, markContext("reopen") ? openMark("reopen") : null, markBusy), reopen.response, {
+            onReveal: revealContext("reopen") ? revealQuestion("reopen") : null,
+            busy: revealBusy,
+            error: revealError,
+          })}
           onClose={() => setReopen(null)}
         />
       )}
@@ -3122,7 +3189,7 @@ export default function FullMockPage() {
             <ResultsScorecard
               askFirstFeedback // FIRST-FEEDBACK-1 — live, just-graded scorecard only
               limitKey={{ kind: "full-mock", resultKey: activeMock.code, worksheetId: activeMock.paper.worksheetId }} // LIMITS-1 PR-2 — Full Mock surface
-              variant={withMarkOnPhoto(withSeriesWorksheet(withSaleMock(withPaperTutorAsks(withGuideTarget(fullMockScorecardVariant({
+              variant={withRevealAnswer(withMarkOnPhoto(withSeriesWorksheet(withSaleMock(withPaperTutorAsks(withGuideTarget(fullMockScorecardVariant({
                 name: activeMock.name,
                 code: activeMock.code,
                 phase: "full",
@@ -3160,7 +3227,11 @@ export default function FullMockPage() {
                   : dlPaywallOn
                     ? { onDownloadSolution: openDlPaywall }
                     : {}),
-              }), worstChapterPractice().target), fullResponse, liveTutorAskFor), sessionSubject), activeMock.paper.worksheetId), fullResponse, openMark("fresh"), markBusy)}
+              }), worstChapterPractice().target), fullResponse, liveTutorAskFor), sessionSubject), activeMock.paper.worksheetId), fullResponse, openMark("fresh"), markBusy), fullResponse, {
+                onReveal: revealContext("fresh") ? revealQuestion("fresh") : null,
+                busy: revealBusy,
+                error: revealError,
+              })}
               onClose={() => setScorecardOpen(false)}
             />
           )}

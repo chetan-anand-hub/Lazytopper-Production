@@ -1616,6 +1616,7 @@ export default function ChapterTestPage() {
     setMark(null);
     setMarkBusy(false);
     setMarkError(null);
+    setRevealError(null);
   }, [phase, resultsPhase, nomen?.code, reopenId]);
 
   /** The result a mark is made on: the paper, its code and chapter, and the rows on screen; null when it is not there. */
