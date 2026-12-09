@@ -28,6 +28,7 @@
  *
  * Display only: nothing here reads or changes a grade, a mark, a prompt or a mistake type.
  */
+import { customPaperOfWorksheetId, isCustomPaperName } from "../../lib/fullmock/customPaper";
 import type { Pose } from "./rig";
 import type { ScorecardSurface, ScorecardVariant } from "../results/scorecardVariants";
 import { formatScoreNumber } from "../results/scoreNumber";
@@ -514,7 +515,13 @@ export function scoreGuidePlan(v: ScorecardVariant, opts: ScoreGuideOptions = {}
   if (delta) {
     vals.delta = delta.text;
     // A delta is read only on Full Mock and Chapter Test (printedDelta).
-    vals.prev = v.surface === "full-mock" ? "your last mock" : "your last test on this chapter";
+    // FM-CUSTOM-1: a "Choose chapters" paper's delta is against the last paper on the SAME chapters (the host compares only those).
+    vals.prev =
+      v.surface === "full-mock"
+        ? customPaperOfWorksheetId(v.seriesWorksheetId) || isCustomPaperName(v.title)
+          ? "your last paper on these chapters"
+          : "your last mock"
+        : "your last test on this chapter";
   }
   // The scene: COMPANION-1's OWN rule (companionScoreMoment) over whole percentages — the previous
   // result is the card's printed ▲ (both hosts print one only for an equal paper total, so the

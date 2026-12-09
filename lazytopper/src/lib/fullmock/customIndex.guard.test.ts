@@ -13,6 +13,8 @@ import { FM_BLUEPRINT, buildUnionPool, fullMockChapterWeights, sectionPool, type
 import { CUSTOM_CHAPTERS } from "./customPaper";
 import { CUSTOM_HASH_HEX, canonicalQuestionText, customTextHash, verifiedWrittenIds, type CustomIndexFile } from "./customIndex";
 import committed from "./customIndex.generated.json";
+import { WITHHELD_QUESTION_IDS } from "../../data/canonicalQuestionBank";
+import { bannedSubtopicsFor, foldForCompare } from "../../../../scripts/src/syllabusGuard";
 
 const SUBJECTS: FMSubject[] = ["Maths", "Science"];
 const FILE = resolve(__dirname, "customIndex.generated.json");
@@ -20,6 +22,12 @@ const FILE = resolve(__dirname, "customIndex.generated.json");
 const COVERAGE_FLOOR = 0.9;
 
 const nodeHash = (text: string) => createHash("sha256").update(canonicalQuestionText(text), "utf8").digest("hex").slice(0, CUSTOM_HASH_HEX);
+
+/** A row whose sub-topic the 2026-27 syllabus guard bans (read LIVE from scripts/src/syllabusGuard.ts, never from memory). */
+function bannedSubtopic(subject: FMSubject, subtopic: string | undefined): boolean {
+  const banned = new Set(bannedSubtopicsFor(subject).map(foldForCompare));
+  return typeof subtopic === "string" && banned.has(foldForCompare(subtopic));
+}
 
 function eligibleWritten(subject: FMSubject) {
   const weights = fullMockChapterWeights(subject);
@@ -29,7 +37,7 @@ function eligibleWritten(subject: FMSubject) {
   for (const spec of FM_BLUEPRINT) {
     if (spec.section === "A") continue;
     for (const q of sectionPool(pool, spec.section)) {
-      if (seen.has(q.id)) continue;
+      if (seen.has(q.id) || WITHHELD_QUESTION_IDS.has(q.id) || bannedSubtopic(subject, q.subtopic)) continue;
       seen.add(q.id);
       out.push(q);
     }
@@ -82,6 +90,29 @@ describe("FM-CUSTOM-1 custom-paper index (customIndex.generated.json)", () => {
         expect(h).toMatch(new RegExp(`^[0-9a-f]{${CUSTOM_HASH_HEX}}$`));
       }
       expect(index.rows[subject].length).toBeGreaterThan(500);
+    }
+  });
+
+  it("REVERSE GUARD (review nit 1): every indexed row is STILL eligible - in today's Full Mock pool (same chapter, same marks), not withheld, not a banned sub-topic - else regenerate (pnpm --filter lazytopper run gen:fm-custom-index)", () => {
+    for (const subject of SUBJECTS) {
+      const now = new Map(eligibleWritten(subject).map((q) => [String(q.id), q]));
+      const stale: string[] = [];
+      for (const [id, ch, marks] of index.rows[subject]) {
+        const q = now.get(id);
+        const why = !q
+          ? "not in today's pool (removed, withheld, or no longer a written row)"
+          : WITHHELD_QUESTION_IDS.has(id)
+            ? "withheld"
+            : bannedSubtopic(subject, q.subtopic)
+              ? "banned sub-topic"
+              : index.chapters[subject][ch] !== q.topicSlug
+                ? `chapter moved to ${q.topicSlug}`
+                : marks !== q.marks
+                  ? `marks now ${q.marks}`
+                  : null;
+        if (why) stale.push(`${id}: ${why}`);
+      }
+      expect(stale, `${subject}: indexed rows that are no longer eligible`).toEqual([]);
     }
   });
 

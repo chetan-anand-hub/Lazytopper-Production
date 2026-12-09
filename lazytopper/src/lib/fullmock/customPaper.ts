@@ -125,3 +125,16 @@ export function isCustomPaperRecord(r: { worksheetId?: string | null } | null | 
 export function customPaperLabel(chapterCount: number): string {
   return `Custom: ${chapterCount} chapters`;
 }
+
+/**
+ * FM-CUSTOM-1 (review nit, 9 Dec 2026): a custom paper's NAME has its own counter, so it never reads as the next full-syllabus mock:
+ * "Maths · Custom #2 · 4 chapters". (The record CODE, FM-M-NN, stays the one per-subject sequence every full-mock record shares.)
+ */
+export function customPaperName(subject: CustomSubject, ordinal: number, chapterCount: number): string {
+  return `${subject} · Custom #${Math.max(1, Math.floor(ordinal))} · ${chapterCount} chapters`;
+}
+
+/** Does this paper/record name read as a custom paper's ("… · Custom #2 · 4 chapters")? For copy only (the id is the identity). */
+export function isCustomPaperName(name: string | null | undefined): boolean {
+  return /· Custom #\d+ · \d+ chapters$/.test(String(name ?? ""));
+}

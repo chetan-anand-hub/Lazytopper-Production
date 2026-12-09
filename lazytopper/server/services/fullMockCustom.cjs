@@ -10,8 +10,8 @@
 //                                admission for an entitled caller).
 //   Test Series owner, not       admitted on the pack as EXTRA papers beyond the fixed 180, ONLY IF every check below passes, and
 //   Premium / trial (tier free)  counted by testSeriesChecks' hold -> settle machinery: CUSTOM_CHECKS_PER_PAPER checks per paper and
-//                                at most `customPapersPerWeek()` distinct custom papers per rolling 7 days (OWNER DECISION - a
-//                                conservative default behind env FM_CUSTOM_PACK_PAPERS_PER_WEEK).
+//                                at most `customPapersPerWeek()` distinct custom papers per rolling 7 days (owner ruling 9 Dec
+//                                2026: 3 a week; env FM_CUSTOM_PACK_PAPERS_PER_WEEK can tune it per deploy).
 //   Basic, no pack               the 402, exactly as for any full mock today (a custom id never admits a non-owner).
 //
 // WHAT A CUSTOM PAPER IS (the browser mints it - src/lib/fullmock/customPaper.ts; a parity test pins the two):
@@ -28,6 +28,11 @@
 //   5. its text is the bank's canonical text: sha256(canonicalQuestionText(text)) starts with the indexed 16-hex hash (so a valid id
 //      cannot carry a swapped question).
 // A missing / unreadable / empty index admits nothing (logged), exactly like the Test Series manifest.
+// WITHHELD / REMOVED ROWS: the index is generated from the SERVED pool (withheld rows, banned sub-topics and non-written rows are
+// never in it), and customIndex.guard.test.ts's REVERSE GUARD fails CI the moment an indexed row stops being eligible (withheld,
+// removed, banned sub-topic, chapter or marks changed). Index and bank therefore ship from the same green commit, so a deployed index
+// never names a withheld row. (A request-time text parse of the bank's withheld Set was tried and rejected: the Set is built from
+// spreads of other modules, so a text parse would be incomplete - a false sense of safety.)
 //
 // KILL SWITCH FM_CUSTOM_DISABLED (1 / true / on / yes): no custom paper is recognised here - a pack owner's custom grade falls to the
 // ordinary rules (the 402), byte-for-byte the behaviour before this lane. The client twin is VITE_FM_CUSTOM_DISABLED.
@@ -46,7 +51,7 @@ const WRITTEN_CAPS = Object.freeze({ 2: 5, 3: 6, 5: 4, 4: 3 });
 const MAX_WRITTEN = 18;
 /** Same allowance per paper as a Test Series paper (CHECKS_PER_PAPER) - kept here so the two can be told apart in a review. */
 const CUSTOM_CHECKS_PER_PAPER = 2;
-/** OWNER DECISION (9 Dec 2026, not yet ruled): distinct custom papers a pack-only owner may have checked per rolling 7 days. */
+/** Owner ruling (9 Dec 2026): a Test-Series-only owner may have 3 distinct custom papers checked per rolling 7 days. */
 const DEFAULT_PAPERS_PER_WEEK = 3;
 const WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 /** The server-only map on packEntitlements/{uid}: { <custom paper key>: firstHeldAtMs } (one entry per custom paper started). */

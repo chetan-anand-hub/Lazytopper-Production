@@ -51,7 +51,7 @@ import { buildFullMockSessionRecord } from "../services/sessionRecords";
 import { resetTestSeriesOwnershipForTests } from "../components/testSeries/testSeriesOwnership";
 import { resetOwnedPacksCache } from "../components/packs/useOwnedPacks";
 import { customPaperOfWorksheetId, isCustomPaperRecord } from "../lib/fullmock/customPaper";
-import { isFullyGradedFullPaper } from "../lib/fullmock/boardEstimate";
+import { fullTestScores, isFullyGradedFullPaper } from "../lib/fullmock/boardEstimate";
 import { FM_CSS } from "../components/fullmock/fullMockStyles";
 import { seriesChapterWorksheetId } from "../lib/testSeries/testSeries";
 
@@ -99,7 +99,7 @@ afterEach(() => {
 });
 
 describe.each([360, 1280])("FM-CUSTOM-1 · Full Mock page at %ipx", (width) => {
-  it("two options side by side; Full syllabus is today's paper (unit-marks legend, 'Maths · Mock #2'), no picker", async () => {
+  it("both options are offered (side by side; stacked by CSS below 380px); Full syllabus is today's paper (unit-marks legend, 'Maths · Mock #2'), no picker", async () => {
     setWidth(width);
     mount("/full-mock/10/Maths");
     const modes = await screen.findByTestId("fm-modes", {}, T);
@@ -113,7 +113,7 @@ describe.each([360, 1280])("FM-CUSTOM-1 · Full Mock page at %ipx", (width) => {
     expect(screen.queryByTestId("fm-custom-legend")).toBeNull();
   }, 300000);
 
-  it("Choose chapters: pick 3 Maths chapters -> an 80-mark A-E paper from those chapters only, labelled 'Custom: 3 chapters'; its record carries the label and is kept out of the board trend", async () => {
+  it("Choose chapters: pick 3 Maths chapters -> an 80-mark A-E paper from those chapters only, named 'Maths · Custom #1 · 3 chapters' (its own counter); its record is in the trend (marked), never the estimate", async () => {
     setWidth(width);
     mount("/full-mock/10/Maths");
     fireEvent.click(await screen.findByTestId("fm-mode-custom", {}, T));
@@ -130,7 +130,7 @@ describe.each([360, 1280])("FM-CUSTOM-1 · Full Mock page at %ipx", (width) => {
     expect(build.disabled).toBe(false);
     fireEvent.click(build);
     await waitFor(() => expect(loc.search).toMatch(/ch=[0-9a-c]{3}/), T);
-    await waitFor(() => expect(screen.getByTestId("fm-title").textContent).toBe("Maths · Mock #2 · Custom: 3 chapters"), T);
+    await waitFor(() => expect(screen.getByTestId("fm-title").textContent).toBe("Maths · Custom #1 · 3 chapters"), T);
     const legend = await screen.findByTestId("fm-custom-legend", {}, T);
     expect(legend.textContent).toContain("Custom: 3 chapters");
     for (const name of ["Polynomials", "Triangles", "Statistics"]) expect(legend.textContent).toContain(name);
@@ -149,10 +149,11 @@ describe.each([360, 1280])("FM-CUSTOM-1 · Full Mock page at %ipx", (width) => {
     expect(customPaperOfWorksheetId(paper.worksheetId)?.chapters).toEqual(["polynomials", "triangles", "statistics"]);
     for (const q of paper.questions) expect(["polynomials", "triangles", "statistics"]).toContain(q.topicKey);
     const rec = buildFullMockSessionRecord({ paper, code, subject: "maths", response: { ok: true, results: [], gradedCount: 38, pendingCount: 0, gradedMarksAwarded: 60, gradedMarksTotal: 80 } as never, uid: "student-1" });
-    expect(rec.title).toBe("Maths · Mock #2 · Custom: 3 chapters");
+    expect(rec.title).toBe("Maths · Custom #1 · 3 chapters");
     expect(isCustomPaperRecord(rec)).toBe(true);
     expect(rec.status).toBe("graded");
     expect(isFullyGradedFullPaper(rec)).toBe(false);
+    expect(fullTestScores([...ONE_MOCK, rec], "maths", { includeCustom: true }).map((x) => x.custom ?? null)).toEqual([null, "Custom: 3 chapters"]);
   }, 300000);
 });
 
@@ -168,7 +169,7 @@ describe("FM-CUSTOM-1 · picker details", () => {
     for (const ch of ["electricity", "heredity", "life-processes", "our-environment"]) fireEvent.click(screen.getByTestId(`fm-custom-ch-${ch}`));
     await waitFor(() => expect((screen.getByTestId("fm-custom-build") as HTMLButtonElement).disabled).toBe(false), T);
     fireEvent.click(screen.getByTestId("fm-custom-build"));
-    await waitFor(() => expect(screen.getByTestId("fm-title").textContent).toMatch(/^Science · Mock #\d+ · Custom: 4 chapters$/), T);
+    await waitFor(() => expect(screen.getByTestId("fm-title").textContent).toBe("Science · Custom #1 · 4 chapters"), T);
     // Change chapters reopens the picker with the same four ticked
     fireEvent.click(screen.getByTestId("fm-custom-change"));
     await screen.findByTestId("fm-custom-picker", {}, T);
@@ -188,7 +189,7 @@ describe("FM-CUSTOM-1 · picker details", () => {
     // the one free test is a Test Series paper sitting (seriesAccess.countTestsTaken)
     records.list = [...ONE_MOCK, { ...ONE_MOCK[0], id: "CT-M-RN-01", surface: "chapter-test", worksheetId: seriesChapterWorksheetId("ct-old", "real-numbers", 1), gradedAt: Date.parse("2026-11-25T10:00:00+05:30") }];
     mount("/full-mock/10/Maths?mode=custom&ch=016");
-    await waitFor(() => expect(screen.getByTestId("fm-title").textContent).toContain("Custom: 3 chapters"), T);
+    await waitFor(() => expect(screen.getByTestId("fm-title").textContent).toBe("Maths · Custom #1 · 3 chapters"), T);
     fireEvent.click(screen.getByRole("button", { name: /Start the mock/ }));
     await screen.findByTestId("series-start-wall", {}, T);
     expect(writes.calls.length).toBe(0);

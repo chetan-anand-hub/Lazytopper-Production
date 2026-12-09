@@ -20,17 +20,33 @@ export default function BoardScoreBlock({ view }: { view: BoardScoreView }) {
         <div className="lt-bsb__trend">
           <div className="lt-bsb__h">Your last {trend.points.length} full tests</div>
           <ol className="lt-bsb__chips" aria-label={`Your last ${trend.points.length} full-test scores out of 80, oldest first`}>
-            {trend.points.map((p, i) => (
-              <li
-                key={i}
-                className={i === trend.points.length - 1 ? "lt-bsb__chip lt-bsb__chip--now" : "lt-bsb__chip"}
-                aria-current={i === trend.points.length - 1 ? "true" : undefined}
-              >
-                {formatScoreNumber(p)}
-              </li>
-            ))}
+            {trend.points.map((p, i) => {
+              // FM-CUSTOM-1: a "Choose chapters" paper's chip carries a "C" marker and its label (owner ruling 9 Dec 2026).
+              const custom = trend.custom?.[i] ?? null;
+              const base = i === trend.points.length - 1 ? "lt-bsb__chip lt-bsb__chip--now" : "lt-bsb__chip";
+              return (
+                <li
+                  key={i}
+                  className={custom ? `${base} lt-bsb__chip--custom` : base}
+                  aria-current={i === trend.points.length - 1 ? "true" : undefined}
+                  {...(custom ? { title: custom, "aria-label": `${formatScoreNumber(p)}, ${custom}`, "data-testid": "board-chip-custom" } : {})}
+                >
+                  {formatScoreNumber(p)}
+                  {custom && (
+                    <span className="lt-bsb__chip-c" aria-hidden="true">
+                      C
+                    </span>
+                  )}
+                </li>
+              );
+            })}
           </ol>
           <p className="lt-bsb__chg">{trend.changeLine}</p>
+          {trend.customLegend && (
+            <p className="lt-bsb__legend" data-testid="board-custom-legend">
+              {trend.customLegend}
+            </p>
+          )}
         </div>
       )}
       {estimate && (

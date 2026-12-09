@@ -190,7 +190,7 @@ test('index: a malformed row is dropped (fail closed), a wrong version / missing
   assert.equal(logs.length, 1);
 });
 
-test('FM_CUSTOM_PACK_PAPERS_PER_WEEK: a whole number 0..50, else the conservative default (OWNER DECISION)', () => {
+test('FM_CUSTOM_PACK_PAPERS_PER_WEEK: a whole number 0..50, else the owner-ruled default of 3 a week (9 Dec 2026)', () => {
   assert.equal(C.DEFAULT_PAPERS_PER_WEEK, 3);
   assert.equal(C.customPapersPerWeek({}), 3);
   assert.equal(C.customPapersPerWeek({ FM_CUSTOM_PACK_PAPERS_PER_WEEK: '5' }), 5);

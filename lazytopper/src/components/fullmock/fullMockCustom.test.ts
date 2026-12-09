@@ -10,11 +10,20 @@ import {
   chaptersOfCode,
   customChapterCode,
   customPaperLabel,
+  customPaperName,
+  isCustomPaperName,
   customPaperOfWorksheetId,
   customWorksheetId,
   isCustomPaperRecord,
 } from "../../lib/fullmock/customPaper";
-import { fullTestScores, isFullyGradedFullPaper } from "../../lib/fullmock/boardEstimate";
+import {
+  CUSTOM_ESTIMATE_NOTE,
+  CUSTOM_TREND_LEGEND,
+  buildBoardScoreView,
+  fullTestScores,
+  isFullyGradedCustomPaper,
+  isFullyGradedFullPaper,
+} from "../../lib/fullmock/boardEstimate";
 import { isFocusSetRecord } from "../../lib/testSeries/focusSetFlags";
 import { seriesPaperKeyOfWorksheetId } from "../../lib/testSeries/testSeries";
 
@@ -120,6 +129,76 @@ describe("custom paper identity (customPaper.ts)", () => {
       expect(isCustomPaperRecord({ worksheetId: other })).toBe(false);
     }
     expect(customPaperLabel(4)).toBe("Custom: 4 chapters");
+    expect(customPaperName("Maths", 2, 4)).toBe("Maths · Custom #2 · 4 chapters");
+    expect(isCustomPaperName("Maths · Custom #2 · 4 chapters")).toBe(true);
+    expect(isCustomPaperName("Maths · Mock #2")).toBe(false);
+  });
+});
+
+describe("score trend (owner ruling 9 Dec 2026): custom papers JOIN the trend, marked; the board estimate stays full-syllabus only", () => {
+  const rec = (id: string, worksheetId: string, marksAwarded: number, gradedAt: number) => ({
+    id, worksheetId, surface: "full-mock", subject: "maths", status: "graded", marksAwarded, marksTotal: 80, gradedAt,
+  });
+  const full1 = rec("FM-M-01", "fm-mz1abc-1", 40, 1);
+  const custom = rec("FM-M-02", "fm-cu1-m-016c--mz1abc-2", 70, 2);
+  const full2 = rec("FM-M-03", "fm-mz1abc-3", 50, 3);
+
+  it("fullTestScores: by default exactly as before (custom left out); with includeCustom the custom paper is listed, marked", () => {
+    expect(isFullyGradedFullPaper(custom)).toBe(false);
+    expect(isFullyGradedCustomPaper(custom)).toBe(true);
+    expect(isFullyGradedCustomPaper(full1)).toBe(false);
+    expect(isFullyGradedCustomPaper({ ...custom, status: "partial" })).toBe(false);
+    expect(fullTestScores([custom, full1, full2], "maths").map((x) => x.id)).toEqual(["FM-M-01", "FM-M-03"]);
+    expect(fullTestScores([custom, full1, full2], "maths", { includeCustom: true })).toEqual([
+      { id: "FM-M-01", score: 40, gradedAt: 1 },
+      { id: "FM-M-02", score: 70, gradedAt: 2, custom: "Custom: 4 chapters" },
+      { id: "FM-M-03", score: 50, gradedAt: 3 },
+    ]);
+  });
+
+  it("a full-syllabus scorecard: the trend shows the custom chip marked + the legend; the estimate reads ONLY full-syllabus papers and says so", () => {
+    const scores = fullTestScores([custom, full1, full2], "maths", { includeCustom: true });
+    const v = buildBoardScoreView({ paper: { awarded: 50, total: 80, pendingCount: 0 }, scores })!;
+    expect(v.scoreLine).toBe("You scored 50 / 80 on a full CBSE-pattern paper.");
+    expect(v.trend!.points).toEqual([40, 70, 50]);
+    expect(v.trend!.custom).toEqual([null, "Custom: 4 chapters", null]);
+    expect(v.trend!.customLegend).toBe(CUSTOM_TREND_LEGEND);
+    // estimate from 40 and 50 only (weights 1, 2 -> centre 46.67, spread max(6, 10) = 10)
+    const fullOnly = buildBoardScoreView({ paper: { awarded: 50, total: 80, pendingCount: 0 }, scores: scores.filter((x) => !x.custom) })!;
+    expect(v.estimate!.line).toBe(fullOnly.estimate!.line);
+    expect(v.estimate!.smallPrint).toContain(CUSTOM_ESTIMATE_NOTE);
+    expect(fullOnly.estimate!.smallPrint).not.toContain(CUSTOM_ESTIMATE_NOTE);
+    expect(fullOnly.trend!.custom).toBeUndefined();
+    expect("customLegend" in fullOnly.trend!).toBe(false);
+  });
+
+  it("a custom scorecard: its own score line, in the trend, and no estimate from it - the hint says why", () => {
+    const only = buildBoardScoreView({
+      paper: { awarded: 70, total: 80, pendingCount: 0 },
+      scores: [{ id: "FM-M-02", score: 70, gradedAt: 2, custom: "Custom: 4 chapters" }],
+      customLabel: "Custom: 4 chapters",
+    })!;
+    expect(only.scoreLine).toBe("You scored 70 / 80 on a CBSE-pattern paper of your chosen chapters (Custom: 4 chapters).");
+    expect(only.trend).toBeNull();
+    expect(only.estimate).toBeNull();
+    expect(only.estimateHint).toContain("Take two full-syllabus tests");
+    expect(only.estimateHint).toContain(CUSTOM_ESTIMATE_NOTE);
+    const withOneFull = buildBoardScoreView({
+      paper: { awarded: 70, total: 80, pendingCount: 0 },
+      scores: fullTestScores([full1], "maths", { current: { id: "FM-M-02", score: 70, gradedAt: 9, custom: "Custom: 4 chapters" }, includeCustom: true }),
+      customLabel: "Custom: 4 chapters",
+    })!;
+    expect(withOneFull.trend!.custom).toEqual([null, "Custom: 4 chapters"]);
+    expect(withOneFull.estimate).toBeNull();
+    expect(withOneFull.estimateHint).toContain("Take one more full test");
+  });
+
+  it("with NO custom paper anywhere the view is exactly the old one (no new keys)", () => {
+    const scores = fullTestScores([full1, full2], "maths", { includeCustom: true });
+    expect(scores).toEqual(fullTestScores([full1, full2], "maths"));
+    const v = buildBoardScoreView({ paper: { awarded: 50, total: 80, pendingCount: 0 }, scores })!;
+    expect(v).toEqual(buildBoardScoreView({ paper: { awarded: 50, total: 80, pendingCount: 0 }, scores: fullTestScores([full1, full2], "maths") }));
+    expect(Object.keys(v.trend!)).toEqual(["points", "changeLine"]);
   });
 });
 

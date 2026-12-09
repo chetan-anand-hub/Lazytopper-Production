@@ -193,9 +193,11 @@ import {
   chaptersOfCode,
   customChapterCode,
   customPaperLabel,
+  customPaperName,
   customPaperOfWorksheetId,
   customWorksheetId,
   fmCustomDisabled,
+  isCustomPaperRecord,
 } from "../lib/fullmock/customPaper";
 const FullMockChapterPicker = lazy(() => import("../components/fullmock/FullMockChapterPicker"));
 const loadCustomDraw = () => import("../components/fullmock/customDraw");
@@ -571,7 +573,12 @@ export default function FullMockPage() {
           chapters: customChapters,
           worksheetId,
           code: nomen.code,
-          name: `${nomen.name} · ${customPaperLabel(customChapters.length)}`,
+          // review nit: its own counter ("Maths · Custom #2 · 4 chapters"), never the next full-syllabus "Mock #N".
+          name: customPaperName(
+            subject,
+            records.filter((r) => r.surface === "full-mock" && r.subject === sessionSubject && isCustomPaperRecord(r)).length + 1,
+            customChapters.length,
+          ),
           seed: freshInputs?.seed ?? mintDrawSeed({ owner: servedOwnerId, surface: "full-mock", scope: sessionSubject, attempt: 0 }),
           servedAt: freshInputs?.servedAt,
         }),
@@ -602,7 +609,7 @@ export default function FullMockPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [nomen, bank.ready, subject, grade, drawNonce, seriesActive, customMode]);
   const draw: DrawnFullMock | null = seriesActive ? seriesState?.drawn ?? null : customMode ? customDraw?.drawn ?? null : freshDraw;
-  // FM-CUSTOM-1: a custom paper's name carries its label ("Maths · Mock #4 · Custom: 4 chapters") - on screen and on its record.
+  // FM-CUSTOM-1: a custom paper's name carries its own label ("Maths · Custom #2 · 4 chapters") - on screen and on its record.
   const paperName = customMode && draw?.custom ? draw.paper.name : basePaperName;
 
   // ── Test-taking state ────────────────────────────────────────────────────────
@@ -2005,19 +2012,24 @@ export default function FullMockPage() {
     if (!fullResponse || !activeMock) return null;
     // TS-THEMES-1: a focus set is not a full board paper - no full-paper line, trend or board estimate on its scorecard.
     if (focusSetCodeOfWorksheetId(activeMock.paper.worksheetId)) return null;
-    // FM-CUSTOM-1: a chosen-chapters paper is not a full-syllabus board paper - no board trend or estimate on its scorecard.
-    if (customPaperOfWorksheetId(activeMock.paper.worksheetId)) return null;
+    // FM-CUSTOM-1 (owner ruling 9 Dec 2026): a chosen-chapters paper JOINS the trend, marked "Custom: N chapters", and never the
+    // board estimate (a full-syllabus projection - the card says so). Kill switch off -> exactly as before (custom papers stay out).
+    const customOnCard = !fmCustomDisabled();
+    const custom = customPaperOfWorksheetId(activeMock.paper.worksheetId);
+    if (custom && !customOnCard) return null;
     const current = {
       id: activeMock.code,
       score: fullResponse.gradedMarksAwarded,
       gradedAt: Number.MAX_SAFE_INTEGER, // always the newest point (fullTestScores appends it last)
+      ...(custom ? { custom: customPaperLabel(custom.chapters.length) } : {}),
     };
     // Owner ruling 23 Nov 2026, 19:59 IST: out of the paper's FULL marks; marks not marked yet are listed, never extrapolated.
     const ps = paperMarksScore(fullResponse);
     return buildBoardScoreView({
       paper: { awarded: ps.awarded, total: ps.total, pendingCount: fullResponse.pendingCount, notMarkedMarks: ps.notMarked?.marks ?? 0 },
-      scores: fullTestScores(mockRecords, sessionSubject, { current }),
+      scores: fullTestScores(mockRecords, sessionSubject, { current, includeCustom: customOnCard }),
       estimateDisabled: boardEstimateDisabled(),
+      customLabel: current.custom ?? null,
     });
   }, [fullResponse, activeMock, mockRecords, sessionSubject]);
 
@@ -2106,12 +2118,17 @@ export default function FullMockPage() {
             response: reopen.response,
             awaitingDetail: reopen.awaitingDetail,
             // TS-BOARDSCORE-1 - the board view as of THIS record (papers graded at or before it), so it reads as the live card did.
-            boardScore: focusSetCodeOfWorksheetId(reopen.record.worksheetId) || customPaperOfWorksheetId(reopen.record.worksheetId)
-              ? null // TS-THEMES-1: a re-opened focus set has no board view either (FM-CUSTOM-1: nor a chosen-chapters paper).
+            boardScore: focusSetCodeOfWorksheetId(reopen.record.worksheetId) || (fmCustomDisabled() && customPaperOfWorksheetId(reopen.record.worksheetId))
+              ? null // TS-THEMES-1: a re-opened focus set has no board view either (FM-CUSTOM-1: nor a custom paper with the switch off).
               : buildBoardScoreView({
                   paper: reopenBoardPaper(reopen.record, reopen.response),
-                  scores: fullTestScores(mockRecords, reopen.record.subject, { asOf: { id: reopen.record.id, gradedAt: reopen.record.gradedAt } }),
+                  // FM-CUSTOM-1: custom papers are in the trend (marked), never in the estimate - as on the live card.
+                  scores: fullTestScores(mockRecords, reopen.record.subject, { asOf: { id: reopen.record.id, gradedAt: reopen.record.gradedAt }, includeCustom: !fmCustomDisabled() }),
                   estimateDisabled: boardEstimateDisabled(),
+                  customLabel: (() => {
+                    const c = customPaperOfWorksheetId(reopen.record.worksheetId);
+                    return c ? customPaperLabel(c.chapters.length) : null;
+                  })(),
                 }),
             ...(seriesDownloadAccess && reopenSheetOpen && hasStoredPaperSheet(reopen.response)
               ? { onDownloadGraded: () => void downloadReopenSheet(), downloading: reopenDownloading }

@@ -18,3 +18,7 @@
 .lt-bsb__est-line { margin: 0; font-family: "Fraunces", Georgia, serif; font-size: 17px; font-weight: 700; color: #fff; }
 .lt-bsb__fine { margin: 6px 0 0; font-size: 11.5px; line-height: 1.5; color: #8695ac; }
 .lt-bsb__hint { margin: 12px 0 0; font-size: 12.5px; color: #9fb0c6; }
+/* FM-CUSTOM-1 - a "Choose chapters" paper in the trend: dashed chip + a small "C" marker, explained by the legend line. */
+.lt-bsb__chip--custom { border-style: dashed; }
+.lt-bsb__chip-c { margin-left: 4px; font-size: 10px; font-weight: 800; color: #f5c46b; vertical-align: super; }
+.lt-bsb__legend { margin: 6px 0 0; font-size: 11.5px; color: #8695ac; }

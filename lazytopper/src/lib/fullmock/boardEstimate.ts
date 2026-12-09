@@ -20,7 +20,7 @@
  */
 
 import { isFocusSetRecord } from "../testSeries/focusSetFlags";
-import { isCustomPaperRecord } from "./customPaper";
+import { customPaperLabel, customPaperOfWorksheetId, isCustomPaperRecord } from "./customPaper";
 
 /** The theory paper's total in the CBSE pattern (A 20x1, B 5x2, C 6x3, D 4x5, E 3x4). */
 export const BOARD_THEORY_TOTAL = 80;
@@ -45,6 +45,14 @@ export interface FullTestScore {
   id: string;
   score: number;
   gradedAt: number;
+  /** FM-CUSTOM-1 (owner ruling 9 Dec 2026): present ONLY on a "Choose chapters" paper - its marker in the trend ("Custom: 4 chapters").
+   *  Such a score is shown in the trend, marked, and NEVER used for the board estimate (a full-syllabus projection). */
+  custom?: string;
+}
+
+/** FM-CUSTOM-1 - a fully graded 80-mark "Choose chapters" paper (the same bar as a full paper, but its id is a custom one). */
+export function isFullyGradedCustomPaper(r: FullTestRecordLike): boolean {
+  return isCustomPaperRecord(r) && isFullyGradedFullPaper({ ...r, worksheetId: "" });
 }
 
 /** A saved record counts toward the trend / estimate only as a fully graded 80-mark full-length paper. */
@@ -54,8 +62,8 @@ export function isFullyGradedFullPaper(r: FullTestRecordLike): boolean {
     // TS-THEMES-1: a focus set runs on the Full Mock page (surface "full-mock") but is a short one-type paper, never an 80-mark
     // board paper - it never feeds the trend or the estimate, whatever its marks.
     !isFocusSetRecord(r) &&
-    // FM-CUSTOM-1: a "Choose chapters" paper (`fm-cu1-` id) is an 80-mark paper of SOME chapters - never compared with
-    // full-syllabus papers in the trend or the estimate (it stays in history, activity counts and Mistake Intelligence).
+    // FM-CUSTOM-1: a "Choose chapters" paper (`fm-cu1-` id) is an 80-mark paper of SOME chapters - never a full-syllabus paper, so
+    // it never feeds the board ESTIMATE. It can join the trend, marked as custom (`fullTestScores({ includeCustom })`).
     !isCustomPaperRecord(r) &&
     r.status === "graded" && // "graded" = nothing pending (sessionRecords: pendingCount > 0 -> "partial")
     r.marksTotal === BOARD_THEORY_TOTAL &&
@@ -75,15 +83,26 @@ export function isFullyGradedFullPaper(r: FullTestRecordLike): boolean {
 export function fullTestScores(
   records: ReadonlyArray<FullTestRecordLike>,
   subject: string,
-  opts: { current?: FullTestScore | null; asOf?: { id: string; gradedAt: number } | null } = {},
+  opts: {
+    current?: FullTestScore | null;
+    asOf?: { id: string; gradedAt: number } | null;
+    /** FM-CUSTOM-1: also list fully graded "Choose chapters" papers, each marked `custom` (absent/false = exactly as before). */
+    includeCustom?: boolean;
+  } = {},
 ): FullTestScore[] {
-  const { current, asOf } = opts;
+  const { current, asOf, includeCustom = false } = opts;
   const out: FullTestScore[] = [];
   for (const r of records) {
-    if (r.subject !== subject || !isFullyGradedFullPaper(r)) continue;
+    const custom = includeCustom && isFullyGradedCustomPaper(r);
+    if (r.subject !== subject || !(custom || isFullyGradedFullPaper(r))) continue;
     if (current && r.id === current.id) continue;
     if (asOf && r.id !== asOf.id && r.gradedAt > asOf.gradedAt) continue;
-    out.push({ id: r.id, score: r.marksAwarded, gradedAt: r.gradedAt });
+    if (custom) {
+      const c = customPaperOfWorksheetId(r.worksheetId);
+      out.push({ id: r.id, score: r.marksAwarded, gradedAt: r.gradedAt, custom: customPaperLabel(c ? c.chapters.length : 0) });
+    } else {
+      out.push({ id: r.id, score: r.marksAwarded, gradedAt: r.gradedAt });
+    }
   }
   out.sort((a, b) => a.gradedAt - b.gradedAt || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   if (asOf) {
@@ -142,8 +161,10 @@ function fmt(x: number): string {
 export interface BoardScoreView {
   /** (a) "You scored X / 80 on a full CBSE-pattern paper." - or, with marks not marked yet, "So far: X / 80 · N marks not marked yet". */
   scoreLine: string;
-  /** (b) the last up to 5 scores, oldest -> newest (the last one is this paper); null with fewer than 2. */
-  trend: { points: number[]; changeLine: string } | null;
+  /** (b) the last up to 5 scores, oldest -> newest (the last one is this paper); null with fewer than 2.
+   *  FM-CUSTOM-1: `custom` (present only when a shown point is a "Choose chapters" paper) is its marker per point, null for a
+   *  full-syllabus paper, plus the legend line that says so. */
+  trend: { points: number[]; changeLine: string; custom?: Array<string | null>; customLegend?: string } | null;
   /** (c) the estimate; null with fewer than 2 papers. */
   estimate: { line: string; smallPrint: string } | null;
   /** (c) with exactly 1 paper: "Take one more full test to see your board estimate." */
@@ -151,6 +172,11 @@ export interface BoardScoreView {
 }
 
 export const BOARD_ESTIMATE_HINT = "Take one more full test to see your board estimate.";
+/** FM-CUSTOM-1: the estimate needs full-syllabus papers - said plainly when a custom paper is in view. */
+export const CUSTOM_ESTIMATE_NOTE =
+  "The board estimate uses only your full-syllabus papers: it projects a full-syllabus board score, so chosen-chapter (custom) papers are not counted.";
+export const CUSTOM_ESTIMATE_HINT = "Take two full-syllabus tests to see your board estimate.";
+export const CUSTOM_TREND_LEGEND = "C = a custom paper (chosen chapters)";
 
 export function boardEstimateSmallPrint(n: number): string {
   return (
@@ -170,8 +196,10 @@ export function buildBoardScoreView(input: {
   paper: { awarded: number; total: number; pendingCount: number; notMarkedMarks?: number };
   scores: ReadonlyArray<FullTestScore>;
   estimateDisabled?: boolean;
+  /** FM-CUSTOM-1: the paper on screen is a "Choose chapters" paper - its marker ("Custom: 4 chapters") for the score line. */
+  customLabel?: string | null;
 }): BoardScoreView | null {
-  const { paper, scores, estimateDisabled = false } = input;
+  const { paper, scores, estimateDisabled = false, customLabel = null } = input;
   if (paper.total !== BOARD_THEORY_TOTAL || !Number.isFinite(paper.awarded)) return null;
   const notMarked = Math.max(0, Number(paper.notMarkedMarks) || 0);
   if (notMarked > 0) {
@@ -179,7 +207,9 @@ export function buildBoardScoreView(input: {
     return { scoreLine: `So far: ${fmt(paper.awarded)} / ${BOARD_THEORY_TOTAL} \u00b7 ${m} not marked yet`, trend: null, estimate: null, estimateHint: null };
   }
   if (paper.pendingCount > 0) return null; // pending with no marks unaccounted for: an inconsistent grade, say nothing
-  const scoreLine = `You scored ${fmt(paper.awarded)} / ${BOARD_THEORY_TOTAL} on a full CBSE-pattern paper.`;
+  const scoreLine = customLabel
+    ? `You scored ${fmt(paper.awarded)} / ${BOARD_THEORY_TOTAL} on a CBSE-pattern paper of your chosen chapters (${customLabel}).`
+    : `You scored ${fmt(paper.awarded)} / ${BOARD_THEORY_TOTAL} on a full CBSE-pattern paper.`;
   if (estimateDisabled) return { scoreLine, trend: null, estimate: null, estimateHint: null };
 
   const all = scores.map((s) => s.score);
@@ -201,17 +231,28 @@ export function buildBoardScoreView(input: {
             ? `Level over your last ${BOARD_WINDOW} full tests`
             : "Level with your first full test";
     trend = { points, changeLine };
+    // FM-CUSTOM-1: mark the custom points (only when one is on screen - otherwise the trend is exactly as before).
+    const shown = scores.slice(-BOARD_WINDOW).map((s) => s.custom ?? null);
+    if (shown.some((c) => c !== null)) trend = { ...trend, custom: shown, customLegend: CUSTOM_TREND_LEGEND };
   }
-  const est = boardEstimate(all);
+  // FM-CUSTOM-1 (owner ruling 9 Dec 2026): the ESTIMATE projects a full-syllabus board score, so it reads full-syllabus papers only.
+  // With no custom paper in `scores` this is exactly the old computation.
+  const anyCustom = scores.some((s) => s.custom !== undefined);
+  const full = anyCustom ? scores.filter((s) => s.custom === undefined).map((s) => s.score) : all;
+  const est = boardEstimate(full);
   return {
     scoreLine,
     trend,
     estimate: est
       ? {
           line: `Board estimate (theory): ${est.low}–${est.high} / ${BOARD_THEORY_TOTAL}`,
-          smallPrint: boardEstimateSmallPrint(est.n),
+          smallPrint: anyCustom ? `${boardEstimateSmallPrint(est.n)} ${CUSTOM_ESTIMATE_NOTE}` : boardEstimateSmallPrint(est.n),
         }
       : null,
-    estimateHint: n === 1 ? BOARD_ESTIMATE_HINT : null,
+    estimateHint: !anyCustom
+      ? n === 1 ? BOARD_ESTIMATE_HINT : null
+      : est
+        ? null
+        : `${full.length === 1 ? BOARD_ESTIMATE_HINT : CUSTOM_ESTIMATE_HINT} ${CUSTOM_ESTIMATE_NOTE}`,
   };
 }
