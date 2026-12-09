@@ -2310,6 +2310,8 @@ const DesktopCheckImprovePageInner: React.FC<{
           teacherNote: result.teacherNote,
           objective: result.objective,
           ...v2GradeFields(result),
+          // GRADED-SHEET-V2 — the full worked solution the result already carries prints on the sheet too.
+          ...(result.modelSolution ? { modelSolution: result.modelSolution } : {}),
         },
       ],
       gradedMarksAwarded: singleGraded ? result.marksAwarded : 0,
@@ -2345,6 +2347,7 @@ const DesktopCheckImprovePageInner: React.FC<{
       teacherNote: g.teacherNote,
       objective: g.objective,
       ...v2GradeFields(g),
+      ...(g.modelSolution ? { modelSolution: g.modelSolution } : {}),
     }));
     // PR-2 (B7) — a v2 paper's coaching speaks in MARKS through the one coaching function.
     const pm = paperMarksLost(ws.results);

@@ -73,15 +73,15 @@ describe("MCQ-TYPE-2 · the habit chip copy", () => {
     expect(document.querySelectorAll(".lt-gp__tag")).toHaveLength(0);
   });
 
-  it("★ Check & Improve PDF: a habit line under the question; CONTROL none on a lost mark", () => {
+  it("★ Check & Improve PDF: the habit chip on the question (GRADED-SHEET-V2: the shared question tag); CONTROL none on a lost mark", () => {
     const paint = (q: unknown) => render(
       <CheckImproveGradedPrintDoc code="CI-H" name="Habit" questions={[q as never]} gradedMarksAwarded={1} gradedMarksTotal={1} pendingCount={0} coaching="" />,
     );
     const { unmount } = paint({ ...habitQ(), questionText: "Pick the right option." });
-    expect(document.querySelector(".lt-cigp__habit")?.textContent).toBe(HABIT_TEXT);
+    expect(document.querySelector(".lt-gp__tag--habit")?.textContent).toBe(HABIT_TEXT);
     unmount();
     paint({ ...lostQ(), questionText: "Pick the right option." });
-    expect(document.querySelector(".lt-cigp__habit")).toBeNull();
+    expect(document.querySelector(".lt-gp__tag--habit")).toBeNull();
   });
 
   it("★ DESIGN RULING: a kept-mark habit is never red — calm habit chip, no red box on a 1/1 answer; CONTROL a lost mark stays red", () => {
@@ -144,8 +144,8 @@ describe("MCQ-TYPE-2 · the habit chip copy", () => {
     };
     for (const [file, sel] of [
       ["ResultsScorecard.tsx", ".lt-sc__ga-mtype"],
-      ["../worksheet/WorksheetGradedPrintDoc.tsx", ".lt-gp__tag"],
-      ["../checkimprove/CheckImproveGradedPrintDoc.tsx", ".lt-cigp__habit"],
+      // GRADED-SHEET-V2: both graded print docs draw the ONE shared tag rule.
+      ["GradedSheetParts.tsx", ".lt-gp__tag"],
     ] as const) {
       const r = rule(file, sel);
       expect(r, sel).toMatch(/white-space:\s*normal/);

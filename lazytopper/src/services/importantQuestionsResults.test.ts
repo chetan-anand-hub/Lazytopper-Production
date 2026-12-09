@@ -50,6 +50,14 @@ import { singleCheckToWorksheetResponse } from "./checkImproveGradeService";
 import type { PracticeAttempt } from "./practiceInsights";
 
 const USER = { uid: "stu-1", isLocalSession: false };
+/** AC-SOLUTION-1 — the worked solution /api/check-solution returns on the single path (display only). */
+const MODEL_SOLUTION = {
+  steps: [
+    { description: "Assume", working: "Let √2 = p/q in lowest terms.", marks: 1 },
+    { description: "Contradiction", working: "Then p and q are both even, which contradicts lowest terms.", marks: 2 },
+  ],
+  totalMarks: 3,
+};
 
 function graded(awarded: number, total = 3, note = "ok"): CheckSolutionResponse {
   return {
@@ -228,8 +236,33 @@ describe("LOCK-STEP: iqCheckToResponse is the Answer Checker single-check adapte
     { ...graded(0), answerMismatch: true } as unknown as CheckSolutionResponse,
     { ...graded(2), marksLostByType: { conceptual: 1, calculation: 0, silly: 0, presentation: 0 } } as unknown as CheckSolutionResponse,
     { ok: true, totalMarks: 2, marksAwarded: 1 } as unknown as CheckSolutionResponse,
+    { ...graded(1), modelSolution: MODEL_SOLUTION } as unknown as CheckSolutionResponse,
   ];
   it("every case matches singleCheckToWorksheetResponse exactly", () => {
     for (const c of cases) expect(iqCheckToResponse(c)).toEqual(singleCheckToWorksheetResponse(c));
+  });
+});
+
+// GRADED-SHEET-V2 (owner 9 Dec 21:18) — re-review blocker: the check's worked solution must survive the save, so the
+// "My results" graded sheet prints it. Real path: persistIqCheck → the saved record → storedCheckImprovePrintProps → the sheet.
+describe("GRADED-SHEET-V2 · the worked solution reaches the Important Questions graded sheet", () => {
+  it("★ persisted → re-opened → printed under 'Model solution — learn this' with its step marks", async () => {
+    const { createElement } = await import("react");
+    const { render, cleanup } = await import("@testing-library/react");
+    const { storedCheckImprovePrintProps, CheckImproveGradedPrintDoc } = await import("../components/checkimprove/CheckImproveGradedPrintDoc");
+    expect(persistIqCheck(USER, base({ result: { ...graded(1), modelSolution: MODEL_SOLUTION } as unknown as CheckSolutionResponse }))).toBe("recorded");
+    const rec = loadLocalIqChecks("stu-1")[0];
+    expect((rec.response.results[0] as { modelSolution?: unknown }).modelSolution).toEqual(MODEL_SOLUTION);
+    const props = storedCheckImprovePrintProps({ code: rec.id, name: "Real Numbers · Important question", response: rec.response, questionTexts: [rec.questionText], productLabel: "Important Questions", showCode: false })!;
+    const { container } = render(createElement(CheckImproveGradedPrintDoc, props));
+    const box = container.querySelector('[data-testid="gp-model-solution"]')!;
+    expect(box.querySelector(".lt-gp__blk")!.textContent).toBe("Model solution — learn this");
+    expect([...box.querySelectorAll(".lt-gp__solmk")].map((e) => e.textContent)).toEqual(["[1 mark]", "[2 marks]"]);
+    cleanup();
+  });
+
+  it("CONTROL: a check returned without a solution saves none and the sheet prints none (nothing invented)", () => {
+    persistIqCheck(USER, base());
+    expect("modelSolution" in loadLocalIqChecks("stu-1")[0].response.results[0]).toBe(false);
   });
 });

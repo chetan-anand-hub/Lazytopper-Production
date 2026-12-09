@@ -82,8 +82,60 @@ describe("collectPrintAtoms: where a page may not be cut", () => {
 
   it("CONTROL: a document with none of the print classes has no atoms (cut exactly as before)", () => {
     const host = document.createElement("div");
-    host.innerHTML = '<div class="lt-cigp__qtext">graded sheet text</div>';
+    host.innerHTML = '<div class="lt-other__qtext">some text</div>';
     box(host, 0, 500);
     expect(collectPrintAtoms(host)).toEqual([]);
+  });
+
+  // GRADED-SHEET-V2 — the graded sheets had NO text atoms, so a page cut could run through a line (the clipped words at the
+  // foot of a long Full Mock sheet). Every line-sized unit of the shared design is now an atom, and a question header keeps
+  // its first line with it.
+  it("★ a graded sheet's units are atoms: question header (glued to its first line), option, step row, model line, note", () => {
+    const host = document.createElement("div");
+    host.innerHTML =
+      '<div class="lt-gp__q" data-q="1"><div class="lt-gp__qhead">Question 1</div>' +
+      '<div class="lt-gp__qbox"><div class="lt-gp__qtext">Q text</div><ol class="lt-gp__opts"><li class="lt-gp__opt">(a) x</li></ol></div>' +
+      '<div class="lt-gp__steps"><div class="lt-gp__srow">Step 1</div></div>' +
+      '<div class="lt-gp__model"><div class="lt-gp__blk">Model answer</div><div class="lt-gp__step">m</div><div class="lt-gp__final">Answer</div></div>' +
+      '<div class="lt-gp__note">Teacher note</div></div>';
+    box(host, 0, 900);
+    box(host.querySelector(".lt-gp__qhead")!, 10, 30);
+    box(host.querySelector(".lt-gp__qtext")!, 35, 60);
+    box(host.querySelector(".lt-gp__opt")!, 62, 80);
+    box(host.querySelector(".lt-gp__srow")!, 90, 150);
+    box(host.querySelector(".lt-gp__blk")!, 160, 175);
+    box(host.querySelector(".lt-gp__step")!, 176, 190);
+    box(host.querySelector(".lt-gp__final")!, 191, 205);
+    box(host.querySelector(".lt-gp__note")!, 210, 240);
+    const atoms = collectPrintAtoms(host);
+    for (const a of [[10, 30], [35, 60], [62, 80], [90, 150], [160, 175], [176, 190], [191, 205], [210, 240]]) {
+      expect(atoms).toContainEqual({ top: a[0], bottom: a[1] });
+    }
+    expect(atoms).toContainEqual({ top: 10, bottom: 60 }); // the header never sits alone at a page foot
+  });
+
+  it("★ review (#2003): labels keep their first line, a pending header keeps its note, a shaded box never leaves a padding sliver", () => {
+    const host = document.createElement("div");
+    host.innerHTML =
+      '<div class="lt-gp__sec"><div class="lt-gp__blk lt-gp__seclbl">Marks by section</div><table><thead><tr class="lt-gp__secrow"></tr></thead><tbody><tr class="lt-gp__secrow"></tr></tbody></table></div>' +
+      '<div class="lt-gp__model"><div class="lt-gp__blk">Model answer</div><div class="lt-gp__step">s</div></div>' +
+      '<div class="lt-gp__q lt-gp__q--pending"><div class="lt-gp__qhead">Q3</div><div class="lt-gp__qbox"><div class="lt-gp__qtext">t</div></div><div class="lt-gp__pendnote">n</div></div>';
+    box(host, 0, 900);
+    box(host.querySelector(".lt-gp__seclbl")!, 0, 10);
+    box(host.querySelector("tbody .lt-gp__secrow")!, 30, 40);
+    box(host.querySelector("thead .lt-gp__secrow")!, 12, 28);
+    box(host.querySelector(".lt-gp__model")!, 100, 160);
+    box(host.querySelector(".lt-gp__model .lt-gp__blk")!, 107, 120);
+    box(host.querySelector(".lt-gp__model .lt-gp__step")!, 121, 150);
+    box(host.querySelector(".lt-gp__qhead")!, 200, 220);
+    box(host.querySelector(".lt-gp__qbox")!, 222, 260);
+    box(host.querySelector(".lt-gp__qtext")!, 228, 254);
+    box(host.querySelector(".lt-gp__pendnote")!, 262, 280);
+    const atoms = collectPrintAtoms(host);
+    expect(atoms).toContainEqual({ top: 0, bottom: 40 }); // "Marks by section" + its first row
+    expect(atoms).toContainEqual({ top: 107, bottom: 150 }); // the model label + its first line
+    expect(atoms).toContainEqual({ top: 100, bottom: 120 }); // the box's top padding + its first child
+    expect(atoms).toContainEqual({ top: 121, bottom: 160 }); // its last line + its bottom padding
+    expect(atoms).toContainEqual({ top: 200, bottom: 280 }); // a pending header + its note
   });
 });

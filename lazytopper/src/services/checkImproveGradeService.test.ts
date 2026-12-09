@@ -97,6 +97,12 @@ describe("singleCheckToWorksheetResponse — the inverse of multiQuestionToCsr",
     expect(r.results[0].marksAwarded).toBe(2);
     expect(r.results[0].mistakeSummary).toEqual({ conceptual: 1, calculation: 0, silly: 0, presentation: 0 });
   });
+
+  it("GRADED-SHEET-V2 — keeps the check's worked solution (display only), so a re-opened Answer Checker sheet prints it; none -> none", () => {
+    const modelSolution = { steps: [{ description: "Formula", working: "a = b", marks: 1 }], totalMarks: 1 };
+    expect(singleCheckToWorksheetResponse(csr({ modelSolution } as Partial<CheckSolutionResponse>)).results[0].modelSolution).toEqual(modelSolution);
+    expect("modelSolution" in singleCheckToWorksheetResponse(csr()).results[0]).toBe(false);
+  });
 });
 
 describe("persistCheckImproveSession — honest persist gates", () => {

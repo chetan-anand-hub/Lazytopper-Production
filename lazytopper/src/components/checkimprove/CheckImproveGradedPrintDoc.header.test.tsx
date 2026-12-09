@@ -20,17 +20,21 @@ const BASE: CheckImproveGradedPrintDocProps = {
 describe("CheckImproveGradedPrintDoc header", () => {
   it("Important Questions: its own tag, no internal id", () => {
     const { container } = render(<CheckImproveGradedPrintDoc {...BASE} productLabel="Important Questions" showCode={false} />);
-    const head = container.querySelector(".lt-cigp__head")!.textContent ?? "";
+    const head = container.querySelector(".lt-gp__head")!.textContent ?? "";
     expect(head).toContain("CBSE · CLASS 10 · IMPORTANT QUESTIONS");
-    expect(head).toContain("Real Numbers · Important question");
-    expect(head).toContain("Important Questions · 2 marks");
+    // GRADED-SHEET-V2 (design 9 + re-review): the product (singular too) is named once, in the tag line.
+    expect(head).toContain("Real Numbers");
+    expect(head).not.toContain("Important question");
+    // GRADED-SHEET-V2 (design 9): the product is named once — in the tag line — so the meta line reads "2 marks".
+    expect(head).toContain("2 marks");
+    expect(head.match(/important questions/gi)).toHaveLength(1);
     expect(head).not.toContain("IQ-M-FA5F453F");
     expect(head).not.toContain("ANSWER CHECKER");
   });
 
   it("CONTROL - the Answer Checker's header is unchanged (tag + code line)", () => {
     const { container } = render(<CheckImproveGradedPrintDoc {...BASE} code="CI-M-REAL-01" metaLine="Answer Checker · 2 marks" />);
-    const head = container.querySelector(".lt-cigp__head")!.textContent ?? "";
+    const head = container.querySelector(".lt-gp__head")!.textContent ?? "";
     expect(head).toContain("CBSE · CLASS 10 · ANSWER CHECKER");
     expect(head).toContain("CI-M-REAL-01");
   });

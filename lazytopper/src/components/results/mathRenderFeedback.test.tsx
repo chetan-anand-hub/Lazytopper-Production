@@ -147,21 +147,21 @@ function paintWs(r: WorksheetQuestionGrade) {
 describe("WorksheetGradedPrintDoc — teacherNote (with steps, and the no-steps fallback)", () => {
   it("renders maths in the examiner note beside annotated steps", () => {
     const { container } = paintWs({ qNumber: 1, couldNotRead: false, totalMarks: 3, marksAwarded: 2, teacherNote: NOTE, annotatedSteps: [wsStep] as never });
-    expectRendered(container.querySelector(".lt-gp__fb"));
+    expectRendered(container.querySelector(".lt-gp__notet"));
   });
 
   it("renders maths in the no-steps fallback note", () => {
     const { container } = paintWs({ qNumber: 1, couldNotRead: false, totalMarks: 3, marksAwarded: 2, teacherNote: NOTE });
-    expectRendered(container.querySelector(".lt-gp__fb"));
+    expectRendered(container.querySelector(".lt-gp__notet"));
   });
 
   it("CONTROL — prose note unchanged; no note ⇒ the fixed fallback sentence, unchanged", () => {
     const a = paintWs({ qNumber: 1, couldNotRead: false, totalMarks: 3, marksAwarded: 2, teacherNote: PROSE });
-    expectPlain(a.container.querySelector(".lt-gp__fb"), PROSE);
-    expect(a.container.querySelector(".lt-gp__fb")!.textContent).toBe(PROSE);
+    expectPlain(a.container.querySelector(".lt-gp__notet"), PROSE);
+    expect(a.container.querySelector(".lt-gp__notet")!.textContent).toBe(PROSE);
     a.unmount();
     const b = paintWs({ qNumber: 1, couldNotRead: false, totalMarks: 3, marksAwarded: 2 });
-    expect(b.container.querySelector(".lt-gp__fb")!.textContent).toBe("Graded against the marking scheme.");
+    expect(b.container.querySelector(".lt-gp__notet")!.textContent).toBe("Graded against the marking scheme.");
   });
 });
 
@@ -183,15 +183,15 @@ function paintCi(teacherNote: string | undefined) {
 describe("CheckImproveGradedPrintDoc — teacherNote", () => {
   it("renders maths in the examiner note", () => {
     const { container } = paintCi(NOTE);
-    expectRendered(container.querySelector(".lt-cigp__notet"));
+    expectRendered(container.querySelector(".lt-gp__notet"));
   });
 
   it("CONTROL — prose unchanged; no note ⇒ no note block", () => {
     const a = paintCi(PROSE);
-    expectPlain(a.container.querySelector(".lt-cigp__notet"), PROSE);
-    expect(a.container.querySelector(".lt-cigp__notet")!.textContent).toBe(PROSE);
+    expectPlain(a.container.querySelector(".lt-gp__notet"), PROSE);
+    expect(a.container.querySelector(".lt-gp__notet")!.textContent).toBe(PROSE);
     a.unmount();
     const b = paintCi(undefined);
-    expect(b.container.querySelector(".lt-cigp__note")).toBeNull();
+    expect(b.container.querySelector(".lt-gp__note")).toBeNull();
   });
 });

@@ -182,6 +182,14 @@ import { computeMiCardSummary } from "../components/desktop/MistakeIntelCard";
 import type { PersistedWorksheet } from "./worksheetSessionStore";
 import type { WorksheetGradeResponse } from "../ai/aiClient";
 
+/** GRADED-SHEET-V2 (design 3): a graded-sheet group chip also names its step types in a sub-span; the group text the
+ *  scorecard must match is the chip without it. */
+const chipGroupText = (e: Element): string | null => {
+  const c = e.cloneNode(true) as Element;
+  c.querySelectorAll(".lt-gp__chipsub").forEach((n) => n.remove());
+  return c.textContent;
+};
+
 /* ── fixtures ───────────────────────────────────────────────────────────────── */
 type Any = any; // eslint-disable-line @typescript-eslint/no-explicit-any
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -383,7 +391,7 @@ describe("G3 · Check & Improve, whole paper (rendered)", () => {
 
     // ── wording: no legacy label anywhere on the page (scorecard + graded view)
     fireEvent.click(screen.getByRole("button", { name: "Read on screen" }));
-    await waitFor(() => expect(document.querySelector(".lt-cigp")).not.toBeNull());
+    await waitFor(() => expect(document.querySelector(".lt-gp--ci")).not.toBeNull());
     const text = bodyText();
     check(S, "wording.noLegacyLabel", !LEGACY.test(text), (text.match(LEGACY) ?? [""])[0]);
 
@@ -392,14 +400,14 @@ describe("G3 · Check & Improve, whole paper (rendered)", () => {
     const g = groupsOf(shown);
     const subs = Array.from(document.querySelectorAll(".lt-sc__gsub")).map((e) => e.textContent);
     check(S, "scorecard.groups=owner", JSON.stringify(subs) === JSON.stringify(GROUP_ORDER.map((k) => `${GROUP_LABEL[k]} · ${unit(g[k])}`)), JSON.stringify(subs));
-    const pdfChips = Array.from(document.querySelectorAll(".lt-cigp__chip[data-group]")).map((e) => e.textContent);
+    const pdfChips = Array.from(document.querySelectorAll(".lt-gp__chip[data-group]")).map(chipGroupText);
     check(S, "pdf.chips=scorecard.groups", JSON.stringify(pdfChips) === JSON.stringify(GROUP_ORDER.filter((k) => g[k] > 0).map((k) => `${GROUP_LABEL[k]} · ${unit(g[k])}`)), JSON.stringify(pdfChips));
 
     // ── not attempted: every "missing" step reads Not attempted, none carries "−N"
     const missing = fs.reduce((s, f) => s + f.missingSteps, 0);
-    const naBadges = Array.from(document.querySelectorAll(".lt-cigp__stbadge--na")).filter((e) => e.textContent === "Not attempted");
+    const naBadges = Array.from(document.querySelectorAll(".lt-gp__stbadge--na")).filter((e) => e.textContent === "Not attempted");
     check(S, "pdf.notAttemptedState", naBadges.length === missing, `badges ${naBadges.length} vs missing steps ${missing}`);
-    const naWithDeduction = naBadges.filter((b) => (b.closest(".lt-cigp__stephead")?.textContent || "").includes("−"));
+    const naWithDeduction = naBadges.filter((b) => (b.closest(".lt-gp__stphead")?.textContent || "").includes("−"));
     check(S, "pdf.notAttempted.noDeduction", naWithDeduction.length === 0, `${naWithDeduction.length} carry −N`);
 
     // ── per-question chapter: each MI entry under ITS OWN chapter (GA-16)
@@ -421,7 +429,7 @@ describe("G3 · Check & Improve, whole paper (rendered)", () => {
     check(S, "record.fourType=shown", TYPES.every((t) => (rec.fourType?.[t] ?? 0) === shown[t]), JSON.stringify(rec.fourType));
     // ── coaching true to marks
     const lost = fs.reduce((s, f) => s + f.lost, 0);
-    const coaching = document.querySelector(".lt-cigp__coach")?.textContent || "";
+    const coaching = document.querySelector(".lt-gp__coach")?.textContent || "";
     check(S, "pdf.coachingTrueToMarks", !(lost > 0 && /clean (work|sheet)|full marks/i.test(coaching)), coaching.slice(0, 120));
     // ── a mixed paper is titled with its real mix, never the first question's chapter
     const subjects = new Set(Object.values(fx.trueSubjects ?? {}));
@@ -515,17 +523,17 @@ describe("G3 · Check & Improve, single question (rendered)", () => {
     // B1 — the grader was sent the QUESTION, never the chapter name
     check(S, "b1.questionSent", H.checkSolutionImage.mock.calls[0][0].question === fx.request.question, String(H.checkSolutionImage.mock.calls[0][0].question).slice(0, 60));
     fireEvent.click(screen.getAllByRole("button", { name: "Read on screen" })[0]);
-    await waitFor(() => expect(document.querySelector(".lt-cigp")).not.toBeNull());
+    await waitFor(() => expect(document.querySelector(".lt-gp--ci")).not.toBeNull());
     const text = bodyText();
     check(S, "wording.noLegacyLabel", !LEGACY.test(text), (text.match(LEGACY) ?? [""])[0]);
     // no type on full marks — the summary card, the PDF chips and MI all silent
-    const typeChips = document.querySelectorAll(".lt-cigp__chip[data-group]").length;
+    const typeChips = document.querySelectorAll(".lt-gp__chip[data-group]").length;
     check(S, "noTypeOnFullMarks", f.lost > 0 || (typeChips === 0 && miEntries().length === 0), `chips ${typeChips}, mi ${miEntries().length}`);
     // not attempted where today's data marks it
-    const na = Array.from(document.querySelectorAll(".lt-cigp__stbadge--na")).length;
+    const na = Array.from(document.querySelectorAll(".lt-gp__stbadge--na")).length;
     check(S, "pdf.notAttemptedState", na === f.missingSteps, `${na} vs ${f.missingSteps}`);
     // coaching
-    const coaching = document.querySelector(".lt-cigp__coach")?.textContent || "";
+    const coaching = document.querySelector(".lt-gp__coach")?.textContent || "";
     check(S, "pdf.coachingTrueToMarks", !(f.lost > 0 && /clean (work|sheet)|full marks/i.test(coaching)), coaching.slice(0, 120));
     // MI = shown = record
     const rec = records()[0];
@@ -675,7 +683,7 @@ describe("G3 · Worksheet and Chapter Test (real grade services)", () => {
     await waitFor(() => expect(records().length).toBeGreaterThan(0));
     check(S, "record.fourType=shown", TYPES.every((t) => (records()[0].fourType?.[t] ?? 0) === shown[t]), JSON.stringify(records()[0].fourType));
     const html = render(createElement(WorksheetGradedPrintDoc as Any, { ws, response: first.response, name: "G3", code: "WS-G3", coaching: "" }));
-    const chips = Array.from(html.container.querySelectorAll(".lt-gp__chip[data-group]")).map((e) => e.textContent);
+    const chips = Array.from(html.container.querySelectorAll(".lt-gp__chip[data-group]")).map(chipGroupText);
     const g = groupsOf(shown);
     check(S, "pdf.chips=scorecard.groups", JSON.stringify(chips) === JSON.stringify(GROUP_ORDER.filter((k) => g[k] > 0).map((k) => `${GROUP_LABEL[k]} · ${unit(g[k])}`)), JSON.stringify(chips));
     check(S, "wording.noLegacyLabel", !LEGACY.test(html.container.textContent || ""), "");

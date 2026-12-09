@@ -153,8 +153,12 @@ describe("QP-GRADED-SHEET-1 · the shared print doc renders the QP sheet", () =>
     expect(screen.getByText("Question 3 text")).toBeInTheDocument();
     // Q4 was not attempted: never on the sheet, never a 0.
     expect(screen.queryByText("Question 4 text")).toBeNull();
+    // GRADED-SHEET-V2 — the stored pick names its option letter, and the option list marks it "your choice".
     const picks = screen.getAllByTestId("gp-picked").map((p) => p.textContent);
-    expect(picks).toEqual(["Your answer: q1-b", "Your answer: q2-a"]);
+    expect(picks).toEqual(["Your answer: “(b)”", "Your answer: “(a)”"]);
+    const chosen = [...container.querySelectorAll('[data-testid="gp-option-chosen"]')].map((e) => e.closest("li")?.getAttribute("data-option"));
+    expect(chosen).toEqual(["b", "a"]);
+    expect(container.querySelector('.lt-gp__q[data-q="1"]')!.textContent).toContain("q1-b ← your choice");
     expect(container.textContent).toContain("Not correct");
     expect(container.textContent).toContain("2 squared is 4.");
     expect(container.textContent).toContain(UNTYPED_MARKS_LABEL);

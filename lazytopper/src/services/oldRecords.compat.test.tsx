@@ -254,7 +254,7 @@ describe("G5 · every stored record version renders on every surface, with no in
         />,
       );
       const wsDoc = render(<WorksheetGradedPrintDoc ws={ws} response={response} name="Old" code="WS-OLD" coaching="" />);
-      for (const [c, chipsId] of [[ci.container, "cigp-marks-chips"], [wsDoc.container, "gp-marks-chips"]] as const) {
+      for (const [c, chipsId] of [[ci.container, "gp-marks-chips"], [wsDoc.container, "gp-marks-chips"]] as const) {
         const text = c.textContent || "";
         if (MARKS_PAYLOADS.has(pv)) {
           // v2: the header chips are MARKS and sum to the graded loss; the crossed-out work and
