@@ -93,6 +93,59 @@ import { useSubscription } from "../../hooks/useSubscription";
 import { isPaidPremium } from "../../services/subscriptionService";
 import { useScrollTopOnChange } from "../../hooks/useScrollTopOnRouteChange";
 
+// SESSIONS-PICKER-1 - a VERBATIM copy of SESSIONS_BTN_CSS (components/results/sessionsButtonStyle.ts),
+// pinned byte-for-byte by sessionsButtonStyle.test.tsx. Copied, not imported: a module shared by
+// several route chunks becomes its own chunk, whose name lands in the entry's preload map (PERF-3).
+const SESSIONS_BTN = "lt-sesbtn";
+const SESSIONS_BTN_CSS = `
+.lt-sesbtn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; padding: 10px 15px 10px 13px; margin: 0 0 4px;
+  border: 1px solid hsl(156, 68%, 21%); border-radius: 13px;
+  background: linear-gradient(180deg, hsl(151, 56%, 37%) 0%, hsl(154, 64%, 29%) 100%);
+  color: #fff; font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13.5px; font-weight: 700; line-height: 1.1; letter-spacing: 0.005em; white-space: nowrap;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.18); cursor: pointer;
+  -webkit-tap-highlight-color: transparent; user-select: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 4px 0 hsl(157, 70%, 18%),
+    0 7px 14px rgba(14, 48, 34, 0.28);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+.lt-sesbtn::before {
+  content: ""; flex: none; width: 16px; height: 16px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 3-6.7L3 8'/%3E%3Cpath d='M3 3v5h5'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.lt-sesbtn:hover {
+  filter: brightness(1.07); transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 5px 0 hsl(157, 70%, 18%),
+    0 10px 18px rgba(14, 48, 34, 0.3);
+}
+.lt-sesbtn:active {
+  filter: none; transform: translateY(4px);
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.22),
+    0 0 0 hsl(157, 70%, 18%),
+    0 2px 4px rgba(14, 48, 34, 0.22);
+}
+.lt-sesbtn:focus { outline: none; }
+.lt-sesbtn:focus-visible { outline: 3px solid hsl(222, 52%, 20%); outline-offset: 3px; }
+.lt-sesbtn .lt-sesbtn__cnt { color: rgba(255, 255, 255, 0.9); font-weight: 600; }
+.lt-sesbtn .lt-sesbtn__await {
+  font-size: 11px; font-weight: 800; color: hsl(222, 58%, 26%); background: #fff;
+  padding: 3px 7px; border-radius: 7px; text-shadow: none; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+}
+.lt-sesbtn .lt-sesbtn__caret { color: rgba(255, 255, 255, 0.9); font-size: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  .lt-sesbtn { transition: none; }
+  .lt-sesbtn:hover, .lt-sesbtn:active { transform: none; }
+}
+`;
+
 /**
  * WorksheetGenerator — the ONE responsive worksheet builder. Redesigned to the
  * LOCKED "A · Smart default" prototype (LazyTopper_WorksheetFlow_endtoend_prototype_
@@ -262,6 +315,8 @@ function parseEntryContext(search: string): EntryContext {
 
 /** WS-AWAIT-1 — the deep link that opens a pending worksheet's upload. */
 export const UPLOAD_PARAM = "upload";
+/** SESSIONS-PICKER-1: `?history=1` opens "Your worksheets" on arrival (the Practice hub's picker). */
+export const HISTORY_PARAM = "history";
 /** The reminder's link: this page (with its subject + scope, which the builder needs) plus `upload=<code>`. */
 export function uploadReminderPath(pathname: string, search: string, code: string): string {
   const sp = new URLSearchParams(search);
@@ -1118,6 +1173,22 @@ function WorksheetGeneratorInner() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [uploadParam, authLoading, reviewUid]);
 
+  // ── SESSIONS-PICKER-1 — `?history=1` opens "Your worksheets" once on arrival (the Practice hub's
+  // "Your sessions" picker). Signed-in only (a signed-out visit keeps the link through login);
+  // consumed once and stripped with `replace`. Opens the list only - never grades or records.
+  const historyParam = new URLSearchParams(location.search).get(HISTORY_PARAM) === "1";
+  const historyConsumedRef = useRef(false);
+  useEffect(() => {
+    if (!historyParam || authLoading || !reviewUid || historyConsumedRef.current) return;
+    historyConsumedRef.current = true;
+    const sp = new URLSearchParams(location.search);
+    sp.delete(HISTORY_PARAM);
+    const rest = sp.toString();
+    navigate({ pathname: location.pathname, search: rest ? `?${rest}` : "" }, { replace: true, state: location.state });
+    openHistory(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [historyParam, authLoading, reviewUid]);
+
   // WS-AWAIT-1 - a paper on the ready screen holds a code no OTHER worksheet of this student holds,
   // frozen BEFORE anything is printed or graded. A paper opened with a colliding code (minted before
   // this fix) is re-coded here, so an upload can never grade into, overwrite or merge an old record.
@@ -1177,11 +1248,11 @@ function WorksheetGeneratorInner() {
 
   // The header history control renders across build + preview (shared chrome).
   const historyControl = (
-    <button type="button" className="lt-ws__histbtn" onClick={() => openHistory(false)}>
+    <button type="button" className={`lt-ws__histbtn ${SESSIONS_BTN}`} data-testid="ws-history-button" onClick={() => openHistory(false)}>
       <span className="lt-ws__histmain">Your worksheets</span>
-      <span className="lt-ws__histcnt">· {records.length}</span>
-      {pending.length > 0 && <span className="lt-ws__histawait">{pending.length} awaiting</span>}
-      <span className="lt-ws__histcaret" aria-hidden="true">⌄</span>
+      <span className="lt-ws__histcnt lt-sesbtn__cnt">· {records.length}</span>
+      {pending.length > 0 && <span className="lt-ws__histawait lt-sesbtn__await">{pending.length} awaiting</span>}
+      <span className="lt-ws__histcaret lt-sesbtn__caret" aria-hidden="true">⌄</span>
     </button>
   );
 
@@ -1819,20 +1890,9 @@ const WS_CSS = `
 .lt-ws__title { font-family: var(--ws-fd); font-size: 25px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.01em; }
 .lt-ws__lead { font-size: 13.5px; color: var(--ws-muted); margin: 0; max-width: 560px; line-height: 1.55; }
 
-/* Header history control (FIX B) */
-.lt-ws__histbtn {
-  flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px;
-  background: var(--ws-surface); border: 1px solid var(--ws-line); border-radius: 12px;
-  padding: 9px 13px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--ws-fg);
-  font-family: var(--ws-fb); box-shadow: 0 1px 3px rgba(21, 35, 58, 0.05);
-}
-.lt-ws__histbtn:hover { border-color: var(--ws-green); }
-.lt-ws__histcnt { color: var(--ws-hint); font-weight: 500; }
-.lt-ws__histawait {
-  font-size: 10.5px; font-weight: 700; color: var(--ws-blue);
-  background: hsl(222, 70%, 96%); padding: 3px 7px; border-radius: 6px;
-}
-.lt-ws__histcaret { color: var(--ws-hint); font-size: 11px; }
+/* Header history control (FIX B) - SESSIONS-PICKER-1: the shared raised green key; placement only here. */
+.lt-ws__histbtn { flex-shrink: 0; }
+${SESSIONS_BTN_CSS}
 
 /* ── Smart-default hero ─────────────────────────────────────────────────── */
 .lt-ws__hero {
