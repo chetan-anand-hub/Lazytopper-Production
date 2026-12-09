@@ -77,6 +77,7 @@ export default function FullMockHistoryPanel({
   pendingOnly = false,
   inProgress,
   latestWeakLine,
+  latestWeakFor,
   onResume,
   onOpen,
   onUpload,
@@ -93,6 +94,9 @@ export default function FullMockHistoryPanel({
   /** Honest weakest-chapter line for the latest completed mock, derived by the
    *  host from its stored per-question payload; null → silent. */
   latestWeakLine?: string | null;
+  /** REVEAL-SUBJECT-1 — the id of the record `latestWeakLine` was derived from. When given, the line shows on THAT card only
+   *  (the subject tabs each have their own "Last completed": a Maths mock's weakest chapter never sits on a Science card). */
+  latestWeakFor?: string | null;
   onResume?: () => void;
   onOpen: (record: SessionRecord) => void;
   /** Deep-link a pending card to its upload (same-device; the host handles the
@@ -237,6 +241,7 @@ export default function FullMockHistoryPanel({
               const graded = isGradedPaperRecord(r);
               const notAllGraded = r.status === "partial" && graded;
               const latest = graded && r.id === latestCompletedId;
+              const weakLine = latest && latestWeakLine && (latestWeakFor == null || latestWeakFor === r.id) ? latestWeakLine : null;
               const delta = graded ? deltaVsPrevious(r, ordered) : null;
               const cls =
                 "lt-ct__hcard" +
@@ -272,9 +277,9 @@ export default function FullMockHistoryPanel({
                     <>
                       <DotStrip record={r} />
                       {notAllGraded && <div className="lt-fm__objline">{PAPER_NOT_GRADED_LINE}</div>}
-                      {(latest && !notAllGraded && latestWeakLine) || delta ? (
+                      {(!notAllGraded && weakLine) || delta ? (
                         <div className="lt-ct__vs">
-                          {latest && !notAllGraded && latestWeakLine ? <>{latestWeakLine} </> : null}
+                          {!notAllGraded && weakLine ? <>{weakLine} </> : null}
                           {delta && <b>{delta}</b>}
                         </div>
                       ) : null}

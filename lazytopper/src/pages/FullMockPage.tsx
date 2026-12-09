@@ -907,6 +907,7 @@ export default function FullMockPage() {
   const [panelPendingOnly, setPanelPendingOnly] = useState(false);
   const [bannerDismissed, setBannerDismissed] = useState(false);
   const [latestWeakLine, setLatestWeakLine] = useState<string | null>(null);
+  const [latestWeakFor, setLatestWeakFor] = useState<string | null>(null); // REVEAL-SUBJECT-1: the record the line belongs to
 
   // Honest weakest-chapter line for the latest COMPLETED mock — derived from its
   // stored per-question payload; silent when it can't be derived.
@@ -915,8 +916,10 @@ export default function FullMockPage() {
     const latest = mockRecords.find((r) => r.status === "graded");
     if (!latest) {
       setLatestWeakLine(null);
+      setLatestWeakFor(null);
       return undefined;
     }
+    setLatestWeakFor(latest.id);
     (async () => {
       const payload = await getSessionPerQuestion(user?.uid, latest.perQuestionRef);
       if (!live) return;
@@ -2349,6 +2352,7 @@ export default function FullMockPage() {
           defaultSubject={sessionSubject}
           pendingOnly={panelPendingOnly}
           latestWeakLine={latestWeakLine}
+          latestWeakFor={latestWeakFor}
           inProgress={
             inProgress
               ? {
