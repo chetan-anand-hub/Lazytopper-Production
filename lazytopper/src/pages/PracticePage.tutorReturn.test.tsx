@@ -146,7 +146,7 @@ async function arriveBoardMix(): Promise<HTMLElement[]> {
   vi.setSystemTime(new Date(Date.now() + 60_000));
   mount(START);
   fireEvent.click(await screen.findByRole("button", { name: /Board mix/i }, { timeout: 60000 }));
-  fireEvent.click(screen.getByRole("button", { name: /Start practising/i }));
+  // QP-CARDS-1: a card tap starts its set (no separate Start tap).
   return settledCards();
 }
 
@@ -274,7 +274,7 @@ describe("TUTOR-Q-1 · Ask the tutor, then back, returns to the SAME set", () =>
     vi.setSystemTime(new Date(Date.now() + 60_000));
     mount(url);
     fireEvent.click(await screen.findByRole("button", { name: /Board mix/i }, { timeout: 60000 }));
-    fireEvent.click(screen.getByRole("button", { name: /Start practising/i }));
+    // QP-CARDS-1: a card tap starts its set (no separate Start tap).
     const next = idsOf(await settledCards());
     expect(next.filter((id) => s.savedIds.includes(id))).toEqual([]);
   }, 300000);

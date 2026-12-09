@@ -102,7 +102,7 @@ async function buildQuickDrill(pool: PQ[]) {
   );
   // Preset chooser (full-page, source=practice → NOT arrivedTargeted).
   fireEvent.click(await screen.findByRole("button", { name: /Quick drill/i }, { timeout: 30000 }));
-  fireEvent.click(screen.getByRole("button", { name: /Start practising/i }));
+  // QP-CARDS-1: a card tap starts its set (no separate Start tap).
   // The built set renders the DISPLAYED questions (filteredQuestions), sliced to the count.
   return screen.findAllByText(/^Question \d+: solve it\.$/, {}, { timeout: 30000 });
 }
