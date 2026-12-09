@@ -147,10 +147,11 @@ test("signed in, 1280: reveal on the fresh result -> persisted after a reload (M
 
   await test.step("1280: after a reload, the result re-opened from My results still shows Q15 revealed (from Firestore)", async () => {
     await page.reload();
-    await page.goto("/chapter-test/10/Maths/real-numbers?history=1");
-    const panel = page.getByRole("dialog", { name: /My results/ });
+    await page.goto("/chapter-test/10/Maths/real-numbers?series=1");
+    await page.getByTestId("ct-history-button").click();
+    const panel = page.getByTestId("ct-history-panel");
     await expect(panel).toBeVisible({ timeout: 20_000 });
-    await panel.getByRole("button").filter({ hasText: /Real Numbers/ }).first().click();
+    await panel.locator("button.lt-ct__hcard").first().click();
     const card = page.getByRole("dialog", { name: "Session scorecard" });
     const block = card.getByTestId("sc-reveal-answer");
     await expect(block.getByTestId("sc-revealed")).toContainText("Q15", { timeout: 20_000 });

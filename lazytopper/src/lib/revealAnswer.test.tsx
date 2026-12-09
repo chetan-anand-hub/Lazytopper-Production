@@ -35,6 +35,9 @@ import { revealFullMockQuestion } from "../services/fullMockGradeService";
 import { revealWorksheetQuestion } from "../services/worksheetGradeService";
 import type { PersistedWorksheet } from "../services/worksheetSessionStore";
 import { notAnsweredLine } from "../components/results/GradedSheetParts";
+import { WorksheetGradedPrintDoc } from "../components/worksheet/WorksheetGradedPrintDoc";
+import { CheckImproveGradedPrintDoc, storedCheckImprovePrintProps } from "../components/checkimprove/CheckImproveGradedPrintDoc";
+import { REVEALED_SHEET_LINE } from "./revealAnswerCopy";
 
 const graded = (qNumber: number, awarded: number, total: number): WorksheetQuestionGrade => ({
   qNumber, couldNotRead: false, ok: true, totalMarks: total, marksAwarded: awarded, percentage: 0,
@@ -53,7 +56,7 @@ const PAPER = {
   sectionFilter: "All",
   totalMarks: 7,
   questions: [
-    { qNumber: 1, id: "qe-a-1", subject: "Maths", topicKey: "quadratic-equations", topicLabel: "Quadratic Equations", section: "A", marks: 1, questionText: "Which is a root of x^2 - 4 = 0?", options: ["(a) 1", "(b) 2", "(c) 3", "(d) 4"], answer: "2" },
+    { qNumber: 1, id: "qe-a-1", subject: "Maths", topicKey: "quadratic-equations", topicLabel: "Quadratic Equations", section: "A", marks: 1, questionText: "Which is a root of x^2 - 4 = 0?", options: ["1", "2", "3", "4"], answer: "2" },
     { qNumber: 2, id: "qe-c-4", subject: "Maths", topicKey: "quadratic-equations", topicLabel: "Quadratic Equations", section: "C", marks: 3, questionText: "Solve x^2 - 5x + 6 = 0.", solutionSteps: ["Factorise: (x-2)(x-3)=0", "Roots"], finalAnswer: "x = 2, 3" },
     { qNumber: 3, id: "qe-c-5", subject: "Maths", topicKey: "quadratic-equations", topicLabel: "Quadratic Equations", section: "C", marks: 3, questionText: "Find k.", solutionSteps: ["D = 0"], finalAnswer: "k = 4" },
   ],
@@ -214,5 +217,29 @@ describe("the grade services' reveal", () => {
     expect(out).toBeNull();
     expect(recordMistake).not.toHaveBeenCalled();
     expect(recordAttempt).not.toHaveBeenCalled();
+  });
+});
+
+describe("the graded sheet shows a revealed question's answer", () => {
+  it("bank paper (Worksheet / Chapter Test / Full Mock family): Not attempted · 0, the honest line, the model answer and the MCQ key", () => {
+    const resp = applyReveal(paper([unread(1, 1), graded(2, 3, 3), unread(3, 3)]), [0, 2]);
+    const { container } = render(<WorksheetGradedPrintDoc ws={PAPER} response={resp} name="Quadratic Equations" code="CT-M-QE-01" coaching="" kindLabel="Chapter Test" />);
+    const q3 = container.querySelector('.lt-gp__q[data-q="3"]')!;
+    expect(q3.textContent).toContain("Not attempted");
+    expect(q3.textContent).toContain(REVEALED_SHEET_LINE);
+    expect(q3.querySelector('[data-testid="gp-model"]')!.textContent).toContain("Model answer — learn this");
+    expect(q3.textContent).toContain("D = 0");
+    const q1 = container.querySelector('.lt-gp__q[data-q="1"]')!;
+    expect(q1.querySelector('[data-testid="gp-option-correct"]')).not.toBeNull(); // the key, once revealed
+  });
+
+  it("Answer Checker paper: the stored worked solution is printed on the revealed question", () => {
+    const sol = { steps: [{ description: "Factorise", working: "(x-2)(x-3)=0", marks: 3 }], totalMarks: 3 };
+    const resp = applyReveal(paper([graded(1, 1, 1), { ...unread(2, 3), modelSolution: sol } as WorksheetQuestionGrade]), [1]);
+    const props = storedCheckImprovePrintProps({ code: "CI-M-1", name: "Algebra", response: resp, questionTexts: ["Q1", "Solve."] })!;
+    const { container } = render(<CheckImproveGradedPrintDoc {...props} />);
+    const q2 = container.querySelector('.lt-gp__q[data-q="2"]')!;
+    expect(q2.textContent).toContain(REVEALED_SHEET_LINE);
+    expect(q2.querySelector('[data-testid="gp-model-solution"]')!.textContent).toContain("(x-2)(x-3)=0");
   });
 });
