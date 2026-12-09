@@ -284,6 +284,17 @@ export const STUDENT_DATA_MAP: readonly StudentDataLocation[] = [
     mechanism: "browser-sdk",
     exportable: true,
   },
+  {
+    // IQ-RESULTS-1 — each Important Questions answer check, kept for the page's "My results"
+    // (importantQuestionsResults.ts): the question text, marks, date and the graded response.
+    id: "sessionRecords.iqChecks",
+    kind: "firestore-subcollection",
+    parentId: "sessionRecords",
+    path: "sessionRecords/{uid}/iqChecks/{code}",
+    holds: "★ Each Important Questions answer check: the question, the marks and the grade awarded.",
+    mechanism: "browser-sdk",
+    exportable: true,
+  },
 
   // ── Firestore: derived analytics ─────────────────────────────────────────────────
   {

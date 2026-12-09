@@ -1,6 +1,6 @@
 // SESSIONS-PICKER-1 - the Practice hub's "My results" picker: its three choices, where each goes
 // (that page with its history panel open), honest per-set counts from this device's records, the
-// Important Questions mapping (no history of its own -> Quick Practice, said plainly), and closing.
+// Important Questions -> its own "My results" (IQ-RESULTS-1), and closing.
 
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
 import { render, screen, cleanup, fireEvent } from "@testing-library/react";
@@ -42,8 +42,9 @@ describe("sessionsPickerHref - each choice opens that page's history panel", () 
     expect(sessionsPickerHref("quick-practice", "10", "Maths")).toBe("/practice/10/Maths?history=1");
     expect(sessionsPickerHref("quick-practice", "10", "science")).toBe("/practice/10/Science?history=1");
   });
-  it("Important Questions has no history of its own -> Quick Practice's list", () => {
-    expect(sessionsPickerHref("important-questions", "10", "Science")).toBe("/practice/10/Science?history=1");
+  it("IQ-RESULTS-1: Important Questions -> its own page with \"My results\" open", () => {
+    expect(sessionsPickerHref("important-questions", "10", "Science")).toBe("/highly-probable/10/Science?history=1");
+    expect(sessionsPickerHref("important-questions", "10", "Maths")).toBe("/highly-probable/10/Maths?history=1");
   });
   it("an unknown subject never builds a broken link (Maths)", () => {
     expect(sessionsPickerHref("quick-practice", "", "")).toBe("/practice/10/Maths?history=1");
@@ -81,12 +82,19 @@ describe("<SessionsPicker>", () => {
     expect(screen.getByTestId("sessions-count-quick-practice").textContent).toBe("None saved on this device yet");
   });
 
-  it("Important Questions says where its sets are saved and shows no count of its own", () => {
+  it("IQ-RESULTS-1: Important Questions counts ITS OWN saved checks on this device (honest zero)", () => {
     seed("u1", [rec("u1", "QP-1", "quick-practice")]);
     mount();
-    const row = screen.getByTestId("sessions-pick-important-questions");
-    expect(row.textContent).toContain("saved in Quick Practice");
-    expect(row.textContent).not.toMatch(/\d+ saved/);
+    expect(screen.getByTestId("sessions-count-important-questions").textContent).toBe("None saved on this device yet");
+    cleanup();
+    const iq = (id: string) => ({
+      id, questionId: "ple-hpq-101", questionText: "q", subject: "maths", topic: "Real Numbers", marksAwarded: 1, marksTotal: 2,
+      gradedAt: 1_000, attemptId: `u1::solution-checker::::${id}`, v: 1,
+      response: { ok: true, results: [], totalQuestions: 1, gradedCount: 1, pendingCount: 0, gradedMarksAwarded: 1, gradedMarksTotal: 2, worksheetTotalMarks: 2 },
+    });
+    window.localStorage.setItem("lazytopper.user.u1.iqChecks.v1", JSON.stringify([iq("IQ-M-AAAAAAAA"), iq("IQ-M-BBBBBBBB")]));
+    mount();
+    expect(screen.getByTestId("sessions-count-important-questions").textContent).toBe("2 saved on this device");
   });
 
   it("a choice hands the host that page's link", () => {
@@ -97,7 +105,7 @@ describe("<SessionsPicker>", () => {
     expect(onChoose.mock.calls.map((c) => c[0])).toEqual([
       "/practice/worksheets?subject=Science&scope=full-subject&history=1",
       "/practice/10/Science?history=1",
-      "/practice/10/Science?history=1",
+      "/highly-probable/10/Science?history=1",
     ]);
   });
 

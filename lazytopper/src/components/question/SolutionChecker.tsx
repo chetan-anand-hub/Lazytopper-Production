@@ -113,7 +113,11 @@ interface SolutionCheckerProps {
   options?: string[];
   answer?: string;
   onRequestStepSolution?: () => void;
-  onResult?: (result: CheckSolutionResponse) => void;
+  /** IQ-RESULTS-1 (additive): `meta` says whether this result was RESTORED from the device cache
+   *  (`fromCache: true` — the same grade shown again, nothing new happened) or freshly graded, and
+   *  carries the answer's own identity key (the one recordAttempt files under). Callers that take
+   *  only `result` are unchanged. */
+  onResult?: (result: CheckSolutionResponse, meta?: { fromCache: boolean; answerKey?: string }) => void;
   /**
    * ★★ WIRE-2 · COLLECT MODE — the panel SAVES and does not grade.
    *
@@ -648,7 +652,7 @@ export function SolutionChecker({
       setSavedAnswerKey(saved.answerKey);
       setIsFromCache(true);
       setLogStatus("cached");
-      onResult?.(saved.result);
+      onResult?.(saved.result, { fromCache: true, answerKey: saved.answerKey });
     }
   }, [questionId, user?.uid]);
 
@@ -783,7 +787,7 @@ export function SolutionChecker({
         // card says so in the owner's words; nothing is cached, recorded or scored 0.
         setResult(response);
         setIsFromCache(false);
-        onResult?.(response);
+        onResult?.(response, { fromCache: false, answerKey });
         setLogStatus("unavailable");
       } else if (response.ok) {
         setResult(response);
@@ -791,7 +795,7 @@ export function SolutionChecker({
         if (questionId) {
           saveResult(user?.uid, questionId, { result: response, answerKey });
         }
-        onResult?.(response);
+        onResult?.(response, { fromCache: false, answerKey });
 
         // Single ingestion front door. The old `mistakeCount > 0` guard (which
         // keyed off the LLM's self-reported summary and silently dropped graded

@@ -2,7 +2,7 @@
 // choice takes the student to that page with its history panel open (`history=1`).
 //   - signed-in only (a signed-out / local browse session sees the hub exactly as before);
 //   - Worksheets -> the builder (subject + whole-subject scope, else it bounces to the hub);
-//   - Quick Practice and Important Questions (no history of its own) -> the practice page;
+//   - Quick Practice -> the practice page; Important Questions -> its own page (IQ-RESULTS-1);
 //   - the subject follows the hub's subject pill.
 
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
@@ -79,12 +79,12 @@ describe("Practice hub - 'My results' picker (SESSIONS-PICKER-1)", () => {
     }, 30000);
   }
 
-  it("Important Questions -> Quick Practice's list (its sets are saved there)", async () => {
+  it("IQ-RESULTS-1: Important Questions -> its own page with \"My results\" open", async () => {
     auth.user = { uid: "u1" };
     await renderHub();
     await openPicker();
     fireEvent.click(screen.getByTestId("sessions-pick-important-questions"));
-    expect(screen.getByTestId("probe").getAttribute("data-url")).toBe("/practice/10/Maths?history=1");
+    expect(screen.getByTestId("probe").getAttribute("data-url")).toBe("/highly-probable/10/Maths?history=1");
   }, 30000);
 
   it("the picker closes without navigating (Escape)", async () => {

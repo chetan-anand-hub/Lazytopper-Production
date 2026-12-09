@@ -6,7 +6,7 @@
  *     each choice lands on that page WITH its "My results" panel already open (`?history=1`):
  *       Worksheets          -> /practice/worksheets?subject=Maths&scope=full-subject
  *       Quick Practice      -> /practice/10/Maths
- *       Important Questions -> Quick Practice's list (it keeps no sessions of its own)
+ *       Important Questions -> /highly-probable/10/Maths, its own "My results" (IQ-RESULTS-1)
  *
  * (2) SESSIONS-PICKER-2 (owner, 9 Dec: "when i click your sessions button on mobile, the card doesnt
  *     open right there, i have to scroll down"). At 360 px, on EVERY surface with the button
@@ -63,7 +63,7 @@ async function pick(page: Page, testId: string) {
   await expect(picker).toBeVisible({ timeout: 15_000 });
   await expect(picker.getByTestId("sessions-pick-worksheet")).toBeVisible();
   await expect(picker.getByTestId("sessions-pick-quick-practice")).toBeVisible();
-  await expect(picker.getByTestId("sessions-pick-important-questions")).toContainText("saved in Quick Practice");
+  await expect(picker.getByTestId("sessions-pick-important-questions")).toBeVisible();
   await picker.getByTestId(testId).click();
 }
 
@@ -110,6 +110,31 @@ async function seedResults(page: Page, student: TestStudent) {
     `lazytopper.user.${student.uid}.sessionRecords.v1`,
     JSON.stringify(records),
   ]);
+  // IQ-RESULTS-1 - one saved Important Questions check (its own store, importantQuestionsResults.ts).
+  await page.evaluate(([k, v]) => localStorage.setItem(k, v), [
+    `lazytopper.user.${student.uid}.iqChecks.v1`,
+    JSON.stringify([IQ_SEED(student.uid, now - 500_000)]),
+  ]);
+}
+
+const IQ_QUESTION = "Prove that 3 + 2√5 is irrational.";
+/** A graded one-question check, in the shape the page saves (the Answer Checker single response). */
+function IQ_SEED(uid: string, gradedAt: number) {
+  const result = {
+    qNumber: 1, couldNotRead: false, ok: true, totalMarks: 3, marksAwarded: 2, percentage: 67,
+    annotatedSteps: [
+      { stepNumber: 1, studentText: "Assume 3 + 2√5 is rational", status: "correct", marksAwarded: 1, maxMarks: 1, feedback: "Good start" },
+      { stepNumber: 2, studentText: "So √5 is rational", status: "correct", marksAwarded: 1, maxMarks: 1, feedback: "Correct" },
+      { stepNumber: 3, studentText: "Contradiction", status: "incorrect", marksAwarded: 0, maxMarks: 1, feedback: "State why √5 is irrational", mistakeType: "conceptual" },
+    ],
+    mistakeSummary: { conceptual: 1, calculation: 0, silly: 0, presentation: 0 },
+    teacherNote: "Finish the contradiction.",
+  };
+  return {
+    id: "IQ-M-1A2B3C4D", questionId: "rn-hpq-101", questionText: IQ_QUESTION, subject: "maths", topic: "Real Numbers",
+    marksAwarded: 2, marksTotal: 3, gradedAt, attemptId: `${uid}::solution-checker::::rn-hpq-101::a:t:seed`, v: 1,
+    response: { ok: true, results: [result], totalQuestions: 1, gradedCount: 1, pendingCount: 0, gradedMarksAwarded: 2, gradedMarksTotal: 3, worksheetTotalMarks: 3 },
+  };
 }
 
 test("signed in: the hub's 'My results' picker opens each page's panel (1280 + 360)", async ({ page, student, net, pageErrors }) => {
@@ -136,13 +161,18 @@ test("signed in: the hub's 'My results' picker opens each page's panel (1280 + 3
       await expect(page.getByTestId("qp-history-panel")).toBeVisible({ timeout: 15_000 });
     });
 
-    await test.step(`${vp.name}: Important Questions -> Quick Practice's panel`, async () => {
+    await test.step(`${vp.name}: Important Questions -> its own 'My results' panel (IQ-RESULTS-1)`, async () => {
       await pick(page, "sessions-pick-important-questions");
-      await expect(page).toHaveURL(/\/practice\/10\/Maths$/, { timeout: 15_000 });
-      await expect(page.getByTestId("qp-history-panel")).toBeVisible({ timeout: 15_000 });
+      await expect(page).toHaveURL(/\/highly-probable\/10\/Maths$/, { timeout: 20_000 });
+      await expect(page.getByTestId("iq-history-panel")).toBeVisible({ timeout: 20_000 });
       await page.keyboard.press("Escape");
-      await expect(page.getByTestId("qp-history-panel")).toBeHidden();
-      await expect(page.getByTestId("qp-history-button")).toHaveClass(/lt-sesbtn/);
+      await expect(page.getByTestId("iq-history-panel")).toBeHidden();
+      await expect(page.getByTestId("iq-history-button")).toHaveClass(/lt-sesbtn/);
+    });
+
+    await test.step(`${vp.name}: Quick Practice's own button wears the key`, async () => {
+      await page.goto("/practice/10/Maths");
+      await expect(page.getByTestId("qp-history-button")).toHaveClass(/lt-sesbtn/, { timeout: 20_000 });
     });
 
     await test.step(`${vp.name}: no horizontal overflow on the hub`, async () => {
@@ -170,6 +200,7 @@ test("signed in, 360 px: every 'My results' panel opens in view - tap and ?histo
     { name: "Full Mock", path: "/full-mock/10/Maths?paper=1", button: "fm-history-button", panel: "fm-history-panel", row: "Maths · Mock #1" },
     { name: "Answer Checker", path: "/check-improve", button: "ci-history-button", panel: "ci-history-panel", row: "Checked paper" },
     { name: "Chapter Test", path: "/chapter-test/10/Maths/real-numbers?series=1", button: "ct-history-button", panel: "ct-history-panel", row: "Real Numbers · Chapter Test" },
+    { name: "Important Questions", path: "/highly-probable/10/Maths", button: "iq-history-button", panel: "iq-history-panel", row: IQ_QUESTION },
   ] as const;
 
   for (const s of SURFACES) {
@@ -189,6 +220,7 @@ test("signed in, 360 px: every 'My results' panel opens in view - tap and ?histo
   for (const d of [
     { name: "Worksheet", path: "/practice/worksheets?subject=Maths&scope=full-subject&history=1", panel: "ws-history-panel", row: "Real Numbers worksheet" },
     { name: "Quick Practice", path: "/practice/10/Maths?history=1", panel: "qp-history-panel", row: "Real Numbers · Practice set" },
+    { name: "Important Questions", path: "/highly-probable/10/Maths?history=1", panel: "iq-history-panel", row: IQ_QUESTION },
   ] as const) {
     await test.step(`${d.name}: ?history=1 -> the panel and its first row are on screen`, async () => {
       await page.goto(d.path);
@@ -196,6 +228,35 @@ test("signed in, 360 px: every 'My results' panel opens in view - tap and ?histo
     });
   }
 
+  const unexpected = [...new Set(net.unmockedApi)].filter((call) => !KNOWN_UNRECORDED_API.has(call));
+  expect(unexpected, "an /api call this suite has not been told about").toEqual([]);
+  expect(pageErrors.errors).toEqual([]);
+});
+
+test("signed in: Important Questions 'My results' lists a saved check with its marks (1280 + 360, IQ-RESULTS-1)", async ({ page, student, net, pageErrors }) => {
+  test.setTimeout(120_000);
+  await routeApi(page, { "GET /api/packs/mine": { body: trialPacksMine(student) } });
+  await signInThroughLogin(page, student);
+  await seedResults(page, student);
+  for (const vp of VIEWPORTS) {
+    await test.step(`${vp.name}: button -> panel -> the saved check`, async () => {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      await page.goto("/highly-probable/10/Maths");
+      const btn = page.getByTestId("iq-history-button");
+      await expect(btn).toBeVisible({ timeout: 30_000 });
+      await dismissGuides(page);
+      await expect(btn).toContainText("My results · 1");
+      const box = await btn.boundingBox();
+      expect(box && box.height, "a >= 44 px tap target").toBeGreaterThanOrEqual(44);
+      await btn.click();
+      const row = page.getByTestId("iq-history-panel").getByTestId("iq-result-row").first();
+      await expect(row).toContainText(IQ_QUESTION);
+      await expect(row).toContainText("2/3");
+      await expect(row).toContainText("Real Numbers");
+      await page.keyboard.press("Escape");
+      await expect(page.getByTestId("iq-history-panel")).toBeHidden();
+    });
+  }
   const unexpected = [...new Set(net.unmockedApi)].filter((call) => !KNOWN_UNRECORDED_API.has(call));
   expect(unexpected, "an /api call this suite has not been told about").toEqual([]);
   expect(pageErrors.errors).toEqual([]);
