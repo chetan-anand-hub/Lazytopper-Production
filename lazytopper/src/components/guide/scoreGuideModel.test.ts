@@ -251,6 +251,15 @@ describe("GUIDE-SCORE-1 · situations and the MI next step", () => {
     expect(p.scene).toBe("improvement"); // 10 points of 40
   });
 
+  it("FM-CUSTOM-1 (review nit 2): a chosen-chapters paper's delta names 'your last paper on these chapters' - by id or by name", () => {
+    const byId = scoreGuidePlan(base({ surface: "full-mock", subtitle: "FM-M-05", seriesWorksheetId: "fm-cu1-m-016c--mz1abc-1", message: "▲ 6 marks vs Maths · Custom #1 · 4 chapters" }))!;
+    expect(byId.situation).toBe("improved");
+    expect(byId.ziggy.text).toContain("your last paper on these chapters");
+    expect(byId.ziggy.text).not.toContain("your last mock");
+    const byName = scoreGuidePlan(base({ surface: "full-mock", subtitle: "FM-M-05", title: "Maths · Custom #2 · 4 chapters", message: "▲ 6 marks vs Maths · Custom #1 · 4 chapters" }))!;
+    expect(byName.ziggy.text).toContain("your last paper on these chapters");
+  });
+
   it("★★ GUIDE-SCORE-2: no line promises step marks for every answer (objective answers score on the answer alone, §13)", () => {
     for (const t of allLines()) expect(t, t).not.toMatch(/mark (them|it|each|every)\w* step by step/i);
     expect(SCORE_GUIDE_LINES.byte.allPending.map((l) => l.text)).toContain(
