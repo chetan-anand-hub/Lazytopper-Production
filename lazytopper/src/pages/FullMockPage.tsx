@@ -212,6 +212,7 @@ import { ACCESS_CHECKING_LINE, ACCESS_FAILED_LINE, AccessChecking, AccessFailed,
 import { FREE_TESTS_ALLOWED, countTestsTaken, isBeforeSeriesRules, scorecardUploadNotAllowed, seriesStartDecision } from "../lib/testSeries/seriesAccess";
 import SeriesCrumb from "../components/testSeries/SeriesCrumb";
 import { TEST_SERIES_NAV_PATH, seriesPaperBackTarget, seriesPaperPath, tsNavDisabled, withSeriesReturn } from "../lib/testSeries/seriesNav";
+import { cloudHistoryReadable } from "../services/recordsReadStatus";
 import { FM_PAPER_PARAM, fullMockSeriesLabel, seriesMockNumber, seriesMockWorksheetId, seriesPaperKeyOfWorksheetId } from "../lib/testSeries/testSeries";
 import { FOCUS_PARAM, focusSectionsLabel, focusSetCodeOfWorksheetId, focusSetLabel, focusSetOf, focusSetWorksheetId } from "../lib/testSeries/focusSets";
 import { useDerivedWrittenGraded } from "../hooks/useDerivedWrittenGraded";
@@ -376,12 +377,18 @@ export default function FullMockPage() {
   // RECORD-SAFE-1: the code could not be checked against the student's saved papers; mintNonce retries.
   const [codeCheckFailed, setCodeCheckFailed] = useState(false);
   const [mintNonce, setMintNonce] = useState(0);
+  // TS-VERSION-1: the student's sittings as last read (null = the read failed) - which Test Series paper VERSION a new sitting gets.
+  const sittingRecordsRef = useRef<SessionRecord[] | null>(null);
   const loadRecords = useCallback(async () => {
     try {
-      const all = await getSessionRecordsFromCloud(user?.uid);
+      // TS-VERSION-1: alongside the (unchanged) read, whether the history could be read from the server; if not ("history unknown"),
+      // the Test Series builders serve the paper's ORIGINAL version.
+      const [all, readable] = await Promise.all([getSessionRecordsFromCloud(user?.uid), cloudHistoryReadable(user?.uid)]);
+      sittingRecordsRef.current = readable ? all : null;
       setRecords(all);
       return all;
     } catch {
+      sittingRecordsRef.current = null;
       setRecords([]);
       return [] as SessionRecord[];
     }
@@ -457,6 +464,12 @@ export default function FullMockPage() {
   useEffect(() => {
     if (!seriesKey || !nomen || !(seriesN || focusSet) || !bank.ready) return undefined;
     let live = true;
+    // TS-VERSION-1: this student's saved records + this device's saved sittings (null when the records could not be read - the
+    // builders then serve the paper's ORIGINAL version, never moving a paper under a student we cannot see).
+    const records = sittingRecordsRef.current;
+    const versionInput = {
+      sittings: records ? [...records.map((r) => r.worksheetId), ...listFullMockSessions(sessionUid).map((x) => x.paper?.worksheetId)] : null,
+    };
     const timer = setTimeout(() => {
       const build: Promise<{ drawn: DrawnFullMock; missingIds: string[]; durationMs?: number } | null> = focusSet
         ? import("../lib/testSeries/pinnedFocusSet").then((m) =>
@@ -464,14 +477,14 @@ export default function FullMockPage() {
               worksheetId: focusSetWorksheetId(mintFullMockId(), focusSet),
               code: nomen.code,
               name: seriesPaperName ?? nomen.name,
-            }),
+            }, versionInput),
           )
         : import("../lib/testSeries/seriesFullMock").then((m) =>
             m.buildSeriesFullMock(subject, seriesN as number, {
               worksheetId: seriesMockWorksheetId(mintFullMockId(), subject, seriesN as number),
               code: nomen.code,
               name: seriesPaperName ?? nomen.name,
-            }),
+            }, versionInput),
           );
       build
         .then((r) => {

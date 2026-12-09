@@ -102,7 +102,8 @@ const FIELDS = { question: "Solve 2x^2 - 5x + 3 = 0", marks: 3, subject: "Maths"
 describe("computeQuestionHash — uniform CACHE_VERSION prefix", () => {
   it("prefixes EVERY hash with the version (a bump busts all entries, subjective included)", () => {
     // CI-CACHE-BANKMATCH-1 PR-1 (2026-10-10): the key text is normalised ("Solve" → "solve"). SCHEME-CACHE-V4 (2026-11-25): v4.
-    const expected = createHash("sha256").update("v4|solve x|3").digest("hex");
+    // SCHEME-SCOPE-1 (2026-12-09): v5 (SCHEME_SCOPE_1_DISABLED=1 returns to v4 — pinned in stepSolution.schemeGen.test.cjs SS4).
+    const expected = createHash("sha256").update("v5|solve x|3").digest("hex");
     expect(computeQuestionHash("Solve x", 3)).toBe(expected);
     // Different marks → different hash (marks are part of the key).
     expect(computeQuestionHash("Solve x", 2)).not.toBe(expected);

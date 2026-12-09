@@ -37,6 +37,9 @@ const TEST_DIR = resolve(SRC, "test");
 // that lane closed, by owner ruling. Every src file must now be reachable from a live root.
 // The reason-required rule below still applies to any entry a future lane adds.
 export const ALLOWED_ORPHANS: Record<string, string> = {
+  // TS-VERSION-1 (9 Dec 2026): the SOURCE table of the Test Series paper versions. The app reads the GENERATED files (seriesPaperVersions.json,
+  // server/data/testSeriesPaperVersions.json); this table is read only by paperVersions.guard.test.ts, which derives those files from it and proves they equal it.
+  "src/lib/testSeries/paperVersionSwaps.ts": "source table of the Test Series paper versions; read by paperVersions.guard.test.ts, which generates and pins the JSON the app reads",
   // 2026-10-11 ME-CONCEPT-1 PR-B: Weak Area Practice and the Learning Path now read the study model, so nothing live imports
   // getWeakAreas any more. The module is still read by the weakAreaAggregator.* tests and by the ops acceptance scripts
   // (check_improve_convergence_acceptance, topickey_guard_acceptance), so it is registered rather than deleted here.
