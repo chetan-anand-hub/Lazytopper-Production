@@ -64,6 +64,10 @@ const { ENTITLEMENTS_COLLECTION, PACK_SEGMENTS } = require('./packGrant.cjs');
 const { TEST_SERIES_ENDS_MS } = require('./packTerms.cjs');
 const { TEST_SERIES_SKU, TEST_SERIES_PACK_ID } = require('./packProducts.cjs');
 const { chargeableCountOf, unreadableSummaryOf } = require('../grading/charge.cjs');
+// FM-CUSTOM-1 (owner rulings 9 Dec 2026): a pack-only owner's "Choose chapters" full-length paper is checked on the pack as an EXTRA
+// paper (beyond the 180), verified against the generated custom index and counted by the SAME hold -> settle machinery below
+// (CUSTOM_CHECKS_PER_PAPER per paper + a rolling weekly cap of distinct custom papers). See fullMockCustom.cjs for the full rule.
+const fmCustom = require('./fullMockCustom.cjs');
 
 /** Owner ruling 18 Nov 2026 (19:38 IST): each Test Series paper can be checked at most 2 times on the pack. */
 const CHECKS_PER_PAPER = 2;
@@ -451,6 +455,19 @@ function createTestSeriesChecks(deps = {}) {
   const { adminFirestore = null, telemetry = null, now = () => Date.now(), readBody = null, env = process.env } = deps;
   const newHoldId = typeof deps.newHoldId === 'function' ? deps.newHoldId : () => crypto.randomUUID().replace(/-/g, '');
   const manifest = deps.manifest || loadManifest(MANIFEST_FILES, deps.logger || console);
+  // FM-CUSTOM-1: the custom-paper index, read lazily on the first custom request (a server that never sees one never reads it).
+  let customIndex = deps.customIndex || null;
+  const customIndexOf = () => {
+    if (!customIndex) customIndex = fmCustom.loadCustomIndex(fmCustom.INDEX_PATH, deps.logger || console);
+    return customIndex;
+  };
+  /** FM-CUSTOM-1: the custom paper a body names (kill switches respected), or null. */
+  const customPaperFor = (body) => {
+    if (testSeriesChecksDisabled(env) || fmCustom.fmCustomDisabled(env)) return null;
+    const id = body && typeof body === 'object' && typeof body.worksheetId === 'string' ? body.worksheetId : '';
+    if (!id.startsWith('fm-cu1-')) return null;
+    return fmCustom.customPaperOf(id, customIndexOf());
+  };
   const emit = (e) => {
     try {
       if (telemetry && typeof telemetry.increment === 'function') telemetry.increment(e);
@@ -553,6 +570,75 @@ function createTestSeriesChecks(deps = {}) {
   }
 
   /**
+   * FM-CUSTOM-1 - ONE transaction for a pack owner's custom paper: live pack, this paper's committed checks + live holds
+   * (CUSTOM_CHECKS_PER_PAPER), and - for a paper not started yet - the rolling weekly cap of distinct custom papers. Writes the hold
+   * and (first time) the paper's slot `testSeriesCustomPapers[<key>] = now`; slots older than the window are pruned in the same write.
+   * Never throws. -> { kind: 'held', holdId, used, left } | 'not_owner' | 'expired' | 'exhausted' | 'custom_week_cap' | 'unavailable'
+   */
+  async function holdCustom(uid, paper) {
+    const id = docId(uid);
+    if (!id || !transacts()) return { kind: 'unavailable' };
+    const nowMs = now();
+    const holdId = newHoldId();
+    const perWeek = fmCustom.customPapersPerWeek(env);
+    try {
+      return await adminFirestore.runTransaction(async (tx) => {
+        const userRef = userRefOf(id);
+        const packSnap = await tx.get(packRefOf(id));
+        const userSnap = await tx.get(userRef);
+        const pack = packSnap && packSnap.exists ? packSnap.data() || {} : null;
+        if (!pack || pack.sku !== TEST_SERIES_SKU) return { kind: 'not_owner' };
+        if (!isLivePack(pack, nowMs)) return { kind: 'expired' };
+        const data = userSnap && userSnap.exists ? userSnap.data() || {} : {};
+        const papers = fmCustom.liveCustomPapers(data, nowMs);
+        const started = Object.prototype.hasOwnProperty.call(papers, paper.key);
+        if (!started && Object.keys(papers).length >= perWeek) {
+          return { kind: 'custom_week_cap', perWeek, used: Object.keys(papers).length };
+        }
+        const holds = liveHolds(data, nowMs);
+        const taken = usedOn(data, paper.key) + heldOn(holds, paper.key);
+        if (taken >= fmCustom.CUSTOM_CHECKS_PER_PAPER) return { kind: 'exhausted', used: fmCustom.CUSTOM_CHECKS_PER_PAPER, left: 0 };
+        holds[holdId] = { paper: paper.key, atMs: nowMs };
+        if (!started) papers[paper.key] = nowMs;
+        tx.set(userRef, { [HOLDS_FIELD]: holds, [fmCustom.CUSTOM_FIELD]: papers, updatedAt: new Date(nowMs) }, { merge: true });
+        return { kind: 'held', holdId, used: taken + 1, left: fmCustom.CUSTOM_CHECKS_PER_PAPER - taken - 1 };
+      });
+    } catch {
+      emit('test_series.custom.hold_failed');
+      return { kind: 'unavailable' };
+    }
+  }
+
+  /**
+   * FM-CUSTOM-1 - the decision for a NON-entitled caller's custom paper (entitlement.cjs asks only for those). A caller who does not
+   * own the pack is 'not_series' (the ordinary 402, exactly as for any full mock); an unreadable ownership is 'unavailable'.
+   */
+  async function decideCustom(res, uid, body, paper) {
+    emit('test_series.custom.request');
+    const owns = await ownsActive(uid);
+    if (owns === false) return { kind: 'not_series' };
+    if (owns !== true) return { kind: 'refused', reason: 'unavailable' };
+    const verdict = fmCustom.verifyCustomSubmission(body, paper, customIndexOf());
+    if (!verdict.ok) {
+      emit(`test_series.custom.mismatch.${verdict.reason}`);
+      return { kind: 'refused', reason: 'series_paper_mismatch', detail: verdict.reason, paperKey: paper.key };
+    }
+    const r = await holdCustom(uid, paper);
+    if (r.kind !== 'held') {
+      emit(`test_series.custom.refused.${r.kind}`);
+      return {
+        kind: 'refused', reason: r.kind, paperKey: paper.key, custom: true,
+        ...(r.kind === 'exhausted' ? { used: r.used, left: 0 } : {}),
+        ...(r.kind === 'custom_week_cap' ? { perWeek: r.perWeek } : {}),
+      };
+    }
+    setTestSeriesDeferred(res, { uid: docId(uid), paper: paper.key, holdId: r.holdId });
+    settleOnEnd(res, uid, { key: paper.key }, r.holdId, env);
+    emit('test_series.custom.check_held');
+    return { kind: 'admitted', paperKey: paper.key, used: r.used, left: r.left, custom: true };
+  }
+
+  /**
    * Settle ONE hold: `keep` -> the check is spent (committed count + 1); otherwise it is given back. The hold is removed either
    * way. A commit whose hold already expired still counts the delivered grade. Never throws; never below 0.
    */
@@ -578,6 +664,15 @@ function createTestSeriesChecks(deps = {}) {
           return 'free_recheck';
         }
         if (keep) write[CHECKS_FIELD] = { ...mapOf(data, CHECKS_FIELD), [paperKey]: usedOn(data, paperKey) + 1 };
+        // FM-CUSTOM-1: a custom paper released with nothing ever counted on it (and no other hold on it) gives its weekly slot back -
+        // a failed or empty grade never spends one of the week's custom papers.
+        if (!keep && fmCustom.isCustomKey(paperKey) && usedOn(data, paperKey) === 0 && heldOn(holds, paperKey) === 0) {
+          const papers = { ...mapOf(data, fmCustom.CUSTOM_FIELD) };
+          if (Object.prototype.hasOwnProperty.call(papers, paperKey)) {
+            delete papers[paperKey];
+            write[fmCustom.CUSTOM_FIELD] = papers;
+          }
+        }
         tx.set(userRef, write, { merge: true });
         return keep ? 'committed' : had ? 'released' : 'release_noop';
       });
@@ -642,7 +737,14 @@ function createTestSeriesChecks(deps = {}) {
    *   { kind: 'admitted', paperKey, used, left }      graded on the pack; the hold settles when the response ends
    *   { kind: 'refused', reason, ... }                a series paper this caller may not have checked on the pack
    */
-  async function decide(req, res, uid) {
+  async function decide(req, res, uid, opts = {}) {
+    // FM-CUSTOM-1: only for a NON-entitled caller (entitlement.cjs passes allowCustom); a trial / Premium custom paper is an ordinary
+    // full-mock grade and never reaches this branch.
+    if (opts && opts.allowCustom === true && !testSeriesChecksDisabled(env) && !fmCustom.fmCustomDisabled(env)) {
+      const cbody = await bodyOf(req);
+      const custom = customPaperFor(cbody);
+      if (custom) return decideCustom(res, uid, cbody, custom);
+    }
     if (manifest.count === 0) return { kind: 'not_series' };
     const body = await bodyOf(req);
     const paper = seriesPaperOf(body, manifest, paperOpts(env));
@@ -786,6 +888,21 @@ function createTestSeriesChecks(deps = {}) {
   }
 
   /**
+   * FM-CUSTOM-1 - is `worksheetId` (of `kind`) a custom paper sat by a live Test Series Pack owner? LIMITS-1 keeps its scorecard
+   * breakdown open and FAIR-USE holds a pack-only owner's custom grade to the Board Pass cost ceiling (as a series paper). Downloads
+   * are NOT widened. READ ONLY; false on any doubt or with a kill switch on.
+   */
+  async function ownerCustomPaper(uid, kind, worksheetId) {
+    try {
+      if (kind !== 'full-mock') return false;
+      if (!customPaperFor({ worksheetId })) return false;
+      return (await ownsActive(uid)) === true;
+    } catch {
+      return false;
+    }
+  }
+
+  /**
    * TS-PACK-JOBFIX (review P0 #1) - the grading gate's question: is this grade-worksheet request a Test Series Pack owner's grade of
    * a series paper with exactly that paper's written questions (the SAME checks admission makes)? Reads the body once (the
    * handler gets the same parse). Never throws; false on any doubt.
@@ -823,6 +940,8 @@ function createTestSeriesChecks(deps = {}) {
 
   return {
     decide, ownsActive, isSeriesPaperId, ownerSeriesPaper, ownerSeriesGrade, status, hold, settleHold, settleDeferred, manifest,
+    // FM-CUSTOM-1
+    holdCustom, ownerCustomPaper,
     // TS-FREE-CHECK-1
     freeTestOn, freeTestGrade, freeTestPaper, freeTestStatus,
   };
