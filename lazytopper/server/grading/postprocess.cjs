@@ -1437,6 +1437,13 @@ function typeStateSymbolSteps(steps, { totalMarks, subject }) {
       if (lost > 0 && lost <= 0.5) { s.mistakeType = 'presentation'; n += 1; }
       continue;
     }
+    // follow-up A/B (raw reply captured, 9 Dec 2026): the model reported the blank state-symbol step EXACTLY right —
+    // "missing", "presentation" — and the knowledge-evidence pass still sent it to "unattempted" (it reads "the equation"
+    // as an asked deliverable with no proof). A blank step already typed presentation is tagged the same way.
+    if (s.mistakeType === 'presentation' && s.status === 'missing' && !(s.marksAwarded > 0) && stateSymbolsSoleFault(s.teacherAnnotation)) {
+      Object.defineProperty(s, '_stateSymbols', { value: true, enumerable: false, configurable: true, writable: true });
+      continue;
+    }
     if (s.mistakeType || !['unattempted', 'missing'].includes(s.status)) continue;
     // earning nothing is enough: a step the model gave no "marksAvailable" / "marksDeducted" (5 Nov-style scheme steps,
     // B3X eval) has no loss to read yet — the ledger charges its ½ to it later (7b), and it must land as exam technique

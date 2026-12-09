@@ -253,6 +253,11 @@ for (const s of SURFACES) {
     assert.equal(bare.result.marksAwarded, 2.5, s.id);
     assert.equal(bare.result.annotatedSteps[1].status + '/' + bare.result.annotatedSteps[1].mistakeType, 'missing/presentation', s.id + ': no marksAvailable / marksDeducted');
     assert.equal(bare.result.marksLostByType.presentation, 0.5, s.id);
+    // live variant (follow-up A/B, raw reply captured): the model already reported the blank step "missing" + presentation,
+    // studentWork null — the knowledge-evidence pass must not send it to "unattempted"
+    const already = await run(s, { marks: 3, text, subject: 'Science', verdict: true, steps: steps.map((st, i) => (i === 1 ? { ...st, description: 'state symbols in the chemical equation', studentWork: null, status: 'missing', mistakeType: 'presentation' } : st)) });
+    assert.equal(already.result.annotatedSteps[1].status + '/' + already.result.annotatedSteps[1].mistakeType, 'missing/presentation', s.id + ': the model\'s own missing/presentation stands');
+    assert.equal(already.result.marksLostByType.presentation, 0.5, s.id);
     const maths = await run(s, { marks: 3, text, subject: 'Maths', verdict: true, steps });
     assert.equal(maths.result.marksAwarded, 2.5, s.id + ': no mark moves');
     assert.equal(maths.result.marksLostByType.presentation + maths.result.marksLostByType.unattempted, 0.5, s.id);
