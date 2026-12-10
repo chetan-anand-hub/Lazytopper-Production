@@ -50,6 +50,7 @@ import { recordRevealOnServer } from "./revealAnswerClient";
 import type { RevealOutcome } from "./chapterTestGradeService";
 import { adoptBankMark } from "./markOnPhoto";
 import { mergeMissingPageReply } from "../lib/missingPage";
+import { missingPageJob, missingPageKey, missingPagePlanFor } from "./missingPagePlan";
 import type { MissingPageOutcome } from "./chapterTestGradeService";
 import {
   buildFullMockSessionRecord,
@@ -436,6 +437,8 @@ export async function gradeFullMockMissingPage(args: {
   indexes: number[];
   image: { imageBase64: string; imageMimeType: string };
   focus?: SessionFocusAggregates;
+  /** The sitting's frozen Section A score (review S4: with it the request carries the record plan). */
+  objective?: ObjectiveScore | null;
 }): Promise<MissingPageOutcome> {
   const { user, paper, subject, response, indexes, image, focus } = args;
   const listed = indexes.flatMap((i) => {
@@ -444,21 +447,35 @@ export async function gradeFullMockMissingPage(args: {
     return q ? [q] : [];
   });
   if (listed.length === 0) return { kind: "unread" };
+  // REVIEW S4 — the job path (a retry resumes the same job, never a second charge) with the carried plan (a closed tab merges).
+  const key = await missingPageKey(paper.worksheetId, listed.map((q) => q.qNumber), image.imageBase64);
+  const job = missingPageJob(paper.worksheetId);
+  const plan = args.objective && user?.uid && !user.isLocalSession ? missingPagePlanFor("full-mock", { key, code: args.code, subject, paper, objective: args.objective, response, listed: listed.map((q) => q.qNumber), ...(focus ? { focus } : {}) }) : undefined;
   const reply = await gradeWorksheet(
-    { worksheetId: paper.worksheetId, subject: paper.subject, questions: listed.map(chapterTestQuestionInput), imageBase64: image.imageBase64, imageMimeType: image.imageMimeType },
-    { surface: "full-mock", paperKey: paper.worksheetId },
+    { worksheetId: paper.worksheetId, subject: paper.subject, questions: listed.map(chapterTestQuestionInput), imageBase64: image.imageBase64, imageMimeType: image.imageMimeType, ...(plan ? { recordPlan: plan } : {}) },
+    { surface: "full-mock", paperKey: paper.worksheetId, job },
   );
-  const { response: merged, changed } = mergeMissingPageReply(response, indexes, reply);
-  if (changed.length === 0) return { kind: "unread" };
+  const built = plan && user?.uid && reply && reply.ok !== false ? finalizeRecordPlan(plan, reply, user.uid) : null;
+  const local = mergeMissingPageReply(response, indexes, reply);
+  if (local.changed.length === 0) return { kind: "unread" };
+  const merged = built ? built.payload.response : local.response;
+  const changed = local.changed;
   saveWorksheetGrade(paper.worksheetId, merged);
-  for (const i of changed) {
-    try {
-      // eslint-disable-next-line no-await-in-loop
-      await recordFullMockQuestion(user, paper.worksheetId, paper.questions.find((x) => x.qNumber === merged.results[i].qNumber), merged.results[i]);
-    } catch (e) {
-      console.warn("[fullMockGradeService] MI record for a missing-page answer failed (grade preserved)", e);
-    }
-  }
+  const intake = await pageMiIntake({
+    user, code: args.code, job: undefined, key: plan ? key : null, sentPlan: !!plan, items: built?.mi.items ?? null,
+    feedOne: (it) => recordFullMockQuestion(user, paper.worksheetId, paper.questions.find((x) => x.qNumber === it.g.qNumber), it.g),
+    legacyFeed: async () => {
+      for (const i of changed) {
+        try {
+          // eslint-disable-next-line no-await-in-loop
+          await recordFullMockQuestion(user, paper.worksheetId, paper.questions.find((x) => x.qNumber === merged.results[i].qNumber), merged.results[i]);
+        } catch (e) {
+          console.warn("[fullMockGradeService] MI record for a missing-page answer failed (grade preserved)", e);
+        }
+      }
+    },
+  });
+  const keepPending = intake.keepPending && built ? { key, mi: built.mi } : null;
   let savedCode: string | undefined;
   let savedRecord: SessionRecord | undefined;
   try {
@@ -467,7 +484,7 @@ export async function gradeFullMockMissingPage(args: {
       const code = currentCodeForPaper(user, paper.worksheetId, "full-mock", args.code);
       const record = buildFullMockSessionRecord({ paper, code, subject, response: merged, uid, focus });
       savedRecord = record;
-      const written = await writeFullRecord(user, uid, record, paper.worksheetId, merged);
+      const written = await writeFullRecord(user, uid, record, paper.worksheetId, merged, keepPending, plan ? key : null);
       savedCode = written.code;
       savedRecord = written.record;
     }

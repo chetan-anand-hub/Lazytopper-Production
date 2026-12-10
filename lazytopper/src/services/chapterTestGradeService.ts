@@ -50,6 +50,7 @@ import { durablePlanWanted, noteGradeSaved, noteGradeSent, pageMiIntake, resumed
 import { recordRevealOnServer } from "./revealAnswerClient";
 import { adoptBankMark } from "./markOnPhoto";
 import { mergeMissingPageReply } from "../lib/missingPage";
+import { missingPageJob, missingPageKey, missingPagePlanFor } from "./missingPagePlan";
 import { conceptForBankQuestionId } from "./mistakeConcept";
 import { recordAttempt } from "./practiceInsights";
 import {
@@ -537,6 +538,9 @@ export async function gradeChapterTestMissingPage(args: {
   response: WorksheetGradeResponse;
   indexes: number[];
   image: { imageBase64: string; imageMimeType: string };
+  /** The paper's frozen Section A score (the saved copy's). With it the request carries the record plan (review S4: a closed tab
+   *  still merges server-side); without it the grade is still a job (a retry never charges twice). */
+  objective?: ObjectiveScore | null;
 }): Promise<MissingPageOutcome> {
   const { user, paper, subject, topicKey, response, indexes, image } = args;
   const listed = indexes.flatMap((i) => {
@@ -545,21 +549,38 @@ export async function gradeChapterTestMissingPage(args: {
     return q ? [q] : [];
   });
   if (listed.length === 0) return { kind: "unread" };
+  // REVIEW S4 — the job path: the same page sent again resumes the same job (content-derived key), and the plan's carry lets the
+  // server merge and save the paper even if this tab is closed.
+  const key = await missingPageKey(paper.worksheetId, listed.map((q) => q.qNumber), image.imageBase64);
+  const job = missingPageJob(paper.worksheetId);
+  const plan = args.objective && user?.uid && !user.isLocalSession ? missingPagePlanFor("chapter-test", { key, code: args.code, subject, topicKey, paper, objective: args.objective, response, listed: listed.map((q) => q.qNumber) }) : undefined;
   const reply = await gradeWorksheet(
-    { worksheetId: paper.worksheetId, subject: paper.subject, questions: listed.map(chapterTestQuestionInput), imageBase64: image.imageBase64, imageMimeType: image.imageMimeType },
-    { surface: "chapter-test", paperKey: paper.worksheetId },
+    { worksheetId: paper.worksheetId, subject: paper.subject, questions: listed.map(chapterTestQuestionInput), imageBase64: image.imageBase64, imageMimeType: image.imageMimeType, ...(plan ? { recordPlan: plan } : {}) },
+    { surface: "chapter-test", paperKey: paper.worksheetId, job },
   );
-  const { response: merged, changed } = mergeMissingPageReply(response, indexes, reply);
-  if (changed.length === 0) return { kind: "unread" };
+  // THE merge — the server's own when the plan is there (one builder: the page's paper IS the server's), else the page's.
+  const built = plan && user?.uid && reply && reply.ok !== false ? finalizeRecordPlan(plan, reply, user.uid) : null;
+  const local = mergeMissingPageReply(response, indexes, reply);
+  if (local.changed.length === 0) return { kind: "unread" };
+  const merged = built ? built.payload.response : local.response;
+  const changed = local.changed;
   saveWorksheetGrade(paper.worksheetId, merged);
-  for (const i of changed) {
-    try {
-      // eslint-disable-next-line no-await-in-loop
-      await recordChapterTestQuestion(user, paper.worksheetId, paper.questions.find((x) => x.qNumber === merged.results[i].qNumber), merged.results[i]);
-    } catch (e) {
-      console.warn("[chapterTestGradeService] MI record for a missing-page answer failed (grade preserved)", e);
-    }
-  }
+  // MI exactly once: the server's record (if it saved one) is claimed; else the page feeds just the newly graded questions.
+  const intake = await pageMiIntake({
+    user, code: args.code, job: undefined, key: plan ? key : null, sentPlan: !!plan, items: built?.mi.items ?? null,
+    feedOne: (it) => recordChapterTestQuestion(user, paper.worksheetId, paper.questions.find((x) => x.qNumber === it.g.qNumber), it.g),
+    legacyFeed: async () => {
+      for (const i of changed) {
+        try {
+          // eslint-disable-next-line no-await-in-loop
+          await recordChapterTestQuestion(user, paper.worksheetId, paper.questions.find((x) => x.qNumber === merged.results[i].qNumber), merged.results[i]);
+        } catch (e) {
+          console.warn("[chapterTestGradeService] MI record for a missing-page answer failed (grade preserved)", e);
+        }
+      }
+    },
+  });
+  const keepPending = intake.keepPending && built ? { key, mi: built.mi } : null;
   let savedCode: string | undefined;
   let savedRecord: SessionRecord | undefined;
   try {
@@ -568,7 +589,7 @@ export async function gradeChapterTestMissingPage(args: {
       const code = currentCodeForPaper(user, paper.worksheetId, "chapter-test", args.code);
       const record = buildChapterTestSessionRecord({ paper, code, subject, topicKey, response: merged, uid });
       savedRecord = record;
-      const written = await writeFullRecord(user, uid, record, paper.worksheetId, merged);
+      const written = await writeFullRecord(user, uid, record, paper.worksheetId, merged, keepPending, plan ? key : null);
       savedCode = written.code;
       savedRecord = written.record;
     }

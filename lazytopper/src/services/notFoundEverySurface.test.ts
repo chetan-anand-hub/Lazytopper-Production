@@ -72,17 +72,19 @@ describe("Answer Checker — whole paper", () => {
   });
 });
 
-describe("Answer Checker — single question, and Important Questions (the lock-step copy)", () => {
-  const check = (over: Partial<CheckSolutionResponse>) => ({ ok: true, totalMarks: 3, marksAwarded: 0, percentage: 0, annotatedSteps: [], ...over }) as CheckSolutionResponse;
-  it("not found = Not attempted · 0 (graded, in the total); unreadable stays not graded; both adapters agree", () => {
+describe("Answer Checker — single question, and Important Questions: NOT converted (review S1, cofounder decision)", () => {
+  // The server's single-check body as it really is (server/routes/checkSolution.cjs): a not-graded answer is couldNotRead with its
+  // words in teacherNote — there is no `note`. A single answer stays "We couldn't find / read your answer — upload it again":
+  // not graded, never a final 0 (a wrong or blank photo must not become one).
+  const wire = { ok: true, totalMarks: 3, marksAwarded: 0, percentage: 0, annotatedSteps: [], couldNotRead: true, notGraded: "unreadable", teacherNote: NOT_FOUND } as unknown as CheckSolutionResponse;
+  it("both one-question adapters leave it not graded, and agree", () => {
     for (const adapt of [singleCheckToWorksheetResponse, iqCheckToResponse]) {
-      const nf = adapt(check({ couldNotRead: true, note: NOT_FOUND } as never));
-      expect(isNotFoundNotAttempted(nf.results[0])).toBe(true);
-      expect([nf.gradedCount, nf.pendingCount, nf.gradedMarksAwarded, nf.gradedMarksTotal]).toEqual([1, 0, 0, 3]);
-      const blur = adapt(check({ couldNotRead: true, note: "The photo is too blurry to read" } as never));
-      expect([blur.gradedCount, blur.pendingCount]).toEqual([0, 1]);
+      const r = adapt(wire);
+      expect(isGradedQuestion(r.results[0])).toBe(false);
+      expect(isNotFoundNotAttempted(r.results[0])).toBe(false);
+      expect([r.gradedCount, r.pendingCount]).toEqual([0, 1]);
     }
-    expect(iqCheckToResponse(check({ couldNotRead: true, note: NOT_FOUND } as never))).toEqual(singleCheckToWorksheetResponse(check({ couldNotRead: true, note: NOT_FOUND } as never)));
+    expect(iqCheckToResponse(wire)).toEqual(singleCheckToWorksheetResponse(wire));
   });
 });
 
@@ -103,5 +105,17 @@ describe("Quick Practice graded set", () => {
     expect(e3.notGraded).toBe("could-not-read");
     expect(recordAttemptMock).toHaveBeenCalledTimes(1); // only Q1: never the not-found answer
     expect(recordMistakeMock).toHaveBeenCalledTimes(1);
+  });
+  it("review S2: an MCQ answered IN THE APP (a pick) whose photo was 'not found' is never converted or flagged — scored from its pick", async () => {
+    const mcq: QuickPracticeSavedAnswer = { ...ans(2), marks: 1, section: "A", objective: true, options: ["1", "2", "3", "4"], answer: "2", pickedOption: "2", pickedCorrect: true };
+    const typed: QuickPracticeSavedAnswer = { ...ans(3), textAnswer: "my working" };
+    const out = await gradeQuickPracticeBatch({
+      worksheetId: "qp-2", subject: "Maths", answers: [ans(1), mcq, typed], user: USER,
+      grade: async () => body([graded(1, 2), notFound(2, 1), notFound(3)]),
+    });
+    const [, e2, e3] = out.entries;
+    expect(e2.notFoundOnPages).toBeUndefined();
+    expect(e3.notFoundOnPages).toBeUndefined();
+    expect(e3.graded).toBeUndefined(); // typed working on a not-found photo: not graded, as before — never a final 0
   });
 });

@@ -491,6 +491,30 @@ describe("N4 — a job kept after a network give-up is resumed only for the SAME
   });
 });
 
+/* ── MISSING-PAGE-1 review S4: a missing-page grade timed out on the device is retried WITHOUT a second charge ── */
+
+describe("MISSING-PAGE-1 (review S4) — retry after a time-out resumes the SAME job: graded and charged once", () => {
+  it("the same page sent again is the same request (content-derived plan key, per-paper store): no second POST", async () => {
+    const { missingPageJob, missingPageKey } = await import("../services/missingPagePlan");
+    const wid = "ws-missing-page-s4";
+    const key = await missingPageKey(wid, [2, 3], "UEFHRQ==");
+    expect(key).toMatch(/^[0-9a-f]{32}$/);
+    expect(await missingPageKey(wid, [2, 3], "UEFHRQ==")).toBe(key); // the same page -> the same key
+    expect(await missingPageKey(wid, [2, 3], "T1RIRVI=")).not.toBe(key); // another photo -> another key (a new grade)
+    const req = () => ({ ...REQ, worksheetId: wid, questions: REQ.questions.slice(1), imageBase64: "UEFHRQ==", recordPlan: { v: 1, key, kind: "worksheet", code: "WS-M-RN-01" } as never });
+    // 1st tap: accepted, then the device loses the server (the server goes on, grades and charges)
+    script = [() => ({ status: 202, body: ACCEPTED }), ...Array.from({ length: MAX_CONSECUTIVE_POLL_FAILURES }, () => () => "network" as const)];
+    await expect(gradeWorksheet(req(), { surface: "worksheet", job: missingPageJob(wid) })).rejects.toBeInstanceOf(GradingNetworkError);
+    expect(posts()).toHaveLength(1);
+    requests = [];
+    // 2nd tap, the same page: the kept job is polled — NO second grade request, so no second charge
+    script = [() => ({ status: 200, body: { ok: true, jobId: JOB_ID, state: "done", total: 2, done: 2, results: [], final: FINAL } })];
+    await gradeWorksheet(req(), { surface: "worksheet", job: missingPageJob(wid) });
+    expect(posts()).toHaveLength(0);
+    expect(polls()[0].url).toBe(POLL);
+  });
+});
+
 /* ── §2/§11 guards ────────────────────────────────────────────────────────── */
 
 describe("§2/§11 — the free check never sends the opt-in", () => {

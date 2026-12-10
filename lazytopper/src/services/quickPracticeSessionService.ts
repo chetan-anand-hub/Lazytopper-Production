@@ -1051,7 +1051,10 @@ export async function gradeQuickPracticeBatch(args: {
     const entry = localEntry(answer);
     const sentRow = byQNumber.get(answer.qNumber);
     if (!sentRow) return entry;
-    const result = shownRows.get(answer.qNumber) ?? sentRow;
+    // REVIEW S2: an answer the student also gave IN THE APP (an MCQ pick, typed working) was not "missing from the photo" — it is
+    // never converted or flagged (an MCQ is scored from its pick, as before).
+    const inApp = nonEmpty(answer.pickedOption) || nonEmpty(answer.textAnswer);
+    const result = inApp ? sentRow : shownRows.get(answer.qNumber) ?? sentRow;
     if (isNotFoundNotAttempted(result)) entry.notFoundOnPages = true;
     const raw = batchGradeToCheckSolution(result);
     // ★★★ SITE 1 of 2 — WHAT THE SCORECARD RENDERS. `entry.graded` is the value

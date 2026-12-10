@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { isNotFoundNotAttempted, withNotFoundAsNotAttempted } from "../../lib/notFoundNotAttempted";
-import { isMissingRow, missingPageSummary, SINGLE_REUPLOAD_ACTION, SINGLE_REUPLOAD_LINE } from "../../lib/missingPage";
+import { missingPageSummary, SINGLE_REUPLOAD_ACTION, SINGLE_REUPLOAD_LINE } from "../../lib/missingPage";
 import { flushSync } from "react-dom";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ReturnTicketStrip, useReturnTicket } from "../../components/navigation/ReturnTicket";
@@ -4964,17 +4964,13 @@ const DesktopCheckImprovePageInner: React.FC<{
         <PageHeader
           showBack
           onBack={resetToInput}
-          eyebrow={isMissingRow(result as never) ? "Answer Checker · Not attempted · 0" : "Answer Checker · Not graded"}
+          eyebrow="Answer Checker · Not graded"
           title={`${resultCtx.topicName || resultCtx.subject} · ${
             resultCtx.question.length > 60 ? resultCtx.question.slice(0, 57) + "…" : resultCtx.question
           }`}
-          description={
-            // MISSING-PAGE-1 (owner ruling 10 Dec 2026, every surface): no answer found = "Not attempted · 0", never a mistake (no MI
-            // entry, no attempt); an unreadable answer stays "not graded".
-            isMissingRow(result as never)
-              ? "Not attempted · 0 — no answer found on your page. Not counted as a mistake."
-              : "Nothing was marked, scored 0 or saved for this answer."
-          }
+          // MISSING-PAGE-1 (review S1): a single answer not found / not read stays NOT GRADED (never a final 0), with the owner's
+          // single-question line and "Upload it again".
+          description="Nothing was marked, scored 0 or saved for this answer."
           actions={
             <button type="button" style={buttonAccent} onClick={resetToInput}>
               {SINGLE_REUPLOAD_ACTION}
@@ -4982,7 +4978,7 @@ const DesktopCheckImprovePageInner: React.FC<{
           }
         />
         <div style={{ ...cardStyle, padding: 24 }} data-testid="ci-single-reupload">
-          {isMissingRow(result as never) ? <p><b>Not attempted · 0</b> — no answer found on your page.</p> : <GradeStateNotice question={result} />}
+          <GradeStateNotice question={result} />
           <p><b>{SINGLE_REUPLOAD_LINE}</b></p>
         </div>
       </div>,

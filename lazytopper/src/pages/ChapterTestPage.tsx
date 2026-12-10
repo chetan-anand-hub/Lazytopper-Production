@@ -143,7 +143,7 @@ import { resultCardParts } from "../components/results/scoreTotals";
 import { CT_CSS } from "../components/chaptertest/chapterTestStyles";
 import NotFoundAddPageLine from "../components/chaptertest/NotFoundAddPageLine";
 import { MISSING_PAGE_STILL_COPY, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../lib/missingPage";
-import { ADD_PAGES_UPLOAD_BANNER, ADD_PAGES_USES_CHECK_LINE, notCountedReasonOf } from "../lib/notFoundNotAttempted";
+import { ADD_PAGES_USES_CHECK_LINE, notCountedReasonOf } from "../lib/notFoundNotAttempted";
 import ChapterTestNavigator from "../components/chaptertest/ChapterTestNavigator";
 import ChapterTestResultsPanel, { ChapterTestResultsButton } from "../components/chaptertest/ChapterTestResultsPanel";
 import { useQuestionTimes } from "../components/testAnalysis/questionTimes";
@@ -561,16 +561,8 @@ export default function ChapterTestPage() {
   // ── Results state (two-phase) ────────────────────────────────────────────────
   const [objective, setObjective] = useState<ObjectiveScore | null>(null);
   const [resultsPhase, setResultsPhase] = useState<"partial" | "full">("partial");
-  // LIVE-FIX-1 #5 - "If you answered these, upload all your pages again, including the missing one": back to THIS paper's upload step (the same step the first upload used;
-  // the grade then replaces this result under the same code). Re-upload rules and check counts are the server's, unchanged.
-  // REVIEW B2: the upload step it opens says to upload EVERY page (the new check replaces the last one; grades are not merged).
-  const [addingPages, setAddingPages] = useState(false);
-  useEffect(() => {
-    if (resultsPhase === "full") setAddingPages(false);
-  }, [resultsPhase]);
-  useEffect(() => {
-    if (phase !== "results") setAddingPages(false); // leaving the paper ends the add-pages step
-  }, [phase]);
+  // MISSING-PAGE-1 (owner rulings A): the LIVE-FIX-1 #5 "Upload all pages again" step is retired — the missing-page box uploads
+  // just the missing / clearer page (only those questions are graded and merged).
   const [scorecardOpen, setScorecardOpen] = useState(false);
   const [fullResponse, setFullResponse] = useState<WorksheetGradeResponse | null>(null);
   // SHEET-HEADER-1 — when THIS fullResponse was marked (set beside it; it is only ever set from a fresh grade).
@@ -651,6 +643,8 @@ export default function ChapterTestPage() {
     /** MARK-ON-PHOTO-2: that saved copy's paper and chapter (only with canAddPages), so a question can be marked on its photo. */
     paper?: PersistedWorksheet;
     topicKey?: string;
+    /** MISSING-PAGE-1 (review S4): the saved copy's frozen Section A score, so a missing-page grade carries the record plan. */
+    objective?: ObjectiveScore | null;
   } | null>(null);
 
   // MARK-ON-PHOTO-2 (owner rulings 25 Nov 2026) — "Mark it on your photo" on a fresh result and on a re-opened one that offers
@@ -1611,7 +1605,7 @@ export default function ChapterTestPage() {
         const snap = await loadChapterTestPaper(user, record.id);
         canAddPages = Boolean(snap && snap.objective && !needsSectionAPicks(snap));
         if (canAddPages && snap) {
-          setReopen({ record, response: payload?.response ?? null, canAddPages, paper: snap.paper, topicKey: snap.topicKey });
+          setReopen({ record, response: payload?.response ?? null, canAddPages, paper: snap.paper, topicKey: snap.topicKey, objective: snap.objective ?? null });
           return;
         }
       }
@@ -1650,14 +1644,14 @@ export default function ChapterTestPage() {
     (where: "fresh" | "reopen") => {
       if (where === "fresh") {
         return paper && nomen && fullResponse && resultsPhase === "full"
-          ? { paper, code: nomen.code, subject: sessionSubject, topicKey, response: fullResponse }
+          ? { paper, code: nomen.code, subject: sessionSubject, topicKey, response: fullResponse, objective }
           : null;
       }
       return reopen && reopen.canAddPages && reopen.paper && reopen.response
-        ? { paper: reopen.paper, code: reopen.record.id, subject: reopen.record.subject, topicKey: reopen.topicKey || topicKey, response: reopen.response }
+        ? { paper: reopen.paper, code: reopen.record.id, subject: reopen.record.subject, topicKey: reopen.topicKey || topicKey, response: reopen.response, objective: reopen.objective ?? null }
         : null;
     },
-    [paper, nomen, fullResponse, resultsPhase, sessionSubject, topicKey, reopen],
+    [paper, nomen, fullResponse, resultsPhase, sessionSubject, topicKey, reopen, objective],
   );
 
   const submitMark = useCallback(
@@ -1821,7 +1815,7 @@ export default function ChapterTestPage() {
     if (!Array.isArray(objective.results)) return null;
     return buildChapterTestResponse({ paper, objective, subjectiveQuestions: subjectiveQs, subjectiveResponse: null });
   }, [paper, objective, subjectiveQs, partialRevealed]);
-  const canRevealPartial = !!user?.uid && !user.isLocalSession && !!paper && !!nomen && !!partialResult && resultsPhase === "partial" && !addingPages;
+  const canRevealPartial = !!user?.uid && !user.isLocalSession && !!paper && !!nomen && !!partialResult && resultsPhase === "partial";
   const revealPartial = useCallback(
     async (indexes: number | number[]) => {
       if (!canRevealPartial || !paper || !nomen || !partialResult || revealBusy) return;
@@ -2552,15 +2546,8 @@ export default function ChapterTestPage() {
               }
               upload={
                 <>
-                  {/* REVIEW B2 - the upload step opened by "Upload all pages again": every page, and what it costs on a series paper. */}
-                  {addingPages && (
-                    <p className="lt-ct__nfna" data-testid="add-pages-banner">
-                      <b>{ADD_PAGES_UPLOAD_BANNER}</b>
-                      {!!seriesTest && !boardPassHolder ? ` ${ADD_PAGES_USES_CHECK_LINE}` : ""}
-                    </p>
-                  )}
                   {/* TS-PACK-1: a Test Series Pack owner sees how many checks this series paper has left. */}
-                  <SeriesChecksLeftLine uid={user?.uid ?? null} worksheetId={paper.worksheetId} refreshKey={`${resultsPhase}:${grading}`} freeTest={freeWritten} notCountedReason={addingPages ? notCountedReasonOf(fullResponse?.results) : null} />
+                  <SeriesChecksLeftLine uid={user?.uid ?? null} worksheetId={paper.worksheetId} refreshKey={`${resultsPhase}:${grading}`} freeTest={freeWritten} notCountedReason={null} />
                   <ChapterTestUploadPanel
                     name={nomen.name}
                     code={nomen.code}

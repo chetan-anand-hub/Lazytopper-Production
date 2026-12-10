@@ -24,7 +24,6 @@ import { buildChapterTestSessionRecord, buildFullMockSessionRecord } from "../se
 import { isFullyGradedFullPaper, buildBoardScoreView } from "./fullmock/boardEstimate";
 import { gradeStateOf, isGradedQuestion, isLossOnlyNotAttempted, isNotFoundOnPages, paperMarksLost } from "./mistakeDisplay";
 import {
-  ADD_PAGES_UPLOAD_BANNER,
   ADD_PAGES_USES_CHECK_LINE,
   NOT_FOUND_ADD_PAGE_ACTION,
   NOT_FOUND_NOT_ATTEMPTED_NOTE,

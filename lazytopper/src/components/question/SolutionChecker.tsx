@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from "react";
-import { isMissingRow, isUnreadableRow, SINGLE_REUPLOAD_ACTION, SINGLE_REUPLOAD_LINE } from "../../lib/missingPage";
+import { SINGLE_REUPLOAD_ACTION, SINGLE_REUPLOAD_LINE } from "../../lib/missingPage";
 import "./solutionCheckerSaved.css";
 import { Link, useLocation } from "react-router-dom";
 import {
@@ -38,6 +38,7 @@ import {
   stepForDisplay,
   totalCount,
   isGradedQuestion,
+  gradeStateOf,
   questionMarksLost,
   splitWithdrawnSteps,
 } from "../../lib/mistakeDisplay";
@@ -1473,18 +1474,11 @@ export function SolutionChecker({
           {/* PR-2 (B8) — a result that was not graded: its honest state, no mark, no steps. */}
           {!isGradedQuestion(result) ? (
             <>
-              {/* MISSING-PAGE-1 (owner ruling 10 Dec 2026, every surface): no answer found on the page = "Not attempted · 0" (never a
-                  mistake — the check is not recorded as one); only an unreadable answer keeps its "not graded" notice. */}
-              {isMissingRow(result as never) ? (
-                <div className="lt-sc-reupload" data-testid="sc-single-not-attempted">
-                  <b>Not attempted · 0</b> — no answer found on your page.
-                </div>
-              ) : (
-                <GradeStateNotice question={result} />
-              )}
-              {/* MISSING-PAGE-1 (owner rulings A) — a single answer not found / not read (Important Questions, every checker card):
-                  the owner's line and ONE way on — back to the empty answer, same question. The unread check charged nothing. */}
-              {isUnreadableRow(result as never) || isMissingRow(result as never) ? (
+              <GradeStateNotice question={result} />
+              {/* MISSING-PAGE-1 (owner rulings A; review S1) — a SINGLE answer not found / not read (Important Questions, every checker
+                  card) stays NOT GRADED (never a final 0: a wrong or blank photo must not become one), with the owner's single-question
+                  line and ONE way on — back to the empty answer, same question. The unread check charged nothing. */}
+              {gradeStateOf(result) === "could-not-read" || gradeStateOf(result) === "unread-option" ? (
                 <div className="lt-sc-reupload" data-testid="sc-reupload-single">
                   <style>{REUPLOAD_CSS}</style>
                   <b>{SINGLE_REUPLOAD_LINE}</b>{" "}

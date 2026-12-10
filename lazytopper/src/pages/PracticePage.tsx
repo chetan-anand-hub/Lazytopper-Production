@@ -3982,7 +3982,8 @@ const packTopicKey = useMemo(() => {
     // merged re-grade of just those answers is a follow-up), never a guessed mark.
     const unread: WorksheetQuestionGrade[] = committedPoolSelection.displayed.flatMap((q, i) => {
       const e = entries[i];
-      if (String(q.id) in revealedById || !e) return [];
+      // REVIEW S2: an answer also given in the app (an MCQ pick) is never flagged as missing from the photo.
+      if (String(q.id) in revealedById || !e || e.pickedOption) return [];
       const totalMarks = Number(q.marks) || 0;
       // not found on the photo: "Not attempted · 0" (graded), listed as "No answer found on your pages"
       if (e.notFoundOnPages) return [asNotFoundNotAttempted({ qNumber: i + 1, couldNotRead: true, totalMarks, note: "not found on the uploaded pages" } as WorksheetQuestionGrade)];

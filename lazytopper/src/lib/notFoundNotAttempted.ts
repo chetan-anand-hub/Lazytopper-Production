@@ -44,8 +44,6 @@ export function notFoundAddPageLine(count: number): string {
 /** The action's label (REVIEW B2). */
 export const NOT_FOUND_ADD_PAGE_ACTION = "Upload all pages again";
 
-/** REVIEW B2 - the banner on the upload step that action opens. */
-export const ADD_PAGES_UPLOAD_BANNER = "Upload every page of this paper, not just the missing one — this check replaces the last one.";
 /** ...and, on a Test Series paper without the Board Pass (an owner's paper or the free test), what it costs. RE-REVIEW SF2: said
  *  plainly - the page cannot tell whether this paper's one free re-check is still unused, so it promises none. */
 export const ADD_PAGES_USES_CHECK_LINE = "It uses one of this paper's checks.";
@@ -183,11 +181,3 @@ export function withNotFoundAsNotAttempted<R extends WorksheetGradeResponse>(res
   };
 }
 
-/**
- * MISSING-PAGE-1 — ONE question checked on its own (Answer Checker single, Important Questions): there is no other answer to
- * prove the page was the student's, so the "nothing gradable" guard of a paper does not apply — the question's own answer not
- * being on the page IS the finding. Not found -> "Not attempted · 0"; anything else unchanged. PURE.
- */
-export function singleNotFoundAsNotAttempted<T extends WorksheetQuestionGrade>(row: T): T {
-  return (row && row.revealedAnswer !== true ? asNotFoundNotAttempted(row) : row) as T;
-}

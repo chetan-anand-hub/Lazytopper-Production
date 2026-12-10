@@ -45,6 +45,7 @@ import { REVEAL_FAILED_COPY, isAwaitingUploadRow } from "../lib/revealAnswerCopy
 import { recordRevealOnServer } from "./revealAnswerClient";
 import { adoptBankMark } from "./markOnPhoto";
 import { mergeMissingPageReply } from "../lib/missingPage";
+import { missingPageJob, missingPageKey, missingPageWorksheetPlan } from "./missingPagePlan";
 import { recordAttempt } from "./practiceInsights";
 import {
   ensureWorksheetSessionCode,
@@ -449,36 +450,50 @@ export async function gradeWorksheetMissingPage(args: {
     return q ? [q] : [];
   });
   if (listed.length === 0) return { kind: "unread" };
+  // REVIEW S4 — the job path (a retry resumes the same job, never a second charge) with the carried plan (a closed tab merges).
+  const key = await missingPageKey(worksheet.worksheetId, listed.map((q) => q.qNumber), image.imageBase64);
+  const job = missingPageJob(worksheet.worksheetId);
+  let nomen: { code: string; name: string } | null = null;
+  try {
+    nomen = await ensureWorksheetSessionCode(worksheet, user, listStoredWorksheetsLite());
+  } catch {
+    nomen = null;
+  }
+  const plan = nomen && user?.uid && !user.isLocalSession ? missingPageWorksheetPlan({ key, code: nomen.code, worksheet, response, indexes }) : undefined;
   const reply = await gradeWorksheet(
-    { worksheetId: worksheet.worksheetId, subject: worksheet.subject, questions: listed.map(worksheetQuestionInput), imageBase64: image.imageBase64, imageMimeType: image.imageMimeType },
-    { surface: "worksheet", paperKey: worksheet.worksheetId },
+    { worksheetId: worksheet.worksheetId, subject: worksheet.subject, questions: listed.map(worksheetQuestionInput), imageBase64: image.imageBase64, imageMimeType: image.imageMimeType, ...(plan ? { recordPlan: plan } : {}) },
+    { surface: "worksheet", paperKey: worksheet.worksheetId, job },
   );
+  const built = plan && user?.uid && reply && reply.ok !== false ? finalizeRecordPlan(plan, reply, user.uid) : null;
   const out = mergeMissingPageReply(response, indexes, reply);
   if (out.changed.length === 0) return { kind: "unread" };
-  const merged = stampFromPaper(out.response, worksheet.questions, { blueprintFallback: true });
+  const merged = built ? built.payload.response : stampFromPaper(out.response, worksheet.questions, { blueprintFallback: true });
   saveWorksheetGrade(worksheet.worksheetId, merged);
-  for (const i of out.changed) {
-    try {
-      // eslint-disable-next-line no-await-in-loop
-      await recordWorksheetQuestion(user, worksheet.worksheetId, worksheet.questions.find((x) => x.qNumber === merged.results[i].qNumber)!, merged.results[i]);
-    } catch (e) {
-      console.warn("[worksheetGradeService] MI record for a missing-page answer failed (grade preserved)", e);
-    }
-  }
-  let sessionCode: string | undefined;
-  let sessionName: string | undefined;
+  const qOf = (n: number) => worksheet.questions.find((x) => x.qNumber === n);
+  const intake = await pageMiIntake({
+    user, code: nomen?.code ?? "", job: undefined, key: plan ? key : null, sentPlan: !!plan, items: built?.mi.items ?? null,
+    feedOne: (it) => recordWorksheetQuestion(user, worksheet.worksheetId, qOf(it.g.qNumber), it.g),
+    legacyFeed: async () => {
+      for (const i of out.changed) {
+        try {
+          // eslint-disable-next-line no-await-in-loop
+          await recordWorksheetQuestion(user, worksheet.worksheetId, qOf(merged.results[i].qNumber), merged.results[i]);
+        } catch (e) {
+          console.warn("[worksheetGradeService] MI record for a missing-page answer failed (grade preserved)", e);
+        }
+      }
+    },
+  });
+  const keepPending = intake.keepPending && built ? { key, mi: built.mi } : null;
   try {
-    const nomen = await ensureWorksheetSessionCode(worksheet, user, listStoredWorksheetsLite());
-    sessionCode = nomen.code;
-    sessionName = nomen.name;
     const uid = user?.uid;
-    if (uid && !user?.isLocalSession) {
-      writeWorksheetRecord(user, uid, buildWorksheetSessionRecord(worksheet, merged, nomen, uid), nomen.code, worksheet.worksheetId, merged);
+    if (nomen && uid && !user?.isLocalSession) {
+      writeWorksheetRecord(user, uid, buildWorksheetSessionRecord(worksheet, merged, nomen as never, uid), nomen.code, worksheet.worksheetId, merged, keepPending, plan ? key : null);
     }
   } catch (error) {
     console.warn("[worksheetGradeService] missing-page record write failed", error);
   }
-  return { kind: "merged", response: merged, changed: out.changed, ...(sessionCode ? { sessionCode, sessionName } : {}) };
+  return { kind: "merged", response: merged, changed: out.changed, ...(nomen ? { sessionCode: nomen.code, sessionName: nomen.name } : {}) };
 }
 
 /**

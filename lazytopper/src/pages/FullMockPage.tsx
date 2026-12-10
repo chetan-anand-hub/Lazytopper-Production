@@ -172,7 +172,7 @@ import { paperMarksScore, resultCardParts } from "../components/results/scoreTot
 import { boardEstimateDisabled } from "../lib/fullmock/boardEstimateFlag";
 import { CT_CSS } from "../components/chaptertest/chapterTestStyles";
 import NotFoundAddPageLine from "../components/chaptertest/NotFoundAddPageLine";
-import { ADD_PAGES_UPLOAD_BANNER, ADD_PAGES_USES_CHECK_LINE, notCountedReasonOf } from "../lib/notFoundNotAttempted";
+import { ADD_PAGES_USES_CHECK_LINE, notCountedReasonOf } from "../lib/notFoundNotAttempted";
 import { MISSING_PAGE_STILL_COPY, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../lib/missingPage";
 import { FM_CSS } from "../components/fullmock/fullMockStyles";
 // TS-FREE-SIGNEDOUT — a signed-out visitor sits a Test Series paper; sign-in is asked for only to get it marked.
@@ -815,16 +815,8 @@ export default function FullMockPage() {
     [moveFmPaper],
   );
   const [resultsPhase, setResultsPhase] = useState<"partial" | "full">("partial");
-  // LIVE-FIX-1 #5 - "If you answered these, upload all your pages again, including the missing one": back to THIS paper's upload step (the same step the first upload used;
-  // the grade then replaces this result under the same code). Re-upload rules and check counts are the server's, unchanged.
-  // REVIEW B2: the upload step it opens says to upload EVERY page (the new check replaces the last one; grades are not merged).
-  const [addingPages, setAddingPages] = useState(false);
-  useEffect(() => {
-    if (resultsPhase === "full") setAddingPages(false);
-  }, [resultsPhase]);
-  useEffect(() => {
-    if (phase !== "results") setAddingPages(false); // leaving the paper ends the add-pages step
-  }, [phase]);
+  // MISSING-PAGE-1 (owner rulings A): the LIVE-FIX-1 #5 "Upload all pages again" step is retired — the missing-page box uploads
+  // just the missing / clearer page (only those questions are graded and merged).
   const [scorecardOpen, setScorecardOpen] = useState(false);
   const [fullResponse, setFullResponse] = useState<WorksheetGradeResponse | null>(null);
   // TS-ANALYSIS-1 (feature 2) — time on screen per question while the mock is being taken (device-local).
@@ -869,6 +861,8 @@ export default function FullMockPage() {
      *  marked on its photo and the record re-saved as it was. */
     paper?: PersistedWorksheet;
     focus?: SessionFocusAggregates;
+    /** MISSING-PAGE-1 (review S4): the saved copy's frozen Section A score, so a missing-page grade carries the record plan. */
+    objective?: ObjectiveScore | null;
   } | null>(null);
 
   // MARK-ON-PHOTO-2 (owner rulings 25 Nov 2026) — "Mark it on your photo" on a fresh result and on a re-opened one that offers
@@ -1603,16 +1597,16 @@ export default function FullMockPage() {
       // REVIEW NIT4: "Upload all pages again" only when this paper's saved copy is there to open (never the no-paper dead end).
       let canAddPages = false;
       // MARK-ON-PHOTO-2: the saved copy's paper (and the sitting's focus figures, as the record carries them) for a mark.
-      let saved: { paper: PersistedWorksheet; focus?: SessionFocusAggregates } | null = null;
+      let saved: { paper: PersistedWorksheet; focus?: SessionFocusAggregates; objective?: ObjectiveScore | null } | null = null;
       if (missingPageSummary(response?.results)) {
         const local = loadFullMockSession(sessionUid, record.id);
         if (local && local.phase === "awaiting-upload" && local.objective) {
           canAddPages = true;
-          saved = { paper: local.paper };
+          saved = { paper: local.paper, objective: local.objective ?? null };
         } else {
           const snap = await fetchFullMockPaperSnapshot(user, record.id);
           canAddPages = Boolean(snap?.objective);
-          if (snap && snap.objective) saved = { paper: snap.paper };
+          if (snap && snap.objective) saved = { paper: snap.paper, objective: snap.objective };
         }
         if (saved && record.focus) saved.focus = record.focus;
       }
@@ -1659,14 +1653,15 @@ export default function FullMockPage() {
               response: fullResponse,
               // AWAIT-1: a mock sat on paper has no measured focus — none is recorded (never zeros), as on its grade.
               focus: downloadedRef.current ? undefined : focusRef.current,
+              objective,
             }
           : null;
       }
       return reopen && reopen.canAddPages && reopen.paper && reopen.response
-        ? { paper: reopen.paper, code: reopen.record.id, subject: reopen.record.subject, response: reopen.response, focus: reopen.focus }
+        ? { paper: reopen.paper, code: reopen.record.id, subject: reopen.record.subject, response: reopen.response, focus: reopen.focus, objective: reopen.objective ?? null }
         : null;
     },
-    [activeMock, fullResponse, resultsPhase, paperSubject, reopen],
+    [activeMock, fullResponse, resultsPhase, paperSubject, reopen, objective],
   );
 
   const submitMark = useCallback(
@@ -1828,7 +1823,7 @@ export default function FullMockPage() {
     if (!Array.isArray(objective.results)) return null;
     return buildFullMockResponse({ paper: activeMock.paper, objective, subjectiveQuestions: fullMockSubjectiveQuestions(activeMock.paper), subjectiveResponse: null });
   }, [activeMock, objective, partialRevealed]);
-  const canRevealPartial = !!user?.uid && !user.isLocalSession && !!activeMock && !!partialResult && resultsPhase === "partial" && !addingPages;
+  const canRevealPartial = !!user?.uid && !user.isLocalSession && !!activeMock && !!partialResult && resultsPhase === "partial";
   const revealPartial = useCallback(
     async (indexes: number | number[]) => {
       if (!canRevealPartial || !activeMock || !partialResult || revealBusy) return;
@@ -3197,15 +3192,8 @@ export default function FullMockPage() {
               }
               upload={
                 <>
-                  {/* REVIEW B2 - the upload step opened by "Upload all pages again": every page, and what it costs on a series paper. */}
-                  {addingPages && (
-                    <p className="lt-ct__nfna" data-testid="add-pages-banner">
-                      <b>{ADD_PAGES_UPLOAD_BANNER}</b>
-                      {onSeriesPaper && !boardPassHolder ? ` ${ADD_PAGES_USES_CHECK_LINE}` : ""}
-                    </p>
-                  )}
                   {/* TS-PACK-1: a Test Series Pack owner sees how many checks this series paper has left. */}
-                  <SeriesChecksLeftLine uid={user?.uid ?? null} worksheetId={activeMock.paper.worksheetId} refreshKey={`${resultsPhase}:${grading}`} freeTest={freeWritten} notCountedReason={addingPages ? notCountedReasonOf(fullResponse?.results) : null} />
+                  <SeriesChecksLeftLine uid={user?.uid ?? null} worksheetId={activeMock.paper.worksheetId} refreshKey={`${resultsPhase}:${grading}`} freeTest={freeWritten} notCountedReason={null} />
                   <ChapterTestUploadPanel
                     eyebrow="Full Mock · Result"
                     sectionsLabel={writtenSectionsLabel}
