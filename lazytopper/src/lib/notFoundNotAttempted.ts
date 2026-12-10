@@ -180,4 +180,3 @@ export function withNotFoundAsNotAttempted<R extends WorksheetGradeResponse>(res
     gradedMarksTotal: halfMark(done.reduce((t, r) => t + (Number(r.totalMarks) || 0), 0)),
   };
 }
-
