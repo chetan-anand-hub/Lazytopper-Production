@@ -194,4 +194,12 @@ export const C12_MATHS_MATRICES_CBSE: CanonicalQuestion[] = [
     finalAnswer: "(B) Rs. 1000, Rs. 600, Rs. 200",
     isCompetencyBased: true,
   },
+  { id: "C12M-CBSECB-2", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Concept, notation, order, equality, types, zero/identity, transpose, symmetric and skew-symmetric", section: "A", marks: 1, format: "Assertion-Reasoning", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Let M = [[2, 3], [6, 4]]. Assertion (A): The matrix M cannot be expressed as the sum of a symmetric and a skew-symmetric matrix. Reason (R): The matrix M is neither a symmetric matrix nor a skew-symmetric matrix.",
+    options: ["Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).", "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).", "Assertion (A) is true and Reason (R) is false.", "Assertion (A) is false and Reason (R) is true."],
+    answer: "Assertion (A) is false and Reason (R) is true.",
+    solutionSteps: ["[1 mark] Every square matrix is the sum of a symmetric and a skew-symmetric matrix, so (A) is false; M is neither (M₁₂ = 3 ≠ M₂₁ = 6 and the diagonal is non-zero), so (R) is true."],
+    finalAnswer: "(D) Assertion (A) is false and Reason (R) is true.",
+    isCompetencyBased: true,
+  },
 ];

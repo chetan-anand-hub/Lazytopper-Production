@@ -104,4 +104,12 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_CBSE: CanonicalQuestion[
     finalAnswer: "(C) 3588",
     isCompetencyBased: true,
   },
+  { id: "C12M-CBSECB-3", classLevel: "12", subject: "Maths", topicKey: "c12-math-continuity-and-differentiability", subtopic: "Continuity, differentiability, chain rule, composite functions", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The signum function f : R → R, f(x) = 1 for x > 0, 0 for x = 0, −1 for x < 0, is discontinuous at x = 0. The identity function g(x) = x is continuous everywhere. Which of these is true about the product f·g?",
+    options: ["(f·g) is discontinuous at x = 0 but continuous elsewhere in R", "(f·g) is not differentiable anywhere in R", "(f·g) is differentiable everywhere in R", "(f·g) is continuous everywhere in R"],
+    answer: "(f·g) is continuous everywhere in R",
+    solutionSteps: ["[1 mark] (f·g)(x) = |x|, which is continuous everywhere (though not differentiable at 0)."],
+    finalAnswer: "(D) (f·g) is continuous everywhere in R",
+    isCompetencyBased: true,
+  },
 ];

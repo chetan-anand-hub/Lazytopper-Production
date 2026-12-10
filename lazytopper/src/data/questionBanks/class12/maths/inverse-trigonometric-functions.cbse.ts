@@ -122,4 +122,12 @@ export const C12_MATHS_INVERSE_TRIG_CBSE: CanonicalQuestion[] = [
     requiresDiagram: true, diagramDescription: "Figure: a vertical building with foot B and points C (10 m above B), D and E higher up; viewer A is 20 m from B on the ground and a second viewer A′ is a further 5 m away on the same line.",
     isCompetencyBased: true,
   },
+  { id: "C12M-CBSECB-1", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Which of the following is equal to −tan⁻¹(2/(3π))?",
+    options: ["cot⁻¹(3π/2)", "−cot⁻¹(3π/2)", "π/2 − cot⁻¹(3π/2)", "π/2 + cot⁻¹(3π/2)"],
+    answer: "−cot⁻¹(3π/2)",
+    solutionSteps: ["[1 mark] For x > 0, tan⁻¹(2/(3π)) = cot⁻¹(3π/2), so −tan⁻¹(2/(3π)) = −cot⁻¹(3π/2)."],
+    finalAnswer: "(B) −cot⁻¹(3π/2)",
+    isCompetencyBased: true,
+  },
 ];
