@@ -80,4 +80,11 @@ export const C12_MATHS_INVERSE_TRIG_BOARD2026B: CanonicalQuestion[] = [
     finalAnswer: "−1/√2",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/5/1",
   },
+  { id: "C12M-PYQ-2026-65-5-2-21", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Evaluate sin[cos⁻¹ cos(7π/6)].",
+    answer: "1/2",
+    solutionSteps: ["[1 mark] 7π/6 is outside [0, π]; cos(7π/6) = cos(2π − 7π/6) = cos(5π/6), so cos⁻¹ cos(7π/6) = 5π/6.", "[0.5 mark] The expression becomes sin(5π/6).", "[0.5 mark] = 1/2."],
+    finalAnswer: "1/2",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/5/2",
+  },
 ];

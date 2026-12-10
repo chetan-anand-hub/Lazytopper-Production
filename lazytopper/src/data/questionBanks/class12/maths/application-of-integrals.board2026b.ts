@@ -43,4 +43,11 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2026B: CanonicalQuestion[] 
     finalAnswer: "50π sq. units",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/5/1",
   },
+  { id: "C12M-PYQ-2026-65-5-2-34", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "D", marks: 5, format: "Long", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Sketch the curve described by {(x, y) : 9x² + 16y² = 144} and find the area of the region enclosed by it, using integration.",
+    answer: "12π sq. units",
+    solutionSteps: ["[1.5 marks] Write as x²/16 + y²/9 = 1, an ellipse with semi-axes 4 and 3; sketch it symmetric about both axes.", "[1.5 marks] Area = 4∫_{0}^{4} (3/4)√(16 − x²) dx.", "[1 mark] = 3[(x/2)√(16 − x²) + 8 sin⁻¹(x/4)] from 0 to 4.", "[1 mark] = 3 × 8 × (π/2) = 12π sq. units."],
+    finalAnswer: "12π sq. units",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/5/2",
+  },
 ];

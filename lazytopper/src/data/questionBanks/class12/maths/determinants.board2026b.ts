@@ -54,4 +54,11 @@ export const C12_MATHS_DETERMINANTS_BOARD2026B: CanonicalQuestion[] = [
     finalAnswer: "Apple ₹5, orange ₹8, banana ₹8",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/5/1",
   },
+  { id: "C12M-PYQ-2026-65-5-2-32", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Consistency of systems; solving 2- or 3-variable systems with unique solution by inverse", section: "D", marks: 5, format: "Long", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Find cost (per kg) of each fertilizer A, B and C that the farmer needs to buy, such that 1 kg each of fertilizer A and C added to 2 kg of B costs him ₹400. Also, cost of each kg of fertilizer B and C added together is equal to cost of 1 kg of fertilizer A. However, cost of 3 kg of fertilizer B added to ₹200 is the same as cost of 1 kg of fertilizer A and C together. Use matrix method to find the solution.",
+    answer: "A ₹180, B ₹40, C ₹140 per kg",
+    solutionSteps: ["[1 mark] Let the costs per kg of A, B, C be ₹x, ₹y, ₹z: x + 2y + z = 400, −x + y + z = 0, x − 3y + z = 200, i.e. AX = B.", "[1 mark] |A| = 10 ≠ 0, so A⁻¹ exists and X = A⁻¹B.", "[1.5 marks] adj A = [[4, −5, 1], [2, 0, −2], [2, 5, 3]].", "[0.5 mark] A⁻¹ = (1/10) adj A.", "[1 mark] X = (1/10)[[4, −5, 1], [2, 0, −2], [2, 5, 3]][[400], [0], [200]] = [[180], [40], [140]]: A costs ₹180, B ₹40 and C ₹140 per kg."],
+    finalAnswer: "A ₹180, B ₹40, C ₹140 per kg",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/5/2",
+  },
 ];
