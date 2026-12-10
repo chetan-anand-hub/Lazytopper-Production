@@ -15,4 +15,12 @@ export const C12_MATHS_THREE_D_GEOMETRY_BOARD2026B: CanonicalQuestion[] = [
     finalAnswer: "(b) 4",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/3/2",
   },
+  { id: "C12M-PYQ-2026-65-3-3-3", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Direction ratios of lines l₁ and l₂ are <1, 0, 0> and <0, −1, 0>. The direction ratios of the line perpendicular to both l₁ and l₂ are :",
+    options: ["<1, 1, 0>", "<0, 0, −1>", "<1, 1, 1>", "<1, 0, −1>"],
+    answer: "<0, 0, −1>",
+    solutionSteps: ["[1 mark] A line perpendicular to both has direction ratios along (1, 0, 0) × (0, −1, 0) = (0·0 − 0·(−1), 0·0 − 1·0, 1·(−1) − 0·0) = (0, 0, −1). Correct option: (b)."],
+    finalAnswer: "(b) <0, 0, −1>",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/3/3",
+  },
 ];

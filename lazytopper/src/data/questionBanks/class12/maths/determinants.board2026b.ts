@@ -15,4 +15,12 @@ export const C12_MATHS_DETERMINANTS_BOARD2026B: CanonicalQuestion[] = [
     finalAnswer: "(d) (2026)²",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/3/2",
   },
+  { id: "C12M-PYQ-2026-65-3-3-10", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Adjoint and inverse", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If A(adj A) = [[3, 0, 0], [0, 3, 0], [0, 0, 3]], then the value of |2A| is :",
+    options: ["6", "54", "12", "24"],
+    answer: "24",
+    solutionSteps: ["[1 mark] A(adj A) = |A| I gives |A| = 3. For a 3 × 3 matrix |2A| = 2³|A| = 8 × 3 = 24. Correct option: (d)."],
+    finalAnswer: "(d) 24",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/3/3",
+  },
 ];

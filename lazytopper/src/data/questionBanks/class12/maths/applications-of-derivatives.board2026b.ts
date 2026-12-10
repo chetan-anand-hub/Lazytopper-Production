@@ -14,4 +14,11 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2026B: CanonicalQuestion
     finalAnswer: "(0, 2)",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/3/2",
   },
+  { id: "C12M-PYQ-2026-65-3-3-23", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Increasing/decreasing functions", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Find the sub-interval of (0, ∞) in which f(x) = x log x is increasing.",
+    answer: "(1/e, ∞)",
+    solutionSteps: ["[1 mark] f′(x) = 1 + log x.", "[0.5 mark] f′(x) = 0 gives x = 1/e.", "[0.5 mark] f′(x) > 0 for x > 1/e, so f is increasing in (1/e, ∞)."],
+    finalAnswer: "(1/e, ∞)",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/3/3",
+  },
 ];

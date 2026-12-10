@@ -15,4 +15,12 @@ export const C12_MATHS_MATRICES_BOARD2026B: CanonicalQuestion[] = [
     finalAnswer: "(b) 3 × 1",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/3/2",
   },
+  { id: "C12M-PYQ-2026-65-3-3-8", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Concept, notation, order, equality, types, zero/identity, transpose, symmetric and skew-symmetric", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "If a matrix X is such that [2 1] X = [3 4 5], then the order of matrix X is :",
+    options: ["3 × 1", "2 × 3", "1 × 2", "1 × 3"],
+    answer: "2 × 3",
+    solutionSteps: ["[1 mark] [2 1] is 1 × 2 and the product [3 4 5] is 1 × 3, so X must have 2 rows and 3 columns: order 2 × 3. Correct option: (b)."],
+    finalAnswer: "(b) 2 × 3",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/3/3",
+  },
 ];

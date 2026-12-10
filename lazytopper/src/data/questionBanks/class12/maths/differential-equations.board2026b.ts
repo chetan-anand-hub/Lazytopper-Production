@@ -21,4 +21,11 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2026B: CanonicalQuestion[] = 
     finalAnswer: "y cosec³ x = −2 cosec x + 4, i.e. y = −2 sin² x + 4 sin³ x",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/3/2",
   },
+  { id: "C12M-PYQ-2026-65-3-3-30b", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Variables separable; homogeneous first order first degree", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Solve the differential equation sin x cos y dx + cos x sin y dy = 0, given that y = π/4 when x = 0.",
+    answer: "sec x sec y = √2",
+    solutionSteps: ["[1 mark] Separate variables: tan y dy = −tan x dx.", "[0.5 mark] Integrate: log|sec y| = −log|sec x| + log|c|.", "[1 mark] sec x sec y = c.", "[0.5 mark] x = 0, y = π/4 gives c = √2, so sec x sec y = √2."],
+    finalAnswer: "sec x sec y = √2",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/3/3",
+  },
 ];
