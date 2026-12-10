@@ -9,7 +9,7 @@ import type { WorksheetGradeResponse } from "../../ai/aiClient";
 import type { SessionRecord } from "../../services/sessionRecords";
 import { practiceSetPaperKey } from "../../services/limitsClient";
 import ResultsScorecard from "./ResultsScorecard";
-import { storedCheckImproveScorecardVariant, storedWorksheetScorecardVariant } from "./scorecardVariants";
+import { storedCheckImproveScorecardVariant, storedWorksheetScorecardVariant, withMissingPage } from "./scorecardVariants";
 import { buildGradedAnswersFromWorksheetResponse } from "../../services/gradedAnswerAssembly";
 
 type WorksheetQuestions = NonNullable<Parameters<typeof storedWorksheetScorecardVariant>[1]["questions"]>;
@@ -86,7 +86,9 @@ export default function SurfaceHistoryReopen({
         resultKey: record.surface === "quick-practice" ? practiceSetPaperKey(record.questionIds) : record.id,
       }}
       reopened
-      variant={storedWorksheetScorecardVariant(record, {
+      // MISSING-PAGE-1 (owner rulings A): a re-opened paper names what was missing / unreadable in the box's own words. From this
+      // history list it only LISTS (the paper's own page — Worksheet / Practice — offers the upload).
+      variant={withMissingPage(storedWorksheetScorecardVariant(record, {
         gradedDateLabel,
         onDone: onClose,
         onDownload,
@@ -94,7 +96,7 @@ export default function SurfaceHistoryReopen({
         response,
         questions,
         onUploadSheet,
-      })}
+      }), response)}
       onClose={onClose}
       pdfProgress={pdfProgress}
       pdfError={pdfError}

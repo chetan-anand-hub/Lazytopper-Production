@@ -750,6 +750,7 @@ import {
   aggregateMarksLost,
   quickPracticeGradedScorecardVariant,
   withRevealAnswer,
+  withMissingPage,
   quickPracticeScorecardVariant,
   reopenedQuickPracticeScorecardVariant,
   singleChapterPracticeTarget,
@@ -3975,12 +3976,22 @@ const packTopicKey = useMemo(() => {
   );
   const withQpRevealBlock = (variant: ScorecardVariant, entries: QuickPracticeEntry[]): ScorecardVariant => {
     const view = qpRevealView(committedPoolSelection.displayed, entries, revealedById);
-    return withRevealAnswer(variant, view, {
+    // MISSING-PAGE-1 (owner rulings A): the set's answers whose photo could not be read (never a timeout or another reason) are
+    // named in the box's own words — "Q3 · Page too blurry to read". Listed only on this surface (see the PR: a Quick Practice
+    // merged re-grade of just those answers is a follow-up), never a guessed mark.
+    const unread: WorksheetQuestionGrade[] = committedPoolSelection.displayed.flatMap((q, i) => {
+      const e = entries[i];
+      const st = e && !e.graded ? e.notGraded : undefined;
+      return !(String(q.id) in revealedById) && (st === "could-not-read" || st === "unread-option")
+        ? [{ qNumber: i + 1, couldNotRead: true, totalMarks: Number(q.marks) || 0 } as WorksheetQuestionGrade]
+        : [];
+    });
+    return withMissingPage(withRevealAnswer(variant, view, {
       onReveal: canRevealQp ? (i: number) => void revealQp(view, [i]) : null,
       onRevealAll: canRevealQp ? (ix: number[]) => void revealQp(view, ix) : null,
       busy: qpRevealBusy,
       error: qpRevealError,
-    });
+    }), { ok: true, results: unread, totalQuestions: unread.length, gradedCount: 0, pendingCount: unread.length, gradedMarksAwarded: 0, gradedMarksTotal: 0, worksheetTotalMarks: 0 });
   };
 
   const liveEntriesSoFar = useMemo<QuickPracticeEntry[]>(() => {

@@ -97,13 +97,6 @@ function noAnswerOnPage(r: WorksheetQuestionGrade): boolean {
   return isGradedQuestion(r) && r.teacherNote === SERVER_NO_ANSWER_ON_PAGE_NOTE;
 }
 
-/** A written row the server's TS-RECHECK-1 may count as "could not support" (charge.cjs UNREADABLE_REASONS, as the client sees
- *  them - never fewer than the server counts; see SERVER_NO_ANSWER_ON_PAGE_NOTE). */
-function unreadableLike(r: WorksheetQuestionGrade): boolean {
-  const state = gradeStateOf(r);
-  return isNotFoundOnPages(r) || noAnswerOnPage(r) || state === "could-not-read" || state === "answer-mismatch";
-}
-
 /** Real written work was graded from the sheet: a graded row that is not a blank / not-attempted 0 (REVIEW S3). */
 function hasRealWork(r: WorksheetQuestionGrade): boolean {
   return isGradedQuestion(r) && !isQuestionNotAttempted(r);
@@ -116,12 +109,16 @@ function hasRealWork(r: WorksheetQuestionGrade): boolean {
  * stay "not marked yet", the record stays partial, and the free re-check note says the check was not counted. PURE.
  */
 export function notFoundAsNotAttempted(rows: ReadonlyArray<WorksheetQuestionGrade>): WorksheetQuestionGrade[] {
-  // REVEAL-ANSWER-1: a question the student revealed is not part of this check at all (the server never graded it and left it
-  // out of its own share, server/routes/checkSolution.cjs), so it is left out of the share here too - never a lower share than
-  // the server's.
+  // REVEAL-ANSWER-1: a question the student revealed is not part of this check at all (the server never graded it).
   const checked = rows.filter((r) => r.revealedAnswer !== true);
+  // A sheet on which NOTHING could be graded is not this paper's sheet as far as the grader can tell: nothing converts.
   if (checked.length === 0 || !checked.some(hasRealWork)) return [...rows];
-  if (checked.filter(unreadableLike).length / checked.length >= UNREADABLE_SHARE) return [...rows];
+  // MISSING-PAGE-1 (owner ruling, 10 Dec 2026, after the #2009 live test FM-M-07): "no answer found on the pages = Not attempted · 0
+  // (not a mistake), with the 'upload the missing page' box; only UNREADABLE = not graded / pending." The REVIEW S3 share gate
+  // (UNREADABLE_SHARE) no longer holds a not-found answer back as "not marked yet": a sheet with 5 answers and 13 questions not on
+  // it reads 13 x "Not attempted · 0" on the page AND on the server-written record (the same builder, paperGradeResponse.ts), and
+  // the student uploads the missing page to have just those marked. Whether the SERVER counted the check (TS-RECHECK-1's free
+  // re-check) is unchanged and is still told by notCountedReasonOf / the "Checks left" line.
   return rows.map(asNotFoundNotAttempted);
 }
 

@@ -114,6 +114,7 @@ import {
   loadFullMockSession,
   clearFullMockSession,
   findInProgressSession,
+  clearSubmittedSittings,
   fullMockJobStore,
   listFullMockSessions,
   remainingMs,
@@ -447,6 +448,8 @@ export default function FullMockPage() {
       // the Test Series builders serve the paper's ORIGINAL version.
       const [all, readable] = await Promise.all([getSessionRecordsFromCloud(user?.uid), cloudHistoryReadable(user?.uid)]);
       sittingRecordsRef.current = readable ? all : null;
+      // MISSING-PAGE-1 (live finding FM-M-07): a sitting the account holds as SUBMITTED is never "in progress" on this device.
+      if (clearSubmittedSittings(user?.uid, all).length > 0) setInProgress(findInProgressSession(user?.uid));
       // REVEAL-SUBJECT-1: a record saved under the wrong subject (a Maths mock as science) is listed, counted and re-opened under
       // the subject its own code encodes (display + filters only; nothing is written).
       setRecords(withPaperSubjects(all));
@@ -1916,6 +1919,9 @@ export default function FullMockPage() {
     void (async () => {
       try {
         const all = await getSessionRecordsFromCloud(reviewUid);
+        // MISSING-PAGE-1 (live finding FM-M-07): "See results" from Home opens THIS paper's result — and a sitting it closed is
+        // cleared first, so no stale "in progress" card stands in front of it.
+        if (clearSubmittedSittings(reviewUid, all).length > 0) setInProgress(findInProgressSession(reviewUid));
         const record = all.find((r) => r.id === reviewParam && r.surface === "full-mock" && recordBelongsToUid(r, reviewUid));
         if (record) await openStored(record);
       } catch {

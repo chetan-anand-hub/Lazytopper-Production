@@ -4,13 +4,13 @@ import {
   countWithUnit,
   gradeStateCopy,
   gradeStateOf,
-  isNotFoundOnPages,
   isGradedQuestion,
   notGradedSummaryLine,
   pendingBreakdown,
 } from "../../lib/mistakeDisplay";
 import { paperMarksScore } from "../results/scoreTotals";
-import { notFoundAddPageLine, notFoundLead, notFoundNotAttemptedQNumbers } from "../../lib/notFoundNotAttempted";
+import { notFoundNotAttemptedQNumbers } from "../../lib/notFoundNotAttempted";
+import { missingPageSheetLines } from "../../lib/missingPage";
 import type { PersistedWorksheet, PersistedWorksheetQuestion } from "../../services/worksheetSessionStore";
 import { PRINT_FIGURE_CSS, PrintQuestionFigures, type RenderSolutionFigure } from "./printFigures";
 import { BRAND_MARK_SRC } from "../../config/brandMark";
@@ -162,8 +162,7 @@ export function WorksheetGradedPrintDoc({ ws, response, name, code, coaching, re
         {unreadCount > 0 && (
           <div className="lt-gp__pending">
             <b>{unreadCount} {unreadCount === 1 ? "question" : "questions"} pending</b> —
-            couldn’t be read clearly. <b>Not</b> graded and <b>not</b> scored 0. Re-upload a clearer photo to grade
-            {unreadCount === 1 ? " it" : " them"}. {kindLabel} is worth {response.worksheetTotalMarks} marks in total.
+            couldn’t be read clearly. <b>Not</b> graded and <b>not</b> scored 0. {kindLabel} is worth {response.worksheetTotalMarks} marks in total.
           </div>
         )}
         {mismatchCount > 0 && (
@@ -227,12 +226,13 @@ export function WorksheetGradedPrintDoc({ ws, response, name, code, coaching, re
                   {paperScore.notMarked.line}
                 </div>
               )}
-              {/* LIVE-FIX-1 #5 - the scorecard's "Not attempted · 0" line for questions not found on the pages, word for word. */}
-              {notFoundQs.length > 0 && (
-                <div className="lt-gp__notmarked" data-testid="gp-not-found-not-attempted">
-                  {notFoundLead("not-attempted", notFoundQs)} {notFoundAddPageLine(notFoundQs.length)}.
+              {/* MISSING-PAGE-1 (owner rulings A) - the summary lines, NO instruction or button (a printed sheet cannot upload):
+                  "Q23, Q34 · Not attempted · 0 — no answer found on your pages" / "Q31 · Not graded — page could not be read". */}
+              {missingPageSheetLines(response).map((line) => (
+                <div key={line} className="lt-gp__notmarked" data-testid="gp-missing-page-line">
+                  {line}
                 </div>
-              )}
+              ))}
             </>
           }
           status={status}
@@ -278,7 +278,7 @@ export function WorksheetGradedPrintDoc({ ws, response, name, code, coaching, re
                   pendingNote={
                     <div className="lt-gp__pendnote" data-grade-state={state}>
                       ⚠ {gradeStateCopy(r)} — <b>not graded, not scored 0</b>
-                      {state === "could-not-read" && !isNotFoundOnPages(r) ? <>. Re-upload a clearer photo of Q{r.qNumber} to grade it.</> : "."}
+                      {/* MISSING-PAGE-1: a printed sheet carries no instruction (it cannot upload). */}.
                     </div>
                   }
                 />

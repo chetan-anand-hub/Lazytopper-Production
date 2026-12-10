@@ -237,6 +237,36 @@ describe("DURABLE-RESULTS-1 — when a plan is sent, and when nothing is recorde
   });
 });
 
+describe("MISSING-PAGE-1 live finding FM-M-07 — not found on the pages = 'Not attempted · 0' on the server record AND the page", () => {
+  // The live case: a Full Mock with 18 written questions; answers uploaded for Q21-25 only; Q26-38 not on the pages.
+  const writtenQs = Array.from({ length: 18 }, (_, k) => q(21 + k, k < 5 ? "B" : "C", k < 5 ? 2 : 3));
+  const FM_PAPER: PersistedWorksheet = { ...PAPER, worksheetId: "ws-fm-7", title: "Maths · Mock #7", name: "Maths · Mock #7", totalMarks: 2 + 5 * 2 + 13 * 3, questions: [q(1, "A", 1), q(2, "A", 1), ...writtenQs] };
+  const body = (): WorksheetGradeResponse => ({
+    ok: true, worksheetId: FM_PAPER.worksheetId, totalQuestions: 18, gradedCount: 5, pendingCount: 13, gradedMarksAwarded: 8, gradedMarksTotal: 10, worksheetTotalMarks: 49, summary: "",
+    results: writtenQs.map((wq, k) => k < 5
+      ? { qNumber: wq.qNumber, couldNotRead: false, ok: true, totalMarks: 2, marksAwarded: k === 0 ? 0 : 2, percentage: k === 0 ? 0 : 100, annotatedSteps: [], mistakeSummary: zero, teacherNote: "", marksLostByType: { ...zero, unattempted: 0, untyped: k === 0 ? 2 : 0 } }
+      : { qNumber: wq.qNumber, couldNotRead: true, totalMarks: 3, note: "No answer found on the uploaded pages — not found on the uploaded pages." }),
+  }) as unknown as WorksheetGradeResponse;
+  it("the server-written record and the page's record agree: graded, the 13 questions 'Not attempted · 0', the notice says 'is graded'", async () => {
+    gradeWorksheetMock.mockResolvedValue(body());
+    await gradeFullMockUpload({ user: USER, paper: FM_PAPER, code: "FM-M-07", subject: "maths", objective: OBJECTIVE, subjectiveQuestions: writtenQs, upload: { imageBase64: "x", imageMimeType: "image/jpeg" }, job: JOB as never });
+    const plan = sentPlan();
+    const server = finalizeRecordPlan(plan, body(), "u1")!;
+    const page = writtenRecords[0] as { status: string; marksAwarded: number; marksTotal: number };
+    expect(withoutClock(server.record)).toEqual(withoutClock(page));
+    expect(server.record.status).toBe("graded");
+    expect(page.status).toBe("graded");
+    const notFound = server.payload.response.results.filter((r) => (r as { notFoundOnPages?: boolean }).notFoundOnPages === true);
+    expect(notFound.map((r) => r.qNumber)).toEqual(writtenQs.slice(5).map((x) => x.qNumber));
+    expect(notFound.every((r) => r.marksAwarded === 0 && r.couldNotRead === false)).toBe(true);
+    expect(server.payload.response.pendingCount).toBe(0);
+    // never MI: the not-found rows are not fed (only the 5 graded written answers)
+    expect(server.mi.items.filter((it) => it.g.couldNotRead !== true).map((it) => it.q.qNumber)).toEqual([21, 22, 23, 24, 25]);
+    const { noticeForRecord, awayNoticeLine } = await import("./gradedWhileAway");
+    expect(awayNoticeLine(noticeForRecord(server.record)!)).toBe("Your Maths · Mock #7 is graded — see results");
+  });
+});
+
 describe("MISSING-PAGE-1 (owner ruling D) — 'grade the remaining N': the account ends with the MERGED paper, never the partial", () => {
   const plan: RecordPlan = { v: 1, key: "k".repeat(32), kind: "chapter-test", code: "CT-M-RN-02", subject: "maths", topicKey: "real-numbers", paper: PAPER, objective: OBJECTIVE, subjectiveQNumbers: [3, 4, 5] };
   const full = subjectiveBody();

@@ -9,7 +9,7 @@
 import { describe, it, expect } from "vitest";
 import type { StoredGradingJob } from "../../ai/gradingJobs";
 import type { PersistedWorksheet } from "../../services/worksheetSessionStore";
-import { fullMockJobStore, loadFullMockSession, saveFullMockSession } from "./fullMockSession";
+import { clearSubmittedSittings, findInProgressSession, fullMockJobStore, loadFullMockSession, saveFullMockSession } from "./fullMockSession";
 
 const PAPER = {
   worksheetId: "ct-1",
@@ -50,5 +50,28 @@ describe("Full Mock — the job lives on the persisted awaiting-upload session",
     store.clear();
     expect(store.read()).toBeNull();
     expect(loadFullMockSession("u-1", "FM-M-01")?.phase).toBe("awaiting-upload");
+  });
+});
+
+describe("MISSING-PAGE-1 (live finding FM-M-07) — a sitting the account holds as submitted is never 'in progress'", () => {
+  const sitting = (code: string, worksheetId: string, phase: "taking" | "awaiting-upload") => ({
+    code, name: code, subject: "Maths" as const, grade: "10", paper: { ...PAPER, worksheetId }, startedAt: 1, durationMs: 1,
+    answers: {}, flags: [], currentQNumber: 1, focus: {} as never, phase,
+  });
+  it("(3 sittings: the device keeps 3) clears only a 'taking' sitting whose code + paper the records hold; another paper or an awaiting upload stays", () => {
+    saveFullMockSession("u-9", sitting("FM-M-07", "ws-7", "taking"));
+    saveFullMockSession("u-9", sitting("FM-M-05", "ws-5", "taking"));
+    saveFullMockSession("u-9", sitting("FM-M-04", "ws-4", "awaiting-upload"));
+    const cleared = clearSubmittedSittings("u-9", [
+      { id: "FM-M-07", surface: "full-mock", worksheetId: "ws-7" }, // submitted + graded while away
+      { id: "FM-M-05", surface: "full-mock", worksheetId: "another-paper" }, // another paper under the code: never touched
+      { id: "FM-M-04", surface: "full-mock", worksheetId: "ws-4" },
+      { id: "FM-M-05", surface: "chapter-test", worksheetId: "ws-5" }, // another surface's record never clears a mock
+    ]);
+    expect(cleared).toEqual(["FM-M-07"]);
+    expect(loadFullMockSession("u-9", "FM-M-07")).toBeNull();
+    expect(loadFullMockSession("u-9", "FM-M-05")?.phase).toBe("taking");
+    expect(loadFullMockSession("u-9", "FM-M-04")?.phase).toBe("awaiting-upload");
+    expect(findInProgressSession("u-9")?.code).not.toBe("FM-M-07");
   });
 });

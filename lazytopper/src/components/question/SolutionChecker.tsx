@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback, useEffect } from "react";
+import { isMissingRow, isUnreadableRow, SINGLE_REUPLOAD_ACTION, SINGLE_REUPLOAD_LINE } from "../../lib/missingPage";
 import "./solutionCheckerSaved.css";
 import { Link, useLocation } from "react-router-dom";
 import {
@@ -520,6 +521,14 @@ function SignInToCheckCta() {
     </div>
   );
 }
+
+/** MISSING-PAGE-1 — the single-question "upload it again" line (class-based, CLAUDE.md §7). */
+const REUPLOAD_CSS = `
+.lt-sc-reupload { margin-top: 10px; padding: 10px 12px; border-radius: 10px; border-left: 3px solid #8294ad;
+  background: hsl(215, 25%, 96%); font-size: 13px; line-height: 1.5; color: hsl(222, 47%, 14%); }
+.lt-sc-reupload__btn { margin-top: 8px; display: inline-block; min-height: 40px; padding: 8px 14px; border-radius: 10px;
+  border: 1px solid hsl(152, 55%, 32%); background: hsl(152, 55%, 32%); color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; }
+`;
 
 export function SolutionChecker({
   question, marks, subject, topic, questionId, solutionSteps, finalAnswer, section, format, options, answer, onRequestStepSolution, onResult,
@@ -1463,7 +1472,20 @@ export function SolutionChecker({
           )}
           {/* PR-2 (B8) — a result that was not graded: its honest state, no mark, no steps. */}
           {!isGradedQuestion(result) ? (
-            <GradeStateNotice question={result} />
+            <>
+              <GradeStateNotice question={result} />
+              {/* MISSING-PAGE-1 (owner rulings A) — a single answer not found / not read (Important Questions, every checker card):
+                  the owner's line and ONE way on — back to the empty answer, same question. The unread check charged nothing. */}
+              {isUnreadableRow(result as never) || isMissingRow(result as never) ? (
+                <div className="lt-sc-reupload" data-testid="sc-reupload-single">
+                  <style>{REUPLOAD_CSS}</style>
+                  <b>{SINGLE_REUPLOAD_LINE}</b>{" "}
+                  <button type="button" className="lt-sc-reupload__btn" data-testid="sc-reupload-single-btn" onClick={handleRecheck}>
+                    {SINGLE_REUPLOAD_ACTION}
+                  </button>
+                </div>
+              ) : null}
+            </>
           ) : (
           <>
           {/* Score banner */}

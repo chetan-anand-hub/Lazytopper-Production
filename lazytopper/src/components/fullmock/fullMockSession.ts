@@ -208,3 +208,26 @@ function evictOldest(token: string): void {
     }
   }
 }
+
+/**
+ * MISSING-PAGE-1 (live finding, #2009 test FM-M-07): a sitting whose tab closed right after submit stays "taking" on this device,
+ * so the page showed "⏸ Mock #7 is in progress · 2:55:41 left — Resume" for a paper the account already holds as submitted and
+ * graded. A record exists for a mock only once it was SUBMITTED, so any device-local "taking" session whose code (and paper) the
+ * account's records hold is cleared. Returns the codes cleared. Best-effort; never touches another paper's session.
+ */
+export function clearSubmittedSittings(
+  uid: string | null | undefined,
+  records: ReadonlyArray<{ id: string; surface: string; worksheetId?: string }>,
+): string[] {
+  const held = new Map<string, string | undefined>();
+  for (const r of records) if (r.surface === "full-mock") held.set(r.id, r.worksheetId);
+  const cleared: string[] = [];
+  for (const s of listFullMockSessions(uid)) {
+    if (s.phase !== "taking" || !held.has(s.code)) continue;
+    const wid = held.get(s.code);
+    if (wid && s.paper?.worksheetId && wid !== s.paper.worksheetId) continue; // another paper under the code
+    clearFullMockSession(uid, s.code);
+    cleared.push(s.code);
+  }
+  return cleared;
+}

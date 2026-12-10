@@ -34,7 +34,6 @@ const WrittenCheckOffers = lazy(() => import("../testSeries/WrittenCheckGate").t
 import PackPromo from "../packs/PackPromoLazy";
 import { ScorecardGuide } from "../guide/lazyGuide";
 import { formatScoreNumber } from "./scoreNumber";
-import { NOT_FOUND_ADD_PAGE_ACTION } from "../../lib/notFoundNotAttempted";
 import { MARK_ON_PHOTO_ACTION } from "../../services/markOnPhoto";
 import RevealAnswerBlock from "./RevealAnswerBlock";
 import MissingPageBox from "./MissingPageBox";
@@ -833,17 +832,14 @@ export default function ResultsScorecard({ variant, onClose, belowScore, hideSha
                 />
               )}
 
-              {/* LIVE-FIX-1 #5 (owner ruling 23 Nov 2026, 23:05 IST) - Chapter Test / Full Mock: questions NOT FOUND on the uploaded
-                  pages count "Not attempted · 0" (in the score, never a mistake), with ONE helper line and the existing re-upload step. */}
+              {/* MISSING-PAGE-1: the LIVE-FIX-1 #5 copy ("… upload all your pages again" + "Upload all pages again") is retired. A variant
+                  that still carries only the old block (a host not wrapped by withMissingPage) shows the new box's lines, no button. */}
               {!variant.missingPage && variant.notFoundNotAttempted && variant.notFoundNotAttempted.questions.length > 0 && (
-                <div className="lt-sc__nfna" data-testid="sc-not-found-not-attempted">
-                  <b>{variant.notFoundNotAttempted.lead}</b> {variant.notFoundNotAttempted.line}.
-                  {variant.notFoundNotAttempted.onAddPage && (
-                    <button type="button" className="lt-sc__nfna-btn" data-testid="sc-add-page" onClick={variant.notFoundNotAttempted.onAddPage}>
-                      {NOT_FOUND_ADD_PAGE_ACTION}
-                    </button>
-                  )}
-                </div>
+                <MissingPageBox
+                  box={{ notFoundLine: `${variant.notFoundNotAttempted.questions.join(", ")} · No answer found on your pages`, unreadableLine: null }}
+                  markOnPhoto={null}
+                  reveal={null}
+                />
               )}
 
               {/* MARK-ON-PHOTO-2 - Chapter Test / Full Mock / Worksheet: point to an answer on the photo; only that question is marked. */}
