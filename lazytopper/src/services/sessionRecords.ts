@@ -71,7 +71,6 @@ import {
 import { noteStudyDataChanged } from "./studyDataSignal";
 import type { ServerMiIntake } from "./durableRecordPlan";
 import { refreshIntakeItems } from "./miIntakeRefresh";
-import { storedRecordForDisplay, storedResponseForDisplay } from "../lib/storedNotFoundDisplay";
 // DURABLE-RESULTS-1: the pure record builders live in sessionRecordBuilders.ts (the grading server builds the SAME record with
 // the SAME code when a paper finishes while the tab is closed); re-exported here, so every caller is unchanged.
 import { recordFourTypeAndMarks } from "./sessionRecordBuilders";
@@ -1220,10 +1219,16 @@ function localPayloadIsStale(uid: string, ref: string, local: SessionPerQuestion
 
 /** STORED-NOT-FOUND-1 — a stored payload as the result SHOWS it today: not-found written answers "Not attempted · 0"
  *  (lib/storedNotFoundDisplay.ts). Display only — the stored document is never rewritten, and its `miIntake` rows are untouched. */
-function payloadForDisplay(p: SessionPerQuestionPayload): SessionPerQuestionPayload {
+async function payloadForDisplay(p: SessionPerQuestionPayload): Promise<SessionPerQuestionPayload> {
   if (!p || !p.response) return p;
-  const shown = storedResponseForDisplay(p.response);
-  return shown === p.response ? p : { ...p, response: shown };
+  // loaded on demand: this module is in the entry chunk (PERF-3), the display rule is not
+  try {
+    const { storedResponseForDisplay } = await import("../lib/storedNotFoundDisplay");
+    const shown = storedResponseForDisplay(p.response);
+    return shown === p.response ? p : { ...p, response: shown };
+  } catch {
+    return p; // the stored copy as saved: never worse than before
+  }
 }
 
 /** Read a stored per-question payload by ref — local-first, then cloud (§1b reader). */
@@ -1263,26 +1268,7 @@ export async function getSessionPerQuestion(
  *  (a caller looks up many refs in the one map). Synchronous (localStorage only, no network). */
 export function readLocalSessionPerQuestionMap(uid: string | null | undefined): Readonly<Record<string, SessionPerQuestionPayload>> {
   const id = readableUid(uid);
-  if (!id) return {};
-  const map = readLocalPayloads(id);
-  return Object.fromEntries(Object.entries(map).map(([k, p]) => [k, payloadForDisplay(p)]));
-}
-
-/** STORED-NOT-FOUND-1 — result cards: each stored "partial" record whose payload is on this device shows the status and graded marks
- *  its payload gives under today's not-found ruling (lib/storedNotFoundDisplay.ts). Display only (nothing is written); a record whose
- *  payload is not on this device is shown as saved. The uid is the record's own (`dedupKey` "uid::code"). */
-export function recordsForDisplay(records: readonly SessionRecord[]): SessionRecord[] {
-  const maps = new Map<string, Record<string, SessionPerQuestionPayload>>();
-  return records.map((r) => {
-    if (r.status !== "partial") return r;
-    const key = String(r.dedupKey || "");
-    const at = key.indexOf("::");
-    const uid = at > 0 ? key.slice(0, at) : "";
-    if (!uid || !readableUid(uid)) return r;
-    if (!maps.has(uid)) maps.set(uid, readLocalPayloads(uid));
-    const p = maps.get(uid)![r.perQuestionRef];
-    return p && p.response ? storedRecordForDisplay(r, p.response) : r;
-  });
+  return id ? readLocalPayloads(id) : {};
 }
 
 /** RESULT-LIST-BACKFILL-1 (ADDITIVE, READ-ONLY) - ONE payload doc read by its id (the same

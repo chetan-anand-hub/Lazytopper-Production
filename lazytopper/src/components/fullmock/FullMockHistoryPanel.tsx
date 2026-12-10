@@ -16,7 +16,8 @@
 // drift with scroll).
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { isGradedPaperRecord, PAPER_NOT_GRADED_LINE, recordsForDisplay, type SessionRecord, type SessionSubject } from "../../services/sessionRecords";
+import { isGradedPaperRecord, PAPER_NOT_GRADED_LINE, type SessionRecord, type SessionSubject } from "../../services/sessionRecords";
+import { recordsForDisplay } from "../../services/recordsForDisplay";
 import { ScoreRing, DotStrip } from "../chaptertest/ChapterTestHistoryRail";
 import { customPaperOfWorksheetId } from "../../lib/fullmock/customPaper";
 import { resolveTopicDisplayName } from "../../utils/topicResolver";

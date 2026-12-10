@@ -9,7 +9,8 @@
 // come from the stored SessionRecord — nothing is invented.
 
 import { useMemo } from "react";
-import { isGradedPaperRecord, PAPER_NOT_GRADED_LINE, recordsForDisplay, type SessionRecord } from "../../services/sessionRecords";
+import { isGradedPaperRecord, PAPER_NOT_GRADED_LINE, type SessionRecord } from "../../services/sessionRecords";
+import { recordsForDisplay } from "../../services/recordsForDisplay";
 import { STORED_MISTAKE_TYPES, isKnowledgeGapType, mistakeTypeLabel, toCounts } from "../../lib/mistakeDisplay";
 import { recordNotAttemptedLine } from "../../lib/notAttemptedLine";
 
