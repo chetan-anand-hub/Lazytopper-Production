@@ -22,7 +22,7 @@
 // testable; <ResultsScorecard> is the shell that renders a variant.
 
 import { storedRecordForDisplay, storedResponseForDisplay } from "../../lib/storedNotFoundDisplay";
-import { deltaArrow, recordNotAttemptedMarks } from "./scoreDelta";
+import { deltaArrow, notAttemptedDeltaNote } from "./scoreDelta";
 import { notAttemptedMarksOf, notAttemptedNoteFor } from "../../lib/notAttemptedLine";
 import { qpNotAttemptedLine } from "../../lib/notFoundNotAttempted";
 import type { CheckSolutionAnnotatedStep, WorksheetGradeResponse, WorksheetQuestionGrade } from "../../ai/aiClient";
@@ -1344,7 +1344,7 @@ export function chapterTestDeltaLine(
     code: string;
     awarded: number;
     total: number;
-    /** SCORECARD-HONEST-1 R4 - this paper's Not-attempted marks (0 = none; absent / null = unknown). With any, there is no ▼ line. */
+    /** SCORECARD-HONEST-1 R4 - this paper's Not-attempted marks (0 = none; absent / null = unknown). With any, a ▼ line carries the "N marks not attempted" note (R4b). */
     notAttemptedMarks?: number | null;
   },
   previous: ReadonlyArray<{
@@ -1363,10 +1363,10 @@ export function chapterTestDeltaLine(
   );
   if (!prev) return null;
   const d = Math.round((current.awarded - prev.marksAwarded) * 100) / 100;
-  const arrow = deltaArrow(d, current.notAttemptedMarks ?? null, recordNotAttemptedMarks(prev));
+  const arrow = deltaArrow(d);
   if (!arrow) return null;
   const n = Math.abs(d);
-  return `${arrow} ${formatScoreNumber(n)} mark${n === 1 ? "" : "s"} since your last ${chapter} test`;
+  return `${arrow} ${formatScoreNumber(n)} mark${n === 1 ? "" : "s"} since your last ${chapter} test${notAttemptedDeltaNote(arrow, current.notAttemptedMarks ?? null)}`;
 }
 
 // ── STORED re-open variant: read-only chapter-test scorecard from a SessionRecord ──

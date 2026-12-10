@@ -1,11 +1,9 @@
 /**
- * SCORECARD-HONEST-1 R4 (owner ruling 10 Dec 2026, "hide the down arrow when this paper has unattempted marks") - the one rule for the
- * arrow on a "change since last time" line (Chapter Test, Full Mock and its history rows).
+ * SCORECARD-HONEST-1 R4 / DELTA-NA-1 R4b (owner ruling 10 Dec 2026, 20:36 IST: "a student may not really know the answers, that's also a
+ * drop") - the one rule for the arrow on a "change since last time" line (Chapter Test, Full Mock and its history rows).
  *
- *   · ▲ always shows: a higher score is higher whatever was left blank.
- *   · ▼ shows ONLY when the CURRENT paper has no Not-attempted marks (a paper with blanks scores lower because of what was not
- *     attempted - calling that a drop is not honest) AND the previous paper's attempted share is KNOWN (it carries the versioned marks
- *     split). Where the previous paper's share is unknown, the line is ▲ only.
+ *   · ▲ and ▼ both always show; ▲ never carries a note.
+ *   · A ▼ on a paper with Not-attempted marks appends " · N marks not attempted"; where this paper's share is unknown there is no note.
  * "Unknown" is `null`: a count-only grade or an older record never has its share guessed. PURE: no imports.
  */
 
@@ -18,10 +16,16 @@ export function recordNotAttemptedMarks(
   return Number.isFinite(n) ? Math.max(0, n) : null;
 }
 
-/** The arrow for a change of `delta` marks, or null when the line must not be shown. `current` / `previous` are the papers'
- *  Not-attempted marks (null = unknown). */
-export function deltaArrow(delta: number, current: number | null, previous: number | null): "▲" | "▼" | null {
-  if (!(Number(delta) !== 0) || !Number.isFinite(delta)) return null;
-  if (delta > 0) return "▲";
-  return current === 0 && previous !== null ? "▼" : null;
+/** The arrow for a change of `delta` marks, or null when there is no change (R4b: a drop always shows its arrow). */
+export function deltaArrow(delta: number): "▲" | "▼" | null {
+  if (!Number.isFinite(delta) || delta === 0) return null;
+  return delta > 0 ? "▲" : "▼";
+}
+
+/** R4b - the note a ▼ line carries when THIS paper has Not-attempted marks: " · 24 marks not attempted". Empty for ▲, for no
+ *  Not-attempted marks, and when this paper's share is unknown (null) - never guessed. */
+export function notAttemptedDeltaNote(arrow: "▲" | "▼" | null, currentNotAttempted: number | null): string {
+  if (arrow !== "▼" || currentNotAttempted === null || !(currentNotAttempted > 0)) return "";
+  const n = Math.round(currentNotAttempted * 100) / 100;
+  return ` · ${n} mark${n === 1 ? "" : "s"} not attempted`;
 }
