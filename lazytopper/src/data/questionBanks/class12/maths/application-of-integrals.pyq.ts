@@ -4,10 +4,17 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2024, 2025, 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2023, 2024, 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_APPLICATION_OF_INTEGRALS_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2023-35", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area of a region bounded by a curve and a line (e.g. parabola and line)", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Find the area of the region bounded by the curves x² = y, y = x + 2 and x-axis, using integration.",
+    answer: "5/6 square units",
+    solutionSteps: ["[1.5 marks] Correct graph: parabola y = x² and line y = x + 2 with the region between them and the x-axis shaded.", "[0.5 mark] x-coordinates of the points of intersection are −1 and 2.", "[1.5 marks] Required area = ∫_{−2}^{−1} (x + 2) dx + ∫_{−1}^{0} x² dx.", "[1 mark] = [(x + 2)²/2]_{−2}^{−1} + [x³/3]_{−1}^{0}.", "[0.5 mark] = 1/2 + 1/3 = 5/6 square units."],
+    finalAnswer: "5/6 square units",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1",
+  },
   { id: "C12M-PYQ-2024-34", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "D", marks: 5, format: "Long", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Using integration, find the area of the ellipse x²/16 + y²/4 = 1, included between the lines x = −2 and x = 2.",
     answer: "4√3 + 8π/3 square units",
