@@ -185,6 +185,9 @@ import { C12_MATHS_THREE_D_GEOMETRY_BOARD2025 } from "./three-dimensional-geomet
 import { C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2025 } from "./relations-and-functions.board2025";
 import { C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2025 } from "./application-of-integrals.board2025";
 // C12-BOARD-2026-B imports
+import { C12_MATHS_PROBABILITY_BOARD2026B } from "./probability.board2026b";
+import { C12_MATHS_VECTORS_BOARD2026B } from "./vectors.board2026b";
+import { C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2026B } from "./application-of-integrals.board2026b";
 import { C12_MATHS_LINEAR_PROGRAMMING_BOARD2026B } from "./linear-programming.board2026b";
 import { C12_MATHS_THREE_D_GEOMETRY_BOARD2026B } from "./three-dimensional-geometry.board2026b";
 import { C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2026B } from "./differential-equations.board2026b";
@@ -347,6 +350,9 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2025,
   ...C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2025,
   // C12-BOARD-2026-B
+  ...C12_MATHS_PROBABILITY_BOARD2026B,
+  ...C12_MATHS_VECTORS_BOARD2026B,
+  ...C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2026B,
   ...C12_MATHS_LINEAR_PROGRAMMING_BOARD2026B,
   ...C12_MATHS_THREE_D_GEOMETRY_BOARD2026B,
   ...C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2026B,

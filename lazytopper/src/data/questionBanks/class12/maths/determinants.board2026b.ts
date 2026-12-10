@@ -23,4 +23,12 @@ export const C12_MATHS_DETERMINANTS_BOARD2026B: CanonicalQuestion[] = [
     finalAnswer: "(d) 24",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/3/3",
   },
+  { id: "C12M-PYQ-2026-65-4-1-4", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Area of a triangle using determinants", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "If points (2, 3), (0, 4) and (p, 2) are collinear, then the value of p is :",
+    options: ["4/7", "−3/7", "4", "−4"],
+    answer: "4",
+    solutionSteps: ["[1 mark] Collinear points give a zero area: the determinant |2 3 1; 0 4 1; p 2 1| = 0, i.e. 2(4 − 2) − 3(0 − p) + 1(0 − 4p) = 4 + 3p − 4p = 0, so p = 4. Equivalently the slopes −1/2 and −2/p are equal. Correct option: (c)."],
+    finalAnswer: "(c) 4",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/4/1",
+  },
 ];
