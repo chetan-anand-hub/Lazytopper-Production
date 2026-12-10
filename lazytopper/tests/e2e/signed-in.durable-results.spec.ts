@@ -11,7 +11,7 @@
  *      job stays running and the tab is closed. The test then plays the grading server's part — the record and payload are
  *      built by the SAME builder the server loads (src/services/durableRecordPlan.ts) from the plan the page sent, and written
  *      with the admin bypass, flagged for MI. The student opens the app again: Home says the mock is graded, MI is fed (the
- *      flag is cleared), and "See results" opens the result.
+ *      flag is claimed), and "See results" opens the result.
  *
  * Runs ONLY in the `e2e-desktop-signed-in` project (see signed-in.smoke.spec.ts for how to run it).
  */
@@ -186,8 +186,8 @@ test("grade a Full Mock, close the tab before it is done -> the server's record 
   await expect(notice).toBeVisible({ timeout: 30_000 });
   await expect(notice).toContainText(`is graded — see results`);
   await expect
-    .poll(async () => (await readDoc(`sessionRecords/${student.uid}/records/${plan.code}`))?.miIntake ?? "cleared", { timeout: 30_000 })
-    .toBe("cleared");
+    .poll(async () => (await readDoc(`sessionRecords/${student.uid}/records/${plan.code}`))?.miIntake ?? null, { timeout: 30_000 })
+    .toBe("claimed"); // claimed in a transaction by exactly one reader (this open), then fed
   const rec = await readDoc(`sessionRecords/${student.uid}/records/${plan.code}`);
   expect(rec?.status).toBe("graded");
   await notice.getByRole("link", { name: "See results" }).click();

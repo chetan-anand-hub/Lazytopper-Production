@@ -92,7 +92,7 @@ const PAPER = {
   questions: [question(1, 'A', 1), question(2, 'A', 1), question(3, 'B', 2), question(4, 'C', 3)],
 };
 const PLAN = {
-  v: 1, kind: 'chapter-test', code: 'CT-M-RN-02', subject: 'maths', topicKey: 'real-numbers', paper: PAPER,
+  v: 1, key: 'k'.repeat(32), kind: 'chapter-test', code: 'CT-M-RN-02', subject: 'maths', topicKey: 'real-numbers', paper: PAPER,
   objective: {
     results: [{ qNumber: 1, id: 'bank-1', selected: '4', correct: true, awarded: 1, total: 1 }, { qNumber: 2, id: 'bank-2', selected: null, correct: false, awarded: 0, total: 1 }],
     awarded: 1, total: 2, answeredCount: 1, totalQuestions: 2,
@@ -106,7 +106,7 @@ const FINAL_BODY = JSON.stringify({
   worksheetTotalMarks: 5, summary: 's', results: [ROW3, ROW4],
 });
 
-function harness({ plan = PLAN, held = false } = {}) {
+function harness({ plan = PLAN, held = false, durable = null } = {}) {
   const fs = fakeFirestore();
   fs.docs.set(ATTEMPT, { state: 'pending', claimId: 'c1', expiresAtMs: T0 + 86_400_000 });
   let now = T0;
@@ -117,6 +117,7 @@ function harness({ plan = PLAN, held = false } = {}) {
     commitDeferred: (deferred, graded) => commits.push({ deferred, graded }),
     now: () => now,
     telemetry: { increment: (e) => events.push(e) },
+    ...(durable ? { durable: durable(events) } : {}),
   });
   let release = null;
   const gate = held ? new Promise((r) => { release = r; }) : Promise.resolve();
@@ -152,6 +153,7 @@ test('DURABLE-RESULTS-1 · done → the record and its payload are in the studen
   assert.equal(rec.status, 'graded');
   assert.equal(rec.marksAwarded, 1 + 1 + 3); // objective 1 + Q3 1 + Q4 3
   assert.equal(rec.miIntake, 'pending');
+  assert.equal(rec.miIntakeKey, PLAN.key); // the page that sent THIS grade claims the MI intake with this key
   assert.equal(typeof rec.updatedAt, 'string');
   const pay = h.fs.docs.get(PAYLOAD);
   assert.equal(pay.ref, 'ct:CT-M-RN-02');
@@ -274,4 +276,37 @@ test('DURABLE-RESULTS-1 · the builder the server loads is PURE: no Firebase cli
   }
   const lib = durableLib.defaultLoadPlanLib();
   assert.equal(typeof lib.finalizeRecordPlan, 'function');
+});
+
+test('REVIEW B3 · a failing durable step never blocks the job\'s end or its charge (done and interrupted)', async () => {
+  const failing = (events) => {
+    const real = durableLib.createDurableRecords({ now: () => T0, telemetry: { increment: (e) => events.push(e) } });
+    return { ...real, readAndDecide: async () => { throw new Error('record read failed'); } };
+  };
+  const h = harness({ durable: failing });
+  await h.submit();
+  await settle();
+  assert.equal(h.fs.docs.get(ATTEMPT).job.state, 'done');
+  assert.deepEqual(h.commits, [{ deferred: { kind: 'paper' }, graded: 2 }]); // charged once
+  assert.equal(h.fs.docs.has(RECORD), false);
+  assert.ok(h.events.includes('durable_records.skipped_on_error'));
+  assert.ok(!h.events.includes('grading_jobs.done_failed'));
+
+  const i = harness({ held: true });
+  await i.submit();
+  await settle();
+  const events = [];
+  const reader = jobsLib.createGradingJobs({
+    resolveFirestore: () => ({ db: i.fs.db }),
+    commitDeferred: (d, g) => i.commits.push({ deferred: d, graded: g }),
+    now: () => T0 + 10 * 60 * 1000,
+    telemetry: { increment: (e) => events.push(e) },
+    durable: failing(events),
+  });
+  const read = await reader.read(UID, JOB_ID);
+  assert.equal(read.state, 'interrupted');
+  assert.deepEqual(i.commits, [{ deferred: { kind: 'paper' }, graded: 1 }]);
+  assert.ok(events.includes('durable_records.skipped_on_error'));
+  i.release();
+  await settle();
 });

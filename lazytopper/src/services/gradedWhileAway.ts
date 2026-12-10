@@ -238,6 +238,21 @@ export async function pageOwnsMiIntake(
   return true;
 }
 
+/** Undo a claim that fed nothing ("claimed" -> "pending"), in a transaction. Best effort. */
+async function releaseClaim(uid: string, code: string): Promise<void> {
+  try {
+    await withFirestore(({ fs, db }) =>
+      fs.runTransaction(db, async (tx) => {
+        const ref = fs.doc(db, ...recordPath(uid, code));
+        const snap = await tx.get(ref);
+        if (snap.exists() && (snap.data() as Partial<SessionRecord>).miIntake === "claimed") tx.update(ref, { miIntake: "pending" });
+      }),
+    );
+  } catch {
+    /* stays claimed: the residue of a sign-out in the same instant */
+  }
+}
+
 /** A "pending" record whose payload cannot be read is settled as "unrecoverable" (never re-read forever). */
 async function settleUnrecoverable(uid: string, code: string): Promise<void> {
   try {
@@ -286,8 +301,14 @@ export async function ingestServerRecord(
   if (!stillCurrent()) return "aborted";
   if (!(await claimMiIntake(user.uid, record.id, "app-open"))) return "not-claimed";
   const feed = await feederFor(payload.miIntake.surface);
+  let fed = 0;
   for (const { q, g } of payload.miIntake.items) {
-    if (!stillCurrent()) return "aborted";
+    if (!stillCurrent()) {
+      // Nothing fed yet: hand the claim back, so this student's next open feeds it (never lost to a sign-out).
+      if (fed === 0) await releaseClaim(user.uid, record.id);
+      return "aborted";
+    }
+    fed += 1;
     // Sequential, like the services: recordMistake reads and writes the device-local dedup list.
     // eslint-disable-next-line no-await-in-loop
     await feed(user, payload.miIntake.worksheetId, q as PersistedWorksheetQuestion, g);

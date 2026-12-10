@@ -188,7 +188,9 @@ function createGradingJobs(deps = {}) {
   async function interrupt(db, ref, { force = false, reason = 'stale', uid = null, plan = null } = {}) {
     let claim = null;
     let written = 0;
-    await db.runTransaction(async (tx) => {
+    // REVIEW B3: the durable record is NEVER allowed to stop a job from ending (and being charged): a failed attempt WITH it
+    // is retried once WITHOUT it.
+    const attempt = (withDurable) => db.runTransaction(async (tx) => {
       claim = null;
       written = 0;
       const data = dataOf(await tx.get(ref));
@@ -207,8 +209,8 @@ function createGradingJobs(deps = {}) {
       // DURABLE-RESULTS-1: an interrupted job with FINAL rows still saves the paper (its other questions "not graded",
       // never a 0). The plan is the one this process holds, else the one kept on the job record.
       const planJson = plan || (typeof job.recordPlan === 'string' ? job.recordPlan : null);
-      const prepared = uid && planJson && graded > 0 ? durable.prepare(uid, planJson, { interrupted: results }) : null;
-      const writes = await durable.readAndDecide(tx, db, uid, prepared);
+      const prepared = withDurable && uid && planJson && graded > 0 ? durable.prepare(uid, planJson, { interrupted: results }) : null;
+      const writes = prepared ? await durable.readAndDecide(tx, db, uid, prepared) : [];
       const { recordPlan: _consumed, ...kept } = job;
       tx.update(ref, {
         // `rows` go: `results` now holds every question (a record never carries both).
@@ -218,6 +220,13 @@ function createGradingJobs(deps = {}) {
       written = writes.length;
       claim = { won, graded, deferred: job.deferred || null };
     });
+    try {
+      await attempt(true);
+    } catch (e) {
+      if (isNotFound(e)) throw e; // the record is gone (erased): nothing to end
+      emit('durable_records.skipped_on_error');
+      await attempt(false);
+    }
     if (!claim) return false;
     durable.noteWritten(written);
     emit('grading_jobs.interrupted.' + reason);
@@ -353,8 +362,7 @@ function createGradingJobs(deps = {}) {
     // running → done, charged once (a transaction).
     let claim = null;
     let written = 0;
-    try {
-      await db.runTransaction(async (tx) => {
+    const attempt = (withDurable) => db.runTransaction(async (tx) => {
         claim = null;
         written = 0;
         const data = dataOf(await tx.get(ref));
@@ -365,7 +373,7 @@ function createGradingJobs(deps = {}) {
         // The record must fit Firestore's document cap: the rows go when final + rows would not.
         const size = Buffer.byteLength(outcome.body, 'utf8') + Buffer.byteLength(JSON.stringify(rows), 'utf8');
         if (size > IDEMPOTENCY_MAX_BODY_BYTES) rows = {};
-        const writes = await durable.readAndDecide(tx, db, entry.uid, prepared);
+        const writes = withDurable && prepared ? await durable.readAndDecide(tx, db, entry.uid, prepared) : [];
         const { recordPlan: _consumed, ...kept } = job; // the plan is spent: it never outlives the job's end
         tx.update(ref, {
           job: { ...kept, rows, state: JOB_STATES.DONE, doneAtMs: now(), final: outcome.body, model: outcome.model || null, charged: true, chargedCount: won ? outcome.graded : job.chargedCount },
@@ -376,6 +384,15 @@ function createGradingJobs(deps = {}) {
         // TS-RECHECK-1: the unreadable summary rides to commitDeferred as a THIRD argument, only when the outcome carries one.
         if (Number.isFinite(outcome.unreadable) && Number.isFinite(outcome.total)) claim.detail = { unreadable: outcome.unreadable, total: outcome.total };
       });
+    try {
+      try {
+        await attempt(true);
+      } catch (e) {
+        // REVIEW B3: a failure of the durable step never blocks the end + charge: once more, without the record.
+        if (!prepared || isNotFound(e)) throw e;
+        emit('durable_records.skipped_on_error');
+        await attempt(false);
+      }
     } catch (e) {
       emit('grading_jobs.done_failed');
       return;

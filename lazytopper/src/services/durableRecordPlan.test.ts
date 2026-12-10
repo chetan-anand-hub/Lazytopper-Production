@@ -20,6 +20,11 @@ vi.mock("./worksheetSessionStore", () => ({
   listStoredWorksheetsLite: () => [],
 }));
 vi.mock("../analytics/firstGraded", () => ({ noteFirstGraded: () => undefined }));
+const ownsMock = vi.fn(async (..._a: unknown[]) => true);
+vi.mock("./gradedWhileAway", async (orig) => ({
+  ...(await orig<typeof import("./gradedWhileAway")>()),
+  pageOwnsMiIntake: (...a: unknown[]) => ownsMock(...a),
+}));
 vi.mock("./sessionRecords", async (orig) => {
   const real = await orig<typeof import("./sessionRecords")>();
   return {
@@ -110,6 +115,7 @@ beforeEach(() => {
   writtenRecords.length = 0;
   writtenPayloads.length = 0;
   recordMistakeMock.mockResolvedValue({ outcome: "recorded", bridged: false });
+  ownsMock.mockResolvedValue(true);
   window.localStorage.clear();
 });
 
@@ -195,7 +201,7 @@ describe("DURABLE-RESULTS-1 — when a plan is sent, and when nothing is recorde
   });
 
   it("a failed grade, a body that does not fit the plan, or an invalid plan records nothing", () => {
-    const plan: RecordPlan = { v: 1, kind: "chapter-test", code: "CT-M-RN-02", subject: "maths", topicKey: "real-numbers", paper: PAPER, objective: OBJECTIVE, subjectiveQNumbers: [3, 4, 5] };
+    const plan: RecordPlan = { v: 1, key: "k".repeat(32), kind: "chapter-test", code: "CT-M-RN-02", subject: "maths", topicKey: "real-numbers", paper: PAPER, objective: OBJECTIVE, subjectiveQNumbers: [3, 4, 5] };
     expect(finalizeRecordPlan(plan, { ok: false } as never, "u1")).toBeNull();
     expect(finalizeRecordPlan(plan, { ...subjectiveBody(), results: subjectiveBody().results.slice(0, 2) }, "u1")).toBeNull();
     expect(finalizeRecordPlan(plan, subjectiveBody(), "")).toBeNull();
@@ -203,10 +209,11 @@ describe("DURABLE-RESULTS-1 — when a plan is sent, and when nothing is recorde
     expect(isRecordPlan({ ...plan, code: "FM-M-01" })).toBe(false); // the code must match the kind
     expect(isRecordPlan({ ...plan, paper: { worksheetId: "w", questions: [] } })).toBe(false);
     expect(isRecordPlan({ ...plan, v: 2 })).toBe(false);
+    expect(isRecordPlan({ ...plan, key: "short" })).toBe(false); // every plan carries its one-time key
   });
 
   it("an interrupted job: final rows recorded, the rest 'not graded' (never a 0), status partial", () => {
-    const plan: RecordPlan = { v: 1, kind: "full-mock", code: "FM-M-04", subject: "maths", paper: PAPER, objective: OBJECTIVE, subjectiveQNumbers: [3, 4, 5] };
+    const plan: RecordPlan = { v: 1, key: "k".repeat(32), kind: "full-mock", code: "FM-M-04", subject: "maths", paper: PAPER, objective: OBJECTIVE, subjectiveQNumbers: [3, 4, 5] };
     const rows = subjectiveBody().results.slice(0, 2).concat([
       { qNumber: 5, couldNotRead: true, totalMarks: 3, marksAwarded: 0, note: "Not graded — the check was interrupted", notGraded: "interrupted" } as never,
     ]);
@@ -215,5 +222,37 @@ describe("DURABLE-RESULTS-1 — when a plan is sent, and when nothing is recorde
     expect(built.record.writtenGraded).toBe(true);
     expect(built.record.marksAwarded).toBe(1 + 1 + 3); // objective 1 + Q3 1 + Q4 3; Q5 is not in the graded subtotal
     expect(built.payload.response.pendingCount).toBe(1);
+  });
+});
+
+describe("REVIEW B1 — the page feeds MI only when it WINS the claim", () => {
+  const ctArgs = () => ({
+    user: USER, paper: PAPER, code: "CT-M-RN-02", subject: "maths" as const, topicKey: "real-numbers", objective: OBJECTIVE,
+    subjectiveQuestions: PAPER.questions.filter((x) => x.section !== "A"), upload: { imageBase64: "x", imageMimeType: "image/jpeg" },
+    job: JOB as never,
+  });
+  it("done: a lost claim feeds nothing (the record is still saved)", async () => {
+    gradeWorksheetMock.mockResolvedValue(subjectiveBody());
+    ownsMock.mockResolvedValue(false);
+    await gradeChapterTestUpload(ctArgs());
+    expect(recordMistakeMock).not.toHaveBeenCalled();
+    expect(recordAttemptMock).not.toHaveBeenCalled();
+    expect(writtenRecords.length).toBe(1);
+    // the claim is made for THIS grade: the page's code and the key it sent
+    const plan = (gradeWorksheetMock.mock.calls[0][0] as { recordPlan: { key: string } }).recordPlan;
+    expect(ownsMock.mock.calls[0][1]).toBe("CT-M-RN-02");
+    expect(ownsMock.mock.calls[0][3]).toBe(plan);
+  });
+  it("interrupted: the final rows are fed only on a won claim", async () => {
+    const { GradingJobInterruptedError } = await import("../ai/gradingJobs");
+    const rows = [{ ...subjectiveBody().results[0], index: 0, final: true }] as never;
+    for (const owns of [false, true]) {
+      vi.clearAllMocks();
+      recordMistakeMock.mockResolvedValue({ outcome: "recorded", bridged: false });
+      ownsMock.mockResolvedValue(owns);
+      gradeWorksheetMock.mockRejectedValue(new GradingJobInterruptedError(rows, PAPER.worksheetId));
+      await expect(gradeFullMockUpload({ ...ctArgs(), code: "FM-M-04" })).rejects.toThrow();
+      expect(recordMistakeMock.mock.calls.length).toBe(owns ? 1 : 0);
+    }
   });
 });

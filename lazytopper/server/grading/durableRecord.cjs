@@ -26,7 +26,12 @@ const PLAN_LIB_PATH = path.join(__dirname, '..', '..', 'src', 'services', 'durab
 const RECORDS = 'sessionRecords';
 /** Sub-collections of sessionRecords/{uid} (studentDataMap: sessionRecords.records / sessionRecords.perQuestion). */
 const RECORD_SEGMENTS = Object.freeze({ records: 'records', perQuestion: 'perQuestion' });
-/** The plan is kept on the job record (for the interrupted-by-a-reader path) only up to this size. */
+/** The plan is kept on the job record (for the interrupted-by-a-reader path) only up to this size.
+ *  REVIEW N5 — headroom, measured 10 Dec 2026 on the served bank (10,171 rows): the 38 LARGEST questions as a plan paper
+ *  total 126,173 bytes (a typical 38-question mock ~38 KB). A running job doc holds plan + rows (a v2 row is 2.1 KB average,
+ *  3.9 KB max — jobs.cjs MAX_JOB_QUESTIONS note), so the worst running doc is ~200 KB + 100 x 3.9 KB ~ 590 KB < 1 MiB; the
+ *  plan is deleted in the transaction that ends the job, before `final` is written. Kept on the job doc (no sibling doc to
+ *  orphan or map for erasure). */
 const STORED_PLAN_MAX_BYTES = 200 * 1024;
 /** A plan larger than this is ignored outright (mirrors RECORD_PLAN_MAX_BYTES in durableRecordPlan.ts). */
 const PLAN_MAX_BYTES = 400 * 1000;
