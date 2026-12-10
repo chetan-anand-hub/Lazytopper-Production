@@ -77,9 +77,10 @@ beforeEach(() => {
   setActiveProgressUser("u-card");
 });
 
-describe("the owner's card: headline 101.5, typed 43.5, untyped 58 — the tiles add up", () => {
-  // Maths only: 200 available, 98.5 scored → 101.5 lost; typed 43.5; 10 blank; 30 wrong taps;
+describe("the owner's card: marks on the table 101.5 = headline 91.5 (mistakes) + 10 left blank — the mistake tiles add up", () => {
+  // Maths only: 200 available, 98.5 scored → 101.5 on the table; typed 43.5; 10 blank; 30 wrong taps;
   // and a v2 "reason not recorded" deduction — so the untyped 58 = 30 taps + 10 blank + 18 no reason.
+  // SCORECARD-HONEST-1 R3 (owner ruling 10 Dec 2026): the headline is MISTAKES ONLY (91.5); the 10 blank are a separate quiet line.
   const m = () =>
     model({ maths: { available: 200, scored: 98.5, blank: 10, taps: 30 } }, [
       entry("Maths", "Real Numbers", { conceptual: 20 }),
@@ -88,9 +89,11 @@ describe("the owner's card: headline 101.5, typed 43.5, untyped 58 — the tiles
       entry("Maths", "Real Numbers", { presentation: 5 }),
     ]);
 
-  it("★ headline 101.5; the four types 43.5; taps 30 + blank 10 + no reason 18 = 58; seven tiles sum to 101.5", () => {
+  it("★ R3: headline 91.5 = mistakes only; four types 43.5 + taps 30 + no reason 18; 10 blank is its own figure, not a tile", () => {
     const s = selectMiCard(m(), "maths", CTX, 0);
-    expect(s.lost).toBe(101.5);
+    expect(s.lost).toBe(91.5);
+    expect(s.blank).toBe(10);
+    expect(s.lost + s.blank).toBe(101.5); // Me's "marks on the table"
     expect(s.typed).toBe(43.5);
     expect(s.rows.map((r) => [r.label, r.marks])).toEqual([
       [MISTAKE_TYPE_LABEL.conceptual, 20],
@@ -98,11 +101,11 @@ describe("the owner's card: headline 101.5, typed 43.5, untyped 58 — the tiles
       [MISTAKE_TYPE_LABEL.silly, 6],
       [MISTAKE_TYPE_LABEL.presentation, 5],
       [MI_ROW_LABEL.wrongTap, 30],
-      [MI_ROW_LABEL.blank, 10],
       [MI_ROW_LABEL.unrecorded, 18],
     ]);
-    expect(sum(s.rows)).toBe(s.lost);
-    expect(row(s, "wrongTap") + row(s, "blank") + row(s, "unrecorded")).toBe(58);
+    expect(s.rows.some((r) => (r.key as string) === "blank")).toBe(false); // "Left blank" is no tile any more
+    expect(sum(s.rows)).toBe(s.lost); // the invariant: the mistake tiles sum to the headline
+    expect(row(s, "wrongTap") + row(s, "unrecorded")).toBe(48);
   });
 
   it("★ Both equals Maths when Science has no answers; Science alone is the honest empty state", () => {
@@ -181,10 +184,12 @@ describe("wrong MCQ taps — clamped to Me's remainder (reviewer #1316)", () => 
     expect(row(selectMiCard(m, "maths", CTX, 0), "wrongTap")).toBe(1);
   });
 
-  it("a wrong tap WITHOUT working stays a tap; unattempted stays 'Left blank', never a mistake type", () => {
+  it("a wrong tap WITHOUT working stays a tap; unattempted is the separate 'left blank' figure, never a mistake type or a tile", () => {
     const s = selectMiCard(model({ maths: { available: 3, scored: 0, taps: 1, blank: 2 } }, []), "maths", CTX, 0);
     expect(row(s, "wrongTap")).toBe(1);
-    expect(row(s, "blank")).toBe(2);
+    expect(s.blank).toBe(2);
+    expect(s.lost).toBe(1); // R3: the headline is the mistake (the tap) only
+    expect(sum(s.rows)).toBe(s.lost);
     expect(s.typed).toBe(0);
   });
 });

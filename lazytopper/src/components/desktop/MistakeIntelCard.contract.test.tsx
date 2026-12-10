@@ -128,7 +128,7 @@ describe("H3 — checked answers are GRADED ANSWERS, not log entries", () => {
     h.entries = [entry(1, { silly: 1 }), entry(2, { conceptual: 1 })];
     h.attempts = [...aboveGate(), attempt("mcq")];
     renderCard();
-    await waitFor(() => expect(screen.getByTestId("mi-card-lost").textContent).toBe("9 marks lost"));
+    await waitFor(() => expect(screen.getByTestId("mi-card-lost").textContent).toBe("9 marks lost to mistakes"));
   });
 
   it("★ ME-ENGINE-1 PR-2b (C-W1) — below Me's gate (2 graded answers) the card names NOTHING: no group, no marks figure", async () => {
@@ -199,7 +199,7 @@ describe("MI-HOME-SYNC — MCQ-only marks on the table (owner's live case) are n
     // Eight MCQ picks spread over the week, each 1 of 2 → 8 marks on the table in Me; no MI entry.
     h.attempts = [0.2, 0.4, 20, 30, 50, 70, 100, 130].map((hr) => attempt("mcq", hr * 60 * 60 * 1000));
     renderCard();
-    await waitFor(() => expect(screen.getByTestId("mi-card-lost").textContent).toBe("8 marks lost"));
+    await waitFor(() => expect(screen.getByTestId("mi-card-lost").textContent).toBe("8 marks lost to mistakes"));
     const tap = screen.getAllByTestId("mi-card-tile").find((t) => t.getAttribute("data-row") === "wrongTap")!;
     expect(tap.textContent).toBe(`8${MI_ROW_LABEL.wrongTap}`);
     expect(screen.queryByText(MI_CARD_COPY.emptyTitle)).toBeNull();

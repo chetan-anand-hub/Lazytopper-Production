@@ -124,6 +124,20 @@ describe("Home and the sidebar: identical figures for the same scope and window"
   });
 });
 
+describe("SCORECARD-HONEST-1 R3 — the headline is mistakes only; blanks are a quiet line, never a tile", () => {
+  it("★ no 'Left blank' tile on either card, and the blank line (when any marks were left blank) says 'not a mistake' and is not in the headline", async () => {
+    renderBoth();
+    for (const id of ["home-mi-card", "sidebar-mi-card"]) {
+      await waitFor(() => expect(screen.getByTestId(id).getAttribute("data-state")).toBe("ready"));
+      const card = screen.getByTestId(id);
+      expect(card.querySelector('[data-row="blank"]')).toBeNull();
+      expect(card.textContent).not.toContain("Left blank");
+      const line = within(card).queryByTestId("mi-card-blank");
+      if (line) expect(line.textContent).toMatch(/^[\d.]+ marks? left blank \(not a mistake\)$/);
+    }
+  });
+});
+
 describe("the switch — default Both, shared, a per-viewer convenience only", () => {
   it("★ defaults to Both; one tap moves every card; storage holds the scope string and nothing else", async () => {
     renderBoth();

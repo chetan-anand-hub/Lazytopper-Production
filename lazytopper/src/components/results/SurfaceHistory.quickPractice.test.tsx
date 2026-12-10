@@ -199,3 +199,25 @@ describe("SurfaceHistory · cloud refresh at most once per uid per tab session",
     expect(readsFor("uid-nocloud")).toBe(0);
   });
 });
+
+// SCORECARD-HONEST-1 R1 (owner ruling 10 Dec 2026) - "full marks" is a claim about the WHOLE set.
+// FIXTURE: a QP record 1 / 1 on an 8-question set written BEFORE the set was finalised (total = marks attempted, no `wholeSet`),
+// beside a record 22 / 22 flagged `wholeSet` (a finalised set).
+describe("SCORECARD-HONEST-1 R1 - the history chip", () => {
+  const ids = ["q1", "q2", "q3", "q4", "q5", "q6", "q7", "q8"];
+  it("★ a QP record whose total is only the attempted marks (no wholeSet) shows NO '✓ full marks'; a whole-set record that lost nothing does", () => {
+    seed("uid-a", [
+      rec("uid-a", "QP-M-REAL-00000001", "Old attempted-only set", 1_000, { questionIds: ids, marksAwarded: 1, marksTotal: 1 }),
+      rec("uid-a", "QP-M-REAL-00000002", "Whole set, all marks", 2_000, { questionIds: ids, marksAwarded: 22, marksTotal: 22, wholeSet: true }),
+    ]);
+    render(<SurfaceHistory surface="quick-practice" uid="uid-a" cloud onOpen={() => {}} />);
+    const old = screen.getByText("Old attempted-only set").closest("li, button, div[role], article, section, div")!.parentElement!;
+    expect(within(old).queryByText(/full marks/)).toBeNull();
+    expect(document.body.textContent!.match(/full marks/g)).toHaveLength(1); // only the whole-set record
+  });
+  it("★ a finalised set that lost marks to blanks has no 'full marks' (1 / 22)", () => {
+    seed("uid-a", [rec("uid-a", "QP-M-REAL-00000003", "One MCQ of eight", 3_000, { questionIds: ids, marksAwarded: 1, marksTotal: 22, wholeSet: true })]);
+    render(<SurfaceHistory surface="quick-practice" uid="uid-a" cloud onOpen={() => {}} />);
+    expect(document.body.textContent).not.toContain("full marks");
+  });
+});

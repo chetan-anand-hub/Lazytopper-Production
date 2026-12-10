@@ -87,12 +87,12 @@ afterEach(() => {
 });
 
 describe("which rows can be revealed", () => {
-  it("not marked (unread / mismatch / not graded) and a not-found 'Not attempted · 0' — never graded, out-of-scope or already revealed", () => {
+  it("R2 (SCORECARD-HONEST-1): not marked (unread / mismatch / not graded) only - a 'Not attempted · 0' row (not found, blank) has NO reveal; never graded, out-of-scope or already revealed", () => {
     const mismatch = { ...graded(4, 0, 3), answerMismatch: true } as WorksheetQuestionGrade;
     const outOfScope = { qNumber: 5, couldNotRead: false, totalMarks: 3, notGraded: "outOfScope" } as unknown as WorksheetQuestionGrade;
     const rows = [graded(1, 1, 1), unread(2, 3), asNotFoundNotAttempted(notFound(3, 3)), mismatch, outOfScope, asRevealedRow(unread(6, 2))];
-    expect(rows.map(isRevealableRow)).toEqual([false, true, true, true, false, false]);
-    expect(revealableRows(paper(rows)).map((r) => r.qNumber)).toEqual([2, 3, 4]);
+    expect(rows.map(isRevealableRow)).toEqual([false, true, false, true, false, false]);
+    expect(revealableRows(paper(rows)).map((r) => r.qNumber)).toEqual([2, 4]);
   });
 });
 

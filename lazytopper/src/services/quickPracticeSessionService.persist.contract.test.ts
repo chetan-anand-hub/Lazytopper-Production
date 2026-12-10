@@ -72,7 +72,7 @@ vi.mock("./sessionRecords", async (importOriginal) => {
 // The REAL `quickPracticeCode` (the mock spreads `importOriginal`), so the identity
 // assertion below compares against the shipped derivation, not a copy of it.
 const { quickPracticeCode } = await import("./sessionRecords");
-const { persistQuickPracticeSession } = await import("./quickPracticeSessionService");
+const { persistQuickPracticeSession, finaliseQuickPracticeEntries } = await import("./quickPracticeSessionService");
 type PersistArgs = Parameters<typeof persistQuickPracticeSession>[0];
 type Entry = PersistArgs["entries"][number];
 
@@ -270,4 +270,33 @@ describe("IQ-RESULTS-1 — the Important Questions source tag", () => {
     run();
     expect("practiceSource" in lastRecord()).toBe(false);
   });
+});
+
+// SCORECARD-HONEST-1 R1 (owner ruling 10 Dec 2026) - a set is FINAL at Finish. FIXTURE: an 8-question set, N_total = 22 marks
+// (MCQ 1, MCQ 1, written 2, 2, 3, 3, 5, 5); only Q1 (the first MCQ) was answered, correct.
+describe("SCORECARD-HONEST-1 R1 - the record of a FINAL set", () => {
+  const MARKS = [1, 1, 2, 2, 3, 3, 5, 5];
+  const oneMcq = (): Entry[] => MARKS.map((marks, i) => ({ questionId: `bank-${i + 1}`, marks, ...(i === 0 ? { mcq: "correct" as const } : {}) }));
+  it("★ the record stores the WHOLE-set total (22), flagged wholeSet; the history chip needs that flag to say 'full marks'", () => {
+    const out = persistQuickPracticeSession({
+      user: USER, title: "Real Numbers - Quick Practice", subject: "maths", topicSlug: "real-numbers",
+      filterSignature: "medium|8q", startedAt: 1_700_000_000_000,
+      entries: finaliseQuickPracticeEntries(oneMcq(), new Set()),
+    });
+    expect(out).toBe("recorded");
+    const record = writeSessionRecord.mock.calls[0][1];
+    expect([record.marksAwarded, record.marksTotal, record.wholeSet]).toEqual([1, 22, true]);
+    expect(record.questionIds).toHaveLength(8);
+    const payload = writeSessionPerQuestion.mock.calls[0][1];
+    expect(payload.response.results).toHaveLength(8); // the payload is whole too: the reopened card reads 1 / 22
+  });
+
+  it("a record written WITHOUT finalising (older flow) carries no wholeSet flag - its total was the attempted marks only", () => {
+    persistQuickPracticeSession({
+      user: USER, title: "t", subject: "maths", topicSlug: "real-numbers", filterSignature: "m|8q", startedAt: 2, entries: oneMcq(),
+    });
+    const record = writeSessionRecord.mock.calls[0][1];
+    expect([record.marksTotal, record.wholeSet]).toEqual([1, undefined]);
+  });
+
 });

@@ -366,9 +366,24 @@ describe("GUIDE-SCORE-1 · host helpers (scorecardVariants)", () => {
     ];
     const cur = { code: "CT-M-QE-03", awarded: 26, total: 40 };
     expect(chapterTestDeltaLine(cur, prev, "Quadratic Equations")).toBe("▲ 4 marks since your last Quadratic Equations test");
-    expect(chapterTestDeltaLine({ ...cur, awarded: 21 }, prev, "QE")).toBe("▼ 1 mark since your last QE test");
+    // SCORECARD-HONEST-1 R4: a ▼ needs BOTH papers' attempted share known (the versioned marks split) and no Not-attempted marks now.
+    const known = prev.map((r) => ({ ...r, marksLostByType: { unattempted: 0, untyped: 0 }, marksLostByTypeVersion: 2 }));
+    expect(chapterTestDeltaLine({ ...cur, awarded: 21, notAttemptedMarks: 0 }, known, "QE")).toBe("▼ 1 mark since your last QE test");
     expect(chapterTestDeltaLine({ ...cur, awarded: 22 }, prev, "QE")).toBeNull(); // no change → silent
     expect(chapterTestDeltaLine({ ...cur, total: 50 }, prev, "QE")).toBeNull(); // no same-total paper
+  });
+
+  it("★ R4 (SCORECARD-HONEST-1) chapterTestDeltaLine: with Not-attempted marks on THIS paper there is no ▼ line, and ▲ still shows; an unknown share is ▲ only", () => {
+    // FIXTURE: previous test 22/40; this test 21/40 with 6 marks not attempted (a drop that is blanks, not a worse paper).
+    const prev = [{ id: "CT-M-QE-00", status: "graded", marksAwarded: 22, marksTotal: 40, marksLostByType: { unattempted: 0, untyped: 18 }, marksLostByTypeVersion: 2 }];
+    const cur = { code: "CT-M-QE-03", awarded: 21, total: 40 };
+    expect(chapterTestDeltaLine({ ...cur, notAttemptedMarks: 6 }, prev, "QE")).toBeNull(); // no ▼ with blanks
+    expect(chapterTestDeltaLine({ ...cur, awarded: 26, notAttemptedMarks: 6 }, prev, "QE")).toBe("▲ 4 marks since your last QE test"); // ▲ still shows
+    expect(chapterTestDeltaLine({ ...cur, notAttemptedMarks: 0 }, prev, "QE")).toBe("▼ 1 mark since your last QE test"); // nothing blank: a real drop
+    expect(chapterTestDeltaLine({ ...cur, notAttemptedMarks: null }, prev, "QE")).toBeNull(); // this paper's share unknown: ▲ only
+    const old = [{ id: "CT-M-QE-00", status: "graded", marksAwarded: 22, marksTotal: 40 }]; // an older record: no split
+    expect(chapterTestDeltaLine({ ...cur, notAttemptedMarks: 0 }, old, "QE")).toBeNull(); // previous share unknown: ▲ only
+    expect(chapterTestDeltaLine({ ...cur, awarded: 25, notAttemptedMarks: 0 }, old, "QE")).toBe("▲ 3 marks since your last QE test");
   });
 
   it("★ singleChapterPracticeTarget: ONE chapter → its weak-pattern practice; several → null (the hub)", () => {

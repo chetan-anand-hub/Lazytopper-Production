@@ -72,7 +72,7 @@ describe("quickPracticeGradedScorecardVariant — the set scorecard", () => {
     expect(v.sectionLens).toHaveLength(1);
     expect(v.split?.markedNow).toHaveLength(1);
     expect(v.split?.readyToGrade).toHaveLength(1);
-    expect(v.split?.nothingSavedNote).toBe("Q4 and Q9 have nothing saved — nothing has been scored 0.");
+    expect(v.split?.nothingSavedNote).toBe("Q4 and Q9 have nothing saved — they count as Not attempted · 0 (never a mistake).");
     expect(v.gradedAnswers).toHaveLength(1);
     expect(v.fourType).toEqual({ conceptual: 0, calculation: 0, silly: 1, presentation: 0 });
   });

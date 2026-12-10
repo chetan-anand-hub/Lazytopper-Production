@@ -56,3 +56,30 @@ describe("Full Mock My results — subject and the Weakest line", () => {
     expect(screen.getByText(/Weakest: Triangles/)).toBeTruthy();
   });
 });
+
+// SCORECARD-HONEST-1 R4 (owner ruling 10 Dec 2026) - the history rows' "▲/▼ n vs <previous>" chip: no ▼ on a row whose paper has
+// Not-attempted marks, or whose previous paper's attempted share is unknown; ▲ still shows.
+// FIXTURE: FM-2 (this) vs FM-1 (previous), both out of 80; each carries its versioned Not-attempted marks, or none (an older record).
+describe("SCORECARD-HONEST-1 R4 - Full Mock history delta chip", () => {
+  const row = (id: string, gradedAt: number, awarded: number, na: number | null): SessionRecord =>
+    rec({
+      id, title: id, worksheetId: `fm-${id}`, marksAwarded: awarded, marksTotal: 80, gradedAt,
+      ...(na === null ? {} : ({ marksLostByType: { unattempted: na }, marksLostByTypeVersion: 2 } as unknown as Partial<SessionRecord>)),
+    });
+  const panel = (records: SessionRecord[]) =>
+    render(<FullMockHistoryPanel records={records} loading={false} defaultSubject="maths" onOpen={noop} onClose={noop} />);
+
+  it("★ a row whose paper has Not-attempted marks shows no ▼; with none, and the previous share known, the ▼ shows", () => {
+    panel([row("FM-2", 2000, 40, 12), row("FM-1", 1000, 45, 0)]);
+    expect(document.body.textContent).not.toContain("▼");
+    cleanup();
+    panel([row("FM-2", 2000, 40, 0), row("FM-1", 1000, 45, 0)]);
+    expect(document.body.textContent).toContain("▼ 5 vs FM-1");
+    cleanup();
+    panel([row("FM-2", 2000, 40, 0), row("FM-1", 1000, 45, null)]); // previous paper's share unknown
+    expect(document.body.textContent).not.toContain("▼");
+    cleanup();
+    panel([row("FM-2", 2000, 50, 9), row("FM-1", 1000, 45, null)]); // ▲ still shows
+    expect(document.body.textContent).toContain("▲ 5 vs FM-1");
+  });
+});

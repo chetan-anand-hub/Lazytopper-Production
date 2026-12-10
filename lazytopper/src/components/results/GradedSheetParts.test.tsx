@@ -355,3 +355,41 @@ describe("re-review (#2003) — not found on a full upload (Full Mock / Chapter 
     }
   });
 });
+
+// SCORECARD-HONEST-1 R5 (cofounder call, 10 Dec 2026) - the graded-sheet header counts only questions with an ANSWER FOUND.
+// FIXTURE: a 4-question sheet - Q1 answered (1/1), Q2 an unanswered MCQ graded 0 "unattempted", Q3 answered (2/3), Q4 not found on the pages.
+describe("R5 (SCORECARD-HONEST-1) - 'N answered questions read and graded', never counting a question with no answer", () => {
+  const na = (n: number, marks: number, extra: Record<string, unknown> = {}) =>
+    ({ qNumber: n, couldNotRead: false, totalMarks: marks, marksAwarded: 0, marksLostByType: mlb({ unattempted: marks }), ...extra }) as WorksheetQuestionGrade;
+  const ok = (n: number, marks: number, awarded: number) =>
+    ({ qNumber: n, couldNotRead: false, totalMarks: marks, marksAwarded: awarded, annotatedSteps: [], marksLostByType: mlb({ untyped: marks - awarded }) }) as WorksheetQuestionGrade;
+  const ws4 = () => paper([q(1), q(2, { options: OPTS, answer: "cos θ", format: "MCQ" }), q(3, { marks: 3, section: "C" }), q(4, { marks: 2, section: "B" })]);
+
+  it("★ Worksheet / Quick Practice: an unanswered question is named, not read-and-graded", () => {
+    const results = [ok(1, 1, 1), na(2, 1), ok(3, 3, 2), na(4, 2)];
+    render(<WorksheetGradedPrintDoc ws={ws4()} response={resp(results)} name="WS" code="WS-M-01" coaching="" kindLabel="Worksheet" />);
+    expect(document.querySelector(".lt-gp__pending--clean")!.textContent).toBe("2 answered questions read and graded · 2 not attempted (scored 0)");
+  });
+
+  it("★ Full Mock: not-found and blank are told apart, each counted once", () => {
+    const results = [ok(1, 1, 1), na(2, 1), ok(3, 3, 2), na(4, 2, { notFoundOnPages: true })];
+    render(<WorksheetGradedPrintDoc ws={ws4()} response={resp(results)} name="FM" code="FM-M-01" coaching="" kindLabel="Full Mock" />);
+    expect(document.querySelector(".lt-gp__pending--clean")!.textContent).toBe("2 answered questions read and graded · 1 not found on your pages · 1 not attempted (scored 0)");
+  });
+
+  it("CONTROL: every question answered -> the line is unchanged ('All 4 questions read and graded.')", () => {
+    render(<WorksheetGradedPrintDoc ws={ws4()} response={resp([ok(1, 1, 1), ok(2, 1, 0), ok(3, 3, 2), ok(4, 2, 2)])} name="WS" code="WS-M-01" coaching="" kindLabel="Worksheet" />);
+    expect(document.querySelector(".lt-gp__pending--clean")!.textContent).toBe("All 4 questions read and graded.");
+  });
+
+  it("★ the Answer Checker sheet never says 'All answers read and graded' over a question that was not answered", () => {
+    const base = { name: "AC", code: "CI-M-01", metaLine: "m", gradedMarksAwarded: 3, gradedMarksTotal: 6, pendingCount: 0, coaching: "" };
+    const mk = (n: number, marks: number, awarded: number, notAttempted: boolean) =>
+      ({ qNumber: n, questionText: `Q${n}`, couldNotRead: false, totalMarks: marks, marksAwarded: awarded, annotatedSteps: [], marksLostByType: mlb(notAttempted ? { unattempted: marks } : { untyped: marks - awarded }) }) as never;
+    render(<CheckImproveGradedPrintDoc {...base} questions={[mk(1, 3, 3, false), mk(2, 3, 0, true)]} />);
+    expect(document.querySelector(".lt-gp__pending--clean")!.textContent).toBe("1 answered question read and graded · 1 not attempted (scored 0)");
+    cleanup();
+    render(<CheckImproveGradedPrintDoc {...base} questions={[mk(1, 3, 3, false), mk(2, 3, 2, false)]} />);
+    expect(document.querySelector(".lt-gp__pending--clean")!.textContent).toBe("All answers read and graded.");
+  });
+});
