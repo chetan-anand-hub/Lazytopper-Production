@@ -27,7 +27,7 @@ const {
   persistQuickPracticeSession,
 } = await import("./quickPracticeSessionService");
 const { mergeLaterEntries } = await import("./quickPracticeUploadLater");
-const { QP_NOT_ATTEMPTED_NOTE, qpNotAttemptedLine } = await import("../lib/notAttemptedLine");
+const { QP_NOT_ATTEMPTED_NOTE, qpNotAttemptedLine } = await import("../lib/notFoundNotAttempted");
 const { isGradedQuestion, isQuestionNotAttempted } = await import("../lib/mistakeDisplay");
 const { isRevealableRow } = await import("../lib/revealAnswer");
 type Entry = Parameters<typeof persistQuickPracticeSession>[0]["entries"][number];

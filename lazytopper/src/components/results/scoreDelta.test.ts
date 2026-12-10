@@ -26,4 +26,3 @@ describe("recordNotAttemptedMarks", () => {
     expect(recordNotAttemptedMarks(null)).toBeNull();
   });
 });
-

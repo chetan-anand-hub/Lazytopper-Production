@@ -27,9 +27,8 @@
 //     (the shipped "no visible reasoning → no MI intel" invariant, D-PROG-2);
 //   • a session where NOTHING was attempted writes NO record — no fabricated history.
 
-import { isNotFoundNotAttempted, notFoundAsNotAttempted } from "../lib/notFoundNotAttempted";
+import { QP_NOT_ATTEMPTED_NOTE, isNotFoundNotAttempted, notFoundAsNotAttempted } from "../lib/notFoundNotAttempted";
 import { asRevealedRow } from "../lib/revealAnswer";
-import { QP_NOT_ATTEMPTED_NOTE } from "../lib/notAttemptedLine";
 import type { RevealedModel } from "../lib/revealAnswerCopy";
 import { stampLens } from "../components/results/sectionTypeLens";
 import { noteFirstGraded } from "../analytics/firstGraded";

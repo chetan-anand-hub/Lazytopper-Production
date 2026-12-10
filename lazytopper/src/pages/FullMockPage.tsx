@@ -20,7 +20,7 @@
 // ONE responsive component — pure-CSS reflow, 360px verified.
 
 import { notAttemptedNoteFor } from "../lib/notAttemptedLine";
-import { deltaArrow, recordNotAttemptedMarks } from "../lib/scoreDelta";
+import { deltaArrow, recordNotAttemptedMarks } from "../components/results/scoreDelta";
 import { isRevealAnswerDisabled, revealableRows } from "../lib/revealAnswer";
 import { paperSessionSubject, withPaperSubjects } from "../lib/paperSubject";
 import { isAwaitingUploadRow, isRevealedRow } from "../lib/revealAnswerCopy";

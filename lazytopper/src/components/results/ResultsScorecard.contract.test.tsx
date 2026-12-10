@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, cleanup, fireEvent } from "@testing-library/react";
 import ResultsScorecard from "./ResultsScorecard";
+import { quickPracticeScorecardVariant } from "./scorecardVariants";
+import { buildQuickPracticeResponse, finaliseQuickPracticeEntries, type QuickPracticeEntry } from "../../services/quickPracticeSessionService";
 import type {
   ScorecardAction,
   ScorecardSurface,
@@ -471,5 +473,36 @@ describe("variant-set openness — this suite does NOT pin which variants exist"
     expect(between).toContain("Batch scorecard"); // CONTROL: the middle step really rendered
     expect(between).not.toEqual(afterCi); // CONTROL: the two captures really do differ
     expect(afterBatch).toEqual(afterCi); // ★ the claim: C&I is untouched by the addition
+  });
+});
+
+// SCORECARD-HONEST-1 R1 (owner ruling 10 Dec 2026) - the RENDERED tap-only Quick Practice card of a FINAL set.
+// FIXTURE: an 8-question set, N_total = 22 (MCQ 1, MCQ 1, written 2, 2, 3, 3, 5, 5); only Q1 answered, correct. Before: "1 / 1".
+describe("SCORECARD-HONEST-1 R1 - Quick Practice final set, rendered", () => {
+  const MARKS = [1, 1, 2, 2, 3, 3, 5, 5];
+  const entries = (): QuickPracticeEntry[] => MARKS.map((marks, i) => ({ questionId: `bank-${i + 1}`, marks, ...(i === 0 ? { mcq: "correct" as const } : {}) }));
+  const noop = () => {};
+  const qp = (list: QuickPracticeEntry[], answered: number) => {
+    const r = buildQuickPracticeResponse(finaliseQuickPracticeEntries(list, new Set()));
+    return quickPracticeScorecardVariant({
+      response: r, attempted: answered, totalInSet: 8, mcqAnswered: answered, mcqCorrect: answered, allDone: answered === 8,
+      mcqMarksAwarded: r.gradedMarksAwarded, mcqMarksTotal: r.gradedMarksTotal,
+      onReviewSet: noop, onFreshSet: noop, onChapterTest: noop, onPredicted: noop, onStudy: noop,
+    });
+  };
+
+  it("★ hero 1 / 22, 'Of the 1 mark you attempted: 1 / 1', and the unanswered questions named as Not attempted (the unanswered MCQ too)", () => {
+    render(<ResultsScorecard variant={qp(entries(), 1)} onClose={noop} />);
+    expect(document.querySelector(".lt-sc__big")!.textContent!.replace(/\s+/g, " ").trim()).toBe("1 / 22");
+    expect(screen.getByTestId("score-attempted").textContent).toBe("Of the 1 mark you attempted: 1 / 1 (100%)");
+    expect(screen.getByTestId("scorecard-not-attempted").textContent).toBe(
+      "Not attempted: Q2, Q3, Q4, Q5, Q6, Q7, Q8 (21 marks) \u2014 counted as 0, never a mistake",
+    );
+  });
+
+  it("CONTROL: a set with every question answered has no Not-attempted line and no attempted-marks line", () => {
+    render(<ResultsScorecard variant={qp(MARKS.map((marks, i) => ({ questionId: `b${i}`, marks, mcq: "correct" as const })), 8)} onClose={noop} />);
+    expect(screen.queryByTestId("scorecard-not-attempted")).toBeNull();
+    expect(screen.queryByTestId("score-attempted")).toBeNull();
   });
 });

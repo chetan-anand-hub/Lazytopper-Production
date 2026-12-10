@@ -22,8 +22,9 @@
 // testable; <ResultsScorecard> is the shell that renders a variant.
 
 import { storedRecordForDisplay, storedResponseForDisplay } from "../../lib/storedNotFoundDisplay";
-import { deltaArrow, recordNotAttemptedMarks } from "../../lib/scoreDelta";
-import { notAttemptedMarksOf, notAttemptedNoteFor, qpNotAttemptedLine } from "../../lib/notAttemptedLine";
+import { deltaArrow, recordNotAttemptedMarks } from "./scoreDelta";
+import { notAttemptedMarksOf, notAttemptedNoteFor } from "../../lib/notAttemptedLine";
+import { qpNotAttemptedLine } from "../../lib/notFoundNotAttempted";
 import type { CheckSolutionAnnotatedStep, WorksheetGradeResponse, WorksheetQuestionGrade } from "../../ai/aiClient";
 import { buildGradedAnswersFromWorksheetResponse } from "../../services/gradedAnswerAssembly";
 import type {

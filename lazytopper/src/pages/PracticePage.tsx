@@ -1,7 +1,6 @@
 // src/pages/PracticePage.tsx
 /* eslint-disable react-hooks/exhaustive-deps */
-import { asNotFoundNotAttempted } from "../lib/notFoundNotAttempted";
-import { QP_NOT_ATTEMPTED_NOTE, qpNotAttemptedLine } from "../lib/notAttemptedLine";
+import { QP_NOT_ATTEMPTED_NOTE, asNotFoundNotAttempted, qpNotAttemptedLine } from "../lib/notFoundNotAttempted";
 import { MISSING_PAGE_EARLIER_COPY, MISSING_PAGE_FAILED_COPY, MISSING_PAGE_STILL_COPY, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../lib/missingPage";
 /** QP-MISSING-PAGE-1 — the one-page upload (its own lazy chunk, as on the paper surfaces). */
 const MissingPageDialog = lazy(() => import("../components/results/MissingPageDialog"));

@@ -102,12 +102,12 @@ vi.mock("../services/practiceInsights", () => ({
 // The two durable WRITE seams — #606's contract is asserted on these.
 const { writeSessionRecord, writeSessionPerQuestion } = vi.hoisted(() => ({
   writeSessionRecord: vi.fn<
-    (user: unknown, record: { questionIds: string[]; surface: string; perQuestionRef: string; id: string }) => string
+    (user: unknown, record: { questionIds: string[]; surface: string; perQuestionRef: string; id: string; marksAwarded?: number; marksTotal?: number; wholeSet?: true }) => string
   >(() => "recorded"),
   writeSessionPerQuestion: vi.fn<
     (
       user: unknown,
-      payload: { surface: string; response: { results: Array<{ qNumber: number; marksAwarded?: number }> } },
+      payload: { surface: string; response: { gradedMarksTotal?: number; worksheetTotalMarks?: number; results: Array<{ qNumber: number; marksAwarded?: number; totalMarks?: number; marksLostByType?: { unattempted?: number } }> } },
     ) => void
   >(),
 }));

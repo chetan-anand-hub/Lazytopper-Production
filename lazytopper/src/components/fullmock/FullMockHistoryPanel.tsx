@@ -15,7 +15,7 @@
 // dim-click / Escape close (fixed inset — anchored by the viewport, it cannot
 // drift with scroll).
 
-import { deltaArrow, recordNotAttemptedMarks } from "../../lib/scoreDelta";
+import { deltaArrow, recordNotAttemptedMarks } from "../results/scoreDelta";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { isGradedPaperRecord, PAPER_NOT_GRADED_LINE, type SessionRecord, type SessionSubject } from "../../services/sessionRecords";
 import { recordsForDisplay } from "../../services/recordsForDisplay";
