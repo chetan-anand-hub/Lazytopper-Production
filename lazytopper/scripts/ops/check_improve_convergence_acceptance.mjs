@@ -145,23 +145,15 @@ function resolveForbiddenBase() {
 section('0 · MISTAKE INTELLIGENCE (item zero)');
 
 // The MI front doors.
-// DURABLE-CI-1 (owner ruling 10 Dec 2026): the Answer Checker's two MI feeds moved — verbatim — from the page into
-// services/checkImproveGradeService.ts (recordCiSingleMi for the single question, recordCiMiItem for each question of a whole
-// paper), so the next app open feeds a check graded while away through the SAME calls. The page calls those two; the service
-// holds the ONE recordMistake + recordAttempt pair of each. The pins follow the code to its new home (counts unchanged in total:
-// the single path and the whole-paper path, two call sites each).
-const cigsForMi = stripComments(read(path.join(LAZY, 'src', 'services', 'checkImproveGradeService.ts')));
-check('MI: `recordMistake` imported from services/mistakeIntelligence (by the Answer Checker\'s MI feeds)',
-  /await import\("\.\/mistakeIntelligence"\)/.test(cigsForMi) && /const \{ recordMistake \} = await import\("\.\/mistakeIntelligence"\)/.test(cigsForMi));
-check('MI: `recordAttempt` imported from services/practiceInsights (by the Answer Checker\'s MI feeds)',
-  /const \{ recordAttempt \} = await import\("\.\/practiceInsights"\)/.test(cigsForMi));
-check('MI: the page feeds MI ONLY through the two shared feeds (no second writer on the page)',
-  !/recordMistake\(|recordAttempt\(/.test(converged) && /recordCiSingleMi\(/.test(converged) && /recordCiMiItem\(/.test(converged));
+check('MI: `recordMistake` imported from services/mistakeIntelligence',
+  /import\s*\{\s*recordMistake\s*\}\s*from\s*"\.\.\/\.\.\/services\/mistakeIntelligence"/.test(converged));
+check('MI: `recordAttempt` imported from services/practiceInsights',
+  /import\s*\{\s*recordAttempt\s*,\s*type\s+DetectionOverrideLog\s*\}\s*from\s*"\.\.\/\.\.\/services\/practiceInsights"/.test(converged));
 
 // The write paths still fire. Call-site COUNT is pinned: the surface writes MI from
 // the single-question path and the whole-paper path, and losing either is silent.
-const recordMistakeCalls = (cigsForMi.match(/recordMistake\(/g) || []).length;
-const recordAttemptCalls = (cigsForMi.match(/recordAttempt\(/g) || []).length;
+const recordMistakeCalls = (converged.match(/recordMistake\(/g) || []).length;
+const recordAttemptCalls = (converged.match(/recordAttempt\(/g) || []).length;
 check('MI: `recordMistake` called from both grade paths (2 call sites)',
   recordMistakeCalls === 2, `found ${recordMistakeCalls}`);
 check('MI: `recordAttempt` called from both grade paths (2 call sites)',
@@ -175,11 +167,7 @@ for (const key of ['conceptual', 'calculation', 'silly', 'presentation']) {
 
 // The payload shape — the default that keeps a missing summary honest (all zeros)
 // rather than absent.
-// DURABLE-CI-1: one of the three (multiQuestionToCsr) moved verbatim to services/ciRecordBuilders.ts — counted there.
-const ciBuildersSrc = stripComments(read(path.join(LAZY, 'src', 'services', 'ciRecordBuilders.ts')));
-const summaryShapeRe = /mistakeSummary\s*\?\?\s*\{\s*conceptual:\s*0,\s*calculation:\s*0,\s*silly:\s*0,\s*presentation:\s*0\s*\}/g;
-const movedCsr = (ciBuildersSrc.match(/export function multiQuestionToCsr\([\s\S]*?\n\}/) || [''])[0];
-const summaryShapes = (converged.match(summaryShapeRe) || []).length + (movedCsr.match(summaryShapeRe) || []).length;
+const summaryShapes = (converged.match(/mistakeSummary\s*\?\?\s*\{\s*conceptual:\s*0,\s*calculation:\s*0,\s*silly:\s*0,\s*presentation:\s*0\s*\}/g) || []).length;
 check('MI: every `mistakeSummary ?? {…}` default shape intact (3 sites)',
   summaryShapes === 3, `found ${summaryShapes}`);
 

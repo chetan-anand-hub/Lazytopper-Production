@@ -18,7 +18,8 @@ import {
   isPremiumRequiredError,
   type PaidCallOptions,
 } from "../../ai/aiClient";
-import type { DetectionOverrideLog } from "../../services/practiceInsights";
+import { recordMistake } from "../../services/mistakeIntelligence";
+import { recordAttempt, type DetectionOverrideLog } from "../../services/practiceInsights";
 import { useAuth } from "../../context/AuthContext";
 import PackPromo from "../../components/packs/PackPromoLazy";
 import LandingOffer from "../../components/packs/LandingOfferLazy";
@@ -48,6 +49,7 @@ import {
   ciQuestionIds,
   clampDetectedMarks,
   isMixedPaper,
+  perQuestionFiling,
   resolveCiQuestionText,
   resolvePerQuestionGradeTopics,
   questionSetSignature,
@@ -136,7 +138,7 @@ import {
   toSessionSubject,
 } from "../../services/checkImproveGradeService";
 // DURABLE-CI-1 — the Answer Checker's result, record and MI items built by the SAME pure builders the grading server uses.
-import { ciMiItem, ciPaperRecord, ciPaperShown, ciSingleRecord, type CiMiItem } from "../../services/ciRecordBuilders";
+import { ciPaperRecord, ciPaperShown, ciSingleRecord, type CiMiItem } from "../../services/ciRecordBuilders";
 import { finalizeRecordPlan, interruptedBody, planIfFits, type CiPaperRecordPlan, type CiSingleRecordPlan, type ServerMiIntake } from "../../services/durableRecordPlan";
 import { contentPlanKey } from "../../services/contentPlanKey";
 import { durablePlanWanted, noteGradeSaved, noteGradeSent, pageMiIntake, resumedPlanKey } from "../../services/gradedWhileAway";
@@ -515,7 +517,24 @@ interface GradedContext {
 // existing check-improve records under the same subject+topic-token prefix,
 // cross-device) and frozen in `ciCode`, exactly like the CT/FM surfaces.
 
-// DURABLE-CI-1: `multiQuestionToCsr` moved byte-for-byte to services/ciRecordBuilders.ts (the server's durable record uses it too).
+// DURABLE-CI-1: a byte-for-byte copy lives in services/ciRecordBuilders.ts (the server's durable record uses it); the two are pinned
+// LOCK-STEP by ciRecordBuilders.test.ts, and this one stays here (the MI moat anchors its lines on this page).
+// Adapt one legible per-question grade into the CheckSolutionResponse shape the
+// MI front door consumes — the SAME shape single-question Check & Improve feeds
+// it, so routing + dedup behave identically (mirror of worksheetGradeService).
+function multiQuestionToCsr(g: WorksheetQuestionGrade): CheckSolutionResponse {
+  return {
+    ok: true,
+    totalMarks: Number(g.totalMarks) || 0,
+    marksAwarded: Number(g.marksAwarded) || 0,
+    percentage: Number(g.percentage) || 0,
+    annotatedSteps: g.annotatedSteps ?? [],
+    mistakeSummary: g.mistakeSummary ?? { conceptual: 0, calculation: 0, silly: 0, presentation: 0 },
+    teacherNote: g.teacherNote ?? "",
+    // SCORECARD-MI-1 PR-2 — the v2 fields (marks per type, grade state) travel to MI.
+    ...v2GradeFields(g),
+  };
+}
 
 /* ────────────────── inline SVG glyphs ────────────────── */
 
@@ -2433,20 +2452,34 @@ const DesktopCheckImprovePageInner: React.FC<{
     // only downgrade the save status — never surface a grading error, and never leave
     // the status stuck on "saving" via an unhandled rejection.
     try {
-      // DURABLE-CI-1: the ONE single-check MI feed (recordMistake + its score twin recordAttempt, SCORECARD-MI-1 D5 / H1 stable
-      // identity: this session + this question) — services/checkImproveGradeService.recordCiSingleMi, the same call the next app
-      // open makes for a check graded while away. Carries the detect-then-confirm telemetry (mark-scale source + any override).
-      const rec = {
-        outcome: await recordCiSingleMi(user, ctx.sessionCode, {
-          subject: ctx.subject,
-          topicName: ctx.topicName,
-          topicSlug: ctx.topicSlug, // canonical slug → aligns the weak-area bridge
-          question: ctx.question,
-          ...(ctx.marksSource ? { marksSource: ctx.marksSource } : {}),
-          detectionOverride: ctx.detectionOverride,
-          graded,
-        }),
-      };
+      const rec = await recordMistake(user, graded, {
+        subject: ctx.subject,
+        topic: ctx.topicName,
+        topicKey: ctx.topicSlug, // canonical slug → aligns the weak-area bridge
+        question: ctx.question,
+        // SCORECARD-MI-1 (D5) — stable identity: this session + this question. A re-grade of
+        // the same answer replaces its entry; it never adds a second.
+        surface: "check-improve",
+        submissionId: ctx.sessionCode,
+      });
+      // Score-twin: persist the graded score as an attempt (feeds the Me
+      // scorecard / accuracy). Every graded answer, including full marks. Carries the
+      // detect-then-confirm telemetry (mark-scale source + any student override).
+      recordAttempt(user, {
+        subject: ctx.subject,
+        topic: ctx.topicName,
+        topicKey: ctx.topicSlug,
+        question: ctx.question,
+        marksScored: graded.marksAwarded,
+        marksAvailable: graded.totalMarks,
+        mode: "graded",
+        marksSource: ctx.marksSource ?? undefined,
+        detectionOverride: ctx.detectionOverride,
+        // H1 — the SAME submission identity as the MI entry: a re-grade replaces this attempt.
+        surface: "check-improve",
+        submissionId: ctx.sessionCode,
+        grade: graded,
+      });
       switch (rec.outcome) {
         case "logged":
         case "duplicate":
@@ -2644,10 +2677,53 @@ const DesktopCheckImprovePageInner: React.FC<{
     paperFilingArg: { subject: ConfirmedDetection["subject"]; topicName: string; topicSlug: string },
     paperMixedArg: boolean,
   ): Promise<boolean> {
-    // DURABLE-CI-1: the rules (not graded / not found / revealed → nothing; each question's OWN filing) are ciMiItem's, and the MI calls
-    // recordCiMiItem's — the SAME two functions the next app open uses for a paper graded while away.
-    const it = ciMiItem(g, gi, results, questionIds, sessionCode, paperFilingArg, paperMixedArg, detectedQuestions);
-    return it ? recordCiMiItem(user, sessionCode, it) : false;
+    if (!detectedQuestions) return false;
+      if (g.couldNotRead) return false;
+      // MISSING-PAGE-1: "Not attempted · 0" (not found on the pages) — never MI, never an attempt.
+      if (isNotFoundNotAttempted(g)) return false;
+      // PR-2 — an answer that was not graded (option unread, or it does not match its
+      // question) records nothing anywhere: no MI entry, no attempt (owner addendum).
+      if (!isGradedQuestion(g)) return false;
+      // REVEAL-ANSWER-1 — a question the student chose to see the answer to is not a mistake and not an attempt.
+      if (isRevealedRow(g)) return false;
+      const csr = multiQuestionToCsr(g);
+      const questionId = questionIds[gi];
+      // OR-LIVE L1 — the text of THIS question (two questions printed "Q5" keep their own).
+      const qText =
+        detectedTextForResult(detectedQuestions, results, gi) ||
+        `${sessionCode} · Q${g.qNumber}`;
+      // B2 (GA-16) — this question's OWN subject and chapter, never the first question's.
+      const filing = perQuestionFiling(g, paperFilingArg, paperMixedArg);
+      // eslint-disable-next-line no-await-in-loop
+      const rec = await recordMistake(user, csr, {
+        subject: filing.subject,
+        topic: filing.topicName,
+        topicKey: filing.topicSlug,
+        question: qText,
+        questionId,
+        surface: "check-improve",
+        submissionId: sessionCode,
+      });
+      recordAttempt(user, {
+        subject: filing.subject,
+        topic: filing.topicName,
+        topicKey: filing.topicSlug,
+        question: qText,
+        questionId,
+        marksScored: csr.marksAwarded,
+        marksAvailable: csr.totalMarks,
+        mode: "graded",
+        // H1 — the same submission identity as the MI entry above.
+        surface: "check-improve",
+        submissionId: sessionCode,
+        grade: csr,
+      });
+      return (
+        rec.outcome === "logged" ||
+        rec.outcome === "duplicate" ||
+        rec.outcome === "skipped-clean" ||
+        rec.outcome === "skipped-not-attempted"
+      );
   }
 
   async function gradeMultiQuestion(
@@ -3313,11 +3389,15 @@ const DesktopCheckImprovePageInner: React.FC<{
         : null;
       setScorecardOpen(true);
       setSaveStatus("saving");
+      // A check sent WITHOUT a plan (signed out / local, or a plan that did not fit): the page's own MI feed, exactly as before.
+      if (!singlePlan) {
+        void persistMistakeLog(ctx, graded);
+      }
       void (async () => {
         // MI exactly once (review R1 of #2009): a check sent with a plan CLAIMS the intake first; won → the plan's one item; the server
         // saved nothing for it → the page's own feed (persistMistakeLog, as before); error → the save keeps it pending.
         let keepPending: { key: string; mi: ServerMiIntake } | null = null;
-        try {
+        if (singlePlan) try {
           const intake = await pageMiIntake({
             user,
             code,

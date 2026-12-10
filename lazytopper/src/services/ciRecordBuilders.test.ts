@@ -135,3 +135,39 @@ describe("DURABLE-CI-1 · the moved functions are the same functions where their
     }
   });
 });
+
+describe("DURABLE-CI-1 · LOCK-STEP with the page (the MI moat keeps the page's own lines; the server's copies must match them)", () => {
+  it("multiQuestionToCsr: the page's function and the builders' copy are the same text", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const fnText = (file: string) => {
+      const src = fs.readFileSync(path.join(__dirname, file), "utf8");
+      const m = /function multiQuestionToCsr\(g: WorksheetQuestionGrade\): CheckSolutionResponse \{[\s\S]*?\n\}/.exec(src);
+      return m ? m[0] : null;
+    };
+    const page = fnText("../pages/desktop/DesktopCheckImprovePage.tsx");
+    const copy = fnText("./ciRecordBuilders.ts");
+    expect(page).not.toBeNull();
+    expect(copy).toBe(page);
+  });
+
+  it("recordCiQuestion (page) and ciMiItem + recordCiMiItem (shared) make the SAME MI calls for a question", async () => {
+    const fs = await import("node:fs");
+    const path = await import("node:path");
+    const page = fs.readFileSync(path.join(__dirname, "../pages/desktop/DesktopCheckImprovePage.tsx"), "utf8");
+    const service = fs.readFileSync(path.join(__dirname, "./checkImproveGradeService.ts"), "utf8");
+    // the fields the page sends recordMistake / recordAttempt for a paper question, in its order, mapped to the shared item's names
+    const pageMistake = /const rec = await recordMistake\(user, csr, \{([\s\S]*?)\}\);/.exec(page)![1];
+    const sharedMistake = /const rec = await recordMistake\(user \?\? null, it\.csr, \{([\s\S]*?)\}\);/.exec(service)![1];
+    // the same fields, in the same order (shorthand `questionId,` counts as the field it names)
+    const fields = (t: string) =>
+      t.replace(/\/\/.*$/gm, "").split(",").map((x) => x.trim()).filter(Boolean).map((x) => x.split(":")[0].trim());
+    expect(fields(sharedMistake)).toEqual(fields(pageMistake));
+    expect(fields(pageMistake)).toEqual(["subject", "topic", "topicKey", "question", "questionId", "surface", "submissionId"]);
+    expect(sharedMistake).toContain('surface: "check-improve"');
+    // the single check: the page's persistMistakeLog and the shared recordCiSingleMi
+    const pageSingle = /const rec = await recordMistake\(user, graded, \{([\s\S]*?)\}\);/.exec(page)![1];
+    const sharedSingle = /const rec = await recordMistake\(user \?\? null, mi\.graded, \{([\s\S]*?)\}\);/.exec(service)![1];
+    expect(fields(sharedSingle)).toEqual(fields(pageSingle));
+  });
+});
