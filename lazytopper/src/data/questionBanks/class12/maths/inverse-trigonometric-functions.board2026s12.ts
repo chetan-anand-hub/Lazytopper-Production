@@ -44,4 +44,11 @@ export const C12_MATHS_INVERSE_TRIG_BOARD2026S12: CanonicalQuestion[] = [
     finalAnswer: "Domain [−√2, √2]; x = ±√(3/2); another branch range e.g. [π, 2π]",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/2/1",
   },
+  { id: "C12M-PYQ-2026-65-2-2-32", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Find the domain of p(x) = sin⁻¹(1 − 2x²). Hence, find the value of x for which p(x) = π/6. Also, write the range of 2p(x) + π/2.",
+    answer: "Domain [−1, 1]; x = ±1/2; range [−π/2, 3π/2]",
+    solutionSteps: ["[1 mark] The domain of sin⁻¹ is [−1, 1], so −1 ≤ 1 − 2x² ≤ 1.", "[1 mark] This gives 0 ≤ x² ≤ 1, so the domain of p is [−1, 1].", "[1 mark] p(x) = π/6 gives 1 − 2x² = sin(π/6) = 1/2.", "[1 mark] x² = 1/4, so x = 1/2 or −1/2.", "[1 mark] The range of p is [−π/2, π/2], so −π ≤ 2p(x) ≤ π and −π/2 ≤ 2p(x) + π/2 ≤ 3π/2; the required range is [−π/2, 3π/2]."],
+    finalAnswer: "Domain [−1, 1]; x = ±1/2; range [−π/2, 3π/2]",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/2/2",
+  },
 ];

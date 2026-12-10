@@ -71,4 +71,12 @@ export const C12_MATHS_MATRICES_BOARD2026S12: CanonicalQuestion[] = [
     finalAnswer: "(c) (1/3)A⁻¹",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/2/1",
   },
+  { id: "C12M-PYQ-2026-65-2-2-15", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Concept, notation, order, equality, types, zero/identity, transpose, symmetric and skew-symmetric", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If A = [[(1/2) cos x, −sin x], [sin x, (1/2) cos x]] and A + A′ = I, then value of x ∈ [−π/2, π/2] is",
+    options: ["π/2", "π/3", "0", "−π/2"],
+    answer: "0",
+    solutionSteps: ["[1 mark] A + A′ = [[cos x, 0], [0, cos x]] = I gives cos x = 1, so x = 0 in [−π/2, π/2]. Correct option: (c)."],
+    finalAnswer: "(c) 0",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/2/2",
+  },
 ];

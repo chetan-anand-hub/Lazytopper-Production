@@ -31,4 +31,11 @@ export const C12_MATHS_LINEAR_PROGRAMMING_BOARD2026S12: CanonicalQuestion[] = [
     finalAnswer: "Maximum Z = 4,95,000 at x = 30, y = 20",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/2/1",
   },
+  { id: "C12M-PYQ-2026-65-2-2-28", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Solve the following linear programming problem graphically : Maximize Z = 8000x + 12000y subject to constraints 3x + 4y ≤ 60, x + 3y ≤ 30, x ≥ 0, y ≥ 0.",
+    answer: "Maximum Z = 1,68,000 at x = 12, y = 6",
+    solutionSteps: ["[1.5 marks] Draw 3x + 4y = 60 and x + 3y = 30 and shade the feasible region, with corner points O(0, 0), A(0, 10), B(12, 6), C(20, 0).", "[1 mark] Z at O = 0, at A = 1,20,000, at B = 1,68,000, at C = 1,60,000.", "[0.5 mark] The maximum value of Z is 1,68,000 at x = 12, y = 6."],
+    finalAnswer: "Maximum Z = 1,68,000 at x = 12, y = 6",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/2/2",
+  },
 ];

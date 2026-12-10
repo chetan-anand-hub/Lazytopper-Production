@@ -29,4 +29,12 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2026S12: CanonicalQuestion[]
     finalAnswer: "f is injective",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/2/1",
   },
+  { id: "C12M-PYQ-2026-65-2-2-12", classLevel: "12", subject: "Maths", topicKey: "c12-math-relations-and-functions", subtopic: "Types of relations: reflexive, symmetric, transitive, equivalence", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "A relation R on set A = {1, 2, 3} defined as R = {(1, 2), (2, 1), (2, 2)} is",
+    options: ["Reflexive only", "Reflexive and Transitive", "Symmetric and Transitive", "Symmetric only"],
+    answer: "Symmetric only",
+    solutionSteps: ["[1 mark] (1, 1) is not in R, so R is not reflexive. (1, 2) and (2, 1) are both in R and (2, 2) is symmetric, so R is symmetric. (1, 2), (2, 1) are in R but (1, 1) is not, so R is not transitive. Hence R is symmetric only. Correct option: (d)."],
+    finalAnswer: "(d) Symmetric only",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/2/2",
+  },
 ];

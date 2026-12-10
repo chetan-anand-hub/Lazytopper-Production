@@ -81,4 +81,12 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2026S12: CanonicalQuestion[] 
     finalAnswer: "x log y = −2/y + C",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/2/1",
   },
+  { id: "C12M-PYQ-2026-65-2-2-4", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Variables separable; homogeneous first order first degree", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "The general solution of the differential equation x dy − y dx = 0 is",
+    options: ["x² − y² = k", "xy = k", "x = ky", "log y + log x = k"],
+    answer: "x = ky",
+    solutionSteps: ["[1 mark] Separating variables, dy/y = dx/x, so log y = log x + log c, i.e. x = ky. Correct option: (c)."],
+    finalAnswer: "(c) x = ky",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/2/2",
+  },
 ];
