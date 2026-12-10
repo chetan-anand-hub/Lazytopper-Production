@@ -14,4 +14,11 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2023S13: CanonicalQuestion[]
     finalAnswer: "(c) Assertion (A) is true and Reason (R) is false.",
     isCompetencyBased: true, pyqYear: "2023", pyqSet: "65/1/2",
   },
+  { id: "C12M-PYQ-2023-65-3-1-32", classLevel: "12", subject: "Maths", topicKey: "c12-math-relations-and-functions", subtopic: "One-one and onto functions", section: "D", marks: 5, format: "Long", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Show that a function f : ℝ → ℝ defined as f(x) = (5x − 3)/4 is both one-one and onto.",
+    answer: "f is one-one and onto",
+    solutionSteps: ["[1 mark] One-one: let f(x₁) = f(x₂).", "[1 mark] (5x₁ − 3)/4 = (5x₂ − 3)/4, so 5x₁ = 5x₂.", "[1 mark] Hence x₁ = x₂, so f is one-one.", "[1 mark] Onto: let y ∈ ℝ (co-domain); y = (5x − 3)/4 gives x = (4y + 3)/5 ∈ ℝ.", "[1 mark] f((4y + 3)/5) = y, so every y has a pre-image; the range is ℝ and f is onto."],
+    finalAnswer: "f is one-one and onto",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/3/1",
+  },
 ];
