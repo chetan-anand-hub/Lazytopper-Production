@@ -149,6 +149,20 @@ import { C12_MATHS_RELATIONS_AND_FUNCTIONS_CBSE2 } from "./relations-and-functio
 import { C12_MATHS_THREE_D_GEOMETRY_CBSE2 } from "./three-dimensional-geometry.cbse2";
 import { C12_MATHS_VECTORS_CBSE2 } from "./vectors.cbse2";
 
+// C12-BOARD-2026 imports
+import { C12_MATHS_PROBABILITY_BOARD2026 } from "./probability.board2026";
+import { C12_MATHS_LINEAR_PROGRAMMING_BOARD2026 } from "./linear-programming.board2026";
+import { C12_MATHS_THREE_D_GEOMETRY_BOARD2026 } from "./three-dimensional-geometry.board2026";
+import { C12_MATHS_VECTORS_BOARD2026 } from "./vectors.board2026";
+import { C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2026 } from "./differential-equations.board2026";
+import { C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2026 } from "./application-of-integrals.board2026";
+import { C12_MATHS_INTEGRALS_BOARD2026 } from "./integrals.board2026";
+import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2026 } from "./applications-of-derivatives.board2026";
+import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_BOARD2026 } from "./continuity-and-differentiability.board2026";
+import { C12_MATHS_DETERMINANTS_BOARD2026 } from "./determinants.board2026";
+import { C12_MATHS_MATRICES_BOARD2026 } from "./matrices.board2026";
+import { C12_MATHS_INVERSE_TRIG_BOARD2026 } from "./inverse-trigonometric-functions.board2026";
+import { C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2026 } from "./relations-and-functions.board2026";
 export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_PYQ,
   ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_PYQ,
@@ -266,4 +280,18 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_CBSE2,
   ...C12_MATHS_THREE_D_GEOMETRY_CBSE2,
   ...C12_MATHS_VECTORS_CBSE2,
+  // C12-BOARD-2026
+  ...C12_MATHS_PROBABILITY_BOARD2026,
+  ...C12_MATHS_LINEAR_PROGRAMMING_BOARD2026,
+  ...C12_MATHS_THREE_D_GEOMETRY_BOARD2026,
+  ...C12_MATHS_VECTORS_BOARD2026,
+  ...C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2026,
+  ...C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2026,
+  ...C12_MATHS_INTEGRALS_BOARD2026,
+  ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2026,
+  ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_BOARD2026,
+  ...C12_MATHS_DETERMINANTS_BOARD2026,
+  ...C12_MATHS_MATRICES_BOARD2026,
+  ...C12_MATHS_INVERSE_TRIG_BOARD2026,
+  ...C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2026,
 ];

@@ -2828,6 +2828,104 @@
         1096
       ],
       "sha256": "1e6e13a7238d03bceea397cd29a7a4eb00ea613d2339b63a46135da1b7e57e78"
+    },
+    {
+      "rowId": "C12M-PYQ-2026-65-3-1-36a",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-PYQ-2026-65-3-1-36-case.webp",
+      "sourcePdf": "2026/question-papers/65-3-1 R.pdf",
+      "page": 20,
+      "renderDpi": 200,
+      "cropBox": [
+        309,
+        418,
+        982,
+        882
+      ],
+      "sha256": "3fbb6e83a65a22c1968101a772452e1e652961815613960bc65ba701fded84aa"
+    },
+    {
+      "rowId": "C12M-PYQ-2026-65-3-1-36b",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-PYQ-2026-65-3-1-36-case.webp",
+      "sourcePdf": "2026/question-papers/65-3-1 R.pdf",
+      "page": 20,
+      "renderDpi": 200,
+      "cropBox": [
+        309,
+        418,
+        982,
+        882
+      ],
+      "sha256": "3fbb6e83a65a22c1968101a772452e1e652961815613960bc65ba701fded84aa"
+    },
+    {
+      "rowId": "C12M-PYQ-2026-65-3-1-37a",
+      "file": "/figures/c12-maths/probability/C12M-PYQ-2026-65-3-1-37-case.webp",
+      "sourcePdf": "2026/question-papers/65-3-1 R.pdf",
+      "page": 22,
+      "renderDpi": 200,
+      "cropBox": [
+        245,
+        264,
+        1167,
+        720
+      ],
+      "sha256": "2c832758c9d6c67b5c54e79ea6f42eb4a162536f318fc6b447ee8b533b3b94f4"
+    },
+    {
+      "rowId": "C12M-PYQ-2026-65-3-1-37b",
+      "file": "/figures/c12-maths/probability/C12M-PYQ-2026-65-3-1-37-case.webp",
+      "sourcePdf": "2026/question-papers/65-3-1 R.pdf",
+      "page": 22,
+      "renderDpi": 200,
+      "cropBox": [
+        245,
+        264,
+        1167,
+        720
+      ],
+      "sha256": "2c832758c9d6c67b5c54e79ea6f42eb4a162536f318fc6b447ee8b533b3b94f4"
+    },
+    {
+      "rowId": "C12M-PYQ-2026-65-3-1-38a",
+      "file": "/figures/c12-maths/application-of-integrals/C12M-PYQ-2026-65-3-1-38-case.webp",
+      "sourcePdf": "2026/question-papers/65-3-1 R.pdf",
+      "page": 24,
+      "renderDpi": 200,
+      "cropBox": [
+        145,
+        118,
+        1373,
+        536
+      ],
+      "sha256": "cb29efe3ac1df822d572bb9bd45bfda0fccfc147d5a1d8edce1d1de84d9e5db4"
+    },
+    {
+      "rowId": "C12M-PYQ-2026-65-3-1-38b",
+      "file": "/figures/c12-maths/application-of-integrals/C12M-PYQ-2026-65-3-1-38-case.webp",
+      "sourcePdf": "2026/question-papers/65-3-1 R.pdf",
+      "page": 24,
+      "renderDpi": 200,
+      "cropBox": [
+        145,
+        118,
+        1373,
+        536
+      ],
+      "sha256": "cb29efe3ac1df822d572bb9bd45bfda0fccfc147d5a1d8edce1d1de84d9e5db4"
+    },
+    {
+      "rowId": "C12M-PYQ-2026-65-3-1-12",
+      "file": "/figures/c12-maths/application-of-integrals/C12M-PYQ-2026-65-3-1-12.webp",
+      "sourcePdf": "2026/question-papers/65-3-1 R.pdf",
+      "page": 7,
+      "renderDpi": 200,
+      "cropBox": [
+        145,
+        1082,
+        818,
+        1640
+      ],
+      "sha256": "670119651739c1f93f0425ed2702c1173775b1d5e7b5e1ff4875c3c10c6b534e"
     }
   ]
 }
