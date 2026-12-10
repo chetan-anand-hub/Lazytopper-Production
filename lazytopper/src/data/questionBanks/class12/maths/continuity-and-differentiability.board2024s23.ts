@@ -151,4 +151,12 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_BOARD2024S23: CanonicalQ
     finalAnswer: "a = 1, b = −1",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/1",
   },
+  { id: "C12M-PYQ-2024-65-3-2-2", classLevel: "12", subject: "Maths", topicKey: "c12-math-continuity-and-differentiability", subtopic: "Exponential/log functions, logarithmic differentiation, parametric forms, second-order derivatives", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The derivative of 5^x w.r.t. e^x is :",
+    options: ["(5/e)^x · 1/log 5", "(e/5)^x · 1/log 5", "(5/e)^x log 5", "(e/5)^x log 5"],
+    answer: "(5/e)^x log 5",
+    solutionSteps: ["[1 mark] d(5^x)/d(e^x) = (5^x log 5)/(e^x) = (5/e)^x log 5. Correct option: (C)."],
+    finalAnswer: "(5/e)^x log 5",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/2",
+  },
 ];

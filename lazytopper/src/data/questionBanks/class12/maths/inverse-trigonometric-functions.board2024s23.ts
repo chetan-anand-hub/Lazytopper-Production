@@ -40,4 +40,11 @@ export const C12_MATHS_INVERSE_TRIG_BOARD2024S23: CanonicalQuestion[] = [
     finalAnswer: "85/36",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/1",
   },
+  { id: "C12M-PYQ-2024-65-3-2-24", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Find the value of [sin²{cos⁻¹(3/5)} + tan²{sec⁻¹(3)}].",
+    answer: "216/25",
+    solutionSteps: ["[1 mark] sin²(cos⁻¹ 3/5) = 1 − cos²(cos⁻¹ 3/5) = 1 − 9/25 and tan²(sec⁻¹ 3) = sec²(sec⁻¹ 3) − 1 = 9 − 1.", "[0.5 marks] = 16/25 + 8.", "[0.5 marks] = 216/25."],
+    finalAnswer: "216/25",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/2",
+  },
 ];

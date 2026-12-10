@@ -77,4 +77,12 @@ export const C12_MATHS_MATRICES_BOARD2024S23: CanonicalQuestion[] = [
     finalAnswer: "Assertion (A) is true and Reason (R) is false.",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/1",
   },
+  { id: "C12M-PYQ-2024-65-3-2-7", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Concept, notation, order, equality, types, zero/identity, transpose, symmetric and skew-symmetric", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "For any square matrix A, (A − A′) is always",
+    options: ["an identity matrix", "a null matrix", "a skew symmetric matrix", "a symmetric matrix"],
+    answer: "a skew symmetric matrix",
+    solutionSteps: ["[1 mark] (A − A′)′ = A′ − A = −(A − A′), so A − A′ is always skew symmetric. Correct option: (C)."],
+    finalAnswer: "a skew symmetric matrix",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/2",
+  },
 ];

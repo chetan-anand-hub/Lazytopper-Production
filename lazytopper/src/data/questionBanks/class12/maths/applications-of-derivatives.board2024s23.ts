@@ -86,4 +86,12 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2024S23: CanonicalQuesti
     finalAnswer: "Length 100 cm, breadth 50 cm",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/1",
   },
+  { id: "C12M-PYQ-2024-65-3-2-11", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Maxima and minima (first and second derivative tests), real-life problems", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Remembering",
+    questionText: "The point of inflexion of a function f(x) is the point where",
+    options: ["f′(x) = 0 and f′(x) changes its sign from positive to negative from left to right of that point.", "f′(x) = 0 and f′(x) changes its sign from negative to positive from left to right of that point.", "f′(x) = 0 and f′(x) does not change its sign from left to right of that point.", "f′(x) ≠ 0."],
+    answer: "f′(x) = 0 and f′(x) does not change its sign from left to right of that point.",
+    solutionSteps: ["[1 mark] At a point of inflexion f′(x) = 0 but f′(x) does not change its sign on either side of that point (unlike a maximum or minimum). Correct option: (C)."],
+    finalAnswer: "f′(x) = 0 and f′(x) does not change its sign from left to right of that point.",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/2",
+  },
 ];

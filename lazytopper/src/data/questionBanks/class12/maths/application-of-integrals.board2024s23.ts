@@ -19,4 +19,11 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2024S23: CanonicalQuestion[
     finalAnswer: "8√3 + 16π/3 square units",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/1",
   },
+  { id: "C12M-PYQ-2024-65-3-2-33", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "D", marks: 5, format: "Long", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Find the area of the region bounded by the lines x − 2y = 4, x = −1, x = 6 and x-axis, using integration.",
+    answer: "29/4 square units",
+    solutionSteps: ["[1 mark] Sketch the line y = (x − 4)/2, which meets the x-axis at x = 4, with the ordinates x = −1 and x = 6; the region lies below the axis for −1 ≤ x ≤ 4 and above it for 4 ≤ x ≤ 6.", "[2 marks] Required area = ∫_{−1}^{4} (4 − x)/2 dx + ∫_{4}^{6} (x − 4)/2 dx.", "[1 mark] = [−(4 − x)²/4]_{−1}^{4} + [(x − 4)²/4]_{4}^{6} = 25/4 + 1.", "[1 mark] = 29/4 square units."],
+    finalAnswer: "29/4 square units",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/2",
+  },
 ];

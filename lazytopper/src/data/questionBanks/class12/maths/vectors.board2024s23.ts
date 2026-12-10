@@ -81,4 +81,11 @@ export const C12_MATHS_VECTORS_BOARD2024S23: CanonicalQuestion[] = [
     finalAnswer: "Proved; equality when a⃗ ⟂ b⃗",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/1",
   },
+  { id: "C12M-PYQ-2024-65-3-2-23", classLevel: "12", subject: "Maths", topicKey: "c12-math-vectors", subtopic: "Scalar (dot) and vector (cross) products: definition, geometry, properties, applications", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If a⃗, b⃗ and c⃗ are three unit vectors such that a⃗ + b⃗ − c⃗ = 0⃗, find the angle between vectors a⃗ and c⃗.",
+    answer: "π/3",
+    solutionSteps: ["[0.5 marks] |a⃗| = |b⃗| = |c⃗| = 1 and a⃗ − c⃗ = −b⃗.", "[0.5 marks] (a⃗ − c⃗) · (a⃗ − c⃗) = (−b⃗) · (−b⃗), so |a⃗|² + |c⃗|² − 2 a⃗ · c⃗ = |b⃗|².", "[0.5 marks] 1 + 1 − 2(1)(1) cos θ = 1.", "[0.5 marks] cos θ = 1/2, so θ = π/3."],
+    finalAnswer: "π/3",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/2",
+  },
 ];

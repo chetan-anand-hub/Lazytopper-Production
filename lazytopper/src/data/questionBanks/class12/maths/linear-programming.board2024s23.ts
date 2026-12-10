@@ -44,4 +44,11 @@ export const C12_MATHS_LINEAR_PROGRAMMING_BOARD2024S23: CanonicalQuestion[] = [
     finalAnswer: "Maximum z = 2600 at (200, 600)",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/1",
   },
+  { id: "C12M-PYQ-2024-65-3-2-28", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Solve the following linear programming problem graphically : Minimize z = 600x + 400y, subject to the constraints x + y ≥ 8, x + 2y ≤ 16, 4x + y ≤ 29, x, y ≥ 0.",
+    answer: "Minimum z = 3200 at (0, 8)",
+    solutionSteps: ["[1.5 marks] Draw the lines x + y = 8, x + 2y = 16, 4x + y = 29 and shade the feasible region ABC.", "[1 mark] Corner points: A(7, 1) → z = 4600; B(6, 5) → z = 5600; C(0, 8) → z = 3200.", "[0.5 marks] The minimum value of z is 3200, at x = 0, y = 8 (the region is bounded, so this is the minimum)."],
+    finalAnswer: "Minimum z = 3200 at (0, 8)",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/2",
+  },
 ];
