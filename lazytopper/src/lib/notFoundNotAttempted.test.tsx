@@ -38,7 +38,7 @@ import {
 } from "./notFoundNotAttempted";
 import { checkNotCountedLine } from "../services/packs";
 import { paperGradeStatus, paperMarksScore, resultCardParts } from "../components/results/scoreTotals";
-import { boardScoreFor, fullMockChapterLensNote, deriveFullMockChapterLens, fullMockScorecardVariant } from "../components/results/scorecardVariants";
+import { boardScoreFor, fullMockChapterLensNote, deriveFullMockChapterLens, fullMockScorecardVariant, withMissingPage } from "../components/results/scorecardVariants";
 import { chapterTestScorecardVariant, storedChapterTestScorecardVariant, storedFullMockScorecardVariant } from "../components/results/scorecardBankLenses";
 import ResultsScorecard from "../components/results/ResultsScorecard";
 import NotFoundAddPageLine from "../components/chaptertest/NotFoundAddPageLine";
@@ -119,17 +119,14 @@ describe("the server's rule decides (REVIEW S3)", () => {
     expect(checks).toContain(`const UNREADABLE_SHARE = ${UNREADABLE_SHARE};`);
   });
 
-  it("RE-REVIEW SF1: 10 written questions, 4 not found + 1 first-line-not-in-work (graded 0 'no answer on the page') -> 5 / 10 -> nothing converts", () => {
+  it("MISSING-PAGE-1 (owner ruling 10 Dec, supersedes REVIEW S3's share gate for not-found): 4 not found + 1 no-answer-on-page out of 10 -> the 4 convert", () => {
     const ten = (rows: WorksheetQuestionGrade[]) =>
       buildFullMockResponse({ paper: PAPER, objective: OBJECTIVE, subjectiveQuestions: WRITTEN, subjectiveResponse: subjective(rows) });
     const rows = [notFound(21), notFound(22), notFound(23), notFound(24), noAnswerOnPage(25), graded(26, 3), graded(27, 3), graded(28, 3), graded(29, 2), graded(30, 3)];
     const r = ten(rows);
-    expect(r.results.some((x) => isNotFoundNotAttempted(x))).toBe(false);
-    expect(r.pendingCount).toBe(4);
-    expect(buildFullMockSessionRecord({ paper: PAPER, code: "FM-M-05", subject: "maths", response: r, uid: "u1" }).status).toBe("partial");
-    // One fewer unsupported row (4 / 10) -> the server counts the check -> the 3 missing answers convert.
-    const below = ten([notFound(21), notFound(22), notFound(23), graded(24, 3), noAnswerOnPage(25), graded(26, 3), graded(27, 3), graded(28, 3), graded(29, 2), graded(30, 3)]);
-    expect(notFoundNotAttemptedQNumbers(below.results)).toEqual([21, 22, 23]);
+    expect(notFoundNotAttemptedQNumbers(r.results)).toEqual([21, 22, 23, 24]);
+    expect(r.pendingCount).toBe(0);
+    expect(buildFullMockSessionRecord({ paper: PAPER, code: "FM-M-05", subject: "maths", response: r, uid: "u1" }).status).toBe("graded");
   });
 
   it("2 / 18 not found -> those 2 are GRADED 'Not attempted · 0' in the total: X / 80 final, nothing pending", () => {
@@ -153,29 +150,26 @@ describe("the server's rule decides (REVIEW S3)", () => {
     expect(pm.byType.unattempted).toBe(19 + 8); // the blank MCQs + the two missing answers: not attempted, never a mistake type
   });
 
-  it("17 / 18 not found (the live run) -> NOTHING converts: not marked yet, record partial, out of the estimate; the note says not counted", () => {
+  it("17 / 18 not found (the LIVE-FIX-1 run; and FM-M-07): every not-found answer is 'Not attempted · 0'; the record is graded; whether the SERVER counted the check is still told", () => {
     const r = SEVENTEEN();
-    expect(r.results.some((x) => isNotFoundNotAttempted(x))).toBe(false);
-    expect(r.pendingCount).toBe(17);
-    expect(paperGradeStatus(r)).toBe("graded");
-    expect(paperMarksScore(r).notMarked?.marks).toBe(57);
+    expect(notFoundNotAttemptedQNumbers(r.results)).toHaveLength(17);
+    expect(r.pendingCount).toBe(0);
+    expect(paperGradeStatus(r)).toBe("fully graded");
+    expect(paperMarksScore(r).notMarked).toBeNull();
     const rec = buildFullMockSessionRecord({ paper: PAPER, code: "FM-M-01", subject: "maths", response: r, uid: "u1" });
-    expect(rec.status).toBe("partial");
-    expect(isFullyGradedFullPaper(rec as never)).toBe(false);
-    expect(notFoundSummary(r.results)?.mode).toBe("not-marked");
-    expect(notCountedReasonOf(r.results)).toBe("not-found");
+    expect(rec.status).toBe("graded");
+    expect(notFoundSummary(r.results)?.mode).toBe("not-attempted");
+    expect(notCountedReasonOf(r.results)).toBe("not-found"); // TS-RECHECK-1's own copy is unchanged
     expect(checkNotCountedLine(notCountedReasonOf(r.results))).toBe("This check wasn't counted — half or more of the answers couldn't be found or read on the pages. Add all your pages and check again. This free re-check is given once per paper.");
   });
 
-  it("missing + unreadable + another question's answer reaching half -> nothing converts (the server's combined share)", () => {
-    const r = fm(sheet((q) => (q <= 25 ? notFound(q) : q <= 28 ? unreadable(q) : q === 29 ? mismatch(q) : null))); // 5 + 3 + 1 = 9 / 18
-    expect(r.results.some((x) => isNotFoundNotAttempted(x))).toBe(false);
-    const below = fm(sheet((q) => (q <= 25 ? notFound(q) : q <= 27 ? unreadable(q) : q === 29 ? mismatch(q) : null))); // 8 / 18
-    expect(notFoundNotAttemptedQNumbers(below.results)).toEqual([21, 22, 23, 24, 25]);
-    expect(gradeStateOf(below.results.find((x) => x.qNumber === 26)!)).toBe("could-not-read"); // unreadable stays not marked
-    expect(gradeStateOf(below.results.find((x) => x.qNumber === 29)!)).toBe("answer-mismatch"); // and the mismatch too
-    expect(below.pendingCount).toBe(3);
-    expect(paperGradeStatus(below)).toBe("graded");
+  it("missing + unreadable + another question's answer: the missing ones convert, the unreadable and the mismatch stay not marked", () => {
+    const r = fm(sheet((q) => (q <= 25 ? notFound(q) : q <= 28 ? unreadable(q) : q === 29 ? mismatch(q) : null)));
+    expect(notFoundNotAttemptedQNumbers(r.results)).toEqual([21, 22, 23, 24, 25]);
+    expect(gradeStateOf(r.results.find((x) => x.qNumber === 26)!)).toBe("could-not-read"); // unreadable stays not marked
+    expect(gradeStateOf(r.results.find((x) => x.qNumber === 29)!)).toBe("answer-mismatch"); // and the mismatch too
+    expect(r.pendingCount).toBe(4);
+    expect(paperGradeStatus(r)).toBe("graded");
   });
 
   it("an all-blank sheet (nothing really written was graded) -> nothing converts", () => {
@@ -203,35 +197,35 @@ describe("the saved record and the board view", () => {
   });
 });
 
-describe("the scorecard (live + re-open), the result card and the PDF - copy asks for ALL the pages (REVIEW B2)", () => {
+describe("MISSING-PAGE-1 — the scorecard (live + re-open), the result card and the PDF: the box replaces 'upload all your pages again'", () => {
   const view = { scoreLine: "You scored 51 / 80 on a full CBSE-pattern paper.", trend: { points: [40, 51], changeLine: "x" }, estimate: { line: "e", smallPrint: "s" }, estimateHint: null };
   const LINE = "If you answered these, upload all your pages again, including the missing one";
 
-  it("Full Mock live: fully graded, final X / 80, the board view kept whole, the block + 'Upload all pages again'", () => {
-    const onAddPage = vi.fn();
-    const v = fullMockScorecardVariant({ name: "Maths · Full-Length Test 1", code: "FM-M-01", phase: "full", response: TWO(), questions: PAPER.questions, boardScore: view, onAddPage });
+  it("Full Mock live: fully graded, final X / 80, the board view kept whole, the box + 'Upload the missing / clearer page'", () => {
+    const onUpload = vi.fn();
+    const v = withMissingPage(fullMockScorecardVariant({ name: "Maths · Full-Length Test 1", code: "FM-M-01", phase: "full", response: TWO(), questions: PAPER.questions, boardScore: view }), TWO(), { onUpload });
     expect(v.subtitle).toBe("FM-M-01 · fully graded · saved to your progress");
     expect(v.score).toMatchObject({ kind: "marks", awarded: 51, total: 80 });
-    expect((v.score as { notMarked?: unknown }).notMarked).toBeUndefined();
     expect(v.boardScore).toEqual(boardScoreFor(view, false));
-    expect(v.notFoundNotAttempted).toMatchObject({ mode: "not-attempted", questions: ["Q33", "Q34"], line: LINE });
+    expect(v.notFoundNotAttempted).toBeNull();
     render(<ResultsScorecard variant={v} onClose={() => {}} />);
-    const block = screen.getByTestId("sc-not-found-not-attempted");
-    expect(block.textContent).toContain("Q33, Q34: Not attempted · 0 — not found on the pages you uploaded.");
-    expect(block.textContent).toContain(`${LINE}.`);
-    expect(screen.getByTestId("sc-add-page").textContent).toBe(NOT_FOUND_ADD_PAGE_ACTION);
-    expect(NOT_FOUND_ADD_PAGE_ACTION).toBe("Upload all pages again");
-    fireEvent.click(screen.getByTestId("sc-add-page"));
-    expect(onAddPage).toHaveBeenCalledTimes(1);
+    expect(screen.getByTestId("sc-missing-page-not-found").textContent).toBe("Q33, Q34 · No answer found on your pages");
+    expect(screen.queryByTestId("sc-not-found-not-attempted")).toBeNull();
+    expect(document.body.textContent).not.toContain("upload all your pages again");
+    expect(document.body.textContent).not.toContain("Upload all pages again");
+    expect(screen.getByTestId("sc-missing-page-btn").textContent).toBe("Upload the missing / clearer page");
+    fireEvent.click(screen.getByTestId("sc-missing-page-btn"));
+    expect(onUpload).toHaveBeenCalledTimes(1);
   });
 
-  it("the live run's sheet (not counted): 'not marked yet' with the same line, the strip's own not-found line not repeated", () => {
-    const v = fullMockScorecardVariant({ name: "M", code: "FM-M-01", phase: "full", response: SEVENTEEN(), questions: PAPER.questions, onAddPage: () => {} });
-    expect(v.subtitle).toBe("FM-M-01 · graded · saved to your progress");
-    expect(v.notFoundNotAttempted?.mode).toBe("not-marked");
+  it("a page too blurry: listed apart ('Page too blurry to read'), still not marked; the strip does not repeat it", () => {
+    const r = fm(sheet((q) => (q === 33 ? notFound(q) : q === 34 ? unreadable(q) : null)));
+    const v = withMissingPage(fullMockScorecardVariant({ name: "M", code: "FM-M-01", phase: "full", response: r, questions: PAPER.questions }), r, { onUpload: () => {} });
     render(<ResultsScorecard variant={v} onClose={() => {}} />);
-    expect(screen.getByTestId("sc-not-found-not-attempted").textContent).toContain("not found on the pages you uploaded — not marked yet.");
+    expect(screen.getByTestId("sc-missing-page-not-found").textContent).toBe("Q33 · No answer found on your pages");
+    expect(screen.getByTestId("sc-missing-page-unreadable").textContent).toBe("Q34 · Page too blurry to read");
     expect(document.querySelector('[data-grade-state="not-found"]')).toBeNull();
+    expect(document.body.textContent).not.toContain("re-upload those pages");
   });
 
   it("the biggest-loss line ignores the not-found marks (not attempted)", () => {
@@ -258,24 +252,26 @@ describe("the scorecard (live + re-open), the result card and the PDF - copy ask
   it("the result card's line, and nothing on a paper with no missing answer", () => {
     const onAddPage = vi.fn();
     render(<NotFoundAddPageLine response={TWO()} onAddPage={onAddPage} />);
-    expect(screen.getByTestId("ct-not-found-not-attempted").textContent).toBe(
-      `Q33, Q34: Not attempted · 0 — not found on the pages you uploaded. ${LINE}.Upload all pages again`,
-    );
+    expect(screen.getByTestId("ct-missing-page").textContent).toBe("Q33, Q34 · No answer found on your pagesUpload the missing / clearer page");
     fireEvent.click(screen.getByTestId("ct-add-page"));
     expect(onAddPage).toHaveBeenCalled();
     cleanup();
     const { container } = render(<NotFoundAddPageLine response={fm(sheet())} />);
     expect(container.textContent).toBe("");
-    expect(notFoundAddPageLine(1)).toBe("If you answered this, upload all your pages again, including the missing one");
-    expect(ADD_PAGES_UPLOAD_BANNER).toBe("Upload every page of this paper, not just the missing one — this check replaces the last one.");
     expect(ADD_PAGES_USES_CHECK_LINE).toBe("It uses one of this paper's checks."); // RE-REVIEW SF2: no promise of a free re-check
   });
 
-  it("the graded PDF lists them 'Not attempted · 0' with the helper line; no 'not marked yet'", () => {
-    render(<WorksheetGradedPrintDoc ws={PAPER} response={TWO()} name="Maths · Full-Length Test 1" code="FM-M-01" coaching="" kindLabel="Full Mock" />);
-    expect(screen.getByTestId("gp-not-found-not-attempted").textContent).toBe(`Q33, Q34: Not attempted · 0 — not found on the pages you uploaded. ${LINE}.`);
-    expect(screen.queryByTestId("gp-not-marked")).toBeNull();
-    expect(document.body.textContent).toContain(NOT_FOUND_NOT_ATTEMPTED_NOTE);
+  it("the graded PDF: the summary lines, NO instruction or button (a printed sheet cannot upload)", () => {
+    const r = fm(sheet((q) => (q === 33 || q === 35 ? notFound(q) : q === 34 ? unreadable(q) : null)));
+    render(<WorksheetGradedPrintDoc ws={PAPER} response={r} name="Maths · Full-Length Test 1" code="FM-M-01" coaching="" kindLabel="Full Mock" />);
+    expect(screen.getAllByTestId("gp-missing-page-line").map((e) => e.textContent)).toEqual([
+      "Q33, Q35 · Not attempted · 0 — no answer found on your pages",
+      "Q34 · Not graded — page could not be read",
+    ]);
+    const text = document.body.textContent || "";
+    expect(text).not.toContain("upload all your pages");
+    expect(text).not.toContain("Re-upload");
+    expect(text).not.toContain("Upload the missing");
   });
 });
 
