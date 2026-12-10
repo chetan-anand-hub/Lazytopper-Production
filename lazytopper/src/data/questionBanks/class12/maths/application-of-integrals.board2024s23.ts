@@ -26,4 +26,11 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2024S23: CanonicalQuestion[
     finalAnswer: "29/4 square units",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/2",
   },
+  { id: "C12M-PYQ-2024-65-3-3-35", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "D", marks: 5, format: "Long", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Using integration, find the area of the region enclosed between the curve y = √(4 − x²) and the lines x = −1, x = 1 and the x-axis.",
+    answer: "√3 + 2π/3 square units",
+    solutionSteps: ["[1 mark] Sketch the upper semicircle y = √(4 − x²) with the lines x = −1 and x = 1; the region is symmetric about the y-axis.", "[1 mark] Required area = 2 ∫_{0}^{1} √(4 − x²) dx.", "[2 marks] = 2 [(x/2)√(4 − x²) + 2 sin⁻¹(x/2)]_{0}^{1} = 2(√3/2 + 2 · π/6).", "[1 mark] = √3 + 2π/3 square units."],
+    finalAnswer: "√3 + 2π/3 square units",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/3",
+  },
 ];

@@ -94,4 +94,12 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2024S23: CanonicalQuesti
     finalAnswer: "f′(x) = 0 and f′(x) does not change its sign from left to right of that point.",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/2",
   },
+  { id: "C12M-PYQ-2024-65-3-3-11", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Rate of change of quantities", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "The rate of change of surface area of a sphere with respect to its radius 'r', when r = 4 cm, is :",
+    options: ["64π cm²/cm", "48π cm²/cm", "32π cm²/cm", "16π cm²/cm"],
+    answer: "32π cm²/cm",
+    solutionSteps: ["[1 mark] Surface area S = 4πr², so dS/dr = 8πr = 8π(4) = 32π cm²/cm. Correct option: (C)."],
+    finalAnswer: "32π cm²/cm",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/3",
+  },
 ];

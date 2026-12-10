@@ -159,4 +159,12 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_BOARD2024S23: CanonicalQ
     finalAnswer: "(5/e)^x log 5",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/2",
   },
+  { id: "C12M-PYQ-2024-65-3-3-2", classLevel: "12", subject: "Maths", topicKey: "c12-math-continuity-and-differentiability", subtopic: "Exponential/log functions, logarithmic differentiation, parametric forms, second-order derivatives", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If y = sin⁻¹ x, then d²y/dx² is :",
+    options: ["sec y", "sec y tan y", "sec² y tan y", "tan² y sec y"],
+    answer: "sec² y tan y",
+    solutionSteps: ["[1 mark] y = sin⁻¹ x gives dy/dx = 1/√(1 − x²) and d²y/dx² = x/(1 − x²)^(3/2). With x = sin y, this is sin y/cos³y = tan y sec² y. Correct option: (C)."],
+    finalAnswer: "sec² y tan y",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/3",
+  },
 ];

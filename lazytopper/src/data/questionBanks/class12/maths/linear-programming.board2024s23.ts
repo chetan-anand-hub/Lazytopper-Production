@@ -51,4 +51,11 @@ export const C12_MATHS_LINEAR_PROGRAMMING_BOARD2024S23: CanonicalQuestion[] = [
     finalAnswer: "Minimum z = 3200 at (0, 8)",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/2",
   },
+  { id: "C12M-PYQ-2024-65-3-3-26", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Solve the following linear programming problem graphically : Maximize z = x + y, subject to constraints 2x + 5y ≤ 100, 8x + 5y ≤ 200, x ≥ 0, y ≥ 0.",
+    answer: "Maximum z = 30 at (50/3, 40/3)",
+    solutionSteps: ["[1.5 marks] Draw the lines 2x + 5y = 100 and 8x + 5y = 200 and shade the feasible region OABC in the first quadrant.", "[1 mark] Corner points: O(0, 0) → z = 0; A(25, 0) → 25; B(50/3, 40/3) → 30; C(0, 20) → 20.", "[0.5 marks] The maximum value of z is 30, attained at x = 50/3, y = 40/3."],
+    finalAnswer: "Maximum z = 30 at (50/3, 40/3)",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/3",
+  },
 ];

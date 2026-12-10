@@ -47,4 +47,11 @@ export const C12_MATHS_INVERSE_TRIG_BOARD2024S23: CanonicalQuestion[] = [
     finalAnswer: "216/25",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/2",
   },
+  { id: "C12M-PYQ-2024-65-3-3-22", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Evaluate : cot²{cosec⁻¹ 3} + sin²{cos⁻¹(1/3)}",
+    answer: "80/9",
+    solutionSteps: ["[1 mark] cot²(cosec⁻¹ 3) = cosec²(cosec⁻¹ 3) − 1 = 9 − 1 = 8 and sin²(cos⁻¹ 1/3) = 1 − cos²(cos⁻¹ 1/3) = 1 − 1/9.", "[0.5 marks] = 8 + 8/9.", "[0.5 marks] = 80/9."],
+    finalAnswer: "80/9",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/3",
+  },
 ];

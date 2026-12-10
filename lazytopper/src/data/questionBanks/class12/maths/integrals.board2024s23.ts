@@ -129,4 +129,11 @@ export const C12_MATHS_INTEGRALS_BOARD2024S23: CanonicalQuestion[] = [
     finalAnswer: "(1/3) log|(log x − 4)/(log x − 1)| + C",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/2",
   },
+  { id: "C12M-PYQ-2024-65-3-3-30", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Integration by substitution, partial fractions, by parts", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Analysing",
+    questionText: "Find : ∫ √x/((x + 1)(x − 1)) dx",
+    answer: "tan⁻¹ √x + (1/2) log|(√x − 1)/(√x + 1)| + C",
+    solutionSteps: ["[0.5 marks] Put x = t², dx = 2t dt: the integral becomes ∫ 2t²/((t² + 1)(t² − 1)) dt.", "[1 mark] 2t²/((t² + 1)(t² − 1)) = 1/(t² + 1) + 1/(t² − 1) (partial fractions in t²).", "[1 mark] ∫ dt/(t² + 1) + ∫ dt/(t² − 1) = tan⁻¹ t + (1/2) log|(t − 1)/(t + 1)| + C.", "[0.5 marks] = tan⁻¹ √x + (1/2) log|(√x − 1)/(√x + 1)| + C."],
+    finalAnswer: "tan⁻¹ √x + (1/2) log|(√x − 1)/(√x + 1)| + C",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/3",
+  },
 ];

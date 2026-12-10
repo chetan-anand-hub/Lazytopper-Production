@@ -73,4 +73,12 @@ export const C12_MATHS_DETERMINANTS_BOARD2024S23: CanonicalQuestion[] = [
     requiresDiagram: true, diagramDescription: "Two illustrations printed with the case study: a trophy with a graduation cap, books and papers, and a student shaking hands with a woman beside stacks of coins.",
     isCompetencyBased: true, pyqYear: "2024", pyqSet: "65/3/1",
   },
+  { id: "C12M-PYQ-2024-65-3-3-1", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Determinant up to 3x3, minors, cofactors", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The value of |[8, 2, 7], [12, 3, 5], [16, 4, 3]| is :",
+    options: ["0", "2", "7", "−2"],
+    answer: "0",
+    solutionSteps: ["[1 mark] Expanding along the first row: 8(3·3 − 5·4) − 2(12·3 − 5·16) + 7(12·4 − 3·16) = 8(−11) − 2(−44) + 7(0) = −88 + 88 + 0 = 0. Correct option: (A)."],
+    finalAnswer: "0",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/3",
+  },
 ];
