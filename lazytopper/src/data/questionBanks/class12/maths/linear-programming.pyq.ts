@@ -25,4 +25,11 @@ export const C12_MATHS_LINEAR_PROGRAMMING_PYQ: CanonicalQuestion[] = [
     finalAnswer: "(b) 1",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/1/1", questionProvenance: "transcribed",
   },
+  { id: "C12M-PYQ-2026-30", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Solve the following linear programming problem graphically : Minimize Z = 13x − 15y subject to the constraints x + y ≤ 7, 2x − 3y + 6 ≥ 0, x ≥ 0, y ≥ 0.",
+    answer: "Minimum Z = −30 at (0, 2)",
+    solutionSteps: ["[1.5 marks] Draw the lines x + y = 7 and 2x − 3y + 6 = 0 with x, y ≥ 0 and shade the feasible region, which has corner points (0, 0), (7, 0), (3, 4) and (0, 2).", "[1 mark] Z at (0, 0) = 0; (7, 0) = 91; (3, 4) = −21; (0, 2) = −30.", "[0.5 mark] The minimum value of Z is −30 at x = 0, y = 2."],
+    finalAnswer: "Minimum Z = −30 at (0, 2)",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
 ];

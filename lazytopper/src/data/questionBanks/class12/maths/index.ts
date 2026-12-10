@@ -4,6 +4,8 @@
  * NEVER spread this array into `canonicalQuestionBank` and never import it from a served code path.
  */
 import type { CanonicalQuestion } from "../../../predictionTypes";
+import { C12_MATHS_RELATIONS_AND_FUNCTIONS_PYQ } from "./relations-and-functions.pyq";
+import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_PYQ } from "./continuity-and-differentiability.pyq";
 import { C12_MATHS_INVERSE_TRIG_PYQ } from "./inverse-trigonometric-functions.pyq";
 import { C12_MATHS_MATRICES_PYQ } from "./matrices.pyq";
 import { C12_MATHS_DETERMINANTS_PYQ } from "./determinants.pyq";
@@ -17,6 +19,8 @@ import { C12_MATHS_LINEAR_PROGRAMMING_PYQ } from "./linear-programming.pyq";
 import { C12_MATHS_PROBABILITY_PYQ } from "./probability.pyq";
 
 export const class12MathsBank: CanonicalQuestion[] = [
+  ...C12_MATHS_RELATIONS_AND_FUNCTIONS_PYQ,
+  ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_PYQ,
   ...C12_MATHS_INVERSE_TRIG_PYQ,
   ...C12_MATHS_MATRICES_PYQ,
   ...C12_MATHS_DETERMINANTS_PYQ,

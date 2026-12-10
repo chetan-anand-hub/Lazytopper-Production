@@ -16,4 +16,11 @@ export const C12_MATHS_INVERSE_TRIG_PYQ: CanonicalQuestion[] = [
     finalAnswer: "(c) 0 ≤ y ≤ 2π",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/1/1", questionProvenance: "transcribed",
   },
+  { id: "C12M-PYQ-2026-25b", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Evaluate : tan(sin⁻¹ 1 − cos⁻¹(−1/2))",
+    answer: "−1/√3",
+    solutionSteps: ["[1 mark] sin⁻¹ 1 = π/2 and cos⁻¹(−1/2) = 2π/3, so the expression = tan(π/2 − 2π/3).", "[1 mark] = tan(−π/6) = −1/√3."],
+    finalAnswer: "−1/√3",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
 ];

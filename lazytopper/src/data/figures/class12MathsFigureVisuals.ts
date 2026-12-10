@@ -1,0 +1,20 @@
+// Raster source figures for CLASS 12 MATHS board-paper PYQs (C12-PYQ-BANK-1) — id-keyed, same entry shape as
+// mathsFigureVisuals.ts. Assets live under public/figures/c12-maths/<chapter>/<rowId>.webp; the crop manifest
+// (public/figures/c12-maths/crop-manifest.json) records source PDF, page, crop box and sha256 per asset and is
+// pinned by class12MathsFigureVisuals.test.ts.
+//
+// WIRING: getFiguresForQuestion() in visualConceptRegistry.ts concatenates only MATHS_FIGURE_VISUALS and
+// SCIENCE_FIGURE_VISUALS. Class 12 figures are NOT served until that function also spreads this array
+// (a one-line edit at visualConceptRegistry.ts:360-362, deliberately outside this lane). Use
+// getClass12FiguresForQuestion() below until then.
+import type { VisualConcept } from "../visualConceptRegistry";
+
+export const CLASS12_MATHS_FIGURE_VISUALS: VisualConcept[] = [
+  { id: "maths-c12-linear-programming-fig-c12m-pyq-2026-17", title: "Source figure", chapter: "Linear Programming", subject: "maths", filePath: "/figures/c12-maths/linear-programming/C12M-PYQ-2026-17.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2026-17" },
+];
+
+/** Class 12 counterpart of getFiguresForQuestion(): exact, id-keyed, never heuristic. */
+export function getClass12FiguresForQuestion(questionId: string | undefined | null): VisualConcept[] {
+  if (!questionId) return [];
+  return CLASS12_MATHS_FIGURE_VISUALS.filter((f) => f.questionId === questionId);
+}

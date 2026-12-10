@@ -24,4 +24,11 @@ export const C12_MATHS_THREE_D_GEOMETRY_PYQ: CanonicalQuestion[] = [
     finalAnswer: "(d) Assertion (A) is false and Reason (R) is true.",
     isCompetencyBased: true, pyqYear: "2026", pyqSet: "65/1/1", questionProvenance: "transcribed",
   },
+  { id: "C12M-PYQ-2026-35", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Check whether the lines given by (x − 1)/2 = (y − 2)/3 = (z − 3)/4 and (x − 4)/5 = (y − 1)/2 = z are parallel or not. If parallel, find the distance between them, otherwise find their point of intersection, if the lines are intersecting.",
+    answer: "The lines are not parallel; they intersect at (−1, −1, −1).",
+    solutionSteps: ["[1 mark] Direction ratios of the first line are <2, 3, 4> and of the second line are <5, 2, 1>.", "[1 mark] They are not proportional, so the lines are not parallel.", "[1 mark] Any point on the first line is (2λ + 1, 3λ + 2, 4λ + 3); any point on the second is (5μ + 4, 2μ + 1, μ).", "[1 mark] For intersection: 2λ + 1 = 5μ + 4, 3λ + 2 = 2μ + 1, 4λ + 3 = μ. The first two give λ = −1, μ = −1, which satisfy the third equation, so the lines intersect.", "[1 mark] The point of intersection is (−1, −1, −1)."],
+    finalAnswer: "The lines are not parallel; they intersect at (−1, −1, −1).",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
 ];

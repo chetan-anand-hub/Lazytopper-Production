@@ -1,0 +1,19 @@
+{
+  "note": "Crops of CBSE question-paper figures. sha256 is of the committed .webp. Source PDFs are the official CBSE Class XII Mathematics (041) papers, set 65/1/1.",
+  "entries": [
+    {
+      "rowId": "C12M-PYQ-2026-17",
+      "file": "/figures/c12-maths/linear-programming/C12M-PYQ-2026-17.webp",
+      "sourcePdf": "2026/question-papers/Mathematics/2413-1_65-1-1_Mathematics.pdf",
+      "page": 11,
+      "renderDpi": 220,
+      "cropBox": [
+        480,
+        345,
+        1260,
+        802
+      ],
+      "sha256": "fded3793b5ecb001d0489101cfba9c24151614dcb90c556c99e7817a8c3d3d82"
+    }
+  ]
+}
