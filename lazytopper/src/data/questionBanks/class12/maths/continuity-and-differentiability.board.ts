@@ -1,6 +1,6 @@
 // Class 12 Maths — CBSE board-paper PYQs 2019, 2020 and 2024 compartment, chapter: Continuity and Differentiability
 // C12-NIGHT-BOARD. Source: CBSE Class XII Mathematics (041) official question papers + marking schemes (cbseacademic.nic.in);
-// 2024 compartment papers (65/S/1-3) have no published marking scheme: solved and verified by LazyTopper (rows flagged in the PR).
+// 2024 compartment papers (65/S/1-3): first solved by LazyTopper (no marking scheme then); every 2024-65-S-* row re-checked against CBSE's official marking scheme on 11 Dec 2026 (answers, steps, mark split) in C12-BOARD-2024.
 // Old-pattern mapping: 6-mark long answers -> 5-mark Section D; 4-mark -> 3-mark Section C (steps merged to fit; no marks invented).
 // Notation as the existing 65/1/1 rows. ncertRef unset. pyqSet = first set (of those with a question paper) in which the question appears.
 
@@ -314,14 +314,14 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_BOARD: CanonicalQuestion
   { id: "C12M-PYQ-2024-65-S-1-22a", classLevel: "12", subject: "Maths", topicKey: "c12-math-continuity-and-differentiability", subtopic: "Derivatives of sin⁻¹ x, cos⁻¹ x, tan⁻¹ x; implicit functions", section: "B", marks: 2, format: "VSA", difficulty: "Hard", bloomSkill: "Applying",
     questionText: "If y = (sin⁻¹ x)², then find (1 − x²) d²y/dx² − x dy/dx.",
     answer: "2",
-    solutionSteps: ["[1 mark] dy/dx = 2 sin⁻¹x/√(1 − x²), so √(1 − x²) dy/dx = 2 sin⁻¹x. Differentiating, √(1 − x²) d²y/dx² − (x/√(1 − x²)) dy/dx = 2/√(1 − x²).", "[1 mark] Multiplying by √(1 − x²): (1 − x²) d²y/dx² − x dy/dx = 2."],
+    solutionSteps: ["[1 mark] dy/dx = 2 sin⁻¹x/√(1 − x²), so (1 − x²)(dy/dx)² = 4y.", "[0.5 mark] Differentiating: (1 − x²) · 2(dy/dx)(d²y/dx²) − 2x(dy/dx)² = 4 dy/dx.", "[0.5 mark] Dividing by 2 dy/dx: (1 − x²) d²y/dx² − x dy/dx = 2."],
     finalAnswer: "2",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/1",
   },
   { id: "C12M-PYQ-2024-65-S-1-22b", classLevel: "12", subject: "Maths", topicKey: "c12-math-continuity-and-differentiability", subtopic: "Exponential/log functions, logarithmic differentiation, parametric forms, second-order derivatives", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "If yˣ = xʸ, then find dy/dx.",
     answer: "dy/dx = y(y − x log y)/(x(x − y log x))",
-    solutionSteps: ["[1 mark] Taking logarithms, x log y = y log x. Differentiating, log y + (x/y) dy/dx = (dy/dx) log x + y/x.", "[1 mark] (dy/dx)(x/y − log x) = y/x − log y, so dy/dx = (y/x − log y)/(x/y − log x) = y(y − x log y)/(x(x − y log x))."],
+    solutionSteps: ["[0.5 mark] Taking logarithms: x log y = y log x.", "[1 mark] Differentiating: (x/y) dy/dx + log y = y/x + (dy/dx) log x.", "[0.5 mark] dy/dx = y(y − x log y)/(x(x − y log x))."],
     finalAnswer: "dy/dx = y(y − x log y)/(x(x − y log x))",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/1",
   },
@@ -335,7 +335,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_BOARD: CanonicalQuestion
   { id: "C12M-PYQ-2024-65-S-1-27b", classLevel: "12", subject: "Maths", topicKey: "c12-math-continuity-and-differentiability", subtopic: "Exponential/log functions, logarithmic differentiation, parametric forms, second-order derivatives", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Find dy/dx, if y = (cos x)ˣ + cos⁻¹√x.",
     answer: "(cos x)ˣ [log cos x − x tan x] − 1/(2√x √(1 − x))",
-    solutionSteps: ["[1 mark] Let u = (cos x)ˣ and v = cos⁻¹√x. log u = x log cos x gives du/dx = (cos x)ˣ [log cos x − x tan x].", "[1 mark] dv/dx = −1/√(1 − x) · 1/(2√x) = −1/(2√x √(1 − x)).", "[1 mark] dy/dx = (cos x)ˣ [log cos x − x tan x] − 1/(2√x √(1 − x))."],
+    solutionSteps: ["[0.5 mark] Let y = u + v with u = (cos x)ˣ and v = cos⁻¹√x; log u = x log cos x.", "[1 mark] du/dx = (cos x)ˣ [log cos x − x tan x].", "[1 mark] dv/dx = −1/(2√x √(1 − x)).", "[0.5 mark] dy/dx = (cos x)ˣ [log cos x − x tan x] − 1/(2√x √(1 − x))."],
     finalAnswer: "(cos x)ˣ [log cos x − x tan x] − 1/(2√x √(1 − x))",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/1",
   },
@@ -373,14 +373,14 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_BOARD: CanonicalQuestion
   { id: "C12M-PYQ-2024-65-S-3-27a", classLevel: "12", subject: "Maths", topicKey: "c12-math-continuity-and-differentiability", subtopic: "Derivatives of sin⁻¹ x, cos⁻¹ x, tan⁻¹ x; implicit functions", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "If y = e^(a cos⁻¹x), then show that (1 − x²) d²y/dx² − x dy/dx − a²y = 0.",
     answer: "(1 − x²) d²y/dx² − x dy/dx − a²y = 0 (shown)",
-    solutionSteps: ["[1 mark] dy/dx = e^(a cos⁻¹x) · (−a/√(1 − x²)), so √(1 − x²) dy/dx = −ay.", "[1 mark] Differentiate: √(1 − x²) d²y/dx² − (x/√(1 − x²)) dy/dx = −a dy/dx. Multiply by √(1 − x²): (1 − x²) d²y/dx² − x dy/dx = −a√(1 − x²) dy/dx.", "[1 mark] The right side is −a(−ay) = a²y. Hence (1 − x²) d²y/dx² − x dy/dx − a²y = 0."],
+    solutionSteps: ["[1.5 marks] dy/dx = e^(a cos⁻¹x) · (−a/√(1 − x²)) = −ay/√(1 − x²); squaring, (1 − x²)(dy/dx)² = a²y².", "[1.5 marks] Differentiating again: (1 − x²) · 2(dy/dx)(d²y/dx²) − 2x(dy/dx)² = 2a²y (dy/dx). Dividing by 2 dy/dx: (1 − x²) d²y/dx² − x dy/dx − a²y = 0."],
     finalAnswer: "(1 − x²) d²y/dx² − x dy/dx − a²y = 0 (shown)",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/3",
   },
   { id: "C12M-PYQ-2024-65-S-3-27b", classLevel: "12", subject: "Maths", topicKey: "c12-math-continuity-and-differentiability", subtopic: "Exponential/log functions, logarithmic differentiation, parametric forms, second-order derivatives", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Find dy/dx, if y = x^(cos x) − 2^(sin x).",
     answer: "x^(cos x)(cos x/x − sin x log x) − 2^(sin x) cos x log 2",
-    solutionSteps: ["[1 mark] Let u = x^(cos x). log u = cos x log x, so (1/u) du/dx = cos x/x − sin x log x.", "[1 mark] du/dx = x^(cos x)(cos x/x − sin x log x). Let v = 2^(sin x); dv/dx = 2^(sin x) cos x log 2.", "[1 mark] dy/dx = du/dx − dv/dx = x^(cos x)(cos x/x − sin x log x) − 2^(sin x) cos x log 2."],
+    solutionSteps: ["[1.5 marks] Let u = x^(cos x) and v = 2^(sin x); log u = cos x log x, so du/dx = x^(cos x)[cos x/x − sin x log x].", "[1 mark] dv/dx = 2^(sin x) cos x log 2.", "[0.5 mark] dy/dx = x^(cos x)[cos x/x − sin x log x] − 2^(sin x) cos x log 2."],
     finalAnswer: "x^(cos x)(cos x/x − sin x log x) − 2^(sin x) cos x log 2",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/3",
   },

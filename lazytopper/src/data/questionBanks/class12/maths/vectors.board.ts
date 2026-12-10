@@ -1,6 +1,6 @@
 // Class 12 Maths — CBSE board-paper PYQs 2019, 2020 and 2024 compartment, chapter: Vector Algebra
 // C12-NIGHT-BOARD. Source: CBSE Class XII Mathematics (041) official question papers + marking schemes (cbseacademic.nic.in);
-// 2024 compartment papers (65/S/1-3) have no published marking scheme: solved and verified by LazyTopper (rows flagged in the PR).
+// 2024 compartment papers (65/S/1-3): first solved by LazyTopper (no marking scheme then); every 2024-65-S-* row re-checked against CBSE's official marking scheme on 11 Dec 2026 (answers, steps, mark split) in C12-BOARD-2024.
 // Old-pattern mapping: 6-mark long answers -> 5-mark Section D; 4-mark -> 3-mark Section C (steps merged to fit; no marks invented).
 // Notation as the existing 65/1/1 rows. ncertRef unset. pyqSet = first set (of those with a question paper) in which the question appears.
 
@@ -224,7 +224,7 @@ export const C12_MATHS_VECTORS_BOARD: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2024-65-S-1-30", classLevel: "12", subject: "Maths", topicKey: "c12-math-vectors", subtopic: "Scalar (dot) and vector (cross) products: definition, geometry, properties, applications", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "If the vectors a⃗, b⃗ and c⃗ represent the three sides of a triangle, then show that a⃗ × b⃗ = b⃗ × c⃗ = c⃗ × a⃗.",
     answer: "a⃗ × b⃗ = b⃗ × c⃗ = c⃗ × a⃗ (shown)",
-    solutionSteps: ["[1 mark] The sides of a triangle taken in order satisfy a⃗ + b⃗ + c⃗ = 0⃗, so c⃗ = −(a⃗ + b⃗).", "[1 mark] b⃗ × c⃗ = −b⃗ × (a⃗ + b⃗) = −b⃗ × a⃗ − b⃗ × b⃗ = a⃗ × b⃗.", "[1 mark] c⃗ × a⃗ = −(a⃗ + b⃗) × a⃗ = −a⃗ × a⃗ − b⃗ × a⃗ = a⃗ × b⃗. Hence a⃗ × b⃗ = b⃗ × c⃗ = c⃗ × a⃗."],
+    solutionSteps: ["[1 mark] a⃗ + b⃗ + c⃗ = 0⃗, since the sides of the triangle are taken in order.", "[0.5 mark] Cross a⃗ with both sides: a⃗ × (a⃗ + b⃗ + c⃗) = 0⃗.", "[1 mark] a⃗ × a⃗ + a⃗ × b⃗ + a⃗ × c⃗ = 0⃗, so a⃗ × b⃗ = −a⃗ × c⃗ = c⃗ × a⃗.", "[0.5 mark] Similarly, crossing with b⃗ gives b⃗ × c⃗ = c⃗ × a⃗. Hence a⃗ × b⃗ = b⃗ × c⃗ = c⃗ × a⃗."],
     finalAnswer: "a⃗ × b⃗ = b⃗ × c⃗ = c⃗ × a⃗ (shown)",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/1",
   },
@@ -239,7 +239,7 @@ export const C12_MATHS_VECTORS_BOARD: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2024-65-S-2-30", classLevel: "12", subject: "Maths", topicKey: "c12-math-vectors", subtopic: "Scalar (dot) and vector (cross) products: definition, geometry, properties, applications", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Show that the vectors 3î + ĵ − 2k̂, 2î − ĵ − 8k̂ and 4î − 2ĵ − 7k̂ form the vertices of a right triangle.",
     answer: "The triangle has a right angle at C (shown)",
-    solutionSteps: ["[1 mark] Let A(3, 1, −2), B(2, −1, −8), C(4, −2, −7). Then AB⃗ = −î − 2ĵ − 6k̂, BC⃗ = 2î − ĵ + k̂ and AC⃗ = î − 3ĵ − 5k̂.", "[1 mark] BC⃗ · AC⃗ = 2 + 3 − 5 = 0, so BC⃗ is perpendicular to AC⃗.", "[1 mark] Check: |BC|² + |AC|² = 6 + 35 = 41 = |AB|². The vertices form a right triangle with the right angle at C."],
+    solutionSteps: ["[2 marks] Let A(3, 1, −2), B(2, −1, −8), C(4, −2, −7). AB⃗ = −î − 2ĵ − 6k̂, BC⃗ = 2î − ĵ + k̂, CA⃗ = −î + 3ĵ + 5k̂ and AB⃗ + BC⃗ + CA⃗ = 0⃗.", "[1 mark] BC⃗ · CA⃗ = −2 − 3 + 5 = 0, so BC⃗ ⊥ CA⃗ and ABC is a right triangle with the right angle at C (check: |AB|² = 41 = |BC|² + |CA|² = 6 + 35)."],
     finalAnswer: "The triangle has a right angle at C (shown)",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/2",
   },
@@ -254,7 +254,7 @@ export const C12_MATHS_VECTORS_BOARD: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2024-65-S-3-30", classLevel: "12", subject: "Maths", topicKey: "c12-math-vectors", subtopic: "Scalar (dot) and vector (cross) products: definition, geometry, properties, applications", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Find all vectors of magnitude 8√14 units that are perpendicular to the vectors 2î − k̂ and 2ĵ + 3k̂.",
     answer: "±(8î − 24ĵ + 16k̂)",
-    solutionSteps: ["[1 mark] A vector perpendicular to both is (2î − k̂) × (2ĵ + 3k̂) = 2î − 6ĵ + 4k̂.", "[1 mark] Its magnitude is √(4 + 36 + 16) = √56 = 2√14, so the unit vector is ±(2î − 6ĵ + 4k̂)/(2√14).", "[1 mark] Multiplying by 8√14 gives the required vectors ±4(2î − 6ĵ + 4k̂) = ±(8î − 24ĵ + 16k̂)."],
+    solutionSteps: ["[1.5 marks] A vector perpendicular to both is (2î − k̂) × (2ĵ + 3k̂) = 2î − 6ĵ + 4k̂.", "[0.5 mark] Its magnitude is |2î − 6ĵ + 4k̂| = 2√14.", "[1 mark] The required vectors are ±8√14 · (2î − 6ĵ + 4k̂)/(2√14) = ±(8î − 24ĵ + 16k̂)."],
     finalAnswer: "±(8î − 24ĵ + 16k̂)",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/3",
   },

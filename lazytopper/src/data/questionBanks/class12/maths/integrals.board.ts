@@ -1,6 +1,6 @@
 // Class 12 Maths — CBSE board-paper PYQs 2019, 2020 and 2024 compartment, chapter: Integrals
 // C12-NIGHT-BOARD. Source: CBSE Class XII Mathematics (041) official question papers + marking schemes (cbseacademic.nic.in);
-// 2024 compartment papers (65/S/1-3) have no published marking scheme: solved and verified by LazyTopper (rows flagged in the PR).
+// 2024 compartment papers (65/S/1-3): first solved by LazyTopper (no marking scheme then); every 2024-65-S-* row re-checked against CBSE's official marking scheme on 11 Dec 2026 (answers, steps, mark split) in C12-BOARD-2024.
 // Old-pattern mapping: 6-mark long answers -> 5-mark Section D; 4-mark -> 3-mark Section C (steps merged to fit; no marks invented).
 // Notation as the existing 65/1/1 rows. ncertRef unset. pyqSet = first set (of those with a question paper) in which the question appears.
 
@@ -348,7 +348,7 @@ export const C12_MATHS_INTEGRALS_BOARD: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2024-65-S-1-24a", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Integration by substitution, partial fractions, by parts", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Find : ∫ (x³ − 1)/(x³ − x) dx",
     answer: "x + log|x| − log|x + 1| + C",
-    solutionSteps: ["[1 mark] x³ − 1 = (x − 1)(x² + x + 1) and x³ − x = x(x − 1)(x + 1), so the integrand is (x² + x + 1)/(x(x + 1)) = 1 + 1/(x(x + 1)).", "[1 mark] 1/(x(x + 1)) = 1/x − 1/(x + 1), so the integral is x + log|x| − log|x + 1| + C."],
+    solutionSteps: ["[1 mark] (x³ − 1)/(x³ − x) = (x² + x + 1)/(x(x + 1)) = 1 + 1/x − 1/(x + 1).", "[1 mark] The integral is x + log|x| − log|x + 1| + C."],
     finalAnswer: "x + log|x| − log|x + 1| + C",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/1",
   },
@@ -362,14 +362,14 @@ export const C12_MATHS_INTEGRALS_BOARD: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2024-65-S-1-28a", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "The listed standard forms (x^2±a^2, sqrt forms, ax^2+bx+c, (px+q)/... , sqrt(a^2±x^2) ...)", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Find : ∫ dx/(cos x √(cos 2x))",
     answer: "sin⁻¹(tan x) + C",
-    solutionSteps: ["[1 mark] cos 2x = cos²x (1 − tan²x), so √(cos 2x) = cos x √(1 − tan²x) and the integrand is sec²x/√(1 − tan²x).", "[1 mark] Put tan x = t, so sec²x dx = dt: ∫ dt/√(1 − t²).", "[1 mark] = sin⁻¹ t + C = sin⁻¹(tan x) + C."],
+    solutionSteps: ["[0.5 mark] cos 2x = cos²x − sin²x, so the integral is ∫ dx/(cos x √(cos²x − sin²x)).", "[1 mark] = ∫ sec²x dx/√(1 − tan²x).", "[0.5 mark] Put tan x = t, so sec²x dx = dt: ∫ dt/√(1 − t²).", "[1 mark] = sin⁻¹t + C = sin⁻¹(tan x) + C."],
     finalAnswer: "sin⁻¹(tan x) + C",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/1",
   },
   { id: "C12M-PYQ-2024-65-S-1-28b", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "The listed standard forms (x^2±a^2, sqrt forms, ax^2+bx+c, (px+q)/... , sqrt(a^2±x^2) ...)", section: "C", marks: 3, format: "Short", difficulty: "Hard", bloomSkill: "Applying",
     questionText: "Find : ∫ (5x − 3)/√(1 + 4x − 2x²) dx",
     answer: "−(5/2)√(1 + 4x − 2x²) + √2 sin⁻¹(√(2/3)(x − 1)) + C",
-    solutionSteps: ["[1 mark] d/dx(1 + 4x − 2x²) = 4 − 4x. Write 5x − 3 = −(5/4)(4 − 4x) + 2.", "[1 mark] ∫ (4 − 4x)/√(1 + 4x − 2x²) dx = 2√(1 + 4x − 2x²). Also 1 + 4x − 2x² = 3 − 2(x − 1)², so ∫ dx/√(3 − 2(x − 1)²) = (1/√2) sin⁻¹(√2 (x − 1)/√3).", "[1 mark] The integral is −(5/4) · 2√(1 + 4x − 2x²) + 2 · (1/√2) sin⁻¹(√2 (x − 1)/√3) + C = −(5/2)√(1 + 4x − 2x²) + √2 sin⁻¹(√(2/3)(x − 1)) + C."],
+    solutionSteps: ["[1.5 marks] d/dx(1 + 4x − 2x²) = 4 − 4x and 5x − 3 = −(5/4)(4 − 4x) + 2. Also 1 + 4x − 2x² = 2[3/2 − (x − 1)²], so the integral is −(5/4)∫(4 − 4x)/√(1 + 4x − 2x²) dx + √2 ∫ dx/√((√(3/2))² − (x − 1)²).", "[1.5 marks] = −(5/2)√(1 + 4x − 2x²) + √2 sin⁻¹(√(2/3)(x − 1)) + C."],
     finalAnswer: "−(5/2)√(1 + 4x − 2x²) + √2 sin⁻¹(√(2/3)(x − 1)) + C",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/1",
   },

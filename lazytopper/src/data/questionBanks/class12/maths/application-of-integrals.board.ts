@@ -1,6 +1,6 @@
 // Class 12 Maths — CBSE board-paper PYQs 2019, 2020 and 2024 compartment, chapter: Application of Integrals
 // C12-NIGHT-BOARD. Source: CBSE Class XII Mathematics (041) official question papers + marking schemes (cbseacademic.nic.in);
-// 2024 compartment papers (65/S/1-3) have no published marking scheme: solved and verified by LazyTopper (rows flagged in the PR).
+// 2024 compartment papers (65/S/1-3): first solved by LazyTopper (no marking scheme then); every 2024-65-S-* row re-checked against CBSE's official marking scheme on 11 Dec 2026 (answers, steps, mark split) in C12-BOARD-2024.
 // Old-pattern mapping: 6-mark long answers -> 5-mark Section D; 4-mark -> 3-mark Section C (steps merged to fit; no marks invented).
 // Notation as the existing 65/1/1 rows. ncertRef unset. pyqSet = first set (of those with a question paper) in which the question appears.
 
@@ -46,14 +46,14 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2024-65-S-1-33a", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "D", marks: 5, format: "Long", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Using integration, find the area of the region bounded by the curve y = √(4 − x²), the lines x = −√2 and x = √3 and the x-axis.",
     answer: "1 + √3/2 + 7π/6 square units",
-    solutionSteps: ["[1 mark] y = √(4 − x²) is the upper half of the circle x² + y² = 4, lying above the x-axis, so Area = ∫_{−√2}^{√3} √(4 − x²) dx.", "[1 mark] ∫ √(4 − x²) dx = (x/2)√(4 − x²) + 2 sin⁻¹(x/2).", "[1 mark] At x = √3: (√3/2)(1) + 2(π/3) = √3/2 + 2π/3.", "[1 mark] At x = −√2: (−√2/2)(√2) + 2(−π/4) = −1 − π/2.", "[1 mark] Area = √3/2 + 2π/3 + 1 + π/2 = 1 + √3/2 + 7π/6 square units."],
+    solutionSteps: ["[1 mark] Graph: y = √(4 − x²) is the upper half of the circle x² + y² = 4; the region lies above the x-axis between x = −√2 and x = √3.", "[1.5 marks] Area = ∫_{−√2}^{√3} √(4 − x²) dx.", "[1.5 marks] = [(x/2)√(4 − x²) + 2 sin⁻¹(x/2)] from −√2 to √3.", "[1 mark] = (√3/2 + 2π/3) − (−1 − π/2) = 1 + √3/2 + 7π/6 square units."],
     finalAnswer: "1 + √3/2 + 7π/6 square units",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/1",
   },
   { id: "C12M-PYQ-2024-65-S-1-33b", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "D", marks: 5, format: "Long", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Using integration, evaluate the area of the region bounded by the curve y = x², the lines y = 1 and y = 3 and the y-axis.",
     answer: "2√3 − 2/3 square units",
-    solutionSteps: ["[1 mark] The region lies between y = 1 and y = 3 with x from the y-axis (x = 0) to the curve x = √y, so Area = ∫_{1}^{3} x dy = ∫_{1}^{3} √y dy.", "[1 mark] ∫ √y dy = (2/3) y^(3/2).", "[1 mark] Area = (2/3)[3^(3/2) − 1].", "[1 mark] 3^(3/2) = 3√3.", "[1 mark] Area = (2/3)(3√3 − 1) = 2√3 − 2/3 square units."],
+    solutionSteps: ["[1 mark] Graph: the region between the parabola y = x², the lines y = 1 and y = 3 and the y-axis, with x = √y.", "[2 marks] Area = ∫_{1}^{3} x dy = ∫_{1}^{3} √y dy.", "[2 marks] = [(2/3) y^(3/2)] from 1 to 3 = (2/3)(3√3 − 1) = 2√3 − 2/3 square units."],
     finalAnswer: "2√3 − 2/3 square units",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/1",
   },

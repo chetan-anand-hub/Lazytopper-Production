@@ -1,6 +1,6 @@
 // Class 12 Maths — CBSE board-paper PYQs 2019, 2020 and 2024 compartment, chapter: Matrices
 // C12-NIGHT-BOARD. Source: CBSE Class XII Mathematics (041) official question papers + marking schemes (cbseacademic.nic.in);
-// 2024 compartment papers (65/S/1-3) have no published marking scheme: solved and verified by LazyTopper (rows flagged in the PR).
+// 2024 compartment papers (65/S/1-3): first solved by LazyTopper (no marking scheme then); every 2024-65-S-* row re-checked against CBSE's official marking scheme on 11 Dec 2026 (answers, steps, mark split) in C12-BOARD-2024.
 // Old-pattern mapping: 6-mark long answers -> 5-mark Section D; 4-mark -> 3-mark Section C (steps merged to fit; no marks invented).
 // Notation as the existing 65/1/1 rows. ncertRef unset. pyqSet = first set (of those with a question paper) in which the question appears.
 
@@ -114,14 +114,14 @@ export const C12_MATHS_MATRICES_BOARD: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2024-65-S-1-26a", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Invertible matrices; uniqueness of inverse", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Find a matrix A such that A [[4, 0], [−1, −2]] = [[17, 10], [0, −16]]. Also, find A⁻¹.",
     answer: "A = [[3, −5], [2, 8]]; A⁻¹ = (1/34)[[8, 5], [−2, 3]]",
-    solutionSteps: ["[1 mark] Let M = [[4, 0], [−1, −2]]. |M| = −8, adj M = [[−2, 0], [1, 4]], so M⁻¹ = (1/8)[[2, 0], [−1, −4]].", "[1 mark] A = [[17, 10], [0, −16]] M⁻¹ = [[3, −5], [2, 8]].", "[1 mark] |A| = 24 + 10 = 34, adj A = [[8, 5], [−2, 3]], so A⁻¹ = (1/34)[[8, 5], [−2, 3]]."],
+    solutionSteps: ["[0.5 mark] A = [[17, 10], [0, −16]] [[4, 0], [−1, −2]]⁻¹.", "[1 mark] For M = [[4, 0], [−1, −2]], |M| = −8 and M⁻¹ = −(1/8)[[−2, 0], [1, 4]], so A = −(1/8)[[17, 10], [0, −16]][[−2, 0], [1, 4]].", "[0.5 mark] A = [[3, −5], [2, 8]].", "[1 mark] |A| = 34 and adj A = [[8, 5], [−2, 3]], so A⁻¹ = (1/34)[[8, 5], [−2, 3]]."],
     finalAnswer: "A = [[3, −5], [2, 8]]; A⁻¹ = (1/34)[[8, 5], [−2, 3]]",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/1",
   },
   { id: "C12M-PYQ-2024-65-S-1-26b", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Invertible matrices; uniqueness of inverse", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Given a square matrix A of order 3 such that A² = [[3, −4, 4], [0, −1, 0], [−2, 2, −3]], show that A³ = A⁻¹.",
     answer: "A³ = A⁻¹ (shown)",
-    solutionSteps: ["[1 mark] A³ = A⁻¹ is equivalent to A⁴ = I (multiply by A), i.e. (A²)² = I.", "[1 mark] (A²)² = [[3, −4, 4], [0, −1, 0], [−2, 2, −3]]² : row 1 = [9 − 8, −12 + 4 + 8, 12 − 12] = [1, 0, 0]; row 2 = [0, 1, 0]; row 3 = [−6 + 6, 8 − 2 − 6, −8 + 9] = [0, 0, 1].", "[1 mark] So A⁴ = I. Then A is invertible with A · A³ = I, so A³ = A⁻¹."],
+    solutionSteps: ["[1.5 marks] Multiplying by A, A³ = A⁻¹ is equivalent to A⁴ = I.", "[1.5 marks] A⁴ = A² · A² = [[3, −4, 4], [0, −1, 0], [−2, 2, −3]]² = [[1, 0, 0], [0, 1, 0], [0, 0, 1]] = I. Hence A³ = A⁻¹."],
     finalAnswer: "A³ = A⁻¹ (shown)",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/1",
   },
