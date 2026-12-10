@@ -143,7 +143,7 @@ import { resultCardParts } from "../components/results/scoreTotals";
 import { CT_CSS } from "../components/chaptertest/chapterTestStyles";
 import NotFoundAddPageLine from "../components/chaptertest/NotFoundAddPageLine";
 import { MISSING_PAGE_STILL_COPY, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../lib/missingPage";
-import { ADD_PAGES_UPLOAD_BANNER, ADD_PAGES_USES_CHECK_LINE, notCountedReasonOf, notFoundSummary } from "../lib/notFoundNotAttempted";
+import { ADD_PAGES_UPLOAD_BANNER, ADD_PAGES_USES_CHECK_LINE, notCountedReasonOf } from "../lib/notFoundNotAttempted";
 import ChapterTestNavigator from "../components/chaptertest/ChapterTestNavigator";
 import ChapterTestResultsPanel, { ChapterTestResultsButton } from "../components/chaptertest/ChapterTestResultsPanel";
 import { useQuestionTimes } from "../components/testAnalysis/questionTimes";
@@ -1267,7 +1267,7 @@ export default function ChapterTestPage() {
           // Fully graded: the record + per-question payload are the durable copy now.
           const gradedAs = adoptSavedCode(outcome.savedCode, nomen);
           // LIVE-FIX-1 #5: a paper with answers not found on the pages keeps its copy - "Upload all pages again" re-opens its upload step.
-          if (outcome.response.pendingCount === 0 && notFoundSummary(outcome.response.results) === null) {
+          if (outcome.response.pendingCount === 0 && missingPageSummary(outcome.response.results) === null) {
             // only THIS paper's saved copy (by identity), under the code it was saved under and the one it was graded as
             deleteChapterTestPaper(user, nomen.code, paper.worksheetId);
             if (gradedAs.code !== nomen.code) deleteChapterTestPaper(user, gradedAs.code, paper.worksheetId);
@@ -1607,7 +1607,7 @@ export default function ChapterTestPage() {
       }
       // REVIEW NIT4: "Upload all pages again" only when this paper's saved copy is there to open (never the no-paper dead end).
       let canAddPages = false;
-      if (notFoundSummary(payload?.response?.results)) {
+      if (missingPageSummary(payload?.response?.results)) {
         const snap = await loadChapterTestPaper(user, record.id);
         canAddPages = Boolean(snap && snap.objective && !needsSectionAPicks(snap));
         if (canAddPages && snap) {
@@ -1680,7 +1680,7 @@ export default function ChapterTestPage() {
         void loadRecords();
         // As the fresh grade does: once no answer is missing from the pages and nothing is pending, this paper's saved copy has
         // done its job (only THIS paper's copy, by identity, under the code it was saved under and the one it now carries).
-        if (out.response.pendingCount === 0 && notFoundSummary(out.response.results) === null) {
+        if (out.response.pendingCount === 0 && missingPageSummary(out.response.results) === null) {
           deleteChapterTestPaper(user, ctx.code, ctx.paper.worksheetId);
           if (out.savedCode && out.savedCode !== ctx.code) deleteChapterTestPaper(user, out.savedCode, ctx.paper.worksheetId);
         }
@@ -1743,7 +1743,7 @@ export default function ChapterTestPage() {
         }
         fairUse.noteGraded();
         void loadRecords();
-        if (out.response.pendingCount === 0 && notFoundSummary(out.response.results) === null) {
+        if (out.response.pendingCount === 0 && missingPageSummary(out.response.results) === null) {
           deleteChapterTestPaper(user, ctx.code, ctx.paper.worksheetId);
           if (out.savedCode && out.savedCode !== ctx.code) deleteChapterTestPaper(user, out.savedCode, ctx.paper.worksheetId);
         }
@@ -1793,7 +1793,7 @@ export default function ChapterTestPage() {
         }
         void loadRecords();
         // As a grade and a mark do: once nothing is missing or pending, this paper's saved copy has done its job.
-        if (out.response.pendingCount === 0 && notFoundSummary(out.response.results) === null) {
+        if (out.response.pendingCount === 0 && missingPageSummary(out.response.results) === null) {
           deleteChapterTestPaper(user, ctx.code, ctx.paper.worksheetId);
           if (out.savedCode && out.savedCode !== ctx.code) deleteChapterTestPaper(user, out.savedCode, ctx.paper.worksheetId);
         }
@@ -1802,7 +1802,7 @@ export default function ChapterTestPage() {
           if (nomen) adoptSavedCode(out.savedCode, nomen);
         } else {
           setReopen((r) => (r && r.record.id === ctx.code
-            ? { ...r, ...(out.record ? { record: out.record } : {}), response: out.response, canAddPages: r.canAddPages && notFoundSummary(out.response.results) !== null }
+            ? { ...r, ...(out.record ? { record: out.record } : {}), response: out.response, canAddPages: r.canAddPages && missingPageSummary(out.response.results) !== null }
             : r));
         }
       } finally {

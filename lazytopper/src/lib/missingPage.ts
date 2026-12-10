@@ -70,9 +70,15 @@ export interface MissingPageSummary {
   indexes: number[];
 }
 
-/** What the box lists for `response`, or null when nothing is missing or unreadable. PURE. */
-export function missingPageSummary(response: WorksheetGradeResponse | null | undefined): MissingPageSummary | null {
-  const rows = response && Array.isArray(response.results) ? response.results : [];
+/** What the box lists for `response` (a response, or its rows), or null when nothing is missing or unreadable. PURE. */
+export function missingPageSummary(
+  response: WorksheetGradeResponse | ReadonlyArray<WorksheetQuestionGrade> | null | undefined,
+): MissingPageSummary | null {
+  const rows: ReadonlyArray<WorksheetQuestionGrade> = Array.isArray(response)
+    ? response
+    : response && Array.isArray((response as WorksheetGradeResponse).results)
+      ? (response as WorksheetGradeResponse).results
+      : [];
   const notFound: number[] = [];
   const unreadable: number[] = [];
   const indexes: number[] = [];
