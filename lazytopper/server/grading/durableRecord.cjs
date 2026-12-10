@@ -24,6 +24,8 @@ const path = require('path');
 
 const PLAN_LIB_PATH = path.join(__dirname, '..', '..', 'src', 'services', 'durableRecordPlan.ts');
 const RECORDS = 'sessionRecords';
+/** Sub-collections of sessionRecords/{uid} (studentDataMap: sessionRecords.records / sessionRecords.perQuestion). */
+const RECORD_SEGMENTS = Object.freeze({ records: 'records', perQuestion: 'perQuestion' });
 /** The plan is kept on the job record (for the interrupted-by-a-reader path) only up to this size. */
 const STORED_PLAN_MAX_BYTES = 200 * 1024;
 /** A plan larger than this is ignored outright (mirrors RECORD_PLAN_MAX_BYTES in durableRecordPlan.ts). */
@@ -136,8 +138,8 @@ function createDurableRecords(deps = {}) {
   async function readAndDecide(tx, db, uid, prepared) {
     if (!prepared) return [];
     const base = db.collection(RECORDS).doc(uid);
-    const recordRef = base.collection('records').doc(sanitizeDocId(prepared.record.id));
-    const payloadRef = base.collection('perQuestion').doc(sanitizeDocId(prepared.payload.ref));
+    const recordRef = base.collection(RECORD_SEGMENTS.records).doc(sanitizeDocId(prepared.record.id));
+    const payloadRef = base.collection(RECORD_SEGMENTS.perQuestion).doc(sanitizeDocId(prepared.payload.ref));
     const recSnap = await tx.get(recordRef);
     const paySnap = await tx.get(payloadRef);
     const cur = recSnap && recSnap.exists ? recSnap.data() : null;

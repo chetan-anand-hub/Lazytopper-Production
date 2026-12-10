@@ -200,7 +200,7 @@ let running: Promise<void> | null = null;
  * On app open for a signed-in student: feed MI for every record the server saved while no page was open, and publish the
  * notices. Safe to call repeatedly (one run at a time). Never throws.
  */
-export function reconcileGradedWhileAway(user: AuthUser | null | undefined, now = Date.now()): Promise<void> {
+export function reconcileGradedWhileAway(user: AuthUser | null | undefined, nowMs?: number): Promise<void> {
   const uid = cloudUid(user);
   if (!uid || !user || !isFirestoreEnabled()) return Promise.resolve();
   if (running) return running;
@@ -234,7 +234,9 @@ export function reconcileGradedWhileAway(user: AuthUser | null | undefined, now 
     }
     // Papers this device sent: graded since → notice (if not already found); still recent → "still being graded".
     const keep: InFlightGrade[] = [];
-    for (const e of readInFlight(uid)) {
+    const inFlight = readInFlight(uid);
+    const now = inFlight.length > 0 ? nowMs ?? Date.now() : 0; // the clock is read only when there is a note to age
+    for (const e of inFlight) {
       if (now - e.sentAt > NOTE_TTL_MS) continue;
       if (found.some((n) => n.code === e.code)) continue;
       let rec: SessionRecord | null = null;
@@ -254,7 +256,7 @@ export function reconcileGradedWhileAway(user: AuthUser | null | undefined, now 
         found.push({ code: e.code, surface: e.surface, title: e.title, state: "grading", href: awayResultHref(e) });
       }
     }
-    writeInFlight(uid, keep);
+    if (inFlight.length > 0) writeInFlight(uid, keep);
     setNotices(found);
   })().finally(() => {
     running = null;

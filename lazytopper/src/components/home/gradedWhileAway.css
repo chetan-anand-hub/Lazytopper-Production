@@ -6,7 +6,7 @@
 .lt-away-row + .lt-away-row { border-top: 1px solid hsl(152, 30%, 88%); }
 .lt-away-row--grading { color: hsl(215, 25%, 35%); }
 .lt-away-txt { flex: 1 1 220px; min-width: 0; font-size: 14px; line-height: 1.4; }
-.lt-away-go { flex: 0 0 auto; font-weight: 600; font-size: 14px; color: #fff; background: hsl(152, 55%, 38%);
+.lt-away-go { flex: 0 0 auto; font-weight: 600; font-size: 14px; color: #fff; background: hsl(152, 60%, 26%);
   border-radius: 10px; padding: 7px 12px; text-decoration: none; }
 .lt-away-x { flex: 0 0 auto; background: none; border: 0; font-size: 18px; line-height: 1; color: hsl(215, 20%, 45%);
   cursor: pointer; padding: 4px 6px; min-width: 32px; min-height: 32px; }
