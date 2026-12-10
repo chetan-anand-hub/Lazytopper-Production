@@ -36,7 +36,10 @@ describe("C12-CURRICULUM-1 registry", () => {
     expect(CLASS12_MATHS.bannedSubtopics).toEqual([...CLASS12_MATHS_BANNED_SUBTOPICS]);
     const b = CLASS12_MATHS_BANNED_SUBTOPICS;
     expect(b).toContain("Area between two curves");
-    expect(b.some((s) => s.startsWith("Area of a region bounded by a curve and a line"))).toBe(true);
+    // Owner ruling 10 Dec 2026 ~19:40 IST: area bounded by a curve, a line and an axis is IN (2023 Q35 kept);
+    // area between two curves stays OUT. Scout v0.3 still lists it OUT, so build.mjs must not be re-run
+    // until the scout is revised (FU-C12-SCOUT-V04).
+    expect(b.some((s) => s.startsWith("Area of a region bounded by a curve and a line"))).toBe(false);
     expect(b.some((s) => s.startsWith("Properties of determinants"))).toBe(true);
     expect(b.some((s) => /identity/i.test(s))).toBe(true);
   });
