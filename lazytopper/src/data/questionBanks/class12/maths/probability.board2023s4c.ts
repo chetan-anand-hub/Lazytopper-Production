@@ -59,4 +59,12 @@ export const C12_MATHS_PROBABILITY_BOARD2023S4C: CanonicalQuestion[] = [
     finalAnswer: "25/52",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/C/1",
   },
+  { id: "C12M-PYQ-2023-65-C-3-6", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "A fair die is rolled. Events E and F are E = {1, 3, 5} and F = {2, 3} respectively. Value of P(E | F) is :",
+    options: ["2/3", "1/3", "1/6", "1/2"],
+    answer: "1/2",
+    solutionSteps: ["[1 mark] E ∩ F = {3}, so P(E | F) = P(E ∩ F)/P(F) = (1/6)/(2/6) = 1/2. Correct option: (d)."],
+    finalAnswer: "(d) 1/2",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/C/3",
+  },
 ];

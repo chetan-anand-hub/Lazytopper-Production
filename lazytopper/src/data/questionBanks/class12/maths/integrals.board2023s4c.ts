@@ -130,4 +130,11 @@ export const C12_MATHS_INTEGRALS_BOARD2023S4C: CanonicalQuestion[] = [
     finalAnswer: "−1/(4x) + (7/8) tan⁻¹(x/2) + C",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/C/1",
   },
+  { id: "C12M-PYQ-2023-65-C-3-29", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Integration by substitution, partial fractions, by parts", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Find : ∫ x/((x² + 1)(x − 1)) dx",
+    answer: "(1/2) log|x − 1| − (1/4) log(x² + 1) + (1/2) tan⁻¹ x + C",
+    solutionSteps: ["[1 mark] x/((x² + 1)(x − 1)) = A/(x − 1) + (Bx + C)/(x² + 1).", "[1 mark] x = A(x² + 1) + (Bx + C)(x − 1) gives A = 1/2, B = −1/2, C = 1/2.", "[1 mark] I = (1/2) log|x − 1| − (1/4) log(x² + 1) + (1/2) tan⁻¹ x + C."],
+    finalAnswer: "(1/2) log|x − 1| − (1/4) log(x² + 1) + (1/2) tan⁻¹ x + C",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/C/3",
+  },
 ];
