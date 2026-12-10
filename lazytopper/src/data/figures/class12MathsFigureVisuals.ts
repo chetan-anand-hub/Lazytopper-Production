@@ -213,6 +213,9 @@ export const CLASS12_MATHS_FIGURE_VISUALS: VisualConcept[] = [
   { id: "maths-c12-application-of-integrals-fig-c12m-cbsecb-48", title: "Source figure", chapter: "Application of Integrals", subject: "maths", filePath: "/figures/c12-maths/application-of-integrals/C12M-CBSECB-ch8-lorenz.webp", keywords: [], isInteractive: false, questionId: "C12M-CBSECB-48" },
   { id: "maths-c12-applications-of-derivatives-fig-c12m-cbsecb-67", title: "Source figure", chapter: "Application of Derivatives", subject: "maths", filePath: "/figures/c12-maths/applications-of-derivatives/C12M-CBSECB-ch6-nadeem.webp", keywords: [], isInteractive: false, questionId: "C12M-CBSECB-67" },
   { id: "maths-c12-probability-fig-c12m-pyq-2022-65-3-1-14-case", title: "Source figure", chapter: "Probability", subject: "maths", filePath: "/figures/c12-maths/probability/C12M-PYQ-2022-65-3-1-14-case.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2022-65-3-1-14" },
+  { id: "maths-c12-probability-fig-c12m-pyq-2022-65-4-1-14-case", title: "Source figure", chapter: "Probability", subject: "maths", filePath: "/figures/c12-maths/probability/C12M-PYQ-2022-65-4-1-14-case.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2022-65-4-1-14" },
+  { id: "maths-c12-three-dimensional-geometry-fig-c12m-pyq-2022-65-5-1-14-case", title: "Source figure", chapter: "Three Dimensional Geometry", subject: "maths", filePath: "/figures/c12-maths/three-dimensional-geometry/C12M-PYQ-2022-65-5-1-14-case.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2022-65-5-1-14" },
+  { id: "maths-c12-probability-fig-c12m-pyq-2022-65-6-1-14-case", title: "Source figure", chapter: "Probability", subject: "maths", filePath: "/figures/c12-maths/probability/C12M-PYQ-2022-65-6-1-14-case.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2022-65-6-1-14" },
 ];
 
 /** Class 12 counterpart of getFiguresForQuestion(): exact, id-keyed, never heuristic. */
