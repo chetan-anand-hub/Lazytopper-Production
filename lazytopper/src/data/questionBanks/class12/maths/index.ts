@@ -184,6 +184,17 @@ import { C12_MATHS_PROBABILITY_BOARD2025 } from "./probability.board2025";
 import { C12_MATHS_THREE_D_GEOMETRY_BOARD2025 } from "./three-dimensional-geometry.board2025";
 import { C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2025 } from "./relations-and-functions.board2025";
 import { C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2025 } from "./application-of-integrals.board2025";
+// C12-BOARD-2026-B imports
+import { C12_MATHS_LINEAR_PROGRAMMING_BOARD2026B } from "./linear-programming.board2026b";
+import { C12_MATHS_THREE_D_GEOMETRY_BOARD2026B } from "./three-dimensional-geometry.board2026b";
+import { C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2026B } from "./differential-equations.board2026b";
+import { C12_MATHS_INTEGRALS_BOARD2026B } from "./integrals.board2026b";
+import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2026B } from "./applications-of-derivatives.board2026b";
+import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_BOARD2026B } from "./continuity-and-differentiability.board2026b";
+import { C12_MATHS_DETERMINANTS_BOARD2026B } from "./determinants.board2026b";
+import { C12_MATHS_MATRICES_BOARD2026B } from "./matrices.board2026b";
+import { C12_MATHS_INVERSE_TRIG_BOARD2026B } from "./inverse-trigonometric-functions.board2026b";
+import { C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2026B } from "./relations-and-functions.board2026b";
 export const class12MathsBank: CanonicalQuestion[] = [
   // C12-BOARD-2024 spreads begin
   ...C12_MATHS_PROBABILITY_BOARD2024,
@@ -335,4 +346,15 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_THREE_D_GEOMETRY_BOARD2025,
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2025,
   ...C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2025,
+  // C12-BOARD-2026-B
+  ...C12_MATHS_LINEAR_PROGRAMMING_BOARD2026B,
+  ...C12_MATHS_THREE_D_GEOMETRY_BOARD2026B,
+  ...C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2026B,
+  ...C12_MATHS_INTEGRALS_BOARD2026B,
+  ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2026B,
+  ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_BOARD2026B,
+  ...C12_MATHS_DETERMINANTS_BOARD2026B,
+  ...C12_MATHS_MATRICES_BOARD2026B,
+  ...C12_MATHS_INVERSE_TRIG_BOARD2026B,
+  ...C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2026B,
 ];
