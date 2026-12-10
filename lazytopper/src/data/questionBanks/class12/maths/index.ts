@@ -149,6 +149,13 @@ import { C12_MATHS_RELATIONS_AND_FUNCTIONS_CBSE2 } from "./relations-and-functio
 import { C12_MATHS_THREE_D_GEOMETRY_CBSE2 } from "./three-dimensional-geometry.cbse2";
 import { C12_MATHS_VECTORS_CBSE2 } from "./vectors.cbse2";
 
+// C12-BOARD-2022
+import { C12_MATHS_INTEGRALS_BOARD2022 } from "./integrals.board2022";
+import { C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2022 } from "./differential-equations.board2022";
+import { C12_MATHS_VECTORS_BOARD2022 } from "./vectors.board2022";
+import { C12_MATHS_THREE_D_GEOMETRY_BOARD2022 } from "./three-dimensional-geometry.board2022";
+import { C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2022 } from "./application-of-integrals.board2022";
+import { C12_MATHS_PROBABILITY_BOARD2022 } from "./probability.board2022";
 // C12-BOARD-2026 imports
 import { C12_MATHS_PROBABILITY_BOARD2026 } from "./probability.board2026";
 import { C12_MATHS_LINEAR_PROGRAMMING_BOARD2026 } from "./linear-programming.board2026";
@@ -234,6 +241,20 @@ import { C12_MATHS_VECTORS_BOARD2023S25 } from "./vectors.board2023s25";
 import { C12_MATHS_THREE_D_GEOMETRY_BOARD2023S25 } from "./three-dimensional-geometry.board2023s25";
 import { C12_MATHS_LINEAR_PROGRAMMING_BOARD2023S25 } from "./linear-programming.board2023s25";
 import { C12_MATHS_PROBABILITY_BOARD2023S25 } from "./probability.board2023s25";
+// C12-BOARD-2018 imports
+import { C12_MATHS_MATRICES_BOARD2018 } from "./matrices.board2018";
+import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_BOARD2018 } from "./continuity-and-differentiability.board2018";
+import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2018 } from "./applications-of-derivatives.board2018";
+import { C12_MATHS_INTEGRALS_BOARD2018 } from "./integrals.board2018";
+import { C12_MATHS_VECTORS_BOARD2018 } from "./vectors.board2018";
+import { C12_MATHS_PROBABILITY_BOARD2018 } from "./probability.board2018";
+import { C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2018 } from "./differential-equations.board2018";
+import { C12_MATHS_THREE_D_GEOMETRY_BOARD2018 } from "./three-dimensional-geometry.board2018";
+import { C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2018 } from "./relations-and-functions.board2018";
+import { C12_MATHS_DETERMINANTS_BOARD2018 } from "./determinants.board2018";
+import { C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2018 } from "./application-of-integrals.board2018";
+import { C12_MATHS_LINEAR_PROGRAMMING_BOARD2018 } from "./linear-programming.board2018";
+// C12-BOARD-2018 imports end
 
 export const class12MathsBank: CanonicalQuestion[] = [
   // C12-BOARD-2024 spreads begin
@@ -358,6 +379,13 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_CBSE2,
   ...C12_MATHS_THREE_D_GEOMETRY_CBSE2,
   ...C12_MATHS_VECTORS_CBSE2,
+  // C12-BOARD-2022
+  ...C12_MATHS_INTEGRALS_BOARD2022,
+  ...C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2022,
+  ...C12_MATHS_VECTORS_BOARD2022,
+  ...C12_MATHS_THREE_D_GEOMETRY_BOARD2022,
+  ...C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2022,
+  ...C12_MATHS_PROBABILITY_BOARD2022,
   // C12-BOARD-2026
   ...C12_MATHS_PROBABILITY_BOARD2026,
   ...C12_MATHS_LINEAR_PROGRAMMING_BOARD2026,
@@ -430,4 +458,17 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_THREE_D_GEOMETRY_BOARD2023S25,
   ...C12_MATHS_LINEAR_PROGRAMMING_BOARD2023S25,
   ...C12_MATHS_PROBABILITY_BOARD2023S25,
+  // C12-BOARD-2018
+  ...C12_MATHS_LINEAR_PROGRAMMING_BOARD2018,
+  ...C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2018,
+  ...C12_MATHS_DETERMINANTS_BOARD2018,
+  ...C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2018,
+  ...C12_MATHS_THREE_D_GEOMETRY_BOARD2018,
+  ...C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2018,
+  ...C12_MATHS_PROBABILITY_BOARD2018,
+  ...C12_MATHS_VECTORS_BOARD2018,
+  ...C12_MATHS_INTEGRALS_BOARD2018,
+  ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2018,
+  ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_BOARD2018,
+  ...C12_MATHS_MATRICES_BOARD2018,
 ];

@@ -2830,6 +2830,62 @@
       "sha256": "1e6e13a7238d03bceea397cd29a7a4eb00ea613d2339b63a46135da1b7e57e78"
     },
     {
+      "rowId": "C12M-PYQ-2022-65-3-1-14",
+      "file": "/figures/c12-maths/probability/C12M-PYQ-2022-65-3-1-14-case.webp",
+      "sourcePdf": "2022/question-papers/65-3-1 Mathematics.pdf; page render crop, lossy webp",
+      "page": 7,
+      "renderDpi": 200,
+      "cropBox": [
+        553,
+        862,
+        1059,
+        1467
+      ],
+      "sha256": "0fd23bc6d2960a751716ef9daab67099f7998be92bc7360e2413804036d8fd21"
+    },
+    {
+      "rowId": "C12M-PYQ-2022-65-4-1-14",
+      "file": "/figures/c12-maths/probability/C12M-PYQ-2022-65-4-1-14-case.webp",
+      "sourcePdf": "2022/question-papers/65-4-1 Mathematics.pdf; page render crop, lossy webp",
+      "page": 7,
+      "renderDpi": 200,
+      "cropBox": [
+        480,
+        1362,
+        1178,
+        1928
+      ],
+      "sha256": "5227e2cafec0913a299f2d78973a7fe76a9d25106a7433628373091156f30eb4"
+    },
+    {
+      "rowId": "C12M-PYQ-2022-65-5-1-14",
+      "file": "/figures/c12-maths/three-dimensional-geometry/C12M-PYQ-2022-65-5-1-14-case.webp",
+      "sourcePdf": "2022/question-papers/65-5-1 Mathematics.pdf; page render crop, lossy webp",
+      "page": 7,
+      "renderDpi": 200,
+      "cropBox": [
+        370,
+        1340,
+        980,
+        1750
+      ],
+      "sha256": "384f3bee743a37df174022a3612996599789db285c6433eb4a8988de055dec6b"
+    },
+    {
+      "rowId": "C12M-PYQ-2022-65-6-1-14",
+      "file": "/figures/c12-maths/probability/C12M-PYQ-2022-65-6-1-14-case.webp",
+      "sourcePdf": "2022-COMPTT/question-papers/65-6-1 MATHS.pdf; page render crop, lossy webp",
+      "page": 7,
+      "renderDpi": 200,
+      "cropBox": [
+        540,
+        1545,
+        1100,
+        1840
+      ],
+      "sha256": "d02c10afea46877e431b6439a12423a694955ef0b94f30438aa3685b103a2501"
+    },
+    {
       "rowId": "C12M-PYQ-2026-65-3-1-36a",
       "file": "/figures/c12-maths/applications-of-derivatives/C12M-PYQ-2026-65-3-1-36-case.webp",
       "sourcePdf": "2026/question-papers/65-3-1 R.pdf",
