@@ -407,6 +407,28 @@ describe("§6 — interrupted: final rows stay; 'grade the remaining N' re-submi
     expect(out.results[0]).not.toHaveProperty("index");
   });
 
+  it("MISSING-PAGE-1 (ruling D) — a subset sent with the paper's plan carries the rows already final; the server's merge is the page's", async () => {
+    const err = new GradingJobInterruptedError([row(0, true), interruptedRow(1), interruptedRow(2)] as never, "ws-1");
+    const recordPlan = { v: 1, key: "k".repeat(32), kind: "worksheet", code: "WS-M-RN-01" } as never;
+    script = [() => ({ status: 200, body: { ...FINAL, results: [graded(2, 2), graded(3, 1)] } })];
+    const out = await gradeWorksheet({ ...REQ, recordPlan }, { surface: "worksheet", job: { store: memoryStore(), paperKey: "ws-1", continueFrom: err } });
+    const sent = JSON.parse(posts()[0].body as string) as { recordPlan: { key: string; carry: { total: number; kept: Array<{ index: number; row: Record<string, unknown> }>; remaining: number[] } } };
+    expect(sent.recordPlan.key).toBe("k".repeat(32));
+    expect(sent.recordPlan.carry.total).toBe(3);
+    expect(sent.recordPlan.carry.remaining).toEqual([1, 2]);
+    expect(sent.recordPlan.carry.kept.map((k) => k.index)).toEqual([0]);
+    expect(sent.recordPlan.carry.kept[0].row).not.toHaveProperty("index"); // a row, not a job row
+    // the server merges the subset body into the carry with THE SAME function: identical to what the page shows
+    const { mergeCarriedBody } = await import("../services/planCarry");
+    expect(mergeCarriedBody(sent.recordPlan.carry as never, REQ.worksheetId, { ...FINAL, results: [graded(2, 2), graded(3, 1)] } as never)).toEqual(out);
+  });
+
+  it("MISSING-PAGE-1 — the carried-plan size cap mirrors the plan's own cap", async () => {
+    const { CARRIED_PLAN_MAX_CHARS } = await import("./gradingJobs");
+    const { RECORD_PLAN_MAX_BYTES } = await import("../services/durableRecordPlan");
+    expect(CARRIED_PLAN_MAX_CHARS).toBe(RECORD_PLAN_MAX_BYTES);
+  });
+
   it("N6 — 'grade the remaining' picks questions by INDEX and sends at most one upload per printed number", async () => {
     // Q2 is printed twice (indices 1 and 2); only index 2 was interrupted.
     const dupReq = {

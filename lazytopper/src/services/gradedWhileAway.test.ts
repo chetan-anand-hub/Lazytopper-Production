@@ -277,7 +277,7 @@ describe("(2) MI is fed once for a record the server saved; (3) the notices", ()
     expect(durablePlanWanted(user, job)).toBe(true);
     expect(durablePlanWanted(user, undefined)).toBe(false);
     expect(durablePlanWanted(user, { ...job, resumeOnly: true })).toBe(false);
-    expect(durablePlanWanted(user, { ...job, continueFrom: {} as never })).toBe(false);
+    expect(durablePlanWanted(user, { ...job, continueFrom: {} as never })).toBe(true); // MISSING-PAGE-1 (ruling D): the carried subset
     expect(durablePlanWanted({ uid: "x", isLocalSession: true } as never, job)).toBe(false);
     expect(awayResultHref({ code: "WS-M-RN-03", surface: "worksheet", subject: "maths" })).toBe(
       "/practice/worksheets?subject=Maths&scope=full-subject&review=WS-M-RN-03",

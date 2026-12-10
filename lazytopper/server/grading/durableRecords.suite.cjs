@@ -325,3 +325,33 @@ test('REVIEW N-c · a failure that never reached the durable step is NOT counted
   assert.ok(!h.events.includes('durable_records.skipped_on_error'));
   h.fs.db.runTransaction = realTx;
 });
+
+test('MISSING-PAGE-1 (owner ruling D) · "grade the remaining N" with a carried plan → the account ends with the MERGED paper, not the partial', async () => {
+  const fs = fakeFirestore();
+  fs.docs.set(ATTEMPT, { state: 'pending', claimId: 'c1', expiresAtMs: T0 + 86_400_000 });
+  // what the interrupted first job left in the account: Q3 graded, Q4 "not graded" (a partial)
+  fs.docs.set(RECORD, { id: 'CT-M-RN-02', worksheetId: PAPER.worksheetId, surface: 'chapter-test', status: 'partial', marksAwarded: 2, questionIds: ['bank-3'], miIntake: 'done', miIntakeKey: 'j'.repeat(32) });
+  fs.docs.set(PAYLOAD, { ref: 'ct:CT-M-RN-02', worksheetId: PAPER.worksheetId, surface: 'chapter-test' });
+  const commits = [];
+  const jobs = jobsLib.createGradingJobs({ resolveFirestore: () => ({ db: fs.db }), commitDeferred: (d, g) => commits.push({ deferred: d, graded: g }), now: () => T0 });
+  const carried = { ...PLAN, key: 'm'.repeat(32), carry: { total: 2, kept: [{ index: 0, row: ROW3 }], remaining: [1] } };
+  const subsetBody = JSON.stringify({ ok: true, worksheetId: PAPER.worksheetId, totalQuestions: 1, gradedCount: 1, pendingCount: 0, gradedMarksAwarded: 3, gradedMarksTotal: 3, worksheetTotalMarks: 3, summary: '', results: [ROW4] });
+  const out = await jobs.submit({
+    attempt: { uid: UID, attemptId: JOB_ID, claimId: 'c1' },
+    total: 1,
+    meta: [{ qNumber: 4, totalMarks: 3 }],
+    deferred: { kind: 'paper' },
+    recordPlan: JSON.stringify(carried),
+    run: async () => ({ ok: true }),
+    finish: () => ({ body: subsetBody, graded: 1, model: 'm' }),
+  });
+  assert.equal(out.ok, true);
+  await settle();
+  const rec = fs.docs.get(RECORD);
+  assert.equal(rec.status, 'graded', 'the merged paper replaced the interrupted partial');
+  assert.equal(rec.marksAwarded, 1 + 1 + 3); // objective 1 + the kept Q3 1 + the newly graded Q4 3
+  assert.equal(rec.miIntake, 'pending');
+  assert.equal(rec.miIntakeKey, carried.key);
+  assert.deepEqual(fs.docs.get(PAYLOAD).miIntake.items.map((i) => i.q.qNumber), [3, 4]); // the whole paper's rows (stable ids: a repeat replaces)
+  assert.deepEqual(commits, [{ deferred: { kind: 'paper' }, graded: 1 }]); // CHARGE UNCHANGED: only the subset's graded question, once
+});

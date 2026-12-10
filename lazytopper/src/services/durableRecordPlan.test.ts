@@ -191,7 +191,7 @@ describe("DURABLE-RESULTS-1 — the server's record is the page's record", () =>
 });
 
 describe("DURABLE-RESULTS-1 — when a plan is sent, and when nothing is recorded", () => {
-  it("no plan without a background job, on a resume, or on a 'grade the remaining N' subset", async () => {
+  it("no plan without a background job, or on a resume (a 'grade the remaining N' subset carries one: MISSING-PAGE-1 below)", async () => {
     gradeWorksheetMock.mockResolvedValue(subjectiveBody());
     const base = {
       user: USER, paper: PAPER, code: "CT-M-RN-02", subject: "maths" as const, topicKey: "real-numbers", objective: OBJECTIVE,
@@ -234,6 +234,31 @@ describe("DURABLE-RESULTS-1 — when a plan is sent, and when nothing is recorde
     expect(built.record.writtenGraded).toBe(true);
     expect(built.record.marksAwarded).toBe(1 + 1 + 3); // objective 1 + Q3 1 + Q4 3; Q5 is not in the graded subtotal
     expect(built.payload.response.pendingCount).toBe(1);
+  });
+});
+
+describe("MISSING-PAGE-1 (owner ruling D) — 'grade the remaining N': the account ends with the MERGED paper, never the partial", () => {
+  const plan: RecordPlan = { v: 1, key: "k".repeat(32), kind: "chapter-test", code: "CT-M-RN-02", subject: "maths", topicKey: "real-numbers", paper: PAPER, objective: OBJECTIVE, subjectiveQNumbers: [3, 4, 5] };
+  const full = subjectiveBody();
+  const carry = { total: 3, kept: [{ index: 0, row: full.results[0] }], remaining: [1, 2] };
+  const subset = { ...full, results: full.results.slice(1), totalQuestions: 2 } as WorksheetGradeResponse;
+  it("the carried subset's record is the record of the whole grade (same builders, same MI rows)", () => {
+    const carried = finalizeRecordPlan(JSON.parse(JSON.stringify({ ...plan, carry })), subset, "u1")!;
+    const whole = finalizeRecordPlan(plan, { ...full, summary: "" }, "u1")!;
+    expect(withoutClock(carried.record)).toEqual(withoutClock(whole.record));
+    expect(carried.payload.response).toEqual(whole.payload.response);
+    expect(carried.mi.items).toEqual(whole.mi.items);
+  });
+  it("an interrupted subset still merges: the newly final rows join the kept ones; the rest stay 'not graded'", () => {
+    const rows = [full.results[1], { qNumber: 5, couldNotRead: true, totalMarks: 3, note: "Not graded — the check was interrupted", notGraded: "interrupted" } as never];
+    const built = finalizeRecordPlan({ ...plan, carry }, interruptedBody(PAPER.worksheetId, rows), "u1")!;
+    expect(built.record.status).toBe("partial");
+    expect(built.record.marksAwarded).toBe(1 + 1 + 3); // objective 1 + the kept Q3 + the newly graded Q4
+  });
+  it("a carry that does not fit the plan or the subset records nothing", () => {
+    expect(isRecordPlan({ ...plan, carry: { ...carry, remaining: [1] } })).toBe(false); // an index neither kept nor re-graded
+    expect(isRecordPlan({ ...plan, carry: { ...carry, remaining: [0, 1, 2] } })).toBe(false); // an index both
+    expect(finalizeRecordPlan({ ...plan, carry }, { ...subset, results: subset.results.slice(0, 1) }, "u1")).toBeNull();
   });
 });
 

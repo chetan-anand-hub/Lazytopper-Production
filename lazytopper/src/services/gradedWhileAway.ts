@@ -91,10 +91,11 @@ function writeInFlight(uid: string, list: InFlightGrade[]): void {
   }
 }
 
-/** Should this grade carry a record plan? A signed-in student's FRESH background job only: never a resume (nothing is
- *  sent) and never a "grade the remaining N" subset (its rows are not the whole paper). PURE. */
+/** Should this grade carry a record plan? A signed-in student's background job that SENDS something: never a resume (nothing is
+ *  sent). MISSING-PAGE-1 (owner ruling D): a "grade the remaining N" subset carries it too — the job client adds the rows already
+ *  final (services/planCarry.ts), so the server saves the MERGED paper, never the interrupted partial. PURE. */
 export function durablePlanWanted(user: AuthUser | null | undefined, job: GradingJobOptions | undefined): boolean {
-  return !!cloudUid(user) && !!job && !job.continueFrom && !job.resumeOnly;
+  return !!cloudUid(user) && !!job && !job.resumeOnly;
 }
 
 /** DURABLE-RESULTS-1 (review N-b) — the plan key of the job a page is about to RESUME, read from its job store before the
