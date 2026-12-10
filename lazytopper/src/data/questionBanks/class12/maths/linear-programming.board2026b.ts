@@ -103,4 +103,11 @@ export const C12_MATHS_LINEAR_PROGRAMMING_BOARD2026B: CanonicalQuestion[] = [
     finalAnswer: "Corner points (0, 8), (2, 4), (10, 0)",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/7/2",
   },
+  { id: "C12M-PYQ-2026-65-7-3-24", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "For the following Linear Programming Problem, shade the feasible region on the graph and find the coordinates of its corner points : Minimize Z = 18x + 10y subject to constraints 4x + y ≥ 20, 2x + 3y ≥ 30, x, y ≥ 0.",
+    answer: "Corner points (15, 0), (0, 20), (3, 8)",
+    solutionSteps: ["[1 mark] Draw the lines 4x + y = 20 and 2x + 3y = 30 and shade the unbounded region above both lines in the first quadrant.", "[1 mark] The corner points are (15, 0), (0, 20) and (3, 8)."],
+    finalAnswer: "Corner points (15, 0), (0, 20), (3, 8)",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/7/3",
+  },
 ];

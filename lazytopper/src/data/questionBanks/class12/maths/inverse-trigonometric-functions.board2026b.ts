@@ -118,4 +118,12 @@ export const C12_MATHS_INVERSE_TRIG_BOARD2026B: CanonicalQuestion[] = [
     finalAnswer: "(b) 5π/6",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/7/2",
   },
+  { id: "C12M-PYQ-2026-65-7-3-7", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The value of [tan⁻¹(−1) + cos⁻¹(−1/2) + sin⁻¹(1/2)] is :",
+    options: ["7π/12", "5π/12", "−5π/12", "π/3"],
+    answer: "7π/12",
+    solutionSteps: ["[1 mark] tan⁻¹(−1) = −π/4, cos⁻¹(−1/2) = 2π/3 and sin⁻¹(1/2) = π/6. The sum is (−3π + 8π + 2π)/12 = 7π/12. Correct option: (a)."],
+    finalAnswer: "(a) 7π/12",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/7/3",
+  },
 ];

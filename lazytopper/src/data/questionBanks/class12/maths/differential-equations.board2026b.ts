@@ -141,4 +141,11 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2026B: CanonicalQuestion[] = 
     finalAnswer: "½ log(x² + y²) + tan⁻¹(y/x) = ½ log 2 + π/4",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/7/2",
   },
+  { id: "C12M-PYQ-2026-65-7-3-34", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Linear DEs dy/dx + py = q and dx/dy + px = q", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Solve the differential equation y + d(xy)/dx = x(sin x + log x).",
+    answer: "x²y = −x² cos x + 2x sin x + 2 cos x + (x³/3) log x − x³/9 + C",
+    solutionSteps: ["[1 mark] y + y + x dy/dx = x(sin x + log x).", "[0.5 mark] dy/dx + (2/x) y = sin x + log x, a linear equation.", "[1 mark] I.F. = e^(∫ 2/x dx) = x².", "[1 mark] y x² = ∫ x²(sin x + log x) dx + C.", "[1 mark] ∫ x² sin x dx = −x² cos x + 2x sin x + 2 cos x and ∫ x² log x dx = (x³/3) log x − x³/9.", "[0.5 mark] y x² = −x² cos x + 2x sin x + 2 cos x + (x³/3) log x − x³/9 + C."],
+    finalAnswer: "x²y = −x² cos x + 2x sin x + 2 cos x + (x³/3) log x − x³/9 + C",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/7/3",
+  },
 ];

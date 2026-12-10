@@ -191,4 +191,11 @@ export const C12_MATHS_MATRICES_BOARD2026B: CanonicalQuestion[] = [
     finalAnswer: "x = 4",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/7/2",
   },
+  { id: "C12M-PYQ-2026-65-7-3-21", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Concept, notation, order, equality, types, zero/identity, transpose, symmetric and skew-symmetric", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Find the value of x if A = B, where A = [[6, 3x], [8, −6]] and B = [[6, x² + 2], [8, x² − 5x]].",
+    answer: "x = 2",
+    solutionSteps: ["[1 mark] Equal matrices give 3x = x² + 2 and −6 = x² − 5x.", "[0.5 mark] Subtracting, 3x − 2 = 5x − 6 (from x² = 3x − 2 and x² = 5x − 6).", "[0.5 mark] x = 2, which satisfies both equations."],
+    finalAnswer: "x = 2",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/7/3",
+  },
 ];

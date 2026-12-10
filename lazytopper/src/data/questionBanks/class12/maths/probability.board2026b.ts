@@ -118,4 +118,12 @@ export const C12_MATHS_PROBABILITY_BOARD2026B: CanonicalQuestion[] = [
     finalAnswer: "(a) 1/2",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/7/2",
   },
+  { id: "C12M-PYQ-2026-65-7-3-18", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If P(A) = 0·3, P(B) = 0·7 and P(B/A) = 0·5, then P(A ∪ B) is :",
+    options: ["0·35", "0·85", "0·5", "0·21"],
+    answer: "0·85",
+    solutionSteps: ["[1 mark] P(A ∩ B) = P(B/A)P(A) = 0.5 × 0.3 = 0.15. P(A ∪ B) = 0.3 + 0.7 − 0.15 = 0.85. Correct option: (b)."],
+    finalAnswer: "(b) 0·85",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/7/3",
+  },
 ];
