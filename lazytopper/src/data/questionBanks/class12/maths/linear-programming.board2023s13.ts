@@ -28,4 +28,11 @@ export const C12_MATHS_LINEAR_PROGRAMMING_BOARD2023S13: CanonicalQuestion[] = [
     finalAnswer: "Minimum z = 42000 at (20, 80)",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/3/1",
   },
+  { id: "C12M-PYQ-2023-65-3-2-28", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "C", marks: 3, format: "Short", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Solve the following linear programming problem graphically : Maximize z = 3x + 9y subject to the constraints x + y ≥ 10, x + 3y ≤ 60, x ≤ y, x ≥ 0, y ≥ 0.",
+    answer: "Maximum z = 180, attained at every point of the segment joining (0, 20) and (15, 15)",
+    solutionSteps: ["[2 marks] Draw x + y = 10, x + 3y = 60 and x = y and shade the feasible region: a quadrilateral with corner points A(0, 20), B(0, 10), C(5, 5) and D(15, 15).", "[1 mark] z(A) = 180, z(B) = 90, z(C) = 60, z(D) = 180. The maximum value 180 is attained at A and D, hence at every point of the line segment AD (infinitely many optimal solutions)."],
+    finalAnswer: "Maximum z = 180, attained at every point of the segment joining (0, 20) and (15, 15)",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/3/2",
+  },
 ];

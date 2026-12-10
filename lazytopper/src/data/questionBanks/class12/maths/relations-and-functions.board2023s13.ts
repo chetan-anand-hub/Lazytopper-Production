@@ -21,4 +21,11 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2023S13: CanonicalQuestion[]
     finalAnswer: "f is one-one and onto",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/3/1",
   },
+  { id: "C12M-PYQ-2023-65-3-2-34", classLevel: "12", subject: "Maths", topicKey: "c12-math-relations-and-functions", subtopic: "One-one and onto functions", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Prove that a function f : [0, ∞) → [−5, ∞) defined as f(x) = 4x² + 4x − 5 is both one-one and onto.",
+    answer: "f is one-one and onto",
+    solutionSteps: ["[1 mark] One-one: let x₁, x₂ ∈ [0, ∞) with f(x₁) = f(x₂), so 4x₁² + 4x₁ − 5 = 4x₂² + 4x₂ − 5.", "[1.5 marks] 4(x₁ − x₂)(x₁ + x₂) + 4(x₁ − x₂) = 0, so (x₁ − x₂)(x₁ + x₂ + 1) = 0. Since x₁, x₂ ≥ 0, x₁ + x₂ + 1 > 0, hence x₁ = x₂ and f is one-one.", "[1 mark] Onto: let y ∈ [−5, ∞) and y = 4x² + 4x − 5, i.e. 4x² + 4x − (5 + y) = 0.", "[1.5 marks] x = (−1 + √(6 + y))/2 (the root that is ≥ 0). For y ≥ −5, 6 + y ≥ 1, so x ≥ 0 and f(x) = y. Every y in the codomain has a pre-image, so f is onto."],
+    finalAnswer: "f is one-one and onto",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/3/2",
+  },
 ];

@@ -48,4 +48,11 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2023S13: CanonicalQuesti
     finalAnswer: "(i) Yes, h(t) is a polynomial, hence continuous (ii) t = 13/14 s",
     isCompetencyBased: true, pyqYear: "2023", pyqSet: "65/3/1",
   },
+  { id: "C12M-PYQ-2023-65-3-2-21", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Increasing/decreasing functions", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Consider the statement : \"There exists at least one value of b ∈ ℝ for which f(x) = b/x, b ≠ 0 is strictly increasing in ℝ − {0}.\" State True or False. Justify.",
+    answer: "True",
+    solutionSteps: ["[1 mark] The statement is True.", "[1 mark] f′(x) = −b/x². For b < 0, f′(x) > 0 on (−∞, 0) and (0, ∞), so f is strictly increasing in both these intervals (for example b = −1)."],
+    finalAnswer: "True",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/3/2",
+  },
 ];

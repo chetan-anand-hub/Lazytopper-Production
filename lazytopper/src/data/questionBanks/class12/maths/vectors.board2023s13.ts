@@ -60,4 +60,12 @@ export const C12_MATHS_VECTORS_BOARD2023S13: CanonicalQuestion[] = [
     finalAnswer: "0",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/3/1",
   },
+  { id: "C12M-PYQ-2023-65-3-2-6", classLevel: "12", subject: "Maths", topicKey: "c12-math-vectors", subtopic: "Vectors and scalars, magnitude, direction cosines/ratios of a vector, types of vectors, position vector, components", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The direction cosines of vector BA⃗, where coordinates of A and B are (1, 2, −1) and (3, 4, 0) respectively, are :",
+    options: ["−2, −2, −1", "−2/3, −2/3, −1/3", "2, 2, 1", "2/3, 2/3, 1/3"],
+    answer: "−2/3, −2/3, −1/3",
+    solutionSteps: ["[1 mark] BA⃗ = A − B = (−2, −2, −1) with magnitude 3, so the direction cosines are −2/3, −2/3, −1/3. Correct option: (b)."],
+    finalAnswer: "(b) −2/3, −2/3, −1/3",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/3/2",
+  },
 ];
