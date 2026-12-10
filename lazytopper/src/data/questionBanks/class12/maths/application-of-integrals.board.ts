@@ -14,4 +14,12 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD: CanonicalQuestion[] = [
     finalAnswer: "41/6 square units",
     isCompetencyBased: false, pyqYear: "2019", pyqSet: "65/4/2",
   },
+  { id: "C12M-PYQ-2020-65-3-3-35a", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "D", marks: 5, format: "Long", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Using integration, find the area of the region bounded by the parabola y² = 4ax and its latus rectum.",
+    answer: "8a²/3 square units",
+    solutionSteps: ["[1 mark] The latus rectum is x = a; the parabola is symmetric about the x-axis.", "[1 mark] Required area = 2 ∫_{0}^{a} y dx = 2 ∫_{0}^{a} 2√(a) √x dx.", "[1 mark] ∫ √x dx = (2/3) x^(3/2).", "[1 mark] Area = 4√a · (2/3) a^(3/2) = (8/3) a².", "[1 mark] Hence the area is 8a²/3 square units."],
+    finalAnswer: "8a²/3 square units",
+    isCompetencyBased: false, pyqYear: "2020", pyqSet: "65/3/3",
+    requiresDiagram: true,
+  },
 ];
