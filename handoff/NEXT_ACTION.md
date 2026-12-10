@@ -1,3 +1,19 @@
+## 2026-12-10 (daily; covers IST merges 3 Dec 19:38 to 10 Dec 16:17; written 10 Dec evening IST) - #1971 - #1972 - #1981 to #2011
+
+*(The owner items of every block below stand.)* Trunk at writing: **`9e2df08c`** (`#2011`).
+
+1. **`DURABLE-CI-2` (`[FU-DURABLE-CI-2]`):** Quick Practice and Important Questions cloud-saved records (needs a `quick-practice` plan kind and Important Questions wiring); a server-side per-record guard for the "different photo waits" rule; result-card repair of pre-`#2010` records on any device; the nits listed in the follow-up.
+2. **`C10-FREEZE-1`:** Class 10 freeze tests, in flight on `lane/c10-freeze-1` (owner approved 10 Dec [owner]); then the Class 12 Maths pilot, Phase 1.
+3. **Owner live checks still open [coordinator]:**
+   - Phone download of a new graded PDF: sharpness and the first-download wait.
+   - Full Mock missing-page upload: only the listed questions are graded and "Checks left" drops by one.
+   - Grade with the network cut as the result lands, then reopen: MI counts once.
+   - Lock the phone mid-intake for more than 15 minutes, open the laptop, unlock the phone: MI counts once.
+   - Practice hub default subject.
+   - Answer Checker mixed Maths + History paper charge.
+4. **Standing:** `[FU-CAPACITY-10K]` (scaling plan, deferred but must not be missed; Project doc `claude/CAPACITY_10K_2026-12-09.md`); owner to delete the merged branch `lane/durable-ci-1` (`[FU-LANE-BRANCH-DURABLE-CI-1]`).
+
+
 ## 2026-12-03b (daily, second block; covers IST merges 3 Dec 18:05 to 19:31; written 3 Dec night IST) - #1968 - #1969 - #1970
 
 *(The owner items of every block below stand.)* Trunk at writing: **`a401a4b1`** (`#1970`).

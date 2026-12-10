@@ -1,3 +1,21 @@
+## 2026-12-10 (daily; covers IST merges 3 Dec 19:38 to 10 Dec 16:17; written 10 Dec evening IST) - #1971 - #1972 - #1981 to #2011: DECISIONS AND RULINGS
+
+> **SCOPE.** No D number is minted. **[owner]** rulings (as quoted in PR bodies or by the cofounder); the rest **[coordinator]**.
+
+- [owner] 3 Dec 19:46: "board pass is yes for everything" on the compare tables. Reason: true today, a Board Pass downloads every paper and graded sheet and includes both CBQ books (`#1972`).
+- [owner] 8 Dec 22:35: authorised editing bank rows under `src/data` to correct ledger-held rows. Reason: held rows are still served on Worksheet, Chapter Test, Full Mock and Quick Practice and their steps are sent to the grader as the stored scheme (`#1982`, `#1983`).
+- [owner] 8 Dec 23:07 and 9 Dec 03:12: drop wrong paid-paper questions, correct the garbled proof, build versioning for Test Series and focus sets. Reason: pinned papers are never edited; new buyers get the new version, an old buyer's saved record keeps grading under the old one (`#1985`, `#1986`).
+- [owner] 9 Dec: 1-mark questions score 0 or full; MCQ on the option alone; a right value with only the unit missing on a 1-mark question scores 1; state symbols cost 1/2 only on Science questions worth 2 or more marks. Reason: real CBSE marking (`#1991`).
+- [owner] 9 Dec: not uploaded, blank, revealed or not-found = "Not attempted - 0", never a mistake or weak area; unreadable is never guessed. Reason: Mistake Intelligence must not invent weakness (`#2005`, `#2008`).
+- [owner] 9 Dec 22:41: "I didn't answer this - show the answer" on every multi-question surface, with a confirm that the answer cannot be uploaded afterwards; server first (`#2005`).
+- [owner] 9-10 Dec: one optional "Upload the missing / clearer page" box on every scorecard; every graded result saved to the account; every question shows a model answer (`#2009`, `#2010`, `#2011`).
+- [owner] 9 Dec: graded-sheet PDFs must not degrade readability, speed or ad rank; the old method stays as a fallback (`#2006`, `#2007`). PERF-3 entry budget 171,177 gz is never raised: "free up space first" led to `#1998` (-3,614 B gz) before `#2000` (`#2011` entry 168,611 gz).
+- [owner] 10 Dec: cards show "Weakest: X" and "Not attempted: chapters (marks)", top 3 chapters, never called weak (`#2009`).
+- [owner] 9 Dec: Important Questions: open a saved check as its full scorecard and graded sheet, then "yes but make it good UI" for the by-chapter summary (`#2000`).
+- [owner] 10 Dec: `C10-FREEZE-1` (Class 10 freeze tests) approved, then the Class 12 Maths pilot Phase 1.
+- [coordinator] 10 Dec: `#2011` merged with Quick Practice and Important Questions cloud save split out to `DURABLE-CI-2`. Reason: what shipped was reviewed safe and self-contained, and a green PR left open drifts stale.
+
+
 ## 2026-12-03b (daily, second block; covers IST merges 3 Dec 18:05 to 19:31; written 3 Dec night IST) - #1968 - #1969 - #1970: DECISIONS AND RULINGS
 
 > **SCOPE.** No D number is minted. **[owner]** rulings; the rest **[coordinator]**.

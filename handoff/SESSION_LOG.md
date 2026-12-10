@@ -1,3 +1,13 @@
+## 2026-12-10 (daily; covers IST merges 3 Dec 19:38 to 10 Dec 16:17; written 10 Dec evening IST) - #1971 - #1972 - #1981 to #2011 (trunk `9e2df08c`)
+
+**PROVENANCE.** Merge SHAs, times, titles and file counts [git: REST `pulls/<N>`]. Rulings: the owner's messages of 8-10 Dec as quoted in PR bodies and by the cofounder [owner]. `#2011` review and live check [coordinator].
+
+- Merged: `#1971`, `#1972` (3 Dec); `#1981`-`#1994`, `#1996`-`#2004` (9 Dec IST); `#2005`-`#2011` (10 Dec IST). `#1973`-`#1980` and `#1995` are not pull requests (404).
+- Themes: grader rules (`#1981` fact-check, `#1989` out-of-scope subjects, `#1991` 1-mark 0 or 1 and state symbols); held bank keys and paper versions (`#1982`, `#1983`, `#1985`, `#1986`); My results on every surface (`#1984`, `#1990`, `#1994`, `#1996`, `#2000`, `#2004`); Practice hub and Full Mock (`#1993`, `#1997`, `#1999`); one graded-sheet design and lighter real-text PDFs (`#2003`, `#2006`, `#2007`); reveal-the-answer and not-attempted rules (`#2005`, `#2008`, `#2009`); results saved to the account even if the tab closes (`#2009`, `#2011`); one missing-page box (`#2010`, `#2011`); dependency bumps (`#2001`, `#2002`).
+- `#2011` DURABLE-CI-1 merged 10 Dec 16:17 IST after an independent Opus review (no blocking findings; HOLD only for scope). Live check PASS about 17:50 IST (typed Answer Checker question, tab closed 2 s after submit; Home "still being graded" then "graded - see results"; paper opened, 1.5/2, calculation slip 0.5) [coordinator].
+- Docs PR: `docs/post-pr-2011-daily-2026-12-10` records all of the above. Cofounder merges it after checking CI.
+
+
 ## 2026-12-03b (daily, second block; covers IST merges 3 Dec 18:05 to 19:31; written 3 Dec night IST) - #1968 - #1969 - #1970 (trunk `a401a4b1`)
 
 **PROVENANCE.** Merge SHAs and times [git: REST `pulls/<N>`]. Rulings: the owner's messages of 3 Dec [owner]. Payment data: Razorpay dashboard (owner signed in for the session) + Firestore `payOrders` + GA4 [coordinator]. Reviews: independent Opus agents [coordinator].

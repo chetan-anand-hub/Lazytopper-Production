@@ -24,6 +24,38 @@ The check is cheap and should be standing: for every `[FU-...]` referenced anywh
 
 
 
+## 2026-12-10 (daily; covers IST merges 3 Dec 19:38 to 10 Dec 16:17; written 10 Dec evening IST) - #1971 - #1972 - #1981 to #2011 FOLLOW-UPS
+
+### OPEN - [FU-DURABLE-CI-2] cloud-saved records for Quick Practice and Important Questions, and the `#2011` leftovers
+Split out of `#2011` (DURABLE-CI-1) [coordinator]. (1) Quick Practice and Important Questions cloud-saved records: needs a `quick-practice` plan kind and Important Questions wiring; until then the Quick Practice missing-page upload is not durable. (2) The "different photo waits for the earlier page" guard is per-tab (sessionStorage): a second tab or device can grade and charge two different photos of the same questions; needs a server-side per-record guard. (3) Result-card repair of pre-`#2010` records works only on the device holding the payload. (4) Nits: the comment in `storedNotFoundDisplay.ts` says nothing writes, but display-converted rows are written back when an old paper is later re-graded or revealed (matches the ruling; fix the comment); the record code is minted before a single check.
+
+### OPEN - [FU-ERASURE-TOMBSTONE] a deleted user's token or another device's outbox can re-create documents
+After account erasure, a still-valid token or another device's outbox can write the user's documents again. Needs an erasure tombstone checked by the server writes (`#2009`, `#2011`). Recorded from the cofounder's list [coordinator]; detail beyond this line: not recorded.
+
+### OPEN - [FU-DURABLE-ORPHAN-JOBS] server crash without SIGTERM while the tab is closed leaves no server record
+`#2009` / `#2011` write the record when the job ends or is interrupted by a reader; a hard server crash with no SIGTERM and the tab closed leaves no record.
+
+### OPEN - [FU-DURABLE-SYNC] with background jobs off, the sync fallback has no server record
+The server-written record exists only on the background-job path; the synchronous grading fallback does not write one.
+
+### OPEN - [FU-SCORE-PCT-COUNTONLY] old count-only records show a different attempted line on screen than on the PDF
+Records saved before the honest-percentage change (`#2008` SCORE-PCT-1) that hold counts only render a different "attempted" line on the scorecard than on the graded sheet PDF.
+
+### OPEN - [FU-WRONG-MCQ-COPY] the scorecard reads "Marks lost, reason not recorded" for a wrong MCQ option
+It should read "Wrong option chosen", as the PDF does.
+
+### OPEN - [FU-GRADER-WRONG-SCIENCE-CREDIT] the grader credited wrong science on Q15 of a student's Life Processes worksheet (8 Dec)
+Found from the student's worksheet on 8 Dec; the prompt fix shipped as `#1981` (GRADER-SCIFACT-1). Kept open until the live re-check of the same question on both grading paths is recorded; that check: not recorded.
+
+### OPEN - [FU-BANK-VSA004-KEY-STEPS-MISMATCH] bank row LIFE-NCERT-5-VSA-004 had an answer and steps that disagreed
+From the same worksheet (8 Dec). The row's key said chlorophyll was a raw material while its steps said minerals; corrected in `#1982` (HELD-KEYS-1 Science). Kept open until the owner confirms; the broader held-rows work is class B (337 Science rows) left unchanged by design.
+
+### OPEN - [FU-CAPACITY-10K] scaling plan for about 10,000 students online (deferred, must not be missed)
+Project doc `claude/CAPACITY_10K_2026-12-09.md` (what breaks first and the agreed fix plan). Carry into every handoff until done.
+
+### OPEN - [FU-LANE-BRANCH-DURABLE-CI-1] branch `lane/durable-ci-1` still exists after the merge
+Owner to delete it (the docs builder never deletes branches).
+
 ## 2026-12-03b (daily, second block; covers IST merges 3 Dec 18:05 to 19:31; written 3 Dec night IST) - #1968 - #1969 - #1970
 
 ### OPEN - [FU-PARENT-BESIDE-MEASURE] does the beside-Pay parent hand-off get used and paid?
