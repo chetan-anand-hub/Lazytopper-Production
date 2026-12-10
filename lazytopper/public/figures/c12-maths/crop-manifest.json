@@ -2772,6 +2772,34 @@
         2077
       ],
       "sha256": "5388d82677009b9bac388d4a5a14c8786c7011f7ada0381f86f82393517b4ded"
+    },
+    {
+      "rowId": "C12M-CBSECB-29",
+      "file": "/figures/c12-maths/continuity-and-differentiability/C12M-CBSECB-ch5-cards.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Mathematics_Vol2.pdf",
+      "page": 45,
+      "renderDpi": 200,
+      "cropBox": [
+        175,
+        303,
+        1048,
+        1103
+      ],
+      "sha256": "e752fa798789b401a6654937b9f38c9ef7d65ea35ce909400662fb00c76c56eb"
+    },
+    {
+      "rowId": "C12M-CBSECB-33",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-CBSECB-ch6-angle.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Mathematics_Vol2.pdf",
+      "page": 57,
+      "renderDpi": 200,
+      "cropBox": [
+        175,
+        1259,
+        993,
+        1700
+      ],
+      "sha256": "0055fcb190548be3ac2c929b7610eba149c1393722b698f5bdb26a134e7ad207"
     }
   ]
 }
