@@ -64,4 +64,11 @@ export const C12_MATHS_MATRICES_BOARD: CanonicalQuestion[] = [
     finalAnswer: "A = [[2, −1], [3, 4]]",
     isCompetencyBased: false, pyqYear: "2020", pyqSet: "65/3/3",
   },
+  { id: "C12M-PYQ-2020-65-3-2-22", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Invertible matrices; uniqueness of inverse", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If A = [[1, 0], [−4, 2]] and B⁻¹ = [[3, 1], [5, 2]], then find (AB)⁻¹.",
+    answer: "(AB)⁻¹ = [[5, 1/2], [9, 1]]",
+    solutionSteps: ["[1 mark] |A| = 2 and A⁻¹ = (1/2)[[2, 0], [4, 1]] = [[1, 0], [2, 1/2]].", "[1 mark] (AB)⁻¹ = B⁻¹A⁻¹ = [[3, 1], [5, 2]] [[1, 0], [2, 1/2]] = [[5, 1/2], [9, 1]]."],
+    finalAnswer: "(AB)⁻¹ = [[5, 1/2], [9, 1]]",
+    isCompetencyBased: false, pyqYear: "2020", pyqSet: "65/3/2",
+  },
 ];
