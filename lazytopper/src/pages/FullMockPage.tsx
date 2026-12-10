@@ -19,6 +19,7 @@
 // page renders inside `.lt-ct.lt-fm`; FM_CSS carries only the deltas).
 // ONE responsive component — pure-CSS reflow, 360px verified.
 
+import { notAttemptedNoteFor } from "../lib/notAttemptedLine";
 import { isRevealAnswerDisabled, revealableRows } from "../lib/revealAnswer";
 import { paperSessionSubject, withPaperSubjects } from "../lib/paperSubject";
 import { isAwaitingUploadRow, isRevealedRow } from "../lib/revealAnswerCopy";
@@ -909,6 +910,8 @@ export default function FullMockPage() {
   const [panelPendingOnly, setPanelPendingOnly] = useState(false);
   const [bannerDismissed, setBannerDismissed] = useState(false);
   const [latestWeakLine, setLatestWeakLine] = useState<string | null>(null);
+  // NOT-ATTEMPTED-LINE-1 (owner ruling 10 Dec 2026): the chapters with the most not-attempted marks, on the same card.
+  const [latestNotAttemptedLine, setLatestNotAttemptedLine] = useState<string | null>(null);
   const [latestWeakFor, setLatestWeakFor] = useState<string | null>(null); // REVEAL-SUBJECT-1: the record the line belongs to
 
   // Honest weakest-chapter line for the latest COMPLETED mock — derived from its
@@ -918,6 +921,7 @@ export default function FullMockPage() {
     const latest = mockRecords.find((r) => r.status === "graded");
     if (!latest) {
       setLatestWeakLine(null);
+      setLatestNotAttemptedLine(null);
       setLatestWeakFor(null);
       return undefined;
     }
@@ -937,8 +941,10 @@ export default function FullMockPage() {
         // (a paper whose written part was all revealed showed "Weakest: Trigonometry").
         const worst = biggestMistakeLossRow(lens);
         setLatestWeakLine(worst ? `Weakest: ${worst.label} ·` : null);
+        setLatestNotAttemptedLine(notAttemptedNoteFor(lens, resp));
       } else {
         setLatestWeakLine(null);
+        setLatestNotAttemptedLine(null);
       }
     })();
     return () => {
@@ -2354,6 +2360,7 @@ export default function FullMockPage() {
           defaultSubject={sessionSubject}
           pendingOnly={panelPendingOnly}
           latestWeakLine={latestWeakLine}
+          latestNotAttemptedLine={latestNotAttemptedLine}
           latestWeakFor={latestWeakFor}
           inProgress={
             inProgress

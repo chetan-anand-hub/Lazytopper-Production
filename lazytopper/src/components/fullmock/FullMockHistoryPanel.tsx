@@ -77,6 +77,7 @@ export default function FullMockHistoryPanel({
   pendingOnly = false,
   inProgress,
   latestWeakLine,
+  latestNotAttemptedLine,
   latestWeakFor,
   onResume,
   onOpen,
@@ -94,6 +95,8 @@ export default function FullMockHistoryPanel({
   /** Honest weakest-chapter line for the latest completed mock, derived by the
    *  host from its stored per-question payload; null → silent. */
   latestWeakLine?: string | null;
+  /** NOT-ATTEMPTED-LINE-1 — "Not attempted: Trigonometry (12 marks), Statistics (8)" for the same record as `latestWeakLine`. */
+  latestNotAttemptedLine?: string | null;
   /** REVEAL-SUBJECT-1 — the id of the record `latestWeakLine` was derived from. When given, the line shows on THAT card only
    *  (the subject tabs each have their own "Last completed": a Maths mock's weakest chapter never sits on a Science card). */
   latestWeakFor?: string | null;
@@ -242,6 +245,7 @@ export default function FullMockHistoryPanel({
               const notAllGraded = r.status === "partial" && graded;
               const latest = graded && r.id === latestCompletedId;
               const weakLine = latest && latestWeakLine && (latestWeakFor == null || latestWeakFor === r.id) ? latestWeakLine : null;
+              const naLine = latest && latestNotAttemptedLine && (latestWeakFor == null || latestWeakFor === r.id) ? latestNotAttemptedLine : null;
               const delta = graded ? deltaVsPrevious(r, ordered) : null;
               const cls =
                 "lt-ct__hcard" +
@@ -281,6 +285,11 @@ export default function FullMockHistoryPanel({
                         <div className="lt-ct__vs">
                           {!notAllGraded && weakLine ? <>{weakLine} </> : null}
                           {delta && <b>{delta}</b>}
+                        </div>
+                      ) : null}
+                      {!notAllGraded && naLine ? (
+                        <div className="lt-ct__vs" data-testid="fm-history-not-attempted">
+                          {naLine}
                         </div>
                       ) : null}
                     </>
