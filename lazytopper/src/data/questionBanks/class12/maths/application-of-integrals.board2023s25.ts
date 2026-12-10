@@ -12,4 +12,11 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2023S25: CanonicalQuestion[
     finalAnswer: "π/3 square units",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/1",
   },
+  { id: "C12M-PYQ-2023-65-5-1-23", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Sketch the region bounded by the lines 2x + y = 8, y = 2, y = 4 and the y-axis. Hence, obtain its area using integration.",
+    answer: "5 square units",
+    solutionSteps: ["[1 mark] Correct figure: the region between the y-axis and the line x = (8 − y)/2, for 2 ≤ y ≤ 4.", "[1 mark] Area = ∫_{2}^{4} (8 − y)/2 dy = ½[8y − y²/2]_{2}^{4} = ½(24 − 14) = 5 square units."],
+    finalAnswer: "5 square units",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/1",
+  },
 ];

@@ -34,4 +34,11 @@ export const C12_MATHS_LINEAR_PROGRAMMING_BOARD2023S25: CanonicalQuestion[] = [
     finalAnswer: "Maximum Z = 595 at (140, 50)",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/3",
   },
+  { id: "C12M-PYQ-2023-65-5-1-34", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "D", marks: 5, format: "LA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Solve the following Linear Programming Problem graphically : Maximize P = 70x + 40y subject to 3x + 2y ≤ 9, 3x + y ≤ 9, x ≥ 0, y ≥ 0.",
+    answer: "Maximum P = 210 at (3, 0)",
+    solutionSteps: ["[1 mark] Draw the lines 3x + 2y = 9 and 3x + y = 9.", "[2 marks] Correct graph with the bounded feasible region (shaded) having corner points O(0, 0), B(0, 4.5), C(3, 0).", "[1 mark] P at O = 0, at B = 180, at C = 210.", "[1 mark] Maximum value of P is 210, at x = 3, y = 0."],
+    finalAnswer: "Maximum P = 210 at (3, 0)",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/1",
+  },
 ];

@@ -35,4 +35,11 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2023S25: CanonicalQuestion[] 
     finalAnswer: "y(1 + x²) = (x/2)√(x² + 4) + 2 log|x + √(x² + 4)| + c",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/1",
   },
+  { id: "C12M-PYQ-2023-65-5-1-38", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Variables separable; homogeneous first order first degree", section: "E", marks: 4, format: "Case-Based", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "An equation involving derivatives of the dependent variable with respect to the independent variables is called a differential equation. A differential equation of the form dy/dx = F(x, y) is said to be homogeneous if F(x, y) is a homogeneous function of degree zero, whereas a function F(x, y) is a homogenous function of degree n if F(λx, λy) = λⁿ F(x, y). To solve a homogeneous differential equation of the type dy/dx = F(x, y) = g(y/x), we make the substitution y = vx and then separate the variables. Based on the above, answer the following questions : (I) Show that (x² − y²) dx + 2xy dy = 0 is a differential equation of the type dy/dx = g(y/x). (II) Solve the above equation to find its general solution.",
+    answer: "(I) dy/dx = ((y/x)² − 1)/(2(y/x)) = g(y/x) (II) x² + y² = Cx",
+    solutionSteps: ["[2 marks] (I) dy/dx = (y² − x²)/(2xy) = ((y/x)² − 1)/(2(y/x)), which is of the form g(y/x).", "[2 marks] (II) Put y = vx: v + x dv/dx = (v² − 1)/(2v), so x dv/dx = −(1 + v²)/(2v). Separating and integrating: ∫ 2v/(1 + v²) dv = −∫ dx/x ⟹ log(1 + v²) + log x = log C, i.e. x(1 + y²/x²) = C, so x² + y² = Cx."],
+    finalAnswer: "(I) dy/dx = ((y/x)² − 1)/(2(y/x)) = g(y/x) (II) x² + y² = Cx",
+    isCompetencyBased: true, pyqYear: "2023", pyqSet: "65/5/1",
+  },
 ];
