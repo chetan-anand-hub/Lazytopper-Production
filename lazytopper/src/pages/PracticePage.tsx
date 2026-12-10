@@ -1,7 +1,7 @@
 // src/pages/PracticePage.tsx
 /* eslint-disable react-hooks/exhaustive-deps */
 import { asNotFoundNotAttempted } from "../lib/notFoundNotAttempted";
-import { qpNotAttemptedLine } from "../lib/notAttemptedLine";
+import { QP_NOT_ATTEMPTED_NOTE, qpNotAttemptedLine } from "../lib/notAttemptedLine";
 import { MISSING_PAGE_EARLIER_COPY, MISSING_PAGE_FAILED_COPY, MISSING_PAGE_STILL_COPY, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../lib/missingPage";
 /** QP-MISSING-PAGE-1 — the one-page upload (its own lazy chunk, as on the paper surfaces). */
 const MissingPageDialog = lazy(() => import("../components/results/MissingPageDialog"));
@@ -5422,6 +5422,8 @@ const packTopicKey = useMemo(() => {
   const rows: ScorecardWrongAnswer[] = [];
   for (const r of payload?.response?.results ?? []) {
     if (!isGradedQuestion(r)) continue;
+    // SCORECARD-HONEST-1 R1 - a question left unanswered at Finish is named on the card's Not-attempted line, not listed as a slip.
+    if (r.teacherNote === QP_NOT_ATTEMPTED_NOTE) continue;
     const total = Number(r.totalMarks) || 0;
     if (!(total > 0 && (Number(r.marksAwarded) || 0) < total)) continue;
     const qid = (record.questionIds || [])[r.qNumber - 1];
