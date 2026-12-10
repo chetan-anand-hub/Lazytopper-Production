@@ -22,6 +22,7 @@ import { C12_MATHS_PROBABILITY_PYQ } from "./probability.pyq";
 import { C12_MATHS_RELATIONS_AND_FUNCTIONS_EXEMPLAR } from "./relations-and-functions.exemplar";
 import { C12_MATHS_INVERSE_TRIG_EXEMPLAR } from "./inverse-trigonometric-functions.exemplar";
 import { C12_MATHS_MATRICES_EXEMPLAR } from "./matrices.exemplar";
+import { C12_MATHS_DETERMINANTS_EXEMPLAR } from "./determinants.exemplar";
 
 export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_PYQ,
@@ -41,4 +42,5 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_EXEMPLAR,
   ...C12_MATHS_INVERSE_TRIG_EXEMPLAR,
   ...C12_MATHS_MATRICES_EXEMPLAR,
+  ...C12_MATHS_DETERMINANTS_EXEMPLAR,
 ];
