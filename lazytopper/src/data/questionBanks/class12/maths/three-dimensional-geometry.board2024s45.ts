@@ -1,0 +1,45 @@
+// Class 12 Maths — CBSE board-paper PYQs 2024, question-paper series 4 (65/4/1-3) and series 5 (65/5/1-3), chapter: three-dimensional-geometry
+// C12-BOARD-2024-S45. Source: CBSE Class XII Mathematics (041) official question papers + marking schemes (cbse.gov.in); answers checked against the official marking scheme of the set.
+// Deduped against every existing .pyq.ts / .board*.ts row and across sets; one row per distinct question, first set keeps the id. ncertRef unset. pyqSet = first set in which the question appears.
+
+import type { CanonicalQuestion } from "../../../predictionTypes";
+
+export const C12_MATHS_THREE_D_GEOMETRY_BOARD2024S45: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2024-65-5-1-16", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Direction cosines/ratios of a line joining two points", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The angle which the line x/1 = y/−1 = z/0 makes with the positive direction of Y-axis is :",
+    options: ["5π/6", "3π/4", "5π/4", "7π/4"],
+    answer: "3π/4",
+    solutionSteps: ["[1 mark] Direction ratios (1, −1, 0): cos β = −1/√2, so the angle with the positive Y-axis is 3π/4. Correct option: (b)."],
+    finalAnswer: "(b) 3π/4",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/5/1",
+  },
+  { id: "C12M-PYQ-2024-65-5-1-17", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The Cartesian equation of the line passing through the point (1, −3, 2) and parallel to the line : r⃗ = (2 + λ)î + λĵ + (2λ − 1)k̂ is",
+    options: ["(x − 1)/2 = (y + 3)/0 = (z − 2)/−1", "(x + 1)/1 = (y − 3)/1 = (z + 2)/2", "(x + 1)/2 = (y − 3)/0 = (z + 2)/−1", "(x − 1)/1 = (y + 3)/1 = (z − 2)/2"],
+    answer: "(x − 1)/1 = (y + 3)/1 = (z − 2)/2",
+    solutionSteps: ["[1 mark] The given line is r⃗ = 2î − k̂ + λ(î + ĵ + 2k̂), so its direction ratios are 1, 1, 2. The required line is (x − 1)/1 = (y + 3)/1 = (z − 2)/2. Correct option: (d)."],
+    finalAnswer: "(d) (x − 1)/1 = (y + 3)/1 = (z − 2)/2",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/5/1",
+  },
+  { id: "C12M-PYQ-2024-65-5-1-25", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Find the vector equation of the line passing through the point (2, 3, −5) and making equal angles with the co-ordinate axes.",
+    answer: "r⃗ = 2î + 3ĵ − 5k̂ + λ(î + ĵ + k̂)",
+    solutionSteps: ["[1 mark] Equal angles give l = m = n, and l² + m² + n² = 1 gives 3l² = 1, so the direction cosines are 1/√3, 1/√3, 1/√3 (direction ratios 1, 1, 1).", "[1 mark] The line is r⃗ = 2î + 3ĵ − 5k̂ + λ(î + ĵ + k̂)."],
+    finalAnswer: "r⃗ = 2î + 3ĵ − 5k̂ + λ(î + ĵ + k̂)",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/5/1",
+  },
+  { id: "C12M-PYQ-2024-65-5-1-34a", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Find the co-ordinates of the foot of the perpendicular drawn from the point (2, 3, −8) to the line (4 − x)/2 = y/6 = (1 − z)/3. Also, find the perpendicular distance of the given point from the line.",
+    answer: "Foot (2, 6, −2); distance 3√5 units",
+    solutionSteps: ["[1 mark] Line in standard form: (x − 4)/(−2) = y/6 = (z − 1)/(−3).", "[1 mark] A point on it: B(−2λ + 4, 6λ, −3λ + 1); the d.r.'s of AB (A = (2, 3, −8)) are (−2λ + 2, 6λ − 3, −3λ + 9).", "[1 mark] AB ⟂ line: −2(−2λ + 2) + 6(6λ − 3) − 3(−3λ + 9) = 0, so 49λ = 49 and λ = 1.", "[1 mark] Foot of the perpendicular: B(2, 6, −2).", "[1 mark] Distance AB = √(0 + 9 + 36) = 3√5 units."],
+    finalAnswer: "Foot (2, 6, −2); distance 3√5 units",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/5/1",
+  },
+  { id: "C12M-PYQ-2024-65-5-1-34b", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Find the shortest distance between the lines L₁ & L₂ given below : L₁ : The line passing through (2, −1, 1) and parallel to x/1 = y/1 = z/3. L₂ : r⃗ = î + (2μ + 1)ĵ − (μ + 2)k̂.",
+    answer: "1/√6 units",
+    solutionSteps: ["[1 mark] L₁ : r⃗ = 2î − ĵ + k̂ + λ(î + ĵ + 3k̂).", "[1 mark] L₂ : r⃗ = (î + ĵ − 2k̂) + μ(2ĵ − k̂).", "[1 mark] a⃗₂ − a⃗₁ = −î + 2ĵ − 3k̂ and b⃗₁ × b⃗₂ = −7î + ĵ + 2k̂, |b⃗₁ × b⃗₂| = √54 = 3√6.", "[2 marks] SD = |(a⃗₂ − a⃗₁) · (b⃗₁ × b⃗₂)|/|b⃗₁ × b⃗₂| = |7 + 2 − 6|/(3√6) = 1/√6 units."],
+    finalAnswer: "1/√6 units",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/5/1",
+  },
+];

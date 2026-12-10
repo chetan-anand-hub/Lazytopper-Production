@@ -1,0 +1,46 @@
+// Class 12 Maths — CBSE board-paper PYQs 2024, question-paper series 4 (65/4/1-3) and series 5 (65/5/1-3), chapter: differential-equations
+// C12-BOARD-2024-S45. Source: CBSE Class XII Mathematics (041) official question papers + marking schemes (cbse.gov.in); answers checked against the official marking scheme of the set.
+// Deduped against every existing .pyq.ts / .board*.ts row and across sets; one row per distinct question, first set keeps the id. ncertRef unset. pyqSet = first set in which the question appears.
+
+import type { CanonicalQuestion } from "../../../predictionTypes";
+
+export const C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2024S45: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2024-65-5-1-14", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Definition, order and degree, general and particular solutions", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "The order of the differential equation d⁴y/dx⁴ − sin(d²y/dx²) = 5 is :",
+    options: ["4", "3", "2", "not defined"],
+    answer: "4",
+    solutionSteps: ["[1 mark] The highest order derivative present is d⁴y/dx⁴, so the order is 4 (the degree is not defined). Correct option: (a)."],
+    finalAnswer: "(a) 4",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/5/1",
+  },
+  { id: "C12M-PYQ-2024-65-5-1-29a", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Linear DEs dy/dx + py = q and dx/dy + px = q", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Find the particular solution of the differential equation dy/dx − 2xy = 3x² e^(x²) ; y(0) = 5.",
+    answer: "y = (x³ + 5) e^(x²)",
+    solutionSteps: ["[1 mark] Linear equation with P = −2x, Q = 3x²e^(x²); I.F. = e^(∫−2x dx) = e^(−x²).", "[1 mark] y e^(−x²) = ∫ 3x² dx = x³ + C.", "[1 mark] y(0) = 5 gives C = 5, so y = (x³ + 5) e^(x²)."],
+    finalAnswer: "y = (x³ + 5) e^(x²)",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/5/1",
+  },
+  { id: "C12M-PYQ-2024-65-5-1-29b", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Variables separable; homogeneous first order first degree", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Solve the following differential equation : x² dy + y(x + y) dx = 0",
+    answer: "x²y = k(y + 2x)",
+    solutionSteps: ["[1 mark] dy/dx = −y/x − (y/x)², a homogeneous equation; put y = vx, dy/dx = v + x dv/dx.", "[1 mark] x dv/dx = −2v − v², so ∫ dv/(v(v + 2)) = −∫ dx/x, i.e. (1/2) log |v/(v + 2)| = −log |x| + log C.", "[1 mark] v/(v + 2) = C/x², i.e. y/(y + 2x) = C/x², or x²y = k(y + 2x)."],
+    finalAnswer: "x²y = k(y + 2x)",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/5/1",
+  },
+  { id: "C12M-PYQ-2024-65-5-2-14", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Variables separable; homogeneous first order first degree", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The general solution of the differential equation dy/dx = e^(x+y) is :",
+    options: ["e^x + e^(−y) = c", "e^(−x) + e^(−y) = c", "e^(x+y) = c", "2e^(x+y) = c"],
+    answer: "e^x + e^(−y) = c",
+    solutionSteps: ["[1 mark] Separate variables: e^(−y) dy = e^x dx, so −e^(−y) = e^x + k, i.e. e^x + e^(−y) = c. Correct option: (a)."],
+    finalAnswer: "(a) e^x + e^(−y) = c",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/5/2",
+  },
+  { id: "C12M-PYQ-2024-65-5-3-14", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Definition, order and degree, general and particular solutions", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "The order of the following differential equation d³y/dx³ + x(dy/dx)⁵ = 4 log(d⁴y/dx⁴) is :",
+    options: ["not defined", "3", "4", "5"],
+    answer: "4",
+    solutionSteps: ["[1 mark] The highest order derivative is d⁴y/dx⁴, so the order is 4. Correct option: (c)."],
+    finalAnswer: "(c) 4",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/5/3",
+  },
+];

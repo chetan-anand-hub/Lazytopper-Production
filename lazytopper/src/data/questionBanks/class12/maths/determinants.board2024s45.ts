@@ -1,0 +1,46 @@
+// Class 12 Maths — CBSE board-paper PYQs 2024, question-paper series 4 (65/4/1-3) and series 5 (65/5/1-3), chapter: determinants
+// C12-BOARD-2024-S45. Source: CBSE Class XII Mathematics (041) official question papers + marking schemes (cbse.gov.in); answers checked against the official marking scheme of the set.
+// Deduped against every existing .pyq.ts / .board*.ts row and across sets; one row per distinct question, first set keeps the id. ncertRef unset. pyqSet = first set in which the question appears.
+
+import type { CanonicalQuestion } from "../../../predictionTypes";
+
+export const C12_MATHS_DETERMINANTS_BOARD2024S45: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2024-65-5-1-3", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Determinant up to 3x3, minors, cofactors", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If A is a square matrix of order 3 such that the value of |adj·A| = 8, then the value of |Aᵀ| is :",
+    options: ["√2", "−√2", "8", "2√2"],
+    answer: "2√2",
+    solutionSteps: ["[1 mark] |adj A| = |A|² = 8, so |A| = 2√2 (the value among the options), and |Aᵀ| = |A| = 2√2. Correct option: (d)."],
+    finalAnswer: "(d) 2√2",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/5/1",
+  },
+  { id: "C12M-PYQ-2024-65-5-1-32a", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Consistency of systems; solving 2- or 3-variable systems with unique solution by inverse", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "If A = [[1, 2, −3], [2, 0, −3], [1, 2, 0]], then find A⁻¹ and hence solve the following system of equations : x + 2y − 3z = 1, 2x − 3z = 2, x + 2y = 3",
+    answer: "x = 2, y = 1/2, z = 2/3",
+    solutionSteps: ["[1 mark] |A| = 1(6) − 2(3) − 3(4) = −12 ≠ 0, so A⁻¹ exists.", "[2 marks] Cofactors give adj A = [[6, −6, −6], [−3, 3, −3], [4, 0, −4]].", "[1 mark] A⁻¹ = −(1/12) [[6, −6, −6], [−3, 3, −3], [4, 0, −4]].", "[1 mark] X = A⁻¹B with B = (1, 2, 3)ᵀ gives X = −(1/12)(−24, −6, −8)ᵀ: x = 2, y = 1/2, z = 2/3."],
+    finalAnswer: "x = 2, y = 1/2, z = 2/3",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/5/1",
+  },
+  { id: "C12M-PYQ-2024-65-5-1-32b", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Consistency of systems; solving 2- or 3-variable systems with unique solution by inverse", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Find the product of the matrices [[1, 2, −3], [2, 3, 2], [3, −3, −4]] [[−6, 17, 13], [14, 5, −8], [−15, 9, −1]] and hence solve the system of linear equations : x + 2y − 3z = −4, 2x + 3y + 2z = 2, 3x − 3y − 4z = 11",
+    answer: "x = 3, y = −2, z = 1",
+    solutionSteps: ["[2 marks] The product is [[67, 0, 0], [0, 67, 0], [0, 0, 67]] = 67 I.", "[1 mark] Hence A⁻¹ = (1/67) [[−6, 17, 13], [14, 5, −8], [−15, 9, −1]].", "[2 marks] X = A⁻¹B = (1/67)(201, −134, 67)ᵀ, so x = 3, y = −2, z = 1."],
+    finalAnswer: "x = 3, y = −2, z = 1",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/5/1",
+  },
+  { id: "C12M-PYQ-2024-65-5-2-2", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Determinant up to 3x3, minors, cofactors", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "If A is a square matrix of order 2 and |A| = −2, then value of |5A′| is :",
+    options: ["−50", "−10", "10", "50"],
+    answer: "−50",
+    solutionSteps: ["[1 mark] |kA| = kⁿ|A| for order n, and |A′| = |A|, so |5A′| = 5²(−2) = −50. Correct option: (a)."],
+    finalAnswer: "(a) −50",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/5/2",
+  },
+  { id: "C12M-PYQ-2024-65-5-3-2", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Adjoint and inverse", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "For the matrix A = [[2, −1, 1], [λ, 2, 0], [1, −2, 3]] to be invertible, the value of λ is :",
+    options: ["0", "10", "R − {10}", "R − {−10}"],
+    answer: "R − {−10}",
+    solutionSteps: ["[1 mark] |A| = 2(6 − 0) + 1(3λ − 0) + 1(−2λ − 2) = λ + 10. A is invertible iff |A| ≠ 0, i.e. λ ∈ R − {−10}. Correct option: (d)."],
+    finalAnswer: "(d) R − {−10}",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/5/3",
+  },
+];

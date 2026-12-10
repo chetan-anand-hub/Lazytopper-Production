@@ -1,0 +1,45 @@
+// Class 12 Maths — CBSE board-paper PYQs 2024, question-paper series 4 (65/4/1-3) and series 5 (65/5/1-3), chapter: vectors
+// C12-BOARD-2024-S45. Source: CBSE Class XII Mathematics (041) official question papers + marking schemes (cbse.gov.in); answers checked against the official marking scheme of the set.
+// Deduped against every existing .pyq.ts / .board*.ts row and across sets; one row per distinct question, first set keeps the id. ncertRef unset. pyqSet = first set in which the question appears.
+
+import type { CanonicalQuestion } from "../../../predictionTypes";
+
+export const C12_MATHS_VECTORS_BOARD2024S45: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2024-65-5-1-15", classLevel: "12", subject: "Maths", topicKey: "c12-math-vectors", subtopic: "Addition, scalar multiple, section formula (position vector dividing a segment)", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The position vectors of points P and Q are p⃗ and q⃗ respectively. The point R divides line segment PQ in the ratio 3 : 1 and S is the mid-point of line segment PR. The position vector of S is :",
+    options: ["(p⃗ + 3q⃗)/4", "(p⃗ + 3q⃗)/8", "(5p⃗ + 3q⃗)/4", "(5p⃗ + 3q⃗)/8"],
+    answer: "(5p⃗ + 3q⃗)/8",
+    solutionSteps: ["[1 mark] R = (3q⃗ + p⃗)/4. S is the midpoint of PR: S = (p⃗ + R)/2 = (5p⃗ + 3q⃗)/8. Correct option: (d)."],
+    finalAnswer: "(d) (5p⃗ + 3q⃗)/8",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/5/1",
+  },
+  { id: "C12M-PYQ-2024-65-5-1-20", classLevel: "12", subject: "Maths", topicKey: "c12-math-vectors", subtopic: "Scalar (dot) and vector (cross) products: definition, geometry, properties, applications", section: "A", marks: 1, format: "Assertion-Reasoning", difficulty: "Medium", bloomSkill: "Analysing",
+    questionText: "Assertion (A) : The vectors a⃗ = 6î + 2ĵ − 8k̂, b⃗ = 10î − 2ĵ − 6k̂, c⃗ = 4î − 4ĵ + 2k̂ represent the sides of a right angled triangle. Reason (R) : Three non-zero vectors of which none of two are collinear forms a triangle if their resultant is zero vector or sum of any two vectors is equal to the third.",
+    options: ["Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).", "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).", "Assertion (A) is true and Reason (R) is false.", "Assertion (A) is false and Reason (R) is true."],
+    answer: "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    solutionSteps: ["[1 mark] a⃗ + c⃗ = 10î − 2ĵ − 6k̂ = b⃗ so the vectors form a triangle, and a⃗ · c⃗ = 24 − 8 − 16 = 0 so it is right-angled: A is true. R is also true, but it only explains why a triangle is formed, not why it is right-angled, so it is not the correct explanation. Correct option: (b)."],
+    finalAnswer: "(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    isCompetencyBased: true, pyqYear: "2024", pyqSet: "65/5/1",
+  },
+  { id: "C12M-PYQ-2024-65-5-1-30", classLevel: "12", subject: "Maths", topicKey: "c12-math-vectors", subtopic: "Scalar (dot) and vector (cross) products: definition, geometry, properties, applications", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Find a vector of magnitude 4 units perpendicular to each of the vectors 2î − ĵ + k̂ and î + ĵ − k̂ and hence verify your answer.",
+    answer: "d⃗ = ±(2√2 ĵ + 2√2 k̂)",
+    solutionSteps: ["[1 mark] a⃗ × b⃗ = |î ĵ k̂; 2 −1 1; 1 1 −1| = 3ĵ + 3k̂.", "[1 mark] Unit vector = (3ĵ + 3k̂)/(3√2); a vector of magnitude 4 is d⃗ = ±4(ĵ + k̂)/√2 = ±(2√2 ĵ + 2√2 k̂).", "[1 mark] Verification: |d⃗| = √(8 + 8) = 4, d⃗ · a⃗ = −2√2 + 2√2 = 0 and d⃗ · b⃗ = 2√2 − 2√2 = 0."],
+    finalAnswer: "d⃗ = ±(2√2 ĵ + 2√2 k̂)",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/5/1",
+  },
+  { id: "C12M-PYQ-2024-65-5-2-30", classLevel: "12", subject: "Maths", topicKey: "c12-math-vectors", subtopic: "Scalar (dot) and vector (cross) products: definition, geometry, properties, applications", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Given a⃗ = 2î − ĵ + k̂, b⃗ = 3î − k̂ and c⃗ = 2î + ĵ − 2k̂. Find a vector d⃗ which is perpendicular to both a⃗ and b⃗ and c⃗ · d⃗ = 3.",
+    answer: "d⃗ = 3î + 15ĵ + 9k̂",
+    solutionSteps: ["[1 mark] d⃗ ∥ a⃗ × b⃗ = î + 5ĵ + 3k̂, so d⃗ = λ(î + 5ĵ + 3k̂).", "[1 mark] c⃗ · d⃗ = λ(2 + 5 − 6) = λ = 3.", "[1 mark] d⃗ = 3î + 15ĵ + 9k̂."],
+    finalAnswer: "d⃗ = 3î + 15ĵ + 9k̂",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/5/2",
+  },
+  { id: "C12M-PYQ-2024-65-5-3-30", classLevel: "12", subject: "Maths", topicKey: "c12-math-vectors", subtopic: "Scalar (dot) and vector (cross) products: definition, geometry, properties, applications", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Find the projection of vector (b⃗ + c⃗) on vector a⃗, where a⃗ = 2î + 2ĵ + k̂, b⃗ = î + 3ĵ + k̂ and c⃗ = î + k̂.",
+    answer: "4",
+    solutionSteps: ["[1 mark] b⃗ + c⃗ = 2î + 3ĵ + 2k̂.", "[1 mark] (b⃗ + c⃗) · a⃗ = 4 + 6 + 2 = 12 and |a⃗| = √(4 + 4 + 1) = 3.", "[1 mark] Projection = 12/3 = 4."],
+    finalAnswer: "4",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/5/3",
+  },
+];

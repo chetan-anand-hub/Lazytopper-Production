@@ -2968,6 +2968,48 @@
         1540
       ],
       "sha256": "74bddbe83bb029b8f53e69afa36cb025bc2b66f8edfc733d5ca8d80943ad0756"
+    },
+    {
+      "rowId": "C12M-PYQ-2024-65-5-1-36a",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-PYQ-2024-65-5-1-36-case.webp",
+      "sourcePdf": "2024/question-papers/65_5_1_Mathematics.pdf",
+      "page": 21,
+      "renderDpi": 200,
+      "cropBox": [
+        381,
+        540,
+        1197,
+        1004
+      ],
+      "sha256": "caacaadf92e4d12ed60a817c254a5a55f30915a2d2e1d843db760099942ecf89"
+    },
+    {
+      "rowId": "C12M-PYQ-2024-65-5-1-36b",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-PYQ-2024-65-5-1-36-case.webp",
+      "sourcePdf": "2024/question-papers/65_5_1_Mathematics.pdf",
+      "page": 21,
+      "renderDpi": 200,
+      "cropBox": [
+        381,
+        540,
+        1197,
+        1004
+      ],
+      "sha256": "caacaadf92e4d12ed60a817c254a5a55f30915a2d2e1d843db760099942ecf89"
+    },
+    {
+      "rowId": "C12M-PYQ-2024-65-5-1-37",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-PYQ-2024-65-5-1-37-case.webp",
+      "sourcePdf": "2024/question-papers/65_5_1_Mathematics.pdf",
+      "page": 23,
+      "renderDpi": 200,
+      "cropBox": [
+        206,
+        336,
+        1453,
+        725
+      ],
+      "sha256": "4fdf34bb2f4455076a60a34468a59e20aae5f48231fbc602a20e53d4ddc6263c"
     }
   ]
 }
