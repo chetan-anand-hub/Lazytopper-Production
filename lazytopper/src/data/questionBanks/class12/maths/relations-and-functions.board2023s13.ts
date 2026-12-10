@@ -28,4 +28,11 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2023S13: CanonicalQuestion[]
     finalAnswer: "f is one-one and onto",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/3/2",
   },
+  { id: "C12M-PYQ-2023-65-3-3-33", classLevel: "12", subject: "Maths", topicKey: "c12-math-relations-and-functions", subtopic: "One-one and onto functions", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Check whether a function f : ℝ → [−1/2, 1/2] defined as f(x) = x/(1 + x²) is one-one and onto or not.",
+    answer: "Not one-one; onto",
+    solutionSteps: ["[1 mark] One-one test: let f(x₁) = f(x₂), so x₁/(1 + x₁²) = x₂/(1 + x₂²).", "[1.5 marks] This gives (x₁ − x₂)(1 − x₁x₂) = 0. For x₁ = 2 and x₂ = 1/2 we get f(2) = f(1/2) = 2/5 with x₁ ≠ x₂, so f is not one-one.", "[1 mark] Onto test: let f(x) = y = x/(1 + x²), so yx² − x + y = 0 and x = (1 ± √(1 − 4y²))/(2y) for y ≠ 0.", "[1.5 marks] A real x exists iff 1 − 4y² ≥ 0, i.e. y ∈ [−1/2, 1/2] − {0}; and y = 0 comes from x = 0. So the range is [−1/2, 1/2] = the codomain and f is onto."],
+    finalAnswer: "Not one-one; onto",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/3/3",
+  },
 ];

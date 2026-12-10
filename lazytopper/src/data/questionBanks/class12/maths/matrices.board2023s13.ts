@@ -53,4 +53,12 @@ export const C12_MATHS_MATRICES_BOARD2023S13: CanonicalQuestion[] = [
     finalAnswer: "(b) [[1, 0], [1, 0]]",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/3/2",
   },
+  { id: "C12M-PYQ-2023-65-3-3-10", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Addition, multiplication, scalar multiplication and simple properties", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "A and B are square matrices of same order. If (A + B)² = A² + B², then :",
+    options: ["AB = BA", "AB = −BA", "AB = O", "BA = O"],
+    answer: "AB = −BA",
+    solutionSteps: ["[1 mark] (A + B)² = A² + AB + BA + B². Equating with A² + B² gives AB + BA = O, i.e. AB = −BA. Correct option: (b)."],
+    finalAnswer: "(b) AB = −BA",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/3/3",
+  },
 ];

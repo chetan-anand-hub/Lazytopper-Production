@@ -55,4 +55,11 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2023S13: CanonicalQuesti
     finalAnswer: "True",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/3/2",
   },
+  { id: "C12M-PYQ-2023-65-3-3-24", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Rate of change of quantities", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Find the points on the curve 6y = x³ + 2 at which ordinate is changing 8 times as fast as abscissa.",
+    answer: "(4, 11) and (−4, −31/3)",
+    solutionSteps: ["[1 mark] Differentiating w.r.t. t: 6 dy/dt = 3x² dx/dt. With dy/dt = 8 dx/dt: 48 = 3x², so x² = 16 and x = ±4.", "[1 mark] For x = 4, y = (64 + 2)/6 = 11; for x = −4, y = (−64 + 2)/6 = −31/3. The points are (4, 11) and (−4, −31/3)."],
+    finalAnswer: "(4, 11) and (−4, −31/3)",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/3/3",
+  },
 ];

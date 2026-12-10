@@ -29,4 +29,12 @@ export const C12_MATHS_PROBABILITY_BOARD2023S13: CanonicalQuestion[] = [
     finalAnswer: "1/3",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/3/1",
   },
+  { id: "C12M-PYQ-2023-65-3-3-5", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "X and Y are independent events such that P(X ∩ Ȳ) = 2/5 and P(X) = 3/5. Then P(Y) is equal to :",
+    options: ["2/3", "2/5", "1/3", "1/5"],
+    answer: "1/3",
+    solutionSteps: ["[1 mark] For independent events P(X ∩ Ȳ) = P(X)(1 − P(Y)), so (3/5)(1 − P(Y)) = 2/5, giving 1 − P(Y) = 2/3 and P(Y) = 1/3. Correct option: (c)."],
+    finalAnswer: "(c) 1/3",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/3/3",
+  },
 ];

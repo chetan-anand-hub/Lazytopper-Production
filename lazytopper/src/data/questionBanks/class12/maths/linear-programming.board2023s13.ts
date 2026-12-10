@@ -35,4 +35,11 @@ export const C12_MATHS_LINEAR_PROGRAMMING_BOARD2023S13: CanonicalQuestion[] = [
     finalAnswer: "Maximum z = 180, attained at every point of the segment joining (0, 20) and (15, 15)",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/3/2",
   },
+  { id: "C12M-PYQ-2023-65-3-3-31", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "C", marks: 3, format: "Short", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Solve the following linear programming problem graphically : Minimize z = x + 2y subject to the constraints 2x + y ≥ 3, x + 2y ≥ 6, x ≥ 0, y ≥ 0.",
+    answer: "Minimum z = 6, attained at every point of the segment joining (0, 3) and (6, 0)",
+    solutionSteps: ["[2 marks] Draw 2x + y = 3 and x + 2y = 6 and shade the unbounded feasible region; its corner points are (0, 3) and (6, 0).", "[1 mark] z(0, 3) = 6 and z(6, 0) = 6. The half-plane x + 2y < 6 has no point in common with the feasible region, so the minimum value is 6 at every point of the line segment joining (0, 3) and (6, 0)."],
+    finalAnswer: "Minimum z = 6, attained at every point of the segment joining (0, 3) and (6, 0)",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/3/3",
+  },
 ];

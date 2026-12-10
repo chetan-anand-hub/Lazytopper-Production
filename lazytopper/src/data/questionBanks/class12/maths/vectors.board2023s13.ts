@@ -68,4 +68,12 @@ export const C12_MATHS_VECTORS_BOARD2023S13: CanonicalQuestion[] = [
     finalAnswer: "(b) −2/3, −2/3, −1/3",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/3/2",
   },
+  { id: "C12M-PYQ-2023-65-3-3-1", classLevel: "12", subject: "Maths", topicKey: "c12-math-vectors", subtopic: "Scalar (dot) and vector (cross) products: definition, geometry, properties, applications", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If the angle between the vectors a⃗ and b⃗ is π/4 and |a⃗ × b⃗| = 1, then a⃗ · b⃗ is equal to",
+    options: ["−1", "1", "1/√2", "√2"],
+    answer: "1",
+    solutionSteps: ["[1 mark] |a⃗ × b⃗| = |a⃗||b⃗| sin(π/4) = 1 gives |a⃗||b⃗| = √2, so a⃗ · b⃗ = |a⃗||b⃗| cos(π/4) = √2 · (1/√2) = 1. Correct option: (b)."],
+    finalAnswer: "(b) 1",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/3/3",
+  },
 ];
