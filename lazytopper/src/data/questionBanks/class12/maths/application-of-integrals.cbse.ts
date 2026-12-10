@@ -37,4 +37,12 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_CBSE: CanonicalQuestion[] = [
     requiresDiagram: true, diagramDescription: "Ellipse centred at the origin crossing the axes at ±9 and ±6. The upper-right and lower-left quarters of the ellipse are shaded, and so are the triangles formed by the axes with the chords from (−9, 0) to (0, 6) and from (9, 0) to (0, −6); the two small segments between those chords and the ellipse are left unshaded.",
     isCompetencyBased: false,
   },
+  { id: "C12M-CBSEQB-79", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The bridge connects two hills 100 feet apart. The arch on the bridge is in a parabolic form. The highest point on the bridge is 10 feet above the road at the middle of the bridge, as seen in the figure. Take the highest point of the arch as the origin with the y-axis pointing upward. Question: The equation of the parabola designed on the bridge is",
+    options: ["x² = 250y", "x² = −250y", "y² = 250x", "y² = 250y"],
+    answer: "x² = −250y",
+    solutionSteps: ["[1 mark] The parabola has vertex at the origin and opens downward through (±50, −10): x² = −4ay with 2500 = 10 · 4a, i.e. x² = −250y."],
+    finalAnswer: "(B) x² = −250y",
+    isCompetencyBased: true,
+  },
 ];
