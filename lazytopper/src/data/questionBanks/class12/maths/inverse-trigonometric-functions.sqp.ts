@@ -139,4 +139,11 @@ export const C12_MATHS_INVERSE_TRIG_SQP: CanonicalQuestion[] = [
     finalAnswer: "(C) −π/2 < y < π/2",
     isCompetencyBased: false,
   },
+  { id: "C12M-SQP-2020-21-19", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Express tan⁻¹(cos x/(1 − sin x)), −3π/2 < x < π/2 in the simplest form.",
+    answer: "π/4 + x/2",
+    solutionSteps: ["[1 mark] cos x/(1 − sin x) = sin(π/2 − x)/(1 − cos(π/2 − x)) = 2 sin(π/4 − x/2) cos(π/4 − x/2)/(2 sin²(π/4 − x/2)) = cot(π/4 − x/2).", "[1 mark] tan⁻¹[cot(π/4 − x/2)] = tan⁻¹[tan(π/4 + x/2)] = π/4 + x/2, since π/4 + x/2 lies in (−π/2, π/2) for the given range of x."],
+    finalAnswer: "π/4 + x/2",
+    isCompetencyBased: false,
+  },
 ];

@@ -157,4 +157,11 @@ export const C12_MATHS_THREE_D_GEOMETRY_SQP: CanonicalQuestion[] = [
     finalAnswer: "1/(3√2), 1/(3√2), 4/(3√2)",
     isCompetencyBased: false,
   },
+  { id: "C12M-SQP-2020-21-37a", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Find the shortest distance between the lines r⃗ = 3î + 2ĵ − 4k̂ + λ(î + 2ĵ + 2k̂) and r⃗ = 5î − 2ĵ + μ(3î + 2ĵ + 6k̂). If the lines intersect find their point of intersection.",
+    answer: "Shortest distance 0 (the lines intersect); point of intersection (−1, −6, −12)",
+    solutionSteps: ["[1 mark] a⃗₂ − a⃗₁ = 2î − 4ĵ + 4k̂, and the direction vectors are b⃗₁ = î + 2ĵ + 2k̂ and b⃗₂ = 3î + 2ĵ + 6k̂.", "[1 mark] b⃗₁ × b⃗₂ = 8î − 4k̂.", "[1 mark] (b⃗₁ × b⃗₂) · (a⃗₂ − a⃗₁) = 16 − 16 = 0, so the shortest distance is 0 and the lines intersect.", "[1 mark] Equating the position vectors: 3 + λ = 5 + 3μ, 2 + 2λ = −2 + 2μ, −4 + 2λ = 6μ.", "[1 mark] The first two give μ = −2 and λ = −4, which satisfy the third; the point of intersection is (−1, −6, −12)."],
+    finalAnswer: "Shortest distance 0 (the lines intersect); point of intersection (−1, −6, −12)",
+    isCompetencyBased: true,
+  },
 ];

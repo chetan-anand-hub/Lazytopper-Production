@@ -211,4 +211,11 @@ export const C12_MATHS_VECTORS_SQP: CanonicalQuestion[] = [
     finalAnswer: "b⃗ = c⃗",
     isCompetencyBased: false,
   },
+  { id: "C12M-SQP-2020-21-26", classLevel: "12", subject: "Maths", topicKey: "c12-math-vectors", subtopic: "Scalar (dot) and vector (cross) products: definition, geometry, properties, applications", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Find the area of the parallelogram whose one side and a diagonal are represented by coinitial vectors î − ĵ + k̂ and 4î + 5k̂ respectively.",
+    answer: "√42 square units",
+    solutionSteps: ["[1 mark] With a⃗ = î − ĵ + k̂ and d⃗ = 4î + 5k̂, the adjacent side is b⃗ = d⃗ − a⃗ = 3î + ĵ + 4k̂.", "[1 mark] a⃗ × b⃗ = −5î − ĵ + 4k̂, so the area = |a⃗ × b⃗| = √(25 + 1 + 16) = √42 square units."],
+    finalAnswer: "√42 square units",
+    isCompetencyBased: false,
+  },
 ];

@@ -149,4 +149,11 @@ export const C12_MATHS_MATRICES_SQP: CanonicalQuestion[] = [
     finalAnswer: "(C) 3 − α² − βγ = 0",
     isCompetencyBased: false,
   },
+  { id: "C12M-SQP-2020-21-20b", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Invertible matrices; uniqueness of inverse", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If A = [[3, 1], [−1, 2]], show that A² − 5A + 7I = O. Hence find A⁻¹.",
+    answer: "A⁻¹ = (1/7)[[2, −1], [1, 3]]",
+    solutionSteps: ["[1 mark] A² = [[8, 5], [−5, 3]], 5A = [[15, 5], [−5, 10]] and 7I = [[7, 0], [0, 7]], so A² − 5A + 7I = [[0, 0], [0, 0]] = O.", "[1 mark] Multiplying by A⁻¹: A − 5I + 7A⁻¹ = O, so 7A⁻¹ = 5I − A = [[2, −1], [1, 3]] and A⁻¹ = (1/7)[[2, −1], [1, 3]]."],
+    finalAnswer: "A⁻¹ = (1/7)[[2, −1], [1, 3]]",
+    isCompetencyBased: false,
+  },
 ];

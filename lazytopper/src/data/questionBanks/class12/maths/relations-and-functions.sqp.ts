@@ -139,4 +139,11 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_SQP: CanonicalQuestion[] = [
     finalAnswer: "(B) Injective function",
     isCompetencyBased: false,
   },
+  { id: "C12M-SQP-2020-21-29", classLevel: "12", subject: "Maths", topicKey: "c12-math-relations-and-functions", subtopic: "Types of relations: reflexive, symmetric, transitive, equivalence", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Check whether the relation R in the set Z of integers defined as R = {(a, b) : a + b is \"divisible by 2\"} is reflexive, symmetric or transitive. Write the equivalence class containing 0, i.e. [0].",
+    answer: "R is reflexive, symmetric and transitive; [0] = {…, −4, −2, 0, 2, 4, …}",
+    solutionSteps: ["[1 mark] Reflexive: a + a = 2a is even, so (a, a) ∈ R for all a ∈ Z.", "[1 mark] Symmetric: a + b = 2λ ⟹ b + a = 2λ, so (a, b) ∈ R ⟹ (b, a) ∈ R. Transitive: a + b = 2λ and b + c = 2μ give a + c = 2(λ + μ − b), so (a, c) ∈ R.", "[1 mark] [0] = {x ∈ Z : x + 0 is even} = {…, −4, −2, 0, 2, 4, …}, the set of all even integers."],
+    finalAnswer: "R is reflexive, symmetric and transitive; [0] = {…, −4, −2, 0, 2, 4, …}",
+    isCompetencyBased: false,
+  },
 ];

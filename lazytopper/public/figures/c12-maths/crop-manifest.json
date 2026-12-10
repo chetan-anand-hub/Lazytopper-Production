@@ -924,6 +924,146 @@
         333
       ],
       "sha256": "09815dd7fc9e3f477a66a96d29214e483bf9234d21c3ae749c6371eae46929d1"
+    },
+    {
+      "rowId": "C12M-SQP-2020-21-17i",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2020-21-17-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2020-21/Maths-SQP.pdf",
+      "page": 3,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        225,
+        99
+      ],
+      "sha256": "5922e53fc91e11f702ebbd4f379a259db16765eac3e82cd268143ec2dd9995c6"
+    },
+    {
+      "rowId": "C12M-SQP-2020-21-17ii",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2020-21-17-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2020-21/Maths-SQP.pdf",
+      "page": 3,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        225,
+        99
+      ],
+      "sha256": "5922e53fc91e11f702ebbd4f379a259db16765eac3e82cd268143ec2dd9995c6"
+    },
+    {
+      "rowId": "C12M-SQP-2020-21-17iii",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2020-21-17-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2020-21/Maths-SQP.pdf",
+      "page": 3,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        225,
+        99
+      ],
+      "sha256": "5922e53fc91e11f702ebbd4f379a259db16765eac3e82cd268143ec2dd9995c6"
+    },
+    {
+      "rowId": "C12M-SQP-2020-21-17iv",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2020-21-17-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2020-21/Maths-SQP.pdf",
+      "page": 3,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        225,
+        99
+      ],
+      "sha256": "5922e53fc91e11f702ebbd4f379a259db16765eac3e82cd268143ec2dd9995c6"
+    },
+    {
+      "rowId": "C12M-SQP-2020-21-18i",
+      "file": "/figures/c12-maths/probability/C12M-SQP-2020-21-18-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2020-21/Maths-SQP.pdf",
+      "page": 5,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        630,
+        378
+      ],
+      "sha256": "3b5a8302ab94f790b3bd6dc39444d287ecf0e37f7671c3857e02d7241107312e"
+    },
+    {
+      "rowId": "C12M-SQP-2020-21-18ii",
+      "file": "/figures/c12-maths/probability/C12M-SQP-2020-21-18-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2020-21/Maths-SQP.pdf",
+      "page": 5,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        630,
+        378
+      ],
+      "sha256": "3b5a8302ab94f790b3bd6dc39444d287ecf0e37f7671c3857e02d7241107312e"
+    },
+    {
+      "rowId": "C12M-SQP-2020-21-18iii",
+      "file": "/figures/c12-maths/probability/C12M-SQP-2020-21-18-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2020-21/Maths-SQP.pdf",
+      "page": 5,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        630,
+        378
+      ],
+      "sha256": "3b5a8302ab94f790b3bd6dc39444d287ecf0e37f7671c3857e02d7241107312e"
+    },
+    {
+      "rowId": "C12M-SQP-2020-21-18iv",
+      "file": "/figures/c12-maths/probability/C12M-SQP-2020-21-18-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2020-21/Maths-SQP.pdf",
+      "page": 5,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        630,
+        378
+      ],
+      "sha256": "3b5a8302ab94f790b3bd6dc39444d287ecf0e37f7671c3857e02d7241107312e"
+    },
+    {
+      "rowId": "C12M-SQP-2020-21-18v",
+      "file": "/figures/c12-maths/probability/C12M-SQP-2020-21-18-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2020-21/Maths-SQP.pdf",
+      "page": 5,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        630,
+        378
+      ],
+      "sha256": "3b5a8302ab94f790b3bd6dc39444d287ecf0e37f7671c3857e02d7241107312e"
+    },
+    {
+      "rowId": "C12M-SQP-2020-21-38b",
+      "file": "/figures/c12-maths/linear-programming/C12M-SQP-2020-21-38b.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2020-21/Maths-SQP.pdf",
+      "page": 9,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        369,
+        390
+      ],
+      "sha256": "6429d6a11749f08aa82f0dbfbf71b90243f70c91c219cfb1813a90e883d58eb6"
     }
   ]
 }

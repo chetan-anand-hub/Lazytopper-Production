@@ -168,4 +168,12 @@ export const C12_MATHS_LINEAR_PROGRAMMING_SQP: CanonicalQuestion[] = [
     finalAnswer: "(B) is bounded in the first quadrant",
     isCompetencyBased: false,
   },
+  { id: "C12M-SQP-2020-21-38b", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "The corner points of the feasible region determined by the system of linear constraints are O(0, 0), A(0, 8), B(4, 10), C(6, 8), D(6, 5) and E(4, 0) as shown in the figure. (i) Let Z = 3x − 4y be the objective function. Find the maximum and minimum value of Z and also the corresponding points at which the maximum and minimum value occurs. (ii) Let Z = px + qy, where p, q > 0 be the objective function. Find the condition on p and q so that the maximum value of Z occurs at B(4, 10) and C(6, 8). Also mention the number of optimal solutions in this case.",
+    answer: "(i) Maximum Z = 12 at E(4, 0); minimum Z = −32 at A(0, 8) (ii) p = q; infinitely many optimal solutions",
+    solutionSteps: ["[2 marks] (i) Z(O) = 0, Z(A) = −32, Z(B) = −28, Z(C) = −14, Z(D) = −2 and Z(E) = 12.", "[1 mark] The maximum value of Z is 12 at E(4, 0) and the minimum value is −32 at A(0, 8).", "[1 mark] (ii) Z is maximum at both B and C, so 4p + 10q = 6p + 8q, i.e. 2q = 2p and p = q.", "[1 mark] The maximum then occurs at B, C and every point of the segment BC, so the number of optimal solutions is infinite."],
+    finalAnswer: "(i) Maximum Z = 12 at E(4, 0); minimum Z = −32 at A(0, 8) (ii) p = q; infinitely many optimal solutions",
+    requiresDiagram: true, diagramDescription: "Shaded feasible region in the first quadrant with corner points O(0, 0), A(0, 8), B(4, 10), C(6, 8), D(6, 5) and E(4, 0).",
+    isCompetencyBased: true,
+  },
 ];
