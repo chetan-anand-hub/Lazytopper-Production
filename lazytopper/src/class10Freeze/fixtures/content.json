@@ -1,0 +1,194 @@
+{
+  "_recipe": "length=canonicalQuestionBank.length; perTopicKey={topicKey:count} keys default-sorted; sortedIdsSha256=sha256 hex of JSON.stringify(canonicalQuestionBank.map(q=>q.id).sort()); boardChapterKeys=[...BOARD_CHAPTER_KEYS]; desktopTopics=allDesktopTopics().map(t=>({slug,subject,weight})). Written as JSON.stringify(obj,null,2)+newline.",
+  "_updateRule": "May change ONLY in a PR whose title contains C10-FREEZE-UPDATE and whose body states the owner approved that Class 10 change.",
+  "length": 10171,
+  "perTopicKey": {
+    "acids-bases-and-salts": 539,
+    "areas-related-to-circles": 291,
+    "arithmetic-progression": 435,
+    "carbon-and-its-compounds": 358,
+    "chemical-reactions-and-equations": 496,
+    "circles": 305,
+    "control-and-coordination": 355,
+    "coordinate-geometry": 356,
+    "electricity": 372,
+    "heredity": 298,
+    "how-do-organisms-reproduce": 497,
+    "human-eye-and-colourful-world": 304,
+    "life-processes": 566,
+    "light-reflection-and-refraction": 771,
+    "magnetic-effects-of-electric-current": 264,
+    "metals-and-non-metals": 504,
+    "our-environment": 358,
+    "pair-of-linear-equations": 416,
+    "polynomials": 329,
+    "probability": 314,
+    "quadratic-equations": 401,
+    "real-numbers": 311,
+    "statistics": 287,
+    "surface-areas-and-volumes": 266,
+    "triangles": 384,
+    "trigonometry": 394
+  },
+  "sortedIdsSha256": "99159c40313902c061fdb1524f620ba0fe71dd9477067f240e62a800b79989fc",
+  "boardChapterKeys": [
+    "real-numbers",
+    "polynomials",
+    "pair-of-linear-equations",
+    "quadratic-equations",
+    "arithmetic-progression",
+    "coordinate-geometry",
+    "triangles",
+    "circles",
+    "trigonometry",
+    "areas-related-to-circles",
+    "surface-areas-and-volumes",
+    "statistics",
+    "probability",
+    "chemical-reactions-and-equations",
+    "acids-bases-and-salts",
+    "metals-and-non-metals",
+    "carbon-and-its-compounds",
+    "life-processes",
+    "control-and-coordination",
+    "how-do-organisms-reproduce",
+    "heredity",
+    "light-reflection-and-refraction",
+    "human-eye-and-colourful-world",
+    "electricity",
+    "magnetic-effects-of-electric-current",
+    "our-environment"
+  ],
+  "desktopTopics": [
+    {
+      "slug": "real-numbers",
+      "subject": "Maths",
+      "weight": 6
+    },
+    {
+      "slug": "polynomials",
+      "subject": "Maths",
+      "weight": 5
+    },
+    {
+      "slug": "pair-of-linear-equations",
+      "subject": "Maths",
+      "weight": 5
+    },
+    {
+      "slug": "quadratic-equations",
+      "subject": "Maths",
+      "weight": 5
+    },
+    {
+      "slug": "arithmetic-progression",
+      "subject": "Maths",
+      "weight": 5
+    },
+    {
+      "slug": "triangles",
+      "subject": "Maths",
+      "weight": 8
+    },
+    {
+      "slug": "coordinate-geometry",
+      "subject": "Maths",
+      "weight": 6
+    },
+    {
+      "slug": "trigonometry",
+      "subject": "Maths",
+      "weight": 12
+    },
+    {
+      "slug": "circles",
+      "subject": "Maths",
+      "weight": 7
+    },
+    {
+      "slug": "areas-related-to-circles",
+      "subject": "Maths",
+      "weight": 4
+    },
+    {
+      "slug": "surface-areas-and-volumes",
+      "subject": "Maths",
+      "weight": 6
+    },
+    {
+      "slug": "statistics",
+      "subject": "Maths",
+      "weight": 6
+    },
+    {
+      "slug": "probability",
+      "subject": "Maths",
+      "weight": 5
+    },
+    {
+      "slug": "chemical-reactions-and-equations",
+      "subject": "Science",
+      "weight": 6
+    },
+    {
+      "slug": "acids-bases-and-salts",
+      "subject": "Science",
+      "weight": 6
+    },
+    {
+      "slug": "metals-and-non-metals",
+      "subject": "Science",
+      "weight": 6
+    },
+    {
+      "slug": "carbon-and-its-compounds",
+      "subject": "Science",
+      "weight": 7
+    },
+    {
+      "slug": "light-reflection-and-refraction",
+      "subject": "Science",
+      "weight": 7
+    },
+    {
+      "slug": "human-eye-and-colourful-world",
+      "subject": "Science",
+      "weight": 5
+    },
+    {
+      "slug": "electricity",
+      "subject": "Science",
+      "weight": 7
+    },
+    {
+      "slug": "magnetic-effects-of-electric-current",
+      "subject": "Science",
+      "weight": 6
+    },
+    {
+      "slug": "life-processes",
+      "subject": "Science",
+      "weight": 8
+    },
+    {
+      "slug": "control-and-coordination",
+      "subject": "Science",
+      "weight": 6
+    },
+    {
+      "slug": "how-do-organisms-reproduce",
+      "subject": "Science",
+      "weight": 6
+    },
+    {
+      "slug": "heredity",
+      "subject": "Science",
+      "weight": 5
+    },
+    {
+      "slug": "our-environment",
+      "subject": "Science",
+      "weight": 5
+    }
+  ]
+}
