@@ -238,4 +238,11 @@ export const C12_MATHS_PROBABILITY_BOARD: CanonicalQuestion[] = [
     finalAnswer: "(b) 3/5",
     isCompetencyBased: false, pyqYear: "2020", pyqSet: "65/5/2",
   },
+  { id: "C12M-PYQ-2024-65-S-1-31", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Total probability and Bayes' theorem", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "It is known that 20% of the students in a school have above 90% attendance and 80% of the students are irregular. Past year results show that 80% of students who have above 90% attendance and 20% of irregular students get 'A' grade in their annual examination. At the end of a year, a student is chosen at random from the school and is found to have an 'A' grade. What is the probability that the student is irregular?",
+    answer: "1/2",
+    solutionSteps: ["[1 mark] Let E₁ be 'above 90% attendance', E₂ be 'irregular' and A be 'gets A grade'. P(E₁) = 0.2, P(E₂) = 0.8.", "[1 mark] P(A|E₁) = 0.8 and P(A|E₂) = 0.2.", "[1 mark] P(E₂|A) = (0.8)(0.2)/[(0.2)(0.8) + (0.8)(0.2)] = 0.16/0.32 = 1/2."],
+    finalAnswer: "1/2",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/1",
+  },
 ];

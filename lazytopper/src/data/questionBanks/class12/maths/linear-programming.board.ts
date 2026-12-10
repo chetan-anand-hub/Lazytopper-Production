@@ -101,4 +101,11 @@ export const C12_MATHS_LINEAR_PROGRAMMING_BOARD: CanonicalQuestion[] = [
     finalAnswer: "8 souvenirs of type A and 20 of type B; maximum profit ₹ 3200",
     isCompetencyBased: false, pyqYear: "2020", pyqSet: "65/5/1",
   },
+  { id: "C12M-PYQ-2024-65-S-1-35", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "D", marks: 5, format: "Long", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Solve the following linear programming problem graphically : Minimise Z = 6x + 7y subject to the constraints x + 2y ≥ 240, 3x + 4y ≤ 620, 2x + y ≥ 180, x, y ≥ 0.",
+    answer: "Minimum value of Z is 940 at (40, 100)",
+    solutionSteps: ["[1 mark] Draw the lines x + 2y = 240, 3x + 4y = 620 and 2x + y = 180 and shade the feasible region of the constraints.", "[1 mark] The feasible region is the bounded triangle whose vertices are the pairwise intersections of the three lines.", "[1 mark] x + 2y = 240 and 2x + y = 180 meet at (40, 100); 2x + y = 180 and 3x + 4y = 620 meet at (20, 140); x + 2y = 240 and 3x + 4y = 620 meet at (140, 50).", "[1 mark] Z(40, 100) = 240 + 700 = 940, Z(20, 140) = 120 + 980 = 1100, Z(140, 50) = 840 + 350 = 1190.", "[1 mark] The region is bounded, so the minimum value of Z is 940, attained at (40, 100)."],
+    finalAnswer: "Minimum value of Z = 940 at (40, 100)",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/1",
+  },
 ];
