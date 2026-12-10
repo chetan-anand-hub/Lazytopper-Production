@@ -189,3 +189,12 @@ export function interruptedBody(worksheetId: string, results: WorksheetQuestionG
 export function planWorksheetId(plan: RecordPlan): string {
   return plan.kind === "worksheet" ? plan.worksheet.worksheetId : plan.paper.worksheetId;
 }
+
+/** The plan to send, or undefined when it is too large to send (the page then saves the record itself, as before). PURE. */
+export function planIfFits<P extends RecordPlan>(plan: P): P | undefined {
+  try {
+    return JSON.stringify(plan).length <= RECORD_PLAN_MAX_BYTES ? plan : undefined;
+  } catch {
+    return undefined;
+  }
+}

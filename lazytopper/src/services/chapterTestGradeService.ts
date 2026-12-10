@@ -44,6 +44,8 @@ import { scoreObjective } from "../lib/objectiveScoring";
 import { applyReveal, bankModelOf, revealPick } from "../lib/revealAnswer";
 import { REVEAL_FAILED_COPY } from "../lib/revealAnswerCopy";
 import { chapterTestFinalResponse } from "./paperGradeResponse";
+import { planIfFits } from "./durableRecordPlan";
+import { durablePlanWanted, noteGradeSaved, noteGradeSent } from "./gradedWhileAway";
 import { recordRevealOnServer } from "./revealAnswerClient";
 import { adoptBankMark } from "./markOnPhoto";
 import { conceptForBankQuestionId } from "./mistakeConcept";
@@ -303,6 +305,12 @@ export async function gradeChapterTestUpload(args: {
     if (out) miOutcomes.push(out);
   };
 
+  // DURABLE-RESULTS-1: a fresh background grade carries the record plan, so the server saves this test into the student's
+  // account when it finishes, even if this page is closed by then (never on a "grade the remaining N" subset or a resume).
+  const recordPlan = durablePlanWanted(user, args.job)
+    ? planIfFits({ v: 1 as const, kind: "chapter-test" as const, code, subject, topicKey, paper, objective, subjectiveQNumbers: subjectiveQuestions.map((q) => q.qNumber) })
+    : undefined;
+  if (recordPlan) noteGradeSent(user, { code, surface: "chapter-test", title: paper.name ?? paper.title, subject, topicKey });
   let subjectiveResponse: WorksheetGradeResponse;
   try {
     subjectiveResponse = await gradeWorksheet({
@@ -311,6 +319,7 @@ export async function gradeChapterTestUpload(args: {
     questions: subjectiveQuestions.map(chapterTestQuestionInput),
     imageBase64: upload.imageBase64,
     imageMimeType: upload.imageMimeType,
+    ...(recordPlan ? { recordPlan } : {}),
   }, { surface: "chapter-test", paperKey: paper.worksheetId, ...(args.onStage ? { onStage: args.onStage } : {}), ...(args.job ? { job: args.job } : {}) });
   } catch (err) {
     // J2b (D30-2) — an interrupted background grade: its FINAL graded rows are recorded now,
@@ -359,6 +368,7 @@ export async function gradeChapterTestUpload(args: {
       const record = buildChapterTestSessionRecord({ paper, code, subject, topicKey, response, uid });
       const written = await writeFullRecord(user, uid, record, paper.worksheetId, response);
       savedCode = written.code;
+      noteGradeSaved(user, code);
     }
   } catch (error) {
     console.warn("[chapterTestGradeService] full record write failed", error);

@@ -1153,6 +1153,8 @@ export async function gradeWorksheet(req: {
   imageBase64?: string;
   imageMimeType?: string;
   uploads?: WorksheetGradeUpload[];
+  /** DURABLE-RESULTS-1 — sent only with a background job (opts.job): the server saves the paper when the job ends. */
+  recordPlan?: import("../services/durableRecordPlan").RecordPlan;
 }, opts?: PaidCallOptions): Promise<WorksheetGradeResponse> {
   const identity = opts?.freeCheck ? await freeCheckJsonHeaders() : await paidJsonHeaders();
   // FAIR-USE-2 (F3): a paper (surface + paperKey) carries its server-issued pass. No pass

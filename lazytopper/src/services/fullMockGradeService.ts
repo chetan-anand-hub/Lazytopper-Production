@@ -67,6 +67,8 @@ export function fullMockQuestionId(worksheetId: string, qNumber: number): string
 // DURABLE-RESULTS-1: buildFullMockResponse moved, byte-for-byte, to the PURE module paperGradeResponse.ts; re-exported here.
 export { buildFullMockResponse } from "./paperGradeResponse";
 import { fullMockFinalResponse } from "./paperGradeResponse";
+import { planIfFits } from "./durableRecordPlan";
+import { durablePlanWanted, noteGradeSaved, noteGradeSent } from "./gradedWhileAway";
 
 /** Adapt one legible per-question grade into the CheckSolutionResponse shape the
  *  MI front door consumes — the same adaptation the worksheet / CT / C&I paths
@@ -225,6 +227,12 @@ export async function gradeFullMockUpload(args: {
     if (out) miOutcomes.push(out);
   };
 
+  // DURABLE-RESULTS-1: a fresh background grade carries the record plan, so the server saves this mock into the student's
+  // account when it finishes, even if this page is closed by then (never on a "grade the remaining N" subset or a resume).
+  const recordPlan = durablePlanWanted(user, args.job)
+    ? planIfFits({ v: 1 as const, kind: "full-mock" as const, code, subject, paper, objective, subjectiveQNumbers: subjectiveQuestions.map((q) => q.qNumber), ...(focus ? { focus } : {}) })
+    : undefined;
+  if (recordPlan) noteGradeSent(user, { code, surface: "full-mock", title: paper.name ?? paper.title, subject });
   let subjectiveResponse: WorksheetGradeResponse;
   try {
     subjectiveResponse = await gradeWorksheet({
@@ -233,6 +241,7 @@ export async function gradeFullMockUpload(args: {
     questions: subjectiveQuestions.map(chapterTestQuestionInput),
     imageBase64: upload.imageBase64,
     imageMimeType: upload.imageMimeType,
+    ...(recordPlan ? { recordPlan } : {}),
   }, { surface: "full-mock", paperKey: paper.worksheetId, ...(args.onStage ? { onStage: args.onStage } : {}), ...(args.job ? { job: args.job } : {}) });
   } catch (err) {
     // J2b (D30-2) — an interrupted background grade: its FINAL graded rows are recorded now,
@@ -281,6 +290,7 @@ export async function gradeFullMockUpload(args: {
       const record = buildFullMockSessionRecord({ paper, code, subject, response, uid, focus });
       const written = await writeFullRecord(user, uid, record, paper.worksheetId, response);
       savedCode = written.code;
+      noteGradeSaved(user, code);
     }
   } catch (error) {
     console.warn("[fullMockGradeService] full record write failed", error);

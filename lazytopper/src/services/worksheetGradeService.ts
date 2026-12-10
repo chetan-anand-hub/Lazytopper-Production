@@ -38,6 +38,8 @@ import { isGradedQuestion, v2GradeFields } from "../lib/mistakeDisplay";
 import { conceptForBankQuestionId } from "./mistakeConcept";
 import { applyReveal, bankModelOf, revealPick } from "../lib/revealAnswer";
 import { worksheetFinalResponse } from "./paperGradeResponse";
+import { planIfFits, type WorksheetRecordPlan } from "./durableRecordPlan";
+import { durablePlanWanted, noteGradeSaved, noteGradeSent } from "./gradedWhileAway";
 import { REVEAL_FAILED_COPY, isAwaitingUploadRow } from "../lib/revealAnswerCopy";
 import { recordRevealOnServer } from "./revealAnswerClient";
 import { adoptBankMark } from "./markOnPhoto";
@@ -232,6 +234,19 @@ export async function gradeWorksheetAndRecord(
   };
 
 
+  // DURABLE-RESULTS-1: a fresh background grade carries the record plan, so the server saves this worksheet into the
+  // student's account when it finishes, even if this page is closed by then. The plan needs the record's code BEFORE the
+  // grade: it is minted once and frozen onto the worksheet (the same call below then returns the same code).
+  let recordPlan: WorksheetRecordPlan | undefined;
+  if (durablePlanWanted(user, opts?.job)) {
+    try {
+      const nomen = await ensureWorksheetSessionCode(worksheet, user, listStoredWorksheetsLite());
+      recordPlan = planIfFits<WorksheetRecordPlan>({ v: 1, kind: "worksheet", code: nomen.code, worksheet });
+      if (recordPlan) noteGradeSent(user, { code: nomen.code, surface: "worksheet", title: worksheet.title, subject: /sci/i.test(String(worksheet.subject || "")) ? "science" : "maths" });
+    } catch {
+      recordPlan = undefined; // no plan: the page saves the record itself, exactly as before
+    }
+  }
   let rawResponse: WorksheetGradeResponse;
   try {
     rawResponse = await gradeWorksheet({
@@ -240,6 +255,7 @@ export async function gradeWorksheetAndRecord(
     questions: worksheet.questions.map(worksheetQuestionInput),
     imageBase64: upload.imageBase64,
     imageMimeType: upload.imageMimeType,
+    ...(recordPlan ? { recordPlan } : {}),
   }, {
     surface: "worksheet",
     paperKey: worksheet.worksheetId,
@@ -297,6 +313,7 @@ export async function gradeWorksheetAndRecord(
     const uid = user?.uid;
     if (uid && !user?.isLocalSession) {
       writeWorksheetRecord(user, uid, buildWorksheetSessionRecord(worksheet, response, nomen, uid), nomen.code, worksheet.worksheetId, response);
+      noteGradeSaved(user, nomen.code);
     }
   } catch (error) {
     console.warn("[worksheetGradeService] session record write failed", error);
