@@ -17,6 +17,8 @@ import { C12_MATHS_VECTORS_PYQ } from "./vectors.pyq";
 import { C12_MATHS_THREE_D_GEOMETRY_PYQ } from "./three-dimensional-geometry.pyq";
 import { C12_MATHS_LINEAR_PROGRAMMING_PYQ } from "./linear-programming.pyq";
 import { C12_MATHS_PROBABILITY_PYQ } from "./probability.pyq";
+// C12-NIGHT-NCERT-2 (NCERT Part II exercises)
+import { C12_MATHS_INTEGRALS_NCERT } from "./integrals.ncert";
 
 export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_PYQ,
@@ -32,4 +34,6 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_THREE_D_GEOMETRY_PYQ,
   ...C12_MATHS_LINEAR_PROGRAMMING_PYQ,
   ...C12_MATHS_PROBABILITY_PYQ,
+  // C12-NIGHT-NCERT-2
+  ...C12_MATHS_INTEGRALS_NCERT,
 ];
