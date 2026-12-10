@@ -19,6 +19,8 @@ import { C12_MATHS_LINEAR_PROGRAMMING_PYQ } from "./linear-programming.pyq";
 import { C12_MATHS_PROBABILITY_PYQ } from "./probability.pyq";
 // C12-NIGHT-NCERT-1
 import { C12_MATHS_NCERT_RELATIONS_AND_FUNCTIONS } from "./relations-and-functions.ncert";
+import { C12_MATHS_NCERT_INVERSE_TRIG } from "./inverse-trigonometric-functions.ncert";
+import { C12_MATHS_NCERT_MATRICES } from "./matrices.ncert";
 
 // C12-NIGHT-EXEMP-1 imports
 import { C12_MATHS_RELATIONS_AND_FUNCTIONS_EXEMPLAR } from "./relations-and-functions.exemplar";
@@ -55,4 +57,6 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_APPLICATION_OF_INTEGRALS_EXEMPLAR,
   // C12-NIGHT-NCERT-1
   ...C12_MATHS_NCERT_RELATIONS_AND_FUNCTIONS,
+  ...C12_MATHS_NCERT_INVERSE_TRIG,
+  ...C12_MATHS_NCERT_MATRICES,
 ];
