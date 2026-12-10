@@ -290,11 +290,6 @@ describe("GEN-THIN-1 · no rendered tag and no PYQ / Predicted / trend presence"
   };
   walk(SRC);
 
-  // C12-AUTHORED-A: the isolated Class 12 Maths bank (never spread into canonicalQuestionBank) carries the same internal
-  // provenance fields in `*.authored.ts` files only. This is the sole widening of the reader scan.
-  /** `rel` is the path relative to src/, with forward slashes. */
-  const isC12Authored = (rel: string) => /^data\/questionBanks\/class12\/maths\/[a-z0-9-]+\.authored\.ts$/.test(rel);
-
   it("only the data layer and the board-questions exclusion read the provenance fields (no component can render them)", () => {
     // C12-AUTHORED (11 Dec 2026): Class 12 Maths LazyTopper-authored banks (`*.authored.ts` under questionBanks/class12/maths/) are
     // data files that carry the internal provenance fields, exactly as the Class 10 `.ltgen.ts` files do. Nothing else is exempt.
