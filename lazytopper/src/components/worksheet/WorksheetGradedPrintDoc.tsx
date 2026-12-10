@@ -5,6 +5,7 @@ import {
   gradeStateCopy,
   gradeStateOf,
   isGradedQuestion,
+  isQuestionNotAttempted,
   notGradedSummaryLine,
   pendingBreakdown,
 } from "../../lib/mistakeDisplay";
@@ -125,6 +126,10 @@ export function WorksheetGradedPrintDoc({ ws, response, name, code, coaching, re
   const paperScore = fullPaper ? paperMarksScore(response) : null;
   // LIVE-FIX-1 #5 - Chapter Test / Full Mock only (the rule never sets the flag elsewhere).
   const notFoundQs = fullPaper ? notFoundNotAttemptedQNumbers(response.results) : [];
+  // SCORECARD-HONEST-1 R5 (cofounder call) - the header counts only questions with an ANSWER FOUND: a graded question whose whole
+  // loss is "not attempted" (left blank, not found, revealed - an unanswered objective question included) is not one, on every kind.
+  const notAnsweredQs = response.results.filter((r) => isQuestionNotAttempted(r)).map((r) => r.qNumber);
+  const blankQs = notAnsweredQs.filter((n) => !notFoundQs.includes(n));
   const byNumber = new Map<number, PersistedWorksheetQuestion>(
     ws.questions.map((q) => [q.qNumber, q]),
   );
@@ -180,11 +185,16 @@ export function WorksheetGradedPrintDoc({ ws, response, name, code, coaching, re
       </>
     ) : (
       <div className="lt-gp__pending lt-gp__pending--clean">
-        {notFoundQs.length > 0 ? (
-          // Review (#2003): a full paper with questions not found on a full upload never claims "All N read and graded".
+        {notAnsweredQs.length > 0 ? (
+          // Review (#2003) + SCORECARD-HONEST-1 R5: a paper with questions NOT ANSWERED (not found on the pages, or left blank) never
+          // claims "All N read and graded" - it counts only the questions with an answer found, and names the rest.
           <>
-            {countWithUnit(Math.max(0, response.gradedCount - notFoundQs.length), "answered question")} read and graded ·{" "}
-            {notFoundQs.length} not found on your pages (scored 0)
+            {countWithUnit(Math.max(0, response.gradedCount - notAnsweredQs.length), "answered question")} read and graded ·{" "}
+            {[
+              notFoundQs.length > 0 ? `${notFoundQs.length} not found on your pages` : null,
+              blankQs.length > 0 ? `${blankQs.length} not attempted` : null,
+            ].filter(Boolean).join(" · ")}{" "}
+            (scored 0)
           </>
         ) : (
           <>All {response.gradedCount} question{response.gradedCount === 1 ? "" : "s"} read and graded.</>

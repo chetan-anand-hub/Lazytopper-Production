@@ -15,7 +15,7 @@
  */
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { MI_SCOPES, MI_SCOPE_LABEL, MI_WINDOW_PHRASE, marksFigure, marksText, type MiScope } from "../../lib/mi/miScope";
+import { MI_SCOPES, MI_SCOPE_LABEL, MI_WINDOW_PHRASE, marksFigure, marksText, miBlankLine, type MiScope } from "../../lib/mi/miScope";
 import type { MiCardSummary } from "../../lib/mi/miCardSummary";
 import type { MiCardStatus } from "../../lib/mi/useMiCard";
 import { UNTYPED_MARKS_ACTION } from "../../lib/mistakeDisplay";
@@ -130,7 +130,7 @@ function ReadyBody({ summary, meHref, checkHref }: { summary: MiCardSummary; meH
   return (
     <>
       <div className="lt-micard__window">
-        <p className="lt-micard__title" data-testid="mi-card-lost">{`${marksText(summary.lost)} lost`}</p>
+        <p className="lt-micard__title" data-testid="mi-card-lost">{`${marksText(summary.lost)} lost to mistakes`}</p>
         <p className="lt-micard__note" data-testid="mi-card-window">{`${MI_WINDOW_PHRASE} · ${SCOPE_PHRASE[summary.scope]}`}</p>
         {summary.withheld.length ? (
           <p className="lt-micard__note" data-testid="mi-card-withheld">
@@ -146,6 +146,10 @@ function ReadyBody({ summary, meHref, checkHref }: { summary: MiCardSummary; meH
             </li>
           ))}
         </ul> : null}
+        {/* SCORECARD-HONEST-1 R3 - marks left blank are not a mistake: a quiet line, never a tile and never in the headline. */}
+        {summary.blank > 0 ? (
+          <p className="lt-micard__note" data-testid="mi-card-blank">{miBlankLine(summary.blank)}</p>
+        ) : null}
         {tap && tap.marks > 0 ? (
           <p className="lt-micard__note" data-testid="mi-card-tap-nudge">
             {`${tap.label}: `}

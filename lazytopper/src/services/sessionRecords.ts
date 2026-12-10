@@ -212,6 +212,10 @@ export interface SessionRecord {
    *  Important Questions "My results" points to such sets); it changes no count. Absent on every
    *  other record and on every record written before IQ-RESULTS-1. */
   practiceSource?: "important-questions";
+  /** SCORECARD-HONEST-1 R1 - ADDITIVE OPTIONAL. Quick Practice only: true when this record's `marksTotal` is the WHOLE set's marks
+   *  (the set was finalised - unanswered questions are "Not attempted · 0" inside it). Absent on every older record, whose total
+   *  was only the marks attempted; the history chip says "full marks" for a Quick Practice record only when this is set. */
+  wholeSet?: true;
   /** DURABLE-RESULTS-1 - ADDITIVE OPTIONAL. Set ONLY by the grading server, which writes this record when a background grade
    *  ends: "pending" = its questions have not been fed to Mistake Intelligence yet. Exactly ONE reader feeds them: whoever
    *  first CLAIMS the record in a Firestore transaction ("pending" -> "claimed", gradedWhileAway.claimMiIntake) — the page

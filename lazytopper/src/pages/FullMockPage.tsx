@@ -20,6 +20,7 @@
 // ONE responsive component — pure-CSS reflow, 360px verified.
 
 import { notAttemptedNoteFor } from "../lib/notAttemptedLine";
+import { deltaArrow, recordNotAttemptedMarks } from "../lib/scoreDelta";
 import { isRevealAnswerDisabled, revealableRows } from "../lib/revealAnswer";
 import { paperSessionSubject, withPaperSubjects } from "../lib/paperSubject";
 import { isAwaitingUploadRow, isRevealedRow } from "../lib/revealAnswerCopy";
@@ -2242,9 +2243,11 @@ export default function FullMockPage() {
     );
     if (!prev) return null;
     const d = fullResponse.gradedMarksAwarded - prev.marksAwarded;
-    if (d === 0) return null;
+    // SCORECARD-HONEST-1 R4 - no ▼ line when this paper has Not-attempted marks (or the previous paper's share is unknown): ▲ only.
+    const arrow = deltaArrow(d, paperMarksLost(fullResponse.results)?.byType.unattempted ?? null, recordNotAttemptedMarks(prev));
+    if (!arrow) return null;
     // GUIDE-SCORE-1 — the hero's number format (no float noise), so Ziggy's line quotes it exactly.
-    return `${d > 0 ? "▲" : "▼"} ${formatScoreNumber(Math.abs(d))} mark${Math.abs(d) === 1 ? "" : "s"} vs ${prev.title || prev.id}`;
+    return `${arrow} ${formatScoreNumber(Math.abs(d))} mark${Math.abs(d) === 1 ? "" : "s"} vs ${prev.title || prev.id}`;
   }, [fullResponse, activeMock, mockRecords, paperSubject]);
 
   // TS-BOARDSCORE-1 (owner ruling 23 Nov 2026, 19:04 IST) - the board view: the honest full-paper line, the trend and the board

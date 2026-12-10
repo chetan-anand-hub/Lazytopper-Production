@@ -1,6 +1,7 @@
 // src/pages/PracticePage.tsx
 /* eslint-disable react-hooks/exhaustive-deps */
 import { asNotFoundNotAttempted } from "../lib/notFoundNotAttempted";
+import { qpNotAttemptedLine } from "../lib/notAttemptedLine";
 import { MISSING_PAGE_EARLIER_COPY, MISSING_PAGE_FAILED_COPY, MISSING_PAGE_STILL_COPY, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../lib/missingPage";
 /** QP-MISSING-PAGE-1 — the one-page upload (its own lazy chunk, as on the paper surfaces). */
 const MissingPageDialog = lazy(() => import("../components/results/MissingPageDialog"));
@@ -546,7 +547,9 @@ import { getAttempts, getAttemptsFromCloud } from "../services/practiceInsights"
 import {
   buildAnsweredAt,
   buildQuickPracticeResponse,
+  finaliseQuickPracticeEntries,
   gradeQuickPracticeBatch,
+  hasQuickPracticeOutcome,
   gradeQuickPracticeMissingPage,
   persistQuickPracticeSession,
   selectQuickPracticeBatch,
@@ -694,9 +697,25 @@ function qpRevealView(
     const written = !(Array.isArray(q.options) && q.options.length >= 2);
     if (id in byId) results.push(asRevealedRow({ qNumber, couldNotRead: true, totalMarks } as WorksheetQuestionGrade, byId[id]));
     else if (e?.notGraded && !e.graded) results.push({ qNumber, couldNotRead: true, totalMarks, note: "Not marked." } as WorksheetQuestionGrade);
-    else if (written && !e?.graded && !e?.mcq) results.push({ qNumber, couldNotRead: true, totalMarks, note: AWAITING_UPLOAD_NOTE } as WorksheetQuestionGrade);
+    // SCORECARD-HONEST-1 R2 - a question already "Not attempted · 0" (the set was finished without it) has no reveal button.
+    else if (written && !e?.graded && !e?.mcq && !e?.notAttempted) results.push({ qNumber, couldNotRead: true, totalMarks, note: AWAITING_UPLOAD_NOTE } as WorksheetQuestionGrade);
   });
   return { ok: true, results, totalQuestions: results.length, gradedCount: 0, pendingCount: results.length, gradedMarksAwarded: 0, gradedMarksTotal: 0, worksheetTotalMarks: 0 };
+}
+
+/** The line under "Upload later". SCORECARD-HONEST-1 R1: a written question with NOTHING saved is already "Not attempted · 0" (the set is
+ *  final at Finish) - the upload box stays so a missed answer can still be added; only working waiting to be checked is "not checked yet". PURE. */
+function qpUploadLaterLine(pending: ReadonlyArray<QuickPracticeSavedAnswer>, workIds: ReadonlySet<string>, hasMarksSoFar: boolean): string {
+  const names = (rows: ReadonlyArray<QuickPracticeSavedAnswer>) => rows.map((a) => `Q${a.qNumber}`).join(", ");
+  const waiting = pending.filter((a) => workIds.has(String(a.questionId)));
+  const blank = pending.filter((a) => !workIds.has(String(a.questionId)));
+  const parts: string[] = [];
+  if (blank.length > 0) {
+    parts.push(`${names(blank)} ${blank.length === 1 ? "counts" : "count"} as Not attempted \u00b7 0 for now. If you answered ${blank.length === 1 ? "it" : "them"} on paper, upload ${blank.length === 1 ? "it" : "them"} to add the marks.`);
+  }
+  if (waiting.length > 0) parts.push(`${names(waiting)} ${waiting.length === 1 ? "is" : "are"} not checked yet.`);
+  parts.push(`${hasMarksSoFar ? "Upload later saves your marks so far now" : "Upload later saves this set"}; write your answers on paper and upload them when you're ready.`);
+  return parts.join(" ");
 }
 
 const CLOUD_FRESHNESS_WAIT_MS = 1500;
@@ -3307,6 +3326,12 @@ const packTopicKey = useMemo(() => {
     () => selectQuickPracticeBatch(sessionAnswers.filter((a) => !(String(a.questionId) in revealedById))),
     [sessionAnswers, revealedById],
   );
+  /** SCORECARD-HONEST-1 R1 - the answers that carry working (to be checked, or held back over the photo cap): the ONLY questions
+   *  with no outcome yet that are NOT "Not attempted · 0" when the set is final at Finish. */
+  const qpWorkIds = useMemo(
+    () => new Set([...batchSelection.batch, ...batchSelection.overCap].map((a) => String(a.questionId))),
+    [batchSelection.batch, batchSelection.overCap],
+  );
   /** Displayed labels for the questions with nothing saved at all \u2014 named at the
    *  confirmation step so a student can go back rather than pay for a second call. */
   const unansweredLabels = useMemo(
@@ -3456,7 +3481,7 @@ const packTopicKey = useMemo(() => {
    *  from the record's results exactly like an unanswered question (never a fabricated 0). */
   const scoredBatchEntries = useMemo<QuickPracticeEntry[] | null>(() => {
     if (!batchResult) return null;
-    return withQpReveals(batchResult.entries.map((e) => {
+    return finaliseQuickPracticeEntries(withQpReveals(batchResult.entries.map((e) => {
       const id = String(e.questionId);
       // QP-NO-REVIEW-GRADE-1 — no review WORKING is ever graded (it is never sent), so only a review
       // PICK is stripped here; a graded entry is always working as it stood at Finish.
@@ -3467,8 +3492,8 @@ const packTopicKey = useMemo(() => {
         delete next.pickedOption; // FOLLOWUPS-1 C1 — a review pick is never stored either
       }
       return next;
-    }), revealedById);
-  }, [batchResult, reviewMcqIds, revealedById]);
+    }), revealedById), qpWorkIds);
+  }, [batchResult, reviewMcqIds, revealedById, qpWorkIds]);
 
   const handleSaveAnswer = useCallback((qId: string, working: SolutionCheckerSavedWorking) => {
     setSavedAnswers((prev) => ({ ...prev, [qId]: working }));
@@ -3673,7 +3698,7 @@ const packTopicKey = useMemo(() => {
     );
     const entries: QuickPracticeEntry[] = scoredBatchEntries
       ? scoredBatchEntries
-      : displayed.map((q) => {
+      : finaliseQuickPracticeEntries(displayed.map((q) => {
           const qId = String(q.id);
           return {
             questionId: qId,
@@ -3690,7 +3715,7 @@ const packTopicKey = useMemo(() => {
             // REVEAL-ANSWER-1 — a question the student gave up: its final 0, with the answer shown.
             ...(qId in revealedById ? { revealed: { model: revealedById[qId] } } : {}),
           };
-        });
+        }), qpWorkIds);
 
     // Multi-topic: a mixed set has no single topic — build an honest joined identity
     // ("mixed:a+b" slug, "Mixed: A, B · Practice set" title, ALL topicKeys). Per-question
@@ -3727,7 +3752,7 @@ const packTopicKey = useMemo(() => {
     authUserForJourney, topicLabel, subjectKey, canonicalTopicKey, topicParam,
     filterSignature, sessionIdentityAt, isMultiTopic, isFullSubject, multiTopics,
     batchResult, batchSelection.batch.length, scoredBatchEntries, reviewSavedIds, reviewMcqIds,
-    sessionAnswers, qpGate.status, navState.source, revealedById, qpMissingRev,
+    sessionAnswers, qpGate.status, navState.source, revealedById, qpMissingRev, qpWorkIds,
   ]);
 
   // ── START-HERE-1 ────────────────────────────────────────────────────────────────────
@@ -4061,7 +4086,7 @@ const packTopicKey = useMemo(() => {
     const pickById = new Map(
       sessionAnswers.filter((a) => a.pickedOption).map((a) => [String(a.questionId), String(a.pickedOption).trim()] as const),
     );
-    return committedPoolSelection.displayed.map((q) => {
+    return finaliseQuickPracticeEntries(committedPoolSelection.displayed.map((q) => {
       const qId = String(q.id);
       return {
         questionId: qId,
@@ -4073,8 +4098,8 @@ const packTopicKey = useMemo(() => {
         ...(!reviewMcqIds[qId] && pickById.get(qId) ? { pickedOption: pickById.get(qId)! } : {}),
         ...(qId in revealedById ? { revealed: { model: revealedById[qId] } } : {}),
       };
-    });
-  }, [scoredBatchEntries, sessionAnswers, committedPoolSelection.displayed, gradedResults, mcqResults, reviewSavedIds, reviewMcqIds, revealedById]);
+    }), qpWorkIds);
+  }, [scoredBatchEntries, sessionAnswers, committedPoolSelection.displayed, gradedResults, mcqResults, reviewSavedIds, reviewMcqIds, revealedById, qpWorkIds]);
 
   /** Written questions with no check yet. An answer already graded in review mode is not waiting. */
   const pendingWrittenNow = useMemo(
@@ -4087,7 +4112,7 @@ const packTopicKey = useMemo(() => {
   /** FOLLOWUPS-4 A — whether the set has "marks so far": the SAME count the record write gates on
    *  (`buildQuickPracticeResponse(...).gradedCount`, persistQuickPracticeSession's own rule — a
    *  graded or tapped question). Copy only; nothing is scored or recorded differently. */
-  const hasMarksSoFar = useMemo(() => buildQuickPracticeResponse(liveEntriesSoFar).gradedCount > 0, [liveEntriesSoFar]);
+  const hasMarksSoFar = useMemo(() => liveEntriesSoFar.some(hasQuickPracticeOutcome), [liveEntriesSoFar]);
   const uploadLaterKey = `${filterSignature}::${committedPoolSelection.displayed.map((q) => String(q.id)).join(",")}::${pendingWrittenNow.map((a) => a.qNumber).join(",")}`;
 
   const handleUploadLater = useCallback(() => {
@@ -4181,7 +4206,7 @@ const packTopicKey = useMemo(() => {
               Upload later
             </button>
             <p style={{ margin: "6px 0 0", fontSize: "0.78rem", color: "hsl(220, 15%, 42%)", lineHeight: 1.5 }}>
-              {`${pendingWrittenNow.map((a) => `Q${a.qNumber}`).join(", ")} ${pendingWrittenNow.length === 1 ? "is" : "are"} not checked yet. ${hasMarksSoFar ? "Upload later saves your marks so far now" : "Upload later saves this set"}; write your answers on paper and upload them when you're ready.`}
+              {qpUploadLaterLine(pendingWrittenNow, qpWorkIds, hasMarksSoFar)}
             </p>
           </>
         )}
@@ -5186,7 +5211,7 @@ const packTopicKey = useMemo(() => {
           )}
           {unansweredLabels.length > 0 && (
             <p className="qp-cf__note">
-              {`${unansweredLabels.join(" and ")} ${unansweredLabels.length === 1 ? "has" : "have"} nothing saved \u2014 nothing has been scored 0.`}
+              {`${unansweredLabels.join(" and ")} ${unansweredLabels.length === 1 ? "has" : "have"} nothing saved \u2014 ${unansweredLabels.length === 1 ? "it counts" : "they count"} as Not attempted \u00b7 0 (never a mistake).`}
             </p>
           )}
           <GradingJobRows
@@ -5261,8 +5286,9 @@ const packTopicKey = useMemo(() => {
         mcqAnswered: sessionStats.localMcqAnswered,
         mcqCorrect: sessionStats.localMcqCorrect,
         allDone,
-        mcqMarksAwarded: mcqMarks.awarded,
-        mcqMarksTotal: mcqMarks.total,
+        // SCORECARD-HONEST-1 R1 - a FINAL set scores out of the WHOLE set's marks (unanswered = Not attempted · 0), so "1 / 14", not "1 / 1".
+        mcqMarksAwarded: qpNotAttemptedLine(mcqSheetResponse.results) ? mcqSheetResponse.gradedMarksAwarded : mcqMarks.awarded,
+        mcqMarksTotal: qpNotAttemptedLine(mcqSheetResponse.results) ? mcqSheetResponse.gradedMarksTotal : mcqMarks.total,
         onKeepPracticing: () => setSessionFinished(false),
         onReviewSet: backToSetForReview,
         onFreshSet: () => buildFreshSet(),

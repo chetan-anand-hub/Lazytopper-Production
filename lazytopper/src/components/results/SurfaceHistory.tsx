@@ -157,7 +157,10 @@ function DotStrip({ record }: { record: SessionRecord }) {
     label: `${mistakeGroupOf(t)?.label ?? ""} · ${mistakeTypeLabel(t) ?? t}`,
   })).filter((d) => d.n > 0);
   if (dots.length === 0) {
-    const lostNothing = (Number(record.marksTotal) || 0) > 0 && (Number(record.marksAwarded) || 0) >= (Number(record.marksTotal) || 0);
+    // SCORECARD-HONEST-1 R1 - "full marks" is a claim about the WHOLE set. A Quick Practice record written before the set was
+    // finalised totals only the marks attempted (1 / 1 of an 8-question set), so it says it only when its total is the whole set's.
+    const wholeTotal = record.surface !== "quick-practice" || record.wholeSet === true;
+    const lostNothing = wholeTotal && (Number(record.marksTotal) || 0) > 0 && (Number(record.marksAwarded) || 0) >= (Number(record.marksTotal) || 0);
     return lostNothing ? (
       <span className="lt-sh__d lt-sh__d--clean" title="Full marks on the graded questions">✓ full marks</span>
     ) : null;

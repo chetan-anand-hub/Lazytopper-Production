@@ -82,3 +82,9 @@ export function marksText(n: number): string {
 export function marksFigure(n: number): string {
   return Number.isInteger(n) ? String(n) : n.toFixed(1);
 }
+
+/** The quiet line for marks left blank (SCORECARD-HONEST-1 R3, owner ruling 10 Dec 2026): never a mistake, never in the headline,
+ *  never a tile. Lives here (light) so the card never imports the read-model selector. */
+export function miBlankLine(marks: number): string {
+  return `${marksText(marks)} left blank (not a mistake)`;
+}
