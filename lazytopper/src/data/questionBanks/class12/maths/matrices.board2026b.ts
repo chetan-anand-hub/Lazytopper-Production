@@ -184,4 +184,11 @@ export const C12_MATHS_MATRICES_BOARD2026B: CanonicalQuestion[] = [
     finalAnswer: "A = [[2, 9/2], [9/2, 6]] + [[0, −1/2], [1/2, 0]]",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/7/1",
   },
+  { id: "C12M-PYQ-2026-65-7-2-21", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Addition, multiplication, scalar multiplication and simple properties", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Solve the given matrix equation for x, given x > 0 : x[[2x, 2], [3, x]] + 2[[8, 5x], [4, 0]] = 2[[x² + 8, 24], [10, 8]].",
+    answer: "x = 4",
+    solutionSteps: ["[1 mark] LHS = [[2x² + 16, 12x], [3x + 8, x²]] and RHS = [[2x² + 16, 48], [20, 16]].", "[0.5 mark] Comparing, 12x = 48, so x = 4.", "[0.5 mark] x = 4 satisfies 3x + 8 = 20 and x² = 16, so x = 4."],
+    finalAnswer: "x = 4",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/7/2",
+  },
 ];

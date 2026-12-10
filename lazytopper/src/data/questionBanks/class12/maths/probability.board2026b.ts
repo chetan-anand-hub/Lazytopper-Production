@@ -110,4 +110,12 @@ export const C12_MATHS_PROBABILITY_BOARD2026B: CanonicalQuestion[] = [
     finalAnswer: "(i) 3/8 (ii) 10/13",
     isCompetencyBased: true, pyqYear: "2026", pyqSet: "65/7/1",
   },
+  { id: "C12M-PYQ-2026-65-7-2-18", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "For events A and B, if P(B) = 3/5, P(A/B) = 1/2 and P(A ∪ B) = 4/5, then P(A) is :",
+    options: ["1/2", "3/5", "1/5", "3/10"],
+    answer: "1/2",
+    solutionSteps: ["[1 mark] P(A ∩ B) = P(A/B)P(B) = 3/10. P(A ∪ B) = P(A) + P(B) − P(A ∩ B) gives 4/5 = P(A) + 3/5 − 3/10, so P(A) = 1/2. Correct option: (a)."],
+    finalAnswer: "(a) 1/2",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/7/2",
+  },
 ];

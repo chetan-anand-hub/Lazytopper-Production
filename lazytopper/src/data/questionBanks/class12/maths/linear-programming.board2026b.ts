@@ -96,4 +96,11 @@ export const C12_MATHS_LINEAR_PROGRAMMING_BOARD2026B: CanonicalQuestion[] = [
     finalAnswer: "Minimum Z = 3 at (0, 3)",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/7/1",
   },
+  { id: "C12M-PYQ-2026-65-7-2-24", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "For the given Linear Programming Problem, shade the feasible region on the graph and write the coordinates of the corner points. Minimize Z = 5x + 7y subject to constraints 2x + y ≥ 8, x + 2y ≥ 10, x, y ≥ 0.",
+    answer: "Corner points (0, 8), (2, 4), (10, 0)",
+    solutionSteps: ["[1 mark] Draw the lines 2x + y = 8 and x + 2y = 10 and shade the unbounded region above both lines in the first quadrant.", "[1 mark] The corner points are A(0, 8), B(2, 4) and C(10, 0)."],
+    finalAnswer: "Corner points (0, 8), (2, 4), (10, 0)",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/7/2",
+  },
 ];

@@ -134,4 +134,11 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2026B: CanonicalQuestion[] = 
     finalAnswer: "y = 2x/(3x² − 1)",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/7/1",
   },
+  { id: "C12M-PYQ-2026-65-7-2-34", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Variables separable; homogeneous first order first degree", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Solve the differential equation (x + y) dy + (x − y) dx = 0, given that y(1) = 1.",
+    answer: "½ log(x² + y²) + tan⁻¹(y/x) = ½ log 2 + π/4",
+    solutionSteps: ["[1 mark] dy/dx = (y − x)/(x + y), a homogeneous equation.", "[1 mark] Put y = vx: v + x dv/dx = (v − 1)/(v + 1), so x dv/dx = −(v² + 1)/(v + 1).", "[1 mark] Separate variables: (v + 1)/(v² + 1) dv = −dx/x.", "[1 mark] ½ log(v² + 1) + tan⁻¹ v = −log|x| + c, i.e. ½ log(x² + y²) + tan⁻¹(y/x) = c.", "[1 mark] x = 1, y = 1 gives c = ½ log 2 + π/4, so ½ log(x² + y²) + tan⁻¹(y/x) = ½ log 2 + π/4."],
+    finalAnswer: "½ log(x² + y²) + tan⁻¹(y/x) = ½ log 2 + π/4",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/7/2",
+  },
 ];

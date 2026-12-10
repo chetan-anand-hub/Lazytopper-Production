@@ -110,4 +110,12 @@ export const C12_MATHS_INVERSE_TRIG_BOARD2026B: CanonicalQuestion[] = [
     finalAnswer: "(b) −π/3",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/7/1",
   },
+  { id: "C12M-PYQ-2026-65-7-2-3", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "The value of cos⁻¹[cos 7π/6] is :",
+    options: ["7π/6", "5π/6", "π/3", "π/6"],
+    answer: "5π/6",
+    solutionSteps: ["[1 mark] 7π/6 is outside [0, π]; cos(7π/6) = cos(2π − 7π/6) = cos(5π/6) with 5π/6 in the principal range. So the value is 5π/6. Correct option: (b)."],
+    finalAnswer: "(b) 5π/6",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/7/2",
+  },
 ];
