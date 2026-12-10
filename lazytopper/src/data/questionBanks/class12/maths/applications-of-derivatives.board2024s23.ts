@@ -1,0 +1,46 @@
+// Class 12 Maths — CBSE board-paper PYQs 2024, series 2-3, chapter: applications-of-derivatives
+// C12-BOARD-2024-S23. Source: CBSE Class XII Mathematics (041) official question papers + marking schemes (cbse.gov.in); transcribed from 200-dpi page images, answers checked against the official marking scheme of the set.
+// Deduped set by set and against every existing .pyq.ts / .board*.ts row and the open s123/s45 branches; one row per distinct question, first set keeps the id. ncertRef unset. pyqSet = first set in which the question appears.
+
+import type { CanonicalQuestion } from "../../../predictionTypes";
+
+export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2024S23: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2024-65-2-1-5", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Increasing/decreasing functions", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The function f(x) = x³ − 3x² + 12x − 18 is :",
+    options: ["strictly decreasing on R", "strictly increasing on R", "neither strictly increasing nor strictly decreasing on R", "strictly decreasing on (−∞, 0)"],
+    answer: "strictly increasing on R",
+    solutionSteps: ["[1 mark] f′(x) = 3x² − 6x + 12 = 3[(x − 1)² + 3] > 0 for all x ∈ R, so f is strictly increasing on R. Correct option: (B)."],
+    finalAnswer: "strictly increasing on R",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/2/1",
+  },
+  { id: "C12M-PYQ-2024-65-2-1-23", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Maxima and minima (first and second derivative tests), real-life problems", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If M and m denote the local maximum and local minimum values of the function f(x) = x + 1/x (x ≠ 0) respectively, find the value of (M − m).",
+    answer: "−4",
+    solutionSteps: ["[1 mark] f′(x) = 1 − 1/x² = 0 gives x = ±1.", "[1 mark] f″(x) = 2/x³: f″(−1) < 0 gives local maximum M = f(−1) = −2; f″(1) > 0 gives local minimum m = f(1) = 2, so M − m = −4."],
+    finalAnswer: "−4",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/2/1",
+  },
+  { id: "C12M-PYQ-2024-65-2-1-25", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Increasing/decreasing functions", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Show that f(x) = eˣ − e⁻ˣ + x − tan⁻¹ x is strictly increasing in its domain.",
+    answer: "Proved",
+    solutionSteps: ["[1 mark] f′(x) = eˣ + e⁻ˣ + 1 − 1/(1 + x²) = eˣ + e⁻ˣ + x²/(1 + x²).", "[1 mark] Each term is non-negative and eˣ + e⁻ˣ > 0, so f′(x) > 0 for all x ∈ R; f is strictly increasing in its domain R."],
+    finalAnswer: "Proved",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/2/1",
+  },
+  { id: "C12M-PYQ-2024-65-2-1-36a", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Maxima and minima (first and second derivative tests), real-life problems", section: "E", marks: 4, format: "Case-Based", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Overspeeding increases fuel consumption and decreases fuel economy as a result of tyre rolling friction and air resistance. While vehicles reach optimal fuel economy at different speeds, fuel mileage usually decreases rapidly at speeds above 80 km/h. [Figure: a scatter graph of fuel (l/100 km) against speed (km/h) and a photograph of a car dashboard.] The relation between fuel consumption F (l/100 km) and speed V (km/h) under some constraints is given as F = V²/500 − V/4 + 14. On the basis of the above information, answer the following questions : (i) Find F, when V = 40 km/h. (ii) Find dF/dV. (iii)(a) Find the speed V for which fuel consumption F is minimum.",
+    answer: "(i) 36/5 l/100 km (ii) V/250 − 1/4 (iii) V = 62.5 km/h",
+    solutionSteps: ["[1 mark] (i) F(40) = 1600/500 − 10 + 14 = 36/5 l/100 km.", "[1 mark] (ii) dF/dV = V/250 − 1/4.", "[1 mark] (iii)(a) dF/dV = 0 gives V = 62.5 km/h.", "[1 mark] d²F/dV² = 1/250 > 0, so F is minimum at V = 62.5 km/h."],
+    finalAnswer: "(i) 36/5 l/100 km (ii) V/250 − 1/4 (iii) V = 62.5 km/h",
+    requiresDiagram: true, diagramDescription: "Left: a scatter graph of fuel consumption (l/100 km) against speed (km/h) with a U-shaped trend, minimum near 60 km/h. Right: a photograph of a car dashboard (speedometer, rev counter and display showing average consumption 11.1). Both are printed with the case study.",
+    isCompetencyBased: true, pyqYear: "2024", pyqSet: "65/2/1",
+  },
+  { id: "C12M-PYQ-2024-65-2-1-36b", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Rate of change of quantities", section: "E", marks: 4, format: "Case-Based", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Overspeeding increases fuel consumption and decreases fuel economy as a result of tyre rolling friction and air resistance. While vehicles reach optimal fuel economy at different speeds, fuel mileage usually decreases rapidly at speeds above 80 km/h. [Figure: a scatter graph of fuel (l/100 km) against speed (km/h) and a photograph of a car dashboard.] The relation between fuel consumption F (l/100 km) and speed V (km/h) under some constraints is given as F = V²/500 − V/4 + 14. On the basis of the above information, answer the following questions : (i) Find F, when V = 40 km/h. (ii) Find dF/dV. (iii)(b) Find the quantity of fuel required to travel 600 km at the speed V at which dF/dV = −0.01.",
+    answer: "(i) 36/5 l/100 km (ii) V/250 − 1/4 (iii) 37.2 l",
+    solutionSteps: ["[1 mark] (i) F(40) = 1600/500 − 10 + 14 = 36/5 l/100 km.", "[1 mark] (ii) dF/dV = V/250 − 1/4.", "[1 mark] (iii)(b) dF/dV = −0.01 gives V/250 − 1/4 = −1/100, so V = 60 km/h.", "[1 mark] F(60) = 7.2 − 15 + 14 = 6.2 l/100 km, so fuel for 600 km = 6.2 × 6 = 37.2 l."],
+    finalAnswer: "(i) 36/5 l/100 km (ii) V/250 − 1/4 (iii) 37.2 l",
+    requiresDiagram: true, diagramDescription: "Left: a scatter graph of fuel consumption (l/100 km) against speed (km/h) with a U-shaped trend, minimum near 60 km/h. Right: a photograph of a car dashboard (speedometer, rev counter and display showing average consumption 11.1). Both are printed with the case study.",
+    isCompetencyBased: true, pyqYear: "2024", pyqSet: "65/2/1",
+  },
+];

@@ -2968,6 +2968,76 @@
         1540
       ],
       "sha256": "74bddbe83bb029b8f53e69afa36cb025bc2b66f8edfc733d5ca8d80943ad0756"
+    },
+    {
+      "rowId": "C12M-PYQ-2024-65-2-1-36a",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-PYQ-2024-65-2-1-36-case.webp",
+      "sourcePdf": "2024/question-papers/65_2_1_Mathematics.pdf",
+      "page": 19,
+      "renderDpi": 200,
+      "cropBox": [
+        82,
+        845,
+        1556,
+        1219
+      ],
+      "sha256": "4a621c04345ddd8ee145b03dbdb6fe4b73ea285e09dbd0832b3a6643bc96c972"
+    },
+    {
+      "rowId": "C12M-PYQ-2024-65-2-1-36b",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-PYQ-2024-65-2-1-36-case.webp",
+      "sourcePdf": "2024/question-papers/65_2_1_Mathematics.pdf",
+      "page": 19,
+      "renderDpi": 200,
+      "cropBox": [
+        82,
+        845,
+        1556,
+        1219
+      ],
+      "sha256": "4a621c04345ddd8ee145b03dbdb6fe4b73ea285e09dbd0832b3a6643bc96c972"
+    },
+    {
+      "rowId": "C12M-PYQ-2024-65-2-1-37",
+      "file": "/figures/c12-maths/linear-programming/C12M-PYQ-2024-65-2-1-37-case.webp",
+      "sourcePdf": "2024/question-papers/65_2_1_Mathematics.pdf",
+      "page": 21,
+      "renderDpi": 200,
+      "cropBox": [
+        70,
+        600,
+        1590,
+        1290
+      ],
+      "sha256": "94a48f2e0dd9c4004a56d8216ca6d4634a73cf296c5b57ee6d042305a060740e"
+    },
+    {
+      "rowId": "C12M-PYQ-2024-65-2-1-38a",
+      "file": "/figures/c12-maths/probability/C12M-PYQ-2024-65-2-1-38-case.webp",
+      "sourcePdf": "2024/question-papers/65_2_1_Mathematics.pdf",
+      "page": 23,
+      "renderDpi": 200,
+      "cropBox": [
+        80,
+        520,
+        1560,
+        1155
+      ],
+      "sha256": "bc45eb485a49cdebc811436c76b4a94f97aec590b9b142dc07bbeceef3029a45"
+    },
+    {
+      "rowId": "C12M-PYQ-2024-65-2-1-38b",
+      "file": "/figures/c12-maths/probability/C12M-PYQ-2024-65-2-1-38-case.webp",
+      "sourcePdf": "2024/question-papers/65_2_1_Mathematics.pdf",
+      "page": 23,
+      "renderDpi": 200,
+      "cropBox": [
+        80,
+        520,
+        1560,
+        1155
+      ],
+      "sha256": "bc45eb485a49cdebc811436c76b4a94f97aec590b9b142dc07bbeceef3029a45"
     }
   ]
 }
