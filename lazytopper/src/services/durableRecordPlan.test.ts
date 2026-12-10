@@ -20,11 +20,21 @@ vi.mock("./worksheetSessionStore", () => ({
   listStoredWorksheetsLite: () => [],
 }));
 vi.mock("../analytics/firstGraded", () => ({ noteFirstGraded: () => undefined }));
-const ownsMock = vi.fn(async (..._a: unknown[]) => true);
-vi.mock("./gradedWhileAway", async (orig) => ({
-  ...(await orig<typeof import("./gradedWhileAway")>()),
-  pageOwnsMiIntake: (...a: unknown[]) => ownsMock(...a),
-}));
+// REVIEW R1: the page's intake gate. By default the REAL one (no cloud in this test → the page owns its grade); a test can make
+// the claim LOST (feeds nothing) or ERROR (feeds nothing, keeps the intake pending in the page's own save).
+const pageMode: { mode: "real" | "lost" | "error" } = { mode: "real" };
+const pageCalls: Array<Record<string, unknown>> = [];
+vi.mock("./gradedWhileAway", async (orig) => {
+  const real = await orig<typeof import("./gradedWhileAway")>();
+  return {
+    ...real,
+    pageMiIntake: async (a: Parameters<typeof real.pageMiIntake>[0]) => {
+      pageCalls.push(a as unknown as Record<string, unknown>);
+      if (pageMode.mode === "real") return real.pageMiIntake(a);
+      return { keepPending: pageMode.mode === "error" };
+    },
+  };
+});
 vi.mock("./sessionRecords", async (orig) => {
   const real = await orig<typeof import("./sessionRecords")>();
   return {
@@ -115,7 +125,8 @@ beforeEach(() => {
   writtenRecords.length = 0;
   writtenPayloads.length = 0;
   recordMistakeMock.mockResolvedValue({ outcome: "recorded", bridged: false });
-  ownsMock.mockResolvedValue(true);
+  pageMode.mode = "real";
+  pageCalls.length = 0;
   window.localStorage.clear();
 });
 
@@ -225,34 +236,48 @@ describe("DURABLE-RESULTS-1 — when a plan is sent, and when nothing is recorde
   });
 });
 
-describe("REVIEW B1 — the page feeds MI only when it WINS the claim", () => {
+describe("REVIEW B1/R1 — the page feeds MI only when it WINS the claim; an ERROR keeps the intake pending", () => {
   const ctArgs = () => ({
     user: USER, paper: PAPER, code: "CT-M-RN-02", subject: "maths" as const, topicKey: "real-numbers", objective: OBJECTIVE,
     subjectiveQuestions: PAPER.questions.filter((x) => x.section !== "A"), upload: { imageBase64: "x", imageMimeType: "image/jpeg" },
     job: JOB as never,
   });
-  it("done: a lost claim feeds nothing (the record is still saved)", async () => {
+  it("done, claim LOST: feeds nothing; the record is still saved WITHOUT resetting the intake", async () => {
     gradeWorksheetMock.mockResolvedValue(subjectiveBody());
-    ownsMock.mockResolvedValue(false);
+    pageMode.mode = "lost";
     await gradeChapterTestUpload(ctArgs());
     expect(recordMistakeMock).not.toHaveBeenCalled();
     expect(recordAttemptMock).not.toHaveBeenCalled();
     expect(writtenRecords.length).toBe(1);
-    // the claim is made for THIS grade: the page's code and the key it sent
+    expect((writtenRecords[0] as { miIntake?: unknown }).miIntake).toBeUndefined(); // the stored flag is carried at write time
+    // the claim is made for THIS grade: the page's code and the key it sent, with the plan's own MI items
     const plan = (gradeWorksheetMock.mock.calls[0][0] as { recordPlan: { key: string } }).recordPlan;
-    expect(ownsMock.mock.calls[0][1]).toBe("CT-M-RN-02");
-    expect(ownsMock.mock.calls[0][3]).toBe(plan);
+    expect(pageCalls[0].code).toBe("CT-M-RN-02");
+    expect(pageCalls[0].key).toBe(plan.key);
+    expect((pageCalls[0].items as unknown[]).length).toBe(3);
   });
-  it("interrupted: the final rows are fed only on a won claim", async () => {
+  it("done, claim ERROR (offline): feeds nothing, and the page's own save KEEPS the intake pending with its MI rows", async () => {
+    gradeWorksheetMock.mockResolvedValue(subjectiveBody());
+    pageMode.mode = "error";
+    await gradeChapterTestUpload(ctArgs());
+    expect(recordMistakeMock).not.toHaveBeenCalled();
+    const plan = (gradeWorksheetMock.mock.calls[0][0] as { recordPlan: { key: string } }).recordPlan;
+    const rec = writtenRecords[0] as { miIntake?: string; miIntakeKey?: string };
+    expect(rec.miIntake).toBe("pending");
+    expect(rec.miIntakeKey).toBe(plan.key);
+    const pay = writtenPayloads[0] as { miIntake?: { items: unknown[] } };
+    expect(pay.miIntake?.items.length).toBe(3); // the next app open feeds exactly these, once
+  });
+  it("interrupted: the final rows are fed only through the gate (lost → none; real/owned → fed)", async () => {
     const { GradingJobInterruptedError } = await import("../ai/gradingJobs");
     const rows = [{ ...subjectiveBody().results[0], index: 0, final: true }] as never;
-    for (const owns of [false, true]) {
+    for (const mode of ["lost", "real"] as const) {
       vi.clearAllMocks();
       recordMistakeMock.mockResolvedValue({ outcome: "recorded", bridged: false });
-      ownsMock.mockResolvedValue(owns);
+      pageMode.mode = mode;
       gradeWorksheetMock.mockRejectedValue(new GradingJobInterruptedError(rows, PAPER.worksheetId));
       await expect(gradeFullMockUpload({ ...ctArgs(), code: "FM-M-04" })).rejects.toThrow();
-      expect(recordMistakeMock.mock.calls.length).toBe(owns ? 1 : 0);
+      expect(recordMistakeMock.mock.calls.length).toBe(mode === "lost" ? 0 : 1);
     }
   });
 });

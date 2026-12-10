@@ -20,6 +20,7 @@ const h = vi.hoisted(() => ({
   activeUid: "u-away" as string | null,
   /** a hook run between a transaction's read and its commit (to interleave a second reader) */
   midTx: null as null | (() => Promise<void>),
+  txFail: false,
 }));
 
 vi.mock("./firebaseClient", () => ({ firestoreDb: { __fake: true } }));
@@ -34,7 +35,9 @@ vi.mock("firebase/firestore", () => ({
     const prefix = q.path + "/";
     const docs = [...h.store.entries()]
       .filter(([p]) => p.startsWith(prefix) && !p.slice(prefix.length).includes("/"))
-      .filter(([, d]) => (q.cons || []).every((c) => !c.field || d[c.field] === c.value))
+      .filter(([, d]) =>
+        (q.cons || []).every((c) => !c.field || (Array.isArray(c.value) ? (c.value as unknown[]).includes(d[c.field]) : d[c.field] === c.value)),
+      )
       .map(([, d]) => ({ data: () => ({ ...d }) }));
     return { docs, empty: docs.length === 0, metadata: {} };
   },
@@ -45,6 +48,7 @@ vi.mock("firebase/firestore", () => ({
   },
   // A transaction with Firestore's guarantee: if a document it read changed before it commits, it re-runs.
   runTransaction: async (_db: unknown, fn: (tx: unknown) => Promise<unknown>) => {
+    if (h.txFail) throw new Error("offline");
     for (let attempt = 0; attempt < 10; attempt++) {
       const seen = new Map<string, number>();
       const queued: Array<[string, Record<string, unknown>]> = [];
@@ -93,6 +97,7 @@ vi.mock("./worksheetGradeService", () => ({ recordWorksheetQuestion: feed("works
 
 import { saveFullMockPaperSnapshot, fetchFullMockPaperSnapshot, deleteFullMockPaperSnapshot } from "./fullMockPaperStore";
 import { __resetOutboxForTests, drainOutbox, readOutbox } from "./sessionRecordsOutbox";
+import { writeSessionPerQuestion, writeSessionRecord } from "./sessionRecords";
 import {
   __resetGradedWhileAwayForTests,
   awayNoticeLine,
@@ -131,6 +136,7 @@ beforeEach(() => {
   h.versions.clear();
   h.activeUid = UID;
   h.midTx = null;
+  h.txFail = false;
   localStorage.clear();
   __resetOutboxForTests();
   __resetGradedWhileAwayForTests();
@@ -211,7 +217,12 @@ describe("(2) MI is fed once for a record the server saved; (3) the notices", ()
       { surface: "full-mock", worksheetId: "ws-fm-2", qNumber: 4 },
     ]);
     // N1: the record is NOT rewritten — only its flag moves (claimed in a transaction); everything else, updatedAt included, stays
-    expect(h.store.get(`sessionRecords/${UID}/records/FM-M-02`)).toEqual({ ...serverRecord(), miIntake: "claimed" });
+    expect(h.store.get(`sessionRecords/${UID}/records/FM-M-02`)).toEqual({
+      ...serverRecord(),
+      miIntake: "done",
+      miIntakeFed: 2,
+      miIntakeClaimedAt: T + 120_000,
+    });
     expect(getAwayNotices().map((n) => [n.code, n.state])).toEqual([["FM-M-02", "graded"]]);
     expect(awayNoticeLine(getAwayNotices()[0])).toBe("Your Maths · Mock #2 is graded — see results");
     expect(getAwayNotices()[0].href).toBe("/full-mock/10/Maths?review=FM-M-02");
@@ -273,48 +284,84 @@ describe("(2) MI is fed once for a record the server saved; (3) the notices", ()
 describe("REVIEW B1 — MI is fed by exactly ONE reader (the claim)", () => {
   const REC = `sessionRecords/${UID}/records/FM-M-02`;
   const KEY = "k".repeat(32);
-  const seed = () => {
-    h.store.set(REC, serverRecord());
+  const seed = (over: Record<string, unknown> = {}) => {
+    h.store.set(REC, serverRecord(over));
     h.store.set(`sessionRecords/${UID}/perQuestion/fm:FM-M-02`, serverPayload());
   };
 
   it("(1) interrupted job, page open: the page claims and feeds; another device's open then feeds nothing", async () => {
     seed(); // the server's interrupt() wrote the partial record, "pending"
-    expect(await claimMiIntake(UID, "FM-M-02", { pageKey: KEY })).toBe(true); // the page's interrupted path
+    expect(await claimMiIntake(UID, "FM-M-02", { pageKey: KEY }, T)).toEqual({ state: "won", from: 0 });
     expect(h.store.get(REC)?.miIntake).toBe("claimed");
-    await reconcileGradedWhileAway(user, T + 60_000); // the other device
+    await reconcileGradedWhileAway(user, T + 60_000); // the other device, inside the claim's lease
     expect(h.feeds).toEqual([]);
   });
 
-  it("(2) phone tab frozen, laptop feeds; the phone resumes and its claim fails (with its key, or resumed without it)", async () => {
+  it("(2) phone tab frozen, laptop feeds; the phone resumes and its claim is LOST (with its key, or resumed without it)", async () => {
     seed();
     await reconcileGradedWhileAway(user, T + 60_000); // laptop
     expect(h.feeds.length).toBe(2);
-    expect(await claimMiIntake(UID, "FM-M-02", { pageKey: KEY })).toBe(false); // phone, same page
-    expect(await claimMiIntake(UID, "FM-M-02", { pageKey: null })).toBe(false); // phone after a reload (resume)
+    expect((await claimMiIntake(UID, "FM-M-02", { pageKey: KEY })).state).toBe("lost"); // phone, same page
+    expect((await claimMiIntake(UID, "FM-M-02", { pageKey: null })).state).toBe("lost"); // phone after a reload
   });
 
   it("(3) same tab: the app-open check and the page race; exactly one wins", async () => {
     seed();
-    // the page's claim reads "pending"; before it commits, the app-open check claims and commits first
     h.midTx = async () => {
-      expect(await claimMiIntake(UID, "FM-M-02", "app-open")).toBe(true);
+      expect((await claimMiIntake(UID, "FM-M-02", "app-open", T)).state).toBe("won");
     };
-    expect(await claimMiIntake(UID, "FM-M-02", { pageKey: KEY })).toBe(false); // re-run sees "claimed"
-    const both = await Promise.all([claimMiIntake(UID, "FM-M-02", "app-open"), claimMiIntake(UID, "FM-M-02", { pageKey: KEY })]);
-    expect(both).toEqual([false, false]);
+    expect((await claimMiIntake(UID, "FM-M-02", { pageKey: KEY }, T)).state).toBe("lost"); // re-run sees "claimed"
+    const both = await Promise.all([claimMiIntake(UID, "FM-M-02", "app-open", T), claimMiIntake(UID, "FM-M-02", { pageKey: KEY }, T)]);
+    expect(both.map((c) => c.state)).toEqual(["lost", "lost"]);
   });
 
-  it("a page is the only reader when the server saved nothing for its grade (no record / another grade's key / no flag)", async () => {
-    expect(await claimMiIntake(UID, "FM-M-09", { pageKey: KEY })).toBe(true);
+  it("N-b: a page is the only reader when the server saved nothing for its grade (no record / another grade's key / no flag)", async () => {
+    expect((await claimMiIntake(UID, "FM-M-09", { pageKey: KEY })).state).toBe("own");
     h.store.set(REC, serverRecord({ miIntakeKey: "x".repeat(32) }));
-    expect(await claimMiIntake(UID, "FM-M-02", { pageKey: KEY })).toBe(true);
+    expect((await claimMiIntake(UID, "FM-M-02", { pageKey: KEY })).state).toBe("own");
     const { miIntake: _a, miIntakeKey: _b, ...pageWritten } = serverRecord();
     void _a;
     void _b;
     h.store.set(REC, pageWritten);
-    expect(await claimMiIntake(UID, "FM-M-02", { pageKey: null })).toBe(true);
-    expect(await claimMiIntake(UID, "FM-M-02", "app-open")).toBe(false);
+    // a RESUMED page (its key from the job store, or none) whose grade the server did not record owns it
+    expect((await claimMiIntake(UID, "FM-M-02", { pageKey: null })).state).toBe("own");
+    expect((await claimMiIntake(UID, "FM-M-02", { pageKey: KEY })).state).toBe("own");
+    expect((await claimMiIntake(UID, "FM-M-02", "app-open")).state).toBe("lost");
+  });
+
+  it("R1: an ERRORING claim is never a win, and the page's whole-record save KEEPS the pending flag → the next open feeds exactly once", async () => {
+    seed();
+    h.txFail = true; // the network drops as the result lands
+    expect((await claimMiIntake(UID, "FM-M-02", { pageKey: KEY })).state).toBe("error");
+    h.txFail = false;
+    // the page saves its own copy of the grade (no intake fields) — the REAL guarded write
+    const { miIntake: _a, miIntakeKey: _b, updatedAt: _c, ...pageRecord } = serverRecord();
+    void _a;
+    void _b;
+    void _c;
+    writeSessionRecord(user, pageRecord as never);
+    writeSessionPerQuestion(user, { ...serverPayload(), miIntake: undefined } as never);
+    await flush();
+    await flush();
+    expect(h.store.get(REC)?.miIntake).toBe("pending");
+    expect(h.store.get(REC)?.miIntakeKey).toBe(KEY);
+    expect((h.store.get(`sessionRecords/${UID}/perQuestion/fm:FM-M-02`) as { miIntake?: unknown })?.miIntake).toBeTruthy();
+    await reconcileGradedWhileAway(user, T + 60_000);
+    expect(h.feeds.length).toBe(2);
+    await reconcileGradedWhileAway(user, T + 120_000);
+    expect(h.feeds.length).toBe(2); // exactly once
+  });
+
+  it("N-a: a stopped intake resumes where it stopped — the next reader feeds only the rest, never a row twice", async () => {
+    seed();
+    // a reader took row 0 and vanished (tab closed): claimed, progress 1, its lease long expired
+    h.store.set(REC, serverRecord({ miIntake: "claimed", miIntakeFed: 1, miIntakeClaimedAt: T }));
+    await reconcileGradedWhileAway(user, T + 60_000); // inside the lease: left alone
+    expect(h.feeds).toEqual([]);
+    await reconcileGradedWhileAway(user, T + 60 * 60 * 1000); // lease ran out: taken over from row 1
+    expect(h.feeds.map((f) => f.qNumber)).toEqual([4]);
+    expect(h.store.get(REC)?.miIntake).toBe("done");
+    expect(h.store.get(REC)?.miIntakeFed).toBe(2);
   });
 
   it("N2: a pending record whose payload is missing is settled 'unrecoverable' and never re-read", async () => {
@@ -337,7 +384,7 @@ describe("REVIEW B2 — notices and intake belong to ONE student", () => {
     expect(getAwayNoticesFor(UID)).toEqual([]);
   });
 
-  it("a sign-out mid-intake stops before the next write and publishes nothing", async () => {
+  it("a sign-out mid-intake stops before the next MI write and hands the claim back with its progress", async () => {
     h.store.set(`sessionRecords/${UID}/records/FM-M-02`, serverRecord());
     h.store.set(`sessionRecords/${UID}/perQuestion/fm:FM-M-02`, serverPayload());
     // the student switches right after the claim commits
@@ -347,6 +394,7 @@ describe("REVIEW B2 — notices and intake belong to ONE student", () => {
     await reconcileGradedWhileAway(user, T + 60_000);
     expect(h.feeds).toEqual([]); // no MI write for A after the switch
     expect(h.store.get(`sessionRecords/${UID}/records/FM-M-02`)?.miIntake).toBe("pending"); // handed back: A's next open feeds it
+    expect(h.store.get(`sessionRecords/${UID}/records/FM-M-02`)?.miIntakeFed).toBe(0);
     expect(getAwayNoticesFor(UID)).toEqual([]);
     expect(getAwayNoticesFor("u-other")).toEqual([]);
   });
