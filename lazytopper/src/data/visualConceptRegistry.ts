@@ -345,8 +345,9 @@ export const ALL_VISUALS: ChapterVisuals[] = [...MATHS_VISUALS, ...SCIENCE_VISUA
 // =============================================================================
 import { MATHS_FIGURE_VISUALS } from "./figures/mathsFigureVisuals";
 import { SCIENCE_FIGURE_VISUALS } from "./figures/scienceFigureVisuals";
+import { CLASS12_MATHS_FIGURE_VISUALS } from "./figures/class12MathsFigureVisuals";
 
-export { MATHS_FIGURE_VISUALS, SCIENCE_FIGURE_VISUALS };
+export { MATHS_FIGURE_VISUALS, SCIENCE_FIGURE_VISUALS, CLASS12_MATHS_FIGURE_VISUALS };
 
 /**
  * Resolve the RASTER source figure(s) bound to a specific question id, in source
@@ -357,7 +358,7 @@ export { MATHS_FIGURE_VISUALS, SCIENCE_FIGURE_VISUALS };
  */
 export function getFiguresForQuestion(questionId: string | undefined | null): VisualConcept[] {
   if (!questionId) return [];
-  return [...MATHS_FIGURE_VISUALS, ...SCIENCE_FIGURE_VISUALS].filter(
+  return [...MATHS_FIGURE_VISUALS, ...SCIENCE_FIGURE_VISUALS, ...CLASS12_MATHS_FIGURE_VISUALS].filter(
     (f) => f.questionId === questionId
   );
 }
