@@ -18,6 +18,24 @@ import { C12_MATHS_THREE_D_GEOMETRY_PYQ } from "./three-dimensional-geometry.pyq
 import { C12_MATHS_LINEAR_PROGRAMMING_PYQ } from "./linear-programming.pyq";
 import { C12_MATHS_PROBABILITY_PYQ } from "./probability.pyq";
 
+
+
+// C12-NIGHT-SQP imports begin
+import { C12_MATHS_RELATIONS_AND_FUNCTIONS_SQP } from "./relations-and-functions.sqp";
+import { C12_MATHS_INVERSE_TRIG_SQP } from "./inverse-trigonometric-functions.sqp";
+import { C12_MATHS_MATRICES_SQP } from "./matrices.sqp";
+import { C12_MATHS_DETERMINANTS_SQP } from "./determinants.sqp";
+import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_SQP } from "./continuity-and-differentiability.sqp";
+import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_SQP } from "./applications-of-derivatives.sqp";
+import { C12_MATHS_INTEGRALS_SQP } from "./integrals.sqp";
+import { C12_MATHS_APPLICATION_OF_INTEGRALS_SQP } from "./application-of-integrals.sqp";
+import { C12_MATHS_DIFFERENTIAL_EQUATIONS_SQP } from "./differential-equations.sqp";
+import { C12_MATHS_VECTORS_SQP } from "./vectors.sqp";
+import { C12_MATHS_THREE_D_GEOMETRY_SQP } from "./three-dimensional-geometry.sqp";
+import { C12_MATHS_LINEAR_PROGRAMMING_SQP } from "./linear-programming.sqp";
+import { C12_MATHS_PROBABILITY_SQP } from "./probability.sqp";
+// C12-NIGHT-SQP imports end
+
 export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_PYQ,
   ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_PYQ,
@@ -32,4 +50,19 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_THREE_D_GEOMETRY_PYQ,
   ...C12_MATHS_LINEAR_PROGRAMMING_PYQ,
   ...C12_MATHS_PROBABILITY_PYQ,
+  // C12-NIGHT-SQP spreads begin
+  ...C12_MATHS_RELATIONS_AND_FUNCTIONS_SQP,
+  ...C12_MATHS_INVERSE_TRIG_SQP,
+  ...C12_MATHS_MATRICES_SQP,
+  ...C12_MATHS_DETERMINANTS_SQP,
+  ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_SQP,
+  ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_SQP,
+  ...C12_MATHS_INTEGRALS_SQP,
+  ...C12_MATHS_APPLICATION_OF_INTEGRALS_SQP,
+  ...C12_MATHS_DIFFERENTIAL_EQUATIONS_SQP,
+  ...C12_MATHS_VECTORS_SQP,
+  ...C12_MATHS_THREE_D_GEOMETRY_SQP,
+  ...C12_MATHS_LINEAR_PROGRAMMING_SQP,
+  ...C12_MATHS_PROBABILITY_SQP,
+  // C12-NIGHT-SQP spreads end
 ];

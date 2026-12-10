@@ -378,6 +378,90 @@
         1345
       ],
       "sha256": "319fbc1527db33ddac521002f8b0b9188d62c0167d9f2af133927a909f48fb51"
+    },
+    {
+      "rowId": "C12M-SQP-2026-27-1",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-SQP-2026-27-1.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2026-27/Maths-SQP.pdf",
+      "page": 1,
+      "renderDpi": 220,
+      "cropBox": [
+        600,
+        1700,
+        1146,
+        2124
+      ],
+      "sha256": "e9cc8aa63591262c99539d12625841d0f3b3c22693828185d381ff3f9a13087d"
+    },
+    {
+      "rowId": "C12M-SQP-2026-27-25",
+      "file": "/figures/c12-maths/linear-programming/C12M-SQP-2026-27-25.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2026-27/Maths-SQP.pdf",
+      "page": 5,
+      "renderDpi": 220,
+      "cropBox": [
+        624,
+        180,
+        1230,
+        546
+      ],
+      "sha256": "8e541800a23252e997c4c025c54d06d15f9e263094175ce025e92b9950b34a64"
+    },
+    {
+      "rowId": "C12M-SQP-2025-26-1",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-SQP-2025-26-1.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2025-26/Maths-SQP.pdf",
+      "page": 1,
+      "renderDpi": 200,
+      "cropBox": [
+        590,
+        1490,
+        1050,
+        1812
+      ],
+      "sha256": "73e5d7e081fd7d50b4e55e28e7b511786bbbe0f997866df2256bd304ef8fa03c"
+    },
+    {
+      "rowId": "C12M-SQP-2025-26-16",
+      "file": "/figures/c12-maths/linear-programming/C12M-SQP-2025-26-16.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2025-26/Maths-SQP.pdf",
+      "page": 3,
+      "renderDpi": 200,
+      "cropBox": [
+        556,
+        1536,
+        1104,
+        1980
+      ],
+      "sha256": "b7b049323ce68852731897b1cf84c7a093a821377f5d3411a2db1653fd7d72b0"
+    },
+    {
+      "rowId": "C12M-SQP-2025-26-17",
+      "file": "/figures/c12-maths/linear-programming/C12M-SQP-2025-26-17.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2025-26/Maths-SQP.pdf",
+      "page": 4,
+      "renderDpi": 200,
+      "cropBox": [
+        510,
+        620,
+        1130,
+        1200
+      ],
+      "sha256": "628ec6aa5b6aa6e028c2c14777d7c5ae1f7299ea9b8db036293f0716b276592e"
+    },
+    {
+      "rowId": "C12M-SQP-2025-26-23b",
+      "file": "/figures/c12-maths/application-of-integrals/C12M-SQP-2025-26-23b.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2025-26/Maths-SQP.pdf",
+      "page": 5,
+      "renderDpi": 200,
+      "cropBox": [
+        470,
+        1766,
+        1180,
+        2112
+      ],
+      "sha256": "2616f018727eaae002e00732b29c15ae54b7d6a215c403461ca51562e7ed4aa2"
     }
   ]
 }
