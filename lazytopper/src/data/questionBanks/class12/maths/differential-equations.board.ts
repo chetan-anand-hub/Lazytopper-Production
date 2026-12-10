@@ -1,6 +1,6 @@
 // Class 12 Maths — CBSE board-paper PYQs 2019, 2020 and 2024 compartment, chapter: Differential Equations
 // C12-NIGHT-BOARD. Source: CBSE Class XII Mathematics (041) official question papers + marking schemes (cbseacademic.nic.in);
-// 2024 compartment papers (65/S/1-3) have no published marking scheme: solved and verified by LazyTopper (rows flagged in the PR).
+// 2024 compartment papers (65/S/1-3): first solved by LazyTopper (no marking scheme then); every 2024-65-S-* row re-checked against CBSE's official marking scheme on 11 Dec 2026 (answers, steps, mark split) in C12-BOARD-2024.
 // Old-pattern mapping: 6-mark long answers -> 5-mark Section D; 4-mark -> 3-mark Section C (steps merged to fit; no marks invented).
 // Notation as the existing 65/1/1 rows. ncertRef unset. pyqSet = first set (of those with a question paper) in which the question appears.
 
@@ -173,7 +173,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2024-65-S-1-29", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Linear DEs dy/dx + py = q and dx/dy + px = q", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Find the general solution of the differential equation y dx − x dy + (x log x) dx = 0.",
     answer: "y = (x/2)(log x)² + Cx",
-    solutionSteps: ["[1 mark] Rewrite as dy/dx − y/x = log x, a linear equation with P = −1/x and Q = log x.", "[1 mark] I.F. = e^(∫ −1/x dx) = 1/x, so d/dx(y/x) = (log x)/x.", "[1 mark] y/x = ∫ (log x)/x dx = (log x)²/2 + C, so y = (x/2)(log x)² + Cx."],
+    solutionSteps: ["[0.5 mark] Rewrite as dy/dx − y/x = log x, a linear equation.", "[0.5 mark] P = −1/x and Q = log x.", "[0.5 mark] I.F. = e^(∫ −1/x dx) = 1/x.", "[1 mark] The solution is y · (1/x) = ∫ (log x)(1/x) dx.", "[0.5 mark] y/x = (log x)²/2 + C, so y = (x/2)(log x)² + Cx."],
     finalAnswer: "y = (x/2)(log x)² + Cx",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/1",
   },
@@ -188,7 +188,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2024-65-S-2-29", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Variables separable; homogeneous first order first degree", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Find the particular solution of the differential equation x cos y dy = (x eˣ log x + eˣ) dx, given that y = π/2 when x = 1.",
     answer: "sin y = eˣ log x + 1",
-    solutionSteps: ["[1 mark] Divide by x: cos y dy = eˣ(log x + 1/x) dx.", "[1 mark] Since d/dx(eˣ log x) = eˣ log x + eˣ/x, integrating gives sin y = eˣ log x + C.", "[1 mark] At x = 1, y = π/2: 1 = 0 + C, so C = 1 and the solution is sin y = eˣ log x + 1."],
+    solutionSteps: ["[1 mark] Separating the variables: cos y dy = eˣ(log x + 1/x) dx.", "[1 mark] Integrating: sin y = eˣ log x + C.", "[0.5 mark] y = π/2 when x = 1 gives C = 1.", "[0.5 mark] The particular solution is sin y = 1 + eˣ log x."],
     finalAnswer: "sin y = eˣ log x + 1",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/2",
   },
@@ -203,7 +203,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2024-65-S-3-29", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Variables separable; homogeneous first order first degree", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Find the general solution of the differential equation dy/dx = xy log x log y.",
     answer: "log (log y) = (x²/2) log x − x²/4 + C",
-    solutionSteps: ["[1 mark] Separate the variables: dy/(y log y) = x log x dx.", "[1 mark] Left side: ∫ dy/(y log y) = log|log y|. Right side by parts: ∫ x log x dx = (x²/2) log x − ∫ x/2 dx = (x²/2) log x − x²/4.", "[1 mark] The general solution is log (log y) = (x²/2) log x − x²/4 + C."],
+    solutionSteps: ["[1 mark] Separating the variables: ∫ dy/(y log y) = ∫ x log x dx.", "[1.5 marks] log|log y| = (x²/2) log x − ∫ (1/x)(x²/2) dx + C (integrating by parts).", "[0.5 mark] log (log y) = (x²/2) log x − x²/4 + C."],
     finalAnswer: "log (log y) = (x²/2) log x − x²/4 + C",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/3",
   },

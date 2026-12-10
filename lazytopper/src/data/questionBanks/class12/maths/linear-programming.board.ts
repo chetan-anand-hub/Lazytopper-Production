@@ -1,6 +1,6 @@
 // Class 12 Maths — CBSE board-paper PYQs 2019, 2020 and 2024 compartment, chapter: Linear Programming
 // C12-NIGHT-BOARD. Source: CBSE Class XII Mathematics (041) official question papers + marking schemes (cbseacademic.nic.in);
-// 2024 compartment papers (65/S/1-3) have no published marking scheme: solved and verified by LazyTopper (rows flagged in the PR).
+// 2024 compartment papers (65/S/1-3): first solved by LazyTopper (no marking scheme then); every 2024-65-S-* row re-checked against CBSE's official marking scheme on 11 Dec 2026 (answers, steps, mark split) in C12-BOARD-2024.
 // Old-pattern mapping: 6-mark long answers -> 5-mark Section D; 4-mark -> 3-mark Section C (steps merged to fit; no marks invented).
 // Notation as the existing 65/1/1 rows. ncertRef unset. pyqSet = first set (of those with a question paper) in which the question appears.
 
@@ -104,7 +104,7 @@ export const C12_MATHS_LINEAR_PROGRAMMING_BOARD: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2024-65-S-1-35", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "D", marks: 5, format: "Long", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Solve the following linear programming problem graphically : Minimise Z = 6x + 7y subject to the constraints x + 2y ≥ 240, 3x + 4y ≤ 620, 2x + y ≥ 180, x, y ≥ 0.",
     answer: "Minimum value of Z is 940 at (40, 100)",
-    solutionSteps: ["[1 mark] Draw the lines x + 2y = 240, 3x + 4y = 620 and 2x + y = 180 and shade the feasible region of the constraints.", "[1 mark] The feasible region is the bounded triangle whose vertices are the pairwise intersections of the three lines.", "[1 mark] x + 2y = 240 and 2x + y = 180 meet at (40, 100); 2x + y = 180 and 3x + 4y = 620 meet at (20, 140); x + 2y = 240 and 3x + 4y = 620 meet at (140, 50).", "[1 mark] Z(40, 100) = 240 + 700 = 940, Z(20, 140) = 120 + 980 = 1100, Z(140, 50) = 840 + 350 = 1190.", "[1 mark] The region is bounded, so the minimum value of Z is 940, attained at (40, 100)."],
+    solutionSteps: ["[3.5 marks] Graph: draw x + 2y = 240, 3x + 4y = 620 and 2x + y = 180 in the first quadrant; the feasible region is the bounded triangle with corner points A(20, 140), B(40, 100) and C(140, 50).", "[1 mark] Z = 6x + 7y: Z(A) = 1100, Z(B) = 940, Z(C) = 1190.", "[0.5 mark] The minimum value of Z is 940, at x = 40, y = 100."],
     finalAnswer: "Minimum value of Z = 940 at (40, 100)",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/1",
   },

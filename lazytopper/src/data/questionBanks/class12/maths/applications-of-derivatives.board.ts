@@ -1,6 +1,6 @@
 // Class 12 Maths — CBSE board-paper PYQs 2019, 2020 and 2024 compartment, chapter: Application of Derivatives
 // C12-NIGHT-BOARD. Source: CBSE Class XII Mathematics (041) official question papers + marking schemes (cbseacademic.nic.in);
-// 2024 compartment papers (65/S/1-3) have no published marking scheme: solved and verified by LazyTopper (rows flagged in the PR).
+// 2024 compartment papers (65/S/1-3): first solved by LazyTopper (no marking scheme then); every 2024-65-S-* row re-checked against CBSE's official marking scheme on 11 Dec 2026 (answers, steps, mark split) in C12-BOARD-2024.
 // Old-pattern mapping: 6-mark long answers -> 5-mark Section D; 4-mark -> 3-mark Section C (steps merged to fit; no marks invented).
 // Notation as the existing 65/1/1 rows. ncertRef unset. pyqSet = first set (of those with a question paper) in which the question appears.
 
@@ -154,7 +154,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD: CanonicalQuestion[] = 
   { id: "C12M-PYQ-2024-65-S-1-23", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Maxima and minima (first and second derivative tests), real-life problems", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Given that f(x) = (log x)/x, find the point of local maximum of f(x).",
     answer: "x = e",
-    solutionSteps: ["[1 mark] f′(x) = (1 − log x)/x² = 0 gives log x = 1, i.e. x = e.", "[1 mark] f′(x) > 0 for x < e and f′(x) < 0 for x > e, so f′ changes sign from positive to negative at x = e. The point of local maximum is x = e (maximum value 1/e)."],
+    solutionSteps: ["[1 mark] f′(x) = (1 − log x)/x². f′(x) = 0 gives log x = 1, so x = e.", "[1 mark] f″(x) = (2x log x − 3x)/x⁴, so f″(e) = −1/e³ < 0. Hence x = e is the point of local maximum."],
     finalAnswer: "The point of local maximum is x = e",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/1",
   },
