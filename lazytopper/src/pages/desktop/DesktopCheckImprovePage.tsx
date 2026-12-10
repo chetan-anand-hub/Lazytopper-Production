@@ -18,8 +18,7 @@ import {
   isPremiumRequiredError,
   type PaidCallOptions,
 } from "../../ai/aiClient";
-import { recordMistake } from "../../services/mistakeIntelligence";
-import { recordAttempt, type DetectionOverrideLog } from "../../services/practiceInsights";
+import type { DetectionOverrideLog } from "../../services/practiceInsights";
 import { useAuth } from "../../context/AuthContext";
 import PackPromo from "../../components/packs/PackPromoLazy";
 import LandingOffer from "../../components/packs/LandingOfferLazy";
@@ -2434,34 +2433,20 @@ const DesktopCheckImprovePageInner: React.FC<{
     // only downgrade the save status — never surface a grading error, and never leave
     // the status stuck on "saving" via an unhandled rejection.
     try {
-      const rec = await recordMistake(user, graded, {
-        subject: ctx.subject,
-        topic: ctx.topicName,
-        topicKey: ctx.topicSlug, // canonical slug → aligns the weak-area bridge
-        question: ctx.question,
-        // SCORECARD-MI-1 (D5) — stable identity: this session + this question. A re-grade of
-        // the same answer replaces its entry; it never adds a second.
-        surface: "check-improve",
-        submissionId: ctx.sessionCode,
-      });
-      // Score-twin: persist the graded score as an attempt (feeds the Me
-      // scorecard / accuracy). Every graded answer, including full marks. Carries the
-      // detect-then-confirm telemetry (mark-scale source + any student override).
-      recordAttempt(user, {
-        subject: ctx.subject,
-        topic: ctx.topicName,
-        topicKey: ctx.topicSlug,
-        question: ctx.question,
-        marksScored: graded.marksAwarded,
-        marksAvailable: graded.totalMarks,
-        mode: "graded",
-        marksSource: ctx.marksSource ?? undefined,
-        detectionOverride: ctx.detectionOverride,
-        // H1 — the SAME submission identity as the MI entry: a re-grade replaces this attempt.
-        surface: "check-improve",
-        submissionId: ctx.sessionCode,
-        grade: graded,
-      });
+      // DURABLE-CI-1: the ONE single-check MI feed (recordMistake + its score twin recordAttempt, SCORECARD-MI-1 D5 / H1 stable
+      // identity: this session + this question) — services/checkImproveGradeService.recordCiSingleMi, the same call the next app
+      // open makes for a check graded while away. Carries the detect-then-confirm telemetry (mark-scale source + any override).
+      const rec = {
+        outcome: await recordCiSingleMi(user, ctx.sessionCode, {
+          subject: ctx.subject,
+          topicName: ctx.topicName,
+          topicSlug: ctx.topicSlug, // canonical slug → aligns the weak-area bridge
+          question: ctx.question,
+          ...(ctx.marksSource ? { marksSource: ctx.marksSource } : {}),
+          detectionOverride: ctx.detectionOverride,
+          graded,
+        }),
+      };
       switch (rec.outcome) {
         case "logged":
         case "duplicate":

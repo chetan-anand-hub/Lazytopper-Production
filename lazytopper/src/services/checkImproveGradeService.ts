@@ -179,7 +179,7 @@ export async function recordCiMiItem(user: AuthUser | null | undefined, code: st
 }
 
 /** A single check → the MI front door + its score twin (the page's persistMistakeLog, moved here). Returns the MI outcome. */
-export async function recordCiSingleMi(user: AuthUser | null | undefined, code: string, mi: CiSingleMi): Promise<string> {
+export async function recordCiSingleMi(user: AuthUser | null | undefined, code: string | undefined, mi: CiSingleMi): Promise<string> {
   const { recordMistake } = await import("./mistakeIntelligence");
   const { recordAttempt } = await import("./practiceInsights");
   const rec = await recordMistake(user ?? null, mi.graded, {
