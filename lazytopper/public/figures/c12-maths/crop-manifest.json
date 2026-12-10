@@ -2716,6 +2716,48 @@
         260
       ],
       "sha256": "df3db20703632286b70ad7fc2829e00876721b575bd0d8d917da6516ab0de0dc"
+    },
+    {
+      "rowId": "C12M-CBSECB-10",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-CBSECB-ch2-q4.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Mathematics_Vol2.pdf",
+      "page": 10,
+      "renderDpi": 200,
+      "cropBox": [
+        198,
+        1224,
+        1340,
+        1704
+      ],
+      "sha256": "6bbe395c3ba4bcdc850b45571b7a9411fb465f4cc1799c60f5f7d3a5ec36a7a0"
+    },
+    {
+      "rowId": "C12M-CBSECB-13",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-CBSECB-ch2-ramp.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Mathematics_Vol2.pdf",
+      "page": 12,
+      "renderDpi": 200,
+      "cropBox": [
+        165,
+        628,
+        926,
+        1505
+      ],
+      "sha256": "1039a6bf2440480ce491d78d5ea806a235d9da5b64839d70395f27f41b45db86"
+    },
+    {
+      "rowId": "C12M-CBSECB-15",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-CBSECB-ch2-case.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Mathematics_Vol2.pdf",
+      "page": 13,
+      "renderDpi": 200,
+      "cropBox": [
+        165,
+        397,
+        1092,
+        1158
+      ],
+      "sha256": "0b43c5f863346716984e4d09abdf11abbf5df36a0ceb1cb156ceb044fd27c878"
     }
   ]
 }

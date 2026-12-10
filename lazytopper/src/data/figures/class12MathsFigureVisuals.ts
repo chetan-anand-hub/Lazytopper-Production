@@ -204,6 +204,9 @@ export const CLASS12_MATHS_FIGURE_VISUALS: VisualConcept[] = [
   { id: "maths-c12-probability-fig-c12m-cbseqb-113-case", title: "Source figure", chapter: "Probability", subject: "maths", filePath: "/figures/c12-maths/probability/C12M-CBSEQB-case-guess.webp", keywords: [], isInteractive: false, questionId: "C12M-CBSEQB-113" },
   { id: "maths-c12-probability-fig-c12m-cbseqb-114-case", title: "Source figure", chapter: "Probability", subject: "maths", filePath: "/figures/c12-maths/probability/C12M-CBSEQB-case-guess.webp", keywords: [], isInteractive: false, questionId: "C12M-CBSEQB-114" },
   { id: "maths-c12-probability-fig-c12m-cbseqb-115-case", title: "Source figure", chapter: "Probability", subject: "maths", filePath: "/figures/c12-maths/probability/C12M-CBSEQB-case-guess.webp", keywords: [], isInteractive: false, questionId: "C12M-CBSEQB-115" },
+  { id: "maths-c12-inverse-trigonometric-functions-fig-c12m-cbsecb-10", title: "Source figure", chapter: "Inverse Trigonometric Functions", subject: "maths", filePath: "/figures/c12-maths/inverse-trigonometric-functions/C12M-CBSECB-ch2-q4.webp", keywords: [], isInteractive: false, questionId: "C12M-CBSECB-10" },
+  { id: "maths-c12-inverse-trigonometric-functions-fig-c12m-cbsecb-13", title: "Source figure", chapter: "Inverse Trigonometric Functions", subject: "maths", filePath: "/figures/c12-maths/inverse-trigonometric-functions/C12M-CBSECB-ch2-ramp.webp", keywords: [], isInteractive: false, questionId: "C12M-CBSECB-13" },
+  { id: "maths-c12-inverse-trigonometric-functions-fig-c12m-cbsecb-15", title: "Source figure", chapter: "Inverse Trigonometric Functions", subject: "maths", filePath: "/figures/c12-maths/inverse-trigonometric-functions/C12M-CBSECB-ch2-case.webp", keywords: [], isInteractive: false, questionId: "C12M-CBSECB-15" },
 ];
 
 /** Class 12 counterpart of getFiguresForQuestion(): exact, id-keyed, never heuristic. */
