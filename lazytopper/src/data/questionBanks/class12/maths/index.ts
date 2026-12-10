@@ -22,6 +22,7 @@ import { C12_MATHS_NCERT_RELATIONS_AND_FUNCTIONS } from "./relations-and-functio
 import { C12_MATHS_NCERT_INVERSE_TRIG } from "./inverse-trigonometric-functions.ncert";
 import { C12_MATHS_NCERT_MATRICES } from "./matrices.ncert";
 import { C12_MATHS_NCERT_DETERMINANTS } from "./determinants.ncert";
+import { C12_MATHS_NCERT_CONTINUITY_AND_DIFFERENTIABILITY } from "./continuity-and-differentiability.ncert";
 
 // C12-NIGHT-EXEMP-1 imports
 import { C12_MATHS_RELATIONS_AND_FUNCTIONS_EXEMPLAR } from "./relations-and-functions.exemplar";
@@ -61,4 +62,5 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_NCERT_INVERSE_TRIG,
   ...C12_MATHS_NCERT_MATRICES,
   ...C12_MATHS_NCERT_DETERMINANTS,
+  ...C12_MATHS_NCERT_CONTINUITY_AND_DIFFERENTIABILITY,
 ];
