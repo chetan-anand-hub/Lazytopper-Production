@@ -28,4 +28,12 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_SQP: CanonicalQuestion[] = [
     finalAnswer: "9; the area bounded by y = |x + 1|, the x-axis and the lines x = −4 and x = 2",
     isCompetencyBased: false,
   },
+  { id: "C12M-SQP-2024-25-18", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area of a region bounded by a curve and a line (e.g. parabola and line)", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "A student observes an open-air Honeybee nest on the branch of a tree, whose plane figure is of parabolic shape given by x² = 4y. Then the area (in sq units) of the region bounded by the parabola x² = 4y and the line y = 4 is",
+    options: ["32/3", "64/3", "128/3", "256/3"],
+    answer: "64/3",
+    solutionSteps: ["[1 mark] The region is symmetric about the y-axis, so area = 2∫_{0}^{4} 2√y dy = 4 · (2/3)[y^(3/2)] from 0 to 4 = (8/3) × 8 = 64/3 square units. Correct option: (B)."],
+    finalAnswer: "(B) 64/3",
+    isCompetencyBased: true,
+  },
 ];

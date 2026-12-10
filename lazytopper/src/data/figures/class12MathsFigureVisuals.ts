@@ -43,6 +43,9 @@ export const CLASS12_MATHS_FIGURE_VISUALS: VisualConcept[] = [
   { id: "maths-c12-linear-programming-fig-c12m-sqp-2025-26-16", title: "Source figure", chapter: "Linear Programming", subject: "maths", filePath: "/figures/c12-maths/linear-programming/C12M-SQP-2025-26-16.webp", keywords: [], isInteractive: false, questionId: "C12M-SQP-2025-26-16" },
   { id: "maths-c12-linear-programming-fig-c12m-sqp-2025-26-17", title: "Source figure", chapter: "Linear Programming", subject: "maths", filePath: "/figures/c12-maths/linear-programming/C12M-SQP-2025-26-17.webp", keywords: [], isInteractive: false, questionId: "C12M-SQP-2025-26-17" },
   { id: "maths-c12-application-of-integrals-fig-c12m-sqp-2025-26-23b", title: "Source figure", chapter: "Application of Integrals", subject: "maths", filePath: "/figures/c12-maths/application-of-integrals/C12M-SQP-2025-26-23b.webp", keywords: [], isInteractive: false, questionId: "C12M-SQP-2025-26-23b" },
+  { id: "maths-c12-inverse-trigonometric-functions-fig-c12m-sqp-2024-25-15", title: "Source figure", chapter: "Inverse Trigonometric Functions", subject: "maths", filePath: "/figures/c12-maths/inverse-trigonometric-functions/C12M-SQP-2024-25-15.webp", keywords: [], isInteractive: false, questionId: "C12M-SQP-2024-25-15" },
+  { id: "maths-c12-linear-programming-fig-c12m-sqp-2024-25-16", title: "Source figure", chapter: "Linear Programming", subject: "maths", filePath: "/figures/c12-maths/linear-programming/C12M-SQP-2024-25-16.webp", keywords: [], isInteractive: false, questionId: "C12M-SQP-2024-25-16" },
+  { id: "maths-c12-linear-programming-fig-c12m-sqp-2024-25-11", title: "Source figure", chapter: "Linear Programming", subject: "maths", filePath: "/figures/c12-maths/linear-programming/C12M-SQP-2024-25-11.webp", keywords: [], isInteractive: false, questionId: "C12M-SQP-2024-25-11" },
 ];
 
 /** Class 12 counterpart of getFiguresForQuestion(): exact, id-keyed, never heuristic. */

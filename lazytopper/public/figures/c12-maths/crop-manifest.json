@@ -462,6 +462,48 @@
         2112
       ],
       "sha256": "2616f018727eaae002e00732b29c15ae54b7d6a215c403461ca51562e7ed4aa2"
+    },
+    {
+      "rowId": "C12M-SQP-2024-25-15",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-SQP-2024-25-15.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2024-25/Maths-SQP.pdf",
+      "page": 3,
+      "renderDpi": 200,
+      "cropBox": [
+        440,
+        1430,
+        930,
+        2040
+      ],
+      "sha256": "1e6b387600c011545ed5fab08b056280f3206692383d865c1bb7dfb31274e6f5"
+    },
+    {
+      "rowId": "C12M-SQP-2024-25-16",
+      "file": "/figures/c12-maths/linear-programming/C12M-SQP-2024-25-16.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2024-25/Maths-SQP.pdf",
+      "page": 4,
+      "renderDpi": 200,
+      "cropBox": [
+        510,
+        206,
+        1130,
+        830
+      ],
+      "sha256": "a9956e3c6f438087be8c2c22d09aab23e6260c67a9188642bb81feac667f0751"
+    },
+    {
+      "rowId": "C12M-SQP-2024-25-11",
+      "file": "/figures/c12-maths/linear-programming/C12M-SQP-2024-25-11.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2024-25/Maths-SQP.pdf",
+      "page": 2,
+      "renderDpi": 200,
+      "cropBox": [
+        500,
+        1706,
+        1180,
+        2240
+      ],
+      "sha256": "f92899c8bdf65f8fa980392ac4d78981741e2023b48701a766dc4f7eda162ed3"
     }
   ]
 }
