@@ -40,6 +40,7 @@ const { extractPdfText, usableQuestionText } = require('../grading/pdfTextLayer.
 const { chooseNonce, fence } = require('../grading/fence.cjs');
 // GRADING-JOBS-1 J1 (owner ruling 7): background grading jobs on this same URL (opt-in, switch-gated).
 const jobsLib = require('../grading/jobs.cjs');
+const durableRecordLib = require('../grading/durableRecord.cjs'); // DURABLE-RESULTS-1
 const timingLib = require('../grading/timing.cjs');
 const freeCheckOneQuestion = require('../services/freeCheckOneQuestion.cjs'); // FREECHECK-ONEQ-1
 const gradeTimingLib = require('../grading/gradeTiming.cjs');
@@ -1581,6 +1582,9 @@ function createCheckSolutionRoute(deps) {
           total: (revealed ? sentQuestions : questions).length,
           meta: (revealed ? sentQuestions : questions).map((q) => ({ qNumber: q.qNumber, totalMarks: q.marks })),
           ...(revealedPreset ? { presetRows: revealedPreset } : {}),
+          // DURABLE-RESULTS-1: the page's record plan (text only) — the job's end saves the paper into the student's
+          // account even if the page was closed. Validated when used (durableRecord.cjs); absent = nothing more is written.
+          recordPlan: durableRecordLib.planJsonOf(payload),
           // D12: what the fair-use `finish` hooks would have committed — settled once, at the end.
           // LIMITS-1: the per-kind grading reservation rides along, so the job's end confirms or releases it.
           deferred: withTestSeriesDeferred(withLimitsDeferred(deferredCommitOf(res), limitsDeferredOf(res)), testSeriesDeferredOf(res)),
