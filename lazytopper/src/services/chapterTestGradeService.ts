@@ -45,7 +45,8 @@ import { scoreObjective } from "../lib/objectiveScoring";
 import { applyReveal, bankModelOf, revealPick } from "../lib/revealAnswer";
 import { REVEAL_FAILED_COPY } from "../lib/revealAnswerCopy";
 import { chapterTestFinalResponse } from "./paperGradeResponse";
-import { finalizeRecordPlan, interruptedBody, newPlanKey, planIfFits, type ChapterTestRecordPlan, type ServerMiIntake } from "./durableRecordPlan";
+import { contentPlanKey } from "./contentPlanKey";
+import { finalizeRecordPlan, interruptedBody, planIfFits, type ChapterTestRecordPlan, type ServerMiIntake } from "./durableRecordPlan";
 import { durablePlanWanted, noteGradeSaved, noteGradeSent, pageMiIntake, resumedPlanKey } from "./gradedWhileAway";
 import { recordRevealOnServer } from "./revealAnswerClient";
 import { adoptBankMark } from "./markOnPhoto";
@@ -315,7 +316,11 @@ export async function gradeChapterTestUpload(args: {
   // account when it finishes, even if this page is closed by then (never on a "grade the remaining N" subset or a resume).
   // REVIEW R1/N-b: the plan is built for every signed-in grade (the page's MI intake reads its items); it is SENT only with a
   // fresh background job. A resumed job finds the key it was sent with in its job store.
-  const planBody: ChapterTestRecordPlan = { v: 1 as const, key: newPlanKey(), kind: "chapter-test" as const, code, subject, topicKey, paper, objective, subjectiveQNumbers: subjectiveQuestions.map((q) => q.qNumber) };
+  // DURABLE-CI-1 (#2010 review N1 — never charged twice): the plan key comes from the CONTENT (paper, code, the uploaded sheet). A key
+  // minted per tap made a retry after a poll give-up a DIFFERENT request body, so gradingJobs dropped the kept job and graded (and
+  // charged) the same sheet again; the same sheet now resumes the kept job.
+  const planKeyNow = await contentPlanKey("chapter-test", [code, paper.worksheetId, upload.imageBase64]);
+  const planBody: ChapterTestRecordPlan = { v: 1 as const, key: planKeyNow, kind: "chapter-test" as const, code, subject, topicKey, paper, objective, subjectiveQNumbers: subjectiveQuestions.map((q) => q.qNumber) };
   const recordPlan = durablePlanWanted(user, args.job) ? planIfFits(planBody) : undefined;
   const intakeKey = recordPlan?.key ?? resumedPlanKey(args.job);
   const intakeItems = (body: WorksheetGradeResponse | null) =>

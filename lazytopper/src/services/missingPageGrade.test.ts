@@ -198,3 +198,19 @@ describe("#2010 review N1 — a DIFFERENT page while an earlier one is still bei
     expect(out).not.toHaveProperty("earlierPage");
   });
 });
+
+describe("#2010 review N1 (any grade) — the record plan key comes from the CONTENT: a retry of the same sheet is the same request", () => {
+  it("Chapter Test: the same sheet twice -> byte-identical requests (the kept job resumes, never a second charge); another sheet -> another key", async () => {
+    const { gradeChapterTestUpload } = await import("./chapterTestGradeService");
+    gradeWorksheetMock.mockResolvedValue(body([g(2, 3), g(3, 2), g(4, 1)]));
+    const job = { store: { read: () => null, write: () => undefined, clear: () => undefined }, paperKey: PAPER.worksheetId };
+    const args = { user: USER, paper: PAPER, code: "CT-M-RN-02", subject: "maths" as const, topicKey: "real-numbers", objective: OBJECTIVE, subjectiveQuestions: PAPER.questions.slice(1), upload: IMAGE, job };
+    await gradeChapterTestUpload(args);
+    await gradeChapterTestUpload(args);
+    await gradeChapterTestUpload({ ...args, upload: { imageBase64: "OTHER", imageMimeType: "image/jpeg" } });
+    const reqs = gradeWorksheetMock.mock.calls.map((c) => c[0] as { recordPlan?: { key: string } });
+    expect(reqs[0].recordPlan?.key).toMatch(/^[0-9a-f]{32}$/);
+    expect(JSON.stringify(reqs[1])).toBe(JSON.stringify(reqs[0]));
+    expect(reqs[2].recordPlan?.key).not.toBe(reqs[0].recordPlan?.key);
+  });
+});

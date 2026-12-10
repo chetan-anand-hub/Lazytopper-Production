@@ -39,6 +39,7 @@ import { isGradedQuestion, v2GradeFields } from "../lib/mistakeDisplay";
 import { conceptForBankQuestionId } from "./mistakeConcept";
 import { applyReveal, bankModelOf, revealPick } from "../lib/revealAnswer";
 import { worksheetFinalResponse } from "./paperGradeResponse";
+import { contentPlanKey } from "./contentPlanKey";
 import { finalizeRecordPlan, interruptedBody, newPlanKey, planIfFits, type ServerMiIntake, type WorksheetRecordPlan } from "./durableRecordPlan";
 import { durablePlanWanted, noteGradeSaved, noteGradeSent, pageMiIntake, resumedPlanKey } from "./gradedWhileAway";
 import { REVEAL_FAILED_COPY, isAwaitingUploadRow } from "../lib/revealAnswerCopy";
@@ -259,7 +260,8 @@ export async function gradeWorksheetAndRecord(
   if (durablePlanWanted(user, opts?.job)) {
     try {
       const nomen = await ensureWorksheetSessionCode(worksheet, user, listStoredWorksheetsLite());
-      recordPlan = planIfFits<WorksheetRecordPlan>({ v: 1, key: newPlanKey(), kind: "worksheet", code: nomen.code, worksheet });
+      // DURABLE-CI-1 (#2010 review N1): the key from the CONTENT, so a retry of the same sheet resumes the kept job (never charged twice).
+      recordPlan = planIfFits<WorksheetRecordPlan>({ v: 1, key: await contentPlanKey("worksheet", [nomen.code, worksheet.worksheetId, upload.imageBase64]), kind: "worksheet", code: nomen.code, worksheet });
       if (recordPlan) noteGradeSent(user, { code: nomen.code, surface: "worksheet", title: worksheet.title, subject: /sci/i.test(String(worksheet.subject || "")) ? "science" : "maths" });
     } catch {
       recordPlan = undefined; // no plan: the page saves the record itself, exactly as before

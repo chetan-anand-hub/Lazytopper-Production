@@ -71,7 +71,8 @@ export function fullMockQuestionId(worksheetId: string, qNumber: number): string
 // DURABLE-RESULTS-1: buildFullMockResponse moved, byte-for-byte, to the PURE module paperGradeResponse.ts; re-exported here.
 export { buildFullMockResponse } from "./paperGradeResponse";
 import { fullMockFinalResponse } from "./paperGradeResponse";
-import { finalizeRecordPlan, interruptedBody, newPlanKey, planIfFits, type FullMockRecordPlan, type ServerMiIntake } from "./durableRecordPlan";
+import { contentPlanKey } from "./contentPlanKey";
+import { finalizeRecordPlan, interruptedBody, planIfFits, type FullMockRecordPlan, type ServerMiIntake } from "./durableRecordPlan";
 import { durablePlanWanted, noteGradeSaved, noteGradeSent, pageMiIntake, resumedPlanKey } from "./gradedWhileAway";
 
 /** Adapt one legible per-question grade into the CheckSolutionResponse shape the
@@ -238,7 +239,11 @@ export async function gradeFullMockUpload(args: {
   // account when it finishes, even if this page is closed by then (never on a "grade the remaining N" subset or a resume).
   // REVIEW R1/N-b: the plan is built for every signed-in grade (the page's MI intake reads its items); it is SENT only with a
   // fresh background job. A resumed job finds the key it was sent with in its job store.
-  const planBody: FullMockRecordPlan = { v: 1 as const, key: newPlanKey(), kind: "full-mock" as const, code, subject, paper, objective, subjectiveQNumbers: subjectiveQuestions.map((q) => q.qNumber), ...(focus ? { focus } : {}) };
+  // DURABLE-CI-1 (#2010 review N1 — never charged twice): the plan key comes from the CONTENT (paper, code, the uploaded sheet). A key
+  // minted per tap made a retry after a poll give-up a DIFFERENT request body, so gradingJobs dropped the kept job and graded (and
+  // charged) the same sheet again; the same sheet now resumes the kept job.
+  const planKeyNow = await contentPlanKey("full-mock", [code, paper.worksheetId, upload.imageBase64]);
+  const planBody: FullMockRecordPlan = { v: 1 as const, key: planKeyNow, kind: "full-mock" as const, code, subject, paper, objective, subjectiveQNumbers: subjectiveQuestions.map((q) => q.qNumber), ...(focus ? { focus } : {}) };
   const recordPlan = durablePlanWanted(user, args.job) ? planIfFits(planBody) : undefined;
   const intakeKey = recordPlan?.key ?? resumedPlanKey(args.job);
   const intakeItems = (body: WorksheetGradeResponse | null) =>
