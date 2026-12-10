@@ -18,6 +18,7 @@
 //     unknowable → questionIds stays [] (concept derivation is bank-matched-only);
 //   • topicSource is stamped at write time from the LIVE session — never backfilled.
 
+import { singleNotFoundAsNotAttempted } from "../lib/notFoundNotAttempted";
 import { noteFirstGraded } from "../analytics/firstGraded";
 import type { AuthUser } from "../context/AuthContext";
 import type { CheckSolutionResponse, WorksheetGradeResponse } from "../ai/aiClient";
@@ -76,7 +77,9 @@ export function deriveTopicSource(topicSlug: string, topicTouched: boolean): Ses
 export function singleCheckToWorksheetResponse(graded: CheckSolutionResponse): WorksheetGradeResponse {
   const totalMarks = Number(graded.totalMarks) || 0;
   const marksAwarded = Number(graded.marksAwarded) || 0;
-  const result = {
+  // MISSING-PAGE-1 (owner ruling 10 Dec 2026, every surface): the answer not found on the page is "Not attempted · 0" (MI is fed
+  // from the RAW check, which stays not graded — so never a mistake); an unreadable answer stays not graded.
+  const result = singleNotFoundAsNotAttempted({
     qNumber: 1,
     couldNotRead: false,
     totalMarks,
@@ -93,10 +96,12 @@ export function singleCheckToWorksheetResponse(graded: CheckSolutionResponse): W
     teacherNote: graded.teacherNote ?? "",
     ...(graded.objective === true ? { objective: true } : {}),
     ...v2GradeFields(graded),
+    // MISSING-PAGE-1: the grader's note on a not-graded answer travels, so "not found on the page" is told from "could not read".
+    ...(graded.couldNotRead === true && typeof (graded as { note?: unknown }).note === "string" ? { note: (graded as { note?: string }).note } : {}),
     // GRADED-SHEET-V2 (owner 9 Dec 21:18) — the full worked solution the check returned (AC-SOLUTION-1) is kept on the
     // saved result, so a re-opened check's graded sheet prints it too. Display only: no mark, type or MI reads it.
     ...(graded.modelSolution ? { modelSolution: graded.modelSolution } : {}),
-  };
+  } as WorksheetGradeResponse["results"][number]);
   if (!isGradedQuestion(result)) {
     return {
       ok: true,
@@ -115,7 +120,7 @@ export function singleCheckToWorksheetResponse(graded: CheckSolutionResponse): W
     totalQuestions: 1,
     gradedCount: 1,
     pendingCount: 0,
-    gradedMarksAwarded: marksAwarded,
+    gradedMarksAwarded: Number(result.marksAwarded) || 0,
     gradedMarksTotal: totalMarks,
     worksheetTotalMarks: totalMarks,
   };

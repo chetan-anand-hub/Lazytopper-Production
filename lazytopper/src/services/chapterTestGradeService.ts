@@ -22,6 +22,7 @@
 // record, the scorecard hero + four-type + A–D lens, the graded PDF, and the re-open
 // payload — exactly the shape the worksheet path already produces.
 
+import { isNotFoundNotAttempted } from "../lib/notFoundNotAttempted";
 import { noteFirstGraded } from "../analytics/firstGraded";
 import type { AuthUser } from "../context/AuthContext";
 import type { GradingJobOptions } from "../ai/gradingJobs";
@@ -231,6 +232,9 @@ export async function recordChapterTestQuestion(
   // REVEAL-ANSWER-1 — a question the student chose to see the answer to is not a mistake and not an attempt: nothing is recorded
   // (the not-found / not-attempted rule). The server returns such a row on a later grade of the paper; it never reaches MI.
   if (g && g.revealedAnswer === true) return null;
+  // MISSING-PAGE-1 (owner ruling 10 Dec 2026): an answer NOT FOUND on the pages is "Not attempted · 0" — never a mistake, never an
+  // attempt, never MI / weak. Its row is graded (it is in the total), so the graded-row gate below would let it through.
+  if (isNotFoundNotAttempted(g)) return null;
   // PR-2 — not graded (unreadable, option unread, answer does not match its question) feeds
   // nothing: no MI entry, no attempt, never a 0.
   if (!isGradedQuestion(g) || !q) return null;

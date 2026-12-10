@@ -1,5 +1,6 @@
 // src/pages/PracticePage.tsx
 /* eslint-disable react-hooks/exhaustive-deps */
+import { asNotFoundNotAttempted } from "../lib/notFoundNotAttempted";
 import type { WorksheetGradeResponse, WorksheetQuestionGrade } from "../ai/aiClient";
 import { asRevealedRow, bankModelOf, isRevealAnswerDisabled, revealPick } from "../lib/revealAnswer";
 import { AWAITING_UPLOAD_NOTE, type RevealedModel } from "../lib/revealAnswerCopy";
@@ -3981,10 +3982,12 @@ const packTopicKey = useMemo(() => {
     // merged re-grade of just those answers is a follow-up), never a guessed mark.
     const unread: WorksheetQuestionGrade[] = committedPoolSelection.displayed.flatMap((q, i) => {
       const e = entries[i];
-      const st = e && !e.graded ? e.notGraded : undefined;
-      return !(String(q.id) in revealedById) && (st === "could-not-read" || st === "unread-option")
-        ? [{ qNumber: i + 1, couldNotRead: true, totalMarks: Number(q.marks) || 0 } as WorksheetQuestionGrade]
-        : [];
+      if (String(q.id) in revealedById || !e) return [];
+      const totalMarks = Number(q.marks) || 0;
+      // not found on the photo: "Not attempted · 0" (graded), listed as "No answer found on your pages"
+      if (e.notFoundOnPages) return [asNotFoundNotAttempted({ qNumber: i + 1, couldNotRead: true, totalMarks, note: "not found on the uploaded pages" } as WorksheetQuestionGrade)];
+      const st = !e.graded ? e.notGraded : undefined;
+      return st === "could-not-read" || st === "unread-option" ? [{ qNumber: i + 1, couldNotRead: true, totalMarks } as WorksheetQuestionGrade] : [];
     });
     return withMissingPage(withRevealAnswer(variant, view, {
       onReveal: canRevealQp ? (i: number) => void revealQp(view, [i]) : null,

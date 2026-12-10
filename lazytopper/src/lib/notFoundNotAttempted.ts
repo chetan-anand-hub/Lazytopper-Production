@@ -18,7 +18,7 @@
  * Mistake Intelligence: the row is not attempted (its whole loss is in the `unattempted` bucket), never a mistake; the grade
  * service feeds MI from the grader's own rows, where it is still not graded, so no entry and no attempt is written for it.
  */
-import type { WorksheetQuestionGrade } from "../ai/aiClient";
+import type { WorksheetGradeResponse, WorksheetQuestionGrade } from "../ai/aiClient";
 import { gradeStateOf, isGradedQuestion, isNotFoundOnPages, isQuestionNotAttempted, objectiveMarksLost } from "./mistakeDisplay";
 
 /**
@@ -158,4 +158,36 @@ export function notCountedReasonOf(rows: ReadonlyArray<WorksheetQuestionGrade> |
   if (missing && !unread) return "not-found";
   if (unread && !missing) return "unreadable";
   return null;
+}
+
+const halfMark = (n: number) => Math.round(n * 2) / 2;
+
+/**
+ * MISSING-PAGE-1 (owner ruling 10 Dec 2026, "make this for all the surfaces"): a whole response with every not-found answer counted
+ * "Not attempted · 0" (notFoundAsNotAttempted) and its counts / graded marks recomputed from the rows; the paper's own full marks
+ * (`worksheetTotalMarks`) kept. The SAME object when nothing converts. Used by the Worksheet, Answer Checker and Quick Practice
+ * results (the Chapter Test / Full Mock builder applies the rule itself). PURE.
+ */
+export function withNotFoundAsNotAttempted<R extends WorksheetGradeResponse>(response: R): R {
+  if (!response || !Array.isArray(response.results)) return response;
+  const results = notFoundAsNotAttempted(response.results);
+  if (results.every((r, i) => r === response.results[i])) return response;
+  const done = results.filter((r) => isGradedQuestion(r));
+  return {
+    ...response,
+    results,
+    gradedCount: done.length,
+    pendingCount: results.length - done.length,
+    gradedMarksAwarded: halfMark(done.reduce((t, r) => t + (Number(r.marksAwarded) || 0), 0)),
+    gradedMarksTotal: halfMark(done.reduce((t, r) => t + (Number(r.totalMarks) || 0), 0)),
+  };
+}
+
+/**
+ * MISSING-PAGE-1 — ONE question checked on its own (Answer Checker single, Important Questions): there is no other answer to
+ * prove the page was the student's, so the "nothing gradable" guard of a paper does not apply — the question's own answer not
+ * being on the page IS the finding. Not found -> "Not attempted · 0"; anything else unchanged. PURE.
+ */
+export function singleNotFoundAsNotAttempted<T extends WorksheetQuestionGrade>(row: T): T {
+  return (row && row.revealedAnswer !== true ? asNotFoundNotAttempted(row) : row) as T;
 }

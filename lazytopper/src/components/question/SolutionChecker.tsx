@@ -1473,7 +1473,15 @@ export function SolutionChecker({
           {/* PR-2 (B8) — a result that was not graded: its honest state, no mark, no steps. */}
           {!isGradedQuestion(result) ? (
             <>
-              <GradeStateNotice question={result} />
+              {/* MISSING-PAGE-1 (owner ruling 10 Dec 2026, every surface): no answer found on the page = "Not attempted · 0" (never a
+                  mistake — the check is not recorded as one); only an unreadable answer keeps its "not graded" notice. */}
+              {isMissingRow(result as never) ? (
+                <div className="lt-sc-reupload" data-testid="sc-single-not-attempted">
+                  <b>Not attempted · 0</b> — no answer found on your page.
+                </div>
+              ) : (
+                <GradeStateNotice question={result} />
+              )}
               {/* MISSING-PAGE-1 (owner rulings A) — a single answer not found / not read (Important Questions, every checker card):
                   the owner's line and ONE way on — back to the empty answer, same question. The unread check charged nothing. */}
               {isUnreadableRow(result as never) || isMissingRow(result as never) ? (

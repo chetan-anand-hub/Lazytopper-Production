@@ -14,7 +14,7 @@ import type { WorksheetGradeResponse, WorksheetQuestionGrade } from "../ai/aiCli
 import { stampFromPaper } from "../components/results/sectionTypeLens";
 import type { PersistedWorksheet, PersistedWorksheetQuestion } from "./worksheetSessionStore";
 import { isGradedQuestion, objectiveMarksLost, withEffectiveCounts } from "../lib/mistakeDisplay";
-import { notFoundAsNotAttempted } from "../lib/notFoundNotAttempted";
+import { notFoundAsNotAttempted, withNotFoundAsNotAttempted } from "../lib/notFoundNotAttempted";
 import { withRevealedModels } from "../lib/revealAnswer";
 import { AWAITING_UPLOAD_NOTE } from "../lib/revealAnswerCopy";
 import type { ObjectiveScore } from "./chapterTestGradeService";
@@ -125,7 +125,9 @@ export function buildFullMockResponse(args: {
 /** The worksheet's finished grade as every reader sees it (worksheetGradeService.gradeWorksheetAndRecord): one set of counts,
  *  each row stamped with its bank section and type, a revealed row given its bank answer back. */
 export function worksheetFinalResponse(worksheet: PersistedWorksheet, raw: WorksheetGradeResponse): WorksheetGradeResponse {
-  return withRevealedModels(stampFromPaper(withEffectiveCounts(raw), worksheet.questions, { blueprintFallback: true }), worksheet.questions);
+  // MISSING-PAGE-1 (owner ruling 10 Dec 2026, every surface): an answer not found on the pages is "Not attempted · 0" — the page and
+  // the server's durable record both build the worksheet through THIS function, so the two agree.
+  return withRevealedModels(stampFromPaper(withEffectiveCounts(withNotFoundAsNotAttempted(raw)), worksheet.questions, { blueprintFallback: true }), worksheet.questions);
 }
 
 /** A Chapter Test's finished grade (chapterTestGradeService.gradeChapterTestUpload): objective + subjective, one set of counts. */
