@@ -504,6 +504,48 @@
         2240
       ],
       "sha256": "f92899c8bdf65f8fa980392ac4d78981741e2023b48701a766dc4f7eda162ed3"
+    },
+    {
+      "rowId": "C12M-SQP-2023-24-37a",
+      "file": "/figures/c12-maths/vectors/C12M-SQP-2023-24-37a.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2023-24/Maths-SQP.pdf",
+      "page": 7,
+      "renderDpi": 200,
+      "cropBox": [
+        890,
+        620,
+        1500,
+        1060
+      ],
+      "sha256": "af3803773ae31ed490c24fcdc6b563e151dd501cecd38c887c0dc61896fae0a1"
+    },
+    {
+      "rowId": "C12M-SQP-2023-24-37b",
+      "file": "/figures/c12-maths/vectors/C12M-SQP-2023-24-37b.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2023-24/Maths-SQP.pdf",
+      "page": 7,
+      "renderDpi": 200,
+      "cropBox": [
+        890,
+        620,
+        1500,
+        1060
+      ],
+      "sha256": "af3803773ae31ed490c24fcdc6b563e151dd501cecd38c887c0dc61896fae0a1"
+    },
+    {
+      "rowId": "C12M-SQP-2023-24-11",
+      "file": "/figures/c12-maths/linear-programming/C12M-SQP-2023-24-11.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2023-24/Maths-SQP.pdf",
+      "page": 2,
+      "renderDpi": 200,
+      "cropBox": [
+        300,
+        1575,
+        900,
+        2012
+      ],
+      "sha256": "67b91ed8f812af07450816bbb6fdcba7f76fbd0b75757acfff61bd345ac593bb"
     }
   ]
 }

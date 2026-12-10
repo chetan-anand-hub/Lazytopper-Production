@@ -46,6 +46,9 @@ export const CLASS12_MATHS_FIGURE_VISUALS: VisualConcept[] = [
   { id: "maths-c12-inverse-trigonometric-functions-fig-c12m-sqp-2024-25-15", title: "Source figure", chapter: "Inverse Trigonometric Functions", subject: "maths", filePath: "/figures/c12-maths/inverse-trigonometric-functions/C12M-SQP-2024-25-15.webp", keywords: [], isInteractive: false, questionId: "C12M-SQP-2024-25-15" },
   { id: "maths-c12-linear-programming-fig-c12m-sqp-2024-25-16", title: "Source figure", chapter: "Linear Programming", subject: "maths", filePath: "/figures/c12-maths/linear-programming/C12M-SQP-2024-25-16.webp", keywords: [], isInteractive: false, questionId: "C12M-SQP-2024-25-16" },
   { id: "maths-c12-linear-programming-fig-c12m-sqp-2024-25-11", title: "Source figure", chapter: "Linear Programming", subject: "maths", filePath: "/figures/c12-maths/linear-programming/C12M-SQP-2024-25-11.webp", keywords: [], isInteractive: false, questionId: "C12M-SQP-2024-25-11" },
+  { id: "maths-c12-vectors-fig-c12m-sqp-2023-24-37a", title: "Source figure", chapter: "Vector Algebra", subject: "maths", filePath: "/figures/c12-maths/vectors/C12M-SQP-2023-24-37a.webp", keywords: [], isInteractive: false, questionId: "C12M-SQP-2023-24-37a" },
+  { id: "maths-c12-vectors-fig-c12m-sqp-2023-24-37b", title: "Source figure", chapter: "Vector Algebra", subject: "maths", filePath: "/figures/c12-maths/vectors/C12M-SQP-2023-24-37b.webp", keywords: [], isInteractive: false, questionId: "C12M-SQP-2023-24-37b" },
+  { id: "maths-c12-linear-programming-fig-c12m-sqp-2023-24-11", title: "Source figure", chapter: "Linear Programming", subject: "maths", filePath: "/figures/c12-maths/linear-programming/C12M-SQP-2023-24-11.webp", keywords: [], isInteractive: false, questionId: "C12M-SQP-2023-24-11" },
 ];
 
 /** Class 12 counterpart of getFiguresForQuestion(): exact, id-keyed, never heuristic. */
