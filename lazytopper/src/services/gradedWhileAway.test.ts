@@ -1,0 +1,229 @@
+// @vitest-environment jsdom
+/**
+ * DURABLE-RESULTS-1 — the page side of a paper that finished while no page was open, against a fake Firestore:
+ *   (1) [FU-FM-SUBMIT-SNAPSHOT-RACE] a paper snapshot saved at submit is in the device outbox BEFORE its first send: a
+ *       "tab closed" (the send never settles) leaves it behind, the next app open re-sends it, and until then this device
+ *       can still read the paper; a graded paper's snapshot, once deleted, is never re-created by a queued copy;
+ *   (2) a record the SERVER saved (`miIntake: "pending"`) is fed to MI once on the next open, through the surface's own
+ *       per-question path, then rewritten WITHOUT the flag; a second open feeds nothing;
+ *   (3) the return notices: "graded" for a paper graded while away, "still being graded" for one sent from this device
+ *       that has no grade yet; never a notice for a paper the account does not hold.
+ */
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+
+const h = vi.hoisted(() => ({
+  store: new Map<string, Record<string, unknown>>(),
+  hang: false,
+  releasers: [] as Array<() => void>,
+  feeds: [] as Array<{ surface: string; worksheetId: string; qNumber: number }>,
+}));
+
+vi.mock("./firebaseClient", () => ({ firestoreDb: { __fake: true } }));
+vi.mock("./studentProgressStore", () => ({ getActiveProgressUser: () => "u-away" }));
+vi.mock("firebase/firestore", () => ({
+  doc: (_db: unknown, ...segs: string[]) => ({ path: segs.join("/") }),
+  collection: (_db: unknown, ...segs: string[]) => ({ path: segs.join("/") }),
+  where: (field: string, op: string, value: unknown) => ({ field, op, value }),
+  limit: (n: number) => ({ limit: n }),
+  query: (col: { path: string }, ...cons: Array<{ field?: string; value?: unknown }>) => ({ path: col.path, cons }),
+  getDocs: async (q: { path: string; cons?: Array<{ field?: string; value?: unknown }> }) => {
+    const prefix = q.path + "/";
+    const docs = [...h.store.entries()]
+      .filter(([p]) => p.startsWith(prefix) && !p.slice(prefix.length).includes("/"))
+      .filter(([, d]) => (q.cons || []).every((c) => !c.field || d[c.field] === c.value))
+      .map(([, d]) => ({ data: () => ({ ...d }) }));
+    return { docs, empty: docs.length === 0, metadata: {} };
+  },
+  getDoc: async (ref: { path: string }) => {
+    const present = h.store.has(ref.path);
+    const data = h.store.get(ref.path);
+    return { exists: () => present, data: () => (data ? { ...data } : undefined), metadata: {} };
+  },
+  setDoc: (ref: { path: string }, data: Record<string, unknown>) => {
+    if (h.hang) return new Promise<void>((resolve) => h.releasers.push(() => { h.store.set(ref.path, { ...data }); resolve(); }));
+    h.store.set(ref.path, { ...data });
+    return Promise.resolve();
+  },
+  deleteDoc: async (ref: { path: string }) => {
+    h.store.delete(ref.path);
+  },
+}));
+const feed = (surface: string) => async (_u: unknown, worksheetId: string, _q: unknown, g: { qNumber: number }) => {
+  h.feeds.push({ surface, worksheetId, qNumber: g.qNumber });
+  return null;
+};
+vi.mock("./fullMockGradeService", () => ({ recordFullMockQuestion: feed("full-mock") }));
+vi.mock("./chapterTestGradeService", () => ({ recordChapterTestQuestion: feed("chapter-test") }));
+vi.mock("./worksheetGradeService", () => ({ recordWorksheetQuestion: feed("worksheet") }));
+
+import { saveFullMockPaperSnapshot, fetchFullMockPaperSnapshot, deleteFullMockPaperSnapshot } from "./fullMockPaperStore";
+import { __resetOutboxForTests, drainOutbox, readOutbox } from "./sessionRecordsOutbox";
+import {
+  __resetGradedWhileAwayForTests,
+  awayNoticeLine,
+  awayResultHref,
+  getAwayNotices,
+  noteGradeSaved,
+  noteGradeSent,
+  readInFlight,
+  reconcileGradedWhileAway,
+  durablePlanWanted,
+} from "./gradedWhileAway";
+
+const UID = "u-away";
+const user = { uid: UID, isLocalSession: false } as never;
+const flush = async () => {
+  for (let i = 0; i < 12; i++) await Promise.resolve();
+};
+const T = 1_800_000_000_000;
+
+function snapshot(code = "FM-M-02", worksheetId = "ws-fm-2") {
+  return {
+    code, name: "Maths · Mock #2", subject: "Maths" as const, grade: "10",
+    paper: { worksheetId, createdAt: "x", title: "Maths · Mock #2", subject: "Maths", grade: "10", sectionFilter: "All", totalMarks: 80, questions: [{ qNumber: 1, id: "b1", subject: "Maths", topicKey: "real-numbers", topicLabel: "Real Numbers", section: "A", marks: 1, questionText: "Q1" }] },
+    startedAt: T, durationMs: 1000, objective: { results: [], awarded: 0, total: 0, answeredCount: 0, totalQuestions: 0 },
+  };
+}
+
+beforeEach(() => {
+  h.store.clear();
+  h.hang = false;
+  h.releasers.length = 0;
+  h.feeds.length = 0;
+  localStorage.clear();
+  __resetOutboxForTests();
+  __resetGradedWhileAwayForTests();
+  vi.spyOn(console, "warn").mockImplementation(() => {});
+});
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
+
+describe("(1) the paper saved at submit survives an immediate tab close", () => {
+  it("queued on the device before the first send; a closed tab leaves it; the next open writes it", async () => {
+    h.hang = true; // the tab closes before the write settles
+    saveFullMockPaperSnapshot(user, snapshot());
+    expect(readOutbox(UID).map((e) => `${e.kind}:${e.id}`)).toEqual(["paper:fullMockPapers/FM-M-02"]);
+    // this device can still open the paper while it is not online yet
+    expect((await fetchFullMockPaperSnapshot(user, "FM-M-02"))?.paper.worksheetId).toBe("ws-fm-2");
+    // "reload": the in-memory chain is gone, the outbox entry is not
+    __resetOutboxForTests();
+    h.hang = false;
+    await drainOutbox(UID);
+    await flush();
+    expect(h.store.get(`sessionRecords/${UID}/fullMockPapers/FM-M-02`)?.code).toBe("FM-M-02");
+    expect(readOutbox(UID)).toEqual([]);
+  });
+
+  it("RECORD-SAFE-1: a code holding a DIFFERENT paper is never overwritten (the entry settles without writing)", async () => {
+    h.store.set(`sessionRecords/${UID}/fullMockPapers/FM-M-02`, { code: "FM-M-02", paper: { worksheetId: "other" } });
+    saveFullMockPaperSnapshot(user, snapshot());
+    await flush();
+    expect((h.store.get(`sessionRecords/${UID}/fullMockPapers/FM-M-02`) as { paper: { worksheetId: string } }).paper.worksheetId).toBe("other");
+    expect(readOutbox(UID)).toEqual([]);
+  });
+
+  it("a graded paper's snapshot, once deleted, is never re-created by a queued copy", async () => {
+    h.hang = true;
+    saveFullMockPaperSnapshot(user, snapshot());
+    deleteFullMockPaperSnapshot(user, "FM-M-02", "ws-fm-2");
+    expect(readOutbox(UID)).toEqual([]);
+    __resetOutboxForTests();
+    h.hang = false;
+    await drainOutbox(UID);
+    await flush();
+    expect(h.store.has(`sessionRecords/${UID}/fullMockPapers/FM-M-02`)).toBe(false);
+  });
+});
+
+function serverRecord(over: Record<string, unknown> = {}) {
+  return {
+    id: "FM-M-02", worksheetId: "ws-fm-2", surface: "full-mock", title: "Maths · Mock #2", subject: "maths", topicKeys: ["real-numbers"],
+    questionIds: ["b1", "b2"], marksAwarded: 5, marksTotal: 8, status: "graded", fourType: { conceptual: 1, calculation: 0, silly: 0, presentation: 0 },
+    sectionBreakdown: null, gradedAt: T + 60_000, perQuestionRef: "fm:FM-M-02", dedupKey: `${UID}::FM-M-02`, writtenGraded: true,
+    miIntake: "pending", updatedAt: "2027-01-15T08:00:00.000Z", ...over,
+  };
+}
+function serverPayload() {
+  return {
+    ref: "fm:FM-M-02", code: "FM-M-02", worksheetId: "ws-fm-2", surface: "full-mock", gradedAt: T + 60_000,
+    response: { ok: true, results: [], totalQuestions: 0, gradedCount: 0, pendingCount: 0, gradedMarksAwarded: 0, gradedMarksTotal: 0 },
+    miIntake: {
+      v: 1, surface: "full-mock", worksheetId: "ws-fm-2",
+      items: [
+        { q: { qNumber: 3, id: "b3", subject: "Maths", topicKey: "real-numbers", topicLabel: "Real Numbers", questionText: "Q3" }, g: { qNumber: 3 } },
+        { q: { qNumber: 4, id: "b4", subject: "Maths", topicKey: "real-numbers", topicLabel: "Real Numbers", questionText: "Q4" }, g: { qNumber: 4 } },
+      ],
+    },
+  };
+}
+
+describe("(2) MI is fed once for a record the server saved; (3) the notices", () => {
+  it("feeds every kept row through the surface's own path, clears the flag, and announces it", async () => {
+    h.store.set(`sessionRecords/${UID}/records/FM-M-02`, serverRecord());
+    h.store.set(`sessionRecords/${UID}/perQuestion/fm:FM-M-02`, serverPayload());
+    await reconcileGradedWhileAway(user, T + 120_000);
+    await flush();
+    expect(h.feeds).toEqual([
+      { surface: "full-mock", worksheetId: "ws-fm-2", qNumber: 3 },
+      { surface: "full-mock", worksheetId: "ws-fm-2", qNumber: 4 },
+    ]);
+    expect(h.store.get(`sessionRecords/${UID}/records/FM-M-02`)?.miIntake).toBeUndefined(); // rewritten without the flag
+    expect(getAwayNotices().map((n) => [n.code, n.state])).toEqual([["FM-M-02", "graded"]]);
+    expect(awayNoticeLine(getAwayNotices()[0])).toBe("Your Maths · Mock #2 is graded — see results");
+    expect(getAwayNotices()[0].href).toBe("/full-mock/10/Maths?review=FM-M-02");
+    // a second open feeds nothing
+    h.feeds.length = 0;
+    await reconcileGradedWhileAway(user, T + 180_000);
+    expect(h.feeds).toEqual([]);
+  });
+
+  it("a record the PAGE wrote (no flag) is never fed again", async () => {
+    const { miIntake: _m, ...pageWritten } = serverRecord();
+    void _m;
+    h.store.set(`sessionRecords/${UID}/records/FM-M-02`, pageWritten);
+    h.store.set(`sessionRecords/${UID}/perQuestion/fm:FM-M-02`, serverPayload());
+    await reconcileGradedWhileAway(user, T + 120_000);
+    expect(h.feeds).toEqual([]);
+    expect(getAwayNotices()).toEqual([]);
+  });
+
+  it("a paper sent from this device: 'still being graded' while recent, 'graded' once its record is graded, dropped when stale", async () => {
+    noteGradeSent(user, { code: "CT-M-RN-02", surface: "chapter-test", title: "Real Numbers · Test #2", subject: "maths", topicKey: "real-numbers" }, T);
+    // the awaiting (objective-only) record is NOT a graded paper
+    h.store.set(`sessionRecords/${UID}/records/CT-M-RN-02`, { ...serverRecord({ id: "CT-M-RN-02", surface: "chapter-test", status: "partial", writtenGraded: false, gradedAt: T - 1000 }), miIntake: undefined });
+    await reconcileGradedWhileAway(user, T + 60_000);
+    expect(getAwayNotices().map((n) => [n.code, n.state])).toEqual([["CT-M-RN-02", "grading"]]);
+    expect(awayNoticeLine(getAwayNotices()[0])).toBe("Your Real Numbers · Test #2 is still being graded — check back in a few minutes");
+    // graded since (by the page on another device, or by the server)
+    h.store.set(`sessionRecords/${UID}/records/CT-M-RN-02`, { ...serverRecord({ id: "CT-M-RN-02", surface: "chapter-test", title: "Real Numbers · Test #2", status: "partial", writtenGraded: true, gradedAt: T + 50_000, topicKeys: ["real-numbers"] }), miIntake: undefined });
+    await reconcileGradedWhileAway(user, T + 90_000);
+    expect(getAwayNotices().map((n) => [n.code, n.state])).toEqual([["CT-M-RN-02", "partly"]]);
+    expect(getAwayNotices()[0].href).toBe("/chapter-test/10/Maths/real-numbers?review=CT-M-RN-02");
+    expect(readInFlight(UID)).toEqual([]);
+    // a paper with no record and an old note: no notice, the note goes
+    noteGradeSent(user, { code: "FM-S-01", surface: "full-mock", title: "Science · Mock #1", subject: "science" }, T);
+    await reconcileGradedWhileAway(user, T + 2 * 60 * 60 * 1000);
+    expect(getAwayNotices()).toEqual([]);
+    expect(readInFlight(UID)).toEqual([]);
+  });
+
+  it("the page saved it itself: the note goes, no notice", async () => {
+    noteGradeSent(user, { code: "WS-M-RN-03", surface: "worksheet", title: "Real Numbers", subject: "maths" }, T);
+    noteGradeSaved(user, "WS-M-RN-03");
+    expect(readInFlight(UID)).toEqual([]);
+  });
+
+  it("only a signed-in student's FRESH background job carries a plan", () => {
+    const job = { store: {} as never, paperKey: "k" };
+    expect(durablePlanWanted(user, job)).toBe(true);
+    expect(durablePlanWanted(user, undefined)).toBe(false);
+    expect(durablePlanWanted(user, { ...job, resumeOnly: true })).toBe(false);
+    expect(durablePlanWanted(user, { ...job, continueFrom: {} as never })).toBe(false);
+    expect(durablePlanWanted({ uid: "x", isLocalSession: true } as never, job)).toBe(false);
+    expect(awayResultHref({ code: "WS-M-RN-03", surface: "worksheet", subject: "maths" })).toBe(
+      "/practice/worksheets?subject=Maths&scope=full-subject&review=WS-M-RN-03",
+    );
+  });
+});

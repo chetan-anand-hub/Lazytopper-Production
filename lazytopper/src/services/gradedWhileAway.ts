@@ -93,7 +93,7 @@ function writeInFlight(uid: string, list: InFlightGrade[]): void {
 
 /** Should this grade carry a record plan? A signed-in student's FRESH background job only: never a resume (nothing is
  *  sent) and never a "grade the remaining N" subset (its rows are not the whole paper). PURE. */
-export function durablePlanWanted(user: AuthUser | null | undefined, job: Pick<GradingJobOptions, "continueFrom" | "resumeOnly"> | undefined): boolean {
+export function durablePlanWanted(user: AuthUser | null | undefined, job: GradingJobOptions | undefined): boolean {
   return !!cloudUid(user) && !!job && !job.continueFrom && !job.resumeOnly;
 }
 
