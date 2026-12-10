@@ -13,4 +13,11 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2023S4C: CanonicalQuestion[
     finalAnswer: "2π square units",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/4/2",
   },
+  { id: "C12M-PYQ-2023-65-C-1-34", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Find the area of the triangle ABC bounded by the lines represented by the equations 5x − 2y − 10 = 0, x − y − 9 = 0 and 3x − 4y − 6 = 0, using integration method.",
+    answer: "343/3 square units",
+    solutionSteps: ["[1 mark] Vertices: 5x − 2y = 10 and x − y = 9 meet at (−8/3, −35/3); 5x − 2y = 10 and 3x − 4y = 6 meet at (2, 0); x − y = 9 and 3x − 4y = 6 meet at (30, 21).", "[1 mark] On [−8/3, 2] the upper boundary is y = (5x − 10)/2 and the lower is y = x − 9; on [2, 30] the upper is y = (3x − 6)/4 and the lower is y = x − 9.", "[1.5 marks] Area = ∫_{−8/3}^{2} ((3x + 8)/2) dx + ∫_{2}^{30} ((30 − x)/4) dx.", "[1 mark] First integral = [3x²/4 + 4x] from −8/3 to 2 = 49/3; second integral = [(30x − x²/2)/4] from 2 to 30 = 98.", "[0.5 mark] Area = 49/3 + 98 = 343/3 square units."],
+    finalAnswer: "343/3 square units",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/C/1",
+  },
 ];
