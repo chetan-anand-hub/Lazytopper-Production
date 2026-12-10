@@ -235,6 +235,15 @@ import { C12_MATHS_THREE_D_GEOMETRY_BOARD2023S25 } from "./three-dimensional-geo
 import { C12_MATHS_LINEAR_PROGRAMMING_BOARD2023S25 } from "./linear-programming.board2023s25";
 import { C12_MATHS_PROBABILITY_BOARD2023S25 } from "./probability.board2023s25";
 
+// C12-BOARD-2025-B
+import { C12_MATHS_VECTORS_BOARD2025B } from "./vectors.board2025b";
+import { C12_MATHS_MATRICES_BOARD2025B } from "./matrices.board2025b";
+import { C12_MATHS_INVERSE_TRIG_BOARD2025B } from "./inverse-trigonometric-functions.board2025b";
+import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_BOARD2025B } from "./continuity-and-differentiability.board2025b";
+import { C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2025B } from "./application-of-integrals.board2025b";
+import { C12_MATHS_INTEGRALS_BOARD2025B } from "./integrals.board2025b";
+import { C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2025B } from "./relations-and-functions.board2025b";
+import { C12_MATHS_LINEAR_PROGRAMMING_BOARD2025B } from "./linear-programming.board2025b";
 export const class12MathsBank: CanonicalQuestion[] = [
   // C12-BOARD-2024 spreads begin
   ...C12_MATHS_PROBABILITY_BOARD2024,
@@ -430,4 +439,13 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_THREE_D_GEOMETRY_BOARD2023S25,
   ...C12_MATHS_LINEAR_PROGRAMMING_BOARD2023S25,
   ...C12_MATHS_PROBABILITY_BOARD2023S25,
+  // C12-BOARD-2025-B
+  ...C12_MATHS_VECTORS_BOARD2025B,
+  ...C12_MATHS_MATRICES_BOARD2025B,
+  ...C12_MATHS_INVERSE_TRIG_BOARD2025B,
+  ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_BOARD2025B,
+  ...C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2025B,
+  ...C12_MATHS_INTEGRALS_BOARD2025B,
+  ...C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2025B,
+  ...C12_MATHS_LINEAR_PROGRAMMING_BOARD2025B,
 ];
