@@ -55,8 +55,12 @@ describe("Class 12 Maths bank guards", () => {
   });
   it("PYQ rows carry year + set and MCQ/AR rows have 4 options with the answer among them", () => {
     for (const q of class12MathsBank) {
-      expect(q.pyqYear, q.id).toMatch(/^20\d\d$/);
-      expect(q.pyqSet, q.id).toBe("65/1/1");
+      if (q.id.startsWith("C12M-PYQ-")) {
+        expect(q.pyqYear, q.id).toMatch(/^20\d\d$/);
+        expect(q.pyqSet, q.id).toBe("65/1/1");
+      } else {
+        expect(q.pyqYear, q.id).toBeUndefined(); // non-board rows (EXEMP/NCERT/...) carry no board year/set
+      }
       expect(q.ncertRef, q.id).toBeUndefined();
       if (q.section === "A") {
         expect(q.options, q.id).toHaveLength(4);
