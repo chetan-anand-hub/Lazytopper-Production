@@ -201,7 +201,14 @@ export type MiClaimant = "app-open" | { pageKey: string | null };
  *   own   — the server saved nothing to feed for THIS grade: the page is the only reader (page claimants only);
  *   error — the claim could not be made (offline, an error): do not feed, and KEEP the flag pending (the next open feeds it).
  */
-export type MiClaim = { state: "won"; from: number } | { state: "lost" } | { state: "own" } | { state: "error" };
+export type MiClaim = { state: "won"; from: number; token: string } | { state: "lost" } | { state: "own" } | { state: "error" };
+
+/** A fresh claim token (REVIEW L1): 32 hex from the platform CSPRNG. Only the holder of the CURRENT token may write progress. */
+function newClaimToken(): string {
+  const b = new Uint8Array(16);
+  globalThis.crypto.getRandomValues(b);
+  return Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
+}
 
 /** A claim whose claimer vanished (tab closed mid-intake) can be taken over after this long; feeding resumes at `miIntakeFed`. */
 export const MI_CLAIM_LEASE_MS = 15 * 60 * 1000;
@@ -236,8 +243,9 @@ export async function claimMiIntake(uid: string, code: string, who: MiClaimant, 
         const now = d.miIntake === "claimed" ? nowMs ?? Date.now() : 0; // the clock is read only to age a claim
         if (!claimable(d, now)) return { state: "lost" };
         const from = Math.max(0, Math.floor(Number(d.miIntakeFed) || 0));
-        tx.update(ref, { miIntake: "claimed", miIntakeClaimedAt: nowMs ?? Date.now(), miIntakeFed: from });
-        return { state: "won", from };
+        const token = newClaimToken();
+        tx.update(ref, { miIntake: "claimed", miIntakeClaimedAt: nowMs ?? Date.now(), miIntakeFed: from, miIntakeClaimId: token });
+        return { state: "won", from, token };
       }),
     );
   } catch (error) {
@@ -246,14 +254,26 @@ export async function claimMiIntake(uid: string, code: string, who: MiClaimant, 
   }
 }
 
-/** A record field write in a transaction, only while the record is still in `expect` state. Best effort; false on failure. */
-async function setIntakeFields(uid: string, code: string, expect: SessionRecord["miIntake"][], fields: Record<string, unknown>): Promise<boolean> {
+/**
+ * A record field write in a transaction, only while the record is still in `expect` state — and, with `token`, only while THIS
+ * reader still holds the claim (REVIEW L1: a reader that stalled past the lease and was taken over can never write progress,
+ * finish or hand back over the new holder's claim). Best effort; false on failure or on a lost claim.
+ */
+async function setIntakeFields(
+  uid: string,
+  code: string,
+  expect: SessionRecord["miIntake"][],
+  fields: Record<string, unknown>,
+  token?: string,
+): Promise<boolean> {
   try {
     return await withFirestore(({ fs, db }) =>
       fs.runTransaction(db, async (tx) => {
         const ref = fs.doc(db, ...recordPath(uid, code));
         const snap = await tx.get(ref);
-        if (!snap.exists() || !expect.includes((snap.data() as Partial<SessionRecord>).miIntake)) return false;
+        const d = snap.exists() ? (snap.data() as Partial<SessionRecord>) : null;
+        if (!d || !expect.includes(d.miIntake)) return false;
+        if (token !== undefined && d.miIntakeClaimId !== token) return false;
         tx.update(ref, fields);
         return true;
       }),
@@ -273,8 +293,10 @@ async function settleUnrecoverable(uid: string, code: string): Promise<void> {
 /**
  * Feed the items of a WON claim, from `from`, PROGRESS BEFORE FEED (REVIEW N-a): row i is marked taken (`miIntakeFed = i+1`) in
  * the record before it is fed, so no row is ever fed twice — a reader that stops (sign-out, closed tab, a lost network) leaves
- * the record saying exactly where to resume, and the next claim resumes there. If marking fails, feeding stops (the claim's
- * lease then lets the next open resume). On a sign-out the claim is handed back ("pending", progress kept). At the end: "done".
+ * the record saying exactly where to resume, and the next claim resumes there. On a sign-out the claim is handed back
+ * ("pending", progress kept). At the end: "done".
+ * REVIEW L1: every write carries the claim `token` (a reader taken over after the lease writes nothing more and feeds nothing
+ * more), and each progress write refreshes `miIntakeClaimedAt` (a heartbeat: a LIVE reader is never taken over).
  * Returns how many items were fed by this call.
  */
 export async function feedClaimed<T>(
@@ -282,22 +304,24 @@ export async function feedClaimed<T>(
   code: string,
   items: readonly T[],
   from: number,
+  token: string,
   feedOne: (item: T) => Promise<unknown>,
   stillCurrent: () => boolean = () => true,
+  nowFn: () => number = () => Date.now(),
 ): Promise<number> {
   let fed = 0;
   for (let i = from; i < items.length; i++) {
     if (!stillCurrent()) {
-      await setIntakeFields(uid, code, ["claimed"], { miIntake: "pending", miIntakeFed: i });
+      await setIntakeFields(uid, code, ["claimed"], { miIntake: "pending", miIntakeFed: i }, token);
       return fed;
     }
-    if (!(await setIntakeFields(uid, code, ["claimed"], { miIntakeFed: i + 1 }))) return fed;
+    if (!(await setIntakeFields(uid, code, ["claimed"], { miIntakeFed: i + 1, miIntakeClaimedAt: nowFn() }, token))) return fed;
     // Sequential, like the services: recordMistake reads and writes the device-local dedup list.
     // eslint-disable-next-line no-await-in-loop
     await feedOne(items[i]);
     fed += 1;
   }
-  await setIntakeFields(uid, code, ["claimed"], { miIntake: "done", miIntakeFed: items.length });
+  await setIntakeFields(uid, code, ["claimed"], { miIntake: "done", miIntakeFed: items.length }, token);
   return fed;
 }
 
@@ -322,7 +346,8 @@ export async function pageMiIntake<T>(args: {
   legacyFeed: () => Promise<void>;
 }): Promise<{ keepPending: boolean }> {
   const uid = cloudUid(args.user);
-  if (!uid || (!args.sentPlan && !args.job?.resumeOnly)) {
+  // REVIEW C3: a resumed job with no stored plan key was sent WITHOUT a plan — the server records no such grade: the page's alone.
+  if (!uid || (!args.sentPlan && !(args.job?.resumeOnly && args.key))) {
     await args.legacyFeed();
     return { keepPending: false };
   }
@@ -332,10 +357,10 @@ export async function pageMiIntake<T>(args: {
     return { keepPending: false };
   }
   if (claim.state === "won") {
-    if (args.items) await feedClaimed(uid, args.code, args.items, claim.from, args.feedOne, () => cloudUid(args.user) === uid);
+    if (args.items) await feedClaimed(uid, args.code, args.items, claim.from, claim.token, args.feedOne, () => cloudUid(args.user) === uid);
     else {
       await args.legacyFeed();
-      await setIntakeFields(uid, args.code, ["claimed"], { miIntake: "done" });
+      await setIntakeFields(uid, args.code, ["claimed"], { miIntake: "done" }, claim.token);
     }
     return { keepPending: false };
   }
@@ -376,7 +401,7 @@ export async function ingestServerRecord(
   if (claim.state !== "won") return "not-claimed";
   const feed = await feederFor(payload.miIntake.surface);
   const items = payload.miIntake.items;
-  await feedClaimed(user.uid, record.id, items, claim.from, (it) => feed(user, payload.miIntake.worksheetId, it.q as PersistedWorksheetQuestion, it.g), stillCurrent);
+  await feedClaimed(user.uid, record.id, items, claim.from, claim.token, (it) => feed(user, payload.miIntake.worksheetId, it.q as PersistedWorksheetQuestion, it.g), stillCurrent, () => nowMs ?? Date.now());
   return stillCurrent() ? "fed" : "aborted";
 }
 

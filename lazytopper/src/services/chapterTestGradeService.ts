@@ -390,7 +390,7 @@ export async function gradeChapterTestUpload(args: {
     const uid = user?.uid;
     if (uid && !user?.isLocalSession) {
       const record = buildChapterTestSessionRecord({ paper, code, subject, topicKey, response, uid });
-      const written = await writeFullRecord(user, uid, record, paper.worksheetId, response, keepPending);
+      const written = await writeFullRecord(user, uid, record, paper.worksheetId, response, keepPending, intakeKey);
       savedCode = written.code;
       noteGradeSaved(user, code);
     }
@@ -414,8 +414,15 @@ async function writeFullRecord(
   response: WorksheetGradeResponse,
   /** REVIEW R1: the page's MI claim could not be made — the record and payload carry the intake "pending" for the next open. */
   keepPending: { key: string; mi: ServerMiIntake } | null = null,
+  /** REVIEW C1/C2: the plan key of the grade this save belongs to (a fresh background grade), so stored intake fields and rows
+   *  are carried only from the SAME grade's record and payload. null = not a keyed grade (marks, reveals, legacy). */
+  gradeKey: string | null = null,
 ): Promise<{ code: string; record: SessionRecord }> {
-  const toWrite: SessionRecord = keepPending ? { ...record, miIntake: "pending", miIntakeKey: keepPending.key } : record;
+  const toWrite: SessionRecord = {
+    ...record,
+    ...(gradeKey ? { miIntakeKey: gradeKey } : {}),
+    ...(keepPending ? { miIntake: "pending" as const, miIntakeKey: keepPending.key } : {}),
+  };
   const written = await writeSessionRecordResolved(user, toWrite);
   noteFirstGraded(uid, written.record, "chapter_test"); // MEASURE-1 B — observe only
   writeSessionPerQuestion(user, {
@@ -425,7 +432,8 @@ async function writeFullRecord(
     surface: "chapter-test",
     gradedAt: written.record.gradedAt,
     response,
-    ...(keepPending ? { miIntake: keepPending.mi } : {}),
+    ...(gradeKey ? { miIntakeKey: gradeKey } : {}),
+    ...(keepPending ? { miIntake: keepPending.mi, miIntakeKey: keepPending.key } : {}),
   });
   return written;
 }

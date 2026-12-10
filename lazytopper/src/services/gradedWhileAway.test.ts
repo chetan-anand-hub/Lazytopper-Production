@@ -223,6 +223,7 @@ describe("(2) MI is fed once for a record the server saved; (3) the notices", ()
       miIntake: "done",
       miIntakeFed: 2,
       miIntakeClaimedAt: T + 120_000,
+      miIntakeClaimId: expect.stringMatching(/^[0-9a-f]{32}$/),
     });
     expect(getAwayNotices().map((n) => [n.code, n.state])).toEqual([["FM-M-02", "graded"]]);
     expect(awayNoticeLine(getAwayNotices()[0])).toBe("Your Maths · Mock #2 is graded — see results");
@@ -292,7 +293,7 @@ describe("REVIEW B1 — MI is fed by exactly ONE reader (the claim)", () => {
 
   it("(1) interrupted job, page open: the page claims and feeds; another device's open then feeds nothing", async () => {
     seed(); // the server's interrupt() wrote the partial record, "pending"
-    expect(await claimMiIntake(UID, "FM-M-02", { pageKey: KEY }, T)).toEqual({ state: "won", from: 0 });
+    expect(await claimMiIntake(UID, "FM-M-02", { pageKey: KEY }, T)).toMatchObject({ state: "won", from: 0 });
     expect(h.store.get(REC)?.miIntake).toBe("claimed");
     await reconcileGradedWhileAway(user, T + 60_000); // the other device, inside the claim's lease
     expect(h.feeds).toEqual([]);

@@ -198,8 +198,15 @@ function writeWorksheetRecord(
   response: WorksheetGradeResponse,
   /** REVIEW R1: the page's MI claim could not be made — the record and payload carry the intake "pending" for the next open. */
   keepPending: { key: string; mi: ServerMiIntake } | null = null,
+  /** REVIEW C1/C2: the plan key of the grade this save belongs to (a fresh background grade), so stored intake fields and rows
+   *  are carried only from the SAME grade's record and payload. null = not a keyed grade (marks, reveals, legacy). */
+  gradeKey: string | null = null,
 ): void {
-  const toWrite: typeof record = keepPending ? { ...record, miIntake: "pending", miIntakeKey: keepPending.key } : record;
+  const toWrite: typeof record = {
+    ...record,
+    ...(gradeKey ? { miIntakeKey: gradeKey } : {}),
+    ...(keepPending ? { miIntake: "pending" as const, miIntakeKey: keepPending.key } : {}),
+  };
   writeSessionRecord(user, toWrite);
   noteFirstGraded(uid, toWrite, "worksheet"); // MEASURE-1 B — observe only
   writeSessionPerQuestion(user, {
@@ -209,7 +216,8 @@ function writeWorksheetRecord(
     surface: "worksheet",
     gradedAt: record.gradedAt,
     response,
-    ...(keepPending ? { miIntake: keepPending.mi } : {}),
+    ...(gradeKey ? { miIntakeKey: gradeKey } : {}),
+    ...(keepPending ? { miIntake: keepPending.mi, miIntakeKey: keepPending.key } : {}),
   });
 }
 
@@ -353,7 +361,7 @@ export async function gradeWorksheetAndRecord(
 
     const uid = user?.uid;
     if (uid && !user?.isLocalSession) {
-      writeWorksheetRecord(user, uid, buildWorksheetSessionRecord(worksheet, response, nomen, uid), nomen.code, worksheet.worksheetId, response, keepPending);
+      writeWorksheetRecord(user, uid, buildWorksheetSessionRecord(worksheet, response, nomen, uid), nomen.code, worksheet.worksheetId, response, keepPending, intakeKey);
       noteGradeSaved(user, nomen.code);
     }
   } catch (error) {

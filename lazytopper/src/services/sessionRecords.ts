@@ -224,6 +224,9 @@ export interface SessionRecord {
   /** DURABLE-RESULTS-1 - ADDITIVE OPTIONAL. When the current claim was taken (ms): a claim older than the lease whose claimer
    *  vanished can be taken over. */
   miIntakeClaimedAt?: number;
+  /** DURABLE-RESULTS-1 - ADDITIVE OPTIONAL. The current claim's random token: only its holder may write progress, finish or hand
+   *  the intake back (a reader taken over after the lease stops). */
+  miIntakeClaimId?: string;
   /** DURABLE-RESULTS-1 - ADDITIVE OPTIONAL. The record plan's one-time key (durableRecordPlan `key`): the page that sent THIS
    *  grade recognises the server's record for it by this key when it claims the MI intake. */
   miIntakeKey?: string;
@@ -283,6 +286,8 @@ export interface SessionPerQuestionPayload {
    *  would have fed Mistake Intelligence, for the next app open to feed (once, on the stable ids). Absent on every payload
    *  a page wrote. */
   miIntake?: ServerMiIntake;
+  /** DURABLE-RESULTS-1 (additive, optional) - the record plan key of the grade whose MI rows `miIntake` holds. */
+  miIntakeKey?: string;
 }
 
 /** Bounds for `questionTexts`: a payload doc stays small however long the detected paper is. */
@@ -654,11 +659,14 @@ function relocateMirror(uid: string, original: SessionRecord, landed: LandedReco
   }
 }
 
-/** DURABLE-RESULTS-1 (review R1) — the MI-intake fields a whole-record write carries: the STORED ones when the stored record
- *  has any (the claim protocol owns them), else the incoming record's own. Pure. */
-const INTAKE_FIELDS = ["miIntake", "miIntakeKey", "miIntakeFed", "miIntakeClaimedAt"] as const;
+/** DURABLE-RESULTS-1 (review R1 / C1) — the MI-intake fields a whole-record write carries. The claim protocol owns them, so the
+ *  STORED ones are carried when the stored record has any — but a write that names the grade it belongs to (`miIntakeKey`, a
+ *  fresh grade's save) carries them ONLY from the stored record of that SAME grade: an older grade's "pending" can never
+ *  resurrect its rows over a new grade, and an older "done" can never override a new grade's "pending". Pure. */
+const INTAKE_FIELDS = ["miIntake", "miIntakeKey", "miIntakeFed", "miIntakeClaimedAt", "miIntakeClaimId"] as const;
 export function withIntakeCarry(incoming: SessionRecord, stored: Partial<SessionRecord> | undefined): SessionRecord {
   if (!stored || !stored.miIntake) return incoming;
+  if (incoming.miIntakeKey !== undefined && stored.miIntakeKey !== incoming.miIntakeKey) return incoming;
   const out: SessionRecord = { ...incoming };
   for (const k of INTAKE_FIELDS) {
     if (stored[k] !== undefined) (out as unknown as Record<string, unknown>)[k] = stored[k];
@@ -1052,11 +1060,13 @@ async function setPayloadGuarded(uid: string, target: SessionPerQuestionPayload,
     const snap = await fs.getDoc(ref);
     let carried: SessionPerQuestionPayload = target;
     if (trustedExists(snap)) {
-      const cur = snap.data() as { worksheetId?: string; miIntake?: SessionPerQuestionPayload["miIntake"] } | undefined;
+      const cur = snap.data() as { worksheetId?: string; miIntake?: SessionPerQuestionPayload["miIntake"]; miIntakeKey?: string } | undefined;
       const other = cur?.worksheetId;
       if (!other || other !== target.worksheetId) return "kept" as const; // another paper's: never replaced
-      // DURABLE-RESULTS-1 (review R1): the MI rows a pending/claimed intake feeds from are never dropped by a page's replace.
-      if (cur?.miIntake) carried = { ...target, miIntake: cur.miIntake };
+      // DURABLE-RESULTS-1 (review R1 / C2): the MI rows a pending/claimed intake feeds from are never dropped by a page's replace
+      // — and a write that names its grade (`miIntakeKey`) carries them only from the stored payload of that SAME grade.
+      const sameGrade = target.miIntakeKey === undefined || cur?.miIntakeKey === target.miIntakeKey;
+      if (cur?.miIntake && sameGrade) carried = { ...target, miIntake: cur.miIntake, ...(cur.miIntakeKey ? { miIntakeKey: cur.miIntakeKey } : {}) };
     }
     const data = stripUndefined({ ...carried, updatedAt: queuedAt });
     await fs.setDoc(ref, data);

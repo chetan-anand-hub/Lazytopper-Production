@@ -110,7 +110,8 @@ function worksheetBody(): WorksheetGradeResponse {
 }
 
 const withoutClock = (r: unknown) => {
-  const { gradedAt: _g, ...rest } = r as Record<string, unknown>;
+  // gradedAt: two clocks. miIntakeKey: the page tags its save with the grade's key (C1); the server adds it in its writer.
+  const { gradedAt: _g, miIntakeKey: _k, ...rest } = r as Record<string, unknown>;
   return rest;
 };
 const sentPlan = (): RecordPlan => {
