@@ -18,6 +18,10 @@ import { C12_MATHS_THREE_D_GEOMETRY_PYQ } from "./three-dimensional-geometry.pyq
 import { C12_MATHS_LINEAR_PROGRAMMING_PYQ } from "./linear-programming.pyq";
 import { C12_MATHS_PROBABILITY_PYQ } from "./probability.pyq";
 
+// C12-NIGHT-EXEMP-2
+import { C12_MATHS_DIFFERENTIAL_EQUATIONS_EXEMPLAR2 } from "./differential-equations.exemplar2";
+import { C12_MATHS_VECTORS_EXEMPLAR2 } from "./vectors.exemplar2";
+
 export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_PYQ,
   ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_PYQ,
@@ -32,4 +36,7 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_THREE_D_GEOMETRY_PYQ,
   ...C12_MATHS_LINEAR_PROGRAMMING_PYQ,
   ...C12_MATHS_PROBABILITY_PYQ,
+  // C12-NIGHT-EXEMP-2
+  ...C12_MATHS_DIFFERENTIAL_EQUATIONS_EXEMPLAR2,
+  ...C12_MATHS_VECTORS_EXEMPLAR2,
 ];
