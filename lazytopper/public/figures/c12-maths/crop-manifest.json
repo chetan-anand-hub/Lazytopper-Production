@@ -1204,6 +1204,188 @@
         1385
       ],
       "sha256": "0b6e6e5aace7eb6356b3ff41da6b6acf82d507cc88ceda890cf162941a534c25"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-1",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-CBSEPP-2022-23-1.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 1,
+      "renderDpi": 200,
+      "cropBox": [
+        230,
+        1240,
+        1300,
+        1900
+      ],
+      "sha256": "a269692fe21e4b8fb1e892671af9ccb52977648f391886ce3686900d95109bd1"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-11",
+      "file": "/figures/c12-maths/vectors/C12M-CBSEPP-2022-23-11.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 5,
+      "renderDpi": 200,
+      "cropBox": [
+        240,
+        200,
+        950,
+        890
+      ],
+      "sha256": "f9e1d1f9af70632f4b1a3fad8968bb31b0b216a5fa13f859a70db5fe6a53de1d"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-19",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEPP-2022-23-19.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 9,
+      "renderDpi": 200,
+      "cropBox": [
+        240,
+        230,
+        890,
+        850
+      ],
+      "sha256": "cb9067b050b15cd66ba7dcfd2b8208c882275338e620d4cb866bdd9e7fec650d"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-24b",
+      "file": "/figures/c12-maths/vectors/C12M-CBSEPP-2022-23-24b.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 11,
+      "renderDpi": 200,
+      "cropBox": [
+        230,
+        620,
+        1010,
+        1020
+      ],
+      "sha256": "2e2ab650e04a90445e5fee035d1a49af2434832ab9408fc10fbd8321b4a509e2"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-32",
+      "file": "/figures/c12-maths/determinants/C12M-CBSEPP-2022-23-32.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 13,
+      "renderDpi": 200,
+      "cropBox": [
+        230,
+        1160,
+        1000,
+        1770
+      ],
+      "sha256": "2893195f6cabd90e38c6c7b9f320a57eea11f43cda8d60ac5770aeed003f7fc2"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-33",
+      "file": "/figures/c12-maths/application-of-integrals/C12M-CBSEPP-2022-23-33.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 14,
+      "renderDpi": 200,
+      "cropBox": [
+        230,
+        370,
+        990,
+        1040
+      ],
+      "sha256": "0ba124b39d424bc06965786e0669d42c0fd3293b616f5ea0e11d23a2c978ac96"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-34a",
+      "file": "/figures/c12-maths/three-dimensional-geometry/C12M-CBSEPP-2022-23-34a.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 14,
+      "renderDpi": 200,
+      "cropBox": [
+        230,
+        1500,
+        1190,
+        2170
+      ],
+      "sha256": "f10690cb63c0cc08a33bcc1a8a1e2e824214363fd3b3af4280485aaf525fe952"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-34b",
+      "file": "/figures/c12-maths/three-dimensional-geometry/C12M-CBSEPP-2022-23-34b.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 15,
+      "renderDpi": 200,
+      "cropBox": [
+        260,
+        720,
+        1170,
+        1510
+      ],
+      "sha256": "d6673d130f7d3264d8da5d38719c77c51f0579b9af57cec170b64fbc4a099076"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-36a",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEPP-2022-23-36a.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 16,
+      "renderDpi": 200,
+      "cropBox": [
+        260,
+        1010,
+        1450,
+        1770
+      ],
+      "sha256": "743cf2f0b9185409eaabdd5228be02616983738cf24cd1155ed31c6a2d25d02e"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-36b",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEPP-2022-23-36b.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 16,
+      "renderDpi": 200,
+      "cropBox": [
+        260,
+        1010,
+        1450,
+        1770
+      ],
+      "sha256": "743cf2f0b9185409eaabdd5228be02616983738cf24cd1155ed31c6a2d25d02e"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-37a",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-CBSEPP-2022-23-37a.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 17,
+      "renderDpi": 200,
+      "cropBox": [
+        250,
+        1100,
+        700,
+        2190
+      ],
+      "sha256": "e384c9967097b2069cd9a15e7fc28cb4d56aa83a005f30dcdeb20653c9f32096"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-37b",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-CBSEPP-2022-23-37b.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 17,
+      "renderDpi": 200,
+      "cropBox": [
+        250,
+        1100,
+        700,
+        2190
+      ],
+      "sha256": "e384c9967097b2069cd9a15e7fc28cb4d56aa83a005f30dcdeb20653c9f32096"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-38",
+      "file": "/figures/c12-maths/probability/C12M-CBSEPP-2022-23-38.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 18,
+      "renderDpi": 200,
+      "cropBox": [
+        260,
+        1080,
+        1440,
+        1545
+      ],
+      "sha256": "3119aa1a6adf23f2f3be3f7087b9eb5506c2cbe9f4b7f08da16648f50e32c8d3"
     }
   ]
 }

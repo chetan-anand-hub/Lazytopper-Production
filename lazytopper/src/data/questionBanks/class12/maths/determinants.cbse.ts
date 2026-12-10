@@ -29,4 +29,11 @@ export const C12_MATHS_DETERMINANTS_CBSE: CanonicalQuestion[] = [
     requiresDiagram: true, diagramDescription: "Illustration of a basketball player at the left throwing a ball along a dashed parabolic path y = ax² + bx + c towards a hoop on a pole at the right; the hoop is 10 feet above the floor and 70 feet horizontally from the player.",
     isCompetencyBased: false,
   },
+  { id: "C12M-CBSEPP-2022-23-32", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Consistency of systems; solving 2- or 3-variable systems with unique solution by inverse", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Sravan is a nutritionist. He wants to create a mixture of orange juice, beetroot juice and kiwi juice that can provide 1860 mg of vitamin C, 22 mg of iron and 760 mg of calcium. The quantity of each nutrient per litre of juice (in mg per litre) is: orange juice - vitamin C 500, iron 2, calcium 100; beetroot juice - vitamin C 20, iron 5, calcium 120; kiwi juice - vitamin C 800, iron 3, calcium 200. Using the matrix method, find how many litres of each juice Sravan should add into the mixture. Show your work.",
+    answer: "Orange juice 2 litres, beetroot juice 3 litres, kiwi juice 1 litre",
+    solutionSteps: ["[1 mark] Let x, y, z be the litres of orange, beetroot and kiwi juice: 500x + 20y + 800z = 1860, 2x + 5y + 3z = 22, 100x + 120y + 200z = 760. In matrix form AX = B with A = [[500, 20, 800], [2, 5, 3], [100, 120, 200]], X = [x, y, z]ᵀ, B = [1860, 22, 760]ᵀ.", "[1 mark] |A| = 500(1000 − 360) − 20(400 − 300) + 800(240 − 500) = 320000 − 2000 − 208000 = 110000 ≠ 0, so A⁻¹ exists and X = A⁻¹B (unique solution).", "[2 marks] Computing the adjoint and X = (adj A)B/|A| (or reducing the system: 29x + 46z = 104 and 123x + 197z = 443) gives x = 2 and z = 1, then y = 3.", "[1 mark] Check: 500(2) + 20(3) + 800(1) = 1860; 2(2) + 5(3) + 3(1) = 22; 100(2) + 120(3) + 200(1) = 760. So 2 litres of orange juice, 3 litres of beetroot juice and 1 litre of kiwi juice."],
+    finalAnswer: "Orange juice 2 litres, beetroot juice 3 litres, kiwi juice 1 litre",
+    isCompetencyBased: false,
+  },
 ];

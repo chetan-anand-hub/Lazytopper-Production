@@ -29,4 +29,12 @@ export const C12_MATHS_LINEAR_PROGRAMMING_CBSE: CanonicalQuestion[] = [
     requiresDiagram: true, diagramDescription: "Shaded bounded feasible region in the first quadrant with corner points (0, 0), (4, 0), (2, 3) and (0, 4); the line through (0, 6), (2, 3), (4, 0) and the line through (0, 4), (2, 3), (8, 0) are drawn on a grid.",
     isCompetencyBased: false,
   },
+  { id: "C12M-CBSEPP-2022-23-16", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "A linear programming problem (LPP): Minimize Z = 3x + 2y subject to 5x − 10y ≥ 0, x + y ≤ 1, x ≤ 4, x ≥ 0, y ≥ 0. Which of the following is true about the above LPP?",
+    options: ["It has no solution.", "It has a unique solution.", "It has two distinct solutions.", "It has infinitely many solutions."],
+    answer: "It has a unique solution.",
+    solutionSteps: ["[1 mark] The feasible region is the triangle with corner points (0, 0), (1, 0) and (2/3, 1/3). Z = 0, 3 and 8/3 there, so the minimum is 0 at the single point (0, 0): a unique solution."],
+    finalAnswer: "(B) It has a unique solution.",
+    isCompetencyBased: false,
+  },
 ];
