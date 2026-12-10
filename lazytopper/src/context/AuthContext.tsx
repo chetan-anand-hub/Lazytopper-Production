@@ -805,6 +805,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   // mobile data), now and on every `online`. Signed-in, non-local, non-anonymous uids only.
   const outboxUid = user && user.uid && !user.isLocalSession && user.uid !== "anonymous" ? user.uid : null;
   useEffect(() => (outboxUid ? startOutboxSync(outboxUid) : undefined), [outboxUid]);
+  // DURABLE-RESULTS-1: a paper the grading server saved while no page was open is fed to Mistake Intelligence (once, on its
+  // stable ids) and announced on Home. Loaded on demand: nothing is fetched unless a signed-in student opens the app.
+  const awayUserRef = useRef(user);
+  awayUserRef.current = user;
+  useEffect(() => {
+    if (!outboxUid) return undefined;
+    const u = awayUserRef.current;
+    void import("../services/gradedWhileAway")
+      .then((m) => m.reconcileGradedWhileAway(u))
+      .catch(() => undefined);
+    // Another student (or nobody) now: this student's notices go, and an intake still running for them stops.
+    return () => {
+      void import("../services/gradedWhileAway")
+        .then((m) => m.clearGradedWhileAway())
+        .catch(() => undefined);
+    };
+  }, [outboxUid]);
 
   // TRACK-1A (owner approved 1 Dec 2026): the GA4 user properties `signed_in` / `plan` / `trial_day` - three coarse facts, no id of any kind
   // (analytics/userProperties.ts). Set once auth is known, again on sign-in / sign-out, and on every cloud-reconciled subscription (a

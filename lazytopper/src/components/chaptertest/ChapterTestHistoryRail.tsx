@@ -10,6 +10,7 @@
 
 import { isGradedPaperRecord, PAPER_NOT_GRADED_LINE, type SessionRecord } from "../../services/sessionRecords";
 import { STORED_MISTAKE_TYPES, isKnowledgeGapType, mistakeTypeLabel, toCounts } from "../../lib/mistakeDisplay";
+import { recordNotAttemptedLine } from "../../lib/notAttemptedLine";
 
 function pct(record: SessionRecord): number {
   return record.marksTotal > 0 ? Math.round((record.marksAwarded / record.marksTotal) * 100) : 0;
@@ -156,6 +157,12 @@ export default function ChapterTestHistoryRail({
                         Weak spot last time: <b>{mistakeTypeLabel(spot) ?? spot}</b>
                       </div>
                     )}
+                    {/* NOT-ATTEMPTED-LINE-1 (owner ruling 10 Dec 2026): where the not-attempted marks sit; never a weakness. */}
+                    {!notAllGraded && recordNotAttemptedLine(r, topicLabel) ? (
+                      <div className="lt-ct__vs" data-testid="ct-history-not-attempted">
+                        {recordNotAttemptedLine(r, topicLabel)}
+                      </div>
+                    ) : null}
                   </>
                 ) : r.status === "pending-upload" ? (
                   // AWAIT-1-PAPERS: a downloaded paper has nothing scored yet — never "(0/0)".

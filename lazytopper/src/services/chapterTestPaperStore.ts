@@ -17,6 +17,7 @@
 //     a paper is never rebuilt or guessed.
 
 import { isFirestoreEnabled, withFirestore } from "./firestoreSdk";
+import { forgetQueuedPaperSnapshot, queuePaperSnapshot } from "./paperSnapshotSync";
 import type { AuthUser } from "../context/AuthContext";
 import type { PersistedWorksheet } from "./worksheetSessionStore";
 import type { ObjectiveScore } from "./chapterTestGradeService";
@@ -105,18 +106,9 @@ export function saveChapterTestPaper(
   writeLocal(uid, [full, ...readLocal(uid).filter((s) => s.code !== full.code)]);
   if (!isFirestoreEnabled()) return;
   try {
-    const data = stripUndefined(full);
-    void withFirestore(async ({ fs, db }) => {
-      const ref = fs.doc(db, "sessionRecords", uid, "chapterTestPapers", full.code);
-      const snap = await fs.getDoc(ref);
-      if (snap.metadata && snap.metadata.fromCache) throw new Error("cache-only snapshot read");
-      if (snap.exists() && (snap.data() as { paper?: { worksheetId?: string } })?.paper?.worksheetId !== full.paper.worksheetId) {
-        throw new Error("code already holds a different paper");
-      }
-      await fs.setDoc(ref, data);
-    }).catch((error) => {
-      console.warn("[chapterTestPaperStore] snapshot write failed", error);
-    });
+    // DURABLE-RESULTS-1: through the outbox (stored before the first send, re-sent on the next open / online / tab hide).
+    // RECORD-SAFE-1 (unchanged): a code holding a DIFFERENT paper is never overwritten.
+    queuePaperSnapshot(uid, "chapterTestPapers", full.code, stripUndefined(full));
   } catch (error) {
     console.warn("[chapterTestPaperStore] snapshot write failed", error);
   }
@@ -155,6 +147,7 @@ export function deleteChapterTestPaper(user: AuthUser | null | undefined, code: 
   if (!uid) return;
   writeLocal(uid, readLocal(uid).filter((s) => !(s.code === code && (!worksheetId || s.paper.worksheetId === worksheetId))));
   if (!isFirestoreEnabled()) return;
+  forgetQueuedPaperSnapshot(uid, "chapterTestPapers", code, worksheetId);
   try {
     void withFirestore(async ({ fs, db }) => {
       const ref = fs.doc(db, "sessionRecords", uid, "chapterTestPapers", code);

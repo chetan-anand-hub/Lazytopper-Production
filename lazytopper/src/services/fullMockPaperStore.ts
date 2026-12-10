@@ -27,6 +27,7 @@
 //     keeps the honest "sat on another device" message — no fabricated paper.
 
 import { isFirestoreEnabled, withFirestore } from "./firestoreSdk";
+import { forgetQueuedPaperSnapshot, queuePaperSnapshot, queuedPaperSnapshot } from "./paperSnapshotSync";
 import type { AuthUser } from "../context/AuthContext";
 import type { PersistedWorksheet } from "./worksheetSessionStore";
 import type { ObjectiveScore } from "./chapterTestGradeService";
@@ -94,19 +95,10 @@ export function saveFullMockPaperSnapshot(
   if (!uid || !isFirestoreEnabled()) return;
   try {
     const data = stripUndefined({ ...snapshot, savedAt: Date.now() });
-    // RECORD-SAFE-1: never replace a DIFFERENT paper's saved copy under the same code.
-    void withFirestore(async ({ fs, db }) => {
-      const ref = fs.doc(db, "sessionRecords", uid, "fullMockPapers", snapshot.code);
-      const snap = await fs.getDoc(ref);
-      if (snap.metadata && snap.metadata.fromCache) throw new Error("cache-only snapshot read");
-      if (snap.exists() && (snap.data() as { paper?: { worksheetId?: string } })?.paper?.worksheetId !== snapshot.paper.worksheetId) {
-        throw new Error("code already holds a different paper");
-      }
-      await fs.setDoc(ref, data);
-    })
-      .catch((error) => {
-        console.warn("[fullMockPaperStore] snapshot write failed", error);
-      });
+    // DURABLE-RESULTS-1 ([FU-FM-SUBMIT-SNAPSHOT-RACE]): through the outbox — stored on the device BEFORE the first send and
+    // re-sent on the next open / online / tab hide, so leaving right after submit no longer loses the paper.
+    // RECORD-SAFE-1 (unchanged): never replace a DIFFERENT paper's saved copy under the same code.
+    queuePaperSnapshot(uid, "fullMockPapers", snapshot.code, data);
   } catch (error) {
     console.warn("[fullMockPaperStore] snapshot write failed", error);
   }
@@ -123,11 +115,13 @@ export async function fetchFullMockPaperSnapshot(
   try {
     const snap = await withFirestore(({ fs, db }) => fs.getDoc(fs.doc(db, "sessionRecords", uid, "fullMockPapers", code)));
     const data = snap.exists() ? snap.data() : null;
-    return isSnapshot(data) ? data : null;
+    if (isSnapshot(data)) return data;
   } catch (error) {
     console.warn("[fullMockPaperStore] snapshot read failed", error);
-    return null;
   }
+  // DURABLE-RESULTS-1: the paper this device saved at submit and has not got online yet (the REAL paper, never rebuilt).
+  const queued = queuedPaperSnapshot<unknown>(uid, "fullMockPapers", code);
+  return isSnapshot(queued) ? queued : null;
 }
 
 /** Best-effort cleanup once the mock is fully graded; with `worksheetId`, only THAT paper's copy (RECORD-SAFE-1). */
@@ -138,6 +132,7 @@ export function deleteFullMockPaperSnapshot(
 ): void {
   const uid = cloudUid(user);
   if (!uid || !isFirestoreEnabled()) return;
+  forgetQueuedPaperSnapshot(uid, "fullMockPapers", code, worksheetId);
   try {
     void withFirestore(async ({ fs, db }) => {
       const ref = fs.doc(db, "sessionRecords", uid, "fullMockPapers", code);

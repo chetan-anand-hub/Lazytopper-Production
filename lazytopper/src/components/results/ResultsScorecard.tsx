@@ -132,6 +132,8 @@ function ScoreHero({ score, marksLost }: { score: ScorecardScore; marksLost?: Pa
         notAttempted: marksLost?.byType.unattempted ?? null,
         pending: score.notMarked?.marks ?? 0,
         questions: score.totalQuestions ?? null,
+        // DURABLE-RESULTS-1 (review nit of #2008): only the awaiting-sheet score says "awaiting your sheet".
+        awaitingSheet: score.notMarked?.awaitingSheet === true,
       }),
     );
     const pctLines =
@@ -914,6 +916,12 @@ export default function ResultsScorecard({ variant, onClose, belowScore, hideSha
                   note={variant.chapterLensNote}
                 />
               )}
+              {/* NOT-ATTEMPTED-LINE-1 (owner ruling 10 Dec 2026) - where the not-attempted marks sit; never called weak. */}
+              {variant.notAttemptedNote ? (
+                <p className="lt-sc__na-note" data-testid="scorecard-not-attempted">
+                  {variant.notAttemptedNote}
+                </p>
+              ) : null}
               {variant.conceptLens && variant.conceptLens.length > 0 && (
                 <LensBlock
                   heading="By concept"
@@ -1075,6 +1083,7 @@ const SC_CSS = `
 .lt-sc__pctlines { margin: -8px 0 14px; }
 .lt-sc__pct { margin: 0; font-size: 13px; line-height: 1.5; font-weight: 600; opacity: 0.8; }
 .lt-sc__attempted { margin: 2px 0 0; font-size: 13px; line-height: 1.5; font-weight: 600; color: #9fe0bd; }
+.lt-sc__na-note { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: hsl(215, 20%, 38%); }
 .lt-sc__notmarked { margin: -6px 0 16px; font-size: 13px; line-height: 1.5; font-weight: 600; color: #f0cf9a; }
 
 .lt-sc__pend {

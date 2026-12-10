@@ -779,7 +779,9 @@ function additiveOnlyChange(base, f) {
 // ── What sessionRecords' additions DO (superseded by owner ruling 2026-10-05: marks not counts ·
 //    taxonomy and wording). Source pins on the file itself + the additive contract suite.
 {
-  const sr = stripComments(read("src/services/sessionRecords.ts"));
+  // DURABLE-RESULTS-1: the pure builders (and the ONE reduction) moved to sessionRecordBuilders.ts, which sessionRecords.ts
+  // re-exports (the grading server builds the same record with the same code). The pins read the two files together.
+  const sr = stripComments(read("src/services/sessionRecords.ts")) + "\n" + stripComments(read("src/services/sessionRecordBuilders.ts"));
   check("SR (H10): every record builder uses the ONE reduction (recordFourTypeAndMarks) — no couldNotRead-only loop left",
     (sr.match(/recordFourTypeAndMarks\(response\.results\)/g) || []).length === 5 && !/r\.couldNotRead \|\| !r\.mistakeSummary/.test(sr));
   check("SR (H10): the reduction skips EVERY not-graded and not-attempted question (the MI front door's own predicates)",

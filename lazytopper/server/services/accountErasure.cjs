@@ -289,6 +289,15 @@ function classifyByShape(location) {
  *     failure leaves data no one can attribute, claim, or retry against.
  *  4. The locations no server can reach — informational, ordered last.
  */
+/**
+ * DURABLE-RESULTS-1 — THE ERASURE FENCE. A grading job that finishes writes the student's session record in the SAME
+ * transaction that reads the job's attempt record (server/grading/durableRecord.cjs), and refuses when that record is gone.
+ * So the attempt records must be deleted BEFORE the session records: then a finishing job either sees its attempt gone
+ * (and writes nothing) or commits before the sweep reaches `sessionRecords.records` (and its record is swept with the
+ * rest). Among locations of the SAME depth these go first; depth order (children before parents) is unchanged.
+ */
+const ERASE_FIRST = Object.freeze(['gradingResults.attempts']);
+
 function orderRank(location, strategy) {
   if (strategy === STRATEGY.FIRESTORE_DOC_TREE || strategy === STRATEGY.FIRESTORE_FIELD_QUERY || strategy === STRATEGY.FIRESTORE_EMAIL_KEY) return 0;
   if (strategy === STRATEGY.STORAGE_PREFIX) return 1;
@@ -326,6 +335,8 @@ function planErasure(locations) {
     const rank = orderRank(a, a.strategy) - orderRank(b, b.strategy);
     if (rank !== 0) return rank;
     if (a.depth !== b.depth) return b.depth - a.depth; // deepest first
+    const fence = Number(ERASE_FIRST.includes(b.id)) - Number(ERASE_FIRST.includes(a.id));
+    if (fence !== 0) return fence;
     return a.index - b.index;
   });
 }
@@ -786,6 +797,7 @@ module.exports = {
   UID_FIELD,
   ERASED_UID,
   ON_ERASE,
+  ERASE_FIRST,
   STUDENT_DATA_MAP_PATH,
   deleteFirestoreByEmailKey,
   anonymiseFirestoreByField,

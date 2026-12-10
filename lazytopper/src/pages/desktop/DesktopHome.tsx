@@ -33,6 +33,7 @@ import BrowseVisitorCard from "../../components/browse/BrowseVisitorCardLazy";
 import { StartHereFocusView, StartHereView, useStartHere } from "../../components/startHere/StartHereCard";
 import CbseBanner from "../../components/cbse/CbseBanner";
 import PendingPapersStrip from "../../components/home/PendingPapersStrip";
+import GradedWhileAwayNotice from "../../components/home/GradedWhileAwayNotice";
 import { usePendingPapers } from "../../components/home/usePendingPapers";
 import { TrialEndBannerView, useTrialEndBanner } from "../../components/trial/TrialEndBanner";
 import { feedbackShouldDeferToScreen } from "../../components/trial/trialEndScreenModel";
@@ -385,6 +386,8 @@ export default function DesktopHome() {
             more than these two stacked: while the strip shows, the one-time phone nudge waits
             for a later visit (it renders nothing, so it is not spent). */}
         {showPending ? <PendingPapersStrip papers={pendingPapers} /> : null}
+        {/* DURABLE-RESULTS-1 — a paper graded while the student was away (renders nothing otherwise). */}
+        {isSignedIn ? <GradedWhileAwayNotice uid={user?.uid} /> : null}
 
         {/* TRIAL-END-1 (owner ruling 18 Oct 2026) — the trial-ending strip, trial days 5-7 only.
             Still never more than two strips: with the pending strip AND this one up, the CBSE

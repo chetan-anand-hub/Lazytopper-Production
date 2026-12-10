@@ -19,6 +19,7 @@
 // static edge). `bankReach.guard.test.ts` (src/config) goes red, naming the chain, if a
 // protected page reaches canonicalQuestionBank.ts again.
 
+import { notAttemptedMarksOf, notAttemptedNoteFor } from "../../lib/notAttemptedLine";
 import { isGradedQuestion } from "../../lib/mistakeDisplay";
 import type { WorksheetGradeResponse } from "../../ai/aiClient";
 import { buildGradedAnswersFromWorksheetResponse } from "../../services/gradedAnswerAssembly";
@@ -88,16 +89,17 @@ export function deriveChapterTestConceptLens(
   const idByQNumber = new Map<number, string>();
   for (const q of questions) idByQNumber.set(q.qNumber, q.id);
 
-  const buckets = new Map<string, { awarded: number; total: number }>();
+  const buckets = new Map<string, { awarded: number; total: number; notAttemptedLost: number }>();
   for (const r of response.results) {
     if (!isGradedQuestion(r)) continue; // PR-2: not graded is never a 0
     const id = idByQNumber.get(r.qNumber);
     if (!id) continue; // no matching paper question — skip (still in the hero total)
     const subtopic = subtopicForQuestionId(id);
     if (!subtopic) continue; // honest unknown — never a fabricated concept
-    const b = buckets.get(subtopic) ?? { awarded: 0, total: 0 };
+    const b = buckets.get(subtopic) ?? { awarded: 0, total: 0, notAttemptedLost: 0 };
     b.awarded += Number(r.marksAwarded) || 0;
     b.total += Number(r.totalMarks) || 0;
+    b.notAttemptedLost = Math.round((b.notAttemptedLost + notAttemptedMarksOf(r)) * 100) / 100; // NOT-ATTEMPTED-LINE-1
     buckets.set(subtopic, b);
   }
   if (buckets.size === 0) return null; // no concept resolved — honest absence
@@ -108,6 +110,7 @@ export function deriveChapterTestConceptLens(
     awarded: b.awarded,
     total: b.total,
     lost: Math.max(0, b.total - b.awarded),
+    notAttemptedLost: b.notAttemptedLost,
   }));
   // Marks lost, worst first; ties → larger section first, then A→Z for a stable order.
   rows.sort((a, b) => b.lost - a.lost || b.total - a.total || a.key.localeCompare(b.key));
@@ -286,6 +289,8 @@ export function chapterTestScorecardVariant(input: ChapterTestVariantInput): Sco
     // SCORECARD-SECTION-TYPE-1 - the bank row's REAL section (A-E, E no longer folded into D) and type.
     ...sectionTypeLensFields(chapterTestLensResponse(response, input.questions)),
     conceptLens: input.questions ? deriveChapterTestConceptLens(response, input.questions) : null,
+    // NOT-ATTEMPTED-LINE-1 - a Chapter Test is one chapter: the line names its CONCEPTS with the most not-attempted marks.
+    notAttemptedNote: input.questions ? notAttemptedNoteFor(deriveChapterTestConceptLens(response, input.questions), response) : null,
     // GRADED-STEP-BLOCK - the per-answer sheet, with the student's own per-step working.
     // Before this lane the chapter test emitted NO gradedAnswers at all, so the shell's
     // GradedSheetBlock could never mount here however the shell was written, and the
@@ -385,6 +390,7 @@ export function storedChapterTestScorecardVariant(
     marksLost: input.response ? aggregateMarksLost(input.response) : null,
     ...(response ? sectionTypeLensFields(chapterTestLensResponse(response, conceptQuestions)) : {}),
     conceptLens: conceptQuestions ? deriveChapterTestConceptLens(response!, conceptQuestions) : null,
+    notAttemptedNote: conceptQuestions && response ? notAttemptedNoteFor(deriveChapterTestConceptLens(response, conceptQuestions), response) : null,
     pending: null,
     // LIVE-FIX-1 #5 - the re-open reads the SAME stored payload the live card did, so it lists the same questions.
     notFoundNotAttempted: notFoundNotAttemptedBlock(response, input.onAddPage),
@@ -527,6 +533,7 @@ export function storedFullMockScorecardVariant(
       : {}),
     chapterLens,
     chapterLensNote: fullMockChapterLensNote(chapterLens),
+    notAttemptedNote: response ? notAttemptedNoteFor(chapterLens, response) : null,
     pending: null,
     // LIVE-FIX-1 #5 - the re-open reads the SAME stored payload the live card did, so it lists the same questions.
     notFoundNotAttempted: notFoundNotAttemptedBlock(response, input.onAddPage),

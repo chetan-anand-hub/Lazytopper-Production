@@ -126,6 +126,7 @@ describe("awaiting-sheet (PARTIAL) phase - out of full marks, written marks WAIT
       marks: 60,
       questions: 18,
       line: "60 marks waiting for your answer sheet — upload it to complete",
+      awaitingSheet: true,
     });
     expect(v.score.kind === "marks" && v.score.notMarked?.line).not.toMatch(/not marked/);
     expect(v.awaitingSheet).toBe(true);
@@ -167,5 +168,15 @@ describe("awaiting-sheet (PARTIAL) phase - out of full marks, written marks WAIT
         resp([q({}), q({ qNumber: 2, couldNotRead: true, totalMarks: 6 })], { gradedMarksAwarded: 52, gradedMarksTotal: 74, pendingCount: 1 }),
       ),
     ).toEqual({ status: "graded", score: "52 / 80", tail: " \u00b7 6 marks not marked yet" });
+  });
+});
+
+describe("DURABLE-RESULTS-1 — notMarked.awaitingSheet marks the awaiting-sheet state only", () => {
+  it("paperMarksScore: unreadable pages are NOT awaiting a sheet; written answers never uploaded are", () => {
+    const base = { gradedMarksAwarded: 0, gradedMarksTotal: 2, worksheetTotalMarks: 5, pendingCount: 1 };
+    const unread = paperMarksScore({ ...base, results: [{ qNumber: 1, couldNotRead: true, totalMarks: 3, note: "We could not read this page." }] as never });
+    expect(unread.notMarked?.awaitingSheet).toBeUndefined();
+    const awaiting = paperMarksScore({ ...base, results: [{ qNumber: 1, couldNotRead: true, totalMarks: 3, note: "Written answer not uploaded yet." }] as never });
+    expect(awaiting.notMarked?.awaitingSheet).toBe(true);
   });
 });

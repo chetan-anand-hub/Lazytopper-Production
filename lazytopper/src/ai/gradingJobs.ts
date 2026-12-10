@@ -34,6 +34,7 @@ import type {
 import { GradingNetworkError, GRADING_SLOW_STAGE_MS, newIdempotencyKey } from "./gradingTransport";
 import type { GradingStageListener } from "./gradingTransport";
 import { isGradedQuestion } from "../lib/mistakeDisplay";
+import type { RecordPlan } from "../services/durableRecordPlan";
 
 /* ── the wire (contract §2, §3) ──────────────────────────────────────────── */
 
@@ -79,6 +80,13 @@ export interface StoredGradingJob {
    *  uploaded document). A new grade of the same paper with DIFFERENT content never resumes it. */
   bodyHash?: string;
   context?: unknown;
+  /** DURABLE-RESULTS-1 — the record plan key this job was submitted with (text, never an image). */
+  planKey?: string;
+}
+
+function planKeyOf(body: unknown): string | undefined {
+  const k = (body as { recordPlan?: { key?: unknown } } | null)?.recordPlan?.key;
+  return typeof k === "string" && k ? k : undefined;
 }
 
 export interface GradingJobStore {
@@ -238,6 +246,9 @@ export interface WorksheetGradeRequestBody {
   imageBase64?: string;
   imageMimeType?: string;
   uploads?: WorksheetGradeUpload[];
+  /** DURABLE-RESULTS-1 — the page's record plan (text only): when the job ends, the server saves the paper into the
+   *  student's account even if this page was closed. Never sent with a "grade the remaining N" subset (below). */
+  recordPlan?: RecordPlan;
 }
 
 /**
@@ -388,6 +399,9 @@ async function runOnce<B = WorksheetGradeRequestBody, R = WorksheetGradeResponse
       paperKey: job.paperKey,
       ...(bodyHash !== undefined ? { bodyHash } : {}),
       ...(job.context !== undefined ? { context: job.context } : {}),
+      // DURABLE-RESULTS-1 (review N-b): the record plan's key, so a page that RESUMES this job after a reload can still claim
+      // the MI intake of exactly this grade.
+      ...(planKeyOf(body) ? { planKey: planKeyOf(body) } : {}),
     };
     // §11: stored BEFORE the first poll, so a reload from here on resumes this job.
     job.store.write(rec);
@@ -471,8 +485,12 @@ export async function gradeWorksheetJob(
   const kept = prior.rows.filter((r) => !remaining.includes(r.index));
   const subsetQs = remaining.map((i) => all[i]);
   const subsetNumbers = new Set(subsetQs.map((q) => q.qNumber));
+  // DURABLE-RESULTS-1: a subset grade carries NO record plan — its rows are not the whole paper. The interrupted job already
+  // saved the paper with its final rows; this page saves the merged result when the subset finishes.
+  const { recordPlan: _wholePaperPlan, ...wholeReq } = req;
+  void _wholePaperPlan;
   const subsetBody: WorksheetGradeRequestBody = {
-    ...req,
+    ...wholeReq,
     questions: subsetQs,
     // N6: questions are chosen by INDEX above; an upload can only name a printed qNumber, so at
     // most ONE upload per remaining qNumber is sent (the first — the server keeps only the first).

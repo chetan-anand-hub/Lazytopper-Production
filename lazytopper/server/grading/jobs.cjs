@@ -52,6 +52,7 @@ const { zeroLost } = require('./postprocess.cjs');
 const { redactErrorDetails } = require('../services/httpUtils.cjs');
 const { captureRequestContext } = require('../services/usageLedger.cjs');
 const { GRADING_RESULTS_COLLECTION, GRADING_RESULTS_SEGMENTS, IDEMPOTENCY_MAX_BODY_BYTES } = require('../services/fairUse.cjs');
+const { createDurableRecords, STORED_PLAN_MAX_BYTES } = require('./durableRecord.cjs');
 
 const JOB_STATES = Object.freeze({ QUEUED: 'queued', RUNNING: 'running', DONE: 'done', INTERRUPTED: 'interrupted' });
 const LIVE_STATES = new Set([JOB_STATES.QUEUED, JOB_STATES.RUNNING]);
@@ -140,6 +141,9 @@ function createGradingJobs(deps = {}) {
   const maxInFlightSingle = Number.isFinite(deps.maxInFlightSingle) && deps.maxInFlightSingle > 0 ? Math.floor(deps.maxInFlightSingle) : MAX_INFLIGHT_SINGLE_JOBS;
   const heartbeatMs = Number.isFinite(deps.heartbeatMs) && deps.heartbeatMs > 0 ? deps.heartbeatMs : timingLib.JOB_HEARTBEAT_MS;
   const staleMs = Number.isFinite(deps.staleMs) && deps.staleMs > 0 ? deps.staleMs : timingLib.JOB_STALE_MS;
+  // DURABLE-RESULTS-1: the student's durable session record, written by the transaction that ends the job (see
+  // durableRecord.cjs). A job submitted without a record plan writes nothing more than before.
+  const durable = deps.durable || createDurableRecords({ now, telemetry, ...(deps.loadPlanLib ? { loadPlanLib: deps.loadPlanLib } : {}) });
 
   /** Jobs this process owns, by `uid/jobId`: { ref, state, timer, erased }. */
   const live = new Map();
@@ -181,10 +185,15 @@ function createGradingJobs(deps = {}) {
    * rows stay; every other question becomes notGraded "interrupted". Charged: the final graded rows,
    * by the reader whose transaction flipped `charged`. Returns true when this call ended it.
    */
-  async function interrupt(db, ref, { force = false, reason = 'stale' } = {}) {
+  async function interrupt(db, ref, { force = false, reason = 'stale', uid = null, plan = null } = {}) {
     let claim = null;
-    await db.runTransaction(async (tx) => {
+    let written = 0;
+    let durableTried = false; // REVIEW N-c: the fallback (and its counter) only when the durable step was in the transaction
+    // REVIEW B3: the durable record is NEVER allowed to stop a job from ending (and being charged): a failed attempt WITH it
+    // is retried once WITHOUT it.
+    const attempt = (withDurable) => db.runTransaction(async (tx) => {
       claim = null;
+      written = 0;
       const data = dataOf(await tx.get(ref));
       const job = data && data.job;
       if (!job || !LIVE_STATES.has(job.state)) return;
@@ -198,13 +207,30 @@ function createGradingJobs(deps = {}) {
       });
       const graded = gradedOfRows(rows);
       const won = job.charged !== true;
+      // DURABLE-RESULTS-1: an interrupted job with FINAL rows still saves the paper (its other questions "not graded",
+      // never a 0). The plan is the one this process holds, else the one kept on the job record.
+      const planJson = plan || (typeof job.recordPlan === 'string' ? job.recordPlan : null);
+      const prepared = withDurable && uid && planJson && graded > 0 ? durable.prepare(uid, planJson, { interrupted: results }) : null;
+      if (prepared) durableTried = true;
+      const writes = prepared ? await durable.readAndDecide(tx, db, uid, prepared) : [];
+      const { recordPlan: _consumed, ...kept } = job;
       tx.update(ref, {
         // `rows` go: `results` now holds every question (a record never carries both).
-        job: { ...job, rows: {}, state: JOB_STATES.INTERRUPTED, interruptedAtMs: nowMs, interruptReason: reason, results, charged: true, chargedCount: won ? graded : job.chargedCount },
+        job: { ...kept, rows: {}, state: JOB_STATES.INTERRUPTED, interruptedAtMs: nowMs, interruptReason: reason, results, charged: true, chargedCount: won ? graded : job.chargedCount },
       });
+      for (const w of writes) tx.set(w.ref, w.data);
+      written = writes.length;
       claim = { won, graded, deferred: job.deferred || null };
     });
+    try {
+      await attempt(true);
+    } catch (e) {
+      if (isNotFound(e) || !durableTried) throw e; // erased, or a failure that never involved the durable step
+      emit('durable_records.skipped_on_error');
+      await attempt(false);
+    }
     if (!claim) return false;
+    durable.noteWritten(written);
     emit('grading_jobs.interrupted.' + reason);
     if (claim.won) commitDeferred(claim.deferred, claim.graded);
     return true;
@@ -219,12 +245,14 @@ function createGradingJobs(deps = {}) {
    *   grading on its own clock (the core's), from the moment run() is called.
    *   finish(graded | { error }) → { body: string, graded: number, model: string|null }
    */
-  async function submit({ attempt, total, meta, deferred, run, finish, lane: laneName, presetRows = null }) {
+  async function submit({ attempt, total, meta, deferred, run, finish, lane: laneName, presetRows = null, recordPlan = null }) {
     const db = database();
     if (!db || !attempt || !attempt.uid || !JOB_ID_RE.test(String(attempt.attemptId || ''))) return { ok: false };
     if (!(total > 0) || total > MAX_JOB_QUESTIONS) return { ok: false };
     const ref = refOf(db, attempt.uid, attempt.attemptId);
     const nowMs = now();
+    const planJson = typeof recordPlan === 'string' && recordPlan ? recordPlan : null;
+    const storedPlan = planJson && Buffer.byteLength(planJson, 'utf8') <= STORED_PLAN_MAX_BYTES ? planJson : null;
     try {
       const created = await db.runTransaction(async (tx) => {
         const data = dataOf(await tx.get(ref));
@@ -233,6 +261,8 @@ function createGradingJobs(deps = {}) {
           job: {
             v: 1, state: JOB_STATES.QUEUED, total, meta, rows: presetRowsOf(presetRows), submittedAtMs: nowMs, heartbeatAtMs: nowMs,
             deferred: deferred || null, charged: false, model: null,
+            // DURABLE-RESULTS-1: kept (text only) so a reader that ends this job as interrupted can still save the paper.
+            ...(storedPlan ? { recordPlan: storedPlan } : {}),
           },
         });
         return true;
@@ -245,7 +275,7 @@ function createGradingJobs(deps = {}) {
     const lane = laneName === SINGLE_LANE ? lanes.single : lanes.paper;
     const state = lane.running < lane.max ? JOB_STATES.RUNNING : JOB_STATES.QUEUED;
     const key = attempt.uid + '/' + attempt.attemptId;
-    const entry = { key, db, ref, erased: false, timer: null, inContext: captureRequestContext(), run, finish, lane };
+    const entry = { key, uid: attempt.uid, db, ref, erased: false, timer: null, inContext: captureRequestContext(), run, finish, lane, plan: planJson };
     live.set(key, entry);
     // Heartbeat from submit: a QUEUED job is alive too.
     entry.timer = setInterval(() => { void beat(entry); }, heartbeatMs);
@@ -276,6 +306,7 @@ function createGradingJobs(deps = {}) {
         live.delete(entry.key);
         entry.run = null; // the document leaves memory with the closure
         entry.finish = null;
+        entry.plan = null;
         const next = lane.queue.shift();
         if (next) startJob(next);
       });
@@ -328,11 +359,15 @@ function createGradingJobs(deps = {}) {
     await chain;
     if (entry.erased) { emit('grading_jobs.erased'); return; }
 
+    // DURABLE-RESULTS-1: the durable record is built before the transaction (pure), written inside it.
+    const prepared = entry.plan ? durable.prepare(entry.uid, entry.plan, outcome.body) : null;
+    let doneDurableTried = false;
     // running → done, charged once (a transaction).
     let claim = null;
-    try {
-      await db.runTransaction(async (tx) => {
+    let written = 0;
+    const attempt = (withDurable) => db.runTransaction(async (tx) => {
         claim = null;
+        written = 0;
         const data = dataOf(await tx.get(ref));
         const job = data && data.job;
         if (!job || !LIVE_STATES.has(job.state)) return; // interrupted meanwhile: it was settled there
@@ -341,18 +376,33 @@ function createGradingJobs(deps = {}) {
         // The record must fit Firestore's document cap: the rows go when final + rows would not.
         const size = Buffer.byteLength(outcome.body, 'utf8') + Buffer.byteLength(JSON.stringify(rows), 'utf8');
         if (size > IDEMPOTENCY_MAX_BODY_BYTES) rows = {};
+        if (withDurable && prepared) doneDurableTried = true;
+        const writes = withDurable && prepared ? await durable.readAndDecide(tx, db, entry.uid, prepared) : [];
+        const { recordPlan: _consumed, ...kept } = job; // the plan is spent: it never outlives the job's end
         tx.update(ref, {
-          job: { ...job, rows, state: JOB_STATES.DONE, doneAtMs: now(), final: outcome.body, model: outcome.model || null, charged: true, chargedCount: won ? outcome.graded : job.chargedCount },
+          job: { ...kept, rows, state: JOB_STATES.DONE, doneAtMs: now(), final: outcome.body, model: outcome.model || null, charged: true, chargedCount: won ? outcome.graded : job.chargedCount },
         });
+        for (const w of writes) tx.set(w.ref, w.data);
+        written = writes.length;
         claim = { won, graded: outcome.graded, deferred: job.deferred || null };
         // TS-RECHECK-1: the unreadable summary rides to commitDeferred as a THIRD argument, only when the outcome carries one.
         if (Number.isFinite(outcome.unreadable) && Number.isFinite(outcome.total)) claim.detail = { unreadable: outcome.unreadable, total: outcome.total };
       });
+    try {
+      try {
+        await attempt(true);
+      } catch (e) {
+        // REVIEW B3: a failure of the durable step never blocks the end + charge: once more, without the record.
+        if (!prepared || !doneDurableTried || isNotFound(e)) throw e; // REVIEW N-c: only a failure that involved the durable step
+        emit('durable_records.skipped_on_error');
+        await attempt(false);
+      }
     } catch (e) {
       emit('grading_jobs.done_failed');
       return;
     }
     if (!claim) return;
+    durable.noteWritten(written);
     emit('grading_jobs.done');
     if (claim.won) {
       if (claim.detail) commitDeferred(claim.deferred, claim.graded, claim.detail);
@@ -375,7 +425,7 @@ function createGradingJobs(deps = {}) {
       data = dataOf(await ref.get());
       const job = data && data.job;
       if (job && LIVE_STATES.has(job.state) && now() - Number(job.heartbeatAtMs || 0) > staleMs) {
-        await interrupt(db, ref, { reason: 'stale' });
+        await interrupt(db, ref, { reason: 'stale', uid });
         data = dataOf(await ref.get());
       }
     } catch {
@@ -418,7 +468,7 @@ function createGradingJobs(deps = {}) {
   /** D15 (best effort): end every job this process owns as interrupted — SIGTERM. Never rejects. */
   async function interruptAll(reason = 'shutdown') {
     const entries = [...live.values()];
-    await Promise.all(entries.map((e) => interrupt(e.db, e.ref, { force: true, reason }).catch(() => false)));
+    await Promise.all(entries.map((e) => interrupt(e.db, e.ref, { force: true, reason, uid: e.uid, plan: e.plan }).catch(() => false)));
     return entries.length;
   }
 

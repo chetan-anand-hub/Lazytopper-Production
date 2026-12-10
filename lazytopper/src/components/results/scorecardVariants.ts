@@ -21,6 +21,7 @@
 // an invented insight. This module is PURE (no React, no I/O) so the flex-points are unit-
 // testable; <ResultsScorecard> is the shell that renders a variant.
 
+import { notAttemptedMarksOf, notAttemptedNoteFor } from "../../lib/notAttemptedLine";
 import type { CheckSolutionAnnotatedStep, WorksheetGradeResponse, WorksheetQuestionGrade } from "../../ai/aiClient";
 import { buildGradedAnswersFromWorksheetResponse } from "../../services/gradedAnswerAssembly";
 import type {
@@ -186,6 +187,9 @@ export interface ScorecardConceptLensRow {
    *  attempted). Never a not-marked question (those are not in the row at all). Drives "the single biggest loss" line;
    *  absent -> the row never names a loss. */
   mistakeLost?: number;
+  /** NOT-ATTEMPTED-LINE-1 - the part of `lost` NOT ATTEMPTED (blank, not found on the pages, revealed). Display only: never a
+   *  weakness, never a mistake, never fed to MI. Absent -> 0. */
+  notAttemptedLost?: number;
 }
 
 /** LIVE-FIX-1 - one graded result's marks lost to mistakes (never not-attempted; a not-marked result is 0). */
@@ -375,6 +379,9 @@ export interface ScorecardVariant {
   /** The one sentence under the chapter lens — "«X» cost you N marks — the
    *  biggest loss on this paper." Honest-or-silent: null when nothing was lost. */
   chapterLensNote?: string | null;
+  /** NOT-ATTEMPTED-LINE-1 (owner ruling 10 Dec 2026) - "Not attempted: Trigonometry (12 marks), Statistics (8)" (lib/notAttemptedLine).
+   *  Display only; absent / null -> nothing renders. */
+  notAttemptedNote?: string | null;
   pending?: ScorecardPending | null;
   /** LIVE-FIX-1 #5 (owner ruling 23 Nov 2026, 23:05 IST) - Chapter Test / Full Mock: the questions not found on the uploaded pages,
    *  counted "Not attempted · 0" (lib/notFoundNotAttempted), with ONE helper line and the host's add-page action (the existing
@@ -1389,7 +1396,7 @@ export function deriveFullMockChapterLens(
   const byQNumber = new Map<number, FullMockLensQuestion>();
   for (const q of questions) byQNumber.set(q.qNumber, q);
 
-  const buckets = new Map<string, { label: string; awarded: number; total: number; mistakeLost: number }>();
+  const buckets = new Map<string, { label: string; awarded: number; total: number; mistakeLost: number; notAttemptedLost: number }>();
   for (const r of response.results) {
     if (!isGradedQuestion(r)) continue; // PR-2: not graded (unreadable / mismatch) is never a 0
     const q = byQNumber.get(r.qNumber);
@@ -1400,10 +1407,12 @@ export function deriveFullMockChapterLens(
       awarded: 0,
       total: 0,
       mistakeLost: 0,
+      notAttemptedLost: 0,
     };
     b.awarded += Number(r.marksAwarded) || 0;
     b.total += Number(r.totalMarks) || 0;
     b.mistakeLost = round2m(b.mistakeLost + mistakeLossOf(r));
+    b.notAttemptedLost = round2m(b.notAttemptedLost + notAttemptedMarksOf(r));
     buckets.set(slug, b);
   }
   if (buckets.size === 0) return null;
@@ -1415,6 +1424,7 @@ export function deriveFullMockChapterLens(
     total: b.total,
     lost: Math.max(0, b.total - b.awarded),
     mistakeLost: b.mistakeLost,
+    notAttemptedLost: b.notAttemptedLost,
   }));
   rows.sort((a, b) => b.lost - a.lost || b.total - a.total || a.key.localeCompare(b.key));
   return rows;
@@ -1796,6 +1806,7 @@ export function fullMockScorecardVariant(input: FullMockVariantInput): Scorecard
     gradedAnswers: fmGradedAnswers.length > 0 ? fmGradedAnswers : null,
     chapterLens,
     chapterLensNote,
+    notAttemptedNote: notAttemptedNoteFor(chapterLens, response),
     pending: pendingStrip(response),
     notFoundNotAttempted: notFoundNotAttemptedBlock(response, input.onAddPage),
     allPending: null,
@@ -1881,7 +1892,7 @@ const CI_MIXED_MESSAGE =
 export function deriveCheckImproveTopicLens(
   response: WorksheetGradeResponse,
 ): ScorecardConceptLensRow[] | null {
-  const buckets = new Map<string, { label: string; awarded: number; total: number; mistakeLost: number }>();
+  const buckets = new Map<string, { label: string; awarded: number; total: number; mistakeLost: number; notAttemptedLost: number }>();
   for (const r of response.results) {
     if (!isGradedQuestion(r)) continue; // PR-2: not graded (unreadable / mismatch) is never a 0
     const raw = String(r.topicSlug || "").trim();
@@ -1892,10 +1903,12 @@ export function deriveCheckImproveTopicLens(
       awarded: 0,
       total: 0,
       mistakeLost: 0,
+      notAttemptedLost: 0,
     };
     b.awarded += Number(r.marksAwarded) || 0;
     b.total += Number(r.totalMarks) || 0;
     b.mistakeLost = round2m(b.mistakeLost + mistakeLossOf(r)); // LIVE-FIX-1 - the shared note names mistake losses only
+    b.notAttemptedLost = round2m(b.notAttemptedLost + notAttemptedMarksOf(r));
     buckets.set(key, b);
   }
   if (buckets.size < 2) return null; // single-topic (or none) → omit the lens (spec §5)
@@ -1907,6 +1920,7 @@ export function deriveCheckImproveTopicLens(
     total: b.total,
     lost: Math.max(0, b.total - b.awarded),
     mistakeLost: b.mistakeLost,
+    notAttemptedLost: b.notAttemptedLost,
   }));
   rows.sort((a, b) => b.lost - a.lost || b.total - a.total || a.key.localeCompare(b.key));
   return rows;
@@ -2152,6 +2166,7 @@ export function checkImproveScorecardVariant(input: CheckImproveVariantInput): S
     // like Full Mock. Null (single-topic / unresolved) → the shell omits it.
     chapterLens: topicLens,
     chapterLensNote: fullMockChapterLensNote(topicLens),
+    notAttemptedNote: notAttemptedNoteFor(topicLens, response),
     fourType: aggregateFourType(response),
     marksLost: aggregateMarksLost(response),
     // SCORECARD-SECTION-TYPE-1 - sections / types AS READ FROM THE PAPER (a single question has none).
@@ -2231,6 +2246,7 @@ export function storedCheckImproveScorecardVariant(
     note: ciProvenanceLine(record.topicSource),
     chapterLens: topicLens,
     chapterLensNote: fullMockChapterLensNote(topicLens),
+    notAttemptedNote: input.response ? notAttemptedNoteFor(topicLens, input.response) : null,
     fourType: record.fourType,
     // PR-2 (B7) — marks when the stored payload carries them (a v2 grade); an old count-only
     // record (or no payload) keeps its counts, never converted (G5).

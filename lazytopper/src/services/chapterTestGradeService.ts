@@ -33,18 +33,19 @@ import {
   type WorksheetGradeResponse,
   type WorksheetQuestionGrade,
 } from "../ai/aiClient";
-import { stampFromPaper } from "../components/results/sectionTypeLens";
 import type { PersistedWorksheet, PersistedWorksheetQuestion } from "./worksheetSessionStore";
 import { saveWorksheetGrade } from "./worksheetSessionStore";
 import { recordMistake, type RecordMistakeOutcome } from "./mistakeIntelligence";
-import { isGradedQuestion, objectiveMarksLost, v2GradeFields, withEffectiveCounts } from "../lib/mistakeDisplay";
+import { isGradedQuestion, v2GradeFields, withEffectiveCounts } from "../lib/mistakeDisplay";
 // SCORECARD-MI-1 PR-2 (B9) — the ONE shared objective scorer (Controller A's module; called,
 // never edited): its punctuation / option-letter bridging today, and GRADER-CORE-1 PR-2's case
 // rule (options that differ only by case compared case-sensitively) once that lands there.
 import { scoreObjective } from "../lib/objectiveScoring";
-import { notFoundAsNotAttempted } from "../lib/notFoundNotAttempted";
-import { applyReveal, bankModelOf, revealPick, withRevealedModels } from "../lib/revealAnswer";
-import { AWAITING_UPLOAD_NOTE, REVEAL_FAILED_COPY } from "../lib/revealAnswerCopy";
+import { applyReveal, bankModelOf, revealPick } from "../lib/revealAnswer";
+import { REVEAL_FAILED_COPY } from "../lib/revealAnswerCopy";
+import { chapterTestFinalResponse } from "./paperGradeResponse";
+import { finalizeRecordPlan, interruptedBody, newPlanKey, planIfFits, type ChapterTestRecordPlan, type ServerMiIntake } from "./durableRecordPlan";
+import { durablePlanWanted, noteGradeSaved, noteGradeSent, pageMiIntake, resumedPlanKey } from "./gradedWhileAway";
 import { recordRevealOnServer } from "./revealAnswerClient";
 import { adoptBankMark } from "./markOnPhoto";
 import { conceptForBankQuestionId } from "./mistakeConcept";
@@ -123,91 +124,10 @@ export function scoreObjectiveSection(
   return { results, awarded, total, answeredCount, totalQuestions: questions.length };
 }
 
-/** MCQ objective results → graded rows for the unified response. MCQs carry NO
- *  mistakeType (right/wrong isn't a WHY — spec §5), so mistakeSummary is all-zero. */
-function objectiveGradeRows(objective: ObjectiveScore): WorksheetQuestionGrade[] {
-  return objective.results.map((r) => ({
-    // PR-2 (B7) — the pick's loss in marks: unanswered = NOT ATTEMPTED (never a mistake); a
-    // wrong pick = lost, reason not recorded (an MCQ tells right/wrong, not why). Sums to the loss.
-    marksLostByType: objectiveMarksLost({
-      totalMarks: r.total,
-      marksAwarded: r.awarded,
-      attempted: r.selected != null && r.selected !== "",
-    }),
-    qNumber: r.qNumber,
-    couldNotRead: false,
-    ok: true,
-    totalMarks: r.total,
-    marksAwarded: r.awarded,
-    percentage: r.total > 0 ? Math.round((r.awarded / r.total) * 100) : 0,
-    annotatedSteps: [],
-    mistakeSummary: { conceptual: 0, calculation: 0, silly: 0, presentation: 0 },
-    teacherNote: "",
-    // TUTOR-FIX-1 - the wrong tap, stored like Quick Practice does (`pickedOption`), so the scorecard
-    // hop can tell the tutor WHICH option the student chose on a paper MCQ. Context only: it never
-    // changes a mark (the row's marks above are final), and only a lost, answered question carries it.
-    ...(r.selected != null && String(r.selected).trim() !== "" && r.awarded < r.total
-      ? { pickedOption: String(r.selected).trim().slice(0, 400) }
-      : {}),
-  }));
-}
-
-/** Not-yet-uploaded subjective questions → pending (couldNotRead) rows, so a
- *  submitted-but-not-uploaded test reads honestly as "objective graded, written
- *  pending" — never a fabricated 0 for the written work. */
-function pendingSubjectiveRows(
-  subjectiveQuestions: PersistedWorksheetQuestion[],
-): WorksheetQuestionGrade[] {
-  return subjectiveQuestions.map((q) => ({
-    qNumber: q.qNumber,
-    couldNotRead: true,
-    totalMarks: Number(q.marks) || 0,
-    note: AWAITING_UPLOAD_NOTE,
-  }));
-}
-
-/**
- * Build the UNIFIED chapter-test response: objective (always graded on submit) +
- * subjective (graded after upload, else pending). Honest, SEPARATE totals — the
- * graded subtotal excludes pending questions so unreadable / not-yet-uploaded pages
- * never deflate a mark shown as complete. Pure.
- */
-export function buildChapterTestResponse(args: {
-  paper: PersistedWorksheet;
-  objective: ObjectiveScore;
-  subjectiveQuestions: PersistedWorksheetQuestion[];
-  subjectiveResponse: WorksheetGradeResponse | null;
-}): WorksheetGradeResponse {
-  const { paper, objective, subjectiveQuestions, subjectiveResponse } = args;
-  const rows: WorksheetQuestionGrade[] = [
-    ...objectiveGradeRows(objective),
-    // LIVE-FIX-1 #5 (owner ruling 23 Nov 2026, 23:05 IST): a written answer NOT FOUND on the uploaded pages is "Not attempted · 0"
-    // (lib/notFoundNotAttempted) - graded, in the paper's total - when the sheet was read; unreadable / mismatched stay pending.
-    ...(subjectiveResponse ? notFoundAsNotAttempted(subjectiveResponse.results) : pendingSubjectiveRows(subjectiveQuestions)),
-  ];
-  // PR-2 — graded totals over GRADED questions only (an unreadable or mismatched answer is
-  // neither a 0 nor part of the total; it is pending, and the paper total still counts it).
-  const legible = rows.filter((r) => isGradedQuestion(r));
-  const gradedMarksAwarded = legible.reduce((s, r) => s + (Number(r.marksAwarded) || 0), 0);
-  const gradedMarksTotal = legible.reduce((s, r) => s + (Number(r.totalMarks) || 0), 0);
-  const built: WorksheetGradeResponse = {
-    ok: true,
-    worksheetId: paper.worksheetId,
-    results: rows,
-    totalQuestions: rows.length,
-    gradedCount: legible.length,
-    pendingCount: rows.length - legible.length,
-    gradedMarksAwarded,
-    gradedMarksTotal,
-    worksheetTotalMarks: Number(paper.totalMarks) || gradedMarksTotal,
-    summary: subjectiveResponse?.summary,
-  };
-  // SCORECARD-SECTION-TYPE-1 - stamp each row with its bank section and question type (display only), so
-  // the live card, the device cache and the stored payload all carry the SAME lens data. A Chapter Test
-  // slot is a marks band, so there is no blueprint fallback: only the bank row's own section counts.
-  // REVEAL-ANSWER-1: a revealed question the server returned on this grade gets its bank answer back from the paper.
-  return withRevealedModels(stampFromPaper(built, paper.questions, { blueprintFallback: false }), paper.questions);
-}
+// DURABLE-RESULTS-1: objectiveGradeRows / pendingSubjectiveRows / buildChapterTestResponse moved, byte-for-byte, to the PURE
+// module paperGradeResponse.ts (the grading server builds the same unified response when a test finishes while the tab is
+// closed). Re-exported here, so every caller is unchanged.
+export { buildChapterTestResponse } from "./paperGradeResponse";
 
 /** Adapt one legible per-question grade into the CheckSolutionResponse shape the MI
  *  front door consumes — the SAME shape the worksheet + C&I paths feed it, so
@@ -385,6 +305,16 @@ export async function gradeChapterTestUpload(args: {
     if (out) miOutcomes.push(out);
   };
 
+  // DURABLE-RESULTS-1: a fresh background grade carries the record plan, so the server saves this test into the student's
+  // account when it finishes, even if this page is closed by then (never on a "grade the remaining N" subset or a resume).
+  // REVIEW R1/N-b: the plan is built for every signed-in grade (the page's MI intake reads its items); it is SENT only with a
+  // fresh background job. A resumed job finds the key it was sent with in its job store.
+  const planBody: ChapterTestRecordPlan = { v: 1 as const, key: newPlanKey(), kind: "chapter-test" as const, code, subject, topicKey, paper, objective, subjectiveQNumbers: subjectiveQuestions.map((q) => q.qNumber) };
+  const recordPlan = durablePlanWanted(user, args.job) ? planIfFits(planBody) : undefined;
+  const intakeKey = recordPlan?.key ?? resumedPlanKey(args.job);
+  const intakeItems = (body: WorksheetGradeResponse | null) =>
+    user?.uid && body ? finalizeRecordPlan(planBody, body, user.uid)?.mi ?? null : null;
+  if (recordPlan) noteGradeSent(user, { code, surface: "chapter-test", title: paper.name ?? paper.title, subject, topicKey });
   let subjectiveResponse: WorksheetGradeResponse;
   try {
     subjectiveResponse = await gradeWorksheet({
@@ -393,17 +323,28 @@ export async function gradeChapterTestUpload(args: {
     questions: subjectiveQuestions.map(chapterTestQuestionInput),
     imageBase64: upload.imageBase64,
     imageMimeType: upload.imageMimeType,
+    ...(recordPlan ? { recordPlan } : {}),
   }, { surface: "chapter-test", paperKey: paper.worksheetId, ...(args.onStage ? { onStage: args.onStage } : {}), ...(args.job ? { job: args.job } : {}) });
   } catch (err) {
     // J2b (D30-2) — an interrupted background grade: its FINAL graded rows are recorded now,
     // exactly as a normal graded row (same ids, so idempotent), then the interruption goes on
     // to the page ("Grade the remaining N"). No paper-level record: there are no totals (§6).
     try {
-      for (const { row } of recordableInterruptedRows(err)) {
-        if (alreadyRecorded.has(row.qNumber)) continue;
-        // eslint-disable-next-line no-await-in-loop
-        await recordGraded(row);
-      }
+      // DURABLE-RESULTS-1 (B1): the server saved this interrupted paper too (with its final rows for MI): feed them only if this
+      // page WINS the claim — otherwise another reader already did (or will), and feeding again would count twice.
+      const rows = (err as { rows?: WorksheetQuestionGrade[] } | null)?.rows;
+      const mi = Array.isArray(rows) ? intakeItems(interruptedBody(paper.worksheetId, rows)) : null;
+      await pageMiIntake({
+        user, code, job: args.job, key: intakeKey, sentPlan: !!recordPlan, items: mi?.items ?? null,
+        feedOne: (it) => recordGraded(it.g),
+        legacyFeed: async () => {
+          for (const { row } of recordableInterruptedRows(err)) {
+            if (alreadyRecorded.has(row.qNumber)) continue;
+            // eslint-disable-next-line no-await-in-loop
+            await recordGraded(row);
+          }
+        },
+      });
     } catch (recordErr) {
       // A recording miss never hides the interruption from the student.
       console.warn("[chapterTestGradeService] interrupted-row record failed", recordErr);
@@ -415,23 +356,33 @@ export async function gradeChapterTestUpload(args: {
 
   // SCORECARD-MI-1 — ONE set of counts for every reader of this grade: no type on a
   // full-mark question (owner ruling).
-  const response = withEffectiveCounts(buildChapterTestResponse({
+  const response = chapterTestFinalResponse({
     paper,
     objective,
     subjectiveQuestions,
     subjectiveResponse,
-  }));
+  });
 
   // Cache the unified grade device-locally (same-session re-open); the durable
   // cross-device re-open reads the sessionRecords perQuestion payload written below.
   saveWorksheetGrade(paper.worksheetId, response);
 
-  for (const g of withEffectiveCounts(subjectiveResponse).results) {
-    // J2b (D30-2): a row recorded when the job was interrupted is not recorded twice.
-    if (alreadyRecorded.has(g.qNumber)) continue;
-    // eslint-disable-next-line no-await-in-loop
-    await recordGraded(g);
-  }
+  // DURABLE-RESULTS-1 (B1): exactly ONE reader feeds MI — this page only if it wins the claim on the server's record.
+  // REVIEW R1: won → the plan's items with progress; error → nothing now, and the save below KEEPS the intake pending.
+  const mi = intakeItems(subjectiveResponse);
+  const intake = await pageMiIntake({
+    user, code, job: args.job, key: intakeKey, sentPlan: !!recordPlan, items: mi?.items ?? null,
+    feedOne: (it) => recordGraded(it.g),
+    legacyFeed: async () => {
+      for (const g of withEffectiveCounts(subjectiveResponse).results) {
+        // J2b (D30-2): a row recorded when the job was interrupted is not recorded twice.
+        if (alreadyRecorded.has(g.qNumber)) continue;
+        // eslint-disable-next-line no-await-in-loop
+        await recordGraded(g);
+      }
+    },
+  });
+  const keepPending = intake.keepPending && mi ? { key: intakeKey ?? planBody.key, mi } : null;
 
   // Overwrite the partial record with the FULL one (idempotent by id = code).
   let savedCode: string | undefined;
@@ -439,8 +390,9 @@ export async function gradeChapterTestUpload(args: {
     const uid = user?.uid;
     if (uid && !user?.isLocalSession) {
       const record = buildChapterTestSessionRecord({ paper, code, subject, topicKey, response, uid });
-      const written = await writeFullRecord(user, uid, record, paper.worksheetId, response);
+      const written = await writeFullRecord(user, uid, record, paper.worksheetId, response, keepPending, intakeKey);
       savedCode = written.code;
+      noteGradeSaved(user, code);
     }
   } catch (error) {
     console.warn("[chapterTestGradeService] full record write failed", error);
@@ -460,8 +412,18 @@ async function writeFullRecord(
   record: SessionRecord,
   worksheetId: string,
   response: WorksheetGradeResponse,
+  /** REVIEW R1: the page's MI claim could not be made — the record and payload carry the intake "pending" for the next open. */
+  keepPending: { key: string; mi: ServerMiIntake } | null = null,
+  /** REVIEW C1/C2: the plan key of the grade this save belongs to (a fresh background grade), so stored intake fields and rows
+   *  are carried only from the SAME grade's record and payload. null = not a keyed grade (marks, reveals, legacy). */
+  gradeKey: string | null = null,
 ): Promise<{ code: string; record: SessionRecord }> {
-  const written = await writeSessionRecordResolved(user, record);
+  const toWrite: SessionRecord = {
+    ...record,
+    ...(gradeKey ? { miIntakeKey: gradeKey } : {}),
+    ...(keepPending ? { miIntake: "pending" as const, miIntakeKey: keepPending.key } : {}),
+  };
+  const written = await writeSessionRecordResolved(user, toWrite);
   noteFirstGraded(uid, written.record, "chapter_test"); // MEASURE-1 B — observe only
   writeSessionPerQuestion(user, {
     ref: written.record.perQuestionRef,
@@ -470,6 +432,8 @@ async function writeFullRecord(
     surface: "chapter-test",
     gradedAt: written.record.gradedAt,
     response,
+    ...(gradeKey ? { miIntakeKey: gradeKey } : {}),
+    ...(keepPending ? { miIntake: keepPending.mi, miIntakeKey: keepPending.key } : {}),
   });
   return written;
 }

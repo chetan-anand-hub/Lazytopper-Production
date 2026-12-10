@@ -94,7 +94,7 @@ describe("nothing marked was attempted — the words fit the paper (review nit)"
     expect(attemptedMarksLine(sheetAttemptedMarks(rows))).toBe("You didn't attempt any question on this paper.");
   });
   it("the scorecard says the same for an awaiting paper (notMarked) and a one-question check", () => {
-    const awaiting = attemptedMarksOf({ scored: 0, markedTotal: 2, notAttempted: 2, pending: 8, questions: 4 });
+    const awaiting = attemptedMarksOf({ scored: 0, markedTotal: 2, notAttempted: 2, pending: 8, questions: 4, awaitingSheet: true });
     expect(attemptedMarksLine(awaiting)).toBe("No objective answers given; written answers awaiting your sheet.");
     expect(attemptedMarksLine(attemptedMarksOf({ scored: 0, markedTotal: 5, notAttempted: 5, questions: 1 }))).toBe("You didn't attempt this question.");
   });
@@ -128,5 +128,27 @@ describe("the PDF graded sheet and the on-screen scorecard say the SAME thing", 
     render(<SheetSummary awarded={1} total={2} scoreLabel="MARKS" status={null} facts={[]} rows={rows} />);
     expect(screen.getByTestId("gp-score-pct").textContent).toBe("50%");
     expect(screen.queryByTestId("gp-attempted")).toBeNull();
+  });
+});
+
+describe("DURABLE-RESULTS-1 (review nit of #2008): 'awaiting your sheet' ONLY in the awaiting-sheet state", () => {
+  const unreadable = (qNumber: number, marks: number): WorksheetQuestionGrade =>
+    ({ qNumber, couldNotRead: true, totalMarks: marks, note: "We could not read this page." }) as WorksheetQuestionGrade;
+  it("PDF rows: a graded paper whose only pending question was UNREADABLE falls back to the paper line", () => {
+    const rows = [blankMcq(1), blankMcq(2), unreadable(3, 3)];
+    expect(attemptedMarksLine(sheetAttemptedMarks(rows))).toBe("You didn't attempt any question on this paper.");
+  });
+  it("PDF rows: a written answer never uploaded keeps the awaiting line", () => {
+    const rows = [blankMcq(1), written(2, 3), unreadable(3, 3)];
+    expect(attemptedMarksLine(sheetAttemptedMarks(rows))).toBe("No objective answers given; written answers awaiting your sheet.");
+  });
+  it("scorecard: pending (notMarked) marks without the awaiting flag read as the paper line", () => {
+    expect(attemptedMarksLine(attemptedMarksOf({ scored: 0, markedTotal: 2, notAttempted: 2, pending: 8, questions: 4 }))).toBe(
+      "You didn't attempt any question on this paper.",
+    );
+    // the flag without any pending marks never claims a sheet is awaited
+    expect(attemptedMarksLine(attemptedMarksOf({ scored: 0, markedTotal: 2, notAttempted: 2, pending: 0, questions: 4, awaitingSheet: true }))).toBe(
+      "You didn't attempt any question on this paper.",
+    );
   });
 });

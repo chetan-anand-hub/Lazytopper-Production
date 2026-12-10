@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { isRecordKey, paperNameWithoutCode } from "../../lib/paperName";
 import { attemptedMarksLine, attemptedMarksOf, scorePercentLabel } from "../../lib/scorePercent";
-import { REVEALED_SHEET_LINE } from "../../lib/revealAnswerCopy";
+import { REVEALED_SHEET_LINE, isAwaitingUploadRow } from "../../lib/revealAnswerCopy";
 import { MathText } from "../question/MathText";
 import { StepAnnotation } from "./StepAnnotation";
 import { RubricBlock, WithdrawnWorkBlock } from "./GradeStateParts";
@@ -249,7 +249,9 @@ export function sheetAttemptedMarks(rows: ReadonlyArray<GradedQuestionLike & { r
     ? pm.byType.unattempted
     : sum(graded.filter((r) => r.revealedAnswer === true || isNotAnswered(r)), "totalMarks");
   const pending = sum(rows.filter((r) => !isGradedQuestion(r)), "totalMarks");
-  return attemptedMarksOf({ scored: sum(graded, "marksAwarded"), markedTotal: sum(graded, "totalMarks"), notAttempted, pending, questions: rows.length });
+  // DURABLE-RESULTS-1 (review nit of #2008): "awaiting your sheet" only when a written answer really was never uploaded.
+  const awaitingSheet = rows.some((r) => isAwaitingUploadRow(r));
+  return attemptedMarksOf({ scored: sum(graded, "marksAwarded"), markedTotal: sum(graded, "totalMarks"), notAttempted, pending, questions: rows.length, awaitingSheet });
 }
 
 /** The score summary that opens every sheet. `notes` sit under the score; `status` is the read/pending lines. */
