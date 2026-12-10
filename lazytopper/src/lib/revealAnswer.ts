@@ -15,7 +15,6 @@
  */
 import type { WorksheetGradeResponse, WorksheetQuestionGrade } from "../ai/aiClient";
 import { isGradedQuestion, notGradedReasonOf, objectiveMarksLost, withEffectiveCounts } from "./mistakeDisplay";
-import { isNotFoundNotAttempted } from "./notFoundNotAttempted";
 
 import { AWAITING_UPLOAD_NOTE, REVEALED_NOTE, isRevealedRow, type RevealedModel } from "./revealAnswerCopy";
 
@@ -32,14 +31,14 @@ export function isRevealAnswerDisabled(): boolean {
 }
 
 /**
- * A row the student may reveal: not marked (not found / could not be read / an answer to another question / an unread option /
- * not graded) — or a Chapter Test / Full Mock question counted "Not attempted · 0" because it was NOT FOUND on the pages (it can
- * still be uploaded again, so giving it up is a real choice). Never a question from another subject (the Answer Checker does not
- * check it at all), never one already revealed, never a graded answer.
+ * A row the student may reveal: a question NOT YET GRADED - not marked (could not be read / an answer to another question / an
+ * unread option / not graded) or awaiting its sheet. SCORECARD-HONEST-1 (owner ruling 10 Dec 2026, R2 "Remove them"): a row that is
+ * already "Not attempted · 0" - not found on the pages, or left blank after grading - has NO reveal button (its model answer
+ * stays in the graded sheet); it is a graded row. Never a question from another subject (the Answer Checker does not check it at
+ * all), never one already revealed, never a graded answer.
  */
 export function isRevealableRow(row: WorksheetQuestionGrade | null | undefined): boolean {
   if (!row || isRevealedRow(row)) return false;
-  if (isNotFoundNotAttempted(row)) return true;
   if (isGradedQuestion(row)) return false;
   return notGradedReasonOf(row) !== "outOfScope";
 }

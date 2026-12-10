@@ -3,15 +3,16 @@
  *
  * A signed-in trial student sits Real Numbers · Paper 1 (CT-M01, the Test Series free test), uploads ONE photo, and the recorded
  * grade reply leaves Q14 and Q15 NOT FOUND on the pages (counted "Not attempted · 0", still re-uploadable) and Q13 unreadable.
- * The scorecard offers the reveal on exactly those three. The student taps Q15's, sees the confirm ("You won't be able to upload
- * an answer for this question afterwards."), cancels once, then confirms: the page tells the server FIRST (POST
- * /api/reveal-answer, recorded here), then Q15 shows "Not attempted · 0 / 3 marks" with its model answer and its button is gone.
+ * R2 (SCORECARD-HONEST-1): the scorecard offers the reveal ONLY on the unreadable Q13; Q14/Q15 (not found = Not attempted · 0) get none.
+ * The student taps Q13's, sees the confirm ("You won't be able to upload an answer for this question afterwards."), cancels once,
+ * then confirms: the page tells the server FIRST (POST /api/reveal-answer, recorded here), then Q13 shows "Not attempted · 0 / N marks"
+ * with its model answer and its button is gone.
  *
  * Persisted: after a RELOAD the result re-opened from "My results" (read back from the Firestore emulator — the session record and
- * its per-question payload) still shows Q15 revealed, with no button for it; Q13 / Q14 still offer theirs.
+ * its per-question payload) still shows Q13 revealed; no reveal button remains on Q13, Q14 or Q15.
  *
- * MISSING-PAGE-1 (owner rulings A, 10 Dec 2026 — "Upload all pages again" is retired): the box lists Q14 (not found) and Q13
- * (too blurry); its one button uploads ONE page and ONLY Q13 + Q14 are sent and merged into the same paper; Q15 stays revealed —
+ * MISSING-PAGE-1 (owner rulings A, 10 Dec 2026 — "Upload all pages again" is retired): once Q13 is revealed the box lists Q14 + Q15
+ * (not found); its one button uploads ONE page and ONLY Q14 + Q15 are sent and merged into the same paper; Q13 stays revealed —
  * never sent, never marked, its answer still shown.
  *
  * No model is called; nothing is charged. Runs ONLY in the `e2e-desktop-signed-in` project (see signed-in.smoke.spec.ts).
@@ -104,32 +105,35 @@ async function journey(page: Page, student: Parameters<typeof signInThroughLogin
   const block = card.getByTestId("sc-reveal-answer");
   const btn = (q: number) => block.getByRole("button", { name: `I didn't answer this — show the answer for Q${q}` });
 
-  await test.step(`${label}: the reveal is offered on exactly the questions not marked (Q13 unreadable, Q14 + Q15 not found)`, async () => {
+  await test.step(`${label}: the reveal is offered ONLY on the unreadable Q13 (R2: Q14 + Q15, not found, are already Not attempted · 0 - no button)`, async () => {
     await expect(block).toBeVisible({ timeout: 30_000 });
-    await expect(block.getByTestId("sc-reveal-btn")).toHaveCount(3);
-    for (const q of [13, 14, 15]) await expect(btn(q)).toBeVisible();
+    await expect(block.getByTestId("sc-reveal-btn")).toHaveCount(1);
+    await expect(btn(13)).toBeVisible();
+    for (const q of [14, 15]) await expect(btn(q)).toHaveCount(0);
+    await expect(card.getByTestId("sc-missing-page-not-found")).toHaveText(/^Q14, Q15 · No answer found on your pages — (counted as Not attempted · 0|not marked yet)\.$/);
     await block.scrollIntoViewIfNeeded();
-    const box = await btn(15).boundingBox();
+    const box = await btn(13).boundingBox();
     expect(box && box.height, "a >= 44 px tap target").toBeGreaterThanOrEqual(44);
     const vw = page.viewportSize()!.width;
     expect(box && box.x + box.width <= vw + 1, "the button fits the screen").toBe(true);
   });
 
   await test.step(`${label}: it asks first; Cancel changes nothing; 'Show the answer' tells the server, then shows the answer`, async () => {
-    await btn(15).click();
+    await btn(13).click();
     await expect(block.getByTestId("sc-reveal-confirm")).toContainText("You won't be able to upload an answer for this question afterwards.");
     await block.getByTestId("sc-reveal-no").click();
     expect(reveals, "Cancel sends nothing").toHaveLength(0);
-    await btn(15).click();
+    await btn(13).click();
     await block.getByTestId("sc-reveal-yes").click();
-    await expect(block.getByTestId("sc-revealed")).toContainText("Q15");
+    await expect(block.getByTestId("sc-revealed")).toContainText("Q13");
     await expect(block.getByTestId("sc-revealed")).toContainText(/Not attempted · 0 \/ \d+ marks?/);
     await expect(block.getByTestId("sc-revealed").getByText("Model answer", { exact: true })).toBeVisible();
+    await expect(btn(13)).toHaveCount(0);
+    await expect(btn(14)).toHaveCount(0);
     await expect(btn(15)).toHaveCount(0);
-    await expect(btn(14)).toBeVisible();
     expect(reveals).toHaveLength(1);
     expect(reveals[0].auth, "the reveal carries the student's Bearer token").toBe(true);
-    expect(reveals[0].body.questions.map((q) => q.qNumber)).toEqual([15]);
+    expect(reveals[0].body.questions.map((q) => q.qNumber)).toEqual([13]);
     expect(reveals[0].body.questions[0].questionText.length, "the question's text goes with it").toBeGreaterThan(10);
     await page.screenshot({ path: test.info().outputPath(`${label}-revealed.png`), fullPage: false });
   });
@@ -145,7 +149,7 @@ test("signed in, 1280: reveal on the fresh result -> persisted after a reload (M
   test.setTimeout(150_000);
   const j = await journey(page, student, "1280");
 
-  await test.step("1280: after a reload, the result re-opened from My results still shows Q15 revealed (from Firestore)", async () => {
+  await test.step("1280: after a reload, the result re-opened from My results still shows Q13 revealed (from Firestore)", async () => {
     await page.reload();
     await page.goto("/chapter-test/10/Maths/real-numbers?series=1");
     await page.getByTestId("ct-history-button").click();
@@ -154,36 +158,35 @@ test("signed in, 1280: reveal on the fresh result -> persisted after a reload (M
     await panel.locator("button.lt-ct__hcard").first().click();
     const card = page.getByRole("dialog", { name: "Session scorecard" });
     const block = card.getByTestId("sc-reveal-answer");
-    await expect(block.getByTestId("sc-revealed")).toContainText("Q15", { timeout: 20_000 });
+    await expect(block.getByTestId("sc-revealed")).toContainText("Q13", { timeout: 20_000 });
     await expect(block.getByTestId("sc-revealed")).toContainText(/Not attempted · 0 \/ \d+ marks?/);
-    await expect(block.getByRole("button", { name: "I didn't answer this — show the answer for Q15" })).toHaveCount(0);
-    await expect(block.getByRole("button", { name: "I didn't answer this — show the answer for Q14" })).toBeVisible();
+    for (const q of [13, 14, 15]) await expect(block.getByRole("button", { name: `I didn't answer this — show the answer for Q${q}` })).toHaveCount(0);
     await page.screenshot({ path: test.info().outputPath("1280-reopened.png") });
   });
 
-  await test.step("1280: MISSING-PAGE-1 — the box lists Q14 (not found) + Q13 (too blurry); its ONE button grades ONLY those from one page", async () => {
+  await test.step("1280: MISSING-PAGE-1 — the box lists Q14 + Q15 (not found; Q13 was revealed, so it is no longer listed); its ONE button grades ONLY those from one page", async () => {
     const card = page.getByRole("dialog", { name: "Session scorecard" });
     const box = card.getByTestId("sc-missing-page");
-    await expect(box.getByTestId("sc-missing-page-not-found")).toHaveText(/^Q14 · No answer found on your pages — (counted as Not attempted · 0|not marked yet)\.$/);
-    await expect(box.getByTestId("sc-missing-page-unreadable")).toHaveText(/^Q13 · Page too blurry to read —\s*$/);
+    await expect(box.getByTestId("sc-missing-page-not-found")).toHaveText(/^Q14, Q15 · No answer found on your pages — (counted as Not attempted · 0|not marked yet)\.$/);
+    await expect(box.getByTestId("sc-missing-page-unreadable")).toHaveCount(0);
     await expect(card).not.toContainText("Upload all pages again");
     await expect(card).not.toContainText("upload all your pages again");
     // "Mark it on your photo" and the reveal sit INSIDE the one box (never three stacked boxes)
     await expect(box.getByTestId("sc-reveal-answer")).toBeVisible();
     await box.getByTestId("sc-missing-page-btn").click();
     const dialog = page.getByTestId("missing-page-dialog");
-    await expect(dialog).toContainText("Q14 · No answer found on your pages");
+    await expect(dialog).toContainText("Q14, Q15 · No answer found on your pages");
     const chooser = page.waitForEvent("filechooser");
     await dialog.getByTestId("missing-page-pick").click();
     await (await chooser).setFiles(ANSWER_PHOTO);
     await dialog.getByRole("button", { name: "Use whole photo" }).click();
     await expect.poll(() => j.posts.length, { timeout: 20_000 }).toBe(2);
-    expect(j.posts[1].qNumbers, "ONLY the listed questions are graded (Q15 revealed is never sent)").toEqual([13, 14]);
+    expect(j.posts[1].qNumbers, "ONLY the listed questions are graded (Q13 revealed is never sent)").toEqual([14, 15]);
     expect(j.posts[1].hasPhoto, "the one page goes as the document").toBe(true);
-    // merged into the SAME paper: the box is gone, Q15 stays revealed (never marked), no second reveal call
+    // merged into the SAME paper: the box is gone, Q13 stays revealed (never marked), no second reveal call
     const fresh = page.getByRole("dialog", { name: "Session scorecard" });
     await expect(fresh.getByTestId("sc-missing-page")).toHaveCount(0, { timeout: 30_000 });
-    await expect(fresh.getByTestId("sc-revealed")).toContainText("Q15");
+    await expect(fresh.getByTestId("sc-revealed")).toContainText("Q13");
     await expect(fresh.getByTestId("sc-revealed")).toContainText(/Not attempted · 0 \/ \d+ marks?/);
     expect(j.reveals, "no second reveal call").toHaveLength(1);
     await page.screenshot({ path: test.info().outputPath("1280-missing-page-merged.png") });

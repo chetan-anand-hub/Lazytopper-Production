@@ -319,7 +319,9 @@ describe("MI-HOME-SYNC — typed mistakes: Home's tiles carry Me's split", () =>
     expect(tile("conceptual")).toBe(knowledge);
     expect(tile("presentation")).toBe(technique);
     expect(tile("calculation") + tile("silly")).toBe(careless);
-    expect(tile("blank")).toBe(s.split!.notAttempted);
+    // R3 (SCORECARD-HONEST-1): "left blank" is no tile any more - it is a quiet line, and only when something was left blank.
+    expect(screen.queryAllByTestId("mi-card-tile").some((t) => t.getAttribute("data-row") === "blank")).toBe(false);
+    expect(s.split!.notAttempted > 0).toBe(screen.queryByTestId("mi-card-blank") !== null);
     // Me's remainder is split HONESTLY into wrong taps (attempt-only picks) and no reason recorded.
     expect(Math.round((tile("wrongTap") + tile("unrecorded")) * 10) / 10).toBe(s.split!.unclassified);
     expect(tile("conceptual")).toBe(1);

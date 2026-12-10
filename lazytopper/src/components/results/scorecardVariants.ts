@@ -22,7 +22,9 @@
 // testable; <ResultsScorecard> is the shell that renders a variant.
 
 import { storedRecordForDisplay, storedResponseForDisplay } from "../../lib/storedNotFoundDisplay";
+import { deltaArrow, recordNotAttemptedMarks } from "./scoreDelta";
 import { notAttemptedMarksOf, notAttemptedNoteFor } from "../../lib/notAttemptedLine";
+import { qpNotAttemptedLine } from "../../lib/notFoundNotAttempted";
 import type { CheckSolutionAnnotatedStep, WorksheetGradeResponse, WorksheetQuestionGrade } from "../../ai/aiClient";
 import { buildGradedAnswersFromWorksheetResponse } from "../../services/gradedAnswerAssembly";
 import type {
@@ -826,6 +828,11 @@ export function quickPracticeScorecardVariant(input: QuickPracticeVariantInput):
         totalQuestions: totalInSet,
       },
       message: null,
+      // SCORECARD-HONEST-1 R1 - a FINAL set: the questions left unanswered are named ("Not attempted: Q2, Q5 (3 marks)"), and their
+      // marks are in the total above, so the hero says "Of the N marks you attempted" (lib/scorePercent). Absent otherwise.
+      ...(input.response && qpNotAttemptedLine(input.response.results)
+        ? { notAttemptedNote: qpNotAttemptedLine(input.response.results), marksLost: aggregateMarksLost(input.response) }
+        : {}),
       // MI-COPY (owner ask, 16 Oct 2026) — ONE note per scorecard (never per row) when MCQ marks
       // were lost and no typed mistake is shown: why there is no mistake type, in the shared
       // sentence (lib/mistakeDisplay). Display only; the score and recording are unchanged.
@@ -1079,7 +1086,7 @@ export function quickPracticeGradedScorecardVariant(
           readyToGrade,
           nothingSavedNote:
             nothingSaved.length > 0
-              ? `${nothingSaved.join(" and ")} ${nothingSaved.length === 1 ? "has" : "have"} nothing saved — nothing has been scored 0.`
+              ? `${nothingSaved.join(" and ")} ${nothingSaved.length === 1 ? "has" : "have"} nothing saved — ${nothingSaved.length === 1 ? "it counts" : "they count"} as Not attempted · 0 (never a mistake).`
               : null,
         }
       : null,
@@ -1089,6 +1096,8 @@ export function quickPracticeGradedScorecardVariant(
         ? fourType
         : null,
     marksLost: input.marksLost ?? null,
+    // SCORECARD-HONEST-1 R1 - the questions left unanswered at Finish, named (their marks are in the total).
+    ...(input.response && qpNotAttemptedLine(input.response.results) ? { notAttemptedNote: qpNotAttemptedLine(input.response.results) } : {}),
     pending: null,
     allPending: null,
     actionsHeading: "What next?",
@@ -1331,8 +1340,21 @@ export interface ChapterTestVariantInput {
  * chapter history, newest first (ChapterTestPage `topicRecords`); nothing is fetched.
  */
 export function chapterTestDeltaLine(
-  current: { code: string; awarded: number; total: number },
-  previous: ReadonlyArray<{ id: string; status: string; marksAwarded: number; marksTotal: number }>,
+  current: {
+    code: string;
+    awarded: number;
+    total: number;
+    /** SCORECARD-HONEST-1 R4 - this paper's Not-attempted marks (0 = none; absent / null = unknown). With any, there is no ▼ line. */
+    notAttemptedMarks?: number | null;
+  },
+  previous: ReadonlyArray<{
+    id: string;
+    status: string;
+    marksAwarded: number;
+    marksTotal: number;
+    marksLostByType?: Partial<Record<string, number>> | null;
+    marksLostByTypeVersion?: unknown;
+  }>,
   chapter: string,
 ): string | null {
   if (!(current.total > 0)) return null;
@@ -1341,9 +1363,10 @@ export function chapterTestDeltaLine(
   );
   if (!prev) return null;
   const d = Math.round((current.awarded - prev.marksAwarded) * 100) / 100;
-  if (d === 0) return null;
+  const arrow = deltaArrow(d, current.notAttemptedMarks ?? null, recordNotAttemptedMarks(prev));
+  if (!arrow) return null;
   const n = Math.abs(d);
-  return `${d > 0 ? "▲" : "▼"} ${formatScoreNumber(n)} mark${n === 1 ? "" : "s"} since your last ${chapter} test`;
+  return `${arrow} ${formatScoreNumber(n)} mark${n === 1 ? "" : "s"} since your last ${chapter} test`;
 }
 
 // ── STORED re-open variant: read-only chapter-test scorecard from a SessionRecord ──
@@ -2514,6 +2537,10 @@ export function reopenedQuickPracticeScorecardVariant(
     note: (input.tapMarksLost ?? 0) > 0 && !typedFourType ? UNTYPED_MARKS_NOTE : null,
     fourType: typedFourType,
     ...(input.response ? sectionTypeLensFields(input.response) : {}),
+    // SCORECARD-HONEST-1 R1 - a reopened FINAL set names its unanswered questions, and its hero says "Of the N marks you attempted".
+    ...(input.response && qpNotAttemptedLine(input.response.results)
+      ? { notAttemptedNote: qpNotAttemptedLine(input.response.results), marksLost: aggregateMarksLost(input.response) }
+      : {}),
     pending: null,
     allPending: null,
     wrongAnswers: rows,

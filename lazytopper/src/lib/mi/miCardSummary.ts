@@ -17,8 +17,12 @@
  *     Chapter Test / Full Mock Section-A pick) — the subject rung's `marksWrongObjective`
  *     (MI-MODE-MARKS-1), counted per pick and only when no TYPED mistake entry holds the same
  *     question id (`progress.wrongObjectiveEvidence`), then CLAMPED to Me's remainder;
- *   - "Left blank": Me's "Not attempted" (never a mistake);
  *   - "No reason recorded": the TRUE remainder — lost marks with no type, no tap and no blank.
+ *
+ * SCORECARD-HONEST-1 R3 (owner ruling 10 Dec 2026, "headline = mistakes only"): the headline is the marks lost to MISTAKES. "Left
+ * blank" (Me's "Not attempted", never a mistake) is NOT a tile and NOT in the headline: it is its own quiet line, `blank`
+ * ("N marks left blank (not a mistake)"). The invariant is now "the mistake tiles sum to the headline"; headline + blank is Me's
+ * "marks on the table". Weak areas, concept gaps and the biggest chance already exclude blanks and are unchanged.
  * When Me withholds a paper's split (the log names more than the graded stream lost), that paper's
  * whole loss is the remainder, exactly as Me shows it — never clamped into shape.
  *
@@ -47,7 +51,7 @@ import {
 import { MISTAKE_TYPE_LABEL, STORED_MISTAKE_TYPES, mistakeGroupOf, type MistakeGroupKey, type StoredMistakeType } from "../mistakeDisplay";
 import { MI_SCOPES, marksText, type MiScope } from "./miScope";
 
-export type MiRowKey = StoredMistakeType | "wrongTap" | "blank" | "unrecorded";
+export type MiRowKey = StoredMistakeType | "wrongTap" | "unrecorded";
 
 export interface MiCardRow {
   key: MiRowKey;
@@ -55,12 +59,12 @@ export interface MiCardRow {
   marks: number;
 }
 
-/** The labels of the three rows that are not mistake types. */
+/** The labels of the rows that are not mistake types (the blank line is not a row - see `MiCardSummary.blank`). */
 export const MI_ROW_LABEL = {
   wrongTap: "Wrong MCQ taps",
-  blank: "Left blank",
   unrecorded: "No reason recorded",
 } as const;
+
 
 /** The nudge under "Wrong MCQ taps" (owner wording). */
 export const MI_WRONG_TAP_NUDGE = "Add working to one and we'll tell you why";
@@ -90,9 +94,11 @@ export interface MiCardSummary {
   scope: MiScope;
   /** empty: no graded answer in scope · thin: answers, but every paper is below Me's gate · ready. */
   state: "empty" | "thin" | "ready";
-  /** The headline: Me's "marks on the table" over the counted papers. */
+  /** The headline: the marks lost to MISTAKES over the counted papers (Me's "marks on the table" minus the marks left blank). */
   lost: number;
-  /** Seven rows, fixed order; they add up EXACTLY to `lost`. */
+  /** Marks left blank (Me's "Not attempted") over the counted papers - NOT a mistake, NOT in `lost`, never a tile. */
+  blank: number;
+  /** Six rows, fixed order; they add up EXACTLY to `lost`. */
   rows: MiCardRow[];
   /** Marks carried by the four stored types. */
   typed: number;
@@ -199,7 +205,6 @@ export function selectMiCard(
   const rows: MiCardRow[] = [
     ...STORED_MISTAKE_TYPES.map((t) => ({ key: t as MiRowKey, label: MISTAKE_TYPE_LABEL[t], marks: typeT[t] / 10 })),
     { key: "wrongTap", label: MI_ROW_LABEL.wrongTap, marks: tapT / 10 },
-    { key: "blank", label: MI_ROW_LABEL.blank, marks: blankT / 10 },
     { key: "unrecorded", label: MI_ROW_LABEL.unrecorded, marks: restT / 10 },
   ];
   const typedTotal = STORED_MISTAKE_TYPES.reduce((s, t) => s + typeT[t], 0) / 10;
@@ -223,7 +228,9 @@ export function selectMiCard(
   return {
     scope,
     state,
-    lost: lostT / 10,
+    // R3: mistakes only. typed + taps + remainder == lostT - blankT exactly (all in tenths).
+    lost: (lostT - blankT) / 10,
+    blank: blankT / 10,
     rows,
     typed: typedTotal,
     chance,

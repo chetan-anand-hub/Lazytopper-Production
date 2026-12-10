@@ -180,3 +180,27 @@ export function withNotFoundAsNotAttempted<R extends WorksheetGradeResponse>(res
     gradedMarksTotal: halfMark(done.reduce((t, r) => t + (Number(r.totalMarks) || 0), 0)),
   };
 }
+
+
+/**
+ * SCORECARD-HONEST-1 R1 - the teacher note on a Quick Practice question left unanswered when the set was finished (the set is FINAL
+ * at Finish: that question is "Not attempted · 0", in the whole set's marks). One home for the words, so the service that writes
+ * the row and the scorecard that names it cannot drift.
+ */
+export const QP_NOT_ATTEMPTED_NOTE = "Not attempted · 0 — you did not answer this question.";
+
+/** "Q2, Q5" - the numbers as the student reads them. */
+const qNums = (nums: ReadonlyArray<number>): string => nums.map((n) => `Q${n}`).join(", ");
+
+/**
+ * The Quick Practice scorecard's line naming the questions left unanswered at Finish, e.g.
+ * "Not attempted: Q2, Q5 (3 marks) - counted as 0, never a mistake". Null when none. PURE.
+ */
+export function qpNotAttemptedLine(
+  results: ReadonlyArray<{ qNumber: number; totalMarks?: number | null; teacherNote?: string | null }> | null | undefined,
+): string | null {
+  const rows = (results ?? []).filter((r) => r.teacherNote === QP_NOT_ATTEMPTED_NOTE);
+  if (rows.length === 0) return null;
+  const marks = Math.round(rows.reduce((s, r) => s + (Number(r.totalMarks) || 0), 0) * 100) / 100;
+  return `Not attempted: ${qNums(rows.map((r) => r.qNumber).sort((a, b) => a - b))} (${marks} mark${marks === 1 ? "" : "s"}) \u2014 counted as 0, never a mistake`;
+}

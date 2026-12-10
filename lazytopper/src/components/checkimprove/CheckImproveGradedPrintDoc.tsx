@@ -262,6 +262,7 @@ export function CheckImproveGradedPrintDoc({
   const product = productLabel || "Answer Checker";
   // notGraded (owner-approved 2026-10-05) — never called an unreadable page, never "all read".
   const { unread: unreadCount, mismatch: mismatchCount, notGraded: notGradedCount, notFound: notFoundCount, outOfScope: outOfScopeCount } = pendingBreakdown(questions, pendingCount);
+  const notAnsweredCount = questions.filter((q) => isQuestionNotAttempted(q)).length;
 
   const status =
     unreadCount > 0 || mismatchCount > 0 || notGradedCount > 0 || notFoundCount > 0 || outOfScopeCount > 0 ? (
@@ -303,7 +304,14 @@ export function CheckImproveGradedPrintDoc({
       </>
     ) : (
       <div className="lt-gp__pending lt-gp__pending--clean">
-        All answers read and graded.
+        {notAnsweredCount > 0 ? (
+          // SCORECARD-HONEST-1 R5 - never "All answers read and graded" over a question that was not answered (left blank / given up).
+          <>
+            {countWithUnit(Math.max(0, questions.length - notAnsweredCount), "answered question")} read and graded · {notAnsweredCount} not attempted (scored 0)
+          </>
+        ) : (
+          <>All answers read and graded.</>
+        )}
       </div>
     );
 

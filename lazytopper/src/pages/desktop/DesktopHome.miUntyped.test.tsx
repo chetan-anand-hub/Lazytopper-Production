@@ -21,12 +21,11 @@ function summary(over: Partial<Record<string, number>>, extra: Partial<MiCardSum
   const rows = [
     ...STORED_MISTAKE_TYPES.map((t) => ({ key: t, label: MISTAKE_TYPE_LABEL[t], marks: over[t] ?? 0 })),
     { key: "wrongTap" as const, label: MI_ROW_LABEL.wrongTap, marks: over.wrongTap ?? 0 },
-    { key: "blank" as const, label: MI_ROW_LABEL.blank, marks: over.blank ?? 0 },
     { key: "unrecorded" as const, label: MI_ROW_LABEL.unrecorded, marks: over.unrecorded ?? 0 },
   ];
-  const lost = rows.reduce((s, r) => s + r.marks, 0);
+  const lost = rows.reduce((s, r) => s + r.marks, 0); // SCORECARD-HONEST-1 R3: the headline is the mistake tiles' sum; blanks are not a tile
   const typed = STORED_MISTAKE_TYPES.reduce((s, t) => s + (over[t] ?? 0), 0);
-  return { scope: "maths", state: "ready", lost, rows, typed, chance: null, withheld: [], splitWithheld: false, conceptGaps: 0, ...extra };
+  return { scope: "maths", state: "ready", lost, blank: over.blank ?? 0, rows, typed, chance: null, withheld: [], splitWithheld: false, conceptGaps: 0, ...extra };
 }
 
 const renderCard = (s: MiCardSummary | null, status: "ok" | "idle" = "ok") =>
@@ -73,5 +72,25 @@ describe("MI-COPY — CONTROLS: typed marks and the no-data state", () => {
     renderCard(null, "idle");
     expect(screen.getByText(MI_CARD_COPY.emptyTitle)).toBeInTheDocument();
     expect(screen.queryAllByTestId("mi-card-tile")).toHaveLength(0);
+  });
+});
+
+// SCORECARD-HONEST-1 R3 (owner ruling 10 Dec 2026): "Headline = mistakes only"; "Left blank" leaves the tiles for one quiet line.
+// FIXTURE: 7 marks of wrong taps + 10 marks left blank. Before: the headline read "17 marks lost" with a "Left blank 10" tile.
+describe("SCORECARD-HONEST-1 R3 - the card headline is mistakes only", () => {
+  it("★ '7 marks lost' (mistakes only), no 'Left blank' tile, and a separate '10 marks left blank (not a mistake)' line", () => {
+    renderCard(summary({ wrongTap: 7, blank: 10 }));
+    expect(screen.getByTestId("mi-card-lost").textContent).toBe("7 marks lost");
+    expect(screen.getAllByTestId("mi-card-tile").map((t) => t.getAttribute("data-row"))).not.toContain("blank");
+    expect(screen.getByTestId("mi-card-blank").textContent).toBe("10 marks left blank (not a mistake)");
+  });
+  it("CONTROL: nothing left blank -> no blank line", () => {
+    renderCard(summary({ wrongTap: 7 }));
+    expect(screen.queryByTestId("mi-card-blank")).toBeNull();
+  });
+  it("only blanks and no mistakes: nothing is called lost, the blank line stands alone", () => {
+    renderCard(summary({ blank: 4 }));
+    expect(screen.getByTestId("mi-card-lost").textContent).toBe("0 marks lost");
+    expect(screen.getByTestId("mi-card-blank").textContent).toBe("4 marks left blank (not a mistake)");
   });
 });

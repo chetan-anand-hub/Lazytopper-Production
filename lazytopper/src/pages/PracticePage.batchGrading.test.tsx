@@ -102,12 +102,12 @@ vi.mock("../services/practiceInsights", () => ({
 // The two durable WRITE seams — #606's contract is asserted on these.
 const { writeSessionRecord, writeSessionPerQuestion } = vi.hoisted(() => ({
   writeSessionRecord: vi.fn<
-    (user: unknown, record: { questionIds: string[]; surface: string; perQuestionRef: string; id: string }) => string
+    (user: unknown, record: { questionIds: string[]; surface: string; perQuestionRef: string; id: string; marksAwarded?: number; marksTotal?: number; wholeSet?: true }) => string
   >(() => "recorded"),
   writeSessionPerQuestion: vi.fn<
     (
       user: unknown,
-      payload: { surface: string; response: { results: Array<{ qNumber: number; marksAwarded?: number }> } },
+      payload: { surface: string; response: { gradedMarksTotal?: number; worksheetTotalMarks?: number; results: Array<{ qNumber: number; marksAwarded?: number; totalMarks?: number; marksLostByType?: { unattempted?: number } }> } },
     ) => void
   >(),
 }));
@@ -328,6 +328,39 @@ describe("1-2 · nothing grades while the student works", () => {
 });
 
 // ---------------------------------------------------------------------------
+// SCORECARD-HONEST-1 R1 - the set is FINAL when Finish is confirmed (owner ruling 10 Dec 2026)
+// FIXTURE: Q1 MCQ 1 mark (answered, correct), Q2 MCQ 1 mark (NOT answered), Q3 written 3 marks (nothing saved): N_total = 5.
+// ---------------------------------------------------------------------------
+describe("R1 - Finish confirmed: the unanswered MCQ and the unsaved written question are 'Not attempted · 0' out of the WHOLE set", () => {
+  it("★ the scorecard reads 1 / 5 (not 1 / 1), names Q2 and Q3 as Not attempted, and the record stores 1 / 5 with every row", async () => {
+    await buildSet([mkItem(1, true), mkItem(2, true), mkItem(3, false)]);
+    fireEvent.click(screen.getByText("q1-correct"));
+    finish();
+    await waitFor(() => expect(document.querySelector(".lt-sc__big")).toBeTruthy());
+    expect(document.querySelector(".lt-sc__big")!.textContent!.replace(/\s+/g, " ").trim()).toBe("1 / 5");
+    expect(screen.getByTestId("scorecard-not-attempted").textContent).toMatch(/^Not attempted: Q2, Q3 \(4 marks\)/);
+    expect(screen.getByTestId("score-attempted").textContent).toBe("Of the 1 mark you attempted: 1 / 1 (100%)");
+    expect(gradeWorksheet).not.toHaveBeenCalled(); // nothing to check: no paid call
+    await waitFor(() => expect(writeSessionRecord).toHaveBeenCalledTimes(1));
+    const record = writeSessionRecord.mock.calls[0][1];
+    expect([record.marksAwarded, record.marksTotal, record.wholeSet]).toEqual([1, 5, true]);
+    const payload = writeSessionPerQuestion.mock.calls[0][1];
+    expect(payload.response.results.map((r) => r.qNumber)).toEqual([1, 2, 3]);
+    // Mistake Intelligence is never fed a Not attempted row.
+    expect(recordMistake).not.toHaveBeenCalled();
+  });
+
+  it("CONTROL: the upload box stays - the written question can still be added later (it is not a closed question)", async () => {
+    await buildSet([mkItem(1, true), mkItem(2, true), mkItem(3, false)]);
+    fireEvent.click(screen.getByText("q1-correct"));
+    finish();
+    const block = await screen.findByTestId("qp-upload-later-block");
+    expect(block.textContent).toContain("Q3 counts as Not attempted \u00b7 0 for now. If you answered it on paper, upload it to add the marks.");
+    expect(screen.queryByText(/I didn.t answer this/)).toBeNull(); // R2: no reveal button on a Not attempted row
+  });
+});
+
+// ---------------------------------------------------------------------------
 // 3 · ★★ INCLUSION IS BY WORKING, NEVER BY TYPE — BOTH DIRECTIONS
 // ---------------------------------------------------------------------------
 describe("3 · batch inclusion is decided by working", () => {
@@ -357,7 +390,7 @@ describe("3 · batch inclusion is decided by working", () => {
     expect(req.questions.map((q) => q.qNumber)).not.toContain(2);
   });
 
-  it("★ a written question the student SKIPPED is not batched, and is not scored 0", async () => {
+  it("★ a written question the student SKIPPED is not batched - it is final 'Not attempted · 0' in the record (SCORECARD-HONEST-1 R1)", async () => {
     gradeWorksheet.mockResolvedValue(okBatch([okGrade(1)]));
     await buildSet([mkItem(1, false), mkItem(2, false), mkItem(3, false)]);
     await saveAPhotoFor(1);
@@ -367,10 +400,13 @@ describe("3 · batch inclusion is decided by working", () => {
 
     const req = gradeWorksheet.mock.calls[0][0] as { questions: Array<{ qNumber: number }> };
     expect(req.questions.map((q) => q.qNumber)).toEqual([1]);
-    // And the durable record omits them rather than padding a fabricated 0.
+    // R1 (owner ruling 10 Dec 2026): the set is FINAL at Finish - the durable record holds Q2 and Q3 as "Not attempted · 0" (never batched, never
+    // a mistake), so its total is the whole set's. Only Q1 was graded.
     await waitFor(() => expect(writeSessionPerQuestion).toHaveBeenCalledTimes(1));
     const payload = writeSessionPerQuestion.mock.calls[0][1];
-    expect(payload.response.results.map((r) => r.qNumber)).toEqual([1]);
+    expect(payload.response.results.map((r) => r.qNumber)).toEqual([1, 2, 3]);
+    expect(payload.response.results.slice(1).map((r) => [r.marksAwarded, r.marksLostByType?.unattempted === r.totalMarks])).toEqual([[0, true], [0, true]]);
+    expect(payload.response.gradedMarksTotal).toBe(payload.response.worksheetTotalMarks);
   });
 });
 
@@ -469,7 +505,7 @@ describe("8+10 · MI is fed, and #606's contract holds", () => {
     expect(graded.map((c) => c[1].questionId)).toEqual(["q-1", "q-2"]);
   });
 
-  it("★ ONE record, ONE payload, EVERY displayed id on the record, results sparse", async () => {
+  it("★ ONE record, ONE payload, EVERY displayed id on the record, and the payload whole: the two unanswered are Not attempted · 0 (R1)", async () => {
     gradeWorksheet.mockResolvedValue(okBatch([okGrade(1)]));
     await buildSet([mkItem(1, false), mkItem(2, false), mkItem(3, false)]);
     await saveAPhotoFor(1);
@@ -482,10 +518,11 @@ describe("8+10 · MI is fed, and #606's contract holds", () => {
     // EVERY DISPLAYED id …
     expect(record.questionIds).toEqual(["q-1", "q-2", "q-3"]);
     expect(record.surface).toBe("quick-practice");
-    // … while the PAYLOAD stays sparse (a batch grades a subset).
+    // … and the PAYLOAD is whole at Finish (SCORECARD-HONEST-1 R1): a batch grades a subset, the rest is final Not attempted · 0.
     const payload = writeSessionPerQuestion.mock.calls[0][1];
-    expect(payload.response.results).toHaveLength(1);
+    expect(payload.response.results).toHaveLength(3);
     expect(payload.response.results[0].marksAwarded).toBe(2);
+    expect(record.wholeSet).toBe(true);
     expect(payload.surface).toBe("quick-practice");
   });
 });

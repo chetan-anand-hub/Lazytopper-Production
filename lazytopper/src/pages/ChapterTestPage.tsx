@@ -1504,7 +1504,13 @@ export default function ChapterTestPage() {
     () =>
       fullResponse && nomen
         ? chapterTestDeltaLine(
-            { code: nomen.code, awarded: fullResponse.gradedMarksAwarded, total: fullResponse.gradedMarksTotal },
+            {
+              code: nomen.code,
+              awarded: fullResponse.gradedMarksAwarded,
+              total: fullResponse.gradedMarksTotal,
+              // SCORECARD-HONEST-1 R4 - a paper with Not-attempted marks has no ▼ line (null = a count-only grade: unknown, ▲ only).
+              notAttemptedMarks: paperMarksLost(fullResponse.results)?.byType.unattempted ?? null,
+            },
             topicRecords,
             topicName,
           )

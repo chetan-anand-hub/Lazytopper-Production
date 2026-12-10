@@ -159,10 +159,10 @@ describe("QP-UPLOAD-LATER · Quick Practice", () => {
 
     // Graded scorecard: Q2 + Q3 (written, nothing saved) can be uploaded later.
     const later = await screen.findByTestId("qp-upload-later");
-    expect(screen.getByTestId("qp-upload-later-block").textContent).toContain("Q2, Q3 are not checked yet");
+    expect(screen.getByTestId("qp-upload-later-block").textContent).toContain("Q2, Q3 count as Not attempted · 0 for now"); // SCORECARD-HONEST-1 R1: nothing saved = final Not attempted · 0
     // FOLLOWUPS-4 A — Q1 was graded, so "your marks so far" is true here (today's sentence).
     expect(screen.getByTestId("qp-upload-later-block").textContent).toContain(
-      "Q2, Q3 are not checked yet. Upload later saves your marks so far now; write your answers on paper and upload them when you're ready.",
+      "Q2, Q3 count as Not attempted · 0 for now. If you answered them on paper, upload them to add the marks. Upload later saves your marks so far now; write your answers on paper and upload them when you're ready.",
     );
     await waitFor(() => expect(writeSessionRecord).toHaveBeenCalled());
     const recordId = (writeSessionRecord.mock.calls.at(-1) as unknown as [unknown, { id: string }])[1].id;
@@ -228,7 +228,7 @@ describe("QP-UPLOAD-LATER · Quick Practice", () => {
     await screen.findByTestId("qp-upload-later");
     const preTap = screen.getByTestId("qp-upload-later-block").textContent || "";
     expect(preTap).toContain(
-      "Q1, Q2, Q3 are not checked yet. Upload later saves this set; write your answers on paper and upload them when you're ready.",
+      "Q1, Q2, Q3 count as Not attempted · 0 for now. If you answered them on paper, upload them to add the marks. Upload later saves this set; write your answers on paper and upload them when you're ready.",
     );
     expect(preTap).not.toContain("marks so far");
     fireEvent.click(await screen.findByTestId("qp-upload-later"));

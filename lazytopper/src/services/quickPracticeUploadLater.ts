@@ -109,6 +109,7 @@ export function mergeLaterEntries(
     const pos = answer.qNumber - 1;
     if (!graded || pos < 0 || pos >= merged.length) return;
     const next: QuickPracticeEntry = { ...merged[pos], graded };
+    delete next.notAttempted; // SCORECARD-HONEST-1 R1: an added answer replaces that question's "Not attempted · 0"
     delete next.notGraded;
     delete next.notGradedReason;
     merged[pos] = next;

@@ -16,17 +16,18 @@
 // anything in this file. See sessionRecords.ts's header for the full amendment.
 //
 // HONESTY:
-//   • an UNATTEMPTED question is OMITTED, never scored 0 and never marked couldNotRead
-//     (that flag means "the grader could not read your upload" — a different fact);
-//   • `results.length < questionIds.length` is therefore MEANINGFUL and intentional for
-//     QP: attempted vs displayed. Do NOT "fix" it by padding — the padding would be the
-//     fabrication. (The alignment guard this trips in progressStore is moot: QP records
-//     never reach those rungs.)
+//   • an UNATTEMPTED question of a set still being worked is OMITTED, never scored 0 and never marked
+//     couldNotRead (that flag means "the grader could not read your upload" — a different fact);
+//   • SCORECARD-HONEST-1 (owner ruling 10 Dec 2026): once the student CONFIRMS FINISH the set is FINAL -
+//     `finaliseQuickPracticeEntries` flags every question with no outcome and no working as `notAttempted`, and it is
+//     a real "Not attempted · 0" row in the whole set's marks (never a mistake). Only an explicit flag does this: a
+//     caller that does not finalise still gets the sparse, attempted-only response (`results.length <
+//     questionIds.length`), exactly as before. Do NOT pad by any other route.
 //   • a bare MCQ click carries NO working → NO annotatedSteps and NO mistakeSummary
 //     (the shipped "no visible reasoning → no MI intel" invariant, D-PROG-2);
 //   • a session where NOTHING was attempted writes NO record — no fabricated history.
 
-import { isNotFoundNotAttempted, notFoundAsNotAttempted } from "../lib/notFoundNotAttempted";
+import { QP_NOT_ATTEMPTED_NOTE, isNotFoundNotAttempted, notFoundAsNotAttempted } from "../lib/notFoundNotAttempted";
 import { asRevealedRow } from "../lib/revealAnswer";
 import type { RevealedModel } from "../lib/revealAnswerCopy";
 import { stampLens } from "../components/results/sectionTypeLens";
@@ -178,6 +179,37 @@ export interface QuickPracticeEntry {
   /** REVEAL-ANSWER-1 (coordinator ruling 10 Dec 2026) - the student chose "I didn't answer this — show the answer": Not attempted
    *  · 0, final, never a mistake; the answer shown is kept with it. Wins over any other outcome on the entry. */
   revealed?: { model: RevealedModel | null };
+  /** SCORECARD-HONEST-1 R1 (owner ruling 10 Dec 2026, "when Finish is confirmed") - the set is FINAL and this question has no
+   *  graded / MCQ / revealed outcome and no saved working: it is "Not attempted · 0", in the set's whole-marks total, never a
+   *  mistake. Set by `finaliseQuickPracticeEntries`; a later graded answer (the upload box) replaces it. */
+  notAttempted?: true;
+}
+
+/**
+ * SCORECARD-HONEST-1 R1 - the set becomes FINAL when the student confirms Finish: every question with no graded / MCQ / revealed
+ * outcome - written AND unanswered MCQ - and no working waiting to be checked becomes "Not attempted · 0" (the entry carries
+ * `notAttempted`). `withWork` is the ids of the answers that DO carry working (the batch + the over-cap ones): they are checked,
+ * not attempted-nothing. A question the grader answered but did not grade (`notGraded` / `notFoundOnPages`) keeps its own state
+ * (DECISION_LOG ruling 13: an unreadable answer stays "not marked yet"). PURE; returns the same array when nothing changes.
+ */
+export function finaliseQuickPracticeEntries(
+  entries: QuickPracticeEntry[],
+  withWork: ReadonlySet<string>,
+): QuickPracticeEntry[] {
+  let changed = false;
+  const out = entries.map((e) => {
+    if (e.revealed || e.graded || e.mcq || e.notGraded || e.notFoundOnPages || e.notAttempted) return e;
+    if (withWork.has(String(e.questionId))) return e;
+    if (!((Number(e.marks) || 0) > 0)) return e;
+    changed = true;
+    return { ...e, notAttempted: true as const };
+  });
+  return changed ? out : entries;
+}
+
+/** True when the entry is a real outcome the student produced (not a final Not attempted · 0). */
+export function hasQuickPracticeOutcome(e: QuickPracticeEntry): boolean {
+  return !!(e.revealed || e.graded || e.mcq) && !e.notAttempted;
 }
 
 /**
@@ -257,7 +289,27 @@ export function buildQuickPracticeResponse(entries: QuickPracticeEntry[]): Works
       return;
     }
 
-    // Unattempted — omitted entirely (see the header).
+    // SCORECARD-HONEST-1 R1 - a FINAL set: the question left unanswered is "Not attempted · 0", in the whole set's marks.
+    if (entry.notAttempted) {
+      const totalMarks = Number(entry.marks) || 0;
+      results.push({
+        qNumber,
+        couldNotRead: false,
+        totalMarks,
+        ok: true,
+        marksAwarded: 0,
+        percentage: 0,
+        annotatedSteps: [],
+        mistakeSummary: { conceptual: 0, calculation: 0, silly: 0, presentation: 0 },
+        teacherNote: QP_NOT_ATTEMPTED_NOTE,
+        // Never a mistake: the whole loss is in the `unattempted` bucket (Mistake Intelligence gets no entry).
+        marksLostByType: objectiveMarksLost({ totalMarks, marksAwarded: 0, attempted: false }),
+      });
+      gradedMarksTotal += totalMarks;
+      return;
+    }
+
+    // Unattempted and not final (a set being worked) - omitted entirely (see the header).
   });
 
   const built: WorksheetGradeResponse = {
@@ -314,8 +366,9 @@ export function persistQuickPracticeSession(args: {
   const { user, title, subject, topicSlug, topicKeys, filterSignature, startedAt, entries, practiceSource } = args;
 
   const response = buildQuickPracticeResponse(entries);
-  // Nothing attempted → no record. An opened-and-abandoned set leaves no history.
-  if (response.gradedCount <= 0) return "skipped-nothing-attempted";
+  // Nothing attempted → no record. An opened-and-abandoned set leaves no history. (SCORECARD-HONEST-1: a final set's
+  // "Not attempted · 0" rows are in `response` but are not an attempt - only a real outcome counts.)
+  if (!entries.some(hasQuickPracticeOutcome)) return "skipped-nothing-attempted";
 
   const uid = user?.uid;
   if (!uid || user?.isLocalSession) return "skipped-no-user";
@@ -348,7 +401,14 @@ export function persistQuickPracticeSession(args: {
         ? { ...record, topicKeys: multiTopicKeys }
         : record;
     // IQ-RESULTS-1 - the source tag, only when there is one (every other record is byte-identical).
-    const finalRecord = practiceSource ? { ...topicRecord, practiceSource } : topicRecord;
+    // SCORECARD-HONEST-1 R1 - `wholeSet`: the record's total is the WHOLE set's marks (a final set), so the history chip may say
+    // "full marks" truthfully. Absent on every older record (its total was the attempted marks only) - never claimed for those.
+    const wholeSet = response.worksheetTotalMarks > 0 && response.gradedMarksTotal >= response.worksheetTotalMarks;
+    const finalRecord = {
+      ...topicRecord,
+      ...(practiceSource ? { practiceSource } : {}),
+      ...(wholeSet ? { wholeSet: true as const } : {}),
+    };
     writeSessionRecord(user, finalRecord);
     noteFirstGraded(uid, finalRecord, "quick_practice"); // MEASURE-1 B — observe only
     writeSessionPerQuestion(user, {
@@ -1205,7 +1265,7 @@ export async function gradeQuickPracticeMissingPage(args: {
     if (!graded) continue;
     const i = entries.findIndex((e) => e.questionId === String(answer.questionId));
     if (i < 0) continue;
-    const { notFoundOnPages: _nf, notGraded: _ng, notGradedReason: _nr, ...rest } = entries[i];
+    const { notFoundOnPages: _nf, notGraded: _ng, notGradedReason: _nr, notAttempted: _na, ...rest } = entries[i];
     entries[i] = { ...rest, graded };
     changed.push(n);
     try {
