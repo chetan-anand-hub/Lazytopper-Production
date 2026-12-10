@@ -65,7 +65,9 @@ function rungMarksLost(rung: RungTrend): number | null {
   const scored = rung.marksScored;
   if (typeof available !== "number" || typeof scored !== "number") return null;
   if (!Number.isFinite(available) || !Number.isFinite(scored)) return null;
-  return Math.max(0, round1(available - scored));
+  // NOT-ATTEMPTED-1 (owner ruling 10 Dec 2026): marks of questions not attempted never make a chapter weak.
+  const notAttempted = Number(rung.marksNotAttempted) || 0;
+  return Math.max(0, round1(available - scored - (notAttempted > 0 ? notAttempted : 0)));
 }
 
 /** The paper of a board chapter key, or null when it resolves to none. */

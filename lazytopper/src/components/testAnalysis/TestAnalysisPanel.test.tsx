@@ -115,7 +115,7 @@ describe("TestAnalysisPanel", () => {
     renderPanel("uid-1", resp([g(1, 1, 1)]), [TRI[0]]);
     expect(screen.getByText(/No marks lost/)).toBeTruthy();
     expect(screen.getByText(/was not measured/)).toBeTruthy();
-    expect(await screen.findByText(/Not enough graded chapter tests/)).toBeTruthy();
+    expect(await screen.findByText(/Not enough attempted to find weak chapters/)).toBeTruthy();
     expect(screen.getByText(/No lost-marks questions/)).toBeTruthy();
     expect(screen.queryByText("This week’s plan")).toBeNull();
   });

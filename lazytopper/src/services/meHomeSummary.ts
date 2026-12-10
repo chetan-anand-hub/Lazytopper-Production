@@ -34,7 +34,7 @@ import type { ConceptRung, RungTrend } from "./progressStore";
 import { conceptSetPath, type ConceptSetContext, type ConceptSetRef } from "../lib/desktop/conceptSetPath";
 import type { MistakeLogEntry } from "./mistakeLogService";
 import { studyDataVersion } from "./studyDataSignal";
-import { lostMarksOf, splitPaperMarks, viewRowsFrom, type PaperSplit, type ViewRow } from "./meSplit";
+import { attemptedLostMarksOf, lostMarksOf, splitPaperMarks, viewRowsFrom, type PaperSplit, type ViewRow } from "./meSplit";
 import { entryMarksLost, isStoredMistakeType, type StoredMistakeType } from "../lib/mistakeDisplay";
 import { desktopTopicForWeakAreaKey } from "../lib/desktop/topics";
 import {
@@ -118,7 +118,7 @@ export function buildChapters(
       label: meta?.name || rung.label || rung.key,
       slug: meta?.slug ?? null,
       subject: meta?.subject ?? null,
-      lost: lostMarksOf(rung) ?? 0,
+      lost: attemptedLostMarksOf(rung) ?? 0, // NOT-ATTEMPTED-1: not-attempted marks never rank a chapter
       gapType,
       retryEntry: entries[0] ?? null,
     });

@@ -24,6 +24,8 @@ const {
   LINK_TTL_MS,
   MAX_LINKS_PER_UID_PER_DAY,
   TOKEN_PATTERN,
+  buildSnapshot,
+  encodedSubjectOf,
 } = require('./parentReport.cjs');
 const { createHttpUtils } = require('../services/httpUtils.cjs');
 
@@ -370,4 +372,14 @@ test('E · ★★ a link answers for 30 days, then 410 — and the expired snaps
   assert.equal(r.status, 410);
   assert.equal(r.json.reason, 'expired');
   assert.equal(srv.db.read(key), undefined, 'the expired snapshot survived');
+});
+
+test('REVEAL-SUBJECT-1 · a Maths mock saved under the wrong subject is shown to the parent as Maths (snapshot only)', () => {
+  const wrong = recordFor({ id: 'FM-M-02', worksheetId: 'fm-abc-123', surface: 'full-mock', subject: 'science' });
+  assert.equal(buildSnapshot(wrong, null).subject, 'maths');
+  assert.equal(wrong.subject, 'science'); // the record itself is never rewritten
+  assert.equal(encodedSubjectOf({ id: 'X', worksheetId: 'fm-cu1-s-abc--x' }), 'science');
+  // Answer Checker codes are never read (a checked paper can mix subjects): its stored subject stands.
+  assert.equal(buildSnapshot(recordFor({ id: 'CI-S-MIX-01', subject: 'maths' }), null).subject, 'maths');
+  assert.equal(encodedSubjectOf({ id: 'CI-S-MIX-01', worksheetId: 'ci-1' }), null);
 });

@@ -16,6 +16,13 @@
  *
  * Only the CLOUD streams are mocked; the read model and every consumer function are REAL.
  * The clock is pinned (fake Date only) so every window is deterministic.
+ *
+ * NOT-ATTEMPTED-1 (owner ruling 10 Dec 2026, an OWNER-RULED move, not a test "fixed"): a chapter's ranking figure is the marks
+ * lost on what was ATTEMPTED (meSplit.attemptedLostMarksOf). TWO figures moved, at EIGHT assertion sites, and only by the
+ * fixture's not-attempted marks: Maths Real Numbers 17 -> 15 (2 marks not attempted; 5 sites) and Science Chemical Reactions &
+ * Equations 5 -> 4 (1 mark not attempted; 3 sites) — in Me's chapters, Home's biggest-win chapter, the tutor brief (its
+ * chapter marksLost included, review nit 1) and weak-area practice. The paper split (hero) is unchanged: it keeps "not
+ * attempted" as its own group.
  */
 import { describe, it, expect, vi, beforeAll, afterAll, beforeEach } from "vitest";
 import { MI_FIXTURE_NOW, MI_FIXTURE_UID, miFixtureStudent, type MiFixtureStreams } from "../test/miFixture";
@@ -130,7 +137,7 @@ describe("Me / Progress", () => {
             "gapType": "conceptual",
             "key": "real-numbers",
             "label": "Real Numbers",
-            "lost": 17,
+            "lost": 15,
             "practise": "/practice/10/Maths?topic=real-numbers&backLabel=Back+to+Real+Numbers&source=me&returnTo=%2Fme",
           },
         ],
@@ -178,7 +185,7 @@ describe("Me / Progress", () => {
             "gapType": null,
             "key": "chemical-reactions-and-equations",
             "label": "Chemical Reactions & Equations",
-            "lost": 5,
+            "lost": 4,
             "practise": "/practice/10/Science?topic=chemical-reactions-and-equations&backLabel=Back+to+Chemical+Reactions+%26+Equations&source=me&returnTo=%2Fme",
           },
         ],
@@ -237,7 +244,7 @@ describe("Home's MI card (meHomeSummary) and the sidebar card", () => {
         "topChapter": {
           "key": "real-numbers",
           "label": "Real Numbers",
-          "lost": 17,
+          "lost": 15,
           "practisePath": "/practice/10/Maths?topic=real-numbers&backLabel=Back+to+Real+Numbers&source=me&returnTo=%2Fme",
         },
         "typeMarks": {
@@ -348,7 +355,7 @@ describe("Tutor brief (assembleTutorBrief — the tutor's MI context)", () => {
                 "name": "Irrationality Proofs",
               },
             ],
-            "marksLost": 17,
+            "marksLost": 15,
             "name": "Real Numbers",
             "progress": {
               "beforePct": 25,
@@ -409,7 +416,7 @@ describe("Tutor brief (assembleTutorBrief — the tutor's MI context)", () => {
             "chapters": [
               {
                 "boardMarks": 6,
-                "marksLost": 17,
+                "marksLost": 15,
                 "name": "Real Numbers",
               },
             ],
@@ -522,7 +529,7 @@ describe("Tutor brief (assembleTutorBrief — the tutor's MI context)", () => {
               },
               {
                 "boardMarks": 6,
-                "marksLost": 5,
+                "marksLost": 4,
                 "name": "Chemical Reactions & Equations",
               },
             ],
@@ -552,7 +559,7 @@ describe("Weak-area practice (selection + evidence)", () => {
       {
         "all": [
           {
-            "marksLost": 17,
+            "marksLost": 15,
             "subject": "Maths",
             "topicKey": "real-numbers",
             "topicName": "Real Numbers",
@@ -571,7 +578,7 @@ describe("Weak-area practice (selection + evidence)", () => {
             "weakConcepts": [],
           },
           {
-            "marksLost": 5,
+            "marksLost": 4,
             "subject": "Science",
             "topicKey": "chemical-reactions-and-equations",
             "topicName": "Chemical Reactions & Equations",

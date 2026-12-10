@@ -44,6 +44,7 @@
 // SAME single instance (D32), loaded on the first call. Only HOW this module reaches the SDK
 // changed; every path, id, record shape and write is byte-identical.
 import { isFirestoreEnabled, withFirestore } from "./firestoreSdk";
+import { paperSessionSubject, repairRecordSubject } from "../lib/paperSubject";
 import { trackCloudWrite, readOutbox, type OutboxEntry, type ResendOutcome } from "./sessionRecordsOutbox";
 import { getActiveProgressUser } from "./studentProgressStore";
 import { resolveCanonicalSlug } from "../data/syllabus/canonicalTopicSlug";
@@ -1421,7 +1422,7 @@ export function chapterTestSequence(
   const count = records.filter(
     (r) =>
       r.surface === "chapter-test" &&
-      r.subject === subject &&
+      repairRecordSubject(r).subject === subject && // REVEAL-SUBJECT-1: a record saved under the wrong subject counts under its own
       r.topicKeys.some((k) => resolveCanonicalSlug(k) === slug),
   ).length;
   return count + 1;
@@ -1504,7 +1505,8 @@ export function buildChapterTestSessionRecord(args: {
     worksheetId: paper.worksheetId,
     surface: "chapter-test",
     title: paper.name ?? paper.title,
-    subject,
+    // REVEAL-SUBJECT-1: the PAPER's subject (the caller's — the page route's — only when the paper names none).
+    subject: paperSessionSubject(paper, code, subject),
     topicKeys: Array.from(
       new Set(
         [
@@ -1547,7 +1549,8 @@ export interface FullMockNomenclature {
 /** Durable #NN base: 1 + the count of this student's existing full-mock records
  *  for the subject. Pure — the caller supplies the fetched records. */
 export function fullMockSequence(records: SessionRecord[], subject: SessionSubject): number {
-  return records.filter((r) => r.surface === "full-mock" && r.subject === subject).length + 1;
+  // REVEAL-SUBJECT-1: a record saved under the wrong subject (FM-M-02 as science) counts under the subject its code encodes.
+  return records.filter((r) => r.surface === "full-mock" && repairRecordSubject(r).subject === subject).length + 1;
 }
 
 /** Build the FM code + name from a resolved sequence (pure). */
@@ -1597,7 +1600,9 @@ export function buildFullMockSessionRecord(args: {
     worksheetId: paper.worksheetId,
     surface: "full-mock",
     title: paper.name ?? paper.title,
-    subject,
+    // REVEAL-SUBJECT-1: the PAPER's subject (the caller's — the page route's — only when the paper names none). A Maths mock
+    // opened from "My results" on the Science route was saved as Science by its reveal-all / grade / mark.
+    subject: paperSessionSubject(paper, code, subject),
     topicKeys: Array.from(
       new Set(paper.questions.map((q) => resolveCanonicalSlug(q.topicKey)).filter(Boolean)),
     ),

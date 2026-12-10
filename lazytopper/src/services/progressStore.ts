@@ -37,6 +37,7 @@
 //     span for the short-term-trend label ([FU-PROG-WINDOW-MODEL]).
 
 import { getAttempts, getAttemptsFromCloud, type PracticeAttempt } from "./practiceInsights";
+import { repairRecordSubject } from "../lib/paperSubject";
 import { isFocusSetRecord } from "../lib/testSeries/focusSetFlags";
 import {
   loadLocalSessionRecords,
@@ -983,7 +984,8 @@ function buildUnifiedGradedPoints(
         ts: r.gradedAt,
         scored: rScored,
         available,
-        subject: r.subject === "science" ? "science" : "maths",
+        // REVEAL-SUBJECT-1: a record saved under the wrong subject counts under the subject its own code encodes.
+        subject: repairRecordSubject(r).subject === "science" ? "science" : "maths",
         topicKey,
         notAttempted: isLossOnlyNotAttempted(res) ? Math.max(0, available - rScored) : 0,
         wrongObjective: wrongObjectivePickMarks(r.surface, res, bank),

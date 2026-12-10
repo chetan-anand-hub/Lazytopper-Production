@@ -12,6 +12,7 @@
  * where TOPIC is a short upper-case token (topicAbbr: letters/digits, or MIX / FULL).
  */
 import { getSurfaceHistory } from "../../services/progressStore";
+import { repairRecordSubject } from "../../lib/paperSubject";
 import { getSessionRecordsFromCloud, type SessionRecord } from "../../services/sessionRecords";
 import { recordBelongsToUid } from "../../pages/tutor/tutorRoundTrip";
 import { pendingPaperHref } from "../home/pendingPapers";
@@ -60,7 +61,8 @@ export function worksheetUploadHref(m: { code: string; subject: "Maths" | "Scien
 }
 
 function offerFor(r: SessionRecord): Omit<OwnPaperMatch, "storedQuestions"> | null {
-  const subject = r.subject === "science" ? "science" : "maths";
+  // REVEAL-SUBJECT-1: FM-M-02 saved as science still routes to Maths (the subject its own code encodes).
+  const subject = repairRecordSubject(r).subject === "science" ? "science" : "maths";
   if (r.surface === "worksheet") {
     // WS-AWAIT-1's upload route handles a pending AND a graded worksheet (the History "Upload" road).
     return { code: r.id, surface: "worksheet", href: worksheetUploadHref({ code: r.id, subject: subject === "science" ? "Science" : "Maths" }) };

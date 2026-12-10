@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { paperNameWithoutCode } from "../../lib/paperName";
+import { withPaperSubjects } from "../../lib/paperSubject";
 import {
   getSurfaceHistory,
   getSubjectProgress,
@@ -267,7 +268,8 @@ export default function SurfaceHistory({ surface, uid, embedded, pendingOnly, on
   const records = useMemo(() => {
     // uid-scoped: no uid (or the cloud mode's signed-in-only contract) lists nothing.
     if (cloud && !uid) return [];
-    const all = getSurfaceHistory(surface, uid);
+    // REVEAL-SUBJECT-1: listed / grouped by the subject each paper's own code encodes (display only).
+    const all = withPaperSubjects(getSurfaceHistory(surface, uid));
     return pendingOnly ? all.filter((r) => r.status !== "graded") : all;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [surface, uid, pendingOnly, cloud, cloudNonce]);

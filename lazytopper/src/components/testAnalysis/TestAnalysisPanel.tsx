@@ -6,6 +6,7 @@
 // results body, so nothing above it moves when the history arrives (CLS 0).
 
 import { useEffect, useMemo, useState } from "react";
+import { withPaperSubjects } from "../../lib/paperSubject";
 import { Link, useLocation } from "react-router-dom";
 import { tagWhenSeriesPaper } from "../../lib/testSeries/seriesNav";
 import type { WorksheetGradeResponse } from "../../ai/aiClient";
@@ -18,9 +19,12 @@ import {
   questionTimeRows,
   tsAnalysisDisabled,
   weakestChapters,
+  notAttemptedChapters,
   takenSeriesMocks,
   weekPlan,
   type AnalysedQuestion,
+  WEAK_EMPTY_LINE,
+  notAttemptedYetLine,
   type AnalysisSurface,
   type DisplaySubject,
 } from "./testAnalysisModel";
@@ -123,7 +127,7 @@ function TestAnalysisPanelBody(props: TestAnalysisPanelProps) {
         if (live)
           setHistory({
             status: "ready",
-            rows: analyseHistory(records, payloads, current.worksheetId),
+            rows: analyseHistory(withPaperSubjects(records), payloads, current.worksheetId), // REVEAL-SUBJECT-1
             worksheetIds: records.map((r) => String(r.worksheetId ?? "")),
           });
       })
@@ -137,6 +141,8 @@ function TestAnalysisPanelBody(props: TestAnalysisPanelProps) {
 
   const allRows = useMemo(() => [...currentRows, ...history.rows], [currentRows, history.rows]);
   const weakest = useMemo(() => (history.status === "ready" ? weakestChapters(allRows) : []), [allRows, history.status]);
+  // NOT-ATTEMPTED-1: chapters met only as not-attempted questions — named honestly, never as weak.
+  const notYet = useMemo(() => (history.status === "ready" ? notAttemptedChapters(allRows) : []), [allRows, history.status]);
   const plan = useMemo(
     () =>
       history.status === "ready"
@@ -253,7 +259,7 @@ function TestAnalysisPanelBody(props: TestAnalysisPanelProps) {
         ) : history.status === "error" ? (
           <p className="lt-tsa__p">Your past tests could not be read right now. Try again later.</p>
         ) : weakest.length === 0 ? (
-          <p className="lt-tsa__p">Not enough graded chapter tests and full mocks yet to name a weak chapter. Take a few more and this fills in.</p>
+          <p className="lt-tsa__p" data-testid="tsa-weak-empty">{WEAK_EMPTY_LINE}</p>
         ) : (
           <ol className="lt-tsa__list">
             {weakest.map((w) => (
@@ -271,6 +277,12 @@ function TestAnalysisPanelBody(props: TestAnalysisPanelProps) {
               </li>
             ))}
           </ol>
+        )}
+
+        {uid && history.status === "ready" && notYet.length > 0 && (
+          <p className="lt-tsa__note" data-testid="tsa-not-attempted-yet">
+            {notAttemptedYetLine(notYet)}
+          </p>
         )}
 
         {plan.length > 0 && (
