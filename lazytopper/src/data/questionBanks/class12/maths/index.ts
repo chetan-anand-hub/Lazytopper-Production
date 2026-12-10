@@ -18,6 +18,15 @@ import { C12_MATHS_THREE_D_GEOMETRY_PYQ } from "./three-dimensional-geometry.pyq
 import { C12_MATHS_LINEAR_PROGRAMMING_PYQ } from "./linear-programming.pyq";
 import { C12_MATHS_PROBABILITY_PYQ } from "./probability.pyq";
 
+// C12-NIGHT-EXEMP-1 imports
+import { C12_MATHS_RELATIONS_AND_FUNCTIONS_EXEMPLAR } from "./relations-and-functions.exemplar";
+import { C12_MATHS_INVERSE_TRIG_EXEMPLAR } from "./inverse-trigonometric-functions.exemplar";
+import { C12_MATHS_MATRICES_EXEMPLAR } from "./matrices.exemplar";
+import { C12_MATHS_DETERMINANTS_EXEMPLAR } from "./determinants.exemplar";
+import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_EXEMPLAR } from "./continuity-and-differentiability.exemplar";
+import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_EXEMPLAR } from "./applications-of-derivatives.exemplar";
+import { C12_MATHS_INTEGRALS_EXEMPLAR } from "./integrals.exemplar";
+import { C12_MATHS_APPLICATION_OF_INTEGRALS_EXEMPLAR } from "./application-of-integrals.exemplar";
 // C12-NIGHT-EXEMP-2
 import { C12_MATHS_DIFFERENTIAL_EQUATIONS_EXEMPLAR2 } from "./differential-equations.exemplar2";
 import { C12_MATHS_VECTORS_EXEMPLAR2 } from "./vectors.exemplar2";
@@ -39,6 +48,15 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_THREE_D_GEOMETRY_PYQ,
   ...C12_MATHS_LINEAR_PROGRAMMING_PYQ,
   ...C12_MATHS_PROBABILITY_PYQ,
+  // C12-NIGHT-EXEMP-1
+  ...C12_MATHS_RELATIONS_AND_FUNCTIONS_EXEMPLAR,
+  ...C12_MATHS_INVERSE_TRIG_EXEMPLAR,
+  ...C12_MATHS_MATRICES_EXEMPLAR,
+  ...C12_MATHS_DETERMINANTS_EXEMPLAR,
+  ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_EXEMPLAR,
+  ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_EXEMPLAR,
+  ...C12_MATHS_INTEGRALS_EXEMPLAR,
+  ...C12_MATHS_APPLICATION_OF_INTEGRALS_EXEMPLAR,
   // C12-NIGHT-EXEMP-2
   ...C12_MATHS_DIFFERENTIAL_EQUATIONS_EXEMPLAR2,
   ...C12_MATHS_VECTORS_EXEMPLAR2,

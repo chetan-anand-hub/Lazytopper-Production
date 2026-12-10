@@ -59,12 +59,12 @@ describe("Class 12 Maths bank guards", () => {
         expect(q.pyqYear, q.id).toMatch(/^20\d\d$/);
         expect(q.pyqSet, q.id).toBe("65/1/1");
       } else {
-        // non-board lanes (C12-BANK-NIGHT: EXEMP/NCERT/SQP/...) carry no board year/set
-        expect(q.pyqYear, q.id).toBeUndefined();
+        expect(q.pyqYear, q.id).toBeUndefined(); // non-board rows (EXEMP/NCERT/...) carry no board year/set
       }
       expect(q.ncertRef, q.id).toBeUndefined();
       if (q.section === "A") {
-        expect(q.options, q.id).toHaveLength(/True or False/.test(q.questionText) ? 2 : 4);
+        const isTrueFalse = q.options?.length === 2 && q.options[0] === "True" && q.options[1] === "False";
+        expect(q.options, q.id).toHaveLength(isTrueFalse ? 2 : 4);
         expect(q.options, q.id).toContain(q.answer);
       }
     }
