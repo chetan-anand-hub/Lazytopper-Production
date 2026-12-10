@@ -2,60 +2,186 @@
   "note": "Crops of CBSE question-paper figures. sha256 is of the committed .webp. Source PDFs are the official CBSE Class XII Mathematics (041) papers, set 65/1/1.",
   "entries": [
     {
-      "rowId": "C12M-PYQ-2023-23a",
-      "file": "/figures/c12-maths/vectors/C12M-PYQ-2023-23a.webp",
-      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2023 set 65/1/1 (qp.pdf)",
-      "page": 11,
+      "rowId": "C12M-PYQ-2025-17",
+      "file": "/figures/c12-maths/application-of-integrals/C12M-PYQ-2025-17.webp",
+      "sourcePdf": "2025/question-papers/MATHEMATICS/65-1-1_Mathematics.pdf",
+      "page": 9,
       "renderDpi": 220,
       "cropBox": [
-        480,
-        1770,
-        1100,
-        1935
+        560,
+        1520,
+        1280,
+        1900
       ],
-      "sha256": "70ec68c9fed1706a1eedad5c2446c7bb0b70e8275e5eaa88e0f4b7aa9b777b16"
+      "sha256": "baeffa2143a0369f742a0caed6c6def0ad504d574a033ddcdf0cb405d6bee33b"
     },
     {
-      "rowId": "C12M-PYQ-2023-36a",
-      "file": "/figures/c12-maths/probability/C12M-PYQ-2023-36a.webp",
-      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2023 set 65/1/1 (qp.pdf)",
+      "rowId": "C12M-PYQ-2026-38a",
+      "file": "/figures/c12-maths/application-of-integrals/C12M-PYQ-2026-38-case.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2026 set 65/1/1 (qp.pdf); embedded image, native pixels, lossy webp",
+      "page": 23,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        888,
+        576
+      ],
+      "sha256": "a6c26734bd461a17edeb200b7b5ef085d0d7830aecfc73d3bf8a316fd562cad4"
+    },
+    {
+      "rowId": "C12M-PYQ-2026-38b",
+      "file": "/figures/c12-maths/application-of-integrals/C12M-PYQ-2026-38-case.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2026 set 65/1/1 (qp.pdf); embedded image, native pixels, lossy webp",
+      "page": 23,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        888,
+        576
+      ],
+      "sha256": "a6c26734bd461a17edeb200b7b5ef085d0d7830aecfc73d3bf8a316fd562cad4"
+    },
+    {
+      "rowId": "C12M-PYQ-2023-37a",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-PYQ-2023-37-case.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2023 set 65/1/1 (qp.pdf); page render crop, lossy webp",
       "page": 21,
       "renderDpi": 220,
       "cropBox": [
-        610,
-        430,
-        1290,
-        940
+        520,
+        1720,
+        760,
+        2140
       ],
-      "sha256": "374829c05299ecea4a9924ef1b14d584a751684e0e30c563b3ce7d3b0db8a604"
+      "sha256": "b0842b74ca1eff94f7493d43051f395c4754d6ee43be0660d61077b4631276be"
     },
     {
-      "rowId": "C12M-PYQ-2023-36b",
-      "file": "/figures/c12-maths/probability/C12M-PYQ-2023-36b.webp",
-      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2023 set 65/1/1 (qp.pdf)",
+      "rowId": "C12M-PYQ-2023-37b",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-PYQ-2023-37-case.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2023 set 65/1/1 (qp.pdf); page render crop, lossy webp",
       "page": 21,
       "renderDpi": 220,
       "cropBox": [
-        610,
-        430,
-        1290,
-        940
+        520,
+        1720,
+        760,
+        2140
       ],
-      "sha256": "374829c05299ecea4a9924ef1b14d584a751684e0e30c563b3ce7d3b0db8a604"
+      "sha256": "b0842b74ca1eff94f7493d43051f395c4754d6ee43be0660d61077b4631276be"
     },
     {
-      "rowId": "C12M-PYQ-2024-25",
-      "file": "/figures/c12-maths/vectors/C12M-PYQ-2024-25.webp",
-      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2024 set 65/1/1 (qp.pdf)",
+      "rowId": "C12M-PYQ-2024-36a",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-PYQ-2024-36-case.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2024 set 65/1/1 (qp.pdf); page render crop, lossy webp",
+      "page": 19,
+      "renderDpi": 220,
+      "cropBox": [
+        90,
+        790,
+        1730,
+        1230
+      ],
+      "sha256": "daf538c04e3facca25898120b847489db9576517e4543100785d98838e6f6a3b"
+    },
+    {
+      "rowId": "C12M-PYQ-2024-36b",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-PYQ-2024-36-case.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2024 set 65/1/1 (qp.pdf); page render crop, lossy webp",
+      "page": 19,
+      "renderDpi": 220,
+      "cropBox": [
+        90,
+        790,
+        1730,
+        1230
+      ],
+      "sha256": "daf538c04e3facca25898120b847489db9576517e4543100785d98838e6f6a3b"
+    },
+    {
+      "rowId": "C12M-PYQ-2025-36a",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-PYQ-2025-36-case.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2025 set 65/1/1 (qp.pdf); embedded image, native pixels, lossy webp",
+      "page": 19,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        2754,
+        1238
+      ],
+      "sha256": "709b14eee217459986782f73e415c2b39ba3495e2ed37f2c9fa77166c53c7e63"
+    },
+    {
+      "rowId": "C12M-PYQ-2025-36b",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-PYQ-2025-36-case.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2025 set 65/1/1 (qp.pdf); embedded image, native pixels, lossy webp",
+      "page": 19,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        2754,
+        1238
+      ],
+      "sha256": "709b14eee217459986782f73e415c2b39ba3495e2ed37f2c9fa77166c53c7e63"
+    },
+    {
+      "rowId": "C12M-PYQ-2026-22",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-PYQ-2026-22-case.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2026 set 65/1/1 (qp.pdf); embedded image, native pixels, lossy webp",
       "page": 13,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        1049,
+        554
+      ],
+      "sha256": "c02d252934526aa70fb0816f07af948ab3f7e238a571e91da03e776b951542fd"
+    },
+    {
+      "rowId": "C12M-PYQ-2026-36a",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-PYQ-2026-36-case.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2026 set 65/1/1 (qp.pdf); embedded image, native pixels, lossy webp",
+      "page": 19,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        1199,
+        494
+      ],
+      "sha256": "5a4944edea497667759383e2aafa260482aa08b33c5e5f1a9c4ec39679ed45bb"
+    },
+    {
+      "rowId": "C12M-PYQ-2026-36b",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-PYQ-2026-36-case.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2026 set 65/1/1 (qp.pdf); embedded image, native pixels, lossy webp",
+      "page": 19,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        1199,
+        494
+      ],
+      "sha256": "5a4944edea497667759383e2aafa260482aa08b33c5e5f1a9c4ec39679ed45bb"
+    },
+    {
+      "rowId": "C12M-PYQ-2023-38",
+      "file": "/figures/c12-maths/continuity-and-differentiability/C12M-PYQ-2023-38-case.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2023 set 65/1/1 (qp.pdf); page render crop, lossy webp",
+      "page": 23,
       "renderDpi": 220,
       "cropBox": [
-        470,
-        830,
-        1240,
-        1345
+        430,
+        1300,
+        1440,
+        1970
       ],
-      "sha256": "319fbc1527db33ddac521002f8b0b9188d62c0167d9f2af133927a909f48fb51"
+      "sha256": "fac5d02a6d7c515348380c0a873e54b031e86f88bd3f470a4d4c85886779ebc9"
     },
     {
       "rowId": "C12M-PYQ-2024-38a",
@@ -86,20 +212,6 @@
       "sha256": "8bbc7c3985407532a5306281ff7816703733dddf77cfe51b441b8138f1a766bf"
     },
     {
-      "rowId": "C12M-PYQ-2025-17",
-      "file": "/figures/c12-maths/application-of-integrals/C12M-PYQ-2025-17.webp",
-      "sourcePdf": "2025/question-papers/MATHEMATICS/65-1-1_Mathematics.pdf",
-      "page": 9,
-      "renderDpi": 220,
-      "cropBox": [
-        560,
-        1520,
-        1280,
-        1900
-      ],
-      "sha256": "baeffa2143a0369f742a0caed6c6def0ad504d574a033ddcdf0cb405d6bee33b"
-    },
-    {
       "rowId": "C12M-PYQ-2025-18",
       "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-PYQ-2025-18.webp",
       "sourcePdf": "2025/question-papers/MATHEMATICS/65-1-1_Mathematics.pdf",
@@ -126,6 +238,146 @@
         802
       ],
       "sha256": "fded3793b5ecb001d0489101cfba9c24151614dcb90c556c99e7817a8c3d3d82"
+    },
+    {
+      "rowId": "C12M-PYQ-2023-36a",
+      "file": "/figures/c12-maths/probability/C12M-PYQ-2023-36-case.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2023 set 65/1/1 (qp.pdf); page render crop, lossy webp",
+      "page": 19,
+      "renderDpi": 220,
+      "cropBox": [
+        390,
+        650,
+        1480,
+        2120
+      ],
+      "sha256": "25c294adc4d614a13ade9e0db96bcbe1d3397885267c51b71b465bf9256be14b"
+    },
+    {
+      "rowId": "C12M-PYQ-2023-36b",
+      "file": "/figures/c12-maths/probability/C12M-PYQ-2023-36-case.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2023 set 65/1/1 (qp.pdf); page render crop, lossy webp",
+      "page": 19,
+      "renderDpi": 220,
+      "cropBox": [
+        390,
+        650,
+        1480,
+        2120
+      ],
+      "sha256": "25c294adc4d614a13ade9e0db96bcbe1d3397885267c51b71b465bf9256be14b"
+    },
+    {
+      "rowId": "C12M-PYQ-2023-36a",
+      "file": "/figures/c12-maths/probability/C12M-PYQ-2023-36a.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2023 set 65/1/1 (qp.pdf)",
+      "page": 21,
+      "renderDpi": 220,
+      "cropBox": [
+        610,
+        430,
+        1290,
+        940
+      ],
+      "sha256": "374829c05299ecea4a9924ef1b14d584a751684e0e30c563b3ce7d3b0db8a604"
+    },
+    {
+      "rowId": "C12M-PYQ-2023-36b",
+      "file": "/figures/c12-maths/probability/C12M-PYQ-2023-36b.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2023 set 65/1/1 (qp.pdf)",
+      "page": 21,
+      "renderDpi": 220,
+      "cropBox": [
+        610,
+        430,
+        1290,
+        940
+      ],
+      "sha256": "374829c05299ecea4a9924ef1b14d584a751684e0e30c563b3ce7d3b0db8a604"
+    },
+    {
+      "rowId": "C12M-PYQ-2024-37",
+      "file": "/figures/c12-maths/probability/C12M-PYQ-2024-37-case.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2024 set 65/1/1 (qp.pdf); embedded image, native pixels, lossy webp",
+      "page": 21,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        858,
+        474
+      ],
+      "sha256": "7e0d630251b749be8f1e20a34c36db6b5fe032c6abbe3ed803ec452f53b062d4"
+    },
+    {
+      "rowId": "C12M-PYQ-2025-38",
+      "file": "/figures/c12-maths/probability/C12M-PYQ-2025-38-case.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2025 set 65/1/1 (qp.pdf); embedded image, native pixels, lossy webp",
+      "page": 23,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        2551,
+        1404
+      ],
+      "sha256": "9a3fbea6668e86bc0b1096b8d45dd8f2108492f1acdfc6a0ccc15396b279a894"
+    },
+    {
+      "rowId": "C12M-PYQ-2026-37a",
+      "file": "/figures/c12-maths/probability/C12M-PYQ-2026-37-case.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2026 set 65/1/1 (qp.pdf); embedded image, native pixels, lossy webp",
+      "page": 21,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        1675,
+        418
+      ],
+      "sha256": "e850c97459f4106d794035dbf3ca3f4fa92fa727aa6fbb15853505deb028518f"
+    },
+    {
+      "rowId": "C12M-PYQ-2026-37b",
+      "file": "/figures/c12-maths/probability/C12M-PYQ-2026-37-case.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2026 set 65/1/1 (qp.pdf); embedded image, native pixels, lossy webp",
+      "page": 21,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        1675,
+        418
+      ],
+      "sha256": "e850c97459f4106d794035dbf3ca3f4fa92fa727aa6fbb15853505deb028518f"
+    },
+    {
+      "rowId": "C12M-PYQ-2023-23a",
+      "file": "/figures/c12-maths/vectors/C12M-PYQ-2023-23a.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2023 set 65/1/1 (qp.pdf)",
+      "page": 11,
+      "renderDpi": 220,
+      "cropBox": [
+        480,
+        1770,
+        1100,
+        1935
+      ],
+      "sha256": "70ec68c9fed1706a1eedad5c2446c7bb0b70e8275e5eaa88e0f4b7aa9b777b16"
+    },
+    {
+      "rowId": "C12M-PYQ-2024-25",
+      "file": "/figures/c12-maths/vectors/C12M-PYQ-2024-25.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2024 set 65/1/1 (qp.pdf)",
+      "page": 13,
+      "renderDpi": 220,
+      "cropBox": [
+        470,
+        830,
+        1240,
+        1345
+      ],
+      "sha256": "319fbc1527db33ddac521002f8b0b9188d62c0167d9f2af133927a909f48fb51"
     }
   ]
 }
