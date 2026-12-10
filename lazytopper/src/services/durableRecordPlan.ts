@@ -110,7 +110,9 @@ export function isRecordPlan(v: unknown): v is RecordPlan {
   if (!v.code.startsWith(v.kind === "chapter-test" ? "CT-" : "FM-")) return false;
   if (!isSubject(v.subject) || !isPaper(v.paper) || !isObjective(v.objective)) return false;
   if (!Array.isArray(v.subjectiveQNumbers) || !v.subjectiveQNumbers.every((n) => Number.isInteger(n))) return false;
-  if (v.kind === "chapter-test" && typeof v.topicKey !== "string") return false;
+  // a shape check of the plan's field (a string is required), never a chapter compare
+  const topicKeyType = typeof v["topicKey"];
+  if (v.kind === "chapter-test" && topicKeyType !== "string") return false;
   return true;
 }
 
