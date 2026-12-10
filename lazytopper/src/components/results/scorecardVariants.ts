@@ -1605,6 +1605,8 @@ export interface ScorecardMissingPage {
   notFoundLine: string | null;
   /** "Q31 · Page too blurry to read" (null when none). */
   unreadableLine: string | null;
+  /** Every not-found answer is counted "Not attempted · 0": the box says nothing is owed for them (owner UX ruling 10 Dec). */
+  notFoundCounted?: boolean;
   /** The single-question surfaces: "We couldn't find / read your answer — upload it again". */
   single?: boolean;
   /** The host's upload of the ONE page; absent -> the box lists, with no button (a paper the page cannot grade again). */
@@ -1626,7 +1628,8 @@ export function withMissingPage<V extends ScorecardVariant>(
     ...variant,
     notFoundNotAttempted: null,
     missingPage: {
-      notFoundLine: sum.notFound.length ? notFoundBoxLine(sum.notFound) : null,
+      notFoundLine: sum.notFound.length ? notFoundBoxLine(sum.notFound, sum.notFoundCounted) : null,
+      ...(sum.notFound.length && sum.notFoundCounted ? { notFoundCounted: true } : {}),
       unreadableLine: sum.unreadable.length ? unreadableBoxLine(sum.unreadable) : null,
       ...(opts.single ? { single: true } : {}),
       ...(opts.onUpload ? { onUpload: opts.onUpload } : {}),

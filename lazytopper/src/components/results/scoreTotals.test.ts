@@ -48,7 +48,7 @@ describe("paperMarksScore", () => {
   it("the ending names what to do: missing page / mixed states", () => {
     const notFound = q({ qNumber: 2, couldNotRead: true, totalMarks: 3, note: "Not found on the uploaded pages" } as Partial<WorksheetQuestionGrade>);
     expect(paperMarksScore(resp([q({}), notFound], { gradedMarksTotal: 77, pendingCount: 1 })).notMarked?.line).toBe(
-      "3 marks not marked yet (1 question) — add the missing page to complete",
+      "3 marks not marked yet (1 question) — upload the missing page if you answered them",
     );
     const mismatch = q({ qNumber: 3, totalMarks: 2, answerMismatch: true } as Partial<WorksheetQuestionGrade>);
     const unread = q({ qNumber: 4, couldNotRead: true, totalMarks: 1 });

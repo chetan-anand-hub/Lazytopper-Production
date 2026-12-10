@@ -164,8 +164,8 @@ test("signed in, 1280: reveal on the fresh result -> persisted after a reload (M
   await test.step("1280: MISSING-PAGE-1 — the box lists Q14 (not found) + Q13 (too blurry); its ONE button grades ONLY those from one page", async () => {
     const card = page.getByRole("dialog", { name: "Session scorecard" });
     const box = card.getByTestId("sc-missing-page");
-    await expect(box.getByTestId("sc-missing-page-not-found")).toHaveText("Q14 · No answer found on your pages");
-    await expect(box.getByTestId("sc-missing-page-unreadable")).toHaveText("Q13 · Page too blurry to read");
+    await expect(box.getByTestId("sc-missing-page-not-found")).toHaveText(/^Q14 · No answer found on your pages — (counted as Not attempted · 0|not marked yet)\.$/);
+    await expect(box.getByTestId("sc-missing-page-unreadable")).toHaveText(/^Q13 · Page too blurry to read —\s*$/);
     await expect(card).not.toContainText("Upload all pages again");
     await expect(card).not.toContainText("upload all your pages again");
     // "Mark it on your photo" and the reveal sit INSIDE the one box (never three stacked boxes)
