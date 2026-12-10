@@ -20,4 +20,11 @@ export const C12_MATHS_MATRICES_BOARD2025B: CanonicalQuestion[] = [
     finalAnswer: "(b) skew-symmetric matrix",
     isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/2/3",
   },
+  { id: "C12M-PYQ-2025-65-4-3-21", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Addition, multiplication, scalar multiplication and simple properties", section: "B", marks: 2, format: "VSA", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "If A = [[2, −2], [−2, 2]] and A² = kA, then find the value of k.",
+    answer: "k = 4",
+    solutionSteps: ["[1 mark] A² = [[8, −8], [−8, 8]].", "[0.5 mark] A² = kA gives [[8, −8], [−8, 8]] = [[2k, −2k], [−2k, 2k]].", "[0.5 mark] Comparing entries, 2k = 8, so k = 4."],
+    finalAnswer: "k = 4",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/4/3",
+  },
 ];

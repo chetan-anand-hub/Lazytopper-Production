@@ -235,6 +235,7 @@ export const CLASS12_MATHS_FIGURE_VISUALS: VisualConcept[] = [
   { id: "maths-c12-three-dimensional-geometry-fig-c12m-pyq-2025-65-4-1-37a", title: "Source figure", chapter: "Three Dimensional Geometry", subject: "maths", filePath: "/figures/c12-maths/three-dimensional-geometry/C12M-PYQ-2025-65-4-1-37-case.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2025-65-4-1-37a" },
   { id: "maths-c12-three-dimensional-geometry-fig-c12m-pyq-2025-65-4-1-37b", title: "Source figure", chapter: "Three Dimensional Geometry", subject: "maths", filePath: "/figures/c12-maths/three-dimensional-geometry/C12M-PYQ-2025-65-4-1-37-case.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2025-65-4-1-37b" },
   { id: "maths-c12-differential-equations-fig-c12m-pyq-2025-65-4-1-38", title: "Source figure", chapter: "Differential Equations", subject: "maths", filePath: "/figures/c12-maths/differential-equations/C12M-PYQ-2025-65-4-1-38-case.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2025-65-4-1-38" },
+  { id: "maths-c12-linear-programming-fig-c12m-pyq-2025-65-4-3-31", title: "Source figure", chapter: "Linear Programming", subject: "maths", filePath: "/figures/c12-maths/linear-programming/C12M-PYQ-2025-65-4-3-31.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2025-65-4-3-31" },
 ];
 
 /** Class 12 counterpart of getFiguresForQuestion(): exact, id-keyed, never heuristic. */

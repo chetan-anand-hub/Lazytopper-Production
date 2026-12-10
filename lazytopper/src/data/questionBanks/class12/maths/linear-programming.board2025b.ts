@@ -19,4 +19,12 @@ export const C12_MATHS_LINEAR_PROGRAMMING_BOARD2025B: CanonicalQuestion[] = [
     finalAnswer: "Minimum Z = 8 at (1, 6)",
     isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/2/3",
   },
+  { id: "C12M-PYQ-2025-65-4-3-31", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "For the given graph of a Linear Programming Problem, write all the constraints satisfying the given feasible region. [figure: feasible region OABCD with A(0, 200), B(50, 250), C(150, 150), D(200, 0)]",
+    answer: "−x + y ≤ 200, x + y ≤ 300, 3x + y ≤ 600, x ≥ 0, y ≥ 0",
+    solutionSteps: ["[1 mark] Line AB through (0, 200) and (50, 250): slope 1, so −x + y = 200. The feasible region (containing O) gives −x + y ≤ 200.", "[1 mark] Line BC through (50, 250) and (150, 150): x + y = 300, so x + y ≤ 300. Line CD through (150, 150) and (200, 0): 3x + y = 600, so 3x + y ≤ 600.", "[1 mark] The region lies in the first quadrant, so x ≥ 0, y ≥ 0."],
+    finalAnswer: "−x + y ≤ 200, x + y ≤ 300, 3x + y ≤ 600, x ≥ 0, y ≥ 0",
+    requiresDiagram: true, diagramDescription: "Graph of a linear programming feasible region: the shaded quadrilateral OABCD in the first quadrant with O(0, 0), A(0, 200), B(50, 250), C(150, 150) and D(200, 0). Its slanted edges lie on the lines AB (through (0, 200) and (50, 250)), BC (x + y = 300, meeting the x-axis at 300) and CD (through (150, 150) and (200, 0)); the axes are marked from −200 to 400 (x) and −200 to 300 (y).",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/4/3",
+  },
 ];

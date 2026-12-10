@@ -3122,6 +3122,20 @@
         1585
       ],
       "sha256": "10a53f97c106e52423fd3e177046789e749f88cfc125e2613864e038c3ce878c"
+    },
+    {
+      "rowId": "C12M-PYQ-2025-65-4-3-31",
+      "file": "/figures/c12-maths/linear-programming/C12M-PYQ-2025-65-4-3-31.webp",
+      "sourcePdf": "2025/question-papers/MATHEMATICS/65-4-3_Mathematics.pdf",
+      "page": 15,
+      "renderDpi": 200,
+      "cropBox": [
+        207,
+        763,
+        1485,
+        1485
+      ],
+      "sha256": "18f279e701e342c813a7bb4126586671624be65627090ebf8c8639afd80da7ab"
     }
   ]
 }
