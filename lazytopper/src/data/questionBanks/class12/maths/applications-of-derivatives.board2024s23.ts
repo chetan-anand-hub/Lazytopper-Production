@@ -43,4 +43,11 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2024S23: CanonicalQuesti
     requiresDiagram: true, diagramDescription: "Left: a scatter graph of fuel consumption (l/100 km) against speed (km/h) with a U-shaped trend, minimum near 60 km/h. Right: a photograph of a car dashboard (speedometer, rev counter and display showing average consumption 11.1). Both are printed with the case study.",
     isCompetencyBased: true, pyqYear: "2024", pyqSet: "65/2/1",
   },
+  { id: "C12M-PYQ-2024-65-2-3-21", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Increasing/decreasing functions", section: "B", marks: 2, format: "VSA", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "Determine whether the function f(x) = x² − 6x + 3 is increasing or decreasing in [4, 6].",
+    answer: "Increasing in [4, 6]",
+    solutionSteps: ["[1 mark] f′(x) = 2x − 6; for 4 < x < 6, 2 < 2x − 6 < 6, so f′(x) > 0.", "[1 mark] Hence f is increasing in [4, 6]."],
+    finalAnswer: "Increasing in [4, 6]",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/2/3",
+  },
 ];
