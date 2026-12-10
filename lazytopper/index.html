@@ -6,6 +6,9 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <!-- PWA-MANIFEST-1: makes the site installable (Android "Install app"). Manifest only:
+         NO service worker, so nothing is cached and students never see a stale page. -->
+    <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- SERVER-RENDERED DEFAULT for the ROOT page. src/components/seo/RouteCanonical
          overrides this and the og:url below, per route, from one computed string.
