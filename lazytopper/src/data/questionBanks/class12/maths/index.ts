@@ -123,6 +123,17 @@ import { C12_MATHS_VECTORS_NCERT } from "./vectors.ncert";
 import { C12_MATHS_THREE_DIMENSIONAL_GEOMETRY_NCERT } from "./three-dimensional-geometry.ncert";
 import { C12_MATHS_LINEAR_PROGRAMMING_NCERT } from "./linear-programming.ncert";
 import { C12_MATHS_PROBABILITY_NCERT } from "./probability.ncert";
+// C12-AUTHORED-A
+import { C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS } from "./relations-and-functions.authored";
+import { C12_MATHS_AUTHORED_INVERSE_TRIG } from "./inverse-trigonometric-functions.authored";
+import { C12_MATHS_AUTHORED_MATRICES } from "./matrices.authored";
+import { C12_MATHS_AUTHORED_DETERMINANTS } from "./determinants.authored";
+
+// C12-AUTHORED-B imports
+import { C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED } from "./application-of-integrals.authored";
+import { C12_MATHS_INTEGRALS_AUTHORED } from "./integrals.authored";
+import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED } from "./applications-of-derivatives.authored";
+import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED } from "./continuity-and-differentiability.authored";
 
 export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_PYQ,
@@ -217,4 +228,14 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_THREE_DIMENSIONAL_GEOMETRY_NCERT,
   ...C12_MATHS_LINEAR_PROGRAMMING_NCERT,
   ...C12_MATHS_PROBABILITY_NCERT,
+  // C12-AUTHORED-B
+  ...C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED,
+  ...C12_MATHS_INTEGRALS_AUTHORED,
+  ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED,
+  ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED,
+  // C12-AUTHORED-A
+  ...C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS,
+  ...C12_MATHS_AUTHORED_INVERSE_TRIG,
+  ...C12_MATHS_AUTHORED_MATRICES,
+  ...C12_MATHS_AUTHORED_DETERMINANTS,
 ];
