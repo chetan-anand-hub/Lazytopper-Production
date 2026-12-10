@@ -43,4 +43,12 @@ export const C12_MATHS_MATRICES_BOARD2025B: CanonicalQuestion[] = [
     finalAnswer: "(c) AB and BA, both are defined.",
     isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/5/1",
   },
+  { id: "C12M-PYQ-2025-65-5-2-3", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Addition, multiplication, scalar multiplication and simple properties", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "If A and B are two square matrices of the same order, then (A + B)(A − B) is equal to :",
+    options: ["A² − AB + BA − B²", "A² + AB − BA − B²", "A² − AB − BA − B²", "A² − B² + AB + BA"],
+    answer: "A² − AB + BA − B²",
+    solutionSteps: ["[1 mark] (A + B)(A − B) = A² − AB + BA − B², since matrix multiplication is not commutative (AB ≠ BA in general). Correct option: (a)."],
+    finalAnswer: "(a) A² − AB + BA − B²",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/5/2",
+  },
 ];
