@@ -74,4 +74,12 @@ export const C12_MATHS_MATRICES_BOARD2023S25: CanonicalQuestion[] = [
     finalAnswer: "(I) AX = B with A = [[5, 3, 1], [2, 1, 3], [1, 2, 4]] (II) |A| = −22 (III) P = [[7, 5, 13], [5, 8, 2], [8, 3, 3]]",
     isCompetencyBased: true, pyqYear: "2023", pyqSet: "65/5/1",
   },
+  { id: "C12M-PYQ-2023-65-5-2-4", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Addition, multiplication, scalar multiplication and simple properties", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If A = [aᵢⱼ] is a square matrix of order 2 such that aᵢⱼ = 1 when i ≠ j and aᵢⱼ = 0 when i = j, then A² is",
+    options: ["[[1, 0], [1, 0]]", "[[1, 1], [0, 0]]", "[[1, 1], [1, 0]]", "[[1, 0], [0, 1]]"],
+    answer: "[[1, 0], [0, 1]]",
+    solutionSteps: ["[1 mark] A = [[0, 1], [1, 0]], so A² = [[0·0 + 1·1, 0·1 + 1·0], [1·0 + 0·1, 1·1 + 0·0]] = [[1, 0], [0, 1]] = I. Correct option: (d)."],
+    finalAnswer: "(d) [[1, 0], [0, 1]]",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/2",
+  },
 ];

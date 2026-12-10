@@ -19,4 +19,11 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2023S25: CanonicalQuestion[
     finalAnswer: "5 square units",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/1",
   },
+  { id: "C12M-PYQ-2023-65-5-2-29", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "C", marks: 3, format: "SA", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Find the area of the minor segment of the circle x² + y² = 4 cut off by the line x = 1, using integration.",
+    answer: "4π/3 − √3 square units",
+    solutionSteps: ["[1 mark] The minor segment lies between x = 1 and x = 2 under y = √(4 − x²); area = 2∫_{1}^{2} √(4 − x²) dx.", "[1 mark] = 2[(x/2)√(4 − x²) + 2 sin⁻¹(x/2)]_{1}^{2} = 2[(0 + π) − (√3/2 + π/3)].", "[1 mark] = 4π/3 − √3 square units."],
+    finalAnswer: "4π/3 − √3 square units",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/2",
+  },
 ];

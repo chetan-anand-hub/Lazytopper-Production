@@ -95,4 +95,12 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_BOARD2023S25: CanonicalQ
     finalAnswer: "Proved",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/1",
   },
+  { id: "C12M-PYQ-2023-65-5-2-9", classLevel: "12", subject: "Maths", topicKey: "c12-math-continuity-and-differentiability", subtopic: "Continuity, differentiability, chain rule, composite functions", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The function f(x) = x|x|, x ∈ R is differentiable",
+    options: ["only at x = 0", "only at x = 1", "in R", "in R − {0}"],
+    answer: "in R",
+    solutionSteps: ["[1 mark] f(x) = x² for x ≥ 0 and −x² for x < 0. At x = 0, RHD = lim h²/h = 0 and LHD = lim (−h²)/(−h)...  is differentiable at 0 and at every other point. Hence f is differentiable in R. Correct option: (c)."],
+    finalAnswer: "(c) in R",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/2",
+  },
 ];

@@ -95,4 +95,11 @@ export const C12_MATHS_THREE_D_GEOMETRY_BOARD2023S25: CanonicalQuestion[] = [
     finalAnswer: "(2, 3, −1)",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/1",
   },
+  { id: "C12M-PYQ-2023-65-5-2-25", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Find the angle between the following two lines : r⃗ = 2î − 5ĵ + k̂ + λ(3î + 2ĵ + 6k̂); r⃗ = 7î − 6k̂ + μ(î + 2ĵ + 2k̂).",
+    answer: "cos⁻¹(19/21)",
+    solutionSteps: ["[1 mark] cos θ = |(3î + 2ĵ + 6k̂) · (î + 2ĵ + 2k̂)|/(√(9 + 4 + 36) · √(1 + 4 + 4)) = (3 + 4 + 12)/(7 × 3) = 19/21.", "[1 mark] θ = cos⁻¹(19/21)."],
+    finalAnswer: "cos⁻¹(19/21)",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/2",
+  },
 ];

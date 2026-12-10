@@ -112,4 +112,12 @@ export const C12_MATHS_VECTORS_BOARD2023S25: CanonicalQuestion[] = [
     finalAnswer: "μ = −29/2",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/1",
   },
+  { id: "C12M-PYQ-2023-65-5-2-14", classLevel: "12", subject: "Maths", topicKey: "c12-math-vectors", subtopic: "Scalar (dot) and vector (cross) products: definition, geometry, properties, applications", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If â is a unit vector making equal acute angles with the coordinate axes, then the projection of â on the vector b⃗ = 5î + 7ĵ − k̂ is",
+    options: ["11/15", "11/(5√3)", "4/5", "3/(5√3)"],
+    answer: "11/15",
+    solutionSteps: ["[1 mark] Equal acute angles give â = (î + ĵ + k̂)/√3. Projection of â on b⃗ = (â · b⃗)/|b⃗| = [(5 + 7 − 1)/√3]/√75 = (11/√3)/(5√3) = 11/15. Correct option: (a)."],
+    finalAnswer: "(a) 11/15",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/2",
+  },
 ];
