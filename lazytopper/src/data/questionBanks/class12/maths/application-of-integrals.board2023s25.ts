@@ -5,7 +5,7 @@
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2023S25: CanonicalQuestion[] = [
-  { id: "C12M-PYQ-2023-65-2-1-34", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "D", marks: 5, format: "LA", difficulty: "Hard", bloomSkill: "Applying",
+  { id: "C12M-PYQ-2023-65-2-1-34", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
     questionText: "Using integration, find the area of region bounded by line y = √3 x, the curve y = √(4 − x²) and y-axis in first quadrant.",
     answer: "π/3 square units",
     solutionSteps: ["[1 mark] Correct figure.", "[1 mark] Shaded region identified: bounded by y = √3x, the circle x² + y² = 4 and the y-axis; the line meets the circle at x = 1.", "[1 mark] Area = ∫_{0}^{1} √(4 − x²) dx − ∫_{0}^{1} √3 x dx.", "[1 mark] = [(x/2)√(4 − x²) + 2 sin⁻¹(x/2)]_{0}^{1} − (√3/2)[x²]_{0}^{1}.", "[1 mark] = (√3/2 + π/3) − √3/2 = π/3 square units."],
@@ -19,14 +19,14 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2023S25: CanonicalQuestion[
     finalAnswer: "5 square units",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/1",
   },
-  { id: "C12M-PYQ-2023-65-5-2-29", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "C", marks: 3, format: "SA", difficulty: "Hard", bloomSkill: "Applying",
+  { id: "C12M-PYQ-2023-65-5-2-29", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "C", marks: 3, format: "Short", difficulty: "Hard", bloomSkill: "Applying",
     questionText: "Find the area of the minor segment of the circle x² + y² = 4 cut off by the line x = 1, using integration.",
     answer: "4π/3 − √3 square units",
     solutionSteps: ["[1 mark] The minor segment lies between x = 1 and x = 2 under y = √(4 − x²); area = 2∫_{1}^{2} √(4 − x²) dx.", "[1 mark] = 2[(x/2)√(4 − x²) + 2 sin⁻¹(x/2)]_{1}^{2} = 2[(0 + π) − (√3/2 + π/3)].", "[1 mark] = 4π/3 − √3 square units."],
     finalAnswer: "4π/3 − √3 square units",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/2",
   },
-  { id: "C12M-PYQ-2023-65-5-3-27", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "C", marks: 3, format: "SA", difficulty: "Easy", bloomSkill: "Applying",
+  { id: "C12M-PYQ-2023-65-5-3-27", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "C", marks: 3, format: "Short", difficulty: "Easy", bloomSkill: "Applying",
     questionText: "Using integration, find the area of the region bounded by y = mx (m > 0), x = 1, x = 2 and the x-axis.",
     answer: "3m/2 square units",
     solutionSteps: ["[1 mark] Correct figure: the trapezium under the line y = mx between x = 1 and x = 2, above the x-axis.", "[1 mark] Area = ∫_{1}^{2} mx dx = m[x²/2]_{1}^{2}.", "[1 mark] = m(2 − 1/2) = 3m/2 square units."],
