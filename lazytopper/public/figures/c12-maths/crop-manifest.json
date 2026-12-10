@@ -812,6 +812,118 @@
         533
       ],
       "sha256": "a0964d2958a28a6f28a6d117d2972f940e8aea30df85749a8e3927c7d6894255"
+    },
+    {
+      "rowId": "C12M-SQP-2021-22-T1-19",
+      "file": "/figures/c12-maths/linear-programming/C12M-SQP-2021-22-T1-19.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2021-22/Maths-SQP.pdf",
+      "page": 3,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        463,
+        319
+      ],
+      "sha256": "a619ab8e4ee9b933dacc9021b558040e2d0414f5edd44cd2e1ed4b4f12bb25e0"
+    },
+    {
+      "rowId": "C12M-SQP-2021-22-T1-23",
+      "file": "/figures/c12-maths/linear-programming/C12M-SQP-2021-22-T1-23.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2021-22/Maths-SQP.pdf",
+      "page": 4,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        213,
+        310
+      ],
+      "sha256": "1797195009c23c6756610af867b8ae1713171517697678f812c958fd18ee7386"
+    },
+    {
+      "rowId": "C12M-SQP-2021-22-T1-46",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2021-22-T1-46-50-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2021-22/Maths-SQP.pdf",
+      "page": 7,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        547,
+        308
+      ],
+      "sha256": "2b1c8ec01d0440a0d62a832df9114d4db1d59034a58967b6d8d0cc027a71de04"
+    },
+    {
+      "rowId": "C12M-SQP-2021-22-T1-47",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2021-22-T1-46-50-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2021-22/Maths-SQP.pdf",
+      "page": 7,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        547,
+        308
+      ],
+      "sha256": "2b1c8ec01d0440a0d62a832df9114d4db1d59034a58967b6d8d0cc027a71de04"
+    },
+    {
+      "rowId": "C12M-SQP-2021-22-T1-48",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2021-22-T1-46-50-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2021-22/Maths-SQP.pdf",
+      "page": 7,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        547,
+        308
+      ],
+      "sha256": "2b1c8ec01d0440a0d62a832df9114d4db1d59034a58967b6d8d0cc027a71de04"
+    },
+    {
+      "rowId": "C12M-SQP-2021-22-T1-49",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2021-22-T1-46-50-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2021-22/Maths-SQP.pdf",
+      "page": 7,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        547,
+        308
+      ],
+      "sha256": "2b1c8ec01d0440a0d62a832df9114d4db1d59034a58967b6d8d0cc027a71de04"
+    },
+    {
+      "rowId": "C12M-SQP-2021-22-T1-50",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2021-22-T1-46-50-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2021-22/Maths-SQP.pdf",
+      "page": 7,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        547,
+        308
+      ],
+      "sha256": "2b1c8ec01d0440a0d62a832df9114d4db1d59034a58967b6d8d0cc027a71de04"
+    },
+    {
+      "rowId": "C12M-SQP-2021-22-T2-14",
+      "file": "/figures/c12-maths/probability/C12M-SQP-2021-22-T2-14-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2021-22/Maths-SQP_Term2.pdf",
+      "page": 2,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        500,
+        333
+      ],
+      "sha256": "09815dd7fc9e3f477a66a96d29214e483bf9234d21c3ae749c6371eae46929d1"
     }
   ]
 }

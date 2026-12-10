@@ -150,4 +150,11 @@ export const C12_MATHS_THREE_D_GEOMETRY_SQP: CanonicalQuestion[] = [
     finalAnswer: "Path: the line x/2 = y/(−4) = z/4; distance from O is 60 km; distance from the line is 10√3 km",
     isCompetencyBased: true,
   },
+  { id: "C12M-SQP-2021-22-T2-4", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "B", marks: 2, format: "VSA", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "Find the direction cosines of the following line : (3 − x)/(−1) = (2y − 1)/2 = z/4.",
+    answer: "1/(3√2), 1/(3√2), 4/(3√2)",
+    solutionSteps: ["[1 mark] The line is (x − 3)/1 = (y − 1/2)/1 = z/4, so its direction ratios are 1, 1, 4.", "[1 mark] The direction cosines are 1/√18, 1/√18, 4/√18, i.e. 1/(3√2), 1/(3√2), 4/(3√2)."],
+    finalAnswer: "1/(3√2), 1/(3√2), 4/(3√2)",
+    isCompetencyBased: false,
+  },
 ];
