@@ -87,4 +87,11 @@ export const C12_MATHS_INVERSE_TRIG_BOARD2026B: CanonicalQuestion[] = [
     finalAnswer: "1/2",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/5/2",
   },
+  { id: "C12M-PYQ-2026-65-5-3-21", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Evaluate tan[cos⁻¹(tan(3π/4))].",
+    answer: "0",
+    solutionSteps: ["[1 mark] tan(3π/4) = −1, so the expression is tan[cos⁻¹(−1)].", "[0.5 mark] cos⁻¹(−1) = π, so the expression is tan π.", "[0.5 mark] = 0."],
+    finalAnswer: "0",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/5/3",
+  },
 ];

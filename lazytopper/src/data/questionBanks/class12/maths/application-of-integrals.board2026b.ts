@@ -50,4 +50,11 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2026B: CanonicalQuestion[] 
     finalAnswer: "12π sq. units",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/5/2",
   },
+  { id: "C12M-PYQ-2026-65-5-3-34", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Sketch the graph defined by {(x, y) : x²/25 + y²/25 = 1}. Find the area of the region of minor segment cut off by the line x = 5/2, using integration.",
+    answer: "25(π/3 − √3/4) sq. units",
+    solutionSteps: ["[1.5 marks] x² + y² = 25 is a circle of radius 5 with centre at the origin; sketch it and the line x = 5/2, which cuts off the minor segment to its right.", "[1.5 marks] Area = 2∫_{5/2}^{5} √(25 − x²) dx.", "[1 mark] = 2[(x/2)√(25 − x²) + (25/2) sin⁻¹(x/5)] from 5/2 to 5.", "[1 mark] = 25(π/3 − √3/4) sq. units."],
+    finalAnswer: "25(π/3 − √3/4) sq. units",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/5/3",
+  },
 ];

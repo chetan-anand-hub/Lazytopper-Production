@@ -126,4 +126,11 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2026B: CanonicalQuestion
     finalAnswer: "dC/dt = K/r",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/5/2",
   },
+  { id: "C12M-PYQ-2026-65-5-3-26", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Rate of change of quantities", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The volume of a wooden block in the shape of a cube increases at a constant rate as the air becomes moist during the rainy season. Show that the rate of change of its surface area varies inversely as the length of edge of the cube.",
+    answer: "dS/dt = 4k/x",
+    solutionSteps: ["[0.5 mark] Let the edge be x; V = x³.", "[1 mark] dV/dt = 3x² dx/dt = k (a constant), so dx/dt = k/(3x²).", "[1 mark] Surface area S = 6x², so dS/dt = 12x dx/dt = 12x · k/(3x²).", "[0.5 mark] dS/dt = 4k/x, which varies inversely as the edge x."],
+    finalAnswer: "dS/dt = 4k/x",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/5/3",
+  },
 ];

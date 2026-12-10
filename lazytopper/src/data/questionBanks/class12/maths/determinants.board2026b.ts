@@ -61,4 +61,11 @@ export const C12_MATHS_DETERMINANTS_BOARD2026B: CanonicalQuestion[] = [
     finalAnswer: "A ₹180, B ₹40, C ₹140 per kg",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/5/2",
   },
+  { id: "C12M-PYQ-2026-65-5-3-32", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Consistency of systems; solving 2- or 3-variable systems with unique solution by inverse", section: "D", marks: 5, format: "Long", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Three students A, B and C go to a book-store to buy art books, story books and puzzle solving books. A buys one of each type of book for a total of ₹21. B buys 4 art books, 3 story books and 2 puzzle solving books for ₹60. C buys 6 art books, 2 story books and 3 puzzle solving books and pays ₹10 more than B. Use matrix method to find the cost of each type of book.",
+    answer: "Art book ₹5, story book ₹8, puzzle book ₹8",
+    solutionSteps: ["[1 mark] Let the costs of an art book, story book and puzzle book be ₹x, ₹y, ₹z: x + y + z = 21, 4x + 3y + 2z = 60, 6x + 2y + 3z = 70, i.e. AX = B.", "[1 mark] |A| = −5 ≠ 0, so A⁻¹ exists and X = A⁻¹B.", "[1.5 marks] adj A = [[5, −1, −1], [0, −3, 2], [−10, 4, −1]].", "[0.5 mark] A⁻¹ = (−1/5) adj A.", "[1 mark] X = (−1/5)[[5, −1, −1], [0, −3, 2], [−10, 4, −1]][[21], [60], [70]] = [[5], [8], [8]]: an art book costs ₹5, a story book ₹8 and a puzzle book ₹8."],
+    finalAnswer: "Art book ₹5, story book ₹8, puzzle book ₹8",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/5/3",
+  },
 ];
