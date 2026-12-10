@@ -2800,6 +2800,20 @@
         1700
       ],
       "sha256": "0055fcb190548be3ac2c929b7610eba149c1393722b698f5bdb26a134e7ad207"
+    },
+    {
+      "rowId": "C12M-CBSECB-48",
+      "file": "/figures/c12-maths/application-of-integrals/C12M-CBSECB-ch8-lorenz.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Mathematics_Vol2.pdf",
+      "page": 85,
+      "renderDpi": 200,
+      "cropBox": [
+        175,
+        377,
+        1066,
+        1075
+      ],
+      "sha256": "d4dad1da377b36df7db38c26e436102acddfa08cd24b045f4d37c32d152cdfff"
     }
   ]
 }
