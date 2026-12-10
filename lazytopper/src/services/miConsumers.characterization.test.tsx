@@ -18,10 +18,11 @@
  * The clock is pinned (fake Date only) so every window is deterministic.
  *
  * NOT-ATTEMPTED-1 (owner ruling 10 Dec 2026, an OWNER-RULED move, not a test "fixed"): a chapter's ranking figure is the marks
- * lost on what was ATTEMPTED (meSplit.attemptedLostMarksOf). Five figures moved, and only by the fixture's not-attempted marks:
- * Maths Real Numbers 17 -> 15 (2 marks not attempted), Science Chemical Reactions & Equations 5 -> 4 (1 mark not attempted) — in Me's chapters, Home's
- * biggest-win chapter, the tutor brief and weak-area practice. The paper split (hero) is unchanged: it keeps "not attempted"
- * as its own group.
+ * lost on what was ATTEMPTED (meSplit.attemptedLostMarksOf). TWO figures moved, at EIGHT assertion sites, and only by the
+ * fixture's not-attempted marks: Maths Real Numbers 17 -> 15 (2 marks not attempted; 5 sites) and Science Chemical Reactions &
+ * Equations 5 -> 4 (1 mark not attempted; 3 sites) — in Me's chapters, Home's biggest-win chapter, the tutor brief (its
+ * chapter marksLost included, review nit 1) and weak-area practice. The paper split (hero) is unchanged: it keeps "not
+ * attempted" as its own group.
  */
 import { describe, it, expect, vi, beforeAll, afterAll, beforeEach } from "vitest";
 import { MI_FIXTURE_NOW, MI_FIXTURE_UID, miFixtureStudent, type MiFixtureStreams } from "../test/miFixture";
@@ -354,7 +355,7 @@ describe("Tutor brief (assembleTutorBrief — the tutor's MI context)", () => {
                 "name": "Irrationality Proofs",
               },
             ],
-            "marksLost": 17,
+            "marksLost": 15,
             "name": "Real Numbers",
             "progress": {
               "beforePct": 25,

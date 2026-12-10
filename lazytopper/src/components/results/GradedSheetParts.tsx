@@ -248,7 +248,8 @@ export function sheetAttemptedMarks(rows: ReadonlyArray<GradedQuestionLike & { r
   const notAttempted = pm
     ? pm.byType.unattempted
     : sum(graded.filter((r) => r.revealedAnswer === true || isNotAnswered(r)), "totalMarks");
-  return attemptedMarksOf({ scored: sum(graded, "marksAwarded"), markedTotal: sum(graded, "totalMarks"), notAttempted });
+  const pending = sum(rows.filter((r) => !isGradedQuestion(r)), "totalMarks");
+  return attemptedMarksOf({ scored: sum(graded, "marksAwarded"), markedTotal: sum(graded, "totalMarks"), notAttempted, pending, questions: rows.length });
 }
 
 /** The score summary that opens every sheet. `notes` sit under the score; `status` is the read/pending lines. */

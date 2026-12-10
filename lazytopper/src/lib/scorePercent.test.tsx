@@ -51,7 +51,8 @@ describe("scorePercentLabel — the % of the total, never made to look wrong by 
     expect(scorePercentLabel(80, 80)).toBe("100%");
     expect(scorePercentLabel(79.5, 80)).toBe("99%"); // 99.4% short of full marks never reads 100%
     expect(scorePercentLabel(199.5, 200)).toBe("99%"); // 99.75% would round to 100
-    expect(scorePercentLabel(7.98, 80)).toBe("9.9%"); // 9.975% would round to "10.0%" in the one-decimal band
+    expect(scorePercentLabel(7.968, 80)).toBe("10%"); // 9.96%: its one-decimal value is 10.0, so it reads "10%" (review nit)
+    expect(scorePercentLabel(7.952, 80)).toBe("9.9%"); // 9.94%
     expect(scorePercentLabel(0.5, 1000)).toBe("under 0.1%"); // 0.05% never reads 0%
     expect(scorePercentLabel(1, 0)).toBeNull();
   });
@@ -71,11 +72,31 @@ describe("attempted marks — 'Of the N marks you attempted: S / N (P%)'", () =>
   });
 
   it("the sheet's rows: revealed written questions and blank MCQs are not attempted; wrong MCQs are", () => {
-    expect(sheetAttemptedMarks(fmM02())).toEqual({ scored: 1, attempted: 20, notAttempted: 60 });
+    expect(sheetAttemptedMarks(fmM02())).toEqual({ scored: 1, attempted: 20, notAttempted: 60, pending: 0, questions: 38 });
     const withBlank = [mcq(1, true), blankMcq(2), mcq(3, false)];
-    expect(sheetAttemptedMarks(withBlank)).toEqual({ scored: 1, attempted: 2, notAttempted: 1 });
+    expect(sheetAttemptedMarks(withBlank)).toEqual({ scored: 1, attempted: 2, notAttempted: 1, pending: 0, questions: 3 });
     // A pending (not marked) question is neither attempted nor not attempted: it is not in either figure.
     expect(sheetAttemptedMarks([mcq(1, true), written(2, 3)])).toBeNull();
+  });
+});
+
+describe("nothing marked was attempted — the words fit the paper (review nit)", () => {
+  it("a single-question check: 'You didn't attempt this question.'", () => {
+    const one = [asRevealedRow(written(1, 5))];
+    expect(attemptedMarksLine(sheetAttemptedMarks(one))).toBe("You didn't attempt this question.");
+  });
+  it("an awaiting-sheet mock with blank MCQs: the written part is awaiting the sheet, not 'nothing attempted'", () => {
+    const rows = [blankMcq(1), blankMcq(2), written(3, 3), written(4, 5)];
+    expect(attemptedMarksLine(sheetAttemptedMarks(rows))).toBe("No objective answers given; written answers awaiting your sheet.");
+  });
+  it("a final paper where nothing was attempted", () => {
+    const rows = [blankMcq(1), asRevealedRow(written(2, 3))];
+    expect(attemptedMarksLine(sheetAttemptedMarks(rows))).toBe("You didn't attempt any question on this paper.");
+  });
+  it("the scorecard says the same for an awaiting paper (notMarked) and a one-question check", () => {
+    const awaiting = attemptedMarksOf({ scored: 0, markedTotal: 2, notAttempted: 2, pending: 8, questions: 4 });
+    expect(attemptedMarksLine(awaiting)).toBe("No objective answers given; written answers awaiting your sheet.");
+    expect(attemptedMarksLine(attemptedMarksOf({ scored: 0, markedTotal: 5, notAttempted: 5, questions: 1 }))).toBe("You didn't attempt this question.");
   });
 });
 

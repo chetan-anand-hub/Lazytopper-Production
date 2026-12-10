@@ -130,6 +130,8 @@ function ScoreHero({ score, marksLost }: { score: ScorecardScore; marksLost?: Pa
         scored: score.awarded,
         markedTotal: score.total - (score.notMarked?.marks ?? 0),
         notAttempted: marksLost?.byType.unattempted ?? null,
+        pending: score.notMarked?.marks ?? 0,
+        questions: score.totalQuestions ?? null,
       }),
     );
     const pctLines =

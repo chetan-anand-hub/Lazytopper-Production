@@ -26,7 +26,7 @@
 // from mistake rows needing a bank questionId (so Real Numbers named nothing while Me listed
 // "Fundamental Theorem of Arithmetic"). Now, when a chapter is open, the brief ALSO carries a
 // `chapter` block built from Me's OWN derivations (services/meSplit, moved verbatim from the page):
-//   - `chapter.marksLost` = Me's chapter row (`lostMarksOf` of the chapter's rung, subject read);
+//   - `chapter.marksLost` = Me's chapter row (`attemptedLostMarksOf` of the chapter's rung — NOT-ATTEMPTED-1 — subject read);
 //   - `chapter.byGroup` / `topGroup` = Me's hero split rule (`splitPaperMarks`) applied to the
 //     chapter's rung and the chapter's live mistakes (`mistakes.byChapter`, Me's chapter source);
 //   - `chapter.concepts` = Me's open-chapter concept rows (`viewRowsFrom` over a CHAPTER-SCOPED
@@ -51,7 +51,7 @@ import {
   type StudyReadModel,
 } from "../../services/progressReadModel";
 import { TOPIC_HUB_TREND_WINDOW, WINDOW_DAYS, getTopicTrendFromCloud, isShortSpan, type ConceptEvidence } from "../../services/progressStore";
-import { attemptedLostMarksOf, lostMarksOf, splitPaperMarks, viewRowsFrom } from "../../services/meSplit";
+import { attemptedLostMarksOf, splitPaperMarks, viewRowsFrom } from "../../services/meSplit";
 import { istDayKey } from "../../services/tutorSessionStore";
 import type { MistakeLogEntry } from "../../services/mistakeLogService";
 import type { TutorBrief, TutorBriefChapter, TutorBriefSubject } from "../../ai/tutorClient";
@@ -299,7 +299,8 @@ export function chapterBlockOf(
 ): TutorBriefChapter | null {
   const chapter: TutorBriefChapter = {};
   const rung = model.progress.topics.find((r) => r.key === chapterKey);
-  const lost = rung ? lostMarksOf(rung) : null;
+  // NOT-ATTEMPTED-1: the marks lost on what was ATTEMPTED (blank / revealed marks stay in byGroup.notAttempted, never here).
+  const lost = rung ? attemptedLostMarksOf(rung) : null;
   if (lost !== null) chapter.marksLost = lost;
 
   const entries = model.mistakes.byChapter[chapterKey] ?? [];
@@ -373,7 +374,8 @@ function chapterConceptActivity(
     const attempts = Math.max(graded, live, rung ? rung.sampleBefore + rung.sampleNow : 0);
     if (attempts <= 0) return false;
     seen.add(key);
-    const rungLost = rung ? lostMarksOf(rung) : null;
+    // NOT-ATTEMPTED-1: a concept met only as blank / revealed questions never tops the tutor's list.
+    const rungLost = rung ? attemptedLostMarksOf(rung) : null;
     const lost =
       rungLost !== null
         ? rungLost

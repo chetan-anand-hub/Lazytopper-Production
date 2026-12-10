@@ -264,6 +264,15 @@ function chaptersOf(record) {
   return out;
 }
 
+/** REVEAL-SUBJECT-1 — the subject a one-subject paper's worksheet id (fm-ts1-m…, fm-tsfs-m…, fm-cu1-m…) or code (FM-/CT-/WS-/PK-
+ *  M|S-) encodes, else null. Mirrors lazytopper/src/lib/paperSubject.ts (Answer Checker / IQ / QP codes are never read). */
+function encodedSubjectOf(record) {
+  const ws = /^fm-(?:ts1|tsfs|cu1)-([ms])/i.exec(String((record && record.worksheetId) || ''));
+  const code = /^(?:FM|CT|WS|PK)-([MS])-/.exec(String((record && record.id) || ''));
+  const l = (ws && ws[1]) || (code && code[1]);
+  return l ? (l.toLowerCase() === 's' ? 'science' : 'maths') : null;
+}
+
 /**
  * The snapshot a link stores — built ONLY from the student's stored record and its stored
  * per-question payload. Returns null when the record cannot honestly be shown.
@@ -277,7 +286,10 @@ function buildSnapshot(record, payload) {
   if (!finiteNonNeg(record.marksTotal) || !finiteNonNeg(record.marksAwarded) || !(total > 0) || awarded > total) return null;
   const gradedAt = toMillis(record.gradedAt);
   if (gradedAt === null) return null;
-  const subject = record.subject === 'science' ? 'science' : record.subject === 'maths' ? 'maths' : null;
+  const stored = record.subject === 'science' ? 'science' : record.subject === 'maths' ? 'maths' : null;
+  // REVEAL-SUBJECT-1: a record saved under the page's subject (a Maths mock as science) is shown with the subject its own
+  // worksheet id / code encodes — the client's lib/paperSubject.ts rule. The snapshot only; the record is never rewritten.
+  const subject = encodedSubjectOf(record) || stored;
   if (!subject) return null;
 
   const results =
@@ -532,6 +544,7 @@ function createParentReportRoutes(deps = {}) {
 }
 
 module.exports = {
+  encodedSubjectOf,
   createParentReportRoutes,
   createParentReportLimiter,
   buildSnapshot,
