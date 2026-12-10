@@ -78,9 +78,9 @@ describe("MI-COPY — CONTROLS: typed marks and the no-data state", () => {
 // SCORECARD-HONEST-1 R3 (owner ruling 10 Dec 2026): "Headline = mistakes only"; "Left blank" leaves the tiles for one quiet line.
 // FIXTURE: 7 marks of wrong taps + 10 marks left blank. Before: the headline read "17 marks lost" with a "Left blank 10" tile.
 describe("SCORECARD-HONEST-1 R3 - the card headline is mistakes only", () => {
-  it("★ '7 marks lost to mistakes', no 'Left blank' tile, and a separate '10 marks left blank (not a mistake)' line", () => {
+  it("★ '7 marks lost' (mistakes only), no 'Left blank' tile, and a separate '10 marks left blank (not a mistake)' line", () => {
     renderCard(summary({ wrongTap: 7, blank: 10 }));
-    expect(screen.getByTestId("mi-card-lost").textContent).toBe("7 marks lost to mistakes");
+    expect(screen.getByTestId("mi-card-lost").textContent).toBe("7 marks lost");
     expect(screen.getAllByTestId("mi-card-tile").map((t) => t.getAttribute("data-row"))).not.toContain("blank");
     expect(screen.getByTestId("mi-card-blank").textContent).toBe("10 marks left blank (not a mistake)");
   });
@@ -90,7 +90,7 @@ describe("SCORECARD-HONEST-1 R3 - the card headline is mistakes only", () => {
   });
   it("only blanks and no mistakes: nothing is called lost, the blank line stands alone", () => {
     renderCard(summary({ blank: 4 }));
-    expect(screen.getByTestId("mi-card-lost").textContent).toBe("0 marks lost to mistakes");
+    expect(screen.getByTestId("mi-card-lost").textContent).toBe("0 marks lost");
     expect(screen.getByTestId("mi-card-blank").textContent).toBe("4 marks left blank (not a mistake)");
   });
 });

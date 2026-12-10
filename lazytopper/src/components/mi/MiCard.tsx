@@ -130,7 +130,7 @@ function ReadyBody({ summary, meHref, checkHref }: { summary: MiCardSummary; meH
   return (
     <>
       <div className="lt-micard__window">
-        <p className="lt-micard__title" data-testid="mi-card-lost">{`${marksText(summary.lost)} lost to mistakes`}</p>
+        <p className="lt-micard__title" data-testid="mi-card-lost">{`${marksText(summary.lost)} lost`}</p>
         <p className="lt-micard__note" data-testid="mi-card-window">{`${MI_WINDOW_PHRASE} · ${SCOPE_PHRASE[summary.scope]}`}</p>
         {summary.withheld.length ? (
           <p className="lt-micard__note" data-testid="mi-card-withheld">
