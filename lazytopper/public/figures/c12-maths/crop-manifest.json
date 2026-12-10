@@ -2716,6 +2716,118 @@
         260
       ],
       "sha256": "df3db20703632286b70ad7fc2829e00876721b575bd0d8d917da6516ab0de0dc"
+    },
+    {
+      "rowId": "C12M-CBSECB-10",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-CBSECB-ch2-q4.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Mathematics_Vol2.pdf",
+      "page": 10,
+      "renderDpi": 200,
+      "cropBox": [
+        198,
+        1224,
+        1340,
+        1704
+      ],
+      "sha256": "6bbe395c3ba4bcdc850b45571b7a9411fb465f4cc1799c60f5f7d3a5ec36a7a0"
+    },
+    {
+      "rowId": "C12M-CBSECB-13",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-CBSECB-ch2-ramp.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Mathematics_Vol2.pdf",
+      "page": 12,
+      "renderDpi": 200,
+      "cropBox": [
+        165,
+        628,
+        926,
+        1505
+      ],
+      "sha256": "1039a6bf2440480ce491d78d5ea806a235d9da5b64839d70395f27f41b45db86"
+    },
+    {
+      "rowId": "C12M-CBSECB-15",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-CBSECB-ch2-case.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Mathematics_Vol2.pdf",
+      "page": 13,
+      "renderDpi": 200,
+      "cropBox": [
+        165,
+        397,
+        1092,
+        1158
+      ],
+      "sha256": "0b43c5f863346716984e4d09abdf11abbf5df36a0ceb1cb156ceb044fd27c878"
+    },
+    {
+      "rowId": "C12M-CBSECB-23",
+      "file": "/figures/c12-maths/determinants/C12M-CBSECB-ch4-ball.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Mathematics_Vol2.pdf",
+      "page": 33,
+      "renderDpi": 200,
+      "cropBox": [
+        175,
+        1415,
+        745,
+        2077
+      ],
+      "sha256": "5388d82677009b9bac388d4a5a14c8786c7011f7ada0381f86f82393517b4ded"
+    },
+    {
+      "rowId": "C12M-CBSECB-29",
+      "file": "/figures/c12-maths/continuity-and-differentiability/C12M-CBSECB-ch5-cards.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Mathematics_Vol2.pdf",
+      "page": 45,
+      "renderDpi": 200,
+      "cropBox": [
+        175,
+        303,
+        1048,
+        1103
+      ],
+      "sha256": "e752fa798789b401a6654937b9f38c9ef7d65ea35ce909400662fb00c76c56eb"
+    },
+    {
+      "rowId": "C12M-CBSECB-33",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-CBSECB-ch6-angle.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Mathematics_Vol2.pdf",
+      "page": 57,
+      "renderDpi": 200,
+      "cropBox": [
+        175,
+        1259,
+        993,
+        1700
+      ],
+      "sha256": "0055fcb190548be3ac2c929b7610eba149c1393722b698f5bdb26a134e7ad207"
+    },
+    {
+      "rowId": "C12M-CBSECB-48",
+      "file": "/figures/c12-maths/application-of-integrals/C12M-CBSECB-ch8-lorenz.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Mathematics_Vol2.pdf",
+      "page": 85,
+      "renderDpi": 200,
+      "cropBox": [
+        175,
+        377,
+        1066,
+        1075
+      ],
+      "sha256": "d4dad1da377b36df7db38c26e436102acddfa08cd24b045f4d37c32d152cdfff"
+    },
+    {
+      "rowId": "C12M-CBSECB-67",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-CBSECB-ch6-nadeem.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Mathematics_Vol2.pdf",
+      "page": 55,
+      "renderDpi": 200,
+      "cropBox": [
+        175,
+        424,
+        848,
+        1096
+      ],
+      "sha256": "1e6e13a7238d03bceea397cd29a7a4eb00ea613d2339b63a46135da1b7e57e78"
     }
   ]
 }
