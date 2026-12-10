@@ -355,3 +355,89 @@ test('MISSING-PAGE-1 (owner ruling D) · "grade the remaining N" with a carried 
   assert.deepEqual(fs.docs.get(PAYLOAD).miIntake.items.map((i) => i.q.qNumber), [3, 4]); // the whole paper's rows (stable ids: a repeat replaces)
   assert.deepEqual(commits, [{ deferred: { kind: 'paper' }, graded: 1 }]); // CHARGE UNCHANGED: only the subset's graded question, once
 });
+
+/* ── DURABLE-CI-1 — the Answer Checker: whole paper (mixed subjects, filed per question) and single question ── */
+
+function ciHarness({ plan, body, lane = null, total, meta }) {
+  const fs = fakeFirestore();
+  fs.docs.set(ATTEMPT, { state: 'pending', claimId: 'c1', expiresAtMs: T0 + 86_400_000 });
+  const commits = [];
+  const jobs = jobsLib.createGradingJobs({
+    resolveFirestore: () => ({ db: fs.db }),
+    commitDeferred: (deferred, graded) => commits.push({ deferred, graded }),
+    now: () => T0,
+    telemetry: { increment: () => {} },
+  });
+  const submit = () => jobs.submit({
+    attempt: { uid: UID, attemptId: JOB_ID, claimId: 'c1' },
+    total, meta, deferred: { kind: 'ci' }, ...(lane ? { lane } : {}),
+    recordPlan: JSON.stringify(plan),
+    run: async () => ({ ok: true }),
+    finish: () => ({ body: JSON.stringify(body), graded: 1, model: 'm' }),
+  });
+  return { fs, commits, submit };
+}
+
+const CI_PAPER_PLAN = {
+  v: 1, key: 'c'.repeat(32), kind: 'ci-paper', code: 'CI-M-MIX-03', title: 'Answer Checker · CI-M-MIX-03',
+  filing: { subject: 'Maths', topicName: 'Real Numbers', topicSlug: 'real-numbers' }, topicSource: 'inferred',
+  topics: [
+    { qNumber: 1, topicSlug: 'real-numbers', topicName: 'Real Numbers', subject: 'Maths' },
+    { qNumber: 2, topicSlug: 'chemical-reactions-and-equations', topicName: 'Chemical Reactions and Equations', subject: 'Science' },
+  ],
+  detected: [{ questionNumber: 1, questionText: 'Prove root 2 is irrational' }, { questionNumber: 2, questionText: 'Balance Fe + H2O' }],
+};
+const ciRow = (qNumber, m) => ({ qNumber, couldNotRead: false, ok: true, totalMarks: 3, marksAwarded: m, percentage: 0, annotatedSteps: [], mistakeSummary: { ...zero, calculation: m < 3 ? 1 : 0 }, teacherNote: 't', marksLostByType: { ...zero, calculation: 3 - m, unattempted: 0, untyped: 0 } });
+const CI_BODY = { ok: true, worksheetId: 'ci:CI-M-MIX-03', totalQuestions: 2, gradedCount: 2, pendingCount: 0, gradedMarksAwarded: 4, gradedMarksTotal: 6, worksheetTotalMarks: 6, summary: '', results: [ciRow(1, 2), ciRow(2, 2)] };
+
+test('DURABLE-CI-1 · Answer Checker WHOLE PAPER: the server saves it, MIXED (Maths + Science) — each question filed under its own subject and chapter', async () => {
+  const h = ciHarness({ plan: CI_PAPER_PLAN, body: CI_BODY, total: 2, meta: [{ qNumber: 1, totalMarks: 3 }, { qNumber: 2, totalMarks: 3 }] });
+  assert.equal((await h.submit()).ok, true);
+  await settle();
+  const rec = h.fs.docs.get(`sessionRecords/${UID}/records/CI-M-MIX-03`);
+  assert.ok(rec, 'the record was written by the server');
+  assert.equal(rec.surface, 'check-improve');
+  assert.equal(rec.worksheetId, 'ci:CI-M-MIX-03');
+  assert.equal(rec.topicSource, 'mixed'); // two chapters: never filed under one chapter's progress
+  assert.deepEqual(rec.topicKeys, []);
+  assert.equal(rec.title, 'Maths + Science · 2 chapters · CI-M-MIX-03');
+  assert.equal(rec.miIntake, 'pending');
+  assert.equal(rec.miIntakeKey, CI_PAPER_PLAN.key);
+  const pay = h.fs.docs.get(`sessionRecords/${UID}/perQuestion/ci:CI-M-MIX-03`);
+  assert.deepEqual(pay.questionTexts, ['Prove root 2 is irrational', 'Balance Fe + H2O']);
+  assert.deepEqual(pay.miIntake.ci.map((it) => [it.questionId, it.filing.subject, it.filing.topicSlug]), [
+    ['ci:CI-M-MIX-03:q1', 'Maths', 'real-numbers'],
+    ['ci:CI-M-MIX-03:q2', 'Science', 'chemical-reactions-and-equations'],
+  ]);
+  assert.deepEqual(h.commits, [{ deferred: { kind: 'ci' }, graded: 1 }]); // charging unchanged
+});
+
+const CI_SINGLE_PLAN = {
+  v: 1, key: 's'.repeat(32), kind: 'ci-single', code: 'CI-M-REAL-02', title: 'Real Numbers · Check #2', subject: 'Maths',
+  topicName: 'Real Numbers', topicSlug: 'real-numbers', topicSource: 'confirmed', question: 'Find the HCF of 12 and 18', detectionOverride: null,
+};
+const SINGLE_BODY = { ok: true, totalMarks: 2, marksAwarded: 1, percentage: 50, annotatedSteps: [{ stepNumber: 1, description: 'd', status: 'incorrect', marksAwarded: 0, marksDeducted: 1, mistakeType: 'calculation' }], mistakeSummary: { ...zero, calculation: 1 }, teacherNote: 'n', couldNotRead: false };
+
+test('DURABLE-CI-1 · Answer Checker SINGLE question (its own job lane): the server saves the check + its MI fact', async () => {
+  const h = ciHarness({ plan: CI_SINGLE_PLAN, body: SINGLE_BODY, lane: jobsLib.SINGLE_LANE, total: 1, meta: [{ qNumber: 1, totalMarks: 2 }] });
+  assert.equal((await h.submit()).ok, true);
+  await settle();
+  const rec = h.fs.docs.get(`sessionRecords/${UID}/records/CI-M-REAL-02`);
+  assert.ok(rec);
+  assert.equal(rec.surface, 'check-improve');
+  assert.equal(rec.title, 'Real Numbers · Check #2');
+  assert.deepEqual(rec.topicKeys, ['real-numbers']);
+  assert.equal(rec.marksAwarded, 1);
+  assert.equal(rec.miIntake, 'pending');
+  const pay = h.fs.docs.get(`sessionRecords/${UID}/perQuestion/ci:CI-M-REAL-02`);
+  assert.deepEqual(pay.questionTexts, ['Find the HCF of 12 and 18']);
+  assert.equal(pay.miIntake.ciSingle.question, 'Find the HCF of 12 and 18');
+  assert.equal(pay.miIntake.ciSingle.graded.marksAwarded, 1);
+});
+
+test('DURABLE-CI-1 · a single check that was NOT graded (could not read) saves nothing — as on the page', async () => {
+  const h = ciHarness({ plan: CI_SINGLE_PLAN, body: { ...SINGLE_BODY, couldNotRead: true, marksAwarded: 0 }, lane: jobsLib.SINGLE_LANE, total: 1, meta: [{ qNumber: 1, totalMarks: 2 }] });
+  await h.submit();
+  await settle();
+  assert.equal(h.fs.docs.get(`sessionRecords/${UID}/records/CI-M-REAL-02`), undefined);
+});

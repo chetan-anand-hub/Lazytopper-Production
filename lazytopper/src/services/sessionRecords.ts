@@ -291,15 +291,8 @@ export interface SessionPerQuestionPayload {
   miIntakeKey?: string;
 }
 
-/** Bounds for `questionTexts`: a payload doc stays small however long the detected paper is. */
-const QUESTION_TEXT_MAX_CHARS = 4000;
-const QUESTION_TEXT_MAX_COUNT = 60;
-
-/** Pure: normalise detected question texts (one per result row) into the stored shape; undefined when none. */
-export function boundedQuestionTexts(texts: ReadonlyArray<string | null | undefined>): string[] | undefined {
-  const out = texts.slice(0, QUESTION_TEXT_MAX_COUNT).map((t) => (typeof t === "string" ? t.trim().slice(0, QUESTION_TEXT_MAX_CHARS) : ""));
-  return out.some(Boolean) ? out : undefined;
-}
+// DURABLE-CI-1: `boundedQuestionTexts` moved byte-for-byte to ./questionTexts (pure; the server's durable record bounds the texts too).
+export { boundedQuestionTexts } from "./questionTexts";
 
 // The page hands the texts over by payload ref just before the persist call, and the SAME
 // `writeSessionPerQuestion` write carries them (one write, no second document).

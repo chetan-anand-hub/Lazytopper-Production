@@ -818,6 +818,9 @@ export async function checkSolutionImage(req: {
   answerSource?: "printed" | "derived";
   options?: string[];
   objective?: boolean;
+  /** DURABLE-CI-1 — the Answer Checker single check's record plan (text only): when its background job ends, the server saves the
+   *  check into the student's account even if the page was closed. Ignored by the synchronous path. */
+  recordPlan?: unknown;
 }, opts?: PaidCallOptions): Promise<CheckSolutionResponse> {
   const surface: Record<string, string> = opts?.surface ? { "X-Lazytopper-Surface": opts.surface } : {};
   // GRADE-SINGLE-JOB-1: a background job ONLY when the caller opted in — never a free check (no uid: the server

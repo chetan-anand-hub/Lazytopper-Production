@@ -612,6 +612,9 @@ function createCheckSolutionRoute(deps) {
           deferred: withTestSeriesDeferred(withLimitsDeferred(deferredCommitOf(res), limitsDeferredOf(res)), testSeriesDeferredOf(res)),
           // Its own lane (jobs.cjs): a check never waits behind papers.
           lane: jobsLib.SINGLE_LANE,
+          // DURABLE-CI-1: the Answer Checker page's record plan (text only) — the job's end saves the check into the student's
+          // account even if the page was closed (durableRecord.cjs; a "ci-single" plan, validated when used). Absent = nothing more.
+          recordPlan: durableRecordLib.planJsonOf(payload),
           run: (onPartSettled) => runTimedJob(req, (timingSink, jobStartedAt) => core.gradeSet({
             ...singleGradeInput(),
             timingSink,

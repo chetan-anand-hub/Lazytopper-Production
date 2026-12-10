@@ -94,6 +94,17 @@ const feed = (surface: string) => async (_u: unknown, worksheetId: string, _q: u
 vi.mock("./fullMockGradeService", () => ({ recordFullMockQuestion: feed("full-mock") }));
 vi.mock("./chapterTestGradeService", () => ({ recordChapterTestQuestion: feed("chapter-test") }));
 vi.mock("./worksheetGradeService", () => ({ recordWorksheetQuestion: feed("worksheet") }));
+// DURABLE-CI-1: the Answer Checker's own MI calls (a paper's items, a single check's fact), observed
+vi.mock("./checkImproveGradeService", () => ({
+  recordCiMiItem: async (_u: unknown, code: string, it: { questionId: string; filing: { subject: string; topicSlug: string } }) => {
+    h.feeds.push({ surface: "check-improve", worksheetId: code, qNumber: 0, ci: [it.questionId, it.filing.subject, it.filing.topicSlug] } as never);
+    return true;
+  },
+  recordCiSingleMi: async (_u: unknown, code: string, mi: { question: string }) => {
+    h.feeds.push({ surface: "check-improve-single", worksheetId: code, qNumber: 0, ci: [mi.question] } as never);
+    return "logged";
+  },
+}));
 
 import { saveFullMockPaperSnapshot, fetchFullMockPaperSnapshot, deleteFullMockPaperSnapshot } from "./fullMockPaperStore";
 import { __resetOutboxForTests, drainOutbox, readOutbox } from "./sessionRecordsOutbox";
@@ -565,5 +576,57 @@ describe("REVIEW C3 — a resumed job sent without a plan is the page's alone", 
     expect(legacy).toBe(1);
     expect(out.keepPending).toBe(false);
     expect(h.store.get(`sessionRecords/${UID}/records/FM-M-02`)?.miIntake).toBe("pending");
+  });
+});
+
+describe("DURABLE-CI-1 — an Answer Checker check graded while away is fed to MI once, through the Answer Checker's own calls", () => {
+  it("a MIXED whole paper: each question fed under its own subject and chapter; Home links to /check-improve?review=<code>", async () => {
+    const { finalizeRecordPlan } = await import("./durableRecordPlan");
+    const row = (qNumber: number) => ({ qNumber, couldNotRead: false, ok: true, totalMarks: 3, marksAwarded: 1, percentage: 33, annotatedSteps: [], mistakeSummary: { conceptual: 0, calculation: 1, silly: 0, presentation: 0 }, teacherNote: "" });
+    const plan = {
+      v: 1 as const, key: "c".repeat(32), kind: "ci-paper" as const, code: "CI-M-MIX-03", title: "Answer Checker · CI-M-MIX-03",
+      filing: { subject: "Maths" as const, topicName: "Real Numbers", topicSlug: "real-numbers" }, topicSource: "inferred" as const,
+      topics: [
+        { qNumber: 1, topicSlug: "real-numbers", topicName: "Real Numbers", subject: "Maths" as const },
+        { qNumber: 2, topicSlug: "chemical-reactions-and-equations", topicName: "Chemical Reactions and Equations", subject: "Science" as const },
+      ],
+      detected: [{ questionNumber: 1, questionText: "Q one" }, { questionNumber: 2, questionText: "Q two" }],
+    };
+    const built = finalizeRecordPlan(plan, { ok: true, results: [row(1), row(2)], totalQuestions: 2, gradedCount: 2, pendingCount: 0, gradedMarksAwarded: 2, gradedMarksTotal: 6 } as never, UID)!;
+    h.store.set(`sessionRecords/${UID}/records/CI-M-MIX-03`, { ...built.record, gradedAt: T + 60_000, miIntake: "pending", miIntakeKey: plan.key });
+    h.store.set(`sessionRecords/${UID}/perQuestion/ci:CI-M-MIX-03`, { ...built.payload, miIntake: built.mi, miIntakeKey: plan.key });
+    await reconcileGradedWhileAway(user, T + 120_000);
+    await flush();
+    expect(h.feeds.map((f) => (f as unknown as { ci: unknown }).ci)).toEqual([
+      ["ci:CI-M-MIX-03:q1", "Maths", "real-numbers"],
+      ["ci:CI-M-MIX-03:q2", "Science", "chemical-reactions-and-equations"],
+    ]);
+    expect(h.store.get(`sessionRecords/${UID}/records/CI-M-MIX-03`)?.miIntake).toBe("done");
+    expect(getAwayNotices()[0].href).toBe("/check-improve?review=CI-M-MIX-03");
+    h.feeds.length = 0;
+    await reconcileGradedWhileAway(user, T + 180_000);
+    expect(h.feeds).toEqual([]); // never twice
+  });
+
+  it("a single check: its one MI fact, once", async () => {
+    const { finalizeRecordPlan } = await import("./durableRecordPlan");
+    const plan = { v: 1 as const, key: "s".repeat(32), kind: "ci-single" as const, code: "CI-M-REAL-02", title: "Real Numbers · Check #2", subject: "Maths" as const, topicName: "Real Numbers", topicSlug: "real-numbers", topicSource: "confirmed" as const, question: "Find the HCF", detectionOverride: null };
+    const built = finalizeRecordPlan(plan, { ok: true, totalMarks: 2, marksAwarded: 1, percentage: 50, annotatedSteps: [], mistakeSummary: { conceptual: 0, calculation: 1, silly: 0, presentation: 0 }, teacherNote: "" } as never, UID)!;
+    h.store.set(`sessionRecords/${UID}/records/CI-M-REAL-02`, { ...built.record, gradedAt: T + 60_000, miIntake: "pending", miIntakeKey: plan.key });
+    h.store.set(`sessionRecords/${UID}/perQuestion/ci:CI-M-REAL-02`, { ...built.payload, miIntake: built.mi, miIntakeKey: plan.key });
+    await reconcileGradedWhileAway(user, T + 120_000);
+    await flush();
+    expect(h.feeds.map((f) => (f as unknown as { ci: unknown }).ci)).toEqual([["Find the HCF"]]);
+  });
+
+  it("the feed list is the same as the plan module's (intakeFeedList pinned equal)", async () => {
+    const a = await import("./durableRecordPlan");
+    const b = await import("./gradedWhileAway");
+    const mis = [
+      { v: 1, surface: "full-mock", worksheetId: "w", items: [{ q: {}, g: {} }] },
+      { v: 1, surface: "check-improve", worksheetId: "w", items: [], ci: [{ questionId: "x" }] },
+      { v: 1, surface: "check-improve", worksheetId: "w", items: [], ciSingle: { question: "q" } },
+    ] as never[];
+    for (const mi of mis) expect(b.intakeFeedList(mi)).toEqual(a.intakeFeedList(mi));
   });
 });

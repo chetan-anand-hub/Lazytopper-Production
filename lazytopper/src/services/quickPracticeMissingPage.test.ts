@@ -19,7 +19,7 @@ const ANSWERS = [answer(1), answer(2), answer(3)];
 const graded = (qNumber: number, m: number): WorksheetQuestionGrade =>
   ({ qNumber, couldNotRead: false, ok: true, totalMarks: 3, marksAwarded: m, percentage: 0, annotatedSteps: [{ stepNumber: 1, description: "d", status: "incorrect", marksAwarded: 0, marksDeducted: 1, mistakeType: "calculation" }], mistakeSummary: { ...zero, calculation: 1 }, teacherNote: "" }) as unknown as WorksheetQuestionGrade;
 const nf = (qNumber: number) => ({ qNumber, couldNotRead: true, totalMarks: 3, note: "not found on the uploaded pages" }) as WorksheetQuestionGrade;
-const reply = (results: WorksheetQuestionGrade[]): WorksheetGradeResponse => ({ ok: true, results, totalQuestions: results.length, gradedCount: 0, pendingCount: 0, gradedMarksAwarded: 0, gradedMarksTotal: 0 });
+const reply = (results: WorksheetQuestionGrade[]): WorksheetGradeResponse => ({ ok: true, results, totalQuestions: results.length, gradedCount: 0, pendingCount: 0, gradedMarksAwarded: 0, gradedMarksTotal: 0, worksheetTotalMarks: 0 });
 // the set on screen: Q1 graded 3/3; Q2 "Not attempted · 0" (not found on its photo); Q3 too blurry (not graded)
 const ENTRIES = (): QuickPracticeEntry[] => [
   { questionId: "bank-1", marks: 3, graded: { ok: true, totalMarks: 3, marksAwarded: 3 } as never },

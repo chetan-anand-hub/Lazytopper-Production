@@ -20,106 +20,31 @@
 
 import { noteFirstGraded } from "../analytics/firstGraded";
 import type { AuthUser } from "../context/AuthContext";
-import type { CheckSolutionResponse, WorksheetGradeResponse } from "../ai/aiClient";
+import type { WorksheetGradeResponse } from "../ai/aiClient";
 import {
   buildCheckImproveSessionRecord,
   writeSessionRecord,
   writeSessionPerQuestion,
   noteSessionQuestionTexts,
+  type SessionPerQuestionPayload,
+  type SessionRecord,
   type SessionSubject,
   type SessionTopicSource,
 } from "./sessionRecords";
+import type { CiMiItem, CiSingleMi } from "./ciRecordBuilders";
+import type { ServerMiIntake } from "./durableRecordPlan";
 import { applyReveal, isRevealableRow } from "../lib/revealAnswer";
 import { REVEAL_FAILED_COPY } from "../lib/revealAnswerCopy";
 import { recordRevealOnServer } from "./revealAnswerClient";
-import { isGradedQuestion, v2GradeFields } from "../lib/mistakeDisplay";
 
 /** The page's DesktopSubject ("Maths" | "Science") → the record store's subject. */
 export function toSessionSubject(subject: string): SessionSubject {
   return /sci/i.test(String(subject || "")) ? "science" : "maths";
 }
 
-/**
- * Derive the session's topic provenance from the EXISTING detect-then-confirm flow
- * (this tags the flow's output — the correction UI itself is untouched):
- *   no single topic resolved (empty slug / the MIX code) → "mixed";
- *   the student touched the topic/subject correction        → "confirmed";
- *   accepted the AI's read without touching it              → "inferred".
- * "bank-matched" is intentionally NOT derivable here — C&I has no bank-match path
- * yet (reserved in the union, emitted by no writer; see SessionTopicSource).
- */
-export function deriveTopicSource(topicSlug: string, topicTouched: boolean): SessionTopicSource {
-  if (!String(topicSlug || "").trim()) return "mixed";
-  return topicTouched ? "confirmed" : "inferred";
-}
-
-/**
- * Adapt a SINGLE-question C&I grade (a CheckSolutionResponse) into the unified
- * one-question WorksheetGradeResponse shape the record builder + stored scorecard
- * consume — the exact inverse of the page's `multiQuestionToCsr`. Pure; grade
- * numbers pass through untouched (nothing re-derived, nothing invented).
- *
- * SCORECARD-MI-1 PR-2 (H4/H9) — superseded by owner ruling 2026-10-05 (taxonomy and wording;
- * marks not counts). The adapter itself now carries what the grade says, so EVERY reader of
- * the adapted response — the stored record and payload, the scorecard, the tutor overlay's
- * in-hand response — sees the same thing through ONE path (the caller-side `withObjectiveEcho`
- * / `withV2Echo` patches are retired):
- *   - GA-38: the grader's `objective: true` echo (a re-opened single MCQ never shows "0 marks"
- *     step chips again); absent on the grade → absent here, never invented;
- *   - the GRADER-CORE-1 v2 fields (`answerMismatch`, `objectiveResolved`, `marksLostByType`,
- *     `rubric`, a true `couldNotRead`) — only those actually present, so a legacy grade's
- *     shape is byte-identical;
- *   - an answer that was NOT graded (could not be read, option unread, answer does not match
- *     the question) makes the paper say so honestly: nothing graded, one pending — never a
- *     graded 0.
- */
-export function singleCheckToWorksheetResponse(graded: CheckSolutionResponse): WorksheetGradeResponse {
-  const totalMarks = Number(graded.totalMarks) || 0;
-  const marksAwarded = Number(graded.marksAwarded) || 0;
-  const result = {
-    qNumber: 1,
-    couldNotRead: false,
-    totalMarks,
-    ok: true,
-    marksAwarded,
-    percentage: Number(graded.percentage) || 0,
-    annotatedSteps: graded.annotatedSteps ?? [],
-    mistakeSummary: graded.mistakeSummary ?? {
-      conceptual: 0,
-      calculation: 0,
-      silly: 0,
-      presentation: 0,
-    },
-    teacherNote: graded.teacherNote ?? "",
-    ...(graded.objective === true ? { objective: true } : {}),
-    ...v2GradeFields(graded),
-    // GRADED-SHEET-V2 (owner 9 Dec 21:18) — the full worked solution the check returned (AC-SOLUTION-1) is kept on the
-    // saved result, so a re-opened check's graded sheet prints it too. Display only: no mark, type or MI reads it.
-    ...(graded.modelSolution ? { modelSolution: graded.modelSolution } : {}),
-  };
-  if (!isGradedQuestion(result)) {
-    return {
-      ok: true,
-      results: [result],
-      totalQuestions: 1,
-      gradedCount: 0,
-      pendingCount: 1,
-      gradedMarksAwarded: 0,
-      gradedMarksTotal: 0,
-      worksheetTotalMarks: totalMarks,
-    };
-  }
-  return {
-    ok: true,
-    results: [result],
-    totalQuestions: 1,
-    gradedCount: 1,
-    pendingCount: 0,
-    gradedMarksAwarded: marksAwarded,
-    gradedMarksTotal: totalMarks,
-    worksheetTotalMarks: totalMarks,
-  };
-}
+// DURABLE-CI-1: `deriveTopicSource` and `singleCheckToWorksheetResponse` moved byte-for-byte to ./ciRecordBuilders (pure — the
+// grading server builds the durable Answer Checker record with them too); re-exported here, so no caller changes.
+export { deriveTopicSource, singleCheckToWorksheetResponse } from "./ciRecordBuilders";
 
 export type PersistCheckImproveOutcome =
   | "recorded"
@@ -218,4 +143,104 @@ export async function revealCheckImproveQuestion(args: {
     path: "multi",
   });
   return { kind: "revealed", response: merged, persisted };
+}
+
+/* ── DURABLE-CI-1 — the Answer Checker's MI calls and its durable save, shared by the page and the app-open reconciler ── */
+
+/** ONE recorded question of an Answer Checker paper → the MI front door + its score twin (the page's recordCiQuestion, moved here
+ *  so the next app open feeds a paper graded while away through the SAME calls, on the same stable ids). Returns whether MI took it. */
+export async function recordCiMiItem(user: AuthUser | null | undefined, code: string, it: CiMiItem): Promise<boolean> {
+  const { recordMistake } = await import("./mistakeIntelligence");
+  const { recordAttempt } = await import("./practiceInsights");
+  const rec = await recordMistake(user ?? null, it.csr, {
+    subject: it.filing.subject,
+    topic: it.filing.topicName,
+    topicKey: it.filing.topicSlug,
+    question: it.question,
+    questionId: it.questionId,
+    surface: "check-improve",
+    submissionId: code,
+  });
+  recordAttempt(user ?? null, {
+    subject: it.filing.subject,
+    topic: it.filing.topicName,
+    topicKey: it.filing.topicSlug,
+    question: it.question,
+    questionId: it.questionId,
+    marksScored: it.csr.marksAwarded,
+    marksAvailable: it.csr.totalMarks,
+    mode: "graded",
+    // H1 — the same submission identity as the MI entry above.
+    surface: "check-improve",
+    submissionId: code,
+    grade: it.csr,
+  });
+  return rec.outcome === "logged" || rec.outcome === "duplicate" || rec.outcome === "skipped-clean" || rec.outcome === "skipped-not-attempted";
+}
+
+/** A single check → the MI front door + its score twin (the page's persistMistakeLog, moved here). Returns the MI outcome. */
+export async function recordCiSingleMi(user: AuthUser | null | undefined, code: string, mi: CiSingleMi): Promise<string> {
+  const { recordMistake } = await import("./mistakeIntelligence");
+  const { recordAttempt } = await import("./practiceInsights");
+  const rec = await recordMistake(user ?? null, mi.graded, {
+    subject: mi.subject,
+    topic: mi.topicName,
+    topicKey: mi.topicSlug, // canonical slug → aligns the weak-area bridge
+    question: mi.question,
+    // SCORECARD-MI-1 (D5) — stable identity: this session + this question. A re-grade replaces its entry.
+    surface: "check-improve",
+    submissionId: code,
+  });
+  recordAttempt(user ?? null, {
+    subject: mi.subject,
+    topic: mi.topicName,
+    topicKey: mi.topicSlug,
+    question: mi.question,
+    marksScored: mi.graded.marksAwarded,
+    marksAvailable: mi.graded.totalMarks,
+    mode: "graded",
+    marksSource: (mi.marksSource as never) ?? undefined,
+    detectionOverride: mi.detectionOverride,
+    surface: "check-improve",
+    submissionId: code,
+    grade: mi.graded,
+  });
+  return rec.outcome;
+}
+
+/**
+ * Save an Answer Checker result built by ciRecordBuilders (the record + its payload, the same documents persistCheckImproveSession
+ * writes). `gradeKey` names the grade the save belongs to (a fresh background grade with a plan), so stored MI-intake fields are
+ * carried only from the SAME grade; `keepPending` keeps the intake "pending" when the page could not claim it (review R1).
+ */
+export function persistCiBuilt(args: {
+  user: AuthUser | null | undefined;
+  record: SessionRecord;
+  payload: SessionPerQuestionPayload;
+  path: "single" | "multi";
+  gradeKey?: string | null;
+  keepPending?: { key: string; mi: ServerMiIntake } | null;
+}): PersistCheckImproveOutcome {
+  const { user, record, payload, path, gradeKey = null, keepPending = null } = args;
+  if (!payload.response || payload.response.gradedCount <= 0) return "skipped-nothing-graded";
+  const uid = user?.uid;
+  if (!uid || user?.isLocalSession) return "skipped-no-user";
+  try {
+    const toWrite: SessionRecord = {
+      ...record,
+      ...(gradeKey ? { miIntakeKey: gradeKey } : {}),
+      ...(keepPending ? { miIntake: "pending" as const, miIntakeKey: keepPending.key } : {}),
+    };
+    writeSessionRecord(user, toWrite);
+    noteFirstGraded(uid, toWrite, path === "single" ? "check_improve_single" : "check_improve_multi");
+    writeSessionPerQuestion(user, {
+      ...payload,
+      ...(gradeKey ? { miIntakeKey: gradeKey } : {}),
+      ...(keepPending ? { miIntake: keepPending.mi, miIntakeKey: keepPending.key } : {}),
+    });
+    return "recorded";
+  } catch (error) {
+    console.warn("[checkImproveGradeService] session record write failed", error);
+    return "skipped-error";
+  }
 }
