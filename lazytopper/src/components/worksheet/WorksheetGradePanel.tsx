@@ -1,4 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { MISSING_PAGE_ACTION, MISSING_PAGE_STILL_COPY, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../../lib/missingPage";
 import { getSurfaceHistory } from "../../services/progressStore";
 import { getSessionPerQuestion } from "../../services/sessionRecords";
 import { StandaloneRevealAnswerBlock } from "../results/RevealAnswerBlock";
@@ -20,6 +21,7 @@ import {
   singleChapterPracticeTarget,
   withGuideTarget,
   withMarkOnPhoto,
+  withMissingPage,
   withRevealAnswer,
   type ScorecardVariant,
   withPaperTutorAsks,
@@ -65,6 +67,7 @@ import { useGradingJob } from "../grading/useGradingJob";
 import {
   gradeWorksheetAndRecord,
   markWorksheetQuestion,
+  gradeWorksheetMissingPage,
   revealWorksheetQuestion,
   type WorksheetGradeOutcome,
 } from "../../services/worksheetGradeService";
@@ -72,6 +75,8 @@ import { MARK_ON_PHOTO_ACTION, MARK_STILL_UNREAD_COPY, isBankMarkableRow, markEr
 
 // MARK-ON-PHOTO-2 — the "Mark it on your photo" dialog, its own chunk (fetched on the first tap).
 const MarkOnPhotoDialog = lazy(() => import("../checkimprove/MarkOnPhoto").then((m) => ({ default: m.MarkOnPhotoDialog })));
+// MISSING-PAGE-1 — the "Upload the missing / clearer page" dialog, its own chunk (fetched on the first tap).
+const MissingPageDialog = lazy(() => import("../results/MissingPageDialog"));
 import type {
   CheckSolutionAnnotatedStep,
   MistakeType,
@@ -396,6 +401,57 @@ export default function WorksheetGradePanel({
       }
     },
     [markIndex, response, canMark, markBusy, user, ws, fairUse.clearLimit, fairUse.noteGraded, fairUse.handleRefusal],
+  );
+
+  // MISSING-PAGE-1 (owner rulings A, 10 Dec 2026) — "Upload the missing / clearer page": on a fresh grade AND a restored one (the
+  // worksheet itself is here, so only the ONE new page is needed). ONLY the listed questions are graded; the marks given stay.
+  const [missingOpen, setMissingOpen] = useState(false);
+  const [missingBusy, setMissingBusy] = useState(false);
+  const [missingError, setMissingError] = useState<string | null>(null);
+  const missingSum = response && response.ok ? missingPageSummary(response) : null;
+  useEffect(() => {
+    setMissingOpen(false);
+    setMissingBusy(false);
+    setMissingError(null);
+  }, [ws.worksheetId]);
+  const openMissing = useCallback(() => {
+    setMissingError(null);
+    fairUse.clearLimit();
+    setScorecardOpen(false);
+    setMissingOpen(true);
+  }, [fairUse.clearLimit]);
+  const submitMissing = useCallback(
+    async (image: { imageBase64: string; imageMimeType: string }) => {
+      if (!response || !missingSum || missingBusy) return;
+      const token = ++markSeq.current;
+      const stillShowing = () => markSeq.current === token;
+      setMissingBusy(true);
+      setMissingError(null);
+      fairUse.clearLimit();
+      try {
+        const out = await gradeWorksheetMissingPage({ user, worksheet: ws, response, indexes: missingSum.indexes, image });
+        if (out.kind === "unread") {
+          if (stillShowing()) setMissingError(MISSING_PAGE_STILL_COPY);
+          return;
+        }
+        fairUse.noteGraded();
+        if (!stillShowing()) return;
+        setOutcome((prev) => (prev ? {
+          ...prev,
+          response: out.response,
+          ...(out.sessionCode ? { sessionCode: out.sessionCode, sessionName: out.sessionName } : {}),
+        } : prev));
+        setMissingOpen(false);
+        setScorecardOpen(true);
+      } catch (e) {
+        if (!stillShowing()) return;
+        if (await fairUse.handleRefusal(e)) return;
+        setMissingError(markErrorMessage(e));
+      } finally {
+        if (stillShowing()) setMissingBusy(false);
+      }
+    },
+    [response, missingSum, missingBusy, user, ws, fairUse.clearLimit, fairUse.noteGraded, fairUse.handleRefusal],
   );
 
   // REVEAL-ANSWER-1 (owner ruling 9 Dec 2026, 22:41) — "I didn't answer this — show the answer", after the scorecard's confirm: on a
@@ -824,7 +880,7 @@ export default function WorksheetGradePanel({
           limitKey={{ kind: "worksheet", resultKey: nomen.code }} // LIMITS-1 PR-2 — Worksheet surface
           pdfProgress={gradedPdf.progress} // PDF-FEEDBACK-1
           pdfError={gradedPdf.error}
-          variant={withRevealAnswer(withMarkOnPhoto(withPaperTutorAsks(
+          variant={withMissingPage(withRevealAnswer(withMarkOnPhoto(withPaperTutorAsks(
             withGuideTarget(
               worksheetScorecardVariant({
                 name: nomen.name,
@@ -848,9 +904,28 @@ export default function WorksheetGradePanel({
             onReveal: canReveal ? (i: number) => void revealQuestion(i) : null,
             busy: revealBusy,
             error: revealError,
-          })}
+          }), response, { onUpload: openMissing, busy: missingBusy })}
           onClose={() => setScorecardOpen(false)}
         />
+      )}
+
+      {/* MISSING-PAGE-1 — upload just the missing / clearer page; only the listed questions are graded and merged in. */}
+      {missingOpen && missingSum && (
+        <Suspense fallback={null}>
+          <MissingPageDialog
+            lines={[missingSum.notFound.length ? notFoundBoxLine(missingSum.notFound) : "", missingSum.unreadable.length ? unreadableBoxLine(missingSum.unreadable) : ""].filter(Boolean)}
+            busy={missingBusy}
+            error={missingError}
+            notice={fairUse.limit ? <FairUseLimitPanel limit={fairUse.limit} offers={paperOffers} /> : null}
+            onSubmit={(image) => void submitMissing(image)}
+            onClose={() => {
+              if (!missingBusy) {
+                setMissingOpen(false);
+                setMissingError(null);
+              }
+            }}
+          />
+        </Suspense>
       )}
 
       {/* MARK-ON-PHOTO-2 — point to one answer on the photo; only that question is graded and slotted back into this worksheet. */}
@@ -913,14 +988,24 @@ export default function WorksheetGradePanel({
                   const { unread, mismatch, notGraded, notFound } = pendingBreakdown(response.results, response.pendingCount);
                   return (
                     <>
+                      {/* MISSING-PAGE-1: the box's own lines and its one button replace the two re-upload sentences. */}
+                      {missingSum && (
+                        <span className="lt-wg__missing" data-testid="wg-missing-page">
+                          {missingSum.notFound.length > 0 && <b>{notFoundBoxLine(missingSum.notFound)}. </b>}
+                          {missingSum.unreadable.length > 0 && <b>{unreadableBoxLine(missingSum.unreadable)}. </b>}
+                          <button type="button" className="lt-wg__viewsc" data-testid="wg-missing-page-btn" disabled={missingBusy} onClick={openMissing}>
+                            {MISSING_PAGE_ACTION}
+                          </button>{" "}
+                        </span>
+                      )}
                       {/* GRADE-RESULT-COPY-1 — no answer found on the uploaded pages is not an unreadable page. */}
-                      {notFound > 0 && (
+                      {notFound > 0 && !missingSum && (
                         <>
                           {notFound} question{notFound === 1 ? "" : "s"} not answered on your pages — if you did answer{" "}
                           {notFound === 1 ? "it" : "them"}, add that page to complete your score.{" "}
                         </>
                       )}
-                      {unread > 0 && (
+                      {unread > 0 && !missingSum && (
                         <>
                           {unread} question{unread === 1 ? "" : "s"} couldn’t be read — re-upload those pages to complete your score.{" "}
                         </>
