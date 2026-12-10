@@ -3066,6 +3066,34 @@
         1231
       ],
       "sha256": "f1e8ec8799501892d2068a7b66b20a19007f24a9980f764792d9d01fb808992a"
+    },
+    {
+      "rowId": "C12M-PYQ-2026-65-7-1-37a",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-PYQ-2026-65-7-1-37-case.webp",
+      "sourcePdf": "2026-COMPTT/question-papers/65-7-1.pdf",
+      "page": 21,
+      "renderDpi": 200,
+      "cropBox": [
+        492,
+        777,
+        900,
+        1254
+      ],
+      "sha256": "0f1c98a2134f6d6b6e1a82ac145a75e4ece33459508d90af03bcafa266d3d855"
+    },
+    {
+      "rowId": "C12M-PYQ-2026-65-7-1-37b",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-PYQ-2026-65-7-1-37-case.webp",
+      "sourcePdf": "2026-COMPTT/question-papers/65-7-1.pdf",
+      "page": 21,
+      "renderDpi": 200,
+      "cropBox": [
+        492,
+        777,
+        900,
+        1254
+      ],
+      "sha256": "0f1c98a2134f6d6b6e1a82ac145a75e4ece33459508d90af03bcafa266d3d855"
     }
   ]
 }

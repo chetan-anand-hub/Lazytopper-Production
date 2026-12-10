@@ -127,4 +127,11 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2026B: CanonicalQuestion[] = 
     finalAnswer: "x = (sin y)/2 + C/sin y",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/5/3",
   },
+  { id: "C12M-PYQ-2026-65-7-1-34", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Variables separable; homogeneous first order first degree", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Solve the differential equation x² dy + y(x + y) dx = 0, given that y = 1 when x = 1.",
+    answer: "y = 2x/(3x² − 1)",
+    solutionSteps: ["[1 mark] dy/dx = −y/x − (y/x)², a homogeneous equation.", "[1 mark] Put y = vx: v + x dv/dx = −v − v², so x dv/dx = −v(v + 2).", "[1 mark] Separate variables: dv/(v(v + 2)) = −dx/x, i.e. ½(1/v − 1/(v + 2)) dv = −dx/x.", "[1 mark] ½ log|v/(v + 2)| = −log x + log c′, i.e. y x² = c(y + 2x).", "[1 mark] x = 1, y = 1 gives c = 1/3, so 3yx² = y + 2x, i.e. y = 2x/(3x² − 1)."],
+    finalAnswer: "y = 2x/(3x² − 1)",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/7/1",
+  },
 ];
