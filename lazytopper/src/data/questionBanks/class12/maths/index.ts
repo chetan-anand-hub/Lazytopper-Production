@@ -118,6 +118,9 @@ import { C12_MATHS_THREE_DIMENSIONAL_GEOMETRY_NCERT } from "./three-dimensional-
 import { C12_MATHS_LINEAR_PROGRAMMING_NCERT } from "./linear-programming.ncert";
 import { C12_MATHS_PROBABILITY_NCERT } from "./probability.ncert";
 
+// C12-AUTHORED-B imports
+import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED } from "./continuity-and-differentiability.authored";
+
 export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_PYQ,
   ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_PYQ,
@@ -205,4 +208,6 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_THREE_DIMENSIONAL_GEOMETRY_NCERT,
   ...C12_MATHS_LINEAR_PROGRAMMING_NCERT,
   ...C12_MATHS_PROBABILITY_NCERT,
+  // C12-AUTHORED-B
+  ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED,
 ];

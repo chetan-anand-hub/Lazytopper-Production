@@ -291,6 +291,9 @@ describe("GEN-THIN-1 · no rendered tag and no PYQ / Predicted / trend presence"
   walk(SRC);
 
   it("only the data layer and the board-questions exclusion read the provenance fields (no component can render them)", () => {
+    // C12-AUTHORED (11 Dec 2026): Class 12 Maths LazyTopper-authored banks (`*.authored.ts` under questionBanks/class12/maths/) are
+    // data files that carry the internal provenance fields, exactly as the Class 10 `.ltgen.ts` files do. Nothing else is exempt.
+    const C12_AUTHORED = /^data\/questionBanks\/class12\/maths\/[a-z0-9-]+\.authored\.ts$/;
     const ALLOWED = new Set([
       "data/predictionTypes.ts",
       "data/canonicalQuestionBank.ts",
@@ -299,7 +302,7 @@ describe("GEN-THIN-1 · no rendered tag and no PYQ / Predicted / trend presence"
     const readers = files
       .filter((f) => /lt-generated|modelledOn|LT_GENERATED_QUESTION_IDS|shapedFrom|questionProvenance/.test(readFileSync(f, "utf8")))
       .map((f) => relative(SRC, f).split("\\").join("/"))
-      .filter((f) => !f.endsWith(".ltgen.ts") && !ALLOWED.has(f));
+      .filter((f) => !f.endsWith(".ltgen.ts") && !ALLOWED.has(f) && !C12_AUTHORED.test(f));
     expect(readers).toEqual([]);
     // CBQ-1 (owner, 2026-10-07): `competencyVerified` is no longer internal provenance — it is THE
     // CBQ flag, set on bank rows (generated and official) and read ONLY through the CBQ
