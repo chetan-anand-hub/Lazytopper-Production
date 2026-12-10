@@ -38,4 +38,12 @@ export const C12_MATHS_MATRICES_BOARD2023S4C: CanonicalQuestion[] = [
     finalAnswer: "(d) [14]",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/4/1",
   },
+  { id: "C12M-PYQ-2023-65-4-2-1", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Addition, multiplication, scalar multiplication and simple properties", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If [[1, 1, 1], [0, 1, 1], [0, 0, 1]] [[x], [y], [z]] = [[6], [3], [2]], then the value of (2x + y − z) is :",
+    options: ["1", "2", "3", "5"],
+    answer: "5",
+    solutionSteps: ["[1 mark] Back-substituting: z = 2, y + z = 3 gives y = 1, x + y + z = 6 gives x = 3; so 2x + y − z = 6 + 1 − 2 = 5. Correct option: (d)."],
+    finalAnswer: "(d) 5",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/4/2",
+  },
 ];

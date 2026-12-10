@@ -43,4 +43,12 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_BOARD2023S4C: CanonicalQ
     finalAnswer: "(i) −1 (ii) −1 (iii)(b) f′(2) = −1 and f′(−1) = −2",
     isCompetencyBased: true, pyqYear: "2023", pyqSet: "65/4/1",
   },
+  { id: "C12M-PYQ-2023-65-4-2-7", classLevel: "12", subject: "Maths", topicKey: "c12-math-continuity-and-differentiability", subtopic: "Derivatives of sin⁻¹ x, cos⁻¹ x, tan⁻¹ x; implicit functions", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "If y = log(sin eˣ), then dy/dx is :",
+    options: ["cot eˣ", "cosec eˣ", "eˣ cot eˣ", "eˣ cosec eˣ"],
+    answer: "eˣ cot eˣ",
+    solutionSteps: ["[1 mark] dy/dx = (1/sin eˣ) · cos eˣ · eˣ = eˣ cot eˣ. Correct option: (c)."],
+    finalAnswer: "(c) eˣ cot eˣ",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/4/2",
+  },
 ];

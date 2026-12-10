@@ -20,4 +20,11 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2023S4C: CanonicalQuesti
     finalAnswer: "(i) 2x + y = 200 and A(x) = x(200 − 2x) = 200x − 2x² (ii) maximum area 5000 m² at x = 50",
     isCompetencyBased: true, pyqYear: "2023", pyqSet: "65/4/1",
   },
+  { id: "C12M-PYQ-2023-65-4-2-21", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Increasing/decreasing functions", section: "B", marks: 2, format: "VSA", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "Find the interval in which the function f(x) = 2x³ − 3x is strictly increasing.",
+    answer: "(−∞, −1/√2) ∪ (1/√2, ∞)",
+    solutionSteps: ["[0.5 mark] f′(x) = 6x² − 3 = 3(2x² − 1).", "[0.5 mark] f′(x) = 0 gives x = ±1/√2.", "[1 mark] f′(x) > 0 for x < −1/√2 and for x > 1/√2, so f is strictly increasing in (−∞, −1/√2) ∪ (1/√2, ∞)."],
+    finalAnswer: "(−∞, −1/√2) ∪ (1/√2, ∞)",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/4/2",
+  },
 ];

@@ -29,4 +29,11 @@ export const C12_MATHS_LINEAR_PROGRAMMING_BOARD2023S4C: CanonicalQuestion[] = [
     finalAnswer: "Minimum z = −12 at (4, 0)",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/4/1",
   },
+  { id: "C12M-PYQ-2023-65-4-2-31", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "C", marks: 3, format: "Short", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Solve the following linear programming problem graphically : Maximise z = −3x − 5y subject to the constraints −2x + y ≤ 4, x + y ≥ 3, x − 2y ≤ 2, x, y ≥ 0.",
+    answer: "Maximum z = −29/3 at (8/3, 1/3)",
+    solutionSteps: ["[2 marks] Draw the lines −2x + y = 4, x + y = 3 and x − 2y = 2; the feasible region (in the first quadrant, unbounded) has corner points (0, 3), (0, 4) and (8/3, 1/3), the last being the intersection of x + y = 3 and x − 2y = 2.", "[1 mark] z(0, 3) = −15, z(0, 4) = −20, z(8/3, 1/3) = −8 − 5/3 = −29/3. The maximum value of z is −29/3, at (8/3, 1/3)."],
+    finalAnswer: "Maximum z = −29/3 at (8/3, 1/3)",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/4/2",
+  },
 ];

@@ -150,6 +150,7 @@ import { C12_MATHS_THREE_D_GEOMETRY_CBSE2 } from "./three-dimensional-geometry.c
 import { C12_MATHS_VECTORS_CBSE2 } from "./vectors.cbse2";
 
 
+
 // C12-BOARD-2023-S4C
 import { C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2023S4C } from "./relations-and-functions.board2023s4c";
 import { C12_MATHS_INVERSE_TRIG_BOARD2023S4C } from "./inverse-trigonometric-functions.board2023s4c";
@@ -158,6 +159,7 @@ import { C12_MATHS_DETERMINANTS_BOARD2023S4C } from "./determinants.board2023s4c
 import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_BOARD2023S4C } from "./continuity-and-differentiability.board2023s4c";
 import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2023S4C } from "./applications-of-derivatives.board2023s4c";
 import { C12_MATHS_INTEGRALS_BOARD2023S4C } from "./integrals.board2023s4c";
+import { C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2023S4C } from "./application-of-integrals.board2023s4c";
 import { C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2023S4C } from "./differential-equations.board2023s4c";
 import { C12_MATHS_VECTORS_BOARD2023S4C } from "./vectors.board2023s4c";
 import { C12_MATHS_THREE_D_GEOMETRY_BOARD2023S4C } from "./three-dimensional-geometry.board2023s4c";
@@ -290,6 +292,7 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_BOARD2023S4C,
   ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2023S4C,
   ...C12_MATHS_INTEGRALS_BOARD2023S4C,
+  ...C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2023S4C,
   ...C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2023S4C,
   ...C12_MATHS_VECTORS_BOARD2023S4C,
   ...C12_MATHS_THREE_D_GEOMETRY_BOARD2023S4C,

@@ -28,4 +28,12 @@ export const C12_MATHS_PROBABILITY_BOARD2023S4C: CanonicalQuestion[] = [
     finalAnswer: "(i) 0·35 (ii) ≈ 0·51 (exactly 0·5075) (iii)(b) ≈ 0·55 (exactly 16/29)",
     isCompetencyBased: true, pyqYear: "2023", pyqSet: "65/4/1",
   },
+  { id: "C12M-PYQ-2023-65-4-2-16", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "For two events A and B, if P(A) = 0·4, P(B) = 0·8 and P(B/A) = 0·6, then P(A ∪ B) is :",
+    options: ["0·24", "0·3", "0·48", "0·96"],
+    answer: "0·96",
+    solutionSteps: ["[1 mark] P(A ∩ B) = P(A)P(B/A) = 0·4 × 0·6 = 0·24, so P(A ∪ B) = 0·4 + 0·8 − 0·24 = 0·96. Correct option: (d)."],
+    finalAnswer: "(d) 0·96",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/4/2",
+  },
 ];

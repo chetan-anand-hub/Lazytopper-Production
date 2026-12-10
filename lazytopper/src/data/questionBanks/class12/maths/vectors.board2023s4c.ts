@@ -22,4 +22,11 @@ export const C12_MATHS_VECTORS_BOARD2023S4C: CanonicalQuestion[] = [
     finalAnswer: "(b) 0 ≤ θ ≤ π/2",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/4/1",
   },
+  { id: "C12M-PYQ-2023-65-4-2-25", classLevel: "12", subject: "Maths", topicKey: "c12-math-vectors", subtopic: "Scalar (dot) and vector (cross) products: definition, geometry, properties, applications", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If a⃗ = 4î − ĵ + k̂ and b⃗ = 2î − 2ĵ + k̂, then find a unit vector along the vector a⃗ × b⃗.",
+    answer: "(1/√41)(î − 2ĵ − 6k̂)",
+    solutionSteps: ["[1 mark] a⃗ × b⃗ = |î ĵ k̂; 4 −1 1; 2 −2 1| = î(−1 + 2) − ĵ(4 − 2) + k̂(−8 + 2) = î − 2ĵ − 6k̂.", "[0.5 mark] |a⃗ × b⃗| = √(1 + 4 + 36) = √41.", "[0.5 mark] Unit vector = (1/√41)(î − 2ĵ − 6k̂)."],
+    finalAnswer: "(1/√41)(î − 2ĵ − 6k̂)",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/4/2",
+  },
 ];
