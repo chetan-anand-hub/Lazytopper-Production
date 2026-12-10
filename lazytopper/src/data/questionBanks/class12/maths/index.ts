@@ -17,6 +17,8 @@ import { C12_MATHS_VECTORS_PYQ } from "./vectors.pyq";
 import { C12_MATHS_THREE_D_GEOMETRY_PYQ } from "./three-dimensional-geometry.pyq";
 import { C12_MATHS_LINEAR_PROGRAMMING_PYQ } from "./linear-programming.pyq";
 import { C12_MATHS_PROBABILITY_PYQ } from "./probability.pyq";
+// C12-NIGHT-NCERT-1
+import { C12_MATHS_NCERT_RELATIONS_AND_FUNCTIONS } from "./relations-and-functions.ncert";
 
 // C12-NIGHT-EXEMP-1 imports
 import { C12_MATHS_RELATIONS_AND_FUNCTIONS_EXEMPLAR } from "./relations-and-functions.exemplar";
@@ -51,4 +53,6 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_EXEMPLAR,
   ...C12_MATHS_INTEGRALS_EXEMPLAR,
   ...C12_MATHS_APPLICATION_OF_INTEGRALS_EXEMPLAR,
+  // C12-NIGHT-NCERT-1
+  ...C12_MATHS_NCERT_RELATIONS_AND_FUNCTIONS,
 ];
