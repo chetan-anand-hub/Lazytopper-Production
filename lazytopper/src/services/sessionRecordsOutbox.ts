@@ -23,7 +23,9 @@
 // chain. A re-send never overwrites a cloud copy that is NEWER than the queued one (the
 // re-send path in `sessionRecords.ts` reads `updatedAt` first).
 
-export type OutboxKind = "record" | "perQuestion";
+/** DURABLE-RESULTS-1 adds "paper": a Chapter Test / Full Mock paper snapshot saved at submit (paperSnapshotSync.ts), so
+ *  closing the tab right after submit can no longer leave the paper unsaved ([FU-FM-SUBMIT-SNAPSHOT-RACE]). */
+export type OutboxKind = "record" | "perQuestion" | "paper";
 
 export interface OutboxEntry {
   kind: OutboxKind;
@@ -86,7 +88,7 @@ export function readOutbox(uid: string): OutboxEntry[] {
     if (!Array.isArray(parsed)) return [];
     return parsed.filter(
       (e): e is OutboxEntry =>
-        !!e && (e.kind === "record" || e.kind === "perQuestion") && typeof e.id === "string" && typeof e.queuedAt === "string",
+        !!e && (e.kind === "record" || e.kind === "perQuestion" || e.kind === "paper") && typeof e.id === "string" && typeof e.queuedAt === "string",
     );
   } catch {
     return [];
@@ -143,6 +145,19 @@ function upsertEntry(uid: string, entry: OutboxEntry): boolean {
 
 function removeEntry(uid: string, kind: OutboxKind, id: string): void {
   writeOutbox(uid, readOutbox(uid).filter((e) => keyOf(e.kind, e.id) !== keyOf(kind, id)));
+}
+
+/** DURABLE-RESULTS-1: forget a queued write that is no longer wanted (a paper snapshot deleted after its paper was graded):
+ *  its live chain, if any, is ignored when it settles, and the entry never re-sends. */
+export function forgetOutboxEntry(uid: string, kind: OutboxKind, id: string): void {
+  const key = keyOf(kind, id);
+  inflight.delete(key);
+  failed.delete(key);
+  slow.delete(key);
+  quiet.delete(key);
+  unpersisted.delete(key);
+  removeEntry(uid, kind, id);
+  publish();
 }
 
 // ── status store (read by the UI via useSyncExternalStore) ───────────────────────────────
@@ -332,6 +347,7 @@ export async function drainOutbox(uid: string): Promise<void> {
   draining = true;
   try {
     const { resendOutboxEntry } = await import("./sessionRecords");
+    const paperSync = entries.some((e) => e.kind === "paper") ? await import("./paperSnapshotSync") : null;
     for (const entry of entries) {
       if (inflight.has(keyOf(entry.kind, entry.id))) continue;
       trackCloudWrite(
@@ -340,7 +356,8 @@ export async function drainOutbox(uid: string): Promise<void> {
         entry.id,
         entry.queuedAt,
         async (isCurrent) => {
-          const outcome: ResendOutcome = await resendOutboxEntry(uid, entry, isCurrent);
+          const outcome: ResendOutcome =
+            entry.kind === "paper" && paperSync ? await paperSync.resendPaperEntry(uid, entry, isCurrent) : await resendOutboxEntry(uid, entry, isCurrent);
           return outcome;
         },
         { body: entry.body, quiet: entry.quiet, gradedAt: entry.gradedAt },
@@ -375,9 +392,16 @@ export function startOutboxSync(uid: string): () => void {
   if (typeof window === "undefined" || !uid) return () => {};
   void drainOutbox(uid);
   const onOnline = () => void drainOutbox(uid);
+  // DURABLE-RESULTS-1: also when the tab is hidden or being left (a last try while the page still runs — the entry stays
+  // queued either way) and when it comes back to the front (a phone that slept with the tab open).
+  const onVisibility = () => void drainOutbox(uid);
   window.addEventListener("online", onOnline);
+  window.addEventListener("pagehide", onOnline);
+  if (typeof document !== "undefined") document.addEventListener("visibilitychange", onVisibility);
   return () => {
     window.removeEventListener("online", onOnline);
+    window.removeEventListener("pagehide", onOnline);
+    if (typeof document !== "undefined") document.removeEventListener("visibilitychange", onVisibility);
     resetOutboxSession();
   };
 }

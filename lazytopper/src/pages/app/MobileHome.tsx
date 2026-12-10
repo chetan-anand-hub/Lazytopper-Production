@@ -32,6 +32,7 @@ import { isBrandNewAccount } from "../../components/startHere/firstAction";
 import { CompanionHome } from "../../components/guide/companion/companion";
 import CbseBanner from "../../components/cbse/CbseBanner";
 import PendingPapersStrip from "../../components/home/PendingPapersStrip";
+import GradedWhileAwayNotice from "../../components/home/GradedWhileAwayNotice";
 import PendingBell from "../../components/home/PendingBell";
 import ShareWithParentsButton from "../../components/parentReport/ShareWithParentsButton";
 import { usePendingPapers } from "../../components/home/usePendingPapers";
@@ -624,6 +625,8 @@ export default function MobileHome() {
             in this same action slot. Still never more than two strips: pending + trial pushes the
             CBSE strip out for that visit (it renders nothing, so nothing is dismissed), and the
             phone nudge waits whenever either strip is up. */}
+        {/* DURABLE-RESULTS-1 — a paper graded while the student was away (renders nothing otherwise). */}
+        {isSignedIn ? <GradedWhileAwayNotice spaced /> : null}
         {showPending ? (
           <>
             <PendingPapersStrip papers={pendingPapers} spaced />
