@@ -37,4 +37,11 @@ export const C12_MATHS_INVERSE_TRIG_BOARD2026S12: CanonicalQuestion[] = [
     finalAnswer: "√3/2",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/1/3",
   },
+  { id: "C12M-PYQ-2026-65-2-1-34", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Find the domain of g(x) = cos⁻¹(x² − 1). Hence, find the value of x for which g(x) = π/3. Also, write the range of cos⁻¹ x other than its principal branch.",
+    answer: "Domain [−√2, √2]; x = ±√(3/2); another branch range e.g. [π, 2π]",
+    solutionSteps: ["[1 mark] The domain of cos⁻¹ is [−1, 1], so −1 ≤ x² − 1 ≤ 1.", "[1 mark] Thus 0 ≤ x² ≤ 2, and the domain of g is [−√2, √2].", "[1 mark] g(x) = π/3 gives x² − 1 = cos(π/3) = 1/2.", "[1 mark] x² = 3/2, so x = ±√(3/2).", "[1 mark] Another branch of cos⁻¹ x has range, for example, [−π, 0] or [π, 2π]."],
+    finalAnswer: "Domain [−√2, √2]; x = ±√(3/2); another branch range e.g. [π, 2π]",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/2/1",
+  },
 ];
