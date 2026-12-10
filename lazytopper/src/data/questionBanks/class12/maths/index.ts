@@ -122,10 +122,15 @@ import { C12_MATHS_APPLICATION_OF_INTEGRALS_CBSE2 } from "./application-of-integ
 import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_CBSE2 } from "./applications-of-derivatives.cbse2";
 import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_CBSE2 } from "./continuity-and-differentiability.cbse2";
 import { C12_MATHS_DETERMINANTS_CBSE2 } from "./determinants.cbse2";
+import { C12_MATHS_DIFFERENTIAL_EQUATIONS_CBSE2 } from "./differential-equations.cbse2";
 import { C12_MATHS_INTEGRALS_CBSE2 } from "./integrals.cbse2";
 import { C12_MATHS_INVERSE_TRIG_CBSE2 } from "./inverse-trigonometric-functions.cbse2";
+import { C12_MATHS_LINEAR_PROGRAMMING_CBSE2 } from "./linear-programming.cbse2";
 import { C12_MATHS_MATRICES_CBSE2 } from "./matrices.cbse2";
+import { C12_MATHS_PROBABILITY_CBSE2 } from "./probability.cbse2";
 import { C12_MATHS_RELATIONS_AND_FUNCTIONS_CBSE2 } from "./relations-and-functions.cbse2";
+import { C12_MATHS_THREE_D_GEOMETRY_CBSE2 } from "./three-dimensional-geometry.cbse2";
+import { C12_MATHS_VECTORS_CBSE2 } from "./vectors.cbse2";
 
 export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_PYQ,
@@ -219,8 +224,13 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_CBSE2,
   ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_CBSE2,
   ...C12_MATHS_DETERMINANTS_CBSE2,
+  ...C12_MATHS_DIFFERENTIAL_EQUATIONS_CBSE2,
   ...C12_MATHS_INTEGRALS_CBSE2,
   ...C12_MATHS_INVERSE_TRIG_CBSE2,
+  ...C12_MATHS_LINEAR_PROGRAMMING_CBSE2,
   ...C12_MATHS_MATRICES_CBSE2,
+  ...C12_MATHS_PROBABILITY_CBSE2,
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_CBSE2,
+  ...C12_MATHS_THREE_D_GEOMETRY_CBSE2,
+  ...C12_MATHS_VECTORS_CBSE2,
 ];

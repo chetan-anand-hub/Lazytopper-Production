@@ -1,0 +1,8 @@
+// Class 12 Maths — CBSE Competency-Based Items Booklet, Vol 2 (C12-CBSECB-2). Free-response items with CBSE's own scoring rubric; step marks follow the rubric's split.
+// Transcribed from the booklet's page images (200 dpi); answers re-solved independently. ncertRef deliberately unset.
+// Chapter: Three Dimensional Geometry
+import type { CanonicalQuestion } from "../../../predictionTypes";
+
+export const C12_MATHS_THREE_D_GEOMETRY_CBSE2: CanonicalQuestion[] = [
+  {"id": "C12M-CBSECB-57", "classLevel": "12", "subject": "Maths", "topicKey": "c12-math-three-dimensional-geometry", "subtopic": "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", "section": "D", "marks": 5, "format": "Long", "difficulty": "Hard", "bloomSkill": "Applying", "questionText": "The equation of line m is (x + 8)/2 = (5 − y)/3 = (z − 4)/5. A line segment PQ is to be drawn perpendicular to line m, such that line m bisects PQ. If P's coordinates are (−2, −7, 2), find the coordinates of point Q. Show your steps.", "answer": "Q = (−10, 11, 16)", "solutionSteps": ["[1 mark] Let O(x, y, z) be the point where PQ meets line m: (x + 8)/2 = (5 − y)/3 = (z − 4)/5 = λ, so x = 2λ − 8, y = 5 − 3λ, z = 5λ + 4.", "[0.5 mark] O and P both lie on line PQ.", "[1.5 marks] Direction ratios of PQ: (2λ − 8 + 2, 5 − 3λ + 7, 5λ + 4 − 2) = (2λ − 6, 12 − 3λ, 5λ + 2). Line m has direction ratios (2, −3, 5); as PQ ⊥ m: 2(2λ − 6) − 3(12 − 3λ) + 5(5λ + 2) = 0 ⇒ 38λ = 38 ⇒ λ = 1.", "[0.5 mark] The foot of the perpendicular from P to line m is O(−6, 2, 9).", "[1.5 marks] Let Q = (a, b, c). O is the midpoint of PQ: (−2 + a)/2 = −6, (−7 + b)/2 = 2, (2 + c)/2 = 9, so a = −10, b = 11, c = 16."], "finalAnswer": "Q = (−10, 11, 16)", "isCompetencyBased": true},
+];
