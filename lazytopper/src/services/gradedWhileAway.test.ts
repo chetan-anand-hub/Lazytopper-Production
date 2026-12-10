@@ -97,13 +97,15 @@ vi.mock("./worksheetGradeService", () => ({ recordWorksheetQuestion: feed("works
 
 import { saveFullMockPaperSnapshot, fetchFullMockPaperSnapshot, deleteFullMockPaperSnapshot } from "./fullMockPaperStore";
 import { __resetOutboxForTests, drainOutbox, readOutbox } from "./sessionRecordsOutbox";
-import { writeSessionPerQuestion, writeSessionRecord } from "./sessionRecords";
+import { withIntakeCarry, writeSessionPerQuestion, writeSessionRecord } from "./sessionRecords";
 import {
   __resetGradedWhileAwayForTests,
   awayNoticeLine,
   awayResultHref,
   getAwayNotices as getAwayNoticesFor,
   resumedPlanKey,
+  feedClaimed,
+  pageMiIntake,
   claimMiIntake,
   clearGradedWhileAway,
   noteGradeSaved,
@@ -409,5 +411,115 @@ describe("REVIEW N-b — a resumed page finds its plan key in the job store", ()
     expect(resumedPlanKey({ store: store("k".repeat(32)), paperKey: "p" })).toBeNull();
     expect(resumedPlanKey({ store: store(), paperKey: "p", resumeOnly: true })).toBeNull();
     expect(resumedPlanKey(undefined)).toBeNull();
+  });
+});
+
+describe("REVIEW L1 — a reader taken over after the lease writes and feeds NOTHING more", () => {
+  const REC = `sessionRecords/${UID}/records/FM-M-02`;
+  it("stall then takeover: each row is fed exactly once across the two readers", async () => {
+    h.store.set(REC, { ...serverRecord(), miIntake: "pending" });
+    const items = [{ n: 1 }, { n: 2 }, { n: 3 }];
+    const fedBy: string[] = [];
+    // PHONE claims and feeds row 0, then freezes inside row 1's feed (after marking it taken)
+    const a = await claimMiIntake(UID, "FM-M-02", "app-open", T);
+    if (a.state !== "won") throw new Error("phone should win");
+    let release!: () => void;
+    const frozen = new Promise<void>((r) => (release = r));
+    const phone = feedClaimed(UID, "FM-M-02", items, a.from, a.token, async (it) => {
+      if (it.n === 2) await frozen;
+      fedBy.push(`phone:${it.n}`);
+    }, () => true, () => T);
+    await flush();
+    expect(h.store.get(REC)?.miIntakeFed).toBe(2); // row 1 is TAKEN (progress before feed)
+    // LAPTOP, past the lease: takes over from row 2 with a NEW token and finishes
+    const b = await claimMiIntake(UID, "FM-M-02", "app-open", T + 60 * 60 * 1000);
+    expect(b).toMatchObject({ state: "won", from: 2 });
+    if (b.state !== "won") throw new Error("laptop should win");
+    // the laptop is still feeding row 2 (claimed, its token) when the phone wakes
+    let laptopGo!: () => void;
+    const laptopHeld = new Promise<void>((r) => (laptopGo = r));
+    const laptop = feedClaimed(UID, "FM-M-02", items, b.from, b.token, async (it) => {
+      await laptopHeld;
+      fedBy.push(`laptop:${it.n}`);
+    }, () => true, () => T + 60 * 60 * 1000);
+    await flush();
+    expect(h.store.get(REC)?.miIntake).toBe("claimed");
+    // the PHONE wakes: it finishes the row it had already taken, then its next write fails on the TOKEN — it stops
+    release();
+    await phone;
+    laptopGo();
+    await laptop;
+    expect(fedBy.sort()).toEqual(["laptop:3", "phone:1", "phone:2"]); // rows 1, 2, 3 — each once
+    expect(h.store.get(REC)?.miIntake).toBe("done");
+    expect(h.store.get(REC)?.miIntakeClaimId).toBe(b.token);
+  });
+
+  it("each progress write is a heartbeat: a LIVE reader is never taken over", async () => {
+    h.store.set(REC, { ...serverRecord(), miIntake: "pending" });
+    const a = await claimMiIntake(UID, "FM-M-02", "app-open", T);
+    if (a.state !== "won") throw new Error("should win");
+    // the reader is still feeding 20 minutes later (a slow phone): its progress write refreshes the claim
+    let gate!: () => void;
+    const slow = new Promise<void>((r) => (gate = r));
+    const run = feedClaimed(UID, "FM-M-02", [{ n: 1 }, { n: 2 }], a.from, a.token, async (it) => {
+      if (it.n === 2) await slow;
+    }, () => true, () => T + 20 * 60 * 1000);
+    await flush();
+    expect(h.store.get(REC)?.miIntakeClaimedAt).toBe(T + 20 * 60 * 1000);
+    // another device 25 min after the CLAIM (5 min after the heartbeat): inside the lease — lost
+    expect((await claimMiIntake(UID, "FM-M-02", "app-open", T + 25 * 60 * 1000)).state).toBe("lost");
+    gate();
+    await run;
+    expect(h.store.get(REC)?.miIntake).toBe("done");
+  });
+});
+
+describe("REVIEW C1/C2 — stored intake is carried only within the SAME grade", () => {
+  const rec = (over: Record<string, unknown>) => ({ ...serverRecord(), ...over }) as never;
+  it("C1: a new grade's save never carries an older grade's pending / done", () => {
+    const stored = { miIntake: "pending", miIntakeKey: "a".repeat(32), miIntakeFed: 0 } as never;
+    const newGrade = withIntakeCarry(rec({ miIntake: undefined, miIntakeKey: "b".repeat(32) }), stored);
+    expect(newGrade.miIntake).toBeUndefined();
+    expect(newGrade.miIntakeKey).toBe("b".repeat(32));
+    const oldDone = { miIntake: "done", miIntakeKey: "a".repeat(32), miIntakeFed: 2 } as never;
+    const newPending = withIntakeCarry(rec({ miIntake: "pending", miIntakeKey: "b".repeat(32) }), oldDone);
+    expect(newPending.miIntake).toBe("pending");
+    expect(newPending.miIntakeFed).toBeUndefined();
+  });
+  it("C1: the same grade's save carries the stored claim and progress; an unkeyed save (a mark, a reveal) carries too", () => {
+    const stored = { miIntake: "claimed", miIntakeKey: "a".repeat(32), miIntakeFed: 1, miIntakeClaimId: "t".repeat(32), miIntakeClaimedAt: 5 } as never;
+    const same = withIntakeCarry(rec({ miIntake: undefined, miIntakeKey: "a".repeat(32) }), stored);
+    expect(same).toMatchObject({ miIntake: "claimed", miIntakeFed: 1, miIntakeClaimId: "t".repeat(32) });
+    const { miIntake: _m, miIntakeKey: _k, ...unkeyed } = serverRecord();
+    void _m;
+    void _k;
+    expect(withIntakeCarry(unkeyed as never, stored)).toMatchObject({ miIntake: "claimed", miIntakeKey: "a".repeat(32) });
+  });
+  it("C2: a payload save of a NEW grade never carries the older grade's MI rows; the SAME grade's save keeps them", async () => {
+    const PAY = `sessionRecords/${UID}/perQuestion/fm:FM-M-02`;
+    h.store.set(PAY, { ...serverPayload(), miIntakeKey: "a".repeat(32) });
+    writeSessionPerQuestion(user, { ...serverPayload(), miIntake: undefined, miIntakeKey: "b".repeat(32) } as never);
+    await flush();
+    await flush();
+    expect((h.store.get(PAY) as { miIntake?: unknown }).miIntake).toBeUndefined();
+    h.store.set(PAY, { ...serverPayload(), miIntakeKey: "a".repeat(32) });
+    writeSessionPerQuestion(user, { ...serverPayload(), miIntake: undefined, miIntakeKey: "a".repeat(32) } as never);
+    await flush();
+    await flush();
+    expect((h.store.get(PAY) as { miIntake?: unknown }).miIntake).toBeTruthy();
+  });
+});
+
+describe("REVIEW C3 — a resumed job sent without a plan is the page's alone", () => {
+  it("no stored plan key on a resume → the legacy feed, no claim made", async () => {
+    h.store.set(`sessionRecords/${UID}/records/FM-M-02`, serverRecord()); // even a pending record of another grade is not touched
+    let legacy = 0;
+    const out = await pageMiIntake({
+      user, code: "FM-M-02", job: { store: {} as never, paperKey: "p", resumeOnly: true }, key: null, sentPlan: false,
+      items: [{ n: 1 }], feedOne: async () => undefined, legacyFeed: async () => { legacy += 1; },
+    });
+    expect(legacy).toBe(1);
+    expect(out.keepPending).toBe(false);
+    expect(h.store.get(`sessionRecords/${UID}/records/FM-M-02`)?.miIntake).toBe("pending");
   });
 });

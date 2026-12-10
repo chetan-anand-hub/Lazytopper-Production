@@ -158,6 +158,7 @@ test('DURABLE-RESULTS-1 · done → the record and its payload are in the studen
   const pay = h.fs.docs.get(PAYLOAD);
   assert.equal(pay.ref, 'ct:CT-M-RN-02');
   assert.deepEqual(pay.miIntake.items.map((i) => i.q.qNumber), [3, 4]);
+  assert.equal(pay.miIntakeKey, PLAN.key); // REVIEW C2: the payload names the grade its MI rows belong to
   // the job itself: done, the plan spent (never kept past the job's end)
   const job = h.fs.docs.get(ATTEMPT).job;
   assert.equal(job.state, 'done');
