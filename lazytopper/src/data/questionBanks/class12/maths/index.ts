@@ -1,8 +1,31 @@
 /**
- * Class 12 Maths question bank (C12-CURRICULUM-1: EMPTY, typed, ready for lane 3).
+ * Class 12 Maths question bank (C12-PYQ-BANK-1: chapter-wise board PYQs, set 65/1/1).
  * RULES: every row MUST set `classLevel: "12"`, `id` prefixed `C12M-`, `topicKey` a c12-math-* registry key.
  * NEVER spread this array into `canonicalQuestionBank` and never import it from a served code path.
  */
 import type { CanonicalQuestion } from "../../../predictionTypes";
+import { C12_MATHS_INVERSE_TRIG_PYQ } from "./inverse-trigonometric-functions.pyq";
+import { C12_MATHS_MATRICES_PYQ } from "./matrices.pyq";
+import { C12_MATHS_DETERMINANTS_PYQ } from "./determinants.pyq";
+import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_PYQ } from "./applications-of-derivatives.pyq";
+import { C12_MATHS_INTEGRALS_PYQ } from "./integrals.pyq";
+import { C12_MATHS_APPLICATION_OF_INTEGRALS_PYQ } from "./application-of-integrals.pyq";
+import { C12_MATHS_DIFFERENTIAL_EQUATIONS_PYQ } from "./differential-equations.pyq";
+import { C12_MATHS_VECTORS_PYQ } from "./vectors.pyq";
+import { C12_MATHS_THREE_D_GEOMETRY_PYQ } from "./three-dimensional-geometry.pyq";
+import { C12_MATHS_LINEAR_PROGRAMMING_PYQ } from "./linear-programming.pyq";
+import { C12_MATHS_PROBABILITY_PYQ } from "./probability.pyq";
 
-export const class12MathsBank: CanonicalQuestion[] = [];
+export const class12MathsBank: CanonicalQuestion[] = [
+  ...C12_MATHS_INVERSE_TRIG_PYQ,
+  ...C12_MATHS_MATRICES_PYQ,
+  ...C12_MATHS_DETERMINANTS_PYQ,
+  ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_PYQ,
+  ...C12_MATHS_INTEGRALS_PYQ,
+  ...C12_MATHS_APPLICATION_OF_INTEGRALS_PYQ,
+  ...C12_MATHS_DIFFERENTIAL_EQUATIONS_PYQ,
+  ...C12_MATHS_VECTORS_PYQ,
+  ...C12_MATHS_THREE_D_GEOMETRY_PYQ,
+  ...C12_MATHS_LINEAR_PROGRAMMING_PYQ,
+  ...C12_MATHS_PROBABILITY_PYQ,
+];
