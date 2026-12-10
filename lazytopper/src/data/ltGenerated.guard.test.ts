@@ -290,8 +290,6 @@ describe("GEN-THIN-1 · no rendered tag and no PYQ / Predicted / trend presence"
   };
   walk(SRC);
 
-  // C12-AUTHORED: Class 12 Maths LazyTopper-authored bank files (never served from canonicalQuestionBank) may carry the internal provenance fields, like .ltgen.ts.
-  const C12_AUTHORED = /^data\/questionBanks\/class12\/maths\/[a-z0-9-]+\.authored\.ts$/;
   it("only the data layer and the board-questions exclusion read the provenance fields (no component can render them)", () => {
     // C12-AUTHORED (11 Dec 2026): Class 12 Maths LazyTopper-authored banks (`*.authored.ts` under questionBanks/class12/maths/) are
     // data files that carry the internal provenance fields, exactly as the Class 10 `.ltgen.ts` files do. Nothing else is exempt.
@@ -312,7 +310,7 @@ describe("GEN-THIN-1 · no rendered tag and no PYQ / Predicted / trend presence"
     const cbqReaders = files
       .filter((f) => /competencyVerified/.test(readFileSync(f, "utf8")))
       .map((f) => relative(SRC, f).split("\\").join("/"))
-      .filter((f) => !f.endsWith(".ltgen.ts") && !C12_AUTHORED.test(f) && !ALLOWED.has(f) && !/^data\/(questionBanks|cbq)\//.test(f) && !/^lib\/cbq\//.test(f));
+      .filter((f) => !f.endsWith(".ltgen.ts") && !ALLOWED.has(f) && !/^data\/(questionBanks|cbq)\//.test(f) && !/^lib\/cbq\//.test(f));
     expect(cbqReaders).toEqual([]);
     // No .tsx file mentions them at all.
     expect(files.filter((f) => f.endsWith(".tsx") && /lt-generated|modelledOn|shapedFrom|questionProvenance/.test(readFileSync(f, "utf8")))).toEqual([]);
