@@ -27,6 +27,12 @@ import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_EXEMPLAR } from "./continuit
 import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_EXEMPLAR } from "./applications-of-derivatives.exemplar";
 import { C12_MATHS_INTEGRALS_EXEMPLAR } from "./integrals.exemplar";
 import { C12_MATHS_APPLICATION_OF_INTEGRALS_EXEMPLAR } from "./application-of-integrals.exemplar";
+// C12-NIGHT-EXEMP-2
+import { C12_MATHS_DIFFERENTIAL_EQUATIONS_EXEMPLAR2 } from "./differential-equations.exemplar2";
+import { C12_MATHS_VECTORS_EXEMPLAR2 } from "./vectors.exemplar2";
+import { C12_MATHS_THREE_D_GEOMETRY_EXEMPLAR2 } from "./three-dimensional-geometry.exemplar2";
+import { C12_MATHS_LINEAR_PROGRAMMING_EXEMPLAR2 } from "./linear-programming.exemplar2";
+import { C12_MATHS_PROBABILITY_EXEMPLAR2 } from "./probability.exemplar2";
 
 export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_PYQ,
@@ -51,4 +57,10 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_EXEMPLAR,
   ...C12_MATHS_INTEGRALS_EXEMPLAR,
   ...C12_MATHS_APPLICATION_OF_INTEGRALS_EXEMPLAR,
+  // C12-NIGHT-EXEMP-2
+  ...C12_MATHS_DIFFERENTIAL_EQUATIONS_EXEMPLAR2,
+  ...C12_MATHS_VECTORS_EXEMPLAR2,
+  ...C12_MATHS_THREE_D_GEOMETRY_EXEMPLAR2,
+  ...C12_MATHS_LINEAR_PROGRAMMING_EXEMPLAR2,
+  ...C12_MATHS_PROBABILITY_EXEMPLAR2,
 ];
