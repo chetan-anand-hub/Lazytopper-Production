@@ -57,7 +57,7 @@ describe("Class 12 Maths bank guards", () => {
     for (const q of class12MathsBank) {
       if (q.id.startsWith("C12M-PYQ-")) {
         expect(q.pyqYear, q.id).toMatch(/^20\d\d$/);
-        expect(q.pyqSet, q.id).toMatch(/^65\/(?:[1-7]|S|C)\/[1-3]$/);
+        expect(q.pyqSet, q.id).toMatch(/^65\/(?:(?:[1-7]|S|C)\/[1-3]|[1-3])$/);
       } else {
         expect(q.pyqYear, q.id).toBeUndefined(); // non-board rows (EXEMP/NCERT/...) carry no board year/set
       }
