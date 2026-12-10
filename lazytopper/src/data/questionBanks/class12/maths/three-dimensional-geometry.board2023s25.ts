@@ -1,0 +1,45 @@
+// Class 12 Maths — CBSE 2023 board-paper PYQs, series 2 and 5 (sets 65/2/1-3, 65/5/1-3), chapter: three-dimensional-geometry
+// C12-BOARD-2023-S25. Source: CBSE Class XII Mathematics (041) 2023 official question papers + marking schemes (cbseacademic.nic.in).
+// Transcribed from the 200-dpi page images (the papers have no text layer); answers and step marks checked against the marking scheme of the same set.
+// One row per distinct question across these six sets and the existing bank; the first set in which it appears keeps the id. ncertRef unset.
+import type { CanonicalQuestion } from "../../../predictionTypes";
+
+export const C12_MATHS_THREE_D_GEOMETRY_BOARD2023S25: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2023-65-2-1-11", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "Equation of a line passing through point (1, 1, 1) and parallel to z-axis is",
+    options: ["x/1 = y/1 = z/1", "(x − 1)/1 = (y − 1)/1 = (z − 1)/1", "x/0 = y/0 = (z − 1)/1", "(x − 1)/0 = (y − 1)/0 = (z − 1)/1"],
+    answer: "(x − 1)/0 = (y − 1)/0 = (z − 1)/1",
+    solutionSteps: ["[1 mark] A line parallel to the z-axis has direction ratios 0, 0, 1, so its equation through (1, 1, 1) is (x − 1)/0 = (y − 1)/0 = (z − 1)/1. Correct option: (d)."],
+    finalAnswer: "(d) (x − 1)/0 = (y − 1)/0 = (z − 1)/1",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/1",
+  },
+  { id: "C12M-PYQ-2023-65-2-1-20", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Direction cosines/ratios of a line joining two points", section: "A", marks: 1, format: "Assertion-Reasoning", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Assertion (A) : If a line makes angles α, β, γ with positive direction of the coordinate axes, then sin²α + sin²β + sin²γ = 2. Reason (R) : The sum of squares of the direction cosines of a line is 1.",
+    options: ["Both (A) and (R) are true and (R) is the correct explanation of (A).", "Both (A) and (R) are true, but (R) is not the correct explanation of (A).", "(A) is true, but (R) is false.", "(A) is false, but (R) is true."],
+    answer: "Both (A) and (R) are true and (R) is the correct explanation of (A).",
+    solutionSteps: ["[1 mark] cos²α + cos²β + cos²γ = 1 (R is true), so sin²α + sin²β + sin²γ = 3 − 1 = 2 (A is true) and (R) explains (A). Correct option: (a)."],
+    finalAnswer: "(a) Both (A) and (R) are true and (R) is the correct explanation of (A).",
+    isCompetencyBased: true, pyqYear: "2023", pyqSet: "65/2/1",
+  },
+  { id: "C12M-PYQ-2023-65-2-1-24", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Find the coordinates of points on line x/1 = (y − 1)/2 = (z + 1)/2 which are at a distance of √11 units from origin.",
+    answer: "(1, 3, 1) and (−1, −1, −3)",
+    solutionSteps: ["[1 mark] A general point on the line is P(k, 2k + 1, 2k − 1).", "[1 mark] OP² = 11 ⟹ k² + (2k + 1)² + (2k − 1)² = 11 ⟹ 9k² = 9 ⟹ k = ±1, giving the points (1, 3, 1) and (−1, −1, −3)."],
+    finalAnswer: "(1, 3, 1) and (−1, −1, −3)",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/1",
+  },
+  { id: "C12M-PYQ-2023-65-2-1-33a", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "D", marks: 5, format: "LA", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Find the equations of the diagonals of the parallelogram PQRS whose vertices are P(4, 2, −6), Q(5, −3, 1), R(12, 4, 5) and S(11, 9, −2). Use these equations to find the point of intersection of diagonals.",
+    answer: "PR: (x − 4)/8 = (y − 2)/2 = (z + 6)/11; QS: (x − 5)/6 = (y + 3)/12 = (z − 1)/(−3); intersection (8, 3, −1/2)",
+    solutionSteps: ["[1 mark] Diagonal PR: (x − 4)/8 = (y − 2)/2 = (z + 6)/11.", "[1 mark] Diagonal QS: (x − 5)/6 = (y + 3)/12 = (z − 1)/(−3).", "[1 mark] General points on PR and QS: (8k + 4, 2k + 2, 11k − 6) and (6t + 5, 12t − 3, −3t + 1).", "[1 mark] Equating the coordinates: 8k + 4 = 6t + 5, 2k + 2 = 12t − 3, 11k − 6 = −3t + 1.", "[1 mark] Solving, k = 1/2, t = 1/2, so the diagonals meet at (8, 3, −1/2)."],
+    finalAnswer: "PR: (x − 4)/8 = (y − 2)/2 = (z + 6)/11; QS: (x − 5)/6 = (y + 3)/12 = (z − 1)/(−3); intersection (8, 3, −1/2)",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/1",
+  },
+  { id: "C12M-PYQ-2023-65-2-1-33b", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "D", marks: 5, format: "LA", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "A line l passes through point (−1, 3, −2) and is perpendicular to both the lines x/1 = y/2 = z/3 and (x + 2)/(−3) = (y − 1)/2 = (z + 1)/5. Find the vector equation of the line l. Hence, obtain its distance from origin.",
+    answer: "r⃗ = (−î + 3ĵ − 2k̂) + λ(2î − 7ĵ + 4k̂); distance √5/√69",
+    solutionSteps: ["[1 mark] Let the direction ratios of l be a, b, c: a + 2b + 3c = 0 and −3a + 2b + 5c = 0.", "[1 mark] Solving, a : b : c = 4 : −14 : 8 = 2 : −7 : 4.", "[1 mark] Cartesian form: (x + 1)/2 = (y − 3)/(−7) = (z + 2)/4.", "[1 mark] Vector equation: r⃗ = (−î + 3ĵ − 2k̂) + λ(2î − 7ĵ + 4k̂).", "[1 mark] Distance from origin = |a⃗ × b⃗|/|b⃗| = |−2î + k̂|/|2î − 7ĵ + 4k̂| = √5/√69."],
+    finalAnswer: "r⃗ = (−î + 3ĵ − 2k̂) + λ(2î − 7ĵ + 4k̂); distance √5/√69",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/1",
+  },
+];

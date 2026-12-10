@@ -1,0 +1,46 @@
+// Class 12 Maths — CBSE 2023 board-paper PYQs, series 2 and 5 (sets 65/2/1-3, 65/5/1-3), chapter: continuity-and-differentiability
+// C12-BOARD-2023-S25. Source: CBSE Class XII Mathematics (041) 2023 official question papers + marking schemes (cbseacademic.nic.in).
+// Transcribed from the 200-dpi page images (the papers have no text layer); answers and step marks checked against the marking scheme of the same set.
+// One row per distinct question across these six sets and the existing bank; the first set in which it appears keeps the id. ncertRef unset.
+import type { CanonicalQuestion } from "../../../predictionTypes";
+
+export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_BOARD2023S25: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2023-65-2-1-5", classLevel: "12", subject: "Maths", topicKey: "c12-math-continuity-and-differentiability", subtopic: "Continuity, differentiability, chain rule, composite functions", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "If d/dx [f(x)] = ax + b and f(0) = 0, then f(x) is equal to",
+    options: ["a + b", "ax²/2 + bx", "ax²/2 + bx + c", "b"],
+    answer: "ax²/2 + bx",
+    solutionSteps: ["[1 mark] Integrating, f(x) = ax²/2 + bx + c; f(0) = 0 gives c = 0, so f(x) = ax²/2 + bx. Correct option: (b)."],
+    finalAnswer: "(b) ax²/2 + bx",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/1",
+  },
+  { id: "C12M-PYQ-2023-65-2-1-15", classLevel: "12", subject: "Maths", topicKey: "c12-math-continuity-and-differentiability", subtopic: "Continuity, differentiability, chain rule, composite functions", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "The function f(x) = x|x| is",
+    options: ["continuous and differentiable at x = 0.", "continuous but not differentiable at x = 0.", "differentiable but not continuous at x = 0.", "neither differentiable nor continuous at x = 0."],
+    answer: "continuous and differentiable at x = 0.",
+    solutionSteps: ["[1 mark] f(x) = x² for x ≥ 0 and −x² for x < 0. It is continuous at 0, and LHD = RHD = 0, so it is differentiable at 0. Correct option: (a)."],
+    finalAnswer: "(a) continuous and differentiable at x = 0.",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/1",
+  },
+  { id: "C12M-PYQ-2023-65-2-1-16", classLevel: "12", subject: "Maths", topicKey: "c12-math-continuity-and-differentiability", subtopic: "Derivatives of sin⁻¹ x, cos⁻¹ x, tan⁻¹ x; implicit functions", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If tan((x + y)/(x − y)) = k, then dy/dx is equal to",
+    options: ["−y/x", "y/x", "sec²(y/x)", "−sec²(y/x)"],
+    answer: "y/x",
+    solutionSteps: ["[1 mark] (x + y)/(x − y) = tan⁻¹k = c (a constant), so x + y = c(x − y), i.e. y(1 + c) = x(c − 1). Hence dy/dx = (c − 1)/(c + 1) = y/x. Correct option: (b)."],
+    finalAnswer: "(b) y/x",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/1",
+  },
+  { id: "C12M-PYQ-2023-65-2-1-25a", classLevel: "12", subject: "Maths", topicKey: "c12-math-continuity-and-differentiability", subtopic: "Exponential/log functions, logarithmic differentiation, parametric forms, second-order derivatives", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If y = √(ax + b), prove that y(d²y/dx²) + (dy/dx)² = 0.",
+    answer: "Proved",
+    solutionSteps: ["[1 mark] y² = ax + b; differentiating, 2y dy/dx = a.", "[1 mark] Differentiating again, 2y d²y/dx² + 2(dy/dx)² = 0, i.e. y d²y/dx² + (dy/dx)² = 0."],
+    finalAnswer: "Proved",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/1",
+  },
+  { id: "C12M-PYQ-2023-65-2-1-25b", classLevel: "12", subject: "Maths", topicKey: "c12-math-continuity-and-differentiability", subtopic: "Continuity, differentiability, chain rule, composite functions", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If f(x) = ax + b for 0 < x ≤ 1 and f(x) = 2x² − x for 1 < x < 2 is a differentiable function in (0, 2), then find the values of a and b.",
+    answer: "a = 3, b = −2",
+    solutionSteps: ["[1 mark] f is differentiable, hence continuous, at x = 1: a + b = 2(1) − 1 = 1.", "[1 mark] Equating the left and right derivatives at x = 1: a = 4(1) − 1 = 3, so b = 1 − a = −2."],
+    finalAnswer: "a = 3, b = −2",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/1",
+  },
+];
