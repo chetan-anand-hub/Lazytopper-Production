@@ -290,6 +290,8 @@ describe("GEN-THIN-1 · no rendered tag and no PYQ / Predicted / trend presence"
   };
   walk(SRC);
 
+  // C12-AUTHORED: Class 12 Maths LazyTopper-authored bank files (never served from canonicalQuestionBank) may carry the internal provenance fields, like .ltgen.ts.
+  const C12_AUTHORED = /^data\/questionBanks\/class12\/maths\/[a-z0-9-]+\.authored\.ts$/;
   it("only the data layer and the board-questions exclusion read the provenance fields (no component can render them)", () => {
     const ALLOWED = new Set([
       "data/predictionTypes.ts",
@@ -299,7 +301,7 @@ describe("GEN-THIN-1 · no rendered tag and no PYQ / Predicted / trend presence"
     const readers = files
       .filter((f) => /lt-generated|modelledOn|LT_GENERATED_QUESTION_IDS|shapedFrom|questionProvenance/.test(readFileSync(f, "utf8")))
       .map((f) => relative(SRC, f).split("\\").join("/"))
-      .filter((f) => !f.endsWith(".ltgen.ts") && !ALLOWED.has(f));
+      .filter((f) => !f.endsWith(".ltgen.ts") && !C12_AUTHORED.test(f) && !ALLOWED.has(f));
     expect(readers).toEqual([]);
     // CBQ-1 (owner, 2026-10-07): `competencyVerified` is no longer internal provenance — it is THE
     // CBQ flag, set on bank rows (generated and official) and read ONLY through the CBQ
@@ -307,7 +309,7 @@ describe("GEN-THIN-1 · no rendered tag and no PYQ / Predicted / trend presence"
     const cbqReaders = files
       .filter((f) => /competencyVerified/.test(readFileSync(f, "utf8")))
       .map((f) => relative(SRC, f).split("\\").join("/"))
-      .filter((f) => !f.endsWith(".ltgen.ts") && !ALLOWED.has(f) && !/^data\/(questionBanks|cbq)\//.test(f) && !/^lib\/cbq\//.test(f));
+      .filter((f) => !f.endsWith(".ltgen.ts") && !C12_AUTHORED.test(f) && !ALLOWED.has(f) && !/^data\/(questionBanks|cbq)\//.test(f) && !/^lib\/cbq\//.test(f));
     expect(cbqReaders).toEqual([]);
     // No .tsx file mentions them at all.
     expect(files.filter((f) => f.endsWith(".tsx") && /lt-generated|modelledOn|shapedFrom|questionProvenance/.test(readFileSync(f, "utf8")))).toEqual([]);
