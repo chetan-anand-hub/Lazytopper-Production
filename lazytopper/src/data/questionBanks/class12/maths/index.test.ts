@@ -50,9 +50,19 @@ const good = (o: Partial<CanonicalQuestion> = {}): CanonicalQuestion => ({
 });
 
 describe("Class 12 Maths bank guards", () => {
-  it("the bank is empty in this lane and passes every guard", () => {
-    expect(class12MathsBank).toEqual([]);
+  it("the bank passes every guard", () => {
     expect(checkC12Rows(class12MathsBank)).toEqual([]);
+  });
+  it("PYQ rows carry year + set and MCQ/AR rows have 4 options with the answer among them", () => {
+    for (const q of class12MathsBank) {
+      expect(q.pyqYear, q.id).toMatch(/^20\d\d$/);
+      expect(q.pyqSet, q.id).toBe("65/1/1");
+      expect(q.ncertRef, q.id).toBeUndefined();
+      if (q.section === "A") {
+        expect(q.options, q.id).toHaveLength(4);
+        expect(q.options, q.id).toContain(q.answer);
+      }
+    }
   });
   it("canonicalQuestionBank has ZERO rows with classLevel set (isolation)", () => {
     expect(canonicalQuestionBank.filter((q) => q.classLevel !== undefined).map((q) => q.id)).toEqual([]);
