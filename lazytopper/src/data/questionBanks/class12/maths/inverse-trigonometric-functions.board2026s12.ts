@@ -51,4 +51,11 @@ export const C12_MATHS_INVERSE_TRIG_BOARD2026S12: CanonicalQuestion[] = [
     finalAnswer: "Domain [−1, 1]; x = ±1/2; range [−π/2, 3π/2]",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/2/2",
   },
+  { id: "C12M-PYQ-2026-65-2-3-33", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Find the domain of q(x) = cos⁻¹(4x² − 3). Hence, find the value of x for which q(x) = 0. Also, write the range of 3q(x) − π.",
+    answer: "Domain [−1, −1/√2] ∪ [1/√2, 1]; x = ±1; range [−π, 2π]",
+    solutionSteps: ["[1 mark] The domain of cos⁻¹ is [−1, 1], so −1 ≤ 4x² − 3 ≤ 1.", "[1 mark] This gives 1/2 ≤ x² ≤ 1, so the domain of q is [−1, −1/√2] ∪ [1/√2, 1].", "[1 mark] q(x) = 0 gives 4x² − 3 = cos 0 = 1.", "[1 mark] x² = 1, so x = 1 or −1.", "[1 mark] The range of q is [0, π], so 0 ≤ 3q(x) ≤ 3π and −π ≤ 3q(x) − π ≤ 2π; the required range is [−π, 2π]."],
+    finalAnswer: "Domain [−1, −1/√2] ∪ [1/√2, 1]; x = ±1; range [−π, 2π]",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/2/3",
+  },
 ];

@@ -37,4 +37,12 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2026S12: CanonicalQuestion[]
     finalAnswer: "(d) Symmetric only",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/2/2",
   },
+  { id: "C12M-PYQ-2026-65-2-3-5", classLevel: "12", subject: "Maths", topicKey: "c12-math-relations-and-functions", subtopic: "Types of relations: reflexive, symmetric, transitive, equivalence", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "A relation R on set A = {1, 2, 3} is defined as R = {(1, 3), (3, 3), (1, 1), (2, 2), (3, 1)}. Then R is",
+    options: ["only reflexive and symmetric", "reflexive only", "only reflexive and transitive", "reflexive, symmetric and transitive"],
+    answer: "reflexive, symmetric and transitive",
+    solutionSteps: ["[1 mark] (1, 1), (2, 2), (3, 3) are in R, so R is reflexive. (1, 3) and (3, 1) are both in R, so R is symmetric. (1, 3), (3, 1) give (1, 1) and (3, 1), (1, 3) give (3, 3), both in R, and the other pairs check easily, so R is transitive. Correct option: (d)."],
+    finalAnswer: "(d) reflexive, symmetric and transitive",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/2/3",
+  },
 ];

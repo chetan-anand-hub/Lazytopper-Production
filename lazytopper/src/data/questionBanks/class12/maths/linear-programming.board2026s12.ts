@@ -38,4 +38,11 @@ export const C12_MATHS_LINEAR_PROGRAMMING_BOARD2026S12: CanonicalQuestion[] = [
     finalAnswer: "Maximum Z = 1,68,000 at x = 12, y = 6",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/2/2",
   },
+  { id: "C12M-PYQ-2026-65-2-3-31", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Solve the following linear programming problem graphically : Maximize Z = 4500x + 5000y subject to constraints x + y ≤ 250, 25x + 40y ≤ 7000, x ≥ 0, y ≥ 0.",
+    answer: "Maximum Z = 11,50,000 at x = 200, y = 50",
+    solutionSteps: ["[1.5 marks] Draw x + y = 250 and 25x + 40y = 7000 and shade the feasible region, with corner points O(0, 0), A(250, 0), B(200, 50), C(0, 175).", "[1 mark] Z at O = 0, at A = 11,25,000, at B = 11,50,000, at C = 8,75,000.", "[0.5 mark] The maximum value of Z is 11,50,000 at x = 200, y = 50."],
+    finalAnswer: "Maximum Z = 11,50,000 at x = 200, y = 50",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/2/3",
+  },
 ];

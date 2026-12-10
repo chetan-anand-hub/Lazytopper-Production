@@ -89,4 +89,12 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2026S12: CanonicalQuestion[] 
     finalAnswer: "(c) x = ky",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/2/2",
   },
+  { id: "C12M-PYQ-2026-65-2-3-15", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Variables separable; homogeneous first order first degree", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The general solution of the differential equation x² dy + y² dx = 0 is",
+    options: ["x³ + y³ = k", "1/y − 1/x = k", "1/y + 1/x = k", "log y² + log x² = k"],
+    answer: "1/y + 1/x = k",
+    solutionSteps: ["[1 mark] Separating variables, dy/y² + dx/x² = 0. Integrating, −1/y − 1/x = c, i.e. 1/x + 1/y = k. Correct option: (c)."],
+    finalAnswer: "(c) 1/y + 1/x = k",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/2/3",
+  },
 ];

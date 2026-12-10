@@ -79,4 +79,12 @@ export const C12_MATHS_MATRICES_BOARD2026S12: CanonicalQuestion[] = [
     finalAnswer: "(c) 0",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/2/2",
   },
+  { id: "C12M-PYQ-2026-65-2-3-8", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Concept, notation, order, equality, types, zero/identity, transpose, symmetric and skew-symmetric", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If A = [[tan x, cot x], [−cot x, tan x]] and A + A′ = 2I, then value of x ∈ [0, π/2] is",
+    options: ["0", "π/3", "π/4", "π/2"],
+    answer: "π/4",
+    solutionSteps: ["[1 mark] A + A′ = [[2 tan x, 0], [0, 2 tan x]] = 2I gives tan x = 1, so x = π/4. Correct option: (c)."],
+    finalAnswer: "(c) π/4",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/2/3",
+  },
 ];
