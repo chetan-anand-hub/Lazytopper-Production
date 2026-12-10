@@ -261,4 +261,11 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_SQP: CanonicalQuestion[]
     finalAnswer: "−3√3 b/a²",
     isCompetencyBased: false,
   },
+  { id: "C12M-SQP-2019-20-22", classLevel: "12", subject: "Maths", topicKey: "c12-math-continuity-and-differentiability", subtopic: "Exponential/log functions, logarithmic differentiation, parametric forms, second-order derivatives", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If y = ae^(2x) + be^(−x), then show that d²y/dx² − dy/dx − 2y = 0.",
+    answer: "d²y/dx² − dy/dx − 2y = 0",
+    solutionSteps: ["[1 mark] dy/dx = 2ae^(2x) − be^(−x) and d²y/dx² = 4ae^(2x) + be^(−x).", "[1 mark] d²y/dx² − dy/dx − 2y = (4ae^(2x) + be^(−x)) − (2ae^(2x) − be^(−x)) − 2(ae^(2x) + be^(−x)) = 0."],
+    finalAnswer: "d²y/dx² − dy/dx − 2y = 0",
+    isCompetencyBased: false,
+  },
 ];

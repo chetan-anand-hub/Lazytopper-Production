@@ -176,4 +176,12 @@ export const C12_MATHS_LINEAR_PROGRAMMING_SQP: CanonicalQuestion[] = [
     requiresDiagram: true, diagramDescription: "Shaded feasible region in the first quadrant with corner points O(0, 0), A(0, 8), B(4, 10), C(6, 8), D(6, 5) and E(4, 0).",
     isCompetencyBased: true,
   },
+  { id: "C12M-SQP-2019-20-5", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "The point which does not lie in the half plane 2x + 3y − 12 ≤ 0 is:",
+    options: ["(1, 2)", "(2, 1)", "(2, 3)", "(−3, 2)"],
+    answer: "(2, 3)",
+    solutionSteps: ["[1 mark] At (2, 3), 2(2) + 3(3) − 12 = 1 > 0, so it does not satisfy the inequality; the other points give values ≤ 0. Correct option: (C)."],
+    finalAnswer: "(C) (2, 3)",
+    isCompetencyBased: false,
+  },
 ];

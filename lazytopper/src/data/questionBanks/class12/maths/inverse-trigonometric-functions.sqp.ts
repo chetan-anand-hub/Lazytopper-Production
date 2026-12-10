@@ -146,4 +146,11 @@ export const C12_MATHS_INVERSE_TRIG_SQP: CanonicalQuestion[] = [
     finalAnswer: "π/4 + x/2",
     isCompetencyBased: false,
   },
+  { id: "C12M-SQP-2019-20-21a", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Express sin⁻¹((sin x + cos x)/√2), where −π/4 < x < π/4, in the simplest form.",
+    answer: "x + π/4",
+    solutionSteps: ["[1 mark] (sin x + cos x)/√2 = sin x cos(π/4) + cos x sin(π/4) = sin(x + π/4).", "[1 mark] For −π/4 < x < π/4, x + π/4 ∈ (0, π/2), a principal value, so sin⁻¹[sin(x + π/4)] = x + π/4."],
+    finalAnswer: "x + π/4",
+    isCompetencyBased: false,
+  },
 ];

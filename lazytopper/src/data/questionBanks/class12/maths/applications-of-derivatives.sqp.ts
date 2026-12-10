@@ -324,4 +324,11 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_SQP: CanonicalQuestion[] = [
     finalAnswer: "(a) strictly increasing in (π/3, π/2) (b) strictly decreasing in (0, π/3)",
     isCompetencyBased: false,
   },
+  { id: "C12M-SQP-2019-20-23", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Rate of change of quantities", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "A particle moves along the curve x² = 2y. At what point, ordinate increases at the same rate as abscissa increases?",
+    answer: "(1, 1/2)",
+    solutionSteps: ["[1 mark] Differentiating x² = 2y with respect to t: 2x dx/dt = 2 dy/dt; the ordinate increases at the same rate as the abscissa when dy/dt = dx/dt, so 2x = 2, i.e. x = 1.", "[1 mark] From x² = 2y, y = 1/2, so the point is (1, 1/2)."],
+    finalAnswer: "(1, 1/2)",
+    isCompetencyBased: true,
+  },
 ];

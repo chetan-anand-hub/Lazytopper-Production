@@ -146,4 +146,11 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_SQP: CanonicalQuestion[] = [
     finalAnswer: "R is reflexive, symmetric and transitive; [0] = {…, −4, −2, 0, 2, 4, …}",
     isCompetencyBased: false,
   },
+  { id: "C12M-SQP-2019-20-21b", classLevel: "12", subject: "Maths", topicKey: "c12-math-relations-and-functions", subtopic: "Types of relations: reflexive, symmetric, transitive, equivalence", section: "B", marks: 2, format: "VSA", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "Let R be the relation in the set Z of integers given by R = {(a, b) : 2 divides a − b}. Show that the relation R is transitive. Write the equivalence class [0].",
+    answer: "R is transitive; [0] = {0, ±2, ±4, ±6, …}",
+    solutionSteps: ["[1 mark] Let 2 divide a − b and 2 divide b − c. Then 2 divides (a − b) + (b − c) = a − c, so (a, b), (b, c) ∈ R ⟹ (a, c) ∈ R: R is transitive.", "[1 mark] [0] = {x ∈ Z : 2 divides x − 0} = {0, ±2, ±4, ±6, …}, the set of even integers."],
+    finalAnswer: "R is transitive; [0] = {0, ±2, ±4, ±6, …}",
+    isCompetencyBased: false,
+  },
 ];

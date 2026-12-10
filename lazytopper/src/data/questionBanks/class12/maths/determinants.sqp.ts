@@ -199,4 +199,12 @@ export const C12_MATHS_DETERMINANTS_SQP: CanonicalQuestion[] = [
     finalAnswer: "AB = 6I; x = 2, y = −1, z = 4",
     isCompetencyBased: false,
   },
+  { id: "C12M-SQP-2019-20-1", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Adjoint and inverse", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "If A is any square matrix of order 3 × 3 such that |A| = 3, then the value of |adj A| is:",
+    options: ["3", "1/3", "9", "27"],
+    answer: "9",
+    solutionSteps: ["[1 mark] |adj A| = |A|ⁿ⁻¹ = 3² = 9 for n = 3. Correct option: (C)."],
+    finalAnswer: "(C) 9",
+    isCompetencyBased: false,
+  },
 ];
