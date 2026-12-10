@@ -63,7 +63,8 @@ describe("Class 12 Maths bank guards", () => {
       }
       expect(q.ncertRef, q.id).toBeUndefined();
       if (q.section === "A") {
-        expect(q.options, q.id).toHaveLength(4);
+        const isTrueFalse = q.options?.length === 2 && q.options[0] === "True" && q.options[1] === "False";
+        expect(q.options, q.id).toHaveLength(isTrueFalse ? 2 : 4);
         expect(q.options, q.id).toContain(q.answer);
       }
     }

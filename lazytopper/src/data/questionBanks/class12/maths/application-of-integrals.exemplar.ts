@@ -1,8 +1,8 @@
 // Class 12 Maths — NCERT Exemplar (Class XII Mathematics) exercise questions, chapter 8: Application of Integrals
 // Source: NCERT Exemplar Problems, Class XII Mathematics, Chapter 8 (leep208.pdf); answers from the book's Answers section (leep216.pdf).
 // Transcribed from the page IMAGES; MCQ/blank/True-False answers are the official Exemplar answers; short/long working written
-// against the official answer. Fill-in-the-blank and True/False items are 2-mark VSA rows with a justification (section A is
-// MCQ/AR-only per the Class 12 guards). Items on banned sub-topics or without a confirmable official answer are dropped (see PR).
+// against the official answer. True/False items and short-value fill-ins are 1-mark section A MCQs (True/False has exactly 2 options; fill-ins have 3 written
+// distractors); fill-ins that need real working stay 2-mark section B VSA rows. Items on banned sub-topics or without a confirmable official answer are dropped (see PR).
 // NOTATION (C12-PYQ-BANK-1): plain Unicode; fractions a/b; matrices [[r1c1, r1c2], [r2c1, r2c2]]; det[[…]]; |x|; ∫_{a}^{b} f(x) dx.
 // ncertRef and pyqYear/pyqSet are deliberately unset (not board rows).
 import type { CanonicalQuestion } from "../../../predictionTypes";

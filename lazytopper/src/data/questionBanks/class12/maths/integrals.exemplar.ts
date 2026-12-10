@@ -1,8 +1,8 @@
 // Class 12 Maths — NCERT Exemplar (Class XII Mathematics) exercise questions, chapter 7: Integrals
 // Source: NCERT Exemplar Problems, Class XII Mathematics, Chapter 7 (leep207.pdf); answers from the book's Answers section (leep216.pdf).
 // Transcribed from the page IMAGES; MCQ/blank/True-False answers are the official Exemplar answers; short/long working written
-// against the official answer. Fill-in-the-blank and True/False items are 2-mark VSA rows with a justification (section A is
-// MCQ/AR-only per the Class 12 guards). Items on banned sub-topics or without a confirmable official answer are dropped (see PR).
+// against the official answer. True/False items and short-value fill-ins are 1-mark section A MCQs (True/False has exactly 2 options; fill-ins have 3 written
+// distractors); fill-ins that need real working stay 2-mark section B VSA rows. Items on banned sub-topics or without a confirmable official answer are dropped (see PR).
 // NOTATION (C12-PYQ-BANK-1): plain Unicode; fractions a/b; matrices [[r1c1, r1c2], [r2c1, r2c2]]; det[[…]]; |x|; ∫_{a}^{b} f(x) dx.
 // ncertRef and pyqYear/pyqSet are deliberately unset (not board rows).
 import type { CanonicalQuestion } from "../../../predictionTypes";
@@ -221,25 +221,28 @@ export const C12_MATHS_INTEGRALS_EXEMPLAR: CanonicalQuestion[] = [
     finalAnswer: "(d) 2(√2 − 1)",
     isCompetencyBased: false,
   },
-  { id: "C12M-EXEMP-7-59", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Fundamental Theorem of Calculus (without proof); properties and evaluation of definite integrals", section: "B", marks: 2, format: "VSA", difficulty: "Easy", bloomSkill: "Applying",
+  { id: "C12M-EXEMP-7-59", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Fundamental Theorem of Calculus (without proof); properties and evaluation of definite integrals", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
     questionText: "Fill in the blank: ∫₀^(π/2) cos x · e^(sin x) dx = ______.",
+    options: ["e","e + 1","1 − e","e − 1"],
     answer: "e − 1",
-    solutionSteps: ["[1 mark] Put t = sin x, dt = cos x dx; limits 0 to 1: ∫₀¹ eᵗ dt.","[1 mark] = e − 1."],
-    finalAnswer: "e − 1",
+    solutionSteps: ["[1 mark] Put t = sin x, dt = cos x dx; limits 0 to 1: ∫₀¹ eᵗ dt. = e − 1."],
+    finalAnswer: "(d) e − 1",
     isCompetencyBased: false,
   },
-  { id: "C12M-EXEMP-7-60", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Integration by substitution, partial fractions, by parts", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Analysing",
+  { id: "C12M-EXEMP-7-60", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Integration by substitution, partial fractions, by parts", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Analysing",
     questionText: "Fill in the blank: ∫ ((x + 3)/(x + 4)²) eˣ dx = ______.",
+    options: ["eˣ/(x + 4) + C","eˣ/(x + 4)² + C","eˣ(x + 3)/(x + 4) + C","−eˣ/(x + 4) + C"],
     answer: "eˣ/(x + 4) + C",
-    solutionSteps: ["[1 mark] (x + 3)/(x + 4)² = 1/(x + 4) − 1/(x + 4)², which is f(x) + f′(x) for f(x) = 1/(x + 4).","[1 mark] By ∫ eˣ (f + f′) dx = eˣ f(x) + C, the integral is eˣ/(x + 4) + C."],
-    finalAnswer: "eˣ/(x + 4) + C",
+    solutionSteps: ["[1 mark] (x + 3)/(x + 4)² = 1/(x + 4) − 1/(x + 4)², which is f(x) + f′(x) for f(x) = 1/(x + 4). By ∫ eˣ (f + f′) dx = eˣ f(x) + C, the integral is eˣ/(x + 4) + C."],
+    finalAnswer: "(a) eˣ/(x + 4) + C",
     isCompetencyBased: false,
   },
-  { id: "C12M-EXEMP-7-61", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Fundamental Theorem of Calculus (without proof); properties and evaluation of definite integrals", section: "B", marks: 2, format: "VSA", difficulty: "Easy", bloomSkill: "Applying",
+  { id: "C12M-EXEMP-7-61", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Fundamental Theorem of Calculus (without proof); properties and evaluation of definite integrals", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
     questionText: "Fill in the blank: if ∫₀^a dx/(1 + 4x²) = π/8, then a = ______.",
+    options: ["1/4","1/2","1","2"],
     answer: "1/2",
-    solutionSteps: ["[1 mark] ∫₀^a dx/(1 + 4x²) = (1/2) tan⁻¹(2a).","[1 mark] (1/2) tan⁻¹(2a) = π/8 gives tan⁻¹(2a) = π/4, so 2a = 1 and a = 1/2."],
-    finalAnswer: "1/2",
+    solutionSteps: ["[1 mark] ∫₀^a dx/(1 + 4x²) = (1/2) tan⁻¹(2a). (1/2) tan⁻¹(2a) = π/8 gives tan⁻¹(2a) = π/4, so 2a = 1 and a = 1/2."],
+    finalAnswer: "(b) 1/2",
     isCompetencyBased: false,
   },
   { id: "C12M-EXEMP-7-62", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Integration by substitution, partial fractions, by parts", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Analysing",
@@ -249,11 +252,12 @@ export const C12_MATHS_INTEGRALS_EXEMPLAR: CanonicalQuestion[] = [
     finalAnswer: "−(1/(2√3)) tan⁻¹(2cos x/√3) + C",
     isCompetencyBased: false,
   },
-  { id: "C12M-EXEMP-7-63", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Fundamental Theorem of Calculus (without proof); properties and evaluation of definite integrals", section: "B", marks: 2, format: "VSA", difficulty: "Easy", bloomSkill: "Applying",
+  { id: "C12M-EXEMP-7-63", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Fundamental Theorem of Calculus (without proof); properties and evaluation of definite integrals", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
     questionText: "Fill in the blank: the value of ∫₋π^π sin³x cos²x dx is ______.",
+    options: ["1","π","4/15","0"],
     answer: "0",
-    solutionSteps: ["[1 mark] f(x) = sin³x cos²x satisfies f(−x) = −f(x), so f is an odd function.","[1 mark] For an odd function ∫₋ₐᵃ f(x) dx = 0, so the value is 0."],
-    finalAnswer: "0",
+    solutionSteps: ["[1 mark] f(x) = sin³x cos²x satisfies f(−x) = −f(x), so f is an odd function. For an odd function ∫₋ₐᵃ f(x) dx = 0, so the value is 0."],
+    finalAnswer: "(d) 0",
     isCompetencyBased: false,
   },
 ];

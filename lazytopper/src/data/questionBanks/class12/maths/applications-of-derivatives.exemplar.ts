@@ -1,8 +1,8 @@
 // Class 12 Maths — NCERT Exemplar (Class XII Mathematics) exercise questions, chapter 6: Application of Derivatives
 // Source: NCERT Exemplar Problems, Class XII Mathematics, Chapter 6 (leep206.pdf); answers from the book's Answers section (leep216.pdf).
 // Transcribed from the page IMAGES; MCQ/blank/True-False answers are the official Exemplar answers; short/long working written
-// against the official answer. Fill-in-the-blank and True/False items are 2-mark VSA rows with a justification (section A is
-// MCQ/AR-only per the Class 12 guards). Items on banned sub-topics or without a confirmable official answer are dropped (see PR).
+// against the official answer. True/False items and short-value fill-ins are 1-mark section A MCQs (True/False has exactly 2 options; fill-ins have 3 written
+// distractors); fill-ins that need real working stay 2-mark section B VSA rows. Items on banned sub-topics or without a confirmable official answer are dropped (see PR).
 // NOTATION (C12-PYQ-BANK-1): plain Unicode; fractions a/b; matrices [[r1c1, r1c2], [r2c1, r2c2]]; det[[…]]; |x|; ∫_{a}^{b} f(x) dx.
 // ncertRef and pyqYear/pyqSet are deliberately unset (not board rows).
 import type { CanonicalQuestion } from "../../../predictionTypes";
@@ -282,18 +282,20 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_EXEMPLAR: CanonicalQuestion[]
     finalAnswer: "(c) e^(1/e)",
     isCompetencyBased: false,
   },
-  { id: "C12M-EXEMP-6-63", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Increasing/decreasing functions", section: "B", marks: 2, format: "VSA", difficulty: "Hard", bloomSkill: "Analysing",
+  { id: "C12M-EXEMP-6-63", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Increasing/decreasing functions", section: "A", marks: 1, format: "MCQ", difficulty: "Hard", bloomSkill: "Analysing",
     questionText: "The function f(x) = (2x² − 1)/x⁴, x > 0, decreases in the interval ______.",
+    options: ["(0, 1)","(0, ∞)","(−∞, 1)","(1, ∞)"],
     answer: "(1, ∞)",
-    solutionSteps: ["[1 mark] f′(x) = [4x·x⁴ − 4x³(2x² − 1)]/x⁸ = 4(1 − x²)/x⁵.","[1 mark] For x > 0, f′(x) < 0 exactly when x > 1, so f decreases in (1, ∞)."],
-    finalAnswer: "(1, ∞)",
+    solutionSteps: ["[1 mark] f′(x) = [4x·x⁴ − 4x³(2x² − 1)]/x⁸ = 4(1 − x²)/x⁵. For x > 0, f′(x) < 0 exactly when x > 1, so f decreases in (1, ∞)."],
+    finalAnswer: "(d) (1, ∞)",
     isCompetencyBased: false,
   },
-  { id: "C12M-EXEMP-6-64", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Maxima and minima (first and second derivative tests), real-life problems", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+  { id: "C12M-EXEMP-6-64", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Maxima and minima (first and second derivative tests), real-life problems", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "The least value of the function f(x) = ax + b/x (a > 0, b > 0, x > 0) is ______.",
+    options: ["2√(ab)","√(ab)","a + b","2ab"],
     answer: "2√(ab)",
-    solutionSteps: ["[1 mark] f′(x) = a − b/x² = 0 gives x = √(b/a), and f″(x) = 2b/x³ > 0, so this is a minimum.","[1 mark] f(√(b/a)) = a√(b/a) + b√(a/b) = 2√(ab)."],
-    finalAnswer: "2√(ab)",
+    solutionSteps: ["[1 mark] f′(x) = a − b/x² = 0 gives x = √(b/a), and f″(x) = 2b/x³ > 0, so this is a minimum. f(√(b/a)) = a√(b/a) + b√(a/b) = 2√(ab)."],
+    finalAnswer: "(a) 2√(ab)",
     isCompetencyBased: false,
   },
 ];
