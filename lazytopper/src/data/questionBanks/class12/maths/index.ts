@@ -25,6 +25,8 @@ import { C12_MATHS_MATRICES_EXEMPLAR } from "./matrices.exemplar";
 import { C12_MATHS_DETERMINANTS_EXEMPLAR } from "./determinants.exemplar";
 import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_EXEMPLAR } from "./continuity-and-differentiability.exemplar";
 import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_EXEMPLAR } from "./applications-of-derivatives.exemplar";
+import { C12_MATHS_INTEGRALS_EXEMPLAR } from "./integrals.exemplar";
+import { C12_MATHS_APPLICATION_OF_INTEGRALS_EXEMPLAR } from "./application-of-integrals.exemplar";
 
 export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_PYQ,
@@ -47,4 +49,6 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_DETERMINANTS_EXEMPLAR,
   ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_EXEMPLAR,
   ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_EXEMPLAR,
+  ...C12_MATHS_INTEGRALS_EXEMPLAR,
+  ...C12_MATHS_APPLICATION_OF_INTEGRALS_EXEMPLAR,
 ];
