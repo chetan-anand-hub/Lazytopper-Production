@@ -4,10 +4,32 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2024, 2025, 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2023, 2024, 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2023-13", classLevel: "12", subject: "Maths", topicKey: "c12-math-continuity-and-differentiability", subtopic: "Continuity, differentiability, chain rule, composite functions", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "The value of k for which f(x) = 3x + 5 for x ≥ 2, and f(x) = kx² for x < 2, is a continuous function, is :",
+    options: ["−11/4", "4/11", "11", "11/4"],
+    answer: "11/4",
+    solutionSteps: ["[1 mark] Continuity at x = 2 needs lim(x→2⁻) kx² = f(2): 4k = 3(2) + 5 = 11, so k = 11/4. Correct option: (d)."],
+    finalAnswer: "(d) 11/4",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2023-24", classLevel: "12", subject: "Maths", topicKey: "c12-math-continuity-and-differentiability", subtopic: "Continuity, differentiability, chain rule, composite functions", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If y = (x + √(x² − 1))², then show that (x² − 1)(dy/dx)² = 4y².",
+    answer: "(x² − 1)(dy/dx)² = 4y² (shown)",
+    solutionSteps: ["[1.5 marks] dy/dx = 2(x + √(x² − 1))(1 + x/√(x² − 1)) = 2(x + √(x² − 1))² / √(x² − 1).", "[0.5 mark] So √(x² − 1) dy/dx = 2y, and squaring, (x² − 1)(dy/dx)² = 4y²."],
+    finalAnswer: "(x² − 1)(dy/dx)² = 4y² (shown)",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2023-38", classLevel: "12", subject: "Maths", topicKey: "c12-math-continuity-and-differentiability", subtopic: "Exponential/log functions, logarithmic differentiation, parametric forms, second-order derivatives", section: "E", marks: 4, format: "Case-Based", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The equation of the path traced by a roller-coaster is given by the polynomial f(x) = a(x + 9)(x + 1)(x − 3). If the roller-coaster crosses y-axis at a point (0, −1), answer the following : (i) Find the value of ‘a’. (ii) Find f″(x) at x = 1.",
+    answer: "(i) a = 1/27 (ii) f″(1) = 20/27",
+    solutionSteps: ["[2 marks] (i) f(0) = a(9)(1)(−3) = −27a = −1, so a = 1/27.", "[0.5 mark] (ii) f(x) = (1/27)(x + 9)(x + 1)(x − 3) = (1/27)(x³ + 7x² − 21x − 27).", "[0.5 mark] f′(x) = (1/27)(3x² + 14x − 21).", "[0.5 mark] f″(x) = (6x + 14)/27.", "[0.5 mark] f″(1) = 20/27."],
+    finalAnswer: "(i) a = 1/27 (ii) f″(1) = 20/27",
+    isCompetencyBased: true, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2024-3", classLevel: "12", subject: "Maths", topicKey: "c12-math-continuity-and-differentiability", subtopic: "Continuity, differentiability, chain rule, composite functions", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Analysing",
     questionText: "Which of the following statements is true for the function f(x) = x² + 3 for x ≠ 0, and f(x) = 1 for x = 0 ?",
     options: ["f(x) is continuous and differentiable ∀ x ∈ R", "f(x) is continuous ∀ x ∈ R", "f(x) is continuous and differentiable ∀ x ∈ R − {0}", "f(x) is discontinuous at infinitely many points"],

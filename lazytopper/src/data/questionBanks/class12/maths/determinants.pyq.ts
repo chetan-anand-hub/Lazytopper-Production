@@ -4,10 +4,40 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2024, 2025, 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2023, 2024, 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_DETERMINANTS_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2023-2", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Adjoint and inverse", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If |A| = 2, where A is a 2 × 2 matrix, then |4A⁻¹| equals :",
+    options: ["4", "2", "8", "1/32"],
+    answer: "8",
+    solutionSteps: ["[1 mark] |4A⁻¹| = 4² |A⁻¹| = 16 × (1/2) = 8. Correct option: (c)."],
+    finalAnswer: "(c) 8",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2023-3", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Adjoint and inverse", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Let A be a 3 × 3 matrix such that |adj A| = 64. Then |A| is equal to :",
+    options: ["8 only", "−8 only", "64", "8 or −8"],
+    answer: "8 or −8",
+    solutionSteps: ["[1 mark] For a 3 × 3 matrix |adj A| = |A|² = 64, so |A| = 8 or −8. Correct option: (d)."],
+    finalAnswer: "(d) 8 or −8",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2023-33a", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Adjoint and inverse", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "If A = [[1, 2, −2], [−1, 3, 0], [0, −2, 1]] and B⁻¹ = [[3, −1, 1], [−15, 6, −5], [5, −2, 2]], find (AB)⁻¹.",
+    answer: "(AB)⁻¹ = [[10, 7, 21], [−49, −34, −103], [17, 12, 36]]",
+    solutionSteps: ["[0.5 mark] (AB)⁻¹ = B⁻¹A⁻¹.", "[1 mark] |A| = 1(3) − 2(−1) − 2(2) = 3 + 2 − 4 = 1 ≠ 0.", "[2 marks] adj A = [[3, 2, 6], [1, 1, 2], [2, 2, 5]].", "[0.5 mark] A⁻¹ = (1/1) adj A = [[3, 2, 6], [1, 1, 2], [2, 2, 5]].", "[1 mark] B⁻¹A⁻¹ = [[10, 7, 21], [−49, −34, −103], [17, 12, 36]]."],
+    finalAnswer: "(AB)⁻¹ = [[10, 7, 21], [−49, −34, −103], [17, 12, 36]]",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2023-33b", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Consistency of systems; solving 2- or 3-variable systems with unique solution by inverse", section: "D", marks: 5, format: "Long", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Solve the following system of equations by matrix method : x + 2y + 3z = 6, 2x − y + z = 2, 3x + 2y − 2z = 3",
+    answer: "x = 1, y = 1, z = 1",
+    solutionSteps: ["[0.5 mark] Write AX = B with A = [[1, 2, 3], [2, −1, 1], [3, 2, −2]], X = [[x], [y], [z]], B = [[6], [2], [3]]; X = A⁻¹B.", "[1 mark] |A| = 35 ≠ 0.", "[1.5 marks] Cofactors: A₁₁ = 0, A₁₂ = 7, A₁₃ = 7, A₂₁ = 10, A₂₂ = −11, A₂₃ = 4, A₃₁ = 5, A₃₂ = 5, A₃₃ = −5.", "[1 mark] A⁻¹ = (1/35) [[0, 10, 5], [7, −11, 5], [7, 4, −5]].", "[1 mark] X = A⁻¹B = (1/35) [[35], [35], [35]] = [[1], [1], [1]]."],
+    finalAnswer: "x = 1, y = 1, z = 1",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2024-12", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Determinant up to 3x3, minors, cofactors", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "det[[x + 1, x − 1], [x² + x + 1, x² − x + 1]] is equal to :",
     options: ["2x³", "2", "0", "2x³ − 2"],

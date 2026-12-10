@@ -4,10 +4,40 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2024, 2025, 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2023, 2024, 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_THREE_D_GEOMETRY_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2023-11", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Direction cosines of the line (x − 1)/2 = (1 − y)/3 = (2z − 1)/12 are :",
+    options: ["2/7, 3/7, 6/7", "2/√157, −3/√157, 12/√157", "2/7, −3/7, −6/7", "2/7, −3/7, 6/7"],
+    answer: "2/7, −3/7, 6/7",
+    solutionSteps: ["[1 mark] Rewrite as (x − 1)/2 = (y − 1)/(−3) = (z − 1/2)/6. Direction ratios 2, −3, 6 with √(4 + 9 + 36) = 7, so the direction cosines are 2/7, −3/7, 6/7. Correct option: (d)."],
+    finalAnswer: "(d) 2/7, −3/7, 6/7",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2023-20", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "A", marks: 1, format: "Assertion-Reasoning", difficulty: "Medium", bloomSkill: "Analysing",
+    questionText: "Assertion (A) : Equation of a line passing through the points (1, 2, 3) and (3, −1, 3) is (x − 3)/2 = (y + 1)/3 = (z − 3)/0. Reason (R) : Equation of a line passing through points (x₁, y₁, z₁), (x₂, y₂, z₂) is given by (x − x₁)/(x₂ − x₁) = (y − y₁)/(y₂ − y₁) = (z − z₁)/(z₂ − z₁).",
+    options: ["Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).", "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).", "Assertion (A) is true and Reason (R) is false.", "Assertion (A) is false and Reason (R) is true."],
+    answer: "Assertion (A) is false and Reason (R) is true.",
+    solutionSteps: ["[1 mark] Direction ratios of the line are 3 − 1, −1 − 2, 3 − 3 = 2, −3, 0, so the line is (x − 3)/2 = (y + 1)/(−3) = (z − 3)/0. The denominator 3 in A should be −3, so A is false. R is the standard two-point form, so R is true. Correct option: (d)."],
+    finalAnswer: "(d) Assertion (A) is false and Reason (R) is true.",
+    isCompetencyBased: true, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2023-23b", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Check whether the lines given by equations x = 2λ + 2, y = 7λ + 1, z = −3λ − 3 and x = −μ − 2, y = 2μ + 8, z = 4μ + 5 are perpendicular to each other or not.",
+    answer: "Yes, the lines are perpendicular",
+    solutionSteps: ["[1 mark] Direction ratios of the lines are ⟨2, 7, −3⟩ and ⟨−1, 2, 4⟩.", "[1 mark] 2(−1) + 7(2) + (−3)(4) = −2 + 14 − 12 = 0, so the given lines are perpendicular."],
+    finalAnswer: "Yes, the lines are perpendicular",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2023-34b", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Find the equations of the line passing through the points A(1, 2, 3) and B(3, 5, 9). Hence, find the coordinates of the points on this line which are at a distance of 14 units from point B.",
+    answer: "(x − 1)/2 = (y − 2)/3 = (z − 3)/6; points (7, 11, 21) and (−1, −1, −3)",
+    solutionSteps: ["[1 mark] Direction ratios of AB: 2, 3, 6. Line AB: (x − 1)/2 = (y − 2)/3 = (z − 3)/6.", "[1 mark] A point on AB: (2λ + 1, 3λ + 2, 6λ + 3) for some λ.", "[1 mark] Distance 14 from B(3, 5, 9): (2λ − 2)² + (3λ − 3)² + (6λ − 6)² = 14².", "[1 mark] 49(λ − 1)² = 196, so λ² − 2λ − 3 = 0.", "[1 mark] λ = 3 or −1, so the points are (7, 11, 21) and (−1, −1, −3)."],
+    finalAnswer: "(x − 1)/2 = (y − 2)/3 = (z − 3)/6; points (7, 11, 21) and (−1, −1, −3)",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2024-9", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "If the direction cosines of a line are √3k, √3k, √3k, then the value of k is :",
     options: ["±1", "±√3", "±3", "±1/3"],

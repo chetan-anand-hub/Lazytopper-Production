@@ -4,10 +4,39 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2024, 2025, 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2023, 2024, 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2023-16", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Increasing/decreasing functions", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If f(x) = a(x − cos x) is strictly decreasing in R, then ‘a’ belongs to",
+    options: ["{0}", "(0, ∞)", "(−∞, 0)", "(−∞, ∞)"],
+    answer: "(−∞, 0)",
+    solutionSteps: ["[1 mark] f′(x) = a(1 + sin x), and 1 + sin x ≥ 0 (zero only at isolated points). For f to be strictly decreasing, f′(x) < 0 needs a < 0. Correct option: (c)."],
+    finalAnswer: "(c) (−∞, 0)",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2023-25", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Increasing/decreasing functions", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Show that the function f(x) = 16 sin x/(4 + cos x) − x, is strictly decreasing in (π/2, π).",
+    answer: "f′(x) = cos x (56 − cos x)/(4 + cos x)² < 0 in (π/2, π), so f is strictly decreasing",
+    solutionSteps: ["[1 mark] f′(x) = [16(4 + cos x) cos x + 16 sin²x]/(4 + cos x)² − 1 = cos x (56 − cos x)/(4 + cos x)².", "[0.5 mark] In (π/2, π), cos x < 0 and 56 − cos x > 0, so f′(x) < 0.", "[0.5 mark] Hence f(x) is strictly decreasing in (π/2, π)."],
+    finalAnswer: "f′(x) = cos x (56 − cos x)/(4 + cos x)² < 0 in (π/2, π), so f is strictly decreasing",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2023-37a", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Rate of change of quantities", section: "E", marks: 4, format: "Case-Based", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "A tank formed using a combination of a cylinder and a cone offers better drainage as compared to a flat bottomed tank. A tap is connected to such a tank whose conical part is full of water. Water is dripping out from a tap at the bottom at the uniform rate of 2 cm³/s. The semi-vertical angle of the conical tank is 45°. On the basis of given information, answer the following questions : (i) Find the volume of water in the tank in terms of its radius r. (ii) Find rate of change of radius at an instant when r = 2√2 cm. (iii)(a) Find the rate at which the wet surface of the conical tank is decreasing at an instant when radius r = 2√2 cm.",
+    answer: "(i) V = πr³/3 (ii) dr/dt = −1/(4π) cm/s (iii) dC/dt = −2 cm²/s",
+    solutionSteps: ["[1 mark] (i) Semi-vertical angle 45° gives r = h, so V = (1/3)πr²h = (1/3)πr³.", "[1 mark] (ii) dV/dt = πr² dr/dt = −2, so at r = 2√2: dr/dt = −2/(8π) = −1/(4π) cm/s.", "[2 marks] (iii)(a) Wet surface C = πrl = √2 πr² (l = √2 r); dC/dt = 2√2 πr dr/dt = 2√2 π (2√2)(−1/(4π)) = −2 cm²/s."],
+    finalAnswer: "(i) V = πr³/3 (ii) dr/dt = −1/(4π) cm/s (iii) dC/dt = −2 cm²/s",
+    isCompetencyBased: true, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2023-37b", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Rate of change of quantities", section: "E", marks: 4, format: "Case-Based", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "A tank formed using a combination of a cylinder and a cone offers better drainage as compared to a flat bottomed tank. A tap is connected to such a tank whose conical part is full of water. Water is dripping out from a tap at the bottom at the uniform rate of 2 cm³/s. The semi-vertical angle of the conical tank is 45°. On the basis of given information, answer the following questions : (i) Find the volume of water in the tank in terms of its radius r. (ii) Find rate of change of radius at an instant when r = 2√2 cm. (iii)(b) Find the rate of change of height ‘h’ at an instant when slant height is 4 cm.",
+    answer: "(i) V = πr³/3 (ii) dr/dt = −1/(4π) cm/s (iii) dh/dt = −1/(4π) cm/s",
+    solutionSteps: ["[1 mark] (i) Semi-vertical angle 45° gives r = h, so V = (1/3)πr²h = (1/3)πr³.", "[1 mark] (ii) dV/dt = πr² dr/dt = −2, so at r = 2√2: dr/dt = −2/(8π) = −1/(4π) cm/s.", "[2 marks] (iii)(b) l² = h² + r² with r = h gives l = √2 h; l = 4 ⟹ r = h = 2√2. Since h = r, dh/dt = dr/dt = −1/(4π) cm/s."],
+    finalAnswer: "(i) V = πr³/3 (ii) dr/dt = −1/(4π) cm/s (iii) dh/dt = −1/(4π) cm/s",
+    isCompetencyBased: true, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2024-4", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Increasing/decreasing functions", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Remembering",
     questionText: "Let f(x) be a continuous function on [a, b] and differentiable on (a, b). Then, this function f(x) is strictly increasing in (a, b) if",
     options: ["f′(x) < 0, ∀ x ∈ (a, b)", "f′(x) > 0, ∀ x ∈ (a, b)", "f′(x) = 0, ∀ x ∈ (a, b)", "f(x) > 0, ∀ x ∈ (a, b)"],

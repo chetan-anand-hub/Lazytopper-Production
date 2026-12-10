@@ -2,6 +2,48 @@
   "note": "Crops of CBSE question-paper figures. sha256 is of the committed .webp. Source PDFs are the official CBSE Class XII Mathematics (041) papers, set 65/1/1.",
   "entries": [
     {
+      "rowId": "C12M-PYQ-2023-23a",
+      "file": "/figures/c12-maths/vectors/C12M-PYQ-2023-23a.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2023 set 65/1/1 (qp.pdf)",
+      "page": 11,
+      "renderDpi": 220,
+      "cropBox": [
+        480,
+        1770,
+        1100,
+        1935
+      ],
+      "sha256": "70ec68c9fed1706a1eedad5c2446c7bb0b70e8275e5eaa88e0f4b7aa9b777b16"
+    },
+    {
+      "rowId": "C12M-PYQ-2023-36a",
+      "file": "/figures/c12-maths/probability/C12M-PYQ-2023-36a.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2023 set 65/1/1 (qp.pdf)",
+      "page": 21,
+      "renderDpi": 220,
+      "cropBox": [
+        610,
+        430,
+        1290,
+        940
+      ],
+      "sha256": "374829c05299ecea4a9924ef1b14d584a751684e0e30c563b3ce7d3b0db8a604"
+    },
+    {
+      "rowId": "C12M-PYQ-2023-36b",
+      "file": "/figures/c12-maths/probability/C12M-PYQ-2023-36b.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2023 set 65/1/1 (qp.pdf)",
+      "page": 21,
+      "renderDpi": 220,
+      "cropBox": [
+        610,
+        430,
+        1290,
+        940
+      ],
+      "sha256": "374829c05299ecea4a9924ef1b14d584a751684e0e30c563b3ce7d3b0db8a604"
+    },
+    {
       "rowId": "C12M-PYQ-2024-25",
       "file": "/figures/c12-maths/vectors/C12M-PYQ-2024-25.webp",
       "sourcePdf": "CBSE Class XII Mathematics 041 QP 2024 set 65/1/1 (qp.pdf)",

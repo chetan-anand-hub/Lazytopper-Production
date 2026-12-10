@@ -4,10 +4,34 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2024, 2025, 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2023, 2024, 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_MATRICES_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2023-1", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Invertible matrices; uniqueness of inverse", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If for a square matrix A, A² − 3A + I = O and A⁻¹ = xA + yI, then the value of x + y is :",
+    options: ["−2", "2", "3", "−3"],
+    answer: "2",
+    solutionSteps: ["[1 mark] Multiplying A² − 3A + I = O by A⁻¹: A − 3I + A⁻¹ = O, so A⁻¹ = −A + 3I. Hence x = −1, y = 3 and x + y = 2. Correct option: (b)."],
+    finalAnswer: "(b) 2",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2023-4", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Addition, multiplication, scalar multiplication and simple properties", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "If A = [[3, 4], [5, 2]] and 2A + B is a null matrix, then B is equal to :",
+    options: ["[[6, 8], [10, 4]]", "[[−6, −8], [−10, −4]]", "[[5, 8], [10, 3]]", "[[−5, −8], [−10, −3]]"],
+    answer: "[[−6, −8], [−10, −4]]",
+    solutionSteps: ["[1 mark] 2A + B = O ⟹ B = −2A = [[−6, −8], [−10, −4]]. Correct option: (b)."],
+    finalAnswer: "(b) [[−6, −8], [−10, −4]]",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2023-14", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Addition, multiplication, scalar multiplication and simple properties", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If A = [[0, 1], [−1, 0]] and (3I + 4A)(3I − 4A) = x²I, then the value(s) x is/are :",
+    options: ["± √7", "0", "± 5", "25"],
+    answer: "± 5",
+    solutionSteps: ["[1 mark] A² = −I, so (3I + 4A)(3I − 4A) = 9I − 16A² = 9I + 16I = 25I. Hence x² = 25 and x = ±5. Correct option: (c)."],
+    finalAnswer: "(c) ± 5",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2024-2", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Concept, notation, order, equality, types, zero/identity, transpose, symmetric and skew-symmetric", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
     questionText: "If a matrix has 36 elements, the number of possible orders it can have is :",
     options: ["13", "3", "5", "9"],

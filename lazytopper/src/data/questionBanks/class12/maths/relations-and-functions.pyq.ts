@@ -4,10 +4,24 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2024, 2025, 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2023, 2024, 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_RELATIONS_AND_FUNCTIONS_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2023-21a", classLevel: "12", subject: "Maths", topicKey: "c12-math-relations-and-functions", subtopic: "One-one and onto functions", section: "B", marks: 2, format: "VSA", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "A function f : A → B defined as f(x) = 2x is both one-one and onto. If A = {1, 2, 3, 4}, then find the set B.",
+    answer: "B = {2, 4, 6, 8}",
+    solutionSteps: ["[1.5 marks] f(1) = 2, f(2) = 4, f(3) = 6, f(4) = 8.", "[0.5 mark] Since f is onto, B is the set of all values: B = {2, 4, 6, 8}."],
+    finalAnswer: "B = {2, 4, 6, 8}",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2023-32", classLevel: "12", subject: "Maths", topicKey: "c12-math-relations-and-functions", subtopic: "Types of relations: reflexive, symmetric, transitive, equivalence", section: "D", marks: 5, format: "Long", difficulty: "Medium", bloomSkill: "Analysing",
+    questionText: "A relation R is defined on a set of real numbers R as R = {(x, y) : x · y is an irrational number}. Check whether R is reflexive, symmetric and transitive or not.",
+    answer: "R is symmetric but neither reflexive nor transitive",
+    solutionSteps: ["[1.5 marks] Reflexive: (1, 1) ∉ R since 1 · 1 = 1 is rational (any similar counter-example), so R is not reflexive.", "[1.5 marks] Symmetric: (x, y) ∈ R ⟹ x · y is irrational ⟹ y · x is irrational ⟹ (y, x) ∈ R, so R is symmetric.", "[2 marks] Transitive: (1, √2) ∈ R and (√2, 2) ∈ R (1·√2 and √2·2 are irrational) but (1, 2) ∉ R since 1 · 2 = 2 is rational (or any other counter-example). So R is not transitive."],
+    finalAnswer: "R is symmetric but neither reflexive nor transitive",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2024-1", classLevel: "12", subject: "Maths", topicKey: "c12-math-relations-and-functions", subtopic: "One-one and onto functions", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "A function f : R₊ → R (where R₊ is the set of all non-negative real numbers) defined by f(x) = 4x + 3 is :",
     options: ["one-one but not onto", "onto but not one-one", "both one-one and onto", "neither one-one nor onto"],

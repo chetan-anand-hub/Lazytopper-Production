@@ -4,10 +4,33 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2024, 2025, 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2023, 2024, 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_LINEAR_PROGRAMMING_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2023-17", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The corner points of the feasible region in the graphical representation of a linear programming problem are (2, 72), (15, 20) and (40, 15). If z = 18x + 9y be the objective function, then :",
+    options: ["z is maximum at (2, 72), minimum at (15, 20)", "z is maximum at (15, 20), minimum at (40, 15)", "z is maximum at (40, 15), minimum at (15, 20)", "z is maximum at (40, 15), minimum at (2, 72)"],
+    answer: "z is maximum at (40, 15), minimum at (15, 20)",
+    solutionSteps: ["[1 mark] z(2, 72) = 36 + 648 = 684; z(15, 20) = 270 + 180 = 450; z(40, 15) = 720 + 135 = 855. Maximum at (40, 15), minimum at (15, 20). Correct option: (c)."],
+    finalAnswer: "(c) z is maximum at (40, 15), minimum at (15, 20)",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2023-18", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The number of corner points of the feasible region determined by the constraints x − y ≥ 0, 2y ≤ x + 2, x ≥ 0, y ≥ 0 is :",
+    options: ["2", "3", "4", "5"],
+    answer: "2",
+    solutionSteps: ["[1 mark] The region lies between y = 0 and the lower of the lines y = x and y = (x + 2)/2 with x ≥ 0. Its corner points are (0, 0) and (2, 2), where the two lines meet. Correct option: (a)."],
+    finalAnswer: "(a) 2",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2023-29", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Solve graphically the following linear programming problem : Maximise z = 6x + 3y, subject to the constraints 4x + y ≥ 80, 3x + 2y ≤ 150, x + 5y ≥ 115, x ≥ 0, y ≥ 0.",
+    answer: "Maximum z = 285 at x = 40, y = 15",
+    solutionSteps: ["[2 marks] Graph the lines and shade the feasible region: a triangle with corner points (2, 72), (15, 20) and (40, 15).", "[1 mark] z(2, 72) = 12 + 216 = 228; z(15, 20) = 90 + 60 = 150; z(40, 15) = 240 + 45 = 285. Maximum z = 285 at (40, 15)."],
+    finalAnswer: "Maximum z = 285 at x = 40, y = 15",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2024-10", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Remembering",
     questionText: "A linear programming problem deals with the optimization of a/an",
     options: ["logarithmic function", "linear function", "quadratic function", "exponential function"],

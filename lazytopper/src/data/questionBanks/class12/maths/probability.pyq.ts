@@ -4,10 +4,41 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2024, 2025, 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2023, 2024, 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_PROBABILITY_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2023-12", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If P(A/B) = 0·3, P(A) = 0·4 and P(B) = 0·8, then P(B/A) is equal to :",
+    options: ["0·6", "0·3", "0·06", "0·4"],
+    answer: "0·6",
+    solutionSteps: ["[1 mark] P(B/A) = P(A/B) P(B) / P(A) = (0·3 × 0·8)/0·4 = 0·6. Correct option: (a)."],
+    finalAnswer: "(a) 0·6",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2023-30b", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "C", marks: 3, format: "Short", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "A and B are independent events such that P(A ∩ B̄) = 1/4 and P(Ā ∩ B) = 1/6. Find P(A) and P(B).",
+    answer: "P(A) = 1/3, P(B) = 1/4  or  P(A) = 3/4, P(B) = 2/3",
+    solutionSteps: ["[0.5 mark] Independent: P(A) P(B̄) = 1/4 and P(Ā) P(B) = 1/6.", "[1 mark] Let P(A) = x, P(B) = y: x(1 − y) = 1/4 and (1 − x)y = 1/6, so x − y = 1/12; eliminating y gives 12x² − 13x + 3 = 0.", "[1 mark] x = 1/3 or 3/4.", "[0.5 mark] P(A) = 1/3, P(B) = 1/4, or P(A) = 3/4, P(B) = 2/3."],
+    finalAnswer: "P(A) = 1/3, P(B) = 1/4  or  P(A) = 3/4, P(B) = 2/3",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2023-36a", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "E", marks: 4, format: "Case-Based", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "There are different types of Yoga which involve the usage of different poses of Yoga Asanas, Meditation and Pranayam. The Venn diagram below represents the probabilities of three different types of Yoga, A, B and C performed by the people of a society. Further, it is given that probability of a member performing type C Yoga is 0·44. In the Venn diagram: A only = 0·32, A and B only = 0·09, B only = y, B and C only = x, C only = 0·21, outside all three = 0·11. On the basis of the above information, answer the following questions : (i) Find the value of x. (ii) Find the value of y. (iii)(a) Find P(C/B).",
+    answer: "(i) x = 0·23 (ii) y = 0·04 (iii) P(C/B) = 23/36",
+    solutionSteps: ["[1 mark] (i) x + 0·21 = 0·44 ⟹ x = 0·23.", "[1 mark] (ii) 0·41 + y + 0·44 + 0·11 = 1 ⟹ y = 0·04.", "[2 marks] (iii)(a) P(C/B) = P(C ∩ B)/P(B), P(B) = 0·09 + 0·04 + 0·23 = 0·36, so P(C/B) = 0·23/0·36 = 23/36."],
+    finalAnswer: "(i) x = 0·23 (ii) y = 0·04 (iii) P(C/B) = 23/36",
+    requiresDiagram: true, diagramDescription: "A rectangle S containing three overlapping ellipses A, B and C from left to right; A overlaps B and B overlaps C, while A and C do not overlap. Regions labelled: A only 0·32, A ∩ B 0·09, B only y, B ∩ C x, C only 0·21, and 0·11 outside the ellipses, inside S. The title photograph of yoga types in the paper is decorative and not part of this diagram.",
+    isCompetencyBased: true, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2023-36b", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "E", marks: 4, format: "Case-Based", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "There are different types of Yoga which involve the usage of different poses of Yoga Asanas, Meditation and Pranayam. The Venn diagram below represents the probabilities of three different types of Yoga, A, B and C performed by the people of a society. Further, it is given that probability of a member performing type C Yoga is 0·44. In the Venn diagram: A only = 0·32, A and B only = 0·09, B only = y, B and C only = x, C only = 0·21, outside all three = 0·11. On the basis of the above information, answer the following questions : (i) Find the value of x. (ii) Find the value of y. (iii)(b) Find the probability that a randomly selected person of the society does Yoga of type A or B but not C.",
+    answer: "(i) x = 0·23 (ii) y = 0·04 (iii) 0·45",
+    solutionSteps: ["[1 mark] (i) x + 0·21 = 0·44 ⟹ x = 0·23.", "[1 mark] (ii) 0·41 + y + 0·44 + 0·11 = 1 ⟹ y = 0·04.", "[2 marks] (iii)(b) P(A or B but not C) = 0·32 + 0·09 + 0·04 = 0·45."],
+    finalAnswer: "(i) x = 0·23 (ii) y = 0·04 (iii) 0·45",
+    requiresDiagram: true, diagramDescription: "A rectangle S containing three overlapping ellipses A, B and C from left to right; A overlaps B and B overlaps C, while A and C do not overlap. Regions labelled: A only 0·32, A ∩ B 0·09, B only y, B ∩ C x, C only 0·21, and 0·11 outside the ellipses, inside S. The title photograph of yoga types in the paper is decorative and not part of this diagram.",
+    isCompetencyBased: true, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2024-11", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "If P(A|B) = P(A′|B), then which of the following statements is true ?",
     options: ["P(A) = P(A′)", "P(A) = 2P(B)", "P(A ∩ B) = (1/2) P(B)", "P(A ∩ B) = 2P(B)"],

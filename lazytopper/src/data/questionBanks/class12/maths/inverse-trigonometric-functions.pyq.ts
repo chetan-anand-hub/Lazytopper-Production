@@ -4,10 +4,18 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2024, 2025, 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2023, 2024, 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_INVERSE_TRIG_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2023-19", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "A", marks: 1, format: "Assertion-Reasoning", difficulty: "Medium", bloomSkill: "Analysing",
+    questionText: "Assertion (A) : The range of the function f(x) = 2 sin⁻¹ x + 3π/2, where x ∈ [−1, 1], is [π/2, 5π/2]. Reason (R) : The range of the principal value branch of sin⁻¹(x) is [0, π].",
+    options: ["Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).", "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).", "Assertion (A) is true and Reason (R) is false.", "Assertion (A) is false and Reason (R) is true."],
+    answer: "Assertion (A) is true and Reason (R) is false.",
+    solutionSteps: ["[1 mark] sin⁻¹ x ∈ [−π/2, π/2], so 2 sin⁻¹ x + 3π/2 ∈ [π/2, 5π/2]: A is true. The principal value branch of sin⁻¹ x has range [−π/2, π/2], not [0, π]: R is false. Correct option: (c)."],
+    finalAnswer: "(c) Assertion (A) is true and Reason (R) is false.",
+    isCompetencyBased: true, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2024-38a", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Graphs of inverse trigonometric functions", section: "E", marks: 4, format: "Case-Based", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "If a function f : X → Y defined as f(x) = y is one-one and onto, then we can define a unique function g : Y → X such that g(y) = x, where x ∈ X and y = f(x), y ∈ Y. Function g is called the inverse of function f. The domain of sine function is R and function sine : R → R is neither one-one nor onto. The following graph shows the sine function (graph of y = sin x with x marked at −5π/2, −2π, −π, −π/2, π/2, π, 3π/2, 2π, 5π/2 and y marked at 1 and −1). Let sine function be defined from set A to [−1, 1] such that inverse of sine function exists, i.e., sin⁻¹ x is defined from [−1, 1] to A. On the basis of the above information, answer the following questions : (i) If A is the interval other than principal value branch, give an example of one such interval. (ii) If sin⁻¹(x) is defined from [−1, 1] to its principal value branch, find the value of sin⁻¹(−1/2) − sin⁻¹(1). (iii)(a) Draw the graph of sin⁻¹ x from [−1, 1] to its principal value branch.",
     answer: "(i) [π/2, 3π/2] (ii) −2π/3 (iii) graph of y = sin⁻¹ x from (−1, −π/2) through (0, 0) to (1, π/2)",

@@ -4,10 +4,40 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2024, 2025, 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2023, 2024, 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_DIFFERENTIAL_EQUATIONS_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2023-7", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Definition, order and degree, general and particular solutions", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Remembering",
+    questionText: "The sum of the order and the degree of the differential equation d²y/dx² + (dy/dx)³ = sin y is :",
+    options: ["5", "2", "3", "4"],
+    answer: "3",
+    solutionSteps: ["[1 mark] The highest order derivative is d²y/dx², so the order is 2. It appears to power 1, so the degree is 1. Sum = 2 + 1 = 3. Correct option: (c)."],
+    finalAnswer: "(c) 3",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2023-15", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Variables separable; homogeneous first order first degree", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The general solution of the differential equation x dy − (1 + x²) dx = dx is :",
+    options: ["y = 2x + x³/3 + C", "y = 2 log x + x³/3 + C", "y = x²/2 + C", "y = 2 log x + x²/2 + C"],
+    answer: "y = 2 log x + x²/2 + C",
+    solutionSteps: ["[1 mark] x dy = (2 + x²) dx ⟹ dy = (2/x + x) dx ⟹ y = 2 log x + x²/2 + C. Correct option: (d)."],
+    finalAnswer: "(d) y = 2 log x + x²/2 + C",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2023-28a", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Linear DEs dy/dx + py = q and dx/dy + px = q", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Find the particular solution of the differential equation dy/dx + sec²x · y = tan x · sec²x, given that y(0) = 0.",
+    answer: "y = tan x − 1 + e^(−tan x)",
+    solutionSteps: ["[0.5 mark] Integrating factor = e^(∫ sec²x dx) = e^(tan x).", "[0.5 mark] Solution: y e^(tan x) = ∫ tan x sec²x e^(tan x) dx + C.", "[0.5 mark] Put tan x = t: ∫ t e^t dt.", "[0.5 mark] = e^t (t − 1) = e^(tan x)(tan x − 1).", "[0.5 mark] y e^(tan x) = e^(tan x)(tan x − 1) + C; y(0) = 0 gives C = 1.", "[0.5 mark] Particular solution: y e^(tan x) = e^(tan x)(tan x − 1) + 1, i.e. y = tan x − 1 + e^(−tan x)."],
+    finalAnswer: "y = tan x − 1 + e^(−tan x)",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2023-28b", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Variables separable; homogeneous first order first degree", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Solve the differential equation given by x dy − y dx − √(x² + y²) dx = 0.",
+    answer: "y + √(x² + y²) = C x²",
+    solutionSteps: ["[0.5 mark] dy/dx = y/x + √(1 + (y/x)²), a homogeneous equation.", "[0.5 mark] Put y = vx: v + x dv/dx = v + √(1 + v²).", "[0.5 mark] dv/√(1 + v²) = dx/x.", "[1 mark] Integrating: log|v + √(1 + v²)| = log|x| + log C.", "[0.5 mark] y + √(x² + y²) = C x²."],
+    finalAnswer: "y + √(x² + y²) = C x²",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2024-8", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Linear DEs dy/dx + py = q and dx/dy + px = q", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "The integrating factor of the differential equation (1 − x²) dy/dx + xy = ax, −1 < x < 1, is :",
     options: ["1/(x² − 1)", "1/√(x² − 1)", "1/(1 − x²)", "1/√(1 − x²)"],
