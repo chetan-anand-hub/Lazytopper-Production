@@ -2968,7 +2968,14 @@ const DesktopCheckImprovePageInner: React.FC<{
       }
 
       const persistOutcome = built
-        ? persistCiBuilt({ user, record: built.record, payload: built.payload, path: "multi", gradeKey: intakeKey, keepPending: keepPending && keepPending.key ? keepPending : null })
+        ? persistCiBuilt({
+          user,
+          record: built.record,
+          payload: built.payload,
+          path: "multi", // MEASURE-1 B — analytics label only
+          gradeKey: intakeKey,
+          keepPending: keepPending && keepPending.key ? keepPending : null,
+        })
         : "skipped-no-user";
       noteGradeSaved(user, sessionCode);
       setCiSaved(persistOutcome === "recorded");
@@ -3339,7 +3346,14 @@ const DesktopCheckImprovePageInner: React.FC<{
           setSaveStatus("save-failed");
         }
         const persistOutcome = built
-          ? persistCiBuilt({ user, record: built.record, payload: built.payload, path: "single", gradeKey: singlePlan?.key ?? null, keepPending })
+          ? persistCiBuilt({
+            user,
+            record: built.record,
+            payload: built.payload,
+            path: "single", // MEASURE-1 B — analytics label only
+            gradeKey: singlePlan?.key ?? null,
+            keepPending,
+          })
           : "skipped-no-user";
         noteGradeSaved(user, code);
         setCiSaved(persistOutcome === "recorded");
