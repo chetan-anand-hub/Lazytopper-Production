@@ -39,4 +39,12 @@ export const C12_MATHS_INVERSE_TRIG_BOARD: CanonicalQuestion[] = [
     finalAnswer: "(d) 5π/6",
     isCompetencyBased: false, pyqYear: "2020", pyqSet: "65/3/1",
   },
+  { id: "C12M-PYQ-2020-65-4-1-1", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The value of sin⁻¹(cos 3π/5) is",
+    options: ["π/10", "3π/5", "−π/10", "−3π/5"],
+    answer: "−π/10",
+    solutionSteps: ["[1 mark] cos 3π/5 = sin(π/2 − 3π/5) = sin(−π/10), and −π/10 lies in the principal range [−π/2, π/2] of sin⁻¹, so sin⁻¹(cos 3π/5) = −π/10. Correct option: (c)."],
+    finalAnswer: "(c) −π/10",
+    isCompetencyBased: false, pyqYear: "2020", pyqSet: "65/4/1",
+  },
 ];

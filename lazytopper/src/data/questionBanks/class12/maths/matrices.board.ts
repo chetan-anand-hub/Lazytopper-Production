@@ -71,4 +71,12 @@ export const C12_MATHS_MATRICES_BOARD: CanonicalQuestion[] = [
     finalAnswer: "(AB)⁻¹ = [[5, 1/2], [9, 1]]",
     isCompetencyBased: false, pyqYear: "2020", pyqSet: "65/3/2",
   },
+  { id: "C12M-PYQ-2020-65-4-1-2", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Addition, multiplication, scalar multiplication and simple properties", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "If A = [2 −3 4], B = [[3], [2], [2]], X = [1 2 3] and Y = [[2], [3], [4]], then AB + XY equals",
+    options: ["[28]", "[24]", "28", "24"],
+    answer: "[28]",
+    solutionSteps: ["[1 mark] AB = [6 − 6 + 8] = [8] and XY = [2 + 6 + 12] = [20], so AB + XY = [28]. Correct option: (a)."],
+    finalAnswer: "(a) [28]",
+    isCompetencyBased: false, pyqYear: "2020", pyqSet: "65/4/1",
+  },
 ];

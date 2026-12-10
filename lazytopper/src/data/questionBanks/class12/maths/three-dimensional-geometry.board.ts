@@ -59,4 +59,12 @@ export const C12_MATHS_THREE_D_GEOMETRY_BOARD: CanonicalQuestion[] = [
     finalAnswer: "1/√3 units",
     isCompetencyBased: false, pyqYear: "2020", pyqSet: "65/2/1",
   },
+  { id: "C12M-PYQ-2020-65-4-1-6", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The two lines x = ay + b, z = cy + d and x = a′y + b′, z = c′y + d′ are perpendicular to each other, if",
+    options: ["a/a′ + c/c′ = 1", "a/a′ + c/c′ = −1", "aa′ + cc′ = 1", "aa′ + cc′ = −1"],
+    answer: "aa′ + cc′ = −1",
+    solutionSteps: ["[1 mark] Writing y as the parameter, the direction ratios are (a, 1, c) and (a′, 1, c′). Perpendicular lines need aa′ + 1 + cc′ = 0, i.e. aa′ + cc′ = −1. Correct option: (d)."],
+    finalAnswer: "(d) aa′ + cc′ = −1",
+    isCompetencyBased: false, pyqYear: "2020", pyqSet: "65/4/1",
+  },
 ];
