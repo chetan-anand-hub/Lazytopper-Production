@@ -116,7 +116,8 @@ describe("services/markOnPhoto", () => {
 describe("page wiring (source guard)", () => {
   const src = readFileSync(join(__dirname, "../../pages/desktop/DesktopCheckImprovePage.tsx"), "utf8");
   it("the button sits on markable rows of a signed-in paper only", () => {
-    expect(src).toMatch(/!isFreeMode && isMarkableRow\(g\) && \(\s*<MarkOnPhotoButton/);
+    // MISSING-PAGE-1: a row counted "Not attempted · 0" (not found on the pages) can be pointed to as well.
+    expect(src).toMatch(/!isFreeMode && \(isMarkableRow\(g\) \|\| isNotFoundNotAttempted\(g\)\) && \(\s*<MarkOnPhotoButton/);
   });
   it("the marked answer is graded ALONE, as its own image, and merged back", () => {
     expect(src).toMatch(/uploads: \[\{ qNumber: dq\.questionNumber, imageBase64: image\.imageBase64/);

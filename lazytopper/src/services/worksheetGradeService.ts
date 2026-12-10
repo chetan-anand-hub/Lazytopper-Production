@@ -20,6 +20,7 @@
 // per-step mistakeType — exactly as the wired Check & Improve path derives it.
 // This module never writes an MI store directly and never re-classifies.
 
+import { isNotFoundNotAttempted } from "../lib/notFoundNotAttempted";
 import { noteFirstGraded } from "../analytics/firstGraded";
 import type { AuthUser } from "../context/AuthContext";
 import {
@@ -43,6 +44,8 @@ import { durablePlanWanted, noteGradeSaved, noteGradeSent, pageMiIntake, resumed
 import { REVEAL_FAILED_COPY, isAwaitingUploadRow } from "../lib/revealAnswerCopy";
 import { recordRevealOnServer } from "./revealAnswerClient";
 import { adoptBankMark } from "./markOnPhoto";
+import { mergeMissingPageReply } from "../lib/missingPage";
+import { missingPageJob, missingPageKey, missingPageWorksheetPlan } from "./missingPagePlan";
 import { recordAttempt } from "./practiceInsights";
 import {
   ensureWorksheetSessionCode,
@@ -137,6 +140,9 @@ export async function recordWorksheetQuestion(
   // REVEAL-ANSWER-1 — a question the student chose to see the answer to is not a mistake and not an attempt: nothing is recorded
   // (the not-found / not-attempted rule). The server returns such a row on a later grade of the paper; it never reaches MI.
   if (g && g.revealedAnswer === true) return null;
+  // MISSING-PAGE-1 (owner ruling 10 Dec 2026): an answer NOT FOUND on the pages is "Not attempted · 0" — never a mistake, never an
+  // attempt, never MI / weak. Its row is graded (it is in the total), so the graded-row gate below would let it through.
+  if (isNotFoundNotAttempted(g)) return null;
   // PR-2 — not graded (unreadable, option unread, answer does not match its question) feeds
   // nothing: no MI entry, no attempt, never a 0.
   if (!isGradedQuestion(g) || !q) return null;
@@ -422,6 +428,72 @@ export async function markWorksheetQuestion(args: {
     console.warn("[worksheetGradeService] marked record write failed", error);
   }
   return { kind: "marked", response: merged, ...(sessionCode ? { sessionCode, sessionName } : {}) };
+}
+
+/**
+ * MISSING-PAGE-1 (owner rulings A) — "Upload the missing / clearer page" on a Worksheet result: only the listed questions, from the
+ * one page (the document transport), with the SAME fields the worksheet sent, under the worksheet's own id and paper pass (its
+ * fair-use allowance and LIMITS-1 slot; only graded questions are counted). Merged (lib/missingPage.ts), stamped like a fresh grade,
+ * MI once on the stable ids, re-saved through the SAME seam as a grade and a mark. Synchronous, never a job.
+ */
+export async function gradeWorksheetMissingPage(args: {
+  user: AuthUser | null | undefined;
+  worksheet: PersistedWorksheet;
+  response: WorksheetGradeResponse;
+  indexes: number[];
+  image: { imageBase64: string; imageMimeType: string };
+}): Promise<{ kind: "merged"; response: WorksheetGradeResponse; changed: number[]; sessionCode?: string; sessionName?: string } | { kind: "unread" }> {
+  const { user, worksheet, response, indexes, image } = args;
+  const listed = indexes.flatMap((i) => {
+    const row = response.results[i];
+    const q = row ? worksheet.questions.find((x) => x.qNumber === row.qNumber) : undefined;
+    return q ? [q] : [];
+  });
+  if (listed.length === 0) return { kind: "unread" };
+  // REVIEW S4 — the job path (a retry resumes the same job, never a second charge) with the carried plan (a closed tab merges).
+  const key = await missingPageKey(worksheet.worksheetId, listed.map((q) => q.qNumber), image.imageBase64);
+  const job = missingPageJob(worksheet.worksheetId);
+  let nomen: { code: string; name: string } | null = null;
+  try {
+    nomen = await ensureWorksheetSessionCode(worksheet, user, listStoredWorksheetsLite());
+  } catch {
+    nomen = null;
+  }
+  const plan = nomen && user?.uid && !user.isLocalSession ? missingPageWorksheetPlan({ key, code: nomen.code, worksheet, response, indexes }) : undefined;
+  const reply = await gradeWorksheet(
+    { worksheetId: worksheet.worksheetId, subject: worksheet.subject, questions: listed.map(worksheetQuestionInput), imageBase64: image.imageBase64, imageMimeType: image.imageMimeType, ...(plan ? { recordPlan: plan } : {}) },
+    { surface: "worksheet", paperKey: worksheet.worksheetId, job },
+  );
+  const built = plan && user?.uid && reply && reply.ok !== false ? finalizeRecordPlan(plan, reply, user.uid) : null;
+  const out = mergeMissingPageReply(response, indexes, reply);
+  if (out.changed.length === 0) return { kind: "unread" };
+  const merged = built ? built.payload.response : stampFromPaper(out.response, worksheet.questions, { blueprintFallback: true });
+  saveWorksheetGrade(worksheet.worksheetId, merged);
+  const qOf = (n: number) => worksheet.questions.find((x) => x.qNumber === n);
+  const intake = await pageMiIntake({
+    user, code: nomen?.code ?? "", job: undefined, key: plan ? key : null, sentPlan: !!plan, items: built?.mi.items ?? null,
+    feedOne: (it) => recordWorksheetQuestion(user, worksheet.worksheetId, qOf(it.g.qNumber), it.g),
+    legacyFeed: async () => {
+      for (const i of out.changed) {
+        try {
+          // eslint-disable-next-line no-await-in-loop
+          await recordWorksheetQuestion(user, worksheet.worksheetId, qOf(merged.results[i].qNumber), merged.results[i]);
+        } catch (e) {
+          console.warn("[worksheetGradeService] MI record for a missing-page answer failed (grade preserved)", e);
+        }
+      }
+    },
+  });
+  const keepPending = intake.keepPending && built ? { key, mi: built.mi } : null;
+  try {
+    const uid = user?.uid;
+    if (nomen && uid && !user?.isLocalSession) {
+      writeWorksheetRecord(user, uid, buildWorksheetSessionRecord(worksheet, merged, nomen as never, uid), nomen.code, worksheet.worksheetId, merged, keepPending, plan ? key : null);
+    }
+  } catch (error) {
+    console.warn("[worksheetGradeService] missing-page record write failed", error);
+  }
+  return { kind: "merged", response: merged, changed: out.changed, ...(nomen ? { sessionCode: nomen.code, sessionName: nomen.name } : {}) };
 }
 
 /**

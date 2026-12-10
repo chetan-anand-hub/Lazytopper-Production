@@ -18,7 +18,7 @@
  * Mistake Intelligence: the row is not attempted (its whole loss is in the `unattempted` bucket), never a mistake; the grade
  * service feeds MI from the grader's own rows, where it is still not graded, so no entry and no attempt is written for it.
  */
-import type { WorksheetQuestionGrade } from "../ai/aiClient";
+import type { WorksheetGradeResponse, WorksheetQuestionGrade } from "../ai/aiClient";
 import { gradeStateOf, isGradedQuestion, isNotFoundOnPages, isQuestionNotAttempted, objectiveMarksLost } from "./mistakeDisplay";
 
 /**
@@ -44,8 +44,6 @@ export function notFoundAddPageLine(count: number): string {
 /** The action's label (REVIEW B2). */
 export const NOT_FOUND_ADD_PAGE_ACTION = "Upload all pages again";
 
-/** REVIEW B2 - the banner on the upload step that action opens. */
-export const ADD_PAGES_UPLOAD_BANNER = "Upload every page of this paper, not just the missing one — this check replaces the last one.";
 /** ...and, on a Test Series paper without the Board Pass (an owner's paper or the free test), what it costs. RE-REVIEW SF2: said
  *  plainly - the page cannot tell whether this paper's one free re-check is still unused, so it promises none. */
 export const ADD_PAGES_USES_CHECK_LINE = "It uses one of this paper's checks.";
@@ -97,13 +95,6 @@ function noAnswerOnPage(r: WorksheetQuestionGrade): boolean {
   return isGradedQuestion(r) && r.teacherNote === SERVER_NO_ANSWER_ON_PAGE_NOTE;
 }
 
-/** A written row the server's TS-RECHECK-1 may count as "could not support" (charge.cjs UNREADABLE_REASONS, as the client sees
- *  them - never fewer than the server counts; see SERVER_NO_ANSWER_ON_PAGE_NOTE). */
-function unreadableLike(r: WorksheetQuestionGrade): boolean {
-  const state = gradeStateOf(r);
-  return isNotFoundOnPages(r) || noAnswerOnPage(r) || state === "could-not-read" || state === "answer-mismatch";
-}
-
 /** Real written work was graded from the sheet: a graded row that is not a blank / not-attempted 0 (REVIEW S3). */
 function hasRealWork(r: WorksheetQuestionGrade): boolean {
   return isGradedQuestion(r) && !isQuestionNotAttempted(r);
@@ -116,12 +107,16 @@ function hasRealWork(r: WorksheetQuestionGrade): boolean {
  * stay "not marked yet", the record stays partial, and the free re-check note says the check was not counted. PURE.
  */
 export function notFoundAsNotAttempted(rows: ReadonlyArray<WorksheetQuestionGrade>): WorksheetQuestionGrade[] {
-  // REVEAL-ANSWER-1: a question the student revealed is not part of this check at all (the server never graded it and left it
-  // out of its own share, server/routes/checkSolution.cjs), so it is left out of the share here too - never a lower share than
-  // the server's.
+  // REVEAL-ANSWER-1: a question the student revealed is not part of this check at all (the server never graded it).
   const checked = rows.filter((r) => r.revealedAnswer !== true);
+  // A sheet on which NOTHING could be graded is not this paper's sheet as far as the grader can tell: nothing converts.
   if (checked.length === 0 || !checked.some(hasRealWork)) return [...rows];
-  if (checked.filter(unreadableLike).length / checked.length >= UNREADABLE_SHARE) return [...rows];
+  // MISSING-PAGE-1 (owner ruling, 10 Dec 2026, after the #2009 live test FM-M-07): "no answer found on the pages = Not attempted · 0
+  // (not a mistake), with the 'upload the missing page' box; only UNREADABLE = not graded / pending." The REVIEW S3 share gate
+  // (UNREADABLE_SHARE) no longer holds a not-found answer back as "not marked yet": a sheet with 5 answers and 13 questions not on
+  // it reads 13 x "Not attempted · 0" on the page AND on the server-written record (the same builder, paperGradeResponse.ts), and
+  // the student uploads the missing page to have just those marked. Whether the SERVER counted the check (TS-RECHECK-1's free
+  // re-check) is unchanged and is still told by notCountedReasonOf / the "Checks left" line.
   return rows.map(asNotFoundNotAttempted);
 }
 
@@ -161,4 +156,27 @@ export function notCountedReasonOf(rows: ReadonlyArray<WorksheetQuestionGrade> |
   if (missing && !unread) return "not-found";
   if (unread && !missing) return "unreadable";
   return null;
+}
+
+const halfMark = (n: number) => Math.round(n * 2) / 2;
+
+/**
+ * MISSING-PAGE-1 (owner ruling 10 Dec 2026, "make this for all the surfaces"): a whole response with every not-found answer counted
+ * "Not attempted · 0" (notFoundAsNotAttempted) and its counts / graded marks recomputed from the rows; the paper's own full marks
+ * (`worksheetTotalMarks`) kept. The SAME object when nothing converts. Used by the Worksheet, Answer Checker and Quick Practice
+ * results (the Chapter Test / Full Mock builder applies the rule itself). PURE.
+ */
+export function withNotFoundAsNotAttempted<R extends WorksheetGradeResponse>(response: R): R {
+  if (!response || !Array.isArray(response.results)) return response;
+  const results = notFoundAsNotAttempted(response.results);
+  if (results.every((r, i) => r === response.results[i])) return response;
+  const done = results.filter((r) => isGradedQuestion(r));
+  return {
+    ...response,
+    results,
+    gradedCount: done.length,
+    pendingCount: results.length - done.length,
+    gradedMarksAwarded: halfMark(done.reduce((t, r) => t + (Number(r.marksAwarded) || 0), 0)),
+    gradedMarksTotal: halfMark(done.reduce((t, r) => t + (Number(r.totalMarks) || 0), 0)),
+  };
 }

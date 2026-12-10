@@ -35,6 +35,11 @@ import { GradingNetworkError, GRADING_SLOW_STAGE_MS, newIdempotencyKey } from ".
 import type { GradingStageListener } from "./gradingTransport";
 import { isGradedQuestion } from "../lib/mistakeDisplay";
 import type { RecordPlan } from "../services/durableRecordPlan";
+import { mergeCarriedBody, type PlanCarry } from "../services/planCarry";
+
+/** MISSING-PAGE-1: a carried plan is sent only up to this size (durableRecordPlan.ts RECORD_PLAN_MAX_BYTES, mirrored here so this
+ *  lazy client does not pull the plan builders in; a test pins the two equal). */
+export const CARRIED_PLAN_MAX_CHARS = 400_000;
 
 /* ── the wire (contract §2, §3) ──────────────────────────────────────────── */
 
@@ -485,12 +490,15 @@ export async function gradeWorksheetJob(
   const kept = prior.rows.filter((r) => !remaining.includes(r.index));
   const subsetQs = remaining.map((i) => all[i]);
   const subsetNumbers = new Set(subsetQs.map((q) => q.qNumber));
-  // DURABLE-RESULTS-1: a subset grade carries NO record plan — its rows are not the whole paper. The interrupted job already
-  // saved the paper with its final rows; this page saves the merged result when the subset finishes.
-  const { recordPlan: _wholePaperPlan, ...wholeReq } = req;
-  void _wholePaperPlan;
+  // DURABLE-RESULTS-1: a subset's rows are not the whole paper. MISSING-PAGE-1 (owner ruling D): when the page sent the whole
+  // paper's plan, the subset carries it WITH the rows already final (services/planCarry.ts), so the server saves the MERGED paper
+  // when the subset ends — even if this page is closed by then — never leaving the interrupted partial in the account.
+  const { recordPlan: wholePaperPlan, ...wholeReq } = req;
+  const carry: PlanCarry = { total: all.length, kept: kept.map((r) => ({ index: r.index, row: stripRow(r) })), remaining };
+  const carriedPlan = wholePaperPlan ? planWithCarry(wholePaperPlan, carry) : undefined;
   const subsetBody: WorksheetGradeRequestBody = {
     ...wholeReq,
+    ...(carriedPlan ? { recordPlan: carriedPlan } : {}),
     questions: subsetQs,
     // N6: questions are chosen by INDEX above; an upload can only name a printed qNumber, so at
     // most ONE upload per remaining qNumber is sent (the first — the server keeps only the first).
@@ -516,6 +524,9 @@ export async function gradeWorksheetJob(
   }
   const body = settled.body;
   if (!body || body.ok !== true || !Array.isArray(body.results)) return body;
+  // THE merge — the same function the server runs on the carried plan (services/planCarry.ts), so both save one paper.
+  const merged = body.results.length === remaining.length ? mergeCarriedBody(carry, req.worksheetId, body) : null;
+  if (merged) return merged;
   const byIndex = new Map<number, WorksheetQuestionGrade>();
   for (const r of kept) byIndex.set(r.index, stripRow(r));
   body.results.forEach((r, pos) => {
@@ -528,6 +539,16 @@ export async function gradeWorksheetJob(
     if (r) results.push(r);
   }
   return totalsOf(req.worksheetId, results);
+}
+
+/** The whole paper's plan with the carry, or undefined when it would not fit a request (the page then saves the merge itself). */
+function planWithCarry(plan: RecordPlan, carry: PlanCarry): RecordPlan | undefined {
+  const next = { ...plan, carry } as RecordPlan;
+  try {
+    return JSON.stringify(next).length <= CARRIED_PLAN_MAX_CHARS ? next : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 /* ── GRADE-SINGLE-JOB-1 · a ONE-question Answer Checker check as a background job ─────────────────────── */

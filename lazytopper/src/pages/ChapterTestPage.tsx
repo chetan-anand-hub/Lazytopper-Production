@@ -83,6 +83,7 @@ import {
   writeChapterTestPartialRecord,
   gradeChapterTestUpload,
   markChapterTestQuestion,
+  gradeChapterTestMissingPage,
   revealChapterTestQuestion,
   type ObjectiveScore,
 } from "../services/chapterTestGradeService";
@@ -119,6 +120,7 @@ import {
   chapterTestDeltaLine,
   withGuideTarget,
   withMarkOnPhoto,
+  withMissingPage,
   withRevealAnswer,
   withPaperTutorAsks,
   withSeriesWorksheet,
@@ -140,7 +142,8 @@ import { GRADED_SHEET_KIND } from "../components/worksheet/WorksheetGradedPrintD
 import { resultCardParts } from "../components/results/scoreTotals";
 import { CT_CSS } from "../components/chaptertest/chapterTestStyles";
 import NotFoundAddPageLine from "../components/chaptertest/NotFoundAddPageLine";
-import { ADD_PAGES_UPLOAD_BANNER, ADD_PAGES_USES_CHECK_LINE, notCountedReasonOf, notFoundSummary } from "../lib/notFoundNotAttempted";
+import { MISSING_PAGE_STILL_COPY, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../lib/missingPage";
+import { ADD_PAGES_USES_CHECK_LINE, notCountedReasonOf } from "../lib/notFoundNotAttempted";
 import ChapterTestNavigator from "../components/chaptertest/ChapterTestNavigator";
 import ChapterTestResultsPanel, { ChapterTestResultsButton } from "../components/chaptertest/ChapterTestResultsPanel";
 import { useQuestionTimes } from "../components/testAnalysis/questionTimes";
@@ -149,6 +152,8 @@ import { chapterTestSecondsPerMark } from "../components/testAnalysis/testAnalys
 const TestAnalysisPanel = lazy(() => import("../components/testAnalysis/TestAnalysisPanel"));
 // MARK-ON-PHOTO-2 — the "Mark it on your photo" dialog, its own chunk (fetched on the first tap).
 const MarkOnPhotoDialog = lazy(() => import("../components/checkimprove/MarkOnPhoto").then((m) => ({ default: m.MarkOnPhotoDialog })));
+// MISSING-PAGE-1 — the "Upload the missing / clearer page" dialog, its own chunk (fetched on the first tap).
+const MissingPageDialog = lazy(() => import("../components/results/MissingPageDialog"));
 import ChapterTestUploadPanel from "../components/chaptertest/ChapterTestUploadPanel";
 import PreSubmitConfirm from "../components/chaptertest/PreSubmitConfirm";
 import { useBankChapters } from "../data/bankChapters/useBankChapters";
@@ -556,21 +561,8 @@ export default function ChapterTestPage() {
   // ── Results state (two-phase) ────────────────────────────────────────────────
   const [objective, setObjective] = useState<ObjectiveScore | null>(null);
   const [resultsPhase, setResultsPhase] = useState<"partial" | "full">("partial");
-  // LIVE-FIX-1 #5 - "If you answered these, upload all your pages again, including the missing one": back to THIS paper's upload step (the same step the first upload used;
-  // the grade then replaces this result under the same code). Re-upload rules and check counts are the server's, unchanged.
-  // REVIEW B2: the upload step it opens says to upload EVERY page (the new check replaces the last one; grades are not merged).
-  const [addingPages, setAddingPages] = useState(false);
-  const addMissingPage = useCallback(() => {
-    setScorecardOpen(false);
-    setAddingPages(true);
-    setResultsPhase("partial");
-  }, []);
-  useEffect(() => {
-    if (resultsPhase === "full") setAddingPages(false);
-  }, [resultsPhase]);
-  useEffect(() => {
-    if (phase !== "results") setAddingPages(false); // leaving the paper ends the add-pages step
-  }, [phase]);
+  // MISSING-PAGE-1 (owner rulings A): the LIVE-FIX-1 #5 "Upload all pages again" step is retired — the missing-page box uploads
+  // just the missing / clearer page (only those questions are graded and merged).
   const [scorecardOpen, setScorecardOpen] = useState(false);
   const [fullResponse, setFullResponse] = useState<WorksheetGradeResponse | null>(null);
   // SHEET-HEADER-1 — when THIS fullResponse was marked (set beside it; it is only ever set from a fresh grade).
@@ -651,11 +643,17 @@ export default function ChapterTestPage() {
     /** MARK-ON-PHOTO-2: that saved copy's paper and chapter (only with canAddPages), so a question can be marked on its photo. */
     paper?: PersistedWorksheet;
     topicKey?: string;
+    /** MISSING-PAGE-1 (review S4): the saved copy's frozen Section A score, so a missing-page grade carries the record plan. */
+    objective?: ObjectiveScore | null;
   } | null>(null);
 
   // MARK-ON-PHOTO-2 (owner rulings 25 Nov 2026) — "Mark it on your photo" on a fresh result and on a re-opened one that offers
   // "Upload all pages again". `index` is the row in the result on screen; `where` says which result that is.
   const [mark, setMark] = useState<{ index: number; where: "fresh" | "reopen" } | null>(null);
+  // MISSING-PAGE-1 (owner rulings A) — "Upload the missing / clearer page": which result it is for, its busy state and honest failure.
+  const [missing, setMissing] = useState<"fresh" | "reopen" | null>(null);
+  const [missingBusy, setMissingBusy] = useState(false);
+  const [missingError, setMissingError] = useState<string | null>(null);
   const [markBusy, setMarkBusy] = useState(false);
   const [markError, setMarkError] = useState<string | null>(null);
   // REVEAL-ANSWER-1 (owner ruling 9 Dec 2026) — "I didn't answer this — show the answer": one reveal at a time, its honest failure.
@@ -1263,7 +1261,7 @@ export default function ChapterTestPage() {
           // Fully graded: the record + per-question payload are the durable copy now.
           const gradedAs = adoptSavedCode(outcome.savedCode, nomen);
           // LIVE-FIX-1 #5: a paper with answers not found on the pages keeps its copy - "Upload all pages again" re-opens its upload step.
-          if (outcome.response.pendingCount === 0 && notFoundSummary(outcome.response.results) === null) {
+          if (outcome.response.pendingCount === 0 && missingPageSummary(outcome.response.results) === null) {
             // only THIS paper's saved copy (by identity), under the code it was saved under and the one it was graded as
             deleteChapterTestPaper(user, nomen.code, paper.worksheetId);
             if (gradedAs.code !== nomen.code) deleteChapterTestPaper(user, gradedAs.code, paper.worksheetId);
@@ -1603,11 +1601,11 @@ export default function ChapterTestPage() {
       }
       // REVIEW NIT4: "Upload all pages again" only when this paper's saved copy is there to open (never the no-paper dead end).
       let canAddPages = false;
-      if (notFoundSummary(payload?.response?.results)) {
+      if (missingPageSummary(payload?.response?.results)) {
         const snap = await loadChapterTestPaper(user, record.id);
         canAddPages = Boolean(snap && snap.objective && !needsSectionAPicks(snap));
         if (canAddPages && snap) {
-          setReopen({ record, response: payload?.response ?? null, canAddPages, paper: snap.paper, topicKey: snap.topicKey });
+          setReopen({ record, response: payload?.response ?? null, canAddPages, paper: snap.paper, topicKey: snap.topicKey, objective: snap.objective ?? null });
           return;
         }
       }
@@ -1635,6 +1633,9 @@ export default function ChapterTestPage() {
     setMark(null);
     setMarkBusy(false);
     setMarkError(null);
+    setMissing(null);
+    setMissingBusy(false);
+    setMissingError(null);
     setRevealError(null);
   }, [phase, resultsPhase, nomen?.code, reopenId]);
 
@@ -1643,14 +1644,14 @@ export default function ChapterTestPage() {
     (where: "fresh" | "reopen") => {
       if (where === "fresh") {
         return paper && nomen && fullResponse && resultsPhase === "full"
-          ? { paper, code: nomen.code, subject: sessionSubject, topicKey, response: fullResponse }
+          ? { paper, code: nomen.code, subject: sessionSubject, topicKey, response: fullResponse, objective }
           : null;
       }
       return reopen && reopen.canAddPages && reopen.paper && reopen.response
-        ? { paper: reopen.paper, code: reopen.record.id, subject: reopen.record.subject, topicKey: reopen.topicKey || topicKey, response: reopen.response }
+        ? { paper: reopen.paper, code: reopen.record.id, subject: reopen.record.subject, topicKey: reopen.topicKey || topicKey, response: reopen.response, objective: reopen.objective ?? null }
         : null;
     },
-    [paper, nomen, fullResponse, resultsPhase, sessionSubject, topicKey, reopen],
+    [paper, nomen, fullResponse, resultsPhase, sessionSubject, topicKey, reopen, objective],
   );
 
   const submitMark = useCallback(
@@ -1673,7 +1674,7 @@ export default function ChapterTestPage() {
         void loadRecords();
         // As the fresh grade does: once no answer is missing from the pages and nothing is pending, this paper's saved copy has
         // done its job (only THIS paper's copy, by identity, under the code it was saved under and the one it now carries).
-        if (out.response.pendingCount === 0 && notFoundSummary(out.response.results) === null) {
+        if (out.response.pendingCount === 0 && missingPageSummary(out.response.results) === null) {
           deleteChapterTestPaper(user, ctx.code, ctx.paper.worksheetId);
           if (out.savedCode && out.savedCode !== ctx.code) deleteChapterTestPaper(user, out.savedCode, ctx.paper.worksheetId);
         }
@@ -1706,6 +1707,60 @@ export default function ChapterTestPage() {
     [fairUse.clearLimit],
   );
 
+  // MISSING-PAGE-1 (owner rulings A, 10 Dec 2026) — "Upload the missing / clearer page": ONLY the listed questions are graded from
+  // the one page, merged into this paper (marks given stay), then saved and fed to MI through the SAME seam as a mark.
+  const openMissing = useCallback(
+    (where: "fresh" | "reopen") => () => {
+      setMissingError(null);
+      fairUse.clearLimit();
+      setScorecardOpen(false);
+      setMissing(where);
+    },
+    [fairUse.clearLimit],
+  );
+  const submitMissing = useCallback(
+    async (image: { imageBase64: string; imageMimeType: string }) => {
+      const where = missing;
+      const ctx = where ? markContext(where) : null;
+      const sum = ctx ? missingPageSummary(ctx.response) : null;
+      if (!where || !ctx || !sum || missingBusy) return;
+      const token = ++markSeq.current;
+      const stillShowing = () => markSeq.current === token;
+      setMissingBusy(true);
+      setMissingError(null);
+      fairUse.clearLimit();
+      try {
+        const out = await gradeChapterTestMissingPage({ user, ...ctx, indexes: sum.indexes, image });
+        if (out.kind === "unread") {
+          if (stillShowing()) setMissingError(MISSING_PAGE_STILL_COPY);
+          return;
+        }
+        fairUse.noteGraded();
+        void loadRecords();
+        if (out.response.pendingCount === 0 && missingPageSummary(out.response.results) === null) {
+          deleteChapterTestPaper(user, ctx.code, ctx.paper.worksheetId);
+          if (out.savedCode && out.savedCode !== ctx.code) deleteChapterTestPaper(user, out.savedCode, ctx.paper.worksheetId);
+        }
+        if (!stillShowing()) return;
+        if (where === "fresh") {
+          setFullResponse(out.response);
+          if (nomen) adoptSavedCode(out.savedCode, nomen);
+          setScorecardOpen(true);
+        } else {
+          setReopen((r) => (r && r.record.id === ctx.code ? { ...r, ...(out.record ? { record: out.record } : {}), response: out.response } : r));
+        }
+        setMissing(null);
+      } catch (e) {
+        if (!stillShowing()) return;
+        if (await fairUse.handleRefusal(e)) return;
+        setMissingError(markErrorMessage(e));
+      } finally {
+        if (stillShowing()) setMissingBusy(false);
+      }
+    },
+    [missing, markContext, missingBusy, user, nomen, adoptSavedCode, loadRecords, fairUse.clearLimit, fairUse.noteGraded, fairUse.handleRefusal],
+  );
+
   // REVEAL-ANSWER-1 (owner ruling 9 Dec 2026, 22:41) — "I didn't answer this — show the answer", after the scorecard's confirm.
   // The result it is made on: the fresh one, or a re-opened one whose paper copy is there (weeks later included).
   const revealContext = useCallback(
@@ -1732,7 +1787,7 @@ export default function ChapterTestPage() {
         }
         void loadRecords();
         // As a grade and a mark do: once nothing is missing or pending, this paper's saved copy has done its job.
-        if (out.response.pendingCount === 0 && notFoundSummary(out.response.results) === null) {
+        if (out.response.pendingCount === 0 && missingPageSummary(out.response.results) === null) {
           deleteChapterTestPaper(user, ctx.code, ctx.paper.worksheetId);
           if (out.savedCode && out.savedCode !== ctx.code) deleteChapterTestPaper(user, out.savedCode, ctx.paper.worksheetId);
         }
@@ -1741,7 +1796,7 @@ export default function ChapterTestPage() {
           if (nomen) adoptSavedCode(out.savedCode, nomen);
         } else {
           setReopen((r) => (r && r.record.id === ctx.code
-            ? { ...r, ...(out.record ? { record: out.record } : {}), response: out.response, canAddPages: r.canAddPages && notFoundSummary(out.response.results) !== null }
+            ? { ...r, ...(out.record ? { record: out.record } : {}), response: out.response, canAddPages: r.canAddPages && missingPageSummary(out.response.results) !== null }
             : r));
         }
       } finally {
@@ -1760,7 +1815,7 @@ export default function ChapterTestPage() {
     if (!Array.isArray(objective.results)) return null;
     return buildChapterTestResponse({ paper, objective, subjectiveQuestions: subjectiveQs, subjectiveResponse: null });
   }, [paper, objective, subjectiveQs, partialRevealed]);
-  const canRevealPartial = !!user?.uid && !user.isLocalSession && !!paper && !!nomen && !!partialResult && resultsPhase === "partial" && !addingPages;
+  const canRevealPartial = !!user?.uid && !user.isLocalSession && !!paper && !!nomen && !!partialResult && resultsPhase === "partial";
   const revealPartial = useCallback(
     async (indexes: number | number[]) => {
       if (!canRevealPartial || !paper || !nomen || !partialResult || revealBusy) return;
@@ -1903,7 +1958,7 @@ export default function ChapterTestPage() {
           limitKey={{ kind: "chapter-test", resultKey: reopen.record.id, worksheetId: reopen.record.worksheetId }} // LIMITS-1 PR-2 — stored re-open
           pdfProgress={pdfProgress} // PDF-FEEDBACK-1
           pdfError={pdfError}
-          variant={withRevealAnswer(withMarkOnPhoto(withPaperTutorAsks(withGuideTarget(storedChapterTestScorecardVariant(reopen.record, {
+          variant={withMissingPage(withRevealAnswer(withMarkOnPhoto(withPaperTutorAsks(withGuideTarget(storedChapterTestScorecardVariant(reopen.record, {
             gradedDateLabel: new Date(reopen.record.gradedAt).toLocaleDateString("en-GB", {
               day: "numeric",
               month: "short",
@@ -1920,14 +1975,7 @@ export default function ChapterTestPage() {
               reopen.record.status !== "graded" && !reopen.response && !reopen.noPaper
                 ? () => void openPendingUpload(reopen.record)
                 : undefined,
-            // LIVE-FIX-1 #5 - a record with answers not found on the pages offers its own upload step, only when its saved copy is
-            // there (REVIEW NIT4); the step says to upload every page (REVIEW B2).
-            onAddPage: reopen.canAddPages
-              ? () => {
-                  setAddingPages(true);
-                  void openPendingUpload(reopen.record);
-                }
-              : undefined,
+            // MISSING-PAGE-1: the old "Upload all pages again" step is retired — the box below uploads just the missing page.
             // The no-paper state's way forward (D103a): a new test of this chapter, through the
             // same start as the setup button (fair-use gate included).
             onStartNew: reopen.noPaper
@@ -1941,9 +1989,32 @@ export default function ChapterTestPage() {
             onReveal: revealContext("reopen") ? revealQuestion("reopen") : null,
             busy: revealBusy,
             error: revealError,
-          })}
+          }), reopen.response, { onUpload: markContext("reopen") ? openMissing("reopen") : null, busy: missingBusy })}
           onClose={() => setReopen(null)}
         />
+      )}
+
+      {/* MISSING-PAGE-1 — upload just the missing / clearer page; only the listed questions are graded and merged into this paper. */}
+      {missing && markContext(missing) && missingPageSummary(markContext(missing)!.response) && (
+        <Suspense fallback={null}>
+          <MissingPageDialog
+            lines={(() => {
+              const sum = missingPageSummary(markContext(missing)!.response)!;
+              return [sum.notFound.length ? notFoundBoxLine(sum.notFound) : "", sum.unreadable.length ? unreadableBoxLine(sum.unreadable) : ""].filter(Boolean);
+            })()}
+            busy={missingBusy}
+            error={missingError}
+            notice={fairUse.limit ? <FairUseLimitPanel limit={fairUse.limit} offers={paperOffers} seriesOffer={fairUseSeriesOffer} tsOwner={seriesAccess.ownsSeries} /> : null}
+            usesCheckLine={!boardPassHolder && seriesPaperKeyOfWorksheetId(markContext(missing)!.paper.worksheetId) !== null ? ADD_PAGES_USES_CHECK_LINE : null}
+            onSubmit={(image) => void submitMissing(image)}
+            onClose={() => {
+              if (!missingBusy) {
+                setMissing(null);
+                setMissingError(null);
+              }
+            }}
+          />
+        </Suspense>
       )}
 
       {/* MARK-ON-PHOTO-2 — point to one answer on the photo; only that question is graded and slotted back into this paper. */}
@@ -2475,15 +2546,8 @@ export default function ChapterTestPage() {
               }
               upload={
                 <>
-                  {/* REVIEW B2 - the upload step opened by "Upload all pages again": every page, and what it costs on a series paper. */}
-                  {addingPages && (
-                    <p className="lt-ct__nfna" data-testid="add-pages-banner">
-                      <b>{ADD_PAGES_UPLOAD_BANNER}</b>
-                      {!!seriesTest && !boardPassHolder ? ` ${ADD_PAGES_USES_CHECK_LINE}` : ""}
-                    </p>
-                  )}
                   {/* TS-PACK-1: a Test Series Pack owner sees how many checks this series paper has left. */}
-                  <SeriesChecksLeftLine uid={user?.uid ?? null} worksheetId={paper.worksheetId} refreshKey={`${resultsPhase}:${grading}`} freeTest={freeWritten} notCountedReason={addingPages ? notCountedReasonOf(fullResponse?.results) : null} />
+                  <SeriesChecksLeftLine uid={user?.uid ?? null} worksheetId={paper.worksheetId} refreshKey={`${resultsPhase}:${grading}`} freeTest={freeWritten} notCountedReason={null} />
                   <ChapterTestUploadPanel
                     name={nomen.name}
                     code={nomen.code}
@@ -2520,7 +2584,7 @@ export default function ChapterTestPage() {
                   {fullResponse ? resultCardParts(fullResponse).tail : ""}
                 </div>
                 <SeriesChecksLeftLine uid={user?.uid ?? null} worksheetId={paper.worksheetId} refreshKey={`${resultsPhase}:${grading}`} freeTest={freeWritten} notCountedReason={notCountedReasonOf(fullResponse?.results)} />
-                <NotFoundAddPageLine response={fullResponse} onAddPage={addMissingPage} />
+                <NotFoundAddPageLine response={fullResponse} onAddPage={markContext("fresh") ? openMissing("fresh") : undefined} />
                 {/* MARK-ON-PHOTO-2 — the same action as the scorecard's, for each question that can be pointed to on the photo. */}
                 {bankMarkableRows(fullResponse).length > 0 && (
                   <p className="lt-ct__nfna" data-testid="ct-mark-on-photo">
@@ -2671,7 +2735,7 @@ export default function ChapterTestPage() {
             <ResultsScorecard
               askFirstFeedback // FIRST-FEEDBACK-1 — live, just-graded scorecard only
               limitKey={{ kind: "chapter-test", resultKey: nomen.code, worksheetId: paper.worksheetId }} // LIMITS-1 PR-2 — Chapter Test surface
-              variant={withRevealAnswer(withMarkOnPhoto(withSeriesWorksheet(withPaperTutorAsks(withGuideTarget(chapterTestScorecardVariant({
+              variant={withMissingPage(withRevealAnswer(withMarkOnPhoto(withSeriesWorksheet(withPaperTutorAsks(withGuideTarget(chapterTestScorecardVariant({
                 name: nomen.name,
                 code: nomen.code,
                 phase: "full",
@@ -2689,8 +2753,6 @@ export default function ChapterTestPage() {
                 // has no such view, so closing dropped the student onto a summary card whose only
                 // primary action reopened the panel they had just left - a loop with no way on.
                 onReadSheet: revealGradedSheet,
-                // LIVE-FIX-1 #5 - "If you answered these, upload all your pages again, including the missing one": back to this paper's upload step (re-upload rules unchanged).
-                onAddPage: addMissingPage,
                 onPractise: practiseTopic,
                 // TEST-SERIES-1: the PDFs are for a Test Series / Board Pass holder.
                 ...(seriesDownloadAccess
@@ -2712,7 +2774,7 @@ export default function ChapterTestPage() {
                 onReveal: revealContext("fresh") ? revealQuestion("fresh") : null,
                 busy: revealBusy,
                 error: revealError,
-              })}
+              }), fullResponse, { onUpload: markContext("fresh") ? openMissing("fresh") : null, busy: missingBusy })}
               onClose={() => setScorecardOpen(false)}
             />
           )}

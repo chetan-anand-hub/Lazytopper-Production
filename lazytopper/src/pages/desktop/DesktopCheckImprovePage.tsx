@@ -1,4 +1,6 @@
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { isNotFoundNotAttempted, withNotFoundAsNotAttempted } from "../../lib/notFoundNotAttempted";
+import { missingPageSummary, SINGLE_REUPLOAD_ACTION, SINGLE_REUPLOAD_LINE } from "../../lib/missingPage";
 import { flushSync } from "react-dom";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ReturnTicketStrip, useReturnTicket } from "../../components/navigation/ReturnTicket";
@@ -144,6 +146,7 @@ import {
   ciPaperMixLabel,
   storedCheckImproveScorecardVariant,
   withRevealAnswer,
+  withMissingPage,
 } from "../../components/results/scorecardVariants";
 // FREE-CHECK-1b — one free marked upload for a signed-out visitor. Every import below is
 // reached only when VITE_FREE_CHECK_ENABLED is on and nobody is signed in (or a signed-in
@@ -2668,6 +2671,8 @@ const DesktopCheckImprovePageInner: React.FC<{
   ): Promise<boolean> {
     if (!detectedQuestions) return false;
       if (g.couldNotRead) return false;
+      // MISSING-PAGE-1: "Not attempted · 0" (not found on the pages) — never MI, never an attempt.
+      if (isNotFoundNotAttempted(g)) return false;
       // PR-2 — an answer that was not graded (option unread, or it does not match its
       // question) records nothing anywhere: no MI entry, no attempt (owner addendum).
       if (!isGradedQuestion(g)) return false;
@@ -2894,7 +2899,9 @@ const DesktopCheckImprovePageInner: React.FC<{
       // the student's paper ("as read from your paper"; a section the read only inferred is flagged
       // "check"). Display only: it is NOT sent to the grader, so no mark and no mistake type can move.
       // The stamp rides the saved response, so the restored card shows the same lens.
-      const counted = withEffectiveCounts(response);
+      // MISSING-PAGE-1 (owner ruling 10 Dec 2026, every surface): an answer not found on the pages is "Not attempted · 0" (in the
+      // total, never a mistake, never MI); only an unreadable answer stays not graded.
+      const counted = withEffectiveCounts(withNotFoundAsNotAttempted(response));
       const shownLens = stampLens(counted, (_r, i) => {
         const d = detectedItemForResult(detectedQuestions, counted.results, i);
         if (!d) return null;
@@ -3614,7 +3621,7 @@ const DesktopCheckImprovePageInner: React.FC<{
             reopened
             pdfProgress={reopenPdf.progress} // PDF-FEEDBACK-1
             pdfError={reopenPdf.error}
-            variant={withRevealAnswer(storedCheckImproveScorecardVariant(reopen, {
+            variant={withMissingPage(withRevealAnswer(storedCheckImproveScorecardVariant(reopen, {
               gradedDateLabel: new Date(reopen.gradedAt).toLocaleDateString("en-GB", {
                 day: "numeric",
                 month: "short",
@@ -3633,7 +3640,9 @@ const DesktopCheckImprovePageInner: React.FC<{
               onReveal: !isFreeMode && user?.uid && !user.isLocalSession && reopenResponse && reopenResponse.results.length > 1 ? (i: number) => void revealReopenAnswer(i) : null,
               busy: revealBusy,
               error: revealError,
-            })}
+            // MISSING-PAGE-1: a re-opened check LISTS what was missing / unreadable (honest); it offers no upload — the stored paper
+            // keeps no question inputs to grade against (a new check of the paper does).
+            }), reopenResponse, { single: !!reopenResponse && reopenResponse.results.length === 1 })}
             onClose={() => {
               setReopen(null);
               setReopenResponse(null);
@@ -4639,7 +4648,7 @@ const DesktopCheckImprovePageInner: React.FC<{
             pdfError={livePdf.error}
             // MOMENTS-1 M6 — "We couldn't read any answers": Ziggy, then Byte (guide arm, every time).
             allPendingSlot={(ap) => <GuideMomentSlot show={ciProblemMoments && isUnreadAllPending(ap)} moment="m6" step="unread" />}
-            variant={withRevealAnswer(withGuideTarget(checkImproveScorecardVariant({
+            variant={withMissingPage(withRevealAnswer(withGuideTarget(checkImproveScorecardVariant({
               returnTicket: overlay
                 ? { label: "Back to your tutor", onReturn: overlayReturn }
                 : returnTicketInput,
@@ -4681,7 +4690,16 @@ const DesktopCheckImprovePageInner: React.FC<{
               onReveal: !isFreeMode && user?.uid && !user.isLocalSession ? (i: number) => void revealCiAnswer(i) : null,
               busy: revealBusy,
               error: revealError,
-            })}
+            // MISSING-PAGE-1 (owner rulings A): the Answer Checker's partial-grade path is "Mark it on your photo" (MARK-ON-PHOTO-1: the
+            // paper's mark pass — the mark rides THIS paper's slot, charged only when graded, 3 per question). The box's one button
+            // opens it on the first listed question with a photo of just that page; the box shrinks as each is marked.
+            }), ws, (() => {
+              const first = isFreeMode ? -1 : (missingPageSummary(ws)?.indexes.find((i) => isMarkableRow(ws.results[i]) || isNotFoundNotAttempted(ws.results[i])) ?? -1);
+              return {
+                onUpload: first >= 0 ? () => { setScorecardOpen(false); setMarkError(null); setMarkIndex(first); } : null,
+                busy: markBusy,
+              };
+            })())}
             onClose={() => setScorecardOpen(false)}
           />
         )}
@@ -4859,7 +4877,7 @@ const DesktopCheckImprovePageInner: React.FC<{
                 {/* PR-2 (B8) — a question that was not graded says so in the owner's words. */}
                 <GradeStateNotice question={g} />
                 {/* MARK-ON-PHOTO-1 — point to the answer instead of re-uploading the paper (signed-in only). */}
-                {!isFreeMode && isMarkableRow(g) && (
+                {!isFreeMode && (isMarkableRow(g) || isNotFoundNotAttempted(g)) && (
                   <MarkOnPhotoButton label={`Q${g.qNumber}`} disabled={markBusy} onClick={() => { setMarkError(null); setMarkIndex(qi); }} />
                 )}
                 {graded && g.teacherNote && (
@@ -4950,15 +4968,18 @@ const DesktopCheckImprovePageInner: React.FC<{
           title={`${resultCtx.topicName || resultCtx.subject} · ${
             resultCtx.question.length > 60 ? resultCtx.question.slice(0, 57) + "…" : resultCtx.question
           }`}
+          // MISSING-PAGE-1 (review S1): a single answer not found / not read stays NOT GRADED (never a final 0), with the owner's
+          // single-question line and "Upload it again".
           description="Nothing was marked, scored 0 or saved for this answer."
           actions={
             <button type="button" style={buttonAccent} onClick={resetToInput}>
-              Try again
+              {SINGLE_REUPLOAD_ACTION}
             </button>
           }
         />
-        <div style={{ ...cardStyle, padding: 24 }}>
+        <div style={{ ...cardStyle, padding: 24 }} data-testid="ci-single-reupload">
           <GradeStateNotice question={result} />
+          <p><b>{SINGLE_REUPLOAD_LINE}</b></p>
         </div>
       </div>,
       "Graded result",
@@ -5039,7 +5060,7 @@ const DesktopCheckImprovePageInner: React.FC<{
           pdfError={livePdf.error}
           // MOMENTS-1 M6 — "We couldn't read any answers": Ziggy, then Byte (guide arm, every time).
           allPendingSlot={(ap) => <GuideMomentSlot show={ciProblemMoments && isUnreadAllPending(ap)} moment="m6" step="unread" />}
-          variant={withGuideTarget(checkImproveScorecardVariant({
+          variant={withMissingPage(withGuideTarget(checkImproveScorecardVariant({
               returnTicket: overlay
                 ? { label: "Back to your tutor", onReturn: overlayReturn }
                 : returnTicketInput,
@@ -5058,7 +5079,10 @@ const DesktopCheckImprovePageInner: React.FC<{
           // GUIDE-SCORE-1 — Byte's link: the same topic worksheet as "Practise {topic}".
           resultCtx.topicSlug
             ? { to: worksheetForTopicPath(resultCtx.subject, resultCtx.topicSlug), chapter: resultCtx.topicName }
-            : null)}
+            : null),
+          // MISSING-PAGE-1 (owner rulings A): a single answer not found / not read — "We couldn't find / read your answer — upload it
+          // again": back to the input with the SAME question and code (stable MI ids). The unread check charged nothing.
+          withEffectiveCounts(singleCheckToWorksheetResponse(result)), { single: true, onUpload: resetToInput })}
           // ONE-MINUTE-1 step 3: under the typed result, one line to the existing Upload tab.
           belowScore={!overlay && ladderTyped ? <LadderPhotoCta
               onTap={ciLadderPhoto}

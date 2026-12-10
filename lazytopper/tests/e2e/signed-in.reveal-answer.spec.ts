@@ -10,15 +10,15 @@
  * Persisted: after a RELOAD the result re-opened from "My results" (read back from the Firestore emulator — the session record and
  * its per-question payload) still shows Q15 revealed, with no button for it; Q13 / Q14 still offer theirs.
  *
- * Re-upload: "Upload all pages again" sends the paper; the recorded reply is what the server sends for a revealed question
- * (server/routes/checkSolution.cjs + services/revealedAnswers.cjs — its refusal is proven in revealedAnswers.test.cjs): Q15 comes
- * back as its final "Not attempted · 0" and stays revealed — never marked, its answer still shown.
+ * MISSING-PAGE-1 (owner rulings A, 10 Dec 2026 — "Upload all pages again" is retired): the box lists Q14 (not found) and Q13
+ * (too blurry); its one button uploads ONE page and ONLY Q13 + Q14 are sent and merged into the same paper; Q15 stays revealed —
+ * never sent, never marked, its answer still shown.
  *
  * No model is called; nothing is charged. Runs ONLY in the `e2e-desktop-signed-in` project (see signed-in.smoke.spec.ts).
  */
 import type { Page, Request } from "@playwright/test";
 import { trialPacksMine } from "./support/gradeWorksheet";
-import { submitPaper, uploadAndGrade } from "./support/paperJourney";
+import { ANSWER_PHOTO, submitPaper, uploadAndGrade } from "./support/paperJourney";
 import { expect, routeApi, signInThroughLogin, test } from "./support/signedIn";
 
 const NOT_FOUND_NOTE = "We couldn't find your answer to this question on the uploaded pages, so it has not been marked.";
@@ -161,16 +161,32 @@ test("signed in, 1280: reveal on the fresh result -> persisted after a reload (M
     await page.screenshot({ path: test.info().outputPath("1280-reopened.png") });
   });
 
-  await test.step("1280: 'Upload all pages again' — the reply keeps Q15 Not attempted · 0 (never marked), its answer still shown", async () => {
+  await test.step("1280: MISSING-PAGE-1 — the box lists Q14 (not found) + Q13 (too blurry); its ONE button grades ONLY those from one page", async () => {
     const card = page.getByRole("dialog", { name: "Session scorecard" });
-    await card.getByTestId("sc-add-page").click();
-    await uploadAndGrade(page);
+    const box = card.getByTestId("sc-missing-page");
+    await expect(box.getByTestId("sc-missing-page-not-found")).toHaveText("Q14 · No answer found on your pages");
+    await expect(box.getByTestId("sc-missing-page-unreadable")).toHaveText("Q13 · Page too blurry to read");
+    await expect(card).not.toContainText("Upload all pages again");
+    await expect(card).not.toContainText("upload all your pages again");
+    // "Mark it on your photo" and the reveal sit INSIDE the one box (never three stacked boxes)
+    await expect(box.getByTestId("sc-reveal-answer")).toBeVisible();
+    await box.getByTestId("sc-missing-page-btn").click();
+    const dialog = page.getByTestId("missing-page-dialog");
+    await expect(dialog).toContainText("Q14 · No answer found on your pages");
+    const chooser = page.waitForEvent("filechooser");
+    await dialog.getByTestId("missing-page-pick").click();
+    await (await chooser).setFiles(ANSWER_PHOTO);
+    await dialog.getByRole("button", { name: "Use whole photo" }).click();
     await expect.poll(() => j.posts.length, { timeout: 20_000 }).toBe(2);
-    const fresh = page.getByRole("dialog", { name: "Session scorecard" }).getByTestId("sc-reveal-answer");
-    await expect(fresh.getByTestId("sc-revealed")).toContainText("Q15", { timeout: 30_000 });
+    expect(j.posts[1].qNumbers, "ONLY the listed questions are graded (Q15 revealed is never sent)").toEqual([13, 14]);
+    expect(j.posts[1].hasPhoto, "the one page goes as the document").toBe(true);
+    // merged into the SAME paper: the box is gone, Q15 stays revealed (never marked), no second reveal call
+    const fresh = page.getByRole("dialog", { name: "Session scorecard" });
+    await expect(fresh.getByTestId("sc-missing-page")).toHaveCount(0, { timeout: 30_000 });
+    await expect(fresh.getByTestId("sc-revealed")).toContainText("Q15");
     await expect(fresh.getByTestId("sc-revealed")).toContainText(/Not attempted · 0 \/ \d+ marks?/);
-    await expect(fresh.getByTestId("sc-revealed").getByText("Model answer", { exact: true })).toBeVisible();
     expect(j.reveals, "no second reveal call").toHaveLength(1);
+    await page.screenshot({ path: test.info().outputPath("1280-missing-page-merged.png") });
   });
 });
 

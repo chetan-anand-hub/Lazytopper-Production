@@ -407,6 +407,28 @@ describe("§6 — interrupted: final rows stay; 'grade the remaining N' re-submi
     expect(out.results[0]).not.toHaveProperty("index");
   });
 
+  it("MISSING-PAGE-1 (ruling D) — a subset sent with the paper's plan carries the rows already final; the server's merge is the page's", async () => {
+    const err = new GradingJobInterruptedError([row(0, true), interruptedRow(1), interruptedRow(2)] as never, "ws-1");
+    const recordPlan = { v: 1, key: "k".repeat(32), kind: "worksheet", code: "WS-M-RN-01" } as never;
+    script = [() => ({ status: 200, body: { ...FINAL, results: [graded(2, 2), graded(3, 1)] } })];
+    const out = await gradeWorksheet({ ...REQ, recordPlan }, { surface: "worksheet", job: { store: memoryStore(), paperKey: "ws-1", continueFrom: err } });
+    const sent = JSON.parse(posts()[0].body as string) as { recordPlan: { key: string; carry: { total: number; kept: Array<{ index: number; row: Record<string, unknown> }>; remaining: number[] } } };
+    expect(sent.recordPlan.key).toBe("k".repeat(32));
+    expect(sent.recordPlan.carry.total).toBe(3);
+    expect(sent.recordPlan.carry.remaining).toEqual([1, 2]);
+    expect(sent.recordPlan.carry.kept.map((k) => k.index)).toEqual([0]);
+    expect(sent.recordPlan.carry.kept[0].row).not.toHaveProperty("index"); // a row, not a job row
+    // the server merges the subset body into the carry with THE SAME function: identical to what the page shows
+    const { mergeCarriedBody } = await import("../services/planCarry");
+    expect(mergeCarriedBody(sent.recordPlan.carry as never, REQ.worksheetId, { ...FINAL, results: [graded(2, 2), graded(3, 1)] } as never)).toEqual(out);
+  });
+
+  it("MISSING-PAGE-1 — the carried-plan size cap mirrors the plan's own cap", async () => {
+    const { CARRIED_PLAN_MAX_CHARS } = await import("./gradingJobs");
+    const { RECORD_PLAN_MAX_BYTES } = await import("../services/durableRecordPlan");
+    expect(CARRIED_PLAN_MAX_CHARS).toBe(RECORD_PLAN_MAX_BYTES);
+  });
+
   it("N6 — 'grade the remaining' picks questions by INDEX and sends at most one upload per printed number", async () => {
     // Q2 is printed twice (indices 1 and 2); only index 2 was interrupted.
     const dupReq = {
@@ -464,6 +486,30 @@ describe("N4 — a job kept after a network give-up is resumed only for the SAME
     await giveUp(store);
     script = [() => ({ status: 200, body: { ok: true, jobId: JOB_ID, state: "done", total: 3, done: 3, results: [], final: FINAL } })];
     await gradeWorksheet(REQ, { surface: "worksheet", job: { store, paperKey: "ws-1" } });
+    expect(posts()).toHaveLength(0);
+    expect(polls()[0].url).toBe(POLL);
+  });
+});
+
+/* ── MISSING-PAGE-1 review S4: a missing-page grade timed out on the device is retried WITHOUT a second charge ── */
+
+describe("MISSING-PAGE-1 (review S4) — retry after a time-out resumes the SAME job: graded and charged once", () => {
+  it("the same page sent again is the same request (content-derived plan key, per-paper store): no second POST", async () => {
+    const { missingPageJob, missingPageKey } = await import("../services/missingPagePlan");
+    const wid = "ws-missing-page-s4";
+    const key = await missingPageKey(wid, [2, 3], "UEFHRQ==");
+    expect(key).toMatch(/^[0-9a-f]{32}$/);
+    expect(await missingPageKey(wid, [2, 3], "UEFHRQ==")).toBe(key); // the same page -> the same key
+    expect(await missingPageKey(wid, [2, 3], "T1RIRVI=")).not.toBe(key); // another photo -> another key (a new grade)
+    const req = () => ({ ...REQ, worksheetId: wid, questions: REQ.questions.slice(1), imageBase64: "UEFHRQ==", recordPlan: { v: 1, key, kind: "worksheet", code: "WS-M-RN-01" } as never });
+    // 1st tap: accepted, then the device loses the server (the server goes on, grades and charges)
+    script = [() => ({ status: 202, body: ACCEPTED }), ...Array.from({ length: MAX_CONSECUTIVE_POLL_FAILURES }, () => () => "network" as const)];
+    await expect(gradeWorksheet(req(), { surface: "worksheet", job: missingPageJob(wid) })).rejects.toBeInstanceOf(GradingNetworkError);
+    expect(posts()).toHaveLength(1);
+    requests = [];
+    // 2nd tap, the same page: the kept job is polled — NO second grade request, so no second charge
+    script = [() => ({ status: 200, body: { ok: true, jobId: JOB_ID, state: "done", total: 2, done: 2, results: [], final: FINAL } })];
+    await gradeWorksheet(req(), { surface: "worksheet", job: missingPageJob(wid) });
     expect(posts()).toHaveLength(0);
     expect(polls()[0].url).toBe(POLL);
   });

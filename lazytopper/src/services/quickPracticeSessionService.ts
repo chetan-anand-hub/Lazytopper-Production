@@ -26,6 +26,7 @@
 //     (the shipped "no visible reasoning → no MI intel" invariant, D-PROG-2);
 //   • a session where NOTHING was attempted writes NO record — no fabricated history.
 
+import { isNotFoundNotAttempted, notFoundAsNotAttempted } from "../lib/notFoundNotAttempted";
 import { asRevealedRow } from "../lib/revealAnswer";
 import type { RevealedModel } from "../lib/revealAnswerCopy";
 import { stampLens } from "../components/results/sectionTypeLens";
@@ -162,6 +163,9 @@ export interface QuickPracticeEntry {
   /** The server's own `notGraded` reason (A's PR-3; owner-approved 2026-10-05), kept so the sheet
    *  says THAT reason ("try again", "couldn't grade it reliably"). Absent unless the server sent one. */
   notGradedReason?: NotGradedReason;
+  /** MISSING-PAGE-1 (owner ruling 10 Dec 2026, every surface) — this answer was NOT FOUND on the photo: `graded` holds its
+   *  "Not attempted · 0" (in the total, never a mistake: the MI feed reads the RAW row, which is not graded). Absent otherwise. */
+  notFoundOnPages?: true;
   /** FOLLOWUPS-1 C1 — the option text the student picked (an MCQ only). STORED ONLY: it rides
    *  the perQuestion payload so a reopened scorecard can say "Your answer"; nothing grades on it.
    *  Absent for an unpicked or written-only answer, and for a pick made in review mode. */
@@ -1039,10 +1043,19 @@ export async function gradeQuickPracticeBatch(args: {
     if (!byQNumber.has(qNumber)) byQNumber.set(qNumber, result);
   }
 
+  // MISSING-PAGE-1 (owner ruling 10 Dec 2026, every surface): an answer not found on the photo is "Not attempted · 0" on what the
+  // set SHOWS and SAVES (the paper rule: only when something real was graded). The MI feed below keeps reading the RAW rows, so a
+  // not-found answer is never a mistake and never an attempt.
+  const shownRows = new Map(notFoundAsNotAttempted([...byQNumber.values()]).map((r) => [r.qNumber, r] as const));
   const entries = answers.map((answer) => {
     const entry = localEntry(answer);
-    const result = byQNumber.get(answer.qNumber);
-    if (!result) return entry;
+    const sentRow = byQNumber.get(answer.qNumber);
+    if (!sentRow) return entry;
+    // REVIEW S2: an answer the student also gave IN THE APP (an MCQ pick, typed working) was not "missing from the photo" — it is
+    // never converted or flagged (an MCQ is scored from its pick, as before).
+    const inApp = nonEmpty(answer.pickedOption) || nonEmpty(answer.textAnswer);
+    const result = inApp ? sentRow : shownRows.get(answer.qNumber) ?? sentRow;
+    if (isNotFoundNotAttempted(result)) entry.notFoundOnPages = true;
     const raw = batchGradeToCheckSolution(result);
     // ★★★ SITE 1 of 2 — WHAT THE SCORECARD RENDERS. `entry.graded` is the value
     // `PracticePage` hands to `buildGradedAnswer`, so an objective question's mark is

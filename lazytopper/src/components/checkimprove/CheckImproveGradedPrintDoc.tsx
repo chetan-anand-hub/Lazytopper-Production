@@ -6,7 +6,6 @@ import {
   effectivePaperCounts,
   gradeStateCopy,
   gradeStateOf,
-  isNotFoundOnPages,
   isGradedQuestion,
   isQuestionNotAttempted,
   notGradedSummaryLine,
@@ -17,6 +16,7 @@ import {
   type MarksLostByType,
   type MistakeTypeCounts,
 } from "../../lib/mistakeDisplay";
+import { missingPageSheetLines } from "../../lib/missingPage";
 import { BRAND_MARK_SRC } from "../../config/brandMark";
 import {
   GRADED_SHEET_CSS,
@@ -266,6 +266,10 @@ export function CheckImproveGradedPrintDoc({
   const status =
     unreadCount > 0 || mismatchCount > 0 || notGradedCount > 0 || notFoundCount > 0 || outOfScopeCount > 0 ? (
       <>
+        {/* MISSING-PAGE-1 (owner rulings A) - the summary lines (no instruction): "Q3 · Not graded — page could not be read". */}
+        {missingPageSheetLines({ results: questions } as unknown as WorksheetGradeResponse).map((line) => (
+          <div key={line} className="lt-gp__pending" data-testid="gp-missing-page-line">{line}</div>
+        ))}
         {notFoundCount > 0 && (
           <div className="lt-gp__pending" data-grade-state="not-found">
             <b>{notFoundCount} {notFoundCount === 1 ? "question" : "questions"} not answered</b> on the pages you
@@ -275,8 +279,7 @@ export function CheckImproveGradedPrintDoc({
         {unreadCount > 0 && (
           <div className="lt-gp__pending">
             <b>{unreadCount} {unreadCount === 1 ? "page" : "pages"} pending</b> — couldn&rsquo;t be read
-            clearly. <b>Not</b> graded and <b>not</b> scored 0. Re-upload a clearer photo to grade
-            {unreadCount === 1 ? " it" : " them"}.
+            clearly. <b>Not</b> graded and <b>not</b> scored 0.
           </div>
         )}
         {mismatchCount > 0 && (
@@ -339,7 +342,6 @@ export function CheckImproveGradedPrintDoc({
         <SheetLegend />
 
         {questions.map((q, qi) => {
-          const label = q.qNumber != null ? `Q${q.qNumber}` : "Q";
           const state = gradeStateOf(q);
           return (
             <SheetQuestion
@@ -353,7 +355,7 @@ export function CheckImproveGradedPrintDoc({
               pendingNote={
                 <div className="lt-gp__pendnote" data-grade-state={state}>
                   ⚠ {gradeStateCopy(q)} — <b>not graded, not scored 0</b>
-                  {state === "could-not-read" && !isNotFoundOnPages(q) ? <>. Re-upload a clearer photo of {label} to grade it.</> : "."}
+                  {/* MISSING-PAGE-1: a printed sheet carries no instruction (it cannot upload). */}.
                 </div>
               }
             />

@@ -34,6 +34,7 @@ import { resolveCanonicalSlug } from "../../data/syllabus/canonicalTopicSlug";
 import { resolveTopicDisplayName } from "../../utils/topicResolver";
 import { formatScoreNumber } from "./scoreNumber";
 import { notFoundAddPageLine, notFoundLead, notFoundSummary } from "../../lib/notFoundNotAttempted";
+import { missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../../lib/missingPage";
 import { isRevealAnswerDisabled, isRevealedRow, revealableRows, revealedModelOf, type RevealedModel } from "../../lib/revealAnswer";
 import { bankMarkableRows } from "../../services/markOnPhoto";
 import type { BoardScoreView } from "../../lib/fullmock/boardEstimate";
@@ -392,6 +393,11 @@ export interface ScorecardVariant {
   markOnPhoto?: ScorecardMarkOnPhoto | null;
   /** REVEAL-ANSWER-1 — "I didn't answer this — show the answer" on the questions not marked yet, and the answers revealed. */
   revealAnswer?: ScorecardRevealAnswer | null;
+  /** MISSING-PAGE-1 (owner rulings A, 10 Dec 2026) — EVERY grading surface: "Q14, Q22 · No answer found on your pages" /
+   *  "Q31 · Page too blurry to read" with ONE button, "Upload the missing / clearer page" (single question: "We couldn't find /
+   *  read your answer — upload it again"). When present it REPLACES `notFoundNotAttempted`, and the "Mark it on your photo" and
+   *  reveal rows render INSIDE it (one calm block). Absent/null -> nothing. */
+  missingPage?: ScorecardMissingPage | null;
   allPending?: ScorecardAllPending | null;
   /** BATCH-2 · the set scorecard's MCQ/written split. Absent everywhere else. */
   split?: ScorecardSplit | null;
@@ -1583,6 +1589,43 @@ export function withRevealAnswer<V extends ScorecardVariant>(
       revealed,
       ...(canReveal ? { onReveal: opts.onReveal } : {}),
       ...(canReveal && opts.onRevealAll && items.length >= 2 ? { onRevealAll: opts.onRevealAll } : {}),
+      ...(opts.busy ? { busy: true } : {}),
+      ...(opts.error ? { error: opts.error } : {}),
+    },
+  };
+}
+
+/** MISSING-PAGE-1 — the box (lib/missingPage.ts). Lines are the box's own words; `onUpload` opens the host's one-page upload. */
+export interface ScorecardMissingPage {
+  /** "Q14, Q22 · No answer found on your pages" (null when none). */
+  notFoundLine: string | null;
+  /** "Q31 · Page too blurry to read" (null when none). */
+  unreadableLine: string | null;
+  /** The single-question surfaces: "We couldn't find / read your answer — upload it again". */
+  single?: boolean;
+  /** The host's upload of the ONE page; absent -> the box lists, with no button (a paper the page cannot grade again). */
+  onUpload?: (() => void) | null;
+  busy?: boolean;
+  error?: string | null;
+}
+
+/** MISSING-PAGE-1 — the variant with its box for `response` (and the old LIVE-FIX-1 #5 block retired), or unchanged when nothing
+ *  on the paper is missing or unreadable. PURE. */
+export function withMissingPage<V extends ScorecardVariant>(
+  variant: V,
+  response: WorksheetGradeResponse | null | undefined,
+  opts: { onUpload?: (() => void) | null; single?: boolean; busy?: boolean; error?: string | null } = {},
+): V {
+  const sum = missingPageSummary(response);
+  if (!sum) return variant.notFoundNotAttempted ? { ...variant, notFoundNotAttempted: null } : variant;
+  return {
+    ...variant,
+    notFoundNotAttempted: null,
+    missingPage: {
+      notFoundLine: sum.notFound.length ? notFoundBoxLine(sum.notFound) : null,
+      unreadableLine: sum.unreadable.length ? unreadableBoxLine(sum.unreadable) : null,
+      ...(opts.single ? { single: true } : {}),
+      ...(opts.onUpload ? { onUpload: opts.onUpload } : {}),
       ...(opts.busy ? { busy: true } : {}),
       ...(opts.error ? { error: opts.error } : {}),
     },

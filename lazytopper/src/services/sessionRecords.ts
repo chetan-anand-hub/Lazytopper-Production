@@ -70,6 +70,7 @@ import {
 } from "../lib/mistakeDisplay";
 import { noteStudyDataChanged } from "./studyDataSignal";
 import type { ServerMiIntake } from "./durableRecordPlan";
+import { refreshIntakeItems } from "./miIntakeRefresh";
 // DURABLE-RESULTS-1: the pure record builders live in sessionRecordBuilders.ts (the grading server builds the SAME record with
 // the SAME code when a paper finishes while the tab is closed); re-exported here, so every caller is unchanged.
 import { recordFourTypeAndMarks } from "./sessionRecordBuilders";
@@ -1066,7 +1067,10 @@ async function setPayloadGuarded(uid: string, target: SessionPerQuestionPayload,
       // DURABLE-RESULTS-1 (review R1 / C2): the MI rows a pending/claimed intake feeds from are never dropped by a page's replace
       // — and a write that names its grade (`miIntakeKey`) carries them only from the stored payload of that SAME grade.
       const sameGrade = target.miIntakeKey === undefined || cur?.miIntakeKey === target.miIntakeKey;
-      if (cur?.miIntake && sameGrade) carried = { ...target, miIntake: cur.miIntake, ...(cur.miIntakeKey ? { miIntakeKey: cur.miIntakeKey } : {}) };
+      // #2009 REVIEW N1: an UNKEYED write (a mark on the photo, a reveal, a missing-page grade) refreshes the carried rows of the
+      // questions it changed, so the next reader never feeds a question's PRE-mark row (services/miIntakeRefresh.ts).
+      const mi = cur?.miIntake && target.miIntakeKey === undefined ? refreshIntakeItems(cur.miIntake, target.response) : cur?.miIntake;
+      if (mi && sameGrade) carried = { ...target, miIntake: mi, ...(cur?.miIntakeKey ? { miIntakeKey: cur.miIntakeKey } : {}) };
     }
     const data = stripUndefined({ ...carried, updatedAt: queuedAt });
     await fs.setDoc(ref, data);

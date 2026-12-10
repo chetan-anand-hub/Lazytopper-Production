@@ -135,10 +135,12 @@ describe("the revealed row", () => {
     expect(back.results[0].revealedModel?.finalAnswer).toBe("x = 2, 3");
   });
 
-  it("a revealed row is left out of the not-found share (never a lower share than the server's)", () => {
-    // 1 real answer + 1 not found + 2 revealed: without the rule the share is 1/4 (< 0.5, converts); with it, 1/2 (does not).
+  it("a revealed row stays revealed; a not-found row is 'Not attempted · 0' (MISSING-PAGE-1 ruling: no share gate for not-found)", () => {
     const rows = [graded(1, 2, 3), notFound(2, 3), asRevealedRow(unread(3, 3)), asRevealedRow(unread(4, 3))];
-    expect(notFoundAsNotAttempted(rows)[1].notFoundOnPages).toBeUndefined();
+    const out = notFoundAsNotAttempted(rows);
+    expect(out[1].notFoundOnPages).toBe(true);
+    expect(out[2]).toEqual(rows[2]);
+    expect(out[3]).toEqual(rows[3]);
   });
 });
 

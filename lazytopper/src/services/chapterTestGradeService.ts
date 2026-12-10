@@ -22,6 +22,7 @@
 // record, the scorecard hero + four-type + A–D lens, the graded PDF, and the re-open
 // payload — exactly the shape the worksheet path already produces.
 
+import { isNotFoundNotAttempted } from "../lib/notFoundNotAttempted";
 import { noteFirstGraded } from "../analytics/firstGraded";
 import type { AuthUser } from "../context/AuthContext";
 import type { GradingJobOptions } from "../ai/gradingJobs";
@@ -48,6 +49,8 @@ import { finalizeRecordPlan, interruptedBody, newPlanKey, planIfFits, type Chapt
 import { durablePlanWanted, noteGradeSaved, noteGradeSent, pageMiIntake, resumedPlanKey } from "./gradedWhileAway";
 import { recordRevealOnServer } from "./revealAnswerClient";
 import { adoptBankMark } from "./markOnPhoto";
+import { mergeMissingPageReply } from "../lib/missingPage";
+import { missingPageJob, missingPageKey, missingPagePlanFor } from "./missingPagePlan";
 import { conceptForBankQuestionId } from "./mistakeConcept";
 import { recordAttempt } from "./practiceInsights";
 import {
@@ -230,6 +233,9 @@ export async function recordChapterTestQuestion(
   // REVEAL-ANSWER-1 — a question the student chose to see the answer to is not a mistake and not an attempt: nothing is recorded
   // (the not-found / not-attempted rule). The server returns such a row on a later grade of the paper; it never reaches MI.
   if (g && g.revealedAnswer === true) return null;
+  // MISSING-PAGE-1 (owner ruling 10 Dec 2026): an answer NOT FOUND on the pages is "Not attempted · 0" — never a mistake, never an
+  // attempt, never MI / weak. Its row is graded (it is in the total), so the graded-row gate below would let it through.
+  if (isNotFoundNotAttempted(g)) return null;
   // PR-2 — not graded (unreadable, option unread, answer does not match its question) feeds
   // nothing: no MI entry, no attempt, never a 0.
   if (!isGradedQuestion(g) || !q) return null;
@@ -503,6 +509,94 @@ export async function markChapterTestQuestion(args: {
     console.warn("[chapterTestGradeService] marked record write failed", error);
   }
   return { kind: "marked", response: merged, ...(savedCode ? { savedCode } : {}), ...(savedRecord ? { record: savedRecord } : {}) };
+}
+
+/** MISSING-PAGE-1 — what an "Upload the missing / clearer page" grade did: the merged paper (rows `changed` took a new grade), or
+ *  "unread" (nothing on that page could be graded: the paper is left exactly as it was). */
+export type MissingPageOutcome =
+  | { kind: "merged"; response: WorksheetGradeResponse; changed: number[]; savedCode?: string; record?: SessionRecord }
+  | { kind: "unread" };
+
+/**
+ * MISSING-PAGE-1 (owner rulings A, 10 Dec 2026) — "Upload the missing / clearer page" on a Chapter Test result. ONLY the listed
+ * questions (`indexes`: not found on the pages / page too blurry) are graded, from the ONE page the student uploads (the document
+ * transport, so the grader finds them on the page), with the SAME fields the paper sent (chapterTestQuestionInput), under the
+ * paper's OWN id and paper pass — so it rides the paper's LIMITS-1 slot and, on a Test Series paper, spends one of the paper's
+ * checks ("Checks left: N of 2", its free re-check when the page is mostly unreadable) exactly like any check of the paper; fair
+ * use and the charge count ONLY the questions that come back graded (server/grading/charge.cjs). No new charging path.
+ *
+ * Every mark already given stays; a question graded now MERGES into the same paper (lib/missingPage.ts mergeMissingPageReply), is fed
+ * to MI once on its stable id, and the paper is re-saved through the SAME seam as a fresh grade and a mark (device cache, the
+ * record under the same code, its per-question payload rewritten whole). Synchronous, never a job. Errors throw.
+ */
+export async function gradeChapterTestMissingPage(args: {
+  user: AuthUser | null | undefined;
+  paper: PersistedWorksheet;
+  code: string;
+  subject: SessionSubject;
+  topicKey: string;
+  response: WorksheetGradeResponse;
+  indexes: number[];
+  image: { imageBase64: string; imageMimeType: string };
+  /** The paper's frozen Section A score (the saved copy's). With it the request carries the record plan (review S4: a closed tab
+   *  still merges server-side); without it the grade is still a job (a retry never charges twice). */
+  objective?: ObjectiveScore | null;
+}): Promise<MissingPageOutcome> {
+  const { user, paper, subject, topicKey, response, indexes, image } = args;
+  const listed = indexes.flatMap((i) => {
+    const row = response.results[i];
+    const q = row ? paper.questions.find((x) => x.qNumber === row.qNumber) : undefined;
+    return q ? [q] : [];
+  });
+  if (listed.length === 0) return { kind: "unread" };
+  // REVIEW S4 — the job path: the same page sent again resumes the same job (content-derived key), and the plan's carry lets the
+  // server merge and save the paper even if this tab is closed.
+  const key = await missingPageKey(paper.worksheetId, listed.map((q) => q.qNumber), image.imageBase64);
+  const job = missingPageJob(paper.worksheetId);
+  const plan = args.objective && user?.uid && !user.isLocalSession ? missingPagePlanFor("chapter-test", { key, code: args.code, subject, topicKey, paper, objective: args.objective, response, listed: listed.map((q) => q.qNumber) }) : undefined;
+  const reply = await gradeWorksheet(
+    { worksheetId: paper.worksheetId, subject: paper.subject, questions: listed.map(chapterTestQuestionInput), imageBase64: image.imageBase64, imageMimeType: image.imageMimeType, ...(plan ? { recordPlan: plan } : {}) },
+    { surface: "chapter-test", paperKey: paper.worksheetId, job },
+  );
+  // THE merge — the server's own when the plan is there (one builder: the page's paper IS the server's), else the page's.
+  const built = plan && user?.uid && reply && reply.ok !== false ? finalizeRecordPlan(plan, reply, user.uid) : null;
+  const local = mergeMissingPageReply(response, indexes, reply);
+  if (local.changed.length === 0) return { kind: "unread" };
+  const merged = built ? built.payload.response : local.response;
+  const changed = local.changed;
+  saveWorksheetGrade(paper.worksheetId, merged);
+  // MI exactly once: the server's record (if it saved one) is claimed; else the page feeds just the newly graded questions.
+  const intake = await pageMiIntake({
+    user, code: args.code, job: undefined, key: plan ? key : null, sentPlan: !!plan, items: built?.mi.items ?? null,
+    feedOne: (it) => recordChapterTestQuestion(user, paper.worksheetId, paper.questions.find((x) => x.qNumber === it.g.qNumber), it.g),
+    legacyFeed: async () => {
+      for (const i of changed) {
+        try {
+          // eslint-disable-next-line no-await-in-loop
+          await recordChapterTestQuestion(user, paper.worksheetId, paper.questions.find((x) => x.qNumber === merged.results[i].qNumber), merged.results[i]);
+        } catch (e) {
+          console.warn("[chapterTestGradeService] MI record for a missing-page answer failed (grade preserved)", e);
+        }
+      }
+    },
+  });
+  const keepPending = intake.keepPending && built ? { key, mi: built.mi } : null;
+  let savedCode: string | undefined;
+  let savedRecord: SessionRecord | undefined;
+  try {
+    const uid = user?.uid;
+    if (uid && !user?.isLocalSession) {
+      const code = currentCodeForPaper(user, paper.worksheetId, "chapter-test", args.code);
+      const record = buildChapterTestSessionRecord({ paper, code, subject, topicKey, response: merged, uid });
+      savedRecord = record;
+      const written = await writeFullRecord(user, uid, record, paper.worksheetId, merged, keepPending, plan ? key : null);
+      savedCode = written.code;
+      savedRecord = written.record;
+    }
+  } catch (error) {
+    console.warn("[chapterTestGradeService] missing-page record write failed", error);
+  }
+  return { kind: "merged", response: merged, changed, ...(savedCode ? { savedCode } : {}), ...(savedRecord ? { record: savedRecord } : {}) };
 }
 
 /** REVEAL-ANSWER-1 — what a reveal did: the paper with the row revealed (and, signed in, the record as re-saved), or why not. */

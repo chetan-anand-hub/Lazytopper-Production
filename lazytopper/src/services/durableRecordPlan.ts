@@ -31,6 +31,7 @@ import type { SessionFocusAggregates, SessionPerQuestionPayload, SessionRecord, 
 import { isGradedQuestion, withEffectiveCounts } from "../lib/mistakeDisplay";
 import { chapterTestFinalResponse, fullMockFinalResponse, worksheetFinalResponse } from "./paperGradeResponse";
 import { buildChapterTestSessionRecord, buildFullMockSessionRecord, buildWorksheetSessionRecord } from "./sessionRecordBuilders";
+import { isPlanCarry, mergeCarriedBody, type PlanCarry } from "./planCarry";
 
 export const RECORD_PLAN_VERSION = 1 as const;
 /** A plan larger than this is not sent (the request still grades; the page writes the record as before). */
@@ -40,14 +41,19 @@ export const MI_INTAKE_PENDING = "pending" as const;
 
 /** Every plan carries a one-time `key` (newPlanKey): the server copies it onto the record as `miIntakeKey`, so the page that
  *  sent the grade can CLAIM the MI intake for exactly this grade (gradedWhileAway.claimMiIntake). */
-export interface WorksheetRecordPlan {
+/** MISSING-PAGE-1 (owner ruling D): a "grade the remaining N" subset carries the whole paper's plan with the rows already final
+ *  (services/planCarry.ts); the server merges the subset into them before building the record. Absent on a whole-paper grade. */
+interface CarriedPlan {
+  carry?: PlanCarry;
+}
+export interface WorksheetRecordPlan extends CarriedPlan {
   v: typeof RECORD_PLAN_VERSION;
   key: string;
   kind: "worksheet";
   code: string;
   worksheet: PersistedWorksheet;
 }
-export interface ChapterTestRecordPlan {
+export interface ChapterTestRecordPlan extends CarriedPlan {
   v: typeof RECORD_PLAN_VERSION;
   key: string;
   kind: "chapter-test";
@@ -59,7 +65,7 @@ export interface ChapterTestRecordPlan {
   /** The qNumbers sent to the grader, in the order they were sent (the job's question order). */
   subjectiveQNumbers: number[];
 }
-export interface FullMockRecordPlan {
+export interface FullMockRecordPlan extends CarriedPlan {
   v: typeof RECORD_PLAN_VERSION;
   key: string;
   kind: "full-mock";
@@ -120,6 +126,7 @@ const isSubject = (v: unknown): v is SessionSubject => v === "maths" || v === "s
 export function isRecordPlan(v: unknown): v is RecordPlan {
   if (!isObj(v) || v.v !== RECORD_PLAN_VERSION || !isStr(v.code) || !CODE_RE.test(v.code)) return false;
   if (!isStr(v.key) || !KEY_RE.test(v.key)) return false;
+  if (v.carry !== undefined && !isPlanCarry(v.carry)) return false;
   if (v.kind === "worksheet") return v.code.startsWith("WS-") && isPaper(v.worksheet);
   if (v.kind !== "chapter-test" && v.kind !== "full-mock") return false;
   if (!v.code.startsWith(v.kind === "chapter-test" ? "CT-" : "FM-")) return false;
@@ -143,7 +150,9 @@ function miQuestionOf(q: PersistedWorksheetQuestion): MiQuestion {
  * `body` is the grade body the page would have received (the job's final v2 body, or the interrupted job's rows with
  * totals). Null when there is nothing honest to record (not ok / no rows / a plan that does not fit the body).
  */
-export function finalizeRecordPlan(plan: RecordPlan, body: WorksheetGradeResponse | null | undefined, uid: string): DurableResult | null {
+export function finalizeRecordPlan(plan: RecordPlan, gradeBody: WorksheetGradeResponse | null | undefined, uid: string): DurableResult | null {
+  // MISSING-PAGE-1 (ruling D): a carried subset's rows go back into the paper first — the page's own merge (planCarry.ts).
+  const body = plan.carry ? mergeCarriedBody(plan.carry, planWorksheetId(plan), gradeBody) : gradeBody;
   if (!uid || !body || body.ok !== true || !Array.isArray(body.results) || body.results.length === 0) return null;
   if (plan.kind === "worksheet") {
     const ws = plan.worksheet;

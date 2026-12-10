@@ -1,5 +1,6 @@
 // src/pages/PracticePage.tsx
 /* eslint-disable react-hooks/exhaustive-deps */
+import { asNotFoundNotAttempted } from "../lib/notFoundNotAttempted";
 import type { WorksheetGradeResponse, WorksheetQuestionGrade } from "../ai/aiClient";
 import { asRevealedRow, bankModelOf, isRevealAnswerDisabled, revealPick } from "../lib/revealAnswer";
 import { AWAITING_UPLOAD_NOTE, type RevealedModel } from "../lib/revealAnswerCopy";
@@ -750,6 +751,7 @@ import {
   aggregateMarksLost,
   quickPracticeGradedScorecardVariant,
   withRevealAnswer,
+  withMissingPage,
   quickPracticeScorecardVariant,
   reopenedQuickPracticeScorecardVariant,
   singleChapterPracticeTarget,
@@ -3975,12 +3977,25 @@ const packTopicKey = useMemo(() => {
   );
   const withQpRevealBlock = (variant: ScorecardVariant, entries: QuickPracticeEntry[]): ScorecardVariant => {
     const view = qpRevealView(committedPoolSelection.displayed, entries, revealedById);
-    return withRevealAnswer(variant, view, {
+    // MISSING-PAGE-1 (owner rulings A): the set's answers whose photo could not be read (never a timeout or another reason) are
+    // named in the box's own words — "Q3 · Page too blurry to read". Listed only on this surface (see the PR: a Quick Practice
+    // merged re-grade of just those answers is a follow-up), never a guessed mark.
+    const unread: WorksheetQuestionGrade[] = committedPoolSelection.displayed.flatMap((q, i) => {
+      const e = entries[i];
+      // REVIEW S2: an answer also given in the app (an MCQ pick) is never flagged as missing from the photo.
+      if (String(q.id) in revealedById || !e || e.pickedOption) return [];
+      const totalMarks = Number(q.marks) || 0;
+      // not found on the photo: "Not attempted · 0" (graded), listed as "No answer found on your pages"
+      if (e.notFoundOnPages) return [asNotFoundNotAttempted({ qNumber: i + 1, couldNotRead: true, totalMarks, note: "not found on the uploaded pages" } as WorksheetQuestionGrade)];
+      const st = !e.graded ? e.notGraded : undefined;
+      return st === "could-not-read" || st === "unread-option" ? [{ qNumber: i + 1, couldNotRead: true, totalMarks } as WorksheetQuestionGrade] : [];
+    });
+    return withMissingPage(withRevealAnswer(variant, view, {
       onReveal: canRevealQp ? (i: number) => void revealQp(view, [i]) : null,
       onRevealAll: canRevealQp ? (ix: number[]) => void revealQp(view, ix) : null,
       busy: qpRevealBusy,
       error: qpRevealError,
-    });
+    }), { ok: true, results: unread, totalQuestions: unread.length, gradedCount: 0, pendingCount: unread.length, gradedMarksAwarded: 0, gradedMarksTotal: 0, worksheetTotalMarks: 0 });
   };
 
   const liveEntriesSoFar = useMemo<QuickPracticeEntry[]>(() => {

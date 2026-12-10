@@ -62,6 +62,7 @@ import {
   writeFullMockPartialRecord,
   gradeFullMockUpload,
   markFullMockQuestion,
+  gradeFullMockMissingPage,
   revealFullMockQuestion,
 } from "../services/fullMockGradeService";
 import { MARK_ON_PHOTO_ACTION, MARK_STILL_UNREAD_COPY, bankMarkableRows, markErrorMessage, uploadedPhotoPages } from "../services/markOnPhoto";
@@ -113,6 +114,7 @@ import {
   loadFullMockSession,
   clearFullMockSession,
   findInProgressSession,
+  submittedSittingCodes,
   fullMockJobStore,
   listFullMockSessions,
   remainingMs,
@@ -131,6 +133,7 @@ import {
   withPaperTutorAsks,
   withGuideTarget,
   withMarkOnPhoto,
+  withMissingPage,
   withRevealAnswer,
   type ScorecardTutorAsk,
   withSaleMock,
@@ -169,7 +172,8 @@ import { paperMarksScore, resultCardParts } from "../components/results/scoreTot
 import { boardEstimateDisabled } from "../lib/fullmock/boardEstimateFlag";
 import { CT_CSS } from "../components/chaptertest/chapterTestStyles";
 import NotFoundAddPageLine from "../components/chaptertest/NotFoundAddPageLine";
-import { ADD_PAGES_UPLOAD_BANNER, ADD_PAGES_USES_CHECK_LINE, notCountedReasonOf, notFoundSummary } from "../lib/notFoundNotAttempted";
+import { ADD_PAGES_USES_CHECK_LINE, notCountedReasonOf } from "../lib/notFoundNotAttempted";
+import { MISSING_PAGE_STILL_COPY, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../lib/missingPage";
 import { FM_CSS } from "../components/fullmock/fullMockStyles";
 // TS-FREE-SIGNEDOUT — a signed-out visitor sits a Test Series paper; sign-in is asked for only to get it marked.
 import SignInToMarkCard from "../components/testSeries/SignInToMarkCard";
@@ -216,6 +220,8 @@ import { FULL_MOCK_SECONDS_PER_MARK } from "../components/testAnalysis/testAnaly
 const TestAnalysisPanel = lazy(() => import("../components/testAnalysis/TestAnalysisPanel"));
 // MARK-ON-PHOTO-2 — the "Mark it on your photo" dialog, its own chunk (fetched on the first tap).
 const MarkOnPhotoDialog = lazy(() => import("../components/checkimprove/MarkOnPhoto").then((m) => ({ default: m.MarkOnPhotoDialog })));
+// MISSING-PAGE-1 — the "Upload the missing / clearer page" dialog, its own chunk (fetched on the first tap).
+const MissingPageDialog = lazy(() => import("../components/results/MissingPageDialog"));
 import FullMockPendingBanner from "../components/fullmock/FullMockPendingBanner";
 import { pendingMockRecords } from "../components/fullmock/pendingMocks";
 // FAIR-USE-UI-1 — the fair-use panel (UI1 at grading, UI3 before the mock starts).
@@ -442,6 +448,8 @@ export default function FullMockPage() {
       // the Test Series builders serve the paper's ORIGINAL version.
       const [all, readable] = await Promise.all([getSessionRecordsFromCloud(user?.uid), cloudHistoryReadable(user?.uid)]);
       sittingRecordsRef.current = readable ? all : null;
+      // MISSING-PAGE-1 (live finding FM-M-07): a sitting the account holds as SUBMITTED is never "in progress" on this device.
+      setInProgress((cur) => (cur && submittedSittingCodes(user?.uid, all).has(cur.code) ? findInProgressSession(user?.uid, submittedSittingCodes(user?.uid, all)) : cur));
       // REVEAL-SUBJECT-1: a record saved under the wrong subject (a Maths mock as science) is listed, counted and re-opened under
       // the subject its own code encodes (display + filters only; nothing is written).
       setRecords(withPaperSubjects(all));
@@ -789,8 +797,8 @@ export default function FullMockPage() {
   // ── In-progress resume (§8a) ─────────────────────────────────────────────────
   const [inProgress, setInProgress] = useState<FullMockSessionState | null>(null);
   useEffect(() => {
-    if (phase === "setup") setInProgress(findInProgressSession(sessionUid));
-  }, [phase, sessionUid]);
+    if (phase === "setup") setInProgress(findInProgressSession(sessionUid, submittedSittingCodes(sessionUid, records)));
+  }, [phase, sessionUid, records]);
 
   // ── Results state (two-phase) ────────────────────────────────────────────────
   const [objective, setObjective] = useState<ObjectiveScore | null>(null);
@@ -807,21 +815,8 @@ export default function FullMockPage() {
     [moveFmPaper],
   );
   const [resultsPhase, setResultsPhase] = useState<"partial" | "full">("partial");
-  // LIVE-FIX-1 #5 - "If you answered these, upload all your pages again, including the missing one": back to THIS paper's upload step (the same step the first upload used;
-  // the grade then replaces this result under the same code). Re-upload rules and check counts are the server's, unchanged.
-  // REVIEW B2: the upload step it opens says to upload EVERY page (the new check replaces the last one; grades are not merged).
-  const [addingPages, setAddingPages] = useState(false);
-  const addMissingPage = useCallback(() => {
-    setScorecardOpen(false);
-    setAddingPages(true);
-    setResultsPhase("partial");
-  }, []);
-  useEffect(() => {
-    if (resultsPhase === "full") setAddingPages(false);
-  }, [resultsPhase]);
-  useEffect(() => {
-    if (phase !== "results") setAddingPages(false); // leaving the paper ends the add-pages step
-  }, [phase]);
+  // MISSING-PAGE-1 (owner rulings A): the LIVE-FIX-1 #5 "Upload all pages again" step is retired — the missing-page box uploads
+  // just the missing / clearer page (only those questions are graded and merged).
   const [scorecardOpen, setScorecardOpen] = useState(false);
   const [fullResponse, setFullResponse] = useState<WorksheetGradeResponse | null>(null);
   // TS-ANALYSIS-1 (feature 2) — time on screen per question while the mock is being taken (device-local).
@@ -866,11 +861,17 @@ export default function FullMockPage() {
      *  marked on its photo and the record re-saved as it was. */
     paper?: PersistedWorksheet;
     focus?: SessionFocusAggregates;
+    /** MISSING-PAGE-1 (review S4): the saved copy's frozen Section A score, so a missing-page grade carries the record plan. */
+    objective?: ObjectiveScore | null;
   } | null>(null);
 
   // MARK-ON-PHOTO-2 (owner rulings 25 Nov 2026) — "Mark it on your photo" on a fresh result and on a re-opened one that offers
   // "Upload all pages again". `index` is the row in the result on screen; `where` says which result that is.
   const [mark, setMark] = useState<{ index: number; where: "fresh" | "reopen" } | null>(null);
+  // MISSING-PAGE-1 (owner rulings A) — "Upload the missing / clearer page": which result it is for, its busy state and honest failure.
+  const [missing, setMissing] = useState<"fresh" | "reopen" | null>(null);
+  const [missingBusy, setMissingBusy] = useState(false);
+  const [missingError, setMissingError] = useState<string | null>(null);
   const [markBusy, setMarkBusy] = useState(false);
   const [markError, setMarkError] = useState<string | null>(null);
   // REVEAL-ANSWER-1 (owner ruling 9 Dec 2026) — "I didn't answer this — show the answer": one reveal at a time, its honest failure.
@@ -1296,7 +1297,8 @@ export default function FullMockPage() {
   }, [draw, nomen, paperName, subject, fairUse.blockPaperStart, wallVerdictFor, servedOwnerId, sessionSubject, location.pathname, location.search, user?.uid, isPremium, inProgress, seriesPaperAccess, seriesAccess.checking, seriesAccess.ownsSeries, onSeriesPaper, focusActive, freeWritten, seriesState?.durationMs, isSignedIn, records, navigate, signedOutSitting, signedOutKept]);
 
   const resumeMock = useCallback(() => {
-    const s = inProgress ?? findInProgressSession(sessionUid);
+    // MISSING-PAGE-1 (FM-M-07): a sitting the account holds as submitted is never resumed.
+    const s = inProgress ?? findInProgressSession(sessionUid, submittedSittingCodes(sessionUid, records));
     if (!s) return;
     signedOutLatch.current = false;
     noAutoSubmitRef.current = false;
@@ -1329,7 +1331,7 @@ export default function FullMockPage() {
       setPhase("taking");
       trackUxEvent("full_mock_resume", "FullMockPage", { subject, code: s.code });
     }
-  }, [inProgress, sessionUid, doSubmit, subject]);
+  }, [inProgress, sessionUid, doSubmit, subject, records]);
 
   const pickOption = useCallback((qNumber: number, optionText: string) => {
     // review nit 1: past time on a kept attempt, the answers are locked (belt and braces - the paper is not rendered then).
@@ -1399,7 +1401,7 @@ export default function FullMockPage() {
           // Fully graded — the durable record + perQuestion payload exist; the
           // cross-device paper snapshot has done its job. Only THIS paper's copy (by identity).
           // LIVE-FIX-1 #5: a paper with answers not found on the pages keeps its snapshot - "Upload all pages again" re-opens its upload step.
-          if (notFoundSummary(outcome.response.results) === null) {
+          if (missingPageSummary(outcome.response.results) === null) {
             deleteFullMockPaperSnapshot(user, a.code, a.paper.worksheetId);
             if (gradedAs.code !== a.code) deleteFullMockPaperSnapshot(user, gradedAs.code, a.paper.worksheetId);
           }
@@ -1595,16 +1597,16 @@ export default function FullMockPage() {
       // REVIEW NIT4: "Upload all pages again" only when this paper's saved copy is there to open (never the no-paper dead end).
       let canAddPages = false;
       // MARK-ON-PHOTO-2: the saved copy's paper (and the sitting's focus figures, as the record carries them) for a mark.
-      let saved: { paper: PersistedWorksheet; focus?: SessionFocusAggregates } | null = null;
-      if (notFoundSummary(response?.results)) {
+      let saved: { paper: PersistedWorksheet; focus?: SessionFocusAggregates; objective?: ObjectiveScore | null } | null = null;
+      if (missingPageSummary(response?.results)) {
         const local = loadFullMockSession(sessionUid, record.id);
         if (local && local.phase === "awaiting-upload" && local.objective) {
           canAddPages = true;
-          saved = { paper: local.paper };
+          saved = { paper: local.paper, objective: local.objective ?? null };
         } else {
           const snap = await fetchFullMockPaperSnapshot(user, record.id);
           canAddPages = Boolean(snap?.objective);
-          if (snap && snap.objective) saved = { paper: snap.paper };
+          if (snap && snap.objective) saved = { paper: snap.paper, objective: snap.objective };
         }
         if (saved && record.focus) saved.focus = record.focus;
       }
@@ -1633,6 +1635,9 @@ export default function FullMockPage() {
     setMark(null);
     setMarkBusy(false);
     setMarkError(null);
+    setMissing(null);
+    setMissingBusy(false);
+    setMissingError(null);
     setRevealError(null);
   }, [phase, resultsPhase, activeMock?.code, reopenId]);
 
@@ -1648,14 +1653,15 @@ export default function FullMockPage() {
               response: fullResponse,
               // AWAIT-1: a mock sat on paper has no measured focus — none is recorded (never zeros), as on its grade.
               focus: downloadedRef.current ? undefined : focusRef.current,
+              objective,
             }
           : null;
       }
       return reopen && reopen.canAddPages && reopen.paper && reopen.response
-        ? { paper: reopen.paper, code: reopen.record.id, subject: reopen.record.subject, response: reopen.response, focus: reopen.focus }
+        ? { paper: reopen.paper, code: reopen.record.id, subject: reopen.record.subject, response: reopen.response, focus: reopen.focus, objective: reopen.objective ?? null }
         : null;
     },
-    [activeMock, fullResponse, resultsPhase, paperSubject, reopen],
+    [activeMock, fullResponse, resultsPhase, paperSubject, reopen, objective],
   );
 
   const submitMark = useCallback(
@@ -1677,7 +1683,7 @@ export default function FullMockPage() {
         fairUse.noteGraded();
         void loadRecords();
         // As the fresh grade does: once no answer is missing from the pages, this paper's snapshot has done its job (by identity).
-        if (notFoundSummary(out.response.results) === null) {
+        if (missingPageSummary(out.response.results) === null) {
           deleteFullMockPaperSnapshot(user, ctx.code, ctx.paper.worksheetId);
           if (out.savedCode && out.savedCode !== ctx.code) deleteFullMockPaperSnapshot(user, out.savedCode, ctx.paper.worksheetId);
         }
@@ -1710,6 +1716,60 @@ export default function FullMockPage() {
     [fairUse.clearLimit],
   );
 
+  // MISSING-PAGE-1 (owner rulings A, 10 Dec 2026) — "Upload the missing / clearer page": ONLY the listed questions are graded from
+  // the one page, merged into this paper (marks given stay), then saved and fed to MI through the SAME seam as a mark.
+  const openMissing = useCallback(
+    (where: "fresh" | "reopen") => () => {
+      setMissingError(null);
+      fairUse.clearLimit();
+      setScorecardOpen(false);
+      setMissing(where);
+    },
+    [fairUse.clearLimit],
+  );
+  const submitMissing = useCallback(
+    async (image: { imageBase64: string; imageMimeType: string }) => {
+      const where = missing;
+      const ctx = where ? markContext(where) : null;
+      const sum = ctx ? missingPageSummary(ctx.response) : null;
+      if (!where || !ctx || !sum || missingBusy) return;
+      const token = ++markSeq.current;
+      const stillShowing = () => markSeq.current === token;
+      setMissingBusy(true);
+      setMissingError(null);
+      fairUse.clearLimit();
+      try {
+        const out = await gradeFullMockMissingPage({ user, ...ctx, indexes: sum.indexes, image });
+        if (out.kind === "unread") {
+          if (stillShowing()) setMissingError(MISSING_PAGE_STILL_COPY);
+          return;
+        }
+        fairUse.noteGraded();
+        void loadRecords();
+        if (missingPageSummary(out.response.results) === null) {
+          deleteFullMockPaperSnapshot(user, ctx.code, ctx.paper.worksheetId);
+          if (out.savedCode && out.savedCode !== ctx.code) deleteFullMockPaperSnapshot(user, out.savedCode, ctx.paper.worksheetId);
+        }
+        if (!stillShowing()) return;
+        if (where === "fresh") {
+          setFullResponse(out.response);
+          if (activeMock) adoptFmCode(out.savedCode, activeMock);
+          setScorecardOpen(true);
+        } else {
+          setReopen((r) => (r && r.record.id === ctx.code ? { ...r, ...(out.record ? { record: out.record } : {}), response: out.response } : r));
+        }
+        setMissing(null);
+      } catch (e) {
+        if (!stillShowing()) return;
+        if (await fairUse.handleRefusal(e)) return;
+        setMissingError(markErrorMessage(e));
+      } finally {
+        if (stillShowing()) setMissingBusy(false);
+      }
+    },
+    [missing, markContext, missingBusy, user, activeMock, adoptFmCode, loadRecords, fairUse.clearLimit, fairUse.noteGraded, fairUse.handleRefusal],
+  );
+
   // REVEAL-ANSWER-1 (owner ruling 9 Dec 2026, 22:41) — "I didn't answer this — show the answer", after the scorecard's confirm, on
   // the fresh result or a re-opened one (Test Series papers included) whose paper copy is there, weeks later included.
   const revealContext = useCallback(
@@ -1735,7 +1795,7 @@ export default function FullMockPage() {
           return;
         }
         void loadRecords();
-        if (notFoundSummary(out.response.results) === null && out.response.pendingCount === 0) {
+        if (missingPageSummary(out.response.results) === null && out.response.pendingCount === 0) {
           deleteFullMockPaperSnapshot(user, ctx.code, ctx.paper.worksheetId);
           if (out.savedCode && out.savedCode !== ctx.code) deleteFullMockPaperSnapshot(user, out.savedCode, ctx.paper.worksheetId);
         }
@@ -1744,7 +1804,7 @@ export default function FullMockPage() {
           if (activeMock) adoptFmCode(out.savedCode, activeMock);
         } else {
           setReopen((r) => (r && r.record.id === ctx.code
-            ? { ...r, ...(out.record ? { record: out.record } : {}), response: out.response, canAddPages: r.canAddPages && notFoundSummary(out.response.results) !== null }
+            ? { ...r, ...(out.record ? { record: out.record } : {}), response: out.response, canAddPages: r.canAddPages && missingPageSummary(out.response.results) !== null }
             : r));
         }
       } finally {
@@ -1763,7 +1823,7 @@ export default function FullMockPage() {
     if (!Array.isArray(objective.results)) return null;
     return buildFullMockResponse({ paper: activeMock.paper, objective, subjectiveQuestions: fullMockSubjectiveQuestions(activeMock.paper), subjectiveResponse: null });
   }, [activeMock, objective, partialRevealed]);
-  const canRevealPartial = !!user?.uid && !user.isLocalSession && !!activeMock && !!partialResult && resultsPhase === "partial" && !addingPages;
+  const canRevealPartial = !!user?.uid && !user.isLocalSession && !!activeMock && !!partialResult && resultsPhase === "partial";
   const revealPartial = useCallback(
     async (indexes: number | number[]) => {
       if (!canRevealPartial || !activeMock || !partialResult || revealBusy) return;
@@ -1855,6 +1915,9 @@ export default function FullMockPage() {
     void (async () => {
       try {
         const all = await getSessionRecordsFromCloud(reviewUid);
+        // MISSING-PAGE-1 (live finding FM-M-07): "See results" from Home opens THIS paper's result — and a sitting it closed is
+        // kept off the resume card first, so no stale "in progress" card stands in front of it.
+        setInProgress((cur) => (cur && submittedSittingCodes(reviewUid, all).has(cur.code) ? findInProgressSession(reviewUid, submittedSittingCodes(reviewUid, all)) : cur));
         const record = all.find((r) => r.id === reviewParam && r.surface === "full-mock" && recordBelongsToUid(r, reviewUid));
         if (record) await openStored(record);
       } catch {
@@ -2274,7 +2337,7 @@ export default function FullMockPage() {
           limitKey={{ kind: "full-mock", resultKey: reopen.record.id, worksheetId: reopen.record.worksheetId }} // LIMITS-1 PR-2 — stored re-open
           pdfProgress={pdfProgress} // PDF-FEEDBACK-1
           pdfError={pdfError}
-          variant={withRevealAnswer(withMarkOnPhoto(withPaperTutorAsks(storedFullMockScorecardVariant(reopen.record, {
+          variant={withMissingPage(withRevealAnswer(withMarkOnPhoto(withPaperTutorAsks(storedFullMockScorecardVariant(reopen.record, {
             gradedDateLabel: new Date(reopen.record.gradedAt).toLocaleDateString("en-GB", {
               day: "numeric",
               month: "short",
@@ -2299,16 +2362,7 @@ export default function FullMockPage() {
               ? { onDownloadGraded: () => void downloadReopenSheet(), downloading: reopenDownloading }
               : {}),
             onDone: () => setReopen(null),
-            // LIVE-FIX-1 #5 - a record with answers not found on the pages offers its own upload step, only when its saved copy is
-            // there (REVIEW NIT4); the step says to upload every page (REVIEW B2).
-            onAddPage: reopen.canAddPages
-              ? () => {
-                  const record = reopen.record;
-                  setReopen(null);
-                  setAddingPages(true);
-                  void openPendingUpload(record);
-                }
-              : undefined,
+            // MISSING-PAGE-1: the old "Upload all pages again" step is retired — the box uploads just the missing page.
             // PAPER-REBUILD-1 (D103a): the no-paper state's way forward, through the setup's own start.
             onStartNew: reopen.noPaper
               ? () => {
@@ -2320,9 +2374,32 @@ export default function FullMockPage() {
             onReveal: revealContext("reopen") ? revealQuestion("reopen") : null,
             busy: revealBusy,
             error: revealError,
-          })}
+          }), reopen.response, { onUpload: markContext("reopen") ? openMissing("reopen") : null, busy: missingBusy })}
           onClose={() => setReopen(null)}
         />
+      )}
+
+      {/* MISSING-PAGE-1 — upload just the missing / clearer page; only the listed questions are graded and merged into this paper. */}
+      {missing && markContext(missing) && missingPageSummary(markContext(missing)!.response) && (
+        <Suspense fallback={null}>
+          <MissingPageDialog
+            lines={(() => {
+              const sum = missingPageSummary(markContext(missing)!.response)!;
+              return [sum.notFound.length ? notFoundBoxLine(sum.notFound) : "", sum.unreadable.length ? unreadableBoxLine(sum.unreadable) : ""].filter(Boolean);
+            })()}
+            busy={missingBusy}
+            error={missingError}
+            notice={fairUse.limit ? <FairUseLimitPanel limit={fairUse.limit} offers={paperOffers} seriesOffer={fairUseSeriesOffer} tsOwner={seriesAccess.ownsSeries} /> : null}
+            usesCheckLine={!boardPassHolder && seriesPaperKeyOfWorksheetId(markContext(missing)!.paper.worksheetId) !== null ? ADD_PAGES_USES_CHECK_LINE : null}
+            onSubmit={(image) => void submitMissing(image)}
+            onClose={() => {
+              if (!missingBusy) {
+                setMissing(null);
+                setMissingError(null);
+              }
+            }}
+          />
+        </Suspense>
       )}
 
       {/* MARK-ON-PHOTO-2 — point to one answer on the photo; only that question is graded and slotted back into this paper. */}
@@ -3115,15 +3192,8 @@ export default function FullMockPage() {
               }
               upload={
                 <>
-                  {/* REVIEW B2 - the upload step opened by "Upload all pages again": every page, and what it costs on a series paper. */}
-                  {addingPages && (
-                    <p className="lt-ct__nfna" data-testid="add-pages-banner">
-                      <b>{ADD_PAGES_UPLOAD_BANNER}</b>
-                      {onSeriesPaper && !boardPassHolder ? ` ${ADD_PAGES_USES_CHECK_LINE}` : ""}
-                    </p>
-                  )}
                   {/* TS-PACK-1: a Test Series Pack owner sees how many checks this series paper has left. */}
-                  <SeriesChecksLeftLine uid={user?.uid ?? null} worksheetId={activeMock.paper.worksheetId} refreshKey={`${resultsPhase}:${grading}`} freeTest={freeWritten} notCountedReason={addingPages ? notCountedReasonOf(fullResponse?.results) : null} />
+                  <SeriesChecksLeftLine uid={user?.uid ?? null} worksheetId={activeMock.paper.worksheetId} refreshKey={`${resultsPhase}:${grading}`} freeTest={freeWritten} notCountedReason={null} />
                   <ChapterTestUploadPanel
                     eyebrow="Full Mock · Result"
                     sectionsLabel={writtenSectionsLabel}
@@ -3162,7 +3232,7 @@ export default function FullMockPage() {
                   {fullResponse ? resultCardParts(fullResponse).tail : ""}
                 </div>
                 <SeriesChecksLeftLine uid={user?.uid ?? null} worksheetId={activeMock.paper.worksheetId} refreshKey={`${resultsPhase}:${grading}`} freeTest={freeWritten} notCountedReason={notCountedReasonOf(fullResponse?.results)} />
-                <NotFoundAddPageLine response={fullResponse} onAddPage={addMissingPage} />
+                <NotFoundAddPageLine response={fullResponse} onAddPage={markContext("fresh") ? openMissing("fresh") : undefined} />
                 {/* MARK-ON-PHOTO-2 — the same action as the scorecard's, for each question that can be pointed to on the photo. */}
                 {bankMarkableRows(fullResponse).length > 0 && (
                   <p className="lt-ct__nfna" data-testid="fm-mark-on-photo">
@@ -3300,7 +3370,7 @@ export default function FullMockPage() {
             <ResultsScorecard
               askFirstFeedback // FIRST-FEEDBACK-1 — live, just-graded scorecard only
               limitKey={{ kind: "full-mock", resultKey: activeMock.code, worksheetId: activeMock.paper.worksheetId }} // LIMITS-1 PR-2 — Full Mock surface
-              variant={withRevealAnswer(withMarkOnPhoto(withSeriesWorksheet(withSaleMock(withPaperTutorAsks(withGuideTarget(fullMockScorecardVariant({
+              variant={withMissingPage(withRevealAnswer(withMarkOnPhoto(withSeriesWorksheet(withSaleMock(withPaperTutorAsks(withGuideTarget(fullMockScorecardVariant({
                 name: activeMock.name,
                 code: activeMock.code,
                 phase: "full",
@@ -3317,8 +3387,6 @@ export default function FullMockPage() {
                 // has no such view, so closing dropped the student onto a summary card whose only
                 // primary action reopened the panel they had just left - a loop with no way on.
                 onReadSheet: revealGradedSheet,
-                // LIVE-FIX-1 #5 - "If you answered these, upload all your pages again, including the missing one": back to this paper's upload step (re-upload rules unchanged).
-                onAddPage: addMissingPage,
                 onPractiseChapter: () => {
                   setScorecardOpen(false);
                   practiseWorstChapter();
@@ -3342,7 +3410,7 @@ export default function FullMockPage() {
                 onReveal: revealContext("fresh") ? revealQuestion("fresh") : null,
                 busy: revealBusy,
                 error: revealError,
-              })}
+              }), fullResponse, { onUpload: markContext("fresh") ? openMissing("fresh") : null, busy: missingBusy })}
               onClose={() => setScorecardOpen(false)}
             />
           )}

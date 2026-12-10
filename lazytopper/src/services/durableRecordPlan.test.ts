@@ -191,7 +191,7 @@ describe("DURABLE-RESULTS-1 — the server's record is the page's record", () =>
 });
 
 describe("DURABLE-RESULTS-1 — when a plan is sent, and when nothing is recorded", () => {
-  it("no plan without a background job, on a resume, or on a 'grade the remaining N' subset", async () => {
+  it("no plan without a background job, or on a resume (a 'grade the remaining N' subset carries one: MISSING-PAGE-1 below)", async () => {
     gradeWorksheetMock.mockResolvedValue(subjectiveBody());
     const base = {
       user: USER, paper: PAPER, code: "CT-M-RN-02", subject: "maths" as const, topicKey: "real-numbers", objective: OBJECTIVE,
@@ -234,6 +234,61 @@ describe("DURABLE-RESULTS-1 — when a plan is sent, and when nothing is recorde
     expect(built.record.writtenGraded).toBe(true);
     expect(built.record.marksAwarded).toBe(1 + 1 + 3); // objective 1 + Q3 1 + Q4 3; Q5 is not in the graded subtotal
     expect(built.payload.response.pendingCount).toBe(1);
+  });
+});
+
+describe("MISSING-PAGE-1 live finding FM-M-07 — not found on the pages = 'Not attempted · 0' on the server record AND the page", () => {
+  // The live case: a Full Mock with 18 written questions; answers uploaded for Q21-25 only; Q26-38 not on the pages.
+  const writtenQs = Array.from({ length: 18 }, (_, k) => q(21 + k, k < 5 ? "B" : "C", k < 5 ? 2 : 3));
+  const FM_PAPER: PersistedWorksheet = { ...PAPER, worksheetId: "ws-fm-7", title: "Maths · Mock #7", name: "Maths · Mock #7", totalMarks: 2 + 5 * 2 + 13 * 3, questions: [q(1, "A", 1), q(2, "A", 1), ...writtenQs] };
+  const body = (): WorksheetGradeResponse => ({
+    ok: true, worksheetId: FM_PAPER.worksheetId, totalQuestions: 18, gradedCount: 5, pendingCount: 13, gradedMarksAwarded: 8, gradedMarksTotal: 10, worksheetTotalMarks: 49, summary: "",
+    results: writtenQs.map((wq, k) => k < 5
+      ? { qNumber: wq.qNumber, couldNotRead: false, ok: true, totalMarks: 2, marksAwarded: k === 0 ? 0 : 2, percentage: k === 0 ? 0 : 100, annotatedSteps: [], mistakeSummary: zero, teacherNote: "", marksLostByType: { ...zero, unattempted: 0, untyped: k === 0 ? 2 : 0 } }
+      : { qNumber: wq.qNumber, couldNotRead: true, totalMarks: 3, note: "No answer found on the uploaded pages — not found on the uploaded pages." }),
+  }) as unknown as WorksheetGradeResponse;
+  it("the server-written record and the page's record agree: graded, the 13 questions 'Not attempted · 0', the notice says 'is graded'", async () => {
+    gradeWorksheetMock.mockResolvedValue(body());
+    await gradeFullMockUpload({ user: USER, paper: FM_PAPER, code: "FM-M-07", subject: "maths", objective: OBJECTIVE, subjectiveQuestions: writtenQs, upload: { imageBase64: "x", imageMimeType: "image/jpeg" }, job: JOB as never });
+    const plan = sentPlan();
+    const server = finalizeRecordPlan(plan, body(), "u1")!;
+    const page = writtenRecords[0] as { status: string; marksAwarded: number; marksTotal: number };
+    expect(withoutClock(server.record)).toEqual(withoutClock(page));
+    expect(server.record.status).toBe("graded");
+    expect(page.status).toBe("graded");
+    const notFound = server.payload.response.results.filter((r) => (r as { notFoundOnPages?: boolean }).notFoundOnPages === true);
+    expect(notFound.map((r) => r.qNumber)).toEqual(writtenQs.slice(5).map((x) => x.qNumber));
+    expect(notFound.every((r) => r.marksAwarded === 0 && r.couldNotRead === false)).toBe(true);
+    expect(server.payload.response.pendingCount).toBe(0);
+    // never MI: the not-found rows are not fed (only the 5 graded written answers)
+    expect(server.mi.items.filter((it) => it.g.couldNotRead !== true).map((it) => it.q.qNumber)).toEqual([21, 22, 23, 24, 25]);
+    const { noticeForRecord, awayNoticeLine } = await import("./gradedWhileAway");
+    expect(awayNoticeLine(noticeForRecord(server.record)!)).toBe("Your Maths · Mock #7 is graded — see results");
+  });
+});
+
+describe("MISSING-PAGE-1 (owner ruling D) — 'grade the remaining N': the account ends with the MERGED paper, never the partial", () => {
+  const plan: RecordPlan = { v: 1, key: "k".repeat(32), kind: "chapter-test", code: "CT-M-RN-02", subject: "maths", topicKey: "real-numbers", paper: PAPER, objective: OBJECTIVE, subjectiveQNumbers: [3, 4, 5] };
+  const full = subjectiveBody();
+  const carry = { total: 3, kept: [{ index: 0, row: full.results[0] }], remaining: [1, 2] };
+  const subset = { ...full, results: full.results.slice(1), totalQuestions: 2 } as WorksheetGradeResponse;
+  it("the carried subset's record is the record of the whole grade (same builders, same MI rows)", () => {
+    const carried = finalizeRecordPlan(JSON.parse(JSON.stringify({ ...plan, carry })), subset, "u1")!;
+    const whole = finalizeRecordPlan(plan, { ...full, summary: "" }, "u1")!;
+    expect(withoutClock(carried.record)).toEqual(withoutClock(whole.record));
+    expect(carried.payload.response).toEqual(whole.payload.response);
+    expect(carried.mi.items).toEqual(whole.mi.items);
+  });
+  it("an interrupted subset still merges: the newly final rows join the kept ones; the rest stay 'not graded'", () => {
+    const rows = [full.results[1], { qNumber: 5, couldNotRead: true, totalMarks: 3, note: "Not graded — the check was interrupted", notGraded: "interrupted" } as never];
+    const built = finalizeRecordPlan({ ...plan, carry }, interruptedBody(PAPER.worksheetId, rows), "u1")!;
+    expect(built.record.status).toBe("partial");
+    expect(built.record.marksAwarded).toBe(1 + 1 + 3); // objective 1 + the kept Q3 + the newly graded Q4
+  });
+  it("a carry that does not fit the plan or the subset records nothing", () => {
+    expect(isRecordPlan({ ...plan, carry: { ...carry, remaining: [1] } })).toBe(false); // an index neither kept nor re-graded
+    expect(isRecordPlan({ ...plan, carry: { ...carry, remaining: [0, 1, 2] } })).toBe(false); // an index both
+    expect(finalizeRecordPlan({ ...plan, carry }, { ...subset, results: subset.results.slice(0, 1) }, "u1")).toBeNull();
   });
 });
 
