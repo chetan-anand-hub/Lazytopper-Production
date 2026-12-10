@@ -178,8 +178,10 @@ export function listFullMockSessions(uid: string | null | undefined): FullMockSe
 /** The IN-PROGRESS mock for a uid, if any — powers the resume card/strip. */
 export function findInProgressSession(
   uid: string | null | undefined,
+  /** MISSING-PAGE-1: codes the account holds as submitted (submittedSittingCodes) — never "in progress". */
+  submitted?: ReadonlySet<string>,
 ): FullMockSessionState | null {
-  return listFullMockSessions(uid).find((s) => s.phase === "taking") ?? null;
+  return listFullMockSessions(uid).find((s) => s.phase === "taking" && !submitted?.has(s.code)) ?? null;
 }
 
 /** Wall-clock remaining time — THE timer. ≤ 0 means the exam is over (the clock
@@ -210,24 +212,24 @@ function evictOldest(token: string): void {
 }
 
 /**
- * MISSING-PAGE-1 (live finding, #2009 test FM-M-07): a sitting whose tab closed right after submit stays "taking" on this device,
- * so the page showed "⏸ Mock #7 is in progress · 2:55:41 left — Resume" for a paper the account already holds as submitted and
- * graded. A record exists for a mock only once it was SUBMITTED, so any device-local "taking" session whose code (and paper) the
- * account's records hold is cleared. Returns the codes cleared. Best-effort; never touches another paper's session.
+ * MISSING-PAGE-1 (live finding, #2009 test FM-M-07): a sitting whose tab closed right after submit can be left "taking" on this
+ * device (a last autosave on pagehide), so the page showed "⏸ Mock #7 is in progress · 2:55:41 left — Resume" for a paper the account
+ * already holds as SUBMITTED and graded. A record exists for a mock only once it was submitted, so a device "taking" sitting whose
+ * code (and paper) the account's records hold is never offered as in progress. NOTHING is deleted here (the device copy still
+ * carries the answers the submit used); it is only kept off the resume card. PURE apart from the device read.
  */
-export function clearSubmittedSittings(
+export function submittedSittingCodes(
   uid: string | null | undefined,
   records: ReadonlyArray<{ id: string; surface: string; worksheetId?: string }>,
-): string[] {
+): Set<string> {
   const held = new Map<string, string | undefined>();
   for (const r of records) if (r.surface === "full-mock") held.set(r.id, r.worksheetId);
-  const cleared: string[] = [];
+  const out = new Set<string>();
   for (const s of listFullMockSessions(uid)) {
     if (s.phase !== "taking" || !held.has(s.code)) continue;
     const wid = held.get(s.code);
     if (wid && s.paper?.worksheetId && wid !== s.paper.worksheetId) continue; // another paper under the code
-    clearFullMockSession(uid, s.code);
-    cleared.push(s.code);
+    out.add(s.code);
   }
-  return cleared;
+  return out;
 }
