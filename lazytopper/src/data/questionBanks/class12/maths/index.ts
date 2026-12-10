@@ -113,6 +113,10 @@ import { C12_MATHS_PROBABILITY_CBSE } from "./probability.cbse";
 import { C12_MATHS_INTEGRALS_NCERT } from "./integrals.ncert";
 import { C12_MATHS_APPLICATION_OF_INTEGRALS_NCERT } from "./application-of-integrals.ncert";
 import { C12_MATHS_DIFFERENTIAL_EQUATIONS_NCERT } from "./differential-equations.ncert";
+import { C12_MATHS_VECTORS_NCERT } from "./vectors.ncert";
+import { C12_MATHS_THREE_DIMENSIONAL_GEOMETRY_NCERT } from "./three-dimensional-geometry.ncert";
+import { C12_MATHS_LINEAR_PROGRAMMING_NCERT } from "./linear-programming.ncert";
+import { C12_MATHS_PROBABILITY_NCERT } from "./probability.ncert";
 
 export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_PYQ,
@@ -196,4 +200,9 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_INTEGRALS_NCERT,
   ...C12_MATHS_APPLICATION_OF_INTEGRALS_NCERT,
   ...C12_MATHS_DIFFERENTIAL_EQUATIONS_NCERT,
+  // C12-NIGHT-NCERT-2 (ch 10-13)
+  ...C12_MATHS_VECTORS_NCERT,
+  ...C12_MATHS_THREE_DIMENSIONAL_GEOMETRY_NCERT,
+  ...C12_MATHS_LINEAR_PROGRAMMING_NCERT,
+  ...C12_MATHS_PROBABILITY_NCERT,
 ];
