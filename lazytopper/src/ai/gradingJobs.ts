@@ -80,6 +80,13 @@ export interface StoredGradingJob {
    *  uploaded document). A new grade of the same paper with DIFFERENT content never resumes it. */
   bodyHash?: string;
   context?: unknown;
+  /** DURABLE-RESULTS-1 — the record plan key this job was submitted with (text, never an image). */
+  planKey?: string;
+}
+
+function planKeyOf(body: unknown): string | undefined {
+  const k = (body as { recordPlan?: { key?: unknown } } | null)?.recordPlan?.key;
+  return typeof k === "string" && k ? k : undefined;
 }
 
 export interface GradingJobStore {
@@ -392,6 +399,9 @@ async function runOnce<B = WorksheetGradeRequestBody, R = WorksheetGradeResponse
       paperKey: job.paperKey,
       ...(bodyHash !== undefined ? { bodyHash } : {}),
       ...(job.context !== undefined ? { context: job.context } : {}),
+      // DURABLE-RESULTS-1 (review N-b): the record plan's key, so a page that RESUMES this job after a reload can still claim
+      // the MI intake of exactly this grade.
+      ...(planKeyOf(body) ? { planKey: planKeyOf(body) } : {}),
     };
     // §11: stored BEFORE the first poll, so a reload from here on resumes this job.
     job.store.write(rec);

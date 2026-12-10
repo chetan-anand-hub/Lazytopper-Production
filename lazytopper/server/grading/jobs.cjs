@@ -188,6 +188,7 @@ function createGradingJobs(deps = {}) {
   async function interrupt(db, ref, { force = false, reason = 'stale', uid = null, plan = null } = {}) {
     let claim = null;
     let written = 0;
+    let durableTried = false; // REVIEW N-c: the fallback (and its counter) only when the durable step was in the transaction
     // REVIEW B3: the durable record is NEVER allowed to stop a job from ending (and being charged): a failed attempt WITH it
     // is retried once WITHOUT it.
     const attempt = (withDurable) => db.runTransaction(async (tx) => {
@@ -210,6 +211,7 @@ function createGradingJobs(deps = {}) {
       // never a 0). The plan is the one this process holds, else the one kept on the job record.
       const planJson = plan || (typeof job.recordPlan === 'string' ? job.recordPlan : null);
       const prepared = withDurable && uid && planJson && graded > 0 ? durable.prepare(uid, planJson, { interrupted: results }) : null;
+      if (prepared) durableTried = true;
       const writes = prepared ? await durable.readAndDecide(tx, db, uid, prepared) : [];
       const { recordPlan: _consumed, ...kept } = job;
       tx.update(ref, {
@@ -223,7 +225,7 @@ function createGradingJobs(deps = {}) {
     try {
       await attempt(true);
     } catch (e) {
-      if (isNotFound(e)) throw e; // the record is gone (erased): nothing to end
+      if (isNotFound(e) || !durableTried) throw e; // erased, or a failure that never involved the durable step
       emit('durable_records.skipped_on_error');
       await attempt(false);
     }
@@ -359,6 +361,7 @@ function createGradingJobs(deps = {}) {
 
     // DURABLE-RESULTS-1: the durable record is built before the transaction (pure), written inside it.
     const prepared = entry.plan ? durable.prepare(entry.uid, entry.plan, outcome.body) : null;
+    let doneDurableTried = false;
     // running → done, charged once (a transaction).
     let claim = null;
     let written = 0;
@@ -373,6 +376,7 @@ function createGradingJobs(deps = {}) {
         // The record must fit Firestore's document cap: the rows go when final + rows would not.
         const size = Buffer.byteLength(outcome.body, 'utf8') + Buffer.byteLength(JSON.stringify(rows), 'utf8');
         if (size > IDEMPOTENCY_MAX_BODY_BYTES) rows = {};
+        if (withDurable && prepared) doneDurableTried = true;
         const writes = withDurable && prepared ? await durable.readAndDecide(tx, db, entry.uid, prepared) : [];
         const { recordPlan: _consumed, ...kept } = job; // the plan is spent: it never outlives the job's end
         tx.update(ref, {
@@ -389,7 +393,7 @@ function createGradingJobs(deps = {}) {
         await attempt(true);
       } catch (e) {
         // REVIEW B3: a failure of the durable step never blocks the end + charge: once more, without the record.
-        if (!prepared || isNotFound(e)) throw e;
+        if (!prepared || !doneDurableTried || isNotFound(e)) throw e; // REVIEW N-c: only a failure that involved the durable step
         emit('durable_records.skipped_on_error');
         await attempt(false);
       }

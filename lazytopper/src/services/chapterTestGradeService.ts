@@ -44,8 +44,8 @@ import { scoreObjective } from "../lib/objectiveScoring";
 import { applyReveal, bankModelOf, revealPick } from "../lib/revealAnswer";
 import { REVEAL_FAILED_COPY } from "../lib/revealAnswerCopy";
 import { chapterTestFinalResponse } from "./paperGradeResponse";
-import { newPlanKey, planIfFits } from "./durableRecordPlan";
-import { durablePlanWanted, noteGradeSaved, noteGradeSent, pageOwnsMiIntake } from "./gradedWhileAway";
+import { finalizeRecordPlan, interruptedBody, newPlanKey, planIfFits, type ChapterTestRecordPlan, type ServerMiIntake } from "./durableRecordPlan";
+import { durablePlanWanted, noteGradeSaved, noteGradeSent, pageMiIntake, resumedPlanKey } from "./gradedWhileAway";
 import { recordRevealOnServer } from "./revealAnswerClient";
 import { adoptBankMark } from "./markOnPhoto";
 import { conceptForBankQuestionId } from "./mistakeConcept";
@@ -307,9 +307,13 @@ export async function gradeChapterTestUpload(args: {
 
   // DURABLE-RESULTS-1: a fresh background grade carries the record plan, so the server saves this test into the student's
   // account when it finishes, even if this page is closed by then (never on a "grade the remaining N" subset or a resume).
-  const recordPlan = durablePlanWanted(user, args.job)
-    ? planIfFits({ v: 1 as const, key: newPlanKey(), kind: "chapter-test" as const, code, subject, topicKey, paper, objective, subjectiveQNumbers: subjectiveQuestions.map((q) => q.qNumber) })
-    : undefined;
+  // REVIEW R1/N-b: the plan is built for every signed-in grade (the page's MI intake reads its items); it is SENT only with a
+  // fresh background job. A resumed job finds the key it was sent with in its job store.
+  const planBody: ChapterTestRecordPlan = { v: 1 as const, key: newPlanKey(), kind: "chapter-test" as const, code, subject, topicKey, paper, objective, subjectiveQNumbers: subjectiveQuestions.map((q) => q.qNumber) };
+  const recordPlan = durablePlanWanted(user, args.job) ? planIfFits(planBody) : undefined;
+  const intakeKey = recordPlan?.key ?? resumedPlanKey(args.job);
+  const intakeItems = (body: WorksheetGradeResponse | null) =>
+    user?.uid && body ? finalizeRecordPlan(planBody, body, user.uid)?.mi ?? null : null;
   if (recordPlan) noteGradeSent(user, { code, surface: "chapter-test", title: paper.name ?? paper.title, subject, topicKey });
   let subjectiveResponse: WorksheetGradeResponse;
   try {
@@ -328,12 +332,19 @@ export async function gradeChapterTestUpload(args: {
     try {
       // DURABLE-RESULTS-1 (B1): the server saved this interrupted paper too (with its final rows for MI): feed them only if this
       // page WINS the claim — otherwise another reader already did (or will), and feeding again would count twice.
-      const owns = await pageOwnsMiIntake(user, code, args.job, recordPlan);
-      for (const { row } of owns ? recordableInterruptedRows(err) : []) {
-        if (alreadyRecorded.has(row.qNumber)) continue;
-        // eslint-disable-next-line no-await-in-loop
-        await recordGraded(row);
-      }
+      const rows = (err as { rows?: WorksheetQuestionGrade[] } | null)?.rows;
+      const mi = Array.isArray(rows) ? intakeItems(interruptedBody(paper.worksheetId, rows)) : null;
+      await pageMiIntake({
+        user, code, job: args.job, key: intakeKey, sentPlan: !!recordPlan, items: mi?.items ?? null,
+        feedOne: (it) => recordGraded(it.g),
+        legacyFeed: async () => {
+          for (const { row } of recordableInterruptedRows(err)) {
+            if (alreadyRecorded.has(row.qNumber)) continue;
+            // eslint-disable-next-line no-await-in-loop
+            await recordGraded(row);
+          }
+        },
+      });
     } catch (recordErr) {
       // A recording miss never hides the interruption from the student.
       console.warn("[chapterTestGradeService] interrupted-row record failed", recordErr);
@@ -357,13 +368,21 @@ export async function gradeChapterTestUpload(args: {
   saveWorksheetGrade(paper.worksheetId, response);
 
   // DURABLE-RESULTS-1 (B1): exactly ONE reader feeds MI — this page only if it wins the claim on the server's record.
-  const ownsMi = await pageOwnsMiIntake(user, code, args.job, recordPlan);
-  for (const g of ownsMi ? withEffectiveCounts(subjectiveResponse).results : []) {
-    // J2b (D30-2): a row recorded when the job was interrupted is not recorded twice.
-    if (alreadyRecorded.has(g.qNumber)) continue;
-    // eslint-disable-next-line no-await-in-loop
-    await recordGraded(g);
-  }
+  // REVIEW R1: won → the plan's items with progress; error → nothing now, and the save below KEEPS the intake pending.
+  const mi = intakeItems(subjectiveResponse);
+  const intake = await pageMiIntake({
+    user, code, job: args.job, key: intakeKey, sentPlan: !!recordPlan, items: mi?.items ?? null,
+    feedOne: (it) => recordGraded(it.g),
+    legacyFeed: async () => {
+      for (const g of withEffectiveCounts(subjectiveResponse).results) {
+        // J2b (D30-2): a row recorded when the job was interrupted is not recorded twice.
+        if (alreadyRecorded.has(g.qNumber)) continue;
+        // eslint-disable-next-line no-await-in-loop
+        await recordGraded(g);
+      }
+    },
+  });
+  const keepPending = intake.keepPending && mi ? { key: intakeKey ?? planBody.key, mi } : null;
 
   // Overwrite the partial record with the FULL one (idempotent by id = code).
   let savedCode: string | undefined;
@@ -371,7 +390,7 @@ export async function gradeChapterTestUpload(args: {
     const uid = user?.uid;
     if (uid && !user?.isLocalSession) {
       const record = buildChapterTestSessionRecord({ paper, code, subject, topicKey, response, uid });
-      const written = await writeFullRecord(user, uid, record, paper.worksheetId, response);
+      const written = await writeFullRecord(user, uid, record, paper.worksheetId, response, keepPending);
       savedCode = written.code;
       noteGradeSaved(user, code);
     }
@@ -393,8 +412,10 @@ async function writeFullRecord(
   record: SessionRecord,
   worksheetId: string,
   response: WorksheetGradeResponse,
+  /** REVIEW R1: the page's MI claim could not be made — the record and payload carry the intake "pending" for the next open. */
+  keepPending: { key: string; mi: ServerMiIntake } | null = null,
 ): Promise<{ code: string; record: SessionRecord }> {
-  const written = await writeSessionRecordResolved(user, record);
+  const written = await writeSessionRecordResolved(user, keepPending ? { ...record, miIntake: "pending", miIntakeKey: keepPending.key } : record);
   noteFirstGraded(uid, written.record, "chapter_test"); // MEASURE-1 B — observe only
   writeSessionPerQuestion(user, {
     ref: written.record.perQuestionRef,
@@ -403,6 +424,7 @@ async function writeFullRecord(
     surface: "chapter-test",
     gradedAt: written.record.gradedAt,
     response,
+    ...(keepPending ? { miIntake: keepPending.mi } : {}),
   });
   return written;
 }

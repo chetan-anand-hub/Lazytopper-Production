@@ -217,7 +217,13 @@ export interface SessionRecord {
    *  that sent the grade, or the next app open on any device. "unrecoverable" = the server's payload could not be read, so
    *  nobody can feed it (never retried forever). A page that saves the grade writes the whole record without it. Absent on
    *  every record a page wrote. Changes no count. */
-  miIntake?: "pending" | "claimed" | "unrecoverable";
+  miIntake?: "pending" | "claimed" | "done" | "unrecoverable";
+  /** DURABLE-RESULTS-1 - ADDITIVE OPTIONAL. Intake progress: how many of the payload's MI items have been TAKEN (marked before
+   *  each is fed, so none is fed twice); a later claim resumes here. */
+  miIntakeFed?: number;
+  /** DURABLE-RESULTS-1 - ADDITIVE OPTIONAL. When the current claim was taken (ms): a claim older than the lease whose claimer
+   *  vanished can be taken over. */
+  miIntakeClaimedAt?: number;
   /** DURABLE-RESULTS-1 - ADDITIVE OPTIONAL. The record plan's one-time key (durableRecordPlan `key`): the page that sent THIS
    *  grade recognises the server's record for it by this key when it claims the MI intake. */
   miIntakeKey?: string;
@@ -648,6 +654,19 @@ function relocateMirror(uid: string, original: SessionRecord, landed: LandedReco
   }
 }
 
+/** DURABLE-RESULTS-1 (review R1) — the MI-intake fields a whole-record write carries: the STORED ones when the stored record
+ *  has any (the claim protocol owns them), else the incoming record's own. Pure. */
+const INTAKE_FIELDS = ["miIntake", "miIntakeKey", "miIntakeFed", "miIntakeClaimedAt"] as const;
+export function withIntakeCarry(incoming: SessionRecord, stored: Partial<SessionRecord> | undefined): SessionRecord {
+  if (!stored || !stored.miIntake) return incoming;
+  const out: SessionRecord = { ...incoming };
+  for (const k of INTAKE_FIELDS) {
+    if (stored[k] !== undefined) (out as unknown as Record<string, unknown>)[k] = stored[k];
+    else delete (out as unknown as Record<string, unknown>)[k];
+  }
+  return out;
+}
+
 /** A read we can trust: a server answer. A cache-only answer cannot prove another device has not written the doc. */
 function trustedExists(snap: { exists: () => boolean; metadata?: { fromCache?: boolean } }): boolean {
   if (snap.metadata && snap.metadata.fromCache) throw new Error("cache-only record read");
@@ -696,7 +715,10 @@ async function setRecordGuarded(
           (isResend && typeof cur.updatedAt === "string" && cur.updatedAt > queuedAt));
       const landed: LandedRecord = { id: attempt.id, perQuestionRef: attempt.perQuestionRef, ...(stale ? { stale: true } : {}) };
       if (!stale) {
-        const data = stripUndefined({ ...attempt, updatedAt: queuedAt });
+        // DURABLE-RESULTS-1 (review R1): the MI-intake fields belong to the claim protocol, not to this write. A whole-record
+        // replace never drops or resets them: the stored ones win when present (a "pending" the next open must still feed, a
+        // "claimed" with its progress), else this write's own (a page that could not claim keeps its grade "pending").
+        const data = stripUndefined({ ...withIntakeCarry(attempt, cur), updatedAt: queuedAt });
         await withFirestore(({ fs, db }) => fs.setDoc(fs.doc(db, "sessionRecords", uid, "records", sanitizeDocId(attempt.id)), data));
       }
       if (attempt.id !== original.id) {
@@ -1025,14 +1047,18 @@ function followRedirect(payload: SessionPerQuestionPayload, landed: LandedRecord
  * another paper's (never replaced). An untrusted read throws (the outbox retries).
  */
 async function setPayloadGuarded(uid: string, target: SessionPerQuestionPayload, queuedAt: string): Promise<"written" | "kept"> {
-  const data = stripUndefined({ ...target, updatedAt: queuedAt });
   return withFirestore(async ({ fs, db }) => {
     const ref = fs.doc(db, "sessionRecords", uid, "perQuestion", sanitizeDocId(target.ref));
     const snap = await fs.getDoc(ref);
+    let carried: SessionPerQuestionPayload = target;
     if (trustedExists(snap)) {
-      const other = (snap.data() as { worksheetId?: string } | undefined)?.worksheetId;
+      const cur = snap.data() as { worksheetId?: string; miIntake?: SessionPerQuestionPayload["miIntake"] } | undefined;
+      const other = cur?.worksheetId;
       if (!other || other !== target.worksheetId) return "kept" as const; // another paper's: never replaced
+      // DURABLE-RESULTS-1 (review R1): the MI rows a pending/claimed intake feeds from are never dropped by a page's replace.
+      if (cur?.miIntake) carried = { ...target, miIntake: cur.miIntake };
     }
+    const data = stripUndefined({ ...carried, updatedAt: queuedAt });
     await fs.setDoc(ref, data);
     return "written" as const;
   });

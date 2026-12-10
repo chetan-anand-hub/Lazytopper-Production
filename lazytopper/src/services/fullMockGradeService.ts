@@ -67,8 +67,8 @@ export function fullMockQuestionId(worksheetId: string, qNumber: number): string
 // DURABLE-RESULTS-1: buildFullMockResponse moved, byte-for-byte, to the PURE module paperGradeResponse.ts; re-exported here.
 export { buildFullMockResponse } from "./paperGradeResponse";
 import { fullMockFinalResponse } from "./paperGradeResponse";
-import { newPlanKey, planIfFits } from "./durableRecordPlan";
-import { durablePlanWanted, noteGradeSaved, noteGradeSent, pageOwnsMiIntake } from "./gradedWhileAway";
+import { finalizeRecordPlan, interruptedBody, newPlanKey, planIfFits, type FullMockRecordPlan, type ServerMiIntake } from "./durableRecordPlan";
+import { durablePlanWanted, noteGradeSaved, noteGradeSent, pageMiIntake, resumedPlanKey } from "./gradedWhileAway";
 
 /** Adapt one legible per-question grade into the CheckSolutionResponse shape the
  *  MI front door consumes — the same adaptation the worksheet / CT / C&I paths
@@ -229,9 +229,13 @@ export async function gradeFullMockUpload(args: {
 
   // DURABLE-RESULTS-1: a fresh background grade carries the record plan, so the server saves this mock into the student's
   // account when it finishes, even if this page is closed by then (never on a "grade the remaining N" subset or a resume).
-  const recordPlan = durablePlanWanted(user, args.job)
-    ? planIfFits({ v: 1 as const, key: newPlanKey(), kind: "full-mock" as const, code, subject, paper, objective, subjectiveQNumbers: subjectiveQuestions.map((q) => q.qNumber), ...(focus ? { focus } : {}) })
-    : undefined;
+  // REVIEW R1/N-b: the plan is built for every signed-in grade (the page's MI intake reads its items); it is SENT only with a
+  // fresh background job. A resumed job finds the key it was sent with in its job store.
+  const planBody: FullMockRecordPlan = { v: 1 as const, key: newPlanKey(), kind: "full-mock" as const, code, subject, paper, objective, subjectiveQNumbers: subjectiveQuestions.map((q) => q.qNumber), ...(focus ? { focus } : {}) };
+  const recordPlan = durablePlanWanted(user, args.job) ? planIfFits(planBody) : undefined;
+  const intakeKey = recordPlan?.key ?? resumedPlanKey(args.job);
+  const intakeItems = (body: WorksheetGradeResponse | null) =>
+    user?.uid && body ? finalizeRecordPlan(planBody, body, user.uid)?.mi ?? null : null;
   if (recordPlan) noteGradeSent(user, { code, surface: "full-mock", title: paper.name ?? paper.title, subject });
   let subjectiveResponse: WorksheetGradeResponse;
   try {
@@ -250,12 +254,19 @@ export async function gradeFullMockUpload(args: {
     try {
       // DURABLE-RESULTS-1 (B1): the server saved this interrupted paper too (with its final rows for MI): feed them only if this
       // page WINS the claim — otherwise another reader already did (or will), and feeding again would count twice.
-      const owns = await pageOwnsMiIntake(user, code, args.job, recordPlan);
-      for (const { row } of owns ? recordableInterruptedRows(err) : []) {
-        if (alreadyRecorded.has(row.qNumber)) continue;
-        // eslint-disable-next-line no-await-in-loop
-        await recordGraded(row);
-      }
+      const rows = (err as { rows?: WorksheetQuestionGrade[] } | null)?.rows;
+      const mi = Array.isArray(rows) ? intakeItems(interruptedBody(paper.worksheetId, rows)) : null;
+      await pageMiIntake({
+        user, code, job: args.job, key: intakeKey, sentPlan: !!recordPlan, items: mi?.items ?? null,
+        feedOne: (it) => recordGraded(it.g),
+        legacyFeed: async () => {
+          for (const { row } of recordableInterruptedRows(err)) {
+            if (alreadyRecorded.has(row.qNumber)) continue;
+            // eslint-disable-next-line no-await-in-loop
+            await recordGraded(row);
+          }
+        },
+      });
     } catch (recordErr) {
       // A recording miss never hides the interruption from the student.
       console.warn("[fullMockGradeService] interrupted-row record failed", recordErr);
@@ -279,13 +290,21 @@ export async function gradeFullMockUpload(args: {
   saveWorksheetGrade(paper.worksheetId, response);
 
   // DURABLE-RESULTS-1 (B1): exactly ONE reader feeds MI — this page only if it wins the claim on the server's record.
-  const ownsMi = await pageOwnsMiIntake(user, code, args.job, recordPlan);
-  for (const g of ownsMi ? withEffectiveCounts(subjectiveResponse).results : []) {
-    // J2b (D30-2): a row recorded when the job was interrupted is not recorded twice.
-    if (alreadyRecorded.has(g.qNumber)) continue;
-    // eslint-disable-next-line no-await-in-loop
-    await recordGraded(g);
-  }
+  // REVIEW R1: won → the plan's items with progress; error → nothing now, and the save below KEEPS the intake pending.
+  const mi = intakeItems(subjectiveResponse);
+  const intake = await pageMiIntake({
+    user, code, job: args.job, key: intakeKey, sentPlan: !!recordPlan, items: mi?.items ?? null,
+    feedOne: (it) => recordGraded(it.g),
+    legacyFeed: async () => {
+      for (const g of withEffectiveCounts(subjectiveResponse).results) {
+        // J2b (D30-2): a row recorded when the job was interrupted is not recorded twice.
+        if (alreadyRecorded.has(g.qNumber)) continue;
+        // eslint-disable-next-line no-await-in-loop
+        await recordGraded(g);
+      }
+    },
+  });
+  const keepPending = intake.keepPending && mi ? { key: intakeKey ?? planBody.key, mi } : null;
 
   // Overwrite the partial record with the FULL one (idempotent by id = code).
   let savedCode: string | undefined;
@@ -293,7 +312,7 @@ export async function gradeFullMockUpload(args: {
     const uid = user?.uid;
     if (uid && !user?.isLocalSession) {
       const record = buildFullMockSessionRecord({ paper, code, subject, response, uid, focus });
-      const written = await writeFullRecord(user, uid, record, paper.worksheetId, response);
+      const written = await writeFullRecord(user, uid, record, paper.worksheetId, response, keepPending);
       savedCode = written.code;
       noteGradeSaved(user, code);
     }
@@ -315,8 +334,10 @@ async function writeFullRecord(
   record: SessionRecord,
   worksheetId: string,
   response: WorksheetGradeResponse,
+  /** REVIEW R1: the page's MI claim could not be made — the record and payload carry the intake "pending" for the next open. */
+  keepPending: { key: string; mi: ServerMiIntake } | null = null,
 ): Promise<{ code: string; record: SessionRecord }> {
-  const written = await writeSessionRecordResolved(user, record);
+  const written = await writeSessionRecordResolved(user, keepPending ? { ...record, miIntake: "pending", miIntakeKey: keepPending.key } : record);
   noteFirstGraded(uid, written.record, "full_mock"); // MEASURE-1 B — observe only
   writeSessionPerQuestion(user, {
     ref: written.record.perQuestionRef,
@@ -325,6 +346,7 @@ async function writeFullRecord(
     surface: "full-mock",
     gradedAt: written.record.gradedAt,
     response,
+    ...(keepPending ? { miIntake: keepPending.mi } : {}),
   });
   return written;
 }

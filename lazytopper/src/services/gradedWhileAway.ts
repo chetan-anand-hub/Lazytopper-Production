@@ -97,6 +97,17 @@ export function durablePlanWanted(user: AuthUser | null | undefined, job: Gradin
   return !!cloudUid(user) && !!job && !job.continueFrom && !job.resumeOnly;
 }
 
+/** DURABLE-RESULTS-1 (review N-b) — the plan key of the job a page is about to RESUME, read from its job store before the
+ *  resume clears it; null when it is not a resume or the job was sent without a plan. */
+export function resumedPlanKey(job: GradingJobOptions | undefined): string | null {
+  if (!job?.resumeOnly) return null;
+  try {
+    return job.store.read()?.planKey ?? null;
+  } catch {
+    return null;
+  }
+}
+
 /** A paper was sent to be graded as a background job (with a record plan). */
 export function noteGradeSent(user: AuthUser | null | undefined, entry: Omit<InFlightGrade, "sentAt">, now = Date.now()): void {
   const uid = cloudUid(user);
@@ -179,94 +190,156 @@ export function clearGradedWhileAway(): void {
 
 const recordPath = (uid: string, code: string) => ["sessionRecords", uid, "records", code.replace(/[/.#$[\]\s]/g, "_")] as const;
 
-/** Who is claiming: the app-open check (claims only what it found "pending"), or the page that sent the grade — with its
- *  plan's key, or `null` when it RESUMED the job after a reload (it no longer holds the key). */
+/** Who is claiming: the app-open check (claims what is "pending", or a "claimed" whose lease ran out), or the page that sent the
+ *  grade — with the plan key it sent (or found again in its job store after a reload), or `null` when it has none. */
 export type MiClaimant = "app-open" | { pageKey: string | null };
+
+/**
+ * The result of a claim (REVIEW R1: tri-state — an ERROR is never read as "someone else has it"):
+ *   won   — feed MI from item `from` (0, or where an earlier reader stopped);
+ *   lost  — another reader has fed / is feeding it, or nobody can ("unrecoverable"): do not feed;
+ *   own   — the server saved nothing to feed for THIS grade: the page is the only reader (page claimants only);
+ *   error — the claim could not be made (offline, an error): do not feed, and KEEP the flag pending (the next open feeds it).
+ */
+export type MiClaim = { state: "won"; from: number } | { state: "lost" } | { state: "own" } | { state: "error" };
+
+/** A claim whose claimer vanished (tab closed mid-intake) can be taken over after this long; feeding resumes at `miIntakeFed`. */
+export const MI_CLAIM_LEASE_MS = 15 * 60 * 1000;
+
+function claimable(d: Partial<SessionRecord>, nowMs: number): boolean {
+  if (d.miIntake === "pending") return true;
+  return d.miIntake === "claimed" && nowMs - (Number(d.miIntakeClaimedAt) || 0) > MI_CLAIM_LEASE_MS;
+}
 
 /**
  * CLAIM the MI intake of a grade the server may have saved — a Firestore TRANSACTION, so two readers (the page that sent the
  * grade and another device's app open; a frozen phone tab that resumes after the laptop fed it; this tab's own app-open check
- * racing its page) can never both win. true = the caller feeds MI; false = it must not.
- *   record "pending" (and, for a page with a key, carrying THAT key)  → it becomes "claimed"; true
- *   record "claimed" / "unrecoverable" (of this grade)                  → someone fed it, or nobody can; false
- *   app-open: anything not "pending"                                     → false
- *   page: no record, a record without the flag, or another grade's key  → the server did not save THIS grade: the page is
- *                                                                          the only reader; true
- * A claim that cannot be made (offline, an error) is not a win: false. The record then stays "pending" and the next app open
- * feeds it. (If the server did NOT save the grade AND the claim errors, that grade reaches MI only through a later re-grade:
- * the documented residue of choosing never-twice over always-once.)
+ * racing its page) can never both win.
+ *   claimable (pending, or a claim whose lease ran out) and — for a page with a key — of THIS grade → claimed: won(from)
+ *   of this grade but claimed / done / unrecoverable                                                → lost
+ *   page: no record, another grade's key, or a page-written record (no flag)                      → own
+ *   app-open: anything not claimable                                                               → lost
+ *   an error (offline, a failed transaction)                                                       → error
  */
-export async function claimMiIntake(uid: string, code: string, who: MiClaimant): Promise<boolean> {
+export async function claimMiIntake(uid: string, code: string, who: MiClaimant, nowMs?: number): Promise<MiClaim> {
   const page = who !== "app-open";
-  if (!uid || !code || !isFirestoreEnabled()) return page; // no cloud: nothing else can have saved it
+  if (!uid || !code || !isFirestoreEnabled()) return page ? { state: "own" } : { state: "lost" };
+  try {
+    return await withFirestore(({ fs, db }) =>
+      fs.runTransaction(db, async (tx): Promise<MiClaim> => {
+        const ref = fs.doc(db, ...recordPath(uid, code));
+        const snap = await tx.get(ref);
+        if (!snap.exists()) return page ? { state: "own" } : { state: "lost" };
+        const d = snap.data() as Partial<SessionRecord>;
+        if (page && who.pageKey !== null && d.miIntakeKey !== who.pageKey) return { state: "own" }; // not the server's record of this grade
+        if (!d.miIntake) return page ? { state: "own" } : { state: "lost" }; // a page-written record: nothing to feed from it
+        const now = d.miIntake === "claimed" ? nowMs ?? Date.now() : 0; // the clock is read only to age a claim
+        if (!claimable(d, now)) return { state: "lost" };
+        const from = Math.max(0, Math.floor(Number(d.miIntakeFed) || 0));
+        tx.update(ref, { miIntake: "claimed", miIntakeClaimedAt: nowMs ?? Date.now(), miIntakeFed: from });
+        return { state: "won", from };
+      }),
+    );
+  } catch (error) {
+    console.warn("[gradedWhileAway] MI intake claim could not be made; the flag stays for the next app open", error);
+    return { state: "error" };
+  }
+}
+
+/** A record field write in a transaction, only while the record is still in `expect` state. Best effort; false on failure. */
+async function setIntakeFields(uid: string, code: string, expect: SessionRecord["miIntake"][], fields: Record<string, unknown>): Promise<boolean> {
   try {
     return await withFirestore(({ fs, db }) =>
       fs.runTransaction(db, async (tx) => {
         const ref = fs.doc(db, ...recordPath(uid, code));
         const snap = await tx.get(ref);
-        if (!snap.exists()) return page;
-        const d = snap.data() as Partial<SessionRecord>;
-        if (page && who.pageKey !== null && d.miIntakeKey !== who.pageKey) return true; // not the server's record of this grade
-        if (d.miIntake === "pending") {
-          tx.update(ref, { miIntake: "claimed" });
-          return true;
-        }
-        if (d.miIntake === "claimed" || d.miIntake === "unrecoverable") return false;
-        return page; // no flag: the server saved nothing to feed (a page-written record)
-      }),
-    );
-  } catch (error) {
-    console.warn("[gradedWhileAway] MI intake claim failed; the next app open feeds it", error);
-    return false;
-  }
-}
-
-/**
- * The page's gate before it feeds MI for a background grade: a grade sent WITH a record plan, or a resumed one, claims first;
- * any other grade (no job, a "grade the remaining N" subset, a signed-out session) is the page's alone.
- */
-export async function pageOwnsMiIntake(
-  user: AuthUser | null | undefined,
-  code: string,
-  job: GradingJobOptions | undefined,
-  plan: { key: string } | undefined,
-): Promise<boolean> {
-  const uid = cloudUid(user);
-  if (!uid) return true;
-  if (plan) return claimMiIntake(uid, code, { pageKey: plan.key });
-  if (job?.resumeOnly) return claimMiIntake(uid, code, { pageKey: null });
-  return true;
-}
-
-/** Undo a claim that fed nothing ("claimed" -> "pending"), in a transaction. Best effort. */
-async function releaseClaim(uid: string, code: string): Promise<void> {
-  try {
-    await withFirestore(({ fs, db }) =>
-      fs.runTransaction(db, async (tx) => {
-        const ref = fs.doc(db, ...recordPath(uid, code));
-        const snap = await tx.get(ref);
-        if (snap.exists() && (snap.data() as Partial<SessionRecord>).miIntake === "claimed") tx.update(ref, { miIntake: "pending" });
+        if (!snap.exists() || !expect.includes((snap.data() as Partial<SessionRecord>).miIntake)) return false;
+        tx.update(ref, fields);
+        return true;
       }),
     );
   } catch {
-    /* stays claimed: the residue of a sign-out in the same instant */
+    return false;
   }
 }
 
 /** A "pending" record whose payload cannot be read is settled as "unrecoverable" (never re-read forever). */
 async function settleUnrecoverable(uid: string, code: string): Promise<void> {
-  try {
-    await withFirestore(({ fs, db }) =>
-      fs.runTransaction(db, async (tx) => {
-        const ref = fs.doc(db, ...recordPath(uid, code));
-        const snap = await tx.get(ref);
-        if (snap.exists() && (snap.data() as Partial<SessionRecord>).miIntake === "pending") tx.update(ref, { miIntake: "unrecoverable" });
-      }),
-    );
+  if (await setIntakeFields(uid, code, ["pending", "claimed"], { miIntake: "unrecoverable" })) {
     console.warn("[gradedWhileAway] a saved paper's MI rows could not be read; marked unrecoverable", { code });
-  } catch {
-    /* stays pending: retried next open */
   }
+}
+
+/**
+ * Feed the items of a WON claim, from `from`, PROGRESS BEFORE FEED (REVIEW N-a): row i is marked taken (`miIntakeFed = i+1`) in
+ * the record before it is fed, so no row is ever fed twice — a reader that stops (sign-out, closed tab, a lost network) leaves
+ * the record saying exactly where to resume, and the next claim resumes there. If marking fails, feeding stops (the claim's
+ * lease then lets the next open resume). On a sign-out the claim is handed back ("pending", progress kept). At the end: "done".
+ * Returns how many items were fed by this call.
+ */
+export async function feedClaimed<T>(
+  uid: string,
+  code: string,
+  items: readonly T[],
+  from: number,
+  feedOne: (item: T) => Promise<unknown>,
+  stillCurrent: () => boolean = () => true,
+): Promise<number> {
+  let fed = 0;
+  for (let i = from; i < items.length; i++) {
+    if (!stillCurrent()) {
+      await setIntakeFields(uid, code, ["claimed"], { miIntake: "pending", miIntakeFed: i });
+      return fed;
+    }
+    if (!(await setIntakeFields(uid, code, ["claimed"], { miIntakeFed: i + 1 }))) return fed;
+    // Sequential, like the services: recordMistake reads and writes the device-local dedup list.
+    // eslint-disable-next-line no-await-in-loop
+    await feedOne(items[i]);
+    fed += 1;
+  }
+  await setIntakeFields(uid, code, ["claimed"], { miIntake: "done", miIntakeFed: items.length });
+  return fed;
+}
+
+/**
+ * The PAGE's MI intake for a background grade (REVIEW B1 / R1). A grade sent WITH a record plan, or resumed after a reload,
+ * claims first; any other grade is the page's alone (`legacyFeed`, exactly as before).
+ *   won   → feeds the plan's MI items (the server's own list, same order) through `feedOne`, with progress;
+ *   own   → the server recorded nothing for this grade: `legacyFeed`;
+ *   lost  → nothing;
+ *   error → nothing, and the result asks the caller to KEEP the intake pending in its own record + payload writes
+ *           (`keepPending`), so the next app open feeds it exactly once — never twice, always eventually.
+ */
+export async function pageMiIntake<T>(args: {
+  user: AuthUser | null | undefined;
+  code: string;
+  job: GradingJobOptions | undefined;
+  /** The plan key this grade was sent with: from the plan, or (a resumed job) from the job store. */
+  key: string | null;
+  sentPlan: boolean;
+  items: readonly T[] | null;
+  feedOne: (item: T) => Promise<unknown>;
+  legacyFeed: () => Promise<void>;
+}): Promise<{ keepPending: boolean }> {
+  const uid = cloudUid(args.user);
+  if (!uid || (!args.sentPlan && !args.job?.resumeOnly)) {
+    await args.legacyFeed();
+    return { keepPending: false };
+  }
+  const claim = await claimMiIntake(uid, args.code, { pageKey: args.key });
+  if (claim.state === "own") {
+    await args.legacyFeed();
+    return { keepPending: false };
+  }
+  if (claim.state === "won") {
+    if (args.items) await feedClaimed(uid, args.code, args.items, claim.from, args.feedOne, () => cloudUid(args.user) === uid);
+    else {
+      await args.legacyFeed();
+      await setIntakeFields(uid, args.code, ["claimed"], { miIntake: "done" });
+    }
+    return { keepPending: false };
+  }
+  return { keepPending: claim.state === "error" };
 }
 
 type FeedOne = (user: AuthUser, worksheetId: string, q: PersistedWorksheetQuestion, g: ServerMiIntake["items"][number]["g"]) => Promise<unknown>;
@@ -283,37 +356,28 @@ function payloadFits(record: SessionRecord, payload: SessionPerQuestionPayload |
 }
 
 /**
- * Feed one server-saved paper to MI — ONLY after winning its claim, and only while `stillCurrent()` (the same student is
- * signed in: checked before every write, so a sign-out mid-intake never writes A's mistakes into B's device stores). The
- * record itself is never rewritten here (the claim moved its flag), so a newer grade can never be replaced by this copy.
- * Returns "fed" | "not-claimed" | "unrecoverable" | "aborted".
+ * Feed one server-saved paper to MI — ONLY after winning its claim, resuming where an earlier reader stopped, and only while
+ * `stillCurrent()` (the same student is signed in: checked before every write). The record itself is never rewritten here
+ * (only its intake fields move, each in a transaction). Returns "fed" | "not-claimed" | "unrecoverable" | "aborted".
  */
 export async function ingestServerRecord(
   user: AuthUser,
   record: SessionRecord,
   payload: SessionPerQuestionPayload | null,
   stillCurrent: () => boolean = () => true,
+  nowMs?: number,
 ): Promise<"fed" | "not-claimed" | "unrecoverable" | "aborted"> {
   if (!payloadFits(record, payload)) {
     await settleUnrecoverable(user.uid, record.id);
     return "unrecoverable";
   }
   if (!stillCurrent()) return "aborted";
-  if (!(await claimMiIntake(user.uid, record.id, "app-open"))) return "not-claimed";
+  const claim = await claimMiIntake(user.uid, record.id, "app-open", nowMs);
+  if (claim.state !== "won") return "not-claimed";
   const feed = await feederFor(payload.miIntake.surface);
-  let fed = 0;
-  for (const { q, g } of payload.miIntake.items) {
-    if (!stillCurrent()) {
-      // Nothing fed yet: hand the claim back, so this student's next open feeds it (never lost to a sign-out).
-      if (fed === 0) await releaseClaim(user.uid, record.id);
-      return "aborted";
-    }
-    fed += 1;
-    // Sequential, like the services: recordMistake reads and writes the device-local dedup list.
-    // eslint-disable-next-line no-await-in-loop
-    await feed(user, payload.miIntake.worksheetId, q as PersistedWorksheetQuestion, g);
-  }
-  return "fed";
+  const items = payload.miIntake.items;
+  await feedClaimed(user.uid, record.id, items, claim.from, (it) => feed(user, payload.miIntake.worksheetId, it.q as PersistedWorksheetQuestion, it.g), stillCurrent);
+  return stillCurrent() ? "fed" : "aborted";
 }
 
 /** One run per uid; a run is abandoned (generation) when the signed-in student changes. */
@@ -336,7 +400,7 @@ export function reconcileGradedWhileAway(user: AuthUser | null | undefined, nowM
     const found: AwayNotice[] = [];
     try {
       const snap = await withFirestore(({ fs, db }) =>
-        fs.getDocs(fs.query(fs.collection(db, "sessionRecords", uid, "records"), fs.where("miIntake", "==", "pending"), fs.limit(20))),
+        fs.getDocs(fs.query(fs.collection(db, "sessionRecords", uid, "records"), fs.where("miIntake", "in", ["pending", "claimed"]), fs.limit(20))),
       );
       // Offline the SDK may answer from its cache: only a server answer is acted on.
       if (!snap.metadata?.fromCache) {
@@ -350,7 +414,8 @@ export function reconcileGradedWhileAway(user: AuthUser | null | undefined, nowM
             );
             if (pay.metadata?.fromCache) continue; // never settle anything on a cached read
             const payload = pay.exists() ? (pay.data() as SessionPerQuestionPayload) : null;
-            if ((await ingestServerRecord(user, record, payload, stillCurrent)) === "fed") {
+            if (record.miIntake === "claimed" && !claimable(record, nowMs ?? Date.now())) continue; // another reader holds it
+            if ((await ingestServerRecord(user, record, payload, stillCurrent, nowMs)) === "fed") {
               const n = noticeForRecord(record);
               if (n) found.push(n);
             }

@@ -38,8 +38,8 @@ import { isGradedQuestion, v2GradeFields } from "../lib/mistakeDisplay";
 import { conceptForBankQuestionId } from "./mistakeConcept";
 import { applyReveal, bankModelOf, revealPick } from "../lib/revealAnswer";
 import { worksheetFinalResponse } from "./paperGradeResponse";
-import { newPlanKey, planIfFits, type WorksheetRecordPlan } from "./durableRecordPlan";
-import { durablePlanWanted, noteGradeSaved, noteGradeSent, pageOwnsMiIntake } from "./gradedWhileAway";
+import { finalizeRecordPlan, interruptedBody, newPlanKey, planIfFits, type ServerMiIntake, type WorksheetRecordPlan } from "./durableRecordPlan";
+import { durablePlanWanted, noteGradeSaved, noteGradeSent, pageMiIntake, resumedPlanKey } from "./gradedWhileAway";
 import { REVEAL_FAILED_COPY, isAwaitingUploadRow } from "../lib/revealAnswerCopy";
 import { recordRevealOnServer } from "./revealAnswerClient";
 import { adoptBankMark } from "./markOnPhoto";
@@ -196,8 +196,10 @@ function writeWorksheetRecord(
   code: string,
   worksheetId: string,
   response: WorksheetGradeResponse,
+  /** REVIEW R1: the page's MI claim could not be made — the record and payload carry the intake "pending" for the next open. */
+  keepPending: { key: string; mi: ServerMiIntake } | null = null,
 ): void {
-  writeSessionRecord(user, record);
+  writeSessionRecord(user, keepPending ? { ...record, miIntake: "pending", miIntakeKey: keepPending.key } : record);
   noteFirstGraded(uid, record, "worksheet"); // MEASURE-1 B — observe only
   writeSessionPerQuestion(user, {
     ref: record.perQuestionRef,
@@ -206,6 +208,7 @@ function writeWorksheetRecord(
     surface: "worksheet",
     gradedAt: record.gradedAt,
     response,
+    ...(keepPending ? { miIntake: keepPending.mi } : {}),
   });
 }
 
@@ -247,19 +250,22 @@ export async function gradeWorksheetAndRecord(
       recordPlan = undefined; // no plan: the page saves the record itself, exactly as before
     }
   }
-  /** DURABLE-RESULTS-1 (B1): may this page feed MI for this grade? Only if it wins the claim on the server's record (the code is
-   *  the plan's, or — a resumed job — the worksheet's frozen code). */
-  const ownsMiIntake = async (): Promise<boolean> => {
-    if (!recordPlan && !opts?.job?.resumeOnly) return true;
-    let code = recordPlan?.code ?? "";
-    if (!code) {
-      try {
-        code = (await ensureWorksheetSessionCode(worksheet, user, listStoredWorksheetsLite())).code;
-      } catch {
-        code = "";
-      }
+  // REVIEW R1/N-b: the page's MI intake for this grade. The code is the plan's, or (a resumed job) the worksheet's frozen code;
+  // the key is the plan's, or the one the resumed job was sent with.
+  const intakeKey = recordPlan?.key ?? resumedPlanKey(opts?.job);
+  const intakeCode = async (): Promise<string> => {
+    if (recordPlan) return recordPlan.code;
+    try {
+      return (await ensureWorksheetSessionCode(worksheet, user, listStoredWorksheetsLite())).code;
+    } catch {
+      return "";
     }
-    return pageOwnsMiIntake(user, code, opts?.job, recordPlan);
+  };
+  const intakeItems = async (body: WorksheetGradeResponse | null) => {
+    if (!user?.uid || !body) return null;
+    const code = await intakeCode();
+    if (!code) return null;
+    return finalizeRecordPlan({ v: 1, key: intakeKey ?? "", kind: "worksheet", code, worksheet }, body, user.uid)?.mi ?? null;
   };
   let rawResponse: WorksheetGradeResponse;
   try {
@@ -283,12 +289,19 @@ export async function gradeWorksheetAndRecord(
     // to the panel ("Grade the remaining N"). No paper-level record: there are no totals (§6).
     try {
       // DURABLE-RESULTS-1 (B1): the server saved the interrupted paper too: feed its final rows only on a won claim.
-      const owns = await ownsMiIntake();
-      for (const { row } of owns ? recordableInterruptedRows(err) : []) {
-        if (alreadyRecorded.has(row.qNumber)) continue;
-        // eslint-disable-next-line no-await-in-loop
-        await recordGraded(row);
-      }
+      const rows = (err as { rows?: WorksheetQuestionGrade[] } | null)?.rows;
+      const mi = Array.isArray(rows) ? await intakeItems(interruptedBody(worksheet.worksheetId, rows)) : null;
+      await pageMiIntake({
+        user, code: await intakeCode(), job: opts?.job, key: intakeKey, sentPlan: !!recordPlan, items: mi?.items ?? null,
+        feedOne: (it) => recordGraded(it.g),
+        legacyFeed: async () => {
+          for (const { row } of recordableInterruptedRows(err)) {
+            if (alreadyRecorded.has(row.qNumber)) continue;
+            // eslint-disable-next-line no-await-in-loop
+            await recordGraded(row);
+          }
+        },
+      });
     } catch (recordErr) {
       // A recording miss never hides the interruption from the student.
       console.warn("[worksheetGradeService] interrupted-row record failed", recordErr);
@@ -306,13 +319,23 @@ export async function gradeWorksheetAndRecord(
   // Persist so the student can revisit the grade later.
   saveWorksheetGrade(worksheet.worksheetId, response);
 
-  const ownsMi = await ownsMiIntake(); // DURABLE-RESULTS-1 (B1): exactly one reader feeds MI
-  for (const g of ownsMi ? response.results : []) {
-    // J2b (D30-2): a row recorded when the job was interrupted is not recorded twice.
-    if (alreadyRecorded.has(g.qNumber)) continue;
-    // eslint-disable-next-line no-await-in-loop
-    await recordGraded(g);
-  }
+  // REVIEW R1: exactly one reader feeds MI; won → the plan's items with progress; error → nothing now, and the save below KEEPS
+  // the intake pending for the next app open.
+  const needsClaim = !!recordPlan || !!opts?.job?.resumeOnly;
+  const mi = needsClaim ? await intakeItems(rawResponse) : null;
+  const intake = await pageMiIntake({
+    user, code: needsClaim ? await intakeCode() : "", job: opts?.job, key: intakeKey, sentPlan: !!recordPlan, items: mi?.items ?? null,
+    feedOne: (it) => recordGraded(it.g),
+    legacyFeed: async () => {
+      for (const g of response.results) {
+        // J2b (D30-2): a row recorded when the job was interrupted is not recorded twice.
+        if (alreadyRecorded.has(g.qNumber)) continue;
+        // eslint-disable-next-line no-await-in-loop
+        await recordGraded(g);
+      }
+    },
+  });
+  const keepPending = intake.keepPending && mi ? { key: intakeKey ?? newPlanKey(), mi } : null;
 
   // ── Progress-Journey PR-1: write ONE durable session record ────────────────
   // The connectivity spine every progress surface reads. Mint the DURABLE code
@@ -329,7 +352,7 @@ export async function gradeWorksheetAndRecord(
 
     const uid = user?.uid;
     if (uid && !user?.isLocalSession) {
-      writeWorksheetRecord(user, uid, buildWorksheetSessionRecord(worksheet, response, nomen, uid), nomen.code, worksheet.worksheetId, response);
+      writeWorksheetRecord(user, uid, buildWorksheetSessionRecord(worksheet, response, nomen, uid), nomen.code, worksheet.worksheetId, response, keepPending);
       noteGradeSaved(user, nomen.code);
     }
   } catch (error) {
