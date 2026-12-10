@@ -4,10 +4,40 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_INTEGRALS_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2025-3", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Fundamental Theorem of Calculus (without proof); properties and evaluation of definite integrals", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "∫_{−1}^{1} (|x|/x) dx, x ≠ 0 is equal to",
+    options: ["−1", "0", "1", "2"],
+    answer: "0",
+    solutionSteps: ["[1 mark] |x|/x = −1 for x < 0 and +1 for x > 0, an odd function, so ∫_{−1}^{1} (|x|/x) dx = ∫_{−1}^{0} (−1) dx + ∫_{0}^{1} 1 dx = −1 + 1 = 0. Correct option: (b)."],
+    finalAnswer: "(b) 0",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2025-10", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Integration by substitution, partial fractions, by parts", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If ∫ (2^(1/x))/x² dx = k · 2^(1/x) + C, then k is equal to",
+    options: ["−1/log 2", "−log 2", "−1", "1/2"],
+    answer: "−1/log 2",
+    solutionSteps: ["[1 mark] Put 1/x = t, so −dx/x² = dt: ∫ 2^(1/x)/x² dx = −∫ 2^t dt = −2^t/log 2 + C = (−1/log 2) · 2^(1/x) + C. So k = −1/log 2. Correct option: (a)."],
+    finalAnswer: "(a) −1/log 2",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2025-28a", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Integration by substitution, partial fractions, by parts", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Find : ∫ (x + sin x)/(1 + cos x) dx",
+    answer: "x tan(x/2) + C",
+    solutionSteps: ["[1 mark] Write 1 + cos x = 2cos²(x/2) and sin x = 2 sin(x/2) cos(x/2): the integrand = x/(2cos²(x/2)) + tan(x/2).", "[0.5 mark] ∫ (x/2) sec²(x/2) dx + ∫ tan(x/2) dx.", "[1 mark] By parts on the first term: x tan(x/2) − ∫ tan(x/2) dx + ∫ tan(x/2) dx.", "[0.5 mark] = x tan(x/2) + C."],
+    finalAnswer: "x tan(x/2) + C",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2025-28b", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Fundamental Theorem of Calculus (without proof); properties and evaluation of definite integrals", section: "C", marks: 3, format: "Short", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Evaluate : ∫_{0}^{π/4} dx/(cos³x √(2 sin 2x))",
+    answer: "6/5",
+    solutionSteps: ["[0.5 mark] 2 sin 2x = 4 sin x cos x, so the integral = (1/2)∫_{0}^{π/4} dx/(cos⁴x √(tan x)).", "[0.5 mark] = (1/2)∫_{0}^{π/4} (1 + tan²x) sec²x/√(tan x) dx.", "[0.5 mark] Put tan x = t, sec²x dx = dt: (1/2)∫_{0}^{1} (1 + t²)/√t dt.", "[1 mark] = (1/2)∫_{0}^{1} (t^(−1/2) + t^(3/2)) dt = (1/2)[2√t + (2/5)t^(5/2)]_{0}^{1}.", "[0.5 mark] = 6/5."],
+    finalAnswer: "6/5",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2026-8", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Integration by substitution, partial fractions, by parts", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
     questionText: "If ∫ (3ax)/(b² + c²x²) dx = A log |b² + c²x²| + K, then the value of A is",
     options: ["3a", "3a/(2b²)", "3a/(b²c²)", "3a/(2c²)"],

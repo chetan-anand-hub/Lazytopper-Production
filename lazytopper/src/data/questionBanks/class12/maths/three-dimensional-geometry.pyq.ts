@@ -4,10 +4,31 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_THREE_D_GEOMETRY_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2025-29a", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "C", marks: 3, format: "Short", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Verify that lines given by r⃗ = (1 − λ)î + (λ − 2)ĵ + (3 − 2λ)k̂ and r⃗ = (μ + 1)î + (2μ − 1)ĵ − (2μ + 1)k̂ are skew lines. Hence, find shortest distance between the lines.",
+    answer: "Skew lines; shortest distance = 8/√29",
+    solutionSteps: ["[0.5 mark] The lines are r⃗ = (î − 2ĵ + 3k̂) + λ(−î + ĵ − 2k̂) and r⃗ = (î − ĵ − k̂) + μ(î + 2ĵ − 2k̂), so a₁ = î − 2ĵ + 3k̂, a₂ = î − ĵ − k̂, b₁ = −î + ĵ − 2k̂, b₂ = î + 2ĵ − 2k̂. Their direction ratios are not proportional, so the lines are not parallel.", "[1 mark] a₂ − a₁ = ĵ − 4k̂ and b₁ × b₂ = 2î − 4ĵ − 3k̂.", "[0.5 mark] (a₂ − a₁) · (b₁ × b₂) = 0 + (1)(−4) + (−4)(−3) = 8 ≠ 0, so the lines do not intersect; hence they are skew.", "[1 mark] Shortest distance = |(a₂ − a₁) · (b₁ × b₂)|/|b₁ × b₂| = 8/√(4 + 16 + 9) = 8/√29."],
+    finalAnswer: "Skew lines; shortest distance = 8/√29",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2025-34a", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Find the image A′ of the point A(1, 6, 3) in the line x/1 = (y − 1)/2 = (z − 2)/3. Also, find the equation of the line joining A and A′.",
+    answer: "A′ = (1, 0, 7); line AA′ : (x − 1)/0 = (y − 6)/(−3) = (z − 3)/2",
+    solutionSteps: ["[1 mark] Any point on the line is M(λ, 2λ + 1, 3λ + 2). Direction ratios of AM are <λ − 1, 2λ − 5, 3λ − 1>.", "[1 mark] AM ⟂ line: 1(λ − 1) + 2(2λ − 5) + 3(3λ − 1) = 0 ⟹ 14λ = 14 ⟹ λ = 1.", "[0.5 mark] So M(1, 3, 5) is the foot of the perpendicular from A.", "[0.5 mark] M is the mid-point of AA′: if A′ = (α, β, γ), then ((1 + α)/2, (6 + β)/2, (3 + γ)/2) = (1, 3, 5).", "[1 mark] A′ = (1, 0, 7).", "[1 mark] Line AA′: (x − 1)/0 = (y − 6)/(−3) = (z − 3)/2."],
+    finalAnswer: "A′ = (1, 0, 7); line AA′ : (x − 1)/0 = (y − 6)/(−3) = (z − 3)/2",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2025-34b", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Find a point P on the line (x + 5)/1 = (y + 3)/4 = (z − 6)/(−9) such that its distance from point Q(2, 4, −1) is 7 units. Also, find the equation of line joining P and Q.",
+    answer: "P = (−4, 1, −3); line PQ : (x + 4)/6 = (y − 1)/3 = (z + 3)/2",
+    solutionSteps: ["[1 mark] Any point on the line is P(λ − 5, 4λ − 3, −9λ + 6).", "[1 mark] PQ = 7 ⟹ √((λ − 7)² + (4λ − 7)² + (−9λ + 7)²) = 7.", "[1 mark] 98(λ² − 2λ + 1) = 0 ⟹ λ = 1.", "[1 mark] The required point is P(−4, 1, −3).", "[1 mark] Line PQ: (x + 4)/6 = (y − 1)/3 = (z + 3)/2 (equivalently (x − 2)/6 = (y − 4)/3 = (z + 1)/2)."],
+    finalAnswer: "P = (−4, 1, −3); line PQ : (x + 4)/6 = (y − 1)/3 = (z + 3)/2",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2026-16", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "The length of perpendicular drawn from point (2, 5, 7) on line x/1 = y/0 = z/0 is",
     options: ["2", "5", "√74", "√78"],

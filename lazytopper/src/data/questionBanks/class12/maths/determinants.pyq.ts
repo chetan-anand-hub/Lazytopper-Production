@@ -4,10 +4,25 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_DETERMINANTS_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2025-6", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Adjoint and inverse", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If A is a square matrix of order 2 such that det (A) = 4, then det (4 adj A) is equal to :",
+    options: ["16", "64", "256", "512"],
+    answer: "64",
+    solutionSteps: ["[1 mark] For order 2, |adj A| = |A|^(2−1) = 4, and |4 adj A| = 4² |adj A| = 16 × 4 = 64. Correct option: (b)."],
+    finalAnswer: "(b) 64",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2025-35", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Consistency of systems; solving 2- or 3-variable systems with unique solution by inverse", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "A school wants to allocate students into three clubs : Sports, Music and Drama, under following conditions : The number of students in Sports club should be equal to the sum of the number of students in Music and Drama club. The number of students in Music club should be 20 more than half the number of students in Sports club. The total number of students to be allocated in all three clubs are 180. Find the number of students allocated to different clubs, using matrix method.",
+    answer: "Sports 90, Music 65, Drama 25 students",
+    solutionSteps: ["[1.5 marks] Let x, y, z be the students in Sports, Music, Drama. x = y + z, y = x/2 + 20, x + y + z = 180, i.e. x − y − z = 0, x − 2y = −40, x + y + z = 180.", "[0.5 mark] AX = B with A = [[1, −1, −1], [1, −2, 0], [1, 1, 1]], B = [[0], [−40], [180]], X = [[x], [y], [z]].", "[0.5 mark] |A| = −4 ≠ 0, so A⁻¹ exists.", "[1 mark] adj A = [[−2, 0, −2], [−1, 2, −1], [3, −2, −1]].", "[0.5 mark] A⁻¹ = (1/|A|) adj A = (1/4)[[2, 0, 2], [1, −2, 1], [−3, 2, 1]].", "[1 mark] X = A⁻¹B = (1/4)[[2, 0, 2], [1, −2, 1], [−3, 2, 1]] [[0], [−40], [180]] = [[90], [65], [25]]."],
+    finalAnswer: "Sports 90, Music 65, Drama 25 students",
+    isCompetencyBased: true, pyqYear: "2025", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2026-4", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Determinant up to 3x3, minors, cofactors", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "If Δ₁ = det[[1, 0, 0], [0, 2, 0], [0, 0, 3]] and Δ₂ = det[[0, 2, 0], [1, 0, 0], [0, 0, 6]], then",
     options: ["Δ₁ = 2Δ₂", "Δ₂ = −2Δ₁", "Δ₁ = Δ₂", "Δ₂ = −Δ₁"],

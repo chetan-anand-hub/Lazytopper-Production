@@ -4,10 +4,26 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_APPLICATION_OF_INTEGRALS_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2025-17", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The area of the shaded region bounded by the curves y² = x, x = 4 and the x-axis is given by [figure]",
+    options: ["∫_{0}^{4} x dx", "∫_{0}^{2} y² dy", "2∫_{0}^{4} √x dx", "∫_{0}^{4} √x dx"],
+    answer: "∫_{0}^{4} √x dx",
+    solutionSteps: ["[1 mark] The shaded region lies above the x-axis (upper half of the parabola y = √x) between x = 0 and x = 4, so the area = ∫_{0}^{4} √x dx. Correct option: (d)."],
+    finalAnswer: "(d) ∫_{0}^{4} √x dx",
+    requiresDiagram: true, diagramDescription: "Graph of the parabola y² = x (both branches, vertex at the origin) with the region above the x-axis, under the upper branch y = √x and to the left of the vertical line x = 4 shaded with hatching. x-axis marked 1 to 6, y-axis marked −1, 1, 2; the line x = 4 is labelled.",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2025-31", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Sketch the graph of y = |x + 3| and find the area of the region enclosed by the curve, x-axis, between x = −6 and x = 0, using integration.",
+    answer: "9 square units",
+    solutionSteps: ["[1 mark] Sketch: y = |x + 3| is a V-shaped graph with vertex (−3, 0), rising to (−6, 3) and (0, 3).", "[0.5 mark] Required area = ∫_{−6}^{0} y dx.", "[0.5 mark] = 2∫_{−3}^{0} (x + 3) dx", "[0.5 mark] = 2[(x + 3)²/2]_{−3}^{0}.", "[0.5 mark] = 9 square units."],
+    finalAnswer: "9 square units",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2026-10", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "The area bounded by the curve y = x|x|, x-axis and the ordinates x = −1 and x = 1 is given by",
     options: ["0", "1/3", "2/3", "4/3"],

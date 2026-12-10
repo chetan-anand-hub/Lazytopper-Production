@@ -4,10 +4,26 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_DIFFERENTIAL_EQUATIONS_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2025-4", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Variables separable; homogeneous first order first degree", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Understanding",
+    questionText: "Which of the following is not a homogeneous function of x and y ?",
+    options: ["y² − xy", "x − 3y", "sin²(y/x) + y/x", "tan x − sec y"],
+    answer: "tan x − sec y",
+    solutionSteps: ["[1 mark] Replacing (x, y) by (λx, λy) multiplies y² − xy by λ², x − 3y by λ, and leaves sin²(y/x) + y/x unchanged (degree 0). tan x − sec y does not reduce to λⁿ times itself, so it is not homogeneous. Correct option: (d)."],
+    finalAnswer: "(d) tan x − sec y",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2025-12", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Linear DEs dy/dx + py = q and dx/dy + px = q", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The integrating factor of differential equation (x + 2y³) dy/dx = 2y is",
+    options: ["e^(y²/2)", "1/√y", "1/y²", "e^(−1/y²)"],
+    answer: "1/√y",
+    solutionSteps: ["[1 mark] Rewrite as dx/dy − x/(2y) = y². The integrating factor is e^(∫ −1/(2y) dy) = e^(−(1/2) log y) = 1/√y. Correct option: (b)."],
+    finalAnswer: "(b) 1/√y",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2026-11", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Linear DEs dy/dx + py = q and dx/dy + px = q", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Remembering",
     questionText: "The integrating factor of differential equation R (dx/dy) + Px = Q where P, Q, R are functions of y is",
     options: ["e^(∫ (P/Q) dy)", "e^(∫ P dy)", "e^(∫ (P/R) dy)", "e^(∫ (P/R) dx)"],

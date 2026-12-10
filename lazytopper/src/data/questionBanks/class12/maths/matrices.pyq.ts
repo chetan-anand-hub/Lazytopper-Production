@@ -4,10 +4,42 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_MATRICES_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2025-1", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Invertible matrices; uniqueness of inverse", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "If A = [[−1, 0, 0], [0, 1, 0], [0, 0, 1]], then A⁻¹ is",
+    options: ["[[−1, 0, 0], [0, −1, 0], [0, 0, −1]]", "[[1, 0, 0], [0, −1, 0], [0, 0, −1]]", "[[−1, 0, 0], [0, −1, 0], [0, 0, 1]]", "[[−1, 0, 0], [0, 1, 0], [0, 0, 1]]"],
+    answer: "[[−1, 0, 0], [0, 1, 0], [0, 0, 1]]",
+    solutionSteps: ["[1 mark] A is a diagonal matrix with |A| = −1 and A² = I (each diagonal entry is its own reciprocal), so A⁻¹ = A = [[−1, 0, 0], [0, 1, 0], [0, 0, 1]]. Correct option: (d)."],
+    finalAnswer: "(d) [[−1, 0, 0], [0, 1, 0], [0, 0, 1]]",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2025-9", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Addition, multiplication, scalar multiplication and simple properties", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Let A = [[1, −2, −1], [0, 4, −1], [−3, 2, 1]], B = [[−2], [−5], [−7]], C = [9 8 7], which of the following is defined ?",
+    options: ["Only AB", "Only AC", "Only BA", "All AB, AC and BA"],
+    answer: "Only AB",
+    solutionSteps: ["[1 mark] A is 3 × 3, B is 3 × 1, C is 1 × 3. AB (3×3 times 3×1) is defined. AC (3×3 times 1×3) and BA (3×1 times 3×3) are not defined, since the inner orders differ. Correct option: (a)."],
+    finalAnswer: "(a) Only AB",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2025-13", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Concept, notation, order, equality, types, zero/identity, transpose, symmetric and skew-symmetric", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If A = [[7, 0, x], [0, 7, 0], [0, 0, y]] is a scalar matrix, then y^x is equal to",
+    options: ["0", "1", "7", "±7"],
+    answer: "1",
+    solutionSteps: ["[1 mark] A scalar matrix has equal diagonal entries and zero off-diagonal entries, so x = 0 and y = 7. Then y^x = 7⁰ = 1. Correct option: (b)."],
+    finalAnswer: "(b) 1",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2025-15", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Invertible matrices; uniqueness of inverse", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Understanding",
+    questionText: "If A and B are invertible matrices, then which of the following is not correct ?",
+    options: ["(A + B)⁻¹ = B⁻¹ + A⁻¹", "(AB)⁻¹ = B⁻¹A⁻¹", "adj (A) = |A| A⁻¹", "|A|⁻¹ = |A⁻¹|"],
+    answer: "(A + B)⁻¹ = B⁻¹ + A⁻¹",
+    solutionSteps: ["[1 mark] (AB)⁻¹ = B⁻¹A⁻¹, adj A = |A| A⁻¹ and |A⁻¹| = 1/|A| are all true. (A + B)⁻¹ is not in general B⁻¹ + A⁻¹, so (a) is the incorrect statement. Correct option: (a)."],
+    finalAnswer: "(a) (A + B)⁻¹ = B⁻¹ + A⁻¹",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2026-2", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Concept, notation, order, equality, types, zero/identity, transpose, symmetric and skew-symmetric", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Remembering",
     questionText: "Which of the following cannot be the order of a row-matrix ?",
     options: ["2 × 1", "1 × 2", "1 × 1", "1 × n"],

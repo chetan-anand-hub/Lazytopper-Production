@@ -4,10 +4,32 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_PROBABILITY_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2025-7", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "If E and F are two independent events such that P(E) = 2/3, P(F) = 3/7, then P(E/F̄) is equal to :",
+    options: ["1/6", "1/2", "2/3", "7/9"],
+    answer: "2/3",
+    solutionSteps: ["[1 mark] E and F independent ⟹ E and F̄ are independent, so P(E|F̄) = P(E) = 2/3. Correct option: (c)."],
+    finalAnswer: "(c) 2/3",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2025-30b", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Total probability and Bayes' theorem", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "For the vacancy advertised in the newspaper, 3000 candidates submitted their applications. From the data it was revealed that two third of the total applicants were females and other were males. The selection for the job was done through a written test. The performance of the applicants indicates that the probability of a male getting a distinction in written test is 0.4 and that a female getting a distinction is 0.35. Find the probability that the candidate chosen at random will have a distinction in the written test.",
+    answer: "11/30",
+    solutionSteps: ["[0.5 mark] Let E₁: the applicant is a male, E₂: the applicant is a female, A: the candidate has a distinction.", "[1 mark] P(E₁) = 1/3, P(E₂) = 2/3, P(A|E₁) = 0.4, P(A|E₂) = 0.35.", "[1 mark] P(A) = P(E₁)P(A|E₁) + P(E₂)P(A|E₂) = (1/3)(0.4) + (2/3)(0.35).", "[0.5 mark] = 11/30."],
+    finalAnswer: "11/30",
+    isCompetencyBased: true, pyqYear: "2025", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2025-38", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Total probability and Bayes' theorem", section: "E", marks: 4, format: "Case-Based", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "A bank offers loan to its customers on different types of interest namely, fixed rate, floating rate and variable rate. From the past data with the bank, it is known that a customer avails loan on fixed rate, floating rate or variable rate with probabilities 10%, 20% and 70% respectively. A customer after availing loan can pay the loan or default on loan repayment. The bank data suggests that the probability that a person defaults on loan after availing it at fixed rate, floating rate and variable rate is 5%, 3% and 1% respectively. Based on the above information, answer the following : (i) What is the probability that a customer after availing the loan will default on the loan repayment ? (ii) A customer after availing the loan, defaults on loan repayment. What is the probability that he availed the loan at a variable rate of interest ?",
+    answer: "(i) 9/500 (ii) 7/18",
+    solutionSteps: ["[2 marks] (i) Let E₁, E₂, E₃: loan at fixed, floating, variable rate; A: the person defaults. P(E₁) = 1/10, P(E₂) = 2/10, P(E₃) = 7/10; P(A|E₁) = 5/100, P(A|E₂) = 3/100, P(A|E₃) = 1/100. P(A) = (1/10)(5/100) + (2/10)(3/100) + (7/10)(1/100) = 18/1000 = 9/500.", "[2 marks] (ii) P(E₃|A) = P(E₃)P(A|E₃)/P(A) = (7/10 × 1/100)/(18/1000) = 7/18."],
+    finalAnswer: "(i) 9/500 (ii) 7/18",
+    isCompetencyBased: true, pyqYear: "2025", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2026-19", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "A", marks: 1, format: "Assertion-Reasoning", difficulty: "Medium", bloomSkill: "Analysing",
     questionText: "Assertion (A) : In an experiment of throwing an unbiased die, the probability of getting a prime number given that number appearing on the die being odd is 2/3. Reason (R) : For any two events A and B, P(A|B) = P(A ∪ B)/P(B)",
     options: ["Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).", "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).", "Assertion (A) is true and Reason (R) is false.", "Assertion (A) is false and Reason (R) is true."],
