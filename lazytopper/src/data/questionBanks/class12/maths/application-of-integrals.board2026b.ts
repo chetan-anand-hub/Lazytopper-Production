@@ -14,4 +14,11 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2026B: CanonicalQuestion[] 
     finalAnswer: "4 sq. units",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/4/1",
   },
+  { id: "C12M-PYQ-2026-65-4-2-33", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "D", marks: 5, format: "Long", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Using integration, find the area of the region bounded by the curve y = x|x|, the x-axis, x = −2 and x = 2.",
+    answer: "16/3 sq. units",
+    solutionSteps: ["[1 mark] y = x|x| equals −x² for x < 0 and x² for x ≥ 0: draw the graph between x = −2 and x = 2.", "[1 mark] Area = ∫_{−2}^{0} |x|x|| dx + ∫_{0}^{2} x|x| dx.", "[1 mark] = ∫_{−2}^{0} x² dx + ∫_{0}^{2} x² dx.", "[2 marks] = [x³/3] from −2 to 0 + [x³/3] from 0 to 2 = 8/3 + 8/3 = 16/3 sq. units."],
+    finalAnswer: "16/3 sq. units",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/4/2",
+  },
 ];

@@ -58,4 +58,12 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2026B: CanonicalQuestion[] = 
     finalAnswer: "(3/4) log|(y² − x²)/(y² + x²)| − (1/4) log|(y⁴ − x⁴)/x⁴| = log|x| + c, i.e. y² − x² = C(x² + y²)²",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/4/1",
   },
+  { id: "C12M-PYQ-2026-65-4-2-12", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Definition, order and degree, general and particular solutions", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The sum of the order and the degree of the differential equation 4[d²y/dx²]² + 3[1 + (dy/dx)² − y] = 0 is :",
+    options: ["2", "3", "not defined", "4"],
+    answer: "4",
+    solutionSteps: ["[1 mark] The highest order derivative is d²y/dx², so the order is 2 and it occurs with power 2, so the degree is 2. Sum = 4. Correct option: (d)."],
+    finalAnswer: "(d) 4",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/4/2",
+  },
 ];

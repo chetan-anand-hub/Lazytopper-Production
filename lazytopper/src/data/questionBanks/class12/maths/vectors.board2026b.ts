@@ -44,4 +44,11 @@ export const C12_MATHS_VECTORS_BOARD2026B: CanonicalQuestion[] = [
     finalAnswer: "θ = π/3; components (1/√2, 1/2, 1/2)",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/4/1",
   },
+  { id: "C12M-PYQ-2026-65-4-2-24", classLevel: "12", subject: "Maths", topicKey: "c12-math-vectors", subtopic: "Addition, scalar multiple, section formula (position vector dividing a segment)", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If (2î + 3ĵ + k̂) and (2î + ĵ − k̂) represent the sides AB⃗ and AC⃗ respectively of △ABC, find the vector representing the median through A.",
+    answer: "2î + 2ĵ",
+    solutionSteps: ["[1 mark] AB⃗ + AC⃗ = 4î + 4ĵ + 0k̂.", "[1 mark] The median AD⃗ = (AB⃗ + AC⃗)/2 = 2î + 2ĵ + 0k̂."],
+    finalAnswer: "2î + 2ĵ",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/4/2",
+  },
 ];

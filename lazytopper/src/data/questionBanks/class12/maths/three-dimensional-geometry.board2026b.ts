@@ -44,4 +44,11 @@ export const C12_MATHS_THREE_D_GEOMETRY_BOARD2026B: CanonicalQuestion[] = [
     finalAnswer: "r⃗ = −î − ĵ − k̂ + λ(3î + 2ĵ − 8k̂); (x + 1)/3 = (y + 1)/2 = (z + 1)/(−8)",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/4/1",
   },
+  { id: "C12M-PYQ-2026-65-4-2-35", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Find the vector and cartesian equations of the line passing through the point of intersection of the lines r⃗ = (î + ĵ − k̂) + λ(3î − ĵ) and r⃗ = (4î − k̂) + μ(2î + 3k̂) and parallel to the line (x − 1)/(−2) = (7 − y)/(−3) = z.",
+    answer: "r⃗ = 4î − k̂ + t(−2î + 3ĵ + k̂); (x − 4)/(−2) = y/3 = (z + 1)/1",
+    solutionSteps: ["[1 mark] General points: P(3λ + 1, 1 − λ, −1) and Q(2μ + 4, 0, 3μ − 1).", "[1 mark] Equating: 3λ + 1 = 2μ + 4, 1 − λ = 0, −1 = 3μ − 1, giving λ = 1, μ = 0.", "[1 mark] The point of intersection is (4, 0, −1).", "[1 mark] The given line (x − 1)/(−2) = (y − 7)/3 = z/1 has direction ratios <−2, 3, 1>, so the cartesian form is (x − 4)/(−2) = y/3 = (z + 1)/1.", "[1 mark] Vector form: r⃗ = 4î − k̂ + t(−2î + 3ĵ + k̂)."],
+    finalAnswer: "r⃗ = 4î − k̂ + t(−2î + 3ĵ + k̂); (x − 4)/(−2) = y/3 = (z + 1)/1",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/4/2",
+  },
 ];

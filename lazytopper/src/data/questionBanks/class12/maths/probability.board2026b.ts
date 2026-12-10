@@ -29,4 +29,12 @@ export const C12_MATHS_PROBABILITY_BOARD2026B: CanonicalQuestion[] = [
     finalAnswer: "(i) 7/18 (ii) 2/11",
     isCompetencyBased: true, pyqYear: "2026", pyqSet: "65/4/1",
   },
+  { id: "C12M-PYQ-2026-65-4-2-18", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The probability that it will rain tomorrow in cities A, B and C is 60%, 70% and 80% respectively. The probability that it will rain tomorrow in at least one of the cities is :",
+    options: ["3/250", "244/250", "1", "9/10"],
+    answer: "244/250",
+    solutionSteps: ["[1 mark] Assuming independence, P(no rain anywhere) = 0.4 × 0.3 × 0.2 = 0.024 = 6/250. P(at least one) = 1 − 6/250 = 244/250. Correct option: (b)."],
+    finalAnswer: "(b) 244/250",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/4/2",
+  },
 ];
