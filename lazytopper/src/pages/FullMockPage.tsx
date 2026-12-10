@@ -1303,7 +1303,8 @@ export default function FullMockPage() {
   }, [draw, nomen, paperName, subject, fairUse.blockPaperStart, wallVerdictFor, servedOwnerId, sessionSubject, location.pathname, location.search, user?.uid, isPremium, inProgress, seriesPaperAccess, seriesAccess.checking, seriesAccess.ownsSeries, onSeriesPaper, focusActive, freeWritten, seriesState?.durationMs, isSignedIn, records, navigate, signedOutSitting, signedOutKept]);
 
   const resumeMock = useCallback(() => {
-    const s = inProgress ?? findInProgressSession(sessionUid);
+    // MISSING-PAGE-1 (FM-M-07): a sitting the account holds as submitted is never resumed.
+    const s = inProgress ?? findInProgressSession(sessionUid, submittedSittingCodes(sessionUid, records));
     if (!s) return;
     signedOutLatch.current = false;
     noAutoSubmitRef.current = false;
@@ -1336,7 +1337,7 @@ export default function FullMockPage() {
       setPhase("taking");
       trackUxEvent("full_mock_resume", "FullMockPage", { subject, code: s.code });
     }
-  }, [inProgress, sessionUid, doSubmit, subject]);
+  }, [inProgress, sessionUid, doSubmit, subject, records]);
 
   const pickOption = useCallback((qNumber: number, optionText: string) => {
     // review nit 1: past time on a kept attempt, the answers are locked (belt and braces - the paper is not rendered then).
