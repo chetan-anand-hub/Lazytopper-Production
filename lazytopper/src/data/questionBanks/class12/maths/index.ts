@@ -34,6 +34,9 @@ import { C12_MATHS_PROBABILITY_PYQ } from "./probability.pyq";
 
 
 
+
+
+
 // C12-NIGHT-SQP imports begin
 import { C12_MATHS_RELATIONS_AND_FUNCTIONS_SQP } from "./relations-and-functions.sqp";
 import { C12_MATHS_INVERSE_TRIG_SQP } from "./inverse-trigonometric-functions.sqp";
@@ -48,6 +51,19 @@ import { C12_MATHS_VECTORS_SQP } from "./vectors.sqp";
 import { C12_MATHS_THREE_D_GEOMETRY_SQP } from "./three-dimensional-geometry.sqp";
 import { C12_MATHS_LINEAR_PROGRAMMING_SQP } from "./linear-programming.sqp";
 import { C12_MATHS_PROBABILITY_SQP } from "./probability.sqp";
+import { C12_MATHS_RELATIONS_AND_FUNCTIONS_CBSE } from "./relations-and-functions.cbse";
+import { C12_MATHS_INVERSE_TRIG_CBSE } from "./inverse-trigonometric-functions.cbse";
+import { C12_MATHS_MATRICES_CBSE } from "./matrices.cbse";
+import { C12_MATHS_DETERMINANTS_CBSE } from "./determinants.cbse";
+import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_CBSE } from "./continuity-and-differentiability.cbse";
+import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_CBSE } from "./applications-of-derivatives.cbse";
+import { C12_MATHS_INTEGRALS_CBSE } from "./integrals.cbse";
+import { C12_MATHS_APPLICATION_OF_INTEGRALS_CBSE } from "./application-of-integrals.cbse";
+import { C12_MATHS_DIFFERENTIAL_EQUATIONS_CBSE } from "./differential-equations.cbse";
+import { C12_MATHS_VECTORS_CBSE } from "./vectors.cbse";
+import { C12_MATHS_THREE_D_GEOMETRY_CBSE } from "./three-dimensional-geometry.cbse";
+import { C12_MATHS_LINEAR_PROGRAMMING_CBSE } from "./linear-programming.cbse";
+import { C12_MATHS_PROBABILITY_CBSE } from "./probability.cbse";
 // C12-NIGHT-SQP imports end
 
 export const class12MathsBank: CanonicalQuestion[] = [
@@ -78,5 +94,18 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_THREE_D_GEOMETRY_SQP,
   ...C12_MATHS_LINEAR_PROGRAMMING_SQP,
   ...C12_MATHS_PROBABILITY_SQP,
+  ...C12_MATHS_RELATIONS_AND_FUNCTIONS_CBSE,
+  ...C12_MATHS_INVERSE_TRIG_CBSE,
+  ...C12_MATHS_MATRICES_CBSE,
+  ...C12_MATHS_DETERMINANTS_CBSE,
+  ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_CBSE,
+  ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_CBSE,
+  ...C12_MATHS_INTEGRALS_CBSE,
+  ...C12_MATHS_APPLICATION_OF_INTEGRALS_CBSE,
+  ...C12_MATHS_DIFFERENTIAL_EQUATIONS_CBSE,
+  ...C12_MATHS_VECTORS_CBSE,
+  ...C12_MATHS_THREE_D_GEOMETRY_CBSE,
+  ...C12_MATHS_LINEAR_PROGRAMMING_CBSE,
+  ...C12_MATHS_PROBABILITY_CBSE,
   // C12-NIGHT-SQP spreads end
 ];

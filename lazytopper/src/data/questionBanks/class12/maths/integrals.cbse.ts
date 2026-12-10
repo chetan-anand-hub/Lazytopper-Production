@@ -1,0 +1,43 @@
+// Class 12 Maths — CBSE practice papers / question bank / competency booklet (C12-NIGHT-SQP). Ids C12M-CBSEPP-/CBSEQB-/CBSECB-.
+// Transcribed from the page IMAGES. NOTE: CBSE publishes NO answer key for the 'Additional Practice Questions' papers, so those answers and step marks are lane-derived (solved and re-checked), not copied from a marking scheme. ncertRef deliberately unset.
+// Chapter: Integrals
+import type { CanonicalQuestion } from "../../../predictionTypes";
+
+export const C12_MATHS_INTEGRALS_CBSE: CanonicalQuestion[] = [
+  { id: "C12M-CBSEPP-2023-24-7", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Integration by substitution, partial fractions, by parts", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Which of these is equal to ∫ e^(x log 5) eˣ dx, where C is the constant of integration?",
+    options: ["(5e)ˣ/log(5e) + C", "log 5ˣ + x + C", "5ˣeˣ + C", "(5e)ˣ log x + C"],
+    answer: "(5e)ˣ/log(5e) + C",
+    solutionSteps: ["[1 mark] e^(x log 5) eˣ = 5ˣ eˣ = (5e)ˣ, and ∫ aˣ dx = aˣ/log a + C with a = 5e, giving (5e)ˣ/log(5e) + C."],
+    finalAnswer: "(A) (5e)ˣ/log(5e) + C",
+    isCompetencyBased: false,
+  },
+  { id: "C12M-CBSEPP-2023-24-25", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Integration by substitution, partial fractions, by parts", section: "B", marks: 2, format: "VSA", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Solve the integral I = ∫ x(k − x)²³ dx, where k is a constant. Show your steps.",
+    answer: "−k(k − x)²⁴/24 + (k − x)²⁵/25 + C",
+    solutionSteps: ["[1 mark] Write x = k − (k − x): I = ∫ [k(k − x)²³ − (k − x)²⁴] dx.", "[1 mark] Integrating, I = −k(k − x)²⁴/24 + (k − x)²⁵/25 + C."],
+    finalAnswer: "−k(k − x)²⁴/24 + (k − x)²⁵/25 + C",
+    isCompetencyBased: false,
+  },
+  { id: "C12M-CBSEPP-2023-24-26", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Integration by substitution, partial fractions, by parts", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Solve the integral I = ∫ (3x + 5)/(x² + 4x + 7) dx. Show your work.",
+    answer: "(3/2) log|x² + 4x + 7| − (1/√3) tan⁻¹((x + 2)/√3) + C",
+    solutionSteps: ["[1 mark] Write 3x + 5 = (3/2)(2x + 4) − 1.", "[1 mark] I = (3/2) ∫ (2x + 4)/(x² + 4x + 7) dx − ∫ dx/((x + 2)² + 3), and the first integral is (3/2) log|x² + 4x + 7|.", "[1 mark] ∫ dx/((x + 2)² + (√3)²) = (1/√3) tan⁻¹((x + 2)/√3), so I = (3/2) log|x² + 4x + 7| − (1/√3) tan⁻¹((x + 2)/√3) + C."],
+    finalAnswer: "(3/2) log|x² + 4x + 7| − (1/√3) tan⁻¹((x + 2)/√3) + C",
+    isCompetencyBased: false,
+  },
+  { id: "C12M-CBSEPP-2023-24-27a", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Fundamental Theorem of Calculus (without proof); properties and evaluation of definite integrals", section: "C", marks: 3, format: "Short", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Evaluate the integral ∫_{0}^{π/2} sin θ dθ/((25 + cos θ)(26 + cos θ)). Show your steps.",
+    answer: "log(676/675)",
+    solutionSteps: ["[1 mark] Put cos θ = u, so −sin θ dθ = du; the limits θ = 0, π/2 become u = 1, 0. The integral becomes ∫_{0}^{1} du/((25 + u)(26 + u)).", "[1 mark] 1/((25 + u)(26 + u)) = 1/(25 + u) − 1/(26 + u).", "[1 mark] [log((25 + u)/(26 + u))]_{0}^{1} = log(26/27) − log(25/26) = log(26²/(25 · 27)) = log(676/675)."],
+    finalAnswer: "log(676/675)",
+    isCompetencyBased: false,
+  },
+  { id: "C12M-CBSEPP-2023-24-27b", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Fundamental Theorem of Calculus (without proof); properties and evaluation of definite integrals", section: "C", marks: 3, format: "Short", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Using the properties of definite integrals, prove the following: ∫_{0}^{π} h(sin x) dx = 2 ∫_{0}^{π/2} h(sin x) dx, where h(sin x) is a function of sin x. State the property used.",
+    answer: "Proved, using ∫_{0}^{2a} f(x) dx = ∫_{0}^{a} f(x) dx + ∫_{0}^{a} f(2a − x) dx",
+    solutionSteps: ["[1 mark] Property used: ∫_{0}^{2a} f(x) dx = ∫_{0}^{a} f(x) dx + ∫_{0}^{a} f(2a − x) dx. Take 2a = π and f(x) = h(sin x).", "[1 mark] f(π − x) = h(sin(π − x)) = h(sin x) = f(x).", "[1 mark] Hence ∫_{0}^{π} h(sin x) dx = ∫_{0}^{π/2} h(sin x) dx + ∫_{0}^{π/2} h(sin x) dx = 2 ∫_{0}^{π/2} h(sin x) dx."],
+    finalAnswer: "Proved, using ∫_{0}^{2a} f(x) dx = ∫_{0}^{a} f(x) dx + ∫_{0}^{a} f(2a − x) dx",
+    isCompetencyBased: false,
+  },
+];

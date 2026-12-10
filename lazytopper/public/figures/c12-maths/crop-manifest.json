@@ -1064,6 +1064,146 @@
         390
       ],
       "sha256": "6429d6a11749f08aa82f0dbfbf71b90243f70c91c219cfb1813a90e883d58eb6"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2023-24-13",
+      "file": "/figures/c12-maths/three-dimensional-geometry/C12M-CBSEPP-2023-24-13.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2023-24.pdf",
+      "page": 6,
+      "renderDpi": 200,
+      "cropBox": [
+        290,
+        310,
+        1190,
+        920
+      ],
+      "sha256": "acbe67ddf1b96259af49dd8ba0a63c4e2a0aef6a79516baaa670045a379a1163"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2023-24-16",
+      "file": "/figures/c12-maths/linear-programming/C12M-CBSEPP-2023-24-16.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2023-24.pdf",
+      "page": 7,
+      "renderDpi": 200,
+      "cropBox": [
+        300,
+        790,
+        900,
+        1400
+      ],
+      "sha256": "90175b7b4e4eb45e7622018178f8a18bfce4eb91c168c8e0a6f7f7ebca9482e5"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2023-24-29a",
+      "file": "/figures/c12-maths/differential-equations/C12M-CBSEPP-2023-24-29a.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2023-24.pdf",
+      "page": 12,
+      "renderDpi": 200,
+      "cropBox": [
+        370,
+        330,
+        1400,
+        720
+      ],
+      "sha256": "7a5c6a7e801367523691f790f18a6ad2a26d9ce57ec1382030bba73ea55cec75"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2023-24-30b",
+      "file": "/figures/c12-maths/linear-programming/C12M-CBSEPP-2023-24-30b.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2023-24.pdf",
+      "page": 13,
+      "renderDpi": 200,
+      "cropBox": [
+        350,
+        500,
+        1190,
+        1390
+      ],
+      "sha256": "2c9e3f749760a5cd69ea73c027ae51f26d85542b87bb0f36161ce1394ee41bf0"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2023-24-34",
+      "file": "/figures/c12-maths/application-of-integrals/C12M-CBSEPP-2023-24-34.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2023-24.pdf",
+      "page": 16,
+      "renderDpi": 200,
+      "cropBox": [
+        320,
+        225,
+        1350,
+        730
+      ],
+      "sha256": "b0bf85cfac2c898903c85488d693db40c54517b0fe0ea0fc60f1028865ded27c"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2023-24-36a",
+      "file": "/figures/c12-maths/vectors/C12M-CBSEPP-2023-24-36a.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2023-24.pdf",
+      "page": 17,
+      "renderDpi": 200,
+      "cropBox": [
+        320,
+        880,
+        1310,
+        1385
+      ],
+      "sha256": "54d7431a46f3866a55a56a852239db235e4eb8913ee55535cab6461486375a0d"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2023-24-36b",
+      "file": "/figures/c12-maths/vectors/C12M-CBSEPP-2023-24-36b.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2023-24.pdf",
+      "page": 17,
+      "renderDpi": 200,
+      "cropBox": [
+        320,
+        880,
+        1310,
+        1385
+      ],
+      "sha256": "54d7431a46f3866a55a56a852239db235e4eb8913ee55535cab6461486375a0d"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2023-24-3",
+      "file": "/figures/c12-maths/determinants/C12M-CBSEPP-2023-24-3.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2023-24.pdf",
+      "page": 2,
+      "renderDpi": 200,
+      "cropBox": [
+        290,
+        670,
+        920,
+        1398
+      ],
+      "sha256": "9adc7b1a6efb07ce7d3640a9a9e8da844857f9ebdf94b2f93fc232475a55be78"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2023-24-8",
+      "file": "/figures/c12-maths/application-of-integrals/C12M-CBSEPP-2023-24-8.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2023-24.pdf",
+      "page": 4,
+      "renderDpi": 200,
+      "cropBox": [
+        300,
+        420,
+        1000,
+        965
+      ],
+      "sha256": "716de7cef9676eafa2ac93e5613629d56ddf9937d9f7a8137db65548e969e040"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2023-24-33",
+      "file": "/figures/c12-maths/determinants/C12M-CBSEPP-2023-24-33.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2023-24.pdf",
+      "page": 15,
+      "renderDpi": 200,
+      "cropBox": [
+        320,
+        800,
+        1330,
+        1385
+      ],
+      "sha256": "0b6e6e5aace7eb6356b3ff41da6b6acf82d507cc88ceda890cf162941a534c25"
     }
   ]
 }
