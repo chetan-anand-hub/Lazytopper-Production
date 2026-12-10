@@ -15,4 +15,12 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2026S12: CanonicalQuesti
     finalAnswer: "(a) 26",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/1/2",
   },
+  { id: "C12M-PYQ-2026-65-1-3-11", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Maxima and minima (first and second derivative tests), real-life problems", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "The least value of f(x) = e⁻ˣ in [0, 3] is",
+    options: ["e⁻³", "−1", "1", "−e³"],
+    answer: "e⁻³",
+    solutionSteps: ["[1 mark] f′(x) = −e⁻ˣ < 0, so f is decreasing on [0, 3] and the least value is f(3) = e⁻³. Correct option: (a)."],
+    finalAnswer: "(a) e⁻³",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/1/3",
+  },
 ];

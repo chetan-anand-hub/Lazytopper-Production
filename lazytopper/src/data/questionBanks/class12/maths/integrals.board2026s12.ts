@@ -14,4 +14,11 @@ export const C12_MATHS_INTEGRALS_BOARD2026S12: CanonicalQuestion[] = [
     finalAnswer: "π/8",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/1/2",
   },
+  { id: "C12M-PYQ-2026-65-1-3-26", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Integration by substitution, partial fractions, by parts", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Evaluate : ∫_{0}^{1} log(1 + x²) dx",
+    answer: "log 2 − 2 + π/2",
+    solutionSteps: ["[1 mark] By parts: ∫₀¹ log(1 + x²) dx = [x log(1 + x²)]₀¹ − ∫₀¹ 2x²/(1 + x²) dx = log 2 − 2 ∫₀¹ (1 + x² − 1)/(1 + x²) dx.", "[1 mark] = log 2 − 2 [∫₀¹ dx − ∫₀¹ dx/(1 + x²)] = log 2 − 2 [x − tan⁻¹ x]₀¹.", "[1 mark] = log 2 − 2 + π/2."],
+    finalAnswer: "log 2 − 2 + π/2",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/1/3",
+  },
 ];

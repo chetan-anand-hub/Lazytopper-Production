@@ -22,4 +22,12 @@ export const C12_MATHS_THREE_D_GEOMETRY_BOARD2026S12: CanonicalQuestion[] = [
     finalAnswer: "Lines intersect at (10, 14, 4); required line x/10 = y/14 = z/4",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/1/2",
   },
+  { id: "C12M-PYQ-2026-65-1-3-2", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The length of perpendicular drawn from the point (3, 4, 2) on the line x/0 = y/0 = z/1 is",
+    options: ["2", "9", "5", "√29"],
+    answer: "5",
+    solutionSteps: ["[1 mark] The line x/0 = y/0 = z/1 is the Z-axis. The foot of the perpendicular from (3, 4, 2) is (0, 0, 2), so the length is √(3² + 4² + 0²) = 5. Correct option: (c)."],
+    finalAnswer: "(c) 5",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/1/3",
+  },
 ];

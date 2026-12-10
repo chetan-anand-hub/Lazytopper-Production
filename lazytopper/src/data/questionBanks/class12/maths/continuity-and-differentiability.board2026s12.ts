@@ -14,4 +14,11 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_BOARD2026S12: CanonicalQ
     finalAnswer: "dy/dx = cot 2t; d²y/dx² = −cosec³ 2t · cosec t / 3",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/1/2",
   },
+  { id: "C12M-PYQ-2026-65-1-3-35", classLevel: "12", subject: "Maths", topicKey: "c12-math-continuity-and-differentiability", subtopic: "Exponential/log functions, logarithmic differentiation, parametric forms, second-order derivatives", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "If x = a(sin t − t cos t) and y = b(cos t + t sin t), then find dy/dx and d²y/dx².",
+    answer: "dy/dx = (b/a) cot t; d²y/dx² = −b cosec³ t/(a² t)",
+    solutionSteps: ["[1 mark] dx/dt = a(cos t + t sin t − cos t) = at sin t.", "[1 mark] dy/dt = b(−sin t + t cos t + sin t) = bt cos t.", "[1 mark] dy/dx = bt cos t/(at sin t) = (b/a) cot t.", "[1 mark] d²y/dx² = −(b/a) cosec² t · dt/dx.", "[1 mark] = −(b/a) cosec² t · 1/(at sin t) = −b cosec³ t/(a² t)."],
+    finalAnswer: "dy/dx = (b/a) cot t; d²y/dx² = −b cosec³ t/(a² t)",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/1/3",
+  },
 ];
