@@ -1,6 +1,6 @@
 // Class 12 Maths — CBSE board-paper PYQs 2019, 2020 and 2024 compartment, chapter: Relations and Functions
 // C12-NIGHT-BOARD. Source: CBSE Class XII Mathematics (041) official question papers + marking schemes (cbseacademic.nic.in);
-// 2024 compartment papers (65/S/1-3) have no published marking scheme: solved and verified by LazyTopper (rows flagged in the PR).
+// 2024 compartment papers (65/S/1-3): first solved by LazyTopper (no marking scheme then); every 2024-65-S-* row re-checked against CBSE's official marking scheme on 11 Dec 2026 (answers, steps, mark split) in C12-BOARD-2024.
 // Old-pattern mapping: 6-mark long answers -> 5-mark Section D; 4-mark -> 3-mark Section C (steps merged to fit; no marks invented).
 // Notation as the existing 65/1/1 rows. ncertRef unset. pyqSet = first set (of those with a question paper) in which the question appears.
 
@@ -132,14 +132,14 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2024-65-S-2-32", classLevel: "12", subject: "Maths", topicKey: "c12-math-relations-and-functions", subtopic: "Types of relations: reflexive, symmetric, transitive, equivalence", section: "D", marks: 5, format: "Long", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Check whether the relation S in the set R of real numbers, defined as S = {(a, b) : a ≤ b²}, is reflexive, symmetric or transitive. Also, determine all x ∈ R such that (x, x) ∈ S.",
     answer: "S is not reflexive, not symmetric and not transitive; (x, x) ∈ S exactly when x ≤ 0 or x ≥ 1",
-    solutionSteps: ["[1 mark] (x, x) ∈ S means x ≤ x², i.e. x(x − 1) ≥ 0, which holds exactly for x ≤ 0 or x ≥ 1.", "[1 mark] For x = 1/2, 1/2 ≤ 1/4 is false, so (1/2, 1/2) ∉ S and S is not reflexive.", "[1 mark] (0, 1) ∈ S since 0 ≤ 1, but (1, 0) ∉ S since 1 ≤ 0 is false, so S is not symmetric.", "[1 mark] (1, −1) ∈ S since 1 ≤ 1, and (−1, 0) ∈ S since −1 ≤ 0.", "[1 mark] But (1, 0) ∉ S since 1 ≤ 0 is false, so S is not transitive."],
+    solutionSteps: ["[1 mark] Reflexive: for a = 1/2, a ≤ a² is false (1/2 > 1/4), so (1/2, 1/2) ∉ S and S is not reflexive.", "[1.5 marks] Symmetric: (1, 2) ∈ S since 1 ≤ 2², but (2, 1) ∉ S since 2 ≤ 1² is false, so S is not symmetric.", "[1.5 marks] Transitive: (10, 6) ∈ S since 10 ≤ 6², and (6, 3) ∈ S since 6 ≤ 3², but (10, 3) ∉ S since 10 ≤ 3² is false, so S is not transitive.", "[1 mark] (x, x) ∈ S means x ≤ x², i.e. x(x − 1) ≥ 0, which holds exactly for x ≤ 0 or x ≥ 1, i.e. x ∈ R − (0, 1)."],
     finalAnswer: "S is not reflexive, not symmetric and not transitive; (x, x) ∈ S exactly when x ≤ 0 or x ≥ 1",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/2",
   },
   { id: "C12M-PYQ-2024-65-S-3-32", classLevel: "12", subject: "Maths", topicKey: "c12-math-relations-and-functions", subtopic: "Types of relations: reflexive, symmetric, transitive, equivalence", section: "D", marks: 5, format: "Long", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Prove that the relation R in the set of integers Z defined as R = {(a, b) : 2 divides (a + b)} is an equivalence relation. Also, determine [3].",
     answer: "R is an equivalence relation; [3] is the set of all odd integers",
-    solutionSteps: ["[1 mark] Reflexive: for any a ∈ Z, a + a = 2a is divisible by 2, so (a, a) ∈ R.", "[1 mark] Symmetric: if 2 divides (a + b), then 2 divides (b + a), so (a, b) ∈ R implies (b, a) ∈ R.", "[1 mark] Transitive: if 2 divides (a + b) and (b + c), then a + c = (a + b) + (b + c) − 2b is divisible by 2.", "[1 mark] Hence R is reflexive, symmetric and transitive, i.e. an equivalence relation.", "[1 mark] [3] = {b ∈ Z : 2 divides (3 + b)}. 3 + b is even exactly when b is odd, so [3] is the set of all odd integers."],
+    solutionSteps: ["[1 mark] Reflexive: a + a = 2a is divisible by 2 for every a ∈ Z, so (a, a) ∈ R.", "[1.5 marks] Symmetric: if 2 divides (a + b), then 2 divides (b + a), so (a, b) ∈ R implies (b, a) ∈ R.", "[2 marks] Transitive: if (a, b), (b, c) ∈ R then a + b = 2m and b + c = 2n, so a + c = 2(m + n − b) is divisible by 2 and (a, c) ∈ R. Hence R is an equivalence relation.", "[0.5 mark] [3] = {x ∈ Z : x is an odd integer}."],
     finalAnswer: "[3] = the set of all odd integers",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/3",
   },

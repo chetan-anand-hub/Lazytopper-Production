@@ -1,6 +1,6 @@
 // Class 12 Maths — CBSE board-paper PYQs 2019, 2020 and 2024 compartment, chapter: Probability
 // C12-NIGHT-BOARD. Source: CBSE Class XII Mathematics (041) official question papers + marking schemes (cbseacademic.nic.in);
-// 2024 compartment papers (65/S/1-3) have no published marking scheme: solved and verified by LazyTopper (rows flagged in the PR).
+// 2024 compartment papers (65/S/1-3): first solved by LazyTopper (no marking scheme then); every 2024-65-S-* row re-checked against CBSE's official marking scheme on 11 Dec 2026 (answers, steps, mark split) in C12-BOARD-2024.
 // Old-pattern mapping: 6-mark long answers -> 5-mark Section D; 4-mark -> 3-mark Section C (steps merged to fit; no marks invented).
 // Notation as the existing 65/1/1 rows. ncertRef unset. pyqSet = first set (of those with a question paper) in which the question appears.
 
@@ -241,7 +241,7 @@ export const C12_MATHS_PROBABILITY_BOARD: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2024-65-S-1-31", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Total probability and Bayes' theorem", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "It is known that 20% of the students in a school have above 90% attendance and 80% of the students are irregular. Past year results show that 80% of students who have above 90% attendance and 20% of irregular students get 'A' grade in their annual examination. At the end of a year, a student is chosen at random from the school and is found to have an 'A' grade. What is the probability that the student is irregular?",
     answer: "1/2",
-    solutionSteps: ["[1 mark] Let E₁ be 'above 90% attendance', E₂ be 'irregular' and A be 'gets A grade'. P(E₁) = 0.2, P(E₂) = 0.8.", "[1 mark] P(A|E₁) = 0.8 and P(A|E₂) = 0.2.", "[1 mark] P(E₂|A) = (0.8)(0.2)/[(0.2)(0.8) + (0.8)(0.2)] = 0.16/0.32 = 1/2."],
+    solutionSteps: ["[0.5 mark] Let E₁: the student has above 90% attendance, E₂: the student is irregular, B: the student gets an 'A' grade.", "[1.5 marks] P(E₁) = 20/100, P(E₂) = 80/100, P(B|E₁) = 80/100 and P(B|E₂) = 20/100.", "[0.5 mark] P(E₂|B) = P(E₂)P(B|E₂)/[P(E₁)P(B|E₁) + P(E₂)P(B|E₂)].", "[0.5 mark] = (0.8 × 0.2)/(0.2 × 0.8 + 0.8 × 0.2) = 1/2."],
     finalAnswer: "1/2",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/1",
   },

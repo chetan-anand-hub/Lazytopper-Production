@@ -1,6 +1,6 @@
 // Class 12 Maths — CBSE board-paper PYQs 2019, 2020 and 2024 compartment, chapter: Inverse Trigonometric Functions
 // C12-NIGHT-BOARD. Source: CBSE Class XII Mathematics (041) official question papers + marking schemes (cbseacademic.nic.in);
-// 2024 compartment papers (65/S/1-3) have no published marking scheme: solved and verified by LazyTopper (rows flagged in the PR).
+// 2024 compartment papers (65/S/1-3): first solved by LazyTopper (no marking scheme then); every 2024-65-S-* row re-checked against CBSE's official marking scheme on 11 Dec 2026 (answers, steps, mark split) in C12-BOARD-2024.
 // Old-pattern mapping: 6-mark long answers -> 5-mark Section D; 4-mark -> 3-mark Section C (steps merged to fit; no marks invented).
 // Notation as the existing 65/1/1 rows. ncertRef unset. pyqSet = first set (of those with a question paper) in which the question appears.
 
@@ -58,14 +58,14 @@ export const C12_MATHS_INVERSE_TRIG_BOARD: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2024-65-S-1-21", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "B", marks: 2, format: "VSA", difficulty: "Easy", bloomSkill: "Applying",
     questionText: "Find the value of cos⁻¹(1/2) − tan⁻¹(−1/√3) + cosec⁻¹(−2).",
     answer: "π/3",
-    solutionSteps: ["[1 mark] Principal values: cos⁻¹(1/2) = π/3, tan⁻¹(−1/√3) = −π/6 and cosec⁻¹(−2) = −π/6.", "[1 mark] The value is π/3 − (−π/6) + (−π/6) = π/3."],
+    solutionSteps: ["[1.5 marks] Principal values: cos⁻¹(1/2) = π/3, tan⁻¹(−1/√3) = −π/6 and cosec⁻¹(−2) = −π/6, so the expression is π/3 + π/6 − π/6.", "[0.5 mark] The value is π/3."],
     finalAnswer: "π/3",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/1",
   },
   { id: "C12M-PYQ-2024-65-S-2-21", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "B", marks: 2, format: "VSA", difficulty: "Easy", bloomSkill: "Applying",
     questionText: "Evaluate : sin⁻¹(sin 13π/6) + cos⁻¹(cos π/3) + tan⁻¹(√3)",
     answer: "5π/6",
-    solutionSteps: ["[1 mark] sin(13π/6) = sin(2π + π/6) = sin(π/6), and π/6 is in [−π/2, π/2], so sin⁻¹(sin 13π/6) = π/6. Also cos⁻¹(cos π/3) = π/3 and tan⁻¹(√3) = π/3.", "[1 mark] The sum is π/6 + π/3 + π/3 = 5π/6."],
+    solutionSteps: ["[1.5 marks] sin⁻¹(sin 13π/6) = π/6 (13π/6 = 2π + π/6), cos⁻¹(cos π/3) = π/3 and tan⁻¹(√3) = π/3.", "[0.5 mark] The sum is π/6 + π/3 + π/3 = 5π/6."],
     finalAnswer: "5π/6",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/2",
   },
@@ -79,7 +79,7 @@ export const C12_MATHS_INVERSE_TRIG_BOARD: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2024-65-S-3-21", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Find the value of tan⁻¹(tan 3π/5) + cos⁻¹(cos 13π/6) + sin⁻¹(−1/2).",
     answer: "−2π/5",
-    solutionSteps: ["[1 mark] tan(3π/5) = tan(3π/5 − π) = tan(−2π/5), and −2π/5 lies in (−π/2, π/2), so tan⁻¹(tan 3π/5) = −2π/5. Also cos⁻¹(cos 13π/6) = cos⁻¹(cos π/6) = π/6 and sin⁻¹(−1/2) = −π/6.", "[1 mark] The sum is −2π/5 + π/6 − π/6 = −2π/5."],
+    solutionSteps: ["[1.5 marks] tan⁻¹(tan 3π/5) = −2π/5, cos⁻¹(cos 13π/6) = π/6 and sin⁻¹(−1/2) = −π/6.", "[0.5 mark] The sum is −2π/5 + π/6 − π/6 = −2π/5."],
     finalAnswer: "−2π/5",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/3",
   },
