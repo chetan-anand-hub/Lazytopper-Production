@@ -2828,6 +2828,20 @@
         1096
       ],
       "sha256": "1e6e13a7238d03bceea397cd29a7a4eb00ea613d2339b63a46135da1b7e57e78"
+    },
+    {
+      "rowId": "C12M-PYQ-2022-65-3-1-14",
+      "file": "/figures/c12-maths/probability/C12M-PYQ-2022-65-3-1-14-case.webp",
+      "sourcePdf": "2022/question-papers/65-3-1 Mathematics.pdf; page render crop, lossy webp",
+      "page": 7,
+      "renderDpi": 200,
+      "cropBox": [
+        553,
+        862,
+        1059,
+        1467
+      ],
+      "sha256": "0fd23bc6d2960a751716ef9daab67099f7998be92bc7360e2413804036d8fd21"
     }
   ]
 }
