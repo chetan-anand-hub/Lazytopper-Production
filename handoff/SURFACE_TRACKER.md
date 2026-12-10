@@ -1,3 +1,18 @@
+> **2026-12-10 (daily; covers IST merges 3 Dec 19:38 to 10 Dec 16:17; written 10 Dec evening IST) - #1971 - #1972 - #1981 to #2011 (CLAUDE.md section 10).** Merge SHAs and times [git]. Scope discovered: none recorded in the PR bodies. Cells flipped only where a PR body names the surface; where a PR body does not state it, no cell is flipped.
+
+| surface | what moved (PR) | state | owed |
+|---|---|---|---|
+| Selling pages (/pricing compare tables) | Board Pass tick on printable-packs and "practise on paper" rows (`#1972`) | live | none recorded |
+| Graded sheet PDF (all seven surfaces) | one shared design (`#2003`); lighter palette pages (`#2006`); real-text PDFs with palette fallback (`#2007`) | merged | owner phone download check (sharpness, first-download wait) |
+| Answer Checker (single + multi) | out-of-scope subjects never graded (`#1989`); durable server-written records, "graded while away" notice, "See results" (`#2011`); missing-page box (`#2010`) | merged; `#2011` live check PASS 10 Dec ~17:50 IST [coordinator] | mixed Maths + History paper charge; network-cut and phone-lock MI-once checks |
+| Worksheet, Chapter Test, Full Mock (scorecards, persistence) | durable server-written records (`#2009`); missing-page upload (`#2010`); reveal-the-answer (`#2005`); paper's own subject on save (`#2008`); Full Mock "Choose chapters" (`#1993`) | merged | Full Mock missing-page upload live check |
+| Quick Practice | "Your sessions" history + graded-sheet download (`#1984`); preset cards start on tap (`#1999`); missing-page upload (`#2011`) | merged | cloud-saved records not built (`[FU-DURABLE-CI-2]`) |
+| Important Questions | "My results" saved checks, stored scorecard, graded sheet, by-chapter summary (`#1996`, `#2000`, `#2004`) | merged | cloud-saved records not built (`[FU-DURABLE-CI-2]`) |
+| Test Series | paper versions (`#1986`); difficulty labels and filter (`#1992`) | merged | none recorded |
+| Practice hub | sessions picker (`#1990`); card and switch fixes (`#1997`) | merged | default-subject live check |
+| Grader (all surfaces' scorecards) | science fact-check (`#1981`); scheme scope (`#1987`); 1-mark 0 or full and state symbols (`#1991`); not-attempted never weak (`#2008`) | merged | `[FU-WRONG-MCQ-COPY]`, `[FU-SCORE-PCT-COUNTONLY]` |
+
+
 > **2026-12-03b (daily, second block; covers IST merges 3 Dec 18:05 to 19:31; written 3 Dec night IST) - #1968 - #1969 - #1970 (CLAUDE.md section 10).** Merge SHAs and times [git]. Scope discovered: none. No grading surface moved.
 
 | surface | what moved (PR) | state | owed |
