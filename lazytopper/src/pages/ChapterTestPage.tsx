@@ -142,7 +142,7 @@ import { GRADED_SHEET_KIND } from "../components/worksheet/WorksheetGradedPrintD
 import { resultCardParts } from "../components/results/scoreTotals";
 import { CT_CSS } from "../components/chaptertest/chapterTestStyles";
 import NotFoundAddPageLine from "../components/chaptertest/NotFoundAddPageLine";
-import { MISSING_PAGE_STILL_COPY, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../lib/missingPage";
+import { MISSING_PAGE_EARLIER_COPY, MISSING_PAGE_STILL_COPY, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../lib/missingPage";
 import { ADD_PAGES_USES_CHECK_LINE, notCountedReasonOf } from "../lib/notFoundNotAttempted";
 import ChapterTestNavigator from "../components/chaptertest/ChapterTestNavigator";
 import ChapterTestResultsPanel, { ChapterTestResultsButton } from "../components/chaptertest/ChapterTestResultsPanel";
@@ -1732,7 +1732,7 @@ export default function ChapterTestPage() {
       try {
         const out = await gradeChapterTestMissingPage({ user, ...ctx, indexes: sum.indexes, image });
         if (out.kind === "unread") {
-          if (stillShowing()) setMissingError(MISSING_PAGE_STILL_COPY);
+          if (stillShowing()) setMissingError(out.earlierPage ? MISSING_PAGE_EARLIER_COPY : MISSING_PAGE_STILL_COPY);
           return;
         }
         fairUse.noteGraded();
@@ -1749,7 +1749,9 @@ export default function ChapterTestPage() {
         } else {
           setReopen((r) => (r && r.record.id === ctx.code ? { ...r, ...(out.record ? { record: out.record } : {}), response: out.response } : r));
         }
-        setMissing(null);
+        // #2010 review N1: the earlier page was finished first — the dialog stays, saying so, for this page to be sent again.
+        if (out.earlierPage && missingPageSummary(out.response.results)) setMissingError(MISSING_PAGE_EARLIER_COPY);
+        else setMissing(null);
       } catch (e) {
         if (!stillShowing()) return;
         if (await fairUse.handleRefusal(e)) return;

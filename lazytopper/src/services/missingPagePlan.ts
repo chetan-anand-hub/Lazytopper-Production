@@ -19,7 +19,7 @@ import type { ObjectiveScore } from "./chapterTestGradeService";
 import type { PersistedWorksheet } from "./worksheetSessionStore";
 import type { SessionFocusAggregates, SessionSubject } from "./sessionRecords";
 import { planIfFits, type ChapterTestRecordPlan, type FullMockRecordPlan, type WorksheetRecordPlan } from "./durableRecordPlan";
-import { memoryJobStore, type GradingJobOptions } from "../ai/gradingJobs";
+import { memoryJobStore, resumableJob, sessionJobStore, type GradingJobOptions, type GradingJobStore } from "../ai/gradingJobs";
 import type { PlanCarry } from "./planCarry";
 
 /** A plan key from the submission's CONTENT (paper, listed questions, the page itself): the same page sent again is the same key,
@@ -30,10 +30,48 @@ export async function missingPageKey(worksheetId: string, qNumbers: ReadonlyArra
   return Array.from(new Uint8Array(digest).slice(0, 16), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
-/** The per-paper job options: an in-memory store (this tab) — a retry of the same page resumes its job; after a reload the
- *  server has already merged the paper into the account (the carried plan). */
-export function missingPageJob(worksheetId: string): GradingJobOptions {
-  return { store: memoryJobStore(`missing-page:${worksheetId}`), paperKey: `missing-page:${worksheetId}` };
+/** What a missing-page job keeps beside it (text only): its content key and the result rows it re-grades. */
+export interface MissingPageJobContext {
+  key: string;
+  indexes: number[];
+}
+function isMissingPageJobContext(v: unknown): v is MissingPageJobContext {
+  const c = v as MissingPageJobContext;
+  return !!c && typeof c.key === "string" && /^[0-9a-f]{32}$/.test(c.key) && Array.isArray(c.indexes) && c.indexes.every((i) => Number.isInteger(i) && i >= 0);
+}
+
+/** DURABLE-CI-1 (#2010 review N1): the per-student, per-paper job slot. sessionStorage (this tab, survives a reload) when there is
+ *  a signed-in uid, else in memory. */
+function missingPageStore(uid: string | null | undefined, worksheetId: string): GradingJobStore {
+  return uid ? sessionJobStore(`missing-page:${uid}:${worksheetId}`) : memoryJobStore(`missing-page:${worksheetId}`);
+}
+
+/**
+ * The per-paper job options (#2010 review N1 — never charged twice):
+ *   • the job reference is kept in sessionStorage, keyed by uid + worksheetId, so a RELOAD mid-job resumes the same job;
+ *   • the Idempotency-Key is derived from the content key (`mp-` + missingPageKey): the same page sent again — after a reload, a poll
+ *     give-up, or a reply lost on the way — is the same request to the server's idempotency layer, which replays it (no new charge);
+ *   • `resume` polls the stored job and sends nothing (a different page sent while an earlier one is still being graded waits for it).
+ */
+export function missingPageJob(worksheetId: string, opts: { uid?: string | null; key?: string; indexes?: number[]; resume?: boolean } = {}): GradingJobOptions {
+  return {
+    store: missingPageStore(opts.uid, worksheetId),
+    paperKey: `missing-page:${worksheetId}`,
+    ...(opts.key ? { idempotencyKey: `mp-${opts.key}`, context: { key: opts.key, indexes: opts.indexes ?? [] } satisfies MissingPageJobContext } : {}),
+    ...(opts.resume ? { resumeOnly: true } : {}),
+  };
+}
+
+/**
+ * #2010 review N1 — a DIFFERENT page sent while an earlier missing-page grade of this paper is still stored (running, or its poll
+ * gave up): the earlier one is finished first — its rows and key — instead of grading the same listed questions twice (and
+ * charging both). Returns the earlier grade's key and rows, or null (none stored, or it is this very page: the normal resume). PURE
+ * apart from the job store read.
+ */
+export function priorMissingPage(uid: string | null | undefined, worksheetId: string, key: string): MissingPageJobContext | null {
+  const rec = resumableJob(missingPageStore(uid, worksheetId), `missing-page:${worksheetId}`);
+  const ctx = rec?.context;
+  return isMissingPageJobContext(ctx) && ctx.key !== key ? ctx : null;
 }
 
 /** The carry for a missing-page grade over `rows` (the paper's rows in the plan's grading order): the listed indexes are

@@ -50,7 +50,7 @@ import { recordRevealOnServer } from "./revealAnswerClient";
 import type { RevealOutcome } from "./chapterTestGradeService";
 import { adoptBankMark } from "./markOnPhoto";
 import { mergeMissingPageReply } from "../lib/missingPage";
-import { missingPageJob, missingPageKey, missingPagePlanFor } from "./missingPagePlan";
+import { missingPageJob, missingPageKey, priorMissingPage, missingPagePlanFor } from "./missingPagePlan";
 import type { MissingPageOutcome } from "./chapterTestGradeService";
 import {
   buildFullMockSessionRecord,
@@ -440,16 +440,30 @@ export async function gradeFullMockMissingPage(args: {
   /** The sitting's frozen Section A score (review S4: with it the request carries the record plan). */
   objective?: ObjectiveScore | null;
 }): Promise<MissingPageOutcome> {
-  const { user, paper, subject, response, indexes, image, focus } = args;
-  const listed = indexes.flatMap((i) => {
-    const row = response.results[i];
-    const q = row ? paper.questions.find((x) => x.qNumber === row.qNumber) : undefined;
-    return q ? [q] : [];
-  });
+  const { user, paper, subject, response, image, focus } = args;
+  const listedOf = (idx: number[]) =>
+    idx.flatMap((i) => {
+      const row = response.results[i];
+      const q = row ? paper.questions.find((x) => x.qNumber === row.qNumber) : undefined;
+      return q ? [q] : [];
+    });
+  let indexes = args.indexes;
+  let listed = listedOf(indexes);
   if (listed.length === 0) return { kind: "unread" };
   // REVIEW S4 — the job path (a retry resumes the same job, never a second charge) with the carried plan (a closed tab merges).
-  const key = await missingPageKey(paper.worksheetId, listed.map((q) => q.qNumber), image.imageBase64);
-  const job = missingPageJob(paper.worksheetId);
+  let key = await missingPageKey(paper.worksheetId, listed.map((q) => q.qNumber), image.imageBase64);
+  // #2010 review N1: a DIFFERENT page sent while an earlier missing-page grade of this paper is still stored (running, or its poll
+  // gave up): the earlier grade is finished FIRST — its listed rows, its key, its job (polled, nothing sent) — so no question is
+  // graded (or charged) twice. The student is told; the new page can be sent again for anything still missing.
+  const jobUid = user?.uid && !user.isLocalSession ? user.uid : null;
+  const prior = priorMissingPage(jobUid, paper.worksheetId, key);
+  if (prior) {
+    indexes = prior.indexes;
+    listed = listedOf(indexes);
+    key = prior.key;
+    if (listed.length === 0) return { kind: "unread" };
+  }
+  const job = missingPageJob(paper.worksheetId, { uid: jobUid, key, indexes, resume: !!prior });
   const plan = args.objective && user?.uid && !user.isLocalSession ? missingPagePlanFor("full-mock", { key, code: args.code, subject, paper, objective: args.objective, response, listed: listed.map((q) => q.qNumber), ...(focus ? { focus } : {}) }) : undefined;
   const reply = await gradeWorksheet(
     { worksheetId: paper.worksheetId, subject: paper.subject, questions: listed.map(chapterTestQuestionInput), imageBase64: image.imageBase64, imageMimeType: image.imageMimeType, ...(plan ? { recordPlan: plan } : {}) },
@@ -457,7 +471,7 @@ export async function gradeFullMockMissingPage(args: {
   );
   const built = plan && user?.uid && reply && reply.ok !== false ? finalizeRecordPlan(plan, reply, user.uid) : null;
   const local = mergeMissingPageReply(response, indexes, reply);
-  if (local.changed.length === 0) return { kind: "unread" };
+  if (local.changed.length === 0) return { kind: "unread", ...(prior ? { earlierPage: true as const } : {}) };
   const merged = built ? built.payload.response : local.response;
   const changed = local.changed;
   saveWorksheetGrade(paper.worksheetId, merged);
@@ -491,7 +505,7 @@ export async function gradeFullMockMissingPage(args: {
   } catch (error) {
     console.warn("[fullMockGradeService] missing-page record write failed", error);
   }
-  return { kind: "merged", response: merged, changed, ...(savedCode ? { savedCode } : {}), ...(savedRecord ? { record: savedRecord } : {}) };
+  return { kind: "merged", response: merged, changed, ...(prior ? { earlierPage: true as const } : {}), ...(savedCode ? { savedCode } : {}), ...(savedRecord ? { record: savedRecord } : {}) };
 }
 
 /**

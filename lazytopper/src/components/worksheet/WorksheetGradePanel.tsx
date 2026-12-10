@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { MISSING_PAGE_ACTION, MISSING_PAGE_STILL_COPY, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../../lib/missingPage";
+import { MISSING_PAGE_ACTION, MISSING_PAGE_EARLIER_COPY, MISSING_PAGE_STILL_COPY, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../../lib/missingPage";
 import { getSurfaceHistory } from "../../services/progressStore";
 import { getSessionPerQuestion } from "../../services/sessionRecords";
 import { StandaloneRevealAnswerBlock } from "../results/RevealAnswerBlock";
@@ -431,7 +431,7 @@ export default function WorksheetGradePanel({
       try {
         const out = await gradeWorksheetMissingPage({ user, worksheet: ws, response, indexes: missingSum.indexes, image });
         if (out.kind === "unread") {
-          if (stillShowing()) setMissingError(MISSING_PAGE_STILL_COPY);
+          if (stillShowing()) setMissingError(out.earlierPage ? MISSING_PAGE_EARLIER_COPY : MISSING_PAGE_STILL_COPY);
           return;
         }
         fairUse.noteGraded();
@@ -441,8 +441,12 @@ export default function WorksheetGradePanel({
           response: out.response,
           ...(out.sessionCode ? { sessionCode: out.sessionCode, sessionName: out.sessionName } : {}),
         } : prev));
-        setMissingOpen(false);
-        setScorecardOpen(true);
+        // #2010 review N1: the earlier page was finished first — the dialog stays, saying so, for this page to be sent again.
+        if (out.earlierPage && missingPageSummary(out.response.results)) setMissingError(MISSING_PAGE_EARLIER_COPY);
+        else {
+          setMissingOpen(false);
+          setScorecardOpen(true);
+        }
       } catch (e) {
         if (!stillShowing()) return;
         if (await fairUse.handleRefusal(e)) return;

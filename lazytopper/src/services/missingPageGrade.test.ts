@@ -161,3 +161,40 @@ describe("review S4 — the carried plan: a closed tab still merges server-side,
     expect(a).toBe(b); // byte-identical -> gradingJobs' body fingerprint resumes the kept job (gradingJobs.test.ts S4)
   });
 });
+
+describe("#2010 review N1 — a DIFFERENT page while an earlier one is still being graded: the earlier one is finished first", () => {
+  it("the second photo is not sent; the earlier job (its rows, its key) is polled and merged; no question is graded twice", async () => {
+    const { missingPageJob, missingPageKey } = await import("./missingPagePlan");
+    window.sessionStorage.clear();
+    const response = onScreen();
+    const indexes = missingPageSummary(response)!.indexes;
+    // the first page's job is still stored (running, or its poll gave up) for this student and paper
+    const key1 = await missingPageKey(PAPER.worksheetId, [3, 4], "FIRST");
+    const first = missingPageJob(PAPER.worksheetId, { uid: "u1", key: key1, indexes });
+    first.store.write({ v: 1, jobId: "j1", idempotencyKey: `mp-${key1}`, pollPath: "/api/grade-worksheet/jobs/j1", total: 2, submittedAt: Date.now(), paperKey: `missing-page:${PAPER.worksheetId}`, context: { key: key1, indexes } });
+    gradeWorksheetMock.mockResolvedValue(body([g(3, 2), g(4, 1)])); // the FIRST job's result, polled
+    const out = await gradeChapterTestMissingPage({ user: USER, paper: PAPER, code: "CT-M-RN-02", subject: "maths", topicKey: "real-numbers", response, indexes, image: { imageBase64: "SECOND", imageMimeType: "image/jpeg" } });
+    expect(gradeWorksheetMock).toHaveBeenCalledTimes(1);
+    const [, opts] = gradeWorksheetMock.mock.calls[0] as [unknown, { job: { resumeOnly?: boolean; idempotencyKey?: string } }];
+    expect(opts.job.resumeOnly).toBe(true); // polls the kept job: the second photo is never sent
+    expect(opts.job.idempotencyKey).toBe(`mp-${key1}`);
+    expect(out).toMatchObject({ kind: "merged", earlierPage: true });
+    // each question reached MI once
+    expect(recordAttemptMock.mock.calls.map((c) => (c[1] as { questionId: string }).questionId).sort()).toEqual(["ct:ws-paper-1:q3", "ct:ws-paper-1:q4"]);
+  });
+
+  it("the same page again is NOT treated as another page (the normal resume)", async () => {
+    const { missingPageJob, missingPageKey } = await import("./missingPagePlan");
+    window.sessionStorage.clear();
+    const response = onScreen();
+    const indexes = missingPageSummary(response)!.indexes;
+    const key = await missingPageKey(PAPER.worksheetId, [3, 4], "PAGE");
+    missingPageJob(PAPER.worksheetId, { uid: "u1", key, indexes }).store.write({ v: 1, jobId: "j1", idempotencyKey: `mp-${key}`, pollPath: "/api/grade-worksheet/jobs/j1", total: 2, submittedAt: Date.now(), paperKey: `missing-page:${PAPER.worksheetId}`, context: { key, indexes } });
+    gradeWorksheetMock.mockResolvedValue(body([g(3, 2), g(4, 1)]));
+    const out = await gradeChapterTestMissingPage({ user: USER, paper: PAPER, code: "CT-M-RN-02", subject: "maths", topicKey: "real-numbers", response, indexes, image: IMAGE });
+    const [, opts] = gradeWorksheetMock.mock.calls[0] as [unknown, { job: { resumeOnly?: boolean; idempotencyKey?: string } }];
+    expect(opts.job.resumeOnly).toBeUndefined();
+    expect(opts.job.idempotencyKey).toBe(`mp-${key}`);
+    expect(out).not.toHaveProperty("earlierPage");
+  });
+});

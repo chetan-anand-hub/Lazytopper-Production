@@ -173,7 +173,7 @@ import { boardEstimateDisabled } from "../lib/fullmock/boardEstimateFlag";
 import { CT_CSS } from "../components/chaptertest/chapterTestStyles";
 import NotFoundAddPageLine from "../components/chaptertest/NotFoundAddPageLine";
 import { ADD_PAGES_USES_CHECK_LINE, notCountedReasonOf } from "../lib/notFoundNotAttempted";
-import { MISSING_PAGE_STILL_COPY, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../lib/missingPage";
+import { MISSING_PAGE_EARLIER_COPY, MISSING_PAGE_STILL_COPY, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../lib/missingPage";
 import { FM_CSS } from "../components/fullmock/fullMockStyles";
 // TS-FREE-SIGNEDOUT — a signed-out visitor sits a Test Series paper; sign-in is asked for only to get it marked.
 import SignInToMarkCard from "../components/testSeries/SignInToMarkCard";
@@ -1741,7 +1741,7 @@ export default function FullMockPage() {
       try {
         const out = await gradeFullMockMissingPage({ user, ...ctx, indexes: sum.indexes, image });
         if (out.kind === "unread") {
-          if (stillShowing()) setMissingError(MISSING_PAGE_STILL_COPY);
+          if (stillShowing()) setMissingError(out.earlierPage ? MISSING_PAGE_EARLIER_COPY : MISSING_PAGE_STILL_COPY);
           return;
         }
         fairUse.noteGraded();
@@ -1758,7 +1758,9 @@ export default function FullMockPage() {
         } else {
           setReopen((r) => (r && r.record.id === ctx.code ? { ...r, ...(out.record ? { record: out.record } : {}), response: out.response } : r));
         }
-        setMissing(null);
+        // #2010 review N1: the earlier page was finished first — the dialog stays, saying so, for this page to be sent again.
+        if (out.earlierPage && missingPageSummary(out.response.results)) setMissingError(MISSING_PAGE_EARLIER_COPY);
+        else setMissing(null);
       } catch (e) {
         if (!stillShowing()) return;
         if (await fairUse.handleRefusal(e)) return;

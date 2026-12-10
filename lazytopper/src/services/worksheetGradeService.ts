@@ -45,7 +45,7 @@ import { REVEAL_FAILED_COPY, isAwaitingUploadRow } from "../lib/revealAnswerCopy
 import { recordRevealOnServer } from "./revealAnswerClient";
 import { adoptBankMark } from "./markOnPhoto";
 import { mergeMissingPageReply } from "../lib/missingPage";
-import { missingPageJob, missingPageKey, missingPageWorksheetPlan } from "./missingPagePlan";
+import { missingPageJob, missingPageKey, priorMissingPage, missingPageWorksheetPlan } from "./missingPagePlan";
 import { recordAttempt } from "./practiceInsights";
 import {
   ensureWorksheetSessionCode,
@@ -442,17 +442,31 @@ export async function gradeWorksheetMissingPage(args: {
   response: WorksheetGradeResponse;
   indexes: number[];
   image: { imageBase64: string; imageMimeType: string };
-}): Promise<{ kind: "merged"; response: WorksheetGradeResponse; changed: number[]; sessionCode?: string; sessionName?: string } | { kind: "unread" }> {
-  const { user, worksheet, response, indexes, image } = args;
-  const listed = indexes.flatMap((i) => {
-    const row = response.results[i];
-    const q = row ? worksheet.questions.find((x) => x.qNumber === row.qNumber) : undefined;
-    return q ? [q] : [];
-  });
+}): Promise<{ kind: "merged"; response: WorksheetGradeResponse; changed: number[]; sessionCode?: string; sessionName?: string; earlierPage?: true } | { kind: "unread"; earlierPage?: true }> {
+  const { user, worksheet, response, image } = args;
+  const listedOf = (idx: number[]) =>
+    idx.flatMap((i) => {
+      const row = response.results[i];
+      const q = row ? worksheet.questions.find((x) => x.qNumber === row.qNumber) : undefined;
+      return q ? [q] : [];
+    });
+  let indexes = args.indexes;
+  let listed = listedOf(indexes);
   if (listed.length === 0) return { kind: "unread" };
   // REVIEW S4 — the job path (a retry resumes the same job, never a second charge) with the carried plan (a closed tab merges).
-  const key = await missingPageKey(worksheet.worksheetId, listed.map((q) => q.qNumber), image.imageBase64);
-  const job = missingPageJob(worksheet.worksheetId);
+  let key = await missingPageKey(worksheet.worksheetId, listed.map((q) => q.qNumber), image.imageBase64);
+  // #2010 review N1: a DIFFERENT page sent while an earlier missing-page grade of this paper is still stored (running, or its poll
+  // gave up): the earlier grade is finished FIRST — its listed rows, its key, its job (polled, nothing sent) — so no question is
+  // graded (or charged) twice. The student is told; the new page can be sent again for anything still missing.
+  const jobUid = user?.uid && !user.isLocalSession ? user.uid : null;
+  const prior = priorMissingPage(jobUid, worksheet.worksheetId, key);
+  if (prior) {
+    indexes = prior.indexes;
+    listed = listedOf(indexes);
+    key = prior.key;
+    if (listed.length === 0) return { kind: "unread" };
+  }
+  const job = missingPageJob(worksheet.worksheetId, { uid: jobUid, key, indexes, resume: !!prior });
   let nomen: { code: string; name: string } | null = null;
   try {
     nomen = await ensureWorksheetSessionCode(worksheet, user, listStoredWorksheetsLite());
@@ -466,7 +480,7 @@ export async function gradeWorksheetMissingPage(args: {
   );
   const built = plan && user?.uid && reply && reply.ok !== false ? finalizeRecordPlan(plan, reply, user.uid) : null;
   const out = mergeMissingPageReply(response, indexes, reply);
-  if (out.changed.length === 0) return { kind: "unread" };
+  if (out.changed.length === 0) return { kind: "unread", ...(prior ? { earlierPage: true as const } : {}) };
   const merged = built ? built.payload.response : stampFromPaper(out.response, worksheet.questions, { blueprintFallback: true });
   saveWorksheetGrade(worksheet.worksheetId, merged);
   const qOf = (n: number) => worksheet.questions.find((x) => x.qNumber === n);
@@ -493,7 +507,7 @@ export async function gradeWorksheetMissingPage(args: {
   } catch (error) {
     console.warn("[worksheetGradeService] missing-page record write failed", error);
   }
-  return { kind: "merged", response: merged, changed: out.changed, ...(nomen ? { sessionCode: nomen.code, sessionName: nomen.name } : {}) };
+  return { kind: "merged", response: merged, changed: out.changed, ...(prior ? { earlierPage: true as const } : {}), ...(nomen ? { sessionCode: nomen.code, sessionName: nomen.name } : {}) };
 }
 
 /**

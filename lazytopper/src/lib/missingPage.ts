@@ -31,6 +31,9 @@ export const MISSING_PAGE_DIALOG_SUB =
   "Upload only the page (or a photo) with these answers. Only these questions are marked; everything already marked stays.";
 export const MISSING_PAGE_STILL_COPY =
   "We still couldn't find or read these answers on that page. Try a clearer photo of the page with them.";
+/** #2010 review N1: a different page was sent while an earlier one was still being marked — the earlier one was finished first. */
+export const MISSING_PAGE_EARLIER_COPY =
+  "Your earlier page was still being marked, so we finished that one first — nothing was marked twice. Send this page again for anything still missing.";
 export const MISSING_PAGE_FAILED_COPY = "Marking didn't go through — please try again.";
 
 const qList = (qs: ReadonlyArray<number>) => qs.map((n) => `Q${n}`).join(", ");
