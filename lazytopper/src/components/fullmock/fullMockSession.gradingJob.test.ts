@@ -56,7 +56,7 @@ describe("Full Mock — the job lives on the persisted awaiting-upload session",
 describe("MISSING-PAGE-1 (live finding FM-M-07) — a sitting the account holds as submitted is never 'in progress'", () => {
   const sitting = (code: string, worksheetId: string, phase: "taking" | "awaiting-upload") => ({
     code, name: code, subject: "Maths" as const, grade: "10", paper: { ...PAPER, worksheetId }, startedAt: 1, durationMs: 1,
-    answers: {}, flags: [], currentQNumber: 1, focus: {} as never, phase,
+    answers: {}, flags: [], currentQNumber: 1, focus: {} as never, phase, updatedAt: 0,
   });
   it("(3 sittings: the device keeps 3) clears only a 'taking' sitting whose code + paper the records hold; another paper or an awaiting upload stays", () => {
     saveFullMockSession("u-9", sitting("FM-M-07", "ws-7", "taking"));
