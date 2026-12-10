@@ -1906,23 +1906,36 @@ export default function FullMockPage() {
   // not a full mock -> just stripped; the page is otherwise unchanged.
   const reviewParam = sp.get(SCORECARD_REVIEW_PARAM);
   const reviewConsumedRef = useRef<string | null>(null);
+  // SEE-RESULTS-1 (live finding: "See results" from Home landed on the start page of the NEXT mock). While the paper named by
+  // `review=` is being opened, the page says so instead of showing the setup (whose Start would begin a new mock); a paper that
+  // cannot be found says that, in a plain sentence — never a silent start page.
+  const [reviewOpening, setReviewOpening] = useState<"idle" | "opening" | "missing">(() => (reviewParam ? "opening" : "idle"));
   useEffect(() => {
     if (!reviewParam || authLoading) return;
     if (reviewConsumedRef.current === reviewParam) return;
     reviewConsumedRef.current = reviewParam;
     navigate({ pathname: location.pathname, search: searchWithoutReview(location.search) }, { replace: true, state: location.state });
-    if (!reviewUid) return;
+    if (!reviewUid) {
+      setReviewOpening("idle");
+      return;
+    }
+    setReviewOpening("opening");
     void (async () => {
+      let opened = false;
       try {
         const all = await getSessionRecordsFromCloud(reviewUid);
         // MISSING-PAGE-1 (live finding FM-M-07): "See results" from Home opens THIS paper's result — and a sitting it closed is
         // kept off the resume card first, so no stale "in progress" card stands in front of it.
         setInProgress((cur) => (cur && submittedSittingCodes(reviewUid, all).has(cur.code) ? findInProgressSession(reviewUid, submittedSittingCodes(reviewUid, all)) : cur));
         const record = all.find((r) => r.id === reviewParam && r.surface === "full-mock" && recordBelongsToUid(r, reviewUid));
-        if (record) await openStored(record);
+        if (record) {
+          await openStored(record);
+          opened = true;
+        }
       } catch {
-        /* honest fallback: the plain page */
+        /* honest fallback: the plain page, with the line below */
       }
+      setReviewOpening(opened ? "idle" : "missing");
     })();
   }, [reviewParam, authLoading, reviewUid, location.pathname, location.search, location.state, navigate, openStored]);
 
@@ -2459,7 +2472,12 @@ export default function FullMockPage() {
       )}
 
       {/* ─────────────── SETUP ─────────────── */}
-      {phase === "setup" && (
+      {reviewOpening !== "idle" && (
+        <div className="lt-paper-dl" role="status" data-testid="review-opening">
+          {reviewOpening === "opening" ? "Opening your result…" : "We couldn’t open that result just now — it is saved in My results."}
+        </div>
+      )}
+      {phase === "setup" && reviewOpening !== "opening" && (
         <>
           <div className="lt-ct__pagebar">
             <button type="button" className="lt-ct__back" onClick={() => navigate(backTo)}>

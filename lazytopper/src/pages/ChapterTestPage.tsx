@@ -1915,20 +1915,32 @@ export default function ChapterTestPage() {
   // not a chapter test -> just stripped; the page is otherwise unchanged.
   const reviewParam = sp.get(SCORECARD_REVIEW_PARAM);
   const reviewConsumedRef = useRef<string | null>(null);
+  // SEE-RESULTS-1 — as on the Full Mock page: while `review=` opens its paper the page says so (never the setup's Start), and a
+  // paper that cannot be found says that in a plain sentence.
+  const [reviewOpening, setReviewOpening] = useState<"idle" | "opening" | "missing">(() => (reviewParam ? "opening" : "idle"));
   useEffect(() => {
     if (!reviewParam || authLoading) return;
     if (reviewConsumedRef.current === reviewParam) return;
     reviewConsumedRef.current = reviewParam;
     navigate({ pathname: location.pathname, search: searchWithoutReview(location.search) }, { replace: true, state: location.state });
-    if (!reviewUid) return;
+    if (!reviewUid) {
+      setReviewOpening("idle");
+      return;
+    }
+    setReviewOpening("opening");
     void (async () => {
+      let opened = false;
       try {
         const all = await getSessionRecordsFromCloud(reviewUid);
         const record = all.find((r) => r.id === reviewParam && r.surface === "chapter-test" && recordBelongsToUid(r, reviewUid));
-        if (record) await openStored(record);
+        if (record) {
+          await openStored(record);
+          opened = true;
+        }
       } catch {
-        /* honest fallback: the plain page */
+        /* honest fallback: the plain page, with the line below */
       }
+      setReviewOpening(opened ? "idle" : "missing");
     })();
   }, [reviewParam, authLoading, reviewUid, location.pathname, location.search, location.state, navigate, openStored]);
 
@@ -2045,7 +2057,12 @@ export default function ChapterTestPage() {
       )}
 
       {/* ─────────────── SETUP ─────────────── */}
-      {phase === "setup" && (
+      {reviewOpening !== "idle" && (
+        <div className="lt-paper-dl" role="status" data-testid="review-opening">
+          {reviewOpening === "opening" ? "Opening your result…" : "We couldn’t open that result just now — it is saved in My results."}
+        </div>
+      )}
+      {phase === "setup" && reviewOpening !== "opening" && (
         <>
           <div className="lt-ct__pagebar">
             <button type="button" className="lt-ct__back" onClick={() => navigate(backTo)}>

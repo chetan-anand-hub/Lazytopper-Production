@@ -240,4 +240,24 @@ describe("CI-TUTOR-RETURN-1 · Full Mock - browser Back from the tutor reopens t
     expect(document.body.textContent).toContain("Maths · Mock #2");
     await waitFor(() => expect(askButtons()).toHaveLength(1));
   }, 120000);
+
+  it("★★ SEE-RESULTS-1: Home's 'See results' link (capital-S subject) shows 'Opening your result…' — never the start of the next mock — then THAT scorecard", async () => {
+    let release: () => void = () => {};
+    const gate = new Promise<void>((r) => { release = r; });
+    const list = store.list;
+    store.list = { then: (ok: (v: unknown) => unknown) => gate.then(() => ok(list)) } as unknown as unknown[];
+    mount(`/full-mock/10/Maths?review=${CODE}`);
+    expect((await screen.findByTestId("review-opening")).textContent).toContain("Opening your result");
+    expect(screen.queryByRole("button", { name: /Start the mock/ })).toBeNull();
+    release();
+    await screen.findByRole("button", { name: "Done" }, { timeout: 60000 });
+    expect(document.body.textContent).toContain("Maths · Mock #2");
+    await waitFor(() => expect(screen.queryByTestId("review-opening")).toBeNull());
+  });
+
+  it("★ SEE-RESULTS-1: a paper that is not in the account says so in a plain line (never a silent start page)", async () => {
+    store.list = [];
+    mount(`${PAGE}?review=FM-M-99`);
+    await waitFor(() => expect(screen.getByTestId("review-opening").textContent).toContain("couldn’t open that result"));
+  });
 });

@@ -1210,6 +1210,14 @@ export async function resendOutboxEntry(
   return landed.stale ? "stale" : "sent";
 }
 
+/** SEE-RESULTS-1 — a device payload is stale when this device's record for the same ref was graded LATER than the payload was. */
+function localPayloadIsStale(uid: string, ref: string, local: SessionPerQuestionPayload): boolean {
+  const at = Number(local.gradedAt);
+  if (!Number.isFinite(at)) return false;
+  const rec = loadLocalSessionRecords(uid).find((r) => r.perQuestionRef === ref);
+  return !!rec && Number(rec.gradedAt) > at;
+}
+
 /** STORED-NOT-FOUND-1 — a stored payload as the result SHOWS it today: not-found written answers "Not attempted · 0"
  *  (lib/storedNotFoundDisplay.ts). Display only — the stored document is never rewritten, and its `miIntake` rows are untouched. */
 function payloadForDisplay(p: SessionPerQuestionPayload): SessionPerQuestionPayload {
@@ -1226,15 +1234,28 @@ export async function getSessionPerQuestion(
   const id = readableUid(uid);
   if (!id || !ref) return null;
   const local = readLocalPayloads(id)[ref];
-  if (local) return payloadForDisplay(local);
-  if (!isFirestoreEnabled()) return null;
+  // SEE-RESULTS-1 (live finding after #2009/#2010: "See results" from Home did not open the paper graded while away). The device
+  // copy is read first — but on the device that SENT the paper it is the copy written at submit ("awaiting your sheet"), while the
+  // grading server saved the graded payload into the account. A device copy OLDER than the record this device now holds for it
+  // (the record list is refreshed from the account before a re-open) is stale: the account's copy is read instead.
+  if (local && !localPayloadIsStale(id, ref, local)) return payloadForDisplay(local);
+  if (!isFirestoreEnabled()) return local ? payloadForDisplay(local) : null;
   try {
+    // ONE doc read first (the doc id is the ref, as written); the collection scan only for an older doc saved under another id.
+    let direct: SessionPerQuestionPayload | undefined;
+    try {
+      const one = await withFirestore(({ fs, db }) => fs.getDoc(fs.doc(db, "sessionRecords", id, "perQuestion", sanitizeDocId(ref))));
+      direct = one.exists() ? (one.data() as SessionPerQuestionPayload | undefined) : undefined;
+    } catch {
+      direct = undefined; // the scan below still finds it
+    }
+    if (direct && direct.ref === ref) return payloadForDisplay(direct);
     const snap = await withFirestore(({ fs, db }) => fs.getDocs(fs.collection(db, "sessionRecords", id, "perQuestion")));
     const match = snap.docs.map((d) => d.data() as SessionPerQuestionPayload).find((p) => p?.ref === ref);
-    return match ? payloadForDisplay(match) : null;
+    return match ? payloadForDisplay(match) : local ? payloadForDisplay(local) : null;
   } catch (error) {
     console.warn("[sessionRecords] perQuestion read failed", { uid: id, ref, error });
-    return null;
+    return local ? payloadForDisplay(local) : null;
   }
 }
 
