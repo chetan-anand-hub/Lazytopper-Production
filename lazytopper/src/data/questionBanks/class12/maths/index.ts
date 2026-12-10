@@ -25,6 +25,29 @@ import { C12_MATHS_NCERT_DETERMINANTS } from "./determinants.ncert";
 import { C12_MATHS_NCERT_CONTINUITY_AND_DIFFERENTIABILITY } from "./continuity-and-differentiability.ncert";
 import { C12_MATHS_NCERT_APPLICATIONS_OF_DERIVATIVES } from "./applications-of-derivatives.ncert";
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // C12-NIGHT-EXEMP-1 imports
 import { C12_MATHS_RELATIONS_AND_FUNCTIONS_EXEMPLAR } from "./relations-and-functions.exemplar";
 import { C12_MATHS_INVERSE_TRIG_EXEMPLAR } from "./inverse-trigonometric-functions.exemplar";
@@ -55,6 +78,38 @@ import { C12_MATHS_THREE_D_GEOMETRY_BOARD } from "./three-dimensional-geometry.b
 import { C12_MATHS_LINEAR_PROGRAMMING_BOARD } from "./linear-programming.board";
 import { C12_MATHS_PROBABILITY_BOARD } from "./probability.board";
 
+
+
+
+// C12-NIGHT-SQP imports begin
+import { C12_MATHS_RELATIONS_AND_FUNCTIONS_SQP } from "./relations-and-functions.sqp";
+import { C12_MATHS_INVERSE_TRIG_SQP } from "./inverse-trigonometric-functions.sqp";
+import { C12_MATHS_MATRICES_SQP } from "./matrices.sqp";
+import { C12_MATHS_DETERMINANTS_SQP } from "./determinants.sqp";
+import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_SQP } from "./continuity-and-differentiability.sqp";
+import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_SQP } from "./applications-of-derivatives.sqp";
+import { C12_MATHS_INTEGRALS_SQP } from "./integrals.sqp";
+import { C12_MATHS_APPLICATION_OF_INTEGRALS_SQP } from "./application-of-integrals.sqp";
+import { C12_MATHS_DIFFERENTIAL_EQUATIONS_SQP } from "./differential-equations.sqp";
+import { C12_MATHS_VECTORS_SQP } from "./vectors.sqp";
+import { C12_MATHS_THREE_D_GEOMETRY_SQP } from "./three-dimensional-geometry.sqp";
+import { C12_MATHS_LINEAR_PROGRAMMING_SQP } from "./linear-programming.sqp";
+import { C12_MATHS_PROBABILITY_SQP } from "./probability.sqp";
+import { C12_MATHS_RELATIONS_AND_FUNCTIONS_CBSE } from "./relations-and-functions.cbse";
+import { C12_MATHS_INVERSE_TRIG_CBSE } from "./inverse-trigonometric-functions.cbse";
+import { C12_MATHS_MATRICES_CBSE } from "./matrices.cbse";
+import { C12_MATHS_DETERMINANTS_CBSE } from "./determinants.cbse";
+import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_CBSE } from "./continuity-and-differentiability.cbse";
+import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_CBSE } from "./applications-of-derivatives.cbse";
+import { C12_MATHS_INTEGRALS_CBSE } from "./integrals.cbse";
+import { C12_MATHS_APPLICATION_OF_INTEGRALS_CBSE } from "./application-of-integrals.cbse";
+import { C12_MATHS_DIFFERENTIAL_EQUATIONS_CBSE } from "./differential-equations.cbse";
+import { C12_MATHS_VECTORS_CBSE } from "./vectors.cbse";
+import { C12_MATHS_THREE_D_GEOMETRY_CBSE } from "./three-dimensional-geometry.cbse";
+import { C12_MATHS_LINEAR_PROGRAMMING_CBSE } from "./linear-programming.cbse";
+import { C12_MATHS_PROBABILITY_CBSE } from "./probability.cbse";
+// C12-NIGHT-SQP imports end
+
 export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_PYQ,
   ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_PYQ,
@@ -78,6 +133,34 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_EXEMPLAR,
   ...C12_MATHS_INTEGRALS_EXEMPLAR,
   ...C12_MATHS_APPLICATION_OF_INTEGRALS_EXEMPLAR,
+  // C12-NIGHT-SQP spreads begin
+  ...C12_MATHS_RELATIONS_AND_FUNCTIONS_SQP,
+  ...C12_MATHS_INVERSE_TRIG_SQP,
+  ...C12_MATHS_MATRICES_SQP,
+  ...C12_MATHS_DETERMINANTS_SQP,
+  ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_SQP,
+  ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_SQP,
+  ...C12_MATHS_INTEGRALS_SQP,
+  ...C12_MATHS_APPLICATION_OF_INTEGRALS_SQP,
+  ...C12_MATHS_DIFFERENTIAL_EQUATIONS_SQP,
+  ...C12_MATHS_VECTORS_SQP,
+  ...C12_MATHS_THREE_D_GEOMETRY_SQP,
+  ...C12_MATHS_LINEAR_PROGRAMMING_SQP,
+  ...C12_MATHS_PROBABILITY_SQP,
+  ...C12_MATHS_RELATIONS_AND_FUNCTIONS_CBSE,
+  ...C12_MATHS_INVERSE_TRIG_CBSE,
+  ...C12_MATHS_MATRICES_CBSE,
+  ...C12_MATHS_DETERMINANTS_CBSE,
+  ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_CBSE,
+  ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_CBSE,
+  ...C12_MATHS_INTEGRALS_CBSE,
+  ...C12_MATHS_APPLICATION_OF_INTEGRALS_CBSE,
+  ...C12_MATHS_DIFFERENTIAL_EQUATIONS_CBSE,
+  ...C12_MATHS_VECTORS_CBSE,
+  ...C12_MATHS_THREE_D_GEOMETRY_CBSE,
+  ...C12_MATHS_LINEAR_PROGRAMMING_CBSE,
+  ...C12_MATHS_PROBABILITY_CBSE,
+  // C12-NIGHT-SQP spreads end
   // C12-NIGHT-EXEMP-2
   ...C12_MATHS_DIFFERENTIAL_EQUATIONS_EXEMPLAR2,
   ...C12_MATHS_VECTORS_EXEMPLAR2,
