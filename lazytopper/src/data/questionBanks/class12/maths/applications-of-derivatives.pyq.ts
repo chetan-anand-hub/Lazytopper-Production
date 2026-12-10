@@ -4,10 +4,39 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2025, 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2024, 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2024-4", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Increasing/decreasing functions", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Remembering",
+    questionText: "Let f(x) be a continuous function on [a, b] and differentiable on (a, b). Then, this function f(x) is strictly increasing in (a, b) if",
+    options: ["f′(x) < 0, ∀ x ∈ (a, b)", "f′(x) > 0, ∀ x ∈ (a, b)", "f′(x) = 0, ∀ x ∈ (a, b)", "f(x) > 0, ∀ x ∈ (a, b)"],
+    answer: "f′(x) > 0, ∀ x ∈ (a, b)",
+    solutionSteps: ["[1 mark] A function is strictly increasing on (a, b) when its derivative is positive throughout (a, b): f′(x) > 0. Correct option: (b)."],
+    finalAnswer: "(b) f′(x) > 0, ∀ x ∈ (a, b)",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2024-22", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Increasing/decreasing functions", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Analysing",
+    questionText: "Show that the function f(x) = 4x³ − 18x² + 27x − 7 has neither maxima nor minima.",
+    answer: "f′(x) = 3(2x − 3)² ≥ 0, so f is increasing on R and has neither maxima nor minima",
+    solutionSteps: ["[0.5 mark] f′(x) = 12x² − 36x + 27.", "[0.5 mark] = 3(2x − 3)² ≥ 0 for all x ∈ R.", "[0.5 mark] So f is increasing on R.", "[0.5 mark] Hence f(x) does not have maxima or minima."],
+    finalAnswer: "f′(x) = 3(2x − 3)² ≥ 0, so f is increasing on R and has neither maxima nor minima",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2024-36a", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Rate of change of quantities", section: "E", marks: 4, format: "Case-Based", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The traffic police has installed Over Speed Violation Detection (OSVD) system at various locations in a city. These cameras can capture a speeding vehicle from a distance of 300 m and even function in the dark. A camera is installed on a pole at the height of 5 m. It detects a car travelling away from the pole at the speed of 20 m/s. At any point, x m away from the base of the pole, the angle of elevation of the speed camera from the car C is θ. On the basis of the above information, answer the following questions : (i) Express θ in terms of height of the camera installed on the pole and x. (ii) Find dθ/dx. (iii)(a) Find the rate of change of angle of elevation with respect to time at an instant when the car is 50 m away from the pole.",
+    answer: "(i) θ = tan⁻¹(5/x) (ii) dθ/dx = −5/(25 + x²) (iii) dθ/dt = −4/101 rad/s",
+    solutionSteps: ["[1 mark] (i) tan θ = 5/x, so θ = tan⁻¹(5/x).", "[1 mark] (ii) dθ/dx = −5/(5² + x²).", "[2 marks] (iii)(a) dθ/dt = (dθ/dx)(dx/dt) = [−5/(25 + x²)] × 20. At x = 50: dθ/dt = −100/2525 = −4/101 rad/s."],
+    finalAnswer: "(i) θ = tan⁻¹(5/x) (ii) dθ/dx = −5/(25 + x²) (iii) dθ/dt = −4/101 rad/s",
+    isCompetencyBased: true, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2024-36b", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Rate of change of quantities", section: "E", marks: 4, format: "Case-Based", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The traffic police has installed Over Speed Violation Detection (OSVD) system at various locations in a city. These cameras can capture a speeding vehicle from a distance of 300 m and even function in the dark. A camera is installed on a pole at the height of 5 m. It detects a car travelling away from the pole at the speed of 20 m/s. At any point, x m away from the base of the pole, the angle of elevation of the speed camera from the car C is θ. On the basis of the above information, answer the following questions : (i) Express θ in terms of height of the camera installed on the pole and x. (ii) Find dθ/dx. (iii)(b) If the rate of change of angle of elevation with respect to time of another car at a distance of 50 m from the base of the pole is 3/101 rad/s, then find the speed of the car.",
+    answer: "(i) θ = tan⁻¹(5/x) (ii) dθ/dx = −5/(25 + x²) (iii) speed = 15 m/s",
+    solutionSteps: ["[1 mark] (i) tan θ = 5/x, so θ = tan⁻¹(5/x).", "[1 mark] (ii) dθ/dx = −5/(25 + x²).", "[2 marks] (iii)(b) dθ/dt = (dθ/dx)(dx/dt). At x = 50: 3/101 = [−5/2525] × dx/dt, so dx/dt = −15 (the marking scheme takes the magnitude): the speed of the car is 15 m/s."],
+    finalAnswer: "(i) θ = tan⁻¹(5/x) (ii) dθ/dx = −5/(25 + x²) (iii) speed = 15 m/s",
+    isCompetencyBased: true, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2025-8", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Maxima and minima (first and second derivative tests), real-life problems", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "The absolute maximum value of function f(x) = x³ − 3x + 2 in [0, 2] is :",
     options: ["0", "2", "4", "5"],

@@ -4,10 +4,33 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2025, 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2024, 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_DIFFERENTIAL_EQUATIONS_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2024-8", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Linear DEs dy/dx + py = q and dx/dy + px = q", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The integrating factor of the differential equation (1 − x²) dy/dx + xy = ax, −1 < x < 1, is :",
+    options: ["1/(x² − 1)", "1/√(x² − 1)", "1/(1 − x²)", "1/√(1 − x²)"],
+    answer: "1/√(1 − x²)",
+    solutionSteps: ["[1 mark] Dividing by (1 − x²): dy/dx + [x/(1 − x²)] y = ax/(1 − x²). Integrating factor = e^(∫ x/(1 − x²) dx) = e^(−(1/2) log(1 − x²)) = 1/√(1 − x²). Correct option: (d)."],
+    finalAnswer: "(d) 1/√(1 − x²)",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2024-14", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Definition, order and degree, general and particular solutions", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Remembering",
+    questionText: "The order and degree of the differential equation [1 + (dy/dx)²]³ = d²y/dx² respectively are :",
+    options: ["1, 2", "2, 3", "2, 1", "2, 6"],
+    answer: "2, 1",
+    solutionSteps: ["[1 mark] The highest order derivative is d²y/dx², so the order is 2. It appears to power 1 and the equation is a polynomial in the derivatives, so the degree is 1. Correct option: (c)."],
+    finalAnswer: "(c) 2, 1",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2024-29", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Variables separable; homogeneous first order first degree", section: "C", marks: 3, format: "Short", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Find the particular solution of the differential equation given by x² dy/dx − xy = x² cos²(y/(2x)), given that when x = 1, y = π/2.",
+    answer: "2 tan(y/(2x)) = log|x| + 2",
+    solutionSteps: ["[0.5 mark] dy/dx = y/x + cos²(y/(2x)); the equation is homogeneous.", "[0.5 mark] Put y = vx, so dy/dx = v + x dv/dx.", "[0.5 mark] v + x dv/dx = v + cos²(v/2), so sec²(v/2) dv = dx/x.", "[1 mark] Integrating: 2 tan(v/2) = log|x| + C, i.e. 2 tan(y/(2x)) = log|x| + C.", "[0.5 mark] x = 1, y = π/2: 2 tan(π/4) = log 1 + C ⟹ C = 2, so 2 tan(y/(2x)) = log|x| + 2."],
+    finalAnswer: "2 tan(y/(2x)) = log|x| + 2",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2025-4", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Variables separable; homogeneous first order first degree", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Understanding",
     questionText: "Which of the following is not a homogeneous function of x and y ?",
     options: ["y² − xy", "x − 3y", "sin²(y/x) + y/x", "tan x − sec y"],

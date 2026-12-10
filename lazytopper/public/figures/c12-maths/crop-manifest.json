@@ -2,6 +2,48 @@
   "note": "Crops of CBSE question-paper figures. sha256 is of the committed .webp. Source PDFs are the official CBSE Class XII Mathematics (041) papers, set 65/1/1.",
   "entries": [
     {
+      "rowId": "C12M-PYQ-2024-25",
+      "file": "/figures/c12-maths/vectors/C12M-PYQ-2024-25.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2024 set 65/1/1 (qp.pdf)",
+      "page": 13,
+      "renderDpi": 220,
+      "cropBox": [
+        470,
+        830,
+        1240,
+        1345
+      ],
+      "sha256": "319fbc1527db33ddac521002f8b0b9188d62c0167d9f2af133927a909f48fb51"
+    },
+    {
+      "rowId": "C12M-PYQ-2024-38a",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-PYQ-2024-38a.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2024 set 65/1/1 (qp.pdf)",
+      "page": 23,
+      "renderDpi": 220,
+      "cropBox": [
+        90,
+        810,
+        1640,
+        1300
+      ],
+      "sha256": "8bbc7c3985407532a5306281ff7816703733dddf77cfe51b441b8138f1a766bf"
+    },
+    {
+      "rowId": "C12M-PYQ-2024-38b",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-PYQ-2024-38b.webp",
+      "sourcePdf": "CBSE Class XII Mathematics 041 QP 2024 set 65/1/1 (qp.pdf)",
+      "page": 23,
+      "renderDpi": 220,
+      "cropBox": [
+        90,
+        810,
+        1640,
+        1300
+      ],
+      "sha256": "8bbc7c3985407532a5306281ff7816703733dddf77cfe51b441b8138f1a766bf"
+    },
+    {
       "rowId": "C12M-PYQ-2025-17",
       "file": "/figures/c12-maths/application-of-integrals/C12M-PYQ-2025-17.webp",
       "sourcePdf": "2025/question-papers/MATHEMATICS/65-1-1_Mathematics.pdf",

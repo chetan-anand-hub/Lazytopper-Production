@@ -4,10 +4,32 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2025, 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2024, 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_PROBABILITY_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2024-11", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If P(A|B) = P(A′|B), then which of the following statements is true ?",
+    options: ["P(A) = P(A′)", "P(A) = 2P(B)", "P(A ∩ B) = (1/2) P(B)", "P(A ∩ B) = 2P(B)"],
+    answer: "P(A ∩ B) = (1/2) P(B)",
+    solutionSteps: ["[1 mark] P(A|B) = P(A′|B) ⟹ P(A ∩ B) = P(A′ ∩ B). Since P(A ∩ B) + P(A′ ∩ B) = P(B), 2P(A ∩ B) = P(B), i.e. P(A ∩ B) = (1/2) P(B). Correct option: (c)."],
+    finalAnswer: "(c) P(A ∩ B) = (1/2) P(B)",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2024-31", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "E and F are two independent events such that P(Ē) = 0·6 and P(E ∪ F) = 0·6. Find P(F) and P(Ē ∪ F̄).",
+    answer: "P(F) = 1/3; P(Ē ∪ F̄) = 13/15",
+    solutionSteps: ["[0.5 mark] P(Ē) = 0.6 ⟹ P(E) = 0.4.", "[0.5 mark] P(E ∪ F) = P(E) + P(F) − P(E ∩ F).", "[1 mark] For independent events: 0.6 = 0.4 + P(F) − 0.4 P(F) ⟹ 0.6 P(F) = 0.2 ⟹ P(F) = 1/3.", "[0.5 mark] P(Ē ∪ F̄) = 1 − P(E ∩ F).", "[0.5 mark] = 1 − 0.4 × 1/3 = 13/15."],
+    finalAnswer: "P(F) = 1/3; P(Ē ∪ F̄) = 13/15",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2024-37", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Total probability and Bayes' theorem", section: "E", marks: 4, format: "Case-Based", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "According to recent research, air turbulence has increased in various regions around the world due to climate change. Turbulence makes flights bumpy and often delays the flights. Assume that, an airplane observes severe turbulence, moderate turbulence or light turbulence with equal probabilities. Further, the chance of an airplane reaching late to the destination are 55%, 37% and 17% due to severe, moderate and light turbulence respectively. On the basis of the above information, answer the following questions : (i) Find the probability that an airplane reached its destination late. (ii) If the airplane reached its destination late, find the probability that it was due to moderate turbulence.",
+    answer: "(i) 109/300 (ii) 37/109",
+    solutionSteps: ["[0.5 mark] (i) Let A = reaching late; E1, E2, E3 = severe, moderate, light turbulence, each with probability 1/3.", "[1 mark] P(A) = P(E1)P(A|E1) + P(E2)P(A|E2) + P(E3)P(A|E3) = (1/3)(55/100) + (1/3)(37/100) + (1/3)(17/100).", "[0.5 mark] = (1/3)(109/100) = 109/300.", "[1.5 marks] (ii) P(E2|A) = P(E2)P(A|E2)/P(A) = [(1/3)(37/100)]/(109/300).", "[0.5 mark] = 37/109."],
+    finalAnswer: "(i) 109/300 (ii) 37/109",
+    isCompetencyBased: true, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2025-7", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
     questionText: "If E and F are two independent events such that P(E) = 2/3, P(F) = 3/7, then P(E/F̄) is equal to :",
     options: ["1/6", "1/2", "2/3", "7/9"],

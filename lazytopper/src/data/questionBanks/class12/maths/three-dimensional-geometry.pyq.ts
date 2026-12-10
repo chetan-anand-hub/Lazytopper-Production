@@ -4,10 +4,41 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2025, 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2024, 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_THREE_D_GEOMETRY_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2024-9", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If the direction cosines of a line are √3k, √3k, √3k, then the value of k is :",
+    options: ["±1", "±√3", "±3", "±1/3"],
+    answer: "±1/3",
+    solutionSteps: ["[1 mark] l² + m² + n² = 1 gives 3(3k²) = 1, so k² = 1/9 and k = ±1/3. Correct option: (d)."],
+    finalAnswer: "(d) ±1/3",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2024-16", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "The distance of point P(a, b, c) from y-axis is :",
+    options: ["b", "b²", "√(a² + c²)", "a² + c²"],
+    answer: "√(a² + c²)",
+    solutionSteps: ["[1 mark] The foot of the perpendicular from P(a, b, c) to the y-axis is (0, b, 0), so the distance is √(a² + 0 + c²) = √(a² + c²). Correct option: (c)."],
+    finalAnswer: "(c) √(a² + c²)",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2024-20", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "A", marks: 1, format: "Assertion-Reasoning", difficulty: "Medium", bloomSkill: "Analysing",
+    questionText: "Assertion (A) : A line in space cannot be drawn perpendicular to x, y and z axes simultaneously. Reason (R) : For any line making angles α, β, γ with the positive directions of x, y and z axes respectively, cos²α + cos²β + cos²γ = 1.",
+    options: ["Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).", "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).", "Assertion (A) is true and Reason (R) is false.", "Assertion (A) is false and Reason (R) is true."],
+    answer: "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    solutionSteps: ["[1 mark] A line perpendicular to all three axes would have cos α = cos β = cos γ = 0, giving cos²α + cos²β + cos²γ = 0 ≠ 1. This contradicts R, which is a true identity, so A is true and R explains it. Correct option: (a)."],
+    finalAnswer: "(a) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    isCompetencyBased: true, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2024-35", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "The image of point P(x, y, z) with respect to line x/1 = (y − 1)/2 = (z − 2)/3 is P′(1, 0, 7). Find the coordinates of point P.",
+    answer: "P(1, 6, 3)",
+    solutionSteps: ["[1 mark] Let M be the foot of the perpendicular from P′ to the line: M(λ, 2λ + 1, 3λ + 2).", "[1 mark] Direction ratios of P′M are λ − 1, 2λ + 1, 3λ − 5.", "[1 mark] P′M is perpendicular to the line (direction ratios 1, 2, 3): 1(λ − 1) + 2(2λ + 1) + 3(3λ − 5) = 0 ⟹ 14λ = 14 ⟹ λ = 1.", "[1 mark] So M = (1, 3, 5).", "[1 mark] M is the mid-point of PP′: (x + 1)/2 = 1, (y + 0)/2 = 3, (z + 7)/2 = 5 ⟹ x = 1, y = 6, z = 3."],
+    finalAnswer: "P(1, 6, 3)",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2025-29a", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "C", marks: 3, format: "Short", difficulty: "Hard", bloomSkill: "Applying",
     questionText: "Verify that lines given by r⃗ = (1 − λ)î + (λ − 2)ĵ + (3 − 2λ)k̂ and r⃗ = (μ + 1)î + (2μ − 1)ĵ − (2μ + 1)k̂ are skew lines. Hence, find shortest distance between the lines.",
     answer: "Skew lines; shortest distance = 8/√29",

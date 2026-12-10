@@ -4,10 +4,17 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2025, 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2024, 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_APPLICATION_OF_INTEGRALS_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2024-34", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "D", marks: 5, format: "Long", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Using integration, find the area of the ellipse x²/16 + y²/4 = 1, included between the lines x = −2 and x = 2.",
+    answer: "4√3 + 8π/3 square units",
+    solutionSteps: ["[1 mark] Sketch the ellipse and shade the region between x = −2 and x = 2.", "[1 mark] By symmetry about both axes, Area = 4 ∫_{0}^{2} y dx.", "[2 marks] y = (1/2)√(16 − x²), so Area = 4 · (1/2) ∫_{0}^{2} √(4² − x²) dx = 2[(x/2)√(16 − x²) + 8 sin⁻¹(x/4)]_{0}^{2}.", "[1 mark] = 2[√12 + 8π/6] = 4√3 + 8π/3 square units."],
+    finalAnswer: "4√3 + 8π/3 square units",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2025-17", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "The area of the shaded region bounded by the curves y² = x, x = 4 and the x-axis is given by [figure]",
     options: ["∫_{0}^{4} x dx", "∫_{0}^{2} y² dy", "2∫_{0}^{4} √x dx", "∫_{0}^{4} √x dx"],

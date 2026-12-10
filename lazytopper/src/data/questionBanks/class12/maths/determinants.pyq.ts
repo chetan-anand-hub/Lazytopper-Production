@@ -4,10 +4,40 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2025, 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2024, 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_DETERMINANTS_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2024-12", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Determinant up to 3x3, minors, cofactors", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "det[[x + 1, x − 1], [x² + x + 1, x² − x + 1]] is equal to :",
+    options: ["2x³", "2", "0", "2x³ − 2"],
+    answer: "2",
+    solutionSteps: ["[1 mark] Value = (x + 1)(x² − x + 1) − (x − 1)(x² + x + 1) = (x³ + 1) − (x³ − 1) = 2. Correct option: (b)."],
+    finalAnswer: "(b) 2",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2024-19", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Determinant up to 3x3, minors, cofactors", section: "A", marks: 1, format: "Assertion-Reasoning", difficulty: "Medium", bloomSkill: "Analysing",
+    questionText: "Assertion (A) : For matrix A = [[1, cos θ, 1], [−cos θ, 1, cos θ], [−1, −cos θ, 1]], where θ ∈ [0, 2π], |A| ∈ [2, 4]. Reason (R) : cos θ ∈ [−1, 1], ∀ θ ∈ [0, 2π].",
+    options: ["Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).", "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).", "Assertion (A) is true and Reason (R) is false.", "Assertion (A) is false and Reason (R) is true."],
+    answer: "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    solutionSteps: ["[1 mark] Expanding along the first row, |A| = (1 + cos²θ) − cos θ(0) + (cos²θ + 1) = 2 + 2cos²θ. Since cos θ ∈ [−1, 1], cos²θ ∈ [0, 1], so |A| ∈ [2, 4]: A is true. R is true and is the reason cos²θ lies in [0, 1], so R explains A. Correct option: (a)."],
+    finalAnswer: "(a) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    isCompetencyBased: true, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2024-32a", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Consistency of systems; solving 2- or 3-variable systems with unique solution by inverse", section: "D", marks: 5, format: "Long", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If A = [[1, −2, 0], [2, −1, −1], [0, −2, 1]], find A⁻¹ and use it to solve the following system of equations : x − 2y = 10, 2x − y − z = 8, −2y + z = 7",
+    answer: "A⁻¹ = [[−3, 2, 2], [−2, 1, 1], [−4, 2, 3]]; x = 0, y = −5, z = −3",
+    solutionSteps: ["[1 mark] |A| = 1 ≠ 0, so A⁻¹ exists.", "[2 marks] adj A = [[−3, 2, 2], [−2, 1, 1], [−4, 2, 3]].", "[0.5 mark] A⁻¹ = (1/|A|) adj A = [[−3, 2, 2], [−2, 1, 1], [−4, 2, 3]].", "[1.5 marks] AX = B with B = [[10], [8], [7]], so X = A⁻¹B = [[0], [−5], [−3]]."],
+    finalAnswer: "A⁻¹ = [[−3, 2, 2], [−2, 1, 1], [−4, 2, 3]]; x = 0, y = −5, z = −3",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2024-32b", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Adjoint and inverse", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "If A = [[−1, a, 2], [1, 2, x], [3, 1, 1]] and A⁻¹ = [[1, −1, 1], [−8, 7, −5], [b, y, 3]], find the value of (a + x) − (b + y).",
+    answer: "3",
+    solutionSteps: ["[1 mark] AA⁻¹ = I.", "[1.5 marks] Multiplying: [[−1 − 8a + 2b, 1 + 7a + 2y, 5 − 5a], [−15 + bx, 13 + xy, 3x − 9], [−5 + b, 4 + y, 1]] = I.", "[1 mark] −5 + b = 0 ⟹ b = 5 and 5 − 5a = 0 ⟹ a = 1.", "[1 mark] 4 + y = 0 ⟹ y = −4 and 3x − 9 = 0 ⟹ x = 3.", "[0.5 mark] (a + x) − (b + y) = (1 + 3) − (5 − 4) = 3."],
+    finalAnswer: "3",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2025-6", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Adjoint and inverse", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "If A is a square matrix of order 2 such that det (A) = 4, then det (4 adj A) is equal to :",
     options: ["16", "64", "256", "512"],

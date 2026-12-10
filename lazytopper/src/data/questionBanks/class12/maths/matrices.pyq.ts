@@ -4,10 +4,34 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2025, 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2024, 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_MATRICES_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2024-2", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Concept, notation, order, equality, types, zero/identity, transpose, symmetric and skew-symmetric", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "If a matrix has 36 elements, the number of possible orders it can have is :",
+    options: ["13", "3", "5", "9"],
+    answer: "9",
+    solutionSteps: ["[1 mark] The orders m × n with mn = 36 correspond to the divisors of 36: 1, 2, 3, 4, 6, 9, 12, 18, 36, i.e. 9 divisors, so 9 possible orders. Correct option: (d)."],
+    finalAnswer: "(d) 9",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2024-5", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Concept, notation, order, equality, types, zero/identity, transpose, symmetric and skew-symmetric", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If [[x + y, 2], [5, xy]] = [[6, 2], [5, 8]], then the value of (24/x + 24/y) is :",
+    options: ["7", "6", "8", "18"],
+    answer: "18",
+    solutionSteps: ["[1 mark] Equal matrices give x + y = 6 and xy = 8, so 24/x + 24/y = 24(x + y)/(xy) = 24 × 6/8 = 18. Correct option: (d)."],
+    finalAnswer: "(d) 18",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2024-18", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Addition, multiplication, scalar multiplication and simple properties", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If A and B are two non-zero square matrices of same order such that (A + B)² = A² + B², then :",
+    options: ["AB = O", "AB = −BA", "BA = O", "AB = BA"],
+    answer: "AB = −BA",
+    solutionSteps: ["[1 mark] (A + B)² = A² + AB + BA + B² = A² + B² ⟹ AB + BA = O ⟹ AB = −BA. Correct option: (b)."],
+    finalAnswer: "(b) AB = −BA",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2025-1", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Invertible matrices; uniqueness of inverse", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
     questionText: "If A = [[−1, 0, 0], [0, 1, 0], [0, 0, 1]], then A⁻¹ is",
     options: ["[[−1, 0, 0], [0, −1, 0], [0, 0, −1]]", "[[1, 0, 0], [0, −1, 0], [0, 0, −1]]", "[[−1, 0, 0], [0, −1, 0], [0, 0, 1]]", "[[−1, 0, 0], [0, 1, 0], [0, 0, 1]]"],

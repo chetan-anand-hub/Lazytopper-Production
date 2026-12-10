@@ -4,10 +4,41 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2025, 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2024, 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_VECTORS_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2024-7", classLevel: "12", subject: "Maths", topicKey: "c12-math-vectors", subtopic: "Scalar (dot) and vector (cross) products: definition, geometry, properties, applications", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Let θ be the angle between two unit vectors â and b̂ such that sin θ = 3/5. Then, â · b̂ is equal to :",
+    options: ["±3/5", "±3/4", "±4/5", "±4/3"],
+    answer: "±4/5",
+    solutionSteps: ["[1 mark] sin θ = 3/5 ⟹ cos θ = ±√(1 − 9/25) = ±4/5. For unit vectors, â · b̂ = cos θ = ±4/5. Correct option: (c)."],
+    finalAnswer: "(c) ±4/5",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2024-15", classLevel: "12", subject: "Maths", topicKey: "c12-math-vectors", subtopic: "Vectors and scalars, magnitude, direction cosines/ratios of a vector, types of vectors, position vector, components", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "The vector with terminal point A(2, −3, 5) and initial point B(3, −4, 7) is :",
+    options: ["î − ĵ + 2k̂", "î + ĵ + 2k̂", "−î − ĵ − 2k̂", "−î + ĵ − 2k̂"],
+    answer: "−î + ĵ − 2k̂",
+    solutionSteps: ["[1 mark] Vector = (terminal) − (initial) = (2 − 3)î + (−3 + 4)ĵ + (5 − 7)k̂ = −î + ĵ − 2k̂. Correct option: (d)."],
+    finalAnswer: "(d) −î + ĵ − 2k̂",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2024-24", classLevel: "12", subject: "Maths", topicKey: "c12-math-vectors", subtopic: "Scalar (dot) and vector (cross) products: definition, geometry, properties, applications", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If a⃗ and b⃗ are two non-zero vectors such that (a⃗ + b⃗) ⟂ a⃗ and (2a⃗ + b⃗) ⟂ b⃗, then prove that |b⃗| = √2 |a⃗|.",
+    answer: "|b⃗| = √2 |a⃗| (proved)",
+    solutionSteps: ["[0.5 mark] (a⃗ + b⃗) · a⃗ = 0 ⟹ |a⃗|² + b⃗ · a⃗ = 0 ... (1)", "[0.5 mark] (2a⃗ + b⃗) · b⃗ = 0 ⟹ 2 a⃗ · b⃗ + |b⃗|² = 0 ... (2)", "[0.5 mark] Using (1) in (2): 2(−|a⃗|²) + |b⃗|² = 0.", "[0.5 mark] |b⃗|² = 2|a⃗|², so |b⃗| = √2 |a⃗|."],
+    finalAnswer: "|b⃗| = √2 |a⃗| (proved)",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2024-25", classLevel: "12", subject: "Maths", topicKey: "c12-math-vectors", subtopic: "Scalar (dot) and vector (cross) products: definition, geometry, properties, applications", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "In the given figure, ABCD is a parallelogram. If AB⃗ = 2î − 4ĵ + 5k̂ and DB⃗ = 3î − 6ĵ + 2k̂, then find AD⃗ and hence find the area of parallelogram ABCD.",
+    answer: "AD⃗ = −î + 2ĵ + 3k̂; area = 11√5 square units",
+    solutionSteps: ["[0.5 mark] AD⃗ + DB⃗ = AB⃗, so AD⃗ = AB⃗ − DB⃗ = (2î − 4ĵ + 5k̂) − (3î − 6ĵ + 2k̂) = −î + 2ĵ + 3k̂.", "[1 mark] AD⃗ × AB⃗ = det[[î, ĵ, k̂], [−1, 2, 3], [2, −4, 5]] = 22î + 11ĵ.", "[0.5 mark] Area = |AD⃗ × AB⃗| = |22î + 11ĵ| = √605 = 11√5 square units."],
+    finalAnswer: "AD⃗ = −î + 2ĵ + 3k̂; area = 11√5 square units",
+    requiresDiagram: true, diagramDescription: "Parallelogram ABCD with A at top-left, B at top-right, C at bottom-right and D at bottom-left. Arrow marks on AB and on DA show direction, and the diagonal DB is drawn from D to B with an arrow. Vertices labelled A, B, C, D.",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2025-2", classLevel: "12", subject: "Maths", topicKey: "c12-math-vectors", subtopic: "Scalar (dot) and vector (cross) products: definition, geometry, properties, applications", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
     questionText: "If vector a⃗ = 3î + 2ĵ − k̂ and vector b⃗ = î − ĵ + k̂, then which of the following is correct ?",
     options: ["a⃗ ∥ b⃗", "a⃗ ⟂ b⃗", "|b⃗| > |a⃗|", "|a⃗| = |b⃗|"],

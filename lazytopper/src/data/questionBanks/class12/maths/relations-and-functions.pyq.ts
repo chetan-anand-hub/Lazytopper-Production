@@ -4,10 +4,32 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2025, 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2024, 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_RELATIONS_AND_FUNCTIONS_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2024-1", classLevel: "12", subject: "Maths", topicKey: "c12-math-relations-and-functions", subtopic: "One-one and onto functions", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "A function f : R₊ → R (where R₊ is the set of all non-negative real numbers) defined by f(x) = 4x + 3 is :",
+    options: ["one-one but not onto", "onto but not one-one", "both one-one and onto", "neither one-one nor onto"],
+    answer: "one-one but not onto",
+    solutionSteps: ["[1 mark] f(x1) = f(x2) ⟹ x1 = x2, so f is one-one. For x ≥ 0, f(x) = 4x + 3 ≥ 3, so values below 3 are never taken and f is not onto R. Correct option: (a)."],
+    finalAnswer: "(a) one-one but not onto",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2024-26a", classLevel: "12", subject: "Maths", topicKey: "c12-math-relations-and-functions", subtopic: "Types of relations: reflexive, symmetric, transitive, equivalence", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Analysing",
+    questionText: "A relation R on set A = {1, 2, 3, 4, 5} is defined as R = {(x, y) : |x² − y²| < 8}. Check whether the relation R is reflexive, symmetric and transitive.",
+    answer: "R is reflexive and symmetric but not transitive",
+    solutionSteps: ["[0.5 mark] Reflexive: |x² − x²| = 0 < 8 for all x ∈ A, so (x, x) ∈ R and R is reflexive.", "[1 mark] Symmetric: (x, y) ∈ R ⟹ |x² − y²| < 8 ⟹ |y² − x²| < 8 ⟹ (y, x) ∈ R, so R is symmetric.", "[1.5 marks] Transitive: (1, 2) ∈ R since |1 − 4| = 3 < 8, and (2, 3) ∈ R since |4 − 9| = 5 < 8. But |1² − 3²| = 8, which is not < 8, so (1, 3) ∉ R. Hence R is not transitive."],
+    finalAnswer: "R is reflexive and symmetric but not transitive",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2024-26b", classLevel: "12", subject: "Maths", topicKey: "c12-math-relations-and-functions", subtopic: "One-one and onto functions", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "A function f is defined from R → R as f(x) = ax + b, such that f(1) = 1 and f(2) = 3. Find function f(x). Hence, check whether function f(x) is one-one and onto or not.",
+    answer: "f(x) = 2x − 1; f is one-one and onto",
+    solutionSteps: ["[1 mark] a + b = 1 and 2a + b = 3 give a = 2, b = −1, so f(x) = 2x − 1.", "[1 mark] One-one: f(x1) = f(x2) ⟹ 2x1 − 1 = 2x2 − 1 ⟹ x1 = x2.", "[1 mark] Onto: for y ∈ R (codomain), x = (y + 1)/2 ∈ R and f((y + 1)/2) = y, so f is onto."],
+    finalAnswer: "f(x) = 2x − 1; f is one-one and onto",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2025-19", classLevel: "12", subject: "Maths", topicKey: "c12-math-relations-and-functions", subtopic: "One-one and onto functions", section: "A", marks: 1, format: "Assertion-Reasoning", difficulty: "Medium", bloomSkill: "Analysing",
     questionText: "Assertion (A) : Let Z be the set of integers. A function f : Z → Z defined as f(x) = 3x − 5, ∀x ∈ Z is a bijective. Reason (R) : A function is a bijective if it is both surjective and injective.",
     options: ["Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).", "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).", "Assertion (A) is true and Reason (R) is false.", "Assertion (A) is false and Reason (R) is true."],

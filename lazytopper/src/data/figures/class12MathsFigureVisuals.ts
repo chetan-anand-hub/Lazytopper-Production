@@ -10,6 +10,9 @@
 import type { VisualConcept } from "../visualConceptRegistry";
 
 export const CLASS12_MATHS_FIGURE_VISUALS: VisualConcept[] = [
+  { id: "maths-c12-vectors-fig-c12m-pyq-2024-25", title: "Source figure", chapter: "Vector Algebra", subject: "maths", filePath: "/figures/c12-maths/vectors/C12M-PYQ-2024-25.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2024-25" },
+  { id: "maths-c12-inverse-trigonometric-functions-fig-c12m-pyq-2024-38a", title: "Source figure", chapter: "Inverse Trigonometric Functions", subject: "maths", filePath: "/figures/c12-maths/inverse-trigonometric-functions/C12M-PYQ-2024-38a.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2024-38a" },
+  { id: "maths-c12-inverse-trigonometric-functions-fig-c12m-pyq-2024-38b", title: "Source figure", chapter: "Inverse Trigonometric Functions", subject: "maths", filePath: "/figures/c12-maths/inverse-trigonometric-functions/C12M-PYQ-2024-38b.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2024-38b" },
   { id: "maths-c12-application-of-integrals-fig-c12m-pyq-2025-17", title: "Source figure", chapter: "Application of Integrals", subject: "maths", filePath: "/figures/c12-maths/application-of-integrals/C12M-PYQ-2025-17.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2025-17" },
   { id: "maths-c12-inverse-trigonometric-functions-fig-c12m-pyq-2025-18", title: "Source figure", chapter: "Inverse Trigonometric Functions", subject: "maths", filePath: "/figures/c12-maths/inverse-trigonometric-functions/C12M-PYQ-2025-18.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2025-18" },
   { id: "maths-c12-linear-programming-fig-c12m-pyq-2026-17", title: "Source figure", chapter: "Linear Programming", subject: "maths", filePath: "/figures/c12-maths/linear-programming/C12M-PYQ-2026-17.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2026-17" },

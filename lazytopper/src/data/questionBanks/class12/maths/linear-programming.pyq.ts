@@ -4,10 +4,33 @@
 // NOTATION (C12-PYQ-BANK-1): plain Unicode like Class 10 rows. Fractions a/b, (…)/(…) when compound; matrices
 // [[r1c1, r1c2], [r2c1, r2c2]]; determinant det[[…]]; modulus |x|; definite integral ∫_{a}^{b} f(x) dx;
 // vectors î ĵ k̂ and a⃗ (combining arrow); e^x / e^(…) for exponentials.
-// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2025, 2026.
+// ncertRef is deliberately unset (not needed for PYQs; see PR body, P7). Years present: 2024, 2025, 2026.
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_LINEAR_PROGRAMMING_PYQ: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2024-10", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Remembering",
+    questionText: "A linear programming problem deals with the optimization of a/an",
+    options: ["logarithmic function", "linear function", "quadratic function", "exponential function"],
+    answer: "linear function",
+    solutionSteps: ["[1 mark] A linear programming problem optimises (maximises or minimises) a linear objective function subject to linear constraints. Correct option: (b)."],
+    finalAnswer: "(b) linear function",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2024-17", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "The number of corner points of the feasible region determined by the constraints x ≥ 0, y ≥ 0, x + y ≥ 4 is :",
+    options: ["0", "1", "2", "3"],
+    answer: "2",
+    solutionSteps: ["[1 mark] The feasible region lies on and above the line x + y = 4 in the first quadrant (unbounded). Its corner points are (4, 0) and (0, 4): 2 corner points. Correct option: (c)."],
+    finalAnswer: "(c) 2",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
+  { id: "C12M-PYQ-2024-30", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Solve the following linear programming problem graphically : Maximise z = 500x + 300y, subject to constraints x + 2y ≤ 12, 2x + y ≤ 12, 4x + 5y ≥ 20, x ≥ 0, y ≥ 0.",
+    answer: "Maximum z = 3200 at x = 4, y = 4",
+    solutionSteps: ["[1.5 marks] Graph the lines and shade the feasible region: a polygon with corner points A(0, 4), B(0, 6), C(4, 4), D(6, 0) and E(5, 0).", "[1 mark] Values of z: A(0, 4) → 1200; B(0, 6) → 1800; C(4, 4) → 3200; D(6, 0) → 3000; E(5, 0) → 2500.", "[0.5 mark] Maximum z = 3200 at x = 4, y = 4."],
+    finalAnswer: "Maximum z = 3200 at x = 4, y = 4",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1", questionProvenance: "transcribed",
+  },
   { id: "C12M-PYQ-2025-14", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "The corner points of the feasible region in graphical representation of a L.P.P. are (2, 72), (15, 20) and (40, 15). If Z = 18x + 9y be the objective function, then",
     options: ["Z is maximum at (2, 72), minimum at (15, 20)", "Z is maximum at (15, 20) minimum at (40, 15)", "Z is maximum at (40, 15), minimum at (15, 20)", "Z is maximum at (40, 15), minimum at (2, 72)"],
