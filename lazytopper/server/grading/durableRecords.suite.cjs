@@ -310,3 +310,17 @@ test('REVIEW B3 · a failing durable step never blocks the job\'s end or its cha
   i.release();
   await settle();
 });
+
+test('REVIEW N-c · a failure that never reached the durable step is NOT counted as durable_records.skipped_on_error', async () => {
+  const h = harness({ held: true });
+  await h.submit();
+  await settle();
+  // every transaction from here fails BEFORE it reads anything (not the durable step): the end is retried by nobody
+  const realTx = h.fs.db.runTransaction;
+  h.fs.db.runTransaction = async () => { throw new Error('contention'); };
+  h.release();
+  await settle();
+  assert.ok(h.events.includes('grading_jobs.done_failed'));
+  assert.ok(!h.events.includes('durable_records.skipped_on_error'));
+  h.fs.db.runTransaction = realTx;
+});

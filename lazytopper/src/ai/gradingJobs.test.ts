@@ -198,6 +198,32 @@ describe("§1/§8 — a 200 is today's answer, handled exactly as today", () => 
 /* ── §3/§4: 202 → poll → provisional rows → final ─────────────────────────── */
 
 describe("§3/§4 — a 202 polls; rows land provisional then final; done returns `final`", () => {
+  it("DURABLE-RESULTS-1 (review N-b): the record plan's key is stored with the job, so a reload's resume can claim its MI intake", async () => {
+    const store = memoryStore();
+    let stored: StoredGradingJob | null = null;
+    script = [
+      () => ({ status: 202, body: ACCEPTED }),
+      () => {
+        stored = store.value;
+        return { status: 200, body: { ok: true, jobId: JOB_ID, state: "done", total: 3, done: 3, model: "m", results: [row(0, true), row(1, true), row(2, true)], final: FINAL } };
+      },
+    ];
+    const recordPlan = { v: 1, key: "k".repeat(32), kind: "worksheet", code: "WS-M-RN-01" } as never;
+    await gradeWorksheet({ ...REQ, recordPlan }, { surface: "worksheet", job: { store, paperKey: "ws-1" } });
+    expect((stored as unknown as StoredGradingJob).planKey).toBe("k".repeat(32));
+    // without a plan nothing new is stored
+    requests = [];
+    script = [
+      () => ({ status: 202, body: ACCEPTED }),
+      () => {
+        stored = store.value;
+        return { status: 200, body: { ok: true, jobId: JOB_ID, state: "done", total: 3, done: 3, model: "m", results: [row(0, true), row(1, true), row(2, true)], final: FINAL } };
+      },
+    ];
+    await gradeWorksheet(REQ, { surface: "worksheet", job: { store, paperKey: "ws-1" } });
+    expect((stored as unknown as StoredGradingJob).planKey).toBeUndefined();
+  });
+
   it("polls the status endpoint, reports rows as they land, and returns the v2 body at done", async () => {
     const store = memoryStore();
     const seen: GradingJobProgress[] = [];

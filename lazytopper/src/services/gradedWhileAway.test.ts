@@ -103,6 +103,7 @@ import {
   awayNoticeLine,
   awayResultHref,
   getAwayNotices as getAwayNoticesFor,
+  resumedPlanKey,
   claimMiIntake,
   clearGradedWhileAway,
   noteGradeSaved,
@@ -397,5 +398,15 @@ describe("REVIEW B2 — notices and intake belong to ONE student", () => {
     expect(h.store.get(`sessionRecords/${UID}/records/FM-M-02`)?.miIntakeFed).toBe(0);
     expect(getAwayNoticesFor(UID)).toEqual([]);
     expect(getAwayNoticesFor("u-other")).toEqual([]);
+  });
+});
+
+describe("REVIEW N-b — a resumed page finds its plan key in the job store", () => {
+  it("only on a resume, only when the job was sent with a plan", () => {
+    const store = (planKey?: string) => ({ read: () => ({ v: 1, jobId: "j", idempotencyKey: "i", pollPath: "/api/grade-worksheet/jobs/j", total: 1, submittedAt: 1, paperKey: "p", ...(planKey ? { planKey } : {}) }), write: () => {}, clear: () => {} }) as never;
+    expect(resumedPlanKey({ store: store("k".repeat(32)), paperKey: "p", resumeOnly: true })).toBe("k".repeat(32));
+    expect(resumedPlanKey({ store: store("k".repeat(32)), paperKey: "p" })).toBeNull();
+    expect(resumedPlanKey({ store: store(), paperKey: "p", resumeOnly: true })).toBeNull();
+    expect(resumedPlanKey(undefined)).toBeNull();
   });
 });
