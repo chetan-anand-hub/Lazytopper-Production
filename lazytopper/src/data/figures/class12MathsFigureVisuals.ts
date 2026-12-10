@@ -228,6 +228,9 @@ export const CLASS12_MATHS_FIGURE_VISUALS: VisualConcept[] = [
   { id: "maths-c12-applications-of-derivatives-fig-c12m-pyq-2024-65-s-1-36b", title: "Source figure", chapter: "Application of Derivatives", subject: "maths", filePath: "/figures/c12-maths/applications-of-derivatives/C12M-PYQ-2024-65-S-1-36-case.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2024-65-S-1-36b" },
   { id: "maths-c12-determinants-fig-c12m-pyq-2024-65-s-1-38", title: "Source figure", chapter: "Determinants", subject: "maths", filePath: "/figures/c12-maths/determinants/C12M-PYQ-2024-65-S-1-38-case.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2024-65-S-1-38" },
   // C12-BOARD-2024 figures end
+  { id: "maths-c12-linear-programming-fig-c12m-pyq-2026-65-2-1-17", title: "Source figure", chapter: "Linear Programming", subject: "maths", filePath: "/figures/c12-maths/linear-programming/2026-65-2-1-q17.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2026-65-2-1-17" },
+  { id: "maths-c12-application-of-integrals-fig-c12m-pyq-2026-65-2-1-37a", title: "Source figure", chapter: "Application of Integrals", subject: "maths", filePath: "/figures/c12-maths/application-of-integrals/2026-65-2-1-q37.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2026-65-2-1-37a" },
+  { id: "maths-c12-application-of-integrals-fig-c12m-pyq-2026-65-2-1-37b", title: "Source figure", chapter: "Application of Integrals", subject: "maths", filePath: "/figures/c12-maths/application-of-integrals/2026-65-2-1-q37.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2026-65-2-1-37b" },
 ];
 
 /** Class 12 counterpart of getFiguresForQuestion(): exact, id-keyed, never heuristic. */

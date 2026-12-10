@@ -3024,6 +3024,48 @@
         1540
       ],
       "sha256": "74bddbe83bb029b8f53e69afa36cb025bc2b66f8edfc733d5ca8d80943ad0756"
+    },
+    {
+      "rowId": "C12M-PYQ-2026-65-2-1-17",
+      "file": "/figures/c12-maths/linear-programming/2026-65-2-1-q17.webp",
+      "sourcePdf": "2026/question-papers/2414-1_65-2-1_Mathematics.pdf",
+      "page": 11,
+      "renderDpi": 200,
+      "cropBox": [
+        455,
+        316,
+        1122,
+        745
+      ],
+      "sha256": "ef2ad0b5ed663bc65f2053c1f018a807ed4329d2e2c07f20eb2f720a614dc514"
+    },
+    {
+      "rowId": "C12M-PYQ-2026-65-2-1-37a",
+      "file": "/figures/c12-maths/application-of-integrals/2026-65-2-1-q37.webp",
+      "sourcePdf": "2026/question-papers/2414-1_65-2-1_Mathematics.pdf",
+      "page": 21,
+      "renderDpi": 200,
+      "cropBox": [
+        255,
+        1642,
+        1405,
+        1924
+      ],
+      "sha256": "a5e997409c94eaddea296692b84cce626c7c2c19f80ad2875fa7f02557026f30"
+    },
+    {
+      "rowId": "C12M-PYQ-2026-65-2-1-37b",
+      "file": "/figures/c12-maths/application-of-integrals/2026-65-2-1-q37.webp",
+      "sourcePdf": "2026/question-papers/2414-1_65-2-1_Mathematics.pdf",
+      "page": 21,
+      "renderDpi": 200,
+      "cropBox": [
+        255,
+        1642,
+        1405,
+        1924
+      ],
+      "sha256": "a5e997409c94eaddea296692b84cce626c7c2c19f80ad2875fa7f02557026f30"
     }
   ]
 }
