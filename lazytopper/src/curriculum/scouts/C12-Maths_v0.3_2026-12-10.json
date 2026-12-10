@@ -1,0 +1,547 @@
+{
+ "meta": {
+  "title": "CBSE Class XII Mathematics (041) 2026-27 syllabus scout - LazyTopper",
+  "built": "2026-12-10",
+  "source": "Maths_SecP2_2026-27.pdf (sha256 5bf4105d...9572)",
+  "url": "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Maths_SecP2_2026-27.pdf",
+  "method": "Same vocabulary as Class 10 SYLLABUS-SCOUT-1: IN = named in the PDF content list; OUT = absence-based (not named in the chapter's full list; confidence high/medium/low); LIMIT = PDF restricts scope; AMBIGUOUS = owner to rule. No formative-only list exists for Class XII Maths (the only formative list in this PDF is Class XI, p6).",
+  "unitMarks": {
+   "I": 8,
+   "II": 10,
+   "III": 35,
+   "IV": 14,
+   "V": 5,
+   "VI": 8
+  },
+  "paperDesign": {
+   "page": 10,
+   "typology": {
+    "remember+understand": [
+     44,
+     55
+    ],
+    "apply": [
+     20,
+     25
+    ],
+    "analyse+evaluate+create": [
+     16,
+     20
+    ]
+   },
+   "note": "No chapter wise weightage (p10, note 1)"
+  },
+  "version": "0.3",
+  "supersedes": "v0.2 (2026-12-05). Changed: the two remaining AMBIGUOUS items resolved by owner ruling 10 Dec 2026 (inverse-trig simplification; area bounded by a curve and a line). No other change."
+ },
+ "chapters": [
+  {
+   "key": "c12-math-relations-and-functions",
+   "subject": "maths",
+   "unit": "I",
+   "page": 7,
+   "status": "BOARD",
+   "in": [
+    {
+     "item": "Types of relations: reflexive, symmetric, transitive, equivalence",
+     "page": 7,
+     "quote": "Types of relations: reflexive, symmetric, transitive and equivalence relations."
+    },
+    {
+     "item": "One-one and onto functions",
+     "page": 7,
+     "quote": "One to one and onto functions."
+    }
+   ],
+   "out": [
+    {
+     "item": "Composition of functions, invertible functions",
+     "page": 7,
+     "basis": "not named in the chapter's full content list on p7",
+     "confidence": "high"
+    },
+    {
+     "item": "Binary operations",
+     "page": 7,
+     "basis": "not named in the chapter's full content list on p7",
+     "confidence": "high"
+    }
+   ],
+   "formative": [],
+   "limits": [],
+   "ambiguous": [],
+   "resolved": []
+  },
+  {
+   "key": "c12-math-inverse-trigonometric-functions",
+   "subject": "maths",
+   "unit": "I",
+   "page": 7,
+   "status": "BOARD",
+   "in": [
+    {
+     "item": "Definition, range, domain, principal value branch",
+     "page": 7,
+     "quote": "Definition, range, domain, principal value branch."
+    },
+    {
+     "item": "Graphs of inverse trigonometric functions",
+     "page": 7,
+     "quote": "Graphs of inverse trigonometric functions."
+    }
+   ],
+   "out": [
+    {
+     "item": "Elementary properties of inverse trigonometric functions (identity-based simplification/proofs)",
+     "page": 7,
+     "basis": "not named in the chapter's full content list on p7",
+     "confidence": "high",
+     "corroboration": "CBSE deleted-portion list (Unit 2: \"Elementary properties of inverse trigonometric functions\"); NCERT rationalised list removes section 2.3 except Examples 4, 7, 8"
+    }
+   ],
+   "formative": [],
+   "limits": [],
+   "ambiguous": [],
+   "resolved": [
+    {
+     "item": "Simplification questions that need an identity (e.g. tan⁻¹ x + tan⁻¹ y)",
+     "page": 7,
+     "workingReading": "OUT, except simplifications that NCERT kept as Examples 4, 7, 8 of section 2.3 (principal-value reasoning). Pending: how often 2023-2026 papers set identity-based questions (PYQ tagging flag invtrig-identity).",
+     "ruling": "IN = principal values plus the simplifications NCERT kept (section 2.3 Examples 4, 7, 8 type: tan⁻¹/sin⁻¹ of a trig ratio, e.g. 2026 Q25a); identity/formula-based simplification and proofs OUT - owner ruling 10 Dec 2026."
+    }
+   ]
+  },
+  {
+   "key": "c12-math-matrices",
+   "subject": "maths",
+   "unit": "II",
+   "page": 7,
+   "status": "BOARD",
+   "in": [
+    {
+     "item": "Concept, notation, order, equality, types, zero/identity, transpose, symmetric and skew-symmetric",
+     "page": 7,
+     "quote": "types of matrices, zero and identity matrix, transpose of a matrix, symmetric and skew symmetric matrices"
+    },
+    {
+     "item": "Addition, multiplication, scalar multiplication and simple properties",
+     "page": 7,
+     "quote": "Operations on matrices: Addition and multiplication and multiplication with a scalar."
+    },
+    {
+     "item": "Invertible matrices; uniqueness of inverse",
+     "page": 7,
+     "quote": "Invertible matrices and proof of the uniqueness of inverse, if it exists"
+    }
+   ],
+   "out": [
+    {
+     "item": "Elementary row/column operations; inverse by elementary operations",
+     "page": 7,
+     "basis": "not named in the chapter's full content list on p7",
+     "confidence": "high"
+    }
+   ],
+   "formative": [],
+   "limits": [
+    {
+     "rule": "Non-commutativity / zero-product examples restricted to square matrices of order 2",
+     "page": 7,
+     "quote": "(restrict to square matrices of order 2)"
+    },
+    {
+     "rule": "Real entries only",
+     "page": 7,
+     "quote": "(Here all matrices will have real entries)"
+    }
+   ],
+   "ambiguous": [],
+   "resolved": []
+  },
+  {
+   "key": "c12-math-determinants",
+   "subject": "maths",
+   "unit": "II",
+   "page": 7,
+   "status": "BOARD",
+   "in": [
+    {
+     "item": "Determinant up to 3x3, minors, cofactors",
+     "page": 7,
+     "quote": "Determinant of a square matrix (up to 3 x 3 matrices), minors, co-factors"
+    },
+    {
+     "item": "Area of a triangle using determinants",
+     "page": 7,
+     "quote": "applications of determinants in finding the area of a triangle"
+    },
+    {
+     "item": "Adjoint and inverse",
+     "page": 7,
+     "quote": "Adjoint and inverse of a square matrix."
+    },
+    {
+     "item": "Consistency of systems; solving 2- or 3-variable systems with unique solution by inverse",
+     "page": 7,
+     "quote": "solving system of linear equations in two or three variables (having unique solution) using inverse of a matrix"
+    }
+   ],
+   "out": [
+    {
+     "item": "Properties of determinants (as a topic for proofs/expansion tricks)",
+     "page": 7,
+     "basis": "not named in the chapter's full content list on p7",
+     "confidence": "high"
+    }
+   ],
+   "formative": [],
+   "limits": [
+    {
+     "rule": "Only systems with a UNIQUE solution are solved",
+     "page": 7,
+     "quote": "(having unique solution)"
+    }
+   ],
+   "ambiguous": [],
+   "resolved": [
+    {
+     "item": "Properties of determinants used inside an evaluation",
+     "page": 7,
+     "workingReading": "Not listed; owner to rule whether property-based evaluation questions are IN",
+     "ruling": "OUT - owner ruling 5 Dec 2026: property-based evaluation questions are not in the Class 12 bank."
+    }
+   ]
+  },
+  {
+   "key": "c12-math-continuity-and-differentiability",
+   "subject": "maths",
+   "unit": "III",
+   "page": 8,
+   "status": "BOARD",
+   "in": [
+    {
+     "item": "Continuity, differentiability, chain rule, composite functions",
+     "page": 8,
+     "quote": "Continuity and differentiability, chain rule, derivative of composite functions"
+    },
+    {
+     "item": "Derivatives of sin⁻¹ x, cos⁻¹ x, tan⁻¹ x; implicit functions",
+     "page": 8,
+     "quote": "derivatives of inverse trigonometric functions like sin⁻¹ x, cos⁻¹ x and tan⁻¹ x, derivative of implicit functions"
+    },
+    {
+     "item": "Exponential/log functions, logarithmic differentiation, parametric forms, second-order derivatives",
+     "page": 8,
+     "quote": "Logarithmic differentiation, derivative of functions expressed in parametric forms. Second order derivatives."
+    }
+   ],
+   "out": [
+    {
+     "item": "Rolle's theorem and Mean Value Theorem",
+     "page": 8,
+     "basis": "not named in the chapter's full content list on p8",
+     "confidence": "high"
+    }
+   ],
+   "formative": [],
+   "limits": [],
+   "ambiguous": [],
+   "resolved": []
+  },
+  {
+   "key": "c12-math-applications-of-derivatives",
+   "subject": "maths",
+   "unit": "III",
+   "page": 8,
+   "status": "BOARD",
+   "in": [
+    {
+     "item": "Rate of change of quantities",
+     "page": 8,
+     "quote": "rate of change of quantities"
+    },
+    {
+     "item": "Increasing/decreasing functions",
+     "page": 8,
+     "quote": "increasing/decreasing functions"
+    },
+    {
+     "item": "Maxima and minima (first and second derivative tests), real-life problems",
+     "page": 8,
+     "quote": "maxima and minima (first derivative test motivated geometrically and second derivative test given as a provable tool)"
+    }
+   ],
+   "out": [
+    {
+     "item": "Tangents and normals",
+     "page": 8,
+     "basis": "not named in the chapter's full content list on p8",
+     "confidence": "high"
+    },
+    {
+     "item": "Approximations / differentials",
+     "page": 8,
+     "basis": "not named in the chapter's full content list on p8",
+     "confidence": "high"
+    }
+   ],
+   "formative": [],
+   "limits": [],
+   "ambiguous": [],
+   "resolved": []
+  },
+  {
+   "key": "c12-math-integrals",
+   "subject": "maths",
+   "unit": "III",
+   "page": 8,
+   "status": "BOARD",
+   "in": [
+    {
+     "item": "Integration by substitution, partial fractions, by parts",
+     "page": 8,
+     "quote": "Integration of a variety of functions by substitution, by partial fractions and by parts"
+    },
+    {
+     "item": "The listed standard forms (x^2±a^2, sqrt forms, ax^2+bx+c, (px+q)/... , sqrt(a^2±x^2) ...)",
+     "page": 8,
+     "quote": "Evaluation of simple integrals of the following types and problems based on them."
+    },
+    {
+     "item": "Fundamental Theorem of Calculus (without proof); properties and evaluation of definite integrals",
+     "page": 8,
+     "quote": "Fundamental Theorem of Calculus (without proof). Basic properties of definite integrals and evaluation of definite integrals."
+    }
+   ],
+   "out": [
+    {
+     "item": "Definite integral as the limit of a sum",
+     "page": 8,
+     "basis": "not named in the chapter's full content list on p8",
+     "confidence": "high"
+    }
+   ],
+   "formative": [],
+   "limits": [],
+   "ambiguous": [],
+   "resolved": []
+  },
+  {
+   "key": "c12-math-application-of-integrals",
+   "subject": "maths",
+   "unit": "III",
+   "page": 8,
+   "status": "BOARD",
+   "in": [
+    {
+     "item": "Area under simple curves: lines, circles, parabolas, ellipses (standard form)",
+     "page": 8,
+     "quote": "Applications in finding the area under simple curves, especially lines, circles/ parabolas/ellipses (in standard form only)"
+    }
+   ],
+   "out": [
+    {
+     "item": "Area between two curves",
+     "page": 8,
+     "basis": "not named in the chapter's full content list on p8",
+     "confidence": "medium"
+    }
+   ],
+   "formative": [],
+   "limits": [
+    {
+     "rule": "Conics in standard form only",
+     "page": 8,
+     "quote": "(in standard form only)"
+    }
+   ],
+   "ambiguous": [],
+   "resolved": [
+    {
+     "item": "Area of a region bounded by a curve and a line (e.g. parabola and line)",
+     "page": 8,
+     "workingReading": "Owner leaning (5 Dec): IN when one boundary is a line. CONFLICT: NCERT rationalised list deletes 8.2.1 \"Area of the Region Bounded by a Curve and a Line\" and 8.3 \"Area between Two Curves\"; CBSE 2026-27 text says only \"area under simple curves, especially lines\". Decide on PYQ evidence (flag area-curve-line, 2023-2026).",
+     "ruling": "OUT - owner ruling 10 Dec 2026. Bank covers only area under ONE curve with the x-axis (or y-axis) and vertical/horizontal lines x=a, x=b, including the whole circle/ellipse in standard form. Curve + slanted line and area between two curves are OUT (PYQ evidence: only 2023 set a curve+line question; none 2024-2026)."
+    }
+   ]
+  },
+  {
+   "key": "c12-math-differential-equations",
+   "subject": "maths",
+   "unit": "III",
+   "page": 8,
+   "status": "BOARD",
+   "in": [
+    {
+     "item": "Definition, order and degree, general and particular solutions",
+     "page": 8,
+     "quote": "Definition, order and degree, general and particular solutions of a differential equation."
+    },
+    {
+     "item": "Variables separable; homogeneous first order first degree",
+     "page": 8,
+     "quote": "Solution of differential equations by method of separation of variables, solutions of homogeneous differential equations of first order and first degree."
+    },
+    {
+     "item": "Linear DEs dy/dx + py = q and dx/dy + px = q",
+     "page": 8,
+     "quote": "Solutions of linear differential equation of the type"
+    }
+   ],
+   "out": [
+    {
+     "item": "Formation of differential equations (eliminating arbitrary constants)",
+     "page": 8,
+     "basis": "not named in the chapter's full content list on p8",
+     "confidence": "high"
+    }
+   ],
+   "formative": [],
+   "limits": [],
+   "ambiguous": [],
+   "resolved": []
+  },
+  {
+   "key": "c12-math-vectors",
+   "subject": "maths",
+   "unit": "IV",
+   "page": 9,
+   "status": "BOARD",
+   "in": [
+    {
+     "item": "Vectors and scalars, magnitude, direction cosines/ratios of a vector, types of vectors, position vector, components",
+     "page": 9,
+     "quote": "Vectors and scalars, magnitude and direction of a vector. Direction cosines and direction ratios of a vector."
+    },
+    {
+     "item": "Addition, scalar multiple, section formula (position vector dividing a segment)",
+     "page": 9,
+     "quote": "position vector of a point dividing a line segment in a given ratio"
+    },
+    {
+     "item": "Scalar (dot) and vector (cross) products: definition, geometry, properties, applications",
+     "page": 9,
+     "quote": "properties and application of scalar (dot) product of vectors, vector (cross) product of vectors"
+    }
+   ],
+   "out": [
+    {
+     "item": "Scalar triple product; coplanarity",
+     "page": 9,
+     "basis": "not named in the chapter's full content list on p9",
+     "confidence": "high"
+    }
+   ],
+   "formative": [],
+   "limits": [],
+   "ambiguous": [],
+   "resolved": []
+  },
+  {
+   "key": "c12-math-three-dimensional-geometry",
+   "subject": "maths",
+   "unit": "IV",
+   "page": 9,
+   "status": "BOARD",
+   "in": [
+    {
+     "item": "Direction cosines/ratios of a line joining two points",
+     "page": 9,
+     "quote": "Direction cosines and direction ratios of a line joining two points."
+    },
+    {
+     "item": "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines",
+     "page": 9,
+     "quote": "Cartesian equation and vector equation of a line, skew lines, shortest distance between two lines. Angle between two lines."
+    }
+   ],
+   "out": [
+    {
+     "item": "Planes (equation, angle, distance of a point from a plane, line-plane)",
+     "page": 9,
+     "basis": "not named in the chapter's full content list on p9",
+     "confidence": "high"
+    },
+    {
+     "item": "Distance between parallel lines",
+     "page": 9,
+     "basis": "not named in the chapter's full content list on p9",
+     "confidence": "medium"
+    }
+   ],
+   "formative": [],
+   "limits": [],
+   "ambiguous": [],
+   "resolved": []
+  },
+  {
+   "key": "c12-math-linear-programming",
+   "subject": "maths",
+   "unit": "V",
+   "page": 9,
+   "status": "BOARD",
+   "in": [
+    {
+     "item": "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions",
+     "page": 9,
+     "quote": "graphical method of solution for problems in two variables, feasible and infeasible regions (bounded or unbounded)"
+    }
+   ],
+   "out": [
+    {
+     "item": "Different types of LPP as named categories (manufacturing/diet/transportation)",
+     "page": 9,
+     "basis": "not named in the chapter's full content list on p9",
+     "confidence": "low"
+    }
+   ],
+   "formative": [],
+   "limits": [
+    {
+     "rule": "Up to three non-trivial constraints",
+     "page": 9,
+     "quote": "(up to three non-trivial constraints)"
+    }
+   ],
+   "ambiguous": [],
+   "resolved": []
+  },
+  {
+   "key": "c12-math-probability",
+   "subject": "maths",
+   "unit": "VI",
+   "page": 9,
+   "status": "BOARD",
+   "in": [
+    {
+     "item": "Conditional probability, multiplication theorem, independent events",
+     "page": 9,
+     "quote": "Conditional probability, multiplication theorem on probability, independent events"
+    },
+    {
+     "item": "Total probability and Bayes' theorem",
+     "page": 9,
+     "quote": "total probability, Bayes' theorem."
+    }
+   ],
+   "out": [
+    {
+     "item": "Random variable, probability distribution, mean/variance of a random variable",
+     "page": 9,
+     "basis": "not named in the chapter's full content list on p9",
+     "confidence": "high"
+    },
+    {
+     "item": "Bernoulli trials and binomial distribution",
+     "page": 9,
+     "basis": "not named in the chapter's full content list on p9",
+     "confidence": "high"
+    }
+   ],
+   "formative": [],
+   "limits": [],
+   "ambiguous": [],
+   "resolved": []
+  }
+ ]
+}
