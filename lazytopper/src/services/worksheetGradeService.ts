@@ -199,8 +199,9 @@ function writeWorksheetRecord(
   /** REVIEW R1: the page's MI claim could not be made — the record and payload carry the intake "pending" for the next open. */
   keepPending: { key: string; mi: ServerMiIntake } | null = null,
 ): void {
-  writeSessionRecord(user, keepPending ? { ...record, miIntake: "pending", miIntakeKey: keepPending.key } : record);
-  noteFirstGraded(uid, record, "worksheet"); // MEASURE-1 B — observe only
+  const toWrite: typeof record = keepPending ? { ...record, miIntake: "pending", miIntakeKey: keepPending.key } : record;
+  writeSessionRecord(user, toWrite);
+  noteFirstGraded(uid, toWrite, "worksheet"); // MEASURE-1 B — observe only
   writeSessionPerQuestion(user, {
     ref: record.perQuestionRef,
     code,

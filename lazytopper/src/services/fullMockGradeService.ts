@@ -337,7 +337,8 @@ async function writeFullRecord(
   /** REVIEW R1: the page's MI claim could not be made — the record and payload carry the intake "pending" for the next open. */
   keepPending: { key: string; mi: ServerMiIntake } | null = null,
 ): Promise<{ code: string; record: SessionRecord }> {
-  const written = await writeSessionRecordResolved(user, keepPending ? { ...record, miIntake: "pending", miIntakeKey: keepPending.key } : record);
+  const toWrite: SessionRecord = keepPending ? { ...record, miIntake: "pending", miIntakeKey: keepPending.key } : record;
+  const written = await writeSessionRecordResolved(user, toWrite);
   noteFirstGraded(uid, written.record, "full_mock"); // MEASURE-1 B — observe only
   writeSessionPerQuestion(user, {
     ref: written.record.perQuestionRef,
