@@ -56,13 +56,14 @@ export function StandaloneRevealAnswerBlock({ block }: { block: ScorecardRevealA
   );
 }
 
-export default function RevealAnswerBlock({ block }: { block: ScorecardRevealAnswer }) {
+/** `nested` (MISSING-PAGE-1): drawn INSIDE the missing-page box — no box of its own, one calm block. */
+export default function RevealAnswerBlock({ block, nested = false }: { block: ScorecardRevealAnswer; nested?: boolean }) {
   // The question being confirmed (its index), or "all" for the paper-level choice.
   const [asking, setAsking] = useState<number | "all" | null>(null);
   const askingItem = asking === "all" ? null : block.items.find((it) => it.index === asking) ?? null;
   const allLabels = block.items.map((it) => it.label).join(", ");
   return (
-    <div className="lt-sc__nfna lt-sc__rv" data-testid="sc-reveal-answer">
+    <div className={nested ? "lt-sc__rv lt-sc__rv--nested" : "lt-sc__nfna lt-sc__rv"} data-testid="sc-reveal-answer">
       {block.items.length > 0 && (
         <>
           <b>Didn&rsquo;t answer {block.items.length === 1 ? "this question" : "some of these"}?</b> You can see the answer now — the

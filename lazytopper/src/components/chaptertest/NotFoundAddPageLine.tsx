@@ -1,21 +1,24 @@
 /**
- * LIVE-FIX-1 #5 (owner ruling 23 Nov 2026, 23:05 IST) - the result card's line on a Chapter Test / Full Mock whose questions were
- * not found on the uploaded pages: "Q12, Q15: Not attempted · 0 — not found on the pages you uploaded. If you answered these,
- * upload all your pages again, including the missing one." (or "…not marked yet." when the check was not counted - REVIEW S3)
- * with the page's upload step. Renders nothing when no answer was missing from the pages.
+ * MISSING-PAGE-1 (owner rulings A, 10 Dec 2026) — the Chapter Test / Full Mock result card's line for answers the grader could not
+ * find or read: "Q14, Q22 · No answer found on your pages" / "Q31 · Page too blurry to read" with ONE button, "Upload the missing /
+ * clearer page" (the page's one-page upload: only those questions are graded and merged into this paper). Replaces the LIVE-FIX-1 #5
+ * line ("… If you answered these, upload all your pages again, including the missing one" + "Upload all pages again").
+ * Renders nothing when nothing on the paper is missing or unreadable.
  */
 import type { WorksheetGradeResponse } from "../../ai/aiClient";
-import { NOT_FOUND_ADD_PAGE_ACTION, notFoundAddPageLine, notFoundLead, notFoundSummary } from "../../lib/notFoundNotAttempted";
+import { MISSING_PAGE_ACTION, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../../lib/missingPage";
 
 export default function NotFoundAddPageLine({ response, onAddPage }: { response: WorksheetGradeResponse | null | undefined; onAddPage?: () => void }) {
-  const sum = notFoundSummary(response?.results);
+  const sum = missingPageSummary(response);
   if (!sum) return null;
   return (
-    <p className="lt-ct__nfna" data-testid="ct-not-found-not-attempted" data-mode={sum.mode}>
-      <b>{notFoundLead(sum.mode, sum.qNumbers)}</b> {notFoundAddPageLine(sum.qNumbers.length)}.
+    <p className="lt-ct__nfna" data-testid="ct-missing-page">
+      {sum.notFound.length > 0 && <b data-testid="ct-missing-page-not-found">{notFoundBoxLine(sum.notFound)}</b>}
+      {sum.notFound.length > 0 && sum.unreadable.length > 0 && <br />}
+      {sum.unreadable.length > 0 && <b data-testid="ct-missing-page-unreadable">{unreadableBoxLine(sum.unreadable)}</b>}
       {onAddPage && (
         <button type="button" className="lt-ct__nfna-btn" data-testid="ct-add-page" onClick={onAddPage}>
-          {NOT_FOUND_ADD_PAGE_ACTION}
+          {MISSING_PAGE_ACTION}
         </button>
       )}
     </p>

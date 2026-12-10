@@ -48,6 +48,8 @@ import { REVEAL_FAILED_COPY } from "../lib/revealAnswerCopy";
 import { recordRevealOnServer } from "./revealAnswerClient";
 import type { RevealOutcome } from "./chapterTestGradeService";
 import { adoptBankMark } from "./markOnPhoto";
+import { mergeMissingPageReply } from "../lib/missingPage";
+import type { MissingPageOutcome } from "./chapterTestGradeService";
 import {
   buildFullMockSessionRecord,
   writeSessionRecordResolved,
@@ -413,6 +415,62 @@ export async function markFullMockQuestion(args: {
     console.warn("[fullMockGradeService] marked record write failed", error);
   }
   return { kind: "marked", response: merged, ...(savedCode ? { savedCode } : {}), ...(savedRecord ? { record: savedRecord } : {}) };
+}
+
+/**
+ * MISSING-PAGE-1 (owner rulings A) — "Upload the missing / clearer page" on a Full Mock result (Test Series full-length papers
+ * included): the Full Mock twin of chapterTestGradeService.gradeChapterTestMissingPage — only the listed questions, from the one
+ * page, under the paper's own id and pass (a series paper spends one of its checks, like any check of it); merged, MI once on the
+ * stable ids, re-saved through the same seam (the sitting's focus aggregates kept on the record).
+ */
+export async function gradeFullMockMissingPage(args: {
+  user: AuthUser | null | undefined;
+  paper: PersistedWorksheet;
+  code: string;
+  subject: SessionSubject;
+  response: WorksheetGradeResponse;
+  indexes: number[];
+  image: { imageBase64: string; imageMimeType: string };
+  focus?: SessionFocusAggregates;
+}): Promise<MissingPageOutcome> {
+  const { user, paper, subject, response, indexes, image, focus } = args;
+  const listed = indexes.flatMap((i) => {
+    const row = response.results[i];
+    const q = row ? paper.questions.find((x) => x.qNumber === row.qNumber) : undefined;
+    return q ? [q] : [];
+  });
+  if (listed.length === 0) return { kind: "unread" };
+  const reply = await gradeWorksheet(
+    { worksheetId: paper.worksheetId, subject: paper.subject, questions: listed.map(chapterTestQuestionInput), imageBase64: image.imageBase64, imageMimeType: image.imageMimeType },
+    { surface: "full-mock", paperKey: paper.worksheetId },
+  );
+  const { response: merged, changed } = mergeMissingPageReply(response, indexes, reply);
+  if (changed.length === 0) return { kind: "unread" };
+  saveWorksheetGrade(paper.worksheetId, merged);
+  for (const i of changed) {
+    try {
+      // eslint-disable-next-line no-await-in-loop
+      await recordFullMockQuestion(user, paper.worksheetId, paper.questions.find((x) => x.qNumber === merged.results[i].qNumber), merged.results[i]);
+    } catch (e) {
+      console.warn("[fullMockGradeService] MI record for a missing-page answer failed (grade preserved)", e);
+    }
+  }
+  let savedCode: string | undefined;
+  let savedRecord: SessionRecord | undefined;
+  try {
+    const uid = user?.uid;
+    if (uid && !user?.isLocalSession) {
+      const code = currentCodeForPaper(user, paper.worksheetId, "full-mock", args.code);
+      const record = buildFullMockSessionRecord({ paper, code, subject, response: merged, uid, focus });
+      savedRecord = record;
+      const written = await writeFullRecord(user, uid, record, paper.worksheetId, merged);
+      savedCode = written.code;
+      savedRecord = written.record;
+    }
+  } catch (error) {
+    console.warn("[fullMockGradeService] missing-page record write failed", error);
+  }
+  return { kind: "merged", response: merged, changed, ...(savedCode ? { savedCode } : {}), ...(savedRecord ? { record: savedRecord } : {}) };
 }
 
 /**

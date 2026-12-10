@@ -31,7 +31,7 @@ export function isAnswerBox(crop: CropFraction | undefined): boolean {
 
 export const MARK_ON_PHOTO_NEED_BOX = "Drag the corners so the box holds just this answer, then tap “Use this part”.";
 
-const CSS = `
+export const MARK_ON_PHOTO_CSS = `
 .lt-mop-btn { margin-top: 10px; background: none; border: 1px solid hsl(152, 55%, 32%); color: hsl(152, 60%, 26%);
   border-radius: 8px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
 .lt-mop-btn:disabled { opacity: 0.6; cursor: default; }
@@ -57,7 +57,7 @@ const CSS = `
 export function MarkOnPhotoButton({ label, onClick, disabled }: { label: string; onClick: () => void; disabled?: boolean }) {
   return (
     <>
-      <style>{CSS}</style>
+      <style>{MARK_ON_PHOTO_CSS}</style>
       <button
         type="button"
         className="lt-mop-btn"
@@ -154,7 +154,7 @@ export function MarkOnPhotoDialog({
   const shownError = localError || error;
   return (
     <div className={onTop ? "lt-mop-back lt-mop-back--top" : "lt-mop-back"} role="dialog" aria-modal="true" aria-label={`${MARK_ON_PHOTO_ACTION} — ${label}`} data-testid="mark-on-photo-dialog">
-      <style>{CSS}</style>
+      <style>{MARK_ON_PHOTO_CSS}</style>
       <div className="lt-mop-card">
         {notice}
         {photo ? (

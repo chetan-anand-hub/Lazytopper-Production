@@ -37,6 +37,7 @@ import { formatScoreNumber } from "./scoreNumber";
 import { NOT_FOUND_ADD_PAGE_ACTION } from "../../lib/notFoundNotAttempted";
 import { MARK_ON_PHOTO_ACTION } from "../../services/markOnPhoto";
 import RevealAnswerBlock from "./RevealAnswerBlock";
+import MissingPageBox from "./MissingPageBox";
 import { useDetailLock, type DetailLimitKey } from "./useDetailLock";
 import type {
   ScorecardAllPending,
@@ -787,7 +788,7 @@ export default function ResultsScorecard({ variant, onClose, belowScore, hideSha
                 );
                 return (
                   <>
-                    {notFound > 0 && variant.notFoundNotAttempted?.mode !== "not-marked" && (
+                    {notFound > 0 && !variant.missingPage && variant.notFoundNotAttempted?.mode !== "not-marked" && (
                       <div className="lt-sc__pend" data-grade-state="not-found">
                         <b>
                           {notFound} question{notFound === 1 ? "" : "s"} not answered on your pages
@@ -795,7 +796,7 @@ export default function ResultsScorecard({ variant, onClose, belowScore, hideSha
                         {unread > 0 ? "." : <> — if you did answer {notFound === 1 ? "it" : "them"}, add that page to complete your score. {worth}</>}
                       </div>
                     )}
-                    {unread > 0 && (
+                    {unread > 0 && !variant.missingPage && (
                       <div className="lt-sc__pend">
                         <b>
                           {unread} question{unread === 1 ? "" : "s"} couldn’t be read
@@ -811,7 +812,8 @@ export default function ResultsScorecard({ variant, onClose, belowScore, hideSha
                     {/* Controller ruling — every other question that was not graded is named too,
                         with its honest state (unreadable answer, unread option). */}
                     {(variant.pending.items ?? [])
-                      .filter((it) => it.state !== "answer-mismatch")
+                      // MISSING-PAGE-1: an unreadable / unread-option question is named in the box below, not twice.
+                      .filter((it) => it.state !== "answer-mismatch" && !(variant.missingPage && (it.state === "could-not-read" || it.state === "unread-option")))
                       .map((it) => (
                         <div key={`${it.label}-${it.state}`} className="lt-sc__pend lt-sc__pend--item" data-grade-state={it.state}>
                           <b>{it.label}:</b> {it.copy || (it.state === "unread-option" ? UNREAD_OPTION_COPY : COULD_NOT_READ_COPY)}
@@ -821,9 +823,19 @@ export default function ResultsScorecard({ variant, onClose, belowScore, hideSha
                 );
               })()}
 
+              {/* MISSING-PAGE-1 (owner rulings A, 10 Dec 2026) - EVERY grading surface: the questions with no answer found / a page too
+                  blurry, ONE button to upload just that page; "Mark it on your photo" and the reveal sit inside it (one calm block). */}
+              {variant.missingPage && (
+                <MissingPageBox
+                  box={variant.missingPage}
+                  markOnPhoto={variant.markOnPhoto ?? null}
+                  reveal={variant.revealAnswer && !detailLocked ? variant.revealAnswer : null}
+                />
+              )}
+
               {/* LIVE-FIX-1 #5 (owner ruling 23 Nov 2026, 23:05 IST) - Chapter Test / Full Mock: questions NOT FOUND on the uploaded
                   pages count "Not attempted · 0" (in the score, never a mistake), with ONE helper line and the existing re-upload step. */}
-              {variant.notFoundNotAttempted && variant.notFoundNotAttempted.questions.length > 0 && (
+              {!variant.missingPage && variant.notFoundNotAttempted && variant.notFoundNotAttempted.questions.length > 0 && (
                 <div className="lt-sc__nfna" data-testid="sc-not-found-not-attempted">
                   <b>{variant.notFoundNotAttempted.lead}</b> {variant.notFoundNotAttempted.line}.
                   {variant.notFoundNotAttempted.onAddPage && (
@@ -835,7 +847,7 @@ export default function ResultsScorecard({ variant, onClose, belowScore, hideSha
               )}
 
               {/* MARK-ON-PHOTO-2 - Chapter Test / Full Mock / Worksheet: point to an answer on the photo; only that question is marked. */}
-              {variant.markOnPhoto && variant.markOnPhoto.items.length > 0 && (
+              {!variant.missingPage && variant.markOnPhoto && variant.markOnPhoto.items.length > 0 && (
                 <div className="lt-sc__nfna lt-sc__mop" data-testid="sc-mark-on-photo">
                   <b>{MARK_ON_PHOTO_ACTION}</b> — point to your answer on the photo; only that question is marked.
                   <div className="lt-sc__mop-row">
@@ -858,7 +870,7 @@ export default function ResultsScorecard({ variant, onClose, belowScore, hideSha
 
               {/* REVEAL-ANSWER-1 (owner ruling 9 Dec 2026) - "I didn't answer this — show the answer" on the questions not marked
                   yet (asks first), and the answers already revealed. Held with the rest of the answer detail when it is locked. */}
-              {variant.revealAnswer && !detailLocked && (variant.revealAnswer.items.length > 0 || variant.revealAnswer.revealed.length > 0) && (
+              {!variant.missingPage && variant.revealAnswer && !detailLocked && (variant.revealAnswer.items.length > 0 || variant.revealAnswer.revealed.length > 0) && (
                 <RevealAnswerBlock block={variant.revealAnswer} />
               )}
 
@@ -1104,6 +1116,14 @@ const SC_CSS = `
 }
 .lt-sc__nfna-btn:hover { border-color: rgba(255, 255, 255, 0.6); }
 .lt-sc__mop-row { display: flex; flex-wrap: wrap; gap: 8px; }
+/* MISSING-PAGE-1 - the one box: its lines, the one button, and the quieter "or" rows inside it. */
+.lt-sc__mp-line { display: block; margin: 0 0 2px; color: #e3e9f1; font-weight: 600; }
+.lt-sc__mp-btn { border-color: hsl(152, 55%, 45%); background: hsl(152, 55%, 32%); }
+.lt-sc__mp-btn:hover { border-color: hsl(152, 55%, 60%); }
+.lt-sc__mp-btn:disabled { opacity: 0.6; cursor: default; }
+.lt-sc__mp-err { margin: 8px 0 0; color: #f6b3a8; }
+.lt-sc__mp-or { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.lt-sc__rv--nested { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
 .lt-sc__mop-btn { display: inline-block; min-width: 56px; }
 .lt-sc__mop-btn:disabled { opacity: 0.6; cursor: default; }
 /* REVEAL-ANSWER-1 - "I didn't answer this — show the answer": the confirm in place, and each revealed answer. */
