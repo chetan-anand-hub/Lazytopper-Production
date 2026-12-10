@@ -2978,6 +2978,9 @@ require('../grading/jobs.suite.cjs');
 // GRADE-SINGLE-JOB-1: a one-question Answer Checker check on /api/check-solution as a background job
 // (identity of the model request on both paths, charging once, replay, timeout re-split, drain, lanes).
 require('../grading/singleJobs.suite.cjs');
+// DURABLE-RESULTS-1: a job that ends saves the student's durable session record (done / interrupted), erasure-fenced,
+// RECORD-SAFE-1, charging unchanged, and the server's record builder stays pure.
+require('../grading/durableRecords.suite.cjs');
 
 /* ══════════════════════════════════════════════════════════════════════════════
    §MKT · MCQ-KEY-TRUST-1 — A KEY THE DETECT STEP GUESSED NEVER OVERRIDES THE GRADER
