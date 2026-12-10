@@ -85,6 +85,7 @@ import { C12_MATHS_PROBABILITY_BOARD } from "./probability.board";
 import { C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED } from "./differential-equations.authored";
 import { C12_MATHS_VECTORS_AUTHORED } from "./vectors.authored";
 import { C12_MATHS_THREE_D_GEOMETRY_AUTHORED } from "./three-dimensional-geometry.authored";
+import { C12_MATHS_LINEAR_PROGRAMMING_AUTHORED } from "./linear-programming.authored";
 // C12-NIGHT-SQP imports begin
 import { C12_MATHS_RELATIONS_AND_FUNCTIONS_SQP } from "./relations-and-functions.sqp";
 import { C12_MATHS_INVERSE_TRIG_SQP } from "./inverse-trigonometric-functions.sqp";
@@ -208,6 +209,7 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED,
   ...C12_MATHS_VECTORS_AUTHORED,
   ...C12_MATHS_THREE_D_GEOMETRY_AUTHORED,
+  ...C12_MATHS_LINEAR_PROGRAMMING_AUTHORED,
   // C12-NIGHT-NCERT-2 (ch 10-13)
   ...C12_MATHS_VECTORS_NCERT,
   ...C12_MATHS_THREE_DIMENSIONAL_GEOMETRY_NCERT,
