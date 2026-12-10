@@ -163,7 +163,20 @@ import { C12_MATHS_DETERMINANTS_BOARD2026 } from "./determinants.board2026";
 import { C12_MATHS_MATRICES_BOARD2026 } from "./matrices.board2026";
 import { C12_MATHS_INVERSE_TRIG_BOARD2026 } from "./inverse-trigonometric-functions.board2026";
 import { C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2026 } from "./relations-and-functions.board2026";
+// C12-BOARD-2024 imports begin
+import { C12_MATHS_PROBABILITY_BOARD2024 } from "./probability.board2024";
+import { C12_MATHS_THREE_D_GEOMETRY_BOARD2024 } from "./three-dimensional-geometry.board2024";
+import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2024 } from "./applications-of-derivatives.board2024";
+import { C12_MATHS_DETERMINANTS_BOARD2024 } from "./determinants.board2024";
+// C12-BOARD-2024 imports end
+
 export const class12MathsBank: CanonicalQuestion[] = [
+  // C12-BOARD-2024 spreads begin
+  ...C12_MATHS_PROBABILITY_BOARD2024,
+  ...C12_MATHS_THREE_D_GEOMETRY_BOARD2024,
+  ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2024,
+  ...C12_MATHS_DETERMINANTS_BOARD2024,
+  // C12-BOARD-2024 spreads end
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_PYQ,
   ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_PYQ,
   ...C12_MATHS_INVERSE_TRIG_PYQ,

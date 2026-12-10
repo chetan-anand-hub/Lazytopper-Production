@@ -1,6 +1,6 @@
 // Class 12 Maths — CBSE board-paper PYQs 2019, 2020 and 2024 compartment, chapter: Three Dimensional Geometry
 // C12-NIGHT-BOARD. Source: CBSE Class XII Mathematics (041) official question papers + marking schemes (cbseacademic.nic.in);
-// 2024 compartment papers (65/S/1-3) have no published marking scheme: solved and verified by LazyTopper (rows flagged in the PR).
+// 2024 compartment papers (65/S/1-3): first solved by LazyTopper (no marking scheme then); every 2024-65-S-* row re-checked against CBSE's official marking scheme on 11 Dec 2026 (answers, steps, mark split) in C12-BOARD-2024.
 // Old-pattern mapping: 6-mark long answers -> 5-mark Section D; 4-mark -> 3-mark Section C (steps merged to fit; no marks invented).
 // Notation as the existing 65/1/1 rows. ncertRef unset. pyqSet = first set (of those with a question paper) in which the question appears.
 
@@ -101,14 +101,14 @@ export const C12_MATHS_THREE_D_GEOMETRY_BOARD: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2024-65-S-1-25", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Find the angle between the lines (5 − x)/(−7) = (y + 2)/(−5) = z/1 and x/1 = y/2 = z/3.",
     answer: "π/2",
-    solutionSteps: ["[1 mark] The first line is (x − 5)/7 = (y + 2)/(−5) = z/1, so its direction ratios are (7, −5, 1); the second has (1, 2, 3).", "[1 mark] The dot product of the direction ratios is 7 − 10 + 3 = 0, so cos θ = 0 and θ = π/2."],
+    solutionSteps: ["[0.5 mark] The direction ratios of the two lines are (7, −5, 1) and (1, 2, 3).", "[1 mark] cos θ = (7·1 − 5·2 + 1·3)/(√(49 + 25 + 1) · √(1 + 4 + 9)).", "[0.5 mark] cos θ = 0, so θ = π/2."],
     finalAnswer: "π/2",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/1",
   },
   { id: "C12M-PYQ-2024-65-S-1-34a", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "D", marks: 5, format: "Long", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Find the shortest distance between the lines (x − 8)/3 = (y + 9)/(−16) = (z − 10)/7 and (x − 15)/3 = (y − 29)/8 = (z − 5)/(−5).",
     answer: "14 units",
-    solutionSteps: ["[1 mark] The lines pass through a⃗₁ = (8, −9, 10) and a⃗₂ = (15, 29, 5) with directions b⃗₁ = (3, −16, 7) and b⃗₂ = (3, 8, −5).", "[1 mark] b⃗₁ × b⃗₂ = (80 − 56)î − (−15 − 21)ĵ + (24 + 48)k̂ = 24î + 36ĵ + 72k̂.", "[1 mark] |b⃗₁ × b⃗₂| = √(576 + 1296 + 5184) = 84.", "[1 mark] a⃗₂ − a⃗₁ = 7î + 38ĵ − 5k̂, and (a⃗₂ − a⃗₁) · (b⃗₁ × b⃗₂) = 168 + 1368 − 360 = 1176.", "[1 mark] Shortest distance = |1176|/84 = 14 units."],
+    solutionSteps: ["[2 marks] The lines pass through a⃗₁ = 8î − 9ĵ + 10k̂ and a⃗₂ = 15î + 29ĵ + 5k̂ with directions b⃗₁ = 3î − 16ĵ + 7k̂ and b⃗₂ = 3î + 8ĵ − 5k̂.", "[2 marks] a⃗₂ − a⃗₁ = 7î + 38ĵ − 5k̂ and b⃗₁ × b⃗₂ = 24î + 36ĵ + 72k̂.", "[1 mark] Shortest distance = |(b⃗₁ × b⃗₂) · (a⃗₂ − a⃗₁)|/|b⃗₁ × b⃗₂| = 1176/84 = 14 units."],
     finalAnswer: "14 units",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/1",
   },
@@ -138,7 +138,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_BOARD: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2024-65-S-3-25", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Find the Cartesian equation of the line passing through the origin, perpendicular to the y-axis and making equal acute angles with the x and z axes.",
     answer: "x/1 = y/0 = z/1",
-    solutionSteps: ["[1 mark] Perpendicular to the y-axis gives m = 0. Equal acute angles with the x and z axes give l = n > 0, so l² + 0 + n² = 1 gives l = n = 1/√2.", "[1 mark] The direction ratios are 1, 0, 1, and the line through the origin is x/1 = y/0 = z/1."],
+    solutionSteps: ["[0.5 mark] Let the line make equal acute angles α with the x and z axes; it makes 90° with the y-axis.", "[1 mark] cos²α + cos²90° + cos²α = 1 gives cos α = 1/√2.", "[0.5 mark] The direction cosines are 1/√2, 0, 1/√2, so the line through the origin is x/1 = y/0 = z/1."],
     finalAnswer: "x/1 = y/0 = z/1",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/3",
   },
