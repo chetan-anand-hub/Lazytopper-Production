@@ -792,7 +792,7 @@ export default function ResultsScorecard({ variant, onClose, belowScore, hideSha
                         <b>
                           {notFound} question{notFound === 1 ? "" : "s"} not answered on your pages
                         </b>
-                        {unread > 0 ? "." : <> — if you did answer {notFound === 1 ? "it" : "them"}, add that page to complete your score. {worth}</>}
+                        {unread > 0 ? "." : <> — if you did answer {notFound === 1 ? "it" : "them"}, upload that page. {worth}</>}
                       </div>
                     )}
                     {unread > 0 && !variant.missingPage && (
@@ -836,7 +836,7 @@ export default function ResultsScorecard({ variant, onClose, belowScore, hideSha
                   that still carries only the old block (a host not wrapped by withMissingPage) shows the new box's lines, no button. */}
               {!variant.missingPage && variant.notFoundNotAttempted && variant.notFoundNotAttempted.questions.length > 0 && (
                 <MissingPageBox
-                  box={{ notFoundLine: `${variant.notFoundNotAttempted.questions.join(", ")} · No answer found on your pages`, unreadableLine: null }}
+                  box={{ notFoundLine: `${variant.notFoundNotAttempted.questions.join(", ")} · No answer found on your pages — ${variant.notFoundNotAttempted.mode === "not-attempted" ? "counted as Not attempted · 0." : "not marked yet."}`, unreadableLine: null, ...(variant.notFoundNotAttempted.mode === "not-attempted" ? { notFoundCounted: true } : {}) }}
                   markOnPhoto={null}
                   reveal={null}
                 />
@@ -1118,6 +1118,12 @@ const SC_CSS = `
 .lt-sc__mp-btn:hover { border-color: hsl(152, 55%, 60%); }
 .lt-sc__mp-btn:disabled { opacity: 0.6; cursor: default; }
 .lt-sc__mp-err { margin: 8px 0 0; color: #f6b3a8; }
+.lt-sc__mp-sec + .lt-sc__mp-sec { margin-top: 10px; }
+.lt-sc__mp-sub { display: block; margin: 4px 0 0; color: #c9d3e0; font-size: 13px; }
+.lt-sc__mp-sub .lt-sc__mp-btn { margin: 4px 4px 0 0; }
+.lt-sc__mp-more { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 13px; }
+.lt-sc__mp-more-h { display: block; margin-bottom: 4px; color: #9fb0c4; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.lt-sc__mp-more .lt-sc__mp-or, .lt-sc__mp-more .lt-sc__rv--nested { margin-top: 6px; padding-top: 0; border-top: 0; }
 .lt-sc__mp-or { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
 .lt-sc__rv--nested { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
 .lt-sc__mop-btn { display: inline-block; min-width: 56px; }

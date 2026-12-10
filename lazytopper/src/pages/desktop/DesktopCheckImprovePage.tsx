@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { isNotFoundNotAttempted, withNotFoundAsNotAttempted } from "../../lib/notFoundNotAttempted";
+import { isNotFoundNotAttempted } from "../../lib/notFoundNotAttempted";
 import { missingPageSummary, SINGLE_REUPLOAD_ACTION, SINGLE_REUPLOAD_LINE } from "../../lib/missingPage";
 import { flushSync } from "react-dom";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -130,10 +130,18 @@ import {
 import {
   deriveTopicSource,
   persistCheckImproveSession,
+  persistCiBuilt,
+  recordCiMiItem,
+  recordCiSingleMi,
   revealCheckImproveQuestion,
   singleCheckToWorksheetResponse,
   toSessionSubject,
 } from "../../services/checkImproveGradeService";
+// DURABLE-CI-1 — the Answer Checker's result, record and MI items built by the SAME pure builders the grading server uses.
+import { ciPaperRecord, ciPaperShown, ciSingleRecord, type CiMiItem } from "../../services/ciRecordBuilders";
+import { finalizeRecordPlan, interruptedBody, planIfFits, type CiPaperRecordPlan, type CiSingleRecordPlan, type ServerMiIntake } from "../../services/durableRecordPlan";
+import { contentPlanKey } from "../../services/contentPlanKey";
+import { durablePlanWanted, noteGradeSaved, noteGradeSent, pageMiIntake, resumedPlanKey } from "../../services/gradedWhileAway";
 import ResultsScorecard from "../../components/results/ResultsScorecard";
 import SubjectScopeNotice, { scopeSplit } from "../../components/checkimprove/SubjectScopeNotice";
 import { SUBJECTS_PHRASE } from "../../config/subjectScope";
@@ -199,7 +207,6 @@ import PaperMarksEditor, { isLockedObjective, LockedMarksNote, sendAsObjective }
 import { MarkOnPhotoButton, MarkOnPhotoDialog } from "../../components/checkimprove/MarkOnPhoto";
 import { isMarkableRow, mergeMarkedRow } from "../../services/markOnPhoto";
 import { isRevealedRow } from "../../lib/revealAnswerCopy";
-import { carryRevealedAnswers } from "../../lib/revealAnswer";
 import { isTrialLimitRefusal } from "../../components/limits/limitsCopy";
 import { finalMarksSummary } from "../../components/results/finalMarksSummary";
 import { showPackLine } from "../../components/limits/packLine";
@@ -239,7 +246,6 @@ import { limitFromAiRefusal, type LimitState } from "../../components/usage/fair
 import { readFairUseLimit } from "../../services/usageClient";
 // TRIAL-PAPER-1 - a trial paper graded only up to today's checks: the rest listed as
 // not graded, with an honest upgrade note.
-import { readTypeOf, sectionBasisOfRead, stampLens } from "../../components/results/sectionTypeLens";
 import TrialPaperNote from "../../components/usage/TrialPaperNote";
 import { trialPaperCut, trialPaperNoteCopy } from "../../components/usage/fairUseGate";
 import { ModelSolutionCard } from "../../components/results/ModelSolutionCard";
@@ -511,6 +517,8 @@ interface GradedContext {
 // existing check-improve records under the same subject+topic-token prefix,
 // cross-device) and frozen in `ciCode`, exactly like the CT/FM surfaces.
 
+// DURABLE-CI-1: a byte-for-byte copy lives in services/ciRecordBuilders.ts (the server's durable record uses it); the two are pinned
+// LOCK-STEP by ciRecordBuilders.test.ts, and this one stays here (the MI moat anchors its lines on this page).
 // Adapt one legible per-question grade into the CheckSolutionResponse shape the
 // MI front door consumes — the SAME shape single-question Check & Improve feeds
 // it, so routing + dedup behave identically (mirror of worksheetGradeService).
@@ -2767,6 +2775,66 @@ const DesktopCheckImprovePageInner: React.FC<{
       setCiName(nomen.name);
     }
 
+    // CI-READ-TOPICS-1 — reuse the chapters looked up at "Read the question" for this SAME question set (never for a different
+    // paper); otherwise look them up, as before.
+    const preTopics = !freeCallOpts && readTopicsRef.current && readTopicsRef.current.sig === questionSetSignature(detectedQuestions)
+      ? readTopicsRef.current.promise
+      : null;
+    const lookUpTopics = (): Promise<PerQuestionTopic[]> =>
+      preTopics
+        ? preTopics.catch(() => [] as PerQuestionTopic[])
+        : resolvePerQuestionGradeTopics(
+          questionsToGrade.map((q) => ({ questionNumber: q.questionNumber, questionText: q.questionText })),
+          CANONICAL_TOPIC_VOCAB,
+          freeCallOpts,
+        );
+    // DURABLE-CI-1 (owner ruling 10 Dec 2026: every graded result is saved to the account even if the tab closes). A signed-in
+    // background grade carries the RECORD PLAN, so the grading server saves this paper when the job ends — filed per question exactly
+    // as below. The per-question chapters are what the plan needs, so they are looked up BEFORE the grade is sent (the "Read the
+    // question" lookup is normally already done); the same chapters are then used on this page, so the two records agree.
+    const jobOpts = freeCallOpts
+      ? undefined
+      : { store: ciJobStore, paperKey: `ci:${sessionCode}`, ...(mode.resume ? { resumeOnly: true as const } : {}) };
+    const intakeKeyResumed = resumedPlanKey(jobOpts);
+    let planTopics: PerQuestionTopic[] | null = null;
+    let recordPlan: CiPaperRecordPlan | undefined;
+    const planEarlier = previousPaperRef.current && previousPaperRef.current.code === sessionCode && previousPaperRef.current.response.results.some((r) => isRevealedRow(r))
+      ? previousPaperRef.current.response
+      : null;
+    if (durablePlanWanted(user, jobOpts) && user?.uid && sessionCode) {
+      try {
+        planTopics = await lookUpTopics();
+      } catch {
+        planTopics = [];
+      }
+      try {
+        recordPlan = planIfFits<CiPaperRecordPlan>({
+          v: 1,
+          // the content decides the key: the same paper and photo sent again is the same request (a kept job resumes, never charged twice)
+          key: await contentPlanKey("ci-paper", [sessionCode, JSON.stringify(questionsToGrade.map((q) => [q.questionNumber, q.questionText, q.marks])), imageBase64 ?? ""]),
+          kind: "ci-paper",
+          code: sessionCode,
+          title: sessionTitle ?? `Answer Checker · ${sessionCode}`,
+          filing: { subject: confirmed.subject, topicName: confirmed.topicName, topicSlug: confirmed.topicSlug },
+          topicSource: deriveTopicSource(confirmed.topicSlug, topicTouched),
+          topics: planTopics.map((t) => ({ qNumber: t.qNumber, topicSlug: t.topicSlug, topicName: t.topicName, subject: t.subject })),
+          detected: detectedQuestions.map((d) => ({
+            questionNumber: d.questionNumber,
+            questionText: d.questionText,
+            ...(d.section != null ? { section: d.section } : {}),
+            ...(d.readMarksSource != null ? { readMarksSource: d.readMarksSource } : {}),
+            ...(d.marksSource != null ? { marksSource: d.marksSource } : {}),
+            ...(typeof d.objective === "boolean" ? { objective: d.objective } : {}),
+          })),
+          ...(planEarlier ? { earlier: { results: planEarlier.results } } : {}),
+        });
+      } catch {
+        recordPlan = undefined; // no plan: the page saves the record itself, exactly as before
+      }
+      if (recordPlan) noteGradeSent(user, { code: sessionCode, surface: "check-improve", title: recordPlan.title, subject: toSessionSubject(confirmed.subject) });
+    }
+    const intakeKey = recordPlan?.key ?? intakeKeyResumed;
+
     try {
       const response = await gradeWorksheet({
         worksheetId: `ci:${sessionCode}`,
@@ -2791,6 +2859,7 @@ const DesktopCheckImprovePageInner: React.FC<{
         })),
         imageBase64: imageBase64 ?? "",
         imageMimeType: imageMime,
+        ...(recordPlan ? { recordPlan } : {}),
       }, {
         ...(freeCallOpts ?? CI_GRADE_CALL),
         onStage: setGradeStage,
@@ -2840,22 +2909,10 @@ const DesktopCheckImprovePageInner: React.FC<{
       // enriches the response the record + payload + scorecard all consume, lighting up
       // the by-topic lens + counted "N topics" chip for a mixed paper. Best-effort: a
       // detect miss leaves that question's topic empty and NEVER blocks the shown grade.
+      // DURABLE-CI-1: with a record plan the chapters were looked up before the grade (the SAME ones the server files by).
+      let perQTopics: PerQuestionTopic[] = planTopics ?? [];
       try {
-        // CI-READ-TOPICS-1 — reuse the chapters looked up at "Read the question" for this SAME
-        // question set (never for a different paper); otherwise look them up now, as before.
-        const pre = !freeCallOpts && readTopicsRef.current && readTopicsRef.current.sig === questionSetSignature(detectedQuestions)
-          ? readTopicsRef.current.promise
-          : null;
-        const perQTopics = pre
-          ? await pre.catch(() => [] as PerQuestionTopic[])
-          : await resolvePerQuestionGradeTopics(
-            questionsToGrade.map((q) => ({
-              questionNumber: q.questionNumber,
-              questionText: q.questionText,
-            })),
-            CANONICAL_TOPIC_VOCAB,
-            freeCallOpts,
-          );
+        if (!planTopics) perQTopics = await lookUpTopics();
         const topicByQ = new Map(perQTopics.map((t) => [t.qNumber, t]));
         for (const r of response.results) {
           const t = topicByQ.get(r.qNumber);
@@ -2901,32 +2958,19 @@ const DesktopCheckImprovePageInner: React.FC<{
       // The stamp rides the saved response, so the restored card shows the same lens.
       // MISSING-PAGE-1 (owner ruling 10 Dec 2026, every surface): an answer not found on the pages is "Not attempted · 0" (in the
       // total, never a mistake, never MI); only an unreadable answer stays not graded.
-      const counted = withEffectiveCounts(withNotFoundAsNotAttempted(response));
-      const shownLens = stampLens(counted, (_r, i) => {
-        const d = detectedItemForResult(detectedQuestions, counted.results, i);
-        if (!d) return null;
-        return {
-          section: d.section ?? null,
-          // Only a section the read was SURE of is "read"; inferred, fallback and a student-edited mark
-          // (which hides the read's own source) all stay "check" (no per-question sectionSource yet).
-          sectionBasis: sectionBasisOfRead(d.readMarksSource ?? d.marksSource),
-          format: readTypeOf(d.objective),
-        };
-      });
-      // REVEAL-ANSWER-1 (coordinator ruling 10 Dec 2026): a question revealed on this paper comes back as the server's final 0 with no
-      // worked solution; the one stored on the earlier saved row of this paper (on screen before, else its saved copy) goes with it.
+      // DURABLE-CI-1: ONE composition for the page and the server (services/ciRecordBuilders.ciPaperShown): the chapters attached,
+      // not found counted "Not attempted · 0", one set of counts, the read's section / type lens, a revealed answer's stored solution.
       let earlier: WorksheetGradeResponse | null = previousPaperRef.current && previousPaperRef.current.code === ciCode ? previousPaperRef.current.response : null;
-      if (!earlier && user?.uid && !user.isLocalSession && ciCode && shownLens.results.some((r) => isRevealedRow(r))) {
+      if (!earlier && user?.uid && !user.isLocalSession && ciCode && response.results.some((r) => isRevealedRow(r))) {
         try {
           earlier = (await getSessionPerQuestion(user.uid, `ci:${ciCode}`))?.response ?? null;
         } catch {
           earlier = null;
         }
       }
-      const shown = carryRevealedAnswers(earlier, shownLens);
+      const shown = ciPaperShown({ raw: response, topics: perQTopics, detected: detectedQuestions, earlier });
       const paperMixed = isMixedPaper(shown.results);
       const paperFiling = { subject: confirmed.subject, topicName: confirmed.topicName, topicSlug: confirmed.topicSlug };
-      const mixLabel = ciPaperMixLabel(shown);
       setWsResult(shown);
       trackFunnelStep("check_graded");
       setStatus("ready");
@@ -2943,49 +2987,76 @@ const DesktopCheckImprovePageInner: React.FC<{
       // its real mix ("Maths + Science · 10 chapters") and fed to no single chapter's progress.
       const topicSource = paperMixed ? "mixed" : deriveTopicSource(confirmed.topicSlug, topicTouched);
       setCiTopicSource(topicSource);
-      // TUTOR-RETURN-SHEET-1 - the detected question texts ride the SAME payload write (additive field).
-      noteSessionQuestionTexts(
-        `ci:${sessionCode}`,
-        boundedQuestionTexts(shown.results.map((_, gi) => detectedTextForResult(detectedQuestions, shown.results, gi))),
-      );
-      const persistOutcome = persistCheckImproveSession({
-        user,
-        code: sessionCode,
-        title: mixLabel ? `${mixLabel} · ${sessionCode}` : sessionTitle ?? `Answer Checker · ${sessionCode}`,
-        subject: sessionSubject,
-        topicSlug: paperMixed ? "" : confirmed.topicSlug,
-        topicSource,
-        response: shown,
-        path: "multi", // MEASURE-1 B — analytics label only
-      });
-      setCiSaved(persistOutcome === "recorded");
-      if (persistOutcome === "recorded") void loadCiRecords();
-      setScorecardOpen(true);
+      // DURABLE-CI-1: the record, its payload (with the detected question texts) and the MI items — ciRecordBuilders.ciPaperRecord,
+      // the server's own builder for a paper graded while away.
+      const built = user?.uid && !user.isLocalSession
+        ? ciPaperRecord({
+          code: sessionCode,
+          title: sessionTitle ?? `Answer Checker · ${sessionCode}`,
+          filing: paperFiling,
+          topicSource: deriveTopicSource(confirmed.topicSlug, topicTouched),
+          shown,
+          detected: detectedQuestions,
+          uid: user.uid,
+        })
+        : null;
 
       // MI recording is DECOUPLED from the shown grade: a persistence failure must
       // NEVER wipe the graded result. The recording work runs in its OWN try/catch,
       // so a thrown recordMistake only downgrades the save status (grade preserved)
       // and never reaches the outer catch (reserved for genuine grade-call failures).
+      // DURABLE-CI-1 (review R1 of #2009): exactly ONE reader feeds MI. A grade sent with a plan (or resumed after a reload) CLAIMS
+      // first; won → the plan's items; error → nothing now, and the save below keeps the intake pending for the next app open.
+      let keepPending: { key: string; mi: ServerMiIntake } | null = null;
       try {
-        // MI parity with the worksheet loop: every LEGIBLE per-question grade feeds
-        // the SINGLE front door (recordMistake) + its score twin (recordAttempt) on a
-        // stable, session-scoped id. couldNotRead (pending) is skipped — never a 0,
-        // never a fabricated mistake.
         let anyRecorded = false;
-        // B5 — stable per-question ids, unique even when detected numbers repeat.
-        const questionIds = ciQuestionIds(sessionCode, shown.results);
-        // J2b (D30-2): rows recorded when the job was interrupted are not recorded twice.
-        const alreadyRecordedIdx = recordedIndicesOf(mode.continueFrom ?? null);
-        for (const [gi, g] of shown.results.entries()) {
-          if (alreadyRecordedIdx.has(gi)) continue;
-          // eslint-disable-next-line no-await-in-loop
-          if (await recordCiQuestion(g, gi, shown.results, questionIds, sessionCode, paperFiling, paperMixed)) anyRecorded = true;
-        }
-        setSaveStatus(anyRecorded ? "saved" : "no-user");
+        const intake = await pageMiIntake<CiMiItem>({
+          user,
+          code: sessionCode,
+          job: jobOpts,
+          key: intakeKey,
+          sentPlan: !!recordPlan,
+          items: (recordPlan || mode.resume) && built ? built.items : null,
+          feedOne: async (it) => {
+            if (await recordCiMiItem(user, sessionCode, it)) anyRecorded = true;
+          },
+          legacyFeed: async () => {
+            // MI parity with the worksheet loop: every LEGIBLE per-question grade feeds
+            // the SINGLE front door (recordMistake) + its score twin (recordAttempt) on a
+            // stable, session-scoped id. couldNotRead (pending) is skipped — never a 0,
+            // never a fabricated mistake.
+            // B5 — stable per-question ids, unique even when detected numbers repeat.
+            const questionIds = ciQuestionIds(sessionCode, shown.results);
+            // J2b (D30-2): rows recorded when the job was interrupted are not recorded twice.
+            const alreadyRecordedIdx = recordedIndicesOf(mode.continueFrom ?? null);
+            for (const [gi, g] of shown.results.entries()) {
+              if (alreadyRecordedIdx.has(gi)) continue;
+              // eslint-disable-next-line no-await-in-loop
+              if (await recordCiQuestion(g, gi, shown.results, questionIds, sessionCode, paperFiling, paperMixed)) anyRecorded = true;
+            }
+          },
+        });
+        if (intake.keepPending && built) keepPending = { key: intakeKey ?? recordPlan?.key ?? "", mi: { v: 1, surface: "check-improve", worksheetId: built.record.worksheetId, items: [], ci: built.items } };
+        setSaveStatus(anyRecorded || keepPending ? "saved" : "no-user");
       } catch (e) {
         console.warn("[check-improve] MI recording failed (grade preserved):", e);
         setSaveStatus("save-failed");
       }
+
+      const persistOutcome = built
+        ? persistCiBuilt({
+          user,
+          record: built.record,
+          payload: built.payload,
+          path: "multi", // MEASURE-1 B — analytics label only
+          gradeKey: intakeKey,
+          keepPending: keepPending && keepPending.key ? keepPending : null,
+        })
+        : "skipped-no-user";
+      noteGradeSaved(user, sessionCode);
+      setCiSaved(persistOutcome === "recorded");
+      if (persistOutcome === "recorded") void loadCiRecords();
+      setScorecardOpen(true);
     } catch (e) {
       // J2 §6: an interrupted background grade keeps its marked rows and offers the rest back.
       if (ciJob.captureInterrupted(e)) {
@@ -3004,11 +3075,24 @@ const DesktopCheckImprovePageInner: React.FC<{
           const mixed = isMixedPaper(allRows);
           try {
             let any = false;
-            for (const { index, row } of recordable) {
-              if (skip.has(index)) continue;
-              // eslint-disable-next-line no-await-in-loop
-              if (await recordCiQuestion(row, index, allRows, ids, code, filingBase, mixed)) any = true;
-            }
+            // DURABLE-CI-1: the server saved the interrupted paper too (its final rows): feed them only on a WON claim — the plan's
+            // own items (the server's list, same order); a grade the server did not record stays the page's alone (legacy loop).
+            const mi = recordPlan && user?.uid
+              ? finalizeRecordPlan(recordPlan, interruptedBody(`ci:${code}`, allRows.map(({ index: _i, final: _f, ...row }) => row as WorksheetQuestionGrade)), user.uid)?.mi.ci ?? null
+              : null;
+            await pageMiIntake<CiMiItem>({
+              user, code, job: jobOpts, key: intakeKey, sentPlan: !!recordPlan, items: mi,
+              feedOne: async (it) => {
+                if (await recordCiMiItem(user, code, it)) any = true;
+              },
+              legacyFeed: async () => {
+                for (const { index, row } of recordable) {
+                  if (skip.has(index)) continue;
+                  // eslint-disable-next-line no-await-in-loop
+                  if (await recordCiQuestion(row, index, allRows, ids, code, filingBase, mixed)) any = true;
+                }
+              },
+            });
             setSaveStatus(any ? "saved" : "no-user");
           } catch (recordErr) {
             console.warn("[check-improve] interrupted-row record failed:", recordErr);
@@ -3123,6 +3207,29 @@ const DesktopCheckImprovePageInner: React.FC<{
 
     const trimmedQuestion = singleQuestionText;
 
+    // The override log: detected vs confirmed, only when the student changed it (read before the grade: the plan carries it).
+    const overrideLog: DetectionOverrideLog | null =
+      detected &&
+      (detected.marks !== confirmed.marks ||
+        detected.subject !== confirmed.subject ||
+        detected.topicSlug !== confirmed.topicSlug)
+        ? {
+            detected: {
+              marks: detected.marks,
+              subject: detected.subject,
+              topicKey: detected.topicSlug,
+            },
+            confirmed: {
+              marks: confirmed.marks,
+              subject: confirmed.subject,
+              topicKey: confirmed.topicSlug,
+            },
+          }
+        : null;
+    const sessionSubject = toSessionSubject(confirmed.subject);
+    let sessionCode = ciCode;
+    let sessionTitle = ciName;
+
     try {
       // Detect-then-confirm: grade against the CONFIRMED (possibly corrected)
       // marks/subject/topic via the trusted-marks path (no re-detection at grade
@@ -3135,17 +3242,57 @@ const DesktopCheckImprovePageInner: React.FC<{
           ? { imageBase64, imageMimeType: imageMime }
           : { textAnswer: textAnswer.trim() };
 
-      const graded = await checkSolutionImage(buildSingleGradeRequest({
-        question: trimmedQuestion,
-        confirmed,
-        // GRADE-MARKS-1 (S1): a single objective read the student raised above 1 mark is graded as written.
-        firstDetected: detectedQuestions?.[0] && confirmed.marks > 1 && !sendAsObjective({ ...detectedQuestions[0], marks: confirmed.marks })
-          ? { ...detectedQuestions[0], objective: false }
-          : detectedQuestions?.[0],
-        freeCall: Boolean(freeCallOpts),
-        answerPart,
-      }), { ...(freeCallOpts ?? CI_SINGLE_GRADE_CALL), onStage: setGradeStage });
+      // DURABLE-CI-1 (owner ruling 10 Dec 2026): a signed-in check carries the RECORD PLAN, so the grading server saves it into the
+      // student's account when its background job ends, even if this page was closed. The plan needs the record's code BEFORE the
+      // grade, so a signed-in check mints it now (a check that is not graded still writes no record — the server's builder refuses
+      // it exactly as the page does). The key comes from the content: the same answer sent again resumes the kept job.
+      let singlePlan: CiSingleRecordPlan | undefined;
+      if (!freeCallOpts && user?.uid && !user.isLocalSession) {
+        try {
+          if (!sessionCode) {
+            const nomen = await ensureCheckImproveSessionCode(sessionSubject, confirmed.topicSlug, confirmed.topicName, user);
+            sessionCode = nomen.code;
+            sessionTitle = nomen.name;
+            setCiCode(nomen.code);
+            setCiName(nomen.name);
+          }
+          const answerContent = "imageBase64" in answerPart ? answerPart.imageBase64 : answerPart.textAnswer;
+          const plan: CiSingleRecordPlan = {
+            v: 1,
+            key: await contentPlanKey("ci-single", [sessionCode, trimmedQuestion, String(confirmed.marks), confirmed.subject, confirmed.topicSlug, answerContent ?? ""]),
+            kind: "ci-single",
+            code: sessionCode,
+            title: sessionTitle ?? `Answer Checker · ${sessionCode}`,
+            subject: confirmed.subject,
+            topicName: confirmed.topicName,
+            topicSlug: confirmed.topicSlug,
+            topicSource: deriveTopicSource(confirmed.topicSlug, topicTouched),
+            question: trimmedQuestion,
+            ...(confirmed.marksSource ? { marksSource: confirmed.marksSource } : {}),
+            detectionOverride: overrideLog,
+          };
+          singlePlan = planIfFits(plan);
+          if (singlePlan) noteGradeSent(user, { code: sessionCode, surface: "check-improve", title: singlePlan.title, subject: sessionSubject });
+        } catch {
+          singlePlan = undefined; // no plan: the page saves the record itself, exactly as before
+        }
+      }
+
+      const graded = await checkSolutionImage({
+        ...buildSingleGradeRequest({
+          question: trimmedQuestion,
+          confirmed,
+          // GRADE-MARKS-1 (S1): a single objective read the student raised above 1 mark is graded as written.
+          firstDetected: detectedQuestions?.[0] && confirmed.marks > 1 && !sendAsObjective({ ...detectedQuestions[0], marks: confirmed.marks })
+            ? { ...detectedQuestions[0], objective: false }
+            : detectedQuestions?.[0],
+          freeCall: Boolean(freeCallOpts),
+          answerPart,
+        }),
+        ...(singlePlan ? { recordPlan: singlePlan } : {}),
+      }, { ...(freeCallOpts ?? CI_SINGLE_GRADE_CALL), onStage: setGradeStage });
       if (!graded || graded.ok === false) {
+        if (singlePlan && sessionCode) noteGradeSaved(user, sessionCode); // nothing was graded: no "still being graded" notice
         setErrorMessage(
           graded?.error
             ? `Grading unavailable — ${graded.error}`
@@ -3154,26 +3301,6 @@ const DesktopCheckImprovePageInner: React.FC<{
         setStatus("error");
         return;
       }
-
-      // The override log: detected vs confirmed, only when the student changed it.
-      const overrideLog: DetectionOverrideLog | null =
-        detected &&
-        (detected.marks !== confirmed.marks ||
-          detected.subject !== confirmed.subject ||
-          detected.topicSlug !== confirmed.topicSlug)
-          ? {
-              detected: {
-                marks: detected.marks,
-                subject: detected.subject,
-                topicKey: detected.topicSlug,
-              },
-              confirmed: {
-                marks: confirmed.marks,
-                subject: confirmed.subject,
-                topicKey: confirmed.topicSlug,
-              },
-            }
-          : null;
 
       const ctx: GradedContext = {
         subject: confirmed.subject,
@@ -3190,9 +3317,6 @@ const DesktopCheckImprovePageInner: React.FC<{
       // so singles no longer vanish on close). NOTE (SCORECARD-MI-1): an illegible answer
       // can still come back ok:true with a 0 from today's single-question grader — the
       // honest "couldn't read" state arrives with GRADER-CORE-1 (GA-04).
-      const sessionSubject = toSessionSubject(confirmed.subject);
-      let sessionCode = ciCode;
-      let sessionTitle = ciName;
       if (!sessionCode) {
         const nomen = await ensureCheckImproveSessionCode(
           sessionSubject,
@@ -3206,6 +3330,7 @@ const DesktopCheckImprovePageInner: React.FC<{
         setCiName(nomen.name);
       }
       ctx.sessionCode = sessionCode;
+      const code = sessionCode;
 
       // FREE-CHECK-1b — R1 + R8, on a SUCCESSFUL single grade only (the grader said ok).
       if (isFreeMode) {
@@ -3234,34 +3359,91 @@ const DesktopCheckImprovePageInner: React.FC<{
       // option unread, answer does not match the question) records NOTHING: no MI entry, no
       // attempt, no session record. The screen says why, in the owner's words.
       if (!isGradedQuestion(graded)) {
+        if (singlePlan) noteGradeSaved(user, code);
         setSaveStatus("idle");
         setCiSaved(false);
         setScorecardOpen(false);
         return;
       }
-      void persistMistakeLog(ctx, graded);
 
       // The session record — the single grade adapted into the same unified
       // one-question response shape the record store + stored scorecard consume.
       const topicSource = deriveTopicSource(confirmed.topicSlug, topicTouched);
       setCiTopicSource(topicSource);
-      noteSessionQuestionTexts(`ci:${sessionCode}`, boundedQuestionTexts([ctx.question]));
-      const persistOutcome = persistCheckImproveSession({
-        user,
-        code: sessionCode,
-        title: sessionTitle ?? `Answer Checker · ${sessionCode}`,
-        subject: sessionSubject,
-        topicSlug: confirmed.topicSlug,
-        topicSource,
-        // GA-38 — the objective flag survives into the stored payload; ONE set of counts. H4/H9:
-        // the adapter itself carries the flag and the v2 fields (one path, no caller-side echo).
-        response: withEffectiveCounts(singleCheckToWorksheetResponse(graded)),
-        path: "single", // MEASURE-1 B — analytics label only
-      });
-      setCiSaved(persistOutcome === "recorded");
-      if (persistOutcome === "recorded") void loadCiRecords();
+      // DURABLE-CI-1: the record, payload (with the question text) and MI facts — ciRecordBuilders.ciSingleRecord, the server's own
+      // builder for a check graded while away (GA-38: one set of counts, the objective flag and v2 fields carried by the adapter).
+      const built = user?.uid && !user.isLocalSession
+        ? ciSingleRecord({
+          code,
+          title: sessionTitle ?? `Answer Checker · ${code}`,
+          subject: confirmed.subject,
+          topicName: confirmed.topicName,
+          topicSlug: confirmed.topicSlug,
+          topicSource,
+          question: trimmedQuestion,
+          ...(confirmed.marksSource ? { marksSource: confirmed.marksSource } : {}),
+          detectionOverride: overrideLog,
+          graded,
+          uid: user.uid,
+        })
+        : null;
       setScorecardOpen(true);
+      setSaveStatus("saving");
+      // A check sent WITHOUT a plan (signed out / local, or a plan that did not fit): the page's own MI feed, exactly as before.
+      if (!singlePlan) {
+        void persistMistakeLog(ctx, graded);
+      }
+      void (async () => {
+        // MI exactly once (review R1 of #2009): a check sent with a plan CLAIMS the intake first; won → the plan's one item; the server
+        // saved nothing for it → the page's own feed (persistMistakeLog, as before); error → the save keeps it pending.
+        let keepPending: { key: string; mi: ServerMiIntake } | null = null;
+        if (singlePlan) try {
+          const intake = await pageMiIntake({
+            user,
+            code,
+            job: undefined,
+            key: singlePlan?.key ?? null,
+            sentPlan: !!singlePlan,
+            items: singlePlan && built ? [built.mi] : null,
+            feedOne: async (mi) => {
+              const outcome = await recordCiSingleMi(user, code, mi);
+              setSaveStatus(
+                outcome === "logged" || outcome === "duplicate" || outcome === "skipped-clean" || outcome === "skipped-not-attempted"
+                  ? "saved"
+                  : outcome === "skipped-no-user" || outcome === "skipped-local"
+                    ? "no-user"
+                    : "save-failed",
+              );
+            },
+            legacyFeed: () => persistMistakeLog(ctx, graded),
+          });
+          if (intake.keepPending && built && singlePlan) {
+            keepPending = { key: singlePlan.key, mi: { v: 1, surface: "check-improve", worksheetId: built.record.worksheetId, items: [], ciSingle: built.mi } };
+            setSaveStatus("saved");
+          }
+        } catch (e) {
+          console.warn("[check-improve] MI recording failed (grade preserved):", e);
+          setSaveStatus("save-failed");
+        }
+        const persistOutcome = built
+          ? persistCiBuilt({
+            user,
+            record: built.record,
+            payload: built.payload,
+            path: "single", // MEASURE-1 B — analytics label only
+            gradeKey: singlePlan?.key ?? null,
+            keepPending,
+          })
+          : "skipped-no-user";
+        noteGradeSaved(user, code);
+        setCiSaved(persistOutcome === "recorded");
+        if (persistOutcome === "recorded") void loadCiRecords();
+        setSaveStatus((cur) => (cur === "saving" ? (persistOutcome === "recorded" ? "saved" : "no-user") : cur));
+      })();
     } catch (e) {
+      // DURABLE-CI-1: a check that was refused or failed outright is not being graded — no "still being graded" notice. A dropped
+      // connection keeps it: the job may still finish on the server and save the check into the account.
+      if (sessionCode && !(e instanceof Error && e.name === "GradingNetworkError")) noteGradeSaved(user, sessionCode);
       const refused = freeRefusalFor(e);
       if (refused) {
         setFreeRefusal(refused);

@@ -1,12 +1,15 @@
 // src/pages/PracticePage.tsx
 /* eslint-disable react-hooks/exhaustive-deps */
 import { asNotFoundNotAttempted } from "../lib/notFoundNotAttempted";
+import { MISSING_PAGE_EARLIER_COPY, MISSING_PAGE_FAILED_COPY, MISSING_PAGE_STILL_COPY, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../lib/missingPage";
+/** QP-MISSING-PAGE-1 — the one-page upload (its own lazy chunk, as on the paper surfaces). */
+const MissingPageDialog = lazy(() => import("../components/results/MissingPageDialog"));
 import type { WorksheetGradeResponse, WorksheetQuestionGrade } from "../ai/aiClient";
 import { asRevealedRow, bankModelOf, isRevealAnswerDisabled, revealPick } from "../lib/revealAnswer";
 import { AWAITING_UPLOAD_NOTE, type RevealedModel } from "../lib/revealAnswerCopy";
 import { recordRevealOnServer } from "../services/revealAnswerClient";
 import { stripStepMarks } from "../lib/marks/objectiveSteps";
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 
 import { type PracticeQuestion } from "../data/predictionDataService";
@@ -544,6 +547,7 @@ import {
   buildAnsweredAt,
   buildQuickPracticeResponse,
   gradeQuickPracticeBatch,
+  gradeQuickPracticeMissingPage,
   persistQuickPracticeSession,
   selectQuickPracticeBatch,
   sessionRotationOffset,
@@ -1662,6 +1666,14 @@ const PracticePage: React.FC<{ overlay?: PracticeOverlayProps; arrivalKey?: stri
   const [savedAnswers, setSavedAnswers] = useState<Record<string, SolutionCheckerSavedWorking>>({});
   /** The result of THE one batched call. Null until the student confirms. */
   const [batchResult, setBatchResult] = useState<QuickPracticeBatchResult | null>(null);
+  // QP-MISSING-PAGE-1 (DURABLE-CI-1) — "Upload the missing page" on a graded set: the dialog, its state, and a revision that makes
+  // the set's record effect re-write the SAME record with the merged answers.
+  const [qpMissingOpen, setQpMissingOpen] = useState(false);
+  const [qpMissingBusy, setQpMissingBusy] = useState(false);
+  const [qpMissingError, setQpMissingError] = useState<string | null>(null);
+  const [qpMissingRev, setQpMissingRev] = useState(0);
+  /** The box's listed rows as the scorecard last showed them: the bank question ids, and the box's own lines. */
+  const qpMissingListRef = useRef<{ ids: string[]; lines: string[] }>({ ids: [], lines: [] });
   // REVEAL-ANSWER-1 (coordinator ruling 10 Dec 2026) — the questions of THIS set the student gave up with "I didn't answer this —
   // show the answer" (question id -> the answer shown), keyed by the set so a fresh set starts with none.
   const [qpRevealed, setQpRevealed] = useState<{ key: string; byId: Record<string, RevealedModel | null> }>({ key: "", byId: {} });
@@ -3639,7 +3651,8 @@ const packTopicKey = useMemo(() => {
     // allowed to write again (same idempotent doc id, now with the graded marks) instead
     // of being latched out by the failure. A second failure repeats no write.
     // REVEAL-ANSWER-1: a reveal changes the set's result, so it re-writes the SAME record (the latch carries the revealed ids).
-    const identityKey = `${filterSignature}::${displayed.map((q) => String(q.id)).join(",")}::${batchResult?.outcome ?? "none"}::rv${Object.keys(revealedById).sort().join("|")}`;
+    // QP-MISSING-PAGE-1: a missing-page merge re-writes the SAME record (the latch carries its revision).
+    const identityKey = `${filterSignature}::${displayed.map((q) => String(q.id)).join(",")}::${batchResult?.outcome ?? "none"}::rv${Object.keys(revealedById).sort().join("|")}::mp${qpMissingRev}`;
     if (recordedSessionRef.current === identityKey) return;
     recordedSessionRef.current = identityKey;
 
@@ -3714,7 +3727,7 @@ const packTopicKey = useMemo(() => {
     authUserForJourney, topicLabel, subjectKey, canonicalTopicKey, topicParam,
     filterSignature, sessionIdentityAt, isMultiTopic, isFullSubject, multiTopics,
     batchResult, batchSelection.batch.length, scoredBatchEntries, reviewSavedIds, reviewMcqIds,
-    sessionAnswers, qpGate.status, navState.source, revealedById,
+    sessionAnswers, qpGate.status, navState.source, revealedById, qpMissingRev,
   ]);
 
   // ── START-HERE-1 ────────────────────────────────────────────────────────────────────
@@ -3975,6 +3988,41 @@ const packTopicKey = useMemo(() => {
     },
     [canRevealQp, qpRevealBusy, committedPoolSelection.displayed, filterSignature, sessionIdentityAt, qpSetKey4Reveal],
   );
+  /** QP-MISSING-PAGE-1 — grade ONLY the listed answers from the one page; merged into the set (only real grades replace a row), MI
+   *  for the newly graded answers once each, and the set's record re-written (same id) from the merged entries. */
+  const submitQpMissing = async (image: { imageBase64: string; imageMimeType: string }) => {
+    if (!batchResult || batchResult.outcome !== "graded" || qpMissingBusy) return;
+    const byId = new Map(sessionAnswers.map((a) => [String(a.questionId), a.qNumber] as const));
+    const listed = qpMissingListRef.current.ids.map((id) => byId.get(id)).filter((n): n is number => typeof n === "number");
+    setQpMissingBusy(true);
+    setQpMissingError(null);
+    fairUse.clearLimit();
+    try {
+      const out = await gradeQuickPracticeMissingPage({
+        worksheetId: quickPracticeBatchId(filterSignature, sessionIdentityAt),
+        subject: subjectKey,
+        answers: sessionAnswers,
+        entries: batchResult.entries,
+        listed,
+        image,
+        user: authUserForJourney,
+      });
+      if (out.kind === "unread") {
+        setQpMissingError(out.earlierPage ? MISSING_PAGE_EARLIER_COPY : MISSING_PAGE_STILL_COPY);
+        return;
+      }
+      fairUse.noteGraded();
+      setBatchResult((r) => (r ? { ...r, entries: out.entries } : r));
+      setQpMissingRev((n) => n + 1);
+      if (out.earlierPage) setQpMissingError(MISSING_PAGE_EARLIER_COPY);
+      else setQpMissingOpen(false);
+    } catch (e) {
+      if (await fairUse.handleRefusal(e)) return;
+      setQpMissingError(e instanceof Error && (e.name === "GradingNetworkError" || e.name === "UploadTooLargeError" || e.name === "SignInAgainError") ? e.message : MISSING_PAGE_FAILED_COPY);
+    } finally {
+      setQpMissingBusy(false);
+    }
+  };
   const withQpRevealBlock = (variant: ScorecardVariant, entries: QuickPracticeEntry[]): ScorecardVariant => {
     const view = qpRevealView(committedPoolSelection.displayed, entries, revealedById);
     // MISSING-PAGE-1 (owner rulings A): the set's answers whose photo could not be read (never a timeout or another reason) are
@@ -3990,12 +4038,22 @@ const packTopicKey = useMemo(() => {
       const st = !e.graded ? e.notGraded : undefined;
       return st === "could-not-read" || st === "unread-option" ? [{ qNumber: i + 1, couldNotRead: true, totalMarks } as WorksheetQuestionGrade] : [];
     });
+    const listed = { ok: true as const, results: unread, totalQuestions: unread.length, gradedCount: 0, pendingCount: unread.length, gradedMarksAwarded: 0, gradedMarksTotal: 0, worksheetTotalMarks: 0 };
+    // QP-MISSING-PAGE-1 — the box's button: on a GRADED set, signed in, only for the listed answers (never a tap-only card).
+    const sum = missingPageSummary(listed);
+    const canUpload = !!sum && batchResult?.outcome === "graded" && !!authUserForJourney?.uid && !authUserForJourney.isLocalSession;
+    if (canUpload) {
+      qpMissingListRef.current = {
+        ids: unread.map((r) => String(committedPoolSelection.displayed[r.qNumber - 1]?.id ?? "")).filter(Boolean),
+        lines: [sum!.notFound.length ? notFoundBoxLine(sum!.notFound, sum!.notFoundCounted) : "", sum!.unreadable.length ? unreadableBoxLine(sum!.unreadable) : ""].filter(Boolean),
+      };
+    }
     return withMissingPage(withRevealAnswer(variant, view, {
       onReveal: canRevealQp ? (i: number) => void revealQp(view, [i]) : null,
       onRevealAll: canRevealQp ? (ix: number[]) => void revealQp(view, ix) : null,
       busy: qpRevealBusy,
       error: qpRevealError,
-    }), { ok: true, results: unread, totalQuestions: unread.length, gradedCount: 0, pendingCount: unread.length, gradedMarksAwarded: 0, gradedMarksTotal: 0, worksheetTotalMarks: 0 });
+    }), listed, canUpload ? { onUpload: () => { setQpMissingError(null); setQpMissingOpen(true); }, busy: qpMissingBusy } : {});
   };
 
   const liveEntriesSoFar = useMemo<QuickPracticeEntry[]>(() => {
@@ -5018,6 +5076,7 @@ const packTopicKey = useMemo(() => {
         });
 
     return (
+      <>
       <ResultsScorecard
         askFirstFeedback={!overlay} // FIRST-FEEDBACK-1 — live, just-graded scorecard only
         limitKey={{ kind: "quick-practice", resultKey: qpSetKey }} // LIMITS-1 PR-2 — Quick Practice (graded batch)
@@ -5028,6 +5087,24 @@ const packTopicKey = useMemo(() => {
         // QP-UPLOAD-LATER — written questions with nothing checked can be uploaded later.
         belowScore={uploadLaterBlock ?? undefined}
       />
+      {/* QP-MISSING-PAGE-1 — upload just the missing / clearer page; only the listed answers are graded and merged into this set. */}
+      {qpMissingOpen && (
+        <Suspense fallback={null}>
+          <MissingPageDialog
+            lines={qpMissingListRef.current.lines}
+            busy={qpMissingBusy}
+            error={qpMissingError}
+            onSubmit={(image) => void submitQpMissing(image)}
+            onClose={() => {
+              if (!qpMissingBusy) {
+                setQpMissingOpen(false);
+                setQpMissingError(null);
+              }
+            }}
+          />
+        </Suspense>
+      )}
+      </>
     );
   }
 

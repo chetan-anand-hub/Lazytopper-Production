@@ -30,7 +30,7 @@ import type { ServerMiIntake } from "./durableRecordPlan";
 import type { GradingJobOptions } from "../ai/gradingJobs";
 import { getActiveProgressUser } from "./studentProgressStore";
 
-export type AwaySurface = Extract<SessionSurface, "worksheet" | "chapter-test" | "full-mock">;
+export type AwaySurface = Extract<SessionSurface, "worksheet" | "chapter-test" | "full-mock" | "check-improve">;
 
 export interface InFlightGrade {
   code: string;
@@ -69,7 +69,7 @@ function cloudUid(user: AuthUser | null | undefined): string | null {
 function isEntry(v: unknown): v is InFlightGrade {
   const e = v as InFlightGrade;
   return !!e && typeof e.code === "string" && typeof e.title === "string" && typeof e.sentAt === "number" &&
-    (e.surface === "worksheet" || e.surface === "chapter-test" || e.surface === "full-mock");
+    (e.surface === "worksheet" || e.surface === "chapter-test" || e.surface === "full-mock" || e.surface === "check-improve");
 }
 
 export function readInFlight(uid: string): InFlightGrade[] {
@@ -133,6 +133,8 @@ export function awayResultHref(e: { code: string; surface: AwaySurface; subject:
   const subject = subjectLabel(e.subject);
   const code = encodeURIComponent(e.code);
   if (e.surface === "worksheet") return `/practice/worksheets?subject=${subject}&scope=full-subject&review=${code}`;
+  // DURABLE-CI-1: the Answer Checker re-opens a saved check from `review=<code>` (CI-TUTOR-RETURN-1).
+  if (e.surface === "check-improve") return `/check-improve?review=${code}`;
   if (e.surface === "full-mock") return `/full-mock/10/${subject}?review=${code}`;
   const chapter = e.topicKey || (e.topicKeys || []).find((k) => !!k && !k.startsWith("mixed:"));
   return chapter ? `/chapter-test/10/${subject}/${encodeURIComponent(chapter)}?review=${code}` : "/practice-hub";
@@ -140,7 +142,7 @@ export function awayResultHref(e: { code: string; surface: AwaySurface; subject:
 
 /** The notice for a record the account holds (graded / partly) — null when it is not a graded paper. PURE. */
 export function noticeForRecord(r: SessionRecord): AwayNotice | null {
-  if (r.surface !== "worksheet" && r.surface !== "chapter-test" && r.surface !== "full-mock") return null;
+  if (r.surface !== "worksheet" && r.surface !== "chapter-test" && r.surface !== "full-mock" && r.surface !== "check-improve") return null;
   if (!isGradedPaperRecord(r)) return null;
   return {
     code: r.id,
@@ -370,10 +372,32 @@ export async function pageMiIntake<T>(args: {
 
 type FeedOne = (user: AuthUser, worksheetId: string, q: PersistedWorksheetQuestion, g: ServerMiIntake["items"][number]["g"]) => Promise<unknown>;
 
-async function feederFor(surface: AwaySurface): Promise<FeedOne> {
-  if (surface === "worksheet") return (await import("./worksheetGradeService")).recordWorksheetQuestion as FeedOne;
-  if (surface === "chapter-test") return (await import("./chapterTestGradeService")).recordChapterTestQuestion as FeedOne;
-  return (await import("./fullMockGradeService")).recordFullMockQuestion as FeedOne;
+/** The list a reader feeds, in order (`miIntakeFed` indexes it) — durableRecordPlan.intakeFeedList, kept here type-only (this module
+ *  loads on app open; the plan builders do not come with it). A test pins the two equal. */
+export function intakeFeedList(mi: ServerMiIntake): ReadonlyArray<unknown> {
+  if (Array.isArray(mi.ci)) return mi.ci;
+  if (mi.ciSingle) return [mi.ciSingle];
+  return mi.items;
+}
+
+/** Feed ONE item of a saved grade's MI list through the surface's OWN per-question path (stable ids: a repeat replaces). */
+async function itemFeederFor(user: AuthUser, code: string, mi: ServerMiIntake): Promise<(item: unknown) => Promise<unknown>> {
+  if (mi.surface === "check-improve") {
+    // DURABLE-CI-1: an Answer Checker paper (each question under its own filing) or single check — the page's own MI calls.
+    const ci = await import("./checkImproveGradeService");
+    if (mi.ciSingle) return (it) => ci.recordCiSingleMi(user, code, it as NonNullable<ServerMiIntake["ciSingle"]>);
+    return (it) => ci.recordCiMiItem(user, code, it as NonNullable<ServerMiIntake["ci"]>[number]);
+  }
+  const feed: FeedOne =
+    mi.surface === "worksheet"
+      ? ((await import("./worksheetGradeService")).recordWorksheetQuestion as FeedOne)
+      : mi.surface === "chapter-test"
+        ? ((await import("./chapterTestGradeService")).recordChapterTestQuestion as FeedOne)
+        : ((await import("./fullMockGradeService")).recordFullMockQuestion as FeedOne);
+  return (it) => {
+    const { q, g } = it as ServerMiIntake["items"][number];
+    return feed(user, mi.worksheetId, q as PersistedWorksheetQuestion, g);
+  };
 }
 
 function payloadFits(record: SessionRecord, payload: SessionPerQuestionPayload | null): payload is SessionPerQuestionPayload & { miIntake: ServerMiIntake } {
@@ -400,9 +424,9 @@ export async function ingestServerRecord(
   if (!stillCurrent()) return "aborted";
   const claim = await claimMiIntake(user.uid, record.id, "app-open", nowMs);
   if (claim.state !== "won") return "not-claimed";
-  const feed = await feederFor(payload.miIntake.surface);
-  const items = payload.miIntake.items;
-  await feedClaimed(user.uid, record.id, items, claim.from, claim.token, (it) => feed(user, payload.miIntake.worksheetId, it.q as PersistedWorksheetQuestion, it.g), stillCurrent, () => nowMs ?? Date.now());
+  const feed = await itemFeederFor(user, record.id, payload.miIntake);
+  const items = intakeFeedList(payload.miIntake);
+  await feedClaimed(user.uid, record.id, items, claim.from, claim.token, feed, stillCurrent, () => nowMs ?? Date.now());
   return stillCurrent() ? "fed" : "aborted";
 }
 

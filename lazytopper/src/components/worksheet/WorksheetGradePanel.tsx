@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { MISSING_PAGE_ACTION, MISSING_PAGE_STILL_COPY, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../../lib/missingPage";
+import { CLEARER_PHOTO_ACTION, MISSED_PAGE_LEAD, MISSED_PAGE_TAIL, MISSING_PAGE_ACTION, MISSING_PAGE_EARLIER_COPY, NOT_FOUND_NOTHING_OWED, MISSING_PAGE_STILL_COPY, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../../lib/missingPage";
 import { getSurfaceHistory } from "../../services/progressStore";
 import { getSessionPerQuestion } from "../../services/sessionRecords";
 import { StandaloneRevealAnswerBlock } from "../results/RevealAnswerBlock";
@@ -431,7 +431,7 @@ export default function WorksheetGradePanel({
       try {
         const out = await gradeWorksheetMissingPage({ user, worksheet: ws, response, indexes: missingSum.indexes, image });
         if (out.kind === "unread") {
-          if (stillShowing()) setMissingError(MISSING_PAGE_STILL_COPY);
+          if (stillShowing()) setMissingError(out.earlierPage ? MISSING_PAGE_EARLIER_COPY : MISSING_PAGE_STILL_COPY);
           return;
         }
         fairUse.noteGraded();
@@ -441,8 +441,12 @@ export default function WorksheetGradePanel({
           response: out.response,
           ...(out.sessionCode ? { sessionCode: out.sessionCode, sessionName: out.sessionName } : {}),
         } : prev));
-        setMissingOpen(false);
-        setScorecardOpen(true);
+        // #2010 review N1: the earlier page was finished first — the dialog stays, saying so, for this page to be sent again.
+        if (out.earlierPage && missingPageSummary(out.response.results)) setMissingError(MISSING_PAGE_EARLIER_COPY);
+        else {
+          setMissingOpen(false);
+          setScorecardOpen(true);
+        }
       } catch (e) {
         if (!stillShowing()) return;
         if (await fairUse.handleRefusal(e)) return;
@@ -991,18 +995,32 @@ export default function WorksheetGradePanel({
                       {/* MISSING-PAGE-1: the box's own lines and its one button replace the two re-upload sentences. */}
                       {missingSum && (
                         <span className="lt-wg__missing" data-testid="wg-missing-page">
-                          {missingSum.notFound.length > 0 && <b>{notFoundBoxLine(missingSum.notFound)}. </b>}
-                          {missingSum.unreadable.length > 0 && <b>{unreadableBoxLine(missingSum.unreadable)}. </b>}
-                          <button type="button" className="lt-wg__viewsc" data-testid="wg-missing-page-btn" disabled={missingBusy} onClick={openMissing}>
-                            {MISSING_PAGE_ACTION}
-                          </button>{" "}
+                          {missingSum.notFound.length > 0 && <b>{notFoundBoxLine(missingSum.notFound, missingSum.notFoundCounted)} </b>}
+                          {missingSum.notFound.length > 0 && missingSum.notFoundCounted && <>{NOT_FOUND_NOTHING_OWED} </>}
+                          {missingSum.notFound.length > 0 && (
+                            <>
+                              {MISSED_PAGE_LEAD}{" "}
+                              <button type="button" className="lt-wg__viewsc" data-testid="wg-missing-page-btn" disabled={missingBusy} onClick={openMissing}>
+                                {MISSING_PAGE_ACTION}
+                              </button>{" "}
+                              {MISSED_PAGE_TAIL}{" "}
+                            </>
+                          )}
+                          {missingSum.unreadable.length > 0 && (
+                            <>
+                              <b>{unreadableBoxLine(missingSum.unreadable)}</b> —{" "}
+                              <button type="button" className="lt-wg__viewsc" data-testid={missingSum.notFound.length > 0 ? "wg-missing-page-clearer-btn" : "wg-missing-page-btn"} disabled={missingBusy} onClick={openMissing}>
+                                {CLEARER_PHOTO_ACTION}
+                              </button>{" "}
+                            </>
+                          )}
                         </span>
                       )}
                       {/* GRADE-RESULT-COPY-1 — no answer found on the uploaded pages is not an unreadable page. */}
                       {notFound > 0 && !missingSum && (
                         <>
                           {notFound} question{notFound === 1 ? "" : "s"} not answered on your pages — if you did answer{" "}
-                          {notFound === 1 ? "it" : "them"}, add that page to complete your score.{" "}
+                          {notFound === 1 ? "it" : "them"}, upload that page.{" "}
                         </>
                       )}
                       {unread > 0 && !missingSum && (

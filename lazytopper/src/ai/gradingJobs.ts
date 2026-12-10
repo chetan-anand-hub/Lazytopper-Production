@@ -110,6 +110,11 @@ export interface GradingJobOptions {
   resumeOnly?: boolean;
   /** "Grade the remaining N" (§6): re-submit only the interrupted questions, NEW key. */
   continueFrom?: GradingJobInterruptedError;
+  /** DURABLE-CI-1 (#2010 review N1): a CONTENT-derived Idempotency-Key (16-64 of [A-Za-z0-9-]) for a submission whose content
+   *  decides its identity (the missing-page grade): the same page sent again — after a reload, a poll give-up or a lost reply —
+   *  is the SAME request to the server's idempotency layer, which replays the first grade and never charges it twice. Absent = a
+   *  fresh key per submit, as before. */
+  idempotencyKey?: string;
 }
 
 /* ── errors a surface reads by NAME (suites mock aiClient whole) ───────────── */
@@ -383,7 +388,7 @@ async function runOnce<B = WorksheetGradeRequestBody, R = WorksheetGradeResponse
       job.store.clear();
       throw new GradingJobGoneError();
     }
-    const idempotencyKey = newIdempotencyKey();
+    const idempotencyKey = job.idempotencyKey && /^[A-Za-z0-9-]{16,64}$/.test(job.idempotencyKey) ? job.idempotencyKey : newIdempotencyKey();
     const res = await deps.submit(body, { idempotencyKey, preferAsync: true });
     // §1: a 200 (or any non-202) is TODAY'S answer — today's parse, today's throws.
     if (res.status !== 202) return { kind: "final", body: await deps.parse<R>(res) };

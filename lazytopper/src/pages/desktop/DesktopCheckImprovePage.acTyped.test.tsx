@@ -54,7 +54,8 @@ const READ = (n: number) => ({
   ok: true, detectedMarks: 2, detectedSubject: "Maths", detectedTopic: "real-numbers", marksSource: "stated",
   questions: Array.from({ length: n }, (_, i) => q(i + 1)),
 });
-const GRADED = { ok: true, totalMarks: 2, awardedMarks: 2, steps: [], mistakes: [], feedback: "ok" };
+// DURABLE-CI-1: a real single-check reply always carries `annotatedSteps` (the page reads its length once the reply is shown).
+const GRADED = { ok: true, totalMarks: 2, awardedMarks: 2, steps: [], mistakes: [], feedback: "ok", annotatedSteps: [] };
 
 function page() {
   return (

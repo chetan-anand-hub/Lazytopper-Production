@@ -10,7 +10,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import PhotoCropStep, { type PhotoCropSelection } from "../upload/PhotoCropStep";
 import { decodePhoto, preparePhoto, type DecodedPhoto, type PreparedPhoto } from "../../services/preparePhoto";
 import { MARK_ON_PHOTO_CSS } from "../checkimprove/MarkOnPhoto";
-import { MISSING_PAGE_ACTION, MISSING_PAGE_DIALOG_SUB, SINGLE_REUPLOAD_ACTION } from "../../lib/missingPage";
+import { MISSING_PAGE_DIALOG_TITLE, MISSING_PAGE_DIALOG_SUB, SINGLE_REUPLOAD_ACTION } from "../../lib/missingPage";
 
 export interface MissingPageDialogProps {
   /** The box's own lines ("Q14, Q22 · No answer found on your pages", …). */
@@ -48,7 +48,7 @@ export default function MissingPageDialog({
   const [preparing, setPreparing] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   useEffect(() => () => photo?.release(), [photo]);
-  const title = single ? SINGLE_REUPLOAD_ACTION : MISSING_PAGE_ACTION;
+  const title = single ? SINGLE_REUPLOAD_ACTION : MISSING_PAGE_DIALOG_TITLE;
 
   async function open(file: File) {
     setLocalError(null);

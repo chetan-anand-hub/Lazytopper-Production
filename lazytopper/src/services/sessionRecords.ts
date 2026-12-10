@@ -291,15 +291,8 @@ export interface SessionPerQuestionPayload {
   miIntakeKey?: string;
 }
 
-/** Bounds for `questionTexts`: a payload doc stays small however long the detected paper is. */
-const QUESTION_TEXT_MAX_CHARS = 4000;
-const QUESTION_TEXT_MAX_COUNT = 60;
-
-/** Pure: normalise detected question texts (one per result row) into the stored shape; undefined when none. */
-export function boundedQuestionTexts(texts: ReadonlyArray<string | null | undefined>): string[] | undefined {
-  const out = texts.slice(0, QUESTION_TEXT_MAX_COUNT).map((t) => (typeof t === "string" ? t.trim().slice(0, QUESTION_TEXT_MAX_CHARS) : ""));
-  return out.some(Boolean) ? out : undefined;
-}
+// DURABLE-CI-1: `boundedQuestionTexts` moved byte-for-byte to ./questionTexts (pure; the server's durable record bounds the texts too).
+export { boundedQuestionTexts } from "./questionTexts";
 
 // The page hands the texts over by payload ref just before the persist call, and the SAME
 // `writeSessionPerQuestion` write carries them (one write, no second document).
@@ -1209,6 +1202,28 @@ export async function resendOutboxEntry(
   return landed.stale ? "stale" : "sent";
 }
 
+/** SEE-RESULTS-1 — a device payload is stale when this device's record for the same ref was graded LATER than the payload was. */
+function localPayloadIsStale(uid: string, ref: string, local: SessionPerQuestionPayload): boolean {
+  const at = Number(local.gradedAt);
+  if (!Number.isFinite(at)) return false;
+  const rec = loadLocalSessionRecords(uid).find((r) => r.perQuestionRef === ref);
+  return !!rec && Number(rec.gradedAt) > at;
+}
+
+/** STORED-NOT-FOUND-1 — a stored payload as the result SHOWS it today: not-found written answers "Not attempted · 0"
+ *  (lib/storedNotFoundDisplay.ts). Display only — the stored document is never rewritten, and its `miIntake` rows are untouched. */
+async function payloadForDisplay(p: SessionPerQuestionPayload): Promise<SessionPerQuestionPayload> {
+  if (!p || !p.response) return p;
+  // loaded on demand: this module is in the entry chunk (PERF-3), the display rule is not
+  try {
+    const { storedResponseForDisplay } = await import("../lib/storedNotFoundDisplay");
+    const shown = storedResponseForDisplay(p.response);
+    return shown === p.response ? p : { ...p, response: shown };
+  } catch {
+    return p; // the stored copy as saved: never worse than before
+  }
+}
+
 /** Read a stored per-question payload by ref — local-first, then cloud (§1b reader). */
 export async function getSessionPerQuestion(
   uid: string | null | undefined,
@@ -1217,15 +1232,28 @@ export async function getSessionPerQuestion(
   const id = readableUid(uid);
   if (!id || !ref) return null;
   const local = readLocalPayloads(id)[ref];
-  if (local) return local;
-  if (!isFirestoreEnabled()) return null;
+  // SEE-RESULTS-1 (live finding after #2009/#2010: "See results" from Home did not open the paper graded while away). The device
+  // copy is read first — but on the device that SENT the paper it is the copy written at submit ("awaiting your sheet"), while the
+  // grading server saved the graded payload into the account. A device copy OLDER than the record this device now holds for it
+  // (the record list is refreshed from the account before a re-open) is stale: the account's copy is read instead.
+  if (local && !localPayloadIsStale(id, ref, local)) return payloadForDisplay(local);
+  if (!isFirestoreEnabled()) return local ? payloadForDisplay(local) : null;
   try {
+    // ONE doc read first (the doc id is the ref, as written); the collection scan only for an older doc saved under another id.
+    let direct: SessionPerQuestionPayload | undefined;
+    try {
+      const one = await withFirestore(({ fs, db }) => fs.getDoc(fs.doc(db, "sessionRecords", id, "perQuestion", sanitizeDocId(ref))));
+      direct = one.exists() ? (one.data() as SessionPerQuestionPayload | undefined) : undefined;
+    } catch {
+      direct = undefined; // the scan below still finds it
+    }
+    if (direct && direct.ref === ref) return payloadForDisplay(direct);
     const snap = await withFirestore(({ fs, db }) => fs.getDocs(fs.collection(db, "sessionRecords", id, "perQuestion")));
     const match = snap.docs.map((d) => d.data() as SessionPerQuestionPayload).find((p) => p?.ref === ref);
-    return match ?? null;
+    return match ? payloadForDisplay(match) : local ? payloadForDisplay(local) : null;
   } catch (error) {
     console.warn("[sessionRecords] perQuestion read failed", { uid: id, ref, error });
-    return null;
+    return local ? payloadForDisplay(local) : null;
   }
 }
 
@@ -1249,7 +1277,7 @@ export async function getSessionPerQuestionDocFromCloud(
     const snap = await withFirestore(({ fs, db }) => fs.getDoc(fs.doc(db, "sessionRecords", id, "perQuestion", sanitizeDocId(ref))));
     if (!snap.exists()) return null;
     const p = snap.data() as SessionPerQuestionPayload | undefined;
-    return p && p.ref === ref ? p : null;
+    return p && p.ref === ref ? payloadForDisplay(p) : null;
   } catch {
     return null;
   }

@@ -43,9 +43,13 @@ describe("the box lists (owner's words)", () => {
     expect(sum.notFound).toEqual([14, 22]);
     expect(sum.unreadable).toEqual([31]);
     expect(sum.indexes).toEqual([1, 2, 3]);
-    expect(notFoundBoxLine(sum.notFound)).toBe("Q14, Q22 · No answer found on your pages");
+    // owner UX ruling (10 Dec): the line says the answers are COUNTED — nothing is owed — and runs of 3+ read as a range
+    expect(notFoundBoxLine(sum.notFound)).toBe("Q14, Q22 · No answer found on your pages — counted as Not attempted · 0.");
+    expect(notFoundBoxLine(sum.notFound, false)).toBe("Q14, Q22 · No answer found on your pages — not marked yet.");
+    expect(notFoundBoxLine([26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38])).toBe("Q26\u2013Q38 · No answer found on your pages — counted as Not attempted · 0.");
+    expect(notFoundBoxLine([3, 26, 27, 28])).toBe("Q3, Q26\u2013Q28 · No answer found on your pages — counted as Not attempted · 0.");
     expect(unreadableBoxLine(sum.unreadable)).toBe("Q31 · Page too blurry to read");
-    expect(MISSING_PAGE_ACTION).toBe("Upload the missing / clearer page");
+    expect(MISSING_PAGE_ACTION).toBe("Upload the missing page");
     expect(SINGLE_REUPLOAD_LINE).toBe("We couldn't find / read your answer — upload it again");
     expect(missingPageSummary(resp([graded(1, 3)]))).toBeNull();
     expect(missingPageSummary(r.results)).toEqual(sum); // rows or the response

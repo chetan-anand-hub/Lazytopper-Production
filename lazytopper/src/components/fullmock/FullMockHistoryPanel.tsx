@@ -17,6 +17,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { isGradedPaperRecord, PAPER_NOT_GRADED_LINE, type SessionRecord, type SessionSubject } from "../../services/sessionRecords";
+import { recordsForDisplay } from "../../services/recordsForDisplay";
 import { ScoreRing, DotStrip } from "../chaptertest/ChapterTestHistoryRail";
 import { customPaperOfWorksheetId } from "../../lib/fullmock/customPaper";
 import { resolveTopicDisplayName } from "../../utils/topicResolver";
@@ -71,7 +72,7 @@ export interface FullMockResumeInfo {
 }
 
 export default function FullMockHistoryPanel({
-  records,
+  records: storedRecords,
   loading,
   defaultSubject,
   pendingOnly = false,
@@ -107,6 +108,8 @@ export default function FullMockHistoryPanel({
   onUpload?: (record: SessionRecord) => void;
   onClose: () => void;
 }) {
+  // STORED-NOT-FOUND-1: a paper saved before the not-found ruling reads as it would today (display only).
+  const records = useMemo(() => recordsForDisplay(storedRecords), [storedRecords]);
   const [tab, setTab] = useState<SubjectTab>(defaultSubject);
   const [showPendingOnly, setShowPendingOnly] = useState(pendingOnly);
 

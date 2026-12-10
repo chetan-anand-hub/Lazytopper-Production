@@ -21,6 +21,7 @@
 // an invented insight. This module is PURE (no React, no I/O) so the flex-points are unit-
 // testable; <ResultsScorecard> is the shell that renders a variant.
 
+import { storedRecordForDisplay, storedResponseForDisplay } from "../../lib/storedNotFoundDisplay";
 import { notAttemptedMarksOf, notAttemptedNoteFor } from "../../lib/notAttemptedLine";
 import type { CheckSolutionAnnotatedStep, WorksheetGradeResponse, WorksheetQuestionGrade } from "../../ai/aiClient";
 import { buildGradedAnswersFromWorksheetResponse } from "../../services/gradedAnswerAssembly";
@@ -1127,9 +1128,12 @@ export interface StoredWorksheetVariantInput {
  * portion WITHOUT a fabricated graded-count.
  */
 export function storedWorksheetScorecardVariant(
-  record: SessionRecord,
-  input: StoredWorksheetVariantInput,
+  storedRecord: SessionRecord,
+  storedInput: StoredWorksheetVariantInput,
 ): ScorecardVariant {
+  // STORED-NOT-FOUND-1: a paper saved before the not-found ruling shows today's "Not attempted · 0" (display only).
+  const input: StoredWorksheetVariantInput = { ...storedInput, response: storedResponseForDisplay(storedInput.response) };
+  const record = storedRecordForDisplay(storedRecord, storedInput.response);
   const { gradedDateLabel, onDone, onDownload, onUploadSheet, downloading = false } = input;
   const totalQuestions = record.questionIds?.length ?? 0;
   const pendingUpload = record.status === "pending-upload";
@@ -1601,6 +1605,8 @@ export interface ScorecardMissingPage {
   notFoundLine: string | null;
   /** "Q31 · Page too blurry to read" (null when none). */
   unreadableLine: string | null;
+  /** Every not-found answer is counted "Not attempted · 0": the box says nothing is owed for them (owner UX ruling 10 Dec). */
+  notFoundCounted?: boolean;
   /** The single-question surfaces: "We couldn't find / read your answer — upload it again". */
   single?: boolean;
   /** The host's upload of the ONE page; absent -> the box lists, with no button (a paper the page cannot grade again). */
@@ -1622,7 +1628,8 @@ export function withMissingPage<V extends ScorecardVariant>(
     ...variant,
     notFoundNotAttempted: null,
     missingPage: {
-      notFoundLine: sum.notFound.length ? notFoundBoxLine(sum.notFound) : null,
+      notFoundLine: sum.notFound.length ? notFoundBoxLine(sum.notFound, sum.notFoundCounted) : null,
+      ...(sum.notFound.length && sum.notFoundCounted ? { notFoundCounted: true } : {}),
       unreadableLine: sum.unreadable.length ? unreadableBoxLine(sum.unreadable) : null,
       ...(opts.single ? { single: true } : {}),
       ...(opts.onUpload ? { onUpload: opts.onUpload } : {}),
@@ -1969,37 +1976,10 @@ export function deriveCheckImproveTopicLens(
   return rows;
 }
 
-/** Count DISTINCT resolved per-question topics on a graded response (empty slugs — the
- *  honest unresolved — never count). Drives the counted "N topics" head/chip. */
-export function countResolvedTopics(response: WorksheetGradeResponse): number {
-  const seen = new Set<string>();
-  for (const r of response.results) {
-    if (!isGradedQuestion(r)) continue; // PR-2: not graded (unreadable / mismatch) is never a 0
-    const raw = String(r.topicSlug || "").trim();
-    if (raw) seen.add(resolveCanonicalSlug(raw) || raw);
-  }
-  return seen.size;
-}
-
-/**
- * SCORECARD-MI-1 (B2) — the honest name of a mixed paper: its real subjects and chapter
- * count ("Maths + Science · 10 chapters"), from the per-question topics the response
- * carries. Null when fewer than two chapters resolved (a single-topic paper keeps its
- * topic name). Never the first question's chapter for all.
- */
-export function ciPaperMixLabel(response: WorksheetGradeResponse): string | null {
-  const chapters = countResolvedTopics(response);
-  const subjects: string[] = [];
-  for (const r of response.results) {
-    if (!isGradedQuestion(r)) continue; // PR-2: not graded (unreadable / mismatch) is never a 0
-    const s = r.topicSubject;
-    if ((s === "Maths" || s === "Science") && !subjects.includes(s)) subjects.push(s);
-  }
-  subjects.sort((a, b) => (a === "Maths" ? -1 : b === "Maths" ? 1 : 0));
-  if (chapters < 2 && subjects.length < 2) return null;
-  const chapterPart = chapters >= 2 ? `${chapters} chapters` : null;
-  return [subjects.length ? subjects.join(" + ") : null, chapterPart].filter(Boolean).join(" · ");
-}
+// DURABLE-CI-1: `countResolvedTopics` and `ciPaperMixLabel` moved byte-for-byte to services/ciRecordBuilders.ts (pure — the grading
+// server titles a mixed paper with them too); re-exported here, so no caller changes.
+export { ciPaperMixLabel, countResolvedTopics } from "../../services/ciRecordBuilders";
+import { ciPaperMixLabel, countResolvedTopics } from "../../services/ciRecordBuilders";
 
 export interface CheckImproveVariantInput {
   /** The confirmed topic display name; "" when no single topic resolved (MIX). */
@@ -2260,9 +2240,12 @@ export interface StoredCheckImproveVariantInput {
  * shell shows the score without a fabricated count. Read-only: Done only.
  */
 export function storedCheckImproveScorecardVariant(
-  record: SessionRecord,
-  input: StoredCheckImproveVariantInput,
+  storedRecord: SessionRecord,
+  storedInput: StoredCheckImproveVariantInput,
 ): ScorecardVariant {
+  // STORED-NOT-FOUND-1: a paper saved before the not-found ruling shows today's "Not attempted · 0" (display only).
+  const input: StoredCheckImproveVariantInput = { ...storedInput, response: storedResponseForDisplay(storedInput.response) };
+  const record = storedRecordForDisplay(storedRecord, storedInput.response);
   const mixed = record.topicSource === "mixed";
   const messages = [
     mixed ? CI_MIXED_MESSAGE : null,

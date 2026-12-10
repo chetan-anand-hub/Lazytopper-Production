@@ -177,7 +177,10 @@ check(
 );
 // MARK-ON-PHOTO-1 (25 Nov 2026): a THIRD grade-path call — a question marked on the photo re-writes the SAME
 // paper record (same code) after its one-question grade. Still none from the tutor hand-back.
-const persistCalls = (page.match(/persistCheckImproveSession\(\{/g) || []).length;
+// DURABLE-CI-1 (10 Dec 2026): the two FRESH grade paths (whole paper, single question) save through persistCiBuilt — the durable
+// twin that writes the SAME record + payload the server builds (services/ciRecordBuilders.ts) — so the grade-path saves are counted
+// across both names. Still 3, still none from the tutor hand-back.
+const persistCalls = (page.match(/persistCheckImproveSession\(\{/g) || []).length + (page.match(/persistCiBuilt\(\{/g) || []).length;
 check(
   "HUNK D: the hand-back does NOT re-persist — persistCheckImproveSession stays at its 3 grade-path calls",
   persistCalls === 3,
@@ -529,7 +532,8 @@ check("FORBIDDEN(lifted): checkImproveGradeService.ts is NOT in the guarded set 
   !FORBIDDEN.includes("lazytopper/src/services/checkImproveGradeService.ts"),
   "re-adding the blanket entry needs an owner decision AND removal of the replacement pins");
 {
-  const cigs = stripComments(read("src/services/checkImproveGradeService.ts"));
+  // DURABLE-CI-1: the one-question adapter moved verbatim to services/ciRecordBuilders.ts (re-exported by the service): read both.
+  const cigs = stripComments(read("src/services/checkImproveGradeService.ts")) + "\n" + stripComments(read("src/services/ciRecordBuilders.ts"));
   check("CIGS (H4/H9): the tutor's in-hand response carries GA-38's objective flag and the v2 fields — the ADAPTER itself carries them (one path)",
     /graded\.objective === true \? \{ objective: true \} : \{\}/.test(cigs) && /\.\.\.v2GradeFields\(graded\)/.test(cigs),
     "HUNK B2 hands the tutor singleCheckToWorksheetResponse(result) — without these the tutor reads a grade stripped of its flags");

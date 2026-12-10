@@ -50,7 +50,7 @@ import { recordRevealOnServer } from "./revealAnswerClient";
 import type { RevealOutcome } from "./chapterTestGradeService";
 import { adoptBankMark } from "./markOnPhoto";
 import { mergeMissingPageReply } from "../lib/missingPage";
-import { missingPageJob, missingPageKey, missingPagePlanFor } from "./missingPagePlan";
+import { missingPageJob, missingPageKey, priorMissingPage, missingPagePlanFor } from "./missingPagePlan";
 import type { MissingPageOutcome } from "./chapterTestGradeService";
 import {
   buildFullMockSessionRecord,
@@ -71,7 +71,8 @@ export function fullMockQuestionId(worksheetId: string, qNumber: number): string
 // DURABLE-RESULTS-1: buildFullMockResponse moved, byte-for-byte, to the PURE module paperGradeResponse.ts; re-exported here.
 export { buildFullMockResponse } from "./paperGradeResponse";
 import { fullMockFinalResponse } from "./paperGradeResponse";
-import { finalizeRecordPlan, interruptedBody, newPlanKey, planIfFits, type FullMockRecordPlan, type ServerMiIntake } from "./durableRecordPlan";
+import { contentPlanKey } from "./contentPlanKey";
+import { finalizeRecordPlan, interruptedBody, planIfFits, type FullMockRecordPlan, type ServerMiIntake } from "./durableRecordPlan";
 import { durablePlanWanted, noteGradeSaved, noteGradeSent, pageMiIntake, resumedPlanKey } from "./gradedWhileAway";
 
 /** Adapt one legible per-question grade into the CheckSolutionResponse shape the
@@ -238,7 +239,11 @@ export async function gradeFullMockUpload(args: {
   // account when it finishes, even if this page is closed by then (never on a "grade the remaining N" subset or a resume).
   // REVIEW R1/N-b: the plan is built for every signed-in grade (the page's MI intake reads its items); it is SENT only with a
   // fresh background job. A resumed job finds the key it was sent with in its job store.
-  const planBody: FullMockRecordPlan = { v: 1 as const, key: newPlanKey(), kind: "full-mock" as const, code, subject, paper, objective, subjectiveQNumbers: subjectiveQuestions.map((q) => q.qNumber), ...(focus ? { focus } : {}) };
+  // DURABLE-CI-1 (#2010 review N1 — never charged twice): the plan key comes from the CONTENT (paper, code, the uploaded sheet). A key
+  // minted per tap made a retry after a poll give-up a DIFFERENT request body, so gradingJobs dropped the kept job and graded (and
+  // charged) the same sheet again; the same sheet now resumes the kept job.
+  const planKeyNow = await contentPlanKey("full-mock", [code, paper.worksheetId, upload.imageBase64]);
+  const planBody: FullMockRecordPlan = { v: 1 as const, key: planKeyNow, kind: "full-mock" as const, code, subject, paper, objective, subjectiveQNumbers: subjectiveQuestions.map((q) => q.qNumber), ...(focus ? { focus } : {}) };
   const recordPlan = durablePlanWanted(user, args.job) ? planIfFits(planBody) : undefined;
   const intakeKey = recordPlan?.key ?? resumedPlanKey(args.job);
   const intakeItems = (body: WorksheetGradeResponse | null) =>
@@ -440,16 +445,30 @@ export async function gradeFullMockMissingPage(args: {
   /** The sitting's frozen Section A score (review S4: with it the request carries the record plan). */
   objective?: ObjectiveScore | null;
 }): Promise<MissingPageOutcome> {
-  const { user, paper, subject, response, indexes, image, focus } = args;
-  const listed = indexes.flatMap((i) => {
-    const row = response.results[i];
-    const q = row ? paper.questions.find((x) => x.qNumber === row.qNumber) : undefined;
-    return q ? [q] : [];
-  });
+  const { user, paper, subject, response, image, focus } = args;
+  const listedOf = (idx: number[]) =>
+    idx.flatMap((i) => {
+      const row = response.results[i];
+      const q = row ? paper.questions.find((x) => x.qNumber === row.qNumber) : undefined;
+      return q ? [q] : [];
+    });
+  let indexes = args.indexes;
+  let listed = listedOf(indexes);
   if (listed.length === 0) return { kind: "unread" };
   // REVIEW S4 — the job path (a retry resumes the same job, never a second charge) with the carried plan (a closed tab merges).
-  const key = await missingPageKey(paper.worksheetId, listed.map((q) => q.qNumber), image.imageBase64);
-  const job = missingPageJob(paper.worksheetId);
+  let key = await missingPageKey(paper.worksheetId, listed.map((q) => q.qNumber), image.imageBase64);
+  // #2010 review N1: a DIFFERENT page sent while an earlier missing-page grade of this paper is still stored (running, or its poll
+  // gave up): the earlier grade is finished FIRST — its listed rows, its key, its job (polled, nothing sent) — so no question is
+  // graded (or charged) twice. The student is told; the new page can be sent again for anything still missing.
+  const jobUid = user?.uid && !user.isLocalSession ? user.uid : null;
+  const prior = priorMissingPage(jobUid, paper.worksheetId, key);
+  if (prior) {
+    indexes = prior.indexes;
+    listed = listedOf(indexes);
+    key = prior.key;
+    if (listed.length === 0) return { kind: "unread" };
+  }
+  const job = missingPageJob(paper.worksheetId, { uid: jobUid, key, indexes, resume: !!prior });
   const plan = args.objective && user?.uid && !user.isLocalSession ? missingPagePlanFor("full-mock", { key, code: args.code, subject, paper, objective: args.objective, response, listed: listed.map((q) => q.qNumber), ...(focus ? { focus } : {}) }) : undefined;
   const reply = await gradeWorksheet(
     { worksheetId: paper.worksheetId, subject: paper.subject, questions: listed.map(chapterTestQuestionInput), imageBase64: image.imageBase64, imageMimeType: image.imageMimeType, ...(plan ? { recordPlan: plan } : {}) },
@@ -457,7 +476,7 @@ export async function gradeFullMockMissingPage(args: {
   );
   const built = plan && user?.uid && reply && reply.ok !== false ? finalizeRecordPlan(plan, reply, user.uid) : null;
   const local = mergeMissingPageReply(response, indexes, reply);
-  if (local.changed.length === 0) return { kind: "unread" };
+  if (local.changed.length === 0) return { kind: "unread", ...(prior ? { earlierPage: true as const } : {}) };
   const merged = built ? built.payload.response : local.response;
   const changed = local.changed;
   saveWorksheetGrade(paper.worksheetId, merged);
@@ -491,7 +510,7 @@ export async function gradeFullMockMissingPage(args: {
   } catch (error) {
     console.warn("[fullMockGradeService] missing-page record write failed", error);
   }
-  return { kind: "merged", response: merged, changed, ...(savedCode ? { savedCode } : {}), ...(savedRecord ? { record: savedRecord } : {}) };
+  return { kind: "merged", response: merged, changed, ...(prior ? { earlierPage: true as const } : {}), ...(savedCode ? { savedCode } : {}), ...(savedRecord ? { record: savedRecord } : {}) };
 }
 
 /**

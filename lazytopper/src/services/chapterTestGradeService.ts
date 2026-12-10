@@ -45,12 +45,13 @@ import { scoreObjective } from "../lib/objectiveScoring";
 import { applyReveal, bankModelOf, revealPick } from "../lib/revealAnswer";
 import { REVEAL_FAILED_COPY } from "../lib/revealAnswerCopy";
 import { chapterTestFinalResponse } from "./paperGradeResponse";
-import { finalizeRecordPlan, interruptedBody, newPlanKey, planIfFits, type ChapterTestRecordPlan, type ServerMiIntake } from "./durableRecordPlan";
+import { contentPlanKey } from "./contentPlanKey";
+import { finalizeRecordPlan, interruptedBody, planIfFits, type ChapterTestRecordPlan, type ServerMiIntake } from "./durableRecordPlan";
 import { durablePlanWanted, noteGradeSaved, noteGradeSent, pageMiIntake, resumedPlanKey } from "./gradedWhileAway";
 import { recordRevealOnServer } from "./revealAnswerClient";
 import { adoptBankMark } from "./markOnPhoto";
 import { mergeMissingPageReply } from "../lib/missingPage";
-import { missingPageJob, missingPageKey, missingPagePlanFor } from "./missingPagePlan";
+import { missingPageJob, missingPageKey, priorMissingPage, missingPagePlanFor } from "./missingPagePlan";
 import { conceptForBankQuestionId } from "./mistakeConcept";
 import { recordAttempt } from "./practiceInsights";
 import {
@@ -315,7 +316,11 @@ export async function gradeChapterTestUpload(args: {
   // account when it finishes, even if this page is closed by then (never on a "grade the remaining N" subset or a resume).
   // REVIEW R1/N-b: the plan is built for every signed-in grade (the page's MI intake reads its items); it is SENT only with a
   // fresh background job. A resumed job finds the key it was sent with in its job store.
-  const planBody: ChapterTestRecordPlan = { v: 1 as const, key: newPlanKey(), kind: "chapter-test" as const, code, subject, topicKey, paper, objective, subjectiveQNumbers: subjectiveQuestions.map((q) => q.qNumber) };
+  // DURABLE-CI-1 (#2010 review N1 — never charged twice): the plan key comes from the CONTENT (paper, code, the uploaded sheet). A key
+  // minted per tap made a retry after a poll give-up a DIFFERENT request body, so gradingJobs dropped the kept job and graded (and
+  // charged) the same sheet again; the same sheet now resumes the kept job.
+  const planKeyNow = await contentPlanKey("chapter-test", [code, paper.worksheetId, upload.imageBase64]);
+  const planBody: ChapterTestRecordPlan = { v: 1 as const, key: planKeyNow, kind: "chapter-test" as const, code, subject, topicKey, paper, objective, subjectiveQNumbers: subjectiveQuestions.map((q) => q.qNumber) };
   const recordPlan = durablePlanWanted(user, args.job) ? planIfFits(planBody) : undefined;
   const intakeKey = recordPlan?.key ?? resumedPlanKey(args.job);
   const intakeItems = (body: WorksheetGradeResponse | null) =>
@@ -514,8 +519,8 @@ export async function markChapterTestQuestion(args: {
 /** MISSING-PAGE-1 — what an "Upload the missing / clearer page" grade did: the merged paper (rows `changed` took a new grade), or
  *  "unread" (nothing on that page could be graded: the paper is left exactly as it was). */
 export type MissingPageOutcome =
-  | { kind: "merged"; response: WorksheetGradeResponse; changed: number[]; savedCode?: string; record?: SessionRecord }
-  | { kind: "unread" };
+  | { kind: "merged"; response: WorksheetGradeResponse; changed: number[]; savedCode?: string; record?: SessionRecord; earlierPage?: true }
+  | { kind: "unread"; earlierPage?: true };
 
 /**
  * MISSING-PAGE-1 (owner rulings A, 10 Dec 2026) — "Upload the missing / clearer page" on a Chapter Test result. ONLY the listed
@@ -542,17 +547,31 @@ export async function gradeChapterTestMissingPage(args: {
    *  still merges server-side); without it the grade is still a job (a retry never charges twice). */
   objective?: ObjectiveScore | null;
 }): Promise<MissingPageOutcome> {
-  const { user, paper, subject, topicKey, response, indexes, image } = args;
-  const listed = indexes.flatMap((i) => {
-    const row = response.results[i];
-    const q = row ? paper.questions.find((x) => x.qNumber === row.qNumber) : undefined;
-    return q ? [q] : [];
-  });
+  const { user, paper, subject, topicKey, response, image } = args;
+  const listedOf = (idx: number[]) =>
+    idx.flatMap((i) => {
+      const row = response.results[i];
+      const q = row ? paper.questions.find((x) => x.qNumber === row.qNumber) : undefined;
+      return q ? [q] : [];
+    });
+  let indexes = args.indexes;
+  let listed = listedOf(indexes);
   if (listed.length === 0) return { kind: "unread" };
   // REVIEW S4 — the job path: the same page sent again resumes the same job (content-derived key), and the plan's carry lets the
   // server merge and save the paper even if this tab is closed.
-  const key = await missingPageKey(paper.worksheetId, listed.map((q) => q.qNumber), image.imageBase64);
-  const job = missingPageJob(paper.worksheetId);
+  let key = await missingPageKey(paper.worksheetId, listed.map((q) => q.qNumber), image.imageBase64);
+  // #2010 review N1: a DIFFERENT page sent while an earlier missing-page grade of this paper is still stored (running, or its poll
+  // gave up): the earlier grade is finished FIRST — its listed rows, its key, its job (polled, nothing sent) — so no question is
+  // graded (or charged) twice. The student is told; the new page can be sent again for anything still missing.
+  const jobUid = user?.uid && !user.isLocalSession ? user.uid : null;
+  const prior = priorMissingPage(jobUid, paper.worksheetId, key);
+  if (prior) {
+    indexes = prior.indexes;
+    listed = listedOf(indexes);
+    key = prior.key;
+    if (listed.length === 0) return { kind: "unread" };
+  }
+  const job = missingPageJob(paper.worksheetId, { uid: jobUid, key, indexes, resume: !!prior });
   const plan = args.objective && user?.uid && !user.isLocalSession ? missingPagePlanFor("chapter-test", { key, code: args.code, subject, topicKey, paper, objective: args.objective, response, listed: listed.map((q) => q.qNumber) }) : undefined;
   const reply = await gradeWorksheet(
     { worksheetId: paper.worksheetId, subject: paper.subject, questions: listed.map(chapterTestQuestionInput), imageBase64: image.imageBase64, imageMimeType: image.imageMimeType, ...(plan ? { recordPlan: plan } : {}) },
@@ -561,7 +580,7 @@ export async function gradeChapterTestMissingPage(args: {
   // THE merge — the server's own when the plan is there (one builder: the page's paper IS the server's), else the page's.
   const built = plan && user?.uid && reply && reply.ok !== false ? finalizeRecordPlan(plan, reply, user.uid) : null;
   const local = mergeMissingPageReply(response, indexes, reply);
-  if (local.changed.length === 0) return { kind: "unread" };
+  if (local.changed.length === 0) return { kind: "unread", ...(prior ? { earlierPage: true as const } : {}) };
   const merged = built ? built.payload.response : local.response;
   const changed = local.changed;
   saveWorksheetGrade(paper.worksheetId, merged);
@@ -596,7 +615,7 @@ export async function gradeChapterTestMissingPage(args: {
   } catch (error) {
     console.warn("[chapterTestGradeService] missing-page record write failed", error);
   }
-  return { kind: "merged", response: merged, changed, ...(savedCode ? { savedCode } : {}), ...(savedRecord ? { record: savedRecord } : {}) };
+  return { kind: "merged", response: merged, changed, ...(prior ? { earlierPage: true as const } : {}), ...(savedCode ? { savedCode } : {}), ...(savedRecord ? { record: savedRecord } : {}) };
 }
 
 /** REVEAL-ANSWER-1 — what a reveal did: the paper with the row revealed (and, signed in, the record as re-saved), or why not. */

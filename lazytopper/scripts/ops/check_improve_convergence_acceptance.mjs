@@ -1050,15 +1050,18 @@ check('PI (H7, marks not counts): v2 marks ride the attempt ONLY versioned',
 }
 
 // ── checkImproveGradeService.ts — superseded by owner ruling 2026-10-05: taxonomy and wording; marks not counts
-const cigsSrc = stripComments(read(path.join(LAZY, 'src', 'services', 'checkImproveGradeService.ts')));
+// DURABLE-CI-1: the one-question adapter moved verbatim to services/ciRecordBuilders.ts (re-exported by the service); its pins
+// read it there. persistCiBuilt is the durable twin of persistCheckImproveSession: each persist writes ONE record + ONE payload.
+const cigsSrc = stripComments(read(path.join(LAZY, 'src', 'services', 'checkImproveGradeService.ts'))) + '\n' + stripComments(read(path.join(LAZY, 'src', 'services', 'ciRecordBuilders.ts')));
 check('CIGS (H4/H9): the adapter carries GA-38\'s objective flag AND the v2 fields itself',
   /graded\.objective === true \? \{ objective: true \} : \{\}/.test(cigsSrc) && /\.\.\.v2GradeFields\(graded\)/.test(cigsSrc));
 check('CIGS (H4/H9): an answer NOT graded becomes "nothing graded, one pending" — never a graded 0',
   /if \(!isGradedQuestion\(result\)\) \{[\s\S]{0,200}?gradedCount: 0,\s*pendingCount: 1,/.test(cigsSrc));
 check('CIGS (H4/H9): ONE path — no caller-side echo patch (withV2Echo / withObjectiveEcho) anywhere under src/',
   !shippedSrc().some((x) => /\bwith(V2|Objective)Echo\b/.test(x.src)));
-check('CIGS: ONE persist = ONE record + ONE payload (the double-write hazard the ban guarded)',
-  (cigsSrc.match(/writeSessionRecord\(/g) || []).length === 1 && (cigsSrc.match(/writeSessionPerQuestion\(/g) || []).length === 1);
+check('CIGS: ONE persist = ONE record + ONE payload (the double-write hazard the ban guarded) — persistCheckImproveSession and its durable twin persistCiBuilt, one each',
+  (cigsSrc.match(/writeSessionRecord\(/g) || []).length === 2 && (cigsSrc.match(/writeSessionPerQuestion\(/g) || []).length === 2
+    && /export function persistCiBuilt\(/.test(cigsSrc));
 
 // ── MistakeIntelCard.tsx — superseded by owner ruling 2026-10-05: taxonomy and wording; marks not counts
 const micSrc = stripComments(read(path.join(LAZY, 'src', 'components', 'desktop', 'MistakeIntelCard.tsx')));

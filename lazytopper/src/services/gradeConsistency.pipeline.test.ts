@@ -108,6 +108,17 @@ vi.mock("firebase/firestore", () => {
       return ref;
     },
     getDoc: async (ref: Ref) => snap(ref.path, H.store.get(ref.path)),
+    // DURABLE-CI-1: the Answer Checker now CLAIMS its MI intake (gradedWhileAway.claimMiIntake) — a transaction, as in Firestore.
+    runTransaction: async (_db: unknown, fn: (tx: unknown) => Promise<unknown>) =>
+      fn({
+        get: async (ref: Ref) => snap(ref.path, H.store.get(ref.path)),
+        update: (ref: Ref, data: Record<string, unknown>) => {
+          H.store.set(ref.path, { ...(H.store.get(ref.path) ?? {}), ...clone(data) });
+        },
+        set: (ref: Ref, data: Record<string, unknown>) => {
+          H.store.set(ref.path, clone(data));
+        },
+      }),
     getDocs: async (qOrCol: Ref | Q) => {
       const q: Q = (qOrCol as Q).__kind === "query" ? (qOrCol as Q) : { __kind: "query", col: qOrCol as Ref, clauses: [] };
       const prefix = q.col.path + "/";

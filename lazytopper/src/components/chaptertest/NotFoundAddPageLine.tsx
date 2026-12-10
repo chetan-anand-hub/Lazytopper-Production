@@ -6,20 +6,33 @@
  * Renders nothing when nothing on the paper is missing or unreadable.
  */
 import type { WorksheetGradeResponse } from "../../ai/aiClient";
-import { MISSING_PAGE_ACTION, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../../lib/missingPage";
+import { CLEARER_PHOTO_ACTION, MISSED_PAGE_LEAD, MISSED_PAGE_TAIL, MISSING_PAGE_ACTION, NOT_FOUND_NOTHING_OWED, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../../lib/missingPage";
 
 export default function NotFoundAddPageLine({ response, onAddPage }: { response: WorksheetGradeResponse | null | undefined; onAddPage?: () => void }) {
   const sum = missingPageSummary(response);
   if (!sum) return null;
   return (
     <p className="lt-ct__nfna" data-testid="ct-missing-page">
-      {sum.notFound.length > 0 && <b data-testid="ct-missing-page-not-found">{notFoundBoxLine(sum.notFound)}</b>}
+      {sum.notFound.length > 0 && <b data-testid="ct-missing-page-not-found">{notFoundBoxLine(sum.notFound, sum.notFoundCounted)}</b>}
+      {sum.notFound.length > 0 && sum.notFoundCounted && <span className="lt-ct__nfna-sub"> {NOT_FOUND_NOTHING_OWED}</span>}
+      {sum.notFound.length > 0 && onAddPage && (
+        <span className="lt-ct__nfna-sub">
+          {" "}{MISSED_PAGE_LEAD}{" "}
+          <button type="button" className="lt-ct__nfna-btn" data-testid="ct-add-page" onClick={onAddPage}>
+            {MISSING_PAGE_ACTION}
+          </button>{" "}
+          {MISSED_PAGE_TAIL}
+        </span>
+      )}
       {sum.notFound.length > 0 && sum.unreadable.length > 0 && <br />}
       {sum.unreadable.length > 0 && <b data-testid="ct-missing-page-unreadable">{unreadableBoxLine(sum.unreadable)}</b>}
-      {onAddPage && (
-        <button type="button" className="lt-ct__nfna-btn" data-testid="ct-add-page" onClick={onAddPage}>
-          {MISSING_PAGE_ACTION}
-        </button>
+      {sum.unreadable.length > 0 && onAddPage && (
+        <>
+          {" "}—{" "}
+          <button type="button" className="lt-ct__nfna-btn" data-testid={sum.notFound.length > 0 ? "ct-add-clearer" : "ct-add-page"} onClick={onAddPage}>
+            {CLEARER_PHOTO_ACTION}
+          </button>
+        </>
       )}
     </p>
   );

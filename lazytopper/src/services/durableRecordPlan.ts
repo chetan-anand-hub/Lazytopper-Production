@@ -24,10 +24,13 @@
 // TEXT ONLY: the plan carries the paper's printed questions and the objective score. NEVER an image (minors' data).
 // PURE: no Firebase, no window, no fetch — the server runs it in plain Node.
 
-import type { WorksheetGradeResponse, WorksheetQuestionGrade } from "../ai/aiClient";
+import type { CheckSolutionResponse, WorksheetGradeResponse, WorksheetQuestionGrade } from "../ai/aiClient";
 import type { PersistedWorksheet, PersistedWorksheetQuestion } from "./worksheetSessionStore";
 import type { ObjectiveScore } from "./chapterTestGradeService";
-import type { SessionFocusAggregates, SessionPerQuestionPayload, SessionRecord, SessionSubject, SessionSurface } from "./sessionRecords";
+import type { SessionFocusAggregates, SessionPerQuestionPayload, SessionRecord, SessionSubject, SessionSurface, SessionTopicSource } from "./sessionRecords";
+import type { DetectionOverrideLog } from "./practiceInsights";
+import type { CiQuestionFiling } from "../utils/checkImprovePaper";
+import { ciPaperRecord, ciPaperShown, ciSingleRecord, type CiDetectedLite, type CiMiItem, type CiQuestionTopic, type CiSingleMi } from "./ciRecordBuilders";
 import { isGradedQuestion, withEffectiveCounts } from "../lib/mistakeDisplay";
 import { chapterTestFinalResponse, fullMockFinalResponse, worksheetFinalResponse } from "./paperGradeResponse";
 import { buildChapterTestSessionRecord, buildFullMockSessionRecord, buildWorksheetSessionRecord } from "./sessionRecordBuilders";
@@ -76,17 +79,61 @@ export interface FullMockRecordPlan extends CarriedPlan {
   subjectiveQNumbers: number[];
   focus?: SessionFocusAggregates;
 }
-export type RecordPlan = WorksheetRecordPlan | ChapterTestRecordPlan | FullMockRecordPlan;
+/** DURABLE-CI-1 — an Answer Checker WHOLE PAPER (multi-question upload). The chapters are looked up BEFORE the grade is sent (the
+ *  page's own per-question read), so the server files each question under its own subject and chapter, exactly as the page does. */
+export interface CiPaperRecordPlan extends CarriedPlan {
+  v: typeof RECORD_PLAN_VERSION;
+  key: string;
+  kind: "ci-paper";
+  code: string;
+  /** The session name minted with the code (the mixed title is derived from the graded paper, as on the page). */
+  title: string;
+  filing: CiQuestionFiling;
+  /** The paper's provenance when it is not mixed (deriveTopicSource of the confirmed read). */
+  topicSource: SessionTopicSource;
+  topics: CiQuestionTopic[];
+  detected: CiDetectedLite[];
+  /** The earlier saved copy of this paper, only when it holds a revealed question (its worked solution is carried). */
+  earlier?: { results: WorksheetQuestionGrade[] };
+}
+/** DURABLE-CI-1 — an Answer Checker SINGLE question (the one-question job's body is a single check reply). */
+export interface CiSingleRecordPlan {
+  v: typeof RECORD_PLAN_VERSION;
+  key: string;
+  kind: "ci-single";
+  code: string;
+  title: string;
+  subject: "Maths" | "Science";
+  topicName: string;
+  topicSlug: string;
+  topicSource: SessionTopicSource;
+  question: string;
+  marksSource?: string;
+  detectionOverride?: DetectionOverrideLog | null;
+}
+export type RecordPlan = WorksheetRecordPlan | ChapterTestRecordPlan | FullMockRecordPlan | CiPaperRecordPlan | CiSingleRecordPlan;
 
 /** The question facts the MI front door reads (`record*Question` reads exactly these). */
 export type MiQuestion = Pick<PersistedWorksheetQuestion, "qNumber" | "id" | "subject" | "topicKey" | "topicLabel" | "questionText">;
 /** What the page would have fed MI for this grade, kept on the server-written payload for the next app open. */
 export interface ServerMiIntake {
   v: typeof RECORD_PLAN_VERSION;
-  surface: Extract<SessionSurface, "worksheet" | "chapter-test" | "full-mock">;
+  surface: Extract<SessionSurface, "worksheet" | "chapter-test" | "full-mock" | "check-improve">;
   /** The submission identity (`ws:` / `ct:` / `fm:` + worksheetId + qN are the stable MI ids). */
   worksheetId: string;
   items: Array<{ q: MiQuestion; g: WorksheetQuestionGrade }>;
+  /** DURABLE-CI-1 — an Answer Checker paper: one item per recorded question (its own filing), fed in this order. */
+  ci?: CiMiItem[];
+  /** DURABLE-CI-1 — an Answer Checker single check: the one thing it feeds. */
+  ciSingle?: CiSingleMi;
+}
+
+/** The list an MI reader feeds, in order (progress `miIntakeFed` indexes it): bank items, an Answer Checker paper's items, or the
+ *  single check's one. PURE. */
+export function intakeFeedList(mi: ServerMiIntake): ReadonlyArray<unknown> {
+  if (Array.isArray(mi.ci)) return mi.ci;
+  if (mi.ciSingle) return [mi.ciSingle];
+  return mi.items;
 }
 
 export interface DurableResult {
@@ -98,7 +145,7 @@ export interface DurableResult {
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
 const isStr = (v: unknown): v is string => typeof v === "string" && v.length > 0;
 /** A paper code is a Firestore-safe doc id the client minted (WS- / CT- / FM-): letters, digits, dashes, underscores. */
-const CODE_RE = /^(WS|CT|FM)-[A-Za-z0-9_-]{1,60}$/;
+const CODE_RE = /^(WS|CT|FM|CI)-[A-Za-z0-9_-]{1,60}$/;
 /** A plan key: 16-64 url-safe characters (newPlanKey makes 32 hex). */
 const KEY_RE = /^[A-Za-z0-9_-]{16,64}$/;
 
@@ -117,6 +164,7 @@ function isObjective(v: unknown): v is ObjectiveScore {
   return isObj(v) && Array.isArray(v.results) && v.results.every((r) => isObj(r) && Number.isInteger(r.qNumber) && typeof r.awarded === "number" && typeof r.total === "number");
 }
 const isSubject = (v: unknown): v is SessionSubject => v === "maths" || v === "science";
+const isTopicSource = (v: unknown): v is SessionTopicSource => v === "bank-matched" || v === "confirmed" || v === "inferred" || v === "mixed";
 
 /**
  * Structural check of an UNTRUSTED plan (it arrives in the request body). A plan can only ever write into the verified
@@ -128,6 +176,18 @@ export function isRecordPlan(v: unknown): v is RecordPlan {
   if (!isStr(v.key) || !KEY_RE.test(v.key)) return false;
   if (v.carry !== undefined && !isPlanCarry(v.carry)) return false;
   if (v.kind === "worksheet") return v.code.startsWith("WS-") && isPaper(v.worksheet);
+  if (v.kind === "ci-paper" || v.kind === "ci-single") {
+    if (!v.code.startsWith("CI-") || typeof v.title !== "string" || !isTopicSource(v.topicSource)) return false;
+    if (v.kind === "ci-single") {
+      return (v.subject === "Maths" || v.subject === "Science") && typeof v.topicName === "string" && typeof v.topicSlug === "string" && typeof v.question === "string";
+    }
+    const f = v.filing as Record<string, unknown> | undefined;
+    if (!isObj(f) || (f.subject !== "Maths" && f.subject !== "Science") || typeof f.topicName !== "string" || typeof f.topicSlug !== "string") return false;
+    if (!Array.isArray(v.topics) || !v.topics.every((t) => isObj(t) && Number.isInteger(t.qNumber) && typeof t.topicSlug === "string" && typeof t.topicName === "string")) return false;
+    if (!Array.isArray(v.detected) || !v.detected.every((d) => isObj(d) && Number.isInteger(d.questionNumber) && typeof d.questionText === "string")) return false;
+    if (v.earlier !== undefined && !(isObj(v.earlier) && Array.isArray(v.earlier.results))) return false;
+    return true;
+  }
   if (v.kind !== "chapter-test" && v.kind !== "full-mock") return false;
   if (!v.code.startsWith(v.kind === "chapter-test" ? "CT-" : "FM-")) return false;
   if (!isSubject(v.subject) || !isPaper(v.paper) || !isObjective(v.objective)) return false;
@@ -151,8 +211,24 @@ function miQuestionOf(q: PersistedWorksheetQuestion): MiQuestion {
  * totals). Null when there is nothing honest to record (not ok / no rows / a plan that does not fit the body).
  */
 export function finalizeRecordPlan(plan: RecordPlan, gradeBody: WorksheetGradeResponse | null | undefined, uid: string): DurableResult | null {
+  // DURABLE-CI-1 — an Answer Checker single check: its body is the single check reply (never a paper's rows).
+  if (plan.kind === "ci-single") {
+    const graded = gradeBody as unknown as CheckSolutionResponse | null | undefined;
+    if (!uid || !graded || Array.isArray((graded as { results?: unknown }).results)) return null;
+    const built = ciSingleRecord({ ...plan, graded, uid });
+    if (!built) return null;
+    return { record: built.record, payload: built.payload, mi: { v: RECORD_PLAN_VERSION, surface: "check-improve", worksheetId: built.record.worksheetId, items: [], ciSingle: built.mi } };
+  }
   // MISSING-PAGE-1 (ruling D): a carried subset's rows go back into the paper first — the page's own merge (planCarry.ts).
   const body = plan.carry ? mergeCarriedBody(plan.carry, planWorksheetId(plan), gradeBody) : gradeBody;
+  if (plan.kind === "ci-paper") {
+    // DURABLE-CI-1 — an Answer Checker whole paper: the page's composition (ciRecordBuilders.ts), filed per question.
+    if (!uid || !body || body.ok !== true || !Array.isArray(body.results) || body.results.length === 0) return null;
+    const shown = ciPaperShown({ raw: body, topics: plan.topics, detected: plan.detected, earlier: plan.earlier ?? null });
+    const built = ciPaperRecord({ code: plan.code, title: plan.title, filing: plan.filing, topicSource: plan.topicSource, shown, detected: plan.detected, uid });
+    if (!built) return null;
+    return { record: built.record, payload: built.payload, mi: { v: RECORD_PLAN_VERSION, surface: "check-improve", worksheetId: built.record.worksheetId, items: [], ci: built.items } };
+  }
   if (!uid || !body || body.ok !== true || !Array.isArray(body.results) || body.results.length === 0) return null;
   if (plan.kind === "worksheet") {
     const ws = plan.worksheet;
@@ -213,6 +289,7 @@ export function interruptedBody(worksheetId: string, results: WorksheetQuestionG
 
 /** The plan's paper identity (the record's `worksheetId`): RECORD-SAFE-1 — a plan never replaces another paper's record. */
 export function planWorksheetId(plan: RecordPlan): string {
+  if (plan.kind === "ci-paper" || plan.kind === "ci-single") return `ci:${plan.code}`; // buildCheckImproveSessionRecord's anchor
   return plan.kind === "worksheet" ? plan.worksheet.worksheetId : plan.paper.worksheetId;
 }
 

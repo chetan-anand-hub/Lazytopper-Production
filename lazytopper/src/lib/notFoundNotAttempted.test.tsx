@@ -208,11 +208,14 @@ describe("MISSING-PAGE-1 — the scorecard (live + re-open), the result card and
     expect(v.boardScore).toEqual(boardScoreFor(view, false));
     expect(v.notFoundNotAttempted).toBeNull();
     render(<ResultsScorecard variant={v} onClose={() => {}} />);
-    expect(screen.getByTestId("sc-missing-page-not-found").textContent).toBe("Q33, Q34 · No answer found on your pages");
+    expect(screen.getByTestId("sc-missing-page-not-found").textContent).toBe("Q33, Q34 · No answer found on your pages — counted as Not attempted · 0.");
+    // owner UX ruling (10 Dec): nothing is owed for an answer the student simply did not know
+    expect(screen.getByTestId("sc-missing-page-nothing-owed").textContent).toBe("Didn't answer these? Nothing to do — the model answers are in your graded sheet.");
+    expect(screen.getByTestId("sc-missing-page-not-found-sec").textContent).toContain("Missed a page? Upload the missing page — only these questions will be checked.");
     expect(screen.queryByTestId("sc-not-found-not-attempted")).toBeNull();
     expect(document.body.textContent).not.toContain("upload all your pages again");
     expect(document.body.textContent).not.toContain("Upload all pages again");
-    expect(screen.getByTestId("sc-missing-page-btn").textContent).toBe("Upload the missing / clearer page");
+    expect(screen.getByTestId("sc-missing-page-btn").textContent).toBe("Upload the missing page");
     fireEvent.click(screen.getByTestId("sc-missing-page-btn"));
     expect(onUpload).toHaveBeenCalledTimes(1);
   });
@@ -221,8 +224,10 @@ describe("MISSING-PAGE-1 — the scorecard (live + re-open), the result card and
     const r = fm(sheet((q) => (q === 33 ? notFound(q) : q === 34 ? unreadable(q) : null)));
     const v = withMissingPage(fullMockScorecardVariant({ name: "M", code: "FM-M-01", phase: "full", response: r, questions: PAPER.questions }), r, { onUpload: () => {} });
     render(<ResultsScorecard variant={v} onClose={() => {}} />);
-    expect(screen.getByTestId("sc-missing-page-not-found").textContent).toBe("Q33 · No answer found on your pages");
-    expect(screen.getByTestId("sc-missing-page-unreadable").textContent).toBe("Q34 · Page too blurry to read");
+    expect(screen.getByTestId("sc-missing-page-not-found").textContent).toBe("Q33 · No answer found on your pages — counted as Not attempted · 0.");
+    expect(screen.getByTestId("sc-missing-page-unreadable").textContent).toBe("Q34 · Page too blurry to read — ");
+    // its own section and button: "Q34 · Page too blurry to read — [upload a clearer photo]" (still not graded)
+    expect(screen.getByTestId("sc-missing-page-clearer-btn").textContent).toBe("upload a clearer photo");
     expect(document.querySelector('[data-grade-state="not-found"]')).toBeNull();
     expect(document.body.textContent).not.toContain("re-upload those pages");
   });
@@ -251,7 +256,7 @@ describe("MISSING-PAGE-1 — the scorecard (live + re-open), the result card and
   it("the result card's line, and nothing on a paper with no missing answer", () => {
     const onAddPage = vi.fn();
     render(<NotFoundAddPageLine response={TWO()} onAddPage={onAddPage} />);
-    expect(screen.getByTestId("ct-missing-page").textContent).toBe("Q33, Q34 · No answer found on your pagesUpload the missing / clearer page");
+    expect(screen.getByTestId("ct-missing-page").textContent).toBe("Q33, Q34 · No answer found on your pages — counted as Not attempted · 0. Didn't answer these? Nothing to do — the model answers are in your graded sheet. Missed a page? Upload the missing page — only these questions will be checked.");
     fireEvent.click(screen.getByTestId("ct-add-page"));
     expect(onAddPage).toHaveBeenCalled();
     cleanup();

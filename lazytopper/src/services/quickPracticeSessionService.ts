@@ -52,6 +52,7 @@ import { scoreObjective } from "../lib/objectiveScoring";
 import {
   gradeStateOf,
   isGradedQuestion,
+  isNotFoundOnPages,
   notGradedReasonOf,
   objectiveMarksLost,
   readMarksLostByType,
@@ -782,6 +783,66 @@ export interface QuickPracticeBatchResult {
  * still intact, so a grader outage never erases what was scored for free — and it never
  * fabricates a grade for the answers that did not come back.
  */
+/**
+ * ONE graded Quick Practice answer → the MI front door (`recordMistake`) + its score twin (`recordAttempt`). Moved out of
+ * gradeQuickPracticeBatch byte-for-byte (DURABLE-CI-1) so the batch AND the missing-page grade feed MI through the one path.
+ * Returns the outcome, or null when nothing was recorded (no grade, a revealed answer, a review-mode answer).
+ */
+async function feedQuickPracticeMi(
+  ctx: { user: AuthUser | null; subject?: string; worksheetId: string; record?: boolean | ((answer: QuickPracticeSavedAnswer) => boolean) },
+  answer: QuickPracticeSavedAnswer,
+  result: WorksheetQuestionGrade,
+): Promise<QuickPracticeMiOutcome | null> {
+  const { user, subject, worksheetId } = ctx;
+  // REVEAL-ANSWER-1 — a question the student chose to see the answer to (the server returns its final 0) is not a mistake.
+  if (result && result.revealedAnswer === true) return null;
+  // ★★★ SITE 2 of 2 — WHAT MISTAKE INTELLIGENCE STORES. This loop re-derives its own
+  // grade rather than reading `entries`, so the local objective mark MUST be applied
+  // here too or `recordAttempt` writes the model's wrong number into the store the
+  // tutor reads — invisibly, and forever. A RENDER SITE IS NOT A PRODUCTION SITE.
+  const rawCsr = batchGradeToCheckSolution(result);
+  const csr = rawCsr ? applyLocalObjectiveMark(answer, rawCsr) : null;
+  // Unresolvable objective pick ⇒ no grade ⇒ NO MI WRITE, exactly as couldNotRead does.
+  // Recording a 0 would be the fabrication this module's header forbids.
+  if (!csr) return null;
+  // PRACTICE-REVIEW-HONEST-1 — a review-mode answer is graded and shown, never recorded.
+  const record = ctx.record ?? true;
+  if (typeof record === "function" ? !record(answer) : !record) return null;
+  const questionId = String(answer.questionId);
+  const topic = String(answer.topicLabel || "");
+  const pickFields = wrongPickFields(answer.options, answer.pickedOption, answer.answer);
+  const rec = await recordMistake(user ?? null, csr, {
+    subject: String(subject || ""),
+    topic,
+    topicKey: answer.topicKey ?? undefined,
+    question: String(answer.questionText || ""),
+    questionId,
+    // SCORECARD-MI-1 (D5 / A2) — this practice session is the submission: re-grading the
+    // same session replaces; a new session (a genuine retry) is a new entry.
+    surface: "quick-practice",
+    submissionId: worksheetId,
+    // TUTOR-MEM-1 - the option the student tapped, when it was wrong (an MCQ with a stored pick only).
+    ...pickFields,
+  });
+  recordAttempt(user ?? null, {
+    subject: String(subject || ""),
+    topic,
+    topicKey: answer.topicKey ?? undefined,
+    question: String(answer.questionText || ""),
+    questionId,
+    marksScored: csr.marksAwarded,
+    marksAvailable: csr.totalMarks,
+    mode: "graded",
+    // H1 — the same submission identity as the MI entry: this practice session is the
+    // submission; re-grading it replaces, a new session is a new attempt.
+    surface: "quick-practice",
+    submissionId: worksheetId,
+    grade: csr,
+    ...pickFields,
+  });
+  return { qNumber: answer.qNumber, questionId, mistakeOutcome: rec.outcome, bridged: rec.bridged };
+}
+
 export async function gradeQuickPracticeBatch(args: {
   /** The session's stable id — echoed by the server, not interpreted here. */
   worksheetId: string;
@@ -883,59 +944,8 @@ export async function gradeQuickPracticeBatch(args: {
   const alreadyRecorded = recordedQNumbersOf(args.job?.continueFrom);
   /** ONE graded answer → the MI front door + its score twin (see §4a below). */
   const feedMi = async (answer: QuickPracticeSavedAnswer, result: WorksheetQuestionGrade): Promise<void> => {
-    // REVEAL-ANSWER-1 — a question the student chose to see the answer to (the server returns its final 0) is not a mistake.
-    if (result && result.revealedAnswer === true) return;
-    // ★★★ SITE 2 of 2 — WHAT MISTAKE INTELLIGENCE STORES. This loop re-derives its own
-    // grade rather than reading `entries`, so the local objective mark MUST be applied
-    // here too or `recordAttempt` writes the model's wrong number into the store the
-    // tutor reads — invisibly, and forever. A RENDER SITE IS NOT A PRODUCTION SITE.
-    const rawCsr = batchGradeToCheckSolution(result);
-    const csr = rawCsr ? applyLocalObjectiveMark(answer, rawCsr) : null;
-    // Unresolvable objective pick ⇒ no grade ⇒ NO MI WRITE, exactly as couldNotRead does.
-    // Recording a 0 would be the fabrication this module's header forbids.
-    if (!csr) return;
-    // PRACTICE-REVIEW-HONEST-1 — a review-mode answer is graded and shown, never recorded.
-    const record = args.record ?? true;
-    if (typeof record === "function" ? !record(answer) : !record) return;
-    const questionId = String(answer.questionId);
-    const topic = String(answer.topicLabel || "");
-    const pickFields = wrongPickFields(answer.options, answer.pickedOption, answer.answer);
-    // eslint-disable-next-line no-await-in-loop
-    const rec = await recordMistake(user ?? null, csr, {
-      subject: String(subject || ""),
-      topic,
-      topicKey: answer.topicKey ?? undefined,
-      question: String(answer.questionText || ""),
-      questionId,
-      // SCORECARD-MI-1 (D5 / A2) — this practice session is the submission: re-grading the
-      // same session replaces; a new session (a genuine retry) is a new entry.
-      surface: "quick-practice",
-      submissionId: worksheetId,
-      // TUTOR-MEM-1 - the option the student tapped, when it was wrong (an MCQ with a stored pick only).
-      ...pickFields,
-    });
-    recordAttempt(user ?? null, {
-      subject: String(subject || ""),
-      topic,
-      topicKey: answer.topicKey ?? undefined,
-      question: String(answer.questionText || ""),
-      questionId,
-      marksScored: csr.marksAwarded,
-      marksAvailable: csr.totalMarks,
-      mode: "graded",
-      // H1 — the same submission identity as the MI entry: this practice session is the
-      // submission; re-grading it replaces, a new session is a new attempt.
-      surface: "quick-practice",
-      submissionId: worksheetId,
-      grade: csr,
-      ...pickFields,
-    });
-    miOutcomes.push({
-      qNumber: answer.qNumber,
-      questionId,
-      mistakeOutcome: rec.outcome,
-      bridged: rec.bridged,
-    });
+    const out = await feedQuickPracticeMi({ user: user ?? null, subject, worksheetId, record: args.record }, answer, result);
+    if (out) miOutcomes.push(out);
   };
 
   let response: WorksheetGradeResponse;
@@ -1124,4 +1134,87 @@ export async function gradeQuickPracticeBatch(args: {
     overCapQNumbers,
     miOutcomes,
   };
+}
+
+/** QP-MISSING-PAGE-1 — what an "Upload the missing page" grade did on a Quick Practice set. */
+export type QuickPracticeMissingPageOutcome =
+  | { kind: "merged"; entries: QuickPracticeEntry[]; changed: number[]; earlierPage?: true }
+  | { kind: "unread"; earlierPage?: true };
+
+/**
+ * QP-MISSING-PAGE-1 (DURABLE-CI-1 scope 2; owner rulings A of MISSING-PAGE-1, 10 Dec 2026) — "Upload the missing page" on a graded
+ * Quick Practice set. ONLY the listed answers (no answer found on their photo / photo too blurry; `listed` = their qNumbers) are
+ * graded, from the ONE page the student uploads (the document transport), under the SET's own id — so fair use and the charge count
+ * ONLY those that come back graded (server/grading/charge.cjs), each once (the listed rows were not chargeable on the first grade).
+ * The same job path as the paper surfaces (#2010 review N1): content-derived Idempotency-Key, the job kept per student + set in
+ * sessionStorage (a reload or a retry resumes it, never a second charge), and a DIFFERENT page sent while an earlier one is still
+ * stored waits for the earlier one.
+ * MERGE: a listed answer takes its new grade only when it came back a real grade; still not found / still blurry keeps its row
+ * (never a guessed mark). MI: only the newly graded answers, once each, through the batch's own MI path (bare bank ids). The page
+ * re-writes the set's record from the merged entries (its record effect).
+ */
+export async function gradeQuickPracticeMissingPage(args: {
+  worksheetId: string;
+  subject?: string;
+  answers: QuickPracticeSavedAnswer[];
+  entries: QuickPracticeEntry[];
+  listed: number[];
+  image: { imageBase64: string; imageMimeType: string };
+  user: AuthUser | null | undefined;
+  /** Test seam. Production omits it and gets `gradeWorksheet`. */
+  grade?: (req: Parameters<typeof gradeWorksheet>[0], opts?: PaidCallOptions) => Promise<WorksheetGradeResponse>;
+}): Promise<QuickPracticeMissingPageOutcome> {
+  const { worksheetId, subject, user, image } = args;
+  const grade = args.grade ?? gradeWorksheet;
+  const byQ = new Map(args.answers.map((a) => [a.qNumber, a] as const));
+  let listed = [...new Set(args.listed)].filter((n) => byQ.has(n)).sort((a, b) => a - b);
+  if (listed.length === 0) return { kind: "unread" };
+  const { missingPageJob, missingPageKey, priorMissingPage } = await import("./missingPagePlan");
+  let key = await missingPageKey(worksheetId, listed, image.imageBase64);
+  const jobUid = user?.uid && !user.isLocalSession ? user.uid : null;
+  // #2010 review N1: an earlier page of this set still stored -> finish IT first (its answers, its key; polled, nothing sent).
+  const prior = priorMissingPage(jobUid, worksheetId, key);
+  if (prior) {
+    listed = prior.indexes.filter((n) => byQ.has(n));
+    key = prior.key;
+    if (listed.length === 0) return { kind: "unread", earlierPage: true };
+  }
+  const job = missingPageJob(worksheetId, { uid: jobUid, key, indexes: listed, resume: !!prior });
+  const questions = listed.map((n) => buildBatchQuestionInput(byQ.get(n)!));
+  const reply = await grade(
+    { worksheetId, ...(subject ? { subject } : {}), questions, imageBase64: image.imageBase64, imageMimeType: image.imageMimeType },
+    { surface: "quick-practice", job },
+  );
+  const earlier = prior ? { earlierPage: true as const } : {};
+  if (!reply || reply.ok !== true || !Array.isArray(reply.results)) return { kind: "unread", ...earlier };
+  const sent = new Set(listed);
+  const rowByQ = new Map<number, WorksheetQuestionGrade>();
+  for (const r of reply.results) {
+    const n = Number(r && r.qNumber);
+    if (sent.has(n) && !rowByQ.has(n)) rowByQ.set(n, r);
+  }
+  const changed: number[] = [];
+  const entries = args.entries.map((e) => ({ ...e }));
+  for (const n of listed) {
+    const row = rowByQ.get(n);
+    const answer = byQ.get(n)!;
+    // only a REAL grade replaces the row: still not found / still blurry keeps it (never a guessed mark)
+    if (!row || !isGradedQuestion(row) || isNotFoundOnPages(row)) continue;
+    const raw = batchGradeToCheckSolution(row);
+    const graded = raw ? applyLocalObjectiveMark(answer, raw) : null;
+    if (!graded) continue;
+    const i = entries.findIndex((e) => e.questionId === String(answer.questionId));
+    if (i < 0) continue;
+    const { notFoundOnPages: _nf, notGraded: _ng, notGradedReason: _nr, ...rest } = entries[i];
+    entries[i] = { ...rest, graded };
+    changed.push(n);
+    try {
+      // eslint-disable-next-line no-await-in-loop
+      await feedQuickPracticeMi({ user: user ?? null, subject, worksheetId }, answer, row);
+    } catch (e) {
+      console.warn("[quickPracticeSessionService] MI record for a missing-page answer failed (grade preserved)", e);
+    }
+  }
+  if (changed.length === 0) return { kind: "unread", ...earlier };
+  return { kind: "merged", entries, changed, ...earlier };
 }

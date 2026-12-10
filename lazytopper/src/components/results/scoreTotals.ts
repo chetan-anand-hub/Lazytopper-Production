@@ -52,7 +52,7 @@ function marksPhrase(m: number): string {
 function notMarkedAction(results: ResponseLike["results"]): string {
   const unmarked = results.filter((r) => gradeStateOf(r) !== "graded");
   if (unmarked.length === 0) return "see the list below to complete";
-  if (unmarked.every((r) => isNotFoundOnPages(r))) return "add the missing page to complete";
+  if (unmarked.every((r) => isNotFoundOnPages(r))) return "upload the missing page if you answered them";
   if (unmarked.every((r) => (gradeStateOf(r) === "could-not-read" && !isNotFoundOnPages(r)) || gradeStateOf(r) === "unread-option")) {
     return "upload a clearer photo to complete";
   }

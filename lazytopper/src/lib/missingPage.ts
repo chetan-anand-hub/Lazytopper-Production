@@ -22,7 +22,20 @@ import { gradeStateOf, isGradedQuestion, isNotFoundOnPages, withEffectiveCounts 
 import { isNotFoundNotAttempted } from "./notFoundNotAttempted";
 import { AWAITING_UPLOAD_NOTE } from "./revealAnswerCopy";
 
-export const MISSING_PAGE_ACTION = "Upload the missing / clearer page";
+/** OWNER UX RULING (10 Dec 2026, DURABLE-CI-1): a student who simply didn't know the answer must see that NOTHING is owed. The box:
+ *     "Q26–Q38 · No answer found on your pages — counted as Not attempted · 0."
+ *     "Didn't answer these? Nothing to do — the model answers are in your graded sheet."
+ *     "Missed a page? [Upload the missing page] — only these questions will be checked."
+ *     "Q31 · Page too blurry to read — [upload a clearer photo]"   (still not graded) */
+export const MISSING_PAGE_ACTION = "Upload the missing page";
+export const CLEARER_PHOTO_ACTION = "upload a clearer photo";
+/** The one-page upload dialog's title (it takes the missing page or the clearer photo). */
+export const MISSING_PAGE_DIALOG_TITLE = "Upload the missing / clearer page";
+export const NOT_FOUND_NOTHING_OWED = "Didn't answer these? Nothing to do — the model answers are in your graded sheet.";
+export const MISSED_PAGE_LEAD = "Missed a page?";
+export const MISSED_PAGE_TAIL = "— only these questions will be checked.";
+/** The secondary actions (mark on the photo, show the answer), after the upload line. */
+export const MISSING_PAGE_MORE_OPTIONS = "More options";
 /** The single-question surfaces (Answer Checker one question, Important Questions). */
 export const SINGLE_REUPLOAD_LINE = "We couldn't find / read your answer — upload it again";
 export const SINGLE_REUPLOAD_ACTION = "Upload it again";
@@ -31,17 +44,33 @@ export const MISSING_PAGE_DIALOG_SUB =
   "Upload only the page (or a photo) with these answers. Only these questions are marked; everything already marked stays.";
 export const MISSING_PAGE_STILL_COPY =
   "We still couldn't find or read these answers on that page. Try a clearer photo of the page with them.";
+/** #2010 review N1: a different page was sent while an earlier one was still being marked — the earlier one was finished first. */
+export const MISSING_PAGE_EARLIER_COPY =
+  "Your earlier page was still being marked, so we finished that one first — nothing was marked twice. Send this page again for anything still missing.";
 export const MISSING_PAGE_FAILED_COPY = "Marking didn't go through — please try again.";
 
 const qList = (qs: ReadonlyArray<number>) => qs.map((n) => `Q${n}`).join(", ");
 
-/** "Q14, Q22 · No answer found on your pages" */
-export function notFoundBoxLine(qs: ReadonlyArray<number>): string {
-  return `${qList(qs)} · No answer found on your pages`;
+/** "Q26–Q38" for a run of 3+ consecutive numbers; "Q14, Q22" otherwise (mixed: "Q3, Q26–Q38"). PURE. */
+export function qRange(qs: ReadonlyArray<number>): string {
+  const ns = [...new Set(qs)].sort((a, b) => a - b);
+  const out: string[] = [];
+  for (let i = 0; i < ns.length; ) {
+    let j = i;
+    while (j + 1 < ns.length && ns[j + 1] === ns[j] + 1) j += 1;
+    if (j - i >= 2) out.push(`Q${ns[i]}\u2013Q${ns[j]}`);
+    else for (let k = i; k <= j; k += 1) out.push(`Q${ns[k]}`);
+    i = j + 1;
+  }
+  return out.join(", ");
+}
+/** "Q26–Q38 · No answer found on your pages — counted as Not attempted · 0." (not counted: "… — not marked yet.") */
+export function notFoundBoxLine(qs: ReadonlyArray<number>, counted = true): string {
+  return `${qRange(qs)} · No answer found on your pages — ${counted ? "counted as Not attempted · 0." : "not marked yet."}`;
 }
 /** "Q31 · Page too blurry to read" */
 export function unreadableBoxLine(qs: ReadonlyArray<number>): string {
-  return `${qList(qs)} · Page too blurry to read`;
+  return `${qRange(qs)} · Page too blurry to read`;
 }
 
 /** A row the student never uploaded an answer for yet (a Chapter Test / Full Mock awaiting its sheet): not "unreadable". */
@@ -68,6 +97,8 @@ export interface MissingPageSummary {
   unreadable: number[];
   /** The indexes (in `results`) of every listed row — what a missing-page grade sends. */
   indexes: number[];
+  /** Every not-found answer is counted "Not attempted · 0" (nothing is owed for it). */
+  notFoundCounted: boolean;
 }
 
 /** What the box lists for `response` (a response, or its rows), or null when nothing is missing or unreadable. PURE. */
@@ -82,8 +113,10 @@ export function missingPageSummary(
   const notFound: number[] = [];
   const unreadable: number[] = [];
   const indexes: number[] = [];
+  let notFoundCounted = true;
   rows.forEach((r, i) => {
     if (isMissingRow(r)) {
+      if (!isNotFoundNotAttempted(r)) notFoundCounted = false;
       notFound.push(r.qNumber);
       indexes.push(i);
     } else if (isUnreadableRow(r)) {
@@ -93,7 +126,7 @@ export function missingPageSummary(
   });
   if (indexes.length === 0) return null;
   const byN = (a: number, b: number) => a - b;
-  return { notFound: [...new Set(notFound)].sort(byN), unreadable: [...new Set(unreadable)].sort(byN), indexes };
+  return { notFound: [...new Set(notFound)].sort(byN), unreadable: [...new Set(unreadable)].sort(byN), indexes, notFoundCounted };
 }
 
 /**

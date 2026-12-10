@@ -142,7 +142,7 @@ import { GRADED_SHEET_KIND } from "../components/worksheet/WorksheetGradedPrintD
 import { resultCardParts } from "../components/results/scoreTotals";
 import { CT_CSS } from "../components/chaptertest/chapterTestStyles";
 import NotFoundAddPageLine from "../components/chaptertest/NotFoundAddPageLine";
-import { MISSING_PAGE_STILL_COPY, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../lib/missingPage";
+import { MISSING_PAGE_EARLIER_COPY, MISSING_PAGE_STILL_COPY, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../lib/missingPage";
 import { ADD_PAGES_USES_CHECK_LINE, notCountedReasonOf } from "../lib/notFoundNotAttempted";
 import ChapterTestNavigator from "../components/chaptertest/ChapterTestNavigator";
 import ChapterTestResultsPanel, { ChapterTestResultsButton } from "../components/chaptertest/ChapterTestResultsPanel";
@@ -1732,7 +1732,7 @@ export default function ChapterTestPage() {
       try {
         const out = await gradeChapterTestMissingPage({ user, ...ctx, indexes: sum.indexes, image });
         if (out.kind === "unread") {
-          if (stillShowing()) setMissingError(MISSING_PAGE_STILL_COPY);
+          if (stillShowing()) setMissingError(out.earlierPage ? MISSING_PAGE_EARLIER_COPY : MISSING_PAGE_STILL_COPY);
           return;
         }
         fairUse.noteGraded();
@@ -1749,7 +1749,9 @@ export default function ChapterTestPage() {
         } else {
           setReopen((r) => (r && r.record.id === ctx.code ? { ...r, ...(out.record ? { record: out.record } : {}), response: out.response } : r));
         }
-        setMissing(null);
+        // #2010 review N1: the earlier page was finished first — the dialog stays, saying so, for this page to be sent again.
+        if (out.earlierPage && missingPageSummary(out.response.results)) setMissingError(MISSING_PAGE_EARLIER_COPY);
+        else setMissing(null);
       } catch (e) {
         if (!stillShowing()) return;
         if (await fairUse.handleRefusal(e)) return;
@@ -1915,20 +1917,32 @@ export default function ChapterTestPage() {
   // not a chapter test -> just stripped; the page is otherwise unchanged.
   const reviewParam = sp.get(SCORECARD_REVIEW_PARAM);
   const reviewConsumedRef = useRef<string | null>(null);
+  // SEE-RESULTS-1 — as on the Full Mock page: while `review=` opens its paper the page says so (never the setup's Start), and a
+  // paper that cannot be found says that in a plain sentence.
+  const [reviewOpening, setReviewOpening] = useState<"idle" | "opening" | "missing">(() => (reviewParam ? "opening" : "idle"));
   useEffect(() => {
     if (!reviewParam || authLoading) return;
     if (reviewConsumedRef.current === reviewParam) return;
     reviewConsumedRef.current = reviewParam;
     navigate({ pathname: location.pathname, search: searchWithoutReview(location.search) }, { replace: true, state: location.state });
-    if (!reviewUid) return;
+    if (!reviewUid) {
+      setReviewOpening("idle");
+      return;
+    }
+    setReviewOpening("opening");
     void (async () => {
+      let opened = false;
       try {
         const all = await getSessionRecordsFromCloud(reviewUid);
         const record = all.find((r) => r.id === reviewParam && r.surface === "chapter-test" && recordBelongsToUid(r, reviewUid));
-        if (record) await openStored(record);
+        if (record) {
+          await openStored(record);
+          opened = true;
+        }
       } catch {
-        /* honest fallback: the plain page */
+        /* honest fallback: the plain page, with the line below */
       }
+      setReviewOpening(opened ? "idle" : "missing");
     })();
   }, [reviewParam, authLoading, reviewUid, location.pathname, location.search, location.state, navigate, openStored]);
 
@@ -2045,7 +2059,12 @@ export default function ChapterTestPage() {
       )}
 
       {/* ─────────────── SETUP ─────────────── */}
-      {phase === "setup" && (
+      {reviewOpening !== "idle" && (
+        <div className="lt-paper-dl" role="status" data-testid="review-opening">
+          {reviewOpening === "opening" ? "Opening your result…" : "We couldn’t open that result just now — it is saved in My results."}
+        </div>
+      )}
+      {phase === "setup" && reviewOpening !== "opening" && (
         <>
           <div className="lt-ct__pagebar">
             <button type="button" className="lt-ct__back" onClick={() => navigate(backTo)}>

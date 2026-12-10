@@ -104,7 +104,7 @@ describe("the scorecard header splits not-answered from unreadable, with the sur
       expect(baseElement.querySelector('[data-grade-state="not-found"].lt-sc__pend')).toBeNull();
       // MISSING-PAGE-1 (owner rulings A): the box's own line; the old "upload all your pages again" copy is gone.
       const nf = baseElement.querySelector('[data-testid="sc-missing-page"]');
-      expect(text(nf)).toBe("Q2, Q3 · No answer found on your pages");
+      expect(text(nf)).toBe("Q2, Q3 · No answer found on your pages — not marked yet.");
       expect(baseElement.textContent).not.toMatch(/upload all your pages again/i);
       expect(text(nf)).not.toMatch(/couldn.t be read|retake/i);
       const pends = Array.from(baseElement.querySelectorAll(".lt-sc__pend")).filter((e) => !e.classList.contains("lt-sc__pend--item"));
@@ -124,7 +124,7 @@ describe("the scorecard header splits not-answered from unreadable, with the sur
     const { baseElement } = render(<ResultsScorecard variant={chapterTestScorecardVariant({ name: "N", code: "CT-M-QE-04", response: only, phase: "full" })} onClose={() => {}} />);
     // LIVE-FIX-1 (edited expectation, review B2): one block, asking for ALL the pages; the hero already shows the score out of 6.
     const nf = baseElement.querySelector('[data-testid="sc-missing-page"]');
-    expect(text(nf)).toBe("Q2 · No answer found on your pages");
+    expect(text(nf)).toBe("Q2 · No answer found on your pages — not marked yet.");
     expect(Array.from(baseElement.querySelectorAll(".lt-sc__pend")).some((e) => /couldn.t be read/.test(text(e)) && !e.classList.contains("lt-sc__pend--item"))).toBe(false);
   });
 

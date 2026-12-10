@@ -515,6 +515,87 @@ describe("MISSING-PAGE-1 (review S4) — retry after a time-out resumes the SAME
   });
 });
 
+/* ── DURABLE-CI-1 · #2010 review N1: a missing-page grade is never charged twice (reload / give-up / another photo) ── */
+
+describe("#2010 review N1 — missing-page grade: content Idempotency-Key + per-student sessionStorage job", () => {
+  const wid = "ws-missing-page-n1";
+  // this file runs in node: a tab's sessionStorage, for these tests only
+  const g = globalThis as { window?: unknown };
+  beforeEach(() => {
+    const data = new Map<string, string>();
+    const sessionStorage = {
+      getItem: (k: string) => data.get(k) ?? null,
+      setItem: (k: string, v: string) => void data.set(k, String(v)),
+      removeItem: (k: string) => void data.delete(k),
+      clear: () => data.clear(),
+      keys: () => [...data.keys()],
+    };
+    g.window = { sessionStorage };
+  });
+  afterEach(() => {
+    delete g.window;
+  });
+  const storedKeys = () => (g.window as { sessionStorage: { keys: () => string[] } }).sessionStorage.keys();
+  const giveUp = () => [() => ({ status: 202, body: ACCEPTED }), ...Array.from({ length: MAX_CONSECUTIVE_POLL_FAILURES }, () => () => "network" as const)];
+  const done = () => [() => ({ status: 200, body: { ok: true, jobId: JOB_ID, state: "done", total: 2, done: 2, results: [], final: FINAL } })];
+
+  it("the POST's Idempotency-Key is derived from the content key (the server replays the same page, never re-grades it)", async () => {
+    const { missingPageJob, missingPageKey } = await import("../services/missingPagePlan");
+        const key = await missingPageKey(wid, [2, 3], "UEFHRQ==");
+    script = giveUp();
+    await expect(gradeWorksheet({ ...REQ, worksheetId: wid, imageBase64: "UEFHRQ==" }, { surface: "worksheet", job: missingPageJob(wid, { uid: "u1", key, indexes: [1, 2] }) })).rejects.toBeInstanceOf(GradingNetworkError);
+    expect(posts()).toHaveLength(1);
+    const header = Object.entries(posts()[0].headers).find(([k]) => k.toLowerCase() === "idempotency-key")?.[1];
+    expect(header).toBe(`mp-${key}`);
+  });
+
+  it("RELOAD mid-job: the job reference is in sessionStorage (uid + worksheetId) — the same page after a reload resumes it: 0 new POSTs", async () => {
+    const { missingPageJob, missingPageKey } = await import("../services/missingPagePlan");
+        const key = await missingPageKey(wid, [2, 3], "UEFHRQ==");
+    const req = () => ({ ...REQ, worksheetId: wid, imageBase64: "UEFHRQ==" });
+    script = giveUp();
+    await expect(gradeWorksheet(req(), { surface: "worksheet", job: missingPageJob(wid, { uid: "u1", key, indexes: [1, 2] }) })).rejects.toBeInstanceOf(GradingNetworkError);
+    expect(storedKeys().some((k) => k.includes(`missing-page:u1:${wid}`))).toBe(true);
+    requests = [];
+    // "the reload": nothing in memory survives — only sessionStorage. The same page again polls the kept job.
+    script = done();
+    await gradeWorksheet(req(), { surface: "worksheet", job: missingPageJob(wid, { uid: "u1", key, indexes: [1, 2] }) });
+    expect(posts()).toHaveLength(0);
+    expect(polls()[0].url).toBe(POLL);
+    // another student on the same tab never sees it
+    const { resumableJob } = await import("./gradingJobs");
+    expect(resumableJob(missingPageJob(wid, { uid: "u2" }).store)).toBeNull();
+  });
+
+  it("give-up, then the SAME photo: 0 new POSTs (the kept job is polled)", async () => {
+    const { missingPageJob, missingPageKey } = await import("../services/missingPagePlan");
+        const key = await missingPageKey(wid, [2, 3], "UEFHRQ==");
+    script = giveUp();
+    await expect(gradeWorksheet({ ...REQ, worksheetId: wid, imageBase64: "UEFHRQ==" }, { surface: "worksheet", job: missingPageJob(wid, { uid: "u1", key, indexes: [1, 2] }) })).rejects.toBeInstanceOf(GradingNetworkError);
+    requests = [];
+    script = done();
+    await gradeWorksheet({ ...REQ, worksheetId: wid, imageBase64: "UEFHRQ==" }, { surface: "worksheet", job: missingPageJob(wid, { uid: "u1", key, indexes: [1, 2] }) });
+    expect(posts()).toHaveLength(0);
+  });
+
+  it("give-up, then a DIFFERENT photo: the earlier job is found (priorMissingPage) and finished first — polled, 0 new POSTs", async () => {
+    const { missingPageJob, missingPageKey, priorMissingPage } = await import("../services/missingPagePlan");
+        const key1 = await missingPageKey(wid, [2, 3], "UEFHRQ==");
+    const key2 = await missingPageKey(wid, [2, 3], "T1RIRVI=");
+    script = giveUp();
+    await expect(gradeWorksheet({ ...REQ, worksheetId: wid, imageBase64: "UEFHRQ==" }, { surface: "worksheet", job: missingPageJob(wid, { uid: "u1", key: key1, indexes: [1, 2] }) })).rejects.toBeInstanceOf(GradingNetworkError);
+    expect(priorMissingPage("u1", wid, key1)).toBeNull(); // the same page: the normal resume
+    const prior = priorMissingPage("u1", wid, key2);
+    expect(prior).toEqual({ key: key1, indexes: [1, 2] });
+    requests = [];
+    script = done();
+    await gradeWorksheet({ ...REQ, worksheetId: wid, imageBase64: "T1RIRVI=" }, { surface: "worksheet", job: missingPageJob(wid, { uid: "u1", key: prior!.key, indexes: prior!.indexes, resume: true }) });
+    expect(posts()).toHaveLength(0); // the second photo is NOT sent while the first is outstanding: no question graded twice
+    expect(polls()[0].url).toBe(POLL);
+    expect(priorMissingPage("u1", wid, key2)).toBeNull(); // settled: nothing outstanding
+  });
+});
+
 /* ── §2/§11 guards ────────────────────────────────────────────────────────── */
 
 describe("§2/§11 — the free check never sends the opt-in", () => {

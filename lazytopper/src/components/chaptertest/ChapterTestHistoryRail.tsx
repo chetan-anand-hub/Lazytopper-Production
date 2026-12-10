@@ -8,7 +8,9 @@
 // stored scorecard read-only. Honest empty state before the first test. All numbers
 // come from the stored SessionRecord — nothing is invented.
 
+import { useMemo } from "react";
 import { isGradedPaperRecord, PAPER_NOT_GRADED_LINE, type SessionRecord } from "../../services/sessionRecords";
+import { recordsForDisplay } from "../../services/recordsForDisplay";
 import { STORED_MISTAKE_TYPES, isKnowledgeGapType, mistakeTypeLabel, toCounts } from "../../lib/mistakeDisplay";
 import { recordNotAttemptedLine } from "../../lib/notAttemptedLine";
 
@@ -91,7 +93,7 @@ export function DotStrip({ record }: { record: SessionRecord }) {
 
 export default function ChapterTestHistoryRail({
   topicLabel,
-  records,
+  records: storedRecords,
   loading,
   onOpen,
   paperTag,
@@ -103,6 +105,8 @@ export default function ChapterTestHistoryRail({
   loading: boolean;
   onOpen: (record: SessionRecord) => void;
 }) {
+  // STORED-NOT-FOUND-1: a paper saved before the not-found ruling reads as it would today (display only).
+  const records = useMemo(() => recordsForDisplay(storedRecords), [storedRecords]);
   return (
     <div className="lt-ct__histrail">
       <div className="lt-ct__histrail-h">Your {topicLabel} tests</div>
