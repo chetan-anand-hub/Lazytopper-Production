@@ -3136,6 +3136,48 @@
         1485
       ],
       "sha256": "18f279e701e342c813a7bb4126586671624be65627090ebf8c8639afd80da7ab"
+    },
+    {
+      "rowId": "C12M-PYQ-2025-65-5-1-16",
+      "file": "/figures/c12-maths/linear-programming/C12M-PYQ-2025-65-5-1-16.webp",
+      "sourcePdf": "2025/question-papers/MATHEMATICS/65-5-1_Mathematics.pdf",
+      "page": 9,
+      "renderDpi": 200,
+      "cropBox": [
+        310,
+        765,
+        1230,
+        1695
+      ],
+      "sha256": "91c452f928ec2c3ece844680864e5ffd63c4e56398c8487b4449e074432bb151"
+    },
+    {
+      "rowId": "C12M-PYQ-2025-65-5-1-38",
+      "file": "/figures/c12-maths/probability/C12M-PYQ-2025-65-5-1-38-case.webp",
+      "sourcePdf": "2025/question-papers/MATHEMATICS/65-5-1_Mathematics.pdf",
+      "page": 23,
+      "renderDpi": 200,
+      "cropBox": [
+        205,
+        1250,
+        1580,
+        1720
+      ],
+      "sha256": "6967c32b4cc46249ff277fa304055516599048c6d01ed010009dbe04f1ac5c9c"
+    },
+    {
+      "rowId": "C12M-PYQ-2025-65-5-1-19",
+      "file": "/figures/c12-maths/linear-programming/C12M-PYQ-2025-65-5-1-19.webp",
+      "sourcePdf": "2025/question-papers/MATHEMATICS/65-5-1_Mathematics.pdf",
+      "page": 11,
+      "renderDpi": 200,
+      "cropBox": [
+        470,
+        980,
+        1420,
+        1655
+      ],
+      "sha256": "98d4a3d4725ff05f64f97837d4413401cf256af8ad4f66c879e69eec7c8bda96"
     }
   ]
 }
