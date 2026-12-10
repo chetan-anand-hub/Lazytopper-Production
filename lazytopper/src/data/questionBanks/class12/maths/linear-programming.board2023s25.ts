@@ -27,4 +27,11 @@ export const C12_MATHS_LINEAR_PROGRAMMING_BOARD2023S25: CanonicalQuestion[] = [
     finalAnswer: "Maximum Z = 400 at (0, 200)",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/2",
   },
+  { id: "C12M-PYQ-2023-65-2-3-26", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "C", marks: 3, format: "SA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Solve the following Linear Programming problem graphically : Maximize Z = 3x + 3.5y subject to constraints x + 2y ≥ 240, 3x + 1.5y ≥ 270, 1.5x + 2y ≤ 310, x ≥ 0, y ≥ 0.",
+    answer: "Maximum Z = 595 at (140, 50)",
+    solutionSteps: ["[2 marks] Correct graph of the constraints, with the bounded feasible region having corner points A(40, 100), B(140, 50), C(20, 140).", "[1 mark] Z at A = 470, at B = 595, at C = 550. Maximum value of Z is 595, at x = 140, y = 50."],
+    finalAnswer: "Maximum Z = 595 at (140, 50)",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/3",
+  },
 ];

@@ -57,4 +57,12 @@ export const C12_MATHS_THREE_D_GEOMETRY_BOARD2023S25: CanonicalQuestion[] = [
     finalAnswer: "Direction ratios a, 1, c; point (b, 0, d)",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/2",
   },
+  { id: "C12M-PYQ-2023-65-2-3-18", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "Equation of a line passing through point (1, 2, 3) and equally inclined to the coordinate axis, is",
+    options: ["x/1 = y/2 = z/3", "x/1 = y/1 = z/1", "(x − 1)/1 = (y − 2)/2 = (z − 3)/3", "(x − 1)/1 = (y − 2)/1 = (z − 3)/1"],
+    answer: "(x − 1)/1 = (y − 2)/1 = (z − 3)/1",
+    solutionSteps: ["[1 mark] Equal inclination means equal direction cosines, so direction ratios 1 : 1 : 1. The line is (x − 1)/1 = (y − 2)/1 = (z − 3)/1. Correct option: (d)."],
+    finalAnswer: "(d) (x − 1)/1 = (y − 2)/1 = (z − 3)/1",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/3",
+  },
 ];

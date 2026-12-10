@@ -12,11 +12,4 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2023S25: CanonicalQuestion[
     finalAnswer: "π/3 square units",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/1",
   },
-  { id: "C12M-PYQ-2023-65-2-2-33", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "D", marks: 5, format: "LA", difficulty: "Hard", bloomSkill: "Applying",
-    questionText: "Using integration, find the area of triangle whose vertices are (−1, 1), (0, 5) and (3, 2).",
-    answer: "15/2 square units",
-    solutionSteps: ["[1 mark] Correct figure of the triangle with A(−1, 1), B(0, 5), C(3, 2).", "[1 mark] Equations of the sides: AB : y = 4x + 5, BC : y = 5 − x, AC : y = x/4 + 5/4.", "[1 mark] Area = ∫_{−1}^{0} (4x + 5) dx + ∫_{0}^{3} (5 − x) dx − ∫_{−1}^{3} (x/4 + 5/4) dx.", "[1 mark] = [2x² + 5x]_{−1}^{0} + [5x − x²/2]_{0}^{3} − [x²/8 + 5x/4]_{−1}^{3} = 3 + 21/2 − 6.", "[1 mark] Area = 15/2 square units."],
-    finalAnswer: "15/2 square units",
-    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/2",
-  },
 ];

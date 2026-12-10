@@ -40,4 +40,11 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2023S25: CanonicalQuesti
     finalAnswer: "dA/dt = k r (proportional to r)",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/2",
   },
+  { id: "C12M-PYQ-2023-65-2-3-23", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Rate of change of quantities", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If equal sides of an isosceles triangle with fixed base 10 cm are increasing at the rate of 4 cm/sec, how fast is the area of triangle increasing at an instant when all sides become equal ?",
+    answer: "40/√3 cm²/s",
+    solutionSteps: ["[1 mark] Let each equal side be x with dx/dt = 4 cm/s. Area A = ½ × 10 × √(x² − 25) = 5√(x² − 25), so dA/dt = (5x/√(x² − 25)) dx/dt.", "[1 mark] When all sides are equal, x = 10: dA/dt = (50/√75)(4) = 40/√3 cm²/s."],
+    finalAnswer: "40/√3 cm²/s",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/3",
+  },
 ];

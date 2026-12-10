@@ -36,4 +36,12 @@ export const C12_MATHS_MATRICES_BOARD2023S25: CanonicalQuestion[] = [
     finalAnswer: "(d) 3 × 3",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/2",
   },
+  { id: "C12M-PYQ-2023-65-2-3-10", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Concept, notation, order, equality, types, zero/identity, transpose, symmetric and skew-symmetric", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Number of symmetric matrices of order 3 × 3 with each entry 1 or −1 is",
+    options: ["512", "64", "8", "4"],
+    answer: "64",
+    solutionSteps: ["[1 mark] A symmetric 3 × 3 matrix is determined by its 6 independent entries a₁₁, a₂₂, a₃₃, a₁₂, a₁₃, a₂₃, each of which is 1 or −1. Number = 2⁶ = 64. Correct option: (b)."],
+    finalAnswer: "(b) 64",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/3",
+  },
 ];
