@@ -33,4 +33,11 @@ export const C12_MATHS_INVERSE_TRIG_BOARD2024S23: CanonicalQuestion[] = [
     finalAnswer: "Domain [−√2, √2]; range [0, π]",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/2/3",
   },
+  { id: "C12M-PYQ-2024-65-3-1-21", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Evaluate : sec²(tan⁻¹ 1/2) + cosec²(cot⁻¹ 1/3)",
+    answer: "85/36",
+    solutionSteps: ["[1 mark] sec²θ = 1 + tan²θ and cosec²θ = 1 + cot²θ, so the expression = [1 + tan²(tan⁻¹ 1/2)] + [1 + cot²(cot⁻¹ 1/3)].", "[0.5 marks] = [1 + (1/2)²] + [1 + (1/3)²].", "[0.5 marks] = 5/4 + 10/9 = 85/36."],
+    finalAnswer: "85/36",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/1",
+  },
 ];

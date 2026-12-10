@@ -12,4 +12,11 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2024S23: CanonicalQuestion[
     finalAnswer: "1 : 16",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/2/1",
   },
+  { id: "C12M-PYQ-2024-65-3-1-34", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "D", marks: 5, format: "Long", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Using integration, find the area of the region enclosed between the circle x² + y² = 16 and the lines x = −2 and x = 2.",
+    answer: "8√3 + 16π/3 square units",
+    solutionSteps: ["[1 mark] Sketch the circle x² + y² = 16 and the lines x = −2, x = 2; the region is symmetric about both axes.", "[1 mark] Required area = 4 ∫_{0}^{2} √(16 − x²) dx.", "[2 marks] = 4 [(x/2)√(16 − x²) + 8 sin⁻¹(x/4)]_{0}^{2} = 4(√12 + 8 · π/6).", "[1 mark] = 8√3 + 16π/3 square units."],
+    finalAnswer: "8√3 + 16π/3 square units",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/1",
+  },
 ];

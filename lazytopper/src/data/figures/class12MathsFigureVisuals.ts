@@ -229,6 +229,9 @@ export const CLASS12_MATHS_FIGURE_VISUALS: VisualConcept[] = [
   { id: "maths-c12-linear-programming-fig-c12m-pyq-2024-65-2-1-37-case", title: "Source figure", chapter: "Linear Programming", subject: "maths", filePath: "/figures/c12-maths/linear-programming/C12M-PYQ-2024-65-2-1-37-case.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2024-65-2-1-37" },
   { id: "maths-c12-probability-fig-c12m-pyq-2024-65-2-1-38a-case", title: "Source figure", chapter: "Probability", subject: "maths", filePath: "/figures/c12-maths/probability/C12M-PYQ-2024-65-2-1-38-case.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2024-65-2-1-38a" },
   { id: "maths-c12-probability-fig-c12m-pyq-2024-65-2-1-38b-case", title: "Source figure", chapter: "Probability", subject: "maths", filePath: "/figures/c12-maths/probability/C12M-PYQ-2024-65-2-1-38-case.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2024-65-2-1-38b" },
+  { id: "maths-c12-differential-equations-fig-c12m-pyq-2024-65-3-1-37-case", title: "Source figure", chapter: "Differential Equations", subject: "maths", filePath: "/figures/c12-maths/differential-equations/C12M-PYQ-2024-65-3-1-37-case.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2024-65-3-1-37" },
+  { id: "maths-c12-determinants-fig-c12m-pyq-2024-65-3-1-38a-case", title: "Source figure", chapter: "Determinants", subject: "maths", filePath: "/figures/c12-maths/determinants/C12M-PYQ-2024-65-3-1-38-case.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2024-65-3-1-38a" },
+  { id: "maths-c12-determinants-fig-c12m-pyq-2024-65-3-1-38b-case", title: "Source figure", chapter: "Determinants", subject: "maths", filePath: "/figures/c12-maths/determinants/C12M-PYQ-2024-65-3-1-38-case.webp", keywords: [], isInteractive: false, questionId: "C12M-PYQ-2024-65-3-1-38b" },
 ];
 
 /** Class 12 counterpart of getFiguresForQuestion(): exact, id-keyed, never heuristic. */

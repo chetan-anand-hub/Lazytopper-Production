@@ -3038,6 +3038,48 @@
         1155
       ],
       "sha256": "bc45eb485a49cdebc811436c76b4a94f97aec590b9b142dc07bbeceef3029a45"
+    },
+    {
+      "rowId": "C12M-PYQ-2024-65-3-1-37",
+      "file": "/figures/c12-maths/differential-equations/C12M-PYQ-2024-65-3-1-37-case.webp",
+      "sourcePdf": "2024/question-papers/65_3_1_Mathematics.pdf",
+      "page": 21,
+      "renderDpi": 200,
+      "cropBox": [
+        60,
+        570,
+        1580,
+        1020
+      ],
+      "sha256": "f35027c6613c23a0e10800d5c5aea52be030d1d2992faffe599b583a30db4278"
+    },
+    {
+      "rowId": "C12M-PYQ-2024-65-3-1-38a",
+      "file": "/figures/c12-maths/determinants/C12M-PYQ-2024-65-3-1-38-case.webp",
+      "sourcePdf": "2024/question-papers/65_3_1_Mathematics.pdf",
+      "page": 23,
+      "renderDpi": 200,
+      "cropBox": [
+        100,
+        545,
+        1590,
+        1175
+      ],
+      "sha256": "11a53e179b53dbde8f3959ab4b8a42e4092343dc0a12399910e85a0f02adba7c"
+    },
+    {
+      "rowId": "C12M-PYQ-2024-65-3-1-38b",
+      "file": "/figures/c12-maths/determinants/C12M-PYQ-2024-65-3-1-38-case.webp",
+      "sourcePdf": "2024/question-papers/65_3_1_Mathematics.pdf",
+      "page": 23,
+      "renderDpi": 200,
+      "cropBox": [
+        100,
+        545,
+        1590,
+        1175
+      ],
+      "sha256": "11a53e179b53dbde8f3959ab4b8a42e4092343dc0a12399910e85a0f02adba7c"
     }
   ]
 }
