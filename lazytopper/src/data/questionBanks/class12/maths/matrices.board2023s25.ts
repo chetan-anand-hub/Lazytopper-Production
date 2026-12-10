@@ -28,4 +28,12 @@ export const C12_MATHS_MATRICES_BOARD2023S25: CanonicalQuestion[] = [
     finalAnswer: "Proved",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/1",
   },
+  { id: "C12M-PYQ-2023-65-2-2-15", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Concept, notation, order, equality, types, zero/identity, transpose, symmetric and skew-symmetric", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "If A is a 2 × 3 matrix such that AB and AB′ both are defined, then order of the matrix B is",
+    options: ["2 × 2", "2 × 1", "3 × 2", "3 × 3"],
+    answer: "3 × 3",
+    solutionSteps: ["[1 mark] AB defined requires B to have 3 rows; AB′ defined requires B′ to have 3 rows, i.e. B has 3 columns. So B is 3 × 3. Correct option: (d)."],
+    finalAnswer: "(d) 3 × 3",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/2",
+  },
 ];

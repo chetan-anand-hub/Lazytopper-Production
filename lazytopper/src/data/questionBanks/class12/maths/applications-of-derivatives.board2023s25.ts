@@ -33,4 +33,11 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2023S25: CanonicalQuesti
     finalAnswer: "(i) No, V(0) = −2 is negative (ii) V′(t) > 0 for all t",
     isCompetencyBased: true, pyqYear: "2023", pyqSet: "65/2/1",
   },
+  { id: "C12M-PYQ-2023-65-2-2-25", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Rate of change of quantities", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If the circumference of circle is increasing at the constant rate, prove that rate of change of area of circle is directly proportional to its radius.",
+    answer: "dA/dt = k r (proportional to r)",
+    solutionSteps: ["[1 mark] Let C = 2πr with dC/dt = k (constant); then 2π dr/dt = k, so dr/dt = k/(2π).", "[1 mark] A = πr² gives dA/dt = 2πr dr/dt = 2πr · k/(2π) = kr, so the rate of change of area is directly proportional to the radius."],
+    finalAnswer: "dA/dt = k r (proportional to r)",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/2",
+  },
 ];

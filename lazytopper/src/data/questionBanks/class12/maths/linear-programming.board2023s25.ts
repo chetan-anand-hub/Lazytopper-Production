@@ -20,4 +20,11 @@ export const C12_MATHS_LINEAR_PROGRAMMING_BOARD2023S25: CanonicalQuestion[] = [
     finalAnswer: "Minimum Z = 300 at (60, 0)",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/1",
   },
+  { id: "C12M-PYQ-2023-65-2-2-29", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "C", marks: 3, format: "SA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Solve the following linear programming problem graphically : Maximize Z = x + 2y subject to constraints x + 2y ≥ 100, 2x − y ≤ 0, 2x + y ≤ 200, x ≥ 0, y ≥ 0.",
+    answer: "Maximum Z = 400 at (0, 200)",
+    solutionSteps: ["[2 marks] Correct graph of the constraints, with the bounded feasible region having corner points A(0, 200), B(0, 50), C(20, 40), D(50, 100).", "[1 mark] Z at A = 400, at B = 100, at C = 100, at D = 250. Maximum value of Z is 400, at x = 0, y = 200."],
+    finalAnswer: "Maximum Z = 400 at (0, 200)",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/2",
+  },
 ];

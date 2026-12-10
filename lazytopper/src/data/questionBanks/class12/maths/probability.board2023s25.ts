@@ -34,4 +34,12 @@ export const C12_MATHS_PROBABILITY_BOARD2023S25: CanonicalQuestion[] = [
     finalAnswer: "(i) 17/100 (ii) 19/25 (iii) 1/3",
     isCompetencyBased: true, pyqYear: "2023", pyqSet: "65/2/1",
   },
+  { id: "C12M-PYQ-2023-65-2-2-8", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "A", marks: 1, format: "MCQ", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "If A and B are two events such that P(A/B) = 2 × P(B/A) and P(A) + P(B) = 2/3, then P(B) is equal to",
+    options: ["2/9", "7/9", "4/9", "5/9"],
+    answer: "2/9",
+    solutionSteps: ["[1 mark] P(A ∩ B)/P(B) = 2P(A ∩ B)/P(A) gives P(A) = 2P(B). Then 3P(B) = 2/3 and P(B) = 2/9. Correct option: (a)."],
+    finalAnswer: "(a) 2/9",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/2",
+  },
 ];
