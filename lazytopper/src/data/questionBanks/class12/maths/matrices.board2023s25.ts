@@ -82,4 +82,12 @@ export const C12_MATHS_MATRICES_BOARD2023S25: CanonicalQuestion[] = [
     finalAnswer: "(d) [[1, 0], [0, 1]]",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/2",
   },
+  { id: "C12M-PYQ-2023-65-5-3-2", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Concept, notation, order, equality, types, zero/identity, transpose, symmetric and skew-symmetric", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "If A = [[5, x], [y, 0]] and A = Aᵀ, where Aᵀ is the transpose of the matrix A, then",
+    options: ["x = 0, y = 5", "x = y", "x + y = 5", "x = 5, y = 0"],
+    answer: "x = y",
+    solutionSteps: ["[1 mark] Aᵀ = [[5, y], [x, 0]]. A = Aᵀ gives x = y. Correct option: (b)."],
+    finalAnswer: "(b) x = y",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/3",
+  },
 ];

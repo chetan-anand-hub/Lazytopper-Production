@@ -26,4 +26,11 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2023S25: CanonicalQuestion[
     finalAnswer: "4π/3 − √3 square units",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/2",
   },
+  { id: "C12M-PYQ-2023-65-5-3-27", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "C", marks: 3, format: "SA", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "Using integration, find the area of the region bounded by y = mx (m > 0), x = 1, x = 2 and the x-axis.",
+    answer: "3m/2 square units",
+    solutionSteps: ["[1 mark] Correct figure: the trapezium under the line y = mx between x = 1 and x = 2, above the x-axis.", "[1 mark] Area = ∫_{1}^{2} mx dx = m[x²/2]_{1}^{2}.", "[1 mark] = m(2 − 1/2) = 3m/2 square units."],
+    finalAnswer: "3m/2 square units",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/3",
+  },
 ];

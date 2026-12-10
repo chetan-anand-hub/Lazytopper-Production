@@ -49,4 +49,11 @@ export const C12_MATHS_INVERSE_TRIG_BOARD2023S25: CanonicalQuestion[] = [
     finalAnswer: "Graph of y = cos⁻¹ x on [−1, 1] with range [0, π]",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/2",
   },
+  { id: "C12M-PYQ-2023-65-5-3-22", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "B", marks: 2, format: "VSA", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "Find the value of tan⁻¹[2 cos(2 sin⁻¹(1/2))] + tan⁻¹ 1.",
+    answer: "π/2",
+    solutionSteps: ["[1 mark] sin⁻¹(1/2) = π/6, so 2 cos(2 sin⁻¹(1/2)) = 2 cos(π/3) = 1 and tan⁻¹(1) = π/4.", "[1 mark] The value is π/4 + tan⁻¹ 1 = π/4 + π/4 = π/2."],
+    finalAnswer: "π/2",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/3",
+  },
 ];

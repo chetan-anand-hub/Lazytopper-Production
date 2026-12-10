@@ -34,4 +34,12 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2023S25: CanonicalQuestion[]
     finalAnswer: "(I) 64 (II) 8 (III) f is not bijective",
     isCompetencyBased: true, pyqYear: "2023", pyqSet: "65/5/1",
   },
+  { id: "C12M-PYQ-2023-65-5-3-1", classLevel: "12", subject: "Maths", topicKey: "c12-math-relations-and-functions", subtopic: "Types of relations: reflexive, symmetric, transitive, equivalence", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "Let R be a relation in the set N given by R = {(a, b) : a = b − 2, b > 6}. Then",
+    options: ["(8, 7) ∈ R", "(6, 8) ∈ R", "(3, 8) ∈ R", "(2, 4) ∈ R"],
+    answer: "(6, 8) ∈ R",
+    solutionSteps: ["[1 mark] For (a, b) ∈ R we need b > 6 and a = b − 2. For (6, 8): b = 8 > 6 and 6 = 8 − 2, so (6, 8) ∈ R; the other options fail (b ≤ 6 or a ≠ b − 2). Correct option: (b)."],
+    finalAnswer: "(b) (6, 8) ∈ R",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/3",
+  },
 ];

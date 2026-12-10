@@ -41,4 +41,11 @@ export const C12_MATHS_LINEAR_PROGRAMMING_BOARD2023S25: CanonicalQuestion[] = [
     finalAnswer: "Maximum P = 210 at (3, 0)",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/1",
   },
+  { id: "C12M-PYQ-2023-65-5-3-32", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "D", marks: 5, format: "LA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Solve the following Linear Programming Problem graphically : Minimise Z = 60x + 80y subject to the constraints 3x + 4y ≥ 8, 5x + 2y ≥ 11, x, y ≥ 0.",
+    answer: "Minimum Z = 160, attained at every point of the segment joining (2, 1/2) and (8/3, 0)",
+    solutionSteps: ["[1 mark] Draw the lines 3x + 4y = 8 and 5x + 2y = 11.", "[2 marks] Correct graph with the unbounded feasible region (shaded) having corner points A(2, 1/2), B(0, 11/2) and C(8/3, 0).", "[1 mark] Z at A = 160, at B = 440, at C = 160.", "[1 mark] The half-plane 60x + 80y < 160, i.e. 3x + 4y < 8, has no point in common with the feasible region, so the minimum value of Z is 160, attained at all points on the line segment AC."],
+    finalAnswer: "Minimum Z = 160, attained at every point of the segment joining (2, 1/2) and (8/3, 0)",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/3",
+  },
 ];

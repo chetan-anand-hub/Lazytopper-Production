@@ -42,4 +42,12 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2023S25: CanonicalQuestion[] 
     finalAnswer: "(I) dy/dx = ((y/x)² − 1)/(2(y/x)) = g(y/x) (II) x² + y² = Cx",
     isCompetencyBased: true, pyqYear: "2023", pyqSet: "65/5/1",
   },
+  { id: "C12M-PYQ-2023-65-5-3-12", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Definition, order and degree, general and particular solutions", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The order and the degree of the differential equation (1 + 3 dy/dx)² = 4 d³y/dx³ respectively are :",
+    options: ["1, 2/3", "3, 1", "3, 3", "1, 2"],
+    answer: "3, 1",
+    solutionSteps: ["[1 mark] The highest order derivative is d³y/dx³, so the order is 3. The equation is a polynomial in the derivatives and the highest derivative d³y/dx³ occurs to the power 1, so the degree is 1. Correct option: (b)."],
+    finalAnswer: "(b) 3, 1",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/3",
+  },
 ];

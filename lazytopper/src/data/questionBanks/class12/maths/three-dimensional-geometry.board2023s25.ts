@@ -102,4 +102,11 @@ export const C12_MATHS_THREE_D_GEOMETRY_BOARD2023S25: CanonicalQuestion[] = [
     finalAnswer: "cos⁻¹(19/21)",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/2",
   },
+  { id: "C12M-PYQ-2023-65-5-3-28a", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "C", marks: 3, format: "SA", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Find the coordinates of the foot of the perpendicular drawn from the point (5, 7, 3) to the line (x − 15)/3 = (y − 29)/8 = (z − 5)/(−5).",
+    answer: "(9, 13, 15)",
+    solutionSteps: ["[1 mark] A general point on the line is M(3λ + 15, 8λ + 29, −5λ + 5); direction ratios of PM are (3λ + 10, 8λ + 22, −5λ + 2).", "[1 mark] PM ⟂ line: 3(3λ + 10) + 8(8λ + 22) − 5(−5λ + 2) = 0 ⟹ 98λ + 196 = 0 ⟹ λ = −2.", "[1 mark] The foot of the perpendicular is M(9, 13, 15)."],
+    finalAnswer: "(9, 13, 15)",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/3",
+  },
 ];

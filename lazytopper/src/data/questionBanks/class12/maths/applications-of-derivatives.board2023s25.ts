@@ -69,4 +69,12 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2023S25: CanonicalQuesti
     finalAnswer: "25/2",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/1",
   },
+  { id: "C12M-PYQ-2023-65-5-3-9", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Increasing/decreasing functions", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "The function f(x) = x³ + 3x is increasing in interval",
+    options: ["(−∞, 0)", "(0, ∞)", "R", "(0, 1)"],
+    answer: "R",
+    solutionSteps: ["[1 mark] f′(x) = 3x² + 3 = 3(x² + 1) > 0 for all real x, so f is increasing in R. Correct option: (c)."],
+    finalAnswer: "(c) R",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/3",
+  },
 ];

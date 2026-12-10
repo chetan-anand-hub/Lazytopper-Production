@@ -66,4 +66,11 @@ export const C12_MATHS_DETERMINANTS_BOARD2023S25: CanonicalQuestion[] = [
     finalAnswer: "Area = 16 sq. units; PQ : x − 3y = 0",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/2",
   },
+  { id: "C12M-PYQ-2023-65-5-3-26", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Determinant up to 3x3, minors, cofactors", section: "C", marks: 3, format: "SA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Show that the determinant |x sin θ cos θ; −sin θ −x 1; cos θ 1 x| is independent of θ.",
+    answer: "Value = −x³, independent of θ",
+    solutionSteps: ["[1 mark] Expand along the first row: x(−x² − 1) − sin θ(−x sin θ − cos θ) + cos θ(−sin θ + x cos θ).", "[1 mark] = −x³ − x + x sin²θ + sin θ cos θ − sin θ cos θ + x cos²θ = −x³ − x + x(sin²θ + cos²θ).", "[1 mark] = −x³ − x + x = −x³, which does not contain θ, so the determinant is independent of θ."],
+    finalAnswer: "Value = −x³, independent of θ",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/3",
+  },
 ];
