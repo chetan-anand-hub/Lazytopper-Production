@@ -46,4 +46,12 @@ export const C12_MATHS_MATRICES_BOARD2023S4C: CanonicalQuestion[] = [
     finalAnswer: "(d) 5",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/4/2",
   },
+  { id: "C12M-PYQ-2023-65-4-3-1", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Concept, notation, order, equality, types, zero/identity, transpose, symmetric and skew-symmetric", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If A is a 3 × 4 matrix and B is a matrix such that A′B and AB′ are both defined, then the order of the matrix B is :",
+    options: ["3 × 4", "3 × 3", "4 × 4", "4 × 3"],
+    answer: "3 × 4",
+    solutionSteps: ["[1 mark] A′ is 4 × 3, so A′B defined needs B to have 3 rows; B′ must have 4 rows for AB′ (3 × 4 times 4 × n), so B has 4 columns. Hence B is 3 × 4. Correct option: (a)."],
+    finalAnswer: "(a) 3 × 4",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/4/3",
+  },
 ];

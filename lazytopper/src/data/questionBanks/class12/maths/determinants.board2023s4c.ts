@@ -13,4 +13,12 @@ export const C12_MATHS_DETERMINANTS_BOARD2023S4C: CanonicalQuestion[] = [
     finalAnswer: "A⁻¹ = [[−2, 0, 1], [9, 2, −3], [6, 1, −2]]; x = 1, y = 2, z = 1",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/4/1",
   },
+  { id: "C12M-PYQ-2023-65-4-3-2", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Area of a triangle using determinants", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If the area of a triangle with vertices (2, −6), (5, 4) and (k, 4) is 35 sq units, then k is",
+    options: ["12", "−2", "−12, −2", "12, −2"],
+    answer: "12, −2",
+    solutionSteps: ["[1 mark] (1/2)|2(4 − 4) + 5(4 + 6) + k(−6 − 4)| = 35 gives |50 − 10k| = 70, so k = −2 or k = 12. Correct option: (d)."],
+    finalAnswer: "(d) 12, −2",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/4/3",
+  },
 ];

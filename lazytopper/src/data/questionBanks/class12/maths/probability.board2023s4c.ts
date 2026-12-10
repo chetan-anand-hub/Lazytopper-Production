@@ -36,4 +36,12 @@ export const C12_MATHS_PROBABILITY_BOARD2023S4C: CanonicalQuestion[] = [
     finalAnswer: "(d) 0·96",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/4/2",
   },
+  { id: "C12M-PYQ-2023-65-4-3-17", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The events E and F are independent. If P(E) = 0·3 and P(E ∪ F) = 0·5, then P(E/F) − P(F/E) equals :",
+    options: ["1/7", "2/7", "3/35", "1/70"],
+    answer: "1/70",
+    solutionSteps: ["[1 mark] By independence, 0·5 = 0·3 + P(F) − 0·3 P(F), so P(F) = 2/7. Then P(E/F) = P(E) = 3/10 and P(F/E) = P(F) = 2/7, and 3/10 − 2/7 = 1/70. Correct option: (d)."],
+    finalAnswer: "(d) 1/70",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/4/3",
+  },
 ];

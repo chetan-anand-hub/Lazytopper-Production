@@ -27,4 +27,11 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2023S4C: CanonicalQuesti
     finalAnswer: "(−∞, −1/√2) ∪ (1/√2, ∞)",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/4/2",
   },
+  { id: "C12M-PYQ-2023-65-4-3-24", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Rate of change of quantities", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Find the point on the curve y² = 8x for which the abscissa and ordinate change at the same rate.",
+    answer: "(2, 4)",
+    solutionSteps: ["[1 mark] Differentiating y² = 8x with respect to t: 2y dy/dt = 8 dx/dt.", "[1 mark] dx/dt = dy/dt gives 2y = 8, so y = 4 and x = y²/8 = 2; the point is (2, 4)."],
+    finalAnswer: "(2, 4)",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/4/3",
+  },
 ];

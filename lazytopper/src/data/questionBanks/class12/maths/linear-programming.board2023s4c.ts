@@ -36,4 +36,11 @@ export const C12_MATHS_LINEAR_PROGRAMMING_BOARD2023S4C: CanonicalQuestion[] = [
     finalAnswer: "Maximum z = −29/3 at (8/3, 1/3)",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/4/2",
   },
+  { id: "C12M-PYQ-2023-65-4-3-28", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Solve the following linear programming problem graphically : Maximise z = 5x + 3y subject to the constraints 3x + 5y ≤ 15, 5x + 2y ≤ 10, x, y ≥ 0.",
+    answer: "Maximum z = 235/19 at (20/19, 45/19)",
+    solutionSteps: ["[2 marks] Draw 3x + 5y = 15 and 5x + 2y = 10 with x, y ≥ 0; the feasible region has corner points O(0, 0), A(2, 0), B(20/19, 45/19) (intersection of the two lines) and C(0, 3).", "[1 mark] z(O) = 0, z(A) = 10, z(B) = 100/19 + 135/19 = 235/19, z(C) = 9. The maximum value is 235/19 at (20/19, 45/19)."],
+    finalAnswer: "Maximum z = 235/19 at (20/19, 45/19)",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/4/3",
+  },
 ];
