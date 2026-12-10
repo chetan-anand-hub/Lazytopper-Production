@@ -118,7 +118,9 @@ import { C12_MATHS_THREE_DIMENSIONAL_GEOMETRY_NCERT } from "./three-dimensional-
 import { C12_MATHS_LINEAR_PROGRAMMING_NCERT } from "./linear-programming.ncert";
 import { C12_MATHS_PROBABILITY_NCERT } from "./probability.ncert";
 // C12-CBSECB-2 imports
+import { C12_MATHS_DETERMINANTS_CBSE2 } from "./determinants.cbse2";
 import { C12_MATHS_INVERSE_TRIG_CBSE2 } from "./inverse-trigonometric-functions.cbse2";
+import { C12_MATHS_MATRICES_CBSE2 } from "./matrices.cbse2";
 import { C12_MATHS_RELATIONS_AND_FUNCTIONS_CBSE2 } from "./relations-and-functions.cbse2";
 
 export const class12MathsBank: CanonicalQuestion[] = [
@@ -209,6 +211,8 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_LINEAR_PROGRAMMING_NCERT,
   ...C12_MATHS_PROBABILITY_NCERT,
   // C12-CBSECB-2
+  ...C12_MATHS_DETERMINANTS_CBSE2,
   ...C12_MATHS_INVERSE_TRIG_CBSE2,
+  ...C12_MATHS_MATRICES_CBSE2,
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_CBSE2,
 ];

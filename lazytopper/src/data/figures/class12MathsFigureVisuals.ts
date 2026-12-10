@@ -207,6 +207,7 @@ export const CLASS12_MATHS_FIGURE_VISUALS: VisualConcept[] = [
   { id: "maths-c12-inverse-trigonometric-functions-fig-c12m-cbsecb-10", title: "Source figure", chapter: "Inverse Trigonometric Functions", subject: "maths", filePath: "/figures/c12-maths/inverse-trigonometric-functions/C12M-CBSECB-ch2-q4.webp", keywords: [], isInteractive: false, questionId: "C12M-CBSECB-10" },
   { id: "maths-c12-inverse-trigonometric-functions-fig-c12m-cbsecb-13", title: "Source figure", chapter: "Inverse Trigonometric Functions", subject: "maths", filePath: "/figures/c12-maths/inverse-trigonometric-functions/C12M-CBSECB-ch2-ramp.webp", keywords: [], isInteractive: false, questionId: "C12M-CBSECB-13" },
   { id: "maths-c12-inverse-trigonometric-functions-fig-c12m-cbsecb-15", title: "Source figure", chapter: "Inverse Trigonometric Functions", subject: "maths", filePath: "/figures/c12-maths/inverse-trigonometric-functions/C12M-CBSECB-ch2-case.webp", keywords: [], isInteractive: false, questionId: "C12M-CBSECB-15" },
+  { id: "maths-c12-determinants-fig-c12m-cbsecb-23", title: "Source figure", chapter: "Determinants", subject: "maths", filePath: "/figures/c12-maths/determinants/C12M-CBSECB-ch4-ball.webp", keywords: [], isInteractive: false, questionId: "C12M-CBSECB-23" },
 ];
 
 /** Class 12 counterpart of getFiguresForQuestion(): exact, id-keyed, never heuristic. */

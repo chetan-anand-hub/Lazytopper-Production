@@ -2758,6 +2758,20 @@
         1158
       ],
       "sha256": "0b43c5f863346716984e4d09abdf11abbf5df36a0ceb1cb156ceb044fd27c878"
+    },
+    {
+      "rowId": "C12M-CBSECB-23",
+      "file": "/figures/c12-maths/determinants/C12M-CBSECB-ch4-ball.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Mathematics_Vol2.pdf",
+      "page": 33,
+      "renderDpi": 200,
+      "cropBox": [
+        175,
+        1415,
+        745,
+        2077
+      ],
+      "sha256": "5388d82677009b9bac388d4a5a14c8786c7011f7ada0381f86f82393517b4ded"
     }
   ]
 }
