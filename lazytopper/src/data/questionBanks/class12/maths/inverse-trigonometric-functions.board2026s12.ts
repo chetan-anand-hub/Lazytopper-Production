@@ -1,0 +1,25 @@
+// Class 12 Maths — CBSE board-paper PYQs 2026 (all regular sets 65/1..65/5 and the 2026 compartment sets 65/7/1-3), chapter: Inverse Trigonometric Functions
+// C12-BOARD-2026-S12. Source: CBSE Class XII Mathematics (041) official question papers + marking schemes (cbse.gov.in / cbseacademic.nic.in).
+// One row per distinct question across all sets (65/1/1 is in the *.pyq.ts files); pyqSet = first set in which the question appears.
+// Transcribed from page images; answers checked against the official marking scheme (compartment sets: see PR for MS coverage).
+// Notation as the existing 65/1/1 rows. ncertRef unset.
+
+import type { CanonicalQuestion } from "../../../predictionTypes";
+
+export const C12_MATHS_INVERSE_TRIG_BOARD2026S12: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2026-65-1-2-12", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+    questionText: "If tan⁻¹ x = 3y, then",
+    options: ["−π/2 < y < π/2", "−3π/2 < y < 3π/2", "−π/6 < y < π/6", "−π/6 ≤ y ≤ π/6"],
+    answer: "−π/6 < y < π/6",
+    solutionSteps: ["[1 mark] The range of tan⁻¹ x is (−π/2, π/2), so −π/2 < 3y < π/2, i.e. −π/6 < y < π/6. Correct option: (c)."],
+    finalAnswer: "(c) −π/6 < y < π/6",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/1/2",
+  },
+  { id: "C12M-PYQ-2026-65-1-2-25b", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Evaluate : sin (tan⁻¹ (−√3) − sec⁻¹ 2)",
+    answer: "−√3/2",
+    solutionSteps: ["[1 mark] tan⁻¹(−√3) = −π/3 and sec⁻¹ 2 = π/3, so the expression is sin(−π/3 − π/3).", "[1 mark] = sin(−2π/3) = −√3/2."],
+    finalAnswer: "−√3/2",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/1/2",
+  },
+];
