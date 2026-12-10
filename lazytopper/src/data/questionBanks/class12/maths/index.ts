@@ -235,6 +235,21 @@ import { C12_MATHS_THREE_D_GEOMETRY_BOARD2023S25 } from "./three-dimensional-geo
 import { C12_MATHS_LINEAR_PROGRAMMING_BOARD2023S25 } from "./linear-programming.board2023s25";
 import { C12_MATHS_PROBABILITY_BOARD2023S25 } from "./probability.board2023s25";
 
+// C12-BOARD-2025-C imports begin
+import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2025C } from "./applications-of-derivatives.board2025c";
+import { C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2025C } from "./application-of-integrals.board2025c";
+import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_BOARD2025C } from "./continuity-and-differentiability.board2025c";
+import { C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2025C } from "./differential-equations.board2025c";
+import { C12_MATHS_DETERMINANTS_BOARD2025C } from "./determinants.board2025c";
+import { C12_MATHS_INTEGRALS_BOARD2025C } from "./integrals.board2025c";
+import { C12_MATHS_INVERSE_TRIG_BOARD2025C } from "./inverse-trigonometric-functions.board2025c";
+import { C12_MATHS_LINEAR_PROGRAMMING_BOARD2025C } from "./linear-programming.board2025c";
+import { C12_MATHS_MATRICES_BOARD2025C } from "./matrices.board2025c";
+import { C12_MATHS_PROBABILITY_BOARD2025C } from "./probability.board2025c";
+import { C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2025C } from "./relations-and-functions.board2025c";
+import { C12_MATHS_THREE_D_GEOMETRY_BOARD2025C } from "./three-dimensional-geometry.board2025c";
+import { C12_MATHS_VECTORS_BOARD2025C } from "./vectors.board2025c";
+// C12-BOARD-2025-C imports end
 export const class12MathsBank: CanonicalQuestion[] = [
   // C12-BOARD-2024 spreads begin
   ...C12_MATHS_PROBABILITY_BOARD2024,
@@ -430,4 +445,19 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_THREE_D_GEOMETRY_BOARD2023S25,
   ...C12_MATHS_LINEAR_PROGRAMMING_BOARD2023S25,
   ...C12_MATHS_PROBABILITY_BOARD2023S25,
+  // C12-BOARD-2025-C spreads begin
+  ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2025C,
+  ...C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2025C,
+  ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_BOARD2025C,
+  ...C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2025C,
+  ...C12_MATHS_DETERMINANTS_BOARD2025C,
+  ...C12_MATHS_INTEGRALS_BOARD2025C,
+  ...C12_MATHS_INVERSE_TRIG_BOARD2025C,
+  ...C12_MATHS_LINEAR_PROGRAMMING_BOARD2025C,
+  ...C12_MATHS_MATRICES_BOARD2025C,
+  ...C12_MATHS_PROBABILITY_BOARD2025C,
+  ...C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2025C,
+  ...C12_MATHS_THREE_D_GEOMETRY_BOARD2025C,
+  ...C12_MATHS_VECTORS_BOARD2025C,
+  // C12-BOARD-2025-C spreads end
 ];

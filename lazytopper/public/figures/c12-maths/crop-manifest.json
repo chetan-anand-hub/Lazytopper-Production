@@ -2968,6 +2968,216 @@
         1540
       ],
       "sha256": "74bddbe83bb029b8f53e69afa36cb025bc2b66f8edfc733d5ca8d80943ad0756"
+    },
+    {
+      "rowId": "C12M-PYQ-2025-65-6-1-3",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-PYQ-2025-65-6-1-3.webp",
+      "sourcePdf": "2025/question-papers/65-6-1_Mathematics.pdf",
+      "page": 5,
+      "renderDpi": 200,
+      "cropBox": [
+        309,
+        200,
+        1309,
+        1191
+      ],
+      "sha256": "8f38bd5f4756fdfa1684a52a67555d3f1512d4eee09c6425f0292042d939891c"
+    },
+    {
+      "rowId": "C12M-PYQ-2025-65-6-2-3",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-PYQ-2025-65-6-2-3.webp",
+      "sourcePdf": "2025/question-papers/65-6-2_Mathematics.pdf",
+      "page": 5,
+      "renderDpi": 200,
+      "cropBox": [
+        182,
+        309,
+        1273,
+        855
+      ],
+      "sha256": "7badbcbace47f89ee0493e62ae4fa3f1dc7748e53647b370ce284fde6f4b0dfe"
+    },
+    {
+      "rowId": "C12M-PYQ-2025-65-6-3-3",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-PYQ-2025-65-6-3-3.webp",
+      "sourcePdf": "2025/question-papers/65-6-3_Mathematics.pdf",
+      "page": 5,
+      "renderDpi": 200,
+      "cropBox": [
+        316,
+        200,
+        1189,
+        891
+      ],
+      "sha256": "a2c7ae8672ae886c2b6b843a25dd4bfe21fd8dc0950539d37c6f6442e3839071"
+    },
+    {
+      "rowId": "C12M-PYQ-2025-65-7-1-1",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-PYQ-2025-65-7-1-1.webp",
+      "sourcePdf": "2025/question-papers/65-7-1_Mathematics.pdf",
+      "page": 3,
+      "renderDpi": 200,
+      "cropBox": [
+        190,
+        1160,
+        1010,
+        1730
+      ],
+      "sha256": "5f5585672782a09a747e4bb6173510d5f1c439196576775cb0985d58db8b8565"
+    },
+    {
+      "rowId": "C12M-PYQ-2025-65-7-2-1",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-PYQ-2025-65-7-2-1.webp",
+      "sourcePdf": "2025/question-papers/65-7-2_Mathematics.pdf",
+      "page": 3,
+      "renderDpi": 200,
+      "cropBox": [
+        290,
+        1340,
+        950,
+        1900
+      ],
+      "sha256": "3a9f81573d00d41b0f045e9e0d3265c6f3ec494b2b1351d46cbfa4d690c0fb6c"
+    },
+    {
+      "rowId": "C12M-PYQ-2025-65-7-3-1",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-PYQ-2025-65-7-3-1.webp",
+      "sourcePdf": "2025/question-papers/65-7-3_Mathematics.pdf",
+      "page": 3,
+      "renderDpi": 200,
+      "cropBox": [
+        310,
+        1230,
+        1130,
+        1780
+      ],
+      "sha256": "3744923d4d55b334238cf56a88dfe344befcb115b9b3ddf242983e9c4952f7d3"
+    },
+    {
+      "rowId": "C12M-PYQ-2025-65-7-1-37a",
+      "file": "/figures/c12-maths/differential-equations/C12M-PYQ-2025-65-7-1-37-case.webp",
+      "sourcePdf": "2025/question-papers/65-7-1_Mathematics.pdf",
+      "page": 21,
+      "renderDpi": 200,
+      "cropBox": [
+        380,
+        360,
+        850,
+        880
+      ],
+      "sha256": "87c5d6eed8df440b2af23140a6354988b3a61f3e266369b2857731532f19f5c8"
+    },
+    {
+      "rowId": "C12M-PYQ-2025-65-7-1-37b",
+      "file": "/figures/c12-maths/differential-equations/C12M-PYQ-2025-65-7-1-37-case.webp",
+      "sourcePdf": "2025/question-papers/65-7-1_Mathematics.pdf",
+      "page": 21,
+      "renderDpi": 200,
+      "cropBox": [
+        380,
+        360,
+        850,
+        880
+      ],
+      "sha256": "87c5d6eed8df440b2af23140a6354988b3a61f3e266369b2857731532f19f5c8"
+    },
+    {
+      "rowId": "C12M-PYQ-2025-65-6-1-14",
+      "file": "/figures/c12-maths/linear-programming/C12M-PYQ-2025-65-6-1-14.webp",
+      "sourcePdf": "2025/question-papers/65-6-1_Mathematics.pdf",
+      "page": 9,
+      "renderDpi": 200,
+      "cropBox": [
+        209,
+        900,
+        1391,
+        1509
+      ],
+      "sha256": "61291357b78354807903f91ab37a0fedb3234de15d3968451e49cb503b4c567f"
+    },
+    {
+      "rowId": "C12M-PYQ-2025-65-6-1-15",
+      "file": "/figures/c12-maths/linear-programming/C12M-PYQ-2025-65-6-1-15.webp",
+      "sourcePdf": "2025/question-papers/65-6-1_Mathematics.pdf",
+      "page": 11,
+      "renderDpi": 200,
+      "cropBox": [
+        291,
+        334,
+        1200,
+        916
+      ],
+      "sha256": "5740a376157482eacb7e0853282dbe84a7bb8737d5f81c3bf8557e281830871e"
+    },
+    {
+      "rowId": "C12M-PYQ-2025-65-7-3-24",
+      "file": "/figures/c12-maths/linear-programming/C12M-PYQ-2025-65-7-3-24.webp",
+      "sourcePdf": "2025/question-papers/65-7-3_Mathematics.pdf",
+      "page": 13,
+      "renderDpi": 200,
+      "cropBox": [
+        190,
+        1390,
+        1250,
+        2010
+      ],
+      "sha256": "fcb7fd7df97704bf9482bece4186d2a2c077edf7f565438ad6ce83a9fe3d9da4"
+    },
+    {
+      "rowId": "C12M-PYQ-2025-65-7-1-36a",
+      "file": "/figures/c12-maths/vectors/C12M-PYQ-2025-65-7-1-36-case.webp",
+      "sourcePdf": "2025/question-papers/65-7-1_Mathematics.pdf",
+      "page": 19,
+      "renderDpi": 200,
+      "cropBox": [
+        170,
+        730,
+        910,
+        1290
+      ],
+      "sha256": "02214c441cb646e761e0a28fba2ab1f3a7fad052f1dc006fdce871c4fe878dc2"
+    },
+    {
+      "rowId": "C12M-PYQ-2025-65-7-1-36b",
+      "file": "/figures/c12-maths/vectors/C12M-PYQ-2025-65-7-1-36-case.webp",
+      "sourcePdf": "2025/question-papers/65-7-1_Mathematics.pdf",
+      "page": 19,
+      "renderDpi": 200,
+      "cropBox": [
+        170,
+        730,
+        910,
+        1290
+      ],
+      "sha256": "02214c441cb646e761e0a28fba2ab1f3a7fad052f1dc006fdce871c4fe878dc2"
+    },
+    {
+      "rowId": "C12M-PYQ-2025-65-6-1-37a",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-PYQ-2025-65-6-1-37-case.webp",
+      "sourcePdf": "2025/question-papers/65-6-1_Mathematics.pdf",
+      "page": 21,
+      "renderDpi": 200,
+      "cropBox": [
+        345,
+        1099,
+        875,
+        1654
+      ],
+      "sha256": "c173757876635d157c4d9f04b65201c19e3b67dee5ac5392a4599f747cb68085"
+    },
+    {
+      "rowId": "C12M-PYQ-2025-65-6-1-37b",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-PYQ-2025-65-6-1-37-case.webp",
+      "sourcePdf": "2025/question-papers/65-6-1_Mathematics.pdf",
+      "page": 21,
+      "renderDpi": 200,
+      "cropBox": [
+        345,
+        1099,
+        875,
+        1654
+      ],
+      "sha256": "c173757876635d157c4d9f04b65201c19e3b67dee5ac5392a4599f747cb68085"
     }
   ]
 }
