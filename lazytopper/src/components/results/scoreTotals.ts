@@ -12,6 +12,13 @@
  */
 import { gradeStateOf, isNotFoundOnPages, type GradedQuestionLike } from "../../lib/mistakeDisplay";
 import { formatScoreNumber } from "./scoreNumber";
+import { isAwaitingUploadRow } from "../../lib/revealAnswerCopy";
+
+/** True when there is at least one unmarked question and EVERY unmarked one awaits its sheet (never uploaded). */
+function awaitingOnly(results: ReadonlyArray<GradedQuestionLike>): boolean {
+  const unmarked = results.filter((r) => gradeStateOf(r) !== "graded");
+  return unmarked.length > 0 && unmarked.every((r) => isAwaitingUploadRow(r as { couldNotRead?: unknown; note?: unknown }));
+}
 
 /** Marks on the paper that could not be marked yet, and how many questions carry them. */
 export interface ScoreNotMarked {
@@ -19,6 +26,8 @@ export interface ScoreNotMarked {
   questions: number;
   /** The scorecard's line: "6 marks not marked yet (2 questions) — upload a clearer photo to complete". */
   line: string;
+  /** DURABLE-RESULTS-1: true on the AWAITING-SHEET score only (`awaitingSheetScore`) — the written part was never uploaded. */
+  awaitingSheet?: true;
 }
 
 interface ResponseLike {
@@ -71,7 +80,13 @@ export function paperMarksScore(response: ResponseLike): { awarded: number; tota
   return {
     awarded: response.gradedMarksAwarded,
     total,
-    notMarked: { marks, questions, line: notMarkedLine(marks, questions, notMarkedAction(response.results)) },
+    notMarked: {
+      marks,
+      questions,
+      line: notMarkedLine(marks, questions, notMarkedAction(response.results)),
+      // DURABLE-RESULTS-1: every unmarked question is a written answer never uploaded -> the awaiting-sheet state.
+      ...(awaitingOnly(response.results) ? { awaitingSheet: true as const } : {}),
+    },
   };
 }
 
@@ -91,7 +106,7 @@ export function awaitingSheetScore(
   const marks = round2(Math.max(0, total - graded));
   if (marks <= 0) return { awarded: input.awarded, total, notMarked: null };
   const line = `${marksPhrase(marks)} waiting for your answer sheet${canUpload ? " \u2014 upload it to complete" : ""}`;
-  return { awarded: input.awarded, total, notMarked: { marks, questions: Math.max(0, Number(input.writtenQuestions) || 0), line } };
+  return { awarded: input.awarded, total, notMarked: { marks, questions: Math.max(0, Number(input.writtenQuestions) || 0), line, awaitingSheet: true } };
 }
 
 /** The marks actually GRADED on a marks score: the shown total minus any not-marked-yet marks. "Lost" is measured against this. */

@@ -132,6 +132,8 @@ function ScoreHero({ score, marksLost }: { score: ScorecardScore; marksLost?: Pa
         notAttempted: marksLost?.byType.unattempted ?? null,
         pending: score.notMarked?.marks ?? 0,
         questions: score.totalQuestions ?? null,
+        // DURABLE-RESULTS-1 (review nit of #2008): only the awaiting-sheet score says "awaiting your sheet".
+        awaitingSheet: score.notMarked?.awaitingSheet === true,
       }),
     );
     const pctLines =

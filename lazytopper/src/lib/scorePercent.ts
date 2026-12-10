@@ -45,6 +45,9 @@ export interface AttemptedMarks {
   pending: number;
   /** How many questions the set has (1 = a single-question check). Absent when unknown. */
   questions?: number;
+  /** DURABLE-RESULTS-1 (review nit of #2008): true ONLY when the pending marks are a written part still WAITING FOR ITS
+   *  SHEET (nothing uploaded yet). Pending marks of another kind (an unreadable page, a mismatched answer) are not. */
+  awaitingSheet?: boolean;
 }
 
 /**
@@ -58,6 +61,7 @@ export function attemptedMarksOf(args: {
   notAttempted: number | null | undefined;
   pending?: number | null;
   questions?: number | null;
+  awaitingSheet?: boolean | null;
 }): AttemptedMarks | null {
   const scored = Number(args.scored);
   const markedTotal = Number(args.markedTotal);
@@ -72,12 +76,14 @@ export function attemptedMarksOf(args: {
     notAttempted,
     pending,
     ...(Number.isInteger(questions) && questions > 0 ? { questions } : {}),
+    ...(args.awaitingSheet === true && pending > 0 ? { awaitingSheet: true } : {}),
   };
 }
 
 /** "Of the 20 marks you attempted: 1 / 20 (5.0%)". When nothing marked was attempted: a single-question check says "You didn't
- *  attempt this question."; a paper whose written part still awaits its sheet says so (it is not "nothing attempted" yet);
- *  otherwise "You didn't attempt any question on this paper." */
+ *  attempt this question."; a paper whose written part still awaits its sheet (`awaitingSheet`, that state ONLY — not a
+ *  paper with an unreadable page) says so (it is not "nothing attempted" yet); otherwise "You didn't attempt any question on
+ *  this paper." */
 export const NONE_ATTEMPTED_SINGLE = "You didn't attempt this question.";
 export const NONE_ATTEMPTED_AWAITING = "No objective answers given; written answers awaiting your sheet.";
 export const NONE_ATTEMPTED_PAPER = "You didn't attempt any question on this paper.";
@@ -85,7 +91,7 @@ export function attemptedMarksLine(m: AttemptedMarks | null): string | null {
   if (!m) return null;
   if (!(m.attempted > 0)) {
     if (m.questions === 1) return NONE_ATTEMPTED_SINGLE;
-    return m.pending > 0 ? NONE_ATTEMPTED_AWAITING : NONE_ATTEMPTED_PAPER;
+    return m.awaitingSheet === true ? NONE_ATTEMPTED_AWAITING : NONE_ATTEMPTED_PAPER;
   }
   const pct = scorePercentLabel(m.scored, m.attempted);
   return `Of the ${marksText(m.attempted)} mark${m.attempted === 1 ? "" : "s"} you attempted: ${marksText(m.scored)} / ${marksText(m.attempted)}${pct ? ` (${pct})` : ""}`;
