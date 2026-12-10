@@ -211,6 +211,7 @@ export const CLASS12_MATHS_FIGURE_VISUALS: VisualConcept[] = [
   { id: "maths-c12-continuity-and-differentiability-fig-c12m-cbsecb-29", title: "Source figure", chapter: "Continuity and Differentiability", subject: "maths", filePath: "/figures/c12-maths/continuity-and-differentiability/C12M-CBSECB-ch5-cards.webp", keywords: [], isInteractive: false, questionId: "C12M-CBSECB-29" },
   { id: "maths-c12-applications-of-derivatives-fig-c12m-cbsecb-33", title: "Source figure", chapter: "Application of Derivatives", subject: "maths", filePath: "/figures/c12-maths/applications-of-derivatives/C12M-CBSECB-ch6-angle.webp", keywords: [], isInteractive: false, questionId: "C12M-CBSECB-33" },
   { id: "maths-c12-application-of-integrals-fig-c12m-cbsecb-48", title: "Source figure", chapter: "Application of Integrals", subject: "maths", filePath: "/figures/c12-maths/application-of-integrals/C12M-CBSECB-ch8-lorenz.webp", keywords: [], isInteractive: false, questionId: "C12M-CBSECB-48" },
+  { id: "maths-c12-applications-of-derivatives-fig-c12m-cbsecb-67", title: "Source figure", chapter: "Application of Derivatives", subject: "maths", filePath: "/figures/c12-maths/applications-of-derivatives/C12M-CBSECB-ch6-nadeem.webp", keywords: [], isInteractive: false, questionId: "C12M-CBSECB-67" },
 ];
 
 /** Class 12 counterpart of getFiguresForQuestion(): exact, id-keyed, never heuristic. */

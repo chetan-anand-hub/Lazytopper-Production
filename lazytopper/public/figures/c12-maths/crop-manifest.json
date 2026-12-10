@@ -2814,6 +2814,20 @@
         1075
       ],
       "sha256": "d4dad1da377b36df7db38c26e436102acddfa08cd24b045f4d37c32d152cdfff"
+    },
+    {
+      "rowId": "C12M-CBSECB-67",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-CBSECB-ch6-nadeem.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_Competency_XII_Mathematics_Vol2.pdf",
+      "page": 55,
+      "renderDpi": 200,
+      "cropBox": [
+        175,
+        424,
+        848,
+        1096
+      ],
+      "sha256": "1e6e13a7238d03bceea397cd29a7a4eb00ea613d2339b63a46135da1b7e57e78"
     }
   ]
 }
