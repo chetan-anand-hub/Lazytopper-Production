@@ -53,6 +53,11 @@ export default function BoardScoreBlock({ view }: { view: BoardScoreView }) {
         <div className="lt-bsb__est">
           <p className="lt-bsb__est-line">{estimate.line}</p>
           <p className="lt-bsb__fine">{estimate.smallPrint}</p>
+          {estimate.leftOut && (
+            <p className="lt-bsb__fine" data-testid="board-estimate-left-out">
+              {estimate.leftOut}
+            </p>
+          )}
         </div>
       )}
       {estimateHint && <p className="lt-bsb__hint">{estimateHint}</p>}

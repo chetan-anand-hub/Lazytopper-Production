@@ -15,10 +15,19 @@
  *   - spread = max(4, round(sample standard deviation)) - with only 2 papers, spread = max(6, |s2 - s1|);
  *   - range = [round(m - spread), round(m + spread)], clipped to 0..80.
  *
+ * ESTIMATE-NA-1 (OWNER RULING 10 Dec 2026, 20:52 IST - "Go ahead"): the estimate IGNORES a paper where MORE THAN HALF of its marks were
+ * Not attempted (NA marks > 50% of the paper total, i.e. > 40 of 80; exactly 40 stays in). Live case: Mock #8 was 5/80 with 75 NA,
+ * which made the estimate "0-68 / 80". The paper still shows its own score, trend chip and delta line - ONLY the estimate skips it,
+ * and the ">= 2 papers" bar counts only the papers that are IN (fewer -> the "one more test" line, never a guessed range). A paper
+ * whose NA share is UNKNOWN (an older record without the versioned `marksLostByType` split - `recordNotAttemptedMarks`, scoreDelta.ts)
+ * stays in, never guessed. A paper everything was attempted on stays in however low it scored ("not knowing is a drop"). With >= 1
+ * paper left out and an estimate showing, one plain line says how many; no number for a left-out paper is ever shown.
+ *
  * Trend (b): the last up to 5 scores; the change line is newest minus the OLDEST chip shown ("since your first full test" with
  * <= 5 tests, "over your last 5 full tests" with more), so it always describes what is on screen.
  */
 
+import { recordNotAttemptedMarks } from "../../components/results/scoreDelta";
 import { isFocusSetRecord } from "../testSeries/focusSetFlags";
 import { customPaperLabel, customPaperOfWorksheetId, isCustomPaperRecord } from "./customPaper";
 
@@ -38,6 +47,9 @@ export interface FullTestRecordLike {
   gradedAt: number;
   /** TS-THEMES-1: the sitting's worksheet id - a Test Series FOCUS SET (`fm-tsfs-…`, also a full-mock record) is never a full test. */
   worksheetId?: string;
+  /** ESTIMATE-NA-1: the record's versioned marks split (SessionRecord carries it) - read ONLY through `recordNotAttemptedMarks`. */
+  marksLostByType?: Partial<Record<string, number>> | null;
+  marksLostByTypeVersion?: unknown;
 }
 
 /** One fully graded full-length paper's score, as the board view uses it. */
@@ -48,6 +60,13 @@ export interface FullTestScore {
   /** FM-CUSTOM-1 (owner ruling 9 Dec 2026): present ONLY on a "Choose chapters" paper - its marker in the trend ("Custom: 4 chapters").
    *  Such a score is shown in the trend, marked, and NEVER used for the board estimate (a full-syllabus projection). */
   custom?: string;
+  /** ESTIMATE-NA-1: this paper's Not-attempted marks when KNOWN (absent = unknown, never guessed). */
+  notAttempted?: number;
+}
+
+/** ESTIMATE-NA-1 - "most of the paper was not attempted": NA marks strictly MORE than half the paper (> 40 of 80). Unknown never is. */
+export function isMostlyNotAttempted(s: { notAttempted?: number | null }): boolean {
+  return typeof s.notAttempted === "number" && Number.isFinite(s.notAttempted) && s.notAttempted > BOARD_THEORY_TOTAL / 2;
 }
 
 /** FM-CUSTOM-1 - a fully graded 80-mark "Choose chapters" paper (the same bar as a full paper, but its id is a custom one). */
@@ -97,11 +116,13 @@ export function fullTestScores(
     if (r.subject !== subject || !(custom || isFullyGradedFullPaper(r))) continue;
     if (current && r.id === current.id) continue;
     if (asOf && r.id !== asOf.id && r.gradedAt > asOf.gradedAt) continue;
+    const na = recordNotAttemptedMarks(r);
+    const naPart = na === null ? {} : { notAttempted: na };
     if (custom) {
       const c = customPaperOfWorksheetId(r.worksheetId);
-      out.push({ id: r.id, score: r.marksAwarded, gradedAt: r.gradedAt, custom: customPaperLabel(c ? c.chapters.length : 0) });
+      out.push({ id: r.id, score: r.marksAwarded, gradedAt: r.gradedAt, custom: customPaperLabel(c ? c.chapters.length : 0), ...naPart });
     } else {
-      out.push({ id: r.id, score: r.marksAwarded, gradedAt: r.gradedAt });
+      out.push({ id: r.id, score: r.marksAwarded, gradedAt: r.gradedAt, ...naPart });
     }
   }
   out.sort((a, b) => a.gradedAt - b.gradedAt || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
@@ -166,7 +187,7 @@ export interface BoardScoreView {
    *  full-syllabus paper, plus the legend line that says so. */
   trend: { points: number[]; changeLine: string; custom?: Array<string | null>; customLegend?: string } | null;
   /** (c) the estimate; null with fewer than 2 papers. */
-  estimate: { line: string; smallPrint: string } | null;
+  estimate: { line: string; smallPrint: string; /** ESTIMATE-NA-1: "Leaves out N test(s) where most of the paper was not attempted." - only when one was left out. */ leftOut?: string } | null;
   /** (c) with exactly 1 paper: "Take one more full test to see your board estimate." */
   estimateHint: string | null;
 }
@@ -238,8 +259,17 @@ export function buildBoardScoreView(input: {
   // FM-CUSTOM-1 (owner ruling 9 Dec 2026): the ESTIMATE projects a full-syllabus board score, so it reads full-syllabus papers only.
   // With no custom paper in `scores` this is exactly the old computation.
   const anyCustom = scores.some((s) => s.custom !== undefined);
-  const full = anyCustom ? scores.filter((s) => s.custom === undefined).map((s) => s.score) : all;
+  // ESTIMATE-NA-1: and it skips a paper where more than half the marks were Not attempted (the trend above still shows it).
+  const fullAll = anyCustom ? scores.filter((s) => s.custom === undefined) : scores;
+  const included = fullAll.filter((s) => !isMostlyNotAttempted(s));
+  const full = included.map((s) => s.score);
   const est = boardEstimate(full);
+  let leftOut: string | undefined;
+  if (est) {
+    // Count the left-out papers among the last BOARD_WINDOW papers - the ones the estimate would have read had they all counted.
+    const k = fullAll.slice(-BOARD_WINDOW).filter(isMostlyNotAttempted).length;
+    if (k > 0) leftOut = `Leaves out ${k} test${k === 1 ? "" : "s"} where most of the paper was not attempted.`;
+  }
   return {
     scoreLine,
     trend,
@@ -247,10 +277,11 @@ export function buildBoardScoreView(input: {
       ? {
           line: `Board estimate (theory): ${est.low}–${est.high} / ${BOARD_THEORY_TOTAL}`,
           smallPrint: anyCustom ? `${boardEstimateSmallPrint(est.n)} ${CUSTOM_ESTIMATE_NOTE}` : boardEstimateSmallPrint(est.n),
+          ...(leftOut ? { leftOut } : {}),
         }
       : null,
     estimateHint: !anyCustom
-      ? n === 1 ? BOARD_ESTIMATE_HINT : null
+      ? est || n === 0 ? null : BOARD_ESTIMATE_HINT
       : est
         ? null
         : `${full.length === 1 ? BOARD_ESTIMATE_HINT : CUSTOM_ESTIMATE_HINT} ${CUSTOM_ESTIMATE_NOTE}`,

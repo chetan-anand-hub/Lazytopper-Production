@@ -10,6 +10,7 @@ import {
   buildBoardScoreView,
   fullTestScores,
   isFullyGradedFullPaper,
+  isMostlyNotAttempted,
   type FullTestRecordLike,
   type FullTestScore,
 } from "./boardEstimate";
@@ -216,5 +217,59 @@ describe("boardEstimateDisabled (VITE_BOARD_ESTIMATE_DISABLED)", () => {
       vi.stubEnv("VITE_BOARD_ESTIMATE_DISABLED", on);
       expect(boardEstimateDisabled()).toBe(true);
     }
+  });
+});
+
+// ESTIMATE-NA-1 (owner ruling 10 Dec 2026, 20:52 IST): the estimate ignores a paper where MORE THAN HALF the marks (> 40 of 80) were Not
+// attempted. FIXTURES: scores/NA marks per paper, oldest -> newest. boardEstimate([40, 60]) = centre 53.33, spread 20 -> 33-73;
+// boardEstimate([50, 30]) = centre 36.67, spread 20 -> 17-57.
+describe("ESTIMATE-NA-1 - the board estimate ignores mostly-not-attempted papers", () => {
+  const withNa = (rows: Array<[number, number | undefined]>): FullTestScore[] =>
+    rows.map(([score, na], i) => ({ id: `FM-M-${i + 1}`, score, gradedAt: i + 1, ...(na === undefined ? {} : { notAttempted: na }) }));
+  const v = (scores: FullTestScore[]) =>
+    buildBoardScoreView({ paper: { awarded: scores[scores.length - 1].score, total: 80, pendingCount: 0 }, scores });
+
+  it("★ an included/excluded mix: the range comes from the included papers only, the trend keeps every paper, and the line counts the left-out one", () => {
+    const out = v(withNa([[40, 0], [5, 75], [60, 0]]));
+    expect(out!.estimate!.line).toBe("Board estimate (theory): 33–73 / 80");
+    expect(out!.estimate!.leftOut).toBe("Leaves out 1 test where most of the paper was not attempted.");
+    expect(out!.trend!.points).toEqual([40, 5, 60]); // the paper still shows its own score
+    expect(out!.estimateHint).toBeNull();
+    expect(JSON.stringify(out!.estimate)).not.toMatch(/\b75\b/); // never a number for the left-out paper
+  });
+
+  it("★ 1 included + 1 excluded (the live Mock #8 case, 5/80 with 75 NA): the 'one more test' line, never a range; the trend 52 -> 5 stays", () => {
+    const out = v(withNa([[52, 0], [5, 75]]));
+    expect(out!.estimate).toBeNull();
+    expect(out!.estimateHint).toBe(BOARD_ESTIMATE_HINT);
+    expect(out!.trend!.points).toEqual([52, 5]);
+    expect(out!.trend!.changeLine).toBe("Down 47 since your first full test");
+  });
+
+  it("★ boundary: exactly 40 of 80 NA stays IN; 40.5 is OUT (strictly more than half)", () => {
+    const at = v(withNa([[50, 0], [30, 40]]));
+    expect(at!.estimate!.line).toBe("Board estimate (theory): 17–57 / 80");
+    expect(at!.estimate!.leftOut).toBeUndefined();
+    const over = v(withNa([[50, 0], [30, 40.5]]));
+    expect(over!.estimate).toBeNull();
+    expect(over!.estimateHint).toBe(BOARD_ESTIMATE_HINT);
+  });
+
+  it("★ an UNKNOWN share (an older record) stays in, never guessed; a fully attempted low score stays in", () => {
+    const out = v(withNa([[40, undefined], [10, 0], [60, undefined]]));
+    expect(out!.estimate!.line).toMatch(/^Board estimate \(theory\): \d+–\d+ \/ 80$/);
+    expect(out!.estimate!.leftOut).toBeUndefined();
+    expect(boardEstimate([40, 10, 60])!.n).toBe(3);
+    expect(isMostlyNotAttempted({})).toBe(false);
+    expect(isMostlyNotAttempted({ notAttempted: null })).toBe(false);
+  });
+
+  it("★ two left out: plural line; and fullTestScores reads the record's VERSIONED split only (recordNotAttemptedMarks)", () => {
+    const out = v(withNa([[5, 78], [40, 0], [4, 76], [60, 0]]));
+    expect(out!.estimate!.leftOut).toBe("Leaves out 2 tests where most of the paper was not attempted.");
+    const split = (id: string, g: number, na: number, versioned: boolean) =>
+      rec({ id, gradedAt: g, marksLostByType: { unattempted: na }, ...(versioned ? { marksLostByTypeVersion: 2 } : {}) });
+    const got = fullTestScores([split("A", 1, 75, true), split("B", 2, 75, false)], "maths");
+    expect(got.map((s) => s.notAttempted)).toEqual([75, undefined]); // no version -> unknown, not 75
   });
 });

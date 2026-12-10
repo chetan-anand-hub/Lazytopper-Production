@@ -2267,6 +2267,8 @@ export default function FullMockPage() {
       id: activeMock.code,
       score: fullResponse.gradedMarksAwarded,
       gradedAt: Number.MAX_SAFE_INTEGER, // always the newest point (fullTestScores appends it last)
+      // ESTIMATE-NA-1: this paper's Not-attempted marks (known from the grade) - the estimate skips a mostly-blank paper.
+      ...(paperMarksLost(fullResponse.results) ? { notAttempted: paperMarksLost(fullResponse.results)!.byType.unattempted ?? 0 } : {}),
       ...(custom ? { custom: customPaperLabel(custom.chapters.length) } : {}),
     };
     // Owner ruling 23 Nov 2026, 19:59 IST: out of the paper's FULL marks; marks not marked yet are listed, never extrapolated.
