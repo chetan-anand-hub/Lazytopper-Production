@@ -149,6 +149,14 @@ import { C12_MATHS_RELATIONS_AND_FUNCTIONS_CBSE2 } from "./relations-and-functio
 import { C12_MATHS_THREE_D_GEOMETRY_CBSE2 } from "./three-dimensional-geometry.cbse2";
 import { C12_MATHS_VECTORS_CBSE2 } from "./vectors.cbse2";
 
+// C12-BOARD-2022
+import { C12_MATHS_INTEGRALS_BOARD2022 } from "./integrals.board2022";
+import { C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2022 } from "./differential-equations.board2022";
+import { C12_MATHS_VECTORS_BOARD2022 } from "./vectors.board2022";
+import { C12_MATHS_THREE_D_GEOMETRY_BOARD2022 } from "./three-dimensional-geometry.board2022";
+import { C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2022 } from "./application-of-integrals.board2022";
+import { C12_MATHS_PROBABILITY_BOARD2022 } from "./probability.board2022";
+
 export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_PYQ,
   ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_PYQ,
@@ -266,4 +274,11 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_CBSE2,
   ...C12_MATHS_THREE_D_GEOMETRY_CBSE2,
   ...C12_MATHS_VECTORS_CBSE2,
+  // C12-BOARD-2022
+  ...C12_MATHS_INTEGRALS_BOARD2022,
+  ...C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2022,
+  ...C12_MATHS_VECTORS_BOARD2022,
+  ...C12_MATHS_THREE_D_GEOMETRY_BOARD2022,
+  ...C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2022,
+  ...C12_MATHS_PROBABILITY_BOARD2022,
 ];
