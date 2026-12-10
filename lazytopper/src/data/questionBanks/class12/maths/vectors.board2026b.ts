@@ -51,4 +51,11 @@ export const C12_MATHS_VECTORS_BOARD2026B: CanonicalQuestion[] = [
     finalAnswer: "2î + 2ĵ",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/4/2",
   },
+  { id: "C12M-PYQ-2026-65-4-3-24", classLevel: "12", subject: "Maths", topicKey: "c12-math-vectors", subtopic: "Addition, scalar multiple, section formula (position vector dividing a segment)", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If in a parallelogram PQRS, PQ⃗ = 2î + 3ĵ + k̂ and QR⃗ = î − 2ĵ + k̂, then find the unit vectors parallel to the diagonals PR⃗ and SQ⃗.",
+    answer: "(3î + ĵ + 2k̂)/√14 and (î + 5ĵ)/√26",
+    solutionSteps: ["[1 mark] PR⃗ = PQ⃗ + QR⃗ = 3î + ĵ + 2k̂, so the unit vector along PR⃗ is (3î + ĵ + 2k̂)/√14.", "[1 mark] SQ⃗ = PQ⃗ − PS⃗ = PQ⃗ − QR⃗ = î + 5ĵ, so the unit vector along SQ⃗ is (î + 5ĵ)/√26."],
+    finalAnswer: "(3î + ĵ + 2k̂)/√14 and (î + 5ĵ)/√26",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/4/3",
+  },
 ];

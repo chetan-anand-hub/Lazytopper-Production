@@ -37,4 +37,12 @@ export const C12_MATHS_PROBABILITY_BOARD2026B: CanonicalQuestion[] = [
     finalAnswer: "(b) 244/250",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/4/2",
   },
+  { id: "C12M-PYQ-2026-65-4-3-18", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The probability that a particular item is available in three shops A, B and C is 4/5, 3/4 and 2/3 respectively. If a person visits all the three shops to buy the item, then what is the probability that it will be available in at least one of the shops ?",
+    options: ["59/60", "1", "1/60", "9/60"],
+    answer: "59/60",
+    solutionSteps: ["[1 mark] P(not available anywhere) = (1/5)(1/4)(1/3) = 1/60. P(available in at least one) = 1 − 1/60 = 59/60. Correct option: (a)."],
+    finalAnswer: "(a) 59/60",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/4/3",
+  },
 ];

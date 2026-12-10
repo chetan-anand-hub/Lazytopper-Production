@@ -66,4 +66,12 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2026B: CanonicalQuestion[] = 
     finalAnswer: "(d) 4",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/4/2",
   },
+  { id: "C12M-PYQ-2026-65-4-3-12", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Definition, order and degree, general and particular solutions", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The sum of the order and the degree of the differential equation y = x(dy/dx) + 3[2 − (dy/dx)²] is :",
+    options: ["not defined", "3", "1", "2"],
+    answer: "3",
+    solutionSteps: ["[1 mark] The highest order derivative is dy/dx, so the order is 1; it occurs with power 2, so the degree is 2. Sum = 1 + 2 = 3. Correct option: (b)."],
+    finalAnswer: "(b) 3",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/4/3",
+  },
 ];

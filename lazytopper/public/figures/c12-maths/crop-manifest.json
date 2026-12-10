@@ -3038,6 +3038,20 @@
         1692
       ],
       "sha256": "14cc1283d86063b71a271667eae59b4cec60ece9969618c9d2d971ee8e10a25b"
+    },
+    {
+      "rowId": "C12M-PYQ-2026-65-4-3-1",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-PYQ-2026-65-4-3-1.webp",
+      "sourcePdf": "2026/question-papers/65-4-3 R.pdf",
+      "page": 3,
+      "renderDpi": 200,
+      "cropBox": [
+        369,
+        1192,
+        1015,
+        1692
+      ],
+      "sha256": "48968f844e9256c1c344430273f1eef809502eb7aa641f689ef8f5aa181d06be"
     }
   ]
 }

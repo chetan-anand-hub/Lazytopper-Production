@@ -51,4 +51,11 @@ export const C12_MATHS_THREE_D_GEOMETRY_BOARD2026B: CanonicalQuestion[] = [
     finalAnswer: "r⃗ = 4î − k̂ + t(−2î + 3ĵ + k̂); (x − 4)/(−2) = y/3 = (z + 1)/1",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/4/2",
   },
+  { id: "C12M-PYQ-2026-65-4-3-35", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Find the length of the perpendicular drawn from the point P(1, 2, 3) to the line (x − 6)/3 = (y − 7)/2 = (z − 7)/(−2). Also, find the equation of the perpendicular line joining P and the foot of the perpendicular.",
+    answer: "Length = 7 units; (x − 1)/2 = (y − 2)/3 = (z − 3)/6",
+    solutionSteps: ["[1 mark] A general point on the line is Q(3k + 6, 2k + 7, −2k + 7).", "[1 mark] Direction ratios of PQ are 3k + 5, 2k + 5, −2k + 4; perpendicular to the line gives 3(3k + 5) + 2(2k + 5) − 2(−2k + 4) = 0, i.e. 17k + 17 = 0, k = −1.", "[1 mark] The foot of the perpendicular is Q(3, 5, 9).", "[1 mark] Length PQ = √(4 + 9 + 36) = 7 units.", "[1 mark] The line PQ is (x − 1)/2 = (y − 2)/3 = (z − 3)/6, i.e. r⃗ = î + 2ĵ + 3k̂ + λ(2î + 3ĵ + 6k̂)."],
+    finalAnswer: "Length = 7 units; (x − 1)/2 = (y − 2)/3 = (z − 3)/6",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/4/3",
+  },
 ];

@@ -21,4 +21,11 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2026B: CanonicalQuestion[] 
     finalAnswer: "16/3 sq. units",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/4/2",
   },
+  { id: "C12M-PYQ-2026-65-4-3-33", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "D", marks: 5, format: "Long", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Using integration, find the area of the region bounded by y = 5x + 4, y = 0, x = −1 and x = 1.",
+    answer: "41/5 sq. units",
+    solutionSteps: ["[1 mark] Draw the line y = 5x + 4; it cuts the x-axis at x = −4/5, so the region lies below the axis on [−1, −4/5] and above it on [−4/5, 1].", "[1 mark] Area = ∫_{−1}^{−4/5} |5x + 4| dx + ∫_{−4/5}^{1} (5x + 4) dx.", "[1 mark] = −∫_{−1}^{−4/5} (5x + 4) dx + ∫_{−4/5}^{1} (5x + 4) dx.", "[2 marks] = 1/10 + 81/10 = 41/5 sq. units."],
+    finalAnswer: "41/5 sq. units",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/4/3",
+  },
 ];

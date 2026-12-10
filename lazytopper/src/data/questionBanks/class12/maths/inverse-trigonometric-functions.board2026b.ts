@@ -56,4 +56,13 @@ export const C12_MATHS_INVERSE_TRIG_BOARD2026B: CanonicalQuestion[] = [
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/4/2",
     requiresDiagram: true, diagramDescription: "Graph of a decreasing S-shaped curve defined for all x, lying between the lines y = 0 and y = π (drawn as a guide line), crossing the y-axis at (0, π/2).",
   },
+  { id: "C12M-PYQ-2026-65-4-3-1", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Graphs of inverse trigonometric functions", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The following graph represents :",
+    options: ["y = cos⁻¹ x", "y = sec⁻¹ x", "y = sin⁻¹ x", "y = tan⁻¹ x"],
+    answer: "y = cos⁻¹ x",
+    solutionSteps: ["[1 mark] The curve is defined for −1 ≤ x ≤ 1, passes through (−1, π), (0, π/2) and (1, 0) and decreases as x increases: this is y = cos⁻¹ x. Correct option: (a)."],
+    finalAnswer: "(a) y = cos⁻¹ x",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/4/3",
+    requiresDiagram: true, diagramDescription: "Graph of a decreasing curve on −1 ≤ x ≤ 1 from the point (−1, π) through (0, π/2) to (1, 0).",
+  },
 ];

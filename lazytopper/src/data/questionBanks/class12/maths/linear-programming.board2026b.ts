@@ -52,4 +52,11 @@ export const C12_MATHS_LINEAR_PROGRAMMING_BOARD2026B: CanonicalQuestion[] = [
     finalAnswer: "Minimum Z = 240 at (6, 12)",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/4/2",
   },
+  { id: "C12M-PYQ-2026-65-4-3-29", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Solve the following Linear Programming Problem graphically : Maximise Z = 20x + 10y subject to the constraints x + 2y ≤ 28, 3x + y ≤ 24, x ≥ 2, y ≥ 0.",
+    answer: "Maximum Z = 200 at (4, 12)",
+    solutionSteps: ["[1.5 marks] Draw the lines x + 2y = 28, 3x + y = 24 and x = 2 and shade the feasible region; its corner points are A(2, 0), B(8, 0), C(4, 12) and D(2, 13).", "[1 mark] Z at A = 40, B = 160, C = 200, D = 170.", "[0.5 mark] The maximum value of Z is 200 at x = 4, y = 12."],
+    finalAnswer: "Maximum Z = 200 at (4, 12)",
+    isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/4/3",
+  },
 ];
