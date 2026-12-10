@@ -67,8 +67,8 @@ export function fullMockQuestionId(worksheetId: string, qNumber: number): string
 // DURABLE-RESULTS-1: buildFullMockResponse moved, byte-for-byte, to the PURE module paperGradeResponse.ts; re-exported here.
 export { buildFullMockResponse } from "./paperGradeResponse";
 import { fullMockFinalResponse } from "./paperGradeResponse";
-import { planIfFits } from "./durableRecordPlan";
-import { durablePlanWanted, noteGradeSaved, noteGradeSent } from "./gradedWhileAway";
+import { newPlanKey, planIfFits } from "./durableRecordPlan";
+import { durablePlanWanted, noteGradeSaved, noteGradeSent, pageOwnsMiIntake } from "./gradedWhileAway";
 
 /** Adapt one legible per-question grade into the CheckSolutionResponse shape the
  *  MI front door consumes — the same adaptation the worksheet / CT / C&I paths
@@ -230,7 +230,7 @@ export async function gradeFullMockUpload(args: {
   // DURABLE-RESULTS-1: a fresh background grade carries the record plan, so the server saves this mock into the student's
   // account when it finishes, even if this page is closed by then (never on a "grade the remaining N" subset or a resume).
   const recordPlan = durablePlanWanted(user, args.job)
-    ? planIfFits({ v: 1 as const, kind: "full-mock" as const, code, subject, paper, objective, subjectiveQNumbers: subjectiveQuestions.map((q) => q.qNumber), ...(focus ? { focus } : {}) })
+    ? planIfFits({ v: 1 as const, key: newPlanKey(), kind: "full-mock" as const, code, subject, paper, objective, subjectiveQNumbers: subjectiveQuestions.map((q) => q.qNumber), ...(focus ? { focus } : {}) })
     : undefined;
   if (recordPlan) noteGradeSent(user, { code, surface: "full-mock", title: paper.name ?? paper.title, subject });
   let subjectiveResponse: WorksheetGradeResponse;
@@ -248,7 +248,10 @@ export async function gradeFullMockUpload(args: {
     // exactly as a normal graded row (same ids, so idempotent), then the interruption goes on
     // to the page ("Grade the remaining N"). No paper-level record: there are no totals (§6).
     try {
-      for (const { row } of recordableInterruptedRows(err)) {
+      // DURABLE-RESULTS-1 (B1): the server saved this interrupted paper too (with its final rows for MI): feed them only if this
+      // page WINS the claim — otherwise another reader already did (or will), and feeding again would count twice.
+      const owns = await pageOwnsMiIntake(user, code, args.job, recordPlan);
+      for (const { row } of owns ? recordableInterruptedRows(err) : []) {
         if (alreadyRecorded.has(row.qNumber)) continue;
         // eslint-disable-next-line no-await-in-loop
         await recordGraded(row);
@@ -275,7 +278,9 @@ export async function gradeFullMockUpload(args: {
   // the durable cross-device re-open reads the perQuestion payload written below.
   saveWorksheetGrade(paper.worksheetId, response);
 
-  for (const g of withEffectiveCounts(subjectiveResponse).results) {
+  // DURABLE-RESULTS-1 (B1): exactly ONE reader feeds MI — this page only if it wins the claim on the server's record.
+  const ownsMi = await pageOwnsMiIntake(user, code, args.job, recordPlan);
+  for (const g of ownsMi ? withEffectiveCounts(subjectiveResponse).results : []) {
     // J2b (D30-2): a row recorded when the job was interrupted is not recorded twice.
     if (alreadyRecorded.has(g.qNumber)) continue;
     // eslint-disable-next-line no-await-in-loop

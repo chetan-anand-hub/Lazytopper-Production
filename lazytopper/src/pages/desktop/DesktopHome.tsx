@@ -387,7 +387,7 @@ export default function DesktopHome() {
             for a later visit (it renders nothing, so it is not spent). */}
         {showPending ? <PendingPapersStrip papers={pendingPapers} /> : null}
         {/* DURABLE-RESULTS-1 — a paper graded while the student was away (renders nothing otherwise). */}
-        {isSignedIn ? <GradedWhileAwayNotice /> : null}
+        {isSignedIn ? <GradedWhileAwayNotice uid={user?.uid} /> : null}
 
         {/* TRIAL-END-1 (owner ruling 18 Oct 2026) — the trial-ending strip, trial days 5-7 only.
             Still never more than two strips: with the pending strip AND this one up, the CBSE

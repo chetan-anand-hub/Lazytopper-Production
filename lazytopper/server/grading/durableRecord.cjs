@@ -113,13 +113,14 @@ function createDurableRecords(deps = {}) {
       const built = lib.finalizeRecordPlan(plan, grade, uid);
       if (!built) { emit('durable_records.nothing_to_record'); return null; }
       const at = new Date(now()).toISOString();
-      const record = JSON.parse(JSON.stringify({ ...built.record, miIntake: lib.MI_INTAKE_PENDING, updatedAt: at }));
+      const record = JSON.parse(JSON.stringify({ ...built.record, miIntake: lib.MI_INTAKE_PENDING, miIntakeKey: plan.key, updatedAt: at }));
       let payload = JSON.parse(JSON.stringify({ ...built.payload, miIntake: built.mi, updatedAt: at }));
       if (Buffer.byteLength(JSON.stringify(payload), 'utf8') > PAYLOAD_MAX_BYTES) {
         // Too large to carry its MI rows: the record is still saved; MI then waits for the page (no flag is left that
         // nothing could ever clear).
         payload = JSON.parse(JSON.stringify({ ...built.payload, updatedAt: at }));
         delete record.miIntake;
+        delete record.miIntakeKey;
         emit('durable_records.mi_rows_dropped');
         if (Buffer.byteLength(JSON.stringify(payload), 'utf8') > PAYLOAD_MAX_BYTES) { emit('durable_records.too_large'); return null; }
       }

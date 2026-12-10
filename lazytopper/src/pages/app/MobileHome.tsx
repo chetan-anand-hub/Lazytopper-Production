@@ -626,7 +626,7 @@ export default function MobileHome() {
             CBSE strip out for that visit (it renders nothing, so nothing is dismissed), and the
             phone nudge waits whenever either strip is up. */}
         {/* DURABLE-RESULTS-1 — a paper graded while the student was away (renders nothing otherwise). */}
-        {isSignedIn ? <GradedWhileAwayNotice spaced /> : null}
+        {isSignedIn ? <GradedWhileAwayNotice uid={user?.uid} spaced /> : null}
         {showPending ? (
           <>
             <PendingPapersStrip papers={pendingPapers} spaced />

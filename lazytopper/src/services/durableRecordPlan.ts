@@ -38,14 +38,18 @@ export const RECORD_PLAN_MAX_BYTES = 400_000;
 /** The value a server-written record carries until the page has fed its questions to Mistake Intelligence. */
 export const MI_INTAKE_PENDING = "pending" as const;
 
+/** Every plan carries a one-time `key` (newPlanKey): the server copies it onto the record as `miIntakeKey`, so the page that
+ *  sent the grade can CLAIM the MI intake for exactly this grade (gradedWhileAway.claimMiIntake). */
 export interface WorksheetRecordPlan {
   v: typeof RECORD_PLAN_VERSION;
+  key: string;
   kind: "worksheet";
   code: string;
   worksheet: PersistedWorksheet;
 }
 export interface ChapterTestRecordPlan {
   v: typeof RECORD_PLAN_VERSION;
+  key: string;
   kind: "chapter-test";
   code: string;
   subject: SessionSubject;
@@ -57,6 +61,7 @@ export interface ChapterTestRecordPlan {
 }
 export interface FullMockRecordPlan {
   v: typeof RECORD_PLAN_VERSION;
+  key: string;
   kind: "full-mock";
   code: string;
   subject: SessionSubject;
@@ -88,6 +93,15 @@ const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 
 const isStr = (v: unknown): v is string => typeof v === "string" && v.length > 0;
 /** A paper code is a Firestore-safe doc id the client minted (WS- / CT- / FM-): letters, digits, dashes, underscores. */
 const CODE_RE = /^(WS|CT|FM)-[A-Za-z0-9_-]{1,60}$/;
+/** A plan key: 16-64 url-safe characters (newPlanKey makes 32 hex). */
+const KEY_RE = /^[A-Za-z0-9_-]{16,64}$/;
+
+/** A fresh one-time plan key: 32 hex from the platform's CSPRNG (never Math.random). */
+export function newPlanKey(): string {
+  const bytes = new Uint8Array(16);
+  globalThis.crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
 
 function isPaper(v: unknown): v is PersistedWorksheet {
   if (!isObj(v) || !isStr(v.worksheetId) || !Array.isArray(v.questions) || v.questions.length === 0) return false;
@@ -105,6 +119,7 @@ const isSubject = (v: unknown): v is SessionSubject => v === "maths" || v === "s
  */
 export function isRecordPlan(v: unknown): v is RecordPlan {
   if (!isObj(v) || v.v !== RECORD_PLAN_VERSION || !isStr(v.code) || !CODE_RE.test(v.code)) return false;
+  if (!isStr(v.key) || !KEY_RE.test(v.key)) return false;
   if (v.kind === "worksheet") return v.code.startsWith("WS-") && isPaper(v.worksheet);
   if (v.kind !== "chapter-test" && v.kind !== "full-mock") return false;
   if (!v.code.startsWith(v.kind === "chapter-test" ? "CT-" : "FM-")) return false;

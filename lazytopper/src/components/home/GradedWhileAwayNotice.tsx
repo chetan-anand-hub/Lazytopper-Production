@@ -14,8 +14,10 @@ import "./gradedWhileAway.css";
  * ("Your Maths · Mock #2 is graded — see results"), or one sent from this device that is still being graded. The notices
  * come from services/gradedWhileAway.ts (run on app open); nothing shows when there is nothing to say. Display only.
  */
-export default function GradedWhileAwayNotice({ spaced = false }: { spaced?: boolean }) {
-  const notices = useSyncExternalStore(subscribeAwayNotices, getAwayNotices, getAwayNotices);
+export default function GradedWhileAwayNotice({ uid, spaced = false }: { uid: string | null | undefined; spaced?: boolean }) {
+  // Only THIS student's notices (a shared phone never shows another student's paper).
+  const read = () => getAwayNotices(uid);
+  const notices = useSyncExternalStore(subscribeAwayNotices, read, read);
   if (notices.length === 0) return null;
   return (
     <section className={spaced ? "lt-away lt-away--spaced" : "lt-away"} data-testid="graded-while-away" aria-label="Your results">

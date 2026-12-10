@@ -44,8 +44,8 @@ import { scoreObjective } from "../lib/objectiveScoring";
 import { applyReveal, bankModelOf, revealPick } from "../lib/revealAnswer";
 import { REVEAL_FAILED_COPY } from "../lib/revealAnswerCopy";
 import { chapterTestFinalResponse } from "./paperGradeResponse";
-import { planIfFits } from "./durableRecordPlan";
-import { durablePlanWanted, noteGradeSaved, noteGradeSent } from "./gradedWhileAway";
+import { newPlanKey, planIfFits } from "./durableRecordPlan";
+import { durablePlanWanted, noteGradeSaved, noteGradeSent, pageOwnsMiIntake } from "./gradedWhileAway";
 import { recordRevealOnServer } from "./revealAnswerClient";
 import { adoptBankMark } from "./markOnPhoto";
 import { conceptForBankQuestionId } from "./mistakeConcept";
@@ -308,7 +308,7 @@ export async function gradeChapterTestUpload(args: {
   // DURABLE-RESULTS-1: a fresh background grade carries the record plan, so the server saves this test into the student's
   // account when it finishes, even if this page is closed by then (never on a "grade the remaining N" subset or a resume).
   const recordPlan = durablePlanWanted(user, args.job)
-    ? planIfFits({ v: 1 as const, kind: "chapter-test" as const, code, subject, topicKey, paper, objective, subjectiveQNumbers: subjectiveQuestions.map((q) => q.qNumber) })
+    ? planIfFits({ v: 1 as const, key: newPlanKey(), kind: "chapter-test" as const, code, subject, topicKey, paper, objective, subjectiveQNumbers: subjectiveQuestions.map((q) => q.qNumber) })
     : undefined;
   if (recordPlan) noteGradeSent(user, { code, surface: "chapter-test", title: paper.name ?? paper.title, subject, topicKey });
   let subjectiveResponse: WorksheetGradeResponse;
@@ -326,7 +326,10 @@ export async function gradeChapterTestUpload(args: {
     // exactly as a normal graded row (same ids, so idempotent), then the interruption goes on
     // to the page ("Grade the remaining N"). No paper-level record: there are no totals (§6).
     try {
-      for (const { row } of recordableInterruptedRows(err)) {
+      // DURABLE-RESULTS-1 (B1): the server saved this interrupted paper too (with its final rows for MI): feed them only if this
+      // page WINS the claim — otherwise another reader already did (or will), and feeding again would count twice.
+      const owns = await pageOwnsMiIntake(user, code, args.job, recordPlan);
+      for (const { row } of owns ? recordableInterruptedRows(err) : []) {
         if (alreadyRecorded.has(row.qNumber)) continue;
         // eslint-disable-next-line no-await-in-loop
         await recordGraded(row);
@@ -353,7 +356,9 @@ export async function gradeChapterTestUpload(args: {
   // cross-device re-open reads the sessionRecords perQuestion payload written below.
   saveWorksheetGrade(paper.worksheetId, response);
 
-  for (const g of withEffectiveCounts(subjectiveResponse).results) {
+  // DURABLE-RESULTS-1 (B1): exactly ONE reader feeds MI — this page only if it wins the claim on the server's record.
+  const ownsMi = await pageOwnsMiIntake(user, code, args.job, recordPlan);
+  for (const g of ownsMi ? withEffectiveCounts(subjectiveResponse).results : []) {
     // J2b (D30-2): a row recorded when the job was interrupted is not recorded twice.
     if (alreadyRecorded.has(g.qNumber)) continue;
     // eslint-disable-next-line no-await-in-loop

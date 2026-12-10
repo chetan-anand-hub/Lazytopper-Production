@@ -211,11 +211,16 @@ export interface SessionRecord {
    *  Important Questions "My results" points to such sets); it changes no count. Absent on every
    *  other record and on every record written before IQ-RESULTS-1. */
   practiceSource?: "important-questions";
-  /** DURABLE-RESULTS-1 - ADDITIVE OPTIONAL. Set ONLY by the grading server when it wrote this record because the paper
-   *  finished while no page was open to save it: its questions have not been fed to Mistake Intelligence yet. The next
-   *  app open (any device) feeds them from the payload's `miIntake` and rewrites the record without it; a page that saves
-   *  the grade itself writes the whole record without it. Absent on every record a page wrote. Changes no count. */
-  miIntake?: "pending";
+  /** DURABLE-RESULTS-1 - ADDITIVE OPTIONAL. Set ONLY by the grading server, which writes this record when a background grade
+   *  ends: "pending" = its questions have not been fed to Mistake Intelligence yet. Exactly ONE reader feeds them: whoever
+   *  first CLAIMS the record in a Firestore transaction ("pending" -> "claimed", gradedWhileAway.claimMiIntake) — the page
+   *  that sent the grade, or the next app open on any device. "unrecoverable" = the server's payload could not be read, so
+   *  nobody can feed it (never retried forever). A page that saves the grade writes the whole record without it. Absent on
+   *  every record a page wrote. Changes no count. */
+  miIntake?: "pending" | "claimed" | "unrecoverable";
+  /** DURABLE-RESULTS-1 - ADDITIVE OPTIONAL. The record plan's one-time key (durableRecordPlan `key`): the page that sent THIS
+   *  grade recognises the server's record for it by this key when it claims the MI intake. */
+  miIntakeKey?: string;
 }
 
 /** RESULT-LIST-HONEST-1 - a Chapter Test / Full Mock record that reads as a GRADED paper: `graded`, or
