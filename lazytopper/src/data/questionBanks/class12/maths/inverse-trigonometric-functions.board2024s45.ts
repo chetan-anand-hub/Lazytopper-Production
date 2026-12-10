@@ -5,6 +5,13 @@
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_INVERSE_TRIG_BOARD2024S45: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2024-65-4-1-21b", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Find the principal value of tan⁻¹(1) + cos⁻¹(−1/2) + sin⁻¹(−1/√2).",
+    answer: "2π/3",
+    solutionSteps: ["[1 mark] tan⁻¹(1) = π/4, cos⁻¹(−1/2) = 2π/3 and sin⁻¹(−1/√2) = −π/4 (principal values).", "[1 mark] Sum = π/4 + 2π/3 − π/4 = 2π/3."],
+    finalAnswer: "2π/3",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/4/1",
+  },
   { id: "C12M-PYQ-2024-65-5-1-19", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "A", marks: 1, format: "Assertion-Reasoning", difficulty: "Easy", bloomSkill: "Understanding",
     questionText: "Assertion (A) : Domain of y = cos⁻¹(x) is [−1, 1]. Reason (R) : The range of the principal value branch of y = cos⁻¹(x) is [0, π] − {π/2}.",
     options: ["Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).", "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).", "Assertion (A) is true and Reason (R) is false.", "Assertion (A) is false and Reason (R) is true."],

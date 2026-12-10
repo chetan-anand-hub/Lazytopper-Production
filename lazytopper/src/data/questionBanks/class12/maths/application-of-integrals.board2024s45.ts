@@ -5,6 +5,20 @@
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2024S45: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2024-65-4-1-32a", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Sketch the graph of y = x|x| and hence find the area bounded by this curve, X-axis and the ordinates x = −2 and x = 2, using integration.",
+    answer: "16/3 sq. units",
+    solutionSteps: ["[1 mark] y = x|x| equals x² for x ≥ 0 and −x² for x < 0: the curve is symmetric about the origin, lying below the X-axis for x < 0 and above it for x > 0.", "[1 mark] Sketch with the shaded regions between x = −2 and x = 2.", "[1 mark] Area = 2∫₀² x² dx (the two parts are equal in area).", "[1 mark] = 2[x³/3]₀² = 2 × 8/3.", "[1 mark] = 16/3 sq. units."],
+    finalAnswer: "16/3 sq. units",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/4/1",
+  },
+  { id: "C12M-PYQ-2024-65-4-1-32b", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Using integration, find the area bounded by the ellipse 9x² + 25y² = 225, the lines x = −2, x = 2, and the X-axis.",
+    answer: "6√21/5 + 15 sin⁻¹(2/5) sq. units",
+    solutionSteps: ["[1 mark] The ellipse is x²/25 + y²/9 = 1, with y = (3/5)√(25 − x²) in the upper half.", "[1 mark] Sketch with the region between x = −2 and x = 2 above the X-axis.", "[1 mark] By symmetry, Area = 2 × (3/5)∫₀² √(5² − x²) dx = (6/5)∫₀² √(25 − x²) dx.", "[1 mark] = (6/5)[(x/2)√(25 − x²) + (25/2) sin⁻¹(x/5)]₀².", "[1 mark] = (6/5)[√21 + (25/2) sin⁻¹(2/5)] = 6√21/5 + 15 sin⁻¹(2/5) sq. units."],
+    finalAnswer: "6√21/5 + 15 sin⁻¹(2/5) sq. units",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/4/1",
+  },
   { id: "C12M-PYQ-2024-65-5-1-13", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Area of the region bounded by curve y² = 4x and the X-axis between x = 0 and x = 1 is :",
     options: ["2/3", "8/3", "3", "4/3"],
