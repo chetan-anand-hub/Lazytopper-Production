@@ -75,6 +75,8 @@ export interface CanonicalQuestion {
    * high‑roi).  Used by the prediction engine to boost scores.
    */
   policyTag?: string;
+  /** Class this row belongs to. ABSENT = "10" (every existing row). Never set on Class 10 rows. */
+  classLevel?: "10" | "11" | "12";
   pyqYear?: string;
   pyqSet?: string;
   ncertRef?: string;
