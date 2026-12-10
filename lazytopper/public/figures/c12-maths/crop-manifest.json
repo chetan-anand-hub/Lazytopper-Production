@@ -728,6 +728,90 @@
         496
       ],
       "sha256": "dd3b83d2cb750874d209b444b852a18dfe7be607bec7b2580f7b45808944e7b3"
+    },
+    {
+      "rowId": "C12M-SQP-2022-23-11",
+      "file": "/figures/c12-maths/linear-programming/C12M-SQP-2022-23-11.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2022-23/Maths-SQP.pdf",
+      "page": 2,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        1483,
+        1226
+      ],
+      "sha256": "a4cecf7c3e379f6dc762792c1da81539ebc0cba2efce2b20e236c4c492a54d2d"
+    },
+    {
+      "rowId": "C12M-SQP-2022-23-36a",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2022-23-36-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2022-23/Maths-SQP.pdf",
+      "page": 5,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        640,
+        500
+      ],
+      "sha256": "6f1e3bbf9f759ef138fce2b6306151280c46e1b78e2a7501c1c85248f0eb6981"
+    },
+    {
+      "rowId": "C12M-SQP-2022-23-36b",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2022-23-36-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2022-23/Maths-SQP.pdf",
+      "page": 5,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        640,
+        500
+      ],
+      "sha256": "6f1e3bbf9f759ef138fce2b6306151280c46e1b78e2a7501c1c85248f0eb6981"
+    },
+    {
+      "rowId": "C12M-SQP-2022-23-37a",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2022-23-37-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2022-23/Maths-SQP.pdf",
+      "page": 6,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        799,
+        576
+      ],
+      "sha256": "5db82b0c9e2aac14e90847dd83499432a35d46493aed79dae3446eeb16120190"
+    },
+    {
+      "rowId": "C12M-SQP-2022-23-37b",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2022-23-37-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2022-23/Maths-SQP.pdf",
+      "page": 6,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        799,
+        576
+      ],
+      "sha256": "5db82b0c9e2aac14e90847dd83499432a35d46493aed79dae3446eeb16120190"
+    },
+    {
+      "rowId": "C12M-SQP-2022-23-38",
+      "file": "/figures/c12-maths/probability/C12M-SQP-2022-23-38-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2022-23/Maths-SQP.pdf",
+      "page": 7,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        800,
+        533
+      ],
+      "sha256": "a0964d2958a28a6f28a6d117d2972f940e8aea30df85749a8e3927c7d6894255"
     }
   ]
 }

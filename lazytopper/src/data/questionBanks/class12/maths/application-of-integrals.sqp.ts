@@ -43,4 +43,11 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_SQP: CanonicalQuestion[] = [
     finalAnswer: "23/6 square units",
     isCompetencyBased: false,
   },
+  { id: "C12M-SQP-2022-23-32", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+    questionText: "Make a rough sketch of the region {(x, y) : 0 ≤ y ≤ x², 0 ≤ y ≤ x, 0 ≤ x ≤ 2} and find the area of the region using integration.",
+    answer: "11/6 square units",
+    solutionSteps: ["[1 mark] Sketch the parabola y = x², the line y = x, the x-axis and the line x = 2, and shade the region lying below both the parabola and the line.", "[1 mark] The parabola y = x² and the line y = x meet at (0, 0) and (1, 1); for 0 ≤ x ≤ 1 the upper boundary of the region is y = x² and for 1 ≤ x ≤ 2 it is y = x.", "[1 mark] Area = ∫ from 0 to 1 of x² dx + ∫ from 1 to 2 of x dx.", "[1 mark] = [x³/3] from 0 to 1 + [x²/2] from 1 to 2 = 1/3 + (2 − 1/2).", "[1 mark] = 1/3 + 3/2 = 11/6 square units."],
+    finalAnswer: "11/6 square units",
+    isCompetencyBased: false,
+  },
 ];
