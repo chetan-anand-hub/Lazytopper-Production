@@ -21,4 +21,12 @@ export const C12_MATHS_VECTORS_BOARD2023S13: CanonicalQuestion[] = [
     finalAnswer: "90° (π/2)",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/2",
   },
+  { id: "C12M-PYQ-2023-65-1-3-18", classLevel: "12", subject: "Maths", topicKey: "c12-math-vectors", subtopic: "Scalar (dot) and vector (cross) products: definition, geometry, properties, applications", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "For what value of λ, the projection of vector î + λĵ on vector î − ĵ is √2 ?",
+    options: ["−1", "1", "0", "3"],
+    answer: "−1",
+    solutionSteps: ["[1 mark] Projection = (î + λĵ)·(î − ĵ)/|î − ĵ| = (1 − λ)/√2 = √2, so 1 − λ = 2 and λ = −1. Correct option: (a)."],
+    finalAnswer: "(a) −1",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/3",
+  },
 ];

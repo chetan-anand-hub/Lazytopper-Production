@@ -21,4 +21,12 @@ export const C12_MATHS_INTEGRALS_BOARD2023S13: CanonicalQuestion[] = [
     finalAnswer: "2√2 − 2",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/2",
   },
+  { id: "C12M-PYQ-2023-65-1-3-14", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Integration by substitution, partial fractions, by parts", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The primitive of 2/(1 + cos 2x) is",
+    options: ["sec² x", "2 sec² x tan x", "tan x", "−cot x"],
+    answer: "tan x",
+    solutionSteps: ["[1 mark] 1 + cos 2x = 2cos²x, so 2/(1 + cos 2x) = sec²x and its primitive is tan x. Correct option: (c)."],
+    finalAnswer: "(c) tan x",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/3",
+  },
 ];

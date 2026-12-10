@@ -14,4 +14,12 @@ export const C12_MATHS_THREE_D_GEOMETRY_BOARD2023S13: CanonicalQuestion[] = [
     finalAnswer: "(d) 0, 1, 0",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/2",
   },
+  { id: "C12M-PYQ-2023-65-1-3-2", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Remembering",
+    questionText: "The direction ratios of a line parallel to z-axis are :",
+    options: ["< 1, 1, 0 >", "< 1, 1, 1 >", "< 0, 0, 0 >", "< 0, 0, 1 >"],
+    answer: "< 0, 0, 1 >",
+    solutionSteps: ["[1 mark] The z-axis has direction cosines 0, 0, 1, so a line parallel to it has direction ratios proportional to < 0, 0, 1 >. Correct option: (d)."],
+    finalAnswer: "(d) < 0, 0, 1 >",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/3",
+  },
 ];

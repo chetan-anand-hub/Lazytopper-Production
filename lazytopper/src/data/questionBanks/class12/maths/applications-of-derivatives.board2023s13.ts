@@ -13,4 +13,11 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2023S13: CanonicalQuesti
     finalAnswer: "Decreasing in (−2, 0); increasing in (0, ∞)",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/2",
   },
+  { id: "C12M-PYQ-2023-65-1-3-21", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Maxima and minima (first and second derivative tests), real-life problems", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If the product of two positive numbers is 9, find the numbers so that the sum of their squares is minimum.",
+    answer: "The numbers are 3 and 3",
+    solutionSteps: ["[1 mark] Let the numbers be x and 9/x. Sum of squares f(x) = x² + 81/x², f′(x) = 2x − 162/x³ = 0 gives x⁴ = 81, x = 3.", "[1 mark] f″(x) = 2 + 486/x⁴ > 0, so f is minimum at x = 3. Both numbers are 3 (3 and 9/3 = 3)."],
+    finalAnswer: "The numbers are 3 and 3",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/3",
+  },
 ];

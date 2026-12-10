@@ -14,4 +14,12 @@ export const C12_MATHS_DETERMINANTS_BOARD2023S13: CanonicalQuestion[] = [
     finalAnswer: "(b) 8",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/2",
   },
+  { id: "C12M-PYQ-2023-65-1-3-11", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Determinant up to 3x3, minors, cofactors", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If det[[x, 2], [3, x − 1]] is a singular matrix, then the product of all possible values of x is :",
+    options: ["6", "−6", "0", "−7"],
+    answer: "−6",
+    solutionSteps: ["[1 mark] Singular means the determinant is 0: x(x − 1) − 6 = 0, i.e. x² − x − 6 = 0. The product of the roots is −6. Correct option: (b)."],
+    finalAnswer: "(b) −6",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/3",
+  },
 ];

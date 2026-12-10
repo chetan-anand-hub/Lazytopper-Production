@@ -180,6 +180,7 @@ import { C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2023S13 } from "./differential-eq
 import { C12_MATHS_VECTORS_BOARD2023S13 } from "./vectors.board2023s13";
 import { C12_MATHS_THREE_D_GEOMETRY_BOARD2023S13 } from "./three-dimensional-geometry.board2023s13";
 import { C12_MATHS_LINEAR_PROGRAMMING_BOARD2023S13 } from "./linear-programming.board2023s13";
+import { C12_MATHS_PROBABILITY_BOARD2023S13 } from "./probability.board2023s13";
 // C12-BOARD-2023-S13 imports end
 
 export const class12MathsBank: CanonicalQuestion[] = [
@@ -329,5 +330,6 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_VECTORS_BOARD2023S13,
   ...C12_MATHS_THREE_D_GEOMETRY_BOARD2023S13,
   ...C12_MATHS_LINEAR_PROGRAMMING_BOARD2023S13,
+  ...C12_MATHS_PROBABILITY_BOARD2023S13,
   // C12-BOARD-2023-S13 spreads end
 ];

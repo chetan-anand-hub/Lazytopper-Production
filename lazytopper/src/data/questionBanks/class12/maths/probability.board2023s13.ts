@@ -1,0 +1,17 @@
+// Class 12 Maths — CBSE 2023 board-paper PYQs, series 1 sets 65/1/2, 65/1/3 and series 3 sets 65/3/1, 65/3/2, 65/3/3 (lane C12-BOARD-2023-S13), chapter: Probability
+// Source: CBSE Class XII Mathematics (041) 2023 question papers + marking schemes (cbse.gov.in). Transcribed from the paper page IMAGES;
+// answers and step marks checked against the marking scheme of that set. One row per distinct question: questions already in the 65/1/1 rows
+// (*.pyq.ts) or in an earlier set of this lane are not repeated; each row keeps the first set it appeared in.
+// NOTATION as C12-PYQ-BANK-1: plain Unicode; fractions a/b; matrices [[..],[..]]; |x|; ∫_{a}^{b} f(x) dx; vectors î ĵ k̂ and a⃗.
+import type { CanonicalQuestion } from "../../../predictionTypes";
+
+export const C12_MATHS_PROBABILITY_BOARD2023S13: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2023-65-1-3-3", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Ashima can hit a target 2 out of 3 times. She tried to hit the target twice. The probability that she missed the target exactly once is",
+    options: ["2/3", "1/3", "4/9", "1/9"],
+    answer: "4/9",
+    solutionSteps: ["[1 mark] P(hit) = 2/3, P(miss) = 1/3. Missing exactly once in two independent tries: (2/3)(1/3) + (1/3)(2/3) = 4/9. Correct option: (c)."],
+    finalAnswer: "(c) 4/9",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/3",
+  },
+];

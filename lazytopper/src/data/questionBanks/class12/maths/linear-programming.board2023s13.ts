@@ -13,4 +13,11 @@ export const C12_MATHS_LINEAR_PROGRAMMING_BOARD2023S13: CanonicalQuestion[] = [
     finalAnswer: "Maximum P = 20000 at (200, 0)",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/2",
   },
+  { id: "C12M-PYQ-2023-65-1-3-30", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Solve the following linear programming problem graphically : Maximize z = 600x + 400y subject to the constraints x + 2y ≤ 12, 2x + y ≤ 12, x + 1·25y ≥ 5, x, y ≥ 0.",
+    answer: "Maximum z = 4000 at (4, 4)",
+    solutionSteps: ["[2 marks] Draw the lines x + 2y = 12, 2x + y = 12 and x + 1·25y = 5 and shade the feasible region: a pentagon with corner points (0, 4), (0, 6), (4, 4), (6, 0) and (5, 0).", "[1 mark] z(0, 4) = 1600; z(0, 6) = 2400; z(4, 4) = 4000; z(5, 0) = 3000; z(6, 0) = 3600. Maximum z = 4000 at (4, 4)."],
+    finalAnswer: "Maximum z = 4000 at (4, 4)",
+    isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/3",
+  },
 ];
