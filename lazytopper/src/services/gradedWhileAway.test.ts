@@ -510,6 +510,50 @@ describe("REVIEW C1/C2 — stored intake is carried only within the SAME grade",
   });
 });
 
+describe("#2009 REVIEW N1 — an unkeyed save (mark / reveal / missing page) refreshes the carried MI rows it changed", () => {
+  const graded = (qNumber: number, marksAwarded: number) => ({
+    qNumber, ok: true, couldNotRead: false, totalMarks: 3, marksAwarded, percentage: 0, annotatedSteps: [],
+    mistakeSummary: { conceptual: 1, calculation: 0, silly: 0, presentation: 0 }, teacherNote: "",
+  });
+  const notRead = (qNumber: number) => ({ qNumber, couldNotRead: true, totalMarks: 3 });
+  it("a marked question's stale item takes the new grade; an untouched item keeps its row", async () => {
+    const PAY = `sessionRecords/${UID}/perQuestion/fm:FM-M-02`;
+    const stored = serverPayload();
+    stored.miIntake.items[0].g = notRead(3) as never; // Q3 not found / not read when the server saved the grade
+    stored.miIntake.items[1].g = graded(4, 2) as never; // Q4 graded
+    h.store.set(PAY, { ...stored, miIntakeKey: "a".repeat(32) });
+    const response = { ok: true, results: [graded(3, 3), graded(4, 2)], totalQuestions: 2, gradedCount: 2, pendingCount: 0, gradedMarksAwarded: 5, gradedMarksTotal: 6 };
+    // the mark's save: no miIntakeKey (unkeyed), the merged paper
+    writeSessionPerQuestion(user, { ...serverPayload(), response, miIntake: undefined } as never);
+    await flush();
+    await flush();
+    const after = h.store.get(PAY) as { miIntake: { items: Array<{ g: { qNumber: number; marksAwarded?: number } }> }; miIntakeKey?: string };
+    expect(after.miIntakeKey).toBe("a".repeat(32));
+    expect(after.miIntake.items.map((it) => [it.g.qNumber, it.g.marksAwarded])).toEqual([[3, 3], [4, 2]]);
+  });
+  it("a row counted 'Not attempted · 0' (not found on the pages) never replaces a stale item: still never MI", async () => {
+    const PAY = `sessionRecords/${UID}/perQuestion/fm:FM-M-02`;
+    const stored = serverPayload();
+    stored.miIntake.items[0].g = notRead(3) as never;
+    h.store.set(PAY, stored);
+    const nf = { ...graded(3, 0), notFoundOnPages: true };
+    writeSessionPerQuestion(user, { ...serverPayload(), response: { ok: true, results: [nf] }, miIntake: undefined } as never);
+    await flush();
+    await flush();
+    expect((h.store.get(PAY) as { miIntake: { items: Array<{ g: unknown }> } }).miIntake.items[0].g).toEqual(notRead(3));
+  });
+  it("a KEYED save of the same grade carries the rows unchanged (the grade's own rows)", async () => {
+    const PAY = `sessionRecords/${UID}/perQuestion/fm:FM-M-02`;
+    const stored = serverPayload();
+    stored.miIntake.items[0].g = notRead(3) as never;
+    h.store.set(PAY, { ...stored, miIntakeKey: "a".repeat(32) });
+    writeSessionPerQuestion(user, { ...serverPayload(), response: { ok: true, results: [graded(3, 3)] }, miIntake: undefined, miIntakeKey: "a".repeat(32) } as never);
+    await flush();
+    await flush();
+    expect((h.store.get(PAY) as { miIntake: { items: Array<{ g: unknown }> } }).miIntake.items[0].g).toEqual(notRead(3));
+  });
+});
+
 describe("REVIEW C3 — a resumed job sent without a plan is the page's alone", () => {
   it("no stored plan key on a resume → the legacy feed, no claim made", async () => {
     h.store.set(`sessionRecords/${UID}/records/FM-M-02`, serverRecord()); // even a pending record of another grade is not touched
