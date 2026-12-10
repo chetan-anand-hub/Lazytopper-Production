@@ -19,6 +19,7 @@
 // static edge). `bankReach.guard.test.ts` (src/config) goes red, naming the chain, if a
 // protected page reaches canonicalQuestionBank.ts again.
 
+import { storedRecordForDisplay, storedResponseForDisplay } from "../../lib/storedNotFoundDisplay";
 import { notAttemptedMarksOf, notAttemptedNoteFor } from "../../lib/notAttemptedLine";
 import { isGradedQuestion } from "../../lib/mistakeDisplay";
 import type { WorksheetGradeResponse } from "../../ai/aiClient";
@@ -318,13 +319,16 @@ export function chapterTestScorecardVariant(input: ChapterTestVariantInput): Sco
  * host supplies it (else omitted — honest, never guessed).
  */
 export function storedChapterTestScorecardVariant(
-  record: SessionRecord,
+  storedRecord: SessionRecord,
   // PENDING-UPLOAD-1: `onUploadSheet` is optional and local to this variant, so every
   // other caller of the stored chapter-test variant is unchanged.
   // PAPER-REBUILD-1 (D103d): `onStartNew` is optional too — the no-paper state's "Start a new test".
   input: StoredChapterTestVariantInput & { onUploadSheet?: () => void; awaitingDetail?: string; onStartNew?: () => void },
 ): ScorecardVariant {
-  const { gradedDateLabel, response, onDone, onDownloadGraded, onDownloadSolution, onUploadSheet, awaitingDetail, onStartNew, downloading = false } = input;
+  const { gradedDateLabel, response: storedResponse, onDone, onDownloadGraded, onDownloadSolution, onUploadSheet, awaitingDetail, onStartNew, downloading = false } = input;
+  // STORED-NOT-FOUND-1: a paper saved before the not-found ruling shows today's "Not attempted · 0" (display only).
+  const response = storedResponseForDisplay(storedResponse);
+  const record = storedRecordForDisplay(storedRecord, storedResponse);
   const doneAction: ScorecardAction = { label: "Done", tone: "ghost", onClick: onDone };
   const pendingUpload = record.status === "pending-upload";
   const awaitingWritten = record.status === "partial" && !response;
@@ -387,7 +391,7 @@ export function storedChapterTestScorecardVariant(
     message: record.status === "partial" ? "Graded portion shown — some pages were pending on this test." : null,
     fourType: record.fourType,
     // PR-2 (B7) — marks when the stored payload carries them; a count-only record stays counts (G5).
-    marksLost: input.response ? aggregateMarksLost(input.response) : null,
+    marksLost: response ? aggregateMarksLost(response) : null,
     ...(response ? sectionTypeLensFields(chapterTestLensResponse(response, conceptQuestions)) : {}),
     conceptLens: conceptQuestions ? deriveChapterTestConceptLens(response!, conceptQuestions) : null,
     notAttemptedNote: conceptQuestions && response ? notAttemptedNoteFor(deriveChapterTestConceptLens(response, conceptQuestions), response) : null,
@@ -442,10 +446,13 @@ export function deriveStoredFullMockChapterLens(
  * unknown). Nothing is invented.
  */
 export function storedFullMockScorecardVariant(
-  record: SessionRecord,
+  storedRecord: SessionRecord,
   input: StoredFullMockVariantInput,
 ): ScorecardVariant {
-  const { gradedDateLabel, response, onDone, onDownloadGraded, downloading = false } = input;
+  const { gradedDateLabel, response: storedResponse, onDone, onDownloadGraded, downloading = false } = input;
+  // STORED-NOT-FOUND-1: a paper saved before the not-found ruling shows today's "Not attempted · 0" (display only).
+  const response = storedResponseForDisplay(storedResponse);
+  const record = storedRecordForDisplay(storedRecord, storedResponse);
   const doneAction: ScorecardAction = { label: "Done", tone: "ghost", onClick: onDone };
   const pendingUpload = record.status === "pending-upload";
   const awaitingWritten = record.status === "partial" && !response;
@@ -511,7 +518,7 @@ export function storedFullMockScorecardVariant(
     boardScore: boardScoreFor(input.boardScore ?? null, record.status !== "graded"),
     fourType: record.fourType,
     // PR-2 (B7) — marks when the stored payload carries them; a count-only record stays counts (G5).
-    marksLost: input.response ? aggregateMarksLost(input.response) : null,
+    marksLost: response ? aggregateMarksLost(response) : null,
     // SCORECARD-SECTION-TYPE-1 - row stamps, then the bank id index, then (FULL MOCK REOPEN ONLY, coordinator
     // ruling 5 Nov) the mark slot, which is exact for a mock paper (1->A, 2->B, 3->C, 5->D, 4->E). A Chapter
     // Test keeps no such fallback: its slots are bands, not the bank's section.

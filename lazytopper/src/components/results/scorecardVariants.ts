@@ -21,6 +21,7 @@
 // an invented insight. This module is PURE (no React, no I/O) so the flex-points are unit-
 // testable; <ResultsScorecard> is the shell that renders a variant.
 
+import { storedRecordForDisplay, storedResponseForDisplay } from "../../lib/storedNotFoundDisplay";
 import { notAttemptedMarksOf, notAttemptedNoteFor } from "../../lib/notAttemptedLine";
 import type { CheckSolutionAnnotatedStep, WorksheetGradeResponse, WorksheetQuestionGrade } from "../../ai/aiClient";
 import { buildGradedAnswersFromWorksheetResponse } from "../../services/gradedAnswerAssembly";
@@ -1127,9 +1128,12 @@ export interface StoredWorksheetVariantInput {
  * portion WITHOUT a fabricated graded-count.
  */
 export function storedWorksheetScorecardVariant(
-  record: SessionRecord,
-  input: StoredWorksheetVariantInput,
+  storedRecord: SessionRecord,
+  storedInput: StoredWorksheetVariantInput,
 ): ScorecardVariant {
+  // STORED-NOT-FOUND-1: a paper saved before the not-found ruling shows today's "Not attempted · 0" (display only).
+  const input: StoredWorksheetVariantInput = { ...storedInput, response: storedResponseForDisplay(storedInput.response) };
+  const record = storedRecordForDisplay(storedRecord, storedInput.response);
   const { gradedDateLabel, onDone, onDownload, onUploadSheet, downloading = false } = input;
   const totalQuestions = record.questionIds?.length ?? 0;
   const pendingUpload = record.status === "pending-upload";
@@ -2260,9 +2264,12 @@ export interface StoredCheckImproveVariantInput {
  * shell shows the score without a fabricated count. Read-only: Done only.
  */
 export function storedCheckImproveScorecardVariant(
-  record: SessionRecord,
-  input: StoredCheckImproveVariantInput,
+  storedRecord: SessionRecord,
+  storedInput: StoredCheckImproveVariantInput,
 ): ScorecardVariant {
+  // STORED-NOT-FOUND-1: a paper saved before the not-found ruling shows today's "Not attempted · 0" (display only).
+  const input: StoredCheckImproveVariantInput = { ...storedInput, response: storedResponseForDisplay(storedInput.response) };
+  const record = storedRecordForDisplay(storedRecord, storedInput.response);
   const mixed = record.topicSource === "mixed";
   const messages = [
     mixed ? CI_MIXED_MESSAGE : null,
