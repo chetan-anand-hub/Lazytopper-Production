@@ -32,7 +32,6 @@ import {
   type WorksheetGradeResponse,
   type WorksheetQuestionGrade,
 } from "../ai/aiClient";
-import { stampFromPaper } from "../components/results/sectionTypeLens";
 import type { PersistedWorksheet, PersistedWorksheetQuestion } from "./worksheetSessionStore";
 import { saveWorksheetGrade } from "./worksheetSessionStore";
 import { recordMistake, type RecordMistakeOutcome } from "./mistakeIntelligence";
@@ -40,7 +39,6 @@ import { isGradedQuestion, v2GradeFields, withEffectiveCounts } from "../lib/mis
 import { conceptForBankQuestionId } from "./mistakeConcept";
 import { recordAttempt } from "./practiceInsights";
 import {
-  buildChapterTestResponse,
   chapterTestQuestionInput,
   type BankMarkOutcome,
   type ObjectiveScore,
@@ -66,22 +64,9 @@ export function fullMockQuestionId(worksheetId: string, qNumber: number): string
   return `fm:${worksheetId}:q${qNumber}`;
 }
 
-/**
- * Build the UNIFIED full-mock response: objective (graded at submit) + subjective
- * (graded after upload, else honest pending). Delegates to the exported, pure
- * `buildChapterTestResponse` — the shape is surface-agnostic (paper + objective +
- * subjective rows) and forking it would create a second source of truth.
- */
-export function buildFullMockResponse(args: {
-  paper: PersistedWorksheet;
-  objective: ObjectiveScore;
-  subjectiveQuestions: PersistedWorksheetQuestion[];
-  subjectiveResponse: WorksheetGradeResponse | null;
-}): WorksheetGradeResponse {
-  // SCORECARD-SECTION-TYPE-1 - the CT builder stamps each row from the paper's bank fields; a Full Mock
-  // paper drawn before those fields existed falls back to its blueprint slot (exact for a mock).
-  return stampFromPaper(buildChapterTestResponse(args), args.paper.questions, { blueprintFallback: true });
-}
+// DURABLE-RESULTS-1: buildFullMockResponse moved, byte-for-byte, to the PURE module paperGradeResponse.ts; re-exported here.
+export { buildFullMockResponse } from "./paperGradeResponse";
+import { fullMockFinalResponse } from "./paperGradeResponse";
 
 /** Adapt one legible per-question grade into the CheckSolutionResponse shape the
  *  MI front door consumes — the same adaptation the worksheet / CT / C&I paths
@@ -270,12 +255,12 @@ export async function gradeFullMockUpload(args: {
 
   // SCORECARD-MI-1 — ONE set of counts for every reader of this grade: no type on a
   // full-mark question (owner ruling).
-  const response = withEffectiveCounts(buildFullMockResponse({
+  const response = fullMockFinalResponse({
     paper,
     objective,
     subjectiveQuestions,
     subjectiveResponse,
-  }));
+  });
 
   // Cache the unified grade device-locally (same-session re-open + graded PDF);
   // the durable cross-device re-open reads the perQuestion payload written below.

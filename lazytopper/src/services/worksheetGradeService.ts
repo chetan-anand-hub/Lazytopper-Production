@@ -34,9 +34,10 @@ import { recordableInterruptedRows, recordedQNumbersOf } from "../ai/gradingJobR
 import { stampFromPaper } from "../components/results/sectionTypeLens";
 import { saveWorksheetGrade, listStoredWorksheetsLite } from "./worksheetSessionStore";
 import { recordMistake, type RecordMistakeOutcome } from "./mistakeIntelligence";
-import { isGradedQuestion, v2GradeFields, withEffectiveCounts } from "../lib/mistakeDisplay";
+import { isGradedQuestion, v2GradeFields } from "../lib/mistakeDisplay";
 import { conceptForBankQuestionId } from "./mistakeConcept";
-import { applyReveal, bankModelOf, revealPick, withRevealedModels } from "../lib/revealAnswer";
+import { applyReveal, bankModelOf, revealPick } from "../lib/revealAnswer";
+import { worksheetFinalResponse } from "./paperGradeResponse";
 import { REVEAL_FAILED_COPY, isAwaitingUploadRow } from "../lib/revealAnswerCopy";
 import { recordRevealOnServer } from "./revealAnswerClient";
 import { adoptBankMark } from "./markOnPhoto";
@@ -268,7 +269,7 @@ export async function gradeWorksheetAndRecord(
   // session record, MI): no type on a full-mark question (owner ruling).
   // SCORECARD-SECTION-TYPE-1 - stamp each row with its bank section and question type (display only).
   // REVEAL-ANSWER-1: a revealed question the server returned on this grade gets its bank answer back from the worksheet.
-  const response = withRevealedModels(stampFromPaper(withEffectiveCounts(rawResponse), worksheet.questions, { blueprintFallback: true }), worksheet.questions);
+  const response = worksheetFinalResponse(worksheet, rawResponse);
 
   // Persist so the student can revisit the grade later.
   saveWorksheetGrade(worksheet.worksheetId, response);

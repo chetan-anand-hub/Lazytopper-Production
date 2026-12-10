@@ -44,7 +44,7 @@
 // SAME single instance (D32), loaded on the first call. Only HOW this module reaches the SDK
 // changed; every path, id, record shape and write is byte-identical.
 import { isFirestoreEnabled, withFirestore } from "./firestoreSdk";
-import { paperSessionSubject, repairRecordSubject } from "../lib/paperSubject";
+import { repairRecordSubject } from "../lib/paperSubject";
 import { trackCloudWrite, readOutbox, type OutboxEntry, type ResendOutcome } from "./sessionRecordsOutbox";
 import { getActiveProgressUser } from "./studentProgressStore";
 import { resolveCanonicalSlug } from "../data/syllabus/canonicalTopicSlug";
@@ -66,14 +66,21 @@ import {
 } from "./worksheetSessionStore";
 import {
   MARKS_LOST_BY_TYPE_VERSION,
-  effectiveTypeCounts,
-  gradeStateOf,
-  isGradedQuestion,
-  isLossOnlyNotAttempted,
-  paperMarksLost,
   type MarksLostByType,
 } from "../lib/mistakeDisplay";
 import { noteStudyDataChanged } from "./studyDataSignal";
+import type { ServerMiIntake } from "./durableRecordPlan";
+// DURABLE-RESULTS-1: the pure record builders live in sessionRecordBuilders.ts (the grading server builds the SAME record with
+// the SAME code when a paper finishes while the tab is closed); re-exported here, so every caller is unchanged.
+import { recordFourTypeAndMarks } from "./sessionRecordBuilders";
+export {
+  recordFourTypeAndMarks,
+  responseHasGradedWritten,
+  buildWorksheetSessionRecord,
+  buildChapterTestSessionRecord,
+  buildFullMockSessionRecord,
+  buildCheckImproveSessionRecord,
+} from "./sessionRecordBuilders";
 
 // ── The LOCKED §1 data contract ──────────────────────────────────────────────
 
@@ -204,6 +211,11 @@ export interface SessionRecord {
    *  Important Questions "My results" points to such sets); it changes no count. Absent on every
    *  other record and on every record written before IQ-RESULTS-1. */
   practiceSource?: "important-questions";
+  /** DURABLE-RESULTS-1 - ADDITIVE OPTIONAL. Set ONLY by the grading server when it wrote this record because the paper
+   *  finished while no page was open to save it: its questions have not been fed to Mistake Intelligence yet. The next
+   *  app open (any device) feeds them from the payload's `miIntake` and rewrites the record without it; a page that saves
+   *  the grade itself writes the whole record without it. Absent on every record a page wrote. Changes no count. */
+  miIntake?: "pending";
 }
 
 /** RESULT-LIST-HONEST-1 - a Chapter Test / Full Mock record that reads as a GRADED paper: `graded`, or
@@ -217,20 +229,6 @@ export function isGradedPaperRecord(r: Pick<SessionRecord, "status" | "writtenGr
  *  not store how many questions were not graded, so the line is the generic one. */
 export const PAPER_NOT_GRADED_LINE = "Some questions not graded";
 
-/** RESULT-LIST-HONEST-1 - true when the response has >=1 GRADED question that is not an objective
- *  item. Objective = Section A (the paper's own section for that qNumber, else the stamped
- *  `section`), the same predicate objectiveQuestions / subjectiveQuestions use. Pure. */
-export function responseHasGradedWritten(
-  paper: Pick<PersistedWorksheet, "questions">,
-  response: Pick<WorksheetGradeResponse, "results">,
-): boolean {
-  const results = Array.isArray(response?.results) ? response.results : [];
-  return results.some((r) => {
-    if (!isGradedQuestion(r)) return false;
-    const section = paper.questions[r.qNumber - 1]?.section ?? r.section;
-    return String(section ?? "").toUpperCase() !== "A";
-  });
-}
 
 /** One question's own subject and chapter on a Check & Improve paper (H5). `null` = the
  *  per-question read did not resolve it (an honest unknown, never the paper's guess). */
@@ -254,34 +252,6 @@ export function sessionRecordSubjects(record: Pick<SessionRecord, "subject" | "q
   return own.size > 0 ? Array.from(own) : [record.subject];
 }
 
-/**
- * SCORECARD-MI-1 PR-2 (H10) — the ONE reduction every record builder uses, so the record's
- * four-type, the scorecard, the PDFs and Mistake Intelligence hold the same numbers (G3):
- *   - `fourType`: per question, `effectiveTypeCounts` — and NOTHING for a question that was
- *     not graded (could not be read, option unread, answer does not match the question; and any
- *     later not-graded state, through the one predicate `isGradedQuestion`) or whose every lost
- *     mark was NOT ATTEMPTED (`isLossOnlyNotAttempted` — the MI front door's own rule);
- *   - the versioned marks, ONLY when the response carries v2 `marksLostByType` (`paperMarksLost`
- *     over the graded questions); a count-only response gets none.
- */
-export function recordFourTypeAndMarks(
-  results: WorksheetGradeResponse["results"],
-): { fourType: SessionFourType; marks: Pick<SessionRecord, "marksLostByType" | "marksLostByTypeVersion"> } {
-  const fourType: SessionFourType = { conceptual: 0, calculation: 0, silly: 0, presentation: 0 };
-  for (const r of results) {
-    if (!isGradedQuestion(r) || isLossOnlyNotAttempted(r)) continue;
-    const c = effectiveTypeCounts(r);
-    fourType.conceptual += c.conceptual;
-    fourType.calculation += c.calculation;
-    fourType.silly += c.silly;
-    fourType.presentation += c.presentation;
-  }
-  const pm = paperMarksLost(results);
-  return {
-    fourType,
-    marks: pm ? { marksLostByType: pm.byType, marksLostByTypeVersion: MARKS_LOST_BY_TYPE_VERSION } : {},
-  };
-}
 
 /** The per-question grade payload the `perQuestionRef` points at (§1b — a DATA
  *  REQUIREMENT, not optional: without it a history entry is a dead list). */
@@ -298,6 +268,10 @@ export interface SessionPerQuestionPayload {
    *  after a trip to the tutor. Absent on every older payload (and every other surface): the sheet then
    *  says the text was not saved. */
   questionTexts?: string[];
+  /** DURABLE-RESULTS-1 (additive, optional) - on a payload the grading SERVER wrote: the rows and question facts the page
+   *  would have fed Mistake Intelligence, for the next app open to feed (once, on the stable ids). Absent on every payload
+   *  a page wrote. */
+  miIntake?: ServerMiIntake;
 }
 
 /** Bounds for `questionTexts`: a payload doc stays small however long the detected paper is. */
@@ -1348,49 +1322,6 @@ export async function ensureWorksheetSessionCode(
 
 // ── Build a worksheet session record from a grade response ───────────────────
 
-/**
- * Pure builder: assemble the §1 record from a worksheet + its grade response. The
- * response OMITS per-question topic/subject/section, so those are JOINED from
- * `worksheet.questions`. fourType is the server-reconciled mistakeSummary over
- * LEGIBLE questions only (couldNotRead never fabricated into a mistake or a 0).
- */
-export function buildWorksheetSessionRecord(
-  worksheet: PersistedWorksheet,
-  response: WorksheetGradeResponse,
-  nomen: Pick<WorksheetNomenclature, "code">,
-  uid: string,
-): SessionRecord {
-  // H10 — the ONE reduction: not-graded and not-attempted questions carry no type; a v2
-  // response also records its versioned marks (recordFourTypeAndMarks).
-  const { fourType, marks } = recordFourTypeAndMarks(response.results);
-
-  const status: SessionStatus =
-    response.gradedCount <= 0
-      ? "pending-upload"
-      : response.pendingCount > 0
-        ? "partial"
-        : "graded";
-
-  const code = nomen.code;
-  return {
-    id: code,
-    worksheetId: worksheet.worksheetId,
-    surface: "worksheet",
-    title: worksheet.title,
-    subject: /sci/i.test(String(worksheet.subject || "")) ? "science" : "maths",
-    topicKeys: Array.from(new Set(worksheet.questions.map((q) => resolveCanonicalSlug(q.topicKey)).filter(Boolean))),
-    questionIds: worksheet.questions.map((q) => q.id).filter(Boolean),
-    marksAwarded: Number(response.gradedMarksAwarded) || 0,
-    marksTotal: Number(response.gradedMarksTotal) || 0,
-    status,
-    fourType,
-    ...marks,
-    sectionBreakdown: null,
-    gradedAt: Date.now(),
-    perQuestionRef: `ws:${code}`,
-    dedupKey: `${uid}::${code}`,
-  };
-}
 
 // ── Chapter Test (surface "chapter-test") — durable CT-{S}-{TOPIC}-{NN} / #NN ─────
 //
@@ -1467,67 +1398,6 @@ export async function ensureChapterTestSessionCode(
   return chapterTestNomenclature(subject, topicKey, topicLabel, sequence);
 }
 
-/**
- * Assemble the §1 record for a chapter test from its UNIFIED response — objective
- * (Section A, graded on submit) + subjective (B–D) results in ONE
- * WorksheetGradeResponse (built by chapterTestGradeService). This mirrors
- * buildWorksheetSessionRecord: honest graded subtotal (pending excluded, never a
- * fabricated 0), fourType from per-question mistakeSummary (objective carries none —
- * MCQs are never an MI signal), status from graded/pending counts. Two phases fall
- * out of the same shape: at submit the subjective questions are `couldNotRead`
- * (pending) → status "partial"; after upload they carry real grades → "graded".
- * `sectionBreakdown` is ALWAYS null for chapter-test (decision D3 — the A–D lens is
- * DERIVED at render from the stored per-question marks, never denormalised here).
- */
-export function buildChapterTestSessionRecord(args: {
-  paper: PersistedWorksheet;
-  code: string;
-  subject: SessionSubject;
-  topicKey: string;
-  response: WorksheetGradeResponse;
-  uid: string;
-}): SessionRecord {
-  const { paper, code, subject, topicKey, response, uid } = args;
-
-  // H10 — the ONE reduction: not-graded and not-attempted questions carry no type; a v2
-  // response also records its versioned marks (recordFourTypeAndMarks).
-  const { fourType, marks } = recordFourTypeAndMarks(response.results);
-
-  const status: SessionStatus =
-    response.gradedCount <= 0
-      ? "pending-upload"
-      : response.pendingCount > 0
-        ? "partial"
-        : "graded";
-
-  return {
-    id: code,
-    worksheetId: paper.worksheetId,
-    surface: "chapter-test",
-    title: paper.name ?? paper.title,
-    // REVEAL-SUBJECT-1: the PAPER's subject (the caller's — the page route's — only when the paper names none).
-    subject: paperSessionSubject(paper, code, subject),
-    topicKeys: Array.from(
-      new Set(
-        [
-          resolveCanonicalSlug(topicKey),
-          ...paper.questions.map((q) => resolveCanonicalSlug(q.topicKey)),
-        ].filter(Boolean),
-      ),
-    ),
-    questionIds: paper.questions.map((q) => q.id).filter(Boolean),
-    marksAwarded: Number(response.gradedMarksAwarded) || 0,
-    marksTotal: Number(response.gradedMarksTotal) || 0,
-    status,
-    fourType,
-    ...marks,
-    sectionBreakdown: null,
-    gradedAt: Date.now(),
-    perQuestionRef: `ct:${code}`,
-    dedupKey: `${uid}::${code}`,
-    writtenGraded: responseHasGradedWritten(paper, response),
-  };
-}
 
 // ── Full Mock (surface "full-mock") — durable FM-{S}-{NN} / Mock #N ──────────────
 //
@@ -1564,62 +1434,6 @@ export function fullMockNomenclature(
   return { code, name, sequence };
 }
 
-/**
- * Assemble the §1 record for a Full Mock from its UNIFIED response (objective
- * Section A graded at submit + subjective B–E graded-or-pending) — the same
- * honest reduction as the chapter-test builder: graded subtotal excludes pending
- * (never a fabricated 0), fourType from per-question mistakeSummary (objective
- * carries none — MCQs are never an MI signal), status from graded/pending counts.
- * `sectionBreakdown` stays NULL (owner decision 3, 2026-07-12): both the section
- * and the chapter lens are DERIVED at render from questionIds/marks — §6
- * derive-don't-denormalize. `focus` carries the §8b aggregates when measured.
- */
-export function buildFullMockSessionRecord(args: {
-  paper: PersistedWorksheet;
-  code: string;
-  subject: SessionSubject;
-  response: WorksheetGradeResponse;
-  uid: string;
-  focus?: SessionFocusAggregates;
-}): SessionRecord {
-  const { paper, code, subject, response, uid, focus } = args;
-
-  // H10 — the ONE reduction: not-graded and not-attempted questions carry no type; a v2
-  // response also records its versioned marks (recordFourTypeAndMarks).
-  const { fourType, marks } = recordFourTypeAndMarks(response.results);
-
-  const status: SessionStatus =
-    response.gradedCount <= 0
-      ? "pending-upload"
-      : response.pendingCount > 0
-        ? "partial"
-        : "graded";
-
-  return {
-    id: code,
-    worksheetId: paper.worksheetId,
-    surface: "full-mock",
-    title: paper.name ?? paper.title,
-    // REVEAL-SUBJECT-1: the PAPER's subject (the caller's — the page route's — only when the paper names none). A Maths mock
-    // opened from "My results" on the Science route was saved as Science by its reveal-all / grade / mark.
-    subject: paperSessionSubject(paper, code, subject),
-    topicKeys: Array.from(
-      new Set(paper.questions.map((q) => resolveCanonicalSlug(q.topicKey)).filter(Boolean)),
-    ),
-    questionIds: paper.questions.map((q) => q.id).filter(Boolean),
-    marksAwarded: Number(response.gradedMarksAwarded) || 0,
-    marksTotal: Number(response.gradedMarksTotal) || 0,
-    status,
-    fourType,
-    ...marks,
-    sectionBreakdown: null,
-    gradedAt: Date.now(),
-    perQuestionRef: `fm:${code}`,
-    dedupKey: `${uid}::${code}`,
-    writtenGraded: responseHasGradedWritten(paper, response),
-    ...(focus ? { focus } : {}),
-  };
-}
 
 // ── Check & Improve (surface "check-improve") — durable CI-{S}-{TOK}-{NN} ────────
 //
@@ -1705,98 +1519,6 @@ export async function ensureCheckImproveSessionCode(
   return checkImproveNomenclature(subject, topicSlug, topicLabel, sequence);
 }
 
-/**
- * Assemble the §1 record for a graded Check & Improve session from the SAME unified
- * response shape the other surfaces use (the multi-question path grades through the
- * shared worksheet grader; the single-question path is adapted by
- * checkImproveGradeService). Same honest reductions as the builders above: graded
- * subtotal excludes pending (never a fabricated 0), fourType over LEGIBLE questions
- * only (a bare wrong MCQ carries no mistakeSummary — #348 invariant, honestly null).
- *
- * `questionIds` is ALWAYS [] in PR-1: an externally uploaded question has no bank
- * `questionId`, so its concept (subtopic) is UNKNOWABLE — never fabricated (C&I
- * spec §8). Concept derivation stays bank-matched-only; the [] is the honest gap
- * the solution-cache PR closes later, not a bug.
- *
- * `topicKeys` carries the single confirmed/inferred topic — or [] for a `mixed`
- * session, which NEVER feeds single-topic progress by majority guess (spec §4.1).
- */
-export function buildCheckImproveSessionRecord(args: {
-  code: string;
-  title: string;
-  subject: SessionSubject;
-  /** The confirmed canonical slug, or "" when no single topic resolved (MIX). */
-  topicSlug: string;
-  topicSource: SessionTopicSource;
-  response: WorksheetGradeResponse;
-  uid: string;
-}): SessionRecord {
-  const { code, title, subject, topicSlug, topicSource, response, uid } = args;
-
-  // H10 — the ONE reduction: not-graded and not-attempted questions carry no type; a v2
-  // response also records its versioned marks (recordFourTypeAndMarks).
-  const { fourType, marks } = recordFourTypeAndMarks(response.results);
-
-  const status: SessionStatus =
-    response.gradedCount <= 0
-      ? "pending-upload"
-      : response.pendingCount > 0
-        ? "partial"
-        : "graded";
-
-  const slug = topicSource === "mixed" ? "" : resolveCanonicalSlug(topicSlug);
-
-  // C&I PR-2 (item A/B) — count DISTINCT per-question topics from the (client-enriched)
-  // grade response. A DISPLAY count for the "N topics" chip only; it does NOT populate
-  // topicKeys (a mixed paper still feeds no single-topic progress — spec §4.1). Empty
-  // slugs (the honest unresolved) never count. Absent/0 → the plain "Mixed topics" chip.
-  const distinctTopics = new Set<string>();
-  for (const r of response.results) {
-    const s = String(r.topicSlug || "").trim();
-    if (s) distinctTopics.add(resolveCanonicalSlug(s) || s);
-  }
-  const topicCount = distinctTopics.size;
-
-  // H5 (B2/A3) — each question's OWN subject and chapter, from the same client-enriched
-  // per-question read, so a mixed Maths + Science paper is listed under both subjects. Written
-  // only when at least one question resolved; an unresolved one is null (never the paper's).
-  const questionTopics: SessionQuestionTopic[] = response.results.map((r) => {
-    const named = r.topicSubject === "Science" ? "science" : r.topicSubject === "Maths" ? "maths" : null;
-    const s = String(r.topicSlug || "").trim();
-    return { qNumber: r.qNumber, subject: named, topicSlug: s ? resolveCanonicalSlug(s) || s : null };
-  });
-  const anyQuestionTopic = questionTopics.some((q) => q.subject !== null || q.topicSlug !== null);
-
-  // W2 (controller ruling) — the history card says "Some pages couldn't be read" ONLY when every
-  // not-graded question was an unreadable page; any other not-graded state reads "Some answers
-  // weren't graded". Written only when something was not graded.
-  const notGradedStates = response.results.filter((r) => !isGradedQuestion(r)).map((r) => gradeStateOf(r));
-
-  return {
-    id: code,
-    // The same internal anchor the multi-question grade call already uses as its
-    // grader worksheetId — never surfaced to the student.
-    worksheetId: `ci:${code}`,
-    surface: "check-improve",
-    title,
-    subject,
-    topicKeys: slug ? [slug] : [],
-    questionIds: [], // external uploads have no bank identity — see the doc comment
-    marksAwarded: Number(response.gradedMarksAwarded) || 0,
-    marksTotal: Number(response.gradedMarksTotal) || 0,
-    status,
-    fourType,
-    ...marks,
-    sectionBreakdown: null,
-    gradedAt: Date.now(),
-    perQuestionRef: `ci:${code}`,
-    dedupKey: `${uid}::${code}`,
-    topicSource,
-    ...(topicCount >= 2 ? { topicCount } : {}),
-    ...(anyQuestionTopic ? { questionTopics } : {}),
-    ...(notGradedStates.length ? { notGradedAllUnread: notGradedStates.every((s) => s === "could-not-read") } : {}),
-  };
-}
 
 // ── Quick Practice (LOCKED §1a as amended — NON-COUNTING; see the header) ─────
 

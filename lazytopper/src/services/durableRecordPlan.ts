@@ -1,0 +1,191 @@
+// src/services/durableRecordPlan.ts
+//
+// DURABLE-RESULTS-1 (owner request 10 Dec 2026: "even if a student closes the window, his progress and grading gets saved
+// on cloud … he can come back later and see his results").
+//
+// A background grade (GRADING-JOBS-1) used to reach the student's account ONLY through the page: the server graded, the
+// page polled, and the page wrote the durable session record. Close the tab mid-grade and the result lived only in the
+// 24-hour job record, reachable only from the same tab. Now the page sends, WITH the grade request, a RECORD PLAN: the
+// facts it would itself use to build the record (the paper, its code, the objective score frozen at submit). When the job
+// finishes, the SERVER calls `finalizeRecordPlan` — this file, loaded through the server's on-demand `.ts` transpile — and
+// writes the record and its per-question payload into the student's account, in the same transaction that ends the job.
+//
+// ONE BUILDER. `finalizeRecordPlan` composes exactly the functions the grade services call (paperGradeResponse.ts +
+// sessionRecordBuilders.ts), so the server's record is the page's record (parity pinned by durableRecordPlan.test.ts,
+// which runs the real grade services against the same fixtures). Same doc id (the paper's code), so the page's own
+// later write lands on the same document: never a duplicate, never counted twice.
+//
+// MISTAKE INTELLIGENCE, EXACTLY ONCE. MI intake is the page's (recordMistake / recordAttempt, on stable per-question ids,
+// so a repeat REPLACES and never adds). A server-written record carries `miIntake: "pending"` and its payload carries the
+// exact rows and question facts the page would have fed MI. If the page is still open it feeds MI itself and rewrites the
+// record without the flag; if it was closed, the next app open (any device) feeds MI from the payload and clears the flag
+// (services/gradedWhileAway.ts). Either way each question reaches MI on its stable id — once.
+//
+// TEXT ONLY: the plan carries the paper's printed questions and the objective score. NEVER an image (minors' data).
+// PURE: no Firebase, no window, no fetch — the server runs it in plain Node.
+
+import type { WorksheetGradeResponse, WorksheetQuestionGrade } from "../ai/aiClient";
+import type { PersistedWorksheet, PersistedWorksheetQuestion } from "./worksheetSessionStore";
+import type { ObjectiveScore } from "./chapterTestGradeService";
+import type { SessionFocusAggregates, SessionPerQuestionPayload, SessionRecord, SessionSubject, SessionSurface } from "./sessionRecords";
+import { isGradedQuestion, withEffectiveCounts } from "../lib/mistakeDisplay";
+import { chapterTestFinalResponse, fullMockFinalResponse, worksheetFinalResponse } from "./paperGradeResponse";
+import { buildChapterTestSessionRecord, buildFullMockSessionRecord, buildWorksheetSessionRecord } from "./sessionRecordBuilders";
+
+export const RECORD_PLAN_VERSION = 1 as const;
+/** A plan larger than this is not sent (the request still grades; the page writes the record as before). */
+export const RECORD_PLAN_MAX_BYTES = 400_000;
+/** The value a server-written record carries until the page has fed its questions to Mistake Intelligence. */
+export const MI_INTAKE_PENDING = "pending" as const;
+
+export interface WorksheetRecordPlan {
+  v: typeof RECORD_PLAN_VERSION;
+  kind: "worksheet";
+  code: string;
+  worksheet: PersistedWorksheet;
+}
+export interface ChapterTestRecordPlan {
+  v: typeof RECORD_PLAN_VERSION;
+  kind: "chapter-test";
+  code: string;
+  subject: SessionSubject;
+  topicKey: string;
+  paper: PersistedWorksheet;
+  objective: ObjectiveScore;
+  /** The qNumbers sent to the grader, in the order they were sent (the job's question order). */
+  subjectiveQNumbers: number[];
+}
+export interface FullMockRecordPlan {
+  v: typeof RECORD_PLAN_VERSION;
+  kind: "full-mock";
+  code: string;
+  subject: SessionSubject;
+  paper: PersistedWorksheet;
+  objective: ObjectiveScore;
+  subjectiveQNumbers: number[];
+  focus?: SessionFocusAggregates;
+}
+export type RecordPlan = WorksheetRecordPlan | ChapterTestRecordPlan | FullMockRecordPlan;
+
+/** The question facts the MI front door reads (`record*Question` reads exactly these). */
+export type MiQuestion = Pick<PersistedWorksheetQuestion, "qNumber" | "id" | "subject" | "topicKey" | "topicLabel" | "questionText">;
+/** What the page would have fed MI for this grade, kept on the server-written payload for the next app open. */
+export interface ServerMiIntake {
+  v: typeof RECORD_PLAN_VERSION;
+  surface: Extract<SessionSurface, "worksheet" | "chapter-test" | "full-mock">;
+  /** The submission identity (`ws:` / `ct:` / `fm:` + worksheetId + qN are the stable MI ids). */
+  worksheetId: string;
+  items: Array<{ q: MiQuestion; g: WorksheetQuestionGrade }>;
+}
+
+export interface DurableResult {
+  record: SessionRecord;
+  payload: SessionPerQuestionPayload;
+  mi: ServerMiIntake;
+}
+
+const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
+const isStr = (v: unknown): v is string => typeof v === "string" && v.length > 0;
+/** A paper code is a Firestore-safe doc id the client minted (WS- / CT- / FM-): letters, digits, dashes, underscores. */
+const CODE_RE = /^(WS|CT|FM)-[A-Za-z0-9_-]{1,60}$/;
+
+function isPaper(v: unknown): v is PersistedWorksheet {
+  if (!isObj(v) || !isStr(v.worksheetId) || !Array.isArray(v.questions) || v.questions.length === 0) return false;
+  return v.questions.every((q) => isObj(q) && Number.isInteger(q.qNumber) && typeof q.questionText === "string");
+}
+function isObjective(v: unknown): v is ObjectiveScore {
+  return isObj(v) && Array.isArray(v.results) && v.results.every((r) => isObj(r) && Number.isInteger(r.qNumber) && typeof r.awarded === "number" && typeof r.total === "number");
+}
+const isSubject = (v: unknown): v is SessionSubject => v === "maths" || v === "science";
+
+/**
+ * Structural check of an UNTRUSTED plan (it arrives in the request body). A plan can only ever write into the verified
+ * caller's OWN `sessionRecords/{uid}` (the server takes the uid from the verified token, never from the plan) — the same
+ * documents the deployed rules already let that student write from the browser — so this guards shape, not privilege.
+ */
+export function isRecordPlan(v: unknown): v is RecordPlan {
+  if (!isObj(v) || v.v !== RECORD_PLAN_VERSION || !isStr(v.code) || !CODE_RE.test(v.code)) return false;
+  if (v.kind === "worksheet") return v.code.startsWith("WS-") && isPaper(v.worksheet);
+  if (v.kind !== "chapter-test" && v.kind !== "full-mock") return false;
+  if (!v.code.startsWith(v.kind === "chapter-test" ? "CT-" : "FM-")) return false;
+  if (!isSubject(v.subject) || !isPaper(v.paper) || !isObjective(v.objective)) return false;
+  if (!Array.isArray(v.subjectiveQNumbers) || !v.subjectiveQNumbers.every((n) => Number.isInteger(n))) return false;
+  if (v.kind === "chapter-test" && typeof v.topicKey !== "string") return false;
+  return true;
+}
+
+function miQuestionOf(q: PersistedWorksheetQuestion): MiQuestion {
+  return { qNumber: q.qNumber, id: q.id, subject: q.subject, topicKey: q.topicKey, topicLabel: q.topicLabel, questionText: q.questionText };
+}
+
+/**
+ * The record, its per-question payload and its MI intake for a finished grade — the page's own composition:
+ *   worksheet    : worksheetFinalResponse → buildWorksheetSessionRecord        (worksheetGradeService.gradeWorksheetAndRecord)
+ *   chapter-test : chapterTestFinalResponse → buildChapterTestSessionRecord     (chapterTestGradeService.gradeChapterTestUpload)
+ *   full-mock    : fullMockFinalResponse → buildFullMockSessionRecord           (fullMockGradeService.gradeFullMockUpload)
+ * `body` is the grade body the page would have received (the job's final v2 body, or the interrupted job's rows with
+ * totals). Null when there is nothing honest to record (not ok / no rows / a plan that does not fit the body).
+ */
+export function finalizeRecordPlan(plan: RecordPlan, body: WorksheetGradeResponse | null | undefined, uid: string): DurableResult | null {
+  if (!uid || !body || body.ok !== true || !Array.isArray(body.results) || body.results.length === 0) return null;
+  if (plan.kind === "worksheet") {
+    const ws = plan.worksheet;
+    if (body.results.length !== ws.questions.length) return null;
+    const response = worksheetFinalResponse(ws, body);
+    const record = buildWorksheetSessionRecord(ws, response, { code: plan.code }, uid);
+    const qBy = new Map(ws.questions.map((q) => [q.qNumber, q]));
+    const items = response.results.flatMap((g) => {
+      const q = qBy.get(g.qNumber);
+      return q ? [{ q: miQuestionOf(q), g }] : [];
+    });
+    return {
+      record,
+      payload: { ref: record.perQuestionRef, code: plan.code, worksheetId: ws.worksheetId, surface: "worksheet", gradedAt: record.gradedAt, response },
+      mi: { v: RECORD_PLAN_VERSION, surface: "worksheet", worksheetId: ws.worksheetId, items },
+    };
+  }
+  const { paper, objective } = plan;
+  const qBy = new Map(paper.questions.map((q) => [q.qNumber, q]));
+  const subjectiveQuestions = plan.subjectiveQNumbers.map((n) => qBy.get(n)).filter((q): q is PersistedWorksheetQuestion => !!q);
+  if (subjectiveQuestions.length !== plan.subjectiveQNumbers.length || body.results.length !== subjectiveQuestions.length) return null;
+  const args = { paper, objective, subjectiveQuestions, subjectiveResponse: body };
+  const response = plan.kind === "chapter-test" ? chapterTestFinalResponse(args) : fullMockFinalResponse(args);
+  const record =
+    plan.kind === "chapter-test"
+      ? buildChapterTestSessionRecord({ paper, code: plan.code, subject: plan.subject, topicKey: plan.topicKey, response, uid })
+      : buildFullMockSessionRecord({ paper, code: plan.code, subject: plan.subject, response, uid, ...(plan.focus ? { focus: plan.focus } : {}) });
+  // The page feeds MI the SUBJECTIVE rows of the grade (objective picks never carry a mistake type).
+  const subjBy = new Map(subjectiveQuestions.map((q) => [q.qNumber, q]));
+  const items = withEffectiveCounts(body).results.flatMap((g) => {
+    const q = subjBy.get(g.qNumber);
+    return q ? [{ q: miQuestionOf(q), g }] : [];
+  });
+  return {
+    record,
+    payload: { ref: record.perQuestionRef, code: plan.code, worksheetId: paper.worksheetId, surface: plan.kind, gradedAt: record.gradedAt, response },
+    mi: { v: RECORD_PLAN_VERSION, surface: plan.kind, worksheetId: paper.worksheetId, items },
+  };
+}
+
+/** Totals the server's way, from an interrupted job's rows (the same reduction the job client uses for a merged paper). */
+export function interruptedBody(worksheetId: string, results: WorksheetQuestionGrade[]): WorksheetGradeResponse {
+  const graded = results.filter((r) => isGradedQuestion(r));
+  const half = (n: number) => Math.round(n * 2) / 2;
+  return {
+    ok: true,
+    worksheetId,
+    results,
+    totalQuestions: results.length,
+    gradedCount: graded.length,
+    pendingCount: results.length - graded.length,
+    gradedMarksAwarded: half(graded.reduce((s, r) => s + (Number(r.marksAwarded) || 0), 0)),
+    gradedMarksTotal: half(graded.reduce((s, r) => s + (Number(r.totalMarks) || 0), 0)),
+    worksheetTotalMarks: half(results.reduce((s, r) => s + (Number(r.totalMarks) || 0), 0)),
+    summary: "",
+  };
+}
+
+/** The plan's paper identity (the record's `worksheetId`): RECORD-SAFE-1 — a plan never replaces another paper's record. */
+export function planWorksheetId(plan: RecordPlan): string {
+  return plan.kind === "worksheet" ? plan.worksheet.worksheetId : plan.paper.worksheetId;
+}

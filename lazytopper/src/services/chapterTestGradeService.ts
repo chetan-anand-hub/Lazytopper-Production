@@ -33,18 +33,17 @@ import {
   type WorksheetGradeResponse,
   type WorksheetQuestionGrade,
 } from "../ai/aiClient";
-import { stampFromPaper } from "../components/results/sectionTypeLens";
 import type { PersistedWorksheet, PersistedWorksheetQuestion } from "./worksheetSessionStore";
 import { saveWorksheetGrade } from "./worksheetSessionStore";
 import { recordMistake, type RecordMistakeOutcome } from "./mistakeIntelligence";
-import { isGradedQuestion, objectiveMarksLost, v2GradeFields, withEffectiveCounts } from "../lib/mistakeDisplay";
+import { isGradedQuestion, v2GradeFields, withEffectiveCounts } from "../lib/mistakeDisplay";
 // SCORECARD-MI-1 PR-2 (B9) — the ONE shared objective scorer (Controller A's module; called,
 // never edited): its punctuation / option-letter bridging today, and GRADER-CORE-1 PR-2's case
 // rule (options that differ only by case compared case-sensitively) once that lands there.
 import { scoreObjective } from "../lib/objectiveScoring";
-import { notFoundAsNotAttempted } from "../lib/notFoundNotAttempted";
-import { applyReveal, bankModelOf, revealPick, withRevealedModels } from "../lib/revealAnswer";
-import { AWAITING_UPLOAD_NOTE, REVEAL_FAILED_COPY } from "../lib/revealAnswerCopy";
+import { applyReveal, bankModelOf, revealPick } from "../lib/revealAnswer";
+import { REVEAL_FAILED_COPY } from "../lib/revealAnswerCopy";
+import { chapterTestFinalResponse } from "./paperGradeResponse";
 import { recordRevealOnServer } from "./revealAnswerClient";
 import { adoptBankMark } from "./markOnPhoto";
 import { conceptForBankQuestionId } from "./mistakeConcept";
@@ -123,91 +122,10 @@ export function scoreObjectiveSection(
   return { results, awarded, total, answeredCount, totalQuestions: questions.length };
 }
 
-/** MCQ objective results → graded rows for the unified response. MCQs carry NO
- *  mistakeType (right/wrong isn't a WHY — spec §5), so mistakeSummary is all-zero. */
-function objectiveGradeRows(objective: ObjectiveScore): WorksheetQuestionGrade[] {
-  return objective.results.map((r) => ({
-    // PR-2 (B7) — the pick's loss in marks: unanswered = NOT ATTEMPTED (never a mistake); a
-    // wrong pick = lost, reason not recorded (an MCQ tells right/wrong, not why). Sums to the loss.
-    marksLostByType: objectiveMarksLost({
-      totalMarks: r.total,
-      marksAwarded: r.awarded,
-      attempted: r.selected != null && r.selected !== "",
-    }),
-    qNumber: r.qNumber,
-    couldNotRead: false,
-    ok: true,
-    totalMarks: r.total,
-    marksAwarded: r.awarded,
-    percentage: r.total > 0 ? Math.round((r.awarded / r.total) * 100) : 0,
-    annotatedSteps: [],
-    mistakeSummary: { conceptual: 0, calculation: 0, silly: 0, presentation: 0 },
-    teacherNote: "",
-    // TUTOR-FIX-1 - the wrong tap, stored like Quick Practice does (`pickedOption`), so the scorecard
-    // hop can tell the tutor WHICH option the student chose on a paper MCQ. Context only: it never
-    // changes a mark (the row's marks above are final), and only a lost, answered question carries it.
-    ...(r.selected != null && String(r.selected).trim() !== "" && r.awarded < r.total
-      ? { pickedOption: String(r.selected).trim().slice(0, 400) }
-      : {}),
-  }));
-}
-
-/** Not-yet-uploaded subjective questions → pending (couldNotRead) rows, so a
- *  submitted-but-not-uploaded test reads honestly as "objective graded, written
- *  pending" — never a fabricated 0 for the written work. */
-function pendingSubjectiveRows(
-  subjectiveQuestions: PersistedWorksheetQuestion[],
-): WorksheetQuestionGrade[] {
-  return subjectiveQuestions.map((q) => ({
-    qNumber: q.qNumber,
-    couldNotRead: true,
-    totalMarks: Number(q.marks) || 0,
-    note: AWAITING_UPLOAD_NOTE,
-  }));
-}
-
-/**
- * Build the UNIFIED chapter-test response: objective (always graded on submit) +
- * subjective (graded after upload, else pending). Honest, SEPARATE totals — the
- * graded subtotal excludes pending questions so unreadable / not-yet-uploaded pages
- * never deflate a mark shown as complete. Pure.
- */
-export function buildChapterTestResponse(args: {
-  paper: PersistedWorksheet;
-  objective: ObjectiveScore;
-  subjectiveQuestions: PersistedWorksheetQuestion[];
-  subjectiveResponse: WorksheetGradeResponse | null;
-}): WorksheetGradeResponse {
-  const { paper, objective, subjectiveQuestions, subjectiveResponse } = args;
-  const rows: WorksheetQuestionGrade[] = [
-    ...objectiveGradeRows(objective),
-    // LIVE-FIX-1 #5 (owner ruling 23 Nov 2026, 23:05 IST): a written answer NOT FOUND on the uploaded pages is "Not attempted · 0"
-    // (lib/notFoundNotAttempted) - graded, in the paper's total - when the sheet was read; unreadable / mismatched stay pending.
-    ...(subjectiveResponse ? notFoundAsNotAttempted(subjectiveResponse.results) : pendingSubjectiveRows(subjectiveQuestions)),
-  ];
-  // PR-2 — graded totals over GRADED questions only (an unreadable or mismatched answer is
-  // neither a 0 nor part of the total; it is pending, and the paper total still counts it).
-  const legible = rows.filter((r) => isGradedQuestion(r));
-  const gradedMarksAwarded = legible.reduce((s, r) => s + (Number(r.marksAwarded) || 0), 0);
-  const gradedMarksTotal = legible.reduce((s, r) => s + (Number(r.totalMarks) || 0), 0);
-  const built: WorksheetGradeResponse = {
-    ok: true,
-    worksheetId: paper.worksheetId,
-    results: rows,
-    totalQuestions: rows.length,
-    gradedCount: legible.length,
-    pendingCount: rows.length - legible.length,
-    gradedMarksAwarded,
-    gradedMarksTotal,
-    worksheetTotalMarks: Number(paper.totalMarks) || gradedMarksTotal,
-    summary: subjectiveResponse?.summary,
-  };
-  // SCORECARD-SECTION-TYPE-1 - stamp each row with its bank section and question type (display only), so
-  // the live card, the device cache and the stored payload all carry the SAME lens data. A Chapter Test
-  // slot is a marks band, so there is no blueprint fallback: only the bank row's own section counts.
-  // REVEAL-ANSWER-1: a revealed question the server returned on this grade gets its bank answer back from the paper.
-  return withRevealedModels(stampFromPaper(built, paper.questions, { blueprintFallback: false }), paper.questions);
-}
+// DURABLE-RESULTS-1: objectiveGradeRows / pendingSubjectiveRows / buildChapterTestResponse moved, byte-for-byte, to the PURE
+// module paperGradeResponse.ts (the grading server builds the same unified response when a test finishes while the tab is
+// closed). Re-exported here, so every caller is unchanged.
+export { buildChapterTestResponse } from "./paperGradeResponse";
 
 /** Adapt one legible per-question grade into the CheckSolutionResponse shape the MI
  *  front door consumes — the SAME shape the worksheet + C&I paths feed it, so
@@ -415,12 +333,12 @@ export async function gradeChapterTestUpload(args: {
 
   // SCORECARD-MI-1 — ONE set of counts for every reader of this grade: no type on a
   // full-mark question (owner ruling).
-  const response = withEffectiveCounts(buildChapterTestResponse({
+  const response = chapterTestFinalResponse({
     paper,
     objective,
     subjectiveQuestions,
     subjectiveResponse,
-  }));
+  });
 
   // Cache the unified grade device-locally (same-session re-open); the durable
   // cross-device re-open reads the sessionRecords perQuestion payload written below.
