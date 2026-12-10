@@ -3052,6 +3052,20 @@
         1692
       ],
       "sha256": "48968f844e9256c1c344430273f1eef809502eb7aa641f689ef8f5aa181d06be"
+    },
+    {
+      "rowId": "C12M-PYQ-2026-65-5-1-38",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-PYQ-2026-65-5-1-38.webp",
+      "sourcePdf": "2026/question-papers/65-5-1 R.pdf",
+      "page": 23,
+      "renderDpi": 200,
+      "cropBox": [
+        438,
+        800,
+        923,
+        1231
+      ],
+      "sha256": "f1e8ec8799501892d2068a7b66b20a19007f24a9980f764792d9d01fb808992a"
     }
   ]
 }
