@@ -378,6 +378,2344 @@
         1345
       ],
       "sha256": "319fbc1527db33ddac521002f8b0b9188d62c0167d9f2af133927a909f48fb51"
+    },
+    {
+      "rowId": "C12M-SQP-2026-27-1",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-SQP-2026-27-1.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2026-27/Maths-SQP.pdf",
+      "page": 1,
+      "renderDpi": 220,
+      "cropBox": [
+        600,
+        1700,
+        1146,
+        2124
+      ],
+      "sha256": "e9cc8aa63591262c99539d12625841d0f3b3c22693828185d381ff3f9a13087d"
+    },
+    {
+      "rowId": "C12M-SQP-2026-27-25",
+      "file": "/figures/c12-maths/linear-programming/C12M-SQP-2026-27-25.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2026-27/Maths-SQP.pdf",
+      "page": 5,
+      "renderDpi": 220,
+      "cropBox": [
+        624,
+        180,
+        1230,
+        546
+      ],
+      "sha256": "8e541800a23252e997c4c025c54d06d15f9e263094175ce025e92b9950b34a64"
+    },
+    {
+      "rowId": "C12M-SQP-2025-26-1",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-SQP-2025-26-1.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2025-26/Maths-SQP.pdf",
+      "page": 1,
+      "renderDpi": 200,
+      "cropBox": [
+        590,
+        1490,
+        1050,
+        1812
+      ],
+      "sha256": "73e5d7e081fd7d50b4e55e28e7b511786bbbe0f997866df2256bd304ef8fa03c"
+    },
+    {
+      "rowId": "C12M-SQP-2025-26-16",
+      "file": "/figures/c12-maths/linear-programming/C12M-SQP-2025-26-16.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2025-26/Maths-SQP.pdf",
+      "page": 3,
+      "renderDpi": 200,
+      "cropBox": [
+        556,
+        1536,
+        1104,
+        1980
+      ],
+      "sha256": "b7b049323ce68852731897b1cf84c7a093a821377f5d3411a2db1653fd7d72b0"
+    },
+    {
+      "rowId": "C12M-SQP-2025-26-17",
+      "file": "/figures/c12-maths/linear-programming/C12M-SQP-2025-26-17.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2025-26/Maths-SQP.pdf",
+      "page": 4,
+      "renderDpi": 200,
+      "cropBox": [
+        510,
+        620,
+        1130,
+        1200
+      ],
+      "sha256": "628ec6aa5b6aa6e028c2c14777d7c5ae1f7299ea9b8db036293f0716b276592e"
+    },
+    {
+      "rowId": "C12M-SQP-2025-26-23b",
+      "file": "/figures/c12-maths/application-of-integrals/C12M-SQP-2025-26-23b.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2025-26/Maths-SQP.pdf",
+      "page": 5,
+      "renderDpi": 200,
+      "cropBox": [
+        470,
+        1766,
+        1180,
+        2112
+      ],
+      "sha256": "2616f018727eaae002e00732b29c15ae54b7d6a215c403461ca51562e7ed4aa2"
+    },
+    {
+      "rowId": "C12M-SQP-2024-25-15",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-SQP-2024-25-15.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2024-25/Maths-SQP.pdf",
+      "page": 3,
+      "renderDpi": 200,
+      "cropBox": [
+        440,
+        1430,
+        930,
+        2040
+      ],
+      "sha256": "1e6b387600c011545ed5fab08b056280f3206692383d865c1bb7dfb31274e6f5"
+    },
+    {
+      "rowId": "C12M-SQP-2024-25-16",
+      "file": "/figures/c12-maths/linear-programming/C12M-SQP-2024-25-16.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2024-25/Maths-SQP.pdf",
+      "page": 4,
+      "renderDpi": 200,
+      "cropBox": [
+        510,
+        206,
+        1130,
+        830
+      ],
+      "sha256": "a9956e3c6f438087be8c2c22d09aab23e6260c67a9188642bb81feac667f0751"
+    },
+    {
+      "rowId": "C12M-SQP-2024-25-11",
+      "file": "/figures/c12-maths/linear-programming/C12M-SQP-2024-25-11.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2024-25/Maths-SQP.pdf",
+      "page": 2,
+      "renderDpi": 200,
+      "cropBox": [
+        500,
+        1706,
+        1180,
+        2240
+      ],
+      "sha256": "f92899c8bdf65f8fa980392ac4d78981741e2023b48701a766dc4f7eda162ed3"
+    },
+    {
+      "rowId": "C12M-SQP-2023-24-37a",
+      "file": "/figures/c12-maths/vectors/C12M-SQP-2023-24-37a.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2023-24/Maths-SQP.pdf",
+      "page": 7,
+      "renderDpi": 200,
+      "cropBox": [
+        890,
+        620,
+        1500,
+        1060
+      ],
+      "sha256": "af3803773ae31ed490c24fcdc6b563e151dd501cecd38c887c0dc61896fae0a1"
+    },
+    {
+      "rowId": "C12M-SQP-2023-24-37b",
+      "file": "/figures/c12-maths/vectors/C12M-SQP-2023-24-37b.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2023-24/Maths-SQP.pdf",
+      "page": 7,
+      "renderDpi": 200,
+      "cropBox": [
+        890,
+        620,
+        1500,
+        1060
+      ],
+      "sha256": "af3803773ae31ed490c24fcdc6b563e151dd501cecd38c887c0dc61896fae0a1"
+    },
+    {
+      "rowId": "C12M-SQP-2023-24-11",
+      "file": "/figures/c12-maths/linear-programming/C12M-SQP-2023-24-11.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2023-24/Maths-SQP.pdf",
+      "page": 2,
+      "renderDpi": 200,
+      "cropBox": [
+        300,
+        1575,
+        900,
+        2012
+      ],
+      "sha256": "67b91ed8f812af07450816bbb6fdcba7f76fbd0b75757acfff61bd345ac593bb"
+    },
+    {
+      "rowId": "C12M-SQP-2026-27-36a",
+      "file": "/figures/c12-maths/three-dimensional-geometry/C12M-SQP-2026-27-36-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2026-27/Maths-SQP.pdf",
+      "page": 7,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        599,
+        457
+      ],
+      "sha256": "ed5d973808f1514b543e2cc74049e843d63e706b4db780c90c42292735cb6525"
+    },
+    {
+      "rowId": "C12M-SQP-2026-27-36b",
+      "file": "/figures/c12-maths/three-dimensional-geometry/C12M-SQP-2026-27-36-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2026-27/Maths-SQP.pdf",
+      "page": 7,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        599,
+        457
+      ],
+      "sha256": "ed5d973808f1514b543e2cc74049e843d63e706b4db780c90c42292735cb6525"
+    },
+    {
+      "rowId": "C12M-SQP-2026-27-37a",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2026-27-37-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2026-27/Maths-SQP.pdf",
+      "page": 8,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        612,
+        380
+      ],
+      "sha256": "6f01d00084fb1b79c4caa84a14b66f043cfb1a5df9d6c66ff73d2418ef7d96b9"
+    },
+    {
+      "rowId": "C12M-SQP-2026-27-37b",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2026-27-37-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2026-27/Maths-SQP.pdf",
+      "page": 8,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        612,
+        380
+      ],
+      "sha256": "6f01d00084fb1b79c4caa84a14b66f043cfb1a5df9d6c66ff73d2418ef7d96b9"
+    },
+    {
+      "rowId": "C12M-SQP-2026-27-38",
+      "file": "/figures/c12-maths/determinants/C12M-SQP-2026-27-38-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2026-27/Maths-SQP.pdf",
+      "page": 8,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        497,
+        271
+      ],
+      "sha256": "cafb20413fd5bc7e2b374c87448c64851ea8d0e4c464d93113e3bfecb29ff883"
+    },
+    {
+      "rowId": "C12M-SQP-2025-26-36a",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-SQP-2025-26-36-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2025-26/Maths-SQP.pdf",
+      "page": 8,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        883,
+        469
+      ],
+      "sha256": "dd62f6cd1a6d5cba06319b35f1d5ddcfe14239ef8d0f8332496b39b1a48a761f"
+    },
+    {
+      "rowId": "C12M-SQP-2025-26-36b",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-SQP-2025-26-36-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2025-26/Maths-SQP.pdf",
+      "page": 8,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        883,
+        469
+      ],
+      "sha256": "dd62f6cd1a6d5cba06319b35f1d5ddcfe14239ef8d0f8332496b39b1a48a761f"
+    },
+    {
+      "rowId": "C12M-SQP-2025-26-37a",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2025-26-37-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2025-26/Maths-SQP.pdf",
+      "page": 9,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        1120,
+        679
+      ],
+      "sha256": "4d9ae3c3c1a77c2e706d6de2cbfa0a058524baf1fc64be86f72d2d126af81145"
+    },
+    {
+      "rowId": "C12M-SQP-2025-26-37b",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2025-26-37-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2025-26/Maths-SQP.pdf",
+      "page": 9,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        1120,
+        679
+      ],
+      "sha256": "4d9ae3c3c1a77c2e706d6de2cbfa0a058524baf1fc64be86f72d2d126af81145"
+    },
+    {
+      "rowId": "C12M-SQP-2025-26-38",
+      "file": "/figures/c12-maths/probability/C12M-SQP-2025-26-38-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2025-26/Maths-SQP.pdf",
+      "page": 10,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        1120,
+        623
+      ],
+      "sha256": "ab71e58cda3c22eb161ea61c3c2a95dda311a2ffe64647594055b3aefe4e3352"
+    },
+    {
+      "rowId": "C12M-SQP-2023-24-36a",
+      "file": "/figures/c12-maths/probability/C12M-SQP-2023-24-36-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2023-24/Maths-SQP.pdf",
+      "page": 6,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        626,
+        417
+      ],
+      "sha256": "c51ed877dedfd1ddf4519cd2265b395f1c499fc6a62a7edd345a651375d7d968"
+    },
+    {
+      "rowId": "C12M-SQP-2023-24-36b",
+      "file": "/figures/c12-maths/probability/C12M-SQP-2023-24-36-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2023-24/Maths-SQP.pdf",
+      "page": 6,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        626,
+        417
+      ],
+      "sha256": "c51ed877dedfd1ddf4519cd2265b395f1c499fc6a62a7edd345a651375d7d968"
+    },
+    {
+      "rowId": "C12M-SQP-2023-24-38",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2023-24-38-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2023-24/Maths-SQP.pdf",
+      "page": 7,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        636,
+        496
+      ],
+      "sha256": "dd3b83d2cb750874d209b444b852a18dfe7be607bec7b2580f7b45808944e7b3"
+    },
+    {
+      "rowId": "C12M-SQP-2022-23-11",
+      "file": "/figures/c12-maths/linear-programming/C12M-SQP-2022-23-11.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2022-23/Maths-SQP.pdf",
+      "page": 2,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        1483,
+        1226
+      ],
+      "sha256": "a4cecf7c3e379f6dc762792c1da81539ebc0cba2efce2b20e236c4c492a54d2d"
+    },
+    {
+      "rowId": "C12M-SQP-2022-23-36a",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2022-23-36-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2022-23/Maths-SQP.pdf",
+      "page": 5,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        640,
+        500
+      ],
+      "sha256": "6f1e3bbf9f759ef138fce2b6306151280c46e1b78e2a7501c1c85248f0eb6981"
+    },
+    {
+      "rowId": "C12M-SQP-2022-23-36b",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2022-23-36-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2022-23/Maths-SQP.pdf",
+      "page": 5,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        640,
+        500
+      ],
+      "sha256": "6f1e3bbf9f759ef138fce2b6306151280c46e1b78e2a7501c1c85248f0eb6981"
+    },
+    {
+      "rowId": "C12M-SQP-2022-23-37a",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2022-23-37-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2022-23/Maths-SQP.pdf",
+      "page": 6,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        799,
+        576
+      ],
+      "sha256": "5db82b0c9e2aac14e90847dd83499432a35d46493aed79dae3446eeb16120190"
+    },
+    {
+      "rowId": "C12M-SQP-2022-23-37b",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2022-23-37-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2022-23/Maths-SQP.pdf",
+      "page": 6,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        799,
+        576
+      ],
+      "sha256": "5db82b0c9e2aac14e90847dd83499432a35d46493aed79dae3446eeb16120190"
+    },
+    {
+      "rowId": "C12M-SQP-2022-23-38",
+      "file": "/figures/c12-maths/probability/C12M-SQP-2022-23-38-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2022-23/Maths-SQP.pdf",
+      "page": 7,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        800,
+        533
+      ],
+      "sha256": "a0964d2958a28a6f28a6d117d2972f940e8aea30df85749a8e3927c7d6894255"
+    },
+    {
+      "rowId": "C12M-SQP-2021-22-T1-19",
+      "file": "/figures/c12-maths/linear-programming/C12M-SQP-2021-22-T1-19.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2021-22/Maths-SQP.pdf",
+      "page": 3,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        463,
+        319
+      ],
+      "sha256": "a619ab8e4ee9b933dacc9021b558040e2d0414f5edd44cd2e1ed4b4f12bb25e0"
+    },
+    {
+      "rowId": "C12M-SQP-2021-22-T1-23",
+      "file": "/figures/c12-maths/linear-programming/C12M-SQP-2021-22-T1-23.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2021-22/Maths-SQP.pdf",
+      "page": 4,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        213,
+        310
+      ],
+      "sha256": "1797195009c23c6756610af867b8ae1713171517697678f812c958fd18ee7386"
+    },
+    {
+      "rowId": "C12M-SQP-2021-22-T1-46",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2021-22-T1-46-50-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2021-22/Maths-SQP.pdf",
+      "page": 7,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        547,
+        308
+      ],
+      "sha256": "2b1c8ec01d0440a0d62a832df9114d4db1d59034a58967b6d8d0cc027a71de04"
+    },
+    {
+      "rowId": "C12M-SQP-2021-22-T1-47",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2021-22-T1-46-50-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2021-22/Maths-SQP.pdf",
+      "page": 7,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        547,
+        308
+      ],
+      "sha256": "2b1c8ec01d0440a0d62a832df9114d4db1d59034a58967b6d8d0cc027a71de04"
+    },
+    {
+      "rowId": "C12M-SQP-2021-22-T1-48",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2021-22-T1-46-50-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2021-22/Maths-SQP.pdf",
+      "page": 7,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        547,
+        308
+      ],
+      "sha256": "2b1c8ec01d0440a0d62a832df9114d4db1d59034a58967b6d8d0cc027a71de04"
+    },
+    {
+      "rowId": "C12M-SQP-2021-22-T1-49",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2021-22-T1-46-50-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2021-22/Maths-SQP.pdf",
+      "page": 7,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        547,
+        308
+      ],
+      "sha256": "2b1c8ec01d0440a0d62a832df9114d4db1d59034a58967b6d8d0cc027a71de04"
+    },
+    {
+      "rowId": "C12M-SQP-2021-22-T1-50",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2021-22-T1-46-50-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2021-22/Maths-SQP.pdf",
+      "page": 7,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        547,
+        308
+      ],
+      "sha256": "2b1c8ec01d0440a0d62a832df9114d4db1d59034a58967b6d8d0cc027a71de04"
+    },
+    {
+      "rowId": "C12M-SQP-2021-22-T2-14",
+      "file": "/figures/c12-maths/probability/C12M-SQP-2021-22-T2-14-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2021-22/Maths-SQP_Term2.pdf",
+      "page": 2,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        500,
+        333
+      ],
+      "sha256": "09815dd7fc9e3f477a66a96d29214e483bf9234d21c3ae749c6371eae46929d1"
+    },
+    {
+      "rowId": "C12M-SQP-2020-21-17i",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2020-21-17-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2020-21/Maths-SQP.pdf",
+      "page": 3,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        225,
+        99
+      ],
+      "sha256": "5922e53fc91e11f702ebbd4f379a259db16765eac3e82cd268143ec2dd9995c6"
+    },
+    {
+      "rowId": "C12M-SQP-2020-21-17ii",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2020-21-17-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2020-21/Maths-SQP.pdf",
+      "page": 3,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        225,
+        99
+      ],
+      "sha256": "5922e53fc91e11f702ebbd4f379a259db16765eac3e82cd268143ec2dd9995c6"
+    },
+    {
+      "rowId": "C12M-SQP-2020-21-17iii",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2020-21-17-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2020-21/Maths-SQP.pdf",
+      "page": 3,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        225,
+        99
+      ],
+      "sha256": "5922e53fc91e11f702ebbd4f379a259db16765eac3e82cd268143ec2dd9995c6"
+    },
+    {
+      "rowId": "C12M-SQP-2020-21-17iv",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-SQP-2020-21-17-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2020-21/Maths-SQP.pdf",
+      "page": 3,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        225,
+        99
+      ],
+      "sha256": "5922e53fc91e11f702ebbd4f379a259db16765eac3e82cd268143ec2dd9995c6"
+    },
+    {
+      "rowId": "C12M-SQP-2020-21-18i",
+      "file": "/figures/c12-maths/probability/C12M-SQP-2020-21-18-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2020-21/Maths-SQP.pdf",
+      "page": 5,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        630,
+        378
+      ],
+      "sha256": "3b5a8302ab94f790b3bd6dc39444d287ecf0e37f7671c3857e02d7241107312e"
+    },
+    {
+      "rowId": "C12M-SQP-2020-21-18ii",
+      "file": "/figures/c12-maths/probability/C12M-SQP-2020-21-18-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2020-21/Maths-SQP.pdf",
+      "page": 5,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        630,
+        378
+      ],
+      "sha256": "3b5a8302ab94f790b3bd6dc39444d287ecf0e37f7671c3857e02d7241107312e"
+    },
+    {
+      "rowId": "C12M-SQP-2020-21-18iii",
+      "file": "/figures/c12-maths/probability/C12M-SQP-2020-21-18-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2020-21/Maths-SQP.pdf",
+      "page": 5,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        630,
+        378
+      ],
+      "sha256": "3b5a8302ab94f790b3bd6dc39444d287ecf0e37f7671c3857e02d7241107312e"
+    },
+    {
+      "rowId": "C12M-SQP-2020-21-18iv",
+      "file": "/figures/c12-maths/probability/C12M-SQP-2020-21-18-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2020-21/Maths-SQP.pdf",
+      "page": 5,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        630,
+        378
+      ],
+      "sha256": "3b5a8302ab94f790b3bd6dc39444d287ecf0e37f7671c3857e02d7241107312e"
+    },
+    {
+      "rowId": "C12M-SQP-2020-21-18v",
+      "file": "/figures/c12-maths/probability/C12M-SQP-2020-21-18-case.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2020-21/Maths-SQP.pdf",
+      "page": 5,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        630,
+        378
+      ],
+      "sha256": "3b5a8302ab94f790b3bd6dc39444d287ecf0e37f7671c3857e02d7241107312e"
+    },
+    {
+      "rowId": "C12M-SQP-2020-21-38b",
+      "file": "/figures/c12-maths/linear-programming/C12M-SQP-2020-21-38b.webp",
+      "sourcePdf": "4-cbse-sample-papers-class-12/2020-21/Maths-SQP.pdf",
+      "page": 9,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        369,
+        390
+      ],
+      "sha256": "6429d6a11749f08aa82f0dbfbf71b90243f70c91c219cfb1813a90e883d58eb6"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2023-24-13",
+      "file": "/figures/c12-maths/three-dimensional-geometry/C12M-CBSEPP-2023-24-13.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2023-24.pdf",
+      "page": 6,
+      "renderDpi": 200,
+      "cropBox": [
+        290,
+        310,
+        1190,
+        920
+      ],
+      "sha256": "acbe67ddf1b96259af49dd8ba0a63c4e2a0aef6a79516baaa670045a379a1163"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2023-24-16",
+      "file": "/figures/c12-maths/linear-programming/C12M-CBSEPP-2023-24-16.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2023-24.pdf",
+      "page": 7,
+      "renderDpi": 200,
+      "cropBox": [
+        300,
+        790,
+        900,
+        1400
+      ],
+      "sha256": "90175b7b4e4eb45e7622018178f8a18bfce4eb91c168c8e0a6f7f7ebca9482e5"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2023-24-29a",
+      "file": "/figures/c12-maths/differential-equations/C12M-CBSEPP-2023-24-29a.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2023-24.pdf",
+      "page": 12,
+      "renderDpi": 200,
+      "cropBox": [
+        370,
+        330,
+        1400,
+        720
+      ],
+      "sha256": "7a5c6a7e801367523691f790f18a6ad2a26d9ce57ec1382030bba73ea55cec75"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2023-24-30b",
+      "file": "/figures/c12-maths/linear-programming/C12M-CBSEPP-2023-24-30b.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2023-24.pdf",
+      "page": 13,
+      "renderDpi": 200,
+      "cropBox": [
+        350,
+        500,
+        1190,
+        1390
+      ],
+      "sha256": "2c9e3f749760a5cd69ea73c027ae51f26d85542b87bb0f36161ce1394ee41bf0"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2023-24-34",
+      "file": "/figures/c12-maths/application-of-integrals/C12M-CBSEPP-2023-24-34.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2023-24.pdf",
+      "page": 16,
+      "renderDpi": 200,
+      "cropBox": [
+        320,
+        225,
+        1350,
+        730
+      ],
+      "sha256": "b0bf85cfac2c898903c85488d693db40c54517b0fe0ea0fc60f1028865ded27c"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2023-24-36a",
+      "file": "/figures/c12-maths/vectors/C12M-CBSEPP-2023-24-36a.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2023-24.pdf",
+      "page": 17,
+      "renderDpi": 200,
+      "cropBox": [
+        320,
+        880,
+        1310,
+        1385
+      ],
+      "sha256": "54d7431a46f3866a55a56a852239db235e4eb8913ee55535cab6461486375a0d"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2023-24-36b",
+      "file": "/figures/c12-maths/vectors/C12M-CBSEPP-2023-24-36b.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2023-24.pdf",
+      "page": 17,
+      "renderDpi": 200,
+      "cropBox": [
+        320,
+        880,
+        1310,
+        1385
+      ],
+      "sha256": "54d7431a46f3866a55a56a852239db235e4eb8913ee55535cab6461486375a0d"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2023-24-3",
+      "file": "/figures/c12-maths/determinants/C12M-CBSEPP-2023-24-3.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2023-24.pdf",
+      "page": 2,
+      "renderDpi": 200,
+      "cropBox": [
+        290,
+        670,
+        920,
+        1398
+      ],
+      "sha256": "9adc7b1a6efb07ce7d3640a9a9e8da844857f9ebdf94b2f93fc232475a55be78"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2023-24-8",
+      "file": "/figures/c12-maths/application-of-integrals/C12M-CBSEPP-2023-24-8.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2023-24.pdf",
+      "page": 4,
+      "renderDpi": 200,
+      "cropBox": [
+        300,
+        420,
+        1000,
+        965
+      ],
+      "sha256": "716de7cef9676eafa2ac93e5613629d56ddf9937d9f7a8137db65548e969e040"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2023-24-33",
+      "file": "/figures/c12-maths/determinants/C12M-CBSEPP-2023-24-33.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2023-24.pdf",
+      "page": 15,
+      "renderDpi": 200,
+      "cropBox": [
+        320,
+        800,
+        1330,
+        1385
+      ],
+      "sha256": "0b6e6e5aace7eb6356b3ff41da6b6acf82d507cc88ceda890cf162941a534c25"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-1",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-CBSEPP-2022-23-1.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 1,
+      "renderDpi": 200,
+      "cropBox": [
+        230,
+        1240,
+        1300,
+        1900
+      ],
+      "sha256": "a269692fe21e4b8fb1e892671af9ccb52977648f391886ce3686900d95109bd1"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-11",
+      "file": "/figures/c12-maths/vectors/C12M-CBSEPP-2022-23-11.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 5,
+      "renderDpi": 200,
+      "cropBox": [
+        240,
+        200,
+        950,
+        890
+      ],
+      "sha256": "f9e1d1f9af70632f4b1a3fad8968bb31b0b216a5fa13f859a70db5fe6a53de1d"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-19",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEPP-2022-23-19.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 9,
+      "renderDpi": 200,
+      "cropBox": [
+        240,
+        230,
+        890,
+        850
+      ],
+      "sha256": "cb9067b050b15cd66ba7dcfd2b8208c882275338e620d4cb866bdd9e7fec650d"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-24b",
+      "file": "/figures/c12-maths/vectors/C12M-CBSEPP-2022-23-24b.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 11,
+      "renderDpi": 200,
+      "cropBox": [
+        230,
+        620,
+        1010,
+        1020
+      ],
+      "sha256": "2e2ab650e04a90445e5fee035d1a49af2434832ab9408fc10fbd8321b4a509e2"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-32",
+      "file": "/figures/c12-maths/determinants/C12M-CBSEPP-2022-23-32.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 13,
+      "renderDpi": 200,
+      "cropBox": [
+        230,
+        1160,
+        1000,
+        1770
+      ],
+      "sha256": "2893195f6cabd90e38c6c7b9f320a57eea11f43cda8d60ac5770aeed003f7fc2"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-33",
+      "file": "/figures/c12-maths/application-of-integrals/C12M-CBSEPP-2022-23-33.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 14,
+      "renderDpi": 200,
+      "cropBox": [
+        230,
+        370,
+        990,
+        1040
+      ],
+      "sha256": "0ba124b39d424bc06965786e0669d42c0fd3293b616f5ea0e11d23a2c978ac96"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-34a",
+      "file": "/figures/c12-maths/three-dimensional-geometry/C12M-CBSEPP-2022-23-34a.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 14,
+      "renderDpi": 200,
+      "cropBox": [
+        230,
+        1500,
+        1190,
+        2170
+      ],
+      "sha256": "f10690cb63c0cc08a33bcc1a8a1e2e824214363fd3b3af4280485aaf525fe952"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-34b",
+      "file": "/figures/c12-maths/three-dimensional-geometry/C12M-CBSEPP-2022-23-34b.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 15,
+      "renderDpi": 200,
+      "cropBox": [
+        260,
+        720,
+        1170,
+        1510
+      ],
+      "sha256": "d6673d130f7d3264d8da5d38719c77c51f0579b9af57cec170b64fbc4a099076"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-36a",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEPP-2022-23-36a.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 16,
+      "renderDpi": 200,
+      "cropBox": [
+        260,
+        1010,
+        1450,
+        1770
+      ],
+      "sha256": "743cf2f0b9185409eaabdd5228be02616983738cf24cd1155ed31c6a2d25d02e"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-36b",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEPP-2022-23-36b.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 16,
+      "renderDpi": 200,
+      "cropBox": [
+        260,
+        1010,
+        1450,
+        1770
+      ],
+      "sha256": "743cf2f0b9185409eaabdd5228be02616983738cf24cd1155ed31c6a2d25d02e"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-37a",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-CBSEPP-2022-23-37a.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 17,
+      "renderDpi": 200,
+      "cropBox": [
+        250,
+        1100,
+        700,
+        2190
+      ],
+      "sha256": "e384c9967097b2069cd9a15e7fc28cb4d56aa83a005f30dcdeb20653c9f32096"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-37b",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-CBSEPP-2022-23-37b.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 17,
+      "renderDpi": 200,
+      "cropBox": [
+        250,
+        1100,
+        700,
+        2190
+      ],
+      "sha256": "e384c9967097b2069cd9a15e7fc28cb4d56aa83a005f30dcdeb20653c9f32096"
+    },
+    {
+      "rowId": "C12M-CBSEPP-2022-23-38",
+      "file": "/figures/c12-maths/probability/C12M-CBSEPP-2022-23-38.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_PracticePaper_XII_Maths_2022-23.pdf",
+      "page": 18,
+      "renderDpi": 200,
+      "cropBox": [
+        260,
+        1080,
+        1440,
+        1545
+      ],
+      "sha256": "3119aa1a6adf23f2f3be3f7087b9eb5506c2cbe9f4b7f08da16648f50e32c8d3"
+    },
+    {
+      "rowId": "C12M-CBSEQB-1",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEQB-case-election.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 1,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        294,
+        462
+      ],
+      "sha256": "44c0236899bbdc71b2b93ce92b2530bdff552cec00561c97e0675c3ad76004e4"
+    },
+    {
+      "rowId": "C12M-CBSEQB-2",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEQB-case-election.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 1,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        294,
+        462
+      ],
+      "sha256": "44c0236899bbdc71b2b93ce92b2530bdff552cec00561c97e0675c3ad76004e4"
+    },
+    {
+      "rowId": "C12M-CBSEQB-3",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEQB-case-election.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 1,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        294,
+        462
+      ],
+      "sha256": "44c0236899bbdc71b2b93ce92b2530bdff552cec00561c97e0675c3ad76004e4"
+    },
+    {
+      "rowId": "C12M-CBSEQB-4",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEQB-case-election.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 1,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        294,
+        462
+      ],
+      "sha256": "44c0236899bbdc71b2b93ce92b2530bdff552cec00561c97e0675c3ad76004e4"
+    },
+    {
+      "rowId": "C12M-CBSEQB-5",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEQB-case-ludo.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 2,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        549,
+        365
+      ],
+      "sha256": "2c9953c7369c02ba2ca62af054b4fe251322bbd88abd67478e4bb4c321c9f124"
+    },
+    {
+      "rowId": "C12M-CBSEQB-6",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEQB-case-ludo.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 2,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        549,
+        365
+      ],
+      "sha256": "2c9953c7369c02ba2ca62af054b4fe251322bbd88abd67478e4bb4c321c9f124"
+    },
+    {
+      "rowId": "C12M-CBSEQB-7",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEQB-case-ludo.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 2,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        549,
+        365
+      ],
+      "sha256": "2c9953c7369c02ba2ca62af054b4fe251322bbd88abd67478e4bb4c321c9f124"
+    },
+    {
+      "rowId": "C12M-CBSEQB-8",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEQB-case-ludo.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 2,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        549,
+        365
+      ],
+      "sha256": "2c9953c7369c02ba2ca62af054b4fe251322bbd88abd67478e4bb4c321c9f124"
+    },
+    {
+      "rowId": "C12M-CBSEQB-9",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEQB-case-ludo.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 2,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        549,
+        365
+      ],
+      "sha256": "2c9953c7369c02ba2ca62af054b4fe251322bbd88abd67478e4bb4c321c9f124"
+    },
+    {
+      "rowId": "C12M-CBSEQB-10",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEQB-case-bike.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 4,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        300,
+        168
+      ],
+      "sha256": "923df1c3f404c61ecac6f5e6f946e1e6815a9c85040ed2145d140db9d6899864"
+    },
+    {
+      "rowId": "C12M-CBSEQB-11",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEQB-case-bike.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 4,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        300,
+        168
+      ],
+      "sha256": "923df1c3f404c61ecac6f5e6f946e1e6815a9c85040ed2145d140db9d6899864"
+    },
+    {
+      "rowId": "C12M-CBSEQB-12",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEQB-case-bike.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 4,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        300,
+        168
+      ],
+      "sha256": "923df1c3f404c61ecac6f5e6f946e1e6815a9c85040ed2145d140db9d6899864"
+    },
+    {
+      "rowId": "C12M-CBSEQB-13",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEQB-case-bike.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 4,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        300,
+        168
+      ],
+      "sha256": "923df1c3f404c61ecac6f5e6f946e1e6815a9c85040ed2145d140db9d6899864"
+    },
+    {
+      "rowId": "C12M-CBSEQB-14",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEQB-case-bike.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 4,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        300,
+        168
+      ],
+      "sha256": "923df1c3f404c61ecac6f5e6f946e1e6815a9c85040ed2145d140db9d6899864"
+    },
+    {
+      "rowId": "C12M-CBSEQB-15",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEQB-case-saplings.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 5,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        789,
+        344
+      ],
+      "sha256": "e22d6b989b230573504cef9f8273b64fd0fe4aa53f7a1adcbb11e06e595582c7"
+    },
+    {
+      "rowId": "C12M-CBSEQB-16",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEQB-case-saplings.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 5,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        789,
+        344
+      ],
+      "sha256": "e22d6b989b230573504cef9f8273b64fd0fe4aa53f7a1adcbb11e06e595582c7"
+    },
+    {
+      "rowId": "C12M-CBSEQB-17",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEQB-case-saplings.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 5,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        789,
+        344
+      ],
+      "sha256": "e22d6b989b230573504cef9f8273b64fd0fe4aa53f7a1adcbb11e06e595582c7"
+    },
+    {
+      "rowId": "C12M-CBSEQB-18",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEQB-case-saplings.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 5,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        789,
+        344
+      ],
+      "sha256": "e22d6b989b230573504cef9f8273b64fd0fe4aa53f7a1adcbb11e06e595582c7"
+    },
+    {
+      "rowId": "C12M-CBSEQB-19",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEQB-case-saplings.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 5,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        789,
+        344
+      ],
+      "sha256": "e22d6b989b230573504cef9f8273b64fd0fe4aa53f7a1adcbb11e06e595582c7"
+    },
+    {
+      "rowId": "C12M-CBSEQB-20",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEQB-case-swing.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 7,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        901,
+        295
+      ],
+      "sha256": "5733e650f3d139b2c6255dd3c0d3d4f20af0b11818eeb0bf6a306f2cb55043a2"
+    },
+    {
+      "rowId": "C12M-CBSEQB-21",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEQB-case-swing.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 7,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        901,
+        295
+      ],
+      "sha256": "5733e650f3d139b2c6255dd3c0d3d4f20af0b11818eeb0bf6a306f2cb55043a2"
+    },
+    {
+      "rowId": "C12M-CBSEQB-22",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEQB-case-swing.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 7,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        901,
+        295
+      ],
+      "sha256": "5733e650f3d139b2c6255dd3c0d3d4f20af0b11818eeb0bf6a306f2cb55043a2"
+    },
+    {
+      "rowId": "C12M-CBSEQB-23",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEQB-case-swing.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 7,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        901,
+        295
+      ],
+      "sha256": "5733e650f3d139b2c6255dd3c0d3d4f20af0b11818eeb0bf6a306f2cb55043a2"
+    },
+    {
+      "rowId": "C12M-CBSEQB-24",
+      "file": "/figures/c12-maths/relations-and-functions/C12M-CBSEQB-case-swing.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 7,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        901,
+        295
+      ],
+      "sha256": "5733e650f3d139b2c6255dd3c0d3d4f20af0b11818eeb0bf6a306f2cb55043a2"
+    },
+    {
+      "rowId": "C12M-CBSEQB-25",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-CBSEQB-case-temple.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 8,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        835,
+        296
+      ],
+      "sha256": "29cf0f64e5e60fe78016d4b027d803cfa43a6ef3d12a484ddfcd3a1a43c54b3b"
+    },
+    {
+      "rowId": "C12M-CBSEQB-26",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-CBSEQB-case-temple.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 8,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        835,
+        296
+      ],
+      "sha256": "29cf0f64e5e60fe78016d4b027d803cfa43a6ef3d12a484ddfcd3a1a43c54b3b"
+    },
+    {
+      "rowId": "C12M-CBSEQB-27",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-CBSEQB-case-temple.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 8,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        835,
+        296
+      ],
+      "sha256": "29cf0f64e5e60fe78016d4b027d803cfa43a6ef3d12a484ddfcd3a1a43c54b3b"
+    },
+    {
+      "rowId": "C12M-CBSEQB-28",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-CBSEQB-case-temple.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 8,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        835,
+        296
+      ],
+      "sha256": "29cf0f64e5e60fe78016d4b027d803cfa43a6ef3d12a484ddfcd3a1a43c54b3b"
+    },
+    {
+      "rowId": "C12M-CBSEQB-29",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-CBSEQB-case-temple.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 8,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        835,
+        296
+      ],
+      "sha256": "29cf0f64e5e60fe78016d4b027d803cfa43a6ef3d12a484ddfcd3a1a43c54b3b"
+    },
+    {
+      "rowId": "C12M-CBSEQB-30",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-CBSEQB-case-hoarding.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 10,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        602,
+        341
+      ],
+      "sha256": "571255c5b67725204a9a23dcfecadf7829e538f360de0bcca4f4f1d3b5e7694b"
+    },
+    {
+      "rowId": "C12M-CBSEQB-31",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-CBSEQB-case-hoarding.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 10,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        602,
+        341
+      ],
+      "sha256": "571255c5b67725204a9a23dcfecadf7829e538f360de0bcca4f4f1d3b5e7694b"
+    },
+    {
+      "rowId": "C12M-CBSEQB-32",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-CBSEQB-case-hoarding.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 10,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        602,
+        341
+      ],
+      "sha256": "571255c5b67725204a9a23dcfecadf7829e538f360de0bcca4f4f1d3b5e7694b"
+    },
+    {
+      "rowId": "C12M-CBSEQB-33",
+      "file": "/figures/c12-maths/inverse-trigonometric-functions/C12M-CBSEQB-case-hoarding.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 10,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        602,
+        341
+      ],
+      "sha256": "571255c5b67725204a9a23dcfecadf7829e538f360de0bcca4f4f1d3b5e7694b"
+    },
+    {
+      "rowId": "C12M-CBSEQB-34",
+      "file": "/figures/c12-maths/matrices/C12M-CBSEQB-case-stationery.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 11,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        705,
+        260
+      ],
+      "sha256": "e656a5b63b1dc6eca052f1fe836f4095318f25e6e60cea495ff37e27454d9dcb"
+    },
+    {
+      "rowId": "C12M-CBSEQB-35",
+      "file": "/figures/c12-maths/matrices/C12M-CBSEQB-case-stationery.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 11,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        705,
+        260
+      ],
+      "sha256": "e656a5b63b1dc6eca052f1fe836f4095318f25e6e60cea495ff37e27454d9dcb"
+    },
+    {
+      "rowId": "C12M-CBSEQB-36",
+      "file": "/figures/c12-maths/matrices/C12M-CBSEQB-case-stationery.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 11,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        705,
+        260
+      ],
+      "sha256": "e656a5b63b1dc6eca052f1fe836f4095318f25e6e60cea495ff37e27454d9dcb"
+    },
+    {
+      "rowId": "C12M-CBSEQB-37",
+      "file": "/figures/c12-maths/matrices/C12M-CBSEQB-case-stationery.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 11,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        705,
+        260
+      ],
+      "sha256": "e656a5b63b1dc6eca052f1fe836f4095318f25e6e60cea495ff37e27454d9dcb"
+    },
+    {
+      "rowId": "C12M-CBSEQB-38",
+      "file": "/figures/c12-maths/matrices/C12M-CBSEQB-case-stationery.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 11,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        705,
+        260
+      ],
+      "sha256": "e656a5b63b1dc6eca052f1fe836f4095318f25e6e60cea495ff37e27454d9dcb"
+    },
+    {
+      "rowId": "C12M-CBSEQB-44",
+      "file": "/figures/c12-maths/matrices/C12M-CBSEQB-case-fair.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 14,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        584,
+        260
+      ],
+      "sha256": "d0ab540478f3e3b35a5566dcdeedb210e8efae27a2f7020ec0a74e1bc67fb3f1"
+    },
+    {
+      "rowId": "C12M-CBSEQB-45",
+      "file": "/figures/c12-maths/matrices/C12M-CBSEQB-case-fair.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 14,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        584,
+        260
+      ],
+      "sha256": "d0ab540478f3e3b35a5566dcdeedb210e8efae27a2f7020ec0a74e1bc67fb3f1"
+    },
+    {
+      "rowId": "C12M-CBSEQB-46",
+      "file": "/figures/c12-maths/matrices/C12M-CBSEQB-case-fair.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 14,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        584,
+        260
+      ],
+      "sha256": "d0ab540478f3e3b35a5566dcdeedb210e8efae27a2f7020ec0a74e1bc67fb3f1"
+    },
+    {
+      "rowId": "C12M-CBSEQB-47",
+      "file": "/figures/c12-maths/matrices/C12M-CBSEQB-case-fair.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 14,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        584,
+        260
+      ],
+      "sha256": "d0ab540478f3e3b35a5566dcdeedb210e8efae27a2f7020ec0a74e1bc67fb3f1"
+    },
+    {
+      "rowId": "C12M-CBSEQB-48",
+      "file": "/figures/c12-maths/matrices/C12M-CBSEQB-case-fair.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 14,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        584,
+        260
+      ],
+      "sha256": "d0ab540478f3e3b35a5566dcdeedb210e8efae27a2f7020ec0a74e1bc67fb3f1"
+    },
+    {
+      "rowId": "C12M-CBSEQB-49",
+      "file": "/figures/c12-maths/determinants/C12M-CBSEQB-case-seema.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 16,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        547,
+        260
+      ],
+      "sha256": "2385507e90fdc26a735634fc619ae5ab501d526ceb246f24e6f7896a681cf4a4"
+    },
+    {
+      "rowId": "C12M-CBSEQB-50",
+      "file": "/figures/c12-maths/determinants/C12M-CBSEQB-case-seema.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 16,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        547,
+        260
+      ],
+      "sha256": "2385507e90fdc26a735634fc619ae5ab501d526ceb246f24e6f7896a681cf4a4"
+    },
+    {
+      "rowId": "C12M-CBSEQB-51",
+      "file": "/figures/c12-maths/determinants/C12M-CBSEQB-case-seema.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 16,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        547,
+        260
+      ],
+      "sha256": "2385507e90fdc26a735634fc619ae5ab501d526ceb246f24e6f7896a681cf4a4"
+    },
+    {
+      "rowId": "C12M-CBSEQB-52",
+      "file": "/figures/c12-maths/determinants/C12M-CBSEQB-case-seema.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 16,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        547,
+        260
+      ],
+      "sha256": "2385507e90fdc26a735634fc619ae5ab501d526ceb246f24e6f7896a681cf4a4"
+    },
+    {
+      "rowId": "C12M-CBSEQB-53",
+      "file": "/figures/c12-maths/determinants/C12M-CBSEQB-case-seema.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 16,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        547,
+        260
+      ],
+      "sha256": "2385507e90fdc26a735634fc619ae5ab501d526ceb246f24e6f7896a681cf4a4"
+    },
+    {
+      "rowId": "C12M-CBSEQB-54",
+      "file": "/figures/c12-maths/matrices/C12M-CBSEQB-case-rice.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 18,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        929,
+        260
+      ],
+      "sha256": "98bf3b61f9266dddf2c069ad42b1da224e1cb6d6899eb60bf7c01de7397254cc"
+    },
+    {
+      "rowId": "C12M-CBSEQB-55",
+      "file": "/figures/c12-maths/matrices/C12M-CBSEQB-case-rice.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 18,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        929,
+        260
+      ],
+      "sha256": "98bf3b61f9266dddf2c069ad42b1da224e1cb6d6899eb60bf7c01de7397254cc"
+    },
+    {
+      "rowId": "C12M-CBSEQB-56",
+      "file": "/figures/c12-maths/matrices/C12M-CBSEQB-case-rice.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 18,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        929,
+        260
+      ],
+      "sha256": "98bf3b61f9266dddf2c069ad42b1da224e1cb6d6899eb60bf7c01de7397254cc"
+    },
+    {
+      "rowId": "C12M-CBSEQB-57",
+      "file": "/figures/c12-maths/matrices/C12M-CBSEQB-case-rice.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 18,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        929,
+        260
+      ],
+      "sha256": "98bf3b61f9266dddf2c069ad42b1da224e1cb6d6899eb60bf7c01de7397254cc"
+    },
+    {
+      "rowId": "C12M-CBSEQB-58",
+      "file": "/figures/c12-maths/matrices/C12M-CBSEQB-case-rice.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 18,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        929,
+        260
+      ],
+      "sha256": "98bf3b61f9266dddf2c069ad42b1da224e1cb6d6899eb60bf7c01de7397254cc"
+    },
+    {
+      "rowId": "C12M-CBSEQB-63",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-CBSEQB-case-plant.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 21,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        388,
+        260
+      ],
+      "sha256": "83f1a4b8e8438e9dd104172c57ec0504f9c5e44fdab459765e9943b317a2c5b1"
+    },
+    {
+      "rowId": "C12M-CBSEQB-64",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-CBSEQB-case-plant.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 21,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        388,
+        260
+      ],
+      "sha256": "83f1a4b8e8438e9dd104172c57ec0504f9c5e44fdab459765e9943b317a2c5b1"
+    },
+    {
+      "rowId": "C12M-CBSEQB-65",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-CBSEQB-case-plant.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 21,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        388,
+        260
+      ],
+      "sha256": "83f1a4b8e8438e9dd104172c57ec0504f9c5e44fdab459765e9943b317a2c5b1"
+    },
+    {
+      "rowId": "C12M-CBSEQB-66",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-CBSEQB-case-plant.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 21,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        388,
+        260
+      ],
+      "sha256": "83f1a4b8e8438e9dd104172c57ec0504f9c5e44fdab459765e9943b317a2c5b1"
+    },
+    {
+      "rowId": "C12M-CBSEQB-67",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-CBSEQB-case-plant.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 21,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        388,
+        260
+      ],
+      "sha256": "83f1a4b8e8438e9dd104172c57ec0504f9c5e44fdab459765e9943b317a2c5b1"
+    },
+    {
+      "rowId": "C12M-CBSEQB-68",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-CBSEQB-case-profit.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 23,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        335,
+        260
+      ],
+      "sha256": "fa5bc8cf49bcfcdee14c37507825a4c90014ebafcd9e2605c0c6004096d94d75"
+    },
+    {
+      "rowId": "C12M-CBSEQB-69",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-CBSEQB-case-profit.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 23,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        335,
+        260
+      ],
+      "sha256": "fa5bc8cf49bcfcdee14c37507825a4c90014ebafcd9e2605c0c6004096d94d75"
+    },
+    {
+      "rowId": "C12M-CBSEQB-70",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-CBSEQB-case-profit.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 23,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        335,
+        260
+      ],
+      "sha256": "fa5bc8cf49bcfcdee14c37507825a4c90014ebafcd9e2605c0c6004096d94d75"
+    },
+    {
+      "rowId": "C12M-CBSEQB-71",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-CBSEQB-case-profit.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 23,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        335,
+        260
+      ],
+      "sha256": "fa5bc8cf49bcfcdee14c37507825a4c90014ebafcd9e2605c0c6004096d94d75"
+    },
+    {
+      "rowId": "C12M-CBSEQB-72",
+      "file": "/figures/c12-maths/continuity-and-differentiability/C12M-CBSEQB-case-pot.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 24,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        346,
+        260
+      ],
+      "sha256": "d37c6f50c29b843cd6ec76cfcc1e759df2ad15b1372fd942612aecbee4ca92cc"
+    },
+    {
+      "rowId": "C12M-CBSEQB-73",
+      "file": "/figures/c12-maths/continuity-and-differentiability/C12M-CBSEQB-case-pot.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 24,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        346,
+        260
+      ],
+      "sha256": "d37c6f50c29b843cd6ec76cfcc1e759df2ad15b1372fd942612aecbee4ca92cc"
+    },
+    {
+      "rowId": "C12M-CBSEQB-74",
+      "file": "/figures/c12-maths/continuity-and-differentiability/C12M-CBSEQB-case-pot.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 24,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        346,
+        260
+      ],
+      "sha256": "d37c6f50c29b843cd6ec76cfcc1e759df2ad15b1372fd942612aecbee4ca92cc"
+    },
+    {
+      "rowId": "C12M-CBSEQB-75",
+      "file": "/figures/c12-maths/continuity-and-differentiability/C12M-CBSEQB-case-pot.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 24,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        346,
+        260
+      ],
+      "sha256": "d37c6f50c29b843cd6ec76cfcc1e759df2ad15b1372fd942612aecbee4ca92cc"
+    },
+    {
+      "rowId": "C12M-CBSEQB-76",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-CBSEQB-case-toy.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 25,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        215,
+        260
+      ],
+      "sha256": "09746aae95f3b3858d4362a401e866f7620009de4c5c533a4c771b7d8c66a6aa"
+    },
+    {
+      "rowId": "C12M-CBSEQB-77",
+      "file": "/figures/c12-maths/applications-of-derivatives/C12M-CBSEQB-case-toy.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 25,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        215,
+        260
+      ],
+      "sha256": "09746aae95f3b3858d4362a401e866f7620009de4c5c533a4c771b7d8c66a6aa"
+    },
+    {
+      "rowId": "C12M-CBSEQB-78",
+      "file": "/figures/c12-maths/continuity-and-differentiability/C12M-CBSEQB-case-toy2.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 25,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        215,
+        260
+      ],
+      "sha256": "09746aae95f3b3858d4362a401e866f7620009de4c5c533a4c771b7d8c66a6aa"
+    },
+    {
+      "rowId": "C12M-CBSEQB-79",
+      "file": "/figures/c12-maths/application-of-integrals/C12M-CBSEQB-case-bridge.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 27,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        376,
+        260
+      ],
+      "sha256": "27e90f9543e6db34b568db78c835283673c0e272d4add5549f075f41637afad3"
+    },
+    {
+      "rowId": "C12M-CBSEQB-80",
+      "file": "/figures/c12-maths/integrals/C12M-CBSEQB-case-bridge2.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 27,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        376,
+        260
+      ],
+      "sha256": "27e90f9543e6db34b568db78c835283673c0e272d4add5549f075f41637afad3"
+    },
+    {
+      "rowId": "C12M-CBSEQB-81",
+      "file": "/figures/c12-maths/integrals/C12M-CBSEQB-case-bridge2.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 27,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        376,
+        260
+      ],
+      "sha256": "27e90f9543e6db34b568db78c835283673c0e272d4add5549f075f41637afad3"
+    },
+    {
+      "rowId": "C12M-CBSEQB-93",
+      "file": "/figures/c12-maths/three-dimensional-geometry/C12M-CBSEQB-case-coastguard.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 35,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        333,
+        260
+      ],
+      "sha256": "146e24f880ae7219253925b6e339bcd07573954bd82d96c6aeceed262f441d06"
+    },
+    {
+      "rowId": "C12M-CBSEQB-94",
+      "file": "/figures/c12-maths/three-dimensional-geometry/C12M-CBSEQB-case-coastguard.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 35,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        333,
+        260
+      ],
+      "sha256": "146e24f880ae7219253925b6e339bcd07573954bd82d96c6aeceed262f441d06"
+    },
+    {
+      "rowId": "C12M-CBSEQB-95",
+      "file": "/figures/c12-maths/three-dimensional-geometry/C12M-CBSEQB-case-coastguard2.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 35,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        333,
+        260
+      ],
+      "sha256": "146e24f880ae7219253925b6e339bcd07573954bd82d96c6aeceed262f441d06"
+    },
+    {
+      "rowId": "C12M-CBSEQB-96",
+      "file": "/figures/c12-maths/three-dimensional-geometry/C12M-CBSEQB-case-missile.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 37,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        318,
+        260
+      ],
+      "sha256": "ed24d1d780c31985fd44a545c6a62f1654e6e7b25437b4ba845bba6a0efefdf4"
+    },
+    {
+      "rowId": "C12M-CBSEQB-97",
+      "file": "/figures/c12-maths/three-dimensional-geometry/C12M-CBSEQB-case-missile.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 37,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        318,
+        260
+      ],
+      "sha256": "ed24d1d780c31985fd44a545c6a62f1654e6e7b25437b4ba845bba6a0efefdf4"
+    },
+    {
+      "rowId": "C12M-CBSEQB-98",
+      "file": "/figures/c12-maths/three-dimensional-geometry/C12M-CBSEQB-case-missile.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 37,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        318,
+        260
+      ],
+      "sha256": "ed24d1d780c31985fd44a545c6a62f1654e6e7b25437b4ba845bba6a0efefdf4"
+    },
+    {
+      "rowId": "C12M-CBSEQB-99",
+      "file": "/figures/c12-maths/three-dimensional-geometry/C12M-CBSEQB-case-missile.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 37,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        318,
+        260
+      ],
+      "sha256": "ed24d1d780c31985fd44a545c6a62f1654e6e7b25437b4ba845bba6a0efefdf4"
+    },
+    {
+      "rowId": "C12M-CBSEQB-100",
+      "file": "/figures/c12-maths/vectors/C12M-CBSEQB-case-tower.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 40,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        678,
+        260
+      ],
+      "sha256": "71c1fd53f84e5e9941f4c81f051089916fbd34e7bd9ced02e2fa35e30d79b3b6"
+    },
+    {
+      "rowId": "C12M-CBSEQB-101",
+      "file": "/figures/c12-maths/probability/C12M-CBSEQB-case-coach.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 42,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        325,
+        260
+      ],
+      "sha256": "8283ea375bf123053e30f977a347cc4d3d67f870c3293d05388a444d6663f54c"
+    },
+    {
+      "rowId": "C12M-CBSEQB-102",
+      "file": "/figures/c12-maths/probability/C12M-CBSEQB-case-coach.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 42,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        325,
+        260
+      ],
+      "sha256": "8283ea375bf123053e30f977a347cc4d3d67f870c3293d05388a444d6663f54c"
+    },
+    {
+      "rowId": "C12M-CBSEQB-103",
+      "file": "/figures/c12-maths/probability/C12M-CBSEQB-case-coach.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 42,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        325,
+        260
+      ],
+      "sha256": "8283ea375bf123053e30f977a347cc4d3d67f870c3293d05388a444d6663f54c"
+    },
+    {
+      "rowId": "C12M-CBSEQB-104",
+      "file": "/figures/c12-maths/probability/C12M-CBSEQB-case-coach.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 42,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        325,
+        260
+      ],
+      "sha256": "8283ea375bf123053e30f977a347cc4d3d67f870c3293d05388a444d6663f54c"
+    },
+    {
+      "rowId": "C12M-CBSEQB-105",
+      "file": "/figures/c12-maths/probability/C12M-CBSEQB-case-coach.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 42,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        325,
+        260
+      ],
+      "sha256": "8283ea375bf123053e30f977a347cc4d3d67f870c3293d05388a444d6663f54c"
+    },
+    {
+      "rowId": "C12M-CBSEQB-106",
+      "file": "/figures/c12-maths/probability/C12M-CBSEQB-case-covid.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 43,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        380,
+        260
+      ],
+      "sha256": "91d9a2c56c02d8c16c20ff8afc7ddf4ee0ab905bf7bd8a212300dc53f42d1a51"
+    },
+    {
+      "rowId": "C12M-CBSEQB-107",
+      "file": "/figures/c12-maths/probability/C12M-CBSEQB-case-covid.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 43,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        380,
+        260
+      ],
+      "sha256": "91d9a2c56c02d8c16c20ff8afc7ddf4ee0ab905bf7bd8a212300dc53f42d1a51"
+    },
+    {
+      "rowId": "C12M-CBSEQB-108",
+      "file": "/figures/c12-maths/probability/C12M-CBSEQB-case-covid.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 43,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        380,
+        260
+      ],
+      "sha256": "91d9a2c56c02d8c16c20ff8afc7ddf4ee0ab905bf7bd8a212300dc53f42d1a51"
+    },
+    {
+      "rowId": "C12M-CBSEQB-109",
+      "file": "/figures/c12-maths/probability/C12M-CBSEQB-case-covid.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 43,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        380,
+        260
+      ],
+      "sha256": "91d9a2c56c02d8c16c20ff8afc7ddf4ee0ab905bf7bd8a212300dc53f42d1a51"
+    },
+    {
+      "rowId": "C12M-CBSEQB-110",
+      "file": "/figures/c12-maths/probability/C12M-CBSEQB-case-covid.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 43,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        380,
+        260
+      ],
+      "sha256": "91d9a2c56c02d8c16c20ff8afc7ddf4ee0ab905bf7bd8a212300dc53f42d1a51"
+    },
+    {
+      "rowId": "C12M-CBSEQB-111",
+      "file": "/figures/c12-maths/probability/C12M-CBSEQB-case-guess.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 45,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        398,
+        260
+      ],
+      "sha256": "df3db20703632286b70ad7fc2829e00876721b575bd0d8d917da6516ab0de0dc"
+    },
+    {
+      "rowId": "C12M-CBSEQB-112",
+      "file": "/figures/c12-maths/probability/C12M-CBSEQB-case-guess.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 45,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        398,
+        260
+      ],
+      "sha256": "df3db20703632286b70ad7fc2829e00876721b575bd0d8d917da6516ab0de0dc"
+    },
+    {
+      "rowId": "C12M-CBSEQB-113",
+      "file": "/figures/c12-maths/probability/C12M-CBSEQB-case-guess.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 45,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        398,
+        260
+      ],
+      "sha256": "df3db20703632286b70ad7fc2829e00876721b575bd0d8d917da6516ab0de0dc"
+    },
+    {
+      "rowId": "C12M-CBSEQB-114",
+      "file": "/figures/c12-maths/probability/C12M-CBSEQB-case-guess.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 45,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        398,
+        260
+      ],
+      "sha256": "df3db20703632286b70ad7fc2829e00876721b575bd0d8d917da6516ab0de0dc"
+    },
+    {
+      "rowId": "C12M-CBSEQB-115",
+      "file": "/figures/c12-maths/probability/C12M-CBSEQB-case-guess.webp",
+      "sourcePdf": "9-cbse-practice-questions/CBSE_QuestionBank_XII_Mathematics.pdf",
+      "page": 45,
+      "renderDpi": 0,
+      "cropBox": [
+        0,
+        0,
+        398,
+        260
+      ],
+      "sha256": "df3db20703632286b70ad7fc2829e00876721b575bd0d8d917da6516ab0de0dc"
     }
   ]
 }
