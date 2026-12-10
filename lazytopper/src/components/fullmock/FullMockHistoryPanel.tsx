@@ -15,7 +15,7 @@
 // dim-click / Escape close (fixed inset — anchored by the viewport, it cannot
 // drift with scroll).
 
-import { deltaArrow, recordNotAttemptedMarks } from "../results/scoreDelta";
+import { deltaArrow, notAttemptedDeltaNote, recordNotAttemptedMarks } from "../results/scoreDelta";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { isGradedPaperRecord, PAPER_NOT_GRADED_LINE, type SessionRecord, type SessionSubject } from "../../services/sessionRecords";
 import { recordsForDisplay } from "../../services/recordsForDisplay";
@@ -59,11 +59,11 @@ function deltaVsPrevious(record: SessionRecord, ordered: SessionRecord[]): strin
   const prev = later[0];
   if (!prev || prev.marksTotal !== record.marksTotal || record.marksTotal <= 0) return null;
   const d = record.marksAwarded - prev.marksAwarded;
-  // SCORECARD-HONEST-1 R4 - no ▼ on a row whose paper has Not-attempted marks (or whose previous paper's share is unknown): ▲ only.
-  const arrow = deltaArrow(d, recordNotAttemptedMarks(record), recordNotAttemptedMarks(prev));
+  // DELTA-NA-1 R4b - ▼ always shows; a row whose paper has Not-attempted marks adds the note.
+  const arrow = deltaArrow(d);
   if (!arrow) return null;
   const prevName = prev.title || prev.id;
-  return `${arrow} ${Math.abs(d)} vs ${prevName}`;
+  return `${arrow} ${Math.abs(d)} vs ${prevName}${notAttemptedDeltaNote(arrow, recordNotAttemptedMarks(record))}`;
 }
 
 export interface FullMockResumeInfo {

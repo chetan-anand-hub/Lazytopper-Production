@@ -57,10 +57,10 @@ describe("Full Mock My results — subject and the Weakest line", () => {
   });
 });
 
-// SCORECARD-HONEST-1 R4 (owner ruling 10 Dec 2026) - the history rows' "▲/▼ n vs <previous>" chip: no ▼ on a row whose paper has
-// Not-attempted marks, or whose previous paper's attempted share is unknown; ▲ still shows.
+// DELTA-NA-1 R4b (owner ruling 10 Dec 2026, 20:36 IST) - the history rows' "▲/▼ n vs <previous>" chip: ▼ always shows; a row whose paper
+// has Not-attempted marks appends " · N marks not attempted"; ▲ never has a note.
 // FIXTURE: FM-2 (this) vs FM-1 (previous), both out of 80; each carries its versioned Not-attempted marks, or none (an older record).
-describe("SCORECARD-HONEST-1 R4 - Full Mock history delta chip", () => {
+describe("DELTA-NA-1 R4b - Full Mock history delta chip", () => {
   const row = (id: string, gradedAt: number, awarded: number, na: number | null): SessionRecord =>
     rec({
       id, title: id, worksheetId: `fm-${id}`, marksAwarded: awarded, marksTotal: 80, gradedAt,
@@ -69,17 +69,20 @@ describe("SCORECARD-HONEST-1 R4 - Full Mock history delta chip", () => {
   const panel = (records: SessionRecord[]) =>
     render(<FullMockHistoryPanel records={records} loading={false} defaultSubject="maths" onOpen={noop} onClose={noop} />);
 
-  it("★ a row whose paper has Not-attempted marks shows no ▼; with none, and the previous share known, the ▼ shows", () => {
+  it("★ ▼ with Not-attempted marks carries the exact note; without NA no note; NA unknown no note; ▲ never a note", () => {
     panel([row("FM-2", 2000, 40, 12), row("FM-1", 1000, 45, 0)]);
-    expect(document.body.textContent).not.toContain("▼");
+    expect(document.body.textContent).toContain("▼ 5 vs FM-1 · 12 marks not attempted");
     cleanup();
     panel([row("FM-2", 2000, 40, 0), row("FM-1", 1000, 45, 0)]);
     expect(document.body.textContent).toContain("▼ 5 vs FM-1");
+    expect(document.body.textContent).not.toContain("not attempted");
     cleanup();
-    panel([row("FM-2", 2000, 40, 0), row("FM-1", 1000, 45, null)]); // previous paper's share unknown
-    expect(document.body.textContent).not.toContain("▼");
+    panel([row("FM-2", 2000, 40, null), row("FM-1", 1000, 45, 3)]); // this paper's share unknown
+    expect(document.body.textContent).toContain("▼ 5 vs FM-1");
+    expect(document.body.textContent).not.toContain("not attempted");
     cleanup();
-    panel([row("FM-2", 2000, 50, 9), row("FM-1", 1000, 45, null)]); // ▲ still shows
+    panel([row("FM-2", 2000, 50, 9), row("FM-1", 1000, 45, null)]); // ▲ with blanks
     expect(document.body.textContent).toContain("▲ 5 vs FM-1");
+    expect(document.body.textContent).not.toContain("not attempted");
   });
 });
