@@ -119,6 +119,7 @@ import { C12_MATHS_LINEAR_PROGRAMMING_NCERT } from "./linear-programming.ncert";
 import { C12_MATHS_PROBABILITY_NCERT } from "./probability.ncert";
 // C12-AUTHORED-A
 import { C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS } from "./relations-and-functions.authored";
+import { C12_MATHS_AUTHORED_INVERSE_TRIG } from "./inverse-trigonometric-functions.authored";
 
 export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_PYQ,
@@ -209,4 +210,5 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_PROBABILITY_NCERT,
   // C12-AUTHORED-A
   ...C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS,
+  ...C12_MATHS_AUTHORED_INVERSE_TRIG,
 ];
