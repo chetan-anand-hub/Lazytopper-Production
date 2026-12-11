@@ -70,7 +70,7 @@ export const C12_MATHS_INTEGRALS_BOARD2025: CanonicalQuestion[] = [
     finalAnswer: "1",
     isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/2/1",
   },
-  { id: "C12M-PYQ-2025-65-2-1-31", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "The listed standard forms (x^2±a^2, sqrt forms, ax^2+bx+c, (px+q)/... , sqrt(a^2±x^2) ...)", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+  { id: "C12M-PYQ-2025-65-2-1-31", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "The listed standard forms (x² ± a², √ forms, ax² + bx + c, (px + q)/…, √(a² ± x²) …)", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Find : ∫ (1/x) √((x + a)/(x − a)) dx.",
     answer: "log|x + √(x² − a²)| + sec⁻¹(x/a) + C",
     solutionSteps: ["[1 mark] (1/x)√((x + a)/(x − a)) = (x + a)/(x√(x² − a²)) = 1/√(x² − a²) + a/(x√(x² − a²)).", "[1 mark] ∫dx/√(x² − a²) = log|x + √(x² − a²)|.", "[1 mark] a∫dx/(x√(x² − a²)) = sec⁻¹(x/a). So the integral = log|x + √(x² − a²)| + sec⁻¹(x/a) + C."],

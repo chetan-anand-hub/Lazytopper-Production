@@ -78,7 +78,7 @@ export const C12_MATHS_INTEGRALS_BOARD2023S25: CanonicalQuestion[] = [
     finalAnswer: "(a) 4",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/3",
   },
-  { id: "C12M-PYQ-2023-65-2-3-27a", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "The listed standard forms (x^2±a^2, sqrt forms, ax^2+bx+c, (px+q)/... , sqrt(a^2±x^2) ...)", section: "C", marks: 3, format: "Short", difficulty: "Hard", bloomSkill: "Applying",
+  { id: "C12M-PYQ-2023-65-2-3-27a", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "The listed standard forms (x² ± a², √ forms, ax² + bx + c, (px + q)/…, √(a² ± x²) …)", section: "C", marks: 3, format: "Short", difficulty: "Hard", bloomSkill: "Applying",
     questionText: "Find ∫ (x + 2)/√(x² − 4x − 5) dx.",
     answer: "√(x² − 4x − 5) + 4 log|x − 2 + √(x² − 4x − 5)| + c",
     solutionSteps: ["[1 mark] Write x + 2 = ½(2x − 4) + 4: the integral = ½∫ (2x − 4)/√(x² − 4x − 5) dx + 4∫ dx/√((x − 2)² − 3²).", "[1 mark] First integral: ½ · 2√(x² − 4x − 5) = √(x² − 4x − 5).", "[1 mark] Second: 4 log|(x − 2) + √((x − 2)² − 9)| + c, so I = √(x² − 4x − 5) + 4 log|x − 2 + √(x² − 4x − 5)| + c."],

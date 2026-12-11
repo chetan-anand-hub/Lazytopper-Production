@@ -7,7 +7,7 @@
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_DETERMINANTS_BOARD2026S12: CanonicalQuestion[] = [
-  { id: "C12M-PYQ-2026-65-2-1-6", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Determinant up to 3x3, minors, cofactors", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+  { id: "C12M-PYQ-2026-65-2-1-6", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Determinant up to 3 × 3, minors, cofactors", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "If \\(\\begin{vmatrix} -1 & -2 & 5 \\\\ -2 & a & -1 \\\\ 0 & 4 & 2a \\end{vmatrix}\\) = −86, then the sum of all possible values of a is",
     options: ["4", "5", "−4", "9"],
     answer: "−4",
@@ -22,7 +22,7 @@ export const C12_MATHS_DETERMINANTS_BOARD2026S12: CanonicalQuestion[] = [
     finalAnswer: "QP = 6I; x = 2, y = −1, z = 4",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/2/1",
   },
-  { id: "C12M-PYQ-2026-65-2-1-32b", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Determinant up to 3x3, minors, cofactors", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
+  { id: "C12M-PYQ-2026-65-2-1-32b", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Determinant up to 3 × 3, minors, cofactors", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
     questionText: "Obtain the value of Δ = \\(\\begin{vmatrix} 1+x & 1 & 1 \\\\ 1 & 1+y & 1 \\\\ 1 & 1 & 1+z \\end{vmatrix}\\) in terms of x, y and z. Further, if Δ = 0 and x, y, z are non-zero real numbers, prove that x⁻¹ + y⁻¹ + z⁻¹ = −1.",
     answer: "Δ = xyz + xy + yz + zx; x⁻¹ + y⁻¹ + z⁻¹ = −1",
     solutionSteps: ["[2 marks] Expanding along the first row: Δ = (1 + x)[(1 + y)(1 + z) − 1] − 1[(1 + z) − 1] + 1[1 − (1 + y)].", "[1 mark] = (1 + x)(y + z + yz) − z − y = xy + yz + zx + xyz.", "[1 mark] Δ = 0 gives xy + yz + zx = −xyz.", "[1 mark] Dividing both sides by xyz (non-zero): 1/z + 1/x + 1/y = −1, i.e. x⁻¹ + y⁻¹ + z⁻¹ = −1."],

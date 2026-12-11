@@ -230,7 +230,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED: CanonicalQuestion[]
     ],
     "answer": "(A) is false but (R) is true.",
     "solutionSteps": [
-      "[1 mark] f′(x) = 3(x² − 1) = 0 at x = ±1 and f″(x) = 6x, so f″(−1) = −6 < 0: R is true, and x = −1 is a local maximum with f(−1) = 2. But f(x) → ∞ as x → ∞, so 2 is only a local maximum value, not the maximum on R: A is false. Correct option: (D)."
+      "[1 mark] f′(x) = 3(x² − 1) = 0 at x = ±1 and f″(x) = 6x, so f″(−1) = −6 < 0: R is true, and x = −1 is a local maximum with f(−1) = 2. But f(x) → ∞ as x → ∞, so 2 is only a local maximum value, not the maximum on \\(\\mathbf{R}\\): A is false. Correct option: (D)."
     ],
     "finalAnswer": "(D) (A) is false but (R) is true.",
     "isCompetencyBased": false,

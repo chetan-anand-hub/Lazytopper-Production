@@ -279,7 +279,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED2: CanonicalQues
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
     "questionText": "Let u = sin⁻¹(2x/(1 + x²)) and v = tan⁻¹x. Find \\(\\frac{du}{dv}\\) when (i) −1 < x < 1 and (ii) x > 1.",
-    "answer": "(i) du/dv = 2 for −1 < x < 1 (ii) du/dv = −2 for x > 1",
+    "answer": "(i) \\(\\frac{du}{dv}\\) = 2 for −1 < x < 1 (ii) \\(\\frac{du}{dv}\\) = −2 for x > 1",
     "solutionSteps": [
       "[1 mark] Put x = tan θ, so θ = tan⁻¹x = v and 2x/(1 + x²) = 2 tan θ/(1 + tan²θ) = sin 2θ.",
       "[1 mark] (i) For −1 < x < 1, θ ∈ (−π/4, π/4), so 2θ ∈ (−π/2, π/2), the principal branch of sin⁻¹. Hence u = 2θ = 2v.",
@@ -287,7 +287,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED2: CanonicalQues
       "[1 mark] (ii) For x > 1, θ ∈ (π/4, π/2), so 2θ ∈ (π/2, π). Then sin 2θ = sin(π − 2θ) with π − 2θ ∈ (0, π/2), so u = π − 2θ = π − 2v.",
       "[1 mark] So \\(\\frac{du}{dv}\\) = −2 for x > 1."
     ],
-    "finalAnswer": "(i) du/dv = 2 for −1 < x < 1 (ii) du/dv = −2 for x > 1",
+    "finalAnswer": "(i) \\(\\frac{du}{dv}\\) = 2 for −1 < x < 1 (ii) \\(\\frac{du}{dv}\\) = −2 for x > 1",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -306,7 +306,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED2: CanonicalQues
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
     "questionText": "If \\(y = \\frac{x \\sin^{-1} x}{\\sqrt{1 - x^{2}}}\\), 0 < x < 1, show that \\((1 - x^{2})\\frac{dy}{dx} = x + \\frac{y}{x}\\).",
-    "answer": "Shown: (1 − x²) dy/dx = x + y/x",
+    "answer": "Shown: (1 − x²) \\(\\frac{dy}{dx}\\) = x + y/x",
     "solutionSteps": [
       "[1 mark] Write the relation as y√(1 − x²) = x sin⁻¹x.",
       "[1 mark] Differentiating the left side: \\(\\frac{dy}{dx}\\sqrt{1 - x^{2}} - \\frac{xy}{\\sqrt{1 - x^{2}}}\\).",
@@ -314,7 +314,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED2: CanonicalQues
       "[1 mark] From the given relation, √(1 − x²) sin⁻¹x = y(1 − x²)/x. So \\((1 - x^{2})\\frac{dy}{dx} = xy + \\frac{y(1 - x^{2})}{x} + x\\).",
       "[1 mark] = (y/x)(x² + 1 − x²) + x = y/x + x. Hence \\((1 - x^{2})\\frac{dy}{dx} = x + \\frac{y}{x}\\)."
     ],
-    "finalAnswer": "Shown: (1 − x²) dy/dx = x + y/x",
+    "finalAnswer": "Shown: (1 − x²) \\(\\frac{dy}{dx}\\) = x + y/x",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -333,7 +333,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED2: CanonicalQues
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
     "questionText": "If y = (log(x + √(x² + 4)))², show that \\((x^{2} + 4)\\frac{d^{2}y}{dx^{2}} + x\\frac{dy}{dx} = 2\\).",
-    "answer": "Shown: (x² + 4) d²y/dx² + x dy/dx = 2",
+    "answer": "Shown: (x² + 4) \\(\\frac{d^{2}y}{dx^{2}}\\) + x \\(\\frac{dy}{dx}\\) = 2",
     "solutionSteps": [
       "[1 mark] \\(\\frac{d}{dx}\\left( x + \\sqrt{x^{2} + 4} \\right) = 1 + \\frac{x}{\\sqrt{x^{2} + 4}} = \\frac{\\sqrt{x^{2} + 4} + x}{\\sqrt{x^{2} + 4}}\\).",
       "[1 mark] So \\(\\frac{d}{dx} \\log\\left( x + \\sqrt{x^{2} + 4} \\right) = \\frac{1}{\\sqrt{x^{2} + 4}}\\).",
@@ -341,7 +341,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED2: CanonicalQues
       "[1 mark] Differentiating again: \\(\\sqrt{x^{2} + 4}\\,\\frac{d^{2}y}{dx^{2}} + \\frac{x}{\\sqrt{x^{2} + 4}}\\,\\frac{dy}{dx} = \\frac{2}{\\sqrt{x^{2} + 4}}\\).",
       "[1 mark] Multiplying by √(x² + 4): \\((x^{2} + 4)\\frac{d^{2}y}{dx^{2}} + x\\frac{dy}{dx} = 2\\)."
     ],
-    "finalAnswer": "Shown: (x² + 4) d²y/dx² + x dy/dx = 2",
+    "finalAnswer": "Shown: (x² + 4) \\(\\frac{d^{2}y}{dx^{2}}\\) + x \\(\\frac{dy}{dx}\\) = 2",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -360,13 +360,13 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED2: CanonicalQues
     "difficulty": "Easy",
     "bloomSkill": "Applying",
     "questionText": "Differentiate y = tan⁻¹((1 + x)/(1 − x)), x < 1, with respect to x.",
-    "answer": "dy/dx = 1/(1 + x²)",
+    "answer": "\\(\\frac{dy}{dx}\\) = 1/(1 + x²)",
     "solutionSteps": [
       "[1 mark] Put x = tan θ with θ = tan⁻¹x ∈ (−π/2, π/4) (since x < 1). Then (1 + x)/(1 − x) = (1 + tan θ)/(1 − tan θ) = tan(π/4 + θ).",
       "[1 mark] π/4 + θ ∈ (−π/4, π/2), which lies in (−π/2, π/2), so y = π/4 + θ = π/4 + tan⁻¹x.",
       "[1 mark] \\(\\frac{dy}{dx} = \\frac{1}{1 + x^{2}}\\)."
     ],
-    "finalAnswer": "dy/dx = 1/(1 + x²)",
+    "finalAnswer": "\\(\\frac{dy}{dx}\\) = 1/(1 + x²)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -385,13 +385,13 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED2: CanonicalQues
     "difficulty": "Easy",
     "bloomSkill": "Applying",
     "questionText": "Differentiate y = tan⁻¹(√((1 − x)/(1 + x))), −1 < x < 1, with respect to x.",
-    "answer": "dy/dx = −1/(2√(1 − x²))",
+    "answer": "\\(\\frac{dy}{dx}\\) = −1/(2√(1 − x²))",
     "solutionSteps": [
       "[1 mark] Put x = cos θ with θ = cos⁻¹x ∈ (0, π). Then (1 − x)/(1 + x) = (1 − cos θ)/(1 + cos θ) = tan²(θ/2).",
       "[1 mark] θ/2 ∈ (0, π/2), so √(tan²(θ/2)) = tan(θ/2), and θ/2 lies in the principal branch of tan⁻¹: y = θ/2 = (1/2) cos⁻¹x.",
       "[1 mark] \\(\\frac{dy}{dx} = -\\frac{1}{2\\sqrt{1 - x^{2}}}\\)."
     ],
-    "finalAnswer": "dy/dx = −1/(2√(1 − x²))",
+    "finalAnswer": "\\(\\frac{dy}{dx}\\) = −1/(2√(1 − x²))",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -410,13 +410,13 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED2: CanonicalQues
     "difficulty": "Easy",
     "bloomSkill": "Applying",
     "questionText": "Differentiate y = cos⁻¹(2x² − 1), 0 < x < 1, with respect to x.",
-    "answer": "dy/dx = −2/√(1 − x²)",
+    "answer": "\\(\\frac{dy}{dx}\\) = −2/√(1 − x²)",
     "solutionSteps": [
       "[1 mark] Put x = cos θ with θ = cos⁻¹x ∈ (0, π/2). Then 2x² − 1 = 2cos²θ − 1 = cos 2θ.",
       "[1 mark] 2θ ∈ (0, π), which lies in the principal branch [0, π] of cos⁻¹, so y = 2θ = 2 cos⁻¹x.",
       "[1 mark] \\(\\frac{dy}{dx} = -\\frac{2}{\\sqrt{1 - x^{2}}}\\)."
     ],
-    "finalAnswer": "dy/dx = −2/√(1 − x²)",
+    "finalAnswer": "\\(\\frac{dy}{dx}\\) = −2/√(1 − x²)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -535,13 +535,13 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED2: CanonicalQues
     "difficulty": "Hard",
     "bloomSkill": "Applying",
     "questionText": "If x = 3 cos t and y = 2 sin t, find \\(\\frac{d^{2}y}{dx^{2}}\\) in terms of t, and its value at t = π/2.",
-    "answer": "d²y/dx² = −(2/9) cosec³t; at t = π/2 it is −2/9",
+    "answer": "\\(\\frac{d^{2}y}{dx^{2}}\\) = −(2/9) cosec³t; at t = π/2 it is −2/9",
     "solutionSteps": [
       "[1 mark] \\(\\frac{dx}{dt}\\) = −3 sin t and \\(\\frac{dy}{dt}\\) = 2 cos t, so \\(\\frac{dy}{dx}\\) = −(2/3) cot t.",
       "[1 mark] \\(\\frac{d^{2}y}{dx^{2}} = \\frac{d}{dt}\\left( -\\frac{2}{3}\\cot t \\right) \\cdot \\frac{dt}{dx} = \\frac{2}{3}\\operatorname{cosec}^{2} t \\cdot \\frac{1}{-3\\sin t}\\) = −(2/9) cosec³t.",
       "[1 mark] At t = π/2: cosec(π/2) = 1, so \\(\\frac{d^{2}y}{dx^{2}}\\) = −2/9."
     ],
-    "finalAnswer": "d²y/dx² = −(2/9) cosec³t; at t = π/2 it is −2/9",
+    "finalAnswer": "\\(\\frac{d^{2}y}{dx^{2}}\\) = −(2/9) cosec³t; at t = π/2 it is −2/9",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",

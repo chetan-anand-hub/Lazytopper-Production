@@ -866,7 +866,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED2: CanonicalQuestion[] = [
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-determinants",
-    "subtopic": "Determinant up to 3x3, minors, cofactors",
+    "subtopic": "Determinant up to 3 × 3, minors, cofactors",
     "section": "A",
     "marks": 1,
     "format": "MCQ",

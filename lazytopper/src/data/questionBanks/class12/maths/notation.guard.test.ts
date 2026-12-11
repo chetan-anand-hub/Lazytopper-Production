@@ -27,7 +27,13 @@
 //  11-30. outside a span, none of the improvised symbols in IMPROVISED below (powers, roots, subscripts, ASCII relations and
 //      operators, "...", written-out Greek / ∞ / degrees / calculus words, vec(), bare unit vectors, set words, ASCII inverse
 //      trig, mod()/abs(), d / dx, raw dy/dx, ASCII primes, row-list and semicolon determinants, "[F] from a to b", a1/a2 used
-//      as subscripts, number sets written as plain letters (non-PYQ rows that do not name a relation R).
+//      as subscripts (and a lone x1 + y1), a single bare unit vector next to a hatted one, number sets written as plain letters.
+//  31. NON-PYQ: R, N, Z, Q used as number sets are bold (numberSetHits). N, Z, Q always; R only where the context proves the set of
+//      reals (x ∈ R, f : R → R, R × R, "on R", the domain, the range, a lone answer "R"), also in rows that name a relation R.
+//  32. a bold letter that is NOT a number set is an error (wrongBoldErrors): followed by = or <, half of a two-letter name (PQ),
+//      after "P ×", and in LPP / vector / 3D rows anywhere outside a clear set context (∈ R, f : R → R, R × R).
+// `subtopic` is PLAIN TEXT: the app prints it raw (DesktopPracticePage, ExamSimulationPage, TutorCheckCard), so it may carry no
+// KaTeX span at all and is held to the plain Unicode rules; the inline Leibniz dy/dx is its proper form, as in the CBSE syllabus.
 // Fields a student does not see (diagramDescription, origin, provenance, pyqSet …) get rule 11 (raw ^ / sqrt / _{) and rule 5.
 // Prose is NOT flagged: "implies", "the integral of", "points of intersection", "a subset of", "x" as a letter, "in" as a word.
 // Rows still failing are listed in REVIEW_QUEUE with their EXACT errors (a ratchet). Self-tests prove each rule bites.
@@ -58,9 +64,10 @@ function bracketsBalanced(tex: string): boolean {
 export const RAW_SHORTHAND = 'raw "^" / "sqrt" / "_{" outside a span';
 export function rawShorthandErrors(text: string): string[] {
   const outside = text.replace(SPAN, " ");
-  return /\^|\bsqrt\b|\bcbrt\b|(?<![A-Za-z])root\s?\(|\*\*|_\{/.test(outside) ? [RAW_SHORTHAND] : [];
+  return /\^|\bsqrt\b|\bcbrt\b|(?<![A-Za-z])root\(|\*\*|_\{/.test(outside) ? [RAW_SHORTHAND] : [];
 }
 
+export const RAW_DYDX = "raw dy/dx outside a span";
 /** Rules 12-30: improvised symbols in the raw text outside spans (owner ruling 11 Dec 2026, 10:15). Each name is the error. */
 export const IMPROVISED: Array<[string, RegExp]> = [
   ["ASCII relation (>=, <=, !=, ==, =>, ->, <-, ~=)", /(?:>=|<=|!=|=\/=|~=|==|=>|->|<-)/],
@@ -72,7 +79,7 @@ export const IMPROVISED: Array<[string, RegExp]> = [
   ["infinity written out as a symbol", /\binf\b|[([,]\s?[−-]?\s?infinity|infinity\s?[)\],]|(?:→|=)\s?infinity/],
   ['"deg" / "degrees" after a number', /[0-9]\s?(?:deg|degrees?)\b/],
   ["calculus written out (lim x->, sum(, d / dx)", /\blim\s?[a-z]\s?->|\bsum\s?\(|\bd\s\/\s?d[a-z]\b|\bd\/\sd[a-z]\b/],
-  ["raw dy/dx outside a span", /(?<![A-Za-z])d[²³]?[A-Za-zθ]\/d[a-zθ][²³]?(?![A-Za-z])/],
+  [RAW_DYDX, /(?<![A-Za-z])d[²³]?[A-Za-zθ]\/d[a-zθ][²³]?(?![A-Za-z])/],
   ["vector written as vec() / a-> / i-hat / i^", /\bvec\s?\(|\b[ijk]-hat\b|(?<![A-Za-z])[ijk]\^/],
   ["set operation written as a word between sets", /\b[A-Z] (?:union|intersection) [A-Z]\b|\b[A-Z] belongs to [A-Z]\b/],
   ["inverse trig written sin^-1 / sin-1 / arcsin", /\b(?:sin|cos|tan|cot|sec|cosec)\s?-1(?![0-9])|\barc(?:sin|cos|tan)\b/],
@@ -81,11 +88,17 @@ export const IMPROVISED: Array<[string, RegExp]> = [
   ["determinant written as row lists or with semicolons", /\|\s?\[[^\]|]*\],\s?\[|\| ?[−-]?[0-9a-z+]+(?: [−-]?[0-9a-z+]+)+ ?(?:; ?[−-]?[0-9a-z+]+(?: [−-]?[0-9a-z+]+)+ ?)+\|/],
   ['bracket evaluation written "[F] from a to b"', /\]\s?from\s\S+\sto\s/],
 ];
-/** a1, a2 (b1, b2 …) used as subscripts: a letter that appears with both 1 and 2 outside spans. */
+/** a1, a2 (b1, b2 …) used as subscripts: a letter that appears with both 1 and 2 outside spans, or two letters that share the
+ *  same digit (a lone "x1 + y1", "(x1, y1)"). */
 export function digitSubscriptErrors(outside: string): string[] {
   for (const m of outside.matchAll(/(?<![A-Za-z0-9_'.])([a-z])1(?![0-9.])/g))
     if (new RegExp(`(?<![A-Za-z0-9_'.])${m[1]}2(?![0-9.])`).test(outside)) return ["a1 / a2 written for a₁ / a₂"];
-  return [];
+  const byDigit = new Map<string, Set<string>>();
+  for (const m of outside.matchAll(/(?<![A-Za-z0-9_'.])([a-z])([0-9])(?![0-9.])/g)) {
+    if (!byDigit.has(m[2])) byDigit.set(m[2], new Set());
+    byDigit.get(m[2])!.add(m[1]);
+  }
+  return [...byDigit.values()].some((letters) => letters.size >= 2) ? ["a1 / a2 written for a₁ / a₂"] : [];
 }
 /** Bare unit vectors in a ± chain (vectors and 3D rows): 2i + 3j − k. */
 const UNIT_CHAIN = /(?<![A-Za-z\\{])(?:\(?[−-]?[0-9/√.]*\s?)[ijk](?:\s?[+−-]\s?(?:\(?[−-]?[0-9/√.]*\s?)[ijk])+(?![A-Za-z₀-₉])/g;
@@ -94,16 +107,97 @@ export function unitVectorErrors(outside: string, topicKey: string): string[] {
   for (const m of outside.matchAll(UNIT_CHAIN)) if (new Set(m[0].match(/(?<![A-Za-z])[ijk](?![A-Za-z])/g)).size >= 2) return ["unit vectors i, j, k without hats"];
   return [];
 }
-/** Number sets as plain letters (non-PYQ rows that do not name a relation R; "Reason (R)" is never a set). */
+/** A single bare unit vector joined by + or − to a hatted one (2î + 3j, \(2\hat{\imath}\) − k): unambiguous, since a scalar is never
+ *  added to a unit vector. A bare k on its own ("k + 2 = 0", "3k") is a scalar and is not flagged. */
+export const LONE_UNIT = "a bare unit vector next to a hatted one";
+export function loneUnitVectorErrors(text: string, topicKey: string): string[] {
+  if (!/c12-math-(?:vectors|three-dimensional-geometry)/.test(topicKey)) return [];
+  const masked = text.replace(SPAN, (m) => (/\\hat\{/.test(m) ? " ⟦H⟧ " : " ⟦S⟧ "));
+  const HAT = String.raw`(?:⟦H⟧|[0-9]*\s?(?:[îĵ]|k̂))`;
+  const BARE = String.raw`(?<![A-Za-z\\{(])[0-9/√.]*\s?[ijk](?![A-Za-z0-9₀-₉̂′(])`;
+  return new RegExp(`${HAT}\\s*[+−-]\\s*${BARE}|${BARE}\\s*[+−-]\\s*${HAT}`).test(masked) ? [LONE_UNIT] : [];
+}
+/** Rows that name a relation R: there "(a, b) ∈ R" is the relation, never the set of reals. */
 export const RELATION_ROW = /(?<![A-Za-z])R\s?=\s?\{|relation R\b|\([^()]+,[^()]+\)\s?∈\s?R(?![A-Za-z₀-₉])|\ba R b\b|\bR is (?:reflexive|symmetric|transitive|an equivalence)/;
-const SET_CONTEXT = /(?<=(?:∈|∉|⊂|\bon|\bin|\bover|:|→|×)\s)[RNZQ](?!\s(?:is|are)\s(?:true|false|not|the|also|correct))(?=[\s,.;)→×−⁺*]|$)|[RNZQ](?=\s?(?:→|×\s?[RNZQ]|−\s?\{))|(?<![A-Za-z])[RNZQ](?=[*⁺])/;
+export const NUMBER_SET = "number set as a plain letter (NCERT prints bold R, N, Z, Q)";
+export const WRONG_BOLD = "bold letter that is not a number set (a point, matrix, objective function or half a name)";
+/** LPP, vector and 3D rows name points, matrices and the objective function with these letters: bold only in a clear set context. */
+const STRICT_SET_TOPIC = /c12-math-(?:linear-programming|vectors|three-dimensional-geometry)/;
+const BOLD_SET = String.raw`\\\(\\mathbf\{[RNZQ]\}(?:\^\{[^}]*\})?\\\)`;
+const SET_TOKEN = String.raw`(?:${BOLD_SET}|(?<![A-Za-z])[RNZQ](?![A-Za-z]))`;
+const SET_RE = {
+  pairBefore: /\([^()]*,[^()]*\)\s?[∈∉]\s?$/,
+  elem: /[∈∉]\s?$/,
+  map: /(?:^|[\s{(,])[a-z]\s?:\s?$/,
+  mapTo: new RegExp(String.raw`(?<![A-Za-z])[a-z]\s?:\s?${SET_TOKEN}[*⁺]?(?:\s?[−-]\s?\{[^}]*\})?\s?→\s?$`),
+  fromTo: new RegExp(String.raw`\bfrom\s${SET_TOKEN}\s(?:to|into)\s$`),
+  fromPost: /^\s(?:to|into)\s(?:\\\(\\mathbf|[RNZQ](?![A-Za-z]))/,
+  crossPre: new RegExp(String.raw`${SET_TOKEN}\s?×\s?$`),
+  crossPost: new RegExp(String.raw`^\s?×\s?${SET_TOKEN}`),
+  named: /\b(?:numbers|integers|reals|set|subset of)\s$/,
+  namedPost: /^\s(?:be|is|denotes?)\s(?:the\s)?set\sof\b/,
+  domain: /\b(?:[Oo]n|[Ii]n|over)\s$/,
+  relDomain: /\brelation\s(?:R\s)?(?:[Oo]n|[Ii]n)\s$/,
+  range: /\b(?:onto|all of|domain(?: is)?|range(?: is| =)?)\s$|\(domain\s$|≠\s$/,
+  minus: /^\s?[−-]\s?[{(\[]/,
+  star: /^[*⁺⁻](?![⁰¹²³⁴⁵⁶⁷⁸⁹])/,
+  notSet: /^\s?[=<>≤≥]/,
+};
+/**
+ * Plain R, N, Z, Q that NCERT prints bold, in a NON-PYQ student string (outside spans). N, Z, Q: any set context. R: only where
+ * the context proves the reals, also in a row that names a relation R ("(a, b) ∈ R" and "pairs in R" are the relation).
+ * LPP / vector / 3D rows: ∈, f : X → X, X × X, X − {…} and a lone answer only. `answerField` allows the lone form "R", "(A) R".
+ */
+export function numberSetHits(text: string, topicKey: string, relationRow: boolean, answerField: boolean): Array<{ i: number; L: string; sup: string }> {
+  const strict = STRICT_SET_TOPIC.test(topicKey);
+  const hits: Array<{ i: number; L: string; sup: string }> = [];
+  const parts = text.split(/(\\\(.+?\\\)|\\\[.+?\\\])/s);
+  let off = 0;
+  for (let k = 0; k < parts.length; k++) {
+    const p = parts[k];
+    if (k % 2 === 0)
+      for (const m of p.matchAll(/(?<![A-Za-z0-9_\\{₀-₉′(|])([RNZQ])(?![A-Za-z0-9₀-₉′(]|\.[A-Z])/g)) {
+        const i = off + m.index!, L = m[1], pre = text.slice(0, i), post = text.slice(i + 1);
+        if (SET_RE.notSet.test(post)) continue;
+        const elem = SET_RE.elem.test(pre) && !SET_RE.pairBefore.test(pre);
+        const map = SET_RE.map.test(pre) || SET_RE.mapTo.test(pre) || (!strict && (SET_RE.fromTo.test(pre) || (/\bfrom\s$/.test(pre) && SET_RE.fromPost.test(post))));
+        const cross = SET_RE.crossPre.test(pre) || SET_RE.crossPost.test(post);
+        const named = SET_RE.named.test(pre) || SET_RE.namedPost.test(post);
+        const domain = SET_RE.domain.test(pre) && (L !== "R" || !relationRow || SET_RE.relDomain.test(pre));
+        const range = SET_RE.range.test(pre);
+        const minus = SET_RE.minus.test(post);
+        const star = SET_RE.star.test(post) && /(?:^|[\s(,])$/.test(pre);
+        const lone = answerField && new RegExp(`^(?:\\([A-Da-d]\\) )?${L}[*⁺⁻]?(?:$|, )`).test(text) && i === text.search(/[RNZQ]/);
+        const ok = strict ? elem || map || cross || named || minus || lone : elem || map || cross || named || domain || range || minus || star || lone;
+        if (ok) hits.push({ i, L, sup: (post.match(SET_RE.star) ?? [""])[0] });
+      }
+    off += p.length;
+  }
+  return hits;
+}
+/** Bold \mathbf{X} that is not a number set: followed by = or <, half of a two-letter name, after "P ×", or (LPP / vector / 3D
+ *  rows) outside a clear set context (owner review 11 Dec 2026: R the point, Q the matrix, Z the objective function, PQ). */
+export function wrongBoldErrors(text: string, topicKey: string): string[] {
+  const strict = STRICT_SET_TOPIC.test(topicKey);
+  const errs: string[] = [];
+  for (const m of text.matchAll(/\\\(((?:(?!\\\)).)*?\\mathbf\{([A-Z])\}(?:(?!\\\)).)*?)\\\)/gs)) {
+    const inner = m[1], pre = text.slice(0, m.index), post = text.slice(m.index! + m[0].length);
+    const bad =
+      /[A-Za-z]\\mathbf\{|\\mathbf\{[A-Z]\}\s?[A-Za-z]/.test(inner) || /[A-Z]$/.test(pre) || /^[A-Z]/.test(post) ||
+      /^\s?[=<]/.test(post) || (/×\s?$/.test(pre) && !SET_RE.crossPre.test(pre)) ||
+      (strict && !(SET_RE.elem.test(pre) || SET_RE.map.test(pre) || SET_RE.mapTo.test(pre) || SET_RE.crossPre.test(pre) || SET_RE.crossPost.test(post) || SET_RE.minus.test(post)));
+    if (bad) errs.push(m[0]);
+  }
+  return errs;
+}
 
-export function notationErrors(text: string, mode: Mode = "ncert", topicKey = "", relationRow = false): string[] {
+export function notationErrors(text: string, mode: Mode = "ncert", topicKey = "", relationRow = false, field = "questionText"): string[] {
   const errs: string[] = rawShorthandErrors(text);
   const rawOutside = text.replace(SPAN, " ");
   for (const [name, re] of IMPROVISED) if (re.test(rawOutside)) errs.push(name);
-  errs.push(...digitSubscriptErrors(rawOutside), ...unitVectorErrors(rawOutside, topicKey));
-  if (mode === "ncert" && !relationRow && SET_CONTEXT.test(rawOutside)) errs.push("number set as a plain letter (NCERT prints bold R, N, Z, Q)");
+  errs.push(...digitSubscriptErrors(rawOutside), ...unitVectorErrors(rawOutside, topicKey), ...loneUnitVectorErrors(text, topicKey));
+  if (mode === "ncert" && field !== "subtopic" && numberSetHits(text, topicKey, relationRow, /^(options|answer|finalAnswer)/.test(field)).length) errs.push(NUMBER_SET);
+  if (wrongBoldErrors(text, topicKey).length) errs.push(WRONG_BOLD);
   const pre = preprocessBarePatterns(text);
   let outside = "";
   let last = 0;
@@ -139,15 +233,16 @@ export function notationErrors(text: string, mode: Mode = "ncert", topicKey = ""
 /** Fields a student (and the grader) reads; every other string field is metadata. */
 const STUDENT_FIELD = /^(questionText|options\[\d+\]|answer|solutionSteps\[\d+\]|finalAnswer|subtopic)$/;
 /**
- * `subtopic` is a verbatim key into the curriculum registry (src/curriculum/class12Maths.ts `syllabus.in`, outside this
- * bank). These registry strings carry improvised notation; renaming them here alone would break the row → syllabus link, so
- * they are exempt until the registry is renamed in its own lane (then rename the rows in the same PR and delete the entry).
+ * `subtopic` is a verbatim key into the curriculum registry (src/curriculum/class12Maths.ts `syllabus.in`). A key that still carries
+ * improvised notation may be listed here until the registry and the rows are renamed together. EMPTY since C12-NOTATION-CONVERT-2
+ * renamed "Determinant up to 3 × 3, …" and "The listed standard forms (x² ± a², √ forms, …)" in the registry, the trends data and
+ * every row; "Linear DEs dy/dx + py = q and dx/dy + px = q" is already proper plain text (PLAIN_FIELD below).
  */
-export const CURRICULUM_KEY_EXEMPT = new Set([
-  "The listed standard forms (x^2±a^2, sqrt forms, ax^2+bx+c, (px+q)/... , sqrt(a^2±x^2) ...)",
-  "Linear DEs dy/dx + py = q and dx/dy + px = q",
-  "Determinant up to 3x3, minors, cofactors",
-]);
+export const CURRICULUM_KEY_EXEMPT = new Set<string>();
+/** Fields the app prints as plain text (DesktopPracticePage, ExamSimulationPage, TutorCheckCard; never MathText): no KaTeX span
+ *  may appear, and the inline Leibniz dy/dx is the proper plain form there (the CBSE syllabus prints "dy/dx + py = q"). */
+const PLAIN_FIELD = /^subtopic$/;
+export const PLAIN_SPAN = "KaTeX span in a plain-text field (the app prints subtopic raw)";
 
 /** Every string field of a row, at any depth, with its path. */
 export function stringFields(q: CanonicalQuestion): Array<[string, string]> {
@@ -164,13 +259,16 @@ export function stringFields(q: CanonicalQuestion): Array<[string, string]> {
 export function rowErrors(q: CanonicalQuestion): string[] {
   const mode = modeOf(q.id);
   const fields = stringFields(q);
-  const relationRow = fields.some(([, v]) => RELATION_ROW.test(v));
+  // R names something other than the reals in this row: a relation R, or the Reason (R) of an assertion-reason item
+  const relationRow = fields.some(([, v]) => RELATION_ROW.test(v) || /\bReason\s?\(R\)/.test(v));
   const out: string[] = [];
   for (const [f, v] of fields) {
     if (f === "subtopic" && CURRICULUM_KEY_EXEMPT.has(v)) continue;
-    const errs = STUDENT_FIELD.test(f)
-      ? notationErrors(v, mode, q.topicKey, relationRow)
-      : [...rawShorthandErrors(v), ...(MOJIBAKE.test(v) ? ["mojibake / private-use glyph"] : [])];
+    const errs = PLAIN_FIELD.test(f)
+      ? [...notationErrors(v, mode, q.topicKey, relationRow, f).filter((e) => e !== RAW_DYDX), ...(/\\[()[\]]|\\[A-Za-z]/.test(v) ? [PLAIN_SPAN] : [])]
+      : STUDENT_FIELD.test(f)
+        ? notationErrors(v, mode, q.topicKey, relationRow, f)
+        : [...rawShorthandErrors(v), ...(MOJIBAKE.test(v) ? ["mojibake / private-use glyph"] : [])];
     for (const e of errs) out.push(`${q.id} ${f}: ${e}`);
   }
   if (q.format === "MCQ" && q.options && q.answer && !q.options.includes(q.answer)) out.push(`${q.id}: answer not among options`);
@@ -195,14 +293,20 @@ describe("Class 12 Maths notation guard", () => {
       expect(rowErrors(byId.get(id)!), `${id}: fix → remove it from REVIEW_QUEUE; new error → fix the row`).toEqual(errors);
     }
   });
-  it("every string field is walked (metadata too), and each curriculum-key exemption is still needed", () => {
+  it("every string field is walked (metadata too), and each curriculum-key exemption is still needed and still used", () => {
     const row = { ...class12MathsBank[0], diagramDescription: "curve y = x^2", origin: "sqrt(2)" } as unknown as CanonicalQuestion;
     expect(rowErrors(row).filter((e) => e.includes("diagramDescription") || e.includes("origin"))).toHaveLength(2);
     expect(stringFields(row).map(([f]) => f)).toEqual(expect.arrayContaining(["id", "subtopic", "questionText", "diagramDescription", "origin"]));
     for (const key of CURRICULUM_KEY_EXEMPT) {
       expect(CLASS12_MATHS.chapters.some((c) => c.syllabus.in.includes(key)), `registry renamed "${key}": rename the rows and drop the exemption`).toBe(true);
       expect(notationErrors(key), `"${key}" no longer needs an exemption`).not.toEqual([]);
+      expect(class12MathsBank.some((q) => q.subtopic === key), `no row uses the exempt subtopic "${key}": drop it`).toBe(true);
     }
+    // subtopic is plain text: a span there is an error, and the inline dy/dx is its proper form
+    const sub = (subtopic: string) => rowErrors({ ...class12MathsBank[0], subtopic } as CanonicalQuestion).filter((e) => e.includes(" subtopic: "));
+    expect(sub("Linear DEs dy/dx + py = q and dx/dy + px = q")).toEqual([]);
+    expect(sub("Determinant up to \\(3 \\times 3\\)").join()).toContain(PLAIN_SPAN);
+    expect(sub("Determinant up to 3x3").join()).toContain('ASCII "x" as a times sign between numbers');
   });
   it("self-test: each improvised-symbol rule fails on a bad example and passes on the proper form", () => {
     const cases: Array<[string, string, string, Mode?, string?]> = [
@@ -245,7 +349,34 @@ describe("Class 12 Maths notation guard", () => {
       "Find the values of 'a' and 'b'; Reason (R): R is true.",
       "Let x be the number of chairs; one-one and onto; 2023-24.",
       "The cube root of the rate of change.",
+      "a² + 3a + 6 has no real root (discriminant 9 − 24 < 0).",
     ]) expect(notationErrors(prose), prose).toEqual([]);
+    // C12-NOTATION-CONVERT-2 review: lone x1 + y1, a single bare unit vector, number sets in relation rows, wrong bold
+    expect(notationErrors("the point (x1, y1) and x1 + y1 = 3")).toContain("a1 / a2 written for a₁ / a₂");
+    expect(notationErrors("the point (x₁, y₁); 2x + 3y = 6 and h1 alone")).toEqual([]);
+    expect(notationErrors("a = \\(2\\hat{\\imath}\\) + 3j", "ncert", "c12-math-vectors")).toContain(LONE_UNIT);
+    expect(notationErrors("a = 2î − k", "ncert", "c12-math-vectors")).toContain(LONE_UNIT);
+    expect(notationErrors("k + 2 = 0, so 3k = −6 and \\(\\vec{a} = 2\\hat{\\imath} + 3\\hat{\\jmath}\\)", "ncert", "c12-math-vectors")).toEqual([]);
+    const REL = "c12-math-relations-and-functions";
+    expect(notationErrors("Let a relation R in R be defined as aRb if a ≥ b.", "ncert", REL, true)).toContain(NUMBER_SET);
+    expect(notationErrors("A relation R on Z is defined by a R b; for all a ∈ Z.", "ncert", REL, true)).toContain(NUMBER_SET);
+    expect(notationErrors("(a, b) ∈ R ⇒ (b, a) ∈ R, the pairs in R; R is symmetric. Reason (R): R is true.", "ncert", REL, true)).toEqual([]);
+    expect(notationErrors("f is onto R, so its range is R.", "ncert", REL)).toContain(NUMBER_SET);
+    expect(notationErrors("(A) R", "ncert", "", false, "finalAnswer")).toContain(NUMBER_SET);
+    expect(notationErrors("(A) \\(\\mathbf{R}\\)", "ncert", "", false, "finalAnswer")).toEqual([]);
+    expect(notationErrors("Q", "ncert", "c12-math-matrices", false, "questionText")).toEqual([]);
+    expect(notationErrors("Maximise Z = 3x + 2y; the maximum of Z is 12 at Q(3, 2).", "ncert", "c12-math-linear-programming")).toEqual([]);
+    expect(notationErrors("the line r = a + λb, λ ∈ \\(\\mathbf{R}\\); the points P, Q and R", "ncert", "c12-math-three-dimensional-geometry")).toEqual([]);
+    for (const [bad, topic] of [
+      ["\\(\\mathbf{Z}\\) = 2x + 3y", "c12-math-linear-programming"],
+      ["Reason (R) : \\(\\mathbf{Z}\\) is a linear function", "c12-math-linear-programming"],
+      ["no feasible point lies in \\(\\mathbf{Z}\\) < 14", "c12-math-linear-programming"],
+      ["\\(P\\mathbf{Q}\\) × RS", "c12-math-vectors"],
+      ["the matrix P × \\(\\mathbf{Q}\\) is", "c12-math-matrices"],
+      ["in the direction \\(\\mathbf{Q}\\) → P", "c12-math-three-dimensional-geometry"],
+      ["\\(\\mathbf{R}\\) = (2Q + P)/3", "c12-math-vectors"],
+    ]) expect(notationErrors(bad, "ncert", topic), bad).toContain(WRONG_BOLD);
+    expect(notationErrors("f : \\(\\mathbf{N}\\) × \\(\\mathbf{N}\\) → \\(\\mathbf{N}\\); k ∈ \\(\\mathbf{R}\\) − {2}", "ncert", REL)).toEqual([]);
     // relations: in a row that names a relation R, "(a, b) ∈ R" is the relation, never the set of reals
     expect(notationErrors("(1, 2) ∈ R", "ncert", "", true)).toEqual([]);
     // PYQ rows keep the paper's notation

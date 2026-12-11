@@ -56,7 +56,7 @@ export const C12_MATHS_AUTHORED_INVERSE_TRIG: CanonicalQuestion[] = [
     "answer": "(−∞, ∞)",
     "finalAnswer": "(c) (−∞, ∞)",
     "solutionSteps": [
-      "[1 mark] sin⁻¹ needs |2x/(1 + x²)| ≤ 1, i.e. 2|x| ≤ 1 + x², which is (1 − |x|)² ≥ 0 and is true for every real x. So the domain is R. Correct option: (c)."
+      "[1 mark] sin⁻¹ needs |2x/(1 + x²)| ≤ 1, i.e. 2|x| ≤ 1 + x², which is (1 − |x|)² ≥ 0 and is true for every real x. So the domain is \\(\\mathbf{R}\\). Correct option: (c)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
