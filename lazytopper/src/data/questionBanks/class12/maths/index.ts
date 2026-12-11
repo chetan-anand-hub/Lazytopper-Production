@@ -353,7 +353,6 @@ import { C12_MATHS_PROBABILITY_BOARD2024S23 } from "./probability.board2024s23";
 import { C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2024S23 } from "./relations-and-functions.board2024s23";
 import { C12_MATHS_THREE_D_GEOMETRY_BOARD2024S23 } from "./three-dimensional-geometry.board2024s23";
 import { C12_MATHS_VECTORS_BOARD2024S23 } from "./vectors.board2024s23";
-// C12-CBSECB-V1
 import { C12_MATHS_APPLICATION_OF_INTEGRALS_CBSE3 } from "./application-of-integrals.cbse3";
 import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_CBSE3 } from "./applications-of-derivatives.cbse3";
 import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_CBSE3 } from "./continuity-and-differentiability.cbse3";
@@ -679,7 +678,6 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2024S23,
   ...C12_MATHS_THREE_D_GEOMETRY_BOARD2024S23,
   ...C12_MATHS_VECTORS_BOARD2024S23,
-  // C12-CBSECB-V1
   ...C12_MATHS_APPLICATION_OF_INTEGRALS_CBSE3,
   ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_CBSE3,
   ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_CBSE3,
