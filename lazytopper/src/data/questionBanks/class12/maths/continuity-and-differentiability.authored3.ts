@@ -1,4 +1,4 @@
-// Class 12 Maths — LazyTopper-authored questions, chapter: Continuity and Differentiability (C12-AUTHORED-3 CALC, 11 Dec 2026).
+// Class 12 Maths — LazyTopper-authored questions, chapter: Continuity and Differentiability (C12-AUTHORED-3 CALC, 11 Dec 2026; round 2 after the examiner reviews).
 // Each row is ORIGINAL (own context, numbers and wording), modelled on the official bank row named in `shapedFrom` / `modelledOn`.
 // Reference books gave question types only; no reference or official question is copied, reworded or renumbered.
 // Internal provenance fields (origin / questionProvenance / shapedFrom / modelledOn) must never be shown to students.
@@ -18,15 +18,15 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A taxi company in Pune charges a fare of F(x) rupees for a ride of x km, where F(x) = 50 + 12x for 0 ≤ x ≤ 10 and F(x) = 20 + 15x for x > 10. Show that the fare function F is continuous at x = 10.",
-    "answer": "LHL = RHL = F(10) = ₹170, so F is continuous at x = 10",
+    "questionText": "A taxi company in Pune charges ₹50 plus ₹12 per km for the first 10 km of a ride, and ₹15 per km for every km beyond 10 km (part-kilometres are charged in proportion). Write the fare F(x), in rupees, for a ride of x km, and show that F is continuous at x = 10.",
+    "answer": "F(x) = 50 + 12x (0 ≤ x ≤ 10), 15x + 20 (x > 10); LHL = RHL = F(10) = ₹170, so F is continuous at x = 10",
     "solutionSteps": [
-      "[0.5 mark] F(10) = 50 + 120 = 170.",
-      "[0.5 mark] LHL = \\(\\lim_{x \\to 10^{-}} (50 + 12x)\\) = 170.",
-      "[0.5 mark] RHL = \\(\\lim_{x \\to 10^{+}} (20 + 15x)\\) = 170.",
+      "[0.5 mark] F(x) = 50 + 12x for 0 ≤ x ≤ 10, and F(x) = 170 + 15(x − 10) = 15x + 20 for x > 10.",
+      "[0.5 mark] F(10) = 170 = \\(\\lim_{x \\to 10^{-}} (50 + 12x)\\).",
+      "[0.5 mark] \\(\\lim_{x \\to 10^{+}} (15x + 20)\\) = 170.",
       "[0.5 mark] LHL = RHL = F(10), so F is continuous at x = 10."
     ],
-    "finalAnswer": "LHL = RHL = F(10) = ₹170, so F is continuous at x = 10",
+    "finalAnswer": "F(x) = 50 + 12x (0 ≤ x ≤ 10), 15x + 20 (x > 10); LHL = RHL = F(10) = ₹170, so F is continuous at x = 10",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -44,17 +44,17 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A town charges for water by the bill B(x) = 8x rupees for 0 ≤ x ≤ 20 and B(x) = 12x − 80 rupees for x > 20, where x is the water used in kilolitres. (i) Show that B is continuous at x = 20. (ii) Is B differentiable at x = 20? Justify your answer.",
-    "answer": "(i) LHL = RHL = B(20) = 160, so B is continuous at x = 20 (ii) No: LHD = 8 and RHD = 12",
+    "questionText": "A town charges for water at ₹8 per kilolitre for the first 20 kilolitres used in a month and ₹12 per kilolitre for every kilolitre beyond 20. (i) Write the monthly bill B(x), in rupees, for x kilolitres and show that B is continuous at x = 20. (ii) Is B differentiable at x = 20? Justify your answer.",
+    "answer": "(i) B(x) = 8x (0 ≤ x ≤ 20), 12x − 80 (x > 20); continuous at 20 (ii) No: LHD = 8 and RHD = 12",
     "solutionSteps": [
-      "[0.5 mark] (i) B(20) = 160; LHL = \\(\\lim_{x \\to 20^{-}} 8x\\) = 160.",
-      "[0.5 mark] RHL = \\(\\lim_{x \\to 20^{+}} (12x - 80)\\) = 160.",
+      "[0.5 mark] (i) B(x) = 8x for 0 ≤ x ≤ 20 and B(x) = 160 + 12(x − 20) = 12x − 80 for x > 20.",
+      "[0.5 mark] B(20) = 160 = \\(\\lim_{x \\to 20^{-}} 8x\\), and \\(\\lim_{x \\to 20^{+}} (12x - 80)\\) = 160.",
       "[0.5 mark] LHL = RHL = B(20), so B is continuous at x = 20.",
       "[0.5 mark] (ii) LHD = \\(\\lim_{h \\to 0} \\frac{8(20 - h) - 160}{-h}\\) = 8.",
       "[0.5 mark] RHD = \\(\\lim_{h \\to 0} \\frac{12(20 + h) - 80 - 160}{h}\\) = 12.",
       "[0.5 mark] LHD ≠ RHD, so B is not differentiable at x = 20."
     ],
-    "finalAnswer": "(i) LHL = RHL = B(20) = 160, so B is continuous at x = 20 (ii) No: LHD = 8 and RHD = 12",
+    "finalAnswer": "(i) B(x) = 8x (0 ≤ x ≤ 20), 12x − 80 (x > 20); continuous at 20 (ii) No: LHD = 8 and RHD = 12",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -81,7 +81,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
       "[0.5 mark] k = −30."
     ],
     "finalAnswer": "k = −30",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-2-1-38a",
@@ -101,15 +101,14 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "questionText": "The edge of a flyover ramp, seen from the side, is modelled by f(x) = x² for 0 ≤ x ≤ 2 and f(x) = 4x − 4 for 2 < x ≤ 5. The ramp is smooth at x = 2 if f is differentiable there. Show that f is continuous at x = 2 and that the ramp is smooth at x = 2.",
     "answer": "f is continuous at x = 2 and LHD = RHD = 4, so the ramp is smooth at x = 2",
     "solutionSteps": [
-      "[0.5 mark] f(2) = 4; LHL = \\(\\lim_{x \\to 2^{-}} x^{2}\\) = 4; RHL = \\(\\lim_{x \\to 2^{+}} (4x - 4)\\) = 4.",
-      "[0.5 mark] LHL = RHL = f(2), so f is continuous at x = 2.",
-      "[0.5 mark] LHD = \\(\\lim_{h \\to 0} \\frac{(2 - h)^{2} - 4}{-h} = \\lim_{h \\to 0} (4 - h)\\)",
-      "[0.5 mark] = 4.",
-      "[0.5 mark] RHD = \\(\\lim_{h \\to 0} \\frac{4(2 + h) - 4 - 4}{h}\\) = 4.",
-      "[0.5 mark] LHD = RHD = 4, so f is differentiable at x = 2: the ramp is smooth there."
+      "[0.5 mark] f(2) = 4, and LHL = \\(\\lim_{x \\to 2^{-}} x^{2}\\) = 4.",
+      "[0.5 mark] RHL = \\(\\lim_{x \\to 2^{+}} (4x - 4)\\) = 4; LHL = RHL = f(2), so f is continuous at x = 2.",
+      "[1 mark] LHD = \\(\\lim_{h \\to 0} \\frac{(2 - h)^{2} - 4}{-h} = \\lim_{h \\to 0} (4 - h)\\) = 4.",
+      "[0.5 mark] RHD = \\(\\lim_{h \\to 0} \\frac{4(2 + h) - 8}{h}\\) = 4.",
+      "[0.5 mark] LHD = RHD, so f is differentiable at x = 2 and the ramp is smooth there."
     ],
     "finalAnswer": "f is continuous at x = 2 and LHD = RHD = 4, so the ramp is smooth at x = 2",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-2-1-38a",
@@ -126,16 +125,16 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A wheelchair ramp joins two levels. Its height above the lower floor is h(x) = ax for 0 ≤ x ≤ 4 and h(x) = 2x − 2 for 4 < x ≤ 8, where x is the horizontal distance in metres. Find the value of a for which h has no break at x = 4.",
-    "answer": "a = 3/2",
+    "questionText": "A wheelchair ramp rises from the floor to a landing. Its height above the floor is h(x) = ax for 0 ≤ x ≤ 6 and h(x) = 0.5 for 6 < x ≤ 8, where x is the horizontal distance in metres. Find the value of a for which h has no break at x = 6.",
+    "answer": "a = 1/12",
     "solutionSteps": [
-      "[0.5 mark] h(4) = 4a = LHL.",
-      "[0.5 mark] RHL = \\(\\lim_{x \\to 4^{+}} (2x - 2)\\) = 6.",
-      "[0.5 mark] For continuity at x = 4: 4a = 6.",
-      "[0.5 mark] a = 3/2."
+      "[0.5 mark] h(6) = 6a = LHL.",
+      "[0.5 mark] RHL = \\(\\lim_{x \\to 6^{+}} 0.5\\) = 0.5.",
+      "[0.5 mark] For continuity at x = 6: 6a = 0.5.",
+      "[0.5 mark] a = 1/12 (a 1 : 12 ramp)."
     ],
-    "finalAnswer": "a = 3/2",
-    "isCompetencyBased": true,
+    "finalAnswer": "a = 1/12",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-2-1-38a",
@@ -150,9 +149,9 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A children's slide is modelled, in metres, by y = 6 − ax² for 0 ≤ x ≤ 1 and y = b − 2x for 1 < x ≤ 3.5. For a safe ride the slide must be continuous and differentiable at x = 1. Find a and b.",
+    "questionText": "The profile of a water-slide is modelled by y = 6 − ax² for 0 ≤ x ≤ 1 and y = b − 2x for 1 < x ≤ 3.5. The slide must be continuous and differentiable at x = 1. Find a and b.",
     "answer": "a = 1, b = 7",
     "solutionSteps": [
       "[0.5 mark] Continuity at x = 1: LHL = f(1) = 6 − a and RHL = \\(\\lim_{x \\to 1^{+}} (b - 2x)\\) = b − 2.",
@@ -163,7 +162,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
       "[0.5 mark] b = 8 − a = 7."
     ],
     "finalAnswer": "a = 1, b = 7",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-2-1-38a",
@@ -180,16 +179,16 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A test car's speed is v(t) = 3t² m/s for 0 ≤ t ≤ 2 and v(t) = 12t − 12 m/s for 2 < t ≤ 5, where t is in seconds. Its acceleration has no sudden jump at t = 2 if v is differentiable there. Show that v is differentiable at t = 2.",
-    "answer": "v is continuous at t = 2 and LHD = RHD = 12, so v is differentiable at t = 2",
+    "questionText": "A test car's speed is v(t) = 2t² m/s for 0 ≤ t ≤ 2 and v(t) = 6t − 4 m/s for 2 < t ≤ 5, with t in seconds. Is v differentiable at t = 2? Justify your answer.",
+    "answer": "No: v is continuous at t = 2, but LHD = 8 and RHD = 6",
     "solutionSteps": [
-      "[0.5 mark] v(2) = 12 and \\(\\lim_{t \\to 2^{+}} (12t - 12)\\) = 12, so v is continuous at t = 2.",
-      "[0.5 mark] LHD = \\(\\lim_{h \\to 0} \\frac{3(2 - h)^{2} - 12}{-h} = \\lim_{h \\to 0} (12 - 3h)\\) = 12.",
-      "[0.5 mark] RHD = \\(\\lim_{h \\to 0} \\frac{12(2 + h) - 12 - 12}{h}\\) = 12.",
-      "[0.5 mark] LHD = RHD, so v is differentiable at t = 2."
+      "[0.5 mark] v(2) = 8 = \\(\\lim_{t \\to 2^{+}} (6t - 4)\\), so v is continuous at t = 2.",
+      "[0.5 mark] LHD = \\(\\lim_{h \\to 0} \\frac{2(2 - h)^{2} - 8}{-h} = \\lim_{h \\to 0} (8 - 2h)\\) = 8.",
+      "[0.5 mark] RHD = \\(\\lim_{h \\to 0} \\frac{6(2 + h) - 4 - 8}{h}\\) = 6.",
+      "[0.5 mark] LHD ≠ RHD, so v is not differentiable at t = 2."
     ],
-    "finalAnswer": "v is continuous at t = 2 and LHD = RHD = 12, so v is differentiable at t = 2",
-    "isCompetencyBased": true,
+    "finalAnswer": "No: v is continuous at t = 2, but LHD = 8 and RHD = 6",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-2-1-38a",
@@ -206,23 +205,23 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A printer charges C(x) = kx rupees for x ≤ 2 kg of paper and C(x) = x² + 2 rupees for x > 2 kg. For C to be continuous at x = 2, k must be:",
+    "questionText": "A courier charges ₹40 for a parcel weighing up to 2 kg, and ₹40 plus ₹15 for every kg above 2 kg (part-kilograms charged in proportion). As a function of the weight x kg, the charge at x = 2 is:",
     "options": [
-      "3",
-      "2",
-      "6",
-      "4"
+      "differentiable, with derivative 15",
+      "continuous but not differentiable",
+      "not continuous",
+      "not defined"
     ],
-    "answer": "3",
+    "answer": "continuous but not differentiable",
     "solutionSteps": [
-      "[1 mark] Continuity at x = 2: 2k = 2² + 2 = 6, so k = 3. Correct option: (A)."
+      "[1 mark] C(x) = 40 for 0 < x ≤ 2 and C(x) = 40 + 15(x − 2) for x > 2. Both one-sided limits at 2 are 40 = C(2), so C is continuous; LHD = 0 and RHD = 15, so C is not differentiable at 2. Correct option: (B)."
     ],
-    "finalAnswer": "(A) 3",
+    "finalAnswer": "(B) continuous but not differentiable",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-CBSEQB-75",
-    "modelledOn": "C12M-CBSEQB-75"
+    "shapedFrom": "C12M-CBSEQB-78",
+    "modelledOn": "C12M-CBSEQB-78"
   },
   {
     "id": "C12M-LT-CD-081",
@@ -235,19 +234,19 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The profile of a toy is f(x) = 3x⁴ − 2x². The value of f″(1) is:",
+    "questionText": "If y = x³ + 2x² − 5x, then \\(\\frac{d^{2}y}{dx^{2}}\\) at x = 1 is:",
     "options": [
-      "28",
-      "32",
-      "8",
-      "36"
+      "6",
+      "2",
+      "10",
+      "0"
     ],
-    "answer": "32",
+    "answer": "10",
     "solutionSteps": [
-      "[1 mark] f′(x) = 12x³ − 4x and f″(x) = 36x² − 4, so f″(1) = 32. Correct option: (B)."
+      "[1 mark] \\(\\frac{dy}{dx}\\) = 3x² + 4x − 5 and \\(\\frac{d^{2}y}{dx^{2}}\\) = 6x + 4, which is 10 at x = 1. Correct option: (C)."
     ],
-    "finalAnswer": "(B) 32",
-    "isCompetencyBased": true,
+    "finalAnswer": "(C) 10",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-78",
@@ -266,17 +265,17 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "bloomSkill": "Applying",
     "questionText": "A drone's position at time t is x = 2t, y = t² (in metres). The slope \\(\\frac{dy}{dx}\\) of its path at t = 3 is:",
     "options": [
-      "9",
-      "3/2",
+      "6",
       "3",
-      "6"
+      "9",
+      "3/2"
     ],
     "answer": "3",
     "solutionSteps": [
-      "[1 mark] \\(\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt} = \\frac{2t}{2}\\) = t, which is 3 at t = 3. Correct option: (C)."
+      "[1 mark] \\(\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt} = \\frac{2t}{2}\\) = t, which is 3 at t = 3. Correct option: (B)."
     ],
-    "finalAnswer": "(C) 3",
-    "isCompetencyBased": true,
+    "finalAnswer": "(B) 3",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-75",
@@ -293,18 +292,18 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The radius of a spherical balloon is r = 2t + 1 cm after t seconds. Using V = (4/3)πr³, the rate of change of its volume at t = 1 is:",
+    "questionText": "The side of a square metal plate expands with heat: at a temperature of T °C its side is s = 10 + 0.02T cm. The rate of change of the area of the plate with respect to temperature, when T = 50, is:",
     "options": [
-      "36π cm³/s",
-      "18π cm³/s",
-      "24π cm³/s",
-      "72π cm³/s"
+      "0.22 cm² per °C",
+      "0.44 cm² per °C",
+      "0.4 cm² per °C",
+      "2.42 cm² per °C"
     ],
-    "answer": "72π cm³/s",
+    "answer": "0.44 cm² per °C",
     "solutionSteps": [
-      "[1 mark] By the chain rule, \\(\\frac{dV}{dt} = 4\\pi r^{2} \\cdot \\frac{dr}{dt} = 4\\pi r^{2} \\cdot 2\\). At t = 1, r = 3, so it is 72π cm³/s. Correct option: (D)."
+      "[1 mark] Area A = s², so \\(\\frac{dA}{dT} = 2s\\frac{ds}{dT}\\) = 2 × 11 × 0.02 = 0.44 cm² per °C (s = 11 at T = 50). Correct option: (B)."
     ],
-    "finalAnswer": "(D) 72π cm³/s",
+    "finalAnswer": "(B) 0.44 cm² per °C",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -320,25 +319,25 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A town's population is modelled by P(t) = 1000 × \\(2^{t}\\), where t is in decades. The rate \\(\\frac{dP}{dt}\\) is:",
+    "questionText": "A town's population doubles every decade: P(t) = 1000 × \\(2^{t}\\), where t is the time in decades. At the moment the population reaches 8000, it is growing at the rate of:",
     "options": [
-      "\\(1000 \\times 2^{t}\\log 2\\)",
-      "\\(1000t \\times 2^{t-1}\\)",
-      "\\(1000 \\times 2^{t}\\)",
-      "\\(\\frac{1000 \\times 2^{t}}{\\log 2}\\)"
+      "8000 per decade",
+      "12 000 per decade",
+      "\\(\\frac{8000}{\\log 2}\\) per decade",
+      "8000 log 2 per decade"
     ],
-    "answer": "\\(1000 \\times 2^{t}\\log 2\\)",
+    "answer": "8000 log 2 per decade",
     "solutionSteps": [
-      "[1 mark] \\(\\frac{d}{dt}(a^{t}) = a^{t}\\log a\\), so \\(\\frac{dP}{dt} = 1000 \\times 2^{t}\\log 2\\). Correct option: (A)."
+      "[1 mark] \\(\\frac{dP}{dt} = 1000 \\times 2^{t}\\log 2 = P\\log 2\\), so when P = 8000 the rate is 8000 log 2 per decade. Correct option: (D)."
     ],
-    "finalAnswer": "(A) \\(1000 \\times 2^{t}\\log 2\\)",
+    "finalAnswer": "(D) 8000 log 2 per decade",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-CBSEQB-75",
-    "modelledOn": "C12M-CBSEQB-75"
+    "shapedFrom": "C12M-CBSEQB-78",
+    "modelledOn": "C12M-CBSEQB-78"
   },
   {
     "id": "C12M-LT-CD-085",
@@ -353,17 +352,17 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "bloomSkill": "Applying",
     "questionText": "A camera 40 m from the foot of a tower films a lift. When the lift is x m up, the camera's angle of elevation is θ = tan⁻¹(x/40). The value of \\(\\frac{d\\theta}{dx}\\) when x = 30 is:",
     "options": [
-      "1/50",
-      "2/125",
       "1/40",
-      "4/125"
+      "2/125",
+      "4/125",
+      "1/50"
     ],
     "answer": "2/125",
     "solutionSteps": [
       "[1 mark] \\(\\frac{d\\theta}{dx} = \\frac{1}{1 + x^{2}/1600} \\cdot \\frac{1}{40} = \\frac{40}{1600 + x^{2}}\\), which is 40/2500 = 2/125 at x = 30. Correct option: (B)."
     ],
     "finalAnswer": "(B) 2/125",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-78",
@@ -382,17 +381,17 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "bloomSkill": "Applying",
     "questionText": "The edge of a circular flower bed is x² + y² = 25, with x and y in metres measured from its centre. At the point (3, 4) on the edge, \\(\\frac{dy}{dx}\\) is:",
     "options": [
-      "−4/3",
-      "4/3",
       "−3/4",
-      "3/4"
+      "3/4",
+      "−4/3",
+      "4/3"
     ],
     "answer": "−3/4",
     "solutionSteps": [
-      "[1 mark] 2x + 2y \\(\\frac{dy}{dx}\\) = 0 gives \\(\\frac{dy}{dx}\\) = −x/y = −3/4 at (3, 4). Correct option: (C)."
+      "[1 mark] 2x + 2y \\(\\frac{dy}{dx}\\) = 0 gives \\(\\frac{dy}{dx}\\) = −x/y = −3/4 at (3, 4). Correct option: (A)."
     ],
-    "finalAnswer": "(C) −3/4",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) −3/4",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-75",
@@ -412,15 +411,15 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "questionText": "The graph of a company's monthly profit P(x) against units sold x is unbroken but has a sharp corner at x = 200. Which statement is true at x = 200?",
     "options": [
       "P is differentiable but not continuous",
+      "P is continuous but not differentiable",
       "P is neither continuous nor differentiable",
-      "P is both continuous and differentiable",
-      "P is continuous but not differentiable"
+      "P is both continuous and differentiable"
     ],
     "answer": "P is continuous but not differentiable",
     "solutionSteps": [
-      "[1 mark] An unbroken graph means P is continuous; a sharp corner means the left and right derivatives differ, so P is not differentiable there. Correct option: (D)."
+      "[1 mark] An unbroken graph means P is continuous; a sharp corner means the left and right derivatives differ, so P is not differentiable there. Correct option: (B)."
     ],
-    "finalAnswer": "(D) P is continuous but not differentiable",
+    "finalAnswer": "(B) P is continuous but not differentiable",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -440,17 +439,17 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "bloomSkill": "Applying",
     "questionText": "A cyclist's speed is v(t) = 4t m/s for 0 ≤ t ≤ 5 and v(t) = 30 − 2t m/s for 5 < t ≤ 15, with t in seconds. At t = 5, the speed function v is:",
     "options": [
-      "continuous but not differentiable",
       "differentiable",
       "not continuous",
+      "continuous but not differentiable",
       "not defined"
     ],
     "answer": "continuous but not differentiable",
     "solutionSteps": [
-      "[1 mark] Both pieces give 20 at t = 5, so v is continuous. The left derivative is 4 and the right derivative is −2, so v is not differentiable at t = 5. Correct option: (A)."
+      "[1 mark] Both pieces give 20 at t = 5, so v is continuous. The left derivative is 4 and the right derivative is −2, so v is not differentiable at t = 5. Correct option: (C)."
     ],
-    "finalAnswer": "(A) continuous but not differentiable",
-    "isCompetencyBased": true,
+    "finalAnswer": "(C) continuous but not differentiable",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-75",
@@ -467,19 +466,19 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A delivery van's cost is C(x) = 100 + 5|x − 40| rupees, where x is the number of parcels. C is NOT differentiable at:",
+    "questionText": "A van's fuel cost per trip is C(x) = 100 + 5|x − 40| rupees, where x km/h is its average speed. C is NOT differentiable at:",
     "options": [
-      "no value of x",
       "x = 40 only",
+      "no value of x",
       "x = 0 only",
       "x = 0 and x = 40"
     ],
     "answer": "x = 40 only",
     "solutionSteps": [
-      "[1 mark] |x − 40| has a corner at x = 40 (LHD = −5, RHD = 5) and is differentiable everywhere else. Correct option: (B)."
+      "[1 mark] |x − 40| has a corner at x = 40 (LHD = −5, RHD = 5) and is differentiable elsewhere, so C fails to be differentiable only at x = 40. Correct option: (A)."
     ],
-    "finalAnswer": "(B) x = 40 only",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) x = 40 only",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-78",
@@ -496,23 +495,23 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The number of complete hours a machine has run after t hours is f(t) = [t], the greatest integer not exceeding t. The number of points in the open interval (0, 3) at which f is discontinuous is:",
+    "questionText": "f(x) = x + 1 for x < 1; f(x) = 2x for 1 ≤ x < 3; f(x) = x + 4 for x ≥ 3. The number of points at which f is discontinuous is:",
     "options": [
-      "1",
       "0",
       "2",
-      "3"
+      "3",
+      "1"
     ],
-    "answer": "2",
+    "answer": "1",
     "solutionSteps": [
-      "[1 mark] [t] jumps at every integer. In (0, 3) these are t = 1 and t = 2, so there are 2 points. Correct option: (C)."
+      "[1 mark] At x = 1: LHL = 2 = f(1) = RHL, so f is continuous. At x = 3: LHL = 6 but f(3) = 7, so f is discontinuous. Elsewhere each piece is a polynomial. One point. Correct option: (D)."
     ],
-    "finalAnswer": "(C) 2",
-    "isCompetencyBased": true,
+    "finalAnswer": "(D) 1",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-CBSEQB-75",
-    "modelledOn": "C12M-CBSEQB-75"
+    "shapedFrom": "C12M-CBSEQB-78",
+    "modelledOn": "C12M-CBSEQB-78"
   },
   {
     "id": "C12M-LT-CD-091",
@@ -528,16 +527,16 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "questionText": "A rule is f(x) = x + a for x < 1, f(1) = 3 and f(x) = bx − 1 for x > 1. If f is continuous at x = 1, then (a, b) is:",
     "options": [
       "(3, 4)",
+      "(2, 4)",
       "(2, 3)",
-      "(4, 2)",
-      "(2, 4)"
+      "(4, 2)"
     ],
     "answer": "(2, 4)",
     "solutionSteps": [
-      "[1 mark] LHL = 1 + a = 3 gives a = 2; RHL = b − 1 = 3 gives b = 4. Correct option: (D)."
+      "[1 mark] LHL = 1 + a = 3 gives a = 2; RHL = b − 1 = 3 gives b = 4. Correct option: (B)."
     ],
-    "finalAnswer": "(D) (2, 4)",
-    "isCompetencyBased": true,
+    "finalAnswer": "(B) (2, 4)",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-78",
@@ -556,16 +555,16 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "bloomSkill": "Applying",
     "questionText": "The temperature in a greenhouse is T(t) = 20 + 10 sin(πt/12) °C, t hours after 6 am. The rate of change of temperature at 10 am is:",
     "options": [
-      "5π/12 °C per hour",
       "5π√3/12 °C per hour",
+      "5π/12 °C per hour",
       "10π/12 °C per hour",
       "5 °C per hour"
     ],
     "answer": "5π/12 °C per hour",
     "solutionSteps": [
-      "[1 mark] \\(\\frac{dT}{dt} = \\frac{10\\pi}{12}\\cos\\frac{\\pi t}{12}\\). At 10 am, t = 4 and cos(π/3) = 1/2, so the rate is 5π/12 °C per hour. Correct option: (A)."
+      "[1 mark] \\(\\frac{dT}{dt} = \\frac{10\\pi}{12}\\cos\\frac{\\pi t}{12}\\). At 10 am, t = 4 and cos(π/3) = 1/2, so the rate is 5π/12 °C per hour. Correct option: (B)."
     ],
-    "finalAnswer": "(A) 5π/12 °C per hour",
+    "finalAnswer": "(B) 5π/12 °C per hour",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -581,20 +580,20 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Medium",
+    "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A ball is thrown so that its position after t seconds is x = 20t, y = 20t − 5t² (in metres). The slope \\(\\frac{dy}{dx}\\) of its path at t = 1 is:",
+    "questionText": "A ball is thrown so that its position after t seconds is x = 20t, y = 20t − 5t² (in metres). At what time is the ball moving horizontally?",
     "options": [
-      "2",
-      "1/2",
-      "1",
-      "10"
+      "t = 4 s",
+      "t = 1 s",
+      "t = 0 s",
+      "t = 2 s"
     ],
-    "answer": "1/2",
+    "answer": "t = 2 s",
     "solutionSteps": [
-      "[1 mark] \\(\\frac{dy}{dx} = \\frac{20 - 10t}{20}\\), which is 10/20 = 1/2 at t = 1. Correct option: (B)."
+      "[1 mark] \\(\\frac{dy}{dx} = \\frac{20 - 10t}{20}\\), which is 0 (horizontal motion) when t = 2. Correct option: (D)."
     ],
-    "finalAnswer": "(B) 1/2",
+    "finalAnswer": "(D) t = 2 s",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -612,23 +611,23 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A firm's revenue is R(x) = 1000x\\(e^{x/10}\\) rupees when x machines run. The value of R′(10) is:",
+    "questionText": "A firm's revenue, when it spends x lakh rupees on advertising, is modelled by R(x) = 100x\\(e^{-x/10}\\) lakh rupees. The marginal revenue from advertising is zero when x is:",
     "options": [
-      "1100e",
-      "100e",
-      "2000e",
-      "1000e"
+      "20",
+      "1",
+      "10",
+      "100"
     ],
-    "answer": "2000e",
+    "answer": "10",
     "solutionSteps": [
-      "[1 mark] R′(x) = \\(1000e^{x/10} + 100xe^{x/10}\\), so R′(10) = 1000e + 1000e = 2000e. Correct option: (C)."
+      "[1 mark] R′(x) = \\(100e^{-x/10}\\left(1 - \\frac{x}{10}\\right)\\), which is 0 only when x = 10. Correct option: (C)."
     ],
-    "finalAnswer": "(C) 2000e",
+    "finalAnswer": "(C) 10",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-CBSEQB-75",
-    "modelledOn": "C12M-CBSEQB-75"
+    "shapedFrom": "C12M-CBSEQB-78",
+    "modelledOn": "C12M-CBSEQB-78"
   },
   {
     "id": "C12M-LT-CD-095",
@@ -641,18 +640,18 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A particle's position on a line is s(t) = t³ − 6t² + 9t metres at time t seconds. Its acceleration is zero at:",
+    "questionText": "A particle's position on a line is s(t) = 2t³ − 15t² + 24t metres at time t seconds. Its acceleration is zero at:",
     "options": [
       "t = 1",
-      "t = 3",
-      "t = 1 and t = 3",
-      "t = 2"
+      "t = 5/2",
+      "t = 4",
+      "t = 1 and t = 4"
     ],
-    "answer": "t = 2",
+    "answer": "t = 5/2",
     "solutionSteps": [
-      "[1 mark] \\(\\frac{d^{2}s}{dt^{2}}\\) = 6t − 12, which is zero at t = 2. (t = 1 and t = 3 are where the velocity is zero.) Correct option: (D)."
+      "[1 mark] Acceleration = s″(t) = 12t − 30, which is 0 at t = 5/2. (The velocity 6t² − 30t + 24 = 6(t − 1)(t − 4) is 0 at t = 1 and t = 4.) Correct option: (B)."
     ],
-    "finalAnswer": "(D) t = 2",
+    "finalAnswer": "(B) t = 5/2",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -670,23 +669,23 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Rectangular plots of area 36 m² have length x m and width y m, so xy = 36. For the plot with x = 4, \\(\\frac{dy}{dx}\\) is:",
+    "questionText": "Rectangular plots, each of area 36 m², have length x m and width y m. For the plot with x = 4, the rate \\(\\frac{dy}{dx}\\) at which the width changes with the length is:",
     "options": [
-      "−9/4",
       "9/4",
       "−4/9",
+      "−9/4",
       "−9"
     ],
     "answer": "−9/4",
     "solutionSteps": [
-      "[1 mark] y + x \\(\\frac{dy}{dx}\\) = 0 gives \\(\\frac{dy}{dx}\\) = −y/x = −9/4 at (4, 9). Correct option: (A)."
+      "[1 mark] xy = 36, so y + x\\(\\frac{dy}{dx}\\) = 0 and \\(\\frac{dy}{dx}\\) = −y/x = −9/4 (y = 9 when x = 4). Correct option: (C)."
     ],
-    "finalAnswer": "(A) −9/4",
+    "finalAnswer": "(C) −9/4",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-CBSEQB-75",
-    "modelledOn": "C12M-CBSEQB-75"
+    "shapedFrom": "C12M-CBSEQB-78",
+    "modelledOn": "C12M-CBSEQB-78"
   },
   {
     "id": "C12M-LT-CD-097",
@@ -699,18 +698,18 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A crane's hook is at height h = 10 sin θ metres, and the arm turns so that θ = t/5 radians after t seconds. The rate \\(\\frac{dh}{dt}\\) at t = 0 is:",
+    "questionText": "A crane's hook is at height h = 10 sin θ metres, and the arm turns so that θ = t/5 radians after t seconds. At what angle θ is the hook rising at half the rate at which it rises at t = 0?",
     "options": [
-      "0 m/s",
-      "2 m/s",
-      "10 m/s",
-      "1/5 m/s"
+      "π/6",
+      "π/4",
+      "π/3",
+      "π/2"
     ],
-    "answer": "2 m/s",
+    "answer": "π/3",
     "solutionSteps": [
-      "[1 mark] By the chain rule, \\(\\frac{dh}{dt} = 10\\cos\\theta \\cdot \\frac{1}{5}\\) = 2 cos θ, which is 2 at θ = 0. Correct option: (B)."
+      "[1 mark] \\(\\frac{dh}{dt} = 10\\cos\\theta \\cdot \\frac{1}{5}\\) = 2 cos θ, which is 2 m/s at t = 0. Half of it: 2 cos θ = 1, so θ = π/3. Correct option: (C)."
     ],
-    "finalAnswer": "(B) 2 m/s",
+    "finalAnswer": "(C) π/3",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -730,17 +729,17 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "bloomSkill": "Applying",
     "questionText": "A sensor reports f(x) = \\(\\frac{x^{2} - 16}{x - 4}\\) for x ≠ 4 and has no value at x = 4. The value that must be assigned at x = 4 to make f continuous there is:",
     "options": [
-      "0",
-      "16",
       "8",
-      "4"
+      "4",
+      "0",
+      "16"
     ],
     "answer": "8",
     "solutionSteps": [
-      "[1 mark] For x ≠ 4, f(x) = x + 4, so \\(\\lim_{x \\to 4} f(x)\\) = 8. Defining f(4) = 8 makes f continuous at 4. Correct option: (C)."
+      "[1 mark] For x ≠ 4, f(x) = x + 4, so \\(\\lim_{x \\to 4} f(x)\\) = 8. Defining f(4) = 8 makes f continuous at 4. Correct option: (A)."
     ],
-    "finalAnswer": "(C) 8",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) 8",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-75",
@@ -757,18 +756,18 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The mass of a radioactive sample is m(t) = \\(80e^{-t/20}\\) grams after t years. The rate of change of mass at t = 0 is:",
+    "questionText": "The mass of a radioactive sample is m(t) = \\(80e^{-t/20}\\) grams after t years. After how many years has the rate of decay fallen to half its value at t = 0?",
     "options": [
-      "4 g per year",
-      "−80 g per year",
-      "−1/20 g per year",
-      "−4 g per year"
+      "10",
+      "40",
+      "\\(\\frac{\\log 2}{20}\\)",
+      "20 log 2"
     ],
-    "answer": "−4 g per year",
+    "answer": "20 log 2",
     "solutionSteps": [
-      "[1 mark] \\(\\frac{dm}{dt} = 80 \\cdot \\left(-\\frac{1}{20}\\right)e^{-t/20}\\), which is −4 at t = 0. Correct option: (D)."
+      "[1 mark] \\(\\frac{dm}{dt} = -4e^{-t/20}\\); its size is half of 4 when \\(e^{-t/20}\\) = 1/2, i.e. t = 20 log 2. Correct option: (D)."
     ],
-    "finalAnswer": "(D) −4 g per year",
+    "finalAnswer": "(D) 20 log 2",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -788,17 +787,17 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "bloomSkill": "Analysing",
     "questionText": "A surveyor's formula gives an angle θ(x) = tan⁻¹(√(1 + x²) − x), x ∈ \\(\\mathbf{R}\\). Then \\(\\frac{d\\theta}{dx}\\) is:",
     "options": [
-      "\\(-\\frac{1}{2(1 + x^{2})}\\)",
       "\\(\\frac{1}{2(1 + x^{2})}\\)",
       "\\(\\frac{1}{1 + x^{2}}\\)",
+      "\\(-\\frac{1}{2(1 + x^{2})}\\)",
       "\\(-\\frac{1}{1 + x^{2}}\\)"
     ],
     "answer": "\\(-\\frac{1}{2(1 + x^{2})}\\)",
     "solutionSteps": [
-      "[1 mark] Put x = tan α, −π/2 < α < π/2: √(1 + x²) − x = (1 − sin α)/cos α = tan(π/4 − α/2), with π/4 − α/2 in (0, π/2). So θ = π/4 − (1/2) tan⁻¹x and \\(\\frac{d\\theta}{dx} = -\\frac{1}{2(1 + x^{2})}\\). Correct option: (A)."
+      "[1 mark] Put x = tan α, −π/2 < α < π/2: √(1 + x²) − x = (1 − sin α)/cos α = tan(π/4 − α/2), with π/4 − α/2 in (0, π/2). So θ = π/4 − (1/2) tan⁻¹x and \\(\\frac{d\\theta}{dx} = -\\frac{1}{2(1 + x^{2})}\\). Correct option: (C)."
     ],
-    "finalAnswer": "(A) \\(-\\frac{1}{2(1 + x^{2})}\\)",
-    "isCompetencyBased": true,
+    "finalAnswer": "(C) \\(-\\frac{1}{2(1 + x^{2})}\\)",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-78",
@@ -814,24 +813,24 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "marks": 1,
     "format": "MCQ",
     "difficulty": "Hard",
-    "bloomSkill": "Analysing",
-    "questionText": "A model gives a vehicle's velocity as v(t) = t|t| for −2 ≤ t ≤ 2. At t = 0, v is:",
+    "bloomSkill": "Applying",
+    "questionText": "For f(x) = \\(x^{1/3}\\), x ∈ \\(\\mathbf{R}\\), at x = 0 the function f is:",
     "options": [
-      "differentiable, with v′(0) = 1",
-      "differentiable, with v′(0) = 0",
       "continuous but not differentiable",
+      "differentiable, with f′(0) = 0",
+      "differentiable, with f′(0) = 1/3",
       "not continuous"
     ],
-    "answer": "differentiable, with v′(0) = 0",
+    "answer": "continuous but not differentiable",
     "solutionSteps": [
-      "[1 mark] v(t) = −t² for t < 0 and t² for t ≥ 0. LHD = \\(\\lim_{h \\to 0} \\frac{-h^{2}}{-h}\\) = 0 and RHD = \\(\\lim_{h \\to 0} \\frac{h^{2}}{h}\\) = 0, so v is differentiable at 0 with v′(0) = 0. Correct option: (B)."
+      "[1 mark] \\(\\lim_{h \\to 0} h^{1/3}\\) = 0 = f(0), so f is continuous; \\(\\frac{f(h) - f(0)}{h} = h^{-2/3}\\) → ∞, so f is not differentiable at 0. Correct option: (A)."
     ],
-    "finalAnswer": "(B) differentiable, with v′(0) = 0",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) continuous but not differentiable",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-CBSEQB-75",
-    "modelledOn": "C12M-CBSEQB-75"
+    "shapedFrom": "C12M-CBSEQB-78",
+    "modelledOn": "C12M-CBSEQB-78"
   },
   {
     "id": "C12M-LT-CD-102",
@@ -842,21 +841,21 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
-    "questionText": "A designer joins two curves: f(x) = ax² + 1 for x ≤ 1 and f(x) = 4x + b for x > 1. If f is differentiable at x = 1, then (a, b) is:",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "f(x) = ax³ + b for x ≤ 2 and f(x) = 12x − 10 for x > 2. If f is differentiable at x = 2, then (a, b) is:",
     "options": [
-      "(2, 1)",
-      "(1, 2)",
-      "(2, −1)",
-      "(4, −3)"
+      "(1, 4)",
+      "(2, −2)",
+      "(6, 1)",
+      "(1, 6)"
     ],
-    "answer": "(2, −1)",
+    "answer": "(1, 6)",
     "solutionSteps": [
-      "[1 mark] Differentiability needs equal derivatives at 1: 2a = 4, so a = 2. Continuity (also needed) gives a + 1 = 4 + b, so b = −1. Correct option: (C)."
+      "[1 mark] Equal one-sided derivatives: 12a = 12, so a = 1. Continuity: 8a + b = 14, so b = 6. Correct option: (D)."
     ],
-    "finalAnswer": "(C) (2, −1)",
-    "isCompetencyBased": true,
+    "finalAnswer": "(D) (1, 6)",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-78",
@@ -871,7 +870,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "A particle moves along the path x = 2t + 1, y = t³. The value of \\(\\frac{d^{2}y}{dx^{2}}\\) at t = 1 is:",
     "options": [
@@ -885,7 +884,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
       "[1 mark] \\(\\frac{dy}{dx} = \\frac{3t^{2}}{2}\\). Then \\(\\frac{d^{2}y}{dx^{2}} = \\frac{d}{dt}\\left(\\frac{3t^{2}}{2}\\right) \\cdot \\frac{dt}{dx} = 3t \\cdot \\frac{1}{2}\\) = 3/2 at t = 1. (Stopping at \\(\\frac{d}{dt}\\left(\\frac{dy}{dx}\\right)\\) gives the wrong value 3.) Correct option: (D)."
     ],
     "finalAnswer": "(D) 3/2",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-75",
@@ -902,19 +901,19 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The cost of storing x crates is modelled by y = (x + 1)²(x + 2)³ rupees. Using logarithmic differentiation, the value of \\(\\frac{dy}{dx}\\) at x = 0 is:",
+    "questionText": "If y = \\((2x + 1)^{3}(x + 3)^{2}\\), then by logarithmic differentiation \\(\\frac{dy}{dx}\\) at x = 0 is:",
     "options": [
-      "28",
-      "12",
-      "20",
-      "8"
+      "60",
+      "54",
+      "20/3",
+      "33"
     ],
-    "answer": "28",
+    "answer": "60",
     "solutionSteps": [
-      "[1 mark] log y = 2 log(x + 1) + 3 log(x + 2), so \\(\\frac{1}{y}\\frac{dy}{dx} = \\frac{2}{x + 1} + \\frac{3}{x + 2}\\). At x = 0, y = 8, so \\(\\frac{dy}{dx}\\) = 8(2 + 3/2) = 28. Correct option: (A)."
+      "[1 mark] log y = 3 log(2x + 1) + 2 log(x + 3), so \\(\\frac{1}{y}\\frac{dy}{dx} = \\frac{6}{2x + 1} + \\frac{2}{x + 3}\\) = 20/3 at x = 0; y(0) = 9, so \\(\\frac{dy}{dx}\\) = 60. Correct option: (A)."
     ],
-    "finalAnswer": "(A) 28",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) 60",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-78",
@@ -1053,16 +1052,16 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "bloomSkill": "Applying",
     "questionText": "The number of points at which f(x) = |x| + |x − 2| + |x + 1| is not differentiable is:",
     "options": [
-      "0",
-      "3",
       "2",
-      "1"
+      "1",
+      "3",
+      "0"
     ],
     "answer": "3",
     "solutionSteps": [
-      "[1 mark] Each modulus term has a corner where its inside is 0: x = 0, x = 2 and x = −1. At each of these, one term has a corner and the other two are differentiable, so f is not differentiable at 3 points. Correct option: (B)."
+      "[1 mark] Each modulus term has a corner where its inside is 0: x = 0, x = 2 and x = −1. At each of these, one term has a corner and the other two are differentiable, so f is not differentiable at 3 points. Correct option: (C)."
     ],
-    "finalAnswer": "(B) 3",
+    "finalAnswer": "(C) 3",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1082,16 +1081,16 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "bloomSkill": "Applying",
     "questionText": "The number of points at which f(x) = |x² − 4| is not differentiable is:",
     "options": [
-      "3",
-      "0",
       "2",
-      "1"
+      "1",
+      "3",
+      "0"
     ],
     "answer": "2",
     "solutionSteps": [
-      "[1 mark] x² − 4 changes sign at x = −2 and x = 2, where the graph has corners (for example at x = 2, LHD = −4 and RHD = 4). At x = 0, f = 4 − x² is differentiable. So there are 2 points. Correct option: (C)."
+      "[1 mark] x² − 4 changes sign at x = −2 and x = 2, where the graph has corners (for example at x = 2, LHD = −4 and RHD = 4). At x = 0, f = 4 − x² is differentiable. So there are 2 points. Correct option: (A)."
     ],
-    "finalAnswer": "(C) 2",
+    "finalAnswer": "(A) 2",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1112,15 +1111,15 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "questionText": "Consider f(x) = (x − 2)|x − 2| + |x + 1|, x ∈ \\(\\mathbf{R}\\). At how many real values of x does f fail to be differentiable?",
     "options": [
       "2",
+      "1",
       "0",
-      "3",
-      "1"
+      "3"
     ],
     "answer": "1",
     "solutionSteps": [
-      "[1 mark] (x − 2)|x − 2| is −(x − 2)² for x < 2 and (x − 2)² for x ≥ 2; both one-sided derivatives at 2 are 0, so it is differentiable at x = 2. |x + 1| has a corner at x = −1. So f fails to be differentiable only at x = −1: 1 point. Correct option: (D)."
+      "[1 mark] (x − 2)|x − 2| is −(x − 2)² for x < 2 and (x − 2)² for x ≥ 2; both one-sided derivatives at 2 are 0, so it is differentiable at x = 2. |x + 1| has a corner at x = −1. So f fails to be differentiable only at x = −1: 1 point. Correct option: (B)."
     ],
-    "finalAnswer": "(D) 1",
+    "finalAnswer": "(B) 1",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1138,20 +1137,20 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "If y = x + √(x² + 1), show that (x² + 1)\\(\\frac{d^{2}y}{dx^{2}} + x\\frac{dy}{dx}\\) − y = 0.",
-    "answer": "Shown: (x² + 1)\\(\\frac{d^{2}y}{dx^{2}} + x\\frac{dy}{dx}\\) − y = 0",
+    "questionText": "If y = tan x, −π/2 < x < π/2, show that \\(\\frac{d^{2}y}{dx^{2}}\\) = 2y(1 + y²).",
+    "answer": "Shown: \\(\\frac{d^{2}y}{dx^{2}}\\) = 2y(1 + y²)",
     "solutionSteps": [
-      "[0.5 mark] \\(\\frac{dy}{dx} = 1 + \\frac{x}{\\sqrt{x^{2} + 1}} = \\frac{\\sqrt{x^{2} + 1} + x}{\\sqrt{x^{2} + 1}} = \\frac{y}{\\sqrt{x^{2} + 1}}\\), so \\(\\sqrt{x^{2} + 1}\\,\\frac{dy}{dx}\\) = y.",
-      "[0.5 mark] Differentiating again: \\(\\sqrt{x^{2} + 1}\\,\\frac{d^{2}y}{dx^{2}} + \\frac{x}{\\sqrt{x^{2} + 1}}\\frac{dy}{dx} = \\frac{dy}{dx}\\).",
-      "[0.5 mark] Multiplying by √(x² + 1): (x² + 1)\\(\\frac{d^{2}y}{dx^{2}} + x\\frac{dy}{dx} = \\sqrt{x^{2} + 1}\\,\\frac{dy}{dx}\\).",
-      "[0.5 mark] The right side is y, so (x² + 1)\\(\\frac{d^{2}y}{dx^{2}} + x\\frac{dy}{dx}\\) − y = 0."
+      "[0.5 mark] \\(\\frac{dy}{dx}\\) = sec²x.",
+      "[0.5 mark] sec²x = 1 + tan²x, so \\(\\frac{dy}{dx}\\) = 1 + y².",
+      "[0.5 mark] Differentiating again: \\(\\frac{d^{2}y}{dx^{2}} = 2y\\frac{dy}{dx}\\).",
+      "[0.5 mark] = 2y(1 + y²), as required."
     ],
-    "finalAnswer": "Shown: (x² + 1)\\(\\frac{d^{2}y}{dx^{2}} + x\\frac{dy}{dx}\\) − y = 0",
+    "finalAnswer": "Shown: \\(\\frac{d^{2}y}{dx^{2}}\\) = 2y(1 + y²)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-PYQ-2024-65-2-3-28a",
-    "modelledOn": "C12M-PYQ-2024-65-2-3-28a"
+    "shapedFrom": "C12M-PYQ-2025-65-5-1-24",
+    "modelledOn": "C12M-PYQ-2025-65-5-1-24"
   },
   {
     "id": "C12M-LT-CD-114",
@@ -1190,19 +1189,19 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): f(x) = |x − 2| is continuous at x = 2. Reason (R): \\(\\lim_{x \\to 2^{-}} |x - 2| = \\lim_{x \\to 2^{+}} |x - 2|\\) = 0 = f(2).",
+    "questionText": "Assertion (A): f(x) = x² + 3 for x ≤ 1 and f(x) = 5x − 1 for x > 1 is continuous at x = 1. Reason (R): A function defined by two polynomial pieces is continuous at the point where the pieces join.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] Reason (R) is true: both one-sided limits are 0, which equals f(2). That is exactly the condition for continuity at x = 2, so Assertion (A) is true and Reason (R) explains it. Correct option: (A)."
+      "[1 mark] LHL = f(1) = 4 and RHL = \\(\\lim_{x \\to 1^{+}} (5x - 1)\\) = 4, so Assertion (A) is true. Reason (R) is false: for example x² for x ≤ 1 and x + 5 for x > 1 jumps at 1. Assertion (A) is true and Reason (R) is false. Correct option: (C)."
     ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2025-65-S-1-20",
@@ -1213,13 +1212,13 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-continuity-and-differentiability",
-    "subtopic": "Continuity, differentiability, chain rule, composite functions",
+    "subtopic": "Exponential/log functions, logarithmic differentiation, parametric forms, second-order derivatives",
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): f(x) = |x| is not differentiable at x = 0. Reason (R): f(x) = |x| is continuous at x = 0.",
+    "questionText": "Assertion (A): f(x) = |log x|, x > 0, is not differentiable at x = 1. Reason (R): f(x) = −log x for 0 < x < 1.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1228,14 +1227,14 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] At 0, LHD = −1 and RHD = 1, so Assertion (A) is true. Reason (R) is true, but continuity does not explain the failure of differentiability. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] For x < 1, f = −log x, so LHD = −1; for x > 1, f = log x, so RHD = 1. LHD ≠ RHD, so Assertion (A) is true. Reason (R) is true but gives only the left-hand piece; it alone does not show the corner. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-SQP-2024-25-19",
-    "modelledOn": "C12M-SQP-2024-25-19"
+    "shapedFrom": "C12M-PYQ-2025-65-S-1-20",
+    "modelledOn": "C12M-PYQ-2025-65-S-1-20"
   },
   {
     "id": "C12M-LT-CD-117",
@@ -1260,7 +1259,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
       "[1 mark] Reason (R) is a true theorem. Its converse, Assertion (A), is false: |x| is continuous at 0 but not differentiable there. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2025-65-S-1-20",
@@ -1277,23 +1276,23 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The greatest integer function f(x) = [x] is discontinuous at x = 1. Reason (R): The greatest integer function is discontinuous at every real number.",
+    "questionText": "Assertion (A): f(x) = x² + |x − 3| is continuous at every real x. Reason (R): f(x) = x² + |x − 3| is not differentiable at x = 3.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] At x = 1, LHL = 0 and RHL = 1, so Assertion (A) is true. Reason (R) is false: [x] is continuous at every non-integer, for example at x = 1.5. Assertion (A) is true and Reason (R) is false. Correct option: (C)."
+      "[1 mark] x² and |x − 3| are continuous everywhere, so their sum is: Assertion (A) is true. Reason (R) is true (LHD = 5, RHD = 7 at x = 3), but a corner says nothing about continuity. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
-    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-SQP-2024-25-19",
-    "modelledOn": "C12M-SQP-2024-25-19"
+    "shapedFrom": "C12M-PYQ-2025-65-S-1-20",
+    "modelledOn": "C12M-PYQ-2025-65-S-1-20"
   },
   {
     "id": "C12M-LT-CD-119",
@@ -1318,7 +1317,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
       "[1 mark] Using Reason (R) with θ = 3x: \\(\\lim_{x \\to 0} \\frac{\\sin 3x}{x} = 3\\lim_{x \\to 0} \\frac{\\sin 3x}{3x}\\) = 3 = f(0). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2025-65-S-1-20",
@@ -1347,7 +1346,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
       "[1 mark] Reason (R), the chain rule, is true. By it, \\(\\frac{d}{dx}\\left(e^{x^{2}}\\right) = 2xe^{x^{2}}\\), so Assertion (A) is false. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2024-25-19",
@@ -1362,21 +1361,21 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): f(x) = x|x| is differentiable at x = 0. Reason (R): A function whose rule contains |x| is not differentiable at x = 0.",
+    "questionText": "Assertion (A): f(x) = x²|x − 2| is not differentiable at x = 2. Reason (R): If g is differentiable at c and g(c) ≠ 0, then g(x)|x − c| is not differentiable at c.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] f(x) = −x² for x < 0 and x² for x ≥ 0, so LHD = RHD = 0: Assertion (A) is true. Reason (R) is false, and f itself is the counter-example. Assertion (A) is true and Reason (R) is false. Correct option: (C)."
+      "[1 mark] Reason (R) is true: the one-sided derivatives of g(x)|x − c| at c are −g(c) and g(c), which differ when g(c) ≠ 0. With g(x) = x², g(2) = 4: LHD = −4, RHD = 4, which gives Assertion (A). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
-    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2025-65-S-1-20",
@@ -1405,7 +1404,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
       "[1 mark] Both statements are true. But continuity does not imply differentiability, so Reason (R) cannot explain Assertion (A). Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2024-25-19",
@@ -1434,7 +1433,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
       "[1 mark] By Reason (R), the sum is the constant π/2 on (−1, 1), so its derivative is 0. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2025-65-S-1-20",
@@ -1463,7 +1462,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
       "[1 mark] By the chain rule, \\(\\frac{d}{dx}\\log(x^{2}) = \\frac{2x}{x^{2}} = \\frac{2}{x}\\), so Assertion (A) is true. Reason (R) leaves out the factor f′(x), so it is false (for f(x) = x² it gives 1/x²). Assertion (A) is true and Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2024-25-19",
@@ -1478,9 +1477,9 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): If x = 2t and y = t², then \\(\\frac{d^{2}y}{dx^{2}}\\) = 2. Reason (R): For a curve given by x = f(t), y = g(t), \\(\\frac{d^{2}y}{dx^{2}} = \\frac{d}{dt}\\left(\\frac{dy}{dx}\\right) \\cdot \\frac{dt}{dx}\\).",
+    "questionText": "Assertion (A): If x = 3t and y = t³, then \\(\\frac{d^{2}y}{dx^{2}}\\) = 2t. Reason (R): For a curve given by x = f(t), y = g(t), \\(\\frac{d^{2}y}{dx^{2}} = \\frac{d}{dt}\\left(\\frac{dy}{dx}\\right) \\cdot \\frac{dt}{dx}\\).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1489,10 +1488,10 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Reason (R) is true. Here \\(\\frac{dy}{dx} = \\frac{2t}{2}\\) = t, so \\(\\frac{d^{2}y}{dx^{2}} = 1 \\cdot \\frac{1}{2} = \\frac{1}{2}\\), not 2. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
+      "[1 mark] Reason (R) is true. Here \\(\\frac{dy}{dx} = \\frac{3t^{2}}{3}\\) = t², so \\(\\frac{d^{2}y}{dx^{2}} = 2t \\cdot \\frac{1}{3} = \\frac{2t}{3}\\), not 2t. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2025-65-S-1-20",
@@ -1509,23 +1508,23 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): If y = \\(5^{x}\\), then \\(\\frac{dy}{dx} = 5^{x}\\log 5\\). Reason (R): \\(\\frac{d}{dx}(a^{x}) = a^{x}\\log a\\) for a > 0.",
+    "questionText": "Assertion (A): If y = \\(5^{x}\\), then \\(\\frac{dy}{dx} = x \\cdot 5^{x - 1}\\). Reason (R): \\(\\frac{d}{dx}(a^{x}) = a^{x}\\log a\\) for a > 0.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Reason (R) is the true standard derivative, and with a = 5 it gives Assertion (A). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] Reason (R) is true, and it gives \\(\\frac{dy}{dx} = 5^{x}\\log 5\\); the power rule does not apply to a variable exponent, so Assertion (A) is false. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-SQP-2024-25-19",
-    "modelledOn": "C12M-SQP-2024-25-19"
+    "shapedFrom": "C12M-PYQ-2025-65-S-1-20",
+    "modelledOn": "C12M-PYQ-2025-65-S-1-20"
   },
   {
     "id": "C12M-LT-CD-127",
@@ -1538,7 +1537,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): If y = sin⁻¹x, −1 < x < 1, then (1 − x²)\\(\\frac{d^{2}y}{dx^{2}} - x\\frac{dy}{dx}\\) = 0. Reason (R): If y = sin⁻¹x, then \\(\\frac{dy}{dx} = \\frac{1}{\\sqrt{1 - x^{2}}}\\), −1 < x < 1.",
+    "questionText": "Assertion (A): If y = tan⁻¹x, then (1 + x²)\\(\\frac{d^{2}y}{dx^{2}} + 2x\\frac{dy}{dx}\\) = 0. Reason (R): If y = tan⁻¹x, then (1 + x²)\\(\\frac{dy}{dx}\\) = 1.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1547,10 +1546,10 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] From Reason (R), \\(\\sqrt{1 - x^{2}}\\,\\frac{dy}{dx}\\) = 1. Differentiating, \\(\\sqrt{1 - x^{2}}\\,\\frac{d^{2}y}{dx^{2}} - \\frac{x}{\\sqrt{1 - x^{2}}}\\frac{dy}{dx}\\) = 0, and multiplying by √(1 − x²) gives Assertion (A). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] Reason (R) is true. Differentiating (1 + x²)y′ = 1 gives (1 + x²)y″ + 2xy′ = 0, which is Assertion (A). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2025-65-S-1-20",
@@ -1567,7 +1566,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): f(x) = 1/x is continuous at every point of its domain. Reason (R): f(x) = 1/x is continuous at x = 0.",
+    "questionText": "Assertion (A): f(x) = √x is continuous at every point of its domain [0, ∞). Reason (R): f(x) = √x is differentiable at x = 0.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1576,14 +1575,14 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] Assertion (A) is true: 1/x is continuous at every x ≠ 0, and 0 is not in its domain. Reason (R) is false: f is not even defined at 0. Assertion (A) is true and Reason (R) is false. Correct option: (C)."
+      "[1 mark] √x is continuous on [0, ∞), including the right-hand limit 0 at x = 0, so Assertion (A) is true. Reason (R) is false: \\(\\lim_{h \\to 0^{+}} \\frac{\\sqrt{h}}{h}\\) is not finite. Assertion (A) is true and Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-SQP-2024-25-19",
-    "modelledOn": "C12M-SQP-2024-25-19"
+    "shapedFrom": "C12M-PYQ-2025-65-S-1-20",
+    "modelledOn": "C12M-PYQ-2025-65-S-1-20"
   },
   {
     "id": "C12M-LT-CD-129",
@@ -1596,7 +1595,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): f(x) = |x − 1| + |x + 1| is differentiable at x = 1. Reason (R): |x − 1| is not differentiable at x = 1, while |x + 1| is differentiable at x = 1.",
+    "questionText": "Assertion (A): f(x) = |x| + 2|x − 1| is differentiable at x = 1. Reason (R): For 0 < x < 1, f(x) = 2 − x.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1605,10 +1604,10 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Reason (R) is true. The sum of a function with a corner at x = 1 and a function differentiable there has a corner at x = 1 (LHD = 0, RHD = 2), so Assertion (A) is false. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
+      "[1 mark] Reason (R) is true: for 0 < x < 1, f = x + 2(1 − x) = 2 − x, so LHD = −1. For x > 1, f = 3x − 2, so RHD = 3. LHD ≠ RHD, so Assertion (A) is false. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2025-65-S-1-20",
@@ -1625,7 +1624,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): sin x is continuous at every real x. Reason (R): Every polynomial function is continuous at every real x.",
+    "questionText": "Assertion (A): f(x) = |x − 1| + |x − 2| is continuous at every real x. Reason (R): f(x) = 1 for every x in [1, 2].",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1634,10 +1633,10 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both statements are true. But sin x is not a polynomial, so Reason (R) does not explain Assertion (A). Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] |x − 1| and |x − 2| are continuous everywhere, so their sum is: Assertion (A) is true. Reason (R) is true (on [1, 2], f = (x − 1) + (2 − x) = 1), but it covers only [1, 2] and does not explain continuity elsewhere. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2024-25-19",
@@ -1666,7 +1665,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
       "[1 mark] \\(\\lim_{x \\to 1} (x + 1)\\) = 2 = f(1), so Assertion (A) is true. Reason (R) is false: the limit must also equal the value of the function there (for example, the same rule with f(1) = 5 has a limit but is not continuous). Assertion (A) is true and Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2025-65-S-1-20",
@@ -1683,7 +1682,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): f(x) = |x|³ is differentiable at x = 0. Reason (R): f(x) = x³ for x ≥ 0 and f(x) = −x³ for x < 0, so its left and right derivatives at 0 are both 0.",
+    "questionText": "Assertion (A): f(x) = sin x + |sin x| is not differentiable at x = 0. Reason (R): |sin x| is not differentiable at x = 0, while sin x is differentiable at x = 0.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1692,14 +1691,14 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Reason (R) is true: \\(\\lim_{h \\to 0} \\frac{-(-h)^{3}}{-h}\\) = 0 and \\(\\lim_{h \\to 0} \\frac{h^{3}}{h}\\) = 0. Equal one-sided derivatives give Assertion (A). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] Reason (R) is true (|sin x| has LHD = −1, RHD = 1 at 0). The sum of a function differentiable at 0 and one not differentiable at 0 is not differentiable at 0, so Reason (R) gives Assertion (A) (LHD = 0, RHD = 2). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-SQP-2024-25-19",
-    "modelledOn": "C12M-SQP-2024-25-19"
+    "shapedFrom": "C12M-PYQ-2025-65-S-1-20",
+    "modelledOn": "C12M-PYQ-2025-65-S-1-20"
   },
   {
     "id": "C12M-LT-CD-133",
@@ -1710,21 +1709,21 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): \\(\\frac{d}{dx}\\log|x| = \\frac{1}{x}\\) for x ≠ 0. Reason (R): log|x| is an even function.",
+    "questionText": "Assertion (A): \\(\\frac{d}{dx}\\log(x^{2} + 1) = \\frac{2x}{x^{2} + 1}\\) for every real x. Reason (R): If u is differentiable and u(x) > 0, then \\(\\frac{d}{dx}\\log u = \\frac{u'}{u}\\).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] For x > 0 the derivative of log x is 1/x; for x < 0, \\(\\frac{d}{dx}\\log(-x) = \\frac{-1}{-x} = \\frac{1}{x}\\). So Assertion (A) is true. Reason (R) is true, but evenness alone does not give the derivative. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] Reason (R) is the chain rule for log and is true. With u = x² + 1 > 0 and u′ = 2x it gives Assertion (A). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2025-65-S-1-20",
@@ -1739,9 +1738,9 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): f(x) = sin|x| is not differentiable at x = 0. Reason (R): If g is differentiable everywhere, then g(|x|) is never differentiable at x = 0.",
+    "questionText": "Assertion (A): f(x) = |tan x|, −π/2 < x < π/2, is not differentiable at x = 0. Reason (R): If g is differentiable at c, then |g(x)| is never differentiable at c.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1750,14 +1749,14 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] For f = sin|x|, LHD = −1 and RHD = 1 at 0, so Assertion (A) is true. Reason (R) is false: cos|x| = cos x is differentiable at 0. Assertion (A) is true and Reason (R) is false. Correct option: (C)."
+      "[1 mark] At 0: LHD = −1 and RHD = 1, so Assertion (A) is true. Reason (R) is false: g(x) = x² is differentiable at 0 and so is |g(x)| = x². Assertion (A) is true and Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-SQP-2024-25-19",
-    "modelledOn": "C12M-SQP-2024-25-19"
+    "shapedFrom": "C12M-PYQ-2025-65-S-1-20",
+    "modelledOn": "C12M-PYQ-2025-65-S-1-20"
   },
   {
     "id": "C12M-LT-CD-135",
@@ -1782,7 +1781,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
       "[1 mark] Reason (R) is true, and it gives \\(\\frac{dy}{dx} = -\\frac{x}{y}\\), not x/y. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2025-65-S-1-20",
@@ -1799,19 +1798,19 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): y = \\(e^{3x}\\) satisfies \\(\\frac{d^{2}y}{dx^{2}}\\) = 9y. Reason (R): \\(e^{3x}\\) > 0 for every real x.",
+    "questionText": "Assertion (A): y = \\(e^{3x}\\) satisfies \\(\\frac{d^{2}y}{dx^{2}}\\) = 9y. Reason (R): If y = \\(e^{mx}\\), then \\(\\frac{d^{2}y}{dx^{2}} = m^{2}e^{mx}\\).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] y′ = \\(3e^{3x}\\) and y″ = \\(9e^{3x}\\) = 9y, so Assertion (A) is true. Reason (R) is true but plays no part in this. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] Reason (R) is true (y′ = \\(me^{mx}\\), y″ = \\(m^{2}e^{mx}\\)). With m = 3 it gives y″ = \\(9e^{3x}\\) = 9y, which is Assertion (A). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2024-25-19",
@@ -1840,7 +1839,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
       "[1 mark] Both pieces give 3 at x = 2, so Reason (R) is true. But LHD = 1 and RHD = 2, so f is not differentiable at 2 and Assertion (A) is false. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2025-65-S-1-20",
@@ -1857,7 +1856,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): \\(\\frac{d}{dx}\\log(\\sin x)\\) = cot x for 0 < x < π. Reason (R): sin x is continuous on \\(\\mathbf{R}\\).",
+    "questionText": "Assertion (A): \\(\\frac{d}{dx}\\log(1 + e^{x}) = \\frac{e^{x}}{1 + e^{x}}\\) for every real x. Reason (R): 1 + \\(e^{x}\\) > 0 for every real x.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1866,14 +1865,14 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] By the chain rule, \\(\\frac{d}{dx}\\log(\\sin x) = \\frac{\\cos x}{\\sin x}\\) = cot x, so Assertion (A) is true. Reason (R) is true but is not the reason. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] By the chain rule, Assertion (A) is true. Reason (R) is true and makes log(1 + \\(e^{x}\\)) defined for every x, but it does not give the derivative. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-SQP-2024-25-19",
-    "modelledOn": "C12M-SQP-2024-25-19"
+    "shapedFrom": "C12M-PYQ-2025-65-S-1-20",
+    "modelledOn": "C12M-PYQ-2025-65-S-1-20"
   },
   {
     "id": "C12M-LT-CD-139",
@@ -1898,7 +1897,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
       "[1 mark] f′(x) = 2x exists for every x, so Assertion (A) is true. Reason (R) is false: |x| is defined at 0 but not differentiable there. Assertion (A) is true and Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2025-65-S-1-20",

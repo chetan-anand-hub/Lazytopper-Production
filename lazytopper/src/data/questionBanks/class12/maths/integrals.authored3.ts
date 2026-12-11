@@ -1,4 +1,4 @@
-// Class 12 Maths — LazyTopper-authored questions, chapter: Integrals (C12-AUTHORED-3 CALC, 11 Dec 2026).
+// Class 12 Maths — LazyTopper-authored questions, chapter: Integrals (C12-AUTHORED-3 CALC, 11 Dec 2026; round 2 after the examiner reviews).
 // Each row is ORIGINAL (own context, numbers and wording), modelled on the official bank row named in `shapedFrom` / `modelledOn`.
 // Reference books gave question types only; no reference or official question is copied, reworded or renumbered.
 // Internal provenance fields (origin / questionProvenance / shapedFrom / modelledOn) must never be shown to students.
@@ -12,25 +12,25 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-integrals",
-    "subtopic": "Fundamental Theorem of Calculus (without proof); properties and evaluation of definite integrals",
+    "subtopic": "Integration by substitution, partial fractions, by parts",
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Water flows into an empty storage tank at a water-treatment plant. For the first 4 hours, the rate of inflow is r(t) = \\(30te^{-t/2}\\) kilolitres per hour, where t is the time in hours. Based on the above information, answer the following questions: (i) Find \\(\\int e^{-t/2}\\,dt\\). (ii) Using integration by parts, find \\(\\int te^{-t/2}\\,dt\\). (iii)(a) Find the total volume of water that flows into the tank in the first 4 hours.",
-    "answer": "(i) \\(-2e^{-t/2} + C\\) (ii) \\(-2te^{-t/2} - 4e^{-t/2} + C\\) (iii)(a) \\(120 - 360e^{-2}\\) kilolitres ≈ 71.3 kilolitres",
+    "questionText": "Water flows into an empty storage tank at a water-treatment plant. For the first 4 hours, the rate of inflow is r(t) = \\(12t\\sin\\frac{\\pi t}{4}\\) kilolitres per hour, where t is the time in hours. Based on the above information, answer the following questions: (i) Find \\(\\int \\sin\\frac{\\pi t}{4}\\,dt\\). (ii) Using integration by parts, find \\(\\int t\\sin\\frac{\\pi t}{4}\\,dt\\). (iii)(a) Find the total volume of water that flows into the tank in the first 4 hours.",
+    "answer": "(i) \\(-\\frac{4}{\\pi}\\cos\\frac{\\pi t}{4} + C\\) (ii) \\(-\\frac{4t}{\\pi}\\cos\\frac{\\pi t}{4} + \\frac{16}{\\pi^{2}}\\sin\\frac{\\pi t}{4} + C\\) (iii)(a) \\(\\frac{192}{\\pi}\\) kilolitres ≈ 61.1 kilolitres",
     "solutionSteps": [
-      "[1 mark] (i) \\(\\int e^{-t/2}\\,dt = -2e^{-t/2} + C\\).",
-      "[0.5 mark] (ii) Taking t as the first function: \\(\\int te^{-t/2}\\,dt = t(-2e^{-t/2}) - \\int 1 \\cdot (-2e^{-t/2})\\,dt\\).",
-      "[0.5 mark] \\(= -2te^{-t/2} - 4e^{-t/2} + C\\).",
-      "[0.5 mark] (iii)(a) Volume = \\(\\int_{0}^{4} 30te^{-t/2}\\,dt = 30\\Big[-2te^{-t/2} - 4e^{-t/2}\\Big]_{0}^{4}\\).",
-      "[0.5 mark] At t = 4 the bracket is \\(-8e^{-2} - 4e^{-2} = -12e^{-2}\\); at t = 0 it is −4.",
-      "[0.5 mark] Volume = \\(30(4 - 12e^{-2}) = 120 - 360e^{-2}\\).",
-      "[0.5 mark] ≈ 120 − 48.7 = 71.3 kilolitres."
+      "[1 mark] (i) \\(\\int \\sin\\frac{\\pi t}{4}\\,dt = -\\frac{4}{\\pi}\\cos\\frac{\\pi t}{4} + C\\).",
+      "[0.5 mark] (ii) Taking t as the first function: \\(\\int t\\sin\\frac{\\pi t}{4}\\,dt = -\\frac{4t}{\\pi}\\cos\\frac{\\pi t}{4} + \\int \\frac{4}{\\pi}\\cos\\frac{\\pi t}{4}\\,dt\\).",
+      "[0.5 mark] \\(= -\\frac{4t}{\\pi}\\cos\\frac{\\pi t}{4} + \\frac{16}{\\pi^{2}}\\sin\\frac{\\pi t}{4} + C\\).",
+      "[0.5 mark] (iii)(a) Volume = \\(\\int_{0}^{4} 12t\\sin\\frac{\\pi t}{4}\\,dt = 12\\Big[-\\frac{4t}{\\pi}\\cos\\frac{\\pi t}{4} + \\frac{16}{\\pi^{2}}\\sin\\frac{\\pi t}{4}\\Big]_{0}^{4}\\).",
+      "[0.5 mark] At t = 4 the bracket is \\(-\\frac{16}{\\pi}\\cos\\pi + 0 = \\frac{16}{\\pi}\\); at t = 0 it is 0.",
+      "[0.5 mark] Volume = \\(12 \\cdot \\frac{16}{\\pi} = \\frac{192}{\\pi}\\).",
+      "[0.5 mark] ≈ 61.1 kilolitres."
     ],
-    "finalAnswer": "(i) \\(-2e^{-t/2} + C\\) (ii) \\(-2te^{-t/2} - 4e^{-t/2} + C\\) (iii)(a) \\(120 - 360e^{-2}\\) kilolitres ≈ 71.3 kilolitres",
-    "isCompetencyBased": true,
+    "finalAnswer": "(i) \\(-\\frac{4}{\\pi}\\cos\\frac{\\pi t}{4} + C\\) (ii) \\(-\\frac{4t}{\\pi}\\cos\\frac{\\pi t}{4} + \\frac{16}{\\pi^{2}}\\sin\\frac{\\pi t}{4} + C\\) (iii)(a) \\(\\frac{192}{\\pi}\\) kilolitres ≈ 61.1 kilolitres",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-26",
@@ -41,25 +41,25 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-integrals",
-    "subtopic": "Fundamental Theorem of Calculus (without proof); properties and evaluation of definite integrals",
+    "subtopic": "Integration by substitution, partial fractions, by parts",
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Water flows into an empty storage tank at a water-treatment plant. For the first 4 hours, the rate of inflow is r(t) = \\(30te^{-t/2}\\) kilolitres per hour, where t is the time in hours. Based on the above information, answer the following questions: (i) Find \\(\\int e^{-t/2}\\,dt\\). (ii) Using integration by parts, find \\(\\int te^{-t/2}\\,dt\\). (iii)(b) Find the volume of water that flows into the tank between t = 2 and t = 4.",
-    "answer": "(i) \\(-2e^{-t/2} + C\\) (ii) \\(-2te^{-t/2} - 4e^{-t/2} + C\\) (iii)(b) \\(240e^{-1} - 360e^{-2}\\) kilolitres ≈ 39.6 kilolitres",
+    "questionText": "Water flows into an empty storage tank at a water-treatment plant. For the first 4 hours, the rate of inflow is r(t) = \\(12t\\sin\\frac{\\pi t}{4}\\) kilolitres per hour, where t is the time in hours. Based on the above information, answer the following questions: (i) Find \\(\\int \\sin\\frac{\\pi t}{4}\\,dt\\). (ii) Using integration by parts, find \\(\\int t\\sin\\frac{\\pi t}{4}\\,dt\\). (iii)(b) Find the volume of water that flows into the tank in the first 2 hours.",
+    "answer": "(i) \\(-\\frac{4}{\\pi}\\cos\\frac{\\pi t}{4} + C\\) (ii) \\(-\\frac{4t}{\\pi}\\cos\\frac{\\pi t}{4} + \\frac{16}{\\pi^{2}}\\sin\\frac{\\pi t}{4} + C\\) (iii)(b) \\(\\frac{192}{\\pi^{2}}\\) kilolitres ≈ 19.5 kilolitres",
     "solutionSteps": [
-      "[1 mark] (i) \\(\\int e^{-t/2}\\,dt = -2e^{-t/2} + C\\).",
-      "[0.5 mark] (ii) Taking t as the first function: \\(\\int te^{-t/2}\\,dt = t(-2e^{-t/2}) - \\int 1 \\cdot (-2e^{-t/2})\\,dt\\).",
-      "[0.5 mark] \\(= -2te^{-t/2} - 4e^{-t/2} + C\\).",
-      "[0.5 mark] (iii)(b) Volume = \\(\\int_{2}^{4} 30te^{-t/2}\\,dt = 30\\Big[-2te^{-t/2} - 4e^{-t/2}\\Big]_{2}^{4}\\).",
-      "[0.5 mark] At t = 4 the bracket is \\(-12e^{-2}\\); at t = 2 it is \\(-4e^{-1} - 4e^{-1} = -8e^{-1}\\).",
-      "[0.5 mark] Volume = \\(30(8e^{-1} - 12e^{-2}) = 240e^{-1} - 360e^{-2}\\).",
-      "[0.5 mark] ≈ 88.3 − 48.7 = 39.6 kilolitres."
+      "[1 mark] (i) \\(\\int \\sin\\frac{\\pi t}{4}\\,dt = -\\frac{4}{\\pi}\\cos\\frac{\\pi t}{4} + C\\).",
+      "[0.5 mark] (ii) Taking t as the first function: \\(\\int t\\sin\\frac{\\pi t}{4}\\,dt = -\\frac{4t}{\\pi}\\cos\\frac{\\pi t}{4} + \\int \\frac{4}{\\pi}\\cos\\frac{\\pi t}{4}\\,dt\\).",
+      "[0.5 mark] \\(= -\\frac{4t}{\\pi}\\cos\\frac{\\pi t}{4} + \\frac{16}{\\pi^{2}}\\sin\\frac{\\pi t}{4} + C\\).",
+      "[0.5 mark] (iii)(b) Volume = \\(12\\Big[-\\frac{4t}{\\pi}\\cos\\frac{\\pi t}{4} + \\frac{16}{\\pi^{2}}\\sin\\frac{\\pi t}{4}\\Big]_{0}^{2}\\).",
+      "[0.5 mark] At t = 2: cos(π/2) = 0 and sin(π/2) = 1, so the bracket is \\(\\frac{16}{\\pi^{2}}\\); at t = 0 it is 0.",
+      "[0.5 mark] Volume = \\(\\frac{192}{\\pi^{2}}\\).",
+      "[0.5 mark] ≈ 19.5 kilolitres."
     ],
-    "finalAnswer": "(i) \\(-2e^{-t/2} + C\\) (ii) \\(-2te^{-t/2} - 4e^{-t/2} + C\\) (iii)(b) \\(240e^{-1} - 360e^{-2}\\) kilolitres ≈ 39.6 kilolitres",
-    "isCompetencyBased": true,
+    "finalAnswer": "(i) \\(-\\frac{4}{\\pi}\\cos\\frac{\\pi t}{4} + C\\) (ii) \\(-\\frac{4t}{\\pi}\\cos\\frac{\\pi t}{4} + \\frac{16}{\\pi^{2}}\\sin\\frac{\\pi t}{4} + C\\) (iii)(b) \\(\\frac{192}{\\pi^{2}}\\) kilolitres ≈ 19.5 kilolitres",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSECB-V1-8-1",
@@ -87,7 +87,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
       "[0.5 mark] ≈ 8 × 0.693 − 3 ≈ 2.55 m."
     ],
     "finalAnswer": "(i) \\(\\int_{0}^{3} \\log(t + 1)\\,dt\\) (ii) (t + 1) log(t + 1) − t + C (iii)(a) 8 log 2 − 3 m ≈ 2.55 m",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-26",
@@ -115,7 +115,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
       "[0.5 mark] ≈ 6 × 0.693 − 2 ≈ 2.16 m."
     ],
     "finalAnswer": "(i) \\(\\int_{0}^{3} \\log(t + 1)\\,dt\\) (ii) (t + 1) log(t + 1) − t + C (iii)(b) 6 log 2 − 2 m ≈ 2.16 m",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSECB-V1-8-1",
@@ -126,7 +126,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-integrals",
-    "subtopic": "Fundamental Theorem of Calculus (without proof); properties and evaluation of definite integrals",
+    "subtopic": "Integration by substitution, partial fractions, by parts",
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
@@ -154,7 +154,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-integrals",
-    "subtopic": "Fundamental Theorem of Calculus (without proof); properties and evaluation of definite integrals",
+    "subtopic": "Integration by substitution, partial fractions, by parts",
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
@@ -200,7 +200,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
       "[0.5 mark] 72/π = 2 × 36/π, so the energy from 10 am to 2 pm is twice the energy from 6 am to 10 am."
     ],
     "finalAnswer": "(i) \\(-\\frac{72}{\\pi}\\cos\\frac{\\pi t}{12} + C\\) (ii) 144/π kWh ≈ 45.8 kWh (iii)(a) 72/π kWh = 2 × 36/π kWh, as shown",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-26",
@@ -215,7 +215,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "A rooftop solar panel on a school in Jaipur produces electrical power P(t) = 6 sin(πt/12) kilowatts, where t is the time in hours after 6 am, 0 ≤ t ≤ 12. The energy produced (in kilowatt-hours) over a time interval is the definite integral of P over that interval. Based on the above information, answer the following questions: (i) Find \\(\\int 6\\sin\\frac{\\pi t}{12}\\,dt\\). (ii) Find the energy produced from 6 am to 6 pm. (iii)(b) At what time of the morning has the panel produced one quarter of the day's energy?",
     "answer": "(i) \\(-\\frac{72}{\\pi}\\cos\\frac{\\pi t}{12} + C\\) (ii) 144/π kWh ≈ 45.8 kWh (iii)(b) T = 4, i.e. at 10 am",
@@ -257,7 +257,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
       "[0.5 mark] ≈ 30000 × 0.6931 ≈ 20 794 downloads."
     ],
     "finalAnswer": "(i) \\(\\frac{1}{2}\\left(\\frac{1}{t + 1} - \\frac{1}{t + 3}\\right)\\) (ii) \\(30000\\log\\frac{t + 1}{t + 3} + C\\) (iii)(a) 30000 log 2 ≈ 20 794 downloads",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-26",
@@ -285,7 +285,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
       "[0.5 mark] ≈ 30000 × 0.1823 ≈ 5470 downloads."
     ],
     "finalAnswer": "(i) \\(\\frac{1}{2}\\left(\\frac{1}{t + 1} - \\frac{1}{t + 3}\\right)\\) (ii) \\(30000\\log\\frac{t + 1}{t + 3} + C\\) (iii)(b) 30000 log(6/5) ≈ 5470 downloads",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSECB-V1-8-1",
@@ -313,7 +313,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
       "[0.5 mark] ≈ 78.54 − 46.36 ≈ 32.2 m³."
     ],
     "finalAnswer": "(i) (t + 2)² + 4² (ii) \\(100\\tan^{-1}\\frac{t + 2}{4} + C\\) (iii)(a) 25π − 100 tan⁻¹(1/2) m³ ≈ 32.2 m³",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-26",
@@ -328,21 +328,20 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "During a storm, rainwater runs into a village pond at the rate of r(t) = \\(\\frac{400}{t^{2} + 4t + 20}\\) cubic metres per hour, where t is the time in hours after the storm starts. Based on the above information, answer the following questions: (i) Write t² + 4t + 20 in the form (t + p)² + q². (ii) Find \\(\\int r(t)\\,dt\\). (iii)(b) Show that the same volume of water runs into the pond in the first 2 hours as in the next 4 hours.",
-    "answer": "(i) (t + 2)² + 4² (ii) \\(100\\tan^{-1}\\frac{t + 2}{4} + C\\) (iii)(b) both volumes equal 100 tan⁻¹(1/3) m³",
+    "questionText": "During a storm, rainwater runs into a village pond at the rate of r(t) = \\(\\frac{400}{t^{2} + 4t + 20}\\) cubic metres per hour, where t is the time in hours after the storm starts. Based on the above information, answer the following questions: (i) Write t² + 4t + 20 in the form (t + p)² + q². (ii) Find \\(\\int r(t)\\,dt\\). (iii)(b) Find the volume of water that runs into the pond from t = 2 to t = 6.",
+    "answer": "(i) (t + 2)² + 4² (ii) \\(100\\tan^{-1}\\frac{t + 2}{4} + C\\) (iii)(b) 100 tan⁻¹2 − 25π m³ ≈ 32.2 m³",
     "solutionSteps": [
       "[1 mark] (i) t² + 4t + 20 = (t + 2)² + 16 = (t + 2)² + 4².",
       "[0.5 mark] (ii) \\(\\int \\frac{400}{(t + 2)^{2} + 4^{2}}\\,dt = 400 \\cdot \\frac{1}{4}\\tan^{-1}\\frac{t + 2}{4} + C\\)",
       "[0.5 mark] \\(= 100\\tan^{-1}\\frac{t + 2}{4} + C\\).",
-      "[0.5 mark] (iii)(b) First 2 hours: V₁ = 100[tan⁻¹1 − tan⁻¹(1/2)]. Next 4 hours (2 ≤ t ≤ 6): V₂ = 100[tan⁻¹2 − tan⁻¹1].",
-      "[0.5 mark] Using tan⁻¹a − tan⁻¹b = tan⁻¹((a − b)/(1 + ab)) for ab > −1:",
-      "[0.5 mark] V₁ = 100 tan⁻¹((1 − 1/2)/(1 + 1/2)) = 100 tan⁻¹(1/3) and V₂ = 100 tan⁻¹((2 − 1)/(1 + 2)) = 100 tan⁻¹(1/3).",
-      "[0.5 mark] So V₁ = V₂: the same volume runs in during both periods."
+      "[1 mark] (iii)(b) Volume = \\(100\\Big[\\tan^{-1}\\frac{t + 2}{4}\\Big]_{2}^{6}\\) = 100(tan⁻¹2 − tan⁻¹1).",
+      "[0.5 mark] tan⁻¹1 = π/4, so volume = 100 tan⁻¹2 − 25π.",
+      "[0.5 mark] ≈ 110.71 − 78.54 ≈ 32.2 m³."
     ],
-    "finalAnswer": "(i) (t + 2)² + 4² (ii) \\(100\\tan^{-1}\\frac{t + 2}{4} + C\\) (iii)(b) both volumes equal 100 tan⁻¹(1/3) m³",
-    "isCompetencyBased": true,
+    "finalAnswer": "(i) (t + 2)² + 4² (ii) \\(100\\tan^{-1}\\frac{t + 2}{4} + C\\) (iii)(b) 100 tan⁻¹2 − 25π m³ ≈ 32.2 m³",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSECB-V1-8-1",
@@ -368,7 +367,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] = 60(5 − 4) = 60 m²."
     ],
     "finalAnswer": "(i) \\(\\int \\frac{30}{\\sqrt{u}}\\,du\\) (ii) \\(60\\sqrt{t^{2} + 16} + C\\) (iii)(a) 60 m²",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-26",
@@ -424,7 +423,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
       "[0.5 mark] ≈ 16 × 0.693 − 6 ≈ 5.09 mg."
     ],
     "finalAnswer": "(i) \\(\\frac{1}{t + 1} - \\frac{1}{(t + 1)^{2}}\\) (ii) \\(8\\left[\\log(t + 1) + \\frac{1}{t + 1}\\right] + C\\) (iii)(a) 16 log 2 − 6 mg ≈ 5.09 mg",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-26",
@@ -469,17 +468,19 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Case-Based",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A cylindrical storage tank is 2 m deep. At t = 0 it holds water to a depth of 0.5 m, and a pump starts filling it. The water level then rises at the rate of \\(\\frac{3t^{2}}{t^{3} + 8}\\) metres per hour, where t is the time in hours. Based on the above information, answer the following questions: (i) Find \\(\\int \\frac{3t^{2}}{t^{3} + 8}\\,dt\\). (ii) Find the rise in the water level in the first 2 hours. (iii)(a) Find the rise in the water level from t = 2 to t = 4.",
-    "answer": "(i) log(t³ + 8) + C (ii) log 2 m ≈ 0.69 m (iii)(a) log(9/2) m ≈ 1.50 m",
+    "questionText": "A cylindrical storage tank is 2 m deep. At t = 0 it holds water to a depth of 0.5 m, and a pump starts filling it. The water level then rises at the rate of \\(\\frac{3t^{2}}{t^{3} + 8}\\) metres per hour, where t is the time in hours. Based on the above information, answer the following questions: (i) Find \\(\\int \\frac{3t^{2}}{t^{3} + 8}\\,dt\\). (ii) Find the rise in the water level in the first 2 hours. (iii)(a) Find the time at which the depth of water in the tank reaches 1.5 m.",
+    "answer": "(i) log(t³ + 8) + C (ii) log 2 m ≈ 0.69 m (iii)(a) T = \\(2(e - 1)^{1/3}\\) hours ≈ 2.40 hours",
     "solutionSteps": [
       "[1 mark] (i) Put t³ + 8 = u, so 3t² dt = du: \\(\\int \\frac{du}{u} = \\log(t^{3} + 8) + C\\) (t ≥ 0).",
       "[0.5 mark] (ii) Rise = \\(\\Big[\\log(t^{3} + 8)\\Big]_{0}^{2}\\) = log 16 − log 8",
       "[0.5 mark] = log 2 ≈ 0.69 m.",
-      "[1 mark] (iii)(a) Rise = \\(\\Big[\\log(t^{3} + 8)\\Big]_{2}^{4}\\) = log 72 − log 16.",
-      "[1 mark] = log(9/2) ≈ 1.50 m."
+      "[0.5 mark] (iii)(a) Depth at time T = 0.5 + \\(\\Big[\\log(t^{3} + 8)\\Big]_{0}^{T}\\) = 0.5 + log((T³ + 8)/8) = 1.5.",
+      "[0.5 mark] So (T³ + 8)/8 = e, i.e. T³ + 8 = 8e.",
+      "[0.5 mark] T³ = 8(e − 1).",
+      "[0.5 mark] T = \\(2(e - 1)^{1/3}\\) ≈ 2.40 hours."
     ],
-    "finalAnswer": "(i) log(t³ + 8) + C (ii) log 2 m ≈ 0.69 m (iii)(a) log(9/2) m ≈ 1.50 m",
-    "isCompetencyBased": true,
+    "finalAnswer": "(i) log(t³ + 8) + C (ii) log 2 m ≈ 0.69 m (iii)(a) T = \\(2(e - 1)^{1/3}\\) hours ≈ 2.40 hours",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-26",
@@ -524,16 +525,16 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Evaluate: \\(\\int_{0}^{\\pi} x\\sin^{3}x\\cos^{2}x\\,dx\\)",
-    "answer": "2π/15",
+    "questionText": "Evaluate: \\(\\int_{0}^{\\pi} x\\sin^{3}x\\cos^{4}x\\,dx\\)",
+    "answer": "2π/35",
     "solutionSteps": [
-      "[1 mark] Let I = \\(\\int_{0}^{\\pi} x\\sin^{3}x\\cos^{2}x\\,dx\\). Using \\(\\int_{0}^{a} f(x)\\,dx = \\int_{0}^{a} f(a - x)\\,dx\\), with sin(π − x) = sin x and cos²(π − x) = cos²x: I = \\(\\int_{0}^{\\pi} (\\pi - x)\\sin^{3}x\\cos^{2}x\\,dx\\).",
-      "[1 mark] Adding the two forms: 2I = \\(\\pi\\int_{0}^{\\pi} \\sin^{3}x\\cos^{2}x\\,dx = \\pi\\int_{0}^{\\pi} (1 - \\cos^{2}x)\\cos^{2}x\\sin x\\,dx\\).",
-      "[1 mark] Put cos x = t, so −sin x dx = dt; x = 0 gives t = 1 and x = π gives t = −1: 2I = \\(-\\pi\\int_{1}^{-1} (t^{2} - t^{4})\\,dt = \\pi\\int_{-1}^{1} (t^{2} - t^{4})\\,dt\\).",
-      "[1 mark] \\(= \\pi\\Big[\\frac{t^{3}}{3} - \\frac{t^{5}}{5}\\Big]_{-1}^{1} = \\pi \\cdot 2\\left(\\frac{1}{3} - \\frac{1}{5}\\right) = \\frac{4\\pi}{15}\\).",
-      "[1 mark] So I = 2π/15."
+      "[1 mark] Let I = \\(\\int_{0}^{\\pi} x\\sin^{3}x\\cos^{4}x\\,dx\\). Using \\(\\int_{0}^{a} f(x)\\,dx = \\int_{0}^{a} f(a - x)\\,dx\\), with sin(π − x) = sin x and cos⁴(π − x) = cos⁴x: I = \\(\\int_{0}^{\\pi} (\\pi - x)\\sin^{3}x\\cos^{4}x\\,dx\\).",
+      "[1 mark] Adding the two forms: 2I = \\(\\pi\\int_{0}^{\\pi} \\sin^{3}x\\cos^{4}x\\,dx = \\pi\\int_{0}^{\\pi} (1 - \\cos^{2}x)\\cos^{4}x\\sin x\\,dx\\).",
+      "[1 mark] Put cos x = t, so −sin x dx = dt; x = 0 gives t = 1 and x = π gives t = −1: 2I = \\(\\pi\\int_{-1}^{1} (t^{4} - t^{6})\\,dt\\).",
+      "[1 mark] \\(= \\pi\\Big[\\frac{t^{5}}{5} - \\frac{t^{7}}{7}\\Big]_{-1}^{1} = \\pi \\cdot 2\\left(\\frac{1}{5} - \\frac{1}{7}\\right) = \\frac{4\\pi}{35}\\).",
+      "[1 mark] So I = 2π/35."
     ],
-    "finalAnswer": "2π/15",
+    "finalAnswer": "2π/35",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -604,16 +605,16 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "section": "B",
     "marks": 2,
     "format": "VSA",
-    "difficulty": "Medium",
+    "difficulty": "Easy",
     "bloomSkill": "Evaluating",
-    "questionText": "Meera evaluates \\(\\int x\\cos 3x\\,dx\\) as follows. Step 1: take u = x and dv = cos 3x dx, so du = dx and v = (sin 3x)/3. Step 2: \\(\\int x\\cos 3x\\,dx = \\frac{x\\sin 3x}{3} - \\int \\frac{\\sin 3x}{3}\\,dx\\). Step 3: \\(= \\frac{x\\sin 3x}{3} - \\frac{\\cos 3x}{9} + C\\). She made an error in one of the steps. In which step did she go wrong? Write the correct result.",
-    "answer": "Step 3; the correct result is \\(\\frac{x\\sin 3x}{3} + \\frac{\\cos 3x}{9} + C\\)",
+    "questionText": "Meera evaluates \\(\\int (2x + 1)\\cos 3x\\,dx\\) as follows. Step 1: take u = 2x + 1 and dv = cos 3x dx, so du = 2 dx and v = (sin 3x)/3. Step 2: \\(\\int (2x + 1)\\cos 3x\\,dx = \\frac{(2x + 1)\\sin 3x}{3} - \\int \\frac{2}{3}\\sin 3x\\,dx\\). Step 3: \\(= \\frac{(2x + 1)\\sin 3x}{3} - \\frac{2\\cos 3x}{9} + C\\). She made an error in one of the steps. In which step did she go wrong? Write the correct result.",
+    "answer": "Step 3; the correct result is \\(\\frac{(2x + 1)\\sin 3x}{3} + \\frac{2\\cos 3x}{9} + C\\)",
     "solutionSteps": [
-      "[1 mark] The error is in Step 3: \\(\\int \\frac{\\sin 3x}{3}\\,dx = -\\frac{\\cos 3x}{9}\\), so subtracting it gives \\(+\\frac{\\cos 3x}{9}\\).",
-      "[1 mark] Correct result: \\(\\frac{x\\sin 3x}{3} + \\frac{\\cos 3x}{9} + C\\)."
+      "[1 mark] The error is in Step 3: \\(\\int \\frac{2}{3}\\sin 3x\\,dx = -\\frac{2\\cos 3x}{9}\\), so subtracting it gives \\(+\\frac{2\\cos 3x}{9}\\).",
+      "[1 mark] Correct result: \\(\\frac{(2x + 1)\\sin 3x}{3} + \\frac{2\\cos 3x}{9} + C\\)."
     ],
-    "finalAnswer": "Step 3; the correct result is \\(\\frac{x\\sin 3x}{3} + \\frac{\\cos 3x}{9} + C\\)",
-    "isCompetencyBased": true,
+    "finalAnswer": "Step 3; the correct result is \\(\\frac{(2x + 1)\\sin 3x}{3} + \\frac{2\\cos 3x}{9} + C\\)",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSECB-V1-7-9",
@@ -630,14 +631,14 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "Kabir evaluates \\(\\int \\frac{dx}{x^{2} - 9}\\) as follows. Step 1: \\(\\frac{1}{x^{2} - 9} = \\frac{1}{6}\\left(\\frac{1}{x - 3} - \\frac{1}{x + 3}\\right)\\). Step 2: \\(\\int \\frac{dx}{x^{2} - 9} = \\frac{1}{6}\\left(\\log|x - 3| - \\log|x + 3|\\right) + C\\). Step 3: \\(= \\frac{1}{6}\\log\\left|\\frac{x + 3}{x - 3}\\right| + C\\). He made an error in one of the steps. In which step did he go wrong? Write the correct result.",
-    "answer": "Step 3; the correct result is \\(\\frac{1}{6}\\log\\left|\\frac{x - 3}{x + 3}\\right| + C\\)",
+    "questionText": "Kabir evaluates \\(\\int \\frac{dx}{x^{2} - 2x - 8}\\) as follows. Step 1: \\(\\frac{1}{(x - 4)(x + 2)} = \\frac{1}{2}\\left(\\frac{1}{x - 4} - \\frac{1}{x + 2}\\right)\\). Step 2: \\(\\int \\frac{dx}{x^{2} - 2x - 8} = \\frac{1}{2}\\left(\\log|x - 4| - \\log|x + 2|\\right) + C\\). Step 3: \\(= \\frac{1}{2}\\log\\left|\\frac{x - 4}{x + 2}\\right| + C\\). He made an error in one of the steps. In which step did he go wrong? Write the correct result.",
+    "answer": "Step 1; the correct result is \\(\\frac{1}{6}\\log\\left|\\frac{x - 4}{x + 2}\\right| + C\\)",
     "solutionSteps": [
-      "[1 mark] The error is in Step 3: log|x − 3| − log|x + 3| = log|(x − 3)/(x + 3)|, not log|(x + 3)/(x − 3)|.",
-      "[1 mark] Correct result: \\(\\frac{1}{6}\\log\\left|\\frac{x - 3}{x + 3}\\right| + C\\)."
+      "[1 mark] The error is in Step 1: \\(\\frac{1}{x - 4} - \\frac{1}{x + 2} = \\frac{6}{(x - 4)(x + 2)}\\), so the coefficient must be 1/6, not 1/2.",
+      "[1 mark] Correct result: \\(\\frac{1}{6}\\log\\left|\\frac{x - 4}{x + 2}\\right| + C\\)."
     ],
-    "finalAnswer": "Step 3; the correct result is \\(\\frac{1}{6}\\log\\left|\\frac{x - 3}{x + 3}\\right| + C\\)",
-    "isCompetencyBased": true,
+    "finalAnswer": "Step 1; the correct result is \\(\\frac{1}{6}\\log\\left|\\frac{x - 4}{x + 2}\\right| + C\\)",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSECB-V1-7-9",
@@ -654,14 +655,14 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "Anu evaluates \\(\\int_{0}^{2} xe^{x^{2}}\\,dx\\) as follows. Step 1: put x² = t, so 2x dx = dt. Step 2: the integral becomes \\(\\frac{1}{2}\\int_{0}^{2} e^{t}\\,dt\\). Step 3: \\(= \\frac{1}{2}\\Big[e^{t}\\Big]_{0}^{2} = \\frac{1}{2}(e^{2} - 1)\\). She made an error in one of the steps. In which step did she go wrong? Find the correct value.",
-    "answer": "Step 2 (limits not changed); the correct value is \\(\\frac{1}{2}(e^{4} - 1)\\)",
+    "questionText": "Anu evaluates \\(\\int_{1}^{2} \\frac{x^{2}}{x^{3} + 1}\\,dx\\) as follows. Step 1: put x³ + 1 = t, so 3x² dx = dt. Step 2: the integral becomes \\(\\frac{1}{3}\\int_{1}^{2} \\frac{dt}{t}\\). Step 3: \\(= \\frac{1}{3}\\Big[\\log t\\Big]_{1}^{2} = \\frac{1}{3}\\log 2\\). She made an error in one of the steps. In which step did she go wrong? Find the correct value.",
+    "answer": "Step 2 (limits not changed); the correct value is \\(\\frac{1}{3}\\log\\frac{9}{2}\\)",
     "solutionSteps": [
-      "[1 mark] The error is in Step 2: the limits were not changed. x = 0 gives t = 0 and x = 2 gives t = 4, so the integral is \\(\\frac{1}{2}\\int_{0}^{4} e^{t}\\,dt\\).",
-      "[1 mark] Correct value: \\(\\frac{1}{2}(e^{4} - 1)\\)."
+      "[1 mark] The error is in Step 2: the limits were not changed. x = 1 gives t = 2 and x = 2 gives t = 9.",
+      "[1 mark] Correct value: \\(\\frac{1}{3}\\int_{2}^{9} \\frac{dt}{t} = \\frac{1}{3}\\log\\frac{9}{2}\\)."
     ],
-    "finalAnswer": "Step 2 (limits not changed); the correct value is \\(\\frac{1}{2}(e^{4} - 1)\\)",
-    "isCompetencyBased": true,
+    "finalAnswer": "Step 2 (limits not changed); the correct value is \\(\\frac{1}{3}\\log\\frac{9}{2}\\)",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSECB-V1-7-9",
@@ -678,14 +679,14 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "Rohit evaluates \\(\\int x^{2}\\log x\\,dx\\), x > 0, as follows. Step 1: take log x as the first function and x² as the second. Step 2: \\(\\int x^{2}\\log x\\,dx = \\frac{x^{3}}{3}\\log x - \\int \\frac{x^{3}}{3} \\cdot \\frac{1}{x}\\,dx\\). Step 3: \\(= \\frac{x^{3}}{3}\\log x - \\frac{x^{3}}{3} + C\\). He made an error in one of the steps. In which step did he go wrong? Write the correct result.",
-    "answer": "Step 3; the correct result is \\(\\frac{x^{3}}{3}\\log x - \\frac{x^{3}}{9} + C\\)",
+    "questionText": "Rohit evaluates \\(\\int \\sqrt{x}\\log x\\,dx\\), x > 0, as follows. Step 1: take log x as the first function and √x as the second. Step 2: \\(\\int \\sqrt{x}\\log x\\,dx = \\frac{2}{3}x^{3/2}\\log x - \\int \\frac{2}{3}x^{3/2} \\cdot \\frac{1}{x}\\,dx\\). Step 3: \\(= \\frac{2}{3}x^{3/2}\\log x - \\frac{2}{3}x^{3/2} + C\\). He made an error in one of the steps. In which step did he go wrong? Write the correct result.",
+    "answer": "Step 3; the correct result is \\(\\frac{2}{3}x^{3/2}\\log x - \\frac{4}{9}x^{3/2} + C\\)",
     "solutionSteps": [
-      "[1 mark] The error is in Step 3: \\(\\int \\frac{x^{3}}{3} \\cdot \\frac{1}{x}\\,dx = \\int \\frac{x^{2}}{3}\\,dx = \\frac{x^{3}}{9}\\), not x³/3.",
-      "[1 mark] Correct result: \\(\\frac{x^{3}}{3}\\log x - \\frac{x^{3}}{9} + C\\)."
+      "[1 mark] The error is in Step 3: \\(\\int \\frac{2}{3}x^{1/2}\\,dx = \\frac{2}{3} \\cdot \\frac{2}{3}x^{3/2} = \\frac{4}{9}x^{3/2}\\).",
+      "[1 mark] Correct result: \\(\\frac{2}{3}x^{3/2}\\log x - \\frac{4}{9}x^{3/2} + C\\)."
     ],
-    "finalAnswer": "Step 3; the correct result is \\(\\frac{x^{3}}{3}\\log x - \\frac{x^{3}}{9} + C\\)",
-    "isCompetencyBased": true,
+    "finalAnswer": "Step 3; the correct result is \\(\\frac{2}{3}x^{3/2}\\log x - \\frac{4}{9}x^{3/2} + C\\)",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSECB-V1-7-9",
@@ -754,15 +755,15 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Find: \\(\\int \\frac{dx}{\\sin^{2}x + 4\\sin x\\cos x + 5\\cos^{2}x}\\)",
-    "answer": "tan⁻¹(tan x + 2) + C",
+    "questionText": "Find: \\(\\int \\frac{dx}{2\\sin^{2}x + 2\\sin x\\cos x + \\cos^{2}x}\\)",
+    "answer": "tan⁻¹(2 tan x + 1) + C",
     "solutionSteps": [
-      "[1 mark] Dividing the numerator and denominator by cos²x: I = \\(\\int \\frac{\\sec^{2}x}{\\tan^{2}x + 4\\tan x + 5}\\,dx\\).",
-      "[1 mark] Put tan x = t, sec²x dx = dt: I = \\(\\int \\frac{dt}{t^{2} + 4t + 5} = \\int \\frac{dt}{(t + 2)^{2} + 1}\\).",
-      "[0.5 mark] = tan⁻¹(t + 2) + C",
-      "[0.5 mark] = tan⁻¹(tan x + 2) + C."
+      "[1 mark] Dividing numerator and denominator by cos²x: \\(\\int \\frac{\\sec^{2}x}{2\\tan^{2}x + 2\\tan x + 1}\\,dx\\).",
+      "[1 mark] Put tan x = t, sec²x dx = dt: \\(\\int \\frac{dt}{2t^{2} + 2t + 1} = \\frac{1}{2}\\int \\frac{dt}{\\left(t + \\frac{1}{2}\\right)^{2} + \\frac{1}{4}}\\).",
+      "[0.5 mark] \\(= \\frac{1}{2} \\cdot 2\\tan^{-1}\\frac{t + \\frac{1}{2}}{\\frac{1}{2}} = \\tan^{-1}(2t + 1)\\).",
+      "[0.5 mark] = tan⁻¹(2 tan x + 1) + C."
     ],
-    "finalAnswer": "tan⁻¹(tan x + 2) + C",
+    "finalAnswer": "tan⁻¹(2 tan x + 1) + C",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -858,16 +859,16 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "The value of \\(\\int_{-\\pi/4}^{\\pi/4} (\\tan x + 3)\\,dx\\) is:",
     "options": [
-      "3π/2",
       "3π/4",
       "0",
-      "3π/2 + 2"
+      "3π/2 + 2",
+      "3π/2"
     ],
     "answer": "3π/2",
     "solutionSteps": [
-      "[1 mark] tan x is odd, so \\(\\int_{-\\pi/4}^{\\pi/4} \\tan x\\,dx = 0\\), and \\(\\int_{-\\pi/4}^{\\pi/4} 3\\,dx = 3 \\cdot \\frac{\\pi}{2} = \\frac{3\\pi}{2}\\). Correct option: (A)."
+      "[1 mark] tan x is odd, so \\(\\int_{-\\pi/4}^{\\pi/4} \\tan x\\,dx = 0\\), and \\(\\int_{-\\pi/4}^{\\pi/4} 3\\,dx = 3 \\cdot \\frac{\\pi}{2} = \\frac{3\\pi}{2}\\). Correct option: (D)."
     ],
-    "finalAnswer": "(A) 3π/2",
+    "finalAnswer": "(D) 3π/2",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -887,16 +888,16 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "Which of the following integrals is equal to 0?",
     "options": [
-      "\\(\\int_{-1}^{1} e^{x}\\,dx\\)",
       "\\(\\int_{-1}^{1} x^{2}\\sin x\\,dx\\)",
       "\\(\\int_{-1}^{1} x\\sin x\\,dx\\)",
-      "\\(\\int_{-1}^{1} \\cos x\\,dx\\)"
+      "\\(\\int_{-1}^{1} \\cos x\\,dx\\)",
+      "\\(\\int_{-1}^{1} e^{x}\\,dx\\)"
     ],
     "answer": "\\(\\int_{-1}^{1} x^{2}\\sin x\\,dx\\)",
     "solutionSteps": [
-      "[1 mark] x² sin x is odd (f(−x) = −f(x)), so its integral over [−1, 1] is 0. x sin x and cos x are even and positive near 0, and \\(e^{x}\\) > 0, so the other three are not 0. Correct option: (B)."
+      "[1 mark] x² sin x is odd (f(−x) = −f(x)), so its integral over [−1, 1] is 0. x sin x and cos x are even and positive near 0, and \\(e^{x}\\) > 0, so the other three are not 0. Correct option: (A)."
     ],
-    "finalAnswer": "(B) \\(\\int_{-1}^{1} x^{2}\\sin x\\,dx\\)",
+    "finalAnswer": "(A) \\(\\int_{-1}^{1} x^{2}\\sin x\\,dx\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -914,18 +915,18 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The value of \\(\\int_{-2}^{2} (x|x| + 3)\\,dx\\) is:",
+    "questionText": "The value of \\(\\int_{-1}^{1} (x^{3}|x| + 2)\\,dx\\) is:",
     "options": [
-      "28/3",
-      "52/3",
-      "12",
-      "6"
+      "0",
+      "2",
+      "4",
+      "4 + 2/5"
     ],
-    "answer": "12",
+    "answer": "4",
     "solutionSteps": [
-      "[1 mark] x|x| is odd (for x < 0 it is −x², for x > 0 it is x²), so its integral over [−2, 2] is 0. Hence the value is \\(\\int_{-2}^{2} 3\\,dx = 12\\). Correct option: (C)."
+      "[1 mark] x³|x| is odd (f(−x) = −f(x)), so its integral over [−1, 1] is 0. The value is \\(\\int_{-1}^{1} 2\\,dx\\) = 4. Correct option: (C)."
     ],
-    "finalAnswer": "(C) 12",
+    "finalAnswer": "(C) 4",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -943,18 +944,18 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The value of \\(\\int_{-\\pi/4}^{\\pi/4} (x^{3} + 1)\\sec^{2}x\\,dx\\) is:",
+    "questionText": "The value of \\(\\int_{-\\pi/3}^{\\pi/3} (x^{3} + 2)\\sec^{2}x\\,dx\\) is:",
     "options": [
       "0",
-      "1",
-      "π/2",
-      "2"
+      "4√3",
+      "2√3",
+      "√3"
     ],
-    "answer": "2",
+    "answer": "4√3",
     "solutionSteps": [
-      "[1 mark] x³ sec²x is odd (x³ is odd, sec²x is even), so its integral is 0. sec²x is even, so the value is \\(2\\int_{0}^{\\pi/4} \\sec^{2}x\\,dx = 2\\Big[\\tan x\\Big]_{0}^{\\pi/4}\\) = 2. Correct option: (D)."
+      "[1 mark] x³sec²x is odd, so its integral is 0. The value is \\(2\\int_{-\\pi/3}^{\\pi/3} \\sec^{2}x\\,dx = 2\\Big[\\tan x\\Big]_{-\\pi/3}^{\\pi/3}\\) = 2 × 2√3 = 4√3. Correct option: (B)."
     ],
-    "finalAnswer": "(D) 2",
+    "finalAnswer": "(B) 4√3",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -972,7 +973,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): \\(\\int_{-1}^{1} \\log\\frac{3 - x}{3 + x}\\,dx = 0\\). Reason (R): If f is continuous and odd on [−a, a], then \\(\\int_{-a}^{a} f(x)\\,dx = 0\\).",
+    "questionText": "Assertion (A): \\(\\int_{-2}^{2} x\\log(1 + x^{2})\\,dx = 0\\). Reason (R): If f is continuous and odd on [−a, a], then \\(\\int_{-a}^{a} f(x)\\,dx = 0\\).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -981,10 +982,10 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] f(x) = log((3 − x)/(3 + x)) is continuous on [−1, 1] and f(−x) = log((3 + x)/(3 − x)) = −f(x), so f is odd. Reason (R) is a true property, and applying it gives Assertion (A). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] f(x) = x log(1 + x²) satisfies f(−x) = −x log(1 + x²) = −f(x), so f is odd and continuous on [−2, 2]. Reason (R) is true and gives Assertion (A). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-3-1-11",
@@ -999,9 +1000,9 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): \\(\\int_{0}^{\\pi} \\sin^{3}x\\,dx = 0\\). Reason (R): sin³x is an odd function.",
+    "questionText": "Assertion (A): \\(\\int_{0}^{\\pi} \\sin x\\cos^{4}x\\,dx = 0\\). Reason (R): sin x cos⁴x is an odd function.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1010,10 +1011,10 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Reason (R) is true: sin³(−x) = −sin³x. But the interval [0, π] is not of the form [−a, a], and sin³x > 0 on (0, π), so \\(\\int_{0}^{\\pi} \\sin^{3}x\\,dx = \\int_{-1}^{1} (1 - t^{2})\\,dt\\) (t = cos x) = 4/3 ≠ 0. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
+      "[1 mark] Reason (R) is true. But [0, π] is not symmetric about 0: putting cos x = t, \\(\\int_{0}^{\\pi} \\sin x\\cos^{4}x\\,dx = \\int_{-1}^{1} t^{4}\\,dt = \\frac{2}{5}\\) ≠ 0. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-9",
@@ -1030,18 +1031,18 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Water is pumped into a tank at the rate of r(t) = 3t² + 2 litres per minute, where t is the time in minutes. The volume of water pumped in from t = 1 to t = 3 is:",
+    "questionText": "Water is pumped into a tank at the rate of (3t² + 2) litres per minute while it leaks out at a steady 6 litres per minute, where t is the time in minutes. The net change in the volume of water from t = 1 to t = 3 is:",
     "options": [
-      "30 litres",
       "26 litres",
-      "28 litres",
-      "34 litres"
+      "30 litres",
+      "12 litres",
+      "18 litres"
     ],
-    "answer": "30 litres",
+    "answer": "18 litres",
     "solutionSteps": [
-      "[1 mark] Volume = \\(\\int_{1}^{3} (3t^{2} + 2)\\,dt = \\Big[t^{3} + 2t\\Big]_{1}^{3}\\) = 33 − 3 = 30 litres. Correct option: (A)."
+      "[1 mark] The net rate is (3t² + 2) − 6 = 3t² − 4, so the change is \\(\\int_{1}^{3} (3t^{2} - 4)\\,dt = \\Big[t^{3} - 4t\\Big]_{1}^{3}\\) = 15 − (−3) = 18 litres. Correct option: (D)."
     ],
-    "finalAnswer": "(A) 30 litres",
+    "finalAnswer": "(D) 18 litres",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1061,16 +1062,16 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "Rainwater collects in a drum at the rate of (5 + 2t) litres per hour, where t is the time in hours. Which expression gives the volume collected between t = 1 and t = 3?",
     "options": [
-      "\\(\\frac{d}{dt}(5 + 2t)\\) at t = 3",
-      "\\(\\int_{1}^{3} (5 + 2t)\\,dt\\)",
       "(5 + 2 × 3) − (5 + 2 × 1)",
-      "\\(\\int_{0}^{3} (5 + 2t)\\,dt\\)"
+      "\\(\\int_{0}^{3} (5 + 2t)\\,dt\\)",
+      "\\(\\int_{1}^{3} (5 + 2t)\\,dt\\)",
+      "\\(\\frac{d}{dt}(5 + 2t)\\) at t = 3"
     ],
     "answer": "\\(\\int_{1}^{3} (5 + 2t)\\,dt\\)",
     "solutionSteps": [
-      "[1 mark] The volume added over an interval is the definite integral of the rate over that interval: \\(\\int_{1}^{3} (5 + 2t)\\,dt\\). Correct option: (B)."
+      "[1 mark] The volume added over an interval is the definite integral of the rate over that interval: \\(\\int_{1}^{3} (5 + 2t)\\,dt\\). Correct option: (C)."
     ],
-    "finalAnswer": "(B) \\(\\int_{1}^{3} (5 + 2t)\\,dt\\)",
+    "finalAnswer": "(C) \\(\\int_{1}^{3} (5 + 2t)\\,dt\\)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1088,18 +1089,18 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A car starts from rest and its velocity after t seconds is v(t) = 6t m/s. The distance it covers in the first 4 seconds is:",
+    "questionText": "A car starts from rest and its velocity after t seconds is v(t) = 6t m/s. How long does it take to cover 75 m?",
     "options": [
-      "96 m",
-      "12 m",
-      "48 m",
-      "24 m"
+      "12.5 s",
+      "5 s",
+      "25 s",
+      "3 s"
     ],
-    "answer": "48 m",
+    "answer": "5 s",
     "solutionSteps": [
-      "[1 mark] v(t) ≥ 0, so distance = \\(\\int_{0}^{4} 6t\\,dt = \\Big[3t^{2}\\Big]_{0}^{4}\\) = 48 m. Correct option: (C)."
+      "[1 mark] Distance in T seconds = \\(\\int_{0}^{T} 6t\\,dt\\) = 3T². 3T² = 75 gives T = 5 s. Correct option: (B)."
     ],
-    "finalAnswer": "(C) 48 m",
+    "finalAnswer": "(B) 5 s",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1146,18 +1147,18 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The number of cells in a culture grows at the rate of \\(50e^{t}\\) cells per hour, where t is the time in hours. The increase in the number of cells from t = 0 to t = 2 is:",
+    "questionText": "A culture starts with 200 cells, and the number of cells grows at the rate of \\(50e^{t}\\) cells per hour, where t is the time in hours. The culture has 250 cells when t is:",
     "options": [
-      "\\(50(e^{2} - 1)\\)",
-      "\\(50e^{2}\\)",
-      "\\(100e^{2}\\)",
-      "\\(25(e^{2} - 1)\\)"
+      "log 5 hours",
+      "1 hour",
+      "2 log 2 hours",
+      "log 2 hours"
     ],
-    "answer": "\\(50(e^{2} - 1)\\)",
+    "answer": "log 2 hours",
     "solutionSteps": [
-      "[1 mark] Increase = \\(\\int_{0}^{2} 50e^{t}\\,dt = 50\\Big[e^{t}\\Big]_{0}^{2} = 50(e^{2} - 1)\\). Correct option: (A)."
+      "[1 mark] Cells at time T = 200 + \\(\\int_{0}^{T} 50e^{t}\\,dt\\) = 200 + 50(\\(e^{T}\\) − 1). Setting this equal to 250 gives \\(e^{T}\\) = 2, so T = log 2 hours. Correct option: (D)."
     ],
-    "finalAnswer": "(A) \\(50(e^{2} - 1)\\)",
+    "finalAnswer": "(D) log 2 hours",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1177,17 +1178,17 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "Around noon, the temperature in a greenhouse differs from its daily mean by d(t) = t³ − 9t degrees Celsius, where t is the time in hours from noon (−3 ≤ t ≤ 3). The value of \\(\\int_{-3}^{3} d(t)\\,dt\\) is:",
     "options": [
-      "−18",
-      "0",
       "−81/2",
-      "81/2"
+      "0",
+      "81/2",
+      "−18"
     ],
     "answer": "0",
     "solutionSteps": [
       "[1 mark] d(−t) = −t³ + 9t = −d(t), so d is an odd function and its integral over [−3, 3] is 0. Correct option: (B)."
     ],
     "finalAnswer": "(B) 0",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-80",
@@ -1206,17 +1207,17 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "A garden sprinkler releases water at the rate of \\(\\frac{12}{t + 1}\\) litres per minute, where t is the time in minutes. The volume released in the first 3 minutes is:",
     "options": [
+      "12 log 3 litres",
       "9 litres",
-      "36 litres",
       "24 log 2 litres",
-      "12 log 3 litres"
+      "36 litres"
     ],
     "answer": "24 log 2 litres",
     "solutionSteps": [
       "[1 mark] Volume = \\(\\int_{0}^{3} \\frac{12}{t + 1}\\,dt = 12\\Big[\\log(t + 1)\\Big]_{0}^{3}\\) = 12 log 4 = 24 log 2 litres. Correct option: (C)."
     ],
     "finalAnswer": "(C) 24 log 2 litres",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-81",
@@ -1235,17 +1236,17 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "The bob of a swinging pendulum has horizontal velocity v(t) = 2 cos t metres per second. Its horizontal displacement from t = 0 to t = π/6 is:",
     "options": [
+      "1 m",
       "√3 m",
       "2 m",
-      "1/2 m",
-      "1 m"
+      "1/2 m"
     ],
     "answer": "1 m",
     "solutionSteps": [
-      "[1 mark] Displacement = \\(\\int_{0}^{\\pi/6} 2\\cos t\\,dt = 2\\Big[\\sin t\\Big]_{0}^{\\pi/6} = 2 \\cdot \\frac{1}{2}\\) = 1 m. Correct option: (D)."
+      "[1 mark] Displacement = \\(\\int_{0}^{\\pi/6} 2\\cos t\\,dt = 2\\Big[\\sin t\\Big]_{0}^{\\pi/6} = 2 \\cdot \\frac{1}{2}\\) = 1 m. Correct option: (A)."
     ],
-    "finalAnswer": "(D) 1 m",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) 1 m",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-80",
@@ -1262,18 +1263,18 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The amount F(t) of fertiliser (in kg) in a storage bin changes at the rate F′(t) = 4t kg per day, where t is the time in days, and F(0) = 10. Then F(t) is:",
+    "questionText": "The amount of fertiliser in a storage bin changes at the rate of 4t kg per day, where t is the time in days, and the bin holds 10 kg at t = 0. The bin holds 60 kg when t is:",
     "options": [
-      "2t² + 10",
-      "4t² + 10",
-      "2t²",
-      "4t + 10"
+      "25 days",
+      "5 days",
+      "12.5 days",
+      "15 days"
     ],
-    "answer": "2t² + 10",
+    "answer": "5 days",
     "solutionSteps": [
-      "[1 mark] F(t) = ∫ 4t dt = 2t² + C. F(0) = 10 gives C = 10, so F(t) = 2t² + 10. Correct option: (A)."
+      "[1 mark] F(t) = 10 + \\(\\int_{0}^{t} 4s\\,ds\\) = 2t² + 10. 2t² + 10 = 60 gives t² = 25, so t = 5 days. Correct option: (B)."
     ],
-    "finalAnswer": "(A) 2t² + 10",
+    "finalAnswer": "(B) 5 days",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1293,17 +1294,17 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "A factory records its output rate r(t) units per hour. A manager writes the output for 0 ≤ t ≤ 2 plus the output for 2 ≤ t ≤ 5 as \\(\\int_{0}^{2} r(t)\\,dt + \\int_{2}^{5} r(t)\\,dt\\). This sum is equal to:",
     "options": [
-      "\\(\\int_{0}^{2} r(t)\\,dt \\cdot \\int_{2}^{5} r(t)\\,dt\\)",
       "\\(\\int_{0}^{5} r(t)\\,dt\\)",
       "\\(\\int_{2}^{5} r(t)\\,dt\\)",
-      "\\(\\int_{0}^{7} r(t)\\,dt\\)"
+      "\\(\\int_{0}^{7} r(t)\\,dt\\)",
+      "\\(\\int_{0}^{2} r(t)\\,dt \\cdot \\int_{2}^{5} r(t)\\,dt\\)"
     ],
     "answer": "\\(\\int_{0}^{5} r(t)\\,dt\\)",
     "solutionSteps": [
-      "[1 mark] By the property \\(\\int_{a}^{b} f\\,dt + \\int_{b}^{c} f\\,dt = \\int_{a}^{c} f\\,dt\\), the sum is the output over 0 ≤ t ≤ 5. Correct option: (B)."
+      "[1 mark] By the property \\(\\int_{a}^{b} f\\,dt + \\int_{b}^{c} f\\,dt = \\int_{a}^{c} f\\,dt\\), the sum is the output over 0 ≤ t ≤ 5. Correct option: (A)."
     ],
-    "finalAnswer": "(B) \\(\\int_{0}^{5} r(t)\\,dt\\)",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) \\(\\int_{0}^{5} r(t)\\,dt\\)",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-80",
@@ -1320,19 +1321,19 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Water flows into a tank at the rate of \\(20te^{t}\\) litres per hour during the first hour, where t is the time in hours. The volume that flows in during the first hour is:",
+    "questionText": "Water flows into a tank at the rate of \\(20te^{t/2}\\) litres per hour during the first hour, where t is the time in hours. The volume that flows in during the first hour is:",
     "options": [
-      "20(e − 1) litres",
-      "10e litres",
-      "20 litres",
-      "20e litres"
+      "(80 − 40√e) litres",
+      "40√e litres",
+      "(80 + 40√e) litres",
+      "20√e litres"
     ],
-    "answer": "20 litres",
+    "answer": "(80 − 40√e) litres",
     "solutionSteps": [
-      "[1 mark] \\(\\int te^{t}\\,dt = (t - 1)e^{t} + C\\), so volume = \\(20\\Big[(t - 1)e^{t}\\Big]_{0}^{1}\\) = 20(0 − (−1)) = 20 litres. Correct option: (C)."
+      "[1 mark] By parts, \\(\\int te^{t/2}\\,dt = 2te^{t/2} - 4e^{t/2}\\). So \\(\\int_{0}^{1} 20te^{t/2}\\,dt = 20[(2√e − 4√e) − (0 − 4)]\\) = 80 − 40√e ≈ 14.05 litres. Correct option: (A)."
     ],
-    "finalAnswer": "(C) 20 litres",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) (80 − 40√e) litres",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-81",
@@ -1349,7 +1350,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "An engineer must evaluate \\(\\int \\frac{t}{t^{2} + 9}\\,dt\\) to find the charge stored in a device. Which substitution turns the integrand into the form \\(\\frac{1}{2u}\\)?",
+    "questionText": "Which substitution turns \\(\\int \\frac{t}{t^{2} + 9}\\,dt\\) into \\(\\int \\frac{1}{2u}\\,du\\)?",
     "options": [
       "u = t + 3",
       "t = 3 tan u",
@@ -1361,7 +1362,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] With u = t² + 9, du = 2t dt, so \\(\\frac{t}{t^{2} + 9}\\,dt = \\frac{du}{2u}\\) and the integral is (1/2) log(t² + 9) + C. Correct option: (D)."
     ],
     "finalAnswer": "(D) u = t² + 9",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-80",
@@ -1380,16 +1381,16 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "A particle moves on a line with velocity v(t) = t² − 4t + 3 m/s, 0 ≤ t ≤ 3. Its displacement over 0 ≤ t ≤ 3 is:",
     "options": [
-      "0 m",
       "8/3 m",
       "4/3 m",
+      "0 m",
       "9 m"
     ],
     "answer": "0 m",
     "solutionSteps": [
-      "[1 mark] Displacement = \\(\\int_{0}^{3} (t^{2} - 4t + 3)\\,dt = \\Big[\\frac{t^{3}}{3} - 2t^{2} + 3t\\Big]_{0}^{3}\\) = 9 − 18 + 9 = 0 m. (8/3 m is the distance, not the displacement.) Correct option: (A)."
+      "[1 mark] Displacement = \\(\\int_{0}^{3} (t^{2} - 4t + 3)\\,dt = \\Big[\\frac{t^{3}}{3} - 2t^{2} + 3t\\Big]_{0}^{3}\\) = 9 − 18 + 9 = 0 m. (8/3 m is the distance, not the displacement.) Correct option: (C)."
     ],
-    "finalAnswer": "(A) 0 m",
+    "finalAnswer": "(C) 0 m",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1407,19 +1408,19 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A medicine is absorbed into the blood at the rate of \\(\\frac{10}{t^{2} + 1}\\) mg per hour, where t is the time in hours. The amount absorbed in the first hour is:",
+    "questionText": "A medicine is absorbed into the blood at the rate of \\(\\frac{10}{t^{2} + 3}\\) mg per hour, where t is the time in hours. The amount absorbed in the first hour is:",
     "options": [
-      "5 log 2 mg",
-      "5π/2 mg",
-      "10π mg",
-      "5 mg"
+      "\\(\\frac{10\\pi}{3}\\) mg",
+      "\\(\\frac{5\\pi}{3\\sqrt{3}}\\) mg",
+      "\\(\\frac{5\\pi}{3}\\) mg",
+      "10 log(4/3) mg"
     ],
-    "answer": "5π/2 mg",
+    "answer": "\\(\\frac{5\\pi}{3\\sqrt{3}}\\) mg",
     "solutionSteps": [
-      "[1 mark] Amount = \\(\\int_{0}^{1} \\frac{10}{t^{2} + 1}\\,dt = 10\\Big[\\tan^{-1}t\\Big]_{0}^{1}\\) = 10 × π/4 = 5π/2 mg. Correct option: (B)."
+      "[1 mark] \\(\\int_{0}^{1} \\frac{10}{t^{2} + 3}\\,dt = \\frac{10}{\\sqrt{3}}\\Big[\\tan^{-1}\\frac{t}{\\sqrt{3}}\\Big]_{0}^{1} = \\frac{10}{\\sqrt{3}} \\cdot \\frac{\\pi}{6} = \\frac{5\\pi}{3\\sqrt{3}}\\) mg. Correct option: (B)."
     ],
-    "finalAnswer": "(B) 5π/2 mg",
-    "isCompetencyBased": true,
+    "finalAnswer": "(B) \\(\\frac{5\\pi}{3\\sqrt{3}}\\) mg",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-80",
@@ -1436,19 +1437,19 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A new phone sells at the rate of \\(\\frac{100t}{t^{2} + 1}\\) units per week, where t is the time in weeks after launch. The number sold in the first 2 weeks is:",
+    "questionText": "A new phone sells at the rate of \\(\\frac{100t}{t^{2} + 4}\\) units per week, where t is the time in weeks after launch. The number sold in the first 2 weeks is:",
     "options": [
+      "50 log 2",
       "50 log 3",
-      "40",
-      "50 log 5",
-      "100 log 5"
+      "25",
+      "100 log 2"
     ],
-    "answer": "50 log 5",
+    "answer": "50 log 2",
     "solutionSteps": [
-      "[1 mark] Put u = t² + 1: \\(\\int_{0}^{2} \\frac{100t}{t^{2} + 1}\\,dt = 50\\Big[\\log(t^{2} + 1)\\Big]_{0}^{2}\\) = 50 log 5. Correct option: (C)."
+      "[1 mark] Put t² + 4 = u: \\(\\int_{0}^{2} \\frac{100t}{t^{2} + 4}\\,dt = 50\\Big[\\log(t^{2} + 4)\\Big]_{0}^{2}\\) = 50(log 8 − log 4) = 50 log 2 (about 35). Correct option: (A)."
     ],
-    "finalAnswer": "(C) 50 log 5",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) 50 log 2",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-81",
@@ -1468,16 +1469,16 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "questionText": "Neha evaluates \\(\\int_{0}^{\\pi/2} \\cos x\\sin^{2}x\\,dx\\). Step 1: put sin x = t, cos x dx = dt. Step 2: the integral becomes \\(\\int_{0}^{\\pi/2} t^{2}\\,dt\\). Step 3: \\(= \\frac{1}{3}\\left(\\frac{\\pi}{2}\\right)^{3}\\). Which statement is correct?",
     "options": [
       "Step 1 is wrong; the substitution should be cos x = t",
+      "Step 2 is wrong; the limits should be 0 to 1, and the value is 1/3",
       "Step 3 is wrong; the value is π³/8",
-      "All the steps are correct",
-      "Step 2 is wrong; the limits should be 0 to 1, and the value is 1/3"
+      "All the steps are correct"
     ],
     "answer": "Step 2 is wrong; the limits should be 0 to 1, and the value is 1/3",
     "solutionSteps": [
-      "[1 mark] When x = 0, t = 0 and when x = π/2, t = 1, so Step 2 should be \\(\\int_{0}^{1} t^{2}\\,dt\\) = 1/3. Correct option: (D)."
+      "[1 mark] When x = 0, t = 0 and when x = π/2, t = 1, so Step 2 should be \\(\\int_{0}^{1} t^{2}\\,dt\\) = 1/3. Correct option: (B)."
     ],
-    "finalAnswer": "(D) Step 2 is wrong; the limits should be 0 to 1, and the value is 1/3",
-    "isCompetencyBased": true,
+    "finalAnswer": "(B) Step 2 is wrong; the limits should be 0 to 1, and the value is 1/3",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-80",
@@ -1496,17 +1497,17 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "A canal gate lets water out at the rate of (5 + cos t) cubic metres per hour, where t is the time in hours. The volume let out from t = 0 to t = 2π is:",
     "options": [
-      "10π m³",
       "10π + 1 m³",
+      "10π m³",
       "12π m³",
       "5π m³"
     ],
     "answer": "10π m³",
     "solutionSteps": [
-      "[1 mark] Volume = \\(\\int_{0}^{2\\pi} (5 + \\cos t)\\,dt = \\Big[5t + \\sin t\\Big]_{0}^{2\\pi}\\) = 10π + 0 = 10π m³. Correct option: (A)."
+      "[1 mark] Volume = \\(\\int_{0}^{2\\pi} (5 + \\cos t)\\,dt = \\Big[5t + \\sin t\\Big]_{0}^{2\\pi}\\) = 10π + 0 = 10π m³. Correct option: (B)."
     ],
-    "finalAnswer": "(A) 10π m³",
-    "isCompetencyBased": true,
+    "finalAnswer": "(B) 10π m³",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-81",
@@ -1525,17 +1526,17 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "The population of a town grows at the rate of \\(\\frac{300}{(t + 1)^{2}}\\) people per year, where t is the time in years. The increase in population from t = 0 to t = 2 is:",
     "options": [
-      "150",
-      "200",
       "100",
-      "300"
+      "300",
+      "150",
+      "200"
     ],
     "answer": "200",
     "solutionSteps": [
-      "[1 mark] Increase = \\(\\int_{0}^{2} \\frac{300}{(t + 1)^{2}}\\,dt = \\Big[-\\frac{300}{t + 1}\\Big]_{0}^{2}\\) = −100 + 300 = 200. Correct option: (B)."
+      "[1 mark] Increase = \\(\\int_{0}^{2} \\frac{300}{(t + 1)^{2}}\\,dt = \\Big[-\\frac{300}{t + 1}\\Big]_{0}^{2}\\) = −100 + 300 = 200. Correct option: (D)."
     ],
-    "finalAnswer": "(B) 200",
-    "isCompetencyBased": true,
+    "finalAnswer": "(D) 200",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-80",
@@ -1550,21 +1551,21 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Medium",
+    "difficulty": "Easy",
     "bloomSkill": "Applying",
     "questionText": "A machine produces items at a rate r(t). It produces 50 items in 0 ≤ t ≤ 4 and 140 items in 0 ≤ t ≤ 10. The number of items it produces in 4 ≤ t ≤ 10 is:",
     "options": [
-      "140",
-      "70",
       "90",
-      "190"
+      "190",
+      "140",
+      "70"
     ],
     "answer": "90",
     "solutionSteps": [
-      "[1 mark] \\(\\int_{4}^{10} r\\,dt = \\int_{0}^{10} r\\,dt - \\int_{0}^{4} r\\,dt\\) = 140 − 50 = 90. Correct option: (C)."
+      "[1 mark] \\(\\int_{4}^{10} r\\,dt = \\int_{0}^{10} r\\,dt - \\int_{0}^{4} r\\,dt\\) = 140 − 50 = 90. Correct option: (A)."
     ],
-    "finalAnswer": "(C) 90",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) 90",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-81",
@@ -1584,15 +1585,15 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "questionText": "A generator uses fuel at the rate of (2t + 3) litres per hour, where t is the time in hours after it is switched on. After how many hours has it used 18 litres?",
     "options": [
       "6 hours",
+      "3 hours",
       "4 hours",
-      "7.5 hours",
-      "3 hours"
+      "7.5 hours"
     ],
     "answer": "3 hours",
     "solutionSteps": [
-      "[1 mark] \\(\\int_{0}^{T} (2t + 3)\\,dt\\) = T² + 3T = 18, so (T + 6)(T − 3) = 0 and T = 3 (T > 0). Correct option: (D)."
+      "[1 mark] \\(\\int_{0}^{T} (2t + 3)\\,dt\\) = T² + 3T = 18, so (T + 6)(T − 3) = 0 and T = 3 (T > 0). Correct option: (B)."
     ],
-    "finalAnswer": "(D) 3 hours",
+    "finalAnswer": "(B) 3 hours",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1612,17 +1613,17 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "A bead moves along a wire with speed \\(t\\sqrt{t^{2} + 9}\\) cm/s, where t is the time in seconds. The distance it moves from t = 0 to t = 4 is:",
     "options": [
-      "98/3 cm",
       "125/3 cm",
+      "98/3 cm",
       "49/3 cm",
       "32/3 cm"
     ],
     "answer": "98/3 cm",
     "solutionSteps": [
-      "[1 mark] Put u = t² + 9: \\(\\int_{0}^{4} t\\sqrt{t^{2} + 9}\\,dt = \\Big[\\frac{1}{3}(t^{2} + 9)^{3/2}\\Big]_{0}^{4} = \\frac{125 - 27}{3}\\) = 98/3 cm. Correct option: (A)."
+      "[1 mark] Put u = t² + 9: \\(\\int_{0}^{4} t\\sqrt{t^{2} + 9}\\,dt = \\Big[\\frac{1}{3}(t^{2} + 9)^{3/2}\\Big]_{0}^{4} = \\frac{125 - 27}{3}\\) = 98/3 cm. Correct option: (B)."
     ],
-    "finalAnswer": "(A) 98/3 cm",
-    "isCompetencyBased": true,
+    "finalAnswer": "(B) 98/3 cm",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-81",
@@ -1639,19 +1640,19 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A heater's power output is P(t) = sin²t kilowatts for 0 ≤ t ≤ π (t in hours). The energy it supplies over this time is:",
+    "questionText": "A heater's power output is P(t) = sin²t kilowatts for 0 ≤ t ≤ π/4 (t in hours). The energy it supplies over this time is:",
     "options": [
-      "π/4 kWh",
-      "π/2 kWh",
-      "π kWh",
-      "1 kWh"
+      "π/8 kWh",
+      "(π + 2)/8 kWh",
+      "(π − 2)/8 kWh",
+      "1/4 kWh"
     ],
-    "answer": "π/2 kWh",
+    "answer": "(π − 2)/8 kWh",
     "solutionSteps": [
-      "[1 mark] \\(\\int_{0}^{\\pi} \\sin^{2}t\\,dt = \\int_{0}^{\\pi} \\frac{1 - \\cos 2t}{2}\\,dt = \\Big[\\frac{t}{2} - \\frac{\\sin 2t}{4}\\Big]_{0}^{\\pi}\\) = π/2 kWh. Correct option: (B)."
+      "[1 mark] sin²t = (1 − cos 2t)/2, so \\(\\int_{0}^{\\pi/4} \\sin^{2}t\\,dt = \\Big[\\frac{t}{2} - \\frac{\\sin 2t}{4}\\Big]_{0}^{\\pi/4} = \\frac{\\pi}{8} - \\frac{1}{4} = \\frac{\\pi - 2}{8}\\) kWh. Correct option: (C)."
     ],
-    "finalAnswer": "(B) π/2 kWh",
-    "isCompetencyBased": true,
+    "finalAnswer": "(C) (π − 2)/8 kWh",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-80",
@@ -1668,19 +1669,19 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Sand is added to a pile at the rate of log t tonnes per day for 1 ≤ t ≤ e, where t is the time in days. The sand added over this period is:",
+    "questionText": "Sand is added to a pile at the rate of log t tonnes per day for 1 ≤ t ≤ 2, where t is the time in days. The sand added over this period is:",
     "options": [
-      "e − 1 tonnes",
-      "1/e tonne",
-      "1 tonne",
-      "e tonnes"
+      "log 2 tonnes",
+      "1/2 tonne",
+      "(2 log 2 − 1) tonnes",
+      "2 log 2 tonnes"
     ],
-    "answer": "1 tonne",
+    "answer": "(2 log 2 − 1) tonnes",
     "solutionSteps": [
-      "[1 mark] \\(\\int \\log t\\,dt = t\\log t - t + C\\), so the amount is \\(\\Big[t\\log t - t\\Big]_{1}^{e}\\) = (e − e) − (0 − 1) = 1 tonne. Correct option: (C)."
+      "[1 mark] By parts, \\(\\int \\log t\\,dt\\) = t log t − t. So \\(\\int_{1}^{2} \\log t\\,dt\\) = (2 log 2 − 2) − (0 − 1) = 2 log 2 − 1 tonnes. Correct option: (C)."
     ],
-    "finalAnswer": "(C) 1 tonne",
-    "isCompetencyBased": true,
+    "finalAnswer": "(C) (2 log 2 − 1) tonnes",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-81",
@@ -1697,19 +1698,19 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A circuit draws power \\(2te^{-t^{2}}\\) kilowatts, where t is the time in hours. The energy it uses from t = 0 to t = 1 is:",
+    "questionText": "A circuit draws power \\(2te^{-t^{2}}\\) kilowatts, where t is the time in hours. The energy it uses from t = 0 to t = 2 is:",
     "options": [
-      "\\(e^{-1}\\) kWh",
-      "\\(2(1 - e^{-1})\\) kWh",
-      "\\(1 + e^{-1}\\) kWh",
-      "\\(1 - e^{-1}\\) kWh"
+      "\\(e^{-4}\\) kWh",
+      "\\(2(1 - e^{-4})\\) kWh",
+      "\\(1 + e^{-4}\\) kWh",
+      "\\(1 - e^{-4}\\) kWh"
     ],
-    "answer": "\\(1 - e^{-1}\\) kWh",
+    "answer": "\\(1 - e^{-4}\\) kWh",
     "solutionSteps": [
-      "[1 mark] Put u = t²: \\(\\int_{0}^{1} 2te^{-t^{2}}\\,dt = \\Big[-e^{-t^{2}}\\Big]_{0}^{1} = 1 - e^{-1}\\) kWh. Correct option: (D)."
+      "[1 mark] Put t² = u: \\(\\int_{0}^{2} 2te^{-t^{2}}\\,dt = \\int_{0}^{4} e^{-u}\\,du = 1 - e^{-4}\\) kWh. Correct option: (D)."
     ],
-    "finalAnswer": "(D) \\(1 - e^{-1}\\) kWh",
-    "isCompetencyBased": true,
+    "finalAnswer": "(D) \\(1 - e^{-4}\\) kWh",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-80",
@@ -1726,19 +1727,19 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Along a 2 km stretch of road, the height of the road above a reference level differs from its design value by d(x) = x³ cos x + 2 metres, where x is the distance in km from the midpoint (−1 ≤ x ≤ 1). The value of \\(\\int_{-1}^{1} d(x)\\,dx\\) is:",
+    "questionText": "The value of \\(\\int_{-\\pi/2}^{\\pi/2} (x^{3}\\cos x + 3)\\,dx\\) is:",
     "options": [
-      "4",
-      "2",
+      "3π",
       "0",
-      "4 + 2 sin 1"
+      "3π/2",
+      "6"
     ],
-    "answer": "4",
+    "answer": "3π",
     "solutionSteps": [
-      "[1 mark] x³ cos x is odd, so its integral over [−1, 1] is 0. The value is \\(\\int_{-1}^{1} 2\\,dx\\) = 4. Correct option: (A)."
+      "[1 mark] x³ cos x is odd (f(−x) = −f(x)), so its integral over [−π/2, π/2] is 0. The value is \\(\\int_{-\\pi/2}^{\\pi/2} 3\\,dx\\) = 3π. Correct option: (A)."
     ],
-    "finalAnswer": "(A) 4",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) 3π",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-81",
@@ -1757,17 +1758,17 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "A water pump's flow rate is (4 − |t − 2|) litres per minute for 0 ≤ t ≤ 6, where t is in minutes. The volume pumped in these 6 minutes is:",
     "options": [
-      "16 litres",
       "14 litres",
       "24 litres",
-      "10 litres"
+      "10 litres",
+      "16 litres"
     ],
     "answer": "14 litres",
     "solutionSteps": [
-      "[1 mark] \\(\\int_{0}^{6} |t - 2|\\,dt = \\int_{0}^{2} (2 - t)\\,dt + \\int_{2}^{6} (t - 2)\\,dt\\) = 2 + 8 = 10, so the volume is 24 − 10 = 14 litres. Correct option: (B)."
+      "[1 mark] \\(\\int_{0}^{6} |t - 2|\\,dt = \\int_{0}^{2} (2 - t)\\,dt + \\int_{2}^{6} (t - 2)\\,dt\\) = 2 + 8 = 10, so the volume is 24 − 10 = 14 litres. Correct option: (A)."
     ],
-    "finalAnswer": "(B) 14 litres",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) 14 litres",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-80",
@@ -1786,17 +1787,17 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "A conveyor belt's speed is |2t − 1| metres per second for 0 ≤ t ≤ 1. The distance an item on the belt moves in this second is:",
     "options": [
+      "0 m",
       "1 m",
-      "1/4 m",
       "1/2 m",
-      "0 m"
+      "1/4 m"
     ],
     "answer": "1/2 m",
     "solutionSteps": [
       "[1 mark] \\(\\int_{0}^{1} |2t - 1|\\,dt = \\int_{0}^{1/2} (1 - 2t)\\,dt + \\int_{1/2}^{1} (2t - 1)\\,dt\\) = 1/4 + 1/4 = 1/2 m. Correct option: (C)."
     ],
     "finalAnswer": "(C) 1/2 m",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-81",
@@ -1817,14 +1818,14 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "options": [
       "3 m",
       "−3 m",
-      "4 m",
-      "5 m"
+      "5 m",
+      "4 m"
     ],
     "answer": "5 m",
     "solutionSteps": [
-      "[1 mark] v ≥ 0 on [0, 1] and v ≤ 0 on [1, 3]. Distance = \\(\\int_{0}^{1} (2 - 2t)\\,dt - \\int_{1}^{3} (2 - 2t)\\,dt\\) = 1 + 4 = 5 m. Correct option: (D)."
+      "[1 mark] v ≥ 0 on [0, 1] and v ≤ 0 on [1, 3]. Distance = \\(\\int_{0}^{1} (2 - 2t)\\,dt - \\int_{1}^{3} (2 - 2t)\\,dt\\) = 1 + 4 = 5 m. Correct option: (C)."
     ],
-    "finalAnswer": "(D) 5 m",
+    "finalAnswer": "(C) 5 m",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1840,20 +1841,20 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A robot moves along a track with velocity v(t) = t² − 3t + 2 m/s, 0 ≤ t ≤ 3. The total distance it travels in these 3 seconds is:",
+    "questionText": "A robot moves along a track with velocity v(t) = t² − 3t + 2 m/s, 0 ≤ t ≤ 2. The total distance it travels in these 2 seconds is:",
     "options": [
-      "11/6 m",
-      "3/2 m",
+      "2/3 m",
       "5/6 m",
-      "13/6 m"
+      "1/6 m",
+      "1 m"
     ],
-    "answer": "11/6 m",
+    "answer": "1 m",
     "solutionSteps": [
-      "[1 mark] v = (t − 1)(t − 2) changes sign at t = 1 and t = 2. \\(\\int_{0}^{1} v\\,dt\\) = 5/6, \\(\\int_{1}^{2} v\\,dt\\) = −1/6, \\(\\int_{2}^{3} v\\,dt\\) = 5/6. Distance = 5/6 + 1/6 + 5/6 = 11/6 m. (3/2 m is the displacement.) Correct option: (A)."
+      "[1 mark] v = (t − 1)(t − 2) ≥ 0 on [0, 1] and ≤ 0 on [1, 2]. \\(\\int_{0}^{1} v\\,dt\\) = 5/6 and \\(\\int_{1}^{2} v\\,dt\\) = −1/6, so the distance is 5/6 + 1/6 = 1 m (the displacement is 2/3 m). Correct option: (D)."
     ],
-    "finalAnswer": "(A) 11/6 m",
+    "finalAnswer": "(D) 1 m",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1869,21 +1870,21 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "An engineer needs I = \\(\\int_{0}^{\\pi} t\\sin t\\,dt\\) for the moment of a curved beam. Which of the following is equal to I?",
+    "questionText": "For I = \\(\\int_{0}^{\\pi} t\\sin^{4}t\\,dt\\), which of the following is equal to I?",
     "options": [
-      "\\(\\frac{\\pi}{2}\\int_{0}^{\\pi} t\\,dt\\)",
-      "\\(\\frac{\\pi}{2}\\int_{0}^{\\pi} \\sin t\\,dt\\)",
-      "\\(\\pi\\int_{0}^{\\pi} \\sin t\\,dt\\)",
-      "\\(\\int_{0}^{\\pi} \\sin t\\,dt\\)"
+      "\\(\\pi\\int_{0}^{\\pi} \\sin^{4}t\\,dt\\)",
+      "\\(\\int_{0}^{\\pi} \\sin^{4}t\\,dt\\)",
+      "\\(\\frac{\\pi}{2}\\int_{0}^{\\pi} \\sin^{4}t\\,dt\\)",
+      "\\(\\frac{\\pi}{2}\\int_{0}^{\\pi} t\\,dt\\)"
     ],
-    "answer": "\\(\\frac{\\pi}{2}\\int_{0}^{\\pi} \\sin t\\,dt\\)",
+    "answer": "\\(\\frac{\\pi}{2}\\int_{0}^{\\pi} \\sin^{4}t\\,dt\\)",
     "solutionSteps": [
-      "[1 mark] Using \\(\\int_{0}^{a} f(t)\\,dt = \\int_{0}^{a} f(a - t)\\,dt\\) and sin(π − t) = sin t: I = \\(\\int_{0}^{\\pi} (\\pi - t)\\sin t\\,dt\\). Adding, 2I = \\(\\pi\\int_{0}^{\\pi} \\sin t\\,dt\\), so I = \\(\\frac{\\pi}{2}\\int_{0}^{\\pi} \\sin t\\,dt\\) (= π). Correct option: (B)."
+      "[1 mark] With t → π − t, I = \\(\\int_{0}^{\\pi} (\\pi - t)\\sin^{4}t\\,dt\\), since sin(π − t) = sin t. Adding, 2I = \\(\\pi\\int_{0}^{\\pi} \\sin^{4}t\\,dt\\), so I = \\(\\frac{\\pi}{2}\\int_{0}^{\\pi} \\sin^{4}t\\,dt\\). Correct option: (C)."
     ],
-    "finalAnswer": "(B) \\(\\frac{\\pi}{2}\\int_{0}^{\\pi} \\sin t\\,dt\\)",
-    "isCompetencyBased": true,
+    "finalAnswer": "(C) \\(\\frac{\\pi}{2}\\int_{0}^{\\pi} \\sin^{4}t\\,dt\\)",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-80",
@@ -1902,10 +1903,10 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Analysing",
     "questionText": "A tank holds some water. Water flows in at 10 litres per minute and flows out at 2t litres per minute, where t is the time in minutes. The greatest increase in the volume of water above its value at t = 0 is:",
     "options": [
+      "50 litres",
       "100 litres",
-      "5 litres",
       "25 litres",
-      "50 litres"
+      "5 litres"
     ],
     "answer": "25 litres",
     "solutionSteps": [
@@ -1927,21 +1928,21 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Heat reaches a sensor at the rate of \\(e^{t}(\\sin t + \\cos t)\\) joules per second, where t is the time in seconds. The heat received from t = 0 to t = π/2 is:",
+    "questionText": "Heat reaches a sensor at the rate of \\(e^{t}(t + 1)\\) joules per second, where t is the time in seconds. The heat received from t = 0 to t = 1 is:",
     "options": [
-      "\\(e^{\\pi/2} - 1\\) J",
-      "\\(e^{\\pi/2} + 1\\) J",
-      "1 J",
-      "\\(e^{\\pi/2}\\) J"
+      "(e − 1) J",
+      "e J",
+      "(e + 1) J",
+      "1 J"
     ],
-    "answer": "\\(e^{\\pi/2}\\) J",
+    "answer": "e J",
     "solutionSteps": [
-      "[1 mark] \\(\\int e^{t}(f(t) + f'(t))\\,dt = e^{t}f(t) + C\\) with f(t) = sin t, so the heat is \\(\\Big[e^{t}\\sin t\\Big]_{0}^{\\pi/2} = e^{\\pi/2} - 0\\) J. Correct option: (D)."
+      "[1 mark] \\(\\frac{d}{dt}(te^{t}) = e^{t}(t + 1)\\), so \\(\\int_{0}^{1} e^{t}(t + 1)\\,dt = \\Big[te^{t}\\Big]_{0}^{1}\\) = e J. Correct option: (B)."
     ],
-    "finalAnswer": "(D) \\(e^{\\pi/2}\\) J",
-    "isCompetencyBased": true,
+    "finalAnswer": "(B) e J",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-80",
@@ -1956,21 +1957,21 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Vehicles enter a car park at the rate of \\(\\frac{1000}{t^{2} + 2t + 2}\\) vehicles per hour, where t is the time in hours after it opens. The number of vehicles that enter in the first hour is:",
+    "questionText": "Vehicles enter a car park at the rate of \\(\\frac{1000}{t^{2} + 4t + 8}\\) vehicles per hour, where t is the time in hours after it opens. The number of vehicles that enter in the first 2 hours is:",
     "options": [
-      "1000 tan⁻¹(1/3), about 322",
-      "1000 tan⁻¹2, about 1107",
-      "250π, about 785",
-      "1000 tan⁻¹(1/2), about 464"
+      "500 tan⁻¹2, about 554",
+      "125π, about 393",
+      "1000(tan⁻¹2 − π/4), about 322",
+      "500(tan⁻¹2 − π/4), about 161"
     ],
-    "answer": "1000 tan⁻¹(1/3), about 322",
+    "answer": "500(tan⁻¹2 − π/4), about 161",
     "solutionSteps": [
-      "[1 mark] t² + 2t + 2 = (t + 1)² + 1, so the number is \\(1000\\Big[\\tan^{-1}(t + 1)\\Big]_{0}^{1}\\) = 1000(tan⁻¹2 − tan⁻¹1) = 1000 tan⁻¹((2 − 1)/(1 + 2)) = 1000 tan⁻¹(1/3) ≈ 322. Correct option: (A)."
+      "[1 mark] t² + 4t + 8 = (t + 2)² + 2², so \\(\\int_{0}^{2} \\frac{1000}{(t + 2)^{2} + 4}\\,dt = 500\\Big[\\tan^{-1}\\frac{t + 2}{2}\\Big]_{0}^{2}\\) = 500(tan⁻¹2 − π/4) ≈ 161. Correct option: (D)."
     ],
-    "finalAnswer": "(A) 1000 tan⁻¹(1/3), about 322",
-    "isCompetencyBased": true,
+    "finalAnswer": "(D) 500(tan⁻¹2 − π/4), about 161",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-81",
@@ -1985,21 +1986,21 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The slope of a ramp's surface changes so that its height grows at the rate of tan⁻¹x metres per metre of horizontal distance x. The gain in height from x = 0 to x = 1 is:",
+    "questionText": "A sapling's height increases at the rate of \\(te^{-t}\\) metres per year, where t is the time in years. The increase in its height in the first 3 years is:",
     "options": [
-      "1 − π/4 m",
-      "π/4 − (1/2) log 2 m",
-      "π/4 m",
-      "π/4 + (1/2) log 2 m"
+      "\\(1 - e^{-3}\\) m",
+      "\\(1 - 4e^{-3}\\) m",
+      "\\(4e^{-3}\\) m",
+      "\\(1 - 3e^{-3}\\) m"
     ],
-    "answer": "π/4 − (1/2) log 2 m",
+    "answer": "\\(1 - 4e^{-3}\\) m",
     "solutionSteps": [
-      "[1 mark] By parts: \\(\\int \\tan^{-1}x\\,dx = x\\tan^{-1}x - \\frac{1}{2}\\log(1 + x^{2}) + C\\). From 0 to 1 this is π/4 − (1/2) log 2. Correct option: (B)."
+      "[1 mark] By parts, \\(\\int te^{-t}\\,dt = -te^{-t} - e^{-t}\\). So \\(\\int_{0}^{3} te^{-t}\\,dt = (-3e^{-3} - e^{-3}) - (-1) = 1 - 4e^{-3}\\) ≈ 0.80 m. Correct option: (B)."
     ],
-    "finalAnswer": "(B) π/4 − (1/2) log 2 m",
-    "isCompetencyBased": true,
+    "finalAnswer": "(B) \\(1 - 4e^{-3}\\) m",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-80",
@@ -2028,7 +2029,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] The numerator 2x + 3 is the derivative of the denominator x² + 3x + 1, so Reason (R), a true standard result, gives Assertion (A) at once. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-65-5-1-20",
@@ -2057,7 +2058,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] Assertion (A) is true: for x > 0 the derivative of log x is 1/x, and for x < 0 the derivative of log(−x) is 1/x. Reason (R) is false: log x is not defined for x < 0. So Assertion (A) is true and Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2026-27-19",
@@ -2086,7 +2087,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] Reason (R) is true. But [−2, 3] is not symmetric about 0: \\(\\int_{-2}^{3} x^{3}\\,dx = \\frac{81 - 16}{4} = \\frac{65}{4}\\) ≠ 0. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-65-5-1-20",
@@ -2103,7 +2104,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): \\(\\int_{0}^{\\pi} \\sin x\\,dx = 2\\). Reason (R): sin x is an odd function.",
+    "questionText": "Assertion (A): \\(\\int_{0}^{\\pi} \\sin x\\,dx = 2\\). Reason (R): sin x ≥ 0 for every x in [0, π].",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -2112,10 +2113,10 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] \\(\\int_{0}^{\\pi} \\sin x\\,dx = \\Big[-\\cos x\\Big]_{0}^{\\pi}\\) = 1 + 1 = 2, so Assertion (A) is true. Reason (R) is true, but oddness says nothing about an integral over [0, π]. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] \\(\\int_{0}^{\\pi} \\sin x\\,dx = \\Big[-\\cos x\\Big]_{0}^{\\pi}\\) = 1 + 1 = 2, so Assertion (A) is true. Reason (R) is true and shows the integral is not negative, but it does not give its value. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2026-27-19",
@@ -2144,7 +2145,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] Reason (R) is a true property. With a = π/2, f(π/2 − x) = (cos³x − sin³x)/(2 + cos x + sin x) = −f(x), so by Reason (R) I = −I, i.e. I = 0. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-65-5-1-20",
@@ -2173,7 +2174,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] Assertion (A) is true: \\(\\Big[\\frac{x^{3}}{3}\\Big]_{-1}^{1}\\) = 2/3. Reason (R) holds only for even functions; for f(x) = x the left side is 0 but the right side is 1. So Assertion (A) is true and Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2026-27-19",
@@ -2190,7 +2191,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): \\(\\int e^{x}(\\sin x + \\cos x)\\,dx = e^{x}\\cos x + C\\). Reason (R): \\(\\int e^{x}\\big(f(x) + f'(x)\\big)\\,dx = e^{x}f(x) + C\\).",
+    "questionText": "Assertion (A): \\(\\int e^{x}\\left(\\log x + \\frac{1}{x}\\right)dx = \\frac{e^{x}}{x} + C\\), x > 0. Reason (R): \\(\\int e^{x}\\big(f(x) + f'(x)\\big)\\,dx = e^{x}f(x) + C\\).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -2199,10 +2200,10 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Reason (R) is true. Here f(x) = sin x and f′(x) = cos x, so by Reason (R) the integral is \\(e^{x}\\sin x + C\\), not \\(e^{x}\\cos x + C\\). Assertion (A) is false and Reason (R) is true. Correct option: (D)."
+      "[1 mark] Reason (R) is true. With f(x) = log x, f′(x) = 1/x, it gives \\(e^{x}\\log x + C\\), not \\(e^{x}/x + C\\). Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-65-5-1-20",
@@ -2219,7 +2220,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): \\(\\int_{0}^{1} xe^{x}\\,dx = 1\\). Reason (R): \\(\\int_{0}^{1} x\\,dx = \\frac{1}{2}\\).",
+    "questionText": "Assertion (A): \\(\\int_{0}^{1} xe^{2x}\\,dx = \\frac{e^{2} + 1}{4}\\). Reason (R): \\(xe^{2x}\\) > 0 for every x in (0, 1].",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -2228,10 +2229,10 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] By parts, \\(\\int_{0}^{1} xe^{x}\\,dx = \\Big[(x - 1)e^{x}\\Big]_{0}^{1}\\) = 0 − (−1) = 1, so Assertion (A) is true. Reason (R) is also true but plays no part in finding Assertion (A). Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] By parts, \\(\\int xe^{2x}\\,dx = e^{2x}\\left(\\frac{x}{2} - \\frac{1}{4}\\right)\\), so the value is \\(\\frac{e^{2}}{4} + \\frac{1}{4}\\): Assertion (A) is true. Reason (R) is true and shows the value is positive, but does not give it. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2026-27-19",
@@ -2248,7 +2249,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): \\(\\int_{0}^{3} |x - 1|\\,dx = \\frac{5}{2}\\). Reason (R): \\(\\int_{a}^{b} f(x)\\,dx = \\int_{a}^{c} f(x)\\,dx + \\int_{c}^{b} f(x)\\,dx\\) for a < c < b.",
+    "questionText": "Assertion (A): \\(\\int_{-2}^{3} |2x - 1|\\,dx = \\frac{25}{2}\\). Reason (R): \\(\\int_{a}^{b} f(x)\\,dx = \\int_{a}^{c} f(x)\\,dx + \\int_{c}^{b} f(x)\\,dx\\) for a < c < b.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -2257,10 +2258,10 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Splitting at c = 1 by Reason (R): \\(\\int_{0}^{1} (1 - x)\\,dx + \\int_{1}^{3} (x - 1)\\,dx\\) = 1/2 + 2 = 5/2. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] Splitting at c = 1/2 as Reason (R) allows: \\(\\int_{-2}^{1/2} (1 - 2x)\\,dx + \\int_{1/2}^{3} (2x - 1)\\,dx = \\frac{25}{4} + \\frac{25}{4} = \\frac{25}{2}\\). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-65-5-1-20",
@@ -2289,7 +2290,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] \\(\\frac{1}{x^{2} - 4} = \\frac{1}{4}\\left(\\frac{1}{x - 2} - \\frac{1}{x + 2}\\right)\\), so Assertion (A) is true. The correct standard form is \\(\\frac{1}{2a}\\log\\left|\\frac{x - a}{x + a}\\right| + C\\), so Reason (R) is false. Assertion (A) is true and Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2026-27-19",
@@ -2306,7 +2307,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): If \\(\\int_{0}^{a} 3x^{2}\\,dx = 8\\), then a = 3. Reason (R): \\(\\int_{0}^{a} 3x^{2}\\,dx = a^{3}\\).",
+    "questionText": "Assertion (A): If \\(\\int_{0}^{k} 4x^{3}\\,dx = 16\\) and k > 0, then k = 4. Reason (R): \\(\\int_{0}^{k} 4x^{3}\\,dx = k^{4}\\).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -2315,10 +2316,10 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Reason (R) is true: \\(\\Big[x^{3}\\Big]_{0}^{a}\\) = a³. Then a³ = 8 gives a = 2, not 3. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
+      "[1 mark] Reason (R) is true. Then k⁴ = 16 and k > 0 give k = 2, not 4. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-65-5-1-20",
@@ -2335,7 +2336,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): \\(\\int_{-\\pi/2}^{\\pi/2} \\sin^{5}x\\,dx = 0\\). Reason (R): \\(\\int_{0}^{\\pi/2} \\sin^{5}x\\,dx = \\int_{0}^{\\pi/2} \\cos^{5}x\\,dx\\).",
+    "questionText": "Assertion (A): \\(\\int_{-1}^{1} x^{5}e^{x^{2}}\\,dx = 0\\). Reason (R): \\(\\int_{0}^{1} x^{5}e^{x^{2}}\\,dx = \\frac{e - 2}{2}\\).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -2344,10 +2345,10 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] sin⁵x is odd, so Assertion (A) is true. Reason (R) is true by \\(\\int_{0}^{a} f(x)\\,dx = \\int_{0}^{a} f(a - x)\\,dx\\), but it is not why Assertion (A) holds (that is oddness on a symmetric interval). Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] x⁵\\(e^{x^{2}}\\) is odd, so Assertion (A) is true. Reason (R) is true (put x² = u and integrate \\(\\frac{1}{2}u^{2}e^{u}\\) by parts), but a value on [0, 1] does not explain why the integral over [−1, 1] vanishes. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2026-27-19",
@@ -2362,7 +2363,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Assertion (A): \\(\\int_{0}^{\\pi} \\cos^{3}x\\,dx = 0\\). Reason (R): If f(2a − x) = −f(x), then \\(\\int_{0}^{2a} f(x)\\,dx = 0\\).",
     "options": [
@@ -2376,7 +2377,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] Reason (R) is a true property. With 2a = π, cos³(π − x) = −cos³x, so by Reason (R) the integral over [0, π] is 0. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-65-5-1-20",
@@ -2405,7 +2406,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] Reason (R) is a true property. |sin(2π − x)| = |sin x|, so by Reason (R) the integral is \\(2\\int_{0}^{\\pi} \\sin x\\,dx\\) = 4, not 0. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2026-27-19",
@@ -2434,7 +2435,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] Antiderivatives of 2x are x² + C; the point (1, 4) gives C = 3, so Assertion (A) is true. Reason (R) is false: antiderivatives differ by an arbitrary constant. Assertion (A) is true and Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-65-5-1-20",
@@ -2451,7 +2452,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): \\(\\frac{d}{dx}\\int_{0}^{x} (t^{2} + 1)\\,dt = x^{2} + 1\\). Reason (R): If F′(t) = f(t), then \\(\\int_{a}^{b} f(t)\\,dt = F(b) - F(a)\\).",
+    "questionText": "Assertion (A): \\(\\frac{d}{dx}\\int_{0}^{x} (t^{2} + 1)\\,dt = x^{2} + 1\\). Reason (R): If f is continuous on [a, b] and F(x) = \\(\\int_{a}^{x} f(t)\\,dt\\), then F′(x) = f(x) for every x in [a, b].",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -2460,10 +2461,10 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] By Reason (R) with F(t) = t³/3 + t: \\(\\int_{0}^{x} (t^{2} + 1)\\,dt = \\frac{x^{3}}{3} + x\\), whose derivative is x² + 1. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] Reason (R) is the first fundamental theorem of calculus and is true. With f(t) = t² + 1 and a = 0 it gives Assertion (A) directly. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2026-27-19",
@@ -2480,7 +2481,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): ∫ sec²x dx = tan x + C. Reason (R): \\(\\frac{d}{dx}(\\sec x) = \\sec x\\tan x\\).",
+    "questionText": "Assertion (A): ∫ sec²x dx = tan x + C. Reason (R): sec²x = 1 + tan²x for every x at which tan x is defined.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -2489,10 +2490,10 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Assertion (A) is true because the derivative of tan x is sec²x. Reason (R) is also true, but it is about sec x, not tan x. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] \\(\\frac{d}{dx}\\)(tan x) = sec²x, so Assertion (A) is true. Reason (R) is a true identity, but the integral comes from the derivative of tan x, not from this identity. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-65-5-1-20",
@@ -2521,7 +2522,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] Assertion (A) is true: the value is 1/3 − 1/4 = 1/12 > 0. Reason (R) fails at its edge case: f(x) = 0 on [a, b] satisfies f ≥ 0 but its integral is 0, so the conclusion can only be ≥ 0. Assertion (A) is true and Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2026-27-19",
@@ -2550,7 +2551,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] Reason (R) is the true standard form. Here a² = 9, so a = 3 and the integral is sin⁻¹(x/3) + C, not sin⁻¹(x/9) + C. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-65-5-1-20",
@@ -2567,7 +2568,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): \\(\\int_{0}^{1} \\frac{dx}{1 + x^{2}} = \\frac{\\pi}{4}\\). Reason (R): \\(\\int_{0}^{1} \\frac{x}{1 + x^{2}}\\,dx = \\frac{1}{2}\\log 2\\).",
+    "questionText": "Assertion (A): \\(\\int_{-2}^{-1} \\frac{dx}{x^{2} + 4x + 5} = \\frac{\\pi}{4}\\). Reason (R): x² + 4x + 5 > 0 for every real x.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -2576,10 +2577,10 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Assertion (A): \\(\\Big[\\tan^{-1}x\\Big]_{0}^{1}\\) = π/4, true. Reason (R): \\(\\Big[\\frac{1}{2}\\log(1 + x^{2})\\Big]_{0}^{1}\\) = (1/2) log 2, true. They are separate results. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] x² + 4x + 5 = (x + 2)² + 1, so the integral is \\(\\Big[\\tan^{-1}(x + 2)\\Big]_{-2}^{-1}\\) = π/4 − 0: Assertion (A) is true. Reason (R) is true and makes the integrand defined everywhere, but it does not give the value. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2026-27-19",
@@ -2596,19 +2597,19 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): \\(\\int_{1}^{e} \\frac{\\log x}{x}\\,dx = \\frac{1}{2}\\). Reason (R): log x is strictly increasing on (0, ∞).",
+    "questionText": "Assertion (A): \\(\\int_{1}^{e} \\frac{\\log x}{x^{2}}\\,dx = 1 - \\frac{2}{e}\\). Reason (R): \\(\\int uv\\,dx = u\\int v\\,dx - \\int\\left(\\frac{du}{dx}\\int v\\,dx\\right)dx\\).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Put log x = t: the integral is \\(\\int_{0}^{1} t\\,dt\\) = 1/2, so Assertion (A) is true. Reason (R) is true but is not used in the evaluation. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] By Reason (R) with u = log x, v = 1/x²: \\(\\int \\frac{\\log x}{x^{2}}\\,dx = -\\frac{\\log x}{x} - \\frac{1}{x}\\). So the value is \\(\\left(-\\frac{1}{e} - \\frac{1}{e}\\right) - (0 - 1) = 1 - \\frac{2}{e}\\). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-65-5-1-20",
@@ -2623,7 +2624,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Assertion (A): \\(\\int_{0}^{\\pi} x\\cos^{2}x\\,dx = \\frac{\\pi^{2}}{4}\\). Reason (R): If f(a − x) = f(x), then \\(\\int_{0}^{a} xf(x)\\,dx = \\frac{a}{2}\\int_{0}^{a} f(x)\\,dx\\).",
     "options": [
@@ -2637,7 +2638,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] Reason (R) is true (it follows from \\(\\int_{0}^{a} f(x)\\,dx = \\int_{0}^{a} f(a - x)\\,dx\\)). With a = π and cos²(π − x) = cos²x: the integral is \\(\\frac{\\pi}{2}\\int_{0}^{\\pi} \\cos^{2}x\\,dx = \\frac{\\pi}{2} \\cdot \\frac{\\pi}{2} = \\frac{\\pi^{2}}{4}\\). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2026-27-19",
@@ -2652,7 +2653,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Assertion (A): \\(\\int_{1}^{3} (x - 2)^{3}\\,dx = 0\\). Reason (R): If f is an odd function, then \\(\\int_{a}^{b} f(x)\\,dx = 0\\) for all a and b.",
     "options": [
@@ -2666,7 +2667,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] Assertion (A) is true: \\(\\Big[\\frac{(x - 2)^{4}}{4}\\Big]_{1}^{3}\\) = 1/4 − 1/4 = 0 (the integrand is odd about x = 2). Reason (R) is false: an odd function integrates to 0 only on [−a, a]; for example \\(\\int_{0}^{1} x\\,dx\\) = 1/2. Assertion (A) is true and Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-65-5-1-20",
@@ -2695,7 +2696,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] Reason (R) is true. With n = −2 it gives \\(\\int x^{-2}\\,dx = -\\frac{1}{x} + C\\), so Assertion (A) is false. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2026-27-19",
@@ -2712,7 +2713,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): \\(\\int_{0}^{\\pi/4} \\tan^{2}x\\,dx = 1 - \\frac{\\pi}{4}\\). Reason (R): tan x is strictly increasing on (0, π/4).",
+    "questionText": "Assertion (A): \\(\\int_{0}^{\\pi/4} \\tan^{2}x\\,dx = 1 - \\frac{\\pi}{4}\\). Reason (R): tan²x ≤ tan x for every x in [0, π/4].",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -2721,10 +2722,10 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] \\(\\int_{0}^{\\pi/4} (\\sec^{2}x - 1)\\,dx = \\Big[\\tan x - x\\Big]_{0}^{\\pi/4}\\) = 1 − π/4, so Assertion (A) is true. Reason (R) is true but is not used. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] tan²x = sec²x − 1, so the value is \\(\\Big[\\tan x - x\\Big]_{0}^{\\pi/4} = 1 - \\frac{\\pi}{4}\\): Assertion (A) is true. Reason (R) is true (0 ≤ tan x ≤ 1 there), but a comparison does not give the value. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-65-5-1-20",

@@ -1,4 +1,4 @@
-// Class 12 Maths — LazyTopper-authored questions, chapter: Application of Derivatives (C12-AUTHORED-3 CALC, 11 Dec 2026).
+// Class 12 Maths — LazyTopper-authored questions, chapter: Application of Derivatives (C12-AUTHORED-3 CALC, 11 Dec 2026; round 2 after the examiner reviews).
 // Each row is ORIGINAL (own context, numbers and wording), modelled on the official bank row named in `shapedFrom` / `modelledOn`.
 // Reference books gave question types only; no reference or official question is copied, reworded or renumbered.
 // Internal provenance fields (origin / questionProvenance / shapedFrom / modelledOn) must never be shown to students.
@@ -22,11 +22,10 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "answer": "C = 3kx² + 4kV/x is least when V = 3x³/2, i.e. h = 3x/2",
     "solutionSteps": [
       "[1 mark] Let the base have side x m and the height be h m. Cost C = kx² (base) + 2kx² (lid) + 4kxh (sides) = 3kx² + 4kxh.",
-      "[0.5 mark] x²h = V gives h = V/x², so C(x) = 3kx² + 4kV/x, x > 0.",
+      "[1 mark] x²h = V gives h = V/x², so C(x) = 3kx² + 4kV/x, x > 0.",
       "[1 mark] \\(\\frac{dC}{dx} = 6kx - \\frac{4kV}{x^{2}}\\) = 0 gives 6x³ = 4V, i.e. V = 3x³/2.",
       "[1 mark] \\(\\frac{d^{2}C}{dx^{2}} = 6k + \\frac{8kV}{x^{3}}\\) > 0 for x > 0, so C is least when V = 3x³/2.",
-      "[1 mark] Then h = V/x² = 3x³/(2x²) = 3x/2.",
-      "[0.5 mark] So the cost is least when the height is 3/2 times the side of the base."
+      "[1 mark] Then h = V/x² = 3x/2: the cost is least when the height is 3/2 times the side of the base."
     ],
     "finalAnswer": "C = 3kx² + 4kV/x is least when V = 3x³/2, i.e. h = 3x/2",
     "isCompetencyBased": true,
@@ -50,11 +49,10 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "answer": "C = 6kπr² + 2kV/r is least when V = 6πr³, i.e. h = 6r",
     "solutionSteps": [
       "[1 mark] Let the radius be r cm, the height h cm and the curved-surface metal cost ₹k per cm². Cost C = 3k(2πr²) + k(2πrh) = 6kπr² + 2kπrh.",
-      "[0.5 mark] πr²h = V gives h = V/(πr²), so C(r) = 6kπr² + 2kV/r, r > 0.",
+      "[1 mark] πr²h = V gives h = V/(πr²), so C(r) = 6kπr² + 2kV/r, r > 0.",
       "[1 mark] \\(\\frac{dC}{dr} = 12k\\pi r - \\frac{2kV}{r^{2}}\\) = 0 gives V = 6πr³.",
       "[1 mark] \\(\\frac{d^{2}C}{dr^{2}} = 12k\\pi + \\frac{4kV}{r^{3}}\\) > 0, so C is least when V = 6πr³.",
-      "[1 mark] Then πr²h = 6πr³, so h = 6r.",
-      "[0.5 mark] The cost is least when the height is 6 times the radius."
+      "[1 mark] Then πr²h = 6πr³, so h = 6r: the cost is least when the height is 6 times the radius."
     ],
     "finalAnswer": "C = 6kπr² + 2kV/r is least when V = 6πr³, i.e. h = 6r",
     "isCompetencyBased": true,
@@ -78,11 +76,10 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "answer": "S = 2x² + 3V/x is least when V = 4x³/3, i.e. h = 2x/3",
     "solutionSteps": [
       "[1 mark] Let the breadth be x, the length 2x and the depth h. Metal S = 2x² (base) + 2(2xh) + 2(xh) = 2x² + 6xh.",
-      "[0.5 mark] 2x²h = V gives h = V/(2x²), so S(x) = 2x² + 3V/x, x > 0.",
+      "[1 mark] 2x²h = V gives h = V/(2x²), so S(x) = 2x² + 3V/x, x > 0.",
       "[1 mark] \\(\\frac{dS}{dx} = 4x - \\frac{3V}{x^{2}}\\) = 0 gives V = 4x³/3.",
       "[1 mark] \\(\\frac{d^{2}S}{dx^{2}} = 4 + \\frac{6V}{x^{3}}\\) > 0, so S is least when V = 4x³/3.",
-      "[1 mark] Then h = V/(2x²) = (4x³/3)/(2x²) = 2x/3.",
-      "[0.5 mark] So the least metal is used when the depth is 2/3 of the breadth."
+      "[1 mark] Then h = V/(2x²) = 2x/3: the least metal is used when the depth is 2/3 of the breadth."
     ],
     "finalAnswer": "S = 2x² + 3V/x is least when V = 4x³/3, i.e. h = 2x/3",
     "isCompetencyBased": true,
@@ -100,7 +97,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "A designer fits a box with a square base inside a hollow glass sphere of radius R, so that all eight corners of the box touch the sphere. Show that the box of greatest volume is a cube.",
     "answer": "V = 2R²h − h³/2 is greatest at h = 2R/√3, where x = 2R/√3 = h: a cube",
@@ -161,12 +158,11 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "questionText": "A factory makes closed cylindrical tins of fixed volume V. The curved surface is rolled from a rectangle with no waste, but each circular end is cut from a square sheet whose side equals the diameter of the end, and the corners are thrown away. Show that the metal used (including the waste) is least when the ratio of the height of the tin to its diameter is 4 : π.",
     "answer": "M = 8r² + 2V/r is least when V = 8r³, i.e. h : 2r = 4 : π",
     "solutionSteps": [
-      "[1 mark] Let the radius be r and the height h. Metal used M = 2(2r)² + 2πrh = 8r² + 2πrh.",
-      "[0.5 mark] πr²h = V gives h = V/(πr²), so M(r) = 8r² + 2V/r, r > 0.",
+      "[1 mark] Let the radius be r and the height h. Curved surface 2πrh; each end is cut from a square of side 2r, so the two ends use 2 × 4r² = 8r². Metal M = 8r² + 2πrh.",
+      "[1 mark] πr²h = V gives h = V/(πr²), so M(r) = 8r² + 2V/r, r > 0.",
       "[1 mark] \\(\\frac{dM}{dr} = 16r - \\frac{2V}{r^{2}}\\) = 0 gives V = 8r³.",
       "[1 mark] \\(\\frac{d^{2}M}{dr^{2}} = 16 + \\frac{4V}{r^{3}}\\) > 0, so M is least when V = 8r³.",
-      "[1 mark] Then πr²h = 8r³, so h = 8r/π and \\(\\frac{h}{2r} = \\frac{4}{\\pi}\\).",
-      "[0.5 mark] The ratio of height to diameter is 4 : π."
+      "[1 mark] Then πr²h = 8r³ gives h = 8r/π, so h : 2r = 8r/π : 2r = 4 : π."
     ],
     "finalAnswer": "M = 8r² + 2V/r is least when V = 8r³, i.e. h : 2r = 4 : π",
     "isCompetencyBased": true,
@@ -194,7 +190,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
       "[1 mark] Greatest profit P(36) = 2592 − 1296 − 500 = ₹796."
     ],
     "finalAnswer": "36 plates; greatest profit ₹796",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-71",
@@ -219,7 +215,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
       "[1 mark] P(6) = 200 + 288 − 144 = 344 rabbits, after 6 months."
     ],
     "finalAnswer": "After 6 months; 344 rabbits",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEPP-2023-24-24b",
@@ -236,15 +232,15 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The average cost of making x lamps is A(x) = x/5 + 20 + 500/x rupees per lamp. Find the number of lamps for which the average cost is least, and the least average cost.",
-    "answer": "50 lamps; ₹40 per lamp",
+    "questionText": "The average cost of producing x tonnes of a dye is A(x) = x + 20 + 4000/x² thousand rupees per tonne, x > 0. Find the output for which the average cost is least, and the least average cost.",
+    "answer": "20 tonnes; least average cost ₹50 thousand per tonne",
     "solutionSteps": [
-      "[0.5 mark] A′(x) = 1/5 − 500/x² = 0 gives x² = 2500, so x = 50.",
-      "[0.5 mark] A″(x) = 1000/x³ > 0, so A is least at x = 50.",
-      "[1 mark] A(50) = 10 + 20 + 10 = ₹40 per lamp."
+      "[0.5 mark] A′(x) = 1 − 8000/x³ = 0 gives x³ = 8000, so x = 20.",
+      "[0.5 mark] A″(x) = 24000/x⁴ > 0, so A is least at x = 20.",
+      "[1 mark] A(20) = 20 + 20 + 10 = 50 thousand rupees per tonne."
     ],
-    "finalAnswer": "50 lamps; ₹40 per lamp",
-    "isCompetencyBased": true,
+    "finalAnswer": "20 tonnes; least average cost ₹50 thousand per tonne",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-71",
@@ -269,7 +265,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
       "[1 mark] h(3) = 2 + 90 − 45 = 47 m."
     ],
     "finalAnswer": "47 m (at t = 3 s)",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEPP-2023-24-24b",
@@ -312,15 +308,15 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The temperature of a chemical mixture t minutes after heating starts is T(t) = t³ − 12t² + 45t + 20 °C, 0 ≤ t ≤ 6. Find the highest temperature of the mixture in this period, and when it occurs.",
-    "answer": "74 °C, at t = 3 min and at t = 6 min",
+    "questionText": "The temperature of a chemical mixture t minutes after heating starts is T(t) = 2t³ − 27t² + 108t + 20 °C, 0 ≤ t ≤ 7. Find the highest temperature of the mixture in this period, and when it is reached.",
+    "answer": "155 °C, at t = 3 min",
     "solutionSteps": [
-      "[1 mark] T′(t) = 3t² − 24t + 45 = 3(t − 3)(t − 5), so the critical points are t = 3 and t = 5.",
-      "[1.5 marks] T(0) = 20, T(3) = 27 − 108 + 135 + 20 = 74, T(5) = 125 − 300 + 225 + 20 = 70, T(6) = 216 − 432 + 270 + 20 = 74.",
-      "[0.5 mark] The highest temperature is 74 °C, reached at t = 3 and again at t = 6."
+      "[1 mark] T′(t) = 6t² − 54t + 108 = 6(t − 3)(t − 6), so the critical points are t = 3 and t = 6.",
+      "[1.5 marks] T(0) = 20, T(3) = 54 − 243 + 324 + 20 = 155, T(6) = 432 − 972 + 648 + 20 = 128, T(7) = 686 − 1323 + 756 + 20 = 139.",
+      "[0.5 mark] The highest temperature is 155 °C, at t = 3 minutes."
     ],
-    "finalAnswer": "74 °C, at t = 3 min and at t = 6 min",
-    "isCompetencyBased": true,
+    "finalAnswer": "155 °C, at t = 3 min",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEPP-2023-24-24b",
@@ -362,15 +358,15 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The cost of running a truck at a steady speed of v km/h is C(v) = 400/v + v/4 rupees per km (driver's wages plus fuel). Find the speed at which the cost per km is least, and the least cost.",
-    "answer": "40 km/h; ₹20 per km",
+    "questionText": "The cost of running a truck at a steady speed of v km/h is C(v) = 640/v + v²/200 rupees per km (the driver's wages of ₹640 an hour plus fuel). Find the speed at which the cost per km is least, and the least cost.",
+    "answer": "40 km/h; ₹24 per km",
     "solutionSteps": [
-      "[1 mark] C′(v) = −400/v² + 1/4 = 0 gives v² = 1600, so v = 40 (v > 0).",
-      "[1 mark] C″(v) = 800/v³ > 0 at v = 40, so C is least there.",
-      "[1 mark] C(40) = 10 + 10 = ₹20 per km."
+      "[1 mark] C′(v) = −640/v² + v/100 = 0 gives v³ = 64000, so v = 40.",
+      "[1 mark] C″(v) = 1280/v³ + 1/100 > 0, so C is least at v = 40.",
+      "[1 mark] C(40) = 16 + 8 = ₹24 per km, at 40 km/h."
     ],
-    "finalAnswer": "40 km/h; ₹20 per km",
-    "isCompetencyBased": true,
+    "finalAnswer": "40 km/h; ₹24 per km",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEPP-2023-24-24b",
@@ -395,7 +391,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
       "[1 mark] C(2) = 40/8 = 5 mg/L, 2 hours after the dose."
     ],
     "finalAnswer": "After 2 hours; 5 mg/L",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-71",
@@ -463,15 +459,15 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "A wildlife survey models the number of rabbits in a reserve t months after a count as P(t) = t³ − 9t² + 24t + 30, 0 ≤ t ≤ 6. When during these 6 months is the number greatest, and what is it?",
-    "answer": "At t = 6 months; 66 rabbits",
+    "questionText": "A city's daily metro ridership, in thousands, t months after a new line opens is modelled by P(t) = 2t³ − 33t² + 168t + 100, 0 ≤ t ≤ 10. When in these 10 months is the ridership greatest, and what is it?",
+    "answer": "At t = 10 months; 480 thousand riders a day",
     "solutionSteps": [
-      "[1 mark] P′(t) = 3t² − 18t + 24 = 3(t − 2)(t − 4), so the critical points are t = 2 and t = 4.",
-      "[1 mark] P(0) = 30, P(2) = 8 − 36 + 48 + 30 = 50, P(4) = 64 − 144 + 96 + 30 = 46, P(6) = 216 − 324 + 144 + 30 = 66.",
-      "[1 mark] The greatest number is 66, at t = 6 months (the end of the period); the local maximum at t = 2 is not the greatest value."
+      "[1 mark] P′(t) = 6t² − 66t + 168 = 6(t − 4)(t − 7), so the critical points are t = 4 and t = 7.",
+      "[1 mark] P(0) = 100, P(4) = 128 − 528 + 672 + 100 = 372, P(7) = 686 − 1617 + 1176 + 100 = 345, P(10) = 2000 − 3300 + 1680 + 100 = 480.",
+      "[1 mark] The greatest ridership is 480 thousand, at t = 10 (the end of the period); the local maximum at t = 4 is not the greatest value."
     ],
-    "finalAnswer": "At t = 6 months; 66 rabbits",
-    "isCompetencyBased": true,
+    "finalAnswer": "At t = 10 months; 480 thousand riders a day",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEPP-2023-24-24b",
@@ -488,15 +484,15 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Find the point on the curve y = −x³ + 6x² + 7 at which the slope of the curve is greatest, and find the greatest slope.",
-    "answer": "At (2, 23); greatest slope 12",
+    "questionText": "For f(x) = −2x³ + 9x² + 4, find the value of x at which f′(x) is greatest, and the greatest value of f′(x).",
+    "answer": "x = 3/2; greatest value of f′(x) is 27/2",
     "solutionSteps": [
-      "[0.5 mark] The slope is m = \\(\\frac{dy}{dx}\\) = −3x² + 12x.",
-      "[0.5 mark] \\(\\frac{dm}{dx}\\) = −6x + 12 = 0 gives x = 2.",
-      "[0.5 mark] \\(\\frac{d^{2}m}{dx^{2}}\\) = −6 < 0, so m is greatest at x = 2.",
-      "[0.5 mark] The greatest slope is m(2) = 12, at the point (2, 23)."
+      "[0.5 mark] f′(x) = −6x² + 18x.",
+      "[0.5 mark] f″(x) = −12x + 18 = 0 gives x = 3/2.",
+      "[0.5 mark] f‴(x) = −12 < 0, so f′ is greatest at x = 3/2.",
+      "[0.5 mark] The greatest value of f′(x) is f′(3/2) = −27/2 + 27 = 27/2."
     ],
-    "finalAnswer": "At (2, 23); greatest slope 12",
+    "finalAnswer": "x = 3/2; greatest value of f′(x) is 27/2",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -514,15 +510,15 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "For x > 0, find the value of x at which the slope of the curve y = 4x³ − x⁴ is greatest, and find the greatest slope.",
-    "answer": "x = 2; greatest slope 16",
+    "questionText": "For f(x) = 5x⁴ − x⁵, x > 0, find the value of x at which f′(x) is greatest, and the greatest value of f′(x).",
+    "answer": "x = 3; greatest value of f′(x) is 135",
     "solutionSteps": [
-      "[0.5 mark] The slope is m = \\(\\frac{dy}{dx}\\) = 12x² − 4x³.",
-      "[0.5 mark] \\(\\frac{dm}{dx}\\) = 24x − 12x² = 12x(2 − x) = 0 gives x = 2 (x > 0).",
-      "[0.5 mark] \\(\\frac{d^{2}m}{dx^{2}}\\) = 24 − 24x = −24 < 0 at x = 2, so m is greatest there.",
-      "[0.5 mark] The greatest slope is m(2) = 48 − 32 = 16."
+      "[0.5 mark] f′(x) = 20x³ − 5x⁴.",
+      "[0.5 mark] f″(x) = 60x² − 20x³ = 20x²(3 − x) = 0 gives x = 3 (x > 0).",
+      "[0.5 mark] f‴(x) = 120x − 60x² = −180 < 0 at x = 3, so f′ is greatest there.",
+      "[0.5 mark] The greatest value of f′(x) is f′(3) = 540 − 405 = 135."
     ],
-    "finalAnswer": "x = 2; greatest slope 16",
+    "finalAnswer": "x = 3; greatest value of f′(x) is 135",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -538,17 +534,17 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "section": "B",
     "marks": 2,
     "format": "VSA",
-    "difficulty": "Medium",
+    "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Find the point on the curve y = x³ − 6x² + 9x + 4 at which the slope of the curve is least, and find the least slope.",
-    "answer": "At (2, 6); least slope −3",
+    "questionText": "For f(x) = x³ − 6x² − 15x + 4, find the value of x at which f′(x) is least, and the least value of f′(x).",
+    "answer": "x = 2; least value of f′(x) is −27",
     "solutionSteps": [
-      "[0.5 mark] The slope is m = \\(\\frac{dy}{dx}\\) = 3x² − 12x + 9.",
-      "[0.5 mark] \\(\\frac{dm}{dx}\\) = 6x − 12 = 0 gives x = 2.",
-      "[0.5 mark] \\(\\frac{d^{2}m}{dx^{2}}\\) = 6 > 0, so m is least at x = 2.",
-      "[0.5 mark] The least slope is m(2) = 12 − 24 + 9 = −3, at the point (2, 6)."
+      "[0.5 mark] f′(x) = 3x² − 12x − 15.",
+      "[0.5 mark] f″(x) = 6x − 12 = 0 gives x = 2.",
+      "[0.5 mark] f‴(x) = 6 > 0, so f′ is least at x = 2.",
+      "[0.5 mark] The least value of f′(x) is f′(2) = 12 − 24 − 15 = −27."
     ],
-    "finalAnswer": "At (2, 6); least slope −3",
+    "finalAnswer": "x = 2; least value of f′(x) is −27",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -566,7 +562,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): f(x) = 2x + cos x is strictly increasing on \\(\\mathbf{R}\\). Reason (R): For f(x) = 2x + cos x, f′(x) = 2 − sin x ≥ 1 > 0 for every real x.",
+    "questionText": "Assertion (A): f(x) = 4x − cos 3x is strictly increasing on \\(\\mathbf{R}\\). Reason (R): f′(x) = 4 + 3 sin 3x ≥ 1 > 0 for every real x.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -575,10 +571,10 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Reason (R) is true, since sin x ≤ 1. A function with f′(x) > 0 on \\(\\mathbf{R}\\) is strictly increasing on \\(\\mathbf{R}\\), so Reason (R) gives Assertion (A). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] Reason (R) is true, since sin 3x ≥ −1. A function with f′(x) > 0 on \\(\\mathbf{R}\\) is strictly increasing on \\(\\mathbf{R}\\), so Reason (R) gives Assertion (A). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2025-65-2-1-2",
@@ -595,7 +591,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): f(x) = x² − 4x is strictly decreasing on (−∞, 2). Reason (R): f(x) = x² − 4x is strictly decreasing on (−∞, 4).",
+    "questionText": "Assertion (A): f(x) = 5 + 8x − 2x² is strictly increasing on (−∞, 2). Reason (R): f(x) = 5 + 8x − 2x² is strictly increasing on (−∞, 4).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -604,10 +600,10 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] f′(x) = 2x − 4 < 0 exactly when x < 2, so Assertion (A) is true. Reason (R) is false: on (2, 4), f′(x) > 0 and f is strictly increasing. Assertion (A) is true and Reason (R) is false. Correct option: (C)."
+      "[1 mark] f′(x) = 8 − 4x > 0 exactly when x < 2, so Assertion (A) is true. Reason (R) is false: on (2, 4), f′(x) < 0 and f is strictly decreasing. Assertion (A) is true and Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2025-65-4-1-13",
@@ -624,18 +620,18 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The function f(x) = x² − 6x + 5 is strictly decreasing on:",
+    "questionText": "The function f(x) = 2x² + 10x − 1 is strictly decreasing on:",
     "options": [
-      "(−∞, 3)",
-      "(3, ∞)",
-      "(1, 5)",
-      "(−∞, 6)"
+      "(−5/2, ∞)",
+      "(−∞, 5/2)",
+      "(−5, 0)",
+      "(−∞, −5/2)"
     ],
-    "answer": "(−∞, 3)",
+    "answer": "(−∞, −5/2)",
     "solutionSteps": [
-      "[1 mark] f′(x) = 2x − 6 < 0 exactly when x < 3, so f is strictly decreasing on (−∞, 3). Correct option: (A)."
+      "[1 mark] f′(x) = 4x + 10 < 0 exactly when x < −5/2, so f is strictly decreasing on (−∞, −5/2). Correct option: (D)."
     ],
-    "finalAnswer": "(A) (−∞, 3)",
+    "finalAnswer": "(D) (−∞, −5/2)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -651,20 +647,20 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The function f(x) = \\(e^{-2x}\\), x ∈ \\(\\mathbf{R}\\), is:",
+    "questionText": "The function f(x) = x − \\(e^{x}\\), x ∈ \\(\\mathbf{R}\\), is:",
     "options": [
-      "constant on \\(\\mathbf{R}\\)",
-      "strictly decreasing on \\(\\mathbf{R}\\)",
       "strictly increasing on \\(\\mathbf{R}\\)",
-      "strictly increasing on (−∞, 0) and strictly decreasing on (0, ∞)"
+      "strictly decreasing on \\(\\mathbf{R}\\)",
+      "strictly increasing on (−∞, 0) and strictly decreasing on (0, ∞)",
+      "strictly decreasing on (−∞, 0) and strictly increasing on (0, ∞)"
     ],
-    "answer": "strictly decreasing on \\(\\mathbf{R}\\)",
+    "answer": "strictly increasing on (−∞, 0) and strictly decreasing on (0, ∞)",
     "solutionSteps": [
-      "[1 mark] f′(x) = \\(-2e^{-2x}\\) < 0 for every x, so f is strictly decreasing on \\(\\mathbf{R}\\). Correct option: (B)."
+      "[1 mark] f′(x) = 1 − \\(e^{x}\\), which is positive for x < 0 and negative for x > 0. Correct option: (C)."
     ],
-    "finalAnswer": "(B) strictly decreasing on \\(\\mathbf{R}\\)",
+    "finalAnswer": "(C) strictly increasing on (−∞, 0) and strictly decreasing on (0, ∞)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -682,18 +678,18 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In the interval (0, 2π), the function f(x) = sin x − cos x is strictly decreasing on:",
+    "questionText": "In the interval (0, 2π), the function f(x) = √3x + 2 cos x is strictly decreasing on:",
     "options": [
-      "(0, 3π/4)",
-      "(π/2, 3π/2)",
-      "(3π/4, 7π/4)",
-      "(π/4, 5π/4)"
+      "(0, π/3)",
+      "(π/3, 2π/3)",
+      "(π/6, 5π/6)",
+      "(2π/3, 2π)"
     ],
-    "answer": "(3π/4, 7π/4)",
+    "answer": "(π/3, 2π/3)",
     "solutionSteps": [
-      "[1 mark] f′(x) = cos x + sin x = √2 sin(x + π/4), which is negative when π < x + π/4 < 2π, i.e. 3π/4 < x < 7π/4. Correct option: (C)."
+      "[1 mark] f′(x) = √3 − 2 sin x < 0 exactly when sin x > √3/2, i.e. π/3 < x < 2π/3. Correct option: (B)."
     ],
-    "finalAnswer": "(C) (3π/4, 7π/4)",
+    "finalAnswer": "(B) (π/3, 2π/3)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -714,15 +710,15 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "questionText": "The radius of a spherical balloon increases at 2 cm/s. The rate at which its volume increases when the radius is 5 cm is:",
     "options": [
       "100π cm³/s",
+      "200π cm³/s",
       "50π cm³/s",
-      "400π cm³/s",
-      "200π cm³/s"
+      "400π cm³/s"
     ],
     "answer": "200π cm³/s",
     "solutionSteps": [
-      "[1 mark] V = (4/3)πr³, so \\(\\frac{dV}{dt} = 4\\pi r^{2}\\frac{dr}{dt}\\) = 4π × 25 × 2 = 200π cm³/s. Correct option: (D)."
+      "[1 mark] V = (4/3)πr³, so \\(\\frac{dV}{dt} = 4\\pi r^{2}\\frac{dr}{dt}\\) = 4π × 25 × 2 = 200π cm³/s. Correct option: (B)."
     ],
-    "finalAnswer": "(D) 200π cm³/s",
+    "finalAnswer": "(B) 200π cm³/s",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -742,16 +738,16 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "bloomSkill": "Applying",
     "questionText": "An ice cube melts so that its edge decreases at 0.2 cm per minute. When the edge is 5 cm, its volume is changing at:",
     "options": [
-      "−15 cm³ per minute",
       "−5 cm³ per minute",
       "−25 cm³ per minute",
-      "15 cm³ per minute"
+      "15 cm³ per minute",
+      "−15 cm³ per minute"
     ],
     "answer": "−15 cm³ per minute",
     "solutionSteps": [
-      "[1 mark] V = a³, so \\(\\frac{dV}{dt} = 3a^{2}\\frac{da}{dt}\\) = 3 × 25 × (−0.2) = −15 cm³ per minute. Correct option: (A)."
+      "[1 mark] V = a³, so \\(\\frac{dV}{dt} = 3a^{2}\\frac{da}{dt}\\) = 3 × 25 × (−0.2) = −15 cm³ per minute. Correct option: (D)."
     ],
-    "finalAnswer": "(A) −15 cm³ per minute",
+    "finalAnswer": "(D) −15 cm³ per minute",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -771,16 +767,16 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "bloomSkill": "Applying",
     "questionText": "A shop's revenue from selling x school bags is R(x) = 60x − x²/2 rupees. The marginal revenue when x = 20 is:",
     "options": [
-      "₹60",
-      "₹40",
       "₹1000",
-      "₹20"
+      "₹20",
+      "₹40",
+      "₹60"
     ],
     "answer": "₹40",
     "solutionSteps": [
-      "[1 mark] Marginal revenue = R′(x) = 60 − x, which is ₹40 at x = 20. Correct option: (B)."
+      "[1 mark] Marginal revenue = R′(x) = 60 − x, which is ₹40 at x = 20. Correct option: (C)."
     ],
-    "finalAnswer": "(B) ₹40",
+    "finalAnswer": "(C) ₹40",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -798,23 +794,23 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A tailor's profit from x shirts a week is P(x) = 120x − x² rupees. The profit is strictly increasing for:",
+    "questionText": "A rectangular notice board is to have a perimeter of 120 cm. Its area A, as a function of its width x cm, is strictly increasing for:",
     "options": [
-      "0 < x < 120",
-      "x > 120",
+      "30 < x < 60",
       "0 < x < 60",
-      "x > 60"
+      "0 < x < 30",
+      "0 < x < 120"
     ],
-    "answer": "0 < x < 60",
+    "answer": "0 < x < 30",
     "solutionSteps": [
-      "[1 mark] P′(x) = 120 − 2x > 0 exactly when x < 60, so P is strictly increasing for 0 < x < 60. Correct option: (C)."
+      "[1 mark] The length is 60 − x, so A(x) = x(60 − x), 0 < x < 60. A′(x) = 60 − 2x > 0 exactly when x < 30. Correct option: (C)."
     ],
-    "finalAnswer": "(C) 0 < x < 60",
+    "finalAnswer": "(C) 0 < x < 30",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-CBSEQB-76",
-    "modelledOn": "C12M-CBSEQB-76"
+    "shapedFrom": "C12M-CBSEQB-77",
+    "modelledOn": "C12M-CBSEQB-77"
   },
   {
     "id": "C12M-LT-AD-116",
@@ -827,18 +823,18 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A fairground ride's height is h(t) = −t³ + 6t² + 2 metres, 0 ≤ t ≤ 5, with t in seconds. At what time is the ride rising fastest?",
+    "questionText": "A fairground ride's height is h(t) = −t³ + 9t² + 5 metres, 0 ≤ t ≤ 6, with t in seconds. At what time is the ride rising fastest?",
     "options": [
-      "t = 4 s",
+      "t = 3 s",
+      "t = 6 s",
       "t = 0 s",
-      "t = 5 s",
-      "t = 2 s"
+      "t = 4 s"
     ],
-    "answer": "t = 2 s",
+    "answer": "t = 3 s",
     "solutionSteps": [
-      "[1 mark] The rate of rise is h′(t) = −3t² + 12t. Its derivative −6t + 12 is 0 at t = 2, and the second derivative is −6 < 0, so h′ is greatest at t = 2 (h′(2) = 12, while h′(0) = 0 and h′(5) = −15). Correct option: (D)."
+      "[1 mark] The rate of rise is h′(t) = −3t² + 18t; h″(t) = −6t + 18 = 0 at t = 3 and h‴ = −6 < 0, so h′ is greatest at t = 3 (h′(3) = 27, h′(0) = h′(6) = 0). Correct option: (A)."
     ],
-    "finalAnswer": "(D) t = 2 s",
+    "finalAnswer": "(A) t = 3 s",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -858,16 +854,16 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "bloomSkill": "Applying",
     "questionText": "Oil spreads on calm water in a circular patch whose area grows at 10π m² per minute. The rate at which the radius grows when the radius is 5 m is:",
     "options": [
-      "1 m per minute",
       "2 m per minute",
       "1/2 m per minute",
+      "1 m per minute",
       "1/5 m per minute"
     ],
     "answer": "1 m per minute",
     "solutionSteps": [
-      "[1 mark] A = πr², so \\(\\frac{dA}{dt} = 2\\pi r\\frac{dr}{dt}\\): 10π = 2π × 5 × \\(\\frac{dr}{dt}\\), giving \\(\\frac{dr}{dt}\\) = 1 m per minute. Correct option: (A)."
+      "[1 mark] A = πr², so \\(\\frac{dA}{dt} = 2\\pi r\\frac{dr}{dt}\\): 10π = 2π × 5 × \\(\\frac{dr}{dt}\\), giving \\(\\frac{dr}{dt}\\) = 1 m per minute. Correct option: (C)."
     ],
-    "finalAnswer": "(A) 1 m per minute",
+    "finalAnswer": "(C) 1 m per minute",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -885,19 +881,19 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The average cost of producing x units of a toy is A(x) = x + 100/x rupees. The average cost is strictly decreasing for:",
+    "questionText": "A firm's total cost of producing x tonnes of a chemical is C(x) = 0.02x³ − 3x² + 200x + 500 thousand rupees. Its marginal cost decreases as the output increases while:",
     "options": [
-      "x > 100",
-      "0 < x < 10",
-      "x > 10",
-      "0 < x < 100"
+      "0 < x < 50",
+      "x > 50",
+      "0 < x < 100",
+      "x > 100"
     ],
-    "answer": "0 < x < 10",
+    "answer": "0 < x < 50",
     "solutionSteps": [
-      "[1 mark] A′(x) = 1 − 100/x² < 0 exactly when x² < 100, i.e. 0 < x < 10. Correct option: (B)."
+      "[1 mark] Marginal cost MC = C′(x) = 0.06x² − 6x + 200, and \\(\\frac{d}{dx}\\)(MC) = 0.12x − 6 < 0 exactly when x < 50. Correct option: (A)."
     ],
-    "finalAnswer": "(B) 0 < x < 10",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) 0 < x < 50",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-77",
@@ -914,23 +910,23 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A shop's daily sales of umbrellas over a rainy week follow S(t) = t³ − 9t² + 24t + 10, 0 ≤ t ≤ 7, with t in days. Sales are strictly decreasing during:",
+    "questionText": "A shop's daily sales of umbrellas over the 9 days of a monsoon spell follow S(t) = 2t³ − 27t² + 84t + 60, 0 ≤ t ≤ 9, with t in days. Sales are strictly decreasing during:",
     "options": [
-      "(4, 7)",
-      "(0, 4)",
-      "(2, 4)",
+      "(7, 9)",
+      "(2, 7)",
+      "(0, 7)",
       "(0, 2)"
     ],
-    "answer": "(2, 4)",
+    "answer": "(2, 7)",
     "solutionSteps": [
-      "[1 mark] S′(t) = 3t² − 18t + 24 = 3(t − 2)(t − 4) < 0 exactly when 2 < t < 4. Correct option: (C)."
+      "[1 mark] S′(t) = 6t² − 54t + 84 = 6(t − 2)(t − 7), which is negative exactly for 2 < t < 7. Correct option: (B)."
     ],
-    "finalAnswer": "(C) (2, 4)",
-    "isCompetencyBased": true,
+    "finalAnswer": "(B) (2, 7)",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-CBSEQB-76",
-    "modelledOn": "C12M-CBSEQB-76"
+    "shapedFrom": "C12M-CBSEQB-77",
+    "modelledOn": "C12M-CBSEQB-77"
   },
   {
     "id": "C12M-LT-AD-120",
@@ -946,15 +942,15 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "questionText": "A seller's profit per item is (20 − x/10) rupees when x items are sold. The greatest total profit is:",
     "options": [
       "₹2000",
+      "₹1000",
       "₹500",
-      "₹100",
-      "₹1000"
+      "₹100"
     ],
     "answer": "₹1000",
     "solutionSteps": [
-      "[1 mark] Total profit P(x) = 20x − x²/10. P′(x) = 20 − x/5 = 0 gives x = 100, and P″ = −1/5 < 0. P(100) = 2000 − 1000 = ₹1000. Correct option: (D)."
+      "[1 mark] Total profit P(x) = 20x − x²/10. P′(x) = 20 − x/5 = 0 gives x = 100, and P″ = −1/5 < 0. P(100) = 2000 − 1000 = ₹1000. Correct option: (B)."
     ],
-    "finalAnswer": "(D) ₹1000",
+    "finalAnswer": "(B) ₹1000",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -970,25 +966,25 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Medium",
+    "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The daily running cost of a cold store is modelled by C(x) = x³ − 6x² + 9x + 10, where x ≥ 0 is the number of hours its back-up unit runs. The local minimum value of C is:",
+    "questionText": "A farmer has 60 m of fencing to enclose a rectangular pen against a long straight wall; no fence is needed along the wall. The greatest area the pen can have is:",
     "options": [
-      "10",
-      "14",
-      "6",
-      "0"
+      "900 m²",
+      "225 m²",
+      "400 m²",
+      "450 m²"
     ],
-    "answer": "10",
+    "answer": "450 m²",
     "solutionSteps": [
-      "[1 mark] C′(x) = 3x² − 12x + 9 = 3(x − 1)(x − 3). C″(x) = 6x − 12 is 6 > 0 at x = 3, so C has a local minimum at x = 3 with value 27 − 54 + 27 + 10 = 10. Correct option: (A)."
+      "[1 mark] With the two sides at right angles to the wall x m each, the side along the wall is 60 − 2x, so A = x(60 − 2x); A′ = 60 − 4x = 0 gives x = 15, A″ = −4 < 0, and A = 15 × 30 = 450 m². Correct option: (D)."
     ],
-    "finalAnswer": "(A) 10",
+    "finalAnswer": "(D) 450 m²",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-CBSEQB-76",
-    "modelledOn": "C12M-CBSEQB-76"
+    "shapedFrom": "C12M-CBSEQB-77",
+    "modelledOn": "C12M-CBSEQB-77"
   },
   {
     "id": "C12M-LT-AD-122",
@@ -1003,16 +999,16 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "bloomSkill": "Applying",
     "questionText": "Water is pumped into a cylindrical tank of radius 2 m at 4 m³ per minute. The water level rises at:",
     "options": [
-      "2/π m per minute",
-      "1/π m per minute",
       "1 m per minute",
-      "π m per minute"
+      "π m per minute",
+      "2/π m per minute",
+      "1/π m per minute"
     ],
     "answer": "1/π m per minute",
     "solutionSteps": [
-      "[1 mark] V = π(2)²h = 4πh, so \\(\\frac{dV}{dt} = 4\\pi\\frac{dh}{dt}\\) = 4, giving \\(\\frac{dh}{dt}\\) = 1/π m per minute. Correct option: (B)."
+      "[1 mark] V = π(2)²h = 4πh, so \\(\\frac{dV}{dt} = 4\\pi\\frac{dh}{dt}\\) = 4, giving \\(\\frac{dh}{dt}\\) = 1/π m per minute. Correct option: (D)."
     ],
-    "finalAnswer": "(B) 1/π m per minute",
+    "finalAnswer": "(D) 1/π m per minute",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1028,25 +1024,25 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
-    "questionText": "A ride's height is h(t) = t³ − 9t² + 24t metres, 0 ≤ t ≤ 5, with t in seconds. At what time is the ride falling fastest?",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A ride's height is h(t) = 2t³ − 18t² + 40t + 5 metres, 0 ≤ t ≤ 5, with t in seconds. At what time is the ride falling fastest?",
     "options": [
-      "t = 4 s",
       "t = 5 s",
       "t = 3 s",
+      "t = 0 s",
       "t = 2 s"
     ],
     "answer": "t = 3 s",
     "solutionSteps": [
-      "[1 mark] The velocity is h′(t) = 3t² − 18t + 24. It is least where h″(t) = 6t − 18 = 0, i.e. t = 3, with h′(3) = −3 (and h′(0) = 24, h′(5) = 9). So the ride falls fastest at t = 3 s. (t = 2 and t = 4 are where it stops.) Correct option: (C)."
+      "[1 mark] The rate of change is h′(t) = 6t² − 36t + 40; h″(t) = 12t − 36 = 0 at t = 3 and h‴ = 12 > 0, so h′ is least (most negative, −14) at t = 3, compared with h′(0) = 40 and h′(5) = 10. Correct option: (B)."
     ],
-    "finalAnswer": "(C) t = 3 s",
+    "finalAnswer": "(B) t = 3 s",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-CBSEQB-76",
-    "modelledOn": "C12M-CBSEQB-76"
+    "shapedFrom": "C12M-CBSEQB-77",
+    "modelledOn": "C12M-CBSEQB-77"
   },
   {
     "id": "C12M-LT-AD-124",
@@ -1058,20 +1054,20 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "marks": 1,
     "format": "MCQ",
     "difficulty": "Hard",
-    "bloomSkill": "Analysing",
-    "questionText": "The temperature of a sample is T(t) = t³ − 3t + 20 °C for 0 ≤ t ≤ 3, with t in hours. The highest temperature in this period is:",
+    "bloomSkill": "Applying",
+    "questionText": "The temperature of a sample is T(t) = 2t³ − 15t² + 150 °C for 0 ≤ t ≤ 8, with t in hours. The highest temperature in this period is:",
     "options": [
-      "20 °C",
-      "18 °C",
-      "22 °C",
-      "38 °C"
+      "214 °C",
+      "150 °C",
+      "25 °C",
+      "101 °C"
     ],
-    "answer": "38 °C",
+    "answer": "214 °C",
     "solutionSteps": [
-      "[1 mark] T′(t) = 3t² − 3 = 0 gives t = 1, where T″(1) = 6 > 0 (a minimum, T = 18). Comparing T(0) = 20, T(1) = 18 and T(3) = 27 − 9 + 20 = 38, the highest temperature is 38 °C, at the end point t = 3. Correct option: (D)."
+      "[1 mark] T′(t) = 6t(t − 5); T(0) = 150, T(5) = 250 − 375 + 150 = 25, T(8) = 1024 − 960 + 150 = 214. The highest temperature is 214 °C, at the end point t = 8. Correct option: (A)."
     ],
-    "finalAnswer": "(D) 38 °C",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) 214 °C",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-77",
@@ -1100,7 +1096,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
       "[1 mark] Reason (R) is true, and f′(x) > 0 on \\(\\mathbf{R}\\) makes f strictly increasing on \\(\\mathbf{R}\\). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1117,19 +1113,19 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): f(x) = x³ is strictly increasing on \\(\\mathbf{R}\\). Reason (R): If f is strictly increasing on an interval, then f′(x) > 0 at every point of that interval.",
+    "questionText": "Assertion (A): f(x) = x⁵ + 5x³ is strictly increasing on \\(\\mathbf{R}\\). Reason (R): f′(x) = 5x²(x² + 3) ≥ 0 for every real x, and f′(x) = 0 only at x = 0.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] For x₁ < x₂, x₂³ − x₁³ > 0, so Assertion (A) is true. Reason (R) fails at its edge case: x³ is strictly increasing but f′(0) = 0. Assertion (A) is true and Reason (R) is false. Correct option: (C)."
+      "[1 mark] Reason (R) is true. A derivative that is ≥ 0 and vanishes only at an isolated point does not stop f from being strictly increasing, so Reason (R) gives Assertion (A). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
-    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1144,9 +1140,9 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
+    "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): x = 0 is a point of local extremum of f(x) = x³. Reason (R): For f(x) = x³, f′(0) = 0.",
+    "questionText": "Assertion (A): f(x) = \\(e^{x}\\) − x − x²/2 has a local minimum at x = 0. Reason (R): For f(x) = \\(e^{x}\\) − x − x²/2, f′(0) = 0.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1155,10 +1151,10 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Reason (R) is true. But f′(x) = 3x² ≥ 0 on both sides of 0, so f′ does not change sign and x = 0 is not a local extremum. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
+      "[1 mark] Reason (R) is true: f′(x) = \\(e^{x}\\) − 1 − x. But f″(x) = \\(e^{x}\\) − 1 changes sign at 0, so f′ has its least value 0 at x = 0 and f′(x) > 0 for x ≠ 0. So f is strictly increasing and has no extremum at 0: Assertion (A) is false. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1175,7 +1171,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): f(x) = log x is strictly increasing on (0, ∞). Reason (R): log 1 = 0.",
+    "questionText": "Assertion (A): f(x) = log x is strictly increasing on (0, ∞). Reason (R): log x is continuous on (0, ∞).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1184,10 +1180,10 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] f′(x) = 1/x > 0 for x > 0, so Assertion (A) is true. Reason (R) is true but says nothing about the sign of f′. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] f′(x) = 1/x > 0 for x > 0, so Assertion (A) is true. Reason (R) is true, but a continuous function need not be increasing. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1202,9 +1198,9 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): f(x) = cos x is strictly decreasing on (0, 2π). Reason (R): f(x) = cos x is strictly decreasing on (0, π).",
+    "questionText": "Assertion (A): f(x) = \\(\\frac{x}{x^{2} + 9}\\) is strictly increasing on (0, 5). Reason (R): f′(x) > 0 for −3 < x < 3.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1213,10 +1209,10 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Reason (R) is true (f′ = −sin x < 0 on (0, π)). But on (π, 2π), −sin x > 0, so cos x is strictly increasing there and Assertion (A) is false. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
+      "[1 mark] f′(x) = \\(\\frac{9 - x^{2}}{(x^{2} + 9)^{2}}\\), which is positive on (−3, 3), so Reason (R) is true. But f′(x) < 0 on (3, 5), so f is not strictly increasing on (0, 5): Assertion (A) is false. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1233,7 +1229,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The least value of f(x) = x + 1/x for x > 0 is 2. Reason (R): For x > 0, f′(x) = 1 − 1/x² is negative on (0, 1) and positive on (1, ∞).",
+    "questionText": "Assertion (A): The least value of f(x) = x³ + 48/x for x > 0 is 32. Reason (R): f′(x) = 3x² − 48/x² is negative on (0, 2) and positive on (2, ∞).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1242,10 +1238,10 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] By Reason (R), f decreases on (0, 1] and increases on [1, ∞), so its least value on (0, ∞) is f(1) = 2. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] Reason (R) is true: f′(x) = 3(x⁴ − 16)/x². So f decreases on (0, 2) and increases on (2, ∞), and its least value is f(2) = 8 + 24 = 32. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1262,7 +1258,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "Assertion-Reasoning",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): f(x) = |x| has a local minimum at x = 0. Reason (R): A function can have a local extremum only at a point where its derivative is 0.",
+    "questionText": "Assertion (A): f(x) = \\((x - 1)^{2/3}\\) has a local minimum at x = 1. Reason (R): A continuous function can have a local minimum only at a point where it is differentiable.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1271,10 +1267,10 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] |x| ≥ 0 = f(0) for all x, so Assertion (A) is true. Reason (R) is false: |x| has a local minimum at 0, where f′(0) does not exist. Assertion (A) is true and Reason (R) is false. Correct option: (C)."
+      "[1 mark] f(x) ≥ 0 = f(1) for every x, so Assertion (A) is true. Reason (R) is false: this f is continuous at x = 1 but f′(1) does not exist, since \\(\\frac{f(1 + h) - f(1)}{h} = h^{-1/3}\\) has no limit. Assertion (A) is true and Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1291,19 +1287,19 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The greatest value of sin x + cos x is √2. Reason (R): sin²x + cos²x = 1 for every real x.",
+    "questionText": "Assertion (A): The greatest value of 3 sin x + 4 cos x is 5. Reason (R): 3 sin x + 4 cos x = 5 sin(x + α), where tan α = 4/3.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] sin x + cos x = √2 sin(x + π/4), whose greatest value is √2, so Assertion (A) is true. Reason (R) is true but is not what gives this maximum. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] Reason (R) is true (5 cos α = 3, 5 sin α = 4). Since sin(x + α) ≤ 1 with equality for some x, the greatest value is 5. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1318,21 +1314,21 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
+    "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): f(x) = x² − 4x has a local maximum at x = 2. Reason (R): For f(x) = x² − 4x, f′(2) = 0.",
+    "questionText": "Assertion (A): f(x) = x² + 10x + 7 has a local minimum at x = −5. Reason (R): A function has a local extremum at every point where its derivative is 0.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] Reason (R) is true. But f″(x) = 2 > 0, so x = 2 is a local minimum, not a maximum. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
+      "[1 mark] f′(−5) = 0 and f″(−5) = 2 > 0, so Assertion (A) is true. Reason (R) is false: a zero derivative need not give an extremum (for example g(x) = x⁵ at x = 0). Assertion (A) is true and Reason (R) is false. Correct option: (C)."
     ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1349,19 +1345,19 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): f(x) = x³ − 3x has a local maximum at x = −1. Reason (R): For f(x) = x³ − 3x, f′(−1) = 0 and f″(−1) = −6 < 0.",
+    "questionText": "Assertion (A): f(x) = x³ + 3x² − 9x + 2 has a local maximum at x = −3. Reason (R): f(−3) = 29 is greater than f(1) = −3.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Reason (R) is true (f′ = 3x² − 3, f″ = 6x), and by the second derivative test it gives Assertion (A). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] f′(x) = 3x² + 6x − 9 = 3(x + 3)(x − 1) and f″(−3) = −12 < 0, so Assertion (A) is true. Reason (R) is true, but comparing two values of f does not show a local maximum. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1390,7 +1386,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
       "[1 mark] f(−1) = 1, f(0) = 0, f(2) = 4, so Assertion (A) is true. Reason (R) is false: here the maximum is at the end point x = 2, which is not a critical point. Assertion (A) is true and Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1405,9 +1401,9 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The second derivative test shows that f(x) = x⁴ has a local minimum at x = 0. Reason (R): f(x) = x⁴ has a local minimum at x = 0.",
+    "questionText": "Assertion (A): The second derivative test shows that x = 0 is a point of local minimum of f(x) = x⁴ − 2x³. Reason (R): For f(x) = x⁴ − 2x³, f′(0) = 0 and f″(0) = 0.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1416,10 +1412,10 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Reason (R) is true, since x⁴ ≥ 0 = f(0). But f′(0) = 0 and f″(0) = 0, so the second derivative test gives no conclusion; Assertion (A) is false. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
+      "[1 mark] f′(x) = 2x²(2x − 3) and f″(x) = 12x² − 12x, so Reason (R) is true. With f″(0) = 0 the second derivative test gives no conclusion; in fact f′ < 0 on both sides of 0, so 0 is not an extremum. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1436,7 +1432,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): f(x) = 3 − 2x is strictly decreasing on \\(\\mathbf{R}\\). Reason (R): For f(x) = 3 − 2x, f(0) = 3.",
+    "questionText": "Assertion (A): f(x) = 3 − 2x is strictly decreasing on \\(\\mathbf{R}\\). Reason (R): The graph of f is a straight line.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1445,10 +1441,10 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] f′(x) = −2 < 0, so Assertion (A) is true. Reason (R) is true but a single value says nothing about decreasing. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] f′(x) = −2 < 0, so Assertion (A) is true. Reason (R) is true, but a straight line can rise, fall or be level, so it does not explain Assertion (A). Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1463,9 +1459,9 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): f(x) = 7x − 3 is strictly increasing on \\(\\mathbf{R}\\). Reason (R): f(x) = 7x − 3 is continuous on \\(\\mathbf{R}\\).",
+    "questionText": "Assertion (A): f(x) = tan⁻¹x − x is strictly decreasing on \\(\\mathbf{R}\\). Reason (R): tan⁻¹x < x for every x > 0.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1474,10 +1470,10 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] f′(x) = 7 > 0, so Assertion (A) is true. Reason (R) is true, but continuity alone does not make a function increasing. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] f′(x) = \\(\\frac{1}{1 + x^{2}} - 1 = -\\frac{x^{2}}{1 + x^{2}}\\) ≤ 0, and it is 0 only at x = 0, so Assertion (A) is true. Reason (R) is true too, but it is a consequence of Assertion (A) (f(x) < f(0) = 0 for x > 0), not its explanation. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1492,9 +1488,9 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): f(x) = x² is strictly increasing on (0, ∞). Reason (R): f(x) = x² is strictly increasing on \\(\\mathbf{R}\\).",
+    "questionText": "Assertion (A): f(x) = \\(\\frac{1}{1 + x^{2}}\\) is strictly increasing on (−∞, 0). Reason (R): If an even function is strictly increasing on (−∞, 0), then it is strictly increasing on (0, ∞).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1503,10 +1499,10 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] f′(x) = 2x > 0 for x > 0, so Assertion (A) is true. Reason (R) is false: on (−∞, 0), f′(x) < 0 and x² is strictly decreasing. Assertion (A) is true and Reason (R) is false. Correct option: (C)."
+      "[1 mark] f′(x) = \\(-\\frac{2x}{(1 + x^{2})^{2}}\\) > 0 for x < 0, so Assertion (A) is true. Reason (R) is false: for an even f, f(−x) = f(x) turns increasing on (−∞, 0) into decreasing on (0, ∞), as this f shows. Assertion (A) is true and Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1535,7 +1531,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
       "[1 mark] Reason (R) is true: f′(x) = 1 + cos x is 0 at x = π. But f′(x) ≥ 0 on both sides of π, so f′ does not change sign and π is not a local extremum. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1552,7 +1548,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): Of all rectangles with perimeter 20 cm, the one with the greatest area is a square. Reason (R): Of all rectangles with a given area, the square has the least perimeter.",
+    "questionText": "Assertion (A): The least value of f(x) = x² − 2 log x, x > 0, is 1. Reason (R): log x < x for every x > 0.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1561,10 +1557,10 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] With sides x and 10 − x, A = 10x − x² is greatest at x = 5, a square: Assertion (A) is true. Reason (R) is also true, but it is a different problem (area fixed, perimeter varied) and does not prove Assertion (A). Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] f′(x) = 2x − 2/x = 2(x² − 1)/x is negative on (0, 1) and positive on (1, ∞), so the least value is f(1) = 1: Assertion (A) is true. Reason (R) is true but is not how the least value is found. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1593,7 +1589,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
       "[1 mark] By Reason (R), f increases on [0, 1] and decreases on [1, ∞), so its greatest value is f(1) = 1/e. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1610,7 +1606,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The rate of change of the area of a circle with respect to its radius r is πr. Reason (R): The area of a circle of radius r is A = πr².",
+    "questionText": "Assertion (A): The rate of change of the surface area of a sphere with respect to its radius r is 4πr². Reason (R): The surface area of a sphere of radius r is 4πr².",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1619,10 +1615,10 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Reason (R) is true, and it gives \\(\\frac{dA}{dr}\\) = 2πr, not πr. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
+      "[1 mark] Reason (R) is true, so \\(\\frac{dS}{dr}\\) = 8πr, not 4πr²: Assertion (A) is false. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1639,7 +1635,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): If the radius of a sphere increases at 1 cm/s, its volume increases at 100π cm³/s when the radius is 5 cm. Reason (R): For a sphere, \\(\\frac{dV}{dt}\\) equals \\(\\frac{dV}{dr}\\) however the radius changes with time.",
+    "questionText": "Assertion (A): If the radius of a sphere increases at 1/2 cm/s, its volume increases at 32π cm³/s when the radius is 4 cm. Reason (R): For a sphere, \\(\\frac{dV}{dt}\\) equals \\(\\frac{dV}{dr}\\) however the radius changes with time.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1648,10 +1644,10 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] \\(\\frac{dV}{dt} = 4\\pi r^{2}\\frac{dr}{dt}\\) = 4π × 25 × 1 = 100π, so Assertion (A) is true. Reason (R) is false: \\(\\frac{dV}{dt} = \\frac{dV}{dr} \\cdot \\frac{dr}{dt}\\), and the two are equal only when \\(\\frac{dr}{dt}\\) = 1. Assertion (A) is true and Reason (R) is false. Correct option: (C)."
+      "[1 mark] \\(\\frac{dV}{dt} = 4\\pi r^{2}\\frac{dr}{dt}\\) = 4π × 16 × 1/2 = 32π cm³/s, so Assertion (A) is true. Reason (R) is false: \\(\\frac{dV}{dt} = \\frac{dV}{dr} \\cdot \\frac{dr}{dt}\\), which equals \\(\\frac{dV}{dr}\\) only when \\(\\frac{dr}{dt}\\) = 1. Assertion (A) is true and Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1668,7 +1664,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): f(x) = tan x is strictly increasing on (−π/2, π/2). Reason (R): tan x is an odd function.",
+    "questionText": "Assertion (A): f(x) = tan x is strictly increasing on (−π/2, π/2). Reason (R): tan x takes every real value as x runs through (−π/2, π/2).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1677,10 +1673,10 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] f′(x) = sec²x > 0 on (−π/2, π/2), so Assertion (A) is true. Reason (R) is true, but oddness does not decide whether a function increases. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] f′(x) = sec²x > 0 on (−π/2, π/2), so Assertion (A) is true. Reason (R) is true, but taking every real value does not by itself make a function increasing. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1709,7 +1705,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
       "[1 mark] Reason (R) is true: f′(x) = 1/(1 + x) − 1 = −x/(1 + x), negative for x > 0, which gives Assertion (A). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1726,7 +1722,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "Assertion-Reasoning",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): If f′(x) > 0 for every x ≠ 0 and f′(0) = 0, then f has a local maximum at x = 0. Reason (R): If f′ does not change sign as x increases through c, then f has no local extremum at c.",
+    "questionText": "Assertion (A): If f′(x) > 0 for every x ≠ 0 and f′(0) = 0, then f has a local maximum at x = 0. Reason (R): If f′(x) > 0 on both sides of c, in some open interval containing c, then f has no local extremum at c.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1735,10 +1731,10 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Reason (R) is the true first derivative test statement. Here f′ is positive on both sides of 0, so it does not change sign and f has no extremum at 0 (f(x) = x³ is an example). Assertion (A) is false and Reason (R) is true. Correct option: (D)."
+      "[1 mark] Reason (R) is true: f is strictly increasing just to the left of c and just to the right of c, so f(x) < f(c) < f(y) for nearby x < c < y. Under the hypotheses of Assertion (A), Reason (R) shows that 0 is not a local maximum, so Assertion (A) is false. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1755,7 +1751,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "Assertion-Reasoning",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): f(x) = x³ − 3x² + 3x is strictly increasing on \\(\\mathbf{R}\\). Reason (R): A function with f′(c) = 0 at some point c cannot be strictly increasing on an interval containing c.",
+    "questionText": "Assertion (A): f(x) = x + sin²x is strictly increasing on \\(\\mathbf{R}\\). Reason (R): A function with f′(c) = 0 at some point c cannot be strictly increasing on an interval containing c.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1764,10 +1760,10 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] f′(x) = 3(x − 1)² ≥ 0, and it is 0 only at x = 1, so f is strictly increasing on \\(\\mathbf{R}\\): Assertion (A) is true. Reason (R) is false, and this f is the counter-example. Assertion (A) is true and Reason (R) is false. Correct option: (C)."
+      "[1 mark] f′(x) = 1 + sin 2x ≥ 0, and f′(x) = 0 only at the isolated points x = 3π/4 + nπ, so f is strictly increasing on \\(\\mathbf{R}\\): Assertion (A) is true. Reason (R) is false, and f itself is a counter-example. Assertion (A) is true and Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1796,7 +1792,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
       "[1 mark] f′(x) = 2x + 6 = 0 at x = −3 and f″ = 2 > 0, so the least value is f(−3) = 1: Assertion (A) is true. Reason (R) is true but does not give the least value. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1825,7 +1821,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
       "[1 mark] Reason (R) is true. f′(x) < 0 on (0, 1), so f is strictly decreasing there and Assertion (A) is false. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
@@ -1854,7 +1850,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
       "[1 mark] By Reason (R), 6x − x² ≤ 9 with equality at x = 3, which is Assertion (A). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-19",
