@@ -44,8 +44,9 @@ export const ROUTE_PARENTS: ReadonlyArray<readonly [string, RouteNavEntry]> = [
   ["/tutor/:grade/:subject/:topicKey", { noBack: true }],
   ["/tutor/:grade/:subject", { noBack: true }],
   ["/u/:token", { noBack: true }],
-  // C12-SURFACE S1: every Class 12 page sits inside Class12Shell, which owns its own Class 12 / Class 10 navigation.
-  ["/class-12/*", { noBack: true }],
+  // C12 parity: the Class 12 tree gets the same "← <parent>" row as Class 10. One App.tsx route serves every Class 12
+  // page, so the parent is the path one segment up (/class-12 itself goes Home).
+  ["/class-12/*", { parent: (p) => class12Parent(p["*"]) }],
 
   // Buying.
   ["/pricing", { parent: "/" }],
@@ -124,9 +125,22 @@ export const ROUTE_PARENTS: ReadonlyArray<readonly [string, RouteNavEntry]> = [
   ["*", { parent: "/" }],
 ];
 
+/** C12 parity: a Class 12 page's parent is one segment up; `/class-12` is the parent of a subject page. */
+function class12Parent(rest: string | undefined): string {
+  const segs = (rest ?? "").split("/").filter(Boolean);
+  if (segs.length === 0) return "/";
+  segs.pop();
+  return segs.length ? `/class-12/${segs.join("/")}` : "/class-12";
+}
+
 /** The short name of a Back target, shown as "← <name>". Unknown targets read "Back". */
 export function targetLabel(path: string): string {
   if (path === "/") return "Home";
+  if (path === "/class-12") return "Class 12";
+  if (path.startsWith("/class-12/")) {
+    const last = path.split("/").filter(Boolean).pop() ?? "";
+    return /^[a-z-]+$/.test(last) ? last.charAt(0).toUpperCase() + last.slice(1).replace(/-/g, " ") : "Back";
+  }
   if (path === "/pricing") return "Pricing";
   if (path === "/practice-hub") return "Practice";
   if (path === "/practice/worksheets") return "Worksheets";

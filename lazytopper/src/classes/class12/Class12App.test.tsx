@@ -3,7 +3,8 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 
 import Class12App from "./Class12App";
-import { CLASS12_ROBOTS } from "./Class12Shell";
+import { CLASS12_ROBOTS } from "./Class12Page";
+import { setMatchMediaMatches } from "../../test/setup";
 
 function LocationProbe() {
   const loc = useLocation();
@@ -11,6 +12,7 @@ function LocationProbe() {
 }
 
 function renderAt(url: string) {
+  setMatchMediaMatches(true); // desktop: App's DesktopShell owns the chrome, the page renders its body only
   return render(
     <MemoryRouter initialEntries={[url]}>
       <Routes>
@@ -28,11 +30,13 @@ afterEach(() => {
 });
 
 describe("C12 S1 · /class-12 subject picker", () => {
-  it("lists PCMB: Maths open, the other three coming soon", () => {
+  it("lists PCMB as Class 10 cards: Maths open, the other three coming soon", () => {
     renderAt("/class-12");
     const grid = screen.getByTestId("c12-subject-grid");
-    const cards = [...grid.querySelectorAll("a[data-subject]")];
-    expect(cards.map((a) => [a.getAttribute("data-subject"), a.getAttribute("data-status"), a.getAttribute("href")])).toEqual([
+    const cards = [...grid.querySelectorAll("article.lt-et-card[data-subject]")];
+    expect(
+      cards.map((c) => [c.getAttribute("data-subject"), c.getAttribute("data-status"), c.querySelector("a.lt-et-btn")?.getAttribute("href")]),
+    ).toEqual([
       ["maths", "live", "/class-12/maths"],
       ["physics", "coming-soon", "/class-12/physics"],
       ["chemistry", "coming-soon", "/class-12/chemistry"],
@@ -46,9 +50,10 @@ describe("C12 S1 · /class-12 subject picker", () => {
     expect(container.textContent).not.toMatch(/₹|rs\.?\s*\d|price|trial|buy|pay/i);
   });
 
-  it("links back to Class 10 home", () => {
-    renderAt("/class-12");
-    expect(screen.getByTestId("c12-to-class10").getAttribute("href")).toBe("/");
+  it("draws no chrome of its own (the shared DesktopShell does)", () => {
+    const { container } = renderAt("/class-12");
+    expect(container.querySelector("header nav, aside")).toBeNull();
+    expect(container.querySelector(".lt-et")).not.toBeNull();
   });
 });
 
@@ -69,12 +74,13 @@ describe("C12 S1 · subject pages", () => {
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Class 12 Maths");
   });
 
-  it("the switcher lists all four subjects and marks the current one", () => {
+  it("the Class 10 segmented toggle lists all four subjects and marks the current one", () => {
     renderAt("/class-12/chemistry");
-    const links = [...screen.getByTestId("c12-subject-switcher").querySelectorAll("a")];
-    expect(links.map((a) => a.getAttribute("data-subject"))).toEqual(["maths", "physics", "chemistry", "biology"]);
-    expect(links.find((a) => a.getAttribute("aria-current") === "page")?.getAttribute("data-subject")).toBe("chemistry");
-    fireEvent.click(links[0]);
+    const seg = screen.getByTestId("c12-subject-switcher").querySelector(".lt-et-seg")!;
+    const buttons = [...seg.querySelectorAll("button")];
+    expect(buttons.map((b) => b.getAttribute("data-subject"))).toEqual(["maths", "physics", "chemistry", "biology"]);
+    expect(buttons.find((b) => b.getAttribute("aria-pressed") === "true")?.getAttribute("data-subject")).toBe("chemistry");
+    fireEvent.click(buttons[0]);
     expect(screen.getByTestId("loc").textContent).toBe("/class-12/maths");
   });
 });

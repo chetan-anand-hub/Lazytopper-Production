@@ -128,7 +128,7 @@ const DesktopCheckImprovePage = lazy(() => import("./pages/desktop/DesktopCheckI
 // one photo of their written answer, and it lands in the desktop session. No login
 // on the phone by design — the one-time token is the capability.
 const QrAnswerUploadPage = lazy(() => import("./pages/QrAnswerUploadPage"));
-const Class12App = lazy(() => import("./classes/class12/Class12App")); import { isClass12Route } from "./lib/nav/class12Route"; // C12-SURFACE S1: every /class-12 page
+const Class12App = lazy(() => import("./classes/class12/Class12App")); import { isClass12Route } from "./lib/nav/class12Route"; import { class12BottomTabs } from "./lib/nav/class12Nav"; // C12-SURFACE S1: every /class-12 page
 // PR-E2a — ONE responsive worksheet generator (replaces the desktop + mobile
 // twins DesktopWorksheetsPage + app/Worksheets). Renders at every width; App
 // wraps it in DesktopShell at desktop width (isDesktopShellRoute) and the global
@@ -382,6 +382,7 @@ export function isMobileSelfChromedRoute(pathname: string, isDesktop: boolean): 
   }
   // Final mobile-parity sweep — matchers mirror isDesktopShellRoute exactly.
   if (pathname === "/practice/worksheets") return true;
+  if (isClass12Route(pathname)) return true; // C12 parity: Class 12 pages draw the shared MobileShell header
   if (pathname === "/topic-hub" || pathname.startsWith("/topic-hub/")) return true;
   if (pathname.startsWith("/notes/")) return true;
   if (pathname === "/highly-probable" || pathname.startsWith("/highly-probable/")) return true;
@@ -432,7 +433,7 @@ function MobileSelfChrome({
  * A prefix list so Full Mock (`/full-mock`) can join later with one entry. Exported as a
  * pure predicate for unit testing.
  */
-const BARE_FULLSCREEN_PREFIXES = ["/chapter-test", "/full-mock", "/tutor", "/u", "/class-12"] as const; // /class-12: Class12Shell owns its chrome
+const BARE_FULLSCREEN_PREFIXES = ["/chapter-test", "/full-mock", "/tutor", "/u"] as const;
 export function isBareFullScreenRoute(pathname: string): boolean {
   return BARE_FULLSCREEN_PREFIXES.some(
     (p) => pathname === p || pathname.startsWith(`${p}/`),
@@ -712,7 +713,7 @@ export function BottomNav() {
         zIndex: 20,
       }}
     >
-      {navItems.map((item) => {
+      {(isClass12Route(current) ? class12BottomTabs(current, go) : navItems).map((item) => {
         const shownActive = pressedTab ? item.to === pressedTab : item.active;
         return (
         <button
@@ -831,6 +832,7 @@ function isDesktopShellRoute(pathname: string, hasSession: boolean = true): bool
   // viewport width). Mobile width continues to render the existing Worksheets
   // generator unchanged.
   if (pathname === "/practice/worksheets") return true;
+  if (isClass12Route(pathname)) return true; // C12 parity: Class 12 pages sit in the same DesktopShell
   return false;
 }
 

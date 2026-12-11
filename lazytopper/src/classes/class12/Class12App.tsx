@@ -3,7 +3,6 @@ import { Navigate, Route, Routes, useParams } from "react-router-dom";
 import { findSubject } from "../registry";
 import Class12SubjectHome from "./Class12SubjectHome";
 import Class12SubjectPicker from "./Class12SubjectPicker";
-import "./class12.css";
 
 /**
  * Class12App — everything under `/class-12/*` (C12 surface plan, slice S1). App.tsx mounts it through ONE lazy
