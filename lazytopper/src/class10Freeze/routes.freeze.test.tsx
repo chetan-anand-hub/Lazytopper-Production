@@ -16,6 +16,10 @@
  * PART E (P1): the element App registers for "/mentor/:grade/:subject" is rendered at a path with NO
  * :grade param and must redirect to /topic-hub/10/<subject> (MentorRedirect's `grade || "10"`).
  *
+ * C10-FREEZE-UPDATE (S0, owner approval 11 Dec 2026): the live list is PARTITIONED (src/test/classPartition.ts).
+ * Paths under /class-(9|11|12)/ are set aside; the remainder must equal the fixture byte for byte, and
+ * every path not in the fixture must sit under one of those trees. The fixture itself is unchanged.
+ *
  * FIXTURE UPDATE RULE: a fixture under src/class10Freeze/fixtures may change ONLY in a PR whose
  * title contains `C10-FREEZE-UPDATE` and whose body states the owner approved that Class 10 change.
  */
@@ -27,6 +31,7 @@ import { resolve } from "node:path";
 import { renderToString } from "react-dom/server";
 import { setMatchMediaMatches } from "../test/setup";
 import fixture from "./fixtures/routes.json";
+import { class10Only, strayNewPaths } from "../test/classPartition";
 
 const rec = vi.hoisted(() => ({
   lists: [] as { path: string; element: unknown }[][],
@@ -119,7 +124,7 @@ beforeAll(() => {
         "duplicates kept, default JS sort. Re-derive with C10_FREEZE_WRITE=1 pnpm --filter lazytopper exec vitest run src/class10Freeze/routes.freeze.test.tsx.",
       _updateRule:
         "May change ONLY in a PR whose title contains C10-FREEZE-UPDATE and whose body states the owner approved that Class 10 change.",
-      routePathsSorted: appRoutes.map((r) => r.path).sort(),
+      routePathsSorted: class10Only(appRoutes.map((r) => r.path).sort()),
     };
     writeFileSync(resolve(process.cwd(), "src/class10Freeze/fixtures/routes.json"), JSON.stringify(out, null, 2) + "\n");
   }
@@ -127,9 +132,14 @@ beforeAll(() => {
 afterEach(cleanup);
 
 describe("C10-FREEZE Part A · the route table App registers", () => {
-  it("the sorted list of route paths is pinned", () => {
+  it("the sorted list of Class 10 route paths is pinned (other-class trees set aside)", () => {
     const live = appRoutes.map((r) => r.path).sort();
-    expect(live, `${RULE} [App route paths]`).toEqual(fixture.routePathsSorted);
+    expect(class10Only(live), `${RULE} [App route paths]`).toEqual(fixture.routePathsSorted);
+  });
+
+  it("every route path outside the Class 10 fixture sits under /class-(9|11|12)/", () => {
+    const live = appRoutes.map((r) => r.path);
+    expect(strayNewPaths(live, fixture.routePathsSorted), `${RULE} [new route outside a class tree]`).toEqual([]);
   });
 
   it("non-vacuous: real routes were recorded", () => {
