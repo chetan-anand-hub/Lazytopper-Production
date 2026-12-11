@@ -142,6 +142,8 @@ import { C12_MATHS_DETERMINANTS_CBSE3 } from "./determinants.cbse3";
 import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_CBSE3 } from "./continuity-and-differentiability.cbse3";
 import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_CBSE3 } from "./applications-of-derivatives.cbse3";
 import { C12_MATHS_INTEGRALS_CBSE3 } from "./integrals.cbse3";
+import { C12_MATHS_APPLICATION_OF_INTEGRALS_CBSE3 } from "./application-of-integrals.cbse3";
+import { C12_MATHS_DIFFERENTIAL_EQUATIONS_CBSE3 } from "./differential-equations.cbse3";
 // C12-CBSECB-2 imports
 import { C12_MATHS_APPLICATION_OF_INTEGRALS_CBSE2 } from "./application-of-integrals.cbse2";
 import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_CBSE2 } from "./applications-of-derivatives.cbse2";
@@ -489,6 +491,8 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_CBSE3,
   ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_CBSE3,
   ...C12_MATHS_INTEGRALS_CBSE3,
+  ...C12_MATHS_APPLICATION_OF_INTEGRALS_CBSE3,
+  ...C12_MATHS_DIFFERENTIAL_EQUATIONS_CBSE3,
   // C12-CBSECB-2
   ...C12_MATHS_APPLICATION_OF_INTEGRALS_CBSE2,
   ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_CBSE2,
