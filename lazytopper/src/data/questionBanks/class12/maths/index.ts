@@ -391,6 +391,8 @@ import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2 } from "./applications-
 import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED2 } from "./continuity-and-differentiability.authored2";
 import { C12_MATHS_INTEGRALS_AUTHORED2 } from "./integrals.authored2";
 import { C12_MATHS_INVERSE_TRIG_AUTHORED2 } from "./inverse-trigonometric-functions.authored2";
+import { C12_MATHS_THREE_D_GEOMETRY_AUTHORED3 } from "./three-dimensional-geometry.authored3";
+import { C12_MATHS_VECTORS_AUTHORED3 } from "./vectors.authored3";
 // C12-AUTHORED-3 AOI
 import { C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3 } from "./application-of-integrals.authored3";
 export const class12MathsBank: CanonicalQuestion[] = [
@@ -743,6 +745,8 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED2,
   ...C12_MATHS_INTEGRALS_AUTHORED2,
   ...C12_MATHS_INVERSE_TRIG_AUTHORED2,
+  ...C12_MATHS_THREE_D_GEOMETRY_AUTHORED3,
+  ...C12_MATHS_VECTORS_AUTHORED3,
   // C12-AUTHORED-3 AOI
   ...C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3,
 ];
