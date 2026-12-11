@@ -25,9 +25,9 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
       "16"
     ],
     "answer": "64",
-    "finalAnswer": "(b) 64",
+    "finalAnswer": "(B) 64",
     "solutionSteps": [
-      "[1 mark] Reflexive forces the 4 pairs (a, a). Symmetry pairs up the 6 off-diagonal entries into 6 unordered pairs {a, b}, each wholly in or wholly out, giving 2⁶ = 64 relations. Correct option: (b)."
+      "[1 mark] Reflexive forces the 4 pairs (a, a). Symmetry pairs up the 6 off-diagonal entries into 6 unordered pairs {a, b}, each wholly in or wholly out, giving 2⁶ = 64 relations. Correct option: (B)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -54,9 +54,9 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
       "4"
     ],
     "answer": "3",
-    "finalAnswer": "(b) 3",
+    "finalAnswer": "(B) 3",
     "solutionSteps": [
-      "[1 mark] Since 1 and 2 are in one class, treat them as a single block: partitions of the three objects {12}, 3, 4 number 5. Those that put 3 and 4 together are {12}{34} and {1234}, i.e. 2. So 5 − 2 = 3. Correct option: (b)."
+      "[1 mark] Since 1 and 2 are in one class, treat them as a single block: partitions of the three objects {12}, 3, 4 number 5. Those that put 3 and 4 together are {12}{34} and {1234}, i.e. 2. So 5 − 2 = 3. Correct option: (B)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -83,9 +83,9 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
       "f(x) = x² + x"
     ],
     "answer": "f(x) = x|x|",
-    "finalAnswer": "(c) f(x) = x|x|",
+    "finalAnswer": "(C) f(x) = x|x|",
     "solutionSteps": [
-      "[1 mark] f(x) = x|x| equals x² for x ≥ 0 and −x² for x < 0, so it is strictly increasing and takes every real value: one-one and onto. x³ − x has f(0) = f(1), x² + x has f(0) = f(−1), and \\(e^{x}\\) never takes a value ≤ 0. Correct option: (c)."
+      "[1 mark] f(x) = x|x| equals x² for x ≥ 0 and −x² for x < 0, so it is strictly increasing and takes every real value: one-one and onto. x³ − x has f(0) = f(1), x² + x has f(0) = f(−1), and \\(e^{x}\\) never takes a value ≤ 0. Correct option: (C)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -102,7 +102,7 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "The function f : \\(\\mathbf{R}\\) → B defined by f(x) = 2 − 4x − x² is onto if and only if B equals",
     "options": [
@@ -141,9 +141,9 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
       "24"
     ],
     "answer": "36",
-    "finalAnswer": "(a) 36",
+    "finalAnswer": "(A) 36",
     "solutionSteps": [
-      "[1 mark] Total functions 3⁴ = 81; subtract those missing at least one element: 3·2⁴ − 3·1⁴ = 45, giving 81 − 45 = 36. Correct option: (a)."
+      "[1 mark] Total functions 3⁴ = 81; subtract those missing at least one element: 3·2⁴ − 3·1⁴ = 45, giving 81 − 45 = 36. Correct option: (A)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -162,7 +162,7 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "A relation R on \\(\\mathbf{Z}\\) is defined by a R b if and only if a³ − b³ is divisible by 7. Then R is an equivalence relation with exactly how many distinct equivalence classes?",
+    "questionText": "A relation R on \\(\\mathbf{Z}\\) is defined by a R b if and only if a³ − b³ is divisible by 7. R is an equivalence relation. The number of distinct equivalence classes of R is",
     "options": [
       "7",
       "3",
@@ -199,9 +199,9 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
       "Assertion (A) is false and Reason (R) is true."
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "finalAnswer": "(a)",
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] R is symmetric and transitive, and (3, 3) ∉ R so it is not reflexive: A is true. Reason: aRb gives bRa and then aRa by transitivity, so only an isolated element such as 3 can escape: R is true and explains A. Correct option: (a)."
+      "[1 mark] R is symmetric and transitive, and (3, 3) ∉ R so it is not reflexive: A is true. Reason: aRb gives bRa and then aRa by transitivity, so only an isolated element such as 3 can escape: R is true and explains A. Correct option: (A)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -228,9 +228,9 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
       "Assertion (A) is false and Reason (R) is true."
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
-    "finalAnswer": "(d)",
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] f is one-one, but 3 has no pre-image (2x = 3 has no integer solution), so f is not onto and A is false. R is true for finite sets but \\(\\mathbf{Z}\\) is infinite. Correct option: (d)."
+      "[1 mark] f is one-one, but 3 has no pre-image (2x = 3 has no integer solution), so f is not onto and A is false. R is true for finite sets but \\(\\mathbf{Z}\\) is infinite. Correct option: (D)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -466,7 +466,7 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Show that f : [0, ∞) → [0, 1) defined by f(x) = x²/(1 + x²) is one-one and onto.",
     "answer": "f is one-one and onto",
@@ -497,8 +497,8 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "answer": "(i) 15  (ii) 10",
     "solutionSteps": [
       "[1 mark] Equivalence relations correspond one-to-one with partitions of A into disjoint non-empty classes.",
-      "[1 mark] (i) Two classes: sizes (1, 4) give 5 ways, sizes (2, 3) give C(5, 2) = 10 ways. Total 15.",
-      "[1 mark] (ii) Four classes: the sizes are (2, 1, 1, 1); only the pair forming the 2-element class is chosen: C(5, 2) = 10."
+      "[1 mark] (i) Two classes: sizes (1, 4) give 5 ways, sizes (2, 3) give ⁵C₂ = 10 ways. Total 15.",
+      "[1 mark] (ii) Four classes: the sizes are (2, 1, 1, 1); only the pair forming the 2-element class is chosen: ⁵C₂ = 10."
     ],
     "finalAnswer": "(i) 15  (ii) 10",
     "isCompetencyBased": false,

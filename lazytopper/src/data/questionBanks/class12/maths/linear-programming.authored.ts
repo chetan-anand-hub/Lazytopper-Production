@@ -24,9 +24,9 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "k = 6 or k = 18",
     "solutionSteps": [
-      "[1 mark] The corner points are (0, 0), (6, 0), (4, 3) and (0, 5). Z has a maximum at two corners, hence along the whole edge joining them, when its level lines are parallel to an edge. Edge (6, 0)–(4, 3): 54 = 36 + 3k gives k = 6 (Z = 54 there and 30 at (0, 5)). Edge (4, 3)–(0, 5): 36 + 3k = 5k gives k = 18 (Z = 90 there and 54 at (6, 0)). Both values work. Correct option: (d)."
+      "[1 mark] The corner points are (0, 0), (6, 0), (4, 3) and (0, 5). Z has a maximum at two corners, hence along the whole edge joining them, when its level lines are parallel to an edge. Edge (6, 0)–(4, 3): 54 = 36 + 3k gives k = 6 (Z = 54 there and 30 at (0, 5)). Edge (4, 3)–(0, 5): 36 + 3k = 5k gives k = 18 (Z = 90 there and 54 at (6, 0)). Both values work. Correct option: (D)."
     ],
-    "finalAnswer": "(d) k = 6 or k = 18",
+    "finalAnswer": "(D) k = 6 or k = 18",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2020-65-1-1-10",
@@ -82,9 +82,9 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "32",
     "solutionSteps": [
-      "[1 mark] Corner points: (0, 0), (7, 0), (5, 4) [2x + y = 14 and x + y = 9], (3, 6) [x + y = 9 and x + 3y = 21] and (0, 7). Z = 0, 28, 32, 30 and 21. The maximum is 32 at (5, 4). (36 would come from (9, 0), which violates 2x + y ≤ 14.) Correct option: (b)."
+      "[1 mark] Corner points: (0, 0), (7, 0), (5, 4) [2x + y = 14 and x + y = 9], (3, 6) [x + y = 9 and x + 3y = 21] and (0, 7). Z = 0, 28, 32, 30 and 21. The maximum is 32 at (5, 4). (36 would come from (9, 0), which violates 2x + y ≤ 14.) Correct option: (B)."
     ],
-    "finalAnswer": "(b) 32",
+    "finalAnswer": "(B) 32",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-12-1-3",
@@ -111,9 +111,9 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "a > 2/3",
     "solutionSteps": [
-      "[1 mark] Z at the corners: 0, 8, 4 + 6a, 5a. For the maximum at (4, 6) alone: 4 + 6a > 8, i.e. a > 2/3, and 4 + 6a > 5a, i.e. a > −4, which holds for a > 0. So the condition is a > 2/3. Correct option: (a)."
+      "[1 mark] Z at the corners: 0, 8, 4 + 6a, 5a. For the maximum at (4, 6) alone: 4 + 6a > 8, i.e. a > 2/3, and 4 + 6a > 5a, i.e. a > −4, which holds for a > 0. So the condition is a > 2/3. Correct option: (A)."
     ],
-    "finalAnswer": "(a) a > 2/3",
+    "finalAnswer": "(A) a > 2/3",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-7",
@@ -140,9 +140,9 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "2x + y ≤ 10, 2x + 3y ≤ 18, x ≥ 0, y ≥ 0",
     "solutionSteps": [
-      "[1 mark] The edge (5, 0)–(3, 4) has slope −2 and passes through (5, 0): 2x + y = 10 (also true at (3, 4)). The edge (3, 4)–(0, 6) has slope −2/3: 2x + 3y = 18 (true at both ends). The origin lies in the region and satisfies both with ≤. Correct option: (d)."
+      "[1 mark] The edge (5, 0)–(3, 4) has slope −2 and passes through (5, 0): 2x + y = 10 (also true at (3, 4)). The edge (3, 4)–(0, 6) has slope −2/3: 2x + 3y = 18 (true at both ends). The origin lies in the region and satisfies both with ≤. Correct option: (D)."
     ],
-    "finalAnswer": "(d) 2x + y ≤ 10, 2x + 3y ≤ 18, x ≥ 0, y ≥ 0",
+    "finalAnswer": "(D) 2x + y ≤ 10, 2x + 3y ≤ 18, x ≥ 0, y ≥ 0",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2021-22-T1-23",
@@ -169,9 +169,9 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "empty, so the LPP has no feasible solution",
     "solutionSteps": [
-      "[1 mark] x + y ≤ 4 with x, y ≥ 0 gives 2x + 3y ≤ 3(x + y) ≤ 12 < 18, so no point satisfies 2x + 3y ≥ 18: the feasible region is empty and there is no feasible solution. Correct option: (c)."
+      "[1 mark] x + y ≤ 4 with x, y ≥ 0 gives 2x + 3y ≤ 3(x + y) ≤ 12 < 18, so no point satisfies 2x + 3y ≥ 18: the feasible region is empty and there is no feasible solution. Correct option: (C)."
     ],
-    "finalAnswer": "(c) empty, so the LPP has no feasible solution",
+    "finalAnswer": "(C) empty, so the LPP has no feasible solution",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSECB-7",
@@ -198,9 +198,9 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] With Z(P) = Z(Q) = M, the value at λP + (1 − λ)Q is λM + (1 − λ)M = M, which is exactly what R states. So A is true and R explains it. Correct option: (a)."
+      "[1 mark] With Z(P) = Z(Q) = M, the value at λP + (1 − λ)Q is λM + (1 − λ)M = M, which is exactly what R states. So A is true and R explains it. Correct option: (A)."
     ],
-    "finalAnswer": "(a) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": true,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2024-25V-11",
@@ -227,9 +227,9 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] The corner points are (6, 0) and (0, 6) with Z = 12 and 18. The open half-plane 2x + 3y < 12 has no point with x + y ≥ 6, since 2x + 3y ≥ 2(x + y) ≥ 12 for y ≥ 0. So the minimum 12 exists: A is true. R is false, because an unbounded region can still give a minimum (the half-plane test decides). Correct option: (c)."
+      "[1 mark] The corner points are (6, 0) and (0, 6) with Z = 12 and 18. The open half-plane 2x + 3y < 12 has no point with x + y ≥ 6, since 2x + 3y ≥ 2(x + y) ≥ 12 for y ≥ 0. So the minimum 12 exists: A is true. R is false, because an unbounded region can still give a minimum (the half-plane test decides). Correct option: (C)."
     ],
-    "finalAnswer": "(c) Assertion (A) is true and Reason (R) is false.",
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": true,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-17",
@@ -414,15 +414,16 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Minimise Z = 2x + 5y subject to 3x + 2y ≥ 12, x + 3y ≥ 11, x ≥ 0, y ≥ 0.",
+    "questionText": "Solve the following linear programming problem graphically: Minimise Z = 2x + 5y subject to the constraints 3x + 2y ≥ 12, x + 3y ≥ 11, x ≥ 0, y ≥ 0.",
     "answer": "Minimum Z = 19 at (2, 3)",
     "solutionSteps": [
-      "[1 mark] Corner points of the unbounded region: (0, 6), (2, 3) [3x + 2y = 12 and x + 3y = 11] and (11, 0).",
-      "[1 mark] Z = 30, 19 and 22 respectively, so the smallest corner value is 19 at (2, 3).",
-      "[0.5 mark] The region is unbounded, so test the open half-plane 2x + 5y < 19.",
-      "[0.5 mark] On the region 2x + 5y = (1/7)(3x + 2y) + (11/7)(x + 3y) ≥ 12/7 + 121/7 = 19, so the half-plane has no common point. Hence the minimum is 19 at (2, 3)."
+      "[1 mark] Diagram: the lines 3x + 2y = 12 (through (4, 0) and (0, 6)) and x + 3y = 11 (through (11, 0) and (2, 3)) are drawn, and the unbounded feasible region, on the side away from the origin, is shaded.",
+      "[0.5 mark] Corner points: (0, 6), (2, 3) and (11, 0).",
+      "[0.5 mark] Z = 30, 19 and 22 respectively.",
+      "[0.5 mark] The region is unbounded. The open half-plane 2x + 5y < 19 has no point in common with it, since 2x + 5y = (1/7)(3x + 2y) + (11/7)(x + 3y) ≥ 12/7 + 121/7 = 19 on the region.",
+      "[0.5 mark] Minimum Z = 19 at (2, 3)."
     ],
     "finalAnswer": "Minimum Z = 19 at (2, 3)",
     "isCompetencyBased": false,

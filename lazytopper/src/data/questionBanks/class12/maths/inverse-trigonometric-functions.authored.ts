@@ -25,9 +25,9 @@ export const C12_MATHS_AUTHORED_INVERSE_TRIG: CanonicalQuestion[] = [
       "3π − 10"
     ],
     "answer": "3π − 10",
-    "finalAnswer": "(d) 3π − 10",
+    "finalAnswer": "(D) 3π − 10",
     "solutionSteps": [
-      "[1 mark] 10 lies between 5π/2 and 7π/2, outside [−π/2, π/2]. Since sin 10 = sin(3π − 10) and 3π − 10 ≈ −0.575 lies in [−π/2, π/2], the principal value is 3π − 10. Correct option: (d)."
+      "[1 mark] 10 lies between 5π/2 and 7π/2, outside [−π/2, π/2]. Since sin 10 = sin(3π − 10) and 3π − 10 ≈ −0.575 lies in [−π/2, π/2], the principal value is 3π − 10. Correct option: (D)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -54,9 +54,9 @@ export const C12_MATHS_AUTHORED_INVERSE_TRIG: CanonicalQuestion[] = [
       "(−1, 1)"
     ],
     "answer": "(−∞, ∞)",
-    "finalAnswer": "(c) (−∞, ∞)",
+    "finalAnswer": "(C) (−∞, ∞)",
     "solutionSteps": [
-      "[1 mark] sin⁻¹ needs |2x/(1 + x²)| ≤ 1, i.e. 2|x| ≤ 1 + x², which is (1 − |x|)² ≥ 0 and is true for every real x. So the domain is \\(\\mathbf{R}\\). Correct option: (c)."
+      "[1 mark] sin⁻¹ needs |2x/(1 + x²)| ≤ 1, i.e. 2|x| ≤ 1 + x², which is (1 − |x|)² ≥ 0 and is true for every real x. So the domain is \\(\\mathbf{R}\\). Correct option: (C)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -83,9 +83,9 @@ export const C12_MATHS_AUTHORED_INVERSE_TRIG: CanonicalQuestion[] = [
       "[−3π/2, 3π/2]"
     ],
     "answer": "[−5π/4, 7π/4]",
-    "finalAnswer": "(b) [−5π/4, 7π/4]",
+    "finalAnswer": "(B) [−5π/4, 7π/4]",
     "solutionSteps": [
-      "[1 mark] sin⁻¹ x takes every value in [−π/2, π/2], so 3 sin⁻¹ x ∈ [−3π/2, 3π/2] and π/4 − 3 sin⁻¹ x ∈ [π/4 − 3π/2, π/4 + 3π/2] = [−5π/4, 7π/4]. Correct option: (b)."
+      "[1 mark] sin⁻¹ x takes every value in [−π/2, π/2], so 3 sin⁻¹ x ∈ [−3π/2, 3π/2] and π/4 − 3 sin⁻¹ x ∈ [π/4 − 3π/2, π/4 + 3π/2] = [−5π/4, 7π/4]. Correct option: (B)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -112,9 +112,9 @@ export const C12_MATHS_AUTHORED_INVERSE_TRIG: CanonicalQuestion[] = [
       "12"
     ],
     "answer": "12",
-    "finalAnswer": "(d) 12",
+    "finalAnswer": "(D) 12",
     "solutionSteps": [
-      "[1 mark] sec⁻¹ y is defined for |y| ≥ 1, so |k/3| ≥ 1, i.e. |k| ≥ 3. Within |k| ≤ 8 the values are ±3, ±4, …, ±8, which is 6 + 6 = 12. Correct option: (d)."
+      "[1 mark] sec⁻¹ y is defined for |y| ≥ 1, so |k/3| ≥ 1, i.e. |k| ≥ 3. Within |k| ≤ 8 the values are ±3, ±4, …, ±8, which is 6 + 6 = 12. Correct option: (D)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -141,9 +141,9 @@ export const C12_MATHS_AUTHORED_INVERSE_TRIG: CanonicalQuestion[] = [
       "π/3"
     ],
     "answer": "π/3",
-    "finalAnswer": "(d) π/3",
+    "finalAnswer": "(D) π/3",
     "solutionSteps": [
-      "[1 mark] tan⁻¹(tan(2π/3)) = −π/3 since the branch is (−π/2, π/2). cot⁻¹(cot(−π/3)): the branch is (0, π) and cot has period π, so the value is −π/3 + π = 2π/3. Sum = −π/3 + 2π/3 = π/3. Correct option: (d)."
+      "[1 mark] tan⁻¹(tan(2π/3)) = −π/3 since the branch is (−π/2, π/2). cot⁻¹(cot(−π/3)): the branch is (0, π) and cot has period π, so the value is −π/3 + π = 2π/3. Sum = −π/3 + 2π/3 = π/3. Correct option: (D)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -170,9 +170,9 @@ export const C12_MATHS_AUTHORED_INVERSE_TRIG: CanonicalQuestion[] = [
       "−2π/3"
     ],
     "answer": "−π/3",
-    "finalAnswer": "(c) −π/3",
+    "finalAnswer": "(C) −π/3",
     "solutionSteps": [
-      "[1 mark] cosec(4π/3) = −2/√3. The principal branch of cosec⁻¹ is [−π/2, π/2] − {0}, and sin(−π/3) = −√3/2, so cosec⁻¹(−2/√3) = −π/3. Correct option: (c)."
+      "[1 mark] cosec(4π/3) = −2/√3. The principal branch of cosec⁻¹ is [−π/2, π/2] − {0}, and sin(−π/3) = −√3/2, so cosec⁻¹(−2/√3) = −π/3. Correct option: (C)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -199,9 +199,9 @@ export const C12_MATHS_AUTHORED_INVERSE_TRIG: CanonicalQuestion[] = [
       "Assertion (A) is false and Reason (R) is true."
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "finalAnswer": "(a)",
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] 7π/6 ∉ [−π/2, π/2]; sin(7π/6) = −1/2 and sin⁻¹(−1/2) = −π/6, so A is true. R is true because the principal range of sin⁻¹ is [−π/2, π/2], and it explains why 7π/6 is not returned. Correct option: (a)."
+      "[1 mark] 7π/6 ∉ [−π/2, π/2]; sin(7π/6) = −1/2 and sin⁻¹(−1/2) = −π/6, so A is true. R is true because the principal range of sin⁻¹ is [−π/2, π/2], and it explains why 7π/6 is not returned. Correct option: (A)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -228,9 +228,9 @@ export const C12_MATHS_AUTHORED_INVERSE_TRIG: CanonicalQuestion[] = [
       "Assertion (A) is false and Reason (R) is true."
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
-    "finalAnswer": "(d)",
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] f(x) needs −1 ≤ 1/x ≤ 1 with x ≠ 0, which gives |x| ≥ 1, so the domain is (−∞, −1] ∪ [1, ∞) and A is false (e.g. x = 1/2 gives 1/x = 2). R is a true statement. Correct option: (d)."
+      "[1 mark] f(x) needs −1 ≤ 1/x ≤ 1 with x ≠ 0, which gives |x| ≥ 1, so the domain is (−∞, −1] ∪ [1, ∞) and A is false (e.g. x = 1/2 gives 1/x = 2). R is a true statement. Correct option: (D)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",

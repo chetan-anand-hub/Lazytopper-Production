@@ -161,14 +161,14 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED: CanonicalQuestion[]
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "The function f(x) = (log x)²/x, x > 0, is strictly increasing in the interval",
     "options": [
       "(0, 1)",
       "(1, e²)",
       "(e², ∞)",
-      "(1, e)"
+      "(0, e)"
     ],
     "answer": "(1, e²)",
     "solutionSteps": [
@@ -368,15 +368,15 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED: CanonicalQuestion[]
     "section": "B",
     "marks": 2,
     "format": "VSA",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Find the absolute maximum value of f(x) = sin 2x − x on [−π/2, π/2].",
-    "answer": "π/2",
+    "questionText": "Find the absolute maximum value of f(x) = x − 2 log x on [1, e].",
+    "answer": "1 (at x = 1)",
     "solutionSteps": [
-      "[1 mark] f′(x) = 2 cos 2x − 1 = 0 gives 2x = ±π/3, i.e. x = ±π/6 in the interval.",
-      "[1 mark] f(−π/2) = π/2 ≈ 1.57, f(−π/6) = π/6 − √3/2 ≈ −0.34, f(π/6) = √3/2 − π/6 ≈ 0.34, f(π/2) = −π/2. The absolute maximum is π/2, attained at the end point x = −π/2."
+      "[1 mark] f′(x) = 1 − 2/x = 0 gives x = 2, which lies in [1, e].",
+      "[1 mark] f(1) = 1, f(2) = 2 − 2 log 2 ≈ 0.61 and f(e) = e − 2 ≈ 0.72. So the absolute maximum value is 1, attained at the end point x = 1."
     ],
-    "finalAnswer": "π/2",
+    "finalAnswer": "1 (at x = 1)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -517,7 +517,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED: CanonicalQuestion[]
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Find the maximum value of f(x) = sin x cos²x on [0, π/2].",
     "answer": "2√3/9",

@@ -1299,9 +1299,9 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "questionText": "Find all the values of a for which the function f(x) = x + a sin x is strictly increasing on \\(\\mathbf{R}\\).",
     "answer": "−1 ≤ a ≤ 1, i.e. a ∈ [−1, 1]",
     "solutionSteps": [
-      "[1 mark] f′(x) = 1 + a cos x. f is strictly increasing on \\(\\mathbf{R}\\) if f′(x) ≥ 0 for every x, with f′ = 0 only at isolated points.",
-      "[1 mark] cos x takes every value in [−1, 1], so 1 + a cos x ≥ 0 for all x exactly when 1 − |a| ≥ 0, i.e. |a| ≤ 1.",
-      "[1 mark] For a = ±1, f′(x) = 1 ± cos x is zero only at isolated points (x an odd or even multiple of π), so f is still strictly increasing. Hence −1 ≤ a ≤ 1."
+      "[1 mark] f′(x) = 1 + a cos x. If f′(x) ≥ 0 for every x and f′(x) = 0 only at isolated points, then f is strictly increasing on \\(\\mathbf{R}\\) (f′ > 0 on each open interval between consecutive zeros, and f is continuous).",
+      "[1 mark] cos x takes every value in [−1, 1], so 1 + a cos x ≥ 0 for all x exactly when 1 − |a| ≥ 0, i.e. |a| ≤ 1. For |a| > 1, f′ < 0 on an interval, so f is not increasing there.",
+      "[1 mark] End points: for a = 1, f′(x) = 1 + cos x is zero only at x = (2n + 1)π; for a = −1, f′(x) = 1 − cos x is zero only at x = 2nπ (n ∈ \\(\\mathbf{Z}\\)). These are isolated points, so f is still strictly increasing. Hence −1 ≤ a ≤ 1."
     ],
     "finalAnswer": "−1 ≤ a ≤ 1, i.e. a ∈ [−1, 1]",
     "isCompetencyBased": false,

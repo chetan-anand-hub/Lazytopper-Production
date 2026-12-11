@@ -309,13 +309,15 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED2: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Write cos⁻¹((1 − x²)/(1 + x²)), x < 0, in the simplest form.",
-    "answer": "−2 tan⁻¹x",
+    "questionText": "Write cot⁻¹(√(1 + x²) − x), x ∈ \\(\\mathbf{R}\\), in the simplest form.",
+    "answer": "π/4 + (1/2) tan⁻¹x",
     "solutionSteps": [
-      "[1 mark] Put x = tan θ, where θ = tan⁻¹x ∈ (−π/2, 0) since x < 0. Then (1 − x²)/(1 + x²) = cos 2θ, with 2θ ∈ (−π, 0).",
-      "[1 mark] 2θ is not in [0, π], but −2θ ∈ (0, π) and cos(−2θ) = cos 2θ. So cos⁻¹(cos 2θ) = −2θ, and the expression = −2 tan⁻¹x."
+      "[0.5 mark] Put x = tan θ, θ ∈ (−π/2, π/2). Then √(1 + x²) = sec θ, since sec θ > 0.",
+      "[0.5 mark] √(1 + x²) − x = sec θ − tan θ = (1 − sin θ)/cos θ = tan(π/4 − θ/2) = cot(π/4 + θ/2).",
+      "[0.5 mark] π/4 + θ/2 ∈ (0, π/2), which lies in (0, π), the principal value branch of cot⁻¹. So the expression = π/4 + θ/2.",
+      "[0.5 mark] = π/4 + (1/2) tan⁻¹x."
     ],
-    "finalAnswer": "−2 tan⁻¹x",
+    "finalAnswer": "π/4 + (1/2) tan⁻¹x",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",

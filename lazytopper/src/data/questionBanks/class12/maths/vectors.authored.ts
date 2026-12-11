@@ -24,9 +24,9 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "√13",
     "solutionSteps": [
-      "[1 mark] sin θ = 3√3/(2 × 3) = √3/2 and \\(\\vec{a} \\cdot \\vec{b}\\) < 0 means θ is obtuse, so θ = 120° and \\(\\vec{a} \\cdot \\vec{b}\\) = 6 cos 120° = −3. Then |\\(2\\vec{a}\\) + \\(\\vec{b}\\)|² = 4(4) + 9 + 4(−3) = 13, so |\\(2\\vec{a}\\) + \\(\\vec{b}\\)| = √13 (the value √37 comes from wrongly taking \\(\\vec{a} \\cdot \\vec{b}\\) = +3). Correct option: (d)."
+      "[1 mark] sin θ = 3√3/(2 × 3) = √3/2 and \\(\\vec{a} \\cdot \\vec{b}\\) < 0 means θ is obtuse, so θ = 120° and \\(\\vec{a} \\cdot \\vec{b}\\) = 6 cos 120° = −3. Then |\\(2\\vec{a}\\) + \\(\\vec{b}\\)|² = 4(4) + 9 + 4(−3) = 13, so |\\(2\\vec{a}\\) + \\(\\vec{b}\\)| = √13 (the value √37 comes from wrongly taking \\(\\vec{a} \\cdot \\vec{b}\\) = +3). Correct option: (D)."
     ],
-    "finalAnswer": "(d) √13",
+    "finalAnswer": "(D) √13",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2024-25-10",
@@ -53,9 +53,9 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "2√2 \\(\\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\)",
     "solutionSteps": [
-      "[1 mark] cos²α + cos²β + cos²γ = 1 gives 1/2 + 1/4 + cos²γ = 1, so cos γ = 1/2 (acute, so positive). The components are 4 cos 45° = 2√2, 4 cos 60° = 2 and 4 cos 60° = 2, so \\(\\vec{r}\\) = 2√2 \\(\\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\). Correct option: (c)."
+      "[1 mark] cos²α + cos²β + cos²γ = 1 gives 1/2 + 1/4 + cos²γ = 1, so cos γ = 1/2 (acute, so positive). The components are 4 cos 45° = 2√2, 4 cos 60° = 2 and 4 cos 60° = 2, so \\(\\vec{r}\\) = 2√2 \\(\\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\). Correct option: (C)."
     ],
-    "finalAnswer": "(c) 2√2 \\(\\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\)",
+    "finalAnswer": "(C) 2√2 \\(\\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-10-2-14",
@@ -82,9 +82,9 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "(7, −4, 11)",
     "solutionSteps": [
-      "[1 mark] For external division in the ratio m : n, P = (m·B − n·A)/(m − n); with m : n = 2 : 1 this is 2B − A = (8 − 1, −2 − 2, 10 + 1) = (7, −4, 11). The point (3, 0, 3) is the internal division and (−2, 5, −7) is 2A − B. Correct option: (b)."
+      "[1 mark] For external division in the ratio m : n, P = (m·B − n·A)/(m − n); with m : n = 2 : 1 this is 2B − A = (8 − 1, −2 − 2, 10 + 1) = (7, −4, 11). The point (3, 0, 3) is the internal division and (−2, 5, −7) is 2A − B. Correct option: (B)."
     ],
-    "finalAnswer": "(b) (7, −4, 11)",
+    "finalAnswer": "(B) (7, −4, 11)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2019-65-2-3-5a",
@@ -100,7 +100,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Easy",
     "bloomSkill": "Analysing",
     "questionText": "If \\(|\\vec{a}|\\) = 2, \\(|\\vec{b}|\\) = 5 and \\(|\\vec{a} + \\vec{b}|\\) = √19, then the angle between \\(\\vec{a}\\) and \\(\\vec{b}\\) is",
     "options": [
@@ -129,7 +129,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Easy",
     "bloomSkill": "Analysing",
     "questionText": "The area of the triangle with vertices A(1, −1, 2), B(2, 1, 4) and C(3, −3, 3) is",
     "options": [
@@ -158,7 +158,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "If \\(|\\vec{a}|\\) = 2, \\(|\\vec{b}|\\) = 3 and the angle between \\(\\vec{a}\\) and \\(\\vec{b}\\) is π/3, then \\(|(2\\vec{a} - \\vec{b}) \\times (\\vec{a} + 2\\vec{b})|\\) equals",
     "options": [
@@ -189,7 +189,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The angle between the vectors \\(2\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}\\) and \\(\\hat{\\imath} - 2\\hat{\\jmath} + 2\\hat{k}\\) is acute. Reason (R) : If \\(\\vec{a} \\cdot \\vec{b}\\) < 0 for non-zero vectors \\(\\vec{a}\\) and \\(\\vec{b}\\), then the angle between them is obtuse.",
+    "questionText": "Assertion (A) : The angle between the vectors \\(2\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}\\) and \\(\\hat{\\imath} - 2\\hat{\\jmath} + 2\\hat{k}\\) is acute. Reason (R) : If \\(\\vec{a} \\cdot \\vec{b}\\) < 0 for non-zero vectors \\(\\vec{a}\\) and \\(\\vec{b}\\), then the angle θ between them satisfies π/2 < θ ≤ π.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -227,9 +227,9 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] \\(\\vec{a}\\) · [\\((\\vec{a} \\cdot \\vec{b})\\vec{c} - (\\vec{a} \\cdot \\vec{c})\\vec{b}\\)] = \\((\\vec{a} \\cdot \\vec{b})(\\vec{a} \\cdot \\vec{c}) - (\\vec{a} \\cdot \\vec{c})(\\vec{a} \\cdot \\vec{b})\\) = 0, so A is true; R is a true statement, but it does not explain why this particular scalar product vanishes (that comes from the algebra). Both true, R not the explanation. Correct option: (b)."
+      "[1 mark] \\(\\vec{a}\\) · [\\((\\vec{a} \\cdot \\vec{b})\\vec{c} - (\\vec{a} \\cdot \\vec{c})\\vec{b}\\)] = \\((\\vec{a} \\cdot \\vec{b})(\\vec{a} \\cdot \\vec{c}) - (\\vec{a} \\cdot \\vec{c})(\\vec{a} \\cdot \\vec{b})\\) = 0, so A is true; R is a true statement, but it does not explain why this particular scalar product vanishes (that comes from the algebra). Both true, R not the explanation. Correct option: (B)."
     ],
-    "finalAnswer": "(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": true,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-10-4-2",
@@ -341,7 +341,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "section": "B",
     "marks": 2,
     "format": "VSA",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "For two vectors \\(\\vec{a}\\) and \\(\\vec{b}\\), \\(|\\vec{a}|\\) = 3, \\(|\\vec{b}|\\) = 2 and the angle between them is π/3. Find \\(|\\vec{a} + 2\\vec{b}|\\) and the projection of \\(\\vec{a} + 2\\vec{b}\\) on \\(\\vec{a}\\).",
     "answer": "\\(|\\vec{a} + 2\\vec{b}|\\) = √37; projection = 5",
@@ -389,7 +389,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Prove that for any two vectors \\(\\vec{a}\\) and \\(\\vec{b}\\), \\(|\\vec{a} + \\vec{b}|^{2} + |\\vec{a} - \\vec{b}|^{2} = 2(|\\vec{a}|^{2} + |\\vec{b}|^{2})\\). Hence show that the sum of the squares of the diagonals of a parallelogram equals the sum of the squares of its four sides, and verify this for the parallelogram with adjacent sides \\(2\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}\\) and \\(\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k}\\).",
     "answer": "Identity proved; for the given parallelogram both sums equal 24",
@@ -645,7 +645,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "The vectors \\(\\vec{a}, \\vec{b}, \\vec{c}\\) satisfy \\(\\vec{a} + \\vec{b} + \\vec{c} = \\vec{0}\\) with \\(|\\vec{a}|\\) = 1, \\(|\\vec{b}|\\) = 2 and \\(|\\vec{c}|\\) = √7. Find \\(\\vec{a} \\cdot \\vec{b} + \\vec{b} \\cdot \\vec{c} + \\vec{c} \\cdot \\vec{a}\\), the angle between \\(\\vec{a}\\) and \\(\\vec{b}\\), the values of \\(\\vec{b} \\cdot \\vec{c}\\) and \\(\\vec{c} \\cdot \\vec{a}\\), and the area of the triangle whose sides are \\(\\vec{a}, \\vec{b}, \\vec{c}\\).",
     "answer": "Sum = −6; angle between \\(\\vec{a}\\) and \\(\\vec{b}\\) = 60°; \\(\\vec{b} \\cdot \\vec{c}\\) = −5, \\(\\vec{c} \\cdot \\vec{a}\\) = −2; area = √3/2 sq. units",

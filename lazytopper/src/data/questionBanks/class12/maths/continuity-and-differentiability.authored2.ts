@@ -878,8 +878,9 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED2: CanonicalQues
     "questionText": "Find \\(\\frac{dy}{dx}\\) if y = sin(log(1 + x²)).",
     "answer": "\\(\\frac{dy}{dx} = \\frac{2x\\cos (\\log (1 + x^{2}))}{1 + x^{2}}\\)",
     "solutionSteps": [
-      "[1 mark] By the chain rule, \\(\\frac{dy}{dx} = \\cos (\\log (1 + x^{2})) \\cdot \\frac{1}{1 + x^{2}} \\cdot 2x\\).",
-      "[1 mark] = \\(\\frac{2x\\cos (\\log (1 + x^{2}))}{1 + x^{2}}\\)."
+      "[1 mark] By the chain rule, \\(\\frac{dy}{dx} = \\cos (\\log (1 + x^{2})) \\cdot \\frac{d}{dx}[\\log (1 + x^{2})]\\).",
+      "[0.5 mark] \\(\\frac{d}{dx}[\\log (1 + x^{2})] = \\frac{2x}{1 + x^{2}}\\).",
+      "[0.5 mark] \\(\\frac{dy}{dx} = \\frac{2x\\cos (\\log (1 + x^{2}))}{1 + x^{2}}\\)."
     ],
     "finalAnswer": "\\(\\frac{dy}{dx} = \\frac{2x\\cos (\\log (1 + x^{2}))}{1 + x^{2}}\\)",
     "isCompetencyBased": false,

@@ -24,9 +24,9 @@ export const C12_MATHS_PROBABILITY_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "0.5",
     "solutionSteps": [
-      "[1 mark] Independence gives P(A ∪ B) = P(A) + P(B) − P(A)P(B), so 0.7 = 0.4 + p − 0.4p, i.e. 0.3 = 0.6p and p = 0.5. (0.3 would assume A and B mutually exclusive.) Correct option: (d)."
+      "[1 mark] Independence gives P(A ∪ B) = P(A) + P(B) − P(A)P(B), so 0.7 = 0.4 + p − 0.4p, i.e. 0.3 = 0.6p and p = 0.5. (0.3 would assume A and B mutually exclusive.) Correct option: (D)."
     ],
-    "finalAnswer": "(d) 0.5",
+    "finalAnswer": "(D) 0.5",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2019-65-5-1-10",
@@ -42,7 +42,7 @@ export const C12_MATHS_PROBABILITY_AUTHORED: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "If P(A) = 0.6, P(B) = 0.5 and P(A ∪ B) = 0.8, then P(A′ | B′) equals",
     "options": [
@@ -82,9 +82,9 @@ export const C12_MATHS_PROBABILITY_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "1/33",
     "solutionSteps": [
-      "[1 mark] P(both aces) = C(4,2)/C(52,2) = 6/1326. P(at least one ace) = 1 − C(48,2)/C(52,2) = 1 − 1128/1326 = 198/1326. The conditional probability is 6/198 = 1/33. (1/17 is the answer when it is given that the first card is an ace.) Correct option: (b)."
+      "[1 mark] P(both aces) = ⁴C₂/⁵²C₂ = 6/1326. P(at least one ace) = 1 − ⁴⁸C₂/⁵²C₂ = 1 − 1128/1326 = 198/1326. The conditional probability is 6/198 = 1/33. (1/17 is the answer when it is given that the first card is an ace.) Correct option: (B)."
     ],
-    "finalAnswer": "(b) 1/33",
+    "finalAnswer": "(B) 1/33",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-13-1-14",
@@ -111,9 +111,9 @@ export const C12_MATHS_PROBABILITY_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "7/15",
     "solutionSteps": [
-      "[1 mark] P(urn I) = 2/6 = 1/3 and P(urn II) = 2/3. P(red) = (1/3)(3/5) + (2/3)(2/5) = 3/15 + 4/15 = 7/15 (the urns are not equally likely, so the plain average 1/2 is wrong). Correct option: (a)."
+      "[1 mark] P(urn I) = 2/6 = 1/3 and P(urn II) = 2/3. P(red) = (1/3)(3/5) + (2/3)(2/5) = 3/15 + 4/15 = 7/15 (the urns are not equally likely, so the plain average 1/2 is wrong). Correct option: (A)."
     ],
-    "finalAnswer": "(a) 7/15",
+    "finalAnswer": "(A) 7/15",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-31a",
@@ -140,9 +140,9 @@ export const C12_MATHS_PROBABILITY_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "18/67",
     "solutionSteps": [
-      "[1 mark] P(positive) = 0.02(0.9) + 0.98(0.05) = 0.018 + 0.049 = 0.067. By Bayes' theorem P(infected | positive) = 0.018/0.067 = 18/67. (0.9 confuses P(positive | infected) with P(infected | positive); 18/49 leaves out the infected people from the denominator.) Correct option: (d)."
+      "[1 mark] P(positive) = 0.02(0.9) + 0.98(0.05) = 0.018 + 0.049 = 0.067. By Bayes' theorem P(infected | positive) = 0.018/0.067 = 18/67. (0.9 confuses P(positive | infected) with P(infected | positive); 18/49 leaves out the infected people from the denominator.) Correct option: (D)."
     ],
-    "finalAnswer": "(d) 18/67",
+    "finalAnswer": "(D) 18/67",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-108",
@@ -169,9 +169,9 @@ export const C12_MATHS_PROBABILITY_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "A and B",
     "solutionSteps": [
-      "[1 mark] P(A) = 1/6, P(B) = 1/6 and P(A ∩ B) = P{(3, 4)} = 1/36 = P(A)P(B), so A, B are independent. B, C: P(B ∩ C) = P{(3, 5)} = 1/36 but P(B)P(C) = 5/216. A, C are mutually exclusive with non-zero probabilities, hence dependent. C, D: P(C ∩ D) = 3/36 but P(C)P(D) = 5/72. Correct option: (c)."
+      "[1 mark] P(A) = 1/6, P(B) = 1/6 and P(A ∩ B) = P{(3, 4)} = 1/36 = P(A)P(B), so A, B are independent. B, C: P(B ∩ C) = P{(3, 5)} = 1/36 but P(B)P(C) = 5/216. A, C are mutually exclusive with non-zero probabilities, hence dependent. C, D: P(C ∩ D) = 3/36 but P(C)P(D) = 5/72. Correct option: (C)."
     ],
-    "finalAnswer": "(c) A and B",
+    "finalAnswer": "(C) A and B",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-13-2-15ii",
@@ -189,7 +189,7 @@ export const C12_MATHS_PROBABILITY_AUTHORED: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : Two events A and B with P(A) > 0 and P(B) > 0 that are mutually exclusive cannot be independent. Reason (R) : For mutually exclusive events P(A ∩ B) = 0, whereas the product P(A)P(B) is non-zero.",
+    "questionText": "Assertion (A) : Two events A and B with P(A) > 0 and P(B) > 0 that are mutually exclusive cannot be independent. Reason (R) : For mutually exclusive events A and B, P(A ∩ B) = 0, whereas P(A)P(B) > 0 whenever P(A) > 0 and P(B) > 0.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -198,9 +198,9 @@ export const C12_MATHS_PROBABILITY_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Independence needs P(A ∩ B) = P(A)P(B). For mutually exclusive events with non-zero probabilities, the left side is 0 and the right side is positive, so they are not independent. R is true and it is exactly the reason for A. Correct option: (a)."
+      "[1 mark] Independence needs P(A ∩ B) = P(A)P(B). For mutually exclusive events with non-zero probabilities, the left side is 0 and the right side is positive, so they are not independent. R is true and it is exactly the reason for A. Correct option: (A)."
     ],
-    "finalAnswer": "(a) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": true,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-13-2-1",
@@ -227,9 +227,9 @@ export const C12_MATHS_PROBABILITY_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] A is true: P(A | B) + P(A′ | B) = (P(A ∩ B) + P(A′ ∩ B))/P(B) = P(B)/P(B) = 1. R is false: the conditioning event is different in the two terms; e.g. if A = B then P(A | B) + P(A | B′) = 1 + 0 = 1 happens, but if A = S then the sum is 2. Correct option: (c)."
+      "[1 mark] A is true: P(A | B) + P(A′ | B) = (P(A ∩ B) + P(A′ ∩ B))/P(B) = P(B)/P(B) = 1. R is false: the conditioning event is different in the two terms; e.g. if A = B then P(A | B) + P(A | B′) = 1 + 0 = 1 happens, but if A = S then the sum is 2. Correct option: (C)."
     ],
-    "finalAnswer": "(c) Assertion (A) is true and Reason (R) is false.",
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": true,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-13-M-13",
@@ -389,7 +389,7 @@ export const C12_MATHS_PROBABILITY_AUTHORED: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "In a school, 40% of the students come by school bus, 35% by metro and 25% by bicycle. The probabilities that a student arrives late are 0.05 by bus, 0.02 by metro and 0.08 by bicycle. A student is chosen at random and is found to have arrived late. Find the probability that the student came by bicycle.",
     "answer": "20/47",
@@ -439,12 +439,12 @@ export const C12_MATHS_PROBABILITY_AUTHORED: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "A box has 6 red and 4 blue tokens. One token falls out unseen and is lost. From the remaining 9 tokens, two are drawn at random without replacement and both are red. Find the probability that the lost token was red.",
     "answer": "1/2",
     "solutionSteps": [
-      "[1 mark] P(lost token red) = 6/10, P(lost token blue) = 4/10. If the lost token is red, 5 red remain: P(2 red) = C(5, 2)/C(9, 2) = 10/36. If it is blue, 6 red remain: P(2 red) = C(6, 2)/C(9, 2) = 15/36.",
+      "[1 mark] P(lost token red) = 6/10, P(lost token blue) = 4/10. If the lost token is red, 5 red remain: P(2 red) = ⁵C₂/⁹C₂ = 10/36. If it is blue, 6 red remain: P(2 red) = ⁶C₂/⁹C₂ = 15/36.",
       "[1 mark] P(2 red) = (6/10)(10/36) + (4/10)(15/36) = (60 + 60)/360 = 1/3.",
       "[1 mark] By Bayes' theorem, P(lost token red | 2 red) = (60/360)/(1/3) = 1/2."
     ],
@@ -464,7 +464,7 @@ export const C12_MATHS_PROBABILITY_AUTHORED: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Three archers A, B and C shoot at a target independently, with probabilities of hitting 2/5, 1/2 and 3/4 respectively. Each shoots once, and the target is found to have been hit by exactly one arrow. Find the probability that it was A's arrow.",
     "answer": "1/7",
@@ -623,8 +623,8 @@ export const C12_MATHS_PROBABILITY_AUTHORED: CanonicalQuestion[] = [
     "questionText": "A bag contains 5 red, 3 blue and 2 green balls. Two balls are drawn at random without replacement. Given that the two balls are of different colours, find the probability that one of them is blue.",
     "answer": "21/31",
     "solutionSteps": [
-      "[1 mark] Total ways to draw 2 balls: C(10,2) = 45.",
-      "[1 mark] Same colour: C(5,2) + C(3,2) + C(2,2) = 10 + 3 + 1 = 14, so different colours: 45 − 14 = 31 ways.",
+      "[1 mark] Total ways to draw 2 balls: ¹⁰C₂ = 45.",
+      "[1 mark] Same colour: ⁵C₂ + ³C₂ + ²C₂ = 10 + 3 + 1 = 14, so different colours: 45 − 14 = 31 ways.",
       "[1 mark] Different colours including blue: blue–red 3 × 5 = 15 and blue–green 3 × 2 = 6, i.e. 21 ways.",
       "[1 mark] Since 'one is blue and the colours differ' is the event 'different colours with a blue ball', P(different colours ∩ blue) = 21/45.",
       "[1 mark] P(blue | different colours) = (21/45)/(31/45) = 21/31."
