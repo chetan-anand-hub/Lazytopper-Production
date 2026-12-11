@@ -6,9 +6,9 @@ import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2024S123: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2024-65-1-2-25", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Maxima and minima (first and second derivative tests), real-life problems", section: "B", marks: 2, format: "VSA", difficulty: "Hard", bloomSkill: "Applying",
-    questionText: "Find the absolute maximum and minimum values of the function f(x) = 12x^(4/3) − 6x^(1/3), x ∈ [0, 1].",
+    questionText: "Find the absolute maximum and minimum values of the function f(x) = \\(12x^{4/3}\\) − \\(6x^{1/3}\\), x ∈ [0, 1].",
     answer: "Absolute maximum 6 (at x = 1); absolute minimum −9/4 (at x = 1/8)",
-    solutionSteps: ["[0.5 mark] f′(x) = 16x^(1/3) − 2x^(−2/3).", "[0.5 mark] f′(x) = 0 gives 16x = 2, so x = 1/8, a critical point in [0, 1].", "[0.5 mark] f(0) = 0, f(1/8) = 12/16 − 6/2 = −9/4, f(1) = 12 − 6 = 6.", "[0.5 mark] Absolute maximum = 6 at x = 1; absolute minimum = −9/4 at x = 1/8."],
+    solutionSteps: ["[0.5 mark] f′(x) = \\(16x^{1/3}\\) − \\(2x^{-2/3}\\).", "[0.5 mark] f′(x) = 0 gives 16x = 2, so x = 1/8, a critical point in [0, 1].", "[0.5 mark] f(0) = 0, f(1/8) = 12/16 − 6/2 = −9/4, f(1) = 12 − 6 = 6.", "[0.5 mark] Absolute maximum = 6 at x = 1; absolute minimum = −9/4 at x = 1/8."],
     finalAnswer: "Absolute maximum 6 (at x = 1); absolute minimum −9/4 (at x = 1/8)",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/2",
   },

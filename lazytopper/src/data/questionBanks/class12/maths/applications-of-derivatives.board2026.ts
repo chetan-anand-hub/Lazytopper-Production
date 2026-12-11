@@ -11,7 +11,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2026: CanonicalQuestion[
     questionText: "The rate of change of volume of a sphere with respect to its diameter, when its radius is 5 cm, is :",
     options: ["400π cm³/cm", "100π cm³/cm", "50π cm³/cm", "25π cm³/cm"],
     answer: "50π cm³/cm",
-    solutionSteps: ["[1 mark] With diameter d = 2r, V = (4/3)π(d/2)³ = πd³/6, so dV/dd = πd²/2. At r = 5 cm, d = 10 cm and dV/dd = π(100)/2 = 50π cm³/cm. Correct option: (c)."],
+    solutionSteps: ["[1 mark] With diameter d = 2r, V = (4/3)π(d/2)³ = πd³/6, so \\(\\frac{dV}{dd}\\) = πd²/2. At r = 5 cm, d = 10 cm and \\(\\frac{dV}{dd}\\) = π(100)/2 = 50π cm³/cm. Correct option: (c)."],
     finalAnswer: "(c) 50π cm³/cm",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/3/1",
   },

@@ -24,7 +24,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "−2/7, 3/7, −6/7",
     "solutionSteps": [
-      "[1 mark] QP⃗ = (1 − 3, 2 + 1, −1 − 5) = (−2, 3, −6) and |QP⃗| = √(4 + 9 + 36) = 7. The direction cosines in the direction Q → P are (−2/7, 3/7, −6/7); (2/7, −3/7, 6/7) belongs to the opposite direction P → Q, and (−2, 3, −6) are only direction ratios. Correct option: (d)."
+      "[1 mark] \\(\\overrightarrow{QP}\\) = (1 − 3, 2 + 1, −1 − 5) = (−2, 3, −6) and |\\(\\overrightarrow{QP}\\)| = √(4 + 9 + 36) = 7. The direction cosines in the direction Q → P are (−2/7, 3/7, −6/7); (2/7, −3/7, 6/7) belongs to the opposite direction P → Q, and (−2, 3, −6) are only direction ratios. Correct option: (d)."
     ],
     "finalAnswer": "(d) −2/7, 3/7, −6/7",
     "isCompetencyBased": false,
@@ -73,7 +73,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The lines (x − 1)/k = (y + 2)/k = (z − 1)/(−2) and x/k = (y − 1)/5 = (z + 3)/(−3) are perpendicular for",
+    "questionText": "The lines \\(\\frac{x - 1}{k} = \\frac{y + 2}{k} = \\frac{z - 1}{-2}\\) and \\(\\frac{x}{k} = \\frac{y - 1}{5} = \\frac{z + 3}{-3}\\) are perpendicular for",
     "options": [
       "k = 2 or k = 3",
       "k = −2 or k = −3",
@@ -102,7 +102,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The shortest distance between the lines (x − 1)/2 = (y − 1)/1 = (z − 1)/2 and (x − 2)/1 = (y − 4)/2 = (z − 3)/(−2) is",
+    "questionText": "The shortest distance between the lines \\(\\frac{x - 1}{2} = \\frac{y - 1}{1} = \\frac{z - 1}{2}\\) and \\(\\frac{x - 2}{1} = \\frac{y - 4}{2} = \\frac{z - 3}{-2}\\) is",
     "options": [
       "2",
       "18",
@@ -131,7 +131,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The lines (x − 2)/1 = (y − 1)/1 = (z − 3)/2 and (x + 1)/2 = (y − 4)/(−1) = (z − 3)/1 intersect at the point",
+    "questionText": "The lines \\(\\frac{x - 2}{1} = \\frac{y - 1}{1} = \\frac{z - 3}{2}\\) and \\(\\frac{x + 1}{2} = \\frac{y - 4}{-1} = \\frac{z - 3}{1}\\) intersect at the point",
     "options": [
       "(2, 1, 3)",
       "(−1, 4, 3)",
@@ -189,7 +189,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The lines (x − 1)/2 = (y − 2)/3 = (z − 3)/4 and (x − 2)/3 = (y − 3)/4 = (z − 5)/5 are skew. Reason (R) : The shortest distance between two non-parallel lines is non-zero if and only if the lines do not intersect.",
+    "questionText": "Assertion (A) : The lines \\(\\frac{x - 1}{2} = \\frac{y - 2}{3} = \\frac{z - 3}{4}\\) and \\(\\frac{x - 2}{3} = \\frac{y - 3}{4} = \\frac{z - 5}{5}\\) are skew. Reason (R) : The shortest distance between two non-parallel lines is non-zero if and only if the lines do not intersect.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -218,7 +218,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The shortest distance between the line through the origin with direction ratios 2, 1, 2 and the line through (1, 2, 1) with direction ratios 1, 2, −2 is 1. Reason (R) : The shortest distance between lines r⃗ = a⃗₁ + λd⃗₁ and r⃗ = a⃗₂ + μd⃗₂ is |(a⃗₂ − a⃗₁) · (d⃗₁ − d⃗₂)| / |d⃗₁ − d⃗₂|.",
+    "questionText": "Assertion (A) : The shortest distance between the line through the origin with direction ratios 2, 1, 2 and the line through (1, 2, 1) with direction ratios 1, 2, −2 is 1. Reason (R) : The shortest distance between lines \\(\\vec{r} = \\vec{a}_{1} + \\lambda \\vec{d}_{1}\\) and \\(\\vec{r} = \\vec{a}_{2} + \\mu \\vec{d}_{2}\\) is |(\\(\\vec{a}_{2}\\) − \\(\\vec{a}_{1}\\)) · (\\(\\vec{d}_{1}\\) − \\(\\vec{d}_{2}\\))| / |\\(\\vec{d}_{1}\\) − \\(\\vec{d}_{2}\\)|.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -227,7 +227,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] d₁ × d₂ = (−6, 6, 3), magnitude 9, and (a₂ − a₁) · (d₁ × d₂) = −6 + 12 + 3 = 9, so SD = 9/9 = 1: A is true. R is false: the formula uses the cross product d⃗₁ × d⃗₂, not the difference d⃗₁ − d⃗₂. Correct option: (c)."
+      "[1 mark] d₁ × d₂ = (−6, 6, 3), magnitude 9, and (a₂ − a₁) · (d₁ × d₂) = −6 + 12 + 3 = 9, so SD = 9/9 = 1: A is true. R is false: the formula uses the cross product \\(\\vec{d}_{1} \\times \\vec{d}_{2}\\), not the difference \\(\\vec{d}_{1} - \\vec{d}_{2}\\). Correct option: (c)."
     ],
     "finalAnswer": "(c) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": true,
@@ -250,7 +250,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "questionText": "Find the direction cosines of the line joining P(−2, 4, −5) and Q(0, 1, 1), and the angle it makes with the z-axis.",
     "answer": "2/7, −3/7, 6/7; γ = cos⁻¹(6/7)",
     "solutionSteps": [
-      "[1 mark] PQ⃗ = (2, −3, 6), |PQ⃗| = 7, so the direction cosines are 2/7, −3/7, 6/7.",
+      "[1 mark] \\(\\overrightarrow{PQ} = (2, -3, 6), |\\overrightarrow{PQ}|\\) = 7, so the direction cosines are 2/7, −3/7, 6/7.",
       "[1 mark] The angle with the z-axis satisfies cos γ = 6/7, so γ = cos⁻¹(6/7) (an acute angle, about 31°)."
     ],
     "finalAnswer": "2/7, −3/7, 6/7; γ = cos⁻¹(6/7)",
@@ -271,7 +271,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Find the acute angle between the lines (x − 1)/2 = (y − 3)/3 = (z + 2)/6 and (x + 4)/(−1) = (y − 5)/(−2) = (z − 7)/(−2).",
+    "questionText": "Find the acute angle between the lines \\(\\frac{x - 1}{2} = \\frac{y - 3}{3} = \\frac{z + 2}{6}\\) and \\(\\frac{x + 4}{-1} = \\frac{y - 5}{-2} = \\frac{z - 7}{-2}\\).",
     "answer": "cos⁻¹(20/21)",
     "solutionSteps": [
       "[1 mark] The direction ratios are (2, 3, 6) and (−1, −2, −2): the dot product is −2 − 6 − 12 = −20, with magnitudes 7 and 3, so cos θ = −20/21 for the angle between these directions.",
@@ -296,12 +296,12 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "difficulty": "Hard",
     "bloomSkill": "Applying",
     "questionText": "Find the vector and Cartesian equations of the line through A(1, −2, 3) and B(4, 0, −3). Does the point (7, 2, −9) lie on it?",
-    "answer": "r⃗ = (î − 2ĵ + 3k̂) + λ(3î + 2ĵ − 6k̂); yes, the point lies on it",
+    "answer": "\\(\\vec{r} = (\\hat{\\imath} - 2\\hat{\\jmath} + 3\\hat{k}) + \\lambda (3\\hat{\\imath} + 2\\hat{\\jmath} - 6\\hat{k})\\); yes, the point lies on it",
     "solutionSteps": [
-      "[1 mark] Direction AB⃗ = 3î + 2ĵ − 6k̂, so r⃗ = (î − 2ĵ + 3k̂) + λ(3î + 2ĵ − 6k̂) and (x − 1)/3 = (y + 2)/2 = (z − 3)/(−6).",
+      "[1 mark] Direction \\(\\overrightarrow{AB} = 3\\hat{\\imath} + 2\\hat{\\jmath} - 6\\hat{k}\\), so \\(\\vec{r} = (\\hat{\\imath} - 2\\hat{\\jmath} + 3\\hat{k}) + \\lambda (3\\hat{\\imath} + 2\\hat{\\jmath} - 6\\hat{k})\\) and \\(\\frac{x - 1}{3} = \\frac{y + 2}{2} = \\frac{z - 3}{-6}\\).",
       "[1 mark] For (7, 2, −9): (7 − 1)/3 = 2, (2 + 2)/2 = 2, (−9 − 3)/(−6) = 2, all equal, so the point lies on the line (λ = 2)."
     ],
-    "finalAnswer": "r⃗ = (î − 2ĵ + 3k̂) + λ(3î + 2ĵ − 6k̂); yes, the point lies on it",
+    "finalAnswer": "\\(\\vec{r} = (\\hat{\\imath} - 2\\hat{\\jmath} + 3\\hat{k}) + \\lambda (3\\hat{\\imath} + 2\\hat{\\jmath} - 6\\hat{k})\\); yes, the point lies on it",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-11-2-4",
@@ -319,7 +319,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Find the value of p so that the lines (x − 1)/3 = (2y − 4)/p = (z + 5)/(−6) and (3 − x)/2 = (y + 1)/1 = (z − 2)/3 are perpendicular to each other.",
+    "questionText": "Find the value of p so that the lines \\(\\frac{x - 1}{3} = \\frac{2y - 4}{p} = \\frac{z + 5}{-6}\\) and \\(\\frac{3 - x}{2} = \\frac{y + 1}{1} = \\frac{z - 2}{3}\\) are perpendicular to each other.",
     "answer": "p = 48",
     "solutionSteps": [
       "[1 mark] Rewrite in standard form: (2y − 4)/p = (y − 2)/(p/2) and (3 − x)/2 = (x − 3)/(−2). The direction ratios are (3, p/2, −6) and (−2, 1, 3).",
@@ -347,7 +347,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "answer": "x − 3 = y + 2 = z − 1",
     "solutionSteps": [
       "[1 mark] Equal angles α = β = γ gives l = m = n and 3l² = 1, so (acute angles) l = m = n = 1/√3, i.e. direction ratios 1, 1, 1.",
-      "[1 mark] The line is (x − 3)/1 = (y + 2)/1 = (z − 1)/1, i.e. x − 3 = y + 2 = z − 1."
+      "[1 mark] The line is \\(\\frac{x - 3}{1} = \\frac{y + 2}{1} = \\frac{z - 1}{1}\\), i.e. x − 3 = y + 2 = z − 1."
     ],
     "finalAnswer": "x − 3 = y + 2 = z − 1",
     "isCompetencyBased": false,
@@ -367,7 +367,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Find the points on the line (x − 1)/2 = (y + 2)/3 = (z − 3)/6 that are at a distance of 14 units from the point (1, −2, 3).",
+    "questionText": "Find the points on the line \\(\\frac{x - 1}{2} = \\frac{y + 2}{3} = \\frac{z - 3}{6}\\) that are at a distance of 14 units from the point (1, −2, 3).",
     "answer": "(5, 4, 15) and (−3, −8, −9)",
     "solutionSteps": [
       "[1 mark] A general point is (1 + 2t, −2 + 3t, 3 + 6t); its distance from (1, −2, 3) is |t|√(4 + 9 + 36) = 7|t|.",
@@ -391,11 +391,11 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Find the shortest distance between the lines r⃗ = (î + 2k̂) + λ(î + 2ĵ + 2k̂) and r⃗ = (2î + 2ĵ + k̂) + μ(2î − 2ĵ + k̂).",
+    "questionText": "Find the shortest distance between the lines \\(\\vec{r} = (\\hat{\\imath} + 2\\hat{k}) + \\lambda (\\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k})\\) and \\(\\vec{r} = (2\\hat{\\imath} + 2\\hat{\\jmath} + \\hat{k}) + \\mu (2\\hat{\\imath} - 2\\hat{\\jmath} + \\hat{k})\\).",
     "answer": "2 units",
     "solutionSteps": [
-      "[1 mark] a⃗₁ = î + 2k̂, d⃗₁ = î + 2ĵ + 2k̂; a⃗₂ = 2î + 2ĵ + k̂, d⃗₂ = 2î − 2ĵ + k̂. d⃗₁ × d⃗₂ = 6î + 3ĵ − 6k̂, |d⃗₁ × d⃗₂| = 9.",
-      "[1 mark] a⃗₂ − a⃗₁ = î + 2ĵ − k̂, and (a⃗₂ − a⃗₁) · (d⃗₁ × d⃗₂) = 6 + 6 + 6 = 18.",
+      "[1 mark] \\(\\vec{a}_{1} = \\hat{\\imath} + 2\\hat{k}, \\vec{d}_{1} = \\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\); \\(\\vec{a}_{2} = 2\\hat{\\imath} + 2\\hat{\\jmath} + \\hat{k}, \\vec{d}_{2} = 2\\hat{\\imath} - 2\\hat{\\jmath} + \\hat{k}. \\vec{d}_{1} \\times \\vec{d}_{2} = 6\\hat{\\imath} + 3\\hat{\\jmath} - 6\\hat{k}, |\\vec{d}_{1} \\times \\vec{d}_{2}|\\) = 9.",
+      "[1 mark] \\(\\vec{a}_{2} - \\vec{a}_{1} = \\hat{\\imath} + 2\\hat{\\jmath} - \\hat{k}\\), and \\((\\vec{a}_{2} - \\vec{a}_{1}) \\cdot (\\vec{d}_{1} \\times \\vec{d}_{2})\\) = 6 + 6 + 6 = 18.",
       "[1 mark] SD = |18|/9 = 2 units (the lines are skew since SD ≠ 0)."
     ],
     "finalAnswer": "2 units",
@@ -416,7 +416,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Show that the lines (x − 1)/4 = (y + 2)/(−3) = (z − 5)/2 and (x − 2)/4 = (y − 1)/(−1) = (z − 7)/1 are skew and find the shortest distance between them.",
+    "questionText": "Show that the lines \\(\\frac{x - 1}{4} = \\frac{y + 2}{-3} = \\frac{z - 5}{2}\\) and \\(\\frac{x - 2}{4} = \\frac{y - 1}{-1} = \\frac{z - 7}{1}\\) are skew and find the shortest distance between them.",
     "answer": "3 units",
     "solutionSteps": [
       "[1 mark] d₁ = (4, −3, 2), d₂ = (4, −1, 1) are not proportional, so the lines are not parallel. d₁ × d₂ = (−3 + 2, 8 − 4, −4 + 12) = (−1, 4, 8) with magnitude 9.",
@@ -441,14 +441,14 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Find the vector and Cartesian equations of the line through P(−1, 2, 0) that is perpendicular to both the lines (x − 3)/1 = (y + 4)/2 = (z − 5)/2 and x/2 = (y − 1)/(−2) = (z + 1)/1.",
-    "answer": "(x + 1)/2 = (y − 2)/1 = z/(−2)",
+    "questionText": "Find the vector and Cartesian equations of the line through P(−1, 2, 0) that is perpendicular to both the lines \\(\\frac{x - 3}{1} = \\frac{y + 4}{2} = \\frac{z - 5}{2}\\) and \\(\\frac{x}{2} = \\frac{y - 1}{-2} = \\frac{z + 1}{1}\\).",
+    "answer": "\\(\\frac{x + 1}{2} = \\frac{y - 2}{1} = \\frac{z}{-2}\\)",
     "solutionSteps": [
       "[1 mark] d₁ × d₂ = (1, 2, 2) × (2, −2, 1) = (6, 3, −6) = 3(2, 1, −2), so the required direction is (2, 1, −2).",
-      "[1 mark] Vector form: r⃗ = (−î + 2ĵ) + λ(2î + ĵ − 2k̂).",
-      "[1 mark] Cartesian form: (x + 1)/2 = (y − 2)/1 = z/(−2)."
+      "[1 mark] Vector form: \\(\\vec{r} = (-\\hat{\\imath} + 2\\hat{\\jmath}) + \\lambda (2\\hat{\\imath} + \\hat{\\jmath} - 2\\hat{k})\\).",
+      "[1 mark] Cartesian form: \\(\\frac{x + 1}{2} = \\frac{y - 2}{1} = \\frac{z}{-2}\\)."
     ],
-    "finalAnswer": "(x + 1)/2 = (y − 2)/1 = z/(−2)",
+    "finalAnswer": "\\(\\frac{x + 1}{2} = \\frac{y - 2}{1} = \\frac{z}{-2}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-11-M-5",
@@ -466,7 +466,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "The lines (x − 1)/1 = (y + 1)/2 = (z − 2)/(−1) and (x − 1)/2 = (y − 4)/(−1) = (z − λ)/3 intersect. Find λ and the point of intersection.",
+    "questionText": "The lines \\(\\frac{x - 1}{1} = \\frac{y + 1}{2} = \\frac{z - 2}{-1}\\) and \\(\\frac{x - 1}{2} = \\frac{y - 4}{-1} = \\frac{z - \\lambda}{3}\\) intersect. Find λ and the point of intersection.",
     "answer": "λ = −3; point (3, 3, 0)",
     "solutionSteps": [
       "[1 mark] Points: (1 + s, −1 + 2s, 2 − s) and (1 + 2t, 4 − t, λ + 3t).",
@@ -544,7 +544,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "questionText": "Show that the line through A(0, −1, −1) and B(4, 5, 1) intersects the line through C(3, 9, 4) and D(−4, 4, 4), and find the point of intersection.",
     "answer": "Intersect at (10, 14, 4)",
     "solutionSteps": [
-      "[1 mark] AB: (4s, −1 + 6s, −1 + 2s); CD: (3 − 7t, 9 − 5t, 4) (since CD⃗ = (−7, −5, 0)).",
+      "[1 mark] AB: (4s, −1 + 6s, −1 + 2s); CD: (3 − 7t, 9 − 5t, 4) (since \\(\\overrightarrow{CD}\\) = (−7, −5, 0)).",
       "[1 mark] z-coordinates: −1 + 2s = 4 gives s = 5/2. Then x: 4s = 10 = 3 − 7t gives t = −1.",
       "[1 mark] Check y: −1 + 6(5/2) = 14 = 9 − 5(−1) ✓, so the lines meet at (10, 14, 4)."
     ],
@@ -566,13 +566,13 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Show that the lines r⃗ = (2î + ĵ) + λ(−2î + 3ĵ + 2k̂) and r⃗ = (î − ĵ + 3k̂) + μ(î − 3ĵ − 4k̂) do not intersect, and find the shortest distance between them.",
+    "questionText": "Show that the lines \\(\\vec{r} = (2\\hat{\\imath} + \\hat{\\jmath}) + \\lambda (-2\\hat{\\imath} + 3\\hat{\\jmath} + 2\\hat{k})\\) and \\(\\vec{r} = (\\hat{\\imath} - \\hat{\\jmath} + 3\\hat{k}) + \\mu (\\hat{\\imath} - 3\\hat{\\jmath} - 4\\hat{k})\\) do not intersect, and find the shortest distance between them.",
     "answer": "SD = 3 units; lines do not intersect",
     "solutionSteps": [
-      "[1 mark] d⃗₁ = −2î + 3ĵ + 2k̂ and d⃗₂ = î − 3ĵ − 4k̂ are not proportional, so the lines are not parallel.",
-      "[1 mark] d⃗₁ × d⃗₂ = (−12 + 6)î − (8 − 2)ĵ + (6 − 3)k̂ = −6î − 6ĵ + 3k̂.",
-      "[1 mark] |d⃗₁ × d⃗₂| = √(36 + 36 + 9) = 9.",
-      "[1 mark] a⃗₂ − a⃗₁ = −î − 2ĵ + 3k̂, and (a⃗₂ − a⃗₁) · (d⃗₁ × d⃗₂) = 6 + 12 + 9 = 27.",
+      "[1 mark] \\(\\vec{d}_{1} = -2\\hat{\\imath} + 3\\hat{\\jmath} + 2\\hat{k}\\) and \\(\\vec{d}_{2} = \\hat{\\imath} - 3\\hat{\\jmath} - 4\\hat{k}\\) are not proportional, so the lines are not parallel.",
+      "[1 mark] \\(\\vec{d}_{1} \\times \\vec{d}_{2} = (-12 + 6)\\hat{\\imath} - (8 - 2)\\hat{\\jmath} + (6 - 3)\\hat{k} = -6\\hat{\\imath} - 6\\hat{\\jmath} + 3\\hat{k}\\).",
+      "[1 mark] \\(|\\vec{d}_{1} \\times \\vec{d}_{2}|\\) = √(36 + 36 + 9) = 9.",
+      "[1 mark] \\(\\vec{a}_{2} - \\vec{a}_{1} = -\\hat{\\imath} - 2\\hat{\\jmath} + 3\\hat{k}\\), and \\((\\vec{a}_{2} - \\vec{a}_{1}) \\cdot (\\vec{d}_{1} \\times \\vec{d}_{2})\\) = 6 + 12 + 9 = 27.",
       "[1 mark] SD = 27/9 = 3 ≠ 0, so the lines do not intersect; the shortest distance is 3 units."
     ],
     "finalAnswer": "SD = 3 units; lines do not intersect",
@@ -593,7 +593,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "The lines (x − 1)/2 = (y − 2)/3 = (z − 3)/4 and (x − 2)/3 = (y − 3)/4 = (z − λ)/5 intersect. Find λ, the point of intersection, and the cosine of the acute angle between the lines.",
+    "questionText": "The lines \\(\\frac{x - 1}{2} = \\frac{y - 2}{3} = \\frac{z - 3}{4}\\) and \\(\\frac{x - 2}{3} = \\frac{y - 3}{4} = \\frac{z - \\lambda}{5}\\) intersect. Find λ, the point of intersection, and the cosine of the acute angle between the lines.",
     "answer": "λ = 4; (−1, −1, −1); cos θ = 38/(5√58)",
     "solutionSteps": [
       "[1 mark] General points: (1 + 2s, 2 + 3s, 3 + 4s) and (2 + 3t, 3 + 4t, λ + 5t).",
@@ -621,15 +621,15 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "difficulty": "Hard",
     "bloomSkill": "Applying",
     "questionText": "Let l₁ be the line through (1, 0, 3) with direction ratios −4, −2, 3 and l₂ the line through (3, 1, 3) with direction ratios 1, −2, −2. (i) Find the vector and Cartesian equations of the line through P(−1, 2, 0) perpendicular to both l₁ and l₂. (ii) Find the shortest distance between l₁ and l₂.",
-    "answer": "(i) (x + 1)/2 = (y − 2)/(−1) = z/2 (ii) 1 unit",
+    "answer": "(i) \\(\\frac{x + 1}{2} = \\frac{y - 2}{-1} = \\frac{z}{2}\\) (ii) 1 unit",
     "solutionSteps": [
       "[1 mark] (−4, −2, 3) × (1, −2, −2) = ((−2)(−2) − 3(−2), 3(1) − (−4)(−2), (−4)(−2) − (−2)(1)) = (10, −5, 10) = 5(2, −1, 2).",
       "[1 mark] The required line has direction ratios (2, −1, 2).",
-      "[1 mark] Vector form: r⃗ = (−î + 2ĵ) + λ(2î − ĵ + 2k̂); Cartesian form: (x + 1)/2 = (y − 2)/(−1) = z/2.",
+      "[1 mark] Vector form: \\(\\vec{r} = (-\\hat{\\imath} + 2\\hat{\\jmath}) + \\lambda (2\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k})\\); Cartesian form: \\(\\frac{x + 1}{2} = \\frac{y - 2}{-1} = \\frac{z}{2}\\).",
       "[1 mark] |d₁ × d₂| = |(10, −5, 10)| = 15, and (a₂ − a₁) = (2, 1, 0), so (a₂ − a₁) · (d₁ × d₂) = 20 − 5 = 15.",
       "[1 mark] SD = 15/15 = 1 unit."
     ],
-    "finalAnswer": "(i) (x + 1)/2 = (y − 2)/(−1) = z/2 (ii) 1 unit",
+    "finalAnswer": "(i) \\(\\frac{x + 1}{2} = \\frac{y - 2}{-1} = \\frac{z}{2}\\) (ii) 1 unit",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2020-65-5-1-33",
@@ -647,14 +647,14 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Find the shortest distance between the x-axis and the line (x − 2)/1 = (y − 5)/3 = (z + 10)/4. Also find the points on the two lines at which this shortest distance is attained.",
+    "questionText": "Find the shortest distance between the x-axis and the line \\(\\frac{x - 2}{1} = \\frac{y - 5}{3} = \\frac{z + 10}{4}\\). Also find the points on the two lines at which this shortest distance is attained.",
     "answer": "SD = 10 units, attained at P(3, 0, 0) and Q(3, 8, −6)",
     "solutionSteps": [
       "[1 mark] x-axis: through O(0, 0, 0) with direction ratios (1, 0, 0); the line: through (2, 5, −10) with direction ratios (1, 3, 4).",
       "[1 mark] (1, 0, 0) × (1, 3, 4) = (0, −4, 3), of magnitude 5.",
       "[1 mark] (a₂ − a₁) · (d₁ × d₂) = (2, 5, −10) · (0, −4, 3) = −20 − 30 = −50, so SD = 50/5 = 10 units.",
-      "[1 mark] Let P(t, 0, 0) be on the x-axis and Q(2 + s, 5 + 3s, −10 + 4s) on the line. PQ⃗ = (2 + s − t, 5 + 3s, −10 + 4s). PQ⃗ ⟂ x-axis gives 2 + s − t = 0.",
-      "[1 mark] PQ⃗ ⟂ (1, 3, 4) gives (2 + s − t) + 3(5 + 3s) + 4(−10 + 4s) = 0, i.e. 25s − 25 = 0, s = 1, t = 3. So P(3, 0, 0), Q(3, 8, −6) and PQ = √(64 + 36) = 10 ✓."
+      "[1 mark] Let P(t, 0, 0) be on the x-axis and Q(2 + s, 5 + 3s, −10 + 4s) on the line. \\(\\overrightarrow{PQ} = (2 + s - t, 5 + 3s, -10 + 4s). \\overrightarrow{PQ}\\) ⟂ x-axis gives 2 + s − t = 0.",
+      "[1 mark] \\(\\overrightarrow{PQ}\\) ⟂ (1, 3, 4) gives (2 + s − t) + 3(5 + 3s) + 4(−10 + 4s) = 0, i.e. 25s − 25 = 0, s = 1, t = 3. So P(3, 0, 0), Q(3, 8, −6) and PQ = √(64 + 36) = 10 ✓."
     ],
     "finalAnswer": "SD = 10 units, attained at P(3, 0, 0) and Q(3, 8, −6)",
     "isCompetencyBased": false,
@@ -677,11 +677,11 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "questionText": "In a tetrahedron with vertices A(0, 0, 0), B(−4, 3, −4), C(2, 1, 0) and D(−2, 5, −3), find the shortest distance between the opposite edges AB and CD (taken as lines), and the cosine of the angle between them.",
     "answer": "SD = 2 units; cos θ = 40/41",
     "solutionSteps": [
-      "[1 mark] AB⃗ = (−4, 3, −4) and CD⃗ = (−4, 4, −3); these are not proportional, so the edges are not parallel.",
-      "[1 mark] AB⃗ × CD⃗ = (−9 + 16, 16 − 12, −16 + 12) = (7, 4, −4), with magnitude √(49 + 16 + 16) = 9.",
-      "[1 mark] AC⃗ = (2, 1, 0), and AC⃗ · (AB⃗ × CD⃗) = 14 + 4 − 0 = 18.",
+      "[1 mark] \\(\\overrightarrow{AB}\\) = (−4, 3, −4) and \\(\\overrightarrow{CD}\\) = (−4, 4, −3); these are not proportional, so the edges are not parallel.",
+      "[1 mark] \\(\\overrightarrow{AB} \\times \\overrightarrow{CD}\\) = (−9 + 16, 16 − 12, −16 + 12) = (7, 4, −4), with magnitude √(49 + 16 + 16) = 9.",
+      "[1 mark] \\(\\overrightarrow{AC}\\) = (2, 1, 0), and \\(\\overrightarrow{AC} \\cdot (\\overrightarrow{AB} \\times \\overrightarrow{CD})\\) = 14 + 4 − 0 = 18.",
       "[1 mark] SD = 18/9 = 2 units (non-zero, so the edges neither meet nor are parallel).",
-      "[1 mark] AB⃗ · CD⃗ = 16 + 12 + 12 = 40 and |AB⃗| = |CD⃗| = √41, so cos θ = 40/41."
+      "[1 mark] \\(\\overrightarrow{AB} \\cdot \\overrightarrow{CD}\\) = 16 + 12 + 12 = 40 and \\(|\\overrightarrow{AB}| = |\\overrightarrow{CD}|\\) = √41, so cos θ = 40/41."
     ],
     "finalAnswer": "SD = 2 units; cos θ = 40/41",
     "isCompetencyBased": false,
@@ -705,7 +705,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "answer": "(i) (1,1,1), (−1,1,1), (1,−1,1), (1,1,−1) (ii) cos⁻¹(1/3) (iii) √6/3",
     "solutionSteps": [
       "[1 mark] Vertices: O(0,0,0), P(4,4,4) opposite; A(4,0,0) opposite (0,4,4); B(0,4,0) opposite (4,0,4); C(0,0,4) opposite (4,4,0).",
-      "[1 mark] (i) The space diagonals are OP⃗ = (4, 4, 4), A→(0,4,4): (−4, 4, 4), B→(4,0,4): (4, −4, 4), C→(4,4,0): (4, 4, −4); direction ratios (1, 1, 1), (−1, 1, 1), (1, −1, 1), (1, 1, −1).",
+      "[1 mark] (i) The space diagonals are \\(\\overrightarrow{OP}\\) = (4, 4, 4), A→(0,4,4): (−4, 4, 4), B→(4,0,4): (4, −4, 4), C→(4,4,0): (4, 4, −4); direction ratios (1, 1, 1), (−1, 1, 1), (1, −1, 1), (1, 1, −1).",
       "[1 mark] (ii) Between (1, 1, 1) and (−1, 1, 1): dot product = −1 + 1 + 1 = 1, magnitudes √3 each, so cos θ = 1/3.",
       "[1 mark] The other pairs have dot product ±1 with the same magnitudes; for (1, 1, 1) and (1, −1, 1) it is 1 and for (−1, 1, 1) and (1, −1, 1) it is −1, so the acute angle is cos⁻¹(1/3) throughout.",
       "[1 mark] (iii) Face diagonal from O to (4, 4, 0) has ratios (1, 1, 0): cos φ = (1 + 1 + 0)/(√3 · √2) = 2/√6 = √6/3."
@@ -731,9 +731,9 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "questionText": "Two straight cable-car ropeways at a hill station are modelled in a coordinate system with 1 unit = 10 m. Ropeway 1 passes through A(1, 2, 3) with direction ratios 3, −4, −2. Ropeway 2 passes through B(2, 4, 7) with direction ratios 3, −4, 1.\n(i) Write the vector equations of the two ropeways. [1 mark]\n(ii) Find the shortest distance between the two ropeways, in metres. [2 marks]\n(iii) Safety rules require the ropeways to stay at least 15 m apart at all points. Do they satisfy this rule? [1 mark]",
     "answer": "(i) as above (ii) 20 m (iii) yes, 20 m ≥ 15 m",
     "solutionSteps": [
-      "[1 mark] (i) r⃗ = (î + 2ĵ + 3k̂) + λ(3î − 4ĵ − 2k̂) and r⃗ = (2î + 4ĵ + 7k̂) + μ(3î − 4ĵ + k̂).",
-      "[1 mark] (ii) d⃗₁ × d⃗₂ = (3, −4, −2) × (3, −4, 1) = (−12, −9, 0), with magnitude √(144 + 81) = 15.",
-      "[1 mark] B − A = (1, 2, 4), and (B − A) · (d⃗₁ × d⃗₂) = −12 − 18 + 0 = −30. SD = 30/15 = 2 units = 20 m.",
+      "[1 mark] (i) \\(\\vec{r} = (\\hat{\\imath} + 2\\hat{\\jmath} + 3\\hat{k}) + \\lambda (3\\hat{\\imath} - 4\\hat{\\jmath} - 2\\hat{k})\\) and \\(\\vec{r} = (2\\hat{\\imath} + 4\\hat{\\jmath} + 7\\hat{k}) + \\mu (3\\hat{\\imath} - 4\\hat{\\jmath} + \\hat{k})\\).",
+      "[1 mark] (ii) \\(\\vec{d}_{1} \\times \\vec{d}_{2}\\) = (3, −4, −2) × (3, −4, 1) = (−12, −9, 0), with magnitude √(144 + 81) = 15.",
+      "[1 mark] B − A = (1, 2, 4), and (B − A) · \\((\\vec{d}_{1} \\times \\vec{d}_{2})\\) = −12 − 18 + 0 = −30. SD = 30/15 = 2 units = 20 m.",
       "[1 mark] (iii) The ropeways are skew, with minimum separation 20 m ≥ 15 m, so the safety rule is satisfied (by a margin of 5 m)."
     ],
     "finalAnswer": "(i) as above (ii) 20 m (iii) yes, 20 m ≥ 15 m",
@@ -757,8 +757,8 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "questionText": "Two straight underground gas pipelines are laid in a township in Pune (coordinates in hundreds of metres). Pipeline 1 passes through A(2, 1, −1) and B(4, 5, 3). Pipeline 2 passes through C(3, 10, −1) and D(7, 4, 11).\n(i) Find the direction cosines of pipeline 1. [1 mark]\n(ii) Show that the two pipelines meet and find the point where they meet. [2 marks]\n(iii) Find the cosine of the acute angle at which they meet. [1 mark]",
     "answer": "(i) 1/3, 2/3, 2/3 (ii) they meet at (5, 7, 5) (iii) 8/21",
     "solutionSteps": [
-      "[1 mark] (i) AB⃗ = (2, 4, 4), |AB⃗| = 6, so the direction cosines are 1/3, 2/3, 2/3.",
-      "[1 mark] (ii) Pipeline 1: (2 + s, 1 + 2s, −1 + 2s). CD⃗ = (4, −6, 12) = 2(2, −3, 6), so pipeline 2: (3 + 2t, 10 − 3t, −1 + 6t). Equating x and y: 2 + s = 3 + 2t and 1 + 2s = 10 − 3t, which give t = 1, s = 3.",
+      "[1 mark] (i) \\(\\overrightarrow{AB} = (2, 4, 4), |\\overrightarrow{AB}|\\) = 6, so the direction cosines are 1/3, 2/3, 2/3.",
+      "[1 mark] (ii) Pipeline 1: (2 + s, 1 + 2s, −1 + 2s). \\(\\overrightarrow{CD}\\) = (4, −6, 12) = 2(2, −3, 6), so pipeline 2: (3 + 2t, 10 − 3t, −1 + 6t). Equating x and y: 2 + s = 3 + 2t and 1 + 2s = 10 − 3t, which give t = 1, s = 3.",
       "[1 mark] z-coordinates: −1 + 2(3) = 5 and −1 + 6(1) = 5 agree, so the pipelines meet at (5, 7, 5).",
       "[1 mark] (iii) With ratios (1, 2, 2) and (2, −3, 6): cos θ = |2 − 6 + 12|/(3 × 7) = 8/21."
     ],
@@ -783,10 +783,10 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "questionText": "A power cable stretches in a straight line between two pylons at A(2, −1, 3) and B(5, 3, 15) (coordinates in units of 10 m). A survey drone is hovering at P(12, 4, 27).\n(i) Find the direction cosines of the cable. [1 mark]\n(ii) Find the point F on the cable that is closest to the drone. [2 marks]\n(iii) Find the shortest distance from the drone to the cable, in metres. [1 mark]",
     "answer": "(i) 3/13, 4/13, 12/13 (ii) F(8, 7, 27) (iii) 50 m",
     "solutionSteps": [
-      "[1 mark] (i) AB⃗ = (3, 4, 12), |AB⃗| = 13, so the direction cosines are 3/13, 4/13, 12/13.",
-      "[1 mark] (ii) A general point of the cable is F(2 + 3t, −1 + 4t, 3 + 12t); then PF⃗ = (3t − 10, 4t − 5, 12t − 24). PF ⟂ cable gives 3(3t − 10) + 4(4t − 5) + 12(12t − 24) = 0.",
+      "[1 mark] (i) \\(\\overrightarrow{AB} = (3, 4, 12), |\\overrightarrow{AB}|\\) = 13, so the direction cosines are 3/13, 4/13, 12/13.",
+      "[1 mark] (ii) A general point of the cable is F(2 + 3t, −1 + 4t, 3 + 12t); then \\(\\overrightarrow{PF}\\) = (3t − 10, 4t − 5, 12t − 24). PF ⟂ cable gives 3(3t − 10) + 4(4t − 5) + 12(12t − 24) = 0.",
       "[1 mark] 169t − 338 = 0, so t = 2 and F = (8, 7, 27).",
-      "[1 mark] (iii) PF⃗ = (−4, 3, 0), so PF = 5 units = 50 m."
+      "[1 mark] (iii) \\(\\overrightarrow{PF}\\) = (−4, 3, 0), so PF = 5 units = 50 m."
     ],
     "finalAnswer": "(i) 3/13, 4/13, 12/13 (ii) F(8, 7, 27) (iii) 50 m",
     "isCompetencyBased": true,

@@ -47,7 +47,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "If y = sin⁻¹(2x√(1 − x²)) and 1/√2 < x < 1, then dy/dx equals",
+    "questionText": "If y = sin⁻¹(2x√(1 − x²)) and 1/√2 < x < 1, then \\(\\frac{dy}{dx}\\) equals",
     "options": [
       "2/√(1 − x²)",
       "−2/√(1 − x²)",
@@ -56,7 +56,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     ],
     "answer": "−2/√(1 − x²)",
     "solutionSteps": [
-      "[1 mark] Put x = sin θ with π/4 < θ < π/2, so 2x√(1 − x²) = sin 2θ with 2θ in (π/2, π). The principal value gives y = π − 2θ = π − 2 sin⁻¹ x, hence dy/dx = −2/√(1 − x²). Correct option: (B)."
+      "[1 mark] Put x = sin θ with π/4 < θ < π/2, so 2x√(1 − x²) = sin 2θ with 2θ in (π/2, π). The principal value gives y = π − 2θ = π − 2 sin⁻¹ x, hence \\(\\frac{dy}{dx}\\) = −2/√(1 − x²). Correct option: (B)."
     ],
     "finalAnswer": "(B) −2/√(1 − x²)",
     "isCompetencyBased": false,
@@ -76,7 +76,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "If x = t² and y = t³ − 3t, then the value of d²y/dx² at t = 1 is",
+    "questionText": "If x = t² and y = t³ − 3t, then the value of \\(\\frac{d^{2}y}{dx^{2}}\\) at t = 1 is",
     "options": [
       "0",
       "3/4",
@@ -85,7 +85,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     ],
     "answer": "3/2",
     "solutionSteps": [
-      "[1 mark] dy/dx = (3t² − 3)/(2t) = (3/2)(t − 1/t); d/dt of this is (3/2)(1 + 1/t²) = 3 at t = 1; divide by dx/dt = 2t = 2 to get d²y/dx² = 3/2. Correct option: (C)."
+      "[1 mark] \\(\\frac{dy}{dx}\\) = (3t² − 3)/(2t) = (3/2)(t − 1/t); \\(\\frac{d}{dt}\\) of this is (3/2)(1 + 1/t²) = 3 at t = 1; divide by \\(\\frac{dx}{dt}\\) = 2t = 2 to get \\(\\frac{d^{2}y}{dx^{2}}\\) = 3/2. Correct option: (C)."
     ],
     "finalAnswer": "(C) 3/2",
     "isCompetencyBased": false,
@@ -105,18 +105,18 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "If f(x) = x^(x²) for x > 0, then f′(e) equals",
+    "questionText": "If f(x) = \\(x^{x^{2}}\\) for x > 0, then f′(e) equals",
     "options": [
-      "3e · e^(e²)",
-      "e^(e²+1)",
-      "e^(e²)",
-      "2e · e^(e²)"
+      "3e · \\(e^{e^{2}}\\)",
+      "\\(e^{e^{2}+1}\\)",
+      "\\(e^{e^{2}}\\)",
+      "2e · \\(e^{e^{2}}\\)"
     ],
-    "answer": "3e · e^(e²)",
+    "answer": "3e · \\(e^{e^{2}}\\)",
     "solutionSteps": [
-      "[1 mark] ln f = x² ln x gives f′/f = 2x ln x + x. At x = e: f′(e) = e^(e²)(2e + e) = 3e · e^(e²). Correct option: (A)."
+      "[1 mark] log f = x² log x gives f′/f = 2x log x + x. At x = e: f′(e) = \\(e^{e^{2}}\\)(2e + e) = 3e · \\(e^{e^{2}}\\). Correct option: (A)."
     ],
-    "finalAnswer": "(A) 3e · e^(e²)",
+    "finalAnswer": "(A) 3e · \\(e^{e^{2}}\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -230,7 +230,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     ],
     "answer": "(A) is true but (R) is false.",
     "solutionSteps": [
-      "[1 mark] d/dx[tan⁻¹x + tan⁻¹(1/x)] = 1/(1 + x²) − 1/(x² + 1) = 0 for all x ≠ 0, so A is true. But the sum is π/2 only for x > 0 and −π/2 for x < 0, so R is false. Correct option: (C)."
+      "[1 mark] \\(\\frac{d}{dx}\\)[tan⁻¹x + tan⁻¹(1/x)] = 1/(1 + x²) − 1/(x² + 1) = 0 for all x ≠ 0, so A is true. But the sum is π/2 only for x > 0 and −π/2 for x < 0, so R is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) (A) is true but (R) is false.",
     "isCompetencyBased": false,
@@ -250,13 +250,13 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Find dy/dx if y = (sec x)^(tan x), 0 < x < π/2.",
-    "answer": "dy/dx = (sec x)^(tan x) [sec²x · ln(sec x) + tan²x]",
+    "questionText": "Find \\(\\frac{dy}{dx}\\) if y = \\((\\sec x)^{\\tan x}\\), 0 < x < π/2.",
+    "answer": "\\(\\frac{dy}{dx}\\) = \\((\\sec x)^{\\tan x}\\) [sec²x · log(sec x) + tan²x]",
     "solutionSteps": [
-      "[1 mark] Take logs: ln y = tan x · ln(sec x). Differentiate: (1/y) dy/dx = sec²x · ln(sec x) + tan x · tan x.",
-      "[1 mark] Multiply by y: dy/dx = (sec x)^(tan x) [sec²x · ln(sec x) + tan²x]."
+      "[1 mark] Take logs: log y = tan x · log(sec x). Differentiate: (1/y) \\(\\frac{dy}{dx}\\) = sec²x · log(sec x) + tan x · tan x.",
+      "[1 mark] Multiply by y: \\(\\frac{dy}{dx}\\) = \\((\\sec x)^{\\tan x}\\) [sec²x · log(sec x) + tan²x]."
     ],
-    "finalAnswer": "dy/dx = (sec x)^(tan x) [sec²x · ln(sec x) + tan²x]",
+    "finalAnswer": "\\(\\frac{dy}{dx}\\) = \\((\\sec x)^{\\tan x}\\) [sec²x · log(sec x) + tan²x]",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -277,7 +277,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "questionText": "Find the value(s) of k for which f(x) = (1 − cos kx)/x² for x ≠ 0, f(0) = 8, is continuous at x = 0.",
     "answer": "k = 4 or k = −4",
     "solutionSteps": [
-      "[1 mark] 1 − cos kx = 2 sin²(kx/2), so lim (x→0) (1 − cos kx)/x² = lim 2 sin²(kx/2)/x² = 2 · (k/2)² = k²/2.",
+      "[1 mark] 1 − cos kx = 2 sin²(kx/2), so \\(\\lim\\limits_{x\\to 0}\\) (1 − cos kx)/x² = lim 2 sin²(kx/2)/x² = 2 · (k/2)² = k²/2.",
       "[1 mark] Continuity needs k²/2 = 8, so k² = 16 and k = ±4."
     ],
     "finalAnswer": "k = 4 or k = −4",
@@ -298,13 +298,13 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "If y = cos⁻¹((1 − x²)/(1 + x²)) and x < 0, find dy/dx.",
-    "answer": "dy/dx = −2/(1 + x²)",
+    "questionText": "If y = cos⁻¹((1 − x²)/(1 + x²)) and x < 0, find \\(\\frac{dy}{dx}\\).",
+    "answer": "\\(\\frac{dy}{dx}\\) = −2/(1 + x²)",
     "solutionSteps": [
       "[1 mark] Put x = tan θ with −π/2 < θ < 0. Then (1 − x²)/(1 + x²) = cos 2θ with 2θ in (−π, 0). The principal value of cos⁻¹(cos 2θ) is −2θ (not 2θ), so y = −2θ = −2 tan⁻¹ x.",
-      "[1 mark] dy/dx = −2/(1 + x²)."
+      "[1 mark] \\(\\frac{dy}{dx}\\) = −2/(1 + x²)."
     ],
-    "finalAnswer": "dy/dx = −2/(1 + x²)",
+    "finalAnswer": "\\(\\frac{dy}{dx}\\) = −2/(1 + x²)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -322,11 +322,11 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "If x = ln(1 + t²) and y = t − tan⁻¹t, find dy/dx at t = 4.",
+    "questionText": "If x = log(1 + t²) and y = t − tan⁻¹t, find \\(\\frac{dy}{dx}\\) at t = 4.",
     "answer": "2",
     "solutionSteps": [
-      "[1 mark] dx/dt = 2t/(1 + t²) and dy/dt = 1 − 1/(1 + t²) = t²/(1 + t²).",
-      "[1 mark] dy/dx = (t²/(1 + t²)) · ((1 + t²)/(2t)) = t/2, which equals 2 at t = 4."
+      "[1 mark] \\(\\frac{dx}{dt}\\) = 2t/(1 + t²) and \\(\\frac{dy}{dt}\\) = 1 − 1/(1 + t²) = t²/(1 + t²).",
+      "[1 mark] \\(\\frac{dy}{dx}\\) = (t²/(1 + t²)) · ((1 + t²)/(2t)) = t/2, which equals 2 at t = 4."
     ],
     "finalAnswer": "2",
     "isCompetencyBased": false,
@@ -346,11 +346,11 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "The curve e^(2xy) = x + y² passes through the point (0, 1). Find dy/dx at (0, 1).",
+    "questionText": "The curve \\(e^{2xy}\\) = x + y² passes through the point (0, 1). Find \\(\\frac{dy}{dx}\\) at (0, 1).",
     "answer": "1/2",
     "solutionSteps": [
-      "[1 mark] Differentiate implicitly: e^(2xy)(2y + 2x dy/dx) = 1 + 2y dy/dx.",
-      "[1 mark] At (0, 1): 1·(2 + 0) = 1 + 2 dy/dx, so dy/dx = 1/2."
+      "[1 mark] Differentiate implicitly: \\(e^{2xy}\\)(2y + 2x \\(\\frac{dy}{dx}\\)) = 1 + 2y \\(\\frac{dy}{dx}\\).",
+      "[1 mark] At (0, 1): 1·(2 + 0) = 1 + 2 \\(\\frac{dy}{dx}\\), so \\(\\frac{dy}{dx}\\) = 1/2."
     ],
     "finalAnswer": "1/2",
     "isCompetencyBased": false,
@@ -373,7 +373,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "questionText": "Using the definition of the derivative, find f′(5) for f(x) = √(3x + 1).",
     "answer": "3/8",
     "solutionSteps": [
-      "[1 mark] f′(5) = lim (h→0) [√(3(5 + h) + 1) − 4]/h = lim [√(16 + 3h) − 4]/h. Rationalise: = lim 3h/[h(√(16 + 3h) + 4)].",
+      "[1 mark] f′(5) = \\(\\lim\\limits_{h\\to 0}\\) [√(3(5 + h) + 1) − 4]/h = lim [√(16 + 3h) − 4]/h. Rationalise: = lim 3h/[h(√(16 + 3h) + 4)].",
       "[1 mark] = 3/(4 + 4) = 3/8."
     ],
     "finalAnswer": "3/8",
@@ -422,9 +422,9 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "questionText": "Let f(x) = x³ sin(1/x) for x ≠ 0 and f(0) = 0. Show that f is differentiable at x = 0 with f′ continuous at 0, but f″(0) does not exist.",
     "answer": "f′(0) = 0, f′ is continuous at 0, but f″(0) does not exist (shown)",
     "solutionSteps": [
-      "[1 mark] f′(0) = lim (h→0) h³ sin(1/h)/h = lim h² sin(1/h) = 0, since |h² sin(1/h)| ≤ h². For x ≠ 0, f′(x) = 3x² sin(1/x) − x cos(1/x).",
+      "[1 mark] f′(0) = \\(\\lim\\limits_{h\\to 0}\\) h³ sin(1/h)/h = lim h² sin(1/h) = 0, since |h² sin(1/h)| ≤ h². For x ≠ 0, f′(x) = 3x² sin(1/x) − x cos(1/x).",
       "[1 mark] As x → 0, |3x² sin(1/x)| ≤ 3x² → 0 and |x cos(1/x)| ≤ |x| → 0, so f′(x) → 0 = f′(0): f′ is continuous at 0.",
-      "[1 mark] f″(0) = lim (h→0) [f′(h) − f′(0)]/h = lim [3h sin(1/h) − cos(1/h)]. The first term → 0 but cos(1/h) oscillates between −1 and 1, so the limit does not exist: f″(0) does not exist."
+      "[1 mark] f″(0) = \\(\\lim\\limits_{h\\to 0}\\) [f′(h) − f′(0)]/h = lim [3h sin(1/h) − cos(1/h)]. The first term → 0 but cos(1/h) oscillates between −1 and 1, so the limit does not exist: f″(0) does not exist."
     ],
     "finalAnswer": "f′(0) = 0, f′ is continuous at 0, but f″(0) does not exist (shown)",
     "isCompetencyBased": false,
@@ -447,7 +447,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "questionText": "Find the values of a and b so that f(x) = x³ + 1 for x ≤ 1, and f(x) = ax² + bx for x > 1, is differentiable at x = 1.",
     "answer": "a = 1, b = 1",
     "solutionSteps": [
-      "[1 mark] Differentiability needs continuity first: lim (x→1⁺) (ax² + bx) = a + b must equal f(1) = 2, so a + b = 2.",
+      "[1 mark] Differentiability needs continuity first: \\(\\lim\\limits_{x\\to 1^{+}}\\) (ax² + bx) = a + b must equal f(1) = 2, so a + b = 2.",
       "[1 mark] Left derivative = 3x² at x = 1 = 3. Right derivative = 2ax + b at x = 1 = 2a + b. Equate: 2a + b = 3.",
       "[1 mark] Subtract: a = 1, hence b = 1."
     ],
@@ -469,14 +469,14 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Differentiate y = (1 + x²)^(tan⁻¹x) with respect to x.",
-    "answer": "dy/dx = (1 + x²)^(tan⁻¹x) [ln(1 + x²)/(1 + x²) + 2x tan⁻¹x/(1 + x²)]",
+    "questionText": "Differentiate y = \\((1 + x^{2})^{\\tan ^{-1}x}\\) with respect to x.",
+    "answer": "\\(\\frac{dy}{dx}\\) = \\((1 + x^{2})^{\\tan ^{-1}x}\\) [log(1 + x²)/(1 + x²) + 2x tan⁻¹x/(1 + x²)]",
     "solutionSteps": [
-      "[1 mark] Take logs: ln y = tan⁻¹x · ln(1 + x²).",
-      "[1 mark] Differentiate both sides: (1/y) dy/dx = ln(1 + x²)/(1 + x²) + tan⁻¹x · 2x/(1 + x²).",
-      "[1 mark] Multiply by y = (1 + x²)^(tan⁻¹x) to get the result."
+      "[1 mark] Take logs: log y = tan⁻¹x · log(1 + x²).",
+      "[1 mark] Differentiate both sides: (1/y) \\(\\frac{dy}{dx}\\) = log(1 + x²)/(1 + x²) + tan⁻¹x · 2x/(1 + x²).",
+      "[1 mark] Multiply by y = \\((1 + x^{2})^{\\tan ^{-1}x}\\) to get the result."
     ],
-    "finalAnswer": "dy/dx = (1 + x²)^(tan⁻¹x) [ln(1 + x²)/(1 + x²) + 2x tan⁻¹x/(1 + x²)]",
+    "finalAnswer": "\\(\\frac{dy}{dx}\\) = \\((1 + x^{2})^{\\tan ^{-1}x}\\) [log(1 + x²)/(1 + x²) + 2x tan⁻¹x/(1 + x²)]",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -494,14 +494,14 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "If y = e^(2x)(a cos x + b sin x), where a and b are constants, prove that d²y/dx² − 4 dy/dx + 5y = 0.",
-    "answer": "d²y/dx² − 4 dy/dx + 5y = 0 (shown)",
+    "questionText": "If y = \\(e^{2x}\\)(a cos x + b sin x), where a and b are constants, prove that \\(\\frac{d^{2}y}{dx^{2}}\\) − 4 \\(\\frac{dy}{dx}\\) + 5y = 0.",
+    "answer": "\\(\\frac{d^{2}y}{dx^{2}}\\) − 4 \\(\\frac{dy}{dx}\\) + 5y = 0 (shown)",
     "solutionSteps": [
-      "[1 mark] dy/dx = 2e^(2x)(a cos x + b sin x) + e^(2x)(−a sin x + b cos x) = 2y + e^(2x)(b cos x − a sin x).",
-      "[1 mark] d²y/dx² = 2 dy/dx + 2e^(2x)(b cos x − a sin x) + e^(2x)(−b sin x − a cos x) = 2 dy/dx + 2(dy/dx − 2y) − y.",
-      "[1 mark] So d²y/dx² = 4 dy/dx − 5y, i.e. d²y/dx² − 4 dy/dx + 5y = 0."
+      "[1 mark] \\(\\frac{dy}{dx}\\) = \\(2e^{2x}\\)(a cos x + b sin x) + \\(e^{2x}\\)(−a sin x + b cos x) = 2y + \\(e^{2x}\\)(b cos x − a sin x).",
+      "[1 mark] \\(\\frac{d^{2}y}{dx^{2}}\\) = 2 \\(\\frac{dy}{dx}\\) + \\(2e^{2x}\\)(b cos x − a sin x) + \\(e^{2x}\\)(−b sin x − a cos x) = 2 \\(\\frac{dy}{dx}\\) + 2(\\(\\frac{dy}{dx}\\) − 2y) − y.",
+      "[1 mark] So \\(\\frac{d^{2}y}{dx^{2}}\\) = 4 \\(\\frac{dy}{dx}\\) − 5y, i.e. \\(\\frac{d^{2}y}{dx^{2}}\\) − 4 \\(\\frac{dy}{dx}\\) + 5y = 0."
     ],
-    "finalAnswer": "d²y/dx² − 4 dy/dx + 5y = 0 (shown)",
+    "finalAnswer": "\\(\\frac{d^{2}y}{dx^{2}}\\) − 4 \\(\\frac{dy}{dx}\\) + 5y = 0 (shown)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -519,12 +519,12 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "If x = eᵗ sin t and y = eᵗ cos t, find d²y/dx² at t = 0.",
+    "questionText": "If x = \\(e^{t}\\) sin t and y = \\(e^{t}\\) cos t, find \\(\\frac{d^{2}y}{dx^{2}}\\) at t = 0.",
     "answer": "−2",
     "solutionSteps": [
-      "[1 mark] dx/dt = eᵗ(sin t + cos t), dy/dt = eᵗ(cos t − sin t), so dy/dx = (cos t − sin t)/(cos t + sin t).",
-      "[1 mark] d/dt(dy/dx) = [−(cos t + sin t)² − (cos t − sin t)²]/(cos t + sin t)² = −2/(cos t + sin t)².",
-      "[1 mark] d²y/dx² = [−2/(cos t + sin t)²] ÷ [eᵗ(sin t + cos t)] = −2/[eᵗ(sin t + cos t)³], which is −2 at t = 0."
+      "[1 mark] \\(\\frac{dx}{dt}\\) = \\(e^{t}\\)(sin t + cos t), \\(\\frac{dy}{dt}\\) = \\(e^{t}\\)(cos t − sin t), so \\(\\frac{dy}{dx}\\) = (cos t − sin t)/(cos t + sin t).",
+      "[1 mark] \\(\\frac{d}{dt}\\)(\\(\\frac{dy}{dx}\\)) = [−(cos t + sin t)² − (cos t − sin t)²]/(cos t + sin t)² = −2/(cos t + sin t)².",
+      "[1 mark] \\(\\frac{d^{2}y}{dx^{2}}\\) = [−2/(cos t + sin t)²] ÷ [\\(e^{t}\\)(sin t + cos t)] = −2/[\\(e^{t}\\)(sin t + cos t)³], which is −2 at t = 0."
     ],
     "finalAnswer": "−2",
     "isCompetencyBased": false,
@@ -549,7 +549,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "solutionSteps": [
       "[1 mark] Put x = tan θ with |θ| < π/4. Then (√(1 + x²) − 1)/x = (sec θ − 1)/tan θ = (1 − cos θ)/sin θ = tan(θ/2), so u = θ/2 = (1/2) tan⁻¹x.",
       "[1 mark] 2x/(1 + x²) = sin 2θ with |2θ| < π/2, so v = 2θ = 2 tan⁻¹x.",
-      "[1 mark] du/dv = (du/dx)/(dv/dx) = [1/(2(1 + x²))]/[2/(1 + x²)] = 1/4."
+      "[1 mark] \\(\\frac{du}{dv}\\) = (\\(\\frac{du}{dx}\\))/(\\(\\frac{dv}{dx}\\)) = [1/(2(1 + x²))]/[2/(1 + x²)] = 1/4."
     ],
     "finalAnswer": "1/4",
     "isCompetencyBased": false,
@@ -596,16 +596,16 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "If y = (x + √(1 + x²))^m, prove that (1 + x²) d²y/dx² + x dy/dx − m²y = 0.",
-    "answer": "(1 + x²) d²y/dx² + x dy/dx − m²y = 0 (shown)",
+    "questionText": "If y = \\((x + \\sqrt{1 + x^{2}})^{m}\\), prove that (1 + x²) \\(\\frac{d^{2}y}{dx^{2}}\\) + x \\(\\frac{dy}{dx}\\) − m²y = 0.",
+    "answer": "(1 + x²) \\(\\frac{d^{2}y}{dx^{2}}\\) + x \\(\\frac{dy}{dx}\\) − m²y = 0 (shown)",
     "solutionSteps": [
-      "[1 mark] dy/dx = m(x + √(1 + x²))^(m−1) · (1 + x/√(1 + x²)) = m(x + √(1 + x²))^m/√(1 + x²) = m y/√(1 + x²).",
-      "[1 mark] Hence √(1 + x²) · dy/dx = m y.",
-      "[1 mark] Differentiate again: √(1 + x²) d²y/dx² + (x/√(1 + x²)) dy/dx = m dy/dx.",
-      "[1 mark] Multiply by √(1 + x²): (1 + x²) d²y/dx² + x dy/dx = m√(1 + x²) dy/dx.",
-      "[1 mark] Substitute √(1 + x²) dy/dx = m y on the right: (1 + x²) d²y/dx² + x dy/dx = m²y, which is the required result."
+      "[1 mark] \\(\\frac{dy}{dx}\\) = \\(m(x + \\sqrt{1 + x^{2}})^{m-1}\\) · (1 + x/√(1 + x²)) = \\(m(x + \\sqrt{1 + x^{2}})^{m}\\)/√(1 + x²) = m y/√(1 + x²).",
+      "[1 mark] Hence √(1 + x²) · \\(\\frac{dy}{dx}\\) = m y.",
+      "[1 mark] Differentiate again: √(1 + x²) \\(\\frac{d^{2}y}{dx^{2}}\\) + (x/√(1 + x²)) \\(\\frac{dy}{dx}\\) = m \\(\\frac{dy}{dx}\\).",
+      "[1 mark] Multiply by √(1 + x²): (1 + x²) \\(\\frac{d^{2}y}{dx^{2}}\\) + x \\(\\frac{dy}{dx}\\) = m√(1 + x²) \\(\\frac{dy}{dx}\\).",
+      "[1 mark] Substitute √(1 + x²) \\(\\frac{dy}{dx}\\) = m y on the right: (1 + x²) \\(\\frac{d^{2}y}{dx^{2}}\\) + x \\(\\frac{dy}{dx}\\) = m²y, which is the required result."
     ],
-    "finalAnswer": "(1 + x²) d²y/dx² + x dy/dx − m²y = 0 (shown)",
+    "finalAnswer": "(1 + x²) \\(\\frac{d^{2}y}{dx^{2}}\\) + x \\(\\frac{dy}{dx}\\) − m²y = 0 (shown)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -627,7 +627,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "answer": "f′(x) = 3 + 2x; f′(4) = 11",
     "solutionSteps": [
       "[1 mark] Put x = y = 0: f(0) = 2f(0), so f(0) = 0.",
-      "[1 mark] f′(x) = lim (h→0) [f(x + h) − f(x)]/h = lim [f(x) + f(h) + 2xh − f(x)]/h = lim [f(h) + 2xh]/h.",
+      "[1 mark] f′(x) = \\(\\lim\\limits_{h\\to 0}\\) [f(x + h) − f(x)]/h = lim [f(x) + f(h) + 2xh − f(x)]/h = lim [f(h) + 2xh]/h.",
       "[1 mark] Split: lim f(h)/h + lim 2x = lim [f(h) − f(0)]/h + 2x.",
       "[1 mark] lim [f(h) − f(0)]/h = f′(0) = 3, which exists, so f′(x) exists for every x and equals 3 + 2x.",
       "[1 mark] f′(4) = 3 + 8 = 11."
@@ -650,16 +650,16 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Let y = sin⁻¹((5x + 12√(1 − x²))/13) for −1 < x < 1, x ≠ 5/13. Find dy/dx separately for −1 < x < 5/13 and for 5/13 < x < 1.",
-    "answer": "dy/dx = 1/√(1 − x²) for −1 < x < 5/13; dy/dx = −1/√(1 − x²) for 5/13 < x < 1",
+    "questionText": "Let y = sin⁻¹((5x + 12√(1 − x²))/13) for −1 < x < 1, x ≠ 5/13. Find \\(\\frac{dy}{dx}\\) separately for −1 < x < 5/13 and for 5/13 < x < 1.",
+    "answer": "\\(\\frac{dy}{dx}\\) = 1/√(1 − x²) for −1 < x < 5/13; \\(\\frac{dy}{dx}\\) = −1/√(1 − x²) for 5/13 < x < 1",
     "solutionSteps": [
       "[1 mark] Put x = sin θ with θ ∈ (−π/2, π/2); let α = sin⁻¹(12/13), so cos α = 5/13. Then (5x + 12√(1 − x²))/13 = sin θ cos α + cos θ sin α = sin(θ + α).",
       "[1 mark] y = sin⁻¹(sin(θ + α)) equals θ + α only when θ + α ∈ [−π/2, π/2], i.e. θ ≤ π/2 − α, i.e. sin θ ≤ cos α = 5/13.",
-      "[1 mark] For −1 < x < 5/13: y = sin⁻¹x + α, so dy/dx = 1/√(1 − x²).",
+      "[1 mark] For −1 < x < 5/13: y = sin⁻¹x + α, so \\(\\frac{dy}{dx}\\) = 1/√(1 − x²).",
       "[1 mark] For 5/13 < x < 1: θ + α ∈ (π/2, π), so y = π − (θ + α) = π − sin⁻¹x − α.",
-      "[1 mark] Hence dy/dx = −1/√(1 − x²) for 5/13 < x < 1; the derivative does not exist at x = 5/13."
+      "[1 mark] Hence \\(\\frac{dy}{dx}\\) = −1/√(1 − x²) for 5/13 < x < 1; the derivative does not exist at x = 5/13."
     ],
-    "finalAnswer": "dy/dx = 1/√(1 − x²) for −1 < x < 5/13; dy/dx = −1/√(1 − x²) for 5/13 < x < 1",
+    "finalAnswer": "\\(\\frac{dy}{dx}\\) = 1/√(1 − x²) for −1 < x < 5/13; \\(\\frac{dy}{dx}\\) = −1/√(1 − x²) for 5/13 < x < 1",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -677,16 +677,16 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Find dy/dx if y = x^(xˣ), x > 0 (that is, y = x raised to the power xˣ).",
-    "answer": "dy/dx = x^(xˣ) · xˣ · [ln x (1 + ln x) + 1/x]",
+    "questionText": "Find \\(\\frac{dy}{dx}\\) if y = \\(x^{x^{x}}\\), x > 0 (that is, y = x raised to the power \\(x^{x}\\)).",
+    "answer": "\\(\\frac{dy}{dx}\\) = \\(x^{x^{x}}\\) · \\(x^{x}\\) · [log x (1 + log x) + 1/x]",
     "solutionSteps": [
-      "[1 mark] Let u = xˣ. Then ln u = x ln x, so du/dx = xˣ(1 + ln x).",
-      "[1 mark] Take logs of y = x^u: ln y = u ln x.",
-      "[1 mark] Differentiate: (1/y) dy/dx = (du/dx) ln x + u/x = xˣ(1 + ln x) ln x + xˣ/x.",
-      "[1 mark] Factor xˣ: (1/y) dy/dx = xˣ[ln x (1 + ln x) + 1/x].",
-      "[1 mark] Multiply by y: dy/dx = x^(xˣ) · xˣ · [ln x (1 + ln x) + 1/x]."
+      "[1 mark] Let u = \\(x^{x}\\). Then log u = x log x, so \\(\\frac{du}{dx}\\) = \\(x^{x}\\)(1 + log x).",
+      "[1 mark] Take logs of y = \\(x^{u}\\): log y = u log x.",
+      "[1 mark] Differentiate: (1/y) \\(\\frac{dy}{dx}\\) = (\\(\\frac{du}{dx}\\)) log x + u/x = \\(x^{x}\\)(1 + log x) log x + \\(x^{x}\\)/x.",
+      "[1 mark] Factor \\(x^{x}\\): (1/y) \\(\\frac{dy}{dx}\\) = \\(x^{x}\\)[log x (1 + log x) + 1/x].",
+      "[1 mark] Multiply by y: \\(\\frac{dy}{dx}\\) = \\(x^{x^{x}}\\) · \\(x^{x}\\) · [log x (1 + log x) + 1/x]."
     ],
-    "finalAnswer": "dy/dx = x^(xˣ) · xˣ · [ln x (1 + ln x) + 1/x]",
+    "finalAnswer": "\\(\\frac{dy}{dx}\\) = \\(x^{x^{x}}\\) · \\(x^{x}\\) · [log x (1 + log x) + 1/x]",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -704,16 +704,16 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "If x = 2cos t − cos 2t and y = 2sin t − sin 2t, find dy/dx in terms of t and hence find d²y/dx² at t = π/2.",
-    "answer": "dy/dx = tan(3t/2); d²y/dx² at t = π/2 equals −3/2",
+    "questionText": "If x = 2cos t − cos 2t and y = 2sin t − sin 2t, find \\(\\frac{dy}{dx}\\) in terms of t and hence find \\(\\frac{d^{2}y}{dx^{2}}\\) at t = π/2.",
+    "answer": "\\(\\frac{dy}{dx}\\) = tan(3t/2); \\(\\frac{d^{2}y}{dx^{2}}\\) at t = π/2 equals −3/2",
     "solutionSteps": [
-      "[1 mark] dx/dt = −2 sin t + 2 sin 2t and dy/dt = 2 cos t − 2 cos 2t.",
-      "[1 mark] Using sum-to-product: cos t − cos 2t = 2 sin(3t/2) sin(t/2) and sin 2t − sin t = 2 cos(3t/2) sin(t/2), so dy/dx = tan(3t/2).",
-      "[1 mark] d/dt(dy/dx) = (3/2) sec²(3t/2), and dx/dt = 4 cos(3t/2) sin(t/2).",
-      "[1 mark] d²y/dx² = (3/2) sec²(3t/2)/[4 cos(3t/2) sin(t/2)] = 3/[8 cos³(3t/2) sin(t/2)].",
-      "[1 mark] At t = π/2: cos(3π/4) = −√2/2, sin(π/4) = √2/2, so cos³ · sin = (−√2/4)(√2/2) = −1/4 and d²y/dx² = 3/(8 · (−1/4)) = −3/2."
+      "[1 mark] \\(\\frac{dx}{dt}\\) = −2 sin t + 2 sin 2t and \\(\\frac{dy}{dt}\\) = 2 cos t − 2 cos 2t.",
+      "[1 mark] Using sum-to-product: cos t − cos 2t = 2 sin(3t/2) sin(t/2) and sin 2t − sin t = 2 cos(3t/2) sin(t/2), so \\(\\frac{dy}{dx}\\) = tan(3t/2).",
+      "[1 mark] \\(\\frac{d}{dt}\\)(\\(\\frac{dy}{dx}\\)) = (3/2) sec²(3t/2), and \\(\\frac{dx}{dt}\\) = 4 cos(3t/2) sin(t/2).",
+      "[1 mark] \\(\\frac{d^{2}y}{dx^{2}}\\) = (3/2) sec²(3t/2)/[4 cos(3t/2) sin(t/2)] = 3/[8 cos³(3t/2) sin(t/2)].",
+      "[1 mark] At t = π/2: cos(3π/4) = −√2/2, sin(π/4) = √2/2, so cos³ · sin = (−√2/4)(√2/2) = −1/4 and \\(\\frac{d^{2}y}{dx^{2}}\\) = 3/(8 · (−1/4)) = −3/2."
     ],
-    "finalAnswer": "dy/dx = tan(3t/2); d²y/dx² at t = π/2 equals −3/2",
+    "finalAnswer": "\\(\\frac{dy}{dx}\\) = tan(3t/2); \\(\\frac{d^{2}y}{dx^{2}}\\) at t = π/2 equals −3/2",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -734,7 +734,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "questionText": "A municipal corporation in Pune charges water bills by a piecewise formula. For x kilolitres used in a month, the bill is f(x) = 15x rupees for 0 ≤ x ≤ 10, f(x) = ax + b rupees for 10 < x < 20, and f(x) = 400 + 30(x − 20) rupees for x ≥ 20. The corporation wants the bill to have no sudden jump at 10 kL or 20 kL. On the basis of this information, answer the following. (i) Write the condition for the bill to be continuous at x = 10. (ii) Find the values of a and b so that f is continuous at both x = 10 and x = 20. (iii) With these values, check whether f is differentiable at x = 10 and at x = 20, and state what the left and right slopes mean for a household.",
     "answer": "(i) 10a + b = 150 (ii) a = 25, b = −100 (iii) not differentiable at x = 10 (slopes 15, 25) nor at x = 20 (slopes 25, 30)",
     "solutionSteps": [
-      "[1 mark] (i) Left value f(10) = 150, so continuity at x = 10 requires lim (x→10⁺)(ax + b) = 10a + b = 150.",
+      "[1 mark] (i) Left value f(10) = 150, so continuity at x = 10 requires \\(\\lim\\limits_{x\\to 10^{+}}\\)(ax + b) = 10a + b = 150.",
       "[1 mark] (ii) At x = 20: 20a + b = 400. Subtract the first equation: 10a = 250, so a = 25 and b = −100.",
       "[2 marks] (iii) Slopes: at x = 10 the left slope is 15 and the right slope is 25; at x = 20 the left slope is 25 and the right slope is 30. They differ at both points, so f is continuous but not differentiable at x = 10 and x = 20; the rate per kilolitre jumps from ₹15 to ₹25 to ₹30 as use crosses each slab."
     ],
@@ -756,14 +756,14 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "A reflector is fixed on a spoke of a bicycle wheel at 20 cm from the centre; the wheel has radius 30 cm and rolls without slipping. Taking the starting position as origin, the reflector's coordinates after the wheel has turned through angle t (radians) are x = 30t − 20 sin t and y = 30 − 20 cos t (in cm). On the basis of this information, answer the following. (i) Find dx/dt and dy/dt. (ii) Find dy/dx at t = π/2. (iii) Find d²y/dx² at t = π/2.",
-    "answer": "(i) dx/dt = 30 − 20 cos t, dy/dt = 20 sin t (ii) 2/3 (iii) −2/135 per cm",
+    "questionText": "A reflector is fixed on a spoke of a bicycle wheel at 20 cm from the centre; the wheel has radius 30 cm and rolls without slipping. Taking the starting position as origin, the reflector's coordinates after the wheel has turned through angle t (radians) are x = 30t − 20 sin t and y = 30 − 20 cos t (in cm). On the basis of this information, answer the following. (i) Find \\(\\frac{dx}{dt}\\) and \\(\\frac{dy}{dt}\\). (ii) Find \\(\\frac{dy}{dx}\\) at t = π/2. (iii) Find \\(\\frac{d^{2}y}{dx^{2}}\\) at t = π/2.",
+    "answer": "(i) \\(\\frac{dx}{dt}\\) = 30 − 20 cos t, \\(\\frac{dy}{dt}\\) = 20 sin t (ii) 2/3 (iii) −2/135 per cm",
     "solutionSteps": [
-      "[1 mark] (i) dx/dt = 30 − 20 cos t and dy/dt = 20 sin t.",
-      "[1 mark] (ii) dy/dx = 20 sin t/(30 − 20 cos t) = 2 sin t/(3 − 2 cos t). At t = π/2 this is 2/3.",
-      "[2 marks] (iii) d/dt(dy/dx) = [2 cos t(3 − 2 cos t) − 2 sin t · 2 sin t]/(3 − 2 cos t)² = (6 cos t − 4)/(3 − 2 cos t)². Divide by dx/dt = 10(3 − 2 cos t): d²y/dx² = (6 cos t − 4)/[10(3 − 2 cos t)³]. At t = π/2: −4/(10 · 27) = −2/135."
+      "[1 mark] (i) \\(\\frac{dx}{dt}\\) = 30 − 20 cos t and \\(\\frac{dy}{dt}\\) = 20 sin t.",
+      "[1 mark] (ii) \\(\\frac{dy}{dx}\\) = 20 sin t/(30 − 20 cos t) = 2 sin t/(3 − 2 cos t). At t = π/2 this is 2/3.",
+      "[2 marks] (iii) \\(\\frac{d}{dt}\\)(\\(\\frac{dy}{dx}\\)) = [2 cos t(3 − 2 cos t) − 2 sin t · 2 sin t]/(3 − 2 cos t)² = (6 cos t − 4)/(3 − 2 cos t)². Divide by \\(\\frac{dx}{dt}\\) = 10(3 − 2 cos t): \\(\\frac{d^{2}y}{dx^{2}}\\) = (6 cos t − 4)/[10(3 − 2 cos t)³]. At t = π/2: −4/(10 · 27) = −2/135."
     ],
-    "finalAnswer": "(i) dx/dt = 30 − 20 cos t, dy/dt = 20 sin t (ii) 2/3 (iii) −2/135 per cm",
+    "finalAnswer": "(i) \\(\\frac{dx}{dt}\\) = 30 − 20 cos t, \\(\\frac{dy}{dt}\\) = 20 sin t (ii) 2/3 (iii) −2/135 per cm",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -781,14 +781,14 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "A mandi trader in Nashik models the weekly demand for onions (in quintals) at a price of ₹p per kg (p > 0) by D(p) = 1000 p^(−3/2) e^(−p/50). The sensitivity of demand to price is measured by E(p) = −(p/D) · dD/dp. On the basis of this information, answer the following. (i) Write ln D in terms of p. (ii) Find (1/D) dD/dp. (iii) Hence find E(p), and find the price at which E(p) = 4.",
-    "answer": "(i) ln D = ln 1000 − (3/2) ln p − p/50 (ii) −3/(2p) − 1/50 (iii) E(p) = 3/2 + p/50; E = 4 at p = 125",
+    "questionText": "A mandi trader in Nashik models the weekly demand for onions (in quintals) at a price of ₹p per kg (p > 0) by D(p) = 1000 \\(p^{-3/2}\\) \\(e^{-p/50}\\). The sensitivity of demand to price is measured by E(p) = −(p/D) · \\(\\frac{dD}{dp}\\). On the basis of this information, answer the following. (i) Write log D in terms of p. (ii) Find (1/D) \\(\\frac{dD}{dp}\\). (iii) Hence find E(p), and find the price at which E(p) = 4.",
+    "answer": "(i) log D = log 1000 − (3/2) log p − p/50 (ii) −3/(2p) − 1/50 (iii) E(p) = 3/2 + p/50; E = 4 at p = 125",
     "solutionSteps": [
-      "[1 mark] (i) ln D = ln 1000 − (3/2) ln p − p/50.",
-      "[1 mark] (ii) Differentiate: (1/D) dD/dp = −3/(2p) − 1/50.",
+      "[1 mark] (i) log D = log 1000 − (3/2) log p − p/50.",
+      "[1 mark] (ii) Differentiate: (1/D) \\(\\frac{dD}{dp}\\) = −3/(2p) − 1/50.",
       "[2 marks] (iii) E(p) = −p[−3/(2p) − 1/50] = 3/2 + p/50. Setting 3/2 + p/50 = 4 gives p/50 = 5/2, so p = ₹125 per kg."
     ],
-    "finalAnswer": "(i) ln D = ln 1000 − (3/2) ln p − p/50 (ii) −3/(2p) − 1/50 (iii) E(p) = 3/2 + p/50; E = 4 at p = 125",
+    "finalAnswer": "(i) log D = log 1000 − (3/2) log p − p/50 (ii) −3/(2p) − 1/50 (iii) E(p) = 3/2 + p/50; E = 4 at p = 125",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
