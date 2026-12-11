@@ -271,13 +271,13 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Resolve \\(\\vec{a} = \\hat{\\imath} + \\hat{\\jmath} + \\hat{k}\\) into two vectors, one parallel to \\(\\vec{b} = 2\\hat{\\imath} - \\hat{\\jmath} + 3\\hat{k}\\) and the other perpendicular to \\(\\vec{b}\\).",
-    "answer": "Parallel: (4/7)\\(\\hat{\\imath} - (2/7)\\hat{\\jmath} + (6/7)\\hat{k}\\); perpendicular: (3/7)\\(\\hat{\\imath} + (9/7)\\hat{\\jmath} + (1/7)\\hat{k}\\)",
+    "questionText": "Resolve \\(\\vec{a} = 3\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k}\\) into two vectors, one parallel to \\(\\vec{b} = \\hat{\\imath} + 2\\hat{\\jmath} - 2\\hat{k}\\) and the other perpendicular to \\(\\vec{b}\\).",
+    "answer": "Parallel: −(1/3)\\(\\hat{\\imath} - (2/3)\\hat{\\jmath} + (2/3)\\hat{k}\\); perpendicular: (10/3)\\(\\hat{\\imath} - (1/3)\\hat{\\jmath} + (4/3)\\hat{k}\\)",
     "solutionSteps": [
-      "[1 mark] \\(\\vec{a} \\cdot \\vec{b}\\) = 2 − 1 + 3 = 4 and |\\(\\vec{b}\\)|² = 14, so the component parallel to \\(\\vec{b}\\) is \\((\\vec{a} \\cdot \\vec{b}/|\\vec{b}|^{2}) \\vec{b} = (2/7)(2\\hat{\\imath} - \\hat{\\jmath} + 3\\hat{k}) = (4/7)\\hat{\\imath} - (2/7)\\hat{\\jmath} + (6/7)\\hat{k}\\).",
-      "[1 mark] The perpendicular component is \\(\\vec{a}\\) − (parallel) = (3/7)\\(\\hat{\\imath} + (9/7)\\hat{\\jmath} + (1/7)\\hat{k}\\) (check: its dot product with \\(\\vec{b}\\) is 6/7 − 9/7 + 3/7 = 0)."
+      "[1 mark] \\(\\vec{a} \\cdot \\vec{b}\\) = 3 − 2 − 4 = −3 and |\\(\\vec{b}\\)|² = 9, so the component parallel to \\(\\vec{b}\\) is \\((\\vec{a} \\cdot \\vec{b}/|\\vec{b}|^{2}) \\vec{b} = (-1/3)(\\hat{\\imath} + 2\\hat{\\jmath} - 2\\hat{k}) = -(1/3)\\hat{\\imath} - (2/3)\\hat{\\jmath} + (2/3)\\hat{k}\\).",
+      "[1 mark] The perpendicular component is \\(\\vec{a}\\) − (parallel) = (10/3)\\(\\hat{\\imath} - (1/3)\\hat{\\jmath} + (4/3)\\hat{k}\\) (check: its dot product with \\(\\vec{b}\\) is 10/3 − 2/3 − 8/3 = 0)."
     ],
-    "finalAnswer": "Parallel: (4/7)\\(\\hat{\\imath} - (2/7)\\hat{\\jmath} + (6/7)\\hat{k}\\); perpendicular: (3/7)\\(\\hat{\\imath} + (9/7)\\hat{\\jmath} + (1/7)\\hat{k}\\)",
+    "finalAnswer": "Parallel: −(1/3)\\(\\hat{\\imath} - (2/3)\\hat{\\jmath} + (2/3)\\hat{k}\\); perpendicular: (10/3)\\(\\hat{\\imath} - (1/3)\\hat{\\jmath} + (4/3)\\hat{k}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-10-3-4",
@@ -466,14 +466,14 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Find the vector \\(\\vec{c}\\) which is perpendicular to both \\(\\vec{a} = \\hat{\\imath} + 2\\hat{\\jmath} - \\hat{k}\\) and \\(\\vec{b} = 2\\hat{\\imath} - \\hat{\\jmath} + \\hat{k}\\) and satisfies \\(\\vec{c} \\cdot (\\hat{\\imath} + \\hat{\\jmath} - \\hat{k})\\) = 12.",
-    "answer": "\\(4\\hat{\\imath} - 12\\hat{\\jmath} - 20\\hat{k}\\)",
+    "questionText": "Find the vector \\(\\vec{c}\\) which is perpendicular to both \\(\\vec{a} = 2\\hat{\\imath} + \\hat{\\jmath} + 3\\hat{k}\\) and \\(\\vec{b} = \\hat{\\imath} - 3\\hat{\\jmath} + 2\\hat{k}\\) and satisfies \\(\\vec{c} \\cdot (\\hat{\\imath} + \\hat{\\jmath} + \\hat{k})\\) = 6.",
+    "answer": "\\(22\\hat{\\imath} - 2\\hat{\\jmath} - 14\\hat{k}\\)",
     "solutionSteps": [
-      "[1 mark] \\(\\vec{c}\\) is perpendicular to both, so \\(\\vec{c} = \\lambda (\\vec{a} \\times \\vec{b})\\); \\(\\vec{a} \\times \\vec{b} = (2 - 1)\\hat{\\imath} - (1 + 2)\\hat{\\jmath} + (-1 - 4)\\hat{k} = \\hat{\\imath} - 3\\hat{\\jmath} - 5\\hat{k}\\).",
-      "[1 mark] \\(\\vec{c} \\cdot (\\hat{\\imath} + \\hat{\\jmath} - \\hat{k})\\) = λ(1 − 3 + 5) = 3λ = 12, so λ = 4.",
-      "[1 mark] \\(\\vec{c} = 4\\hat{\\imath} - 12\\hat{\\jmath} - 20\\hat{k}\\)."
+      "[1 mark] \\(\\vec{c}\\) is perpendicular to both, so \\(\\vec{c} = \\lambda (\\vec{a} \\times \\vec{b})\\); \\(\\vec{a} \\times \\vec{b} = (2 + 9)\\hat{\\imath} - (4 - 3)\\hat{\\jmath} + (-6 - 1)\\hat{k} = 11\\hat{\\imath} - \\hat{\\jmath} - 7\\hat{k}\\).",
+      "[1 mark] \\(\\vec{c} \\cdot (\\hat{\\imath} + \\hat{\\jmath} + \\hat{k})\\) = λ(11 − 1 − 7) = 3λ = 6, so λ = 2.",
+      "[1 mark] \\(\\vec{c} = 22\\hat{\\imath} - 2\\hat{\\jmath} - 14\\hat{k}\\)."
     ],
-    "finalAnswer": "\\(4\\hat{\\imath} - 12\\hat{\\jmath} - 20\\hat{k}\\)",
+    "finalAnswer": "\\(22\\hat{\\imath} - 2\\hat{\\jmath} - 14\\hat{k}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-10-4-2",

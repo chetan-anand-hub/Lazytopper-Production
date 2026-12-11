@@ -367,13 +367,13 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Maximise Z = 3x + 6y subject to x + 2y ≤ 10, x + y ≤ 6, x ≥ 0, y ≥ 0. How many optimal solutions are there? State them.",
-    "answer": "Infinitely many: all points of the segment joining (0, 5) and (2, 4), Z = 30",
+    "questionText": "Maximise Z = 4x + 6y subject to 2x + 3y ≤ 12, x + y ≤ 5, x ≥ 0, y ≥ 0. How many optimal solutions are there? State them.",
+    "answer": "Infinitely many: all points of the segment joining (3, 2) and (0, 4), Z = 24",
     "solutionSteps": [
-      "[1 mark] Corner points: (0, 0), (6, 0), (2, 4), (0, 5) with Z = 0, 18, 30, 30. The maximum 30 occurs at two adjacent corners (2, 4) and (0, 5).",
-      "[1 mark] Z = 3(x + 2y) = 30 along the whole edge x + 2y = 10 between them, so there are infinitely many optimal solutions: every point (x, y) with x + 2y = 10, 0 ≤ x ≤ 2."
+      "[1 mark] Corner points: (0, 0), (5, 0), (3, 2), (0, 4) with Z = 0, 20, 24, 24. The maximum 24 occurs at two adjacent corners (3, 2) and (0, 4).",
+      "[1 mark] Z = 2(2x + 3y) = 24 along the whole edge 2x + 3y = 12 between them, so there are infinitely many optimal solutions: every point (x, y) with 2x + 3y = 12, 0 ≤ x ≤ 3."
     ],
-    "finalAnswer": "Infinitely many: all points of the segment joining (0, 5) and (2, 4), Z = 30",
+    "finalAnswer": "Infinitely many: all points of the segment joining (3, 2) and (0, 4), Z = 24",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2024-25V-11",
@@ -443,14 +443,14 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Find the maximum and minimum values of Z = 3x + y subject to x − y ≥ 0, x + y ≤ 10, y ≥ 1.",
-    "answer": "Maximum 28 at (9, 1); minimum 4 at (1, 1)",
+    "questionText": "Find the maximum and minimum values of Z = x + 3y subject to x − 2y ≥ 0, x + y ≤ 9, y ≥ 1.",
+    "answer": "Maximum 15 at (6, 3); minimum 5 at (2, 1)",
     "solutionSteps": [
-      "[1 mark] The region is bounded by y = x, x + y = 10 and y = 1. Intersections: y = x with y = 1 gives (1, 1); y = x with x + y = 10 gives (5, 5); x + y = 10 with y = 1 gives (9, 1).",
-      "[1 mark] Z = 3 + 1 = 4 at (1, 1); 15 + 5 = 20 at (5, 5); 27 + 1 = 28 at (9, 1).",
-      "[1 mark] The region is a bounded triangle, so the maximum is 28 at (9, 1) and the minimum is 4 at (1, 1)."
+      "[1 mark] The region is bounded by x = 2y, x + y = 9 and y = 1. Intersections: x = 2y with y = 1 gives (2, 1); x = 2y with x + y = 9 gives (6, 3); x + y = 9 with y = 1 gives (8, 1).",
+      "[1 mark] Z = 2 + 3 = 5 at (2, 1); 6 + 9 = 15 at (6, 3); 8 + 3 = 11 at (8, 1).",
+      "[1 mark] The region is a bounded triangle, so the maximum is 15 at (6, 3) and the minimum is 5 at (2, 1)."
     ],
-    "finalAnswer": "Maximum 28 at (9, 1); minimum 4 at (1, 1)",
+    "finalAnswer": "Maximum 15 at (6, 3); minimum 5 at (2, 1)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2025-27",

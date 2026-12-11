@@ -814,18 +814,18 @@ export const C12_MATHS_DETERMINANTS_AUTHORED2: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "If the area of the triangle with vertices (k, 0), (4, 0) and (0, 2) is 4 square units, then the value(s) of k is/are",
+    "questionText": "If the area of the triangle with vertices (k, 1), (2, −3) and (−1, 0) is 6 square units, then the value(s) of k is/are",
     "options": [
-      "0 only",
-      "8 only",
-      "0 or 8",
-      "−8 or 8"
+      "2 only",
+      "−6 only",
+      "2 or −6",
+      "−2 or 6"
     ],
-    "answer": "0 or 8",
+    "answer": "2 or −6",
     "solutionSteps": [
-      "[1 mark] Area = \\(\\frac{1}{2}\\left|\\begin{vmatrix} k & 0 & 1 \\\\ 4 & 0 & 1 \\\\ 0 & 2 & 1 \\end{vmatrix}\\right|\\) = ½|k(0 − 2) − 0 + 1(8 − 0)| = ½|8 − 2k|. Setting ½|8 − 2k| = 4 gives 8 − 2k = 8 or 8 − 2k = −8, so k = 0 or k = 8. Correct option: (C)."
+      "[1 mark] Area = \\(\\frac{1}{2}\\left|\\begin{vmatrix} k & 1 & 1 \\\\ 2 & -3 & 1 \\\\ -1 & 0 & 1 \\end{vmatrix}\\right|\\) = ½|k(−3 − 0) − 1(2 + 1) + 1(0 − 3)| = ½|−3k − 6|. Setting ½|3k + 6| = 6 gives 3k + 6 = 12 or 3k + 6 = −12, so k = 2 or k = −6. Correct option: (C)."
     ],
-    "finalAnswer": "(C) 0 or 8",
+    "finalAnswer": "(C) 2 or −6",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
