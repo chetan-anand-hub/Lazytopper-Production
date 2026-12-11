@@ -765,18 +765,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The area (in sq. units) of the region bounded by the parabola y² = 4x and the line x = 1 is:",
+    "questionText": "The area (in sq. units) of the region in the first quadrant bounded by the parabola y² = 4x, the line x = 1 and the x-axis is:",
     "options": [
-      "8/3",
       "4/3",
-      "16/3",
-      "2/3"
+      "8/3",
+      "2/3",
+      "16/3"
     ],
-    "answer": "8/3",
+    "answer": "4/3",
     "solutionSteps": [
-      "[1 mark] By symmetry about the x-axis, Area = \\(2\\int_{0}^{1} 2\\sqrt{x}\\,dx = 4 \\cdot \\frac{2}{3}\\) = 8/3. Correct option: (A)."
+      "[1 mark] In the first quadrant y = 2√x, so Area = \\(\\int_{0}^{1} 2\\sqrt{x}\\,dx = \\frac{4}{3}\\Big[ x^{3/2} \\Big]_{0}^{1}\\) = 4/3. (8/3 is the area on both sides of the x-axis.) Correct option: (A)."
     ],
-    "finalAnswer": "(A) 8/3",
+    "finalAnswer": "(A) 4/3",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -794,18 +794,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The area of the region bounded by the parabola x² = 4y and the line y = 1 is given by:",
+    "questionText": "The area of the region in the first quadrant bounded by the parabola x² = 4y, the line y = 1 and the y-axis is given by:",
     "options": [
-      "\\(2\\int_{0}^{2} \\left( 1 - \\frac{x^{2}}{4} \\right) dx\\)",
       "\\(\\int_{0}^{2} \\left( 1 - \\frac{x^{2}}{4} \\right) dx\\)",
-      "\\(2\\int_{0}^{1} \\left( 1 - \\frac{x^{2}}{4} \\right) dx\\)",
-      "\\(2\\int_{0}^{2} \\frac{x^{2}}{4}\\,dx\\)"
+      "\\(2\\int_{0}^{2} \\left( 1 - \\frac{x^{2}}{4} \\right) dx\\)",
+      "\\(\\int_{0}^{1} \\left( 1 - \\frac{x^{2}}{4} \\right) dx\\)",
+      "\\(\\int_{0}^{2} \\frac{x^{2}}{4}\\,dx\\)"
     ],
-    "answer": "\\(2\\int_{0}^{2} \\left( 1 - \\frac{x^{2}}{4} \\right) dx\\)",
+    "answer": "\\(\\int_{0}^{2} \\left( 1 - \\frac{x^{2}}{4} \\right) dx\\)",
     "solutionSteps": [
-      "[1 mark] The line y = 1 meets x² = 4y at x = ±2. The region lies between the line (above) and the parabola (below), symmetric about the y-axis, so Area = \\(2\\int_{0}^{2} \\left( 1 - \\frac{x^{2}}{4} \\right) dx\\). Correct option: (A)."
+      "[1 mark] The line y = 1 meets x² = 4y in the first quadrant at x = 2. For 0 ≤ x ≤ 2 the region lies between the parabola (below) and the line (above), so Area = \\(\\int_{0}^{2} \\left( 1 - \\frac{x^{2}}{4} \\right) dx\\). Option (B) also counts the part in the second quadrant. Correct option: (A)."
     ],
-    "finalAnswer": "(A) \\(2\\int_{0}^{2} \\left( 1 - \\frac{x^{2}}{4} \\right) dx\\)",
+    "finalAnswer": "(A) \\(\\int_{0}^{2} \\left( 1 - \\frac{x^{2}}{4} \\right) dx\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -823,18 +823,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The area (in sq. units) of the region bounded by the parabola y = x² and the line y = x is:",
+    "questionText": "The area (in sq. units) of the region in the first quadrant bounded by the parabola y = x², the line y = 4 and the y-axis is:",
     "options": [
-      "1/6",
-      "1/3",
-      "1/2",
-      "5/6"
+      "16/3",
+      "8/3",
+      "32/3",
+      "4/3"
     ],
-    "answer": "1/6",
+    "answer": "16/3",
     "solutionSteps": [
-      "[1 mark] They meet at x = 0 and x = 1, and the line is above the parabola there: Area = \\(\\int_{0}^{1} (x - x^{2})\\,dx\\) = 1/2 − 1/3 = 1/6. Correct option: (A)."
+      "[1 mark] Taking horizontal strips, x = √y for 0 ≤ y ≤ 4, so Area = \\(\\int_{0}^{4} \\sqrt{y}\\,dy = \\frac{2}{3}\\Big[ y^{3/2} \\Big]_{0}^{4}\\) = 16/3. (8/3 is the area under the parabola from x = 0 to x = 2.) Correct option: (A)."
     ],
-    "finalAnswer": "(A) 1/6",
+    "finalAnswer": "(A) 16/3",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
