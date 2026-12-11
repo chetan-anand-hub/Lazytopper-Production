@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes, useParams } from "react-router-dom";
 
 import { findSubject } from "../registry";
+import Class12ExamTrends from "./Class12ExamTrends";
 import Class12SubjectHome from "./Class12SubjectHome";
 import Class12SubjectPicker from "./Class12SubjectPicker";
 import "./class12.css";
@@ -11,6 +12,7 @@ import "./class12.css";
  *
  *   /class-12                       subject picker
  *   /class-12/:subject              subject home (live) or coming-soon page
+ *   /class-12/:subject/exam-trends  the subject's Exam Trends (S2; Maths today)
  *   /class-12/:subject/<unknown>    -> the subject home (a surface the subject does not serve)
  *   anything else                   -> /class-12
  *
@@ -26,6 +28,7 @@ export default function Class12App() {
     <Routes>
       <Route index element={<Class12SubjectPicker />} />
       <Route path=":subject" element={<Class12SubjectHome />} />
+      <Route path=":subject/exam-trends" element={<Class12ExamTrends />} />
       <Route path=":subject/*" element={<ToSubjectHome />} />
       <Route path="*" element={<Navigate to="/class-12" replace />} />
     </Routes>

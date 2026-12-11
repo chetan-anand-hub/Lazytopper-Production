@@ -220,3 +220,20 @@
 @media (max-width: 380px) {
   .lt-c12-brandname { display: none; }
 }
+
+/* S2 — Exam Trends inside the Class 12 shell. The trends view brings its own .lt-et width and padding; the shell's
+   main already pads the sides, so the view's side padding is dropped here to keep one gutter. */
+.lt-c12-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 auto 4px;
+  max-width: 880px;
+  font-size: 13px;
+  color: var(--c12-muted);
+}
+.lt-c12-crumbs a { color: var(--c12-green-deep); font-weight: 700; text-decoration: none; }
+.lt-c12-crumbs a:hover, .lt-c12-crumbs a:focus-visible { text-decoration: underline; }
+.lt-c12-trends .lt-et { padding-left: 0; padding-right: 0; padding-top: 12px; }
+.lt-c12-loading { color: var(--c12-muted); text-align: center; padding: 32px 0; }

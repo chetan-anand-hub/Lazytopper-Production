@@ -1,5 +1,5 @@
 import { type ReactNode, useEffect } from "react";
-import { Link, NavLink, useParams } from "react-router-dom";
+import { Link, NavLink, useLocation, useParams } from "react-router-dom";
 
 import { BRAND_MARK_SRC } from "../../config/brandMark";
 import { switchTargetPath, visibleSubjects } from "../registry";
@@ -44,8 +44,9 @@ export function useClass12Title(title: string) {
 }
 
 function SubjectSwitcher() {
-  const { subject, "*": rest } = useParams();
-  const currentSurface = rest ? rest.split("/")[0] : undefined;
+  const { subject } = useParams();
+  // `/class-12/<subject>/<surface>`: the surface is the third path segment, whichever nested route matched.
+  const currentSurface = useLocation().pathname.split("/").filter(Boolean)[2];
   return (
     <nav className="lt-c12-switcher" aria-label="Class 12 subjects" data-testid="c12-subject-switcher">
       {visibleSubjects("12").map((s) => (

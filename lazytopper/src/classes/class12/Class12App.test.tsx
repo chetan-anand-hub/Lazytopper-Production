@@ -1,4 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 
@@ -85,6 +87,7 @@ describe("C12 S1 · unknown addresses fall back inside Class 12", () => {
     ["/class-12/Maths", "/class-12"],
     ["/class-12/maths/not-a-surface", "/class-12/maths"],
     ["/class-12/physics/exam-trends", "/class-12/physics"],
+    ["/class-12/biology/exam-trends", "/class-12/biology"],
     ["/class-12/english/exam-trends", "/class-12"],
   ])("%s -> %s", (from, to) => {
     renderAt(from);
@@ -111,5 +114,49 @@ describe("C12 S1 · head tags", () => {
     expect(document.head.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("noindex, follow");
     view.unmount();
     expect(document.head.querySelector('meta[name="robots"]')).toBeNull();
+  });
+});
+
+describe("C12 S2 · /class-12/maths/exam-trends", () => {
+  it("renders the merged Class 12 Maths Exam Trends view inside the Class 12 shell", async () => {
+    renderAt("/class-12/maths/exam-trends");
+    const wrap = screen.getByTestId("c12-exam-trends");
+    expect(wrap.getAttribute("data-subject")).toBe("maths");
+    expect(await screen.findByText(/Class 12 Maths\. Every chapter ranked/)).toBeTruthy();
+    expect(wrap.querySelector('[data-exam-trends="class12-maths"]')).not.toBeNull();
+    expect(wrap.querySelectorAll("[data-band]").length).toBeGreaterThan(0);
+    expect(screen.getByTestId("c12-subject-switcher")).toBeTruthy();
+    expect(document.title).toBe("Class 12 Maths Exam Trends | LazyTopper");
+  });
+
+  it("the Maths home links to it", () => {
+    renderAt("/class-12/maths");
+    const card = document.querySelector('a[data-surface="exam-trends"]');
+    expect(card?.getAttribute("href")).toBe("/class-12/maths/exam-trends");
+  });
+
+  it("switching subject from Exam Trends keeps it where served, else goes to the subject home", () => {
+    renderAt("/class-12/maths/exam-trends");
+    const links = [...screen.getByTestId("c12-subject-switcher").querySelectorAll("a")];
+    expect(links.map((a) => a.getAttribute("href"))).toEqual([
+      "/class-12/maths/exam-trends",
+      "/class-12/physics",
+      "/class-12/chemistry",
+      "/class-12/biology",
+    ]);
+  });
+
+  it("no per-chapter action links out of Class 12 (no renderActions yet)", async () => {
+    renderAt("/class-12/maths/exam-trends");
+    await screen.findByText(/Class 12 Maths\. Every chapter ranked/);
+    const hrefs = [...document.querySelectorAll("a")].map((a) => a.getAttribute("href") ?? "");
+    expect(hrefs.filter((h) => h !== "/" && !h.startsWith("/class-12"))).toEqual([]);
+  });
+
+  it("the Class 12 pages never import a Class 12 question bank, grading, payment or Firestore module", () => {
+    for (const f of ["Class12App.tsx", "Class12Shell.tsx", "Class12SubjectPicker.tsx", "Class12SubjectHome.tsx", "Class12ExamTrends.tsx", "trendsPages.ts", "../registry.ts"]) {
+      const src = readFileSync(resolve(__dirname, f), "utf8");
+      expect(src, f).not.toMatch(/questionBanks|firebase|firestore|razorpay|grade(Structured|Service)|checkSolution|subscription/i);
+    }
   });
 });

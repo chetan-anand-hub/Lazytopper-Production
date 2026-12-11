@@ -61,7 +61,7 @@ export const CLASS_SUBJECTS: readonly ClassSubjectEntry[] = [
     cbseCode: "041",
     idPrefix: "C12M",
     topicKeyPrefix: "c12-math-",
-    surfaces: [],
+    surfaces: ["exam-trends"],
   },
   {
     classLevel: "12",
