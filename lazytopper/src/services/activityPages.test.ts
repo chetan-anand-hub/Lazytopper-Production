@@ -183,6 +183,9 @@ const ROUTES: Record<string, Array<[string, string | null]>> = {
   "/notes/:topicSlug": [["/notes/trigonometry", "notes/trigonometry"], ["/notes/ohms-law", "notes/other"]],
   "/me": [["/me", "me"]],
   "/u/:token": [["/u/3f9a0c1b2d4e5f60718293a4b5c6d7e8", null]],
+  // C12-SURFACE S1 - the Class 12 tree records no page name (null): it reads and writes no student data, and naming its
+  // pages would need the server's drift-tested page list. Revisit when Class 12 gets activity-bearing surfaces.
+  "/class-12/*": [["/class-12", null], ["/class-12/maths", null], ["/class-12/maths/exam-trends", null]],
   "*": [["/something-new", null], ["/me/extra", null], ["/notes/a/b", null]],
 };
 
