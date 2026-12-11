@@ -35,6 +35,8 @@ export interface ClassSubjectEntry {
   status: SubjectStatus;
   /** CBSE subject code for the 2026-27 senior-secondary scheme. */
   cbseCode: string;
+  /** The one-line code description shown on the subject's card and home. */
+  codeLine: string;
   /** Question-id prefix the subject's bank uses (plan §2.1). */
   idPrefix: "C12M" | "C12P" | "C12C" | "C12B";
   /** topicKey prefix, disjoint from every Class 10 slug (plan §2.4). */
@@ -59,6 +61,7 @@ export const CLASS_SUBJECTS: readonly ClassSubjectEntry[] = [
     label: "Maths",
     status: "live",
     cbseCode: "041",
+    codeLine: "CBSE subject code 041",
     idPrefix: "C12M",
     topicKeyPrefix: "c12-math-",
     surfaces: ["exam-trends"],
@@ -70,6 +73,7 @@ export const CLASS_SUBJECTS: readonly ClassSubjectEntry[] = [
     label: "Physics",
     status: "coming-soon",
     cbseCode: "042",
+    codeLine: "CBSE subject code 042",
     idPrefix: "C12P",
     topicKeyPrefix: "c12-phy-",
     surfaces: [],
@@ -81,6 +85,7 @@ export const CLASS_SUBJECTS: readonly ClassSubjectEntry[] = [
     label: "Chemistry",
     status: "coming-soon",
     cbseCode: "043",
+    codeLine: "CBSE subject code 043",
     idPrefix: "C12C",
     topicKeyPrefix: "c12-chem-",
     surfaces: [],
@@ -92,6 +97,7 @@ export const CLASS_SUBJECTS: readonly ClassSubjectEntry[] = [
     label: "Biology",
     status: "coming-soon",
     cbseCode: "044",
+    codeLine: "CBSE subject code 044",
     idPrefix: "C12B",
     topicKeyPrefix: "c12-bio-",
     surfaces: [],

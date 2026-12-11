@@ -4,7 +4,6 @@ import { findSubject } from "../registry";
 import Class12ExamTrends from "./Class12ExamTrends";
 import Class12SubjectHome from "./Class12SubjectHome";
 import Class12SubjectPicker from "./Class12SubjectPicker";
-import "./class12.css";
 
 /**
  * Class12App — everything under `/class-12/*` (C12 surface plan, slice S1). App.tsx mounts it through ONE lazy

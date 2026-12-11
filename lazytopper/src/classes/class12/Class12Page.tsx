@@ -1,0 +1,106 @@
+import { type ReactNode, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+
+import MobileShell from "../../components/mobile/MobileShell";
+import { useIsDesktop } from "../../hooks/useIsDesktop";
+import { EXAM_TRENDS_CLASS12_STYLES } from "../../pages/examTrendsClass12.styles";
+import { switchTargetPath, visibleSubjects } from "../registry";
+
+/**
+ * Class12Page — the frame every Class 12 page renders in (C12 design parity, owner ruling 11 Dec 2026: Class 10 pages
+ * are the north star). It adds NO chrome of its own: at desktop width App.tsx wraps `/class-12/*` in the same
+ * DesktopShell as Class 10 (sidebar, greeting header, "← <parent>" row); below 1024px the page draws the same
+ * MobileShell header Class 10 pages draw, and App's BottomNav sits under it. The body uses the Class 10 Exam Trends
+ * classes (`.lt-et-*`, via the verbatim copy in examTrendsClass12.styles.ts), so cards, chips, buttons and the
+ * segmented toggle are the Class 10 ones.
+ *
+ * Head: every Class 12 page is `noindex, follow` until the owner rules otherwise. Nothing here reads or writes
+ * student data, grades anything or takes money.
+ */
+export const CLASS12_ROBOTS = "noindex, follow";
+
+function useClass12Robots() {
+  useEffect(() => {
+    let meta = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    const created = !meta;
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.setAttribute("name", "robots");
+      document.head.appendChild(meta);
+    }
+    const previous = meta.getAttribute("content");
+    meta.setAttribute("content", CLASS12_ROBOTS);
+    return () => {
+      if (!meta) return;
+      // Leave the head exactly as found: a tag we added goes, a tag that had no content gets none back.
+      if (created) meta.remove();
+      else if (previous === null) meta.removeAttribute("content");
+      else meta.setAttribute("content", previous);
+    };
+  }, []);
+}
+
+/** Sets the tab title for a Class 12 page. */
+export function useClass12Title(title: string) {
+  useEffect(() => {
+    document.title = `${title} | LazyTopper`;
+  }, [title]);
+}
+
+/**
+ * The Class 10 segmented toggle (`.lt-et-seg`, as Exam Trends' Maths | Science) over the Class 12 subjects. A tap keeps
+ * the current surface where the target subject serves it, otherwise opens the subject's home.
+ */
+export function Class12SubjectToggle({ current, surface }: { current: string; surface?: string }) {
+  const navigate = useNavigate();
+  return (
+    <div className="lt-et-filters" data-testid="c12-subject-switcher">
+      <span className="lt-et-seg" role="group" aria-label="Class 12 subject">
+        {visibleSubjects("12").map((s) => (
+          <button
+            key={s.slug}
+            type="button"
+            aria-pressed={s.slug === current}
+            data-subject={s.slug}
+            data-to={switchTargetPath(s, surface)}
+            onClick={() => navigate(switchTargetPath(s, surface))}
+          >
+            {s.label}
+          </button>
+        ))}
+      </span>
+    </div>
+  );
+}
+
+export default function Class12Page({
+  title,
+  subtitle,
+  bare = false,
+  children,
+}: {
+  /** The MobileShell header title (and the start of the tab title). */
+  title: string;
+  subtitle?: string;
+  /** True when the child renders its own `.lt-et` root (the Exam Trends view). */
+  bare?: boolean;
+  children: ReactNode;
+}) {
+  useClass12Robots();
+  const isDesktop = useIsDesktop();
+  const body = bare ? (
+    <div data-class-level="12">{children}</div>
+  ) : (
+    <div className="lt-et" data-class-level="12">
+      <style>{EXAM_TRENDS_CLASS12_STYLES}</style>
+      {children}
+    </div>
+  );
+  return isDesktop ? (
+    body
+  ) : (
+    <MobileShell title={title} subtitle={subtitle} showNav>
+      {body}
+    </MobileShell>
+  );
+}

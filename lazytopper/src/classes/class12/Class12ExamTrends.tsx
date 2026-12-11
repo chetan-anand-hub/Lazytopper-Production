@@ -1,8 +1,8 @@
 import { Suspense } from "react";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Navigate, useParams } from "react-router-dom";
 
 import { class12SubjectPath, findSubject, servesSurface } from "../registry";
-import Class12Shell, { useClass12Title } from "./Class12Shell";
+import Class12Page, { useClass12Title } from "./Class12Page";
 import { CLASS12_TRENDS_PAGES } from "./trendsPages";
 
 /**
@@ -17,19 +17,12 @@ export default function Class12ExamTrends() {
   if (!entry) return <Navigate to="/class-12" replace />;
   if (!Page || !servesSurface(entry, "exam-trends")) return <Navigate to={class12SubjectPath(entry.slug)} replace />;
   return (
-    <Class12Shell>
-      <nav className="lt-c12-crumbs" aria-label="Breadcrumb">
-        <Link to="/class-12">Class 12</Link>
-        <span aria-hidden="true">/</span>
-        <Link to={class12SubjectPath(entry.slug)}>{entry.label}</Link>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">Exam Trends</span>
-      </nav>
+    <Class12Page title={`Class 12 ${entry.label}`} subtitle="Exam Trends" bare>
       <div className="lt-c12-trends" data-testid="c12-exam-trends" data-subject={entry.slug}>
-        <Suspense fallback={<p className="lt-c12-loading">Loading Exam Trends…</p>}>
+        <Suspense fallback={null}>
           <Page />
         </Suspense>
       </div>
-    </Class12Shell>
+    </Class12Page>
   );
 }

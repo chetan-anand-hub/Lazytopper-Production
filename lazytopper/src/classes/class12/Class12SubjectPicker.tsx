@@ -1,39 +1,51 @@
 import { Link } from "react-router-dom";
 
 import { class12SubjectPath, visibleSubjects } from "../registry";
-import Class12Shell, { useClass12Title } from "./Class12Shell";
+import Class12Page, { useClass12Title } from "./Class12Page";
 
 /**
- * `/class-12` — the Class 12 subject picker (C12 surface plan, slice S1). Lists the registry's visible subjects;
- * a coming-soon subject is shown as such and opens its honest coming-soon page. No prices, no trial, no student data.
+ * `/class-12` — the Class 12 subject picker, in the Class 10 card language (hero + `.lt-et-card` rows with a status
+ * chip and a primary action). A coming-soon subject is shown as such and opens its honest coming-soon page.
+ * No prices, no trial, no student data.
  */
 export default function Class12SubjectPicker() {
   useClass12Title("Class 12");
-  const subjects = visibleSubjects("12");
   return (
-    <Class12Shell showSwitcher={false}>
-      <section className="lt-c12-hero">
-        <h1 className="lt-c12-h1">Class 12</h1>
-        <p className="lt-c12-lede">CBSE 2026-27. Choose your subject.</p>
-      </section>
-      <ul className="lt-c12-grid" data-testid="c12-subject-grid">
-        {subjects.map((s) => (
-          <li key={s.slug}>
-            <Link
-              className={`lt-c12-card${s.status === "live" ? " is-live" : " is-soon"}`}
-              to={class12SubjectPath(s.slug)}
-              data-subject={s.slug}
-              data-status={s.status}
-            >
-              <span className="lt-c12-cardtitle">{s.label}</span>
-              <span className="lt-c12-cardmeta">CBSE subject code {s.cbseCode}</span>
-              <span className={`lt-c12-chip${s.status === "live" ? " lt-c12-chip--live" : ""}`}>
-                {s.status === "live" ? "Open" : "Coming soon"}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </Class12Shell>
+    <Class12Page title="Class 12" subtitle="Choose your subject">
+      <header className="lt-et-hero">
+        <span className="lt-et-cred">CBSE 2026-27</span>
+        <h1>Class 12</h1>
+        <p>Choose your subject. Maths is open now; Physics, Chemistry and Biology are on their way.</p>
+      </header>
+      <div className="lt-et-rows" data-testid="c12-subject-grid">
+        {visibleSubjects("12").map((s) => {
+          const live = s.status === "live";
+          return (
+            <article className="lt-et-card" key={s.slug} data-subject={s.slug} data-status={s.status}>
+              <div className="lt-et-cardtop">
+                <div className="lt-et-cardmain">
+                  <div className="lt-et-name">
+                    <span className="lt-et-title">{s.label}</span>
+                    <span className={`lt-et-tier ${live ? "lt-et-tier--high" : "lt-et-tier--medium"}`}>
+                      {live ? "Open" : "Coming soon"}
+                    </span>
+                  </div>
+                  <div className="lt-et-unit">{s.codeLine}</div>
+                </div>
+                <div className="lt-et-actions">
+                  <Link
+                    className={`lt-et-btn ${live ? "lt-et-btn--primary" : "lt-et-btn--ghost"}`}
+                    to={class12SubjectPath(s.slug)}
+                    aria-label={`${s.label}: ${live ? "open" : "coming soon"}`}
+                  >
+                    {live ? "Open" : "See"}
+                  </Link>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </Class12Page>
   );
 }
