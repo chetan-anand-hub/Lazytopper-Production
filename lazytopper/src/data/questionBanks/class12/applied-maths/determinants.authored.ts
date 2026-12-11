@@ -622,7 +622,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The system 2x + 5y = 7, 4x + 10y = 14 has infinitely many solutions. Reason (R) : For this system, Δ = 2 × 10 − 5 × 4 = 0.",
+    "questionText": "Assertion (A) : The system 2x + 5y = 7, 4x + 10y = 14 has infinitely many solutions. Reason (R) : The system 2x + 5y = 7, 4x + 10y = 15 has no solution.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -631,7 +631,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both are true. Δ = 0 alone does not decide between no solution and infinitely many; A follows because the second equation is twice the first (Δx = Δy = 0). Correct option: (B)."
+      "[1 mark] Both are true: the second equation of A is twice the first, so they are the same line (infinitely many solutions); with 15 in place of 14 the lines are parallel and distinct. R is about a different system; it does not explain A. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -922,7 +922,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : A system of three linear equations whose coefficient matrix has determinant 7 has a unique solution. Reason (R) : A system with Δ ≠ 0 can also be solved by Cramer's rule.",
+    "questionText": "Assertion (A) : A system of three linear equations whose coefficient matrix has determinant 7 has a unique solution. Reason (R) : A system whose coefficient determinant is 0 may have no solution.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -931,7 +931,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both are true, but R names a method of solving; it does not explain why the solution is unique. Correct option: (B)."
+      "[1 mark] Both are true: Δ = 7 ≠ 0 gives a unique solution; when Δ = 0 the system may be inconsistent. R is about the case Δ = 0; it does not explain A. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,

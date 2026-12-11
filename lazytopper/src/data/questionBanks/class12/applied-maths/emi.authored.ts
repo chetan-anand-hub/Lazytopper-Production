@@ -1102,7 +1102,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : For a loan at 9% p.a. compounded monthly, the rate of interest per month is 0.0075. Reason (R) : At 9% p.a. compounded monthly, the interest part of the first EMI on a loan of ₹1,00,000 is ₹750.",
+    "questionText": "Assertion (A) : For a loan at 9% p.a. compounded monthly, the rate of interest per month is 0.0075. Reason (R) : At 9% p.a. compounded monthly, the effective annual rate of interest is more than 9%.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1111,7 +1111,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both are true (1,00,000 × 0.0075 = ₹750), but R uses the monthly rate; it does not explain how 0.0075 is obtained. Correct option: (B)."
+      "[1 mark] Both are true: i = 0.09/12 = 0.0075, and (1.0075)¹² − 1 ≈ 0.0938 > 0.09. R is about the effective annual rate; it does not explain the monthly rate in A. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1642,7 +1642,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The total interest on a loan of ₹2,00,000 repaid by 24 EMIs of ₹9,500 is ₹28,000. Reason (R) : The interest part of each EMI decreases from one EMI to the next.",
+    "questionText": "Assertion (A) : The total interest on a reducing-balance loan of ₹2,00,000 repaid by 24 EMIs of ₹9,500 is ₹28,000. Reason (R) : The interest part of each EMI decreases from one EMI to the next.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1651,7 +1651,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both are true, but R describes the split of each EMI; it does not explain the total interest. Correct option: (B)."
+      "[1 mark] Both are true: total interest = 24 × 9,500 − 2,00,000 = ₹28,000; under the reducing-balance method the interest part falls as the balance falls. R describes the split of each EMI; it does not explain the total in A. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -2306,7 +2306,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] (ii) At the beginning of month 61, 60 EMIs remain: outstanding = E[1 − (1 + i)⁻⁶⁰]/i = 12,345.68 × 0.3420/0.007 = ₹6,03,174.65.",
       "[1 mark] (iii) Interest in the 61st instalment = i × outstanding = 0.007 × 6,03,174.65 = ₹4,222.22.",
       "[1 mark] (iv) Principal in the 61st instalment = 12,345.68 − 4,222.22 = ₹8,123.46.",
-      "[1 mark] (v) Total interest = 120 × 12,345.68 − 10,00,000 = ₹4,81,481.60."
+      "[1 mark] (v) Total interest = 120 × 12,345.68 − 10,00,000 = ₹4,81,481.60. (worked from the rounded values; a value within ₹1 from unrounded working is also correct)"
     ],
     "finalAnswer": "(i) ₹12,345.68 (ii) ₹6,03,174.65 (iii) ₹4,222.22 (iv) ₹8,123.46 (v) ₹4,81,481.60",
     "isCompetencyBased": true,
@@ -2362,7 +2362,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] (ii) At the beginning of month 121, 60 EMIs remain: outstanding = E[1 − (1 + i)⁻⁶⁰]/i = 22,751.40 × 0.3016/0.006 = ₹11,43,637.04.",
       "[1 mark] (iii) Interest in the 121st instalment = i × outstanding = 0.006 × 11,43,637.04 = ₹6,861.82.",
       "[1 mark] (iv) Principal in the 121st instalment = 22,751.40 − 6,861.82 = ₹15,889.58.",
-      "[1 mark] (v) Total interest = 180 × 22,751.40 − 25,00,000 = ₹15,95,252."
+      "[1 mark] (v) Total interest = 180 × 22,751.40 − 25,00,000 = ₹15,95,252. (worked from the rounded values; a value within ₹1 from unrounded working is also correct)"
     ],
     "finalAnswer": "(i) ₹22,751.40 (ii) ₹11,43,637.04 (iii) ₹6,861.82 (iv) ₹15,889.58 (v) ₹15,95,252",
     "isCompetencyBased": true,
@@ -2390,7 +2390,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] (ii) At the beginning of month 13, 18 EMIs remain: outstanding = E[1 − (1 + i)⁻¹⁸]/i = 5,811.70 × 0.1640/0.01 = ₹95,311.88.",
       "[1 mark] (iii) Interest in the 13th instalment = i × outstanding = 0.01 × 95,311.88 = ₹953.12.",
       "[1 mark] (iv) Principal in the 13th instalment = 5,811.70 − 953.12 = ₹4,858.58.",
-      "[1 mark] (v) Total interest = 30 × 5,811.70 − 1,50,000 = ₹24,351."
+      "[1 mark] (v) Total interest = 30 × 5,811.70 − 1,50,000 = ₹24,351. (worked from the rounded values; a value within ₹1 from unrounded working is also correct)"
     ],
     "finalAnswer": "(i) ₹5,811.70 (ii) ₹95,311.88 (iii) ₹953.12 (iv) ₹4,858.58 (v) ₹24,351",
     "isCompetencyBased": true,
@@ -2418,7 +2418,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] (ii) At the beginning of month 181, 60 EMIs remain: outstanding = E[1 − (1 + i)⁻⁶⁰]/i = 56,318.20 × 0.3800/0.008 = ₹26,75,114.50.",
       "[1 mark] (iii) Interest in the 181st instalment = i × outstanding = 0.008 × 26,75,114.50 = ₹21,400.92.",
       "[1 mark] (iv) Principal in the 181st instalment = 56,318.20 − 21,400.92 = ₹34,917.28.",
-      "[1 mark] (v) Total interest = 240 × 56,318.20 − 60,00,000 = ₹75,16,368."
+      "[1 mark] (v) Total interest = 240 × 56,318.20 − 60,00,000 = ₹75,16,368. (worked from the rounded values; a value within ₹1 from unrounded working is also correct)"
     ],
     "finalAnswer": "(i) ₹56,318.20 (ii) ₹26,75,114.50 (iii) ₹21,400.92 (iv) ₹34,917.28 (v) ₹75,16,368",
     "isCompetencyBased": true,

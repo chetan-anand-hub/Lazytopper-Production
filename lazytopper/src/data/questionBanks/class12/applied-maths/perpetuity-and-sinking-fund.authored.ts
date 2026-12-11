@@ -1882,7 +1882,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : At 9% p.a. compounded monthly, the present value of a perpetuity of ₹450 payable at the end of every month is ₹60,000. Reason (R) : A perpetuity of ₹450 a month has no maturity date.",
+    "questionText": "Assertion (A) : At 9% p.a. compounded monthly, the present value of a perpetuity of ₹450 payable at the end of every month is ₹60,000. Reason (R) : The accumulated (future) value of a perpetuity cannot be found.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1891,7 +1891,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both are true. R says the payments never end; it does not give the value R/i = 450/0.0075 = ₹60,000. Correct option: (B)."
+      "[1 mark] Both are true: i = 0.09/12 = 0.0075 and P = 450/0.0075 = ₹60,000; a perpetuity never ends, so it has no accumulated value. R is about the future value; it does not explain the present value in A. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -2632,7 +2632,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : In a sinking fund with end-of-period deposits, the last deposit earns no interest. Reason (R) : The first deposit of a sinking fund earns interest for n − 1 periods.",
+    "questionText": "Assertion (A) : In a sinking fund with end-of-period deposits, the last deposit earns no interest. Reason (R) : The total of the deposits in a sinking fund is less than the amount the fund reaches.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -2641,7 +2641,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both are true, and both describe the same timing, but R is about the first deposit; it does not explain why the last one earns none. Correct option: (B)."
+      "[1 mark] Both are true: the last end-of-period deposit is made at the very end and earns nothing, and because the earlier deposits earn interest the fund exceeds the sum of the deposits. R is about the total; it does not explain A. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -2935,7 +2935,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "solutionSteps": [
       "[1 mark] (i) R = Ai/((1 + i)ⁿ − 1) = 4,00,000 × 0.06/(1.3382 − 1) = 24,000/0.3382 = ₹70,963.93.",
       "[1 mark] (ii) After 3 deposits the fund holds R[(1 + i)³ − 1]/i = 70,963.93 × 0.1910/0.06.",
-      "[1 mark] = ₹2,25,901.84."
+      "[1 mark] = ₹2,25,901.84. (worked from the rounded values; a value within ₹1 from unrounded working is also correct)"
     ],
     "finalAnswer": "(i) ₹70,963.93 (ii) ₹2,25,901.84",
     "isCompetencyBased": true,
@@ -3149,7 +3149,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Amount needed = 9,20,000 − 50,000 = ₹8,70,000.",
       "[1 mark] i = 0.02, n = 24: R = Ai/((1 + i)ⁿ − 1) = 8,70,000 × 0.02/0.6084 = ₹28,599.61 per quarter.",
       "[1 mark] (ii) After 12 deposits the fund holds R[(1 + i)¹² − 1]/i = 28,599.61 × 0.2682/0.02.",
-      "[1 mark] = ₹3,83,520.77."
+      "[1 mark] = ₹3,83,520.77. (worked from the rounded values; a value within ₹1 from unrounded working is also correct)"
     ],
     "finalAnswer": "(i) ₹28,599.61 (ii) ₹3,83,520.77",
     "isCompetencyBased": true,
@@ -3339,15 +3339,15 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
     "questionText": "An orchard is offered on a 9-year lease for ₹40,00,000, paid now; at the end of the lease the orchard returns to its owner. The buyer wants a 12% annual return on the ₹40,00,000 and will recover the ₹40,00,000 through a sinking fund earning 8% p.a. compounded annually. What is the least net income the orchard must give at the end of each year for the deal to be worth it? [Use (1.08)⁹ = 1.9990]",
-    "answer": "≈ ₹8,00,300 per year (to the nearest ₹100)",
+    "answer": "₹8,00,320.32 per year",
     "solutionSteps": [
       "[1 mark] Yearly income needed = return on the price + the sinking-fund deposit that rebuilds the price.",
       "[1 mark] Return = 12% of 40,00,000 = ₹4,80,000.",
       "[1 mark] Deposit = 40,00,000 × 0.08/(1.9990 − 1) = 3,20,000/0.9990.",
       "[1 mark] = ₹3,20,320.32.",
-      "[1 mark] Least yearly income = 4,80,000 + 3,20,320 ≈ ₹8,00,300 (to the nearest ₹100). Board route also accepted: (I − 4,80,000) × [(1.08)⁹ − 1]/0.08 = 40,00,000 gives the same I."
+      "[1 mark] Least yearly income = 4,80,000 + 3,20,320.32 = ₹8,00,320.32. Board route also accepted: (I − 4,80,000) × [(1.08)⁹ − 1]/0.08 = 40,00,000 gives the same I."
     ],
-    "finalAnswer": "≈ ₹8,00,300 per year (to the nearest ₹100)",
+    "finalAnswer": "₹8,00,320.32 per year",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3597,7 +3597,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Half-year 1: interest = 0.05 × previous fund = ₹0; increase = 37,121.94; fund = ₹37,121.94.",
       "[1 mark] Half-year 2: interest = 0.05 × previous fund = ₹1,856.10; increase = 38,978.04; fund = ₹76,099.98.",
       "[1 mark] Half-year 3: interest = 0.05 × previous fund = ₹3,805; increase = 40,926.94; fund = ₹1,17,026.92.",
-      "[1 mark] Half-year 4: interest = 0.05 × previous fund = ₹5,851.35; increase = 42,973.29; fund = ₹1,60,000.21 ≈ ₹1,60,000 (the small gap is rounding)."
+      "[1 mark] Half-year 4: interest = 0.05 × previous fund = ₹5,851.35; increase = 42,973.29; fund = ₹1,60,000.21 ≈ ₹1,60,000 (the small gap is rounding). (worked from the rounded values; a value within ₹1 from unrounded working is also correct)"
     ],
     "finalAnswer": "R = ₹37,121.94; half-year 1: deposit 37,121.94, interest 0, fund 37,121.94; half-year 2: deposit 37,121.94, interest 1,856.10, fund 76,099.98; half-year 3: deposit 37,121.94, interest 3,805, fund 1,17,026.92; half-year 4: deposit 37,121.94, interest 5,851.35, fund 1,60,000.21",
     "isCompetencyBased": false,

@@ -1222,7 +1222,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : Moving averages may hide or distort a cycle if the period chosen does not match the length of the cycle. Reason (R) : Moving averages smooth out short-term fluctuations in a series.",
+    "questionText": "Assertion (A) : Moving averages may hide or distort a cycle if the period chosen does not match the length of the cycle. Reason (R) : A 4-yearly moving average has to be centred.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1231,7 +1231,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both are true, but R states what moving averages do in general; it does not explain why a mismatched period distorts a cycle. Correct option: (B)."
+      "[1 mark] Both are true: a period that does not match the cycle leaves part of the cycle in the averages, and an even-period average falls between two years, so it is centred. R is about centring; it does not explain A. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1492,7 +1492,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The steady fall over decades in the demand for typewriters is a secular trend. Reason (R) : A secular trend can be rising or falling.",
+    "questionText": "Assertion (A) : The steady fall over decades in the demand for typewriters is a secular trend. Reason (R) : A sudden fall in sales caused by a fire at a factory is an irregular variation.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1501,7 +1501,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both are true, but R is a general property of secular trends; it does not explain why the typewriter case is one. Correct option: (B)."
+      "[1 mark] Both are true: a steady fall over decades is a (falling) secular trend, and a fall caused by a one-off fire is irregular. R is about a different component; it does not explain A. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1792,7 +1792,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The trend value for 2023 from Y = 80 + 1.5X (origin 2019, X in years) is 86. Reason (R) : In this trend line the trend rises by 1.5 units a year.",
+    "questionText": "Assertion (A) : The trend value for 2023 from Y = 80 + 1.5X (origin 2019, X in years) is 86. Reason (R) : The trend value for 2017 from this line is 77.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1801,7 +1801,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both are true, but R gives the yearly change; it does not explain the value 86 for 2023. Correct option: (B)."
+      "[1 mark] Both are true: for 2023, X = 4 and Y = 80 + 6 = 86; for 2017, X = −2 and Y = 80 − 3 = 77. R is the value for a different year; it does not explain A. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -2574,11 +2574,11 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The table shows the cold-storage capacity (in thousand tonnes) in a district. Year : 2018, 2019, 2020, 2021, 2022, 2023, 2024; Capacity (in thousand tonnes) : 28, 31, 36, 34, 36, 42, 45. Fit a straight-line trend by the method of least squares and estimate the capacity for 2027. Give the values correct to 2 decimal places.",
+    "questionText": "The table shows the cold-storage capacity (in thousand tonnes) in a district. Year : 2018, 2019, 2020, 2021, 2022, 2023, 2024; Capacity (in thousand tonnes) : 28, 31, 36, 34, 36, 42, 45. Fit a straight-line trend by the method of least squares and estimate the capacity for 2027. Keep b as the exact fraction in the working, and give b and the estimate correct to 2 decimal places.",
     "answer": "Y = 36 + 2.61X (X = t − 2021); estimate for 2027: 51.64",
     "solutionSteps": [
       "[1 mark] X = t − 2021: ΣX = 0, Σy = 252, ΣXy = 73, ΣX² = 28.",
-      "[1 mark] a = 252/7 = 36, b = 73/28 = 2.61: Y = 36 + 2.61X.",
+      "[1 mark] a = 252/7 = 36, b = 73/28 ≈ 2.61: Y = 36 + 2.61X.",
       "[1 mark] For 2027, X = 6: Y = 36 + 6 × 73/28 = 51.64 thousand tonnes."
     ],
     "finalAnswer": "Y = 36 + 2.61X (X = t − 2021); estimate for 2027: 51.64",

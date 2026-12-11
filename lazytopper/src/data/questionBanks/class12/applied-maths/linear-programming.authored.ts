@@ -1192,7 +1192,7 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The maximum value of Z = 2x + y over the corner points (0, 0), (5, 0), (4, 3) and (0, 6) is 11. Reason (R) : The maximum of Z on a bounded feasible region occurs at a corner point.",
+    "questionText": "Assertion (A) : The maximum value of Z = 2x + y over the corner points (0, 0), (5, 0), (4, 3) and (0, 6) is 11. Reason (R) : The minimum value of Z = 2x + y over these corner points is 0.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1201,7 +1201,7 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: Z = 0, 10, 11, 6. R is true, but it says where to look, not why the value is 11. Correct option: (B)."
+      "[1 mark] Both are true: Z = 0, 10, 11, 6, so the maximum is 11 at (4, 3) and the minimum is 0 at (0, 0). R is about the minimum; it does not explain the maximum in A. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1222,7 +1222,7 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : An LPP in x and y with 3 constraints besides x ≥ 0, y ≥ 0 can have a feasible region with 5 corner points. Reason (R) : A feasible region bounded by straight lines is a polygon.",
+    "questionText": "Assertion (A) : An LPP in x and y with 3 constraints besides x ≥ 0, y ≥ 0 can have a feasible region with 5 corner points. Reason (R) : A feasible region in the first quadrant can be unbounded.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1231,7 +1231,7 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both are true, but R does not explain why five corners are possible. Correct option: (B)."
+      "[1 mark] Both are true: three lines together with the two axes can cut out a five-sided region, and a region with only ≥ constraints can be unbounded. R is about unbounded regions; it does not explain A. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1342,7 +1342,7 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For the LPP minimise Z = 5x + 4y subject to x + 3y ≥ 10, 3x + y ≥ 10, x ≥ 0, y ≥ 0, the minimum value is 22.5, at (5/2, 5/2). Reason (R) : The corner (5/2, 5/2) is the point where the lines x + 3y = 10 and 3x + y = 10 meet.",
+    "questionText": "Assertion (A) : For the LPP minimise Z = 5x + 4y subject to x + 3y ≥ 10, 3x + y ≥ 10, x ≥ 0, y ≥ 0, the minimum value is 22.5, at (5/2, 5/2). Reason (R) : The feasible region of this LPP is unbounded.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1351,7 +1351,7 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: the corners (0, 10), (5/2, 5/2), (10, 0) give Z = 40, 22.5, 50, and 5x + 4y < 22.5 has no point in common with the unbounded region. R is true, but locating the corner does not show that Z is least there. Correct option: (B)."
+      "[1 mark] Both are true: the corners are (0, 10), (5/2, 5/2), (10, 0) with Z = 40, 22.5, 50, and since 5x + 4y < 22.5 has no point in common with the region the minimum is 22.5. The region (≥ constraints) is unbounded. R describes the region; it does not explain the minimum value. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,

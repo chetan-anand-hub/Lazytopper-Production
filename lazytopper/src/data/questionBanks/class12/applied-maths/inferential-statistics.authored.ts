@@ -112,16 +112,16 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "36 randomly chosen workers take a mean of 14.5 minutes for a task, with standard deviation s = 1.5 minutes. Here s is the sample standard deviation with divisor n − 1. For testing H₀ : μ = 15, the value of t is",
+    "questionText": "25 randomly chosen workers take a mean of 14.4 minutes for a task, with standard deviation s = 1.5 minutes. Here s is the sample standard deviation with divisor n − 1. For testing H₀ : μ = 15, the value of t is",
     "options": [
-      "−12",
       "2",
+      "−0.4",
       "−2",
-      "−0.3333"
+      "−10"
     ],
     "answer": "−2",
     "solutionSteps": [
-      "[1 mark] t = (14.5 − 15)/(1.5/√36) = −0.5 × 6/1.5 = −2. Correct option: (C)."
+      "[1 mark] t = (14.4 − 15)/(1.5/√25) = −0.6 × 5/1.5 = −2. Correct option: (C)."
     ],
     "finalAnswer": "(C) −2",
     "isCompetencyBased": false,
@@ -2422,7 +2422,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : μ denotes the population mean. Reason (R) : μ is a parameter, whereas \\(\\bar{x}\\) is a statistic.",
+    "questionText": "Assertion (A) : μ denotes the population mean. Reason (R) : A statistic such as \\(\\bar{x}\\) varies from one sample to another.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -2431,7 +2431,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both are true. R classifies μ as a parameter; it does not explain the choice of the symbol μ. Correct option: (B)."
+      "[1 mark] Both are true: μ is the population mean, and a sample statistic changes from sample to sample. R is about sample statistics; it does not explain the meaning of μ. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
