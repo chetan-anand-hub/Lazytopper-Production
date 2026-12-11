@@ -7,10 +7,10 @@ import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_MATRICES_BOARD2018: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2018-65-1-6", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Invertible matrices; uniqueness of inverse", section: "B", marks: 2, format: "VSA", difficulty: "Easy", bloomSkill: "Applying",
-    questionText: "Given A = [[2, −3], [−4, 7]], compute A⁻¹ and show that 2A⁻¹ = 9I − A.",
-    answer: "A⁻¹ = (1/2)[[7, 3], [4, 2]]; 2A⁻¹ = 9I − A = [[7, 3], [4, 2]]",
-    solutionSteps: ["[1 mark] |A| = 14 − 12 = 2, so A⁻¹ = (1/|A|) adj A = (1/2)[[7, 3], [4, 2]].", "[1 mark] LHS = 2A⁻¹ = [[7, 3], [4, 2]] and RHS = 9[[1, 0], [0, 1]] − [[2, −3], [−4, 7]] = [[7, 3], [4, 2]], so LHS = RHS."],
-    finalAnswer: "A⁻¹ = (1/2)[[7, 3], [4, 2]]; 2A⁻¹ = 9I − A = [[7, 3], [4, 2]]",
+    questionText: "Given A = \\(\\begin{bmatrix} 2 & -3 \\\\ -4 & 7 \\end{bmatrix}\\), compute A⁻¹ and show that 2A⁻¹ = 9I − A.",
+    answer: "A⁻¹ = (1/2)\\(\\begin{bmatrix} 7 & 3 \\\\ 4 & 2 \\end{bmatrix}\\); 2A⁻¹ = 9I − A = \\(\\begin{bmatrix} 7 & 3 \\\\ 4 & 2 \\end{bmatrix}\\)",
+    solutionSteps: ["[1 mark] |A| = 14 − 12 = 2, so A⁻¹ = (1/|A|) adj A = (1/2)\\(\\begin{bmatrix} 7 & 3 \\\\ 4 & 2 \\end{bmatrix}\\).", "[1 mark] LHS = 2A⁻¹ = \\(\\begin{bmatrix} 7 & 3 \\\\ 4 & 2 \\end{bmatrix}\\) and RHS = \\(9\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}\\) − \\(\\begin{bmatrix} 2 & -3 \\\\ -4 & 7 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 7 & 3 \\\\ 4 & 2 \\end{bmatrix}\\), so LHS = RHS."],
+    finalAnswer: "A⁻¹ = (1/2)\\(\\begin{bmatrix} 7 & 3 \\\\ 4 & 2 \\end{bmatrix}\\); 2A⁻¹ = 9I − A = \\(\\begin{bmatrix} 7 & 3 \\\\ 4 & 2 \\end{bmatrix}\\)",
     isCompetencyBased: false, pyqYear: "2018", pyqSet: "65/1",
   },
 ];

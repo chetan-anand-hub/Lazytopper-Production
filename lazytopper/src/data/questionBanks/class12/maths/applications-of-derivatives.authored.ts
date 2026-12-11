@@ -56,7 +56,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED: CanonicalQuestion[]
     ],
     "answer": "24π",
     "solutionSteps": [
-      "[1 mark] dV/dt = 4πr² dr/dt = 72π gives dr/dt = 72π/(144π) = 1/2 cm/s at r = 6. Then dS/dt = 8πr dr/dt = 8π(6)(1/2) = 24π cm²/s. Correct option: (A)."
+      "[1 mark] \\(\\frac{dV}{dt}\\) = 4πr² \\(\\frac{dr}{dt}\\) = 72π gives \\(\\frac{dr}{dt}\\) = 72π/(144π) = 1/2 cm/s at r = 6. Then \\(\\frac{dS}{dt}\\) = 8πr \\(\\frac{dr}{dt}\\) = 8π(6)(1/2) = 24π cm²/s. Correct option: (A)."
     ],
     "finalAnswer": "(A) 24π",
     "isCompetencyBased": false,
@@ -143,7 +143,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED: CanonicalQuestion[]
     ],
     "answer": "12",
     "solutionSteps": [
-      "[1 mark] With x = 6, y = 8, the distance s = √(x² + y²) = 10. s ds/dt = x dx/dt + y dy/dt = 6(40) + 8(−15) = 120, so ds/dt = 120/10 = 12 km/h (increasing). Correct option: (B)."
+      "[1 mark] With x = 6, y = 8, the distance s = √(x² + y²) = 10. s \\(\\frac{ds}{dt}\\) = x \\(\\frac{dx}{dt}\\) + y \\(\\frac{dy}{dt}\\) = 6(40) + 8(−15) = 120, so \\(\\frac{ds}{dt}\\) = 120/10 = 12 km/h (increasing). Correct option: (B)."
     ],
     "finalAnswer": "(B) 12",
     "isCompetencyBased": false,
@@ -163,7 +163,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED: CanonicalQuestion[]
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The function f(x) = x/ln x, x > 1, is strictly decreasing in the interval",
+    "questionText": "The function f(x) = x/log x, x > 1, is strictly decreasing in the interval",
     "options": [
       "(1, e)",
       "(e, ∞)",
@@ -172,7 +172,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED: CanonicalQuestion[]
     ],
     "answer": "(1, e)",
     "solutionSteps": [
-      "[1 mark] f′(x) = (ln x − 1)/(ln x)². The denominator is positive for x > 1, so f′ < 0 exactly when ln x < 1, i.e. 1 < x < e. Correct option: (A)."
+      "[1 mark] f′(x) = (log x − 1)/(log x)². The denominator is positive for x > 1, so f′ < 0 exactly when log x < 1, i.e. 1 < x < e. Correct option: (A)."
     ],
     "finalAnswer": "(A) (1, e)",
     "isCompetencyBased": false,
@@ -253,8 +253,8 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED: CanonicalQuestion[]
     "questionText": "Sand falls from a conveyor at 24 cm³/s and forms a conical heap whose base radius is always twice its height. How fast is the height of the heap increasing when the height is 3 cm?",
     "answer": "2/(3π) cm/s",
     "solutionSteps": [
-      "[1 mark] r = 2h, so V = (1/3)πr²h = (4/3)πh³ and dV/dt = 4πh² dh/dt.",
-      "[1 mark] 24 = 4π(9) dh/dt, so dh/dt = 24/(36π) = 2/(3π) cm/s."
+      "[1 mark] r = 2h, so V = (1/3)πr²h = (4/3)πh³ and \\(\\frac{dV}{dt}\\) = 4πh² \\(\\frac{dh}{dt}\\).",
+      "[1 mark] 24 = 4π(9) \\(\\frac{dh}{dt}\\), so \\(\\frac{dh}{dt}\\) = 24/(36π) = 2/(3π) cm/s."
     ],
     "finalAnswer": "2/(3π) cm/s",
     "isCompetencyBased": false,
@@ -274,11 +274,11 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED: CanonicalQuestion[]
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Find the interval in which f(x) = x e^(−x²) is strictly increasing.",
+    "questionText": "Find the interval in which f(x) = x \\(e^{-x^{2}}\\) is strictly increasing.",
     "answer": "(−1/√2, 1/√2)",
     "solutionSteps": [
-      "[1 mark] f′(x) = e^(−x²) − 2x² e^(−x²) = e^(−x²)(1 − 2x²).",
-      "[1 mark] Since e^(−x²) > 0, f′(x) > 0 iff 1 − 2x² > 0, i.e. −1/√2 < x < 1/√2."
+      "[1 mark] f′(x) = \\(e^{-x^{2}}\\) − 2x² \\(e^{-x^{2}}\\) = \\(e^{-x^{2}}\\)(1 − 2x²).",
+      "[1 mark] Since \\(e^{-x^{2}}\\) > 0, f′(x) > 0 iff 1 − 2x² > 0, i.e. −1/√2 < x < 1/√2."
     ],
     "finalAnswer": "(−1/√2, 1/√2)",
     "isCompetencyBased": false,
@@ -325,8 +325,8 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED: CanonicalQuestion[]
     "questionText": "The area of a circular oil slick on water increases at the constant rate of 18π m²/min. At what rate is its circumference increasing at the instant when its radius is 9 m?",
     "answer": "2π m/min",
     "solutionSteps": [
-      "[1 mark] A = πr², so dA/dt = 2πr dr/dt = 18π. At r = 9: dr/dt = 18π/(18π) = 1 m/min.",
-      "[1 mark] C = 2πr, so dC/dt = 2π dr/dt = 2π m/min."
+      "[1 mark] A = πr², so \\(\\frac{dA}{dt}\\) = 2πr \\(\\frac{dr}{dt}\\) = 18π. At r = 9: \\(\\frac{dr}{dt}\\) = 18π/(18π) = 1 m/min.",
+      "[1 mark] C = 2πr, so \\(\\frac{dC}{dt}\\) = 2π \\(\\frac{dr}{dt}\\) = 2π m/min."
     ],
     "finalAnswer": "2π m/min",
     "isCompetencyBased": false,
@@ -422,9 +422,9 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED: CanonicalQuestion[]
     "questionText": "Water is pumped at 4 m³/min into a conical tank (vertex downward) of depth 12 m and top radius 6 m. At the instant the water is 3 m deep, find (a) the rate at which the water level is rising and (b) the rate at which the area of the water surface is increasing.",
     "answer": "(a) 16/(9π) m/min (b) 8/3 m²/min",
     "solutionSteps": [
-      "[1 mark] Similar triangles give r = h/2, so V = (1/3)π(h/2)²h = πh³/12 and dV/dt = (πh²/4) dh/dt.",
-      "[1 mark] (a) 4 = (π·9/4) dh/dt, so dh/dt = 16/(9π) m/min.",
-      "[1 mark] (b) Surface area A = πr² = πh²/4, so dA/dt = (πh/2) dh/dt = (3π/2)(16/(9π)) = 8/3 m²/min."
+      "[1 mark] Similar triangles give r = h/2, so V = (1/3)π(h/2)²h = πh³/12 and \\(\\frac{dV}{dt}\\) = (πh²/4) \\(\\frac{dh}{dt}\\).",
+      "[1 mark] (a) 4 = (π·9/4) \\(\\frac{dh}{dt}\\), so \\(\\frac{dh}{dt}\\) = 16/(9π) m/min.",
+      "[1 mark] (b) Surface area A = πr² = πh²/4, so \\(\\frac{dA}{dt}\\) = (πh/2) \\(\\frac{dh}{dt}\\) = (3π/2)(16/(9π)) = 8/3 m²/min."
     ],
     "finalAnswer": "(a) 16/(9π) m/min (b) 8/3 m²/min",
     "isCompetencyBased": false,
@@ -497,9 +497,9 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED: CanonicalQuestion[]
     "questionText": "A balloon rises vertically from a point on level ground at 5 m/s. An observer stands 60 m from that point. Find the rate at which the angle of elevation of the balloon, as seen by the observer, is increasing when the balloon is 80 m above the ground.",
     "answer": "3/100 rad/s",
     "solutionSteps": [
-      "[1 mark] tan θ = h/60, so sec²θ dθ/dt = (1/60) dh/dt.",
+      "[1 mark] tan θ = h/60, so sec²θ \\(\\frac{d\\theta }{dt}\\) = (1/60) \\(\\frac{dh}{dt}\\).",
       "[1 mark] When h = 80 the line of sight is √(60² + 80²) = 100 m, so cos θ = 60/100 and sec²θ = 25/9.",
-      "[1 mark] dθ/dt = (9/25)(5/60) = 3/100 rad/s."
+      "[1 mark] \\(\\frac{d\\theta }{dt}\\) = (9/25)(5/60) = 3/100 rad/s."
     ],
     "finalAnswer": "3/100 rad/s",
     "isCompetencyBased": false,
@@ -735,8 +735,8 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED: CanonicalQuestion[]
     "answer": "(i) V = (3/4)πh³ (ii) 1/(10π) m/min (iii) 3√13/10 m²/min",
     "solutionSteps": [
       "[1 mark] (i) V = (1/3)π(1.5h)²h = (3/4)πh³.",
-      "[1 mark] (ii) dV/dt = (9/4)πh² dh/dt = 0.9. At h = 2: (9π) dh/dt = 0.9, so dh/dt = 1/(10π) m/min.",
-      "[2 marks] (iii) Slant height l = √(r² + h²) = (√13/2)h, so curved surface S = πrl = (3√13/4)πh². dS/dt = (3√13/2)πh dh/dt = (3√13/2)π(2)(1/(10π)) = 3√13/10 m²/min."
+      "[1 mark] (ii) \\(\\frac{dV}{dt}\\) = (9/4)πh² \\(\\frac{dh}{dt}\\) = 0.9. At h = 2: (9π) \\(\\frac{dh}{dt}\\) = 0.9, so \\(\\frac{dh}{dt}\\) = 1/(10π) m/min.",
+      "[2 marks] (iii) Slant height l = √(r² + h²) = (√13/2)h, so curved surface S = πrl = (3√13/4)πh². \\(\\frac{dS}{dt}\\) = (3√13/2)πh \\(\\frac{dh}{dt}\\) = (3√13/2)π(2)(1/(10π)) = 3√13/10 m²/min."
     ],
     "finalAnswer": "(i) V = (3/4)πh³ (ii) 1/(10π) m/min (iii) 3√13/10 m²/min",
     "isCompetencyBased": true,
@@ -756,12 +756,12 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED: CanonicalQuestion[]
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "A farmer in Punjab has 120 m of wire fencing. He wants a rectangular plot beside a straight canal, so no fence is needed along the canal. The plot is to be divided into two equal parts by a fence perpendicular to the canal, so the fencing consists of three pieces of length x (perpendicular to the canal) and one piece parallel to the canal. On the basis of this information, answer the following. (i) Express the area A of the plot in terms of x. (ii) Find the value of x for which dA/dx = 0. (iii) Show that this value gives the maximum area, and find the dimensions and the maximum area.",
+    "questionText": "A farmer in Punjab has 120 m of wire fencing. He wants a rectangular plot beside a straight canal, so no fence is needed along the canal. The plot is to be divided into two equal parts by a fence perpendicular to the canal, so the fencing consists of three pieces of length x (perpendicular to the canal) and one piece parallel to the canal. On the basis of this information, answer the following. (i) Express the area A of the plot in terms of x. (ii) Find the value of x for which \\(\\frac{dA}{dx}\\) = 0. (iii) Show that this value gives the maximum area, and find the dimensions and the maximum area.",
     "answer": "(i) A = x(120 − 3x) (ii) x = 20 (iii) maximum area 1200 m², dimensions 20 m by 60 m",
     "solutionSteps": [
       "[1 mark] (i) The parallel side is 120 − 3x, so A = x(120 − 3x) = 120x − 3x².",
-      "[1 mark] (ii) dA/dx = 120 − 6x = 0 gives x = 20.",
-      "[2 marks] (iii) d²A/dx² = −6 < 0, so A is maximum at x = 20. Then the parallel side is 120 − 60 = 60 m, so the plot is 20 m by 60 m and the maximum area is 1200 m²."
+      "[1 mark] (ii) \\(\\frac{dA}{dx}\\) = 120 − 6x = 0 gives x = 20.",
+      "[2 marks] (iii) \\(\\frac{d^{2}A}{dx^{2}}\\) = −6 < 0, so A is maximum at x = 20. Then the parallel side is 120 − 60 = 60 m, so the plot is 20 m by 60 m and the maximum area is 1200 m²."
     ],
     "finalAnswer": "(i) A = x(120 − 3x) (ii) x = 20 (iii) maximum area 1200 m², dimensions 20 m by 60 m",
     "isCompetencyBased": true,
@@ -781,12 +781,12 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED: CanonicalQuestion[]
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "A transport company runs a truck on a 240 km route. The driver and vehicle overheads cost ₹180 per hour, and the fuel cost is ₹0.05v² per hour when the truck travels at a steady speed of v km/h. On the basis of this information, answer the following. (i) Express the total cost C of the trip in terms of v. (ii) Find the speed for which dC/dv = 0. (iii) Show that this speed gives the minimum cost, and find the minimum cost.",
+    "questionText": "A transport company runs a truck on a 240 km route. The driver and vehicle overheads cost ₹180 per hour, and the fuel cost is ₹0.05v² per hour when the truck travels at a steady speed of v km/h. On the basis of this information, answer the following. (i) Express the total cost C of the trip in terms of v. (ii) Find the speed for which \\(\\frac{dC}{dv}\\) = 0. (iii) Show that this speed gives the minimum cost, and find the minimum cost.",
     "answer": "(i) C(v) = 43200/v + 12v (ii) v = 60 km/h (iii) minimum cost ₹1440",
     "solutionSteps": [
       "[1 mark] (i) Time = 240/v hours, so C = (180 + 0.05v²)(240/v) = 43200/v + 12v.",
-      "[1 mark] (ii) dC/dv = −43200/v² + 12 = 0 gives v² = 3600, v = 60 km/h.",
-      "[2 marks] (iii) d²C/dv² = 86400/v³ > 0 at v = 60, so the cost is minimum. C(60) = 720 + 720 = ₹1440."
+      "[1 mark] (ii) \\(\\frac{dC}{dv}\\) = −43200/v² + 12 = 0 gives v² = 3600, v = 60 km/h.",
+      "[2 marks] (iii) \\(\\frac{d^{2}C}{dv^{2}}\\) = 86400/v³ > 0 at v = 60, so the cost is minimum. C(60) = 720 + 720 = ₹1440."
     ],
     "finalAnswer": "(i) C(v) = 43200/v + 12v (ii) v = 60 km/h (iii) minimum cost ₹1440",
     "isCompetencyBased": true,

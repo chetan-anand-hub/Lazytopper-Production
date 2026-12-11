@@ -7,10 +7,10 @@ import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2018: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2018-65-1-19a", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Variables separable; homogeneous first order first degree", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
-    questionText: "Find the particular solution of the differential equation eˣ tan y dx + (2 − eˣ) sec²y dy = 0, given that y = π/4 when x = 0.",
-    answer: "tan y = 2 − eˣ",
-    solutionSteps: ["[1 mark] Separate the variables: ∫ sec²y/tan y dy = ∫ eˣ/(eˣ − 2) dx.", "[1 mark] log|tan y| = log|eˣ − 2| + log C, so tan y = C(eˣ − 2).", "[1 mark] y = π/4 at x = 0 gives 1 = C(1 − 2), so C = −1 and tan y = 2 − eˣ."],
-    finalAnswer: "tan y = 2 − eˣ",
+    questionText: "Find the particular solution of the differential equation \\(e^{x}\\) tan y dx + (2 − \\(e^{x}\\)) sec²y dy = 0, given that y = π/4 when x = 0.",
+    answer: "tan y = 2 − \\(e^{x}\\)",
+    solutionSteps: ["[1 mark] Separate the variables: ∫ sec²y/tan y dy = ∫ \\(e^{x}\\)/(\\(e^{x}\\) − 2) dx.", "[1 mark] log|tan y| = log|\\(e^{x}\\) − 2| + log C, so tan y = C(\\(e^{x}\\) − 2).", "[1 mark] y = π/4 at x = 0 gives 1 = C(1 − 2), so C = −1 and tan y = 2 − \\(e^{x}\\)."],
+    finalAnswer: "tan y = 2 − \\(e^{x}\\)",
     isCompetencyBased: false, pyqYear: "2018", pyqSet: "65/1",
   },
 ];

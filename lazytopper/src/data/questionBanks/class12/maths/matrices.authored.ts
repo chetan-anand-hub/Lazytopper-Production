@@ -17,7 +17,7 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "A matrix A = [aᵢⱼ] of order 3 × 3 is defined by aᵢⱼ = |i − 2j|. The sum of all the elements of A is",
+    "questionText": "A matrix A = [\\(a_{ij}\\)] of order 3 × 3 is defined by \\(a_{ij}\\) = |i − 2j|. The sum of all the elements of A is",
     "options": [
       "20",
       "28",
@@ -56,7 +56,7 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "answer": "I + 31A",
     "finalAnswer": "(d) I + 31A",
     "solutionSteps": [
-      "[1 mark] Because A and I commute and every power Aᵏ = A (k ≥ 1), (I + A)⁵ = I + (5 + 10 + 10 + 5 + 1)A = I + 31A, since the binomial coefficients of the A-terms sum to 2⁵ − 1 = 31. Correct option: (d)."
+      "[1 mark] Because A and I commute and every power \\(A^{k}\\) = A (k ≥ 1), (I + A)⁵ = I + (5 + 10 + 10 + 5 + 1)A = I + 31A, since the binomial coefficients of the A-terms sum to 2⁵ − 1 = 31. Correct option: (d)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -85,7 +85,7 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "answer": "729",
     "finalAnswer": "(b) 729",
     "solutionSteps": [
-      "[1 mark] A skew-symmetric matrix has zero diagonal and aⱼᵢ = −aᵢⱼ, so it is fixed by the 6 entries above the diagonal, each of which can be −1, 0 or 1 independently: 3⁶ = 729. Correct option: (b)."
+      "[1 mark] A skew-symmetric matrix has zero diagonal and \\(a_{ji}\\) = \\(-a_{ij}\\), so it is fixed by the 6 entries above the diagonal, each of which can be −1, 0 or 1 independently: 3⁶ = 729. Correct option: (b)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -114,7 +114,7 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "answer": "a skew-symmetric matrix",
     "finalAnswer": "(b) a skew-symmetric matrix",
     "solutionSteps": [
-      "[1 mark] (AB + BA)′ = B′A′ + A′B′ = (−B)A + A(−B) = −(BA + AB) = −(AB + BA), so it is skew-symmetric. It need not be the null matrix: for A = [[1, 0], [0, 2]] and B = [[0, 1], [−1, 0]], AB + BA = [[0, 3], [−3, 0]] ≠ O. Correct option: (b)."
+      "[1 mark] (AB + BA)′ = B′A′ + A′B′ = (−B)A + A(−B) = −(BA + AB) = −(AB + BA), so it is skew-symmetric. It need not be the null matrix: for A = \\(\\begin{bmatrix} 1 & 0 \\\\ 0 & 2 \\end{bmatrix}\\) and B = \\(\\begin{bmatrix} 0 & 1 \\\\ -1 & 0 \\end{bmatrix}\\), AB + BA = \\(\\begin{bmatrix} 0 & 3 \\\\ -3 & 0 \\end{bmatrix}\\) ≠ O. Correct option: (b)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -133,17 +133,17 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "If A = [[3, −4], [1, −1]], then A¹⁰ is equal to",
+    "questionText": "If A = \\(\\begin{bmatrix} 3 & -4 \\\\ 1 & -1 \\end{bmatrix}\\), then A¹⁰ is equal to",
     "options": [
-      "[[21, −40], [10, 19]]",
-      "[[3¹⁰, (−4)¹⁰], [1, (−1)¹⁰]]",
-      "[[21, −40], [10, −19]]",
-      "[[19, −40], [10, −21]]"
+      "\\(\\begin{bmatrix} 21 & -40 \\\\ 10 & 19 \\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix} 3^{10} & (-4)^{10} \\\\ 1 & (-1)^{10} \\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix} 21 & -40 \\\\ 10 & -19 \\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix} 19 & -40 \\\\ 10 & -21 \\end{bmatrix}\\)"
     ],
-    "answer": "[[21, −40], [10, −19]]",
-    "finalAnswer": "(c) [[21, −40], [10, −19]]",
+    "answer": "\\(\\begin{bmatrix} 21 & -40 \\\\ 10 & -19 \\end{bmatrix}\\)",
+    "finalAnswer": "(c) \\(\\begin{bmatrix} 21 & -40 \\\\ 10 & -19 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] A² = [[5, −8], [2, −3]] and A³ = [[7, −12], [3, −5]], so Aⁿ = [[1 + 2n, −4n], [n, 1 − 2n]] (proved by induction). For n = 10 this gives [[21, −40], [10, −19]]. Correct option: (c)."
+      "[1 mark] A² = \\(\\begin{bmatrix} 5 & -8 \\\\ 2 & -3 \\end{bmatrix}\\) and A³ = \\(\\begin{bmatrix} 7 & -12 \\\\ 3 & -5 \\end{bmatrix}\\), so Aⁿ = \\(\\begin{bmatrix} 1 + 2n & -4n \\\\ n & 1 - 2n \\end{bmatrix}\\) (proved by induction). For n = 10 this gives \\(\\begin{bmatrix} 21 & -40 \\\\ 10 & -19 \\end{bmatrix}\\). Correct option: (c)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -172,7 +172,7 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "answer": "6",
     "finalAnswer": "(c) 6",
     "solutionSteps": [
-      "[1 mark] [[a, b], [c, d]] is invertible exactly when ad − bc ≠ 0. With entries 0 or 1, ad = 1 and bc = 0 (3 choices of b, c) or ad = 0 (3 choices) and bc = 1: 3 + 3 = 6. Correct option: (c)."
+      "[1 mark] \\(\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}\\) is invertible exactly when ad − bc ≠ 0. With entries 0 or 1, ad = 1 and bc = 0 (3 choices of b, c) or ad = 0 (3 choices) and bc = 1: 3 + 3 = 6. Correct option: (c)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -201,7 +201,7 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "finalAnswer": "(d)",
     "solutionSteps": [
-      "[1 mark] (A + B)² = A² + AB + BA + B², which equals A² + 2AB + B² only when AB = BA. For A = [[1, 2], [3, 4]], B = [[0, 1], [1, 0]] it fails, so A is false. R is a true statement. Correct option: (d)."
+      "[1 mark] (A + B)² = A² + AB + BA + B², which equals A² + 2AB + B² only when AB = BA. For A = \\(\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}\\), B = \\(\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}\\) it fails, so A is false. R is a true statement. Correct option: (d)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -220,7 +220,7 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): For A = [[1, 2], [3, 4]], (A′)⁻¹ = (A⁻¹)′.\nReason (R): For any two matrices X and Y for which XY is defined, (XY)′ = X′Y′.",
+    "questionText": "Assertion (A): For A = \\(\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}\\), (A′)⁻¹ = (A⁻¹)′.\nReason (R): For any two matrices X and Y for which XY is defined, (XY)′ = X′Y′.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -249,10 +249,10 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Find all real values of x and y for which [[x, y], [−y, x]]² = [[−5, 12], [−12, −5]].",
+    "questionText": "Find all real values of x and y for which \\(\\begin{bmatrix} x & y \\\\ -y & x \\end{bmatrix}^{2}\\) = \\(\\begin{bmatrix} -5 & 12 \\\\ -12 & -5 \\end{bmatrix}\\).",
     "answer": "(x, y) = (2, 3) or (−2, −3)",
     "solutionSteps": [
-      "[1 mark] [[x, y], [−y, x]]² = [[x² − y², 2xy], [−2xy, x² − y²]]. Equating entries: x² − y² = −5 and xy = 6.",
+      "[1 mark] \\(\\begin{bmatrix} x & y \\\\ -y & x \\end{bmatrix}^{2}\\) = \\(\\begin{bmatrix} x^{2} - y^{2} & 2xy \\\\ -2xy & x^{2} - y^{2} \\end{bmatrix}\\). Equating entries: x² − y² = −5 and xy = 6.",
       "[1 mark] Substituting y = 6/x: x⁴ + 5x² − 36 = 0, so x² = 4 (x² = −9 is rejected). Hence x = 2, y = 3 or x = −2, y = −3."
     ],
     "finalAnswer": "(x, y) = (2, 3) or (−2, −3)",
@@ -273,13 +273,13 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "If A = [[2, −1], [4, −2]], show that A² = O and hence find (I + A)²⁰.",
-    "answer": "[[41, −20], [80, −39]]",
+    "questionText": "If A = \\(\\begin{bmatrix} 2 & -1 \\\\ 4 & -2 \\end{bmatrix}\\), show that A² = O and hence find (I + A)²⁰.",
+    "answer": "\\(\\begin{bmatrix} 41 & -20 \\\\ 80 & -39 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] A² = [[4 − 4, −2 + 2], [8 − 8, −4 + 4]] = O.",
-      "[1 mark] I and A commute, so (I + A)²⁰ = I + 20A + (terms with A², A³, … = O) = I + 20A = [[41, −20], [80, −39]]."
+      "[1 mark] A² = \\(\\begin{bmatrix} 4 - 4 & -2 + 2 \\\\ 8 - 8 & -4 + 4 \\end{bmatrix}\\) = O.",
+      "[1 mark] I and A commute, so (I + A)²⁰ = I + 20A + (terms with A², A³, … = O) = I + 20A = \\(\\begin{bmatrix} 41 & -20 \\\\ 80 & -39 \\end{bmatrix}\\)."
     ],
-    "finalAnswer": "[[41, −20], [80, −39]]",
+    "finalAnswer": "\\(\\begin{bmatrix} 41 & -20 \\\\ 80 & -39 \\end{bmatrix}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-3-3.2-17",
@@ -297,13 +297,13 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "For A = [[1, 2, 0], [0, 1, 3]], find AA′ and A′A. Show that both are symmetric, and state their orders.",
-    "answer": "AA′ = [[5, 2], [2, 10]] (2 × 2), A′A = [[1, 2, 0], [2, 5, 3], [0, 3, 9]] (3 × 3); both symmetric",
+    "questionText": "For A = \\(\\begin{bmatrix} 1 & 2 & 0 \\\\ 0 & 1 & 3 \\end{bmatrix}\\), find AA′ and A′A. Show that both are symmetric, and state their orders.",
+    "answer": "AA′ = \\(\\begin{bmatrix} 5 & 2 \\\\ 2 & 10 \\end{bmatrix}\\) (2 × 2), A′A = \\(\\begin{bmatrix} 1 & 2 & 0 \\\\ 2 & 5 & 3 \\\\ 0 & 3 & 9 \\end{bmatrix}\\) (3 × 3); both symmetric",
     "solutionSteps": [
-      "[1 mark] AA′ = [[5, 2], [2, 10]] of order 2 × 2, and A′A = [[1, 2, 0], [2, 5, 3], [0, 3, 9]] of order 3 × 3.",
+      "[1 mark] AA′ = \\(\\begin{bmatrix} 5 & 2 \\\\ 2 & 10 \\end{bmatrix}\\) of order 2 × 2, and A′A = \\(\\begin{bmatrix} 1 & 2 & 0 \\\\ 2 & 5 & 3 \\\\ 0 & 3 & 9 \\end{bmatrix}\\) of order 3 × 3.",
       "[1 mark] Each equals its own transpose, as (AA′)′ = (A′)′A′ = AA′ and (A′A)′ = A′(A′)′ = A′A; so both are symmetric even though the orders differ."
     ],
-    "finalAnswer": "AA′ = [[5, 2], [2, 10]] (2 × 2), A′A = [[1, 2, 0], [2, 5, 3], [0, 3, 9]] (3 × 3); both symmetric",
+    "finalAnswer": "AA′ = \\(\\begin{bmatrix} 5 & 2 \\\\ 2 & 10 \\end{bmatrix}\\) (2 × 2), A′A = \\(\\begin{bmatrix} 1 & 2 & 0 \\\\ 2 & 5 & 3 \\\\ 0 & 3 & 9 \\end{bmatrix}\\) (3 × 3); both symmetric",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-EXEMP-3-98",
@@ -321,13 +321,13 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Let A = [[k, 2], [3, k − 1]]. Find the values of k for which A is not invertible, and find A⁻¹ when k = 4.",
-    "answer": "k = 3, −2; A⁻¹ = (1/6)[[3, −2], [−3, 4]]",
+    "questionText": "Let A = \\(\\begin{bmatrix} k & 2 \\\\ 3 & k - 1 \\end{bmatrix}\\). Find the values of k for which A is not invertible, and find A⁻¹ when k = 4.",
+    "answer": "k = 3, −2; A⁻¹ = (1/6)\\(\\begin{bmatrix} 3 & -2 \\\\ -3 & 4 \\end{bmatrix}\\)",
     "solutionSteps": [
       "[1 mark] A is invertible exactly when k(k − 1) − 6 ≠ 0. Now k² − k − 6 = (k − 3)(k + 2), so A is not invertible for k = 3 and k = −2.",
-      "[1 mark] For k = 4, A = [[4, 2], [3, 3]], |A| = 6, adj A = [[3, −2], [−3, 4]], so A⁻¹ = (1/6)[[3, −2], [−3, 4]] = [[1/2, −1/3], [−1/2, 2/3]]."
+      "[1 mark] For k = 4, A = \\(\\begin{bmatrix} 4 & 2 \\\\ 3 & 3 \\end{bmatrix}\\), |A| = 6, adj A = \\(\\begin{bmatrix} 3 & -2 \\\\ -3 & 4 \\end{bmatrix}\\), so A⁻¹ = (1/6)\\(\\begin{bmatrix} 3 & -2 \\\\ -3 & 4 \\end{bmatrix}\\) = \\(\\begin{bmatrix} \\frac{1}{2} & -\\frac{1}{3} \\\\ -\\frac{1}{2} & \\frac{2}{3} \\end{bmatrix}\\)."
     ],
-    "finalAnswer": "k = 3, −2; A⁻¹ = (1/6)[[3, −2], [−3, 4]]",
+    "finalAnswer": "k = 3, −2; A⁻¹ = (1/6)\\(\\begin{bmatrix} 3 & -2 \\\\ -3 & 4 \\end{bmatrix}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-2",
@@ -345,13 +345,13 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Find the matrix X such that [[2, 1], [5, 3]] X = [[3, 8], [7, 19]].",
-    "answer": "[[2, 5], [−1, −2]]",
+    "questionText": "Find the matrix X such that \\(\\begin{bmatrix} 2 & 1 \\\\ 5 & 3 \\end{bmatrix}\\) X = \\(\\begin{bmatrix} 3 & 8 \\\\ 7 & 19 \\end{bmatrix}\\).",
+    "answer": "\\(\\begin{bmatrix} 2 & 5 \\\\ -1 & -2 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] Let A = [[2, 1], [5, 3]]. |A| = 1, so A⁻¹ = [[3, −1], [−5, 2]]. Multiplying both sides on the left by A⁻¹: X = A⁻¹B.",
-      "[1 mark] X = [[3, −1], [−5, 2]] [[3, 8], [7, 19]] = [[2, 5], [−1, −2]]."
+      "[1 mark] Let A = \\(\\begin{bmatrix} 2 & 1 \\\\ 5 & 3 \\end{bmatrix}\\). |A| = 1, so A⁻¹ = \\(\\begin{bmatrix} 3 & -1 \\\\ -5 & 2 \\end{bmatrix}\\). Multiplying both sides on the left by A⁻¹: X = A⁻¹B.",
+      "[1 mark] X = \\(\\begin{bmatrix} 3 & -1 \\\\ -5 & 2 \\end{bmatrix}\\) \\(\\begin{bmatrix} 3 & 8 \\\\ 7 & 19 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 2 & 5 \\\\ -1 & -2 \\end{bmatrix}\\)."
     ],
-    "finalAnswer": "[[2, 5], [−1, −2]]",
+    "finalAnswer": "\\(\\begin{bmatrix} 2 & 5 \\\\ -1 & -2 \\end{bmatrix}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-EXEMP-3-12",
@@ -370,12 +370,12 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
     "questionText": "A skew-symmetric matrix A of order 3 has a₁₂ = 2, a₁₃ = −1 and a₂₃ = 4. Write A and find the trace of A².",
-    "answer": "trace(A²) = -42",
+    "answer": "trace(A²) = −42",
     "solutionSteps": [
-      "[1 mark] Skew-symmetry gives zero diagonal and aⱼᵢ = −aᵢⱼ, so A = [[0, 2, −1], [−2, 0, 4], [1, −4, 0]].",
-      "[1 mark] The diagonal of A² has entries −(4 + 1) = −5, −(4 + 16) = −20 and −(1 + 16) = −17 (each is −Σ aᵢⱼ² of a row), so trace(A²) = -42."
+      "[1 mark] Skew-symmetry gives zero diagonal and \\(a_{ji}\\) = \\(-a_{ij}\\), so A = \\(\\begin{bmatrix} 0 & 2 & -1 \\\\ -2 & 0 & 4 \\\\ 1 & -4 & 0 \\end{bmatrix}\\).",
+      "[1 mark] The diagonal of A² has entries −(4 + 1) = −5, −(4 + 16) = −20 and −(1 + 16) = −17 (each is −Σ \\(a_{ij}^{2}\\) of a row), so trace(A²) = −42."
     ],
-    "finalAnswer": "trace(A²) = -42",
+    "finalAnswer": "trace(A²) = −42",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-3",
@@ -393,12 +393,12 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "If A = [[3, −4], [1, −1]], prove by the principle of mathematical induction that Aⁿ = [[1 + 2n, −4n], [n, 1 − 2n]] for every n ∈ N.",
+    "questionText": "If A = \\(\\begin{bmatrix} 3 & -4 \\\\ 1 & -1 \\end{bmatrix}\\), prove by the principle of mathematical induction that Aⁿ = \\(\\begin{bmatrix} 1 + 2n & -4n \\\\ n & 1 - 2n \\end{bmatrix}\\) for every n ∈ N.",
     "answer": "Proved by induction",
     "solutionSteps": [
-      "[1 mark] For n = 1: [[1 + 2, −4], [1, 1 − 2]] = [[3, −4], [1, −1]] = A, so the result holds.",
-      "[1 mark] Assume Aᵏ = [[1 + 2k, −4k], [k, 1 − 2k]] for some k ∈ N.",
-      "[1 mark] Aᵏ⁺¹ = AᵏA = [[3(1 + 2k) − 4k, −4(1 + 2k) + 4k], [3k + 1 − 2k, −4k − 1 + 2k]] = [[1 + 2(k + 1), −4(k + 1)], [k + 1, 1 − 2(k + 1)]]. So the result holds for k + 1 and hence for all n ∈ N."
+      "[1 mark] For n = 1: \\(\\begin{bmatrix} 1 + 2 & -4 \\\\ 1 & 1 - 2 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 3 & -4 \\\\ 1 & -1 \\end{bmatrix}\\) = A, so the result holds.",
+      "[1 mark] Assume \\(A^{k}\\) = \\(\\begin{bmatrix} 1 + 2k & -4k \\\\ k & 1 - 2k \\end{bmatrix}\\) for some k ∈ N.",
+      "[1 mark] \\(A^{k+1}\\) = \\(A^{k}A\\) = \\(\\begin{bmatrix} 3(1 + 2k) - 4k & -4(1 + 2k) + 4k \\\\ 3k + 1 - 2k & -4k - 1 + 2k \\end{bmatrix}\\) = \\(\\begin{bmatrix} 1 + 2(k + 1) & -4(k + 1) \\\\ k + 1 & 1 - 2(k + 1) \\end{bmatrix}\\). So the result holds for k + 1 and hence for all n ∈ N."
     ],
     "finalAnswer": "Proved by induction",
     "isCompetencyBased": false,
@@ -418,14 +418,14 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "If A = [[3, 1], [2, 4]], show that A² − 7A + 10I = O. Hence find A⁻¹ and A³.",
-    "answer": "A⁻¹ = [[2/5, −1/10], [−1/5, 3/10]]; A³ = [[47, 39], [78, 86]]",
+    "questionText": "If A = \\(\\begin{bmatrix} 3 & 1 \\\\ 2 & 4 \\end{bmatrix}\\), show that A² − 7A + 10I = O. Hence find A⁻¹ and A³.",
+    "answer": "A⁻¹ = \\(\\begin{bmatrix} \\frac{2}{5} & -\\frac{1}{10} \\\\ -\\frac{1}{5} & \\frac{3}{10} \\end{bmatrix}\\); A³ = \\(\\begin{bmatrix} 47 & 39 \\\\ 78 & 86 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] A² = [[11, 7], [14, 18]]; 7A = [[21, 7], [14, 28]]; so A² − 7A + 10I = [[11 − 21 + 10, 0], [0, 18 − 28 + 10]] = O.",
-      "[1 mark] Multiplying A² − 7A + 10I = O by A⁻¹ (A is invertible since |A| = 10 ≠ 0): A − 7I + 10A⁻¹ = O, so A⁻¹ = (7I − A)/10 = [[2/5, −1/10], [−1/5, 3/10]].",
-      "[1 mark] A³ = A·A² = A(7A − 10I) = 7A² − 10A = 7(7A − 10I) − 10A = 39A − 70I = [[47, 39], [78, 86]]."
+      "[1 mark] A² = \\(\\begin{bmatrix} 11 & 7 \\\\ 14 & 18 \\end{bmatrix}\\); 7A = \\(\\begin{bmatrix} 21 & 7 \\\\ 14 & 28 \\end{bmatrix}\\); so A² − 7A + 10I = \\(\\begin{bmatrix} 11 - 21 + 10 & 0 \\\\ 0 & 18 - 28 + 10 \\end{bmatrix}\\) = O.",
+      "[1 mark] Multiplying A² − 7A + 10I = O by A⁻¹ (A is invertible since |A| = 10 ≠ 0): A − 7I + 10A⁻¹ = O, so A⁻¹ = (7I − A)/10 = \\(\\begin{bmatrix} \\frac{2}{5} & -\\frac{1}{10} \\\\ -\\frac{1}{5} & \\frac{3}{10} \\end{bmatrix}\\).",
+      "[1 mark] A³ = A·A² = A(7A − 10I) = 7A² − 10A = 7(7A − 10I) − 10A = 39A − 70I = \\(\\begin{bmatrix} 47 & 39 \\\\ 78 & 86 \\end{bmatrix}\\)."
     ],
-    "finalAnswer": "A⁻¹ = [[2/5, −1/10], [−1/5, 3/10]]; A³ = [[47, 39], [78, 86]]",
+    "finalAnswer": "A⁻¹ = \\(\\begin{bmatrix} \\frac{2}{5} & -\\frac{1}{10} \\\\ -\\frac{1}{5} & \\frac{3}{10} \\end{bmatrix}\\); A³ = \\(\\begin{bmatrix} 47 & 39 \\\\ 78 & 86 \\end{bmatrix}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-EXEMP-3-40",
@@ -446,8 +446,8 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "questionText": "Three bakeries X, Y and Z in Pune sold the following numbers of samosas, vada pav and kachori in a week:\nX: 120, 80, 60; Y: 90, 100, 70; Z: 150, 60, 40.\nThe selling prices (₹ per piece) are 12, 8 and 15 and the cost prices (₹ per piece) are 7, 5 and 9 respectively. Using matrix multiplication, find the weekly profit of each bakery and the total profit of the three bakeries.",
     "answer": "X ₹1200, Y ₹1170, Z ₹1170; total ₹3540",
     "solutionSteps": [
-      "[1 mark] Selling-price minus cost-price column: [12 − 7, 8 − 5, 15 − 9]ᵀ = [5, 3, 6]ᵀ.",
-      "[1 mark] Profit matrix = [[120, 80, 60], [90, 100, 70], [150, 60, 40]] × [5, 3, 6]ᵀ = [1200, 1170, 1170]ᵀ.",
+      "[1 mark] Selling-price minus cost-price column: \\(\\begin{bmatrix} 12 - 7 \\\\ 8 - 5 \\\\ 15 - 9 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 5 \\\\ 3 \\\\ 6 \\end{bmatrix}\\).",
+      "[1 mark] Profit matrix = \\(\\begin{bmatrix} 120 & 80 & 60 \\\\ 90 & 100 & 70 \\\\ 150 & 60 & 40 \\end{bmatrix}\\) × \\(\\begin{bmatrix} 5 \\\\ 3 \\\\ 6 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 1200 \\\\ 1170 \\\\ 1170 \\end{bmatrix}\\).",
       "[1 mark] Profits: X ₹1200, Y ₹1170, Z ₹1170; total = ₹3540."
     ],
     "finalAnswer": "X ₹1200, Y ₹1170, Z ₹1170; total ₹3540",
@@ -468,14 +468,14 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Find the 2 × 2 matrices X and Y if X + 2Y = [[4, −1], [4, 5]] and 3X − Y = [[5, 4], [−2, 8]].",
-    "answer": "X = [[2, 1], [0, 3]], Y = [[1, −1], [2, 1]]",
+    "questionText": "Find the 2 × 2 matrices X and Y if X + 2Y = \\(\\begin{bmatrix} 4 & -1 \\\\ 4 & 5 \\end{bmatrix}\\) and 3X − Y = \\(\\begin{bmatrix} 5 & 4 \\\\ -2 & 8 \\end{bmatrix}\\).",
+    "answer": "X = \\(\\begin{bmatrix} 2 & 1 \\\\ 0 & 3 \\end{bmatrix}\\), Y = \\(\\begin{bmatrix} 1 & -1 \\\\ 2 & 1 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] Multiply the second equation by 2 and add it to the first: 7X = A + 2B, where A = [[4, −1], [4, 5]] and B = [[5, 4], [−2, 8]].",
-      "[1 mark] 7X = [[14, 7], [0, 21]], so X = [[2, 1], [0, 3]].",
-      "[1 mark] From the first equation 2Y = A − X = [[2, −2], [4, 2]], so Y = [[1, −1], [2, 1]]. (Check: 3X − Y = B.)"
+      "[1 mark] Multiply the second equation by 2 and add it to the first: 7X = A + 2B, where A = \\(\\begin{bmatrix} 4 & -1 \\\\ 4 & 5 \\end{bmatrix}\\) and B = \\(\\begin{bmatrix} 5 & 4 \\\\ -2 & 8 \\end{bmatrix}\\).",
+      "[1 mark] 7X = \\(\\begin{bmatrix} 14 & 7 \\\\ 0 & 21 \\end{bmatrix}\\), so X = \\(\\begin{bmatrix} 2 & 1 \\\\ 0 & 3 \\end{bmatrix}\\).",
+      "[1 mark] From the first equation 2Y = A − X = \\(\\begin{bmatrix} 2 & -2 \\\\ 4 & 2 \\end{bmatrix}\\), so Y = \\(\\begin{bmatrix} 1 & -1 \\\\ 2 & 1 \\end{bmatrix}\\). (Check: 3X − Y = B.)"
     ],
-    "finalAnswer": "X = [[2, 1], [0, 3]], Y = [[1, −1], [2, 1]]",
+    "finalAnswer": "X = \\(\\begin{bmatrix} 2 & 1 \\\\ 0 & 3 \\end{bmatrix}\\), Y = \\(\\begin{bmatrix} 1 & -1 \\\\ 2 & 1 \\end{bmatrix}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-EXEMP-3-19",
@@ -493,11 +493,11 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Express A = [[3, −1, 4], [5, 2, −2], [1, 0, 6]] as the sum of a symmetric matrix P and a skew-symmetric matrix Q. Also find the trace of P and the sum of all the entries of Q.",
+    "questionText": "Express A = \\(\\begin{bmatrix} 3 & -1 & 4 \\\\ 5 & 2 & -2 \\\\ 1 & 0 & 6 \\end{bmatrix}\\) as the sum of a symmetric matrix P and a skew-symmetric matrix Q. Also find the trace of P and the sum of all the entries of Q.",
     "answer": "trace P = 11; sum of entries of Q = 0",
     "solutionSteps": [
-      "[1 mark] P = (A + A′)/2 = [[3, 2, 5/2], [2, 2, −1], [5/2, −1, 6]], which is symmetric.",
-      "[1 mark] Q = (A − A′)/2 = [[0, −3, 3/2], [3, 0, −1], [−3/2, 1, 0]], which is skew-symmetric, and P + Q = A.",
+      "[1 mark] P = (A + A′)/2 = \\(\\begin{bmatrix} 3 & 2 & \\frac{5}{2} \\\\ 2 & 2 & -1 \\\\ \\frac{5}{2} & -1 & 6 \\end{bmatrix}\\), which is symmetric.",
+      "[1 mark] Q = (A − A′)/2 = \\(\\begin{bmatrix} 0 & -3 & \\frac{3}{2} \\\\ 3 & 0 & -1 \\\\ -\\frac{3}{2} & 1 & 0 \\end{bmatrix}\\), which is skew-symmetric, and P + Q = A.",
       "[1 mark] trace P = 11 (the same as trace A, since Q has zero diagonal), and the sum of all entries of a skew-symmetric matrix is 0."
     ],
     "finalAnswer": "trace P = 11; sum of entries of Q = 0",
@@ -518,12 +518,12 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Let A and B be symmetric matrices of the same order. Prove that AB is symmetric if and only if AB = BA. Verify with A = [[1, 2], [2, 3]] and B = [[0, 1], [1, 0]] that AB is not symmetric.",
+    "questionText": "Let A and B be symmetric matrices of the same order. Prove that AB is symmetric if and only if AB = BA. Verify with A = \\(\\begin{bmatrix} 1 & 2 \\\\ 2 & 3 \\end{bmatrix}\\) and B = \\(\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}\\) that AB is not symmetric.",
     "answer": "Proved; AB is not symmetric for the given A, B",
     "solutionSteps": [
       "[1 mark] (AB)′ = B′A′ = BA, because A and B are symmetric.",
       "[1 mark] AB is symmetric ⇔ (AB)′ = AB ⇔ BA = AB.",
-      "[1 mark] For the given matrices AB = [[2, 1], [3, 2]] and BA = [[2, 3], [1, 2]]; AB ≠ BA, so AB is not symmetric ([[2, 1], [3, 2]]′ ≠ AB)."
+      "[1 mark] For the given matrices AB = \\(\\begin{bmatrix} 2 & 1 \\\\ 3 & 2 \\end{bmatrix}\\) and BA = \\(\\begin{bmatrix} 2 & 3 \\\\ 1 & 2 \\end{bmatrix}\\); AB ≠ BA, so AB is not symmetric (\\(\\begin{bmatrix} 2 & 1 \\\\ 3 & 2 \\end{bmatrix}'\\) ≠ AB)."
     ],
     "finalAnswer": "Proved; AB is not symmetric for the given A, B",
     "isCompetencyBased": false,
@@ -543,14 +543,14 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "If A is a square matrix with A³ = O, prove that I − A is invertible with (I − A)⁻¹ = I + A + A². Use this to find (I − A)⁻¹ for A = [[0, 1, 2], [0, 0, 3], [0, 0, 0]].",
-    "answer": "(I − A)⁻¹ = [[1, 1, 5], [0, 1, 3], [0, 0, 1]]",
+    "questionText": "If A is a square matrix with A³ = O, prove that I − A is invertible with (I − A)⁻¹ = I + A + A². Use this to find (I − A)⁻¹ for A = \\(\\begin{bmatrix} 0 & 1 & 2 \\\\ 0 & 0 & 3 \\\\ 0 & 0 & 0 \\end{bmatrix}\\).",
+    "answer": "(I − A)⁻¹ = \\(\\begin{bmatrix} 1 & 1 & 5 \\\\ 0 & 1 & 3 \\\\ 0 & 0 & 1 \\end{bmatrix}\\)",
     "solutionSteps": [
       "[1 mark] (I − A)(I + A + A²) = I + A + A² − A − A² − A³ = I − A³ = I.",
       "[1 mark] Similarly (I + A + A²)(I − A) = I − A³ = I, so I + A + A² is the (unique) inverse of I − A.",
-      "[1 mark] For the given A, A² = [[0, 0, 3], [0, 0, 0], [0, 0, 0]] and A³ = O, so (I − A)⁻¹ = I + A + A² = [[1, 1, 5], [0, 1, 3], [0, 0, 1]]."
+      "[1 mark] For the given A, A² = \\(\\begin{bmatrix} 0 & 0 & 3 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix}\\) and A³ = O, so (I − A)⁻¹ = I + A + A² = \\(\\begin{bmatrix} 1 & 1 & 5 \\\\ 0 & 1 & 3 \\\\ 0 & 0 & 1 \\end{bmatrix}\\)."
     ],
-    "finalAnswer": "(I − A)⁻¹ = [[1, 1, 5], [0, 1, 3], [0, 0, 1]]",
+    "finalAnswer": "(I − A)⁻¹ = \\(\\begin{bmatrix} 1 & 1 & 5 \\\\ 0 & 1 & 3 \\\\ 0 & 0 & 1 \\end{bmatrix}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2022-23-10",
@@ -568,16 +568,16 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Let A = [[1, 2, 0], [0, 1, 3], [2, 0, 1]]. (i) Find A² and A³. (ii) Find real numbers p, q, r such that A³ + pA² + qA + rI = O. (iii) Hence, without using the adjoint, find A⁻¹.",
-    "answer": "p = -3, q = 3, r = -13; A⁻¹ = [[1/13, −2/13, 6/13], [6/13, 1/13, −3/13], [−2/13, 4/13, 1/13]]",
+    "questionText": "Let A = \\(\\begin{bmatrix} 1 & 2 & 0 \\\\ 0 & 1 & 3 \\\\ 2 & 0 & 1 \\end{bmatrix}\\). (i) Find A² and A³. (ii) Find real numbers p, q, r such that A³ + pA² + qA + rI = O. (iii) Hence, without using the adjoint, find A⁻¹.",
+    "answer": "p = −3, q = 3, r = −13; A⁻¹ = \\(\\begin{bmatrix} \\frac{1}{13} & -\\frac{2}{13} & \\frac{6}{13} \\\\ \\frac{6}{13} & \\frac{1}{13} & -\\frac{3}{13} \\\\ -\\frac{2}{13} & \\frac{4}{13} & \\frac{1}{13} \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] A² = [[1, 4, 6], [6, 1, 6], [4, 4, 1]].",
-      "[1 mark] A³ = A·A² = [[13, 6, 18], [18, 13, 9], [6, 12, 13]].",
-      "[1 mark] Equate entries of A³ + pA² + qA + rI = O: position (1, 3) gives 18 + 6p = 0, so p = -3; position (1, 2) gives 6 + 4p + 2q = 0, so q = 3; position (1, 1) gives 13 + p + q + r = 0, so r = -13. The other six entries then also vanish.",
+      "[1 mark] A² = \\(\\begin{bmatrix} 1 & 4 & 6 \\\\ 6 & 1 & 6 \\\\ 4 & 4 & 1 \\end{bmatrix}\\).",
+      "[1 mark] A³ = A·A² = \\(\\begin{bmatrix} 13 & 6 & 18 \\\\ 18 & 13 & 9 \\\\ 6 & 12 & 13 \\end{bmatrix}\\).",
+      "[1 mark] Equate entries of A³ + pA² + qA + rI = O: position (1, 3) gives 18 + 6p = 0, so p = −3; position (1, 2) gives 6 + 4p + 2q = 0, so q = 3; position (1, 1) gives 13 + p + q + r = 0, so r = −13. The other six entries then also vanish.",
       "[1 mark] Multiplying the relation by A⁻¹ (A is invertible, as r ≠ 0): A² − 3A + 3I − 13A⁻¹ = O, so A⁻¹ = (A² − 3A + 3I)/13.",
-      "[1 mark] A² − 3A + 3I = [[1, −2, 6], [6, 1, −3], [−2, 4, 1]], so A⁻¹ = (1/13)[[1, −2, 6], [6, 1, −3], [−2, 4, 1]]. Check: AA⁻¹ = I."
+      "[1 mark] A² − 3A + 3I = \\(\\begin{bmatrix} 1 & -2 & 6 \\\\ 6 & 1 & -3 \\\\ -2 & 4 & 1 \\end{bmatrix}\\), so A⁻¹ = (1/13)\\(\\begin{bmatrix} 1 & -2 & 6 \\\\ 6 & 1 & -3 \\\\ -2 & 4 & 1 \\end{bmatrix}\\). Check: AA⁻¹ = I."
     ],
-    "finalAnswer": "p = -3, q = 3, r = -13; A⁻¹ = [[1/13, −2/13, 6/13], [6/13, 1/13, −3/13], [−2/13, 4/13, 1/13]]",
+    "finalAnswer": "p = −3, q = 3, r = −13; A⁻¹ = \\(\\begin{bmatrix} \\frac{1}{13} & -\\frac{2}{13} & \\frac{6}{13} \\\\ \\frac{6}{13} & \\frac{1}{13} & -\\frac{3}{13} \\\\ -\\frac{2}{13} & \\frac{4}{13} & \\frac{1}{13} \\end{bmatrix}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-3-3.2-16",
@@ -595,14 +595,14 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Find all real x, y, z for which A = (1/3)[[1, 2, 2], [2, 1, −2], [x, y, z]] satisfies A′A = I. For each such A, state A⁻¹ without computing the adjoint.",
+    "questionText": "Find all real x, y, z for which A = (1/3)\\(\\begin{bmatrix} 1 & 2 & 2 \\\\ 2 & 1 & -2 \\\\ x & y & z \\end{bmatrix}\\) satisfies A′A = I. For each such A, state A⁻¹ without computing the adjoint.",
     "answer": "(x, y, z) = (2, −2, 1) or (−2, 2, −1); A⁻¹ = A′",
     "solutionSteps": [
       "[1 mark] A′A = I means A is invertible with A⁻¹ = A′, and also AA′ = I, so the rows of 3A, namely (1, 2, 2), (2, 1, −2) and (x, y, z), are mutually perpendicular and each has squared length 9.",
       "[1 mark] Row 3 against row 1: x + 2y + 2z = 0. Row 3 against row 2: 2x + y − 2z = 0.",
       "[1 mark] Adding: 3x + 3y = 0, so y = −x; then x − 2x + 2z = 0 gives z = x/2.",
       "[1 mark] x² + y² + z² = 9 gives x² + x² + x²/4 = 9, so 9x²/4 = 9 and x = ±2. Hence (x, y, z) = (2, −2, 1) or (−2, 2, −1).",
-      "[1 mark] Therefore A⁻¹ = A′ = (1/3)[[1, 2, 2], [2, 1, −2], [2, −2, 1]]′ = (1/3)[[1, 2, 2], [2, 1, −2], [2, −2, 1]] for the first value, and (1/3)[[1, 2, −2], [2, 1, 2], [2, −2, −1]] for the second."
+      "[1 mark] Therefore A⁻¹ = A′ = (1/3)\\(\\begin{bmatrix} 1 & 2 & 2 \\\\ 2 & 1 & -2 \\\\ 2 & -2 & 1 \\end{bmatrix}'\\) = (1/3)\\(\\begin{bmatrix} 1 & 2 & 2 \\\\ 2 & 1 & -2 \\\\ 2 & -2 & 1 \\end{bmatrix}\\) for the first value, and (1/3)\\(\\begin{bmatrix} 1 & 2 & -2 \\\\ 2 & 1 & 2 \\\\ 2 & -2 & -1 \\end{bmatrix}\\) for the second."
     ],
     "finalAnswer": "(x, y, z) = (2, −2, 1) or (−2, 2, −1); A⁻¹ = A′",
     "isCompetencyBased": false,
@@ -622,16 +622,16 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "If A = [[0, 2, 1], [0, 0, 3], [0, 0, 0]], find A² and A³ and hence evaluate (I + A)¹⁰ in a closed form without multiplying ten times.",
-    "answer": "[[1, 20, 280], [0, 1, 30], [0, 0, 1]]",
+    "questionText": "If A = \\(\\begin{bmatrix} 0 & 2 & 1 \\\\ 0 & 0 & 3 \\\\ 0 & 0 & 0 \\end{bmatrix}\\), find A² and A³ and hence evaluate (I + A)¹⁰ in a closed form without multiplying ten times.",
+    "answer": "\\(\\begin{bmatrix} 1 & 20 & 280 \\\\ 0 & 1 & 30 \\\\ 0 & 0 & 1 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] A² = [[0, 0, 6], [0, 0, 0], [0, 0, 0]].",
-      "[1 mark] A³ = A·A²: the only non-zero entry of A² is 6 in position (1, 3), and the entry (i, 3) of A·A² is aᵢ₁ × 6 = 0 because the first column of A is zero. So A³ = O.",
+      "[1 mark] A² = \\(\\begin{bmatrix} 0 & 0 & 6 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix}\\).",
+      "[1 mark] A³ = A·A²: the only non-zero entry of A² is 6 in position (1, 3), and the entry (i, 3) of A·A² is \\(a_{i1}\\) × 6 = 0 because the first column of A is zero. So A³ = O.",
       "[1 mark] I and A commute, so the binomial theorem applies: (I + A)¹⁰ = I + 10A + 45A² + 120A³ + … .",
       "[1 mark] Every term from A³ onward is O, so (I + A)¹⁰ = I + 10A + 45A².",
-      "[1 mark] 10A = [[0, 20, 10], [0, 0, 30], [0, 0, 0]] and 45A² = [[0, 0, 270], [0, 0, 0], [0, 0, 0]], so (I + A)¹⁰ = [[1, 20, 280], [0, 1, 30], [0, 0, 1]]."
+      "[1 mark] 10A = \\(\\begin{bmatrix} 0 & 20 & 10 \\\\ 0 & 0 & 30 \\\\ 0 & 0 & 0 \\end{bmatrix}\\) and 45A² = \\(\\begin{bmatrix} 0 & 0 & 270 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix}\\), so (I + A)¹⁰ = \\(\\begin{bmatrix} 1 & 20 & 280 \\\\ 0 & 1 & 30 \\\\ 0 & 0 & 1 \\end{bmatrix}\\)."
     ],
-    "finalAnswer": "[[1, 20, 280], [0, 1, 30], [0, 0, 1]]",
+    "finalAnswer": "\\(\\begin{bmatrix} 1 & 20 & 280 \\\\ 0 & 1 & 30 \\\\ 0 & 0 & 1 \\end{bmatrix}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-EXEMP-3-36",
@@ -649,16 +649,16 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Let P = [[2, 1, 0], [1, 0, 3]] and Q = [[1, 2], [0, 1], [3, −1]]. (i) Find PQ and QP and state their orders. (ii) Show that trace(PQ) = trace(QP). (iii) Find (PQ)².",
-    "answer": "PQ = [[2, 5], [10, −1]], QP = [[4, 1, 6], [1, 0, 3], [5, 3, −3]]; (PQ)² = [[54, 5], [10, 51]]",
+    "questionText": "Let P = \\(\\begin{bmatrix} 2 & 1 & 0 \\\\ 1 & 0 & 3 \\end{bmatrix}\\) and Q = \\(\\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\\\ 3 & -1 \\end{bmatrix}\\). (i) Find PQ and QP and state their orders. (ii) Show that trace(PQ) = trace(QP). (iii) Find (PQ)².",
+    "answer": "PQ = \\(\\begin{bmatrix} 2 & 5 \\\\ 10 & -1 \\end{bmatrix}\\), QP = \\(\\begin{bmatrix} 4 & 1 & 6 \\\\ 1 & 0 & 3 \\\\ 5 & 3 & -3 \\end{bmatrix}\\); (PQ)² = \\(\\begin{bmatrix} 54 & 5 \\\\ 10 & 51 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] (i) PQ has order 2 × 2: PQ = [[2, 5], [10, −1]].",
-      "[1 mark] QP has order 3 × 3: QP = [[4, 1, 6], [1, 0, 3], [5, 3, −3]].",
+      "[1 mark] (i) PQ has order 2 × 2: PQ = \\(\\begin{bmatrix} 2 & 5 \\\\ 10 & -1 \\end{bmatrix}\\).",
+      "[1 mark] QP has order 3 × 3: QP = \\(\\begin{bmatrix} 4 & 1 & 6 \\\\ 1 & 0 & 3 \\\\ 5 & 3 & -3 \\end{bmatrix}\\).",
       "[1 mark] The two products are of different orders, so PQ ≠ QP and the question of equality does not even arise.",
       "[1 mark] (ii) trace(PQ) = 2 + -1 = 1; trace(QP) = 4 + 0 + -3 = 1. They are equal.",
-      "[1 mark] (iii) (PQ)² = [[2, 5], [10, −1]]² = [[54, 5], [10, 51]]."
+      "[1 mark] (iii) (PQ)² = \\(\\begin{bmatrix} 2 & 5 \\\\ 10 & -1 \\end{bmatrix}^{2}\\) = \\(\\begin{bmatrix} 54 & 5 \\\\ 10 & 51 \\end{bmatrix}\\)."
     ],
-    "finalAnswer": "PQ = [[2, 5], [10, −1]], QP = [[4, 1, 6], [1, 0, 3], [5, 3, −3]]; (PQ)² = [[54, 5], [10, 51]]",
+    "finalAnswer": "PQ = \\(\\begin{bmatrix} 2 & 5 \\\\ 10 & -1 \\end{bmatrix}\\), QP = \\(\\begin{bmatrix} 4 & 1 & 6 \\\\ 1 & 0 & 3 \\\\ 5 & 3 & -3 \\end{bmatrix}\\); (PQ)² = \\(\\begin{bmatrix} 54 & 5 \\\\ 10 & 51 \\end{bmatrix}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2026-27-26",
@@ -676,16 +676,16 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Let A be a square matrix with A² = A. (i) Show that (I − A)² = I − A. (ii) Show that I + A is invertible and (I + A)⁻¹ = I − A/2. (iii) Verify that A = [[2, −2, −4], [−1, 3, 4], [1, −2, −3]] satisfies A² = A and use (ii) to write down (I + A)⁻¹.",
-    "answer": "(I + A)⁻¹ = [[0, 1, 2], [1/2, −1/2, −2], [−1/2, 1, 5/2]]",
+    "questionText": "Let A be a square matrix with A² = A. (i) Show that (I − A)² = I − A. (ii) Show that I + A is invertible and (I + A)⁻¹ = I − A/2. (iii) Verify that A = \\(\\begin{bmatrix} 2 & -2 & -4 \\\\ -1 & 3 & 4 \\\\ 1 & -2 & -3 \\end{bmatrix}\\) satisfies A² = A and use (ii) to write down (I + A)⁻¹.",
+    "answer": "(I + A)⁻¹ = \\(\\begin{bmatrix} 0 & 1 & 2 \\\\ \\frac{1}{2} & -\\frac{1}{2} & -2 \\\\ -\\frac{1}{2} & 1 & \\frac{5}{2} \\end{bmatrix}\\)",
     "solutionSteps": [
       "[1 mark] (i) (I − A)² = I − 2A + A² = I − 2A + A = I − A.",
       "[1 mark] (ii) (I + A)(I − A/2) = I − A/2 + A − A²/2 = I + A/2 − A/2 = I.",
       "[1 mark] Also (I − A/2)(I + A) = I + A − A/2 − A²/2 = I, so I − A/2 is the inverse of I + A.",
-      "[1 mark] (iii) A² = [[2, −2, −4], [−1, 3, 4], [1, −2, −3]]² = [[2, −2, −4], [−1, 3, 4], [1, −2, −3]] = A (row-by-column products give back each entry of A).",
-      "[1 mark] (I + A)⁻¹ = I − A/2 = [[0, 1, 2], [1/2, −1/2, −2], [−1/2, 1, 5/2]]."
+      "[1 mark] (iii) A² = \\(\\begin{bmatrix} 2 & -2 & -4 \\\\ -1 & 3 & 4 \\\\ 1 & -2 & -3 \\end{bmatrix}^{2}\\) = \\(\\begin{bmatrix} 2 & -2 & -4 \\\\ -1 & 3 & 4 \\\\ 1 & -2 & -3 \\end{bmatrix}\\) = A (row-by-column products give back each entry of A).",
+      "[1 mark] (I + A)⁻¹ = I − A/2 = \\(\\begin{bmatrix} 0 & 1 & 2 \\\\ \\frac{1}{2} & -\\frac{1}{2} & -2 \\\\ -\\frac{1}{2} & 1 & \\frac{5}{2} \\end{bmatrix}\\)."
     ],
-    "finalAnswer": "(I + A)⁻¹ = [[0, 1, 2], [1/2, −1/2, −2], [−1/2, 1, 5/2]]",
+    "finalAnswer": "(I + A)⁻¹ = \\(\\begin{bmatrix} 0 & 1 & 2 \\\\ \\frac{1}{2} & -\\frac{1}{2} & -2 \\\\ -\\frac{1}{2} & 1 & \\frac{5}{2} \\end{bmatrix}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2021-22-T1-35",
@@ -703,16 +703,16 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Let B = [[1, 1], [0, 1]]. (i) Find all 2 × 2 real matrices A for which AB = BA. (ii) Among them find those for which A² = [[9, 12], [0, 9]].",
-    "answer": "(i) A = [[a, b], [0, a]]  (ii) [[3, 2], [0, 3]] or [[−3, −2], [0, −3]]",
+    "questionText": "Let B = \\(\\begin{bmatrix} 1 & 1 \\\\ 0 & 1 \\end{bmatrix}\\). (i) Find all 2 × 2 real matrices A for which AB = BA. (ii) Among them find those for which A² = \\(\\begin{bmatrix} 9 & 12 \\\\ 0 & 9 \\end{bmatrix}\\).",
+    "answer": "(i) A = \\(\\begin{bmatrix} a & b \\\\ 0 & a \\end{bmatrix}\\)  (ii) \\(\\begin{bmatrix} 3 & 2 \\\\ 0 & 3 \\end{bmatrix}\\) or \\(\\begin{bmatrix} -3 & -2 \\\\ 0 & -3 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] (i) Let A = [[p, q], [r, s]]. AB = [[p, p + q], [r, r + s]] and BA = [[p + r, q + s], [r, s]].",
+      "[1 mark] (i) Let A = \\(\\begin{bmatrix} p & q \\\\ r & s \\end{bmatrix}\\). AB = \\(\\begin{bmatrix} p & p + q \\\\ r & r + s \\end{bmatrix}\\) and BA = \\(\\begin{bmatrix} p + r & q + s \\\\ r & s \\end{bmatrix}\\).",
       "[1 mark] Equating the (1, 1) entries: p = p + r, so r = 0.",
-      "[1 mark] Equating the (1, 2) entries: p + q = q + s, so p = s. Thus A = [[a, b], [0, a]] with a, b arbitrary (the other entries then agree).",
-      "[1 mark] (ii) A² = [[a², 2ab], [0, a²]]. Equating with [[9, 12], [0, 9]]: a² = 9 and 2ab = 12.",
-      "[1 mark] a = 3 gives b = 2 and a = −3 gives b = −2. So A = [[3, 2], [0, 3]] or A = [[−3, −2], [0, −3]]."
+      "[1 mark] Equating the (1, 2) entries: p + q = q + s, so p = s. Thus A = \\(\\begin{bmatrix} a & b \\\\ 0 & a \\end{bmatrix}\\) with a, b arbitrary (the other entries then agree).",
+      "[1 mark] (ii) A² = \\(\\begin{bmatrix} a^{2} & 2ab \\\\ 0 & a^{2} \\end{bmatrix}\\). Equating with \\(\\begin{bmatrix} 9 & 12 \\\\ 0 & 9 \\end{bmatrix}\\): a² = 9 and 2ab = 12.",
+      "[1 mark] a = 3 gives b = 2 and a = −3 gives b = −2. So A = \\(\\begin{bmatrix} 3 & 2 \\\\ 0 & 3 \\end{bmatrix}\\) or A = \\(\\begin{bmatrix} -3 & -2 \\\\ 0 & -3 \\end{bmatrix}\\)."
     ],
-    "finalAnswer": "(i) A = [[a, b], [0, a]]  (ii) [[3, 2], [0, 3]] or [[−3, −2], [0, −3]]",
+    "finalAnswer": "(i) A = \\(\\begin{bmatrix} a & b \\\\ 0 & a \\end{bmatrix}\\)  (ii) \\(\\begin{bmatrix} 3 & 2 \\\\ 0 & 3 \\end{bmatrix}\\) or \\(\\begin{bmatrix} -3 & -2 \\\\ 0 & -3 \\end{bmatrix}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-EXEMP-3-9",
@@ -730,15 +730,15 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "A fruit trader in Nashik sends grapes, pomegranates and onions (in quintals) to three markets. The quantities are the rows of Q = [[20, 15, 40], [10, 25, 30], [15, 10, 50]], the rows corresponding to Mumbai, Pune and Nagpur and the columns to grapes, pomegranates and onions. The selling prices per quintal are given by P = [4000, 6000, 1500]ᵀ and the cost prices per quintal by C = [3200, 4800, 1200]ᵀ (in ₹).\n(i) Find the total revenue from each market as a matrix product.\n(ii) Find the profit from each market and the total profit.\n(iii) If the selling price of pomegranates rises by ₹500 per quintal, find the increase in the total profit.",
-    "answer": "(i) [230000, 235000, 195000]ᵀ  (ii) [46000, 47000, 39000]ᵀ, total ₹132000  (iii) ₹25,000",
+    "questionText": "A fruit trader in Nashik sends grapes, pomegranates and onions (in quintals) to three markets. The quantities are the rows of Q = \\(\\begin{bmatrix} 20 & 15 & 40 \\\\ 10 & 25 & 30 \\\\ 15 & 10 & 50 \\end{bmatrix}\\), the rows corresponding to Mumbai, Pune and Nagpur and the columns to grapes, pomegranates and onions. The selling prices per quintal are given by P = \\(\\begin{bmatrix} 4000 \\\\ 6000 \\\\ 1500 \\end{bmatrix}\\) and the cost prices per quintal by C = \\(\\begin{bmatrix} 3200 \\\\ 4800 \\\\ 1200 \\end{bmatrix}\\) (in ₹).\n(i) Find the total revenue from each market as a matrix product.\n(ii) Find the profit from each market and the total profit.\n(iii) If the selling price of pomegranates rises by ₹500 per quintal, find the increase in the total profit.",
+    "answer": "(i) \\(\\begin{bmatrix} 230000 \\\\ 235000 \\\\ 195000 \\end{bmatrix}\\)  (ii) \\(\\begin{bmatrix} 46000 \\\\ 47000 \\\\ 39000 \\end{bmatrix}\\), total ₹132000  (iii) ₹25,000",
     "solutionSteps": [
-      "[1 mark] (i) Revenue = QP = [[20, 15, 40], [10, 25, 30], [15, 10, 50]] [4000, 6000, 1500]ᵀ = [230000, 235000, 195000]ᵀ (₹).",
-      "[1 mark] (ii) Cost = QC = [184000, 188000, 156000]ᵀ, so profit = QP − QC = Q(P − C) = [46000, 47000, 39000]ᵀ for Mumbai, Pune and Nagpur.",
+      "[1 mark] (i) Revenue = QP = \\(\\begin{bmatrix} 20 & 15 & 40 \\\\ 10 & 25 & 30 \\\\ 15 & 10 & 50 \\end{bmatrix}\\) \\(\\begin{bmatrix} 4000 \\\\ 6000 \\\\ 1500 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 230000 \\\\ 235000 \\\\ 195000 \\end{bmatrix}\\) (₹).",
+      "[1 mark] (ii) Cost = QC = \\(\\begin{bmatrix} 184000 \\\\ 188000 \\\\ 156000 \\end{bmatrix}\\), so profit = QP − QC = Q(P − C) = \\(\\begin{bmatrix} 46000 \\\\ 47000 \\\\ 39000 \\end{bmatrix}\\) for Mumbai, Pune and Nagpur.",
       "[1 mark] Total profit = 46000 + 47000 + 39000 = ₹132000.",
       "[1 mark] (iii) Only the pomegranate column of Q changes the revenue: 15 + 25 + 10 = 50 quintals in all, so the profit rises by 50 × 500 = ₹25,000."
     ],
-    "finalAnswer": "(i) [230000, 235000, 195000]ᵀ  (ii) [46000, 47000, 39000]ᵀ, total ₹132000  (iii) ₹25,000",
+    "finalAnswer": "(i) \\(\\begin{bmatrix} 230000 \\\\ 235000 \\\\ 195000 \\end{bmatrix}\\)  (ii) \\(\\begin{bmatrix} 46000 \\\\ 47000 \\\\ 39000 \\end{bmatrix}\\), total ₹132000  (iii) ₹25,000",
     "isCompetencyBased": true,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-3-M-7a",
@@ -756,15 +756,15 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "A coaching centre in Kota sends messages by a matrix code. A word is split into pairs of letters, each letter is replaced by its position in the alphabet (A = 1, B = 2, …, Z = 26), and every pair [u, v]ᵀ is multiplied on the left by the key matrix A = [[2, 1], [3, 2]] before sending.\n(i) Encode the pair G, O.\n(ii) Show that B = [[2, −1], [−3, 2]] is the inverse of A.\n(iii) A message arrives as the two coded pairs [23, 42]ᵀ and [33, 59]ᵀ. Decode the 4-letter word.",
-    "answer": "(i) [29, 51]ᵀ  (iii) DOGS",
+    "questionText": "A coaching centre in Kota sends messages by a matrix code. A word is split into pairs of letters, each letter is replaced by its position in the alphabet (A = 1, B = 2, …, Z = 26), and every pair \\(\\begin{bmatrix} u \\\\ v \\end{bmatrix}\\) is multiplied on the left by the key matrix A = \\(\\begin{bmatrix} 2 & 1 \\\\ 3 & 2 \\end{bmatrix}\\) before sending.\n(i) Encode the pair G, O.\n(ii) Show that B = \\(\\begin{bmatrix} 2 & -1 \\\\ -3 & 2 \\end{bmatrix}\\) is the inverse of A.\n(iii) A message arrives as the two coded pairs \\(\\begin{bmatrix} 23 \\\\ 42 \\end{bmatrix}\\) and \\(\\begin{bmatrix} 33 \\\\ 59 \\end{bmatrix}\\). Decode the 4-letter word.",
+    "answer": "(i) \\(\\begin{bmatrix} 29 \\\\ 51 \\end{bmatrix}\\)  (iii) DOGS",
     "solutionSteps": [
-      "[1 mark] (i) G = 7, O = 15: A[7, 15]ᵀ = [2·7 + 15, 3·7 + 2·15]ᵀ = [29, 51]ᵀ.",
-      "[1 mark] (ii) AB = [[4 − 3, −2 + 2], [6 − 6, −3 + 4]] = I and BA = [[4 − 3, 2 − 2], [−6 + 6, −3 + 4]] = I, so B = A⁻¹ (the inverse is unique).",
-      "[1 mark] (iii) Decoding uses the original pair = A⁻¹ × coded pair: B[23, 42]ᵀ = [46 − 42, −69 + 84]ᵀ = [4, 15]ᵀ, i.e. D, O.",
-      "[1 mark] B[33, 59]ᵀ = [66 − 59, −99 + 118]ᵀ = [7, 19]ᵀ, i.e. G, S. The word is DOGS."
+      "[1 mark] (i) G = 7, O = 15: \\(A\\begin{bmatrix} 7 \\\\ 15 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 2\\cdot 7 + 15 \\\\ 3\\cdot 7 + 2\\cdot 15 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 29 \\\\ 51 \\end{bmatrix}\\).",
+      "[1 mark] (ii) AB = \\(\\begin{bmatrix} 4 - 3 & -2 + 2 \\\\ 6 - 6 & -3 + 4 \\end{bmatrix}\\) = I and BA = \\(\\begin{bmatrix} 4 - 3 & 2 - 2 \\\\ -6 + 6 & -3 + 4 \\end{bmatrix}\\) = I, so B = A⁻¹ (the inverse is unique).",
+      "[1 mark] (iii) Decoding uses the original pair = A⁻¹ × coded pair: \\(B\\begin{bmatrix} 23 \\\\ 42 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 46 - 42 \\\\ -69 + 84 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 4 \\\\ 15 \\end{bmatrix}\\), i.e. D, O.",
+      "[1 mark] \\(B\\begin{bmatrix} 33 \\\\ 59 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 66 - 59 \\\\ -99 + 118 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 7 \\\\ 19 \\end{bmatrix}\\), i.e. G, S. The word is DOGS."
     ],
-    "finalAnswer": "(i) [29, 51]ᵀ  (iii) DOGS",
+    "finalAnswer": "(i) \\(\\begin{bmatrix} 29 \\\\ 51 \\end{bmatrix}\\)  (iii) DOGS",
     "isCompetencyBased": true,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-3-M-8",
@@ -782,11 +782,11 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Four cities, 1 = Delhi, 2 = Jaipur, 3 = Agra and 4 = Gwalior, are linked by one-way direct train services. Let A = [aᵢⱼ] be the 4 × 4 matrix with aᵢⱼ = 1 if there is a direct service from city i to city j and aᵢⱼ = 0 otherwise: A = [[0, 1, 1, 0], [0, 0, 1, 1], [1, 0, 0, 1], [0, 1, 0, 0]].\n(i) How many direct services are there in all?\n(ii) The entry in row i and column j of A² gives the number of journeys from i to j with exactly one change of train. Find A², and the number of such journeys from Delhi to Gwalior.\n(iii) Find the total number of one-change journeys among all pairs of cities, and the number of one-change journeys that return to the starting city.",
+    "questionText": "Four cities, 1 = Delhi, 2 = Jaipur, 3 = Agra and 4 = Gwalior, are linked by one-way direct train services. Let A = [\\(a_{ij}\\)] be the 4 × 4 matrix with \\(a_{ij}\\) = 1 if there is a direct service from city i to city j and \\(a_{ij}\\) = 0 otherwise: A = \\(\\begin{bmatrix} 0 & 1 & 1 & 0 \\\\ 0 & 0 & 1 & 1 \\\\ 1 & 0 & 0 & 1 \\\\ 0 & 1 & 0 & 0 \\end{bmatrix}\\).\n(i) How many direct services are there in all?\n(ii) The entry in row i and column j of A² gives the number of journeys from i to j with exactly one change of train. Find A², and the number of such journeys from Delhi to Gwalior.\n(iii) Find the total number of one-change journeys among all pairs of cities, and the number of one-change journeys that return to the starting city.",
     "answer": "(i) 7  (ii) 2  (iii) 12 and 4",
     "solutionSteps": [
       "[1 mark] (i) The number of direct services is the sum of all entries of A = 7.",
-      "[1 mark] (ii) A² = [[1, 0, 1, 2], [1, 1, 0, 1], [0, 2, 1, 0], [0, 0, 1, 1]].",
+      "[1 mark] (ii) A² = \\(\\begin{bmatrix} 1 & 0 & 1 & 2 \\\\ 1 & 1 & 0 & 1 \\\\ 0 & 2 & 1 & 0 \\\\ 0 & 0 & 1 & 1 \\end{bmatrix}\\).",
       "[1 mark] The entry in row 1, column 4 of A² is 2, so there are 2 one-change journeys from Delhi to Gwalior (via Jaipur or via Agra, each giving a path).",
       "[1 mark] (iii) The sum of all entries of A² is 12, and the number of journeys returning to the start is the trace of A² = 4."
     ],
