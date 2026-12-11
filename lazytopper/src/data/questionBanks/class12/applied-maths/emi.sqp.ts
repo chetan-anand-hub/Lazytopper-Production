@@ -69,9 +69,9 @@ export const C12A_EMI_SQP: CanonicalQuestion[] = [
     difficulty: "Medium",
     bloomSkill: "Applying",
     questionText: "EQUATED MONTHLY INSTALMENTS (EMI): Each instalment can be considered as consisting of two parts: (i) Interest on the outstanding loan (ii) Repayment of part of the loan. Methods of calculation of EMI or Instalment: 1. Flat Rate Method 2. Reducing-balance method or Amortization of Loan. Rajesh purchased a house from a company for ₹ 2500000 and made a down payment of ₹ 500000. He repays the balance in 25 years by monthly instalments at the rate of 9% per annum compounded monthly. (Given \\((1.0075)^{-300}\\) = 0.1062) Based on the above information, answer the following questions: (i) Find the number of payments and find the rate of interest per month. (ii)(a) What are the monthly payments of instalments using reducing balance method? (iii) What is the total interest payment made in the process applied to calculate EMI in the above part 37(ii)?",
-    answer: "(i) 300; 0.0075 (ii) ≈ ₹ 16,782.27 (iii) ≈ ₹ 30,34,681",
-    solutionSteps: ["[0.5 mark] (i) Number of payments = 25 × 12 = 300;", "[0.5 mark] rate of interest per month = 9/1200 = 0.0075.", "[0.5 mark] (ii)(a) P = 2500000 − 500000 = ₹ 20,00,000.", "[1 mark] EMI = Pi/(1 − (1 + i)⁻ⁿ) = 2000000 × 0.0075/(1 − 0.1062)", "[0.5 mark] = 15000/0.8938 ≈ ₹ 16,782.27.", "[0.5 mark] (iii) Total interest = 300 × 16782.27 − 2000000", "[0.5 mark] ≈ ₹ 30,34,681."],
-    finalAnswer: "(i) 300; 0.0075 (ii) ≈ ₹ 16,782.27 (iii) ≈ ₹ 30,34,681",
+    answer: "(i) 300; 0.0075 (ii) ≈ ₹ 16,782.28 (iii) ≈ ₹ 30,34,684",
+    solutionSteps: ["[0.5 mark] (i) Number of payments = 25 × 12 = 300;", "[0.5 mark] rate of interest per month = 9/1200 = 0.0075.", "[0.5 mark] (ii)(a) P = 2500000 − 500000 = ₹ 20,00,000.", "[1 mark] EMI = Pi/(1 − (1 + i)⁻ⁿ) = 2000000 × 0.0075/(1 − 0.1062)", "[0.5 mark] = 15000/0.8938 ≈ ₹ 16,782.28.", "[0.5 mark] (iii) Total interest = 300 × 16782.28 − 2000000", "[0.5 mark] ≈ ₹ 30,34,684."],
+    finalAnswer: "(i) 300; 0.0075 (ii) ≈ ₹ 16,782.28 (iii) ≈ ₹ 30,34,684",
     isCompetencyBased: true,
   },
   {

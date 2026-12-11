@@ -154,7 +154,7 @@ export const C12A_TIME_SERIES_PYQ: CanonicalQuestion[] = [
     bloomSkill: "Applying",
     questionText: "The following data shows the percentage of rural, urban and sub-urban Indians who have high speed internet connection at home. Year : 2016, 2017, 2018, 2019, 2020; Rural : 3, 6, 9, 16, 24; Urban : 9, 18, 21, 29, 38; Sub-urban : 9, 17, 23, 29, 40. Based on the above information, answer the following questions : (a) Derive straight-line trend by the method of least squares for the rural students. (b) What is the forecast for the year 2021 for urban group using trend equation ? (c) What is the forecast for the year 2021 for rural group using trend equation ?",
     answer: "(a) Y = 11·6 + 5·2X (origin 2018) (b) 43·7% (c) 27·2%",
-    solutionSteps: ["[1 mark] (a) Rural, X = year − 2018 (−2 to 2): ΣY = 58, ΣX = 0, ΣX² = 10, ΣXY = 52.", "[1 mark] a = ΣY/n = 11·6, b = ΣXY/ΣX² = 5·2, so Y = 11·6 + 5·2X.", "[1 mark] (b) Urban: X = year − 2018, ΣY = 115, ΣXY = 69, ΣX² = 10: Y = 23 + 6·9X; for 2021 (X = 3) the forecast is 43·7%.", "[1 mark] (c) Rural: ΣY = 58, ΣXY = 52: Y = 11·6 + 5·2X; for 2021 the forecast is 27·2%."],
+    solutionSteps: ["[1 mark] (a) Rural, X = year − 2018 (−2 to 2): ΣY = 58, ΣX = 0, ΣX² = 10, ΣXY = 52.", "[1 mark] a = ΣY/n = 11·6, b = ΣXY/ΣX² = 5·2, so Y = 11·6 + 5·2X.", "[1 mark] (b) Urban: X = year − 2018, ΣY = 115, ΣXY = 69, ΣX² = 10: Y = 23 + 6·9X; for 2021 (X = 3) the forecast is 43·7%.", "[1 mark] (c) Rural: ΣY = 58, ΣXY = 52: Y = 11·6 + 5·2X; for 2021 the forecast is 27·2%. Note: 'rural students' in part (a) means the rural group of the table."],
     finalAnswer: "(a) Y = 11·6 + 5·2X (origin 2018) (b) 43·7% (c) 27·2%",
     isCompetencyBased: true,
     pyqYear: "2023",

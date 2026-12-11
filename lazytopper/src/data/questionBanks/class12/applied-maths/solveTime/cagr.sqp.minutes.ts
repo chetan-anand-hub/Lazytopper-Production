@@ -6,7 +6,6 @@
 export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
   "C12A-SQP-2021-22-Term2-10": 5,
   "C12A-SQP-2022-23-14": 1,
-  "C12A-SQP-2023-24-13": 1,
   "C12A-SQP-2024-25-29": 5,
   "C12A-SQP-2025-26-23": 3,
   "C12A-SQP-2026-27-28A": 5,

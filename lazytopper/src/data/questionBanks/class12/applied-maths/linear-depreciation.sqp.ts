@@ -53,7 +53,7 @@ export const C12A_LINEAR_DEPRECIATION_SQP: CanonicalQuestion[] = [
     format: "MCQ",
     difficulty: "Medium",
     bloomSkill: "Applying",
-    questionText: "The original cost of a machine is ₹1200000 and the scarp value of the machine after a useful life of 3 years is ₹300000, then the book value of the machine at the end 2 years is",
+    questionText: "The original cost of a machine is ₹1200000 and the scrap value of the machine after a useful life of 3 years is ₹300000, then the book value of the machine at the end 2 years is",
     options: ["₹ 100000", "₹ 250000", "₹ 600000", "₹ 800000"],
     answer: "₹ 600000",
     solutionSteps: ["[1 mark] Annual depreciation = (1200000 − 300000)/3 = ₹ 300000; book value after 2 years = 1200000 − 600000 = ₹ 600000. Correct option: (c)."],

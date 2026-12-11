@@ -1,7 +1,7 @@
 # Excluded official questions (C12-AMATH-OFFICIAL-1)
 
 Official 241 questions tagged in `pyq_tags.json` that are NOT rows, with the reason. Rulings A1–A13 are
-the owner rulings of 2026-12-11 (`OWNER_RULINGS_2026-12-11.md`). OUT = outside the 2026-27 syllabus.
+the owner rulings of 2026-12-11 (`OWNER_RULINGS_2026-12-11.md`); SQP 2023-24 Q34A was ruled IN by the coordinator on 2026-12-11 and is a row. OUT = outside the 2026-27 syllabus.
 
 | Id | Topic | Reason |
 |---|---|---|
@@ -72,8 +72,8 @@ the owner rulings of 2026-12-11 (`OWNER_RULINGS_2026-12-11.md`). OUT = outside t
 | C12A-SQP-2022-23-20 | nominal, inflation and effective rate | OUT: nominal/effective/real rates (Class XI 2026-27) |
 | C12A-SQP-2022-23-25 | nominal rate of return on a fund | OUT: rate of return not in 2026-27 XII |
 | C12A-SQP-2023-24-12 | effective rate for 6% semi-annual | OUT: effective rate (Class XI 2026-27) |
+| C12A-SQP-2023-24-13 | CAGR from ₹ 20000 to ₹ 32000 in 5 years | Defective item: options (b) 9.8% and (c) 0.098 are the same value, so two options are correct (found in the blind solve, round 2). |
 | C12A-SQP-2023-24-14 | integrating factor of linear DE | OUT: linear DE / integrating factor not in 241 2026-27 |
-| C12A-SQP-2023-24-34A | cost, revenue, profit functions and break-even point | AMB, not covered by rulings A1–A13: cost, revenue and profit functions with a break-even point (2026-27 names only marginal cost/revenue). Held for an owner ruling. |
 | C12A-SQP-2023-24-34B | most economical dimensions of printed page | Ruling A1: geometric optimisation |
 | C12A-SQP-2024-25-19 | effective rate under continuous compounding | OUT: effective rate (Class XI 2026-27) |
 | C12A-SQP-2024-25-27A | two-sample t-test (batch lives) | OUT: two-sample t-test not in 2026-27 |

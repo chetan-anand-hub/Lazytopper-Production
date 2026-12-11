@@ -70,4 +70,6 @@ export const C12A_KEY_CORRECTIONS: Readonly<Record<string, string>> = {
   "C12A-PYQ-2026-465-35": "Official key gives ₹ 16,48,125.25 (approx.); solving x = (400000 − 0·18x) × 15·937 exactly gives ₹ 16,47,805.70.",
   "C12A-PYQ-2026-COMPTT-465-7-35A": "Official key gives interest ₹ 386.38 and principal ₹ 3,479.80 in the 40th instalment; EMI × 0·1104/1·1104 = ₹ 384.39 and 3866·15 − 384·39 = ₹ 3,481.76.",
   "C12A-SQP-2022-23-35": "As printed (third equation 2p₁ + 3p₂ + p₃ = 110) the system gives p = (175/13, 330/13, 90/13). The official key solves 2p₁ + 3p₂ + 2p₃ = 110 instead (|A| = 9, p = 15, 20, 10), a misprint in either the paper or the key.",
+  "C12A-SQP-2023-24-34A": "The paper prints a fixed cost of ₹2400, but the official scheme works with ₹24000 (C(x) = 24000 + 2x, break-even x = 4000, P(x) = 6x − 24000). With the printed ₹2400: C(x) = 2400 + 2x, break-even x = 400 units, P(x) = 6x − 2400.",
+  "C12A-SQP-2024-25-37A": "Official key truncates the EMI 15000/0.8938 = 16782.278 to ₹ 16782.27 and gives total interest ₹ 3034681; rounded correctly, EMI ≈ ₹ 16,782.28 and total interest ≈ ₹ 30,34,684.",
 };
