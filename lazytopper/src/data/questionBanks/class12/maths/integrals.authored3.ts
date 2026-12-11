@@ -2597,7 +2597,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): \\(\\int_{1}^{e} \\frac{\\log x}{x^{2}}\\,dx = 1 - \\frac{2}{e}\\). Reason (R): \\(\\int uv\\,dx = u\\int v\\,dx - \\int\\left(\\frac{du}{dx}\\int v\\,dx\\right)dx\\).",
+    "questionText": "Assertion (A): \\(\\int_{1}^{e} \\frac{\\log x}{x^{2}}\\,dx = 1 - \\frac{2}{e}\\). Reason (R): \\(-\\frac{\\log x}{x} - \\frac{1}{x}\\) is an antiderivative of \\(\\frac{\\log x}{x^{2}}\\) for x > 0.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -2606,7 +2606,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] By Reason (R) with u = log x, v = 1/x²: \\(\\int \\frac{\\log x}{x^{2}}\\,dx = -\\frac{\\log x}{x} - \\frac{1}{x}\\). So the value is \\(\\left(-\\frac{1}{e} - \\frac{1}{e}\\right) - (0 - 1) = 1 - \\frac{2}{e}\\). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] Differentiating, \\(\\frac{d}{dx}\\left(-\\frac{\\log x}{x} - \\frac{1}{x}\\right) = \\frac{\\log x - 1}{x^{2}} + \\frac{1}{x^{2}} = \\frac{\\log x}{x^{2}}\\), so Reason (R) is true (it also follows by parts with u = log x). By the second fundamental theorem the value is \\(\\left(-\\frac{1}{e} - \\frac{1}{e}\\right) - (0 - 1) = 1 - \\frac{2}{e}\\). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,

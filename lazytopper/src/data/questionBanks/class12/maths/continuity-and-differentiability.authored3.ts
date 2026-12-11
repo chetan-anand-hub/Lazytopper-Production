@@ -1218,7 +1218,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): f(x) = |log x|, x > 0, is not differentiable at x = 1. Reason (R): f(x) = −log x for 0 < x < 1.",
+    "questionText": "Assertion (A): f(x) = |log x|, x > 0, is not differentiable at x = 1. Reason (R): |log x| ≥ 0 for every x > 0.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1227,7 +1227,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] For x < 1, f = −log x, so LHD = −1; for x > 1, f = log x, so RHD = 1. LHD ≠ RHD, so Assertion (A) is true. Reason (R) is true but gives only the left-hand piece; it alone does not show the corner. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] For x < 1, f = −log x, so LHD = −1; for x > 1, f = log x, so RHD = 1. LHD ≠ RHD, so Assertion (A) is true. Reason (R) is true, since an absolute value is never negative, but it says nothing about the one-sided derivatives at x = 1. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1856,7 +1856,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): \\(\\frac{d}{dx}\\log(1 + e^{x}) = \\frac{e^{x}}{1 + e^{x}}\\) for every real x. Reason (R): 1 + \\(e^{x}\\) > 0 for every real x.",
+    "questionText": "Assertion (A): \\(\\frac{d}{dx}\\log(1 + e^{x}) = \\frac{e^{x}}{1 + e^{x}}\\) for every real x. Reason (R): log(1 + \\(e^{x}\\)) > 0 for every real x.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1865,7 +1865,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3: CanonicalQues
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] By the chain rule, Assertion (A) is true. Reason (R) is true and makes log(1 + \\(e^{x}\\)) defined for every x, but it does not give the derivative. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] By the chain rule, Assertion (A) is true. Reason (R) is true, because 1 + \\(e^{x}\\) > 1, but the sign of the function does not give its derivative. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,

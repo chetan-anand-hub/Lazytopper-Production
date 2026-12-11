@@ -904,7 +904,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The particular solution of \\(\\frac{dy}{dx}\\) = 2x with y(0) = 3 is y = x² + 3. Reason (R): The general solution of \\(\\frac{dy}{dx}\\) = 2x contains one arbitrary constant.",
+    "questionText": "Assertion (A): The particular solution of \\(\\frac{dy}{dx}\\) = 2x with y(0) = 3 is y = x² + 3. Reason (R): Every solution curve of \\(\\frac{dy}{dx}\\) = 2x is symmetric about the y-axis.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -913,7 +913,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] The general solution is y = x² + C, and y(0) = 3 gives C = 3, so Assertion (A) is true. Reason (R) is true, but knowing that there is one constant does not find it. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] The general solution is y = x² + C, and y(0) = 3 gives C = 3, so Assertion (A) is true. Reason (R) is true, since every solution y = x² + C is an even function, but symmetry does not fix the constant C. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,

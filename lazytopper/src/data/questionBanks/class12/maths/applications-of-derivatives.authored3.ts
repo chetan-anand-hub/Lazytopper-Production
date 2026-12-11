@@ -678,7 +678,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3: CanonicalQuestion[
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In the interval (0, 2π), the function f(x) = √3x + 2 cos x is strictly decreasing on:",
+    "questionText": "In the interval (0, 2π), the function f(x) = x√3 + 2 cos x is strictly decreasing on:",
     "options": [
       "(0, π/3)",
       "(π/3, 2π/3)",
