@@ -345,3 +345,23 @@ describe("where the bell is mounted", () => {
     expect((await screen.findByTestId("pending-bell-badge")).textContent).toBe("1");
   });
 });
+
+describe("C12 review · the bell stays off Class 12 pages", () => {
+  it("renders nothing under /class-12, and still renders on a Class 10 page and on /class-120", () => {
+    authState.user = USER;
+    for (const [path, shown] of [
+      ["/class-12/maths", false],
+      ["/class-12", false],
+      ["/exam-trends", true],
+      ["/class-120", true],
+    ] as const) {
+      const v = render(
+        <MemoryRouter initialEntries={[path]}>
+          <PendingBell user={USER} />
+        </MemoryRouter>,
+      );
+      expect(!!v.container.querySelector(".lt-pbell"), path).toBe(shown);
+      v.unmount();
+    }
+  });
+});
