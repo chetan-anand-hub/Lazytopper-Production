@@ -619,14 +619,6 @@ const EXAM_TRENDS_BASE_STYLES = `
 const BAR_WIDTHS = Array.from({ length: 101 }, (_, i) => `.lt-et-w-${i} { width: ${i}%; }`).join("\n");
 
 const CLASS12_ADDITIONS = `
-.lt-et-basis {
-  margin: 0 0 14px; padding: 12px 14px; border-radius: 12px;
-  background: ${CARD_BG}; border: 1px solid ${BORDER};
-  font-family: ${FONT_BODY}; font-size: 12.5px; line-height: 1.55; color: ${TEXT_MUTED};
-}
-.lt-et-basis strong { color: ${TEXT_FG}; }
-.lt-et-basis p { margin: 0 0 6px; }
-.lt-et-basis p:last-child { margin-bottom: 0; }
 .lt-et-evidence {
   margin-top: 6px; font-family: ${FONT_BODY}; font-size: 12px; line-height: 1.5; color: ${TEXT_MUTED};
 }
@@ -644,7 +636,31 @@ const CLASS12_ADDITIONS = `
 .lt-et-chev { transition: transform 180ms ease; }
 .lt-et-chev.is-open { transform: rotate(90deg); }
 .lt-et-actions-slot { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+/* C12 S2 review: Class 12 chapter summaries are full sentences ("In the current paper pattern, a paper has on average
+   ..."), so they wrap instead of ending in an ellipsis at 360px. */
+.lt-et-blurb { white-space: normal; overflow: visible; text-overflow: clip; }
 ${BAR_WIDTHS}
 `;
 
-export const EXAM_TRENDS_CLASS12_STYLES = EXAM_TRENDS_BASE_STYLES + CLASS12_ADDITIONS;
+/**
+ * C12 parity: the Class 10 segmented radiogroup (SubjectSwitch on /packs), used by the Class 12 paper switch.
+ * A VERBATIM copy of src/components/packs/subjectSwitch.css (ExamTrendsClass12Maths.test.tsx pins it byte-for-byte),
+ * copied rather than imported: importing the .css from the Class 12 chunk made Rollup re-home that stylesheet and
+ * changed four Class 10 chunks (PacksPage, CbqPacksPage, CbqHubPage, SubjectSwitch).
+ */
+export const SUBJECT_SWITCH_STYLES = `/* SubjectSwitch (PACKS-TIDY-1): a two-option segmented control built on real radio inputs. Targets >= 44px; the selected option carries a check mark. */
+.lt-ss { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 14px; background: #e8edf3; border: 1px solid #c5cfdb; }
+.lt-ss__opt { position: relative; display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 10px; cursor: pointer; font-size: 15px; font-weight: 700; color: #2f3e55; -webkit-tap-highlight-color: transparent; }
+.lt-ss__in { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.lt-ss__txt { display: inline-flex; align-items: center; gap: 6px; pointer-events: none; }
+.lt-ss__opt--on { background: #15233a; color: #fff; }
+.lt-ss__tick { color: #6fe0a8; font-weight: 800; }
+.lt-ss__opt:focus-within { outline: 3px solid #136b43; outline-offset: 2px; }
+.lt-ss--dark { background: rgba(255, 255, 255, 0.08); border-color: #5a6f8f; }
+.lt-ss--dark .lt-ss__opt { color: #dbe4f0; }
+.lt-ss--dark .lt-ss__opt--on { background: #3fbf82; color: #07210f; }
+.lt-ss--dark .lt-ss__tick { color: #07210f; }
+.lt-ss--dark .lt-ss__opt:focus-within { outline-color: #e8b94a; }
+`;
+
+export const EXAM_TRENDS_CLASS12_STYLES = EXAM_TRENDS_BASE_STYLES + CLASS12_ADDITIONS + SUBJECT_SWITCH_STYLES;

@@ -43,6 +43,9 @@ export interface Class12TopicTrend {
   /** Single papers swing a lot (range >= 8 marks or CV >= 0.35 in the current pattern). */
   volatile: boolean;
   summary: string;
+  /** C12 parity: the card's one short description line (Class 10 style); the paper-pattern summary sits in the card's
+   *  collapsible detail. Written from the chapter's 2026-27 syllabus concepts (conceptWeightage keys). */
+  description: string;
   /** "Expect: ..." the usual question forms in the current paper pattern: a shape, never a specific question. */
   subPattern: string;
   /** Subtopic split inside the chapter (registry subtopic strings, current paper pattern), sums to 100. */
@@ -65,11 +68,6 @@ export interface Class12TopicTrend {
   };
 }
 
-/** The sentence the page uses, exactly as the owner approved it (EXAM_TRENDS_10Y.md section 1). */
-export const CLASS12_TRENDS_EVIDENCE_LINE =
-  "Based on 10 CBSE board exams (2016–2026; no exam was held in 2021), with recent years weighted more and adjusted for syllabus changes.";
-export const CLASS12_TRENDS_FOOTNOTE =
-  "2017 is counted from a published collection of that year's board questions, 2018 from one question-paper set, and 2022 was a Term II paper covering 6 chapters.";
 export const CLASS12_TRENDS_EXAM_COUNT = 10;
 /** The exams behind every figure, in order (2021: none held). */
 export const CLASS12_TRENDS_EXAM_YEARS: readonly Class12ExamYear[] = [
@@ -112,6 +110,7 @@ const topics: Record<string, Class12TopicTrend> = {
     weightagePercent: 11.26,
     tier: "must-crack",
     volatile: false,
+    description: "Indefinite integrals by substitution, partial fractions and parts, and definite integrals with their properties.",
     summary: "In the current paper pattern, a paper has on average 2.48 × 3-mark SA, 1.71 × 1-mark MCQ, 0.52 × 5-mark LA.",
     subPattern: "3-mk SA + 1-mk MCQ",
     conceptWeightage: {"Integration by substitution, partial fractions, by parts": 48, "Fundamental Theorem of Calculus (without proof); properties and evaluation of definite integrals": 41, "The listed standard forms (x² ± a², √ forms, ax² + bx + c, (px + q)/…, √(a² ± x²) …)": 11},
@@ -132,6 +131,7 @@ const topics: Record<string, Class12TopicTrend> = {
     weightagePercent: 10.59,
     tier: "must-crack",
     volatile: true,
+    description: "Rate of change, increasing and decreasing functions, and maxima and minima with real-life problems.",
     summary: "In the current paper pattern, a paper has on average 1.38 × 4-mark case study, 1.1 × 2-mark VSA, 1 × 1-mark MCQ.",
     subPattern: "4-mk case study + 2-mk VSA",
     conceptWeightage: {"Maxima and minima (first and second derivative tests), real-life problems": 51, "Rate of change of quantities": 26, "Increasing/decreasing functions": 23},
@@ -151,6 +151,7 @@ const topics: Record<string, Class12TopicTrend> = {
     weightagePercent: 9.29,
     tier: "must-crack",
     volatile: false,
+    description: "Vector and Cartesian equations of a line, angle between lines, skew lines and shortest distance.",
     summary: "In the current paper pattern, a paper has on average 1.43 × 5-mark LA, 1.19 × 1-mark MCQ, 0.57 × 2-mark VSA.",
     subPattern: "5-mk LA + 1-mk MCQ",
     conceptWeightage: {"Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines": 93, "Direction cosines/ratios of a line joining two points": 7},
@@ -171,6 +172,7 @@ const topics: Record<string, Class12TopicTrend> = {
     weightagePercent: 9.2,
     tier: "must-crack",
     volatile: false,
+    description: "Continuity, the chain rule, implicit, logarithmic and parametric differentiation, and second derivatives.",
     summary: "In the current paper pattern, a paper has on average 2 × 1-mark MCQ, 1.62 × 2-mark VSA, 0.95 × 3-mark SA.",
     subPattern: "1-mk MCQ + 2-mk VSA",
     conceptWeightage: {"Continuity, differentiability, chain rule, composite functions": 40, "Exponential/log functions, logarithmic differentiation, parametric forms, second-order derivatives": 37, "Derivatives of sin⁻¹ x, cos⁻¹ x, tan⁻¹ x; implicit functions": 23},
@@ -181,7 +183,6 @@ const topics: Record<string, Class12TopicTrend> = {
       singlePaperRange: [4.08, 10.39],
       formsPerPaper: {"1-mk MCQ": 2.0, "2-mk VSA": 1.62, "3-mk SA": 0.95},
       confidence: "medium",
-      bankIncompleteNote: "A few board questions of one type (differentiating an inverse-trigonometric expression after a substitution) were restored to the question bank on 11 Dec 2026. Any still unplaced would only raise this chapter slightly (well under a mark a paper).",
     },
   },
   "probability": {
@@ -191,6 +192,7 @@ const topics: Record<string, Class12TopicTrend> = {
     weightagePercent: 10.0,
     tier: "high-roi",
     volatile: false,
+    description: "Conditional probability, the multiplication theorem, independent events, total probability and Bayes' theorem.",
     summary: "In the current paper pattern, a paper has on average 1.29 × 4-mark case study, 0.86 × 1-mark MCQ, 0.86 × 3-mark SA.",
     subPattern: "4-mk case study + 1-mk MCQ",
     conceptWeightage: {"Total probability and Bayes' theorem": 56, "Conditional probability, multiplication theorem, independent events": 44},
@@ -211,6 +213,7 @@ const topics: Record<string, Class12TopicTrend> = {
     weightagePercent: 8.21,
     tier: "high-roi",
     volatile: false,
+    description: "Vector basics, addition and section formula, and scalar (dot) and vector (cross) products with their uses.",
     summary: "In the current paper pattern, a paper has on average 2.1 × 1-mark MCQ, 1.48 × 2-mark VSA, 0.43 × 3-mark SA.",
     subPattern: "1-mk MCQ + 2-mk VSA",
     conceptWeightage: {"Scalar (dot) and vector (cross) products: definition, geometry, properties, applications": 61, "Vectors and scalars, magnitude, direction cosines/ratios of a vector, types of vectors, position vector, components": 23, "Addition, scalar multiple, section formula (position vector dividing a segment)": 16},
@@ -231,6 +234,7 @@ const topics: Record<string, Class12TopicTrend> = {
     weightagePercent: 6.7,
     tier: "high-roi",
     volatile: false,
+    description: "Order and degree, and solving variables-separable, homogeneous and linear first-order equations.",
     summary: "In the current paper pattern, a paper has on average 1.62 × 1-mark MCQ, 1.19 × 3-mark SA, 0.24 × 4-mark case study.",
     subPattern: "1-mk MCQ + 3-mk SA",
     conceptWeightage: {"Variables separable; homogeneous first order first degree": 51, "Linear DEs dy/dx + py = q and dx/dy + px = q": 32, "Definition, order and degree, general and particular solutions": 17},
@@ -250,6 +254,7 @@ const topics: Record<string, Class12TopicTrend> = {
     weightagePercent: 6.86,
     tier: "high-roi",
     volatile: false,
+    description: "Determinants up to 3 × 3, minors and cofactors, adjoint and inverse, and solving linear systems.",
     summary: "In the current paper pattern, a paper has on average 1.33 × 1-mark MCQ, 1.05 × 5-mark LA, 0.24 × 4-mark case study.",
     subPattern: "1-mk MCQ + 5-mk LA",
     conceptWeightage: {"Consistency of systems; solving 2- or 3-variable systems with unique solution by inverse": 55, "Determinant up to 3 × 3, minors, cofactors": 28, "Adjoint and inverse": 14, "Area of a triangle using determinants": 3},
@@ -269,6 +274,7 @@ const topics: Record<string, Class12TopicTrend> = {
     weightagePercent: 6.0,
     tier: "high-roi",
     volatile: false,
+    description: "Area under simple curves: lines, circles, parabolas and ellipses in standard form.",
     summary: "In the current paper pattern, a paper has on average 0.76 × 5-mark LA, 0.48 × 1-mark MCQ, 0.29 × 4-mark case study.",
     subPattern: "5-mk LA",
     conceptWeightage: {"Area under simple curves: lines, circles, parabolas, ellipses (standard form)": 97, "Area of a region bounded by a curve and a line (e.g. parabola and line)": 3},
@@ -280,7 +286,6 @@ const topics: Record<string, Class12TopicTrend> = {
       formsPerPaper: {"5-mk LA": 0.76, "1-mk MCQ": 0.48, "4-mk case study": 0.29},
       confidence: "medium",
       note: "Its 10-exam figure sits just under 5 marks because some older area questions are no longer in the syllabus and 2017 is thinly covered; since 2023 it has run 5.2 to 5.9 marks a paper. We rank it High-ROI.",
-      bankIncompleteNote: "A few board questions of one type (area of a triangle formed by three lines) were restored to the question bank on 11 Dec 2026. Any still unplaced would only raise this chapter slightly (well under a mark a paper).",
     },
   },
   "linear-programming": {
@@ -290,6 +295,7 @@ const topics: Record<string, Class12TopicTrend> = {
     weightagePercent: 6.25,
     tier: "high-roi",
     volatile: false,
+    description: "Graphical method in two variables: feasible regions and optimal solutions.",
     summary: "In the current paper pattern, a paper has on average 1.29 × 1-mark MCQ, 0.76 × 3-mark SA, 0.24 × 1-mark A-R.",
     subPattern: "1-mk MCQ + 3-mk SA",
     conceptWeightage: {"Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions": 100},
@@ -310,6 +316,7 @@ const topics: Record<string, Class12TopicTrend> = {
     weightagePercent: 6.85,
     tier: "high-roi",
     volatile: false,
+    description: "Reflexive, symmetric, transitive and equivalence relations, and one-one and onto functions.",
     summary: "In the current paper pattern, a paper has on average 0.57 × 5-mark LA, 0.57 × 4-mark case study, 0.52 × 3-mark SA.",
     subPattern: "5-mk LA + 4-mk case study",
     conceptWeightage: {"One-one and onto functions": 54, "Types of relations: reflexive, symmetric, transitive, equivalence": 46},
@@ -329,6 +336,7 @@ const topics: Record<string, Class12TopicTrend> = {
     weightagePercent: 5.64,
     tier: "high-roi",
     volatile: true,
+    description: "Types of matrices, operations and their properties, transpose, symmetric and skew-symmetric, and invertible matrices.",
     summary: "In the current paper pattern, a paper has on average 3 × 1-mark MCQ, 0.19 × 5-mark LA, 0.19 × 1-mark A-R.",
     subPattern: "1-mk MCQ",
     conceptWeightage: {"Addition, multiplication, scalar multiplication and simple properties": 46, "Concept, notation, order, equality, types, zero/identity, transpose, symmetric and skew-symmetric": 37, "Invertible matrices; uniqueness of inverse": 17},
@@ -349,6 +357,7 @@ const topics: Record<string, Class12TopicTrend> = {
     weightagePercent: 3.15,
     tier: "good-to-do",
     volatile: false,
+    description: "Domain, range and principal value branches of the inverse trigonometric functions, and their graphs.",
     summary: "In the current paper pattern, a paper has on average 1.05 × 2-mark VSA, 0.67 × 1-mark MCQ, 0.29 × 1-mark A-R.",
     subPattern: "2-mk VSA + 1-mk MCQ",
     conceptWeightage: {"Definition, range, domain, principal value branch": 84, "Graphs of inverse trigonometric functions": 12, "Simplifying an inverse trigonometric expression by one substitution (e.g. tan⁻¹(cos x/(1 − sin x)) in simplest form)": 4},
@@ -359,7 +368,6 @@ const topics: Record<string, Class12TopicTrend> = {
       singlePaperRange: [1.02, 5.0],
       formsPerPaper: {"2-mk VSA": 1.05, "1-mk MCQ": 0.67, "1-mk A-R": 0.29},
       confidence: "medium",
-      bankIncompleteNote: "A few board questions of one inverse-trigonometric type (simplifying with one substitution) were restored to the question bank on 11 Dec 2026. Any still unplaced would only raise this chapter slightly (well under a mark a paper).",
     },
   },
 };

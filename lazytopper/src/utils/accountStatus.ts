@@ -1,4 +1,5 @@
 import type { SubscriptionPlan, SubscriptionTier } from "../services/subscriptionService";
+import { isClass12Route } from "../lib/nav/class12Route";
 
 /**
  * deriveAccountStatus — the single source of truth for the account-menu status
@@ -62,6 +63,16 @@ export interface AccountStatusView {
   isActionable: boolean;
 }
 
+/** The account chip on Class 12 pages: neutral, informational, never a call to action. */
+export const CLASS12_NEUTRAL_STATUS: AccountStatusView = Object.freeze({
+  label: "Class 12",
+  detail: "You are signed in. Class 12 is being built.",
+  color: "hsl(220, 15%, 45%)",
+  bg: "hsl(215, 28%, 95%)",
+  border: "hsl(215, 25%, 90%)",
+  isActionable: false,
+});
+
 export function deriveAccountStatus({
   tier,
   isTrialActive,
@@ -70,6 +81,10 @@ export function deriveAccountStatus({
   plan,
   passEnd,
 }: AccountStatusInput): AccountStatusView {
+  // C12 review (owner, 11 Dec 2026): on a Class 12 page the chip names no Class 10 plan, trial or price. Every caller is
+  // a browser component rendered on a route (DesktopShell, SettingsModal, MobileAccountMenu), so the page address is
+  // the path being shown. Any other path: exactly the Class 10 result below (accountStatus.class12.test.ts pins it).
+  if (typeof window !== "undefined" && isClass12Route(window.location.pathname)) return CLASS12_NEUTRAL_STATUS;
   if (tier === "premium") {
     return {
       label: paidAccessLabel(plan, passEnd),

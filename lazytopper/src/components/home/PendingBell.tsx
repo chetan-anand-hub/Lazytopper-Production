@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { isClass12Route } from "../../lib/nav/class12Route";
 import { useAuth, type AuthUser } from "../../context/AuthContext";
 import { PendingPapersList } from "./PendingPapersList";
 import { PENDING_CSS, papersWaitingLabel } from "./pendingPapersUi";
@@ -63,6 +64,9 @@ export default function PendingBell({ user }: { user: Pick<AuthUser, "uid" | "is
   }, [open, count]);
 
   const label = uid && count > 0 ? `Notifications: ${papersWaitingLabel(count)}` : "Notifications";
+
+  // C12 review: the bell lists Class 10 papers waiting to be graded; it has nothing to say on a Class 12 page.
+  if (isClass12Route(location.pathname)) return null;
 
   return (
     <div

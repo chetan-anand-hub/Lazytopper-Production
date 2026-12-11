@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import ExamTrendsClass12Maths from "./ExamTrendsClass12Maths";
-import { CLASS12_TRENDS_EVIDENCE_LINE, CLASS12_TRENDS_FOOTNOTE, class12MathTopicTrends } from "../data/class12MathTopicTrends";
+import { class12MathTopicTrends } from "../data/class12MathTopicTrends";
 
 afterEach(cleanup);
 
@@ -69,14 +69,15 @@ describe("ExamTrendsClass12Maths - bands", () => {
 });
 
 describe("ExamTrendsClass12Maths - honest copy", () => {
-  it("shows the owner's evidence sentence exactly plus the footnote; no four-year wording or competency claim", () => {
+  it("the hero says it rests on the 10-exam analysis (chip), with no separate built-from block; no four-year wording or competency claim", () => {
     const { container } = render(<ExamTrendsClass12Maths />);
     openAll();
     const text = container.textContent ?? "";
-    expect(text).toContain(CLASS12_TRENDS_EVIDENCE_LINE);
-    expect(text).toContain(CLASS12_TRENDS_FOOTNOTE);
-    expect(text).toMatch(/10 CBSE board exams, 2016 to 2026/);
-    expect(text).toMatch(/CBSE gives marks for each unit, never for each chapter/);
+    // Owner ruling 11 Dec 2026 (21:01): the "What this is built from" block is gone; the chip carries the 10-year basis.
+    expect(container.querySelector(".lt-et-hero .lt-et-cred")?.textContent).toMatch(/10 CBSE board exams, 2016 to 2026/);
+    expect(text).not.toMatch(/Based on 10 CBSE board exams/);
+    expect(text).not.toMatch(/What this is built from/);
+    expect(container.querySelector(".lt-et-basis")).toBeNull();
     expect(text).not.toMatch(/2023 to 2026|Older papers|four exam years|21 real/);
     expect(text).not.toMatch(/competency/i);
   });
@@ -85,8 +86,11 @@ describe("ExamTrendsClass12Maths - honest copy", () => {
     const { container } = render(<ExamTrendsClass12Maths />);
     openAll();
     expect(container.textContent).not.toMatch(/likely|chance|probability of/i);
-    expect(screen.getAllByText(/Evidence: (High|Medium)/).length).toBe(13);
-    expect(container.textContent).not.toMatch(/Evidence: Low/);
+    // C12 parity: the chip is worded and styled as Class 10's ("High" / "Medium", the lt-et-tier chip), never a percentage.
+    const chips = [...container.querySelectorAll(".lt-et-card .lt-et-tier")].map((c) => c.textContent);
+    expect(chips).toHaveLength(13);
+    expect(chips.every((t) => t === "High" || t === "Medium")).toBe(true);
+    expect(container.textContent).not.toMatch(/Evidence: |\bLow\b/);
   });
 
   it("Probability shows the random-variable removal note", () => {
@@ -96,12 +100,13 @@ describe("ExamTrendsClass12Maths - honest copy", () => {
     expect(within(card).getByText(/Random variable, probability distribution and mean left the CBSE syllabus/)).toBeTruthy();
   });
 
-  it("the three bank-incomplete chapters show their caveat", () => {
+  it("the three former bank-incomplete chapters show no internal bank note (removed, C12 S2 review)", () => {
     render(<ExamTrendsClass12Maths />);
     openAll();
     for (const k of ["inverse-trigonometric-functions", "continuity-and-differentiability", "application-of-integrals"]) {
       const card = document.querySelector<HTMLElement>(`[data-topic-key="c12-math-${k}"]`)!;
-      expect(within(card).getByText(/restored to the question bank on 11 Dec 2026/)).toBeTruthy();
+      expect(card, k).not.toBeNull();
+      expect(card.textContent, k).not.toMatch(/question bank|11 Dec 2026|unplaced/);
     }
   });
 
@@ -157,7 +162,7 @@ describe("ExamTrendsClass12Maths - structure", () => {
 describe("ExamTrendsClass12Maths - brand look is the Class 10 look", () => {
   it("the copied lt-et stylesheet is byte-identical to ExamTrendsRanked's STYLES block", () => {
     const grab = (file: string, marker: string) => {
-      const src = readFileSync(resolve(__dirname, file), "utf8");
+      const src = readFileSync(resolve(__dirname, file), "utf8").replace(/\r\n/g, "\n");
       const start = src.indexOf(marker) + marker.length;
       return src.slice(start, src.indexOf("\n`;", start));
     };
@@ -165,5 +170,29 @@ describe("ExamTrendsClass12Maths - brand look is the Class 10 look", () => {
     const c12 = grab("examTrendsClass12.styles.ts", "const EXAM_TRENDS_BASE_STYLES = `");
     expect(c10.length).toBeGreaterThan(5000);
     expect(c12).toBe(c10);
+  });
+
+  it("C12 parity: the copied lt-ss (paper switch) stylesheet is byte-identical to subjectSwitch.css", async () => {
+    const { SUBJECT_SWITCH_STYLES } = await import("./examTrendsClass12.styles");
+    const c10 = readFileSync(resolve(__dirname, "../components/packs/subjectSwitch.css"), "utf8").replace(/\r\n/g, "\n");
+    expect(c10.length).toBeGreaterThan(500);
+    expect(SUBJECT_SWITCH_STYLES.replace(/\r\n/g, "\n")).toBe(c10);
+  });
+});
+
+describe("C12 parity · the closed chapter card has the Class 10 structure", () => {
+  it("title + chip, one description line, marks bar, Expect, note; the detail lines live in the collapsible", () => {
+    render(<ExamTrendsClass12Maths />);
+    openAll();
+    const card = document.querySelector<HTMLElement>('[data-topic-key="c12-math-integrals"]')!;
+    const main = card.querySelector(".lt-et-cardmain")!;
+    const outside = [...main.children].filter((el) => !el.matches("details")).map((el) => el.className);
+    expect(outside).toEqual(["lt-et-name", "lt-et-blurb", "lt-et-weight", "lt-et-expect", "lt-et-note"]);
+    expect(card.querySelector(".lt-et-blurb")!.textContent).toBe(class12MathTopicTrends.topics.integrals.description);
+    const details = card.querySelector("details.lt-et-within")!;
+    expect(details.textContent).toMatch(/Unit III: Calculus \(35 marks/);
+    expect(details.textContent).toMatch(/In the current paper pattern, a paper has on average/);
+    expect(details.textContent).toMatch(/Over the 10 exams it averaged/);
+    expect(card.querySelector(".lt-et-actions")).toBeNull();
   });
 });

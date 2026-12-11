@@ -37,10 +37,6 @@ const TEST_DIR = resolve(SRC, "test");
 // that lane closed, by owner ruling. Every src file must now be reachable from a live root.
 // The reason-required rule below still applies to any entry a future lane adds.
 export const ALLOWED_ORPHANS: Record<string, string> = {
-  // C12-TRENDS-PAGE-1 (11 Dec 2026): Class 12 Maths Exam Trends page, built ahead of its route. The Class 12 plumbing lane
-  // wires it into App.tsx; remove these entries then: [FU-C12-TRENDS-ROUTE].
-  "src/pages/ExamTrendsClass12Maths.tsx": "Class 12 Maths Exam Trends page awaiting its route (Class 12 plumbing lane); remove with [FU-C12-TRENDS-ROUTE]",
-  "src/pages/examTrendsClass12.styles.ts": "stylesheet of the unrouted Class 12 Exam Trends page; remove with [FU-C12-TRENDS-ROUTE]",
   // SESSIONS-PICKER-1 (9 Dec 2026): the CANONICAL "My results" key stylesheet. Each host carries a verbatim copy instead of
   // importing it (a module shared by five route chunks became its own chunk whose name cost the entry +46 B gz, PERF-3);
   // sessionsButtonStyle.test.tsx reads it and pins every host's copy to it byte-for-byte.

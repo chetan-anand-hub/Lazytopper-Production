@@ -16,6 +16,9 @@ const OFFER_AND_PUBLIC_PREFIXES = [
   "/sign-up",
   "/contact",
   "/for-parents",
+  // C12 review M1: Class 12 has its own (later, server-side) trial and no prices yet, so no Class 10 trial strip,
+  // countdown or trial-ended screen (Board Pass / packs prices) on any Class 12 page.
+  "/class-12",
 ] as const;
 
 /** Mirror of App.tsx BARE_FULLSCREEN_PREFIXES (chapter test, full mock, tutor, /u). */

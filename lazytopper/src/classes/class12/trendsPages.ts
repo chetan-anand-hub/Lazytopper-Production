@@ -1,0 +1,18 @@
+import type { ComponentType, LazyExoticComponent } from "react";
+
+import { lazyWithRetry as lazy } from "../../lib/lazyWithRetry";
+import type { ExamTrendsClass12MathsProps } from "../../pages/ExamTrendsClass12Maths";
+
+/**
+ * C12 S2 — the Exam Trends view of each Class 12 subject (or subject paper), loaded on demand inside the Class 12
+ * chunk. Keyed "<subject>" or "<subject>/<paper>". A subject/paper with no entry here shows an honest "coming soon"
+ * Exam Trends page (Applied Mathematics 241 today: its dataset lands in a later lane).
+ * Standard Mathematics uses the merged ExamTrendsClass12Maths view (C12-TRENDS-PAGE-1). [FU-C12-TRENDS-ROUTE]
+ */
+export const CLASS12_TRENDS_PAGES: Readonly<Record<string, LazyExoticComponent<ComponentType<ExamTrendsClass12MathsProps>>>> = {
+  "maths/standard": lazy(() => import("../../pages/ExamTrendsClass12Maths")),
+};
+
+export function trendsKey(subject: string, paper?: string | null): string {
+  return paper ? `${subject}/${paper}` : subject;
+}
