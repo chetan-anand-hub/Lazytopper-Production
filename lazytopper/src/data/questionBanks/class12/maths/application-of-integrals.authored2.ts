@@ -93,14 +93,14 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Using integration, find the area of the region in the first quadrant bounded by the parabola y² = 4x, the x-axis and the lines x = 1 and x = 4.",
-    "answer": "28/3 sq. units",
+    "questionText": "Using integration, find the area of the region in the first quadrant bounded by the parabola y² = 9x, the x-axis and the lines x = 1 and x = 4.",
+    "answer": "14 sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: the right-opening parabola y² = 4x with vertex at the origin; the lines x = 1 and x = 4; the region above the x-axis, under the upper branch y = 2√x, between x = 1 and x = 4 is shaded.",
-      "[1 mark] In the first quadrant y = 2√x, so Area = \\(\\int_{1}^{4} 2\\sqrt{x}\\,dx = \\Big[ \\frac{4}{3} x^{3/2} \\Big]_{1}^{4}\\).",
-      "[1 mark] = (4/3)(8 − 1) = 28/3 sq. units."
+      "[1 mark] Diagram: the right-opening parabola y² = 9x with vertex at the origin; the lines x = 1 and x = 4; the region above the x-axis, under the upper branch y = 3√x, between x = 1 and x = 4 is shaded.",
+      "[1 mark] In the first quadrant y = 3√x, so Area = \\(\\int_{1}^{4} 3\\sqrt{x}\\,dx = \\Big[ 2 x^{3/2} \\Big]_{1}^{4}\\).",
+      "[1 mark] = 2(8 − 1) = 14 sq. units."
     ],
-    "finalAnswer": "28/3 sq. units",
+    "finalAnswer": "14 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -333,19 +333,19 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Using integration, find the area of the triangular region bounded by the lines x − y + 1 = 0, 2x + y − 7 = 0 and the x-axis.",
-    "answer": "27/4 sq. units",
+    "questionText": "Using integration, find the area of the triangular region bounded by the lines 3x − y + 3 = 0, x + 2y − 13 = 0 and the x-axis.",
+    "answer": "42 sq. units",
     "solutionSteps": [
-      "[0.5 mark] x − y + 1 = 0 meets the x-axis at A(−1, 0).",
-      "[0.5 mark] 2x + y − 7 = 0 meets the x-axis at B(7/2, 0).",
-      "[0.5 mark] The two lines meet at C(2, 3).",
-      "[1 mark] Diagram: triangle ABC with A(−1, 0) and B(7/2, 0) on the x-axis and apex C(2, 3); AC on y = x + 1 and CB on y = 7 − 2x; the triangle is shaded.",
-      "[1 mark] Area = \\(\\int_{-1}^{2} (x + 1)\\,dx + \\int_{2}^{7/2} (7 - 2x)\\,dx\\).",
-      "[0.5 mark] \\(\\Big[ \\frac{x^{2}}{2} + x \\Big]_{-1}^{2}\\) = 4 + 1/2 = 9/2.",
-      "[0.5 mark] \\(\\Big[ 7x - x^{2} \\Big]_{2}^{7/2}\\) = 49/4 − 10 = 9/4.",
-      "[0.5 mark] Area = 9/2 + 9/4 = 27/4 sq. units."
+      "[0.5 mark] 3x − y + 3 = 0 meets the x-axis at A(−1, 0).",
+      "[0.5 mark] x + 2y − 13 = 0 meets the x-axis at B(13, 0).",
+      "[0.5 mark] The two lines meet at C(1, 6).",
+      "[1 mark] Diagram: triangle ABC with A(−1, 0) and B(13, 0) on the x-axis and apex C(1, 6); AC on y = 3x + 3 and CB on y = (13 − x)/2; the triangle is shaded.",
+      "[1 mark] Area = \\(\\int_{-1}^{1} (3x + 3)\\,dx + \\int_{1}^{13} \\frac{13 - x}{2}\\,dx\\).",
+      "[0.5 mark] \\(\\Big[ \\frac{3x^{2}}{2} + 3x \\Big]_{-1}^{1}\\) = 9/2 − (−3/2) = 6.",
+      "[0.5 mark] \\(\\frac{1}{2}\\Big[ 13x - \\frac{x^{2}}{2} \\Big]_{1}^{13}\\) = (1/2)(169/2 − 25/2) = 36.",
+      "[0.5 mark] Area = 6 + 36 = 42 sq. units."
     ],
-    "finalAnswer": "27/4 sq. units",
+    "finalAnswer": "42 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -770,18 +770,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The area (in sq. units) of the region in the first quadrant bounded by the parabola y² = 4x, the line x = 1 and the x-axis is:",
+    "questionText": "The area (in sq. units) of the region in the first quadrant bounded by the parabola y² = 6x, the line x = 6 and the x-axis is:",
     "options": [
-      "8/3",
-      "2/3",
-      "16/3",
-      "4/3"
+      "48",
+      "24",
+      "12",
+      "36"
     ],
-    "answer": "4/3",
+    "answer": "24",
     "solutionSteps": [
-      "[1 mark] In the first quadrant y = 2√x, so Area = \\(\\int_{0}^{1} 2\\sqrt{x}\\,dx = \\frac{4}{3}\\Big[ x^{3/2} \\Big]_{0}^{1}\\) = 4/3. (8/3 is the area on both sides of the x-axis.) Correct option: (D)."
+      "[1 mark] In the first quadrant y = √6 √x, so Area = \\(\\int_{0}^{6} \\sqrt{6}\\sqrt{x}\\,dx = \\frac{2\\sqrt{6}}{3}\\Big[ x^{3/2} \\Big]_{0}^{6}\\) = (2√6/3)(6√6) = 24. (48 is the area on both sides of the x-axis; 36 is the rectangle 0 ≤ x ≤ 6, 0 ≤ y ≤ 6.) Correct option: (B)."
     ],
-    "finalAnswer": "(D) 4/3",
+    "finalAnswer": "(B) 24",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -828,18 +828,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The area (in sq. units) of the region in the first quadrant bounded by the parabola y = x², the line y = 4 and the y-axis is:",
+    "questionText": "The area (in sq. units) of the region in the first quadrant bounded by the parabola y = 2x², the line y = 8 and the y-axis is:",
     "options": [
-      "4/3",
       "16/3",
-      "8/3",
-      "32/3"
+      "32/3",
+      "16",
+      "64/3"
     ],
-    "answer": "16/3",
+    "answer": "32/3",
     "solutionSteps": [
-      "[1 mark] Taking horizontal strips, x = √y for 0 ≤ y ≤ 4, so Area = \\(\\int_{0}^{4} \\sqrt{y}\\,dy = \\frac{2}{3}\\Big[ y^{3/2} \\Big]_{0}^{4}\\) = 16/3. (8/3 is the area under the parabola from x = 0 to x = 2.) Correct option: (B)."
+      "[1 mark] Taking horizontal strips, x = √(y/2) for 0 ≤ y ≤ 8, so Area = \\(\\int_{0}^{8} \\sqrt{\\frac{y}{2}}\\,dy = \\frac{1}{\\sqrt{2}} \\cdot \\frac{2}{3}\\Big[ y^{3/2} \\Big]_{0}^{8}\\) = (√2/3)(16√2) = 32/3. (16/3 is the area under the parabola from x = 0 to x = 2; 16 is the whole rectangle.) Correct option: (B)."
     ],
-    "finalAnswer": "(B) 16/3",
+    "finalAnswer": "(B) 32/3",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
