@@ -2,6 +2,11 @@
 // Source: src/curriculum/scouts/C12-Maths_v0.3_2026-12-10.json (CBSE Class XII Mathematics 041, 2026-27, scout v0.3)
 // HAND-EDIT 10 Dec 2026 (C12-PYQ-BANK-1, owner ruling): application-of-integrals `in` gains "Area of a region bounded by a curve and a line
 // (e.g. parabola and line)"; the scout JSON and its sha256 are unchanged.
+// HAND-EDIT 11 Dec 2026 (C12-SYLLABUS-RULINGS-2, owner ruling ~07:55 IST): (a) inverse-trigonometric `in` gains "Simplifying an inverse
+// trigonometric expression by one substitution" (inverse-trig PROOFS using identities stay OUT); (b) application-of-integrals `in` gains
+// "Area of a triangle formed by three lines (or given vertices), by integration" (area between two CURVES stays OUT; curve + line + axis was
+// already IN); (c) continuity-and-differentiability `in` gains "Differentiating an inverse trigonometric expression after a substitution".
+// The scout JSON and its sha256 are unchanged; build.mjs must not be re-run until the scout is revised (FU-C12-SCOUT-V04).
 // Scout sha256: 3e270a931964d96df4b48262145435fb1e9defcd395c0e0837d2a068dfa651bd
 import type { CurriculumEntry } from "./types";
 import { CLASS12_MATHS_BANNED_SUBTOPICS } from "./class12MathsBanned";
@@ -68,7 +73,8 @@ export const CLASS12_MATHS: CurriculumEntry = {
     "syllabus": {
       "in": [
         "Definition, range, domain, principal value branch",
-        "Graphs of inverse trigonometric functions"
+        "Graphs of inverse trigonometric functions",
+        "Simplifying an inverse trigonometric expression by one substitution (e.g. tan⁻¹(cos x/(1 − sin x)) in simplest form)"
       ],
       "out": [
         "Elementary properties of inverse trigonometric functions (identity-based simplification/proofs)"
@@ -125,6 +131,7 @@ export const CLASS12_MATHS: CurriculumEntry = {
       "in": [
         "Continuity, differentiability, chain rule, composite functions",
         "Derivatives of sin⁻¹ x, cos⁻¹ x, tan⁻¹ x; implicit functions",
+        "Differentiating an inverse trigonometric expression after a substitution (e.g. d/dx sin⁻¹(2x/(1 + x²)))",
         "Exponential/log functions, logarithmic differentiation, parametric forms, second-order derivatives"
       ],
       "out": [
@@ -176,7 +183,8 @@ export const CLASS12_MATHS: CurriculumEntry = {
     "syllabus": {
       "in": [
         "Area under simple curves: lines, circles, parabolas, ellipses (standard form)",
-        "Area of a region bounded by a curve and a line (e.g. parabola and line)"
+        "Area of a region bounded by a curve and a line (e.g. parabola and line)",
+        "Area of a triangle formed by three lines (or given vertices), found by integration"
       ],
       "out": [
         "Area between two curves"

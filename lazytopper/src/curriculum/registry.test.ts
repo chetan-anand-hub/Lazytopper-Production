@@ -42,6 +42,15 @@ describe("C12-CURRICULUM-1 registry", () => {
     expect(b.some((s) => s.startsWith("Area of a region bounded by a curve and a line"))).toBe(false);
     expect(b.some((s) => s.startsWith("Properties of determinants"))).toBe(true);
     expect(b.some((s) => /identity/i.test(s))).toBe(true);
+    // Owner ruling 11 Dec 2026 ~07:55 IST: one-substitution inverse-trig simplification, triangle-by-integration and differentiation of an
+    // inverse-trig expression after a substitution are IN (own `in` subtopics); proofs and area between two curves stay OUT.
+    const inOf = (key: string) => CLASS12_MATHS.chapters.find((c) => c.key === key)!.syllabus.in;
+    expect(inOf("c12-math-inverse-trigonometric-functions").some((s) => s.startsWith("Simplifying an inverse trigonometric expression by one substitution"))).toBe(true);
+    expect(inOf("c12-math-application-of-integrals").some((s) => s.startsWith("Area of a triangle formed by three lines"))).toBe(true);
+    expect(inOf("c12-math-continuity-and-differentiability").some((s) => s.startsWith("Differentiating an inverse trigonometric expression after a substitution"))).toBe(true);
+    for (const s of [...inOf("c12-math-inverse-trigonometric-functions"), ...inOf("c12-math-application-of-integrals"), ...inOf("c12-math-continuity-and-differentiability")]) {
+      expect(b.includes(s), s).toBe(false);
+    }
   });
   it("Class 10 entries point at the existing syllabus (26 chapters, 80 marks each subject)", () => {
     for (const subject of ["maths", "science"] as const) {

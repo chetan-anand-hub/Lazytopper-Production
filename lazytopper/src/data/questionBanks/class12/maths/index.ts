@@ -366,6 +366,9 @@ import { C12_MATHS_PROBABILITY_CBSE3 } from "./probability.cbse3";
 import { C12_MATHS_RELATIONS_AND_FUNCTIONS_CBSE3 } from "./relations-and-functions.cbse3";
 import { C12_MATHS_THREE_D_GEOMETRY_CBSE3 } from "./three-dimensional-geometry.cbse3";
 import { C12_MATHS_VECTORS_CBSE3 } from "./vectors.cbse3";
+import { C12_MATHS_APPLICATION_OF_INTEGRALS_RESTORE2 } from "./application-of-integrals.restore2";
+import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_RESTORE2 } from "./continuity-and-differentiability.restore2";
+import { C12_MATHS_INVERSE_TRIG_RESTORE2 } from "./inverse-trigonometric-functions.restore2";
 export const class12MathsBank: CanonicalQuestion[] = [
   // C12-BOARD-2024-S123 spreads begin
   ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2024S123,
@@ -691,4 +694,7 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_CBSE3,
   ...C12_MATHS_THREE_D_GEOMETRY_CBSE3,
   ...C12_MATHS_VECTORS_CBSE3,
+  ...C12_MATHS_APPLICATION_OF_INTEGRALS_RESTORE2,
+  ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_RESTORE2,
+  ...C12_MATHS_INVERSE_TRIG_RESTORE2,
 ];
