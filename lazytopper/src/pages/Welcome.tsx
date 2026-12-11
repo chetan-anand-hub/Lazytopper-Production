@@ -664,7 +664,7 @@ export default function Welcome() {
           <button type="button" role="tab" aria-selected="false" disabled>
             Class 11 &middot; soon
           </button>
-          <Link role="tab" aria-selected="false" to="/class-12" data-testid="landing-class12-chip">
+          <Link to="/class-12" aria-label="Class 12 (opens Class 12 section)" data-testid="landing-class12-chip">
             Class 12
           </Link>
         </div>

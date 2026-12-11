@@ -99,10 +99,14 @@ describe("ExamTrendsClass12Maths - honest copy", () => {
   it("the three bank-incomplete chapters show their caveat", () => {
     render(<ExamTrendsClass12Maths />);
     openAll();
-    for (const k of ["inverse-trigonometric-functions", "continuity-and-differentiability", "application-of-integrals"]) {
+    for (const k of ["inverse-trigonometric-functions", "application-of-integrals"]) {
       const card = document.querySelector<HTMLElement>(`[data-topic-key="c12-math-${k}"]`)!;
       expect(within(card).getByText(/restored to the question bank on 11 Dec 2026/)).toBeTruthy();
     }
+    // C12 S2 review: the Continuity and Differentiability note is in student language (no internal date or bank talk).
+    const cd = document.querySelector<HTMLElement>('[data-topic-key="c12-math-continuity-and-differentiability"]')!;
+    expect(within(cd).getByText(/are counted here; small differences in how such questions are classified/)).toBeTruthy();
+    expect(cd.textContent).not.toMatch(/question bank|11 Dec 2026|unplaced/);
   });
 
   it("Integrals says the slide is gentle; volatile chapters get the swing caution", () => {

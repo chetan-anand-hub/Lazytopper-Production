@@ -237,3 +237,5 @@
 .lt-c12-crumbs a:hover, .lt-c12-crumbs a:focus-visible { text-decoration: underline; }
 .lt-c12-trends .lt-et { padding-left: 0; padding-right: 0; padding-top: 12px; }
 .lt-c12-loading { color: var(--c12-muted); text-align: center; padding: 32px 0; }
+/* S2 review: the chapter summary line wraps in the Class 12 shell instead of ending in an ellipsis at 360 px. */
+.lt-c12-trends .lt-et-blurb { white-space: normal; overflow: visible; text-overflow: clip; }

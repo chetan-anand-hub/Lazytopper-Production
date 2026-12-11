@@ -8,7 +8,7 @@ import Welcome from "./Welcome";
 afterEach(() => cleanup());
 
 describe("C12 S2 · the landing's Class 12 chip", () => {
-  it("is a link to /class-12; Class 10 stays selected and Class 11 stays a disabled 'soon' chip", () => {
+  it("is a plain link to /class-12; Class 10 stays the selected tab and Class 11 a disabled 'soon' tab", () => {
     const { container } = render(
       <MemoryRouter>
         <Welcome />
@@ -18,11 +18,14 @@ describe("C12 S2 · the landing's Class 12 chip", () => {
     expect(chip.tagName).toBe("A");
     expect(chip.getAttribute("href")).toBe("/class-12");
     expect(chip.textContent?.trim()).toBe("Class 12");
+    // Plain navigation, not a tab: no role / aria-selected, and an accessible name that says where it goes.
+    expect(chip.hasAttribute("role")).toBe(false);
+    expect(chip.hasAttribute("aria-selected")).toBe(false);
+    expect(chip.getAttribute("aria-label")).toBe("Class 12 (opens Class 12 section)");
     const tabs = [...container.querySelectorAll(".lt-landing-cls [role=tab]")];
     expect(tabs.map((t) => [t.tagName, t.textContent?.trim(), t.getAttribute("aria-selected"), t.hasAttribute("disabled")])).toEqual([
       ["BUTTON", "Class 10", "true", false],
       ["BUTTON", "Class 11 · soon", "false", true],
-      ["A", "Class 12", "false", false],
     ]);
   });
 });

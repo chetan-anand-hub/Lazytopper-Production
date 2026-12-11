@@ -181,7 +181,7 @@ const topics: Record<string, Class12TopicTrend> = {
       singlePaperRange: [4.08, 10.39],
       formsPerPaper: {"1-mk MCQ": 2.0, "2-mk VSA": 1.62, "3-mk SA": 0.95},
       confidence: "medium",
-      bankIncompleteNote: "A few board questions of one type (differentiating an inverse-trigonometric expression after a substitution) were restored to the question bank on 11 Dec 2026. Any still unplaced would only raise this chapter slightly (well under a mark a paper).",
+      bankIncompleteNote: "A few board questions of one type (differentiating an inverse-trigonometric expression after a substitution) are counted here; small differences in how such questions are classified would shift this chapter by well under a mark a paper.",
     },
   },
   "probability": {
