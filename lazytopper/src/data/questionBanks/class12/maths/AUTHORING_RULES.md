@@ -1,6 +1,6 @@
 # Authoring rules for LazyTopper-authored Class 12 Maths rows
 
-Read this before you write or replace any `*.authored*.ts` row. The guard is `authoredOriginality.guard.test.ts`. It catches only what a string rule can see, so the rest of these rules are yours to keep.
+Read this before you write or replace any `*.authored*.ts` row. Three guards check these rules: `authoredOriginality.guard.test.ts` (text), `authoredDataOriginality.guard.test.ts` (data) and `authoredKeyBalance.guard.test.ts` (MCQ keys). They catch only what a mechanical rule can see, so the rest of these rules are yours to keep.
 
 ## The owner rule
 
@@ -26,7 +26,23 @@ Compare the row with every official question, including NCERT and Exemplar **sol
    - **The same function plus a constant.** For example, cos⁻¹(4x³ − 3x) = π/2 + sin⁻¹(3x − 4x³) on (−1/2, 1/2), which has the same derivative as the PYQ.
    - **The sign mirror or a one-line corollary of a stated result.** For example, "P, Q symmetric and PQ = −QP ⇒ PQ is skew-symmetric" mirrors "AB is symmetric iff AB = BA". It is also a corollary of "AB − BA is skew-symmetric".
 
+5. **Same data, new words.** It reuses the DATA of an official question, in any story and for any task: the same vectors or points, the same line (in any Cartesian or vector form, from any point on it, with its ratios scaled), the same matrix (scaled, sign-flipped, transposed or permuted), the same LPP constraint set or the same pair of constraint lines (an inequality flipped or scaled counts as the same line), the same curve and region, the same definite integral and limits, the same matrix identity (A² − 4A − 5I = O), or the same two-event probability space (P(A) = 0.6, P(B) = 0.5, P(A ∪ B) = 0.8 is the data of P(B) = 3/5, P(A|B) = 1/2, P(A ∪ B) = 4/5). A scaled, shifted or mirrored data set is still the same data.
+6. **Bayes assembled from parts.** A total-probability or Bayes row whose prior set comes from one row and whose likelihoods come from another is a copy when either source is official. Check the prior set and the likelihood set SEPARATELY against the bank, and never reuse an official prior set (50/30/20, 25/35/40 …) even with new likelihoods.
+
 Two or more **independent** changes to the mathematics are not a copy. Nor is a different function, region or task, even when the CBSE stem is shared. "Independent" means the changes do not cancel out through rules 2–4.
+
+## Similar practice: variants of our own rows (owner ruling, 11 Dec 2026)
+
+Students master a method by solving several questions of one type. Inside OUR bank, a group of rows on one template is intended, provided each is a genuine **variant**:
+
+- same method and template, but numbers chosen so the working genuinely differs (the factorisation, limits, intersection points or case split change, and the answer is not a scaled copy of a sibling's);
+- within a family, the difficulty steps up (integer answers first, then surds or fractions, then a trap).
+
+Still not allowed between our own rows: an **exact duplicate** (the same data) or a **rescaled duplicate** (the same data scaled, so the working is identical up to a factor). `authoredDataOriginality.guard.test.ts` flags exactly these, and nothing else, between two authored rows. Against official rows it stays strict (rules 1–6).
+
+**Family tag.** A row may carry an optional `variantFamily` string (for example `"IN-xf(sinx)-0-pi"`); rows on one template share it. Practice and drill sets may serve a family back to back. A planned follow-up will make mocks, chapter tests and worksheets pick **at most one row per family per paper**; that is not built yet. A shared family never excuses a duplicate. (The field is not yet in `CanonicalQuestion`; the guard reads it when present and checks it is a non-empty string on an authored row.)
+
+**No true/false pair on the same object as filler.** Do not write two rows (typically two Assertion-Reason items) on the same determinant, system, matrix or probability data, one where the claim is true and one where it is false. That is one item split in two, not practice; give each row its own data.
 
 ## What the guard checks, and what it does not
 
@@ -36,10 +52,13 @@ The guard runs these rules mechanically, both against the bank and against `__fi
 |---|---|
 | 1 | exact text; near-identical text (raw ≥ 96 and core ≥ 85); equal maths core; core ratio ≥ 92 |
 | 2 | `oneconst=` (one number differs); `swap=` (sin↔cos, tan↔cot, sec↔cosec, x↔y); `domain=` (equal once the domain clause and a leading "y =" are removed) |
-| 3 | only when the data sits in the question text, so the maths cores match |
+| 3 | text guard: only when the maths cores match; data guard: same data in any words (below) |
+| 5, 6 | data guard only (below) |
 | 4 | `identity=`: one rewrite from `IDENTITIES` in the guard (tan² ↔ sec², cot² ↔ cosec², sin² ↔ 1 − cos², and the complementary inverse functions); `lettered=`: a row with two or more parameters (a, b, c, m, n, p, q, λ) whose mask equals this row's with numbers in their place |
 
-The guard **cannot** see:
+**The data guard** (`authoredDataOriginality.guard.test.ts`) extracts the data atoms of every questionText — 3-vectors and directions, whole lines, points and point shapes, 2-D corner and vertex sets, straight lines and LPP constraint sets, curves and regions, matrices and 3-equation systems, matrix identities, definite integrals and limits, Bayes priors and likelihoods, two-event probability spaces and bare probability lists — up to scale, sign and shift. Against an official row or the NCERT/Exemplar fixture it flags ONE highly specific atom in common (a whole line, a whole constraint set, a prior set of three or more parts, a solved two-event space, a matrix, a region, a point shape) or TWO substantive atoms (two directions, two constraint lines, two points). Between two authored rows it flags only the same data set. It cannot see data that is not in the text (magnitudes such as |a| = 5, |b| = 3, |a + b| = 7; dice and coins described in words; |P| and |Q| given as numbers), so those stay manual checks.
+
+The text guard **cannot** see:
 
 - variable shifts;
 - "plus a constant";
@@ -70,6 +89,8 @@ Check the coverage table in the fixture before you trust a clean result. **A cle
 - **Re-run the guard,** then search by hand as above. The guard has missed copies before.
 
 ## MCQ and Assertion-Reason hygiene
+
+- **Key balance.** Never write the correct option first by habit. In any authored file with 8 or more four-option MCQs (Assertion-Reason items not counted), no letter may key more than round(0.4 · n) of them: 3 of 8, 4 of 10, 5 of 12, 12 of 30. `authoredKeyBalance.guard.test.ts` checks this. Spread the keys of smaller files by hand too. When you move options, move the letter in `finalAnswer` and in the "Correct option: (X)" step with them; the guard checks that both name the option whose text is `answer`.
 
 - Exactly one option is correct. Options are labelled (A)–(D), in uppercase, in the steps and in `finalAnswer`.
 - **Interval keys:** no distractor may be a sub-interval of the key for an increasing/decreasing question, because f is monotonic there too. `authoredIntervalOptions.guard.test.ts` checks this.

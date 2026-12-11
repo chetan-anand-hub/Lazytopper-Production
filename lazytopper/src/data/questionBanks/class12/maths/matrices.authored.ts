@@ -220,7 +220,7 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): For A = \\(\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}\\), (A′)⁻¹ = (A⁻¹)′.\nReason (R): For any two matrices X and Y for which XY is defined, (XY)′ = X′Y′.",
+    "questionText": "Assertion (A): For A = \\(\\begin{bmatrix} 2 & 5 \\\\ 1 & 3 \\end{bmatrix}\\), (A′)⁻¹ = (A⁻¹)′.\nReason (R): For any two matrices X and Y for which XY is defined, (XY)′ = X′Y′.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -756,15 +756,15 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "A coaching centre in Kota sends messages by a matrix code. A word is split into pairs of letters, each letter is replaced by its position in the alphabet (A = 1, B = 2, …, Z = 26), and every pair \\(\\begin{bmatrix} u \\\\ v \\end{bmatrix}\\) is multiplied on the left by the key matrix A = \\(\\begin{bmatrix} 2 & 1 \\\\ 3 & 2 \\end{bmatrix}\\) before sending.\n(i) Encode the pair G, O.\n(ii) Show that B = \\(\\begin{bmatrix} 2 & -1 \\\\ -3 & 2 \\end{bmatrix}\\) is the inverse of A.\n(iii) A message arrives as the two coded pairs \\(\\begin{bmatrix} 23 \\\\ 42 \\end{bmatrix}\\) and \\(\\begin{bmatrix} 33 \\\\ 59 \\end{bmatrix}\\). Decode the 4-letter word.",
-    "answer": "(i) \\(\\begin{bmatrix} 29 \\\\ 51 \\end{bmatrix}\\)  (iii) DOGS",
+    "questionText": "A coaching centre in Kota sends messages by a matrix code. A word is split into pairs of letters, each letter is replaced by its position in the alphabet (A = 1, B = 2, …, Z = 26), and every pair \\(\\begin{bmatrix} u \\\\ v \\end{bmatrix}\\) is multiplied on the left by the key matrix A = \\(\\begin{bmatrix} 3 & 2 \\\\ 4 & 3 \\end{bmatrix}\\) before sending.\n(i) Encode the pair G, O.\n(ii) Show that B = \\(\\begin{bmatrix} 3 & -2 \\\\ -4 & 3 \\end{bmatrix}\\) is the inverse of A.\n(iii) A message arrives as the two coded pairs \\(\\begin{bmatrix} 11 \\\\ 15 \\end{bmatrix}\\) and \\(\\begin{bmatrix} 43 \\\\ 59 \\end{bmatrix}\\). Decode the 4-letter word.",
+    "answer": "(i) \\(\\begin{bmatrix} 51 \\\\ 73 \\end{bmatrix}\\)  (iii) CAKE",
     "solutionSteps": [
-      "[1 mark] (i) G = 7, O = 15: \\(A\\begin{bmatrix} 7 \\\\ 15 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 2\\cdot 7 + 15 \\\\ 3\\cdot 7 + 2\\cdot 15 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 29 \\\\ 51 \\end{bmatrix}\\).",
-      "[1 mark] (ii) AB = \\(\\begin{bmatrix} 4 - 3 & -2 + 2 \\\\ 6 - 6 & -3 + 4 \\end{bmatrix}\\) = I and BA = \\(\\begin{bmatrix} 4 - 3 & 2 - 2 \\\\ -6 + 6 & -3 + 4 \\end{bmatrix}\\) = I, so B = A⁻¹ (the inverse is unique).",
-      "[1 mark] (iii) Decoding uses the original pair = A⁻¹ × coded pair: \\(B\\begin{bmatrix} 23 \\\\ 42 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 46 - 42 \\\\ -69 + 84 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 4 \\\\ 15 \\end{bmatrix}\\), i.e. D, O.",
-      "[1 mark] \\(B\\begin{bmatrix} 33 \\\\ 59 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 66 - 59 \\\\ -99 + 118 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 7 \\\\ 19 \\end{bmatrix}\\), i.e. G, S. The word is DOGS."
+      "[1 mark] (i) G = 7, O = 15: \\(A\\begin{bmatrix} 7 \\\\ 15 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 3\\cdot 7 + 2\\cdot 15 \\\\ 4\\cdot 7 + 3\\cdot 15 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 51 \\\\ 73 \\end{bmatrix}\\).",
+      "[1 mark] (ii) AB = \\(\\begin{bmatrix} 9 - 8 & -6 + 6 \\\\ 12 - 12 & -8 + 9 \\end{bmatrix}\\) = I and BA = \\(\\begin{bmatrix} 9 - 8 & 6 - 6 \\\\ -12 + 12 & -8 + 9 \\end{bmatrix}\\) = I, so B = A⁻¹ (the inverse is unique).",
+      "[1 mark] (iii) Decoding uses the original pair = A⁻¹ × coded pair: \\(B\\begin{bmatrix} 11 \\\\ 15 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 33 - 30 \\\\ -44 + 45 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 3 \\\\ 1 \\end{bmatrix}\\), i.e. C, A.",
+      "[1 mark] \\(B\\begin{bmatrix} 43 \\\\ 59 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 129 - 118 \\\\ -172 + 177 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 11 \\\\ 5 \\end{bmatrix}\\), i.e. K, E. The word is CAKE."
     ],
-    "finalAnswer": "(i) \\(\\begin{bmatrix} 29 \\\\ 51 \\end{bmatrix}\\)  (iii) DOGS",
+    "finalAnswer": "(i) \\(\\begin{bmatrix} 51 \\\\ 73 \\end{bmatrix}\\)  (iii) CAKE",
     "isCompetencyBased": true,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-3-M-8",
