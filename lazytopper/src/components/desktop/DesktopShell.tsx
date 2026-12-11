@@ -16,6 +16,7 @@ import PendingBell from "../home/PendingBell";
 import TrialAsk from "../trial/TrialAsk";
 import { BRAND_MARK_SRC } from "../../config/brandMark";
 import { PacksEntry } from "../../lib/packs/packEntryLazy";
+import { CLASS12_NAV_ITEMS, classForPath } from "../../lib/nav/class12Nav"; // C12 parity: the one class-aware switch
 
 
 /**
@@ -254,6 +255,7 @@ export function DesktopShell({ children }: DesktopShellProps) {
   const { tier, isTrialActive, isTrialExpired, daysLeftInTrial, status: subscription } = useSubscription();
   const navigate = useNavigate();
   const location = useLocation();
+  const cls = classForPath(location.pathname); // "10" everywhere outside /class-12
   const [accountOpen, setAccountOpen] = useState(false);
   const [linkOpen, setLinkOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -403,14 +405,14 @@ export function DesktopShell({ children }: DesktopShellProps) {
               LazyTopper
             </div>
             <div style={{ fontSize: 11, color: "rgba(255,255,255,0.55)", marginTop: 4 }}>
-              CBSE · Class 10
+              {`CBSE · Class ${cls}`}
             </div>
           </div>
         </Link>
 
         {/* Nav */}
         <nav style={{ padding: "0 12px", marginTop: 8, display: "flex", flexDirection: "column", gap: 4 }}>
-          {NAV_ITEMS.filter(
+          {(cls === "12" ? (CLASS12_NAV_ITEMS as readonly NavItem[]) : NAV_ITEMS).filter(
             (n) => !("hideForBoardPass" in n && n.hideForBoardPass && holdsBoardPass({ tier, plan: subscription?.plan ?? "none" })),
           ).map((n) =>
             "action" in n ? (
@@ -470,7 +472,7 @@ export function DesktopShell({ children }: DesktopShellProps) {
 
         {/* Mistake Intel block — pushed to bottom of sidebar via marginTop:auto */}
         <div style={{ marginTop: "auto", padding: 16 }}>
-          <MistakeIntelCard />
+          {cls === "10" && <MistakeIntelCard />}
         </div>
       </aside>
 
@@ -574,7 +576,7 @@ export function DesktopShell({ children }: DesktopShellProps) {
                 <button
                   type="button"
                   onClick={() => {
-                    if (isTrialExpired && tier !== "premium") {
+                    if (isTrialExpired && tier !== "premium" && cls === "10") {
                       navigate(manageSubscriptionUrl);
                     } else {
                       setAccountOpen(true);

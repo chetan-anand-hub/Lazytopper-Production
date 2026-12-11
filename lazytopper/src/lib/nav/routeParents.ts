@@ -44,6 +44,11 @@ export const ROUTE_PARENTS: ReadonlyArray<readonly [string, RouteNavEntry]> = [
   ["/tutor/:grade/:subject/:topicKey", { noBack: true }],
   ["/tutor/:grade/:subject", { noBack: true }],
   ["/u/:token", { noBack: true }],
+  // C12 parity: the Class 12 tree gets the same ONE "← <parent>" pill as Class 10. One App.tsx route serves every
+  // Class 12 page, so the parent is the path one segment up. /class-12 is the Class 12 home (no row), and no Class 12
+  // pill ever points at Class 10's Home (resolveBackTarget drops the Home pill there).
+  ["/class-12", { home: true }],
+  ["/class-12/*", { parent: (p) => class12Parent(p["*"]) }],
 
   // Buying.
   ["/pricing", { parent: "/" }],
@@ -122,9 +127,22 @@ export const ROUTE_PARENTS: ReadonlyArray<readonly [string, RouteNavEntry]> = [
   ["*", { parent: "/" }],
 ];
 
+/** C12 parity: a Class 12 page's parent is one segment up; `/class-12` is the parent of a subject page. */
+function class12Parent(rest: string | undefined): string {
+  const segs = (rest ?? "").split("/").filter(Boolean);
+  if (segs.length === 0) return "/class-12";
+  segs.pop();
+  return segs.length ? `/class-12/${segs.join("/")}` : "/class-12";
+}
+
 /** The short name of a Back target, shown as "← <name>". Unknown targets read "Back". */
 export function targetLabel(path: string): string {
   if (path === "/") return "Home";
+  if (path === "/class-12") return "Class 12";
+  if (path.startsWith("/class-12/")) {
+    const last = path.split("/").filter(Boolean).pop() ?? "";
+    return /^[a-z-]+$/.test(last) ? last.charAt(0).toUpperCase() + last.slice(1).replace(/-/g, " ") : "Back";
+  }
   if (path === "/pricing") return "Pricing";
   if (path === "/practice-hub") return "Practice";
   if (path === "/practice/worksheets") return "Worksheets";
@@ -143,7 +161,7 @@ export function isInternalNavPath(path: string): boolean {
 }
 
 export type BackTarget =
-  | { readonly kind: "history"; readonly to: string; readonly label: string; readonly showHome: true }
+  | { readonly kind: "history"; readonly to: string; readonly label: string; readonly showHome: boolean }
   | { readonly kind: "parent"; readonly to: string; readonly label: string; readonly showHome: boolean };
 
 interface RouteMatch {
@@ -174,12 +192,13 @@ export function findRouteEntry(pathname: string): RouteNavEntry {
 export function resolveBackTarget(pathname: string, historyIdx: number | null): BackTarget | null {
   const { entry, params } = matchRoute(pathname);
   if (entry.home || entry.noBack) return null;
+  const class12 = pathname.startsWith("/class-12/");
   const raw = typeof entry.parent === "function" ? entry.parent(params) : entry.parent ?? "/";
   const parentPath = isInternalNavPath(raw) && !raw.includes("//") ? raw : "/";
   if (typeof historyIdx === "number" && historyIdx > 0) {
-    return { kind: "history", to: parentPath, label: "Back", showHome: true };
+    return { kind: "history", to: parentPath, label: "Back", showHome: !class12 };
   }
-  return { kind: "parent", to: parentPath, label: targetLabel(parentPath), showHome: parentPath !== "/" };
+  return { kind: "parent", to: parentPath, label: targetLabel(parentPath), showHome: parentPath !== "/" && !class12 };
 }
 
 /** react-router's own history index (BrowserRouter writes `{ idx }` into history.state). Null when unreadable. */

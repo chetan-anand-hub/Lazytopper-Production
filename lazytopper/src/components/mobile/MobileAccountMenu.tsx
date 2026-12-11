@@ -9,6 +9,7 @@ import { useSubscription } from "../../hooks/useSubscription";
 import { deriveAccountStatus } from "../../utils/accountStatus";
 import { PacksEntry } from "../../lib/packs/packEntryLazy";
 import { hasUnseenGradedPaper, markMeSeen } from "../../lib/nav/meSeen";
+import { isClass12Route } from "../../lib/nav/class12Route";
 
 
 /**
@@ -150,7 +151,8 @@ export function MobileAccountMenu() {
     <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
       {/* Expired-trial CTA — kept in the header (not buried in the dropdown) so it
           stays as discoverable as the desktop status pill. */}
-      {status.isActionable && (
+      {/* C12 review M2: no Class 10 "Choose plan" (-> /pricing) on Class 12 pages; Class 12 pricing is not set. */}
+      {status.isActionable && !isClass12Route(location.pathname) && (
         <button
           type="button"
           onClick={goManage}
@@ -270,8 +272,8 @@ export function MobileAccountMenu() {
               </div>
               <button
                 type="button"
-                onClick={status.isActionable ? goManage : undefined}
-                aria-disabled={!status.isActionable}
+                onClick={status.isActionable && !isClass12Route(location.pathname) ? goManage : undefined}
+                aria-disabled={!status.isActionable || isClass12Route(location.pathname)}
                 style={{
                   display: "block",
                   width: "100%",

@@ -6,6 +6,7 @@
  */
 import { lazy, Suspense } from "react";
 import type { PacksEntryProps } from "./PacksEntryPoint";
+import { isClass12Route } from "../nav/class12Route";
 
 /** The client switch for the entry links. Only the string "1" turns them on (contract §7). */
 export function isPacksEntryEnabled(): boolean {
@@ -19,8 +20,13 @@ const PacksEntryPoint = lazy(() => import("./PacksEntryPoint"));
  * bytes for its preload map). `kind`: "footer-link" (public footer), "footer-menu" (desktop dropdown legal row),
  * "account-row" (mobile menu row; variant="desktop" = the desktop dropdown row), "me-card" (Me / Progress card), "wall" (download-wall button). Flag off: renders nothing and loads nothing.
  */
+/** C12 review M3: the Class 10 PDF packs are not offered on Class 12 pages (no "PDF packs" / "My packs" rows there). */
+function onClass12Page(): boolean {
+  return typeof window !== "undefined" && isClass12Route(window.location.pathname);
+}
+
 export function PacksEntry(props: PacksEntryProps) {
-  return isPacksEntryEnabled() ? (
+  return isPacksEntryEnabled() && !onClass12Page() ? (
     // SEO-SELL-1: the TOP card reserves its height while the chunk loads (CLS 0); every other entry reserves nothing.
     <Suspense fallback={props.kind === "note-card" && props.position === "top" ? <div className="lt-note__pack--ph" aria-hidden="true" /> : null}>
       <PacksEntryPoint {...props} />
