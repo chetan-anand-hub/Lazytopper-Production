@@ -46,18 +46,18 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Vectors \\(\\vec{a}\\), \\(\\vec{b}\\) and \\(\\vec{c}\\) satisfy \\(\\vec{a} + \\vec{b} + \\vec{c} = \\vec{0}\\), with \\(|\\vec{a}| = 2\\) and \\(|\\vec{b}| = 3\\). If the angle between \\(\\vec{a}\\) and \\(\\vec{b}\\) is 2π/3, then \\(|\\vec{c}|\\) is equal to",
+    "questionText": "If \\(|\\vec{a}| = 2\\), \\(|\\vec{b}| = 3\\) and the angle between \\(\\vec{a}\\) and \\(\\vec{b}\\) is 2π/3, then the projection of \\(\\vec{a}\\) on \\(\\vec{b}\\) is",
     "options": [
+      "−3",
       "1",
-      "√7",
-      "√19",
-      "5"
+      "−1",
+      "−3/2"
     ],
-    "answer": "√7",
+    "answer": "−1",
     "solutionSteps": [
-      "[1 mark] \\(\\vec{c} = -(\\vec{a} + \\vec{b})\\), so \\(|\\vec{c}|^{2} = |\\vec{a}|^{2} + |\\vec{b}|^{2} + 2\\vec{a} \\cdot \\vec{b}\\) = 4 + 9 + 2(2)(3)(−1/2) = 7 and \\(|\\vec{c}|\\) = √7. (√19 comes from using cos(2π/3) = +1/2.) Correct option: (B)."
+      "[1 mark] \\(\\vec{a} \\cdot \\vec{b}\\) = (2)(3) cos(2π/3) = −3, so the projection of \\(\\vec{a}\\) on \\(\\vec{b}\\) is \\(\\frac{\\vec{a} \\cdot \\vec{b}}{|\\vec{b}|}\\) = −3/3 = −1. (−3 forgets to divide by \\(|\\vec{b}|\\), and −3/2 divides by \\(|\\vec{a}|\\).) Correct option: (C)."
     ],
-    "finalAnswer": "(B) √7",
+    "finalAnswer": "(C) −1",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -127,15 +127,16 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A survey drone flies a straight leg of 5 km, turns, and flies a second straight leg of 3 km. It is then 7 km from its starting point. Represent the two legs by the vectors \\(\\vec{a}\\) and \\(\\vec{b}\\). (i) Find the angle between \\(\\vec{a}\\) and \\(\\vec{b}\\). (ii) Find how far from its starting point the drone would have been if it had flown the second leg in exactly the opposite direction.",
-    "answer": "(i) π/3 (ii) √19 km",
+    "questionText": "A survey drone flies the displacement \\(4\\hat{\\imath} + 3\\hat{\\jmath}\\) and then the displacement \\(5\\hat{\\jmath}\\), where \\(\\hat{\\imath}\\) points east, \\(\\hat{\\jmath}\\) points north and distances are in km. (i) Find the angle between the two legs. (ii) How far has the drone moved along its original direction of flight?",
+    "answer": "(i) cos⁻¹(3/5) (ii) 8 km",
     "solutionSteps": [
-      "[1 mark] (i) \\(|\\vec{a} + \\vec{b}|^{2} = |\\vec{a}|^{2} + 2\\vec{a} \\cdot \\vec{b} + |\\vec{b}|^{2}\\), so 49 = 25 + \\(2\\vec{a} \\cdot \\vec{b}\\) + 9 and \\(\\vec{a} \\cdot \\vec{b}\\) = 15/2 km².",
-      "[1 mark] cos θ = \\(\\frac{\\vec{a} \\cdot \\vec{b}}{|\\vec{a}||\\vec{b}|}\\) = (15/2)/15 = 1/2, so θ = π/3.",
-      "[0.5 mark] (ii) The displacement is now \\(\\vec{a} - \\vec{b}\\), and \\(|\\vec{a} - \\vec{b}|^{2}\\) = 25 − 15 + 9 = 19.",
-      "[0.5 mark] The drone would have been √19 km from its starting point."
+      "[0.5 mark] (i) Let \\(\\vec{a} = 4\\hat{\\imath} + 3\\hat{\\jmath}\\) and \\(\\vec{b} = 5\\hat{\\jmath}\\). Then \\(\\vec{a} \\cdot \\vec{b}\\) = (4)(0) + (3)(5) = 15.",
+      "[0.5 mark] \\(|\\vec{a}|\\) = √(16 + 9) = 5 and \\(|\\vec{b}|\\) = 5.",
+      "[0.5 mark] cos θ = 15/25 = 3/5, so the angle between the two legs is θ = cos⁻¹(3/5).",
+      "[1 mark] (ii) The total displacement is \\(\\vec{a} + \\vec{b} = 4\\hat{\\imath} + 8\\hat{\\jmath}\\), and its projection on the original direction is \\(\\frac{(\\vec{a} + \\vec{b}) \\cdot \\vec{a}}{|\\vec{a}|} = \\frac{(4)(4) + (8)(3)}{5}\\) = 40/5.",
+      "[0.5 mark] The drone has moved 8 km along its original direction of flight."
     ],
-    "finalAnswer": "(i) π/3 (ii) √19 km",
+    "finalAnswer": "(i) cos⁻¹(3/5) (ii) 8 km",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -153,15 +154,14 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Vectors \\(\\vec{a}\\) and \\(\\vec{b}\\) satisfy \\(|\\vec{a}| = 3\\), \\(|\\vec{b}| = 2\\), and the angle between them is 2π/3. Find the real number k for which \\(|\\vec{a} + k\\vec{b}|\\) is least, and find this least value.",
-    "answer": "k = 3/4; least value 3√3/2",
+    "questionText": "Vectors \\(\\vec{a}\\) and \\(\\vec{b}\\) satisfy \\(|\\vec{a}| = 4\\), \\(|\\vec{b}| = 3\\), and the angle between them is 2π/3. Find the real number k for which \\(|\\vec{a} + k\\vec{b}|\\) is least, and find this least value.",
+    "answer": "k = 2/3; least value 2√3",
     "solutionSteps": [
-      "[1 mark] \\(\\vec{a} \\cdot \\vec{b}\\) = (3)(2) cos(2π/3) = −3, so \\(|\\vec{a} + k\\vec{b}|^{2} = |\\vec{a}|^{2} + 2k\\vec{a} \\cdot \\vec{b} + k^{2}|\\vec{b}|^{2}\\) = 4k² − 6k + 9.",
-      "[1 mark] 4k² − 6k + 9 = 4(k − 3/4)² + 27/4, which is least when k = 3/4.",
-      "[0.5 mark] The least value of \\(|\\vec{a} + k\\vec{b}|^{2}\\) is 27/4.",
-      "[0.5 mark] The least value of \\(|\\vec{a} + k\\vec{b}|\\) is √(27/4) = 3√3/2."
+      "[1 mark] \\(\\vec{a} \\cdot \\vec{b}\\) = (4)(3) cos(2π/3) = −6, so \\(|\\vec{a} + k\\vec{b}|^{2} = |\\vec{a}|^{2} + 2k\\vec{a} \\cdot \\vec{b} + k^{2}|\\vec{b}|^{2}\\) = 9k² − 12k + 16.",
+      "[1 mark] 9k² − 12k + 16 = 9(k − 2/3)² + 12, which is least when k = 2/3.",
+      "[1 mark] The least value of \\(|\\vec{a} + k\\vec{b}|\\) is √12 = 2√3."
     ],
-    "finalAnswer": "k = 3/4; least value 3√3/2",
+    "finalAnswer": "k = 2/3; least value 2√3",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -206,7 +206,7 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "A vector \\(\\vec{r}\\) makes equal acute angles with the three coordinate axes, and its projection on the vector \\(\\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\) is 10. Then \\(\\vec{r}\\) is",
     "options": [
@@ -288,18 +288,18 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A kite is flown from a reel at the origin O. At one moment the kite is at the point K(12, 16, 15), with coordinates in metres and the z-axis vertical. Taking the string as straight, the direction cosines of \\(\\overrightarrow{OK}\\) are",
+    "questionText": "A kite is flown from a reel at the origin O on level ground. At one moment the kite is at the point K(12, 16, 15), with coordinates in metres and the z-axis vertical. Taking the string as straight, the angle of elevation of the kite from the reel (the angle that \\(\\overrightarrow{OK}\\) makes with the level ground) is",
     "options": [
-      "12, 16, 15",
-      "−12/25, −16/25, −3/5",
-      "12/43, 16/43, 15/43",
-      "12/25, 16/25, 3/5"
+      "cos⁻¹(3/5)",
+      "cos⁻¹(16/25)",
+      "cos⁻¹(12/25)",
+      "sin⁻¹(3/5)"
     ],
-    "answer": "12/25, 16/25, 3/5",
+    "answer": "sin⁻¹(3/5)",
     "solutionSteps": [
-      "[1 mark] \\(|\\overrightarrow{OK}|\\) = √(144 + 256 + 225) = √625 = 25 m, so the direction cosines are 12/25, 16/25, 15/25 = 3/5. (12, 16, 15 are only direction ratios, and the negatives belong to \\(\\overrightarrow{KO}\\).) Correct option: (D)."
+      "[1 mark] \\(|\\overrightarrow{OK}|\\) = √(144 + 256 + 225) = 25 m, so the direction cosine of \\(\\overrightarrow{OK}\\) with the vertical z-axis is 15/25 = 3/5 and \\(\\overrightarrow{OK}\\) makes the angle cos⁻¹(3/5) with the vertical. The angle with the level ground is the complement of this, so its sine is 3/5: the angle of elevation is sin⁻¹(3/5). (cos⁻¹(3/5) is the angle with the vertical, and cos⁻¹(12/25) and cos⁻¹(16/25) are the angles with the x- and y-axes.) Correct option: (D)."
     ],
-    "finalAnswer": "(D) 12/25, 16/25, 3/5",
+    "finalAnswer": "(D) sin⁻¹(3/5)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -342,18 +342,18 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The position vectors of the points P and Q are \\(\\hat{\\imath} + 2\\hat{\\jmath} - \\hat{k}\\) and \\(3\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k}\\) respectively. The position vector of the point that divides PQ externally in the ratio 3 : 1 is",
+    "questionText": "The position vectors of the points P and Q are \\(2\\hat{\\imath} - \\hat{\\jmath} + 3\\hat{k}\\) and \\(4\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}\\) respectively. The position vector of the point that divides PQ externally in the ratio 3 : 1 is",
     "options": [
-      "\\(\\frac{5}{2}\\hat{\\imath} - \\frac{1}{4}\\hat{\\jmath} + \\frac{5}{4}\\hat{k}\\)",
-      "\\(\\frac{7}{2}\\hat{\\jmath} - \\frac{5}{2}\\hat{k}\\)",
-      "\\(8\\hat{\\imath} - 5\\hat{\\jmath} + 7\\hat{k}\\)",
-      "\\(4\\hat{\\imath} - \\frac{5}{2}\\hat{\\jmath} + \\frac{7}{2}\\hat{k}\\)"
+      "\\(\\frac{7}{2}\\hat{\\imath} + \\frac{1}{2}\\hat{\\jmath}\\)",
+      "\\(\\hat{\\imath} - 2\\hat{\\jmath} + 5\\hat{k}\\)",
+      "\\(10\\hat{\\imath} + 4\\hat{\\jmath} - 6\\hat{k}\\)",
+      "\\(5\\hat{\\imath} + 2\\hat{\\jmath} - 3\\hat{k}\\)"
     ],
-    "answer": "\\(4\\hat{\\imath} - \\frac{5}{2}\\hat{\\jmath} + \\frac{7}{2}\\hat{k}\\)",
+    "answer": "\\(5\\hat{\\imath} + 2\\hat{\\jmath} - 3\\hat{k}\\)",
     "solutionSteps": [
-      "[1 mark] For external division in the ratio 3 : 1, the position vector is \\(\\frac{3\\vec{q} - \\vec{p}}{3 - 1} = \\frac{(9 - 1)\\hat{\\imath} + (-3 - 2)\\hat{\\jmath} + (6 + 1)\\hat{k}}{2} = 4\\hat{\\imath} - \\frac{5}{2}\\hat{\\jmath} + \\frac{7}{2}\\hat{k}\\). (The first option is the internal point and the third forgets to divide by 2.) Correct option: (D)."
+      "[1 mark] For external division in the ratio 3 : 1, the position vector is \\(\\frac{3\\vec{q} - \\vec{p}}{3 - 1} = \\frac{(12 - 2)\\hat{\\imath} + (3 + 1)\\hat{\\jmath} + (-3 - 3)\\hat{k}}{2} = 5\\hat{\\imath} + 2\\hat{\\jmath} - 3\\hat{k}\\). (The first option is the internal point, the second uses \\(\\frac{3\\vec{p} - \\vec{q}}{2}\\), and the third forgets to divide by 2.) Correct option: (D)."
     ],
-    "finalAnswer": "(D) \\(4\\hat{\\imath} - \\frac{5}{2}\\hat{\\jmath} + \\frac{7}{2}\\hat{k}\\)",
+    "finalAnswer": "(D) \\(5\\hat{\\imath} + 2\\hat{\\jmath} - 3\\hat{k}\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -396,18 +396,18 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A drone is programmed to fly along one straight line through three waypoints with position vectors \\(\\hat{\\imath} - 2\\hat{\\jmath} + 3\\hat{k}\\), \\(3\\hat{\\imath} + m\\hat{\\jmath} - \\hat{k}\\) and \\(7\\hat{\\imath} + 7\\hat{\\jmath} - 9\\hat{k}\\) (in metres). The value of m is",
+    "questionText": "A drone flies in a straight line at a constant speed from the waypoint with position vector \\(\\hat{\\imath} - 2\\hat{\\jmath} + 3\\hat{k}\\) to the waypoint with position vector \\(7\\hat{\\imath} + 7\\hat{\\jmath} - 9\\hat{k}\\) (in metres), taking 60 seconds. Its position vector 20 seconds after it leaves the first waypoint is",
     "options": [
-      "−1",
-      "1",
-      "3",
-      "5"
+      "\\(5\\hat{\\imath} + 4\\hat{\\jmath} - 5\\hat{k}\\)",
+      "\\(4\\hat{\\imath} + \\frac{5}{2}\\hat{\\jmath} - 3\\hat{k}\\)",
+      "\\(\\frac{7}{3}\\hat{\\imath} + \\frac{7}{3}\\hat{\\jmath} - 3\\hat{k}\\)",
+      "\\(3\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}\\)"
     ],
-    "answer": "1",
+    "answer": "\\(3\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}\\)",
     "solutionSteps": [
-      "[1 mark] The vectors from the first waypoint are \\(2\\hat{\\imath} + (m + 2)\\hat{\\jmath} - 4\\hat{k}\\) and \\(6\\hat{\\imath} + 9\\hat{\\jmath} - 12\\hat{k} = 3(2\\hat{\\imath} + 3\\hat{\\jmath} - 4\\hat{k})\\). They must be parallel, so m + 2 = 3 and m = 1. (3 is the value of m + 2.) Correct option: (B)."
+      "[1 mark] At constant speed, after 20 s of the 60 s the drone has covered one-third of the way, so its position divides the segment in the ratio 1 : 2: \\(\\frac{2(\\hat{\\imath} - 2\\hat{\\jmath} + 3\\hat{k}) + (7\\hat{\\imath} + 7\\hat{\\jmath} - 9\\hat{k})}{3} = \\frac{9\\hat{\\imath} + 3\\hat{\\jmath} - 3\\hat{k}}{3} = 3\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}\\). (\\(5\\hat{\\imath} + 4\\hat{\\jmath} - 5\\hat{k}\\) uses the ratio 2 : 1, the second option is the mid-point, and the third is one-third of the second position vector alone.) Correct option: (D)."
     ],
-    "finalAnswer": "(B) 1",
+    "finalAnswer": "(D) \\(3\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}\\)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -477,20 +477,20 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The base joint of a robotic arm is at the point P(1, 2, 0) and its gripper is at Q(4, −2, 12), with coordinates in cm. The length of the straight arm segment PQ is",
+    "questionText": "The base joint of a telescopic robotic arm is at P(1, 2, 0) and its gripper is at Q(7, −1, 6), with coordinates in cm. The arm is shortened by 3 cm, so that the gripper moves 3 cm along the straight arm towards P. The new position of the gripper is",
     "options": [
-      "11 cm",
-      "√164 cm",
-      "13 cm",
-      "19 cm"
+      "(5, 0, 4)",
+      "(9, −2, 8)",
+      "(3, 1, 2)",
+      "(4, 1/2, 3)"
     ],
-    "answer": "13 cm",
+    "answer": "(5, 0, 4)",
     "solutionSteps": [
-      "[1 mark] \\(\\overrightarrow{PQ} = 3\\hat{\\imath} - 4\\hat{\\jmath} + 12\\hat{k}\\), so PQ = √(9 + 16 + 144) = √169 = 13 cm. (√164 cm is the distance of Q from the origin.) Correct option: (C)."
+      "[1 mark] \\(\\overrightarrow{QP} = -6\\hat{\\imath} + 3\\hat{\\jmath} - 6\\hat{k}\\), of length √(36 + 9 + 36) = 9 cm, so the unit vector from Q towards P is \\(\\frac{1}{3}(-2\\hat{\\imath} + \\hat{\\jmath} - 2\\hat{k})\\). Moving 3 cm along it takes the gripper from (7, −1, 6) to (7 − 2, −1 + 1, 6 − 2) = (5, 0, 4). ((9, −2, 8) moves away from P, (3, 1, 2) is 3 cm from P, and (4, 1/2, 3) is the mid-point of PQ.) Correct option: (A)."
     ],
-    "finalAnswer": "(C) 13 cm",
+    "finalAnswer": "(A) (5, 0, 4)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -531,24 +531,24 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-vectors",
-    "subtopic": "Scalar (dot) and vector (cross) products: definition, geometry, properties, applications",
+    "subtopic": "Addition, scalar multiple, section formula (position vector dividing a segment)",
     "section": "A",
     "marks": 1,
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Two hikers leave a camp at the same time. An hour later, their displacements from the camp are \\(3\\hat{\\imath} + 4\\hat{\\jmath} - \\hat{k}\\) and \\(2\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k}\\) (in km, with \\(\\hat{k}\\) vertical). Which statement is true?",
+    "questionText": "Two drones take off from the same pad. One minute later their displacements from the pad are \\(20\\hat{\\imath} - 10\\hat{\\jmath} + 20\\hat{k}\\) and \\(10\\hat{\\imath} + 20\\hat{\\jmath} + 20\\hat{k}\\) (in metres, with \\(\\hat{k}\\) vertical). How far apart are the two drones at that moment?",
     "options": [
-      "Their directions from the camp are perpendicular.",
-      "Their directions from the camp are parallel.",
-      "They are at the same distance from the camp.",
-      "The angle between their directions from the camp is π/3."
+      "10√10 m",
+      "10√26 m",
+      "60 m",
+      "30 m"
     ],
-    "answer": "Their directions from the camp are perpendicular.",
+    "answer": "10√10 m",
     "solutionSteps": [
-      "[1 mark] \\((3\\hat{\\imath} + 4\\hat{\\jmath} - \\hat{k}) \\cdot (2\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k})\\) = 6 − 4 − 2 = 0, so the two directions are perpendicular. Their distances are √26 km and 3 km, so (C) is false. Correct option: (A)."
+      "[1 mark] The vector from the first drone to the second is \\((10 - 20)\\hat{\\imath} + (20 + 10)\\hat{\\jmath} + (20 - 20)\\hat{k} = -10\\hat{\\imath} + 30\\hat{\\jmath}\\), so the drones are √(100 + 900) = 10√10 m apart. (10√26 m is the magnitude of the sum of the two displacements, 60 m adds their distances from the pad, and 30 m is each drone's distance from the pad.) Correct option: (A)."
     ],
-    "finalAnswer": "(A) Their directions from the camp are perpendicular.",
+    "finalAnswer": "(A) 10√10 m",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -595,18 +595,18 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A drone flies a first leg along \\(2\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k}\\) and then a second leg along \\(4\\hat{\\imath} + 4\\hat{\\jmath} + 2\\hat{k}\\) (in metres). The angle between the directions of the two legs is",
+    "questionText": "A drone flies from A to B and then from B to C, where \\(\\overrightarrow{AB} = 2\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k}\\) and \\(\\overrightarrow{BC} = 4\\hat{\\imath} + 4\\hat{\\jmath} + 2\\hat{k}\\) (in metres). The angle ABC between the two legs, measured at the turning point B, is",
     "options": [
       "cos⁻¹(8/9)",
       "π − cos⁻¹(4/9)",
       "cos⁻¹(4/27)",
       "cos⁻¹(4/9)"
     ],
-    "answer": "cos⁻¹(4/9)",
+    "answer": "π − cos⁻¹(4/9)",
     "solutionSteps": [
-      "[1 mark] The dot product is 8 − 4 + 4 = 8, and the magnitudes are 3 and 6, so cos θ = 8/18 = 4/9 and θ = cos⁻¹(4/9). Correct option: (D)."
+      "[1 mark] The angle ABC is the angle between \\(\\overrightarrow{BA}\\) and \\(\\overrightarrow{BC}\\), and \\(\\overrightarrow{BA} = -\\overrightarrow{AB} = -2\\hat{\\imath} + \\hat{\\jmath} - 2\\hat{k}\\). \\(\\overrightarrow{BA} \\cdot \\overrightarrow{BC}\\) = −8 + 4 − 4 = −8, with \\(|\\overrightarrow{BA}|\\) = 3 and \\(|\\overrightarrow{BC}|\\) = 6, so cos(∠ABC) = −8/18 = −4/9 and ∠ABC = π − cos⁻¹(4/9). (cos⁻¹(4/9) is the angle between the directions of the two legs, the angle the drone turns through, not the angle ABC.) Correct option: (B)."
     ],
-    "finalAnswer": "(D) cos⁻¹(4/9)",
+    "finalAnswer": "(B) π − cos⁻¹(4/9)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -653,18 +653,18 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A bracket must be fixed perpendicular to two straight cables that run along the vectors \\(4\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}\\) and \\(-4\\hat{\\imath} + \\hat{\\jmath} + 3\\hat{k}\\). A unit vector along the bracket is",
+    "questionText": "An airport runway points along the vector \\(3\\hat{\\imath} + 4\\hat{\\jmath}\\), where \\(\\hat{\\imath}\\) points east and \\(\\hat{\\jmath}\\) points north. The wind blows with velocity \\(10\\hat{\\imath} + 5\\hat{\\jmath}\\) km/h. The crosswind, that is, the component of the wind's velocity perpendicular to the runway, has magnitude",
     "options": [
-      "\\(\\frac{1}{3}(\\hat{\\imath} - 2\\hat{\\jmath} + 2\\hat{k})\\)",
-      "\\(\\frac{1}{3}(2\\hat{\\imath} - 2\\hat{\\jmath} + \\hat{k})\\)",
-      "\\(4\\hat{\\imath} - 8\\hat{\\jmath} + 8\\hat{k}\\)",
-      "\\(\\frac{1}{3}(\\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k})\\)"
+      "10 km/h",
+      "5√5 km/h",
+      "25 km/h",
+      "5 km/h"
     ],
-    "answer": "\\(\\frac{1}{3}(\\hat{\\imath} - 2\\hat{\\jmath} + 2\\hat{k})\\)",
+    "answer": "5 km/h",
     "solutionSteps": [
-      "[1 mark] \\((4\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}) \\times (-4\\hat{\\imath} + \\hat{\\jmath} + 3\\hat{k}) = 4\\hat{\\imath} - 8\\hat{\\jmath} + 8\\hat{k}\\), of magnitude 12, so a unit vector along the bracket is \\(\\frac{1}{3}(\\hat{\\imath} - 2\\hat{\\jmath} + 2\\hat{k})\\). (The third option is perpendicular to both but is not a unit vector.) Correct option: (A)."
+      "[1 mark] The crosswind is \\(|\\vec{w}|\\) sin θ = \\(\\frac{|\\vec{w} \\times \\vec{r}|}{|\\vec{r}|}\\), where \\(\\vec{w} = 10\\hat{\\imath} + 5\\hat{\\jmath}\\) and \\(\\vec{r} = 3\\hat{\\imath} + 4\\hat{\\jmath}\\). \\(\\vec{w} \\times \\vec{r} = (40 - 15)\\hat{k} = 25\\hat{k}\\) and \\(|\\vec{r}|\\) = 5, so the crosswind is 25/5 = 5 km/h. (10 km/h is the component along the runway, 5√5 km/h is the full wind speed, and 25 km/h forgets to divide by \\(|\\vec{r}|\\).) Correct option: (D)."
     ],
-    "finalAnswer": "(A) \\(\\frac{1}{3}(\\hat{\\imath} - 2\\hat{\\jmath} + 2\\hat{k})\\)",
+    "finalAnswer": "(D) 5 km/h",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -767,20 +767,20 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
-    "questionText": "Three marker flags on a running track stand at K(1, 2, −1), L(5, 4, 1) and M(−1, 1, −2), with coordinates in metres. Which statement is true?",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Three survey pegs are at K(1, 2, −1), L(5, 4, 1) and M(−1, 1, −2), with coordinates in metres measured from a fixed reference point and the z-axis vertical. A surveyor walks in a straight line from M to L. Which statement is true?",
     "options": [
-      "K, L and M are collinear, and K lies between M and L.",
-      "K, L and M are collinear, and L lies between K and M.",
-      "K, L and M are not collinear, because \\(\\overrightarrow{KL}\\) and \\(\\overrightarrow{LM}\\) point in opposite directions.",
-      "K, L and M are not collinear, because \\(\\overrightarrow{KL} \\cdot \\overrightarrow{LM}\\) < 0."
+      "She passes K after covering one-third of the distance from M to L.",
+      "She passes K after covering two-thirds of the distance from M to L.",
+      "She does not pass K, because K lies beyond L.",
+      "She does not pass K, because K is not on the line ML."
     ],
-    "answer": "K, L and M are collinear, and K lies between M and L.",
+    "answer": "She passes K after covering one-third of the distance from M to L.",
     "solutionSteps": [
-      "[1 mark] \\(\\overrightarrow{KL} = 4\\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\) and \\(\\overrightarrow{KM} = -2\\hat{\\imath} - \\hat{\\jmath} - \\hat{k} = -\\frac{1}{2}\\overrightarrow{KL}\\), so the points are collinear, with M and L on opposite sides of K: K lies between M and L. Opposite directions still mean parallel vectors, so (C) and (D) are false. Correct option: (A)."
+      "[1 mark] \\(\\overrightarrow{MK} = 2\\hat{\\imath} + \\hat{\\jmath} + \\hat{k}\\) and \\(\\overrightarrow{ML} = 6\\hat{\\imath} + 3\\hat{\\jmath} + 3\\hat{k} = 3\\overrightarrow{MK}\\), so K lies on the segment ML with MK = \\(\\frac{1}{3}\\)ML: the surveyor passes K after one-third of the distance. Correct option: (A)."
     ],
-    "finalAnswer": "(A) K, L and M are collinear, and K lies between M and L.",
+    "finalAnswer": "(A) She passes K after covering one-third of the distance from M to L.",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -810,7 +810,7 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] By the formula in Reason (R), the magnitude is \\(\\frac{1}{3}\\)√(4 + 1 + 4) = 1, so Assertion (A) is true, and Reason (R), which is true, is exactly what shows it. Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-3-1-20",
@@ -839,7 +839,7 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] The magnitude is 3, so the direction cosines are 2/3, −1/3, 2/3; the numbers 2, −1, 2 are only direction ratios (their squares add up to 9, not 1). So Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-3-1-20",
@@ -854,9 +854,9 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The vector \\(\\hat{\\imath} + \\hat{\\jmath} + \\hat{k}\\) makes equal acute angles with the three coordinate axes. Reason (R) : If a vector makes equal angles with the three coordinate axes, then its direction cosines are \\(\\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}}\\).",
+    "questionText": "Assertion (A) : The vector \\(\\hat{\\imath} + \\hat{\\jmath} + \\hat{k}\\) makes equal acute angles with the three coordinate axes. Reason (R) : If a vector makes equal angles with the three coordinate axes, then each of these angles is acute.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -865,10 +865,10 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] The direction cosines of \\(\\hat{\\imath} + \\hat{\\jmath} + \\hat{k}\\) are 1/√3, 1/√3, 1/√3, all positive, so the three angles are equal and acute: Assertion (A) is true. Reason (R) is false: equal angles give l = m = n with 3l² = 1, so l = ±1/√3, and \\(-\\hat{\\imath} - \\hat{\\jmath} - \\hat{k}\\) makes equal obtuse angles with direction cosines −1/√3, −1/√3, −1/√3. Correct option: (C)."
+      "[1 mark] The direction cosines of \\(\\hat{\\imath} + \\hat{\\jmath} + \\hat{k}\\) are 1/√3, 1/√3, 1/√3, all positive, so the three angles are equal and acute: Assertion (A) is true. Reason (R) is false: \\(-\\hat{\\imath} - \\hat{\\jmath} - \\hat{k}\\) also makes equal angles with the three axes, but its direction cosines are −1/√3, −1/√3, −1/√3, so each of its angles is obtuse. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-20",
@@ -897,7 +897,7 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] Direction cosines l, m, n always satisfy l² + m² + n² = 1, and 0² + 0² + 0² = 0, so 0, 0, 0 cannot be direction cosines: Assertion (A) is false. Reason (R) is true: the zero vector has no definite direction (it may be regarded as having any direction). Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-3-1-20",
@@ -926,7 +926,7 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] With m = n = 1, Reason (R) gives \\(\\frac{1}{2}\\left((3 - 1)\\hat{\\imath} + (-1 + 5)\\hat{\\jmath} + (4 + 2)\\hat{k}\\right) = \\hat{\\imath} + 2\\hat{\\jmath} + 3\\hat{k}\\). Both statements are true and Reason (R) gives Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-3-1-20",
@@ -943,7 +943,7 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The points K(1, −2, 3), L(3, −1, 2) and M(7, 1, 0) are collinear. Reason (R) : For these points, \\(\\overrightarrow{KL} \\cdot \\overrightarrow{LM}\\) > 0.",
+    "questionText": "Assertion (A) : The points K(2, −1, 1), L(4, 0, −1) and M(8, 2, −5) are collinear. Reason (R) : For these points, \\(\\overrightarrow{KL} \\cdot \\overrightarrow{LM}\\) > 0.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -952,10 +952,10 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] \\(\\overrightarrow{KL} = 2\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}\\) and \\(\\overrightarrow{LM} = 4\\hat{\\imath} + 2\\hat{\\jmath} - 2\\hat{k} = 2\\overrightarrow{KL}\\), so the points are collinear and Assertion (A) is true. \\(\\overrightarrow{KL} \\cdot \\overrightarrow{LM}\\) = 8 + 2 + 2 = 12 > 0, so Reason (R) is true, but a positive dot product only says the angle is acute; it does not show that the vectors are parallel. Correct option: (B)."
+      "[1 mark] \\(\\overrightarrow{KL} = 2\\hat{\\imath} + \\hat{\\jmath} - 2\\hat{k}\\) and \\(\\overrightarrow{LM} = 4\\hat{\\imath} + 2\\hat{\\jmath} - 4\\hat{k} = 2\\overrightarrow{KL}\\), so the points are collinear and Assertion (A) is true. \\(\\overrightarrow{KL} \\cdot \\overrightarrow{LM}\\) = 8 + 2 + 8 = 18 > 0, so Reason (R) is true, but a positive dot product only says the angle is acute; it does not show that the vectors are parallel. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-3-1-20",
@@ -972,7 +972,7 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The angle between \\(\\vec{a} = \\hat{\\imath} - 2\\hat{\\jmath} + 2\\hat{k}\\) and \\(\\vec{b} = -2\\hat{\\imath} + 4\\hat{\\jmath} - 4\\hat{k}\\) is π. Reason (R) : If \\(\\vec{a} \\cdot \\vec{b}\\) < 0 for two non-zero vectors \\(\\vec{a}\\) and \\(\\vec{b}\\), then the angle between them is obtuse.",
+    "questionText": "Assertion (A) : The angle between \\(\\vec{a} = \\hat{\\imath} - 2\\hat{\\jmath} + 2\\hat{k}\\) and \\(\\vec{b} = -2\\hat{\\imath} + 4\\hat{\\jmath} - 4\\hat{k}\\) is π. Reason (R) : If \\(\\vec{a} \\cdot \\vec{b}\\) < 0 for two non-zero vectors \\(\\vec{a}\\) and \\(\\vec{b}\\), then the angle θ between them satisfies π/2 < θ < π.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -981,10 +981,10 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] \\(\\vec{b} = -2\\vec{a}\\), so \\(\\vec{b}\\) points exactly opposite to \\(\\vec{a}\\) and the angle is π: Assertion (A) is true. Reason (R) is false: here \\(\\vec{a} \\cdot \\vec{b}\\) = −18 < 0, yet the angle π is not obtuse (obtuse means π/2 < θ < π). Correct option: (C)."
+      "[1 mark] \\(\\vec{b} = -2\\vec{a}\\), so \\(\\vec{b}\\) points exactly opposite to \\(\\vec{a}\\) and the angle is π: Assertion (A) is true. Reason (R) is false: here \\(\\vec{a} \\cdot \\vec{b}\\) = −18 < 0, yet θ = π, which does not satisfy θ < π. (\\(\\vec{a} \\cdot \\vec{b}\\) < 0 gives only π/2 < θ ≤ π.) Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-20",
@@ -1001,7 +1001,7 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The vectors \\(3\\hat{\\imath} + 2\\hat{\\jmath} - \\hat{k}\\) and \\(\\hat{\\imath} - \\hat{\\jmath} + \\hat{k}\\) are perpendicular. Reason (R) : If \\(\\vec{a} \\cdot \\vec{b} = 0\\), then \\(\\vec{a} = \\vec{0}\\) or \\(\\vec{b} = \\vec{0}\\).",
+    "questionText": "Assertion (A) : The vectors \\(2\\hat{\\imath} - \\hat{\\jmath} + 3\\hat{k}\\) and \\(\\hat{\\imath} + 5\\hat{\\jmath} + \\hat{k}\\) are perpendicular. Reason (R) : If \\(\\vec{a} \\cdot \\vec{b} = 0\\), then \\(\\vec{a} = \\vec{0}\\) or \\(\\vec{b} = \\vec{0}\\).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1010,10 +1010,10 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] The dot product is 3 − 2 − 1 = 0 and both vectors are non-zero, so they are perpendicular: Assertion (A) is true. The same pair shows that Reason (R) is false: a zero dot product does not force either vector to be zero. Correct option: (C)."
+      "[1 mark] The dot product is 2 − 5 + 3 = 0 and both vectors are non-zero, so they are perpendicular: Assertion (A) is true. The same pair shows that Reason (R) is false: a zero dot product does not force either vector to be zero. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-20",
@@ -1042,7 +1042,7 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] \\(\\vec{a} + \\vec{b} = 3\\hat{\\imath} - \\hat{\\jmath} - 2\\hat{k}\\), so \\(|\\vec{a} + \\vec{b}|^{2}\\) = 14 = 9 + 5: Assertion (A) is true, because \\(\\vec{a} \\cdot \\vec{b}\\) = 2 − 2 + 0 = 0. Reason (R), the triangle inequality, is true for all vectors, but it is an inequality and does not explain the equality in Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-20",
@@ -1059,7 +1059,7 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The angle between \\(\\vec{a} = \\hat{\\imath} - \\hat{\\jmath}\\) and \\(\\vec{b} = \\hat{\\jmath} - \\hat{k}\\) is π/3. Reason (R) : The angle θ between two non-zero vectors \\(\\vec{a}\\) and \\(\\vec{b}\\) is given by cos θ = \\(\\frac{\\vec{a} \\cdot \\vec{b}}{|\\vec{a}||\\vec{b}|}\\).",
+    "questionText": "Assertion (A) : The angle between \\(\\vec{a} = \\hat{\\imath} - \\hat{k}\\) and \\(\\vec{b} = -\\hat{\\imath} + \\hat{\\jmath}\\) is π/3. Reason (R) : The angle θ between two non-zero vectors \\(\\vec{a}\\) and \\(\\vec{b}\\) is given by cos θ = \\(\\frac{\\vec{a} \\cdot \\vec{b}}{|\\vec{a}||\\vec{b}|}\\).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1071,7 +1071,7 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] \\(\\vec{a} \\cdot \\vec{b}\\) = −1 and \\(|\\vec{a}| = |\\vec{b}|\\) = √2, so by Reason (R), cos θ = −1/2 and θ = 2π/3, not π/3. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-20",
@@ -1100,7 +1100,7 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] \\(\\hat{\\imath} \\times \\hat{\\jmath} = \\hat{k}\\), so \\(\\hat{\\jmath} \\times \\hat{\\imath} = -(\\hat{\\imath} \\times \\hat{\\jmath}) = -\\hat{k}\\): Assertion (A) is true. Reason (R) is true too, but it is a fact about the scalar product and does not explain a vector product. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-20",
@@ -1129,7 +1129,7 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] \\((\\hat{\\imath} + 2\\hat{\\jmath}) \\times (3\\hat{\\jmath} - \\hat{k}) = -2\\hat{\\imath} + \\hat{\\jmath} + 3\\hat{k}\\), of magnitude √(4 + 1 + 9) = √14. Both statements are true and Reason (R) is the rule used. Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-20",
@@ -1144,7 +1144,7 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Assertion (A) : For \\(\\vec{a} = 2\\hat{\\imath} - 4\\hat{\\jmath} + 6\\hat{k}\\) and \\(\\vec{b} = -\\hat{\\imath} + 2\\hat{\\jmath} - 3\\hat{k}\\), \\(\\vec{a} \\times \\vec{b} = \\vec{0}\\). Reason (R) : For two non-zero vectors \\(\\vec{a}\\) and \\(\\vec{b}\\), \\(\\vec{a} \\times \\vec{b} = \\vec{0}\\) only when \\(\\vec{a}\\) and \\(\\vec{b}\\) have the same direction.",
     "options": [
@@ -1158,7 +1158,7 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] \\(\\vec{a} = -2\\vec{b}\\), so the vectors are parallel and \\(\\vec{a} \\times \\vec{b} = \\vec{0}\\): Assertion (A) is true. The same pair shows that Reason (R) is false: the cross product of non-zero vectors is zero when they are parallel in the same OR in opposite directions (θ = 0 or θ = π). Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-20",
@@ -1175,7 +1175,7 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For \\(\\vec{a} = \\hat{\\imath} + \\hat{\\jmath}\\) and \\(\\vec{b} = \\hat{\\jmath} + \\hat{k}\\), \\(\\vec{a} \\times \\vec{b} = \\vec{b} \\times \\vec{a}\\). Reason (R) : \\(\\vec{a} \\times \\vec{b} = -(\\vec{b} \\times \\vec{a})\\) for all vectors \\(\\vec{a}\\) and \\(\\vec{b}\\).",
+    "questionText": "Assertion (A) : For \\(\\vec{a} = \\hat{\\imath} + 2\\hat{\\jmath}\\) and \\(\\vec{b} = \\hat{\\jmath} - \\hat{k}\\), \\(\\vec{a} \\times \\vec{b} = \\vec{b} \\times \\vec{a}\\). Reason (R) : \\(\\vec{a} \\times \\vec{b} = -(\\vec{b} \\times \\vec{a})\\) for all vectors \\(\\vec{a}\\) and \\(\\vec{b}\\).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1184,10 +1184,10 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] \\(\\vec{a} \\times \\vec{b} = \\hat{\\imath} - \\hat{\\jmath} + \\hat{k}\\), which is not \\(\\vec{0}\\), so \\(\\vec{b} \\times \\vec{a} = -\\hat{\\imath} + \\hat{\\jmath} - \\hat{k} \\neq \\vec{a} \\times \\vec{b}\\): Assertion (A) is false. Reason (R) is true. Correct option: (D)."
+      "[1 mark] \\(\\vec{a} \\times \\vec{b} = -2\\hat{\\imath} + \\hat{\\jmath} + \\hat{k}\\), which is not \\(\\vec{0}\\), so \\(\\vec{b} \\times \\vec{a} = 2\\hat{\\imath} - \\hat{\\jmath} - \\hat{k} \\neq \\vec{a} \\times \\vec{b}\\): Assertion (A) is false. Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-20",
@@ -1216,7 +1216,7 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] By Reason (R), \\(|\\vec{a} \\times \\vec{b}|^{2}\\) = 9 × 16 − 36 = 108, so \\(|\\vec{a} \\times \\vec{b}|\\) = 6√3. Reason (R) is true (it is sin²θ + cos²θ = 1 multiplied by \\(|\\vec{a}|^{2}|\\vec{b}|^{2}\\)) and gives Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-20",
@@ -1245,7 +1245,7 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] \\(|\\vec{a} \\times \\vec{b}| = |\\vec{a}||\\vec{b}|\\) sin(π/6) = 1/2 ≠ 1, so Assertion (A) is true. Reason (R) is true (|cos θ| ≤ 1), but it is about the scalar product and does not explain the length of the vector product. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-20",
@@ -1274,7 +1274,7 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] \\(\\overrightarrow{KL} \\times \\overrightarrow{KM} = (-\\hat{\\imath} + 2\\hat{\\jmath}) \\times (-\\hat{\\imath} + 2\\hat{k}) = 4\\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\), of magnitude √24 = 2√6, so the area is √6 sq. units, not 3: Assertion (A) is false. Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-20",
@@ -1289,9 +1289,9 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For \\(\\vec{a} = \\hat{\\imath} + \\hat{\\jmath}\\), \\(\\vec{b} = 2\\hat{\\imath}\\) and \\(\\vec{c} = \\hat{\\imath} + \\hat{\\jmath} + 3\\hat{k}\\), \\(\\vec{a} \\cdot \\vec{b} = \\vec{a} \\cdot \\vec{c}\\) although \\(\\vec{b} \\neq \\vec{c}\\). Reason (R) : If \\(\\vec{a} \\cdot \\vec{b} = \\vec{a} \\cdot \\vec{c}\\) and \\(\\vec{a} \\neq \\vec{0}\\), then \\(\\vec{b} = \\vec{c}\\).",
+    "questionText": "Assertion (A) : For \\(\\vec{a} = \\hat{\\imath} + \\hat{\\jmath}\\), \\(\\vec{b} = 2\\hat{\\imath}\\) and \\(\\vec{c} = \\hat{\\imath} + \\hat{\\jmath} + 4\\hat{k}\\), \\(\\vec{a} \\cdot \\vec{b} = \\vec{a} \\cdot \\vec{c}\\) although \\(\\vec{b} \\neq \\vec{c}\\). Reason (R) : If \\(\\vec{a} \\cdot \\vec{b} = \\vec{a} \\cdot \\vec{c}\\) and \\(\\vec{a} \\neq \\vec{0}\\), then \\(\\vec{b} = \\vec{c}\\).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1300,10 +1300,10 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] \\(\\vec{a} \\cdot \\vec{b}\\) = 2 and \\(\\vec{a} \\cdot \\vec{c}\\) = 1 + 1 + 0 = 2, while \\(\\vec{b} \\neq \\vec{c}\\), so Assertion (A) is true. The same vectors show that Reason (R) is false: \\(\\vec{a} \\cdot \\vec{b} = \\vec{a} \\cdot \\vec{c}\\) only says that \\(\\vec{b} - \\vec{c}\\) is perpendicular to \\(\\vec{a}\\) (here \\(\\vec{b} - \\vec{c} = \\hat{\\imath} - \\hat{\\jmath} - 3\\hat{k}\\)). Correct option: (C)."
+      "[1 mark] \\(\\vec{a} \\cdot \\vec{b}\\) = 2 and \\(\\vec{a} \\cdot \\vec{c}\\) = 1 + 1 + 0 = 2, while \\(\\vec{b} \\neq \\vec{c}\\), so Assertion (A) is true. The same vectors show that Reason (R) is false: \\(\\vec{a} \\cdot \\vec{b} = \\vec{a} \\cdot \\vec{c}\\) only says that \\(\\vec{b} - \\vec{c}\\) is perpendicular to \\(\\vec{a}\\) (here \\(\\vec{b} - \\vec{c} = \\hat{\\imath} - \\hat{\\jmath} - 4\\hat{k}\\)). Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-20",
