@@ -77,7 +77,7 @@ export const C12_MATHS_LINEAR_PROGRAMMING_BOARD2025C: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2025-65-S-1-28", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Solve the following LPP graphically : Maximize Z = 2x + 3y subject to the constraints x + 4y ≤ 8, 2x + 3y ≤ 12, 3x + y ≤ 9, x ≥ 0, y ≥ 0.",
     answer: "Maximum Z = 101/11 at (28/11, 15/11)",
-    solutionSteps: ["[2 marks] Draw the lines x + 4y = 8, 2x + 3y = 12 and 3x + y = 9 and shade the feasible region OABC bounded by the axes, x + 4y = 8 and 3x + y = 9 (the line 2x + 3y = 12 is redundant).", "[1 mark] Corner points and values of Z: O(0, 0) → 0; A(0, 2) → 6; B(28/11, 15/11) → 101/11 (maximum); C(3, 0) → 6. Z_max = 101/11 at x = 28/11, y = 15/11."],
+    solutionSteps: ["[2 marks] Draw the lines x + 4y = 8, 2x + 3y = 12 and 3x + y = 9 and shade the feasible region OABC bounded by the axes, x + 4y = 8 and 3x + y = 9 (the line 2x + 3y = 12 is redundant).", "[1 mark] Corner points and values of Z: O(0, 0) → 0; A(0, 2) → 6; B(28/11, 15/11) → 101/11 (maximum); C(3, 0) → 6. \\(Z_{\\text{max}}\\) = 101/11 at x = 28/11, y = 15/11."],
     finalAnswer: "Maximum Z = 101/11 at (28/11, 15/11)",
     isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/S/1",
   },
