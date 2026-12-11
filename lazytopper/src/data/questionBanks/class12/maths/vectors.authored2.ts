@@ -19,8 +19,8 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "answer": "(i) 50 m (ii) cos⁻¹(4/5) (iii)(a) 750 m²",
     "solutionSteps": [
       "[1 mark] (i) \\(|\\overrightarrow{OA}|\\) = √(30² + 40²) = √2500 = 50 m.",
-      "[1 mark] (ii) \\(|\\overrightarrow{OB}|\\) = √(48² + 14²) = 50 and \\(\\overrightarrow{OA} \\cdot \\overrightarrow{OB}\\) = 1440 + 560 = 2000, so cos θ = 2000/(50 × 50) = 4/5 and θ = cos⁻¹(4/5).",
-      "[1 mark] (iii)(a) \\(\\overrightarrow{OA} \\times \\overrightarrow{OB}\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 30 & 40 & 0 \\\\ 48 & 14 & 0 \\end{vmatrix}\\) = \\((30 \\times 14 - 40 \\times 48)\\hat{k} = -1500\\hat{k}\\).",
+      "[1 mark] (ii) \\(|\\overrightarrow{OB}|\\) = √(48² + 14²) = 50 m and \\(\\overrightarrow{OA} \\cdot \\overrightarrow{OB}\\) = 1440 + 560 = 2000 m², so cos θ = 2000/(50 × 50) = 4/5 and θ = cos⁻¹(4/5).",
+      "[1 mark] (iii)(a) \\(\\overrightarrow{OA} \\times \\overrightarrow{OB}\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 30 & 40 & 0 \\\\ 48 & 14 & 0 \\end{vmatrix}\\) = \\((30 \\times 14 - 40 \\times 48)\\hat{k} = -1500\\hat{k}\\) (components in m²).",
       "[1 mark] Area of △OAB = (1/2)\\(|\\overrightarrow{OA} \\times \\overrightarrow{OB}|\\) = (1/2)(1500) = 750 m². (Alternative: (1/2)|OA||OB| sin θ = (1/2)(50)(50)(3/5) = 750 m², using cos θ = 4/5 from (ii).)"
     ],
     "finalAnswer": "(i) 50 m (ii) cos⁻¹(4/5) (iii)(a) 750 m²",
@@ -45,7 +45,7 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "answer": "(i) 50 m (ii) cos⁻¹(4/5) (iii)(b) 40 m",
     "solutionSteps": [
       "[1 mark] (i) \\(|\\overrightarrow{OA}|\\) = √(30² + 40²) = √2500 = 50 m.",
-      "[1 mark] (ii) \\(|\\overrightarrow{OB}|\\) = √(48² + 14²) = 50 and \\(\\overrightarrow{OA} \\cdot \\overrightarrow{OB}\\) = 1440 + 560 = 2000, so cos θ = 2000/(50 × 50) = 4/5 and θ = cos⁻¹(4/5).",
+      "[1 mark] (ii) \\(|\\overrightarrow{OB}|\\) = √(48² + 14²) = 50 m and \\(\\overrightarrow{OA} \\cdot \\overrightarrow{OB}\\) = 1440 + 560 = 2000 m², so cos θ = 2000/(50 × 50) = 4/5 and θ = cos⁻¹(4/5).",
       "[1 mark] (iii)(b) Projection of \\(\\overrightarrow{OB}\\) on \\(\\overrightarrow{OA}\\) = \\(\\frac{\\overrightarrow{OA} \\cdot \\overrightarrow{OB}}{|\\overrightarrow{OA}|}\\) = 2000/50.",
       "[1 mark] = 40 m. It means that the foot of the perpendicular from B to the line OA is 40 m from the batter along OA."
     ],
@@ -67,15 +67,16 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A tractor is stuck in a muddy field near Ludhiana. Two ropes are tied to it and pulled by two teams. The forces (in kilonewtons) applied through the ropes are \\(\\vec{F}_1 = 2\\hat{\\imath} + 3\\hat{\\jmath} + 6\\hat{k}\\) and \\(\\vec{F}_2 = 6\\hat{\\imath} + 2\\hat{\\jmath} - 3\\hat{k}\\). Based on the above information, answer the following questions: (i) Find the magnitude of the resultant force on the tractor. (ii) Show that the two ropes are perpendicular to each other. (iii)(a) Under the resultant force the tractor moves from the point (1, 2, 0) to the point (3, 3, 0), distances being in metres. Find the work done by the resultant force.",
-    "answer": "(i) 7√2 kN (ii) the dot product is 0, so perpendicular (iii)(a) 21 kJ",
+    "questionText": "A tractor is stuck in a muddy field near Ludhiana. Two ropes are tied to it and pulled by two teams. The forces (in kilonewtons) applied through the ropes, given with respect to a fixed set of rectangular axes, are \\(\\vec{F}_1 = 2\\hat{\\imath} + 3\\hat{\\jmath} + 6\\hat{k}\\) and \\(\\vec{F}_2 = 6\\hat{\\imath} + 2\\hat{\\jmath} - 3\\hat{k}\\). Based on the above information, answer the following questions: (i) Find the magnitude of the resultant force on the tractor. (ii) Show that the two ropes are perpendicular to each other. (iii)(a) Under the resultant force the tractor moves from the point (1, 2, 0) to the point (3, 3, 0), distances in metres. Find the projection of the resultant force on the direction of motion.",
+    "answer": "(i) 7√2 kN (ii) the dot product is 0, so perpendicular (iii)(a) 21/√5 kN",
     "solutionSteps": [
-      "[1 mark] (i) \\(\\vec{F}_1 + \\vec{F}_2 = 8\\hat{\\imath} + 5\\hat{\\jmath} + 3\\hat{k}\\), so its magnitude is √(64 + 25 + 9) = √98 = 7√2 kN.",
+      "[1 mark] (i) \\(\\vec{F}_1 + \\vec{F}_2 = 8\\hat{\\imath} + 5\\hat{\\jmath} + 3\\hat{k}\\) (in kN), so its magnitude is √(64 + 25 + 9) = √98 = 7√2 kN.",
       "[1 mark] (ii) \\(\\vec{F}_1 \\cdot \\vec{F}_2\\) = 12 + 6 − 18 = 0, so the two forces, and hence the ropes, are perpendicular.",
-      "[1 mark] (iii)(a) Displacement \\(\\vec{d} = (3 - 1)\\hat{\\imath} + (3 - 2)\\hat{\\jmath} = 2\\hat{\\imath} + \\hat{\\jmath}\\).",
-      "[1 mark] Work done = \\((\\vec{F}_1 + \\vec{F}_2) \\cdot \\vec{d}\\) = (8)(2) + (5)(1) + (3)(0) = 21 kJ."
+      "[1 mark] (iii)(a) The direction of motion is \\(\\vec{d} = (3 - 1)\\hat{\\imath} + (3 - 2)\\hat{\\jmath} = 2\\hat{\\imath} + \\hat{\\jmath}\\), with \\(|\\vec{d}|\\) = √5 m.",
+      "[0.5 mark] Projection of the resultant on \\(\\vec{d}\\) = \\(\\frac{(\\vec{F}_1 + \\vec{F}_2) \\cdot \\vec{d}}{|\\vec{d}|}\\) = ((8)(2) + (5)(1) + (3)(0))/√5.",
+      "[0.5 mark] = 21/√5 kN."
     ],
-    "finalAnswer": "(i) 7√2 kN (ii) the dot product is 0, so perpendicular (iii)(a) 21 kJ",
+    "finalAnswer": "(i) 7√2 kN (ii) the dot product is 0, so perpendicular (iii)(a) 21/√5 kN",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -93,10 +94,10 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A tractor is stuck in a muddy field near Ludhiana. Two ropes are tied to it and pulled by two teams. The forces (in kilonewtons) applied through the ropes are \\(\\vec{F}_1 = 2\\hat{\\imath} + 3\\hat{\\jmath} + 6\\hat{k}\\) and \\(\\vec{F}_2 = 6\\hat{\\imath} + 2\\hat{\\jmath} - 3\\hat{k}\\). Based on the above information, answer the following questions: (i) Find the magnitude of the resultant force on the tractor. (ii) Show that the two ropes are perpendicular to each other. (iii)(b) Find a unit vector perpendicular to both the forces.",
+    "questionText": "A tractor is stuck in a muddy field near Ludhiana. Two ropes are tied to it and pulled by two teams. The forces (in kilonewtons) applied through the ropes, given with respect to a fixed set of rectangular axes, are \\(\\vec{F}_1 = 2\\hat{\\imath} + 3\\hat{\\jmath} + 6\\hat{k}\\) and \\(\\vec{F}_2 = 6\\hat{\\imath} + 2\\hat{\\jmath} - 3\\hat{k}\\). Based on the above information, answer the following questions: (i) Find the magnitude of the resultant force on the tractor. (ii) Show that the two ropes are perpendicular to each other. (iii)(b) Find a unit vector perpendicular to both the forces.",
     "answer": "(i) 7√2 kN (ii) the dot product is 0, so perpendicular (iii)(b) \\(\\pm \\frac{1}{7}(-3\\hat{\\imath} + 6\\hat{\\jmath} - 2\\hat{k})\\)",
     "solutionSteps": [
-      "[1 mark] (i) \\(\\vec{F}_1 + \\vec{F}_2 = 8\\hat{\\imath} + 5\\hat{\\jmath} + 3\\hat{k}\\), so its magnitude is √(64 + 25 + 9) = √98 = 7√2 kN.",
+      "[1 mark] (i) \\(\\vec{F}_1 + \\vec{F}_2 = 8\\hat{\\imath} + 5\\hat{\\jmath} + 3\\hat{k}\\) (in kN), so its magnitude is √(64 + 25 + 9) = √98 = 7√2 kN.",
       "[1 mark] (ii) \\(\\vec{F}_1 \\cdot \\vec{F}_2\\) = 12 + 6 − 18 = 0, so the two forces, and hence the ropes, are perpendicular.",
       "[1 mark] (iii)(b) \\(\\vec{F}_1 \\times \\vec{F}_2\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 2 & 3 & 6 \\\\ 6 & 2 & -3 \\end{vmatrix}\\) = \\(-21\\hat{\\imath} + 42\\hat{\\jmath} - 14\\hat{k}\\).",
       "[1 mark] \\(|\\vec{F}_1 \\times \\vec{F}_2|\\) = 49, so the required unit vectors are \\(\\pm \\frac{1}{7}(-3\\hat{\\imath} + 6\\hat{\\jmath} - 2\\hat{k})\\)."
@@ -123,8 +124,8 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "answer": "(i) 3 km (ii) 1/9 (iii)(a) 2√5 km²",
     "solutionSteps": [
       "[1 mark] (i) \\(\\overrightarrow{AB} = 2\\hat{\\imath} + 2\\hat{\\jmath} + \\hat{k}\\), so AB = √(4 + 4 + 1) = 3 km.",
-      "[1 mark] (ii) \\(\\overrightarrow{AC} = 2\\hat{\\imath} - 2\\hat{\\jmath} + \\hat{k}\\), |AC| = 3 and \\(\\overrightarrow{AB} \\cdot \\overrightarrow{AC}\\) = 4 − 4 + 1 = 1, so cos ∠BAC = 1/(3 × 3) = 1/9.",
-      "[1 mark] (iii)(a) \\(\\overrightarrow{AB} \\times \\overrightarrow{AC}\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 2 & 2 & 1 \\\\ 2 & -2 & 1 \\end{vmatrix}\\) = \\(4\\hat{\\imath} - 8\\hat{k}\\).",
+      "[1 mark] (ii) \\(\\overrightarrow{AC} = 2\\hat{\\imath} - 2\\hat{\\jmath} + \\hat{k}\\), |AC| = 3 km and \\(\\overrightarrow{AB} \\cdot \\overrightarrow{AC}\\) = 4 − 4 + 1 = 1 km², so cos ∠BAC = 1/(3 × 3) = 1/9.",
+      "[1 mark] (iii)(a) \\(\\overrightarrow{AB} \\times \\overrightarrow{AC}\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 2 & 2 & 1 \\\\ 2 & -2 & 1 \\end{vmatrix}\\) = \\(4\\hat{\\imath} - 8\\hat{k}\\) (components in km²).",
       "[1 mark] Area of △ABC = (1/2)√(16 + 0 + 64) = (1/2)(4√5) = 2√5 km²."
     ],
     "finalAnswer": "(i) 3 km (ii) 1/9 (iii)(a) 2√5 km²",
@@ -149,7 +150,7 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "answer": "(i) 3 km (ii) 1/9 (iii)(b) projection 1/3 km; component \\(\\frac{1}{9}(2\\hat{\\imath} + 2\\hat{\\jmath} + \\hat{k})\\)",
     "solutionSteps": [
       "[1 mark] (i) \\(\\overrightarrow{AB} = 2\\hat{\\imath} + 2\\hat{\\jmath} + \\hat{k}\\), so AB = √(4 + 4 + 1) = 3 km.",
-      "[1 mark] (ii) \\(\\overrightarrow{AC} = 2\\hat{\\imath} - 2\\hat{\\jmath} + \\hat{k}\\), |AC| = 3 and \\(\\overrightarrow{AB} \\cdot \\overrightarrow{AC}\\) = 4 − 4 + 1 = 1, so cos ∠BAC = 1/(3 × 3) = 1/9.",
+      "[1 mark] (ii) \\(\\overrightarrow{AC} = 2\\hat{\\imath} - 2\\hat{\\jmath} + \\hat{k}\\), |AC| = 3 km and \\(\\overrightarrow{AB} \\cdot \\overrightarrow{AC}\\) = 4 − 4 + 1 = 1 km², so cos ∠BAC = 1/(3 × 3) = 1/9.",
       "[1 mark] (iii)(b) Projection of AC on AB = \\(\\frac{\\overrightarrow{AB} \\cdot \\overrightarrow{AC}}{|\\overrightarrow{AB}|}\\) = 1/3 km.",
       "[1 mark] Vector component of \\(\\overrightarrow{AC}\\) along \\(\\overrightarrow{AB}\\) = \\(\\frac{1}{3} \\cdot \\frac{1}{3}(2\\hat{\\imath} + 2\\hat{\\jmath} + \\hat{k}) = \\frac{1}{9}(2\\hat{\\imath} + 2\\hat{\\jmath} + \\hat{k})\\)."
     ],
@@ -176,7 +177,7 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "solutionSteps": [
       "[1 mark] (i) \\(\\overrightarrow{AB} = 3\\hat{\\imath} + 4\\hat{\\jmath}\\), so AB = √(9 + 16) = 5 km.",
       "[1 mark] (ii) \\(\\overrightarrow{AC} = -4\\hat{\\imath} + 3\\hat{\\jmath}\\) and \\(\\overrightarrow{AB} \\cdot \\overrightarrow{AC}\\) = −12 + 12 = 0, so ∠BAC = 90°.",
-      "[1 mark] (iii)(a) \\(\\overrightarrow{AB} \\times \\overrightarrow{AC}\\) = (3 × 3 − 4 × (−4))\\(\\hat{k}\\) = \\(25\\hat{k}\\).",
+      "[1 mark] (iii)(a) \\(\\overrightarrow{AB} \\times \\overrightarrow{AC}\\) = (3 × 3 − 4 × (−4))\\(\\hat{k}\\) = \\(25\\hat{k}\\) (in km²).",
       "[1 mark] Area of △ABC = (1/2)(25) = 12.5 km². (Alternative: (1/2)·AB·AC = (1/2)(5)(5), since ∠A = 90°.)"
     ],
     "finalAnswer": "(i) 5 km (ii) the dot product is 0, so ∠BAC = 90° (iii)(a) 12.5 km²",
@@ -195,7 +196,7 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "For a rowing race on Dal Lake, three buoys A, B and C are anchored on the water. Taking the boat club jetty as the origin, the water surface as the plane of \\(\\hat{\\imath}\\) and \\(\\hat{\\jmath}\\), and distances in kilometres, the position vectors of the buoys are \\(2\\hat{\\imath} + \\hat{\\jmath}\\), \\(5\\hat{\\imath} + 5\\hat{\\jmath}\\) and \\(-2\\hat{\\imath} + 4\\hat{\\jmath}\\). Based on the above information, answer the following questions: (i) Find the distance between buoys A and B. (ii) Show that the course turns through a right angle at A, that is, ∠BAC = 90°. (iii)(b) A fourth buoy D is to be placed so that ABDC is a square. Find the position vector of D and the length of the diagonal AD.",
     "answer": "(i) 5 km (ii) the dot product is 0, so ∠BAC = 90° (iii)(b) \\(\\hat{\\imath} + 8\\hat{\\jmath}\\); AD = 5√2 km",
@@ -224,15 +225,15 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "difficulty": "Hard",
     "bloomSkill": "Applying",
     "questionText": "Two straight cables OA and OB run from the top O of a telecom mast in Shillong to two anchor points A and B. Let \\(\\overrightarrow{OA} = \\vec{a}\\) and \\(\\overrightarrow{OB} = \\vec{b}\\), with \\(|\\vec{a}|\\) = 5 m and \\(|\\vec{b}|\\) = 8 m. The triangular region OAB between the two cables has an area of 10√3 m², and the angle between the cables is acute. Based on the above information, answer the following questions: (i) Find \\(|\\vec{a} \\times \\vec{b}|\\). (ii) Find the angle between the two cables. (iii)(a) Find \\(\\vec{a} \\cdot \\vec{b}\\) and hence the distance AB between the two anchor points.",
-    "answer": "(i) 20√3 (ii) π/3 (iii)(a) \\(\\vec{a} \\cdot \\vec{b} = 20\\); AB = 7 m",
+    "answer": "(i) 20√3 m² (ii) π/3 (iii)(a) \\(\\vec{a} \\cdot \\vec{b}\\) = 20 m²; AB = 7 m",
     "solutionSteps": [
-      "[1 mark] (i) Area of △OAB = (1/2)\\(|\\vec{a} \\times \\vec{b}|\\) = 10√3, so \\(|\\vec{a} \\times \\vec{b}|\\) = 20√3.",
+      "[1 mark] (i) Area of △OAB = (1/2)\\(|\\vec{a} \\times \\vec{b}|\\) = 10√3, so \\(|\\vec{a} \\times \\vec{b}|\\) = 20√3 m².",
       "[1 mark] (ii) \\(|\\vec{a} \\times \\vec{b}| = |\\vec{a}|\\,|\\vec{b}| \\sin\\theta\\), so 5 × 8 × sin θ = 20√3, sin θ = √3/2; θ is acute, so θ = π/3.",
-      "[0.5 mark] (iii)(a) \\(\\vec{a} \\cdot \\vec{b}\\) = 5 × 8 × cos(π/3) = 20.",
-      "[1 mark] \\(AB^{2} = |\\vec{b} - \\vec{a}|^{2} = |\\vec{a}|^{2} + |\\vec{b}|^{2} - 2\\,\\vec{a} \\cdot \\vec{b}\\) = 25 + 64 − 2(20) = 49.",
+      "[0.5 mark] (iii)(a) \\(\\vec{a} \\cdot \\vec{b}\\) = 5 × 8 × cos(π/3) = 20 m².",
+      "[1 mark] \\(AB^{2} = |\\vec{b} - \\vec{a}|^{2} = |\\vec{a}|^{2} + |\\vec{b}|^{2} - 2\\,\\vec{a} \\cdot \\vec{b}\\) = 25 + 64 − 2(20) = 49 m².",
       "[0.5 mark] So AB = 7 m."
     ],
-    "finalAnswer": "(i) 20√3 (ii) π/3 (iii)(a) \\(\\vec{a} \\cdot \\vec{b} = 20\\); AB = 7 m",
+    "finalAnswer": "(i) 20√3 m² (ii) π/3 (iii)(a) \\(\\vec{a} \\cdot \\vec{b}\\) = 20 m²; AB = 7 m",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -251,15 +252,15 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "difficulty": "Hard",
     "bloomSkill": "Applying",
     "questionText": "Two straight cables OA and OB run from the top O of a telecom mast in Shillong to two anchor points A and B. Let \\(\\overrightarrow{OA} = \\vec{a}\\) and \\(\\overrightarrow{OB} = \\vec{b}\\), with \\(|\\vec{a}|\\) = 5 m and \\(|\\vec{b}|\\) = 8 m. The triangular region OAB between the two cables has an area of 10√3 m², and the angle between the cables is acute. Based on the above information, answer the following questions: (i) Find \\(|\\vec{a} \\times \\vec{b}|\\). (ii) Find the angle between the two cables. (iii)(b) Find \\(|\\vec{a} + \\vec{b}|\\).",
-    "answer": "(i) 20√3 (ii) π/3 (iii)(b) √129 m",
+    "answer": "(i) 20√3 m² (ii) π/3 (iii)(b) √129 m",
     "solutionSteps": [
-      "[1 mark] (i) Area of △OAB = (1/2)\\(|\\vec{a} \\times \\vec{b}|\\) = 10√3, so \\(|\\vec{a} \\times \\vec{b}|\\) = 20√3.",
+      "[1 mark] (i) Area of △OAB = (1/2)\\(|\\vec{a} \\times \\vec{b}|\\) = 10√3, so \\(|\\vec{a} \\times \\vec{b}|\\) = 20√3 m².",
       "[1 mark] (ii) \\(|\\vec{a} \\times \\vec{b}| = |\\vec{a}|\\,|\\vec{b}| \\sin\\theta\\), so 5 × 8 × sin θ = 20√3, sin θ = √3/2; θ is acute, so θ = π/3.",
-      "[0.5 mark] (iii)(b) \\(\\vec{a} \\cdot \\vec{b}\\) = 5 × 8 × cos(π/3) = 20.",
-      "[1 mark] \\(|\\vec{a} + \\vec{b}|^{2} = |\\vec{a}|^{2} + |\\vec{b}|^{2} + 2\\,\\vec{a} \\cdot \\vec{b}\\) = 25 + 64 + 2(20) = 129.",
+      "[0.5 mark] (iii)(b) \\(\\vec{a} \\cdot \\vec{b}\\) = 5 × 8 × cos(π/3) = 20 m².",
+      "[1 mark] \\(|\\vec{a} + \\vec{b}|^{2} = |\\vec{a}|^{2} + |\\vec{b}|^{2} + 2\\,\\vec{a} \\cdot \\vec{b}\\) = 25 + 64 + 2(20) = 129 m².",
       "[0.5 mark] So \\(|\\vec{a} + \\vec{b}|\\) = √129 m."
     ],
-    "finalAnswer": "(i) 20√3 (ii) π/3 (iii)(b) √129 m",
+    "finalAnswer": "(i) 20√3 m² (ii) π/3 (iii)(b) √129 m",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -275,18 +276,20 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Let \\(\\vec{a} = 2\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k}\\) and \\(\\vec{b} = \\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\). (i) Find the projection of \\(\\vec{a}\\) on \\(\\vec{b}\\). (ii) Find a vector \\(\\vec{c}\\) which is perpendicular to both \\(\\vec{a}\\) and \\(\\hat{\\imath} - \\hat{k}\\), and whose projection on \\(\\vec{b}\\) is 11 units.",
-    "answer": "(i) 4/3 (ii) \\(\\vec{c} = 3\\hat{\\imath} + 12\\hat{\\jmath} + 3\\hat{k}\\)",
+    "questionText": "Let \\(\\vec{a} = \\hat{\\imath} - 2\\hat{\\jmath} + 2\\hat{k}\\) and \\(\\vec{b} = \\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\). (i) Find the projection of \\(\\vec{a}\\) on \\(\\vec{b}\\). (ii) Find a vector \\(\\vec{c}\\) which is perpendicular to both \\(\\vec{a}\\) and \\(\\hat{\\imath} - \\hat{k}\\), and whose projection on \\(\\vec{b}\\) is 12 units. (iii) Find the area of the parallelogram whose adjacent sides are \\(\\vec{b}\\) and \\(\\vec{c}\\).",
+    "answer": "(i) 1/3 (ii) \\(\\vec{c} = 6\\hat{\\imath} + 9\\hat{\\jmath} + 6\\hat{k}\\) (iii) 9 sq. units",
     "solutionSteps": [
-      "[1 mark] (i) Projection = \\(\\frac{\\vec{a} \\cdot \\vec{b}}{|\\vec{b}|}\\) = (2 − 2 + 4)/3 = 4/3.",
-      "[1.5 marks] (ii) \\(\\vec{c}\\) is parallel to \\(\\vec{a} \\times (\\hat{\\imath} - \\hat{k})\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 2 & -1 & 2 \\\\ 1 & 0 & -1 \\end{vmatrix}\\) = \\(\\hat{\\imath} + 4\\hat{\\jmath} + \\hat{k}\\).",
-      "[0.5 mark] So \\(\\vec{c} = t(\\hat{\\imath} + 4\\hat{\\jmath} + \\hat{k})\\) for some scalar t.",
-      "[1 mark] Projection of \\(\\vec{c}\\) on \\(\\vec{b}\\) = t(1 + 8 + 2)/3 = 11t/3 = 11.",
-      "[1 mark] So t = 3 and \\(\\vec{c} = 3\\hat{\\imath} + 12\\hat{\\jmath} + 3\\hat{k}\\)."
+      "[1 mark] (i) Projection = \\(\\frac{\\vec{a} \\cdot \\vec{b}}{|\\vec{b}|}\\) = (1 − 4 + 4)/3 = 1/3.",
+      "[1 mark] (ii) \\(\\vec{c}\\) is parallel to \\(\\vec{a} \\times (\\hat{\\imath} - \\hat{k})\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 1 & -2 & 2 \\\\ 1 & 0 & -1 \\end{vmatrix}\\) = \\(2\\hat{\\imath} + 3\\hat{\\jmath} + 2\\hat{k}\\).",
+      "[0.5 mark] So \\(\\vec{c} = t(2\\hat{\\imath} + 3\\hat{\\jmath} + 2\\hat{k})\\) for some scalar t.",
+      "[0.5 mark] Projection of \\(\\vec{c}\\) on \\(\\vec{b}\\) = t(2 + 6 + 4)/3 = 4t = 12, so t = 3.",
+      "[0.5 mark] Hence \\(\\vec{c} = 6\\hat{\\imath} + 9\\hat{\\jmath} + 6\\hat{k}\\).",
+      "[1 mark] (iii) \\(\\vec{b} \\times \\vec{c}\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 1 & 2 & 2 \\\\ 6 & 9 & 6 \\end{vmatrix}\\) = \\(-6\\hat{\\imath} + 6\\hat{\\jmath} - 3\\hat{k}\\).",
+      "[0.5 mark] Area of the parallelogram = \\(|\\vec{b} \\times \\vec{c}|\\) = √(36 + 36 + 9) = 9 sq. units."
     ],
-    "finalAnswer": "(i) 4/3 (ii) \\(\\vec{c} = 3\\hat{\\imath} + 12\\hat{\\jmath} + 3\\hat{k}\\)",
+    "finalAnswer": "(i) 1/3 (ii) \\(\\vec{c} = 6\\hat{\\imath} + 9\\hat{\\jmath} + 6\\hat{k}\\) (iii) 9 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -381,7 +384,7 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "For two vectors \\(\\vec{a}\\) and \\(\\vec{b}\\), \\(|\\vec{a}| = 2\\), \\(|\\vec{b}| = 3\\) and \\(|\\vec{a} - \\vec{b}| = \\sqrt{7}\\). Find \\(|2\\vec{a} + \\vec{b}|\\) and the angle between \\(\\vec{a}\\) and \\(\\vec{b}\\).",
     "answer": "\\(|2\\vec{a} + \\vec{b}| = \\sqrt{37}\\); θ = π/3",
@@ -406,16 +409,16 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The projection of the vector \\(\\vec{a} = \\lambda\\hat{\\imath} + 2\\hat{\\jmath} - \\hat{k}\\) on the vector \\(\\vec{b} = 2\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k}\\) is 2 units. Find λ. For this value of λ, find the projection of \\(\\vec{b}\\) on \\(\\vec{a}\\).",
-    "answer": "λ = 5; projection of \\(\\vec{b}\\) on \\(\\vec{a}\\) = 6/√30",
+    "questionText": "The projection of the vector \\(\\vec{a} = \\lambda\\hat{\\imath} + 2\\hat{\\jmath} - \\hat{k}\\) on the vector \\(\\vec{b} = 2\\hat{\\imath} + \\hat{\\jmath} - 2\\hat{k}\\) is 2 units. Find λ. For this value of λ, find the projection of \\(\\vec{b}\\) on \\(\\vec{a}\\).",
+    "answer": "λ = 1; projection of \\(\\vec{b}\\) on \\(\\vec{a}\\) = √6",
     "solutionSteps": [
-      "[1 mark] Projection of \\(\\vec{a}\\) on \\(\\vec{b}\\) = \\(\\frac{\\vec{a} \\cdot \\vec{b}}{|\\vec{b}|}\\) = (2λ − 2 − 2)/3 = 2.",
-      "[1 mark] 2λ − 4 = 6, so λ = 5.",
-      "[1 mark] Now \\(\\vec{a} = 5\\hat{\\imath} + 2\\hat{\\jmath} - \\hat{k}\\), \\(|\\vec{a}|\\) = √30 and \\(\\vec{a} \\cdot \\vec{b}\\) = 6, so the projection of \\(\\vec{b}\\) on \\(\\vec{a}\\) = 6/√30."
+      "[1 mark] Projection of \\(\\vec{a}\\) on \\(\\vec{b}\\) = \\(\\frac{\\vec{a} \\cdot \\vec{b}}{|\\vec{b}|}\\) = (2λ + 2 + 2)/3 = 2.",
+      "[1 mark] 2λ + 4 = 6, so λ = 1.",
+      "[1 mark] Now \\(\\vec{a} = \\hat{\\imath} + 2\\hat{\\jmath} - \\hat{k}\\), \\(|\\vec{a}|\\) = √6 and \\(\\vec{a} \\cdot \\vec{b}\\) = 2 + 2 + 2 = 6, so the projection of \\(\\vec{b}\\) on \\(\\vec{a}\\) = 6/√6 = √6."
     ],
-    "finalAnswer": "λ = 5; projection of \\(\\vec{b}\\) on \\(\\vec{a}\\) = 6/√30",
+    "finalAnswer": "λ = 1; projection of \\(\\vec{b}\\) on \\(\\vec{a}\\) = √6",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -431,7 +434,7 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Express the vector \\(\\vec{a} = 3\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k}\\) as the sum of a vector parallel to \\(\\vec{b} = \\hat{\\imath} + \\hat{\\jmath} + \\hat{k}\\) and a vector perpendicular to \\(\\vec{b}\\).",
     "answer": "\\(\\vec{a} = \\frac{4}{3}(\\hat{\\imath} + \\hat{\\jmath} + \\hat{k}) + \\left(\\frac{5}{3}\\hat{\\imath} - \\frac{7}{3}\\hat{\\jmath} + \\frac{2}{3}\\hat{k}\\right)\\)",
@@ -457,7 +460,7 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "For two non-zero vectors \\(\\vec{a}\\) and \\(\\vec{b}\\), \\(|\\vec{a}| = 4\\), the projection of \\(\\vec{a}\\) on \\(\\vec{b}\\) is 2 and the projection of \\(\\vec{b}\\) on \\(\\vec{a}\\) is 3. Find \\(|\\vec{b}|\\) and the angle between \\(\\vec{a}\\) and \\(\\vec{b}\\).",
     "answer": "\\(|\\vec{b}| = 6\\); θ = π/3",
@@ -482,17 +485,17 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Let \\(\\vec{a} = \\hat{\\imath} + \\hat{\\jmath} - \\hat{k}\\), \\(\\vec{b} = 2\\hat{\\imath} - \\hat{\\jmath} + \\hat{k}\\) and \\(\\vec{d} = \\hat{\\imath} + 2\\hat{\\jmath} - \\hat{k}\\). Find a vector \\(\\vec{c}\\) which is perpendicular to both \\(\\vec{a}\\) and \\(\\vec{b}\\), and satisfies \\(\\vec{c} \\cdot \\vec{d} = 6\\).",
-    "answer": "\\(\\vec{c} = 6\\hat{\\jmath} + 6\\hat{k}\\)",
+    "questionText": "Let \\(\\vec{a} = \\hat{\\imath} + \\hat{\\jmath} - 2\\hat{k}\\), \\(\\vec{b} = 3\\hat{\\imath} - \\hat{\\jmath} + \\hat{k}\\) and \\(\\vec{d} = \\hat{\\imath} + 2\\hat{\\jmath} - \\hat{k}\\). Find a vector \\(\\vec{c}\\) which is perpendicular to both \\(\\vec{a}\\) and \\(\\vec{b}\\), and satisfies \\(\\vec{c} \\cdot \\vec{d} = 22\\).",
+    "answer": "\\(\\vec{c} = 2\\hat{\\imath} + 14\\hat{\\jmath} + 8\\hat{k}\\)",
     "solutionSteps": [
-      "[1 mark] \\(\\vec{c}\\) is parallel to \\(\\vec{a} \\times \\vec{b}\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 1 & 1 & -1 \\\\ 2 & -1 & 1 \\end{vmatrix}\\) = \\(-3\\hat{\\jmath} - 3\\hat{k}\\).",
-      "[0.5 mark] So \\(\\vec{c} = t(-\\hat{\\jmath} - \\hat{k})\\) for some scalar t.",
-      "[1 mark] \\(\\vec{c} \\cdot \\vec{d}\\) = t((0)(1) + (−1)(2) + (−1)(−1)) = 6 ⇒ t = −6.",
-      "[0.5 mark] Hence \\(\\vec{c} = 6\\hat{\\jmath} + 6\\hat{k}\\)."
+      "[1 mark] \\(\\vec{c}\\) is parallel to \\(\\vec{a} \\times \\vec{b}\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 1 & 1 & -2 \\\\ 3 & -1 & 1 \\end{vmatrix}\\) = \\(-\\hat{\\imath} - 7\\hat{\\jmath} - 4\\hat{k}\\).",
+      "[0.5 mark] So \\(\\vec{c} = t(-\\hat{\\imath} - 7\\hat{\\jmath} - 4\\hat{k})\\) for some scalar t.",
+      "[1 mark] \\(\\vec{c} \\cdot \\vec{d}\\) = t((−1)(1) + (−7)(2) + (−4)(−1)) = 22 ⇒ t = −2.",
+      "[0.5 mark] Hence \\(\\vec{c} = 2\\hat{\\imath} + 14\\hat{\\jmath} + 8\\hat{k}\\)."
     ],
-    "finalAnswer": "\\(\\vec{c} = 6\\hat{\\jmath} + 6\\hat{k}\\)",
+    "finalAnswer": "\\(\\vec{c} = 2\\hat{\\imath} + 14\\hat{\\jmath} + 8\\hat{k}\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -508,7 +511,7 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Let \\(\\vec{a} = 2\\hat{\\imath} + \\hat{\\jmath} - 2\\hat{k}\\), \\(\\vec{b} = \\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\) and \\(\\vec{d} = 3\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}\\). Find a vector \\(\\vec{c}\\) which is perpendicular to both \\(\\vec{a}\\) and \\(\\vec{b}\\), and satisfies \\(\\vec{c} \\cdot \\vec{d} = 12\\).",
     "answer": "\\(\\vec{c} = 8\\hat{\\imath} - 8\\hat{\\jmath} + 4\\hat{k}\\)",
@@ -534,7 +537,7 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Find a vector \\(\\vec{c}\\) which is perpendicular to both \\(\\hat{\\imath} - \\hat{\\jmath}\\) and \\(\\hat{\\jmath} - \\hat{k}\\), and satisfies \\(\\vec{c} \\cdot (\\hat{\\imath} + 2\\hat{\\jmath} + 3\\hat{k}) = -18\\). Also find \\(|\\vec{c}|\\).",
     "answer": "\\(\\vec{c} = -3\\hat{\\imath} - 3\\hat{\\jmath} - 3\\hat{k}\\); \\(|\\vec{c}| = 3\\sqrt{3}\\)",
@@ -611,10 +614,10 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Find the area of the parallelogram whose adjacent sides are given by the vectors \\(\\vec{a} = \\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\) and \\(\\vec{b} = 2\\hat{\\imath} + \\hat{\\jmath} - 2\\hat{k}\\).",
+    "questionText": "Find the area of the parallelogram whose adjacent sides are given by the vectors \\(\\vec{a} = \\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\) and \\(\\vec{b} = 2\\hat{\\imath} - 2\\hat{\\jmath} + \\hat{k}\\).",
     "answer": "9 sq. units",
     "solutionSteps": [
-      "[1 mark] \\(\\vec{a} \\times \\vec{b}\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 1 & 2 & 2 \\\\ 2 & 1 & -2 \\end{vmatrix}\\) = \\(-6\\hat{\\imath} + 6\\hat{\\jmath} - 3\\hat{k}\\).",
+      "[1 mark] \\(\\vec{a} \\times \\vec{b}\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 1 & 2 & 2 \\\\ 2 & -2 & 1 \\end{vmatrix}\\) = \\(6\\hat{\\imath} + 3\\hat{\\jmath} - 6\\hat{k}\\).",
       "[1 mark] Area = \\(|\\vec{a} \\times \\vec{b}|\\) = √(36 + 36 + 9) = 9 sq. units."
     ],
     "finalAnswer": "9 sq. units",
@@ -660,13 +663,13 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Find a unit vector perpendicular to each of the vectors \\(\\vec{a} = \\hat{\\imath} - \\hat{\\jmath} + \\hat{k}\\) and \\(\\vec{b} = 2\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}\\).",
-    "answer": "\\(\\pm \\frac{1}{\\sqrt{2}}(\\hat{\\jmath} + \\hat{k})\\)",
+    "questionText": "Find a unit vector perpendicular to each of the vectors \\(\\vec{a} = \\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k}\\) and \\(\\vec{b} = 2\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}\\).",
+    "answer": "\\(\\pm \\frac{1}{\\sqrt{35}}(-\\hat{\\imath} + 5\\hat{\\jmath} + 3\\hat{k})\\)",
     "solutionSteps": [
-      "[1 mark] \\(\\vec{a} \\times \\vec{b}\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 1 & -1 & 1 \\\\ 2 & 1 & -1 \\end{vmatrix}\\) = \\(3\\hat{\\jmath} + 3\\hat{k}\\).",
-      "[1 mark] Its modulus is 3√2, so the required unit vectors are \\(\\pm \\frac{1}{\\sqrt{2}}(\\hat{\\jmath} + \\hat{k})\\)."
+      "[1 mark] \\(\\vec{a} \\times \\vec{b}\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 1 & -1 & 2 \\\\ 2 & 1 & -1 \\end{vmatrix}\\) = \\(-\\hat{\\imath} + 5\\hat{\\jmath} + 3\\hat{k}\\).",
+      "[1 mark] Its modulus is √(1 + 25 + 9) = √35, so the required unit vectors are \\(\\pm \\frac{1}{\\sqrt{35}}(-\\hat{\\imath} + 5\\hat{\\jmath} + 3\\hat{k})\\)."
     ],
-    "finalAnswer": "\\(\\pm \\frac{1}{\\sqrt{2}}(\\hat{\\jmath} + \\hat{k})\\)",
+    "finalAnswer": "\\(\\pm \\frac{1}{\\sqrt{35}}(-\\hat{\\imath} + 5\\hat{\\jmath} + 3\\hat{k})\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -712,8 +715,8 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "questionText": "The diagonals of a parallelogram are given by the vectors \\(2\\hat{\\imath} + 2\\hat{\\jmath} + \\hat{k}\\) and \\(\\hat{\\imath} - 2\\hat{\\jmath} + 2\\hat{k}\\). Find the area of the parallelogram.",
     "answer": "9/2 sq. units",
     "solutionSteps": [
-      "[1 mark] \\(\\vec{d}_1 \\times \\vec{d}_2\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 2 & 2 & 1 \\\\ 1 & -2 & 2 \\end{vmatrix}\\) = \\(6\\hat{\\imath} - 3\\hat{\\jmath} - 6\\hat{k}\\), with modulus 9.",
-      "[1 mark] Area = \\(\\frac{1}{2}|\\vec{d}_1 \\times \\vec{d}_2|\\) = 9/2 sq. units."
+      "[1 mark] Let \\(\\vec{d}_1 = 2\\hat{\\imath} + 2\\hat{\\jmath} + \\hat{k}\\) and \\(\\vec{d}_2 = \\hat{\\imath} - 2\\hat{\\jmath} + 2\\hat{k}\\). Then \\(\\vec{d}_1 \\times \\vec{d}_2\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 2 & 2 & 1 \\\\ 1 & -2 & 2 \\end{vmatrix}\\) = \\(6\\hat{\\imath} - 3\\hat{\\jmath} - 6\\hat{k}\\), with modulus 9.",
+      "[1 mark] Area of the parallelogram = \\(\\frac{1}{2}|\\vec{d}_1 \\times \\vec{d}_2|\\) (diagonal form) = 9/2 sq. units."
     ],
     "finalAnswer": "9/2 sq. units",
     "isCompetencyBased": false,
@@ -862,9 +865,9 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "5",
     "solutionSteps": [
-      "[1 mark] \\(|\\vec{a} + \\vec{b}|^{2} + |\\vec{a} - \\vec{b}|^{2} = 2(|\\vec{a}|^{2} + |\\vec{b}|^{2})\\) = 2(9 + 16) = 50, so \\(|\\vec{a} - \\vec{b}|^{2}\\) = 50 − 25 = 25 and \\(|\\vec{a} - \\vec{b}|\\) = 5. (Here \\(\\vec{a} \\cdot \\vec{b}\\) = 0, so the vectors are perpendicular.) Correct option: (a)."
+      "[1 mark] \\(|\\vec{a} + \\vec{b}|^{2} + |\\vec{a} - \\vec{b}|^{2} = 2(|\\vec{a}|^{2} + |\\vec{b}|^{2})\\) = 2(9 + 16) = 50, so \\(|\\vec{a} - \\vec{b}|^{2}\\) = 50 − 25 = 25 and \\(|\\vec{a} - \\vec{b}|\\) = 5. (Here \\(\\vec{a} \\cdot \\vec{b}\\) = 0, so the vectors are perpendicular.) Correct option: (A)."
     ],
-    "finalAnswer": "(a) 5",
+    "finalAnswer": "(A) 5",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -891,9 +894,9 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "√7",
     "solutionSteps": [
-      "[1 mark] \\(|\\vec{a} + \\vec{b}|^{2} = |\\vec{a}|^{2} + 2\\,\\vec{a} \\cdot \\vec{b} + |\\vec{b}|^{2}\\) = 4 + 2(−3) + 9 = 7, so \\(|\\vec{a} + \\vec{b}|\\) = √7. (√19 comes from taking the dot product as +3.) Correct option: (b)."
+      "[1 mark] \\(|\\vec{a} + \\vec{b}|^{2} = |\\vec{a}|^{2} + 2\\,\\vec{a} \\cdot \\vec{b} + |\\vec{b}|^{2}\\) = 4 + 2(−3) + 9 = 7, so \\(|\\vec{a} + \\vec{b}|\\) = √7. (√19 comes from taking the dot product as +3.) Correct option: (B)."
     ],
-    "finalAnswer": "(b) √7",
+    "finalAnswer": "(B) √7",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -920,9 +923,9 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "20/3",
     "solutionSteps": [
-      "[1 mark] Projection = \\(\\frac{\\vec{a} \\cdot \\vec{b}}{|\\vec{b}|}\\) = (2 + 6 + 12)/3 = 20/3. (20/7 is the projection of the second vector on the first.) Correct option: (b)."
+      "[1 mark] Projection = \\(\\frac{\\vec{a} \\cdot \\vec{b}}{|\\vec{b}|}\\) = (2 + 6 + 12)/3 = 20/3. (20/7 is the projection of the second vector on the first.) Correct option: (B)."
     ],
-    "finalAnswer": "(b) 20/3",
+    "finalAnswer": "(B) 20/3",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -938,7 +941,7 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "A vector of magnitude 6 which is equally inclined to the x-axis and the y-axis, and perpendicular to the z-axis, is",
     "options": [
@@ -949,9 +952,9 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "\\(\\pm 3\\sqrt{2}(\\hat{\\imath} + \\hat{\\jmath})\\)",
     "solutionSteps": [
-      "[1 mark] Perpendicular to the z-axis: cos γ = 0, so cos²α + cos²β = 1 with α = β, giving cos α = cos β = 1/√2 or cos α = cos β = −1/√2 (the same sign, since α = β). The vector is \\(\\pm 6\\cdot\\frac{1}{\\sqrt{2}}(\\hat{\\imath} + \\hat{\\jmath}) = \\pm 3\\sqrt{2}(\\hat{\\imath} + \\hat{\\jmath})\\). Correct option: (b)."
+      "[1 mark] Perpendicular to the z-axis: cos γ = 0, so cos²α + cos²β = 1 with α = β, giving cos α = cos β = 1/√2 or cos α = cos β = −1/√2 (the same sign, since α = β). The vector is \\(\\pm 6\\cdot\\frac{1}{\\sqrt{2}}(\\hat{\\imath} + \\hat{\\jmath}) = \\pm 3\\sqrt{2}(\\hat{\\imath} + \\hat{\\jmath})\\). Correct option: (B)."
     ],
-    "finalAnswer": "(b) \\(\\pm 3\\sqrt{2}(\\hat{\\imath} + \\hat{\\jmath})\\)",
+    "finalAnswer": "(B) \\(\\pm 3\\sqrt{2}(\\hat{\\imath} + \\hat{\\jmath})\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -967,7 +970,7 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "The angle which the vector \\(-2\\hat{\\imath} + \\hat{\\jmath} - 2\\hat{k}\\) makes with the positive direction of the x-axis is",
     "options": [
@@ -978,9 +981,9 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "π − cos⁻¹(2/3)",
     "solutionSteps": [
-      "[1 mark] The magnitude is 3, so the direction cosine along the x-axis is l = −2/3. Then α = cos⁻¹(−2/3) = π − cos⁻¹(2/3), an obtuse angle. Correct option: (b)."
+      "[1 mark] The magnitude is 3, so the direction cosine along the x-axis is l = −2/3. Then α = cos⁻¹(−2/3) = π − cos⁻¹(2/3), an obtuse angle. Correct option: (B)."
     ],
-    "finalAnswer": "(b) π − cos⁻¹(2/3)",
+    "finalAnswer": "(B) π − cos⁻¹(2/3)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -996,7 +999,7 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Easy",
     "bloomSkill": "Applying",
     "questionText": "The position vector of the point which divides the line segment joining the points with position vectors \\(\\hat{\\imath} + 2\\hat{\\jmath}\\) and \\(3\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k}\\) externally in the ratio 2 : 1 is",
     "options": [
@@ -1007,9 +1010,9 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "\\(5\\hat{\\imath} - 4\\hat{\\jmath} + 4\\hat{k}\\)",
     "solutionSteps": [
-      "[1 mark] External division in the ratio m : n = 2 : 1: \\(\\frac{2(3\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k}) - (\\hat{\\imath} + 2\\hat{\\jmath})}{2 - 1} = 5\\hat{\\imath} - 4\\hat{\\jmath} + 4\\hat{k}\\). Correct option: (b)."
+      "[1 mark] External division in the ratio m : n = 2 : 1: \\(\\frac{2(3\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k}) - (\\hat{\\imath} + 2\\hat{\\jmath})}{2 - 1} = 5\\hat{\\imath} - 4\\hat{\\jmath} + 4\\hat{k}\\). Correct option: (B)."
     ],
-    "finalAnswer": "(b) \\(5\\hat{\\imath} - 4\\hat{\\jmath} + 4\\hat{k}\\)",
+    "finalAnswer": "(B) \\(5\\hat{\\imath} - 4\\hat{\\jmath} + 4\\hat{k}\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1025,7 +1028,7 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Easy",
     "bloomSkill": "Applying",
     "questionText": "A vector \\(\\vec{r}\\) of magnitude 2√3 makes equal acute angles with the three coordinate axes. Then \\(\\vec{r}\\) is",
     "options": [
@@ -1036,9 +1039,9 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "\\(2(\\hat{\\imath} + \\hat{\\jmath} + \\hat{k})\\)",
     "solutionSteps": [
-      "[1 mark] Equal angles: l = m = n and 3l² = 1, so l = 1/√3 (acute, so positive). Then \\(\\vec{r} = 2\\sqrt{3}\\cdot\\frac{1}{\\sqrt{3}}(\\hat{\\imath} + \\hat{\\jmath} + \\hat{k}) = 2(\\hat{\\imath} + \\hat{\\jmath} + \\hat{k})\\). Correct option: (c)."
+      "[1 mark] Equal angles: l = m = n and 3l² = 1, so l = 1/√3 (acute, so positive). Then \\(\\vec{r} = 2\\sqrt{3}\\cdot\\frac{1}{\\sqrt{3}}(\\hat{\\imath} + \\hat{\\jmath} + \\hat{k}) = 2(\\hat{\\imath} + \\hat{\\jmath} + \\hat{k})\\). Correct option: (C)."
     ],
-    "finalAnswer": "(c) \\(2(\\hat{\\imath} + \\hat{\\jmath} + \\hat{k})\\)",
+    "finalAnswer": "(C) \\(2(\\hat{\\imath} + \\hat{\\jmath} + \\hat{k})\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",

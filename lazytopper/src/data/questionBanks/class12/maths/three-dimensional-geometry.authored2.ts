@@ -15,14 +15,14 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED2: CanonicalQuestion[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In a fertiliser plant at Kandla, two straight pipelines carry steam and cooling water past each other without touching. Taking a corner of the plant floor as the origin and distances in metres, the steam pipeline runs along the line \\(\\frac{x}{1} = \\frac{y - 1}{2} = \\frac{z + 1}{2}\\) and the water pipeline runs along the line \\(\\frac{x + 2}{2} = \\frac{y - 2}{1} = \\frac{z + 4}{-2}\\). Based on the above information, answer the following questions: (i) Write the direction ratios of the two pipelines and show that the pipelines are not parallel. (ii) Show that the two pipelines are perpendicular to each other. (iii)(a) Find the shortest distance between the two pipelines.",
+    "questionText": "In a fertiliser plant at Kandla, two straight pipelines carry steam and cooling water past each other without touching. Taking a corner of the plant floor as the origin and distances in metres, the steam pipeline runs along the line \\(\\frac{x - 1}{1} = \\frac{y}{2} = \\frac{z + 1}{2}\\) and the water pipeline runs along the line \\(\\frac{x + 1}{2} = \\frac{y - 1}{1} = \\frac{z + 4}{-2}\\). Based on the above information, answer the following questions: (i) Write the direction ratios of the two pipelines and show that the pipelines are not parallel. (ii) Show that the two pipelines are perpendicular to each other. (iii)(a) Find the shortest distance between the two pipelines.",
     "answer": "(i) 1, 2, 2 and 2, 1, −2; not proportional, so not parallel (ii) sum of products of direction ratios is 0, so perpendicular (iii)(a) 3 m",
     "solutionSteps": [
       "[1 mark] (i) Direction ratios: steam pipeline 1, 2, 2; water pipeline 2, 1, −2. Since 1/2 ≠ 2/1, they are not proportional, so the pipelines are not parallel.",
       "[1 mark] (ii) (1)(2) + (2)(1) + (2)(−2) = 2 + 2 − 4 = 0, so the pipelines are perpendicular to each other.",
-      "[1 mark] (iii)(a) \\(\\vec{a}_1 = \\hat{\\jmath} - \\hat{k}\\), \\(\\vec{a}_2 = -2\\hat{\\imath} + 2\\hat{\\jmath} - 4\\hat{k}\\); \\(\\vec{b}_1 \\times \\vec{b}_2\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 1 & 2 & 2 \\\\ 2 & 1 & -2 \\end{vmatrix}\\) = \\(-6\\hat{\\imath} + 6\\hat{\\jmath} - 3\\hat{k}\\), and \\(|\\vec{b}_1 \\times \\vec{b}_2|\\) = 9.",
+      "[1 mark] (iii)(a) \\(\\vec{a}_1 = \\hat{\\imath} - \\hat{k}\\), \\(\\vec{a}_2 = -\\hat{\\imath} + \\hat{\\jmath} - 4\\hat{k}\\); \\(\\vec{b}_1 \\times \\vec{b}_2\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 1 & 2 & 2 \\\\ 2 & 1 & -2 \\end{vmatrix}\\) = \\(-6\\hat{\\imath} + 6\\hat{\\jmath} - 3\\hat{k}\\), and \\(|\\vec{b}_1 \\times \\vec{b}_2|\\) = 9.",
       "[0.5 mark] \\(\\vec{a}_2 - \\vec{a}_1 = -2\\hat{\\imath} + \\hat{\\jmath} - 3\\hat{k}\\), so \\((\\vec{a}_2 - \\vec{a}_1) \\cdot (\\vec{b}_1 \\times \\vec{b}_2)\\) = (−2)(−6) + (1)(6) + (−3)(−3) = 27.",
-      "[0.5 mark] Shortest distance = 27/9 = 3 m."
+      "[0.5 mark] Shortest distance = \\(\\frac{|(\\vec{a}_2 - \\vec{a}_1) \\cdot (\\vec{b}_1 \\times \\vec{b}_2)|}{|\\vec{b}_1 \\times \\vec{b}_2|}\\) = 27/9 = 3 m."
     ],
     "finalAnswer": "(i) 1, 2, 2 and 2, 1, −2; not proportional, so not parallel (ii) sum of products of direction ratios is 0, so perpendicular (iii)(a) 3 m",
     "isCompetencyBased": true,
@@ -42,7 +42,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED2: CanonicalQuestion[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In a fertiliser plant at Kandla, two straight pipelines carry steam and cooling water past each other without touching. Taking a corner of the plant floor as the origin and distances in metres, the steam pipeline runs along the line \\(\\frac{x}{1} = \\frac{y - 1}{2} = \\frac{z + 1}{2}\\) and the water pipeline runs along the line \\(\\frac{x + 2}{2} = \\frac{y - 2}{1} = \\frac{z + 4}{-2}\\). Based on the above information, answer the following questions: (i) Write the direction ratios of the two pipelines and show that the pipelines are not parallel. (ii) Show that the two pipelines are perpendicular to each other. (iii)(b) An inspection shaft is to be drilled in a straight line through the point (1, 0, 2) so that it is perpendicular to both pipelines. Find the vector and the Cartesian equations of the line of the shaft.",
+    "questionText": "In a fertiliser plant at Kandla, two straight pipelines carry steam and cooling water past each other without touching. Taking a corner of the plant floor as the origin and distances in metres, the steam pipeline runs along the line \\(\\frac{x - 1}{1} = \\frac{y}{2} = \\frac{z + 1}{2}\\) and the water pipeline runs along the line \\(\\frac{x + 1}{2} = \\frac{y - 1}{1} = \\frac{z + 4}{-2}\\). Based on the above information, answer the following questions: (i) Write the direction ratios of the two pipelines and show that the pipelines are not parallel. (ii) Show that the two pipelines are perpendicular to each other. (iii)(b) An inspection shaft is to be drilled in a straight line through the point (1, 0, 2) so that it is perpendicular to both pipelines. Find the vector and the Cartesian equations of the line of the shaft.",
     "answer": "(i) 1, 2, 2 and 2, 1, −2; not proportional, so not parallel (ii) sum of products of direction ratios is 0, so perpendicular (iii)(b) \\(\\vec{r} = (\\hat{\\imath} + 2\\hat{k}) + \\lambda(2\\hat{\\imath} - 2\\hat{\\jmath} + \\hat{k})\\), i.e. \\(\\frac{x - 1}{2} = \\frac{y}{-2} = \\frac{z - 2}{1}\\)",
     "solutionSteps": [
       "[1 mark] (i) Direction ratios: steam pipeline 1, 2, 2; water pipeline 2, 1, −2. Since 1/2 ≠ 2/1, they are not proportional, so the pipelines are not parallel.",
@@ -569,7 +569,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED2: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Find the vector and the Cartesian equations of the line passing through the point (0, −2, 1) and perpendicular to each of the lines \\(\\frac{x - 1}{2} = \\frac{y - 1}{1} = \\frac{z}{-2}\\) and \\(\\frac{x + 2}{1} = \\frac{y}{1} = \\frac{z - 3}{1}\\). Also find the angle which this line makes with the x-axis.",
+    "questionText": "Find the vector and the Cartesian equations of the line passing through the point (0, −2, 1) and perpendicular to each of the lines \\(\\frac{x - 1}{2} = \\frac{y - 1}{1} = \\frac{z}{-2}\\) and \\(\\frac{x + 2}{1} = \\frac{y}{1} = \\frac{z - 3}{1}\\). Also find the acute angle which this line makes with the x-axis.",
     "answer": "\\(\\vec{r} = (-2\\hat{\\jmath} + \\hat{k}) + \\lambda(3\\hat{\\imath} - 4\\hat{\\jmath} + \\hat{k})\\); \\(\\frac{x}{3} = \\frac{y + 2}{-4} = \\frac{z - 1}{1}\\); angle with the x-axis cos⁻¹(3/√26)",
     "solutionSteps": [
       "[1 mark] Direction ratios of the given lines: 2, 1, −2 and 1, 1, 1. Let the required line have direction ratios a, b, c: 2a + b − 2c = 0 and a + b + c = 0.",
@@ -594,18 +594,18 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED2: CanonicalQuestion[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Show that the lines \\(\\frac{x - 1}{1} = \\frac{y + 1}{2} = \\frac{z}{-1}\\) and \\(\\frac{x - 8}{3} = \\frac{y + 1}{-1} = \\frac{z - 3}{2}\\) intersect, and find their point of intersection. Hence find the vector and the Cartesian equations of the line passing through this point and perpendicular to both the given lines.",
-    "answer": "They meet at (2, 1, −1); required line \\(\\vec{r} = (2\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}) + \\lambda(3\\hat{\\imath} - 5\\hat{\\jmath} - 7\\hat{k})\\), i.e. \\(\\frac{x - 2}{3} = \\frac{y - 1}{-5} = \\frac{z + 1}{-7}\\)",
+    "answer": "They meet at (2, 1, −1); required line \\(\\vec{r} = (2\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}) + t(3\\hat{\\imath} - 5\\hat{\\jmath} - 7\\hat{k})\\), i.e. \\(\\frac{x - 2}{3} = \\frac{y - 1}{-5} = \\frac{z + 1}{-7}\\)",
     "solutionSteps": [
       "[1 mark] General points: (λ + 1, 2λ − 1, −λ) on the first line and (3μ + 8, −μ − 1, 2μ + 3) on the second line.",
       "[1 mark] Equating coordinates: λ + 1 = 3μ + 8; 2λ − 1 = −μ − 1; −λ = 2μ + 3. The first two give λ = 1, μ = −2, and these satisfy the third equation, so the lines intersect.",
       "[0.5 mark] The point of intersection is (2, 1, −1).",
       "[1.5 marks] The required line is perpendicular to both, so it is parallel to \\(\\hat{\\imath} + 2\\hat{\\jmath} - \\hat{k}\\) × \\(3\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k}\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 1 & 2 & -1 \\\\ 3 & -1 & 2 \\end{vmatrix}\\) = \\(3\\hat{\\imath} - 5\\hat{\\jmath} - 7\\hat{k}\\), i.e. direction ratios 3, −5, −7.",
-      "[1 mark] Vector equation: \\(\\vec{r} = (2\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}) + \\lambda(3\\hat{\\imath} - 5\\hat{\\jmath} - 7\\hat{k})\\); Cartesian equation: \\(\\frac{x - 2}{3} = \\frac{y - 1}{-5} = \\frac{z + 1}{-7}\\)."
+      "[1 mark] Vector equation: \\(\\vec{r} = (2\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}) + t(3\\hat{\\imath} - 5\\hat{\\jmath} - 7\\hat{k})\\); Cartesian equation: \\(\\frac{x - 2}{3} = \\frac{y - 1}{-5} = \\frac{z + 1}{-7}\\)."
     ],
-    "finalAnswer": "They meet at (2, 1, −1); required line \\(\\vec{r} = (2\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}) + \\lambda(3\\hat{\\imath} - 5\\hat{\\jmath} - 7\\hat{k})\\), i.e. \\(\\frac{x - 2}{3} = \\frac{y - 1}{-5} = \\frac{z + 1}{-7}\\)",
+    "finalAnswer": "They meet at (2, 1, −1); required line \\(\\vec{r} = (2\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}) + t(3\\hat{\\imath} - 5\\hat{\\jmath} - 7\\hat{k})\\), i.e. \\(\\frac{x - 2}{3} = \\frac{y - 1}{-5} = \\frac{z + 1}{-7}\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -624,15 +624,15 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED2: CanonicalQuestion[] = [
     "difficulty": "Hard",
     "bloomSkill": "Applying",
     "questionText": "Show that the lines \\(\\frac{x - 1}{2} = \\frac{y - 3}{1} = \\frac{z}{-3}\\) and \\(\\frac{x + 2}{1} = \\frac{4 - y}{2} = \\frac{2z - 4}{2}\\) intersect, and find their point of intersection. Hence find the vector and the Cartesian equations of the line passing through this point and perpendicular to both the given lines.",
-    "answer": "They meet at (−1, 2, 3); required line \\(\\vec{r} = (-\\hat{\\imath} + 2\\hat{\\jmath} + 3\\hat{k}) + \\lambda(\\hat{\\imath} + \\hat{\\jmath} + \\hat{k})\\), i.e. \\(\\frac{x + 1}{1} = \\frac{y - 2}{1} = \\frac{z - 3}{1}\\)",
+    "answer": "They meet at (−1, 2, 3); required line \\(\\vec{r} = (-\\hat{\\imath} + 2\\hat{\\jmath} + 3\\hat{k}) + t(\\hat{\\imath} + \\hat{\\jmath} + \\hat{k})\\), i.e. \\(\\frac{x + 1}{1} = \\frac{y - 2}{1} = \\frac{z - 3}{1}\\)",
     "solutionSteps": [
       "[1 mark] In standard form the lines are \\(\\frac{x - 1}{2} = \\frac{y - 3}{1} = \\frac{z}{-3}\\) and \\(\\frac{x + 2}{1} = \\frac{y - 4}{-2} = \\frac{z - 2}{1}\\). General points: (2λ + 1, λ + 3, −3λ) on the first line and (μ − 2, 4 − 2μ, μ + 2) on the second line.",
       "[1 mark] Equating coordinates: 2λ + 1 = μ − 2; λ + 3 = 4 − 2μ; −3λ = μ + 2. The first two give λ = −1, μ = 1, and these satisfy the third equation, so the lines intersect.",
       "[0.5 mark] The point of intersection is (−1, 2, 3).",
       "[1.5 marks] The required line is perpendicular to both, so it is parallel to \\(2\\hat{\\imath} + \\hat{\\jmath} - 3\\hat{k}\\) × \\(\\hat{\\imath} - 2\\hat{\\jmath} + \\hat{k}\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 2 & 1 & -3 \\\\ 1 & -2 & 1 \\end{vmatrix}\\) = \\(-5\\hat{\\imath} - 5\\hat{\\jmath} - 5\\hat{k}\\), i.e. direction ratios 1, 1, 1.",
-      "[1 mark] Vector equation: \\(\\vec{r} = (-\\hat{\\imath} + 2\\hat{\\jmath} + 3\\hat{k}) + \\lambda(\\hat{\\imath} + \\hat{\\jmath} + \\hat{k})\\); Cartesian equation: \\(\\frac{x + 1}{1} = \\frac{y - 2}{1} = \\frac{z - 3}{1}\\)."
+      "[1 mark] Vector equation: \\(\\vec{r} = (-\\hat{\\imath} + 2\\hat{\\jmath} + 3\\hat{k}) + t(\\hat{\\imath} + \\hat{\\jmath} + \\hat{k})\\); Cartesian equation: \\(\\frac{x + 1}{1} = \\frac{y - 2}{1} = \\frac{z - 3}{1}\\)."
     ],
-    "finalAnswer": "They meet at (−1, 2, 3); required line \\(\\vec{r} = (-\\hat{\\imath} + 2\\hat{\\jmath} + 3\\hat{k}) + \\lambda(\\hat{\\imath} + \\hat{\\jmath} + \\hat{k})\\), i.e. \\(\\frac{x + 1}{1} = \\frac{y - 2}{1} = \\frac{z - 3}{1}\\)",
+    "finalAnswer": "They meet at (−1, 2, 3); required line \\(\\vec{r} = (-\\hat{\\imath} + 2\\hat{\\jmath} + 3\\hat{k}) + t(\\hat{\\imath} + \\hat{\\jmath} + \\hat{k})\\), i.e. \\(\\frac{x + 1}{1} = \\frac{y - 2}{1} = \\frac{z - 3}{1}\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -648,18 +648,18 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED2: CanonicalQuestion[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Show that the lines \\(\\vec{r} = (\\hat{\\imath} + \\hat{\\jmath} - 2\\hat{k}) + \\lambda(\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k})\\) and \\(\\vec{r} = (5\\hat{\\imath} + \\hat{k}) + \\mu(2\\hat{\\imath} + \\hat{\\jmath} - \\hat{k})\\) intersect, and find their point of intersection. Hence find the vector and the Cartesian equations of the line passing through this point and perpendicular to both the given lines.",
-    "answer": "They meet at (3, −1, 2); required line \\(\\vec{r} = (3\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k}) + \\lambda(\\hat{\\imath} - 5\\hat{\\jmath} - 3\\hat{k})\\), i.e. \\(\\frac{x - 3}{1} = \\frac{y + 1}{-5} = \\frac{z - 2}{-3}\\)",
+    "answer": "They meet at (3, −1, 2); required line \\(\\vec{r} = (3\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k}) + t(\\hat{\\imath} - 5\\hat{\\jmath} - 3\\hat{k})\\), i.e. \\(\\frac{x - 3}{1} = \\frac{y + 1}{-5} = \\frac{z - 2}{-3}\\)",
     "solutionSteps": [
       "[1 mark] General points: (λ + 1, 1 − λ, 2λ − 2) on the first line and (2μ + 5, μ, 1 − μ) on the second line.",
       "[1 mark] Equating coordinates: λ + 1 = 2μ + 5; 1 − λ = μ; 2λ − 2 = 1 − μ. The first two give λ = 2, μ = −1, and these satisfy the third equation, so the lines intersect.",
       "[0.5 mark] The point of intersection is (3, −1, 2).",
       "[1.5 marks] The required line is perpendicular to both, so it is parallel to \\(\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k}\\) × \\(2\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 1 & -1 & 2 \\\\ 2 & 1 & -1 \\end{vmatrix}\\) = \\(-\\hat{\\imath} + 5\\hat{\\jmath} + 3\\hat{k}\\), i.e. direction ratios 1, −5, −3.",
-      "[1 mark] Vector equation: \\(\\vec{r} = (3\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k}) + \\lambda(\\hat{\\imath} - 5\\hat{\\jmath} - 3\\hat{k})\\); Cartesian equation: \\(\\frac{x - 3}{1} = \\frac{y + 1}{-5} = \\frac{z - 2}{-3}\\)."
+      "[1 mark] Vector equation: \\(\\vec{r} = (3\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k}) + t(\\hat{\\imath} - 5\\hat{\\jmath} - 3\\hat{k})\\); Cartesian equation: \\(\\frac{x - 3}{1} = \\frac{y + 1}{-5} = \\frac{z - 2}{-3}\\)."
     ],
-    "finalAnswer": "They meet at (3, −1, 2); required line \\(\\vec{r} = (3\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k}) + \\lambda(\\hat{\\imath} - 5\\hat{\\jmath} - 3\\hat{k})\\), i.e. \\(\\frac{x - 3}{1} = \\frac{y + 1}{-5} = \\frac{z - 2}{-3}\\)",
+    "finalAnswer": "They meet at (3, −1, 2); required line \\(\\vec{r} = (3\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k}) + t(\\hat{\\imath} - 5\\hat{\\jmath} - 3\\hat{k})\\), i.e. \\(\\frac{x - 3}{1} = \\frac{y + 1}{-5} = \\frac{z - 2}{-3}\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -677,7 +677,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED2: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Find the vector and the Cartesian equations of the line passing through the point (1, −1, 2) and perpendicular to each of the lines \\(\\frac{2x - 1}{4} = \\frac{3 - y}{1} = \\frac{z + 1}{2}\\) and \\(\\frac{4 - x}{3} = \\frac{2y + 2}{4} = \\frac{1 - z}{1}\\). Also find the angle which this line makes with the y-axis.",
+    "questionText": "Find the vector and the Cartesian equations of the line passing through the point (1, −1, 2) and perpendicular to each of the lines \\(\\frac{2x - 1}{4} = \\frac{3 - y}{1} = \\frac{z + 1}{2}\\) and \\(\\frac{4 - x}{3} = \\frac{2y + 2}{4} = \\frac{1 - z}{1}\\). Also find the acute angle which this line makes with the y-axis.",
     "answer": "\\(\\vec{r} = (\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k}) + \\lambda(3\\hat{\\imath} + 4\\hat{\\jmath} - \\hat{k})\\); \\(\\frac{x - 1}{3} = \\frac{y + 1}{4} = \\frac{z - 2}{-1}\\); angle with the y-axis cos⁻¹(2√26/13)",
     "solutionSteps": [
       "[1 mark] In standard form the lines are \\(\\frac{x - \\frac{1}{2}}{2} = \\frac{y - 3}{-1} = \\frac{z + 1}{2}\\) and \\(\\frac{x - 4}{-3} = \\frac{y + 1}{2} = \\frac{z - 1}{-1}\\), so their direction ratios are 2, −1, 2 and −3, 2, −1.",
@@ -732,16 +732,16 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED2: CanonicalQuestion[] = [
     "difficulty": "Hard",
     "bloomSkill": "Applying",
     "questionText": "Find the value of k for which the lines \\(\\vec{r} = (\\hat{\\imath} + 2\\hat{k}) + \\lambda(2\\hat{\\imath} + k\\hat{\\jmath} - \\hat{k})\\) and \\(\\vec{r} = (4\\hat{\\imath} + 2\\hat{\\jmath} + 4\\hat{k}) + \\mu(\\hat{\\imath} + \\hat{\\jmath} + 3\\hat{k})\\) are perpendicular. For this value of k, show that the lines intersect and find their point of intersection. Hence write the vector equation of the line through this point that is perpendicular to both the given lines.",
-    "answer": "k = 1; they meet at (3, 1, 1); \\(\\vec{r} = (3\\hat{\\imath} + \\hat{\\jmath} + \\hat{k}) + \\lambda(4\\hat{\\imath} - 7\\hat{\\jmath} + \\hat{k})\\)",
+    "answer": "k = 1; they meet at (3, 1, 1); \\(\\vec{r} = (3\\hat{\\imath} + \\hat{\\jmath} + \\hat{k}) + t(4\\hat{\\imath} - 7\\hat{\\jmath} + \\hat{k})\\)",
     "solutionSteps": [
       "[1 mark] Perpendicular: (2)(1) + (k)(1) + (−1)(3) = 0 ⇒ k − 1 = 0 ⇒ k = 1.",
       "[0.5 mark] With k = 1, general points are (2λ + 1, λ, 2 − λ) and (μ + 4, μ + 2, 3μ + 4).",
       "[1 mark] Equating x and y: 2λ + 1 = μ + 4 and λ = μ + 2 give λ = 1, μ = −1. Check z: 2 − 1 = 1 and 3(−1) + 4 = 1, equal, so the lines intersect.",
       "[0.5 mark] The point of intersection is (3, 1, 1).",
       "[1 mark] A vector perpendicular to both lines is \\((2\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}) \\times (\\hat{\\imath} + \\hat{\\jmath} + 3\\hat{k})\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 2 & 1 & -1 \\\\ 1 & 1 & 3 \\end{vmatrix}\\) = \\(4\\hat{\\imath} - 7\\hat{\\jmath} + \\hat{k}\\).",
-      "[1 mark] Required line: \\(\\vec{r} = (3\\hat{\\imath} + \\hat{\\jmath} + \\hat{k}) + \\lambda(4\\hat{\\imath} - 7\\hat{\\jmath} + \\hat{k})\\)."
+      "[1 mark] Required line: \\(\\vec{r} = (3\\hat{\\imath} + \\hat{\\jmath} + \\hat{k}) + t(4\\hat{\\imath} - 7\\hat{\\jmath} + \\hat{k})\\)."
     ],
-    "finalAnswer": "k = 1; they meet at (3, 1, 1); \\(\\vec{r} = (3\\hat{\\imath} + \\hat{\\jmath} + \\hat{k}) + \\lambda(4\\hat{\\imath} - 7\\hat{\\jmath} + \\hat{k})\\)",
+    "finalAnswer": "k = 1; they meet at (3, 1, 1); \\(\\vec{r} = (3\\hat{\\imath} + \\hat{\\jmath} + \\hat{k}) + t(4\\hat{\\imath} - 7\\hat{\\jmath} + \\hat{k})\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -760,16 +760,16 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED2: CanonicalQuestion[] = [
     "difficulty": "Hard",
     "bloomSkill": "Applying",
     "questionText": "The lines \\(\\frac{x + 1}{3} = \\frac{y - 2}{2\\lambda} = \\frac{z - 1}{1}\\) and \\(\\frac{x - 2}{\\lambda + 1} = \\frac{y + 1}{-1} = \\frac{z - 4}{2}\\) are perpendicular to each other. Find the value of λ. For this value of λ, the point B(2, m, 2) lies on the first line; find m. Also write the vector and the Cartesian equations of the line through B parallel to the second line.",
-    "answer": "λ = −5; m = −8; \\(\\vec{r} = (2\\hat{\\imath} - 8\\hat{\\jmath} + 2\\hat{k}) + \\lambda(-4\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k})\\), i.e. \\(\\frac{x - 2}{-4} = \\frac{y + 8}{-1} = \\frac{z - 2}{2}\\)",
+    "answer": "λ = −5; m = −8; \\(\\vec{r} = (2\\hat{\\imath} - 8\\hat{\\jmath} + 2\\hat{k}) + \\mu(-4\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k})\\), i.e. \\(\\frac{x - 2}{-4} = \\frac{y + 8}{-1} = \\frac{z - 2}{2}\\)",
     "solutionSteps": [
       "[1 mark] Direction ratios of the lines: 3, 2λ, 1 and λ + 1, −1, 2.",
       "[1 mark] Perpendicular: 3(λ + 1) + (2λ)(−1) + (1)(2) = 0 ⇒ λ + 5 = 0.",
       "[0.5 mark] So λ = −5, and the direction ratios are 3, −10, 1 and −4, −1, 2.",
       "[1 mark] B lies on the first line, \\(\\frac{x + 1}{3} = \\frac{y - 2}{-10} = \\frac{z - 1}{1}\\): from the z-coordinate, (2 − 1)/1 = 1, and (2 + 1)/3 = 1 also holds, so (m − 2)/(−10) = 1.",
       "[0.5 mark] Hence m = −8, i.e. B(2, −8, 2).",
-      "[1 mark] Line through B parallel to the second line: \\(\\vec{r} = (2\\hat{\\imath} - 8\\hat{\\jmath} + 2\\hat{k}) + \\lambda(-4\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k})\\), i.e. \\(\\frac{x - 2}{-4} = \\frac{y + 8}{-1} = \\frac{z - 2}{2}\\)."
+      "[1 mark] Line through B parallel to the second line: \\(\\vec{r} = (2\\hat{\\imath} - 8\\hat{\\jmath} + 2\\hat{k}) + \\mu(-4\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k})\\), i.e. \\(\\frac{x - 2}{-4} = \\frac{y + 8}{-1} = \\frac{z - 2}{2}\\)."
     ],
-    "finalAnswer": "λ = −5; m = −8; \\(\\vec{r} = (2\\hat{\\imath} - 8\\hat{\\jmath} + 2\\hat{k}) + \\lambda(-4\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k})\\), i.e. \\(\\frac{x - 2}{-4} = \\frac{y + 8}{-1} = \\frac{z - 2}{2}\\)",
+    "finalAnswer": "λ = −5; m = −8; \\(\\vec{r} = (2\\hat{\\imath} - 8\\hat{\\jmath} + 2\\hat{k}) + \\mu(-4\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k})\\), i.e. \\(\\frac{x - 2}{-4} = \\frac{y + 8}{-1} = \\frac{z - 2}{2}\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -813,7 +813,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED2: CanonicalQuestion[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Find the vector and the Cartesian equations of the line through the points A(2, 1, −1) and B(4, −1, 0). Show that the point C(8, −5, 2) lies on this line, and find the ratio in which B divides AC. Also find the coordinates of the points on this line at a distance of 6 units from A.",
     "answer": "\\(\\vec{r} = (2\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}) + \\lambda(2\\hat{\\imath} - 2\\hat{\\jmath} + \\hat{k})\\), i.e. \\(\\frac{x - 2}{2} = \\frac{y - 1}{-2} = \\frac{z + 1}{1}\\); C lies on AB; ratio 1 : 2; points (6, −3, 1) and (−2, 5, −3)",
@@ -1033,7 +1033,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED2: CanonicalQuestion[] = [
       "[0.5 mark] \\(\\vec{a}_1 = \\hat{\\imath} + \\hat{k}\\), \\(\\vec{b}_1 = \\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\), \\(\\vec{a}_2 = 2\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}\\), \\(\\vec{b}_2 = 2\\hat{\\imath} + \\hat{\\jmath} - 2\\hat{k}\\), so \\(\\vec{a}_2 - \\vec{a}_1 = \\hat{\\imath} + \\hat{\\jmath} - 2\\hat{k}\\).",
       "[1 mark] \\(\\vec{b}_1 \\times \\vec{b}_2\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 1 & 2 & 2 \\\\ 2 & 1 & -2 \\end{vmatrix}\\) = \\(-6\\hat{\\imath} + 6\\hat{\\jmath} - 3\\hat{k}\\), so \\(|\\vec{b}_1 \\times \\vec{b}_2|\\) = 9.",
       "[1 mark] \\((\\vec{a}_2 - \\vec{a}_1) \\cdot (\\vec{b}_1 \\times \\vec{b}_2)\\) = (1)(−6) + (1)(6) + (−2)(−3) = 6.",
-      "[0.5 mark] Shortest distance = 6/9 = 2/3 units."
+      "[0.5 mark] Shortest distance = \\(\\frac{|(\\vec{a}_2 - \\vec{a}_1) \\cdot (\\vec{b}_1 \\times \\vec{b}_2)|}{|\\vec{b}_1 \\times \\vec{b}_2|}\\) = 6/9 = 2/3 units."
     ],
     "finalAnswer": "2/3 units",
     "isCompetencyBased": false,
@@ -1059,7 +1059,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED2: CanonicalQuestion[] = [
       "[0.5 mark] \\(\\vec{a}_1 = \\hat{\\imath} + 2\\hat{\\jmath}\\), \\(\\vec{b}_1 = \\hat{\\imath} - \\hat{\\jmath}\\), \\(\\vec{a}_2 = \\hat{\\jmath} + 3\\hat{k}\\), \\(\\vec{b}_2 = \\hat{\\jmath} + \\hat{k}\\), so \\(\\vec{a}_2 - \\vec{a}_1 = -\\hat{\\imath} - \\hat{\\jmath} + 3\\hat{k}\\).",
       "[1 mark] \\(\\vec{b}_1 \\times \\vec{b}_2\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 1 & -1 & 0 \\\\ 0 & 1 & 1 \\end{vmatrix}\\) = \\(-\\hat{\\imath} - \\hat{\\jmath} + \\hat{k}\\), so \\(|\\vec{b}_1 \\times \\vec{b}_2|\\) = √3.",
       "[1 mark] \\((\\vec{a}_2 - \\vec{a}_1) \\cdot (\\vec{b}_1 \\times \\vec{b}_2)\\) = (−1)(−1) + (−1)(−1) + (3)(1) = 5.",
-      "[0.5 mark] Shortest distance = 5/√3 units."
+      "[0.5 mark] Shortest distance = \\(\\frac{|(\\vec{a}_2 - \\vec{a}_1) \\cdot (\\vec{b}_1 \\times \\vec{b}_2)|}{|\\vec{b}_1 \\times \\vec{b}_2|}\\) = 5/√3 units."
     ],
     "finalAnswer": "5/√3 units",
     "isCompetencyBased": false,
@@ -1085,7 +1085,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED2: CanonicalQuestion[] = [
       "[0.5 mark] \\(\\vec{a}_1 = \\hat{\\jmath} + 2\\hat{k}\\), \\(\\vec{b}_1 = 2\\hat{\\imath} + \\hat{\\jmath} - 2\\hat{k}\\), \\(\\vec{a}_2 = \\hat{\\imath} - \\hat{\\jmath}\\), \\(\\vec{b}_2 = \\hat{\\imath} + \\hat{k}\\), so \\(\\vec{a}_2 - \\vec{a}_1 = \\hat{\\imath} - 2\\hat{\\jmath} - 2\\hat{k}\\).",
       "[1 mark] \\(\\vec{b}_1 \\times \\vec{b}_2\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 2 & 1 & -2 \\\\ 1 & 0 & 1 \\end{vmatrix}\\) = \\(\\hat{\\imath} - 4\\hat{\\jmath} - \\hat{k}\\), so \\(|\\vec{b}_1 \\times \\vec{b}_2|\\) = 3√2.",
       "[1 mark] \\((\\vec{a}_2 - \\vec{a}_1) \\cdot (\\vec{b}_1 \\times \\vec{b}_2)\\) = (1)(1) + (−2)(−4) + (−2)(−1) = 11.",
-      "[0.5 mark] Shortest distance = 11/(3√2) units."
+      "[0.5 mark] Shortest distance = \\(\\frac{|(\\vec{a}_2 - \\vec{a}_1) \\cdot (\\vec{b}_1 \\times \\vec{b}_2)|}{|\\vec{b}_1 \\times \\vec{b}_2|}\\) = 11/(3√2) units."
     ],
     "finalAnswer": "11/(3√2) units",
     "isCompetencyBased": false,
@@ -1111,7 +1111,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED2: CanonicalQuestion[] = [
       "[0.5 mark] \\(\\vec{a}_1 = 2\\hat{\\imath} - \\hat{k}\\), \\(\\vec{b}_1 = \\hat{\\imath} + \\hat{\\jmath} + \\hat{k}\\), \\(\\vec{a}_2 = \\hat{\\jmath} + \\hat{k}\\), \\(\\vec{b}_2 = \\hat{\\imath} - \\hat{\\jmath}\\), so \\(\\vec{a}_2 - \\vec{a}_1 = -2\\hat{\\imath} + \\hat{\\jmath} + 2\\hat{k}\\).",
       "[1 mark] \\(\\vec{b}_1 \\times \\vec{b}_2\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 1 & 1 & 1 \\\\ 1 & -1 & 0 \\end{vmatrix}\\) = \\(\\hat{\\imath} + \\hat{\\jmath} - 2\\hat{k}\\), so \\(|\\vec{b}_1 \\times \\vec{b}_2|\\) = √6.",
       "[1 mark] \\((\\vec{a}_2 - \\vec{a}_1) \\cdot (\\vec{b}_1 \\times \\vec{b}_2)\\) = (−2)(1) + (1)(1) + (2)(−2) = −5.",
-      "[0.5 mark] Shortest distance = 5/√6 units."
+      "[0.5 mark] Shortest distance = \\(\\frac{|(\\vec{a}_2 - \\vec{a}_1) \\cdot (\\vec{b}_1 \\times \\vec{b}_2)|}{|\\vec{b}_1 \\times \\vec{b}_2|}\\) = |−5|/√6 = 5/√6 units."
     ],
     "finalAnswer": "5/√6 units",
     "isCompetencyBased": false,
@@ -1131,13 +1131,13 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED2: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Find the shortest distance between the lines \\(\\vec{r} = (\\hat{\\imath} + \\hat{\\jmath}) + \\lambda(\\hat{\\imath})\\) and \\(\\vec{r} = (3\\hat{k}) + \\mu(\\hat{\\jmath})\\).",
+    "questionText": "Find the shortest distance between the lines \\(\\vec{r} = (\\hat{\\imath} + \\hat{\\jmath}) + \\lambda\\hat{\\imath}\\) and \\(\\vec{r} = 3\\hat{k} + \\mu\\hat{\\jmath}\\).",
     "answer": "3 units",
     "solutionSteps": [
       "[0.5 mark] \\(\\vec{a}_1 = \\hat{\\imath} + \\hat{\\jmath}\\), \\(\\vec{b}_1 = \\hat{\\imath}\\), \\(\\vec{a}_2 = 3\\hat{k}\\), \\(\\vec{b}_2 = \\hat{\\jmath}\\), so \\(\\vec{a}_2 - \\vec{a}_1 = -\\hat{\\imath} - \\hat{\\jmath} + 3\\hat{k}\\).",
       "[1 mark] \\(\\vec{b}_1 \\times \\vec{b}_2\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 1 & 0 & 0 \\\\ 0 & 1 & 0 \\end{vmatrix}\\) = \\(\\hat{k}\\), so \\(|\\vec{b}_1 \\times \\vec{b}_2|\\) = 1.",
       "[1 mark] \\((\\vec{a}_2 - \\vec{a}_1) \\cdot (\\vec{b}_1 \\times \\vec{b}_2)\\) = (−1)(0) + (−1)(0) + (3)(1) = 3.",
-      "[0.5 mark] Shortest distance = 3/1 = 3 units."
+      "[0.5 mark] Shortest distance = \\(\\frac{|(\\vec{a}_2 - \\vec{a}_1) \\cdot (\\vec{b}_1 \\times \\vec{b}_2)|}{|\\vec{b}_1 \\times \\vec{b}_2|}\\) = 3/1 = 3 units."
     ],
     "finalAnswer": "3 units",
     "isCompetencyBased": false,
@@ -1163,7 +1163,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED2: CanonicalQuestion[] = [
       "[0.5 mark] \\(\\vec{a}_1 = \\hat{\\imath} - \\hat{\\jmath}\\), \\(\\vec{b}_1 = 2\\hat{\\imath} + 2\\hat{\\jmath} + \\hat{k}\\), \\(\\vec{a}_2 = 3\\hat{\\imath} + 2\\hat{k}\\), \\(\\vec{b}_2 = \\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\), so \\(\\vec{a}_2 - \\vec{a}_1 = 2\\hat{\\imath} + \\hat{\\jmath} + 2\\hat{k}\\).",
       "[1 mark] \\(\\vec{b}_1 \\times \\vec{b}_2\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 2 & 2 & 1 \\\\ 1 & 2 & 2 \\end{vmatrix}\\) = \\(2\\hat{\\imath} - 3\\hat{\\jmath} + 2\\hat{k}\\), so \\(|\\vec{b}_1 \\times \\vec{b}_2|\\) = √17.",
       "[1 mark] \\((\\vec{a}_2 - \\vec{a}_1) \\cdot (\\vec{b}_1 \\times \\vec{b}_2)\\) = (2)(2) + (1)(−3) + (2)(2) = 5.",
-      "[0.5 mark] Shortest distance = 5/√17 units."
+      "[0.5 mark] Shortest distance = \\(\\frac{|(\\vec{a}_2 - \\vec{a}_1) \\cdot (\\vec{b}_1 \\times \\vec{b}_2)|}{|\\vec{b}_1 \\times \\vec{b}_2|}\\) = 5/√17 units."
     ],
     "finalAnswer": "5/√17 units",
     "isCompetencyBased": false,
@@ -1189,7 +1189,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED2: CanonicalQuestion[] = [
       "[0.5 mark] Rewriting, the lines are \\(\\vec{r} = (3\\hat{\\imath} + \\hat{\\jmath}) + \\lambda(2\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k})\\) and \\(\\vec{r} = (2\\hat{\\jmath} + \\hat{k}) + \\mu(\\hat{\\imath} + \\hat{\\jmath})\\). \\(\\vec{a}_1 = 3\\hat{\\imath} + \\hat{\\jmath}\\), \\(\\vec{b}_1 = 2\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k}\\), \\(\\vec{a}_2 = 2\\hat{\\jmath} + \\hat{k}\\), \\(\\vec{b}_2 = \\hat{\\imath} + \\hat{\\jmath}\\), so \\(\\vec{a}_2 - \\vec{a}_1 = -3\\hat{\\imath} + \\hat{\\jmath} + \\hat{k}\\).",
       "[1 mark] \\(\\vec{b}_1 \\times \\vec{b}_2\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 2 & -1 & 2 \\\\ 1 & 1 & 0 \\end{vmatrix}\\) = \\(-2\\hat{\\imath} + 2\\hat{\\jmath} + 3\\hat{k}\\), so \\(|\\vec{b}_1 \\times \\vec{b}_2|\\) = √17.",
       "[1 mark] \\((\\vec{a}_2 - \\vec{a}_1) \\cdot (\\vec{b}_1 \\times \\vec{b}_2)\\) = (−3)(−2) + (1)(2) + (1)(3) = 11.",
-      "[0.5 mark] Shortest distance = 11/√17 units."
+      "[0.5 mark] Shortest distance = \\(\\frac{|(\\vec{a}_2 - \\vec{a}_1) \\cdot (\\vec{b}_1 \\times \\vec{b}_2)|}{|\\vec{b}_1 \\times \\vec{b}_2|}\\) = 11/√17 units."
     ],
     "finalAnswer": "11/√17 units",
     "isCompetencyBased": false,
@@ -1215,7 +1215,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED2: CanonicalQuestion[] = [
       "[0.5 mark] Rewriting, the lines are \\(\\vec{r} = (\\hat{\\imath} - \\hat{k}) + \\lambda(\\hat{\\imath} + 2\\hat{\\jmath} + \\hat{k})\\) and \\(\\vec{r} = (2\\hat{\\imath} + \\hat{\\jmath} + \\hat{k}) + \\mu(\\hat{\\imath} - \\hat{\\jmath} + \\hat{k})\\). \\(\\vec{a}_1 = \\hat{\\imath} - \\hat{k}\\), \\(\\vec{b}_1 = \\hat{\\imath} + 2\\hat{\\jmath} + \\hat{k}\\), \\(\\vec{a}_2 = 2\\hat{\\imath} + \\hat{\\jmath} + \\hat{k}\\), \\(\\vec{b}_2 = \\hat{\\imath} - \\hat{\\jmath} + \\hat{k}\\), so \\(\\vec{a}_2 - \\vec{a}_1 = \\hat{\\imath} + \\hat{\\jmath} + 2\\hat{k}\\).",
       "[1 mark] \\(\\vec{b}_1 \\times \\vec{b}_2\\) = \\(\\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 1 & 2 & 1 \\\\ 1 & -1 & 1 \\end{vmatrix}\\) = \\(3\\hat{\\imath} - 3\\hat{k}\\), so \\(|\\vec{b}_1 \\times \\vec{b}_2|\\) = 3√2.",
       "[1 mark] \\((\\vec{a}_2 - \\vec{a}_1) \\cdot (\\vec{b}_1 \\times \\vec{b}_2)\\) = (1)(3) + (1)(0) + (2)(−3) = −3.",
-      "[0.5 mark] Shortest distance = 3/(3√2) = 1/√2 units."
+      "[0.5 mark] Shortest distance = \\(\\frac{|(\\vec{a}_2 - \\vec{a}_1) \\cdot (\\vec{b}_1 \\times \\vec{b}_2)|}{|\\vec{b}_1 \\times \\vec{b}_2|}\\) = |−3|/(3√2) = 1/√2 units."
     ],
     "finalAnswer": "1/√2 units",
     "isCompetencyBased": false,
@@ -1258,7 +1258,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED2: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "If the points A(1, −2, 3), B(3, −1, 2) and C(a, 1, b) are collinear, find the values of a and b. Also find the ratio in which B divides AC.",
     "answer": "a = 7, b = 0; B divides AC internally in the ratio 1 : 2",
@@ -1283,7 +1283,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED2: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Find the coordinates of the points on the line \\(\\frac{2x - 4}{6} = \\frac{1 - y}{2} = \\frac{z + 1}{1}\\) which are at a distance of 2√14 units from the point (2, 1, −1).",
     "answer": "(8, −3, 1) and (−4, 5, −3)",

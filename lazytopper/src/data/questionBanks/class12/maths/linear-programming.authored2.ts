@@ -21,7 +21,7 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2: CanonicalQuestion[] = [
       "[1 mark] (i) Solving x + 2y = 8 and 3x + 2y = 12 gives 2x = 4, so (2, 3). The corner points are (0, 6), (2, 3) and (8, 0).",
       "[1 mark] (ii) Z(0, 6) = 42, Z(2, 3) = 31, Z(8, 0) = 40.",
       "[1 mark] (iii)(a) R is unbounded, so the smallest corner value 31 is the minimum only if the open half-plane 5x + 7y < 31 has no point in common with R.",
-      "[1 mark] For every point of R, 5x + 7y = (11/4)(x + 2y) + (3/4)(3x + 2y) ≥ (11/4)(8) + (3/4)(12) = 31, so the half-plane 5x + 7y < 31 has no point in common with R. (Graphically: the line 5x + 7y = 31 touches R only at (2, 3).) So the minimum value of Z is 31, at (2, 3)."
+      "[1 mark] Draw the open half-plane 5x + 7y < 31 (its boundary line passes through (2, 3) and (0, 31/7)). It has no point in common with R, so the minimum value of Z is 31, at (2, 3). (Alternative: for every point of R, 5x + 7y = (11/4)(x + 2y) + (3/4)(3x + 2y) ≥ (11/4)(8) + (3/4)(12) = 31.)"
     ],
     "finalAnswer": "(i) (0, 6), (2, 3), (8, 0) (ii) 42, 31, 40 (iii)(a) yes, minimum 31 at (2, 3)",
     "isCompetencyBased": true,
@@ -93,16 +93,16 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Solve the following linear programming problem graphically: Minimise Z = 4x + 6y subject to the constraints x + y ≥ 5, x + 3y ≥ 9, 3x + y ≥ 7, x ≥ 0, y ≥ 0. Does Z have a maximum value on this region? Justify your answer.",
-    "answer": "Minimum Z = 24 at (3, 2); Z has no maximum value",
+    "questionText": "Solve the following linear programming problem graphically: Minimise Z = 4x + 6y subject to the constraints x + y ≥ 6, x + 3y ≥ 10, 3x + y ≥ 8, x ≥ 0, y ≥ 0. Does Z have a maximum value on this region? Justify your answer.",
+    "answer": "Minimum Z = 28 at (4, 2); Z has no maximum value",
     "solutionSteps": [
-      "[2 marks] Diagram: draw x + y = 5 (through (5, 0), (0, 5)), x + 3y = 9 (through (9, 0), (0, 3)) and 3x + y = 7 (through (0, 7), (7/3, 0)). Shade the region in the first quadrant on the side away from the origin of all three lines. The feasible region is unbounded.",
-      "[1 mark] The corner points are A(0, 7), B(1, 4), C(3, 2) and D(9, 0); B from x + y = 5 and 3x + y = 7, C from x + y = 5 and x + 3y = 9.",
-      "[1 mark] Z = 4x + 6y: A: 42; B: 28; C: 24; D: 36. The smallest value is 24 at C(3, 2).",
-      "[0.5 mark] The region is unbounded, so draw the open half-plane 4x + 6y < 24. It has no point in common with the feasible region, so the minimum value of Z is 24, at (3, 2).",
-      "[0.5 mark] Z has no maximum value: the half-plane 4x + 6y > 42 contains points of the region, for example (20, 0)."
+      "[2 marks] Diagram: draw x + y = 6 (through (6, 0), (0, 6)), x + 3y = 10 (through (10, 0), (0, 10/3)) and 3x + y = 8 (through (0, 8), (8/3, 0)). Shade the region in the first quadrant on the side away from the origin of all three lines. The feasible region is unbounded.",
+      "[1 mark] The corner points are A(0, 8), B(1, 5), C(4, 2) and D(10, 0); B from x + y = 6 and 3x + y = 8, C from x + y = 6 and x + 3y = 10.",
+      "[1 mark] Z = 4x + 6y: A: 48; B: 34; C: 28; D: 40. The smallest value is 28 at C(4, 2).",
+      "[0.5 mark] The region is unbounded, so draw the open half-plane 4x + 6y < 28. It has no point in common with the feasible region, so the minimum value of Z is 28, at (4, 2).",
+      "[0.5 mark] Z has no maximum value: the half-plane 4x + 6y > 48 contains points of the region, for example (20, 0)."
     ],
-    "finalAnswer": "Minimum Z = 24 at (3, 2); Z has no maximum value",
+    "finalAnswer": "Minimum Z = 28 at (4, 2); Z has no maximum value",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -120,15 +120,15 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Solve the following linear programming problem graphically: Minimise and maximise Z = 2x + y subject to the constraints 2x + y ≥ 6, x + y ≤ 10, x − y ≤ 0, x ≥ 0, y ≥ 0.",
-    "answer": "Maximum 15 at (5, 5); minimum 6 at every point of the segment joining (0, 6) and (2, 2)",
+    "questionText": "Solve the following linear programming problem graphically: Minimise and maximise Z = 2x + y subject to the constraints 2x + y ≥ 6, x + y ≤ 10, x − y ≤ 0, x ≥ 0, y ≥ 0. Is the minimum attained at one point or at more than one point? Describe all the points at which it is attained.",
+    "answer": "Maximum 15 at (5, 5); minimum 6 at infinitely many optimal points: every point of the segment joining (0, 6) and (2, 2)",
     "solutionSteps": [
       "[2 marks] Diagram: draw 2x + y = 6 (through (3, 0), (0, 6)), x + y = 10 (through (10, 0), (0, 10)) and x − y = 0 (the line y = x). Shade the region above y = x, below x + y = 10, on the side away from the origin of 2x + y = 6, with x ≥ 0. The region is bounded.",
       "[1 mark] The corner points are A(0, 6), B(2, 2), C(5, 5) and D(0, 10); B from 2x + y = 6 and y = x, C from x + y = 10 and y = x.",
       "[1 mark] Z = 2x + y: A: 6; B: 6; C: 15; D: 10.",
-      "[1 mark] Maximum Z = 15 at (5, 5). The minimum value 6 occurs at both A(0, 6) and B(2, 2), so Z = 6 at every point of the segment AB: the minimum is attained at infinitely many points."
+      "[1 mark] Maximum Z = 15 at (5, 5). The minimum value 6 occurs at both A(0, 6) and B(2, 2), so Z = 6 at every point of the segment AB: there are infinitely many optimal points for the minimum, namely all points of the segment joining (0, 6) and (2, 2)."
     ],
-    "finalAnswer": "Maximum 15 at (5, 5); minimum 6 at every point of the segment joining (0, 6) and (2, 2)",
+    "finalAnswer": "Maximum 15 at (5, 5); minimum 6 at infinitely many optimal points: every point of the segment joining (0, 6) and (2, 2)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -144,7 +144,7 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2: CanonicalQuestion[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Solve the following linear programming problem graphically: Maximise and minimise Z = 5x + 2y subject to the constraints x − y ≤ 2, x + y ≤ 10, x + 3y ≥ 6, x ≥ 0, y ≥ 0.",
     "answer": "Maximum 38 at (6, 4); minimum 4 at (0, 2)",
@@ -172,16 +172,16 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Solve the following linear programming problem graphically: Minimise and maximise Z = x + 2y subject to the constraints x + 2y ≥ 4, x + 2y ≤ 10, 3x + y ≤ 15, x ≥ 0, y ≥ 0. Comment on the number of optimal solutions.",
-    "answer": "Maximum 10 on the segment joining (4, 3) and (0, 5); minimum 4 on the segment joining (0, 2) and (4, 0); infinitely many optimal solutions in each case",
+    "questionText": "Solve the following linear programming problem graphically: Minimise and maximise Z = x + 2y subject to the constraints x + 2y ≥ 4, x + 2y ≤ 10, 2x + y ≤ 14, x ≥ 0, y ≥ 0. Comment on the number of optimal solutions.",
+    "answer": "Maximum 10 on the segment joining (6, 2) and (0, 5); minimum 4 on the segment joining (0, 2) and (4, 0); infinitely many optimal solutions in each case",
     "solutionSteps": [
-      "[1.5 marks] Diagram: draw the parallel lines x + 2y = 4 (through (4, 0), (0, 2)) and x + 2y = 10 (through (10, 0), (0, 5)), and the line 3x + y = 15 (through (5, 0), (0, 15)). Shade the strip between the two parallel lines that lies on the origin side of 3x + y = 15, in the first quadrant.",
-      "[1 mark] Corner points: A(4, 0), B(5, 0), C(4, 3), D(0, 5), E(0, 2); C from x + 2y = 10 and 3x + y = 15.",
-      "[1 mark] Z = x + 2y: A: 4; B: 5; C: 10; D: 10; E: 4.",
+      "[1.5 marks] Diagram: draw the parallel lines x + 2y = 4 (through (4, 0), (0, 2)) and x + 2y = 10 (through (10, 0), (0, 5)), and the line 2x + y = 14 (through (7, 0), (0, 14)). Shade the strip between the two parallel lines that lies on the origin side of 2x + y = 14, in the first quadrant.",
+      "[1 mark] Corner points: A(4, 0), B(7, 0), C(6, 2), D(0, 5), E(0, 2); C from x + 2y = 10 and 2x + y = 14.",
+      "[1 mark] Z = x + 2y: A: 4; B: 7; C: 10; D: 10; E: 4.",
       "[1 mark] Maximum Z = 10 at C and D, so at every point of the segment CD; minimum Z = 4 at A and E, so at every point of the segment EA.",
       "[0.5 mark] Both the maximum and the minimum are attained at infinitely many points, because Z is constant along the boundary lines x + 2y = 10 and x + 2y = 4."
     ],
-    "finalAnswer": "Maximum 10 on the segment joining (4, 3) and (0, 5); minimum 4 on the segment joining (0, 2) and (4, 0); infinitely many optimal solutions in each case",
+    "finalAnswer": "Maximum 10 on the segment joining (6, 2) and (0, 5); minimum 4 on the segment joining (0, 2) and (4, 0); infinitely many optimal solutions in each case",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -226,16 +226,16 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The feasible region of an LPP is given by x + 2y ≥ 10, 3x + 2y ≥ 18, x ≥ 0, y ≥ 0. Draw the region and find its corner points. If the objective function Z = px + qy (p, q > 0) takes the same value at the corner points (0, 9) and (4, 3), find the relation between p and q. Taking p = 3 and q = 2, show that Z has a minimum value on the region and find it. Does Z have a maximum value?",
-    "answer": "Corners (0, 9), (4, 3), (10, 0); 2p = 3q; minimum 18 (on the segment joining (0, 9) and (4, 3)); no maximum",
+    "questionText": "The feasible region of an LPP is given by x + 2y ≥ 10, 3x + 2y ≥ 18, x ≥ 0, y ≥ 0. Draw the region and find its corner points. If the objective function Z = px + qy (p, q > 0) takes the same value at the corner points (0, 9) and (4, 3), find the relation between p and q. Taking p = 3 and q = 2, show that Z has a minimum value on the region, find it and describe all the points at which it is attained. Does Z have a maximum value?",
+    "answer": "Corners (0, 9), (4, 3), (10, 0); 2p = 3q; minimum 18 at infinitely many optimal points: every point of the segment joining (0, 9) and (4, 3); no maximum",
     "solutionSteps": [
       "[1.5 marks] Diagram: draw x + 2y = 10 (through (10, 0), (0, 5)) and 3x + 2y = 18 (through (6, 0), (0, 9)). Shade the region in the first quadrant on the side away from the origin of both lines; it is unbounded.",
       "[1 mark] Corner points: (0, 9), (4, 3) and (10, 0); (4, 3) from x + 2y = 10 and 3x + 2y = 18.",
       "[1 mark] Z(0, 9) = Z(4, 3): 9q = 4p + 3q ⇒ 6q = 4p ⇒ 2p = 3q (p = 3, q = 2 satisfies this).",
-      "[1 mark] Z = 3x + 2y: (0, 9): 18; (4, 3): 18; (10, 0): 30. The open half-plane 3x + 2y < 18 has no point in common with the region (every point of the region has 3x + 2y ≥ 18), so the minimum value is 18, attained on the segment joining (0, 9) and (4, 3).",
+      "[1 mark] Z = 3x + 2y: (0, 9): 18; (4, 3): 18; (10, 0): 30. The open half-plane 3x + 2y < 18 has no point in common with the region (every point of the region has 3x + 2y ≥ 18), so the minimum value is 18. It is attained at infinitely many optimal points: every point of the segment joining (0, 9) and (4, 3).",
       "[0.5 mark] Z has no maximum value: the half-plane 3x + 2y > 30 contains points of the region, such as (12, 0)."
     ],
-    "finalAnswer": "Corners (0, 9), (4, 3), (10, 0); 2p = 3q; minimum 18 (on the segment joining (0, 9) and (4, 3)); no maximum",
+    "finalAnswer": "Corners (0, 9), (4, 3), (10, 0); 2p = 3q; minimum 18 at infinitely many optimal points: every point of the segment joining (0, 9) and (4, 3); no maximum",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -251,7 +251,7 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "The corner points of the bounded feasible region of an LPP are A(0, 3), B(2, 0), C(6, 0), D(6, 4) and E(2, 6). Let Z = px + qy, where p, q > 0. Find the condition on p and q so that the maximum of Z occurs at both D and E. For this condition, find the point at which Z is minimum, and the minimum value in terms of p.",
     "answer": "q = 2p; minimum 2p at (2, 0)",
@@ -278,18 +278,18 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "The feasible region of an LPP given by x + y ≥ 4, x + 3y ≥ 6, x ≥ 0, y ≥ 0 is unbounded, with corner points (0, 4), (3, 1) and (6, 0). [Figure: the region lies on the side away from the origin of both lines x + y = 4 and x + 3y = 6 in the first quadrant and extends without end to the right and upward.] For the objective function Z = 2x + 5y, which of the following is true?",
+    "questionText": "The feasible region of an LPP given by x + y ≥ 5, x + 4y ≥ 8, x ≥ 0, y ≥ 0 is unbounded, with corner points (0, 5), (4, 1) and (8, 0). [Figure: the region lies on the side away from the origin of both lines x + y = 5 and x + 4y = 8 in the first quadrant and extends without end to the right and upward.] For the objective function Z = 2x + 5y, which of the following is true?",
     "options": [
-      "Z has a minimum value 11 and a maximum value 20",
-      "Z has a minimum value 11 but no maximum value",
+      "Z has a minimum value 13 and a maximum value 25",
+      "Z has a minimum value 13 but no maximum value",
       "Z has no minimum value because the region is unbounded",
-      "Z has a minimum value 12 at (6, 0)"
+      "Z has a minimum value 16 at (8, 0)"
     ],
-    "answer": "Z has a minimum value 11 but no maximum value",
+    "answer": "Z has a minimum value 13 but no maximum value",
     "solutionSteps": [
-      "[1 mark] Z(0, 4) = 20, Z(3, 1) = 11, Z(6, 0) = 12. The open half-plane 2x + 5y < 11 has no point in common with the region, so the minimum value is 11 at (3, 1). The half-plane 2x + 5y > 20 contains region points such as (20, 0), so there is no maximum. Correct option: (b)."
+      "[1 mark] Z(0, 5) = 25, Z(4, 1) = 13, Z(8, 0) = 16. The open half-plane 2x + 5y < 13 has no point in common with the region, so the minimum value is 13 at (4, 1). The half-plane 2x + 5y > 25 contains region points such as (20, 0), so there is no maximum. Correct option: (B)."
     ],
-    "finalAnswer": "(b) Z has a minimum value 11 but no maximum value",
+    "finalAnswer": "(B) Z has a minimum value 13 but no maximum value",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -307,18 +307,18 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "For the LPP with constraints 2x + y ≥ 8, x + 2y ≥ 10, x ≥ 0, y ≥ 0, the feasible region is unbounded with corner points (0, 8), (2, 4) and (10, 0). The maximum value of Z = x + 2y on this region",
+    "questionText": "For the LPP with constraints 2x + y ≥ 10, x + 3y ≥ 15, x ≥ 0, y ≥ 0, the feasible region is unbounded with corner points (0, 10), (3, 4) and (15, 0). The maximum value of Z = x + 2y on this region",
     "options": [
-      "is 16, at (0, 8)",
-      "is 10, at (2, 4) and (10, 0)",
+      "is 20, at (0, 10)",
+      "is 15, at (15, 0)",
       "does not exist",
-      "is 26, the sum of the corner values"
+      "is 46, the sum of the corner values"
     ],
     "answer": "does not exist",
     "solutionSteps": [
-      "[1 mark] At the corners Z = 16, 10, 10. Since the region is unbounded, check the open half-plane x + 2y > 16: it contains points of the region, for example (20, 0). So Z has no maximum value. Correct option: (c)."
+      "[1 mark] At the corners Z = 20, 11, 15. Since the region is unbounded, check the open half-plane x + 2y > 20: it contains points of the region, for example (30, 0). So Z has no maximum value. Correct option: (C)."
     ],
-    "finalAnswer": "(c) does not exist",
+    "finalAnswer": "(C) does not exist",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -345,9 +345,9 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "3p = 2q",
     "solutionSteps": [
-      "[1 mark] Z(3, 2) = Z(0, 4) gives 3p + 2q = 4q, so 3p = 2q. Correct option: (b)."
+      "[1 mark] Z(3, 2) = Z(0, 4) gives 3p + 2q = 4q, so 3p = 2q. Correct option: (B)."
     ],
-    "finalAnswer": "(b) 3p = 2q",
+    "finalAnswer": "(B) 3p = 2q",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -374,9 +374,9 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "2p = 3q",
     "solutionSteps": [
-      "[1 mark] Z(1, 4) = Z(3, 1) gives p + 4q = 3p + q, so 3q = 2p, i.e. 2p = 3q. Correct option: (b)."
+      "[1 mark] Z(1, 4) = Z(3, 1) gives p + 4q = 3p + q, so 3q = 2p, i.e. 2p = 3q. Correct option: (B)."
     ],
-    "finalAnswer": "(b) 2p = 3q",
+    "finalAnswer": "(B) 2p = 3q",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -403,9 +403,9 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "at every point of the line segment joining (2, 3) and (4, 0)",
     "solutionSteps": [
-      "[1 mark] If the same optimal value occurs at two corner points, it occurs at every point of the segment joining them (Z is linear along the segment). So the LPP has infinitely many optimal solutions. Correct option: (b)."
+      "[1 mark] If the same optimal value occurs at two corner points, it occurs at every point of the segment joining them (Z is linear along the segment). So the LPP has infinitely many optimal solutions. Correct option: (B)."
     ],
-    "finalAnswer": "(b) at every point of the line segment joining (2, 3) and (4, 0)",
+    "finalAnswer": "(B) at every point of the line segment joining (2, 3) and (4, 0)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -432,9 +432,9 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "infinitely many",
     "solutionSteps": [
-      "[1 mark] The corner points are (0, 0), (6, 0), (4, 2) and (0, 4), with Z = 0, 12, 16, 16. The maximum 16 occurs at (4, 2) and (0, 4), and hence at every point of the segment joining them (Z = 2(x + 2y) is constant on the edge x + 2y = 8). Correct option: (c)."
+      "[1 mark] The corner points are (0, 0), (6, 0), (4, 2) and (0, 4), with Z = 0, 12, 16, 16. The maximum 16 occurs at (4, 2) and (0, 4), and hence at every point of the segment joining them (Z = 2(x + 2y) is constant on the edge x + 2y = 8). Correct option: (C)."
     ],
-    "finalAnswer": "(c) infinitely many",
+    "finalAnswer": "(C) infinitely many",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -461,9 +461,9 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "x + 2y ≤ 6, x + y ≤ 4",
     "solutionSteps": [
-      "[1 mark] The line through (6, 0) and (0, 3) is x + 2y = 6, and the line through (4, 0) and (0, 4) is x + y = 4. The shaded region contains the origin, so it lies on the origin side of both lines: x + 2y ≤ 6 and x + y ≤ 4. Correct option: (a)."
+      "[1 mark] The line through (6, 0) and (0, 3) is x + 2y = 6, and the line through (4, 0) and (0, 4) is x + y = 4. The shaded region contains the origin, so it lies on the origin side of both lines: x + 2y ≤ 6 and x + y ≤ 4. Correct option: (A)."
     ],
-    "finalAnswer": "(a) x + 2y ≤ 6, x + y ≤ 4",
+    "finalAnswer": "(A) x + 2y ≤ 6, x + y ≤ 4",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -481,18 +481,18 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "[Figure: the lines 2x + y = 8 (through (4, 0) and (0, 8)) and x + 2y = 10 (through (10, 0) and (0, 5)) are drawn in the first quadrant. The shaded region lies on the side away from the origin of both lines and is unbounded.] The corner points of the shaded region are",
+    "questionText": "[Figure: the lines 2x + y = 10 (through (5, 0) and (0, 10)) and x + 3y = 15 (through (15, 0) and (0, 5)) are drawn in the first quadrant. The shaded region lies on the side away from the origin of both lines and is unbounded.] The corner points of the shaded region are",
     "options": [
-      "(0, 8), (2, 4), (10, 0)",
-      "(0, 5), (2, 4), (4, 0)",
-      "(0, 0), (4, 0), (2, 4), (0, 5)",
-      "(0, 8), (4, 0), (10, 0)"
+      "(0, 10), (3, 4), (15, 0)",
+      "(0, 5), (3, 4), (5, 0)",
+      "(0, 0), (5, 0), (3, 4), (0, 5)",
+      "(0, 10), (5, 0), (15, 0)"
     ],
-    "answer": "(0, 8), (2, 4), (10, 0)",
+    "answer": "(0, 10), (3, 4), (15, 0)",
     "solutionSteps": [
-      "[1 mark] The two lines meet where 2x + y = 8 and x + 2y = 10: x = 2, y = 4. The region away from the origin of both lines starts at (0, 8) on the y-axis, turns at (2, 4) and meets the x-axis at (10, 0). (0, 5) and (4, 0) are not in the region: each fails one of the two constraints. Correct option: (a)."
+      "[1 mark] The two lines meet where 2x + y = 10 and x + 3y = 15: x = 3, y = 4. The region away from the origin of both lines starts at (0, 10) on the y-axis, turns at (3, 4) and meets the x-axis at (15, 0). (0, 5) and (5, 0) are not in the region: each fails one of the two constraints. Correct option: (A)."
     ],
-    "finalAnswer": "(a) (0, 8), (2, 4), (10, 0)",
+    "finalAnswer": "(A) (0, 10), (3, 4), (15, 0)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -519,9 +519,9 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "x − y ≥ 0, x + y ≤ 6, y ≥ 0",
     "solutionSteps": [
-      "[1 mark] The shaded triangle lies below y = x, i.e. y ≤ x, or x − y ≥ 0 (test the point (4, 1): 4 − 1 = 3 ≥ 0). It lies on the origin side of x + y = 6, so x + y ≤ 6, and above the x-axis, so y ≥ 0. Option (d) also includes the part above y = x. Correct option: (b)."
+      "[1 mark] The shaded triangle lies below y = x, i.e. y ≤ x, or x − y ≥ 0 (test the point (4, 1): 4 − 1 = 3 ≥ 0). It lies on the origin side of x + y = 6, so x + y ≤ 6, and above the x-axis, so y ≥ 0. Option (D) also includes the part above y = x. Correct option: (B)."
     ],
-    "finalAnswer": "(b) x − y ≥ 0, x + y ≤ 6, y ≥ 0",
+    "finalAnswer": "(B) x − y ≥ 0, x + y ≤ 6, y ≥ 0",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -548,9 +548,9 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "3x + 2y ≥ 12, x + y ≤ 8, x ≥ 0, y ≥ 0",
     "solutionSteps": [
-      "[1 mark] The region does not contain the origin but lies on the side away from it of 3x + 2y = 12, so 3x + 2y ≥ 12; it lies on the origin side of x + y = 8, so x + y ≤ 8. Correct option: (c)."
+      "[1 mark] The region does not contain the origin but lies on the side away from it of 3x + 2y = 12, so 3x + 2y ≥ 12; it lies on the origin side of x + y = 8, so x + y ≤ 8. Correct option: (C)."
     ],
-    "finalAnswer": "(c) 3x + 2y ≥ 12, x + y ≤ 8, x ≥ 0, y ≥ 0",
+    "finalAnswer": "(C) 3x + 2y ≥ 12, x + y ≤ 8, x ≥ 0, y ≥ 0",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -566,7 +566,7 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Easy",
     "bloomSkill": "Analysing",
     "questionText": "[Figure: in the first quadrant, the vertical line x = 5, the horizontal line y = 4 and the line x + y = 3 (through (3, 0) and (0, 3)) are drawn. The shaded region is bounded by these three lines and the two axes, and does not contain the origin.] The maximum value of Z = 2x + 3y on the shaded region is",
     "options": [
@@ -577,9 +577,9 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "22",
     "solutionSteps": [
-      "[1 mark] The shaded region is x + y ≥ 3, x ≤ 5, y ≤ 4, x ≥ 0, y ≥ 0, with corner points (3, 0), (5, 0), (5, 4), (0, 4) and (0, 3). Z = 6, 10, 22, 12, 9. The maximum is 22 at (5, 4), the corner where x = 5 meets y = 4. Correct option: (c)."
+      "[1 mark] The shaded region is x + y ≥ 3, x ≤ 5, y ≤ 4, x ≥ 0, y ≥ 0, with corner points (3, 0), (5, 0), (5, 4), (0, 4) and (0, 3). Z = 6, 10, 22, 12, 9. The maximum is 22 at (5, 4), the corner where x = 5 meets y = 4. Correct option: (C)."
     ],
-    "finalAnswer": "(c) 22",
+    "finalAnswer": "(C) 22",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -606,9 +606,9 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] R is true (that is what unbounded means). A is false: on an unbounded region an optimum may still exist. For example, Z = −x − y on x + y ≥ 2, x, y ≥ 0 has maximum −2. The maximum exists exactly when the open half-plane Z > M (M the largest corner value) has no point in common with the region. Correct option: (d)."
+      "[1 mark] R is true (that is what unbounded means). A is false: on an unbounded region an optimum may still exist. For example, Z = −x − y on x + y ≥ 2, x, y ≥ 0 has maximum −2. The maximum exists exactly when the open half-plane Z > M (M the largest corner value) has no point in common with the region. Correct option: (D)."
     ],
-    "finalAnswer": "(d) Assertion (A) is false and Reason (R) is true.",
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -624,20 +624,20 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Easy",
     "bloomSkill": "Analysing",
     "questionText": "Which of the following statements about a linear programming problem is false?",
     "options": [
       "Every point of the feasible region is a feasible solution.",
-      "If an optimal value exists, it is attained at at least one corner point of the feasible region.",
+      "If an optimal value exists, it occurs at a corner point of the feasible region.",
       "If the feasible region is bounded, the objective function has both a maximum and a minimum value on it.",
       "The feasible region of a linear programming problem is always bounded."
     ],
     "answer": "The feasible region of a linear programming problem is always bounded.",
     "solutionSteps": [
-      "[1 mark] (a), (b) and (c) are true (the definition of a feasible solution and the corner point theorems). (d) is false: a region such as x + y ≥ 4, x ≥ 0, y ≥ 0 is unbounded. Correct option: (d)."
+      "[1 mark] (A), (B) and (C) are true (the definition of a feasible solution and the corner point theorems). (D) is false: a region such as x + y ≥ 4, x ≥ 0, y ≥ 0 is unbounded. Correct option: (D)."
     ],
-    "finalAnswer": "(d) The feasible region of a linear programming problem is always bounded.",
+    "finalAnswer": "(D) The feasible region of a linear programming problem is always bounded.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -653,7 +653,7 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Assertion (A): The system of constraints x + y ≤ 3, 2x + 3y ≥ 12, x ≥ 0, y ≥ 0 has no feasible region. Reason (R): If the half-planes given by the constraints have no point in common in the first quadrant, the linear programming problem has no feasible solution.",
     "options": [
@@ -664,9 +664,9 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] For x, y ≥ 0 with x + y ≤ 3, 2x + 3y ≤ 3(x + y) ≤ 9 < 12, so no point satisfies all the constraints: A is true. R states exactly why there is no feasible solution, so R is true and explains A. Correct option: (a)."
+      "[1 mark] For x, y ≥ 0 with x + y ≤ 3, 2x + 3y ≤ 3(x + y) ≤ 9 < 12, so no point satisfies all the constraints: A is true. R states exactly why there is no feasible solution, so R is true and explains A. Correct option: (A)."
     ],
-    "finalAnswer": "(a) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
