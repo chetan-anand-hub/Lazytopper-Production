@@ -286,14 +286,16 @@ export const C12_MATHS_INTEGRALS_AUTHORED2: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Evaluate: \\(\\int_{-\\pi/4}^{\\pi/4} \\log(\\sec x + \\tan x)\\,dx\\)",
     "answer": "0",
     "solutionSteps": [
-      "[1 mark] Let I be the integral. Using \\(\\int_{a}^{b} f(x)\\,dx = \\int_{a}^{b} f(a + b - x)\\,dx\\) with a + b = 0: I = \\(\\int_{-\\pi/4}^{\\pi/4} \\log(\\sec x - \\tan x)\\,dx\\), since sec(−x) = sec x and tan(−x) = −tan x.",
-      "[1 mark] (sec x − tan x)(sec x + tan x) = sec²x − tan²x = 1, so log(sec x − tan x) = −log(sec x + tan x). Hence I = −I.",
-      "[1 mark] So 2I = 0 and I = 0."
+      "[0.5 mark] Let f(x) = log(sec x + tan x) and I the integral. On [−π/4, π/4], sec x + tan x = (1 + sin x)/cos x > 0, so f is continuous there.",
+      "[0.5 mark] Since sec(−x) = sec x and tan(−x) = −tan x, f(−x) = log(sec x − tan x).",
+      "[1 mark] (sec x − tan x)(sec x + tan x) = sec²x − tan²x = 1, so log(sec x − tan x) = −log(sec x + tan x). Hence f(−x) = −f(x): f is an odd function.",
+      "[0.5 mark] For a continuous odd function f, \\(\\int_{-a}^{a} f(x)\\,dx = 0\\). (Equivalently, \\(\\int_{a}^{b} f(x)\\,dx = \\int_{a}^{b} f(a + b - x)\\,dx\\) with a + b = 0 gives I = −I.)",
+      "[0.5 mark] So I = 0."
     ],
     "finalAnswer": "0",
     "isCompetencyBased": false,

@@ -888,16 +888,16 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "A start-up's monthly profit from a new app, t years after launch, is modelled by \\(P(t) = 100t\\,e^{-t/4}\\) thousand rupees, t ≥ 0. Based on the above information, answer the following questions: (i) Find P′(t). (ii) Find the critical point of P. (iii) Show that P is strictly increasing on (0, 4) and strictly decreasing on (4, ∞), and find the greatest monthly profit.",
-    "answer": "(i) \\(P'(t) = 25e^{-t/4}(4 - t)\\) (ii) t = 4 (iii) shown; greatest monthly profit 400/e thousand rupees (≈ ₹1,47,150)",
+    "answer": "(i) \\(P'(t) = 25e^{-t/4}(4 - t)\\) (ii) t = 4 (iii) shown; greatest monthly profit 400/e thousand rupees (≈ ₹1,47,152)",
     "solutionSteps": [
       "[1 mark] (i) \\(P'(t) = 100e^{-t/4} - 25t\\,e^{-t/4} = 25e^{-t/4}(4 - t)\\).",
       "[1 mark] (ii) \\(e^{-t/4}\\) > 0, so P′(t) = 0 only at t = 4. The critical point is t = 4.",
       "[0.5 mark] (iii) For 0 < t < 4, 4 − t > 0, so P′(t) > 0: P is strictly increasing on (0, 4).",
       "[0.5 mark] For t > 4, 4 − t < 0, so P′(t) < 0: P is strictly decreasing on (4, ∞).",
       "[0.5 mark] Since P increases up to t = 4 and decreases after it, P is greatest at t = 4.",
-      "[0.5 mark] Greatest monthly profit P(4) = 400/e thousand rupees, i.e. about ₹1,47,150."
+      "[0.5 mark] Greatest monthly profit P(4) = 400/e thousand rupees, i.e. about ₹1,47,152."
     ],
-    "finalAnswer": "(i) \\(P'(t) = 25e^{-t/4}(4 - t)\\) (ii) t = 4 (iii) shown; greatest monthly profit 400/e thousand rupees (≈ ₹1,47,150)",
+    "finalAnswer": "(i) \\(P'(t) = 25e^{-t/4}(4 - t)\\) (ii) t = 4 (iii) shown; greatest monthly profit 400/e thousand rupees (≈ ₹1,47,152)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
