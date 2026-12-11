@@ -382,11 +382,10 @@ import { C12_MATHS_PROBABILITY_AUTHORED2_SAMPLE } from "./probability.authored2s
 import { C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED2 } from "./relations-and-functions.authored2";
 import { C12_MATHS_THREE_D_GEOMETRY_AUTHORED2_SAMPLE } from "./three-dimensional-geometry.authored2sample";
 import { C12_MATHS_VECTORS_AUTHORED2_SAMPLE } from "./vectors.authored2sample";
-// C12-AUTHORED-2 B
+import { C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2 } from "./linear-programming.authored2";
+import { C12_MATHS_PROBABILITY_AUTHORED2 } from "./probability.authored2";
 import { C12_MATHS_THREE_D_GEOMETRY_AUTHORED2 } from "./three-dimensional-geometry.authored2";
 import { C12_MATHS_VECTORS_AUTHORED2 } from "./vectors.authored2";
-import { C12_MATHS_PROBABILITY_AUTHORED2 } from "./probability.authored2";
-import { C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2 } from "./linear-programming.authored2";
 export const class12MathsBank: CanonicalQuestion[] = [
   // C12-BOARD-2024-S123 spreads begin
   ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2024S123,
@@ -728,9 +727,8 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED2,
   ...C12_MATHS_THREE_D_GEOMETRY_AUTHORED2_SAMPLE,
   ...C12_MATHS_VECTORS_AUTHORED2_SAMPLE,
-  // C12-AUTHORED-2 B
+  ...C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2,
+  ...C12_MATHS_PROBABILITY_AUTHORED2,
   ...C12_MATHS_THREE_D_GEOMETRY_AUTHORED2,
   ...C12_MATHS_VECTORS_AUTHORED2,
-  ...C12_MATHS_PROBABILITY_AUTHORED2,
-  ...C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2,
 ];
