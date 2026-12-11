@@ -134,12 +134,6 @@ import { C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED } from "./application-of-in
 import { C12_MATHS_INTEGRALS_AUTHORED } from "./integrals.authored";
 import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED } from "./applications-of-derivatives.authored";
 import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED } from "./continuity-and-differentiability.authored";
-// C12-AUTHORED-2 C12-AUTHORED-2A
-import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2 } from "./applications-of-derivatives.authored2";
-import { C12_MATHS_INTEGRALS_AUTHORED2 } from "./integrals.authored2";
-import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED2 } from "./continuity-and-differentiability.authored2";
-import { C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2 } from "./application-of-integrals.authored2";
-import { C12_MATHS_INVERSE_TRIG_AUTHORED2 } from "./inverse-trigonometric-functions.authored2";
 // C12-CBSECB-2 imports
 import { C12_MATHS_APPLICATION_OF_INTEGRALS_CBSE2 } from "./application-of-integrals.cbse2";
 import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_CBSE2 } from "./applications-of-derivatives.cbse2";
@@ -392,6 +386,11 @@ import { C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2 } from "./linear-programming.aut
 import { C12_MATHS_PROBABILITY_AUTHORED2 } from "./probability.authored2";
 import { C12_MATHS_THREE_D_GEOMETRY_AUTHORED2 } from "./three-dimensional-geometry.authored2";
 import { C12_MATHS_VECTORS_AUTHORED2 } from "./vectors.authored2";
+import { C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2 } from "./application-of-integrals.authored2";
+import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2 } from "./applications-of-derivatives.authored2";
+import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED2 } from "./continuity-and-differentiability.authored2";
+import { C12_MATHS_INTEGRALS_AUTHORED2 } from "./integrals.authored2";
+import { C12_MATHS_INVERSE_TRIG_AUTHORED2 } from "./inverse-trigonometric-functions.authored2";
 export const class12MathsBank: CanonicalQuestion[] = [
   // C12-BOARD-2024-S123 spreads begin
   ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2024S123,
@@ -507,12 +506,6 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_INTEGRALS_AUTHORED,
   ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED,
   ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED,
-  // C12-AUTHORED-2 C12-AUTHORED-2A
-  ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2,
-  ...C12_MATHS_INTEGRALS_AUTHORED2,
-  ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED2,
-  ...C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2,
-  ...C12_MATHS_INVERSE_TRIG_AUTHORED2,
   // C12-AUTHORED-A
   ...C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS,
   ...C12_MATHS_AUTHORED_INVERSE_TRIG,
@@ -743,4 +736,9 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_PROBABILITY_AUTHORED2,
   ...C12_MATHS_THREE_D_GEOMETRY_AUTHORED2,
   ...C12_MATHS_VECTORS_AUTHORED2,
+  ...C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2,
+  ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2,
+  ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED2,
+  ...C12_MATHS_INTEGRALS_AUTHORED2,
+  ...C12_MATHS_INVERSE_TRIG_AUTHORED2,
 ];
