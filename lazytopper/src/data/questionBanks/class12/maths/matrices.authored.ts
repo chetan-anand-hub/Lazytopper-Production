@@ -25,9 +25,9 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
       "16"
     ],
     "answer": "20",
-    "finalAnswer": "(a) 20",
+    "finalAnswer": "(A) 20",
     "solutionSteps": [
-      "[1 mark] Row 1: |1 − 2|, |1 − 4|, |1 − 6| = 1, 3, 5 (sum 9). Row 2: |2 − 2|, |2 − 4|, |2 − 6| = 0, 2, 4 (sum 6). Row 3: |3 − 2|, |3 − 4|, |3 − 6| = 1, 1, 3 (sum 5). Total = 20. Correct option: (a)."
+      "[1 mark] Row 1: |1 − 2|, |1 − 4|, |1 − 6| = 1, 3, 5 (sum 9). Row 2: |2 − 2|, |2 − 4|, |2 − 6| = 0, 2, 4 (sum 6). Row 3: |3 − 2|, |3 − 4|, |3 − 6| = 1, 1, 3 (sum 5). Total = 20. Correct option: (A)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -54,9 +54,9 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
       "I + 31A"
     ],
     "answer": "I + 31A",
-    "finalAnswer": "(d) I + 31A",
+    "finalAnswer": "(D) I + 31A",
     "solutionSteps": [
-      "[1 mark] Because A and I commute and every power \\(A^{k}\\) = A (k ≥ 1), (I + A)⁵ = I + (5 + 10 + 10 + 5 + 1)A = I + 31A, since the binomial coefficients of the A-terms sum to 2⁵ − 1 = 31. Correct option: (d)."
+      "[1 mark] Because A and I commute and every power \\(A^{k}\\) = A (k ≥ 1), (I + A)⁵ = I + (5 + 10 + 10 + 5 + 1)A = I + 31A, since the binomial coefficients of the A-terms sum to 2⁵ − 1 = 31. Correct option: (D)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -83,9 +83,9 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
       "6561"
     ],
     "answer": "729",
-    "finalAnswer": "(b) 729",
+    "finalAnswer": "(B) 729",
     "solutionSteps": [
-      "[1 mark] A skew-symmetric matrix has zero diagonal and \\(a_{ji}\\) = \\(-a_{ij}\\), so it is fixed by the 6 entries above the diagonal, each of which can be −1, 0 or 1 independently: 3⁶ = 729. Correct option: (b)."
+      "[1 mark] A skew-symmetric matrix has zero diagonal and \\(a_{ji}\\) = \\(-a_{ij}\\), so it is fixed by the 6 entries above the diagonal, each of which can be −1, 0 or 1 independently: 3⁶ = 729. Correct option: (B)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -112,9 +112,9 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
       "the identity matrix"
     ],
     "answer": "a skew-symmetric matrix",
-    "finalAnswer": "(b) a skew-symmetric matrix",
+    "finalAnswer": "(B) a skew-symmetric matrix",
     "solutionSteps": [
-      "[1 mark] (AB + BA)′ = B′A′ + A′B′ = (−B)A + A(−B) = −(BA + AB) = −(AB + BA), so it is skew-symmetric. It need not be the null matrix: for A = \\(\\begin{bmatrix} 1 & 0 \\\\ 0 & 2 \\end{bmatrix}\\) and B = \\(\\begin{bmatrix} 0 & 1 \\\\ -1 & 0 \\end{bmatrix}\\), AB + BA = \\(\\begin{bmatrix} 0 & 3 \\\\ -3 & 0 \\end{bmatrix}\\) ≠ O. Correct option: (b)."
+      "[1 mark] (AB + BA)′ = B′A′ + A′B′ = (−B)A + A(−B) = −(BA + AB) = −(AB + BA), so it is skew-symmetric. It need not be the null matrix: for A = \\(\\begin{bmatrix} 1 & 0 \\\\ 0 & 2 \\end{bmatrix}\\) and B = \\(\\begin{bmatrix} 0 & 1 \\\\ -1 & 0 \\end{bmatrix}\\), AB + BA = \\(\\begin{bmatrix} 0 & 3 \\\\ -3 & 0 \\end{bmatrix}\\) ≠ O. Correct option: (B)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -133,17 +133,17 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "If A = \\(\\begin{bmatrix} 3 & -4 \\\\ 1 & -1 \\end{bmatrix}\\), then A¹⁰ is equal to",
+    "questionText": "If A = \\(\\begin{bmatrix} -1 & 2 \\\\ -2 & 3 \\end{bmatrix}\\), then A¹⁰ is equal to",
     "options": [
-      "\\(\\begin{bmatrix} 21 & -40 \\\\ 10 & 19 \\end{bmatrix}\\)",
-      "\\(\\begin{bmatrix} 3^{10} & (-4)^{10} \\\\ 1 & (-1)^{10} \\end{bmatrix}\\)",
-      "\\(\\begin{bmatrix} 21 & -40 \\\\ 10 & -19 \\end{bmatrix}\\)",
-      "\\(\\begin{bmatrix} 19 & -40 \\\\ 10 & -21 \\end{bmatrix}\\)"
+      "\\(\\begin{bmatrix} 21 & -20 \\\\ 20 & -19 \\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix} -19 & 20 \\\\ -20 & 21 \\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix} (-1)^{10} & 2^{10} \\\\ (-2)^{10} & 3^{10} \\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix} -19 & 20 \\\\ 20 & 21 \\end{bmatrix}\\)"
     ],
-    "answer": "\\(\\begin{bmatrix} 21 & -40 \\\\ 10 & -19 \\end{bmatrix}\\)",
-    "finalAnswer": "(c) \\(\\begin{bmatrix} 21 & -40 \\\\ 10 & -19 \\end{bmatrix}\\)",
+    "answer": "\\(\\begin{bmatrix} -19 & 20 \\\\ -20 & 21 \\end{bmatrix}\\)",
+    "finalAnswer": "(B) \\(\\begin{bmatrix} -19 & 20 \\\\ -20 & 21 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] A² = \\(\\begin{bmatrix} 5 & -8 \\\\ 2 & -3 \\end{bmatrix}\\) and A³ = \\(\\begin{bmatrix} 7 & -12 \\\\ 3 & -5 \\end{bmatrix}\\), so Aⁿ = \\(\\begin{bmatrix} 1 + 2n & -4n \\\\ n & 1 - 2n \\end{bmatrix}\\) (proved by induction). For n = 10 this gives \\(\\begin{bmatrix} 21 & -40 \\\\ 10 & -19 \\end{bmatrix}\\). Correct option: (c)."
+      "[1 mark] Write A = I + N with N = \\(\\begin{bmatrix} -2 & 2 \\\\ -2 & 2 \\end{bmatrix}\\). Then N² = O, and since I and N commute, Aⁿ = I + nN = \\(\\begin{bmatrix} 1 - 2n & 2n \\\\ -2n & 1 + 2n \\end{bmatrix}\\). For n = 10 this gives \\(\\begin{bmatrix} -19 & 20 \\\\ -20 & 21 \\end{bmatrix}\\). Correct option: (B)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -170,9 +170,9 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
       "10"
     ],
     "answer": "6",
-    "finalAnswer": "(c) 6",
+    "finalAnswer": "(C) 6",
     "solutionSteps": [
-      "[1 mark] \\(\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}\\) is invertible exactly when ad − bc ≠ 0. With entries 0 or 1, ad = 1 and bc = 0 (3 choices of b, c) or ad = 0 (3 choices) and bc = 1: 3 + 3 = 6. Correct option: (c)."
+      "[1 mark] \\(\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}\\) is invertible exactly when ad − bc ≠ 0. With entries 0 or 1, ad = 1 and bc = 0 (3 choices of b, c) or ad = 0 (3 choices) and bc = 1: 3 + 3 = 6. Correct option: (C)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -199,9 +199,9 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
       "Assertion (A) is false and Reason (R) is true."
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
-    "finalAnswer": "(d)",
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] (A + B)² = A² + AB + BA + B², which equals A² + 2AB + B² only when AB = BA. For A = \\(\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}\\), B = \\(\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}\\) it fails, so A is false. R is a true statement. Correct option: (d)."
+      "[1 mark] (A + B)² = A² + AB + BA + B², which equals A² + 2AB + B² only when AB = BA. For A = \\(\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}\\), B = \\(\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}\\) it fails, so A is false. R is a true statement. Correct option: (D)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -228,9 +228,9 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
       "Assertion (A) is false and Reason (R) is true."
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
-    "finalAnswer": "(c)",
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] A′(A⁻¹)′ = (A⁻¹A)′ = I′ = I, so (A′)⁻¹ = (A⁻¹)′ and A is true. R is false: the correct rule is (XY)′ = Y′X′ (the order reverses). Correct option: (c)."
+      "[1 mark] A′(A⁻¹)′ = (A⁻¹A)′ = I′ = I, so (A′)⁻¹ = (A⁻¹)′ and A is true. R is false: the correct rule is (XY)′ = Y′X′ (the order reverses). Correct option: (C)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -391,16 +391,16 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "If A = \\(\\begin{bmatrix} 3 & -4 \\\\ 1 & -1 \\end{bmatrix}\\), prove by the principle of mathematical induction that Aⁿ = \\(\\begin{bmatrix} 1 + 2n & -4n \\\\ n & 1 - 2n \\end{bmatrix}\\) for every n ∈ \\(\\mathbf{N}\\).",
-    "answer": "Proved by induction",
+    "questionText": "If A = \\(\\begin{bmatrix} 2 & 1 \\\\ -1 & 0 \\end{bmatrix}\\), show that A² = 2A − I. Hence express A³ and A⁴ in the form pA + qI, and find A⁴.",
+    "answer": "A³ = 3A − 2I, A⁴ = 4A − 3I = \\(\\begin{bmatrix} 5 & 4 \\\\ -4 & -3 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] For n = 1: \\(\\begin{bmatrix} 1 + 2 & -4 \\\\ 1 & 1 - 2 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 3 & -4 \\\\ 1 & -1 \\end{bmatrix}\\) = A, so the result holds.",
-      "[1 mark] Assume \\(A^{k}\\) = \\(\\begin{bmatrix} 1 + 2k & -4k \\\\ k & 1 - 2k \\end{bmatrix}\\) for some k ∈ \\(\\mathbf{N}\\).",
-      "[1 mark] \\(A^{k+1}\\) = \\(A^{k}A\\) = \\(\\begin{bmatrix} 3(1 + 2k) - 4k & -4(1 + 2k) + 4k \\\\ 3k + 1 - 2k & -4k - 1 + 2k \\end{bmatrix}\\) = \\(\\begin{bmatrix} 1 + 2(k + 1) & -4(k + 1) \\\\ k + 1 & 1 - 2(k + 1) \\end{bmatrix}\\). So the result holds for k + 1 and hence for all n ∈ \\(\\mathbf{N}\\)."
+      "[1 mark] A² = \\(\\begin{bmatrix} 3 & 2 \\\\ -2 & -1 \\end{bmatrix}\\) and 2A − I = \\(\\begin{bmatrix} 3 & 2 \\\\ -2 & -1 \\end{bmatrix}\\), so A² = 2A − I.",
+      "[1 mark] A³ = A · A² = 2A² − A = 2(2A − I) − A = 3A − 2I, and A⁴ = A · A³ = 3A² − 2A = 3(2A − I) − 2A = 4A − 3I.",
+      "[1 mark] A⁴ = 4A − 3I = \\(4\\begin{bmatrix} 2 & 1 \\\\ -1 & 0 \\end{bmatrix} - 3\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 5 & 4 \\\\ -4 & -3 \\end{bmatrix}\\)."
     ],
-    "finalAnswer": "Proved by induction",
+    "finalAnswer": "A³ = 3A − 2I, A⁴ = 4A − 3I = \\(\\begin{bmatrix} 5 & 4 \\\\ -4 & -3 \\end{bmatrix}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-EXEMP-3-36",
@@ -416,16 +416,16 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "If A = \\(\\begin{bmatrix} 3 & 1 \\\\ 2 & 4 \\end{bmatrix}\\), show that A² − 7A + 10I = O. Hence find A⁻¹ and A³.",
-    "answer": "A⁻¹ = \\(\\begin{bmatrix} \\frac{2}{5} & -\\frac{1}{10} \\\\ -\\frac{1}{5} & \\frac{3}{10} \\end{bmatrix}\\); A³ = \\(\\begin{bmatrix} 47 & 39 \\\\ 78 & 86 \\end{bmatrix}\\)",
+    "questionText": "If A = \\(\\begin{bmatrix} 5 & 2 \\\\ 1 & 4 \\end{bmatrix}\\), show that A² − 9A + 18I = O. Hence find A⁻¹.",
+    "answer": "A⁻¹ = \\(\\frac{1}{18}\\begin{bmatrix} 4 & -2 \\\\ -1 & 5 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] A² = \\(\\begin{bmatrix} 11 & 7 \\\\ 14 & 18 \\end{bmatrix}\\); 7A = \\(\\begin{bmatrix} 21 & 7 \\\\ 14 & 28 \\end{bmatrix}\\); so A² − 7A + 10I = \\(\\begin{bmatrix} 11 - 21 + 10 & 0 \\\\ 0 & 18 - 28 + 10 \\end{bmatrix}\\) = O.",
-      "[1 mark] Multiplying A² − 7A + 10I = O by A⁻¹ (A is invertible since |A| = 10 ≠ 0): A − 7I + 10A⁻¹ = O, so A⁻¹ = (7I − A)/10 = \\(\\begin{bmatrix} \\frac{2}{5} & -\\frac{1}{10} \\\\ -\\frac{1}{5} & \\frac{3}{10} \\end{bmatrix}\\).",
-      "[1 mark] A³ = A·A² = A(7A − 10I) = 7A² − 10A = 7(7A − 10I) − 10A = 39A − 70I = \\(\\begin{bmatrix} 47 & 39 \\\\ 78 & 86 \\end{bmatrix}\\)."
+      "[1 mark] A² = \\(\\begin{bmatrix} 27 & 18 \\\\ 9 & 18 \\end{bmatrix}\\) and 9A = \\(\\begin{bmatrix} 45 & 18 \\\\ 9 & 36 \\end{bmatrix}\\).",
+      "[1 mark] A² − 9A + 18I = \\(\\begin{bmatrix} 27 - 45 + 18 & 18 - 18 \\\\ 9 - 9 & 18 - 36 + 18 \\end{bmatrix}\\) = O.",
+      "[1 mark] |A| = 18 ≠ 0, so A⁻¹ exists. Multiplying A² − 9A + 18I = O by A⁻¹: A − 9I + 18A⁻¹ = O, so A⁻¹ = (9I − A)/18 = \\(\\frac{1}{18}\\begin{bmatrix} 4 & -2 \\\\ -1 & 5 \\end{bmatrix}\\)."
     ],
-    "finalAnswer": "A⁻¹ = \\(\\begin{bmatrix} \\frac{2}{5} & -\\frac{1}{10} \\\\ -\\frac{1}{5} & \\frac{3}{10} \\end{bmatrix}\\); A³ = \\(\\begin{bmatrix} 47 & 39 \\\\ 78 & 86 \\end{bmatrix}\\)",
+    "finalAnswer": "A⁻¹ = \\(\\frac{1}{18}\\begin{bmatrix} 4 & -2 \\\\ -1 & 5 \\end{bmatrix}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-EXEMP-3-40",

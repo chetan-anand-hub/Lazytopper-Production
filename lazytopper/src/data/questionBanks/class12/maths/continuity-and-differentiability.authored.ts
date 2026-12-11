@@ -45,20 +45,20 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "If y = sin⁻¹(2x√(1 − x²)) and 1/√2 < x < 1, then \\(\\frac{dy}{dx}\\) equals",
+    "questionText": "If y = cos⁻¹(cos x) + sin⁻¹(sin x) and π/2 < x < π, then \\(\\frac{dy}{dx}\\) equals",
     "options": [
-      "2/√(1 − x²)",
-      "−2/√(1 − x²)",
-      "1/√(1 − x²)",
-      "−1/√(1 − x²)"
+      "2",
+      "0",
+      "−2",
+      "1"
     ],
-    "answer": "−2/√(1 − x²)",
+    "answer": "0",
     "solutionSteps": [
-      "[1 mark] Put x = sin θ with π/4 < θ < π/2, so 2x√(1 − x²) = sin 2θ with 2θ in (π/2, π). The principal value gives y = π − 2θ = π − 2 sin⁻¹ x, hence \\(\\frac{dy}{dx}\\) = −2/√(1 − x²). Correct option: (B)."
+      "[1 mark] For π/2 < x < π, x lies in [0, π], so cos⁻¹(cos x) = x. Also π − x lies in (0, π/2) and sin(π − x) = sin x, so sin⁻¹(sin x) = π − x. Hence y = x + (π − x) = π and \\(\\frac{dy}{dx}\\) = 0. Correct option: (B)."
     ],
-    "finalAnswer": "(B) −2/√(1 − x²)",
+    "finalAnswer": "(B) 0",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -163,7 +163,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Let f(x) = x|x|, x ∈ \\(\\mathbf{R}\\). Which one of the following statements is correct?",
+    "questionText": "Let f(x) = |x| sin x, x ∈ \\(\\mathbf{R}\\). Which one of the following statements is correct?",
     "options": [
       "f is not differentiable at x = 0.",
       "f is differentiable at x = 0 and f′ is continuous at x = 0, but f″(0) does not exist.",
@@ -172,7 +172,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     ],
     "answer": "f is differentiable at x = 0 and f′ is continuous at x = 0, but f″(0) does not exist.",
     "solutionSteps": [
-      "[1 mark] f(x) = x² for x ≥ 0 and −x² for x < 0, so f′(x) = 2|x| (f′(0) = 0 from both sides) and f′ is continuous. But f″(x) = 2 for x > 0 and −2 for x < 0, so f″(0) does not exist. Correct option: (B)."
+      "[1 mark] f(x) = x sin x for x ≥ 0 and −x sin x for x < 0. f′(0) = lim |h| sin h/h = 0 from both sides, and f′(x) = ±(sin x + x cos x) → 0, so f′ is continuous at 0. But f″(x) = 2 cos x − x sin x → 2 for x > 0 and → −2 for x < 0, so f″(0) does not exist. Correct option: (B)."
     ],
     "finalAnswer": "(B) f is differentiable at x = 0 and f′ is continuous at x = 0, but f″(0) does not exist.",
     "isCompetencyBased": false,
@@ -298,13 +298,13 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "If y = cos⁻¹((1 − x²)/(1 + x²)) and x < 0, find \\(\\frac{dy}{dx}\\).",
-    "answer": "\\(\\frac{dy}{dx}\\) = −2/(1 + x²)",
+    "questionText": "If y = cos⁻¹((x + √(1 − x²))/√2) and 0 < x < 1/√2, find \\(\\frac{dy}{dx}\\).",
+    "answer": "\\(\\frac{dy}{dx}\\) = −1/√(1 − x²)",
     "solutionSteps": [
-      "[1 mark] Put x = tan θ with −π/2 < θ < 0. Then (1 − x²)/(1 + x²) = cos 2θ with 2θ in (−π, 0). The principal value of cos⁻¹(cos 2θ) is −2θ (not 2θ), so y = −2θ = −2 tan⁻¹ x.",
-      "[1 mark] \\(\\frac{dy}{dx}\\) = −2/(1 + x²)."
+      "[1 mark] Put x = sin θ with 0 < θ < π/4. Then (x + √(1 − x²))/√2 = (sin θ + cos θ)/√2 = cos(θ − π/4), with θ − π/4 in (−π/4, 0).",
+      "[1 mark] cos⁻¹ has principal values in [0, π], so y = π/4 − θ = π/4 − sin⁻¹x (not θ − π/4). Hence \\(\\frac{dy}{dx}\\) = −1/√(1 − x²)."
     ],
-    "finalAnswer": "\\(\\frac{dy}{dx}\\) = −2/(1 + x²)",
+    "finalAnswer": "\\(\\frac{dy}{dx}\\) = −1/√(1 − x²)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -492,16 +492,16 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "If y = \\(e^{2x}\\)(a cos x + b sin x), where a and b are constants, prove that \\(\\frac{d^{2}y}{dx^{2}}\\) − 4 \\(\\frac{dy}{dx}\\) + 5y = 0.",
-    "answer": "\\(\\frac{d^{2}y}{dx^{2}}\\) − 4 \\(\\frac{dy}{dx}\\) + 5y = 0 (shown)",
+    "questionText": "If y = x[cos(log x) + sin(log x)], x > 0, prove that \\(x^{2}\\frac{d^{2}y}{dx^{2}} - x\\frac{dy}{dx} + 2y = 0\\).",
+    "answer": "\\(x^{2}\\frac{d^{2}y}{dx^{2}} - x\\frac{dy}{dx} + 2y = 0\\) (shown)",
     "solutionSteps": [
-      "[1 mark] \\(\\frac{dy}{dx}\\) = \\(2e^{2x}\\)(a cos x + b sin x) + \\(e^{2x}\\)(−a sin x + b cos x) = 2y + \\(e^{2x}\\)(b cos x − a sin x).",
-      "[1 mark] \\(\\frac{d^{2}y}{dx^{2}}\\) = 2 \\(\\frac{dy}{dx}\\) + \\(2e^{2x}\\)(b cos x − a sin x) + \\(e^{2x}\\)(−b sin x − a cos x) = 2 \\(\\frac{dy}{dx}\\) + 2(\\(\\frac{dy}{dx}\\) − 2y) − y.",
-      "[1 mark] So \\(\\frac{d^{2}y}{dx^{2}}\\) = 4 \\(\\frac{dy}{dx}\\) − 5y, i.e. \\(\\frac{d^{2}y}{dx^{2}}\\) − 4 \\(\\frac{dy}{dx}\\) + 5y = 0."
+      "[1 mark] \\(\\frac{dy}{dx}\\) = cos(log x) + sin(log x) + x[−sin(log x) + cos(log x)] · (1/x) = 2 cos(log x).",
+      "[1 mark] \\(\\frac{d^{2}y}{dx^{2}}\\) = −2 sin(log x) · (1/x) = −2 sin(log x)/x.",
+      "[1 mark] \\(x^{2}\\frac{d^{2}y}{dx^{2}} - x\\frac{dy}{dx} + 2y\\) = −2x sin(log x) − 2x cos(log x) + 2x[cos(log x) + sin(log x)] = 0."
     ],
-    "finalAnswer": "\\(\\frac{d^{2}y}{dx^{2}}\\) − 4 \\(\\frac{dy}{dx}\\) + 5y = 0 (shown)",
+    "finalAnswer": "\\(x^{2}\\frac{d^{2}y}{dx^{2}} - x\\frac{dy}{dx} + 2y = 0\\) (shown)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -544,14 +544,14 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Differentiate tan⁻¹((√(1 + x²) − 1)/x) with respect to sin⁻¹(2x/(1 + x²)), where −1 < x < 1, x ≠ 0.",
-    "answer": "1/4",
+    "questionText": "Differentiate cos⁻¹(√((1 + x)/2)) with respect to sin⁻¹(√(1 − x²)), where 0 < x < 1.",
+    "answer": "1/2",
     "solutionSteps": [
-      "[1 mark] Put x = tan θ with |θ| < π/4. Then (√(1 + x²) − 1)/x = (sec θ − 1)/tan θ = (1 − cos θ)/sin θ = tan(θ/2), so u = θ/2 = (1/2) tan⁻¹x.",
-      "[1 mark] 2x/(1 + x²) = sin 2θ with |2θ| < π/2, so v = 2θ = 2 tan⁻¹x.",
-      "[1 mark] \\(\\frac{du}{dv}\\) = (\\(\\frac{du}{dx}\\))/(\\(\\frac{dv}{dx}\\)) = [1/(2(1 + x²))]/[2/(1 + x²)] = 1/4."
+      "[1 mark] Put x = cos 2θ with 0 < θ < π/4. Then √((1 + x)/2) = √(cos²θ) = cos θ, so u = cos⁻¹(cos θ) = θ = (1/2) cos⁻¹x.",
+      "[1 mark] √(1 − x²) = sin(cos⁻¹x) with cos⁻¹x in (0, π/2), so v = sin⁻¹(sin(cos⁻¹x)) = cos⁻¹x.",
+      "[1 mark] \\(\\frac{du}{dv} = \\frac{du/dx}{dv/dx}\\) = [−1/(2√(1 − x²))]/[−1/√(1 − x²)] = 1/2."
     ],
-    "finalAnswer": "1/4",
+    "finalAnswer": "1/2",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -699,21 +699,19 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "subject": "Maths",
     "topicKey": "c12-math-continuity-and-differentiability",
     "subtopic": "Exponential/log functions, logarithmic differentiation, parametric forms, second-order derivatives",
-    "section": "D",
-    "marks": 5,
-    "format": "Long",
-    "difficulty": "Hard",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "If x = 2cos t − cos 2t and y = 2sin t − sin 2t, find \\(\\frac{dy}{dx}\\) in terms of t and hence find \\(\\frac{d^{2}y}{dx^{2}}\\) at t = π/2.",
-    "answer": "\\(\\frac{dy}{dx}\\) = tan(3t/2); \\(\\frac{d^{2}y}{dx^{2}}\\) at t = π/2 equals −3/2",
+    "questionText": "If x = 3t − t³ and y = 3t², find \\(\\frac{dy}{dx}\\) in terms of t and hence find \\(\\frac{d^{2}y}{dx^{2}}\\) at t = 2.",
+    "answer": "\\(\\frac{dy}{dx}\\) = 2t/(1 − t²); \\(\\frac{d^{2}y}{dx^{2}}\\) at t = 2 equals −10/81",
     "solutionSteps": [
-      "[1 mark] \\(\\frac{dx}{dt}\\) = −2 sin t + 2 sin 2t and \\(\\frac{dy}{dt}\\) = 2 cos t − 2 cos 2t.",
-      "[1 mark] Using sum-to-product: cos t − cos 2t = 2 sin(3t/2) sin(t/2) and sin 2t − sin t = 2 cos(3t/2) sin(t/2), so \\(\\frac{dy}{dx}\\) = tan(3t/2).",
-      "[1 mark] \\(\\frac{d}{dt}\\)(\\(\\frac{dy}{dx}\\)) = (3/2) sec²(3t/2), and \\(\\frac{dx}{dt}\\) = 4 cos(3t/2) sin(t/2).",
-      "[1 mark] \\(\\frac{d^{2}y}{dx^{2}}\\) = (3/2) sec²(3t/2)/[4 cos(3t/2) sin(t/2)] = 3/[8 cos³(3t/2) sin(t/2)].",
-      "[1 mark] At t = π/2: cos(3π/4) = −√2/2, sin(π/4) = √2/2, so cos³ · sin = (−√2/4)(√2/2) = −1/4 and \\(\\frac{d^{2}y}{dx^{2}}\\) = 3/(8 · (−1/4)) = −3/2."
+      "[1 mark] \\(\\frac{dx}{dt}\\) = 3 − 3t² and \\(\\frac{dy}{dt}\\) = 6t, so \\(\\frac{dy}{dx}\\) = 6t/(3 − 3t²) = 2t/(1 − t²), t ≠ ±1.",
+      "[1 mark] \\(\\frac{d}{dt}\\left(\\frac{dy}{dx}\\right) = \\frac{2(1 - t^{2}) + 4t^{2}}{(1 - t^{2})^{2}} = \\frac{2(1 + t^{2})}{(1 - t^{2})^{2}}\\), so \\(\\frac{d^{2}y}{dx^{2}} = \\frac{d}{dt}\\left(\\frac{dy}{dx}\\right) \\div \\frac{dx}{dt} = \\frac{2(1 + t^{2})}{3(1 - t^{2})^{3}}\\).",
+      "[1 mark] At t = 2: 2(5)/(3(−3)³) = −10/81."
     ],
-    "finalAnswer": "\\(\\frac{dy}{dx}\\) = tan(3t/2); \\(\\frac{d^{2}y}{dx^{2}}\\) at t = π/2 equals −3/2",
+    "finalAnswer": "\\(\\frac{dy}{dx}\\) = 2t/(1 − t²); \\(\\frac{d^{2}y}{dx^{2}}\\) at t = 2 equals −10/81",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",

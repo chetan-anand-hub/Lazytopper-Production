@@ -24,9 +24,9 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "3",
     "solutionSteps": [
-      "[1 mark] Raise both sides to the power 4 to clear the radical: \\(\\frac{d^{3}y}{dx^{3}}\\) = (1 + \\(\\frac{d^{2}y}{dx^{2}}\\))⁴. The highest-order derivative \\(\\frac{d^{3}y}{dx^{3}}\\) now appears with power 1, so the order is 3 and the degree is 1 (the power 4 sits on a lower-order derivative). Product = 3 × 1 = 3. Correct option: (d)."
+      "[1 mark] Raise both sides to the power 4 to clear the radical: \\(\\frac{d^{3}y}{dx^{3}}\\) = (1 + \\(\\frac{d^{2}y}{dx^{2}}\\))⁴. The highest-order derivative \\(\\frac{d^{3}y}{dx^{3}}\\) now appears with power 1, so the order is 3 and the degree is 1 (the power 4 sits on a lower-order derivative). Product = 3 × 1 = 3. Correct option: (D)."
     ],
-    "finalAnswer": "(d) 3",
+    "finalAnswer": "(D) 3",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-7",
@@ -53,9 +53,9 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "(\\(\\frac{d^{2}y}{dx^{2}}\\))² + (\\(\\frac{dy}{dx}\\))⁴ = \\(e^{x}\\)",
     "solutionSteps": [
-      "[1 mark] The first option has order 2 and degree 1; the second has a sin(\\(\\frac{dy}{dx}\\)) term, so it is not a polynomial in the derivatives and its degree is not defined; the fourth has order 3. Only (\\(\\frac{d^{2}y}{dx^{2}}\\))² + (\\(\\frac{dy}{dx}\\))⁴ = \\(e^{x}\\) has order 2 (from \\(\\frac{d^{2}y}{dx^{2}}\\)) and degree 2 (the power of \\(\\frac{d^{2}y}{dx^{2}}\\)). Correct option: (c)."
+      "[1 mark] The first option has order 2 and degree 1; the second has a sin(\\(\\frac{dy}{dx}\\)) term, so it is not a polynomial in the derivatives and its degree is not defined; the fourth has order 3. Only (\\(\\frac{d^{2}y}{dx^{2}}\\))² + (\\(\\frac{dy}{dx}\\))⁴ = \\(e^{x}\\) has order 2 (from \\(\\frac{d^{2}y}{dx^{2}}\\)) and degree 2 (the power of \\(\\frac{d^{2}y}{dx^{2}}\\)). Correct option: (C)."
     ],
-    "finalAnswer": "(c) (\\(\\frac{d^{2}y}{dx^{2}}\\))² + (\\(\\frac{dy}{dx}\\))⁴ = \\(e^{x}\\)",
+    "finalAnswer": "(C) (\\(\\frac{d^{2}y}{dx^{2}}\\))² + (\\(\\frac{dy}{dx}\\))⁴ = \\(e^{x}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-9-1-11",
@@ -73,18 +73,18 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The integrating factor of the differential equation x \\(\\log _{e} x\\) · \\(\\frac{dy}{dx}\\) + y = 2 \\(\\log _{e} x\\) (x > 1) is",
+    "questionText": "The integrating factor of the differential equation sin x cos x \\(\\frac{dy}{dx}\\) + y = tan²x (0 < x < π/2) is",
     "options": [
-      "x \\(\\log _{e} x\\)",
-      "\\(\\log _{e} x\\)",
-      "1/\\(\\log _{e} x\\)",
-      "x"
+      "cot x",
+      "sec²x",
+      "tan x",
+      "log tan x"
     ],
-    "answer": "\\(\\log _{e} x\\)",
+    "answer": "tan x",
     "solutionSteps": [
-      "[1 mark] Divide by x \\(\\log _{e} x\\) to reach the standard form \\(\\frac{dy}{dx}\\) + y/(x \\(\\log _{e} x\\)) = 2/x, so P = 1/(x \\(\\log _{e} x\\)). ∫P dx = \\(\\log _{e}\\)(\\(\\log _{e} x\\)), hence IF = \\(e^{\\log _{e}(\\log _{e} x)}\\) = \\(\\log _{e} x\\). Correct option: (b)."
+      "[1 mark] Divide by sin x cos x: \\(\\frac{dy}{dx}\\) + y/(sin x cos x) = tan²x/(sin x cos x), so P = 1/(sin x cos x) = sec²x/tan x. ∫P dx = log tan x (put t = tan x), hence I.F. = \\(e^{\\log \\tan x}\\) = tan x. Correct option: (C)."
     ],
-    "finalAnswer": "(b) \\(\\log _{e} x\\)",
+    "finalAnswer": "(C) tan x",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-11",
@@ -100,20 +100,20 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "The particular solution of \\(\\frac{dy}{dx}\\) = \\(e^{2x - y}\\) + x² \\(e^{-y}\\), given y(0) = 0, is",
+    "questionText": "The particular solution of \\(\\frac{dy}{dx} = e^{x}(1 + y^{2})\\), given y(0) = 0, is",
     "options": [
-      "\\(e^{y}\\) = (\\(e^{2x}\\) + 1)/2 + x³/3",
-      "\\(e^{y}\\) = \\(e^{2x}\\)/2 + x³/3",
-      "\\(e^{y}\\) = (\\(e^{2x}\\) + 1)/2 + x³",
-      "\\(e^{y}\\) = \\(e^{2x}\\) + x³/3 + 1"
+      "\\(y = \\tan (e^{x} - 1)\\)",
+      "\\(y = \\tan e^{x} - 1\\)",
+      "\\(y = \\tan (e^{x} + 1)\\)",
+      "\\(\\tan ^{-1}y = e^{x}\\)"
     ],
-    "answer": "\\(e^{y}\\) = (\\(e^{2x}\\) + 1)/2 + x³/3",
+    "answer": "\\(y = \\tan (e^{x} - 1)\\)",
     "solutionSteps": [
-      "[1 mark] Write \\(\\frac{dy}{dx}\\) = \\(e^{-y}\\)(\\(e^{2x}\\) + x²), so \\(e^{y}\\) dy = (\\(e^{2x}\\) + x²) dx. Integrating: \\(e^{y}\\) = \\(e^{2x}\\)/2 + x³/3 + C. At x = 0, y = 0: 1 = 1/2 + C, so C = 1/2. Hence \\(e^{y}\\) = (\\(e^{2x}\\) + 1)/2 + x³/3. Correct option: (a)."
+      "[1 mark] Separate: dy/(1 + y²) = \\(e^{x}\\) dx, so tan⁻¹y = \\(e^{x}\\) + C. At x = 0, y = 0: 0 = 1 + C, so C = −1 and \\(y = \\tan (e^{x} - 1)\\). Correct option: (A)."
     ],
-    "finalAnswer": "(a) \\(e^{y}\\) = (\\(e^{2x}\\) + 1)/2 + x³/3",
+    "finalAnswer": "(A) \\(y = \\tan (e^{x} - 1)\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2020-65-4-1-30",
@@ -140,9 +140,9 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "(x + y)(x − y)³ = C",
     "solutionSteps": [
-      "[1 mark] Put y = vx: x \\(\\frac{dv}{dx}\\) = 2(1 − v²)/(1 + 2v), so (1 + 2v)/(1 − v²) dv = 2 dx/x. Splitting, (1 + 2v)/(1 − v²) = (3/2)/(1 − v) − (1/2)/(1 + v)… check: this gives −(3/2) log|1 − v| − (1/2) log|1 + v| = 2 log|x| + c, i.e. (1 − v)³(1 + v)x⁴ = C, which is (x − y)³(x + y) = C. Correct option: (d)."
+      "[1 mark] Put y = vx: x \\(\\frac{dv}{dx}\\) = 2(1 − v²)/(1 + 2v), so (1 + 2v)/(1 − v²) dv = 2 dx/x. Splitting, (1 + 2v)/(1 − v²) = (3/2)/(1 − v) − (1/2)/(1 + v)… check: this gives −(3/2) log|1 − v| − (1/2) log|1 + v| = 2 log|x| + c, i.e. (1 − v)³(1 + v)x⁴ = C, which is (x − y)³(x + y) = C. Correct option: (D)."
     ],
-    "finalAnswer": "(d) (x + y)(x − y)³ = C",
+    "finalAnswer": "(D) (x + y)(x − y)³ = C",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-9-4-1",
@@ -158,20 +158,20 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The general solution of y dx = (x + y² cos y) dy, where y > 0, is",
+    "questionText": "The general solution of x dy = (y + \\(x^{2}e^{x}\\)) dx, where x > 0, is",
     "options": [
-      "x = sin y + Cy",
-      "x = y sin y + C",
-      "x = y sin y + Cy",
-      "x = y cos y + Cy"
+      "\\(y = e^{x} + Cx\\)",
+      "\\(y = xe^{x} + C\\)",
+      "\\(y = xe^{x} + Cx\\)",
+      "\\(y = x^{2}e^{x} + Cx\\)"
     ],
-    "answer": "x = y sin y + Cy",
+    "answer": "\\(y = xe^{x} + Cx\\)",
     "solutionSteps": [
-      "[1 mark] Write \\(\\frac{dx}{dy}\\) − x/y = y cos y. Here P = −1/y, so IF = \\(e^{-\\log y}\\) = 1/y. Then d(x/y)/dy = cos y, so x/y = sin y + C, i.e. x = y sin y + Cy. Correct option: (c)."
+      "[1 mark] Write \\(\\frac{dy}{dx} - \\frac{y}{x} = xe^{x}\\). Here P = −1/x, so I.F. = \\(e^{-\\log x}\\) = 1/x. Then \\(\\frac{d}{dx}\\left(\\frac{y}{x}\\right) = e^{x}\\), so y/x = \\(e^{x}\\) + C, i.e. \\(y = xe^{x} + Cx\\). Correct option: (C)."
     ],
-    "finalAnswer": "(c) x = y sin y + Cy",
+    "finalAnswer": "(C) \\(y = xe^{x} + Cx\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2020-65-1-1-30a",
@@ -198,9 +198,9 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] R is true by definition. For A, first divide by x: \\(\\frac{dy}{dx}\\) − (3/x)y = x³, so P = −3/x and IF = \\(e^{-3 \\log x}\\) = x⁻³, not \\(e^{-3x}\\). So A is false and R is true. Correct option: (d)."
+      "[1 mark] R is true by definition. For A, first divide by x: \\(\\frac{dy}{dx}\\) − (3/x)y = x³, so P = −3/x and I.F. = \\(e^{-3 \\log x}\\) = x⁻³, not \\(e^{-3x}\\). So A is false and R is true. Correct option: (D)."
     ],
-    "finalAnswer": "(d) Assertion (A) is false and Reason (R) is true.",
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": true,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-9-5-19",
@@ -227,9 +227,9 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] R is the correct test. For A, f(λx, λy) = (λx + λy + 1)/(λx − λy + 2), which is not equal to f(x, y) because of the constants 1 and 2, so the equation is not homogeneous. A is false, R is true. Correct option: (d)."
+      "[1 mark] R is the correct test. For A, f(λx, λy) = (λx + λy + 1)/(λx − λy + 2), which is not equal to f(x, y) because of the constants 1 and 2, so the equation is not homogeneous. A is false, R is true. Correct option: (D)."
     ],
-    "finalAnswer": "(d) Assertion (A) is false and Reason (R) is true.",
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": true,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-9-4-16",
@@ -269,15 +269,15 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED: CanonicalQuestion[] = [
     "section": "B",
     "marks": 2,
     "format": "VSA",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Find the general solution of \\(\\frac{dy}{dx}\\) + y tan x = cos x, where 0 < x < π/2.",
-    "answer": "y = (x + C) cos x",
+    "questionText": "Find the general solution of \\(\\frac{dy}{dx}\\) + 4xy = \\(xe^{-2x^{2}}\\).",
+    "answer": "y = \\(e^{-2x^{2}}\\left(\\frac{x^{2}}{2} + C\\right)\\)",
     "solutionSteps": [
-      "[1 mark] P = tan x, so IF = \\(e^{\\int \\tan x dx}\\) = \\(e^{\\log \\sec x}\\) = sec x.",
-      "[1 mark] d(y sec x)/dx = cos x · sec x = 1, so y sec x = x + C, i.e. y = (x + C) cos x."
+      "[1 mark] P = 4x, so I.F. = \\(e^{\\int 4x\\,dx} = e^{2x^{2}}\\), and \\(\\frac{d}{dx}\\left(ye^{2x^{2}}\\right)\\) = x.",
+      "[1 mark] Integrating, \\(ye^{2x^{2}} = \\frac{x^{2}}{2} + C\\), i.e. y = \\(e^{-2x^{2}}\\left(\\frac{x^{2}}{2} + C\\right)\\)."
     ],
-    "finalAnswer": "y = (x + C) cos x",
+    "finalAnswer": "y = \\(e^{-2x^{2}}\\left(\\frac{x^{2}}{2} + C\\right)\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2019-65-3-1-21b",
@@ -389,16 +389,16 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Find the particular solution of (\\(e^{x}\\) + 3) y \\(\\frac{dy}{dx}\\) = (y + 1) \\(e^{x}\\), given that y = 0 when x = 0.",
-    "answer": "y − log(y + 1) = log((\\(e^{x}\\) + 3)/4)",
+    "questionText": "Find the particular solution of (x² + 4) \\(\\frac{dy}{dx}\\) = x(1 + y²), given that y = 0 when x = 0.",
+    "answer": "tan⁻¹y = (1/2) log((x² + 4)/4)",
     "solutionSteps": [
-      "[1 mark] Separate the variables: y/(y + 1) dy = \\(e^{x}\\)/(\\(e^{x}\\) + 3) dx.",
-      "[1 mark] Write y/(y + 1) = 1 − 1/(y + 1) and integrate: y − log|y + 1| = log(\\(e^{x}\\) + 3) + C.",
-      "[1 mark] At (0, 0): 0 − 0 = log 4 + C, so C = −log 4. Hence y − log(y + 1) = log((\\(e^{x}\\) + 3)/4)."
+      "[1 mark] Separate the variables: dy/(1 + y²) = x dx/(x² + 4).",
+      "[1 mark] Integrate: tan⁻¹y = (1/2) log(x² + 4) + C.",
+      "[1 mark] At (0, 0): 0 = (1/2) log 4 + C, so C = −log 2. Hence tan⁻¹y = (1/2) log((x² + 4)/4)."
     ],
-    "finalAnswer": "y − log(y + 1) = log((\\(e^{x}\\) + 3)/4)",
+    "finalAnswer": "tan⁻¹y = (1/2) log((x² + 4)/4)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-9-M-7",
@@ -439,16 +439,16 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Solve the differential equation y² dx + (xy + x²) dy = 0 (x, y > 0).",
-    "answer": "xy² = C(x + 2y)",
+    "questionText": "Solve the differential equation (y + √(xy)) dx = x dy (x, y > 0).",
+    "answer": "2√(y/x) = log x + C",
     "solutionSteps": [
-      "[1 mark] Homogeneous in the form \\(\\frac{dx}{dy}\\): put x = vy, so v + y \\(\\frac{dv}{dy}\\) = −(v + v²), giving y \\(\\frac{dv}{dy}\\) = −v(v + 2).",
-      "[1 mark] Separate: dv/(v(v + 2)) = −dy/y; with 1/(v(v + 2)) = (1/2)(1/v − 1/(v + 2)) this gives (1/2) log|v/(v + 2)| = −log y + c, so v/(v + 2) = C/y².",
-      "[1 mark] Replace v = x/y: x/(x + 2y) = C/y², i.e. xy² = C(x + 2y)."
+      "[1 mark] \\(\\frac{dy}{dx}\\) = y/x + √(y/x) is homogeneous; put y = vx, so v + x \\(\\frac{dv}{dx}\\) = v + √v.",
+      "[1 mark] Separate: dv/√v = dx/x, and integrate: 2√v = log x + C.",
+      "[1 mark] Replace v = y/x: 2√(y/x) = log x + C."
     ],
-    "finalAnswer": "xy² = C(x + 2y)",
+    "finalAnswer": "2√(y/x) = log x + C",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-9-4-10",
@@ -464,16 +464,16 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Find the general solution of (1 + x²) \\(\\frac{dy}{dx}\\) + y = tan⁻¹x.",
-    "answer": "y = tan⁻¹x − 1 + \\(Ce^{-\\tan ^{-1}x}\\)",
+    "questionText": "Find the general solution of (x + 1) \\(\\frac{dy}{dx}\\) − 2y = (x + 1)⁴, x > −1.",
+    "answer": "y = (x + 1)⁴/2 + C(x + 1)²",
     "solutionSteps": [
-      "[1 mark] Standard form: \\(\\frac{dy}{dx}\\) + y/(1 + x²) = tan⁻¹x/(1 + x²); IF = \\(e^{\\tan ^{-1}x}\\).",
-      "[1 mark] y·\\(e^{\\tan ^{-1}x}\\) = ∫ tan⁻¹x · \\(e^{\\tan ^{-1}x}\\)/(1 + x²) dx; put u = tan⁻¹x, so ∫u \\(e^{u}\\) du = (u − 1)\\(e^{u}\\).",
-      "[1 mark] Hence y \\(e^{\\tan ^{-1}x}\\) = (tan⁻¹x − 1)\\(e^{\\tan ^{-1}x}\\) + C, i.e. y = tan⁻¹x − 1 + C \\(e^{-\\tan ^{-1}x}\\)."
+      "[1 mark] Standard form: \\(\\frac{dy}{dx} - \\frac{2}{x + 1}y = (x + 1)^{3}\\); I.F. = \\(e^{-2\\log (x + 1)}\\) = 1/(x + 1)².",
+      "[1 mark] \\(\\frac{d}{dx}\\left(\\frac{y}{(x + 1)^{2}}\\right) = \\frac{(x + 1)^{3}}{(x + 1)^{2}}\\) = x + 1.",
+      "[1 mark] Integrating, y/(x + 1)² = (x + 1)²/2 + C, i.e. y = (x + 1)⁴/2 + C(x + 1)²."
     ],
-    "finalAnswer": "y = tan⁻¹x − 1 + \\(Ce^{-\\tan ^{-1}x}\\)",
+    "finalAnswer": "y = (x + 1)⁴/2 + C(x + 1)²",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-9-5-5",
@@ -489,16 +489,16 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Find the particular solution of y dx − (x + y² sin y) dy = 0, given that x = π/2 when y = π/2.",
-    "answer": "x = y(1 − cos y)",
+    "questionText": "Find the particular solution of the differential equation x \\(\\frac{dy}{dx}\\) + 3y = \\(\\frac{\\sin x}{x}\\), x > 0, given that y = 0 when x = π/2.",
+    "answer": "y = (sin x − x cos x − 1)/x³",
     "solutionSteps": [
-      "[1 mark] \\(\\frac{dx}{dy}\\) − x/y = y sin y (y > 0); IF = \\(e^{-\\int dy/y}\\) = 1/y.",
-      "[1 mark] d(x/y)/dy = sin y, so x/y = −cos y + C, i.e. x = y(C − cos y).",
-      "[1 mark] At y = π/2, x = π/2: π/2 = (π/2)(C − 0), so C = 1 and x = y(1 − cos y)."
+      "[1 mark] Dividing by x: \\(\\frac{dy}{dx} + \\frac{3}{x}y = \\frac{\\sin x}{x^{2}}\\). P = 3/x, so I.F. = \\(e^{3\\log x}\\) = x³, and \\(\\frac{d}{dx}(x^{3}y)\\) = x sin x.",
+      "[1 mark] By parts, ∫ x sin x dx = −x cos x + sin x, so x³y = sin x − x cos x + C.",
+      "[1 mark] At x = π/2, y = 0: 0 = 1 − 0 + C, so C = −1 and y = (sin x − x cos x − 1)/x³."
     ],
-    "finalAnswer": "x = y(1 − cos y)",
+    "finalAnswer": "y = (sin x − x cos x − 1)/x³",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2020-65-1-1-30a",
@@ -520,7 +520,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED: CanonicalQuestion[] = [
     "answer": "y = 2x(1 − log x)",
     "solutionSteps": [
       "[1 mark] The tangent at P is Y − y = (\\(\\frac{dy}{dx}\\))(X − x); its y-intercept is y − x \\(\\frac{dy}{dx}\\). So y − x \\(\\frac{dy}{dx}\\) = 2x, i.e. \\(\\frac{dy}{dx}\\) − y/x = −2.",
-      "[1 mark] IF = \\(e^{-\\int dx/x}\\) = 1/x; d(y/x)/dx = −2/x, so y/x = −2 log x + C.",
+      "[1 mark] I.F. = \\(e^{-\\int dx/x}\\) = 1/x; d(y/x)/dx = −2/x, so y/x = −2 log x + C.",
       "[1 mark] The curve passes through (1, 2): 2 = C, so y = 2x − 2x log x."
     ],
     "finalAnswer": "y = 2x(1 − log x)",
@@ -539,16 +539,16 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Find the particular solution of \\(\\frac{dy}{dx}\\) + 2y tan x = sin x, given that y = 0 when x = π/3 (0 < x < π/2).",
-    "answer": "y = cos x − 2cos²x",
+    "questionText": "Find the particular solution of \\(\\frac{dy}{dx}\\) − y tan x = 2 sin x, given that y = 1 when x = 0 (−π/2 < x < π/2).",
+    "answer": "y = (1 + sin²x) sec x",
     "solutionSteps": [
-      "[1 mark] P = 2 tan x, IF = \\(e^{2 \\log \\sec x}\\) = sec²x.",
-      "[1 mark] y sec²x = ∫ sin x sec²x dx = ∫ sec x tan x dx = sec x + C.",
-      "[1 mark] At x = π/3: 0 = 2 + C, so C = −2 and y = cos x − 2cos²x."
+      "[1 mark] P = −tan x, so I.F. = \\(e^{\\log \\cos x}\\) = cos x (cos x > 0 here).",
+      "[1 mark] d(y cos x)/dx = 2 sin x cos x, so y cos x = sin²x + C.",
+      "[1 mark] At x = 0: 1 = 0 + C, so C = 1 and y = (1 + sin²x) sec x."
     ],
-    "finalAnswer": "y = cos x − 2cos²x",
+    "finalAnswer": "y = (1 + sin²x) sec x",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-9-5-15",
@@ -623,7 +623,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED: CanonicalQuestion[] = [
     "questionText": "Solve x \\(\\frac{dy}{dx}\\) + y = x² cos x for y, given that y = 0 when x = π (x > 0).",
     "answer": "y = (x² sin x + 2x cos x − 2 sin x + 2π)/x",
     "solutionSteps": [
-      "[1 mark] Standard form \\(\\frac{dy}{dx}\\) + y/x = x cos x; IF = \\(e^{\\int dx/x}\\) = x.",
+      "[1 mark] Standard form \\(\\frac{dy}{dx}\\) + y/x = x cos x; I.F. = \\(e^{\\int dx/x}\\) = x.",
       "[1 mark] d(xy)/dx = x² cos x, so xy = ∫x² cos x dx.",
       "[1 mark] By parts, ∫x² cos x dx = x² sin x − ∫2x sin x dx.",
       "[1 mark] ∫2x sin x dx = −2x cos x + 2 sin x, so xy = x² sin x + 2x cos x − 2 sin x + C.",
@@ -651,7 +651,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED: CanonicalQuestion[] = [
     "answer": "x y² = \\(e^{y}\\)(y² − 2y + 2) − e",
     "solutionSteps": [
       "[1 mark] Write \\(\\frac{dx}{dy}\\) + 2x/y = \\(e^{y}\\), a linear equation in x.",
-      "[1 mark] IF = \\(e^{\\int 2/y dy}\\) = y².",
+      "[1 mark] I.F. = \\(e^{\\int 2/y dy}\\) = y².",
       "[1 mark] x y² = ∫y² \\(e^{y}\\) dy; by parts ∫y² \\(e^{y}\\) dy = y² \\(e^{y}\\) − 2∫y \\(e^{y}\\) dy.",
       "[1 mark] ∫y \\(e^{y}\\) dy = y \\(e^{y}\\) − \\(e^{y}\\), so xy² = \\(e^{y}\\)(y² − 2y + 2) + C.",
       "[1 mark] At (x, y) = (0, 1): 0 = e(1) + C, so C = −e and x = [\\(e^{y}\\)(y² − 2y + 2) − e]/y²."
@@ -672,18 +672,18 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED: CanonicalQuestion[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A curve passes through (1, 0) and, at every point (x, y), the slope of the tangent is (x + y)/(x − y). Find the equation of the curve.",
-    "answer": "tan⁻¹(y/x) = (1/2) log(x² + y²)",
+    "questionText": "A curve passes through the point (2, 1) and, at every point (x, y) on it with x > y > 0, the slope of the tangent is \\(\\frac{y(2x + y)}{x(x + 2y)}\\). Find the equation of the curve.",
+    "answer": "xy = 2(x − y)³",
     "solutionSteps": [
-      "[1 mark] \\(\\frac{dy}{dx}\\) = (x + y)/(x − y) is homogeneous; put y = vx.",
-      "[1 mark] v + x \\(\\frac{dv}{dx}\\) = (1 + v)/(1 − v), so x \\(\\frac{dv}{dx}\\) = (1 + v²)/(1 − v).",
-      "[1 mark] (1 − v)/(1 + v²) dv = dx/x; integrate: tan⁻¹v − (1/2) log(1 + v²) = log x + C.",
-      "[1 mark] Put v = y/x: tan⁻¹(y/x) − (1/2) log((x² + y²)/x²) = log x + C, i.e. tan⁻¹(y/x) = (1/2) log(x² + y²) + C.",
-      "[1 mark] At (1, 0): 0 = 0 + C, so the curve is tan⁻¹(y/x) = (1/2) log(x² + y²)."
+      "[1 mark] \\(\\frac{dy}{dx} = \\frac{y(2x + y)}{x(x + 2y)}\\) is homogeneous (numerator and denominator are both of degree 2). Put y = vx, so \\(\\frac{dy}{dx} = v + x\\frac{dv}{dx}\\).",
+      "[1 mark] v + x \\(\\frac{dv}{dx}\\) = v(2 + v)/(1 + 2v), so x \\(\\frac{dv}{dx}\\) = v(1 − v)/(1 + 2v).",
+      "[1 mark] Separating the variables: \\(\\frac{1 + 2v}{v(1 - v)}\\,dv = \\frac{dx}{x}\\), where \\(\\frac{1 + 2v}{v(1 - v)} = \\frac{1}{v} + \\frac{3}{1 - v}\\) (0 < v < 1 since x > y > 0).",
+      "[1 mark] Integrating: log v − 3 log(1 − v) = log x + log C, so v/(1 − v)³ = Cx. With v = y/x this is x²y/(x − y)³ = Cx, i.e. xy = C(x − y)³.",
+      "[1 mark] At (2, 1): 2 = C · 1, so C = 2 and the curve is xy = 2(x − y)³."
     ],
-    "finalAnswer": "tan⁻¹(y/x) = (1/2) log(x² + y²)",
+    "finalAnswer": "xy = 2(x − y)³",
     "isCompetencyBased": true,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-9-3-18",
@@ -758,7 +758,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED: CanonicalQuestion[] = [
     "answer": "(i) shown (ii) x = 500 − \\(480e^{-t/100}\\) (iii) 100 log 2 ≈ 69.3 minutes",
     "solutionSteps": [
       "[1 mark] (i) Salt in = 0.5 × 10 = 5 kg/min. Salt out = (x/1000) × 10 = x/100 kg/min, because the volume stays 1000 litres. So \\(\\frac{dx}{dt}\\) = 5 − x/100, i.e. \\(\\frac{dx}{dt}\\) + x/100 = 5.",
-      "[1 mark] (ii) IF = \\(e^{t/100}\\), so d(x \\(e^{t/100}\\))/dt = \\(5e^{t/100}\\), giving x \\(e^{t/100}\\) = \\(500e^{t/100}\\) + C.",
+      "[1 mark] (ii) I.F. = \\(e^{t/100}\\), so d(x \\(e^{t/100}\\))/dt = \\(5e^{t/100}\\), giving x \\(e^{t/100}\\) = \\(500e^{t/100}\\) + C.",
       "[1 mark] At t = 0, x = 20: C = −480, so x = 500 − \\(480e^{-t/100}\\).",
       "[1 mark] (iii) 260 = 500 − \\(480e^{-t/100}\\) gives \\(e^{-t/100}\\) = 1/2, so t = 100 log 2 ≈ 69.3 minutes."
     ],

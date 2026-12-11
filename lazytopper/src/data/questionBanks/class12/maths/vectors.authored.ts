@@ -24,9 +24,9 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "√13",
     "solutionSteps": [
-      "[1 mark] sin θ = 3√3/(2 × 3) = √3/2 and \\(\\vec{a} \\cdot \\vec{b}\\) < 0 means θ is obtuse, so θ = 120° and \\(\\vec{a} \\cdot \\vec{b}\\) = 6 cos 120° = −3. Then |\\(2\\vec{a}\\) + \\(\\vec{b}\\)|² = 4(4) + 9 + 4(−3) = 13, so |\\(2\\vec{a}\\) + \\(\\vec{b}\\)| = √13 (the value √37 comes from wrongly taking \\(\\vec{a} \\cdot \\vec{b}\\) = +3). Correct option: (d)."
+      "[1 mark] sin θ = 3√3/(2 × 3) = √3/2 and \\(\\vec{a} \\cdot \\vec{b}\\) < 0 means θ is obtuse, so θ = 120° and \\(\\vec{a} \\cdot \\vec{b}\\) = 6 cos 120° = −3. Then |\\(2\\vec{a}\\) + \\(\\vec{b}\\)|² = 4(4) + 9 + 4(−3) = 13, so |\\(2\\vec{a}\\) + \\(\\vec{b}\\)| = √13 (the value √37 comes from wrongly taking \\(\\vec{a} \\cdot \\vec{b}\\) = +3). Correct option: (D)."
     ],
-    "finalAnswer": "(d) √13",
+    "finalAnswer": "(D) √13",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2024-25-10",
@@ -53,9 +53,9 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "2√2 \\(\\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\)",
     "solutionSteps": [
-      "[1 mark] cos²α + cos²β + cos²γ = 1 gives 1/2 + 1/4 + cos²γ = 1, so cos γ = 1/2 (acute, so positive). The components are 4 cos 45° = 2√2, 4 cos 60° = 2 and 4 cos 60° = 2, so \\(\\vec{r}\\) = 2√2 \\(\\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\). Correct option: (c)."
+      "[1 mark] cos²α + cos²β + cos²γ = 1 gives 1/2 + 1/4 + cos²γ = 1, so cos γ = 1/2 (acute, so positive). The components are 4 cos 45° = 2√2, 4 cos 60° = 2 and 4 cos 60° = 2, so \\(\\vec{r}\\) = 2√2 \\(\\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\). Correct option: (C)."
     ],
-    "finalAnswer": "(c) 2√2 \\(\\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\)",
+    "finalAnswer": "(C) 2√2 \\(\\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-10-2-14",
@@ -82,9 +82,9 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "(7, −4, 11)",
     "solutionSteps": [
-      "[1 mark] For external division in the ratio m : n, P = (m·B − n·A)/(m − n); with m : n = 2 : 1 this is 2B − A = (8 − 1, −2 − 2, 10 + 1) = (7, −4, 11). The point (3, 0, 3) is the internal division and (−2, 5, −7) is 2A − B. Correct option: (b)."
+      "[1 mark] For external division in the ratio m : n, P = (m·B − n·A)/(m − n); with m : n = 2 : 1 this is 2B − A = (8 − 1, −2 − 2, 10 + 1) = (7, −4, 11). The point (3, 0, 3) is the internal division and (−2, 5, −7) is 2A − B. Correct option: (B)."
     ],
-    "finalAnswer": "(b) (7, −4, 11)",
+    "finalAnswer": "(B) (7, −4, 11)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2019-65-2-3-5a",
@@ -100,20 +100,20 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Three vectors \\(\\vec{a}, \\vec{b}, \\vec{c}\\) satisfy \\(\\vec{a} + \\vec{b} + \\vec{c} = \\vec{0}\\) with \\(|\\vec{a}| = 3, |\\vec{b}|\\) = 5 and |\\(\\vec{c}\\)| = 7. The angle between \\(\\vec{a}\\) and \\(\\vec{b}\\) is",
+    "questionText": "If \\(|\\vec{a}|\\) = 2, \\(|\\vec{b}|\\) = 5 and \\(|\\vec{a} + \\vec{b}|\\) = √19, then the angle between \\(\\vec{a}\\) and \\(\\vec{b}\\) is",
     "options": [
       "60°",
-      "30°",
       "120°",
-      "90°"
+      "150°",
+      "30°"
     ],
-    "answer": "60°",
+    "answer": "120°",
     "solutionSteps": [
-      "[1 mark] \\(\\vec{c} = -(\\vec{a} + \\vec{b})\\), so 49 = 9 + 25 + 2(3)(5) cos θ, giving cos θ = 15/30 = 1/2 and θ = 60° (120° is the angle between \\(\\vec{a}\\) and \\(-\\vec{b}\\), a common slip). Correct option: (a)."
+      "[1 mark] \\(|\\vec{a} + \\vec{b}|^{2} = |\\vec{a}|^{2} + |\\vec{b}|^{2} + 2\\vec{a} \\cdot \\vec{b}\\), so 19 = 4 + 25 + \\(2\\vec{a} \\cdot \\vec{b}\\), giving \\(\\vec{a} \\cdot \\vec{b}\\) = −5. Then cos θ = −5/(2 × 5) = −1/2 and θ = 120° (60° comes from dropping the sign). Correct option: (B)."
     ],
-    "finalAnswer": "(a) 60°",
+    "finalAnswer": "(B) 120°",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2024-25-10",
@@ -129,9 +129,9 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "The area of the triangle with vertices A(0, 1, 2), B(1, 3, 4) and C(2, 2, 0) is",
+    "questionText": "The area of the triangle with vertices A(1, −1, 2), B(2, 1, 4) and C(3, −3, 3) is",
     "options": [
       "9",
       "3√2",
@@ -140,9 +140,9 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "9/2",
     "solutionSteps": [
-      "[1 mark] \\(\\overrightarrow{AB} = \\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\) and \\(\\overrightarrow{AC} = 2\\hat{\\imath} + \\hat{\\jmath} - 2\\hat{k}. \\overrightarrow{AB} \\times \\overrightarrow{AC} = -6\\hat{\\imath} + 6\\hat{\\jmath} - 3\\hat{k}\\), of magnitude √(36 + 36 + 9) = 9. Area = (1/2)(9) = 9/2 (the value 9 is the parallelogram, not the triangle). Correct option: (d)."
+      "[1 mark] \\(\\overrightarrow{AB} = \\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\) and \\(\\overrightarrow{AC} = 2\\hat{\\imath} - 2\\hat{\\jmath} + \\hat{k}\\); \\(\\overrightarrow{AB} \\times \\overrightarrow{AC} = 6\\hat{\\imath} + 3\\hat{\\jmath} - 6\\hat{k}\\), of magnitude √(36 + 9 + 36) = 9. Area = (1/2)(9) = 9/2 (9 is the parallelogram). Correct option: (D)."
     ],
-    "finalAnswer": "(d) 9/2",
+    "finalAnswer": "(D) 9/2",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2020-65-2-1-9",
@@ -158,20 +158,20 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "If \\(|\\vec{a} \\times \\vec{b}|^{2} + (\\vec{a} \\cdot \\vec{b})^{2}\\) = 144 and |\\(\\vec{a}\\)| = 4, then |\\(\\vec{b}\\)| equals",
+    "questionText": "If \\(|\\vec{a}|\\) = 2, \\(|\\vec{b}|\\) = 3 and the angle between \\(\\vec{a}\\) and \\(\\vec{b}\\) is π/3, then \\(|(2\\vec{a} - \\vec{b}) \\times (\\vec{a} + 2\\vec{b})|\\) equals",
     "options": [
-      "9",
-      "6",
-      "3",
-      "3/2"
+      "5√3",
+      "15√3",
+      "15",
+      "3√3"
     ],
-    "answer": "3",
+    "answer": "15√3",
     "solutionSteps": [
-      "[1 mark] \\(|\\vec{a} \\times \\vec{b}|^{2} + (\\vec{a} \\cdot \\vec{b})^{2} = |\\vec{a}|^{2}|\\vec{b}|^{2}\\)(sin²θ + cos²θ) = \\(|\\vec{a}|^{2}|\\vec{b}|^{2}\\). So \\(16|\\vec{b}|^{2} = 144, |\\vec{b}|^{2}\\) = 9 and |\\(\\vec{b}\\)| = 3 (not 9). Correct option: (c)."
+      "[1 mark] \\((2\\vec{a} - \\vec{b}) \\times (\\vec{a} + 2\\vec{b}) = 4\\vec{a} \\times \\vec{b} - \\vec{b} \\times \\vec{a} = 5\\vec{a} \\times \\vec{b}\\) (as \\(\\vec{a} \\times \\vec{a} = \\vec{b} \\times \\vec{b} = \\vec{0}\\)). So the magnitude is 5 × 2 × 3 × sin(π/3) = 15√3. Correct option: (B)."
     ],
-    "finalAnswer": "(c) 3",
+    "finalAnswer": "(B) 15√3",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2019-65-5-1-8b",
@@ -189,18 +189,18 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : If \\(\\vec{a}\\) ≠ \\(\\vec{0}, \\vec{a} \\cdot \\vec{b} = \\vec{a} \\cdot \\vec{c}\\) and \\(\\vec{a} \\times \\vec{b} = \\vec{a} \\times \\vec{c}\\), then \\(\\vec{b} = \\vec{c}\\). Reason (R) : A non-zero vector \\(\\vec{a}\\) cannot be both perpendicular and parallel to a non-zero vector \\(\\vec{d}\\).",
+    "questionText": "Assertion (A) : The angle between the vectors \\(2\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}\\) and \\(\\hat{\\imath} - 2\\hat{\\jmath} + 2\\hat{k}\\) is acute. Reason (R) : If \\(\\vec{a} \\cdot \\vec{b}\\) < 0 for non-zero vectors \\(\\vec{a}\\) and \\(\\vec{b}\\), then the angle θ between them satisfies π/2 < θ ≤ π.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Subtracting gives \\(\\vec{a} \\cdot (\\vec{b} - \\vec{c})\\) = 0 and \\(\\vec{a} \\times (\\vec{b} - \\vec{c}) = \\vec{0}\\). So \\(\\vec{a}\\) is both perpendicular and parallel to \\(\\vec{d} = \\vec{b} - \\vec{c}\\); by R this is possible only if \\(\\vec{d} = \\vec{0}\\), hence \\(\\vec{b} = \\vec{c}\\). A is true, R is true and R explains A. Correct option: (a)."
+      "[1 mark] \\((2\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}) \\cdot (\\hat{\\imath} - 2\\hat{\\jmath} + 2\\hat{k})\\) = 2 − 2 − 2 = −2 < 0, so the angle is obtuse and A is false. R is true, since cos θ = \\(\\vec{a} \\cdot \\vec{b}\\)/(\\(|\\vec{a}||\\vec{b}|\\)) < 0 means π/2 < θ ≤ π. Correct option: (D)."
     ],
-    "finalAnswer": "(a) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": true,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-10-4-6",
@@ -227,9 +227,9 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] \\(\\vec{a}\\) · [\\((\\vec{a} \\cdot \\vec{b})\\vec{c} - (\\vec{a} \\cdot \\vec{c})\\vec{b}\\)] = \\((\\vec{a} \\cdot \\vec{b})(\\vec{a} \\cdot \\vec{c}) - (\\vec{a} \\cdot \\vec{c})(\\vec{a} \\cdot \\vec{b})\\) = 0, so A is true; R is a true statement, but it does not explain why this particular scalar product vanishes (that comes from the algebra). Both true, R not the explanation. Correct option: (b)."
+      "[1 mark] \\(\\vec{a}\\) · [\\((\\vec{a} \\cdot \\vec{b})\\vec{c} - (\\vec{a} \\cdot \\vec{c})\\vec{b}\\)] = \\((\\vec{a} \\cdot \\vec{b})(\\vec{a} \\cdot \\vec{c}) - (\\vec{a} \\cdot \\vec{c})(\\vec{a} \\cdot \\vec{b})\\) = 0, so A is true; R is a true statement, but it does not explain why this particular scalar product vanishes (that comes from the algebra). Both true, R not the explanation. Correct option: (B)."
     ],
-    "finalAnswer": "(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": true,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-10-4-2",
@@ -341,15 +341,15 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "section": "B",
     "marks": 2,
     "format": "VSA",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Three vectors \\(\\vec{a}, \\vec{b}, \\vec{c}\\) of magnitudes 3, 4 and 5 are such that each is perpendicular to the sum of the other two. Find \\(|\\vec{a} + \\vec{b} + \\vec{c}|\\).",
-    "answer": "5√2",
+    "questionText": "For two vectors \\(\\vec{a}\\) and \\(\\vec{b}\\), \\(|\\vec{a}|\\) = 3, \\(|\\vec{b}|\\) = 2 and the angle between them is π/3. Find \\(|\\vec{a} + 2\\vec{b}|\\) and the projection of \\(\\vec{a} + 2\\vec{b}\\) on \\(\\vec{a}\\).",
+    "answer": "\\(|\\vec{a} + 2\\vec{b}|\\) = √37; projection = 5",
     "solutionSteps": [
-      "[1 mark] \\(\\vec{a} \\cdot (\\vec{b} + \\vec{c}) = 0, \\vec{b} \\cdot (\\vec{c} + \\vec{a})\\) = 0 and \\(\\vec{c} \\cdot (\\vec{a} + \\vec{b})\\) = 0. Adding, \\(2(\\vec{a} \\cdot \\vec{b} + \\vec{b} \\cdot \\vec{c} + \\vec{c} \\cdot \\vec{a})\\) = 0, and subtracting pairs shows each of \\(\\vec{a} \\cdot \\vec{b}, \\vec{b} \\cdot \\vec{c}, \\vec{c} \\cdot \\vec{a}\\) is 0.",
-      "[1 mark] \\(|\\vec{a} + \\vec{b} + \\vec{c}|^{2}\\) = 9 + 16 + 25 + 0 = 50, so \\(|\\vec{a} + \\vec{b} + \\vec{c}|\\) = 5√2."
+      "[1 mark] \\(\\vec{a} \\cdot \\vec{b}\\) = 3 × 2 × (1/2) = 3, so \\(|\\vec{a} + 2\\vec{b}|^{2}\\) = 9 + 4(4) + 4(3) = 37 and \\(|\\vec{a} + 2\\vec{b}|\\) = √37.",
+      "[1 mark] Projection on \\(\\vec{a}\\) = \\((\\vec{a} + 2\\vec{b}) \\cdot \\vec{a}/|\\vec{a}|\\) = (9 + 2 × 3)/3 = 5."
     ],
-    "finalAnswer": "5√2",
+    "finalAnswer": "\\(|\\vec{a} + 2\\vec{b}|\\) = √37; projection = 5",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-24",
@@ -389,16 +389,16 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "If \\(\\vec{a} + \\vec{b} + \\vec{c} = \\vec{0}\\), prove that \\(\\vec{a} \\times \\vec{b} = \\vec{b} \\times \\vec{c} = \\vec{c} \\times \\vec{a}\\), and hence that \\(\\vec{a}, \\vec{b}, \\vec{c}\\) form a triangle whose area is (1/2)\\(|\\vec{a} \\times \\vec{b}|\\).",
-    "answer": "\\(\\vec{a} \\times \\vec{b} = \\vec{b} \\times \\vec{c} = \\vec{c} \\times \\vec{a}\\); area = (1/2)\\(|\\vec{a} \\times \\vec{b}|\\)",
+    "questionText": "Prove that for any two vectors \\(\\vec{a}\\) and \\(\\vec{b}\\), \\(|\\vec{a} + \\vec{b}|^{2} + |\\vec{a} - \\vec{b}|^{2} = 2(|\\vec{a}|^{2} + |\\vec{b}|^{2})\\). Hence show that the sum of the squares of the diagonals of a parallelogram equals the sum of the squares of its four sides, and verify this for the parallelogram with adjacent sides \\(2\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}\\) and \\(\\hat{\\imath} - \\hat{\\jmath} + 2\\hat{k}\\).",
+    "answer": "Identity proved; for the given parallelogram both sums equal 24",
     "solutionSteps": [
-      "[1 mark] \\(\\vec{c} = -(\\vec{a} + \\vec{b})\\). Then \\(\\vec{b} \\times \\vec{c} = -\\vec{b} \\times \\vec{a} - \\vec{b} \\times \\vec{b} = \\vec{a} \\times \\vec{b}\\).",
-      "[1 mark] \\(\\vec{c} \\times \\vec{a} = -(\\vec{a} + \\vec{b}) \\times \\vec{a} = -\\vec{a} \\times \\vec{a} - \\vec{b} \\times \\vec{a} = \\vec{a} \\times \\vec{b}\\), so all three cross products are equal.",
-      "[1 mark] The vectors \\(\\vec{a}, \\vec{b}, \\vec{c}\\) add to zero, so they are the sides of a triangle taken in order; its area is (1/2)\\(|\\vec{a} \\times \\vec{b}|\\) since two sides are \\(\\vec{a}\\) and \\(\\vec{b}\\)."
+      "[1 mark] \\(|\\vec{a} \\pm \\vec{b}|^{2} = |\\vec{a}|^{2} + |\\vec{b}|^{2} \\pm 2\\vec{a} \\cdot \\vec{b}\\); adding the two, the \\(\\vec{a} \\cdot \\vec{b}\\) terms cancel, giving \\(2(|\\vec{a}|^{2} + |\\vec{b}|^{2})\\).",
+      "[1 mark] If \\(\\vec{a}\\) and \\(\\vec{b}\\) are adjacent sides, the diagonals are \\(\\vec{a} + \\vec{b}\\) and \\(\\vec{a} - \\vec{b}\\), and the four sides have squares \\(|\\vec{a}|^{2}, |\\vec{b}|^{2}, |\\vec{a}|^{2}, |\\vec{b}|^{2}\\), whose sum is \\(2(|\\vec{a}|^{2} + |\\vec{b}|^{2})\\). So the identity is the required result.",
+      "[1 mark] Here \\(\\vec{a} + \\vec{b} = 3\\hat{\\imath} + \\hat{k}\\) and \\(\\vec{a} - \\vec{b} = \\hat{\\imath} + 2\\hat{\\jmath} - 3\\hat{k}\\): 10 + 14 = 24; and 2(6 + 6) = 24. Verified."
     ],
-    "finalAnswer": "\\(\\vec{a} \\times \\vec{b} = \\vec{b} \\times \\vec{c} = \\vec{c} \\times \\vec{a}\\); area = (1/2)\\(|\\vec{a} \\times \\vec{b}|\\)",
+    "finalAnswer": "Identity proved; for the given parallelogram both sums equal 24",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2019-65-5-1-8b",
@@ -541,14 +541,14 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Find the vector \\(\\vec{c}\\) such that \\(\\vec{a} \\times \\vec{c} = \\vec{b}\\) and \\(\\vec{a} \\cdot \\vec{c}\\) = 3, where \\(\\vec{a} = \\hat{\\imath} + \\hat{\\jmath} + \\hat{k}\\) and \\(\\vec{b} = \\hat{\\jmath} - \\hat{k}\\).",
-    "answer": "(5/3)\\(\\hat{\\imath} + (2/3)\\hat{\\jmath} + (2/3)\\hat{k}\\)",
+    "questionText": "Find the vector \\(\\vec{c}\\) such that \\(\\vec{a} \\times \\vec{c} = \\vec{b}\\) and \\(\\vec{a} \\cdot \\vec{c}\\) = 13, where \\(\\vec{a} = \\hat{\\imath} + 2\\hat{\\jmath} - \\hat{k}\\) and \\(\\vec{b} = \\hat{\\imath} + \\hat{\\jmath} + 3\\hat{k}\\).",
+    "answer": "\\(\\vec{c} = \\hat{\\imath} + 5\\hat{\\jmath} - 2\\hat{k}\\)",
     "solutionSteps": [
-      "[1 mark] Let \\(\\vec{c} = x\\hat{\\imath} + y\\hat{\\jmath}\\) + \\(z\\hat{k}\\). Then \\(\\vec{a} \\cdot \\vec{c}\\) = x + y + z = 3.",
-      "[1 mark] \\(\\vec{a} \\times \\vec{c} = (z - y)\\hat{\\imath} + (x - z)\\hat{\\jmath} + (y - x)\\hat{k} = \\hat{\\jmath} - \\hat{k}\\), so z = y, x = z + 1 and y − x = −1.",
-      "[1 mark] Substituting, x = y + 1, z = y: 3y + 1 = 3, y = 2/3. So \\(\\vec{c} = (5/3)\\hat{\\imath} + (2/3)\\hat{\\jmath} + (2/3)\\hat{k}\\)."
+      "[1 mark] Let \\(\\vec{c} = x\\hat{\\imath} + y\\hat{\\jmath} + z\\hat{k}\\). Then \\(\\vec{a} \\cdot \\vec{c}\\) = x + 2y − z = 13.",
+      "[1 mark] \\(\\vec{a} \\times \\vec{c} = (2z + y)\\hat{\\imath} - (z + x)\\hat{\\jmath} + (y - 2x)\\hat{k} = \\hat{\\imath} + \\hat{\\jmath} + 3\\hat{k}\\), so 2z + y = 1, x + z = −1 and y − 2x = 3.",
+      "[1 mark] With x = t: y = 3 + 2t, z = −1 − t, and the dot condition gives 6t + 7 = 13, so t = 1. Hence \\(\\vec{c} = \\hat{\\imath} + 5\\hat{\\jmath} - 2\\hat{k}\\)."
     ],
-    "finalAnswer": "(5/3)\\(\\hat{\\imath} + (2/3)\\hat{\\jmath} + (2/3)\\hat{k}\\)",
+    "finalAnswer": "\\(\\vec{c} = \\hat{\\imath} + 5\\hat{\\jmath} - 2\\hat{k}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-10-4-6",
@@ -645,18 +645,18 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The vectors \\(\\vec{a}, \\vec{b}, \\vec{c}\\) are unit vectors with \\(\\vec{a} + \\vec{b} + \\vec{c} = \\vec{0}\\). Find \\(\\vec{a} \\cdot \\vec{b} + \\vec{b} \\cdot \\vec{c} + \\vec{c} \\cdot \\vec{a}\\), the angle between each pair, and the value of \\(|\\vec{a} - \\vec{b}|^{2} + |\\vec{b} - \\vec{c}|^{2} + |\\vec{c} - \\vec{a}|^{2}\\).",
-    "answer": "Sum = −3/2; each angle 120°; total = 9",
+    "questionText": "The vectors \\(\\vec{a}, \\vec{b}, \\vec{c}\\) satisfy \\(\\vec{a} + \\vec{b} + \\vec{c} = \\vec{0}\\) with \\(|\\vec{a}|\\) = 1, \\(|\\vec{b}|\\) = 2 and \\(|\\vec{c}|\\) = √7. Find \\(\\vec{a} \\cdot \\vec{b} + \\vec{b} \\cdot \\vec{c} + \\vec{c} \\cdot \\vec{a}\\), the angle between \\(\\vec{a}\\) and \\(\\vec{b}\\), the values of \\(\\vec{b} \\cdot \\vec{c}\\) and \\(\\vec{c} \\cdot \\vec{a}\\), and the area of the triangle whose sides are \\(\\vec{a}, \\vec{b}, \\vec{c}\\).",
+    "answer": "Sum = −6; angle between \\(\\vec{a}\\) and \\(\\vec{b}\\) = 60°; \\(\\vec{b} \\cdot \\vec{c}\\) = −5, \\(\\vec{c} \\cdot \\vec{a}\\) = −2; area = √3/2 sq. units",
     "solutionSteps": [
-      "[1 mark] \\(|\\vec{a} + \\vec{b} + \\vec{c}|^{2}\\) = 0 gives 3 + \\(2(\\vec{a} \\cdot \\vec{b} + \\vec{b} \\cdot \\vec{c} + \\vec{c} \\cdot \\vec{a})\\) = 0, so the sum is −3/2.",
-      "[1 mark] \\(\\vec{c} = -(\\vec{a} + \\vec{b})\\), so 1 = \\(|\\vec{c}|^{2} = 2 + 2\\vec{a} \\cdot \\vec{b}\\) and \\(\\vec{a} \\cdot \\vec{b}\\) = −1/2.",
-      "[1 mark] In the same way \\(\\vec{b} \\cdot \\vec{c} = \\vec{c} \\cdot \\vec{a}\\) = −1/2 (this agrees with the sum −3/2).",
-      "[1 mark] cos θ = −1/2 for each pair, so every angle is 120°.",
-      "[1 mark] \\(|\\vec{a} - \\vec{b}|^{2}\\) = 2 − 2(−1/2) = 3, and the same for the other two, so the total is 9."
+      "[1 mark] \\(|\\vec{a} + \\vec{b} + \\vec{c}|^{2}\\) = 0 gives 1 + 4 + 7 + 2(\\(\\vec{a} \\cdot \\vec{b} + \\vec{b} \\cdot \\vec{c} + \\vec{c} \\cdot \\vec{a}\\)) = 0, so the sum is −6.",
+      "[1 mark] \\(\\vec{c} = -(\\vec{a} + \\vec{b})\\), so 7 = 1 + 4 + \\(2\\vec{a} \\cdot \\vec{b}\\) and \\(\\vec{a} \\cdot \\vec{b}\\) = 1; cos θ = 1/(1 × 2) = 1/2, so the angle is 60°.",
+      "[1 mark] \\(\\vec{a} = -(\\vec{b} + \\vec{c})\\) gives 1 = 4 + 7 + \\(2\\vec{b} \\cdot \\vec{c}\\), so \\(\\vec{b} \\cdot \\vec{c}\\) = −5; then \\(\\vec{c} \\cdot \\vec{a}\\) = −6 − 1 + 5 = −2.",
+      "[1 mark] \\(|\\vec{a} \\times \\vec{b}| = |\\vec{a}||\\vec{b}|\\sin 60°\\) = 2 × (√3/2) = √3.",
+      "[1 mark] The vectors add to \\(\\vec{0}\\), so they form a triangle with two sides \\(\\vec{a}\\) and \\(\\vec{b}\\): area = (1/2)\\(|\\vec{a} \\times \\vec{b}|\\) = √3/2 sq. units."
     ],
-    "finalAnswer": "Sum = −3/2; each angle 120°; total = 9",
+    "finalAnswer": "Sum = −6; angle between \\(\\vec{a}\\) and \\(\\vec{b}\\) = 60°; \\(\\vec{b} \\cdot \\vec{c}\\) = −5, \\(\\vec{c} \\cdot \\vec{a}\\) = −2; area = √3/2 sq. units",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-10-M-15",

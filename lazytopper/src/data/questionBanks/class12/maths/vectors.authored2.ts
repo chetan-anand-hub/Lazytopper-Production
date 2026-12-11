@@ -590,13 +590,13 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "If \\(\\vec{a} + \\vec{b} + \\vec{c} = \\vec{0}\\), \\(|\\vec{a}| = 2\\), \\(|\\vec{b}| = 3\\) and \\(|\\vec{c}| = 4\\), find the value of \\(\\vec{a} \\cdot \\vec{b} + \\vec{b} \\cdot \\vec{c} + \\vec{c} \\cdot \\vec{a}\\).",
-    "answer": "−29/2",
+    "questionText": "Three vectors satisfy \\(\\vec{a} + \\vec{b} + \\vec{c} = \\vec{0}\\) with \\(|\\vec{a}| = 4\\), \\(|\\vec{b}| = 5\\) and \\(|\\vec{c}| = 6\\). Find \\(\\vec{b} \\cdot \\vec{c}\\) and the angle between \\(\\vec{b}\\) and \\(\\vec{c}\\).",
+    "answer": "\\(\\vec{b} \\cdot \\vec{c}\\) = −45/2; angle = cos⁻¹(−3/4) = π − cos⁻¹(3/4)",
     "solutionSteps": [
-      "[1 mark] \\(|\\vec{a} + \\vec{b} + \\vec{c}|^{2} = 0\\) ⇒ \\(|\\vec{a}|^{2} + |\\vec{b}|^{2} + |\\vec{c}|^{2} + 2(\\vec{a} \\cdot \\vec{b} + \\vec{b} \\cdot \\vec{c} + \\vec{c} \\cdot \\vec{a})\\) = 0.",
-      "[1 mark] 4 + 9 + 16 + 2S = 0, so S = \\(\\vec{a} \\cdot \\vec{b} + \\vec{b} \\cdot \\vec{c} + \\vec{c} \\cdot \\vec{a}\\) = −29/2."
+      "[1 mark] \\(\\vec{b} + \\vec{c} = -\\vec{a}\\), so \\(|\\vec{b}|^{2} + |\\vec{c}|^{2} + 2\\vec{b} \\cdot \\vec{c} = |\\vec{a}|^{2}\\): 25 + 36 + \\(2\\vec{b} \\cdot \\vec{c}\\) = 16, giving \\(\\vec{b} \\cdot \\vec{c}\\) = −45/2.",
+      "[1 mark] cos θ = (−45/2)/(5 × 6) = −3/4, so θ = cos⁻¹(−3/4) = π − cos⁻¹(3/4)."
     ],
-    "finalAnswer": "−29/2",
+    "finalAnswer": "\\(\\vec{b} \\cdot \\vec{c}\\) = −45/2; angle = cos⁻¹(−3/4) = π − cos⁻¹(3/4)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -856,18 +856,18 @@ export const C12_MATHS_VECTORS_AUTHORED2: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "If \\(|\\vec{a}| = 3\\), \\(|\\vec{b}| = 4\\) and \\(|\\vec{a} + \\vec{b}| = 5\\), then \\(|\\vec{a} - \\vec{b}|\\) is equal to",
+    "questionText": "If \\(|\\vec{a}| = 4\\), \\(|\\vec{b}| = 1\\) and \\(\\vec{a} \\cdot \\vec{b}\\) = −2, then \\(|\\vec{a} - \\vec{b}|\\) is equal to",
     "options": [
-      "5",
-      "1",
-      "7",
-      "√7"
+      "√13",
+      "21",
+      "√21",
+      "√17"
     ],
-    "answer": "5",
+    "answer": "√21",
     "solutionSteps": [
-      "[1 mark] \\(|\\vec{a} + \\vec{b}|^{2} + |\\vec{a} - \\vec{b}|^{2} = 2(|\\vec{a}|^{2} + |\\vec{b}|^{2})\\) = 2(9 + 16) = 50, so \\(|\\vec{a} - \\vec{b}|^{2}\\) = 50 − 25 = 25 and \\(|\\vec{a} - \\vec{b}|\\) = 5. (Here \\(\\vec{a} \\cdot \\vec{b}\\) = 0, so the vectors are perpendicular.) Correct option: (A)."
+      "[1 mark] \\(|\\vec{a} - \\vec{b}|^{2} = |\\vec{a}|^{2} + |\\vec{b}|^{2} - 2\\vec{a} \\cdot \\vec{b}\\) = 16 + 1 + 4 = 21, so \\(|\\vec{a} - \\vec{b}|\\) = √21. (√13 is \\(|\\vec{a} + \\vec{b}|\\).) Correct option: (C)."
     ],
-    "finalAnswer": "(A) 5",
+    "finalAnswer": "(C) √21",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",

@@ -1296,14 +1296,14 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Find all the values of a for which the function f(x) = x³ + ax² + 3x + 7 is strictly increasing on \\(\\mathbf{R}\\).",
-    "answer": "−3 ≤ a ≤ 3, i.e. a ∈ [−3, 3]",
+    "questionText": "Find all the values of a for which the function f(x) = x + a sin x is strictly increasing on \\(\\mathbf{R}\\).",
+    "answer": "−1 ≤ a ≤ 1, i.e. a ∈ [−1, 1]",
     "solutionSteps": [
-      "[1 mark] f′(x) = 3x² + 2ax + 3. f is strictly increasing on \\(\\mathbf{R}\\) if f′(x) ≥ 0 for every x, with f′ = 0 only at isolated points.",
-      "[1 mark] A quadratic with positive leading coefficient is never negative when its discriminant is ≤ 0: 4a² − 36 ≤ 0, so a² ≤ 9.",
-      "[1 mark] For a = ±3, f′(x) = 3(x ± 1)² is zero only at one point, so f is still strictly increasing. Hence −3 ≤ a ≤ 3."
+      "[1 mark] f′(x) = 1 + a cos x. If f′(x) ≥ 0 for every x and f′(x) = 0 only at isolated points, then f is strictly increasing on \\(\\mathbf{R}\\) (f′ > 0 on each open interval between consecutive zeros, and f is continuous).",
+      "[1 mark] cos x takes every value in [−1, 1], so 1 + a cos x ≥ 0 for all x exactly when 1 − |a| ≥ 0, i.e. |a| ≤ 1. For |a| > 1, f′ < 0 on an interval, so f is not increasing there.",
+      "[1 mark] End points: for a = 1, f′(x) = 1 + cos x is zero only at x = (2n + 1)π; for a = −1, f′(x) = 1 − cos x is zero only at x = 2nπ (n ∈ \\(\\mathbf{Z}\\)). These are isolated points, so f is still strictly increasing. Hence −1 ≤ a ≤ 1."
     ],
-    "finalAnswer": "−3 ≤ a ≤ 3, i.e. a ∈ [−3, 3]",
+    "finalAnswer": "−1 ≤ a ≤ 1, i.e. a ∈ [−1, 1]",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",

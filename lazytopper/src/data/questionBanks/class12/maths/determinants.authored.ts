@@ -25,9 +25,9 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
       "1/8"
     ],
     "answer": "1/2",
-    "finalAnswer": "(a) 1/2",
+    "finalAnswer": "(A) 1/2",
     "solutionSteps": [
-      "[1 mark] adj A = |A|A⁻¹ = 4A⁻¹ and (2A)⁻¹ = A⁻¹/2, so (2A)⁻¹ adj A = 2A⁻². Its determinant is 2³|A⁻¹|² = 8 × (1/4)² = 1/2. Correct option: (a)."
+      "[1 mark] adj A = |A|A⁻¹ = 4A⁻¹ and (2A)⁻¹ = A⁻¹/2, so (2A)⁻¹ adj A = 2A⁻². Its determinant is 2³|A⁻¹|² = 8 × (1/4)² = 1/2. Correct option: (A)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -54,9 +54,9 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
       "4"
     ],
     "answer": "4",
-    "finalAnswer": "(d) 4",
+    "finalAnswer": "(D) 4",
     "solutionSteps": [
-      "[1 mark] Area = ½|1(5 − k) − 2(k − 3) + 1(k² − 15)| = ½|k² − 3k − 4|. Setting this equal to 3 gives k² − 3k − 4 = ±6. The equation k² − 3k − 10 = 0 gives k = 5, −2 and k² − 3k + 2 = 0 gives k = 1, 2: four values. Correct option: (d)."
+      "[1 mark] Area = ½|1(5 − k) − 2(k − 3) + 1(k² − 15)| = ½|k² − 3k − 4|. Setting this equal to 3 gives k² − 3k − 4 = ±6. The equation k² − 3k − 10 = 0 gives k = 5, −2 and k² − 3k + 2 = 0 gives k = 1, 2: four values. Correct option: (D)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -83,9 +83,9 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
       "2"
     ],
     "answer": "16",
-    "finalAnswer": "(b) 16",
+    "finalAnswer": "(B) 16",
     "solutionSteps": [
-      "[1 mark] |adj A| = |A|² = 4, and applying the same rule to adj A gives |adj(adj A)| = |adj A|² = 16 (in general \\(|A|^{(n-1)^{2}}\\) = 2⁴). Correct option: (b)."
+      "[1 mark] |adj A| = |A|² = 4, and applying the same rule to adj A gives |adj(adj A)| = |adj A|² = 16 (in general \\(|A|^{(n-1)^{2}}\\) = 2⁴). Correct option: (B)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -112,9 +112,9 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
       "k ≠ 5 for any value of m"
     ],
     "answer": "k = 5 and m = 22",
-    "finalAnswer": "(a) k = 5 and m = 22",
+    "finalAnswer": "(A) k = 5 and m = 22",
     "solutionSteps": [
-      "[1 mark] The coefficient determinant is k − 5, so k = 5 is necessary. For k = 5 we have (adj A)B = O only when m = 22 (since R₃ = 2R₂ − R₁ forces m = 2·14 − 6 = 22); for m ≠ 22 the system is inconsistent. Correct option: (a)."
+      "[1 mark] The coefficient determinant is k − 5, so k = 5 is necessary. For k = 5 we have (adj A)B = O only when m = 22 (since R₃ = 2R₂ − R₁ forces m = 2·14 − 6 = 22); for m ≠ 22 the system is inconsistent. Correct option: (A)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -141,9 +141,9 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
       "−3"
     ],
     "answer": "0",
-    "finalAnswer": "(c) 0",
+    "finalAnswer": "(C) 0",
     "solutionSteps": [
-      "[1 mark] This is the sum of products of the elements of row 2 with the cofactors of the corresponding elements of row 1 (a different row), and such a sum is always 0. (For comparison, |A| = −3 uses the cofactors of the same row.) Correct option: (c)."
+      "[1 mark] This is the sum of products of the elements of row 2 with the cofactors of the corresponding elements of row 1 (a different row), and such a sum is always 0. (For comparison, |A| = −3 uses the cofactors of the same row.) Correct option: (C)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -170,9 +170,9 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
       "3"
     ],
     "answer": "−3",
-    "finalAnswer": "(b) −3",
+    "finalAnswer": "(B) −3",
     "solutionSteps": [
-      "[1 mark] A⁻¹ = A means A² = I. A² = \\(\\begin{bmatrix} 4 + bc & 2b - 2b \\\\ 2c - 2c & bc + 4 \\end{bmatrix}\\) = (4 + bc)I, so 4 + bc = 1 and bc = −3. Correct option: (b)."
+      "[1 mark] A⁻¹ = A means A² = I. A² = \\(\\begin{bmatrix} 4 + bc & 2b - 2b \\\\ 2c - 2c & bc + 4 \\end{bmatrix}\\) = (4 + bc)I, so 4 + bc = 1 and bc = −3. Correct option: (B)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -199,9 +199,9 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
       "Assertion (A) is false and Reason (R) is true."
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "finalAnswer": "(a)",
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] If |A| = 0 then |adj A| = |A|² = 0, so adj A is singular: A is true, and R is exactly the rule that proves it. Correct option: (a)."
+      "[1 mark] If |A| = 0 then |adj A| = |A|² = 0, so adj A is singular: A is true, and R is exactly the rule that proves it. Correct option: (A)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -228,9 +228,9 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
       "Assertion (A) is false and Reason (R) is true."
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
-    "finalAnswer": "(d)",
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] When |A| = 0 the system is inconsistent only if (adj A)B ≠ O; if (adj A)B = O it is consistent and has infinitely many solutions (e.g. x + y + z = 6, x + 2y + 3z = 14, x + 3y + 5z = 22). So A is false, and R is the correct criterion, so R is true. Correct option: (d)."
+      "[1 mark] When |A| = 0 the system is inconsistent only if (adj A)B ≠ O; if (adj A)B = O it is consistent and has infinitely many solutions (e.g. x + y + z = 6, x + 2y + 3z = 14, x + 3y + 5z = 22). So A is false, and R is the correct criterion, so R is true. Correct option: (D)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",

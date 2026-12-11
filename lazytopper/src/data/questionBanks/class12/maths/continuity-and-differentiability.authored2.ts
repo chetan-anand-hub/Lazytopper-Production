@@ -875,13 +875,14 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED2: CanonicalQues
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Find \\(\\frac{dy}{dx}\\) if \\(y = \\log(\\sin e^{x})\\).",
-    "answer": "\\(e^{x} \\cot e^{x}\\)",
+    "questionText": "Find \\(\\frac{dy}{dx}\\) if y = sin(log(1 + x²)).",
+    "answer": "\\(\\frac{dy}{dx} = \\frac{2x\\cos (\\log (1 + x^{2}))}{1 + x^{2}}\\)",
     "solutionSteps": [
-      "[1 mark] By the chain rule, \\(\\frac{dy}{dx} = \\frac{1}{\\sin e^{x}} \\cdot \\cos e^{x} \\cdot e^{x}\\).",
-      "[1 mark] = \\(e^{x} \\cot e^{x}\\)."
+      "[1 mark] By the chain rule, \\(\\frac{dy}{dx} = \\cos (\\log (1 + x^{2})) \\cdot \\frac{d}{dx}[\\log (1 + x^{2})]\\).",
+      "[0.5 mark] \\(\\frac{d}{dx}[\\log (1 + x^{2})] = \\frac{2x}{1 + x^{2}}\\).",
+      "[0.5 mark] \\(\\frac{dy}{dx} = \\frac{2x\\cos (\\log (1 + x^{2}))}{1 + x^{2}}\\)."
     ],
-    "finalAnswer": "\\(e^{x} \\cot e^{x}\\)",
+    "finalAnswer": "\\(\\frac{dy}{dx} = \\frac{2x\\cos (\\log (1 + x^{2}))}{1 + x^{2}}\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",

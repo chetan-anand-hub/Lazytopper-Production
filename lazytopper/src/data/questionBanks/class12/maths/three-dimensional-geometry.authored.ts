@@ -24,9 +24,9 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "−2/7, 3/7, −6/7",
     "solutionSteps": [
-      "[1 mark] \\(\\overrightarrow{QP}\\) = (1 − 3, 2 + 1, −1 − 5) = (−2, 3, −6) and |\\(\\overrightarrow{QP}\\)| = √(4 + 9 + 36) = 7. The direction cosines in the direction Q → P are (−2/7, 3/7, −6/7); (2/7, −3/7, 6/7) belongs to the opposite direction P → Q, and (−2, 3, −6) are only direction ratios. Correct option: (d)."
+      "[1 mark] \\(\\overrightarrow{QP}\\) = (1 − 3, 2 + 1, −1 − 5) = (−2, 3, −6) and |\\(\\overrightarrow{QP}\\)| = √(4 + 9 + 36) = 7. The direction cosines in the direction Q → P are (−2/7, 3/7, −6/7); (2/7, −3/7, 6/7) belongs to the opposite direction P → Q, and (−2, 3, −6) are only direction ratios. Correct option: (D)."
     ],
-    "finalAnswer": "(d) −2/7, 3/7, −6/7",
+    "finalAnswer": "(D) −2/7, 3/7, −6/7",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2026-27-23a",
@@ -53,9 +53,9 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "10",
     "solutionSteps": [
-      "[1 mark] The foot of the perpendicular from P to the x-axis is (5, 0, 0), so the length is √(0 + 6² + (−8)²) = √100 = 10. (√89 and √61 are the distances from the y- and z-axes; 5√5 is OP.) Correct option: (c)."
+      "[1 mark] The foot of the perpendicular from P to the x-axis is (5, 0, 0), so the length is √(0 + 6² + (−8)²) = √100 = 10. (√89 and √61 are the distances from the y- and z-axes; 5√5 is OP.) Correct option: (C)."
     ],
-    "finalAnswer": "(c) 10",
+    "finalAnswer": "(C) 10",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2020-65-1-1-8",
@@ -82,9 +82,9 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "k = −2 or k = −3",
     "solutionSteps": [
-      "[1 mark] The direction ratios are (k, k, −2) and (k, 5, −3). Perpendicular: k·k + 5k + (−2)(−3) = 0, i.e. k² + 5k + 6 = 0, so (k + 2)(k + 3) = 0 and k = −2 or −3 (both give non-zero direction vectors). Correct option: (b)."
+      "[1 mark] The direction ratios are (k, k, −2) and (k, 5, −3). Perpendicular: k·k + 5k + (−2)(−3) = 0, i.e. k² + 5k + 6 = 0, so (k + 2)(k + 3) = 0 and k = −2 or −3 (both give non-zero direction vectors). Correct option: (B)."
     ],
-    "finalAnswer": "(b) k = −2 or k = −3",
+    "finalAnswer": "(B) k = −2 or k = −3",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2019-65-2-3-22",
@@ -111,9 +111,9 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "2",
     "solutionSteps": [
-      "[1 mark] d₁ × d₂ = (2, 1, 2) × (1, 2, −2) = (−6, 6, 3), of magnitude 9. The vector joining the given points is (2 − 1, 4 − 1, 3 − 1) = (1, 3, 2), and its dot product with d₁ × d₂ is −6 + 18 + 6 = 18. So SD = 18/9 = 2 (18 is the numerator alone). Correct option: (a)."
+      "[1 mark] d₁ × d₂ = (2, 1, 2) × (1, 2, −2) = (−6, 6, 3), of magnitude 9. The vector joining the given points is (2 − 1, 4 − 1, 3 − 1) = (1, 3, 2), and its dot product with d₁ × d₂ is −6 + 18 + 6 = 18. So SD = 18/9 = 2 (18 is the numerator alone). Correct option: (A)."
     ],
-    "finalAnswer": "(a) 2",
+    "finalAnswer": "(A) 2",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-11-2-14",
@@ -140,9 +140,9 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "(3, 2, 5)",
     "solutionSteps": [
-      "[1 mark] Points are (2 + s, 1 + s, 3 + 2s) and (−1 + 2t, 4 − t, 3 + t). Equating x and y: 2 + s = −1 + 2t and 1 + s = 4 − t, giving t = 2, s = 1. Check z: 3 + 2(1) = 5 = 3 + 2. The point is (3, 2, 5). Correct option: (d)."
+      "[1 mark] Points are (2 + s, 1 + s, 3 + 2s) and (−1 + 2t, 4 − t, 3 + t). Equating x and y: 2 + s = −1 + 2t and 1 + s = 4 − t, giving t = 2, s = 1. Check z: 3 + 2(1) = 5 = 3 + 2. The point is (3, 2, 5). Correct option: (D)."
     ],
-    "finalAnswer": "(d) (3, 2, 5)",
+    "finalAnswer": "(D) (3, 2, 5)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-29b",
@@ -169,9 +169,9 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "±(2/3, 1/3, −2/3)",
     "solutionSteps": [
-      "[1 mark] (1, 2, 2) × (2, −2, 1) = (2 + 4, 4 − 1, −2 − 4) = (6, 3, −6), of magnitude 9, so the direction cosines are ±(2/3, 1/3, −2/3); (6, 3, −6) are only direction ratios. Correct option: (c)."
+      "[1 mark] (1, 2, 2) × (2, −2, 1) = (2 + 4, 4 − 1, −2 − 4) = (6, 3, −6), of magnitude 9, so the direction cosines are ±(2/3, 1/3, −2/3); (6, 3, −6) are only direction ratios. Correct option: (C)."
     ],
-    "finalAnswer": "(c) ±(2/3, 1/3, −2/3)",
+    "finalAnswer": "(C) ±(2/3, 1/3, −2/3)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-11-M-5",
@@ -187,20 +187,20 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The lines \\(\\frac{x - 1}{2} = \\frac{y - 2}{3} = \\frac{z - 3}{4}\\) and \\(\\frac{x - 2}{3} = \\frac{y - 3}{4} = \\frac{z - 5}{5}\\) are skew. Reason (R) : The shortest distance between two non-parallel lines is non-zero if and only if the lines do not intersect.",
+    "questionText": "Assertion (A) : The lines \\(\\frac{x - 1}{2} = \\frac{y + 1}{3} = \\frac{z}{1}\\) and \\(\\frac{x - 3}{1} = \\frac{y - 2}{-1} = \\frac{z - 1}{2}\\) intersect. Reason (R) : Two lines in space that are not parallel either intersect or are skew.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] The lines are not parallel. (a₂ − a₁) = (1, 1, 2) and d₁ × d₂ = (3·5 − 4·4, 4·3 − 2·5, 2·4 − 3·3) = (−1, 2, −1), so (a₂ − a₁) · (d₁ × d₂) = −1 + 2 − 2 = −1 ≠ 0: the shortest distance is 1/√6 ≠ 0, so the lines do not meet and are skew. A is true, R is true and R explains A. Correct option: (a)."
+      "[1 mark] A general point of the first line is (1 + 2s, −1 + 3s, s) and of the second (3 + t, 2 − t, 1 + 2t). From the x and y coordinates, 2s − t = 2 and 3s + t = 3, so s = 1, t = 0; the z coordinates then agree (1 = 1), so the lines meet at (3, 2, 1) and A is true. R is true, but it only lists the two possibilities and does not show which one holds here, so R does not explain A. Correct option: (B)."
     ],
-    "finalAnswer": "(a) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": true,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2025-29a",
@@ -227,9 +227,9 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] d₁ × d₂ = (−6, 6, 3), magnitude 9, and (a₂ − a₁) · (d₁ × d₂) = −6 + 12 + 3 = 9, so SD = 9/9 = 1: A is true. R is false: the formula uses the cross product \\(\\vec{d}_{1} \\times \\vec{d}_{2}\\), not the difference \\(\\vec{d}_{1} - \\vec{d}_{2}\\). Correct option: (c)."
+      "[1 mark] d₁ × d₂ = (−6, 6, 3), magnitude 9, and (a₂ − a₁) · (d₁ × d₂) = −6 + 12 + 3 = 9, so SD = 9/9 = 1: A is true. R is false: the formula uses the cross product \\(\\vec{d}_{1} \\times \\vec{d}_{2}\\), not the difference \\(\\vec{d}_{1} - \\vec{d}_{2}\\). Correct option: (C)."
     ],
-    "finalAnswer": "(c) Assertion (A) is true and Reason (R) is false.",
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": true,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2024-25-35a",
@@ -539,16 +539,16 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Show that the line through A(0, −1, −1) and B(4, 5, 1) intersects the line through C(3, 9, 4) and D(−4, 4, 4), and find the point of intersection.",
-    "answer": "Intersect at (10, 14, 4)",
+    "questionText": "Show that the line through A(1, 0, 3) and B(4, 6, 0) intersects the line through C(5, 2, 5) and D(1, 6, −3), and find the point of intersection.",
+    "answer": "Intersect at (3, 4, 1)",
     "solutionSteps": [
-      "[1 mark] AB: (4s, −1 + 6s, −1 + 2s); CD: (3 − 7t, 9 − 5t, 4) (since \\(\\overrightarrow{CD}\\) = (−7, −5, 0)).",
-      "[1 mark] z-coordinates: −1 + 2s = 4 gives s = 5/2. Then x: 4s = 10 = 3 − 7t gives t = −1.",
-      "[1 mark] Check y: −1 + 6(5/2) = 14 = 9 − 5(−1) ✓, so the lines meet at (10, 14, 4)."
+      "[1 mark] AB has direction (3, 6, −3) ~ (1, 2, −1), so a general point is (1 + s, 2s, 3 − s); CD has direction (−4, 4, −8) ~ (1, −1, 2), so a general point is (5 + t, 2 − t, 5 + 2t).",
+      "[1 mark] Equating x and y: 1 + s = 5 + t and 2s = 2 − t give s = 2, t = −2.",
+      "[1 mark] Check z: 3 − 2 = 1 and 5 + 2(−2) = 1 ✓, so the lines intersect at (3, 4, 1)."
     ],
-    "finalAnswer": "Intersect at (10, 14, 4)",
+    "finalAnswer": "Intersect at (3, 4, 1)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-23b",
