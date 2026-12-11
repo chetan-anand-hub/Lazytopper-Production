@@ -1036,7 +1036,7 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The function y = sin⁻¹x is increasing on [−1, 1].\nReason (R): The function sin is increasing on [−π/2, π/2].",
+    "questionText": "Assertion (A): The function y = sin⁻¹x is increasing on [−1, 1].\nReason (R): \\(\\frac{d}{dx}\\sin^{-1}x = \\frac{1}{\\sqrt{1 - x^{2}}}\\) > 0 for −1 < x < 1.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1045,7 +1045,7 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] sin⁻¹ is the inverse of sin restricted to [−π/2, π/2], where by Reason (R) sin is increasing; the inverse of an increasing function is increasing. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] By Reason (R) the derivative of sin⁻¹x is positive on (−1, 1), and sin⁻¹ is continuous on [−1, 1], so it is increasing on [−1, 1]. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1123,7 +1123,7 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The domain of the function tan⁻¹(√x) is [0, ∞).\nReason (R): The domain of tan⁻¹ is \\(\\mathbf{R}\\).",
+    "questionText": "Assertion (A): The domain of the function tan⁻¹(√x) is [0, ∞).\nReason (R): tan⁻¹x lies in (−π/2, π/2) for every real x.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1132,7 +1132,7 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] √x is defined exactly for x ≥ 0, and tan⁻¹ is defined for every real number, so the domain is [0, ∞): Assertion (A) is true. Reason (R) is true, but the restriction x ≥ 0 comes from √x, not from tan⁻¹, so Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] √x is defined exactly for x ≥ 0, and tan⁻¹ is defined for every real number, so the domain is [0, ∞): Assertion (A) is true. Reason (R) is true (it describes the principal-value range), but it is about the output of tan⁻¹, not the domain; the restriction x ≥ 0 comes from √x, so Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,

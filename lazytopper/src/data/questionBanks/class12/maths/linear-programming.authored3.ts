@@ -887,7 +887,7 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): For the constraints x + y ≤ 6, x ≥ 2, y ≥ 1, the minimum value of Z = 3x + 5y is 11.\nReason (R): The point (2, 1) is a corner point of the feasible region.",
+    "questionText": "Assertion (A): For the constraints x + y ≤ 6, x ≥ 2, y ≥ 1, the minimum value of Z = 3x + 5y is 11.\nReason (R): The point (5, 1) lies in the feasible region.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -896,7 +896,7 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] The corner points (2, 1), (5, 1), (2, 4) give Z = 11, 20, 26, so the minimum is 11: Assertion (A) is true. Reason (R) is true, but being a corner point does not make Z smallest there (Z is largest at the corner (2, 4)), so Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] The corner points (2, 1), (5, 1), (2, 4) give Z = 11, 20, 26, so the minimum is 11: Assertion (A) is true. Reason (R) is true (5 + 1 ≤ 6, 5 ≥ 2, 1 ≥ 1), but (5, 1) gives Z = 20, not the minimum, so Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
