@@ -393,6 +393,10 @@ import { C12_MATHS_INTEGRALS_AUTHORED2 } from "./integrals.authored2";
 import { C12_MATHS_INVERSE_TRIG_AUTHORED2 } from "./inverse-trigonometric-functions.authored2";
 import { C12_MATHS_THREE_D_GEOMETRY_AUTHORED3 } from "./three-dimensional-geometry.authored3";
 import { C12_MATHS_VECTORS_AUTHORED3 } from "./vectors.authored3";
+import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3 } from "./applications-of-derivatives.authored3";
+import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3 } from "./continuity-and-differentiability.authored3";
+import { C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED3 } from "./differential-equations.authored3";
+import { C12_MATHS_INTEGRALS_AUTHORED3 } from "./integrals.authored3";
 export const class12MathsBank: CanonicalQuestion[] = [
   // C12-BOARD-2024-S123 spreads begin
   ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2024S123,
@@ -745,4 +749,8 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_INVERSE_TRIG_AUTHORED2,
   ...C12_MATHS_THREE_D_GEOMETRY_AUTHORED3,
   ...C12_MATHS_VECTORS_AUTHORED3,
+  ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3,
+  ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3,
+  ...C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED3,
+  ...C12_MATHS_INTEGRALS_AUTHORED3,
 ];
