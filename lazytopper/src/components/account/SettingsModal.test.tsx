@@ -184,3 +184,33 @@ describe("SettingsModal", () => {
     expect(onClose).not.toHaveBeenCalled();
   });
 });
+
+describe("C12 review · Settings on a Class 12 page", () => {
+  it("has no Class 10 pass card and no link to /pricing; the rest of Settings is there", () => {
+    render(
+      <MemoryRouter initialEntries={["/class-12/maths"]}>
+        <SettingsModal open onClose={vi.fn()} onOpenSignInMethods={vi.fn()} />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByTestId("settings-pass-status")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Manage your pass" })).toBeNull();
+    expect(screen.getByTestId("settings-modal")).toBeTruthy();
+  });
+
+  it("its inlined Class 12 test agrees with isClass12Route", async () => {
+    const { ON_CLASS12 } = await import("./SettingsModal");
+    const { isClass12Route } = await import("../../lib/nav/class12Route");
+    for (const p of ["/class-12", "/class-12/", "/class-12/maths", "/class-120", "/class-12x", "/x/class-12", "/", "/class-10"]) {
+      expect(ON_CLASS12.test(p), p).toBe(isClass12Route(p));
+    }
+  });
+
+  it("control: /class-120 is a Class 10 path and keeps the pass card", () => {
+    render(
+      <MemoryRouter initialEntries={["/class-120"]}>
+        <SettingsModal open onClose={vi.fn()} onOpenSignInMethods={vi.fn()} />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("button", { name: "Manage your pass" })).toBeTruthy();
+  });
+});
