@@ -128,7 +128,7 @@ const DesktopCheckImprovePage = lazy(() => import("./pages/desktop/DesktopCheckI
 // one photo of their written answer, and it lands in the desktop session. No login
 // on the phone by design — the one-time token is the capability.
 const QrAnswerUploadPage = lazy(() => import("./pages/QrAnswerUploadPage"));
-const Class12App = lazy(() => import("./classes/class12/Class12App")); // C12-SURFACE S1: every /class-12 page
+const Class12App = lazy(() => import("./classes/class12/Class12App")); import { isClass12Route } from "./lib/nav/class12Route"; // C12-SURFACE S1: every /class-12 page
 // PR-E2a — ONE responsive worksheet generator (replaces the desktop + mobile
 // twins DesktopWorksheetsPage + app/Worksheets). Renders at every width; App
 // wraps it in DesktopShell at desktop width (isDesktopShellRoute) and the global
@@ -1108,7 +1108,7 @@ export default function App({ prerenderedRoute = null }: { prerenderedRoute?: Pr
             onClose={() => setPaletteOpen(false)}
             onSelect={handleCommandSelect}
           />
-          {!isDesktop && !/^\/class-12(\/|$)/.test(location.pathname) && <TrialBanner />}
+          {!isDesktop && !isClass12Route(location.pathname) && <TrialBanner />}
         </>
       )}
       <ErrorBoundary level="global">

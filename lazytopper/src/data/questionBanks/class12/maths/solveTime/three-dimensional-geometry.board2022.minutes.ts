@@ -1,0 +1,19 @@
+/**
+ * Solve-time minutes for every row of ../three-dimensional-geometry.board2022.ts that is in class12MathsBank (C12-SOLVE-TIME-1).
+ * Rule: estimateSolveMinutes in src/lib/solveTime/estimate.ts. A value that differs from the rule
+ * needs a one-line reason in SOLVE_MINUTES_OVERRIDES. Design and how to add rows: ./README.md.
+ * Regenerate (keeps every existing value): pnpm run gen:c12-solve-time
+ */
+export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
+  "C12M-PYQ-2022-65-1-2-10": 5,
+  "C12M-PYQ-2022-65-2-1-6": 2,
+  "C12M-PYQ-2022-65-3-3-7": 5,
+  "C12M-PYQ-2022-65-4-1-10a": 5,
+  "C12M-PYQ-2022-65-4-1-10b": 6,
+  "C12M-PYQ-2022-65-5-1-5": 2,
+  "C12M-PYQ-2022-65-5-1-14": 8,
+  "C12M-PYQ-2022-65-5-2-1": 2,
+  "C12M-PYQ-2022-65-5-3-1": 3,
+};
+
+export const SOLVE_MINUTES_OVERRIDES: Readonly<Record<string, string>> = {};
