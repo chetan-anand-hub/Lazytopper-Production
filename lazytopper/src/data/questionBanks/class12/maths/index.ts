@@ -369,6 +369,20 @@ import { C12_MATHS_VECTORS_CBSE3 } from "./vectors.cbse3";
 import { C12_MATHS_APPLICATION_OF_INTEGRALS_RESTORE2 } from "./application-of-integrals.restore2";
 import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_RESTORE2 } from "./continuity-and-differentiability.restore2";
 import { C12_MATHS_INVERSE_TRIG_RESTORE2 } from "./inverse-trigonometric-functions.restore2";
+// C12-AUTHORED-2 C
+import { C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2_SAMPLE } from "./application-of-integrals.authored2sample";
+import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2_SAMPLE } from "./applications-of-derivatives.authored2sample";
+import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED2_SAMPLE } from "./continuity-and-differentiability.authored2sample";
+import { C12_MATHS_DETERMINANTS_AUTHORED2 } from "./determinants.authored2";
+import { C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2 } from "./differential-equations.authored2";
+import { C12_MATHS_INTEGRALS_AUTHORED2_SAMPLE } from "./integrals.authored2sample";
+import { C12_MATHS_INVERSE_TRIG_AUTHORED2_SAMPLE } from "./inverse-trigonometric-functions.authored2sample";
+import { C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2_SAMPLE } from "./linear-programming.authored2sample";
+import { C12_MATHS_MATRICES_AUTHORED2 } from "./matrices.authored2";
+import { C12_MATHS_PROBABILITY_AUTHORED2_SAMPLE } from "./probability.authored2sample";
+import { C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED2 } from "./relations-and-functions.authored2";
+import { C12_MATHS_THREE_D_GEOMETRY_AUTHORED2_SAMPLE } from "./three-dimensional-geometry.authored2sample";
+import { C12_MATHS_VECTORS_AUTHORED2_SAMPLE } from "./vectors.authored2sample";
 export const class12MathsBank: CanonicalQuestion[] = [
   // C12-BOARD-2024-S123 spreads begin
   ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2024S123,
@@ -697,4 +711,18 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_APPLICATION_OF_INTEGRALS_RESTORE2,
   ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_RESTORE2,
   ...C12_MATHS_INVERSE_TRIG_RESTORE2,
+  // C12-AUTHORED-2 C
+  ...C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2_SAMPLE,
+  ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2_SAMPLE,
+  ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED2_SAMPLE,
+  ...C12_MATHS_DETERMINANTS_AUTHORED2,
+  ...C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2,
+  ...C12_MATHS_INTEGRALS_AUTHORED2_SAMPLE,
+  ...C12_MATHS_INVERSE_TRIG_AUTHORED2_SAMPLE,
+  ...C12_MATHS_LINEAR_PROGRAMMING_AUTHORED2_SAMPLE,
+  ...C12_MATHS_MATRICES_AUTHORED2,
+  ...C12_MATHS_PROBABILITY_AUTHORED2_SAMPLE,
+  ...C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED2,
+  ...C12_MATHS_THREE_D_GEOMETRY_AUTHORED2_SAMPLE,
+  ...C12_MATHS_VECTORS_AUTHORED2_SAMPLE,
 ];
