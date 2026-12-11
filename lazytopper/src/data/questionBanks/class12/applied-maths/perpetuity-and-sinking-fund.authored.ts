@@ -1820,239 +1820,29 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The present value of a perpetuity of ₹1,500 payable at the end of every year at 6% p.a. is ₹25,000. Reason (R) : The present value of a perpetuity of ₹R payable at the end of each period, at rate i per period, is R/i.",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : A perpetuity of ₹1,000 a year whose first payment is at the end of the 3rd year is worth less today than an ordinary perpetuity of ₹1,000 a year at the same rate. Reason (R) : Delaying the payments of a perpetuity does not change its present value.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] R is the standard result, and A follows from it: 1,500/0.06 = ₹25,000. Both are true and R explains A. Correct option: (A)."
+      "[1 mark] A is true: every payment comes 2 years later, so each is worth less today. R is false: delaying payments lowers their present value when i > 0. Correct option: (C)."
     ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-16",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-16",
-    "variantFamily": "PSF-AR-01"
+    "variantFamily": "PSF-AR-12"
   },
   {
     "id": "C12A-LT-PSF-062",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
-    "subtopic": "Perpetuity",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : At 8% p.a. compounded quarterly, a perpetuity of ₹900 payable at the end of every quarter is worth ₹11,250 today. Reason (R) : When interest is compounded quarterly, the rate per period is one-fourth of the annual rate.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true, so i = 0.02 per quarter and the value is 900/0.02 = ₹45,000, not ₹11,250 (which wrongly uses 0.08). A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2023-465-SET4-16",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-16",
-    "variantFamily": "PSF-AR-02"
-  },
-  {
-    "id": "C12A-LT-PSF-063",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
-    "subtopic": "Perpetuity",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : A perpetuity of ₹2,000 payable at the beginning of every year at 5% p.a. has a present value of ₹42,000. Reason (R) : When payments start at once, the first payment needs no discounting and the remaining payments form an ordinary perpetuity.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] By R, P = 2,000 + 2,000/0.05 = 2,000 + 40,000 = ₹42,000, so A is true and R explains it. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2023-465-SET4-16",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-16",
-    "variantFamily": "PSF-AR-03"
-  },
-  {
-    "id": "C12A-LT-PSF-064",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
-    "subtopic": "Perpetuity",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The future (accumulated) value of a perpetuity cannot be found. Reason (R) : A perpetuity has no last payment; its payments go on without end.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] With no last payment there is no final date at which to accumulate, and the accumulated value grows without bound. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2023-465-SET4-16",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-16",
-    "variantFamily": "PSF-AR-04"
-  },
-  {
-    "id": "C12A-LT-PSF-065",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
-    "subtopic": "Sinking fund",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : Deposits of ₹10,000 at the end of each year for 3 years at 10% p.a. compounded annually amount to ₹33,100 at the end of 3 years. Reason (R) : In a sinking fund each deposit earns compound interest from the date it is made to the end of the term.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] By R: 10,000(1.1)² + 10,000(1.1) + 10,000 = 12,100 + 11,000 + 10,000 = ₹33,100. A is true and R explains it. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2026-465-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-465-20",
-    "variantFamily": "PSF-AR-05"
-  },
-  {
-    "id": "C12A-LT-PSF-066",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
-    "subtopic": "Perpetuity",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : If the rate of interest per period is halved, the present value of a perpetuity of a fixed payment doubles. Reason (R) : The present value of an ordinary perpetuity is inversely proportional to the rate per period.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] P = R/i, so P varies as 1/i (R explains), and R/(i/2) = 2R/i: A is true. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2023-465-SET4-16",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-16",
-    "variantFamily": "PSF-AR-06"
-  },
-  {
-    "id": "C12A-LT-PSF-067",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
-    "subtopic": "Perpetuity",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : A trust that invests ₹2,00,000 at 6% p.a. can pay ₹12,000 at the end of every year, for ever. Reason (R) : The amount of a sinking fund at the end of n periods is R[(1 + i)ⁿ − 1]/i.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] A is true: 2,00,000 × 0.06 = ₹12,000 is the yearly interest, which can be paid for ever. R is a true formula, but for a sinking fund; it does not explain A. Correct option: (B)."
-    ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2023-465-SET4-16",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-16",
-    "variantFamily": "PSF-AR-07"
-  },
-  {
-    "id": "C12A-LT-PSF-068",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
-    "subtopic": "Sinking fund",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : When i > 0, the equal deposit needed to build a sinking fund of ₹A in n periods is less than A/n. Reason (R) : In a sinking fund, the interest earned on earlier deposits makes up part of the target.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] n deposits of A/n would reach A with no interest at all; since interest adds to the deposits (R), a smaller deposit suffices. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2026-465-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-465-20",
-    "variantFamily": "PSF-AR-08"
-  },
-  {
-    "id": "C12A-LT-PSF-069",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-perpetuity-and-sinking-fund",
@@ -2082,7 +1872,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "PSF-AR-09"
   },
   {
-    "id": "C12A-LT-PSF-070",
+    "id": "C12A-LT-PSF-063",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-perpetuity-and-sinking-fund",
@@ -2112,97 +1902,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "PSF-AR-10"
   },
   {
-    "id": "C12A-LT-PSF-071",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
-    "subtopic": "Perpetuity",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : At 5% p.a., the present value of a perpetuity of ₹R per year, paid at the end of each year, is 20R. Reason (R) : For the same deposits, a sinking fund with deposits at the beginning of each period accumulates (1 + i) times the amount for end-of-period deposits.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] A is true: R/0.05 = 20R. R is true but concerns sinking funds; it does not explain A. Correct option: (B)."
-    ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2023-465-SET4-16",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-16",
-    "variantFamily": "PSF-AR-11"
-  },
-  {
-    "id": "C12A-LT-PSF-072",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
-    "subtopic": "Perpetuity",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : A perpetuity of ₹1,000 a year whose first payment is at the end of the 3rd year is worth less today than an ordinary perpetuity of ₹1,000 a year at the same rate. Reason (R) : When i > 0, the present value of a sum due later is smaller than that of the same sum due earlier.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] The deferred perpetuity is the ordinary one with every payment moved 2 years later, so by R each present value, and the total, is smaller. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2023-465-SET4-16",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-16",
-    "variantFamily": "PSF-AR-12"
-  },
-  {
-    "id": "C12A-LT-PSF-073",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
-    "subtopic": "Perpetuity",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : At 12% p.a. compounded quarterly, a perpetuity of ₹600 payable at the end of every quarter is worth ₹5,000 today. Reason (R) : For an ordinary perpetuity, P = R/i, where i is the rate per payment period.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true. Here i = 0.03 per quarter, so P = 600/0.03 = ₹20,000; ₹5,000 wrongly uses the annual rate. A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2023-465-SET4-16",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-16",
-    "variantFamily": "PSF-AR-13"
-  },
-  {
-    "id": "C12A-LT-PSF-074",
+    "id": "C12A-LT-PSF-064",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-perpetuity-and-sinking-fund",
@@ -2232,67 +1932,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "PSF-AR-14"
   },
   {
-    "id": "C12A-LT-PSF-075",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
-    "subtopic": "Sinking fund",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : A sinking fund with deposits of ₹8,000 at the end of each year for 5 years reaches ₹46,932.80; so the fund earns ₹6,932.80 as interest. Reason (R) : The interest earned by a sinking fund is its final amount minus the total of the deposits.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] Deposits total 5 × 8,000 = ₹40,000, so by R the interest is 46,932.80 − 40,000 = ₹6,932.80. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2026-465-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-465-20",
-    "variantFamily": "PSF-AR-15"
-  },
-  {
-    "id": "C12A-LT-PSF-076",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
-    "subtopic": "Sinking fund",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : To accumulate ₹1,10,000 in 2 years at 10% p.a. compounded annually, a deposit of ₹55,000 is needed at the end of each year. Reason (R) : Of two end-of-year deposits, the first earns interest for one year and the second earns none.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true. So R × 1.1 + R = 2.1R = 1,10,000 and R ≈ ₹52,380.95; ₹55,000 ignores the interest. A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2026-465-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-465-20",
-    "variantFamily": "PSF-AR-16"
-  },
-  {
-    "id": "C12A-LT-PSF-077",
+    "id": "C12A-LT-PSF-065",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-perpetuity-and-sinking-fund",
@@ -2302,7 +1942,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : Doubling both the payment and the rate per period leaves the present value of a perpetuity unchanged. Reason (R) : The present value R/i of an ordinary perpetuity depends only on the ratio of R to i.",
+    "questionText": "Assertion (A) : The future (accumulated) value of a perpetuity cannot be found. Reason (R) : A perpetuity has no last payment; its payments go on without end.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -2311,9 +1951,39 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] 2R/(2i) = R/i: the ratio is unchanged (R), so the present value is unchanged (A). R explains A. Correct option: (A)."
+      "[1 mark] With no last payment there is no final date at which to accumulate, and the accumulated value grows without bound. R explains A. Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2023-465-SET4-16",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-16",
+    "variantFamily": "PSF-AR-04"
+  },
+  {
+    "id": "C12A-LT-PSF-066",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
+    "subtopic": "Perpetuity",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Doubling both the payment and the rate per period leaves the present value of a perpetuity unchanged. Reason (R) : The present value of a perpetuity depends only on the payment, not on the rate.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true: 2R/(2i) = R/i. R is false: P = R/i depends on both R and i. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2322,7 +1992,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "PSF-AR-17"
   },
   {
-    "id": "C12A-LT-PSF-078",
+    "id": "C12A-LT-PSF-067",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-perpetuity-and-sinking-fund",
@@ -2352,7 +2022,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "PSF-AR-18"
   },
   {
-    "id": "C12A-LT-PSF-079",
+    "id": "C12A-LT-PSF-068",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-perpetuity-and-sinking-fund",
@@ -2380,6 +2050,336 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "shapedFrom": "C12A-PYQ-2023-465-SET4-16",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-16",
     "variantFamily": "PSF-AR-19"
+  },
+  {
+    "id": "C12A-LT-PSF-069",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
+    "subtopic": "Sinking fund",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : A sinking fund of ₹60,000 built by 6 equal yearly deposits at 5% p.a. compounded annually needs a deposit of exactly ₹10,000 a year. Reason (R) : The interest earned by the deposits brings the deposit needed below A/n.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true, so the deposit must be less than 60,000/6 = ₹10,000 (it is 60,000 × 0.05/((1.05)⁶ − 1) ≈ ₹8,820.70). A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-465-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-465-20",
+    "variantFamily": "PSF-AR-27"
+  },
+  {
+    "id": "C12A-LT-PSF-070",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
+    "subtopic": "Perpetuity",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : An endowment of ₹3,60,000 earning 5% p.a. can fund a prize of ₹18,000 at the end of every year, for ever. Reason (R) : A deferred perpetuity is valued by discounting R/i back to the present.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] A is true: 3,60,000 × 0.05 = ₹18,000. R is true but is about deferred perpetuities; it does not explain A. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2023-465-SET4-16",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-16",
+    "variantFamily": "PSF-AR-28"
+  },
+  {
+    "id": "C12A-LT-PSF-071",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
+    "subtopic": "Sinking fund",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : When i > 0, the equal deposit needed to build a sinking fund of ₹A in n periods is less than A/n. Reason (R) : In a sinking fund, the interest earned on earlier deposits makes up part of the target.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] n deposits of A/n would reach A with no interest at all; since interest adds to the deposits (R), a smaller deposit suffices. R explains A. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-465-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-465-20",
+    "variantFamily": "PSF-AR-08"
+  },
+  {
+    "id": "C12A-LT-PSF-072",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
+    "subtopic": "Sinking fund",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : Deposits of ₹10,000 at the end of each year for 3 years at 10% p.a. compounded annually amount to ₹33,100 at the end of 3 years. Reason (R) : In a sinking fund, only the last deposit earns interest.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true: 12,100 + 11,000 + 10,000 = ₹33,100. R is false: every deposit except the last earns compound interest; the last one earns none. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-465-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-465-20",
+    "variantFamily": "PSF-AR-05"
+  },
+  {
+    "id": "C12A-LT-PSF-073",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
+    "subtopic": "Perpetuity",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : A perpetuity of ₹2,000 payable at the beginning of every year at 5% p.a. has a present value of ₹42,000. Reason (R) : A perpetuity due is worth less than an ordinary perpetuity with the same payment and rate.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true: P = R + R/i = 2,000 + 40,000 = ₹42,000. R is false: a perpetuity due is worth MORE, by one payment, because its first payment is not discounted. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2023-465-SET4-16",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-16",
+    "variantFamily": "PSF-AR-03"
+  },
+  {
+    "id": "C12A-LT-PSF-074",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
+    "subtopic": "Perpetuity",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : A trust that invests ₹2,00,000 at 6% p.a. can pay ₹12,000 at the end of every year, for ever. Reason (R) : The amount of a sinking fund at the end of n periods is R[(1 + i)ⁿ − 1]/i.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] A is true: 2,00,000 × 0.06 = ₹12,000 is the yearly interest, which can be paid for ever. R is a true formula, but for a sinking fund; it does not explain A. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2023-465-SET4-16",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-16",
+    "variantFamily": "PSF-AR-07"
+  },
+  {
+    "id": "C12A-LT-PSF-075",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
+    "subtopic": "Sinking fund",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : ₹1,000 deposited at the beginning of each year for 2 years at 10% p.a. compounded annually amounts to ₹2,100 at the end of 2 years. Reason (R) : With deposits at the beginning of each period, every deposit earns interest for one more period than with end-of-period deposits.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true: 1,000(1.1)² + 1,000(1.1) = 1,210 + 1,100 = ₹2,310, not ₹2,100. A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-465-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-465-20",
+    "variantFamily": "PSF-AR-29"
+  },
+  {
+    "id": "C12A-LT-PSF-076",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
+    "subtopic": "Perpetuity",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : If the rate of interest per period is halved, the present value of a perpetuity of a fixed payment doubles. Reason (R) : The present value of a perpetuity is directly proportional to the rate of interest.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true: R/(i/2) = 2R/i. R is false: P = R/i is inversely proportional to i, which is exactly why halving i doubles P. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2023-465-SET4-16",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-16",
+    "variantFamily": "PSF-AR-06"
+  },
+  {
+    "id": "C12A-LT-PSF-077",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
+    "subtopic": "Perpetuity",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : At 12% p.a. compounded quarterly, a perpetuity of ₹600 payable at the end of every quarter is worth ₹5,000 today. Reason (R) : For an ordinary perpetuity, P = R/i, where i is the rate per payment period.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true. Here i = 0.03 per quarter, so P = 600/0.03 = ₹20,000; ₹5,000 wrongly uses the annual rate. A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2023-465-SET4-16",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-16",
+    "variantFamily": "PSF-AR-13"
+  },
+  {
+    "id": "C12A-LT-PSF-078",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
+    "subtopic": "Sinking fund",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : ₹4,000 deposited at the end of every half-year for 1 year at 10% p.a. compounded half-yearly amounts to ₹8,200. Reason (R) : The present value of an ordinary perpetuity is R/i.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] A is true: 4,000 × 1.05 + 4,000 = ₹8,200. R is a true formula for perpetuities; it does not explain A. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-465-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-465-20",
+    "variantFamily": "PSF-AR-22"
+  },
+  {
+    "id": "C12A-LT-PSF-079",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
+    "subtopic": "Perpetuity",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : At 5% p.a., the present value of a perpetuity of ₹R per year, paid at the end of each year, is 20R. Reason (R) : For the same deposits, a sinking fund with deposits at the beginning of each period accumulates (1 + i) times the amount for end-of-period deposits.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] A is true: R/0.05 = 20R. R is true but concerns sinking funds; it does not explain A. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2023-465-SET4-16",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-16",
+    "variantFamily": "PSF-AR-11"
   },
   {
     "id": "C12A-LT-PSF-080",
@@ -2416,6 +2416,36 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-perpetuity-and-sinking-fund",
+    "subtopic": "Perpetuity",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : A perpetuity bought for ₹80,000 that pays ₹1,600 at the end of every half-year gives a return of 4% p.a. compounded half-yearly. Reason (R) : For a perpetuity, the rate per period is the present value divided by the periodic payment.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true: i = 1,600/80,000 = 0.02 a half-year, i.e. 4% p.a. R is false: the rate is payment ÷ present value (R/P), not P/R (which here would be 50). Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2023-465-SET4-16",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-16",
+    "variantFamily": "PSF-AR-25"
+  },
+  {
+    "id": "C12A-LT-PSF-082",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
     "subtopic": "Sinking fund",
     "section": "A",
     "marks": 1,
@@ -2440,36 +2470,6 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "shapedFrom": "C12A-PYQ-2026-465-20",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-465-20",
     "variantFamily": "PSF-AR-21"
-  },
-  {
-    "id": "C12A-LT-PSF-082",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
-    "subtopic": "Sinking fund",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : ₹4,000 deposited at the end of every half-year for 1 year at 10% p.a. compounded half-yearly amounts to ₹8,200. Reason (R) : The present value of an ordinary perpetuity is R/i.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] A is true: 4,000 × 1.05 + 4,000 = ₹8,200. R is a true formula for perpetuities; it does not explain A. Correct option: (B)."
-    ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2026-465-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-465-20",
-    "variantFamily": "PSF-AR-22"
   },
   {
     "id": "C12A-LT-PSF-083",
@@ -2510,6 +2510,36 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : A sinking fund with deposits of ₹8,000 at the end of each year for 5 years reaches ₹46,932.80; so the fund earns ₹6,932.80 as interest. Reason (R) : The interest earned by a sinking fund is its final amount minus the total of the deposits.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Deposits total 5 × 8,000 = ₹40,000, so by R the interest is 46,932.80 − 40,000 = ₹6,932.80. R explains A. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-465-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-465-20",
+    "variantFamily": "PSF-AR-15"
+  },
+  {
+    "id": "C12A-LT-PSF-085",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
+    "subtopic": "Sinking fund",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
     "questionText": "Assertion (A) : To have ₹2,00,000 at the end of 4 years, a family must deposit less each year if the fund earns 8% than if it earns 6%. Reason (R) : The accumulation factor [(1 + i)ⁿ − 1]/i increases as i increases.",
@@ -2532,7 +2562,37 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "PSF-AR-24"
   },
   {
-    "id": "C12A-LT-PSF-085",
+    "id": "C12A-LT-PSF-086",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
+    "subtopic": "Sinking fund",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : To accumulate ₹1,10,000 in 2 years at 10% p.a. compounded annually, a deposit of ₹55,000 is needed at the end of each year. Reason (R) : Of two end-of-year deposits, the first earns interest for one year and the second earns none.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true. So R × 1.1 + R = 2.1R = 1,10,000 and R ≈ ₹52,380.95; ₹55,000 ignores the interest. A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-465-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-465-20",
+    "variantFamily": "PSF-AR-16"
+  },
+  {
+    "id": "C12A-LT-PSF-087",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-perpetuity-and-sinking-fund",
@@ -2540,29 +2600,29 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : A perpetuity bought for ₹80,000 that pays ₹1,600 at the end of every half-year gives a return of 4% p.a. compounded half-yearly. Reason (R) : For a perpetuity, the rate per period equals the periodic payment divided by the present value.",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The present value of a perpetuity of ₹1,500 payable at the end of every year at 6% p.a. is ₹25,000. Reason (R) : The present value of a perpetuity of ₹R per period at rate i per period is R × i.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] By R, i = 1,600/80,000 = 0.02 per half-year, i.e. 4% p.a. compounded half-yearly. R explains A. Correct option: (A)."
+      "[1 mark] A is true: P = R/i = 1,500/0.06 = ₹25,000. R is false: R × i = ₹90 is one period's interest on R, not the present value; P = R/i. Correct option: (C)."
     ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-16",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-16",
-    "variantFamily": "PSF-AR-25"
+    "variantFamily": "PSF-AR-01"
   },
   {
-    "id": "C12A-LT-PSF-086",
+    "id": "C12A-LT-PSF-088",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-perpetuity-and-sinking-fund",
@@ -2592,37 +2652,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "PSF-AR-26"
   },
   {
-    "id": "C12A-LT-PSF-087",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
-    "subtopic": "Sinking fund",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : A sinking fund of ₹60,000 built by 6 equal yearly deposits at 5% p.a. compounded annually needs a deposit of exactly ₹10,000 a year. Reason (R) : The interest earned by the deposits brings the deposit needed below A/n.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true, so the deposit must be less than 60,000/6 = ₹10,000 (it is 60,000 × 0.05/((1.05)⁶ − 1) ≈ ₹8,820.70). A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2026-465-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-465-20",
-    "variantFamily": "PSF-AR-27"
-  },
-  {
-    "id": "C12A-LT-PSF-088",
+    "id": "C12A-LT-PSF-089",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-perpetuity-and-sinking-fund",
@@ -2630,39 +2660,9 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : An endowment of ₹3,60,000 earning 5% p.a. can fund a prize of ₹18,000 at the end of every year, for ever. Reason (R) : A deferred perpetuity is valued by discounting R/i back to the present.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] A is true: 3,60,000 × 0.05 = ₹18,000. R is true but is about deferred perpetuities; it does not explain A. Correct option: (B)."
-    ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2023-465-SET4-16",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-16",
-    "variantFamily": "PSF-AR-28"
-  },
-  {
-    "id": "C12A-LT-PSF-089",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
-    "subtopic": "Sinking fund",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : ₹1,000 deposited at the beginning of each year for 2 years at 10% p.a. compounded annually amounts to ₹2,100 at the end of 2 years. Reason (R) : With deposits at the beginning of each period, every deposit earns interest for one more period than with end-of-period deposits.",
+    "questionText": "Assertion (A) : At 8% p.a. compounded quarterly, a perpetuity of ₹900 payable at the end of every quarter is worth ₹11,250 today. Reason (R) : When interest is compounded quarterly, the rate per period is one-fourth of the annual rate.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -2671,15 +2671,15 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] R is true: 1,000(1.1)² + 1,000(1.1) = 1,210 + 1,100 = ₹2,310, not ₹2,100. A is false. Correct option: (D)."
+      "[1 mark] R is true, so i = 0.02 per quarter and the value is 900/0.02 = ₹45,000, not ₹11,250 (which wrongly uses 0.08). A is false. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2026-465-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-465-20",
-    "variantFamily": "PSF-AR-29"
+    "shapedFrom": "C12A-PYQ-2023-465-SET4-16",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-16",
+    "variantFamily": "PSF-AR-02"
   },
   {
     "id": "C12A-LT-PSF-090",

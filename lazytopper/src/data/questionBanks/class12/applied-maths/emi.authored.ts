@@ -1036,13 +1036,13 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-emi",
-    "subtopic": "EMI: flat-rate method",
+    "subtopic": "EMI: reducing-balance method",
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : Under the flat-rate method, the EMI on a loan of ₹1,20,000 at 10% p.a. for 2 years is ₹6,000. Reason (R) : Under the flat-rate method, interest is charged on the original principal for the whole tenure.",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : In a reducing-balance loan, the principal part of the last EMI is E/(1 + i). Reason (R) : Just before the last EMI, the balance B satisfies B(1 + i) = E.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1051,7 +1051,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] By R, interest = 1,20,000 × 10 × 2/100 = ₹24,000, so EMI = 1,44,000/24 = ₹6,000. A is true and R explains it. Correct option: (A)."
+      "[1 mark] By R, the last EMI pays the balance B and its interest iB; so its principal part is B = E/(1 + i). R explains A. Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1059,160 +1059,40 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
-    "variantFamily": "EMI-AR-01"
+    "variantFamily": "EMI-AR-17"
   },
   {
     "id": "C12A-LT-EMI-036",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-emi",
-    "subtopic": "EMI: flat-rate method",
+    "subtopic": "EMI: reducing-balance method",
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : Under the flat-rate method, the EMI on a loan of ₹60,000 at 12% p.a. for 1 year is ₹5,000. Reason (R) : Under the flat-rate method, EMI = (principal + total interest)/number of instalments.",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : The EMI on a loan of ₹50,000 at 10% p.a. compounded annually, repaid in 2 yearly instalments, is ₹28,809.52. Reason (R) : By the reducing-balance method, E = P(1 + ni)/n.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] R is true: interest = ₹7,200, so EMI = 67,200/12 = ₹5,600. ₹5,000 leaves out the interest, so A is false. Correct option: (D)."
+      "[1 mark] A is true: 5,000/(1 − 1/1.21) = ₹28,809.52. R is false: P(1 + ni)/n is the flat-rate instalment (₹30,000 here); the reducing-balance EMI is Pi/[1 − (1 + i)⁻ⁿ]. Correct option: (C)."
     ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
-    "variantFamily": "EMI-AR-02"
+    "variantFamily": "EMI-AR-14"
   },
   {
     "id": "C12A-LT-EMI-037",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-emi",
-    "subtopic": "EMI: reducing-balance method",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : For a reducing-balance loan, the interest part of the 2nd EMI is less than that of the 1st EMI. Reason (R) : Interest in each EMI is charged on the principal outstanding at that time, which falls after every EMI.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] The 1st EMI repays some principal, so the balance on which the 2nd EMI's interest is charged is smaller (R). R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
-    "variantFamily": "EMI-AR-03"
-  },
-  {
-    "id": "C12A-LT-EMI-038",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-emi",
-    "subtopic": "EMI: reducing-balance method",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : For a loan of ₹1,00,000 at 12% p.a. compounded monthly, the interest part of the first EMI is ₹1,000. Reason (R) : Under the reducing-balance method the EMI stays the same throughout the loan.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] A is true: 1,00,000 × 0.01 = ₹1,000. R is true, but the fixed size of the EMI does not explain the interest in the first EMI. Correct option: (B)."
-    ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
-    "variantFamily": "EMI-AR-04"
-  },
-  {
-    "id": "C12A-LT-EMI-039",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-emi",
-    "subtopic": "EMI: reducing-balance method",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : Under the reducing-balance method, the principal part of every EMI is the same. Reason (R) : The EMI is fixed while its interest part falls month by month.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true; so the principal part (EMI − interest) rises month by month. A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
-    "variantFamily": "EMI-AR-05"
-  },
-  {
-    "id": "C12A-LT-EMI-040",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-emi",
-    "subtopic": "EMI: flat-rate method",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For the same loan, rate and tenure, the flat-rate method costs more interest than the reducing-balance method. Reason (R) : The reducing-balance method charges interest only on the amount still owed.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] Under reducing balance the interest base shrinks as the loan is repaid (R), while the flat rate keeps charging on the full principal; so the flat rate costs more. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
-    "variantFamily": "EMI-AR-06"
-  },
-  {
-    "id": "C12A-LT-EMI-041",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-emi",
@@ -1242,37 +1122,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "EMI-AR-07"
   },
   {
-    "id": "C12A-LT-EMI-042",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-emi",
-    "subtopic": "EMI: reducing-balance method",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : Just after the last EMI, the principal outstanding on a reducing-balance loan is zero. Reason (R) : The EMIs are fixed so that the last EMI exactly clears the remaining balance with its interest.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] R says the last EMI pays off the last balance and its interest, which is exactly why nothing is left (A). R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
-    "variantFamily": "EMI-AR-08"
-  },
-  {
-    "id": "C12A-LT-EMI-043",
+    "id": "C12A-LT-EMI-038",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-emi",
@@ -1282,117 +1132,27 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : If the tenure of a reducing-balance loan is doubled (same P and i), the EMI is halved. Reason (R) : The EMI depends on the tenure through the factor 1 − (1 + i)⁻ⁿ.",
+    "questionText": "Assertion (A) : An EMI of ₹10,000 a month for 12 months at 12% p.a. compounded monthly repays a loan of about ₹1,12,550.77. Reason (R) : The amount borrowed equals the total of all the EMIs.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] R is true. E = Pi/(1 − vⁿ) with v = 1/(1 + i); doubling n gives Pi/(1 − v²ⁿ), which is E/(1 + vⁿ) — more than half of E. A is false. Correct option: (D)."
+      "[1 mark] A is true: 10,000 × (1 − 1.01⁻¹²)/0.01 ≈ ₹1,12,550.77. R is false: the EMIs total ₹1,20,000; the amount borrowed is their PRESENT value, which is less. Correct option: (C)."
     ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
-    "variantFamily": "EMI-AR-09"
+    "variantFamily": "EMI-AR-22"
   },
   {
-    "id": "C12A-LT-EMI-044",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-emi",
-    "subtopic": "EMI: reducing-balance method",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : With the same rate and tenure, a buyer who pays a larger down payment pays a smaller EMI. Reason (R) : A larger down payment leaves a smaller loan to be repaid.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] The EMI is worked out on the loan amount; a larger down payment makes the loan smaller (R) and so the EMI smaller (A). R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
-    "variantFamily": "EMI-AR-10"
-  },
-  {
-    "id": "C12A-LT-EMI-045",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-emi",
-    "subtopic": "EMI: reducing-balance method",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The total interest on a loan of ₹2,00,000 repaid by 24 EMIs of ₹9,500 is ₹28,000. Reason (R) : In the first EMI, the interest part is P × i.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] A is true: 24 × 9,500 − 2,00,000 = ₹28,000. R is a true fact about the first EMI; it does not explain the total interest. Correct option: (B)."
-    ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
-    "variantFamily": "EMI-AR-11"
-  },
-  {
-    "id": "C12A-LT-EMI-046",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-emi",
-    "subtopic": "EMI: reducing-balance method",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : Under the reducing-balance method, the total interest paid on a loan equals P × i × n. Reason (R) : The total interest paid on a loan is the total of all the EMIs minus the amount borrowed.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true, and nE − P is less than Pin because interest is charged only on the falling balance; Pin is the flat-rate figure. A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
-    "variantFamily": "EMI-AR-12"
-  },
-  {
-    "id": "C12A-LT-EMI-047",
+    "id": "C12A-LT-EMI-039",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-emi",
@@ -1402,67 +1162,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : A loan of ₹3,00,000 at 8% p.a. flat for 5 years carries a total interest of ₹1,20,000. Reason (R) : Simple interest on P for t years at r% p.a. is P × r × t/100.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] Flat-rate interest is simple interest (R): 3,00,000 × 8 × 5/100 = ₹1,20,000. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
-    "variantFamily": "EMI-AR-13"
-  },
-  {
-    "id": "C12A-LT-EMI-048",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-emi",
-    "subtopic": "EMI: reducing-balance method",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The EMI on a loan of ₹50,000 at 10% p.a. compounded annually, repaid in 2 yearly instalments, is ₹28,809.52. Reason (R) : By the reducing-balance method, E = Pi/[1 − (1 + i)⁻ⁿ].",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] By R: 50,000 × 0.1/(1 − 1/1.21) = 5,000/0.173554 = ₹28,809.52. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
-    "variantFamily": "EMI-AR-14"
-  },
-  {
-    "id": "C12A-LT-EMI-049",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-emi",
-    "subtopic": "EMI: reducing-balance method",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : A loan of ₹1,00,000 at 12% p.a. compounded monthly has an EMI of ₹4,707. Just after the 1st EMI, the principal outstanding is ₹95,293. Reason (R) : The principal repaid in an EMI is the EMI minus the interest on the outstanding balance.",
+    "questionText": "Assertion (A) : Under the flat-rate method, the EMI on a loan of ₹60,000 at 12% p.a. for 1 year is ₹5,000. Reason (R) : Under the flat-rate method, EMI = (principal + total interest)/number of instalments.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1471,7 +1171,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] R is true: interest = ₹1,000, so principal repaid = ₹3,707 and the balance is ₹96,293, not ₹95,293 (which ignores the interest). A is false. Correct option: (D)."
+      "[1 mark] R is true: interest = ₹7,200, so EMI = 67,200/12 = ₹5,600. ₹5,000 leaves out the interest, so A is false. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
@@ -1479,100 +1179,10 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
-    "variantFamily": "EMI-AR-15"
+    "variantFamily": "EMI-AR-02"
   },
   {
-    "id": "C12A-LT-EMI-050",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-emi",
-    "subtopic": "EMI: reducing-balance method",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : Doubling the loan amount, with the same rate and tenure, doubles the total interest under the reducing-balance method. Reason (R) : For fixed i and n, the EMI is directly proportional to the loan amount.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] By R the EMI doubles, so nE − P doubles as well. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
-    "variantFamily": "EMI-AR-16"
-  },
-  {
-    "id": "C12A-LT-EMI-051",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-emi",
-    "subtopic": "EMI: reducing-balance method",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : In a reducing-balance loan, the principal part of the last EMI is E/(1 + i). Reason (R) : Just before the last EMI, the balance B satisfies B(1 + i) = E.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] By R, the last EMI pays the balance B and its interest iB; so its principal part is B = E/(1 + i). R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
-    "variantFamily": "EMI-AR-17"
-  },
-  {
-    "id": "C12A-LT-EMI-052",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-emi",
-    "subtopic": "EMI: flat-rate method",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : A loan of ₹4,00,000 at 9% p.a. flat for 4 years has an EMI of ₹8,333.33. Reason (R) : Under the flat-rate method, each EMI includes an equal share of the total interest.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true: interest = ₹1,44,000, so EMI = 5,44,000/48 = ₹11,333.33. ₹8,333.33 leaves out the interest; A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
-    "variantFamily": "EMI-AR-18"
-  },
-  {
-    "id": "C12A-LT-EMI-053",
+    "id": "C12A-LT-EMI-040",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-emi",
@@ -1602,97 +1212,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "EMI-AR-19"
   },
   {
-    "id": "C12A-LT-EMI-054",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-emi",
-    "subtopic": "EMI: reducing-balance method",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : For a loan at 6% p.a. compounded monthly repaid in 10 years, the number of EMIs is 120. Reason (R) : An EMI covers both the interest and a part of the principal.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] A is true: 10 × 12 = 120. R is true but has nothing to do with counting instalments. Correct option: (B)."
-    ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
-    "variantFamily": "EMI-AR-20"
-  },
-  {
-    "id": "C12A-LT-EMI-055",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-emi",
-    "subtopic": "EMI: reducing-balance method",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The interest part of the first EMI of a reducing-balance loan is the smallest interest part of all the EMIs. Reason (R) : The outstanding principal is largest at the start of the loan.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true, so the first EMI carries the LARGEST interest part, not the smallest. A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
-    "variantFamily": "EMI-AR-21"
-  },
-  {
-    "id": "C12A-LT-EMI-056",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-emi",
-    "subtopic": "EMI: reducing-balance method",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : An EMI of ₹10,000 a month for 12 months at 12% p.a. compounded monthly repays a loan of about ₹1,12,550.77. Reason (R) : The amount borrowed equals the present value of all the EMIs at the loan rate.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] By R, P = 10,000 × (1 − 1.01⁻¹²)/0.01 = 10,000 × 11.255077 ≈ ₹1,12,550.77. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
-    "variantFamily": "EMI-AR-22"
-  },
-  {
-    "id": "C12A-LT-EMI-057",
+    "id": "C12A-LT-EMI-041",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-emi",
@@ -1722,37 +1242,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "EMI-AR-23"
   },
   {
-    "id": "C12A-LT-EMI-058",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-emi",
-    "subtopic": "EMI: flat-rate method",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For the same P, i and n, the reducing-balance EMI is larger than the flat-rate EMI. Reason (R) : For a positive rate and n ≥ 2, Pi/[1 − (1 + i)⁻ⁿ] is less than P(1 + ni)/n.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true (the reducing-balance EMI is the smaller one), so A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
-    "variantFamily": "EMI-AR-24"
-  },
-  {
-    "id": "C12A-LT-EMI-059",
+    "id": "C12A-LT-EMI-042",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-emi",
@@ -1782,7 +1272,67 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "EMI-AR-25"
   },
   {
-    "id": "C12A-LT-EMI-060",
+    "id": "C12A-LT-EMI-043",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-emi",
+    "subtopic": "EMI: flat-rate method",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : For the same P, i and n, the reducing-balance EMI is larger than the flat-rate EMI. Reason (R) : For a positive rate and n ≥ 2, Pi/[1 − (1 + i)⁻ⁿ] is less than P(1 + ni)/n.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true (the reducing-balance EMI is the smaller one), so A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
+    "variantFamily": "EMI-AR-24"
+  },
+  {
+    "id": "C12A-LT-EMI-044",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-emi",
+    "subtopic": "EMI: reducing-balance method",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : With the same rate and tenure, a buyer who pays a larger down payment pays a smaller EMI. Reason (R) : The EMI depends only on the rate of interest and the tenure, not on the amount borrowed.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true. R is false: E = Pi/[1 − (1 + i)⁻ⁿ] is proportional to the amount borrowed P, which is why a larger down payment lowers the EMI. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
+    "variantFamily": "EMI-AR-10"
+  },
+  {
+    "id": "C12A-LT-EMI-045",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-emi",
@@ -1792,7 +1342,37 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : In a 20-year home loan, the early EMIs are mostly interest. Reason (R) : The interest part of an EMI equals i times the outstanding balance.",
+    "questionText": "Assertion (A) : Under the reducing-balance method, the total interest paid on a loan equals P × i × n. Reason (R) : The total interest paid on a loan is the total of all the EMIs minus the amount borrowed.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true, and nE − P is less than Pin because interest is charged only on the falling balance; Pin is the flat-rate figure. A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
+    "variantFamily": "EMI-AR-12"
+  },
+  {
+    "id": "C12A-LT-EMI-046",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-emi",
+    "subtopic": "EMI: reducing-balance method",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : Doubling the loan amount, with the same rate and tenure, doubles the total interest under the reducing-balance method. Reason (R) : For fixed i and n, the EMI is directly proportional to the loan amount.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1801,7 +1381,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Early on the balance is close to the full loan, so by R the interest part i × balance takes up most of the EMI. R explains A. Correct option: (A)."
+      "[1 mark] By R the EMI doubles, so nE − P doubles as well. R explains A. Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1809,10 +1389,100 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
-    "variantFamily": "EMI-AR-26"
+    "variantFamily": "EMI-AR-16"
   },
   {
-    "id": "C12A-LT-EMI-061",
+    "id": "C12A-LT-EMI-047",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-emi",
+    "subtopic": "EMI: flat-rate method",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Under the flat-rate method, the EMI on a loan of ₹1,20,000 at 10% p.a. for 2 years is ₹6,000. Reason (R) : Under the flat-rate method, interest is charged only on the outstanding balance.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true: interest = ₹24,000, EMI = 1,44,000/24 = ₹6,000. R is false: the flat-rate method charges interest on the ORIGINAL principal for the whole tenure; interest on the outstanding balance is the reducing-balance method. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
+    "variantFamily": "EMI-AR-01"
+  },
+  {
+    "id": "C12A-LT-EMI-048",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-emi",
+    "subtopic": "EMI: reducing-balance method",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : Under the reducing-balance method, the principal part of every EMI is the same. Reason (R) : The EMI is fixed while its interest part falls month by month.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true; so the principal part (EMI − interest) rises month by month. A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
+    "variantFamily": "EMI-AR-05"
+  },
+  {
+    "id": "C12A-LT-EMI-049",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-emi",
+    "subtopic": "EMI: flat-rate method",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : A loan repaid by 36 EMIs of ₹5,000 with a total interest of ₹30,000 was a loan of ₹1,50,000. Reason (R) : Each EMI is paid on a fixed date every month.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] A is true: 36 × 5,000 − 30,000 = ₹1,50,000. R is true but does not explain how the loan amount follows. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
+    "variantFamily": "EMI-AR-29"
+  },
+  {
+    "id": "C12A-LT-EMI-050",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-emi",
@@ -1842,7 +1512,157 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "EMI-AR-27"
   },
   {
-    "id": "C12A-LT-EMI-062",
+    "id": "C12A-LT-EMI-051",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-emi",
+    "subtopic": "EMI: reducing-balance method",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : If the tenure of a reducing-balance loan is doubled (same P and i), the EMI is halved. Reason (R) : The EMI depends on the tenure through the factor 1 − (1 + i)⁻ⁿ.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true. E = Pi/(1 − vⁿ) with v = 1/(1 + i); doubling n gives Pi/(1 − v²ⁿ), which is E/(1 + vⁿ) — more than half of E. A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
+    "variantFamily": "EMI-AR-09"
+  },
+  {
+    "id": "C12A-LT-EMI-052",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-emi",
+    "subtopic": "EMI: reducing-balance method",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Just after the last EMI, the principal outstanding on a reducing-balance loan is zero. Reason (R) : The EMIs are fixed so that the last EMI exactly clears the remaining balance with its interest.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] R says the last EMI pays off the last balance and its interest, which is exactly why nothing is left (A). R explains A. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
+    "variantFamily": "EMI-AR-08"
+  },
+  {
+    "id": "C12A-LT-EMI-053",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-emi",
+    "subtopic": "EMI: reducing-balance method",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : For a loan of ₹1,00,000 at 12% p.a. compounded monthly, the interest part of the first EMI is ₹1,000. Reason (R) : Under the reducing-balance method the EMI stays the same throughout the loan.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] A is true: 1,00,000 × 0.01 = ₹1,000. R is true, but the fixed size of the EMI does not explain the interest in the first EMI. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
+    "variantFamily": "EMI-AR-04"
+  },
+  {
+    "id": "C12A-LT-EMI-054",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-emi",
+    "subtopic": "EMI: reducing-balance method",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : A loan of ₹1,00,000 at 12% p.a. compounded monthly has an EMI of ₹4,707. Just after the 1st EMI, the principal outstanding is ₹95,293. Reason (R) : The principal repaid in an EMI is the EMI minus the interest on the outstanding balance.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true: interest = ₹1,000, so principal repaid = ₹3,707 and the balance is ₹96,293, not ₹95,293 (which ignores the interest). A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
+    "variantFamily": "EMI-AR-15"
+  },
+  {
+    "id": "C12A-LT-EMI-055",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-emi",
+    "subtopic": "EMI: reducing-balance method",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The total interest on a loan of ₹2,00,000 repaid by 24 EMIs of ₹9,500 is ₹28,000. Reason (R) : In the first EMI, the interest part is P × i.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] A is true: 24 × 9,500 − 2,00,000 = ₹28,000. R is a true fact about the first EMI; it does not explain the total interest. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
+    "variantFamily": "EMI-AR-11"
+  },
+  {
+    "id": "C12A-LT-EMI-056",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-emi",
@@ -1872,7 +1692,37 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "EMI-AR-28"
   },
   {
-    "id": "C12A-LT-EMI-063",
+    "id": "C12A-LT-EMI-057",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-emi",
+    "subtopic": "EMI: flat-rate method",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : For the same loan, rate and tenure, the flat-rate method costs more interest than the reducing-balance method. Reason (R) : The reducing-balance method charges a higher rate of interest than the flat-rate method.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true. R is false: the quoted rate is the same; the flat-rate method costs more because it charges that rate on the full principal throughout. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
+    "variantFamily": "EMI-AR-06"
+  },
+  {
+    "id": "C12A-LT-EMI-058",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-emi",
@@ -1882,7 +1732,127 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : A loan repaid by 36 EMIs of ₹5,000 with a total interest of ₹30,000 was a loan of ₹1,50,000. Reason (R) : Each EMI is paid on a fixed date every month.",
+    "questionText": "Assertion (A) : A loan of ₹3,00,000 at 8% p.a. flat for 5 years carries a total interest of ₹1,20,000. Reason (R) : Simple interest on P for t years at r% p.a. is P × r × t/100.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Flat-rate interest is simple interest (R): 3,00,000 × 8 × 5/100 = ₹1,20,000. R explains A. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
+    "variantFamily": "EMI-AR-13"
+  },
+  {
+    "id": "C12A-LT-EMI-059",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-emi",
+    "subtopic": "EMI: reducing-balance method",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : In a 20-year home loan, the early EMIs are mostly interest. Reason (R) : The interest part of an EMI equals i times the outstanding balance.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Early on the balance is close to the full loan, so by R the interest part i × balance takes up most of the EMI. R explains A. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
+    "variantFamily": "EMI-AR-26"
+  },
+  {
+    "id": "C12A-LT-EMI-060",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-emi",
+    "subtopic": "EMI: reducing-balance method",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : For a reducing-balance loan, the interest part of the 2nd EMI is less than that of the 1st EMI. Reason (R) : Under the reducing-balance method, interest is calculated on the original loan amount throughout the loan.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true: the balance falls after the 1st EMI, so less interest is due. R is false: reducing-balance interest is charged on the balance still outstanding, not on the original amount. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
+    "variantFamily": "EMI-AR-03"
+  },
+  {
+    "id": "C12A-LT-EMI-061",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-emi",
+    "subtopic": "EMI: reducing-balance method",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The interest part of the first EMI of a reducing-balance loan is the smallest interest part of all the EMIs. Reason (R) : The outstanding principal is largest at the start of the loan.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true, so the first EMI carries the LARGEST interest part, not the smallest. A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
+    "variantFamily": "EMI-AR-21"
+  },
+  {
+    "id": "C12A-LT-EMI-062",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-emi",
+    "subtopic": "EMI: reducing-balance method",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : For a loan at 6% p.a. compounded monthly repaid in 10 years, the number of EMIs is 120. Reason (R) : An EMI covers both the interest and a part of the principal.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1891,7 +1861,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: 36 × 5,000 − 30,000 = ₹1,50,000. R is true but does not explain how the loan amount follows. Correct option: (B)."
+      "[1 mark] A is true: 10 × 12 = 120. R is true but has nothing to do with counting instalments. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1899,7 +1869,37 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
-    "variantFamily": "EMI-AR-29"
+    "variantFamily": "EMI-AR-20"
+  },
+  {
+    "id": "C12A-LT-EMI-063",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-emi",
+    "subtopic": "EMI: flat-rate method",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : A loan of ₹4,00,000 at 9% p.a. flat for 4 years has an EMI of ₹8,333.33. Reason (R) : Under the flat-rate method, each EMI includes an equal share of the total interest.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true: interest = ₹1,44,000, so EMI = 5,44,000/48 = ₹11,333.33. ₹8,333.33 leaves out the interest; A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
+    "variantFamily": "EMI-AR-18"
   },
   {
     "id": "C12A-LT-EMI-064",

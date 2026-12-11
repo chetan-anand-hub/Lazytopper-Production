@@ -376,43 +376,13 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
-    "subtopic": "Value of a determinant, singular and non-singular matrices",
+    "subtopic": "Inverse of a matrix using cofactors",
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : If A is a square matrix of order 3 with |A| = 2, then |3A| = 54. Reason (R) : For a square matrix A of order n, |kA| = kⁿ|A|.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] By R, |3A| = 3³ × 2 = 54. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2026-27-19",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-19",
-    "variantFamily": "DET-AR-01"
-  },
-  {
-    "id": "C12A-LT-DET-014",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-determinants",
-    "subtopic": "Value of a determinant, singular and non-singular matrices",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : If A is a square matrix of order 2 with |A| = 6, then |2A| = 12. Reason (R) : Multiplying every element of one row of a determinant by k multiplies its value by k.",
+    "questionText": "Assertion (A) : If A is a square matrix of order 3 with |A| = 4, then |A⁻¹| = 4. Reason (R) : |A⁻¹| = 1/|A| for an invertible matrix A.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -421,78 +391,18 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] R is true. In 2A both rows are multiplied by 2, so by R the value is multiplied by 2 × 2: |2A| = 24, not 12. A is false. Correct option: (D)."
+      "[1 mark] R is true, so |A⁻¹| = 1/4, not 4. A is false. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2026-27-19",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-19",
-    "variantFamily": "DET-AR-02"
-  },
-  {
-    "id": "C12A-LT-DET-015",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-determinants",
-    "subtopic": "Value of a determinant, singular and non-singular matrices",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The matrix \\(\\begin{bmatrix} 3 & 5 \\\\ 6 & 10 \\end{bmatrix}\\) is singular. Reason (R) : A square matrix is singular if its determinant is zero.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] |A| = 30 − 30 = 0, so by R the matrix is singular. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2026-27-19",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-19",
-    "variantFamily": "DET-AR-03"
-  },
-  {
-    "id": "C12A-LT-DET-016",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-determinants",
-    "subtopic": "Inverse of a matrix using cofactors",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The matrix \\(\\begin{bmatrix} 4 & 3 \\\\ 5 & 4 \\end{bmatrix}\\) has an inverse. Reason (R) : A square matrix A has an inverse if and only if |A| ≠ 0.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] |A| = 16 − 15 = 1 ≠ 0, so by R the inverse exists. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-20",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-20",
-    "variantFamily": "DET-AR-04"
+    "variantFamily": "DET-AR-20"
   },
   {
-    "id": "C12A-LT-DET-017",
+    "id": "C12A-LT-DET-014",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -502,117 +412,27 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : If the coefficient matrix of a non-homogeneous system of three equations has determinant 0, the system has a unique solution. Reason (R) : A system AX = B has a unique solution when |A| ≠ 0.",
+    "questionText": "Assertion (A) : If the coefficient determinant Δ of a system of two linear equations in two unknowns is −8, the system has a unique solution. Reason (R) : A system of linear equations has a unique solution only when Δ is positive.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] R is true, but here |A| = 0, so the system has either no solution or infinitely many; it cannot have a unique solution. A is false. Correct option: (D)."
+      "[1 mark] A is true: Δ ≠ 0 is what gives a unique solution. R is false: the sign of Δ does not matter; any non-zero Δ, positive or negative, gives a unique solution. Correct option: (C)."
     ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2021-22-Term1-8",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2021-22-Term1-8",
-    "variantFamily": "DET-AR-05"
+    "variantFamily": "DET-AR-28"
   },
   {
-    "id": "C12A-LT-DET-018",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-determinants",
-    "subtopic": "Inverse of a matrix using cofactors",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : If A is a square matrix of order 2 with |A| = 7, then |adj A| = 7. Reason (R) : For a 2 × 2 matrix, adj A is obtained by interchanging the diagonal elements and changing the signs of the other two elements.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] By R, adj \\(\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}\\) = \\(\\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}\\), whose determinant is ad − bc = |A| = 7. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-20",
-    "variantFamily": "DET-AR-06"
-  },
-  {
-    "id": "C12A-LT-DET-019",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-determinants",
-    "subtopic": "Value of a determinant, singular and non-singular matrices",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : If A and B are square matrices of the same order with |A| = −2 and |B| = 7, then |AB| = −14. Reason (R) : |A| is a number, whereas A is an array of numbers.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] A is true: |AB| = |A||B| = −14. R is also true, but it does not explain the product rule used in A. Correct option: (B)."
-    ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2026-27-19",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-19",
-    "variantFamily": "DET-AR-07"
-  },
-  {
-    "id": "C12A-LT-DET-020",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-determinants",
-    "subtopic": "Value of a determinant, singular and non-singular matrices",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : |A + B| = |A| + |B| for all square matrices A and B of the same order. Reason (R) : The determinant of a product of two square matrices of the same order is the product of their determinants.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true, but A is false: for A = B = I of order 2, |A + B| = |2I| = 4, while |A| + |B| = 2. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2026-27-19",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-19",
-    "variantFamily": "DET-AR-08"
-  },
-  {
-    "id": "C12A-LT-DET-021",
+    "id": "C12A-LT-DET-015",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -642,97 +462,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-AR-09"
   },
   {
-    "id": "C12A-LT-DET-022",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-determinants",
-    "subtopic": "Inverse of a matrix using cofactors",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The cofactor of an element \\(a_{ij}\\) is equal to its minor whenever i + j is even. Reason (R) : \\(A_{ij} = (-1)^{i+j} M_{ij}\\), where \\(M_{ij}\\) is the minor of \\(a_{ij}\\).",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] When i + j is even, \\((-1)^{i+j} = 1\\), so by R \\(A_{ij} = M_{ij}\\). R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-20",
-    "variantFamily": "DET-AR-10"
-  },
-  {
-    "id": "C12A-LT-DET-023",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-determinants",
-    "subtopic": "Inverse of a matrix using cofactors",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The minor of a₁₂ in \\(\\begin{bmatrix} 2 & 5 \\\\ -3 & 4 \\end{bmatrix}\\) is 5. Reason (R) : In a 2 × 2 matrix, the minor of an element is the element diagonally opposite to it.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true: the element diagonally opposite a₁₂ = 5 is a₂₁ = −3, so M₁₂ = −3, not 5. A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-20",
-    "variantFamily": "DET-AR-11"
-  },
-  {
-    "id": "C12A-LT-DET-024",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-determinants",
-    "subtopic": "Solving systems of equations by Cramer's rule and the inverse method",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : By Cramer's rule, the solution of x + 3y = 11, 4x − y = 5 is x = 2, y = 3. Reason (R) : In Cramer's rule x = Δx/Δ, where Δx is Δ with its x-column replaced by the constants.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] Δ = −1 − 12 = −13, Δx = −11 − 15 = −26 and Δy = 5 − 44 = −39, so by R x = 2 and y = 3. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2021-22-Term1-8",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2021-22-Term1-8",
-    "variantFamily": "DET-AR-12"
-  },
-  {
-    "id": "C12A-LT-DET-025",
+    "id": "C12A-LT-DET-016",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -762,7 +492,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-AR-13"
   },
   {
-    "id": "C12A-LT-DET-026",
+    "id": "C12A-LT-DET-017",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -772,27 +502,27 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The system 2x + 5y = 7, 4x + 10y = 14 has infinitely many solutions. Reason (R) : A homogeneous system of linear equations always has the trivial solution.",
+    "questionText": "Assertion (A) : By Cramer's rule, the solution of x + 3y = 11, 4x − y = 5 is x = 2, y = 3. Reason (R) : In Cramer's rule, x = Δ/Δx.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] A is true: the second equation is twice the first. R is true but is about homogeneous systems; this system is non-homogeneous, so R does not explain A. Correct option: (B)."
+      "[1 mark] A is true: Δ = −13, Δx = −26, Δy = −39 give x = 2, y = 3. R is false: Cramer's rule is x = Δx/Δ, not Δ/Δx. Correct option: (C)."
     ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2021-22-Term1-8",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2021-22-Term1-8",
-    "variantFamily": "DET-AR-14"
+    "variantFamily": "DET-AR-12"
   },
   {
-    "id": "C12A-LT-DET-027",
+    "id": "C12A-LT-DET-018",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -800,9 +530,9 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For invertible matrices A and B of the same order, (AB)⁻¹ = A⁻¹B⁻¹. Reason (R) : For invertible matrices A and B of the same order, (AB)⁻¹ = B⁻¹A⁻¹.",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The minor of a₁₂ in \\(\\begin{bmatrix} 2 & 5 \\\\ -3 & 4 \\end{bmatrix}\\) is 5. Reason (R) : In a 2 × 2 matrix, the minor of an element is the element diagonally opposite to it.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -811,7 +541,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] R is the reversal law and is true. Since matrix multiplication is not commutative, A⁻¹B⁻¹ is not in general equal to B⁻¹A⁻¹, so A is false. Correct option: (D)."
+      "[1 mark] R is true: the element diagonally opposite a₁₂ = 5 is a₂₁ = −3, so M₁₂ = −3, not 5. A is false. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
@@ -819,310 +549,10 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-20",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-20",
-    "variantFamily": "DET-AR-15"
+    "variantFamily": "DET-AR-11"
   },
   {
-    "id": "C12A-LT-DET-028",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-determinants",
-    "subtopic": "Inverse of a matrix using cofactors",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : If A is an invertible matrix, then (A⁻¹)⁻¹ = A. Reason (R) : AA⁻¹ = A⁻¹A = I.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] R shows that A is the matrix which, multiplied by A⁻¹ either way, gives I; that is the definition of (A⁻¹)⁻¹. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-20",
-    "variantFamily": "DET-AR-16"
-  },
-  {
-    "id": "C12A-LT-DET-029",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-determinants",
-    "subtopic": "Value of a determinant, singular and non-singular matrices",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The determinant of an upper triangular 3 × 3 matrix with diagonal elements 2, −1 and 3 is −6. Reason (R) : Expanding an upper triangular determinant along its first column, again and again, leaves the product of its diagonal elements.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] By R the value is 2 × (−1) × 3 = −6. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2026-27-19",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-19",
-    "variantFamily": "DET-AR-17"
-  },
-  {
-    "id": "C12A-LT-DET-030",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-determinants",
-    "subtopic": "Inverse of a matrix using cofactors",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For every square matrix A, A(adj A) = |A|I. Reason (R) : The sum of the products of the elements of a row with their own cofactors is |A|, and with the cofactors of another row it is 0.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] The (i, j) entry of A(adj A) is the sum of row i of A times the cofactors of row j: by R it is |A| when i = j and 0 otherwise, which is |A|I. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-20",
-    "variantFamily": "DET-AR-18"
-  },
-  {
-    "id": "C12A-LT-DET-031",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-determinants",
-    "subtopic": "Inverse of a matrix using cofactors",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : For A = \\(\\begin{bmatrix} 4 & 7 \\\\ 1 & 2 \\end{bmatrix}\\), A⁻¹ = \\(\\begin{bmatrix} 2 & -7 \\\\ -1 & 4 \\end{bmatrix}\\). Reason (R) : If |A| = 1, then A⁻¹ = adj A.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] |A| = 8 − 7 = 1, so by R A⁻¹ = adj A = \\(\\begin{bmatrix} 2 & -7 \\\\ -1 & 4 \\end{bmatrix}\\). R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-20",
-    "variantFamily": "DET-AR-19"
-  },
-  {
-    "id": "C12A-LT-DET-032",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-determinants",
-    "subtopic": "Inverse of a matrix using cofactors",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : If A is a square matrix of order 3 with |A| = 4, then |A⁻¹| = 4. Reason (R) : |A⁻¹| = 1/|A| for an invertible matrix A.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true, so |A⁻¹| = 1/4, not 4. A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-20",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-20",
-    "variantFamily": "DET-AR-20"
-  },
-  {
-    "id": "C12A-LT-DET-033",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-determinants",
-    "subtopic": "Solving systems of equations by Cramer's rule and the inverse method",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : A system of three linear equations whose coefficient matrix has determinant 7 has a unique solution. Reason (R) : Matrix multiplication is associative.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] A is true, because |A| ≠ 0. R is true but does not explain A. Correct option: (B)."
-    ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2021-22-Term1-8",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2021-22-Term1-8",
-    "variantFamily": "DET-AR-21"
-  },
-  {
-    "id": "C12A-LT-DET-034",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-determinants",
-    "subtopic": "Value of a determinant, singular and non-singular matrices",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The value of \\(\\begin{vmatrix} 1 & 2 & 3 \\\\ 0 & 4 & 5 \\\\ 0 & 0 & 6 \\end{vmatrix}\\) is 24. Reason (R) : Cramer's rule can be used only when Δ ≠ 0.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] A is true: 1 × (4 × 6 − 0) = 24. R is true but is about solving systems; it does not explain A. Correct option: (B)."
-    ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2026-27-19",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-19",
-    "variantFamily": "DET-AR-22"
-  },
-  {
-    "id": "C12A-LT-DET-035",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-determinants",
-    "subtopic": "Value of a determinant, singular and non-singular matrices",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The determinant \\(\\begin{vmatrix} 2 & x \\\\ 8 & 2x \\end{vmatrix}\\) is zero for every real x. Reason (R) : A determinant with two proportional rows has value zero.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true, but the rows (2, x) and (8, 2x) are proportional only when x = 0; the value is 4x − 8x = −4x, which is zero only for x = 0. A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2026-27-19",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-19",
-    "variantFamily": "DET-AR-23"
-  },
-  {
-    "id": "C12A-LT-DET-036",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-determinants",
-    "subtopic": "Value of a determinant, singular and non-singular matrices",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : If a 3 × 3 matrix has two identical columns, the matrix is singular. Reason (R) : A determinant with two identical columns has value zero.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] By R, |A| = 0, which is what 'singular' means. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2026-27-19",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-19",
-    "variantFamily": "DET-AR-24"
-  },
-  {
-    "id": "C12A-LT-DET-037",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-determinants",
-    "subtopic": "Solving systems of equations by Cramer's rule and the inverse method",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The inverse method can be used to solve 4x + 6y = 5, 6x + 9y = 7. Reason (R) : The inverse method needs the coefficient matrix to be non-singular.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true, but |A| = 36 − 36 = 0, so A⁻¹ does not exist and the method cannot be used. A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2021-22-Term1-8",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2021-22-Term1-8",
-    "variantFamily": "DET-AR-25"
-  },
-  {
-    "id": "C12A-LT-DET-038",
+    "id": "C12A-LT-DET-019",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1152,7 +582,697 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-AR-26"
   },
   {
+    "id": "C12A-LT-DET-020",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Value of a determinant, singular and non-singular matrices",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : The determinant \\(\\begin{vmatrix} 2 & x \\\\ 8 & 2x \\end{vmatrix}\\) is zero for every real x. Reason (R) : A determinant with two proportional rows has value zero.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true, but the rows (2, x) and (8, 2x) are proportional only when x = 0; the value is 4x − 8x = −4x, which is zero only for x = 0. A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-19",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-19",
+    "variantFamily": "DET-AR-23"
+  },
+  {
+    "id": "C12A-LT-DET-021",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Solving systems of equations by Cramer's rule and the inverse method",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : The system 2x + 5y = 7, 4x + 10y = 14 has infinitely many solutions. Reason (R) : A homogeneous system of linear equations always has the trivial solution.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] A is true: the second equation is twice the first. R is true but is about homogeneous systems; this system is non-homogeneous, so R does not explain A. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2021-22-Term1-8",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2021-22-Term1-8",
+    "variantFamily": "DET-AR-14"
+  },
+  {
+    "id": "C12A-LT-DET-022",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Value of a determinant, singular and non-singular matrices",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : The determinant of an upper triangular 3 × 3 matrix with diagonal elements 2, −1 and 3 is −6. Reason (R) : Expanding an upper triangular determinant along its first column, again and again, leaves the product of its diagonal elements.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] By R the value is 2 × (−1) × 3 = −6. R explains A. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-19",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-19",
+    "variantFamily": "DET-AR-17"
+  },
+  {
+    "id": "C12A-LT-DET-023",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Value of a determinant, singular and non-singular matrices",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The matrix \\(\\begin{bmatrix} 3 & 5 \\\\ 6 & 10 \\end{bmatrix}\\) is singular. Reason (R) : A square matrix is singular if its determinant is non-zero.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true: |A| = 30 − 30 = 0. R is false: singular means |A| = 0; a matrix with a non-zero determinant is non-singular. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-19",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-19",
+    "variantFamily": "DET-AR-03"
+  },
+  {
+    "id": "C12A-LT-DET-024",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Value of a determinant, singular and non-singular matrices",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : |A + B| = |A| + |B| for all square matrices A and B of the same order. Reason (R) : The determinant of a product of two square matrices of the same order is the product of their determinants.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true, but A is false: for A = B = I of order 2, |A + B| = |2I| = 4, while |A| + |B| = 2. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-19",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-19",
+    "variantFamily": "DET-AR-08"
+  },
+  {
+    "id": "C12A-LT-DET-025",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Value of a determinant, singular and non-singular matrices",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : If A and B are square matrices of the same order with |A| = −2 and |B| = 7, then |AB| = −14. Reason (R) : |A| is a number, whereas A is an array of numbers.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] A is true: |AB| = |A||B| = −14. R is also true, but it does not explain the product rule used in A. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-19",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-19",
+    "variantFamily": "DET-AR-07"
+  },
+  {
+    "id": "C12A-LT-DET-026",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Inverse of a matrix using cofactors",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : If A is an invertible matrix, then (A⁻¹)⁻¹ = A. Reason (R) : AA⁻¹ = O, the zero matrix.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true. R is false: AA⁻¹ = I, the identity matrix, not O. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-20",
+    "variantFamily": "DET-AR-16"
+  },
+  {
+    "id": "C12A-LT-DET-027",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Solving systems of equations by Cramer's rule and the inverse method",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : The inverse method can be used to solve 4x + 6y = 5, 6x + 9y = 7. Reason (R) : The inverse method needs the coefficient matrix to be non-singular.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true, but |A| = 36 − 36 = 0, so A⁻¹ does not exist and the method cannot be used. A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2021-22-Term1-8",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2021-22-Term1-8",
+    "variantFamily": "DET-AR-25"
+  },
+  {
+    "id": "C12A-LT-DET-028",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Inverse of a matrix using cofactors",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The cofactor of an element \\(a_{ij}\\) is equal to its minor whenever i + j is even. Reason (R) : \\(A_{ij} = (-1)^{i+j} M_{ij}\\), where \\(M_{ij}\\) is the minor of \\(a_{ij}\\).",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] When i + j is even, \\((-1)^{i+j} = 1\\), so by R \\(A_{ij} = M_{ij}\\). R explains A. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-20",
+    "variantFamily": "DET-AR-10"
+  },
+  {
+    "id": "C12A-LT-DET-029",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Inverse of a matrix using cofactors",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The minor of a₂₁ in \\(\\begin{bmatrix} 7 & -2 \\\\ 5 & 3 \\end{bmatrix}\\) is −2. Reason (R) : The determinant of \\(\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}\\) is ad − bc.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] A is true: deleting row 2 and column 1 leaves −2. R is true, but the value of the whole determinant does not explain the minor in A. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-20",
+    "variantFamily": "DET-AR-29"
+  },
+  {
+    "id": "C12A-LT-DET-030",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Value of a determinant, singular and non-singular matrices",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : If A is a square matrix of order 3 with |A| = 2, then |3A| = 54. Reason (R) : For a square matrix A of order n, |kA| = k|A|.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true: |3A| = 3³ × 2 = 54. R is false: each of the n rows is multiplied by k, so |kA| = kⁿ|A|, not k|A|. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-19",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-19",
+    "variantFamily": "DET-AR-01"
+  },
+  {
+    "id": "C12A-LT-DET-031",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Solving systems of equations by Cramer's rule and the inverse method",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : A system of three linear equations whose coefficient matrix has determinant 7 has a unique solution. Reason (R) : Matrix multiplication is associative.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] A is true, because |A| ≠ 0. R is true but does not explain A. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2021-22-Term1-8",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2021-22-Term1-8",
+    "variantFamily": "DET-AR-21"
+  },
+  {
+    "id": "C12A-LT-DET-032",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Inverse of a matrix using cofactors",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The matrix \\(\\begin{bmatrix} 4 & 3 \\\\ 5 & 4 \\end{bmatrix}\\) has an inverse. Reason (R) : A square matrix A has an inverse if and only if |A| ≠ 0.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] |A| = 16 − 15 = 1 ≠ 0, so by R the inverse exists. R explains A. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-20",
+    "variantFamily": "DET-AR-04"
+  },
+  {
+    "id": "C12A-LT-DET-033",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Value of a determinant, singular and non-singular matrices",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The value of \\(\\begin{vmatrix} 1 & 2 & 3 \\\\ 0 & 4 & 5 \\\\ 0 & 0 & 6 \\end{vmatrix}\\) is 24. Reason (R) : Cramer's rule can be used only when Δ ≠ 0.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] A is true: 1 × (4 × 6 − 0) = 24. R is true but is about solving systems; it does not explain A. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-19",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-19",
+    "variantFamily": "DET-AR-22"
+  },
+  {
+    "id": "C12A-LT-DET-034",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Inverse of a matrix using cofactors",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : For A = \\(\\begin{bmatrix} 4 & 7 \\\\ 1 & 2 \\end{bmatrix}\\), A⁻¹ = \\(\\begin{bmatrix} 2 & -7 \\\\ -1 & 4 \\end{bmatrix}\\). Reason (R) : If |A| = 1, then A⁻¹ = A.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true: |A| = 1, so A⁻¹ = adj A. R is false: when |A| = 1, A⁻¹ = adj A, and adj A is not A in general (here adj A ≠ A). Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-20",
+    "variantFamily": "DET-AR-19"
+  },
+  {
+    "id": "C12A-LT-DET-035",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Solving systems of equations by Cramer's rule and the inverse method",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : If the coefficient matrix of a non-homogeneous system of three equations has determinant 0, the system has a unique solution. Reason (R) : A system AX = B has a unique solution when |A| ≠ 0.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true, but here |A| = 0, so the system has either no solution or infinitely many; it cannot have a unique solution. A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2021-22-Term1-8",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2021-22-Term1-8",
+    "variantFamily": "DET-AR-05"
+  },
+  {
+    "id": "C12A-LT-DET-036",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Inverse of a matrix using cofactors",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : If A is a square matrix of order 2 with |A| = 7, then |adj A| = 7. Reason (R) : For a 2 × 2 matrix, adj A is obtained by interchanging the diagonal elements and changing the signs of the other two elements.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] By R, adj \\(\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}\\) = \\(\\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}\\), whose determinant is ad − bc = |A| = 7. R explains A. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-20",
+    "variantFamily": "DET-AR-06"
+  },
+  {
+    "id": "C12A-LT-DET-037",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Value of a determinant, singular and non-singular matrices",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : If a 3 × 3 matrix has two identical columns, the matrix is singular. Reason (R) : A determinant with two identical columns has value zero.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] By R, |A| = 0, which is what 'singular' means. R explains A. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-19",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-19",
+    "variantFamily": "DET-AR-24"
+  },
+  {
+    "id": "C12A-LT-DET-038",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Solving systems of equations by Cramer's rule and the inverse method",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : x = 2, y = −1 satisfies both 3x + 4y = 2 and 5x − y = 11. Reason (R) : Cramer's rule can be used for n equations in n unknowns whenever Δ ≠ 0.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] A is true: 6 − 4 = 2 and 10 + 1 = 11. R is true, but A is checked by substitution; R does not explain it. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2021-22-Term1-8",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2021-22-Term1-8",
+    "variantFamily": "DET-AR-30"
+  },
+  {
     "id": "C12A-LT-DET-039",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Inverse of a matrix using cofactors",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : For every square matrix A, A(adj A) = |A|I. Reason (R) : The sum of the products of the elements of a row with their own cofactors is |A|, and with the cofactors of another row it is 0.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] The (i, j) entry of A(adj A) is the sum of row i of A times the cofactors of row j: by R it is |A| when i = j and 0 otherwise, which is |A|I. R explains A. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-20",
+    "variantFamily": "DET-AR-18"
+  },
+  {
+    "id": "C12A-LT-DET-040",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Value of a determinant, singular and non-singular matrices",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The value of \\(\\begin{vmatrix} 7 & 3 \\\\ 2 & 5 \\end{vmatrix}\\) is 29. Reason (R) : The value of a 2 × 2 determinant is the sum of the products of its diagonal elements.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true: 7 × 5 − 3 × 2 = 35 − 6 = 29. R is false: the value is the product of the leading-diagonal elements MINUS the product of the other diagonal (a sum would give 41). Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-19",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-19",
+    "variantFamily": "DET-AR-27"
+  },
+  {
+    "id": "C12A-LT-DET-041",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Inverse of a matrix using cofactors",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : For invertible matrices A and B of the same order, (AB)⁻¹ = A⁻¹B⁻¹. Reason (R) : For invertible matrices A and B of the same order, (AB)⁻¹ = B⁻¹A⁻¹.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is the reversal law and is true. Since matrix multiplication is not commutative, A⁻¹B⁻¹ is not in general equal to B⁻¹A⁻¹, so A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-20",
+    "variantFamily": "DET-AR-15"
+  },
+  {
+    "id": "C12A-LT-DET-042",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Value of a determinant, singular and non-singular matrices",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : If A is a square matrix of order 2 with |A| = 6, then |2A| = 12. Reason (R) : Multiplying every element of one row of a determinant by k multiplies its value by k.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true. In 2A both rows are multiplied by 2, so by R the value is multiplied by 2 × 2: |2A| = 24, not 12. A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-19",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-19",
+    "variantFamily": "DET-AR-02"
+  },
+  {
+    "id": "C12A-LT-DET-043",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1177,7 +1297,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-B-cramer-2"
   },
   {
-    "id": "C12A-LT-DET-040",
+    "id": "C12A-LT-DET-044",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1202,7 +1322,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-B-cramer-2"
   },
   {
-    "id": "C12A-LT-DET-041",
+    "id": "C12A-LT-DET-045",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1227,7 +1347,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-B-singular-k"
   },
   {
-    "id": "C12A-LT-DET-042",
+    "id": "C12A-LT-DET-046",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1252,7 +1372,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-B-singular-k"
   },
   {
-    "id": "C12A-LT-DET-043",
+    "id": "C12A-LT-DET-047",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1278,7 +1398,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-C-cramer-context"
   },
   {
-    "id": "C12A-LT-DET-044",
+    "id": "C12A-LT-DET-048",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1304,7 +1424,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-C-cramer-context"
   },
   {
-    "id": "C12A-LT-DET-045",
+    "id": "C12A-LT-DET-049",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1330,7 +1450,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-C-inverse-2"
   },
   {
-    "id": "C12A-LT-DET-046",
+    "id": "C12A-LT-DET-050",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1356,7 +1476,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-C-inverse-3"
   },
   {
-    "id": "C12A-LT-DET-047",
+    "id": "C12A-LT-DET-051",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1382,7 +1502,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-C-inverse-3"
   },
   {
-    "id": "C12A-LT-DET-048",
+    "id": "C12A-LT-DET-052",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1408,7 +1528,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-C-find-x"
   },
   {
-    "id": "C12A-LT-DET-049",
+    "id": "C12A-LT-DET-053",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1434,7 +1554,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-C-find-x"
   },
   {
-    "id": "C12A-LT-DET-050",
+    "id": "C12A-LT-DET-054",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1460,7 +1580,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-C-find-x"
   },
   {
-    "id": "C12A-LT-DET-051",
+    "id": "C12A-LT-DET-055",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1488,7 +1608,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-D-inverse-method-context"
   },
   {
-    "id": "C12A-LT-DET-052",
+    "id": "C12A-LT-DET-056",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1516,7 +1636,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-D-inverse-method-context"
   },
   {
-    "id": "C12A-LT-DET-053",
+    "id": "C12A-LT-DET-057",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1544,7 +1664,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-D-inverse-method-context"
   },
   {
-    "id": "C12A-LT-DET-054",
+    "id": "C12A-LT-DET-058",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1572,7 +1692,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-D-inverse-method-context"
   },
   {
-    "id": "C12A-LT-DET-055",
+    "id": "C12A-LT-DET-059",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1600,7 +1720,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-D-inverse-method-context"
   },
   {
-    "id": "C12A-LT-DET-056",
+    "id": "C12A-LT-DET-060",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1628,7 +1748,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-D-inverse-method-context"
   },
   {
-    "id": "C12A-LT-DET-057",
+    "id": "C12A-LT-DET-061",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1656,7 +1776,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-D-inverse-method"
   },
   {
-    "id": "C12A-LT-DET-058",
+    "id": "C12A-LT-DET-062",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1684,7 +1804,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-D-inverse-method"
   },
   {
-    "id": "C12A-LT-DET-059",
+    "id": "C12A-LT-DET-063",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1712,7 +1832,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-D-cramer-3"
   },
   {
-    "id": "C12A-LT-DET-060",
+    "id": "C12A-LT-DET-064",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1740,7 +1860,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-D-cramer-3"
   },
   {
-    "id": "C12A-LT-DET-061",
+    "id": "C12A-LT-DET-065",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1768,7 +1888,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-D-cramer-3"
   },
   {
-    "id": "C12A-LT-DET-062",
+    "id": "C12A-LT-DET-066",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1796,7 +1916,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-D-cramer-3"
   },
   {
-    "id": "C12A-LT-DET-063",
+    "id": "C12A-LT-DET-067",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1824,7 +1944,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-D-cramer-3"
   },
   {
-    "id": "C12A-LT-DET-064",
+    "id": "C12A-LT-DET-068",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1852,7 +1972,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-D-cramer-3"
   },
   {
-    "id": "C12A-LT-DET-065",
+    "id": "C12A-LT-DET-069",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1880,7 +2000,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-D-product-kI"
   },
   {
-    "id": "C12A-LT-DET-066",
+    "id": "C12A-LT-DET-070",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1908,7 +2028,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-D-product-kI"
   },
   {
-    "id": "C12A-LT-DET-067",
+    "id": "C12A-LT-DET-071",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1935,7 +2055,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-E-mela"
   },
   {
-    "id": "C12A-LT-DET-068",
+    "id": "C12A-LT-DET-072",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1962,7 +2082,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-E-mela"
   },
   {
-    "id": "C12A-LT-DET-069",
+    "id": "C12A-LT-DET-073",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -1989,7 +2109,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-E-library"
   },
   {
-    "id": "C12A-LT-DET-070",
+    "id": "C12A-LT-DET-074",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -2016,7 +2136,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-E-library"
   },
   {
-    "id": "C12A-LT-DET-071",
+    "id": "C12A-LT-DET-075",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",
@@ -2043,7 +2163,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "DET-E-cooperative"
   },
   {
-    "id": "C12A-LT-DET-072",
+    "id": "C12A-LT-DET-076",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-determinants",

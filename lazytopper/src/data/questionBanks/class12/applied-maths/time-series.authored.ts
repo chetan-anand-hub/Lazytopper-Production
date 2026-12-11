@@ -1006,43 +1006,13 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-time-series",
-    "subtopic": "Components of a time series",
+    "subtopic": "Method of least squares and trend estimation",
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The sharp rise in the sale of firecrackers every Diwali is a seasonal variation. Reason (R) : Seasonal variations recur regularly within a year.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] The Diwali rise comes back every year at the same time, which is exactly what R describes. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2024-25-13",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2024-25-13",
-    "variantFamily": "TS-AR-01"
-  },
-  {
-    "id": "C12A-LT-TS-035",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-time-series",
-    "subtopic": "Components of a time series",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : A flood that destroys a crop in one particular year is a cyclical variation in the crop data. Reason (R) : Cyclical variations are oscillations that last more than a year.",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : If the trend line is Y = 25 − 2X (origin 2022, X in years), the trend value for 2020 is 21. Reason (R) : For years before the origin, X is negative.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1051,28 +1021,58 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] R is true. A one-time flood is an unpredictable event, so it is an irregular variation, not a cyclical one. A is false. Correct option: (D)."
+      "[1 mark] R is true: for 2020, X = −2 and Y = 25 + 4 = 29, not 21. A is false. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2024-25-13",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2024-25-13",
-    "variantFamily": "TS-AR-02"
+    "shapedFrom": "C12A-SQP-2026-27-14",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-14",
+    "variantFamily": "TS-AR-22"
+  },
+  {
+    "id": "C12A-LT-TS-035",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-time-series",
+    "subtopic": "Method of least squares and trend estimation",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : For n = 5, Σy = 60, ΣXy = 20, ΣX² = 10 and ΣX = 0, the trend line is Y = 12 + 2X. Reason (R) : When ΣX = 0, a = ΣXy/ΣX² and b = Σy/n.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true: a = 60/5 = 12, b = 20/10 = 2. R is false: the formulas are the other way round, a = Σy/n and b = ΣXy/ΣX². Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-14",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-14",
+    "variantFamily": "TS-AR-16"
   },
   {
     "id": "C12A-LT-TS-036",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-time-series",
-    "subtopic": "Moving averages",
+    "subtopic": "Method of least squares and trend estimation",
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : A 3-yearly moving average of 10 years' data gives 8 trend values. Reason (R) : A k-yearly moving average (k odd) of n values gives n − k + 1 averages.",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : For yearly data from 2017 to 2022, X = 2(t − 2019.5) gives whole-number values of X. Reason (R) : For an even number of years, the middle falls halfway between two years.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1081,15 +1081,15 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] By R, 10 − 3 + 1 = 8. R explains A. Correct option: (A)."
+      "[1 mark] By R the middle is 2019.5, so t − 2019.5 = ±0.5, ±1.5, ±2.5 and doubling gives ±1, ±3, ±5. R explains A. Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2022-23-17",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2022-23-17",
-    "variantFamily": "TS-AR-03"
+    "shapedFrom": "C12A-SQP-2026-27-14",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-14",
+    "variantFamily": "TS-AR-26"
   },
   {
     "id": "C12A-LT-TS-037",
@@ -1100,39 +1100,9 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For a 4-yearly moving average, the averages must be centred. Reason (R) : The average of an even number of consecutive years falls between two years.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] Because each 4-yearly average sits between two years (R), pairs are averaged again to centre them on years. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2022-23-17",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2022-23-17",
-    "variantFamily": "TS-AR-04"
-  },
-  {
-    "id": "C12A-LT-TS-038",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-time-series",
-    "subtopic": "Method of least squares and trend estimation",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The method of least squares gives a trend value for every year only when the number of years is odd. Reason (R) : The least-squares trend line Y = a + bX can be evaluated at any value of X.",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The 5-yearly moving averages give trend values for the first two years of the data. Reason (R) : Each 5-yearly average is placed against the third year of its group.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1141,45 +1111,75 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] R is true, so a trend value is found for every year whether n is odd or even. A is false. Correct option: (D)."
+      "[1 mark] R is true, so the first average falls against the 3rd year; the first two years get no trend value. A is false. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2026-27-14",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-14",
-    "variantFamily": "TS-AR-05"
+    "shapedFrom": "C12A-SQP-2022-23-17",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2022-23-17",
+    "variantFamily": "TS-AR-25"
   },
   {
-    "id": "C12A-LT-TS-039",
+    "id": "C12A-LT-TS-038",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-time-series",
-    "subtopic": "Method of least squares and trend estimation",
+    "subtopic": "Moving averages",
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : For the years 2018 to 2022 with X = t − 2020, ΣX = 0. Reason (R) : The values of X are symmetric about the origin.",
+    "questionText": "Assertion (A) : The 4-yearly moving totals of 3, 5, 6, 8, 10 are 22 and 29. Reason (R) : A moving total always uses all the values of the series.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] X = −2, −1, 0, 1, 2 are symmetric about 0 (R), so they add up to 0. R explains A. Correct option: (A)."
+      "[1 mark] A is true: 3 + 5 + 6 + 8 = 22, 5 + 6 + 8 + 10 = 29. R is false: a moving total adds a fixed number of consecutive values, not the whole series. Correct option: (C)."
     ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2026-27-14",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-14",
-    "variantFamily": "TS-AR-06"
+    "shapedFrom": "C12A-SQP-2022-23-17",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2022-23-17",
+    "variantFamily": "TS-AR-21"
+  },
+  {
+    "id": "C12A-LT-TS-039",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-time-series",
+    "subtopic": "Moving averages",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The 3-yearly moving averages of 5, 7, 9, 11, 13 are 7, 9, 11 and 13. Reason (R) : Each 3-yearly moving average needs three consecutive values.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true, so five values give only three averages: 7, 9 and 11. A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2022-23-17",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2022-23-17",
+    "variantFamily": "TS-AR-18"
   },
   {
     "id": "C12A-LT-TS-040",
@@ -1192,7 +1192,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : If the trend line is Y = 40 + 3X (origin 2020, X in years), the trend increases by 3 units a year. Reason (R) : In Y = a + bX, b is the change in Y for a unit change in X.",
+    "questionText": "Assertion (A) : The trend values obtained by least squares lie on a straight line. Reason (R) : The method fits Y = a + bX, which is linear in X.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1201,7 +1201,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] By R, Y changes by b = 3 when X increases by 1, i.e. by 1 year. R explains A. Correct option: (A)."
+      "[1 mark] All trend values come from one linear equation (R), so they lie on a straight line. R explains A. Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1209,7 +1209,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2026-27-14",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-14",
-    "variantFamily": "TS-AR-07"
+    "variantFamily": "TS-AR-23"
   },
   {
     "id": "C12A-LT-TS-041",
@@ -1220,9 +1220,39 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : If the trend line is Y = 40 + 3X with X measured in half-years, the trend rises by 3 units a year. Reason (R) : When X is measured in half-years, one year corresponds to a change of 2 in X.",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The method of least squares gives a trend value for every year of the data. Reason (R) : Moving averages lose trend values at the ends of the series.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Both are true, but R is about moving averages and does not explain A. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-14",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-14",
+    "variantFamily": "TS-AR-30"
+  },
+  {
+    "id": "C12A-LT-TS-042",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-time-series",
+    "subtopic": "Components of a time series",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Seasonal variations take place over periods longer than one year. Reason (R) : A seasonal pattern is usually linked to weather, festivals or customs.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1231,18 +1261,18 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] R is true, so a year changes Y by 2 × 3 = 6 units, not 3. A is false. Correct option: (D)."
+      "[1 mark] R is true; such causes repeat every year, so seasonal variations occur within a year, not over longer periods. A is false. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2026-27-14",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-14",
-    "variantFamily": "TS-AR-08"
+    "shapedFrom": "C12A-SQP-2024-25-13",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2024-25-13",
+    "variantFamily": "TS-AR-15"
   },
   {
-    "id": "C12A-LT-TS-042",
+    "id": "C12A-LT-TS-043",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-time-series",
@@ -1252,37 +1282,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : Moving averages smooth out short-term fluctuations in a time series. Reason (R) : Averaging consecutive values cancels part of the ups and downs.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] The highs and lows inside each group offset each other when averaged (R), which smooths the series (A). R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2022-23-17",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2022-23-17",
-    "variantFamily": "TS-AR-09"
-  },
-  {
-    "id": "C12A-LT-TS-043",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-time-series",
-    "subtopic": "Method of least squares and trend estimation",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : When ΣX = 0, the least-squares trend line passes through the point (0, Σy/n). Reason (R) : A trend line describes the long-term movement of a time series.",
+    "questionText": "Assertion (A) : The 3-yearly moving averages of 4, 8, 6, 10, 12 are 6, 8 and 9.33. Reason (R) : Time-series data are recorded at successive points of time.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1291,18 +1291,78 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: at X = 0, Y = a = Σy/n. R is true but does not explain why the line passes through that point. Correct option: (B)."
+      "[1 mark] A is true: 18/3 = 6, 24/3 = 8, 28/3 ≈ 9.33. R is true but does not explain these values. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2026-27-14",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-14",
-    "variantFamily": "TS-AR-10"
+    "shapedFrom": "C12A-SQP-2022-23-17",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2022-23-17",
+    "variantFamily": "TS-AR-17"
   },
   {
     "id": "C12A-LT-TS-044",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-time-series",
+    "subtopic": "Method of least squares and trend estimation",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : If the trend line is Y = 40 + 3X (origin 2020, X in years), the trend increases by 3 units a year. Reason (R) : In Y = a + bX, a is the change in Y for a unit change in X.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true. R is false: b (here 3) is the change in Y per unit of X; a is the trend value at the origin. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-14",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-14",
+    "variantFamily": "TS-AR-07"
+  },
+  {
+    "id": "C12A-LT-TS-045",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-time-series",
+    "subtopic": "Moving averages",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : A 3-yearly moving average of 10 years' data gives 8 trend values. Reason (R) : A k-yearly moving average of n values gives n − k averages.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true: 10 − 3 + 1 = 8. R is false: the number is n − k + 1 (n − k would give 7). Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2022-23-17",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2022-23-17",
+    "variantFamily": "TS-AR-03"
+  },
+  {
+    "id": "C12A-LT-TS-046",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-time-series",
@@ -1330,66 +1390,6 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "shapedFrom": "C12A-SQP-2022-23-17",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2022-23-17",
     "variantFamily": "TS-AR-11"
-  },
-  {
-    "id": "C12A-LT-TS-045",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-time-series",
-    "subtopic": "Moving averages",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For 8 years of data, the 4-yearly centred moving averages are two fewer than the 4-yearly moving totals. Reason (R) : Centring combines each pair of consecutive moving totals into one.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true. 8 years give 5 moving totals and, by R, 4 centred averages: one fewer, not two. A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2022-23-17",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2022-23-17",
-    "variantFamily": "TS-AR-12"
-  },
-  {
-    "id": "C12A-LT-TS-046",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-time-series",
-    "subtopic": "Components of a time series",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The steady fall over decades in the demand for typewriters is a secular trend. Reason (R) : Business cycles usually last more than a year.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] A is true: it is a long-term, one-way movement. R is true but is about cyclical variation; it does not explain A. Correct option: (B)."
-    ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2024-25-13",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2024-25-13",
-    "variantFamily": "TS-AR-13"
   },
   {
     "id": "C12A-LT-TS-047",
@@ -1426,13 +1426,13 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-time-series",
-    "subtopic": "Components of a time series",
+    "subtopic": "Method of least squares and trend estimation",
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : Seasonal variations take place over periods longer than one year. Reason (R) : A seasonal pattern is usually linked to weather, festivals or customs.",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : The least-squares trend line always passes through the first and the last data points. Reason (R) : The least-squares line need not pass through any of the given data points.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1441,18 +1441,48 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] R is true; such causes repeat every year, so seasonal variations occur within a year, not over longer periods. A is false. Correct option: (D)."
+      "[1 mark] R is true; the line is chosen to minimise the squared deviations, not to join the end points. A is false. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2024-25-13",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2024-25-13",
-    "variantFamily": "TS-AR-15"
+    "shapedFrom": "C12A-SQP-2026-27-14",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-14",
+    "variantFamily": "TS-AR-29"
   },
   {
     "id": "C12A-LT-TS-049",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-time-series",
+    "subtopic": "Moving averages",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Moving averages smooth out short-term fluctuations in a time series. Reason (R) : A moving average exaggerates the short-term ups and downs of a series.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true. R is false: averaging consecutive values damps the ups and downs; it does not exaggerate them. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2022-23-17",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2022-23-17",
+    "variantFamily": "TS-AR-09"
+  },
+  {
+    "id": "C12A-LT-TS-050",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-time-series",
@@ -1460,69 +1490,9 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : For n = 5, Σy = 60, ΣXy = 20, ΣX² = 10 and ΣX = 0, the trend line is Y = 12 + 2X. Reason (R) : When ΣX = 0, a = Σy/n and b = ΣXy/ΣX².",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] By R, a = 60/5 = 12 and b = 20/10 = 2. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2026-27-14",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-14",
-    "variantFamily": "TS-AR-16"
-  },
-  {
-    "id": "C12A-LT-TS-050",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-time-series",
-    "subtopic": "Moving averages",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The 3-yearly moving averages of 4, 8, 6, 10, 12 are 6, 8 and 9.33. Reason (R) : Time-series data are recorded at successive points of time.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] A is true: 18/3 = 6, 24/3 = 8, 28/3 ≈ 9.33. R is true but does not explain these values. Correct option: (B)."
-    ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2022-23-17",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2022-23-17",
-    "variantFamily": "TS-AR-17"
-  },
-  {
-    "id": "C12A-LT-TS-051",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-time-series",
-    "subtopic": "Moving averages",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The 3-yearly moving averages of 5, 7, 9, 11, 13 are 7, 9, 11 and 13. Reason (R) : Each 3-yearly moving average needs three consecutive values.",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : The method of least squares gives a trend value for every year only when the number of years is odd. Reason (R) : The least-squares trend line Y = a + bX can be evaluated at any value of X.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1531,18 +1501,18 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] R is true, so five values give only three averages: 7, 9 and 11. A is false. Correct option: (D)."
+      "[1 mark] R is true, so a trend value is found for every year whether n is odd or even. A is false. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2022-23-17",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2022-23-17",
-    "variantFamily": "TS-AR-18"
+    "shapedFrom": "C12A-SQP-2026-27-14",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-14",
+    "variantFamily": "TS-AR-05"
   },
   {
-    "id": "C12A-LT-TS-052",
+    "id": "C12A-LT-TS-051",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-time-series",
@@ -1552,7 +1522,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : A cyclical variation can be seen in yearly data only if the data cover several years. Reason (R) : Yearly figures average out the variations within a year, but not those that last several years.",
+    "questionText": "Assertion (A) : Monthly data can show seasonal variation, but yearly totals cannot. Reason (R) : Seasonal variation repeats within a year, so adding up the months of a year averages it out.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1561,7 +1531,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Cycles last several years, so by R they survive in yearly data, and a record of several years is needed to see one. R explains A. Correct option: (A)."
+      "[1 mark] By R, a yearly total contains every season once, so the seasonal effect disappears from it, while monthly data still show it. R explains A. Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1569,7 +1539,37 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2024-25-13",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2024-25-13",
-    "variantFamily": "TS-AR-19"
+    "variantFamily": "TS-AR-27"
+  },
+  {
+    "id": "C12A-LT-TS-052",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-time-series",
+    "subtopic": "Method of least squares and trend estimation",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The trend value for 2023 from Y = 80 + 1.5X (origin 2019, X in years) is 86. Reason (R) : The secular trend describes the long-term movement of a time series.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] A is true: X = 4 gives Y = 80 + 6 = 86. R is true, but it describes what a trend is; it does not explain the value in A. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-14",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-14",
+    "variantFamily": "TS-AR-28"
   },
   {
     "id": "C12A-LT-TS-053",
@@ -1606,13 +1606,43 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-time-series",
-    "subtopic": "Moving averages",
+    "subtopic": "Components of a time series",
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The 4-yearly moving totals of 3, 5, 6, 8, 10 are 22 and 29. Reason (R) : A moving total is the sum of a fixed number of consecutive values.",
+    "questionText": "Assertion (A) : The sharp rise in the sale of firecrackers every Diwali is a seasonal variation. Reason (R) : Seasonal variations are caused only by unpredictable events.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true: the rise recurs every year at the festival. R is false: unpredictable events cause irregular variations; seasonal variations recur regularly within a year. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2024-25-13",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2024-25-13",
+    "variantFamily": "TS-AR-01"
+  },
+  {
+    "id": "C12A-LT-TS-055",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-time-series",
+    "subtopic": "Components of a time series",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : A cyclical variation can be seen in yearly data only if the data cover several years. Reason (R) : Yearly figures average out the variations within a year, but not those that last several years.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1621,18 +1651,78 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] By R, 3 + 5 + 6 + 8 = 22 and 5 + 6 + 8 + 10 = 29. R explains A. Correct option: (A)."
+      "[1 mark] Cycles last several years, so by R they survive in yearly data, and a record of several years is needed to see one. R explains A. Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2022-23-17",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2022-23-17",
-    "variantFamily": "TS-AR-21"
+    "shapedFrom": "C12A-SQP-2024-25-13",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2024-25-13",
+    "variantFamily": "TS-AR-19"
   },
   {
-    "id": "C12A-LT-TS-055",
+    "id": "C12A-LT-TS-056",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-time-series",
+    "subtopic": "Moving averages",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : For 8 years of data, the 4-yearly centred moving averages are two fewer than the 4-yearly moving totals. Reason (R) : Centring combines each pair of consecutive moving totals into one.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true. 8 years give 5 moving totals and, by R, 4 centred averages: one fewer, not two. A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2022-23-17",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2022-23-17",
+    "variantFamily": "TS-AR-12"
+  },
+  {
+    "id": "C12A-LT-TS-057",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-time-series",
+    "subtopic": "Components of a time series",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : A flood that destroys a crop in one particular year is a cyclical variation in the crop data. Reason (R) : Cyclical variations are oscillations that last more than a year.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true. A one-time flood is an unpredictable event, so it is an irregular variation, not a cyclical one. A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2024-25-13",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2024-25-13",
+    "variantFamily": "TS-AR-02"
+  },
+  {
+    "id": "C12A-LT-TS-058",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-time-series",
@@ -1642,57 +1732,27 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : If the trend line is Y = 25 − 2X (origin 2022, X in years), the trend value for 2020 is 21. Reason (R) : For years before the origin, X is negative.",
+    "questionText": "Assertion (A) : When ΣX = 0, the least-squares trend line passes through the point (0, Σy/n). Reason (R) : A trend line describes the long-term movement of a time series.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] R is true: for 2020, X = −2 and Y = 25 + 4 = 29, not 21. A is false. Correct option: (D)."
+      "[1 mark] A is true: at X = 0, Y = a = Σy/n. R is true but does not explain why the line passes through that point. Correct option: (B)."
     ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2026-27-14",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-14",
-    "variantFamily": "TS-AR-22"
+    "variantFamily": "TS-AR-10"
   },
   {
-    "id": "C12A-LT-TS-056",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-time-series",
-    "subtopic": "Method of least squares and trend estimation",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The trend values obtained by least squares lie on a straight line. Reason (R) : The method fits Y = a + bX, which is linear in X.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] All trend values come from one linear equation (R), so they lie on a straight line. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2026-27-14",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-14",
-    "variantFamily": "TS-AR-23"
-  },
-  {
-    "id": "C12A-LT-TS-057",
+    "id": "C12A-LT-TS-059",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-time-series",
@@ -1722,37 +1782,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "TS-AR-24"
   },
   {
-    "id": "C12A-LT-TS-058",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-time-series",
-    "subtopic": "Moving averages",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The 5-yearly moving averages give trend values for the first two years of the data. Reason (R) : Each 5-yearly average is placed against the third year of its group.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true, so the first average falls against the 3rd year; the first two years get no trend value. A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2022-23-17",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2022-23-17",
-    "variantFamily": "TS-AR-25"
-  },
-  {
-    "id": "C12A-LT-TS-059",
+    "id": "C12A-LT-TS-060",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-time-series",
@@ -1762,54 +1792,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For yearly data from 2017 to 2022, X = 2(t − 2019.5) gives whole-number values of X. Reason (R) : For an even number of years, the middle falls halfway between two years.",
+    "questionText": "Assertion (A) : If the trend line is Y = 40 + 3X with X measured in half-years, the trend rises by 3 units a year. Reason (R) : When X is measured in half-years, one year corresponds to a change of 2 in X.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] By R the middle is 2019.5, so t − 2019.5 = ±0.5, ±1.5, ±2.5 and doubling gives ±1, ±3, ±5. R explains A. Correct option: (A)."
+      "[1 mark] R is true, so a year changes Y by 2 × 3 = 6 units, not 3. A is false. Correct option: (D)."
     ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2026-27-14",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-14",
-    "variantFamily": "TS-AR-26"
-  },
-  {
-    "id": "C12A-LT-TS-060",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-time-series",
-    "subtopic": "Components of a time series",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : Monthly data can show seasonal variation, but yearly totals cannot. Reason (R) : Seasonal variation repeats within a year, so adding up the months of a year averages it out.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] By R, a yearly total contains every season once, so the seasonal effect disappears from it, while monthly data still show it. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2024-25-13",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2024-25-13",
-    "variantFamily": "TS-AR-27"
+    "variantFamily": "TS-AR-08"
   },
   {
     "id": "C12A-LT-TS-061",
@@ -1822,67 +1822,37 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The trend value for 2023 from Y = 80 + 1.5X (origin 2019, X in years) is 86. Reason (R) : Substituting X = 4 in the trend equation gives the trend value for 2023.",
+    "questionText": "Assertion (A) : For the years 2018 to 2022 with X = t − 2020, ΣX = 0. Reason (R) : ΣX = 0 whenever the years are consecutive, whatever year is taken as origin.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] By R, Y = 80 + 1.5 × 4 = 86. R explains A. Correct option: (A)."
+      "[1 mark] A is true: X = −2, …, 2. R is false: ΣX = 0 only when the origin is the middle of the period; with origin 2018, ΣX = 0 + 1 + 2 + 3 + 4 = 10. Correct option: (C)."
     ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2026-27-14",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-14",
-    "variantFamily": "TS-AR-28"
+    "variantFamily": "TS-AR-06"
   },
   {
     "id": "C12A-LT-TS-062",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-time-series",
-    "subtopic": "Method of least squares and trend estimation",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The least-squares trend line always passes through the first and the last data points. Reason (R) : The least-squares line need not pass through any of the given data points.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true; the line is chosen to minimise the squared deviations, not to join the end points. A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2026-27-14",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-14",
-    "variantFamily": "TS-AR-29"
-  },
-  {
-    "id": "C12A-LT-TS-063",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-time-series",
-    "subtopic": "Method of least squares and trend estimation",
+    "subtopic": "Components of a time series",
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The method of least squares gives a trend value for every year of the data. Reason (R) : Moving averages lose trend values at the ends of the series.",
+    "questionText": "Assertion (A) : The steady fall over decades in the demand for typewriters is a secular trend. Reason (R) : Business cycles usually last more than a year.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1891,15 +1861,45 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both are true, but R is about moving averages and does not explain A. Correct option: (B)."
+      "[1 mark] A is true: it is a long-term, one-way movement. R is true but is about cyclical variation; it does not explain A. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2026-27-14",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-14",
-    "variantFamily": "TS-AR-30"
+    "shapedFrom": "C12A-SQP-2024-25-13",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2024-25-13",
+    "variantFamily": "TS-AR-13"
+  },
+  {
+    "id": "C12A-LT-TS-063",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-time-series",
+    "subtopic": "Moving averages",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : For a 4-yearly moving average, the averages must be centred. Reason (R) : The average of an even number of consecutive years falls between two years.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Because each 4-yearly average sits between two years (R), pairs are averaged again to centre them on years. R explains A. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2022-23-17",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2022-23-17",
+    "variantFamily": "TS-AR-04"
   },
   {
     "id": "C12A-LT-TS-064",

@@ -5,8 +5,10 @@
 //   * no letter keys more than round(0.4 · n) of the file's n MCQs (files with n ≥ 8);
 //   * no run longer than 2 (three consecutive MCQs keyed alike);
 //   * no cycle: no stretch of 2p keys that repeats a pattern of period p = 2, 3 or 4 (ABAB, ABCABC, ABCDABCD).
-// Assertion-Reason rows: every Reason is written TRUE (owner rule), so the key is (A), (B) or (D), never (C); the options are the
-// canonical four, in order.
+// Assertion-Reason rows (coordinator ruling, 12 Dec 2026, replacing "every Reason is true"): about a quarter of the Reasons are
+// written FALSE, so students meet all four keys. Per file, over its A-R rows in file order: all four keys occur, (C) keys 15–35%,
+// no letter above 40%, no run longer than 2, no cycle; a row keyed (C) says "R is false" in its solution and no other row does.
+// The options are the canonical four, in order.
 import { describe, expect, it } from "vitest";
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
@@ -47,7 +49,7 @@ const rowsOf = (mod: Record<string, unknown>) =>
 describe("Class 12 Applied Maths (241) authored MCQ key balance", () => {
   const files = Object.entries(FILES).map(([path, mod]) => ({ file: path.replace(/^\.\//, ""), rows: rowsOf(mod) }));
   it("finds the authored files", () => {
-    expect(files.length).toBeGreaterThanOrEqual(5);
+    expect(files.length).toBeGreaterThanOrEqual(6);
     expect(files.every((f) => f.rows.length > 0 && f.rows.every((q) => q.questionProvenance === "authored"))).toBe(true);
   });
   it("per file: no letter above 40%, no run longer than 2, no cycle", () => {
@@ -66,12 +68,21 @@ describe("Class 12 Applied Maths (241) authored MCQ key balance", () => {
     }
     expect(bad, bad.join("\n")).toEqual([]);
   });
-  it("Assertion-Reason rows: canonical options and a key of (A), (B) or (D) — the Reason is always true", () => {
+  it("Assertion-Reason rows: canonical options; per file all four keys, (C) 15–35%, no letter above 40%, no run of 3, no cycle", () => {
     const bad: string[] = [];
-    for (const { rows } of files) for (const q of rows.filter(isAssertionReason)) {
-      if (JSON.stringify(q.options) !== JSON.stringify(AR_OPTIONS)) bad.push(`${q.id}: non-canonical A-R options`);
-      if (keyLetter(q) === "C") bad.push(`${q.id}: keyed (C), i.e. a false Reason`);
-      if (q.isCompetencyBased) bad.push(`${q.id}: an A-R row is never competency-based`);
+    for (const { file, rows } of files) {
+      const ars = rows.filter(isAssertionReason);
+      for (const q of ars) {
+        if (JSON.stringify(q.options) !== JSON.stringify(AR_OPTIONS)) bad.push(`${q.id}: non-canonical A-R options`);
+        if (q.isCompetencyBased) bad.push(`${q.id}: an A-R row is never competency-based`);
+        if ((keyLetter(q) === "C") !== /R is false/.test((q.solutionSteps ?? []).join(" "))) bad.push(`${q.id}: "R is false" must appear exactly when the key is (C)`);
+      }
+      if (!ars.length) continue;
+      const keys = ars.map((q) => keyLetter(q) ?? "?");
+      const c = keys.filter((x) => x === "C").length / keys.length;
+      if (LETTERS.some((L) => !keys.includes(L))) bad.push(`${file}: A-R keys miss a letter (${keys.join("")})`);
+      if (c < 0.15 || c > 0.35) bad.push(`${file}: (C) share ${c.toFixed(2)} outside 0.15–0.35`);
+      bad.push(...keyProblems(keys).map((p) => `${file} A-R: ${p}`));
     }
     expect(bad, bad.join("\n")).toEqual([]);
   });

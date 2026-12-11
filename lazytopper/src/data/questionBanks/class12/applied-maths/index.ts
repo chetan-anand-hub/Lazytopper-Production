@@ -54,6 +54,7 @@ import { C12A_TIME_SERIES_PYQ } from "./time-series.pyq";
 import { C12A_TIME_SERIES_SQP } from "./time-series.sqp";
 import { C12A_DETERMINANTS_AUTHORED } from "./determinants.authored";
 import { C12A_EMI_AUTHORED } from "./emi.authored";
+import { C12A_INFERENTIAL_STATISTICS_AUTHORED } from "./inferential-statistics.authored";
 import { C12A_LINEAR_PROGRAMMING_AUTHORED } from "./linear-programming.authored";
 import { C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED } from "./perpetuity-and-sinking-fund.authored";
 import { C12A_TIME_SERIES_AUTHORED } from "./time-series.authored";
@@ -108,6 +109,7 @@ export const class12AppliedMathsBank: CanonicalQuestion[] = [
   // C12-AMATH-AUTHORED-1: LazyTopper-authored rows (never PYQ-tagged)
   ...C12A_DETERMINANTS_AUTHORED,
   ...C12A_EMI_AUTHORED,
+  ...C12A_INFERENTIAL_STATISTICS_AUTHORED,
   ...C12A_LINEAR_PROGRAMMING_AUTHORED,
   ...C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED,
   ...C12A_TIME_SERIES_AUTHORED,

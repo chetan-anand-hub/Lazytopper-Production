@@ -472,57 +472,27 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The maximum value of Z = 3x + 4y over the feasible region with corner points (0, 0), (6, 0), (4, 3) and (0, 5) is 24, at (4, 3). Reason (R) : If the feasible region is bounded, the maximum value of Z occurs at a corner point.",
+    "questionText": "Assertion (A) : The region 2x + 5y < 10 contains the points of the line 2x + 5y = 10. Reason (R) : A strict inequality does not include its boundary line.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] By R, compare Z at the corners: 0, 18, 24, 20. The maximum is 24 at (4, 3). R explains A. Correct option: (A)."
+      "[1 mark] R is true, so the line 2x + 5y = 10 is drawn dotted and is not part of 2x + 5y < 10. A is false. Correct option: (D)."
     ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
-    "variantFamily": "LPP-AR-01"
+    "variantFamily": "LPP-AR-05"
   },
   {
     "id": "C12A-LT-LPP-017",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : An LPP whose feasible region is empty has no optimal solution. Reason (R) : An optimal solution must be a feasible solution.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] With no feasible solution there is nothing that can be optimal; R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
-    "variantFamily": "LPP-AR-02"
-  },
-  {
-    "id": "C12A-LT-LPP-018",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-linear-programming",
@@ -552,757 +522,37 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "LPP-AR-03"
   },
   {
+    "id": "C12A-LT-LPP-018",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : An LPP whose feasible region is empty has no optimal solution. Reason (R) : Every LPP has at least one optimal solution.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true. R is false: an LPP with an empty feasible region (or an unbounded objective) has no optimal solution. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
+    "variantFamily": "LPP-AR-02"
+  },
+  {
     "id": "C12A-LT-LPP-019",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The point (2, 3) lies in the region 3x + 2y ≥ 12. Reason (R) : The graph of ax + by ≥ c includes the points of the line ax + by = c.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] 3(2) + 2(3) = 12, so (2, 3) is on the boundary line, which belongs to the region by R. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
-    "variantFamily": "LPP-AR-04"
-  },
-  {
-    "id": "C12A-LT-LPP-020",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The region 2x + 5y < 10 contains the points of the line 2x + 5y = 10. Reason (R) : A strict inequality does not include its boundary line.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true, so the line 2x + 5y = 10 is drawn dotted and is not part of 2x + 5y < 10. A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
-    "variantFamily": "LPP-AR-05"
-  },
-  {
-    "id": "C12A-LT-LPP-021",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Formulation of linear programming problems",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : In a diet problem with x kg of food P and y kg of food Q, the conditions x ≥ 0 and y ≥ 0 form part of the LPP. Reason (R) : An amount of food bought or used cannot be negative.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] Quantities of food can only be zero or positive (R), so the non-negativity conditions are part of the model (A). R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-26",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-COMPTT-465-C-26",
-    "variantFamily": "LPP-AR-06"
-  },
-  {
-    "id": "C12A-LT-LPP-022",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : If Z = ax + by has the same maximum value at two corner points of a bounded feasible region, it has that maximum at every point of the segment joining them. Reason (R) : On a segment, a linear function takes values between its values at the two end-points.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] By R, at each point of the segment Z lies between two equal values, so it equals the maximum. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
-    "variantFamily": "LPP-AR-07"
-  },
-  {
-    "id": "C12A-LT-LPP-023",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The feasible region of 2x + 3y ≤ 18, x ≥ 0, y ≥ 0 is bounded. Reason (R) : A feasible region is bounded if it can be enclosed in a circle.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] The region is the triangle with vertices (0, 0), (9, 0), (0, 6), which fits inside a circle; by the definition in R it is bounded. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
-    "variantFamily": "LPP-AR-08"
-  },
-  {
-    "id": "C12A-LT-LPP-024",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The maximum of Z = x + y subject to 3x + y ≤ 12, x + 3y ≤ 12, x ≥ 0, y ≥ 0 is 12, at (0, 12). Reason (R) : The optimal value must be taken at a point that satisfies all the constraints.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true. (0, 12) breaks x + 3y ≤ 12 (36 > 12). The corners are (0, 0), (4, 0), (3, 3), (0, 4), and the maximum is 6 at (3, 3). A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
-    "variantFamily": "LPP-AR-09"
-  },
-  {
-    "id": "C12A-LT-LPP-025",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Formulation of linear programming problems",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The condition 'at most 40 hours of machine time', when an item of type x needs 2 hours and an item of type y needs 4 hours, is written 2x + 4y ≤ 40. Reason (R) : The words 'at most' translate to the symbol ≤.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] Time used is 2x + 4y and, by R, 'at most 40' gives ≤ 40. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-26",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-COMPTT-465-C-26",
-    "variantFamily": "LPP-AR-10"
-  },
-  {
-    "id": "C12A-LT-LPP-026",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The minimum value of Z = 5x + 7y subject to x + y ≥ 4, x ≥ 0, y ≥ 0 is 20, at (4, 0). Reason (R) : For an unbounded region, the smallest corner value is the minimum if the open half-plane where Z is less than it has no point in common with the region.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] Corners (4, 0) and (0, 4) give 20 and 28. The half-plane 5x + 7y < 20 has no point with x + y ≥ 4, x, y ≥ 0, so by R the minimum is 20. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
-    "variantFamily": "LPP-AR-11"
-  },
-  {
-    "id": "C12A-LT-LPP-027",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The corner points of the region x + 3y ≤ 15, x ≤ 6, x ≥ 0, y ≥ 0 are (0, 0), (6, 0), (6, 3) and (0, 5). Reason (R) : Corner points are found by solving the equations of pairs of boundary lines.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] x = 6 with x + 3y = 15 gives (6, 3); the axes give (6, 0) and (0, 5). By R these, with (0, 0), are the corners. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
-    "variantFamily": "LPP-AR-12"
-  },
-  {
-    "id": "C12A-LT-LPP-028",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : Z = 4x + 6y has the same value at (3, 2) and (0, 4). Reason (R) : The feasible region of an LPP is a convex set.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] A is true: 12 + 12 = 24 and 0 + 24 = 24. R is also true, but convexity does not explain why the two values are equal. Correct option: (B)."
-    ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
-    "variantFamily": "LPP-AR-13"
-  },
-  {
-    "id": "C12A-LT-LPP-029",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : In an LPP, the objective function can be maximised only if all its coefficients are positive. Reason (R) : When an optimum exists, a linear objective function attains it at a corner point of the feasible region.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true. A is false: Z = 3x − 2y, for example, has a maximum on any bounded region. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
-    "variantFamily": "LPP-AR-14"
-  },
-  {
-    "id": "C12A-LT-LPP-030",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Formulation of linear programming problems",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : A diet problem minimises cost subject to constraints of the form '≥'. Reason (R) : In a diet problem, the nutrient requirements are minimum amounts that must be met.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] Because each requirement is a minimum (R), the constraints are '≥', and cost is what is minimised. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-26",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-COMPTT-465-C-26",
-    "variantFamily": "LPP-AR-15"
-  },
-  {
-    "id": "C12A-LT-LPP-031",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The constraint x + y ≤ 20 can be removed from {x ≤ 6, y ≤ 8, x + y ≤ 20} without changing the feasible region. Reason (R) : A constraint is redundant if every point satisfying the other constraints also satisfies it.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] Under x ≤ 6, y ≤ 8, x + y is at most 14 < 20, so by R the constraint is redundant and can be removed. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
-    "variantFamily": "LPP-AR-16"
-  },
-  {
-    "id": "C12A-LT-LPP-032",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The feasible region of x + y ≥ 6, 2x + 3y ≤ 6, x ≥ 0, y ≥ 0 is a triangle. Reason (R) : If no point satisfies all the constraints together, the feasible region is empty.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true. In the first quadrant 2x + 3y ≤ 6 forces x + y ≤ 3 < 6, so no point satisfies both: the region is empty, not a triangle. A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
-    "variantFamily": "LPP-AR-17"
-  },
-  {
-    "id": "C12A-LT-LPP-033",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Formulation of linear programming problems",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The objective function of a manufacturing LPP is usually to be maximised. Reason (R) : The corner-point method needs the corner points of the feasible region.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] A is true (profit is maximised). R is true but is about the method of solution; it does not explain A. Correct option: (B)."
-    ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-26",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-COMPTT-465-C-26",
-    "variantFamily": "LPP-AR-18"
-  },
-  {
-    "id": "C12A-LT-LPP-034",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The maximum value of Z = 2x + y over the corner points (0, 0), (5, 0), (4, 3) and (0, 6) is 11. Reason (R) : In a linear programming problem, the constraints are linear inequalities.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] A is true: Z = 0, 10, 11, 6. R is true but does not explain the value found in A. Correct option: (B)."
-    ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
-    "variantFamily": "LPP-AR-19"
-  },
-  {
-    "id": "C12A-LT-LPP-035",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : Z = 3x − y has no minimum value on the region x ≥ 0, y ≥ 2. Reason (R) : On an unbounded feasible region, an objective function may decrease without limit.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] Taking x = 0 and y as large as we like makes Z = −y as small as we like; this is the situation R describes. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
-    "variantFamily": "LPP-AR-20"
-  },
-  {
-    "id": "C12A-LT-LPP-036",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The point (5, 1) is a feasible solution of 2x + 3y ≤ 12, x ≥ 0, y ≥ 0. Reason (R) : A feasible solution must satisfy every constraint, including non-negativity.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true. 2(5) + 3(1) = 13 > 12, so (5, 1) is not feasible. A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
-    "variantFamily": "LPP-AR-21"
-  },
-  {
-    "id": "C12A-LT-LPP-037",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : If the constraint 3x + 2y ≤ 18 of an LPP is replaced by 3x + 2y ≤ 24, the feasible region cannot shrink. Reason (R) : Every point that satisfies 3x + 2y ≤ 18 also satisfies 3x + 2y ≤ 24.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] By R, every old feasible point is still feasible, so the region can only stay the same or grow. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
-    "variantFamily": "LPP-AR-22"
-  },
-  {
-    "id": "C12A-LT-LPP-038",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : For Z = 6x + 4y on the corner points (0, 0), (4, 0), (2, 3) and (0, 4), the maximum 24 occurs at both (4, 0) and (2, 3). Reason (R) : An LPP with an empty feasible region has no solution.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] A is true: Z = 0, 24, 24, 16. R is true but is about empty regions; it does not explain A. Correct option: (B)."
-    ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
-    "variantFamily": "LPP-AR-23"
-  },
-  {
-    "id": "C12A-LT-LPP-039",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : If the feasible region of an LPP is unbounded, the objective function cannot have a minimum value. Reason (R) : For Z = ax + by with a, b > 0, Z is never negative on a region in the first quadrant.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true, and such a Z is bounded below; on an unbounded region it often has a minimum (e.g. Z = x + y on x + y ≥ 4 has minimum 4). A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
-    "variantFamily": "LPP-AR-24"
-  },
-  {
-    "id": "C12A-LT-LPP-040",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The point (3, 4) is a corner point of the region x + 2y ≤ 11, 2x + y ≤ 10, x ≥ 0, y ≥ 0. Reason (R) : Solving x + 2y = 11 and 2x + y = 10 together gives x = 3, y = 4.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] The corner where the two lines meet is their common solution, which R gives as (3, 4). R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
-    "variantFamily": "LPP-AR-25"
-  },
-  {
-    "id": "C12A-LT-LPP-041",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The point (2, 5) lies in the half-plane x − 2y ≤ 0. Reason (R) : The line x − 2y = 0 passes through the origin.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] A is true: 2 − 10 = −8 ≤ 0. R is true, but passing through the origin does not explain why (2, 5) is in the half-plane. Correct option: (B)."
-    ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
-    "variantFamily": "LPP-AR-26"
-  },
-  {
-    "id": "C12A-LT-LPP-042",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For the LPP minimise Z = x + y subject to x + y ≥ 5, x ≥ 0, y ≥ 0, the minimum occurs at only one point. Reason (R) : When the lines Z = k are parallel to an edge on which Z is optimal, every point of that edge is optimal.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true: here Z = x + y is parallel to the edge x + y = 5, so the minimum 5 occurs at every point of the segment from (5, 0) to (0, 5). A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
-    "variantFamily": "LPP-AR-27"
-  },
-  {
-    "id": "C12A-LT-LPP-043",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : An LPP in x and y with 3 constraints besides x ≥ 0, y ≥ 0 can have a feasible region with 5 corner points. Reason (R) : Each corner point of a feasible region lies on at least two boundary lines.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] A is true (e.g. the region with corners (0, 0), (0, 11), (6, 10), (8, 8), (12, 0)). R is true but does not explain why five corners are possible. Correct option: (B)."
-    ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
-    "variantFamily": "LPP-AR-28"
-  },
-  {
-    "id": "C12A-LT-LPP-044",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-linear-programming",
@@ -1332,7 +582,247 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "LPP-AR-29"
   },
   {
-    "id": "C12A-LT-LPP-045",
+    "id": "C12A-LT-LPP-020",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : For the LPP minimise Z = x + y subject to x + y ≥ 5, x ≥ 0, y ≥ 0, the minimum occurs at only one point. Reason (R) : When the lines Z = k are parallel to an edge on which Z is optimal, every point of that edge is optimal.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true: here Z = x + y is parallel to the edge x + y = 5, so the minimum 5 occurs at every point of the segment from (5, 0) to (0, 5). A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
+    "variantFamily": "LPP-AR-27"
+  },
+  {
+    "id": "C12A-LT-LPP-021",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Z = 4x + 6y has the same value at (3, 2) and (0, 4). Reason (R) : The feasible region of an LPP is a convex set.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] A is true: 12 + 12 = 24 and 0 + 24 = 24. R is also true, but convexity does not explain why the two values are equal. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
+    "variantFamily": "LPP-AR-13"
+  },
+  {
+    "id": "C12A-LT-LPP-022",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : If the constraint 3x + 2y ≤ 18 of an LPP is replaced by 3x + 2y ≤ 24, the feasible region cannot shrink. Reason (R) : Every point that satisfies 3x + 2y ≤ 18 also satisfies 3x + 2y ≤ 24.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] By R, every old feasible point is still feasible, so the region can only stay the same or grow. R explains A. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
+    "variantFamily": "LPP-AR-22"
+  },
+  {
+    "id": "C12A-LT-LPP-023",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : For Z = 6x + 4y on the corner points (0, 0), (4, 0), (2, 3) and (0, 4), the maximum 24 occurs at both (4, 0) and (2, 3). Reason (R) : An LPP with an empty feasible region has no solution.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] A is true: Z = 0, 24, 24, 16. R is true but is about empty regions; it does not explain A. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
+    "variantFamily": "LPP-AR-23"
+  },
+  {
+    "id": "C12A-LT-LPP-024",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : The feasible region of x + y ≥ 6, 2x + 3y ≤ 6, x ≥ 0, y ≥ 0 is a triangle. Reason (R) : If no point satisfies all the constraints together, the feasible region is empty.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true. In the first quadrant 2x + 3y ≤ 6 forces x + y ≤ 3 < 6, so no point satisfies both: the region is empty, not a triangle. A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
+    "variantFamily": "LPP-AR-17"
+  },
+  {
+    "id": "C12A-LT-LPP-025",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : The point (2, 3) lies in the region 3x + 2y ≥ 12. Reason (R) : The graph of ax + by ≥ c never includes the points of the line ax + by = c.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true: 6 + 6 = 12 ≥ 12. R is false: '≥' includes the boundary line (drawn solid); only a strict inequality leaves it out. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
+    "variantFamily": "LPP-AR-04"
+  },
+  {
+    "id": "C12A-LT-LPP-026",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Formulation of linear programming problems",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The objective function of a manufacturing LPP is usually to be maximised. Reason (R) : The corner-point method needs the corner points of the feasible region.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] A is true (profit is maximised). R is true but is about the method of solution; it does not explain A. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-26",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-COMPTT-465-C-26",
+    "variantFamily": "LPP-AR-18"
+  },
+  {
+    "id": "C12A-LT-LPP-027",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : The corner points of the region x + 3y ≤ 15, x ≤ 6, x ≥ 0, y ≥ 0 are (0, 0), (6, 0), (6, 3) and (0, 5). Reason (R) : Corner points are found by putting x = 0 and y = 0 in the objective function.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true. R is false: corner points come from solving the equations of pairs of boundary lines; the objective function plays no part in finding them. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
+    "variantFamily": "LPP-AR-12"
+  },
+  {
+    "id": "C12A-LT-LPP-028",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-linear-programming",
@@ -1360,6 +850,516 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
     "variantFamily": "LPP-AR-30"
+  },
+  {
+    "id": "C12A-LT-LPP-029",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Formulation of linear programming problems",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : In a diet problem with x kg of food P and y kg of food Q, the conditions x ≥ 0 and y ≥ 0 form part of the LPP. Reason (R) : An amount of food bought or used cannot be negative.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Quantities of food can only be zero or positive (R), so the non-negativity conditions are part of the model (A). R explains A. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-26",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-COMPTT-465-C-26",
+    "variantFamily": "LPP-AR-06"
+  },
+  {
+    "id": "C12A-LT-LPP-030",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : In an LPP, the objective function can be maximised only if all its coefficients are positive. Reason (R) : When an optimum exists, a linear objective function attains it at a corner point of the feasible region.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true. A is false: Z = 3x − 2y, for example, has a maximum on any bounded region. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
+    "variantFamily": "LPP-AR-14"
+  },
+  {
+    "id": "C12A-LT-LPP-031",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The point (3, 4) is a corner point of the region x + 2y ≤ 11, 2x + y ≤ 10, x ≥ 0, y ≥ 0. Reason (R) : Solving x + 2y = 11 and 2x + y = 10 together gives x = 4, y = 3.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true: 3 + 8 = 11 and 6 + 4 = 10. R is false: (4, 3) gives 4 + 6 = 10 ≠ 11; the common solution is x = 3, y = 4. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
+    "variantFamily": "LPP-AR-25"
+  },
+  {
+    "id": "C12A-LT-LPP-032",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The maximum value of Z = 3x + 4y over the feasible region with corner points (0, 0), (6, 0), (4, 3) and (0, 5) is 24, at (4, 3). Reason (R) : The maximum value of a linear objective function always occurs at the origin.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true: Z = 0, 18, 24, 20 at the corners. R is false: at the origin Z = 0 here, the smallest value; the maximum is at a corner point, which need not be the origin. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
+    "variantFamily": "LPP-AR-01"
+  },
+  {
+    "id": "C12A-LT-LPP-033",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : The minimum value of Z = 5x + 7y subject to x + y ≥ 4, x ≥ 0, y ≥ 0 is 20, at (4, 0). Reason (R) : For an unbounded region, the smallest corner value is the minimum if the open half-plane where Z is less than it has no point in common with the region.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Corners (4, 0) and (0, 4) give 20 and 28. The half-plane 5x + 7y < 20 has no point with x + y ≥ 4, x, y ≥ 0, so by R the minimum is 20. R explains A. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
+    "variantFamily": "LPP-AR-11"
+  },
+  {
+    "id": "C12A-LT-LPP-034",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The point (2, 5) lies in the half-plane x − 2y ≤ 0. Reason (R) : The line x − 2y = 0 passes through the origin.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] A is true: 2 − 10 = −8 ≤ 0. R is true, but passing through the origin does not explain why (2, 5) is in the half-plane. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
+    "variantFamily": "LPP-AR-26"
+  },
+  {
+    "id": "C12A-LT-LPP-035",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The point (5, 1) is a feasible solution of 2x + 3y ≤ 12, x ≥ 0, y ≥ 0. Reason (R) : A feasible solution must satisfy every constraint, including non-negativity.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true. 2(5) + 3(1) = 13 > 12, so (5, 1) is not feasible. A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
+    "variantFamily": "LPP-AR-21"
+  },
+  {
+    "id": "C12A-LT-LPP-036",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Formulation of linear programming problems",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : A diet problem minimises cost subject to constraints of the form '≥'. Reason (R) : In a diet problem, the nutrient requirements are minimum amounts that must be met.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Because each requirement is a minimum (R), the constraints are '≥', and cost is what is minimised. R explains A. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-26",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-COMPTT-465-C-26",
+    "variantFamily": "LPP-AR-15"
+  },
+  {
+    "id": "C12A-LT-LPP-037",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : The constraint x + y ≤ 20 can be removed from {x ≤ 6, y ≤ 8, x + y ≤ 20} without changing the feasible region. Reason (R) : Removing a redundant constraint always changes the feasible region.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true: x + y ≤ 14 < 20 on the rectangle. R is false: a redundant constraint is one whose removal does NOT change the region. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
+    "variantFamily": "LPP-AR-16"
+  },
+  {
+    "id": "C12A-LT-LPP-038",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Formulation of linear programming problems",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The condition 'at most 40 hours of machine time', when an item of type x needs 2 hours and an item of type y needs 4 hours, is written 2x + 4y ≤ 40. Reason (R) : The words 'at most' translate to the symbol ≤.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Time used is 2x + 4y and, by R, 'at most 40' gives ≤ 40. R explains A. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-26",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-COMPTT-465-C-26",
+    "variantFamily": "LPP-AR-10"
+  },
+  {
+    "id": "C12A-LT-LPP-039",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : Z = 3x − y has no minimum value on the region x ≥ 0, y ≥ 2. Reason (R) : On an unbounded feasible region, an objective function may decrease without limit.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Taking x = 0 and y as large as we like makes Z = −y as small as we like; this is the situation R describes. R explains A. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
+    "variantFamily": "LPP-AR-20"
+  },
+  {
+    "id": "C12A-LT-LPP-040",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : Z = 3x + 2y is maximum at both corners (8, 6) and (12, 0) of a bounded feasible region; so Z is also maximum at (10, 3). Reason (R) : A linear objective function can take its maximum value at only one point of a feasible region.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true: Z(8, 6) = Z(12, 0) = 36 and (10, 3), the midpoint of the edge joining them, also gives 30 + 6 = 36. R is false: when Z = k is parallel to an edge, Z is maximum at every point of that edge. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
+    "variantFamily": "LPP-AR-07"
+  },
+  {
+    "id": "C12A-LT-LPP-041",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The maximum value of Z = 2x + y over the corner points (0, 0), (5, 0), (4, 3) and (0, 6) is 11. Reason (R) : In a linear programming problem, the constraints are linear inequalities.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] A is true: Z = 0, 10, 11, 6. R is true but does not explain the value found in A. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
+    "variantFamily": "LPP-AR-19"
+  },
+  {
+    "id": "C12A-LT-LPP-042",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : An LPP in x and y with 3 constraints besides x ≥ 0, y ≥ 0 can have a feasible region with 5 corner points. Reason (R) : Each corner point of a feasible region lies on at least two boundary lines.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] A is true (e.g. the region with corners (0, 0), (0, 11), (6, 10), (8, 8), (12, 0)). R is true but does not explain why five corners are possible. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
+    "variantFamily": "LPP-AR-28"
+  },
+  {
+    "id": "C12A-LT-LPP-043",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : The maximum of Z = x + y subject to 3x + y ≤ 12, x + 3y ≤ 12, x ≥ 0, y ≥ 0 is 12, at (0, 12). Reason (R) : The optimal value must be taken at a point that satisfies all the constraints.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true. (0, 12) breaks x + 3y ≤ 12 (36 > 12). The corners are (0, 0), (4, 0), (3, 3), (0, 4), and the maximum is 6 at (3, 3). A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
+    "variantFamily": "LPP-AR-09"
+  },
+  {
+    "id": "C12A-LT-LPP-044",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : If the feasible region of an LPP is unbounded, the objective function cannot have a minimum value. Reason (R) : For Z = ax + by with a, b > 0, Z is never negative on a region in the first quadrant.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true, and such a Z is bounded below; on an unbounded region it often has a minimum (e.g. Z = x + y on x + y ≥ 4 has minimum 4). A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
+    "variantFamily": "LPP-AR-24"
+  },
+  {
+    "id": "C12A-LT-LPP-045",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The feasible region of 2x + 3y ≤ 18, x ≥ 0, y ≥ 0 is bounded. Reason (R) : A feasible region is bounded if it can be enclosed in a circle.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] The region is the triangle with vertices (0, 0), (9, 0), (0, 6), which fits inside a circle; by the definition in R it is bounded. R explains A. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
+    "variantFamily": "LPP-AR-08"
   },
   {
     "id": "C12A-LT-LPP-046",
