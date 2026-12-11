@@ -316,16 +316,16 @@ export const C12_MATHS_PROBABILITY_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "In a quiz app, 70% of the players clear round 1. Of the players who clear round 1, 40% also clear round 2. What is the probability that a player chosen at random clears both rounds?",
     "options": [
-      "0.4",
       "0.28",
-      "0.42",
-      "0.3"
+      "0.3",
+      "0.4",
+      "0.42"
     ],
     "answer": "0.28",
     "solutionSteps": [
-      "[1 mark] P(clears both) = P(clears round 1) × P(clears round 2 | cleared round 1) = 0.7 × 0.4 = 0.28. Option (C), 0.42 = 0.7 × 0.6, is the probability of clearing round 1 but not round 2. Correct option: (B)."
+      "[1 mark] P(clears both) = P(clears round 1) × P(clears round 2 | cleared round 1) = 0.7 × 0.4 = 0.28. Option (D), 0.42 = 0.7 × 0.6, is the probability of clearing round 1 but not round 2. Correct option: (A)."
     ],
-    "finalAnswer": "(B) 0.28",
+    "finalAnswer": "(A) 0.28",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -345,16 +345,16 @@ export const C12_MATHS_PROBABILITY_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "In a survey of 200 students of a school, 120 like cricket, and 45 of these 120 also like chess. A student chosen at random from the 200 is found to like cricket. The probability that the student also likes chess is",
     "options": [
-      "9/40",
-      "3/5",
       "5/8",
-      "3/8"
+      "3/8",
+      "9/40",
+      "3/5"
     ],
     "answer": "3/8",
     "solutionSteps": [
-      "[1 mark] Given that the student likes cricket, the sample space shrinks to the 120 cricket fans, of whom 45 like chess: 45/120 = 3/8. Option (A) is P(cricket and chess) = 45/200, and option (C) is P(not chess | cricket) = 75/120. Correct option: (D)."
+      "[1 mark] Given that the student likes cricket, the sample space shrinks to the 120 cricket fans, of whom 45 like chess: 45/120 = 3/8. Option (C) is P(cricket and chess) = 45/200, and option (A) is P(not chess | cricket) = 75/120. Correct option: (B)."
     ],
-    "finalAnswer": "(D) 3/8",
+    "finalAnswer": "(B) 3/8",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -374,16 +374,16 @@ export const C12_MATHS_PROBABILITY_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "On a day, the probability of rain is 0.3. A school bus is late with probability 0.6 on a rainy day and 0.1 on a day without rain. The probability that the bus is late on that day is",
     "options": [
-      "0.25",
-      "0.18",
       "0.7",
-      "0.21"
+      "0.18",
+      "0.21",
+      "0.25"
     ],
     "answer": "0.25",
     "solutionSteps": [
-      "[1 mark] By the theorem of total probability, P(late) = (0.3)(0.6) + (0.7)(0.1) = 0.18 + 0.07 = 0.25. Correct option: (A)."
+      "[1 mark] By the theorem of total probability, P(late) = (0.3)(0.6) + (0.7)(0.1) = 0.18 + 0.07 = 0.25. Correct option: (D)."
     ],
-    "finalAnswer": "(A) 0.25",
+    "finalAnswer": "(D) 0.25",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -404,15 +404,15 @@ export const C12_MATHS_PROBABILITY_AUTHORED3: CanonicalQuestion[] = [
     "questionText": "A bank app sends a two-digit one-time password in which each digit is chosen at random from 0 to 9, independently of the other. The probability that both digits are even is",
     "options": [
       "1/2",
-      "1/5",
       "1/4",
+      "1/5",
       "4/25"
     ],
     "answer": "1/4",
     "solutionSteps": [
-      "[1 mark] Five of the ten digits (0, 2, 4, 6, 8) are even, so each digit is even with probability 1/2; by independence, P(both even) = 1/2 × 1/2 = 1/4. Correct option: (C)."
+      "[1 mark] Five of the ten digits (0, 2, 4, 6, 8) are even, so each digit is even with probability 1/2; by independence, P(both even) = 1/2 × 1/2 = 1/4. Correct option: (B)."
     ],
-    "finalAnswer": "(C) 1/4",
+    "finalAnswer": "(B) 1/4",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -432,16 +432,16 @@ export const C12_MATHS_PROBABILITY_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "In a town, 5% of the people have a certain condition. A screening test is positive for 90% of the people with the condition and for 8% of the people without it. The probability that a person chosen at random tests positive is",
     "options": [
-      "0.045",
-      "0.121",
       "0.076",
-      "0.98"
+      "0.98",
+      "0.045",
+      "0.121"
     ],
     "answer": "0.121",
     "solutionSteps": [
-      "[1 mark] P(positive) = (0.05)(0.9) + (0.95)(0.08) = 0.045 + 0.076 = 0.121. Correct option: (B)."
+      "[1 mark] P(positive) = (0.05)(0.9) + (0.95)(0.08) = 0.045 + 0.076 = 0.121. Correct option: (D)."
     ],
-    "finalAnswer": "(B) 0.121",
+    "finalAnswer": "(D) 0.121",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -461,16 +461,16 @@ export const C12_MATHS_PROBABILITY_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "During a fever season, 2% of the patients visiting a clinic have dengue. A rapid test is positive for 95% of the patients who have dengue and for 10% of those who do not. A patient's test is positive. The probability that the patient has dengue is",
     "options": [
-      "19/20",
-      "98/117",
       "1/50",
-      "19/117"
+      "98/117",
+      "19/117",
+      "19/20"
     ],
     "answer": "19/117",
     "solutionSteps": [
-      "[1 mark] P(positive) = (0.02)(0.95) + (0.98)(0.1) = 0.019 + 0.098 = 0.117, so by Bayes' theorem P(dengue | positive) = 0.019/0.117 = 19/117. Correct option: (D)."
+      "[1 mark] P(positive) = (0.02)(0.95) + (0.98)(0.1) = 0.019 + 0.098 = 0.117, so by Bayes' theorem P(dengue | positive) = 0.019/0.117 = 19/117. Correct option: (C)."
     ],
-    "finalAnswer": "(D) 19/117",
+    "finalAnswer": "(C) 19/117",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -490,16 +490,16 @@ export const C12_MATHS_PROBABILITY_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "Of the e-mails reaching an inbox, 30% are spam. A filter flags 90% of the spam e-mails and also flags 5% of the genuine e-mails. An e-mail is flagged. The probability that it is spam is",
     "options": [
-      "54/61",
       "9/10",
-      "27/100",
-      "7/61"
+      "7/61",
+      "54/61",
+      "27/100"
     ],
     "answer": "54/61",
     "solutionSteps": [
-      "[1 mark] P(flagged) = (0.3)(0.9) + (0.7)(0.05) = 0.27 + 0.035 = 0.305, so P(spam | flagged) = 0.27/0.305 = 54/61. Correct option: (A)."
+      "[1 mark] P(flagged) = (0.3)(0.9) + (0.7)(0.05) = 0.27 + 0.035 = 0.305, so P(spam | flagged) = 0.27/0.305 = 54/61. Correct option: (C)."
     ],
-    "finalAnswer": "(A) 54/61",
+    "finalAnswer": "(C) 54/61",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -519,16 +519,16 @@ export const C12_MATHS_PROBABILITY_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "In a penalty shoot-out, two players take one penalty each. They score with probabilities 0.8 and 0.7 respectively, independently of each other. The probability that exactly one of the two penalties is scored is",
     "options": [
-      "0.56",
-      "0.06",
       "0.38",
-      "0.94"
+      "0.94",
+      "0.56",
+      "0.06"
     ],
     "answer": "0.38",
     "solutionSteps": [
-      "[1 mark] P(exactly one) = (0.8)(0.3) + (0.2)(0.7) = 0.24 + 0.14 = 0.38. Correct option: (C)."
+      "[1 mark] P(exactly one) = (0.8)(0.3) + (0.2)(0.7) = 0.24 + 0.14 = 0.38. Correct option: (A)."
     ],
-    "finalAnswer": "(C) 0.38",
+    "finalAnswer": "(A) 0.38",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -549,15 +549,15 @@ export const C12_MATHS_PROBABILITY_AUTHORED3: CanonicalQuestion[] = [
     "questionText": "A survey of 150 commuters records their mode of travel and whether they reached late on a given day: by bus, 20 late and 40 on time; by metro, 9 late and 81 on time. A commuter chosen at random travelled by bus. The probability that this commuter reached late is",
     "options": [
       "2/15",
-      "1/3",
+      "29/150",
       "20/29",
-      "29/150"
+      "1/3"
     ],
     "answer": "1/3",
     "solutionSteps": [
-      "[1 mark] Given that the commuter travelled by bus, the sample space is the 60 bus commuters, of whom 20 were late: 20/60 = 1/3. Option (C) is P(bus | late). Correct option: (B)."
+      "[1 mark] Given that the commuter travelled by bus, the sample space is the 60 bus commuters, of whom 20 were late: 20/60 = 1/3. Option (C) is P(bus | late). Correct option: (D)."
     ],
-    "finalAnswer": "(B) 1/3",
+    "finalAnswer": "(D) 1/3",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -577,16 +577,16 @@ export const C12_MATHS_PROBABILITY_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "In a lucky draw, 3 of the 10 tickets in a box carry prizes. Two tickets are drawn one after the other without replacement. The probability that both tickets drawn carry prizes is",
     "options": [
-      "9/100",
-      "3/10",
       "2/9",
-      "1/15"
+      "3/10",
+      "1/15",
+      "9/100"
     ],
     "answer": "1/15",
     "solutionSteps": [
-      "[1 mark] By the multiplication theorem, P(both win) = (3/10)(2/9) = 6/90 = 1/15. Option (A) treats the draws as made with replacement. Correct option: (D)."
+      "[1 mark] By the multiplication theorem, P(both win) = (3/10)(2/9) = 6/90 = 1/15. Option (D) treats the draws as made with replacement. Correct option: (C)."
     ],
-    "finalAnswer": "(D) 1/15",
+    "finalAnswer": "(C) 1/15",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -607,13 +607,13 @@ export const C12_MATHS_PROBABILITY_AUTHORED3: CanonicalQuestion[] = [
     "questionText": "A smart lock opens only if both of its two sensors work. The sensors work independently with probabilities 0.95 and 0.9. The probability that the lock opens is",
     "options": [
       "0.855",
-      "0.995",
       "0.925",
+      "0.995",
       "0.145"
     ],
     "answer": "0.855",
     "solutionSteps": [
-      "[1 mark] Both sensors must work: P = 0.95 × 0.9 = 0.855. Option (B) is the probability that at least one works. Correct option: (A)."
+      "[1 mark] Both sensors must work: P = 0.95 × 0.9 = 0.855. Option (C) is the probability that at least one works. Correct option: (A)."
     ],
     "finalAnswer": "(A) 0.855",
     "isCompetencyBased": true,
@@ -635,16 +635,16 @@ export const C12_MATHS_PROBABILITY_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "A lift has two alarm systems that work independently. The first works with probability 0.9. The probability that at least one of the two works is 0.98. The probability that the second system works is",
     "options": [
-      "0.88",
       "0.2",
-      "0.8",
-      "0.98"
+      "0.88",
+      "0.98",
+      "0.8"
     ],
     "answer": "0.8",
     "solutionSteps": [
-      "[1 mark] P(at least one works) = 1 − P(both fail) = 1 − (0.1)(1 − p) = 0.98, so (0.1)(1 − p) = 0.02, 1 − p = 0.2 and p = 0.8. Correct option: (C)."
+      "[1 mark] P(at least one works) = 1 − P(both fail) = 1 − (0.1)(1 − p) = 0.98, so (0.1)(1 − p) = 0.02, 1 − p = 0.2 and p = 0.8. Correct option: (D)."
     ],
-    "finalAnswer": "(C) 0.8",
+    "finalAnswer": "(D) 0.8",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",

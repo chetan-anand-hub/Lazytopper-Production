@@ -400,10 +400,10 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "If the matrix \\(\\begin{bmatrix} 0 & a & 3 \\\\ 2 & 0 & b \\\\ c & -4 & 0 \\end{bmatrix}\\) is skew-symmetric, then a + b + c is",
     "options": [
-      "1",
-      "−1",
       "3",
-      "−9"
+      "−1",
+      "−9",
+      "1"
     ],
     "answer": "−1",
     "solutionSteps": [
@@ -429,16 +429,16 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "P is a symmetric matrix and Q is a skew-symmetric matrix of the same order. Which of the following statements is FALSE?",
     "options": [
+      "PQ − QP is skew-symmetric",
       "(PQ)′ = −QP",
-      "Q² is symmetric",
       "P² is symmetric",
-      "PQ − QP is skew-symmetric"
+      "Q² is symmetric"
     ],
     "answer": "PQ − QP is skew-symmetric",
     "solutionSteps": [
-      "[1 mark] (PQ)′ = Q′P′ = −QP, so option (A) is true. (Q²)′ = (Q′)² = (−Q)² = Q², so option (B) is true. (PQ − QP)′ = Q′P′ − P′Q′ = −QP + PQ = PQ − QP, so PQ − QP is symmetric, not skew-symmetric: option (D) is false. (P²)′ = (P′)² = P², so option (C) is true. Correct option: (D)."
+      "[1 mark] (PQ)′ = Q′P′ = −QP, so option (B) is true. (Q²)′ = (Q′)² = (−Q)² = Q², so option (D) is true. (PQ − QP)′ = Q′P′ − P′Q′ = −QP + PQ = PQ − QP, so PQ − QP is symmetric, not skew-symmetric: option (A) is false. (P²)′ = (P′)² = P², so option (C) is true. Correct option: (A)."
     ],
-    "finalAnswer": "(D) PQ − QP is skew-symmetric",
+    "finalAnswer": "(A) PQ − QP is skew-symmetric",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -458,16 +458,16 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "The matrix \\(\\begin{bmatrix} 0 & x^{2} & x + 1 \\\\ 6 - 5x & 0 & 2 \\\\ -4 & -2 & 0 \\end{bmatrix}\\) is skew-symmetric for",
     "options": [
-      "x = 3 only",
       "x = 2 only",
+      "no real value of x",
       "x = 2 and x = 3",
-      "no real value of x"
+      "x = 3 only"
     ],
     "answer": "x = 3 only",
     "solutionSteps": [
-      "[1 mark] Skew-symmetry needs x² = −(6 − 5x), i.e. x² − 5x + 6 = 0, so x = 2 or 3; it also needs x + 1 = −(−4) = 4, so x = 3. Only x = 3 satisfies both (x = 2 makes a₁₃ = 3 ≠ 4). Correct option: (A)."
+      "[1 mark] Skew-symmetry needs x² = −(6 − 5x), i.e. x² − 5x + 6 = 0, so x = 2 or 3; it also needs x + 1 = −(−4) = 4, so x = 3. Only x = 3 satisfies both (x = 2 makes a₁₃ = 3 ≠ 4). Correct option: (D)."
     ],
-    "finalAnswer": "(A) x = 3 only",
+    "finalAnswer": "(D) x = 3 only",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",

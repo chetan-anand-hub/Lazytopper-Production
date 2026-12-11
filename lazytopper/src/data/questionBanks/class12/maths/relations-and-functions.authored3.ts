@@ -698,15 +698,15 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "questionText": "Let A = {1, 2, 3, 4} and R = {(1, 3), (2, 4), (3, 1)}. The least number of ordered pairs that must be added to R to make it an equivalence relation is",
     "options": [
       "3",
+      "6",
       "5",
-      "4",
-      "6"
+      "4"
     ],
     "answer": "5",
     "solutionSteps": [
-      "[1 mark] Reflexivity needs (1, 1), (2, 2), (3, 3), (4, 4), and symmetry needs (4, 2). The relation {(1, 1), (2, 2), (3, 3), (4, 4), (1, 3), (3, 1), (2, 4), (4, 2)} is then also transitive, so 5 pairs are enough and needed. Correct option: (B)."
+      "[1 mark] Reflexivity needs (1, 1), (2, 2), (3, 3), (4, 4), and symmetry needs (4, 2). The relation {(1, 1), (2, 2), (3, 3), (4, 4), (1, 3), (3, 1), (2, 4), (4, 2)} is then also transitive, so 5 pairs are enough and needed. Correct option: (C)."
     ],
-    "finalAnswer": "(B) 5",
+    "finalAnswer": "(C) 5",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -726,16 +726,16 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "bloomSkill": "Applying",
     "questionText": "On the set {1, 2, 3, 4}, a relation S contains the pairs (1, 1), (2, 2), (3, 3), (4, 4), (1, 4), (4, 1) and (2, 3), and no others. How many ordered pairs, at the least, must be added to S so that it becomes an equivalence relation?",
     "options": [
+      "1",
       "0",
-      "2",
       "3",
-      "1"
+      "2"
     ],
     "answer": "1",
     "solutionSteps": [
-      "[1 mark] S is reflexive; symmetry needs only (3, 2). The relation S ∪ {(3, 2)} is also transitive, because (1, 4), (4, 1) and (2, 3), (3, 2) lead only to pairs (a, a) that are already present. So one pair is enough and needed. Correct option: (D)."
+      "[1 mark] S is reflexive; symmetry needs only (3, 2). The relation S ∪ {(3, 2)} is also transitive, because (1, 4), (4, 1) and (2, 3), (3, 2) lead only to pairs (a, a) that are already present. So one pair is enough and needed. Correct option: (A)."
     ],
-    "finalAnswer": "(D) 1",
+    "finalAnswer": "(A) 1",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -813,16 +813,16 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "bloomSkill": "Applying",
     "questionText": "The number of one-one functions from the set {a, b, c} to the set {1, 2, 3, 4, 5} is",
     "options": [
-      "60",
-      "125",
+      "243",
       "10",
-      "243"
+      "125",
+      "60"
     ],
     "answer": "60",
     "solutionSteps": [
-      "[1 mark] a has 5 choices of image, then b has 4 and c has 3: 5 × 4 × 3 = 60. Correct option: (A)."
+      "[1 mark] a has 5 choices of image, then b has 4 and c has 3: 5 × 4 × 3 = 60. Correct option: (D)."
     ],
-    "finalAnswer": "(A) 60",
+    "finalAnswer": "(D) 60",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -842,8 +842,8 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "bloomSkill": "Applying",
     "questionText": "The number of symmetric relations on the set {p, q} is",
     "options": [
-      "4",
       "16",
+      "4",
       "8",
       "2"
     ],
@@ -871,16 +871,16 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "bloomSkill": "Applying",
     "questionText": "A hostel has 20 rooms. Every room is occupied, and each room has exactly two students, so the hostel has 40 students. The rule that sends each student to his or her room, as a function from the set of 40 students to the set of 20 rooms, is",
     "options": [
-      "one-one and onto",
       "onto but not one-one",
       "one-one but not onto",
+      "one-one and onto",
       "neither one-one nor onto"
     ],
     "answer": "onto but not one-one",
     "solutionSteps": [
-      "[1 mark] Every room is occupied, so every room is the image of some student: the function is onto. Each room is the image of two different students, so it is not one-one. Correct option: (B)."
+      "[1 mark] Every room is occupied, so every room is the image of some student: the function is onto. Each room is the image of two different students, so it is not one-one. Correct option: (A)."
     ],
-    "finalAnswer": "(B) onto but not one-one",
+    "finalAnswer": "(A) onto but not one-one",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -900,8 +900,8 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "bloomSkill": "Applying",
     "questionText": "The number of functions from the set {1, 2, 3} to the set {x, y} is",
     "options": [
-      "9",
       "6",
+      "9",
       "2",
       "8"
     ],
@@ -929,16 +929,16 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "bloomSkill": "Applying",
     "questionText": "Each student of a class studies exactly two of the elective subjects Music, Art, Dance and Sanskrit. Asha studies Music and Art, Ben studies Art and Dance, and Chirag studies Dance and Sanskrit. On the set of students of the class, the relation S = {(x, y) : x and y study at least one common elective} is",
     "options": [
+      "reflexive and transitive but not symmetric",
       "reflexive and symmetric but not transitive",
       "an equivalence relation",
-      "reflexive and transitive but not symmetric",
       "symmetric and transitive but not reflexive"
     ],
     "answer": "reflexive and symmetric but not transitive",
     "solutionSteps": [
-      "[1 mark] Every student shares both electives with himself or herself, so S is reflexive; sharing an elective does not depend on the order, so S is symmetric. (Asha, Ben) ∈ S through Art and (Ben, Chirag) ∈ S through Dance, but Asha and Chirag share no elective, so S is not transitive. Correct option: (A)."
+      "[1 mark] Every student shares both electives with himself or herself, so S is reflexive; sharing an elective does not depend on the order, so S is symmetric. (Asha, Ben) ∈ S through Art and (Ben, Chirag) ∈ S through Dance, but Asha and Chirag share no elective, so S is not transitive. Correct option: (B)."
     ],
-    "finalAnswer": "(A) reflexive and symmetric but not transitive",
+    "finalAnswer": "(B) reflexive and symmetric but not transitive",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",

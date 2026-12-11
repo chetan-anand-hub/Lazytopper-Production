@@ -178,14 +178,14 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "A stationery shop sells pencils at ₹x each, erasers at ₹y each and sharpeners at ₹z each. Asha pays ₹42 for 6 pencils, 2 erasers and 1 sharpener; Babu pays ₹48 for 3 pencils, 4 erasers and 2 sharpeners; Chitra pays ₹47 for 2 pencils, 3 erasers and 3 sharpeners. If the purchases are written as AX = B with X the column of x, y, z, then A is",
     "options": [
-      "\\(\\begin{bmatrix} 6 & 3 & 2 \\\\ 2 & 4 & 3 \\\\ 1 & 2 & 3 \\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix} 6 & 2 & 1 & 42 \\\\ 3 & 4 & 2 & 48 \\\\ 2 & 3 & 3 & 47 \\end{bmatrix}\\)",
       "\\(\\begin{bmatrix} 6 & 2 & 1 \\\\ 3 & 4 & 2 \\\\ 2 & 3 & 3 \\end{bmatrix}\\)",
       "\\(\\begin{bmatrix} 42 & 48 & 47 \\\\ 6 & 3 & 2 \\\\ 2 & 4 & 3 \\end{bmatrix}\\)",
-      "\\(\\begin{bmatrix} 6 & 2 & 1 & 42 \\\\ 3 & 4 & 2 & 48 \\\\ 2 & 3 & 3 & 47 \\end{bmatrix}\\)"
+      "\\(\\begin{bmatrix} 6 & 3 & 2 \\\\ 2 & 4 & 3 \\\\ 1 & 2 & 3 \\end{bmatrix}\\)"
     ],
     "answer": "\\(\\begin{bmatrix} 6 & 2 & 1 \\\\ 3 & 4 & 2 \\\\ 2 & 3 & 3 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] Each row of A lists one customer's quantities in the order pencils, erasers, sharpeners: (6, 2, 1), (3, 4, 2), (2, 3, 3); the amounts paid form B. Option (A) is the transpose, and options (C), (D) mix B into A. Correct option: (B)."
+      "[1 mark] Each row of A lists one customer's quantities in the order pencils, erasers, sharpeners: (6, 2, 1), (3, 4, 2), (2, 3, 3); the amounts paid form B. Option (D) is the transpose, and options (A), (C) mix B into A. Correct option: (B)."
     ],
     "finalAnswer": "(B) \\(\\begin{bmatrix} 6 & 2 & 1 \\\\ 3 & 4 & 2 \\\\ 2 & 3 & 3 \\end{bmatrix}\\)",
     "isCompetencyBased": true,
@@ -207,16 +207,16 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "Three mobile towers in a district stand at A(2, 1), B(10, 3) and C(4, 9) on a map whose coordinates are in kilometres. Using determinants, the area of the triangular region with the towers at its corners is",
     "options": [
-      "60 km²",
-      "24 km²",
       "15 km²",
-      "30 km²"
+      "24 km²",
+      "30 km²",
+      "60 km²"
     ],
     "answer": "30 km²",
     "solutionSteps": [
-      "[1 mark] Area = ½|2(3 − 9) − 1(10 − 4) + 1(90 − 12)| = ½|−12 − 6 + 78| = ½ × 60 = 30 km². Option (A) omits the ½. Correct option: (D)."
+      "[1 mark] Area = ½|2(3 − 9) − 1(10 − 4) + 1(90 − 12)| = ½|−12 − 6 + 78| = ½ × 60 = 30 km². Option (D) omits the ½. Correct option: (C)."
     ],
-    "finalAnswer": "(D) 30 km²",
+    "finalAnswer": "(C) 30 km²",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -236,16 +236,16 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "In a classroom code game, a two-letter message is written as a column matrix M and sent as KM, where K is a 2 × 2 key matrix; the receiver decodes it using K⁻¹. Which of the following keys can NOT be used?",
     "options": [
+      "\\(\\begin{bmatrix} 1 & 2 \\\\ 2 & 1 \\end{bmatrix}\\)",
       "\\(\\begin{bmatrix} 4 & 6 \\\\ 6 & 9 \\end{bmatrix}\\)",
       "\\(\\begin{bmatrix} 5 & 3 \\\\ 3 & 2 \\end{bmatrix}\\)",
-      "\\(\\begin{bmatrix} 7 & 3 \\\\ 2 & 1 \\end{bmatrix}\\)",
-      "\\(\\begin{bmatrix} 1 & 2 \\\\ 2 & 1 \\end{bmatrix}\\)"
+      "\\(\\begin{bmatrix} 7 & 3 \\\\ 2 & 1 \\end{bmatrix}\\)"
     ],
     "answer": "\\(\\begin{bmatrix} 4 & 6 \\\\ 6 & 9 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] A key can be used only if K⁻¹ exists, i.e. |K| ≠ 0. The determinants are 1, 1, 36 − 36 = 0 and −3, so the key with |K| = 0 is singular and cannot be decoded. Correct option: (A)."
+      "[1 mark] A key can be used only if K⁻¹ exists, i.e. |K| ≠ 0. The determinants are 1, 1, 36 − 36 = 0 and −3, so the key with |K| = 0 is singular and cannot be decoded. Correct option: (B)."
     ],
-    "finalAnswer": "(A) \\(\\begin{bmatrix} 4 & 6 \\\\ 6 & 9 \\end{bmatrix}\\)",
+    "finalAnswer": "(B) \\(\\begin{bmatrix} 4 & 6 \\\\ 6 & 9 \\end{bmatrix}\\)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -265,16 +265,16 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "Three friends buy notebooks (₹x each), pens (₹y each) and files (₹z each) from the same shop: the first buys 1 notebook, 2 pens and 3 files; the second buys 2 notebooks, 4 pens and 6 files; the third buys 3 notebooks, 1 pen and 2 files. They know only what each of them paid. Which statement is correct?",
     "options": [
-      "The coefficient matrix is non-singular, so the three prices are fixed uniquely.",
-      "The prices are fixed uniquely because three friends gave three equations.",
       "The coefficient matrix is singular, so these purchases cannot fix all three prices uniquely.",
+      "The prices are fixed uniquely because three friends gave three equations.",
+      "The coefficient matrix is non-singular, so the three prices are fixed uniquely.",
       "The coefficient matrix is singular, so the prices must all be zero."
     ],
     "answer": "The coefficient matrix is singular, so these purchases cannot fix all three prices uniquely.",
     "solutionSteps": [
-      "[1 mark] The coefficient matrix has rows (1, 2, 3), (2, 4, 6), (3, 1, 2); its determinant is 1(8 − 6) − 2(4 − 18) + 3(2 − 12) = 2 + 28 − 30 = 0. So the matrix is singular and the system has no unique solution: the second friend's purchase is just twice the first's. Correct option: (C)."
+      "[1 mark] The coefficient matrix has rows (1, 2, 3), (2, 4, 6), (3, 1, 2); its determinant is 1(8 − 6) − 2(4 − 18) + 3(2 − 12) = 2 + 28 − 30 = 0. So the matrix is singular and the system has no unique solution: the second friend's purchase is just twice the first's. Correct option: (A)."
     ],
-    "finalAnswer": "(C) The coefficient matrix is singular, so these purchases cannot fix all three prices uniquely.",
+    "finalAnswer": "(A) The coefficient matrix is singular, so these purchases cannot fix all three prices uniquely.",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -323,16 +323,16 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "A student is told that A is a square matrix of order 3 with |A| = 5. The student writes |3A| = 3|A| = 15. The correct value of |3A| is",
     "options": [
-      "15",
       "45",
-      "125",
-      "135"
+      "15",
+      "135",
+      "125"
     ],
     "answer": "135",
     "solutionSteps": [
-      "[1 mark] For a square matrix of order n, |kA| = kⁿ|A|. Here n = 3, so |3A| = 3³ × 5 = 27 × 5 = 135. The student multiplied only one row by 3. Correct option: (D)."
+      "[1 mark] For a square matrix of order n, |kA| = kⁿ|A|. Here n = 3, so |3A| = 3³ × 5 = 27 × 5 = 135. The student multiplied only one row by 3. Correct option: (C)."
     ],
-    "finalAnswer": "(D) 135",
+    "finalAnswer": "(C) 135",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -352,16 +352,16 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "A secret-message app encodes with a key matrix K of order 3 and decodes with K⁻¹ = (1/|K|) adj K. The app's key has |K| = 2. What is the value of |adj K| × |K⁻¹|?",
     "options": [
+      "1/2",
       "2",
       "8",
-      "1",
-      "1/2"
+      "1"
     ],
     "answer": "2",
     "solutionSteps": [
-      "[1 mark] For order 3, |adj K| = |K|² = 4 and |K⁻¹| = 1/|K| = 1/2, so |adj K| × |K⁻¹| = 4 × 1/2 = 2. Correct option: (A)."
+      "[1 mark] For order 3, |adj K| = |K|² = 4 and |K⁻¹| = 1/|K| = 1/2, so |adj K| × |K⁻¹| = 4 × 1/2 = 2. Correct option: (B)."
     ],
-    "finalAnswer": "(A) 2",
+    "finalAnswer": "(B) 2",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -477,16 +477,16 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "Using determinants, the area of the triangle with vertices (−2, 3), (4, 1) and (1, −3) is",
     "options": [
-      "30 sq. units",
+      "17 sq. units",
       "9 sq. units",
-      "15 sq. units",
-      "17 sq. units"
+      "30 sq. units",
+      "15 sq. units"
     ],
     "answer": "15 sq. units",
     "solutionSteps": [
-      "[1 mark] Area = ½|−2(1 + 3) − 3(4 − 1) + 1(−12 − 1)| = ½|−8 − 9 − 13| = ½ × 30 = 15 sq. units. Option (A) omits the ½. Correct option: (C)."
+      "[1 mark] Area = ½|−2(1 + 3) − 3(4 − 1) + 1(−12 − 1)| = ½|−8 − 9 − 13| = ½ × 30 = 15 sq. units. Option (C) omits the ½. Correct option: (D)."
     ],
-    "finalAnswer": "(C) 15 sq. units",
+    "finalAnswer": "(D) 15 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -506,16 +506,16 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "On a district map (coordinates in kilometres), three villages are at (1, 2), (5, 4) and (k, 8). A straight canal is planned to pass through all three villages. Using determinants, the value of k is",
     "options": [
+      "11",
       "−13",
       "13",
-      "11",
       "9"
     ],
     "answer": "13",
     "solutionSteps": [
-      "[1 mark] The villages are collinear when the determinant with rows (1, 2, 1), (5, 4, 1), (k, 8, 1) is 0: 1(4 − 8) − 2(5 − k) + 1(40 − 4k) = 26 − 2k = 0, so k = 13. Correct option: (B)."
+      "[1 mark] The villages are collinear when the determinant with rows (1, 2, 1), (5, 4, 1), (k, 8, 1) is 0: 1(4 − 8) − 2(5 − k) + 1(40 − 4k) = 26 − 2k = 0, so k = 13. Correct option: (C)."
     ],
-    "finalAnswer": "(B) 13",
+    "finalAnswer": "(C) 13",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -613,14 +613,14 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "options": [
       "9",
       "3",
-      "81",
-      "27"
+      "27",
+      "81"
     ],
     "answer": "27",
     "solutionSteps": [
-      "[1 mark] A(adj A) = |A| I = 3I, and for order 3, |3I| = 3³ = 27. Correct option: (D)."
+      "[1 mark] A(adj A) = |A| I = 3I, and for order 3, |3I| = 3³ = 27. Correct option: (C)."
     ],
-    "finalAnswer": "(D) 27",
+    "finalAnswer": "(C) 27",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -640,16 +640,16 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "If A and B are square matrices of order 3 with |A| = −4 and |B| = 6, then |2A⁻¹B| is",
     "options": [
-      "−12",
-      "12",
       "−3",
-      "−48"
+      "12",
+      "−48",
+      "−12"
     ],
     "answer": "−12",
     "solutionSteps": [
-      "[1 mark] |2A⁻¹B| = 2³|A⁻¹||B| = 8 × (1/(−4)) × 6 = −12. Correct option: (A)."
+      "[1 mark] |2A⁻¹B| = 2³|A⁻¹||B| = 8 × (1/(−4)) × 6 = −12. Correct option: (D)."
     ],
-    "finalAnswer": "(A) −12",
+    "finalAnswer": "(D) −12",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -669,16 +669,16 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "If A is a square matrix of order 3 with |A| = −2, then |3 adj A| is",
     "options": [
-      "−54",
       "12",
-      "108",
-      "−108"
+      "−108",
+      "−54",
+      "108"
     ],
     "answer": "108",
     "solutionSteps": [
-      "[1 mark] |adj A| = |A|² = 4, and adj A has order 3, so |3 adj A| = 3³ × 4 = 108. Correct option: (C)."
+      "[1 mark] |adj A| = |A|² = 4, and adj A has order 3, so |3 adj A| = 3³ × 4 = 108. Correct option: (D)."
     ],
-    "finalAnswer": "(C) 108",
+    "finalAnswer": "(D) 108",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -746,16 +746,16 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "A is a square matrix of order 3 with |A| > 0 and |adj A| = 16. Then |adj(2A)| is",
     "options": [
-      "256",
-      "1024",
       "64",
-      "128"
+      "128",
+      "1024",
+      "256"
     ],
     "answer": "1024",
     "solutionSteps": [
-      "[1 mark] For order 3, |adj A| = |A|², so |A|² = 16 and, as |A| > 0, |A| = 4. Then |2A| = 2³ × 4 = 32 and |adj(2A)| = |2A|² = 32² = 1024. Correct option: (B)."
+      "[1 mark] For order 3, |adj A| = |A|², so |A|² = 16 and, as |A| > 0, |A| = 4. Then |2A| = 2³ × 4 = 32 and |adj(2A)| = |2A|² = 32² = 1024. Correct option: (C)."
     ],
-    "finalAnswer": "(B) 1024",
+    "finalAnswer": "(C) 1024",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -775,16 +775,16 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "The minor of the element a₂₃ in \\(\\begin{vmatrix} 2 & -1 & 4 \\\\ 0 & 3 & 5 \\\\ 1 & -2 & 6 \\end{vmatrix}\\) is",
     "options": [
-      "3",
-      "−5",
+      "−3",
       "5",
-      "−3"
+      "3",
+      "−5"
     ],
     "answer": "−3",
     "solutionSteps": [
-      "[1 mark] Delete row 2 and column 3: M₂₃ = \\(\\begin{vmatrix} 2 & -1 \\\\ 1 & -2 \\end{vmatrix}\\) = −4 + 1 = −3. (The cofactor A₂₃ = (−1)⁵(−3) = 3 is option (A).) Correct option: (D)."
+      "[1 mark] Delete row 2 and column 3: M₂₃ = \\(\\begin{vmatrix} 2 & -1 \\\\ 1 & -2 \\end{vmatrix}\\) = −4 + 1 = −3. (The cofactor A₂₃ = (−1)⁵(−3) = 3 is option (C).) Correct option: (A)."
     ],
-    "finalAnswer": "(D) −3",
+    "finalAnswer": "(A) −3",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",

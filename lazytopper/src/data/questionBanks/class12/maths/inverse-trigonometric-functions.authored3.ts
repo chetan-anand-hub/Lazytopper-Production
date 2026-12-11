@@ -763,16 +763,16 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "The value of cot⁻¹(cot(7π/4)) is",
     "options": [
-      "−π/4",
       "3π/4",
       "7π/4",
+      "−π/4",
       "π/4"
     ],
     "answer": "3π/4",
     "solutionSteps": [
-      "[1 mark] 7π/4 is not in (0, π). cot(7π/4) = cot(7π/4 − π) = cot(3π/4), and 3π/4 ∈ (0, π), so the value is 3π/4. Option (A) uses the branch of tan⁻¹, not of cot⁻¹. Correct option: (B)."
+      "[1 mark] 7π/4 is not in (0, π). cot(7π/4) = cot(7π/4 − π) = cot(3π/4), and 3π/4 ∈ (0, π), so the value is 3π/4. Option (C) uses the branch of tan⁻¹, not of cot⁻¹. Correct option: (A)."
     ],
-    "finalAnswer": "(B) 3π/4",
+    "finalAnswer": "(A) 3π/4",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -870,9 +870,9 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "questionText": "The value of cos⁻¹(cos 4), where 4 is in radians, is",
     "options": [
       "2π − 4",
+      "π − 4",
       "4",
-      "4 − π",
-      "π − 4"
+      "4 − π"
     ],
     "answer": "2π − 4",
     "solutionSteps": [
@@ -922,16 +922,16 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "The range of the function f(x) = π − 2 cos⁻¹x, x ∈ [−1, 1], is",
     "options": [
-      "[0, π]",
       "[−π/2, π/2]",
       "[−π, π]",
-      "[π, 3π]"
+      "[π, 3π]",
+      "[0, π]"
     ],
     "answer": "[−π, π]",
     "solutionSteps": [
-      "[1 mark] cos⁻¹x takes every value in [0, π], so 2 cos⁻¹x takes [0, 2π] and π − 2 cos⁻¹x takes [π − 2π, π − 0] = [−π, π]. Correct option: (C)."
+      "[1 mark] cos⁻¹x takes every value in [0, π], so 2 cos⁻¹x takes [0, 2π] and π − 2 cos⁻¹x takes [π − 2π, π − 0] = [−π, π]. Correct option: (B)."
     ],
-    "finalAnswer": "(C) [−π, π]",
+    "finalAnswer": "(B) [−π, π]",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -951,16 +951,16 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "The range of the function f(x) = 2 tan⁻¹x, x ∈ \\(\\mathbf{R}\\), is",
     "options": [
-      "[−π, π]",
-      "(−π, π)",
+      "(0, π)",
       "(−π/2, π/2)",
-      "(0, π)"
+      "[−π, π]",
+      "(−π, π)"
     ],
     "answer": "(−π, π)",
     "solutionSteps": [
-      "[1 mark] tan⁻¹x takes every value in the open interval (−π/2, π/2) and never the end points, so 2 tan⁻¹x takes (−π, π). Option (A) wrongly includes ±π. Correct option: (B)."
+      "[1 mark] tan⁻¹x takes every value in the open interval (−π/2, π/2) and never the end points, so 2 tan⁻¹x takes (−π, π). Option (C) wrongly includes ±π. Correct option: (D)."
     ],
-    "finalAnswer": "(B) (−π, π)",
+    "finalAnswer": "(D) (−π, π)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",

@@ -203,16 +203,16 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "[Figure: first quadrant; the line L₁ through (6, 0) and (0, 6) and the line L₂ through (8, 0) and (0, 2) are drawn; the shaded region lies in the first quadrant on the origin side of L₁ and on the side of L₂ away from the origin.] The shaded region in the figure is the set of points satisfying",
     "options": [
-      "x + y ≥ 6, x + 4y ≤ 8, x ≥ 0, y ≥ 0",
       "x + y ≤ 6, x + 4y ≥ 8, x ≥ 0, y ≥ 0",
       "x + y ≤ 6, x + 4y ≤ 8, x ≥ 0, y ≥ 0",
-      "x + y ≥ 6, x + 4y ≥ 8, x ≥ 0, y ≥ 0"
+      "x + y ≥ 6, x + 4y ≥ 8, x ≥ 0, y ≥ 0",
+      "x + y ≥ 6, x + 4y ≤ 8, x ≥ 0, y ≥ 0"
     ],
     "answer": "x + y ≤ 6, x + 4y ≥ 8, x ≥ 0, y ≥ 0",
     "solutionSteps": [
-      "[1 mark] L₁ is x + y = 6 and L₂ is x + 4y = 8. The origin gives 0 < 6 and 0 < 8, so the origin side of L₁ is x + y ≤ 6 and the side of L₂ away from the origin is x + 4y ≥ 8. Correct option: (B)."
+      "[1 mark] L₁ is x + y = 6 and L₂ is x + 4y = 8. The origin gives 0 < 6 and 0 < 8, so the origin side of L₁ is x + y ≤ 6 and the side of L₂ away from the origin is x + 4y ≥ 8. Correct option: (A)."
     ],
-    "finalAnswer": "(B) x + y ≤ 6, x + 4y ≥ 8, x ≥ 0, y ≥ 0",
+    "finalAnswer": "(A) x + y ≤ 6, x + 4y ≥ 8, x ≥ 0, y ≥ 0",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -232,16 +232,16 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "[Figure: first quadrant; the lines x + 3y = 12 (through (12, 0) and (0, 4)) and 2x + y = 14 (through (7, 0) and (0, 14)) are drawn and labelled; the shaded region lies on the origin side of both lines.] The corner points of the shaded region are",
     "options": [
-      "(0, 0), (12, 0), (6, 2), (0, 14)",
-      "(0, 0), (7, 0), (2, 6), (0, 4)",
       "(7, 0), (6, 2), (0, 4)",
-      "(0, 0), (7, 0), (6, 2), (0, 4)"
+      "(0, 0), (7, 0), (6, 2), (0, 4)",
+      "(0, 0), (7, 0), (2, 6), (0, 4)",
+      "(0, 0), (12, 0), (6, 2), (0, 14)"
     ],
     "answer": "(0, 0), (7, 0), (6, 2), (0, 4)",
     "solutionSteps": [
-      "[1 mark] Solving x + 3y = 12 and 2x + y = 14 gives x = 6, y = 2. On the axes the region stops at the nearer intercepts, (7, 0) and (0, 4), and it contains the origin. Correct option: (D)."
+      "[1 mark] Solving x + 3y = 12 and 2x + y = 14 gives x = 6, y = 2. On the axes the region stops at the nearer intercepts, (7, 0) and (0, 4), and it contains the origin. Correct option: (B)."
     ],
-    "finalAnswer": "(D) (0, 0), (7, 0), (6, 2), (0, 4)",
+    "finalAnswer": "(B) (0, 0), (7, 0), (6, 2), (0, 4)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -309,16 +309,16 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "[Figure: the shaded feasible region is the quadrilateral bounded by 2x + y ≤ 14, 2x + 5y ≤ 30, x ≥ 0, y ≥ 0, with corner points O(0, 0), A(7, 0), B(5, 4) and C(0, 6).] For which of the following objective functions is the maximum on this region attained at B only?",
     "options": [
-      "Z = 3x + 4y",
-      "Z = 4x + y",
       "Z = 2x + 5y",
-      "Z = 2x"
+      "Z = 2x",
+      "Z = 4x + y",
+      "Z = 3x + 4y"
     ],
     "answer": "Z = 3x + 4y",
     "solutionSteps": [
-      "[1 mark] At O, A, B, C: 3x + 4y gives 0, 21, 31, 24 (maximum at B only); 4x + y gives 0, 28, 24, 6 (at A); 2x + 5y gives 0, 14, 30, 30 (at B and C, so along BC); 2x gives 0, 14, 10, 0 (at A). Correct option: (A)."
+      "[1 mark] At O, A, B, C: 3x + 4y gives 0, 21, 31, 24 (maximum at B only); 4x + y gives 0, 28, 24, 6 (at A); 2x + 5y gives 0, 14, 30, 30 (at B and C, so along BC); 2x gives 0, 14, 10, 0 (at A). Correct option: (D)."
     ],
-    "finalAnswer": "(A) Z = 3x + 4y",
+    "finalAnswer": "(D) Z = 3x + 4y",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
