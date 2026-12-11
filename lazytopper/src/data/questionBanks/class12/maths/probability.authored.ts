@@ -44,18 +44,18 @@ export const C12_MATHS_PROBABILITY_AUTHORED: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "If P(A) = 0.6, P(B) = 0.5 and P(A ∪ B) = 0.8, then P(A′ | B′) equals",
+    "questionText": "If P(A) = 0.2, P(B) = 0.5 and P(A ∪ B) = 0.6, then P(A′ | B′) equals",
     "options": [
-      "0.2",
-      "0.6",
       "0.4",
-      "0.5"
+      "0.5",
+      "0.8",
+      "0.2"
     ],
-    "answer": "0.4",
+    "answer": "0.8",
     "solutionSteps": [
-      "[1 mark] P(A′ ∩ B′) = 1 − P(A ∪ B) = 0.2 and P(B′) = 0.5, so P(A′ | B′) = 0.2/0.5 = 0.4. (Check: P(A ∩ B) = 0.6 + 0.5 − 0.8 = 0.3 = P(A)P(B), so A′ and B′ are independent and P(A′ | B′) = P(A′) = 0.4.) Correct option: (C)."
+      "[1 mark] P(A′ ∩ B′) = 1 − P(A ∪ B) = 0.4 and P(B′) = 0.5, so P(A′ | B′) = 0.4/0.5 = 0.8. (Check: P(A ∩ B) = 0.2 + 0.5 − 0.6 = 0.1 = P(A)P(B), so A′ and B′ are independent and P(A′ | B′) = P(A′) = 0.8.) Correct option: (C)."
     ],
-    "finalAnswer": "(C) 0.4",
+    "finalAnswer": "(C) 0.8",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2019-65-2-3-11",
@@ -391,14 +391,14 @@ export const C12_MATHS_PROBABILITY_AUTHORED: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In a school, 40% of the students come by school bus, 35% by metro and 25% by bicycle. The probabilities that a student arrives late are 0.05 by bus, 0.02 by metro and 0.08 by bicycle. A student is chosen at random and is found to have arrived late. Find the probability that the student came by bicycle.",
-    "answer": "20/47",
+    "questionText": "In a school, 15% of the students come by school bus, 50% by metro and 35% by bicycle. The probabilities that a student arrives late are 0.06 by bus, 0.02 by metro and 0.04 by bicycle. A student is chosen at random and is found to have arrived late. Find the probability that the student came by bicycle.",
+    "answer": "14/33",
     "solutionSteps": [
-      "[1 mark] P(E₁) = 0.40, P(E₂) = 0.35, P(E₃) = 0.25 for bus, metro, bicycle; P(L | E₁) = 0.05, P(L | E₂) = 0.02, P(L | E₃) = 0.08.",
-      "[1 mark] P(L) = 0.40(0.05) + 0.35(0.02) + 0.25(0.08) = 0.020 + 0.007 + 0.020 = 0.047.",
-      "[1 mark] By Bayes' theorem, P(E₃ | L) = 0.020/0.047 = 20/47."
+      "[1 mark] P(E₁) = 0.15, P(E₂) = 0.50, P(E₃) = 0.35 for bus, metro, bicycle; P(L | E₁) = 0.06, P(L | E₂) = 0.02, P(L | E₃) = 0.04.",
+      "[1 mark] P(L) = 0.15(0.06) + 0.50(0.02) + 0.35(0.04) = 0.009 + 0.010 + 0.014 = 0.033.",
+      "[1 mark] By Bayes' theorem, P(E₃ | L) = 0.014/0.033 = 14/33."
     ],
-    "finalAnswer": "20/47",
+    "finalAnswer": "14/33",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-65-S-1-31",
