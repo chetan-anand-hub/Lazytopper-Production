@@ -56,7 +56,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_BOARD2025C: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2025-65-6-3-35", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
     questionText: "Show that the line passing through the points A(0, −1, −1) and B(4, 5, 1) intersects the line joining points C(3, 9, 4) and D(−4, 4, 4).",
     answer: "The lines intersect",
-    solutionSteps: ["[1 mark] Direction ratios of AB are (4, 6, 2).", "[1 mark] Direction ratios of CD are (−7, −5, 0).", "[2 marks] The lines intersect if |x₂ − x₁, y₂ − y₁, z₂ − z₁; a₁, b₁, c₁; a₂, b₂, c₂| = |[3, 10, 5], [4, 6, 2], [−7, −5, 0]| = 0.", "[1 mark] |[3, 10, 5], [4, 6, 2], [−7, −5, 0]| = 3(0 + 10) − 10(0 + 14) + 5(−20 + 42) = 30 − 140 + 110 = 0, hence the lines intersect."],
+    solutionSteps: ["[1 mark] Direction ratios of AB are (4, 6, 2).", "[1 mark] Direction ratios of CD are (−7, −5, 0).", "[2 marks] The lines intersect if \\(\\begin{vmatrix} x_{2} - x_{1} & y_{2} - y_{1} & z_{2} - z_{1} \\\\ a_{1} & b_{1} & c_{1} \\\\ a_{2} & b_{2} & c_{2} \\end{vmatrix}\\) = \\(\\begin{vmatrix} 3 & 10 & 5 \\\\ 4 & 6 & 2 \\\\ -7 & -5 & 0 \\end{vmatrix}\\) = 0.", "[1 mark] \\(\\begin{vmatrix} 3 & 10 & 5 \\\\ 4 & 6 & 2 \\\\ -7 & -5 & 0 \\end{vmatrix}\\) = 3(0 + 10) − 10(0 + 14) + 5(−20 + 42) = 30 − 140 + 110 = 0, hence the lines intersect."],
     finalAnswer: "The lines intersect",
     isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/6/3",
   },

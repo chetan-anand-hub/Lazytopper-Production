@@ -114,7 +114,7 @@ const topics: Record<string, Class12TopicTrend> = {
     volatile: false,
     summary: "In the current paper pattern, a paper has on average 2.48 × 3-mark SA, 1.71 × 1-mark MCQ, 0.52 × 5-mark LA.",
     subPattern: "3-mk SA + 1-mk MCQ",
-    conceptWeightage: {"Integration by substitution, partial fractions, by parts": 48, "Fundamental Theorem of Calculus (without proof); properties and evaluation of definite integrals": 41, "The listed standard forms (x^2±a^2, sqrt forms, ax^2+bx+c, (px+q)/... , sqrt(a^2±x^2) ...)": 11},
+    conceptWeightage: {"Integration by substitution, partial fractions, by parts": 48, "Fundamental Theorem of Calculus (without proof); properties and evaluation of definite integrals": 41, "The listed standard forms (x² ± a², √ forms, ax² + bx + c, (px + q)/…, √(a² ± x²) …)": 11},
     evidence: {
       avgMarks10y: 9.94,
       perYear: {"2016": 9.77, "2017": 9.23, "2018": 12.97, "2019": 13.92, "2020": 7.67, "2022": 23.66, "2023": 11.07, "2024": 9.73, "2025": 7.98, "2026": 8.61},
@@ -252,7 +252,7 @@ const topics: Record<string, Class12TopicTrend> = {
     volatile: false,
     summary: "In the current paper pattern, a paper has on average 1.33 × 1-mark MCQ, 1.05 × 5-mark LA, 0.24 × 4-mark case study.",
     subPattern: "1-mk MCQ + 5-mk LA",
-    conceptWeightage: {"Consistency of systems; solving 2- or 3-variable systems with unique solution by inverse": 55, "Determinant up to 3x3, minors, cofactors": 28, "Adjoint and inverse": 14, "Area of a triangle using determinants": 3},
+    conceptWeightage: {"Consistency of systems; solving 2- or 3-variable systems with unique solution by inverse": 55, "Determinant up to 3 × 3, minors, cofactors": 28, "Adjoint and inverse": 14, "Area of a triangle using determinants": 3},
     evidence: {
       avgMarks10y: 5.19,
       perYear: {"2016": 8.56, "2017": 4.31, "2018": 3.24, "2019": 3.79, "2020": 5.54, "2022": null, "2023": 5.13, "2024": 6.42, "2025": 5.32, "2026": 4.93},

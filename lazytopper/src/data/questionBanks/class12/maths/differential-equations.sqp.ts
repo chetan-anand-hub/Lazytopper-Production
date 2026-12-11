@@ -59,7 +59,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_SQP: CanonicalQuestion[] = [
     isCompetencyBased: false,
   },
   { id: "C12M-SQP-2024-25-5", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Variables separable; homogeneous first order first degree", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
-    questionText: "The value of 'n' such that the differential equation xⁿ \\(\\frac{dy}{dx}\\) = y(log y − log x + 1) (where x, y ∈ R⁺) is homogeneous, is",
+    questionText: "The value of 'n' such that the differential equation xⁿ \\(\\frac{dy}{dx}\\) = y(log y − log x + 1) (where x, y ∈ \\(\\mathbf{R}^{+}\\)) is homogeneous, is",
     options: ["0", "1", "2", "3"],
     answer: "1",
     solutionSteps: ["[1 mark] \\(\\frac{dy}{dx}\\) = (y/xⁿ)(log(y/x) + 1). This is a homogeneous function of degree 0 in x and y exactly when y/xⁿ has degree 0, i.e. n = 1. Correct option: (B)."],

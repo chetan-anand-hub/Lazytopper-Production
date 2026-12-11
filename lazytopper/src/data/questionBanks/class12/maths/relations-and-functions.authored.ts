@@ -75,7 +75,7 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Which one of the following is a bijection from R to R?",
+    "questionText": "Which one of the following is a bijection from \\(\\mathbf{R}\\) to \\(\\mathbf{R}\\)?",
     "options": [
       "f(x) = \\(e^{x}\\)",
       "f(x) = x³ − x",
@@ -104,7 +104,7 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The function f : R → B defined by f(x) = 2 − 4x − x² is onto if and only if B equals",
+    "questionText": "The function f : \\(\\mathbf{R}\\) → B defined by f(x) = 2 − 4x − x² is onto if and only if B equals",
     "options": [
       "(−∞, 2]",
       "[6, ∞)",
@@ -162,7 +162,7 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "A relation R on Z is defined by a R b if and only if a³ − b³ is divisible by 7. Then R is an equivalence relation with exactly how many distinct equivalence classes?",
+    "questionText": "A relation R on \\(\\mathbf{Z}\\) is defined by a R b if and only if a³ − b³ is divisible by 7. Then R is an equivalence relation with exactly how many distinct equivalence classes?",
     "options": [
       "7",
       "3",
@@ -220,7 +220,7 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The function f : Z → Z defined by f(x) = 2x is one-one, hence it is also onto.\nReason (R): A one-one function from a finite set to itself is always onto.",
+    "questionText": "Assertion (A): The function f : \\(\\mathbf{Z}\\) → \\(\\mathbf{Z}\\) defined by f(x) = 2x is one-one, hence it is also onto.\nReason (R): A one-one function from a finite set to itself is always onto.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -230,7 +230,7 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "finalAnswer": "(d)",
     "solutionSteps": [
-      "[1 mark] f is one-one, but 3 has no pre-image (2x = 3 has no integer solution), so f is not onto and A is false. R is true for finite sets but Z is infinite. Correct option: (d)."
+      "[1 mark] f is one-one, but 3 has no pre-image (2x = 3 has no integer solution), so f is not onto and A is false. R is true for finite sets but \\(\\mathbf{Z}\\) is infinite. Correct option: (d)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -321,11 +321,11 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Let f : R − {−5/2} → R be defined by f(x) = (4x − 3)/(2x + 5). Show that f is one-one but not onto, by finding a real number that is not in its range.",
+    "questionText": "Let f : \\(\\mathbf{R}\\) − {−5/2} → \\(\\mathbf{R}\\) be defined by f(x) = (4x − 3)/(2x + 5). Show that f is one-one but not onto, by finding a real number that is not in its range.",
     "answer": "One-one; 2 has no pre-image",
     "solutionSteps": [
       "[1 mark] f(x₁) = f(x₂) gives (4x₁ − 3)(2x₂ + 5) = (4x₂ − 3)(2x₁ + 5), i.e. 26x₁ − 26x₂ = 0, so x₁ = x₂: f is one-one.",
-      "[1 mark] Try f(x) = 2: 4x − 3 = 4x + 10 gives −3 = 10, impossible. So 2 is not in the range and f is not onto R."
+      "[1 mark] Try f(x) = 2: 4x − 3 = 4x + 10 gives −3 = 10, impossible. So 2 is not in the range and f is not onto \\(\\mathbf{R}\\)."
     ],
     "finalAnswer": "One-one; 2 has no pre-image",
     "isCompetencyBased": false,
@@ -345,7 +345,7 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Let R be the relation on Z defined by a R b if 4 divides (a − b) or 6 divides (a − b). Show that R is reflexive and symmetric but not transitive.",
+    "questionText": "Let R be the relation on \\(\\mathbf{Z}\\) defined by a R b if 4 divides (a − b) or 6 divides (a − b). Show that R is reflexive and symmetric but not transitive.",
     "answer": "Reflexive, symmetric, not transitive",
     "solutionSteps": [
       "[1 mark] Reflexive: a − a = 0 is divisible by 4. Symmetric: if 4 or 6 divides (a − b) it divides (b − a) too.",
@@ -393,10 +393,10 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Let R be the relation on the set R* of non-zero real numbers defined by a R b if a/b is a positive rational number. Prove that R is an equivalence relation. Is √2 related to 2√2? Is √2 related to π?",
+    "questionText": "Let R be the relation on the set \\(\\mathbf{R}^{*}\\) of non-zero real numbers defined by a R b if a/b is a positive rational number. Prove that R is an equivalence relation. Is √2 related to 2√2? Is √2 related to π?",
     "answer": "R is an equivalence relation; √2 R 2√2; √2 is not related to π",
     "solutionSteps": [
-      "[1 mark] Reflexive: a/a = 1 is a positive rational. Symmetric: if a/b = p/q > 0 with p, q ∈ N, then b/a = q/p is a positive rational.",
+      "[1 mark] Reflexive: a/a = 1 is a positive rational. Symmetric: if a/b = p/q > 0 with p, q ∈ \\(\\mathbf{N}\\), then b/a = q/p is a positive rational.",
       "[1 mark] Transitive: a/b = p/q and b/c = r/s positive rationals give a/c = (a/b)(b/c) = pr/qs, a positive rational. So R is an equivalence relation.",
       "[1 mark] √2/(2√2) = 1/2 is a positive rational, so √2 R 2√2. √2/π is irrational (otherwise π = √2 × rational would be an algebraic number), so √2 is not related to π."
     ],
@@ -418,12 +418,12 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "A relation R on Z is defined by a R b if 5 divides (a² − b²). Show that R is an equivalence relation, find the number of distinct equivalence classes, and describe the class of 2.",
+    "questionText": "A relation R on \\(\\mathbf{Z}\\) is defined by a R b if 5 divides (a² − b²). Show that R is an equivalence relation, find the number of distinct equivalence classes, and describe the class of 2.",
     "answer": "3 classes; [2] = {x : x ≡ 2 or 3 (mod 5)}",
     "solutionSteps": [
       "[1 mark] a R b means a² ≡ b² (mod 5). Reflexive, symmetric and transitive follow because congruence mod 5 of the squares is itself reflexive, symmetric and transitive.",
       "[1 mark] Squares leave remainders 0, 1 or 4 (a ≡ 0, ±1, ±2 mod 5), so there are exactly 3 classes: a ≡ 0; a ≡ ±1; a ≡ ±2 (mod 5).",
-      "[1 mark] [2] = {x ∈ Z : x² ≡ 4 (mod 5)} = {x : x ≡ 2 or x ≡ 3 (mod 5)}."
+      "[1 mark] [2] = {x ∈ \\(\\mathbf{Z}\\) : x² ≡ 4 (mod 5)} = {x : x ≡ 2 or x ≡ 3 (mod 5)}."
     ],
     "finalAnswer": "3 classes; [2] = {x : x ≡ 2 or 3 (mod 5)}",
     "isCompetencyBased": false,
@@ -443,7 +443,7 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Let R be the relation on N defined by a R b if gcd(a, b) > 1. Examine whether R is reflexive, symmetric and transitive, justifying each answer with a proof or a specific counter-example.",
+    "questionText": "Let R be the relation on \\(\\mathbf{N}\\) defined by a R b if gcd(a, b) > 1. Examine whether R is reflexive, symmetric and transitive, justifying each answer with a proof or a specific counter-example.",
     "answer": "Symmetric only",
     "solutionSteps": [
       "[1 mark] Not reflexive: gcd(1, 1) = 1, so (1, 1) ∉ R.",
@@ -518,12 +518,12 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Prove that f : N × N → N defined by f(m, n) = \\(2^{m-1}\\)(2n − 1) is one-one and onto.",
+    "questionText": "Prove that f : \\(\\mathbf{N}\\) × \\(\\mathbf{N}\\) → \\(\\mathbf{N}\\) defined by f(m, n) = \\(2^{m-1}\\)(2n − 1) is one-one and onto.",
     "answer": "f is one-one and onto",
     "solutionSteps": [
       "[1 mark] One-one: if \\(2^{m-1}\\)(2n − 1) = \\(2^{p-1}\\)(2q − 1), then, since 2n − 1 and 2q − 1 are odd, comparing the exact power of 2 on each side gives m − 1 = p − 1, i.e. m = p.",
       "[1 mark] Cancelling the common power of 2 gives 2n − 1 = 2q − 1, so n = q. Hence (m, n) = (p, q).",
-      "[1 mark] Onto: any k ∈ N can be written k = \\(2^{s}\\)·t with s ≥ 0 and t odd. Take m = s + 1 and n = (t + 1)/2 ∈ N; then f(m, n) = k."
+      "[1 mark] Onto: any k ∈ \\(\\mathbf{N}\\) can be written k = \\(2^{s}\\)·t with s ≥ 0 and t odd. Take m = s + 1 and n = (t + 1)/2 ∈ \\(\\mathbf{N}\\); then f(m, n) = k."
     ],
     "finalAnswer": "f is one-one and onto",
     "isCompetencyBased": false,
@@ -543,7 +543,7 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "On Z, let R₁ = {(a, b) : 3 divides (a − b)} and R₂ = {(a, b) : 5 divides (a − b)}. Show that R₁ ∩ R₂ is an equivalence relation and that R₁ ∪ R₂ is not.",
+    "questionText": "On \\(\\mathbf{Z}\\), let R₁ = {(a, b) : 3 divides (a − b)} and R₂ = {(a, b) : 5 divides (a − b)}. Show that R₁ ∩ R₂ is an equivalence relation and that R₁ ∪ R₂ is not.",
     "answer": "R₁ ∩ R₂ is an equivalence relation; R₁ ∪ R₂ is not transitive",
     "solutionSteps": [
       "[1 mark] (a, b) ∈ R₁ ∩ R₂ means 3 and 5 both divide (a − b), i.e. 15 divides (a − b), since 3 and 5 are coprime.",
@@ -568,7 +568,7 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Let R be the relation on N × N defined by (a, b) R (c, d) if ab(c + d) = cd(a + b). Prove that R is an equivalence relation. Also find every element of the equivalence class of (2, 3).",
+    "questionText": "Let R be the relation on \\(\\mathbf{N}\\) × \\(\\mathbf{N}\\) defined by (a, b) R (c, d) if ab(c + d) = cd(a + b). Prove that R is an equivalence relation. Also find every element of the equivalence class of (2, 3).",
     "answer": "Equivalence relation; class of (2, 3) = {(2, 3), (3, 2)}",
     "solutionSteps": [
       "[1 mark] Dividing by abcd, (a, b) R (c, d) is equivalent to 1/a + 1/b = 1/c + 1/d. Reflexive: 1/a + 1/b = 1/a + 1/b.",
@@ -595,7 +595,7 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Let A = R − {4/3} and B = R − {2/3}. Show that f : A → B defined by f(x) = (2x − 5)/(3x − 4) is one-one and onto, and find the value of x for which f(x) = 1.",
+    "questionText": "Let A = \\(\\mathbf{R}\\) − {4/3} and B = \\(\\mathbf{R}\\) − {2/3}. Show that f : A → B defined by f(x) = (2x − 5)/(3x − 4) is one-one and onto, and find the value of x for which f(x) = 1.",
     "answer": "x = −1",
     "solutionSteps": [
       "[1 mark] One-one: f(x₁) = f(x₂) gives (2x₁ − 5)(3x₂ − 4) = (2x₂ − 5)(3x₁ − 4), which simplifies to 7x₁ − 7x₂ = 0. So x₁ = x₂.",
@@ -622,11 +622,11 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Let f : R → R be defined by f(x) = x² − 6x + 13. (i) Show that f is neither one-one nor onto. (ii) Show that f : [3, ∞) → [4, ∞) is one-one and onto. (iii) Find the value of x in [3, ∞) for which f(x) = 29.",
+    "questionText": "Let f : \\(\\mathbf{R}\\) → \\(\\mathbf{R}\\) be defined by f(x) = x² − 6x + 13. (i) Show that f is neither one-one nor onto. (ii) Show that f : [3, ∞) → [4, ∞) is one-one and onto. (iii) Find the value of x in [3, ∞) for which f(x) = 29.",
     "answer": "(iii) x = 8",
     "solutionSteps": [
       "[1 mark] (i) f(1) = 8 = f(5) with 1 ≠ 5, so f is not one-one.",
-      "[1 mark] f(x) = (x − 3)² + 4 ≥ 4, so no x gives f(x) = 0; the range is [4, ∞) ≠ R and f is not onto.",
+      "[1 mark] f(x) = (x − 3)² + 4 ≥ 4, so no x gives f(x) = 0; the range is [4, ∞) ≠ \\(\\mathbf{R}\\) and f is not onto.",
       "[1 mark] (ii) One-one on [3, ∞): f(x₁) = f(x₂) gives (x₁ − x₂)(x₁ + x₂ − 6) = 0; with x₁, x₂ ≥ 3 the second factor vanishes only when x₁ = x₂ = 3, so x₁ = x₂.",
       "[1 mark] Onto: for y ≥ 4 take x = 3 + √(y − 4) ≥ 3, so f(x) = y.",
       "[1 mark] (iii) (x − 3)² + 4 = 29 gives (x − 3)² = 25, x − 3 = ±5; since x ≥ 3, x = 8."
@@ -676,7 +676,7 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Let W = {0, 1, 2, 3, …}. Show that f : Z → W defined by f(x) = 2x if x ≥ 0 and f(x) = −2x − 1 if x < 0 is one-one and onto, and find the integer x for which f(x) = 2027.",
+    "questionText": "Let W = {0, 1, 2, 3, …}. Show that f : \\(\\mathbf{Z}\\) → W defined by f(x) = 2x if x ≥ 0 and f(x) = −2x − 1 if x < 0 is one-one and onto, and find the integer x for which f(x) = 2027.",
     "answer": "x = −1014",
     "solutionSteps": [
       "[1 mark] One-one, same branch: if x₁, x₂ ≥ 0 and 2x₁ = 2x₂ then x₁ = x₂; if both are negative and −2x₁ − 1 = −2x₂ − 1 then again x₁ = x₂.",

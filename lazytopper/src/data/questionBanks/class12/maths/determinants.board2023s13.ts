@@ -6,7 +6,7 @@
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_DETERMINANTS_BOARD2023S13: CanonicalQuestion[] = [
-  { id: "C12M-PYQ-2023-65-1-2-16", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Determinant up to 3x3, minors, cofactors", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+  { id: "C12M-PYQ-2023-65-1-2-16", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Determinant up to 3 × 3, minors, cofactors", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "If |A⁻¹/2| = 1/(k|A|), where A is a 3 × 3 matrix, then the value of k is :",
     options: ["1/8", "8", "2", "1/2"],
     answer: "8",
@@ -14,7 +14,7 @@ export const C12_MATHS_DETERMINANTS_BOARD2023S13: CanonicalQuestion[] = [
     finalAnswer: "(b) 8",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/1/2",
   },
-  { id: "C12M-PYQ-2023-65-1-3-11", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Determinant up to 3x3, minors, cofactors", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+  { id: "C12M-PYQ-2023-65-1-3-11", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Determinant up to 3 × 3, minors, cofactors", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "If \\(\\begin{vmatrix} x & 2 \\\\ 3 & x - 1 \\end{vmatrix}\\) is a singular matrix, then the product of all possible values of x is :",
     options: ["6", "−6", "0", "−7"],
     answer: "−6",
@@ -30,7 +30,7 @@ export const C12_MATHS_DETERMINANTS_BOARD2023S13: CanonicalQuestion[] = [
     finalAnswer: "(a) 12",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/3/1",
   },
-  { id: "C12M-PYQ-2023-65-3-1-5", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Determinant up to 3x3, minors, cofactors", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Remembering",
+  { id: "C12M-PYQ-2023-65-3-1-5", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Determinant up to 3 × 3, minors, cofactors", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Remembering",
     questionText: "Let A be the area of a triangle having vertices (x₁, y₁), (x₂, y₂) and (x₃, y₃). Which of the following is correct ?",
     options: ["\\(\\begin{vmatrix} x_{1} & y_{1} & 1 \\\\ x_{2} & y_{2} & 1 \\\\ x_{3} & y_{3} & 1 \\end{vmatrix}\\) = ±A", "\\(\\begin{vmatrix} x_{1} & y_{1} & 1 \\\\ x_{2} & y_{2} & 1 \\\\ x_{3} & y_{3} & 1 \\end{vmatrix}\\) = ±2A", "\\(\\begin{vmatrix} x_{1} & y_{1} & 1 \\\\ x_{2} & y_{2} & 1 \\\\ x_{3} & y_{3} & 1 \\end{vmatrix}\\) = ±A/2", "(\\(\\begin{vmatrix} x_{1} & y_{1} & 1 \\\\ x_{2} & y_{2} & 1 \\\\ x_{3} & y_{3} & 1 \\end{vmatrix}\\))² = A²"],
     answer: "\\(\\begin{vmatrix} x_{1} & y_{1} & 1 \\\\ x_{2} & y_{2} & 1 \\\\ x_{3} & y_{3} & 1 \\end{vmatrix}\\) = ±2A",

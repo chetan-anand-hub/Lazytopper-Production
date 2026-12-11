@@ -249,7 +249,7 @@ export const C12_MATHS_INVERSE_TRIG_EXEMPLAR: CanonicalQuestion[] = [
     isCompetencyBased: false,
   },
   { id: "C12M-EXEMP-2-54", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "A", marks: 1, format: "MCQ", difficulty: "Hard", bloomSkill: "Analysing",
-    questionText: "State True or False, with a reason: The minimum value of n for which tan⁻¹(n/π) > π/4, n ∈ N, is valid is 5.",
+    questionText: "State True or False, with a reason: The minimum value of n for which tan⁻¹(n/π) > π/4, n ∈ \\(\\mathbf{N}\\), is valid is 5.",
     options: ["True","False"],
     answer: "False",
     solutionSteps: ["[1 mark] tan⁻¹(n/π) > π/4 ⇔ n/π > tan(π/4) = 1 ⇔ n > π ≈ 3.14. The least natural number is n = 4, not 5. The statement is False."],

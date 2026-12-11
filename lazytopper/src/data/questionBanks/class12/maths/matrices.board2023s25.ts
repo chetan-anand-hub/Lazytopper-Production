@@ -78,7 +78,7 @@ export const C12_MATHS_MATRICES_BOARD2023S25: CanonicalQuestion[] = [
     questionText: "If A = [\\(a_{ij}\\)] is a square matrix of order 2 such that \\(a_{ij}\\) = 1 when i ≠ j and \\(a_{ij}\\) = 0 when i = j, then A² is",
     options: ["\\(\\begin{bmatrix} 1 & 0 \\\\ 1 & 0 \\end{bmatrix}\\)", "\\(\\begin{bmatrix} 1 & 1 \\\\ 0 & 0 \\end{bmatrix}\\)", "\\(\\begin{bmatrix} 1 & 1 \\\\ 1 & 0 \\end{bmatrix}\\)", "\\(\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}\\)"],
     answer: "\\(\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}\\)",
-    solutionSteps: ["[1 mark] A = [[0, 1], [1, 0]], so A² = [[0·0 + 1·1, 0·1 + 1·0], [1·0 + 0·1, 1·1 + 0·0]] = [[1, 0], [0, 1]] = I. Correct option: (d)."],
+    solutionSteps: ["[1 mark] A = \\(\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}\\), so A² = \\(\\begin{bmatrix} 0\\cdot 0 + 1\\cdot 1 & 0\\cdot 1 + 1\\cdot 0 \\\\ 1\\cdot 0 + 0\\cdot 1 & 1\\cdot 1 + 0\\cdot 0 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}\\) = I. Correct option: (d)."],
     finalAnswer: "(d) \\(\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}\\)",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/2",
   },

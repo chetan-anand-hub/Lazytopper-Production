@@ -52,6 +52,12 @@ describe("C12-CURRICULUM-1 registry", () => {
       expect(b.includes(s), s).toBe(false);
     }
   });
+  it("syllabus names carry proper notation, not ASCII shorthand (C12-NOTATION-CONVERT-2)", () => {
+    const all = c12.chapters.flatMap((c) => c.syllabus.in);
+    expect(all).toContain("Determinant up to 3 × 3, minors, cofactors");
+    expect(all).toContain("The listed standard forms (x² ± a², √ forms, ax² + bx + c, (px + q)/…, √(a² ± x²) …)");
+    for (const s of all) expect(s, s).not.toMatch(/\^|\bsqrt\b|\.\.\.|[0-9]x[0-9]/);
+  });
   it("Class 10 entries point at the existing syllabus (26 chapters, 80 marks each subject)", () => {
     for (const subject of ["maths", "science"] as const) {
       const e = getCurriculum({ classLevel: "10", subject, session: "2026-27" });

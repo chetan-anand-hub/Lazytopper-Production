@@ -114,7 +114,7 @@ export const C12_MATHS_INTEGRALS_BOARD2023S13: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2023-65-3-3-30", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Fundamental Theorem of Calculus (without proof); properties and evaluation of definite integrals", section: "C", marks: 3, format: "Short", difficulty: "Hard", bloomSkill: "Applying",
     questionText: "Find : \\(\\int\\limits_{1}^{4} 1/(\\sqrt{2x + 1} - \\sqrt{2x - 1})\\,dx\\)",
     answer: "(26 + 7√7 − 3√3)/6",
-    solutionSteps: ["[1 mark] Rationalising, 1/(√(2x + 1) − √(2x − 1)) = (√(2x + 1) + √(2x − 1))/2.", "[1.5 marks] I = [\\((2x + 1)^{3/2}\\)/(3 × 2) + \\((2x - 1)^{3/2}\\)/(3 × 2)] from 1 to 4.", "[0.5 mark] = (27/6 + \\(7^{3/2}\\)/6) − (\\(3^{3/2}\\)/6 + 1/6) = (26 + 7√7 − 3√3)/6."],
+    solutionSteps: ["[1 mark] Rationalising, 1/(√(2x + 1) − √(2x − 1)) = (√(2x + 1) + √(2x − 1))/2.", "[1.5 marks] I = \\(\\Big[ (2x + 1)^{3/2} /(3 \\times 2) + (2x - 1)^{3/2} /(3 \\times 2) \\Big]_{1}^{4}\\).", "[0.5 mark] = (27/6 + \\(7^{3/2}\\)/6) − (\\(3^{3/2}\\)/6 + 1/6) = (26 + 7√7 − 3√3)/6."],
     finalAnswer: "(26 + 7√7 − 3√3)/6",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/3/3",
   },

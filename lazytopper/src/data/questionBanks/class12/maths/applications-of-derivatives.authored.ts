@@ -18,7 +18,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED: CanonicalQuestion[]
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The function f(x) = x³ + ax² + 3x + 7 is strictly increasing on R for",
+    "questionText": "The function f(x) = x³ + ax² + 3x + 7 is strictly increasing on \\(\\mathbf{R}\\) for",
     "options": [
       "−3 < a < 3",
       "−3 ≤ a ≤ 3",
@@ -221,7 +221,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED: CanonicalQuestion[]
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The maximum value of f(x) = x³ − 3x on R is 2. Reason (R): For f(x) = x³ − 3x, f″(−1) = −6 < 0.",
+    "questionText": "Assertion (A): The maximum value of f(x) = x³ − 3x on \\(\\mathbf{R}\\) is 2. Reason (R): For f(x) = x³ − 3x, f″(−1) = −6 < 0.",
     "options": [
       "Both (A) and (R) are true and (R) is the correct explanation for (A).",
       "Both (A) and (R) are true but (R) is not the correct explanation for (A).",
@@ -230,7 +230,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED: CanonicalQuestion[]
     ],
     "answer": "(A) is false but (R) is true.",
     "solutionSteps": [
-      "[1 mark] f′(x) = 3(x² − 1) = 0 at x = ±1 and f″(x) = 6x, so f″(−1) = −6 < 0: R is true, and x = −1 is a local maximum with f(−1) = 2. But f(x) → ∞ as x → ∞, so 2 is only a local maximum value, not the maximum on R: A is false. Correct option: (D)."
+      "[1 mark] f′(x) = 3(x² − 1) = 0 at x = ±1 and f″(x) = 6x, so f″(−1) = −6 < 0: R is true, and x = −1 is a local maximum with f(−1) = 2. But f(x) → ∞ as x → ∞, so 2 is only a local maximum value, not the maximum on \\(\\mathbf{R}\\): A is false. Correct option: (D)."
     ],
     "finalAnswer": "(D) (A) is false but (R) is true.",
     "isCompetencyBased": false,
@@ -545,10 +545,10 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED: CanonicalQuestion[]
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Find all values of a for which f(x) = cos x + ax + b is strictly decreasing on R, where b is a constant.",
+    "questionText": "Find all values of a for which f(x) = cos x + ax + b is strictly decreasing on \\(\\mathbf{R}\\), where b is a constant.",
     "answer": "a ≤ −1",
     "solutionSteps": [
-      "[1 mark] f′(x) = −sin x + a. For f to be strictly decreasing on R we need f′(x) ≤ 0 for all x, so a ≤ sin x for all x, i.e. a ≤ −1 (the least value of sin x).",
+      "[1 mark] f′(x) = −sin x + a. For f to be strictly decreasing on \\(\\mathbf{R}\\) we need f′(x) ≤ 0 for all x, so a ≤ sin x for all x, i.e. a ≤ −1 (the least value of sin x).",
       "[1 mark] If a < −1, f′ < 0 everywhere.",
       "[1 mark] If a = −1, f′(x) = −(1 + sin x) ≤ 0 and vanishes only at isolated points x = −π/2 + 2nπ, so f is still strictly decreasing. Hence a ≤ −1."
     ],
