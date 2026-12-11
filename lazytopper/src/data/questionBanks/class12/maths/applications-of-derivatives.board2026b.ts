@@ -113,7 +113,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2026B: CanonicalQuestion
     requiresDiagram: true, diagramDescription: "A cylindrical tumbler (open at the top) labelled Tumbler, with height h marked on the right and radius r marked on the base with centre O.",
   },
   { id: "C12M-PYQ-2026-65-5-2-23", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Increasing/decreasing functions", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
-    questionText: "Determine the interval(s) in which f(x) = 5\\(x^{3/2}\\) − 3\\(x^{5/2}\\), x > 0 is increasing.",
+    questionText: "Determine the interval(s) in which f(x) = \\(5x^{3/2}\\) − \\(3x^{5/2}\\), x > 0 is increasing.",
     answer: "(0, 1)",
     solutionSteps: ["[1 mark] f′(x) = (15/2)\\(x^{1/2}\\) − (15/2)\\(x^{3/2}\\) = (15/2)√x (1 − x).", "[0.5 mark] f′(x) = 0 gives x = 1 (x > 0); f′(x) > 0 for 0 < x < 1 and f′(x) < 0 for x > 1.", "[0.5 mark] f is increasing in (0, 1)."],
     finalAnswer: "(0, 1)",

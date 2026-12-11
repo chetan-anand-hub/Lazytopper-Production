@@ -44,7 +44,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2022: CanonicalQuestion[] =
   { id: "C12M-PYQ-2022-65-2-1-13b", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area under simple curves: lines, circles, parabolas, ellipses (standard form)", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "If the area of the region bounded by the curve y² = 4ax and the line x = 4a is 256/3 sq. units, then using integration, find the value of a, where a > 0.",
     answer: "a = 2",
-    solutionSteps: ["[1 mark] By symmetry, area = 2\\(\\int\\limits_{0}^{4a} 2\\sqrt{a} \\sqrt{x}\\,dx\\).", "[1 mark] = 4√a · (2/3)\\((4a)^{3/2}\\) = 64a²/3.", "[1 mark] 64a²/3 = 256/3 gives a² = 4, so a = 2 (a > 0)."],
+    solutionSteps: ["[1 mark] By symmetry, area = \\(2\\int\\limits_{0}^{4a} 2\\sqrt{a} \\sqrt{x}\\,dx\\).", "[1 mark] = 4√a · (2/3)\\((4a)^{3/2}\\) = 64a²/3.", "[1 mark] 64a²/3 = 256/3 gives a² = 4, so a = 2 (a > 0)."],
     finalAnswer: "a = 2",
     isCompetencyBased: false, pyqYear: "2022", pyqSet: "65/2/1",
   },

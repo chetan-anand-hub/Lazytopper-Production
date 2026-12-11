@@ -39,7 +39,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2024S23: CanonicalQuestion[] 
     questionText: "The number of solutions of differential equation \\(\\frac{dy}{dx}\\) − y = 1, given that y(0) = 1, is :",
     options: ["0", "1", "2", "infinitely many"],
     answer: "1",
-    solutionSteps: ["[1 mark] \\(\\frac{dy}{dx}\\) = y + 1 is a first-order linear equation; with y(0) = 1 it has exactly one solution, y = 2\\(e^{x}\\) − 1. Correct option: (B)."],
+    solutionSteps: ["[1 mark] \\(\\frac{dy}{dx}\\) = y + 1 is a first-order linear equation; with y(0) = 1 it has exactly one solution, y = \\(2e^{x}\\) − 1. Correct option: (B)."],
     finalAnswer: "1",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/2/2",
   },

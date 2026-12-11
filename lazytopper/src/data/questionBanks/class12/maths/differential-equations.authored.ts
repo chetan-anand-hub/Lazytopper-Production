@@ -370,8 +370,8 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED: CanonicalQuestion[] = [
     "questionText": "A radioactive sample of 80 g decays at a rate proportional to the amount present. It reduces to 20 g in 10 years. How much remains after 15 years?",
     "answer": "10 g",
     "solutionSteps": [
-      "[1 mark] \\(\\frac{dm}{dt}\\) = −km gives m = 80\\(e^{-kt}\\). At t = 10: 20 = 80\\(e^{-10k}\\), so \\(e^{-10k}\\) = 1/4.",
-      "[1 mark] At t = 15: m = 80\\((e^{-10k})^{3/2}\\) = 80 × \\((1/4)^{3/2}\\) = 80/8 = 10 g."
+      "[1 mark] \\(\\frac{dm}{dt}\\) = −km gives m = \\(80e^{-kt}\\). At t = 10: 20 = \\(80e^{-10k}\\), so \\(e^{-10k}\\) = 1/4.",
+      "[1 mark] At t = 15: m = \\(80(e^{-10k})^{3/2}\\) = 80 × \\((1/4)^{3/2}\\) = 80/8 = 10 g."
     ],
     "finalAnswer": "10 g",
     "isCompetencyBased": true,
@@ -467,13 +467,13 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED: CanonicalQuestion[] = [
     "difficulty": "Hard",
     "bloomSkill": "Applying",
     "questionText": "Find the general solution of (1 + x²) \\(\\frac{dy}{dx}\\) + y = tan⁻¹x.",
-    "answer": "y = tan⁻¹x − 1 + C\\(e^{-\\tan ^{-1}x}\\)",
+    "answer": "y = tan⁻¹x − 1 + \\(Ce^{-\\tan ^{-1}x}\\)",
     "solutionSteps": [
       "[1 mark] Standard form: \\(\\frac{dy}{dx}\\) + y/(1 + x²) = tan⁻¹x/(1 + x²); IF = \\(e^{\\tan ^{-1}x}\\).",
       "[1 mark] y·\\(e^{\\tan ^{-1}x}\\) = ∫ tan⁻¹x · \\(e^{\\tan ^{-1}x}\\)/(1 + x²) dx; put u = tan⁻¹x, so ∫u \\(e^{u}\\) du = (u − 1)\\(e^{u}\\).",
       "[1 mark] Hence y \\(e^{\\tan ^{-1}x}\\) = (tan⁻¹x − 1)\\(e^{\\tan ^{-1}x}\\) + C, i.e. y = tan⁻¹x − 1 + C \\(e^{-\\tan ^{-1}x}\\)."
     ],
-    "finalAnswer": "y = tan⁻¹x − 1 + C\\(e^{-\\tan ^{-1}x}\\)",
+    "finalAnswer": "y = tan⁻¹x − 1 + \\(Ce^{-\\tan ^{-1}x}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-9-5-5",
@@ -755,14 +755,14 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED: CanonicalQuestion[] = [
     "difficulty": "Hard",
     "bloomSkill": "Applying",
     "questionText": "A salt-works near Kutch has a 1000-litre tank holding brine with 20 kg of dissolved salt. Brine containing 0.5 kg of salt per litre flows in at 10 litres per minute, and the well-stirred mixture flows out at the same rate of 10 litres per minute. Let x(t) be the kilograms of salt in the tank after t minutes.\n(i) Show that \\(\\frac{dx}{dt}\\) + x/100 = 5. [1 mark]\n(ii) Solve this equation using the given initial amount. [2 marks]\n(iii) After how many minutes will the tank hold 260 kg of salt? [1 mark]",
-    "answer": "(i) shown (ii) x = 500 − 480\\(e^{-t/100}\\) (iii) 100 log 2 ≈ 69.3 minutes",
+    "answer": "(i) shown (ii) x = 500 − \\(480e^{-t/100}\\) (iii) 100 log 2 ≈ 69.3 minutes",
     "solutionSteps": [
       "[1 mark] (i) Salt in = 0.5 × 10 = 5 kg/min. Salt out = (x/1000) × 10 = x/100 kg/min, because the volume stays 1000 litres. So \\(\\frac{dx}{dt}\\) = 5 − x/100, i.e. \\(\\frac{dx}{dt}\\) + x/100 = 5.",
-      "[1 mark] (ii) IF = \\(e^{t/100}\\), so d(x \\(e^{t/100}\\))/dt = 5\\(e^{t/100}\\), giving x \\(e^{t/100}\\) = 500\\(e^{t/100}\\) + C.",
-      "[1 mark] At t = 0, x = 20: C = −480, so x = 500 − 480\\(e^{-t/100}\\).",
-      "[1 mark] (iii) 260 = 500 − 480\\(e^{-t/100}\\) gives \\(e^{-t/100}\\) = 1/2, so t = 100 log 2 ≈ 69.3 minutes."
+      "[1 mark] (ii) IF = \\(e^{t/100}\\), so d(x \\(e^{t/100}\\))/dt = \\(5e^{t/100}\\), giving x \\(e^{t/100}\\) = \\(500e^{t/100}\\) + C.",
+      "[1 mark] At t = 0, x = 20: C = −480, so x = 500 − \\(480e^{-t/100}\\).",
+      "[1 mark] (iii) 260 = 500 − \\(480e^{-t/100}\\) gives \\(e^{-t/100}\\) = 1/2, so t = 100 log 2 ≈ 69.3 minutes."
     ],
-    "finalAnswer": "(i) shown (ii) x = 500 − 480\\(e^{-t/100}\\) (iii) 100 log 2 ≈ 69.3 minutes",
+    "finalAnswer": "(i) shown (ii) x = 500 − \\(480e^{-t/100}\\) (iii) 100 log 2 ≈ 69.3 minutes",
     "isCompetencyBased": true,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-84",
@@ -785,7 +785,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED: CanonicalQuestion[] = [
     "solutionSteps": [
       "[1 mark] (i) \\(\\frac{dN}{dt}\\) = 0.02 N(100 − N).",
       "[1 mark] (ii) Separate: dN/(N(100 − N)) = 0.02 dt, and 1/(N(100 − N)) = (1/100)[1/N + 1/(100 − N)], so (1/100) log(N/(100 − N)) = 0.02t + c.",
-      "[1 mark] So N/(100 − N) = C\\(e^{2t}\\); at t = 0, N = 10: C = 10/90 = 1/9, giving N/(100 − N) = (1/9)\\(e^{2t}\\).",
+      "[1 mark] So N/(100 − N) = \\(Ce^{2t}\\); at t = 0, N = 10: C = 10/90 = 1/9, giving N/(100 − N) = (1/9)\\(e^{2t}\\).",
       "[1 mark] (iii) N = 50 gives N/(100 − N) = 1, so \\(e^{2t}\\) = 9 and t = log 3 ≈ 1.1 days."
     ],
     "finalAnswer": "(i) \\(\\frac{dN}{dt}\\) = 0.02N(100 − N) (ii) N/(100 − N) = (1/9)\\(e^{2t}\\) (iii) log 3 ≈ 1.1 days",

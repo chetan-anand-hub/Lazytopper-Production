@@ -16,7 +16,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_CBSE: CanonicalQuestion[
     questionText: "A function f : R → R is defined by f(x) = \\(e^{-2x}\\) for x < log(1/2); f(x) = 4 for log(1/2) ≤ x ≤ 0; f(x) = \\(e^{-2x}\\) for x > 0. Which of the following statements is true about the function at the point x = log(1/2)?",
     options: ["f(x) is not continuous but differentiable.", "f(x) is continuous but not differentiable.", "f(x) is neither continuous nor differentiable.", "f(x) is both continuous as well as differentiable."],
     answer: "f(x) is continuous but not differentiable.",
-    solutionSteps: ["[1 mark] At x = log(1/2): left limit = \\(e^{-2 \\log (1/2)}\\) = \\(e^{\\log 4}\\) = 4 = f(log(1/2)) = right limit, so f is continuous. Left derivative = −2\\(e^{-2x}\\) = −8 while right derivative = 0 (constant piece), so f is not differentiable."],
+    solutionSteps: ["[1 mark] At x = log(1/2): left limit = \\(e^{-2 \\log (1/2)}\\) = \\(e^{\\log 4}\\) = 4 = f(log(1/2)) = right limit, so f is continuous. Left derivative = \\(-2e^{-2x}\\) = −8 while right derivative = 0 (constant piece), so f is not differentiable."],
     finalAnswer: "(B) f(x) is continuous but not differentiable.",
     isCompetencyBased: false,
   },

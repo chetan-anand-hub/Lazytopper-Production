@@ -31,7 +31,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2026: CanonicalQuestion[] = [
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/3/1",
   },
   { id: "C12M-PYQ-2026-65-3-1-29b", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Variables separable; homogeneous first order first degree", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
-    questionText: "Find a particular solution of the differential equation (x + 1) \\(\\frac{dy}{dx}\\) = 2\\(e^{-y}\\) − 1, given that y = 0 when x = 0.",
+    questionText: "Find a particular solution of the differential equation (x + 1) \\(\\frac{dy}{dx}\\) = \\(2e^{-y}\\) − 1, given that y = 0 when x = 0.",
     answer: "(x + 1)(2 − \\(e^{y}\\)) = 1",
     solutionSteps: ["[1 mark] Separate variables: \\(e^{y}\\) dy/(2 − \\(e^{y}\\)) = dx/(x + 1).", "[0.5 mark] Put 2 − \\(e^{y}\\) = t, \\(e^{y}\\) dy = −dt: −∫ dt/t = log|x + 1| + k.", "[1 mark] −log|2 − \\(e^{y}\\)| = log|x + 1| − log|c|, so (x + 1)(2 − \\(e^{y}\\)) = c.", "[0.5 mark] x = y = 0 gives c = 1, so (x + 1)(2 − \\(e^{y}\\)) = 1."],
     finalAnswer: "(x + 1)(2 − \\(e^{y}\\)) = 1",

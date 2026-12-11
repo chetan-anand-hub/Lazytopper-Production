@@ -40,7 +40,7 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_PYQ: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2024-26b", classLevel: "12", subject: "Maths", topicKey: "c12-math-relations-and-functions", subtopic: "One-one and onto functions", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "A function f is defined from R → R as f(x) = ax + b, such that f(1) = 1 and f(2) = 3. Find function f(x). Hence, check whether function f(x) is one-one and onto or not.",
     answer: "f(x) = 2x − 1; f is one-one and onto",
-    solutionSteps: ["[1 mark] a + b = 1 and 2a + b = 3 give a = 2, b = −1, so f(x) = 2x − 1.", "[1 mark] One-one: f(x₁) = f(x₂) \\(\\Longrightarrow\\) 2x1 − 1 = 2x2 − 1 \\(\\Longrightarrow\\) x₁ = x₂.", "[1 mark] Onto: for y ∈ R (codomain), x = (y + 1)/2 ∈ R and f((y + 1)/2) = y, so f is onto."],
+    solutionSteps: ["[1 mark] a + b = 1 and 2a + b = 3 give a = 2, b = −1, so f(x) = 2x − 1.", "[1 mark] One-one: f(x₁) = f(x₂) \\(\\Longrightarrow\\) 2x₁ − 1 = 2x₂ − 1 \\(\\Longrightarrow\\) x₁ = x₂.", "[1 mark] Onto: for y ∈ R (codomain), x = (y + 1)/2 ∈ R and f((y + 1)/2) = y, so f is onto."],
     finalAnswer: "f(x) = 2x − 1; f is one-one and onto",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/1",
   },

@@ -325,7 +325,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "answer": "A = \\(\\begin{bmatrix} 2 & 3 \\\\ 5 & 7 \\end{bmatrix}\\); A⁻¹ = \\(\\begin{bmatrix} -7 & 3 \\\\ 5 & -2 \\end{bmatrix}\\)",
     "solutionSteps": [
       "[1 mark] For a 2 × 2 matrix adj(adj A) = A: adj of \\(\\begin{bmatrix} 7 & -3 \\\\ -5 & 2 \\end{bmatrix}\\) swaps the diagonal and changes the signs of the other entries, so A = \\(\\begin{bmatrix} 2 & 3 \\\\ 5 & 7 \\end{bmatrix}\\).",
-      "[1 mark] |A| = 14 − 15 = −1, so A⁻¹ = adj A/|A| = −\\(\\begin{bmatrix} 7 & -3 \\\\ -5 & 2 \\end{bmatrix}\\) = \\(\\begin{bmatrix} -7 & 3 \\\\ 5 & -2 \\end{bmatrix}\\)."
+      "[1 mark] |A| = 14 − 15 = −1, so A⁻¹ = adj A/|A| = \\(-\\begin{bmatrix} 7 & -3 \\\\ -5 & 2 \\end{bmatrix}\\) = \\(\\begin{bmatrix} -7 & 3 \\\\ 5 & -2 \\end{bmatrix}\\)."
     ],
     "finalAnswer": "A = \\(\\begin{bmatrix} 2 & 3 \\\\ 5 & 7 \\end{bmatrix}\\); A⁻¹ = \\(\\begin{bmatrix} -7 & 3 \\\\ 5 & -2 \\end{bmatrix}\\)",
     "isCompetencyBased": false,
@@ -398,7 +398,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "solutionSteps": [
       "[1 mark] A point (x, y) lies on the line iff \\(\\begin{vmatrix} x & y & 1 \\\\ 1 & 2 & 1 \\\\ 3 & -4 & 1 \\end{vmatrix}\\) = 0, i.e. x(2 + 4) − y(1 − 3) + 1(−4 − 6) = 0, which is 6x + 2y − 10 = 0, i.e. 3x + y = 5.",
       "[1 mark] For (k, −7): 3k − 7 = 5, so k = 4.",
-      "[1 mark] Verification: ½\\(\\begin{vmatrix} 1 & 2 & 1 \\\\ 3 & -4 & 1 \\\\ 4 & -7 & 1 \\end{vmatrix}\\) = ½|1(−4 + 7) − 2(3 − 4) + 1(−21 + 16)| = ½|3 + 2 − 5| = 0, so the three points are collinear."
+      "[1 mark] Verification: \\(\\frac{1}{2}\\begin{vmatrix} 1 & 2 & 1 \\\\ 3 & -4 & 1 \\\\ 4 & -7 & 1 \\end{vmatrix}\\) = ½|1(−4 + 7) − 2(3 − 4) + 1(−21 + 16)| = ½|3 + 2 − 5| = 0, so the three points are collinear."
     ],
     "finalAnswer": "3x + y = 5; k = 4",
     "isCompetencyBased": false,
@@ -421,7 +421,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "questionText": "The vertices of a triangular plot, with coordinates in metres, are A(3, −2), B(k, 2) and C(−1, 5). The area of the plot is 12 square metres. Find all possible values of k, and the area when k = 1.",
     "answer": "k = 29/7 or −19/7; area 1 m² at k = 1",
     "solutionSteps": [
-      "[1 mark] Area = ½\\(\\begin{vmatrix} 3 & -2 & 1 \\\\ k & 2 & 1 \\\\ -1 & 5 & 1 \\end{vmatrix}\\) = ½|3(2 − 5) + 2(k + 1) + 1(5k + 2)| = ½|7k − 5|.",
+      "[1 mark] Area = \\(\\frac{1}{2}\\begin{vmatrix} 3 & -2 & 1 \\\\ k & 2 & 1 \\\\ -1 & 5 & 1 \\end{vmatrix}\\) = ½|3(2 − 5) + 2(k + 1) + 1(5k + 2)| = ½|7k − 5|.",
       "[1 mark] ½|7k − 5| = 12 gives 7k − 5 = ±24, so k = 29/7 or k = −19/7.",
       "[1 mark] For k = 1: area = ½|7 − 5| = 1 square metre."
     ],
@@ -680,8 +680,8 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "answer": "30 square units = 3000 m²",
     "solutionSteps": [
       "[1 mark] Diagonal AC splits the field into triangles ABC and ACD, and the area of each is half the absolute value of a 3 × 3 determinant.",
-      "[1 mark] Area of ABC = ½\\(\\begin{vmatrix} 1 & 1 & 1 \\\\ 7 & 2 & 1 \\\\ 9 & 8 & 1 \\end{vmatrix}\\) = ½|1(2 − 8) − 1(7 − 9) + 1(56 − 18)| = ½|−6 + 2 + 38| = 17 square units.",
-      "[1 mark] Area of ACD = ½\\(\\begin{vmatrix} 1 & 1 & 1 \\\\ 9 & 8 & 1 \\\\ 3 & 6 & 1 \\end{vmatrix}\\) = ½|1(8 − 6) − 1(9 − 3) + 1(54 − 24)| = ½|2 − 6 + 30| = 13 square units.",
+      "[1 mark] Area of ABC = \\(\\frac{1}{2}\\begin{vmatrix} 1 & 1 & 1 \\\\ 7 & 2 & 1 \\\\ 9 & 8 & 1 \\end{vmatrix}\\) = ½|1(2 − 8) − 1(7 − 9) + 1(56 − 18)| = ½|−6 + 2 + 38| = 17 square units.",
+      "[1 mark] Area of ACD = \\(\\frac{1}{2}\\begin{vmatrix} 1 & 1 & 1 \\\\ 9 & 8 & 1 \\\\ 3 & 6 & 1 \\end{vmatrix}\\) = ½|1(8 − 6) − 1(9 − 3) + 1(54 − 24)| = ½|2 − 6 + 30| = 13 square units.",
       "[1 mark] The two triangles lie on opposite sides of AC (B and D are on different sides), so the area of ABCD = 17 + 13 = 30 square units.",
       "[1 mark] One unit is 10 m × 10 m = 100 m², so the area is 30 × 100 = 3000 m²."
     ],
@@ -759,7 +759,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "questionText": "A farmer in Punjab has a triangular field ABC with A(20, 30), B(80, 10) and C(50, 90), coordinates being in metres. A pole is to be fixed at a point P(k, 50) on the boundary side AC.\n(i) Find the area of the field.\n(ii) Using determinants, find k.\n(iii) For this k, find the area of the triangle ABP.",
     "answer": "(i) 2100 m²  (ii) k = 30  (iii) 700 m²",
     "solutionSteps": [
-      "[1 mark] (i) Area = ½\\(\\begin{vmatrix} 20 & 30 & 1 \\\\ 80 & 10 & 1 \\\\ 50 & 90 & 1 \\end{vmatrix}\\) = ½|20(10 − 90) − 30(80 − 50) + 1(7200 − 500)| = ½|−1600 − 900 + 6700| = 2100 m².",
+      "[1 mark] (i) Area = \\(\\frac{1}{2}\\begin{vmatrix} 20 & 30 & 1 \\\\ 80 & 10 & 1 \\\\ 50 & 90 & 1 \\end{vmatrix}\\) = ½|20(10 − 90) − 30(80 − 50) + 1(7200 − 500)| = ½|−1600 − 900 + 6700| = 2100 m².",
       "[1 mark] (ii) A, C, P are collinear, so \\(\\begin{vmatrix} 20 & 30 & 1 \\\\ 50 & 90 & 1 \\\\ k & 50 & 1 \\end{vmatrix}\\) = 0: 20(90 − 50) − 30(50 − k) + (2500 − 90k) = 0.",
       "[1 mark] That gives 800 − 1500 + 30k + 2500 − 90k = 0, i.e. 1800 − 60k = 0, so k = 30.",
       "[1 mark] (iii) P = (30, 50): area of ABP = ½|20(10 − 50) − 30(80 − 30) + 1(4000 − 300)| = ½|−800 − 1500 + 3700| = 700 m²."

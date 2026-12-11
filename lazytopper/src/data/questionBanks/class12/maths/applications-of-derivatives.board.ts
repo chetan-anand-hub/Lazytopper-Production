@@ -71,7 +71,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD: CanonicalQuestion[] = 
     isCompetencyBased: false, pyqYear: "2020", pyqSet: "65/1/2",
   },
   { id: "C12M-PYQ-2020-65-2-1-6", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Increasing/decreasing functions", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
-    questionText: "The interval in which the function f given by f(x) = x²\\(e^{-x}\\) is strictly increasing, is",
+    questionText: "The interval in which the function f given by f(x) = \\(x^{2}e^{-x}\\) is strictly increasing, is",
     options: ["(−∞, ∞)", "(−∞, 0)", "(2, ∞)", "(0, 2)"],
     answer: "(0, 2)",
     solutionSteps: ["[1 mark] f′(x) = \\(e^{-x}\\)(2x − x²) = x(2 − x)\\(e^{-x}\\) > 0 exactly for 0 < x < 2. Correct option: (d)."],

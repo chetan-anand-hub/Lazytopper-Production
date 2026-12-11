@@ -17,7 +17,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2025B: CanonicalQuestion[] 
     questionText: "The area of the region enclosed between the curve y = x|x|, x-axis, x = −2 and x = 2 is :",
     options: ["8/3", "16/3", "0", "8"],
     answer: "16/3",
-    solutionSteps: ["[1 mark] The curve is symmetric in magnitude about the origin (odd function), so the area is 2\\(\\int\\limits_{0}^{2} x^{2}\\,dx\\) = 2 · 8/3 = 16/3. Correct option: (b)."],
+    solutionSteps: ["[1 mark] The curve is symmetric in magnitude about the origin (odd function), so the area is \\(2\\int\\limits_{0}^{2} x^{2}\\,dx\\) = 2 · 8/3 = 16/3. Correct option: (b)."],
     finalAnswer: "(b) 16/3",
     isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/5/1",
   },

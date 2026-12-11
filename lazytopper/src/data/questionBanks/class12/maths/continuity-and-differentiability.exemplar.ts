@@ -235,7 +235,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_EXEMPLAR: CanonicalQuest
   { id: "C12M-EXEMP-5-33", classLevel: "12", subject: "Maths", topicKey: "c12-math-continuity-and-differentiability", subtopic: "Derivatives of sin⁻¹ x, cos⁻¹ x, tan⁻¹ x; implicit functions", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Differentiate sin⁻¹(1/√(x + 1)) with respect to x.",
     answer: "−1/(2√x (x + 1))",
-    solutionSteps: ["[1 mark] \\(\\frac{d}{dx}\\) sin⁻¹ u = u′/√(1 − u²) with u = \\((x + 1)^{-1/2}\\): u′ = −½\\((x + 1)^{-3/2}\\) and √(1 − u²) = √(x/(x + 1)).","[1 mark] So the derivative = −½\\((x + 1)^{-3/2}\\)·√(x + 1)/√x = −1/(2√x (x + 1)) (for x > 0)."],
+    solutionSteps: ["[1 mark] \\(\\frac{d}{dx}\\) sin⁻¹ u = u′/√(1 − u²) with u = \\((x + 1)^{-1/2}\\): u′ = \\(-\\frac{1}{2}(x + 1)^{-3/2}\\) and √(1 − u²) = √(x/(x + 1)).","[1 mark] So the derivative = \\(-\\frac{1}{2}(x + 1)^{-3/2}\\)·√(x + 1)/√x = −1/(2√x (x + 1)) (for x > 0)."],
     finalAnswer: "−1/(2√x (x + 1))",
     isCompetencyBased: false,
   },

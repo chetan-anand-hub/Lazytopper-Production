@@ -7,7 +7,7 @@ import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_VECTORS_BOARD2018: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2018-65-1-11", classLevel: "12", subject: "Maths", topicKey: "c12-math-vectors", subtopic: "Scalar (dot) and vector (cross) products: definition, geometry, properties, applications", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
-    questionText: "If θ is the angle between two vectors \\(\\hat{\\imath} - 2\\hat{\\jmath} + 3\\hat{k}\\) and 3\\(\\hat{\\imath} - 2\\hat{\\jmath} + \\hat{k}\\), find sin θ.",
+    questionText: "If θ is the angle between two vectors \\(\\hat{\\imath} - 2\\hat{\\jmath} + 3\\hat{k}\\) and \\(3\\hat{\\imath} - 2\\hat{\\jmath} + \\hat{k}\\), find sin θ.",
     answer: "2√6/7",
     solutionSteps: ["[1 mark] \\((\\hat{\\imath} - 2\\hat{\\jmath} + 3\\hat{k}) \\times (3\\hat{\\imath} - 2\\hat{\\jmath} + \\hat{k}) = 4\\hat{\\imath} + 8\\hat{\\jmath} + 4\\hat{k}\\), of magnitude 4√6; each vector has magnitude √14.", "[1 mark] sin θ = \\(|\\vec{a} \\times \\vec{b}|/(|\\vec{a}||\\vec{b}|)\\) = 4√6/14 = 2√6/7."],
     finalAnswer: "2√6/7",

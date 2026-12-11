@@ -237,7 +237,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_SQP: CanonicalQuestion[] = [
     questionText: "The maximum value of \\([x(x - 1) + 1]^{1/3}\\), 0 ≤ x ≤ 1 is:",
     options: ["0", "1/2", "1", "∛(1/3)"],
     answer: "1",
-    solutionSteps: ["[1 mark] f′(x) = (2x − 1)/(3\\((x^{2} - x + 1)^{2/3}\\)) = 0 at x = 1/2, where f has a minimum (f′ < 0 before and > 0 after); f(0) = f(1) = 1 and f(1/2) = \\((3/4)^{1/3}\\) < 1, so the maximum value is 1. Correct option: (C)."],
+    solutionSteps: ["[1 mark] f′(x) = (2x − 1)/(\\(3(x^{2} - x + 1)^{2/3}\\)) = 0 at x = 1/2, where f has a minimum (f′ < 0 before and > 0 after); f(0) = f(1) = 1 and f(1/2) = \\((3/4)^{1/3}\\) < 1, so the maximum value is 1. Correct option: (C)."],
     finalAnswer: "(C) 1",
     isCompetencyBased: false,
   },

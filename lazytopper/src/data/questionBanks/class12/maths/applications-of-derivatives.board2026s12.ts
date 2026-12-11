@@ -19,7 +19,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2026S12: CanonicalQuesti
     questionText: "The least value of f(x) = \\(e^{-x}\\) in [0, 3] is",
     options: ["e⁻³", "−1", "1", "−e³"],
     answer: "e⁻³",
-    solutionSteps: ["[1 mark] f′(x) = −\\(e^{-x}\\) < 0, so f is decreasing on [0, 3] and the least value is f(3) = e⁻³. Correct option: (a)."],
+    solutionSteps: ["[1 mark] f′(x) = \\(-e^{-x}\\) < 0, so f is decreasing on [0, 3] and the least value is f(3) = e⁻³. Correct option: (a)."],
     finalAnswer: "(a) e⁻³",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/1/3",
   },

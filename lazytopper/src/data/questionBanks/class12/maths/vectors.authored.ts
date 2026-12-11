@@ -15,7 +15,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The vectors \\(\\vec{a}\\) and \\(\\vec{b}\\) satisfy \\(|\\vec{a}| = 2, |\\vec{b}| = 3, |\\vec{a} \\times \\vec{b}|\\) = 3√3 and \\(\\vec{a} \\cdot \\vec{b}\\) < 0. Then |2\\(\\vec{a}\\) + \\(\\vec{b}\\)| equals",
+    "questionText": "The vectors \\(\\vec{a}\\) and \\(\\vec{b}\\) satisfy \\(|\\vec{a}| = 2, |\\vec{b}| = 3, |\\vec{a} \\times \\vec{b}|\\) = 3√3 and \\(\\vec{a} \\cdot \\vec{b}\\) < 0. Then |\\(2\\vec{a}\\) + \\(\\vec{b}\\)| equals",
     "options": [
       "√37",
       "5",
@@ -24,7 +24,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "√13",
     "solutionSteps": [
-      "[1 mark] sin θ = 3√3/(2 × 3) = √3/2 and \\(\\vec{a} \\cdot \\vec{b}\\) < 0 means θ is obtuse, so θ = 120° and \\(\\vec{a} \\cdot \\vec{b}\\) = 6 cos 120° = −3. Then |2\\(\\vec{a}\\) + \\(\\vec{b}\\)|² = 4(4) + 9 + 4(−3) = 13, so |2\\(\\vec{a}\\) + \\(\\vec{b}\\)| = √13 (the value √37 comes from wrongly taking \\(\\vec{a} \\cdot \\vec{b}\\) = +3). Correct option: (d)."
+      "[1 mark] sin θ = 3√3/(2 × 3) = √3/2 and \\(\\vec{a} \\cdot \\vec{b}\\) < 0 means θ is obtuse, so θ = 120° and \\(\\vec{a} \\cdot \\vec{b}\\) = 6 cos 120° = −3. Then |\\(2\\vec{a}\\) + \\(\\vec{b}\\)|² = 4(4) + 9 + 4(−3) = 13, so |\\(2\\vec{a}\\) + \\(\\vec{b}\\)| = √13 (the value √37 comes from wrongly taking \\(\\vec{a} \\cdot \\vec{b}\\) = +3). Correct option: (d)."
     ],
     "finalAnswer": "(d) √13",
     "isCompetencyBased": false,
@@ -47,7 +47,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "questionText": "A vector \\(\\vec{r}\\) of magnitude 4 makes angles of 45° and 60° with the x-axis and the y-axis respectively, and an acute angle with the z-axis. Then \\(\\vec{r}\\) is",
     "options": [
       "2√2 \\(\\hat{\\imath} + 2\\hat{\\jmath} - 2\\hat{k}\\)",
-      "2\\(\\hat{\\imath}\\) + 2√2 \\(\\hat{\\jmath} + 2\\hat{k}\\)",
+      "\\(2\\hat{\\imath}\\) + 2√2 \\(\\hat{\\jmath} + 2\\hat{k}\\)",
       "2√2 \\(\\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\)",
       "√2 \\(\\hat{\\imath} + \\hat{\\jmath} + \\hat{k}\\)"
     ],
@@ -169,7 +169,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "3",
     "solutionSteps": [
-      "[1 mark] \\(|\\vec{a} \\times \\vec{b}|^{2} + (\\vec{a} \\cdot \\vec{b})^{2} = |\\vec{a}|^{2}|\\vec{b}|^{2}\\)(sin²θ + cos²θ) = \\(|\\vec{a}|^{2}|\\vec{b}|^{2}\\). So 16\\(|\\vec{b}|^{2} = 144, |\\vec{b}|^{2}\\) = 9 and |\\(\\vec{b}\\)| = 3 (not 9). Correct option: (c)."
+      "[1 mark] \\(|\\vec{a} \\times \\vec{b}|^{2} + (\\vec{a} \\cdot \\vec{b})^{2} = |\\vec{a}|^{2}|\\vec{b}|^{2}\\)(sin²θ + cos²θ) = \\(|\\vec{a}|^{2}|\\vec{b}|^{2}\\). So \\(16|\\vec{b}|^{2} = 144, |\\vec{b}|^{2}\\) = 9 and |\\(\\vec{b}\\)| = 3 (not 9). Correct option: (c)."
     ],
     "finalAnswer": "(c) 3",
     "isCompetencyBased": false,
@@ -247,13 +247,13 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "The position vectors of A and B are 2\\(\\hat{\\imath} - \\hat{\\jmath} + \\hat{k}\\) and \\(\\hat{\\imath} + 3\\hat{\\jmath} - 2\\hat{k}\\). Find the position vector of the point C on BA produced such that BC = 3BA.",
-    "answer": "4\\(\\hat{\\imath} - 9\\hat{\\jmath} + 7\\hat{k}\\)",
+    "questionText": "The position vectors of A and B are \\(2\\hat{\\imath} - \\hat{\\jmath} + \\hat{k}\\) and \\(\\hat{\\imath} + 3\\hat{\\jmath} - 2\\hat{k}\\). Find the position vector of the point C on BA produced such that BC = 3BA.",
+    "answer": "\\(4\\hat{\\imath} - 9\\hat{\\jmath} + 7\\hat{k}\\)",
     "solutionSteps": [
       "[1 mark] C lies on BA produced with \\(\\overrightarrow{BC} = 3 \\overrightarrow{BA}\\), so \\(\\overrightarrow{OC} = \\overrightarrow{OB} + 3(\\overrightarrow{OA} - \\overrightarrow{OB}) = 3\\overrightarrow{OA} - 2\\overrightarrow{OB}\\), i.e. A divides BC internally in the ratio 1 : 2.",
       "[1 mark] \\(\\overrightarrow{OC} = 3(2\\hat{\\imath} - \\hat{\\jmath} + \\hat{k}) - 2(\\hat{\\imath} + 3\\hat{\\jmath} - 2\\hat{k}) = 4\\hat{\\imath} - 9\\hat{\\jmath} + 7\\hat{k}\\)."
     ],
-    "finalAnswer": "4\\(\\hat{\\imath} - 9\\hat{\\jmath} + 7\\hat{k}\\)",
+    "finalAnswer": "\\(4\\hat{\\imath} - 9\\hat{\\jmath} + 7\\hat{k}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2019-65-2-3-5a",
@@ -320,12 +320,12 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "difficulty": "Hard",
     "bloomSkill": "Applying",
     "questionText": "Find the vectors of magnitude 21 that are perpendicular to both \\(\\vec{a} = \\hat{\\imath} - 3\\hat{\\jmath}\\) and \\(\\vec{b} = \\hat{\\imath} - 2\\hat{k}\\).",
-    "answer": "±(18\\(\\hat{\\imath}\\) + 6\\(\\hat{\\jmath}\\) + 9\\(\\hat{k}\\))",
+    "answer": "±(\\(18\\hat{\\imath}\\) + \\(6\\hat{\\jmath}\\) + \\(9\\hat{k}\\))",
     "solutionSteps": [
       "[1 mark] \\(\\vec{a} \\times \\vec{b} = (6)\\hat{\\imath} + (2)\\hat{\\jmath} + (3)\\hat{k}\\) [(−3)(−2) − 0 = 6, 0 − (1)(−2) = 2, 0 − (−3)(1) = 3] and \\(|\\vec{a} \\times \\vec{b}|\\) = √(36 + 4 + 9) = 7.",
-      "[1 mark] The required vectors are ±21 \\((\\vec{a} \\times \\vec{b})/|\\vec{a} \\times \\vec{b}|\\) = ±3(6\\(\\hat{\\imath}\\) + 2\\(\\hat{\\jmath}\\) + 3\\(\\hat{k}\\)) = ±(18\\(\\hat{\\imath}\\) + 6\\(\\hat{\\jmath}\\) + 9\\(\\hat{k}\\)) (both signs are valid)."
+      "[1 mark] The required vectors are ±21 \\((\\vec{a} \\times \\vec{b})/|\\vec{a} \\times \\vec{b}|\\) = ±3(\\(6\\hat{\\imath}\\) + \\(2\\hat{\\jmath}\\) + \\(3\\hat{k}\\)) = ±(\\(18\\hat{\\imath}\\) + \\(6\\hat{\\jmath}\\) + \\(9\\hat{k}\\)) (both signs are valid)."
     ],
-    "finalAnswer": "±(18\\(\\hat{\\imath}\\) + 6\\(\\hat{\\jmath}\\) + 9\\(\\hat{k}\\))",
+    "finalAnswer": "±(\\(18\\hat{\\imath}\\) + \\(6\\hat{\\jmath}\\) + \\(9\\hat{k}\\))",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-10-4-2",
@@ -346,7 +346,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "questionText": "Three vectors \\(\\vec{a}, \\vec{b}, \\vec{c}\\) of magnitudes 3, 4 and 5 are such that each is perpendicular to the sum of the other two. Find \\(|\\vec{a} + \\vec{b} + \\vec{c}|\\).",
     "answer": "5√2",
     "solutionSteps": [
-      "[1 mark] \\(\\vec{a} \\cdot (\\vec{b} + \\vec{c}) = 0, \\vec{b} \\cdot (\\vec{c} + \\vec{a})\\) = 0 and \\(\\vec{c} \\cdot (\\vec{a} + \\vec{b})\\) = 0. Adding, 2\\((\\vec{a} \\cdot \\vec{b} + \\vec{b} \\cdot \\vec{c} + \\vec{c} \\cdot \\vec{a})\\) = 0, and subtracting pairs shows each of \\(\\vec{a} \\cdot \\vec{b}, \\vec{b} \\cdot \\vec{c}, \\vec{c} \\cdot \\vec{a}\\) is 0.",
+      "[1 mark] \\(\\vec{a} \\cdot (\\vec{b} + \\vec{c}) = 0, \\vec{b} \\cdot (\\vec{c} + \\vec{a})\\) = 0 and \\(\\vec{c} \\cdot (\\vec{a} + \\vec{b})\\) = 0. Adding, \\(2(\\vec{a} \\cdot \\vec{b} + \\vec{b} \\cdot \\vec{c} + \\vec{c} \\cdot \\vec{a})\\) = 0, and subtracting pairs shows each of \\(\\vec{a} \\cdot \\vec{b}, \\vec{b} \\cdot \\vec{c}, \\vec{c} \\cdot \\vec{a}\\) is 0.",
       "[1 mark] \\(|\\vec{a} + \\vec{b} + \\vec{c}|^{2}\\) = 9 + 16 + 25 + 0 = 50, so \\(|\\vec{a} + \\vec{b} + \\vec{c}|\\) = 5√2."
     ],
     "finalAnswer": "5√2",
@@ -368,12 +368,12 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "difficulty": "Hard",
     "bloomSkill": "Applying",
     "questionText": "A vector \\(\\overrightarrow{OP}\\) of magnitude 21 has direction ratios 2, −3, 6 (up to sign) and makes an obtuse angle with the x-axis. Find \\(\\overrightarrow{OP}\\).",
-    "answer": "−6\\(\\hat{\\imath} + 9\\hat{\\jmath} - 18\\hat{k}\\)",
+    "answer": "\\(-6\\hat{\\imath} + 9\\hat{\\jmath} - 18\\hat{k}\\)",
     "solutionSteps": [
-      "[1 mark] √(4 + 9 + 36) = 7, so the unit vectors with these ratios are ±(2\\(\\hat{\\imath}\\) − 3\\(\\hat{\\jmath}\\) + 6\\(\\hat{k}\\))/7.",
+      "[1 mark] √(4 + 9 + 36) = 7, so the unit vectors with these ratios are ±(\\(2\\hat{\\imath}\\) − \\(3\\hat{\\jmath}\\) + \\(6\\hat{k}\\))/7.",
       "[1 mark] An obtuse angle with the x-axis needs a negative x-component, so \\(\\overrightarrow{OP} = -21(2\\hat{\\imath} - 3\\hat{\\jmath} + 6\\hat{k})/7 = -6\\hat{\\imath} + 9\\hat{\\jmath} - 18\\hat{k}\\)."
     ],
-    "finalAnswer": "−6\\(\\hat{\\imath} + 9\\hat{\\jmath} - 18\\hat{k}\\)",
+    "finalAnswer": "\\(-6\\hat{\\imath} + 9\\hat{\\jmath} - 18\\hat{k}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-10-M-6",
@@ -444,7 +444,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "questionText": "The points P and Q divide the line segment joining A and B internally and externally respectively in the ratio 3 : 2. Show that PQ = (12/5) AB.",
     "answer": "PQ = (12/5) AB",
     "solutionSteps": [
-      "[1 mark] With position vectors \\(\\vec{a}, \\vec{b}\\): P = (3\\(\\vec{b}\\) + 2\\(\\vec{a}\\))/5 (internal) and Q = (3\\(\\vec{b}\\) − 2\\(\\vec{a}\\))/(3 − 2) = 3\\(\\vec{b}\\) − 2\\(\\vec{a}\\) (external).",
+      "[1 mark] With position vectors \\(\\vec{a}, \\vec{b}\\): P = (\\(3\\vec{b}\\) + \\(2\\vec{a}\\))/5 (internal) and Q = (\\(3\\vec{b}\\) − \\(2\\vec{a}\\))/(3 − 2) = \\(3\\vec{b}\\) − \\(2\\vec{a}\\) (external).",
       "[1 mark] \\(\\overrightarrow{PQ} = Q - P = 3\\vec{b} - 2\\vec{a} - (3\\vec{b} + 2\\vec{a})/5 = (12\\vec{b} - 12\\vec{a})\\)/5.",
       "[1 mark] Hence \\(\\overrightarrow{PQ} = (12/5)(\\vec{b} - \\vec{a}) = (12/5) \\overrightarrow{AB}\\), so PQ = (12/5) AB."
     ],
@@ -467,13 +467,13 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "difficulty": "Hard",
     "bloomSkill": "Applying",
     "questionText": "Find the vector \\(\\vec{c}\\) which is perpendicular to both \\(\\vec{a} = \\hat{\\imath} + 2\\hat{\\jmath} - \\hat{k}\\) and \\(\\vec{b} = 2\\hat{\\imath} - \\hat{\\jmath} + \\hat{k}\\) and satisfies \\(\\vec{c} \\cdot (\\hat{\\imath} + \\hat{\\jmath} - \\hat{k})\\) = 12.",
-    "answer": "4\\(\\hat{\\imath} - 12\\hat{\\jmath} - 20\\hat{k}\\)",
+    "answer": "\\(4\\hat{\\imath} - 12\\hat{\\jmath} - 20\\hat{k}\\)",
     "solutionSteps": [
       "[1 mark] \\(\\vec{c}\\) is perpendicular to both, so \\(\\vec{c} = \\lambda (\\vec{a} \\times \\vec{b})\\); \\(\\vec{a} \\times \\vec{b} = (2 - 1)\\hat{\\imath} - (1 + 2)\\hat{\\jmath} + (-1 - 4)\\hat{k} = \\hat{\\imath} - 3\\hat{\\jmath} - 5\\hat{k}\\).",
       "[1 mark] \\(\\vec{c} \\cdot (\\hat{\\imath} + \\hat{\\jmath} - \\hat{k})\\) = λ(1 − 3 + 5) = 3λ = 12, so λ = 4.",
       "[1 mark] \\(\\vec{c} = 4\\hat{\\imath} - 12\\hat{\\jmath} - 20\\hat{k}\\)."
     ],
-    "finalAnswer": "4\\(\\hat{\\imath} - 12\\hat{\\jmath} - 20\\hat{k}\\)",
+    "finalAnswer": "\\(4\\hat{\\imath} - 12\\hat{\\jmath} - 20\\hat{k}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-10-4-2",
@@ -544,7 +544,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "questionText": "Find the vector \\(\\vec{c}\\) such that \\(\\vec{a} \\times \\vec{c} = \\vec{b}\\) and \\(\\vec{a} \\cdot \\vec{c}\\) = 3, where \\(\\vec{a} = \\hat{\\imath} + \\hat{\\jmath} + \\hat{k}\\) and \\(\\vec{b} = \\hat{\\jmath} - \\hat{k}\\).",
     "answer": "(5/3)\\(\\hat{\\imath} + (2/3)\\hat{\\jmath} + (2/3)\\hat{k}\\)",
     "solutionSteps": [
-      "[1 mark] Let \\(\\vec{c} = x\\hat{\\imath} + y\\hat{\\jmath}\\) + z\\(\\hat{k}\\). Then \\(\\vec{a} \\cdot \\vec{c}\\) = x + y + z = 3.",
+      "[1 mark] Let \\(\\vec{c} = x\\hat{\\imath} + y\\hat{\\jmath}\\) + \\(z\\hat{k}\\). Then \\(\\vec{a} \\cdot \\vec{c}\\) = x + y + z = 3.",
       "[1 mark] \\(\\vec{a} \\times \\vec{c} = (z - y)\\hat{\\imath} + (x - z)\\hat{\\jmath} + (y - x)\\hat{k} = \\hat{\\jmath} - \\hat{k}\\), so z = y, x = z + 1 and y − x = −1.",
       "[1 mark] Substituting, x = y + 1, z = y: 3y + 1 = 3, y = 2/3. So \\(\\vec{c} = (5/3)\\hat{\\imath} + (2/3)\\hat{\\jmath} + (2/3)\\hat{k}\\)."
     ],
@@ -596,7 +596,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "questionText": "In a parallelogram ABCD, A = (1, −1, 2), B = (3, 1, 3) and D = (1, 2, 6). Find (i) the coordinates of C, (ii) the area of the parallelogram, (iii) the distance of D from the line AB, and (iv) cos∠DAB.",
     "answer": "(i) C(3, 4, 7) (ii) 5√5 sq. units (iii) 5√5/3 (iv) 2/3",
     "solutionSteps": [
-      "[1 mark] \\(\\overrightarrow{AB}\\) = 2\\(\\hat{\\imath}\\) + 2\\(\\hat{\\jmath}\\) + \\(\\hat{k}\\) (|\\(\\overrightarrow{AB}\\)| = 3) and \\(\\overrightarrow{AD}\\) = 3\\(\\hat{\\jmath}\\) + 4\\(\\hat{k}\\) (|\\(\\overrightarrow{AD}\\)| = 5).",
+      "[1 mark] \\(\\overrightarrow{AB}\\) = \\(2\\hat{\\imath}\\) + \\(2\\hat{\\jmath}\\) + \\(\\hat{k}\\) (|\\(\\overrightarrow{AB}\\)| = 3) and \\(\\overrightarrow{AD}\\) = \\(3\\hat{\\jmath}\\) + \\(4\\hat{k}\\) (|\\(\\overrightarrow{AD}\\)| = 5).",
       "[1 mark] (i) \\(\\overrightarrow{AC} = \\overrightarrow{AB} + \\overrightarrow{AD}\\), so C = B + \\(\\overrightarrow{AD}\\) = (3, 4, 7).",
       "[1 mark] (ii) \\(\\overrightarrow{AB} \\times \\overrightarrow{AD} = 5\\hat{\\imath} - 8\\hat{\\jmath} + 6\\hat{k}\\), so the area = √(25 + 64 + 36) = 5√5 square units.",
       "[1 mark] (iii) Distance of D from AB = area/|\\(\\overrightarrow{AB}\\)| = 5√5/3.",
@@ -650,7 +650,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "questionText": "The vectors \\(\\vec{a}, \\vec{b}, \\vec{c}\\) are unit vectors with \\(\\vec{a} + \\vec{b} + \\vec{c} = \\vec{0}\\). Find \\(\\vec{a} \\cdot \\vec{b} + \\vec{b} \\cdot \\vec{c} + \\vec{c} \\cdot \\vec{a}\\), the angle between each pair, and the value of \\(|\\vec{a} - \\vec{b}|^{2} + |\\vec{b} - \\vec{c}|^{2} + |\\vec{c} - \\vec{a}|^{2}\\).",
     "answer": "Sum = −3/2; each angle 120°; total = 9",
     "solutionSteps": [
-      "[1 mark] \\(|\\vec{a} + \\vec{b} + \\vec{c}|^{2}\\) = 0 gives 3 + 2\\((\\vec{a} \\cdot \\vec{b} + \\vec{b} \\cdot \\vec{c} + \\vec{c} \\cdot \\vec{a})\\) = 0, so the sum is −3/2.",
+      "[1 mark] \\(|\\vec{a} + \\vec{b} + \\vec{c}|^{2}\\) = 0 gives 3 + \\(2(\\vec{a} \\cdot \\vec{b} + \\vec{b} \\cdot \\vec{c} + \\vec{c} \\cdot \\vec{a})\\) = 0, so the sum is −3/2.",
       "[1 mark] \\(\\vec{c} = -(\\vec{a} + \\vec{b})\\), so 1 = \\(|\\vec{c}|^{2} = 2 + 2\\vec{a} \\cdot \\vec{b}\\) and \\(\\vec{a} \\cdot \\vec{b}\\) = −1/2.",
       "[1 mark] In the same way \\(\\vec{b} \\cdot \\vec{c} = \\vec{c} \\cdot \\vec{a}\\) = −1/2 (this agrees with the sum −3/2).",
       "[1 mark] cos θ = −1/2 for each pair, so every angle is 120°.",
@@ -702,7 +702,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "difficulty": "Hard",
     "bloomSkill": "Evaluating",
     "questionText": "For non-zero vectors \\(\\vec{a}\\) and \\(\\vec{b}\\), prove that (|\\(\\vec{a}\\)|\\(\\vec{b}\\) + |\\(\\vec{b}\\)|\\(\\vec{a}\\)) is perpendicular to (|\\(\\vec{a}\\)|\\(\\vec{b}\\) − |\\(\\vec{b}\\)|\\(\\vec{a}\\)). Verify the result for \\(\\vec{a} = \\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\) and \\(\\vec{b} = 5\\hat{k}\\), and explain why \\(|\\vec{a}|\\vec{b} + |\\vec{b}|\\vec{a}\\) points along the bisector of the angle between \\(\\vec{a}\\) and \\(\\vec{b}\\).",
-    "answer": "Dot product = 0; verified (5\\(\\hat{\\imath}\\) + 10\\(\\hat{\\jmath}\\) + 25\\(\\hat{k}\\)) · (−5\\(\\hat{\\imath}\\) − 10\\(\\hat{\\jmath}\\) + 5\\(\\hat{k}\\)) = 0",
+    "answer": "Dot product = 0; verified (\\(5\\hat{\\imath}\\) + \\(10\\hat{\\jmath}\\) + \\(25\\hat{k}\\)) · (\\(-5\\hat{\\imath}\\) − \\(10\\hat{\\jmath}\\) + \\(5\\hat{k}\\)) = 0",
     "solutionSteps": [
       "[1 mark] (|\\(\\vec{a}\\)|\\(\\vec{b}\\) + |\\(\\vec{b}\\)|\\(\\vec{a}\\)) · (|\\(\\vec{a}\\)|\\(\\vec{b}\\) − |\\(\\vec{b}\\)|\\(\\vec{a}\\)) = |\\(\\vec{a}\\)|²|\\(\\vec{b}\\)|² − |\\(\\vec{a}\\)||\\(\\vec{b}\\)|(\\(\\vec{b}\\) · \\(\\vec{a}\\)) + |\\(\\vec{a}\\)||\\(\\vec{b}\\)|(\\(\\vec{a}\\) · \\(\\vec{b}\\)) − |\\(\\vec{b}\\)|²|\\(\\vec{a}\\)|².",
       "[1 mark] The middle terms cancel and the outer terms are equal, so the product is 0: the two vectors are perpendicular.",
@@ -710,7 +710,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
       "[1 mark] \\(|\\vec{a}|\\vec{b} - |\\vec{b}|\\vec{a} = 15\\hat{k} - 5\\hat{\\imath} - 10\\hat{\\jmath} - 10\\hat{k} = -5\\hat{\\imath} - 10\\hat{\\jmath} + 5\\hat{k}\\), and the dot product is −25 − 100 + 125 = 0.",
       "[1 mark] \\(|\\vec{a}|\\vec{b} + |\\vec{b}|\\vec{a} = |\\vec{a}||\\vec{b}|(\\hat{a} + \\hat{b})\\), the sum of two unit vectors, which is the diagonal of a rhombus and so bisects the angle between \\(\\vec{a}\\) and \\(\\vec{b}\\)."
     ],
-    "finalAnswer": "Dot product = 0; verified (5\\(\\hat{\\imath}\\) + 10\\(\\hat{\\jmath}\\) + 25\\(\\hat{k}\\)) · (−5\\(\\hat{\\imath}\\) − 10\\(\\hat{\\jmath}\\) + 5\\(\\hat{k}\\)) = 0",
+    "finalAnswer": "Dot product = 0; verified (\\(5\\hat{\\imath}\\) + \\(10\\hat{\\jmath}\\) + \\(25\\hat{k}\\)) · (\\(-5\\hat{\\imath}\\) − \\(10\\hat{\\jmath}\\) + \\(5\\hat{k}\\)) = 0",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2020-65-5-1-6",

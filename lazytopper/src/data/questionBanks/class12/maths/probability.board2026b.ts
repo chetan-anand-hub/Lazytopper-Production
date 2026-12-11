@@ -99,7 +99,7 @@ export const C12_MATHS_PROBABILITY_BOARD2026B: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2026-65-7-1-25b", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "If P(A) = 3/8, P(B) = 1/2 and P(A ∩ B) = 1/4, find P\\((\\bar{A}/\\bar{B})\\).",
     answer: "3/4",
-    solutionSteps: ["[1 mark] P(A ∪ B) = 3/8 + 1/2 − 1/4 = 5/8.", "[0.5 mark] P(\\(\\bar{A}/\\bar{B}) = P(\\bar{A}\\) ∩ \\(\\bar{B}\\))/P(\\(\\bar{B}\\)) = [1 − P(A ∪ B)]/[1 − P(B)].", "[0.5 mark] = (3/8)/(1/2) = 3/4."],
+    solutionSteps: ["[1 mark] P(A ∪ B) = 3/8 + 1/2 − 1/4 = 5/8.", "[0.5 mark] P(\\(\\bar{A}\\)/\\(\\bar{B}\\)) = P(\\(\\bar{A}\\) ∩ \\(\\bar{B}\\))/P(\\(\\bar{B}\\)) = [1 − P(A ∪ B)]/[1 − P(B)].", "[0.5 mark] = (3/8)/(1/2) = 3/4."],
     finalAnswer: "3/4",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/7/1",
   },

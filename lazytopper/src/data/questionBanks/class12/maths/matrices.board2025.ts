@@ -5,10 +5,10 @@ import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_MATRICES_BOARD2025: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2025-65-1-2-9", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Concept, notation, order, equality, types, zero/identity, transpose, symmetric and skew-symmetric", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
-    questionText: "Let A be a matrix of order m × n and B is a matrix such that \\(A^{T}\\)B and B\\(A^{T}\\) are defined. Then, the order of B is :",
+    questionText: "Let A be a matrix of order m × n and B is a matrix such that \\(A^{T}B\\) and \\(BA^{T}\\) are defined. Then, the order of B is :",
     options: ["m × m", "n × n", "m × n", "n × m"],
     answer: "m × n",
-    solutionSteps: ["[1 mark] \\(A^{T}\\) is n × m. \\(A^{T}\\)B is defined only if B has m rows; B\\(A^{T}\\) is defined only if B has n columns. So B is m × n. Correct option: (c)."],
+    solutionSteps: ["[1 mark] \\(A^{T}\\) is n × m. \\(A^{T}B\\) is defined only if B has m rows; \\(BA^{T}\\) is defined only if B has n columns. So B is m × n. Correct option: (c)."],
     finalAnswer: "(c) m × n",
     isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/1/2",
   },
@@ -80,7 +80,7 @@ export const C12_MATHS_MATRICES_BOARD2025: CanonicalQuestion[] = [
     questionText: "The matrix \\(\\begin{bmatrix} 0 & 1 & -2 \\\\ -1 & 0 & -7 \\\\ 2 & 7 & 0 \\end{bmatrix}\\) is a :",
     options: ["diagonal matrix", "symmetric matrix", "skew symmetric matrix", "scalar matrix"],
     answer: "skew symmetric matrix",
-    solutionSteps: ["[1 mark] \\(A^{T}\\) = \\(\\begin{bmatrix} 0 & -1 & 2 \\\\ 1 & 0 & 7 \\\\ -2 & -7 & 0 \\end{bmatrix}\\) = −A (zero diagonal, \\(a_{ij}\\) = −\\(a_{ji}\\)), so the matrix is skew-symmetric. Correct option: (c)."],
+    solutionSteps: ["[1 mark] \\(A^{T}\\) = \\(\\begin{bmatrix} 0 & -1 & 2 \\\\ 1 & 0 & 7 \\\\ -2 & -7 & 0 \\end{bmatrix}\\) = −A (zero diagonal, \\(a_{ij}\\) = \\(-a_{ji}\\)), so the matrix is skew-symmetric. Correct option: (c)."],
     finalAnswer: "(c) skew symmetric matrix",
     isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/4/1",
   },

@@ -16,7 +16,7 @@ export const C12_MATHS_PROBABILITY_BOARD2025: CanonicalQuestion[] = [
     questionText: "If E and F are two events such that P(E) > 0 and P(F) ≠ 1, then P\\((\\bar{E}/\\bar{F})\\) is",
     options: ["P\\((\\bar{E})/P(\\bar{F})\\)", "1 − P(E/\\(\\bar{F}\\))", "1 − P(E/F)", "(1 − P(E ∪ F))/P(\\(\\bar{F}\\))"],
     answer: "(1 − P(E ∪ F))/P(\\(\\bar{F}\\))",
-    solutionSteps: ["[1 mark] P(\\(\\bar{E}/\\bar{F}) = P(\\bar{E}\\) ∩ \\(\\bar{F}\\))/P(\\(\\bar{F}\\)) = P((E ∪ F)′)/P(\\(\\bar{F}\\)) = (1 − P(E ∪ F))/P(\\(\\bar{F}\\)). Correct option: (d)."],
+    solutionSteps: ["[1 mark] P(\\(\\bar{E}\\)/\\(\\bar{F}\\)) = P(\\(\\bar{E}\\) ∩ \\(\\bar{F}\\))/P(\\(\\bar{F}\\)) = P((E ∪ F)′)/P(\\(\\bar{F}\\)) = (1 − P(E ∪ F))/P(\\(\\bar{F}\\)). Correct option: (d)."],
     finalAnswer: "(d) (1 − P(E ∪ F))/P(\\(\\bar{F}\\))",
     isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/2/1",
   },

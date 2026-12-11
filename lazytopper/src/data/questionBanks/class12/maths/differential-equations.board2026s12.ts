@@ -47,7 +47,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2026S12: CanonicalQuestion[] 
   { id: "C12M-PYQ-2026-65-1-3-30b", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Variables separable; homogeneous first order first degree", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Find the particular solution of the differential equation (1 + \\(e^{2x}\\)) dy + (1 + y²) \\(e^{x}\\) dx = 0, given that y(1) = 0.",
     answer: "tan⁻¹ y + tan⁻¹(\\(e^{x}\\)) = tan⁻¹ e",
-    solutionSteps: ["[1 mark] Separate variables: dy/(1 + y²) = −\\(e^{x}\\) dx/(1 + \\(e^{2x}\\)).", "[1 mark] Integrating (put \\(e^{x}\\) = t): tan⁻¹ y = −tan⁻¹(\\(e^{x}\\)) + C, i.e. tan⁻¹ y + tan⁻¹(\\(e^{x}\\)) = C.", "[1 mark] x = 1, y = 0 gives C = tan⁻¹ e, so tan⁻¹ y + tan⁻¹(\\(e^{x}\\)) = tan⁻¹ e."],
+    solutionSteps: ["[1 mark] Separate variables: dy/(1 + y²) = \\(-e^{x}\\) dx/(1 + \\(e^{2x}\\)).", "[1 mark] Integrating (put \\(e^{x}\\) = t): tan⁻¹ y = −tan⁻¹(\\(e^{x}\\)) + C, i.e. tan⁻¹ y + tan⁻¹(\\(e^{x}\\)) = C.", "[1 mark] x = 1, y = 0 gives C = tan⁻¹ e, so tan⁻¹ y + tan⁻¹(\\(e^{x}\\)) = tan⁻¹ e."],
     finalAnswer: "tan⁻¹ y + tan⁻¹(\\(e^{x}\\)) = tan⁻¹ e",
     isCompetencyBased: false, pyqYear: "2026", pyqSet: "65/1/3",
   },

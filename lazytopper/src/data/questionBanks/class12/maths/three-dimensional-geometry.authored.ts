@@ -218,7 +218,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The shortest distance between the line through the origin with direction ratios 2, 1, 2 and the line through (1, 2, 1) with direction ratios 1, 2, −2 is 1. Reason (R) : The shortest distance between lines \\(\\vec{r} = \\vec{a}\\)₁ + λ\\(\\vec{d}\\)₁ and \\(\\vec{r} = \\vec{a}\\)₂ + μ\\(\\vec{d}\\)₂ is |(\\(\\vec{a}\\)₂ \\(- \\vec{a}\\)₁) · (\\(\\vec{d}\\)₁ \\(- \\vec{d}\\)₂)| / |\\(\\vec{d}\\)₁ \\(- \\vec{d}\\)₂|.",
+    "questionText": "Assertion (A) : The shortest distance between the line through the origin with direction ratios 2, 1, 2 and the line through (1, 2, 1) with direction ratios 1, 2, −2 is 1. Reason (R) : The shortest distance between lines \\(\\vec{r} = \\vec{a}_{1} + \\lambda \\vec{d}_{1}\\) and \\(\\vec{r} = \\vec{a}_{2} + \\mu \\vec{d}_{2}\\) is |(\\(\\vec{a}_{2}\\) − \\(\\vec{a}_{1}\\)) · (\\(\\vec{d}_{1}\\) − \\(\\vec{d}_{2}\\))| / |\\(\\vec{d}_{1}\\) − \\(\\vec{d}_{2}\\)|.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -227,7 +227,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] d₁ × d₂ = (−6, 6, 3), magnitude 9, and (a₂ − a₁) · (d₁ × d₂) = −6 + 12 + 3 = 9, so SD = 9/9 = 1: A is true. R is false: the formula uses the cross product \\(\\vec{d}\\)₁ × \\(\\vec{d}\\)₂, not the difference \\(\\vec{d}\\)₁ \\(- \\vec{d}\\)₂. Correct option: (c)."
+      "[1 mark] d₁ × d₂ = (−6, 6, 3), magnitude 9, and (a₂ − a₁) · (d₁ × d₂) = −6 + 12 + 3 = 9, so SD = 9/9 = 1: A is true. R is false: the formula uses the cross product \\(\\vec{d}_{1} \\times \\vec{d}_{2}\\), not the difference \\(\\vec{d}_{1} - \\vec{d}_{2}\\). Correct option: (c)."
     ],
     "finalAnswer": "(c) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": true,
@@ -394,8 +394,8 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "questionText": "Find the shortest distance between the lines \\(\\vec{r} = (\\hat{\\imath} + 2\\hat{k}) + \\lambda (\\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k})\\) and \\(\\vec{r} = (2\\hat{\\imath} + 2\\hat{\\jmath} + \\hat{k}) + \\mu (2\\hat{\\imath} - 2\\hat{\\jmath} + \\hat{k})\\).",
     "answer": "2 units",
     "solutionSteps": [
-      "[1 mark] \\(\\vec{a}\\)₁ = \\(\\hat{\\imath} + 2\\hat{k}, \\vec{d}\\)₁ = \\(\\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\); \\(\\vec{a}\\)₂ = 2\\(\\hat{\\imath} + 2\\hat{\\jmath} + \\hat{k}, \\vec{d}\\)₂ = 2\\(\\hat{\\imath} - 2\\hat{\\jmath} + \\hat{k}. \\vec{d}\\)₁ × \\(\\vec{d}\\)₂ = 6\\(\\hat{\\imath}\\) + 3\\(\\hat{\\jmath}\\) − 6\\(\\hat{k}\\), |\\(\\vec{d}\\)₁ × \\(\\vec{d}\\)₂| = 9.",
-      "[1 mark] \\(\\vec{a}\\)₂ \\(- \\vec{a}\\)₁ = \\(\\hat{\\imath} + 2\\hat{\\jmath} - \\hat{k}\\), and (\\(\\vec{a}\\)₂ \\(- \\vec{a}\\)₁) · (\\(\\vec{d}\\)₁ × \\(\\vec{d}\\)₂) = 6 + 6 + 6 = 18.",
+      "[1 mark] \\(\\vec{a}_{1} = \\hat{\\imath} + 2\\hat{k}, \\vec{d}_{1} = \\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\); \\(\\vec{a}_{2} = 2\\hat{\\imath} + 2\\hat{\\jmath} + \\hat{k}, \\vec{d}_{2} = 2\\hat{\\imath} - 2\\hat{\\jmath} + \\hat{k}. \\vec{d}_{1} \\times \\vec{d}_{2} = 6\\hat{\\imath} + 3\\hat{\\jmath} - 6\\hat{k}, |\\vec{d}_{1} \\times \\vec{d}_{2}|\\) = 9.",
+      "[1 mark] \\(\\vec{a}_{2} - \\vec{a}_{1} = \\hat{\\imath} + 2\\hat{\\jmath} - \\hat{k}\\), and \\((\\vec{a}_{2} - \\vec{a}_{1}) \\cdot (\\vec{d}_{1} \\times \\vec{d}_{2})\\) = 6 + 6 + 6 = 18.",
       "[1 mark] SD = |18|/9 = 2 units (the lines are skew since SD ≠ 0)."
     ],
     "finalAnswer": "2 units",
@@ -569,10 +569,10 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "questionText": "Show that the lines \\(\\vec{r} = (2\\hat{\\imath} + \\hat{\\jmath}) + \\lambda (-2\\hat{\\imath} + 3\\hat{\\jmath} + 2\\hat{k})\\) and \\(\\vec{r} = (\\hat{\\imath} - \\hat{\\jmath} + 3\\hat{k}) + \\mu (\\hat{\\imath} - 3\\hat{\\jmath} - 4\\hat{k})\\) do not intersect, and find the shortest distance between them.",
     "answer": "SD = 3 units; lines do not intersect",
     "solutionSteps": [
-      "[1 mark] \\(\\vec{d}\\)₁ = −2\\(\\hat{\\imath} + 3\\hat{\\jmath} + 2\\hat{k}\\) and \\(\\vec{d}\\)₂ = \\(\\hat{\\imath} - 3\\hat{\\jmath} - 4\\hat{k}\\) are not proportional, so the lines are not parallel.",
-      "[1 mark] \\(\\vec{d}\\)₁ × \\(\\vec{d}\\)₂ = (−12 + 6)\\(\\hat{\\imath} - (8 - 2)\\hat{\\jmath} + (6 - 3)\\hat{k} = -6\\hat{\\imath} - 6\\hat{\\jmath} + 3\\hat{k}\\).",
-      "[1 mark] |\\(\\vec{d}\\)₁ × \\(\\vec{d}\\)₂| = √(36 + 36 + 9) = 9.",
-      "[1 mark] \\(\\vec{a}\\)₂ \\(- \\vec{a}\\)₁ = \\(-\\hat{\\imath} - 2\\hat{\\jmath} + 3\\hat{k}\\), and (\\(\\vec{a}\\)₂ \\(- \\vec{a}\\)₁) · (\\(\\vec{d}\\)₁ × \\(\\vec{d}\\)₂) = 6 + 12 + 9 = 27.",
+      "[1 mark] \\(\\vec{d}_{1} = -2\\hat{\\imath} + 3\\hat{\\jmath} + 2\\hat{k}\\) and \\(\\vec{d}_{2} = \\hat{\\imath} - 3\\hat{\\jmath} - 4\\hat{k}\\) are not proportional, so the lines are not parallel.",
+      "[1 mark] \\(\\vec{d}_{1} \\times \\vec{d}_{2} = (-12 + 6)\\hat{\\imath} - (8 - 2)\\hat{\\jmath} + (6 - 3)\\hat{k} = -6\\hat{\\imath} - 6\\hat{\\jmath} + 3\\hat{k}\\).",
+      "[1 mark] \\(|\\vec{d}_{1} \\times \\vec{d}_{2}|\\) = √(36 + 36 + 9) = 9.",
+      "[1 mark] \\(\\vec{a}_{2} - \\vec{a}_{1} = -\\hat{\\imath} - 2\\hat{\\jmath} + 3\\hat{k}\\), and \\((\\vec{a}_{2} - \\vec{a}_{1}) \\cdot (\\vec{d}_{1} \\times \\vec{d}_{2})\\) = 6 + 12 + 9 = 27.",
       "[1 mark] SD = 27/9 = 3 ≠ 0, so the lines do not intersect; the shortest distance is 3 units."
     ],
     "finalAnswer": "SD = 3 units; lines do not intersect",
@@ -732,8 +732,8 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "answer": "(i) as above (ii) 20 m (iii) yes, 20 m ≥ 15 m",
     "solutionSteps": [
       "[1 mark] (i) \\(\\vec{r} = (\\hat{\\imath} + 2\\hat{\\jmath} + 3\\hat{k}) + \\lambda (3\\hat{\\imath} - 4\\hat{\\jmath} - 2\\hat{k})\\) and \\(\\vec{r} = (2\\hat{\\imath} + 4\\hat{\\jmath} + 7\\hat{k}) + \\mu (3\\hat{\\imath} - 4\\hat{\\jmath} + \\hat{k})\\).",
-      "[1 mark] (ii) \\(\\vec{d}\\)₁ × \\(\\vec{d}\\)₂ = (3, −4, −2) × (3, −4, 1) = (−12, −9, 0), with magnitude √(144 + 81) = 15.",
-      "[1 mark] B − A = (1, 2, 4), and (B − A) · (\\(\\vec{d}\\)₁ × \\(\\vec{d}\\)₂) = −12 − 18 + 0 = −30. SD = 30/15 = 2 units = 20 m.",
+      "[1 mark] (ii) \\(\\vec{d}_{1} \\times \\vec{d}_{2}\\) = (3, −4, −2) × (3, −4, 1) = (−12, −9, 0), with magnitude √(144 + 81) = 15.",
+      "[1 mark] B − A = (1, 2, 4), and (B − A) · \\((\\vec{d}_{1} \\times \\vec{d}_{2})\\) = −12 − 18 + 0 = −30. SD = 30/15 = 2 units = 20 m.",
       "[1 mark] (iii) The ropeways are skew, with minimum separation 20 m ≥ 15 m, so the safety rule is satisfied (by a margin of 5 m)."
     ],
     "finalAnswer": "(i) as above (ii) 20 m (iii) yes, 20 m ≥ 15 m",

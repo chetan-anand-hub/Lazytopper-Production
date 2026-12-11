@@ -19,8 +19,10 @@
 //   6. NON-PYQ: no P(A/B), no `ln`, no complement bar in probability, no \mathbb, no \int\limits;
 //      PYQ: a definite integral uses \int\limits (the paper's layout);
 //   7. puts no raw middle dot between digits inside a maths span (decimal point or product? write 0.35 or \cdot);
-//   8. keeps each MCQ's answer one of its options.
-// Rows still failing are listed in REVIEW_QUEUE with the reason. The queue is a RATCHET: a row in it must still fail (so a
+//   8. keeps each MCQ's answer one of its options;
+//   9. glues no sign or number to the outside of a span ("−\(5^{y-x}\)" lets verify.cjs read the key as 5);
+//  10. never splits a bracket pair across a span edge ("P(\(\bar{A}/\bar{B}) = P(\bar{A}\)").
+// Rows still failing are listed in REVIEW_QUEUE with the reason and their EXACT errors. The queue is a RATCHET: a row in it must fail with exactly those errors (so a
 // fixed row has to leave the queue) and no row outside it may fail. Self-tests prove each rule bites.
 import { describe, expect, it } from "vitest";
 import katex from "katex";
@@ -33,6 +35,14 @@ const SPAN = /\\\((.+?)\\\)|\\\[(.+?)\\\]/gs;
 // characters the PDF text path (pdfTextFonts.ts: Inter subset + Noto Sans Math/Symbols fallbacks) cannot draw as text
 const NOT_IN_PDF_FONTS = /[̀-ͯ⃐-⃿ˣʸᵗᵃᵇᵏᵐᵉᵛᵘᵖʰᵀᵠᵢⱼℝℤℕ⟹⟺⟨⟩⋃]/;
 type Mode = "ncert" | "pyq";
+function bracketsBalanced(tex: string): boolean {
+  let d = 0;
+  for (const c of tex.replace(/\\[{}]/g, "").replace(/\\(?:left|right|[Bb]igg?)[()[\]]/g, "")) {
+    if (c === "(" || c === "[") d++;
+    else if ((c === ")" || c === "]") && --d < 0) return false;
+  }
+  return d === 0;
+}
 export const modeOf = (id: string): Mode => (id.startsWith("C12M-PYQ-") ? "pyq" : "ncert");
 
 export function notationErrors(text: string, mode: Mode = "ncert", topicKey = ""): string[] {
@@ -49,11 +59,13 @@ export function notationErrors(text: string, mode: Mode = "ncert", topicKey = ""
       errs.push(`katex: ${(e as Error).message.slice(0, 80)}`);
     }
     if (/[0-9]·[0-9]/.test(tex)) errs.push("digit·digit inside maths");
+    if (!bracketsBalanced(tex)) errs.push("span splits a bracket pair");
     if (mode === "ncert" && /\\mathbb\{|\\int\\limits/.test(tex)) errs.push("paper notation (\\mathbb / \\int\\limits) in a non-PYQ row");
     if (mode === "pyq" && /\\int_/.test(tex)) errs.push("PYQ definite integral must keep the paper's layout (\\int\\limits)");
     last = m.index! + m[0].length;
   }
   outside += pre.slice(last);
+  if (/[−+±\-0-9]\\\(/.test(pre)) errs.push("sign or number glued outside a span");
   if (/\[\[|_\{|\^\{|\^\(|\^(?!\d)|\^\d+[A-Za-z(]|[A-Za-z0-9)\]]_(?![_\d])|\\/.test(outside)) errs.push("raw structural notation outside maths");
   // operand = digit, closing bracket or a lone letter (a variable); "juice - vitamin" and "all - (i)" are prose dashes
   if (/(?:(?<=[0-9)\]])|(?<=(?<![A-Za-z])[a-z])) - (?=[0-9(\[]|[a-z](?![A-Za-z]))|(?:(?<=[[,(=])|(?<=[[,(=] ))-(?=\d)/.test(outside)) errs.push("ASCII hyphen used as minus");
@@ -78,14 +90,40 @@ export function rowErrors(q: CanonicalQuestion): string[] {
   return out;
 }
 
-/** Rows the converter left for a human (ambiguous or not mechanically convertible). Remove a row once it is fixed. */
-export const REVIEW_QUEUE: Record<string, string> = {
-  "C12M-EXEMP-5-61": "nested exponent tower (cos x)^((cos x)^(…∞)): needs hand-written KaTeX",
-  "C12M-PYQ-2022-65-3-2-12": "∫_√3² reads as limits √3 to 2 or as √3 squared: check the paper",
-  "C12M-PYQ-2025-65-4-1-38": "e^(−0·03t): the paper's raised dot is a decimal point here; keep the paper's glyph by hand",
-  "C12M-PYQ-2023-65-5-2-4": "matrix entries 0·0 + 1·1 (paper's raised dot as a product): hand-write the matrix",
-  "C12M-PYQ-2024-65-4-2-34": "column vector [0·6 + 3 + 4, …]ᵀ: is 0·6 a product or a decimal? check the marking scheme",
-  "C12M-PYQ-2025-65-6-3-2": "matrix entry 4·3: decimal or product? check the paper",
+/**
+ * Rows the converter left for a human (ambiguous or not mechanically convertible), each with the EXACT errors it is allowed
+ * to have. A queued row may not gain a new error, and a fixed row must leave the queue (the ratchet test below).
+ */
+export const REVIEW_QUEUE: Record<string, { why: string; errors: string[] }> = {
+  "C12M-EXEMP-5-61": {
+    why: "nested exponent tower (cos x)^((cos x)^(…∞)): needs hand-written KaTeX",
+    errors: ["C12M-EXEMP-5-61 questionText: raw structural notation outside maths"],
+  },
+  "C12M-PYQ-2022-65-3-2-12": {
+    why: "∫_√3² reads as limits √3 to 2 or as √3 squared: check the paper",
+    errors: ["C12M-PYQ-2022-65-3-2-12 solutionSteps[1]: raw structural notation outside maths"],
+  },
+  "C12M-PYQ-2025-65-4-1-38": {
+    why: "e^(−0·03t): the paper's raised dot is a decimal point here; keep the paper's glyph by hand",
+    errors: [
+      "C12M-PYQ-2025-65-4-1-38 solutionSteps[3]: digit·digit inside maths",
+      "C12M-PYQ-2025-65-4-1-38 solutionSteps[3]: sign or number glued outside a span", // MathText's own promotion of 60e^(…)
+      "C12M-PYQ-2025-65-4-1-38 solutionSteps[4]: digit·digit inside maths",
+      "C12M-PYQ-2025-65-4-1-38 solutionSteps[4]: digit·digit inside maths",
+    ],
+  },
+  "C12M-PYQ-2023-65-5-2-4": {
+    why: "matrix entries 0·0 + 1·1 (paper's raised dot as a product): hand-write the matrix",
+    errors: ["C12M-PYQ-2023-65-5-2-4 solutionSteps[0]: raw structural notation outside maths"],
+  },
+  "C12M-PYQ-2024-65-4-2-34": {
+    why: "column vector [0·6 + 3 + 4, …]ᵀ: is 0·6 a product or a decimal? check the marking scheme",
+    errors: ["C12M-PYQ-2024-65-4-2-34 solutionSteps[3]: character the PDF text fonts lack, outside maths"],
+  },
+  "C12M-PYQ-2025-65-6-3-2": {
+    why: "matrix entry 4·3: decimal or product? check the paper",
+    errors: ["C12M-PYQ-2025-65-6-3-2 questionText: raw structural notation outside maths"],
+  },
 };
 
 describe("Class 12 Maths notation guard", () => {
@@ -93,10 +131,12 @@ describe("Class 12 Maths notation guard", () => {
     const errs = class12MathsBank.filter((q) => !(q.id in REVIEW_QUEUE)).flatMap(rowErrors);
     expect(errs, `${errs.length} notation errors:\n${errs.join("\n")}`).toEqual([]);
   });
-  it("ratchet: every review-queue row is still in the bank and still fails (remove fixed rows from the queue)", () => {
+  it("ratchet: each review-queue row is still in the bank and fails with EXACTLY its listed errors (no new error hides there)", () => {
     const byId = new Map(class12MathsBank.map((q) => [q.id, q]));
-    const stale = Object.keys(REVIEW_QUEUE).filter((id) => !byId.has(id) || rowErrors(byId.get(id)!).length === 0);
-    expect(stale).toEqual([]);
+    for (const [id, { errors }] of Object.entries(REVIEW_QUEUE)) {
+      expect(byId.has(id), `${id} is no longer in the bank: remove it from REVIEW_QUEUE`).toBe(true);
+      expect(rowErrors(byId.get(id)!), `${id}: fix → remove it from REVIEW_QUEUE; new error → fix the row`).toEqual(errors);
+    }
   });
   it("self-test: each rule bites, and the standard passes", () => {
     expect(notationErrors("Evaluate \\(\\int_{0}^{\\pi/2} \\sin x\\,dx\\) and \\(\\begin{bmatrix} 1 & -2 \\\\ 3 & 4 \\end{bmatrix}\\); x² − 1, sin⁻¹x, P(A|B), 2·3.")).toEqual([]);
@@ -119,6 +159,10 @@ describe("Class 12 Maths notation guard", () => {
     expect(notationErrors("\\(\\mathbb{R}\\)")).toContain("paper notation (\\mathbb / \\int\\limits) in a non-PYQ row");
     expect(notationErrors("\\(\\int_{0}^{1} x\\,dx\\)", "pyq")[0]).toMatch(/PYQ definite integral/);
     expect(notationErrors("one-one and onto; 2023-24")).toEqual([]); // hyphenated words are not minus signs
+    expect(notationErrors("y = −\\(5^{y - x}\\)")).toContain("sign or number glued outside a span");
+    expect(notationErrors("y = \\(-5^{y - x}\\)")).toEqual([]);
+    expect(notationErrors("P(\\(\\bar{A}/\\bar{B}) = P(\\bar{A}\\) ∩ B)", "pyq")).toContain("span splits a bracket pair");
+    expect(notationErrors("\\(\\Big[ x^{2} \\Big]_{0}^{1}\\)")).toEqual([]);
     expect(notationErrors("orange juice - vitamin C; all - (i) and (ii)")).toEqual([]); // prose dashes are not minus signs
     expect(notationErrors("y = x - 1")).toContain("ASCII hyphen used as minus");
   });

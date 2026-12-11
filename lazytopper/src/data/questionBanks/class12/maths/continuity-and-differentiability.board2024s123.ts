@@ -45,7 +45,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_BOARD2024S123: Canonical
   { id: "C12M-PYQ-2024-65-1-3-22b", classLevel: "12", subject: "Maths", topicKey: "c12-math-continuity-and-differentiability", subtopic: "Derivatives of sin⁻¹ x, cos⁻¹ x, tan⁻¹ x; implicit functions", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "If \\(x^{1/3}\\) + \\(y^{1/3}\\) = 1, find \\(\\frac{dy}{dx}\\) at the point (1/8, 1/8).",
     answer: "−1",
-    solutionSteps: ["[1 mark] Differentiate: (1/3)\\(x^{-2/3}\\) + (1/3)\\(y^{-2/3}\\) \\(\\frac{dy}{dx}\\) = 0, so \\(\\frac{dy}{dx}\\) = −\\(x^{-2/3}\\)/\\(y^{-2/3}\\).", "[1 mark] At (1/8, 1/8), \\(x^{-2/3}\\) = \\(y^{-2/3}\\) = 4, so \\(\\frac{dy}{dx}\\) = −4/4 = −1."],
+    solutionSteps: ["[1 mark] Differentiate: (1/3)\\(x^{-2/3}\\) + (1/3)\\(y^{-2/3}\\) \\(\\frac{dy}{dx}\\) = 0, so \\(\\frac{dy}{dx}\\) = \\(-x^{-2/3}\\)/\\(y^{-2/3}\\).", "[1 mark] At (1/8, 1/8), \\(x^{-2/3}\\) = \\(y^{-2/3}\\) = 4, so \\(\\frac{dy}{dx}\\) = −4/4 = −1."],
     finalAnswer: "−1",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/1/3",
   },

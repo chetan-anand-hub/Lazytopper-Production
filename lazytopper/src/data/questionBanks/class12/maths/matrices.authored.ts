@@ -85,7 +85,7 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "answer": "729",
     "finalAnswer": "(b) 729",
     "solutionSteps": [
-      "[1 mark] A skew-symmetric matrix has zero diagonal and \\(a_{ji}\\) = −\\(a_{ij}\\), so it is fixed by the 6 entries above the diagonal, each of which can be −1, 0 or 1 independently: 3⁶ = 729. Correct option: (b)."
+      "[1 mark] A skew-symmetric matrix has zero diagonal and \\(a_{ji}\\) = \\(-a_{ij}\\), so it is fixed by the 6 entries above the diagonal, each of which can be −1, 0 or 1 independently: 3⁶ = 729. Correct option: (b)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -249,10 +249,10 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Find all real values of x and y for which \\(\\begin{bmatrix} x & y \\\\ -y & x \\end{bmatrix}\\)² = \\(\\begin{bmatrix} -5 & 12 \\\\ -12 & -5 \\end{bmatrix}\\).",
+    "questionText": "Find all real values of x and y for which \\(\\begin{bmatrix} x & y \\\\ -y & x \\end{bmatrix}^{2}\\) = \\(\\begin{bmatrix} -5 & 12 \\\\ -12 & -5 \\end{bmatrix}\\).",
     "answer": "(x, y) = (2, 3) or (−2, −3)",
     "solutionSteps": [
-      "[1 mark] \\(\\begin{bmatrix} x & y \\\\ -y & x \\end{bmatrix}\\)² = \\(\\begin{bmatrix} x^{2} - y^{2} & 2xy \\\\ -2xy & x^{2} - y^{2} \\end{bmatrix}\\). Equating entries: x² − y² = −5 and xy = 6.",
+      "[1 mark] \\(\\begin{bmatrix} x & y \\\\ -y & x \\end{bmatrix}^{2}\\) = \\(\\begin{bmatrix} x^{2} - y^{2} & 2xy \\\\ -2xy & x^{2} - y^{2} \\end{bmatrix}\\). Equating entries: x² − y² = −5 and xy = 6.",
       "[1 mark] Substituting y = 6/x: x⁴ + 5x² − 36 = 0, so x² = 4 (x² = −9 is rejected). Hence x = 2, y = 3 or x = −2, y = −3."
     ],
     "finalAnswer": "(x, y) = (2, 3) or (−2, −3)",
@@ -372,7 +372,7 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "questionText": "A skew-symmetric matrix A of order 3 has a₁₂ = 2, a₁₃ = −1 and a₂₃ = 4. Write A and find the trace of A².",
     "answer": "trace(A²) = −42",
     "solutionSteps": [
-      "[1 mark] Skew-symmetry gives zero diagonal and \\(a_{ji}\\) = −\\(a_{ij}\\), so A = \\(\\begin{bmatrix} 0 & 2 & -1 \\\\ -2 & 0 & 4 \\\\ 1 & -4 & 0 \\end{bmatrix}\\).",
+      "[1 mark] Skew-symmetry gives zero diagonal and \\(a_{ji}\\) = \\(-a_{ij}\\), so A = \\(\\begin{bmatrix} 0 & 2 & -1 \\\\ -2 & 0 & 4 \\\\ 1 & -4 & 0 \\end{bmatrix}\\).",
       "[1 mark] The diagonal of A² has entries −(4 + 1) = −5, −(4 + 16) = −20 and −(1 + 16) = −17 (each is −Σ \\(a_{ij}^{2}\\) of a row), so trace(A²) = −42."
     ],
     "finalAnswer": "trace(A²) = −42",
@@ -398,7 +398,7 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "solutionSteps": [
       "[1 mark] For n = 1: \\(\\begin{bmatrix} 1 + 2 & -4 \\\\ 1 & 1 - 2 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 3 & -4 \\\\ 1 & -1 \\end{bmatrix}\\) = A, so the result holds.",
       "[1 mark] Assume \\(A^{k}\\) = \\(\\begin{bmatrix} 1 + 2k & -4k \\\\ k & 1 - 2k \\end{bmatrix}\\) for some k ∈ N.",
-      "[1 mark] \\(A^{k+1}\\) = \\(A^{k}\\)A = \\(\\begin{bmatrix} 3(1 + 2k) - 4k & -4(1 + 2k) + 4k \\\\ 3k + 1 - 2k & -4k - 1 + 2k \\end{bmatrix}\\) = \\(\\begin{bmatrix} 1 + 2(k + 1) & -4(k + 1) \\\\ k + 1 & 1 - 2(k + 1) \\end{bmatrix}\\). So the result holds for k + 1 and hence for all n ∈ N."
+      "[1 mark] \\(A^{k+1}\\) = \\(A^{k}A\\) = \\(\\begin{bmatrix} 3(1 + 2k) - 4k & -4(1 + 2k) + 4k \\\\ 3k + 1 - 2k & -4k - 1 + 2k \\end{bmatrix}\\) = \\(\\begin{bmatrix} 1 + 2(k + 1) & -4(k + 1) \\\\ k + 1 & 1 - 2(k + 1) \\end{bmatrix}\\). So the result holds for k + 1 and hence for all n ∈ N."
     ],
     "finalAnswer": "Proved by induction",
     "isCompetencyBased": false,
@@ -656,7 +656,7 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
       "[1 mark] QP has order 3 × 3: QP = \\(\\begin{bmatrix} 4 & 1 & 6 \\\\ 1 & 0 & 3 \\\\ 5 & 3 & -3 \\end{bmatrix}\\).",
       "[1 mark] The two products are of different orders, so PQ ≠ QP and the question of equality does not even arise.",
       "[1 mark] (ii) trace(PQ) = 2 + -1 = 1; trace(QP) = 4 + 0 + -3 = 1. They are equal.",
-      "[1 mark] (iii) (PQ)² = \\(\\begin{bmatrix} 2 & 5 \\\\ 10 & -1 \\end{bmatrix}\\)² = \\(\\begin{bmatrix} 54 & 5 \\\\ 10 & 51 \\end{bmatrix}\\)."
+      "[1 mark] (iii) (PQ)² = \\(\\begin{bmatrix} 2 & 5 \\\\ 10 & -1 \\end{bmatrix}^{2}\\) = \\(\\begin{bmatrix} 54 & 5 \\\\ 10 & 51 \\end{bmatrix}\\)."
     ],
     "finalAnswer": "PQ = \\(\\begin{bmatrix} 2 & 5 \\\\ 10 & -1 \\end{bmatrix}\\), QP = \\(\\begin{bmatrix} 4 & 1 & 6 \\\\ 1 & 0 & 3 \\\\ 5 & 3 & -3 \\end{bmatrix}\\); (PQ)² = \\(\\begin{bmatrix} 54 & 5 \\\\ 10 & 51 \\end{bmatrix}\\)",
     "isCompetencyBased": false,
@@ -682,7 +682,7 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
       "[1 mark] (i) (I − A)² = I − 2A + A² = I − 2A + A = I − A.",
       "[1 mark] (ii) (I + A)(I − A/2) = I − A/2 + A − A²/2 = I + A/2 − A/2 = I.",
       "[1 mark] Also (I − A/2)(I + A) = I + A − A/2 − A²/2 = I, so I − A/2 is the inverse of I + A.",
-      "[1 mark] (iii) A² = \\(\\begin{bmatrix} 2 & -2 & -4 \\\\ -1 & 3 & 4 \\\\ 1 & -2 & -3 \\end{bmatrix}\\)² = \\(\\begin{bmatrix} 2 & -2 & -4 \\\\ -1 & 3 & 4 \\\\ 1 & -2 & -3 \\end{bmatrix}\\) = A (row-by-column products give back each entry of A).",
+      "[1 mark] (iii) A² = \\(\\begin{bmatrix} 2 & -2 & -4 \\\\ -1 & 3 & 4 \\\\ 1 & -2 & -3 \\end{bmatrix}^{2}\\) = \\(\\begin{bmatrix} 2 & -2 & -4 \\\\ -1 & 3 & 4 \\\\ 1 & -2 & -3 \\end{bmatrix}\\) = A (row-by-column products give back each entry of A).",
       "[1 mark] (I + A)⁻¹ = I − A/2 = \\(\\begin{bmatrix} 0 & 1 & 2 \\\\ \\frac{1}{2} & -\\frac{1}{2} & -2 \\\\ -\\frac{1}{2} & 1 & \\frac{5}{2} \\end{bmatrix}\\)."
     ],
     "finalAnswer": "(I + A)⁻¹ = \\(\\begin{bmatrix} 0 & 1 & 2 \\\\ \\frac{1}{2} & -\\frac{1}{2} & -2 \\\\ -\\frac{1}{2} & 1 & \\frac{5}{2} \\end{bmatrix}\\)",
@@ -759,10 +759,10 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "questionText": "A coaching centre in Kota sends messages by a matrix code. A word is split into pairs of letters, each letter is replaced by its position in the alphabet (A = 1, B = 2, …, Z = 26), and every pair \\(\\begin{bmatrix} u \\\\ v \\end{bmatrix}\\) is multiplied on the left by the key matrix A = \\(\\begin{bmatrix} 2 & 1 \\\\ 3 & 2 \\end{bmatrix}\\) before sending.\n(i) Encode the pair G, O.\n(ii) Show that B = \\(\\begin{bmatrix} 2 & -1 \\\\ -3 & 2 \\end{bmatrix}\\) is the inverse of A.\n(iii) A message arrives as the two coded pairs \\(\\begin{bmatrix} 23 \\\\ 42 \\end{bmatrix}\\) and \\(\\begin{bmatrix} 33 \\\\ 59 \\end{bmatrix}\\). Decode the 4-letter word.",
     "answer": "(i) \\(\\begin{bmatrix} 29 \\\\ 51 \\end{bmatrix}\\)  (iii) DOGS",
     "solutionSteps": [
-      "[1 mark] (i) G = 7, O = 15: A\\(\\begin{bmatrix} 7 \\\\ 15 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 2\\cdot 7 + 15 \\\\ 3\\cdot 7 + 2\\cdot 15 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 29 \\\\ 51 \\end{bmatrix}\\).",
+      "[1 mark] (i) G = 7, O = 15: \\(A\\begin{bmatrix} 7 \\\\ 15 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 2\\cdot 7 + 15 \\\\ 3\\cdot 7 + 2\\cdot 15 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 29 \\\\ 51 \\end{bmatrix}\\).",
       "[1 mark] (ii) AB = \\(\\begin{bmatrix} 4 - 3 & -2 + 2 \\\\ 6 - 6 & -3 + 4 \\end{bmatrix}\\) = I and BA = \\(\\begin{bmatrix} 4 - 3 & 2 - 2 \\\\ -6 + 6 & -3 + 4 \\end{bmatrix}\\) = I, so B = A⁻¹ (the inverse is unique).",
-      "[1 mark] (iii) Decoding uses the original pair = A⁻¹ × coded pair: B\\(\\begin{bmatrix} 23 \\\\ 42 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 46 - 42 \\\\ -69 + 84 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 4 \\\\ 15 \\end{bmatrix}\\), i.e. D, O.",
-      "[1 mark] B\\(\\begin{bmatrix} 33 \\\\ 59 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 66 - 59 \\\\ -99 + 118 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 7 \\\\ 19 \\end{bmatrix}\\), i.e. G, S. The word is DOGS."
+      "[1 mark] (iii) Decoding uses the original pair = A⁻¹ × coded pair: \\(B\\begin{bmatrix} 23 \\\\ 42 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 46 - 42 \\\\ -69 + 84 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 4 \\\\ 15 \\end{bmatrix}\\), i.e. D, O.",
+      "[1 mark] \\(B\\begin{bmatrix} 33 \\\\ 59 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 66 - 59 \\\\ -99 + 118 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 7 \\\\ 19 \\end{bmatrix}\\), i.e. G, S. The word is DOGS."
     ],
     "finalAnswer": "(i) \\(\\begin{bmatrix} 29 \\\\ 51 \\end{bmatrix}\\)  (iii) DOGS",
     "isCompetencyBased": true,

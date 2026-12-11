@@ -60,7 +60,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_BOARD2023S13: CanonicalQuestion[] 
   { id: "C12M-PYQ-2023-65-3-1-26b", classLevel: "12", subject: "Maths", topicKey: "c12-math-differential-equations", subtopic: "Variables separable; homogeneous first order first degree", section: "C", marks: 3, format: "Short", difficulty: "Hard", bloomSkill: "Applying",
     questionText: "Solve the following differential equation : x \\(e^{y/x}\\) − y + x \\(\\frac{dy}{dx}\\) = 0.",
     answer: "\\(e^{-y/x}\\) = log x + C",
-    solutionSteps: ["[1 mark] \\(\\frac{dy}{dx}\\) = y/x − \\(e^{y/x}\\). Put y = vx: v + x \\(\\frac{dv}{dx}\\) = v − \\(e^{v}\\).", "[1 mark] x \\(\\frac{dv}{dx}\\) = −\\(e^{v}\\), so −\\(e^{-v}\\) dv = dx/x.", "[1 mark] Integrating: \\(e^{-v}\\) = log x + C, i.e. \\(e^{-y/x}\\) = log x + C."],
+    solutionSteps: ["[1 mark] \\(\\frac{dy}{dx}\\) = y/x − \\(e^{y/x}\\). Put y = vx: v + x \\(\\frac{dv}{dx}\\) = v − \\(e^{v}\\).", "[1 mark] x \\(\\frac{dv}{dx}\\) = \\(-e^{v}\\), so \\(-e^{-v}\\) dv = dx/x.", "[1 mark] Integrating: \\(e^{-v}\\) = log x + C, i.e. \\(e^{-y/x}\\) = log x + C."],
     finalAnswer: "\\(e^{-y/x}\\) = log x + C",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/3/1",
   },

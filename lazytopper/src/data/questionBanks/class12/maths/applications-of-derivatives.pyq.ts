@@ -77,7 +77,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_PYQ: CanonicalQuestion[] = [
     isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/1/1",
   },
   { id: "C12M-PYQ-2025-24", classLevel: "12", subject: "Maths", topicKey: "c12-math-applications-of-derivatives", subtopic: "Increasing/decreasing functions", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
-    questionText: "Find the intervals in which function f(x) = 5\\(x^{3/2}\\) − 3\\(x^{5/2}\\) is (i) increasing (ii) decreasing.",
+    questionText: "Find the intervals in which function f(x) = \\(5x^{3/2}\\) − \\(3x^{5/2}\\) is (i) increasing (ii) decreasing.",
     answer: "Increasing in [0, 1]; decreasing in [1, ∞)",
     solutionSteps: ["[1 mark] f′(x) = (15/2)√x (1 − x). f′(x) = 0 gives x = 0, 1.", "[0.5 mark] (i) For x ∈ [0, 1], f′(x) ≥ 0, so f is increasing in [0, 1].", "[0.5 mark] (ii) For x ∈ [1, ∞), f′(x) ≤ 0, so f is decreasing in [1, ∞)."],
     finalAnswer: "Increasing in [0, 1]; decreasing in [1, ∞)",

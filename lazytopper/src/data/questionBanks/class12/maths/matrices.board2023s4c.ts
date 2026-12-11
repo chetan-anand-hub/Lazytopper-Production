@@ -7,7 +7,7 @@ import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_MATRICES_BOARD2023S4C: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2023-65-4-1-1", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Addition, multiplication, scalar multiplication and simple properties", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
-    questionText: "If x\\(\\begin{bmatrix} 1 \\\\ 2 \\end{bmatrix}\\) + y\\(\\begin{bmatrix} 2 \\\\ 5 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 4 \\\\ 9 \\end{bmatrix}\\), then :",
+    questionText: "If \\(x\\begin{bmatrix} 1 \\\\ 2 \\end{bmatrix}\\) + \\(y\\begin{bmatrix} 2 \\\\ 5 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 4 \\\\ 9 \\end{bmatrix}\\), then :",
     options: ["x = 1, y = 2", "x = 2, y = 1", "x = 1, y = −1", "x = 3, y = 2"],
     answer: "x = 2, y = 1",
     solutionSteps: ["[1 mark] Equating entries: x + 2y = 4 and 2x + 5y = 9; solving gives y = 1, x = 2. Correct option: (b)."],

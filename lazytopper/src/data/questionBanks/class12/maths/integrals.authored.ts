@@ -114,7 +114,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "4",
     "solutionSteps": [
-      "[1 mark] x|x| is an odd function, so its integral over [−2, 2] is 0. |x| is even: \\(\\int_{-2}^{2} |x|\\,dx\\) = 2\\(\\int_{0}^{2} x\\,dx\\) = 2 · 2 = 4. Total 4. Correct option: (C)."
+      "[1 mark] x|x| is an odd function, so its integral over [−2, 2] is 0. |x| is even: \\(\\int_{-2}^{2} |x|\\,dx\\) = \\(2\\int_{0}^{2} x\\,dx\\) = 2 · 2 = 4. Total 4. Correct option: (C)."
     ],
     "finalAnswer": "(C) 4",
     "isCompetencyBased": false,
@@ -326,7 +326,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "answer": "2/15",
     "solutionSteps": [
       "[1 mark] Put u = 1 − x², so x² = 1 − u and x dx = −du/2; limits x = 0, 1 become u = 1, 0. The integral becomes (1/2)\\(\\int_{0}^{1} (1 - u)\\sqrt{u}\\,du\\).",
-      "[1 mark] (1/2)[2\\(u^{3/2}\\)/3 − 2\\(u^{5/2}\\)/5] from 0 to 1 = (1/2)(2/3 − 2/5) = 2/15."
+      "[1 mark] (1/2)[\\(2u^{3/2}\\)/3 − \\(2u^{5/2}\\)/5] from 0 to 1 = (1/2)(2/3 − 2/5) = 2/15."
     ],
     "finalAnswer": "2/15",
     "isCompetencyBased": false,
@@ -473,7 +473,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "answer": "2π/3",
     "solutionSteps": [
       "[1 mark] Let I = \\(\\int_{0}^{\\pi} x \\sin ^{3}x\\,dx\\). Using \\(\\int_{0}^{a} f(x)\\,dx\\) = \\(\\int_{0}^{a} f(a - x)\\,dx\\): I = ∫ (π − x) sin³x dx. Adding, 2I = π \\(\\int_{0}^{\\pi} \\sin ^{3}x\\,dx\\).",
-      "[1 mark] \\(\\int_{0}^{\\pi} \\sin ^{3}x\\,dx\\) = 2\\(\\int_{0}^{\\pi /2} \\sin ^{3}x\\,dx\\) = 2 \\(\\int_{0}^{\\pi /2} (1 - \\cos ^{2}x) \\sin x\\,dx\\) = 2[−cos x + cos³x/3] from 0 to π/2 = 2(2/3) = 4/3.",
+      "[1 mark] \\(\\int_{0}^{\\pi} \\sin ^{3}x\\,dx\\) = \\(2\\int_{0}^{\\pi /2} \\sin ^{3}x\\,dx\\) = 2 \\(\\int_{0}^{\\pi /2} (1 - \\cos ^{2}x) \\sin x\\,dx\\) = 2[−cos x + cos³x/3] from 0 to π/2 = 2(2/3) = 4/3.",
       "[1 mark] 2I = 4π/3, so I = 2π/3."
     ],
     "finalAnswer": "2π/3",
@@ -498,7 +498,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "answer": "0",
     "solutionSteps": [
       "[1 mark] Let I = \\(\\int_{0}^{\\pi /2} \\sin 2x \\log (\\tan x)\\,dx\\). Replacing x by π/2 − x gives I = \\(\\int_{0}^{\\pi /2} \\sin (\\pi - 2x) \\log (\\cot x)\\,dx\\).",
-      "[1 mark] sin(π − 2x) = sin 2x and log(cot x) = −log(tan x), so I = −\\(\\int_{0}^{\\pi /2} \\sin 2x \\log (\\tan x)\\,dx\\) = −I.",
+      "[1 mark] sin(π − 2x) = sin 2x and log(cot x) = −log(tan x), so I = \\(-\\int_{0}^{\\pi /2} \\sin 2x \\log (\\tan x)\\,dx\\) = −I.",
       "[1 mark] Hence 2I = 0 and I = 0 (the integrand has only integrable logarithmic singularities at the end points)."
     ],
     "finalAnswer": "0",
@@ -757,13 +757,13 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "difficulty": "Hard",
     "bloomSkill": "Applying",
     "questionText": "On a tea estate in Assam, a plucker's picking rate t hours after the shift begins is r(t) = 40 t \\(e^{-t/2}\\) grams per hour (t ≥ 0), where the rate first rises and then falls as the plucker tires. The total weight picked between t = 0 and t = T is \\(\\int_{0}^{T} r(t)\\,dt\\). On the basis of this information, answer the following. (i) Write the integral for the weight picked in the first 4 hours. (ii) Use integration by parts to find ∫ t \\(e^{-t/2}\\) dt. (iii) Hence find the weight picked in the first 4 hours.",
-    "answer": "(i) \\(\\int_{0}^{4} 40t e^{-t/2}\\,dt\\) (ii) −2t \\(e^{-t/2}\\) − 4\\(e^{-t/2}\\) + C (iii) 160 − 480e⁻² grams",
+    "answer": "(i) \\(\\int_{0}^{4} 40t e^{-t/2}\\,dt\\) (ii) −2t \\(e^{-t/2}\\) − \\(4e^{-t/2}\\) + C (iii) 160 − 480e⁻² grams",
     "solutionSteps": [
       "[1 mark] (i) W = \\(\\int_{0}^{4} 40 t e^{-t/2}\\,dt\\) grams.",
-      "[1 mark] (ii) With u = t, dv = \\(e^{-t/2}\\) dt: ∫ t \\(e^{-t/2}\\) dt = −2t \\(e^{-t/2}\\) + 2∫ \\(e^{-t/2}\\) dt = −2t \\(e^{-t/2}\\) − 4\\(e^{-t/2}\\) + C.",
-      "[2 marks] (iii) W = 40[−2t \\(e^{-t/2}\\) − 4\\(e^{-t/2}\\)] from 0 to 4 = 40[(−8e⁻² − 4e⁻²) − (−4)] = 40(4 − 12e⁻²) = 160 − 480e⁻² grams (about 95 g)."
+      "[1 mark] (ii) With u = t, dv = \\(e^{-t/2}\\) dt: ∫ t \\(e^{-t/2}\\) dt = −2t \\(e^{-t/2}\\) + 2∫ \\(e^{-t/2}\\) dt = −2t \\(e^{-t/2}\\) − \\(4e^{-t/2}\\) + C.",
+      "[2 marks] (iii) W = 40[−2t \\(e^{-t/2}\\) − \\(4e^{-t/2}\\)] from 0 to 4 = 40[(−8e⁻² − 4e⁻²) − (−4)] = 40(4 − 12e⁻²) = 160 − 480e⁻² grams (about 95 g)."
     ],
-    "finalAnswer": "(i) \\(\\int_{0}^{4} 40t e^{-t/2}\\,dt\\) (ii) −2t \\(e^{-t/2}\\) − 4\\(e^{-t/2}\\) + C (iii) 160 − 480e⁻² grams",
+    "finalAnswer": "(i) \\(\\int_{0}^{4} 40t e^{-t/2}\\,dt\\) (ii) −2t \\(e^{-t/2}\\) − \\(4e^{-t/2}\\) + C (iii) 160 − 480e⁻² grams",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",

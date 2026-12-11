@@ -32,7 +32,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_SQP: CanonicalQuestion[] = [
     questionText: "A student observes an open-air Honeybee nest on the branch of a tree, whose plane figure is of parabolic shape given by x² = 4y. Then the area (in sq units) of the region bounded by the parabola x² = 4y and the line y = 4 is",
     options: ["32/3", "64/3", "128/3", "256/3"],
     answer: "64/3",
-    solutionSteps: ["[1 mark] The region is symmetric about the y-axis, so area = 2\\(\\int_{0}^{4} 2\\sqrt{y}\\,dy\\) = 4 · (2/3)[\\(y^{3/2}\\)] from 0 to 4 = (8/3) × 8 = 64/3 square units. Correct option: (B)."],
+    solutionSteps: ["[1 mark] The region is symmetric about the y-axis, so area = \\(2\\int_{0}^{4} 2\\sqrt{y}\\,dy\\) = 4 · (2/3)[\\(y^{3/2}\\)] from 0 to 4 = (8/3) × 8 = 64/3 square units. Correct option: (B)."],
     finalAnswer: "(B) 64/3",
     isCompetencyBased: true,
   },

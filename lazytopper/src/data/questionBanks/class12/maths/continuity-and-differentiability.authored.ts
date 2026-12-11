@@ -497,8 +497,8 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "questionText": "If y = \\(e^{2x}\\)(a cos x + b sin x), where a and b are constants, prove that \\(\\frac{d^{2}y}{dx^{2}}\\) − 4 \\(\\frac{dy}{dx}\\) + 5y = 0.",
     "answer": "\\(\\frac{d^{2}y}{dx^{2}}\\) − 4 \\(\\frac{dy}{dx}\\) + 5y = 0 (shown)",
     "solutionSteps": [
-      "[1 mark] \\(\\frac{dy}{dx}\\) = 2\\(e^{2x}\\)(a cos x + b sin x) + \\(e^{2x}\\)(−a sin x + b cos x) = 2y + \\(e^{2x}\\)(b cos x − a sin x).",
-      "[1 mark] \\(\\frac{d^{2}y}{dx^{2}}\\) = 2 \\(\\frac{dy}{dx}\\) + 2\\(e^{2x}\\)(b cos x − a sin x) + \\(e^{2x}\\)(−b sin x − a cos x) = 2 \\(\\frac{dy}{dx}\\) + 2(\\(\\frac{dy}{dx}\\) − 2y) − y.",
+      "[1 mark] \\(\\frac{dy}{dx}\\) = \\(2e^{2x}\\)(a cos x + b sin x) + \\(e^{2x}\\)(−a sin x + b cos x) = 2y + \\(e^{2x}\\)(b cos x − a sin x).",
+      "[1 mark] \\(\\frac{d^{2}y}{dx^{2}}\\) = 2 \\(\\frac{dy}{dx}\\) + \\(2e^{2x}\\)(b cos x − a sin x) + \\(e^{2x}\\)(−b sin x − a cos x) = 2 \\(\\frac{dy}{dx}\\) + 2(\\(\\frac{dy}{dx}\\) − 2y) − y.",
       "[1 mark] So \\(\\frac{d^{2}y}{dx^{2}}\\) = 4 \\(\\frac{dy}{dx}\\) − 5y, i.e. \\(\\frac{d^{2}y}{dx^{2}}\\) − 4 \\(\\frac{dy}{dx}\\) + 5y = 0."
     ],
     "finalAnswer": "\\(\\frac{d^{2}y}{dx^{2}}\\) − 4 \\(\\frac{dy}{dx}\\) + 5y = 0 (shown)",
@@ -599,7 +599,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "questionText": "If y = \\((x + \\sqrt{1 + x^{2}})^{m}\\), prove that (1 + x²) \\(\\frac{d^{2}y}{dx^{2}}\\) + x \\(\\frac{dy}{dx}\\) − m²y = 0.",
     "answer": "(1 + x²) \\(\\frac{d^{2}y}{dx^{2}}\\) + x \\(\\frac{dy}{dx}\\) − m²y = 0 (shown)",
     "solutionSteps": [
-      "[1 mark] \\(\\frac{dy}{dx}\\) = m\\((x + \\sqrt{1 + x^{2}})^{m-1}\\) · (1 + x/√(1 + x²)) = m\\((x + \\sqrt{1 + x^{2}})^{m}\\)/√(1 + x²) = m y/√(1 + x²).",
+      "[1 mark] \\(\\frac{dy}{dx}\\) = \\(m(x + \\sqrt{1 + x^{2}})^{m-1}\\) · (1 + x/√(1 + x²)) = \\(m(x + \\sqrt{1 + x^{2}})^{m}\\)/√(1 + x²) = m y/√(1 + x²).",
       "[1 mark] Hence √(1 + x²) · \\(\\frac{dy}{dx}\\) = m y.",
       "[1 mark] Differentiate again: √(1 + x²) \\(\\frac{d^{2}y}{dx^{2}}\\) + (x/√(1 + x²)) \\(\\frac{dy}{dx}\\) = m \\(\\frac{dy}{dx}\\).",
       "[1 mark] Multiply by √(1 + x²): (1 + x²) \\(\\frac{d^{2}y}{dx^{2}}\\) + x \\(\\frac{dy}{dx}\\) = m√(1 + x²) \\(\\frac{dy}{dx}\\).",

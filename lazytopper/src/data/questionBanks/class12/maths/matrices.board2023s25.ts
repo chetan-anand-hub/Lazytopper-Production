@@ -17,7 +17,7 @@ export const C12_MATHS_MATRICES_BOARD2023S25: CanonicalQuestion[] = [
     questionText: "If \\(\\begin{bmatrix} 2 & 0 \\\\ 5 & 4 \\end{bmatrix}\\) = P + Q, where P is a symmetric and Q is a skew symmetric matrix, then Q is equal to",
     options: ["\\(\\begin{bmatrix} 2 & \\frac{5}{2} \\\\ \\frac{5}{2} & 4 \\end{bmatrix}\\)", "\\(\\begin{bmatrix} 0 & -\\frac{5}{2} \\\\ \\frac{5}{2} & 0 \\end{bmatrix}\\)", "\\(\\begin{bmatrix} 0 & \\frac{5}{2} \\\\ -\\frac{5}{2} & 0 \\end{bmatrix}\\)", "\\(\\begin{bmatrix} 2 & -\\frac{5}{2} \\\\ \\frac{5}{2} & 4 \\end{bmatrix}\\)"],
     answer: "\\(\\begin{bmatrix} 0 & -\\frac{5}{2} \\\\ \\frac{5}{2} & 0 \\end{bmatrix}\\)",
-    solutionSteps: ["[1 mark] Q = (A − \\(A^{T}\\))/2 = ½(\\(\\begin{bmatrix} 2 & 0 \\\\ 5 & 4 \\end{bmatrix}\\) − \\(\\begin{bmatrix} 2 & 5 \\\\ 0 & 4 \\end{bmatrix}\\)) = ½\\(\\begin{bmatrix} 0 & -5 \\\\ 5 & 0 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 0 & -\\frac{5}{2} \\\\ \\frac{5}{2} & 0 \\end{bmatrix}\\). Correct option: (b)."],
+    solutionSteps: ["[1 mark] Q = (A − \\(A^{T}\\))/2 = ½(\\(\\begin{bmatrix} 2 & 0 \\\\ 5 & 4 \\end{bmatrix}\\) − \\(\\begin{bmatrix} 2 & 5 \\\\ 0 & 4 \\end{bmatrix}\\)) = \\(\\frac{1}{2}\\begin{bmatrix} 0 & -5 \\\\ 5 & 0 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 0 & -\\frac{5}{2} \\\\ \\frac{5}{2} & 0 \\end{bmatrix}\\). Correct option: (b)."],
     finalAnswer: "(b) \\(\\begin{bmatrix} 0 & -\\frac{5}{2} \\\\ \\frac{5}{2} & 0 \\end{bmatrix}\\)",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/1",
   },

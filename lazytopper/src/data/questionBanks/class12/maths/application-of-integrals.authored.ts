@@ -56,7 +56,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED: CanonicalQuestion[] = 
     ],
     "answer": "16π/3 − 4√3",
     "solutionSteps": [
-      "[1 mark] Area = 2\\(\\int_{2}^{4} \\sqrt{16 - x^{2}}\\,dx\\) = \\(\\Big[ x\\sqrt{16 - x^{2}} + 16 \\sin ^{-1}(x/4) \\Big]_{2}^{4}\\) = (0 + 8π) − (4√3 + 16π/6) = 16π/3 − 4√3. Correct option: (D)."
+      "[1 mark] Area = \\(2\\int_{2}^{4} \\sqrt{16 - x^{2}}\\,dx\\) = \\(\\Big[ x\\sqrt{16 - x^{2}} + 16 \\sin ^{-1}(x/4) \\Big]_{2}^{4}\\) = (0 + 8π) − (4√3 + 16π/6) = 16π/3 − 4√3. Correct option: (D)."
     ],
     "finalAnswer": "(D) 16π/3 − 4√3",
     "isCompetencyBased": false,
@@ -114,7 +114,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED: CanonicalQuestion[] = 
     ],
     "answer": "24",
     "solutionSteps": [
-      "[1 mark] The curves meet where x² = 36, i.e. x = ±6. Area = \\(\\int_{-6}^{6} (3 - x^{2}/12)\\,dx\\) = 2\\(\\Big[ 3x - x^{3}/36 \\Big]_{0}^{6}\\) = 2(18 − 6) = 24. Correct option: (B)."
+      "[1 mark] The curves meet where x² = 36, i.e. x = ±6. Area = \\(\\int_{-6}^{6} (3 - x^{2}/12)\\,dx\\) = \\(2\\Big[ 3x - x^{3}/36 \\Big]_{0}^{6}\\) = 2(18 − 6) = 24. Correct option: (B)."
     ],
     "finalAnswer": "(B) 24",
     "isCompetencyBased": false,
@@ -221,7 +221,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED: CanonicalQuestion[] = 
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area enclosed by the ellipse x²/25 + y²/9 = 1 is 15π square units. Reason (R): The area is 4\\(\\int_{0}^{5} (3/5)\\sqrt{25 - x^{2}}\\,dx\\), and \\(\\int_{0}^{5} \\sqrt{25 - x^{2}}\\,dx\\) = 25π/4.",
+    "questionText": "Assertion (A): The area enclosed by the ellipse x²/25 + y²/9 = 1 is 15π square units. Reason (R): The area is \\(4\\int_{0}^{5} (3/5)\\sqrt{25 - x^{2}}\\,dx\\), and \\(\\int_{0}^{5} \\sqrt{25 - x^{2}}\\,dx\\) = 25π/4.",
     "options": [
       "Both (A) and (R) are true and (R) is the correct explanation for (A).",
       "Both (A) and (R) are true but (R) is not the correct explanation for (A).",
@@ -230,7 +230,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED: CanonicalQuestion[] = 
     ],
     "answer": "Both (A) and (R) are true and (R) is the correct explanation for (A).",
     "solutionSteps": [
-      "[1 mark] y = ±(3/5)√(25 − x²), and the ellipse is symmetric about both axes, so area = 4\\(\\int_{0}^{5} (3/5)\\sqrt{25 - x^{2}}\\,dx\\). \\(\\int_{0}^{5} \\sqrt{25 - x^{2}}\\,dx\\) = \\(\\Big[ x/2 \\sqrt{25 - x^{2}} + (25/2) \\sin ^{-1}(x/5) \\Big]_{0}^{5}\\) = 25π/4. Hence area = 4 · (3/5) · 25π/4 = 15π. Both A and R are true and R gives the working for A. Correct option: (A)."
+      "[1 mark] y = ±(3/5)√(25 − x²), and the ellipse is symmetric about both axes, so area = \\(4\\int_{0}^{5} (3/5)\\sqrt{25 - x^{2}}\\,dx\\). \\(\\int_{0}^{5} \\sqrt{25 - x^{2}}\\,dx\\) = \\(\\Big[ x/2 \\sqrt{25 - x^{2}} + (25/2) \\sin ^{-1}(x/5) \\Big]_{0}^{5}\\) = 25π/4. Hence area = 4 · (3/5) · 25π/4 = 15π. Both A and R are true and R gives the working for A. Correct option: (A)."
     ],
     "finalAnswer": "(A) Both (A) and (R) are true and (R) is the correct explanation for (A).",
     "isCompetencyBased": false,
@@ -253,7 +253,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED: CanonicalQuestion[] = 
     "questionText": "Find the area of the region bounded by the parabola y² = 16x and the line x = 4.",
     "answer": "128/3 square units",
     "solutionSteps": [
-      "[1 mark] The region is symmetric about the x-axis; for x from 0 to 4, y = ±4√x, so area = 2\\(\\int_{0}^{4} 4\\sqrt{x}\\,dx\\).",
+      "[1 mark] The region is symmetric about the x-axis; for x from 0 to 4, y = ±4√x, so area = \\(2\\int_{0}^{4} 4\\sqrt{x}\\,dx\\).",
       "[1 mark] = 8 · \\(\\Big[ 2x^{3/2}/3 \\Big]_{0}^{4}\\) = 8 · (2 · 8/3) = 128/3 square units."
     ],
     "finalAnswer": "128/3 square units",
@@ -301,8 +301,8 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED: CanonicalQuestion[] = 
     "questionText": "Using integration, find the area of the region bounded by y = 2 − |x| and the x-axis.",
     "answer": "4 square units",
     "solutionSteps": [
-      "[1 mark] y = 2 − |x| meets the x-axis at x = ±2 and is symmetric about the y-axis, so area = 2\\(\\int_{0}^{2} (2 - x)\\,dx\\).",
-      "[1 mark] = 2\\(\\Big[ 2x - x^{2}/2 \\Big]_{0}^{2}\\) = 2(4 − 2) = 4 square units."
+      "[1 mark] y = 2 − |x| meets the x-axis at x = ±2 and is symmetric about the y-axis, so area = \\(2\\int_{0}^{2} (2 - x)\\,dx\\).",
+      "[1 mark] = \\(2\\Big[ 2x - x^{2}/2 \\Big]_{0}^{2}\\) = 2(4 − 2) = 4 square units."
     ],
     "finalAnswer": "4 square units",
     "isCompetencyBased": false,
@@ -448,7 +448,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED: CanonicalQuestion[] = 
     "answer": "25 sin⁻¹(4/5) − 12 square units",
     "solutionSteps": [
       "[1 mark] The line y = 3 meets the circle at x = ±4. The region lies between y = 3 and y = √(25 − x²) for −4 ≤ x ≤ 4.",
-      "[1 mark] Area = 2\\(\\int_{0}^{4} (\\sqrt{25 - x^{2}} - 3)\\,dx\\) = 2\\(\\Big[ (x/2)\\sqrt{25 - x^{2}} + (25/2) \\sin ^{-1}(x/5) - 3x \\Big]_{0}^{4}\\).",
+      "[1 mark] Area = \\(2\\int_{0}^{4} (\\sqrt{25 - x^{2}} - 3)\\,dx\\) = \\(2\\Big[ (x/2)\\sqrt{25 - x^{2}} + (25/2) \\sin ^{-1}(x/5) - 3x \\Big]_{0}^{4}\\).",
       "[1 mark] = 2[6 + (25/2) sin⁻¹(4/5) − 12] = 25 sin⁻¹(4/5) − 12 ≈ 11.18 square units."
     ],
     "finalAnswer": "25 sin⁻¹(4/5) − 12 square units",
@@ -547,7 +547,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED: CanonicalQuestion[] = 
     "questionText": "Find the area of the region of the ellipse x²/16 + y²/4 = 1 that lies to the right of the line x = 2√2.",
     "answer": "2π − 4 square units",
     "solutionSteps": [
-      "[1 mark] Here y = ±(1/2)√(16 − x²), so the area is 2\\(\\int_{2\\sqrt{2}}^{4} (1/2)\\sqrt{16 - x^{2}}\\,dx\\) = \\(\\int_{2\\sqrt{2}}^{4} \\sqrt{16 - x^{2}}\\,dx\\).",
+      "[1 mark] Here y = ±(1/2)√(16 − x²), so the area is \\(2\\int_{2\\sqrt{2}}^{4} (1/2)\\sqrt{16 - x^{2}}\\,dx\\) = \\(\\int_{2\\sqrt{2}}^{4} \\sqrt{16 - x^{2}}\\,dx\\).",
       "[1 mark] = [(x/2)√(16 − x²) + 8 sin⁻¹(x/4)] from 2√2 to 4.",
       "[1 mark] At x = 4: 0 + 8(π/2) = 4π. At x = 2√2: (√2)(2√2) + 8(π/4) = 4 + 2π. Difference: 2π − 4 square units."
     ],
@@ -602,7 +602,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED: CanonicalQuestion[] = 
       "[1 mark] Intersection: m²x² = 4ax gives x = 0 and x = 4a/m².",
       "[1 mark] On this interval the parabola y = 2√a √x is above the line y = mx, so area = \\(\\int_{0}^{4a/m^{2}} (2\\sqrt{a} \\sqrt{x} - mx)\\,dx\\).",
       "[1 mark] = 2√a · (2/3)\\((4a/m^{2})^{3/2}\\) − (m/2)(4a/m²)².",
-      "[1 mark] \\((4a/m^{2})^{3/2}\\) = 8\\(a^{3/2}\\)/m³, so the first term is (4√a/3)(8\\(a^{3/2}\\)/m³) = 32a²/(3m³); the second term is (m/2)(16a²/m⁴) = 8a²/m³.",
+      "[1 mark] \\((4a/m^{2})^{3/2}\\) = \\(8a^{3/2}\\)/m³, so the first term is (4√a/3)(\\(8a^{3/2}\\)/m³) = 32a²/(3m³); the second term is (m/2)(16a²/m⁴) = 8a²/m³.",
       "[1 mark] Area = 32a²/(3m³) − 24a²/(3m³) = 8a²/(3m³). For y² = 12x we have a = 3, and y = x has m = 1, so the area is 8 · 9/3 = 24 square units."
     ],
     "finalAnswer": "Area = 8a²/(3m³); for y² = 12x and y = x the area is 24 square units",
@@ -654,7 +654,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED: CanonicalQuestion[] = 
     "answer": "4√3 + 8π/3 square units",
     "solutionSteps": [
       "[1 mark] The ellipse is x²/4 + y²/16 = 1, so y = ±2√(4 − x²).",
-      "[1 mark] By symmetry about both axes, the required area = 4\\(\\int_{0}^{1} 2\\sqrt{4 - x^{2}}\\,dx\\) = 8\\(\\int_{0}^{1} \\sqrt{4 - x^{2}}\\,dx\\).",
+      "[1 mark] By symmetry about both axes, the required area = \\(4\\int_{0}^{1} 2\\sqrt{4 - x^{2}}\\,dx\\) = \\(8\\int_{0}^{1} \\sqrt{4 - x^{2}}\\,dx\\).",
       "[1 mark] ∫ √(4 − x²) dx = (x/2)√(4 − x²) + 2 sin⁻¹(x/2).",
       "[1 mark] Between 0 and 1: (1/2)√3 + 2 sin⁻¹(1/2) − 0 = √3/2 + π/3.",
       "[1 mark] Area = 8(√3/2 + π/3) = 4√3 + 8π/3 square units."
@@ -735,7 +735,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED: CanonicalQuestion[] = 
     "answer": "(i) 8 m (ii) 128/3 m² (iii) volume 1280 m³; cost ₹1,92,000",
     "solutionSteps": [
       "[1 mark] (i) y = 0 gives x² = 16, so x = ±4 and the width is 8 m.",
-      "[1 mark] (ii) Area = \\(\\int_{-4}^{4} (8 - x^{2}/2)\\,dx\\) = 2\\(\\Big[ 8x - x^{3}/6 \\Big]_{0}^{4}\\) = 2(32 − 32/3) = 128/3 m².",
+      "[1 mark] (ii) Area = \\(\\int_{-4}^{4} (8 - x^{2}/2)\\,dx\\) = \\(2\\Big[ 8x - x^{3}/6 \\Big]_{0}^{4}\\) = 2(32 − 32/3) = 128/3 m².",
       "[2 marks] (iii) Volume = (128/3)(30) = 1280 m³. Cost = 1280 × 150 = ₹1,92,000."
     ],
     "finalAnswer": "(i) 8 m (ii) 128/3 m² (iii) volume 1280 m³; cost ₹1,92,000",
@@ -786,7 +786,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED: CanonicalQuestion[] = 
     "solutionSteps": [
       "[1 mark] (i) Semi-axes are a = 20 and b = 15, so the pool is 40 m long and 30 m wide.",
       "[1 mark] (ii) Area of the ellipse = πab = π(20)(15) = 300π m².",
-      "[2 marks] (iii) y = ±(3/4)√(400 − x²), so area = 4 · (3/4) \\(\\int_{0}^{10} \\sqrt{400 - x^{2}}\\,dx\\) = 3\\(\\Big[ (x/2)\\sqrt{400 - x^{2}} + 200 \\sin ^{-1}(x/20) \\Big]_{0}^{10}\\) = 3(50√3 + 200 · π/6) = 150√3 + 100π ≈ 574 m²."
+      "[2 marks] (iii) y = ±(3/4)√(400 − x²), so area = 4 · (3/4) \\(\\int_{0}^{10} \\sqrt{400 - x^{2}}\\,dx\\) = \\(3\\Big[ (x/2)\\sqrt{400 - x^{2}} + 200 \\sin ^{-1}(x/20) \\Big]_{0}^{10}\\) = 3(50√3 + 200 · π/6) = 150√3 + 100π ≈ 574 m²."
     ],
     "finalAnswer": "(i) length 40 m, width 30 m (ii) 300π m² (iii) 150√3 + 100π m² ≈ 574 m²",
     "isCompetencyBased": true,

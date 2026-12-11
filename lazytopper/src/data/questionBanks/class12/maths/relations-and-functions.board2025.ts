@@ -44,7 +44,7 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2025: CanonicalQuestion[] = 
   { id: "C12M-PYQ-2025-65-4-1-26a", classLevel: "12", subject: "Maths", topicKey: "c12-math-relations-and-functions", subtopic: "One-one and onto functions", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "If f : \\(\\mathbb{R}^{+}\\) → \\(\\mathbb{R}\\) is defined as f(x) = \\(\\log _{a}x\\) (a > 0 and a ≠ 1), prove that f is a bijection. (\\(\\mathbb{R}^{+}\\) is a set of all positive real numbers.)",
     answer: "f is a bijection",
-    solutionSteps: ["[1.5 marks] One-one: let x₁, x₂ ∈ \\(\\mathbb{R}^{+}\\) with f(x₁) = f(x₂). Then \\(\\log _{a}x\\)₁ = \\(\\log _{a}x\\)₂, so x₁ = x₂. Hence f is one-one.", "[1.5 marks] Onto: let y ∈ \\(\\mathbb{R}\\) and y = \\(\\log _{a}x\\). Then x = \\(a^{y}\\) ∈ \\(\\mathbb{R}^{+}\\) for every y ∈ \\(\\mathbb{R}\\), so f is onto. Hence f is a bijection."],
+    solutionSteps: ["[1.5 marks] One-one: let x₁, x₂ ∈ \\(\\mathbb{R}^{+}\\) with f(x₁) = f(x₂). Then \\(\\log _{a}x_{1}\\) = \\(\\log _{a}x_{2}\\), so x₁ = x₂. Hence f is one-one.", "[1.5 marks] Onto: let y ∈ \\(\\mathbb{R}\\) and y = \\(\\log _{a}x\\). Then x = \\(a^{y}\\) ∈ \\(\\mathbb{R}^{+}\\) for every y ∈ \\(\\mathbb{R}\\), so f is onto. Hence f is a bijection."],
     finalAnswer: "f is a bijection",
     isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/4/1",
   },

@@ -45,7 +45,7 @@ export const C12_MATHS_INTEGRALS_BOARD2024S45: CanonicalQuestion[] = [
     questionText: "The value of \\(\\int\\limits_{-1}^{1} |x|\\,dx\\) is :",
     options: ["−2", "−1", "1", "2"],
     answer: "1",
-    solutionSteps: ["[1 mark] |x| is even, so \\(\\int\\limits_{-1}^{1} |x|dx\\) = 2\\(\\int\\limits_{0}^{1} x\\,dx\\) = 2 × 1/2 = 1. Correct option: (c)."],
+    solutionSteps: ["[1 mark] |x| is even, so \\(\\int\\limits_{-1}^{1} |x|dx\\) = \\(2\\int\\limits_{0}^{1} x\\,dx\\) = 2 × 1/2 = 1. Correct option: (c)."],
     finalAnswer: "(c) 1",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/4/2",
   },

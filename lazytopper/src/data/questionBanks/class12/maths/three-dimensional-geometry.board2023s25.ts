@@ -98,7 +98,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_BOARD2023S25: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2023-65-5-2-25", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Find the angle between the following two lines : \\(\\vec{r} = 2\\hat{\\imath} - 5\\hat{\\jmath} + \\hat{k} + \\lambda (3\\hat{\\imath} + 2\\hat{\\jmath} + 6\\hat{k})\\); \\(\\vec{r} = 7\\hat{\\imath} - 6\\hat{k} + \\mu (\\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k})\\).",
     answer: "cos⁻¹(19/21)",
-    solutionSteps: ["[1 mark] cos θ = |(3\\(\\hat{\\imath}\\) + 2\\(\\hat{\\jmath}\\) + 6\\(\\hat{k}\\)) · (\\(\\hat{\\imath}\\) + 2\\(\\hat{\\jmath}\\) + 2\\(\\hat{k}\\))|/(√(9 + 4 + 36) · √(1 + 4 + 4)) = (3 + 4 + 12)/(7 × 3) = 19/21.", "[1 mark] θ = cos⁻¹(19/21)."],
+    solutionSteps: ["[1 mark] cos θ = |(\\(3\\hat{\\imath}\\) + \\(2\\hat{\\jmath}\\) + \\(6\\hat{k}\\)) · (\\(\\hat{\\imath}\\) + \\(2\\hat{\\jmath}\\) + \\(2\\hat{k}\\))|/(√(9 + 4 + 36) · √(1 + 4 + 4)) = (3 + 4 + 12)/(7 × 3) = 19/21.", "[1 mark] θ = cos⁻¹(19/21)."],
     finalAnswer: "cos⁻¹(19/21)",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/5/2",
   },
