@@ -1,0 +1,66 @@
+// Class 12 Applied Mathematics (241) - CBSE Class XII Applied Mathematics (241) board papers 2022-2026, main and compartment (C12A-PYQ-<year>[-COMPTT]-<set>-<qno>[A|B]). Chapter: Valuation of Bonds (c12-amath-bond-valuation).
+// C12-AMATH-OFFICIAL-1. Transcribed from the official question papers (cbse.gov.in / cbseacademic.nic.in); answers and "[N mark]" step splits
+// from the official marking schemes and every numeric answer recomputed independently. The paper's own notation is kept (owner ruling).
+// Rows whose scheme was written by LazyTopper (no official marking scheme staged) are listed in ../schemeProvenance.ts; corrected keys there too.
+// Term-2 (2022, SQP 2021-22 T2) mapping as the 041 bank: 2-mark -> B, 3-mark -> C, 4-mark case -> E, 4-mark long answer -> 3-mark Section C.
+import type { CanonicalQuestion } from "../../../predictionTypes";
+
+export const C12A_BOND_VALUATION_PYQ: CanonicalQuestion[] = [
+  {
+    id: "C12A-PYQ-2022-COMPTT-465-SET4-C-12A",
+    classLevel: "12",
+    subject: "Maths",
+    topicKey: "c12-amath-bond-valuation",
+    subtopic: "Bond valuation: present value approach",
+    section: "C",
+    marks: 3,
+    format: "Short",
+    difficulty: "Medium",
+    bloomSkill: "Applying",
+    questionText: "Mrs. Jain is considering to buy a ₹ 1,000 par value bond bearing a coupon rate of 11% that matures after 5 years. She wants a minimum rate of return of 15%. The bond is currently sold at ₹ 870. Should she buy the bond ? Justify your answer. [Given : (1·15)⁻⁵ = 0·4971]",
+    answer: "Value ≈ ₹ 865.89 < price ₹ 870, so she should not buy the bond.",
+    solutionSteps: ["[1 mark] Coupon C = 11% of 1000 = ₹ 110, F = ₹ 1,000, i = 0·15, n = 5.", "[1 mark] V = C[1 − (1 + i)⁻ⁿ]/i + F(1 + i)⁻ⁿ = 110 × 0·5029/0·15 + 1000 × 0·4971 = 368·79 + 497·10 ≈ ₹ 865.89.", "[1 mark] The bond's value (₹ 865.89) is less than its price (₹ 870), so she should not buy it."],
+    finalAnswer: "Value ≈ ₹ 865.89 < price ₹ 870, so she should not buy the bond.",
+    isCompetencyBased: true,
+    pyqYear: "2022",
+    pyqSet: "465-SET4-C",
+  },
+  {
+    id: "C12A-PYQ-2026-465-30",
+    classLevel: "12",
+    subject: "Maths",
+    topicKey: "c12-amath-bond-valuation",
+    subtopic: "Bond valuation: present value approach",
+    section: "C",
+    marks: 3,
+    format: "Short",
+    difficulty: "Medium",
+    bloomSkill: "Applying",
+    questionText: "A company XYZ Ltd. has issued a bond having a face value of ₹ 10,000 paying annual dividend at 8·5% p.a. The bond will be redeemed at par at the end of 10 years. Find the purchase value of this bond, if the investor wishes a yield rate of 8%. [Given : (1·08)⁻¹⁰ = 0·46319349]",
+    answer: "≈ ₹ 10,335.50",
+    solutionSteps: ["[1 mark] F = C = ₹ 10,000, coupon R = 8·5% of 10000 = ₹ 850, i = 0·08, n = 10.", "[1 mark] V = R[1 − (1 + i)⁻ⁿ]/i + C(1 + i)⁻ⁿ = 850 × 0·53680651/0·08 + 10000 × 0·46319349", "[1 mark] = 5703·57 + 4631·93 ≈ ₹ 10,335.50."],
+    finalAnswer: "≈ ₹ 10,335.50",
+    isCompetencyBased: true,
+    pyqYear: "2026",
+    pyqSet: "465",
+  },
+  {
+    id: "C12A-PYQ-2026-COMPTT-465-7-29",
+    classLevel: "12",
+    subject: "Maths",
+    topicKey: "c12-amath-bond-valuation",
+    subtopic: "Bond valuation: present value approach",
+    section: "C",
+    marks: 3,
+    format: "Short",
+    difficulty: "Medium",
+    bloomSkill: "Applying",
+    questionText: "Mrs. Anita is considering a ₹ 1,000 par value bond bearing a coupon rate of 11% that matures after 5 years, and the bond will be redeemed at par. She wants a minimum rate of return of 15%. The bond is currently available at ₹ 870. Should she buy the bond ? [Given : (1·15)⁻⁵ = 0·497]",
+    answer: "Value ≈ ₹ 865.87 < ₹ 870, so she should not buy it.",
+    solutionSteps: ["[0.5 mark] Coupon R = ₹ 110, n = 5, i = 0·15, redemption value ₹ 1,000.", "[1 mark] V = 110[1 − (1·15)⁻⁵]/0·15 + 1000(1·15)⁻⁵ = 110 × 0·503/0·15 + 497.", "[1 mark] ≈ 368·87 + 497 = ₹ 865.87.", "[0.5 mark] The value is less than the price of ₹ 870, so she should not buy the bond."],
+    finalAnswer: "Value ≈ ₹ 865.87 < ₹ 870, so she should not buy it.",
+    isCompetencyBased: true,
+    pyqYear: "2026",
+    pyqSet: "465-7",
+  },
+];
