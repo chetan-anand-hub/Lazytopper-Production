@@ -486,15 +486,15 @@ export const C12_MATHS_PROBABILITY_AUTHORED2: CanonicalQuestion[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Three friends Asha, Bilal and Chitra try to solve a puzzle printed in a newspaper, independently of one another. The probabilities that they solve it are 1/2, 2/5 and 3/4 respectively. Based on the above information, answer the following questions: (i) Find the probability that all three of them solve the puzzle. (ii) Find the probability that the puzzle is solved. (iii) Find the probability that exactly one of them solves the puzzle.",
-    "answer": "(i) 3/20 (ii) 37/40 (iii) 7/20",
+    "questionText": "Three friends Asha, Bilal and Chitra try to solve a puzzle printed in a newspaper, independently of one another. The probabilities that they solve it are 2/3, 3/5 and 1/4 respectively. Based on the above information, answer the following questions: (i) Find the probability that all three of them solve the puzzle. (ii) Find the probability that the puzzle is solved. (iii) Find the probability that exactly one of them solves the puzzle.",
+    "answer": "(i) 1/10 (ii) 9/10 (iii) 23/60",
     "solutionSteps": [
-      "[1 mark] (i) By independence, P(A ∩ B ∩ C) = (1/2)(2/5)(3/4) = 3/20.",
-      "[1 mark] (ii) P(none solves) = (1/2)(3/5)(1/4) = 3/40, so P(puzzle solved) = 1 − 3/40 = 37/40.",
-      "[1 mark] (iii) P(exactly one) = P(A)P(B′)P(C′) + P(A′)P(B)P(C′) + P(A′)P(B′)P(C) = (1/2)(3/5)(1/4) + (1/2)(2/5)(1/4) + (1/2)(3/5)(3/4).",
-      "[1 mark] = 3/40 + 2/40 + 9/40 = 14/40 = 7/20."
+      "[1 mark] (i) By independence, P(A ∩ B ∩ C) = (2/3)(3/5)(1/4) = 1/10.",
+      "[1 mark] (ii) P(none solves) = (1/3)(2/5)(3/4) = 1/10, so P(puzzle solved) = 1 − 1/10 = 9/10.",
+      "[1 mark] (iii) P(exactly one) = P(A)P(B′)P(C′) + P(A′)P(B)P(C′) + P(A′)P(B′)P(C) = (2/3)(2/5)(3/4) + (1/3)(3/5)(3/4) + (1/3)(2/5)(1/4).",
+      "[1 mark] = 12/60 + 9/60 + 2/60 = 23/60."
     ],
-    "finalAnswer": "(i) 3/20 (ii) 37/40 (iii) 7/20",
+    "finalAnswer": "(i) 1/10 (ii) 9/10 (iii) 23/60",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
