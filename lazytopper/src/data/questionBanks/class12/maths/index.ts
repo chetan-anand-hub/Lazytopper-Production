@@ -369,7 +369,6 @@ import { C12_MATHS_VECTORS_CBSE3 } from "./vectors.cbse3";
 import { C12_MATHS_APPLICATION_OF_INTEGRALS_RESTORE2 } from "./application-of-integrals.restore2";
 import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_RESTORE2 } from "./continuity-and-differentiability.restore2";
 import { C12_MATHS_INVERSE_TRIG_RESTORE2 } from "./inverse-trigonometric-functions.restore2";
-// C12-AUTHORED-2 C
 import { C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2_SAMPLE } from "./application-of-integrals.authored2sample";
 import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2_SAMPLE } from "./applications-of-derivatives.authored2sample";
 import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED2_SAMPLE } from "./continuity-and-differentiability.authored2sample";
@@ -711,7 +710,6 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_APPLICATION_OF_INTEGRALS_RESTORE2,
   ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_RESTORE2,
   ...C12_MATHS_INVERSE_TRIG_RESTORE2,
-  // C12-AUTHORED-2 C
   ...C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2_SAMPLE,
   ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2_SAMPLE,
   ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED2_SAMPLE,
