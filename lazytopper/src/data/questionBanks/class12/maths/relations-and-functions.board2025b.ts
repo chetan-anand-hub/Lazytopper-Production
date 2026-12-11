@@ -1,0 +1,43 @@
+// Class 12 Maths — CBSE board-paper PYQs 2025 (lane B: sets 65/2/2, 65/2/3, 65/4/2, 65/4/3, 65/5/1-3), chapter: relations-and-functions
+// Source: CBSE Class XII Mathematics (041) 2025 question papers + marking schemes (cbse.gov.in). Transcribed from 200-dpi page images;
+// answers and step marks checked against each set's marking scheme. Notation as in the .pyq.ts files. ncertRef unset.
+import type { CanonicalQuestion } from "../../../predictionTypes";
+
+export const C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2025B: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2025-65-2-2-27", classLevel: "12", subject: "Maths", topicKey: "c12-math-relations-and-functions", subtopic: "One-one and onto functions", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Understanding",
+    questionText: "Prove that f : N → N defined as f(x) = ax + b (a, b ∈ N) is one-one but not onto.",
+    answer: "f is one-one but not onto",
+    solutionSteps: ["[1.5 marks] One-one: let x₁, x₂ ∈ N with f(x₁) = f(x₂). Then ax₁ + b = ax₂ + b, so x₁ = x₂ (a ≠ 0). Hence f is one-one.", "[1.5 marks] Onto: for y ∈ N (codomain), f(x) = y needs ax + b = y, i.e. x = (y − b)/a, which may not belong to N (e.g. y = b gives x = 0 ∉ N). Hence f is not onto."],
+    finalAnswer: "f is one-one but not onto",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/2/2",
+  },
+  { id: "C12M-PYQ-2025-65-2-3-27", classLevel: "12", subject: "Maths", topicKey: "c12-math-relations-and-functions", subtopic: "Types of relations: reflexive, symmetric, transitive, equivalence", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Let R be a relation on the set of real numbers ℝ defined as {(x, y) : x − y + √3 is an irrational number, x, y ∈ ℝ}. Verify R for reflexivity, symmetry and transitivity.",
+    answer: "R is reflexive but neither symmetric nor transitive",
+    solutionSteps: ["[1 mark] Reflexive: for x ∈ ℝ, x − x + √3 = √3 is irrational, so (x, x) ∈ R. R is reflexive.", "[1 mark] Symmetric: (√3, 2) ∈ R since √3 − 2 + √3 = 2(√3 − 1) is irrational; but 2 − √3 + √3 = 2 is rational, so (2, √3) ∉ R. R is not symmetric.", "[1 mark] Transitive: (−√3, √3) ∈ R (−√3 − √3 + √3 = −√3 is irrational) and (√3, 2) ∈ R, but (−√3, 2) ∉ R since −√3 − 2 + √3 = −2 is rational. R is not transitive."],
+    finalAnswer: "R is reflexive but neither symmetric nor transitive",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/2/3",
+  },
+  { id: "C12M-PYQ-2025-65-5-1-20", classLevel: "12", subject: "Maths", topicKey: "c12-math-relations-and-functions", subtopic: "One-one and onto functions", section: "A", marks: 1, format: "Assertion-Reasoning", difficulty: "Medium", bloomSkill: "Analysing",
+    questionText: "Assertion (A) : Let A = {x ∈ ℝ : −1 ≤ x ≤ 1}. If f : A → A is defined as f(x) = x², then f is not an onto function. Reason (R) : If y = −1 ∈ A, then x = ±√(−1) ∉ A.",
+    options: ["Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).", "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).", "Assertion (A) is true, but Reason (R) is false.", "Assertion (A) is false, but Reason (R) is true."],
+    answer: "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    solutionSteps: ["[1 mark] For y = −1 ∈ A (the co-domain), x² = −1 has no real solution, so −1 has no pre-image in A. Hence f is not onto, which is exactly what R says, so both are true and R explains A. Correct option: (a)."],
+    finalAnswer: "(a) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/5/1",
+  },
+  { id: "C12M-PYQ-2025-65-5-1-37a", classLevel: "12", subject: "Maths", topicKey: "c12-math-relations-and-functions", subtopic: "Types of relations: reflexive, symmetric, transitive, equivalence", section: "E", marks: 4, format: "Case-Based", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Let A be the set of 30 students of class XII in a school. Let f : A → N, N is a set of natural numbers such that function f(x) = Roll Number of student x. On the basis of the given information, answer the following : (i) Is f a bijective function ? (ii) Give reasons to support your answer to (i). (iii) Let R be a relation defined by the teacher to plan the seating arrangement of students in pairs, where R = {(x, y) : x, y are Roll Numbers of students such that y = 3x}. List the elements of R. Is the relation R reflexive, symmetric and transitive ? Justify your answer.",
+    answer: "(i) No (ii) range is {1, ..., 30} ≠ N, so f is not onto (iii) R = {(1,3), (2,6), ..., (10,30)}; R is not reflexive, not symmetric and not transitive",
+    solutionSteps: ["[1 mark] (i) No, f is not a bijective function.", "[0.5 mark] (ii) Range of f = {1, 2, 3, ..., 30}, while the co-domain is N.", "[0.5 mark] Range ≠ co-domain, so f is not onto and hence not bijective.", "[1 mark] (iii) R = {(1, 3), (2, 6), (3, 9), (4, 12), (5, 15), (6, 18), (7, 21), (8, 24), (9, 27), (10, 30)}.", "[1 mark] (1, 1) ∉ R, so R is not reflexive; (1, 3) ∈ R but (3, 1) ∉ R, so not symmetric; (1, 3), (3, 9) ∈ R but (1, 9) ∉ R, so not transitive."],
+    finalAnswer: "(i) No (ii) range is {1, ..., 30} ≠ N, so f is not onto (iii) R = {(1,3), (2,6), ..., (10,30)}; R is not reflexive, not symmetric and not transitive",
+    isCompetencyBased: true, pyqYear: "2025", pyqSet: "65/5/1",
+  },
+  { id: "C12M-PYQ-2025-65-5-1-37b", classLevel: "12", subject: "Maths", topicKey: "c12-math-relations-and-functions", subtopic: "One-one and onto functions", section: "E", marks: 4, format: "Case-Based", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Let A be the set of 30 students of class XII in a school. Let f : A → N, N is a set of natural numbers such that function f(x) = Roll Number of student x. On the basis of the given information, answer the following : (i) Is f a bijective function ? (ii) Give reasons to support your answer to (i). (iii) Let R be a relation defined by R = {(x, y) : x, y are Roll Numbers of students such that y = x³}. List the elements of R. Is R a function ? Justify your answer.",
+    answer: "(i) No (ii) range is {1, ..., 30} ≠ N, so f is not onto (iii) R = {(1,1), (2,8), (3,27)}; R is not a function",
+    solutionSteps: ["[1 mark] (i) No, f is not a bijective function.", "[0.5 mark] (ii) Range of f = {1, 2, 3, ..., 30}, while the co-domain is N.", "[0.5 mark] Range ≠ co-domain, so f is not onto and hence not bijective.", "[1 mark] (iii) R = {(1, 1), (2, 8), (3, 27)}.", "[1 mark] Elements 4, 5, 6, ..., 30 have no image, so R is not a function."],
+    finalAnswer: "(i) No (ii) range is {1, ..., 30} ≠ N, so f is not onto (iii) R = {(1,1), (2,8), (3,27)}; R is not a function",
+    isCompetencyBased: true, pyqYear: "2025", pyqSet: "65/5/1",
+  },
+];
