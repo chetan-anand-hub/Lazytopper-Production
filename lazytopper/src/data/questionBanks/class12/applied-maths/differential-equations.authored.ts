@@ -121,7 +121,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "y = Cx²",
     "solutionSteps": [
-      "[1 mark] dy ÷ y = 2 dx ÷ x gives log|y| = 2 log|x| + log|C|, so y = Cx². Correct option: (A)."
+      "[1 mark] dy/y = 2 dx/x gives log|y| = 2 log|x| + log|C|, so y = Cx². Correct option: (A)."
     ],
     "finalAnswer": "(A) y = Cx²",
     "isCompetencyBased": false,
@@ -211,7 +211,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "P = \\(P_{0}e^{kt}\\)",
     "solutionSteps": [
-      "[1 mark] Solving the separable equation dP ÷ P = k dt gives log P = kt + C, so P = \\(P_{0}e^{kt}\\). Correct option: (C)."
+      "[1 mark] Solving the separable equation dP/P = k dt gives log P = kt + C, so P = \\(P_{0}e^{kt}\\). Correct option: (C)."
     ],
     "finalAnswer": "(C) P = \\(P_{0}e^{kt}\\)",
     "isCompetencyBased": true,
@@ -322,18 +322,18 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : If \\(\\frac{dP}{dt}\\) = 0.05P, then the population P grows exponentially. Reason (R) : The degree of the equation \\(\\frac{dP}{dt}\\) = 0.05P is 1.",
+    "questionText": "Assertion (A) : If \\(\\frac{dP}{dt}\\) = 0.05P, then the population P grows exponentially. Reason (R) : The solution of \\(\\frac{dP}{dt}\\) = 0.05P with P(0) = P₀ is P = \\(P_{0}e^{0.05t}\\).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both true; R gives the degree, which does not explain exponential growth. Correct option: (B)."
+      "[1 mark] Both true; the solution in R is an exponential function of t, which is A. Correct option: (A)."
     ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -442,7 +442,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The equation \\(\\frac{dy}{dx}\\) + y = 0 has the general solution y = \\(Ce^{-x}\\). Reason (R) : A differential equation that is not a polynomial in its derivatives has no degree.",
+    "questionText": "Assertion (A) : The equation \\(\\frac{dy}{dx}\\) + y = 0 has the general solution y = \\(Ce^{-x}\\). Reason (R) : The equation \\(\\frac{dy}{dx}\\) + y = 0 is of order 1 and degree 1.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -451,7 +451,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both true; R is about when a degree is defined, not about solving A. Correct option: (B)."
+      "[1 mark] Both true; the order and degree do not give the solution. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -472,18 +472,18 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : y = x³ + C is the general solution of \\(\\frac{dy}{dx}\\) = 3x². Reason (R) : The order of \\(\\frac{dy}{dx}\\) = 3x² is 1.",
+    "questionText": "Assertion (A) : y = x³ + C is the general solution of \\(\\frac{dy}{dx}\\) = 3x². Reason (R) : Every function y = x³ + C satisfies \\(\\frac{dy}{dx}\\) = 3x², and it contains one arbitrary constant, as a first-order equation needs.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both true; the order does not explain the solution. Correct option: (B)."
+      "[1 mark] Both true; R explains why y = x³ + C is the general solution. Correct option: (A)."
     ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -562,7 +562,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : If \\(\\frac{dN}{dt}\\) = −0.1N and N = 500 when t = 0, then N = \\(500e^{-0.1t}\\). Reason (R) : Separating, dN ÷ N = −0.1 dt, so log N = −0.1t + C, and N(0) = 500 fixes C.",
+    "questionText": "Assertion (A) : If \\(\\frac{dN}{dt}\\) = −0.1N and N = 500 when t = 0, then N = \\(500e^{-0.1t}\\). Reason (R) : Separating, dN/N = −0.1 dt, so log N = −0.1t + C, and N(0) = 500 fixes C.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -592,7 +592,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The differential equation x dy − y dx = 0 has the solutions y = Cx. Reason (R) : Separating the variables in x dy − y dx = 0 gives dy ÷ y = −dx ÷ x.",
+    "questionText": "Assertion (A) : The differential equation x dy − 2y dx = 0 has the solutions y = Cx². Reason (R) : Separating the variables in x dy − 2y dx = 0 gives dy/y = −2 dx/x.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -601,7 +601,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] A is true. R is false: separating gives dy ÷ y = dx ÷ x, which leads to y = Cx. Correct option: (C)."
+      "[1 mark] A is true. R is false: separating gives dy/y = 2 dx/x, which leads to y = Cx². Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
@@ -652,7 +652,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : A radioactive substance with decay constant k has half-life (log 2)/k. Reason (R) : From m = \\(m_{0}e^{-kt}\\), m = m₀/2 when \\(e^{kt}\\) = 2, that is t = (log 2)/k.",
+    "questionText": "Assertion (A) : If a substance decays according to \\(\\frac{dm}{dt}\\) = −km, a quarter of it remains after time (2 log 2)/k. Reason (R) : \\(e^{-kt}\\) = 1/4 gives t = (log 4)/k.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -661,7 +661,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both true; R derives A. Correct option: (A)."
+      "[1 mark] Both true; log 4 = 2 log 2, so R gives A. Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -680,9 +680,9 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The differential equation of the family xy = A, where A is an arbitrary constant, is x\\(\\frac{dy}{dx}\\) + y = 0. Reason (R) : Differentiating xy = A gives x\\(\\frac{dy}{dx}\\) + y = 0, which is free of A.",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : The differential equation of the family x²y = A, where A is an arbitrary constant, is x\\(\\frac{dy}{dx}\\) + 2y = 0. Reason (R) : Differentiating x²y = A gives 2xy + x²\\(\\frac{dy}{dx}\\) = 0; dividing by x removes A.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -691,7 +691,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both true; R derives A. Correct option: (A)."
+      "[1 mark] Both true; R is the derivation of A. Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -830,9 +830,9 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The differential equation of the family y = \\(Ce^{-2x}\\) is \\(\\frac{dy}{dx}\\) + 2y = 0. Reason (R) : Differentiating, \\(\\frac{dy}{dx}\\) = \\(-2Ce^{-2x}\\) = −2y, which eliminates C.",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : The differential equation of the family y = \\(Ce^{x^{2}}\\) is \\(\\frac{dy}{dx}\\) = 2xy. Reason (R) : Differentiating, \\(\\frac{dy}{dx}\\) = 2x\\(Ce^{x^{2}}\\) = 2xy, which eliminates C.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -871,7 +871,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] A is true: dy ÷ y = \\(e^{x}\\) dx. R is false: a product f(x)g(y) is exactly the separable form. Correct option: (C)."
+      "[1 mark] A is true: dy/y = \\(e^{x}\\) dx. R is false: a product f(x)g(y) is exactly the separable form. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
@@ -892,7 +892,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : y = \\(Ce^{4x}\\) satisfies \\(\\frac{dy}{dx}\\) = 4y for every constant C. Reason (R) : The general solution of an nth-order differential equation contains n arbitrary constants.",
+    "questionText": "Assertion (A) : y = \\(Ce^{4x}\\) satisfies \\(\\frac{dy}{dx}\\) = 4y for every constant C. Reason (R) : The equation \\(\\frac{dy}{dx}\\) = 4y is of order 1.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -901,7 +901,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: y′ = \\(4Ce^{4x}\\) = 4y. R is true but is a general fact about constants; it does not verify A. Correct option: (B)."
+      "[1 mark] A is true: y′ = \\(4Ce^{4x}\\) = 4y. R is true, but the order does not verify that y = \\(Ce^{4x}\\) is a solution. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1042,7 +1042,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : If a population grows at a rate proportional to its size, then \\(\\frac{dP}{dt}\\) = kP for some constant k. Reason (R) : Solving a variable separable equation involves integrating both sides.",
+    "questionText": "Assertion (A) : If a population grows at a rate proportional to its size, then \\(\\frac{dP}{dt}\\) = kP for some constant k. Reason (R) : The solution of this equation is P = \\(P_{0}e^{kt}\\).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1051,7 +1051,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both true; R describes a method of solution, not why the model is dP = kP dt. Correct option: (B)."
+      "[1 mark] Both true; R solves the model but does not explain why the rate is written as kP. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1072,7 +1072,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The general solution of \\(\\frac{dy}{dx}\\) = \\(e^{x}\\) is y = \\(e^{x}\\) + C. Reason (R) : An initial condition fixes the value of the arbitrary constant.",
+    "questionText": "Assertion (A) : The general solution of \\(\\frac{dy}{dx}\\) = \\(e^{x}\\) is y = \\(e^{x}\\) + C. Reason (R) : y = \\(e^{x}\\) + 2 is the solution of \\(\\frac{dy}{dx}\\) = \\(e^{x}\\) that has y = 3 when x = 0.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1081,7 +1081,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both true; R is about initial conditions, not about finding the general solution. Correct option: (B)."
+      "[1 mark] Both true; R is one particular solution and does not establish the general solution. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1255,16 +1255,16 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Bacteria in a culture grow at a rate proportional to the number present. The number doubles in 3 hours. In how many hours will it become 8 times the original number?",
-    "answer": "9 hours",
+    "questionText": "Bacteria in a culture grow at a rate proportional to the number present. The number doubles in 3 hours. In how many hours will it become 5 times the original number? [Use log 2 = 0.6931 and log 5 = 1.6094]",
+    "answer": "about 6.97 hours",
     "solutionSteps": [
       "[1 mark] \\(\\frac{dN}{dt}\\) = kN gives N = \\(N_{0}e^{kt}\\).",
-      "[1 mark] \\(N_{0}e^{3k}\\) = 2N₀, so \\(e^{3k}\\) = 2.",
-      "[1 mark] 8N₀ = \\(N_{0}e^{kt}\\) needs \\(e^{kt}\\) = 2³ = \\((e^{3k})^{3}\\), so t = 9 hours."
+      "[1 mark] \\(N_{0}e^{3k}\\) = 2N₀, so 3k = log 2 and k = 0.6931/3.",
+      "[1 mark] 5N₀ = \\(N_{0}e^{kt}\\) gives kt = log 5, so t = 3 × 1.6094/0.6931 ≈ 6.97 hours."
     ],
-    "finalAnswer": "9 hours",
+    "finalAnswer": "about 6.97 hours",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1391,7 +1391,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "answer": "(i) shown (ii) P = 10 − \\(4e^{-t}\\); it settles at 10",
     "solutionSteps": [
       "[1 mark] (i) Q_d − Q_s = 50 − 5P, so \\(\\frac{dP}{dt}\\) = 0.2(50 − 5P) = 10 − P.",
-      "[1 mark] (ii) dP ÷ (10 − P) = dt gives −log|10 − P| = t + C, i.e. 10 − P = \\(Ae^{-t}\\).",
+      "[1 mark] (ii) dP/(10 − P) = dt gives −log|10 − P| = t + C, i.e. 10 − P = \\(Ae^{-t}\\).",
       "[1 mark] P(0) = 6 gives A = 4: P = 10 − \\(4e^{-t}\\), which tends to 10 as t grows."
     ],
     "finalAnswer": "(i) shown (ii) P = 10 − \\(4e^{-t}\\); it settles at 10",
@@ -1444,7 +1444,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "questionText": "A cup of tea at 85°C is left in a room at 25°C. Its temperature T falls at a rate proportional to (T − 25), i.e. \\(\\frac{dT}{dt}\\) = −k(T − 25). After 10 minutes the tea is at 65°C. (i) Find T in terms of t. (ii) When will the tea be at 45°C? [Use log 3 = 1.0986 and log 1.5 = 0.4055]",
     "answer": "(i) T = 25 + \\(60(2/3)^{t/10}\\) (ii) after about 27.1 minutes",
     "solutionSteps": [
-      "[1 mark] Separating: dT ÷ (T − 25) = −k dt, so log(T − 25) = −kt + C and T − 25 = \\(Ae^{-kt}\\).",
+      "[1 mark] Separating: dT/(T − 25) = −k dt, so log(T − 25) = −kt + C and T − 25 = \\(Ae^{-kt}\\).",
       "[1 mark] At t = 0, A = 60; at t = 10, 40 = \\(60e^{-10k}\\), so \\(e^{-10k}\\) = 2/3.",
       "[1 mark] (i) T = 25 + \\(60(2/3)^{t/10}\\).",
       "[1 mark] (ii) 45 − 25 = 20 = \\(60(2/3)^{t/10}\\) gives \\((3/2)^{t/10}\\) = 3.",
@@ -1472,7 +1472,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "questionText": "A town's population P has a birth rate of 3% and a death rate of 1% a year, so \\(\\frac{dP}{dt}\\) = (0.03 − 0.01)P. The population is 10 lakh now. (i) Solve the equation. (ii) Find the population after 10 years. (iii) In how many years will it double? [Use \\(e^{0.2}\\) = 1.2214 and log 2 = 0.6931]",
     "answer": "(i) P = \\(10e^{0.02t}\\) lakh (ii) about 12.21 lakh (iii) about 34.7 years",
     "solutionSteps": [
-      "[1 mark] \\(\\frac{dP}{dt}\\) = 0.02P; separating, dP ÷ P = 0.02 dt.",
+      "[1 mark] \\(\\frac{dP}{dt}\\) = 0.02P; separating, dP/P = 0.02 dt.",
       "[1 mark] (i) log P = 0.02t + C; with P(0) = 10 lakh, P = \\(10e^{0.02t}\\) lakh.",
       "[1 mark] (ii) P(10) = \\(10e^{0.2}\\) = 10 × 1.2214 = 12.214 lakh.",
       "[1 mark] (iii) 2 = \\(e^{0.02t}\\) gives 0.02t = log 2 = 0.6931.",
@@ -1500,7 +1500,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "questionText": "Solve the differential equation (x² + 1) dy = 2x(y + 3) dx, given that y = 1 when x = 0. Hence find y when x = 2.",
     "answer": "y = 4x² + 1; y = 17 at x = 2",
     "solutionSteps": [
-      "[1 mark] Separating: dy ÷ (y + 3) = 2x dx ÷ (x² + 1).",
+      "[1 mark] Separating: dy/(y + 3) = 2x dx/(x² + 1).",
       "[1 mark] Integrating: log|y + 3| = log(x² + 1) + log|A|.",
       "[1 mark] So y + 3 = A(x² + 1).",
       "[1 mark] y = 1 at x = 0 gives A = 4, so y = 4x² + 1.",
@@ -1528,10 +1528,10 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "questionText": "A machine bought for ₹8,00,000 loses value at a rate proportional to its value, so that \\(\\frac{dV}{dt}\\) = −kV. Its value halves in 4 years. (i) Find V in terms of t. (ii) Find its value after 6 years. (iii) After how many years will it be worth ₹1,00,000? [Use √2 = 1.414]",
     "answer": "(i) V = 8,00,000 × \\((1/2)^{t/4}\\) (ii) about ₹2,82,800 (iii) 12 years",
     "solutionSteps": [
-      "[1 mark] Separating: dV ÷ V = −k dt, so V = \\(V_{0}e^{-kt}\\).",
+      "[1 mark] Separating: dV/V = −k dt, so V = \\(V_{0}e^{-kt}\\).",
       "[1 mark] \\(e^{-4k}\\) = 1/2, so V = 8,00,000 × \\((1/2)^{t/4}\\).",
-      "[1 mark] (ii) V(6) = 8,00,000 × \\((1/2)^{3/2}\\) = 8,00,000/(2√2).",
-      "[1 mark] = 8,00,000/2.828 ≈ ₹2,82,800 (using √2 = 1.414).",
+      "[1 mark] (ii) V(6) = 8,00,000 × \\((1/2)^{3/2}\\) = 8,00,000/(2√2) = 2,00,000√2.",
+      "[1 mark] = 2,00,000 × 1.414 = ₹2,82,800 (accept ₹2,82,800 to ₹2,82,900; the 8,00,000 ÷ 2.828 route gives ₹2,82,885).",
       "[1 mark] (iii) 1,00,000/8,00,000 = 1/8 = \\((1/2)^{3}\\), so t/4 = 3 and t = 12 years."
     ],
     "finalAnswer": "(i) V = 8,00,000 × \\((1/2)^{t/4}\\) (ii) about ₹2,82,800 (iii) 12 years",

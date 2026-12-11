@@ -274,7 +274,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] P(X ≥ 1) = 1 − 0.5488 = 0.4512. Correct option: (B)."
     ],
     "finalAnswer": "(B) 0.4512",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2026-465-10",
@@ -484,7 +484,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] P(X = 0) = \\(e^{-1.5}\\) = 0.2231. Correct option: (A)."
     ],
     "finalAnswer": "(A) 0.2231",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2026-465-10",
@@ -742,7 +742,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For a Poisson variable with standard deviation 2, the mean is 4. Reason (R) : For a Poisson variable, the mean is twice the standard deviation.",
+    "questionText": "Assertion (A) : For a Poisson variable with standard deviation 3, the mean is 9. Reason (R) : For a Poisson variable, the mean is twice the standard deviation.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -751,7 +751,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] A is true: mean = variance = 2² = 4. R is false: mean = SD², which equals 2 × SD only when SD = 2. Correct option: (C)."
+      "[1 mark] A is true: mean = variance = 3² = 9. R is false: twice the SD here would be 6, not 9. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
@@ -772,7 +772,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : A Poisson variable with mean 3 has standard deviation √3. Reason (R) : If a rate is 3 per hour, the mean number in 2 hours is 6.",
+    "questionText": "Assertion (A) : A Poisson variable with mean 3 has standard deviation √3. Reason (R) : For a Poisson variable with mean 3, P(X = 0) = e⁻³.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -781,7 +781,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: variance 3. R is true, but it is about scaling a rate, not about the SD. Correct option: (B)."
+      "[1 mark] A is true: variance 3. R is true, but it is a probability, not the spread of X. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -892,7 +892,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : For a Poisson variable with mean 2, P(X = 0) = e⁻². Reason (R) : A Poisson variable takes only non-negative integer values.",
+    "questionText": "Assertion (A) : For a Poisson variable with mean 2, P(X = 0) = e⁻². Reason (R) : For a Poisson variable with mean 2, P(X = 1) = 2e⁻².",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -901,7 +901,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true from P(X = 0) = \\(e^{-m}\\). R is true but describes the values of X, not P(X = 0). Correct option: (B)."
+      "[1 mark] Both true; R gives another probability of the same variable and does not explain P(X = 0). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1072,7 +1072,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For a Poisson variable with mean 2, P(X ≤ 1) = 3e⁻². Reason (R) : A Poisson distribution has only one parameter.",
+    "questionText": "Assertion (A) : For a Poisson variable with mean 2, P(X ≤ 1) = 3e⁻². Reason (R) : For a Poisson variable with mean 2, the variance is 2.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1081,7 +1081,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: e⁻²(1 + 2). R is true, but it is a general fact and does not compute P(X ≤ 1). Correct option: (B)."
+      "[1 mark] A is true: e⁻²(1 + 2). R is true, but the variance does not give P(X ≤ 1). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1100,9 +1100,9 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : For a Poisson variable with mean 1, P(X = 0) = P(X = 1). Reason (R) : The Poisson distribution is used for rare events among a large number of trials.",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : For a Poisson variable with mean 2, P(X = 1) = P(X = 2). Reason (R) : A Poisson variable with mean 2 has standard deviation √2.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1111,7 +1111,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: both equal e⁻¹. R is true, but it is about when Poisson is used, not why the two probabilities are equal. Correct option: (B)."
+      "[1 mark] A is true: both equal 2e⁻². R is true, but the SD does not show that the two probabilities are equal. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1222,7 +1222,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : If 1 in 500 screws is defective, a box of 1,000 screws has on average 2 defective screws. Reason (R) : The mean number of defectives is np = 1000 × 1/500.",
+    "questionText": "Assertion (A) : If 1 in 400 screws is defective, a box of 1,000 screws has on average 2.5 defective screws. Reason (R) : The mean number of defectives is np = 1000 × 1/400.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1312,7 +1312,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : For a Poisson variable with mean 1, P(X = 2) = e⁻¹/2. Reason (R) : The mean of a binomial distribution is np.",
+    "questionText": "Assertion (A) : For a Poisson variable with mean 1, P(X = 2) = e⁻¹/2. Reason (R) : For a Poisson variable with mean 1, P(X = 0) = e⁻¹.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1321,7 +1321,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: e⁻¹ × 1²/2!. R is true but is about the binomial mean. Correct option: (B)."
+      "[1 mark] A is true: e⁻¹ × 1²/2!. R is true, but P(X = 0) is a different probability and does not give P(X = 2). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1462,7 +1462,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : If e⁻² = 0.1353, then for a Poisson variable with mean 2, P(X ≥ 1) = 0.8647. Reason (R) : For any random variable, Var(X) = E(X²) − [E(X)]².",
+    "questionText": "Assertion (A) : If e⁻² = 0.1353, then for a Poisson variable with mean 2, P(X ≥ 1) = 0.8647. Reason (R) : For a Poisson variable with mean 2, P(X = 2) = 2e⁻².",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1471,7 +1471,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: 1 − 0.1353. R is true but is a variance formula, not used in A. Correct option: (B)."
+      "[1 mark] A is true: 1 − 0.1353. R is true, but P(X = 2) is not what gives P(X ≥ 1). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1610,16 +1610,16 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "section": "B",
     "marks": 2,
     "format": "VSA",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A help desk receives on average 3 calls per minute. Assuming a Poisson distribution, find the probability of exactly 2 calls in a given minute. [Use e⁻³ = 0.04979]",
-    "answer": "0.2241",
+    "questionText": "A help desk receives on average 1.5 calls per minute. Assuming a Poisson distribution, find the probability of exactly 3 calls in a given minute. [Use \\(e^{-1.5}\\) = 0.2231]",
+    "answer": "0.1255",
     "solutionSteps": [
-      "[1 mark] X ~ Poisson with m = 3: P(X = 2) = e⁻³ × 3²/2!.",
-      "[1 mark] = 9/2 × 0.04979 = 0.2241."
+      "[1 mark] X ~ Poisson with m = 1.5: P(X = 3) = \\(e^{-1.5}\\) × 1.5³/3!.",
+      "[1 mark] = 9/16 × 0.2231 = 0.1255."
     ],
-    "finalAnswer": "0.2241",
-    "isCompetencyBased": true,
+    "finalAnswer": "0.1255",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-25",
@@ -1644,7 +1644,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] = 8/5 × 0.2019 = 0.3230."
     ],
     "finalAnswer": "0.3230",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-25",
@@ -1662,14 +1662,14 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A stretch of highway has on average 2 accidents a week. Assuming a Poisson distribution, find the probability of exactly 3 accidents in a week. [Use e⁻² = 0.1353]",
-    "answer": "0.1804",
+    "questionText": "A stretch of highway has on average 2.5 accidents a week. Assuming a Poisson distribution, find the probability of exactly 3 accidents in a week. [Use \\(e^{-2.5}\\) = 0.08208]",
+    "answer": "0.2138",
     "solutionSteps": [
-      "[1 mark] X ~ Poisson with m = 2: P(X = 3) = e⁻² × 2³/3!.",
-      "[1 mark] = 4/3 × 0.1353 = 0.1804."
+      "[1 mark] X ~ Poisson with m = 2.5: P(X = 3) = \\(e^{-2.5}\\) × 2.5³/3!.",
+      "[1 mark] = 125/48 × 0.08208 = 0.2138."
     ],
-    "finalAnswer": "0.1804",
-    "isCompetencyBased": true,
+    "finalAnswer": "0.2138",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-25",
@@ -1694,7 +1694,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] = 8 × 0.01832 = 0.1466."
     ],
     "finalAnswer": "0.1466",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-25",
@@ -1719,7 +1719,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] = 5/2 × 0.08208 = 0.2052."
     ],
     "finalAnswer": "0.2052",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-25",
@@ -1744,7 +1744,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] = 625/24 × 0.006738 = 0.1755."
     ],
     "finalAnswer": "0.1755",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-25",
@@ -1769,7 +1769,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] = 3/10 × 0.7408 = 0.2222."
     ],
     "finalAnswer": "0.2222",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-25",
@@ -1787,14 +1787,14 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A district hospital admits on average 3.5 snake-bite cases a week in the monsoon. Assuming a Poisson distribution, find the probability of exactly 2 such cases in a week. [Use \\(e^{-3.5}\\) = 0.03020]",
+    "questionText": "A district hospital admits on average 3.5 snake-bite cases a week in the monsoon. Assuming a Poisson distribution, find the probability of exactly 2 snake-bite cases in a week. [Use \\(e^{-3.5}\\) = 0.03020]",
     "answer": "0.1850",
     "solutionSteps": [
       "[1 mark] X ~ Poisson with m = 3.5: P(X = 2) = \\(e^{-3.5}\\) × 3.5²/2!.",
       "[1 mark] = 49/8 × 0.03020 = 0.1850."
     ],
     "finalAnswer": "0.1850",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-25",
@@ -1812,14 +1812,14 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "On average 1.2 defects are found per 10 m of handloom cloth. Assuming a Poisson distribution, find the probability of no defect in a 10 m length. [Use \\(e^{-1.2}\\) = 0.3012]",
-    "answer": "0.3012",
+    "questionText": "On average 1.2 defects are found per 10 m of handloom cloth. Assuming a Poisson distribution, find the probability of at most one defect in a 10 m length. [Use \\(e^{-1.2}\\) = 0.3012]",
+    "answer": "0.6626",
     "solutionSteps": [
-      "[1 mark] X ~ Poisson with m = 1.2: P(X = 0) = \\(e^{-1.2}\\).",
-      "[1 mark] = 0.3012."
+      "[1 mark] P(X ≤ 1) = \\(e^{-1.2}\\)(1 + 1.2).",
+      "[1 mark] = 0.3012 × 2.2 = 0.6626."
     ],
-    "finalAnswer": "0.3012",
-    "isCompetencyBased": true,
+    "finalAnswer": "0.6626",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-25",
@@ -1844,7 +1844,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] = 2 × 0.1353 = 0.2706."
     ],
     "finalAnswer": "0.2706",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-25",
@@ -1869,7 +1869,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] = 4/5 × 0.4493 = 0.3594."
     ],
     "finalAnswer": "0.3594",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-25",
@@ -1887,14 +1887,14 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A call centre gets on average 1.8 complaints an hour. Using the Poisson distribution, find the probability of at least one in a given period. [Use \\(e^{-1.8}\\) = 0.1653]",
+    "questionText": "A call centre gets on average 1.8 complaints an hour. Using the Poisson distribution, find the probability that it gets at least one complaint in an hour. [Use \\(e^{-1.8}\\) = 0.1653]",
     "answer": "0.8347",
     "solutionSteps": [
       "[1 mark] P(X ≥ 1) = 1 − P(X = 0) = 1 − \\(e^{-1.8}\\).",
       "[1 mark] = 1 − 0.1653 = 0.8347."
     ],
     "finalAnswer": "0.8347",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2021-22-Term1-44",
@@ -1912,14 +1912,14 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A web page gets on average 0.4 broken-link reports a day. Using the Poisson distribution, find the probability of at least one in a given period. [Use \\(e^{-0.4}\\) = 0.6703]",
+    "questionText": "A web page gets on average 0.4 broken-link reports a day. Using the Poisson distribution, find the probability that it gets at least one broken-link report in a day. [Use \\(e^{-0.4}\\) = 0.6703]",
     "answer": "0.3297",
     "solutionSteps": [
       "[1 mark] P(X ≥ 1) = 1 − P(X = 0) = 1 − \\(e^{-0.4}\\).",
       "[1 mark] = 1 − 0.6703 = 0.3297."
     ],
     "finalAnswer": "0.3297",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2021-22-Term1-44",
@@ -1937,14 +1937,14 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A pharmacy sells on average 2.6 units of a rare medicine a week. Using the Poisson distribution, find the probability of at least one in a given period. [Use \\(e^{-2.6}\\) = 0.07427]",
+    "questionText": "A pharmacy sells on average 2.6 units of a rare medicine a week. Using the Poisson distribution, find the probability that it sells at least one unit in a week. [Use \\(e^{-2.6}\\) = 0.07427]",
     "answer": "0.9257",
     "solutionSteps": [
       "[1 mark] P(X ≥ 1) = 1 − P(X = 0) = 1 − \\(e^{-2.6}\\).",
       "[1 mark] = 1 − 0.07427 = 0.9257."
     ],
     "finalAnswer": "0.9257",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2021-22-Term1-44",
@@ -1962,14 +1962,14 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A lab finds on average 3.2 bacteria colonies per plate. Using the Poisson distribution, find the probability of at least one in a given period. [Use \\(e^{-3.2}\\) = 0.04076]",
+    "questionText": "A lab finds on average 3.2 bacteria colonies per plate. Using the Poisson distribution, find the probability that a plate has at least one colony. [Use \\(e^{-3.2}\\) = 0.04076]",
     "answer": "0.9592",
     "solutionSteps": [
       "[1 mark] P(X ≥ 1) = 1 − P(X = 0) = 1 − \\(e^{-3.2}\\).",
       "[1 mark] = 1 − 0.04076 = 0.9592."
     ],
     "finalAnswer": "0.9592",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2021-22-Term1-44",
@@ -1987,14 +1987,14 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Requests reach a printer at an average of 2.2 per minute. Assuming a Poisson distribution, find the probability of at most 2 in a given period. [Use \\(e^{-2.2}\\) = 0.1108]",
+    "questionText": "Requests reach a printer at an average of 2.2 per minute. Assuming a Poisson distribution, find the probability of at most 2 requests in a minute. [Use \\(e^{-2.2}\\) = 0.1108]",
     "answer": "0.6227",
     "solutionSteps": [
-      "[1 mark] P(X ≤ 2) = P(X = 0) + P(X = 1) + P(X = 2) = \\(e^{-2.2}\\)(1 + 11/5 + 121/50) = 0.6227.",
-      "[1 mark] So the required probability = 0.6227."
+      "[1 mark] P(X ≤ 2) = \\(e^{-2.2}\\)(1 + 11/5 + 121/50).",
+      "[1 mark] = 0.1108 × 5.62 = 0.6227."
     ],
     "finalAnswer": "0.6227",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2024-25-28",
@@ -2012,14 +2012,14 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A shop sells on average 1.4 pressure cookers a day. Assuming a Poisson distribution, find the probability of at most 2 in a given period. [Use \\(e^{-1.4}\\) = 0.2466]",
+    "questionText": "A shop sells on average 1.4 pressure cookers a day. Assuming a Poisson distribution, find the probability that it sells at most 2 pressure cookers in a day. [Use \\(e^{-1.4}\\) = 0.2466]",
     "answer": "0.8335",
     "solutionSteps": [
-      "[1 mark] P(X ≤ 2) = P(X = 0) + P(X = 1) + P(X = 2) = \\(e^{-1.4}\\)(1 + 7/5 + 49/50) = 0.8335.",
-      "[1 mark] So the required probability = 0.8335."
+      "[1 mark] P(X ≤ 2) = \\(e^{-1.4}\\)(1 + 7/5 + 49/50).",
+      "[1 mark] = 0.2466 × 3.38 = 0.8335."
     ],
     "finalAnswer": "0.8335",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2024-25-28",
@@ -2037,14 +2037,14 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A clinic sees on average 2.8 walk-in patients an hour. Assuming a Poisson distribution, find the probability of at most 1 in a given period. [Use \\(e^{-2.8}\\) = 0.06081]",
+    "questionText": "A clinic sees on average 2.8 walk-in patients an hour. Assuming a Poisson distribution, find the probability of at most one walk-in patient in an hour. [Use \\(e^{-2.8}\\) = 0.06081]",
     "answer": "0.2311",
     "solutionSteps": [
-      "[1 mark] P(X ≤ 1) = P(X = 0) + P(X = 1) = \\(e^{-2.8}\\)(1 + 14/5) = 0.2311.",
-      "[1 mark] So the required probability = 0.2311."
+      "[1 mark] P(X ≤ 1) = \\(e^{-2.8}\\)(1 + 14/5).",
+      "[1 mark] = 0.06081 × 3.8 = 0.2311."
     ],
     "finalAnswer": "0.2311",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2024-25-28",
@@ -2062,14 +2062,14 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A teacher finds on average 2.7 spelling errors per essay. Assuming a Poisson distribution, find the probability of more than 2 in a given period. [Use \\(e^{-2.7}\\) = 0.06721]",
+    "questionText": "A teacher finds on average 2.7 spelling errors per essay. Assuming a Poisson distribution, find the probability that an essay has more than 2 spelling errors. [Use \\(e^{-2.7}\\) = 0.06721]",
     "answer": "0.5063",
     "solutionSteps": [
-      "[1 mark] P(X ≤ 2) = P(X = 0) + P(X = 1) + P(X = 2) = \\(e^{-2.7}\\)(1 + 27/10 + 729/200) = 0.4937.",
+      "[1 mark] P(X ≤ 2) = \\(e^{-2.7}\\)(1 + 27/10 + 729/200) = 0.06721 × 7.345 = 0.4937.",
       "[1 mark] P(X > 2) = 1 − 0.4937 = 0.5063."
     ],
     "finalAnswer": "0.5063",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2024-25-28",
@@ -2087,14 +2087,14 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A toll booth sees on average 0.7 overloaded trucks a minute. Assuming a Poisson distribution, find the probability of more than 1 in a given period. [Use \\(e^{-0.7}\\) = 0.4966]",
+    "questionText": "A toll booth sees on average 0.7 overloaded trucks every 10 minutes. Assuming a Poisson distribution, find the probability of more than one overloaded truck in a 10-minute interval. [Use \\(e^{-0.7}\\) = 0.4966]",
     "answer": "0.1558",
     "solutionSteps": [
-      "[1 mark] P(X ≤ 1) = P(X = 0) + P(X = 1) = \\(e^{-0.7}\\)(1 + 7/10) = 0.8442.",
+      "[1 mark] P(X ≤ 1) = \\(e^{-0.7}\\)(1 + 7/10) = 0.4966 × 1.7 = 0.8442.",
       "[1 mark] P(X > 1) = 1 − 0.8442 = 0.1558."
     ],
     "finalAnswer": "0.1558",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2024-25-28",
@@ -2112,7 +2112,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "On average 1.5% of such items are defective. Using the Poisson distribution, find the probability that exactly one bolt in a box of 200 is faulty. [Use e⁻³ = 0.04979]",
+    "questionText": "A machine makes bolts, of which 1.5% are defective. Using the Poisson distribution, find the probability that a box of 200 bolts contains exactly one defective bolt. [Use e⁻³ = 0.04979]",
     "answer": "0.1494",
     "solutionSteps": [
       "[1 mark] m = np = 200 × 3/200 = 3.",
@@ -2137,7 +2137,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "On average 0.4% of such items are defective. Using the Poisson distribution, find the probability that no SIM card in a batch of 500 is faulty. [Use e⁻² = 0.1353]",
+    "questionText": "0.4% of the SIM cards made by a firm are faulty. Using the Poisson distribution, find the probability that a batch of 500 SIM cards contains no faulty card. [Use e⁻² = 0.1353]",
     "answer": "0.1353",
     "solutionSteps": [
       "[1 mark] m = np = 500 × 1/250 = 2.",
@@ -2162,7 +2162,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "On average 1 in 250 of such items are defective. Using the Poisson distribution, find the probability that exactly 3 eggs in a consignment of 1,000 are cracked. [Use e⁻⁴ = 0.01832]",
+    "questionText": "On average 1 egg in 250 arrives cracked at a wholesale market. Using the Poisson distribution, find the probability that a consignment of 1,000 eggs contains exactly 3 cracked eggs. [Use e⁻⁴ = 0.01832]",
     "answer": "0.1954",
     "solutionSteps": [
       "[1 mark] m = np = 1000 × 1/250 = 4.",
@@ -2187,7 +2187,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "On average 0.5% of such items are defective. Using the Poisson distribution, find the probability that exactly 2 LED bulbs in a carton of 300 are faulty. [Use \\(e^{-1.5}\\) = 0.2231]",
+    "questionText": "0.5% of the LED bulbs made by a factory are faulty. Using the Poisson distribution, find the probability that a carton of 300 bulbs contains exactly 2 faulty bulbs. [Use \\(e^{-1.5}\\) = 0.2231]",
     "answer": "0.2510",
     "solutionSteps": [
       "[1 mark] m = np = 300 × 1/200 = 1.5.",
@@ -2212,7 +2212,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "On average 2.5% of such items are defective. Using the Poisson distribution, find the probability that exactly 3 seeds in a packet of 120 fail to sprout. [Use e⁻³ = 0.04979]",
+    "questionText": "2.5% of the seeds of a certain variety fail to sprout. Using the Poisson distribution, find the probability that exactly 3 seeds in a packet of 120 fail to sprout. [Use e⁻³ = 0.04979]",
     "answer": "0.2241",
     "solutionSteps": [
       "[1 mark] m = np = 120 × 1/40 = 3.",
@@ -2237,7 +2237,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "On average 0.2% of such items are defective. Using the Poisson distribution, find the probability that no form in a lot of 1,500 has an error. [Use e⁻³ = 0.04979]",
+    "questionText": "0.2% of filled application forms contain an error. Using the Poisson distribution, find the probability that a bundle of 1,500 forms has no form with an error. [Use e⁻³ = 0.04979]",
     "answer": "0.0498",
     "solutionSteps": [
       "[1 mark] m = np = 1500 × 1/500 = 3.",
@@ -2337,10 +2337,10 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A typist makes on average 4 errors per 10 pages. Assuming a Poisson distribution, find the probability of exactly one error in 5 pages. [Use e⁻² = 0.1353]",
+    "questionText": "A typist makes on average 6 errors per 15 pages. Assuming a Poisson distribution, find the probability of exactly one error in 5 pages. [Use e⁻² = 0.1353]",
     "answer": "0.2706",
     "solutionSteps": [
-      "[1 mark] Mean for 5 pages: m = 4 × 5/10 = 2.",
+      "[1 mark] Mean for 5 pages: m = 6 × 5/15 = 2.",
       "[1 mark] P(X = 1) = 2e⁻² = 0.2706."
     ],
     "finalAnswer": "0.2706",
@@ -2412,13 +2412,13 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A Poisson variable X satisfies P(X = 3) = P(X = 4). Find the mean of X and P(X ≥ 1). [Use e⁻⁴ = 0.01832]",
-    "answer": "m = 4; P(X ≥ 1) = 0.9817",
+    "questionText": "A Poisson variable X satisfies P(X = 2) = 3P(X = 4). Find the mean of X and P(X ≥ 1). [Use e⁻² = 0.1353]",
+    "answer": "m = 2; P(X ≥ 1) = 0.8647",
     "solutionSteps": [
-      "[1 mark] \\((m^{3}/6)e^{-m}\\) = \\((m^{4}/24)e^{-m}\\) ⇒ m = 4 (m > 0).",
-      "[1 mark] P(X ≥ 1) = 1 − e⁻⁴ = 0.9817."
+      "[1 mark] \\((m^{2}/2)e^{-m}\\) = \\(3(m^{4}/24)e^{-m}\\) ⇒ m² = 4 ⇒ m = 2 (m > 0).",
+      "[1 mark] P(X ≥ 1) = 1 − e⁻² = 0.8647."
     ],
-    "finalAnswer": "m = 4; P(X ≥ 1) = 0.9817",
+    "finalAnswer": "m = 2; P(X ≥ 1) = 0.8647",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2437,13 +2437,13 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A Poisson variable X satisfies P(X = 1) = 3P(X = 2). Find the mean of X and its variance and standard deviation.",
-    "answer": "m = 2/3; variance = 2/3, standard deviation = √6/3",
+    "questionText": "A Poisson variable X satisfies P(X = 0) = 3P(X = 1). Find the mean of X and its variance and standard deviation.",
+    "answer": "m = 1/3; variance = 1/3, standard deviation = √3/3",
     "solutionSteps": [
-      "[1 mark] \\(me^{-m}\\) = \\(3(m^{2}/2)e^{-m}\\) ⇒ m = 2/3 (m > 0).",
-      "[1 mark] Variance = m = 2/3 and SD = √(2/3) = √6/3."
+      "[1 mark] \\(e^{-m}\\) = \\(3me^{-m}\\) ⇒ m = 1/3 (m > 0).",
+      "[1 mark] Variance = m = 1/3 and SD = √(1/3) = √3/3."
     ],
-    "finalAnswer": "m = 2/3; variance = 2/3, standard deviation = √6/3",
+    "finalAnswer": "m = 1/3; variance = 1/3, standard deviation = √3/3",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2535,7 +2535,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "section": "B",
     "marks": 2,
     "format": "VSA",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "A post office counter gets on average 2.4 speed-post bookings an hour. Assuming a Poisson distribution, find the probability of exactly 2 bookings in a given hour, given that there is at least one. [Use \\(e^{-2.4}\\) = 0.09072]",
     "answer": "0.2873",
@@ -2562,7 +2562,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Using the Poisson distribution, estimate the number of pages of a novel with no misprint, if a page has on average 0.5 misprints. [Use \\(e^{-0.5}\\) = 0.6065]",
+    "questionText": "Using the Poisson distribution, estimate the number of pages with no misprint in a novel of 500 pages, if a page has on average 0.5 misprints. [Use \\(e^{-0.5}\\) = 0.6065]",
     "answer": "about 303",
     "solutionSteps": [
       "[1 mark] P(X = 0) = \\(e^{-0.5}\\) = 0.6065.",
@@ -2687,15 +2687,15 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A mobile repair shop receives on average 2.5 phones a day. Assuming a Poisson distribution, find the probability of at most 3 in a given period. [Use \\(e^{-2.5}\\) = 0.08208]",
-    "answer": "0.7575",
+    "questionText": "A mobile repair shop receives on average 2.3 phones a day. Assuming a Poisson distribution, find the probability that it receives at most 3 phones in a day. [Use \\(e^{-2.3}\\) = 0.1003]",
+    "answer": "0.7997",
     "solutionSteps": [
-      "[1 mark] m = 2.5; P(X = r) = \\(e^{-2.5}\\)\\(2.5^{r}/r!\\).",
-      "[1 mark] P(X = 0) + P(X = 1) + P(X = 2) + P(X = 3) = \\(e^{-2.5}\\)(1 + 5/2 + 25/8 + 125/48).",
-      "[1 mark] = 0.08208 × 9.2292 = 0.7575."
+      "[1 mark] m = 2.3; P(X = r) = \\(e^{-2.3}\\)\\(2.3^{r}/r!\\).",
+      "[1 mark] P(X = 0) + P(X = 1) + P(X = 2) + P(X = 3) = \\(e^{-2.3}\\)(1 + 23/10 + 529/200 + 12167/6000).",
+      "[1 mark] = 0.1003 × 7.9728 = 0.7997."
     ],
-    "finalAnswer": "0.7575",
-    "isCompetencyBased": true,
+    "finalAnswer": "0.7997",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2024-25-28",
@@ -2713,7 +2713,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A newsroom gets on average 1.2 breaking-news alerts an hour at night. Assuming a Poisson distribution, find the probability of at least 1 but at most 3 in a given period. [Use \\(e^{-1.2}\\) = 0.3012]",
+    "questionText": "A newsroom gets on average 1.2 breaking-news alerts an hour at night. Assuming a Poisson distribution, find the probability that it gets at least 1 but at most 3 alerts in an hour. [Use \\(e^{-1.2}\\) = 0.3012]",
     "answer": "0.6650",
     "solutionSteps": [
       "[1 mark] m = 1.2; P(X = r) = \\(e^{-1.2}\\)\\(1.2^{r}/r!\\).",
@@ -2721,7 +2721,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] = 0.3012 × 2.208 = 0.6650."
     ],
     "finalAnswer": "0.6650",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2024-25-28",
@@ -2739,7 +2739,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A spinning mill records on average 4.5 thread breaks per shift. Assuming a Poisson distribution, find the probability of at most 2 in a given period. [Use \\(e^{-4.5}\\) = 0.01111]",
+    "questionText": "A spinning mill records on average 4.5 thread breaks per shift. Assuming a Poisson distribution, find the probability that there are at most 2 thread breaks in a shift. [Use \\(e^{-4.5}\\) = 0.01111]",
     "answer": "0.1736",
     "solutionSteps": [
       "[1 mark] m = 4.5; P(X = r) = \\(e^{-4.5}\\)\\(4.5^{r}/r!\\).",
@@ -2747,7 +2747,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] = 0.01111 × 15.625 = 0.1736."
     ],
     "finalAnswer": "0.1736",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2024-25-28",
@@ -2765,7 +2765,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "On average 0.75% of such items are faulty. Using the Poisson distribution, find the probability that at least 2 of the pressure cookers in a lot of 400 are faulty. [Use e⁻³ = 0.04979]",
+    "questionText": "0.75% of the pressure cookers made by a firm are faulty. Using the Poisson distribution, find the probability that a consignment of 400 cookers has at least 2 faulty cookers. [Use e⁻³ = 0.04979]",
     "answer": "0.8008",
     "solutionSteps": [
       "[1 mark] m = np = 400 × 3/400 = 3.",
@@ -2791,7 +2791,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "On average 0.8% of such items are faulty. Using the Poisson distribution, find the probability that at least 2 of the school bags in a lot of 250 are faulty. [Use e⁻² = 0.1353]",
+    "questionText": "0.8% of the school bags made by a unit are faulty. Using the Poisson distribution, find the probability that a consignment of 250 bags has at least 2 faulty bags. [Use e⁻² = 0.1353]",
     "answer": "0.5941",
     "solutionSteps": [
       "[1 mark] m = np = 250 × 1/125 = 2.",
@@ -2817,7 +2817,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "On average 0.05% of such items are faulty. Using the Poisson distribution, find the probability that at least 2 of the railway tickets in a batch of 2,000 are faulty. [Use e⁻¹ = 0.3679]",
+    "questionText": "0.05% of printed railway tickets are misprinted. Using the Poisson distribution, find the probability that a batch of 2,000 tickets has at least 2 misprinted tickets. [Use e⁻¹ = 0.3679]",
     "answer": "0.2642",
     "solutionSteps": [
       "[1 mark] m = np = 2000 × 1/2000 = 1.",
@@ -2843,7 +2843,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Vehicles cross a narrow bridge at an average of 9 per hour late at night. Assuming a Poisson distribution, find the probability of at least 2 in 10 minutes. [Use \\(e^{-1.5}\\) = 0.2231]",
+    "questionText": "Vehicles cross a narrow bridge at an average of 9 per hour late at night. Assuming a Poisson distribution, find the probability of at least 2 vehicles in 10 minutes. [Use \\(e^{-1.5}\\) = 0.2231]",
     "answer": "0.4423",
     "solutionSteps": [
       "[1 mark] m = 9 × 10/60 = 1.5.",
@@ -2869,10 +2869,10 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A proof-reader finds on average 0.25 errors per page of a manuscript. Assuming a Poisson distribution, find the probability of at least 2 in 10 pages. [Use \\(e^{-2.5}\\) = 0.08208]",
+    "questionText": "A proof-reader finds on average 0.25 errors per page of a manuscript. Assuming a Poisson distribution, find the probability of at least 2 errors in 10 pages. [Use \\(e^{-2.5}\\) = 0.08208]",
     "answer": "0.7127",
     "solutionSteps": [
-      "[1 mark] m = 0.25 × 10/1 = 2.5.",
+      "[1 mark] m = 0.25 × 10 = 2.5.",
       "[1 mark] P(X ≥ 2) = 1 − \\(e^{-2.5}\\)(1 + 2.5).",
       "[1 mark] = 1 − 0.08208 × 3.5 = 0.7127."
     ],
@@ -2951,7 +2951,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "answer": "0: about 81, 1: about 122, 2: about 92",
     "solutionSteps": [
       "[1 mark] P(0) = 0.2231, P(1) = 0.3347, P(2) = 0.2510.",
-      "[1 mark] Multiply by 365: 81.4315, 122.1473, 91.6104.",
+      "[1 mark] Multiply by 365: 365 × 0.2231 = 81.4315, 365 × 0.3347 = 122.1655, 365 × 0.2510 = 91.615.",
       "[1 mark] 0: about 81, 1: about 122, 2: about 92."
     ],
     "finalAnswer": "0: about 81, 1: about 122, 2: about 92",
@@ -2973,11 +2973,11 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A courier hub finds on average 0.5 damaged parcels per box. Of 200 boxes, about how many would you expect to have no damaged parcel, exactly one, and two or more? Assume a Poisson distribution. [Use \\(e^{-0.5}\\) = 0.6065]",
+    "questionText": "A courier hub finds on average 0.5 damaged parcels per consignment. Of 200 consignments, about how many would you expect to have no damaged parcel, exactly one, and two or more? Assume a Poisson distribution. [Use \\(e^{-0.5}\\) = 0.6065]",
     "answer": "0: about 121, 1: about 61, 2 or more: about 18",
     "solutionSteps": [
-      "[1 mark] P(0) = 0.6065, P(1) = 0.3033, P(2) = 0.0758.",
-      "[1 mark] Multiply by 200: 121.3, 60.65, 18.05.",
+      "[1 mark] P(0) = 0.6065, P(1) = 0.3033, P(X ≥ 2) = 1 − 0.9098 = 0.0903.",
+      "[1 mark] Multiply by 200: 200 × 0.6065 = 121.3, 200 × 0.3033 = 60.66, 200 × 0.0903 = 18.06.",
       "[1 mark] 0: about 121, 1: about 61, 2 or more: about 18."
     ],
     "finalAnswer": "0: about 121, 1: about 61, 2 or more: about 18",
@@ -2999,14 +2999,14 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A firm finds that 2.5% of its pressure gauges are faulty. They are packed in boxes of 80. Using the Poisson distribution, find the probability that a lot has (i) no faulty item, (ii) exactly one faulty item, (iii) at most 2 faulty items. (iv) Out of 500 such lots, in about how many would you expect at most 2 faulty items? [Use e⁻² = 0.1353]",
+    "questionText": "A firm finds that 2.5% of its pressure gauges are faulty. They are packed in boxes of 80. Using the Poisson distribution, find the probability that a box has (i) no faulty gauge, (ii) exactly one faulty gauge, (iii) at most 2 faulty gauges. (iv) Out of 500 boxs, in about how many would you expect at most 2 faulty gauges? [Use e⁻² = 0.1353]",
     "answer": "(i) 0.1353 (ii) 0.2706 (iii) 0.6765 (iv) about 338",
     "solutionSteps": [
       "[1 mark] m = np = 80 × 1/40 = 2.",
       "[1 mark] (i) P(X = 0) = e⁻² = 0.1353.",
       "[1 mark] (ii) P(X = 1) = 2 × 0.1353 = 0.2706.",
       "[1 mark] (iii) P(X ≤ 2) = e⁻²(1 + 2 + 2) = 0.6765.",
-      "[1 mark] (iv) 500 × 0.6765 = 338.25, i.e. about 338 lots."
+      "[1 mark] (iv) 500 × 0.6765 = 338.25, i.e. about 338 boxs."
     ],
     "finalAnswer": "(i) 0.1353 (ii) 0.2706 (iii) 0.6765 (iv) about 338",
     "isCompetencyBased": true,
@@ -3027,7 +3027,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A tyre plant finds that 0.6% of its tyres have a flaw. They are dispatched in lots of 500. Using the Poisson distribution, find the probability that a lot has (i) no faulty item, (ii) exactly one faulty item, (iii) 3 or more faulty items. (iv) Out of 100 such lots, in about how many would you expect 3 or more faulty items? [Use e⁻³ = 0.04979]",
+    "questionText": "A tyre plant finds that 0.6% of its tyres have a flaw. They are dispatched in lots of 500. Using the Poisson distribution, find the probability that a lot has (i) no flawed tyre, (ii) exactly one flawed tyre, (iii) 3 or more flawed tyres. (iv) Out of 100 lots, in about how many would you expect 3 or more flawed tyres? [Use e⁻³ = 0.04979]",
     "answer": "(i) 0.0498 (ii) 0.1494 (iii) 0.5768 (iv) about 58",
     "solutionSteps": [
       "[1 mark] m = np = 500 × 3/500 = 3.",
@@ -3055,14 +3055,14 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A bank finds that 0.1% of cheques it receives bounce. Cheques are processed in batches of 1,000. Using the Poisson distribution, find the probability that a lot has (i) no faulty item, (ii) exactly one faulty item, (iii) 2 or more faulty items. (iv) Out of 50 such lots, in about how many would you expect 2 or more faulty items? [Use e⁻¹ = 0.3679]",
+    "questionText": "A bank finds that 0.1% of cheques it receives bounce. Cheques are processed in batches of 1,000. Using the Poisson distribution, find the probability that a batch has (i) no bounced cheque, (ii) exactly one bounced cheque, (iii) 2 or more bounced cheques. (iv) Out of 50 batches, in about how many would you expect 2 or more bounced cheques? [Use e⁻¹ = 0.3679]",
     "answer": "(i) 0.3679 (ii) 0.3679 (iii) 0.2642 (iv) about 13",
     "solutionSteps": [
       "[1 mark] m = np = 1000 × 1/1000 = 1.",
       "[1 mark] (i) P(X = 0) = e⁻¹ = 0.3679.",
       "[1 mark] (ii) P(X = 1) = 1 × 0.3679 = 0.3679.",
       "[1 mark] (iii) P(X ≥ 2) = 1 − e⁻¹(1 + 1) = 0.2642.",
-      "[1 mark] (iv) 50 × 0.2642 = 13.21, i.e. about 13 lots."
+      "[1 mark] (iv) 50 × 0.2642 = 13.21, i.e. about 13 batches."
     ],
     "finalAnswer": "(i) 0.3679 (ii) 0.3679 (iii) 0.2642 (iv) about 13",
     "isCompetencyBased": true,
@@ -3083,14 +3083,14 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A printer finds that 0.4% of the copies of a magazine have a smudge. Copies are packed in bundles of 1,000. Using the Poisson distribution, find the probability that a lot has (i) no faulty item, (ii) exactly one faulty item, (iii) at most 2 faulty items. (iv) Out of 250 such lots, in about how many would you expect at most 2 faulty items? [Use e⁻⁴ = 0.01832]",
+    "questionText": "A printer finds that 0.4% of the copies of a magazine have a smudge. Copies are packed in bundles of 1,000. Using the Poisson distribution, find the probability that a bundle has (i) no smudged copy, (ii) exactly one smudged copy, (iii) at most 2 smudged copies. (iv) Out of 250 bundles, in about how many would you expect at most 2 smudged copies? [Use e⁻⁴ = 0.01832]",
     "answer": "(i) 0.0183 (ii) 0.0733 (iii) 0.2382 (iv) about 60",
     "solutionSteps": [
       "[1 mark] m = np = 1000 × 1/250 = 4.",
       "[1 mark] (i) P(X = 0) = e⁻⁴ = 0.0183.",
       "[1 mark] (ii) P(X = 1) = 4 × 0.01832 = 0.0733.",
       "[1 mark] (iii) P(X ≤ 2) = e⁻⁴(1 + 4 + 8) = 0.2382.",
-      "[1 mark] (iv) 250 × 0.2382 = 59.54, i.e. about 60 lots."
+      "[1 mark] (iv) 250 × 0.2382 = 59.54, i.e. about 60 bundles."
     ],
     "finalAnswer": "(i) 0.0183 (ii) 0.0733 (iii) 0.2382 (iv) about 60",
     "isCompetencyBased": true,
@@ -3111,14 +3111,14 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A seed company finds that 0.5% of its seeds are dead. Seeds are sold in packets of 100. Using the Poisson distribution, find the probability that a lot has (i) no faulty item, (ii) exactly one faulty item, (iii) at least one faulty items. (iv) Out of 400 such lots, in about how many would you expect at least one faulty items? [Use \\(e^{-0.5}\\) = 0.6065]",
+    "questionText": "A seed company finds that 0.5% of its seeds are dead. Seeds are sold in packets of 100. Using the Poisson distribution, find the probability that a packet has (i) no dead seed, (ii) exactly one dead seed, (iii) at least one dead seed. (iv) Out of 400 packets, in about how many would you expect at least one dead seed? [Use \\(e^{-0.5}\\) = 0.6065]",
     "answer": "(i) 0.6065 (ii) 0.3033 (iii) 0.3935 (iv) about 157",
     "solutionSteps": [
       "[1 mark] m = np = 100 × 1/200 = 0.5.",
       "[1 mark] (i) P(X = 0) = \\(e^{-0.5}\\) = 0.6065.",
       "[1 mark] (ii) P(X = 1) = 0.5 × 0.6065 = 0.3033.",
       "[1 mark] (iii) P(X ≥ 1) = 1 − \\(e^{-0.5}\\) = 0.3935.",
-      "[1 mark] (iv) 400 × 0.3935 = 157.4, i.e. about 157 lots."
+      "[1 mark] (iv) 400 × 0.3935 = 157.4, i.e. about 157 packets."
     ],
     "finalAnswer": "(i) 0.6065 (ii) 0.3033 (iii) 0.3935 (iv) about 157",
     "isCompetencyBased": true,
@@ -3139,7 +3139,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Calls reach a pizza outlet at an average of 6 per hour. Assuming a Poisson distribution, find the probability of (i) none in 10 minutes, (ii) at least 2 in 20 minutes, (iii) exactly 3 in 30 minutes. [Use e⁻¹ = 0.3679 and e⁻² = 0.1353 and e⁻³ = 0.04979]",
+    "questionText": "Calls reach a pizza outlet at an average of 6 per hour. Assuming a Poisson distribution, find the probability of (i) no call in 10 minutes, (ii) at least 2 calls in 20 minutes, (iii) exactly 3 calls in 30 minutes. [Use e⁻¹ = 0.3679 and e⁻² = 0.1353 and e⁻³ = 0.04979]",
     "answer": "(i) 0.3679 (ii) 0.5941 (iii) 0.2241",
     "solutionSteps": [
       "[1 mark] Means: 1 for 10 minutes, 2 for 20 minutes, 3 for 30 minutes.",
@@ -3167,16 +3167,16 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Buses reach a stop at an average of 3 every 30 minutes. Assuming a Poisson distribution, find the probability of (i) none in 5 minutes, (ii) at least 2 in 20 minutes, (iii) exactly 3 in 50 minutes. [Use \\(e^{-0.5}\\) = 0.6065 and e⁻² = 0.1353 and e⁻⁵ = 0.006738]",
-    "answer": "(i) 0.6065 (ii) 0.5941 (iii) 0.1404",
+    "questionText": "Buses reach a stop at an average of 3 every 30 minutes. Assuming a Poisson distribution, find the probability of (i) no bus in 5 minutes, (ii) at least 2 buses in 10 minutes, (iii) exactly 3 buses in 50 minutes. [Use \\(e^{-0.5}\\) = 0.6065 and e⁻¹ = 0.3679 and e⁻⁵ = 0.006738]",
+    "answer": "(i) 0.6065 (ii) 0.2642 (iii) 0.1404",
     "solutionSteps": [
-      "[1 mark] Means: 0.5 for 5 minutes, 2 for 20 minutes, 5 for 50 minutes.",
+      "[1 mark] Means: 0.5 for 5 minutes, 1 for 10 minutes, 5 for 50 minutes.",
       "[1 mark] (i) P(X = 0) = \\(e^{-0.5}\\) = 0.6065.",
-      "[1 mark] (ii) P(X ≥ 2) = 1 − e⁻²(1 + 2).",
-      "[1 mark] = 1 − 0.1353 × 3 = 0.5941.",
+      "[1 mark] (ii) P(X ≥ 2) = 1 − e⁻¹(1 + 1).",
+      "[1 mark] = 1 − 0.3679 × 2 = 0.2642.",
       "[1 mark] (iii) P(X = 3) = e⁻⁵ × 5³/3! = 0.1404."
     ],
-    "finalAnswer": "(i) 0.6065 (ii) 0.5941 (iii) 0.1404",
+    "finalAnswer": "(i) 0.6065 (ii) 0.2642 (iii) 0.1404",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3195,10 +3195,10 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A website gets on average 1.5 sign-ups per minute. Assuming a Poisson distribution, find the probability of (i) none in 1 minutes, (ii) at least 2 in 2 minutes, (iii) exactly 3 in 3 minutes. [Use \\(e^{-1.5}\\) = 0.2231 and e⁻³ = 0.04979 and \\(e^{-4.5}\\) = 0.01111]",
+    "questionText": "A website gets on average 1.5 sign-ups per minute. Assuming a Poisson distribution, find the probability of (i) no sign-up in 1 minute, (ii) at least 2 sign-ups in 2 minutes, (iii) exactly 3 sign-ups in 3 minutes. [Use \\(e^{-1.5}\\) = 0.2231 and e⁻³ = 0.04979 and \\(e^{-4.5}\\) = 0.01111]",
     "answer": "(i) 0.2231 (ii) 0.8008 (iii) 0.1687",
     "solutionSteps": [
-      "[1 mark] Means: 1.5 for 1 minutes, 3 for 2 minutes, 4.5 for 3 minutes.",
+      "[1 mark] Means: 1.5 for 1 minute, 3 for 2 minutes, 4.5 for 3 minutes.",
       "[1 mark] (i) P(X = 0) = \\(e^{-1.5}\\) = 0.2231.",
       "[1 mark] (ii) P(X ≥ 2) = 1 − e⁻³(1 + 3).",
       "[1 mark] = 1 − 0.04979 × 4 = 0.8008.",
@@ -3223,16 +3223,16 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A riverbank sensor logs on average 0.5 flood alerts a day in July. Assuming a Poisson distribution, find the probability of (i) none in 4 days, (ii) at least 2 in 6 days, (iii) exactly 3 in 7 days. [Use e⁻² = 0.1353 and e⁻³ = 0.04979 and \\(e^{-3.5}\\) = 0.03020]",
-    "answer": "(i) 0.1353 (ii) 0.8008 (iii) 0.2158",
+    "questionText": "A riverbank sensor logs on average 0.5 flood alerts a day in July. Assuming a Poisson distribution, find the probability of (i) no alert in 4 days, (ii) at least 2 alerts in 5 days, (iii) exactly 3 alerts in 7 days. [Use e⁻² = 0.1353 and \\(e^{-2.5}\\) = 0.08208 and \\(e^{-3.5}\\) = 0.03020]",
+    "answer": "(i) 0.1353 (ii) 0.7127 (iii) 0.2158",
     "solutionSteps": [
-      "[1 mark] Means: 2 for 4 days, 3 for 6 days, 3.5 for 7 days.",
+      "[1 mark] Means: 2 for 4 days, 2.5 for 5 days, 3.5 for 7 days.",
       "[1 mark] (i) P(X = 0) = e⁻² = 0.1353.",
-      "[1 mark] (ii) P(X ≥ 2) = 1 − e⁻³(1 + 3).",
-      "[1 mark] = 1 − 0.04979 × 4 = 0.8008.",
+      "[1 mark] (ii) P(X ≥ 2) = 1 − \\(e^{-2.5}\\)(1 + 2.5).",
+      "[1 mark] = 1 − 0.08208 × 3.5 = 0.7127.",
       "[1 mark] (iii) P(X = 3) = \\(e^{-3.5}\\) × 3.5³/3! = 0.2158."
     ],
-    "finalAnswer": "(i) 0.1353 (ii) 0.8008 (iii) 0.2158",
+    "finalAnswer": "(i) 0.1353 (ii) 0.7127 (iii) 0.2158",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3249,24 +3249,24 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
-    "bloomSkill": "Evaluating",
-    "questionText": "The number of misprints found on each of 200 pages of a book is: for 0, 1, 2, 3, 4 the frequencies are 122, 60, 14, 4, 0 respectively. Taking the mean of the data as the Poisson mean m, find the expected frequencies for 0, 1, 2, 3 and 4. [Use \\(e^{-0.5}\\) = 0.6065]",
-    "answer": "m = 0.5; expected frequencies 121, 61, 15, 3, 0",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "On festival nights a fire station receives on average 2.4 calls an hour, and the number of calls follows a Poisson distribution. (i) Write the mean and the standard deviation of the number of calls in an hour. (ii) Find the probability of no call in an hour. (iii) Find the probability of at most 2 calls in an hour. (iv) In a 10-hour night, in about how many hours would you expect more than 2 calls? [Use \\(e^{-2.4}\\) = 0.09072] [Use √2.4 = 1.549]",
+    "answer": "(i) mean 2.4, SD 1.549 (ii) 0.09072 (iii) 0.5697 (iv) about 4 hours",
     "solutionSteps": [
-      "[1 mark] m = Σrf/Σf = 100/200 = 0.5.",
-      "[1 mark] P(X = r) = \\(e^{-0.5}\\)\\(0.5^{r}/r!\\): 0.6065, 0.3033, 0.0758, 0.0126, 0.0016.",
-      "[1 mark] Expected frequency = 200 × P(X = r).",
-      "[1 mark] = 121.3, 60.65, 15.1625, 2.5271, 0.3159.",
-      "[1 mark] Rounded: 121, 61, 15, 3, 0, close to the observed frequencies."
+      "[1 mark] (i) Mean = variance = 2.4, so SD = √2.4 = 1.549.",
+      "[1 mark] (ii) P(X = 0) = \\(e^{-2.4}\\) = 0.09072.",
+      "[1 mark] (iii) P(X ≤ 2) = \\(e^{-2.4}\\)(1 + 12/5 + 72/25).",
+      "[1 mark] = 0.09072 × 6.28 = 0.5697.",
+      "[1 mark] (iv) P(X > 2) = 0.4303; in 10 hours, 10 × 0.4303 = 4.3028, about 4 hours."
     ],
-    "finalAnswer": "m = 0.5; expected frequencies 121, 61, 15, 3, 0",
+    "finalAnswer": "(i) mean 2.4, SD 1.549 (ii) 0.09072 (iii) 0.5697 (iv) about 4 hours",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2023-24-32A",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2023-24-32A",
-    "variantFamily": "POI-D-fit"
+    "shapedFrom": "C12A-PYQ-2024-465-SET4-34B",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-34B",
+    "variantFamily": "POI-D-night-calls"
   },
   {
     "id": "C12A-LT-POI-119",
@@ -3277,24 +3277,24 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
-    "bloomSkill": "Evaluating",
-    "questionText": "The number of goals scored in each of 100 school football matches is: for 0, 1, 2, 3, 4 the frequencies are 37, 36, 19, 6, 2 respectively. Taking the mean of the data as the Poisson mean m, find the expected frequencies for 0, 1, 2, 3 and 4. [Use e⁻¹ = 0.3679]",
-    "answer": "m = 1; expected frequencies 37, 37, 18, 6, 2",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A typist makes on average 0.9 errors per page, and the number of errors on a page follows a Poisson distribution. A report has 25 pages. (i) Write the mean and the variance of the number of errors on a page. (ii) Find the probability that a page has no error. (iii) Find the probability that a page has more than one error. (iv) About how many of the 25 pages would you expect to have no error? (v) Find the probability that two given pages together have no error. [Use \\(e^{-0.9}\\) = 0.4066 and \\(e^{-1.8}\\) = 0.1653]",
+    "answer": "(i) 0.9 and 0.9 (ii) 0.4066 (iii) 0.2275 (iv) about 10 pages (v) 0.1653",
     "solutionSteps": [
-      "[1 mark] m = Σrf/Σf = 100/100 = 1.",
-      "[1 mark] P(X = r) = e⁻¹\\(1^{r}/r!\\): 0.3679, 0.3679, 0.1840, 0.0613, 0.0153.",
-      "[1 mark] Expected frequency = 100 × P(X = r).",
-      "[1 mark] = 36.79, 36.79, 18.395, 6.1317, 1.5329.",
-      "[1 mark] Rounded: 37, 37, 18, 6, 2, close to the observed frequencies."
+      "[1 mark] (i) Mean = variance = 0.9.",
+      "[1 mark] (ii) P(X = 0) = \\(e^{-0.9}\\) = 0.4066.",
+      "[1 mark] (iii) P(X > 1) = 1 − \\(e^{-0.9}\\)(1 + 0.9) = 1 − 0.4066 × 1.9 = 0.2275.",
+      "[1 mark] (iv) 25 × 0.4066 = 10.165, about 10 pages.",
+      "[1 mark] (v) Two pages together have mean 1.8, so P(no error) = \\(e^{-1.8}\\) = 0.1653."
     ],
-    "finalAnswer": "m = 1; expected frequencies 37, 37, 18, 6, 2",
+    "finalAnswer": "(i) 0.9 and 0.9 (ii) 0.4066 (iii) 0.2275 (iv) about 10 pages (v) 0.1653",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2023-24-32A",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2023-24-32A",
-    "variantFamily": "POI-D-fit"
+    "variantFamily": "POI-D-report-pages"
   },
   {
     "id": "C12A-LT-POI-120",
@@ -3307,14 +3307,14 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "Machine A makes 1% defective washers and machine B makes 1.5%. Washers are packed in boxes of 200. A buyer accepts a box only if it has at most one defective washer. Using the Poisson distribution, (i) find the mean number of defectives per box from each source, (ii) find the probability that a box from each source is accepted, and (iii) state how many times as likely a box from the better source is to be accepted. [Use e⁻² = 0.1353 and e⁻³ = 0.04979]",
+    "questionText": "Machine A makes 1% defective washers and machine B makes 1.5%. Washers are packed in boxes of 200. A buyer accepts a box only if it has at most one defective washer. Using the Poisson distribution, (i) find the mean number of defectives per box from each machine, (ii) find the probability that a box from each machine is accepted, and (iii) state how many times as likely a box from the better machine is to be accepted. [Use e⁻² = 0.1353 and e⁻³ = 0.04979]",
     "answer": "(i) 2 and 3 (ii) 0.4059 and 0.1992 (iii) about 2.04 times",
     "solutionSteps": [
       "[1 mark] (i) Means: 200 × 1/100 = 2 and 200 × 3/200 = 3.",
       "[1 mark] (ii) P(X ≤ 1) = \\(e^{-m}\\)(1 + m).",
-      "[1 mark] First source: 0.1353 × 3 = 0.4059.",
-      "[1 mark] Second source: 0.04979 × 4 = 0.1992.",
-      "[1 mark] (iii) 0.4059/0.1992 ≈ 2.04: the first source's box is about that many times as likely to pass."
+      "[1 mark] First machine: 0.1353 × 3 = 0.4059.",
+      "[1 mark] Second machine: 0.04979 × 4 = 0.1992.",
+      "[1 mark] (iii) 0.4059/0.1992 ≈ 2.04: a box from the first machine is about that many times as likely."
     ],
     "finalAnswer": "(i) 2 and 3 (ii) 0.4059 and 0.1992 (iii) about 2.04 times",
     "isCompetencyBased": true,
@@ -3335,14 +3335,14 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "Line P makes 0.25% defective switches and line Q makes 0.5%. Switches are packed in cartons of 400. A carton passes inspection only if it has at most one defective switch. Using the Poisson distribution, (i) find the mean number of defectives per box from each source, (ii) find the probability that a box from each source is accepted, and (iii) state how many times as likely a box from the better source is to be accepted. [Use e⁻¹ = 0.3679 and e⁻² = 0.1353]",
+    "questionText": "Line P makes 0.25% defective switches and line Q makes 0.5%. Switches are packed in cartons of 400. A carton passes inspection only if it has at most one defective switch. Using the Poisson distribution, (i) find the mean number of defectives per carton from each line, (ii) find the probability that a carton from each line passes inspection, and (iii) state how many times as likely a carton from the better line is to pass. [Use e⁻¹ = 0.3679 and e⁻² = 0.1353]",
     "answer": "(i) 1 and 2 (ii) 0.7358 and 0.4059 (iii) about 1.81 times",
     "solutionSteps": [
       "[1 mark] (i) Means: 400 × 1/400 = 1 and 400 × 1/200 = 2.",
       "[1 mark] (ii) P(X ≤ 1) = \\(e^{-m}\\)(1 + m).",
-      "[1 mark] First source: 0.3679 × 2 = 0.7358.",
-      "[1 mark] Second source: 0.1353 × 3 = 0.4059.",
-      "[1 mark] (iii) 0.7358/0.4059 ≈ 1.81: the first source's box is about that many times as likely to pass."
+      "[1 mark] First line: 0.3679 × 2 = 0.7358.",
+      "[1 mark] Second line: 0.1353 × 3 = 0.4059.",
+      "[1 mark] (iii) 0.7358/0.4059 ≈ 1.81: a carton from the first line is about that many times as likely."
     ],
     "finalAnswer": "(i) 1 and 2 (ii) 0.7358 and 0.4059 (iii) about 1.81 times",
     "isCompetencyBased": true,
@@ -3363,7 +3363,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Evaluating",
-    "questionText": "A shop sells generators. Weekly demand follows a Poisson distribution with mean 2, and the shop starts each week with 3 generators. (i) Find the probability that demand in a week cannot be met. (ii) What is the smallest number of units the shop must start the week with so that this probability is below 0.05? [Use e⁻² = 0.1353]",
+    "questionText": "A shop sells generators. Weekly demand follows a Poisson distribution with mean 2, and the shop starts each week with 3 generators. (i) Find the probability that demand in a week cannot be met. (ii) What is the smallest number of units the shop must hold at the start of the week so that this probability is below 0.05? [Use e⁻² = 0.1353]",
     "answer": "(i) 0.1431 (ii) 5 units",
     "solutionSteps": [
       "[1 mark] Demand cannot be met when X > 3, i.e. X ≥ 4.",
@@ -3391,7 +3391,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Evaluating",
-    "questionText": "A blood bank's weekly demand for a rare blood group follows a Poisson distribution with mean 1, and it starts each week with 2 units. (i) Find the probability that demand in a week cannot be met. (ii) What is the smallest number of units the shop must start the week with so that this probability is below 0.05? [Use e⁻¹ = 0.3679]",
+    "questionText": "A blood bank's weekly demand for a rare blood group follows a Poisson distribution with mean 1, and it starts each week with 2 units. (i) Find the probability that demand in a week cannot be met. (ii) What is the smallest number of units the blood bank must hold at the start of the week so that this probability is below 0.05? [Use e⁻¹ = 0.3679]",
     "answer": "(i) 0.0803 (ii) 3 units",
     "solutionSteps": [
       "[1 mark] Demand cannot be met when X > 2, i.e. X ≥ 3.",

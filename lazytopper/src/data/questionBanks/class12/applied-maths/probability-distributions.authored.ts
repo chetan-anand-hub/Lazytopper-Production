@@ -442,18 +442,18 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "For the distribution in which X takes the values 0, 1, 2, 3 with probabilities 1/10, 1/5, 3/10, 2/5 respectively, P(X ≤ 1) is",
+    "questionText": "For the distribution in which X takes the values 0, 1, 2, 3 with probabilities 1/8, 1/4, 3/8, 1/4 respectively, P(X ≤ 1) is",
     "options": [
-      "7/10",
-      "1/2",
-      "3/10",
-      "1/5"
+      "1/4",
+      "1/8",
+      "3/8",
+      "5/8"
     ],
-    "answer": "3/10",
+    "answer": "3/8",
     "solutionSteps": [
-      "[1 mark] Add the probabilities of the values in the range: P(X ≤ 1) = 3/10. Correct option: (C)."
+      "[1 mark] Add the probabilities of the values in the range: P(X ≤ 1) = 3/8. Correct option: (C)."
     ],
-    "finalAnswer": "(C) 3/10",
+    "finalAnswer": "(C) 3/8",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -652,18 +652,18 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Three fair coins are tossed. The expected number of heads is",
+    "questionText": "Three coins, each showing a head with probability 0.4, are tossed. The expected number of heads is",
     "options": [
-      "2",
-      "1",
-      "3",
-      "1.5"
+      "0.4",
+      "1.5",
+      "1.8",
+      "1.2"
     ],
-    "answer": "1.5",
+    "answer": "1.2",
     "solutionSteps": [
-      "[1 mark] X takes 0, 1, 2, 3 with probabilities 1/8, 3/8, 3/8, 1/8; E(X) = 12/8 = 1.5. Correct option: (D)."
+      "[1 mark] X takes 0, 1, 2, 3 with probabilities 0.216, 0.432, 0.288, 0.064; E(X) = 0.432 + 0.576 + 0.192 = 1.2. Correct option: (D)."
     ],
-    "finalAnswer": "(D) 1.5",
+    "finalAnswer": "(D) 1.2",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -680,20 +680,20 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Two fair dice are thrown. The expected value of the sum of the numbers shown is",
+    "questionText": "Two fair dice are thrown. The expected value of the product of the two numbers shown is",
     "options": [
-      "6",
-      "6.5",
       "7",
-      "12"
+      "12",
+      "49/4",
+      "21/2"
     ],
-    "answer": "7",
+    "answer": "49/4",
     "solutionSteps": [
-      "[1 mark] Each die has mean 3.5, so the sum has mean 3.5 + 3.5 = 7. Correct option: (C)."
+      "[1 mark] The 36 products add up to 21 × 21 = 441, so E = 441/36 = 49/4. Correct option: (C)."
     ],
-    "finalAnswer": "(C) 7",
+    "finalAnswer": "(C) 49/4",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -802,18 +802,18 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "For which value of c is P(X = x) = c(x + 1), x = 0, 1, 2, 3, a probability distribution?",
+    "questionText": "For which value of c is P(X = x) = c(2x + 1), x = 0, 1, 2, 3, a probability distribution?",
     "options": [
       "1/4",
+      "1/16",
       "1/10",
-      "1/6",
-      "1/9"
+      "1/8"
     ],
-    "answer": "1/10",
+    "answer": "1/16",
     "solutionSteps": [
-      "[1 mark] c(1 + 2 + 3 + 4) = 10c = 1 gives c = 1/10. Correct option: (B)."
+      "[1 mark] c(1 + 3 + 5 + 7) = 16c = 1 gives c = 1/16. Correct option: (B)."
     ],
-    "finalAnswer": "(B) 1/10",
+    "finalAnswer": "(B) 1/16",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -922,24 +922,24 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "If E(X) = 3, then E(2X + 5) is",
+    "questionText": "X takes the values 1, 2, 3 and 4 with probabilities 0.4, 0.3, 0.2 and 0.1 respectively. E(X) is",
     "options": [
-      "6",
-      "11",
-      "8",
-      "16"
+      "2.5",
+      "2",
+      "1",
+      "3"
     ],
-    "answer": "11",
+    "answer": "2",
     "solutionSteps": [
-      "[1 mark] E(aX + b) = aE(X) + b = 6 + 5 = 11. Correct option: (B)."
+      "[1 mark] E(X) = 0.4 + 0.6 + 0.6 + 0.4 = 2. Correct option: (B)."
     ],
-    "finalAnswer": "(B) 11",
+    "finalAnswer": "(B) 2",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2025-COMPTT-465-S-11",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2025-COMPTT-465-S-11",
-    "variantFamily": "PD-A-linear"
+    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-11",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-11",
+    "variantFamily": "PD-A-mean"
   },
   {
     "id": "C12A-LT-PD-032",
@@ -952,24 +952,24 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "If Var(X) = 4, then Var(3X − 2) is",
+    "questionText": "For a random variable X, E(X) = 3 and the standard deviation of X is 2. Then E(X²) is",
     "options": [
-      "36",
-      "34",
-      "10",
-      "12"
+      "13",
+      "9",
+      "5",
+      "7"
     ],
-    "answer": "36",
+    "answer": "13",
     "solutionSteps": [
-      "[1 mark] Var(aX + b) = a²Var(X) = 9 × 4 = 36. Correct option: (A)."
+      "[1 mark] Var(X) = 4 and E(X²) = Var(X) + [E(X)]² = 4 + 9 = 13. Correct option: (A)."
     ],
-    "finalAnswer": "(A) 36",
+    "finalAnswer": "(A) 13",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-COMPTT-465-S-11",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2025-COMPTT-465-S-11",
-    "variantFamily": "PD-A-linear"
+    "variantFamily": "PD-A-variance-from-moments"
   },
   {
     "id": "C12A-LT-PD-033",
@@ -1012,18 +1012,18 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A random variable X takes the values −1, 0 and 1. If P(X = 0) = 0.3 and E(X) = 0.2, then P(X = 1) is",
+    "questionText": "A random variable X takes the values −2, 0 and 3. If P(X = 0) = 0.3 and E(X) = 0.2, then P(X = 3) is",
     "options": [
+      "0.32",
       "0.45",
-      "0.25",
-      "0.5",
-      "0.35"
+      "0.30",
+      "0.38"
     ],
-    "answer": "0.45",
+    "answer": "0.32",
     "solutionSteps": [
-      "[1 mark] P(X = −1) + P(X = 1) = 0.7 and P(X = 1) − P(X = −1) = 0.2, so P(X = 1) = 0.45. Correct option: (A)."
+      "[1 mark] P(X = −2) + P(X = 3) = 0.7 and −2P(X = −2) + 3P(X = 3) = 0.2, so 5P(X = 3) = 1.6 and P(X = 3) = 0.32. Correct option: (A)."
     ],
-    "finalAnswer": "(A) 0.45",
+    "finalAnswer": "(A) 0.32",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1132,18 +1132,18 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Two cards are drawn one after the other without replacement from five cards numbered 1 to 5. If X is the larger number drawn, P(X = 4) is",
+    "questionText": "Two cards are drawn one after the other without replacement from seven cards numbered 1 to 7. If X is the larger number drawn, P(X = 5) is",
     "options": [
-      "1/5",
-      "3/20",
-      "3/10",
-      "2/5"
+      "1/7",
+      "2/7",
+      "4/21",
+      "5/21"
     ],
-    "answer": "3/10",
+    "answer": "4/21",
     "solutionSteps": [
-      "[1 mark] Of the 10 equally likely pairs, {1, 4}, {2, 4} and {3, 4} have larger number 4: 3/10. Correct option: (C)."
+      "[1 mark] Of the 21 equally likely pairs, the four pairs {1, 5}, {2, 5}, {3, 5}, {4, 5} have larger number 5: 4/21. Correct option: (C)."
     ],
-    "finalAnswer": "(C) 3/10",
+    "finalAnswer": "(C) 4/21",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1192,18 +1192,18 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A die is thrown twice. If X is the number of times a number greater than 4 appears, E(X) is",
+    "questionText": "A die is thrown three times. If X is the number of times a multiple of 3 appears, E(X) is",
     "options": [
-      "4/9",
-      "1",
       "2/3",
+      "3/2",
+      "1",
       "1/3"
     ],
-    "answer": "2/3",
+    "answer": "1",
     "solutionSteps": [
-      "[1 mark] Each throw succeeds with probability 2/6 = 1/3; X takes 0, 1, 2 with probabilities 4/9, 4/9, 1/9, so E(X) = 6/9 = 2/3. Correct option: (C)."
+      "[1 mark] Each throw gives a multiple of 3 (3 or 6) with probability 1/3; X takes 0, 1, 2, 3 with probabilities 8/27, 12/27, 6/27, 1/27, so E(X) = 27/27 = 1. Correct option: (C)."
     ],
-    "finalAnswer": "(C) 2/3",
+    "finalAnswer": "(C) 1",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1282,24 +1282,24 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "If every value of a random variable is increased by 3, its variance",
+    "questionText": "A random variable X takes the value 5 with probability 1. Its variance is",
     "options": [
-      "is multiplied by 3",
-      "increases by 3",
-      "increases by 9",
-      "is unchanged"
+      "1",
+      "5",
+      "25",
+      "0"
     ],
-    "answer": "is unchanged",
+    "answer": "0",
     "solutionSteps": [
-      "[1 mark] Var(X + 3) = Var(X). Correct option: (D)."
+      "[1 mark] E(X) = 5 and E(X²) = 25, so Var(X) = 25 − 25 = 0. Correct option: (D)."
     ],
-    "finalAnswer": "(D) is unchanged",
+    "finalAnswer": "(D) 0",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-COMPTT-465-S-11",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2025-COMPTT-465-S-11",
-    "variantFamily": "PD-A-linear"
+    "variantFamily": "PD-A-sd-var"
   },
   {
     "id": "C12A-LT-PD-044",
@@ -1342,18 +1342,18 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The number of heads in three tosses of a coin is a discrete random variable. Reason (R) : The time taken to run 100 m is a continuous random variable.",
+    "questionText": "Assertion (A) : The number of heads in three tosses of a coin is a discrete random variable. Reason (R) : A random variable that can take only isolated values such as 0, 1, 2, 3 is discrete.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both true, but R is about a different variable and does not explain A. Correct option: (B)."
+      "[1 mark] Both true; the number of heads takes only the values 0, 1, 2, 3, so R explains A. Correct option: (A)."
     ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1372,7 +1372,7 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : For X : 0, 2, 4; P(X) : 0.25, 0.5, 0.25, E(X) = 2. Reason (R) : E(X + 1) = E(X) + 1.",
+    "questionText": "Assertion (A) : If X takes the values 0, 2 and 4 with probabilities 0.25, 0.5 and 0.25, then E(X) = 2. Reason (R) : For this X, P(X = 2) = 0.5.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1381,7 +1381,7 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: 1 + 1 = 2. R is true but concerns a shifted variable, not the value of E(X). Correct option: (B)."
+      "[1 mark] A is true: 0 + 1 + 1 = 2. R is true, but one probability does not give the mean. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1462,18 +1462,18 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : If Var(X) = 4, then the standard deviation of X is 2. Reason (R) : Var(X) = E[(X − μ)²], where μ = E(X).",
+    "questionText": "Assertion (A) : If Var(X) = 4, then the standard deviation of X is 2. Reason (R) : The standard deviation of X is the positive square root of Var(X).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true. R is true (the definition of variance), but it does not take the square root that A needs. Correct option: (B)."
+      "[1 mark] Both true; R gives SD = √4 = 2. Correct option: (A)."
     ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1582,7 +1582,7 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : If Var(X) = 2, then Var(−3X) = 18. Reason (R) : Var(aX) = a²Var(X), and (−3)² = 9.",
+    "questionText": "Assertion (A) : If X takes the values 0 and 2 with equal probability, then Var(X) = 1. Reason (R) : Var(X) = E(X²) − [E(X)]² = 2 − 1.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1591,7 +1591,7 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both true; 9 × 2 = 18 by R. Correct option: (A)."
+      "[1 mark] Both true; R is the computation for A (E(X) = 1, E(X²) = 2). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1610,9 +1610,9 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : Var(X + 5) = Var(X). Reason (R) : Var(X + b) = Var(X) + b for every constant b.",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : The variance of a random variable can never be negative. Reason (R) : The variance of a random variable is always less than its mean.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1621,7 +1621,7 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] A is true: adding a constant does not change the spread. R is false: Var(X + b) = Var(X). Correct option: (C)."
+      "[1 mark] A is true: Var(X) = E[(X − μ)²] ≥ 0. R is false: X = 0 or 10 with equal probability has mean 5 and variance 25. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
@@ -1642,7 +1642,7 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : A game whose expected gain is 0 is called a fair game. Reason (R) : An expected value can be negative.",
+    "questionText": "Assertion (A) : A game whose expected gain is 0 is called a fair game. Reason (R) : In a game with expected gain −₹2, a player loses ₹2 a game on average.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1651,7 +1651,7 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both true; R is about the sign of an expectation and does not define a fair game. Correct option: (B)."
+      "[1 mark] Both true; R interprets a negative expected gain and does not define a fair game. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1672,7 +1672,7 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : For a fair die, E(X) = 3.5. Reason (R) : The variance of a random variable is never negative.",
+    "questionText": "Assertion (A) : For a fair die, E(X) = 3.5. Reason (R) : The variance of the number shown by a fair die is 35/12.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1681,7 +1681,7 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: 21/6 = 3.5. R is true but is about variance, not the mean. Correct option: (B)."
+      "[1 mark] A is true: 21/6 = 3.5. R is true (91/6 − 49/4 = 35/12), but it is about the spread, not the mean. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1786,13 +1786,13 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-probability-distributions",
-    "subtopic": "Random variables and probability distributions",
+    "subtopic": "Expectation, variance and standard deviation",
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : If a fair coin is tossed twice, the expected number of heads is 1. Reason (R) : The number of heads in two tosses is a discrete random variable.",
+    "questionText": "Assertion (A) : If X takes the values 1, 2 and 3 with probabilities 0.2, 0.5 and 0.3, then E(X) = 2.1. Reason (R) : For this X, P(X ≥ 2) = 0.8.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1801,7 +1801,7 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: 0 × 1/4 + 1 × 1/2 + 2 × 1/4 = 1. R is true but only classifies the variable; it does not give the mean. Correct option: (B)."
+      "[1 mark] A is true: 0.2 + 1 + 0.9 = 2.1. R is true (0.5 + 0.3), but it is a probability, not the mean. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1822,7 +1822,7 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : If Var(X) = 9, then Var(2X) = 18. Reason (R) : Var(aX) = a²Var(X).",
+    "questionText": "Assertion (A) : If X takes the values 1 and 3 with equal probability, then Var(X) = 2. Reason (R) : For this X, E(X) = 2.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1831,7 +1831,7 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] A is false: Var(2X) = 4 × 9 = 36. R is true. Correct option: (D)."
+      "[1 mark] A is false: E(X²) = 5, so Var(X) = 5 − 4 = 1. R is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
@@ -1852,7 +1852,7 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : If every value of a random variable X is doubled, the mean of X is unchanged. Reason (R) : E(aX) = aE(X).",
+    "questionText": "Assertion (A) : If X takes the values 2 and 8 with probabilities 0.75 and 0.25, then E(X) = 5. Reason (R) : E(X) = Σ x P(X = x).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1861,7 +1861,7 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] A is false: the mean doubles. R is true. Correct option: (D)."
+      "[1 mark] A is false: E(X) = 1.5 + 2 = 3.5 (5 is the plain average of 2 and 8). R is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
@@ -1882,18 +1882,18 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : If E(X) = 4, then E(3X − 1) = 11. Reason (R) : E(aX + b) = aE(X) + b.",
+    "questionText": "Assertion (A) : If X takes the values 1, 2 and 3 with probabilities 0.5, 0.3 and 0.2, then E(X) = 1.7. Reason (R) : E(X) is the plain average of the values of X, (1 + 2 + 3)/3.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] Both true; 3 × 4 − 1 = 11 by R. Correct option: (A)."
+      "[1 mark] A is true: 0.5 + 0.6 + 0.6 = 1.7. R is false: that average is 2; E(X) weights each value by its probability. Correct option: (C)."
     ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1912,18 +1912,18 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The number of girls in a family of 3 children can take 4 different values. Reason (R) : A discrete random variable can take only finitely many values.",
+    "questionText": "Assertion (A) : The number of calls received at an exchange in an hour is a discrete random variable, although it has no fixed upper limit. Reason (R) : A random variable that takes a finite or countably infinite set of isolated values is discrete.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: 0, 1, 2 or 3. R is false: a discrete variable (such as a Poisson count) can take infinitely many values 0, 1, 2, … Correct option: (C)."
+      "[1 mark] Both true; the count takes the values 0, 1, 2, …, a countably infinite set, so R explains A. Correct option: (A)."
     ],
-    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1972,7 +1972,7 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : For X : 0, 1; P(X) : 0.6, 0.4, E(X) = 0.4. Reason (R) : A probability can never be negative.",
+    "questionText": "Assertion (A) : If X takes the values 0 and 1 with probabilities 0.6 and 0.4, then E(X) = 0.4. Reason (R) : The probabilities 0.6 and 0.4 add up to 1.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1981,7 +1981,7 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true. R is true, but it is a general property and does not compute E(X). Correct option: (B)."
+      "[1 mark] A is true: 0 × 0.6 + 1 × 0.4 = 0.4. R is true, but it checks the distribution and does not compute E(X). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -2564,14 +2564,14 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "In a quiz a student answers two questions. Each answer is right with probability 0.7, independently. A right answer earns 4 marks and a wrong answer loses 1 mark. Find the mean and the variance of the student's score.",
     "answer": "mean 5, variance 10.5",
     "solutionSteps": [
-      "[1 mark] Let R be the number right: P(R = 0) = 0.09, P(R = 1) = 0.42, P(R = 2) = 0.49; score X = 4R − (2 − R) = 5R − 2.",
-      "[1 mark] E(R) = 0.42 + 0.98 = 1.4, E(R²) = 0.42 + 1.96 = 2.38, Var(R) = 2.38 − 1.96 = 0.42.",
-      "[1 mark] E(X) = 5 × 1.4 − 2 = 5 and Var(X) = 25 × 0.42 = 10.5."
+      "[1 mark] Score X = 8 (both right), 3 (one right) or −2 (both wrong), with probabilities 0.49, 0.42 and 0.09.",
+      "[1 mark] E(X) = 3.92 + 1.26 − 0.18 = 5; E(X²) = 31.36 + 3.78 + 0.36 = 35.5.",
+      "[1 mark] Var(X) = 35.5 − 25 = 10.5."
     ],
     "finalAnswer": "mean 5, variance 10.5",
     "isCompetencyBased": true,
@@ -2620,16 +2620,16 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Two balls are drawn one by one with replacement from a bag of 4 red and 6 white balls. Find the probability distribution of the number of red balls drawn, and its mean and variance.",
-    "answer": "P(X = 0) = 0.36, P(X = 1) = 0.48, P(X = 2) = 0.16; mean 0.8, variance 0.48",
+    "questionText": "Two balls are drawn one by one with replacement from a bag of 2 red and 8 white balls. Find the probability distribution of the number of red balls drawn, and its mean and variance.",
+    "answer": "P(X = 0) = 0.64, P(X = 1) = 0.32, P(X = 2) = 0.04; mean 0.4, variance 0.32",
     "solutionSteps": [
-      "[1 mark] P(red) = 0.4 on each draw (replaced).",
-      "[1 mark] P(X = 0) = 0.6² = 0.36, P(X = 1) = 2 × 0.4 × 0.6 = 0.48, P(X = 2) = 0.4² = 0.16.",
-      "[1 mark] Mean = 0.48 + 0.32 = 0.8.",
-      "[1 mark] E(X²) = 0.48 + 0.64 = 1.12.",
-      "[1 mark] Variance = 1.12 − 0.64 = 0.48."
+      "[1 mark] P(red) = 0.2 on each draw (replaced).",
+      "[1 mark] P(X = 0) = 0.8² = 0.64, P(X = 1) = 2 × 0.2 × 0.8 = 0.32, P(X = 2) = 0.2² = 0.04.",
+      "[1 mark] Mean = 0.32 + 0.08 = 0.4.",
+      "[1 mark] E(X²) = 0.32 + 0.16 = 0.48.",
+      "[1 mark] Variance = 0.48 − 0.16 = 0.32."
     ],
-    "finalAnswer": "P(X = 0) = 0.36, P(X = 1) = 0.48, P(X = 2) = 0.16; mean 0.8, variance 0.48",
+    "finalAnswer": "P(X = 0) = 0.64, P(X = 1) = 0.32, P(X = 2) = 0.04; mean 0.4, variance 0.32",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2648,16 +2648,16 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Two cards are drawn one by one, with replacement, from a well-shuffled pack of 52 playing cards. Find the probability distribution of the number of spades drawn, and its mean and variance.",
-    "answer": "P(X = 0) = 9/16, P(X = 1) = 6/16, P(X = 2) = 1/16; mean 1/2, variance 3/8",
+    "questionText": "Three cards are drawn one by one, with replacement, from a well-shuffled pack of 52 playing cards. Find the probability distribution of the number of spades drawn, and its mean and variance.",
+    "answer": "P(X = 0) = 27/64, P(X = 1) = 27/64, P(X = 2) = 9/64, P(X = 3) = 1/64; mean 3/4, variance 9/16",
     "solutionSteps": [
       "[1 mark] P(spade) = 13/52 = 1/4 on each draw.",
-      "[1 mark] P(X = 0) = 9/16, P(X = 1) = 2 × 1/4 × 3/4 = 6/16, P(X = 2) = 1/16.",
-      "[1 mark] Mean = 6/16 + 2/16 = 1/2.",
-      "[1 mark] E(X²) = 6/16 + 4/16 = 10/16.",
-      "[1 mark] Variance = 10/16 − 1/4 = 3/8."
+      "[1 mark] P(X = 0) = 27/64, P(X = 1) = 3 × 1/4 × 9/16 = 27/64, P(X = 2) = 3 × 1/16 × 3/4 = 9/64, P(X = 3) = 1/64.",
+      "[1 mark] Mean = (27 + 18 + 3)/64 = 3/4.",
+      "[1 mark] E(X²) = (27 + 36 + 9)/64 = 9/8.",
+      "[1 mark] Variance = 9/8 − 9/16 = 9/16."
     ],
-    "finalAnswer": "P(X = 0) = 9/16, P(X = 1) = 6/16, P(X = 2) = 1/16; mean 1/2, variance 3/8",
+    "finalAnswer": "P(X = 0) = 27/64, P(X = 1) = 27/64, P(X = 2) = 9/64, P(X = 3) = 1/64; mean 3/4, variance 9/16",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2954,7 +2954,7 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Evaluating",
     "questionText": "An investor compares two one-year schemes. Scheme A returns −₹2,000, ₹3,000 or ₹6,000 with probabilities 0.2, 0.5 and 0.3. Scheme B returns ₹1,000, ₹2,000 or ₹4,000 with probabilities 0.3, 0.4 and 0.3. Find the mean and standard deviation of the return of each, and advise a cautious investor. [Use √769 ≈ 27.73 and √141 ≈ 11.87]",
     "answer": "A: mean ₹2,900, SD ≈ ₹2,773; B: mean ₹2,300, SD ≈ ₹1,187; a cautious investor should choose B (less risk)",

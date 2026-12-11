@@ -502,18 +502,18 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : Every scalar matrix is an identity matrix. Reason (R) : An identity matrix is a scalar matrix whose diagonal entries are all 1.",
+    "questionText": "Assertion (A) : Every scalar matrix is a diagonal matrix. Reason (R) : A scalar matrix is a diagonal matrix whose diagonal entries are all equal.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is false: 5I is scalar but not the identity. R is true. Correct option: (D)."
+      "[1 mark] Both true: a scalar matrix kI has zero off-diagonal entries, so R shows that it is diagonal. Correct option: (A)."
     ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -622,7 +622,7 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The product of a 1 × 3 row matrix and a 3 × 1 column matrix is a 1 × 1 matrix. Reason (R) : Matrix addition is commutative.",
+    "questionText": "Assertion (A) : The product of a 1 × 3 row matrix and a 3 × 1 column matrix is a 1 × 1 matrix. Reason (R) : The product of a 3 × 1 column matrix and a 1 × 3 row matrix is a 3 × 3 matrix.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -631,7 +631,7 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true. R is true, but it is about addition and says nothing about the order of a product. Correct option: (B)."
+      "[1 mark] Both true; R is about the product in the other order, so it does not explain A. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -772,7 +772,7 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For every square matrix A, A + A′ is symmetric. Reason (R) : For every square matrix A, A − A′ is skew-symmetric.",
+    "questionText": "Assertion (A) : For every square matrix A, A + A′ is symmetric. Reason (R) : For every square matrix A, the diagonal entries of A + A′ are twice those of A.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -781,7 +781,7 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both are true, but R is a separate fact about A − A′; it does not show that A + A′ is symmetric. Correct option: (B)."
+      "[1 mark] Both are true, but R is about the diagonal only; symmetry needs (A + A′)′ = A′ + A for all entries. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -892,7 +892,7 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : If A is 2 × 3 and B is 3 × 2, then AB is a square matrix. Reason (R) : The sum of two matrices is defined only when they have the same order.",
+    "questionText": "Assertion (A) : If A is 3 × 1 and B is 1 × 3, then AB is a 3 × 3 matrix. Reason (R) : The (i, j) entry of AB is row i of A times column j of B.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -901,7 +901,7 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: AB is 2 × 2. R is true but is about addition, not about the order of AB. Correct option: (B)."
+      "[1 mark] A is true: (3 × 1)(1 × 3) gives a 3 × 3 matrix. R is true, but it says how an entry is found, not why the product has order 3 × 3. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -931,7 +931,7 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] A is true. R is false: for example the matrices in many products give AB ≠ BA. Correct option: (C)."
+      "[1 mark] A is true. R is false: for A = \\(\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}\\) and B = \\(\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}\\), AB = B but BA = O. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
@@ -1589,7 +1589,7 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A school canteen sells samosas at ₹15, sandwiches at ₹30 and juice at ₹25. The sales for three days are: Monday 40 samosas, 25 sandwiches, 30 juices; Tuesday 35 samosas, 30 sandwiches, 20 juices; Wednesday 50 samosas, 20 sandwiches, 40 juices. Based on the above information, answer the following questions: (i) Write the sales as a 3 × 3 matrix S (rows: days; columns: samosa, sandwich, juice) and the prices as a column matrix P. (ii) Find the revenue on Monday using SP. (iii)(a) Find SP and the total revenue for the three days.",
+    "questionText": "A school canteen sells samosas at ₹15, sandwiches at ₹30 and juice at ₹25. The sales for three days are: Monday 40 samosas, 25 sandwiches, 30 juices; Tuesday 35 samosas, 30 sandwiches, 20 juices; Wednesday 50 samosas, 20 sandwiches, 40 juices. Based on the above information, answer the following questions: (i) Write the sales as a 3 × 3 matrix S (rows: days; columns: samosa, sandwich, juice) and the prices as a column matrix P. (ii) Find Monday's revenue. (iii)(a) Find SP and the total revenue for the three days.",
     "answer": "(i) S as given, P = (15, 30, 25)′ (ii) ₹2,100 (iii)(a) SP = (2100, 1925, 2350)′; total ₹6,375",
     "solutionSteps": [
       "[1 mark] (i) S = \\(\\begin{bmatrix} 40 & 25 & 30 \\\\ 35 & 30 & 20 \\\\ 50 & 20 & 40 \\end{bmatrix}\\), P = \\(\\begin{bmatrix} 15 \\\\ 30 \\\\ 25 \\end{bmatrix}\\).",
@@ -1616,7 +1616,7 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A school canteen sells samosas at ₹15, sandwiches at ₹30 and juice at ₹25. The sales for three days are: Monday 40 samosas, 25 sandwiches, 30 juices; Tuesday 35 samosas, 30 sandwiches, 20 juices; Wednesday 50 samosas, 20 sandwiches, 40 juices. Based on the above information, answer the following questions: (i) Write the sales as a 3 × 3 matrix S (rows: days; columns: samosa, sandwich, juice) and the prices as a column matrix P. (ii) Find the revenue on Monday using SP. (iii)(b) The canteen raises every price by 20%. Find the new revenue for Wednesday using matrices.",
+    "questionText": "A school canteen sells samosas at ₹15, sandwiches at ₹30 and juice at ₹25. The sales for three days are: Monday 40 samosas, 25 sandwiches, 30 juices; Tuesday 35 samosas, 30 sandwiches, 20 juices; Wednesday 50 samosas, 20 sandwiches, 40 juices. Based on the above information, answer the following questions: (i) Write the sales as a 3 × 3 matrix S (rows: days; columns: samosa, sandwich, juice) and the prices as a column matrix P. (ii) Find Monday's revenue. (iii)(b) The canteen raises every price by 20%. Find the new revenue for Wednesday using matrices.",
     "answer": "(i) S as given, P = (15, 30, 25)′ (ii) ₹2,100 (iii)(b) ₹2,820",
     "solutionSteps": [
       "[1 mark] (i) S = \\(\\begin{bmatrix} 40 & 25 & 30 \\\\ 35 & 30 & 20 \\\\ 50 & 20 & 40 \\end{bmatrix}\\), P = \\(\\begin{bmatrix} 15 \\\\ 30 \\\\ 25 \\end{bmatrix}\\).",
@@ -1751,7 +1751,7 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A courier firm records road distances (in km) between its hubs P, Q and R in a matrix D, where the (i, j) entry is the distance from hub i to hub j: \\(D = \\begin{bmatrix} 0 & 42 & a \\\\ b & 0 & 35 \\\\ 58 & c & 0 \\end{bmatrix}\\). It also records the fuel used (in litres) for each trip in \\(F = \\begin{bmatrix} 0 & 5 & 9 \\\\ 7 & 0 & 4 \\\\ 6 & 3 & 0 \\end{bmatrix}\\), which differs by direction because of one-way roads. Based on the above information, answer the following questions: (i) Road distance is the same in both directions. Find a, b and c, and state the type of matrix D. (ii) Write F as the sum of a symmetric matrix and a skew-symmetric matrix.",
+    "questionText": "A courier firm records road distances (in km) between its hubs P, Q and R in a matrix D, where the (i, j) entry is the distance from hub i to hub j: \\(D = \\begin{bmatrix} 0 & 42 & a \\\\ b & 0 & 35 \\\\ 58 & c & 0 \\end{bmatrix}\\). It also records the fuel used (in litres) for each trip in \\(F = \\begin{bmatrix} 0 & 5 & 9 \\\\ 7 & 0 & 4 \\\\ 6 & 3 & 0 \\end{bmatrix}\\), which differs by direction because trucks run loaded one way and empty the other. Based on the above information, answer the following questions: (i) Road distance is the same in both directions. Find a, b and c, and state the type of matrix D. (ii) Write F as the sum of a symmetric matrix and a skew-symmetric matrix.",
     "answer": "(i) a = 58, b = 42, c = 35; D is symmetric (ii) F = \\(\\begin{bmatrix} 0 & 6 & 7.5 \\\\ 6 & 0 & 3.5 \\\\ 7.5 & 3.5 & 0 \\end{bmatrix} + \\begin{bmatrix} 0 & -1 & 1.5 \\\\ 1 & 0 & 0.5 \\\\ -1.5 & -0.5 & 0 \\end{bmatrix}\\)",
     "solutionSteps": [
       "[1 mark] (i) Equal distances both ways means D′ = D: a = 58, b = 42, c = 35.",

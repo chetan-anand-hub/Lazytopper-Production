@@ -115,9 +115,9 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
     "questionText": "The value of 5 × 13 under multiplication modulo 7 is",
     "options": [
       "2",
-      "65",
-      "5",
-      "9"
+      "6",
+      "3",
+      "5"
     ],
     "answer": "2",
     "solutionSteps": [
@@ -352,11 +352,11 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "If a ≡ 3 (mod 7), then 4a + 1 is congruent modulo 7 to",
+    "questionText": "If a ≡ 3 (mod 7), then the least non-negative residue of 4a + 1 modulo 7 is",
     "options": [
       "5",
       "4",
-      "13",
+      "2",
       "6"
     ],
     "answer": "6",
@@ -421,7 +421,7 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "45 ≡ 3 (mod 6)",
     "solutionSteps": [
-      "[1 mark] 45 − 3 = 42 = 6 × 7; the others leave remainders 3, 0 and 5. Correct option: (A)."
+      "[1 mark] 45 − 3 = 42 = 6 × 7; on division by 7, 9 and 8, 45 leaves 3, 0 and 5, so the other statements are false. Correct option: (A)."
     ],
     "finalAnswer": "(A) 45 ≡ 3 (mod 6)",
     "isCompetencyBased": false,
@@ -592,7 +592,7 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : 35 ≡ −1 (mod 12). Reason (R) : For every integer a, a ≡ a \\(\\pmod{m}\\).",
+    "questionText": "Assertion (A) : 35 ≡ −1 (mod 12). Reason (R) : 35 ≡ 3 (mod 4).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -601,7 +601,7 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: 35 − (−1) = 36. R (reflexivity) is true, but it is not why A holds. Correct option: (B)."
+      "[1 mark] A is true: 35 − (−1) = 36. R is true (32 = 8 × 4), but a residue modulo 4 does not give the residue modulo 12. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1162,7 +1162,7 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : −13 mod 4 = 3. Reason (R) : Congruence modulo 4 is a transitive relation.",
+    "questionText": "Assertion (A) : −13 mod 4 = 3. Reason (R) : −13 ≡ 2 (mod 5).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1171,7 +1171,7 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: −13 = 4 × (−4) + 3. R is true, but transitivity is not used to find −13 mod 4. Correct option: (B)."
+      "[1 mark] A is true: −13 = 4 × (−4) + 3. R is true (−15 = 5 × (−3)), but it is a residue modulo 5, not modulo 4. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1312,7 +1312,7 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : 100 ≡ 1 (mod 11). Reason (R) : Congruence modulo m is a symmetric relation.",
+    "questionText": "Assertion (A) : 100 ≡ 1 (mod 11). Reason (R) : 100 ≡ 2 (mod 7).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1321,7 +1321,7 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: 99 = 9 × 11. R is true, but symmetry is not used to show A. Correct option: (B)."
+      "[1 mark] A is true: 99 = 9 × 11. R is true (98 = 14 × 7), but it is a congruence modulo 7 and says nothing about modulo 11. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1787,13 +1787,13 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A train journey starts at 5:30 a.m. and lasts 250 hours in all, with stops. At what time of day does it end?",
-    "answer": "3:30 p.m.",
+    "questionText": "A train journey from Guwahati to Thiruvananthapuram starts at 5:30 a.m. and takes 75 hours. At what time of day does it end?",
+    "answer": "8:30 a.m.",
     "solutionSteps": [
-      "[1 mark] 250 = 10 × 24 + 10, so 250 ≡ 10 (mod 24).",
-      "[1 mark] 5:30 a.m. + 10 hours = 3:30 p.m."
+      "[1 mark] 75 = 3 × 24 + 3, so 75 ≡ 3 (mod 24).",
+      "[1 mark] 5:30 a.m. + 3 hours = 8:30 a.m."
     ],
-    "finalAnswer": "3:30 p.m.",
+    "finalAnswer": "8:30 a.m.",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1837,11 +1837,11 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Find the least integer x with 60 < x ≤ 70 such that x ≡ 59 (mod 8).",
+    "questionText": "Find the least integer x greater than 60 such that x ≡ 59 (mod 8).",
     "answer": "67",
     "solutionSteps": [
       "[1 mark] 59 = 7 × 8 + 3, so x ≡ 3 (mod 8): x = 3 + 8k.",
-      "[1 mark] In 60 < x ≤ 70 the only value is 67."
+      "[1 mark] The values are …, 59, 67, 75, …; the least one greater than 60 is 67."
     ],
     "finalAnswer": "67",
     "isCompetencyBased": false,
@@ -2112,7 +2112,7 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Find the integer x with 0 ≤ x < 13 such that 11³⁵ ≡ x (mod 13).",
     "answer": "6",
@@ -2140,7 +2140,7 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A number N = 4⁶¹ is divided by 15. Find the remainder.",
+    "questionText": "Find the remainder when 4⁶¹ is divided by 15.",
     "answer": "4",
     "solutionSteps": [
       "[1 mark] 4² = 16 ≡ 1 (mod 15).",
@@ -2606,13 +2606,13 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Find the remainder when 23²³ is divided by 6, and when 23²³ is divided by 7.",
     "answer": "5 and 4",
     "solutionSteps": [
       "[1 mark] 23 ≡ −1 (mod 6), so 23²³ ≡ (−1)²³ = −1 ≡ 5 (mod 6).",
-      "[1 mark] 23 ≡ 2 (mod 7) and 2³ ≡ 1 (mod 7); 23 = 3 × 7 + 2.",
+      "[1 mark] 23 ≡ 2 (mod 7) and 2³ ≡ 1 (mod 7); the exponent 23 = 3 × 7 + 2.",
       "[1 mark] 23²³ ≡ 2²³ = (2³)⁷ × 2² ≡ 4 (mod 7)."
     ],
     "finalAnswer": "5 and 4",

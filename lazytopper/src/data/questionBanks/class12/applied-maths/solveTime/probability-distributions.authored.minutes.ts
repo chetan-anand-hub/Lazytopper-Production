@@ -92,7 +92,7 @@ export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
   "C12A-LT-PD-085": 5,
   "C12A-LT-PD-086": 5,
   "C12A-LT-PD-087": 5,
-  "C12A-LT-PD-088": 6,
+  "C12A-LT-PD-088": 5,
   "C12A-LT-PD-089": 8,
   "C12A-LT-PD-090": 6,
   "C12A-LT-PD-091": 8,
@@ -106,7 +106,7 @@ export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
   "C12A-LT-PD-099": 8,
   "C12A-LT-PD-100": 8,
   "C12A-LT-PD-101": 8,
-  "C12A-LT-PD-102": 10,
+  "C12A-LT-PD-102": 8,
   "C12A-LT-PD-103": 5,
   "C12A-LT-PD-104": 6,
 };

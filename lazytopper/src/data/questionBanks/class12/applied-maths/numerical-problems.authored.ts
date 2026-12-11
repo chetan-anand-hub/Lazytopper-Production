@@ -202,18 +202,18 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Pipe A fills a tank in 20 minutes and pipe B in 30 minutes. Together they fill the empty tank in",
+    "questionText": "Pipe A fills a tank in 20 minutes and pipe B in 60 minutes. Together they fill the empty tank in",
     "options": [
-      "12 minutes",
-      "10 minutes",
-      "25 minutes",
-      "50 minutes"
+      "15 minutes",
+      "80 minutes",
+      "40 minutes",
+      "30 minutes"
     ],
-    "answer": "12 minutes",
+    "answer": "15 minutes",
     "solutionSteps": [
-      "[1 mark] 1/20 + 1/30 = 5/60 = 1/12 per minute: 12 minutes. Correct option: (A)."
+      "[1 mark] 1/20 + 1/60 = 4/60 = 1/15 per minute: 15 minutes. Correct option: (A)."
     ],
-    "finalAnswer": "(A) 12 minutes",
+    "finalAnswer": "(A) 15 minutes",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -262,18 +262,18 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A pump fills a tank in 8 hours; because of a leak it takes 10 hours. The leak alone would empty the full tank in",
+    "questionText": "A pump fills a tank in 8 hours; because of a leak it takes 12 hours. The leak alone would empty the full tank in",
     "options": [
-      "80 hours",
-      "2 hours",
-      "18 hours",
-      "40 hours"
+      "10 hours",
+      "20 hours",
+      "4 hours",
+      "24 hours"
     ],
-    "answer": "40 hours",
+    "answer": "24 hours",
     "solutionSteps": [
-      "[1 mark] Leak = 1/8 − 1/10 = 1/40 per hour: 40 hours. Correct option: (D)."
+      "[1 mark] Leak = 1/8 − 1/12 = 1/24 per hour: 24 hours. Correct option: (D)."
     ],
-    "finalAnswer": "(D) 40 hours",
+    "finalAnswer": "(D) 24 hours",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -334,7 +334,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] A fills 3/9 = 1/3; the remaining 2/3 at 1/9 + 1/6 = 5/18 per hour takes 12/5 hours = 2 hours 24 minutes. Correct option: (B)."
     ],
     "finalAnswer": "(B) 2 hours 24 minutes",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-21A",
@@ -352,18 +352,18 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Pipes A and B fill a tank in 10 minutes, B and C in 12 minutes, and A and C in 15 minutes. A, B and C together fill it in",
+    "questionText": "Pipes A and B fill a tank in 20 minutes, B and C in 30 minutes, and A and C in 36 minutes. A, B and C together fill it in",
     "options": [
-      "12 minutes 20 seconds",
-      "4 minutes",
-      "8 minutes",
-      "16 minutes"
+      "28 minutes 40 seconds",
+      "9 minutes",
+      "18 minutes",
+      "36 minutes"
     ],
-    "answer": "8 minutes",
+    "answer": "18 minutes",
     "solutionSteps": [
-      "[1 mark] 2(A + B + C) = 1/10 + 1/12 + 1/15 = 15/60, so A + B + C = 1/8 per minute: 8 minutes. Correct option: (C)."
+      "[1 mark] 2(A + B + C) = 1/20 + 1/30 + 1/36 = 20/180 = 1/9, so A + B + C = 1/18 per minute: 18 minutes. Correct option: (C)."
     ],
-    "finalAnswer": "(C) 8 minutes",
+    "finalAnswer": "(C) 18 minutes",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -382,19 +382,19 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "In a 600 m race, A beats B by 30 m or 6 seconds. A's time for the race is",
+    "questionText": "In a 600 m race, A beats B by 30 m or 5 seconds. A's time for the race is",
     "options": [
-      "114 seconds",
+      "95 seconds",
+      "90 seconds",
       "100 seconds",
-      "120 seconds",
-      "126 seconds"
+      "105 seconds"
     ],
-    "answer": "114 seconds",
+    "answer": "95 seconds",
     "solutionSteps": [
-      "[1 mark] B's speed = 30/6 = 5 m/s, B's time = 120 s, so A's time = 114 s. Correct option: (A)."
+      "[1 mark] B's speed = 30/5 = 6 m/s, B's time = 100 s, so A's time = 95 s. Correct option: (A)."
     ],
-    "finalAnswer": "(A) 114 seconds",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) 95 seconds",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-465-SET4-1",
@@ -424,7 +424,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] When A finishes B has run 240 m; C runs 225 m per 250 m of B, so C has run 240 × 225/250 = 216 m. A beats C by 34 m. Correct option: (D)."
     ],
     "finalAnswer": "(D) 34 m",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-2",
@@ -454,7 +454,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] In A's 240 s, B runs 1000 × 240/256 = 937.5 m, so A wins by 62.5 m. Correct option: (A)."
     ],
     "finalAnswer": "(A) 62.5 m",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2021-22-Term1-21",
@@ -682,7 +682,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : If a boat takes twice as long to go upstream as to come back downstream the same distance, its speed in still water is three times the speed of the stream. Reason (R) : For a fixed distance, speed is directly proportional to the time taken.",
+    "questionText": "Assertion (A) : If a boat takes 1 hour 30 minutes to go a distance upstream and 1 hour 10 minutes to come back downstream, its speed in still water is 8 times the speed of the stream. Reason (R) : For a fixed distance, speed is directly proportional to the time taken.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -691,7 +691,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] A is true: (b + s)/(b − s) = 2 gives b = 3s. R is false: for a fixed distance speed is inversely proportional to time. Correct option: (C)."
+      "[1 mark] A is true: (b + s)/(b − s) = 90/70 = 9/7 gives 2b = 16s, so b = 8s. R is false: for a fixed distance speed is inversely proportional to time. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
@@ -742,7 +742,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : Two pipes that fill a tank in 10 hours and 15 hours together fill it in 12 hours 30 minutes. Reason (R) : Together they fill 1/10 + 1/15 = 1/6 of the tank in an hour.",
+    "questionText": "Assertion (A) : Two pipes that fill a tank in 12 hours and 36 hours together fill it in 24 hours. Reason (R) : Together they fill 1/12 + 1/36 = 1/9 of the tank in an hour.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -751,7 +751,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] A is false: together they take 6 hours (12 hours 30 minutes is the average of the times). R is true. Correct option: (D)."
+      "[1 mark] A is false: together they take 9 hours (24 hours is the average of the times). R is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
@@ -832,7 +832,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : A man who rows at 7 km/h in still water covers 15 km against a 2 km/h current in 3 hours. Reason (R) : Going downstream, a boat's speed is the sum of its speed in still water and the speed of the stream.",
+    "questionText": "Assertion (A) : A man who rows at 7 km/h in still water covers 15 km against a 2 km/h current in 3 hours. Reason (R) : In 3 hours on still water the same man would cover 21 km.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -841,7 +841,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: upstream speed 5 km/h, 15/5 = 3 hours. R is true but is the downstream rule; A uses the upstream speed, so R does not explain A. Correct option: (B)."
+      "[1 mark] A is true: upstream speed 5 km/h, 15/5 = 3 hours. R is true (7 × 3 = 21), but it is about still water and does not give the upstream distance. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -892,7 +892,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : An inlet that fills a tank in 6 hours and an outlet that empties it in 9 hours, opened together on the empty tank, fill it in 3 hours. Reason (R) : The net part filled in one hour is 1/6 − 1/9 = 1/18.",
+    "questionText": "Assertion (A) : An inlet that fills a tank in 6 hours and an outlet that empties it in 10 hours, opened together on the empty tank, fill it in 4 hours. Reason (R) : The net part filled in one hour is 1/6 − 1/10 = 1/15.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -901,7 +901,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] A is false: the tank fills in 18 hours (3 hours is the difference of the times). R is true. Correct option: (D)."
+      "[1 mark] A is false: the tank fills in 15 hours (4 hours is the difference of the times). R is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
@@ -1222,7 +1222,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : If pipes A and B together fill a tank in 12 hours and A alone takes 20 hours, then B alone takes 30 hours. Reason (R) : B's part per hour is the joint part per hour minus A's part per hour.",
+    "questionText": "Assertion (A) : If pipes A and B together fill a tank in 12 hours and A alone takes 21 hours, then B alone takes 28 hours. Reason (R) : B's part per hour is the joint part per hour minus A's part per hour.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1231,7 +1231,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both true: 1/12 − 1/20 = 1/30, which is R's rule. Correct option: (A)."
+      "[1 mark] Both true: 1/12 − 1/21 = 1/28, which is R's rule. Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1312,7 +1312,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : In a 400 m race A beats B by 40 m, so B runs 360 m in the time A runs 400 m. Reason (R) : Since A beats B by 40 m in 400 m, A beats B by 40 m in an 800 m race as well.",
+    "questionText": "Assertion (A) : In a 400 m race A beats B by 40 m, so B runs 360 m in the time A runs 400 m. Reason (R) : If A beats B by 40 m in a 400 m race, A runs 40 m/s faster than B.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1321,7 +1321,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] A is true. R is false: at the same speeds A beats B by 80 m in 800 m. Correct option: (C)."
+      "[1 mark] A is true. R is false: a margin in metres is not a difference of speeds; the speeds are in the ratio 10 : 9. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
@@ -1432,7 +1432,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : If A beats B by 20 m or 4 seconds in a 400 m race, B runs at 5 m/s. Reason (R) : Giving a start of x metres means the other runner begins x metres ahead of the starting line.",
+    "questionText": "Assertion (A) : If A beats B by 18 m or 3 seconds in a 400 m race, B runs at 6 m/s. Reason (R) : Giving a start of x metres means the other runner begins x metres ahead of the starting line.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1441,7 +1441,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: 20/4 = 5 m/s. R is true, but it defines a start; it does not explain B's speed. Correct option: (B)."
+      "[1 mark] A is true: 18/3 = 6 m/s. R is true, but it defines a start; it does not explain B's speed. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1460,7 +1460,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "section": "B",
     "marks": 2,
     "format": "VSA",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "A motorboat goes 24 km downstream and returns to its starting point, taking 5 hours in all. If the stream flows at 2 km/h, find the speed of the boat in still water.",
     "answer": "10 km/h",
@@ -1469,7 +1469,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] The root greater than 2 is x = 10 (the other root is negative), so the speed in still water is 10 km/h."
     ],
     "finalAnswer": "10 km/h",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-465-22",
@@ -1494,7 +1494,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] The root greater than 4 is x = 14 (the other root is negative), so the speed in still water is 14 km/h."
     ],
     "finalAnswer": "14 km/h",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-465-22",
@@ -1519,7 +1519,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] The root greater than 1 is x = 11 (the other root is negative), so the speed in still water is 11 km/h."
     ],
     "finalAnswer": "11 km/h",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-465-22",
@@ -1544,7 +1544,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] The root greater than 1.5 is x = 6 (the other root is negative), so the speed in still water is 6 km/h."
     ],
     "finalAnswer": "6 km/h",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-465-22",
@@ -1669,7 +1669,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] 36 + 3s = 60 − 5s ⇒ 8s = 24 ⇒ s = 3 km/h."
     ],
     "finalAnswer": "3 km/h",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2024-25-23",
@@ -1694,7 +1694,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] 7x − 14 = 5x + 10 ⇒ 2x = 24 ⇒ x = 12 km/h."
     ],
     "finalAnswer": "12 km/h",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2024-25-23",
@@ -1744,7 +1744,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] d × 4/15 = 4 ⇒ d = 15 km."
     ],
     "finalAnswer": "15 km",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2026-465-21",
@@ -1762,14 +1762,14 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A boat whose speed in still water is 12 km/h goes downstream to a village and returns, on a river flowing at 3 km/h. The round trip takes 8 hours. How far is the village?",
-    "answer": "45 km",
+    "questionText": "A boat whose speed in still water is 13 km/h goes downstream to a village and returns, on a river flowing at 3 km/h. The round trip takes 6 hours 30 minutes. How far is the village?",
+    "answer": "40 km",
     "solutionSteps": [
-      "[1 mark] Let the distance be d km: d/15 + d/9 = 8.",
-      "[1 mark] d × 8/45 = 8 ⇒ d = 45 km."
+      "[1 mark] Let the distance be d km: d/16 + d/10 = 6.5.",
+      "[1 mark] d × 13/80 = 6.5 ⇒ d = 40 km."
     ],
-    "finalAnswer": "45 km",
-    "isCompetencyBased": true,
+    "finalAnswer": "40 km",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2026-465-21",
@@ -1794,7 +1794,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] d × 5/21 = 5 ⇒ d = 21 km."
     ],
     "finalAnswer": "21 km",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2026-465-21",
@@ -1816,10 +1816,10 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "answer": "24 km/h",
     "solutionSteps": [
       "[1 mark] For distance d each way the total time is d/30 + d/20 = d × 1/12.",
-      "[1 mark] Average speed = 2d ÷ total time = 24 = 24 km/h (not 25 km/h)."
+      "[1 mark] Average speed = 2d ÷ (d × 1/12) = 24 km/h, which is less than 25 km/h."
     ],
     "finalAnswer": "24 km/h",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-COMPTT-465-S-2",
@@ -1837,14 +1837,14 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A patrol launch, whose speed in still water is 20 km/h, runs down a river flowing at 4 km/h and straight back. What is its average speed over the round trip?",
-    "answer": "19.2 km/h",
+    "questionText": "A patrol launch, whose speed in still water is 18 km/h, runs down a river flowing at 6 km/h and straight back. What is its average speed over the round trip?",
+    "answer": "16 km/h",
     "solutionSteps": [
-      "[1 mark] For distance d each way the total time is d/24 + d/16 = d × 5/48.",
-      "[1 mark] Average speed = 2d ÷ total time = 96/5 = 19.2 km/h (not 20 km/h)."
+      "[1 mark] For distance d each way the total time is d/24 + d/12 = d × 1/8.",
+      "[1 mark] Average speed = 2d ÷ (d × 1/8) = 16 km/h, which is less than 18 km/h."
     ],
-    "finalAnswer": "19.2 km/h",
-    "isCompetencyBased": true,
+    "finalAnswer": "16 km/h",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-COMPTT-465-S-2",
@@ -1912,13 +1912,13 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Two taps can fill a cistern in 2 hours 30 minutes and 3 hours 45 minutes respectively. How long will they take to fill the empty cistern together?",
-    "answer": "1 hour 30 minutes",
+    "questionText": "Two taps can fill a cistern in 1 hour 20 minutes and 4 hours respectively. How long will they take to fill the empty cistern together?",
+    "answer": "1 hour",
     "solutionSteps": [
-      "[1 mark] Part filled in 1 hour = 1/5/2 + 1/15/4 = 2/3.",
-      "[1 mark] Time = 3/2 hours = 1 hour 30 minutes."
+      "[1 mark] Part filled in 1 hour = 3/4 + 1/4 = 1.",
+      "[1 mark] Time = 1 hour."
     ],
-    "finalAnswer": "1 hour 30 minutes",
+    "finalAnswer": "1 hour",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1962,13 +1962,13 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Two taps can fill a cistern in 1 hour 20 minutes and 2 hours respectively. How long will they take to fill the empty cistern together?",
-    "answer": "48 minutes",
+    "questionText": "Two taps can fill a cistern in 45 minutes and 1 hour 30 minutes respectively. How long will they take to fill the empty cistern together?",
+    "answer": "30 minutes",
     "solutionSteps": [
-      "[1 mark] Part filled in 1 hour = 1/4/3 + 1/2 = 5/4.",
-      "[1 mark] Time = 4/5 hours = 48 minutes."
+      "[1 mark] Part filled in 1 hour = 4/3 + 2/3 = 2.",
+      "[1 mark] Time = 1/2 hours = 30 minutes."
     ],
-    "finalAnswer": "48 minutes",
+    "finalAnswer": "30 minutes",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1994,7 +1994,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] t/20 = 3/10 ⇒ t = 6; close B after 6 minutes."
     ],
     "finalAnswer": "after 6 minutes",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-21A",
@@ -2012,14 +2012,14 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Pipes A and B can fill a tank in 12 hours and 18 hours respectively. Both are opened together on the empty tank. After how many hours should B be closed so that the tank is full in exactly 9 hours?",
-    "answer": "after 4.5 hours",
+    "questionText": "Pipes A and B can fill a tank in 15 hours and 20 hours respectively. Both are opened together on the empty tank. After how many hours should B be closed so that the tank is full in exactly 9 hours?",
+    "answer": "after 8 hours",
     "solutionSteps": [
-      "[1 mark] A works for all 9 hours and B for t hours: 9/12 + t/18 = 1.",
-      "[1 mark] t/18 = 1/4 ⇒ t = 4.5; close B after 4.5 hours."
+      "[1 mark] A works for all 9 hours and B for t hours: 9/15 + t/20 = 1.",
+      "[1 mark] t/20 = 2/5 ⇒ t = 8; close B after 8 hours."
     ],
-    "finalAnswer": "after 4.5 hours",
-    "isCompetencyBased": true,
+    "finalAnswer": "after 8 hours",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-21A",
@@ -2044,7 +2044,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] T = 8 hours."
     ],
     "finalAnswer": "8 hours",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-21A",
@@ -2065,11 +2065,11 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "questionText": "A motor fills an overhead tank in 6 hours. Because of a leak at the bottom, it actually takes 7 hours 30 minutes to fill. In how much time would the leak empty the full tank?",
     "answer": "30 hours",
     "solutionSteps": [
-      "[1 mark] Leak's part per hour = 1/6 − 1/15/2 = 1/30.",
+      "[1 mark] Leak's part per hour = 1/6 − 2/15 = 1/30.",
       "[1 mark] The leak empties the full tank in 30 hours."
     ],
     "finalAnswer": "30 hours",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2024-25-21B",
@@ -2087,14 +2087,14 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A motor fills an overhead tank in 3 hours. Because of a leak at the bottom, it actually takes 3 hours 30 minutes to fill. In how much time would the leak empty the full tank?",
-    "answer": "21 hours",
+    "questionText": "A motor fills an overhead tank in 4 hours. Because of a leak at the bottom, it actually takes 4 hours 30 minutes to fill. In how much time would the leak empty the full tank?",
+    "answer": "36 hours",
     "solutionSteps": [
-      "[1 mark] Leak's part per hour = 1/3 − 1/7/2 = 1/21.",
-      "[1 mark] The leak empties the full tank in 21 hours."
+      "[1 mark] Leak's part per hour = 1/4 − 2/9 = 1/36.",
+      "[1 mark] The leak empties the full tank in 36 hours."
     ],
-    "finalAnswer": "21 hours",
-    "isCompetencyBased": true,
+    "finalAnswer": "36 hours",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2024-25-21B",
@@ -2112,14 +2112,14 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A motor fills an overhead tank in 40 minutes. Because of a leak at the bottom, it actually takes 50 minutes to fill. In how much time would the leak empty the full tank?",
-    "answer": "3 hours 20 minutes",
+    "questionText": "A motor fills an overhead tank in 40 minutes. Because of a leak at the bottom, it actually takes 56 minutes to fill. In how much time would the leak empty the full tank?",
+    "answer": "2 hours 20 minutes",
     "solutionSteps": [
-      "[1 mark] Leak's part per hour = 1/2/3 − 1/5/6 = 3/10.",
-      "[1 mark] The leak empties the full tank in 10/3 hours = 3 hours 20 minutes."
+      "[1 mark] Leak's part per hour = 3/2 − 15/14 = 3/7.",
+      "[1 mark] The leak empties the full tank in 7/3 hours = 2 hours 20 minutes."
     ],
-    "finalAnswer": "3 hours 20 minutes",
-    "isCompetencyBased": true,
+    "finalAnswer": "2 hours 20 minutes",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2024-25-21B",
@@ -2162,13 +2162,13 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Two pipes together fill a tank in 1 hour 20 minutes. One pipe alone takes 2 hours longer than the other. Find the time each pipe takes alone.",
-    "answer": "2 hours and 4 hours",
+    "questionText": "Two pipes together fill a tank in 3 hours 45 minutes. One pipe alone takes 4 hours longer than the other. Find the time each pipe takes alone.",
+    "answer": "6 hours and 10 hours",
     "solutionSteps": [
-      "[1 mark] Let the faster pipe take x hours: 1/x + 1/(x + 2) = 1/4/3, i.e. 3x² − 2x − 8 = 0.",
-      "[1 mark] The positive root is x = 2; the pipes take 2 and 4 hours."
+      "[1 mark] Let the faster pipe take x hours: 1/x + 1/(x + 4) = 4/15, i.e. 2x² − 7x − 30 = 0.",
+      "[1 mark] The positive root is x = 6; the pipes take 6 and 10 hours."
     ],
-    "finalAnswer": "2 hours and 4 hours",
+    "finalAnswer": "6 hours and 10 hours",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2187,13 +2187,13 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Two pipes together fill a tank in 12 minutes. One pipe alone takes 10 minutes longer than the other. Find the time each pipe takes alone.",
-    "answer": "20 minutes and 30 minutes",
+    "questionText": "Two pipes together fill a tank in 12 minutes. One pipe alone takes 7 minutes longer than the other. Find the time each pipe takes alone.",
+    "answer": "21 minutes and 28 minutes",
     "solutionSteps": [
-      "[1 mark] Let the faster pipe take x minutes: 1/x + 1/(x + 10) = 1/12, i.e. x² − 14x − 120 = 0.",
-      "[1 mark] The positive root is x = 20; the pipes take 20 and 30 minutes."
+      "[1 mark] Let the faster pipe take x minutes: 1/x + 1/(x + 7) = 1/12, i.e. x² − 17x − 84 = 0.",
+      "[1 mark] The positive root is x = 21; the pipes take 21 and 28 minutes."
     ],
-    "finalAnswer": "20 minutes and 30 minutes",
+    "finalAnswer": "21 minutes and 28 minutes",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2262,13 +2262,13 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Pipes A and B together fill a tank in 12 hours, B and C together in 15 hours, and A and C together in 20 hours. How long will A, B and C take together?",
-    "answer": "10 hours",
+    "questionText": "Pipes A and B together fill a tank in 9 hours, B and C together in 12 hours, and A and C together in 18 hours. How long will A, B and C take together?",
+    "answer": "8 hours",
     "solutionSteps": [
-      "[1 mark] Adding the three pairs: 2(A + B + C) = 1/12 + 1/15 + 1/20 = 12/60 = 1/5 of the tank per hour.",
-      "[1 mark] A + B + C = 1/10 per hour, so together they take 10 hours."
+      "[1 mark] Adding the three pairs: 2(A + B + C) = 1/9 + 1/12 + 1/18 = 9/36 = 1/4 of the tank per hour.",
+      "[1 mark] A + B + C = 1/8 per hour, so together they take 8 hours."
     ],
-    "finalAnswer": "10 hours",
+    "finalAnswer": "8 hours",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2344,7 +2344,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Time to empty 2/5 of the tank = 2/5 ÷ 1/15 = 6 hours."
     ],
     "finalAnswer": "6 hours",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-26B",
@@ -2369,7 +2369,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Time to empty 3/4 of the tank = 3/4 ÷ 1/24 = 18 hours."
     ],
     "finalAnswer": "18 hours",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-26B",
@@ -2394,7 +2394,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] In the 5th hour A must fill 1/6 more: (1/6) ÷ (1/4) = 2/3 hour = 40 minutes. Full after 4 hours 40 minutes."
     ],
     "finalAnswer": "after 4 hours 40 minutes",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2026-27-36A",
@@ -2412,14 +2412,14 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "In a 500 m race, A beats B by 20 m or 4 seconds. Find the time A takes to run the race.",
-    "answer": "96 seconds",
+    "questionText": "In a 500 m race, A beats B by 25 m or 4 seconds. Find the time A takes to run the race.",
+    "answer": "76 seconds",
     "solutionSteps": [
-      "[1 mark] B covers the last 20 m in 4 s, so B's speed = 20/4 = 5 m/s and B's time = 500/5 = 100 s.",
-      "[1 mark] A's time = 100 − 4 = 96 seconds."
+      "[1 mark] B covers the last 25 m in 4 s, so B's speed = 25/4 = 6.25 m/s and B's time = 500/6.25 = 80 s.",
+      "[1 mark] A's time = 80 − 4 = 76 seconds."
     ],
-    "finalAnswer": "96 seconds",
-    "isCompetencyBased": true,
+    "finalAnswer": "76 seconds",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-COMPTT-465-S-21B",
@@ -2444,7 +2444,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] A's time = 160 − 5 = 155 seconds."
     ],
     "finalAnswer": "155 seconds",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-COMPTT-465-S-21B",
@@ -2465,11 +2465,11 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "questionText": "In a 1500 m race, A beats B by 60 m or 10 seconds. Find the time B takes to run the race.",
     "answer": "250 seconds",
     "solutionSteps": [
-      "[1 mark] B covers the last 60 m in 10 s, so B's speed = 60/10 = 6 m/s and B's time = 1500/6 = 250 s.",
+      "[1 mark] B covers the last 60 m in 10 s, so B's speed = 60/10 = 6 m/s.",
       "[1 mark] B's time = 1500 ÷ 6 = 250 seconds."
     ],
     "finalAnswer": "250 seconds",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-COMPTT-465-S-21B",
@@ -2494,7 +2494,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] A's time = 60 − 10 = 50 s, so A's speed = 300/50 = 6 m/s."
     ],
     "finalAnswer": "6 m/s",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-COMPTT-465-S-21B",
@@ -2519,7 +2519,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] A beats C by 400 − 337.5 = 62.5 m."
     ],
     "finalAnswer": "62.5 m",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-2",
@@ -2544,7 +2544,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] A beats C by 1500 − 1344 = 156 m."
     ],
     "finalAnswer": "156 m",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-2",
@@ -2560,7 +2560,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "section": "B",
     "marks": 2,
     "format": "VSA",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "In a 200 m race, A beats B by 10 m and B beats C by 20 m. By how many metres does A beat C in the same race?",
     "answer": "29 m",
@@ -2569,7 +2569,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] A beats C by 200 − 171 = 29 m."
     ],
     "finalAnswer": "29 m",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-2",
@@ -2594,7 +2594,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] In a 300 m race, when B runs 300 m, C runs 240 m; B can give C a start of 60 m."
     ],
     "finalAnswer": "60 m",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2024-25-22",
@@ -2619,7 +2619,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] In a 500 m race, when B runs 500 m, C runs 450 m; B can give C a start of 50 m."
     ],
     "finalAnswer": "50 m",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2024-25-22",
@@ -2637,14 +2637,14 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In a 400 m race, A can give B a start of 20 m and C a start of 58 m. How much start can B give C in a 190 m race?",
-    "answer": "19 m",
+    "questionText": "In a 400 m race, A can give B a start of 20 m and C a start of 115 m. How much start can B give C in a 200 m race?",
+    "answer": "50 m",
     "solutionSteps": [
-      "[1 mark] While A runs 400 m, B runs 380 m and C runs 342 m; so C runs 9/10 of B's distance.",
-      "[1 mark] In a 190 m race, when B runs 190 m, C runs 171 m; B can give C a start of 19 m."
+      "[1 mark] While A runs 400 m, B runs 380 m and C runs 285 m; so C runs 3/4 of B's distance.",
+      "[1 mark] In a 200 m race, when B runs 200 m, C runs 150 m; B can give C a start of 50 m."
     ],
-    "finalAnswer": "19 m",
-    "isCompetencyBased": true,
+    "finalAnswer": "50 m",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2024-25-22",
@@ -2669,7 +2669,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] (1/4)L = 37.5 ⇒ L = 150 m."
     ],
     "finalAnswer": "150 m",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-465-23",
@@ -2694,7 +2694,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] (3/4)L = 105 ⇒ L = 140 m."
     ],
     "finalAnswer": "140 m",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-465-23",
@@ -2719,7 +2719,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] A wins by 400 − 320 = 80 m."
     ],
     "finalAnswer": "80 m",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2021-22-Term1-21",
@@ -2744,7 +2744,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] A wins by 1000 − 960 = 40 m."
     ],
     "finalAnswer": "40 m",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2021-22-Term1-21",
@@ -2769,7 +2769,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] When B scores 80, C scores 70; B can give C 10 points."
     ],
     "finalAnswer": "10 points",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2025-26-2",
@@ -2787,14 +2787,14 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In a game of 100 points, A can give B 15 points and C 32 points. How many points can B give C in a game of 170 points?",
-    "answer": "34 points",
+    "questionText": "In a game of 100 points, A can give B 15 points and C 32 points. How many points can B give C in a game of 150 points?",
+    "answer": "30 points",
     "solutionSteps": [
       "[1 mark] While A scores 100, B scores 85 and C scores 68; so C scores 4/5 of B's points.",
-      "[1 mark] When B scores 170, C scores 136; B can give C 34 points."
+      "[1 mark] When B scores 150, C scores 120; B can give C 30 points."
     ],
-    "finalAnswer": "34 points",
-    "isCompetencyBased": true,
+    "finalAnswer": "30 points",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2025-26-2",
@@ -2812,14 +2812,14 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "In a race, A beats B by 12 km, B beats C by 15 km and A beats C by 25 km. Find the length of the race.",
+    "questionText": "In a cycle race, A beats B by 12 km, B beats C by 15 km and A beats C by 25 km. Find the length of the race.",
     "answer": "90 km",
     "solutionSteps": [
       "[1 mark] Let the length be L. When A finishes, B has run L − 12 and C has run L − 25; as C runs L − 15 while B runs L: (L − 12)(L − 15)/L = L − 25.",
       "[1 mark] L² − 27L + 180 = L² − 25L ⇒ 2L = 180 ⇒ L = 90 km."
     ],
     "finalAnswer": "90 km",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2026-27-4",
@@ -2844,7 +2844,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] L² − 30L + 200 = L² − 28L ⇒ 2L = 200 ⇒ L = 100 m."
     ],
     "finalAnswer": "100 m",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2026-27-4",
@@ -2862,14 +2862,14 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A runs 1000 m in 4 minutes 48 seconds and B in 5 minutes. What start should A give B so that the race ends in a dead heat?",
-    "answer": "40 m",
+    "questionText": "A runs 1000 m in 4 minutes 30 seconds and B in 5 minutes. What start should A give B so that the race ends in a dead heat?",
+    "answer": "100 m",
     "solutionSteps": [
-      "[1 mark] In A's time (288 s), B runs 1000 × 288/300 = 960 m.",
-      "[1 mark] So A should give B a start of 40 m."
+      "[1 mark] In A's time (270 s), B runs 1000 × 270/300 = 900 m.",
+      "[1 mark] So A should give B a start of 100 m."
     ],
-    "finalAnswer": "40 m",
-    "isCompetencyBased": true,
+    "finalAnswer": "100 m",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-2",
@@ -2887,14 +2887,14 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A runs 800 m in 2 minutes 30 seconds and B in 2 minutes 40 seconds. What start should A give B so that the race ends in a dead heat?",
-    "answer": "50 m",
+    "questionText": "A runs 800 m in 2 minutes 24 seconds and B in 2 minutes 40 seconds. What start should A give B so that the race ends in a dead heat?",
+    "answer": "80 m",
     "solutionSteps": [
-      "[1 mark] In A's time (150 s), B runs 800 × 150/160 = 750 m.",
-      "[1 mark] So A should give B a start of 50 m."
+      "[1 mark] In A's time (144 s), B runs 800 × 144/160 = 720 m.",
+      "[1 mark] So A should give B a start of 80 m."
     ],
-    "finalAnswer": "50 m",
-    "isCompetencyBased": true,
+    "finalAnswer": "80 m",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-2",
@@ -2920,7 +2920,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Still water = (u + v)/2 = 10 km/h; current = (v − u)/2 = 2 km/h."
     ],
     "finalAnswer": "still water 10 km/h, current 2 km/h",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-27",
@@ -2946,7 +2946,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Still water = (u + v)/2 = 11 km/h; current = (v − u)/2 = 3 km/h."
     ],
     "finalAnswer": "still water 11 km/h, current 3 km/h",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-27",
@@ -2972,7 +2972,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] The positive root is s = 1; the stream flows at 1 km/h."
     ],
     "finalAnswer": "1 km/h",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-26B",
@@ -2998,7 +2998,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] The positive root is s = 5; the stream flows at 5 km/h."
     ],
     "finalAnswer": "5 km/h",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-26B",
@@ -3016,14 +3016,14 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A launch covers a distance upstream in 2 hours 45 minutes and the same distance downstream in 1 hour 39 minutes. (i) Find the ratio of the speed of the launch in still water to the speed of the stream. (ii) If the stream flows at 3 km/h, find the distance covered each way.",
-    "answer": "(i) 4 : 1 (ii) 24.75 km",
+    "questionText": "A launch covers a distance upstream in 3 hours 20 minutes and the same distance downstream in 2 hours. (i) Find the ratio of the speed of the launch in still water to the speed of the stream. (ii) If the stream flows at 3 km/h, find the distance covered each way.",
+    "answer": "(i) 4 : 1 (ii) 30 km",
     "solutionSteps": [
-      "[1 mark] The speeds are inversely proportional to the times (165 and 99 minutes): (b + s)/(b − s) = 165/99 = 5/3.",
+      "[1 mark] The speeds are inversely proportional to the times (200 and 120 minutes): (b + s)/(b − s) = 200/120 = 5/3.",
       "[1 mark] 3b + 3s = 5b − 5s ⇒ 2b = 8s ⇒ b : s = 4 : 1.",
-      "[1 mark] With s = 3 km/h, b = 12 km/h; upstream speed 9 km/h for 11/4 hours gives 9 × 11/4 = 24.75 km each way (check: 15 × 33/20 = 24.75 downstream)."
+      "[1 mark] With s = 3 km/h, b = 12 km/h; upstream speed 9 km/h for 10/3 hours gives 9 × 10/3 = 30 km each way (downstream 15 × 2 = 30 km)."
     ],
-    "finalAnswer": "(i) 4 : 1 (ii) 24.75 km",
+    "finalAnswer": "(i) 4 : 1 (ii) 30 km",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3042,12 +3042,12 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Town P is 72 km upstream of town Q on a river flowing at 3 km/h. At the same moment a boat leaves P for Q at 15 km/h in still water and another leaves Q for P at 9 km/h in still water. (i) After how long, and how far from P, do they meet? (ii) How much later than the first boat does the second boat reach its destination?",
+    "questionText": "Town P is 72 km upstream of town Q on a river flowing at 3 km/h. At the same moment a boat leaves P for Q at 15 km/h in still water and another leaves Q for P at 9 km/h in still water. (i) After how long, and how far from P, do they meet? (ii) How much later than the boat from P does the boat from Q reach its destination?",
     "answer": "(i) after 3 hours, 54 km from P (ii) 8 hours later",
     "solutionSteps": [
       "[1 mark] Speeds: 15 + 3 = 18 km/h downstream and 9 − 3 = 6 km/h upstream; closing speed 24 km/h.",
       "[1 mark] They meet after 72/24 = 3 hours, 18 × 3 = 54 km from P.",
-      "[1 mark] First boat reaches Q after 72/18 = 4 hours; second reaches P after 72/6 = 12 hours: 8 hours later."
+      "[1 mark] The boat from P reaches Q after 72/18 = 4 hours; the boat from Q reaches P after 72/6 = 12 hours: 8 hours later."
     ],
     "finalAnswer": "(i) after 3 hours, 54 km from P (ii) 8 hours later",
     "isCompetencyBased": true,
@@ -3068,14 +3068,14 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A steamer goes 32 km downstream, waits 1 hour 30 minutes at a jetty and returns to its start. The whole trip takes 7 hours 30 minutes and the river flows at 4 km/h. Find the speed of the steamer in still water.",
-    "answer": "12 km/h",
+    "questionText": "A steamer goes 30 km downstream, waits 1 hour at a jetty and returns to its start. The whole trip takes 5 hours and the river flows at 4 km/h. Find the speed of the steamer in still water.",
+    "answer": "16 km/h",
     "solutionSteps": [
-      "[1 mark] Time actually moving = 7.5 − 1.5 = 6 hours.",
-      "[1 mark] 32/(x + 4) + 32/(x − 4) = 6 ⇒ 64x = 6(x² − 16) ⇒ 3x² − 32x − 48 = 0.",
-      "[1 mark] (x − 12)(3x + 4) = 0 ⇒ x = 12; the steamer's speed in still water is 12 km/h."
+      "[1 mark] Time actually moving = 5 − 1 = 4 hours.",
+      "[1 mark] 30/(x + 4) + 30/(x − 4) = 4 ⇒ 60x = 4(x² − 16) ⇒ x² − 15x − 16 = 0.",
+      "[1 mark] (x − 16)(x + 1) = 0 ⇒ x = 16; the steamer's speed in still water is 16 km/h."
     ],
-    "finalAnswer": "12 km/h",
+    "finalAnswer": "16 km/h",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3120,14 +3120,14 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A tank has 2 inlet pipes and 1 outlet pipe: A fills it in 12 hours and B fills it in 15 hours; C empties it in 20 hours. If all three are opened together on the empty tank, when will it be full? How much sooner would it fill if the outlet were kept closed?",
-    "answer": "10 hours; 3 hours 20 minutes sooner",
+    "questionText": "A tank has 2 inlet pipes and 1 outlet pipe: A fills it in 10 hours and B fills it in 15 hours; C empties it in 12 hours. If all three are opened together on the empty tank, when will it be full? How much sooner would it fill if the outlet were kept closed?",
+    "answer": "12 hours; 6 hours sooner",
     "solutionSteps": [
-      "[1 mark] Net part filled per hour = 1/12 + 1/15 − 1/20 = 1/10.",
-      "[1 mark] Time with all three open = 10 hours.",
-      "[1 mark] Without the outlet: 1/(1/12 + 1/15) = 20/3 hours = 6 hours 40 minutes, i.e. 3 hours 20 minutes sooner."
+      "[1 mark] Net part filled per hour = 1/10 + 1/15 − 1/12 = 1/12.",
+      "[1 mark] Time with all three open = 12 hours.",
+      "[1 mark] Without the outlet: 1/(1/10 + 1/15) = 6 hours, i.e. 6 hours sooner."
     ],
-    "finalAnswer": "10 hours; 3 hours 20 minutes sooner",
+    "finalAnswer": "12 hours; 6 hours sooner",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3146,14 +3146,14 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Taps P and Q together fill a cistern in 7 hours 12 minutes, Q and R together in 12 hours, and P and R together in 9 hours. Find the time each tap takes alone.",
-    "answer": "P 12 hours, Q 18 hours, R 36 hours",
+    "questionText": "Taps P and Q together fill a cistern in 8 hours, Q and R together in 14 hours 24 minutes, and P and R together in 9 hours. Find the time each tap takes alone.",
+    "answer": "P 12 hours, Q 24 hours, R 36 hours",
     "solutionSteps": [
-      "[1 mark] Per hour: P + Q = 5/36, Q + R = 1/12 = 3/36, P + R = 1/9 = 4/36; adding, 2(P + Q + R) = 12/36, so P + Q + R = 1/6.",
-      "[1 mark] P = 1/6 − 3/36 = 1/12 and Q = 1/6 − 4/36 = 1/18.",
-      "[1 mark] R = 1/6 − 5/36 = 1/36. P, Q and R alone take 12, 18 and 36 hours."
+      "[1 mark] Per hour: P + Q = 1/8 = 9/72, Q + R = 5/72, P + R = 1/9 = 8/72; adding, 2(P + Q + R) = 22/72, so P + Q + R = 11/72.",
+      "[1 mark] P = 11/72 − 5/72 = 1/12 and Q = 11/72 − 8/72 = 1/24.",
+      "[1 mark] R = 11/72 − 9/72 = 1/36. P, Q and R alone take 12, 24 and 36 hours."
     ],
-    "finalAnswer": "P 12 hours, Q 18 hours, R 36 hours",
+    "finalAnswer": "P 12 hours, Q 24 hours, R 36 hours",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3180,7 +3180,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] B fills 1/6 − 1/9 = 1/18 per hour, so B alone takes 18 hours."
     ],
     "finalAnswer": "18 hours",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2026-465-26B",
@@ -3206,7 +3206,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] B fills 1/10 − 3/50 = 1/25 per hour, so B alone takes 25 hours."
     ],
     "finalAnswer": "25 hours",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2026-465-26B",
@@ -3258,7 +3258,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Total time = 3 + 5.5 = 8.5 hours = 8 hours 30 minutes."
     ],
     "finalAnswer": "8 hours 30 minutes",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2025-26-29",
@@ -3284,7 +3284,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] In the 9th hour A adds 1/3, making it exactly full. Answer: 9 hours (not 12, which ignores that it fills before B runs)."
     ],
     "finalAnswer": "9 hours",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2026-27-36A",
@@ -3310,7 +3310,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Total = 6 + 10 = 16 minutes."
     ],
     "finalAnswer": "16 minutes",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2025-26-29",
@@ -3336,7 +3336,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] C's speed = 0.8 × 5 = 4 m/s, C's time = 250 s; A beats C by 250 − 180 = 70 seconds."
     ],
     "finalAnswer": "(i) 280 m (ii) 70 seconds",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-28B",
@@ -3354,15 +3354,15 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In a 1,600 m race, A, B and C finish in 4 minutes, 4 minutes 16 seconds and 5 minutes 20 seconds respectively. (i) By how many metres does A beat C? (ii) By how many metres does B beat C?",
-    "answer": "(i) 400 m (ii) 320 m",
+    "questionText": "In a 1,600 m race, A, B and C finish in 4 minutes, 4 minutes 16 seconds and 6 minutes 40 seconds respectively. (i) By how many metres does A beat C? (ii) By how many metres does B beat C?",
+    "answer": "(i) 640 m (ii) 576 m",
     "solutionSteps": [
-      "[1 mark] C's speed = 1600/320 = 5 m/s.",
-      "[1 mark] In A's time of 240 s, C runs 1,200 m: A beats C by 400 m.",
-      "[1 mark] In B's time of 256 s, C runs 1,280 m: B beats C by 320 m."
+      "[1 mark] C's speed = 1600/400 = 4 m/s.",
+      "[1 mark] In A's time of 240 s, C runs 960 m: A beats C by 640 m.",
+      "[1 mark] In B's time of 256 s, C runs 1,024 m: B beats C by 576 m."
     ],
-    "finalAnswer": "(i) 400 m (ii) 320 m",
-    "isCompetencyBased": true,
+    "finalAnswer": "(i) 640 m (ii) 576 m",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2021-22-Term1-21",
@@ -3388,7 +3388,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] A beats B by 20 seconds."
     ],
     "finalAnswer": "(i) 5 m/s, 192 seconds (ii) 20 seconds",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-21B",
@@ -3414,7 +3414,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] A can give C a start of 800 − 684 = 116 m."
     ],
     "finalAnswer": "116 m",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-28B",
@@ -3440,7 +3440,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] A beats C by 600 − 496.8 = 103.2 m."
     ],
     "finalAnswer": "103.2 m",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2024-25-22",
@@ -3466,7 +3466,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] A can give C 50 points."
     ],
     "finalAnswer": "50 points",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2025-26-2",
@@ -3492,7 +3492,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] A wins, by 1,200 − 1,100 = 100 m."
     ],
     "finalAnswer": "(i) 300 m (ii) A wins by 100 m",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-465-23",
@@ -3510,15 +3510,15 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A runs 400 m in 48 seconds and B in 50 seconds. (i) What start should A give B for a dead heat? (ii) If A gives B a start of only 10 m, who wins and by how many seconds?",
-    "answer": "(i) 16 m (ii) A wins by 0.75 seconds",
+    "questionText": "A runs 400 m in 60 seconds and B in 64 seconds. (i) What start should A give B for a dead heat? (ii) If A gives B a start of only 10 m, who wins and by how many seconds?",
+    "answer": "(i) 25 m (ii) A wins by 2.4 seconds",
     "solutionSteps": [
-      "[1 mark] In 48 s B runs 400 × 48/50 = 384 m: a dead-heat start is 16 m.",
-      "[1 mark] With a 10 m start B must run 390 m at 8 m/s, taking 48.75 s.",
-      "[1 mark] A takes 48 s, so A wins by 0.75 seconds."
+      "[1 mark] In 60 s B runs 400 × 60/64 = 375 m: a dead-heat start is 25 m.",
+      "[1 mark] With a 10 m start B must run 390 m at 400/64 = 6.25 m/s, taking 62.4 s.",
+      "[1 mark] A takes 60 s, so A wins by 2.4 seconds."
     ],
-    "finalAnswer": "(i) 16 m (ii) A wins by 0.75 seconds",
-    "isCompetencyBased": true,
+    "finalAnswer": "(i) 25 m (ii) A wins by 2.4 seconds",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-2",
@@ -3562,18 +3562,18 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Taps A and B can fill a cistern in 10 hours and 15 hours respectively. Both are opened at 6 a.m. on the empty cistern, but because of a leak it is full only at 1 p.m. (i) When would it have been full without the leak? (ii) In how many hours can the leak alone empty the full cistern? (iii) If both taps are shut at 1 p.m., at what time will the leak have emptied the cistern?",
-    "answer": "(i) 12 noon (ii) 42 hours (iii) 7 a.m. on the second day after",
+    "questionText": "Taps A and B can fill a cistern in 10 hours and 15 hours respectively. Both are opened at 6 a.m. on a Monday on the empty cistern, but because of a leak it is full only at 1 p.m. (i) When would it have been full without the leak? (ii) In how many hours can the leak alone empty the full cistern? (iii) If both taps are shut at 1 p.m., at what time will the leak have emptied the cistern?",
+    "answer": "(i) 12 noon (ii) 42 hours (iii) 7 a.m. on Wednesday",
     "solutionSteps": [
       "[1 mark] (i) Without the leak: 1/(1/10 + 1/15) = 6 hours, so at 12 noon.",
       "[1 mark] (ii) With the leak the net rate is 1/7 per hour.",
       "[1 mark] Leak = 1/6 − 1/7 = 1/42 per hour, so the leak alone empties it in 42 hours.",
       "[1 mark] (iii) 42 hours after 1 p.m. = 1 day 18 hours later.",
-      "[1 mark] That is 7 a.m. on the second day after."
+      "[1 mark] 1 p.m. Monday + 42 hours = 7 a.m. on Wednesday."
     ],
-    "finalAnswer": "(i) 12 noon (ii) 42 hours (iii) 7 a.m. on the second day after",
+    "finalAnswer": "(i) 12 noon (ii) 42 hours (iii) 7 a.m. on Wednesday",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3590,7 +3590,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "A launch goes 21 km upstream and 48 km downstream in 7 hours, and 35 km upstream and 36 km downstream in 8 hours. (i) Find the speed of the launch in still water and the speed of the current. (ii) How long will it take to go 42 km downstream and come back?",
     "answer": "(i) still water 9.5 km/h, current 2.5 km/h (ii) 9 hours 30 minutes",
@@ -3602,7 +3602,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] (ii) 42/12 + 42/7 = 19/2 hours = 9 hours 30 minutes."
     ],
     "finalAnswer": "(i) still water 9.5 km/h, current 2.5 km/h (ii) 9 hours 30 minutes",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-27",
@@ -3620,17 +3620,17 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In a 1,500 m race, A beats B by 150 m and beats C by 285 m. A runs the race in 4 minutes 30 seconds. (i) By how many metres does B beat C in this race? (ii) Find B's time for the race. (iii) Running at the same speeds, what start can B give C in a 1 km race so that they finish together?",
-    "answer": "(i) 150 m (ii) 5 minutes (iii) 100 m",
+    "questionText": "In a 1,500 m race, A beats B by 150 m and beats C by 258 m. A runs the race in 4 minutes 30 seconds. (i) By how many metres does B beat C in this race? (ii) Find B's time for the race. (iii) Running at the same speeds, what start can B give C in a 1 km race so that they finish together?",
+    "answer": "(i) 120 m (ii) 5 minutes (iii) 80 m",
     "solutionSteps": [
-      "[1 mark] When A finishes, B has run 1,350 m and C 1,215 m, so C/B = 1215/1350 = 9/10.",
-      "[1 mark] (i) In 1,500 m, C runs 1,350 m while B runs 1,500 m: B beats C by 150 m.",
+      "[1 mark] When A finishes, B has run 1,350 m and C 1,242 m, so C/B = 1242/1350 = 23/25.",
+      "[1 mark] (i) In 1,500 m, C runs 1,380 m while B runs 1,500 m: B beats C by 120 m.",
       "[1 mark] (ii) B's speed = 1350/270 = 5 m/s.",
       "[1 mark] B's time = 1500/5 = 300 s = 5 minutes.",
-      "[1 mark] (iii) In 1 km C runs 900 m while B runs 1,000 m: B can give C a start of 100 m."
+      "[1 mark] (iii) In 1 km C runs 920 m while B runs 1,000 m: B can give C a start of 80 m."
     ],
-    "finalAnswer": "(i) 150 m (ii) 5 minutes (iii) 100 m",
-    "isCompetencyBased": true,
+    "finalAnswer": "(i) 120 m (ii) 5 minutes (iii) 80 m",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-28B",
@@ -3701,9 +3701,9 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A resident welfare association installs a water tank with two inlet pipes A and B and an outlet pipe C. A alone can fill the empty tank in 8 hours, B alone in 12 hours, and C alone can empty the full tank in 24 hours. Based on the above information, answer the following questions: (i) How long do A and B together take to fill the empty tank? (ii) How long does the empty tank take to fill if all three pipes are open? (iii)(b) All three pipes are opened together on the empty tank. For how many hours at the start must C be kept shut so that the tank is full in exactly 5 hours?",
+    "questionText": "A resident welfare association installs a water tank with two inlet pipes A and B and an outlet pipe C. A alone can fill the empty tank in 8 hours, B alone in 12 hours, and C alone can empty the full tank in 24 hours. Based on the above information, answer the following questions: (i) How long do A and B together take to fill the empty tank? (ii) How long does the empty tank take to fill if all three pipes are open? (iii)(b) A and B are opened on the empty tank and C is opened later. For how long must C be kept shut so that the tank is full in exactly 5 hours?",
     "answer": "(i) 4 hours 48 minutes (ii) 6 hours (iii)(b) 4 hours (C open only in the last hour)",
     "solutionSteps": [
       "[1 mark] (i) 1/8 + 1/12 = 5/24 per hour: 24/5 hours = 4 hours 48 minutes.",

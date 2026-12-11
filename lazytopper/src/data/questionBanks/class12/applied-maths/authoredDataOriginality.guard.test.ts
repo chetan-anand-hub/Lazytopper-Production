@@ -10,6 +10,12 @@
 //   ts      a run of data values from a table ("Label : v₁, v₂, …"), up to shift and scale (an affine copy of official data is the same
 //           data). Year lists and arithmetic progressions are ignored.
 //   ttest   a one-sample t-test tuple (n, sample mean, μ, s); three of the four equal is the same data.
+//   ratio   (C12-AMATH-AUTHORED-2 round 2) numerical-problems rows only: the row's tap/pipe times, speeds, distances, race margins
+//           and points, with times brought to one unit (minutes, or seconds where the row has seconds), sorted and divided by the
+//           smallest, together with the row's roles (outlet, leak, alternate, race, stream, game, litres). A rescaled, relabelled or
+//           unit-changed copy of official data has the same fingerprint (examiner review A, batch 2: 15 such copies passed the
+//           number-based checks). Against an OFFICIAL row: the same fingerprint. Between AUTHORED rows: the same fingerprint with
+//           three or more values (two-value ratios such as 1 : 1.5 are too common between our own variants to be data).
 // Flag rule against an OFFICIAL row: one whole constraint set, or two constraint lines; one non-commonplace matrix; a financial tuple
 // that shares an amount AND its power (or, with no power, two amounts and a rate); a run of 4 consecutive data values; a t-test
 // tuple with three equal parts. Between two AUTHORED rows (owner ruling 11 Dec 2026, similar practice): only an exact or rescaled
@@ -131,6 +137,29 @@ function affineKey(w: number[]): string | null {
   for (const x of d) g = gcd(g, x);
   return d.map((x) => (x / g) * Math.sign(nz)).join(",");
 }
+// ---------- numerical-problems ratio fingerprint ----------
+export function ratioKey(raw: string): string | null {
+  const secs = /second/i.test(raw);
+  let t = raw.replace(/½/g, ".5").replace(/−/g, "-").replace(/(\d),(\d{2}),(\d{3})\b/g, "$1$2$3").replace(/(\d),(\d{3})\b/g, "$1$2");
+  t = t.replace(/\((?:i|ii|iii|iv|v)\)(?:\((?:a|b)\))?/g, " ").replace(/Case Study\s*[–-]?\s*(?:\d+|[IVX]+)\s*:?/gi, " ").replace(/(\d)\s+\.5/g, "$1.5");
+  const vals: number[] = [];
+  const unit = secs ? 60 : 1;
+  t = t.replace(/(\d+(?:\.\d+)?)\s*hours?\s*(?:and\s*)?(\d+)\s*minutes?/gi, (_m, h, mi) => { vals.push((Number(h) * 60 + Number(mi)) * unit); return " "; });
+  t = t.replace(/(\d+)\s*minutes?\s*(?:and\s*)?(\d+)\s*seconds?/gi, (_m, mi, s) => { vals.push(Number(mi) * 60 + Number(s)); return " "; });
+  for (const m of t.matchAll(/(\d+(?:\.\d+)?)\s*(hours?|minutes?)?/gi)) {
+    let v = Number(m[1]);
+    const u = (m[2] ?? "").toLowerCase();
+    if (u.startsWith("hour")) v *= 60 * unit; else if (u.startsWith("minute")) v *= unit;
+    if (v > 0) vals.push(v);
+  }
+  if (vals.length < 2) return null;
+  vals.sort((a, b) => a - b);
+  const tl = t.toLowerCase();
+  const ROLES: Array<[string, string[]]> = [["out", ["empties", "emptied", "drain", "outlet", "empty the full", "empty it", "empty a full"]], ["leak", ["leak"]], ["alt", ["alternate"]],
+    ["race", ["beat", "start", "race"]], ["stream", ["stream", "current"]], ["game", ["point"]], ["litre", ["litre"]]];
+  const roles = ROLES.filter(([, ws]) => ws.some((w) => tl.includes(w))).map(([k]) => k).join("+");
+  return `${roles}|${vals.map((v) => (v / vals[0]).toFixed(4)).join(",")}`;
+}
 // ---------- t-test tuple ----------
 function tTuple(text: string): Array<string | null> | null {
   if (!/t-test|\bt\b-?(?:statistic|value)|t₀|t_\{|degrees? of freedom|d\.f\./i.test(text)) return null;
@@ -142,7 +171,7 @@ function tTuple(text: string): Array<string | null> | null {
   return tup.filter((x) => x !== null).length >= 3 ? tup : null;
 }
 
-export interface RowData { id: string; authored: boolean; stem: string | null; lpp: string[]; mats: string[]; fin: ReturnType<typeof finAtoms> | null; runs: number[][]; t: Array<string | null> | null; financial: boolean }
+export interface RowData { id: string; authored: boolean; stem: string | null; lpp: string[]; mats: string[]; fin: ReturnType<typeof finAtoms> | null; runs: number[][]; t: Array<string | null> | null; financial: boolean; ratio: string | null }
 const stemOf = (s: string) => { const i = s.lastIndexOf("(iii)"); return i > 40 ? s.slice(0, i) : null; };
 export function extract(q: CanonicalQuestion): RowData {
   const text = q.questionText ?? "";
@@ -152,6 +181,7 @@ export function extract(q: CanonicalQuestion): RowData {
     lpp: /linear-prog/.test(q.topicKey) ? lppLines(text) : [],
     mats: /linear-prog/.test(q.topicKey) ? [] : [...new Set(matrices(text).map(matKey).filter((k): k is string => k !== null))],
     fin: financial ? finAtoms(text) : null, runs: dataRuns(text), t: tTuple(text), financial,
+    ratio: /numerical-problems/.test(q.topicKey) ? ratioKey(text) : null,
   };
 }
 /** lines in both x and y (axis-parallel lines such as x = 3 are too common to count in the pair rule) */
@@ -178,6 +208,7 @@ export function officialCopy(x: RowData, y: RowData): string[] {
     if (h5 || h4) { why.push(h4 ? `ts-run verbatim ${h4}` : `ts-run affine ${h5}`); break; }
   }
   if (x.t && y.t && x.t.filter((v, i) => v !== null && v === y.t![i]).length >= 3) why.push("t-test tuple");
+  if (x.ratio && x.ratio === y.ratio) why.push(`ratio ${x.ratio}`);
   return why;
 }
 /** Between two authored rows only an exact or rescaled duplicate of the whole data set counts. */
@@ -191,6 +222,7 @@ export function authoredDuplicate(x: RowData, y: RowData): string[] {
   const yr = new Set(y.runs.map(whole).filter(Boolean));
   if (x.runs.some((r) => r.length >= 4 && yr.has(whole(r)))) why.push("ts data");
   if (x.t && y.t && x.t.every((v, i) => v === y.t![i])) why.push("t-test tuple");
+  if (x.ratio && x.ratio === y.ratio && x.ratio.split(",").length >= 3) why.push(`ratio ${x.ratio}`);
   return why;
 }
 export interface DataHit { authored: string; other: string; why: string[] }
@@ -259,5 +291,23 @@ describe("Class 12 Applied Maths (241) authored DATA originality guard", () => {
     const m041 = { ...auth("M041", "c12-math-determinants", "Find the inverse of \\(\\begin{bmatrix} 1 & 2 & 0 \\\\ -1 & 1 & 3 \\\\ 2 & 0 & 1 \\end{bmatrix}\\).") } as CanonicalQuestion;
     expect(findDataCopies([auth("M241", Dt, "Using cofactors, find A⁻¹ for A = \\(\\begin{bmatrix} 2 & 0 & 1 \\\\ 1 & 2 & 0 \\\\ -1 & 1 & 3 \\end{bmatrix}\\).")], [], [m041]).length).toBe(1);
     expect(caught(tsOff, auth("N2", T, "Year : 2011, 2012, 2013, 2014, 2015; Sales : 31, 35, 33, 40, 44. Fit a trend line."))).toBe(false);
+  });
+  it("calibration (ratio, round 2): NP-081 as first written (SQP 2023-24-36A × 2, relabelled) is caught; the fixed row and a genuine variant pass", () => {
+    const base = { classLevel: "12", subject: "Maths", subtopic: "Pipes and cisterns", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying", answer: "", solutionSteps: [], finalAnswer: "" } as unknown as CanonicalQuestion;
+    const NP = "c12-amath-numerical-problems";
+    const auth = (id: string, questionText: string) => ({ ...base, id, topicKey: NP, questionText, questionProvenance: "authored" }) as CanonicalQuestion;
+    const off = OFFICIAL.find((q) => q.id === "C12A-SQP-2023-24-36A")!; // A+B 6 h, B+C 10 h, A+C 7½ h
+    const before = auth("NP081-r1", "Pipes A and B together fill a tank in 12 hours, B and C together in 15 hours, and A and C together in 20 hours. How long will A, B and C take together?");
+    const after = class12AppliedMathsBank.find((q) => q.id === "C12A-LT-NP-081")!;
+    expect(findDataCopies([before], [off]).map((h) => h.why.join()).join()).toMatch(/^ratio /);
+    expect(findDataCopies([after], [off])).toEqual([]);
+    expect(after.questionText).toMatch(/9 hours.*12 hours.*18 hours/);
+    // unit change and relabelling do not hide a copy; a different ratio is not flagged
+    expect(findDataCopies([auth("U1", "Pipes P and Q together fill a cistern in 450 minutes, Q and R in 6 hours, and P and R in 10 hours. Find the time all three take.")], [off]).length).toBe(1);
+    expect(findDataCopies([auth("U2", "Pipes A and B together fill a tank in 20 minutes, B and C in 30 minutes, and A and C in 36 minutes. How long do all three take?")], [off]).length).toBe(0);
+    // a rescaled race (600 m, 30 m or 6 s against 1,000 m, 50 m or 10 s) is caught
+    const race = { ...base, id: "R-OFF", topicKey: NP, questionText: "In a 1000 m race, A beats B by 50 m or 10 seconds. Find A's time." } as CanonicalQuestion;
+    expect(findDataCopies([auth("R1", "In a 600 m race, A beats B by 30 m or 6 seconds. A's time for the race is")], [race]).length).toBe(1);
+    expect(findDataCopies([auth("R2", "In a 600 m race, A beats B by 30 m or 5 seconds. A's time for the race is")], [race]).length).toBe(0);
   });
 });
