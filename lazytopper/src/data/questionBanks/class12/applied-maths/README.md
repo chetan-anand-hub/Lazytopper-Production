@@ -16,3 +16,17 @@ is two rows `<qno>A` / `<qno>B`.
 - Out-of-syllabus (2026-27) and owner-ruled-out questions are not rows: see `EXCLUDED_ROWS.md`.
 - Files are generated from transcriptions; edit a row by hand only with the guards green
   (`index.test.ts`, `notation.guard.test.ts`, `intervalOptions.guard.test.ts`, `solveTime/`).
+
+## LazyTopper-authored rows (C12-AMATH-AUTHORED-1, 11 Dec 2026)
+
+- Files: `perpetuity-and-sinking-fund.authored.ts`, `emi.authored.ts`, `linear-programming.authored.ts`,
+  `determinants.authored.ts`, `time-series.authored.ts`, `inferential-statistics.authored.ts` (671 rows after round 2, 12 Dec 2026; ids `C12A-LT-<PSF|EMI|LPP|DET|TS|INF>-NNN`). They are in
+  `class12AppliedMathsBank` and pass every guard above; solve times are in `solveTime/<stem>.authored.minutes.ts`.
+- Each row is our own question, modelled on the official row in `shapedFrom` (type and difficulty only; no text, numbers or data
+  reused). `variantFamily` groups practice variants of one template (owner ruling 11 Dec 2026); a paper should take at most one
+  row per family. ../maths/AUTHORING_RULES.md applies.
+- Guards for authored rows: `authoredOriginality.guard.test.ts` (text, against 241 + 041 + the NCERT/Exemplar fixture),
+  `authoredDataOriginality.guard.test.ts` (LPP constraint sets, matrices/systems, financial tuples, time-series data, t-test
+  tuples), `authoredKeyBalance.guard.test.ts` (40% rule, no run of 3, no key cycle; A-R rows use all four keys with 15–35% false Reasons).
+- Every authored t-test is two-tailed with n ≤ 26 and prints its table value; the stem states the divisor convention for s, never the formula.
+- Generator, verifier and review files: `outputs/c12-amath/authored1/` (scripts/, verify_output.txt, lane_rows.json, ROUND2_LOG.md).

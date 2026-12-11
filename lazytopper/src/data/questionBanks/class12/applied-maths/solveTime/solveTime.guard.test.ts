@@ -17,7 +17,7 @@ type MinutesModule = {
   SOLVE_MINUTES_OVERRIDES?: Readonly<Record<string, string>>;
 };
 
-const BANK_FILES = import.meta.glob<Record<string, unknown>>(["../*.pyq.ts", "../*.sqp.ts"], { eager: true });
+const BANK_FILES = import.meta.glob<Record<string, unknown>>(["../*.pyq.ts", "../*.sqp.ts", "../*.authored.ts"], { eager: true }); // C12-AMATH-AUTHORED-1: authored files too
 const MAP_FILES = import.meta.glob<MinutesModule>("./*.minutes.ts", { eager: true });
 
 const DIR = "lazytopper/src/data/questionBanks/class12/applied-maths/solveTime";
