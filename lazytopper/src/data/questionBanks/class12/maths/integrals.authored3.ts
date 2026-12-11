@@ -2220,7 +2220,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): \\(\\int_{0}^{1} xe^{2x}\\,dx = \\frac{e^{2} + 1}{4}\\). Reason (R): \\(xe^{2x}\\) > 0 for every x in (0, 1].",
+    "questionText": "Assertion (A): \\(\\int_{0}^{1} (2x + 1)e^{x}\\,dx = e + 1\\). Reason (R): \\((2x + 1)e^{x}\\) > 0 for every x in [0, 1].",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -2229,7 +2229,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] By parts, \\(\\int xe^{2x}\\,dx = e^{2x}\\left(\\frac{x}{2} - \\frac{1}{4}\\right)\\), so the value is \\(\\frac{e^{2}}{4} + \\frac{1}{4}\\): Assertion (A) is true. Reason (R) is true and shows the value is positive, but does not give it. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] With f(x) = 2x − 1, f′(x) = 2 and (2x + 1)\\(e^{x}\\) = \\(e^{x}\\)(f + f′), so the integral is \\(\\Big[(2x - 1)e^{x}\\Big]_{0}^{1}\\) = e − (−1) = e + 1: Assertion (A) is true. Reason (R) is true and shows the value is positive, but does not give it. Both are true; Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
