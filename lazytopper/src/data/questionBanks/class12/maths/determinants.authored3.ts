@@ -1361,7 +1361,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The system 2x + 3y = 5, 4x + 5y = 9 has a unique solution.\nReason (R): If the coefficient matrix P of a system PX = B is non-singular, the system has the unique solution X = P⁻¹B.",
+    "questionText": "Assertion (A): The system 3x + 2y = 7, 5x + 4y = 13 has a unique solution.\nReason (R): If the coefficient matrix P of a system PX = B is non-singular, the system has the unique solution X = P⁻¹B.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1370,7 +1370,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] |P| = 10 − 12 = −2 ≠ 0, so by Reason (R) the system has a unique solution. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] |P| = 12 − 10 = 2 ≠ 0, so by Reason (R) the system has a unique solution. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,

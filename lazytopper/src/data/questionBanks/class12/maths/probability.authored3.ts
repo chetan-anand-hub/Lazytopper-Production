@@ -227,7 +227,7 @@ export const C12_MATHS_PROBABILITY_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): If E and F are mutually exclusive events with P(E) = 0.3 and P(F) = 0.4, then E and F are not independent.\nReason (R): Two events with non-zero probabilities cannot be both mutually exclusive and independent.",
+    "questionText": "Assertion (A): If E and F are mutually exclusive events with P(E) = 0.35 and P(F) = 0.2, then E and F are not independent.\nReason (R): Two events with non-zero probabilities cannot be both mutually exclusive and independent.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -236,7 +236,7 @@ export const C12_MATHS_PROBABILITY_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] P(E ∩ F) = 0 while P(E)P(F) = 0.12 ≠ 0, so E and F are not independent: Assertion (A) is true. Reason (R) is true (independence would force P(E)P(F) = 0), and it is exactly the reason. Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] P(E ∩ F) = 0 while P(E)P(F) = 0.07 ≠ 0, so E and F are not independent: Assertion (A) is true. Reason (R) is true (independence would force P(E)P(F) = 0), and it is exactly the reason. Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -894,7 +894,7 @@ export const C12_MATHS_PROBABILITY_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): If E and F are independent events with P(E) = 0.6 and P(F) = 0.5, then the probability that neither E nor F occurs is 0.2.\nReason (R): If E and F are independent events, then E′ and F′ are also independent.",
+    "questionText": "Assertion (A): If E and F are independent events with P(E) = 0.7 and P(F) = 0.4, then the probability that neither E nor F occurs is 0.18.\nReason (R): If E and F are independent events, then E′ and F′ are also independent.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -903,7 +903,7 @@ export const C12_MATHS_PROBABILITY_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] By Reason (R), P(E′ ∩ F′) = P(E′)P(F′) = (0.4)(0.5) = 0.2. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] By Reason (R), P(E′ ∩ F′) = P(E′)P(F′) = (0.3)(0.6) = 0.18. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1184,7 +1184,7 @@ export const C12_MATHS_PROBABILITY_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): If E and F are independent events with P(E) = 0.3 and P(F) = 0.6, then the probability that exactly one of them occurs is 0.54.\nReason (R): If E and F are independent, then E and F′ are independent, and so are E′ and F.",
+    "questionText": "Assertion (A): If E and F are independent events with P(E) = 0.2 and P(F) = 0.75, then the probability that exactly one of them occurs is 0.65.\nReason (R): If E and F are independent, then E and F′ are independent, and so are E′ and F.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1193,7 +1193,7 @@ export const C12_MATHS_PROBABILITY_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] By Reason (R), P(E ∩ F′) = (0.3)(0.4) = 0.12 and P(E′ ∩ F) = (0.7)(0.6) = 0.42, so P(exactly one) = 0.12 + 0.42 = 0.54. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] By Reason (R), P(E ∩ F′) = (0.2)(0.25) = 0.05 and P(E′ ∩ F) = (0.8)(0.75) = 0.6, so P(exactly one) = 0.05 + 0.6 = 0.65. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,

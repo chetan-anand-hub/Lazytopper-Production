@@ -394,7 +394,7 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): For the constraints 2x + 3y ≤ 12, x ≥ 0, y ≥ 0, the objective function Z = 4x + 6y attains its maximum at infinitely many points.\nReason (R): The feasible region given by 2x + 3y ≤ 12, x ≥ 0, y ≥ 0 is bounded.",
+    "questionText": "Assertion (A): For the constraints 3x + 4y ≤ 24, x ≥ 0, y ≥ 0, the objective function Z = 6x + 8y attains its maximum at infinitely many points.\nReason (R): The feasible region given by 3x + 4y ≤ 24, x ≥ 0, y ≥ 0 is bounded.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -403,7 +403,7 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] At the corner points (0, 0), (6, 0), (0, 4), Z = 0, 24, 24, so Z = 24 at both (6, 0) and (0, 4) and at every point of the segment joining them: Assertion (A) is true. Reason (R) is true, but boundedness only guarantees that a maximum exists; it does not explain why it is attained at infinitely many points. Correct option: (B)."
+      "[1 mark] At the corner points (0, 0), (8, 0), (0, 6), Z = 0, 48, 48, so Z = 48 at both (8, 0) and (0, 6) and at every point of the segment joining them: Assertion (A) is true. Reason (R) is true, but boundedness only guarantees that a maximum exists; it does not explain why it is attained at infinitely many points. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
