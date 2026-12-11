@@ -1,0 +1,58 @@
+/**
+ * Solve-time minutes for every row of ../relations-and-functions.ncert.ts that is in class12MathsBank (C12-SOLVE-TIME-1).
+ * Rule: estimateSolveMinutes in src/lib/solveTime/estimate.ts. A value that differs from the rule
+ * needs a one-line reason in SOLVE_MINUTES_OVERRIDES. Design and how to add rows: ./README.md.
+ * Regenerate (keeps every existing value): pnpm run gen:c12-solve-time
+ */
+export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
+  "C12M-NCERT-1-1.1-1a": 4,
+  "C12M-NCERT-1-1.1-1b": 4,
+  "C12M-NCERT-1-1.1-1c": 4,
+  "C12M-NCERT-1-1.1-1d": 4,
+  "C12M-NCERT-1-1.1-1ea": 4,
+  "C12M-NCERT-1-1.1-1eb": 4,
+  "C12M-NCERT-1-1.1-1ec": 4,
+  "C12M-NCERT-1-1.1-1ed": 4,
+  "C12M-NCERT-1-1.1-1ee": 4,
+  "C12M-NCERT-1-1.1-2": 5,
+  "C12M-NCERT-1-1.1-3": 4,
+  "C12M-NCERT-1-1.1-4": 4,
+  "C12M-NCERT-1-1.1-5": 5,
+  "C12M-NCERT-1-1.1-6": 4,
+  "C12M-NCERT-1-1.1-7": 4,
+  "C12M-NCERT-1-1.1-8": 4,
+  "C12M-NCERT-1-1.1-9a": 5,
+  "C12M-NCERT-1-1.1-9b": 4,
+  "C12M-NCERT-1-1.1-11": 5,
+  "C12M-NCERT-1-1.1-12": 5,
+  "C12M-NCERT-1-1.1-13": 4,
+  "C12M-NCERT-1-1.1-14": 4,
+  "C12M-NCERT-1-1.1-15": 1,
+  "C12M-NCERT-1-1.1-16": 1,
+  "C12M-NCERT-1-1.2-1": 5,
+  "C12M-NCERT-1-1.2-2a": 2,
+  "C12M-NCERT-1-1.2-2b": 2,
+  "C12M-NCERT-1-1.2-2c": 2,
+  "C12M-NCERT-1-1.2-2d": 2,
+  "C12M-NCERT-1-1.2-2e": 2,
+  "C12M-NCERT-1-1.2-3": 2,
+  "C12M-NCERT-1-1.2-4": 2,
+  "C12M-NCERT-1-1.2-5": 2,
+  "C12M-NCERT-1-1.2-6": 2,
+  "C12M-NCERT-1-1.2-7a": 2,
+  "C12M-NCERT-1-1.2-7b": 2,
+  "C12M-NCERT-1-1.2-8": 4,
+  "C12M-NCERT-1-1.2-9": 3,
+  "C12M-NCERT-1-1.2-10": 5,
+  "C12M-NCERT-1-1.2-11": 1,
+  "C12M-NCERT-1-1.2-12": 1,
+  "C12M-NCERT-1-M-1": 10,
+  "C12M-NCERT-1-M-2": 2,
+  "C12M-NCERT-1-M-3": 5,
+  "C12M-NCERT-1-M-4": 5,
+  "C12M-NCERT-1-M-5": 5,
+  "C12M-NCERT-1-M-6": 2,
+  "C12M-NCERT-1-M-7": 1,
+};
+
+export const SOLVE_MINUTES_OVERRIDES: Readonly<Record<string, string>> = {};
