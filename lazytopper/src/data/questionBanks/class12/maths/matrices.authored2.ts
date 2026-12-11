@@ -323,7 +323,7 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "If A and B are symmetric matrices of the same order, then AB − BA is",
+    "questionText": "If P and Q are symmetric matrices of the same order such that PQ = −QP, then PQ is",
     "options": [
       "a symmetric matrix",
       "a skew-symmetric matrix",
@@ -332,7 +332,7 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "a skew-symmetric matrix",
     "solutionSteps": [
-      "[1 mark] (AB − BA)′ = B′A′ − A′B′ = BA − AB = −(AB − BA), using A′ = A and B′ = B. So AB − BA is skew-symmetric (it need not be zero). Correct option: (B)."
+      "[1 mark] (PQ)′ = Q′P′ = QP = −PQ, using P′ = P, Q′ = Q and QP = −PQ. So PQ is skew-symmetric (it need not be zero). Correct option: (B)."
     ],
     "finalAnswer": "(B) a skew-symmetric matrix",
     "isCompetencyBased": false,
@@ -468,18 +468,18 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "If A is a square matrix such that A² − 3A + I = O, then A⁻¹ is equal to",
+    "questionText": "If A is a square matrix such that A² − 4A − 5I = O, then A⁻¹ is equal to",
     "options": [
-      "3I − A",
-      "A − 3I",
-      "3A − I",
-      "I − 3A"
+      "(4I − A)/5",
+      "(A − 4I)/5",
+      "(A + 4I)/5",
+      "5(A − 4I)"
     ],
-    "answer": "3I − A",
+    "answer": "(A − 4I)/5",
     "solutionSteps": [
-      "[1 mark] Multiplying A² − 3A + I = O by A⁻¹ gives A − 3I + A⁻¹ = O, so A⁻¹ = 3I − A. Correct option: (A)."
+      "[1 mark] Multiplying A² − 4A − 5I = O by A⁻¹ gives A − 4I − 5A⁻¹ = O, so A⁻¹ = (A − 4I)/5. (A⁻¹ exists because A(A − 4I) = 5I.) Correct option: (B)."
     ],
-    "finalAnswer": "(A) 3I − A",
+    "finalAnswer": "(B) (A − 4I)/5",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -526,18 +526,18 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "If A is a square matrix such that A³ = I, then A⁻¹ is equal to",
+    "questionText": "If A is an invertible square matrix such that A² = 2A, then A is equal to",
     "options": [
-      "A",
-      "A²",
       "I",
-      "A³"
+      "2I",
+      "O",
+      "A⁻¹"
     ],
-    "answer": "A²",
+    "answer": "2I",
     "solutionSteps": [
-      "[1 mark] A · A² = A² · A = A³ = I, so A⁻¹ = A². Correct option: (B)."
+      "[1 mark] Multiplying A² = 2A by A⁻¹ gives A = 2I. Correct option: (B)."
     ],
-    "finalAnswer": "(B) A²",
+    "finalAnswer": "(B) 2I",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",

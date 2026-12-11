@@ -133,17 +133,17 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "If A = \\(\\begin{bmatrix} 3 & -4 \\\\ 1 & -1 \\end{bmatrix}\\), then A¹⁰ is equal to",
+    "questionText": "If A = \\(\\begin{bmatrix} -1 & 2 \\\\ -2 & 3 \\end{bmatrix}\\), then A¹⁰ is equal to",
     "options": [
-      "\\(\\begin{bmatrix} 21 & -40 \\\\ 10 & 19 \\end{bmatrix}\\)",
-      "\\(\\begin{bmatrix} 3^{10} & (-4)^{10} \\\\ 1 & (-1)^{10} \\end{bmatrix}\\)",
-      "\\(\\begin{bmatrix} 21 & -40 \\\\ 10 & -19 \\end{bmatrix}\\)",
-      "\\(\\begin{bmatrix} 19 & -40 \\\\ 10 & -21 \\end{bmatrix}\\)"
+      "\\(\\begin{bmatrix} 21 & -20 \\\\ 20 & -19 \\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix} -19 & 20 \\\\ -20 & 21 \\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix} (-1)^{10} & 2^{10} \\\\ (-2)^{10} & 3^{10} \\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix} -19 & 20 \\\\ 20 & 21 \\end{bmatrix}\\)"
     ],
-    "answer": "\\(\\begin{bmatrix} 21 & -40 \\\\ 10 & -19 \\end{bmatrix}\\)",
-    "finalAnswer": "(c) \\(\\begin{bmatrix} 21 & -40 \\\\ 10 & -19 \\end{bmatrix}\\)",
+    "answer": "\\(\\begin{bmatrix} -19 & 20 \\\\ -20 & 21 \\end{bmatrix}\\)",
+    "finalAnswer": "(B) \\(\\begin{bmatrix} -19 & 20 \\\\ -20 & 21 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] A² = \\(\\begin{bmatrix} 5 & -8 \\\\ 2 & -3 \\end{bmatrix}\\) and A³ = \\(\\begin{bmatrix} 7 & -12 \\\\ 3 & -5 \\end{bmatrix}\\), so Aⁿ = \\(\\begin{bmatrix} 1 + 2n & -4n \\\\ n & 1 - 2n \\end{bmatrix}\\) (proved by induction). For n = 10 this gives \\(\\begin{bmatrix} 21 & -40 \\\\ 10 & -19 \\end{bmatrix}\\). Correct option: (c)."
+      "[1 mark] Write A = I + N with N = \\(\\begin{bmatrix} -2 & 2 \\\\ -2 & 2 \\end{bmatrix}\\). Then N² = O, and since I and N commute, Aⁿ = I + nN = \\(\\begin{bmatrix} 1 - 2n & 2n \\\\ -2n & 1 + 2n \\end{bmatrix}\\). For n = 10 this gives \\(\\begin{bmatrix} -19 & 20 \\\\ -20 & 21 \\end{bmatrix}\\). Correct option: (B)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -393,14 +393,14 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "If A = \\(\\begin{bmatrix} 3 & -4 \\\\ 1 & -1 \\end{bmatrix}\\), prove by the principle of mathematical induction that Aⁿ = \\(\\begin{bmatrix} 1 + 2n & -4n \\\\ n & 1 - 2n \\end{bmatrix}\\) for every n ∈ N.",
-    "answer": "Proved by induction",
+    "questionText": "If A = \\(\\begin{bmatrix} 2 & 1 \\\\ -1 & 0 \\end{bmatrix}\\), show that A² = 2A − I. Hence express A³ and A⁴ in the form pA + qI, and find A⁴.",
+    "answer": "A³ = 3A − 2I, A⁴ = 4A − 3I = \\(\\begin{bmatrix} 5 & 4 \\\\ -4 & -3 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] For n = 1: \\(\\begin{bmatrix} 1 + 2 & -4 \\\\ 1 & 1 - 2 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 3 & -4 \\\\ 1 & -1 \\end{bmatrix}\\) = A, so the result holds.",
-      "[1 mark] Assume \\(A^{k}\\) = \\(\\begin{bmatrix} 1 + 2k & -4k \\\\ k & 1 - 2k \\end{bmatrix}\\) for some k ∈ N.",
-      "[1 mark] \\(A^{k+1}\\) = \\(A^{k}A\\) = \\(\\begin{bmatrix} 3(1 + 2k) - 4k & -4(1 + 2k) + 4k \\\\ 3k + 1 - 2k & -4k - 1 + 2k \\end{bmatrix}\\) = \\(\\begin{bmatrix} 1 + 2(k + 1) & -4(k + 1) \\\\ k + 1 & 1 - 2(k + 1) \\end{bmatrix}\\). So the result holds for k + 1 and hence for all n ∈ N."
+      "[1 mark] A² = \\(\\begin{bmatrix} 3 & 2 \\\\ -2 & -1 \\end{bmatrix}\\) and 2A − I = \\(\\begin{bmatrix} 3 & 2 \\\\ -2 & -1 \\end{bmatrix}\\), so A² = 2A − I.",
+      "[1 mark] A³ = A · A² = 2A² − A = 2(2A − I) − A = 3A − 2I, and A⁴ = A · A³ = 3A² − 2A = 3(2A − I) − 2A = 4A − 3I.",
+      "[1 mark] A⁴ = 4A − 3I = \\(4\\begin{bmatrix} 2 & 1 \\\\ -1 & 0 \\end{bmatrix} - 3\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 5 & 4 \\\\ -4 & -3 \\end{bmatrix}\\)."
     ],
-    "finalAnswer": "Proved by induction",
+    "finalAnswer": "A³ = 3A − 2I, A⁴ = 4A − 3I = \\(\\begin{bmatrix} 5 & 4 \\\\ -4 & -3 \\end{bmatrix}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-EXEMP-3-36",
@@ -418,14 +418,14 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "If A = \\(\\begin{bmatrix} 3 & 1 \\\\ 2 & 4 \\end{bmatrix}\\), show that A² − 7A + 10I = O. Hence find A⁻¹ and A³.",
-    "answer": "A⁻¹ = \\(\\begin{bmatrix} \\frac{2}{5} & -\\frac{1}{10} \\\\ -\\frac{1}{5} & \\frac{3}{10} \\end{bmatrix}\\); A³ = \\(\\begin{bmatrix} 47 & 39 \\\\ 78 & 86 \\end{bmatrix}\\)",
+    "questionText": "If A = \\(\\begin{bmatrix} 5 & 2 \\\\ 1 & 4 \\end{bmatrix}\\), show that A² − 9A + 18I = O. Hence find A⁻¹ and A³.",
+    "answer": "A⁻¹ = \\(\\frac{1}{18}\\begin{bmatrix} 4 & -2 \\\\ -1 & 5 \\end{bmatrix}\\); A³ = \\(\\begin{bmatrix} 153 & 126 \\\\ 63 & 90 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] A² = \\(\\begin{bmatrix} 11 & 7 \\\\ 14 & 18 \\end{bmatrix}\\); 7A = \\(\\begin{bmatrix} 21 & 7 \\\\ 14 & 28 \\end{bmatrix}\\); so A² − 7A + 10I = \\(\\begin{bmatrix} 11 - 21 + 10 & 0 \\\\ 0 & 18 - 28 + 10 \\end{bmatrix}\\) = O.",
-      "[1 mark] Multiplying A² − 7A + 10I = O by A⁻¹ (A is invertible since |A| = 10 ≠ 0): A − 7I + 10A⁻¹ = O, so A⁻¹ = (7I − A)/10 = \\(\\begin{bmatrix} \\frac{2}{5} & -\\frac{1}{10} \\\\ -\\frac{1}{5} & \\frac{3}{10} \\end{bmatrix}\\).",
-      "[1 mark] A³ = A·A² = A(7A − 10I) = 7A² − 10A = 7(7A − 10I) − 10A = 39A − 70I = \\(\\begin{bmatrix} 47 & 39 \\\\ 78 & 86 \\end{bmatrix}\\)."
+      "[1 mark] A² = \\(\\begin{bmatrix} 27 & 18 \\\\ 9 & 18 \\end{bmatrix}\\); 9A = \\(\\begin{bmatrix} 45 & 18 \\\\ 9 & 36 \\end{bmatrix}\\); so A² − 9A + 18I = \\(\\begin{bmatrix} 27 - 45 + 18 & 0 \\\\ 0 & 18 - 36 + 18 \\end{bmatrix}\\) = O.",
+      "[1 mark] |A| = 18 ≠ 0, so A⁻¹ exists. Multiplying A² − 9A + 18I = O by A⁻¹: A − 9I + 18A⁻¹ = O, so A⁻¹ = (9I − A)/18 = \\(\\frac{1}{18}\\begin{bmatrix} 4 & -2 \\\\ -1 & 5 \\end{bmatrix}\\).",
+      "[1 mark] A³ = A · A² = A(9A − 18I) = 9A² − 18A = 9(9A − 18I) − 18A = 63A − 162I = \\(\\begin{bmatrix} 153 & 126 \\\\ 63 & 90 \\end{bmatrix}\\)."
     ],
-    "finalAnswer": "A⁻¹ = \\(\\begin{bmatrix} \\frac{2}{5} & -\\frac{1}{10} \\\\ -\\frac{1}{5} & \\frac{3}{10} \\end{bmatrix}\\); A³ = \\(\\begin{bmatrix} 47 & 39 \\\\ 78 & 86 \\end{bmatrix}\\)",
+    "finalAnswer": "A⁻¹ = \\(\\frac{1}{18}\\begin{bmatrix} 4 & -2 \\\\ -1 & 5 \\end{bmatrix}\\); A³ = \\(\\begin{bmatrix} 153 & 126 \\\\ 63 & 90 \\end{bmatrix}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-EXEMP-3-40",

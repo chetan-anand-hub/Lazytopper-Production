@@ -163,18 +163,18 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED: CanonicalQuestion[]
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The function f(x) = x/log x, x > 1, is strictly decreasing in the interval",
+    "questionText": "The function f(x) = (log x)²/x, x > 0, is strictly increasing in the interval",
     "options": [
-      "(1, e)",
-      "(e, ∞)",
-      "(1, ∞)",
-      "(0, e)"
+      "(0, 1)",
+      "(1, e²)",
+      "(e², ∞)",
+      "(1, e)"
     ],
-    "answer": "(1, e)",
+    "answer": "(1, e²)",
     "solutionSteps": [
-      "[1 mark] f′(x) = (log x − 1)/(log x)². The denominator is positive for x > 1, so f′ < 0 exactly when log x < 1, i.e. 1 < x < e. Correct option: (A)."
+      "[1 mark] f′(x) = [2 log x − (log x)²]/x² = log x (2 − log x)/x². For x > 0 the sign is that of log x (2 − log x), which is positive exactly when 0 < log x < 2, i.e. 1 < x < e². Correct option: (B)."
     ],
-    "finalAnswer": "(A) (1, e)",
+    "finalAnswer": "(B) (1, e²)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -519,14 +519,15 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED: CanonicalQuestion[]
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Find the maximum value of f(x) = sin x (1 + cos x) on [0, π].",
-    "answer": "3√3/4",
+    "questionText": "Find the maximum value of f(x) = sin x cos²x on [0, π/2].",
+    "answer": "2√3/9",
     "solutionSteps": [
-      "[1 mark] f′(x) = cos x + cos²x − sin²x = 2cos²x + cos x − 1 = (2cos x − 1)(cos x + 1). In (0, π), f′ = 0 gives cos x = 1/2, x = π/3.",
-      "[1 mark] f″(x) = −sin x − 2 sin 2x; at x = π/3, f″ = −√3/2 − √3 < 0, so x = π/3 is a local maximum.",
-      "[1 mark] f(π/3) = (√3/2)(3/2) = 3√3/4. Since f(0) = f(π) = 0, this is the maximum value."
+      "[1 mark] f′(x) = cos³x − 2 sin²x cos x = cos x (cos²x − 2 sin²x). In (0, π/2), f′ = 0 gives tan²x = 1/2, i.e. sin x = 1/√3, cos x = √(2/3).",
+      "[1 mark] f′ > 0 for tan x < 1/√2 and f′ < 0 for tan x > 1/√2, so f has a local maximum at this point (first derivative test).",
+      "[0.5 mark] f = (1/√3)(2/3) = 2/(3√3) = 2√3/9.",
+      "[0.5 mark] Since f(0) = f(π/2) = 0, the maximum value on [0, π/2] is 2√3/9."
     ],
-    "finalAnswer": "3√3/4",
+    "finalAnswer": "2√3/9",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",

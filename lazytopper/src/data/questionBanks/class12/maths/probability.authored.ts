@@ -44,18 +44,18 @@ export const C12_MATHS_PROBABILITY_AUTHORED: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "If P(A) = 1/2, P(B) = 1/3 and P(A ∩ B) = 1/6, then P(A′ | B′) equals",
+    "questionText": "If P(A) = 0.6, P(B) = 0.5 and P(A ∪ B) = 0.8, then P(A′ | B′) equals",
     "options": [
-      "1/3",
-      "2/3",
-      "1/2",
-      "3/4"
+      "0.2",
+      "0.6",
+      "0.4",
+      "0.5"
     ],
-    "answer": "1/2",
+    "answer": "0.4",
     "solutionSteps": [
-      "[1 mark] P(A ∩ B) = P(A)P(B), so A and B are independent and so are A′ and B′. P(A′ ∩ B′) = 1 − P(A ∪ B) = 1 − (1/2 + 1/3 − 1/6) = 1/3, and P(B′) = 2/3, so P(A′ | B′) = (1/3)/(2/3) = 1/2. Correct option: (c)."
+      "[1 mark] P(A′ ∩ B′) = 1 − P(A ∪ B) = 0.2 and P(B′) = 0.5, so P(A′ | B′) = 0.2/0.5 = 0.4. (Check: P(A ∩ B) = 0.6 + 0.5 − 0.8 = 0.3 = P(A)P(B), so A′ and B′ are independent and P(A′ | B′) = P(A′) = 0.4.) Correct option: (C)."
     ],
-    "finalAnswer": "(c) 1/2",
+    "finalAnswer": "(C) 0.4",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2019-65-2-3-11",
@@ -391,14 +391,14 @@ export const C12_MATHS_PROBABILITY_AUTHORED: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Three machines M₁, M₂, M₃ produce 50%, 30% and 20% of the bolts in a factory, and 2%, 3% and 4% of their output is defective respectively. A bolt is picked at random and found to be defective. Find the probability that it was produced by M₁.",
-    "answer": "10/27",
+    "questionText": "In a school, 40% of the students come by school bus, 35% by metro and 25% by bicycle. The probabilities that a student arrives late are 0.05 by bus, 0.02 by metro and 0.08 by bicycle. A student is chosen at random and is found to have arrived late. Find the probability that the student came by bicycle.",
+    "answer": "20/47",
     "solutionSteps": [
-      "[1 mark] P(M₁) = 0.5, P(M₂) = 0.3, P(M₃) = 0.2; P(D | M₁) = 0.02, P(D | M₂) = 0.03, P(D | M₃) = 0.04.",
-      "[1 mark] P(D) = 0.5(0.02) + 0.3(0.03) + 0.2(0.04) = 0.010 + 0.009 + 0.008 = 0.027.",
-      "[1 mark] P(M₁ | D) = 0.010/0.027 = 10/27."
+      "[1 mark] P(E₁) = 0.40, P(E₂) = 0.35, P(E₃) = 0.25 for bus, metro, bicycle; P(L | E₁) = 0.05, P(L | E₂) = 0.02, P(L | E₃) = 0.08.",
+      "[1 mark] P(L) = 0.40(0.05) + 0.35(0.02) + 0.25(0.08) = 0.020 + 0.007 + 0.020 = 0.047.",
+      "[1 mark] By Bayes' theorem, P(E₃ | L) = 0.020/0.047 = 20/47."
     ],
-    "finalAnswer": "10/27",
+    "finalAnswer": "20/47",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-65-S-1-31",
@@ -441,14 +441,14 @@ export const C12_MATHS_PROBABILITY_AUTHORED: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "One card is lost from a pack of 52 cards. From the remaining 51 cards two cards are drawn at random without replacement and both turn out to be kings. Find the probability that the lost card was a king.",
-    "answer": "1/25",
+    "questionText": "A box has 6 red and 4 blue tokens. One token falls out unseen and is lost. From the remaining 9 tokens, two are drawn at random without replacement and both are red. Find the probability that the lost token was red.",
+    "answer": "1/2",
     "solutionSteps": [
-      "[1 mark] P(lost card is a king) = 4/52 = 1/13; P(not a king) = 12/13. If the lost card is a king, 3 kings remain: P(2 kings) = C(3,2)/C(51,2) = 3/1275. If not, 4 kings remain: P(2 kings) = C(4,2)/C(51,2) = 6/1275.",
-      "[1 mark] P(2 kings) = (1/13)(3/1275) + (12/13)(6/1275) = (3 + 72)/(13 × 1275).",
-      "[1 mark] By Bayes' theorem P(lost card a king | 2 kings drawn) = 3/(3 + 72) = 1/25."
+      "[1 mark] P(lost token red) = 6/10, P(lost token blue) = 4/10. If the lost token is red, 5 red remain: P(2 red) = C(5, 2)/C(9, 2) = 10/36. If it is blue, 6 red remain: P(2 red) = C(6, 2)/C(9, 2) = 15/36.",
+      "[1 mark] P(2 red) = (6/10)(10/36) + (4/10)(15/36) = (60 + 60)/360 = 1/3.",
+      "[1 mark] By Bayes' theorem, P(lost token red | 2 red) = (60/360)/(1/3) = 1/2."
     ],
-    "finalAnswer": "1/25",
+    "finalAnswer": "1/2",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2019-65-5-2-28",
@@ -466,14 +466,14 @@ export const C12_MATHS_PROBABILITY_AUTHORED: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Three marksmen A, B and C fire at a target independently, with probabilities of hitting 1/2, 1/3 and 1/4 respectively. Each fires once, and the target is found to have been hit by exactly one bullet. Find the probability that it was A's bullet.",
-    "answer": "6/11",
+    "questionText": "Three archers A, B and C shoot at a target independently, with probabilities of hitting 2/5, 1/2 and 3/4 respectively. Each shoots once, and the target is found to have been hit by exactly one arrow. Find the probability that it was A's arrow.",
+    "answer": "1/7",
     "solutionSteps": [
-      "[1 mark] P(A only) = (1/2)(2/3)(3/4) = 1/4; P(B only) = (1/2)(1/3)(3/4) = 1/8; P(C only) = (1/2)(2/3)(1/4) = 1/12.",
-      "[1 mark] P(exactly one hit) = 1/4 + 1/8 + 1/12 = 11/24.",
-      "[1 mark] P(A hit | exactly one hit) = (1/4)/(11/24) = 6/11."
+      "[1 mark] P(only A) = (2/5)(1/2)(1/4) = 1/20; P(only B) = (3/5)(1/2)(1/4) = 3/40; P(only C) = (3/5)(1/2)(3/4) = 9/40.",
+      "[1 mark] P(exactly one hit) = 2/40 + 3/40 + 9/40 = 14/40 = 7/20.",
+      "[1 mark] P(A hit | exactly one hit) = (1/20)/(7/20) = 1/7."
     ],
-    "finalAnswer": "6/11",
+    "finalAnswer": "1/7",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-104",

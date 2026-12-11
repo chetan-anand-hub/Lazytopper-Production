@@ -273,13 +273,13 @@ export const C12_MATHS_AUTHORED_INVERSE_TRIG: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Find the domain of the function f(x) = cos⁻¹(x² − 2x).",
-    "answer": "[1 − √2, 1 + √2]",
+    "questionText": "Find the domain of the function f(x) = sin⁻¹((x² + 1)/(2x)).",
+    "answer": "{−1, 1}",
     "solutionSteps": [
-      "[1 mark] cos⁻¹ requires −1 ≤ x² − 2x ≤ 1. The left inequality x² − 2x + 1 ≥ 0 is (x − 1)² ≥ 0, true for all x.",
-      "[1 mark] The right inequality x² − 2x − 1 ≤ 0 gives 1 − √2 ≤ x ≤ 1 + √2. Domain = [1 − √2, 1 + √2]."
+      "[1 mark] We need x ≠ 0 and −1 ≤ (x² + 1)/(2x) ≤ 1, i.e. (x² + 1)/(2|x|) ≤ 1, i.e. x² − 2|x| + 1 ≤ 0.",
+      "[1 mark] This is (|x| − 1)² ≤ 0, which holds only for |x| = 1. Domain = {−1, 1}."
     ],
-    "finalAnswer": "[1 − √2, 1 + √2]",
+    "finalAnswer": "{−1, 1}",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-21b",

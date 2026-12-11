@@ -44,18 +44,18 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Consider the LPP: minimise Z = x − y subject to x + 2y ≥ 8, 3x + y ≥ 9, x ≥ 0, y ≥ 0. Then the minimum value of Z is",
+    "questionText": "Consider the LPP: minimise Z = x − y subject to 4x + y ≥ 8, x + 2y ≥ 9, x ≥ 0, y ≥ 0. Then the minimum value of Z is",
     "options": [
-      "−9",
-      "−1",
+      "−8",
+      "−3",
       "does not exist",
-      "8"
+      "9"
     ],
     "answer": "does not exist",
     "solutionSteps": [
-      "[1 mark] The corner points are (0, 9), (2, 3) and (8, 0) with Z = −9, −1 and 8, so −9 looks like the minimum. But the region is unbounded and the points (0, y) with y ≥ 9 are feasible, where Z = −y → −∞. The open half-plane x − y < −9 therefore meets the feasible region, so no minimum exists. Correct option: (c)."
+      "[1 mark] The corner points are (0, 8), (1, 4) and (9, 0) with Z = −8, −3 and 9, so −8 looks like the minimum. But the region is unbounded and the points (0, y) with y ≥ 8 are feasible, where Z = −y → −∞. The open half-plane x − y < −8 therefore meets the feasible region, so no minimum exists. Correct option: (C)."
     ],
-    "finalAnswer": "(c) does not exist",
+    "finalAnswer": "(C) does not exist",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2024-25V-11",
@@ -416,14 +416,15 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Minimise Z = 4x + 5y subject to 2x + y ≥ 8, x + 2y ≥ 10, x ≥ 0, y ≥ 0.",
-    "answer": "Minimum Z = 28 at (2, 4)",
+    "questionText": "Minimise Z = 2x + 5y subject to 3x + 2y ≥ 12, x + 3y ≥ 11, x ≥ 0, y ≥ 0.",
+    "answer": "Minimum Z = 19 at (2, 3)",
     "solutionSteps": [
-      "[1 mark] Corner points of the unbounded region: (0, 8), (2, 4) [2x + y = 8 and x + 2y = 10] and (10, 0).",
-      "[1 mark] Z = 40, 28 and 40 respectively, so the smallest corner value is 28 at (2, 4).",
-      "[1 mark] The region is unbounded, so test 4x + 5y < 28: but 4x + 5y = (2x + y) + 2(x + 2y) ≥ 8 + 20 = 28 on the region, so the open half-plane has no common point. Hence the minimum is 28 at (2, 4)."
+      "[1 mark] Corner points of the unbounded region: (0, 6), (2, 3) [3x + 2y = 12 and x + 3y = 11] and (11, 0).",
+      "[1 mark] Z = 30, 19 and 22 respectively, so the smallest corner value is 19 at (2, 3).",
+      "[0.5 mark] The region is unbounded, so test the open half-plane 2x + 5y < 19.",
+      "[0.5 mark] On the region 2x + 5y = (1/7)(3x + 2y) + (11/7)(x + 3y) ≥ 12/7 + 121/7 = 19, so the half-plane has no common point. Hence the minimum is 19 at (2, 3)."
     ],
-    "finalAnswer": "Minimum Z = 28 at (2, 4)",
+    "finalAnswer": "Minimum Z = 19 at (2, 3)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2020-65-3-1-31",

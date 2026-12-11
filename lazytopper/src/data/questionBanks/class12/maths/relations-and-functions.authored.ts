@@ -104,17 +104,17 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The function f : R → B defined by f(x) = x² − 4x + 7 is onto if and only if B equals",
+    "questionText": "The function f : R → B defined by f(x) = 2 − 4x − x² is onto if and only if B equals",
     "options": [
-      "[7, ∞)",
-      "[−3, ∞)",
-      "[4, ∞)",
-      "[3, ∞)"
+      "(−∞, 2]",
+      "[6, ∞)",
+      "(−∞, −2]",
+      "(−∞, 6]"
     ],
-    "answer": "[3, ∞)",
-    "finalAnswer": "(d) [3, ∞)",
+    "answer": "(−∞, 6]",
+    "finalAnswer": "(D) (−∞, 6]",
     "solutionSteps": [
-      "[1 mark] f(x) = (x − 2)² + 3 has least value 3 at x = 2 and increases without bound, so its range is [3, ∞); the function is onto exactly when B = [3, ∞). Correct option: (d)."
+      "[1 mark] f(x) = 6 − (x + 2)² has greatest value 6 at x = −2 and decreases without bound, so its range is (−∞, 6]; f is onto exactly when B = (−∞, 6]. Correct option: (D)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -162,17 +162,17 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "A relation R on Z is defined by a R b if and only if a² − b² is divisible by 3. Then R is an equivalence relation with exactly how many distinct equivalence classes?",
+    "questionText": "A relation R on Z is defined by a R b if and only if a³ − b³ is divisible by 7. Then R is an equivalence relation with exactly how many distinct equivalence classes?",
     "options": [
-      "4",
+      "7",
       "3",
-      "1",
-      "2"
+      "2",
+      "1"
     ],
-    "answer": "2",
-    "finalAnswer": "(d) 2",
+    "answer": "3",
+    "finalAnswer": "(B) 3",
     "solutionSteps": [
-      "[1 mark] a R b means a² ≡ b² (mod 3). Squares leave remainder 0 (a divisible by 3) or 1 (a not divisible by 3), so there are exactly 2 classes: multiples of 3 and non-multiples of 3. Correct option: (d)."
+      "[1 mark] a R b means a³ and b³ leave the same remainder on division by 7, so R is an equivalence relation. The cubes of 0, 1, 2, …, 6 leave remainders 0, 1, 1, 6, 1, 6, 6, so only the three remainders 0, 1 and 6 occur: exactly 3 classes. Correct option: (B)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -468,12 +468,12 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Show that f : [1, ∞) → (0, 1] defined by f(x) = 2x/(1 + x²) is one-one and onto.",
+    "questionText": "Show that f : [0, ∞) → [0, 1) defined by f(x) = x²/(1 + x²) is one-one and onto.",
     "answer": "f is one-one and onto",
     "solutionSteps": [
-      "[1 mark] One-one: f(a) = f(b) gives 2a(1 + b²) = 2b(1 + a²), i.e. (a − b)(1 − ab) = 0.",
-      "[1 mark] Since a, b ≥ 1, ab ≥ 1 with equality only for a = b = 1, so 1 − ab ≠ 0 unless a = b = 1. Hence a = b.",
-      "[1 mark] Onto: for y ∈ (0, 1] solve yx² − 2x + y = 0 to get x = (1 + √(1 − y²))/y. Since 1 + √(1 − y²) ≥ 1 ≥ y, x ≥ 1, and f(x) = y."
+      "[1 mark] One-one: f(a) = f(b) gives a²(1 + b²) = b²(1 + a²), i.e. a² = b².",
+      "[1 mark] Since a, b ≥ 0, a² = b² gives a = b. So f is one-one.",
+      "[1 mark] Onto: for y ∈ [0, 1), solve y = x²/(1 + x²) to get x = √(y/(1 − y)), which is real and ≥ 0 because 1 − y > 0; and f(x) = y. So f is onto [0, 1)."
     ],
     "finalAnswer": "f is one-one and onto",
     "isCompetencyBased": false,

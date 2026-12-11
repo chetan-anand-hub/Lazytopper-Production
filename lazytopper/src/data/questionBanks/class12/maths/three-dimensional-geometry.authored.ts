@@ -189,18 +189,18 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The lines \\(\\frac{x - 1}{2} = \\frac{y - 2}{3} = \\frac{z - 3}{4}\\) and \\(\\frac{x - 2}{3} = \\frac{y - 3}{4} = \\frac{z - 5}{5}\\) are skew. Reason (R) : The shortest distance between two non-parallel lines is non-zero if and only if the lines do not intersect.",
+    "questionText": "Assertion (A) : The lines \\(\\frac{x - 1}{2} = \\frac{y + 1}{3} = \\frac{z}{1}\\) and \\(\\frac{x - 3}{1} = \\frac{y - 2}{-1} = \\frac{z - 1}{2}\\) intersect. Reason (R) : Two lines in space that are not parallel either intersect or are skew.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] The lines are not parallel. (a₂ − a₁) = (1, 1, 2) and d₁ × d₂ = (3·5 − 4·4, 4·3 − 2·5, 2·4 − 3·3) = (−1, 2, −1), so (a₂ − a₁) · (d₁ × d₂) = −1 + 2 − 2 = −1 ≠ 0: the shortest distance is 1/√6 ≠ 0, so the lines do not meet and are skew. A is true, R is true and R explains A. Correct option: (a)."
+      "[1 mark] A general point of the first line is (1 + 2s, −1 + 3s, s) and of the second (3 + t, 2 − t, 1 + 2t). From the x and y coordinates, 2s − t = 2 and 3s + t = 3, so s = 1, t = 0; the z coordinates then agree (1 = 1), so the lines meet at (3, 2, 1) and A is true. R is true, but it only lists the two possibilities and does not show which one holds here, so R does not explain A. Correct option: (B)."
     ],
-    "finalAnswer": "(a) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": true,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2025-29a",
@@ -541,14 +541,14 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Show that the line through A(0, −1, −1) and B(4, 5, 1) intersects the line through C(3, 9, 4) and D(−4, 4, 4), and find the point of intersection.",
-    "answer": "Intersect at (10, 14, 4)",
+    "questionText": "Show that the line through A(1, 0, 3) and B(4, 6, 0) intersects the line through C(5, 2, 5) and D(1, 6, −3), and find the point of intersection.",
+    "answer": "Intersect at (3, 4, 1)",
     "solutionSteps": [
-      "[1 mark] AB: (4s, −1 + 6s, −1 + 2s); CD: (3 − 7t, 9 − 5t, 4) (since \\(\\overrightarrow{CD}\\) = (−7, −5, 0)).",
-      "[1 mark] z-coordinates: −1 + 2s = 4 gives s = 5/2. Then x: 4s = 10 = 3 − 7t gives t = −1.",
-      "[1 mark] Check y: −1 + 6(5/2) = 14 = 9 − 5(−1) ✓, so the lines meet at (10, 14, 4)."
+      "[1 mark] AB has direction (3, 6, −3) ~ (1, 2, −1), so a general point is (1 + s, 2s, 3 − s); CD has direction (−4, 4, −8) ~ (1, −1, 2), so a general point is (5 + t, 2 − t, 5 + 2t).",
+      "[1 mark] Equating x and y: 1 + s = 5 + t and 2s = 2 − t give s = 2, t = −2.",
+      "[1 mark] Check z: 3 − 2 = 1 and 5 + 2(−2) = 1 ✓, so the lines intersect at (3, 4, 1)."
     ],
-    "finalAnswer": "Intersect at (10, 14, 4)",
+    "finalAnswer": "Intersect at (3, 4, 1)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-23b",

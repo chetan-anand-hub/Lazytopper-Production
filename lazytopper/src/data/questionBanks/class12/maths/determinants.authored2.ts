@@ -843,18 +843,18 @@ export const C12_MATHS_DETERMINANTS_AUTHORED2: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "If A is a square matrix of order 3 with |A| = −4, then |A(adj A)| is equal to",
+    "questionText": "If A is an invertible square matrix of order 3 such that |adj A| = 16|A|, then |A| is equal to",
     "options": [
+      "4",
+      "±4",
       "16",
-      "−64",
-      "64",
-      "−16"
+      "256"
     ],
-    "answer": "−64",
+    "answer": "16",
     "solutionSteps": [
-      "[1 mark] A(adj A) = |A| I = −4I, a 3 × 3 matrix, so |A(adj A)| = (−4)³ = −64. Correct option: (B)."
+      "[1 mark] For order 3, |adj A| = |A|². So |A|² = 16|A|, and since |A| ≠ 0 (A is invertible), |A| = 16. Correct option: (C)."
     ],
-    "finalAnswer": "(B) −64",
+    "finalAnswer": "(C) 16",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",

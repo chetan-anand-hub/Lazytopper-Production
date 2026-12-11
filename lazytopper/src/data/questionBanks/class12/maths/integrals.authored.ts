@@ -47,18 +47,18 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "\\(\\int_{\\pi /6}^{\\pi /3} \\frac{dx}{1 + \\sqrt{\\cot x}}\\) equals",
+    "questionText": "\\(\\int_{-\\pi /3}^{\\pi /3} \\frac{dx}{1 + 2^{\\tan x}}\\) equals",
     "options": [
       "π/6",
-      "π/12",
-      "π/24",
-      "π/4"
+      "π/3",
+      "2π/3",
+      "0"
     ],
-    "answer": "π/12",
+    "answer": "π/3",
     "solutionSteps": [
-      "[1 mark] I = ∫ √(sin x) dx/(√(sin x) + √(cos x)). Replacing x by π/6 + π/3 − x = π/2 − x gives I = ∫ √(cos x) dx/(√(cos x) + √(sin x)). Adding, 2I = ∫ dx = π/3 − π/6 = π/6, so I = π/12. Correct option: (B)."
+      "[1 mark] Let I be the integral and f(x) = 1/(1 + \\(2^{\\tan x}\\)). Replacing x by −x (the limits are symmetric) gives f(−x) = \\(2^{\\tan x}\\)/(1 + \\(2^{\\tan x}\\)), so f(x) + f(−x) = 1. Hence 2I = \\(\\int_{-\\pi /3}^{\\pi /3} 1\\,dx\\) = 2π/3 and I = π/3. Correct option: (B)."
     ],
-    "finalAnswer": "(B) π/12",
+    "finalAnswer": "(B) π/3",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -134,18 +134,18 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "∫ dx/(sin x cos³x) on (0, π/2) equals",
+    "questionText": "∫ sec²x/(tan²x + 4 tan x + 3) dx on (0, π/2) equals",
     "options": [
-      "log|tan x| + (1/2)tan²x + C",
-      "log|tan x| − (1/2)tan²x + C",
-      "log|sin x| + tan²x + C",
-      "log|tan x| + (1/2)cot²x + C"
+      "(1/2) log((tan x + 3)/(tan x + 1)) + C",
+      "log((tan x + 1)/(tan x + 3)) + C",
+      "(1/2) log((tan x + 1)/(tan x + 3)) + C",
+      "(1/2) log((tan x + 1)(tan x + 3)) + C"
     ],
-    "answer": "log|tan x| + (1/2)tan²x + C",
+    "answer": "(1/2) log((tan x + 1)/(tan x + 3)) + C",
     "solutionSteps": [
-      "[1 mark] Divide numerator and denominator by cos⁴x: the integral is ∫ sec⁴x dx/tan x = ∫ (1 + tan²x) sec²x dx/tan x. Put t = tan x: ∫ (1 + t²)/t dt = log|t| + t²/2 + C. Correct option: (A)."
+      "[1 mark] Put t = tan x, dt = sec²x dx: ∫ dt/((t + 1)(t + 3)) = (1/2)∫ [1/(t + 1) − 1/(t + 3)] dt = (1/2) log((t + 1)/(t + 3)) + C, with t + 1 > 0 and t + 3 > 0 on (0, π/2). Correct option: (C)."
     ],
-    "finalAnswer": "(A) log|tan x| + (1/2)tan²x + C",
+    "finalAnswer": "(C) (1/2) log((tan x + 1)/(tan x + 3)) + C",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -163,18 +163,18 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The value of \\(\\int_{0}^{2\\pi} |\\sin x - \\cos x|\\,dx\\) is",
+    "questionText": "The value of \\(\\int_{0}^{3\\pi /2} |\\sin x + \\cos x|\\,dx\\) is",
     "options": [
       "0",
-      "4",
-      "4√2",
-      "2√2"
+      "2√2",
+      "2 + 2√2",
+      "2"
     ],
-    "answer": "4√2",
+    "answer": "2 + 2√2",
     "solutionSteps": [
-      "[1 mark] sin x − cos x = √2 sin(x − π/4). |√2 sin u| has period π, and ∫ over a full period π of |sin u| is 2, so over [0, 2π] (two periods) the integral is √2 · 2 · 2 = 4√2. Correct option: (C)."
+      "[1 mark] sin x + cos x = √2 sin(x + π/4) is ≥ 0 on [0, 3π/4] and ≤ 0 on [3π/4, 3π/2]. With F(x) = sin x − cos x: \\(\\int_{0}^{3\\pi /4}\\) = F(3π/4) − F(0) = √2 + 1, and the second part is −(F(3π/2) − F(3π/4)) = 1 + √2. Total 2 + 2√2. (Without the modulus the integral is 0, which is not the answer.) Correct option: (C)."
     ],
-    "finalAnswer": "(C) 4√2",
+    "finalAnswer": "(C) 2 + 2√2",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -298,13 +298,13 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Find ∫ dx/(\\(e^{x}\\) + 1).",
-    "answer": "x − log(\\(e^{x}\\) + 1) + C",
+    "questionText": "Find ∫ \\(\\frac{e^{2x}}{e^{x} + 2}\\) dx.",
+    "answer": "\\(e^{x} - 2\\log (e^{x} + 2) + C\\)",
     "solutionSteps": [
-      "[1 mark] Write 1/(\\(e^{x}\\) + 1) = 1 − \\(e^{x}\\)/(\\(e^{x}\\) + 1).",
-      "[1 mark] ∫ 1 dx − ∫ \\(e^{x}\\)/(\\(e^{x}\\) + 1) dx = x − log(\\(e^{x}\\) + 1) + C (the second integral is of the form f′/f)."
+      "[1 mark] Put t = \\(e^{x}\\), dt = \\(e^{x}\\) dx: the integral becomes ∫ t/(t + 2) dt = ∫ [1 − 2/(t + 2)] dt.",
+      "[1 mark] = t − 2 log(t + 2) + C = \\(e^{x} - 2\\log (e^{x} + 2) + C\\)."
     ],
-    "finalAnswer": "x − log(\\(e^{x}\\) + 1) + C",
+    "finalAnswer": "\\(e^{x} - 2\\log (e^{x} + 2) + C\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -346,13 +346,14 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Evaluate \\(\\int_{1}^{3} \\sqrt{x}/(\\sqrt{x} + \\sqrt{4 - x})\\,dx\\).",
-    "answer": "1",
+    "questionText": "Evaluate \\(\\int_{2}^{6} \\frac{(8 - x)^{2}}{x^{2} + (8 - x)^{2}}\\,dx\\).",
+    "answer": "2",
     "solutionSteps": [
-      "[1 mark] Let I be the integral. Since 1 + 3 = 4, replace x by 4 − x: I = \\(\\int_{1}^{3} \\sqrt{4 - x}/(\\sqrt{4 - x} + \\sqrt{x})\\,dx\\).",
-      "[1 mark] Adding, 2I = \\(\\int_{1}^{3} 1\\,dx\\) = 2, so I = 1."
+      "[1 mark] Let I be the integral. Since 2 + 6 = 8, replace x by 8 − x: I = \\(\\int_{2}^{6} \\frac{x^{2}}{(8 - x)^{2} + x^{2}}\\,dx\\).",
+      "[0.5 mark] Adding the two forms: 2I = \\(\\int_{2}^{6} 1\\,dx\\) = 4.",
+      "[0.5 mark] I = 2."
     ],
-    "finalAnswer": "1",
+    "finalAnswer": "2",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -394,14 +395,15 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Find ∫ x² tan⁻¹x dx.",
-    "answer": "(x³/3) tan⁻¹x − x²/6 + (1/6) log(1 + x²) + C",
+    "questionText": "Find ∫ x tan²x dx, 0 < x < π/2.",
+    "answer": "x tan x − log sec x − x²/2 + C",
     "solutionSteps": [
-      "[1 mark] By parts with u = tan⁻¹x, v = x²: ∫ x² tan⁻¹x dx = (x³/3) tan⁻¹x − (1/3)∫ x³/(1 + x²) dx.",
-      "[1 mark] x³/(1 + x²) = x − x/(1 + x²), so ∫ = x²/2 − (1/2) log(1 + x²).",
-      "[1 mark] Result: (x³/3) tan⁻¹x − (1/3)[x²/2 − (1/2) log(1 + x²)] + C = (x³/3) tan⁻¹x − x²/6 + (1/6) log(1 + x²) + C."
+      "[0.5 mark] tan²x = sec²x − 1, so ∫ x tan²x dx = ∫ x sec²x dx − ∫ x dx.",
+      "[1 mark] By parts with u = x, dv = sec²x dx: ∫ x sec²x dx = x tan x − ∫ tan x dx.",
+      "[1 mark] ∫ tan x dx = log sec x (sec x > 0 on (0, π/2)), so ∫ x sec²x dx = x tan x − log sec x.",
+      "[0.5 mark] ∫ x tan²x dx = x tan x − log sec x − x²/2 + C."
     ],
-    "finalAnswer": "(x³/3) tan⁻¹x − x²/6 + (1/6) log(1 + x²) + C",
+    "finalAnswer": "x tan x − log sec x − x²/2 + C",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -596,16 +598,16 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Evaluate \\(\\int_{0}^{\\pi /2} x \\sin x \\cos x/(\\sin ^{4}x + \\cos ^{4}x)\\,dx\\).",
-    "answer": "π²/16",
+    "questionText": "Evaluate \\(\\int_{0}^{\\pi} \\frac{x}{1 + \\sin ^{2}x}\\,dx\\).",
+    "answer": "π²/(2√2)",
     "solutionSteps": [
-      "[1 mark] Let I be the integral. Replace x by π/2 − x (sin x cos x and sin⁴x + cos⁴x are unchanged): I = ∫ (π/2 − x) sin x cos x/(sin⁴x + cos⁴x) dx.",
-      "[1 mark] Adding: 2I = (π/2) \\(\\int_{0}^{\\pi /2} \\sin x \\cos x/(\\sin ^{4}x + \\cos ^{4}x)\\,dx\\).",
-      "[1 mark] Divide numerator and denominator by cos⁴x and put u = tan²x, du = 2 tan x sec²x dx: ∫ sin x cos x/(sin⁴x + cos⁴x) dx = (1/2)∫ du/(1 + u²).",
-      "[1 mark] Limits x = 0, π/2 give u = 0, ∞: (1/2)[tan⁻¹u] = (1/2)(π/2) = π/4.",
-      "[1 mark] 2I = (π/2)(π/4) = π²/8, so I = π²/16."
+      "[1 mark] Let I be the integral. Using \\(\\int_{0}^{a} f(x)\\,dx = \\int_{0}^{a} f(a - x)\\,dx\\) and sin(π − x) = sin x: I = \\(\\int_{0}^{\\pi} \\frac{\\pi - x}{1 + \\sin ^{2}x}\\,dx\\).",
+      "[1 mark] Adding: 2I = π \\(\\int_{0}^{\\pi} \\frac{dx}{1 + \\sin ^{2}x}\\). The integrand takes the same value at x and π − x, so this is 2π \\(\\int_{0}^{\\pi /2} \\frac{dx}{1 + \\sin ^{2}x}\\), i.e. I = π \\(\\int_{0}^{\\pi /2} \\frac{dx}{1 + \\sin ^{2}x}\\).",
+      "[1 mark] Divide numerator and denominator by cos²x: \\(\\frac{\\sec ^{2}x}{\\sec ^{2}x + \\tan ^{2}x} = \\frac{\\sec ^{2}x}{1 + 2\\tan ^{2}x}\\). Put t = tan x, dt = sec²x dx; x: 0 → π/2 gives t: 0 → ∞.",
+      "[1 mark] \\(\\int_{0}^{\\infty} \\frac{dt}{1 + 2t^{2}} = \\frac{1}{\\sqrt{2}} \\Big[ \\tan ^{-1}(\\sqrt{2}t) \\Big]_{0}^{\\infty}\\) = π/(2√2).",
+      "[1 mark] I = π · π/(2√2) = π²/(2√2)."
     ],
-    "finalAnswer": "π²/16",
+    "finalAnswer": "π²/(2√2)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -650,16 +652,16 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Evaluate \\(\\int_{0}^{1} x^{2} e^{3x}\\,dx\\).",
-    "answer": "(5e³ − 2)/27",
+    "questionText": "Evaluate \\(\\int_{0}^{\\pi /2} x^{2} \\cos x\\,dx\\).",
+    "answer": "π²/4 − 2",
     "solutionSteps": [
-      "[1 mark] By parts with u = x², dv = \\(e^{3x}\\) dx: ∫ x² \\(e^{3x}\\) dx = (x²/3) \\(e^{3x}\\) − (2/3)∫ x \\(e^{3x}\\) dx.",
-      "[1 mark] By parts again: ∫ x \\(e^{3x}\\) dx = (x/3) \\(e^{3x}\\) − (1/9) \\(e^{3x}\\).",
-      "[1 mark] Antiderivative: \\(e^{3x}\\)(x²/3 − 2x/9 + 2/27).",
-      "[1 mark] At x = 1: e³(1/3 − 2/9 + 2/27) = 5e³/27; at x = 0: 2/27.",
-      "[1 mark] Value = 5e³/27 − 2/27 = (5e³ − 2)/27."
+      "[1 mark] By parts with u = x², dv = cos x dx: ∫ x² cos x dx = x² sin x − 2∫ x sin x dx.",
+      "[1 mark] By parts again: ∫ x sin x dx = −x cos x + sin x.",
+      "[1 mark] Antiderivative: x² sin x + 2x cos x − 2 sin x.",
+      "[1 mark] At x = π/2: π²/4 + 0 − 2; at x = 0: 0.",
+      "[1 mark] Value = π²/4 − 2."
     ],
-    "finalAnswer": "(5e³ − 2)/27",
+    "finalAnswer": "π²/4 − 2",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -704,16 +706,16 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Evaluate \\(\\int_{-1}^{2} |x^{3} - x|\\,dx\\).",
-    "answer": "11/4",
+    "questionText": "Evaluate \\(\\int_{-1}^{2} |x^{3} - 2x^{2} - 3x|\\,dx\\).",
+    "answer": "95/12",
     "solutionSteps": [
-      "[1 mark] x³ − x = x(x − 1)(x + 1) has zeros −1, 0, 1. Sign: positive on (−1, 0), negative on (0, 1), positive on (1, 2).",
-      "[1 mark] So the integral = \\(\\int_{-1}^{0} (x^{3} - x)\\,dx\\) − \\(\\int_{0}^{1} (x^{3} - x)\\,dx\\) + \\(\\int_{1}^{2} (x^{3} - x)\\,dx\\).",
-      "[1 mark] Antiderivative F(x) = x⁴/4 − x²/2, with F(−1) = −1/4, F(0) = 0, F(1) = −1/4, F(2) = 2.",
-      "[1 mark] First: F(0) − F(−1) = 1/4. Second: −[F(1) − F(0)] = 1/4. Third: F(2) − F(1) = 9/4.",
-      "[1 mark] Total = 1/4 + 1/4 + 9/4 = 11/4."
+      "[1 mark] x³ − 2x² − 3x = x(x − 3)(x + 1) has zeros −1, 0 and 3. On (−1, 0) it is positive and on (0, 2) it is negative (x = 1 gives −4).",
+      "[1 mark] So the integral = \\(\\int_{-1}^{0} (x^{3} - 2x^{2} - 3x)\\,dx - \\int_{0}^{2} (x^{3} - 2x^{2} - 3x)\\,dx\\).",
+      "[1 mark] Antiderivative F(x) = x⁴/4 − 2x³/3 − 3x²/2, with F(−1) = −7/12, F(0) = 0 and F(2) = −22/3.",
+      "[1 mark] First part: F(0) − F(−1) = 7/12. Second part: −[F(2) − F(0)] = 22/3.",
+      "[1 mark] Total = 7/12 + 22/3 = 95/12."
     ],
-    "finalAnswer": "11/4",
+    "finalAnswer": "95/12",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
