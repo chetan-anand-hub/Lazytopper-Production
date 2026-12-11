@@ -1,0 +1,56 @@
+/**
+ * Solve-time minutes for every row of ../relations-and-functions.authored3.ts that is in class12MathsBank (C12-SOLVE-TIME-1).
+ * Rule: estimateSolveMinutes in src/lib/solveTime/estimate.ts. A value that differs from the rule
+ * needs a one-line reason in SOLVE_MINUTES_OVERRIDES. Design and how to add rows: ./README.md.
+ * Regenerate (keeps every existing value): pnpm run gen:c12-solve-time
+ */
+export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
+  "C12M-LT-REL-059": 6,
+  "C12M-LT-REL-060": 6,
+  "C12M-LT-REL-061": 6,
+  "C12M-LT-REL-062": 6,
+  "C12M-LT-REL-063": 8,
+  "C12M-LT-REL-064": 8,
+  "C12M-LT-REL-065": 8,
+  "C12M-LT-REL-066": 10,
+  "C12M-LT-REL-067": 4,
+  "C12M-LT-REL-068": 4,
+  "C12M-LT-REL-069": 5,
+  "C12M-LT-REL-070": 5,
+  "C12M-LT-REL-071": 2,
+  "C12M-LT-REL-072": 2,
+  "C12M-LT-REL-073": 3,
+  "C12M-LT-REL-074": 3,
+  "C12M-LT-REL-075": 4,
+  "C12M-LT-REL-076": 4,
+  "C12M-LT-REL-077": 4,
+  "C12M-LT-REL-078": 5,
+  "C12M-LT-REL-079": 5,
+  "C12M-LT-REL-080": 5,
+  "C12M-LT-REL-081": 2,
+  "C12M-LT-REL-082": 2,
+  "C12M-LT-REL-083": 2,
+  "C12M-LT-REL-084": 3,
+  "C12M-LT-REL-085": 3,
+  "C12M-LT-REL-086": 1,
+  "C12M-LT-REL-087": 1,
+  "C12M-LT-REL-088": 2,
+  "C12M-LT-REL-089": 3,
+  "C12M-LT-REL-090": 1,
+  "C12M-LT-REL-091": 1,
+  "C12M-LT-REL-092": 1,
+  "C12M-LT-REL-093": 1,
+  "C12M-LT-REL-094": 1,
+  "C12M-LT-REL-095": 2,
+  "C12M-LT-REL-096": 2,
+  "C12M-LT-REL-097": 2,
+  "C12M-LT-REL-098": 2,
+  "C12M-LT-REL-099": 2,
+  "C12M-LT-REL-100": 2,
+  "C12M-LT-REL-101": 2,
+  "C12M-LT-REL-102": 3,
+  "C12M-LT-REL-103": 3,
+  "C12M-LT-REL-104": 2,
+};
+
+export const SOLVE_MINUTES_OVERRIDES: Readonly<Record<string, string>> = {};

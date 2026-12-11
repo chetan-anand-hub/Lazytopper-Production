@@ -1,0 +1,55 @@
+/**
+ * Solve-time minutes for every row of ../probability.authored3.ts that is in class12MathsBank (C12-SOLVE-TIME-1).
+ * Rule: estimateSolveMinutes in src/lib/solveTime/estimate.ts. A value that differs from the rule
+ * needs a one-line reason in SOLVE_MINUTES_OVERRIDES. Design and how to add rows: ./README.md.
+ * Regenerate (keeps every existing value): pnpm run gen:c12-solve-time
+ */
+export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
+  "C12M-LT-PRB-074": 8,
+  "C12M-LT-PRB-075": 8,
+  "C12M-LT-PRB-076": 8,
+  "C12M-LT-PRB-077": 10,
+  "C12M-LT-PRB-078": 10,
+  "C12M-LT-PRB-079": 6,
+  "C12M-LT-PRB-080": 6,
+  "C12M-LT-PRB-081": 6,
+  "C12M-LT-PRB-082": 2,
+  "C12M-LT-PRB-083": 2,
+  "C12M-LT-PRB-084": 3,
+  "C12M-LT-PRB-085": 1,
+  "C12M-LT-PRB-086": 1,
+  "C12M-LT-PRB-087": 1,
+  "C12M-LT-PRB-088": 1,
+  "C12M-LT-PRB-089": 1,
+  "C12M-LT-PRB-090": 1,
+  "C12M-LT-PRB-091": 1,
+  "C12M-LT-PRB-092": 1,
+  "C12M-LT-PRB-093": 1,
+  "C12M-LT-PRB-094": 1,
+  "C12M-LT-PRB-095": 1,
+  "C12M-LT-PRB-096": 2,
+  "C12M-LT-PRB-097": 2,
+  "C12M-LT-PRB-098": 2,
+  "C12M-LT-PRB-099": 2,
+  "C12M-LT-PRB-100": 2,
+  "C12M-LT-PRB-101": 2,
+  "C12M-LT-PRB-102": 2,
+  "C12M-LT-PRB-103": 2,
+  "C12M-LT-PRB-104": 2,
+  "C12M-LT-PRB-105": 2,
+  "C12M-LT-PRB-106": 3,
+  "C12M-LT-PRB-107": 2,
+  "C12M-LT-PRB-108": 2,
+  "C12M-LT-PRB-109": 2,
+  "C12M-LT-PRB-110": 2,
+  "C12M-LT-PRB-111": 2,
+  "C12M-LT-PRB-112": 2,
+  "C12M-LT-PRB-113": 2,
+  "C12M-LT-PRB-114": 3,
+  "C12M-LT-PRB-115": 3,
+  "C12M-LT-PRB-116": 2,
+  "C12M-LT-PRB-117": 2,
+  "C12M-LT-PRB-118": 2,
+};
+
+export const SOLVE_MINUTES_OVERRIDES: Readonly<Record<string, string>> = {};
