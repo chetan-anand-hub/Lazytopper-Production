@@ -24,7 +24,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "−2/7, 3/7, −6/7",
     "solutionSteps": [
-      "[1 mark] \\(\\overrightarrow{QP}\\) = (1 − 3, 2 + 1, −1 − 5) = (−2, 3, −6) and |\\(\\overrightarrow{QP}\\)| = √(4 + 9 + 36) = 7. The direction cosines in the direction Q → P are (−2/7, 3/7, −6/7); (2/7, −3/7, 6/7) belongs to the opposite direction P → Q, and (−2, 3, −6) are only direction ratios. Correct option: (d)."
+      "[1 mark] \\(\\overrightarrow{QP}\\) = (1 − 3, 2 + 1, −1 − 5) = (−2, 3, −6) and |\\(\\overrightarrow{QP}\\)| = √(4 + 9 + 36) = 7. The direction cosines in the direction \\(\\mathbf{Q}\\) → P are (−2/7, 3/7, −6/7); (2/7, −3/7, 6/7) belongs to the opposite direction P → \\(\\mathbf{Q}\\), and (−2, 3, −6) are only direction ratios. Correct option: (d)."
     ],
     "finalAnswer": "(d) −2/7, 3/7, −6/7",
     "isCompetencyBased": false,

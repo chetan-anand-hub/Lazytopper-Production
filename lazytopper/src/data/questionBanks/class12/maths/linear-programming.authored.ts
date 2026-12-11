@@ -189,7 +189,7 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : If Z = ax + by has the same maximum value at two adjacent corner points P and Q of a bounded feasible region, then Z has that same maximum value at every point of the segment PQ. Reason (R) : Z is a linear function, so at the point λP + (1 − λ)Q (0 ≤ λ ≤ 1) its value is λZ(P) + (1 − λ)Z(Q).",
+    "questionText": "Assertion (A) : If Z = ax + by has the same maximum value at two adjacent corner points P and Q of a bounded feasible region, then Z has that same maximum value at every point of the segment PQ. Reason (R) : \\(\\mathbf{Z}\\) is a linear function, so at the point λP + (1 − λ)Q (0 ≤ λ ≤ 1) its value is λZ(P) + (1 − λ)Z(Q).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -218,7 +218,7 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : Z = 2x + 3y subject to x + y ≥ 6, x ≥ 0, y ≥ 0 has a minimum value 12 although the feasible region is unbounded. Reason (R) : If a feasible region is unbounded, the objective function never has a minimum value.",
+    "questionText": "Assertion (A) : \\(\\mathbf{Z}\\) = 2x + 3y subject to x + y ≥ 6, x ≥ 0, y ≥ 0 has a minimum value 12 although the feasible region is unbounded. Reason (R) : If a feasible region is unbounded, the objective function never has a minimum value.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -679,7 +679,7 @@ export const C12_MATHS_LINEAR_PROGRAMMING_AUTHORED: CanonicalQuestion[] = [
     "solutionSteps": [
       "[1 mark] (i) Corner points: (6, 4) [x + y = 10 and x − y = 2], (0, 10) [x + y = 10 and x = 0] and (12, 10) [x = 12 and x − y = 2]. The region is unbounded (y can grow without limit).",
       "[1 mark] Z = 14 at (6, 4), 20 at (0, 10) and 32 at (12, 10), so 14 is the smallest corner value.",
-      "[1 mark] (ii) For the unbounded region test x + 2y < 14: on the region y ≥ x − 2 and y ≥ 10 − x give 2y ≥ 8, so y ≥ 4, and Z = (x + y) + y ≥ 10 + 4 = 14. No feasible point lies in Z < 14, so the minimum is 14 at (6, 4).",
+      "[1 mark] (ii) For the unbounded region test x + 2y < 14: on the region y ≥ x − 2 and y ≥ 10 − x give 2y ≥ 8, so y ≥ 4, and Z = (x + y) + y ≥ 10 + 4 = 14. No feasible point lies in \\(\\mathbf{Z}\\) < 14, so the minimum is 14 at (6, 4).",
       "[1 mark] (iii) Points (0, t) with t ≥ 10 are feasible, since 0 + t ≥ 10 and 0 − t ≤ 2.",
       "[1 mark] Z at (0, t) = 2t increases without limit, so Z has no maximum value."
     ],

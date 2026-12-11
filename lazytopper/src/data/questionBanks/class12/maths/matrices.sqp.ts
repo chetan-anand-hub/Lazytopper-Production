@@ -157,7 +157,7 @@ export const C12_MATHS_MATRICES_SQP: CanonicalQuestion[] = [
     isCompetencyBased: false,
   },
   { id: "C12M-SQP-2019-20-2", classLevel: "12", subject: "Maths", topicKey: "c12-math-matrices", subtopic: "Addition, multiplication, scalar multiplication and simple properties", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Understanding",
-    questionText: "Suppose P and Q are two different matrices of order 3 × n and n × p, then the order of the matrix P × Q is:",
+    questionText: "Suppose P and Q are two different matrices of order 3 × n and n × p, then the order of the matrix P × \\(\\mathbf{Q}\\) is:",
     options: ["3 × p", "p × 3", "n × n", "3 × 3"],
     answer: "3 × p",
     solutionSteps: ["[1 mark] The product of a 3 × n matrix and an n × p matrix has order 3 × p. Correct option: (A)."],

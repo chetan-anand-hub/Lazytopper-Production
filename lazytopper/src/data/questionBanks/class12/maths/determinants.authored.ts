@@ -498,7 +498,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "solutionSteps": [
       "[1 mark] |A| = 1(15 − 16) − 2(10 − 12) + 3(8 − 9) = −1 + 4 − 3 = 0, so the system has no unique solution; it is consistent iff (adj A)B = O.",
       "[1 mark] adj A = \\(\\begin{bmatrix} -1 & 2 & -1 \\\\ 2 & -4 & 2 \\\\ -1 & 2 & -1 \\end{bmatrix}\\) and B = \\(\\begin{bmatrix} 6 \\\\ 9 \\\\ k \\end{bmatrix}\\), so (adj A)B = \\(\\begin{bmatrix} 12 - k \\\\ 2k - 24 \\\\ 12 - k \\end{bmatrix}\\), which is O iff k = 12 (for any other k the system is inconsistent).",
-      "[1 mark] For k = 12 the equations reduce to x + 2y + 3z = 6 and 2x + 3y + 4z = 9; with z = t, subtracting twice the first from the second gives −y − 2t = −3, so y = 3 − 2t and x = t. The solutions are (t, 3 − 2t, t), t ∈ R."
+      "[1 mark] For k = 12 the equations reduce to x + 2y + 3z = 6 and 2x + 3y + 4z = 9; with z = t, subtracting twice the first from the second gives −y − 2t = −3, so y = 3 − 2t and x = t. The solutions are (t, 3 − 2t, t), t ∈ \\(\\mathbf{R}\\)."
     ],
     "finalAnswer": "k = 12; (x, y, z) = (t, 3 − 2t, t)",
     "isCompetencyBased": false,

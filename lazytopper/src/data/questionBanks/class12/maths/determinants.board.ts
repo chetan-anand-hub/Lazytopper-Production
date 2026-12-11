@@ -89,7 +89,7 @@ export const C12_MATHS_DETERMINANTS_BOARD: CanonicalQuestion[] = [
     isCompetencyBased: false, pyqYear: "2020", pyqSet: "65/3/1",
   },
   { id: "C12M-PYQ-2020-65-4-1-3", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Determinant up to 3x3, minors, cofactors", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
-    questionText: "If |[2, 3, 2], [x, x, x], [4, 9, 1]| + 3 = 0, then the value of x is",
+    questionText: "If \\(\\begin{vmatrix} 2 & 3 & 2 \\\\ x & x & x \\\\ 4 & 9 & 1 \\end{vmatrix}\\) + 3 = 0, then the value of x is",
     options: ["3", "0", "−1", "1"],
     answer: "−1",
     solutionSteps: ["[1 mark] Expanding along R₂: determinant = 2(x − 9x) − 3(x − 4x) + 2(9x − 4x) = −16x + 9x + 10x = 3x, so 3x + 3 = 0 and x = −1. Correct option: (c)."],

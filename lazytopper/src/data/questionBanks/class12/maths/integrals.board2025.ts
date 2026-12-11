@@ -22,7 +22,7 @@ export const C12_MATHS_INTEGRALS_BOARD2025: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2025-65-1-2-30b", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Fundamental Theorem of Calculus (without proof); properties and evaluation of definite integrals", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Evaluate : \\(\\int\\limits_{0}^{\\pi /2} (5 \\sin x + 3 \\cos x)/(\\sin x + \\cos x)\\,dx\\)",
     answer: "2π",
-    solutionSteps: ["[0.5 mark] Let I = \\(\\int\\limits_{0}^{\\pi /2} (5 \\sin x + 3 \\cos x)/(\\sin x + \\cos x)\\,dx\\) ... (i).", "[1.5 marks] Using \\(\\int\\limits_{0}^{a} f(x)dx\\) = \\(\\int\\limits_{0}^{a} f(a - x)dx\\): I = \\(\\int\\limits_{0}^{\\pi /2} (5 \\cos x + 3 \\sin x)/(\\cos x + \\sin x)\\,dx\\) ... (ii).", "[1 mark] Adding (i) and (ii): 2I = \\(\\int\\limits_{0}^{\\pi /2} 8\\,dx\\) = 8 · π/2 = 4π, so I = 2π."],
+    solutionSteps: ["[0.5 mark] Let I = \\(\\int\\limits_{0}^{\\pi /2} (5 \\sin x + 3 \\cos x)/(\\sin x + \\cos x)\\,dx\\) … (i).", "[1.5 marks] Using \\(\\int\\limits_{0}^{a} f(x)dx\\) = \\(\\int\\limits_{0}^{a} f(a - x)dx\\): I = \\(\\int\\limits_{0}^{\\pi /2} (5 \\cos x + 3 \\sin x)/(\\cos x + \\sin x)\\,dx\\) … (ii).", "[1 mark] Adding (i) and (ii): 2I = \\(\\int\\limits_{0}^{\\pi /2} 8\\,dx\\) = 8 · π/2 = 4π, so I = 2π."],
     finalAnswer: "2π",
     isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/1/2",
   },

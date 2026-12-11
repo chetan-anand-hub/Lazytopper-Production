@@ -31,7 +31,7 @@ export const C12_MATHS_DETERMINANTS_BOARD2024S45: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2024-65-4-2-34", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Consistency of systems; solving 2- or 3-variable systems with unique solution by inverse", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
     questionText: "Use the product of matrices \\(\\begin{bmatrix} 1 & 2 & -3 \\\\ 3 & 2 & -2 \\\\ 2 & -1 & 1 \\end{bmatrix}\\) \\(\\begin{bmatrix} 0 & 1 & 2 \\\\ -7 & 7 & -7 \\\\ -7 & 5 & -4 \\end{bmatrix}\\) to solve the following system of equations : x + 2y − 3z = 6, 3x + 2y − 2z = 3, 2x − y + z = 2.",
     answer: "x = 1, y = −5, z = −5",
-    solutionSteps: ["[1 mark] Multiply the two matrices: AB = 7I.", "[1 mark] So A⁻¹ = (1/7)B = (1/7)\\(\\begin{bmatrix} 0 & 1 & 2 \\\\ -7 & 7 & -7 \\\\ -7 & 5 & -4 \\end{bmatrix}\\).", "[1 mark] The system is AX = C with C = \\(\\begin{bmatrix} 6 \\\\ 3 \\\\ 2 \\end{bmatrix}\\), so X = A⁻¹C.", "[1 mark] X = (1/7)[0·6 + 3 + 4, −42 + 21 − 14, −42 + 15 − 8]ᵀ = (1/7)[7, −35, −35]ᵀ.", "[1 mark] Hence x = 1, y = −5, z = −5."],
+    solutionSteps: ["[1 mark] Multiply the two matrices: AB = 7I.", "[1 mark] So A⁻¹ = (1/7)B = (1/7)\\(\\begin{bmatrix} 0 & 1 & 2 \\\\ -7 & 7 & -7 \\\\ -7 & 5 & -4 \\end{bmatrix}\\).", "[1 mark] The system is AX = C with C = \\(\\begin{bmatrix} 6 \\\\ 3 \\\\ 2 \\end{bmatrix}\\), so X = A⁻¹C.", "[1 mark] X = (1/7)\\(\\begin{bmatrix} 0\\cdot 6 + 3 + 4 \\\\ -42 + 21 - 14 \\\\ -42 + 15 - 8 \\end{bmatrix}\\) = (1/7)\\(\\begin{bmatrix} 7 \\\\ -35 \\\\ -35 \\end{bmatrix}\\).", "[1 mark] Hence x = 1, y = −5, z = −5."],
     finalAnswer: "x = 1, y = −5, z = −5",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/4/2",
   },

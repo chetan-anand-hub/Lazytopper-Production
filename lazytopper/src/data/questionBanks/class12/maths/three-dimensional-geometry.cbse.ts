@@ -14,7 +14,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_CBSE: CanonicalQuestion[] = [
     isCompetencyBased: false,
   },
   { id: "C12M-CBSEPP-2023-24-14", classLevel: "12", subject: "Maths", topicKey: "c12-math-three-dimensional-geometry", subtopic: "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
-    questionText: "A line m passes through the point (−4, 2, −3) and is parallel to line n given by \\(\\frac{-x - 2}{4} = \\frac{y + 3}{-2} = \\frac{2z - 6}{3}\\). The vector equation of m is \\(\\vec{r}\\) = (\\(-4\\hat{\\imath}\\) + \\(2\\hat{\\jmath}\\) − \\(3\\hat{k}\\)) + λ(\\(p\\hat{\\imath}\\) + \\(q\\hat{\\jmath}\\) + \\(r\\hat{k}\\)), λ ∈ R. Which of the following could be the possible values for p, q and r?",
+    questionText: "A line m passes through the point (−4, 2, −3) and is parallel to line n given by \\(\\frac{-x - 2}{4} = \\frac{y + 3}{-2} = \\frac{2z - 6}{3}\\). The vector equation of m is \\(\\vec{r}\\) = (\\(-4\\hat{\\imath}\\) + \\(2\\hat{\\jmath}\\) − \\(3\\hat{k}\\)) + λ(\\(p\\hat{\\imath}\\) + \\(q\\hat{\\jmath}\\) + \\(r\\hat{k}\\)), λ ∈ \\(\\mathbf{R}\\). Which of the following could be the possible values for p, q and r?",
     options: ["p = 4, q = −2, r = 3", "p = −4, q = −2, r = 3", "p = −2, q = 3, r = −6", "p = 8, q = 4, r = −3"],
     answer: "p = 8, q = 4, r = −3",
     solutionSteps: ["[1 mark] Rewrite n as \\(\\frac{x + 2}{-4} = \\frac{y + 3}{-2} = \\frac{z - 3}{3/2}\\), so its direction ratios are (−4, −2, 3/2), proportional to (−8, −4, 3) and hence to (8, 4, −3). A parallel line may use (8, 4, −3)."],

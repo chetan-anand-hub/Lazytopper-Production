@@ -5,7 +5,7 @@ import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_DETERMINANTS_BOARD2025B: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2025-65-4-2-7", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Determinant up to 3x3, minors, cofactors", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
-    questionText: "If the determinant |−1 2 4; 1 x 1; 0 3 3x| = −57, the product of the possible values of x is :",
+    questionText: "If the determinant \\(\\begin{vmatrix} -1 & 2 & 4 \\\\ 1 & x & 1 \\\\ 0 & 3 & 3x \\end{vmatrix}\\) = −57, the product of the possible values of x is :",
     options: ["−24", "−16", "16", "24"],
     answer: "−24",
     solutionSteps: ["[1 mark] Expanding along the first column: −1(3x² − 3) − 1(6x − 12) + 0 = −3x² − 6x + 15. Setting this equal to −57 gives x² + 2x − 24 = 0, whose roots have product −24. Correct option: (a)."],
@@ -15,7 +15,7 @@ export const C12_MATHS_DETERMINANTS_BOARD2025B: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2025-65-4-2-21", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Consistency of systems; solving 2- or 3-variable systems with unique solution by inverse", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Using matrices and determinants, find the value(s) of k for which the pair of equations 5x − ky = 2; 7x − 5y = 3 has a unique solution.",
     answer: "k ≠ 25/7 (k ∈ \\(\\mathbb{R}\\) − {25/7})",
-    solutionSteps: ["[1 mark] For a unique solution the coefficient determinant is non-zero: |5 −k; 7 −5| ≠ 0.", "[1 mark] −25 + 7k ≠ 0, so k ≠ 25/7, i.e. k ∈ \\(\\mathbb{R}\\) − {25/7}."],
+    solutionSteps: ["[1 mark] For a unique solution the coefficient determinant is non-zero: \\(\\begin{vmatrix} 5 & -k \\\\ 7 & -5 \\end{vmatrix}\\) ≠ 0.", "[1 mark] −25 + 7k ≠ 0, so k ≠ 25/7, i.e. k ∈ \\(\\mathbb{R}\\) − {25/7}."],
     finalAnswer: "k ≠ 25/7 (k ∈ \\(\\mathbb{R}\\) − {25/7})",
     isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/4/2",
   },
@@ -28,7 +28,7 @@ export const C12_MATHS_DETERMINANTS_BOARD2025B: CanonicalQuestion[] = [
     isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/4/3",
   },
   { id: "C12M-PYQ-2025-65-5-1-4", classLevel: "12", subject: "Maths", topicKey: "c12-math-determinants", subtopic: "Determinant up to 3x3, minors, cofactors", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
-    questionText: "If |2x 5; 12 x| = |6 −5; 4 3|, then the value of x is :",
+    questionText: "If \\(\\begin{vmatrix} 2x & 5 \\\\ 12 & x \\end{vmatrix}\\) = \\(\\begin{vmatrix} 6 & -5 \\\\ 4 & 3 \\end{vmatrix}\\), then the value of x is :",
     options: ["3", "7", "±7", "±3"],
     answer: "±7",
     solutionSteps: ["[1 mark] LHS = 2x² − 60 and RHS = 18 + 20 = 38, so 2x² = 98, x² = 49 and x = ±7. Correct option: (c)."],

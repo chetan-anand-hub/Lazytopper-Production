@@ -163,7 +163,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Let f(x) = x|x|, x ∈ R. Which one of the following statements is correct?",
+    "questionText": "Let f(x) = x|x|, x ∈ \\(\\mathbf{R}\\). Which one of the following statements is correct?",
     "options": [
       "f is not differentiable at x = 0.",
       "f is differentiable at x = 0 and f′ is continuous at x = 0, but f″(0) does not exist.",
@@ -572,7 +572,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "questionText": "Let f(x) = |x + 1| + |x − 2|. Write f as a piecewise function, find f′(x) on each interval, and discuss the differentiability of f at x = −1 and x = 2 using left and right derivatives.",
     "answer": "f′(x) = −2 (x < −1), 0 (−1 < x < 2), 2 (x > 2); f is continuous everywhere, differentiable except at x = −1 and x = 2.",
     "solutionSteps": [
-      "[1 mark] f(x) = −2x + 1 for x ≤ −1; f(x) = 3 for −1 ≤ x ≤ 2; f(x) = 2x − 1 for x ≥ 2. Each branch is a polynomial, and the values agree at the joins (3 at x = −1 and x = 2), so f is continuous on R.",
+      "[1 mark] f(x) = −2x + 1 for x ≤ −1; f(x) = 3 for −1 ≤ x ≤ 2; f(x) = 2x − 1 for x ≥ 2. Each branch is a polynomial, and the values agree at the joins (3 at x = −1 and x = 2), so f is continuous on \\(\\mathbf{R}\\).",
       "[1 mark] f′(x) = −2 for x < −1, f′(x) = 0 for −1 < x < 2, and f′(x) = 2 for x > 2.",
       "[1 mark] At x = −1: left derivative = −2, right derivative = 0.",
       "[1 mark] At x = 2: left derivative = 0, right derivative = 2.",
@@ -623,7 +623,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED: CanonicalQuest
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "A function f : R → R satisfies f(x + y) = f(x) + f(y) + 2xy for all real x, y, and f′(0) = 3. Using the definition of the derivative, show that f is differentiable at every x ∈ R, find f′(x), and hence find f′(4).",
+    "questionText": "A function f : \\(\\mathbf{R}\\) → \\(\\mathbf{R}\\) satisfies f(x + y) = f(x) + f(y) + 2xy for all real x, y, and f′(0) = 3. Using the definition of the derivative, show that f is differentiable at every x ∈ \\(\\mathbf{R}\\), find f′(x), and hence find f′(4).",
     "answer": "f′(x) = 3 + 2x; f′(4) = 11",
     "solutionSteps": [
       "[1 mark] Put x = y = 0: f(0) = 2f(0), so f(0) = 0.",

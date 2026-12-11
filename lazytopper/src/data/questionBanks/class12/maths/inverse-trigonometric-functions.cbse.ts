@@ -115,7 +115,7 @@ export const C12_MATHS_INVERSE_TRIG_CBSE: CanonicalQuestion[] = [
   },
   { id: "C12M-CBSEQB-33", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Definition, range, domain, principal value branch", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "The Government of India is planning to fix a hoarding board at the face of a building on the road of a busy market for awareness on COVID-19 protocol. Ram, Robert and Rahim are three engineers working on this project. 'A' is a person viewing the hoarding board 20 metres away from the building, standing at the edge of a pathway nearby. They suggested placing the hoarding board at three different locations C, D and E. 'C' is at a height of 10 metres from the ground level. For the viewer A, the angle of elevation of D is double the angle of elevation of C, and the angle of elevation of E is triple the angle of elevation of C, as in the figure (B is the foot of the building). Question: Domain and range of tan⁻¹ x =",
-    options: ["R⁺, (−π/2, π/2)", "R⁻, (−π/2, π/2)", "R, (−π/2, π/2)", "R, (0, π/2)"],
+    options: ["\\(\\mathbf{R}^{+}\\), (−π/2, π/2)", "R⁻, (−π/2, π/2)", "R, (−π/2, π/2)", "R, (0, π/2)"],
     answer: "R, (−π/2, π/2)",
     solutionSteps: ["[1 mark] tan⁻¹ x is defined for all real x with principal value range (−π/2, π/2)."],
     finalAnswer: "(C) R, (−π/2, π/2)",

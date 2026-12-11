@@ -37,7 +37,7 @@ export const C12_MATHS_INTEGRALS_BOARD2023S25: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2023-65-2-1-28", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Fundamental Theorem of Calculus (without proof); properties and evaluation of definite integrals", section: "C", marks: 3, format: "Short", difficulty: "Hard", bloomSkill: "Applying",
     questionText: "Evaluate \\(\\int\\limits_{\\log \\sqrt{2}}^{\\log \\sqrt{3}} \\frac{dx}{(e^{x} + e^{-x})(e^{x} - e^{-x})}\\).",
     answer: "(1/4) log(3/2)",
-    solutionSteps: ["[1 mark] (\\(e^{x}\\) + \\(e^{-x}\\))(\\(e^{x}\\) − \\(e^{-x}\\)) = \\(e^{2x}\\) − \\(e^{-2x}\\), so the integrand = \\(e^{2x}\\)/(\\(e^{4x}\\) − 1).", "[1 mark] Put \\(e^{2x}\\) = t, \\(e^{2x}\\) dx = dt/2; limits x = log√2 → t = 2 and x = log√3 → t = 3: I = \\(\\frac{1}{2}\\int\\limits_{2}^{3} \\frac{dt}{t^{2} - 1}\\).", "[1 mark] I = ¼[log|(t − 1)/(t + 1)|] from 2 to 3 = ¼(log(1/2) − log(1/3)) = (1/4) log(3/2)."],
+    solutionSteps: ["[1 mark] (\\(e^{x}\\) + \\(e^{-x}\\))(\\(e^{x}\\) − \\(e^{-x}\\)) = \\(e^{2x}\\) − \\(e^{-2x}\\), so the integrand = \\(e^{2x}\\)/(\\(e^{4x}\\) − 1).", "[1 mark] Put \\(e^{2x}\\) = t, \\(e^{2x}\\) dx = dt/2; limits x = log√2 → t = 2 and x = log√3 → t = 3: I = \\(\\frac{1}{2}\\int\\limits_{2}^{3} \\frac{dt}{t^{2} - 1}\\).", "[1 mark] I = \\(\\frac{1}{4}\\Big[ \\log |(t - 1)/(t + 1)| \\Big]_{2}^{3}\\) = ¼(log(1/2) − log(1/3)) = (1/4) log(3/2)."],
     finalAnswer: "(1/4) log(3/2)",
     isCompetencyBased: false, pyqYear: "2023", pyqSet: "65/2/1",
   },

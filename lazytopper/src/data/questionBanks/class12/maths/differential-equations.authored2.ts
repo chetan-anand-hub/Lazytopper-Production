@@ -803,7 +803,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] The term \\(e^{dy/dx}\\) is not a polynomial in dy/dx, so the degree is not defined: Assertion (A) is true. Reason (R) states the condition for the degree to be defined; it is true and it explains Assertion (A). Correct option: (A)."
+      "[1 mark] The term \\(e^{dy/dx}\\) is not a polynomial in \\(\\frac{dy}{dx}\\), so the degree is not defined: Assertion (A) is true. Reason (R) states the condition for the degree to be defined; it is true and it explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,

@@ -393,12 +393,12 @@ export const C12_MATHS_AUTHORED_MATRICES: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "If A = \\(\\begin{bmatrix} 3 & -4 \\\\ 1 & -1 \\end{bmatrix}\\), prove by the principle of mathematical induction that Aⁿ = \\(\\begin{bmatrix} 1 + 2n & -4n \\\\ n & 1 - 2n \\end{bmatrix}\\) for every n ∈ N.",
+    "questionText": "If A = \\(\\begin{bmatrix} 3 & -4 \\\\ 1 & -1 \\end{bmatrix}\\), prove by the principle of mathematical induction that Aⁿ = \\(\\begin{bmatrix} 1 + 2n & -4n \\\\ n & 1 - 2n \\end{bmatrix}\\) for every n ∈ \\(\\mathbf{N}\\).",
     "answer": "Proved by induction",
     "solutionSteps": [
       "[1 mark] For n = 1: \\(\\begin{bmatrix} 1 + 2 & -4 \\\\ 1 & 1 - 2 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 3 & -4 \\\\ 1 & -1 \\end{bmatrix}\\) = A, so the result holds.",
-      "[1 mark] Assume \\(A^{k}\\) = \\(\\begin{bmatrix} 1 + 2k & -4k \\\\ k & 1 - 2k \\end{bmatrix}\\) for some k ∈ N.",
-      "[1 mark] \\(A^{k+1}\\) = \\(A^{k}A\\) = \\(\\begin{bmatrix} 3(1 + 2k) - 4k & -4(1 + 2k) + 4k \\\\ 3k + 1 - 2k & -4k - 1 + 2k \\end{bmatrix}\\) = \\(\\begin{bmatrix} 1 + 2(k + 1) & -4(k + 1) \\\\ k + 1 & 1 - 2(k + 1) \\end{bmatrix}\\). So the result holds for k + 1 and hence for all n ∈ N."
+      "[1 mark] Assume \\(A^{k}\\) = \\(\\begin{bmatrix} 1 + 2k & -4k \\\\ k & 1 - 2k \\end{bmatrix}\\) for some k ∈ \\(\\mathbf{N}\\).",
+      "[1 mark] \\(A^{k+1}\\) = \\(A^{k}A\\) = \\(\\begin{bmatrix} 3(1 + 2k) - 4k & -4(1 + 2k) + 4k \\\\ 3k + 1 - 2k & -4k - 1 + 2k \\end{bmatrix}\\) = \\(\\begin{bmatrix} 1 + 2(k + 1) & -4(k + 1) \\\\ k + 1 & 1 - 2(k + 1) \\end{bmatrix}\\). So the result holds for k + 1 and hence for all n ∈ \\(\\mathbf{N}\\)."
     ],
     "finalAnswer": "Proved by induction",
     "isCompetencyBased": false,

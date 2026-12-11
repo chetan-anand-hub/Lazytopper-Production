@@ -104,7 +104,7 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The function f : R → B defined by f(x) = x² − 4x + 7 is onto if and only if B equals",
+    "questionText": "The function f : \\(\\mathbf{R}\\) → B defined by f(x) = x² − 4x + 7 is onto if and only if B equals",
     "options": [
       "[7, ∞)",
       "[−3, ∞)",
@@ -220,7 +220,7 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The function f : Z → Z defined by f(x) = 2x is one-one, hence it is also onto.\nReason (R): A one-one function from a finite set to itself is always onto.",
+    "questionText": "Assertion (A): The function f : \\(\\mathbf{Z}\\) → \\(\\mathbf{Z}\\) defined by f(x) = 2x is one-one, hence it is also onto.\nReason (R): A one-one function from a finite set to itself is always onto.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -321,7 +321,7 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Let f : R − {−5/2} → R be defined by f(x) = (4x − 3)/(2x + 5). Show that f is one-one but not onto, by finding a real number that is not in its range.",
+    "questionText": "Let f : \\(\\mathbf{R}\\) − {−5/2} → \\(\\mathbf{R}\\) be defined by f(x) = (4x − 3)/(2x + 5). Show that f is one-one but not onto, by finding a real number that is not in its range.",
     "answer": "One-one; 2 has no pre-image",
     "solutionSteps": [
       "[1 mark] f(x₁) = f(x₂) gives (4x₁ − 3)(2x₂ + 5) = (4x₂ − 3)(2x₁ + 5), i.e. 26x₁ − 26x₂ = 0, so x₁ = x₂: f is one-one.",
@@ -518,12 +518,12 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Prove that f : N × N → N defined by f(m, n) = \\(2^{m-1}\\)(2n − 1) is one-one and onto.",
+    "questionText": "Prove that f : \\(\\mathbf{N}\\) × \\(\\mathbf{N}\\) → \\(\\mathbf{N}\\) defined by f(m, n) = \\(2^{m-1}\\)(2n − 1) is one-one and onto.",
     "answer": "f is one-one and onto",
     "solutionSteps": [
       "[1 mark] One-one: if \\(2^{m-1}\\)(2n − 1) = \\(2^{p-1}\\)(2q − 1), then, since 2n − 1 and 2q − 1 are odd, comparing the exact power of 2 on each side gives m − 1 = p − 1, i.e. m = p.",
       "[1 mark] Cancelling the common power of 2 gives 2n − 1 = 2q − 1, so n = q. Hence (m, n) = (p, q).",
-      "[1 mark] Onto: any k ∈ N can be written k = \\(2^{s}\\)·t with s ≥ 0 and t odd. Take m = s + 1 and n = (t + 1)/2 ∈ N; then f(m, n) = k."
+      "[1 mark] Onto: any k ∈ \\(\\mathbf{N}\\) can be written k = \\(2^{s}\\)·t with s ≥ 0 and t odd. Take m = s + 1 and n = (t + 1)/2 ∈ \\(\\mathbf{N}\\); then f(m, n) = k."
     ],
     "finalAnswer": "f is one-one and onto",
     "isCompetencyBased": false,
@@ -595,7 +595,7 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Let A = R − {4/3} and B = R − {2/3}. Show that f : A → B defined by f(x) = (2x − 5)/(3x − 4) is one-one and onto, and find the value of x for which f(x) = 1.",
+    "questionText": "Let A = \\(\\mathbf{R}\\) − {4/3} and B = \\(\\mathbf{R}\\) − {2/3}. Show that f : A → B defined by f(x) = (2x − 5)/(3x − 4) is one-one and onto, and find the value of x for which f(x) = 1.",
     "answer": "x = −1",
     "solutionSteps": [
       "[1 mark] One-one: f(x₁) = f(x₂) gives (2x₁ − 5)(3x₂ − 4) = (2x₂ − 5)(3x₁ − 4), which simplifies to 7x₁ − 7x₂ = 0. So x₁ = x₂.",
@@ -622,7 +622,7 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Let f : R → R be defined by f(x) = x² − 6x + 13. (i) Show that f is neither one-one nor onto. (ii) Show that f : [3, ∞) → [4, ∞) is one-one and onto. (iii) Find the value of x in [3, ∞) for which f(x) = 29.",
+    "questionText": "Let f : \\(\\mathbf{R}\\) → \\(\\mathbf{R}\\) be defined by f(x) = x² − 6x + 13. (i) Show that f is neither one-one nor onto. (ii) Show that f : [3, ∞) → [4, ∞) is one-one and onto. (iii) Find the value of x in [3, ∞) for which f(x) = 29.",
     "answer": "(iii) x = 8",
     "solutionSteps": [
       "[1 mark] (i) f(1) = 8 = f(5) with 1 ≠ 5, so f is not one-one.",
@@ -676,7 +676,7 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Let W = {0, 1, 2, 3, …}. Show that f : Z → W defined by f(x) = 2x if x ≥ 0 and f(x) = −2x − 1 if x < 0 is one-one and onto, and find the integer x for which f(x) = 2027.",
+    "questionText": "Let W = {0, 1, 2, 3, …}. Show that f : \\(\\mathbf{Z}\\) → W defined by f(x) = 2x if x ≥ 0 and f(x) = −2x − 1 if x < 0 is one-one and onto, and find the integer x for which f(x) = 2027.",
     "answer": "x = −1014",
     "solutionSteps": [
       "[1 mark] One-one, same branch: if x₁, x₂ ≥ 0 and 2x₁ = 2x₂ then x₁ = x₂; if both are negative and −2x₁ − 1 = −2x₂ − 1 then again x₁ = x₂.",
