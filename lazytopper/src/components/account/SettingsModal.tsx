@@ -49,6 +49,11 @@ export interface SettingsModalProps {
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+
+/** C12 review: a Class 12 page (same test as lib/nav/class12Route isClass12Route, pinned equal in SettingsModal.test.tsx).
+ *  Inlined, not imported: this modal is a lazy chunk, and importing an entry module from it re-letters the entry's
+ *  exports, which changes every Class 10 chunk that imports from the entry. */
+export const ON_CLASS12 = /^\/class-12(\/|$)/;
 export default function SettingsModal({
   open,
   onClose,
@@ -163,6 +168,8 @@ export default function SettingsModal({
         </header>
 
         <div className="lt-set__body">
+          {/* C12 review: no Class 10 pass card (and no "Manage your pass" -> /pricing) on a Class 12 page. */}
+          {!ON_CLASS12.test(location.pathname) && (
           <section className="lt-set__card" aria-labelledby={`${titleId}-pass`}>
             <h3 className="lt-set__h" id={`${titleId}-pass`}>
               Your pass
@@ -185,6 +192,7 @@ export default function SettingsModal({
               Manage your pass
             </button>
           </section>
+          )}
 
           {/* PACKS-ENTRY-1 (d) — only for a student who owns a pack; looked up once per session, only while Settings is open. */}
           <PacksEntry kind="settings-row" uid={user.uid} headingId={`${titleId}-packs`} onClose={onClose} />
