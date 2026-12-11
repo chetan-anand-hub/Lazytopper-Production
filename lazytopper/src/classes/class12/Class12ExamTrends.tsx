@@ -44,7 +44,6 @@ export default function Class12ExamTrends() {
           </Suspense>
         ) : (
           <section data-testid="c12-exam-trends-soon">
-            {toolbar}
             <header className="lt-et-hero">
               <span className="lt-et-cred">Coming soon</span>
               <h1>Exam Trends</h1>
@@ -52,6 +51,7 @@ export default function Class12ExamTrends() {
                 Exam Trends for Class 12 {paper.label} ({paper.code}) is on its way. We are building it from real CBSE
                 board papers, so there is nothing to show yet.
               </p>
+              {toolbar}
             </header>
             <div className="lt-et-empty">
               <Link className="lt-et-btn lt-et-btn--primary" to={class12PaperPath(entry.slug, paper.slug)}>

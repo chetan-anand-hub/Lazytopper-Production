@@ -1,0 +1,39 @@
+/**
+ * Solve-time minutes for every row of ../determinants.pyq.ts (C12-AMATH-OFFICIAL-1).
+ * Rule: estimateSolveMinutes in src/lib/solveTime/estimate.ts. A value that differs from the rule
+ * needs a one-line reason in SOLVE_MINUTES_OVERRIDES. See ./README.md.
+ */
+export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
+  "C12A-PYQ-2023-465-SET4-7": 1,
+  "C12A-PYQ-2023-465-SET4-8": 1,
+  "C12A-PYQ-2023-465-SET4-23A": 3,
+  "C12A-PYQ-2023-465-SET4-23B": 3,
+  "C12A-PYQ-2023-465-SET4-32A": 8,
+  "C12A-PYQ-2023-465-SET4-32B": 8,
+  "C12A-PYQ-2023-COMPTT-465-C-20": 2,
+  "C12A-PYQ-2023-COMPTT-465-C-36A": 6,
+  "C12A-PYQ-2023-COMPTT-465-C-36B": 6,
+  "C12A-PYQ-2024-465-SET4-4": 1,
+  "C12A-PYQ-2024-465-SET4-22": 3,
+  "C12A-PYQ-2024-465-SET4-36A": 6,
+  "C12A-PYQ-2024-465-SET4-36B": 6,
+  "C12A-PYQ-2024-COMPTT-465-S-4": 1,
+  "C12A-PYQ-2024-COMPTT-465-S-20": 2,
+  "C12A-PYQ-2024-COMPTT-465-S-27B": 5,
+  "C12A-PYQ-2024-COMPTT-465-S-36A": 6,
+  "C12A-PYQ-2024-COMPTT-465-S-36B": 6,
+  "C12A-PYQ-2025-465-4": 1,
+  "C12A-PYQ-2025-465-5": 1,
+  "C12A-PYQ-2025-465-32A": 8,
+  "C12A-PYQ-2025-COMPTT-465-S-6": 1,
+  "C12A-PYQ-2025-COMPTT-465-S-27": 5,
+  "C12A-PYQ-2026-465-4": 1,
+  "C12A-PYQ-2026-465-27": 5,
+  "C12A-PYQ-2026-COMPTT-465-7-4": 1,
+  "C12A-PYQ-2026-COMPTT-465-7-27A": 5,
+  "C12A-PYQ-2026-COMPTT-465-7-27B": 5,
+  "C12A-PYQ-2026-COMPTT-465-7-32A": 8,
+  "C12A-PYQ-2026-COMPTT-465-7-32B": 8,
+};
+
+export const SOLVE_MINUTES_OVERRIDES: Readonly<Record<string, string>> = {};

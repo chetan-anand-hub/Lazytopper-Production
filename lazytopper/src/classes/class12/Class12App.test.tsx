@@ -33,17 +33,15 @@ afterEach(() => {
 });
 
 describe("C12 S1 · /class-12 subject picker", () => {
-  it("lists PCMB as Class 10 cards: Maths open, the other three coming soon", () => {
+  it("lists PCMB as Class 10 Start-here tiles: Maths open, the other three coming soon", () => {
     renderAt("/class-12");
     const grid = screen.getByTestId("c12-subject-grid");
-    const cards = [...grid.querySelectorAll("article.lt-et-card[data-subject]")];
-    expect(
-      cards.map((c) => [c.getAttribute("data-subject"), c.getAttribute("data-status"), c.querySelector("a.lt-et-btn")?.getAttribute("href")]),
-    ).toEqual([
-      ["maths", "live", "/class-12/maths"],
-      ["physics", "coming-soon", "/class-12/physics"],
-      ["chemistry", "coming-soon", "/class-12/chemistry"],
-      ["biology", "coming-soon", "/class-12/biology"],
+    const tiles = [...grid.querySelectorAll("a.lt-home-card[data-subject]")];
+    expect(tiles.map((c) => [c.getAttribute("data-subject"), c.getAttribute("data-status"), c.getAttribute("href"), c.querySelector(".lt-go")?.textContent])).toEqual([
+      ["maths", "live", "/class-12/maths", "Open →"],
+      ["physics", "coming-soon", "/class-12/physics", "Coming soon"],
+      ["chemistry", "coming-soon", "/class-12/chemistry", "Coming soon"],
+      ["biology", "coming-soon", "/class-12/biology", "Coming soon"],
     ]);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Class 12");
   });
@@ -175,7 +173,7 @@ describe("C12 S2 · Maths Exam Trends per paper", () => {
     renderAt("/class-12/maths/standard/exam-trends");
     const wrap = screen.getByTestId("c12-exam-trends");
     expect(wrap.getAttribute("data-paper")).toBe("standard");
-    expect(await screen.findByText(/Class 12 Standard Mathematics \(041\)\. Every chapter ranked/)).toBeTruthy();
+    expect(await screen.findByText(/Every chapter ranked into three priority bands/)).toBeTruthy();
     const view = wrap.querySelector('[data-exam-trends="class12-maths"]')!;
     expect(view.querySelectorAll("[data-band]").length).toBeGreaterThan(0);
     expect(view.querySelector('[data-testid="c12-subject-switcher"]')).not.toBeNull();

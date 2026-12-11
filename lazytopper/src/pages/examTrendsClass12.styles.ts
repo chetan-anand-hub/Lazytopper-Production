@@ -619,14 +619,6 @@ const EXAM_TRENDS_BASE_STYLES = `
 const BAR_WIDTHS = Array.from({ length: 101 }, (_, i) => `.lt-et-w-${i} { width: ${i}%; }`).join("\n");
 
 const CLASS12_ADDITIONS = `
-.lt-et-basis {
-  margin: 0 0 14px; padding: 12px 14px; border-radius: 12px;
-  background: ${CARD_BG}; border: 1px solid ${BORDER};
-  font-family: ${FONT_BODY}; font-size: 12.5px; line-height: 1.55; color: ${TEXT_MUTED};
-}
-.lt-et-basis strong { color: ${TEXT_FG}; }
-.lt-et-basis p { margin: 0 0 6px; }
-.lt-et-basis p:last-child { margin-bottom: 0; }
 .lt-et-evidence {
   margin-top: 6px; font-family: ${FONT_BODY}; font-size: 12px; line-height: 1.5; color: ${TEXT_MUTED};
 }
@@ -647,20 +639,6 @@ const CLASS12_ADDITIONS = `
 /* C12 S2 review: Class 12 chapter summaries are full sentences ("In the current paper pattern, a paper has on average
    ..."), so they wrap instead of ending in an ellipsis at 360px. */
 .lt-et-blurb { white-space: normal; overflow: visible; text-overflow: clip; }
-/* C12 parity: Class 12 pages outside a priority band (picker, homes, coming-soon) use the Must-crack green as their
-   accent, so the Class 10 primary button and ghost hover read as on Exam Trends. */
-.lt-c12-accent {
-  --a: ${PRIMARY_GREEN};
-  --a-deep: hsl(152,60%,34%);
-  --a-shadow: hsla(152,55%,30%,.55);
-}
-/* C12 parity: the subject toggle carries four subjects (Class 10's carries two), so at 360px it scrolls sideways
-   inside its own pill instead of running off the screen. */
-.lt-c12-seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-.lt-c12-seg::-webkit-scrollbar { display: none; }
-.lt-c12-seg button { flex-shrink: 0; }
-/* C12 parity: the paper switch (lt-ss, the Class 10 /packs radiogroup) sits in the page's toolbar row. */
-.lt-et .lt-ss { margin: 12px 0 14px; max-width: 520px; }
 ${BAR_WIDTHS}
 `;
 

@@ -3,6 +3,24 @@ import type { ReactNode } from "react";
 import { isClass12Route } from "./class12Route";
 
 /**
+ * The Maths Exam Trends page of the student's remembered paper (Standard when none is remembered yet). Reads the same
+ * UI preference as classes/class12/paperPref.ts (key pinned equal in class12Chrome.test.tsx) WITHOUT importing it: a
+ * module shared by the entry and the Class 12 chunk becomes an entry export, which re-letters the entry's exports and
+ * changes every Class 10 chunk that imports from it.
+ */
+export const C12_MATHS_PAPER_KEY = "lt.c12.mathsPaper";
+export function class12TrendsPath(): string {
+  let paper = "standard";
+  try {
+    const v = window.localStorage.getItem(C12_MATHS_PAPER_KEY);
+    if (v === "standard" || v === "applied") paper = v;
+  } catch {
+    /* no storage: Standard */
+  }
+  return `/class-12/maths/${paper}/exam-trends`;
+}
+
+/**
  * C12 design parity (owner approval 11 Dec 2026, 18:46): the Class 10 shells (DesktopShell sidebar, mobile BottomNav)
  * serve Class 12 too. This module is the ONLY place the shells learn which class a page belongs to and what the
  * Class 12 entries are. For every path outside `/class-12`, `classForPath` returns "10" and the shells use their own
@@ -35,8 +53,17 @@ export interface Class12NavItem {
 /** The Class 12 sidebar: only destinations that exist. No Tutor, NCERT, Answer Checker or Pricing until their slices. */
 export const CLASS12_NAV_ITEMS: readonly Class12NavItem[] = [
   { to: "/class-12", label: "Class 12 Home", end: true, icon: HOME(18, "2") },
-  { to: "/class-12/maths/standard/exam-trends", label: "Exam Trends", icon: TRENDS(18, "2") },
-  { to: "/", label: "Class 10", end: true, icon: SWITCH(18, "2") },
+  {
+    // A getter: the sidebar reads it on every render, so it follows the remembered paper.
+    get to() {
+      return class12TrendsPath();
+    },
+    label: "Exam Trends",
+    icon: TRENDS(18, "2"),
+  },
+  // Class 10's own signed-out home (DesktopShell sends a signed-out "/" there too; a signed-in desktop /browse goes on
+  // to "/"). The same target as the mobile tab.
+  { to: "/browse", label: "Class 10", end: true, icon: SWITCH(18, "2") },
 ];
 
 /** The Class 12 mobile tab bar, in BottomNav's item shape. `go` is BottomNav's own deferred navigation. */
@@ -46,9 +73,9 @@ export function class12BottomTabs(current: string, go: (to: string) => void) {
     {
       label: "Exam Trends",
       icon: TRENDS(24, "2.5"),
-      to: "/class-12/maths/standard/exam-trends",
+      to: class12TrendsPath(),
       active: current.endsWith("/exam-trends"),
-      onClick: () => go("/class-12/maths/standard/exam-trends"),
+      onClick: () => go(class12TrendsPath()),
     },
     { label: "Class 10", icon: SWITCH(24, "2.5"), to: "/browse", active: false, onClick: () => go("/browse") },
   ];

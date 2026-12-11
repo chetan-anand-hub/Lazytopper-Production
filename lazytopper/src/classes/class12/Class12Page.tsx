@@ -1,10 +1,15 @@
 import { type ReactNode, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
+import { Link } from "react-router-dom";
+
+import { MobileAccountMenu } from "../../components/mobile/MobileAccountMenu";
 import MobileShell from "../../components/mobile/MobileShell";
+import { BRAND_MARK_SRC } from "../../config/brandMark";
 import { useIsDesktop } from "../../hooks/useIsDesktop";
 import { EXAM_TRENDS_CLASS12_STYLES } from "../../pages/examTrendsClass12.styles";
 import { type ClassSubjectEntry, switchTargetPath, visibleSubjects } from "../registry";
+import { CLASS12_PAGE_CSS } from "./class12Styles";
 import { readMathsPaper } from "./paperPref";
 
 /**
@@ -91,7 +96,7 @@ export function Class12PaperSwitch({
   if (!entry.papers) return null;
   const name = `lt-ss-c12-${entry.slug}-paper`;
   return (
-    <div role="radiogroup" aria-label={`Class 12 ${entry.label} paper`} className="lt-ss" data-testid="c12-paper-switch">
+    <div role="radiogroup" aria-label={`Class 12 ${entry.label} paper`} className="lt-ss lt-c12-ss" data-testid="c12-paper-switch">
       {entry.papers.map((p) => (
         <label key={p.slug} className={value === p.slug ? "lt-ss__opt lt-ss__opt--on" : "lt-ss__opt"}>
           <input
@@ -117,6 +122,8 @@ export default function Class12Page({
   title,
   subtitle,
   bare = false,
+  brandBar = false,
+  extraCss,
   children,
 }: {
   /** The MobileShell header title (and the start of the tab title). */
@@ -124,21 +131,50 @@ export default function Class12Page({
   subtitle?: string;
   /** True when the child renders its own `.lt-et` root (the Exam Trends view). */
   bare?: boolean;
+  /** Below 1024px, draw the Class 10 /browse brand bar (logo + LazyTopper + account menu) instead of a title header:
+   *  the Class 12 home is a home, as /browse is for Class 10. */
+  brandBar?: boolean;
+  /** Extra page CSS (the picker's tile copy). */
+  extraCss?: string;
   children: ReactNode;
 }) {
   useClass12Robots();
   const isDesktop = useIsDesktop();
+  const css = (
+    <>
+      {!bare && <style>{EXAM_TRENDS_CLASS12_STYLES}</style>}
+      <style>{CLASS12_PAGE_CSS + (extraCss ?? "")}</style>
+    </>
+  );
   const body = bare ? (
-    <div data-class-level="12">{children}</div>
+    <div data-class-level="12">
+      {css}
+      {children}
+    </div>
   ) : (
-    <div className="lt-et lt-c12-accent" data-class-level="12">
-      <style>{EXAM_TRENDS_CLASS12_STYLES}</style>
+    <div className={`lt-et lt-c12-accent${brandBar && !isDesktop ? " lt-c12-underbar" : ""}`} data-class-level="12">
+      {css}
       {children}
     </div>
   );
-  return isDesktop ? (
-    body
-  ) : (
+  if (isDesktop) return body;
+  if (brandBar) {
+    return (
+      <div data-testid="c12-brandbar-page">
+        <header className="lt-c12-brandbar" data-testid="c12-brandbar">
+          <Link className="lt-c12-brandbar__brand" to="/class-12" aria-label="LazyTopper Class 12 home">
+            <img src={BRAND_MARK_SRC} width={26} height={26} alt="" aria-hidden="true" />
+            LazyTopper
+          </Link>
+          <div className="lt-c12-brandbar__right">
+            <MobileAccountMenu />
+          </div>
+        </header>
+        {body}
+      </div>
+    );
+  }
+  return (
     <MobileShell title={title} subtitle={subtitle} showNav>
       {body}
     </MobileShell>

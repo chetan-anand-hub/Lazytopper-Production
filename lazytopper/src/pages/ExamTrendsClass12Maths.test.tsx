@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import ExamTrendsClass12Maths from "./ExamTrendsClass12Maths";
-import { CLASS12_TRENDS_EVIDENCE_LINE, CLASS12_TRENDS_FOOTNOTE, class12MathTopicTrends } from "../data/class12MathTopicTrends";
+import { CLASS12_TRENDS_EVIDENCE_LINE, class12MathTopicTrends } from "../data/class12MathTopicTrends";
 
 afterEach(cleanup);
 
@@ -69,14 +69,15 @@ describe("ExamTrendsClass12Maths - bands", () => {
 });
 
 describe("ExamTrendsClass12Maths - honest copy", () => {
-  it("shows the owner's evidence sentence exactly plus the footnote; no four-year wording or competency claim", () => {
+  it("the hero says it rests on the 10-exam analysis (chip), with no separate built-from block; no four-year wording or competency claim", () => {
     const { container } = render(<ExamTrendsClass12Maths />);
     openAll();
     const text = container.textContent ?? "";
-    expect(text).toContain(CLASS12_TRENDS_EVIDENCE_LINE);
-    expect(text).toContain(CLASS12_TRENDS_FOOTNOTE);
-    expect(text).toMatch(/10 CBSE board exams, 2016 to 2026/);
-    expect(text).toMatch(/CBSE gives marks for each unit, never for each chapter/);
+    // Owner ruling 11 Dec 2026 (21:01): the "What this is built from" block is gone; the chip carries the 10-year basis.
+    expect(container.querySelector(".lt-et-hero .lt-et-cred")?.textContent).toMatch(/10 CBSE board exams, 2016 to 2026/);
+    expect(text).not.toContain(CLASS12_TRENDS_EVIDENCE_LINE);
+    expect(text).not.toMatch(/What this is built from/);
+    expect(container.querySelector(".lt-et-basis")).toBeNull();
     expect(text).not.toMatch(/2023 to 2026|Older papers|four exam years|21 real/);
     expect(text).not.toMatch(/competency/i);
   });
@@ -158,7 +159,7 @@ describe("ExamTrendsClass12Maths - structure", () => {
 describe("ExamTrendsClass12Maths - brand look is the Class 10 look", () => {
   it("the copied lt-et stylesheet is byte-identical to ExamTrendsRanked's STYLES block", () => {
     const grab = (file: string, marker: string) => {
-      const src = readFileSync(resolve(__dirname, file), "utf8");
+      const src = readFileSync(resolve(__dirname, file), "utf8").replace(/\r\n/g, "\n");
       const start = src.indexOf(marker) + marker.length;
       return src.slice(start, src.indexOf("\n`;", start));
     };
@@ -170,8 +171,8 @@ describe("ExamTrendsClass12Maths - brand look is the Class 10 look", () => {
 
   it("C12 parity: the copied lt-ss (paper switch) stylesheet is byte-identical to subjectSwitch.css", async () => {
     const { SUBJECT_SWITCH_STYLES } = await import("./examTrendsClass12.styles");
-    const c10 = readFileSync(resolve(__dirname, "../components/packs/subjectSwitch.css"), "utf8");
+    const c10 = readFileSync(resolve(__dirname, "../components/packs/subjectSwitch.css"), "utf8").replace(/\r\n/g, "\n");
     expect(c10.length).toBeGreaterThan(500);
-    expect(SUBJECT_SWITCH_STYLES).toBe(c10);
+    expect(SUBJECT_SWITCH_STYLES.replace(/\r\n/g, "\n")).toBe(c10);
   });
 });

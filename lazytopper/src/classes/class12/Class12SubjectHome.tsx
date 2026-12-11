@@ -25,11 +25,11 @@ function ComingSoon({ entry }: { entry: ClassSubjectEntry }) {
   useClass12Title(`Class 12 ${entry.label}: coming soon`);
   return (
     <section data-testid="c12-coming-soon" data-subject={entry.slug}>
-      <Class12SubjectToggle current={entry.slug} />
       <header className="lt-et-hero">
         <span className="lt-et-cred">Coming soon</span>
         <h1>Class 12 {entry.label}</h1>
         <p>We are building Class 12 {entry.label} now. It is not ready yet, so there is nothing to study here today.</p>
+        <Class12SubjectToggle current={entry.slug} />
       </header>
       <div className="lt-et-empty">
         <Link className="lt-et-btn lt-et-btn--primary" to="/class-12">
@@ -51,23 +51,23 @@ function PaperChooser({ entry }: { entry: ClassSubjectEntry }) {
   };
   return (
     <section data-testid="c12-paper-chooser" data-subject={entry.slug}>
-      <Class12SubjectToggle current={entry.slug} />
       <header className="lt-et-hero">
         <span className="lt-et-cred">CBSE 2026-27</span>
         <h1>Which {entry.label} paper do you take?</h1>
         <p>
           Standard Mathematics (041) and Applied Mathematics (241) are different CBSE papers, and each has its own course
-          here. Choose yours. You can switch at any time.
+          here. Choose yours. You can change this later.
         </p>
+        <Class12SubjectToggle current={entry.slug} />
+        <Class12PaperSwitch entry={entry} value={chosen?.slug ?? null} onChange={go} />
+        {chosen && (
+          <div className="lt-et-filters">
+            <Link className="lt-et-btn lt-et-btn--primary" to={class12PaperPath(entry.slug, chosen.slug)} data-testid="c12-paper-continue">
+              Continue with {chosen.label}
+            </Link>
+          </div>
+        )}
       </header>
-      <Class12PaperSwitch entry={entry} value={chosen?.slug ?? null} onChange={go} />
-      {chosen && (
-        <div className="lt-et-filters">
-          <Link className="lt-et-btn lt-et-btn--primary" to={class12PaperPath(entry.slug, chosen.slug)} data-testid="c12-paper-continue">
-            Continue with {chosen.label}
-          </Link>
-        </div>
-      )}
     </section>
   );
 }
@@ -108,11 +108,11 @@ function LiveHome({ entry }: { entry: ClassSubjectEntry }) {
   useClass12Title(`Class 12 ${entry.label}`);
   return (
     <section data-testid="c12-subject-home" data-subject={entry.slug}>
-      <Class12SubjectToggle current={entry.slug} />
       <header className="lt-et-hero">
         <span className="lt-et-cred">CBSE 2026-27</span>
         <h1>Class 12 {entry.label}</h1>
         <p>{entry.codeLine}</p>
+        <Class12SubjectToggle current={entry.slug} />
       </header>
       <SurfaceCards entry={entry} />
     </section>
@@ -124,19 +124,19 @@ function PaperHome({ entry, paper }: { entry: ClassSubjectEntry; paper: Class12P
   const navigate = useNavigate();
   return (
     <section data-testid="c12-paper-home" data-subject={entry.slug} data-paper={paper.slug}>
-      <Class12SubjectToggle current={entry.slug} />
-      <Class12PaperSwitch
-        entry={entry}
-        value={paper.slug}
-        onChange={(p) => {
-          rememberMathsPaper(p);
-          navigate(class12PaperPath(entry.slug, p));
-        }}
-      />
       <header className="lt-et-hero">
         <span className="lt-et-cred">CBSE 2026-27 · subject code {paper.code}</span>
         <h1>Class 12 {paper.label}</h1>
         <p>Everything here is for {paper.label} ({paper.code}).</p>
+        <Class12SubjectToggle current={entry.slug} />
+        <Class12PaperSwitch
+          entry={entry}
+          value={paper.slug}
+          onChange={(p) => {
+            rememberMathsPaper(p);
+            navigate(class12PaperPath(entry.slug, p));
+          }}
+        />
       </header>
       <SurfaceCards entry={entry} paper={paper} />
     </section>
@@ -172,7 +172,7 @@ export function Class12SubjectSegment() {
         </Class12Page>
       );
     }
-    if (seg && seg in CLASS12_SURFACES) return <Navigate to={class12SurfacePath(entry.slug, seg as keyof typeof CLASS12_SURFACES, entry.papers[0].slug)} replace />;
+    if (seg && Object.hasOwn(CLASS12_SURFACES, seg)) return <Navigate to={class12SurfacePath(entry.slug, seg as keyof typeof CLASS12_SURFACES, entry.papers[0].slug)} replace />;
   }
   return <Navigate to={`/class-12/${entry.slug}`} replace />;
 }
