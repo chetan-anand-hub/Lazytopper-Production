@@ -384,4 +384,11 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_BOARD: CanonicalQuestion
     finalAnswer: "x^(cos x)(cos x/x − sin x log x) − 2^(sin x) cos x log 2",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/3",
   },
+  { id: "C12M-PYQ-2024-65-S-2-27a", classLevel: "12", subject: "Maths", topicKey: "c12-math-inverse-trigonometric-functions", subtopic: "Derivatives of sin⁻¹ x, cos⁻¹ x, tan⁻¹ x; implicit functions", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If y = cos⁻¹((1 − x²)/(1 + x²)), 0 < x < 1, then find dy/dx.",
+    answer: "dy/dx = 2/(1 + x²)",
+    solutionSteps: ["[1 mark] Put x = tan θ with θ ∈ (0, π/4). Then (1 − x²)/(1 + x²) = cos 2θ.", "[1 mark] Since 2θ ∈ (0, π/2) lies in [0, π], y = cos⁻¹(cos 2θ) = 2θ = 2 tan⁻¹x.", "[1 mark] dy/dx = 2/(1 + x²)."],
+    finalAnswer: "dy/dx = 2/(1 + x²)",
+    isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/S/2",
+  },
 ];
