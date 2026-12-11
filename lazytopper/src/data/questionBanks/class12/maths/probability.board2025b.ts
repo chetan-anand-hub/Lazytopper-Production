@@ -1,0 +1,43 @@
+// Class 12 Maths — CBSE board-paper PYQs 2025 (lane B: sets 65/2/2, 65/2/3, 65/4/2, 65/4/3, 65/5/1-3), chapter: probability
+// Source: CBSE Class XII Mathematics (041) 2025 question papers + marking schemes (cbse.gov.in). Transcribed from 200-dpi page images;
+// answers and step marks checked against each set's marking scheme. Notation as in the .pyq.ts files. ncertRef unset.
+import type { CanonicalQuestion } from "../../../predictionTypes";
+
+export const C12_MATHS_PROBABILITY_BOARD2025B: CanonicalQuestion[] = [
+  { id: "C12M-PYQ-2025-65-4-2-29a", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "Consider the experiment of tossing a coin. If the coin shows head, toss it again; but if it shows a tail, then throw a die. Find the conditional probability of the event A : 'the die shows a number greater than 3' given that B : 'there is at least one tail'.",
+    answer: "1/3",
+    solutionSteps: ["[1 mark] Sample space: HH, HT (each 1/4) and T1, ..., T6 (each 1/12). P(A ∩ B) = P(T4, T5, T6) = 3/12 = 1/4.", "[1 mark] P(B) = P(HT, T1, ..., T6) = 1/4 + 6/12 = 3/4.", "[1 mark] P(A|B) = P(A ∩ B)/P(B) = (1/4)/(3/4) = 1/3."],
+    finalAnswer: "1/3",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/4/2",
+  },
+  { id: "C12M-PYQ-2025-65-4-3-29b", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "In a city, a survey was conducted among residents about their preferred mode of commuting. It was found that 50% people preferred using public transport, 35% preferred using a bicycle and 20% use both public transport and a bicycle. If a person is selected at random, find the probability that : (i) The person uses only public transport. (ii) The person uses a bicycle, given that they also use the public transport. (iii) The person uses neither public transport nor a bicycle.",
+    answer: "(i) 3/10 (ii) 2/5 (iii) 7/20",
+    solutionSteps: ["[1 mark] Let T: uses public transport, B: uses a bicycle. P(T) = 50/100, P(B) = 35/100, P(T ∩ B) = 20/100. (i) P(only T) = P(T) − P(T ∩ B) = 50/100 − 20/100 = 30/100 = 3/10.", "[1 mark] (ii) P(B|T) = P(T ∩ B)/P(T) = (20/100)/(50/100) = 2/5.", "[1 mark] (iii) P(T′ ∩ B′) = 1 − P(T ∪ B) = 1 − [50/100 + 35/100 − 20/100] = 1 − 65/100 = 35/100 = 7/20."],
+    finalAnswer: "(i) 3/10 (ii) 2/5 (iii) 7/20",
+    isCompetencyBased: true, pyqYear: "2025", pyqSet: "65/4/3",
+  },
+  { id: "C12M-PYQ-2025-65-5-1-2", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "If P(A ∪ B) = 0·9 and P(A ∩ B) = 0·4, then P(A′) + P(B′) is :",
+    options: ["0·3", "1", "1·3", "0·7"],
+    answer: "0·7",
+    solutionSteps: ["[1 mark] P(A) + P(B) = P(A ∪ B) + P(A ∩ B) = 0.9 + 0.4 = 1.3, so P(A′) + P(B′) = 2 − 1.3 = 0.7. Correct option: (d)."],
+    finalAnswer: "(d) 0·7",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/5/1",
+  },
+  { id: "C12M-PYQ-2025-65-5-1-31a", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "The probability that a student buys a colouring book is 0.7 and that she buys a box of colours is 0.2. The probability that she buys a colouring book, given that she buys a box of colours, is 0.3. Find the probability that the student : (i) buys both the colouring book and the box of colours; (ii) buys a box of colours given that she buys the colouring book.",
+    answer: "(i) 3/50 (0.06)  (ii) 3/35",
+    solutionSteps: ["[0.5 mark] Let A = buys a colouring book, B = buys a box of colours: P(A) = 0.7, P(B) = 0.2, P(A|B) = 0.3.", "[0.5 mark] (i) P(A ∩ B) = P(A|B)·P(B) = 0.3 × 0.2.", "[1 mark] = 0.06 = 3/50.", "[1 mark] (ii) P(B|A) = P(A ∩ B)/P(A) = 0.06/0.7 = 3/35."],
+    finalAnswer: "(i) 3/50 (0.06)  (ii) 3/35",
+    isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/5/1",
+  },
+  { id: "C12M-PYQ-2025-65-5-1-38", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Total probability and Bayes' theorem", section: "E", marks: 4, format: "Case-Based", difficulty: "Medium", bloomSkill: "Applying",
+    questionText: "A gardener wanted to plant vegetables in his garden. Hence he bought 10 seeds of brinjal plant, 12 seeds of cabbage plant and 8 seeds of radish plant. The shopkeeper assured him of germination probabilities of brinjal, cabbage and radish to be 25%, 35% and 40% respectively. But before he could plant the seeds, they got mixed up in the bag and he had to sow them randomly. [figure: radish, cabbage and brinjal] Based upon the above information, answer the following questions : (i) Calculate the probability of a randomly chosen seed to germinate. (ii) What is the probability that it is a cabbage seed, given that the chosen seed germinates ?",
+    answer: "(i) 33/100 (ii) 14/33",
+    solutionSteps: ["[1 mark] Let A = the seed germinates, B, C, R = brinjal, cabbage, radish seed chosen: P(B) = 10/30, P(C) = 12/30, P(R) = 8/30; P(A|B) = 25/100, P(A|C) = 35/100, P(A|R) = 40/100.", "[1 mark] (i) P(A) = (10/30)(25/100) + (12/30)(35/100) + (8/30)(40/100) = 990/3000 = 33/100.", "[1 mark] (ii) P(C|A) = P(C)P(A|C)/P(A) = [(12/30)(35/100)]/(990/3000).", "[1 mark] = 42/99 = 14/33."],
+    finalAnswer: "(i) 33/100 (ii) 14/33",
+    isCompetencyBased: true, pyqYear: "2025", pyqSet: "65/5/1",
+  },
+];
