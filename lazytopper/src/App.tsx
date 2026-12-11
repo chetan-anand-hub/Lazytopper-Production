@@ -128,6 +128,7 @@ const DesktopCheckImprovePage = lazy(() => import("./pages/desktop/DesktopCheckI
 // one photo of their written answer, and it lands in the desktop session. No login
 // on the phone by design — the one-time token is the capability.
 const QrAnswerUploadPage = lazy(() => import("./pages/QrAnswerUploadPage"));
+const Class12App = lazy(() => import("./classes/class12/Class12App")); // C12-SURFACE S1: every /class-12 page
 // PR-E2a — ONE responsive worksheet generator (replaces the desktop + mobile
 // twins DesktopWorksheetsPage + app/Worksheets). Renders at every width; App
 // wraps it in DesktopShell at desktop width (isDesktopShellRoute) and the global
@@ -431,7 +432,7 @@ function MobileSelfChrome({
  * A prefix list so Full Mock (`/full-mock`) can join later with one entry. Exported as a
  * pure predicate for unit testing.
  */
-const BARE_FULLSCREEN_PREFIXES = ["/chapter-test", "/full-mock", "/tutor", "/u"] as const;
+const BARE_FULLSCREEN_PREFIXES = ["/chapter-test", "/full-mock", "/tutor", "/u", "/class-12"] as const; // /class-12: Class12Shell owns its chrome
 export function isBareFullScreenRoute(pathname: string): boolean {
   return BARE_FULLSCREEN_PREFIXES.some(
     (p) => pathname === p || pathname.startsWith(`${p}/`),
@@ -1107,7 +1108,7 @@ export default function App({ prerenderedRoute = null }: { prerenderedRoute?: Pr
             onClose={() => setPaletteOpen(false)}
             onSelect={handleCommandSelect}
           />
-          {!isDesktop && <TrialBanner />}
+          {!isDesktop && !/^\/class-12(\/|$)/.test(location.pathname) && <TrialBanner />}
         </>
       )}
       <ErrorBoundary level="global">
@@ -1517,6 +1518,7 @@ export default function App({ prerenderedRoute = null }: { prerenderedRoute?: Pr
               the friction this removes. The one-time token authorises it: 256-bit,
               5-minute, single-use, write-only, scoped to one slot. */}
           <Route path="/u/:token" element={withRouteSuspense(<QrAnswerUploadPage />)} />
+          <Route path="/class-12/*" element={withRouteSuspense(<Class12App />)} />
 
           {/* Catch-all: redirect unknown routes to a sensible default */}
           <Route path="*" element={<HomeRedirect />} />

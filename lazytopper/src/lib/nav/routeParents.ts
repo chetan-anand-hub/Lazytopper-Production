@@ -44,6 +44,8 @@ export const ROUTE_PARENTS: ReadonlyArray<readonly [string, RouteNavEntry]> = [
   ["/tutor/:grade/:subject/:topicKey", { noBack: true }],
   ["/tutor/:grade/:subject", { noBack: true }],
   ["/u/:token", { noBack: true }],
+  // C12-SURFACE S1: every Class 12 page sits inside Class12Shell, which owns its own Class 12 / Class 10 navigation.
+  ["/class-12/*", { noBack: true }],
 
   // Buying.
   ["/pricing", { parent: "/" }],
