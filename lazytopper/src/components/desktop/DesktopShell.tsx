@@ -576,7 +576,7 @@ export function DesktopShell({ children }: DesktopShellProps) {
                 <button
                   type="button"
                   onClick={() => {
-                    if (isTrialExpired && tier !== "premium") {
+                    if (isTrialExpired && tier !== "premium" && cls === "10") {
                       navigate(manageSubscriptionUrl);
                     } else {
                       setAccountOpen(true);
