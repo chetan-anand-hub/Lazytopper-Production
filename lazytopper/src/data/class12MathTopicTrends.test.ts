@@ -8,10 +8,8 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import {
-  CLASS12_TRENDS_EVIDENCE_LINE,
   CLASS12_TRENDS_EXAM_COUNT,
   CLASS12_TRENDS_EXAM_YEARS,
-  CLASS12_TRENDS_FOOTNOTE,
   class12ExpectedMarks,
   class12MathTopicTrends,
   class12TopicTrendList,
@@ -105,12 +103,9 @@ describe("class12MathTopicTrends - marks add up to CBSE's unit marks", () => {
 });
 
 describe("class12MathTopicTrends - evidence is what the 10-exam analysis supports", () => {
-  it("uses the owner-approved evidence sentence exactly, and a footnote on the thin years", () => {
-    expect(CLASS12_TRENDS_EVIDENCE_LINE).toBe(
-      "Based on 10 CBSE board exams (2016–2026; no exam was held in 2021), with recent years weighted more and adjusted for syllabus changes.",
-    );
-    expect(CLASS12_TRENDS_FOOTNOTE).toMatch(/2017/);
-    expect(CLASS12_TRENDS_FOOTNOTE).toMatch(/2022 was a Term II paper covering 6 chapters/);
+  it("the 10-exam basis (2016-2026, no exam in 2021) is what the page's evidence chip counts", () => {
+    // Owner ruling 11 Dec 2026 (21:01): the "What this is built from" sentence and footnote are gone from the page and
+    // from this file; the hero chip ("10 CBSE board exams, 2016 to 2026") carries the basis.
     expect(CLASS12_TRENDS_EXAM_COUNT).toBe(10);
     expect(CLASS12_TRENDS_EXAM_YEARS).toHaveLength(10);
     expect(CLASS12_TRENDS_EXAM_YEARS).not.toContain("2021" as never);
@@ -167,7 +162,17 @@ describe("class12MathTopicTrends - evidence is what the 10-exam analysis support
     expect(class12MathTopicTrends.difficultyDistributionPercent).toBeNull();
     const src = readFileSync(resolve(__dirname, "class12MathTopicTrends.ts"), "utf8");
     expect(src).not.toMatch(/competency-based share:|competencyShare|competencyPercent/);
-    const all = JSON.stringify(class12MathTopicTrends) + CLASS12_TRENDS_EVIDENCE_LINE;
+    const all = JSON.stringify(class12MathTopicTrends);
     expect(all).not.toMatch(/four exam years|21 (real )?(main )?(CBSE )?(board )?papers|Older papers/);
+  });
+});
+
+describe("C12 parity · every chapter has one short Class 10-style description line", () => {
+  it("present, one sentence, short, and not the paper-pattern summary", () => {
+    for (const t of Object.values(class12MathTopicTrends.topics)) {
+      expect(t.description, t.topicKey).toMatch(/^[A-Z].*\.$/);
+      expect(t.description.length, t.topicKey).toBeLessThanOrEqual(120);
+      expect(t.description, t.topicKey).not.toMatch(/current paper pattern|on average/);
+    }
   });
 });

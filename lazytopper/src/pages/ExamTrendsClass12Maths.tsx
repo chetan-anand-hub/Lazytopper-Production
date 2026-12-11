@@ -60,8 +60,8 @@ const BAND_DISPLAY: Record<Band, { label: string; definition: string; defaultOpe
 const BAND_INDEX: Record<Band, number> = { "must-crack": 1, "high-roi": 2, "good-to-do": 3 };
 
 const CONFIDENCE_LABEL: Record<Class12TopicTrend["evidence"]["confidence"], string> = {
-  high: "Evidence: High",
-  medium: "Evidence: Medium",
+  high: "High",
+  medium: "Medium",
 };
 const CONFIDENCE_CLASS: Record<Class12TopicTrend["evidence"]["confidence"], string> = {
   high: "lt-et-tier--high",
@@ -142,22 +142,14 @@ function ChapterCard({
               {CONFIDENCE_LABEL[ev.confidence]}
             </span>
           </div>
-          <div className="lt-et-unit">
-            Unit {topic.unit}: {unit.name} ({unit.cbseMarks} marks in CBSE&apos;s paper design)
-          </div>
-
-          <div className="lt-et-blurb">{topic.summary}</div>
+          {/* C12 parity: the closed card reads like Class 10's: title + chip, one line, marks bar, Expect, the note. */}
+          <div className="lt-et-blurb">{topic.description}</div>
 
           <div className="lt-et-weight">
             <span className="lt-et-bar">
               <span className={`lt-et-barfill ${barClass((marks / maxMarks) * 100)}`} />
             </span>
             <span className="lt-et-marks">~{fmt1(marks)} marks</span>
-          </div>
-
-          <div className="lt-et-evidence">
-            Over the 10 exams it averaged {fmt1(ev.avgMarks10y)} marks a paper (recent exams counted more) and
-            carried 5 or more marks in about {ev.papersWith5PlusMarksPct}% of them.
           </div>
 
           <div className="lt-et-expect">
@@ -181,10 +173,18 @@ function ChapterCard({
           <details className="lt-et-within">
             <summary>Marks by exam, and where they sit inside this chapter</summary>
             <p>
+              Unit {topic.unit}: {unit.name} ({unit.cbseMarks} marks in CBSE&apos;s paper design).
+            </p>
+            <p>{topic.summary}</p>
+            <p>
+              Over the 10 exams it averaged {fmt1(ev.avgMarks10y)} marks a paper (recent exams counted more) and
+              carried 5 or more marks in about {ev.papersWith5PlusMarksPct}% of them.
+            </p>
+            <p>
               Marks in each exam (on an 80-mark scale, syllabus-adjusted):{" "}
               {CLASS12_TRENDS_EXAM_YEARS.map((y) => {
                 const v = ev.perYear[y];
-                const tag = y === "2017" ? "†" : y === "2018" ? "†" : y === "2022" ? " (Term II)" : "";
+                const tag = y === "2017" ? " (published collection)" : y === "2018" ? " (one paper set)" : y === "2022" ? " (Term II)" : "";
                 return `${y}${tag} ${v === null ? "not assessed" : fmt1(v)}`;
               }).join(", ")}
               .
