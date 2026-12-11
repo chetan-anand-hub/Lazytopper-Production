@@ -403,6 +403,7 @@ import { C12_MATHS_LINEAR_PROGRAMMING_AUTHORED3 } from "./linear-programming.aut
 import { C12_MATHS_MATRICES_AUTHORED3 } from "./matrices.authored3";
 import { C12_MATHS_PROBABILITY_AUTHORED3 } from "./probability.authored3";
 import { C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3 } from "./relations-and-functions.authored3";
+import { C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3 } from "./application-of-integrals.authored3";
 export const class12MathsBank: CanonicalQuestion[] = [
   // C12-BOARD-2024-S123 spreads begin
   ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2024S123,
@@ -765,4 +766,5 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_MATRICES_AUTHORED3,
   ...C12_MATHS_PROBABILITY_AUTHORED3,
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3,
+  ...C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3,
 ];
