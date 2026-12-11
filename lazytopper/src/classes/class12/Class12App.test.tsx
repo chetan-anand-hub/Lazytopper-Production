@@ -1,4 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 
@@ -26,6 +28,7 @@ function renderAt(url: string) {
 
 afterEach(() => {
   cleanup();
+  localStorage.clear();
   document.head.querySelectorAll('meta[name="robots"]').forEach((m) => m.remove());
 });
 
@@ -66,10 +69,41 @@ describe("C12 S1 · subject pages", () => {
     });
   }
 
-  it("/class-12/maths is the live Maths home", () => {
+  it("/class-12/maths asks which paper (Standard 041 / Applied 241), with nothing preselected the first time", () => {
     renderAt("/class-12/maths");
-    expect(screen.getByTestId("c12-subject-home").getAttribute("data-subject")).toBe("maths");
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Class 12 Maths");
+    expect(screen.getByTestId("c12-paper-chooser").getAttribute("data-subject")).toBe("maths");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Which Maths paper do you take?");
+    const radios = [...screen.getByTestId("c12-paper-switch").querySelectorAll("input[type=radio]")] as HTMLInputElement[];
+    expect(radios.map((r) => [r.value, r.checked])).toEqual([
+      ["standard", false],
+      ["applied", false],
+    ]);
+    expect(screen.queryByTestId("c12-paper-continue")).toBeNull();
+  });
+
+  it("choosing a paper remembers it and opens that paper; next time it is preselected with Continue", () => {
+    const first = renderAt("/class-12/maths");
+    fireEvent.click(screen.getByTestId("c12-paper-applied"));
+    expect(screen.getByTestId("loc").textContent).toBe("/class-12/maths/applied");
+    expect(localStorage.getItem("lt.c12.mathsPaper")).toBe("applied");
+    first.unmount();
+    renderAt("/class-12/maths");
+    expect((screen.getByTestId("c12-paper-applied") as HTMLInputElement).checked).toBe(true);
+    expect(screen.getByTestId("c12-paper-continue").getAttribute("href")).toBe("/class-12/maths/applied");
+  });
+
+  it("the chooser never implies one pass covers both papers, and shows no price", () => {
+    const { container } = renderAt("/class-12/maths");
+    expect(container.textContent).toMatch(/each has its own course/);
+    expect(container.textContent).not.toMatch(/₹|price|both papers|one pass|trial/i);
+  });
+
+  it("/class-12/maths/standard is the Standard paper's home, with the paper switch", () => {
+    renderAt("/class-12/maths/standard");
+    expect(screen.getByTestId("c12-paper-home").getAttribute("data-paper")).toBe("standard");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Class 12 Standard Mathematics");
+    fireEvent.click(screen.getByTestId("c12-paper-applied"));
+    expect(screen.getByTestId("loc").textContent).toBe("/class-12/maths/applied");
   });
 
   it("the Class 10 segmented toggle lists all four subjects and marks the current one", () => {
@@ -89,6 +123,11 @@ describe("C12 S1 · unknown addresses fall back inside Class 12", () => {
     ["/class-12/Maths", "/class-12"],
     ["/class-12/maths/not-a-surface", "/class-12/maths"],
     ["/class-12/physics/exam-trends", "/class-12/physics"],
+    ["/class-12/maths/exam-trends", "/class-12/maths/standard/exam-trends"],
+    ["/class-12/maths/bogus", "/class-12/maths"],
+    ["/class-12/maths/bogus/exam-trends", "/class-12/maths"],
+    ["/class-12/physics/standard", "/class-12/physics"],
+    ["/class-12/biology/exam-trends", "/class-12/biology"],
     ["/class-12/english/exam-trends", "/class-12"],
   ])("%s -> %s", (from, to) => {
     renderAt(from);
@@ -102,10 +141,10 @@ describe("C12 S1 · head tags", () => {
     meta.setAttribute("name", "robots");
     meta.setAttribute("content", "index, follow");
     document.head.appendChild(meta);
-    const view = renderAt("/class-12/maths");
+    const view = renderAt("/class-12/maths/standard");
     expect(document.head.querySelectorAll('meta[name="robots"]').length).toBe(1);
     expect(meta.getAttribute("content")).toBe(CLASS12_ROBOTS);
-    expect(document.title).toBe("Class 12 Maths | LazyTopper");
+    expect(document.title).toBe("Class 12 Standard Mathematics | LazyTopper");
     view.unmount();
     expect(meta.getAttribute("content")).toBe("index, follow");
   });
@@ -126,5 +165,66 @@ describe("C12 S1 · head tags", () => {
     expect(document.head.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("noindex, follow");
     view.unmount();
     expect(document.head.querySelector('meta[name="robots"]')).toBeNull();
+  });
+});
+
+describe("C12 S2 · Maths Exam Trends per paper", () => {
+  it("Standard (041): the merged Class 12 Maths Exam Trends view, with the subject toggle and paper switch inside it", async () => {
+    renderAt("/class-12/maths/standard/exam-trends");
+    const wrap = screen.getByTestId("c12-exam-trends");
+    expect(wrap.getAttribute("data-paper")).toBe("standard");
+    expect(await screen.findByText(/Every chapter ranked into three priority bands/)).toBeTruthy();
+    const view = wrap.querySelector('[data-exam-trends="class12-maths"]')!;
+    expect(view.querySelectorAll("[data-band]").length).toBeGreaterThan(0);
+    expect(view.querySelector('[data-testid="c12-subject-switcher"]')).not.toBeNull();
+    expect((view.querySelector('[data-testid="c12-paper-standard"]') as HTMLInputElement).checked).toBe(true);
+    expect(document.title).toBe("Class 12 Standard Mathematics Exam Trends | LazyTopper");
+  });
+
+  it("Applied (241): an honest coming-soon, no trends data shown", () => {
+    renderAt("/class-12/maths/applied/exam-trends");
+    const soon = screen.getByTestId("c12-exam-trends-soon");
+    expect(soon.textContent).toMatch(/Applied Mathematics \(241\) is on its way/);
+    expect(document.querySelector("[data-band]")).toBeNull();
+  });
+
+  it("the paper switch on Exam Trends keeps Exam Trends", async () => {
+    renderAt("/class-12/maths/standard/exam-trends");
+    await screen.findByTestId("c12-paper-applied");
+    fireEvent.click(screen.getByTestId("c12-paper-applied"));
+    expect(screen.getByTestId("loc").textContent).toBe("/class-12/maths/applied/exam-trends");
+  });
+
+  it("each paper home links to its own Exam Trends", () => {
+    for (const p of ["standard", "applied"]) {
+      const v = renderAt(`/class-12/maths/${p}`);
+      expect(document.querySelector('a[data-surface="exam-trends"]')?.getAttribute("href")).toBe(`/class-12/maths/${p}/exam-trends`);
+      v.unmount();
+    }
+  });
+
+  it("the subject toggle on Exam Trends goes to the other subjects' homes (none serves Exam Trends yet)", async () => {
+    renderAt("/class-12/maths/standard/exam-trends");
+    const seg = (await screen.findByTestId("c12-subject-switcher")).querySelector(".lt-et-seg")!;
+    expect([...seg.querySelectorAll("button")].map((b) => b.getAttribute("data-to"))).toEqual([
+      "/class-12/maths",
+      "/class-12/physics",
+      "/class-12/chemistry",
+      "/class-12/biology",
+    ]);
+  });
+
+  it("no link leaves Class 12 from Exam Trends (no per-chapter actions yet)", async () => {
+    renderAt("/class-12/maths/standard/exam-trends");
+    await screen.findByText(/Every chapter ranked/);
+    const hrefs = [...document.querySelectorAll("a")].map((a) => a.getAttribute("href") ?? "");
+    expect(hrefs.filter((h) => !h.startsWith("/class-12"))).toEqual([]);
+  });
+
+  it("the Class 12 pages never import a Class 12 question bank, grading, payment or Firestore module", () => {
+    for (const f of ["Class12App.tsx", "Class12Page.tsx", "Class12SubjectPicker.tsx", "Class12SubjectHome.tsx", "Class12ExamTrends.tsx", "trendsPages.ts", "paperPref.ts", "../registry.ts"]) {
+      const src = readFileSync(resolve(__dirname, f), "utf8");
+      expect(src, f).not.toMatch(/questionBanks|firebase|firestore|razorpay|grade(Structured|Service)|checkSolution|subscription/i);
+    }
   });
 });

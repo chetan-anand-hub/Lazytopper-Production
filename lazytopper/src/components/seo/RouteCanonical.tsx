@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { appBasename, canonicalFor } from "../../config/canonicalUrl";
 import { useScrollTopOnRouteChange } from "../../hooks/useScrollTopOnRouteChange";
+import { useClass12GradeRedirect } from "../../classes/class12GradeRedirect";
 
 /**
  * ROUTE CANONICAL — writes this page's own address into the document head.
@@ -30,6 +31,9 @@ export default function RouteCanonical({ basename }: { basename?: string }): nul
   // SCROLL-TOP-1 — this is the one component mounted once at the router root outside the
   // forbidden shell files, so the route-change scroll reset rides here (it renders nothing).
   useScrollTopOnRouteChange();
+  // C12 S2 — a Class 10 `:grade` route reached with grade 12 goes to its /class-12 equivalent (rides here for the
+  // same reason as the scroll reset: one mount at the router root, outside the forbidden shell files).
+  useClass12GradeRedirect();
 
   useEffect(() => {
     // ONE string. Both tags below are written from this and nothing else.

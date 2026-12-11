@@ -297,8 +297,10 @@ const CSS = `
 }
 
 .lt-landing-cls{display:flex;gap:6px;padding:0 var(--pad)}
-.lt-landing-cls button{font:inherit;font-size:12px;font-weight:700;padding:6px 13px;border-radius:999px;
+.lt-landing-cls button,.lt-landing-cls a{font:inherit;font-size:12px;font-weight:700;padding:6px 13px;border-radius:999px;
   border:1px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;min-height:44px}
+.lt-landing-cls a{display:inline-flex;align-items:center;text-decoration:none}
+.lt-landing-cls__tabs{display:flex;gap:6px}
 .lt-landing-cls button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .lt-landing-cls button[disabled]{opacity:.45;cursor:default}
 
@@ -656,16 +658,18 @@ export default function Welcome() {
           </nav>
         </div>
 
-        <div className="lt-landing-cls" role="tablist" aria-label="Class">
-          <button type="button" role="tab" aria-selected="true">
-            Class 10
-          </button>
-          <button type="button" role="tab" aria-selected="false" disabled>
-            Class 11 &middot; soon
-          </button>
-          <button type="button" role="tab" aria-selected="false" disabled>
-            Class 12 &middot; soon
-          </button>
+        <div className="lt-landing-cls">
+          <div className="lt-landing-cls__tabs" role="tablist" aria-label="Class">
+            <button type="button" role="tab" aria-selected="true">
+              Class 10
+            </button>
+            <button type="button" role="tab" aria-selected="false" disabled>
+              Class 11 &middot; soon
+            </button>
+          </div>
+          <Link to="/class-12" aria-label="Class 12 (opens Class 12 section)" data-testid="landing-class12-chip">
+            Class 12
+          </Link>
         </div>
 
         {/* ADDENDUM-A A3 — the "BOARDS: FEBRUARY 2027" pill is REMOVED. It was a

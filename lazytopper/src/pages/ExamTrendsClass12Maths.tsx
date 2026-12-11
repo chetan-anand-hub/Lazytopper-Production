@@ -1,10 +1,8 @@
 import React, { useMemo, useState } from "react";
 
 import {
-  CLASS12_TRENDS_EVIDENCE_LINE,
   CLASS12_TRENDS_EXAM_COUNT,
   CLASS12_TRENDS_EXAM_YEARS,
-  CLASS12_TRENDS_FOOTNOTE,
   class12ExpectedMarks,
   class12MathTopicTrends,
   class12UnitMarks,
@@ -31,8 +29,9 @@ import { EXAM_TRENDS_CLASS12_STYLES } from "./examTrendsClass12.styles";
  *   - "Expect" is a SHAPE (usual question forms), never "the paper will ask X".
  *   - The marks label is "~N marks", the unit-scaled estimate; the bar is for shape only and its ratio is never printed.
  * Class 12 specifics:
- *   - The evidence line is the owner-approved sentence for the 10-exam analysis (2016-2026, no exam in 2021), word for
- *     word from EXAM_TRENDS_10Y.md, with a footnote on the thin years (2017, 2018, 2022).
+ *   - The hero's evidence chip says the page rests on the 10-exam analysis (2016-2026), as Class 10's "Ten years of real
+ *     CBSE papers" chip does. Owner ruling 11 Dec 2026 (21:01): no separate "What this is built from" block; the hero
+ *     matches the Class 10 hero's structure (chip, title, one line, the subject toggle).
  *   - No competency-based share is claimed (unconfirmed from CBSE documents).
  */
 
@@ -61,8 +60,8 @@ const BAND_DISPLAY: Record<Band, { label: string; definition: string; defaultOpe
 const BAND_INDEX: Record<Band, number> = { "must-crack": 1, "high-roi": 2, "good-to-do": 3 };
 
 const CONFIDENCE_LABEL: Record<Class12TopicTrend["evidence"]["confidence"], string> = {
-  high: "Evidence: High",
-  medium: "Evidence: Medium",
+  high: "High",
+  medium: "Medium",
 };
 const CONFIDENCE_CLASS: Record<Class12TopicTrend["evidence"]["confidence"], string> = {
   high: "lt-et-tier--high",
@@ -143,22 +142,14 @@ function ChapterCard({
               {CONFIDENCE_LABEL[ev.confidence]}
             </span>
           </div>
-          <div className="lt-et-unit">
-            Unit {topic.unit}: {unit.name} ({unit.cbseMarks} marks in CBSE&apos;s paper design)
-          </div>
-
-          <div className="lt-et-blurb">{topic.summary}</div>
+          {/* C12 parity: the closed card reads like Class 10's: title + chip, one line, marks bar, Expect, the note. */}
+          <div className="lt-et-blurb">{topic.description}</div>
 
           <div className="lt-et-weight">
             <span className="lt-et-bar">
               <span className={`lt-et-barfill ${barClass((marks / maxMarks) * 100)}`} />
             </span>
             <span className="lt-et-marks">~{fmt1(marks)} marks</span>
-          </div>
-
-          <div className="lt-et-evidence">
-            Over the 10 exams it averaged {fmt1(ev.avgMarks10y)} marks a paper (recent exams counted more) and
-            carried 5 or more marks in about {ev.papersWith5PlusMarksPct}% of them.
           </div>
 
           <div className="lt-et-expect">
@@ -182,10 +173,18 @@ function ChapterCard({
           <details className="lt-et-within">
             <summary>Marks by exam, and where they sit inside this chapter</summary>
             <p>
+              Unit {topic.unit}: {unit.name} ({unit.cbseMarks} marks in CBSE&apos;s paper design).
+            </p>
+            <p>{topic.summary}</p>
+            <p>
+              Over the 10 exams it averaged {fmt1(ev.avgMarks10y)} marks a paper (recent exams counted more) and
+              carried 5 or more marks in about {ev.papersWith5PlusMarksPct}% of them.
+            </p>
+            <p>
               Marks in each exam (on an 80-mark scale, syllabus-adjusted):{" "}
               {CLASS12_TRENDS_EXAM_YEARS.map((y) => {
                 const v = ev.perYear[y];
-                const tag = y === "2017" ? "†" : y === "2018" ? "†" : y === "2022" ? " (Term II)" : "";
+                const tag = y === "2017" ? " (published collection)" : y === "2018" ? " (one paper set)" : y === "2022" ? " (Term II)" : "";
                 return `${y}${tag} ${v === null ? "not assessed" : fmt1(v)}`;
               }).join(", ")}
               .
@@ -264,11 +263,15 @@ export interface ExamTrendsClass12MathsProps {
   topics?: Record<string, Class12TopicTrend>;
   /** Per-chapter action buttons (Learn, Practice ...), supplied by the routing lane. Renders nothing when absent. */
   renderActions?: (topic: Class12TopicTrend) => React.ReactNode;
+  /** C12 S2: the page's toolbar (subject toggle, paper switch), drawn at the foot of the hero, where Class 10 draws its
+   *  Maths | Science toggle. Renders nothing when absent. */
+  toolbar?: React.ReactNode;
 }
 
 export default function ExamTrendsClass12Maths({
   topics = class12MathTopicTrends.topics,
   renderActions,
+  toolbar,
 }: ExamTrendsClass12MathsProps) {
   const [openBands, setOpenBands] = useState<Record<Band, boolean>>(() => ({
     "must-crack": BAND_DISPLAY["must-crack"].defaultOpen,
@@ -295,7 +298,6 @@ export default function ExamTrendsClass12Maths({
   return (
     <div className="lt-et" data-exam-trends="class12-maths">
       <style>{EXAM_TRENDS_CLASS12_STYLES}</style>
-
       <header className="lt-et-hero">
         <span className="lt-et-cred">
           <IconAward />
@@ -303,24 +305,12 @@ export default function ExamTrendsClass12Maths({
         </span>
         <h1>Exam Trends</h1>
         <p>
-          Class 12 Maths. Every chapter ranked into three priority bands. Start at the top: the band is the
-          verdict, so you never have to weigh marks against frequency yourself.
+          Every chapter ranked into three priority bands. Start at the top: the band is the verdict, so you never have to
+          weigh marks against frequency yourself.
         </p>
+        {/* C12 parity: the subject toggle and paper switch sit inside the hero, as Class 10's Maths | Science does. */}
+        {toolbar}
       </header>
-
-      <div className="lt-et-basis">
-        <p>
-          <strong>What this is built from.</strong> {CLASS12_TRENDS_EVIDENCE_LINE}
-        </p>
-        <p>
-          CBSE gives marks for each unit, never for each chapter. The marks shown for a chapter are an estimate
-          from these real papers, scaled so the chapters of each unit add up to CBSE&apos;s 2026-27 unit marks.
-          They are not CBSE figures, and any one paper can differ.
-        </p>
-        <p>
-          † {CLASS12_TRENDS_FOOTNOTE} Recent exams carry more weight.
-        </p>
-      </div>
 
       {!hasTopics ? (
         <div className="lt-et-empty">No chapter trends to show yet.</div>

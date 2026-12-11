@@ -79,6 +79,8 @@ export const HOME_TILE_CSS = `
  *   - the mobile brand bar, the Class 10 /browse one (MobileHome's header values: logo 26px r7, Fraunces 600 15px,
  *     padding 11px 14px, white with an hsl(220,18%,90%) rule);
  *   - the subject toggle sized to fit four subjects at 360px, scrolling inside its pill below that.
+ * Selectors carry the base class too (.lt-et-seg.lt-c12-seg, .lt-ss.lt-c12-ss): on Exam Trends the base sheet is
+ * injected AFTER this one, so equal specificity would lose.
  */
 export const CLASS12_PAGE_CSS = `
 .lt-c12-accent { --a: hsl(152, 55%, 45%); --a-deep: hsl(152,60%,34%); --a-shadow: hsla(152,55%,30%,.55); }
@@ -98,10 +100,13 @@ export const CLASS12_PAGE_CSS = `
 .lt-c12-brandbar__brand img { border-radius: 7px; display: block; }
 .lt-c12-brandbar__right { flex-shrink: 0; display: flex; align-items: center; gap: 8px; }
 .lt-c12-underbar { padding-bottom: 96px; }
-.lt-c12-seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-.lt-c12-seg::-webkit-scrollbar { display: none; }
-.lt-c12-seg button { flex-shrink: 0; }
+.lt-et-seg.lt-c12-seg { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.lt-et-seg.lt-c12-seg::-webkit-scrollbar { display: none; }
+.lt-et-seg.lt-c12-seg button { flex-shrink: 0; }
 @media (max-width: 420px) {
-  .lt-c12-seg button { padding-left: 10px; padding-right: 10px; }
+  .lt-et-seg.lt-c12-seg button { padding-left: 8px; padding-right: 8px; }
 }
+/* S2: the Standard / Applied paper switch as a compact pill in the hero (the Class 10 lt-ss radiogroup, sized down). */
+.lt-ss.lt-c12-ss { display: inline-grid; grid-template-columns: repeat(2, auto); margin-top: 10px; padding: 3px; border-radius: 13px; }
+.lt-ss.lt-c12-ss .lt-ss__opt { min-height: 40px; padding: 0 14px; font-size: 13px; white-space: nowrap; }
 `;
