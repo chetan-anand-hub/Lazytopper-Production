@@ -96,16 +96,14 @@ describe("ExamTrendsClass12Maths - honest copy", () => {
     expect(within(card).getByText(/Random variable, probability distribution and mean left the CBSE syllabus/)).toBeTruthy();
   });
 
-  it("the three bank-incomplete chapters show their caveat", () => {
+  it("the three former bank-incomplete chapters show no internal bank note (removed, C12 S2 review)", () => {
     render(<ExamTrendsClass12Maths />);
     openAll();
-    for (const k of ["inverse-trigonometric-functions", "application-of-integrals"]) {
+    for (const k of ["inverse-trigonometric-functions", "continuity-and-differentiability", "application-of-integrals"]) {
       const card = document.querySelector<HTMLElement>(`[data-topic-key="c12-math-${k}"]`)!;
-      expect(within(card).getByText(/restored to the question bank on 11 Dec 2026/)).toBeTruthy();
+      expect(card, k).not.toBeNull();
+      expect(card.textContent, k).not.toMatch(/question bank|11 Dec 2026|unplaced/);
     }
-    // C12 S2 review: the Continuity and Differentiability note is removed (under a mark a paper, nothing to act on).
-    const cd = document.querySelector<HTMLElement>('[data-topic-key="c12-math-continuity-and-differentiability"]')!;
-    expect(cd.textContent).not.toMatch(/question bank|11 Dec 2026|unplaced/);
   });
 
   it("Integrals says the slide is gentle; volatile chapters get the swing caution", () => {

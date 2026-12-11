@@ -279,7 +279,6 @@ const topics: Record<string, Class12TopicTrend> = {
       formsPerPaper: {"5-mk LA": 0.76, "1-mk MCQ": 0.48, "4-mk case study": 0.29},
       confidence: "medium",
       note: "Its 10-exam figure sits just under 5 marks because some older area questions are no longer in the syllabus and 2017 is thinly covered; since 2023 it has run 5.2 to 5.9 marks a paper. We rank it High-ROI.",
-      bankIncompleteNote: "A few board questions of one type (area of a triangle formed by three lines) were restored to the question bank on 11 Dec 2026. Any still unplaced would only raise this chapter slightly (well under a mark a paper).",
     },
   },
   "linear-programming": {
@@ -358,7 +357,6 @@ const topics: Record<string, Class12TopicTrend> = {
       singlePaperRange: [1.02, 5.0],
       formsPerPaper: {"2-mk VSA": 1.05, "1-mk MCQ": 0.67, "1-mk A-R": 0.29},
       confidence: "medium",
-      bankIncompleteNote: "A few board questions of one inverse-trigonometric type (simplifying with one substitution) were restored to the question bank on 11 Dec 2026. Any still unplaced would only raise this chapter slightly (well under a mark a paper).",
     },
   },
 };

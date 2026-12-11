@@ -149,12 +149,11 @@ describe("class12MathTopicTrends - evidence is what the 10-exam analysis support
     for (const k of ["inverse-trigonometric-functions", "continuity-and-differentiability", "application-of-integrals", "probability"]) {
       expect(class12MathTopicTrends.topics[k].evidence.confidence, k).toBe("medium");
     }
-    for (const k of ["inverse-trigonometric-functions", "application-of-integrals"]) {
-      expect(class12MathTopicTrends.topics[k].evidence.bankIncompleteNote, k).toBeTruthy();
+    // C12 S2 review (coordinator, 11 Dec 2026): the three bank notes were removed; each moved a chapter by under a
+    // mark a paper and gave a student nothing to act on. Their evidence stays Medium (asserted above).
+    for (const k of ["inverse-trigonometric-functions", "continuity-and-differentiability", "application-of-integrals"]) {
+      expect(class12MathTopicTrends.topics[k].evidence.bankIncompleteNote, k).toBeUndefined();
     }
-    // C12 S2 review (coordinator, 11 Dec 2026): the Continuity and Differentiability note was removed; its effect is
-    // under a mark a paper and it gave a student nothing to act on. Its evidence stays Medium.
-    expect(class12MathTopicTrends.topics["continuity-and-differentiability"].evidence.bankIncompleteNote).toBeUndefined();
   });
 
   it("volatile is flagged wherever single papers swing by 8 marks or more", () => {
