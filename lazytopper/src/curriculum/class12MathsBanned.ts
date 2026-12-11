@@ -5,6 +5,11 @@
 // and line)" REMOVED from this list (now IN, with an axis); "Area between two curves" stays OUT; principal-value reductions are IN;
 // identity-based simplification and proofs stay OUT. The scout JSON is unchanged (its sha256 is unchanged), so a regeneration
 // via build.mjs would re-add the string until the scout is revised.
+// HAND-EDIT 11 Dec 2026 (C12-SYLLABUS-RULINGS-2, owner ruling ~07:55 IST): (a) simplifying an inverse-trig expression with ONE substitution
+// (e.g. tan⁻¹(cos x/(1 − sin x)); boards 2023 65/C/1 Q22a, 2025 65/4/2 Q22a) is IN, and (c) differentiating an inverse-trig expression after
+// a substitution (e.g. d/dx sin⁻¹(2x/(1 + x²))) is IN; inverse-trig PROOFS using identities stay OUT, so the two identity strings below are
+// KEPT for proofs only. (b) the area of a triangle formed by three lines, found by integration, is IN; "Area between two curves" stays OUT.
+// Rows for the IN types carry their own `in` subtopic strings (see class12Maths.ts), so these exact-match strings no longer touch them.
 // Owner rulings folded in: 5 Dec 2026 (determinant properties OUT), 10 Dec 2026 (area: curve + slanted line and area
 // between two curves OUT; inverse-trig identity/formula simplification and proofs OUT).
 // Match semantics = scripts/src/syllabusGuard.ts: EXACT, full-string match on a row's `subtopic`.
