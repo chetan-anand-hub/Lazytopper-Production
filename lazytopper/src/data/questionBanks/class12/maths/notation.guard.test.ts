@@ -15,7 +15,7 @@
 //   3. uses U+2212 for minus: no ASCII "-" between two operands or before a number;
 //   4. carries no character the PDF text fonts lack outside a maths span (combining marks U+0300–036F / U+20D0–20FF,
 //      modifier letters ˣ ʸ ᵗ ᵀ ᵢ ⱼ …, ℝ, ⟹, ⟨⟩, ⋃) — those must be inside KaTeX;
-//   5. contains no mojibake (Ã, â€, Â, U+FFFD), no `$`, no private-use glyphs;
+//   5. contains no mojibake (U+00C3, U+00E2 U+20AC, U+00C2, U+FFFD), no `$`, no private-use glyphs;
 //   6. NON-PYQ: no P(A/B), no `ln`, no complement bar in probability, no \mathbb, no \int\limits;
 //      PYQ: a definite integral uses \int\limits (the paper's layout);
 //   7. puts no raw middle dot between digits inside a maths span (decimal point or product? write 0.35 or \cdot);
@@ -70,7 +70,7 @@ export function notationErrors(text: string, mode: Mode = "ncert", topicKey = ""
   // operand = digit, closing bracket or a lone letter (a variable); "juice - vitamin" and "all - (i)" are prose dashes
   if (/(?:(?<=[0-9)\]])|(?<=(?<![A-Za-z])[a-z])) - (?=[0-9(\[]|[a-z](?![A-Za-z]))|(?:(?<=[[,(=])|(?<=[[,(=] ))-(?=\d)/.test(outside)) errs.push("ASCII hyphen used as minus");
   if (NOT_IN_PDF_FONTS.test(outside)) errs.push("character the PDF text fonts lack, outside maths");
-  if (/Ã|â€|Â(?!\w)|�|\$|[-]/.test(text)) errs.push("mojibake / $ / private-use glyph");
+  if (/\u00C3|\u00E2\u20AC|\u00C2(?!\w)|\uFFFD|\$|[\uE000-\uF8FF]/.test(text)) errs.push("mojibake / $ / private-use glyph");
   if (mode === "ncert") {
     if (/P\(\s?[A-Z][₁-₉]?[′̄]?\s?\/\s?[A-Z]/.test(text)) errs.push("P(A/B): NCERT writes P(A|B)");
     if (/(?<![A-Za-z\\])ln(?![A-Za-z])/.test(text)) errs.push("ln: NCERT writes log");
@@ -151,7 +151,7 @@ describe("Class 12 Maths notation guard", () => {
     expect(notationErrors("a⃗ + b⃗")).toContain("character the PDF text fonts lack, outside maths");
     expect(notationErrors("yˣ")).toContain("character the PDF text fonts lack, outside maths");
     expect(notationErrors("p ⟹ q", "pyq")).toContain("character the PDF text fonts lack, outside maths");
-    expect(notationErrors("Ã©")).toContain("mojibake / $ / private-use glyph");
+    expect(notationErrors("\u00C3\u00A9")).toContain("mojibake / $ / private-use glyph");
     expect(notationErrors("P(A/B) = 0.3")).toContain("P(A/B): NCERT writes P(A|B)");
     expect(notationErrors("y = ln x")).toContain("ln: NCERT writes log");
     expect(notationErrors("P(Ā) = 0.4", "ncert", "c12-math-probability")).toContain("complement bar: NCERT writes E′");
