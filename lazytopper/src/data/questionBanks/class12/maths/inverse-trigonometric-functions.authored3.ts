@@ -171,7 +171,7 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "A phone app shows the tilt of a door that opens from 0 to π radians. The door's sensor reports s = sin α, where α is the true angle of the door (0 ≤ α ≤ π), and the app displays β = sin⁻¹ s, using the principal value branch. Based on the above information, answer the following questions: (i) Find the angle displayed when the true angle is π/3. (ii) Find the angle displayed when the true angle is 5π/6. (iii)(a) For which true angles α in [0, π] does the app display the true angle? Justify your answer.",
     "answer": "(i) π/3 (ii) π/6 (iii)(a) 0 ≤ α ≤ π/2",
@@ -197,7 +197,7 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "A phone app shows the tilt of a door that opens from 0 to π radians. The door's sensor reports s = sin α, where α is the true angle of the door (0 ≤ α ≤ π), and the app displays β = sin⁻¹ s, using the principal value branch. Based on the above information, answer the following questions: (i) Find the angle displayed when the true angle is π/3. (ii) Find the angle displayed when the true angle is 5π/6. (iii)(b) The app displays π/4. Find all the possible true angles of the door.",
     "answer": "(i) π/3 (ii) π/6 (iii)(b) α = π/4 or 3π/4",
@@ -225,16 +225,16 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In a mathematics exhibition in Bhubaneswar, a student displays the graph of y = cos⁻¹(2x − 1) on a chart. [Figure: the graph of y = cos⁻¹(2x − 1), drawn as one decreasing curve from its left end point to its right end point; the x-axis is marked at 0, 1/2 and 1 and the y-axis at π/2 and π; the end points are shown as solid dots.] Based on the above information, answer the following questions: (i) Find the domain of the function whose graph is shown. (ii) Find the range of the function. (iii)(a) Find the value of x for which y = 2π/3.",
-    "answer": "(i) [0, 1] (ii) [0, π] (iii)(a) x = 1/4",
+    "questionText": "The graph of the function y = cos⁻¹((x − 3)/2) is shown. [Figure: one decreasing curve drawn between its two end points, which are shown as solid dots; the x-axis is marked at 1, 3 and 5 and the y-axis at π/2 and π; the dashed line y = π/2 is drawn.] Based on the above information, answer the following questions: (i) Find the domain of the function whose graph is shown. (ii) Find the range of the function. (iii)(a) Find the value of x for which y = 2π/3.",
+    "answer": "(i) [1, 5] (ii) [0, π] (iii)(a) x = 2",
     "solutionSteps": [
-      "[1 mark] (i) cos⁻¹(2x − 1) is defined when −1 ≤ 2x − 1 ≤ 1, i.e. 0 ≤ x ≤ 1: the domain is [0, 1].",
-      "[1 mark] (ii) As 2x − 1 runs over [−1, 1], cos⁻¹(2x − 1) takes every value of [0, π]: the range is [0, π].",
-      "[1 mark] (iii)(a) 2π/3 ∈ [0, π], so cos⁻¹(2x − 1) = 2π/3 gives 2x − 1 = cos(2π/3) = −1/2.",
-      "[1 mark] So x = 1/4."
+      "[1 mark] (i) cos⁻¹((x − 3)/2) is defined when −1 ≤ (x − 3)/2 ≤ 1, i.e. 1 ≤ x ≤ 5: the domain is [1, 5].",
+      "[1 mark] (ii) As (x − 3)/2 runs over [−1, 1], cos⁻¹((x − 3)/2) takes every value of [0, π]: the range is [0, π].",
+      "[1 mark] (iii)(a) 2π/3 ∈ [0, π], so cos⁻¹((x − 3)/2) = 2π/3 gives (x − 3)/2 = cos(2π/3) = −1/2.",
+      "[1 mark] So x − 3 = −1 and x = 2."
     ],
-    "finalAnswer": "(i) [0, 1] (ii) [0, π] (iii)(a) x = 1/4",
-    "isCompetencyBased": true,
+    "finalAnswer": "(i) [1, 5] (ii) [0, π] (iii)(a) x = 2",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-38a",
@@ -251,16 +251,16 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In a mathematics exhibition in Bhubaneswar, a student displays the graph of y = cos⁻¹(2x − 1) on a chart. [Figure: the graph of y = cos⁻¹(2x − 1), drawn as one decreasing curve from its left end point to its right end point; the x-axis is marked at 0, 1/2 and 1 and the y-axis at π/2 and π; the end points are shown as solid dots.] Based on the above information, answer the following questions: (i) Find the domain of the function whose graph is shown. (ii) Find the range of the function. (iii)(b) Find the values of x for which y ≥ π/3.",
-    "answer": "(i) [0, 1] (ii) [0, π] (iii)(b) 0 ≤ x ≤ 3/4",
+    "questionText": "The graph of the function y = cos⁻¹((x − 3)/2) is shown. [Figure: one decreasing curve drawn between its two end points, which are shown as solid dots; the x-axis is marked at 1, 3 and 5 and the y-axis at π/2 and π; the dashed line y = π/2 is drawn.] Based on the above information, answer the following questions: (i) Find the domain of the function whose graph is shown. (ii) Find the range of the function. (iii)(b) Find the point where the graph meets the line y = π/2, and find the value of y at x = 3 + √3.",
+    "answer": "(i) [1, 5] (ii) [0, π] (iii)(b) (3, π/2); y = π/6",
     "solutionSteps": [
-      "[1 mark] (i) cos⁻¹(2x − 1) is defined when −1 ≤ 2x − 1 ≤ 1, i.e. 0 ≤ x ≤ 1: the domain is [0, 1].",
-      "[1 mark] (ii) As 2x − 1 runs over [−1, 1], cos⁻¹(2x − 1) takes every value of [0, π]: the range is [0, π].",
-      "[1 mark] (iii)(b) cos⁻¹ is decreasing and cos⁻¹(1/2) = π/3, so y ≥ π/3 exactly when 2x − 1 ≤ 1/2, i.e. x ≤ 3/4.",
-      "[1 mark] With the domain, the required values are 0 ≤ x ≤ 3/4."
+      "[1 mark] (i) cos⁻¹((x − 3)/2) is defined when −1 ≤ (x − 3)/2 ≤ 1, i.e. 1 ≤ x ≤ 5: the domain is [1, 5].",
+      "[1 mark] (ii) As (x − 3)/2 runs over [−1, 1], cos⁻¹((x − 3)/2) takes every value of [0, π]: the range is [0, π].",
+      "[1 mark] (iii)(b) y = π/2 gives (x − 3)/2 = cos(π/2) = 0, so x = 3: the graph meets y = π/2 at (3, π/2).",
+      "[1 mark] At x = 3 + √3, (x − 3)/2 = √3/2, so y = cos⁻¹(√3/2) = π/6."
     ],
-    "finalAnswer": "(i) [0, 1] (ii) [0, π] (iii)(b) 0 ≤ x ≤ 3/4",
-    "isCompetencyBased": true,
+    "finalAnswer": "(i) [1, 5] (ii) [0, π] (iii)(b) (3, π/2); y = π/6",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-38a",
@@ -286,7 +286,7 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] So cos⁻¹x > sin⁻¹x exactly for −1 ≤ x < 1/√2."
     ],
     "finalAnswer": "(i) P(1/√2, π/4) (ii) 5π/6 (iii)(a) −1 ≤ x < 1/√2",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-38a",
@@ -312,7 +312,7 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] d(0) = π/2 − 0 = π/2 and d(1) = −π/2, so the vertical distance is π/2 at x = 0 and at x = 1."
     ],
     "finalAnswer": "(i) P(1/√2, π/4) (ii) 5π/6 (iii)(b) x = 0 and x = 1",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-38a",
@@ -336,7 +336,7 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] 3π/4 is in the range, so sec⁻¹x = 3π/4 gives x = sec(3π/4) = −√2."
     ],
     "finalAnswer": "π/2 is not in the range of sec⁻¹; x = −√2",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-2-1-34",
@@ -351,15 +351,15 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "section": "B",
     "marks": 2,
     "format": "VSA",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Find the value of sin(cos⁻¹(8/17)).",
-    "answer": "15/17",
+    "questionText": "Find the value of cos(sin⁻¹(−36/85)).",
+    "answer": "77/85",
     "solutionSteps": [
-      "[1 mark] Let cos⁻¹(8/17) = θ, so cos θ = 8/17 with θ ∈ [0, π]; as 8/17 > 0, θ ∈ (0, π/2).",
-      "[1 mark] sin θ = √(1 − 64/289) = √(225/289) = 15/17 (positive in the first quadrant). So sin(cos⁻¹(8/17)) = 15/17."
+      "[1 mark] Let sin⁻¹(−36/85) = θ, so sin θ = −36/85 with θ ∈ [−π/2, π/2]; as sin θ < 0, θ ∈ [−π/2, 0), where cos θ ≥ 0.",
+      "[1 mark] cos θ = +√(1 − 1296/7225) = √(5929/7225) = 77/85. So cos(sin⁻¹(−36/85)) = 77/85."
     ],
-    "finalAnswer": "15/17",
+    "finalAnswer": "77/85",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -449,13 +449,13 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Find the value of sin(cos⁻¹(−12/13)).",
-    "answer": "5/13",
+    "questionText": "Find the value of sin(cos⁻¹(−11/61)).",
+    "answer": "60/61",
     "solutionSteps": [
-      "[1 mark] Let cos⁻¹(−12/13) = θ, so cos θ = −12/13 with θ ∈ [0, π]; as cos θ < 0, θ ∈ (π/2, π].",
-      "[1 mark] In this interval sin θ ≥ 0, so sin θ = √(1 − 144/169) = 5/13."
+      "[1 mark] Let cos⁻¹(−11/61) = θ, so cos θ = −11/61 with θ ∈ [0, π]; as cos θ < 0, θ ∈ (π/2, π].",
+      "[1 mark] In this interval sin θ ≥ 0, so sin θ = √(1 − 121/3721) = √(3600/3721) = 60/61."
     ],
-    "finalAnswer": "5/13",
+    "finalAnswer": "60/61",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -504,7 +504,7 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] Height = 6.5 sin θ = 6.5 × 12/13 = 6 m."
     ],
     "finalAnswer": "6 m",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-3-1-23a",
@@ -521,13 +521,13 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A kite flies on a taut string 34 m long that makes the angle θ = sin⁻¹(8/17) with the horizontal ground. Find the horizontal distance between the person holding the string and the point on the ground directly below the kite.",
-    "answer": "30 m",
+    "questionText": "A security camera is fixed 4 m above level ground. It looks at a point of the ground at horizontal distance x m from the foot of its pole along the angle of depression θ = tan⁻¹(4/x), x > 0. The camera can tilt only so that π/6 ≤ θ ≤ π/3. Find the stretch of ground, as values of x, that the camera can see.",
+    "answer": "4/√3 ≤ x ≤ 4√3 (in m)",
     "solutionSteps": [
-      "[1 mark] θ = sin⁻¹(8/17) lies in (0, π/2) with sin θ = 8/17, so cos θ = √(1 − 64/289) = 15/17.",
-      "[1 mark] Horizontal distance = 34 cos θ = 34 × 15/17 = 30 m."
+      "[1 mark] tan is increasing on (0, π/2), so π/6 ≤ tan⁻¹(4/x) ≤ π/3 exactly when tan(π/6) ≤ 4/x ≤ tan(π/3), i.e. 1/√3 ≤ 4/x ≤ √3.",
+      "[1 mark] Since x > 0, this gives 4/√3 ≤ x ≤ 4√3: the camera sees the ground from 4/√3 m (about 2.3 m) to 4√3 m (about 6.9 m) from the pole."
     ],
-    "finalAnswer": "30 m",
+    "finalAnswer": "4/√3 ≤ x ≤ 4√3 (in m)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -543,15 +543,15 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "section": "B",
     "marks": 2,
     "format": "VSA",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A drone descends along a straight path. Its angle with the horizontal, measured upward, is θ = sin⁻¹(−24/25). Find cos θ, and hence the horizontal distance the drone covers while it travels 25 m along its path.",
-    "answer": "cos θ = 7/25; 7 m",
+    "questionText": "A delivery drone is at the point D(−3, 3) on a grid centred at its base O, in kilometres. Its app finds the direction of OD, measured anticlockwise from the positive x-axis, as θ = tan⁻¹(y/x). Find the angle the app gives, and the true direction angle of OD in [0, 2π).",
+    "answer": "App: −π/4; true direction 3π/4",
     "solutionSteps": [
-      "[1 mark] θ = sin⁻¹(−24/25) lies in [−π/2, 0], where cos θ ≥ 0, so cos θ = +√(1 − 576/625) = 7/25 (not −7/25).",
-      "[1 mark] Horizontal distance = 25 cos θ = 25 × 7/25 = 7 m."
+      "[1 mark] The app gives tan⁻¹(3/(−3)) = tan⁻¹(−1) = −π/4, because the principal value branch of tan⁻¹ is (−π/2, π/2).",
+      "[1 mark] D lies in the second quadrant, so the true angle is in (π/2, π): θ = π + (−π/4) = 3π/4, since tan(3π/4) = −1. The app's value is wrong by π."
     ],
-    "finalAnswer": "cos θ = 7/25; 7 m",
+    "finalAnswer": "App: −π/4; true direction 3π/4",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -569,18 +569,18 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Write tan⁻¹(x/√(16 − x²)), −4 < x < 4, in the simplest form.",
-    "answer": "sin⁻¹(x/4)",
+    "questionText": "Find the value of cos(½ cos⁻¹(1/8)).",
+    "answer": "3/4",
     "solutionSteps": [
-      "[1 mark] Put x = 4 sin θ with θ = sin⁻¹(x/4) ∈ (−π/2, π/2). Then √(16 − x²) = 4 cos θ, since cos θ > 0, and x/√(16 − x²) = tan θ.",
-      "[1 mark] tan⁻¹(tan θ) = θ because θ ∈ (−π/2, π/2). So the expression equals sin⁻¹(x/4)."
+      "[1 mark] Let θ = cos⁻¹(1/8), so cos θ = 1/8 with θ ∈ (0, π/2); then θ/2 ∈ (0, π/4), where cos(θ/2) > 0, and cos²(θ/2) = (1 + cos θ)/2.",
+      "[1 mark] cos²(θ/2) = (1 + 1/8)/2 = 9/16, so cos(θ/2) = 3/4."
     ],
-    "finalAnswer": "sin⁻¹(x/4)",
+    "finalAnswer": "3/4",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-PYQ-2026-25a",
-    "modelledOn": "C12M-PYQ-2026-25a"
+    "shapedFrom": "C12M-PYQ-2026-65-3-1-23a",
+    "modelledOn": "C12M-PYQ-2026-65-3-1-23a"
   },
   {
     "id": "C12M-LT-ITF-081",
@@ -615,20 +615,20 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "section": "B",
     "marks": 2,
     "format": "VSA",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Write tan⁻¹(√(x² − 1)), x > 1, in the simplest form.",
-    "answer": "sec⁻¹x",
+    "questionText": "Find the value of tan(2 sin⁻¹(5/13)).",
+    "answer": "120/119",
     "solutionSteps": [
-      "[1 mark] Put x = sec θ with θ = sec⁻¹x ∈ (0, π/2) (as x > 1). Then √(x² − 1) = √(tan²θ) = tan θ, since tan θ > 0.",
-      "[1 mark] tan⁻¹(tan θ) = θ because θ ∈ (−π/2, π/2). So the expression equals sec⁻¹x."
+      "[1 mark] Let θ = sin⁻¹(5/13), so sin θ = 5/13 with θ ∈ (0, π/2); then cos θ = 12/13 and tan θ = 5/12.",
+      "[1 mark] tan 2θ = 2 tan θ/(1 − tan²θ) = (5/6)/(1 − 25/144) = (5/6)(144/119) = 120/119."
     ],
-    "finalAnswer": "sec⁻¹x",
+    "finalAnswer": "120/119",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-PYQ-2026-25a",
-    "modelledOn": "C12M-PYQ-2026-25a"
+    "shapedFrom": "C12M-PYQ-2026-65-3-1-23a",
+    "modelledOn": "C12M-PYQ-2026-65-3-1-23a"
   },
   {
     "id": "C12M-LT-ITF-083",
@@ -641,18 +641,18 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Write cot⁻¹(3/√(x² − 9)), x > 3, in the simplest form.",
-    "answer": "sec⁻¹(x/3)",
+    "questionText": "Find x if cos⁻¹x = 2 sin⁻¹(1/3).",
+    "answer": "x = 7/9",
     "solutionSteps": [
-      "[1 mark] Put x = 3 sec θ with θ = sec⁻¹(x/3) ∈ (0, π/2). Then √(x² − 9) = 3 tan θ (positive), so 3/√(x² − 9) = cot θ.",
-      "[1 mark] cot⁻¹(cot θ) = θ because θ ∈ (0, π). So the expression equals sec⁻¹(x/3)."
+      "[1 mark] sin⁻¹(1/3) ∈ (0, π/2), so 2 sin⁻¹(1/3) ∈ (0, π), which lies in the range [0, π] of cos⁻¹; hence x = cos(2 sin⁻¹(1/3)).",
+      "[1 mark] With θ = sin⁻¹(1/3), cos 2θ = 1 − 2 sin²θ = 1 − 2/9 = 7/9. So x = 7/9."
     ],
-    "finalAnswer": "sec⁻¹(x/3)",
+    "finalAnswer": "x = 7/9",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-PYQ-2026-25a",
-    "modelledOn": "C12M-PYQ-2026-25a"
+    "shapedFrom": "C12M-PYQ-2026-65-3-1-23a",
+    "modelledOn": "C12M-PYQ-2026-65-3-1-23a"
   },
   {
     "id": "C12M-LT-ITF-084",
@@ -711,15 +711,15 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "section": "B",
     "marks": 2,
     "format": "VSA",
-    "difficulty": "Medium",
+    "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Write cot⁻¹(x/√(4 − x²)), 0 < x < 2, in the simplest form.",
-    "answer": "cos⁻¹(x/2)",
+    "questionText": "Write tan⁻¹((1 + x)/(1 − x)), x > 1, in the simplest form.",
+    "answer": "tan⁻¹x − 3π/4",
     "solutionSteps": [
-      "[1 mark] Put x = 2 cos θ with θ = cos⁻¹(x/2) ∈ (0, π/2). Then √(4 − x²) = 2 sin θ (positive), so x/√(4 − x²) = cot θ.",
-      "[1 mark] cot⁻¹(cot θ) = θ because θ ∈ (0, π). So the expression equals cos⁻¹(x/2)."
+      "[1 mark] Put x = tan θ with θ = tan⁻¹x ∈ (π/4, π/2). Then (1 + x)/(1 − x) = (tan(π/4) + tan θ)/(1 − tan(π/4) tan θ) = tan(π/4 + θ), with π/4 + θ ∈ (π/2, 3π/4).",
+      "[1 mark] π/4 + θ is not in (−π/2, π/2), but tan(π/4 + θ) = tan(θ − 3π/4) and θ − 3π/4 ∈ (−π/2, −π/4). So the expression equals tan⁻¹x − 3π/4."
     ],
-    "finalAnswer": "cos⁻¹(x/2)",
+    "finalAnswer": "tan⁻¹x − 3π/4",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -763,16 +763,16 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "The value of cot⁻¹(cot(7π/4)) is",
     "options": [
-      "3π/4",
       "−π/4",
+      "3π/4",
       "7π/4",
       "π/4"
     ],
     "answer": "3π/4",
     "solutionSteps": [
-      "[1 mark] 7π/4 is not in (0, π). cot(7π/4) = cot(7π/4 − π) = cot(3π/4), and 3π/4 ∈ (0, π), so the value is 3π/4. Option (B) uses the branch of tan⁻¹, not of cot⁻¹. Correct option: (A)."
+      "[1 mark] 7π/4 is not in (0, π). cot(7π/4) = cot(7π/4 − π) = cot(3π/4), and 3π/4 ∈ (0, π), so the value is 3π/4. Option (A) uses the branch of tan⁻¹, not of cot⁻¹. Correct option: (B)."
     ],
-    "finalAnswer": "(A) 3π/4",
+    "finalAnswer": "(B) 3π/4",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -788,20 +788,20 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The value of tan⁻¹(tan(5π/6)) is",
+    "questionText": "The value of tan⁻¹(tan(−6π/5)) is",
     "options": [
-      "−π/6",
-      "5π/6",
-      "π/6",
-      "−5π/6"
+      "4π/5",
+      "−6π/5",
+      "π/5",
+      "−π/5"
     ],
-    "answer": "−π/6",
+    "answer": "−π/5",
     "solutionSteps": [
-      "[1 mark] 5π/6 is not in (−π/2, π/2). tan(5π/6) = tan(5π/6 − π) = tan(−π/6), and −π/6 ∈ (−π/2, π/2), so the value is −π/6. Correct option: (A)."
+      "[1 mark] −6π/5 is not in (−π/2, π/2). tan(−6π/5) = tan(−6π/5 + π) = tan(−π/5), and −π/5 ∈ (−π/2, π/2), so the value is −π/5. Option (C) has the wrong sign, and option (A) is not in the principal value branch. Correct option: (D)."
     ],
-    "finalAnswer": "(A) −π/6",
+    "finalAnswer": "(D) −π/5",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -922,16 +922,16 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "The range of the function f(x) = π − 2 cos⁻¹x, x ∈ [−1, 1], is",
     "options": [
-      "[−π, π]",
       "[0, π]",
       "[−π/2, π/2]",
+      "[−π, π]",
       "[π, 3π]"
     ],
     "answer": "[−π, π]",
     "solutionSteps": [
-      "[1 mark] cos⁻¹x takes every value in [0, π], so 2 cos⁻¹x takes [0, 2π] and π − 2 cos⁻¹x takes [π − 2π, π − 0] = [−π, π]. Correct option: (A)."
+      "[1 mark] cos⁻¹x takes every value in [0, π], so 2 cos⁻¹x takes [0, 2π] and π − 2 cos⁻¹x takes [π − 2π, π − 0] = [−π, π]. Correct option: (C)."
     ],
-    "finalAnswer": "(A) [−π, π]",
+    "finalAnswer": "(C) [−π, π]",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -951,16 +951,16 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "The range of the function f(x) = 2 tan⁻¹x, x ∈ \\(\\mathbf{R}\\), is",
     "options": [
-      "(−π, π)",
       "[−π, π]",
+      "(−π, π)",
       "(−π/2, π/2)",
       "(0, π)"
     ],
     "answer": "(−π, π)",
     "solutionSteps": [
-      "[1 mark] tan⁻¹x takes every value in the open interval (−π/2, π/2) and never the end points, so 2 tan⁻¹x takes (−π, π). Option (B) wrongly includes ±π. Correct option: (A)."
+      "[1 mark] tan⁻¹x takes every value in the open interval (−π/2, π/2) and never the end points, so 2 tan⁻¹x takes (−π, π). Option (A) wrongly includes ±π. Correct option: (B)."
     ],
-    "finalAnswer": "(A) (−π, π)",
+    "finalAnswer": "(B) (−π, π)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -978,19 +978,19 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The range of y = cos⁻¹x + π/2, x ∈ [−1, 1], is [π/2, 3π/2].\nReason (R): The range of the principal value branch of cos⁻¹ is [−π/2, π/2].",
+    "questionText": "Assertion (A): The range of y = 3 sin⁻¹x − π/2, x ∈ [−1, 1], is [−2π, π].\nReason (R): The range of the principal value branch of sin⁻¹ is [−π/2, π/2].",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] cos⁻¹x takes [0, π], so cos⁻¹x + π/2 takes [π/2, 3π/2]: Assertion (A) is true. The principal value branch of cos⁻¹ has range [0, π]; [−π/2, π/2] is the range of sin⁻¹. Reason (R) is false. Correct option: (C)."
+      "[1 mark] By Reason (R), sin⁻¹x takes every value in [−π/2, π/2], so 3 sin⁻¹x takes [−3π/2, 3π/2] and 3 sin⁻¹x − π/2 takes [−2π, π]. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
-    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-5-1-3",
@@ -1005,21 +1005,21 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): There is no real number x for which sec⁻¹x = π/2.\nReason (R): sec⁻¹x is defined only when |x| ≥ 1.",
+    "questionText": "Assertion (A): The domain of the function sec⁻¹(2 − x) is (−∞, 1] ∪ [3, ∞).\nReason (R): sec⁻¹t is defined only for −1 ≤ t ≤ 1.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] sec⁻¹x = π/2 would need x = sec(π/2), which is not defined since cos(π/2) = 0; so π/2 is excluded from the range [0, π] − {π/2} and Assertion (A) is true. Reason (R) is true, but it is about the domain; it does not explain why π/2 is missing from the range. Correct option: (B)."
+      "[1 mark] sec⁻¹(2 − x) needs |2 − x| ≥ 1, i.e. x ≤ 1 or x ≥ 3, so Assertion (A) is true. sec⁻¹t is defined exactly when |t| ≥ 1; the interval [−1, 1] is the domain of sin⁻¹ and cos⁻¹. Reason (R) is false. Correct option: (C)."
     ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-5-1-3",
@@ -1030,13 +1030,13 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-inverse-trigonometric-functions",
-    "subtopic": "Definition, range, domain, principal value branch",
+    "subtopic": "Graphs of inverse trigonometric functions",
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The principal value of cos⁻¹(−1/2) is 2π/3.\nReason (R): The range of the principal value branch of cos⁻¹ is [0, π], and cos(2π/3) = −1/2.",
+    "questionText": "Assertion (A): The function y = sin⁻¹x is increasing on [−1, 1].\nReason (R): The function sin is increasing on [−π/2, π/2].",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1045,10 +1045,10 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] 2π/3 is the only angle in [0, π] whose cosine is −1/2, which is what Reason (R) says. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] sin⁻¹ is the inverse of sin restricted to [−π/2, π/2], where by Reason (R) sin is increasing; the inverse of an increasing function is increasing. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-19",
@@ -1063,9 +1063,9 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The principal value of sin⁻¹(−1/2) is 7π/6.\nReason (R): The range of the principal value branch of sin⁻¹ is [−π/2, π/2].",
+    "questionText": "Assertion (A): For every x in [−1, 1], sin⁻¹x + 1 ≥ 0.\nReason (R): sin⁻¹x ≥ −π/2 for every x in [−1, 1].",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1074,10 +1074,10 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] 7π/6 is outside [−π/2, π/2]; the principal value is −π/6. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
+      "[1 mark] At x = −1, sin⁻¹x + 1 = 1 − π/2 ≈ −0.57 < 0, so Assertion (A) is false. Reason (R) is true, since −π/2 is the least value of sin⁻¹x; it only gives sin⁻¹x + 1 ≥ 1 − π/2. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-19",
@@ -1094,19 +1094,19 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): tan⁻¹(√3) = π/3.\nReason (R): tan⁻¹x is defined only for −1 ≤ x ≤ 1.",
+    "questionText": "Assertion (A): sin(tan⁻¹1 + cos⁻¹0) = 1/√2.\nReason (R): tan⁻¹1 = π/4 and cos⁻¹0 = π/2.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] π/3 ∈ (−π/2, π/2) and tan(π/3) = √3, so Assertion (A) is true. The domain of tan⁻¹ is all of \\(\\mathbf{R}\\) (indeed √3 > 1 here), so Reason (R) is false. Correct option: (C)."
+      "[1 mark] By Reason (R), tan⁻¹1 + cos⁻¹0 = π/4 + π/2 = 3π/4, and sin(3π/4) = 1/√2. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
-    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-19",
@@ -1123,7 +1123,7 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The domain of the function sin⁻¹(2x) is [−1/2, 1/2].\nReason (R): The range of the principal value branch of sin⁻¹ is [−π/2, π/2].",
+    "questionText": "Assertion (A): The domain of the function tan⁻¹(√x) is [0, ∞).\nReason (R): The domain of tan⁻¹ is \\(\\mathbf{R}\\).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1132,10 +1132,10 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] sin⁻¹(2x) needs −1 ≤ 2x ≤ 1, i.e. −1/2 ≤ x ≤ 1/2, so Assertion (A) is true. Reason (R) is true, but it is about the range, not the domain, so it does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] √x is defined exactly for x ≥ 0, and tan⁻¹ is defined for every real number, so the domain is [0, ∞): Assertion (A) is true. Reason (R) is true, but the restriction x ≥ 0 comes from √x, not from tan⁻¹, so Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-19",
@@ -1152,19 +1152,19 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The domain of the function cos⁻¹(x − 2) is [1, 3].\nReason (R): cos⁻¹y is defined if and only if −1 ≤ y ≤ 1.",
+    "questionText": "Assertion (A): The domain of the function sin⁻¹(1/x) is [−1, 1] − {0}.\nReason (R): sin⁻¹t is defined only for −1 ≤ t ≤ 1.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] By Reason (R), cos⁻¹(x − 2) needs −1 ≤ x − 2 ≤ 1, i.e. 1 ≤ x ≤ 3. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] By Reason (R), sin⁻¹(1/x) needs −1 ≤ 1/x ≤ 1, i.e. |x| ≥ 1, so the domain is (−∞, −1] ∪ [1, ∞), not [−1, 1] − {0} (for x = 1/2, 1/x = 2). Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-19",
@@ -1193,7 +1193,7 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] |1/2| < 1, so by Reason (R) cosec⁻¹(1/2) is not defined (it is sin⁻¹(1/2), not cosec⁻¹(1/2), that equals π/6). Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-19",
@@ -1204,13 +1204,13 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-inverse-trigonometric-functions",
-    "subtopic": "Definition, range, domain, principal value branch",
+    "subtopic": "Graphs of inverse trigonometric functions",
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): sin⁻¹(sin(2π/3)) = π/3.\nReason (R): sin⁻¹(sin x) = x for every real number x.",
+    "questionText": "Assertion (A): The function y = cos⁻¹x is decreasing on [−1, 1].\nReason (R): The inverse of a decreasing function is increasing.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1219,10 +1219,10 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] sin(2π/3) = sin(π/3) and π/3 ∈ [−π/2, π/2], so Assertion (A) is true. Reason (R) fails for x = 2π/3 itself, where the value is π/3, not 2π/3. Reason (R) is false. Correct option: (C)."
+      "[1 mark] cos⁻¹ is the inverse of cos restricted to [0, π], where cos is decreasing, so cos⁻¹ is decreasing: Assertion (A) is true. The inverse of a decreasing function is decreasing, as cos⁻¹ itself shows, so Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-19",
@@ -1239,7 +1239,7 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The greatest value of cos⁻¹x, x ∈ [−1, 1], is π.\nReason (R): cos⁻¹0 = π/2.",
+    "questionText": "Assertion (A): The greatest value of cos⁻¹x, x ∈ [−1, 1], is π.\nReason (R): cos⁻¹x ≥ 0 for every x in [−1, 1].",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1248,10 +1248,10 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] cos⁻¹ decreases from cos⁻¹(−1) = π to cos⁻¹1 = 0, so the greatest value is π: Assertion (A) is true. Reason (R) is true, but the value at 0 does not show where the greatest value is, so Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] cos⁻¹ decreases from cos⁻¹(−1) = π to cos⁻¹1 = 0, so the greatest value is π: Assertion (A) is true. Reason (R) is true, but a lower bound of 0 says nothing about the greatest value, so Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-19",
@@ -1262,25 +1262,25 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-inverse-trigonometric-functions",
-    "subtopic": "Definition, range, domain, principal value branch",
+    "subtopic": "Graphs of inverse trigonometric functions",
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): sec⁻¹(−2) = 2π/3.\nReason (R): The principal value branch of sec⁻¹ is [0, π] − {π/2}, and sec(2π/3) = −2.",
+    "questionText": "Assertion (A): The point (−1, π) lies on the graph of y = sec⁻¹x.\nReason (R): The graph of y = sec⁻¹x never meets the line y = π/2.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] 2π/3 lies in [0, π] − {π/2} and sec(2π/3) = 1/cos(2π/3) = −2, so by Reason (R) the principal value is 2π/3. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] π lies in the range [0, π] − {π/2} and sec π = −1, so sec⁻¹(−1) = π and Assertion (A) is true. Reason (R) is true, because π/2 is not in the range; but it does not explain why (−1, π) is on the graph. Correct option: (B)."
     ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-19",
@@ -1309,7 +1309,7 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] Since tan is not defined at ±π/2, these values are never taken by tan⁻¹x, and the range is the open interval (−π/2, π/2). Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-19",
@@ -1338,7 +1338,7 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] 2 > π/2 ≈ 1.57, so 2 is outside the range [−π/2, π/2] of sin⁻¹, and Assertion (A) is true. But 2 lies in [0, π], the range of cos⁻¹, and x = cos 2 (≈ −0.42) is a solution of cos⁻¹x = 2. Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-19",
@@ -1353,7 +1353,7 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Assertion (A): The domain of f(x) = sin⁻¹x + sec⁻¹x is {−1, 1}.\nReason (R): f(x) is defined exactly when both sin⁻¹x and sec⁻¹x are defined.",
     "options": [
@@ -1367,7 +1367,7 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] By Reason (R), x must be in [−1, 1] (for sin⁻¹) and satisfy |x| ≥ 1 (for sec⁻¹), which leaves only x = −1 and x = 1. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-19",
@@ -1384,19 +1384,19 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): tan⁻¹1 = π/4.\nReason (R): The graph of y = tan⁻¹x passes through the origin.",
+    "questionText": "Assertion (A): The graph of y = cot⁻¹x lies entirely above the x-axis.\nReason (R): The range of the principal value branch of cot⁻¹ is (−π/2, π/2).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] π/4 ∈ (−π/2, π/2) and tan(π/4) = 1, so Assertion (A) is true. Reason (R) is true (tan⁻¹0 = 0), but the value at 0 does not explain the value at 1. Correct option: (B)."
+      "[1 mark] The range of cot⁻¹ is (0, π), so every y on the graph is positive and Assertion (A) is true. (−π/2, π/2) is the range of tan⁻¹, not of cot⁻¹, so Reason (R) is false. Correct option: (C)."
     ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-19",

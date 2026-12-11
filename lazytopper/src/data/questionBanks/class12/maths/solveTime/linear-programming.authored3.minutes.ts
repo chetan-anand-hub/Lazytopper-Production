@@ -6,7 +6,7 @@
  */
 export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
   "C12M-LT-LPP-056": 6,
-  "C12M-LT-LPP-057": 8,
+  "C12M-LT-LPP-057": 6,
   "C12M-LT-LPP-058": 5,
   "C12M-LT-LPP-059": 6,
   "C12M-LT-LPP-060": 6,
@@ -19,7 +19,7 @@ export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
   "C12M-LT-LPP-067": 2,
   "C12M-LT-LPP-068": 2,
   "C12M-LT-LPP-069": 2,
-  "C12M-LT-LPP-070": 3,
+  "C12M-LT-LPP-070": 2,
   "C12M-LT-LPP-071": 2,
   "C12M-LT-LPP-072": 2,
   "C12M-LT-LPP-073": 2,
@@ -27,16 +27,20 @@ export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
   "C12M-LT-LPP-075": 2,
   "C12M-LT-LPP-076": 2,
   "C12M-LT-LPP-077": 2,
-  "C12M-LT-LPP-078": 3,
-  "C12M-LT-LPP-079": 3,
+  "C12M-LT-LPP-078": 2,
+  "C12M-LT-LPP-079": 2,
   "C12M-LT-LPP-080": 2,
   "C12M-LT-LPP-081": 2,
   "C12M-LT-LPP-082": 2,
   "C12M-LT-LPP-083": 2,
   "C12M-LT-LPP-084": 2,
-  "C12M-LT-LPP-085": 3,
+  "C12M-LT-LPP-085": 2,
   "C12M-LT-LPP-086": 2,
   "C12M-LT-LPP-087": 2,
+  "C12M-LT-LPP-088": 4,
+  "C12M-LT-LPP-089": 5,
+  "C12M-LT-LPP-090": 8,
+  "C12M-LT-LPP-091": 8,
 };
 
 export const SOLVE_MINUTES_OVERRIDES: Readonly<Record<string, string>> = {

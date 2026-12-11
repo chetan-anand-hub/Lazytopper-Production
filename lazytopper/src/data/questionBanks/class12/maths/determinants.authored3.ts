@@ -69,7 +69,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "In a school cricket tournament, a batter scored a total of 150 runs in three matches. The runs scored in the second match were exactly half the sum of the runs scored in the first and the third matches. Three times the runs scored in the first match exceeded the total of the runs scored in the second and third matches by 10. Taking the runs in the first, second and third matches as x, y and z, form a system of linear equations, solve it using the inverse of the coefficient matrix and find the runs scored in each match.",
     "answer": "x = 40, y = 50, z = 60 runs",
@@ -178,16 +178,16 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "A stationery shop sells pencils at ₹x each, erasers at ₹y each and sharpeners at ₹z each. Asha pays ₹42 for 6 pencils, 2 erasers and 1 sharpener; Babu pays ₹48 for 3 pencils, 4 erasers and 2 sharpeners; Chitra pays ₹47 for 2 pencils, 3 erasers and 3 sharpeners. If the purchases are written as AX = B with X the column of x, y, z, then A is",
     "options": [
-      "\\(\\begin{bmatrix} 6 & 2 & 1 \\\\ 3 & 4 & 2 \\\\ 2 & 3 & 3 \\end{bmatrix}\\)",
       "\\(\\begin{bmatrix} 6 & 3 & 2 \\\\ 2 & 4 & 3 \\\\ 1 & 2 & 3 \\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix} 6 & 2 & 1 \\\\ 3 & 4 & 2 \\\\ 2 & 3 & 3 \\end{bmatrix}\\)",
       "\\(\\begin{bmatrix} 42 & 48 & 47 \\\\ 6 & 3 & 2 \\\\ 2 & 4 & 3 \\end{bmatrix}\\)",
       "\\(\\begin{bmatrix} 6 & 2 & 1 & 42 \\\\ 3 & 4 & 2 & 48 \\\\ 2 & 3 & 3 & 47 \\end{bmatrix}\\)"
     ],
     "answer": "\\(\\begin{bmatrix} 6 & 2 & 1 \\\\ 3 & 4 & 2 \\\\ 2 & 3 & 3 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] Each row of A lists one customer's quantities in the order pencils, erasers, sharpeners: (6, 2, 1), (3, 4, 2), (2, 3, 3); the amounts paid form B. Option (B) is the transpose, and options (C), (D) mix B into A. Correct option: (A)."
+      "[1 mark] Each row of A lists one customer's quantities in the order pencils, erasers, sharpeners: (6, 2, 1), (3, 4, 2), (2, 3, 3); the amounts paid form B. Option (A) is the transpose, and options (C), (D) mix B into A. Correct option: (B)."
     ],
-    "finalAnswer": "(A) \\(\\begin{bmatrix} 6 & 2 & 1 \\\\ 3 & 4 & 2 \\\\ 2 & 3 & 3 \\end{bmatrix}\\)",
+    "finalAnswer": "(B) \\(\\begin{bmatrix} 6 & 2 & 1 \\\\ 3 & 4 & 2 \\\\ 2 & 3 & 3 \\end{bmatrix}\\)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -207,17 +207,17 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "Three mobile towers in a district stand at A(2, 1), B(10, 3) and C(4, 9) on a map whose coordinates are in kilometres. Using determinants, the area of the triangular region with the towers at its corners is",
     "options": [
-      "30 km²",
       "60 km²",
       "24 km²",
-      "15 km²"
+      "15 km²",
+      "30 km²"
     ],
     "answer": "30 km²",
     "solutionSteps": [
-      "[1 mark] Area = ½|2(3 − 9) − 1(10 − 4) + 1(90 − 12)| = ½|−12 − 6 + 78| = ½ × 60 = 30 km². Option (B) omits the ½. Correct option: (A)."
+      "[1 mark] Area = ½|2(3 − 9) − 1(10 − 4) + 1(90 − 12)| = ½|−12 − 6 + 78| = ½ × 60 = 30 km². Option (A) omits the ½. Correct option: (D)."
     ],
-    "finalAnswer": "(A) 30 km²",
-    "isCompetencyBased": true,
+    "finalAnswer": "(D) 30 km²",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-62",
@@ -236,16 +236,16 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "In a classroom code game, a two-letter message is written as a column matrix M and sent as KM, where K is a 2 × 2 key matrix; the receiver decodes it using K⁻¹. Which of the following keys can NOT be used?",
     "options": [
-      "\\(\\begin{bmatrix} 3 & 1 \\\\ 5 & 2 \\end{bmatrix}\\)",
-      "\\(\\begin{bmatrix} 2 & 3 \\\\ 1 & 4 \\end{bmatrix}\\)",
       "\\(\\begin{bmatrix} 4 & 6 \\\\ 6 & 9 \\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix} 5 & 3 \\\\ 3 & 2 \\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix} 7 & 3 \\\\ 2 & 1 \\end{bmatrix}\\)",
       "\\(\\begin{bmatrix} 1 & 2 \\\\ 2 & 1 \\end{bmatrix}\\)"
     ],
     "answer": "\\(\\begin{bmatrix} 4 & 6 \\\\ 6 & 9 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] A key can be used only if K⁻¹ exists, i.e. |K| ≠ 0. The determinants are 1, 5, 36 − 36 = 0 and −3, so the key with |K| = 0 is singular and cannot be decoded. Correct option: (C)."
+      "[1 mark] A key can be used only if K⁻¹ exists, i.e. |K| ≠ 0. The determinants are 1, 1, 36 − 36 = 0 and −3, so the key with |K| = 0 is singular and cannot be decoded. Correct option: (A)."
     ],
-    "finalAnswer": "(C) \\(\\begin{bmatrix} 4 & 6 \\\\ 6 & 9 \\end{bmatrix}\\)",
+    "finalAnswer": "(A) \\(\\begin{bmatrix} 4 & 6 \\\\ 6 & 9 \\end{bmatrix}\\)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -265,16 +265,16 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "Three friends buy notebooks (₹x each), pens (₹y each) and files (₹z each) from the same shop: the first buys 1 notebook, 2 pens and 3 files; the second buys 2 notebooks, 4 pens and 6 files; the third buys 3 notebooks, 1 pen and 2 files. They know only what each of them paid. Which statement is correct?",
     "options": [
-      "The coefficient matrix is singular, so these purchases cannot fix all three prices uniquely.",
       "The coefficient matrix is non-singular, so the three prices are fixed uniquely.",
       "The prices are fixed uniquely because three friends gave three equations.",
+      "The coefficient matrix is singular, so these purchases cannot fix all three prices uniquely.",
       "The coefficient matrix is singular, so the prices must all be zero."
     ],
     "answer": "The coefficient matrix is singular, so these purchases cannot fix all three prices uniquely.",
     "solutionSteps": [
-      "[1 mark] The coefficient matrix has rows (1, 2, 3), (2, 4, 6), (3, 1, 2); its determinant is 1(8 − 6) − 2(4 − 18) + 3(2 − 12) = 2 + 28 − 30 = 0. So the matrix is singular and the system has no unique solution: the second friend's purchase is just twice the first's. Correct option: (A)."
+      "[1 mark] The coefficient matrix has rows (1, 2, 3), (2, 4, 6), (3, 1, 2); its determinant is 1(8 − 6) − 2(4 − 18) + 3(2 − 12) = 2 + 28 − 30 = 0. So the matrix is singular and the system has no unique solution: the second friend's purchase is just twice the first's. Correct option: (C)."
     ],
-    "finalAnswer": "(A) The coefficient matrix is singular, so these purchases cannot fix all three prices uniquely.",
+    "finalAnswer": "(C) The coefficient matrix is singular, so these purchases cannot fix all three prices uniquely.",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -294,17 +294,17 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "A drone flies in a straight line from the point P(1, −2) to Q(7, 10) on a coordinate grid of a farm (coordinates in metres). Using the determinant condition for collinearity, which of the following points lies on its path line?",
     "options": [
-      "(4, 4)",
       "(4, 5)",
+      "(4, 4)",
       "(3, 3)",
       "(5, 7)"
     ],
     "answer": "(4, 4)",
     "solutionSteps": [
-      "[1 mark] A point (x, y) is on line PQ when the determinant with rows (x, y, 1), (1, −2, 1), (7, 10, 1) is 0, i.e. x(−12) − y(−6) + (10 + 14) = 0, or 2x − y = 4. Only (4, 4) satisfies 2x − y = 4. Correct option: (A)."
+      "[1 mark] A point (x, y) is on line PQ when the determinant with rows (x, y, 1), (1, −2, 1), (7, 10, 1) is 0, i.e. x(−12) − y(−6) + (10 + 14) = 0, or 2x − y = 4. Only (4, 4) satisfies 2x − y = 4. Correct option: (B)."
     ],
-    "finalAnswer": "(A) (4, 4)",
-    "isCompetencyBased": true,
+    "finalAnswer": "(B) (4, 4)",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-62",
@@ -319,21 +319,21 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Medium",
+    "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A student is told that A is a square matrix of order 3 with |A| = 4. The student writes |3A| = 3|A| = 12. The correct value of |3A| is",
+    "questionText": "A student is told that A is a square matrix of order 3 with |A| = 5. The student writes |3A| = 3|A| = 15. The correct value of |3A| is",
     "options": [
-      "108",
-      "12",
-      "36",
-      "64"
+      "15",
+      "45",
+      "125",
+      "135"
     ],
-    "answer": "108",
+    "answer": "135",
     "solutionSteps": [
-      "[1 mark] For a square matrix of order n, |kA| = kⁿ|A|. Here n = 3, so |3A| = 3³ × 4 = 27 × 4 = 108. The student multiplied only one row by 3. Correct option: (A)."
+      "[1 mark] For a square matrix of order n, |kA| = kⁿ|A|. Here n = 3, so |3A| = 3³ × 5 = 27 × 5 = 135. The student multiplied only one row by 3. Correct option: (D)."
     ],
-    "finalAnswer": "(A) 108",
-    "isCompetencyBased": true,
+    "finalAnswer": "(D) 135",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-61",
@@ -348,7 +348,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "A secret-message app encodes with a key matrix K of order 3 and decodes with K⁻¹ = (1/|K|) adj K. The app's key has |K| = 2. What is the value of |adj K| × |K⁻¹|?",
     "options": [
@@ -362,7 +362,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] For order 3, |adj K| = |K|² = 4 and |K⁻¹| = 1/|K| = 1/2, so |adj K| × |K⁻¹| = 4 × 1/2 = 2. Correct option: (A)."
     ],
     "finalAnswer": "(A) 2",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEQB-61",
@@ -477,16 +477,16 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "Using determinants, the area of the triangle with vertices (−2, 3), (4, 1) and (1, −3) is",
     "options": [
-      "15 sq. units",
       "30 sq. units",
       "9 sq. units",
+      "15 sq. units",
       "17 sq. units"
     ],
     "answer": "15 sq. units",
     "solutionSteps": [
-      "[1 mark] Area = ½|−2(1 + 3) − 3(4 − 1) + 1(−12 − 1)| = ½|−8 − 9 − 13| = ½ × 30 = 15 sq. units. Option (B) omits the ½. Correct option: (A)."
+      "[1 mark] Area = ½|−2(1 + 3) − 3(4 − 1) + 1(−12 − 1)| = ½|−8 − 9 − 13| = ½ × 30 = 15 sq. units. Option (A) omits the ½. Correct option: (C)."
     ],
-    "finalAnswer": "(A) 15 sq. units",
+    "finalAnswer": "(C) 15 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -506,17 +506,17 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "On a district map (coordinates in kilometres), three villages are at (1, 2), (5, 4) and (k, 8). A straight canal is planned to pass through all three villages. Using determinants, the value of k is",
     "options": [
-      "13",
       "−13",
+      "13",
       "11",
       "9"
     ],
     "answer": "13",
     "solutionSteps": [
-      "[1 mark] The villages are collinear when the determinant with rows (1, 2, 1), (5, 4, 1), (k, 8, 1) is 0: 1(4 − 8) − 2(5 − k) + 1(40 − 4k) = 26 − 2k = 0, so k = 13. Correct option: (A)."
+      "[1 mark] The villages are collinear when the determinant with rows (1, 2, 1), (5, 4, 1), (k, 8, 1) is 0: 1(4 − 8) − 2(5 − k) + 1(40 − 4k) = 26 − 2k = 0, so k = 13. Correct option: (B)."
     ],
-    "finalAnswer": "(A) 13",
-    "isCompetencyBased": true,
+    "finalAnswer": "(B) 13",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-5-1-7",
@@ -592,7 +592,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
       "[0.5 mark] Area = ½ × PQ × h gives 13 = ½ × 2√5 × h, so h = 13/√5 = 13√5/5 m."
     ],
     "finalAnswer": "Area 13 m²; distance of R from PQ = 13/√5 m (= 13√5/5 m)",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-65-5-2-26",
@@ -611,16 +611,16 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "If A is a square matrix of order 3 with |A| = 3, then the value of |A(adj A)| is",
     "options": [
-      "27",
       "9",
       "3",
-      "81"
+      "81",
+      "27"
     ],
     "answer": "27",
     "solutionSteps": [
-      "[1 mark] A(adj A) = |A| I = 3I, and for order 3, |3I| = 3³ = 27. Correct option: (A)."
+      "[1 mark] A(adj A) = |A| I = 3I, and for order 3, |3I| = 3³ = 27. Correct option: (D)."
     ],
-    "finalAnswer": "(A) 27",
+    "finalAnswer": "(D) 27",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -669,16 +669,16 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "If A is a square matrix of order 3 with |A| = −2, then |3 adj A| is",
     "options": [
-      "108",
       "−54",
       "12",
+      "108",
       "−108"
     ],
     "answer": "108",
     "solutionSteps": [
-      "[1 mark] |adj A| = |A|² = 4, and adj A has order 3, so |3 adj A| = 3³ × 4 = 108. Correct option: (A)."
+      "[1 mark] |adj A| = |A|² = 4, and adj A has order 3, so |3 adj A| = 3³ × 4 = 108. Correct option: (C)."
     ],
-    "finalAnswer": "(A) 108",
+    "finalAnswer": "(C) 108",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -742,20 +742,20 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "A is a square matrix of order 3 with |A| > 0 and |adj A| = 16. Then |adj(2A)| is",
     "options": [
-      "1024",
       "256",
+      "1024",
       "64",
       "128"
     ],
     "answer": "1024",
     "solutionSteps": [
-      "[1 mark] For order 3, |adj A| = |A|², so |A|² = 16 and, as |A| > 0, |A| = 4. Then |2A| = 2³ × 4 = 32 and |adj(2A)| = |2A|² = 32² = 1024. Correct option: (A)."
+      "[1 mark] For order 3, |adj A| = |A|², so |A|² = 16 and, as |A| > 0, |A| = 4. Then |2A| = 2³ × 4 = 32 and |adj(2A)| = |2A|² = 32² = 1024. Correct option: (B)."
     ],
-    "finalAnswer": "(A) 1024",
+    "finalAnswer": "(B) 1024",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -775,16 +775,16 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "The minor of the element a₂₃ in \\(\\begin{vmatrix} 2 & -1 & 4 \\\\ 0 & 3 & 5 \\\\ 1 & -2 & 6 \\end{vmatrix}\\) is",
     "options": [
-      "−3",
       "3",
       "−5",
-      "5"
+      "5",
+      "−3"
     ],
     "answer": "−3",
     "solutionSteps": [
-      "[1 mark] Delete row 2 and column 3: M₂₃ = \\(\\begin{vmatrix} 2 & -1 \\\\ 1 & -2 \\end{vmatrix}\\) = −4 + 1 = −3. (The cofactor A₂₃ = (−1)⁵(−3) = 3 is option (B).) Correct option: (A)."
+      "[1 mark] Delete row 2 and column 3: M₂₃ = \\(\\begin{vmatrix} 2 & -1 \\\\ 1 & -2 \\end{vmatrix}\\) = −4 + 1 = −3. (The cofactor A₂₃ = (−1)⁵(−3) = 3 is option (A).) Correct option: (D)."
     ],
-    "finalAnswer": "(A) −3",
+    "finalAnswer": "(D) −3",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -802,14 +802,14 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "For Δ = \\(\\begin{vmatrix} 3 & 1 & -2 \\\\ 4 & 0 & 5 \\\\ -1 & 2 & 1 \\end{vmatrix}\\), find the cofactors A₂₁, A₂₂ and A₂₃ of the elements of the second row. Hence evaluate Δ by expanding along the second row, and find the value of a₁₁A₂₁ + a₁₂A₂₂ + a₁₃A₂₃.",
-    "answer": "A₂₁ = −5, A₂₂ = 1, A₂₃ = −7; Δ = −55; a₁₁A₂₁ + a₁₂A₂₂ + a₁₃A₂₃ = 0",
+    "questionText": "For Δ = \\(\\begin{vmatrix} 3 & 1 & -2 \\\\ 4 & 0 & 5 \\\\ -1 & 2 & 1 \\end{vmatrix}\\), find the cofactors A₂₁, A₂₂ and A₂₃ of the elements of the second row. Hence evaluate Δ by expanding along the second row.",
+    "answer": "A₂₁ = −5, A₂₂ = 1, A₂₃ = −7; Δ = −55",
     "solutionSteps": [
       "[1.5 marks] M₂₁ = 1(1) − (−2)(2) = 5, M₂₂ = 3(1) − (−2)(−1) = 1, M₂₃ = 3(2) − 1(−1) = 7, so A₂₁ = (−1)³M₂₁ = −5, A₂₂ = (−1)⁴M₂₂ = 1, A₂₃ = (−1)⁵M₂₃ = −7.",
-      "[1 mark] Δ = a₂₁A₂₁ + a₂₂A₂₂ + a₂₃A₂₃ = 4(−5) + 0(1) + 5(−7) = −55.",
-      "[0.5 mark] a₁₁A₂₁ + a₁₂A₂₂ + a₁₃A₂₃ = 3(−5) + 1(1) + (−2)(−7) = 0."
+      "[1 mark] Δ = a₂₁A₂₁ + a₂₂A₂₂ + a₂₃A₂₃ = 4(−5) + 0(1) + 5(−7).",
+      "[0.5 mark] Δ = −20 + 0 − 35 = −55."
     ],
-    "finalAnswer": "A₂₁ = −5, A₂₂ = 1, A₂₃ = −7; Δ = −55; a₁₁A₂₁ + a₁₂A₂₂ + a₁₃A₂₃ = 0",
+    "finalAnswer": "A₂₁ = −5, A₂₂ = 1, A₂₃ = −7; Δ = −55",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -938,7 +938,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] |3P| = 3³ × 2 = 54, so Assertion (A) is true. Reason (R) is the rule that gives it, so Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -967,7 +967,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] |−P| = (−1)²|P| = 5, so Assertion (A) is true. Reason (R) fails for every matrix of even order, e.g. order 2: |−P| = |P|. So Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -984,7 +984,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): If every element of a 3 × 3 matrix P is doubled to give the matrix Q, then |Q| = 2|P|.\nReason (R): For a square matrix P of order n and a scalar k, |kP| = kⁿ|P|.",
+    "questionText": "Assertion (A): If every element of a 3 × 3 matrix P is doubled to give the matrix Q, then |Q| = 2|P|.\nReason (R): For the identity matrix I of order 3, |2I| = 8.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -993,10 +993,10 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Here Q = 2P, so by Reason (R), |Q| = 2³|P| = 8|P|, not 2|P| (take P = I: |Q| = 8). Assertion (A) is false and Reason (R) is true. Correct option: (D)."
+      "[1 mark] 2I is the diagonal matrix with 2, 2, 2 on its diagonal, so |2I| = 8 and Reason (R) is true. Taking P = I gives |Q| = 8 ≠ 2 = 2|P|; in general Q = 2P and |Q| = 2³|P| = 8|P|. Assertion (A) is false. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -1025,7 +1025,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] The determinant is 2(3) − 5(−1) = 6 + 5 = 11, so Assertion (A) is true. Reason (R) is true (A₂₂ = (−1)⁴a₁₁ = a₁₁), but it is about one cofactor and does not give the value of the determinant, so Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -1054,7 +1054,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] By Reason (R), |adj P| = (−3)² = 9, so both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -1083,7 +1083,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] For order 2, |adj P| = |P|²⁻¹ = |P|, so Assertion (A) is true. For order 3, |adj P| = |P|², which differs from |P| when |P| = 2, say. So Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -1112,7 +1112,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] |P| = 12 − 12 = 0, so P is singular and not invertible: Assertion (A) is false. Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -1141,7 +1141,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] The determinant is k² − 4, which is 0 for k = 2 and k = −2 only, so Assertion (A) is true. Reason (R) is false: \\(\\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}\\) has equal diagonal elements and determinant 1. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -1170,7 +1170,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] The determinant with rows (1, 1, 1), (2, 3, 1), (3, 5, 1) is 1(3 − 5) − 1(2 − 3) + 1(10 − 9) = 0, so the area is 0 and Assertion (A) is true. Reason (R) is true (both distances are √5), but two points equidistant from a third need not be in line with it, so Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -1199,7 +1199,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] The determinant is 1(12 − 0) = 12, so the area is 6 sq. units and Assertion (A) is true. Reason (R) is false: listing the same vertices in the order (0, 0), (0, 3), (4, 0) gives −12, so the area is the absolute value of half the determinant. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -1214,9 +1214,9 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): If the area of the triangle with vertices (k, 0), (4, 0) and (0, 2) is 4 sq. units, then k = 0 is the only possible value.\nReason (R): The area of a triangle is the absolute value of half the determinant of its vertices, so an equation for an unknown coordinate splits into two cases.",
+    "questionText": "Assertion (A): If the area of the triangle with vertices (2, k), (5, 1) and (−1, 3) is 9 sq. units, then k = 5 is the only possible value.\nReason (R): The area of a triangle is the absolute value of half the determinant of its vertices, so an equation for an unknown coordinate splits into two cases.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1225,10 +1225,10 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] The determinant is k(0 − 2) − 0 + 1(8 − 0) = 8 − 2k, so ½|8 − 2k| = 4 gives |4 − k| = 4, i.e. k = 0 or k = 8. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
+      "[1 mark] The determinant is 2(1 − 3) − k(5 + 1) + 1(15 + 1) = 12 − 6k, so ½|12 − 6k| = 9 gives |12 − 6k| = 18, i.e. k = −1 or k = 5. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -1245,7 +1245,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): For P = \\(\\begin{bmatrix} 3 & 1 \\\\ 2 & 4 \\end{bmatrix}\\), adj P = \\(\\begin{bmatrix} 4 & -1 \\\\ -2 & 3 \\end{bmatrix}\\).\nReason (R): For every square matrix P, P(adj P) = (adj P)P.",
+    "questionText": "Assertion (A): For P = \\(\\begin{bmatrix} 3 & 1 \\\\ 2 & 4 \\end{bmatrix}\\), adj P = \\(\\begin{bmatrix} 4 & -1 \\\\ -2 & 3 \\end{bmatrix}\\).\nReason (R): For this matrix P, |P| = 10.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1254,10 +1254,10 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] For a 2 × 2 matrix the adjoint swaps the diagonal elements and changes the signs of the others, giving \\(\\begin{bmatrix} 4 & -1 \\\\ -2 & 3 \\end{bmatrix}\\), so Assertion (A) is true. Reason (R) is true (both products equal |P|I), but it does not explain how the adjoint is formed. Correct option: (B)."
+      "[1 mark] For a 2 × 2 matrix the adjoint swaps the diagonal elements and changes the signs of the others, giving \\(\\begin{bmatrix} 4 & -1 \\\\ -2 & 3 \\end{bmatrix}\\), so Assertion (A) is true. |P| = 12 − 2 = 10, so Reason (R) is true; but the value of |P| does not decide the adjoint, so Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -1286,7 +1286,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] By Reason (R), P(adj P) = |P| I, and this equals −4I, so |P| = −4. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -1303,7 +1303,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): If P is a square matrix of order 3 with |P| = 6, then the product of P and its adjoint is 6P.\nReason (R): For every square matrix P, P(adj P) = |P| I.",
+    "questionText": "Assertion (A): If P is a square matrix of order 3 with |P| = 6, then the product of P and its adjoint is 6P.\nReason (R): If P is a non-singular matrix, then adj P = |P| P⁻¹.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1312,10 +1312,10 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] By Reason (R), P(adj P) = 6I, which equals 6P only if P = I, and |I| = 1 ≠ 6. So Assertion (A) is false and Reason (R) is true. Correct option: (D)."
+      "[1 mark] By Reason (R), adj P = 6P⁻¹, so P(adj P) = 6PP⁻¹ = 6I, which equals 6P only if P = I, and |I| = 1 ≠ 6. So Assertion (A) is false. Reason (R) is true, since P⁻¹ = (1/|P|) adj P. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -1330,7 +1330,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Assertion (A): If P is a square matrix of order 3 with |P| = 3, then |P⁻¹| = 1/3.\nReason (R): Since P⁻¹ = (1/|P|) adj P for a non-singular matrix P, |P⁻¹| = |adj P|/|P|.",
     "options": [
@@ -1344,7 +1344,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] |P⁻¹| = 1/|P| = 1/3, so Assertion (A) is true. In Reason (R) the scalar 1/|P| multiplies all three rows, so |P⁻¹| = |adj P|/|P|³; the stated |adj P|/|P| = 9/3 = 3 ≠ 1/3. Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -1373,7 +1373,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] |P| = 10 − 12 = −2 ≠ 0, so by Reason (R) the system has a unique solution. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -1402,7 +1402,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] |P| = 4 − 4 = 0, and the first equation doubled gives 2x + 4y = 6, which contradicts 2x + 4y = 7, so the system has no solution. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -1419,7 +1419,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The system x + 2y = 3, 2x + 4y = 7 has no solution.\nReason (R): Whenever the coefficient matrix P is singular, the system PX = B has no solution.",
+    "questionText": "Assertion (A): The system 3x − y = 4, 6x − 2y = 5 has no solution.\nReason (R): Whenever the coefficient matrix P is singular, the system PX = B has no solution.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1428,10 +1428,10 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] Doubling the first equation gives 2x + 4y = 6, which contradicts 2x + 4y = 7, so Assertion (A) is true. Reason (R) is false: x + 2y = 3, 2x + 4y = 6 also has |P| = 0 but has infinitely many solutions. Correct option: (C)."
+      "[1 mark] Doubling the first equation gives 6x − 2y = 8, which contradicts 6x − 2y = 5, so Assertion (A) is true. Reason (R) is false: 3x − y = 4, 6x − 2y = 8 also has |P| = 0 but has infinitely many solutions. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -1460,7 +1460,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] |P| = 6 + 1 = 7 ≠ 0, so the solution is unique and Assertion (A) is true. Reason (R) is true (3 − 1 = 2 and 1 + 2 = 3), but finding one solution does not show that there is no other, so Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -1489,7 +1489,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] A₂₁ = −(1 − 6) = 5, A₂₂ = 2 − 15 = −13, A₂₃ = −(4 − 5) = 1, so 2(5) + 1(−13) + 3(1) = 0. Assertion (A) is true, and it is an instance of Reason (R), which is true. Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -1518,7 +1518,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] Deleting the row and column of 7 leaves 3, so M₁₂ = 3 and Assertion (A) is true. Reason (R) is true, but it gives the value of the whole determinant, not the minor, so it does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -1535,7 +1535,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The cofactor of the element 7 in \\(\\begin{vmatrix} 1 & 7 \\\\ 3 & 4 \\end{vmatrix}\\) is 3.\nReason (R): The cofactor of the element in row i and column j is \\(A_{ij} = (-1)^{i+j} M_{ij}\\), where \\(M_{ij}\\) is its minor.",
+    "questionText": "Assertion (A): The cofactor of the element −5 in \\(\\begin{vmatrix} 2 & -5 \\\\ 6 & 1 \\end{vmatrix}\\) is 6.\nReason (R): The cofactor of the element in row i and column j is \\(A_{ij} = (-1)^{i+j} M_{ij}\\), where \\(M_{ij}\\) is its minor.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1544,10 +1544,10 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] M₁₂ = 3, so A₁₂ = (−1)³ × 3 = −3, not 3. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
+      "[1 mark] M₁₂ = 6, so A₁₂ = (−1)³ × 6 = −6, not 6. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -1576,7 +1576,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] |PQ| = |P||Q| = −6, so Assertion (A) is true. Reason (R) is false: |PQ| = |QP| = |P||Q| always, while \\(\\begin{bmatrix} 1 & 1 \\\\ 0 & 1 \\end{bmatrix}\\) and \\(\\begin{bmatrix} 1 & 0 \\\\ 1 & 1 \\end{bmatrix}\\) do not commute. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -1593,7 +1593,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): If P and Q are square matrices of order 3 with |P| = 2 and |Q| = −3, then |2PQ| = −48.\nReason (R): For square matrices P and Q of the same order, |PQ| = |QP| even when PQ ≠ QP.",
+    "questionText": "Assertion (A): If P and Q are square matrices of order 3 with |P| = −2 and |Q| = 5, then |2PQ| = −80.\nReason (R): For square matrices P and Q of the same order, |PQ| = |QP| even when PQ ≠ QP.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1602,10 +1602,10 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] |2PQ| = 2³|P||Q| = 8 × (−6) = −48, so Assertion (A) is true. Reason (R) is true, since both equal |P||Q|, but the order of the factors plays no part in Assertion (A), so Reason (R) does not explain it. Correct option: (B)."
+      "[1 mark] |2PQ| = 2³|P||Q| = 8 × (−10) = −80, so Assertion (A) is true. Reason (R) is true, since both equal |P||Q|, but the order of the factors plays no part in Assertion (A), so Reason (R) does not explain it. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -1620,9 +1620,9 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): If P is a square matrix of order 3 with |P| = 2, then |adj(2P)| = 256.\nReason (R): For every square matrix M of order 3, |adj M| = |M|².",
+    "questionText": "Assertion (A): If P is a square matrix of order 3 with |P| = 5, then |adj(adj P)| = 625.\nReason (R): For every square matrix M of order 3, |adj M| = |M|².",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1631,10 +1631,10 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Take M = 2P: |2P| = 2³ × 2 = 16, so by Reason (R), |adj(2P)| = 16² = 256. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] Take M = P: |adj P| = 5² = 25. Take M = adj P: |adj(adj P)| = 25² = 625. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -1663,7 +1663,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] Applying Reason (R) twice gives adj(adj P) = \\(\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}\\) = P, which equals |P| P only when |P| = 1 or P = O. With P = 2I, adj(adj P) = 2I but |P| P = 8I. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",
@@ -1692,7 +1692,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] The determinant with rows (2, 1, 1), (4, 5, 1), (3, 3, 1) is 2(5 − 3) − 1(4 − 3) + 1(12 − 15) = 4 − 1 − 3 = 0, so the area is zero and, by Reason (R), the points are collinear. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-19",

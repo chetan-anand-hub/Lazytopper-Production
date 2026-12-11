@@ -69,15 +69,15 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A courier company in Hyderabad sends each parcel to one of five hubs, H₀, H₁, H₂, H₃ and H₄. A parcel with tracking number n ∈ \\(\\mathbf{N}\\) goes to the hub whose subscript is the remainder when n is divided by 5. Let f : \\(\\mathbf{N}\\) → {0, 1, 2, 3, 4} be given by f(n) = remainder when n is divided by 5. Based on the above information, answer the following questions: (i) Is f onto? Justify your answer. (ii) Is f one-one? Justify your answer. (iii)(a) A relation T on \\(\\mathbf{N}\\) is defined by T = {(m, n) : f(m) = f(n)}, that is, parcels m and n go to the same hub. Show that T is an equivalence relation.",
-    "answer": "(i) f is onto (ii) f is not one-one (iii)(a) T is reflexive, symmetric and transitive, so an equivalence relation",
+    "questionText": "A school in Surat has 40 students in Class 12, with roll numbers 1 to 40. Roll numbers 1 to 10 form section 1, 11 to 20 section 2, 21 to 30 section 3 and 31 to 40 section 4. Let S = {1, 2, 3, …, 40}, and let f : S → {1, 2, 3, 4} give the section of each roll number. Based on the above information, answer the following questions: (i) Is f onto? Justify your answer. (ii) Is f one-one? Justify your answer. (iii)(a) Let T = {(m, n) : f(m) = f(n)}, that is, students m and n are in the same section. Write the equivalence class [17] of T, and find the number of ordered pairs in T.",
+    "answer": "(i) f is onto (ii) f is not one-one (iii)(a) [17] = {11, 12, …, 20}; T has 400 ordered pairs",
     "solutionSteps": [
-      "[1 mark] (i) Yes: f(5) = 0, f(1) = 1, f(2) = 2, f(3) = 3, f(4) = 4, so every element of {0, 1, 2, 3, 4} is an image and f is onto.",
-      "[1 mark] (ii) No: f(1) = 1 = f(6) although 1 ≠ 6, so f is not one-one.",
-      "[1 mark] (iii)(a) f(n) = f(n) for every n, so T is reflexive; f(m) = f(n) gives f(n) = f(m), so T is symmetric.",
-      "[1 mark] f(m) = f(n) and f(n) = f(p) give f(m) = f(p), so T is transitive. Hence T is an equivalence relation."
+      "[1 mark] (i) Yes: f(1) = 1, f(11) = 2, f(21) = 3 and f(31) = 4, so every section is an image and f is onto.",
+      "[1 mark] (ii) No: f(1) = 1 = f(2) although 1 ≠ 2, so f is not one-one.",
+      "[1 mark] (iii)(a) f(17) = 2, so [17] = {n ∈ S : f(n) = 2} = {11, 12, …, 20}.",
+      "[1 mark] (m, n) ∈ T exactly when m and n are in the same section; each of the 4 sections gives 10 × 10 ordered pairs, so T has 4 × 100 = 400 ordered pairs."
     ],
-    "finalAnswer": "(i) f is onto (ii) f is not one-one (iii)(a) T is reflexive, symmetric and transitive, so an equivalence relation",
+    "finalAnswer": "(i) f is onto (ii) f is not one-one (iii)(a) [17] = {11, 12, …, 20}; T has 400 ordered pairs",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -95,15 +95,15 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A courier company in Hyderabad sends each parcel to one of five hubs, H₀, H₁, H₂, H₃ and H₄. A parcel with tracking number n ∈ \\(\\mathbf{N}\\) goes to the hub whose subscript is the remainder when n is divided by 5. Let f : \\(\\mathbf{N}\\) → {0, 1, 2, 3, 4} be given by f(n) = remainder when n is divided by 5. Based on the above information, answer the following questions: (i) Is f onto? Justify your answer. (ii) Is f one-one? Justify your answer. (iii)(b) With T = {(m, n) : f(m) = f(n)} on \\(\\mathbf{N}\\), write the equivalence class of 7, and find how many different equivalence classes T has.",
-    "answer": "(i) f is onto (ii) f is not one-one (iii)(b) [7] = {2, 7, 12, 17, …}; 5 classes",
+    "questionText": "A school in Surat has 40 students in Class 12, with roll numbers 1 to 40. Roll numbers 1 to 10 form section 1, 11 to 20 section 2, 21 to 30 section 3 and 31 to 40 section 4. Let S = {1, 2, 3, …, 40}, and let f : S → {1, 2, 3, 4} give the section of each roll number. Based on the above information, answer the following questions: (i) Is f onto? Justify your answer. (ii) Is f one-one? Justify your answer. (iii)(b) Let U = {(m, n) : |m − n| < 10} on S, that is, the roll numbers of m and n differ by less than 10. Is U an equivalence relation? Justify your answer.",
+    "answer": "(i) f is onto (ii) f is not one-one (iii)(b) U is reflexive and symmetric but not transitive, so it is not an equivalence relation",
     "solutionSteps": [
-      "[1 mark] (i) Yes: f(5) = 0, f(1) = 1, f(2) = 2, f(3) = 3, f(4) = 4, so every element of {0, 1, 2, 3, 4} is an image and f is onto.",
-      "[1 mark] (ii) No: f(1) = 1 = f(6) although 1 ≠ 6, so f is not one-one.",
-      "[1 mark] (iii)(b) f(7) = 2, so [7] = {n ∈ \\(\\mathbf{N}\\) : f(n) = 2} = {2, 7, 12, 17, …}.",
-      "[1 mark] There is one class for each possible remainder 0, 1, 2, 3, 4, so T has 5 equivalence classes (one for each hub)."
+      "[1 mark] (i) Yes: f(1) = 1, f(11) = 2, f(21) = 3 and f(31) = 4, so every section is an image and f is onto.",
+      "[1 mark] (ii) No: f(1) = 1 = f(2) although 1 ≠ 2, so f is not one-one.",
+      "[1 mark] (iii)(b) |m − m| = 0 < 10, so U is reflexive; |m − n| = |n − m|, so U is symmetric.",
+      "[1 mark] (1, 10) ∈ U and (10, 19) ∈ U, since each difference is 9, but (1, 19) ∉ U, since |1 − 19| = 18. So U is not transitive, and U is not an equivalence relation."
     ],
-    "finalAnswer": "(i) f is onto (ii) f is not one-one (iii)(b) [7] = {2, 7, 12, 17, …}; 5 classes",
+    "finalAnswer": "(i) f is onto (ii) f is not one-one (iii)(b) U is reflexive and symmetric but not transitive, so it is not an equivalence relation",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -121,15 +121,15 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "A shop in Jaipur runs a discount scheme: a customer whose bill is ₹x pays ₹x if x < 1000, and pays ₹(x − 100) if x ≥ 1000. So the amount paid is g(x), where g : [0, ∞) → [0, ∞) is given by g(x) = x for 0 ≤ x < 1000 and g(x) = x − 100 for x ≥ 1000. Based on the above information, answer the following questions: (i) Find all the bill amounts for which the amount paid is ₹930. (ii) Is g onto [0, ∞)? Justify your answer. (iii)(a) Show that g is not one-one, and find the set of all amounts paid that come from two different bills.",
-    "answer": "(i) ₹930 or ₹1030 (ii) Yes, g is onto [0, ∞) (iii)(a) g(930) = g(1030); amounts in [900, 1000) come from two bills",
+    "questionText": "A shop in Jaipur runs a discount scheme: a customer whose bill is ₹x pays ₹x if x < 1000, and pays ₹(x − 100) if x ≥ 1000. So the amount paid is g(x), where g : [0, ∞) → [0, ∞) is given by g(x) = x for 0 ≤ x < 1000 and g(x) = x − 100 for x ≥ 1000. Based on the above information, answer the following questions: (i) Find all the bill amounts for which the amount paid is ₹1150. (ii) Is g onto [0, ∞)? Justify your answer. (iii)(a) Show that g is not one-one, and find the set of all amounts paid that come from two different bills.",
+    "answer": "(i) ₹1250 only (ii) Yes, g is onto [0, ∞) (iii)(a) g(950) = g(1050); amounts in [900, 1000) come from two bills",
     "solutionSteps": [
-      "[1 mark] (i) g(x) = 930 gives x = 930 (since 930 < 1000) or x − 100 = 930, i.e. x = 1030 (since 1030 ≥ 1000). So the bill is ₹930 or ₹1030.",
+      "[1 mark] (i) g(x) = 1150 cannot come from the first piece, since x = 1150 is not less than 1000; the second piece gives x − 100 = 1150, i.e. x = 1250 ≥ 1000. So the only bill is ₹1250.",
       "[1 mark] (ii) Yes. For y in [0, 1000), x = y gives g(x) = y; for y ≥ 1000, x = y + 100 ≥ 1000 gives g(x) = y. So every y ≥ 0 is an amount paid and g is onto [0, ∞).",
-      "[1 mark] (iii)(a) g(930) = 930 = g(1030) with 930 ≠ 1030, so g is not one-one.",
+      "[1 mark] (iii)(a) g(950) = 950 = g(1050) with 950 ≠ 1050, so g is not one-one.",
       "[1 mark] The first piece takes the values [0, 1000) and the second piece the values [900, ∞); they overlap in [900, 1000). So the amounts paid that come from two different bills are exactly those in [900, 1000), in ₹."
     ],
-    "finalAnswer": "(i) ₹930 or ₹1030 (ii) Yes, g is onto [0, ∞) (iii)(a) g(930) = g(1030); amounts in [900, 1000) come from two bills",
+    "finalAnswer": "(i) ₹1250 only (ii) Yes, g is onto [0, ∞) (iii)(a) g(950) = g(1050); amounts in [900, 1000) come from two bills",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -147,15 +147,16 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "A shop in Jaipur runs a discount scheme: a customer whose bill is ₹x pays ₹x if x < 1000, and pays ₹(x − 100) if x ≥ 1000. So the amount paid is g(x), where g : [0, ∞) → [0, ∞) is given by g(x) = x for 0 ≤ x < 1000 and g(x) = x − 100 for x ≥ 1000. Based on the above information, answer the following questions: (i) Find all the bill amounts for which the amount paid is ₹930. (ii) Is g onto [0, ∞)? Justify your answer. (iii)(b) A relation T on the set of bill amounts [0, ∞) is defined by T = {(x, y) : g(x) = g(y)}. Show that T is an equivalence relation, and write the equivalence class of the bill ₹950.",
-    "answer": "(i) ₹930 or ₹1030 (ii) Yes, g is onto [0, ∞) (iii)(b) T is an equivalence relation; [950] = {950, 1050}",
+    "questionText": "A shop in Jaipur runs a discount scheme: a customer whose bill is ₹x pays ₹x if x < 1000, and pays ₹(x − 100) if x ≥ 1000. So the amount paid is g(x), where g : [0, ∞) → [0, ∞) is given by g(x) = x for 0 ≤ x < 1000 and g(x) = x − 100 for x ≥ 1000. Based on the above information, answer the following questions: (i) Find all the bill amounts for which the amount paid is ₹1150. (ii) Is g onto [0, ∞)? Justify your answer. (iii)(b) It is given that T = {(x, y) : g(x) = g(y)} is an equivalence relation on [0, ∞). Write the equivalence classes of the bills ₹950 and ₹1200, and find all bills x whose class contains exactly two bills.",
+    "answer": "(i) ₹1250 only (ii) Yes, g is onto [0, ∞) (iii)(b) [950] = {950, 1050}, [1200] = {1200}; bills x ∈ [900, 1100)",
     "solutionSteps": [
-      "[1 mark] (i) g(x) = 930 gives x = 930 (since 930 < 1000) or x − 100 = 930, i.e. x = 1030 (since 1030 ≥ 1000). So the bill is ₹930 or ₹1030.",
+      "[1 mark] (i) g(x) = 1150 cannot come from the first piece, since x = 1150 is not less than 1000; the second piece gives x − 100 = 1150, i.e. x = 1250 ≥ 1000. So the only bill is ₹1250.",
       "[1 mark] (ii) Yes. For y in [0, 1000), x = y gives g(x) = y; for y ≥ 1000, x = y + 100 ≥ 1000 gives g(x) = y. So every y ≥ 0 is an amount paid and g is onto [0, ∞).",
-      "[1 mark] (iii)(b) g(x) = g(x) (reflexive); g(x) = g(y) gives g(y) = g(x) (symmetric); g(x) = g(y) and g(y) = g(z) give g(x) = g(z) (transitive). So T is an equivalence relation.",
-      "[1 mark] g(950) = 950, and g(y) = 950 gives y = 950 or y − 100 = 950, i.e. y = 1050. So [950] = {950, 1050}."
+      "[0.5 mark] (iii)(b) g(950) = 950, and g(y) = 950 gives y = 950 or y − 100 = 950, i.e. y = 1050. So [950] = {950, 1050}.",
+      "[0.5 mark] g(1200) = 1100; y = 1100 is not less than 1000, so only y − 100 = 1100, i.e. y = 1200, works. So [1200] = {1200}.",
+      "[1 mark] A class has two bills exactly when its value g(x) is taken by both pieces, i.e. g(x) ∈ [900, 1000). This happens for x ∈ [900, 1000) and for x − 100 ∈ [900, 1000), i.e. x ∈ [1000, 1100). So x ∈ [900, 1100)."
     ],
-    "finalAnswer": "(i) ₹930 or ₹1030 (ii) Yes, g is onto [0, ∞) (iii)(b) T is an equivalence relation; [950] = {950, 1050}",
+    "finalAnswer": "(i) ₹1250 only (ii) Yes, g is onto [0, ∞) (iii)(b) [950] = {950, 1050}, [1200] = {1200}; bills x ∈ [900, 1100)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -179,8 +180,9 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
       "[1 mark] Let y ∈ B with f(x) = y: (3x − 2)/(x + 1) = y gives 3x − 2 = xy + y, so x(3 − y) = y + 2 and x = (y + 2)/(3 − y).",
       "[1 mark] This x is a real number for every y ≠ 3, and x ≠ −1 (x = −1 would give −3 + y = y + 2, which is impossible), so x ∈ A. Also y = 3 is never attained.",
       "[0.5 mark] So the range of f is \\(\\mathbf{R}\\) − {3}, and f is onto B when b = 3.",
-      "[1 mark] One-one: f(x₁) = f(x₂) gives (3x₁ − 2)(x₂ + 1) = (3x₂ − 2)(x₁ + 1), i.e. 3x₁ − 2x₂ = 3x₂ − 2x₁, so 5x₁ = 5x₂ and x₁ = x₂. Hence f is one-one.",
-      "[1.5 marks] f(x) = 4 gives 3x − 2 = 4x + 4, so x = −6, and −6 ∈ A."
+      "[1 mark] f(x₁) = f(x₂) gives (3x₁ − 2)(x₂ + 1) = (3x₂ − 2)(x₁ + 1), i.e. 3x₁ − 2x₂ = 3x₂ − 2x₁, so 5x₁ = 5x₂.",
+      "[0.5 mark] So x₁ = x₂, and f is one-one.",
+      "[1 mark] f(x) = 4 gives 3x − 2 = 4x + 4, so x = −6, and −6 ∈ A."
     ],
     "finalAnswer": "b = 3; f is one-one; x = −6",
     "isCompetencyBased": false,
@@ -200,16 +202,16 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Let f : \\(\\mathbf{R}\\) → B be given by f(x) = 2x/(1 + x²). Find the set B for which f is onto, and examine whether f is one-one.",
-    "answer": "B = [−1, 1]; f is not one-one",
+    "questionText": "Let f : \\(\\mathbf{R}\\) → B be given by f(x) = (x² − 1)/(x² + 1). Find the set B for which f is onto. Show that f is not one-one, and find all x for which f(x) = 3/5.",
+    "answer": "B = [−1, 1); f is not one-one; x = ±2",
     "solutionSteps": [
-      "[1 mark] Let f(x) = y. Then y(1 + x²) = 2x, i.e. yx² − 2x + y = 0.",
-      "[1.5 marks] If y = 0, then x = 0 is a solution. If y ≠ 0, this quadratic in x has a real root if and only if its discriminant 4 − 4y² ≥ 0, i.e. −1 ≤ y ≤ 1.",
-      "[0.5 mark] So the range of f is [−1, 1], and f is onto when B = [−1, 1].",
-      "[1.5 marks] f(2) = 4/5 and f(1/2) = 1/(5/4) = 4/5, so f(2) = f(1/2) with 2 ≠ 1/2.",
-      "[0.5 mark] Hence f is not one-one."
+      "[1 mark] f(x) = (x² + 1 − 2)/(x² + 1) = 1 − 2/(x² + 1).",
+      "[1.5 marks] As x² + 1 takes every value in [1, ∞), 2/(x² + 1) takes every value in (0, 2], so f(x) takes every value in [−1, 1); the value 1 would need 2/(x² + 1) = 0, which never happens.",
+      "[0.5 mark] So the range of f is [−1, 1), and f is onto when B = [−1, 1).",
+      "[1 mark] f(2) = 3/5 = f(−2) with 2 ≠ −2, so f is not one-one.",
+      "[1 mark] f(x) = 3/5 gives 5x² − 5 = 3x² + 3, so x² = 4 and x = 2 or x = −2."
     ],
-    "finalAnswer": "B = [−1, 1]; f is not one-one",
+    "finalAnswer": "B = [−1, 1); f is not one-one; x = ±2",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -252,14 +254,14 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "format": "Short",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Let A = {1, 2, 3, 4} and f : A → B be given by f(x) = x² − 4x + 7. Find the smallest set B for which f is onto, and examine whether f is one-one.",
-    "answer": "B = {3, 4, 7}; f is not one-one",
+    "questionText": "Let A = {1, 2, 3, 4} and f : A → B be given by f(x) = x² − 5x + 10. Find the smallest set B for which f is onto, and examine whether f is one-one.",
+    "answer": "B = {4, 6}; f is not one-one",
     "solutionSteps": [
-      "[1.5 marks] f(1) = 4, f(2) = 3, f(3) = 4, f(4) = 7.",
-      "[0.5 mark] f is onto exactly when B is the set of images: B = {3, 4, 7}.",
-      "[1 mark] f(1) = f(3) = 4 with 1 ≠ 3, so f is not one-one."
+      "[1.5 marks] f(1) = 6, f(2) = 4, f(3) = 4, f(4) = 6.",
+      "[0.5 mark] f is onto exactly when B is the set of images: B = {4, 6}.",
+      "[1 mark] f(2) = f(3) = 4 with 2 ≠ 3, so f is not one-one."
     ],
-    "finalAnswer": "B = {3, 4, 7}; f is not one-one",
+    "finalAnswer": "B = {4, 6}; f is not one-one",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -399,13 +401,13 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Show that the function f : \\(\\mathbf{R}\\) → [1, ∞), f(x) = x² + 1, is onto but not one-one.",
-    "answer": "f is onto [1, ∞) but not one-one",
+    "questionText": "Show that the function f : \\(\\mathbf{R}\\) − {0} → \\(\\mathbf{R}\\), f(x) = x + 1/x, is neither one-one nor onto.",
+    "answer": "f is neither one-one nor onto (f(2) = f(1/2); 1 has no pre-image)",
     "solutionSteps": [
-      "[1 mark] For y ≥ 1, x = √(y − 1) is real and f(x) = y, so every element of [1, ∞) is an image: f is onto.",
-      "[1 mark] f(2) = 5 = f(−2) with 2 ≠ −2, so f is not one-one."
+      "[1 mark] f(2) = 2 + 1/2 = 5/2 and f(1/2) = 1/2 + 2 = 5/2, with 2 ≠ 1/2, so f is not one-one.",
+      "[1 mark] f(x) = 1 gives x² − x + 1 = 0, whose discriminant is 1 − 4 = −3 < 0, so no real x has f(x) = 1. Hence 1 has no pre-image and f is not onto."
     ],
-    "finalAnswer": "f is onto [1, ∞) but not one-one",
+    "finalAnswer": "f is neither one-one nor onto (f(2) = f(1/2); 1 has no pre-image)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -498,12 +500,12 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A fare box in a bus accepts only ₹2 and ₹5 coins. A passenger pays exactly ₹40 using x coins of ₹2 and y coins of ₹5, with at least one coin of each kind. The possible pairs form the relation R = {(x, y) : 2x + 5y = 40, x, y ∈ \\(\\mathbf{N}\\)}. Write R in roster form, find its domain and range, and state whether R, as a rule giving y from x, is a function on its domain.",
+    "questionText": "A fare box in a bus accepts only ₹2 and ₹5 coins. A passenger pays exactly ₹40 using x coins of ₹2 and y coins of ₹5, with at least one coin of each kind. Let R be the relation made up of all the possible pairs (x, y). Write R in roster form, find its domain and range, and determine whether R is a function from its domain to \\(\\mathbf{N}\\). Justify your answer.",
     "answer": "R = {(15, 2), (10, 4), (5, 6)}; domain {5, 10, 15}; range {2, 4, 6}; yes, a function",
     "solutionSteps": [
-      "[1 mark] R = {(15, 2), (10, 4), (5, 6)}.",
+      "[1 mark] The pairs satisfy 2x + 5y = 40 with x, y ≥ 1; 2x = 40 − 5y must be even, so y is even, and y = 2, 4, 6 give x = 15, 10, 5 (y = 8 would give x = 0). So R = {(15, 2), (10, 4), (5, 6)}.",
       "[1 mark] Domain = {5, 10, 15} and range = {2, 4, 6}.",
-      "[1 mark] Each x in the domain is paired with exactly one y (15 with 2, 10 with 4, 5 with 6), so R is a function on its domain."
+      "[1 mark] Each x in the domain is paired with exactly one y (15 with 2, 10 with 4, 5 with 6), so R is a function from its domain to \\(\\mathbf{N}\\)."
     ],
     "finalAnswer": "R = {(15, 2), (10, 4), (5, 6)}; domain {5, 10, 15}; range {2, 4, 6}; yes, a function",
     "isCompetencyBased": true,
@@ -548,10 +550,10 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Two sisters share 8 chocolates so that each gets at least one and the elder gets more than the younger. If the elder gets x and the younger y chocolates, the possible shares form the relation R = {(x, y) : x + y = 8, x > y, x, y ∈ \\(\\mathbf{N}\\)}. Write R in roster form, find its domain and range, and check whether R is transitive.",
+    "questionText": "Two sisters share 8 chocolates so that each gets at least one and the elder gets more than the younger. If the elder gets x and the younger y chocolates, let R be the relation made up of all the possible pairs (x, y). Write R in roster form, find its domain and range, and check whether R is transitive.",
     "answer": "R = {(7, 1), (6, 2), (5, 3)}; domain {5, 6, 7}; range {1, 2, 3}; transitive",
     "solutionSteps": [
-      "[1 mark] R = {(7, 1), (6, 2), (5, 3)}.",
+      "[1 mark] The pairs satisfy x + y = 8 with x > y ≥ 1, so y = 1, 2, 3. So R = {(7, 1), (6, 2), (5, 3)}.",
       "[1 mark] Domain = {5, 6, 7} and range = {1, 2, 3}.",
       "[1 mark] For (x, y), (y, z) ∈ R we need y in both the range {1, 2, 3} and the domain {5, 6, 7}, which never happens. So the condition for transitivity is never broken, and R is transitive."
     ],
@@ -573,13 +575,13 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "R = {(a, b) : a − b is divisible by 3} is an equivalence relation on A = {1, 2, 3, …, 10}. Write the equivalence class [2], and find the number of equivalence classes.",
-    "answer": "[2] = {2, 5, 8}; 3 classes",
+    "questionText": "On A = {1, 2, 3, …, 9}, the relation R = {(a, b) : a and b have the same number of positive divisors} is an equivalence relation. Write the equivalence class [4], and find the number of equivalence classes.",
+    "answer": "[4] = {4, 9}; 4 classes",
     "solutionSteps": [
-      "[1 mark] [2] = {b ∈ A : 2 − b is divisible by 3} = {2, 5, 8}.",
-      "[1 mark] The classes are [1] = {1, 4, 7, 10}, [2] = {2, 5, 8}, [3] = {3, 6, 9}, so there are 3 equivalence classes."
+      "[1 mark] 4 has 3 positive divisors (1, 2, 4); the only other number of A with 3 divisors is 9, so [4] = {4, 9}.",
+      "[1 mark] Grouping by the number of divisors: {1} (one), {2, 3, 5, 7} (two), {4, 9} (three), {6, 8} (four). So there are 4 equivalence classes."
     ],
-    "finalAnswer": "[2] = {2, 5, 8}; 3 classes",
+    "finalAnswer": "[4] = {4, 9}; 4 classes",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -597,13 +599,13 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "R = {(a, b) : |a − b| is even} is an equivalence relation on A = {1, 2, 3, 4, 5, 6, 7}. Write all its equivalence classes.",
-    "answer": "{1, 3, 5, 7} and {2, 4, 6}",
+    "questionText": "R = {(a, b) : ab > 0} is an equivalence relation on the set \\(\\mathbf{Z}\\) − {0} of non-zero integers. Write all its equivalence classes.",
+    "answer": "{1, 2, 3, …} and {−1, −2, −3, …}",
     "solutionSteps": [
-      "[1 mark] |a − b| is even exactly when a and b are both odd or both even, so [1] = {1, 3, 5, 7}.",
-      "[1 mark] [2] = {2, 4, 6}. These are the only two equivalence classes."
+      "[1 mark] ab > 0 exactly when a and b have the same sign, so [1] = {1, 2, 3, …}, the set of positive integers.",
+      "[1 mark] [−1] = {−1, −2, −3, …}, the set of negative integers. These are the only two equivalence classes."
     ],
-    "finalAnswer": "{1, 3, 5, 7} and {2, 4, 6}",
+    "finalAnswer": "{1, 2, 3, …} and {−1, −2, −3, …}",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -621,13 +623,13 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "R = {(a, b) : a − b is divisible by 5} is an equivalence relation on \\(\\mathbf{Z}\\). Write the equivalence class [3], and check whether 18 ∈ [3].",
-    "answer": "[3] = {5k + 3 : k ∈ \\(\\mathbf{Z}\\)}; yes, 18 ∈ [3]",
+    "questionText": "R = {(a, b) : a − b ∈ \\(\\mathbf{Z}\\)} is an equivalence relation on \\(\\mathbf{R}\\). Write the equivalence class [1/2], and check whether 7/2 ∈ [1/2].",
+    "answer": "[1/2] = {n + 1/2 : n ∈ \\(\\mathbf{Z}\\)}; yes, 7/2 ∈ [1/2]",
     "solutionSteps": [
-      "[1 mark] [3] = {b ∈ \\(\\mathbf{Z}\\) : 3 − b is divisible by 5} = {…, −7, −2, 3, 8, 13, …} = {5k + 3 : k ∈ \\(\\mathbf{Z}\\)}.",
-      "[1 mark] 18 − 3 = 15 is divisible by 5, so 18 ∈ [3]."
+      "[1 mark] [1/2] = {b ∈ \\(\\mathbf{R}\\) : 1/2 − b ∈ \\(\\mathbf{Z}\\)} = {n + 1/2 : n ∈ \\(\\mathbf{Z}\\)} = {…, −3/2, −1/2, 1/2, 3/2, …}.",
+      "[1 mark] 7/2 − 1/2 = 3 ∈ \\(\\mathbf{Z}\\), so 7/2 ∈ [1/2]."
     ],
-    "finalAnswer": "[3] = {5k + 3 : k ∈ \\(\\mathbf{Z}\\)}; yes, 18 ∈ [3]",
+    "finalAnswer": "[1/2] = {n + 1/2 : n ∈ \\(\\mathbf{Z}\\)}; yes, 7/2 ∈ [1/2]",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -693,18 +695,18 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Let A = {1, 2, 3} and R = {(1, 2), (2, 3)}. The least number of ordered pairs that must be added to R to make it both reflexive and transitive is",
+    "questionText": "Let A = {1, 2, 3, 4} and R = {(1, 3), (2, 4), (3, 1)}. The least number of ordered pairs that must be added to R to make it an equivalence relation is",
     "options": [
-      "4",
       "3",
       "5",
+      "4",
       "6"
     ],
-    "answer": "4",
+    "answer": "5",
     "solutionSteps": [
-      "[1 mark] Reflexive needs (1, 1), (2, 2), (3, 3); transitive needs (1, 3), because (1, 2), (2, 3) ∈ R. The relation {(1, 1), (2, 2), (3, 3), (1, 2), (2, 3), (1, 3)} is reflexive and transitive, so 4 pairs are enough and needed. Correct option: (A)."
+      "[1 mark] Reflexivity needs (1, 1), (2, 2), (3, 3), (4, 4), and symmetry needs (4, 2). The relation {(1, 1), (2, 2), (3, 3), (4, 4), (1, 3), (3, 1), (2, 4), (4, 2)} is then also transitive, so 5 pairs are enough and needed. Correct option: (B)."
     ],
-    "finalAnswer": "(A) 4",
+    "finalAnswer": "(B) 5",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -722,18 +724,18 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Let A = {a, b, c} and R = {(a, a), (b, b), (c, c), (a, b)}. The least number of ordered pairs that must be added to R to make it an equivalence relation is",
+    "questionText": "Let A = {1, 2, 3, 4} and R = {(1, 1), (2, 2), (3, 3), (4, 4), (1, 4), (4, 1), (2, 3)}. The least number of ordered pairs that must be added to R to make it an equivalence relation is",
     "options": [
-      "1",
       "0",
       "2",
-      "3"
+      "3",
+      "1"
     ],
     "answer": "1",
     "solutionSteps": [
-      "[1 mark] R is reflexive. Symmetry needs (b, a). Then {(a, a), (b, b), (c, c), (a, b), (b, a)} is also transitive, so one pair is enough. Correct option: (A)."
+      "[1 mark] R is reflexive; symmetry needs only (3, 2). The relation R ∪ {(3, 2)} is also transitive, because (1, 4), (4, 1) and (2, 3), (3, 2) lead only to pairs (a, a) that are already present. So one pair is enough and needed. Correct option: (D)."
     ],
-    "finalAnswer": "(A) 1",
+    "finalAnswer": "(D) 1",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -751,19 +753,19 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The least number of ordered pairs that must be added to S = {(1, 1), (2, 2), (3, 3), (1, 2), (2, 3)} on {1, 2, 3} to make it an equivalence relation is 4.\nReason (R): An equivalence relation on {1, 2, 3} that contains (1, 2) and (2, 3) must contain all nine ordered pairs of {1, 2, 3} × {1, 2, 3}.",
+    "questionText": "Assertion (A): The relation S = {(1, 1), (2, 2), (3, 3), (4, 4), (1, 3), (3, 1)} on {1, 2, 3, 4} is an equivalence relation with exactly three equivalence classes.\nReason (R): Two distinct equivalence classes of an equivalence relation can have a common element.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] By symmetry and transitivity, 1, 2 and 3 must all be related to each other, which is Reason (R), so the relation must be the whole of {1, 2, 3} × {1, 2, 3}, with 9 pairs. S has 5, so exactly 4 must be added. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] S is reflexive, symmetric and transitive, and its classes are {1, 3}, {2} and {4}, so Assertion (A) is true. Distinct equivalence classes are always disjoint, so Reason (R) is false. Correct option: (C)."
     ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-5-1-19",
@@ -778,9 +780,9 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The least number of ordered pairs that must be added to the empty relation on {1, 2} to make it transitive is 0.\nReason (R): The empty relation on a non-empty set is reflexive.",
+    "questionText": "Assertion (A): The relation T = {(2, 2), (4, 4), (2, 4), (4, 2)} on {1, 2, 3, 4} is symmetric and transitive but not reflexive.\nReason (R): Every symmetric and transitive relation on a set is reflexive.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -789,10 +791,10 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] The empty relation has no pairs (a, b), (b, c), so the condition for transitivity is never broken: it is already transitive, and Assertion (A) is true. It is not reflexive, since (1, 1) is missing, so Reason (R) is false. Correct option: (C)."
+      "[1 mark] T contains (b, a) for each (a, b) in it, and every chain (a, b), (b, c) in T ends in a pair (a, c) of T, so T is symmetric and transitive; (1, 1) ∉ T, so T is not reflexive. Assertion (A) is true, and T itself shows that Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-5-1-19",
@@ -840,16 +842,16 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "bloomSkill": "Applying",
     "questionText": "The number of symmetric relations on the set {p, q} is",
     "options": [
-      "8",
       "4",
       "16",
+      "8",
       "2"
     ],
     "answer": "8",
     "solutionSteps": [
-      "[1 mark] A symmetric relation is fixed by choosing whether to include (p, p), whether to include (q, q), and whether to include the pair (p, q), (q, p) together: 2³ = 8. Correct option: (A)."
+      "[1 mark] A symmetric relation is fixed by choosing whether to include (p, p), whether to include (q, q), and whether to include the pair (p, q), (q, p) together: 2³ = 8. Correct option: (C)."
     ],
-    "finalAnswer": "(A) 8",
+    "finalAnswer": "(C) 8",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -861,25 +863,25 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-relations-and-functions",
-    "subtopic": "Types of relations: reflexive, symmetric, transitive, equivalence",
+    "subtopic": "One-one and onto functions",
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "If A has 2 elements and B has 3 elements, the number of relations from A to B is",
+    "questionText": "A hostel has 20 rooms. Every room is occupied, and each room has exactly two students, so the hostel has 40 students. The rule that sends each student to his or her room, as a function from the set of 40 students to the set of 20 rooms, is",
     "options": [
-      "64",
-      "8",
-      "9",
-      "32"
+      "one-one and onto",
+      "onto but not one-one",
+      "one-one but not onto",
+      "neither one-one nor onto"
     ],
-    "answer": "64",
+    "answer": "onto but not one-one",
     "solutionSteps": [
-      "[1 mark] A × B has 2 × 3 = 6 elements, and every subset of A × B is a relation: 2⁶ = 64. Correct option: (A)."
+      "[1 mark] Every room is occupied, so every room is the image of some student: the function is onto. Each room is the image of two different students, so it is not one-one. Correct option: (B)."
     ],
-    "finalAnswer": "(A) 64",
-    "isCompetencyBased": false,
+    "finalAnswer": "(B) onto but not one-one",
+    "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-65-5-1-1",
@@ -898,16 +900,16 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "bloomSkill": "Applying",
     "questionText": "The number of functions from the set {1, 2, 3} to the set {x, y} is",
     "options": [
-      "8",
       "9",
       "6",
-      "2"
+      "2",
+      "8"
     ],
     "answer": "8",
     "solutionSteps": [
-      "[1 mark] Each of the 3 elements has 2 choices of image: 2³ = 8. Correct option: (A)."
+      "[1 mark] Each of the 3 elements has 2 choices of image: 2³ = 8. Correct option: (D)."
     ],
-    "finalAnswer": "(A) 8",
+    "finalAnswer": "(D) 8",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -919,25 +921,25 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-relations-and-functions",
-    "subtopic": "One-one and onto functions",
+    "subtopic": "Types of relations: reflexive, symmetric, transitive, equivalence",
     "section": "A",
     "marks": 1,
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The number of onto functions from the set {1, 2, 3} to the set {a, b} is",
+    "questionText": "Each student of a class studies exactly two of the elective subjects Music, Art, Dance and Sanskrit. Asha studies Music and Art, Ben studies Art and Dance, and Chirag studies Dance and Sanskrit. On the set of students of the class, the relation S = {(x, y) : x and y study at least one common elective} is",
     "options": [
-      "6",
-      "8",
-      "2",
-      "3"
+      "reflexive and symmetric but not transitive",
+      "an equivalence relation",
+      "reflexive and transitive but not symmetric",
+      "symmetric and transitive but not reflexive"
     ],
-    "answer": "6",
+    "answer": "reflexive and symmetric but not transitive",
     "solutionSteps": [
-      "[1 mark] There are 2³ = 8 functions in all; the only ones that are not onto are the 2 constant functions. So 8 − 2 = 6 functions are onto. Correct option: (A)."
+      "[1 mark] Every student shares both electives with himself or herself, so S is reflexive; sharing an elective does not depend on the order, so S is symmetric. (Asha, Ben) ∈ S through Art and (Ben, Chirag) ∈ S through Dance, but Asha and Chirag share no elective, so S is not transitive. Correct option: (A)."
     ],
-    "finalAnswer": "(A) 6",
-    "isCompetencyBased": false,
+    "finalAnswer": "(A) reflexive and symmetric but not transitive",
+    "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-65-5-1-1",
@@ -952,21 +954,21 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
+    "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The number of one-one functions from the set {1, 2, 3, 4} to itself is 24.\nReason (R): A one-one function from a finite set to itself is also onto.",
+    "questionText": "Assertion (A): No function from the set {1, 2, 3} to the set {a, b} is one-one.\nReason (R): A one-one function from a finite set P to a finite set Q exists only if P has at most as many elements as Q.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] 1 has 4 choices of image, 2 has 3, 3 has 2 and 4 has 1, so there are 4 × 3 × 2 × 1 = 24 one-one functions: Assertion (A) is true. Reason (R) is true, but it does not count the functions, so Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] {1, 2, 3} has 3 elements and {a, b} has 2, so by Reason (R) no one-one function exists: two of 1, 2, 3 must share an image. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-65-1-2-20",
@@ -983,7 +985,7 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The number of reflexive relations on a set with 3 elements is 8.\nReason (R): Every reflexive relation on a set contains every pair (a, a) for a in the set.",
+    "questionText": "Assertion (A): If a relation S on {1, 2, 3} is symmetric and contains (1, 2) and (2, 3), then S must contain (1, 3).\nReason (R): A relation that is symmetric and transitive and contains (1, 2) must also contain (1, 1).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -992,10 +994,10 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] By Reason (R), the 3 pairs (a, a) must be present, and each of the other 9 − 3 = 6 pairs may be present or absent: 2⁶ = 64 reflexive relations, not 8. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
+      "[1 mark] S = {(1, 2), (2, 1), (2, 3), (3, 2)} is symmetric, contains (1, 2) and (2, 3), and does not contain (1, 3), so Assertion (A) is false. Reason (R) is true: symmetry gives (2, 1), and then transitivity applied to (1, 2), (2, 1) gives (1, 1). Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-65-1-2-20",
@@ -1012,19 +1014,19 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The relation S = {(1, 1), (2, 2), (3, 3)} on the set {1, 2, 3} is an equivalence relation.\nReason (R): The identity relation on any set is reflexive, symmetric and transitive.",
+    "questionText": "Assertion (A): The relation S = {(1, 1), (2, 2), (3, 3)} on the set {1, 2, 3} is an equivalence relation.\nReason (R): The relation S = {(1, 1), (2, 2), (3, 3)} is a function from {1, 2, 3} to {1, 2, 3}.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] S is the identity relation on {1, 2, 3}, so by Reason (R) it is reflexive, symmetric and transitive, hence an equivalence relation. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] S relates each element only to itself, so it is reflexive, symmetric and transitive: Assertion (A) is true. Each of 1, 2, 3 appears exactly once as a first element, so Reason (R) is true; but being a function says nothing about reflexivity, symmetry or transitivity, so Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2024-25-20",
@@ -1053,7 +1055,7 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
       "[1 mark] The empty relation has no pair that could break symmetry or transitivity, so Assertion (A) is true. It does not contain (1, 1), so it is not reflexive: Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2024-25-20",
@@ -1082,7 +1084,7 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
       "[1 mark] T contains every ordered pair, so (a, c) ∈ T always: T is transitive and Assertion (A) is false. Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2024-25-20",
@@ -1099,7 +1101,7 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The relation S = {(a, b) : a ≤ b} on \\(\\mathbf{R}\\) is reflexive and transitive.\nReason (R): The relation S = {(a, b) : a ≤ b} on \\(\\mathbf{R}\\) is not symmetric.",
+    "questionText": "Assertion (A): The relation S = {(a, b) : a ≤ b + 1} on \\(\\mathbf{R}\\) is reflexive but not transitive.\nReason (R): The relation S = {(a, b) : a ≤ b + 1} on \\(\\mathbf{R}\\) is not symmetric.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1108,10 +1110,10 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] a ≤ a, and a ≤ b, b ≤ c give a ≤ c, so Assertion (A) is true. 1 ≤ 2 but 2 ≰ 1, so Reason (R) is true; but failing symmetry says nothing about reflexivity or transitivity, so Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] a ≤ a + 1, so S is reflexive; (3, 2) ∈ S and (2, 1) ∈ S, but (3, 1) ∉ S since 3 > 2, so S is not transitive. Assertion (A) is true. (0, 5) ∈ S but (5, 0) ∉ S, so Reason (R) is true; but failing symmetry does not explain reflexivity or the failure of transitivity, so Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2024-25-20",
@@ -1128,7 +1130,7 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The function f : \\(\\mathbf{R}\\) → \\(\\mathbf{R}\\), f(x) = x³, is one-one.\nReason (R): For real numbers x₁ and x₂, x₁³ = x₂³ implies x₁ = x₂.",
+    "questionText": "Assertion (A): The function f : \\(\\mathbf{R}\\) → \\(\\mathbf{R}\\), f(x) = x⁵ + x, is one-one.\nReason (R): For real numbers x₁ < x₂, x₁⁵ + x₁ < x₂⁵ + x₂.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1137,10 +1139,10 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] f(x₁) = f(x₂) means x₁³ = x₂³, and by Reason (R) this gives x₁ = x₂. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] By Reason (R), f is strictly increasing, so x₁ ≠ x₂ gives f(x₁) ≠ f(x₂) and f is one-one. Reason (R) is true because x₁⁵ < x₂⁵ and x₁ < x₂ for x₁ < x₂. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2024-25-20",
@@ -1155,7 +1157,7 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Assertion (A): The function f : \\(\\mathbf{Z}\\) → \\(\\mathbf{Z}\\), f(x) = 2x + 1, is onto.\nReason (R): The function g : \\(\\mathbf{R}\\) → \\(\\mathbf{R}\\), g(x) = 2x + 1, is onto.",
     "options": [
@@ -1169,7 +1171,7 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
       "[1 mark] Every value 2x + 1 with x ∈ \\(\\mathbf{Z}\\) is odd, so the even integer 2 has no pre-image in \\(\\mathbf{Z}\\): Assertion (A) is false. For y ∈ \\(\\mathbf{R}\\), x = (y − 1)/2 ∈ \\(\\mathbf{R}\\) gives g(x) = y, so Reason (R) is true. The domain makes the difference. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2024-25-20",
@@ -1184,7 +1186,7 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Assertion (A): The function f : \\(\\mathbf{N}\\) → \\(\\mathbf{N}\\), f(n) = n + 1, is one-one but not onto.\nReason (R): A function from a finite set to itself is one-one if and only if it is onto.",
     "options": [
@@ -1198,7 +1200,7 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
       "[1 mark] n₁ + 1 = n₂ + 1 gives n₁ = n₂, and 1 has no pre-image in \\(\\mathbf{N}\\), so Assertion (A) is true. Reason (R) is true, but \\(\\mathbf{N}\\) is infinite, so Reason (R) does not apply to f and does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2024-25-20",
@@ -1213,21 +1215,21 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The function f : \\(\\mathbf{R}\\) → \\(\\mathbf{R}\\), f(x) = x², is not one-one.\nReason (R): The function f : \\(\\mathbf{R}\\) → \\(\\mathbf{R}\\), f(x) = x², is onto.",
+    "questionText": "Assertion (A): The function f : [1, ∞) → [−1, ∞), f(x) = x² − 2x, is one-one and onto.\nReason (R): For each y ≥ −1, x = 1 + √(y + 1) is the only x ≥ 1 with x² − 2x = y.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] f(1) = f(−1) = 1, so f is not one-one and Assertion (A) is true. x² is never negative, so −1 has no pre-image: f is not onto and Reason (R) is false. Correct option: (C)."
+      "[1 mark] x² − 2x = y means (x − 1)² = y + 1, and with x ≥ 1 this gives x − 1 = √(y + 1), so Reason (R) is true. Every y ≥ −1 has exactly one pre-image in [1, ∞), so f is onto and one-one. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
-    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2024-25-20",

@@ -93,7 +93,7 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "A sweet-maker in Kolhapur makes three kinds of batches: chikki, laddoo and barfi. One batch of chikki uses 5 kg of peanuts, 4 kg of jaggery and 1 kg of ghee; one batch of laddoo uses 2 kg of peanuts, 3 kg of jaggery and 2 kg of ghee; one batch of barfi uses 3 kg of peanuts, 2 kg of jaggery and 1 kg of ghee. Shop X orders 10 batches of chikki, 6 of laddoo and 4 of barfi, and Shop Y orders 8 batches of chikki, 10 of laddoo and 5 of barfi. Peanuts cost ₹120 per kg, jaggery ₹60 per kg and ghee ₹500 per kg. Let O be the 2 × 3 order matrix (rows: shops) and M the 3 × 3 material matrix (rows: chikki, laddoo, barfi; columns: peanuts, jaggery, ghee). Based on the above information, answer the following questions: (i) Write the order of the matrix OM. (ii) Find the quantity of jaggery needed for Shop X's order. (iii)(b) Shop Y changes its order to 8 batches of chikki, k batches of laddoo and 5 batches of barfi, and the new order needs exactly 87 kg of jaggery. Find k, and then find the cost of the raw materials for the new order using matrices.",
     "answer": "(i) 2 × 3 (ii) 66 kg (iii)(b) k = 15; cost ₹36,920",
@@ -301,7 +301,8 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     "solutionSteps": [
       "[0.5 mark] Q is skew-symmetric, so q₁₁ = q₂₂ = q₃₃ = 0.",
       "[1 mark] Also \\(q_{ji} = -q_{ij}\\): q₂₁ = −2, q₃₁ = 1, q₃₂ = −3, so \\(Q = \\begin{bmatrix} 0 & 2 & -1 \\\\ -2 & 0 & 3 \\\\ 1 & -3 & 0 \\end{bmatrix}\\).",
-      "[1.5 marks] \\(A = P + Q = \\begin{bmatrix} 3 & 3 & -3 \\\\ -1 & 0 & 7 \\\\ -1 & 1 & 5 \\end{bmatrix}\\)."
+      "[1 mark] \\(A = P + Q = \\begin{bmatrix} 3 + 0 & 1 + 2 & -2 - 1 \\\\ 1 - 2 & 0 + 0 & 4 + 3 \\\\ -2 + 1 & 4 - 3 & 5 + 0 \\end{bmatrix}\\).",
+      "[0.5 mark] \\(A = \\begin{bmatrix} 3 & 3 & -3 \\\\ -1 & 0 & 7 \\\\ -1 & 1 & 5 \\end{bmatrix}\\)."
     ],
     "finalAnswer": "\\(Q = \\begin{bmatrix} 0 & 2 & -1 \\\\ -2 & 0 & 3 \\\\ 1 & -3 & 0 \\end{bmatrix}\\), \\(A = \\begin{bmatrix} 3 & 3 & -3 \\\\ -1 & 0 & 7 \\\\ -1 & 1 & 5 \\end{bmatrix}\\)",
     "isCompetencyBased": false,
@@ -370,7 +371,7 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "For the matrix A = \\(\\begin{bmatrix} a & 3 & b \\\\ -3 & 3 & 4 \\\\ -7 & c & 3 \\end{bmatrix}\\), the symmetric part in the sum A = P + Q (P symmetric, Q skew-symmetric) is the scalar matrix 3I. Find a, b and c, and write the skew-symmetric part Q.",
     "answer": "a = 3, b = 7, c = −4; \\(Q = \\begin{bmatrix} 0 & 3 & 7 \\\\ -3 & 0 & 4 \\\\ -7 & -4 & 0 \\end{bmatrix}\\)",
@@ -399,16 +400,16 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "If the matrix \\(\\begin{bmatrix} 0 & a & 3 \\\\ 2 & 0 & b \\\\ c & -4 & 0 \\end{bmatrix}\\) is skew-symmetric, then a + b + c is",
     "options": [
-      "−1",
       "1",
+      "−1",
       "3",
       "−9"
     ],
     "answer": "−1",
     "solutionSteps": [
-      "[1 mark] Skew-symmetric means \\(a_{ji} = -a_{ij}\\): a = −2, b = 4 and c = −3, so a + b + c = −1. Correct option: (A)."
+      "[1 mark] Skew-symmetric means \\(a_{ji} = -a_{ij}\\): a = −2, b = 4 and c = −3, so a + b + c = −1. Correct option: (B)."
     ],
-    "finalAnswer": "(A) −1",
+    "finalAnswer": "(B) −1",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -424,20 +425,20 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "P is a symmetric matrix and Q is a skew-symmetric matrix of the same order. Which of the following statements is FALSE?",
     "options": [
       "(PQ)′ = −QP",
       "Q² is symmetric",
-      "PQ − QP is skew-symmetric",
-      "P² is symmetric"
+      "P² is symmetric",
+      "PQ − QP is skew-symmetric"
     ],
     "answer": "PQ − QP is skew-symmetric",
     "solutionSteps": [
-      "[1 mark] (PQ)′ = Q′P′ = −QP, so option (A) is true. (Q²)′ = (Q′)² = (−Q)² = Q², so option (B) is true. (PQ − QP)′ = Q′P′ − P′Q′ = −QP + PQ = PQ − QP, so PQ − QP is symmetric, not skew-symmetric: option (C) is false. (P²)′ = (P′)² = P², so option (D) is true. Correct option: (C)."
+      "[1 mark] (PQ)′ = Q′P′ = −QP, so option (A) is true. (Q²)′ = (Q′)² = (−Q)² = Q², so option (B) is true. (PQ − QP)′ = Q′P′ − P′Q′ = −QP + PQ = PQ − QP, so PQ − QP is symmetric, not skew-symmetric: option (D) is false. (P²)′ = (P′)² = P², so option (C) is true. Correct option: (D)."
     ],
-    "finalAnswer": "(C) PQ − QP is skew-symmetric",
+    "finalAnswer": "(D) PQ − QP is skew-symmetric",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -453,7 +454,7 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "The matrix \\(\\begin{bmatrix} 0 & x^{2} & x + 1 \\\\ 6 - 5x & 0 & 2 \\\\ -4 & -2 & 0 \\end{bmatrix}\\) is skew-symmetric for",
     "options": [
@@ -484,7 +485,7 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): For P = \\(\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}\\), the matrix P + P′ is symmetric.\nReason (R): For every square matrix P, (P + P′)′ = P′ + P.",
+    "questionText": "Assertion (A): For P = \\(\\begin{bmatrix} 2 & -3 \\\\ 5 & 1 \\end{bmatrix}\\), the matrix P + P′ is symmetric.\nReason (R): For every square matrix P, (P + P′)′ = P′ + P.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -493,10 +494,10 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] P + P′ = \\(\\begin{bmatrix} 2 & 5 \\\\ 5 & 8 \\end{bmatrix}\\), which is symmetric, so Assertion (A) is true. Reason (R) is true, since (P + P′)′ = P′ + (P′)′ = P′ + P, and it is exactly why P + P′ equals its own transpose. Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] P + P′ = \\(\\begin{bmatrix} 4 & 2 \\\\ 2 & 2 \\end{bmatrix}\\), which is symmetric, so Assertion (A) is true. Reason (R) is true, since (P + P′)′ = P′ + (P′)′ = P′ + P, and it is exactly why P + P′ equals its own transpose. Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-2-1-4",
@@ -513,7 +514,7 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The matrix \\(\\begin{bmatrix} 0 & 4 \\\\ -4 & 0 \\end{bmatrix}\\) is equal to the negative of its transpose.\nReason (R): The transpose of a skew-symmetric matrix is a symmetric matrix.",
+    "questionText": "Assertion (A): The matrix \\(\\begin{bmatrix} 0 & 2 & -5 \\\\ -2 & 0 & 1 \\\\ 5 & -1 & 0 \\end{bmatrix}\\) is equal to the negative of its transpose.\nReason (R): The transpose of a skew-symmetric matrix is a symmetric matrix.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -522,10 +523,10 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] The transpose is \\(\\begin{bmatrix} 0 & -4 \\\\ 4 & 0 \\end{bmatrix}\\), which is the negative of the matrix, so Assertion (A) is true. If Q′ = −Q then (Q′)′ = Q = −Q′, so the transpose of a skew-symmetric matrix is skew-symmetric; it is symmetric only for Q = O. Reason (R) is false. Correct option: (C)."
+      "[1 mark] The transpose is \\(\\begin{bmatrix} 0 & -2 & 5 \\\\ 2 & 0 & -1 \\\\ -5 & 1 & 0 \\end{bmatrix}\\), which is the negative of the matrix, so Assertion (A) is true. If Q′ = −Q then (Q′)′ = Q = −Q′, so the transpose of a skew-symmetric matrix is skew-symmetric; it is symmetric only for Q = O. Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-2-1-4",
@@ -542,19 +543,19 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): If P and Q are symmetric matrices of the same order, then PQ is symmetric.\nReason (R): For matrices P and Q for which PQ is defined, (PQ)′ = Q′P′.",
+    "questionText": "Assertion (A): If P is a skew-symmetric matrix, then P³ is skew-symmetric.\nReason (R): (P³)′ = (P′)³ for every square matrix P.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] For symmetric P and Q, (PQ)′ = Q′P′ = QP, so PQ is symmetric only when PQ = QP. With P = \\(\\begin{bmatrix} 1 & 0 \\\\ 0 & 2 \\end{bmatrix}\\) and Q = \\(\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}\\), PQ = \\(\\begin{bmatrix} 0 & 1 \\\\ 2 & 0 \\end{bmatrix}\\) is not symmetric. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
+      "[1 mark] By Reason (R), (P³)′ = (P′)³ = (−P)³ = −P³, so P³ is skew-symmetric. Reason (R) holds because (PPP)′ = P′P′P′. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-2-1-4",
@@ -619,15 +620,15 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Find the values of x, y and z if \\(\\begin{bmatrix} x^{2} & y + 3 \\\\ 2z & 5 \\end{bmatrix} = \\begin{bmatrix} 5x - 6 & 2y - 1 \\\\ z + 4 & 5 \\end{bmatrix}\\).",
-    "answer": "x = 2 or 3, y = 4, z = 4",
+    "questionText": "A stationery wholesaler keeps notebooks and pens (in boxes) in two godowns, G₁ and G₂. At the start of a week, G₁ has x boxes of notebooks and 40 boxes of pens, and G₂ has 25 boxes of notebooks and y boxes of pens. During the week, G₁ receives 15 boxes of notebooks and 10 of pens and sells 30 boxes of notebooks and 25 of pens, while G₂ receives z boxes of notebooks and 20 of pens and sells 18 boxes of notebooks and 35 of pens. At the end of the week, G₁ has 45 boxes of notebooks and 25 of pens, and G₂ has 22 boxes of notebooks and 15 of pens. Writing each stock as a 2 × 2 matrix (rows: G₁, G₂; columns: notebooks, pens), use the equality of matrices to find x, y and z.",
+    "answer": "x = 60, y = 30, z = 15",
     "solutionSteps": [
-      "[1 mark] Equating the (1, 1) elements: x² = 5x − 6, i.e. x² − 5x + 6 = 0, so x = 2 or x = 3.",
-      "[1 mark] Equating the (1, 2) elements: y + 3 = 2y − 1, so y = 4.",
-      "[1 mark] Equating the (2, 1) elements: 2z = z + 4, so z = 4."
+      "[1 mark] Opening stock + receipts − sales = closing stock: \\(\\begin{bmatrix} x & 40 \\\\ 25 & y \\end{bmatrix} + \\begin{bmatrix} 15 & 10 \\\\ z & 20 \\end{bmatrix} - \\begin{bmatrix} 30 & 25 \\\\ 18 & 35 \\end{bmatrix} = \\begin{bmatrix} 45 & 25 \\\\ 22 & 15 \\end{bmatrix}\\).",
+      "[1 mark] The left side is \\(\\begin{bmatrix} x - 15 & 25 \\\\ z + 7 & y - 15 \\end{bmatrix}\\); equating corresponding elements gives x − 15 = 45, z + 7 = 22 and y − 15 = 15 (the (1, 2) elements agree: 25 = 25).",
+      "[1 mark] So x = 60, y = 30 and z = 15."
     ],
-    "finalAnswer": "x = 2 or 3, y = 4, z = 4",
-    "isCompetencyBased": false,
+    "finalAnswer": "x = 60, y = 30, z = 15",
+    "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-7-3-21",
@@ -752,7 +753,7 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] Here m = 2, n = 3, p = 4, so by Reason (R), PQ is defined and is 2 × 4. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-4-1-19",
@@ -769,19 +770,19 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): If P is a 2 × 3 matrix and Q is a 3 × 4 matrix, then QP is defined.\nReason (R): The product of an m × n matrix and an n × p matrix is defined and is of order m × p.",
+    "questionText": "Assertion (A): If P is a 3 × 2 matrix and Q is a 2 × 3 matrix, then PQ and QP are both defined but PQ ≠ QP.\nReason (R): If PQ and QP are both defined, then they are of the same order.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] QP needs the number of columns of Q (4) to equal the number of rows of P (2), so QP is not defined: Assertion (A) is false. Reason (R) is true. Correct option: (D)."
+      "[1 mark] PQ is 3 × 3 and QP is 2 × 2, so both are defined and they cannot be equal: Assertion (A) is true. The same example has PQ and QP of different orders, so Reason (R) is false. Correct option: (C)."
     ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-4-1-19",
@@ -798,7 +799,7 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): For P = \\(\\begin{bmatrix} 1 & 1 \\\\ 1 & 1 \\end{bmatrix}\\) and Q = \\(\\begin{bmatrix} 1 & -1 \\\\ -1 & 1 \\end{bmatrix}\\), PQ = O.\nReason (R): If PQ = O for two square matrices P and Q, then P = O or Q = O.",
+    "questionText": "Assertion (A): For P = \\(\\begin{bmatrix} 3 & -6 \\\\ 1 & -2 \\end{bmatrix}\\) and Q = \\(\\begin{bmatrix} 4 & 2 \\\\ 2 & 1 \\end{bmatrix}\\), PQ = O.\nReason (R): If PQ = O for two square matrices P and Q, then P = O or Q = O.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -807,10 +808,10 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] PQ = \\(\\begin{bmatrix} 1 - 1 & -1 + 1 \\\\ 1 - 1 & -1 + 1 \\end{bmatrix}\\) = O, so Assertion (A) is true. The same example has P ≠ O and Q ≠ O, so Reason (R) is false. Correct option: (C)."
+      "[1 mark] PQ = \\(\\begin{bmatrix} 12 - 12 & 6 - 6 \\\\ 4 - 4 & 2 - 2 \\end{bmatrix}\\) = O, so Assertion (A) is true. The same example has P ≠ O and Q ≠ O, so Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-4-1-19",
@@ -839,7 +840,7 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] PQ = QP = \\(\\begin{bmatrix} 10 & 0 \\\\ 0 & -3 \\end{bmatrix}\\), so Assertion (A) is true. Reason (R) is true, but symmetry of each factor does not make a product commute (symmetric matrices need not commute), so Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-4-1-19",
@@ -856,7 +857,7 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): For P = \\(\\begin{bmatrix} 1 & 1 \\\\ 0 & 1 \\end{bmatrix}\\) and Q = \\(\\begin{bmatrix} 1 & 0 \\\\ 1 & 1 \\end{bmatrix}\\), (P + Q)² = P² + 2PQ + Q².\nReason (R): For square matrices P and Q of the same order, (P + Q)² = P² + PQ + QP + Q².",
+    "questionText": "Assertion (A): For P = \\(\\begin{bmatrix} 2 & -1 \\\\ 0 & 3 \\end{bmatrix}\\) and Q = \\(\\begin{bmatrix} 1 & 0 \\\\ 2 & -1 \\end{bmatrix}\\), (P + Q)² = P² + 2PQ + Q².\nReason (R): For these matrices P and Q, PQ ≠ QP.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -865,10 +866,10 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Here PQ = \\(\\begin{bmatrix} 2 & 1 \\\\ 1 & 1 \\end{bmatrix}\\) and QP = \\(\\begin{bmatrix} 1 & 1 \\\\ 1 & 2 \\end{bmatrix}\\), so by Reason (R), (P + Q)² − (P² + 2PQ + Q²) = QP − PQ ≠ O. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
+      "[1 mark] (P + Q)² = \\(\\begin{bmatrix} 3 & -1 \\\\ 2 & 2 \\end{bmatrix}^{2} = \\begin{bmatrix} 7 & -5 \\\\ 10 & 2 \\end{bmatrix}\\), while P² + 2PQ + Q² = \\(\\begin{bmatrix} 5 & -3 \\\\ 12 & 4 \\end{bmatrix}\\), so Assertion (A) is false. PQ = \\(\\begin{bmatrix} 0 & 1 \\\\ 6 & -3 \\end{bmatrix}\\) and QP = \\(\\begin{bmatrix} 2 & -1 \\\\ 4 & -5 \\end{bmatrix}\\), so Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-4-1-19",
@@ -883,7 +884,7 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Assertion (A): If P and Q are square matrices of the same order with PQ = QP, then (P + Q)² = P² + 2PQ + Q².\nReason (R): For square matrices P and Q of the same order, (P + Q)² = P² + PQ + QP + Q².",
     "options": [
@@ -897,7 +898,7 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] By Reason (R), (P + Q)² = P² + PQ + QP + Q², and PQ = QP turns PQ + QP into 2PQ. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-4-1-19",
@@ -926,7 +927,7 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] If Q′ = −Q then \\(q_{ii} = -q_{ii}\\), so \\(q_{ii} = 0\\): Assertion (A) is true. \\(\\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}\\) has a zero diagonal but equals its own transpose, so it is not skew-symmetric: Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-4-1-19",
@@ -955,7 +956,7 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] The transpose of the matrix is \\(\\begin{bmatrix} 0 & -3 & 1 \\\\ 3 & 0 & -5 \\\\ -1 & 5 & 0 \\end{bmatrix}\\), which is its negative. By Reason (R) the matrix is skew-symmetric. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-4-1-19",
@@ -984,7 +985,7 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] The transpose equals the matrix itself, so Assertion (A) is true. Reason (R) is true for every matrix, but it does not show that this matrix equals its transpose, so Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-4-1-19",
@@ -1013,7 +1014,7 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] (P − P′)′ = P′ − P = −(P − P′), so Assertion (A) is true. For P = \\(\\begin{bmatrix} 1 & 1 \\\\ 0 & 0 \\end{bmatrix}\\), P′P = \\(\\begin{bmatrix} 1 & 1 \\\\ 1 & 1 \\end{bmatrix}\\) but PP′ = \\(\\begin{bmatrix} 2 & 0 \\\\ 0 & 0 \\end{bmatrix}\\), so Reason (R) is false. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-4-1-19",
@@ -1030,7 +1031,7 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): For P = \\(\\begin{bmatrix} 0 & 2 \\\\ -2 & 0 \\end{bmatrix}\\), the matrix P² is skew-symmetric.\nReason (R): If P is skew-symmetric, then P′ = −P.",
+    "questionText": "Assertion (A): For P = \\(\\begin{bmatrix} 0 & 1 & -2 \\\\ -1 & 0 & 3 \\\\ 2 & -3 & 0 \\end{bmatrix}\\), the matrix P² is skew-symmetric.\nReason (R): The square of a skew-symmetric matrix is symmetric.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1039,10 +1040,10 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] P² = \\(\\begin{bmatrix} -4 & 0 \\\\ 0 & -4 \\end{bmatrix}\\), which is symmetric and non-zero, so it is not skew-symmetric: Assertion (A) is false. Reason (R) is the definition, which is true. Correct option: (D)."
+      "[1 mark] P² = \\(\\begin{bmatrix} -5 & 6 & 3 \\\\ 6 & -10 & 2 \\\\ 3 & 2 & -13 \\end{bmatrix}\\), which is symmetric and non-zero, so it is not skew-symmetric: Assertion (A) is false. Reason (R) is true, since (P²)′ = (P′)² = (−P)² = P² when P′ = −P. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-4-1-19",
@@ -1053,13 +1054,13 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-matrices",
-    "subtopic": "Concept, notation, order, equality, types, zero/identity, transpose, symmetric and skew-symmetric",
+    "subtopic": "Addition, multiplication, scalar multiplication and simple properties",
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): If P is a skew-symmetric matrix, then P² is symmetric.\nReason (R): For every square matrix P, (P²)′ = (P′)².",
+    "questionText": "Assertion (A): If P is a square matrix with P² = P, then (I − P)² = I − P.\nReason (R): (I − P)² = I − 2P + P² for every square matrix P.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1068,10 +1069,10 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] By Reason (R), (P²)′ = (P′)² = (−P)² = P², so P² is symmetric. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] By Reason (R), (I − P)² = I − 2P + P², and P² = P turns this into I − 2P + P = I − P. Reason (R) holds because IP = PI = P. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-4-1-19",
@@ -1088,19 +1089,19 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): For P = \\(\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}\\), (P′)′ = P.\nReason (R): For every matrix P and every scalar k, (kP)′ = kP′.",
+    "questionText": "Assertion (A): For P = \\(\\begin{bmatrix} 3 & 1 \\\\ -2 & 5 \\end{bmatrix}\\), (2P)′ = 2P.\nReason (R): For every matrix P and every scalar k, (kP)′ = kP′.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Transposing twice returns the original matrix, so Assertion (A) is true. Reason (R) is true, but it is about scalar multiples and does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] By Reason (R), (2P)′ = 2P′ = \\(\\begin{bmatrix} 6 & -4 \\\\ 2 & 10 \\end{bmatrix}\\), which is not 2P = \\(\\begin{bmatrix} 6 & 2 \\\\ -4 & 10 \\end{bmatrix}\\), because P is not symmetric. Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-4-1-19",
@@ -1117,7 +1118,7 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): For P = \\(\\begin{bmatrix} 1 & 0 \\\\ 0 & 0 \\end{bmatrix}\\), P¹⁰ = P.\nReason (R): P is a diagonal matrix.",
+    "questionText": "Assertion (A): For P = \\(\\begin{bmatrix} 1 & 0 & 0 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 1 \\end{bmatrix}\\), P¹⁰ = P.\nReason (R): Any two diagonal matrices of the same order commute.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1126,10 +1127,10 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] P² = P, so every power of P equals P and Assertion (A) is true. Reason (R) is true, but being diagonal does not by itself give P¹⁰ = P (\\(\\begin{bmatrix} 2 & 0 \\\\ 0 & 0 \\end{bmatrix}\\) is diagonal and its tenth power is not itself), so Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] P² = P, so every power of P equals P and Assertion (A) is true. Reason (R) is true, but commuting with other matrices says nothing about the powers of P, so Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-4-1-19",
@@ -1146,19 +1147,19 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): There are exactly 64 matrices of order 2 × 3 whose elements are each 0 or 1.\nReason (R): The number of matrices of order m × n whose elements are each 0 or 1 is \\(2^{m+n}\\).",
+    "questionText": "Assertion (A): If P is a 2 × 3 matrix, then P′P is a 3 × 3 matrix.\nReason (R): P′P is a symmetric matrix for every matrix P.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A 2 × 3 matrix has 6 elements, each with 2 choices, giving 2⁶ = 64 matrices, so Assertion (A) is true. The correct count is \\(2^{mn}\\); for m = 2, n = 3, \\(2^{m+n}\\) = 32. Reason (R) is false. Correct option: (C)."
+      "[1 mark] P′ is 3 × 2 and P is 2 × 3, so P′P is 3 × 3 and Assertion (A) is true. (P′P)′ = P′(P′)′ = P′P, so Reason (R) is true; but symmetry does not decide the order, so Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
-    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": true,
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-4-1-19",
@@ -1187,7 +1188,7 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] \\(\\begin{bmatrix} 5 & 0 \\\\ 0 & 5 \\end{bmatrix}\\) is a scalar matrix but not the identity matrix, so Assertion (A) is false. The identity matrix is a diagonal matrix with every diagonal element 1, so Reason (R) is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-4-1-19",
@@ -1202,7 +1203,7 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Assertion (A): If P and Q are invertible matrices of the same order, then (PQ)⁻¹ = Q⁻¹P⁻¹.\nReason (R): For matrices P and Q for which PQ is defined, (PQ)′ = Q′P′.",
     "options": [
@@ -1216,7 +1217,7 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] (PQ)(Q⁻¹P⁻¹) = P(QQ⁻¹)P⁻¹ = PP⁻¹ = I, and by the uniqueness of the inverse, (PQ)⁻¹ = Q⁻¹P⁻¹: Assertion (A) is true. Reason (R) is the reversal law for transposes, also true, but it is about transposes, not inverses, so Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-4-1-19",
@@ -1245,7 +1246,7 @@ export const C12_MATHS_MATRICES_AUTHORED3: CanonicalQuestion[] = [
       "[1 mark] For any k, the off-diagonal elements are 2 ≠ 0, so the matrix is never diagonal and never scalar: Assertion (A) is false. Reason (R) is the definition, which is true. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-4-1-19",
