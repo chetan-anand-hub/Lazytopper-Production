@@ -1,4 +1,4 @@
-// C12-AMATH-AUTHORED-1 (11 Dec 2026): LazyTopper-authored Class 12 Applied Mathematics (241) questions, Linear Programming (c12-amath-linear-programming).
+// C12-AMATH-AUTHORED-1 (11 Dec 2026; round 2, 12 Dec 2026): LazyTopper-authored Class 12 Applied Mathematics (241) questions, Linear Programming (c12-amath-linear-programming).
 // Each row is written from scratch (own context, numbers and wording) and modelled on the official 241 bank row in `shapedFrom` /
 // `modelledOn`. Reference books (RD Sharma, Arihant and others) were used only for question TYPES; no text, numbers, story or figure is
 // taken from them, and no official 241 data set is reused (guards: ./authoredOriginality.guard.test.ts, ./authoredDataOriginality.guard.test.ts).
@@ -232,16 +232,16 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The feasible region of the constraints 5x + 3y ≤ 15, x + 4y ≥ 24, x ≥ 0, y ≥ 0 is",
+    "questionText": "The feasible region of the constraints 4x + 3y ≤ 12, x + 2y ≥ 10, x ≥ 0, y ≥ 0 is",
     "options": [
-      "bounded, with corner points (0, 0), (3, 0) and (0, 5)",
-      "empty, so the LPP has no feasible solution",
       "unbounded",
+      "empty, so the LPP has no feasible solution",
+      "bounded, with corner points (0, 0), (3, 0) and (0, 4)",
       "the single point (0, 5)"
     ],
     "answer": "empty, so the LPP has no feasible solution",
     "solutionSteps": [
-      "[1 mark] On the region 5x + 3y ≤ 15 (first quadrant), x + 4y is largest at (0, 5), where it is 20 < 24. So no point satisfies x + 4y ≥ 24 as well: the feasible region is empty. Correct option: (B)."
+      "[1 mark] On the region 4x + 3y ≤ 12 (first quadrant), x + 2y is largest at (0, 4), where it is 8 < 10. So no point satisfies x + 2y ≥ 10 as well: the feasible region is empty. Correct option: (B)."
     ],
     "finalAnswer": "(B) empty, so the LPP has no feasible solution",
     "isCompetencyBased": false,
@@ -472,7 +472,7 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The region 2x + 5y < 10 contains the points of the line 2x + 5y = 10. Reason (R) : A strict inequality does not include its boundary line.",
+    "questionText": "Assertion (A) : The region 3x + 4y < 12 contains the points of the line 3x + 4y = 12. Reason (R) : A strict inequality does not include its boundary line.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -481,7 +481,7 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] R is true, so the line 2x + 5y = 10 is drawn dotted and is not part of 2x + 5y < 10. A is false. Correct option: (D)."
+      "[1 mark] R is true, so the line 3x + 4y = 12 is drawn dotted and is not part of 3x + 4y < 12. A is false. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
@@ -500,7 +500,7 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Assertion (A) : Every LPP with an unbounded feasible region has no maximum value. Reason (R) : If an objective function has a maximum on an unbounded region, that maximum occurs at a corner point.",
     "options": [
@@ -622,7 +622,7 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : Z = 4x + 6y has the same value at (3, 2) and (0, 4). Reason (R) : The feasible region of an LPP is a convex set.",
+    "questionText": "Assertion (A) : Z = 4x + 6y has the same value at (3, 2) and (0, 4). Reason (R) : If Z takes its maximum value at two corners of a bounded region, it takes the same value at every point of the edge joining them.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -631,7 +631,7 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: 12 + 12 = 24 and 0 + 24 = 24. R is also true, but convexity does not explain why the two values are equal. Correct option: (B)."
+      "[1 mark] A is true: 12 + 12 = 24 = 0 + 24. R is true, but it is about maximum values on an edge; it does not explain the equality in A. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -682,7 +682,7 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : For Z = 6x + 4y on the corner points (0, 0), (4, 0), (2, 3) and (0, 4), the maximum 24 occurs at both (4, 0) and (2, 3). Reason (R) : An LPP with an empty feasible region has no solution.",
+    "questionText": "Assertion (A) : For Z = 6x + 4y on the corner points (0, 0), (4, 0), (2, 3) and (0, 4), the maximum 24 occurs at both (4, 0) and (2, 3). Reason (R) : Every corner point of a feasible region lies on at least two boundary lines.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -691,7 +691,7 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: Z = 0, 24, 24, 16. R is true but is about empty regions; it does not explain A. Correct option: (B)."
+      "[1 mark] A is true: Z = 0, 24, 24, 16. R is true but describes corner points; it does not explain the tie. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -760,36 +760,6 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
     "variantFamily": "LPP-AR-04"
-  },
-  {
-    "id": "C12A-LT-LPP-026",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-linear-programming",
-    "subtopic": "Formulation of linear programming problems",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The objective function of a manufacturing LPP is usually to be maximised. Reason (R) : The corner-point method needs the corner points of the feasible region.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] A is true (profit is maximised). R is true but is about the method of solution; it does not explain A. Correct option: (B)."
-    ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-26",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-COMPTT-465-C-26",
-    "variantFamily": "LPP-AR-18"
   },
   {
     "id": "C12A-LT-LPP-027",
@@ -1012,7 +982,7 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The point (2, 5) lies in the half-plane x − 2y ≤ 0. Reason (R) : The line x − 2y = 0 passes through the origin.",
+    "questionText": "Assertion (A) : The point (2, 5) lies in the half-plane x − 2y ≤ 0. Reason (R) : The point (5, 2) does not lie in the half-plane x − 2y ≤ 0.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1021,7 +991,7 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: 2 − 10 = −8 ≤ 0. R is true, but passing through the origin does not explain why (2, 5) is in the half-plane. Correct option: (B)."
+      "[1 mark] A is true: 2 − 10 = −8 ≤ 0. R is true (5 − 4 = 1 > 0) but is about another point; it does not explain A. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1160,9 +1130,9 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : Z = 3x − y has no minimum value on the region x ≥ 0, y ≥ 2. Reason (R) : On an unbounded feasible region, an objective function may decrease without limit.",
+    "questionText": "Assertion (A) : Z = 3x − y has no minimum value on the region x ≥ 0, y ≥ 2. Reason (R) : If Z can be made smaller than any given number at points of the feasible region, then Z has no minimum value.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1171,7 +1141,7 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Taking x = 0 and y as large as we like makes Z = −y as small as we like; this is the situation R describes. R explains A. Correct option: (A)."
+      "[1 mark] Taking x = 0 and y as large as we like makes Z = −y smaller than any given number; by R, Z has no minimum. R explains A. Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1190,7 +1160,7 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Assertion (A) : Z = 3x + 2y is maximum at both corners (8, 6) and (12, 0) of a bounded feasible region; so Z is also maximum at (10, 3). Reason (R) : A linear objective function can take its maximum value at only one point of a feasible region.",
     "options": [
@@ -1222,7 +1192,7 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The maximum value of Z = 2x + y over the corner points (0, 0), (5, 0), (4, 3) and (0, 6) is 11. Reason (R) : In a linear programming problem, the constraints are linear inequalities.",
+    "questionText": "Assertion (A) : The maximum value of Z = 2x + y over the corner points (0, 0), (5, 0), (4, 3) and (0, 6) is 11. Reason (R) : The maximum of Z on a bounded feasible region occurs at a corner point.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1231,7 +1201,7 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: Z = 0, 10, 11, 6. R is true but does not explain the value found in A. Correct option: (B)."
+      "[1 mark] A is true: Z = 0, 10, 11, 6. R is true, but it says where to look, not why the value is 11. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1252,7 +1222,7 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : An LPP in x and y with 3 constraints besides x ≥ 0, y ≥ 0 can have a feasible region with 5 corner points. Reason (R) : Each corner point of a feasible region lies on at least two boundary lines.",
+    "questionText": "Assertion (A) : An LPP in x and y with 3 constraints besides x ≥ 0, y ≥ 0 can have a feasible region with 5 corner points. Reason (R) : A feasible region bounded by straight lines is a polygon.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1261,7 +1231,7 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true (e.g. the region with corners (0, 0), (0, 11), (6, 10), (8, 8), (12, 0)). R is true but does not explain why five corners are possible. Correct option: (B)."
+      "[1 mark] Both are true, but R does not explain why five corners are possible. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1360,6 +1330,36 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "shapedFrom": "C12A-PYQ-2024-465-SET4-18",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-18",
     "variantFamily": "LPP-AR-08"
+  },
+  {
+    "id": "C12A-LT-LPP-082",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : For the LPP minimise Z = 5x + 4y subject to x + 3y ≥ 10, 3x + y ≥ 10, x ≥ 0, y ≥ 0, the minimum value is 22.5, at (5/2, 5/2). Reason (R) : The corner (5/2, 5/2) is the point where the lines x + 3y = 10 and 3x + y = 10 meet.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] A is true: the corners (0, 10), (5/2, 5/2), (10, 0) give Z = 40, 22.5, 50, and 5x + 4y < 22.5 has no point in common with the unbounded region. R is true, but locating the corner does not show that Z is least there. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-30",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-30",
+    "variantFamily": "LPP-AR-31"
   },
   {
     "id": "C12A-LT-LPP-046",
@@ -1512,6 +1512,31 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "LPP-B-graphical"
   },
   {
+    "id": "C12A-LT-LPP-083",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "The feasible region of an LPP is shown in the figure. [Figure: first-quadrant graph with two lines: PQ through P(0, 27) and Q(9, 0); RS through R(0, 11) and S(11, 0). The shaded feasible region is the triangle with vertices R(0, 11), P(0, 27) and T(8, 3), where T is the point where the two lines meet; it lies above RS and below PQ.] Write the constraints that define the feasible region.",
+    "answer": "3x + y ≤ 27, x + y ≥ 11, x ≥ 0",
+    "solutionSteps": [
+      "[1 mark] Line PQ: x/9 + y/27 = 1, i.e. 3x + y = 27; line RS: x/11 + y/11 = 1, i.e. x + y = 11.",
+      "[1 mark] The region is on the origin side of PQ and away from the origin for RS, to the right of the y-axis: 3x + y ≤ 27, x + y ≥ 11, x ≥ 0."
+    ],
+    "finalAnswer": "3x + y ≤ 27, x + y ≥ 11, x ≥ 0",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-25",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-25",
+    "variantFamily": "LPP-B-constraints-from-graph"
+  },
+  {
     "id": "C12A-LT-LPP-052",
     "classLevel": "12",
     "subject": "Maths",
@@ -1657,9 +1682,9 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "questionText": "A farmer needs at least 48 units of nitrogen and 52 units of phosphate for her field. A bag of fertiliser P gives 1 unit of nitrogen and 1 unit of phosphate and costs ₹300; a bag of fertiliser Q gives 2 units of nitrogen and 4 units of phosphate and costs ₹800. Formulate an LPP for the cheapest mix and solve it graphically.",
     "answer": "44 bags of P and 2 bags of Q; minimum cost ₹14,800",
     "solutionSteps": [
-      "[1 mark] Let x bags of brand P and y bags of brand Q be used. Minimise Z = 3x + 8y (in ₹ hundred) subject to x + 2y ≥ 48, x + 4y ≥ 52, x ≥ 0, y ≥ 0.",
-      "[1 mark] Diagram: draw the lines x + 2y = 48 through (48, 0) and (0, 24); x + 4y = 52 through (52, 0) and (0, 13); shade the common region in the first quadrant (on the side of each line away from the origin). Corner points: (0, 24), (44, 2), (52, 0). Value of Z at the corner points: Z(0, 24) = 192; Z(44, 2) = 148; Z(52, 0) = 156.",
-      "[1 mark] The region is unbounded; the smallest corner value is 148. The open half-plane 3x + 8y < 148 has no point in common with the feasible region, so the minimum Z = ₹148 at (44, 2)."
+      "[1 mark] Let x bags of fertiliser P and y bags of fertiliser Q be used. Minimise Z = 300x + 800y (in ₹) subject to x + 2y ≥ 48, x + 4y ≥ 52, x ≥ 0, y ≥ 0.",
+      "[1 mark] Diagram: draw the lines x + 2y = 48 through (48, 0) and (0, 24); x + 4y = 52 through (52, 0) and (0, 13); shade the common region in the first quadrant (on the side of each line away from the origin). Corner points: (0, 24), (44, 2), (52, 0). Value of Z at the corner points: Z(0, 24) = 19,200; Z(44, 2) = 14,800; Z(52, 0) = 15,600.",
+      "[1 mark] The region is unbounded; the smallest corner value is 14,800. The open half-plane 300x + 800y < 14,800 has no point in common with the feasible region, so the minimum cost is ₹14,800 at (44, 2): 44 bags of P and 2 bags of Q."
     ],
     "finalAnswer": "44 bags of P and 2 bags of Q; minimum cost ₹14,800",
     "isCompetencyBased": true,
@@ -1683,7 +1708,7 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "questionText": "A print shop makes posters and banners. A poster needs 4 minutes on the printer and 3 minutes on the laminator; a banner needs 6 minutes on the printer and 3 minutes on the laminator. In a session the printer is free for 48 minutes and the laminator for 27 minutes. The profit is ₹20 per poster and ₹25 per banner. Formulate the LPP and solve it graphically.",
     "answer": "3 posters and 6 banners; maximum profit ₹210",
     "solutionSteps": [
-      "[1 mark] Let x posters and y banners be printed per hour-batch. Maximise Z = 20x + 25y subject to 4x + 6y ≤ 48, 3x + 3y ≤ 27, x ≥ 0, y ≥ 0.",
+      "[1 mark] Let x posters and y banners be made in one session. Maximise Z = 20x + 25y subject to 4x + 6y ≤ 48, 3x + 3y ≤ 27, x ≥ 0, y ≥ 0.",
       "[1 mark] Diagram: draw the lines 4x + 6y = 48 through (12, 0) and (0, 8); 3x + 3y = 27 through (9, 0) and (0, 9); shade the common region in the first quadrant (on the origin side of both lines). Corner points: (0, 0), (0, 8), (3, 6), (9, 0). Value of Z at the corner points: Z(0, 0) = 0; Z(0, 8) = 200; Z(3, 6) = 210; Z(9, 0) = 180.",
       "[1 mark] Maximum Z = ₹210 at (3, 6)."
     ],
@@ -1730,7 +1755,7 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Minimise Z = 2x + 5y subject to 2x + 5y ≥ 60, 2x + y ≥ 36, x ≥ 0, y ≥ 0, graphically. Show that the minimum is attained at infinitely many points.",
     "answer": "Minimum Z = 60 at every point of the segment joining (15, 6) and (30, 0)",
@@ -1813,16 +1838,16 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A sports nutritionist mixes two foods, P and Q, for an athlete. One unit of P gives 2 units of carbohydrate, 3 units of protein and 1 unit of iron; one unit of Q gives 1 unit of carbohydrate, 2 units of protein and 5 units of iron. The athlete needs at least 42 units of carbohydrate, 72 units of protein and 50 units of iron. P costs ₹4 a unit and Q costs ₹3 a unit. Find the cheapest mix. Formulate the LPP and solve it graphically.",
-    "answer": "20 units of P and 6 units of Q; minimum cost ₹98",
+    "questionText": "A sports nutritionist mixes two foods, P and Q, for an athlete. One unit of P gives 2 units of carbohydrate, 3 units of protein and 1 unit of iron; one unit of Q gives 1 unit of carbohydrate, 2 units of protein and 5 units of iron. The athlete needs at least 42 units of carbohydrate, 72 units of protein and 50 units of iron. P costs ₹5 a unit and Q costs ₹4 a unit. Find the cheapest mix. Formulate the LPP and solve it graphically.",
+    "answer": "20 units of P and 6 units of Q; minimum cost ₹124",
     "solutionSteps": [
-      "[1 mark] Let x units of P and y units of Q be used. Minimise Z = 4x + 3y (in ₹).",
+      "[1 mark] Let x units of P and y units of Q be used. Minimise Z = 5x + 4y (in ₹).",
       "[1 mark] Subject to 2x + y ≥ 42, 3x + 2y ≥ 72, x + 5y ≥ 50, x ≥ 0, y ≥ 0.",
       "[1 mark] Diagram: draw the lines 2x + y = 42 through (21, 0) and (0, 42); 3x + 2y = 72 through (24, 0) and (0, 36); x + 5y = 50 through (50, 0) and (0, 10); shade the common region in the first quadrant (on the side of each line away from the origin). Corner points: (0, 42), (12, 18), (20, 6), (50, 0).",
-      "[1 mark] Value of Z at the corner points: Z(0, 42) = 126; Z(12, 18) = 102; Z(20, 6) = 98; Z(50, 0) = 200.",
-      "[1 mark] The region is unbounded; the smallest corner value is 98. The open half-plane 4x + 3y < 98 has no point in common with the feasible region, so the minimum Z = ₹98 at (20, 6)."
+      "[1 mark] Value of Z at the corner points: Z(0, 42) = 168; Z(12, 18) = 132; Z(20, 6) = 124; Z(50, 0) = 250.",
+      "[1 mark] The region is unbounded; the smallest corner value is 124. The open half-plane 5x + 4y < 124 has no point in common with the feasible region, so the minimum Z = ₹124 at (20, 6)."
     ],
-    "finalAnswer": "20 units of P and 6 units of Q; minimum cost ₹98",
+    "finalAnswer": "20 units of P and 6 units of Q; minimum cost ₹124",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2277,15 +2302,15 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "An NGO prepares x ration kits and y medicine kits for a relief camp. A ration kit costs ₹300 and a medicine kit ₹400, and the budget is ₹8,400. Packing takes 1 hour per ration kit and 5 hours per medicine kit, with 60 volunteer-hours available. The van has 30 units of space: a ration kit takes 1 unit and a medicine kit 2 units. Each ration kit helps 2 people and each medicine kit 5 people, so Z = 2x + 5y people are helped. Based on the above information, answer the following questions: (i) Write the constraints, other than x ≥ 0 and y ≥ 0, on x and y. (ii) Write the corner points of the feasible region. (iii)(a) Find the plan that helps the most people, and the number helped.",
-    "answer": "(i) 300x + 400y ≤ 8400, x + 5y ≤ 60, x + 2y ≤ 30, x ≥ 0, y ≥ 0 (ii) (0, 0), (0, 12), (10, 10), (24, 3), (28, 0) (iii)(a) maximum Z = 70 at (10, 10)",
+    "questionText": "An NGO prepares x ration kits and y medicine kits for a relief camp. A ration kit costs ₹300 and a medicine kit ₹400, and the budget is ₹8,400. Packing takes 1 hour per ration kit and 5 hours per medicine kit, with 60 volunteer-hours available. The van has 30 units of space: a ration kit takes 1 unit and a medicine kit 2 units. Each ration kit helps 2 people and each medicine kit 5 people, so Z = 2x + 5y people are helped. The feasible region, drawn by the camp coordinator, has corner points O(0, 0), A(0, 12), B(10, 10), C(24, 3) and D(28, 0). Based on the above information, answer the following questions: (i) Write the constraints, other than x ≥ 0 and y ≥ 0, on x and y. (ii) Which two constraints hold as equalities at the corner point B(10, 10)? (iii)(a) Find the plan that helps the most people, and the number helped.",
+    "answer": "(i) 300x + 400y ≤ 8400, x + 5y ≤ 60, x + 2y ≤ 30, x ≥ 0, y ≥ 0 (ii) x + 5y = 60 and x + 2y = 30 (iii)(a) maximum Z = 70 at (10, 10)",
     "solutionSteps": [
       "[1 mark] (i) 300x + 400y ≤ 8400, x + 5y ≤ 60, x + 2y ≤ 30, x ≥ 0, y ≥ 0.",
-      "[1 mark] (ii) The feasible region lies on the origin side of all three lines; its corner points are (0, 0), (0, 12), (10, 10), (24, 3), (28, 0).",
+      "[1 mark] (ii) At B(10, 10): x + 5y = 60 and x + 2y = 30 (the packing and space constraints) hold as equalities; 300x + 400y = 7,000 < 8,400.",
       "[1 mark] (iii)(a) Value of Z at the corner points: Z(0, 0) = 0; Z(0, 12) = 60; Z(10, 10) = 70; Z(24, 3) = 63; Z(28, 0) = 56.",
       "[1 mark] Maximum Z = 70 at (10, 10)."
     ],
-    "finalAnswer": "(i) 300x + 400y ≤ 8400, x + 5y ≤ 60, x + 2y ≤ 30, x ≥ 0, y ≥ 0 (ii) (0, 0), (0, 12), (10, 10), (24, 3), (28, 0) (iii)(a) maximum Z = 70 at (10, 10)",
+    "finalAnswer": "(i) 300x + 400y ≤ 8400, x + 5y ≤ 60, x + 2y ≤ 30, x ≥ 0, y ≥ 0 (ii) x + 5y = 60 and x + 2y = 30 (iii)(a) maximum Z = 70 at (10, 10)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2304,20 +2329,47 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "An NGO prepares x ration kits and y medicine kits for a relief camp. A ration kit costs ₹300 and a medicine kit ₹400, and the budget is ₹8,400. Packing takes 1 hour per ration kit and 5 hours per medicine kit, with 60 volunteer-hours available. The van has 30 units of space: a ration kit takes 1 unit and a medicine kit 2 units. Each ration kit helps 2 people and each medicine kit 5 people, so Z = 2x + 5y people are helped. Based on the above information, answer the following questions: (i) Write the constraints, other than x ≥ 0 and y ≥ 0, on x and y. (ii) Write the corner points of the feasible region. (iii)(b) Find the largest total number of kits the NGO can send.",
-    "answer": "(i) 300x + 400y ≤ 8400, x + 5y ≤ 60, x + 2y ≤ 30, x ≥ 0, y ≥ 0 (ii) (0, 0), (0, 12), (10, 10), (24, 3), (28, 0) (iii)(b) maximum Z = 28 at (28, 0)",
+    "questionText": "An NGO prepares x ration kits and y medicine kits for a relief camp. A ration kit costs ₹300 and a medicine kit ₹400, and the budget is ₹8,400. Packing takes 1 hour per ration kit and 5 hours per medicine kit, with 60 volunteer-hours available. The van has 30 units of space: a ration kit takes 1 unit and a medicine kit 2 units. Each ration kit helps 2 people and each medicine kit 5 people, so Z = 2x + 5y people are helped. The feasible region, drawn by the camp coordinator, has corner points O(0, 0), A(0, 12), B(10, 10), C(24, 3) and D(28, 0). Based on the above information, answer the following questions: (i) Write the constraints, other than x ≥ 0 and y ≥ 0, on x and y. (ii) Which two constraints hold as equalities at the corner point B(10, 10)? (iii)(b) Find the largest total number of kits the NGO can send.",
+    "answer": "(i) 300x + 400y ≤ 8400, x + 5y ≤ 60, x + 2y ≤ 30, x ≥ 0, y ≥ 0 (ii) x + 5y = 60 and x + 2y = 30 (iii)(b) maximum Z = 28 at (28, 0)",
     "solutionSteps": [
       "[1 mark] (i) 300x + 400y ≤ 8400, x + 5y ≤ 60, x + 2y ≤ 30, x ≥ 0, y ≥ 0.",
-      "[1 mark] (ii) The feasible region lies on the origin side of all three lines; its corner points are (0, 0), (0, 12), (10, 10), (24, 3), (28, 0).",
+      "[1 mark] (ii) At B(10, 10): x + 5y = 60 and x + 2y = 30 (the packing and space constraints) hold as equalities; 300x + 400y = 7,000 < 8,400.",
       "[1 mark] (iii)(b) Value of Z at the corner points: Z(0, 0) = 0; Z(0, 12) = 12; Z(10, 10) = 20; Z(24, 3) = 27; Z(28, 0) = 28.",
       "[1 mark] Maximum Z = 28 at (28, 0)."
     ],
-    "finalAnswer": "(i) 300x + 400y ≤ 8400, x + 5y ≤ 60, x + 2y ≤ 30, x ≥ 0, y ≥ 0 (ii) (0, 0), (0, 12), (10, 10), (24, 3), (28, 0) (iii)(b) maximum Z = 28 at (28, 0)",
+    "finalAnswer": "(i) 300x + 400y ≤ 8400, x + 5y ≤ 60, x + 2y ≤ 30, x ≥ 0, y ≥ 0 (ii) x + 5y = 60 and x + 2y = 30 (iii)(b) maximum Z = 28 at (28, 0)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2023-24-33",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2023-24-33",
     "variantFamily": "LPP-E-relief-kits"
+  },
+  {
+    "id": "C12A-LT-LPP-084",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-linear-programming",
+    "subtopic": "Graphical method: corner points, feasible and unbounded regions",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A carpentry workshop makes x tables and y chairs a week. A table needs 1 hour of polishing and 5 hours of carpentry; a chair needs 3 hours of polishing and 2 hours of carpentry. At most 51 hours of polishing and 60 hours of carpentry are available each week. The profit is ₹600 on a table and ₹400 on a chair. Based on the above information, answer the following questions: (i) Formulate the LPP to maximise the weekly profit. (ii) Find the corner points of the feasible region and the maximum profit.",
+    "answer": "(i) Maximise Z = 600x + 400y subject to x + 3y ≤ 51, 5x + 2y ≤ 60, x ≥ 0, y ≥ 0 (ii) (0, 0), (0, 17), (6, 15), (12, 0); maximum profit ₹9,600 with 6 tables and 15 chairs",
+    "solutionSteps": [
+      "[1 mark] (i) Polishing: x + 3y ≤ 51; carpentry: 5x + 2y ≤ 60; x ≥ 0, y ≥ 0.",
+      "[1 mark] Objective: maximise Z = 600x + 400y.",
+      "[1 mark] (ii) The lines meet where x + 3y = 51 and 5x + 2y = 60, i.e. at (6, 15); corner points (0, 0), (0, 17), (6, 15), (12, 0).",
+      "[1 mark] Z = 0, 6,800, 9,600, 7,200: maximum ₹9,600 at (6, 15)."
+    ],
+    "finalAnswer": "(i) Maximise Z = 600x + 400y subject to x + 3y ≤ 51, 5x + 2y ≤ 60, x ≥ 0, y ≥ 0 (ii) (0, 0), (0, 17), (6, 15), (12, 0); maximum profit ₹9,600 with 6 tables and 15 chairs",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-465-38A",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-465-38A",
+    "variantFamily": "LPP-E-carpentry-2-2"
   }
 ];

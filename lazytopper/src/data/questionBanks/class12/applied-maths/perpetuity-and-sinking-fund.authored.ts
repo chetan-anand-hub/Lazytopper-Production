@@ -1,4 +1,4 @@
-// C12-AMATH-AUTHORED-1 (11 Dec 2026): LazyTopper-authored Class 12 Applied Mathematics (241) questions, Perpetuity and Sinking Fund (c12-amath-perpetuity-and-sinking-fund).
+// C12-AMATH-AUTHORED-1 (11 Dec 2026; round 2, 12 Dec 2026): LazyTopper-authored Class 12 Applied Mathematics (241) questions, Perpetuity and Sinking Fund (c12-amath-perpetuity-and-sinking-fund).
 // Each row is written from scratch (own context, numbers and wording) and modelled on the official 241 bank row in `shapedFrom` /
 // `modelledOn`. Reference books (RD Sharma, Arihant and others) were used only for question TYPES; no text, numbers, story or figure is
 // taken from them, and no official 241 data set is reused (guards: ./authoredOriginality.guard.test.ts, ./authoredDataOriginality.guard.test.ts).
@@ -22,18 +22,18 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The present value of a perpetuity of ₹2,500 payable at the end of each year, if money is worth 5% p.a. compounded annually, is",
+    "questionText": "The present value of a perpetuity of ₹2,500 payable at the end of each year, if money is worth 8% p.a. compounded annually, is",
     "options": [
-      "₹52,500",
-      "₹25,000",
-      "₹12,500",
-      "₹50,000"
+      "₹28,935.19",
+      "₹2,00,000",
+      "₹33,750",
+      "₹31,250"
     ],
-    "answer": "₹50,000",
+    "answer": "₹31,250",
     "solutionSteps": [
-      "[1 mark] Rate per year: i = 5/100 = 0.05. For payments at the end of each period, P = R/i = 2,500/0.05 = ₹50,000. Correct option: (D)."
+      "[1 mark] Rate per year: i = 8/100 = 0.08. For payments at the end of each period, P = R/i = 2,500/0.08 = ₹31,250. Correct option: (D)."
     ],
-    "finalAnswer": "(D) ₹50,000",
+    "finalAnswer": "(D) ₹31,250",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -64,7 +64,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Rate per half-year: i = 9/200 = 0.045. For payments at the end of each period, P = R/i = 1,800/0.045 = ₹40,000. Correct option: (D)."
     ],
     "finalAnswer": "(D) ₹40,000",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2024-25-14",
@@ -124,7 +124,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Rate per month: i = 7.2/1200 = 0.006. For payments at the end of each period, P = R/i = 420/0.006 = ₹70,000. Correct option: (A)."
     ],
     "finalAnswer": "(A) ₹70,000",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-465-SET4-24",
@@ -181,10 +181,10 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "₹1,20,000",
     "solutionSteps": [
-      "[1 mark] Rate per quarter: i = 4.5/400 = 0.0113. For payments at the end of each period, P = R/i = 1,350/0.0113 = ₹1,20,000. Correct option: (C)."
+      "[1 mark] Rate per quarter: i = 4.5/400 = 0.01125. For payments at the end of each period, P = R/i = 1,350/0.01125 = ₹1,20,000. Correct option: (C)."
     ],
     "finalAnswer": "(C) ₹1,20,000",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-465-SET4-24",
@@ -442,18 +442,18 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "At what rate of interest p.a., compounded semi-annually, will the present value of a perpetuity of ₹1,500 payable at the end of each half-year be ₹50,000?",
+    "questionText": "At what rate of interest p.a., compounded semi-annually, will the present value of a perpetuity of ₹1,750 payable at the end of each half-year be ₹50,000?",
     "options": [
-      "1.5%",
-      "6%",
-      "3%",
-      "12%"
+      "3.5%",
+      "7%",
+      "14%",
+      "1.75%"
     ],
-    "answer": "6%",
+    "answer": "7%",
     "solutionSteps": [
-      "[1 mark] P = R/i gives i = R/P = 1,500/50,000 = 0.03 per half-year. Annual rate = 0.03 × 2 × 100 = 6% p.a. compounded semi-annually. Correct option: (B)."
+      "[1 mark] P = R/i gives i = R/P = 1,750/50,000 = 0.035 per half-year. Annual rate = 0.035 × 2 × 100 = 7% p.a. compounded semi-annually. Correct option: (B)."
     ],
-    "finalAnswer": "(B) 6%",
+    "finalAnswer": "(B) 7%",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -481,10 +481,10 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "7.5%",
     "solutionSteps": [
-      "[1 mark] P = R/i gives i = R/P = 900/48,000 = 0.0188 per quarter. Annual rate = 0.0188 × 4 × 100 = 7.5% p.a. compounded quarterly. Correct option: (D)."
+      "[1 mark] P = R/i gives i = R/P = 900/48,000 = 0.01875 per quarter. Annual rate = 0.01875 × 4 × 100 = 7.5% p.a. compounded quarterly. Correct option: (D)."
     ],
     "finalAnswer": "(D) 7.5%",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-14",
@@ -502,7 +502,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "At what rate of interest p.a., compounded annually, will the present value of a perpetuity of ₹2,800 payable at the end of each year be ₹40,000?",
+    "questionText": "At what rate of interest p.a., compounded annually, will the present value of a perpetuity of ₹2,450 payable at the end of each year be ₹35,000?",
     "options": [
       "3.5%",
       "8%",
@@ -511,7 +511,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "7%",
     "solutionSteps": [
-      "[1 mark] P = R/i gives i = R/P = 2,800/40,000 = 0.07 per year. Annual rate = 0.07 × 1 × 100 = 7% p.a. compounded annually. Correct option: (D)."
+      "[1 mark] P = R/i gives i = R/P = 2,450/35,000 = 0.07 per year, i.e. 7% p.a. Correct option: (D)."
     ],
     "finalAnswer": "(D) 7%",
     "isCompetencyBased": false,
@@ -541,7 +541,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "8%",
     "solutionSteps": [
-      "[1 mark] P = R/i gives i = R/P = 650/97,500 = 0.0067 per month. Annual rate = 0.0067 × 12 × 100 = 8% p.a. compounded monthly. Correct option: (A)."
+      "[1 mark] P = R/i gives i = R/P = 650/97,500 = 1/150 per month. Annual rate = (12/150) × 100 = 8% p.a. compounded monthly. Correct option: (A)."
     ],
     "finalAnswer": "(A) 8%",
     "isCompetencyBased": false,
@@ -574,7 +574,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] P = R/i gives i = R/P = 4,500/75,000 = 0.06 per year. Annual rate = 0.06 × 1 × 100 = 6% p.a. compounded annually. Correct option: (A)."
     ],
     "finalAnswer": "(A) 6%",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2026-27-10",
@@ -634,7 +634,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] i = 5/100 = 0.05. P = R/i, so R = Pi = 2,40,000 × 0.05 = ₹12,000. Correct option: (C)."
     ],
     "finalAnswer": "(C) ₹12,000",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2022-COMPTT-465-SET4-C-1",
@@ -694,7 +694,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] i = 6/1200 = 0.005. P = R/i, so R = Pi = 3,60,000 × 0.005 = ₹1,800. Correct option: (A)."
     ],
     "finalAnswer": "(A) ₹1,800",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2022-COMPTT-465-SET4-C-1",
@@ -830,7 +830,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "A perpetuity of ₹2,400 per year has its first payment at the end of the 5th year. If money is worth 12% p.a., its present value is [Use (1.12)⁻⁴ = 0.6355]",
     "options": [
@@ -860,7 +860,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Raghav buys a plot that will give a rent of ₹9,000 at the end of every year, for ever, but the first rent will come only at the end of the 6th year. If money is worth 6% p.a., the plot's present value (from the rents) is [Use (1.06)⁻⁵ = 0.7473]",
     "options": [
@@ -964,7 +964,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] i = 0.03, n = 8. R = Ai/((1 + i)ⁿ − 1) = 2,40,000 × 0.03/(1.2668 − 1) = 7,200/0.2668 = ₹26,986.51. Correct option: (D)."
     ],
     "finalAnswer": "(D) ₹26,986.51",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-465-SET4-16",
@@ -1024,7 +1024,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] i = 0.0075, n = 36. R = Ai/((1 + i)ⁿ − 1) = 5,00,000 × 0.0075/(1.3086 − 1) = 3,750/0.3086 = ₹12,151.65. Correct option: (A)."
     ],
     "finalAnswer": "(A) ₹12,151.65",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-35B",
@@ -1084,7 +1084,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] i = 0.05, n = 4. R = Ai/((1 + i)ⁿ − 1) = 80,000 × 0.05/(1.2155 − 1) = 4,000/0.2155 = ₹18,561.48. Correct option: (B)."
     ],
     "finalAnswer": "(B) ₹18,561.48",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-35B",
@@ -1204,7 +1204,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] i = 0.02, n = 12. Amount = R[(1 + i)ⁿ − 1]/i = 2,500 × 0.2682/0.02 = ₹33,525. Correct option: (B)."
     ],
     "finalAnswer": "(B) ₹33,525",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2022-23-31",
@@ -1264,7 +1264,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] i = 0.01, n = 24. Amount = R[(1 + i)ⁿ − 1]/i = 1,200 × 0.2697/0.01 = ₹32,364. Correct option: (D)."
     ],
     "finalAnswer": "(D) ₹32,364",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2022-23-31",
@@ -1384,7 +1384,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] At 8%: i = 0.02, so 500/0.02 = ₹25,000. At 10%: i = 0.025, so 500/0.025 = ₹20,000. The sum needed falls by ₹5,000. Correct option: (B)."
     ],
     "finalAnswer": "(B) falls by ₹5,000",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2025-26-5",
@@ -1444,7 +1444,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] At 8%: i = 0.04, fund = 4,800/0.04 = ₹1,20,000. At 6%: i = 0.03, fund = 4,800/0.03 = ₹1,60,000. Extra money = ₹40,000. Correct option: (C)."
     ],
     "finalAnswer": "(C) ₹40,000",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2025-26-5",
@@ -1522,16 +1522,16 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "The present value of a perpetuity of ₹R payable at the beginning of each period, when money is worth i per period, is",
+    "questionText": "A school wants to give a scholarship of ₹R today and the same amount every year after that, for ever. If money is worth i per year, the fund it needs today is",
     "options": [
-      "Ri/(1 + i)",
       "R/i",
       "R/(1 + i)",
+      "Ri/(1 + i)",
       "R(1 + i)/i"
     ],
     "answer": "R(1 + i)/i",
     "solutionSteps": [
-      "[1 mark] The first payment R is made now; the rest form an ordinary perpetuity worth R/i. Total R + R/i = R(1 + i)/i. Correct option: (D)."
+      "[1 mark] The first scholarship is paid at once and the rest form an ordinary perpetuity worth R/i, so the fund is R + R/i = R(1 + i)/i. Correct option: (D)."
     ],
     "finalAnswer": "(D) R(1 + i)/i",
     "isCompetencyBased": false,
@@ -1584,16 +1584,16 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "bloomSkill": "Understanding",
     "questionText": "Which of the following is true of a sinking fund but NOT of an ordinary savings bank account?",
     "options": [
-      "Money can be deposited at any time",
+      "The rate of interest is chosen by the depositor",
       "Interest is earned on the money deposited",
       "Any amount can be withdrawn at any time",
-      "A fixed amount is deposited at regular intervals to reach a planned sum by a set date"
+      "The deposits are planned to reach a definite sum on a definite date"
     ],
-    "answer": "A fixed amount is deposited at regular intervals to reach a planned sum by a set date",
+    "answer": "The deposits are planned to reach a definite sum on a definite date",
     "solutionSteps": [
-      "[1 mark] A sinking fund is built by fixed, regular deposits for a definite target and date; a savings account allows any amount at any time. Correct option: (D)."
+      "[1 mark] A sinking fund is built by planned deposits for a definite target and date; a savings account allows deposits and withdrawals on demand. Correct option: (D)."
     ],
-    "finalAnswer": "(D) A fixed amount is deposited at regular intervals to reach a planned sum by a set date",
+    "finalAnswer": "(D) The deposits are planned to reach a definite sum on a definite date",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1852,18 +1852,18 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : Money in a sinking fund is usually kept aside for a definite future liability, while a savings account is meant for general use. Reason (R) : The deposits of a sinking fund are planned so that, with interest, they add up to the required amount on the due date.",
+    "questionText": "Assertion (A) : Money in a sinking fund is usually kept aside for a definite future liability, while a savings account is meant for general use. Reason (R) : Money in a sinking fund can be withdrawn at any time, just like money in a savings account.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] Both are true, and R gives the reason a sinking fund is tied to a definite liability and date. Correct option: (A)."
+      "[1 mark] A is true. R is false: a sinking fund is kept for its purpose until the due date; withdrawals on demand are a feature of a savings account. Correct option: (C)."
     ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1882,7 +1882,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : At 9% p.a. compounded monthly, the present value of a perpetuity of ₹450 payable at the end of every month is ₹60,000. Reason (R) : A sinking fund is set up to accumulate a definite sum by a definite date.",
+    "questionText": "Assertion (A) : At 9% p.a. compounded monthly, the present value of a perpetuity of ₹450 payable at the end of every month is ₹60,000. Reason (R) : A perpetuity of ₹450 a month has no maturity date.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1891,7 +1891,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: i = 9/1200 = 0.0075 and 450/0.0075 = ₹60,000. R is a true statement about sinking funds, which has nothing to do with A. Correct option: (B)."
+      "[1 mark] Both are true. R says the payments never end; it does not give the value R/i = 450/0.0075 = ₹60,000. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1910,7 +1910,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Assertion (A) : ₹50,000 invested now is enough to pay ₹1,000 at the end of every quarter, for ever, at 8% p.a. compounded quarterly. Reason (R) : The present value of a perpetuity is the sum of an infinite G.P. with first term R/(1 + i) and common ratio 1/(1 + i).",
     "options": [
@@ -2092,7 +2092,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : An endowment of ₹3,60,000 earning 5% p.a. can fund a prize of ₹18,000 at the end of every year, for ever. Reason (R) : A deferred perpetuity is valued by discounting R/i back to the present.",
+    "questionText": "Assertion (A) : An endowment of ₹3,60,000 earning 5% p.a. can fund a prize of ₹18,000 at the end of every year, for ever. Reason (R) : If the prize were paid at the beginning of every year instead, the endowment needed would be ₹3,78,000.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -2101,7 +2101,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: 3,60,000 × 0.05 = ₹18,000. R is true but is about deferred perpetuities; it does not explain A. Correct option: (B)."
+      "[1 mark] Both are true (18,000 + 3,60,000 = ₹3,78,000), but R is about a perpetuity due; it does not explain A. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -2212,7 +2212,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : A trust that invests ₹2,00,000 at 6% p.a. can pay ₹12,000 at the end of every year, for ever. Reason (R) : The amount of a sinking fund at the end of n periods is R[(1 + i)ⁿ − 1]/i.",
+    "questionText": "Assertion (A) : A trust that invests ₹2,00,000 at 6% p.a. can pay ₹12,000 at the end of every year, for ever. Reason (R) : If the payment were made at the beginning of every year, the trust would need ₹2,12,000.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -2221,7 +2221,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: 2,00,000 × 0.06 = ₹12,000 is the yearly interest, which can be paid for ever. R is a true formula, but for a sinking fund; it does not explain A. Correct option: (B)."
+      "[1 mark] Both are true (12,000 + 2,00,000 = ₹2,12,000), but R does not explain A. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -2332,7 +2332,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : ₹4,000 deposited at the end of every half-year for 1 year at 10% p.a. compounded half-yearly amounts to ₹8,200. Reason (R) : The present value of an ordinary perpetuity is R/i.",
+    "questionText": "Assertion (A) : ₹4,000 deposited at the end of every half-year for 1 year at 10% p.a. compounded half-yearly amounts to ₹8,200. Reason (R) : With deposits at the beginning of each half-year, the amount would be ₹8,610.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -2341,7 +2341,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: 4,000 × 1.05 + 4,000 = ₹8,200. R is a true formula for perpetuities; it does not explain A. Correct option: (B)."
+      "[1 mark] Both are true (4,000 × 1.05² + 4,000 × 1.05 = ₹8,610), but R is about deposits at the beginning; it does not explain A. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -2362,7 +2362,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : At 5% p.a., the present value of a perpetuity of ₹R per year, paid at the end of each year, is 20R. Reason (R) : For the same deposits, a sinking fund with deposits at the beginning of each period accumulates (1 + i) times the amount for end-of-period deposits.",
+    "questionText": "Assertion (A) : At 5% p.a., the present value of a perpetuity of ₹R per year, paid at the end of each year, is 20R. Reason (R) : At 5% p.a., a perpetuity due of ₹R a year is worth 21R.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -2371,7 +2371,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: R/0.05 = 20R. R is true but concerns sinking funds; it does not explain A. Correct option: (B)."
+      "[1 mark] Both are true (R + R/0.05 = 21R), but R is about a perpetuity due; it does not explain A. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -2392,7 +2392,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : A perpetuity of ₹3,000 a year at 6% p.a. and a perpetuity of ₹1,500 a half-year at 6% p.a. compounded half-yearly have the same present value. Reason (R) : The present value of a perpetuity depends on the payment per period and the rate per period.",
+    "questionText": "Assertion (A) : A perpetuity of ₹3,000 a year at 6% p.a. and a perpetuity of ₹1,500 a half-year at 6% p.a. compounded half-yearly have the same present value. Reason (R) : The present value of a perpetuity equals the payment per period divided by the rate per period.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -2401,7 +2401,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] 3,000/0.06 = ₹50,000 and 1,500/0.03 = ₹50,000. Both use payment per period ÷ rate per period (R), which explains why they are equal. Correct option: (A)."
+      "[1 mark] 3,000/0.06 = ₹50,000 and 1,500/0.03 = ₹50,000; by R both present values are payment ÷ rate per period, which is why they are equal. R explains A. Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -2540,7 +2540,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Assertion (A) : To have ₹2,00,000 at the end of 4 years, a family must deposit less each year if the fund earns 8% than if it earns 6%. Reason (R) : The accumulation factor [(1 + i)ⁿ − 1]/i increases as i increases.",
     "options": [
@@ -2632,7 +2632,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : In a sinking fund with end-of-period deposits, the last deposit earns no interest. Reason (R) : The present value of a perpetuity due is R(1 + i)/i.",
+    "questionText": "Assertion (A) : In a sinking fund with end-of-period deposits, the last deposit earns no interest. Reason (R) : The first deposit of a sinking fund earns interest for n − 1 periods.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -2641,7 +2641,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: the last deposit is made on the final date. R is a true formula, but about perpetuities; it does not explain A. Correct option: (B)."
+      "[1 mark] Both are true, and both describe the same timing, but R is about the first deposit; it does not explain why the last one earns none. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -2680,6 +2680,36 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "shapedFrom": "C12A-PYQ-2023-465-SET4-16",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-16",
     "variantFamily": "PSF-AR-02"
+  },
+  {
+    "id": "C12A-LT-PSF-125",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
+    "subtopic": "Perpetuity",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : A perpetuity of ₹2,400 a year at 8% p.a., paid at the end of each year, is worth ₹30,000 today. Reason (R) : A perpetuity due, paid at the beginning of each year, is worth one payment more than the ordinary perpetuity.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Both are true: 2,400/0.08 = ₹30,000, and a perpetuity due is worth R/i + R. But R is about payments at the beginning of a year; it does not explain the value of the ordinary perpetuity in A. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2023-465-SET4-16",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-16",
+    "variantFamily": "PSF-AR-30"
   },
   {
     "id": "C12A-LT-PSF-090",
@@ -2898,7 +2928,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "A cricket academy plans a sinking fund of ₹4,00,000 in 5 years for an indoor net, by equal deposits at the end of each year at 6% p.a. compounded annually. (i) Find the yearly deposit. (ii) After 3 deposits the coach wants to know how much is already in the fund. Find it. [Use (1.06)⁵ = 1.3382 and (1.06)³ = 1.1910]",
     "answer": "(i) ₹70,963.93 (ii) ₹2,25,901.84",
@@ -2952,14 +2982,14 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The Iyer family wants to give ₹4,000 at the end of every quarter, for ever, to a school for its mid-day meals. They have ₹1,50,000 to invest. If money is worth 8% p.a. compounded quarterly, how much more do they need to invest?",
-    "answer": "₹50,000",
+    "questionText": "The Iyer family wants to give ₹4,000 at the end of every quarter, for ever, to a school for its mid-day meals. They have ₹1,20,000 to invest. If money is worth 10% p.a. compounded quarterly, how much more do they need to invest?",
+    "answer": "₹40,000",
     "solutionSteps": [
-      "[1 mark] i = 8/400 = 0.02 per quarter.",
-      "[1 mark] Sum needed = R/i = 4,000/0.02 = ₹2,00,000.",
-      "[1 mark] Extra needed = 2,00,000 − 1,50,000 = ₹50,000."
+      "[1 mark] i = 10/400 = 0.025 per quarter.",
+      "[1 mark] Sum needed = R/i = 4,000/0.025 = ₹1,60,000.",
+      "[1 mark] Extra needed = 1,60,000 − 1,20,000 = ₹40,000."
     ],
-    "finalAnswer": "₹50,000",
+    "finalAnswer": "₹40,000",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2976,7 +3006,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "A sports foundation promises a state athletics association ₹30,000 a year, for ever. The first payment will be made at the end of the 3rd year from now. If money is worth 10% p.a., find the sum the foundation must invest today. [Use (1.1)⁻² = 0.8264]",
     "answer": "₹2,47,920",
@@ -3004,14 +3034,14 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "A transport company deposits ₹50,000 at the end of every year in a sinking fund earning 10% p.a. compounded annually. After how many deposits will the fund first reach ₹8,00,000? [Use log 2.6 = 0.4150 and log 1.1 = 0.0414]",
-    "answer": "11 deposits (n ≈ 10.02, so 10 deposits fall just short)",
+    "questionText": "A transport company deposits ₹50,000 at the end of every year in a sinking fund earning 10% p.a. compounded annually. After how many deposits will the fund first reach ₹8,00,000? [Use log 2.6 = 0.4150, log 1.1 = 0.0414 and (1.1)¹⁰ = 2.5937]",
+    "answer": "11 deposits (10 deposits give only ₹7,96,850)",
     "solutionSteps": [
       "[1 mark] 50,000[(1.1)ⁿ − 1]/0.1 = 8,00,000 gives (1.1)ⁿ − 1 = 1.6, so (1.1)ⁿ = 2.6.",
       "[1 mark] n log 1.1 = log 2.6, so n = 0.4150/0.0414 ≈ 10.02.",
-      "[1 mark] Since n is just over 10, ten deposits fall slightly short; the fund first reaches ₹8,00,000 with the 11th deposit."
+      "[1 mark] Check: 10 deposits give 50,000 × (2.5937 − 1)/0.1 = ₹7,96,850 < ₹8,00,000, so the fund first reaches ₹8,00,000 with the 11th deposit."
     ],
-    "finalAnswer": "11 deposits (n ≈ 10.02, so 10 deposits fall just short)",
+    "finalAnswer": "11 deposits (10 deposits give only ₹7,96,850)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3028,16 +3058,16 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Neha saves ₹20,000 at the end of every quarter in a fund earning 8% p.a. compounded quarterly. In how many years will the fund reach ₹6,00,000? [Use log 1.6 = 0.2041 and log 1.02 = 0.0086]",
-    "answer": "about 24 quarters, i.e. about 6 years",
+    "questionText": "Neha saves ₹20,000 at the end of every quarter in a fund earning 8% p.a. compounded quarterly. After how many quarterly deposits will the fund first reach ₹6,00,000, and how many years is that? [Use log 1.6 = 0.2041 and log 1.02 = 0.0086]",
+    "answer": "24 deposits (n ≈ 23.7), i.e. 6 years",
     "solutionSteps": [
       "[1 mark] i = 0.02. 20,000[(1.02)ⁿ − 1]/0.02 = 6,00,000 gives (1.02)ⁿ = 1 + 0.6 = 1.6.",
-      "[1 mark] n = log 1.6/log 1.02 = 0.2041/0.0086 ≈ 23.7 quarters.",
-      "[1 mark] So about 24 quarterly deposits are needed, i.e. about 6 years."
+      "[1 mark] n = log 1.6/log 1.02 = 0.2041/0.0086 ≈ 23.7.",
+      "[1 mark] So 23 deposits fall short and the fund first reaches ₹6,00,000 with the 24th deposit: 24 quarters = 6 years."
     ],
-    "finalAnswer": "about 24 quarters, i.e. about 6 years",
+    "finalAnswer": "24 deposits (n ≈ 23.7), i.e. 6 years",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3110,7 +3140,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "A textile mill buys a loom for ₹8,00,000. Its useful life is 6 years, after which its scrap value will be ₹50,000, and a new one is expected to cost 15% more than the present one. A sinking fund is set up with equal deposits at the end of every quarter, earning 8% p.a. compounded quarterly. (i) Find each deposit. (ii) Find the amount in the fund at the end of 3 years, just after that deposit. [Use (1.02)²⁴ = 1.6084 and (1.02)¹² = 1.2682]",
     "answer": "(i) ₹28,599.61 (ii) ₹3,83,520.77",
@@ -3225,15 +3255,15 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "A firm can buy a stone quarry that will give a net income of ₹6,00,000 at the end of every year for 8 years, after which it will be worthless. The firm wants a 15% annual return on the price paid and will also build a sinking fund, at 8% p.a. compounded annually, to recover the price. Find the most the firm should pay for the quarry. [Use (1.08)⁸ = 1.8509]",
-    "answer": "≈ ₹24,58,835",
+    "answer": "≈ ₹24,58,800",
     "solutionSteps": [
       "[1 mark] Let the price be ₹P. Each year's income must give the return on P and the sinking-fund deposit that rebuilds P.",
       "[1 mark] Return = 15% of P = 0.15P.",
       "[1 mark] Sinking-fund deposit = Pj/((1 + j)ⁿ − 1) = P × 0.08/0.8509 = 0.094018P.",
       "[1 mark] 6,00,000 = (0.15 + 0.094018)P = 0.244018P.",
-      "[1 mark] P = 6,00,000/0.244018 ≈ ₹24,58,835."
+      "[1 mark] P = 6,00,000/0.244018 ≈ ₹24,58,800 (to the nearest ₹100). Board route also accepted: the yearly sinking-fund instalment x = I − yP must build up to P, i.e. x[(1 + j)ⁿ − 1]/j = P, which gives the same P."
     ],
-    "finalAnswer": "≈ ₹24,58,835",
+    "finalAnswer": "≈ ₹24,58,800",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3252,16 +3282,16 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A company bids for a toll-road contract that will bring a net income of ₹12,00,000 at the end of every year for 6 years and nothing afterwards. It wants a 16% annual return on its bid and will build a sinking fund earning 7% p.a. compounded annually to recover the bid. Find the highest bid it should make. [Use (1.07)⁶ = 1.5007]",
-    "answer": "≈ ₹40,02,615.04",
+    "questionText": "A company bids for a parking-lot contract that will bring a net income of ₹12,00,000 at the end of every year for 6 years and nothing afterwards. It wants a 16% annual return on its bid and will build a sinking fund earning 7% p.a. compounded annually to recover the bid. Find the highest bid it should make. [Use (1.07)⁶ = 1.5007]",
+    "answer": "≈ ₹40,02,600",
     "solutionSteps": [
       "[1 mark] Let the price be ₹P. Each year's income must give the return on P and the sinking-fund deposit that rebuilds P.",
       "[1 mark] Return = 16% of P = 0.16P.",
       "[1 mark] Sinking-fund deposit = Pj/((1 + j)ⁿ − 1) = P × 0.07/0.5007 = 0.139804P.",
       "[1 mark] 12,00,000 = (0.16 + 0.139804)P = 0.299804P.",
-      "[1 mark] P = 12,00,000/0.299804 ≈ ₹40,02,615.04."
+      "[1 mark] P = 12,00,000/0.299804 ≈ ₹40,02,600 (to the nearest ₹100). Board route also accepted: the yearly sinking-fund instalment x = I − yP must build up to P, i.e. x[(1 + j)ⁿ − 1]/j = P, which gives the same P."
     ],
-    "finalAnswer": "≈ ₹40,02,615.04",
+    "finalAnswer": "≈ ₹40,02,600",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3280,16 +3310,16 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "An investor considers buying the rights to an oil well that will yield ₹9,00,000 at the end of every year for 5 years and then run dry. She wants a 20% return each year on her investment and will set up a sinking fund earning 6% p.a. compounded annually to replace the investment. How much should she pay? [Use (1.06)⁵ = 1.3382]",
-    "answer": "≈ ₹23,84,674.49",
+    "questionText": "An investor considers buying a 5-year sand-mining lease that will yield ₹9,00,000 at the end of every year for 5 years and then end. She wants a 20% return each year on her investment and will set up a sinking fund earning 6% p.a. compounded annually to replace the investment. How much should she pay? [Use (1.06)⁵ = 1.3382]",
+    "answer": "≈ ₹23,84,700",
     "solutionSteps": [
       "[1 mark] Let the price be ₹P. Each year's income must give the return on P and the sinking-fund deposit that rebuilds P.",
       "[1 mark] Return = 20% of P = 0.2P.",
       "[1 mark] Sinking-fund deposit = Pj/((1 + j)ⁿ − 1) = P × 0.06/0.3382 = 0.177410P.",
       "[1 mark] 9,00,000 = (0.2 + 0.177410)P = 0.377410P.",
-      "[1 mark] P = 9,00,000/0.377410 ≈ ₹23,84,674.49."
+      "[1 mark] P = 9,00,000/0.377410 ≈ ₹23,84,700 (to the nearest ₹100). Board route also accepted: the yearly sinking-fund instalment x = I − yP must build up to P, i.e. x[(1 + j)ⁿ − 1]/j = P, which gives the same P."
     ],
-    "finalAnswer": "≈ ₹23,84,674.49",
+    "finalAnswer": "≈ ₹23,84,700",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3306,18 +3336,18 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Evaluating",
     "questionText": "An orchard is offered on a 9-year lease for ₹40,00,000, paid now; at the end of the lease the orchard returns to its owner. The buyer wants a 12% annual return on the ₹40,00,000 and will recover the ₹40,00,000 through a sinking fund earning 8% p.a. compounded annually. What is the least net income the orchard must give at the end of each year for the deal to be worth it? [Use (1.08)⁹ = 1.9990]",
-    "answer": "≈ ₹8,00,320.32 per year",
+    "answer": "≈ ₹8,00,300 per year (to the nearest ₹100)",
     "solutionSteps": [
       "[1 mark] Yearly income needed = return on the price + the sinking-fund deposit that rebuilds the price.",
       "[1 mark] Return = 12% of 40,00,000 = ₹4,80,000.",
       "[1 mark] Deposit = 40,00,000 × 0.08/(1.9990 − 1) = 3,20,000/0.9990.",
       "[1 mark] = ₹3,20,320.32.",
-      "[1 mark] Least yearly income = 4,80,000 + 3,20,320.32 ≈ ₹8,00,320.32."
+      "[1 mark] Least yearly income = 4,80,000 + 3,20,320 ≈ ₹8,00,300 (to the nearest ₹100). Board route also accepted: (I − 4,80,000) × [(1.08)⁹ − 1]/0.08 = 40,00,000 gives the same I."
     ],
-    "finalAnswer": "≈ ₹8,00,320.32 per year",
+    "finalAnswer": "≈ ₹8,00,300 per year (to the nearest ₹100)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3558,7 +3588,7 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "A clinic wants ₹1,60,000 in 2 years and sets up a sinking fund with equal deposits at the end of every half-year, earning 10% p.a. compounded half-yearly. Find the deposit and prepare the sinking-fund schedule (deposit, interest earned, increase in the fund and the fund at the end of each half-year). [Use (1.05)⁴ = 1.215506]",
     "answer": "R = ₹37,121.94; half-year 1: deposit 37,121.94, interest 0, fund 37,121.94; half-year 2: deposit 37,121.94, interest 1,856.10, fund 76,099.98; half-year 3: deposit 37,121.94, interest 3,805, fund 1,17,026.92; half-year 4: deposit 37,121.94, interest 5,851.35, fund 1,60,000.21",

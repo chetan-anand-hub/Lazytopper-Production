@@ -1,4 +1,4 @@
-// C12-AMATH-AUTHORED-1 (11 Dec 2026): LazyTopper-authored Class 12 Applied Mathematics (241) questions, Calculation of EMI (c12-amath-emi).
+// C12-AMATH-AUTHORED-1 (11 Dec 2026; round 2, 12 Dec 2026): LazyTopper-authored Class 12 Applied Mathematics (241) questions, Calculation of EMI (c12-amath-emi).
 // Each row is written from scratch (own context, numbers and wording) and modelled on the official 241 bank row in `shapedFrom` /
 // `modelledOn`. Reference books (RD Sharma, Arihant and others) were used only for question TYPES; no text, numbers, story or figure is
 // taken from them, and no official 241 data set is reused (guards: ./authoredOriginality.guard.test.ts, ./authoredDataOriginality.guard.test.ts).
@@ -94,7 +94,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Interest = 2,40,000 × 7.5 × 4/100 = ₹72,000. EMI = (2,40,000 + 72,000)/48 = ₹6,500. Correct option: (D)."
     ],
     "finalAnswer": "(D) ₹6,500",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-465-SET4-14",
@@ -244,7 +244,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] i = 0.1, n = 5. E = Pi/(1 − (1 + i)⁻ⁿ) = 5,00,000 × 0.1/(1 − 0.6209) = 50,000/0.3791 = ₹1,31,891.32. Correct option: (A)."
     ],
     "finalAnswer": "(A) ₹1,31,891.32",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2022-COMPTT-465-SET4-C-3A",
@@ -304,7 +304,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] i = 0.005, n = 48. E = Pi/(1 − (1 + i)⁻ⁿ) = 3,00,000 × 0.005/(1 − 0.7871) = 1,500/0.2129 = ₹7,045.56. Correct option: (D)."
     ],
     "finalAnswer": "(D) ₹7,045.56",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2026-465-25",
@@ -424,7 +424,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] For t years: (1,50,000 + 15,000t)/(12t) = 4,375, so 52,500t = 1,50,000 + 15,000t, i.e. 37,500t = 1,50,000 and t = 4 years. Correct option: (D)."
     ],
     "finalAnswer": "(D) 4 years",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2023-24-30",
@@ -514,7 +514,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Total = 60 × 4,500 = ₹2,70,000; interest = ₹70,000. Rate = 70,000 × 100/(2,00,000 × 5) = 7% p.a. Correct option: (C)."
     ],
     "finalAnswer": "(C) 7%",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2023-24-30",
@@ -574,7 +574,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Total paid = 120 × 9,650 = ₹11,58,000. Interest = 11,58,000 − 8,00,000 = ₹3,58,000. Correct option: (D)."
     ],
     "finalAnswer": "(D) ₹3,58,000",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-35",
@@ -634,7 +634,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Total paid = 180 × 14,860 = ₹26,74,800. Interest = 26,74,800 − 15,00,000 = ₹11,74,800. Correct option: (B)."
     ],
     "finalAnswer": "(B) ₹11,74,800",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-35",
@@ -694,7 +694,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] i = 9/1200 = 0.0075. Interest in the 1st EMI = 6,00,000 × 0.0075 = ₹4,500. Correct option: (B)."
     ],
     "finalAnswer": "(B) ₹4,500",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-35A",
@@ -754,7 +754,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Interest in the 1st EMI = 2,40,000 × 0.01 = ₹2,400, so principal repaid = 5,330 − 2,400 = ₹2,930. Outstanding = 2,40,000 − 2,930 = ₹2,37,070. Correct option: (C)."
     ],
     "finalAnswer": "(C) ₹2,37,070",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-35A",
@@ -1012,18 +1012,18 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "For a loan of n monthly EMIs of E at rate i per month, the principal part of the kth EMI is",
+    "questionText": "For a reducing-balance loan with a monthly EMI E at rate i per month, the principal part of an EMI paid when n EMIs (including that one) are still to be paid is",
     "options": [
-      "\\(E(1+i)^{-(n-k+1)}\\)",
-      "\\(E[1-(1+i)^{-(n-k+1)}]\\)",
-      "\\(E(1+i)^{-k}\\)",
-      "\\(E(1+i)^{n-k+1}\\)"
+      "E(1 + i)⁻ⁿ",
+      "E/n",
+      "E(1 + i)ⁿ",
+      "E[1 − (1 + i)⁻ⁿ]"
     ],
-    "answer": "\\(E(1+i)^{-(n-k+1)}\\)",
+    "answer": "E(1 + i)⁻ⁿ",
     "solutionSteps": [
-      "[1 mark] Just before the kth EMI, n − k + 1 EMIs remain; the principal part of the kth EMI is the present value of the last of them, \\(E(1+i)^{-(n-k+1)}\\), and the rest is interest. Correct option: (A)."
+      "[1 mark] If n EMIs are still to be paid, the balance just before this EMI is E[1 − (1 + i)⁻ⁿ]/i, so its interest part is E[1 − (1 + i)⁻ⁿ] and its principal part is E − E[1 − (1 + i)⁻ⁿ] = E(1 + i)⁻ⁿ. Correct option: (A)."
     ],
-    "finalAnswer": "(A) \\(E(1+i)^{-(n-k+1)}\\)",
+    "finalAnswer": "(A) E(1 + i)⁻ⁿ",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1102,7 +1102,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : For a loan at 9% p.a. compounded monthly, the rate of interest per month is 0.0075. Reason (R) : A loan at 9% p.a. compounded monthly repaid over 3 years has n = 36 monthly instalments.",
+    "questionText": "Assertion (A) : For a loan at 9% p.a. compounded monthly, the rate of interest per month is 0.0075. Reason (R) : At 9% p.a. compounded monthly, the interest part of the first EMI on a loan of ₹1,00,000 is ₹750.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1111,7 +1111,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: 9/1200 = 0.0075. R is also true (3 × 12 = 36), but the number of instalments does not explain the monthly rate. Correct option: (B)."
+      "[1 mark] Both are true (1,00,000 × 0.0075 = ₹750), but R uses the monthly rate; it does not explain how 0.0075 is obtained. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1130,9 +1130,9 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : An EMI of ₹10,000 a month for 12 months at 12% p.a. compounded monthly repays a loan of about ₹1,12,550.77. Reason (R) : The amount borrowed equals the total of all the EMIs.",
+    "questionText": "Assertion (A) : An EMI of ₹10,000 a month for 12 months at 12% p.a. compounded monthly repays a loan of about ₹1,12,600. [Use (1.01)⁻¹² = 0.8874] Reason (R) : The amount borrowed equals the total of all the EMIs.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1141,7 +1141,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] A is true: 10,000 × (1 − 1.01⁻¹²)/0.01 ≈ ₹1,12,550.77. R is false: the EMIs total ₹1,20,000; the amount borrowed is their PRESENT value, which is less. Correct option: (C)."
+      "[1 mark] A is true: 10,000 × (1 − 0.8874)/0.01 = ₹1,12,600. R is false: the EMIs total ₹1,20,000; the amount borrowed is their PRESENT value, which is less. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
@@ -1192,7 +1192,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : A borrower who can pay a larger EMI repays a given loan in fewer months. Reason (R) : The EMIs of a loan are equal payments made at equal intervals.",
+    "questionText": "Assertion (A) : A borrower who can pay a larger EMI repays a given loan in fewer months. Reason (R) : The total interest paid falls when a loan is repaid in fewer months.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1201,7 +1201,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both are true. A larger EMI clears the balance sooner, but R only describes what EMIs are; it does not explain A. Correct option: (B)."
+      "[1 mark] Both are true, but R is a consequence of repaying faster; it does not explain why a larger EMI needs fewer months. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1222,7 +1222,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The flat-rate EMI on a loan of ₹90,000 at 10% p.a. for 3 years is ₹3,250. Reason (R) : Under the reducing-balance method, interest is charged on the outstanding balance.",
+    "questionText": "Assertion (A) : The flat-rate EMI on a loan of ₹96,000 at 9% p.a. for 4 years is ₹2,720. Reason (R) : Under the flat-rate method, the interest part of every EMI is the same.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1231,7 +1231,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: interest = ₹27,000 and EMI = 1,17,000/36 = ₹3,250. R is a true statement about the other method; it does not explain A. Correct option: (B)."
+      "[1 mark] Both are true: interest = 96,000 × 9 × 4/100 = ₹34,560 and EMI = 1,30,560/48 = ₹2,720. R is about how each EMI is split; it does not give the value in A. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1280,7 +1280,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Assertion (A) : For the same P, i and n, the reducing-balance EMI is larger than the flat-rate EMI. Reason (R) : For a positive rate and n ≥ 2, Pi/[1 − (1 + i)⁻ⁿ] is less than P(1 + ni)/n.",
     "options": [
@@ -1462,7 +1462,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : A loan repaid by 36 EMIs of ₹5,000 with a total interest of ₹30,000 was a loan of ₹1,50,000. Reason (R) : Each EMI is paid on a fixed date every month.",
+    "questionText": "Assertion (A) : A loan repaid by 36 EMIs of ₹5,000 with a total interest of ₹30,000 was a loan of ₹1,50,000. Reason (R) : Under the flat-rate method, the interest part of each of these EMIs would be ₹833.33.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1471,7 +1471,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: 36 × 5,000 − 30,000 = ₹1,50,000. R is true but does not explain how the loan amount follows. Correct option: (B)."
+      "[1 mark] Both are true (30,000/36 = ₹833.33), but R splits the interest over the EMIs; it does not explain how the loan amount follows. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1582,7 +1582,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : For a loan of ₹1,00,000 at 12% p.a. compounded monthly, the interest part of the first EMI is ₹1,000. Reason (R) : Under the reducing-balance method the EMI stays the same throughout the loan.",
+    "questionText": "Assertion (A) : For a loan of ₹1,00,000 at 12% p.a. compounded monthly, the interest part of the first EMI is ₹1,000. Reason (R) : The interest part of the second EMI is less than ₹1,000.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1591,7 +1591,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: 1,00,000 × 0.01 = ₹1,000. R is true, but the fixed size of the EMI does not explain the interest in the first EMI. Correct option: (B)."
+      "[1 mark] Both are true, but R is about the second EMI; it does not explain the interest in the first. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1612,7 +1612,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : A loan of ₹1,00,000 at 12% p.a. compounded monthly has an EMI of ₹4,707. Just after the 1st EMI, the principal outstanding is ₹95,293. Reason (R) : The principal repaid in an EMI is the EMI minus the interest on the outstanding balance.",
+    "questionText": "Assertion (A) : A loan of ₹1,00,000 at 12% p.a. compounded monthly, repaid over 2 years, has an EMI of ₹4,707. Just after the 1st EMI, the principal outstanding is ₹95,293. Reason (R) : The principal repaid in an EMI is the EMI minus the interest on the outstanding balance.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1642,7 +1642,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The total interest on a loan of ₹2,00,000 repaid by 24 EMIs of ₹9,500 is ₹28,000. Reason (R) : In the first EMI, the interest part is P × i.",
+    "questionText": "Assertion (A) : The total interest on a loan of ₹2,00,000 repaid by 24 EMIs of ₹9,500 is ₹28,000. Reason (R) : The interest part of each EMI decreases from one EMI to the next.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1651,7 +1651,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: 24 × 9,500 − 2,00,000 = ₹28,000. R is a true fact about the first EMI; it does not explain the total interest. Correct option: (B)."
+      "[1 mark] Both are true, but R describes the split of each EMI; it does not explain the total interest. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1670,7 +1670,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Assertion (A) : The EMI on a loan of ₹2,40,000 at 12% p.a. compounded monthly for 2 years is more than ₹10,000. Reason (R) : At 1% a month, the present value of 24 payments of ₹10,000 is less than ₹2,40,000.",
     "options": [
@@ -1852,7 +1852,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : For a loan at 6% p.a. compounded monthly repaid in 10 years, the number of EMIs is 120. Reason (R) : An EMI covers both the interest and a part of the principal.",
+    "questionText": "Assertion (A) : For a loan at 6% p.a. compounded monthly repaid in 10 years, the number of EMIs is 120. Reason (R) : At 6% p.a. compounded monthly, the rate of interest per month is 0.005.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1861,7 +1861,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: 10 × 12 = 120. R is true but has nothing to do with counting instalments. Correct option: (B)."
+      "[1 mark] Both are true, but R gives the monthly rate; it does not explain the number of EMIs. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1900,6 +1900,36 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
     "variantFamily": "EMI-AR-18"
+  },
+  {
+    "id": "C12A-LT-EMI-107",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-emi",
+    "subtopic": "EMI: flat-rate method",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : A loan of ₹72,000 at 10% p.a. flat for 3 years is repaid by 36 EMIs of ₹2,600. Reason (R) : Under the flat-rate method, the EMI is the principal divided by the number of instalments.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true: interest = 72,000 × 0.10 × 3 = ₹21,600 and EMI = 93,600/36 = ₹2,600. R is false: the flat-rate EMI is (principal + total interest) ÷ number of instalments. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-20",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-20",
+    "variantFamily": "EMI-AR-30"
   },
   {
     "id": "C12A-LT-EMI-064",
@@ -1994,7 +2024,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] E = 4,00,000 × 0.08/(1 − 0.6302) = 32,000/0.3698 = ₹86,533.26."
     ],
     "finalAnswer": "₹86,533.26",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2026-465-25",
@@ -2217,14 +2247,14 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Mr Pillai buys a house costing ₹60,00,000. He makes a down payment and repays the rest by an EMI of ₹45,000 for 20 years at 7.2% p.a. compounded monthly (reducing balance). Find his down payment. [Use (1.006)⁻²⁴⁰ = 0.2379]",
-    "answer": "₹2,84,250",
+    "questionText": "Mr Pillai buys a house costing ₹60,00,000. He makes a down payment and repays the rest by an EMI of ₹38,000 for 20 years at 7.2% p.a. compounded monthly (reducing balance). Find his down payment. [Use (1.006)⁻²⁴⁰ = 0.2379]",
+    "answer": "₹11,73,366.67",
     "solutionSteps": [
       "[1 mark] i = 7.2/1200 = 0.006, n = 240.",
-      "[1 mark] Loan P = E[1 − (1 + i)⁻ⁿ]/i = 45,000 × (1 − 0.2379)/0.006 = ₹57,15,750.",
-      "[1 mark] Down payment = 60,00,000 − 57,15,750 = ₹2,84,250."
+      "[1 mark] Loan P = E[1 − (1 + i)⁻ⁿ]/i = 38,000 × (1 − 0.2379)/0.006 = ₹48,26,633.33.",
+      "[1 mark] Down payment = 60,00,000 − 48,26,633.33 = ₹11,73,366.67 (about 20% of the price)."
     ],
-    "finalAnswer": "₹2,84,250",
+    "finalAnswer": "₹11,73,366.67",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2269,13 +2299,13 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Mr and Mrs Sen take a home loan of ₹10,00,000 at 8.4% p.a. compounded monthly, to be amortised by equal payments at the end of each month for 10 years. Find: (i) the EMI; (ii) the principal outstanding at the beginning of the 61th month; (iii) the interest paid in the 61th instalment; (iv) the principal paid in the 61th instalment; (v) the total interest paid. [Use (1.007)⁻¹²⁰ = 0.4330 and (1.007)⁻⁶⁰ = 0.6580]",
+    "questionText": "Mr and Mrs Sen take a home loan of ₹10,00,000 at 8.4% p.a. compounded monthly, to be amortised by equal payments at the end of each month for 10 years. Find: (i) the EMI; (ii) the principal outstanding at the beginning of the 61st month; (iii) the interest paid in the 61st instalment; (iv) the principal paid in the 61st instalment; (v) the total interest paid. [Use (1.007)⁻¹²⁰ = 0.4330 and (1.007)⁻⁶⁰ = 0.6580]",
     "answer": "(i) ₹12,345.68 (ii) ₹6,03,174.65 (iii) ₹4,222.22 (iv) ₹8,123.46 (v) ₹4,81,481.60",
     "solutionSteps": [
       "[1 mark] (i) i = 0.007, n = 120: E = 10,00,000 × 0.007/(1 − 0.4330) = ₹12,345.68.",
       "[1 mark] (ii) At the beginning of month 61, 60 EMIs remain: outstanding = E[1 − (1 + i)⁻⁶⁰]/i = 12,345.68 × 0.3420/0.007 = ₹6,03,174.65.",
-      "[1 mark] (iii) Interest in the 61th instalment = i × outstanding = 0.007 × 6,03,174.65 = ₹4,222.22.",
-      "[1 mark] (iv) Principal in the 61th instalment = 12,345.68 − 4,222.22 = ₹8,123.46.",
+      "[1 mark] (iii) Interest in the 61st instalment = i × outstanding = 0.007 × 6,03,174.65 = ₹4,222.22.",
+      "[1 mark] (iv) Principal in the 61st instalment = 12,345.68 − 4,222.22 = ₹8,123.46.",
       "[1 mark] (v) Total interest = 120 × 12,345.68 − 10,00,000 = ₹4,81,481.60."
     ],
     "finalAnswer": "(i) ₹12,345.68 (ii) ₹6,03,174.65 (iii) ₹4,222.22 (iv) ₹8,123.46 (v) ₹4,81,481.60",
@@ -2325,13 +2355,13 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Lakshmi takes a loan of ₹25,00,000 for a clinic at 7.2% p.a. compounded monthly, to be amortised by equal payments at the end of each month for 15 years. Find: (i) the EMI; (ii) the principal outstanding at the beginning of the 121th month; (iii) the interest paid in the 121th instalment; (iv) the principal paid in the 121th instalment; (v) the total interest paid. [Use (1.006)⁻¹⁸⁰ = 0.3407 and (1.006)⁻⁶⁰ = 0.6984]",
+    "questionText": "Lakshmi takes a loan of ₹25,00,000 for a clinic at 7.2% p.a. compounded monthly, to be amortised by equal payments at the end of each month for 15 years. Find: (i) the EMI; (ii) the principal outstanding at the beginning of the 121st month; (iii) the interest paid in the 121st instalment; (iv) the principal paid in the 121st instalment; (v) the total interest paid. [Use (1.006)⁻¹⁸⁰ = 0.3407 and (1.006)⁻⁶⁰ = 0.6984]",
     "answer": "(i) ₹22,751.40 (ii) ₹11,43,637.04 (iii) ₹6,861.82 (iv) ₹15,889.58 (v) ₹15,95,252",
     "solutionSteps": [
       "[1 mark] (i) i = 0.006, n = 180: E = 25,00,000 × 0.006/(1 − 0.3407) = ₹22,751.40.",
       "[1 mark] (ii) At the beginning of month 121, 60 EMIs remain: outstanding = E[1 − (1 + i)⁻⁶⁰]/i = 22,751.40 × 0.3016/0.006 = ₹11,43,637.04.",
-      "[1 mark] (iii) Interest in the 121th instalment = i × outstanding = 0.006 × 11,43,637.04 = ₹6,861.82.",
-      "[1 mark] (iv) Principal in the 121th instalment = 22,751.40 − 6,861.82 = ₹15,889.58.",
+      "[1 mark] (iii) Interest in the 121st instalment = i × outstanding = 0.006 × 11,43,637.04 = ₹6,861.82.",
+      "[1 mark] (iv) Principal in the 121st instalment = 22,751.40 − 6,861.82 = ₹15,889.58.",
       "[1 mark] (v) Total interest = 180 × 22,751.40 − 25,00,000 = ₹15,95,252."
     ],
     "finalAnswer": "(i) ₹22,751.40 (ii) ₹11,43,637.04 (iii) ₹6,861.82 (iv) ₹15,889.58 (v) ₹15,95,252",
@@ -2351,7 +2381,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "A taxi owner takes a loan of ₹1,50,000 at 12% p.a. compounded monthly, to be amortised by equal payments at the end of each month for 30 months. Find: (i) the EMI; (ii) the principal outstanding at the beginning of the 13th month; (iii) the interest paid in the 13th instalment; (iv) the principal paid in the 13th instalment; (v) the total interest paid. [Use (1.01)⁻³⁰ = 0.7419 and (1.01)⁻¹⁸ = 0.8360]",
     "answer": "(i) ₹5,811.70 (ii) ₹95,311.88 (iii) ₹953.12 (iv) ₹4,858.58 (v) ₹24,351",
@@ -2381,13 +2411,13 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A builder takes a loan of ₹60,00,000 at 9.6% p.a. compounded monthly, to be amortised by equal payments at the end of each month for 20 years. Find: (i) the EMI; (ii) the principal outstanding at the beginning of the 181th month; (iii) the interest paid in the 181th instalment; (iv) the principal paid in the 181th instalment; (v) the total interest paid. [Use (1.008)⁻²⁴⁰ = 0.1477 and (1.008)⁻⁶⁰ = 0.6200]",
+    "questionText": "A builder takes a loan of ₹60,00,000 at 9.6% p.a. compounded monthly, to be amortised by equal payments at the end of each month for 20 years. Find: (i) the EMI; (ii) the principal outstanding at the beginning of the 181st month; (iii) the interest paid in the 181st instalment; (iv) the principal paid in the 181st instalment; (v) the total interest paid. [Use (1.008)⁻²⁴⁰ = 0.1477 and (1.008)⁻⁶⁰ = 0.6200]",
     "answer": "(i) ₹56,318.20 (ii) ₹26,75,114.50 (iii) ₹21,400.92 (iv) ₹34,917.28 (v) ₹75,16,368",
     "solutionSteps": [
       "[1 mark] (i) i = 0.008, n = 240: E = 60,00,000 × 0.008/(1 − 0.1477) = ₹56,318.20.",
       "[1 mark] (ii) At the beginning of month 181, 60 EMIs remain: outstanding = E[1 − (1 + i)⁻⁶⁰]/i = 56,318.20 × 0.3800/0.008 = ₹26,75,114.50.",
-      "[1 mark] (iii) Interest in the 181th instalment = i × outstanding = 0.008 × 26,75,114.50 = ₹21,400.92.",
-      "[1 mark] (iv) Principal in the 181th instalment = 56,318.20 − 21,400.92 = ₹34,917.28.",
+      "[1 mark] (iii) Interest in the 181st instalment = i × outstanding = 0.008 × 26,75,114.50 = ₹21,400.92.",
+      "[1 mark] (iv) Principal in the 181st instalment = 56,318.20 − 21,400.92 = ₹34,917.28.",
       "[1 mark] (v) Total interest = 240 × 56,318.20 − 60,00,000 = ₹75,16,368."
     ],
     "finalAnswer": "(i) ₹56,318.20 (ii) ₹26,75,114.50 (iii) ₹21,400.92 (iv) ₹34,917.28 (v) ₹75,16,368",
@@ -2500,7 +2530,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] B: i = 0.008, n = 120: E = 16,000/(1 − 0.3844) = ₹25,990.90.",
       "[1 mark] (ii) A: 180 × 19,577.68 − 20,00,000 = ₹15,23,982.40.",
       "[1 mark] B: 120 × 25,990.90 − 20,00,000 = ₹11,18,908.",
-      "[1 mark] (iii) B saves ₹4,05,074.40 in interest, but its EMI ₹25,990.90 is above ₹22,000; Bank A's EMI ₹19,577.68 is within his budget, so he should take Bank A."
+      "[1 mark] (iii) B saves ₹4,05,074.40 in interest, but its EMI ₹25,990.90 is above ₹22,000; Bank A's EMI ₹19,577.68 is within his budget, so he should take Bank A (interest worked from the rounded EMIs; answers within a few rupees are accepted)."
     ],
     "finalAnswer": "(i) A: ₹19,577.68, B: ₹25,990.90 (ii) A: ₹15,23,982.40, B: ₹11,18,908 (iii) Bank A: B's EMI exceeds ₹22,000, although B costs ₹4,05,074.40 less in interest",
     "isCompetencyBased": true,
@@ -3005,7 +3035,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "A potter's cooperative borrows ₹2,40,000 at 10% p.a. compounded annually, to be repaid in 4 equal yearly instalments, the first at the end of the first year. [Use (1.1)⁻⁴ = 0.6830] Based on the above information, answer the following questions: (i) Find the yearly instalment. (ii) Prepare the amortisation schedule for the first two years (interest, principal repaid and balance after each instalment).",
     "answer": "(i) ₹75,709.78 (ii) Year 1: interest ₹24,000, principal ₹51,709.78, balance ₹1,88,290.22; Year 2: interest ₹18,829.02, principal ₹56,880.76, balance ₹1,31,409.46",

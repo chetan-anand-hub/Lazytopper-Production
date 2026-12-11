@@ -1,4 +1,4 @@
-// C12-AMATH-AUTHORED-1 (11 Dec 2026): LazyTopper-authored Class 12 Applied Mathematics (241) questions, Determinants (c12-amath-determinants).
+// C12-AMATH-AUTHORED-1 (11 Dec 2026; round 2, 12 Dec 2026): LazyTopper-authored Class 12 Applied Mathematics (241) questions, Determinants (c12-amath-determinants).
 // Each row is written from scratch (own context, numbers and wording) and modelled on the official 241 bank row in `shapedFrom` /
 // `modelledOn`. Reference books (RD Sharma, Arihant and others) were used only for question TYPES; no text, numbers, story or figure is
 // taken from them, and no official 241 data set is reused (guards: ./authoredOriginality.guard.test.ts, ./authoredDataOriginality.guard.test.ts).
@@ -442,7 +442,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : If |A| = −4 for a square matrix A, then \\(|A^{T}|\\) = −4. Reason (R) : The determinant of the identity matrix is 1.",
+    "questionText": "Assertion (A) : If |A| = −4 for a square matrix A, then \\(|A^{T}|\\) = −4. Reason (R) : For a square matrix A of order 3 with |A| = −4, |2A| = −32.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -451,7 +451,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: a determinant does not change when rows and columns are interchanged. R is true but does not explain A. Correct option: (B)."
+      "[1 mark] Both are true, but R is about |kA|; it does not explain why \\(|A^{T}|\\) = |A|. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -590,7 +590,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Assertion (A) : The determinant \\(\\begin{vmatrix} 2 & x \\\\ 8 & 2x \\end{vmatrix}\\) is zero for every real x. Reason (R) : A determinant with two proportional rows has value zero.",
     "options": [
@@ -622,7 +622,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The system 2x + 5y = 7, 4x + 10y = 14 has infinitely many solutions. Reason (R) : A homogeneous system of linear equations always has the trivial solution.",
+    "questionText": "Assertion (A) : The system 2x + 5y = 7, 4x + 10y = 14 has infinitely many solutions. Reason (R) : For this system, Δ = 2 × 10 − 5 × 4 = 0.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -631,7 +631,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: the second equation is twice the first. R is true but is about homogeneous systems; this system is non-homogeneous, so R does not explain A. Correct option: (B)."
+      "[1 mark] Both are true. Δ = 0 alone does not decide between no solution and infinitely many; A follows because the second equation is twice the first (Δx = Δy = 0). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -742,18 +742,18 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : If A and B are square matrices of the same order with |A| = −2 and |B| = 7, then |AB| = −14. Reason (R) : |A| is a number, whereas A is an array of numbers.",
+    "questionText": "Assertion (A) : If A and B are square matrices of the same order with |A| = −2 and |B| = 7, then |AB| = −14. Reason (R) : |A + B| = |A| + |B| for square matrices A and B of the same order.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] A is true: |AB| = |A||B| = −14. R is also true, but it does not explain the product rule used in A. Correct option: (B)."
+      "[1 mark] A is true: |AB| = |A||B| = −14. R is false: the determinant of a sum is not the sum of the determinants (e.g. A = B = I of order 2 gives 4, not 2). Correct option: (C)."
     ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -862,18 +862,18 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The minor of a₂₁ in \\(\\begin{bmatrix} 7 & -2 \\\\ 5 & 3 \\end{bmatrix}\\) is −2. Reason (R) : The determinant of \\(\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}\\) is ad − bc.",
+    "questionText": "Assertion (A) : The minor of a₂₁ in \\(\\begin{bmatrix} 7 & -2 \\\\ 5 & 3 \\end{bmatrix}\\) is −2. Reason (R) : The cofactor of a₂₁ in this matrix is equal to its minor.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] A is true: deleting row 2 and column 1 leaves −2. R is true, but the value of the whole determinant does not explain the minor in A. Correct option: (B)."
+      "[1 mark] A is true: deleting row 2 and column 1 leaves −2. R is false: A₂₁ = (−1)²⁺¹ × (−2) = 2, which is not the minor −2. Correct option: (C)."
     ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -892,7 +892,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : If A is a square matrix of order 3 with |A| = 2, then |3A| = 54. Reason (R) : For a square matrix A of order n, |kA| = k|A|.",
+    "questionText": "Assertion (A) : If A is a square matrix of order 3 with |A| = 2, then |3A| = 54. Reason (R) : |kA| = k²|A| for a square matrix A of any order.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -901,7 +901,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] A is true: |3A| = 3³ × 2 = 54. R is false: each of the n rows is multiplied by k, so |kA| = kⁿ|A|, not k|A|. Correct option: (C)."
+      "[1 mark] A is true: |3A| = 3³ × 2 = 54. R is false: |kA| = kⁿ|A|, and k² is right only for order 2. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
@@ -922,7 +922,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : A system of three linear equations whose coefficient matrix has determinant 7 has a unique solution. Reason (R) : Matrix multiplication is associative.",
+    "questionText": "Assertion (A) : A system of three linear equations whose coefficient matrix has determinant 7 has a unique solution. Reason (R) : A system with Δ ≠ 0 can also be solved by Cramer's rule.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -931,7 +931,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true, because |A| ≠ 0. R is true but does not explain A. Correct option: (B)."
+      "[1 mark] Both are true, but R names a method of solving; it does not explain why the solution is unique. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -982,7 +982,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The value of \\(\\begin{vmatrix} 1 & 2 & 3 \\\\ 0 & 4 & 5 \\\\ 0 & 0 & 6 \\end{vmatrix}\\) is 24. Reason (R) : Cramer's rule can be used only when Δ ≠ 0.",
+    "questionText": "Assertion (A) : The value of \\(\\begin{vmatrix} 1 & 2 & 3 \\\\ 0 & 4 & 5 \\\\ 0 & 0 & 6 \\end{vmatrix}\\) is 24. Reason (R) : A determinant with a row of zeros has value zero.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -991,7 +991,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: 1 × (4 × 6 − 0) = 24. R is true but is about solving systems; it does not explain A. Correct option: (B)."
+      "[1 mark] Both are true, but R is about a different determinant; it does not explain the value 24 (which is 1 × 4 × 6). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1072,7 +1072,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : If A is a square matrix of order 2 with |A| = 7, then |adj A| = 7. Reason (R) : For a 2 × 2 matrix, adj A is obtained by interchanging the diagonal elements and changing the signs of the other two elements.",
+    "questionText": "Assertion (A) : adj \\(\\begin{bmatrix} 3 & 5 \\\\ 1 & 4 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 4 & -5 \\\\ -1 & 3 \\end{bmatrix}\\). Reason (R) : For a 2 × 2 matrix, adj A is obtained by interchanging the diagonal elements and changing the signs of the other two elements.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1081,7 +1081,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] By R, adj \\(\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}\\) = \\(\\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}\\), whose determinant is ad − bc = |A| = 7. R explains A. Correct option: (A)."
+      "[1 mark] By R, interchange 3 and 4 and change the signs of 5 and 1. R explains A. Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1132,7 +1132,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : x = 2, y = −1 satisfies both 3x + 4y = 2 and 5x − y = 11. Reason (R) : Cramer's rule can be used for n equations in n unknowns whenever Δ ≠ 0.",
+    "questionText": "Assertion (A) : x = 2, y = −1 satisfies both 3x + 4y = 2 and 5x − y = 11. Reason (R) : The system 3x + 4y = 2, 5x − y = 11 has Δ = −23.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1141,7 +1141,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: 6 − 4 = 2 and 10 + 1 = 11. R is true, but A is checked by substitution; R does not explain it. Correct option: (B)."
+      "[1 mark] Both are true (Δ = −3 − 20 = −23), but A is checked by substitution; R does not explain it. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1160,9 +1160,9 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For every square matrix A, A(adj A) = |A|I. Reason (R) : The sum of the products of the elements of a row with their own cofactors is |A|, and with the cofactors of another row it is 0.",
+    "questionText": "Assertion (A) : If A and B are square matrices of order 3 with AB = 4I, then |A||B| = 64. Reason (R) : |AB| = |A||B|, and |kI| = kⁿ for the identity matrix of order n.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1171,7 +1171,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] The (i, j) entry of A(adj A) is the sum of row i of A times the cofactors of row j: by R it is |A| when i = j and 0 otherwise, which is |A|I. R explains A. Correct option: (A)."
+      "[1 mark] By R, |A||B| = |AB| = |4I| = 4³ = 64. R explains A. Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1564,14 +1564,14 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Find the values of x for which \\(\\begin{vmatrix} 1 & x & 2 \\\\ x & 1 & 0 \\\\ 2 & 1 & x \\end{vmatrix}\\) = −6.",
-    "answer": "x = −1 or x = 2",
+    "questionText": "Find the values of x for which \\(\\begin{vmatrix} 2 & x & -2 \\\\ 3 & 0 & x \\\\ 3 & 2 & 2 \\end{vmatrix}\\) = −20.",
+    "answer": "x = 4/3 or x = 2",
     "solutionSteps": [
-      "[1 mark] Expanding, the determinant is −x³ + 3x − 4.",
-      "[1 mark] Set it equal to −6: −x³ + 3x + 2 = 0, i.e. −(x − 2)(x + 1)² = 0.",
-      "[1 mark] x = −1 or x = 2."
+      "[1 mark] Expanding along the first row: 2(0 − 2x) − x(6 − 3x) − 2(6 − 0) = 3x² − 10x − 12.",
+      "[1 mark] Set it equal to −20: 3x² − 10x + 8 = 0, i.e. (3x − 4)(x − 2) = 0.",
+      "[1 mark] x = 4/3 or x = 2 (both values must be given; 4/3 is not a whole number)."
     ],
-    "finalAnswer": "x = −1 or x = 2",
+    "finalAnswer": "x = 4/3 or x = 2",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1588,7 +1588,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "A stationery shop records three bills. Riya bought 6 pens, 5 notebooks and 5 geometry boxes for ₹560; Sameer bought 2 pens, 2 notebooks and 2 geometry boxes for ₹220; Tara bought 4 pens, 5 notebooks and 4 geometry boxes for ₹480. Taking the prices as ₹x, ₹y and ₹z, form the equations and solve them by the matrix (inverse) method.",
     "answer": "pen ₹10, notebook ₹40, geometry box ₹60",
@@ -1672,7 +1672,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "A sports academy bought equipment three times: 2 footballs, 6 cricket bats and 5 badminton rackets for ₹9,300; 5, 6 and 2 of them for ₹8,850; 2, 3 and 3 for ₹5,400. Using the inverse of the coefficient matrix, find the price of each item (₹x, ₹y, ₹z).",
     "answer": "football ₹450, bat ₹900, racket ₹600",
@@ -1730,7 +1730,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A bakery makes x trays of bread, y trays of buns and z trays of cakes a day on three machines. A tray of bread needs 4, 2 and 6 hours on machines M₁, M₂ and M₃; a tray of buns needs 3, 5 and 2 hours; a tray of cakes needs 3, 2 and 3 hours. M₁, M₂ and M₃ are used for 87, 74 and 103 hours respectively. Form the equations and solve them by the matrix method to find x, y and z.",
+    "questionText": "A bakery makes x trays of bread, y trays of buns and z trays of cakes a week on three machines. A tray of bread needs 4, 2 and 6 hours on machines M₁, M₂ and M₃; a tray of buns needs 3, 5 and 2 hours; a tray of cakes needs 3, 2 and 3 hours. M₁, M₂ and M₃ are used for 87, 74 and 103 hours respectively. Form the equations and solve them by the matrix method to find x, y and z.",
     "answer": "breads 12 trays, buns 8 trays, cakes 5 trays",
     "solutionSteps": [
       "[1 mark] AX = B with A = \\(\\begin{bmatrix} 4 & 3 & 3 \\\\ 2 & 5 & 2 \\\\ 6 & 2 & 3 \\end{bmatrix}\\), B = \\(\\begin{bmatrix} 87 \\\\ 74 \\\\ 103 \\end{bmatrix}\\); |A| = −16 ≠ 0, so A⁻¹ exists and the system has a unique solution.",
@@ -1814,7 +1814,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Three friends invest in three schemes. The amounts (in ₹ thousand) x, y and z they put in schemes P, Q and R satisfy 2x + 2y + z = 150, 3y + 2z = 190, x + 2y = 80. Using Cramer's rule, find x, y and z.",
+    "questionText": "Three friends invest ₹x thousand in scheme P, ₹y thousand in scheme S and ₹z thousand in scheme T. Twice the amount in P, twice the amount in S and the amount in T add up to ₹150 thousand; three times the amount in S and twice the amount in T add up to ₹190 thousand; the amount in P and twice the amount in S add up to ₹80 thousand. Using Cramer's rule, find x, y and z.",
     "answer": "x = 20, y = 30, z = 50",
     "solutionSteps": [
       "[1 mark] Δ = \\(\\begin{vmatrix} 2 & 2 & 1 \\\\ 0 & 3 & 2 \\\\ 1 & 2 & 0 \\end{vmatrix}\\) = −7 ≠ 0, so Cramer's rule applies.",
@@ -1842,10 +1842,10 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A truck carries x crates of tomatoes, y crates of onions and z crates of potatoes, and the weight, value and loading-time conditions give 4x + 3y + z = 83, x + 2y = 32, 4x + 2y + 4z = 116. Using Cramer's rule, find the number of crates of each.",
+    "questionText": "A truck carries x crates of tomatoes, y crates of onions and z crates of potatoes. A crate of tomatoes, onions and potatoes weighs 40 kg, 30 kg and 10 kg, and the load is 830 kg. The front bay holds only tomatoes and onions, taking 1 and 2 slots per crate, and its 32 slots are full. Loading takes 4, 2 and 4 minutes per crate, 116 minutes in all. Using Cramer's rule, find the number of crates of each.",
     "answer": "x = 8, y = 12, z = 15",
     "solutionSteps": [
-      "[1 mark] Δ = \\(\\begin{vmatrix} 4 & 3 & 1 \\\\ 1 & 2 & 0 \\\\ 4 & 2 & 4 \\end{vmatrix}\\) = 14 ≠ 0, so Cramer's rule applies.",
+      "[1 mark] The conditions give 40x + 30y + 10z = 830 (i.e. 4x + 3y + z = 83), x + 2y = 32 and 4x + 2y + 4z = 116. Δ = \\(\\begin{vmatrix} 4 & 3 & 1 \\\\ 1 & 2 & 0 \\\\ 4 & 2 & 4 \\end{vmatrix}\\) = 14 ≠ 0, so Cramer's rule applies.",
       "[1 mark] Δx = 112 (first column replaced by the constants).",
       "[1 mark] Δy = 168.",
       "[1 mark] Δz = 210.",
@@ -1868,9 +1868,9 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A school canteen's three-day sales of idli plates (x), dosa plates (y) and vada plates (z) satisfy 2x + y + 4z = 225, 2x + 2y = 130, 2y + z = 80. Using Cramer's rule, find x, y and z.",
+    "questionText": "A school canteen's usual daily sales are x idli plates, y dosa plates and z vada plates. On Monday it sold twice the usual idli plates, the usual dosa plates and four times the usual vada plates, 225 plates in all. On Tuesday it sold twice the usual idli and dosa plates, 130 plates in all. On Wednesday it sold twice the usual dosa plates and the usual vada plates, 80 plates in all. Using Cramer's rule, find x, y and z.",
     "answer": "x = 40, y = 25, z = 30",
     "solutionSteps": [
       "[1 mark] Δ = \\(\\begin{vmatrix} 2 & 1 & 4 \\\\ 2 & 2 & 0 \\\\ 0 & 2 & 1 \\end{vmatrix}\\) = 18 ≠ 0, so Cramer's rule applies.",
@@ -1952,7 +1952,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Using Cramer's rule, solve: 4x + 4y − z = 26, −2x − y − 2z = −7, −x − 2y + 3z = −13.",
     "answer": "x = 5, y = 1, z = −2",
@@ -2008,7 +2008,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Let A = \\(\\begin{bmatrix} 3 & -2 & 1 \\\\ 4 & -2 & 4 \\\\ 1 & 0 & 2 \\end{bmatrix}\\) and B = \\(\\begin{bmatrix} -4 & 4 & -6 \\\\ -4 & 5 & -8 \\\\ 2 & -2 & 2 \\end{bmatrix}\\). Find AB, and hence solve the system 3x − 2y + z = 13, 4x − 2y + 4z = 22, x + 2z = 7.",
     "answer": "AB = −2I; x = 3, y = −1, z = 2",
@@ -2146,15 +2146,15 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A women's cooperative in Lucknow sells three products: chikan handkerchiefs at ₹x, cushion covers at ₹y and stoles at ₹z (in tens of rupees). Three stalls reported: 4 handkerchiefs, 2 covers and 1 stoles for 170 tens of rupees; 1, 6 and 6 for 210; 2, 3 and 3 for 150. Based on the above information, answer the following questions: (i) Write the three equations. (ii) Find the determinant of the coefficient matrix. (iii)(a) Using Cramer's rule, find x.",
-    "answer": "(i) 4x + 2y + z = 170, x + 6y + 6z = 210, 2x + 3y + 3z = 150 (ii) 9 (iii)(a) x = 30",
+    "questionText": "A women's cooperative in Lucknow sells chikan handkerchiefs at ₹x each, cushion covers at ₹y each and stoles at ₹z each. Three stalls reported: 4 handkerchiefs, 2 covers and 1 stole for ₹2,100; 1 handkerchief, 6 covers and 6 stoles for ₹7,050; 2 handkerchiefs, 3 covers and 3 stoles for ₹3,750. Based on the above information, answer the following questions: (i) Write the three equations. (ii) Find the determinant of the coefficient matrix. (iii)(a) Using Cramer's rule, find x.",
+    "answer": "(i) 4x + 2y + z = 2100, x + 6y + 6z = 7050, 2x + 3y + 3z = 3750 (ii) 9 (iii)(a) x = 150 (₹150)",
     "solutionSteps": [
-      "[1 mark] (i) 4x + 2y + z = 170, x + 6y + 6z = 210, 2x + 3y + 3z = 150.",
+      "[1 mark] (i) 4x + 2y + z = 2100, x + 6y + 6z = 7050, 2x + 3y + 3z = 3750.",
       "[1 mark] (ii) Δ = |A| = 9 ≠ 0, so the system has a unique solution.",
-      "[1 mark] Δx = 270.",
-      "[1 mark] x = Δx/Δ = 30: a handkerchief costs ₹300."
+      "[1 mark] Δx = 1350.",
+      "[1 mark] x = Δx/Δ = 150: a handkerchief costs ₹150."
     ],
-    "finalAnswer": "(i) 4x + 2y + z = 170, x + 6y + 6z = 210, 2x + 3y + 3z = 150 (ii) 9 (iii)(a) x = 30",
+    "finalAnswer": "(i) 4x + 2y + z = 2100, x + 6y + 6z = 7050, 2x + 3y + 3z = 3750 (ii) 9 (iii)(a) x = 150 (₹150)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2173,20 +2173,74 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A women's cooperative in Lucknow sells three products: chikan handkerchiefs at ₹x, cushion covers at ₹y and stoles at ₹z (in tens of rupees). Three stalls reported: 4 handkerchiefs, 2 covers and 1 stoles for 170 tens of rupees; 1, 6 and 6 for 210; 2, 3 and 3 for 150. Based on the above information, answer the following questions: (i) Write the three equations. (ii) Find the determinant of the coefficient matrix. (iii)(b) Using Cramer's rule, find z.",
-    "answer": "(i) 4x + 2y + z = 170, x + 6y + 6z = 210, 2x + 3y + 3z = 150 (ii) 9 (iii)(b) z = 10",
+    "questionText": "A women's cooperative in Lucknow sells chikan handkerchiefs at ₹x each, cushion covers at ₹y each and stoles at ₹z each. Three stalls reported: 4 handkerchiefs, 2 covers and 1 stole for ₹2,100; 1 handkerchief, 6 covers and 6 stoles for ₹7,050; 2 handkerchiefs, 3 covers and 3 stoles for ₹3,750. Based on the above information, answer the following questions: (i) Write the three equations. (ii) Find the determinant of the coefficient matrix. (iii)(b) Using Cramer's rule, find z.",
+    "answer": "(i) 4x + 2y + z = 2100, x + 6y + 6z = 7050, 2x + 3y + 3z = 3750 (ii) 9 (iii)(b) z = 800 (₹800)",
     "solutionSteps": [
-      "[1 mark] (i) 4x + 2y + z = 170, x + 6y + 6z = 210, 2x + 3y + 3z = 150.",
+      "[1 mark] (i) 4x + 2y + z = 2100, x + 6y + 6z = 7050, 2x + 3y + 3z = 3750.",
       "[1 mark] (ii) Δ = |A| = 9 ≠ 0, so the system has a unique solution.",
-      "[1 mark] Δz = 90.",
-      "[1 mark] z = Δz/Δ = 10: a stole costs ₹100."
+      "[1 mark] Δz = 7200.",
+      "[1 mark] z = Δz/Δ = 800: a stole costs ₹800."
     ],
-    "finalAnswer": "(i) 4x + 2y + z = 170, x + 6y + 6z = 210, 2x + 3y + 3z = 150 (ii) 9 (iii)(b) z = 10",
+    "finalAnswer": "(i) 4x + 2y + z = 2100, x + 6y + 6z = 7050, 2x + 3y + 3z = 3750 (ii) 9 (iii)(b) z = 800 (₹800)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-36A",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-COMPTT-465-C-36A",
     "variantFamily": "DET-E-cooperative"
+  },
+  {
+    "id": "C12A-LT-DET-077",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Inverse of a matrix using cofactors",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A school club sends three-letter code words. Each letter is replaced by its position in the alphabet (A = 1, B = 2, …, Z = 26), the word is written as a column matrix P, and the club sends C = EP, where E = \\(\\begin{bmatrix} 1 & 2 & 1 \\\\ 0 & 1 & 1 \\\\ 1 & 1 & 1 \\end{bmatrix}\\). Based on the above information, answer the following questions: (i) Find |E|. (ii) Encode the word CAB. (iii)(a) Find E⁻¹.",
+    "answer": "(i) |E| = 1 (ii) CAB → 7, 3, 6 (iii)(a) E⁻¹ = \\(\\begin{bmatrix} 0 & -1 & 1 \\\\ 1 & 0 & -1 \\\\ -1 & 1 & 1 \\end{bmatrix}\\)",
+    "solutionSteps": [
+      "[1 mark] (i) |E| = 1(1 − 1) − 2(0 − 1) + 1(0 − 1) = 1.",
+      "[1 mark] (ii) CAB = (3, 1, 2), so C = EP = (7, 3, 6).",
+      "[1 mark] Cofactors give adj E = \\(\\begin{bmatrix} 0 & -1 & 1 \\\\ 1 & 0 & -1 \\\\ -1 & 1 & 1 \\end{bmatrix}\\).",
+      "[1 mark] E⁻¹ = adj E/|E| = \\(\\begin{bmatrix} 0 & -1 & 1 \\\\ 1 & 0 & -1 \\\\ -1 & 1 & 1 \\end{bmatrix}\\)."
+    ],
+    "finalAnswer": "(i) |E| = 1 (ii) CAB → 7, 3, 6 (iii)(a) E⁻¹ = \\(\\begin{bmatrix} 0 & -1 & 1 \\\\ 1 & 0 & -1 \\\\ -1 & 1 & 1 \\end{bmatrix}\\)",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-33B",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-33B",
+    "variantFamily": "DET-E-encode-decode"
+  },
+  {
+    "id": "C12A-LT-DET-078",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Inverse of a matrix using cofactors",
+    "section": "E",
+    "marks": 4,
+    "format": "Case-Based",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A school club sends three-letter code words. Each letter is replaced by its position in the alphabet (A = 1, B = 2, …, Z = 26), the word is written as a column matrix P, and the club sends C = EP, where E = \\(\\begin{bmatrix} 1 & 2 & 1 \\\\ 0 & 1 & 1 \\\\ 1 & 1 & 1 \\end{bmatrix}\\). Based on the above information, answer the following questions: (i) Find |E|. (ii) Encode the word CAB. (iii)(b) The club receives C = \\(\\begin{bmatrix} 75 \\\\ 35 \\\\ 54 \\end{bmatrix}\\). Decode the word, using E⁻¹ = \\(\\begin{bmatrix} 0 & -1 & 1 \\\\ 1 & 0 & -1 \\\\ -1 & 1 & 1 \\end{bmatrix}\\).",
+    "answer": "(i) |E| = 1 (ii) CAB → 7, 3, 6 (iii)(b) SUN",
+    "solutionSteps": [
+      "[1 mark] (i) |E| = 1(1 − 1) − 2(0 − 1) + 1(0 − 1) = 1.",
+      "[1 mark] (ii) CAB = (3, 1, 2), so C = EP = (7, 3, 6).",
+      "[1 mark] P = E⁻¹C = \\(\\begin{bmatrix} 19 \\\\ 21 \\\\ 14 \\end{bmatrix}\\).",
+      "[1 mark] 19, 21, 14 are S, U, N: the word is SUN."
+    ],
+    "finalAnswer": "(i) |E| = 1 (ii) CAB → 7, 3, 6 (iii)(b) SUN",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-33B",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-33B",
+    "variantFamily": "DET-E-encode-decode"
   }
 ];

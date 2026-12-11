@@ -1,4 +1,4 @@
-// C12-AMATH-AUTHORED-1 (11 Dec 2026): LazyTopper-authored Class 12 Applied Mathematics (241) questions, Inferential Statistics (c12-amath-inferential-statistics).
+// C12-AMATH-AUTHORED-1 (11 Dec 2026; round 2, 12 Dec 2026): LazyTopper-authored Class 12 Applied Mathematics (241) questions, Inferential Statistics (c12-amath-inferential-statistics).
 // Each row is written from scratch (own context, numbers and wording) and modelled on the official 241 bank row in `shapedFrom` /
 // `modelledOn`. Reference books (RD Sharma, Arihant and others) were used only for question TYPES; no text, numbers, story or figure is
 // taken from them, and no official 241 data set is reused (guards: ./authoredOriginality.guard.test.ts, ./authoredDataOriginality.guard.test.ts).
@@ -22,7 +22,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A random sample of size 16 has mean 52 and standard deviation s = 4. Here s is the sample standard deviation with divisor n − 1, so t = (\\(\\bar{x}\\) − μ)/(s/√n). For testing H₀ : μ = 50, the value of t is",
+    "questionText": "A random sample of size 16 has mean 52 and standard deviation s = 4. Here s is the sample standard deviation with divisor n − 1. For testing H₀ : μ = 50, the value of t is",
     "options": [
       "−2",
       "2",
@@ -52,7 +52,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The weights of 25 randomly chosen packets have mean 98.5 g and standard deviation s = 5 g. Here s is the sample standard deviation with divisor n − 1, so t = (\\(\\bar{x}\\) − μ)/(s/√n). For testing H₀ : μ = 100, the value of t is",
+    "questionText": "The weights of 25 randomly chosen packets have mean 98.5 g and standard deviation s = 5 g. Here s is the sample standard deviation with divisor n − 1. For testing H₀ : μ = 100, the value of t is",
     "options": [
       "−1.5",
       "1.5",
@@ -82,7 +82,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A survey of 9 randomly chosen households finds a mean monthly water use of 31.2 kL with standard deviation s = 1.2 kL. Here s is the sample standard deviation with divisor n − 1, so t = (\\(\\bar{x}\\) − μ)/(s/√n). For testing H₀ : μ = 30, the value of t is",
+    "questionText": "A survey of 9 randomly chosen households finds a mean monthly water use of 31.2 kL with standard deviation s = 1.2 kL. Here s is the sample standard deviation with divisor n − 1. For testing H₀ : μ = 30, the value of t is",
     "options": [
       "−3",
       "3",
@@ -112,7 +112,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "36 randomly chosen workers take a mean of 14.5 minutes for a task, with standard deviation s = 1.5 minutes. Here s is the sample standard deviation with divisor n − 1, so t = (\\(\\bar{x}\\) − μ)/(s/√n). For testing H₀ : μ = 15, the value of t is",
+    "questionText": "36 randomly chosen workers take a mean of 14.5 minutes for a task, with standard deviation s = 1.5 minutes. Here s is the sample standard deviation with divisor n − 1. For testing H₀ : μ = 15, the value of t is",
     "options": [
       "−12",
       "2",
@@ -142,7 +142,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The yields of 10 randomly chosen plots have mean 23 quintals and standard deviation s = 6 quintals. Here s is the standard deviation of the sample with divisor n, so t = (\\(\\bar{x}\\) − μ)/(s/√(n − 1)). For testing H₀ : μ = 20, the value of t is",
+    "questionText": "The yields of 10 randomly chosen plots have mean 23 quintals and standard deviation s = 6 quintals. Here s is the standard deviation of the sample with divisor n. For testing H₀ : μ = 20, the value of t is",
     "options": [
       "0.5",
       "1.5",
@@ -172,7 +172,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A sample of 17 batteries has a mean life of 61 hours with standard deviation s = 8 hours. Here s is the standard deviation of the sample with divisor n, so t = (\\(\\bar{x}\\) − μ)/(s/√(n − 1)). For testing H₀ : μ = 64, the value of t is",
+    "questionText": "A sample of 17 batteries has a mean life of 61 hours with standard deviation s = 8 hours. Here s is the standard deviation of the sample with divisor n. For testing H₀ : μ = 64, the value of t is",
     "options": [
       "1.5",
       "−1.5",
@@ -202,7 +202,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The scores of 26 randomly chosen students have mean 9.6 and standard deviation s = 1.5. Here s is the standard deviation of the sample with divisor n, so t = (\\(\\bar{x}\\) − μ)/(s/√(n − 1)). For testing H₀ : μ = 9, the value of t is",
+    "questionText": "The scores of 26 randomly chosen students have mean 9.6 and standard deviation s = 1.5. Here s is the standard deviation of the sample with divisor n. For testing H₀ : μ = 9, the value of t is",
     "options": [
       "0.4",
       "10.4",
@@ -232,16 +232,16 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "49 randomly chosen trains arrive with a mean delay of 205 minutes and standard deviation s = 14 minutes. Here s is the sample standard deviation with divisor n − 1, so t = (\\(\\bar{x}\\) − μ)/(s/√n). For testing H₀ : μ = 200, the value of t is",
+    "questionText": "16 trains on a route timetabled at 200 minutes have a mean journey time of 205 minutes with standard deviation s = 8 minutes. Here s is the sample standard deviation with divisor n − 1. For testing H₀ : μ = 200, the value of t is",
     "options": [
+      "10",
+      "0.625",
       "−2.5",
-      "17.5",
-      "0.3571",
       "2.5"
     ],
     "answer": "2.5",
     "solutionSteps": [
-      "[1 mark] t = (205 − 200)/(14/√49) = 5 × 7/14 = 2.5. Correct option: (D)."
+      "[1 mark] t = (205 − 200)/(8/√16) = 5/2 = 2.5. Correct option: (D)."
     ],
     "finalAnswer": "(D) 2.5",
     "isCompetencyBased": false,
@@ -386,7 +386,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "options": [
       "H₁ is accepted",
       "H₀ is rejected",
-      "the test must be repeated with a z-test",
+      "H₀ is proved true",
       "H₀ is accepted"
     ],
     "answer": "H₀ is accepted",
@@ -410,20 +410,20 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Medium",
+    "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "For H₀ : μ = 30 against H₁ : μ > 30 (one-tailed) with 11 d.f., a sample gives t = 1.95. [Use: table value of t for 11 d.f. at 5%, one-tailed = 1.796] The decision is",
+    "questionText": "In a two-tailed one-sample t-test at the 5% level with 11 d.f., the calculated value is t = 2.05. [Use: table value of t for 11 d.f. at 5%, two-tailed = 2.201] The decision is",
     "options": [
-      "H₀ is rejected at the 5% level",
-      "the sample mean is less than 30",
-      "H₁ is rejected",
-      "H₀ is accepted at the 5% level"
+      "H₀ is accepted (not rejected)",
+      "H₀ is rejected",
+      "H₁ is accepted",
+      "the test cannot be done with 11 d.f."
     ],
-    "answer": "H₀ is rejected at the 5% level",
+    "answer": "H₀ is accepted (not rejected)",
     "solutionSteps": [
-      "[1 mark] t = 1.95 > 1.796, so H₀ is rejected in favour of μ > 30. Correct option: (A)."
+      "[1 mark] |t| = 2.05 < 2.201, so H₀ is not rejected. Correct option: (A)."
     ],
-    "finalAnswer": "(A) H₀ is rejected at the 5% level",
+    "finalAnswer": "(A) H₀ is accepted (not rejected)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -442,18 +442,18 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "For H₀ : μ = 12 against H₁ : μ < 12 (one-tailed) with 9 d.f., a sample gives t = −1.40. [Use: table value of t for 9 d.f. at 5%, one-tailed = 1.833] The decision is",
+    "questionText": "In a two-tailed one-sample t-test at the 1% level with 9 d.f., the calculated value is t = −3.40. [Use: table value of t for 9 d.f. at 1%, two-tailed = 3.250] The decision is",
     "options": [
-      "μ is proved to be 12",
-      "H₁ is accepted",
-      "H₀ is rejected at the 5% level",
-      "H₀ is accepted at the 5% level"
+      "H₁ is rejected",
+      "H₀ is accepted, because t is negative",
+      "H₀ is accepted, because 3.40 < 9",
+      "H₀ is rejected"
     ],
-    "answer": "H₀ is accepted at the 5% level",
+    "answer": "H₀ is rejected",
     "solutionSteps": [
-      "[1 mark] For the left tail, reject H₀ only if t < −1.833; here t = −1.40 > −1.833, so H₀ is accepted. Correct option: (D)."
+      "[1 mark] |t| = 3.40 > 3.250, so H₀ is rejected; the sign of t does not matter in a two-tailed test. Correct option: (D)."
     ],
-    "finalAnswer": "(D) H₀ is accepted at the 5% level",
+    "finalAnswer": "(D) H₀ is rejected",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -500,20 +500,20 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "For H₀ : μ = 200 against H₁ : μ > 200 with 15 d.f., a sample gives t = −2.30. At the 5% level [Use: table value of t for 15 d.f. at 5%, one-tailed = 1.753], the decision is",
+    "questionText": "A two-tailed one-sample t-test at the 5% level with 15 d.f. gives t = −2.30. [Use: table value of t for 15 d.f. at 5%, two-tailed = 2.131] The correct conclusion is",
     "options": [
-      "H₁ is accepted",
       "H₀ is accepted, since t is negative",
-      "H₀ is rejected, since |t| > 1.753",
-      "μ is significantly more than 200"
+      "H₀ is rejected, since |t| > 2.131",
+      "no conclusion is possible without the sample mean",
+      "H₀ is accepted, since 2.30 < 15"
     ],
-    "answer": "H₀ is accepted, since t is negative",
+    "answer": "H₀ is rejected, since |t| > 2.131",
     "solutionSteps": [
-      "[1 mark] H₁ is μ > 200; a negative t (sample mean below 200) can never support it, so H₀ is accepted even though |t| > 1.753. Correct option: (B)."
+      "[1 mark] In a two-tailed test compare |t| with the table value: 2.30 > 2.131, so H₀ is rejected. Correct option: (B)."
     ],
-    "finalAnswer": "(B) H₀ is accepted, since t is negative",
+    "finalAnswer": "(B) H₀ is rejected, since |t| > 2.131",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -532,18 +532,18 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "A dairy claims its milk packets hold 500 mL on average. A consumer group suspects the packets are under-filled. The alternative hypothesis is",
+    "questionText": "A dairy claims that its milk packets hold 500 mL on average. A consumer group wants to test the claim. The hypotheses are",
     "options": [
-      "H₁ : μ = 500",
-      "H₁ : μ < 500",
-      "H₁ : μ > 500",
-      "H₁ : μ ≠ 500"
+      "H₀ : μ = 500, H₁ : \\(\\bar{x}\\) = 500",
+      "H₀ : μ = 500, H₁ : μ ≠ 500",
+      "H₀ : μ ≠ 500, H₁ : μ = 500",
+      "H₀ : \\(\\bar{x}\\) = 500, H₁ : \\(\\bar{x}\\) ≠ 500"
     ],
-    "answer": "H₁ : μ < 500",
+    "answer": "H₀ : μ = 500, H₁ : μ ≠ 500",
     "solutionSteps": [
-      "[1 mark] The direction in the question decides H₁: 'less / lowers / under' gives a left-tailed test, 'more / raises / increase' a right-tailed one, and 'changed / differs' a two-tailed one; H₀ always states μ equal to the given value. Correct option: (B)."
+      "[1 mark] The alternative hypothesis of a one-sample t-test is non-directional (μ ≠ μ₀); H₀ always states μ equal to the claimed or standard value. Correct option: (B)."
     ],
-    "finalAnswer": "(B) H₁ : μ < 500",
+    "finalAnswer": "(B) H₀ : μ = 500, H₁ : μ ≠ 500",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -562,18 +562,18 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A coaching centre wants to show that its course raises the mean score above the state mean of 62. The alternative hypothesis is",
+    "questionText": "Which of the following can be the null hypothesis of a one-sample t-test about the mean score of a state?",
     "options": [
-      "H₁ : μ ≠ 62",
-      "H₁ : μ < 62",
-      "H₁ : μ > 62",
-      "H₁ : μ = 62"
+      "the sample of students is random",
+      "μ ≠ 62",
+      "μ = 62",
+      "\\(\\bar{x}\\) = 62"
     ],
-    "answer": "H₁ : μ > 62",
+    "answer": "μ = 62",
     "solutionSteps": [
-      "[1 mark] The direction in the question decides H₁: 'less / lowers / under' gives a left-tailed test, 'more / raises / increase' a right-tailed one, and 'changed / differs' a two-tailed one; H₀ always states μ equal to the given value. Correct option: (C)."
+      "[1 mark] A null hypothesis is a statement about the population parameter with an equals sign (μ = 62); a statement about the sample mean, or μ ≠ 62, cannot be H₀. Correct option: (C)."
     ],
-    "finalAnswer": "(C) H₁ : μ > 62",
+    "finalAnswer": "(C) μ = 62",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -601,7 +601,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "two-tailed, with H₁ : μ ≠ 120",
     "solutionSteps": [
-      "[1 mark] The direction in the question decides H₁: 'less / lowers / under' gives a left-tailed test, 'more / raises / increase' a right-tailed one, and 'changed / differs' a two-tailed one; H₀ always states μ equal to the given value. Correct option: (D)."
+      "[1 mark] 'Differs / has changed / still' gives the non-directional H₁ : μ ≠ μ₀ (a two-tailed test); H₀ always states μ equal to the given value. Correct option: (D)."
     ],
     "finalAnswer": "(D) two-tailed, with H₁ : μ ≠ 120",
     "isCompetencyBased": true,
@@ -620,20 +620,20 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Medium",
+    "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "A new fertiliser is said to increase the mean yield of a crop beyond 18 quintals per acre. To test the claim, the test should be",
+    "questionText": "A fertiliser trial checks whether the mean yield of a crop differs from 18 quintals per acre. The alternative hypothesis is",
     "options": [
-      "one-tailed (right tail)",
-      "two-tailed",
-      "a test of the sample mean",
-      "one-tailed (left tail)"
+      "H₁ : μ ≠ 18",
+      "H₁ : \\(\\bar{x}\\) ≠ 18",
+      "H₁ : μ = 18",
+      "H₁ : μ = 0"
     ],
-    "answer": "one-tailed (right tail)",
+    "answer": "H₁ : μ ≠ 18",
     "solutionSteps": [
-      "[1 mark] The direction in the question decides H₁: 'less / lowers / under' gives a left-tailed test, 'more / raises / increase' a right-tailed one, and 'changed / differs' a two-tailed one; H₀ always states μ equal to the given value. Correct option: (A)."
+      "[1 mark] The alternative hypothesis of a one-sample t-test is non-directional (μ ≠ μ₀); H₀ always states μ equal to the claimed or standard value. Correct option: (A)."
     ],
-    "finalAnswer": "(A) one-tailed (right tail)",
+    "finalAnswer": "(A) H₁ : μ ≠ 18",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -661,7 +661,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "H₀ : μ = 45",
     "solutionSteps": [
-      "[1 mark] The direction in the question decides H₁: 'less / lowers / under' gives a left-tailed test, 'more / raises / increase' a right-tailed one, and 'changed / differs' a two-tailed one; H₀ always states μ equal to the given value. Correct option: (C)."
+      "[1 mark] 'Differs / has changed / still' gives the non-directional H₁ : μ ≠ μ₀ (a two-tailed test); H₀ always states μ equal to the given value. Correct option: (C)."
     ],
     "finalAnswer": "(C) H₀ : μ = 45",
     "isCompetencyBased": true,
@@ -682,18 +682,18 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A doctor tests whether a diet lowers mean blood sugar from 140 mg/dL. The appropriate test is",
+    "questionText": "Which of the following is NOT a valid null hypothesis for a one-sample t-test?",
     "options": [
-      "one-tailed (left tail), H₁ : μ < 140",
-      "two-tailed, H₁ : μ ≠ 140",
-      "one-tailed, H₁ : μ = 140",
-      "one-tailed (right tail), H₁ : μ > 140"
+      "H₀ : \\(\\bar{x}\\) = 140",
+      "H₀ : μ = 140",
+      "H₀ : μ = 0.5",
+      "H₀ : μ = 2200"
     ],
-    "answer": "one-tailed (left tail), H₁ : μ < 140",
+    "answer": "H₀ : \\(\\bar{x}\\) = 140",
     "solutionSteps": [
-      "[1 mark] The direction in the question decides H₁: 'less / lowers / under' gives a left-tailed test, 'more / raises / increase' a right-tailed one, and 'changed / differs' a two-tailed one; H₀ always states μ equal to the given value. Correct option: (A)."
+      "[1 mark] Hypotheses are statements about the population mean μ, not about the sample mean \\(\\bar{x}\\), which is already known from the data. Correct option: (A)."
     ],
-    "finalAnswer": "(A) one-tailed (left tail), H₁ : μ < 140",
+    "finalAnswer": "(A) H₀ : \\(\\bar{x}\\) = 140",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -712,18 +712,18 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "A company claims its LED bulbs last at least 15,000 hours on average. A buyer wants to check whether they last less. The hypotheses are",
+    "questionText": "In a two-tailed t-test at the 5% level of significance, the 5% is",
     "options": [
-      "H₀ : μ < 15000, H₁ : μ = 15000",
-      "H₀ : μ = 15000, H₁ : μ > 15000",
-      "H₀ : μ ≠ 15000, H₁ : μ = 15000",
-      "H₀ : μ = 15000, H₁ : μ < 15000"
+      "divided 4% and 1% between the tails",
+      "put entirely in the right tail",
+      "put entirely in the left tail",
+      "split equally, 2.5% in each tail"
     ],
-    "answer": "H₀ : μ = 15000, H₁ : μ < 15000",
+    "answer": "split equally, 2.5% in each tail",
     "solutionSteps": [
-      "[1 mark] The direction in the question decides H₁: 'less / lowers / under' gives a left-tailed test, 'more / raises / increase' a right-tailed one, and 'changed / differs' a two-tailed one; H₀ always states μ equal to the given value. Correct option: (D)."
+      "[1 mark] With a non-directional H₁ (μ ≠ μ₀), a large difference in either direction leads to rejection, so the level is shared equally between the two tails. Correct option: (D)."
     ],
-    "finalAnswer": "(D) H₀ : μ = 15000, H₁ : μ < 15000",
+    "finalAnswer": "(D) split equally, 2.5% in each tail",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -751,7 +751,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "two-tailed",
     "solutionSteps": [
-      "[1 mark] The direction in the question decides H₁: 'less / lowers / under' gives a left-tailed test, 'more / raises / increase' a right-tailed one, and 'changed / differs' a two-tailed one; H₀ always states μ equal to the given value. Correct option: (C)."
+      "[1 mark] 'Differs / has changed / still' gives the non-directional H₁ : μ ≠ μ₀ (a two-tailed test); H₀ always states μ equal to the given value. Correct option: (C)."
     ],
     "finalAnswer": "(C) two-tailed",
     "isCompetencyBased": true,
@@ -1051,7 +1051,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "50",
     "solutionSteps": [
-      "[1 mark] Simple random sampling gives every member an equal chance; systematic sampling takes every kth member after a random start; a method that leaves out or favours some groups is biased. Correct option: (B)."
+      "[1 mark] Interval k = 14 − 4 = 10, so n = N/k = 500/10 = 50. Correct option: (B)."
     ],
     "finalAnswer": "(B) 50",
     "isCompetencyBased": true,
@@ -1084,7 +1084,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Simple random sampling gives every member an equal chance; systematic sampling takes every kth member after a random start; a method that leaves out or favours some groups is biased. Correct option: (C)."
     ],
     "finalAnswer": "(C) every member of the population has a known, non-zero chance of being selected, and the method does not favour any group",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2022-23-16",
@@ -1414,7 +1414,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] The population is the whole group about which a conclusion is wanted; the sample is the part actually observed. Correct option: (A)."
     ],
     "finalAnswer": "(A) collects data from every member of the population",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2022-23-16",
@@ -1902,17 +1902,17 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "INF-M-significance"
   },
   {
-    "id": "C12A-LT-INF-064",
+    "id": "C12A-LT-INF-082",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-inferential-statistics",
-    "subtopic": "Population, sample and sampling methods",
+    "subtopic": "Hypothesis testing and the one-sample t-test",
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : Testing every bulb of a day's output for life would destroy the output, so a sample is used. Reason (R) : A sample must contain at least 30 members.",
+    "questionText": "Assertion (A) : A two-tailed test at the 5% level with 9 d.f. uses the table value 2.262. Reason (R) : A two-tailed test puts the whole 5% in one tail.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1921,48 +1921,18 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] A is true. R is false: there is no fixed minimum such as 30 for a sample; the t-test, for example, is meant for small samples. Correct option: (C)."
+      "[1 mark] A is true: t for 9 d.f. at 2.5% in each tail is 2.262. R is false: a two-tailed test splits the 5% equally, 2.5% in each tail. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2024-25-2",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2024-25-2",
-    "variantFamily": "INF-AR-13"
+    "shapedFrom": "C12A-PYQ-2023-465-SET4-13",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-13",
+    "variantFamily": "INF-AR-15"
   },
   {
-    "id": "C12A-LT-INF-065",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-inferential-statistics",
-    "subtopic": "Central limit theorem and confidence intervals (conceptual)",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : A 95% confidence interval for a mean always contains the true population mean. Reason (R) : About 95% of intervals built this way contain the true mean.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true, so about 5% of such intervals miss the true mean; it is not 'always'. A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2026-27-15",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-15",
-    "variantFamily": "INF-AR-25"
-  },
-  {
-    "id": "C12A-LT-INF-066",
+    "id": "C12A-LT-INF-087",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-inferential-statistics",
@@ -1972,27 +1942,27 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The mean marks of 40 students chosen at random from a district is a statistic. Reason (R) : A statistic is a value computed from a sample.",
+    "questionText": "Assertion (A) : The mean of a random sample of 25 bulbs is a parameter. Reason (R) : A parameter describes a whole population.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] The mean is computed from the 40 sampled students, which is what R calls a statistic. R explains A. Correct option: (A)."
+      "[1 mark] R is true; the sample mean describes only the sample, so it is a statistic. A is false. Correct option: (D)."
     ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2023-24-3",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2023-24-3",
-    "variantFamily": "INF-AR-03"
+    "variantFamily": "INF-AR-23"
   },
   {
-    "id": "C12A-LT-INF-067",
+    "id": "C12A-LT-INF-083",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-inferential-statistics",
@@ -2000,26 +1970,26 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : For a one-sample t-test with a sample of 15, the degrees of freedom are 14. Reason (R) : For a one-sample t-test, ν = n − 1.",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : The t-distribution is symmetrical about t = 0. Reason (R) : As the degrees of freedom increase, the t-distribution approaches the standard normal distribution.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] By R, ν = 15 − 1 = 14. R explains A. Correct option: (A)."
+      "[1 mark] Both are true, but R describes how the shape changes with d.f.; it does not explain the symmetry about 0. Correct option: (B)."
     ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-13",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-13",
-    "variantFamily": "INF-AR-04"
+    "variantFamily": "INF-AR-11"
   },
   {
     "id": "C12A-LT-INF-068",
@@ -2052,7 +2022,37 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "INF-AR-21"
   },
   {
-    "id": "C12A-LT-INF-069",
+    "id": "C12A-LT-INF-064",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-inferential-statistics",
+    "subtopic": "Population, sample and sampling methods",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : Testing every bulb of a day's output for life would destroy the output, so a sample is used. Reason (R) : A sample must contain at least 30 members.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true. R is false: there is no fixed minimum such as 30 for a sample; the t-test, for example, is meant for small samples. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2024-25-2",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2024-25-2",
+    "variantFamily": "INF-AR-13"
+  },
+  {
+    "id": "C12A-LT-INF-088",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-inferential-statistics",
@@ -2062,54 +2062,24 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : By the central limit theorem, the mean of a large random sample is approximately normally distributed. Reason (R) : The central limit theorem holds only when the population itself is normal.",
+    "questionText": "Assertion (A) : The centre of a confidence interval for μ is the sample mean. Reason (R) : A larger sample gives a narrower confidence interval.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true. R is false: the theorem's power is that it holds whatever the shape of the population, for large n. Correct option: (C)."
+      "[1 mark] Both are true, but R is about the width of the interval, not its centre. Correct option: (B)."
     ],
-    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2026-27-15",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-15",
-    "variantFamily": "INF-AR-19"
-  },
-  {
-    "id": "C12A-LT-INF-070",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-inferential-statistics",
-    "subtopic": "Parameter, statistic and statistical inference",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The standard deviation of the heights of ALL the students of a school is a parameter. Reason (R) : A parameter is any value computed from a sample.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is true and Reason (R) is false.",
-    "solutionSteps": [
-      "[1 mark] A is true. R is false: a parameter describes the whole population; a value computed from a sample is a statistic. Correct option: (C)."
-    ],
-    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2023-24-3",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2023-24-3",
-    "variantFamily": "INF-AR-16"
+    "variantFamily": "INF-AR-12"
   },
   {
     "id": "C12A-LT-INF-071",
@@ -2172,336 +2142,6 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "INF-AR-30"
   },
   {
-    "id": "C12A-LT-INF-073",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-inferential-statistics",
-    "subtopic": "Population, sample and sampling methods",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : Choosing the 30 tallest students of a school gives an unbiased sample of the students' heights. Reason (R) : In an unbiased sample, no group of the population is favoured.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true; picking only the tallest favours one group, so the sample is biased. A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2024-25-2",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2024-25-2",
-    "variantFamily": "INF-AR-22"
-  },
-  {
-    "id": "C12A-LT-INF-074",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-inferential-statistics",
-    "subtopic": "Hypothesis testing and the one-sample t-test",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : A test of 'has the mean changed from 50?' is two-tailed. Reason (R) : When H₁ is μ ≠ μ₀, departures in either direction count against H₀.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] 'Changed' gives H₁ : μ ≠ 50, so by R both tails are used. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2023-465-SET4-13",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-13",
-    "variantFamily": "INF-AR-06"
-  },
-  {
-    "id": "C12A-LT-INF-075",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-inferential-statistics",
-    "subtopic": "Central limit theorem and confidence intervals (conceptual)",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For the same sample, a 99% confidence interval for μ is wider than a 95% one. Reason (R) : A confidence interval is built from sample data.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] Both are true: more confidence needs a wider interval. But R only says where the interval comes from; it does not explain why it widens. Correct option: (B)."
-    ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2026-27-15",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-15",
-    "variantFamily": "INF-AR-05"
-  },
-  {
-    "id": "C12A-LT-INF-076",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-inferential-statistics",
-    "subtopic": "Hypothesis testing and the one-sample t-test",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : If |t| = 2.6 and the two-tailed table value at 5% is 2.145, H₀ is accepted. Reason (R) : H₀ is rejected when |t| is greater than the table value.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true; 2.6 > 2.145, so H₀ is rejected, not accepted. A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2023-465-SET4-13",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-13",
-    "variantFamily": "INF-AR-24"
-  },
-  {
-    "id": "C12A-LT-INF-077",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-inferential-statistics",
-    "subtopic": "Hypothesis testing and the one-sample t-test",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : As the degrees of freedom increase, the t-distribution comes close to the standard normal distribution. Reason (R) : The t-distribution has thinner tails than the normal distribution.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is true and Reason (R) is false.",
-    "solutionSteps": [
-      "[1 mark] A is true. R is false: the t-distribution has HEAVIER tails than the normal, which become lighter as d.f. grow. Correct option: (C)."
-    ],
-    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2023-465-SET4-13",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-13",
-    "variantFamily": "INF-AR-20"
-  },
-  {
-    "id": "C12A-LT-INF-078",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-inferential-statistics",
-    "subtopic": "Hypothesis testing and the one-sample t-test",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : If |t| = 1.2 and the two-tailed table value at 5% is 2.262, H₀ is not rejected at the 5% level. Reason (R) : H₀ is rejected only when |t| exceeds the table value.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] 1.2 < 2.262, so by R H₀ is not rejected. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2023-465-SET4-13",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-13",
-    "variantFamily": "INF-AR-07"
-  },
-  {
-    "id": "C12A-LT-INF-079",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-inferential-statistics",
-    "subtopic": "Parameter, statistic and statistical inference",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : μ denotes the population mean. Reason (R) : The sample standard deviation is usually denoted by s.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] Both are true; R is about a different symbol and does not explain A. Correct option: (B)."
-    ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2023-24-3",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2023-24-3",
-    "variantFamily": "INF-AR-10"
-  },
-  {
-    "id": "C12A-LT-INF-080",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-inferential-statistics",
-    "subtopic": "Hypothesis testing and the one-sample t-test",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : If H₁ is μ > 30, a sample with t = −2.5 gives no evidence for H₁. Reason (R) : In a right-tailed test, H₀ is rejected whenever |t| exceeds the table value.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is true and Reason (R) is false.",
-    "solutionSteps": [
-      "[1 mark] A is true: a negative t points away from H₁. R is false: in a right-tailed test H₀ is rejected only when t itself (positive) exceeds the table value, not |t|. Correct option: (C)."
-    ],
-    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2023-465-SET4-13",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-13",
-    "variantFamily": "INF-AR-18"
-  },
-  {
-    "id": "C12A-LT-INF-081",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-inferential-statistics",
-    "subtopic": "Population, sample and sampling methods",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : Picking every 20th name from a list of 800 voters, after a random start, gives a sample of 40. Reason (R) : In systematic sampling the sampling interval is k = N/n.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] By R, n = N/k = 800/20 = 40. R explains A. Correct option: (A)."
-    ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2024-25-2",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2024-25-2",
-    "variantFamily": "INF-AR-01"
-  },
-  {
-    "id": "C12A-LT-INF-082",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-inferential-statistics",
-    "subtopic": "Hypothesis testing and the one-sample t-test",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : A two-tailed test at the 5% level with 9 d.f. uses the table value 2.262. Reason (R) : A two-tailed test puts the whole 5% in one tail.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is true and Reason (R) is false.",
-    "solutionSteps": [
-      "[1 mark] A is true: t for 9 d.f. at 2.5% in each tail is 2.262. R is false: a two-tailed test splits the 5% equally, 2.5% in each tail. Correct option: (C)."
-    ],
-    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2023-465-SET4-13",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-13",
-    "variantFamily": "INF-AR-15"
-  },
-  {
-    "id": "C12A-LT-INF-083",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-inferential-statistics",
-    "subtopic": "Hypothesis testing and the one-sample t-test",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The t-distribution is symmetrical about t = 0. Reason (R) : The t-test is used when the population standard deviation is unknown.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] Both are true, but R says when the test is used, not why the curve is symmetric. Correct option: (B)."
-    ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2023-465-SET4-13",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-13",
-    "variantFamily": "INF-AR-11"
-  },
-  {
     "id": "C12A-LT-INF-084",
     "classLevel": "12",
     "subject": "Maths",
@@ -2510,7 +2150,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Assertion (A) : A 95% confidence interval (40, 50) for a mean does not mean that 95% of the data lie between 40 and 50. Reason (R) : A confidence interval gives the range in which 95% of the individual observations fall.",
     "options": [
@@ -2530,186 +2170,6 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "shapedFrom": "C12A-SQP-2026-27-15",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-15",
     "variantFamily": "INF-AR-17"
-  },
-  {
-    "id": "C12A-LT-INF-085",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-inferential-statistics",
-    "subtopic": "Hypothesis testing and the one-sample t-test",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For n = 16, sample mean 52, μ = 50 and s = 4 (divisor n − 1), t = 2. Reason (R) : The test statistic is t = (μ − \\(\\bar{x}\\))/(s·√n).",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is true and Reason (R) is false.",
-    "solutionSteps": [
-      "[1 mark] A is true: t = (52 − 50)/(4/√16) = 2/1 = 2. R is false: t = (\\(\\bar{x}\\) − μ)/(s/√n), with √n dividing s, not multiplying it. Correct option: (C)."
-    ],
-    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2023-465-SET4-13",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-13",
-    "variantFamily": "INF-AR-14"
-  },
-  {
-    "id": "C12A-LT-INF-086",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-inferential-statistics",
-    "subtopic": "Parameter, statistic and statistical inference",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : Statistical inference draws conclusions about a population from a sample. Reason (R) : Sample data are cheaper and quicker to collect than a census.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] Both are true, but R gives a practical advantage of sampling, not the meaning of inference. Correct option: (B)."
-    ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2023-24-3",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2023-24-3",
-    "variantFamily": "INF-AR-29"
-  },
-  {
-    "id": "C12A-LT-INF-087",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-inferential-statistics",
-    "subtopic": "Parameter, statistic and statistical inference",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
-    "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : The mean of a random sample of 25 bulbs is a parameter. Reason (R) : A parameter describes a whole population.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true; the sample mean describes only the sample, so it is a statistic. A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2023-24-3",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2023-24-3",
-    "variantFamily": "INF-AR-23"
-  },
-  {
-    "id": "C12A-LT-INF-088",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-inferential-statistics",
-    "subtopic": "Central limit theorem and confidence intervals (conceptual)",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The centre of a confidence interval for μ is the sample mean. Reason (R) : The central limit theorem applies to large samples.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] Both are true, but R does not explain why the interval is centred at the sample mean. Correct option: (B)."
-    ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2026-27-15",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-15",
-    "variantFamily": "INF-AR-12"
-  },
-  {
-    "id": "C12A-LT-INF-089",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-inferential-statistics",
-    "subtopic": "Central limit theorem and confidence intervals (conceptual)",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For the same confidence level, a larger sample generally gives a narrower confidence interval for the mean. Reason (R) : The sample mean is a statistic.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "solutionSteps": [
-      "[1 mark] Both are true, but R does not explain why a larger sample narrows the interval (that is because the sample mean varies less). Correct option: (B)."
-    ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2026-27-15",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-15",
-    "variantFamily": "INF-AR-08"
-  },
-  {
-    "id": "C12A-LT-INF-090",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-amath-inferential-statistics",
-    "subtopic": "Hypothesis testing and the one-sample t-test",
-    "section": "A",
-    "marks": 1,
-    "format": "Assertion-Reasoning",
-    "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : A test of 'has the new method reduced the mean time below 25 minutes?' is two-tailed. Reason (R) : When H₁ points in only one direction, the test is one-tailed.",
-    "options": [
-      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
-      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
-      "Assertion (A) is true and Reason (R) is false.",
-      "Assertion (A) is false and Reason (R) is true."
-    ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
-    "solutionSteps": [
-      "[1 mark] R is true; 'reduced below' gives H₁ : μ < 25, a left-tailed test. A is false. Correct option: (D)."
-    ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2023-465-SET4-13",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-13",
-    "variantFamily": "INF-AR-27"
   },
   {
     "id": "C12A-LT-INF-091",
@@ -2742,6 +2202,336 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "INF-AR-26"
   },
   {
+    "id": "C12A-LT-INF-077",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-inferential-statistics",
+    "subtopic": "Hypothesis testing and the one-sample t-test",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : As the degrees of freedom increase, the t-distribution comes close to the standard normal distribution. Reason (R) : The t-distribution has thinner tails than the normal distribution.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true. R is false: the t-distribution has HEAVIER tails than the normal, which become lighter as d.f. grow. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2023-465-SET4-13",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-13",
+    "variantFamily": "INF-AR-20"
+  },
+  {
+    "id": "C12A-LT-INF-067",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-inferential-statistics",
+    "subtopic": "Hypothesis testing and the one-sample t-test",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : For a one-sample t-test with a sample of 15, the degrees of freedom are 14. Reason (R) : For a one-sample t-test, ν = n − 1.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] By R, ν = 15 − 1 = 14. R explains A. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2023-465-SET4-13",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-13",
+    "variantFamily": "INF-AR-04"
+  },
+  {
+    "id": "C12A-LT-INF-076",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-inferential-statistics",
+    "subtopic": "Hypothesis testing and the one-sample t-test",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : If |t| = 2.6 and the two-tailed table value at 5% is 2.145, H₀ is accepted. Reason (R) : H₀ is rejected when |t| is greater than the table value.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true; 2.6 > 2.145, so H₀ is rejected, not accepted. A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2023-465-SET4-13",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-13",
+    "variantFamily": "INF-AR-24"
+  },
+  {
+    "id": "C12A-LT-INF-093",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-inferential-statistics",
+    "subtopic": "Population, sample and sampling methods",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Drawing lots from slips bearing all the roll numbers is simple random sampling. Reason (R) : In systematic sampling, members are chosen at a fixed interval after a random start.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Both are true, but R describes a different method; it does not explain why drawing lots is simple random sampling. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2024-25-2",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2024-25-2",
+    "variantFamily": "INF-AR-09"
+  },
+  {
+    "id": "C12A-LT-INF-069",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-inferential-statistics",
+    "subtopic": "Central limit theorem and confidence intervals (conceptual)",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : By the central limit theorem, the mean of a large random sample is approximately normally distributed. Reason (R) : The central limit theorem holds only when the population itself is normal.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true. R is false: the theorem's power is that it holds whatever the shape of the population, for large n. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-15",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-15",
+    "variantFamily": "INF-AR-19"
+  },
+  {
+    "id": "C12A-LT-INF-080",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-inferential-statistics",
+    "subtopic": "Hypothesis testing and the one-sample t-test",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : If H₁ is μ ≠ 30 and a sample gives t = −2.5, with table value 2.145 (5%, two-tailed, 14 d.f.), H₀ is rejected. Reason (R) : In a two-tailed test, H₀ is rejected only when t is positive and exceeds the table value.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true: |t| = 2.5 > 2.145. R is false: in a two-tailed test the sign of t does not matter; H₀ is rejected when |t| exceeds the table value. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2023-465-SET4-13",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-13",
+    "variantFamily": "INF-AR-18"
+  },
+  {
+    "id": "C12A-LT-INF-075",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-inferential-statistics",
+    "subtopic": "Central limit theorem and confidence intervals (conceptual)",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : For the same sample, a 99% confidence interval for μ is wider than a 95% one. Reason (R) : A 99% interval and a 95% interval built from the same sample have the same centre.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Both are true. R is about the centre of the intervals; it does not explain why the 99% interval is wider (that needs a larger table value). Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-15",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-15",
+    "variantFamily": "INF-AR-05"
+  },
+  {
+    "id": "C12A-LT-INF-079",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-inferential-statistics",
+    "subtopic": "Parameter, statistic and statistical inference",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : μ denotes the population mean. Reason (R) : μ is a parameter, whereas \\(\\bar{x}\\) is a statistic.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] Both are true. R classifies μ as a parameter; it does not explain the choice of the symbol μ. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2023-24-3",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2023-24-3",
+    "variantFamily": "INF-AR-10"
+  },
+  {
+    "id": "C12A-LT-INF-078",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-inferential-statistics",
+    "subtopic": "Hypothesis testing and the one-sample t-test",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : If |t| = 1.2 and the two-tailed table value at 5% is 2.262, H₀ is not rejected at the 5% level. Reason (R) : H₀ is rejected only when |t| exceeds the table value.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] 1.2 < 2.262, so by R H₀ is not rejected. R explains A. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2023-465-SET4-13",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-13",
+    "variantFamily": "INF-AR-07"
+  },
+  {
+    "id": "C12A-LT-INF-086",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-inferential-statistics",
+    "subtopic": "Parameter, statistic and statistical inference",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Statistical inference draws conclusions about a population from a sample. Reason (R) : Statistical inference needs data from every member of the population.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true. R is false: inference uses a sample precisely so that the whole population need not be observed. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2023-24-3",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2023-24-3",
+    "variantFamily": "INF-AR-29"
+  },
+  {
+    "id": "C12A-LT-INF-081",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-inferential-statistics",
+    "subtopic": "Population, sample and sampling methods",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : Picking every 20th name from a list of 800 voters, after a random start, gives a sample of 40. Reason (R) : In systematic sampling the sampling interval is k = N/n.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] By R, n = N/k = 800/20 = 40. R explains A. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2024-25-2",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2024-25-2",
+    "variantFamily": "INF-AR-01"
+  },
+  {
     "id": "C12A-LT-INF-092",
     "classLevel": "12",
     "subject": "Maths",
@@ -2772,7 +2562,157 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "INF-AR-28"
   },
   {
-    "id": "C12A-LT-INF-093",
+    "id": "C12A-LT-INF-090",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-inferential-statistics",
+    "subtopic": "Hypothesis testing and the one-sample t-test",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : A test of 'has the mean time changed from 25 minutes?' uses H₁ : μ < 25. Reason (R) : 'Changed' allows a change in either direction, so the alternative hypothesis is μ ≠ 25.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true, so H₁ is μ ≠ 25 (two-tailed), not μ < 25. A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2023-465-SET4-13",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-13",
+    "variantFamily": "INF-AR-27"
+  },
+  {
+    "id": "C12A-LT-INF-065",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-inferential-statistics",
+    "subtopic": "Central limit theorem and confidence intervals (conceptual)",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : A 95% confidence interval for a mean always contains the true population mean. Reason (R) : About 95% of intervals built this way contain the true mean.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true, so about 5% of such intervals miss the true mean; it is not 'always'. A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-15",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-15",
+    "variantFamily": "INF-AR-25"
+  },
+  {
+    "id": "C12A-LT-INF-066",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-inferential-statistics",
+    "subtopic": "Parameter, statistic and statistical inference",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The mean marks of 40 students chosen at random from a district is a statistic. Reason (R) : A statistic is a value computed from a sample.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] The mean is computed from the 40 sampled students, which is what R calls a statistic. R explains A. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2023-24-3",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2023-24-3",
+    "variantFamily": "INF-AR-03"
+  },
+  {
+    "id": "C12A-LT-INF-070",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-inferential-statistics",
+    "subtopic": "Parameter, statistic and statistical inference",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Easy",
+    "bloomSkill": "Understanding",
+    "questionText": "Assertion (A) : The standard deviation of the heights of ALL the students of a school is a parameter. Reason (R) : A parameter is any value computed from a sample.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true. R is false: a parameter describes the whole population; a value computed from a sample is a statistic. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2023-24-3",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2023-24-3",
+    "variantFamily": "INF-AR-16"
+  },
+  {
+    "id": "C12A-LT-INF-085",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-inferential-statistics",
+    "subtopic": "Hypothesis testing and the one-sample t-test",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : For n = 25, sample mean 33, μ = 30 and s = 5 (divisor n − 1), t = 3. Reason (R) : The test statistic is t = (μ − \\(\\bar{x}\\))/(s·√n).",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "solutionSteps": [
+      "[1 mark] A is true: t = (33 − 30)/(5/√25) = 3/1 = 3. R is false: t = (\\(\\bar{x}\\) − μ)/(s/√n), with √n dividing s, not multiplying it. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2023-465-SET4-13",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-13",
+    "variantFamily": "INF-AR-14"
+  },
+  {
+    "id": "C12A-LT-INF-073",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-inferential-statistics",
@@ -2782,7 +2722,37 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : Drawing lots from slips bearing all the roll numbers is simple random sampling. Reason (R) : A census collects data from every member of the population.",
+    "questionText": "Assertion (A) : Choosing the 30 tallest students of a school gives an unbiased sample of the students' heights. Reason (R) : In an unbiased sample, no group of the population is favoured.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "solutionSteps": [
+      "[1 mark] R is true; picking only the tallest favours one group, so the sample is biased. A is false. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2024-25-2",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2024-25-2",
+    "variantFamily": "INF-AR-22"
+  },
+  {
+    "id": "C12A-LT-INF-089",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-inferential-statistics",
+    "subtopic": "Central limit theorem and confidence intervals (conceptual)",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : For the same confidence level, a larger sample generally gives a narrower confidence interval for the mean. Reason (R) : The width of a confidence interval also depends on the confidence level.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -2791,15 +2761,45 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both are true, but R is about a census; it does not explain A. Correct option: (B)."
+      "[1 mark] Both are true, but R names a different influence on the width; it does not explain the effect of sample size. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12A-SQP-2024-25-2",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2024-25-2",
-    "variantFamily": "INF-AR-09"
+    "shapedFrom": "C12A-SQP-2026-27-15",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-15",
+    "variantFamily": "INF-AR-08"
+  },
+  {
+    "id": "C12A-LT-INF-074",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-inferential-statistics",
+    "subtopic": "Hypothesis testing and the one-sample t-test",
+    "section": "A",
+    "marks": 1,
+    "format": "Assertion-Reasoning",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Assertion (A) : A test of 'has the mean changed from 50?' is two-tailed. Reason (R) : When H₁ is μ ≠ μ₀, departures in either direction count against H₀.",
+    "options": [
+      "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+      "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+      "Assertion (A) is true and Reason (R) is false.",
+      "Assertion (A) is false and Reason (R) is true."
+    ],
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "solutionSteps": [
+      "[1 mark] 'Changed' gives H₁ : μ ≠ 50, so by R both tails are used. R explains A. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2023-465-SET4-13",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-13",
+    "variantFamily": "INF-AR-06"
   },
   {
     "id": "C12A-LT-INF-094",
@@ -2812,7 +2812,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A rice mill packs bags labelled 25 kg. A random sample of 25 bags has a mean weight of 24.52 kg, with standard deviation s = 1 kg. Test at the 5% level whether the mean differs significantly from 25 kg. [Use: the table value of t for 24 d.f. at the 5% level of significance (two-tailed) is 2.064. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
+    "questionText": "A rice mill packs bags labelled 25 kg. A random sample of 25 bags has a mean weight of 24.52 kg, with standard deviation s = 1 kg. Test at the 5% level whether the mean differs significantly from 25 kg. [Use: the table value of t for 24 d.f. at the 5% level of significance (two-tailed) is 2.064. Here s is the sample standard deviation calculated with divisor n − 1.]",
     "answer": "t = −2.4; reject H₀: the mean differs significantly from 25 kg",
     "solutionSteps": [
       "[0.5 mark] H₀ : μ = 25, H₁ : μ ≠ 25 (two-tailed).",
@@ -2827,7 +2827,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2022-465-SET4-9",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2022-465-SET4-9",
-    "variantFamily": "INF-C-t-test-summary-two-tailed-convA"
+    "variantFamily": "INF-C-t-test-summary-convA"
   },
   {
     "id": "C12A-LT-INF-095",
@@ -2840,22 +2840,22 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A battery maker claims a mean life of 40 hours for its torch cells. A random sample of 25 cells gives a mean life of 41.4 hours, with standard deviation s = 2 hours. Test at the 5% level whether the mean has increased above 40 hours. [Use: the table value of t for 24 d.f. at the 5% level of significance (one-tailed) is 1.711. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
-    "answer": "t = 3.5; reject H₀: the mean has increased significantly above 40 hours",
+    "questionText": "A battery maker claims a mean life of 40 hours for its torch cells. A random sample of 25 cells gives a mean life of 41.4 hours, with standard deviation s = 2 hours. Is the claimed mean of 40 hours justified? Test at the 5% level. [Use: the table value of t for 24 d.f. at the 5% level of significance (two-tailed) is 2.064. Here s is the sample standard deviation calculated with divisor n − 1.]",
+    "answer": "t = 3.5; reject H₀: the mean differs significantly from 40 hours",
     "solutionSteps": [
-      "[0.5 mark] H₀ : μ = 40, H₁ : μ > 40 (one-tailed, right tail).",
+      "[0.5 mark] H₀ : μ = 40, H₁ : μ ≠ 40 (two-tailed).",
       "[0.5 mark] n = 25, \\(\\bar{x}\\) = 41.4, s = 2, d.f. = 24.",
       "[1 mark] t = (41.4 − 40)/(2/√25) = 1.4/0.4 = 3.5.",
-      "[0.5 mark] t = 3.5 > 1.711 (table value at 5%, one-tailed), so reject H₀.",
-      "[0.5 mark] Conclusion: the mean has increased significantly above 40 hours."
+      "[0.5 mark] |t| = 3.5 > 2.064 (table value at 5%, two-tailed), so reject H₀.",
+      "[0.5 mark] Conclusion: the mean differs significantly from 40 hours."
     ],
-    "finalAnswer": "t = 3.5; reject H₀: the mean has increased significantly above 40 hours",
+    "finalAnswer": "t = 3.5; reject H₀: the mean differs significantly from 40 hours",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-465-30",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2025-465-30",
-    "variantFamily": "INF-C-t-test-summary-one-tailed-convA"
+    "variantFamily": "INF-C-t-test-summary-convA"
   },
   {
     "id": "C12A-LT-INF-096",
@@ -2868,22 +2868,22 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A food-delivery app promises a mean delivery time of 40 minutes in a city. A random sample of 64 orders shows a mean time of 42.8 minutes, with standard deviation s = 8 minutes. Test at the 1% level whether the mean differs significantly from 40 minutes. [Use: the table value of t for 63 d.f. at the 1% level of significance (two-tailed) is 2.656. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
-    "answer": "t = 2.8; reject H₀: the mean differs significantly from 40 minutes",
+    "questionText": "A food-delivery app promises a mean delivery time of 40 minutes in a city. A random sample of 16 orders shows a mean time of 45.6 minutes, with standard deviation s = 8 minutes. Test at the 1% level whether the mean differs significantly from 40 minutes. [Use: the table value of t for 15 d.f. at the 1% level of significance (two-tailed) is 2.947. Here s is the sample standard deviation calculated with divisor n − 1.]",
+    "answer": "t = 2.8; do not reject H₀ (accept H₀): the mean does not differ significantly from 40 minutes",
     "solutionSteps": [
       "[0.5 mark] H₀ : μ = 40, H₁ : μ ≠ 40 (two-tailed).",
-      "[0.5 mark] n = 64, \\(\\bar{x}\\) = 42.8, s = 8, d.f. = 63.",
-      "[1 mark] t = (42.8 − 40)/(8/√64) = 2.8/1 = 2.8.",
-      "[0.5 mark] |t| = 2.8 > 2.656 (table value at 1%, two-tailed), so reject H₀.",
-      "[0.5 mark] Conclusion: the mean differs significantly from 40 minutes."
+      "[0.5 mark] n = 16, \\(\\bar{x}\\) = 45.6, s = 8, d.f. = 15.",
+      "[1 mark] t = (45.6 − 40)/(8/√16) = 5.6/2 = 2.8.",
+      "[0.5 mark] |t| = 2.8 < 2.947 (table value at 1%, two-tailed), so do not reject H₀ (accept H₀).",
+      "[0.5 mark] Conclusion: the mean does not differ significantly from 40 minutes."
     ],
-    "finalAnswer": "t = 2.8; reject H₀: the mean differs significantly from 40 minutes",
+    "finalAnswer": "t = 2.8; do not reject H₀ (accept H₀): the mean does not differ significantly from 40 minutes",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2022-465-SET4-9",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2022-465-SET4-9",
-    "variantFamily": "INF-C-t-test-summary-two-tailed-convA"
+    "variantFamily": "INF-C-t-test-summary-convA"
   },
   {
     "id": "C12A-LT-INF-097",
@@ -2896,22 +2896,22 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Easy",
     "bloomSkill": "Evaluating",
-    "questionText": "A juice company fills cartons with a stated mean of 200 mL. A random sample of 36 cartons gives a mean of 192 mL, with standard deviation s = 12 mL. Test at the 5% level whether the mean is less than 200 mL. [Use: the table value of t for 35 d.f. at the 5% level of significance (one-tailed) is 1.690. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
-    "answer": "t = −4; reject H₀: the mean is significantly less than 200 mL",
+    "questionText": "A juice company fills cartons with a stated mean of 200 mL. A random sample of 25 cartons gives a mean of 190.4 mL, with standard deviation s = 12 mL. Test at the 5% level whether the mean differs significantly from 200 mL. [Use: the table value of t for 24 d.f. at the 5% level of significance (two-tailed) is 2.064. Here s is the sample standard deviation calculated with divisor n − 1.]",
+    "answer": "t = −4; reject H₀: the mean differs significantly from 200 mL",
     "solutionSteps": [
-      "[0.5 mark] H₀ : μ = 200, H₁ : μ < 200 (one-tailed, left tail).",
-      "[0.5 mark] n = 36, \\(\\bar{x}\\) = 192, s = 12, d.f. = 35.",
-      "[1 mark] t = (192 − 200)/(12/√36) = −8/2 = −4.",
-      "[0.5 mark] t = −4 < −1.690 (table value at 5%, one-tailed), so reject H₀.",
-      "[0.5 mark] Conclusion: the mean is significantly less than 200 mL."
+      "[0.5 mark] H₀ : μ = 200, H₁ : μ ≠ 200 (two-tailed).",
+      "[0.5 mark] n = 25, \\(\\bar{x}\\) = 190.4, s = 12, d.f. = 24.",
+      "[1 mark] t = (190.4 − 200)/(12/√25) = −9.6/2.4 = −4.",
+      "[0.5 mark] |t| = 4 > 2.064 (table value at 5%, two-tailed), so reject H₀.",
+      "[0.5 mark] Conclusion: the mean differs significantly from 200 mL."
     ],
-    "finalAnswer": "t = −4; reject H₀: the mean is significantly less than 200 mL",
+    "finalAnswer": "t = −4; reject H₀: the mean differs significantly from 200 mL",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-465-30",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2025-465-30",
-    "variantFamily": "INF-C-t-test-summary-one-tailed-convA"
+    "variantFamily": "INF-C-t-test-summary-convA"
   },
   {
     "id": "C12A-LT-INF-098",
@@ -2924,13 +2924,13 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A cement plant aims for a mean bag weight of 50 kg. A random sample of 64 bags has a mean of 50.5 kg, with standard deviation s = 1 kg. Test at the 5% level whether the mean differs significantly from 50 kg. [Use: the table value of t for 63 d.f. at the 5% level of significance (two-tailed) is 1.998. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
+    "questionText": "A cement plant aims for a mean bag weight of 50 kg. A random sample of 16 bags has a mean of 51 kg, with standard deviation s = 1 kg. Test at the 5% level whether the mean differs significantly from 50 kg. [Use: the table value of t for 15 d.f. at the 5% level of significance (two-tailed) is 2.131. Here s is the sample standard deviation calculated with divisor n − 1.]",
     "answer": "t = 4; reject H₀: the mean differs significantly from 50 kg",
     "solutionSteps": [
       "[0.5 mark] H₀ : μ = 50, H₁ : μ ≠ 50 (two-tailed).",
-      "[0.5 mark] n = 64, \\(\\bar{x}\\) = 50.5, s = 1, d.f. = 63.",
-      "[1 mark] t = (50.5 − 50)/(1/√64) = 0.5/0.125 = 4.",
-      "[0.5 mark] |t| = 4 > 1.998 (table value at 5%, two-tailed), so reject H₀.",
+      "[0.5 mark] n = 16, \\(\\bar{x}\\) = 51, s = 1, d.f. = 15.",
+      "[1 mark] t = (51 − 50)/(1/√16) = 1/0.25 = 4.",
+      "[0.5 mark] |t| = 4 > 2.131 (table value at 5%, two-tailed), so reject H₀.",
       "[0.5 mark] Conclusion: the mean differs significantly from 50 kg."
     ],
     "finalAnswer": "t = 4; reject H₀: the mean differs significantly from 50 kg",
@@ -2939,7 +2939,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2022-465-SET4-9",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2022-465-SET4-9",
-    "variantFamily": "INF-C-t-test-summary-two-tailed-convA"
+    "variantFamily": "INF-C-t-test-summary-convA"
   },
   {
     "id": "C12A-LT-INF-099",
@@ -2952,22 +2952,22 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "The mean score of a district in a reading test used to be 60. After a library programme, a random sample of 16 students scores a mean of 64.5, with standard deviation s = 15 marks. Test at the 1% level whether the mean has increased above 60 marks. [Use: the table value of t for 15 d.f. at the 1% level of significance (one-tailed) is 2.602. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
-    "answer": "t = 1.2; do not reject H₀ (accept H₀): there is no significant evidence that the mean exceeds 60 marks",
+    "questionText": "The mean score of a district in a reading test used to be 60. After a library programme, a random sample of 16 students scores a mean of 64.5, with standard deviation s = 15 marks. Test at the 1% level whether the mean differs significantly from 60 marks. [Use: the table value of t for 15 d.f. at the 1% level of significance (two-tailed) is 2.947. Here s is the sample standard deviation calculated with divisor n − 1.]",
+    "answer": "t = 1.2; do not reject H₀ (accept H₀): the mean does not differ significantly from 60 marks",
     "solutionSteps": [
-      "[0.5 mark] H₀ : μ = 60, H₁ : μ > 60 (one-tailed, right tail).",
+      "[0.5 mark] H₀ : μ = 60, H₁ : μ ≠ 60 (two-tailed).",
       "[0.5 mark] n = 16, \\(\\bar{x}\\) = 64.5, s = 15, d.f. = 15.",
       "[1 mark] t = (64.5 − 60)/(15/√16) = 4.5/3.75 = 1.2.",
-      "[0.5 mark] t = 1.2 < 2.602 (table value at 1%, one-tailed), so do not reject H₀ (accept H₀).",
-      "[0.5 mark] Conclusion: there is no significant evidence that the mean exceeds 60 marks."
+      "[0.5 mark] |t| = 1.2 < 2.947 (table value at 1%, two-tailed), so do not reject H₀ (accept H₀).",
+      "[0.5 mark] Conclusion: the mean does not differ significantly from 60 marks."
     ],
-    "finalAnswer": "t = 1.2; do not reject H₀ (accept H₀): there is no significant evidence that the mean exceeds 60 marks",
+    "finalAnswer": "t = 1.2; do not reject H₀ (accept H₀): the mean does not differ significantly from 60 marks",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-465-30",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2025-465-30",
-    "variantFamily": "INF-C-t-test-summary-one-tailed-convA"
+    "variantFamily": "INF-C-t-test-summary-convA"
   },
   {
     "id": "C12A-LT-INF-100",
@@ -2980,22 +2980,22 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A bank says that the mean waiting time at its branch is 20 minutes. A random sample of 64 customers waited 21.05 minutes on average, with standard deviation s = 3 minutes. Is the claimed mean of 20 minutes justified? Test at the 5% level. [Use: the table value of t for 63 d.f. at the 5% level of significance (two-tailed) is 1.998. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
-    "answer": "t = 2.8; reject H₀: the mean differs significantly from 20 minutes",
+    "questionText": "A bank says that the mean waiting time at its branch is 20 minutes. A random sample of 25 customers waited 21.2 minutes on average, with standard deviation s = 3 minutes. Is the claimed mean of 20 minutes justified? Test at the 5% level. [Use: the table value of t for 24 d.f. at the 5% level of significance (two-tailed) is 2.064. Here s is the sample standard deviation calculated with divisor n − 1.]",
+    "answer": "t = 2; do not reject H₀ (accept H₀): the mean does not differ significantly from 20 minutes",
     "solutionSteps": [
       "[0.5 mark] H₀ : μ = 20, H₁ : μ ≠ 20 (two-tailed).",
-      "[0.5 mark] n = 64, \\(\\bar{x}\\) = 21.05, s = 3, d.f. = 63.",
-      "[1 mark] t = (21.05 − 20)/(3/√64) = 1.05/0.375 = 2.8.",
-      "[0.5 mark] |t| = 2.8 > 1.998 (table value at 5%, two-tailed), so reject H₀.",
-      "[0.5 mark] Conclusion: the mean differs significantly from 20 minutes."
+      "[0.5 mark] n = 25, \\(\\bar{x}\\) = 21.2, s = 3, d.f. = 24.",
+      "[1 mark] t = (21.2 − 20)/(3/√25) = 1.2/0.6 = 2.",
+      "[0.5 mark] |t| = 2 < 2.064 (table value at 5%, two-tailed), so do not reject H₀ (accept H₀).",
+      "[0.5 mark] Conclusion: the mean does not differ significantly from 20 minutes."
     ],
-    "finalAnswer": "t = 2.8; reject H₀: the mean differs significantly from 20 minutes",
+    "finalAnswer": "t = 2; do not reject H₀ (accept H₀): the mean does not differ significantly from 20 minutes",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2022-465-SET4-9",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2022-465-SET4-9",
-    "variantFamily": "INF-C-t-test-summary-two-tailed-convA"
+    "variantFamily": "INF-C-t-test-summary-convA"
   },
   {
     "id": "C12A-LT-INF-101",
@@ -3008,22 +3008,22 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A scooter maker claims a mean mileage of 45 km per litre. A random sample of 25 scooters gives a mean of 42.84 km per litre, with standard deviation s = 6 km per litre. Can we conclude, at the 5% level, that the mean has fallen below 45 km per litre? [Use: the table value of t for 24 d.f. at the 5% level of significance (one-tailed) is 1.711. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
-    "answer": "t = −1.8; reject H₀: the mean is significantly less than 45 km per litre",
+    "questionText": "A scooter maker claims a mean mileage of 45 km per litre. A random sample of 25 scooters gives a mean of 42.84 km per litre, with standard deviation s = 6 km per litre. Is the claimed mean of 45 km per litre justified? Test at the 5% level. [Use: the table value of t for 24 d.f. at the 5% level of significance (two-tailed) is 2.064. Here s is the sample standard deviation calculated with divisor n − 1.]",
+    "answer": "t = −1.8; do not reject H₀ (accept H₀): the mean does not differ significantly from 45 km per litre",
     "solutionSteps": [
-      "[0.5 mark] H₀ : μ = 45, H₁ : μ < 45 (one-tailed, left tail).",
+      "[0.5 mark] H₀ : μ = 45, H₁ : μ ≠ 45 (two-tailed).",
       "[0.5 mark] n = 25, \\(\\bar{x}\\) = 42.84, s = 6, d.f. = 24.",
       "[1 mark] t = (42.84 − 45)/(6/√25) = −2.16/1.2 = −1.8.",
-      "[0.5 mark] t = −1.8 < −1.711 (table value at 5%, one-tailed), so reject H₀.",
-      "[0.5 mark] Conclusion: the mean is significantly less than 45 km per litre."
+      "[0.5 mark] |t| = 1.8 < 2.064 (table value at 5%, two-tailed), so do not reject H₀ (accept H₀).",
+      "[0.5 mark] Conclusion: the mean does not differ significantly from 45 km per litre."
     ],
-    "finalAnswer": "t = −1.8; reject H₀: the mean is significantly less than 45 km per litre",
+    "finalAnswer": "t = −1.8; do not reject H₀ (accept H₀): the mean does not differ significantly from 45 km per litre",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-465-30",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2025-465-30",
-    "variantFamily": "INF-C-t-test-summary-one-tailed-convA"
+    "variantFamily": "INF-C-t-test-summary-convA"
   },
   {
     "id": "C12A-LT-INF-102",
@@ -3036,7 +3036,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A hospital's mean stay after a routine surgery has been 7 days. After a new care plan, a random sample of 16 patients stays 8.2 days on average, with standard deviation s = 2 days. Test at the 1% level whether the mean differs significantly from 7 days. [Use: the table value of t for 15 d.f. at the 1% level of significance (two-tailed) is 2.947. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
+    "questionText": "A hospital's mean stay after a routine surgery has been 7 days. After a new care plan, a random sample of 16 patients stays 8.2 days on average, with standard deviation s = 2 days. Test at the 1% level whether the mean differs significantly from 7 days. [Use: the table value of t for 15 d.f. at the 1% level of significance (two-tailed) is 2.947. Here s is the sample standard deviation calculated with divisor n − 1.]",
     "answer": "t = 2.4; do not reject H₀ (accept H₀): the mean does not differ significantly from 7 days",
     "solutionSteps": [
       "[0.5 mark] H₀ : μ = 7, H₁ : μ ≠ 7 (two-tailed).",
@@ -3051,7 +3051,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2022-465-SET4-9",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2022-465-SET4-9",
-    "variantFamily": "INF-C-t-test-summary-two-tailed-convA"
+    "variantFamily": "INF-C-t-test-summary-convA"
   },
   {
     "id": "C12A-LT-INF-103",
@@ -3064,22 +3064,22 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Easy",
     "bloomSkill": "Evaluating",
-    "questionText": "A tea estate's mean daily plucking per worker has been 25 kg. A random sample of 49 workers, after a training camp, plucks 26.6 kg on average, with standard deviation s = 4 kg. Can we conclude, at the 5% level, that the mean is more than 25 kg? [Use: the table value of t for 48 d.f. at the 5% level of significance (one-tailed) is 1.677. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
-    "answer": "t = 2.8; reject H₀: the mean has increased significantly above 25 kg",
+    "questionText": "A tea estate's mean daily plucking per worker has been 25 kg. A random sample of 16 workers, after a training camp, plucks 27.8 kg on average, with standard deviation s = 4 kg. Test at the 5% level whether the mean differs significantly from 25 kg. [Use: the table value of t for 15 d.f. at the 5% level of significance (two-tailed) is 2.131. Here s is the sample standard deviation calculated with divisor n − 1.]",
+    "answer": "t = 2.8; reject H₀: the mean differs significantly from 25 kg",
     "solutionSteps": [
-      "[0.5 mark] H₀ : μ = 25, H₁ : μ > 25 (one-tailed, right tail).",
-      "[0.5 mark] n = 49, \\(\\bar{x}\\) = 26.6, s = 4, d.f. = 48.",
-      "[1 mark] t = (26.6 − 25)/(4/√49) = 1.6/0.5714 = 2.8.",
-      "[0.5 mark] t = 2.8 > 1.677 (table value at 5%, one-tailed), so reject H₀.",
-      "[0.5 mark] Conclusion: the mean has increased significantly above 25 kg."
+      "[0.5 mark] H₀ : μ = 25, H₁ : μ ≠ 25 (two-tailed).",
+      "[0.5 mark] n = 16, \\(\\bar{x}\\) = 27.8, s = 4, d.f. = 15.",
+      "[1 mark] t = (27.8 − 25)/(4/√16) = 2.8/1 = 2.8.",
+      "[0.5 mark] |t| = 2.8 > 2.131 (table value at 5%, two-tailed), so reject H₀.",
+      "[0.5 mark] Conclusion: the mean differs significantly from 25 kg."
     ],
-    "finalAnswer": "t = 2.8; reject H₀: the mean has increased significantly above 25 kg",
+    "finalAnswer": "t = 2.8; reject H₀: the mean differs significantly from 25 kg",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-465-30",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2025-465-30",
-    "variantFamily": "INF-C-t-test-summary-one-tailed-convA"
+    "variantFamily": "INF-C-t-test-summary-convA"
   },
   {
     "id": "C12A-LT-INF-104",
@@ -3092,7 +3092,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A school's mean daily attendance per class has been 45. After a mid-day meal scheme, a random sample of 16 classes shows a mean of 44.2, with standard deviation s = 4 students. Is the claimed mean of 45 students justified? Test at the 5% level. [Use: the table value of t for 15 d.f. at the 5% level of significance (two-tailed) is 2.131. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
+    "questionText": "A school's mean daily attendance per class has been 45. After a mid-day meal scheme, a random sample of 16 classes shows a mean of 44.2, with standard deviation s = 4 students. Test at the 5% level whether the mean differs significantly from 45 students. [Use: the table value of t for 15 d.f. at the 5% level of significance (two-tailed) is 2.131. Here s is the sample standard deviation calculated with divisor n − 1.]",
     "answer": "t = −0.8; do not reject H₀ (accept H₀): the mean does not differ significantly from 45 students",
     "solutionSteps": [
       "[0.5 mark] H₀ : μ = 45, H₁ : μ ≠ 45 (two-tailed).",
@@ -3107,7 +3107,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2022-465-SET4-9",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2022-465-SET4-9",
-    "variantFamily": "INF-C-t-test-summary-two-tailed-convA"
+    "variantFamily": "INF-C-t-test-summary-convA"
   },
   {
     "id": "C12A-LT-INF-105",
@@ -3120,22 +3120,22 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A wire maker states a mean breaking strength of 400 newtons. A random sample of 64 pieces of wire has a mean strength of 397.5 newtons, with standard deviation s = 20 newtons. Test at the 1% level whether the mean is less than 400 newtons. [Use: the table value of t for 63 d.f. at the 1% level of significance (one-tailed) is 2.387. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
-    "answer": "t = −1; do not reject H₀ (accept H₀): there is no significant evidence that the mean is below 400 newtons",
+    "questionText": "A wire maker states a mean breaking strength of 400 newtons. A random sample of 25 pieces of wire has a mean strength of 396 newtons, with standard deviation s = 20 newtons. Is the claimed mean of 400 newtons justified? Test at the 1% level. [Use: the table value of t for 24 d.f. at the 1% level of significance (two-tailed) is 2.797. Here s is the sample standard deviation calculated with divisor n − 1.]",
+    "answer": "t = −1; do not reject H₀ (accept H₀): the mean does not differ significantly from 400 newtons",
     "solutionSteps": [
-      "[0.5 mark] H₀ : μ = 400, H₁ : μ < 400 (one-tailed, left tail).",
-      "[0.5 mark] n = 64, \\(\\bar{x}\\) = 397.5, s = 20, d.f. = 63.",
-      "[1 mark] t = (397.5 − 400)/(20/√64) = −2.5/2.5 = −1.",
-      "[0.5 mark] t = −1 > −2.387 (table value at 1%, one-tailed), so do not reject H₀ (accept H₀).",
-      "[0.5 mark] Conclusion: there is no significant evidence that the mean is below 400 newtons."
+      "[0.5 mark] H₀ : μ = 400, H₁ : μ ≠ 400 (two-tailed).",
+      "[0.5 mark] n = 25, \\(\\bar{x}\\) = 396, s = 20, d.f. = 24.",
+      "[1 mark] t = (396 − 400)/(20/√25) = −4/4 = −1.",
+      "[0.5 mark] |t| = 1 < 2.797 (table value at 1%, two-tailed), so do not reject H₀ (accept H₀).",
+      "[0.5 mark] Conclusion: the mean does not differ significantly from 400 newtons."
     ],
-    "finalAnswer": "t = −1; do not reject H₀ (accept H₀): there is no significant evidence that the mean is below 400 newtons",
+    "finalAnswer": "t = −1; do not reject H₀ (accept H₀): the mean does not differ significantly from 400 newtons",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-465-30",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2025-465-30",
-    "variantFamily": "INF-C-t-test-summary-one-tailed-convA"
+    "variantFamily": "INF-C-t-test-summary-convA"
   },
   {
     "id": "C12A-LT-INF-106",
@@ -3148,7 +3148,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A call centre's mean call length is said to be 8 minutes. A random sample of 25 calls has a mean length of 9.04 minutes, with standard deviation s = 2 minutes. Is the claimed mean of 8 minutes justified? Test at the 5% level. [Use: the table value of t for 24 d.f. at the 5% level of significance (two-tailed) is 2.064. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
+    "questionText": "A call centre's mean call length is said to be 8 minutes. A random sample of 25 calls has a mean length of 9.04 minutes, with standard deviation s = 2 minutes. Test at the 5% level whether the mean differs significantly from 8 minutes. [Use: the table value of t for 24 d.f. at the 5% level of significance (two-tailed) is 2.064. Here s is the sample standard deviation calculated with divisor n − 1.]",
     "answer": "t = 2.6; reject H₀: the mean differs significantly from 8 minutes",
     "solutionSteps": [
       "[0.5 mark] H₀ : μ = 8, H₁ : μ ≠ 8 (two-tailed).",
@@ -3163,7 +3163,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2022-465-SET4-9",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2022-465-SET4-9",
-    "variantFamily": "INF-C-t-test-summary-two-tailed-convA"
+    "variantFamily": "INF-C-t-test-summary-convA"
   },
   {
     "id": "C12A-LT-INF-107",
@@ -3176,22 +3176,22 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A biscuit packet is labelled 100 g. A random sample of 16 packets weighs 103.6 g on average, with standard deviation s = 6 g. Test at the 5% level whether the mean has increased above 100 g. [Use: the table value of t for 15 d.f. at the 5% level of significance (one-tailed) is 1.753. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
-    "answer": "t = 2.4; reject H₀: the mean has increased significantly above 100 g",
+    "questionText": "A biscuit packet is labelled 100 g. A random sample of 16 packets weighs 103.6 g on average, with standard deviation s = 6 g. Test at the 5% level whether the mean differs significantly from 100 g. [Use: the table value of t for 15 d.f. at the 5% level of significance (two-tailed) is 2.131. Here s is the sample standard deviation calculated with divisor n − 1.]",
+    "answer": "t = 2.4; reject H₀: the mean differs significantly from 100 g",
     "solutionSteps": [
-      "[0.5 mark] H₀ : μ = 100, H₁ : μ > 100 (one-tailed, right tail).",
+      "[0.5 mark] H₀ : μ = 100, H₁ : μ ≠ 100 (two-tailed).",
       "[0.5 mark] n = 16, \\(\\bar{x}\\) = 103.6, s = 6, d.f. = 15.",
       "[1 mark] t = (103.6 − 100)/(6/√16) = 3.6/1.5 = 2.4.",
-      "[0.5 mark] t = 2.4 > 1.753 (table value at 5%, one-tailed), so reject H₀.",
-      "[0.5 mark] Conclusion: the mean has increased significantly above 100 g."
+      "[0.5 mark] |t| = 2.4 > 2.131 (table value at 5%, two-tailed), so reject H₀.",
+      "[0.5 mark] Conclusion: the mean differs significantly from 100 g."
     ],
-    "finalAnswer": "t = 2.4; reject H₀: the mean has increased significantly above 100 g",
+    "finalAnswer": "t = 2.4; reject H₀: the mean differs significantly from 100 g",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-465-30",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2025-465-30",
-    "variantFamily": "INF-C-t-test-summary-one-tailed-convA"
+    "variantFamily": "INF-C-t-test-summary-convA"
   },
   {
     "id": "C12A-LT-INF-108",
@@ -3204,22 +3204,22 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A rice mill packs bags labelled 50 kg. A random sample of 25 bags has a mean weight of 49.52 kg, with standard deviation s = 1 kg. Test at the 1% level whether the mean differs significantly from 50 kg. [Use: the table value of t for 24 d.f. at the 1% level of significance (two-tailed) is 2.797. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
-    "answer": "t = −2.4; do not reject H₀ (accept H₀): the mean does not differ significantly from 50 kg",
+    "questionText": "A rice mill packs bags labelled 50 kg. A random sample of 25 bags has a mean weight of 49.3 kg, with standard deviation s = 1.5 kg. Test at the 1% level whether the mean differs significantly from 50 kg. [Use: the table value of t for 24 d.f. at the 1% level of significance (two-tailed) is 2.797. Here s is the sample standard deviation calculated with divisor n − 1.]",
+    "answer": "t = −2.33; do not reject H₀ (accept H₀): the mean does not differ significantly from 50 kg",
     "solutionSteps": [
       "[0.5 mark] H₀ : μ = 50, H₁ : μ ≠ 50 (two-tailed).",
-      "[0.5 mark] n = 25, \\(\\bar{x}\\) = 49.52, s = 1, d.f. = 24.",
-      "[1 mark] t = (49.52 − 50)/(1/√25) = −0.48/0.2 = −2.4.",
-      "[0.5 mark] |t| = 2.4 < 2.797 (table value at 1%, two-tailed), so do not reject H₀ (accept H₀).",
+      "[0.5 mark] n = 25, \\(\\bar{x}\\) = 49.3, s = 1.5, d.f. = 24.",
+      "[1 mark] t = (49.3 − 50)/(1.5/√25) = −0.7/0.3 = −2.33 (approx.).",
+      "[0.5 mark] |t| = 2.33 < 2.797 (table value at 1%, two-tailed), so do not reject H₀ (accept H₀).",
       "[0.5 mark] Conclusion: the mean does not differ significantly from 50 kg."
     ],
-    "finalAnswer": "t = −2.4; do not reject H₀ (accept H₀): the mean does not differ significantly from 50 kg",
+    "finalAnswer": "t = −2.33; do not reject H₀ (accept H₀): the mean does not differ significantly from 50 kg",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2022-465-SET4-9",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2022-465-SET4-9",
-    "variantFamily": "INF-C-t-test-summary-two-tailed-convA"
+    "variantFamily": "INF-C-t-test-summary-convA"
   },
   {
     "id": "C12A-LT-INF-109",
@@ -3232,22 +3232,22 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Easy",
     "bloomSkill": "Evaluating",
-    "questionText": "A battery maker claims a mean life of 40 hours for its torch cells. A random sample of 36 cells gives a mean life of 38 hours, with standard deviation s = 3 hours. Can we conclude, at the 5% level, that the mean has fallen below 40 hours? [Use: the table value of t for 35 d.f. at the 5% level of significance (one-tailed) is 1.690. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
-    "answer": "t = −4; reject H₀: the mean is significantly less than 40 hours",
+    "questionText": "A battery maker claims a mean life of 40 hours for its torch cells. A random sample of 16 cells gives a mean life of 38.2 hours, with standard deviation s = 3 hours. Test at the 5% level whether the mean differs significantly from 40 hours. [Use: the table value of t for 15 d.f. at the 5% level of significance (two-tailed) is 2.131. Here s is the sample standard deviation calculated with divisor n − 1.]",
+    "answer": "t = −2.4; reject H₀: the mean differs significantly from 40 hours",
     "solutionSteps": [
-      "[0.5 mark] H₀ : μ = 40, H₁ : μ < 40 (one-tailed, left tail).",
-      "[0.5 mark] n = 36, \\(\\bar{x}\\) = 38, s = 3, d.f. = 35.",
-      "[1 mark] t = (38 − 40)/(3/√36) = −2/0.5 = −4.",
-      "[0.5 mark] t = −4 < −1.690 (table value at 5%, one-tailed), so reject H₀.",
-      "[0.5 mark] Conclusion: the mean is significantly less than 40 hours."
+      "[0.5 mark] H₀ : μ = 40, H₁ : μ ≠ 40 (two-tailed).",
+      "[0.5 mark] n = 16, \\(\\bar{x}\\) = 38.2, s = 3, d.f. = 15.",
+      "[1 mark] t = (38.2 − 40)/(3/√16) = −1.8/0.75 = −2.4.",
+      "[0.5 mark] |t| = 2.4 > 2.131 (table value at 5%, two-tailed), so reject H₀.",
+      "[0.5 mark] Conclusion: the mean differs significantly from 40 hours."
     ],
-    "finalAnswer": "t = −4; reject H₀: the mean is significantly less than 40 hours",
+    "finalAnswer": "t = −2.4; reject H₀: the mean differs significantly from 40 hours",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-465-30",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2025-465-30",
-    "variantFamily": "INF-C-t-test-summary-one-tailed-convA"
+    "variantFamily": "INF-C-t-test-summary-convA"
   },
   {
     "id": "C12A-LT-INF-110",
@@ -3260,7 +3260,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A food-delivery app promises a mean delivery time of 30 minutes in a city. A random sample of 16 orders shows a mean time of 33.25 minutes, with standard deviation s = 5 minutes. Is the claimed mean of 30 minutes justified? Test at the 5% level. [Use: the table value of t for 15 d.f. at the 5% level of significance (two-tailed) is 2.131. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
+    "questionText": "A food-delivery app promises a mean delivery time of 30 minutes in a city. A random sample of 16 orders shows a mean time of 33.25 minutes, with standard deviation s = 5 minutes. Test at the 5% level whether the mean differs significantly from 30 minutes. [Use: the table value of t for 15 d.f. at the 5% level of significance (two-tailed) is 2.131. Here s is the sample standard deviation calculated with divisor n − 1.]",
     "answer": "t = 2.6; reject H₀: the mean differs significantly from 30 minutes",
     "solutionSteps": [
       "[0.5 mark] H₀ : μ = 30, H₁ : μ ≠ 30 (two-tailed).",
@@ -3275,7 +3275,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2022-465-SET4-9",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2022-465-SET4-9",
-    "variantFamily": "INF-C-t-test-summary-two-tailed-convA"
+    "variantFamily": "INF-C-t-test-summary-convA"
   },
   {
     "id": "C12A-LT-INF-111",
@@ -3288,22 +3288,22 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A juice company fills cartons with a stated mean of 200 mL. A random sample of 25 cartons gives a mean of 202.56 mL, with standard deviation s = 8 mL. Test at the 1% level whether the mean has increased above 200 mL. [Use: the table value of t for 24 d.f. at the 1% level of significance (one-tailed) is 2.492. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
-    "answer": "t = 1.6; do not reject H₀ (accept H₀): there is no significant evidence that the mean exceeds 200 mL",
+    "questionText": "A juice company fills cartons with a stated mean of 200 mL. A random sample of 25 cartons gives a mean of 202.56 mL, with standard deviation s = 8 mL. Test at the 1% level whether the mean differs significantly from 200 mL. [Use: the table value of t for 24 d.f. at the 1% level of significance (two-tailed) is 2.797. Here s is the sample standard deviation calculated with divisor n − 1.]",
+    "answer": "t = 1.6; do not reject H₀ (accept H₀): the mean does not differ significantly from 200 mL",
     "solutionSteps": [
-      "[0.5 mark] H₀ : μ = 200, H₁ : μ > 200 (one-tailed, right tail).",
+      "[0.5 mark] H₀ : μ = 200, H₁ : μ ≠ 200 (two-tailed).",
       "[0.5 mark] n = 25, \\(\\bar{x}\\) = 202.56, s = 8, d.f. = 24.",
       "[1 mark] t = (202.56 − 200)/(8/√25) = 2.56/1.6 = 1.6.",
-      "[0.5 mark] t = 1.6 < 2.492 (table value at 1%, one-tailed), so do not reject H₀ (accept H₀).",
-      "[0.5 mark] Conclusion: there is no significant evidence that the mean exceeds 200 mL."
+      "[0.5 mark] |t| = 1.6 < 2.797 (table value at 1%, two-tailed), so do not reject H₀ (accept H₀).",
+      "[0.5 mark] Conclusion: the mean does not differ significantly from 200 mL."
     ],
-    "finalAnswer": "t = 1.6; do not reject H₀ (accept H₀): there is no significant evidence that the mean exceeds 200 mL",
+    "finalAnswer": "t = 1.6; do not reject H₀ (accept H₀): the mean does not differ significantly from 200 mL",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-465-30",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2025-465-30",
-    "variantFamily": "INF-C-t-test-summary-one-tailed-convA"
+    "variantFamily": "INF-C-t-test-summary-convA"
   },
   {
     "id": "C12A-LT-INF-112",
@@ -3316,22 +3316,22 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A cement plant aims for a mean bag weight of 50 kg. A random sample of 10 bags has a mean of 52 kg, with standard deviation s = 2 kg. Is the claimed mean of 50 kg justified? Test at the 5% level. [Use: the table value of t for 9 d.f. at the 5% level of significance (two-tailed) is 2.262. Here s is the standard deviation of the sample calculated with divisor n, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n - 1}}\\).]",
-    "answer": "t = 3; reject H₀: the mean differs significantly from 50 kg",
+    "questionText": "A cement plant aims for a mean bag weight of 50 kg. A random sample of 10 bags has a mean of 51.2 kg, with standard deviation s = 1.8 kg. Test at the 5% level whether the mean differs significantly from 50 kg. [Use: the table value of t for 9 d.f. at the 5% level of significance (two-tailed) is 2.262. Here s is the standard deviation of the sample calculated with divisor n.]",
+    "answer": "t = 2; do not reject H₀ (accept H₀): the mean does not differ significantly from 50 kg",
     "solutionSteps": [
       "[0.5 mark] H₀ : μ = 50, H₁ : μ ≠ 50 (two-tailed).",
-      "[0.5 mark] n = 10, \\(\\bar{x}\\) = 52, s = 2, d.f. = 9.",
-      "[1 mark] t = (52 − 50)/(2/√9) = 2/0.6667 = 3.",
-      "[0.5 mark] |t| = 3 > 2.262 (table value at 5%, two-tailed), so reject H₀.",
-      "[0.5 mark] Conclusion: the mean differs significantly from 50 kg."
+      "[0.5 mark] n = 10, \\(\\bar{x}\\) = 51.2, s = 1.8, d.f. = 9.",
+      "[1 mark] t = (51.2 − 50)/(1.8/√9) = 1.2/0.6 = 2.",
+      "[0.5 mark] |t| = 2 < 2.262 (table value at 5%, two-tailed), so do not reject H₀ (accept H₀).",
+      "[0.5 mark] Conclusion: the mean does not differ significantly from 50 kg."
     ],
-    "finalAnswer": "t = 3; reject H₀: the mean differs significantly from 50 kg",
+    "finalAnswer": "t = 2; do not reject H₀ (accept H₀): the mean does not differ significantly from 50 kg",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2026-27-31",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-31",
-    "variantFamily": "INF-C-t-test-summary-two-tailed-convB"
+    "variantFamily": "INF-C-t-test-summary-convB"
   },
   {
     "id": "C12A-LT-INF-113",
@@ -3344,22 +3344,22 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "The mean score of a district in a reading test used to be 60. After a library programme, a random sample of 65 students scores a mean of 62.1, with standard deviation s = 12 marks. Test at the 1% level whether the mean has increased above 60 marks. [Use: the table value of t for 64 d.f. at the 1% level of significance (one-tailed) is 2.386. Here s is the standard deviation of the sample calculated with divisor n, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n - 1}}\\).]",
-    "answer": "t = 1.4; do not reject H₀ (accept H₀): there is no significant evidence that the mean exceeds 60 marks",
+    "questionText": "The mean score of a district in a reading test used to be 60. After a library programme, a random sample of 26 students scores a mean of 63.36, with standard deviation s = 12 marks. Test at the 1% level whether the mean differs significantly from 60 marks. [Use: the table value of t for 25 d.f. at the 1% level of significance (two-tailed) is 2.787. Here s is the standard deviation of the sample calculated with divisor n.]",
+    "answer": "t = 1.4; do not reject H₀ (accept H₀): the mean does not differ significantly from 60 marks",
     "solutionSteps": [
-      "[0.5 mark] H₀ : μ = 60, H₁ : μ > 60 (one-tailed, right tail).",
-      "[0.5 mark] n = 65, \\(\\bar{x}\\) = 62.1, s = 12, d.f. = 64.",
-      "[1 mark] t = (62.1 − 60)/(12/√64) = 2.1/1.5 = 1.4.",
-      "[0.5 mark] t = 1.4 < 2.386 (table value at 1%, one-tailed), so do not reject H₀ (accept H₀).",
-      "[0.5 mark] Conclusion: there is no significant evidence that the mean exceeds 60 marks."
+      "[0.5 mark] H₀ : μ = 60, H₁ : μ ≠ 60 (two-tailed).",
+      "[0.5 mark] n = 26, \\(\\bar{x}\\) = 63.36, s = 12, d.f. = 25.",
+      "[1 mark] t = (63.36 − 60)/(12/√25) = 3.36/2.4 = 1.4.",
+      "[0.5 mark] |t| = 1.4 < 2.787 (table value at 1%, two-tailed), so do not reject H₀ (accept H₀).",
+      "[0.5 mark] Conclusion: the mean does not differ significantly from 60 marks."
     ],
-    "finalAnswer": "t = 1.4; do not reject H₀ (accept H₀): there is no significant evidence that the mean exceeds 60 marks",
+    "finalAnswer": "t = 1.4; do not reject H₀ (accept H₀): the mean does not differ significantly from 60 marks",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-29",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-29",
-    "variantFamily": "INF-C-t-test-summary-one-tailed-convB"
+    "variantFamily": "INF-C-t-test-summary-convB"
   },
   {
     "id": "C12A-LT-INF-114",
@@ -3370,24 +3370,24 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A bank says that the mean waiting time at its branch is 20 minutes. A random sample of 37 customers waited 18.5 minutes on average, with standard deviation s = 5 minutes. Test at the 5% level whether the mean is less than 20 minutes. [Use: the table value of t for 36 d.f. at the 5% level of significance (one-tailed) is 1.688. Here s is the standard deviation of the sample calculated with divisor n, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n - 1}}\\).]",
-    "answer": "t = −1.8; reject H₀: the mean is significantly less than 20 minutes",
+    "questionText": "A bank says that the mean waiting time at its branch is 20 minutes. A random sample of 26 customers waited 18.2 minutes on average, with standard deviation s = 5 minutes. Test at the 5% level whether the mean differs significantly from 20 minutes. [Use: the table value of t for 25 d.f. at the 5% level of significance (two-tailed) is 2.060. Here s is the standard deviation of the sample calculated with divisor n.]",
+    "answer": "t = −1.8; do not reject H₀ (accept H₀): the mean does not differ significantly from 20 minutes",
     "solutionSteps": [
-      "[0.5 mark] H₀ : μ = 20, H₁ : μ < 20 (one-tailed, left tail).",
-      "[0.5 mark] n = 37, \\(\\bar{x}\\) = 18.5, s = 5, d.f. = 36.",
-      "[1 mark] t = (18.5 − 20)/(5/√36) = −1.5/0.8333 = −1.8.",
-      "[0.5 mark] t = −1.8 < −1.688 (table value at 5%, one-tailed), so reject H₀.",
-      "[0.5 mark] Conclusion: the mean is significantly less than 20 minutes."
+      "[0.5 mark] H₀ : μ = 20, H₁ : μ ≠ 20 (two-tailed).",
+      "[0.5 mark] n = 26, \\(\\bar{x}\\) = 18.2, s = 5, d.f. = 25.",
+      "[1 mark] t = (18.2 − 20)/(5/√25) = −1.8/1 = −1.8.",
+      "[0.5 mark] |t| = 1.8 < 2.060 (table value at 5%, two-tailed), so do not reject H₀ (accept H₀).",
+      "[0.5 mark] Conclusion: the mean does not differ significantly from 20 minutes."
     ],
-    "finalAnswer": "t = −1.8; reject H₀: the mean is significantly less than 20 minutes",
+    "finalAnswer": "t = −1.8; do not reject H₀ (accept H₀): the mean does not differ significantly from 20 minutes",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-29",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-29",
-    "variantFamily": "INF-C-t-test-summary-one-tailed-convB"
+    "variantFamily": "INF-C-t-test-summary-convB"
   },
   {
     "id": "C12A-LT-INF-115",
@@ -3400,13 +3400,13 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A scooter maker claims a mean mileage of 45 km per litre. A random sample of 37 scooters gives a mean of 43.6 km per litre, with standard deviation s = 6 km per litre. Test at the 1% level whether the mean differs significantly from 45 km per litre. [Use: the table value of t for 36 d.f. at the 1% level of significance (two-tailed) is 2.719. Here s is the standard deviation of the sample calculated with divisor n, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n - 1}}\\).]",
+    "questionText": "A scooter maker claims a mean mileage of 45 km per litre. A random sample of 17 scooters gives a mean of 42.9 km per litre, with standard deviation s = 6 km per litre. Is the claimed mean of 45 km per litre justified? Test at the 1% level. [Use: the table value of t for 16 d.f. at the 1% level of significance (two-tailed) is 2.921. Here s is the standard deviation of the sample calculated with divisor n.]",
     "answer": "t = −1.4; do not reject H₀ (accept H₀): the mean does not differ significantly from 45 km per litre",
     "solutionSteps": [
       "[0.5 mark] H₀ : μ = 45, H₁ : μ ≠ 45 (two-tailed).",
-      "[0.5 mark] n = 37, \\(\\bar{x}\\) = 43.6, s = 6, d.f. = 36.",
-      "[1 mark] t = (43.6 − 45)/(6/√36) = −1.4/1 = −1.4.",
-      "[0.5 mark] |t| = 1.4 < 2.719 (table value at 1%, two-tailed), so do not reject H₀ (accept H₀).",
+      "[0.5 mark] n = 17, \\(\\bar{x}\\) = 42.9, s = 6, d.f. = 16.",
+      "[1 mark] t = (42.9 − 45)/(6/√16) = −2.1/1.5 = −1.4.",
+      "[0.5 mark] |t| = 1.4 < 2.921 (table value at 1%, two-tailed), so do not reject H₀ (accept H₀).",
       "[0.5 mark] Conclusion: the mean does not differ significantly from 45 km per litre."
     ],
     "finalAnswer": "t = −1.4; do not reject H₀ (accept H₀): the mean does not differ significantly from 45 km per litre",
@@ -3415,7 +3415,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2026-27-31",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-31",
-    "variantFamily": "INF-C-t-test-summary-two-tailed-convB"
+    "variantFamily": "INF-C-t-test-summary-convB"
   },
   {
     "id": "C12A-LT-INF-116",
@@ -3428,22 +3428,22 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A hospital's mean stay after a routine surgery has been 5 days. After a new care plan, a random sample of 26 patients stays 5.56 days on average, with standard deviation s = 2 days. Test at the 5% level whether the mean has increased above 5 days. [Use: the table value of t for 25 d.f. at the 5% level of significance (one-tailed) is 1.708. Here s is the standard deviation of the sample calculated with divisor n, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n - 1}}\\).]",
-    "answer": "t = 1.4; do not reject H₀ (accept H₀): there is no significant evidence that the mean exceeds 5 days",
+    "questionText": "A hospital's mean stay after a routine surgery has been 5 days. After a new care plan, a random sample of 26 patients stays 5.56 days on average, with standard deviation s = 2 days. Test at the 5% level whether the mean differs significantly from 5 days. [Use: the table value of t for 25 d.f. at the 5% level of significance (two-tailed) is 2.060. Here s is the standard deviation of the sample calculated with divisor n.]",
+    "answer": "t = 1.4; do not reject H₀ (accept H₀): the mean does not differ significantly from 5 days",
     "solutionSteps": [
-      "[0.5 mark] H₀ : μ = 5, H₁ : μ > 5 (one-tailed, right tail).",
+      "[0.5 mark] H₀ : μ = 5, H₁ : μ ≠ 5 (two-tailed).",
       "[0.5 mark] n = 26, \\(\\bar{x}\\) = 5.56, s = 2, d.f. = 25.",
       "[1 mark] t = (5.56 − 5)/(2/√25) = 0.56/0.4 = 1.4.",
-      "[0.5 mark] t = 1.4 < 1.708 (table value at 5%, one-tailed), so do not reject H₀ (accept H₀).",
-      "[0.5 mark] Conclusion: there is no significant evidence that the mean exceeds 5 days."
+      "[0.5 mark] |t| = 1.4 < 2.060 (table value at 5%, two-tailed), so do not reject H₀ (accept H₀).",
+      "[0.5 mark] Conclusion: the mean does not differ significantly from 5 days."
     ],
-    "finalAnswer": "t = 1.4; do not reject H₀ (accept H₀): there is no significant evidence that the mean exceeds 5 days",
+    "finalAnswer": "t = 1.4; do not reject H₀ (accept H₀): the mean does not differ significantly from 5 days",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-29",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-29",
-    "variantFamily": "INF-C-t-test-summary-one-tailed-convB"
+    "variantFamily": "INF-C-t-test-summary-convB"
   },
   {
     "id": "C12A-LT-INF-117",
@@ -3454,24 +3454,24 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A tea estate's mean daily plucking per worker has been 40 kg. A random sample of 26 workers, after a training camp, plucks 38.5 kg on average, with standard deviation s = 5 kg. Test at the 1% level whether the mean is less than 40 kg. [Use: the table value of t for 25 d.f. at the 1% level of significance (one-tailed) is 2.485. Here s is the standard deviation of the sample calculated with divisor n, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n - 1}}\\).]",
-    "answer": "t = −1.5; do not reject H₀ (accept H₀): there is no significant evidence that the mean is below 40 kg",
+    "questionText": "A tea estate's mean daily plucking per worker has been 40 kg. A random sample of 26 workers, after a training camp, plucks 38.5 kg on average, with standard deviation s = 5 kg. Test at the 1% level whether the mean differs significantly from 40 kg. [Use: the table value of t for 25 d.f. at the 1% level of significance (two-tailed) is 2.787. Here s is the standard deviation of the sample calculated with divisor n.]",
+    "answer": "t = −1.5; do not reject H₀ (accept H₀): the mean does not differ significantly from 40 kg",
     "solutionSteps": [
-      "[0.5 mark] H₀ : μ = 40, H₁ : μ < 40 (one-tailed, left tail).",
+      "[0.5 mark] H₀ : μ = 40, H₁ : μ ≠ 40 (two-tailed).",
       "[0.5 mark] n = 26, \\(\\bar{x}\\) = 38.5, s = 5, d.f. = 25.",
       "[1 mark] t = (38.5 − 40)/(5/√25) = −1.5/1 = −1.5.",
-      "[0.5 mark] t = −1.5 > −2.485 (table value at 1%, one-tailed), so do not reject H₀ (accept H₀).",
-      "[0.5 mark] Conclusion: there is no significant evidence that the mean is below 40 kg."
+      "[0.5 mark] |t| = 1.5 < 2.787 (table value at 1%, two-tailed), so do not reject H₀ (accept H₀).",
+      "[0.5 mark] Conclusion: the mean does not differ significantly from 40 kg."
     ],
-    "finalAnswer": "t = −1.5; do not reject H₀ (accept H₀): there is no significant evidence that the mean is below 40 kg",
+    "finalAnswer": "t = −1.5; do not reject H₀ (accept H₀): the mean does not differ significantly from 40 kg",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-29",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-29",
-    "variantFamily": "INF-C-t-test-summary-one-tailed-convB"
+    "variantFamily": "INF-C-t-test-summary-convB"
   },
   {
     "id": "C12A-LT-INF-118",
@@ -3484,13 +3484,13 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A school's mean daily attendance per class has been 40. After a mid-day meal scheme, a random sample of 65 classes shows a mean of 40.3, with standard deviation s = 3 students. Test at the 5% level whether the mean differs significantly from 40 students. [Use: the table value of t for 64 d.f. at the 5% level of significance (two-tailed) is 1.998. Here s is the standard deviation of the sample calculated with divisor n, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n - 1}}\\).]",
+    "questionText": "A school's mean daily attendance per class has been 40. After a mid-day meal scheme, a random sample of 10 classes shows a mean of 40.8, with standard deviation s = 3 students. Test at the 5% level whether the mean differs significantly from 40 students. [Use: the table value of t for 9 d.f. at the 5% level of significance (two-tailed) is 2.262. Here s is the standard deviation of the sample calculated with divisor n.]",
     "answer": "t = 0.8; do not reject H₀ (accept H₀): the mean does not differ significantly from 40 students",
     "solutionSteps": [
       "[0.5 mark] H₀ : μ = 40, H₁ : μ ≠ 40 (two-tailed).",
-      "[0.5 mark] n = 65, \\(\\bar{x}\\) = 40.3, s = 3, d.f. = 64.",
-      "[1 mark] t = (40.3 − 40)/(3/√64) = 0.3/0.375 = 0.8.",
-      "[0.5 mark] |t| = 0.8 < 1.998 (table value at 5%, two-tailed), so do not reject H₀ (accept H₀).",
+      "[0.5 mark] n = 10, \\(\\bar{x}\\) = 40.8, s = 3, d.f. = 9.",
+      "[1 mark] t = (40.8 − 40)/(3/√9) = 0.8/1 = 0.8.",
+      "[0.5 mark] |t| = 0.8 < 2.262 (table value at 5%, two-tailed), so do not reject H₀ (accept H₀).",
       "[0.5 mark] Conclusion: the mean does not differ significantly from 40 students."
     ],
     "finalAnswer": "t = 0.8; do not reject H₀ (accept H₀): the mean does not differ significantly from 40 students",
@@ -3499,7 +3499,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2026-27-31",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-31",
-    "variantFamily": "INF-C-t-test-summary-two-tailed-convB"
+    "variantFamily": "INF-C-t-test-summary-convB"
   },
   {
     "id": "C12A-LT-INF-119",
@@ -3512,22 +3512,22 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A wire maker states a mean breaking strength of 400 newtons. A random sample of 37 pieces of wire has a mean strength of 405.5 newtons, with standard deviation s = 15 newtons. Test at the 1% level whether the mean has increased above 400 newtons. [Use: the table value of t for 36 d.f. at the 1% level of significance (one-tailed) is 2.434. Here s is the standard deviation of the sample calculated with divisor n, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n - 1}}\\).]",
-    "answer": "t = 2.2; do not reject H₀ (accept H₀): there is no significant evidence that the mean exceeds 400 newtons",
+    "questionText": "A wire maker states a mean breaking strength of 400 newtons. A random sample of 26 pieces of wire has a mean strength of 406.6 newtons, with standard deviation s = 15 newtons. Test at the 1% level whether the mean differs significantly from 400 newtons. [Use: the table value of t for 25 d.f. at the 1% level of significance (two-tailed) is 2.787. Here s is the standard deviation of the sample calculated with divisor n.]",
+    "answer": "t = 2.2; do not reject H₀ (accept H₀): the mean does not differ significantly from 400 newtons",
     "solutionSteps": [
-      "[0.5 mark] H₀ : μ = 400, H₁ : μ > 400 (one-tailed, right tail).",
-      "[0.5 mark] n = 37, \\(\\bar{x}\\) = 405.5, s = 15, d.f. = 36.",
-      "[1 mark] t = (405.5 − 400)/(15/√36) = 5.5/2.5 = 2.2.",
-      "[0.5 mark] t = 2.2 < 2.434 (table value at 1%, one-tailed), so do not reject H₀ (accept H₀).",
-      "[0.5 mark] Conclusion: there is no significant evidence that the mean exceeds 400 newtons."
+      "[0.5 mark] H₀ : μ = 400, H₁ : μ ≠ 400 (two-tailed).",
+      "[0.5 mark] n = 26, \\(\\bar{x}\\) = 406.6, s = 15, d.f. = 25.",
+      "[1 mark] t = (406.6 − 400)/(15/√25) = 6.6/3 = 2.2.",
+      "[0.5 mark] |t| = 2.2 < 2.787 (table value at 1%, two-tailed), so do not reject H₀ (accept H₀).",
+      "[0.5 mark] Conclusion: the mean does not differ significantly from 400 newtons."
     ],
-    "finalAnswer": "t = 2.2; do not reject H₀ (accept H₀): there is no significant evidence that the mean exceeds 400 newtons",
+    "finalAnswer": "t = 2.2; do not reject H₀ (accept H₀): the mean does not differ significantly from 400 newtons",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-29",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-29",
-    "variantFamily": "INF-C-t-test-summary-one-tailed-convB"
+    "variantFamily": "INF-C-t-test-summary-convB"
   },
   {
     "id": "C12A-LT-INF-120",
@@ -3538,24 +3538,24 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A call centre's mean call length is said to be 8 minutes. A random sample of 17 calls has a mean length of 7.25 minutes, with standard deviation s = 2 minutes. Test at the 5% level whether the mean is less than 8 minutes. [Use: the table value of t for 16 d.f. at the 5% level of significance (one-tailed) is 1.746. Here s is the standard deviation of the sample calculated with divisor n, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n - 1}}\\).]",
-    "answer": "t = −1.5; do not reject H₀ (accept H₀): there is no significant evidence that the mean is below 8 minutes",
+    "questionText": "A call centre's mean call length is said to be 8 minutes. A random sample of 17 calls has a mean length of 7.25 minutes, with standard deviation s = 2 minutes. Test at the 5% level whether the mean differs significantly from 8 minutes. [Use: the table value of t for 16 d.f. at the 5% level of significance (two-tailed) is 2.120. Here s is the standard deviation of the sample calculated with divisor n.]",
+    "answer": "t = −1.5; do not reject H₀ (accept H₀): the mean does not differ significantly from 8 minutes",
     "solutionSteps": [
-      "[0.5 mark] H₀ : μ = 8, H₁ : μ < 8 (one-tailed, left tail).",
+      "[0.5 mark] H₀ : μ = 8, H₁ : μ ≠ 8 (two-tailed).",
       "[0.5 mark] n = 17, \\(\\bar{x}\\) = 7.25, s = 2, d.f. = 16.",
       "[1 mark] t = (7.25 − 8)/(2/√16) = −0.75/0.5 = −1.5.",
-      "[0.5 mark] t = −1.5 > −1.746 (table value at 5%, one-tailed), so do not reject H₀ (accept H₀).",
-      "[0.5 mark] Conclusion: there is no significant evidence that the mean is below 8 minutes."
+      "[0.5 mark] |t| = 1.5 < 2.120 (table value at 5%, two-tailed), so do not reject H₀ (accept H₀).",
+      "[0.5 mark] Conclusion: the mean does not differ significantly from 8 minutes."
     ],
-    "finalAnswer": "t = −1.5; do not reject H₀ (accept H₀): there is no significant evidence that the mean is below 8 minutes",
+    "finalAnswer": "t = −1.5; do not reject H₀ (accept H₀): the mean does not differ significantly from 8 minutes",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-29",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-29",
-    "variantFamily": "INF-C-t-test-summary-one-tailed-convB"
+    "variantFamily": "INF-C-t-test-summary-convB"
   },
   {
     "id": "C12A-LT-INF-121",
@@ -3568,22 +3568,22 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A biscuit packet is labelled 100 g. A random sample of 65 packets weighs 101.2 g on average, with standard deviation s = 8 g. Test at the 1% level whether the mean differs significantly from 100 g. [Use: the table value of t for 64 d.f. at the 1% level of significance (two-tailed) is 2.655. Here s is the standard deviation of the sample calculated with divisor n, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n - 1}}\\).]",
-    "answer": "t = 1.2; do not reject H₀ (accept H₀): the mean does not differ significantly from 100 g",
+    "questionText": "A biscuit packet is labelled 100 g. A random sample of 17 packets weighs 104.8 g on average, with standard deviation s = 8 g. Test at the 5% level whether the mean differs significantly from 100 g. [Use: the table value of t for 16 d.f. at the 5% level of significance (two-tailed) is 2.120. Here s is the standard deviation of the sample calculated with divisor n.]",
+    "answer": "t = 2.4; reject H₀: the mean differs significantly from 100 g",
     "solutionSteps": [
       "[0.5 mark] H₀ : μ = 100, H₁ : μ ≠ 100 (two-tailed).",
-      "[0.5 mark] n = 65, \\(\\bar{x}\\) = 101.2, s = 8, d.f. = 64.",
-      "[1 mark] t = (101.2 − 100)/(8/√64) = 1.2/1 = 1.2.",
-      "[0.5 mark] |t| = 1.2 < 2.655 (table value at 1%, two-tailed), so do not reject H₀ (accept H₀).",
-      "[0.5 mark] Conclusion: the mean does not differ significantly from 100 g."
+      "[0.5 mark] n = 17, \\(\\bar{x}\\) = 104.8, s = 8, d.f. = 16.",
+      "[1 mark] t = (104.8 − 100)/(8/√16) = 4.8/2 = 2.4.",
+      "[0.5 mark] |t| = 2.4 > 2.120 (table value at 5%, two-tailed), so reject H₀.",
+      "[0.5 mark] Conclusion: the mean differs significantly from 100 g."
     ],
-    "finalAnswer": "t = 1.2; do not reject H₀ (accept H₀): the mean does not differ significantly from 100 g",
+    "finalAnswer": "t = 2.4; reject H₀: the mean differs significantly from 100 g",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-SQP-2026-27-31",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-31",
-    "variantFamily": "INF-C-t-test-summary-two-tailed-convB"
+    "variantFamily": "INF-C-t-test-summary-convB"
   },
   {
     "id": "C12A-LT-INF-122",
@@ -3596,22 +3596,22 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A rice mill packs bags labelled 25 kg. A random sample of 37 bags has a mean weight of 25.3 kg, with standard deviation s = 1 kg. Test at the 5% level whether the mean has increased above 25 kg. [Use: the table value of t for 36 d.f. at the 5% level of significance (one-tailed) is 1.688. Here s is the standard deviation of the sample calculated with divisor n, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n - 1}}\\).]",
-    "answer": "t = 1.8; reject H₀: the mean has increased significantly above 25 kg",
+    "questionText": "A rice mill packs bags labelled 25 kg. A random sample of 17 bags has a mean weight of 25.6 kg, with standard deviation s = 1.2 kg. Test at the 5% level whether the mean differs significantly from 25 kg. [Use: the table value of t for 16 d.f. at the 5% level of significance (two-tailed) is 2.120. Here s is the standard deviation of the sample calculated with divisor n.]",
+    "answer": "t = 2; do not reject H₀ (accept H₀): the mean does not differ significantly from 25 kg",
     "solutionSteps": [
-      "[0.5 mark] H₀ : μ = 25, H₁ : μ > 25 (one-tailed, right tail).",
-      "[0.5 mark] n = 37, \\(\\bar{x}\\) = 25.3, s = 1, d.f. = 36.",
-      "[1 mark] t = (25.3 − 25)/(1/√36) = 0.3/0.1667 = 1.8.",
-      "[0.5 mark] t = 1.8 > 1.688 (table value at 5%, one-tailed), so reject H₀.",
-      "[0.5 mark] Conclusion: the mean has increased significantly above 25 kg."
+      "[0.5 mark] H₀ : μ = 25, H₁ : μ ≠ 25 (two-tailed).",
+      "[0.5 mark] n = 17, \\(\\bar{x}\\) = 25.6, s = 1.2, d.f. = 16.",
+      "[1 mark] t = (25.6 − 25)/(1.2/√16) = 0.6/0.3 = 2.",
+      "[0.5 mark] |t| = 2 < 2.120 (table value at 5%, two-tailed), so do not reject H₀ (accept H₀).",
+      "[0.5 mark] Conclusion: the mean does not differ significantly from 25 kg."
     ],
-    "finalAnswer": "t = 1.8; reject H₀: the mean has increased significantly above 25 kg",
+    "finalAnswer": "t = 2; do not reject H₀ (accept H₀): the mean does not differ significantly from 25 kg",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-29",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-29",
-    "variantFamily": "INF-C-t-test-summary-one-tailed-convB"
+    "variantFamily": "INF-C-t-test-summary-convB"
   },
   {
     "id": "C12A-LT-INF-123",
@@ -3622,24 +3622,24 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A battery maker claims a mean life of 80 hours for its torch cells. A random sample of 26 cells gives a mean life of 77.9 hours, with standard deviation s = 3 hours. Can we conclude, at the 1% level, that the mean has fallen below 80 hours? [Use: the table value of t for 25 d.f. at the 1% level of significance (one-tailed) is 2.485. Here s is the standard deviation of the sample calculated with divisor n, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n - 1}}\\).]",
-    "answer": "t = −3.5; reject H₀: the mean is significantly less than 80 hours",
+    "questionText": "A battery maker claims a mean life of 80 hours for its torch cells. A random sample of 26 cells gives a mean life of 77.9 hours, with standard deviation s = 3 hours. Test at the 1% level whether the mean differs significantly from 80 hours. [Use: the table value of t for 25 d.f. at the 1% level of significance (two-tailed) is 2.787. Here s is the standard deviation of the sample calculated with divisor n.]",
+    "answer": "t = −3.5; reject H₀: the mean differs significantly from 80 hours",
     "solutionSteps": [
-      "[0.5 mark] H₀ : μ = 80, H₁ : μ < 80 (one-tailed, left tail).",
+      "[0.5 mark] H₀ : μ = 80, H₁ : μ ≠ 80 (two-tailed).",
       "[0.5 mark] n = 26, \\(\\bar{x}\\) = 77.9, s = 3, d.f. = 25.",
       "[1 mark] t = (77.9 − 80)/(3/√25) = −2.1/0.6 = −3.5.",
-      "[0.5 mark] t = −3.5 < −2.485 (table value at 1%, one-tailed), so reject H₀.",
-      "[0.5 mark] Conclusion: the mean is significantly less than 80 hours."
+      "[0.5 mark] |t| = 3.5 > 2.787 (table value at 1%, two-tailed), so reject H₀.",
+      "[0.5 mark] Conclusion: the mean differs significantly from 80 hours."
     ],
-    "finalAnswer": "t = −3.5; reject H₀: the mean is significantly less than 80 hours",
+    "finalAnswer": "t = −3.5; reject H₀: the mean differs significantly from 80 hours",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-29",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-29",
-    "variantFamily": "INF-C-t-test-summary-one-tailed-convB"
+    "variantFamily": "INF-C-t-test-summary-convB"
   },
   {
     "id": "C12A-LT-INF-124",
@@ -3652,12 +3652,12 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "The times (in minutes) taken by 9 randomly chosen students to finish a puzzle were 51, 43, 40, 43, 42, 38, 46, 45, 48. Test, at the 5% level, the claim that the mean time is 46 minutes. [Use: the table value of t for 8 d.f. at the 5% level of significance (two-tailed) is 2.306. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
+    "questionText": "The times (in minutes) taken by 9 randomly chosen students to finish a puzzle were 51, 43, 40, 43, 42, 38, 46, 45, 48. Test, at the 5% level, the claim that the mean time is 46 minutes. [Use: the table value of t for 8 d.f. at the 5% level of significance (two-tailed) is 2.306. Here s is the sample standard deviation calculated with divisor n − 1.]",
     "answer": "\\(\\bar{x}\\) = 44, s = 4, t = −1.5; do not reject H₀ (accept H₀)",
     "solutionSteps": [
       "[1 mark] H₀ : μ = 46, H₁ : μ ≠ 46 (two-tailed); \\(\\bar{x}\\) = 396/9 = 44.",
       "[1 mark] Σ(x − \\(\\bar{x}\\))² = 128, so s = √(128/8) = 4; t = (44 − 46)/(4/3) = −1.5.",
-      "[1 mark] |t| = 1.5 compared with 2.306 (8 d.f.): do not reject H₀ (accept H₀)."
+      "[1 mark] |t| = 1.5 < 2.306 (8 d.f.): do not reject H₀ (accept H₀); the claim can be accepted."
     ],
     "finalAnswer": "\\(\\bar{x}\\) = 44, s = 4, t = −1.5; do not reject H₀ (accept H₀)",
     "isCompetencyBased": true,
@@ -3665,7 +3665,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-28",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-28",
-    "variantFamily": "INF-C-t-test-raw-data-two-tailed"
+    "variantFamily": "INF-C-t-test-raw-data"
   },
   {
     "id": "C12A-LT-INF-125",
@@ -3678,20 +3678,20 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "The weights (in g) of 9 randomly chosen mangoes from an orchard were 25, 38, 36, 34, 27, 25, 36, 33, 34. Test, at the 1% level, whether the mean is more than 31 g. [Use: the table value of t for 8 d.f. at the 1% level of significance (one-tailed) is 2.896. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
-    "answer": "\\(\\bar{x}\\) = 32, s = 5, t = 0.6; do not reject H₀ (accept H₀)",
+    "questionText": "The weights (in g) of 9 randomly chosen mangoes from an orchard were 35, 37, 32, 33, 32, 33, 30, 28, 28. Test, at the 1% level, the claim that the mean weight of the orchard's mangoes is 30 g. [Use: the table value of t for 8 d.f. at the 1% level of significance (two-tailed) is 3.355. Here s is the sample standard deviation calculated with divisor n − 1.]",
+    "answer": "\\(\\bar{x}\\) = 32, s = 3, t = 2; do not reject H₀ (accept H₀)",
     "solutionSteps": [
-      "[1 mark] H₀ : μ = 31, H₁ : μ > 31 (one-tailed, right tail); \\(\\bar{x}\\) = 288/9 = 32.",
-      "[1 mark] Σ(x − \\(\\bar{x}\\))² = 200, so s = √(200/8) = 5; t = (32 − 31)/(5/3) = 0.6.",
-      "[1 mark] t = 0.6 compared with 2.896 (8 d.f.): do not reject H₀ (accept H₀)."
+      "[1 mark] H₀ : μ = 30, H₁ : μ ≠ 30 (two-tailed); \\(\\bar{x}\\) = 288/9 = 32.",
+      "[1 mark] Σ(x − \\(\\bar{x}\\))² = 72, so s = √(72/8) = 3; t = (32 − 30)/(3/3) = 2.",
+      "[1 mark] |t| = 2 < 3.355 (8 d.f.): do not reject H₀ (accept H₀); the claim can be accepted."
     ],
-    "finalAnswer": "\\(\\bar{x}\\) = 32, s = 5, t = 0.6; do not reject H₀ (accept H₀)",
+    "finalAnswer": "\\(\\bar{x}\\) = 32, s = 3, t = 2; do not reject H₀ (accept H₀)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-28",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-28",
-    "variantFamily": "INF-C-t-test-raw-data-one-tailed"
+    "variantFamily": "INF-C-t-test-raw-data"
   },
   {
     "id": "C12A-LT-INF-126",
@@ -3702,22 +3702,22 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "The daily sales (in units) of a product at 9 randomly chosen outlets were 147, 153, 145, 156, 144, 157, 146, 154, 148. Test, at the 5% level, the claim that the mean daily sale is 151 units. [Use: the table value of t for 8 d.f. at the 5% level of significance (two-tailed) is 2.306. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
-    "answer": "\\(\\bar{x}\\) = 150, s = 5, t = −0.6; do not reject H₀ (accept H₀)",
+    "questionText": "The daily sales (in units) of a product at 9 randomly chosen outlets were 152, 149, 149, 150, 147, 150, 150, 149, 154. Test, at the 5% level, the claim that the mean daily sale is 153 units. [Use: the table value of t for 8 d.f. at the 5% level of significance (two-tailed) is 2.306. Here s is the sample standard deviation calculated with divisor n − 1.]",
+    "answer": "\\(\\bar{x}\\) = 150, s = 2, t = −4.5; reject H₀",
     "solutionSteps": [
-      "[1 mark] H₀ : μ = 151, H₁ : μ ≠ 151 (two-tailed); \\(\\bar{x}\\) = 1350/9 = 150.",
-      "[1 mark] Σ(x − \\(\\bar{x}\\))² = 200, so s = √(200/8) = 5; t = (150 − 151)/(5/3) = −0.6.",
-      "[1 mark] |t| = 0.6 compared with 2.306 (8 d.f.): do not reject H₀ (accept H₀)."
+      "[1 mark] H₀ : μ = 153, H₁ : μ ≠ 153 (two-tailed); \\(\\bar{x}\\) = 1350/9 = 150.",
+      "[1 mark] Σ(x − \\(\\bar{x}\\))² = 32, so s = √(32/8) = 2; t = (150 − 153)/(2/3) = −4.5.",
+      "[1 mark] |t| = 4.5 > 2.306 (8 d.f.): reject H₀; the claim is not supported."
     ],
-    "finalAnswer": "\\(\\bar{x}\\) = 150, s = 5, t = −0.6; do not reject H₀ (accept H₀)",
+    "finalAnswer": "\\(\\bar{x}\\) = 150, s = 2, t = −4.5; reject H₀",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-28",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-28",
-    "variantFamily": "INF-C-t-test-raw-data-two-tailed"
+    "variantFamily": "INF-C-t-test-raw-data"
   },
   {
     "id": "C12A-LT-INF-127",
@@ -3730,20 +3730,20 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "The heights (in cm) of 9 randomly chosen saplings in a nursery were 121, 124, 125, 117, 123, 126, 118, 112, 114. Test, at the 5% level, whether the mean is less than 121 cm. [Use: the table value of t for 8 d.f. at the 5% level of significance (one-tailed) is 1.860. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
-    "answer": "\\(\\bar{x}\\) = 120, s = 5, t = −0.6; do not reject H₀ (accept H₀)",
+    "questionText": "The heights (in cm) of 9 randomly chosen saplings in a nursery were 117, 111, 120, 131, 115, 118, 118, 132, 118. Test, at the 5% level, the claim that the mean height of the saplings is 113 cm. [Use: the table value of t for 8 d.f. at the 5% level of significance (two-tailed) is 2.306. Here s is the sample standard deviation calculated with divisor n − 1.]",
+    "answer": "\\(\\bar{x}\\) = 120, s = 7, t = 3; reject H₀",
     "solutionSteps": [
-      "[1 mark] H₀ : μ = 121, H₁ : μ < 121 (one-tailed, left tail); \\(\\bar{x}\\) = 1080/9 = 120.",
-      "[1 mark] Σ(x − \\(\\bar{x}\\))² = 200, so s = √(200/8) = 5; t = (120 − 121)/(5/3) = −0.6.",
-      "[1 mark] t = −0.6 compared with −1.860 (8 d.f.): do not reject H₀ (accept H₀)."
+      "[1 mark] H₀ : μ = 113, H₁ : μ ≠ 113 (two-tailed); \\(\\bar{x}\\) = 1080/9 = 120.",
+      "[1 mark] Σ(x − \\(\\bar{x}\\))² = 392, so s = √(392/8) = 7; t = (120 − 113)/(7/3) = 3.",
+      "[1 mark] |t| = 3 > 2.306 (8 d.f.): reject H₀; the claim is not supported."
     ],
-    "finalAnswer": "\\(\\bar{x}\\) = 120, s = 5, t = −0.6; do not reject H₀ (accept H₀)",
+    "finalAnswer": "\\(\\bar{x}\\) = 120, s = 7, t = 3; reject H₀",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-28",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-28",
-    "variantFamily": "INF-C-t-test-raw-data-one-tailed"
+    "variantFamily": "INF-C-t-test-raw-data"
   },
   {
     "id": "C12A-LT-INF-128",
@@ -3756,20 +3756,20 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "The marks of 9 randomly chosen students in a mock test were 59, 67, 58, 65, 64, 64, 59, 57, 56. Test, at the 1% level, the claim that the mean mark is 63. [Use: the table value of t for 8 d.f. at the 1% level of significance (two-tailed) is 3.355. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
-    "answer": "\\(\\bar{x}\\) = 61, s = 4, t = −1.5; do not reject H₀ (accept H₀)",
+    "questionText": "The marks of 9 randomly chosen students in a mock test were 65, 54, 66, 69, 53, 70, 68, 51, 53. Test, at the 1% level, the claim that the mean mark is 57. [Use: the table value of t for 8 d.f. at the 1% level of significance (two-tailed) is 3.355. Here s is the sample standard deviation calculated with divisor n − 1.]",
+    "answer": "\\(\\bar{x}\\) = 61, s = 8, t = 1.5; do not reject H₀ (accept H₀)",
     "solutionSteps": [
-      "[1 mark] H₀ : μ = 63, H₁ : μ ≠ 63 (two-tailed); \\(\\bar{x}\\) = 549/9 = 61.",
-      "[1 mark] Σ(x − \\(\\bar{x}\\))² = 128, so s = √(128/8) = 4; t = (61 − 63)/(4/3) = −1.5.",
-      "[1 mark] |t| = 1.5 compared with 3.355 (8 d.f.): do not reject H₀ (accept H₀)."
+      "[1 mark] H₀ : μ = 57, H₁ : μ ≠ 57 (two-tailed); \\(\\bar{x}\\) = 549/9 = 61.",
+      "[1 mark] Σ(x − \\(\\bar{x}\\))² = 512, so s = √(512/8) = 8; t = (61 − 57)/(8/3) = 1.5.",
+      "[1 mark] |t| = 1.5 < 3.355 (8 d.f.): do not reject H₀ (accept H₀); the claim can be accepted."
     ],
-    "finalAnswer": "\\(\\bar{x}\\) = 61, s = 4, t = −1.5; do not reject H₀ (accept H₀)",
+    "finalAnswer": "\\(\\bar{x}\\) = 61, s = 8, t = 1.5; do not reject H₀ (accept H₀)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-28",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-28",
-    "variantFamily": "INF-C-t-test-raw-data-two-tailed"
+    "variantFamily": "INF-C-t-test-raw-data"
   },
   {
     "id": "C12A-LT-INF-129",
@@ -3780,14 +3780,14 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "The volumes (in mL) of 9 randomly chosen bottles from a filling line were 83, 93, 89, 92, 90, 79, 90, 81, 86. Test, at the 5% level, whether the mean is more than 83 mL. [Use: the table value of t for 8 d.f. at the 5% level of significance (one-tailed) is 1.860. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
+    "questionText": "The volumes (in mL) of 9 randomly chosen bottles from a filling line were 83, 93, 89, 92, 90, 79, 90, 81, 86. Test, at the 5% level, the claim that the mean volume is 83 mL. [Use: the table value of t for 8 d.f. at the 5% level of significance (two-tailed) is 2.306. Here s is the sample standard deviation calculated with divisor n − 1.]",
     "answer": "\\(\\bar{x}\\) = 87, s = 5, t = 2.4; reject H₀",
     "solutionSteps": [
-      "[1 mark] H₀ : μ = 83, H₁ : μ > 83 (one-tailed, right tail); \\(\\bar{x}\\) = 783/9 = 87.",
+      "[1 mark] H₀ : μ = 83, H₁ : μ ≠ 83 (two-tailed); \\(\\bar{x}\\) = 783/9 = 87.",
       "[1 mark] Σ(x − \\(\\bar{x}\\))² = 200, so s = √(200/8) = 5; t = (87 − 83)/(5/3) = 2.4.",
-      "[1 mark] t = 2.4 compared with 1.860 (8 d.f.): reject H₀."
+      "[1 mark] |t| = 2.4 > 2.306 (8 d.f.): reject H₀; the claim is not supported."
     ],
     "finalAnswer": "\\(\\bar{x}\\) = 87, s = 5, t = 2.4; reject H₀",
     "isCompetencyBased": true,
@@ -3795,7 +3795,7 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-28",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-28",
-    "variantFamily": "INF-C-t-test-raw-data-one-tailed"
+    "variantFamily": "INF-C-t-test-raw-data"
   },
   {
     "id": "C12A-LT-INF-130",
@@ -3808,20 +3808,20 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "The times (in minutes) taken by 9 randomly chosen students to finish a puzzle were 89, 80, 81, 86, 87, 84, 88, 93, 77. Test, at the 5% level, the claim that the mean time is 82 minutes. [Use: the table value of t for 8 d.f. at the 5% level of significance (two-tailed) is 2.306. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
-    "answer": "\\(\\bar{x}\\) = 85, s = 5, t = 1.8; do not reject H₀ (accept H₀)",
+    "questionText": "The times (in minutes) taken by 9 randomly chosen students to finish a puzzle were 82, 97, 85, 80, 89, 93, 83, 66, 90. Test, at the 5% level, the claim that the mean time is 79 minutes. [Use: the table value of t for 8 d.f. at the 5% level of significance (two-tailed) is 2.306. Here s is the sample standard deviation calculated with divisor n − 1.]",
+    "answer": "\\(\\bar{x}\\) = 85, s = 9, t = 2; do not reject H₀ (accept H₀)",
     "solutionSteps": [
-      "[1 mark] H₀ : μ = 82, H₁ : μ ≠ 82 (two-tailed); \\(\\bar{x}\\) = 765/9 = 85.",
-      "[1 mark] Σ(x − \\(\\bar{x}\\))² = 200, so s = √(200/8) = 5; t = (85 − 82)/(5/3) = 1.8.",
-      "[1 mark] |t| = 1.8 compared with 2.306 (8 d.f.): do not reject H₀ (accept H₀)."
+      "[1 mark] H₀ : μ = 79, H₁ : μ ≠ 79 (two-tailed); \\(\\bar{x}\\) = 765/9 = 85.",
+      "[1 mark] Σ(x − \\(\\bar{x}\\))² = 648, so s = √(648/8) = 9; t = (85 − 79)/(9/3) = 2.",
+      "[1 mark] |t| = 2 < 2.306 (8 d.f.): do not reject H₀ (accept H₀); the claim can be accepted."
     ],
-    "finalAnswer": "\\(\\bar{x}\\) = 85, s = 5, t = 1.8; do not reject H₀ (accept H₀)",
+    "finalAnswer": "\\(\\bar{x}\\) = 85, s = 9, t = 2; do not reject H₀ (accept H₀)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-28",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-28",
-    "variantFamily": "INF-C-t-test-raw-data-two-tailed"
+    "variantFamily": "INF-C-t-test-raw-data"
   },
   {
     "id": "C12A-LT-INF-131",
@@ -3834,20 +3834,20 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "The weights (in g) of 9 randomly chosen mangoes from an orchard were 84, 85, 84, 90, 77, 83, 83, 77, 84. Test, at the 1% level, whether the mean is less than 87 g. [Use: the table value of t for 8 d.f. at the 1% level of significance (one-tailed) is 2.896. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
-    "answer": "\\(\\bar{x}\\) = 83, s = 4, t = −3; reject H₀",
+    "questionText": "The weights (in g) of 9 randomly chosen mangoes from an orchard were 84, 85, 84, 90, 77, 83, 83, 77, 84. Test, at the 1% level, the claim that the mean weight of the orchard's mangoes is 87 g. [Use: the table value of t for 8 d.f. at the 1% level of significance (two-tailed) is 3.355. Here s is the sample standard deviation calculated with divisor n − 1.]",
+    "answer": "\\(\\bar{x}\\) = 83, s = 4, t = −3; do not reject H₀ (accept H₀)",
     "solutionSteps": [
-      "[1 mark] H₀ : μ = 87, H₁ : μ < 87 (one-tailed, left tail); \\(\\bar{x}\\) = 747/9 = 83.",
+      "[1 mark] H₀ : μ = 87, H₁ : μ ≠ 87 (two-tailed); \\(\\bar{x}\\) = 747/9 = 83.",
       "[1 mark] Σ(x − \\(\\bar{x}\\))² = 128, so s = √(128/8) = 4; t = (83 − 87)/(4/3) = −3.",
-      "[1 mark] t = −3 compared with −2.896 (8 d.f.): reject H₀."
+      "[1 mark] |t| = 3 < 3.355 (8 d.f.): do not reject H₀ (accept H₀); the claim can be accepted."
     ],
-    "finalAnswer": "\\(\\bar{x}\\) = 83, s = 4, t = −3; reject H₀",
+    "finalAnswer": "\\(\\bar{x}\\) = 83, s = 4, t = −3; do not reject H₀ (accept H₀)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-28",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-28",
-    "variantFamily": "INF-C-t-test-raw-data-one-tailed"
+    "variantFamily": "INF-C-t-test-raw-data"
   },
   {
     "id": "C12A-LT-INF-132",
@@ -3858,22 +3858,22 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "The daily sales (in units) of a product at 9 randomly chosen outlets were 48, 45, 39, 52, 51, 44, 41, 38, 47. Test, at the 5% level, the claim that the mean daily sale is 44 units. [Use: the table value of t for 8 d.f. at the 5% level of significance (two-tailed) is 2.306. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
-    "answer": "\\(\\bar{x}\\) = 45, s = 5, t = 0.6; do not reject H₀ (accept H₀)",
+    "questionText": "The daily sales (in units) of a product at 9 randomly chosen outlets were 49, 40, 49, 62, 37, 53, 44, 27, 44. Test, at the 5% level, the claim that the mean daily sale is 55 units. [Use: the table value of t for 8 d.f. at the 5% level of significance (two-tailed) is 2.306. Here s is the sample standard deviation calculated with divisor n − 1.]",
+    "answer": "\\(\\bar{x}\\) = 45, s = 10, t = −3; reject H₀",
     "solutionSteps": [
-      "[1 mark] H₀ : μ = 44, H₁ : μ ≠ 44 (two-tailed); \\(\\bar{x}\\) = 405/9 = 45.",
-      "[1 mark] Σ(x − \\(\\bar{x}\\))² = 200, so s = √(200/8) = 5; t = (45 − 44)/(5/3) = 0.6.",
-      "[1 mark] |t| = 0.6 compared with 2.306 (8 d.f.): do not reject H₀ (accept H₀)."
+      "[1 mark] H₀ : μ = 55, H₁ : μ ≠ 55 (two-tailed); \\(\\bar{x}\\) = 405/9 = 45.",
+      "[1 mark] Σ(x − \\(\\bar{x}\\))² = 800, so s = √(800/8) = 10; t = (45 − 55)/(10/3) = −3.",
+      "[1 mark] |t| = 3 > 2.306 (8 d.f.): reject H₀; the claim is not supported."
     ],
-    "finalAnswer": "\\(\\bar{x}\\) = 45, s = 5, t = 0.6; do not reject H₀ (accept H₀)",
+    "finalAnswer": "\\(\\bar{x}\\) = 45, s = 10, t = −3; reject H₀",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-28",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-28",
-    "variantFamily": "INF-C-t-test-raw-data-two-tailed"
+    "variantFamily": "INF-C-t-test-raw-data"
   },
   {
     "id": "C12A-LT-INF-133",
@@ -3886,20 +3886,20 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "The heights (in cm) of 9 randomly chosen saplings in a nursery were 128, 113, 128, 125, 117, 120, 120, 124, 123. Test, at the 5% level, whether the mean is more than 118 cm. [Use: the table value of t for 8 d.f. at the 5% level of significance (one-tailed) is 1.860. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
-    "answer": "\\(\\bar{x}\\) = 122, s = 5, t = 2.4; reject H₀",
+    "questionText": "The heights (in cm) of 9 randomly chosen saplings in a nursery were 116, 123, 132, 123, 125, 112, 118, 127, 122. Test, at the 5% level, the claim that the mean height of the saplings is 117 cm. [Use: the table value of t for 8 d.f. at the 5% level of significance (two-tailed) is 2.306. Here s is the sample standard deviation calculated with divisor n − 1.]",
+    "answer": "\\(\\bar{x}\\) = 122, s = 6, t = 2.5; reject H₀",
     "solutionSteps": [
-      "[1 mark] H₀ : μ = 118, H₁ : μ > 118 (one-tailed, right tail); \\(\\bar{x}\\) = 1098/9 = 122.",
-      "[1 mark] Σ(x − \\(\\bar{x}\\))² = 200, so s = √(200/8) = 5; t = (122 − 118)/(5/3) = 2.4.",
-      "[1 mark] t = 2.4 compared with 1.860 (8 d.f.): reject H₀."
+      "[1 mark] H₀ : μ = 117, H₁ : μ ≠ 117 (two-tailed); \\(\\bar{x}\\) = 1098/9 = 122.",
+      "[1 mark] Σ(x − \\(\\bar{x}\\))² = 288, so s = √(288/8) = 6; t = (122 − 117)/(6/3) = 2.5.",
+      "[1 mark] |t| = 2.5 > 2.306 (8 d.f.): reject H₀; the claim is not supported."
     ],
-    "finalAnswer": "\\(\\bar{x}\\) = 122, s = 5, t = 2.4; reject H₀",
+    "finalAnswer": "\\(\\bar{x}\\) = 122, s = 6, t = 2.5; reject H₀",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-28",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-28",
-    "variantFamily": "INF-C-t-test-raw-data-one-tailed"
+    "variantFamily": "INF-C-t-test-raw-data"
   },
   {
     "id": "C12A-LT-INF-134",
@@ -3912,20 +3912,20 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "The marks of 9 randomly chosen students in a mock test were 50, 49, 53, 39, 48, 41, 50, 42, 42. Test, at the 1% level, the claim that the mean mark is 52. [Use: the table value of t for 8 d.f. at the 1% level of significance (two-tailed) is 3.355. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
-    "answer": "\\(\\bar{x}\\) = 46, s = 5, t = −3.6; reject H₀",
+    "questionText": "The marks of 9 randomly chosen students in a mock test were 32, 63, 39, 32, 61, 52, 48, 52, 35. Test, at the 1% level, the claim that the mean mark is 54. [Use: the table value of t for 8 d.f. at the 1% level of significance (two-tailed) is 3.355. Here s is the sample standard deviation calculated with divisor n − 1.]",
+    "answer": "\\(\\bar{x}\\) = 46, s = 12, t = −2; do not reject H₀ (accept H₀)",
     "solutionSteps": [
-      "[1 mark] H₀ : μ = 52, H₁ : μ ≠ 52 (two-tailed); \\(\\bar{x}\\) = 414/9 = 46.",
-      "[1 mark] Σ(x − \\(\\bar{x}\\))² = 200, so s = √(200/8) = 5; t = (46 − 52)/(5/3) = −3.6.",
-      "[1 mark] |t| = 3.6 compared with 3.355 (8 d.f.): reject H₀."
+      "[1 mark] H₀ : μ = 54, H₁ : μ ≠ 54 (two-tailed); \\(\\bar{x}\\) = 414/9 = 46.",
+      "[1 mark] Σ(x − \\(\\bar{x}\\))² = 1152, so s = √(1152/8) = 12; t = (46 − 54)/(12/3) = −2.",
+      "[1 mark] |t| = 2 < 3.355 (8 d.f.): do not reject H₀ (accept H₀); the claim can be accepted."
     ],
-    "finalAnswer": "\\(\\bar{x}\\) = 46, s = 5, t = −3.6; reject H₀",
+    "finalAnswer": "\\(\\bar{x}\\) = 46, s = 12, t = −2; do not reject H₀ (accept H₀)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-28",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-28",
-    "variantFamily": "INF-C-t-test-raw-data-two-tailed"
+    "variantFamily": "INF-C-t-test-raw-data"
   },
   {
     "id": "C12A-LT-INF-135",
@@ -3936,14 +3936,14 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "The volumes (in mL) of 9 randomly chosen bottles from a filling line were 150, 157, 147, 145, 158, 145, 146, 158, 144. Test, at the 5% level, whether the mean is less than 156 mL. [Use: the table value of t for 8 d.f. at the 5% level of significance (one-tailed) is 1.860. Here s is the sample standard deviation calculated with divisor n − 1, so use \\(t = \\frac{\\bar{x} - \\mu}{s/\\sqrt{n}}\\).]",
+    "questionText": "The volumes (in mL) of 9 randomly chosen bottles from a filling line were 150, 157, 147, 145, 158, 145, 146, 158, 144. Test, at the 5% level, the claim that the mean volume is 156 mL. [Use: the table value of t for 8 d.f. at the 5% level of significance (two-tailed) is 2.306. Here s is the sample standard deviation calculated with divisor n − 1.]",
     "answer": "\\(\\bar{x}\\) = 150, s = 6, t = −3; reject H₀",
     "solutionSteps": [
-      "[1 mark] H₀ : μ = 156, H₁ : μ < 156 (one-tailed, left tail); \\(\\bar{x}\\) = 1350/9 = 150.",
+      "[1 mark] H₀ : μ = 156, H₁ : μ ≠ 156 (two-tailed); \\(\\bar{x}\\) = 1350/9 = 150.",
       "[1 mark] Σ(x − \\(\\bar{x}\\))² = 288, so s = √(288/8) = 6; t = (150 − 156)/(6/3) = −3.",
-      "[1 mark] t = −3 compared with −1.860 (8 d.f.): reject H₀."
+      "[1 mark] |t| = 3 > 2.306 (8 d.f.): reject H₀; the claim is not supported."
     ],
     "finalAnswer": "\\(\\bar{x}\\) = 150, s = 6, t = −3; reject H₀",
     "isCompetencyBased": true,
@@ -3951,6 +3951,6 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-28",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-28",
-    "variantFamily": "INF-C-t-test-raw-data-one-tailed"
+    "variantFamily": "INF-C-t-test-raw-data"
   }
 ];
