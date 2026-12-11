@@ -325,16 +325,16 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     "bloomSkill": "Analysing",
     "questionText": "If A is a square matrix such that A′ = 3A, then A is equal to",
     "options": [
-      "O",
+      "(1/3)I",
       "I",
       "3I",
-      "(1/3)I"
+      "O"
     ],
     "answer": "O",
     "solutionSteps": [
-      "[1 mark] A = (A′)′ = (3A)′ = 3A′ = 9A, so 8A = O and A = O. Correct option: (A)."
+      "[1 mark] A = (A′)′ = (3A)′ = 3A′ = 9A, so 8A = O and A = O. Correct option: (D)."
     ],
-    "finalAnswer": "(A) O",
+    "finalAnswer": "(D) O",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -412,16 +412,16 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "If A is a square matrix such that A² = I, then A⁻¹ is equal to",
     "options": [
-      "A",
+      "A²",
       "I",
       "O",
-      "A²"
+      "A"
     ],
     "answer": "A",
     "solutionSteps": [
-      "[1 mark] A · A = I, so A is the inverse of A (the inverse is unique): A⁻¹ = A. Correct option: (A)."
+      "[1 mark] A · A = I, so A is the inverse of A (the inverse is unique): A⁻¹ = A. Correct option: (D)."
     ],
-    "finalAnswer": "(A) A",
+    "finalAnswer": "(D) A",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -441,16 +441,16 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "If \\(A^{-1} = \\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\end{bmatrix}\\) and \\(B^{-1} = \\begin{bmatrix} 1 & 0 \\\\ 1 & 1 \\end{bmatrix}\\), then (AB)⁻¹ is equal to",
     "options": [
-      "\\(\\begin{bmatrix} 1 & 2 \\\\ 1 & 3 \\end{bmatrix}\\)",
-      "\\(\\begin{bmatrix} 3 & 2 \\\\ 1 & 1 \\end{bmatrix}\\)",
       "\\(\\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix} 3 & 2 \\\\ 1 & 1 \\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix} 1 & 2 \\\\ 1 & 3 \\end{bmatrix}\\)",
       "\\(\\begin{bmatrix} 2 & 2 \\\\ 1 & 2 \\end{bmatrix}\\)"
     ],
     "answer": "\\(\\begin{bmatrix} 1 & 2 \\\\ 1 & 3 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] (AB)⁻¹ = B⁻¹A⁻¹ = \\(\\begin{bmatrix} 1 & 0 \\\\ 1 & 1 \\end{bmatrix} \\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\end{bmatrix} = \\begin{bmatrix} 1 & 2 \\\\ 1 & 3 \\end{bmatrix}\\). (A⁻¹B⁻¹ gives the wrong order.) Correct option: (A)."
+      "[1 mark] (AB)⁻¹ = B⁻¹A⁻¹ = \\(\\begin{bmatrix} 1 & 0 \\\\ 1 & 1 \\end{bmatrix} \\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\end{bmatrix} = \\begin{bmatrix} 1 & 2 \\\\ 1 & 3 \\end{bmatrix}\\). (A⁻¹B⁻¹ gives the wrong order.) Correct option: (C)."
     ],
-    "finalAnswer": "(A) \\(\\begin{bmatrix} 1 & 2 \\\\ 1 & 3 \\end{bmatrix}\\)",
+    "finalAnswer": "(C) \\(\\begin{bmatrix} 1 & 2 \\\\ 1 & 3 \\end{bmatrix}\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -557,16 +557,16 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "If \\(A = \\begin{bmatrix} 2 & 0 \\\\ 0 & 5 \\end{bmatrix}\\), then A⁻¹ is equal to",
     "options": [
-      "\\(\\begin{bmatrix} \\frac{1}{2} & 0 \\\\ 0 & \\frac{1}{5} \\end{bmatrix}\\)",
+      "\\(\\begin{bmatrix} \\frac{1}{5} & 0 \\\\ 0 & \\frac{1}{2} \\end{bmatrix}\\)",
       "\\(\\begin{bmatrix} -2 & 0 \\\\ 0 & -5 \\end{bmatrix}\\)",
       "\\(\\begin{bmatrix} 5 & 0 \\\\ 0 & 2 \\end{bmatrix}\\)",
-      "\\(\\begin{bmatrix} \\frac{1}{5} & 0 \\\\ 0 & \\frac{1}{2} \\end{bmatrix}\\)"
+      "\\(\\begin{bmatrix} \\frac{1}{2} & 0 \\\\ 0 & \\frac{1}{5} \\end{bmatrix}\\)"
     ],
     "answer": "\\(\\begin{bmatrix} \\frac{1}{2} & 0 \\\\ 0 & \\frac{1}{5} \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] |A| = 10 ≠ 0 and \\(\\begin{bmatrix} 2 & 0 \\\\ 0 & 5 \\end{bmatrix} \\begin{bmatrix} \\frac{1}{2} & 0 \\\\ 0 & \\frac{1}{5} \\end{bmatrix} = I\\), so \\(A^{-1} = \\begin{bmatrix} \\frac{1}{2} & 0 \\\\ 0 & \\frac{1}{5} \\end{bmatrix}\\). Correct option: (A)."
+      "[1 mark] |A| = 10 ≠ 0 and \\(\\begin{bmatrix} 2 & 0 \\\\ 0 & 5 \\end{bmatrix} \\begin{bmatrix} \\frac{1}{2} & 0 \\\\ 0 & \\frac{1}{5} \\end{bmatrix} = I\\), so \\(A^{-1} = \\begin{bmatrix} \\frac{1}{2} & 0 \\\\ 0 & \\frac{1}{5} \\end{bmatrix}\\). Correct option: (D)."
     ],
-    "finalAnswer": "(A) \\(\\begin{bmatrix} \\frac{1}{2} & 0 \\\\ 0 & \\frac{1}{5} \\end{bmatrix}\\)",
+    "finalAnswer": "(D) \\(\\begin{bmatrix} \\frac{1}{2} & 0 \\\\ 0 & \\frac{1}{5} \\end{bmatrix}\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",

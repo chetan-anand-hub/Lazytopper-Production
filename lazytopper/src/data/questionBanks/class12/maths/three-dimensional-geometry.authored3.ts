@@ -651,16 +651,16 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED3: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The angle between the lines \\(\\frac{x - 1}{3} = \\frac{2 - y}{6} = \\frac{z}{2}\\) and \\(\\frac{x}{6} = \\frac{y + 1}{2} = \\frac{1 - z}{3}\\) is",
+    "questionText": "The angle between the lines \\(\\frac{x - 1}{1} = \\frac{2 - y}{4} = \\frac{z}{8}\\) and \\(\\frac{x}{4} = \\frac{y + 1}{-7} = \\frac{1 - z}{4}\\) is",
     "options": [
       "π/2",
-      "cos⁻¹(36/49)",
-      "cos⁻¹(24/49)",
+      "cos⁻¹(8/81)",
+      "cos⁻¹(56/81)",
       "π/3"
     ],
     "answer": "π/2",
     "solutionSteps": [
-      "[1 mark] In standard form the lines are \\(\\frac{x - 1}{3} = \\frac{y - 2}{-6} = \\frac{z}{2}\\) and \\(\\frac{x}{6} = \\frac{y + 1}{2} = \\frac{z - 1}{-3}\\), with direction ratios 3, −6, 2 and 6, 2, −3. Then (3)(6) + (−6)(2) + (2)(−3) = 0, so the lines are perpendicular. (cos⁻¹(36/49) comes from reading the denominators without rewriting 2 − y and 1 − z, and cos⁻¹(24/49) from rewriting only 1 − z.) Correct option: (A)."
+      "[1 mark] In standard form the lines are \\(\\frac{x - 1}{1} = \\frac{y - 2}{-4} = \\frac{z}{8}\\) and \\(\\frac{x}{4} = \\frac{y + 1}{-7} = \\frac{z - 1}{-4}\\), with direction ratios 1, −4, 8 and 4, −7, −4. Then (1)(4) + (−4)(−7) + (8)(−4) = 0, so the lines are perpendicular. (cos⁻¹(8/81) comes from reading the denominators without rewriting 2 − y and 1 − z, and cos⁻¹(56/81) from rewriting only 1 − z.) Correct option: (A)."
     ],
     "finalAnswer": "(A) π/2",
     "isCompetencyBased": false,

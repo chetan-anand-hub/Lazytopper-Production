@@ -189,7 +189,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The lines \\(\\frac{x - 1}{2} = \\frac{y + 1}{3} = \\frac{z}{1}\\) and \\(\\frac{x - 3}{1} = \\frac{y - 2}{-1} = \\frac{z - 1}{2}\\) intersect. Reason (R) : Two lines in space that are not parallel either intersect or are skew.",
+    "questionText": "Assertion (A) : The lines \\(\\frac{x - 2}{1} = \\frac{y + 3}{2} = \\frac{z - 1}{-1}\\) and \\(\\frac{x - 1}{2} = \\frac{y - 1}{-2} = \\frac{z + 3}{3}\\) intersect. Reason (R) : Two lines in space that are not parallel either intersect or are skew.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -198,7 +198,7 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A general point of the first line is (1 + 2s, −1 + 3s, s) and of the second (3 + t, 2 − t, 1 + 2t). From the x and y coordinates, 2s − t = 2 and 3s + t = 3, so s = 1, t = 0; the z coordinates then agree (1 = 1), so the lines meet at (3, 2, 1) and A is true. R is true, but it only lists the two possibilities and does not show which one holds here, so R does not explain A. Correct option: (B)."
+      "[1 mark] A general point of the first line is (2 + s, −3 + 2s, 1 − s) and of the second (1 + 2t, 1 − 2t, −3 + 3t). From the x and y coordinates, s − 2t = −1 and 2s + 2t = 4, so s = 1, t = 1; the z coordinates then agree (0 = 0), so the lines meet at (3, −1, 0) and A is true. R is true, but it only lists the two possibilities and does not show which one holds here, so R does not explain A. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": true,
@@ -466,14 +466,14 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "The lines \\(\\frac{x - 1}{1} = \\frac{y + 1}{2} = \\frac{z - 2}{-1}\\) and \\(\\frac{x - 1}{2} = \\frac{y - 4}{-1} = \\frac{z - \\lambda}{3}\\) intersect. Find λ and the point of intersection.",
-    "answer": "λ = −3; point (3, 3, 0)",
+    "questionText": "The lines \\(\\frac{x + 1}{2} = \\frac{y - 2}{1} = \\frac{z - 3}{-2}\\) and \\(\\frac{x - 3}{1} = \\frac{y - 5}{1} = \\frac{z - \\lambda}{2}\\) intersect. Find λ and the point of intersection.",
+    "answer": "λ = 5; point (1, 3, 1)",
     "solutionSteps": [
-      "[1 mark] Points: (1 + s, −1 + 2s, 2 − s) and (1 + 2t, 4 − t, λ + 3t).",
-      "[1 mark] Equating x and y: s = 2t and −1 + 2s = 4 − t, so 4t + t = 5 and t = 1, s = 2.",
-      "[1 mark] The point is (3, 3, 0). Equating z: 2 − 2 = λ + 3, so λ = −3."
+      "[1 mark] Points: (−1 + 2s, 2 + s, 3 − 2s) and (3 + t, 5 + t, λ + 2t).",
+      "[1 mark] Equating x and y: 2s − t = 4 and s − t = 3, so s = 1, t = −2.",
+      "[1 mark] The point is (1, 3, 1). Equating z: 3 − 2 = λ − 4, so λ = 5."
     ],
-    "finalAnswer": "λ = −3; point (3, 3, 0)",
+    "finalAnswer": "λ = 5; point (1, 3, 1)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2019-65-2-3-22",
@@ -593,16 +593,16 @@ export const C12_MATHS_THREE_D_GEOMETRY_AUTHORED: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "The lines \\(\\frac{x - 1}{2} = \\frac{y - 2}{3} = \\frac{z - 3}{4}\\) and \\(\\frac{x - 2}{3} = \\frac{y - 3}{4} = \\frac{z - \\lambda}{5}\\) intersect. Find λ, the point of intersection, and the cosine of the acute angle between the lines.",
-    "answer": "λ = 4; (−1, −1, −1); cos θ = 38/(5√58)",
+    "questionText": "The lines \\(\\frac{x - 2}{1} = \\frac{y + 1}{2} = \\frac{z - 3}{2}\\) and \\(\\frac{x + 1}{2} = \\frac{y - 3}{-1} = \\frac{z - \\lambda}{1}\\) intersect. Find λ, the point of intersection, and the cosine of the acute angle between the lines.",
+    "answer": "λ = 3; (3, 1, 5); cos θ = 2/(3√6)",
     "solutionSteps": [
-      "[1 mark] General points: (1 + 2s, 2 + 3s, 3 + 4s) and (2 + 3t, 3 + 4t, λ + 5t).",
-      "[1 mark] Equating x and y: 2s − 3t = 1 and 3s − 4t = 1. Solving, t = −1 and s = −1.",
-      "[1 mark] The point is (1 − 2, 2 − 3, 3 − 4) = (−1, −1, −1).",
-      "[1 mark] Equating z: 3 + 4(−1) = λ + 5(−1), so −1 = λ − 5 and λ = 4.",
-      "[1 mark] cos θ = |2·3 + 3·4 + 4·5|/(√29 · √50) = 38/(5√58) (since √(29 × 50) = 5√58)."
+      "[1 mark] General points: (2 + s, −1 + 2s, 3 + 2s) and (−1 + 2t, 3 − t, λ + t).",
+      "[1 mark] Equating x and y: s − 2t = −3 and 2s + t = 4. Solving, t = 2 and s = 1.",
+      "[1 mark] The point is (2 + 1, −1 + 2, 3 + 2) = (3, 1, 5).",
+      "[1 mark] Equating z: 3 + 2(1) = λ + 2, so λ = 3.",
+      "[1 mark] cos θ = |1·2 + 2·(−1) + 2·1|/(√9 · √6) = 2/(3√6)."
     ],
-    "finalAnswer": "λ = 4; (−1, −1, −1); cos θ = 38/(5√58)",
+    "finalAnswer": "λ = 3; (3, 1, 5); cos θ = 2/(3√6)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2019-65-2-3-22",
