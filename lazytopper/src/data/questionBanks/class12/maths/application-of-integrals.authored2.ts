@@ -13,9 +13,9 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "subject": "Maths",
     "topicKey": "c12-math-application-of-integrals",
     "subtopic": "Area under simple curves: lines, circles, parabolas, ellipses (standard form)",
-    "section": "D",
-    "marks": 5,
-    "format": "Long",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Draw a rough sketch of the curve y = |x − 2|. Using integration, find the area of the region bounded by the curve, the x-axis and the lines x = 0 and x = 5.",
@@ -23,9 +23,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "solutionSteps": [
       "[1 mark] Diagram: the V-shaped graph of y = |x − 2| with vertex (2, 0), meeting x = 0 at (0, 2) and x = 5 at (5, 3); the region between the graph and the x-axis from x = 0 to x = 5 is shaded.",
       "[1 mark] y = 2 − x for x ≤ 2 and y = x − 2 for x ≥ 2, so Area = \\(\\int_{0}^{2} (2 - x)\\,dx + \\int_{2}^{5} (x - 2)\\,dx\\).",
-      "[1 mark] \\(\\int_{0}^{2} (2 - x)\\,dx = \\Big[ 2x - \\frac{x^{2}}{2} \\Big]_{0}^{2}\\) = 2.",
-      "[1 mark] \\(\\int_{2}^{5} (x - 2)\\,dx = \\Big[ \\frac{x^{2}}{2} - 2x \\Big]_{2}^{5}\\) = 5/2 − (−2) = 9/2.",
-      "[1 mark] Area = 2 + 9/2 = 13/2 sq. units."
+      "[1 mark] = \\(\\Big[ 2x - \\frac{x^{2}}{2} \\Big]_{0}^{2} + \\Big[ \\frac{x^{2}}{2} - 2x \\Big]_{2}^{5}\\) = 2 + 9/2 = 13/2 sq. units."
     ],
     "finalAnswer": "13/2 sq. units",
     "isCompetencyBased": false,
@@ -40,19 +38,17 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "subject": "Maths",
     "topicKey": "c12-math-application-of-integrals",
     "subtopic": "Area under simple curves: lines, circles, parabolas, ellipses (standard form)",
-    "section": "D",
-    "marks": 5,
-    "format": "Long",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Using integration, find the area of the region bounded by the curve y = x² + 1, the x-axis and the lines x = −1 and x = 2. Draw a rough sketch of the region.",
     "answer": "6 sq. units",
     "solutionSteps": [
       "[1 mark] Diagram: the upward parabola y = x² + 1 with vertex (0, 1), lying above the x-axis; the vertical lines x = −1 and x = 2; the region under the parabola between them is shaded.",
-      "[1 mark] The curve lies above the x-axis for all x, so Area = \\(\\int_{-1}^{2} (x^{2} + 1)\\,dx\\).",
-      "[1 mark] = \\(\\Big[ \\frac{x^{3}}{3} + x \\Big]_{-1}^{2}\\).",
-      "[1 mark] = (8/3 + 2) − (−1/3 − 1) = 14/3 + 4/3.",
-      "[1 mark] = 6 sq. units."
+      "[1 mark] The curve lies above the x-axis for all x, so Area = \\(\\int_{-1}^{2} (x^{2} + 1)\\,dx = \\Big[ \\frac{x^{3}}{3} + x \\Big]_{-1}^{2}\\).",
+      "[1 mark] = (8/3 + 2) − (−1/3 − 1) = 6 sq. units."
     ],
     "finalAnswer": "6 sq. units",
     "isCompetencyBased": false,
@@ -67,19 +63,17 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "subject": "Maths",
     "topicKey": "c12-math-application-of-integrals",
     "subtopic": "Area under simple curves: lines, circles, parabolas, ellipses (standard form)",
-    "section": "D",
-    "marks": 5,
-    "format": "Long",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
     "questionText": "Using integration, find the area of the region bounded by the line y = 2x − 2, the x-axis and the lines x = −1 and x = 3.",
     "answer": "8 sq. units",
     "solutionSteps": [
       "[1 mark] Diagram: the line y = 2x − 2 crossing the x-axis at (1, 0), through (−1, −4) and (3, 4); the lines x = −1 and x = 3; two shaded triangles: one below the x-axis for −1 ≤ x ≤ 1 and one above it for 1 ≤ x ≤ 3.",
-      "[1 mark] The line meets the x-axis at x = 1. It is below the axis on [−1, 1] and above it on [1, 3], so Area = \\(\\int_{-1}^{1} (2 - 2x)\\,dx + \\int_{1}^{3} (2x - 2)\\,dx\\) (not \\(\\int_{-1}^{3} (2x - 2)\\,dx\\), which is 0).",
-      "[1 mark] \\(\\int_{-1}^{1} (2 - 2x)\\,dx = \\Big[ 2x - x^{2} \\Big]_{-1}^{1}\\) = 1 − (−3) = 4.",
-      "[1 mark] \\(\\int_{1}^{3} (2x - 2)\\,dx = \\Big[ x^{2} - 2x \\Big]_{1}^{3}\\) = 3 − (−1) = 4.",
-      "[1 mark] Area = 4 + 4 = 8 sq. units."
+      "[1 mark] The line meets the x-axis at x = 1; it is below the axis on [−1, 1] and above it on [1, 3], so Area = \\(\\int_{-1}^{1} (2 - 2x)\\,dx + \\int_{1}^{3} (2x - 2)\\,dx\\) (not \\(\\int_{-1}^{3} (2x - 2)\\,dx\\), which is 0).",
+      "[1 mark] = \\(\\Big[ 2x - x^{2} \\Big]_{-1}^{1} + \\Big[ x^{2} - 2x \\Big]_{1}^{3}\\) = 4 + 4 = 8 sq. units."
     ],
     "finalAnswer": "8 sq. units",
     "isCompetencyBased": false,
@@ -94,19 +88,17 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "subject": "Maths",
     "topicKey": "c12-math-application-of-integrals",
     "subtopic": "Area under simple curves: lines, circles, parabolas, ellipses (standard form)",
-    "section": "D",
-    "marks": 5,
-    "format": "Long",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Using integration, find the area of the region in the first quadrant bounded by the parabola y² = 4x, the x-axis and the lines x = 1 and x = 4.",
     "answer": "28/3 sq. units",
     "solutionSteps": [
       "[1 mark] Diagram: the right-opening parabola y² = 4x with vertex at the origin; the lines x = 1 and x = 4; the region above the x-axis, under the upper branch y = 2√x, between x = 1 and x = 4 is shaded.",
-      "[1 mark] In the first quadrant y = 2√x, so Area = \\(\\int_{1}^{4} 2\\sqrt{x}\\,dx\\).",
-      "[1 mark] = \\(\\Big[ \\frac{4}{3} x^{3/2} \\Big]_{1}^{4}\\).",
-      "[1 mark] = (4/3)(8 − 1).",
-      "[1 mark] = 28/3 sq. units."
+      "[1 mark] In the first quadrant y = 2√x, so Area = \\(\\int_{1}^{4} 2\\sqrt{x}\\,dx = \\Big[ \\frac{4}{3} x^{3/2} \\Big]_{1}^{4}\\).",
+      "[1 mark] = (4/3)(8 − 1) = 28/3 sq. units."
     ],
     "finalAnswer": "28/3 sq. units",
     "isCompetencyBased": false,
@@ -153,16 +145,16 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Using integration, find the area of the region bounded by the curve y = x³, the x-axis and the lines x = −2 and x = 1.",
-    "answer": "17/4 sq. units",
+    "questionText": "Draw a rough sketch of the parabola y = x² − 2x. Using integration, find the area of the region bounded by the parabola, the x-axis and the lines x = −1 and x = 3.",
+    "answer": "4 sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: the cubic y = x³ through the origin, (−2, −8) and (1, 1); the lines x = −2 and x = 1; the region below the x-axis for −2 ≤ x ≤ 0 and the region above it for 0 ≤ x ≤ 1 are shaded.",
-      "[1 mark] y = x³ is below the x-axis on [−2, 0] and above it on [0, 1], so Area = \\(\\int_{-2}^{0} (-x^{3})\\,dx + \\int_{0}^{1} x^{3}\\,dx\\).",
-      "[1 mark] \\(\\int_{-2}^{0} (-x^{3})\\,dx = \\Big[ -\\frac{x^{4}}{4} \\Big]_{-2}^{0}\\) = 0 + 4 = 4.",
-      "[1 mark] \\(\\int_{0}^{1} x^{3}\\,dx\\) = 1/4.",
-      "[1 mark] Area = 4 + 1/4 = 17/4 sq. units."
+      "[1 mark] Diagram: the upward parabola y = x² − 2x with vertex (1, −1), meeting the x-axis at (0, 0) and (2, 0), through (−1, 3) and (3, 3); the lines x = −1 and x = 3; the region above the x-axis for −1 ≤ x ≤ 0, the region below it for 0 ≤ x ≤ 2 and the region above it for 2 ≤ x ≤ 3 are shaded.",
+      "[1 mark] y = x(x − 2) ≥ 0 on [−1, 0] and [2, 3], and ≤ 0 on [0, 2], so Area = \\(\\int_{-1}^{0} (x^{2} - 2x)\\,dx - \\int_{0}^{2} (x^{2} - 2x)\\,dx + \\int_{2}^{3} (x^{2} - 2x)\\,dx\\).",
+      "[1 mark] With F(x) = x³/3 − x²: F(−1) = −4/3, F(0) = 0, F(2) = −4/3, F(3) = 0.",
+      "[1 mark] The three parts are 0 − (−4/3) = 4/3, −(−4/3 − 0) = 4/3 and 0 − (−4/3) = 4/3.",
+      "[1 mark] Area = 4/3 + 4/3 + 4/3 = 4 sq. units."
     ],
-    "finalAnswer": "17/4 sq. units",
+    "finalAnswer": "4 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -202,19 +194,17 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "subject": "Maths",
     "topicKey": "c12-math-application-of-integrals",
     "subtopic": "Area under simple curves: lines, circles, parabolas, ellipses (standard form)",
-    "section": "D",
-    "marks": 5,
-    "format": "Long",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Draw a rough sketch of the curve y = 3 − |x − 1|. Using integration, find the area of the region bounded by this curve, the x-axis and the lines x = −1 and x = 3.",
     "answer": "8 sq. units",
     "solutionSteps": [
       "[1 mark] Diagram: the inverted V y = 3 − |x − 1| with peak (1, 3), through (−1, 1) and (3, 1); the lines x = −1 and x = 3; the region between the graph and the x-axis from x = −1 to x = 3 is shaded.",
-      "[1 mark] y = 2 + x for x ≤ 1 and y = 4 − x for x ≥ 1, both positive on [−1, 3]. Area = \\(\\int_{-1}^{1} (2 + x)\\,dx + \\int_{1}^{3} (4 - x)\\,dx\\).",
-      "[1 mark] \\(\\int_{-1}^{1} (2 + x)\\,dx = \\Big[ 2x + \\frac{x^{2}}{2} \\Big]_{-1}^{1}\\) = 5/2 + 3/2 = 4.",
-      "[1 mark] \\(\\int_{1}^{3} (4 - x)\\,dx = \\Big[ 4x - \\frac{x^{2}}{2} \\Big]_{1}^{3}\\) = 15/2 − 7/2 = 4.",
-      "[1 mark] Area = 4 + 4 = 8 sq. units."
+      "[1 mark] y = 2 + x for x ≤ 1 and y = 4 − x for x ≥ 1, both positive on [−1, 3]: Area = \\(\\int_{-1}^{1} (2 + x)\\,dx + \\int_{1}^{3} (4 - x)\\,dx\\).",
+      "[1 mark] = \\(\\Big[ 2x + \\frac{x^{2}}{2} \\Big]_{-1}^{1} + \\Big[ 4x - \\frac{x^{2}}{2} \\Big]_{1}^{3}\\) = 4 + 4 = 8 sq. units."
     ],
     "finalAnswer": "8 sq. units",
     "isCompetencyBased": false,
@@ -229,19 +219,17 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "subject": "Maths",
     "topicKey": "c12-math-application-of-integrals",
     "subtopic": "Area under simple curves: lines, circles, parabolas, ellipses (standard form)",
-    "section": "D",
-    "marks": 5,
-    "format": "Long",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
     "questionText": "Using integration, find the area of the region in the first quadrant bounded by the parabola x² = 4y, the y-axis and the lines y = 1 and y = 9.",
     "answer": "104/3 sq. units",
     "solutionSteps": [
       "[1 mark] Diagram: the upward parabola x² = 4y with vertex at the origin; the horizontal lines y = 1 and y = 9; the region between the y-axis and the right branch x = 2√y, from y = 1 to y = 9, is shaded (horizontal strips).",
-      "[1 mark] The region is bounded by the y-axis, so take horizontal strips: in the first quadrant x = 2√y, and Area = \\(\\int_{1}^{9} 2\\sqrt{y}\\,dy\\).",
-      "[1 mark] = \\(\\Big[ \\frac{4}{3} y^{3/2} \\Big]_{1}^{9}\\).",
-      "[1 mark] = (4/3)(27 − 1).",
-      "[1 mark] = 104/3 sq. units."
+      "[1 mark] The region is bounded by the y-axis, so take horizontal strips: x = 2√y and Area = \\(\\int_{1}^{9} 2\\sqrt{y}\\,dy = \\Big[ \\frac{4}{3} y^{3/2} \\Big]_{1}^{9}\\).",
+      "[1 mark] = (4/3)(27 − 1) = 104/3 sq. units."
     ],
     "finalAnswer": "104/3 sq. units",
     "isCompetencyBased": false,
@@ -288,16 +276,16 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Using integration, find the area of the region in the first quadrant bounded by the circle x² + y² = 16, the x-axis and the lines x = 0 and x = 2.",
-    "answer": "(2√3 + 4π/3) sq. units",
+    "questionText": "Using integration, find the area of the region in the first quadrant bounded by the circle x² + y² = 8, the x-axis and the lines x = 0 and x = 2.",
+    "answer": "(2 + π) sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: the circle x² + y² = 16 centred at the origin with radius 4; the line x = 2; the region in the first quadrant between the y-axis and x = 2, under the arc and above the x-axis, is shaded.",
-      "[1 mark] In the first quadrant y = √(16 − x²), so Area = \\(\\int_{0}^{2} \\sqrt{16 - x^{2}}\\,dx\\).",
-      "[1 mark] = \\(\\Big[ \\frac{x}{2}\\sqrt{16 - x^{2}} + 8\\sin^{-1}\\frac{x}{4} \\Big]_{0}^{2}\\).",
-      "[1 mark] = √12 + 8 sin⁻¹(1/2) = 2√3 + 8(π/6).",
-      "[1 mark] = 2√3 + 4π/3 sq. units."
+      "[1 mark] Diagram: the circle x² + y² = 8 centred at the origin with radius 2√2; the line x = 2 meeting the circle at (2, 2); the region in the first quadrant between the y-axis and x = 2, under the arc and above the x-axis, is shaded.",
+      "[1 mark] In the first quadrant y = √(8 − x²), so Area = \\(\\int_{0}^{2} \\sqrt{8 - x^{2}}\\,dx\\).",
+      "[1 mark] = \\(\\Big[ \\frac{x}{2}\\sqrt{8 - x^{2}} + 4\\sin^{-1}\\frac{x}{2\\sqrt{2}} \\Big]_{0}^{2}\\).",
+      "[1 mark] = (2/2)(2) + 4 sin⁻¹(1/√2) = 2 + 4(π/4).",
+      "[1 mark] = (2 + π) sq. units."
     ],
-    "finalAnswer": "(2√3 + 4π/3) sq. units",
+    "finalAnswer": "(2 + π) sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -315,16 +303,19 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Using integration, find the area of the triangle whose vertices are A(1, 0), B(2, 2) and C(3, 1).",
-    "answer": "Area = 1 + 3/2 − 1 = 3/2 sq. units",
+    "questionText": "Using integration, find the area of the triangle whose vertices are A(1, 1), B(3, 5) and C(5, 2).",
+    "answer": "7 sq. units",
     "solutionSteps": [
-      "[1.5 marks] The sides are AB: y = 2x − 2, BC: y = 4 − x and AC: y = (x − 1)/2 (½ mark each).",
-      "[1 mark] Diagram: triangle with vertices A(1, 0), B(2, 2), C(3, 1); AB and BC form the upper boundary, AC the lower; the triangle is shaded.",
-      "[1 mark] Area = \\(\\int_{1}^{2} (2x - 2)\\,dx + \\int_{2}^{3} (4 - x)\\,dx - \\int_{1}^{3} \\frac{x - 1}{2}\\,dx\\).",
-      "[1 mark] The three integrals are 1, 3/2 and 1 (½ if one is wrong).",
-      "[0.5 mark] Area = 1 + 3/2 − 1 = 3/2 sq. units"
+      "[0.5 mark] The side AB lies on y = 2x − 1.",
+      "[0.5 mark] The side BC lies on y = (19 − 3x)/2.",
+      "[0.5 mark] The side AC lies on y = (x + 3)/4.",
+      "[1 mark] Diagram: triangle with vertices A(1, 1), B(3, 5), C(5, 2); AB and BC form the upper boundary, AC the lower; the triangle is shaded.",
+      "[1 mark] Area = \\(\\int_{1}^{3} (2x - 1)\\,dx + \\int_{3}^{5} \\frac{19 - 3x}{2}\\,dx - \\int_{1}^{5} \\frac{x + 3}{4}\\,dx\\).",
+      "[0.5 mark] \\(\\int_{1}^{3} (2x - 1)\\,dx = \\Big[ x^{2} - x \\Big]_{1}^{3}\\) = 6 and \\(\\int_{3}^{5} \\frac{19 - 3x}{2}\\,dx = \\frac{1}{2}\\Big[ 19x - \\frac{3x^{2}}{2} \\Big]_{3}^{5}\\) = 7.",
+      "[0.5 mark] \\(\\int_{1}^{5} \\frac{x + 3}{4}\\,dx = \\frac{1}{4}\\Big[ \\frac{x^{2}}{2} + 3x \\Big]_{1}^{5}\\) = 6.",
+      "[0.5 mark] Area = 6 + 7 − 6 = 7 sq. units."
     ],
-    "finalAnswer": "Area = 1 + 3/2 − 1 = 3/2 sq. units",
+    "finalAnswer": "7 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -343,15 +334,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Using integration, find the area of the triangular region bounded by the lines x − y + 1 = 0, 2x + y − 7 = 0 and the x-axis.",
-    "answer": "Area = 9/2 + 9/4 = 27/4 sq. units",
+    "answer": "27/4 sq. units",
     "solutionSteps": [
-      "[1.5 marks] Vertices: x − y + 1 = 0 meets the x-axis at A(−1, 0); 2x + y − 7 = 0 meets it at B(7/2, 0); the two lines meet at C(2, 3) (½ mark each).",
+      "[0.5 mark] x − y + 1 = 0 meets the x-axis at A(−1, 0).",
+      "[0.5 mark] 2x + y − 7 = 0 meets the x-axis at B(7/2, 0).",
+      "[0.5 mark] The two lines meet at C(2, 3).",
       "[1 mark] Diagram: triangle ABC with A(−1, 0) and B(7/2, 0) on the x-axis and apex C(2, 3); AC on y = x + 1 and CB on y = 7 − 2x; the triangle is shaded.",
       "[1 mark] Area = \\(\\int_{-1}^{2} (x + 1)\\,dx + \\int_{2}^{7/2} (7 - 2x)\\,dx\\).",
-      "[1 mark] \\(\\Big[ \\frac{x^{2}}{2} + x \\Big]_{-1}^{2}\\) = 4 + 1/2 = 9/2 and \\(\\Big[ 7x - x^{2} \\Big]_{2}^{7/2}\\) = 49/4 − 10 = 9/4.",
-      "[0.5 mark] Area = 9/2 + 9/4 = 27/4 sq. units"
+      "[0.5 mark] \\(\\Big[ \\frac{x^{2}}{2} + x \\Big]_{-1}^{2}\\) = 4 + 1/2 = 9/2.",
+      "[0.5 mark] \\(\\Big[ 7x - x^{2} \\Big]_{2}^{7/2}\\) = 49/4 − 10 = 9/4.",
+      "[0.5 mark] Area = 9/2 + 9/4 = 27/4 sq. units."
     ],
-    "finalAnswer": "Area = 9/2 + 9/4 = 27/4 sq. units",
+    "finalAnswer": "27/4 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -370,15 +364,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Using integration, find the area of the triangle formed by the lines y = 2x, x − 2y = 0 and x + y = 6.",
-    "answer": "Area = 3 + 3 = 6 sq. units",
+    "answer": "6 sq. units",
     "solutionSteps": [
-      "[1.5 marks] Vertices: y = 2x and x − 2y = 0 meet at O(0, 0); y = 2x and x + y = 6 meet at P(2, 4); x − 2y = 0 and x + y = 6 meet at Q(4, 2) (½ mark each).",
+      "[0.5 mark] y = 2x and x − 2y = 0 meet at O(0, 0).",
+      "[0.5 mark] y = 2x and x + y = 6 meet at P(2, 4).",
+      "[0.5 mark] x − 2y = 0 and x + y = 6 meet at Q(4, 2).",
       "[1 mark] Diagram: triangle OPQ with O(0, 0), P(2, 4), Q(4, 2); OP on y = 2x and PQ on y = 6 − x form the upper boundary, OQ on y = x/2 the lower; the triangle is shaded.",
       "[1 mark] Area = \\(\\int_{0}^{2} \\left( 2x - \\frac{x}{2} \\right) dx + \\int_{2}^{4} \\left( 6 - x - \\frac{x}{2} \\right) dx\\).",
-      "[1 mark] \\(\\int_{0}^{2} \\frac{3x}{2}\\,dx\\) = 3 and \\(\\Big[ 6x - \\frac{3x^{2}}{4} \\Big]_{2}^{4}\\) = 12 − 9 = 3.",
-      "[0.5 mark] Area = 3 + 3 = 6 sq. units"
+      "[0.5 mark] \\(\\int_{0}^{2} \\frac{3x}{2}\\,dx\\) = 3.",
+      "[0.5 mark] \\(\\Big[ 6x - \\frac{3x^{2}}{4} \\Big]_{2}^{4}\\) = 12 − 9 = 3.",
+      "[0.5 mark] Area = 3 + 3 = 6 sq. units."
     ],
-    "finalAnswer": "Area = 3 + 3 = 6 sq. units",
+    "finalAnswer": "6 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -397,15 +394,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
     "questionText": "Using integration, find the area of the triangular region whose sides lie along the lines y = 2x + 3, x + y = 6 and x + 4y = 3.",
-    "answer": "Area = 6 + 12 − 0 = 18 sq. units",
+    "answer": "18 sq. units",
     "solutionSteps": [
-      "[1.5 marks] Vertices: y = 2x + 3 and x + y = 6 meet at A(1, 5); y = 2x + 3 and x + 4y = 3 meet at B(−1, 1); x + y = 6 and x + 4y = 3 meet at C(7, −1) (½ mark each).",
+      "[0.5 mark] y = 2x + 3 and x + y = 6 meet at A(1, 5).",
+      "[0.5 mark] y = 2x + 3 and x + 4y = 3 meet at B(−1, 1).",
+      "[0.5 mark] x + y = 6 and x + 4y = 3 meet at C(7, −1).",
       "[1 mark] Diagram: triangle ABC with A(1, 5), B(−1, 1), C(7, −1); BA on y = 2x + 3 and AC on y = 6 − x form the upper boundary, BC on y = (3 − x)/4 the lower; BC crosses the x-axis at (3, 0); the triangle is shaded.",
       "[1 mark] Area = \\(\\int_{-1}^{1} (2x + 3)\\,dx + \\int_{1}^{7} (6 - x)\\,dx - \\int_{-1}^{7} \\frac{3 - x}{4}\\,dx\\) (upper boundary minus lower boundary; this holds even where the lower line goes below the x-axis).",
-      "[1 mark] The three integrals are 6, 12 and 0 (½ if one is wrong).",
-      "[0.5 mark] Area = 6 + 12 − 0 = 18 sq. units"
+      "[0.5 mark] \\(\\int_{-1}^{1} (2x + 3)\\,dx\\) = 6 and \\(\\int_{1}^{7} (6 - x)\\,dx\\) = 12.",
+      "[0.5 mark] \\(\\int_{-1}^{7} \\frac{3 - x}{4}\\,dx = \\frac{1}{4}\\Big[ 3x - \\frac{x^{2}}{2} \\Big]_{-1}^{7}\\) = 0.",
+      "[0.5 mark] Area = 6 + 12 − 0 = 18 sq. units."
     ],
-    "finalAnswer": "Area = 6 + 12 − 0 = 18 sq. units",
+    "finalAnswer": "18 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -421,18 +421,21 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Using integration, find the area of the triangle formed by the lines 3x − 2y + 7 = 0, x + 2y − 11 = 0 and x − 2y + 5 = 0.",
-    "answer": "Area = 7 + 9 − 12 = 4 sq. units",
+    "answer": "4 sq. units",
     "solutionSteps": [
-      "[1.5 marks] Vertices: 3x − 2y + 7 = 0 and x − 2y + 5 = 0 meet at A(−1, 2); 3x − 2y + 7 = 0 and x + 2y − 11 = 0 meet at B(1, 5); x + 2y − 11 = 0 and x − 2y + 5 = 0 meet at C(3, 4) (½ mark each).",
+      "[0.5 mark] 3x − 2y + 7 = 0 and x − 2y + 5 = 0 meet at A(−1, 2).",
+      "[0.5 mark] 3x − 2y + 7 = 0 and x + 2y − 11 = 0 meet at B(1, 5).",
+      "[0.5 mark] x + 2y − 11 = 0 and x − 2y + 5 = 0 meet at C(3, 4).",
       "[1 mark] Diagram: triangle ABC with A(−1, 2), B(1, 5), C(3, 4); AB on y = (3x + 7)/2 and BC on y = (11 − x)/2 form the upper boundary, AC on y = (x + 5)/2 the lower; the triangle is shaded.",
       "[1 mark] Area = \\(\\int_{-1}^{1} \\frac{3x + 7}{2}\\,dx + \\int_{1}^{3} \\frac{11 - x}{2}\\,dx - \\int_{-1}^{3} \\frac{x + 5}{2}\\,dx\\).",
-      "[1 mark] The three integrals are 7, 9 and 12 (½ if one is wrong).",
-      "[0.5 mark] Area = 7 + 9 − 12 = 4 sq. units"
+      "[0.5 mark] \\(\\int_{-1}^{1} \\frac{3x + 7}{2}\\,dx\\) = 7 and \\(\\int_{1}^{3} \\frac{11 - x}{2}\\,dx\\) = 9.",
+      "[0.5 mark] \\(\\int_{-1}^{3} \\frac{x + 5}{2}\\,dx\\) = 12.",
+      "[0.5 mark] Area = 7 + 9 − 12 = 4 sq. units."
     ],
-    "finalAnswer": "Area = 7 + 9 − 12 = 4 sq. units",
+    "finalAnswer": "4 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -454,7 +457,8 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "answer": "10/3 sq. units",
     "solutionSteps": [
       "[1 mark] Diagram: the upward parabola x² = 2y and the line x + y = 4 meeting at P(2, 2); the line meets the x-axis at Q(4, 0); the region OPQ bounded by the arc OP, the segment PQ and the x-axis is shaded.",
-      "[1 mark] x² = 2(4 − x) gives x² + 2x − 8 = (x + 4)(x − 2) = 0, so in the first quadrant P(2, 2) (½); the line meets the x-axis at Q(4, 0) (½).",
+      "[0.5 mark] x² = 2(4 − x) gives x² + 2x − 8 = (x + 4)(x − 2) = 0, so in the first quadrant the parabola and the line meet at P(2, 2).",
+      "[0.5 mark] The line meets the x-axis at Q(4, 0).",
       "[1 mark] Area = \\(\\int_{0}^{2} \\frac{x^{2}}{2}\\,dx + \\int_{2}^{4} (4 - x)\\,dx\\).",
       "[1 mark] = \\(\\Big[ \\frac{x^{3}}{6} \\Big]_{0}^{2} + \\Big[ 4x - \\frac{x^{2}}{2} \\Big]_{2}^{4}\\) = 4/3 + (8 − 6).",
       "[1 mark] = 4/3 + 2 = 10/3 sq. units."
@@ -481,7 +485,8 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "answer": "14/3 sq. units",
     "solutionSteps": [
       "[1 mark] Diagram: the right-opening parabola y² = 2x (upper branch y = √(2x)) and the line x + y = 4 meeting at P(2, 2); the line meets the x-axis at Q(4, 0); the region OPQ under the arc OP and the segment PQ, above the x-axis, is shaded.",
-      "[1 mark] y² = 2(4 − y) gives y² + 2y − 8 = (y + 4)(y − 2) = 0, so y = 2 (first quadrant) and P(2, 2) (½); the line meets the x-axis at Q(4, 0) (½).",
+      "[0.5 mark] y² = 2(4 − y) gives y² + 2y − 8 = (y + 4)(y − 2) = 0, so y = 2 (first quadrant): the parabola and the line meet at P(2, 2).",
+      "[0.5 mark] The line meets the x-axis at Q(4, 0).",
       "[1 mark] Area = \\(\\int_{0}^{2} \\sqrt{2x}\\,dx + \\int_{2}^{4} (4 - x)\\,dx\\).",
       "[1 mark] = \\(\\Big[ \\frac{2\\sqrt{2}}{3} x^{3/2} \\Big]_{0}^{2} + \\Big[ 4x - \\frac{x^{2}}{2} \\Big]_{2}^{4}\\) = (2√2/3)(2√2) + 2 = 8/3 + 2.",
       "[1 mark] = 14/3 sq. units."
@@ -557,7 +562,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "A start-up's logo is the region enclosed between the graph of y = |x − 1| and the line y = 2 (units in cm). Based on the above information, answer the following questions: (i) Find the points where the line y = 2 meets the graph of y = |x − 1|. (ii) Write |x − 1| without the modulus sign on each part of the interval [−1, 3]. (iii) Using integration, find the area of the logo.",
     "answer": "(i) (−1, 2) and (3, 2) (ii) 1 − x on [−1, 1]; x − 1 on [1, 3] (iii) 4 cm²",
@@ -736,18 +741,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The line x = 2 meets the parabola y² = 8x at the points:",
+    "questionText": "The line x = 3 meets the parabola y² = 12x at the points:",
     "options": [
-      "(2, 4) and (2, −4)",
-      "(4, 2) and (4, −2)",
-      "(2, 8) and (2, −8)",
-      "(2, 2√2) and (2, −2√2)"
+      "(3, 12) and (3, −12)",
+      "(3, 2√3) and (3, −2√3)",
+      "(3, 6) and (3, −6)",
+      "(6, 3) and (6, −3)"
     ],
-    "answer": "(2, 4) and (2, −4)",
+    "answer": "(3, 6) and (3, −6)",
     "solutionSteps": [
-      "[1 mark] Putting x = 2 in y² = 8x gives y² = 16, so y = ±4. The points are (2, 4) and (2, −4). Correct option: (A)."
+      "[1 mark] Putting x = 3 in y² = 12x gives y² = 36, so y = ±6. The points are (3, 6) and (3, −6). Correct option: (C)."
     ],
-    "finalAnswer": "(A) (2, 4) and (2, −4)",
+    "finalAnswer": "(C) (3, 6) and (3, −6)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -767,16 +772,16 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "bloomSkill": "Applying",
     "questionText": "The area (in sq. units) of the region in the first quadrant bounded by the parabola y² = 4x, the line x = 1 and the x-axis is:",
     "options": [
-      "4/3",
       "8/3",
       "2/3",
-      "16/3"
+      "16/3",
+      "4/3"
     ],
     "answer": "4/3",
     "solutionSteps": [
-      "[1 mark] In the first quadrant y = 2√x, so Area = \\(\\int_{0}^{1} 2\\sqrt{x}\\,dx = \\frac{4}{3}\\Big[ x^{3/2} \\Big]_{0}^{1}\\) = 4/3. (8/3 is the area on both sides of the x-axis.) Correct option: (A)."
+      "[1 mark] In the first quadrant y = 2√x, so Area = \\(\\int_{0}^{1} 2\\sqrt{x}\\,dx = \\frac{4}{3}\\Big[ x^{3/2} \\Big]_{0}^{1}\\) = 4/3. (8/3 is the area on both sides of the x-axis.) Correct option: (D)."
     ],
-    "finalAnswer": "(A) 4/3",
+    "finalAnswer": "(D) 4/3",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -825,16 +830,16 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "bloomSkill": "Applying",
     "questionText": "The area (in sq. units) of the region in the first quadrant bounded by the parabola y = x², the line y = 4 and the y-axis is:",
     "options": [
+      "4/3",
       "16/3",
       "8/3",
-      "32/3",
-      "4/3"
+      "32/3"
     ],
     "answer": "16/3",
     "solutionSteps": [
-      "[1 mark] Taking horizontal strips, x = √y for 0 ≤ y ≤ 4, so Area = \\(\\int_{0}^{4} \\sqrt{y}\\,dy = \\frac{2}{3}\\Big[ y^{3/2} \\Big]_{0}^{4}\\) = 16/3. (8/3 is the area under the parabola from x = 0 to x = 2.) Correct option: (A)."
+      "[1 mark] Taking horizontal strips, x = √y for 0 ≤ y ≤ 4, so Area = \\(\\int_{0}^{4} \\sqrt{y}\\,dy = \\frac{2}{3}\\Big[ y^{3/2} \\Big]_{0}^{4}\\) = 16/3. (8/3 is the area under the parabola from x = 0 to x = 2.) Correct option: (B)."
     ],
-    "finalAnswer": "(A) 16/3",
+    "finalAnswer": "(B) 16/3",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -854,16 +859,16 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "bloomSkill": "Applying",
     "questionText": "The area of the shaded region in the figure is given by: [Figure: first-quadrant axes x from 0 to 3 and y from 0 to 5; the parabola y = x² drawn from (0, 0) to (2, 4) and labelled; the vertical line x = 2 drawn and labelled; the region under the parabola, above the x-axis, from x = 0 to x = 2 is shaded.]",
     "options": [
-      "\\(\\int_{0}^{2} x^{2}\\,dx\\)",
-      "\\(\\int_{0}^{4} x^{2}\\,dx\\)",
       "\\(\\int_{0}^{2} \\sqrt{x}\\,dx\\)",
-      "\\(\\int_{0}^{4} \\sqrt{y}\\,dy\\)"
+      "\\(\\int_{0}^{4} \\sqrt{y}\\,dy\\)",
+      "\\(\\int_{0}^{2} x^{2}\\,dx\\)",
+      "\\(\\int_{0}^{4} x^{2}\\,dx\\)"
     ],
     "answer": "\\(\\int_{0}^{2} x^{2}\\,dx\\)",
     "solutionSteps": [
-      "[1 mark] The shaded region lies under y = x² between x = 0 and x = 2, so its area is \\(\\int_{0}^{2} x^{2}\\,dx\\). Correct option: (A)."
+      "[1 mark] The shaded region lies under y = x² between x = 0 and x = 2, so its area is \\(\\int_{0}^{2} x^{2}\\,dx\\). Correct option: (C)."
     ],
-    "finalAnswer": "(A) \\(\\int_{0}^{2} x^{2}\\,dx\\)",
+    "finalAnswer": "(C) \\(\\int_{0}^{2} x^{2}\\,dx\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -883,16 +888,16 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "bloomSkill": "Applying",
     "questionText": "The area of the shaded region in the figure is given by: [Figure: first-quadrant axes x from 0 to 5 and y from 0 to 3; the curve x = y² (the upper branch y = √x) drawn from (0, 0) to (4, 2) and labelled; the horizontal line y = 2 drawn and labelled; the region between the y-axis and the curve, from y = 0 to y = 2, is shaded.]",
     "options": [
-      "\\(\\int_{0}^{2} y^{2}\\,dy\\)",
       "\\(\\int_{0}^{4} \\sqrt{x}\\,dx\\)",
       "\\(\\int_{0}^{2} \\sqrt{x}\\,dx\\)",
-      "\\(\\int_{0}^{4} (2 + \\sqrt{x})\\,dx\\)"
+      "\\(\\int_{0}^{4} (2 + \\sqrt{x})\\,dx\\)",
+      "\\(\\int_{0}^{2} y^{2}\\,dy\\)"
     ],
     "answer": "\\(\\int_{0}^{2} y^{2}\\,dy\\)",
     "solutionSteps": [
-      "[1 mark] The shaded region lies between the y-axis and the curve x = y² for 0 ≤ y ≤ 2, so with horizontal strips its area is \\(\\int_{0}^{2} y^{2}\\,dy\\). Option (B) is the area under the curve instead. Correct option: (A)."
+      "[1 mark] The shaded region lies between the y-axis and the curve x = y² for 0 ≤ y ≤ 2, so with horizontal strips its area is \\(\\int_{0}^{2} y^{2}\\,dy\\). Option (A) is the area under the curve instead. Correct option: (D)."
     ],
-    "finalAnswer": "(A) \\(\\int_{0}^{2} y^{2}\\,dy\\)",
+    "finalAnswer": "(D) \\(\\int_{0}^{2} y^{2}\\,dy\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -941,16 +946,16 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2: CanonicalQuestion[] =
     "bloomSkill": "Analysing",
     "questionText": "The area of the shaded region in the figure is given by: [Figure: axes x from −3 to 3 and y from −5 to 2; the parabola y = x² − 4 drawn and labelled, with vertex (0, −4), meeting the x-axis at (−2, 0) and (2, 0); the region between the x-axis and the parabola, below the x-axis, from x = −2 to x = 2 is shaded.]",
     "options": [
+      "\\(\\int_{0}^{2} (4 - x^{2})\\,dx\\)",
       "\\(\\int_{-2}^{2} (4 - x^{2})\\,dx\\)",
       "\\(\\int_{-2}^{2} (x^{2} - 4)\\,dx\\)",
-      "\\(2\\int_{0}^{2} (x^{2} - 4)\\,dx\\)",
-      "\\(\\int_{0}^{2} (4 - x^{2})\\,dx\\)"
+      "\\(2\\int_{0}^{2} (x^{2} - 4)\\,dx\\)"
     ],
     "answer": "\\(\\int_{-2}^{2} (4 - x^{2})\\,dx\\)",
     "solutionSteps": [
-      "[1 mark] The shaded region lies below the x-axis, where x² − 4 ≤ 0, so its area is \\(\\int_{-2}^{2} \\left( 0 - (x^{2} - 4) \\right) dx = \\int_{-2}^{2} (4 - x^{2})\\,dx\\). Options (B) and (C) are negative; (D) is only half the region. Correct option: (A)."
+      "[1 mark] The shaded region lies below the x-axis, where x² − 4 ≤ 0, so its area is \\(\\int_{-2}^{2} \\left( 0 - (x^{2} - 4) \\right) dx = \\int_{-2}^{2} (4 - x^{2})\\,dx\\). Options (C) and (D) are negative; (A) is only half the region. Correct option: (B)."
     ],
-    "finalAnswer": "(A) \\(\\int_{-2}^{2} (4 - x^{2})\\,dx\\)",
+    "finalAnswer": "(B) \\(\\int_{-2}^{2} (4 - x^{2})\\,dx\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",

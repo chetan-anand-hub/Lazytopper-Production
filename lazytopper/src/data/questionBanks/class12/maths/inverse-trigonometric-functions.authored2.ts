@@ -18,17 +18,19 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED2: CanonicalQuestion[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A solar panel on a school roof in Bhopal turns during the day to follow the sun. The angle (in radians) that the panel makes with the eastern horizon, x hours after 6 a.m., is modelled by θ(x) = cos⁻¹((x − 6)/6), where cos⁻¹ takes its principal value. Based on the above information, answer the following questions: (i) Find the domain of θ, that is, the values of x for which θ(x) is defined. (ii) Find the range of θ. (iii)(a) Find the angle of the panel at 9 a.m.",
-    "answer": "(i) [0, 12] (ii) [0, π] (iii)(a) 2π/3",
+    "questionText": "A solar panel on a school roof in Bhopal turns during the day to follow the sun. The angle (in radians) that the panel makes with the western horizon, x hours after 6 a.m., is modelled by θ(x) = cos⁻¹((x − 6)/6), where cos⁻¹ takes its principal value. Based on the above information, answer the following questions: (i) Find the domain of θ, that is, the values of x for which θ(x) is defined. (ii) Find the range of θ. (iii)(a) Find the angle of the panel at 9 a.m. Through what angle does the panel turn between 9 a.m. and 3 p.m.?",
+    "answer": "(i) [0, 12] (ii) [0, π] (iii)(a) 2π/3 at 9 a.m.; it turns through π/3 between 9 a.m. and 3 p.m.",
     "solutionSteps": [
       "[0.5 mark] (i) cos⁻¹ is defined only for −1 ≤ (x − 6)/6 ≤ 1, i.e. −6 ≤ x − 6 ≤ 6.",
       "[0.5 mark] So the domain is [0, 12] (from 6 a.m. to 6 p.m.).",
       "[0.5 mark] (ii) As x runs over [0, 12], (x − 6)/6 takes every value in [−1, 1].",
       "[0.5 mark] So the range of θ is the principal value branch of cos⁻¹: [0, π].",
-      "[1 mark] (iii)(a) At 9 a.m., x = 3, so θ = cos⁻¹((3 − 6)/6) = cos⁻¹(−1/2).",
-      "[1 mark] The principal value is π − π/3 = 2π/3 (it lies in [0, π])."
+      "[0.5 mark] (iii)(a) At 9 a.m., x = 3, so θ = cos⁻¹((3 − 6)/6) = cos⁻¹(−1/2).",
+      "[0.5 mark] The principal value is π − π/3 = 2π/3.",
+      "[0.5 mark] At 3 p.m., x = 9, so θ = cos⁻¹(1/2) = π/3.",
+      "[0.5 mark] The panel turns through 2π/3 − π/3 = π/3."
     ],
-    "finalAnswer": "(i) [0, 12] (ii) [0, π] (iii)(a) 2π/3",
+    "finalAnswer": "(i) [0, 12] (ii) [0, π] (iii)(a) 2π/3 at 9 a.m.; it turns through π/3 between 9 a.m. and 3 p.m.",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -46,7 +48,7 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED2: CanonicalQuestion[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A solar panel on a school roof in Bhopal turns during the day to follow the sun. The angle (in radians) that the panel makes with the eastern horizon, x hours after 6 a.m., is modelled by θ(x) = cos⁻¹((x − 6)/6), where cos⁻¹ takes its principal value. Based on the above information, answer the following questions: (i) Find the domain of θ, that is, the values of x for which θ(x) is defined. (ii) Find the range of θ. (iii)(b) At what time of the day is the angle of the panel π/3?",
+    "questionText": "A solar panel on a school roof in Bhopal turns during the day to follow the sun. The angle (in radians) that the panel makes with the western horizon, x hours after 6 a.m., is modelled by θ(x) = cos⁻¹((x − 6)/6), where cos⁻¹ takes its principal value. Based on the above information, answer the following questions: (i) Find the domain of θ, that is, the values of x for which θ(x) is defined. (ii) Find the range of θ. (iii)(b) At what time of the day is the angle of the panel π/3?",
     "answer": "(i) [0, 12] (ii) [0, π] (iii)(b) x = 9, i.e. 3 p.m.",
     "solutionSteps": [
       "[0.5 mark] (i) cos⁻¹ is defined only for −1 ≤ (x − 6)/6 ≤ 1, i.e. −6 ≤ x − 6 ≤ 6.",
@@ -68,21 +70,23 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED2: CanonicalQuestion[] = [
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-inverse-trigonometric-functions",
-    "subtopic": "Graphs of inverse trigonometric functions",
+    "subtopic": "Definition, range, domain, principal value branch",
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A swing in a park in Guwahati hangs from chains 2 m long. When the seat is x m to the right of its lowest position (x negative to the left), the angle the chains make with the vertical is θ = sin⁻¹(x/2), where sin⁻¹ takes its principal value. Based on the above information, answer the following questions: (i) Find the domain of the function θ = sin⁻¹(x/2). (ii) Write the range of θ. (iii)(a) Find the angle θ when the seat is 1 m to the left of its lowest position.",
-    "answer": "(i) [−2, 2] (ii) [−π/2, π/2] (iii)(a) θ = −π/6",
+    "questionText": "A swing in a park in Guwahati hangs from chains 2 m long. When the seat is x m to the right of its lowest position (x negative to the left), the angle the chains make with the vertical is θ = sin⁻¹(x/2), where sin⁻¹ takes its principal value. Based on the above information, answer the following questions: (i) Find the domain of the function θ = sin⁻¹(x/2). (ii) Write the range of θ. (iii)(a) Find the angle θ when the seat is 1 m to the left of its lowest position. Also find how far to the right of its lowest position the seat is when θ = π/3.",
+    "answer": "(i) [−2, 2] (ii) [−π/2, π/2] (iii)(a) θ = −π/6; x = √3 m",
     "solutionSteps": [
       "[1 mark] (i) sin⁻¹ needs −1 ≤ x/2 ≤ 1, so the domain is [−2, 2].",
       "[1 mark] (ii) The range is the principal value branch of sin⁻¹: [−π/2, π/2].",
-      "[1 mark] (iii)(a) To the left, x = −1, so θ = sin⁻¹(−1/2).",
-      "[1 mark] The principal value in [−π/2, π/2] is −π/6, i.e. the chains are at π/6 to the vertical, on the left."
+      "[0.5 mark] (iii)(a) To the left, x = −1, so θ = sin⁻¹(−1/2).",
+      "[0.5 mark] The principal value in [−π/2, π/2] is −π/6.",
+      "[0.5 mark] θ = π/3 gives x/2 = sin(π/3) = √3/2.",
+      "[0.5 mark] So x = √3 m to the right."
     ],
-    "finalAnswer": "(i) [−2, 2] (ii) [−π/2, π/2] (iii)(a) θ = −π/6",
+    "finalAnswer": "(i) [−2, 2] (ii) [−π/2, π/2] (iii)(a) θ = −π/6; x = √3 m",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -98,19 +102,19 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED2: CanonicalQuestion[] = [
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A swing in a park in Guwahati hangs from chains 2 m long. When the seat is x m to the right of its lowest position (x negative to the left), the angle the chains make with the vertical is θ = sin⁻¹(x/2), where sin⁻¹ takes its principal value. Based on the above information, answer the following questions: (i) Find the domain of the function θ = sin⁻¹(x/2). (ii) Write the range of θ. (iii)(b) Describe the graph of θ = sin⁻¹(x/2): give its end-points and the point where it crosses the x-axis, and say whether θ increases or decreases with x. Hence find x when θ = π/4.",
-    "answer": "(i) [−2, 2] (ii) [−π/2, π/2] (iii)(b) from (−2, −π/2) to (2, π/2) through (0, 0), increasing; x = √2 m",
+    "questionText": "A swing in a park in Guwahati hangs from chains 2 m long. When the seat is x m to the right of its lowest position (x negative to the left), the angle the chains make with the vertical is θ = sin⁻¹(x/2), where sin⁻¹ takes its principal value. Based on the above information, answer the following questions: (i) Find the domain of the function θ = sin⁻¹(x/2). (ii) Write the range of θ. (iii)(b) Describe the graph of θ = sin⁻¹(x/2): give its end-points and the point where it crosses the x-axis, and say whether θ increases or decreases with x.",
+    "answer": "(i) [−2, 2] (ii) [−π/2, π/2] (iii)(b) from (−2, −π/2) to (2, π/2) through (0, 0); θ increases with x",
     "solutionSteps": [
       "[1 mark] (i) sin⁻¹ needs −1 ≤ x/2 ≤ 1, so the domain is [−2, 2].",
       "[1 mark] (ii) The range is the principal value branch of sin⁻¹: [−π/2, π/2].",
-      "[0.5 mark] (iii)(b) The graph runs from (−2, −π/2) to (2, π/2) and crosses the x-axis at (0, 0).",
-      "[0.5 mark] sin⁻¹ is strictly increasing on [−1, 1], so θ increases as x increases (one value of x for each θ).",
-      "[0.5 mark] θ = π/4 gives x/2 = sin(π/4) = 1/√2.",
-      "[0.5 mark] So x = √2 m (to the right)."
+      "[0.5 mark] (iii)(b) The end-points of the graph are (−2, −π/2) and (2, π/2).",
+      "[0.5 mark] It crosses the x-axis at the origin (0, 0).",
+      "[0.5 mark] θ increases as x increases.",
+      "[0.5 mark] Reason: sin⁻¹ is strictly increasing on [−1, 1], and x/2 increases with x."
     ],
-    "finalAnswer": "(i) [−2, 2] (ii) [−π/2, π/2] (iii)(b) from (−2, −π/2) to (2, π/2) through (0, 0), increasing; x = √2 m",
+    "finalAnswer": "(i) [−2, 2] (ii) [−π/2, π/2] (iii)(b) from (−2, −π/2) to (2, π/2) through (0, 0); θ increases with x",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -126,7 +130,7 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED2: CanonicalQuestion[] = [
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "A circular cycling track in Chandigarh has radius 1 km. A chord of the track of length x km subtends an angle θ at the centre, where, by the cosine rule, θ = cos⁻¹(1 − x²/2), with cos⁻¹ taking its principal value. Based on the above information, answer the following questions: (i) Find the domain of the function g(x) = cos⁻¹(1 − x²/2), x ∈ \\(\\mathbf{R}\\). (ii) Find the range of θ when 0 ≤ x ≤ 2. (iii)(a) Find the length of the chord that subtends an angle of 2π/3 at the centre.",
     "answer": "(i) [−2, 2] (ii) [0, π] (iii)(a) √3 km",
@@ -179,19 +183,17 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED2: CanonicalQuestion[] = [
     "subject": "Maths",
     "topicKey": "c12-math-inverse-trigonometric-functions",
     "subtopic": "Definition, range, domain, principal value branch",
-    "section": "D",
-    "marks": 5,
-    "format": "Long",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
     "questionText": "Find the domain of the function g(x) = sin⁻¹(x² − 3). Hence find the values of x for which g(x) = −π/6. Also write one branch of sin⁻¹ other than its principal value branch.",
     "answer": "domain [−2, −√2] ∪ [√2, 2]; x = ±√10/2; e.g. [π/2, 3π/2]",
     "solutionSteps": [
-      "[1 mark] g is defined when −1 ≤ x² − 3 ≤ 1, i.e. 2 ≤ x² ≤ 4.",
-      "[1 mark] x² ≥ 2 gives x ≤ −√2 or x ≥ √2, and x² ≤ 4 gives −2 ≤ x ≤ 2. So the domain is [−2, −√2] ∪ [√2, 2].",
-      "[1 mark] g(x) = −π/6 gives x² − 3 = sin(−π/6) = −1/2, so x² = 5/2.",
-      "[1 mark] x = ±√(5/2) = ±√10/2. Since 2 ≤ 5/2 ≤ 4, both values lie in the domain.",
-      "[1 mark] Another branch of sin⁻¹ is, for example, [π/2, 3π/2] (any [(2n − 1)π/2, (2n + 1)π/2] with n ≠ 0)."
+      "[1 mark] g is defined when −1 ≤ x² − 3 ≤ 1, i.e. 2 ≤ x² ≤ 4, so the domain is [−2, −√2] ∪ [√2, 2].",
+      "[1 mark] g(x) = −π/6 gives x² − 3 = sin(−π/6) = −1/2, so x² = 5/2 and x = ±√10/2; both lie in the domain since 2 ≤ 5/2 ≤ 4.",
+      "[1 mark] Another branch of sin⁻¹ is, for example, [π/2, 3π/2]."
     ],
     "finalAnswer": "domain [−2, −√2] ∪ [√2, 2]; x = ±√10/2; e.g. [π/2, 3π/2]",
     "isCompetencyBased": false,
@@ -211,13 +213,13 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED2: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Write tan⁻¹(x/√(9 − x²)), −3 < x < 3, in the simplest form.",
-    "answer": "sin⁻¹(x/3)",
+    "questionText": "Write cosec⁻¹(√(x² + 4)/x), x > 0, in the simplest form.",
+    "answer": "tan⁻¹(x/2)",
     "solutionSteps": [
-      "[1 mark] Put x = 3 sin θ, where θ = sin⁻¹(x/3) ∈ (−π/2, π/2). Then √(9 − x²) = 3 cos θ (cos θ > 0 here), so x/√(9 − x²) = tan θ.",
-      "[1 mark] θ lies in the principal value branch (−π/2, π/2) of tan⁻¹, so tan⁻¹(tan θ) = θ. The expression = sin⁻¹(x/3)."
+      "[1 mark] Put x = 2 tan θ, where θ = tan⁻¹(x/2) ∈ (0, π/2) since x > 0. Then √(x² + 4) = 2 sec θ, so √(x² + 4)/x = sec θ/tan θ = cosec θ.",
+      "[1 mark] θ ∈ (0, π/2) lies in the principal value branch [−π/2, π/2] − {0} of cosec⁻¹, so cosec⁻¹(cosec θ) = θ. The expression = tan⁻¹(x/2)."
     ],
-    "finalAnswer": "sin⁻¹(x/3)",
+    "finalAnswer": "tan⁻¹(x/2)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -283,13 +285,13 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED2: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Write cot⁻¹(1/√(x² − 1)), x > 1, in the simplest form.",
-    "answer": "sec⁻¹x",
+    "questionText": "Write cos⁻¹(x/√(x² + 1)), x > 0, in the simplest form.",
+    "answer": "cot⁻¹x",
     "solutionSteps": [
-      "[1 mark] Put x = sec θ, where θ = sec⁻¹x ∈ (0, π/2). Then √(x² − 1) = tan θ (tan θ > 0 here), so 1/√(x² − 1) = cot θ.",
-      "[1 mark] θ ∈ (0, π/2) lies in the principal value branch (0, π) of cot⁻¹, so cot⁻¹(cot θ) = θ. The expression = sec⁻¹x."
+      "[1 mark] Put x = cot θ, where θ = cot⁻¹x ∈ (0, π/2) since x > 0. Then √(x² + 1) = cosec θ (cosec θ > 0 here), so x/√(x² + 1) = cot θ/cosec θ = cos θ.",
+      "[1 mark] θ ∈ (0, π/2) lies in the principal value branch [0, π] of cos⁻¹, so cos⁻¹(cos θ) = θ. The expression = cot⁻¹x."
     ],
-    "finalAnswer": "sec⁻¹x",
+    "finalAnswer": "cot⁻¹x",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -331,13 +333,13 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED2: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Write sin⁻¹((sin x + cos x)/√2), π/4 < x < 3π/4, in the simplest form.",
-    "answer": "3π/4 − x",
+    "questionText": "Write sin⁻¹((sin x + √3 cos x)/2), π/6 < x < 7π/6, in the simplest form.",
+    "answer": "2π/3 − x",
     "solutionSteps": [
-      "[1 mark] (sin x + cos x)/√2 = sin x cos(π/4) + cos x sin(π/4) = sin(x + π/4), with x + π/4 ∈ (π/2, π).",
-      "[1 mark] x + π/4 is outside [−π/2, π/2], but sin(x + π/4) = sin(π − x − π/4) = sin(3π/4 − x), and 3π/4 − x ∈ (0, π/2). So the expression = 3π/4 − x."
+      "[1 mark] (sin x + √3 cos x)/2 = sin x cos(π/3) + cos x sin(π/3) = sin(x + π/3), with x + π/3 ∈ (π/2, 3π/2).",
+      "[1 mark] x + π/3 is outside [−π/2, π/2], but sin(x + π/3) = sin(π − x − π/3) = sin(2π/3 − x), and 2π/3 − x ∈ (−π/2, π/2). So the expression = 2π/3 − x."
     ],
-    "finalAnswer": "3π/4 − x",
+    "finalAnswer": "2π/3 − x",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -357,16 +359,16 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED2: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "The range of the principal value branch of sec⁻¹x is:",
     "options": [
-      "[0, π] − {π/2}",
-      "[−π/2, π/2] − {0}",
       "(0, π)",
-      "[0, π]"
+      "[0, π]",
+      "[0, π] − {π/2}",
+      "[−π/2, π/2] − {0}"
     ],
     "answer": "[0, π] − {π/2}",
     "solutionSteps": [
-      "[1 mark] sec⁻¹ : R − (−1, 1) → [0, π] − {π/2}; π/2 is left out because sec(π/2) is not defined. Correct option: (A)."
+      "[1 mark] sec⁻¹ : \\(\\mathbf{R}\\) − (−1, 1) → [0, π] − {π/2}; π/2 is left out because sec(π/2) is not defined. Correct option: (C)."
     ],
-    "finalAnswer": "(A) [0, π] − {π/2}",
+    "finalAnswer": "(C) [0, π] − {π/2}",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -386,16 +388,16 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED2: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "The domain of the function cos⁻¹x is:",
     "options": [
-      "[−1, 1]",
       "\\(\\mathbf{R}\\)",
       "[0, π]",
-      "(−1, 1)"
+      "(−1, 1)",
+      "[−1, 1]"
     ],
     "answer": "[−1, 1]",
     "solutionSteps": [
-      "[1 mark] cos x takes values only in [−1, 1], so its inverse cos⁻¹x is defined for x ∈ [−1, 1]. ([0, π] is its range.) Correct option: (A)."
+      "[1 mark] cos x takes values only in [−1, 1], so its inverse cos⁻¹x is defined for x ∈ [−1, 1]. ([0, π] is its range.) Correct option: (D)."
     ],
-    "finalAnswer": "(A) [−1, 1]",
+    "finalAnswer": "(D) [−1, 1]",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -502,16 +504,16 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED2: CanonicalQuestion[] = [
     "bloomSkill": "Analysing",
     "questionText": "If cos⁻¹(2x − 1) > π/3, then x lies in the interval:",
     "options": [
+      "(−∞, 3/4)",
       "[0, 3/4)",
       "(3/4, 1]",
-      "[0, 1]",
-      "(−∞, 3/4)"
+      "[0, 1]"
     ],
     "answer": "[0, 3/4)",
     "solutionSteps": [
-      "[1 mark] cos⁻¹ is defined for −1 ≤ 2x − 1 ≤ 1, i.e. 0 ≤ x ≤ 1, and it is strictly decreasing, so cos⁻¹(2x − 1) > π/3 = cos⁻¹(1/2) means 2x − 1 < 1/2, i.e. x < 3/4. Together, 0 ≤ x < 3/4. Correct option: (A)."
+      "[1 mark] cos⁻¹ is defined for −1 ≤ 2x − 1 ≤ 1, i.e. 0 ≤ x ≤ 1, and it is strictly decreasing, so cos⁻¹(2x − 1) > π/3 = cos⁻¹(1/2) means 2x − 1 < 1/2, i.e. x < 3/4. Together, 0 ≤ x < 3/4. Correct option: (B)."
     ],
-    "finalAnswer": "(A) [0, 3/4)",
+    "finalAnswer": "(B) [0, 3/4)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -556,20 +558,20 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "The value of sin⁻¹(sin(4π/5)) + cos⁻¹(cos(5π/4)) is:",
     "options": [
-      "19π/20",
-      "41π/20",
       "29π/20",
-      "31π/20"
+      "31π/20",
+      "19π/20",
+      "41π/20"
     ],
     "answer": "19π/20",
     "solutionSteps": [
-      "[1 mark] sin(4π/5) = sin(π/5) with π/5 ∈ [−π/2, π/2], so sin⁻¹(sin(4π/5)) = π/5. cos(5π/4) = cos(3π/4) with 3π/4 ∈ [0, π], so cos⁻¹(cos(5π/4)) = 3π/4. Sum = π/5 + 3π/4 = 19π/20. Correct option: (A)."
+      "[1 mark] sin(4π/5) = sin(π/5) with π/5 ∈ [−π/2, π/2], so sin⁻¹(sin(4π/5)) = π/5. cos(5π/4) = cos(3π/4) with 3π/4 ∈ [0, π], so cos⁻¹(cos(5π/4)) = 3π/4. Sum = π/5 + 3π/4 = 19π/20. Correct option: (C)."
     ],
-    "finalAnswer": "(A) 19π/20",
+    "finalAnswer": "(C) 19π/20",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -585,20 +587,20 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "The value of tan⁻¹(tan(7π/6)) − cos⁻¹(cos(−π/3)) is:",
     "options": [
-      "−π/6",
       "5π/6",
       "π/2",
-      "3π/2"
+      "3π/2",
+      "−π/6"
     ],
     "answer": "−π/6",
     "solutionSteps": [
-      "[1 mark] tan(7π/6) = tan(π/6) with π/6 ∈ (−π/2, π/2), so tan⁻¹(tan(7π/6)) = π/6. cos(−π/3) = cos(π/3) with π/3 ∈ [0, π], so cos⁻¹(cos(−π/3)) = π/3. The value is π/6 − π/3 = −π/6. Correct option: (A)."
+      "[1 mark] tan(7π/6) = tan(π/6) with π/6 ∈ (−π/2, π/2), so tan⁻¹(tan(7π/6)) = π/6. cos(−π/3) = cos(π/3) with π/3 ∈ [0, π], so cos⁻¹(cos(−π/3)) = π/3. The value is π/6 − π/3 = −π/6. Correct option: (D)."
     ],
-    "finalAnswer": "(A) −π/6",
+    "finalAnswer": "(D) −π/6",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -614,7 +616,7 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Which of the following functions has the graph shown in the figure? [Figure: axes with x from −1.5 to 1.5 and y from −4 to 4, y-axis marked at −π, −π/2, π/2 and π; a single increasing curve from the point (−1, −π) through the origin to the point (1, π), with both end-points marked by filled dots and labelled; the curve is steepest near x = ±1 and flattest at the origin, like the graph of sin⁻¹x stretched vertically.]",
     "options": [
@@ -643,20 +645,20 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "The figure shows the graph of the principal value branch of an inverse trigonometric function. Which function is it, and what is its value at x = −1? [Figure: axes with x from −5 to 5 and y from −0.5 to 3.5; dashed horizontal asymptotes y = 0 and y = π labelled; a single strictly decreasing curve defined for all real x, approaching y = π as x → −∞ and y = 0 as x → +∞, passing through (0, π/2), which is marked and labelled.]",
     "options": [
+      "cot⁻¹x; π/4",
       "cot⁻¹x; 3π/4",
       "cot⁻¹x; −π/4",
-      "tan⁻¹x; −π/4",
-      "cot⁻¹x; π/4"
+      "tan⁻¹x; −π/4"
     ],
     "answer": "cot⁻¹x; 3π/4",
     "solutionSteps": [
-      "[1 mark] A decreasing curve over all of R with range (0, π) through (0, π/2) is y = cot⁻¹x. cot⁻¹(−1) is the angle in (0, π) whose cotangent is −1, i.e. 3π/4. Correct option: (A)."
+      "[1 mark] A decreasing curve over all of \\(\\mathbf{R}\\) with range (0, π) through (0, π/2) is y = cot⁻¹x. cot⁻¹(−1) is the angle in (0, π) whose cotangent is −1, i.e. 3π/4. Correct option: (B)."
     ],
-    "finalAnswer": "(A) cot⁻¹x; 3π/4",
+    "finalAnswer": "(B) cot⁻¹x; 3π/4",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -676,16 +678,16 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED2: CanonicalQuestion[] = [
     "bloomSkill": "Analysing",
     "questionText": "The figure shows y = sin x restricted to the interval [π/2, 3π/2], on which it is one-one and onto [−1, 1]. The inverse of this restricted function takes the value ____ at 1/2. [Figure: axes with x marked at π/2, π and 3π/2 and y marked at −1, 1/2 and 1; only the part of y = sin x from (π/2, 1) down through (π, 0) to (3π/2, −1) is drawn (a decreasing arc), with end-points marked; a dotted horizontal line y = 1/2 meets the arc at one point.]",
     "options": [
-      "5π/6",
-      "π/6",
       "7π/6",
-      "−π/6"
+      "−π/6",
+      "5π/6",
+      "π/6"
     ],
     "answer": "5π/6",
     "solutionSteps": [
-      "[1 mark] We need θ ∈ [π/2, 3π/2] with sin θ = 1/2. sin(5π/6) = 1/2 and 5π/6 lies in [π/2, 3π/2] (π/6 does not; sin(7π/6) = −1/2). So the value is 5π/6. Correct option: (A)."
+      "[1 mark] We need θ ∈ [π/2, 3π/2] with sin θ = 1/2. sin(5π/6) = 1/2 and 5π/6 lies in [π/2, 3π/2] (π/6 does not; sin(7π/6) = −1/2). So the value is 5π/6. Correct option: (C)."
     ],
-    "finalAnswer": "(A) 5π/6",
+    "finalAnswer": "(C) 5π/6",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -701,7 +703,7 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "The figure shows the graph of y = sec⁻¹x (principal value branch). Which of the following points does NOT lie on this graph? [Figure: axes with x from −4 to 4 and y from −0.5 to 3.5; a dashed horizontal asymptote y = π/2; a left branch for x ≤ −1 rising from near y = π/2 (as x → −∞) to the filled point (−1, π); a right branch for x ≥ 1 rising from the filled point (1, 0) towards y = π/2 (as x → +∞); no graph for −1 < x < 1.]",
     "options": [

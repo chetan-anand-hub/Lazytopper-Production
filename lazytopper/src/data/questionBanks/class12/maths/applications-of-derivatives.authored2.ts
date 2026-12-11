@@ -161,7 +161,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "A school in Jodhpur is building an open-topped cylindrical tank of volume 27π m³ to store rainwater. The tank is made of metal sheet (base and curved surface; there is no lid). Let the radius of the base be r m and the depth of the tank be h m. Based on the above information, answer the following questions: (i) Express h in terms of r. (ii) Express the area S (in m²) of metal sheet used as a function of r only. (iii)(b) Another school wants an open-topped cylindrical tank of a different fixed volume V. Show that, whatever the value of V, the metal sheet used is least when the depth of the tank equals the radius of its base.",
     "answer": "(i) h = 27/r² (ii) S = πr² + 54π/r (iii)(b) S = πr² + 2V/r is least when V = πr³, i.e. h = r",
@@ -276,7 +276,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "For a trekking camp in Manali, a tent is made in the shape of a right circular cone. Each slant pole is 6√3 m long. Let the height of the tent be h m and the radius of its base be r m. Based on the above information, answer the following questions: (i) Express r² in terms of h. (ii) Express the volume V (in m³) of the tent as a function of h only. (iii)(b) Show that, when the volume is maximum, the semi-vertical angle α of the cone satisfies tan α = √2.",
     "answer": "(i) r² = 108 − h² (ii) V = (π/3)(108h − h³) (iii)(b) at h = 6, r = 6√2, so tan α = √2",
@@ -334,17 +334,16 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Two villages A and B lie on the same side of a straight canal. A is 3 km and B is 5 km from the canal, and the feet of the perpendiculars from A and B to the canal, M and N, are 6 km apart. A pumping station P is to be built on the canal between M and N, at a distance x km from M, and straight pipes PA and PB are to be laid. Based on the above information, answer the following questions: (i) Express the total length L (in km) of the two pipes as a function of x. (ii) Find L′(x). (iii)(b) Find the value of x for which L is least, and show that at this point the pipes PA and PB make equal angles with the canal.",
-    "answer": "(i) L = √(x² + 9) + √((6 − x)² + 25) (ii) L′(x) = x/√(x² + 9) − (6 − x)/√((6 − x)² + 25) (iii)(b) x = 9/4; tan θ₁ = tan θ₂ = 4/3, so the angles are equal",
+    "questionText": "Two villages A and B lie on the same side of a straight canal. A is 3 km and B is 5 km from the canal, and the feet of the perpendiculars from A and B to the canal, M and N, are 6 km apart. A pumping station P is to be built on the canal between M and N, at a distance x km from M, and straight pipes PA and PB are to be laid. Based on the above information, answer the following questions: (i) Express the total length L (in km) of the two pipes as a function of x. (ii) Find L′(x). (iii)(b) Show that at the point where L′(x) = 0, the pipes PA and PB make equal angles with the canal.",
+    "answer": "(i) L = √(x² + 9) + √((6 − x)² + 25) (ii) L′(x) = x/√(x² + 9) − (6 − x)/√((6 − x)² + 25) (iii)(b) L′(x) = 0 gives cos θ₁ = cos θ₂, so the angles are equal",
     "solutionSteps": [
       "[1 mark] (i) PA = √(x² + 9) and PB = √((6 − x)² + 25), so L(x) = √(x² + 9) + √((6 − x)² + 25), 0 ≤ x ≤ 6.",
       "[1 mark] (ii) L′(x) = x/√(x² + 9) − (6 − x)/√((6 − x)² + 25).",
-      "[0.5 mark] (iii)(b) L′(x) = 0 gives 25x² = 9(6 − x)², so 5x = 3(6 − x) and x = 9/4.",
-      "[0.5 mark] L′ changes sign from − (L′(0) < 0) to + (L′(6) > 0) at its only critical point, so L is least at x = 9/4.",
-      "[0.5 mark] Angle of PA with the canal: tan θ₁ = AM/MP = 3/(9/4) = 4/3.",
-      "[0.5 mark] Angle of PB with the canal: tan θ₂ = BN/PN = 5/(6 − 9/4) = 5/(15/4) = 4/3. So θ₁ = θ₂."
+      "[1 mark] (iii)(b) L′(x) = 0 gives x/√(x² + 9) = (6 − x)/√((6 − x)² + 25), i.e. MP/PA = PN/PB.",
+      "[0.5 mark] If θ₁ and θ₂ are the angles that PA and PB make with the canal, then MP/PA = cos θ₁ and PN/PB = cos θ₂, so cos θ₁ = cos θ₂.",
+      "[0.5 mark] Both angles are acute, so θ₁ = θ₂: the pipes make equal angles with the canal."
     ],
-    "finalAnswer": "(i) L = √(x² + 9) + √((6 − x)² + 25) (ii) L′(x) = x/√(x² + 9) − (6 − x)/√((6 − x)² + 25) (iii)(b) x = 9/4; tan θ₁ = tan θ₂ = 4/3, so the angles are equal",
+    "finalAnswer": "(i) L = √(x² + 9) + √((6 − x)² + 25) (ii) L′(x) = x/√(x² + 9) − (6 − x)/√((6 − x)² + 25) (iii)(b) L′(x) = 0 gives cos θ₁ = cos θ₂, so the angles are equal",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -388,7 +387,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "A cricket academy in Chennai wants to mark out a rectangular practice area inside its circular ground of radius 50 m, with all four corners on the boundary of the ground. Let one side of the rectangle be x m. Based on the above information, answer the following questions: (i) Express the other side y of the rectangle in terms of x. (ii) Express the area A (in m²) of the rectangle as a function of x. (iii)(b) The academy now wants the rectangle whose boundary (perimeter) is greatest instead. Find its dimensions and its perimeter.",
     "answer": "(i) y = √(10000 − x²) (ii) A = x√(10000 − x²) (iii)(b) a square of side 50√2 m; greatest perimeter 200√2 m",
@@ -445,7 +444,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "A juice company in Nagpur packs juice in closed cylindrical cans, each of volume 500π cm³. The metal for the top and the bottom costs ₹0.04 per cm² and the metal for the curved surface costs ₹0.02 per cm². Let the radius of a can be r cm and its height h cm. Based on the above information, answer the following questions: (i) Express h in terms of r. (ii) Express the cost C (in ₹) of the metal for one can as a function of r only. (iii)(b) The company also makes cans of other volumes V with the same metal rates. Show that, whatever the value of V, the cost is least when the height of the can is four times its radius.",
     "answer": "(i) h = 500/r² (ii) C = 0.08πr² + 20π/r (iii)(b) cost least when V = 4πr³, i.e. h = 4r",
@@ -476,7 +475,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In a polyhouse near Shimla, the temperature (in °C) t hours after 6 a.m. is modelled by T(t) = 20 + (t³ − 15t² + 63t)/10, 0 ≤ t ≤ 10. Based on the above information, answer the following questions: (i) Find the critical points of T in (0, 10). (ii) Find the intervals in which T is strictly increasing and those in which it is strictly decreasing. (iii)(a) Using the second derivative test, find the local maximum and local minimum temperatures and the times at which they occur.",
+    "questionText": "In a polyhouse near Shimla, the temperature (in °C) t hours after 6 a.m. is modelled by T(t) = 20 + (t³ − 15t² + 63t)/10, 0 ≤ t ≤ 10. Cooling fans run between 9 a.m. and 1 p.m. Based on the above information, answer the following questions: (i) Find the critical points of T in (0, 10). (ii) Find the intervals in which T is strictly increasing and those in which it is strictly decreasing. (iii)(a) Using the second derivative test, find the local maximum and local minimum temperatures and the times at which they occur.",
     "answer": "(i) t = 3 and t = 7 (ii) strictly increasing on [0, 3] and [7, 10], strictly decreasing on [3, 7] (iii)(a) local maximum 28.1 °C at t = 3 (9 a.m.); local minimum 24.9 °C at t = 7 (1 p.m.)",
     "solutionSteps": [
       "[0.5 mark] (i) T′(t) = (3t² − 30t + 63)/10 = (3/10)(t − 3)(t − 7).",
@@ -504,9 +503,9 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "In a polyhouse near Shimla, the temperature (in °C) t hours after 6 a.m. is modelled by T(t) = 20 + (t³ − 15t² + 63t)/10, 0 ≤ t ≤ 10. Based on the above information, answer the following questions: (i) Find the critical points of T in (0, 10). (ii) Find the intervals in which T is strictly increasing and those in which it is strictly decreasing. (iii)(b) The farm manager says that the local maximum temperature is the highest temperature between 6 a.m. and 4 p.m. Is he right? Justify your answer, and find the highest and the lowest temperatures in this period.",
+    "questionText": "In a polyhouse near Shimla, the temperature (in °C) t hours after 6 a.m. is modelled by T(t) = 20 + (t³ − 15t² + 63t)/10, 0 ≤ t ≤ 10. Cooling fans run between 9 a.m. and 1 p.m. Based on the above information, answer the following questions: (i) Find the critical points of T in (0, 10). (ii) Find the intervals in which T is strictly increasing and those in which it is strictly decreasing. (iii)(b) The farm manager says that the local maximum temperature is the highest temperature between 6 a.m. and 4 p.m. Is he right? Justify your answer, and find the highest and the lowest temperatures in this period.",
     "answer": "(i) t = 3 and t = 7 (ii) strictly increasing on [0, 3] and [7, 10], strictly decreasing on [3, 7] (iii)(b) No; highest 33 °C at t = 10 (4 p.m.), lowest 20 °C at t = 0 (6 a.m.)",
     "solutionSteps": [
       "[0.5 mark] (i) T′(t) = (3t² − 30t + 63)/10 = (3/10)(t − 3)(t − 7).",
@@ -662,10 +661,9 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
       "[0.5 mark] (i) By similar triangles r/h = 1.5/3, so r = h/2.",
       "[0.5 mark] V = (1/3)πr²h = πh³/12.",
       "[1 mark] (ii) \\(\\frac{dV}{dt} = \\frac{\\pi h^{2}}{4}\\,\\frac{dh}{dt}\\).",
-      "[0.5 mark] (iii)(a) \\(\\frac{dV}{dt}\\) = π/2 m³/min.",
-      "[0.5 mark] At h = 2: π/2 = (π × 4/4) \\(\\frac{dh}{dt}\\).",
+      "[0.5 mark] (iii)(a) At h = 2, with \\(\\frac{dV}{dt}\\) = π/2: π/2 = (π × 4/4) \\(\\frac{dh}{dt}\\) = π \\(\\frac{dh}{dt}\\).",
       "[0.5 mark] So \\(\\frac{dh}{dt}\\) = 1/2.",
-      "[0.5 mark] The water level is rising at 1/2 m per minute (0.5 m/min)."
+      "[1 mark] The water level is rising at 1/2 m per minute (0.5 m/min)."
     ],
     "finalAnswer": "(i) r = h/2, V = πh³/12 (ii) dV/dt = (πh²/4)(dh/dt) (iii)(a) 1/2 m per minute",
     "isCompetencyBased": true,
@@ -683,7 +681,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "A water tank for drip irrigation is in the shape of an inverted right circular cone with its vertex at the bottom. The radius of its top is 1.5 m and its depth is 3 m. Water is pumped into the tank at the constant rate of π/2 m³ per minute. When the depth of water is h m, the radius of the water surface is r m. Based on the above information, answer the following questions: (i) Express r in terms of h, and the volume V of water in terms of h. (ii) Write \\(\\frac{dV}{dt}\\) in terms of h and \\(\\frac{dh}{dt}\\). (iii)(b) Find the rate at which the area of the water surface is increasing when the depth of water is 2 m.",
     "answer": "(i) r = h/2, V = πh³/12 (ii) dV/dt = (πh²/4)(dh/dt) (iii)(b) π/2 m² per minute",
@@ -720,8 +718,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
       "[1 mark] (i) s² = x² + 60² = x² + 3600.",
       "[0.5 mark] (ii) Differentiating with respect to t: \\(2s\\frac{ds}{dt} = 2x\\frac{dx}{dt}\\).",
       "[0.5 mark] With \\(\\frac{dx}{dt}\\) = 2: \\(\\frac{ds}{dt} = \\frac{2x}{s}\\).",
-      "[0.5 mark] (iii)(a) When s = 100: x² = 10000 − 3600 = 6400.",
-      "[0.5 mark] So x = 80 m.",
+      "[1 mark] (iii)(a) When s = 100: x² = 10000 − 3600 = 6400, so x = 80 m.",
       "[0.5 mark] \\(\\frac{ds}{dt}\\) = 2 × 80/100.",
       "[0.5 mark] = 1.6 m/s. The string is being let out at 1.6 m/s."
     ],
@@ -888,18 +885,19 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A start-up's monthly profit from a new app, t years after launch, is modelled by \\(P(t) = 100t\\,e^{-t/4}\\) thousand rupees, t ≥ 0. Based on the above information, answer the following questions: (i) Find P′(t). (ii) After how many years does the profit start to fall? (iii) Show that P is strictly increasing on (0, 4) and strictly decreasing on (4, ∞), and find the greatest monthly profit.",
-    "answer": "(i) \\(P'(t) = 25e^{-t/4}(4 - t)\\) (ii) after 4 years (iii) shown; greatest monthly profit 400/e thousand rupees (≈ ₹1,47,150)",
+    "questionText": "A start-up's monthly profit from a new app, t years after launch, is modelled by \\(P(t) = 100t\\,e^{-t/4}\\) thousand rupees, t ≥ 0. Based on the above information, answer the following questions: (i) Find P′(t). (ii) Find the critical point of P. (iii) Show that P is strictly increasing on (0, 4) and strictly decreasing on (4, ∞), and find the greatest monthly profit.",
+    "answer": "(i) \\(P'(t) = 25e^{-t/4}(4 - t)\\) (ii) t = 4 (iii) shown; greatest monthly profit 400/e thousand rupees (≈ ₹1,47,150)",
     "solutionSteps": [
       "[1 mark] (i) \\(P'(t) = 100e^{-t/4} - 25t\\,e^{-t/4} = 25e^{-t/4}(4 - t)\\).",
-      "[1 mark] (ii) \\(e^{-t/4}\\) > 0, so P′(t) = 0 only at t = 4, where P′ changes from positive to negative. The profit starts to fall after 4 years.",
+      "[1 mark] (ii) \\(e^{-t/4}\\) > 0, so P′(t) = 0 only at t = 4. The critical point is t = 4.",
       "[0.5 mark] (iii) For 0 < t < 4, 4 − t > 0, so P′(t) > 0: P is strictly increasing on (0, 4).",
       "[0.5 mark] For t > 4, 4 − t < 0, so P′(t) < 0: P is strictly decreasing on (4, ∞).",
-      "[1 mark] So P is greatest at t = 4: P(4) = 400/e thousand rupees, i.e. about ₹1,47,150 a month."
+      "[0.5 mark] Since P increases up to t = 4 and decreases after it, P is greatest at t = 4.",
+      "[0.5 mark] Greatest monthly profit P(4) = 400/e thousand rupees, i.e. about ₹1,47,150."
     ],
-    "finalAnswer": "(i) \\(P'(t) = 25e^{-t/4}(4 - t)\\) (ii) after 4 years (iii) shown; greatest monthly profit 400/e thousand rupees (≈ ₹1,47,150)",
+    "finalAnswer": "(i) \\(P'(t) = 25e^{-t/4}(4 - t)\\) (ii) t = 4 (iii) shown; greatest monthly profit 400/e thousand rupees (≈ ₹1,47,150)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -917,7 +915,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "During a dry season, the water level in a reservoir in Karnataka, t months after 1 January, is modelled by L(t) = t³/3 − 4t² + 12t + 20 metres above the reservoir floor, 0 ≤ t ≤ 8. Based on the above information, answer the following questions: (i) Find the critical points of L in (0, 8). (ii) Find the interval in which the water level is strictly decreasing. (iii)(a) Find the highest and the lowest water levels during these 8 months, and all the times at which they occur.",
+    "questionText": "The water level in a reservoir in Karnataka, t months after 1 January, is modelled by L(t) = t³/3 − 4t² + 12t + 20 metres above the reservoir floor, 0 ≤ t ≤ 8. Based on the above information, answer the following questions: (i) Find the critical points of L in (0, 8). (ii) Find the interval in which the water level is strictly decreasing. (iii)(a) Find the highest and the lowest water levels during these 8 months, and all the times at which they occur.",
     "answer": "(i) t = 2 and t = 6 (ii) [2, 6] (iii)(a) highest 92/3 m at t = 2 and t = 8; lowest 20 m at t = 0 and t = 6",
     "solutionSteps": [
       "[0.5 mark] (i) L′(t) = t² − 8t + 12 = (t − 2)(t − 6).",
@@ -947,7 +945,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "During a dry season, the water level in a reservoir in Karnataka, t months after 1 January, is modelled by L(t) = t³/3 − 4t² + 12t + 20 metres above the reservoir floor, 0 ≤ t ≤ 8. Based on the above information, answer the following questions: (i) Find the critical points of L in (0, 8). (ii) Find the interval in which the water level is strictly decreasing. (iii)(b) Find the greatest rate at which the water level falls during these 8 months, and when it occurs.",
+    "questionText": "The water level in a reservoir in Karnataka, t months after 1 January, is modelled by L(t) = t³/3 − 4t² + 12t + 20 metres above the reservoir floor, 0 ≤ t ≤ 8. Based on the above information, answer the following questions: (i) Find the critical points of L in (0, 8). (ii) Find the interval in which the water level is strictly decreasing. (iii)(b) Find the greatest rate at which the water level falls during these 8 months, and when it occurs.",
     "answer": "(i) t = 2 and t = 6 (ii) [2, 6] (iii)(b) 4 m per month, at t = 4",
     "solutionSteps": [
       "[0.5 mark] (i) L′(t) = t² − 8t + 12 = (t − 2)(t − 6).",
@@ -975,16 +973,17 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Medium",
+    "difficulty": "Easy",
     "bloomSkill": "Applying",
     "questionText": "In a school sports meet in Kochi, a ball is thrown straight up. Its height above the ground t seconds after it is thrown is h(t) = 1.5 + 20t − 5t² metres. A camera records the ball only for 0 ≤ t ≤ 3. Based on the above information, answer the following questions: (i) Find h′(t). (ii) Find the critical point of h in (0, 3). (iii) Find the greatest and the least heights of the ball recorded by the camera.",
     "answer": "(i) h′(t) = 20 − 10t (ii) t = 2 (iii) greatest 21.5 m at t = 2 s; least 1.5 m at t = 0",
     "solutionSteps": [
       "[1 mark] (i) h′(t) = 20 − 10t.",
       "[1 mark] (ii) h′(t) = 0 gives t = 2, which lies in (0, 3).",
-      "[0.5 mark] (iii) h(0) = 1.5 m, h(2) = 1.5 + 40 − 20 = 21.5 m.",
+      "[0.5 mark] (iii) h(0) = 1.5 m.",
+      "[0.5 mark] h(2) = 1.5 + 40 − 20 = 21.5 m.",
       "[0.5 mark] h(3) = 1.5 + 60 − 45 = 16.5 m.",
-      "[1 mark] Greatest height 21.5 m (at t = 2 s); least height 1.5 m (at t = 0)."
+      "[0.5 mark] Greatest height 21.5 m (at t = 2 s); least height 1.5 m (at t = 0)."
     ],
     "finalAnswer": "(i) h′(t) = 20 − 10t (ii) t = 2 (iii) greatest 21.5 m at t = 2 s; least 1.5 m at t = 0",
     "isCompetencyBased": true,
@@ -1170,16 +1169,16 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Let f(x) = log(sin x + cos x), where x lies in the interval (0, π) and sin x + cos x > 0. Find the domain of f in (0, π), and find the intervals in which f is strictly increasing and strictly decreasing.",
-    "answer": "domain (0, 3π/4); strictly increasing on (0, π/4], strictly decreasing on [π/4, 3π/4)",
+    "questionText": "Let f(x) = log(√3 sin x + cos x), 0 < x < π. Find the domain of f in (0, π), and find the intervals in which f is strictly increasing and those in which it is strictly decreasing.",
+    "answer": "domain (0, 5π/6); strictly increasing on (0, π/3], strictly decreasing on [π/3, 5π/6)",
     "solutionSteps": [
-      "[1 mark] sin x + cos x = √2 sin(x + π/4) > 0 for x ∈ (0, π) only when x + π/4 < π, i.e. x < 3π/4. So the domain of f in (0, π) is (0, 3π/4).",
-      "[1 mark] f′(x) = (cos x − sin x)/(sin x + cos x).",
-      "[1 mark] On (0, 3π/4) the denominator is positive, so the sign of f′ is that of cos x − sin x, which is 0 at x = π/4.",
-      "[1 mark] cos x − sin x > 0 on (0, π/4) and < 0 on (π/4, 3π/4).",
-      "[1 mark] So f is strictly increasing on (0, π/4] and strictly decreasing on [π/4, 3π/4)."
+      "[1 mark] √3 sin x + cos x = 2 sin(x + π/6). For x ∈ (0, π) this is positive only when x + π/6 < π, i.e. x < 5π/6. So the domain of f in (0, π) is (0, 5π/6).",
+      "[1 mark] f′(x) = (√3 cos x − sin x)/(√3 sin x + cos x).",
+      "[1 mark] On (0, 5π/6) the denominator is positive, so the sign of f′ is that of √3 cos x − sin x = 2 cos(x + π/6), which is 0 at x = π/3.",
+      "[1 mark] √3 cos x − sin x > 0 on (0, π/3) and < 0 on (π/3, 5π/6).",
+      "[1 mark] So f is strictly increasing on (0, π/3] and strictly decreasing on [π/3, 5π/6)."
     ],
-    "finalAnswer": "domain (0, 3π/4); strictly increasing on (0, π/4], strictly decreasing on [π/4, 3π/4)",
+    "finalAnswer": "domain (0, 5π/6); strictly increasing on (0, π/3], strictly decreasing on [π/3, 5π/6)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1195,7 +1194,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "A particle moves along the curve 3y = x³ − 9x. Find the points on the curve at which the y-coordinate is decreasing at twice the rate at which the x-coordinate is increasing.",
     "answer": "(1, −8/3) and (−1, 8/3)",
@@ -1220,7 +1219,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "A point moves along the ellipse x² + 4y² = 20. Find the points on the ellipse at which the y-coordinate is decreasing at the same rate at which the x-coordinate is increasing.",
     "answer": "(4, 1) and (−4, −1)",
@@ -1245,16 +1244,16 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A particle moves along the parabola y² = 8x with its x-coordinate increasing. Find the point on the parabola at which the y-coordinate is changing twice as fast as the x-coordinate.",
-    "answer": "(1/2, 2)",
+    "questionText": "A particle moves along the parabola x² = 6y with its x-coordinate increasing. Find the point on the parabola at which \\(\\frac{dy}{dt} = 2\\frac{dx}{dt}\\).",
+    "answer": "(6, 6)",
     "solutionSteps": [
-      "[1 mark] Differentiating with respect to t: \\(2y\\frac{dy}{dt} = 8\\frac{dx}{dt}\\), so \\(\\frac{dy}{dt} = \\frac{4}{y}\\frac{dx}{dt}\\) (y ≠ 0).",
-      "[1 mark] We need \\(\\frac{dy}{dt} = 2\\frac{dx}{dt}\\), so 4/y = 2, i.e. y = 2.",
-      "[1 mark] Then x = y²/8 = 4/8 = 1/2. The point is (1/2, 2)."
+      "[1 mark] Differentiating with respect to t: \\(2x\\frac{dx}{dt} = 6\\frac{dy}{dt}\\), so \\(\\frac{dy}{dt} = \\frac{x}{3}\\frac{dx}{dt}\\).",
+      "[1 mark] We need \\(\\frac{dy}{dt} = 2\\frac{dx}{dt}\\) with \\(\\frac{dx}{dt}\\) > 0, so x/3 = 2, i.e. x = 6.",
+      "[1 mark] Then y = x²/6 = 36/6 = 6. The point is (6, 6)."
     ],
-    "finalAnswer": "(1/2, 2)",
+    "finalAnswer": "(6, 6)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1270,7 +1269,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Find the points on the curve y = x³ − 3x² + 2 at which the y-coordinate is changing 9 times as fast as the x-coordinate.",
     "answer": "(3, 2) and (−1, −2)",
@@ -1300,7 +1299,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "questionText": "Find all the values of a for which the function f(x) = x³ + ax² + 3x + 7 is strictly increasing on \\(\\mathbf{R}\\).",
     "answer": "−3 ≤ a ≤ 3, i.e. a ∈ [−3, 3]",
     "solutionSteps": [
-      "[1 mark] f′(x) = 3x² + 2ax + 3. f is strictly increasing on R if f′(x) ≥ 0 for every x, with f′ = 0 only at isolated points.",
+      "[1 mark] f′(x) = 3x² + 2ax + 3. f is strictly increasing on \\(\\mathbf{R}\\) if f′(x) ≥ 0 for every x, with f′ = 0 only at isolated points.",
       "[1 mark] A quadratic with positive leading coefficient is never negative when its discriminant is ≤ 0: 4a² − 36 ≤ 0, so a² ≤ 9.",
       "[1 mark] For a = ±3, f′(x) = 3(x ± 1)² is zero only at one point, so f is still strictly increasing. Hence −3 ≤ a ≤ 3."
     ],
@@ -1399,16 +1398,16 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "bloomSkill": "Applying",
     "questionText": "The absolute maximum value of f(x) = x³ − 3x on the interval [0, 2] is:",
     "options": [
-      "−2",
       "0",
       "2",
-      "1"
+      "1",
+      "−2"
     ],
     "answer": "2",
     "solutionSteps": [
-      "[1 mark] f′(x) = 3x² − 3 = 0 gives x = 1 in [0, 2]. f(0) = 0, f(1) = −2, f(2) = 8 − 6 = 2. The absolute maximum value is 2. Correct option: (C)."
+      "[1 mark] f′(x) = 3x² − 3 = 0 gives x = 1 in [0, 2]. f(0) = 0, f(1) = −2, f(2) = 8 − 6 = 2. The absolute maximum value is 2. Correct option: (B)."
     ],
-    "finalAnswer": "(C) 2",
+    "finalAnswer": "(B) 2",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1428,16 +1427,16 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "bloomSkill": "Applying",
     "questionText": "The absolute minimum value of f(x) = 2x² − 8x + 3 on the interval [0, 3] is:",
     "options": [
-      "−5",
-      "−3",
       "3",
-      "2"
+      "2",
+      "−5",
+      "−3"
     ],
     "answer": "−5",
     "solutionSteps": [
-      "[1 mark] f′(x) = 4x − 8 = 0 gives x = 2. f(0) = 3, f(2) = 8 − 16 + 3 = −5, f(3) = 18 − 24 + 3 = −3. The absolute minimum value is −5. Correct option: (A)."
+      "[1 mark] f′(x) = 4x − 8 = 0 gives x = 2. f(0) = 3, f(2) = 8 − 16 + 3 = −5, f(3) = 18 − 24 + 3 = −3. The absolute minimum value is −5. Correct option: (C)."
     ],
-    "finalAnswer": "(A) −5",
+    "finalAnswer": "(C) −5",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1457,16 +1456,16 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "bloomSkill": "Applying",
     "questionText": "The absolute maximum value of f(x) = 12x − x³ on the interval [−1, 3] is:",
     "options": [
-      "9",
-      "16",
       "−11",
-      "2"
+      "2",
+      "9",
+      "16"
     ],
     "answer": "16",
     "solutionSteps": [
-      "[1 mark] f′(x) = 12 − 3x² = 0 gives x = 2 in [−1, 3] (x = −2 is outside). f(−1) = −11, f(2) = 24 − 8 = 16, f(3) = 36 − 27 = 9. The absolute maximum value is 16. Correct option: (B)."
+      "[1 mark] f′(x) = 12 − 3x² = 0 gives x = 2 in [−1, 3] (x = −2 is outside). f(−1) = −11, f(2) = 24 − 8 = 16, f(3) = 36 − 27 = 9. The absolute maximum value is 16. Correct option: (D)."
     ],
-    "finalAnswer": "(B) 16",
+    "finalAnswer": "(D) 16",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1486,16 +1485,16 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "bloomSkill": "Applying",
     "questionText": "The absolute minimum value of f(x) = x + 4/x on the interval [1, 4] is:",
     "options": [
-      "5",
       "4",
       "2",
-      "1"
+      "1",
+      "5"
     ],
     "answer": "4",
     "solutionSteps": [
-      "[1 mark] f′(x) = 1 − 4/x² = 0 gives x = 2 in [1, 4]. f(1) = 5, f(2) = 4, f(4) = 5. The absolute minimum value is 4. Correct option: (B)."
+      "[1 mark] f′(x) = 1 − 4/x² = 0 gives x = 2 in [1, 4]. f(1) = 5, f(2) = 4, f(4) = 5. The absolute minimum value is 4. Correct option: (A)."
     ],
-    "finalAnswer": "(B) 4",
+    "finalAnswer": "(A) 4",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
