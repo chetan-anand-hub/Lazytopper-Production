@@ -1,3 +1,13 @@
+## 2026-12-12 (daily; covers IST merges 10 Dec 17:27 to 12 Dec 01:40, i.e. 10 Dec 11:57 UTC to 11 Dec 20:10 UTC; written 12 Dec IST) - #2013 to #2066 - #2068 to #2071 (trunk `fb1ab40c`)
+
+**PROVENANCE.** Merge SHAs, times, titles and file counts [git: REST `pulls/<N>`]. Rulings: the owner's messages of 10-11 Dec as quoted in PR bodies and in `outputs/c12-amath/OWNER_RULINGS_2026-12-11.md` and `outputs/c12-analysis/RULING_SIMILAR_PRACTICE_2026-12-11.md` [owner]; coordinator syllabus rulings and bank counts [coordinator].
+
+- Merged: `#2013`-`#2027` (10 Dec 17:27 to 11 Dec 00:10 IST; after the `#2012` docs PR, so in no earlier block); `#2028`-`#2066`, `#2068`-`#2071` (11 Dec 01:54 to 12 Dec 01:40 IST). 58 PRs, all verified merged. `#2067` is an issue (nightly full clock run failed on `cf00b572`), not a pull request.
+- Themes: Class 10 freeze (`#2013`, `#2065`); honest Not-attempted scorecards and estimate (`#2017`, `#2018`, `#2019`); PWA manifest (`#2014`); Class 12 Standard Maths bank from NCERT, Exemplar, SQPs, competency booklets and board PYQs 2019-2026 (`#2015`-`#2016`, `#2020`-`#2029`, `#2033`-`#2052`); notation conversion and guards (`#2053`, `#2058`); authored Standard rows with originality and key-balance guards (`#2030`-`#2032`, `#2055`-`#2057`, `#2059`, `#2061`-`#2064`, `#2068`); solve time (`#2060`); Class 12 shell and Standard Exam Trends live (`#2054`, `#2066`, `#2069`); Applied Maths (241) official and authored banks (`#2070`, `#2071`).
+- Scope discovered: Applied Maths (241) is a second Class 12 Maths paper, launched with Standard as its own pass (owner 11 Dec 18:46 IST). Logged in DECISION_LOG and SURFACE_TRACKER section 2a.
+- Open: `#2072` (draft), round-2 fixes and the last 4 Applied chapters in progress.
+- Docs PR: `docs/post-pr-2071-c12-daily-handoff` records all of the above.
+
 ## 2026-12-10 (daily; covers IST merges 3 Dec 19:38 to 10 Dec 16:17; written 10 Dec evening IST) - #1971 - #1972 - #1981 to #2011 (trunk `9e2df08c`)
 
 **PROVENANCE.** Merge SHAs, times, titles and file counts [git: REST `pulls/<N>`]. Rulings: the owner's messages of 8-10 Dec as quoted in PR bodies and by the cofounder [owner]. `#2011` review and live check [coordinator].

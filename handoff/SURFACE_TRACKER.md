@@ -1,3 +1,20 @@
+> **2026-12-12 (daily; covers IST merges 10 Dec 17:27 to 12 Dec 01:40, i.e. 10 Dec 11:57 UTC to 11 Dec 20:10 UTC; written 12 Dec IST) - #2013 to #2066 - #2068 to #2071 (CLAUDE.md section 10).** Merge SHAs and times [git]. **Scope discovered: YES (one item)**, logged in DECISION_LOG (2026-12-12 block) and in section 2a below: Applied Maths (241) added as a second Class 12 Maths paper; the Class 12 Maths Scope is set to **Settling**. **Grading surfaces (CLAUDE.md section 4a):** no prompt, mark rule, mistake type or clamp changed; `#2017` changes finalisation and display on all six surfaces (call sites per its body; live check owed on Quick Practice + Chapter Test + MI card); Class 12 banks reach no grading surface.
+
+| surface | what moved (PR) | state | owed |
+|---|---|---|---|
+| Class 12 shell (`/class-12/*`, Class12Shell, class-aware desktop sidebar) | PCMB registry, lazy route, navy header, Class 12 pill, link to Class 10 (`#2066`) | **merged, live**, `noindex, follow`; Scope: **Settling** | owner live check (`[FU-C12-OWNER-LIVE-CHECK]`); `[FU-C12-PARITY-NITS]`; `[FU-C12-PALETTE-GRADE12]` |
+| Class 12 subject picker (`/class-12`) and Welcome Class 12 chip | picker (`#2066`); chip links to `/class-12` (`#2069`) | **merged, live**; Physics, Chemistry, Biology "coming soon" | owner live check |
+| Class 12 Maths paper chooser (Standard 041 / Applied 241) | Maths home (`#2066`) | **merged, live**; Scope: **Settling** | the two passes (`[FU-C12-SURFACES-S2B-S6]`) |
+| Class 12 Standard Maths Exam Trends (`/class-12/maths/exam-trends`) | data + component (`#2054`), routed and live (`#2069`); "What this is built from" removed | **merged, live** | owner live check |
+| Class 12 Applied Maths Exam Trends | dataset ready (`outputs/c12-amath/exam_trends_241.json`), no page | **coming soon** | `[FU-C12-AMATH-TRENDS-PAGE]` |
+| Class 12 banks (Standard 6,265; Applied 638 official + 671 authored) | `#2015`-`#2071` | **merged, not served** | serving prerequisites (`[FU-C12-VERIFY-LATEX]`, `[FU-C12-MATHTEXT-6]`, `[FU-C12-FIGURE-SPECS]`, `[FU-C12-CHALLENGE-LEAK]`); `#2072` in flight |
+| Class 10 route / URL freeze (CI) | freeze tests (`#2013`); partition for other classes (`#2065`) | **merged** | `[FU-CLOCK-RUN-2067]` |
+| Scorecards: Quick Practice, Worksheet, Chapter Test, Full Mock, Answer Checker | honest Not-attempted (`#2017`); down arrow with not-attempted note (`#2018`); board estimate skips mostly-blank papers (`#2019`) | **merged, live** | live check: Quick Practice + Chapter Test + MI card on Home |
+| App install (PWA) | manifest + icons, no service worker (`#2014`) | **merged, live** | Android install live check |
+
+### ⚠ §2a - SCOPE DISCOVERED THIS LANE *(logged in `DECISION_LOG.md`, 2026-12-12 block, per `CLAUDE.md` section 10)*
+The Class 12 Maths Phase 1 plan covered one paper. On 11 Dec (18:46 IST) the owner ruled that Class 12 Maths has two papers, Standard (041) and Applied (241), launched together, each its own one-time pass (Rs 1,999 + GST, separate SKUs). Applied now has its own bank (`#2070`, `#2071`, `#2072` in flight), its own syllabus rulings (A1-A13) and its own Exam Trends page to build. Scope = Settling for the Class 12 shell and the Maths paper chooser until the Applied curriculum entry (`[FU-C12-AMATH-CURRICULUM]`), the Applied Exam Trends page (`[FU-C12-AMATH-TRENDS-PAGE]`) and the two-pass entitlement (`[FU-C12-SURFACES-S2B-S6]`) land.
+
 > **2026-12-10 (daily; covers IST merges 3 Dec 19:38 to 10 Dec 16:17; written 10 Dec evening IST) - #1971 - #1972 - #1981 to #2011 (CLAUDE.md section 10).** Merge SHAs and times [git]. Scope discovered: none recorded in the PR bodies. Cells flipped only where a PR body names the surface; where a PR body does not state it, no cell is flipped.
 
 | surface | what moved (PR) | state | owed |

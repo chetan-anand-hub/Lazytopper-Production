@@ -1,3 +1,15 @@
+## 2026-12-12 (daily; covers IST merges 10 Dec 17:27 to 12 Dec 01:40, i.e. 10 Dec 11:57 UTC to 11 Dec 20:10 UTC; written 12 Dec IST) - #2013 to #2066 - #2068 to #2071
+
+*(The owner items of every block below stand.)* Trunk at writing: **`fb1ab40c`** (`#2071`).
+
+1. **`#2072` C12-AMATH-AUTHORED-2** (draft): finish the round-2 fixes and the last 4 Applied chapters, content review, then merge [coordinator].
+2. **Owner live check of `/class-12`** signed in as a Class 10 student: picker, Maths paper chooser, Standard Exam Trends, the coming-soon pages, and that Class 10 is unchanged (`[FU-C12-OWNER-LIVE-CHECK]`).
+3. **Before any Class 12 row is served:** `[FU-C12-VERIFY-LATEX]` (grading change, independent Opus review), `[FU-C12-MATHTEXT-6]`, `[FU-C12-FIGURE-SPECS]`, `[FU-C12-CHALLENGE-LEAK]`, `[FU-C12-MOCK-ONE-PER-FAMILY]`, `[FU-C12-COMPETENCY-VERIFIED]`.
+4. **Next surfaces (in plan order):** Applied Exam Trends (`[FU-C12-AMATH-TRENDS-PAGE]`), then S2b-S6+ (`[FU-C12-SURFACES-S2B-S6]`): practice, worksheets, tests, mocks, Answer Checker, grader curriculum, Firestore `classData/12`, `classPasses`, the two passes, the 3-day trial, the cost meter.
+5. **Parity and bank work:** `[FU-C12-PALETTE-GRADE12]`, `[FU-C12-PARITY-NITS]`, `[FU-C12-AMATH-CURRICULUM]`, `[FU-C12-AMATH-SOLVETIME-INDEX]`, `[FU-C12-SOLVETIME-UI]`, `[FU-C12-STD-DRILLS-CHALLENGE]`, `[FU-C12-SCOUT-V04]`.
+6. **CI:** `[FU-CLOCK-RUN-2067]` (nightly full clock run failed on `cf00b572`).
+7. **Owner live checks still open from this window:** `#2014` install the app on an Android phone; `#2017` Quick Practice + Chapter Test + MI card on Home.
+
 ## 2026-12-10 (daily; covers IST merges 3 Dec 19:38 to 10 Dec 16:17; written 10 Dec evening IST) - #1971 - #1972 - #1981 to #2011
 
 *(The owner items of every block below stand.)* Trunk at writing: **`9e2df08c`** (`#2011`).
