@@ -1,3 +1,15 @@
+## 2026-12-12 (daily; covers IST merges 10 Dec 17:27 to 12 Dec 01:40, i.e. 10 Dec 11:57 UTC to 11 Dec 20:10 UTC; written 12 Dec IST) - #2013 to #2066 - #2068 to #2071 - MERGED
+
+- DONE, Class 10 safety: `#2013` C10-FREEZE-1, `#2065` C10-FREEZE-UPDATE (C12 S0).
+- DONE, scorecards: `#2017` SCORECARD-HONEST-1, `#2018` DELTA-NA-1, `#2019` ESTIMATE-NA-1.
+- DONE, app: `#2014` PWA-MANIFEST-1.
+- DONE, Class 12 Standard Maths (041) bank: `#2015` C12-CURRICULUM-1; `#2016`, `#2020`, `#2024`, `#2027`, `#2033`-`#2049` board PYQs and figures; `#2021` SQPs; `#2022`, `#2023`, `#2028` NCERT; `#2025`, `#2026` Exemplar; `#2029`, `#2050` competency booklets; `#2051` C12-BANK-FIX-1; `#2052` syllabus rulings 2; `#2053`, `#2058` notation; `#2030`-`#2032`, `#2055`-`#2057`, `#2059`, `#2061`-`#2064`, `#2068` authored rows and guards; `#2060` solve time. Bank: 6,265 rows [coordinator].
+- DONE, Class 12 surfaces: `#2054` Exam Trends component; `#2066` S1 shell, picker, paper chooser; `#2069` S2 Standard Exam Trends live.
+- DONE, Class 12 Applied Maths (241) bank: `#2070` 638 official; `#2071` 671 authored.
+- IN FLIGHT: `#2072` C12-AMATH-AUTHORED-2 (draft).
+- OPEN: `[FU-C12-PALETTE-GRADE12]`, `[FU-C12-PARITY-NITS]`, `[FU-C12-AMATH-CURRICULUM]`, `[FU-C12-AMATH-SOLVETIME-INDEX]`, `[FU-C12-AMATH-TRENDS-PAGE]`, `[FU-C12-VERIFY-LATEX]`, `[FU-C12-MATHTEXT-6]`, `[FU-C12-FIGURE-SPECS]`, `[FU-C12-CHALLENGE-LEAK]`, `[FU-C12-SOLVETIME-UI]`, `[FU-C12-MOCK-ONE-PER-FAMILY]`, `[FU-C12-SCOUT-V04]`, `[FU-C12-COMPETENCY-VERIFIED]`, `[FU-C12-STD-DRILLS-CHALLENGE]`, `[FU-C12-SURFACES-S2B-S6]`, `[FU-C12-OWNER-LIVE-CHECK]`, `[FU-CLOCK-RUN-2067]`.
+- NEXT: `#2072`; Applied Exam Trends; the serving prerequisites; then S2b-S6+.
+
 ## 2026-12-10 (daily; covers IST merges 3 Dec 19:38 to 10 Dec 16:17; written 10 Dec evening IST) - #1971 - #1972 - #1981 to #2011 - MERGED
 
 - DONE, selling copy: `#1972` BP-COMPARE-YES-1.
