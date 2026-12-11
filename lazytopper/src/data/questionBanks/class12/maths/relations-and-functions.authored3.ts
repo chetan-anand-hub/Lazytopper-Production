@@ -724,7 +724,7 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Let A = {1, 2, 3, 4} and R = {(1, 1), (2, 2), (3, 3), (4, 4), (1, 4), (4, 1), (2, 3)}. The least number of ordered pairs that must be added to R to make it an equivalence relation is",
+    "questionText": "On the set {1, 2, 3, 4}, a relation S contains the pairs (1, 1), (2, 2), (3, 3), (4, 4), (1, 4), (4, 1) and (2, 3), and no others. How many ordered pairs, at the least, must be added to S so that it becomes an equivalence relation?",
     "options": [
       "0",
       "2",
@@ -733,7 +733,7 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     ],
     "answer": "1",
     "solutionSteps": [
-      "[1 mark] R is reflexive; symmetry needs only (3, 2). The relation R ∪ {(3, 2)} is also transitive, because (1, 4), (4, 1) and (2, 3), (3, 2) lead only to pairs (a, a) that are already present. So one pair is enough and needed. Correct option: (D)."
+      "[1 mark] S is reflexive; symmetry needs only (3, 2). The relation S ∪ {(3, 2)} is also transitive, because (1, 4), (4, 1) and (2, 3), (3, 2) lead only to pairs (a, a) that are already present. So one pair is enough and needed. Correct option: (D)."
     ],
     "finalAnswer": "(D) 1",
     "isCompetencyBased": false,
@@ -956,7 +956,7 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3: CanonicalQuestion[] = 
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): No function from the set {1, 2, 3} to the set {a, b} is one-one.\nReason (R): A one-one function from a finite set P to a finite set Q exists only if P has at most as many elements as Q.",
+    "questionText": "Assertion (A): No function from the set {1, 2, 3} to the set {a, b} is one-one.\nReason (R): A one-one function from a finite set X to a finite set Y exists only if X has at most as many elements as Y.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
