@@ -35,6 +35,7 @@ export const C12_MATHS_LINEAR_PROGRAMMING_BOARD2024S23: CanonicalQuestion[] = [
     answer: "x + 2y ≥ 76, 2x + y ≤ 104, x, y ≥ 0",
     solutionSteps: ["[1 mark] The shaded region lies on the origin-far side of x + 2y = 76 (x + 2y ≥ 76), on the origin side of 2x + y = 104 (2x + y ≤ 104) and in the first quadrant. Correct option: (C)."],
     finalAnswer: "x + 2y ≥ 76, 2x + y ≤ 104, x, y ≥ 0",
+    requiresDiagram: true, diagramDescription: "Graph with x and y axes (origin O) showing the lines x + 2y = 76 and 2x + y = 104 crossing in the first quadrant; the hatched feasible region lies in the upper-left part, bounded by the y-axis and the two lines.",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/1",
   },
   { id: "C12M-PYQ-2024-65-3-1-30", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
