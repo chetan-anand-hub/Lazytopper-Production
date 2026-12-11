@@ -393,7 +393,16 @@ import { C12_MATHS_INTEGRALS_AUTHORED2 } from "./integrals.authored2";
 import { C12_MATHS_INVERSE_TRIG_AUTHORED2 } from "./inverse-trigonometric-functions.authored2";
 import { C12_MATHS_THREE_D_GEOMETRY_AUTHORED3 } from "./three-dimensional-geometry.authored3";
 import { C12_MATHS_VECTORS_AUTHORED3 } from "./vectors.authored3";
-// C12-AUTHORED-3 AOI
+import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3 } from "./applications-of-derivatives.authored3";
+import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3 } from "./continuity-and-differentiability.authored3";
+import { C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED3 } from "./differential-equations.authored3";
+import { C12_MATHS_INTEGRALS_AUTHORED3 } from "./integrals.authored3";
+import { C12_MATHS_DETERMINANTS_AUTHORED3 } from "./determinants.authored3";
+import { C12_MATHS_INVERSE_TRIG_AUTHORED3 } from "./inverse-trigonometric-functions.authored3";
+import { C12_MATHS_LINEAR_PROGRAMMING_AUTHORED3 } from "./linear-programming.authored3";
+import { C12_MATHS_MATRICES_AUTHORED3 } from "./matrices.authored3";
+import { C12_MATHS_PROBABILITY_AUTHORED3 } from "./probability.authored3";
+import { C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3 } from "./relations-and-functions.authored3";
 import { C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3 } from "./application-of-integrals.authored3";
 export const class12MathsBank: CanonicalQuestion[] = [
   // C12-BOARD-2024-S123 spreads begin
@@ -747,6 +756,15 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_INVERSE_TRIG_AUTHORED2,
   ...C12_MATHS_THREE_D_GEOMETRY_AUTHORED3,
   ...C12_MATHS_VECTORS_AUTHORED3,
-  // C12-AUTHORED-3 AOI
+  ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED3,
+  ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_AUTHORED3,
+  ...C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED3,
+  ...C12_MATHS_INTEGRALS_AUTHORED3,
+  ...C12_MATHS_DETERMINANTS_AUTHORED3,
+  ...C12_MATHS_INVERSE_TRIG_AUTHORED3,
+  ...C12_MATHS_LINEAR_PROGRAMMING_AUTHORED3,
+  ...C12_MATHS_MATRICES_AUTHORED3,
+  ...C12_MATHS_PROBABILITY_AUTHORED3,
+  ...C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED3,
   ...C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3,
 ];
