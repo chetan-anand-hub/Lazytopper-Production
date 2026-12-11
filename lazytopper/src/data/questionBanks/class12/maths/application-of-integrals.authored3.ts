@@ -1,5 +1,6 @@
 // Class 12 Maths — LazyTopper-authored questions, chapter: Application of Integrals (C12-AUTHORED-3-AOI, 11 Dec 2026).
-// SHAPE_PLAN_2 Part B (B-AI-01..14, 150 rows) and Part G (G-AR-AI, 21 rows incl. the owner's +6), so AoI reaches 30 Assertion-Reason rows.
+// SHAPE_PLAN_2 Part B (B-AI-01..14) and Part G (G-AR-AI), so AoI reaches 30 Assertion-Reason rows. Round 2 (examiner review,
+// blind solver 2, shape-invariant originality scan): 160 rows; ids 105-107, 110-112, 115, 116, 118, 121, 122 were dropped and are not reused.
 // Each row is ORIGINAL (own numbers, region, story and figure), modelled on the official bank row named in `shapedFrom` / `modelledOn`.
 // Reference books gave question types only; no reference, official or bank question is copied, reworded or renumbered.
 // Syllabus: lines, circles, parabolas and ellipses in standard form; curve + line + axis; triangles by lines. No area between two curves,
@@ -50,18 +51,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The area (in sq. units) of the region bounded by the line y = x − 3, the x-axis and the lines x = 1 and x = 4 is",
+    "questionText": "The area (in sq. units) of the region bounded by the line y = 2x − 3, the x-axis and the lines x = −1 and x = 2 is",
     "options": [
-      "3/2",
-      "5/2",
-      "1/2",
-      "9/2"
+      "6",
+      "13/2",
+      "25/4",
+      "17/4"
     ],
-    "answer": "5/2",
+    "answer": "13/2",
     "solutionSteps": [
-      "[1 mark] The line crosses the x-axis at x = 3, so Area = \\(\\int_{1}^{3} (3 - x)\\,dx\\) + \\(\\int_{3}^{4} (x - 3)\\,dx\\) = 2 + 1/2 = 5/2. (The single integral from 1 to 4 gives −3/2, which is not the area.) Correct option: (B)."
+      "[1 mark] The line crosses the x-axis at x = 3/2, so Area = \\(\\int_{-1}^{\\frac{3}{2}} (3 - 2x)\\,dx\\) + \\(\\int_{\\frac{3}{2}}^{2} (2x - 3)\\,dx\\) = 25/4 + 1/4 = 13/2. (The single integral from −1 to 2 gives −6, which is not the area.) Correct option: (B)."
     ],
-    "finalAnswer": "(B) 5/2",
+    "finalAnswer": "(B) 13/2",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -202,14 +203,14 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A garden plot lies between a straight road (the x-axis), two fences along x = 0 and x = 8, and a straight wall along the line y = 12 − x/2, with x and y in metres. Using integration, find the area of the plot.",
-    "answer": "80 m²",
+    "questionText": "A garden plot lies between a straight road (the x-axis), two fences along x = 0 and x = 6, and a straight wall along the line y = 12 − x/2, with x and y in metres. Using integration, find the area of the plot.",
+    "answer": "63 m²",
     "solutionSteps": [
-      "[1 mark] The wall y = 12 − x/2 is above the road on [0, 8], so Area = \\(\\int_{0}^{8} \\left(12 - \\frac{x}{2}\\right)\\,dx\\).",
-      "[1 mark] = \\(\\Big[ 12x - \\frac{x^{2}}{4} \\Big]_{0}^{8}\\) = 96 − 16 = 80 m²."
+      "[1 mark] The wall y = 12 − x/2 is above the road on [0, 6], so Area = \\(\\int_{0}^{6} \\left(12 - \\frac{x}{2}\\right)\\,dx\\).",
+      "[1 mark] = \\(\\Big[ 12x - \\frac{x^{2}}{4} \\Big]_{0}^{6}\\) = 72 − 9 = 63 m²."
     ],
-    "finalAnswer": "80 m²",
-    "isCompetencyBased": true,
+    "finalAnswer": "63 m²",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-65-S-1-13",
@@ -280,18 +281,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The area (in sq. units) of the region in the first quadrant bounded by the parabola y² = 9x, the x-axis and the line x = 4 is",
+    "questionText": "The area (in sq. units) of the region in the first quadrant bounded by the parabola y² = 25x, the x-axis and the line x = 4 is",
     "options": [
-      "32",
-      "16",
-      "8",
-      "24"
+      "160/3",
+      "80/3",
+      "200",
+      "40/3"
     ],
-    "answer": "16",
+    "answer": "80/3",
     "solutionSteps": [
-      "[1 mark] In the first quadrant y = 3√x, so Area = \\(\\int_{0}^{4} 3\\sqrt{x}\\,dx\\) = \\(\\Big[ 2x^{3/2} \\Big]_{0}^{4}\\) = 16. Correct option: (B)."
+      "[1 mark] In the first quadrant y = 5√x, so Area = \\(\\int_{0}^{4} 5\\sqrt{x}\\,dx\\) = \\(\\Big[ \\frac{10}{3}x^{3/2} \\Big]_{0}^{4}\\) = 80/3. Correct option: (B)."
     ],
-    "finalAnswer": "(B) 16",
+    "finalAnswer": "(B) 80/3",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -309,18 +310,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The area (in sq. units) of the region bounded by the curve y = 3x², the x-axis and the lines x = 1 and x = 2 is",
+    "questionText": "The area (in sq. units) of the region bounded by the curve y = 3x², the x-axis and the lines x = 1 and x = 3 is",
     "options": [
-      "8",
-      "21",
-      "3",
-      "7"
+      "27",
+      "26/3",
+      "26",
+      "8"
     ],
-    "answer": "7",
+    "answer": "26",
     "solutionSteps": [
-      "[1 mark] Area = \\(\\int_{1}^{2} 3x^{2}\\,dx\\) = \\(\\Big[ x^{3} \\Big]_{1}^{2}\\) = 8 − 1 = 7. Correct option: (D)."
+      "[1 mark] Area = \\(\\int_{1}^{3} 3x^{2}\\,dx\\) = \\(\\Big[ x^{3} \\Big]_{1}^{3}\\) = 27 − 1 = 26. Correct option: (C)."
     ],
-    "finalAnswer": "(D) 7",
+    "finalAnswer": "(C) 26",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -338,18 +339,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The area (in sq. units) of the region enclosed by the parabola y² = −6x and the line x = −6 is",
+    "questionText": "The area (in sq. units) of the region enclosed by the parabola y² = −6x and the line x = −8 is",
     "options": [
-      "48",
-      "24",
-      "96",
-      "72"
+      "128√3/3",
+      "64√3/3",
+      "256√3/3",
+      "32√3"
     ],
-    "answer": "48",
+    "answer": "128√3/3",
     "solutionSteps": [
-      "[1 mark] The parabola opens to the left and is symmetric about the x-axis, with y = √(−6x) above it, so Area = \\(2\\int_{-6}^{0} \\sqrt{-6x}\\,dx\\) = 2 × 24 = 48. Correct option: (A)."
+      "[1 mark] The parabola opens to the left and is symmetric about the x-axis, with y = √(−6x) above it, so Area = \\(2\\int_{-8}^{0} \\sqrt{-6x}\\,dx\\) = 2 × (2/3)√6 × 16√2 = 128√3/3. Correct option: (A)."
     ],
-    "finalAnswer": "(A) 48",
+    "finalAnswer": "(A) 128√3/3",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -466,14 +467,14 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Short",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Draw a rough sketch of the region enclosed by the parabola y² = 3x and the line x = 12. Using integration, find its area.",
-    "answer": "96 sq. units",
+    "questionText": "Draw a rough sketch of the region enclosed by the parabola y² = 9x and the line x = 16. Using integration, find its area.",
+    "answer": "256 sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: the right-opening parabola y² = 3x with vertex O and the line x = 12 meeting it at (12, 6) and (12, −6); the region inside the parabola from O to the line is shaded.",
-      "[1 mark] The region is symmetric about the x-axis, so Area = \\(2\\int_{0}^{12} \\sqrt{3x}\\,dx\\).",
-      "[1 mark] = \\(2\\sqrt{3}\\Big[ \\frac{2}{3}x^{3/2} \\Big]_{0}^{12}\\) = 2√3 × (2/3) × 24√3 = 96 sq. units."
+      "[1 mark] Diagram: the right-opening parabola y² = 9x with vertex O and the line x = 16 meeting it at (16, 12) and (16, −12); the region inside the parabola from O to the line is shaded.",
+      "[1 mark] The region is symmetric about the x-axis and y = 3√x above it, so Area = \\(2\\int_{0}^{16} 3\\sqrt{x}\\,dx\\).",
+      "[1 mark] = \\(2\\Big[ 2x^{3/2} \\Big]_{0}^{16}\\) = 2 × 128 = 256 sq. units."
     ],
-    "finalAnswer": "96 sq. units",
+    "finalAnswer": "256 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -516,15 +517,15 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Short",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The side wall of a skateboard ramp is the region between the curve y = x²/12, the ground (the x-axis) and the vertical back edge x = 6, with x and y in metres. Draw a rough sketch of the wall and, using integration, find its area.",
-    "answer": "6 m²",
+    "questionText": "The side wall of a skateboard ramp is the region between the curve y = x²/16, the ground (the x-axis) and the vertical back edge x = 6, with x and y in metres. Draw a rough sketch of the wall and, using integration, find its area.",
+    "answer": "9/2 m²",
     "solutionSteps": [
-      "[1 mark] Diagram: the curve y = x²/12 rising from O to (6, 3); the vertical line x = 6 from (6, 0) to (6, 3); the region between the curve and the x-axis from x = 0 to x = 6 is shaded.",
-      "[1 mark] Area = \\(\\int_{0}^{6} \\frac{x^{2}}{12}\\,dx\\) = \\(\\Big[ \\frac{x^{3}}{36} \\Big]_{0}^{6}\\).",
-      "[1 mark] = 216/36 = 6 m²."
+      "[1 mark] Diagram: the curve y = x²/16 rising from O to (6, 9/4); the vertical line x = 6 from (6, 0) to (6, 9/4); the region between the curve and the x-axis from x = 0 to x = 6 is shaded.",
+      "[1 mark] Area = \\(\\int_{0}^{6} \\frac{x^{2}}{16}\\,dx\\) = \\(\\Big[ \\frac{x^{3}}{48} \\Big]_{0}^{6}\\).",
+      "[1 mark] = 216/48 = 9/2 m²."
     ],
-    "finalAnswer": "6 m²",
-    "isCompetencyBased": true,
+    "finalAnswer": "9/2 m²",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-65-5-1-13",
@@ -541,13 +542,13 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A₁ is the area of the region bounded by y = x², the x-axis and the lines x = 0 and x = 1, and A₂ is the area of the region bounded by y = x², the x-axis and the lines x = 1 and x = 2. Using integration, find A₁ : A₂.",
-    "answer": "1 : 7",
+    "questionText": "A₁ is the area of the region bounded by y = x², the x-axis and the lines x = 0 and x = 1, and A₂ is the area of the region bounded by y = x², the x-axis and the lines x = 1 and x = 4. Using integration, find A₁ : A₂.",
+    "answer": "1 : 63",
     "solutionSteps": [
-      "[1 mark] A₁ = \\(\\int_{0}^{1} x^{2}\\,dx\\) = 1/3 and A₂ = \\(\\int_{1}^{2} x^{2}\\,dx\\) = 8/3 − 1/3 = 7/3.",
-      "[1 mark] A₁ : A₂ = 1/3 : 7/3 = 1 : 7."
+      "[1 mark] A₁ = \\(\\int_{0}^{1} x^{2}\\,dx\\) = 1/3 and A₂ = \\(\\int_{1}^{4} x^{2}\\,dx\\) = 64/3 − 1/3 = 21.",
+      "[1 mark] A₁ : A₂ = 1/3 : 21 = 1 : 63."
     ],
-    "finalAnswer": "1 : 7",
+    "finalAnswer": "1 : 63",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -565,19 +566,19 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The reflecting face of a lamp has the cross-section enclosed by the parabola y² = 18x and the line x = 8, with x and y in centimetres. The area of this cross-section is",
+    "questionText": "The reflecting face of a lamp has the cross-section enclosed by the parabola y² = 18x and the line x = 2, with x and y in centimetres. The area of this cross-section is",
     "options": [
-      "64 cm²",
-      "96 cm²",
-      "128 cm²",
-      "256 cm²"
+      "8 cm²",
+      "32 cm²",
+      "16 cm²",
+      "64 cm²"
     ],
-    "answer": "128 cm²",
+    "answer": "16 cm²",
     "solutionSteps": [
-      "[1 mark] The region is symmetric about the x-axis with y = 3√2·√x above it, so Area = \\(2\\int_{0}^{8} 3\\sqrt{2}\\sqrt{x}\\,dx\\) = 6√2 × (2/3) × 16√2 = 128 cm². Correct option: (C)."
+      "[1 mark] The line meets the parabola at (2, ±6). The region is symmetric about the x-axis with y = 3√2·√x above it, so Area = \\(2\\int_{0}^{2} 3\\sqrt{2}\\sqrt{x}\\,dx\\) = 6√2 × (2/3) × 2√2 = 16 cm². Correct option: (C)."
     ],
-    "finalAnswer": "(C) 128 cm²",
-    "isCompetencyBased": true,
+    "finalAnswer": "(C) 16 cm²",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2020-65-3-3-35a",
@@ -592,16 +593,16 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
-    "questionText": "Draw a rough sketch of the parabola y² + 12x = 0. Using integration, find the area of the region enclosed by the parabola and the lines x = −12 and x = −3.",
-    "answer": "168 sq. units",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Draw a rough sketch of the parabola y² + 16x = 0. Using integration, find the area of the region enclosed by the parabola and the lines x = −9 and x = −1.",
+    "answer": "416/3 sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: y² = −12x, a parabola with vertex O opening to the left; the lines x = −3 (meeting it at (−3, ±6)) and x = −12 (meeting it at (−12, ±12)); the region inside the parabola between the two lines, above and below the x-axis, is shaded.",
-      "[1 mark] For x ≤ 0 the upper branch is y = √(−12x) = 2√3·√(−x), and the region is symmetric about the x-axis, so Area = \\(2\\int_{-12}^{-3} 2\\sqrt{3}\\sqrt{-x}\\,dx\\).",
-      "[1 mark] With u = −x this is \\(4\\sqrt{3}\\int_{3}^{12} \\sqrt{u}\\,du\\) = \\(4\\sqrt{3}\\Big[ \\frac{2}{3}u^{3/2} \\Big]_{3}^{12}\\) = 4√3 × (2/3)(24√3 − 3√3) = 168 sq. units."
+      "[1 mark] Diagram: y² = −16x, a parabola with vertex O opening to the left; the lines x = −1 (meeting it at (−1, ±4)) and x = −9 (meeting it at (−9, ±12)); the region inside the parabola between the two lines, above and below the x-axis, is shaded.",
+      "[1 mark] For x ≤ 0 the upper branch is y = √(−16x) = 4√(−x), and the region is symmetric about the x-axis, so Area = \\(2\\int_{-9}^{-1} 4\\sqrt{-x}\\,dx\\).",
+      "[1 mark] With u = −x this is \\(8\\int_{1}^{9} \\sqrt{u}\\,du\\) = \\(8\\Big[ \\frac{2}{3}u^{3/2} \\Big]_{1}^{9}\\) = (16/3)(27 − 1) = 416/3 sq. units."
     ],
-    "finalAnswer": "168 sq. units",
+    "finalAnswer": "416/3 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -619,13 +620,13 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Using integration, find the area of the region in the first quadrant bounded by the parabola x² = 9y, the y-axis and the lines y = 1 and y = 4.",
-    "answer": "14 sq. units",
+    "questionText": "Using integration, find the area of the region in the first quadrant bounded by the parabola x² = 9y, the y-axis and the lines y = 4 and y = 16.",
+    "answer": "112 sq. units",
     "solutionSteps": [
-      "[1 mark] The region lies between the y-axis and the curve x = 3√y, so Area = \\(\\int_{1}^{4} 3\\sqrt{y}\\,dy\\).",
-      "[1 mark] = \\(\\Big[ 2y^{3/2} \\Big]_{1}^{4}\\) = 2(8 − 1) = 14 sq. units."
+      "[1 mark] The region lies between the y-axis and the curve x = 3√y, so Area = \\(\\int_{4}^{16} 3\\sqrt{y}\\,dy\\).",
+      "[1 mark] = \\(\\Big[ 2y^{3/2} \\Big]_{4}^{16}\\) = 2(64 − 8) = 112 sq. units."
     ],
-    "finalAnswer": "14 sq. units",
+    "finalAnswer": "112 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -667,13 +668,13 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Using integration, find the area of the region bounded by the parabola y² = −4x, the y-axis and the lines y = 1 and y = 3.",
-    "answer": "13/6 sq. units",
+    "questionText": "Using integration, find the area of the region bounded by the parabola y² = −4x, the y-axis and the lines y = 1 and y = 5.",
+    "answer": "31/3 sq. units",
     "solutionSteps": [
-      "[1 mark] x = −y²/4 ≤ 0, so the region lies to the left of the y-axis and Area = \\(\\int_{1}^{3} \\frac{y^{2}}{4}\\,dy\\).",
-      "[1 mark] = \\(\\Big[ \\frac{y^{3}}{12} \\Big]_{1}^{3}\\) = 27/12 − 1/12 = 13/6 sq. units."
+      "[1 mark] x = −y²/4 ≤ 0, so the region lies to the left of the y-axis and Area = \\(\\int_{1}^{5} \\frac{y^{2}}{4}\\,dy\\).",
+      "[1 mark] = \\(\\Big[ \\frac{y^{3}}{12} \\Big]_{1}^{5}\\) = 125/12 − 1/12 = 31/3 sq. units."
     ],
-    "finalAnswer": "13/6 sq. units",
+    "finalAnswer": "31/3 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -691,14 +692,14 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Short",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Draw a rough sketch of the region in the first quadrant bounded by the parabola x² = 2y, the y-axis and the lines y = 2 and y = 8. Using integration, find its area.",
-    "answer": "56/3 sq. units",
+    "questionText": "Draw a rough sketch of the region in the first quadrant bounded by the parabola x² = 2y, the y-axis and the lines y = 18 and y = 50. Using integration, find its area.",
+    "answer": "784/3 sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: the upward parabola x² = 2y with vertex O; the lines y = 2 and y = 8 meeting it at (2, 2) and (4, 8); the region between the y-axis and the curve from y = 2 to y = 8 is shaded.",
-      "[1 mark] In the first quadrant x = √(2y), so Area = \\(\\int_{2}^{8} \\sqrt{2}\\sqrt{y}\\,dy\\).",
-      "[1 mark] = \\(\\sqrt{2}\\Big[ \\frac{2}{3}y^{3/2} \\Big]_{2}^{8}\\) = √2 × (2/3)(16√2 − 2√2) = 56/3 sq. units."
+      "[1 mark] Diagram: the upward parabola x² = 2y with vertex O; the lines y = 18 and y = 50 meeting it at (6, 18) and (10, 50); the region between the y-axis and the curve from y = 18 to y = 50 is shaded.",
+      "[1 mark] In the first quadrant x = √(2y), so Area = \\(\\int_{18}^{50} \\sqrt{2}\\sqrt{y}\\,dy\\).",
+      "[1 mark] = \\(\\sqrt{2}\\Big[ \\frac{2}{3}y^{3/2} \\Big]_{18}^{50}\\) = √2 × (2/3)(250√2 − 54√2) = 784/3 sq. units."
     ],
-    "finalAnswer": "56/3 sq. units",
+    "finalAnswer": "784/3 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -716,14 +717,14 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Draw a rough sketch of the parabola x² = −4y. Using integration, find the area of the region in the fourth quadrant bounded by the parabola, the y-axis and the lines y = −1 and y = −4.",
-    "answer": "28/3 sq. units",
+    "questionText": "Draw a rough sketch of the parabola x² = −4y. Using integration, find the area of the region in the fourth quadrant bounded by the parabola, the y-axis and the lines y = −4 and y = −9.",
+    "answer": "76/3 sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: the downward parabola x² = −4y with vertex O; the lines y = −1 and y = −4 meeting its right branch at (2, −1) and (4, −4); the region between the y-axis and the right branch from y = −4 to y = −1 is shaded.",
-      "[1 mark] In the fourth quadrant x = 2√(−y), so Area = \\(\\int_{-4}^{-1} 2\\sqrt{-y}\\,dy\\).",
-      "[1 mark] With u = −y this is \\(\\int_{1}^{4} 2\\sqrt{u}\\,du\\) = \\(\\Big[ \\frac{4}{3}u^{3/2} \\Big]_{1}^{4}\\) = (4/3)(8 − 1) = 28/3 sq. units."
+      "[1 mark] Diagram: the downward parabola x² = −4y with vertex O; the lines y = −4 and y = −9 meeting its right branch at (4, −4) and (6, −9); the region between the y-axis and the right branch from y = −9 to y = −4 is shaded.",
+      "[1 mark] In the fourth quadrant x = 2√(−y), so Area = \\(\\int_{-9}^{-4} 2\\sqrt{-y}\\,dy\\).",
+      "[1 mark] With u = −y this is \\(\\int_{4}^{9} 2\\sqrt{u}\\,du\\) = \\(\\Big[ \\frac{4}{3}u^{3/2} \\Big]_{4}^{9}\\) = (4/3)(27 − 8) = 76/3 sq. units."
     ],
-    "finalAnswer": "28/3 sq. units",
+    "finalAnswer": "76/3 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -791,16 +792,16 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Draw a rough sketch of the region in the first quadrant bounded by the parabola x² = 6y, the y-axis and the line y = 6. Using integration with respect to y, find its area. Verify your answer by integrating with respect to x.",
-    "answer": "24 sq. units",
+    "questionText": "Draw a rough sketch of the region in the first quadrant bounded by the parabola x² = 6y, the y-axis and the line y = 3. Using integration with respect to y, find its area. Verify your answer by integrating with respect to x.",
+    "answer": "6√2 sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: the upward parabola x² = 6y with vertex O; the line y = 6 meeting it at (6, 6); the region between the y-axis and the curve from y = 0 to y = 6 is shaded.",
-      "[1 mark] In the first quadrant x = √(6y), so Area = \\(\\int_{0}^{6} \\sqrt{6}\\sqrt{y}\\,dy\\).",
-      "[1 mark] = \\(\\sqrt{6}\\Big[ \\frac{2}{3}y^{3/2} \\Big]_{0}^{6}\\) = √6 × (2/3) × 6√6 = 24 sq. units.",
-      "[1.5 marks] Using x: the region is the rectangle 0 ≤ x ≤ 6, 0 ≤ y ≤ 6 minus the region under the curve, so Area = 36 − \\(\\int_{0}^{6} \\frac{x^{2}}{6}\\,dx\\) = 36 − \\(\\Big[ \\frac{x^{3}}{18} \\Big]_{0}^{6}\\).",
-      "[0.5 mark] = 36 − 12 = 24 sq. units, the same as before."
+      "[1 mark] Diagram: the upward parabola x² = 6y with vertex O; the line y = 3 meeting it at (3√2, 3); the region between the y-axis and the curve from y = 0 to y = 3 is shaded.",
+      "[1 mark] In the first quadrant x = √(6y), so Area = \\(\\int_{0}^{3} \\sqrt{6}\\sqrt{y}\\,dy\\).",
+      "[1 mark] = \\(\\sqrt{6}\\Big[ \\frac{2}{3}y^{3/2} \\Big]_{0}^{3}\\) = √6 × (2/3) × 3√3 = 6√2 sq. units.",
+      "[1.5 marks] Using x: the region is the rectangle 0 ≤ x ≤ 3√2, 0 ≤ y ≤ 3 (area 9√2) minus the region under the curve, so Area = 9√2 − \\(\\int_{0}^{3\\sqrt{2}} \\frac{x^{2}}{6}\\,dx\\) = 9√2 − \\(\\Big[ \\frac{x^{3}}{18} \\Big]_{0}^{3\\sqrt{2}}\\).",
+      "[0.5 mark] = 9√2 − 54√2/18 = 9√2 − 3√2 = 6√2 sq. units, the same as before."
     ],
-    "finalAnswer": "24 sq. units",
+    "finalAnswer": "6√2 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -843,16 +844,16 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
-    "questionText": "A student is asked to find, using integration, the area of the region in the first quadrant bounded by the parabola x² = 8y, the y-axis and the lines y = 2 and y = 8. The student writes Area = \\(\\int_{4}^{8} \\frac{x^{2}}{8}\\,dx\\). Draw a rough sketch, explain the error, and find the correct area.",
-    "answer": "112/3 sq. units",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A student is asked to find, using integration, the area of the region in the first quadrant bounded by the parabola x² = 8y, the y-axis and the lines y = 18 and y = 50. The student writes Area = \\(\\int_{12}^{20} \\frac{x^{2}}{8}\\,dx\\). Draw a rough sketch, explain the error, and find the correct area.",
+    "answer": "1568/3 sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: the upward parabola x² = 8y; the lines y = 2 and y = 8 meeting it at (4, 2) and (8, 8); the required region between the y-axis and the curve from y = 2 to y = 8 is shaded. The student's integral is the area under the curve, above the x-axis, from x = 4 to x = 8, which is a different region.",
-      "[1 mark] The required region is bounded by the y-axis, so use horizontal strips with x = √(8y) = 2√2·√y: Area = \\(\\int_{2}^{8} 2\\sqrt{2}\\sqrt{y}\\,dy\\).",
-      "[1 mark] = \\(2\\sqrt{2}\\Big[ \\frac{2}{3}y^{3/2} \\Big]_{2}^{8}\\) = 2√2 × (2/3)(16√2 − 2√2) = 112/3 sq. units."
+      "[1 mark] Diagram: the upward parabola x² = 8y; the lines y = 18 and y = 50 meeting it at (12, 18) and (20, 50); the required region between the y-axis and the curve from y = 18 to y = 50 is shaded. The student's integral is the area under the curve, above the x-axis, from x = 12 to x = 20, which is a different region.",
+      "[1 mark] The required region is bounded by the y-axis, so use horizontal strips with x = √(8y) = 2√2·√y: Area = \\(\\int_{18}^{50} 2\\sqrt{2}\\sqrt{y}\\,dy\\).",
+      "[1 mark] = \\(2\\sqrt{2}\\Big[ \\frac{2}{3}y^{3/2} \\Big]_{18}^{50}\\) = 2√2 × (2/3)(250√2 − 54√2) = 1568/3 sq. units."
     ],
-    "finalAnswer": "112/3 sq. units",
+    "finalAnswer": "1568/3 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -870,14 +871,14 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A potter draws the outline of one side of a vase as the curve x² = 8y, with x and y in centimetres and the axis of the vase along the y-axis. Using integration, find the area of the region between the curve and the y-axis from y = 2 to y = 18.",
-    "answer": "416/3 cm²",
+    "questionText": "A potter draws the outline of one side of a vase as the curve x² = 12y, with x and y in centimetres and the axis of the vase along the y-axis. Using integration, find the area of the region between the curve and the y-axis from y = 48 to y = 75.",
+    "answer": "732 cm²",
     "solutionSteps": [
-      "[1 mark] On the right of the axis x = √(8y) = 2√2·√y, so Area = \\(\\int_{2}^{18} 2\\sqrt{2}\\sqrt{y}\\,dy\\).",
-      "[1 mark] = \\(2\\sqrt{2}\\Big[ \\frac{2}{3}y^{3/2} \\Big]_{2}^{18}\\) = 2√2 × (2/3)(54√2 − 2√2) = 416/3 cm²."
+      "[1 mark] On the right of the axis x = √(12y) = 2√3·√y, so Area = \\(\\int_{48}^{75} 2\\sqrt{3}\\sqrt{y}\\,dy\\).",
+      "[1 mark] = \\(2\\sqrt{3}\\Big[ \\frac{2}{3}y^{3/2} \\Big]_{48}^{75}\\) = 2√3 × (2/3)(375√3 − 192√3) = 732 cm²."
     ],
-    "finalAnswer": "416/3 cm²",
-    "isCompetencyBased": true,
+    "finalAnswer": "732 cm²",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-65-S-1-33b",
@@ -902,7 +903,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
       "[1 mark] = \\(10\\Big[ \\frac{2}{3}y^{3/2} \\Big]_{1}^{4}\\) = (20/3)(8 − 1) = 140/3 cm²."
     ],
     "finalAnswer": "140/3 cm²",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2025-26-23b",
@@ -919,13 +920,13 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Using integration, find the area of the region {(x, y) : x² + y² ≤ 49, x ≤ 0}.",
-    "answer": "49π/2 sq. units",
+    "questionText": "Using integration, find the area of the region {(x, y) : x² + y² ≤ 49, −7/2 ≤ x ≤ 0}.",
+    "answer": "49√3/4 + 49π/6 sq. units",
     "solutionSteps": [
-      "[1 mark] The region is the left half of the disc, symmetric about the x-axis, so Area = \\(2\\int_{-7}^{0} \\sqrt{49 - x^{2}}\\,dx\\).",
-      "[1 mark] = \\(2\\Big[ \\frac{x}{2}\\sqrt{49 - x^{2}} + \\frac{49}{2}\\sin^{-1}\\frac{x}{7} \\Big]_{-7}^{0}\\) = 2(0 − (−49π/4)) = 49π/2 sq. units."
+      "[1 mark] The region is symmetric about the x-axis, so Area = \\(2\\int_{-\\frac{7}{2}}^{0} \\sqrt{49 - x^{2}}\\,dx\\) = \\(2\\Big[ \\frac{x}{2}\\sqrt{49 - x^{2}} + \\frac{49}{2}\\sin^{-1}\\frac{x}{7} \\Big]_{-\\frac{7}{2}}^{0}\\).",
+      "[1 mark] = 2[0 − ((−7/4)(7√3/2) + (49/2) sin⁻¹(−1/2))] = 2(49√3/8 + 49π/12) = 49√3/4 + 49π/6 sq. units."
     ],
-    "finalAnswer": "49π/2 sq. units",
+    "finalAnswer": "49√3/4 + 49π/6 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -943,15 +944,15 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Short",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A flower bed has the shape of the region in the first quadrant inside the circle x² + y² = 16 and between the lines x = 0 and x = 2√3, with x and y in metres. Draw a rough sketch and, using integration, find the area of the flower bed.",
-    "answer": "2√3 + 8π/3 m²",
+    "questionText": "Draw a rough sketch of the circle x² + y² = 16 and the lines x = 2 and x = 2√2. Using integration, find the area of the region in the first quadrant inside the circle and between the two lines.",
+    "answer": "4 − 2√3 + 2π/3 sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: the quarter of the circle x² + y² = 16 in the first quadrant; the line x = 2√3 meeting the arc at (2√3, 2); the region under the arc, above the x-axis, from x = 0 to x = 2√3 is shaded.",
-      "[1 mark] Area = \\(\\int_{0}^{2\\sqrt{3}} \\sqrt{16 - x^{2}}\\,dx\\) = \\(\\Big[ \\frac{x}{2}\\sqrt{16 - x^{2}} + 8\\sin^{-1}\\frac{x}{4} \\Big]_{0}^{2\\sqrt{3}}\\).",
-      "[1 mark] = (√3)(2) + 8 sin⁻¹(√3/2) = 2√3 + 8π/3 m²."
+      "[1 mark] Diagram: the quarter of the circle x² + y² = 16 in the first quadrant; the lines x = 2 and x = 2√2 meeting the arc at (2, 2√3) and (2√2, 2√2); the region under the arc, above the x-axis, between the two lines is shaded.",
+      "[1 mark] Area = \\(\\int_{2}^{2\\sqrt{2}} \\sqrt{16 - x^{2}}\\,dx\\) = \\(\\Big[ \\frac{x}{2}\\sqrt{16 - x^{2}} + 8\\sin^{-1}\\frac{x}{4} \\Big]_{2}^{2\\sqrt{2}}\\).",
+      "[1 mark] = (4 + 8 sin⁻¹(1/√2)) − (2√3 + 8 sin⁻¹(1/2)) = 4 + 2π − 2√3 − 4π/3 = 4 − 2√3 + 2π/3 sq. units."
     ],
-    "finalAnswer": "2√3 + 8π/3 m²",
-    "isCompetencyBased": true,
+    "finalAnswer": "4 − 2√3 + 2π/3 sq. units",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-3-1-12",
@@ -977,80 +978,6 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     ],
     "finalAnswer": "169π/2 − 60 − 169 sin⁻¹(5/13) sq. units",
     "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12M-PYQ-2023-65-5-2-29",
-    "modelledOn": "C12M-PYQ-2023-65-5-2-29"
-  },
-  {
-    "id": "C12M-LT-AI-105",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-math-application-of-integrals",
-    "subtopic": "Area under simple curves: lines, circles, parabolas, ellipses (standard form)",
-    "section": "C",
-    "marks": 3,
-    "format": "Short",
-    "difficulty": "Medium",
-    "bloomSkill": "Applying",
-    "questionText": "Draw a rough sketch of the circle x² + y² = 16 and the line y = 2√3. Using integration, find the area of the part of the circle that lies above the line.",
-    "answer": "8π/3 − 4√3 sq. units",
-    "solutionSteps": [
-      "[1 mark] Diagram: the circle x² + y² = 16; the horizontal line y = 2√3 meeting it at (−2, 2√3) and (2, 2√3); the cap of the disc above the line is shaded.",
-      "[1 mark] Using horizontal strips (the cap is symmetric about the y-axis), Area = \\(2\\int_{2\\sqrt{3}}^{4} \\sqrt{16 - y^{2}}\\,dy\\) = \\(2\\Big[ \\frac{y}{2}\\sqrt{16 - y^{2}} + 8\\sin^{-1}\\frac{y}{4} \\Big]_{2\\sqrt{3}}^{4}\\).",
-      "[1 mark] = 2[4π − (2√3 + 8π/3)] = 8π/3 − 4√3 sq. units."
-    ],
-    "finalAnswer": "8π/3 − 4√3 sq. units",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12M-PYQ-2026-65-5-3-34",
-    "modelledOn": "C12M-PYQ-2026-65-5-3-34"
-  },
-  {
-    "id": "C12M-LT-AI-106",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-math-application-of-integrals",
-    "subtopic": "Area under simple curves: lines, circles, parabolas, ellipses (standard form)",
-    "section": "C",
-    "marks": 3,
-    "format": "Short",
-    "difficulty": "Medium",
-    "bloomSkill": "Applying",
-    "questionText": "A circular pond has the boundary x² + y² = 100, with x and y in metres and the centre at the origin. A straight walkway is laid across the pond along the line x = 5√2, and lotus plants grow in the smaller part of the pond beyond it. Draw a rough sketch and, using integration, find the area of the lotus part.",
-    "answer": "25π − 50 m²",
-    "solutionSteps": [
-      "[1 mark] Diagram: the circle x² + y² = 100; the line x = 5√2 meeting it at (5√2, 5√2) and (5√2, −5√2); the part of the disc to the right of the line is shaded.",
-      "[1 mark] Area = \\(2\\int_{5\\sqrt{2}}^{10} \\sqrt{100 - x^{2}}\\,dx\\) = \\(2\\Big[ \\frac{x}{2}\\sqrt{100 - x^{2}} + 50\\sin^{-1}\\frac{x}{10} \\Big]_{5\\sqrt{2}}^{10}\\).",
-      "[1 mark] = 2[25π − (25 + 50 × π/4)] = 25π − 50 m²."
-    ],
-    "finalAnswer": "25π − 50 m²",
-    "isCompetencyBased": true,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12M-PYQ-2026-65-5-3-34",
-    "modelledOn": "C12M-PYQ-2026-65-5-3-34"
-  },
-  {
-    "id": "C12M-LT-AI-107",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-math-application-of-integrals",
-    "subtopic": "Area under simple curves: lines, circles, parabolas, ellipses (standard form)",
-    "section": "B",
-    "marks": 2,
-    "format": "VSA",
-    "difficulty": "Medium",
-    "bloomSkill": "Applying",
-    "questionText": "A circular window of radius 60 cm has its centre at the origin. A vertical coloured band fills the part of the window between the lines x = 30 and x = 30√3 (x in centimetres). Using integration, find the area of the band.",
-    "answer": "600π cm²",
-    "solutionSteps": [
-      "[1 mark] The band is symmetric about the x-axis, so Area = \\(2\\int_{30}^{30\\sqrt{3}} \\sqrt{3600 - x^{2}}\\,dx\\) = \\(2\\Big[ \\frac{x}{2}\\sqrt{3600 - x^{2}} + 1800\\sin^{-1}\\frac{x}{60} \\Big]_{30}^{30\\sqrt{3}}\\).",
-      "[1 mark] = 2[(450√3 + 1800 × π/3) − (450√3 + 1800 × π/6)] = 2 × 300π = 600π cm²."
-    ],
-    "finalAnswer": "600π cm²",
-    "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-65-5-2-29",
@@ -1111,79 +1038,6 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "modelledOn": "C12M-PYQ-2023-65-5-2-29"
   },
   {
-    "id": "C12M-LT-AI-110",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-math-application-of-integrals",
-    "subtopic": "Area under simple curves: lines, circles, parabolas, ellipses (standard form)",
-    "section": "B",
-    "marks": 2,
-    "format": "VSA",
-    "difficulty": "Easy",
-    "bloomSkill": "Applying",
-    "questionText": "Using integration, find the area of the part of the disc x² + y² ≤ 289 that lies above the x-axis and between the lines x = 8 and x = 15.",
-    "answer": "(289/2)(sin⁻¹(15/17) − sin⁻¹(8/17)) sq. units",
-    "solutionSteps": [
-      "[1 mark] Area = \\(\\int_{8}^{15} \\sqrt{289 - x^{2}}\\,dx\\) = \\(\\Big[ \\frac{x}{2}\\sqrt{289 - x^{2}} + \\frac{289}{2}\\sin^{-1}\\frac{x}{17} \\Big]_{8}^{15}\\).",
-      "[1 mark] = (60 + (289/2) sin⁻¹(15/17)) − (60 + (289/2) sin⁻¹(8/17)) = (289/2)(sin⁻¹(15/17) − sin⁻¹(8/17)) sq. units."
-    ],
-    "finalAnswer": "(289/2)(sin⁻¹(15/17) − sin⁻¹(8/17)) sq. units",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12M-PYQ-2026-65-3-1-12",
-    "modelledOn": "C12M-PYQ-2026-65-3-1-12"
-  },
-  {
-    "id": "C12M-LT-AI-111",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-math-application-of-integrals",
-    "subtopic": "Area under simple curves: lines, circles, parabolas, ellipses (standard form)",
-    "section": "B",
-    "marks": 2,
-    "format": "VSA",
-    "difficulty": "Easy",
-    "bloomSkill": "Applying",
-    "questionText": "Using integration, find the area of the region in the first quadrant bounded by the circle x² + y² = 100, the y-axis and the lines y = 0 and y = 8.",
-    "answer": "24 + 50 sin⁻¹(4/5) sq. units",
-    "solutionSteps": [
-      "[1 mark] The region lies between the y-axis and the curve x = √(100 − y²), so Area = \\(\\int_{0}^{8} \\sqrt{100 - y^{2}}\\,dy\\) = \\(\\Big[ \\frac{y}{2}\\sqrt{100 - y^{2}} + 50\\sin^{-1}\\frac{y}{10} \\Big]_{0}^{8}\\).",
-      "[1 mark] = 4 × 6 + 50 sin⁻¹(4/5) = 24 + 50 sin⁻¹(4/5) sq. units."
-    ],
-    "finalAnswer": "24 + 50 sin⁻¹(4/5) sq. units",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12M-PYQ-2026-65-3-1-12",
-    "modelledOn": "C12M-PYQ-2026-65-3-1-12"
-  },
-  {
-    "id": "C12M-LT-AI-112",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-math-application-of-integrals",
-    "subtopic": "Area under simple curves: lines, circles, parabolas, ellipses (standard form)",
-    "section": "C",
-    "marks": 3,
-    "format": "Short",
-    "difficulty": "Medium",
-    "bloomSkill": "Applying",
-    "questionText": "A circular mirror of radius 20 cm has its centre at the origin. A frosted vertical band 24 cm wide runs through the centre, between the lines x = −12 and x = 12 (x in centimetres). Draw a rough sketch and, using integration, find the area of the frosted band.",
-    "answer": "384 + 800 sin⁻¹(3/5) cm²",
-    "solutionSteps": [
-      "[1 mark] Diagram: the circle x² + y² = 400; the lines x = −12 and x = 12 meeting it at (±12, ±16); the band of the disc between the two lines is shaded.",
-      "[1 mark] The band is symmetric about both axes, so Area = \\(4\\int_{0}^{12} \\sqrt{400 - x^{2}}\\,dx\\) = \\(4\\Big[ \\frac{x}{2}\\sqrt{400 - x^{2}} + 200\\sin^{-1}\\frac{x}{20} \\Big]_{0}^{12}\\).",
-      "[1 mark] = 4(6 × 16 + 200 sin⁻¹(3/5)) = 384 + 800 sin⁻¹(3/5) cm² (about 899 cm²)."
-    ],
-    "finalAnswer": "384 + 800 sin⁻¹(3/5) cm²",
-    "isCompetencyBased": true,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12M-PYQ-2023-65-5-2-29",
-    "modelledOn": "C12M-PYQ-2023-65-5-2-29"
-  },
-  {
     "id": "C12M-LT-AI-113",
     "classLevel": "12",
     "subject": "Maths",
@@ -1235,56 +1089,6 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "modelledOn": "C12M-PYQ-2025-65-4-1-24"
   },
   {
-    "id": "C12M-LT-AI-115",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-math-application-of-integrals",
-    "subtopic": "Area under simple curves: lines, circles, parabolas, ellipses (standard form)",
-    "section": "C",
-    "marks": 3,
-    "format": "Short",
-    "difficulty": "Medium",
-    "bloomSkill": "Applying",
-    "questionText": "An elliptical lawn has the boundary 4x² + 9y² = 36, with x and y in metres and the centre at the origin. A paved path runs across the lawn between the lines x = −1 and x = 1. Draw a rough sketch and, using integration, find the area of the lawn covered by the path.",
-    "answer": "8√2/3 + 12 sin⁻¹(1/3) m²",
-    "solutionSteps": [
-      "[1 mark] Diagram: the ellipse x²/9 + y²/4 = 1 meeting the axes at (±3, 0) and (0, ±2); the lines x = −1 and x = 1; the band of the ellipse between them is shaded.",
-      "[1 mark] y = (2/3)√(9 − x²) above the x-axis, and the band is symmetric about both axes, so Area = \\(4 \\cdot \\frac{2}{3}\\int_{0}^{1} \\sqrt{9 - x^{2}}\\,dx\\) = \\(\\frac{8}{3}\\Big[ \\frac{x}{2}\\sqrt{9 - x^{2}} + \\frac{9}{2}\\sin^{-1}\\frac{x}{3} \\Big]_{0}^{1}\\).",
-      "[1 mark] = (8/3)(√8/2 + (9/2) sin⁻¹(1/3)) = 8√2/3 + 12 sin⁻¹(1/3) m² (about 7.85 m²)."
-    ],
-    "finalAnswer": "8√2/3 + 12 sin⁻¹(1/3) m²",
-    "isCompetencyBased": true,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12M-PYQ-2025-65-6-3-33",
-    "modelledOn": "C12M-PYQ-2025-65-6-3-33"
-  },
-  {
-    "id": "C12M-LT-AI-116",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-math-application-of-integrals",
-    "subtopic": "Area under simple curves: lines, circles, parabolas, ellipses (standard form)",
-    "section": "C",
-    "marks": 3,
-    "format": "Short",
-    "difficulty": "Easy",
-    "bloomSkill": "Applying",
-    "questionText": "Draw a rough sketch of the ellipse x²/100 + y²/64 = 1. Using integration, find the area of the region in the first quadrant bounded by the ellipse, the x-axis and the lines x = 0 and x = 8.",
-    "answer": "96/5 + 40 sin⁻¹(4/5) sq. units",
-    "solutionSteps": [
-      "[1 mark] Diagram: the ellipse meeting the axes at (±10, 0) and (0, ±8); the line x = 8 meeting it at (8, 24/5); the region under the ellipse, above the x-axis, from x = 0 to x = 8 is shaded.",
-      "[1 mark] y = (4/5)√(100 − x²), so Area = \\(\\frac{4}{5}\\int_{0}^{8} \\sqrt{100 - x^{2}}\\,dx\\) = \\(\\frac{4}{5}\\Big[ \\frac{x}{2}\\sqrt{100 - x^{2}} + 50\\sin^{-1}\\frac{x}{10} \\Big]_{0}^{8}\\).",
-      "[1 mark] = (4/5)(24 + 50 sin⁻¹(4/5)) = 96/5 + 40 sin⁻¹(4/5) sq. units."
-    ],
-    "finalAnswer": "96/5 + 40 sin⁻¹(4/5) sq. units",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12M-PYQ-2025-65-4-1-24",
-    "modelledOn": "C12M-PYQ-2025-65-4-1-24"
-  },
-  {
     "id": "C12M-LT-AI-117",
     "classLevel": "12",
     "subject": "Maths",
@@ -1295,39 +1099,14 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Draw a rough sketch of the ellipse x²/16 + y²/9 = 1 and the line x = 2√3. Using integration, find the area of the smaller part of the ellipse cut off by the line.",
-    "answer": "2π − 3√3 sq. units",
+    "questionText": "Draw a rough sketch of the ellipse x²/49 + y²/25 = 1 and the lines x = −7√3/2 and x = 7√3/2. Using integration, find the area of the part of the ellipse that lies between the two lines.",
+    "answer": "35√3/2 + 70π/3 sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: the ellipse meeting the axes at (±4, 0) and (0, ±3); the line x = 2√3 meeting it at (2√3, 3/2) and (2√3, −3/2); the part of the ellipse to the right of the line is shaded.",
-      "[1 mark] y = (3/4)√(16 − x²), and the part is symmetric about the x-axis, so Area = \\(\\frac{3}{2}\\int_{2\\sqrt{3}}^{4} \\sqrt{16 - x^{2}}\\,dx\\) = \\(\\frac{3}{2}\\Big[ \\frac{x}{2}\\sqrt{16 - x^{2}} + 8\\sin^{-1}\\frac{x}{4} \\Big]_{2\\sqrt{3}}^{4}\\).",
-      "[1 mark] = (3/2)[4π − (2√3 + 8π/3)] = 2π − 3√3 sq. units."
+      "[1 mark] Diagram: the ellipse meeting the axes at (±7, 0) and (0, ±5); the lines x = ±7√3/2 meeting it at (±7√3/2, ±5/2); the band of the ellipse between the lines is shaded.",
+      "[1 mark] y = (5/7)√(49 − x²), and the band is symmetric about both axes, so Area = \\(4 \\cdot \\frac{5}{7}\\int_{0}^{\\frac{7\\sqrt{3}}{2}} \\sqrt{49 - x^{2}}\\,dx\\) = \\(\\frac{20}{7}\\Big[ \\frac{x}{2}\\sqrt{49 - x^{2}} + \\frac{49}{2}\\sin^{-1}\\frac{x}{7} \\Big]_{0}^{\\frac{7\\sqrt{3}}{2}}\\).",
+      "[1 mark] = (20/7)[(7√3/4)(7/2) + (49/2)(π/3)] = (20/7)(49√3/8 + 49π/6) = 35√3/2 + 70π/3 sq. units."
     ],
-    "finalAnswer": "2π − 3√3 sq. units",
-    "isCompetencyBased": false,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12M-PYQ-2024-65-4-1-32b",
-    "modelledOn": "C12M-PYQ-2024-65-4-1-32b"
-  },
-  {
-    "id": "C12M-LT-AI-118",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-math-application-of-integrals",
-    "subtopic": "Area under simple curves: lines, circles, parabolas, ellipses (standard form)",
-    "section": "C",
-    "marks": 3,
-    "format": "Short",
-    "difficulty": "Medium",
-    "bloomSkill": "Applying",
-    "questionText": "Draw a rough sketch of the ellipse x²/9 + y²/16 = 1 and the line y = 2√2. Using integration, find the area of the part of the ellipse that lies above the line.",
-    "answer": "3π − 6 sq. units",
-    "solutionSteps": [
-      "[1 mark] Diagram: the ellipse meeting the axes at (±3, 0) and (0, ±4); the horizontal line y = 2√2 meeting it at (±3/√2, 2√2); the cap of the ellipse above the line is shaded.",
-      "[1 mark] Use horizontal strips: x = (3/4)√(16 − y²), and the cap is symmetric about the y-axis, so Area = \\(\\frac{3}{2}\\int_{2\\sqrt{2}}^{4} \\sqrt{16 - y^{2}}\\,dy\\) = \\(\\frac{3}{2}\\Big[ \\frac{y}{2}\\sqrt{16 - y^{2}} + 8\\sin^{-1}\\frac{y}{4} \\Big]_{2\\sqrt{2}}^{4}\\).",
-      "[1 mark] = (3/2)[4π − (4 + 2π)] = 3π − 6 sq. units."
-    ],
-    "finalAnswer": "3π − 6 sq. units",
+    "finalAnswer": "35√3/2 + 70π/3 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1343,18 +1122,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Medium",
-    "bloomSkill": "Applying",
-    "questionText": "Draw a rough sketch of the ellipse x² + 4y² = 16 and the lines x = −2 and x = 2√2. Using integration, find the area of the part of the ellipse that lies between the two lines.",
-    "answer": "4 + 2√3 + 10π/3 sq. units",
+    "difficulty": "Hard",
+    "bloomSkill": "Analysing",
+    "questionText": "Draw a rough sketch of the ellipse x² + 4y² = 169 and the lines x = −5 and x = 12. Using integration, find the area of the part of the ellipse that lies between the two lines.",
+    "answer": "60 + 169π/4 sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: the ellipse x²/16 + y²/4 = 1 meeting the axes at (±4, 0) and (0, ±2); the line x = −2 meeting it at (−2, ±√3) and the line x = 2√2 meeting it at (2√2, ±√2); the part between the lines is shaded.",
-      "[1 mark] Above the x-axis y = (1/2)√(16 − x²), and the region is symmetric about the x-axis.",
-      "[1 mark] Area = \\(2 \\cdot \\frac{1}{2}\\int_{-2}^{2\\sqrt{2}} \\sqrt{16 - x^{2}}\\,dx\\) = \\(\\Big[ \\frac{x}{2}\\sqrt{16 - x^{2}} + 8\\sin^{-1}\\frac{x}{4} \\Big]_{-2}^{2\\sqrt{2}}\\).",
-      "[1.5 marks] At x = 2√2: √2 × √8 + 8 sin⁻¹(1/√2) = 4 + 2π. At x = −2: (−1)(2√3) + 8 sin⁻¹(−1/2) = −2√3 − 4π/3.",
-      "[0.5 mark] Area = 4 + 2π + 2√3 + 4π/3 = 4 + 2√3 + 10π/3 sq. units."
+      "[1 mark] Diagram: the ellipse x²/169 + 4y²/169 = 1 meeting the axes at (±13, 0) and (0, ±13/2); the line x = −5 meeting it at (−5, ±6) and the line x = 12 meeting it at (12, ±5/2); the part between the lines is shaded.",
+      "[1 mark] Above the x-axis y = (1/2)√(169 − x²), and the region is symmetric about the x-axis, so Area = \\(\\int_{-5}^{12} \\sqrt{169 - x^{2}}\\,dx\\).",
+      "[1 mark] = \\(\\Big[ \\frac{x}{2}\\sqrt{169 - x^{2}} + \\frac{169}{2}\\sin^{-1}\\frac{x}{13} \\Big]_{-5}^{12}\\) = (30 + (169/2) sin⁻¹(12/13)) − (−30 − (169/2) sin⁻¹(5/13)).",
+      "[1.5 marks] sin⁻¹(12/13) + sin⁻¹(5/13) = π/2 (the two acute angles of a 5, 12, 13 right triangle), so the bracket is 60 + (169/2)(π/2).",
+      "[0.5 mark] Area = 60 + 169π/4 sq. units."
     ],
-    "finalAnswer": "4 + 2√3 + 10π/3 sq. units",
+    "finalAnswer": "60 + 169π/4 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1370,74 +1149,23 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
-    "questionText": "Draw a rough sketch of the ellipse 16x² + 25y² = 400 and the lines x = −3 and x = 4. Using integration, find the area of the part of the ellipse that lies between the two lines.",
-    "answer": "96/5 + 10π sq. units",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Draw a rough sketch of the ellipse 16x² + 25y² = 400 and the lines x = 3 and x = 4. Using integration, find the area of the part of the ellipse that lies between the two lines.",
+    "answer": "20(sin⁻¹(4/5) − sin⁻¹(3/5)) sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: the ellipse x²/25 + y²/16 = 1 meeting the axes at (±5, 0) and (0, ±4); the line x = −3 meeting it at (−3, ±16/5) and the line x = 4 meeting it at (4, ±12/5); the part between the lines is shaded.",
-      "[1 mark] y = (4/5)√(25 − x²) above the x-axis, and the region is symmetric about the x-axis, so Area = \\(\\frac{8}{5}\\int_{-3}^{4} \\sqrt{25 - x^{2}}\\,dx\\).",
-      "[1 mark] = \\(\\frac{8}{5}\\Big[ \\frac{x}{2}\\sqrt{25 - x^{2}} + \\frac{25}{2}\\sin^{-1}\\frac{x}{5} \\Big]_{-3}^{4}\\) = (8/5)[(6 + (25/2) sin⁻¹(4/5)) − (−6 − (25/2) sin⁻¹(3/5))].",
-      "[1.5 marks] sin⁻¹(4/5) + sin⁻¹(3/5) = π/2 (the two acute angles of a 3, 4, 5 right triangle), so the bracket is 12 + 25π/4.",
-      "[0.5 mark] Area = (8/5)(12 + 25π/4) = 96/5 + 10π sq. units."
+      "[1 mark] Diagram: the ellipse x²/25 + y²/16 = 1 meeting the axes at (±5, 0) and (0, ±4); the line x = 3 meeting it at (3, ±16/5) and the line x = 4 meeting it at (4, ±12/5); the part between the lines is shaded.",
+      "[1 mark] y = (4/5)√(25 − x²) above the x-axis, and the region is symmetric about the x-axis, so Area = \\(\\frac{8}{5}\\int_{3}^{4} \\sqrt{25 - x^{2}}\\,dx\\).",
+      "[1 mark] = \\(\\frac{8}{5}\\Big[ \\frac{x}{2}\\sqrt{25 - x^{2}} + \\frac{25}{2}\\sin^{-1}\\frac{x}{5} \\Big]_{3}^{4}\\).",
+      "[1.5 marks] At x = 4: 2 × 3 + (25/2) sin⁻¹(4/5) = 6 + (25/2) sin⁻¹(4/5). At x = 3: (3/2) × 4 + (25/2) sin⁻¹(3/5) = 6 + (25/2) sin⁻¹(3/5). The algebraic terms cancel.",
+      "[0.5 mark] Area = (8/5)(25/2)(sin⁻¹(4/5) − sin⁻¹(3/5)) = 20(sin⁻¹(4/5) − sin⁻¹(3/5)) sq. units."
     ],
-    "finalAnswer": "96/5 + 10π sq. units",
+    "finalAnswer": "20(sin⁻¹(4/5) − sin⁻¹(3/5)) sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2025-65-6-3-33",
     "modelledOn": "C12M-PYQ-2025-65-6-3-33"
-  },
-  {
-    "id": "C12M-LT-AI-121",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-math-application-of-integrals",
-    "subtopic": "Area under simple curves: lines, circles, parabolas, ellipses (standard form)",
-    "section": "D",
-    "marks": 5,
-    "format": "Long",
-    "difficulty": "Medium",
-    "bloomSkill": "Applying",
-    "questionText": "The boundary of a cricket ground is the ellipse x²/3600 + y²/1600 = 1, with x and y in metres and the centre at the origin. For a tournament, the central part of the ground between the lines x = −36 and x = 36 is roped off. Draw a rough sketch and, using integration, find the area of the roped-off part.",
-    "answer": "2304 + 4800 sin⁻¹(3/5) m²",
-    "solutionSteps": [
-      "[1 mark] Diagram: the ellipse meeting the axes at (±60, 0) and (0, ±40); the lines x = ±36 meeting it at (±36, ±32); the band between the lines is shaded.",
-      "[1 mark] Above the x-axis y = (2/3)√(3600 − x²). The band is symmetric about both axes.",
-      "[1 mark] Area = \\(4 \\cdot \\frac{2}{3}\\int_{0}^{36} \\sqrt{3600 - x^{2}}\\,dx\\) = \\(\\frac{8}{3}\\Big[ \\frac{x}{2}\\sqrt{3600 - x^{2}} + 1800\\sin^{-1}\\frac{x}{60} \\Big]_{0}^{36}\\).",
-      "[1.5 marks] At x = 36: 18 × 48 + 1800 sin⁻¹(3/5) = 864 + 1800 sin⁻¹(3/5); at x = 0 the bracket is 0.",
-      "[0.5 mark] Area = (8/3)(864 + 1800 sin⁻¹(3/5)) = 2304 + 4800 sin⁻¹(3/5) m² (about 5393 m²)."
-    ],
-    "finalAnswer": "2304 + 4800 sin⁻¹(3/5) m²",
-    "isCompetencyBased": true,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12M-PYQ-2024-65-4-1-32b",
-    "modelledOn": "C12M-PYQ-2024-65-4-1-32b"
-  },
-  {
-    "id": "C12M-LT-AI-122",
-    "classLevel": "12",
-    "subject": "Maths",
-    "topicKey": "c12-math-application-of-integrals",
-    "subtopic": "Area under simple curves: lines, circles, parabolas, ellipses (standard form)",
-    "section": "B",
-    "marks": 2,
-    "format": "VSA",
-    "difficulty": "Easy",
-    "bloomSkill": "Applying",
-    "questionText": "The top of a table is the ellipse x²/2500 + y²/1600 = 1, with x and y in centimetres and the centre at the origin. Using integration, find the area of the part of the top in the first quadrant between the lines x = 0 and x = 30.",
-    "answer": "480 + 1000 sin⁻¹(3/5) cm²",
-    "solutionSteps": [
-      "[1 mark] y = (4/5)√(2500 − x²), so Area = \\(\\frac{4}{5}\\int_{0}^{30} \\sqrt{2500 - x^{2}}\\,dx\\) = \\(\\frac{4}{5}\\Big[ \\frac{x}{2}\\sqrt{2500 - x^{2}} + 1250\\sin^{-1}\\frac{x}{50} \\Big]_{0}^{30}\\).",
-      "[1 mark] = (4/5)(15 × 40 + 1250 sin⁻¹(3/5)) = 480 + 1000 sin⁻¹(3/5) cm²."
-    ],
-    "finalAnswer": "480 + 1000 sin⁻¹(3/5) cm²",
-    "isCompetencyBased": true,
-    "origin": "lt-generated",
-    "questionProvenance": "authored",
-    "shapedFrom": "C12M-PYQ-2025-65-4-1-24",
-    "modelledOn": "C12M-PYQ-2025-65-4-1-24"
   },
   {
     "id": "C12M-LT-AI-123",
@@ -1458,7 +1186,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
       "[1 mark] = (4/3)[2025π − (36 × 54 + 4050 sin⁻¹(4/5))] = 2700π − 2592 − 5400 sin⁻¹(4/5) cm² (about 883 cm²)."
     ],
     "finalAnswer": "2700π − 2592 − 5400 sin⁻¹(4/5) cm²",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2024-65-4-1-32b",
@@ -1475,13 +1203,13 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Using integration, find the area of the region in the first quadrant inside the ellipse 9x² + y² = 36 and between the lines x = 1 and x = √3.",
-    "answer": "π sq. units",
+    "questionText": "Using integration, find the area of the region in the first quadrant inside the ellipse 9x² + y² = 36 and between the lines x = √2 and x = √3.",
+    "answer": "3√3/2 − 3 + π/2 sq. units",
     "solutionSteps": [
-      "[1 mark] y = 3√(4 − x²) in the first quadrant, so Area = \\(3\\int_{1}^{\\sqrt{3}} \\sqrt{4 - x^{2}}\\,dx\\) = \\(3\\Big[ \\frac{x}{2}\\sqrt{4 - x^{2}} + 2\\sin^{-1}\\frac{x}{2} \\Big]_{1}^{\\sqrt{3}}\\).",
-      "[1 mark] = 3[(√3/2 + 2π/3) − (√3/2 + π/3)] = 3 × π/3 = π sq. units."
+      "[1 mark] y = 3√(4 − x²) in the first quadrant, so Area = \\(3\\int_{\\sqrt{2}}^{\\sqrt{3}} \\sqrt{4 - x^{2}}\\,dx\\) = \\(3\\Big[ \\frac{x}{2}\\sqrt{4 - x^{2}} + 2\\sin^{-1}\\frac{x}{2} \\Big]_{\\sqrt{2}}^{\\sqrt{3}}\\).",
+      "[1 mark] = 3[(√3/2 + 2π/3) − (1 + π/2)] = 3√3/2 − 3 + π/2 sq. units."
     ],
-    "finalAnswer": "π sq. units",
+    "finalAnswer": "3√3/2 − 3 + π/2 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1497,8 +1225,8 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
     "questionText": "Draw a rough sketch of the ellipse 9x² + 4y² = 36 and the lines y = −3/2 and y = 3√3/2. Using integration, find the area of the part of the ellipse that lies between the two lines.",
     "answer": "3√3 + 3π sq. units",
     "solutionSteps": [
@@ -1526,14 +1254,15 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Short",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Draw a rough sketch of the region in the first quadrant bounded by the parabola y² = 6x, the line 2x + y = 6 and the x-axis. Using integration, find its area.",
-    "answer": "21/4 sq. units",
+    "questionText": "Draw a rough sketch of the region in the first quadrant bounded by the parabola y² = 6x, the line 2x + y = 18 and the x-axis. Using integration, find its area.",
+    "answer": "33 sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: the parabola y² = 6x and the line 2x + y = 6 meeting at (3/2, 3) (from (6 − 2x)² = 6x, x = 3/2 in the first quadrant); the line meets the x-axis at (3, 0); the region between the x-axis, the parabola and the line is shaded.",
+      "[0.5 mark] (6 − 2x)² = 6x gives 2x² − 15x + 18 = 0, so x = 3/2 or x = 6; x = 6 gives y = −6, which is not in the first quadrant, so the point is (3/2, 3).",
+      "[0.5 mark] Diagram: the parabola y² = 6x and the line 2x + y = 6 meeting at (3/2, 3) (from (6 − 2x)² = 6x, x = 3/2 in the first quadrant); the line meets the x-axis at (3, 0); the region between the x-axis, the parabola and the line is shaded.",
       "[1 mark] Use horizontal strips from the parabola x = y²/6 to the line x = (6 − y)/2: Area = \\(\\int_{0}^{3} \\left(\\frac{6 - y}{2} - \\frac{y^{2}}{6}\\right)\\,dy\\).",
       "[1 mark] = \\(\\Big[ 3y - \\frac{y^{2}}{4} - \\frac{y^{3}}{18} \\Big]_{0}^{3}\\) = 9 − 9/4 − 3/2 = 21/4 sq. units."
     ],
-    "finalAnswer": "21/4 sq. units",
+    "finalAnswer": "33 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1551,14 +1280,15 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Short",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Draw a rough sketch of the region in the first quadrant bounded by the parabola x² = 4y, the line 2x + y = 12 and the x-axis. Using integration, find its area.",
-    "answer": "28/3 sq. units",
+    "questionText": "Draw a rough sketch of the region in the first quadrant bounded by the parabola x² = 2y, the line x + 2y = 20 and the x-axis. Using integration, find its area.",
+    "answer": "224/3 sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: the parabola x² = 4y and the line 2x + y = 12 meeting at (4, 4) (from x² + 8x − 48 = 0, x = 4); the line meets the x-axis at (6, 0); the region under the parabola from x = 0 to 4 and under the line from x = 4 to 6 is shaded.",
+      "[0.5 mark] x²/4 = 12 − 2x gives x² + 8x − 48 = 0, so x = 4 (x = −12 is rejected); the point is (4, 4).",
+      "[0.5 mark] Diagram: the parabola x² = 4y and the line 2x + y = 12 meeting at (4, 4) (from x² + 8x − 48 = 0, x = 4); the line meets the x-axis at (6, 0); the region under the parabola from x = 0 to 4 and under the line from x = 4 to 6 is shaded.",
       "[1 mark] Area = \\(\\int_{0}^{4} \\frac{x^{2}}{4}\\,dx\\) + \\(\\int_{4}^{6} (12 - 2x)\\,dx\\).",
       "[1 mark] = \\(\\Big[ \\frac{x^{3}}{12} \\Big]_{0}^{4}\\) + \\(\\Big[ 12x - x^{2} \\Big]_{4}^{6}\\) = 16/3 + 4 = 28/3 sq. units."
     ],
-    "finalAnswer": "28/3 sq. units",
+    "finalAnswer": "224/3 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1579,12 +1309,13 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "questionText": "A garden is bounded by a straight road along the x-axis, a straight canal along the line y = x − 4 and a hedge along the parabola y² = 9x, with x and y in metres; the garden lies above the road. Draw a rough sketch and, using integration, find the area of the garden.",
     "answer": "56 m²",
     "solutionSteps": [
-      "[1 mark] Diagram: the parabola y² = 9x and the line y = x − 4 meeting at (16, 12) above the x-axis (from (x − 4)² = 9x, x = 1 or 16; x = 1 gives a point below the road); the canal meets the road at (4, 0); the region above the x-axis between the hedge and the canal is shaded.",
+      "[0.5 mark] (x − 4)² = 9x gives x² − 17x + 16 = 0, so x = 1 or x = 16; at x = 1, y = −3 < 0, so the point is (16, 12).",
+      "[0.5 mark] Diagram: the parabola y² = 9x and the line y = x − 4 meeting at (16, 12) above the x-axis (from (x − 4)² = 9x, x = 1 or 16; x = 1 gives a point below the road); the canal meets the road at (4, 0); the region above the x-axis between the hedge and the canal is shaded.",
       "[1 mark] Use horizontal strips from the hedge x = y²/9 to the canal x = y + 4: Area = \\(\\int_{0}^{12} \\left(y + 4 - \\frac{y^{2}}{9}\\right)\\,dy\\).",
       "[1 mark] = \\(\\Big[ \\frac{y^{2}}{2} + 4y - \\frac{y^{3}}{27} \\Big]_{0}^{12}\\) = 72 + 48 − 64 = 56 m²."
     ],
     "finalAnswer": "56 m²",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2025-65-S-1-34",
@@ -1601,14 +1332,15 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Draw a rough sketch of the region in the first quadrant bounded by the parabola x² = 4y, the line y = x + 3 and the y-axis. Using integration, find its area.",
-    "answer": "18 sq. units",
+    "questionText": "Draw a rough sketch of the region in the first quadrant bounded by the parabola x² = 4y, the line y = 2x + 5 and the y-axis. Using integration, find its area.",
+    "answer": "200/3 sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: the parabola x² = 4y and the line y = x + 3 meeting at (6, 9) in the first quadrant (from x² − 4x − 12 = 0); the line meets the y-axis at (0, 3); the region between the y-axis, the line (above) and the parabola (below) is shaded.",
+      "[0.5 mark] x²/4 = x + 3 gives x² − 4x − 12 = 0, so x = 6 (x = −2 is not in the first quadrant); the point is (6, 9).",
+      "[0.5 mark] Diagram: the parabola x² = 4y and the line y = x + 3 meeting at (6, 9) in the first quadrant (from x² − 4x − 12 = 0); the line meets the y-axis at (0, 3); the region between the y-axis, the line (above) and the parabola (below) is shaded.",
       "[1 mark] Area = \\(\\int_{0}^{6} \\left(x + 3 - \\frac{x^{2}}{4}\\right)\\,dx\\).",
       "[1 mark] = \\(\\Big[ \\frac{x^{2}}{2} + 3x - \\frac{x^{3}}{12} \\Big]_{0}^{6}\\) = 18 + 18 − 18 = 18 sq. units."
     ],
-    "finalAnswer": "18 sq. units",
+    "finalAnswer": "200/3 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1626,14 +1358,15 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Draw a rough sketch of the region in the fourth quadrant bounded by the parabola x² = −2y, the line y = x − 4 and the x-axis. Using integration, find its area.",
-    "answer": "10/3 sq. units",
+    "questionText": "Draw a rough sketch of the region in the fourth quadrant bounded by the parabola x² = −2y, the line y = 3x − 8 and the x-axis. Using integration, find its area.",
+    "answer": "2 sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: the downward parabola x² = −2y and the line y = x − 4 meeting at (2, −2) (from x² + 2x − 8 = 0, x = 2); the line meets the x-axis at (4, 0); the region below the x-axis bounded by the parabola from O to (2, −2) and the line from (2, −2) to (4, 0) is shaded.",
-      "[1 mark] Both boundaries are below the x-axis, so Area = \\(\\int_{0}^{2} \\frac{x^{2}}{2}\\,dx\\) + \\(\\int_{2}^{4} (4 - x)\\,dx\\).",
-      "[1 mark] = \\(\\Big[ \\frac{x^{3}}{6} \\Big]_{0}^{2}\\) + \\(\\Big[ 4x - \\frac{x^{2}}{2} \\Big]_{2}^{4}\\) = 4/3 + 2 = 10/3 sq. units."
+      "[0.5 mark] −x²/2 = 3x − 8 gives x² + 6x − 16 = 0, so x = 2 or x = −8; x = −8 is not in the fourth quadrant, so the point is (2, −2). The line meets the x-axis at (8/3, 0).",
+      "[0.5 mark] Diagram: the downward parabola x² = −2y and the line y = 3x − 8 meeting at (2, −2); the region below the x-axis bounded by the parabola from O to (2, −2) and the line from (2, −2) to (8/3, 0) is shaded.",
+      "[1 mark] Both boundaries are below the x-axis, so Area = \\(\\int_{0}^{2} \\frac{x^{2}}{2}\\,dx\\) + \\(\\int_{2}^{\\frac{8}{3}} (8 - 3x)\\,dx\\).",
+      "[1 mark] = \\(\\Big[ \\frac{x^{3}}{6} \\Big]_{0}^{2}\\) + \\(\\Big[ 8x - \\frac{3x^{2}}{2} \\Big]_{2}^{\\frac{8}{3}}\\) = 4/3 + (32/3 − 10) = 4/3 + 2/3 = 2 sq. units."
     ],
-    "finalAnswer": "10/3 sq. units",
+    "finalAnswer": "2 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1678,16 +1411,16 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Draw a rough sketch of the region in the second quadrant bounded by the parabola y² = −8x, the line y = x + 6 and the x-axis. Using integration, find its area.",
-    "answer": "40/3 sq. units",
+    "questionText": "Draw a rough sketch of the region in the second quadrant bounded by the parabola y² = −8x, the line 2x − 3y + 16 = 0 and the x-axis. Using integration, find its area.",
+    "answer": "52/3 sq. units",
     "solutionSteps": [
-      "[1 mark] (x + 6)² = −8x gives x² + 20x + 36 = 0, so x = −2 or −18; the points are (−2, 4) and (−18, −12). The point in the second quadrant is (−2, 4), and the line meets the x-axis at (−6, 0).",
-      "[1 mark] Diagram: the left-opening parabola y² = −8x and the line y = x + 6 through (−6, 0) and (−2, 4); the region above the x-axis under the line from x = −6 to −2 and under the parabola from x = −2 to 0 is shaded.",
-      "[1 mark] Area = \\(\\int_{-6}^{-2} (x + 6)\\,dx\\) + \\(\\int_{-2}^{0} \\sqrt{-8x}\\,dx\\).",
-      "[1.5 marks] \\(\\Big[ \\frac{x^{2}}{2} + 6x \\Big]_{-6}^{-2}\\) = −10 − (−18) = 8; with u = −x, \\(\\int_{0}^{2} 2\\sqrt{2}\\sqrt{u}\\,du\\) = 2√2 × (2/3)(2√2) = 16/3.",
-      "[0.5 mark] Area = 8 + 16/3 = 40/3 sq. units."
+      "[1 mark] y = (2x + 16)/3, and ((2x + 16)/3)² = −8x gives 4x² + 136x + 256 = 0, that is x² + 34x + 64 = 0, so x = −2 or −32; the points are (−2, 4) and (−32, −16). The point in the second quadrant is (−2, 4), and the line meets the x-axis at (−8, 0).",
+      "[1 mark] Diagram: the left-opening parabola y² = −8x and the line 2x − 3y + 16 = 0 through (−8, 0) and (−2, 4); the region above the x-axis under the line from x = −8 to −2 and under the parabola from x = −2 to 0 is shaded.",
+      "[1 mark] Area = \\(\\int_{-8}^{-2} \\frac{2x + 16}{3}\\,dx\\) + \\(\\int_{-2}^{0} \\sqrt{-8x}\\,dx\\).",
+      "[1.5 marks] \\(\\frac{1}{3}\\Big[ x^{2} + 16x \\Big]_{-8}^{-2}\\) = (1/3)(−28 + 64) = 12; with u = −x, \\(\\int_{0}^{2} 2\\sqrt{2}\\sqrt{u}\\,du\\) = 2√2 × (2/3)(2√2) = 16/3.",
+      "[0.5 mark] Area = 12 + 16/3 = 52/3 sq. units."
     ],
-    "finalAnswer": "40/3 sq. units",
+    "finalAnswer": "52/3 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1762,7 +1495,8 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "questionText": "Draw a rough sketch of the region {(x, y) : 0 ≤ y ≤ x², 0 ≤ y ≤ 8 − 2x, x ≥ 0} and, using integration, find its area.",
     "answer": "20/3 sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: the parabola y = x² and the line y = 8 − 2x meeting at (2, 4) (from x² + 2x − 8 = 0); the line meets the x-axis at (4, 0); the region above the x-axis and below both curves, from x = 0 to x = 4, is shaded.",
+      "[0.5 mark] x² = 8 − 2x gives x² + 2x − 8 = 0, so x = 2 (x = −4 is rejected); the point is (2, 4).",
+      "[0.5 mark] Diagram: the parabola y = x² and the line y = 8 − 2x meeting at (2, 4) (from x² + 2x − 8 = 0); the line meets the x-axis at (4, 0); the region above the x-axis and below both curves, from x = 0 to x = 4, is shaded.",
       "[1 mark] The lower of the two boundaries is y = x² on [0, 2] and y = 8 − 2x on [2, 4], so Area = \\(\\int_{0}^{2} x^{2}\\,dx\\) + \\(\\int_{2}^{4} (8 - 2x)\\,dx\\).",
       "[1 mark] = \\(\\Big[ \\frac{x^{3}}{3} \\Big]_{0}^{2}\\) + \\(\\Big[ 8x - x^{2} \\Big]_{2}^{4}\\) = 8/3 + 4 = 20/3 sq. units."
     ],
@@ -1782,18 +1516,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
-    "questionText": "Draw a rough sketch of the region bounded by the parabola y² = 8x, the line y = x − 6 and the x-axis that lies above the x-axis. Using integration, find its area.",
-    "answer": "72 sq. units",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Draw a rough sketch of the region bounded by the parabola y² = 8x, the line y = 4x − 60 and the x-axis that lies above the x-axis. Using integration, find its area.",
+    "answer": "126 sq. units",
     "solutionSteps": [
-      "[1 mark] (x − 6)² = 8x gives x² − 20x + 36 = 0, so x = 2 or 18; the points are (2, −4) and (18, 12). Only (18, 12) bounds the region above the x-axis; the line meets the x-axis at (6, 0).",
-      "[1 mark] Diagram: the parabola y² = 8x and the line y = x − 6 through (6, 0) and (18, 12); the region above the x-axis between the parabola (on the left) and the line (on the right), from y = 0 to y = 12, is shaded.",
-      "[1 mark] Horizontal strips need no splitting: Area = \\(\\int_{0}^{12} \\left(y + 6 - \\frac{y^{2}}{8}\\right)\\,dy\\). (Vertical strips would need two pieces, split at x = 6.)",
-      "[1.5 marks] = \\(\\Big[ \\frac{y^{2}}{2} + 6y - \\frac{y^{3}}{24} \\Big]_{0}^{12}\\) = 72 + 72 − 72.",
-      "[0.5 mark] Area = 72 sq. units."
+      "[1 mark] (4x − 60)² = 8x gives 2x² − 61x + 450 = 0, so x = 18 or 25/2; at x = 25/2, y = −10 < 0, so the point above the x-axis is (18, 12). The line meets the x-axis at (15, 0).",
+      "[1 mark] Diagram: the parabola y² = 8x and the line y = 4x − 60 through (15, 0) and (18, 12); the region above the x-axis between the parabola (on the left) and the line (on the right), from y = 0 to y = 12, is shaded.",
+      "[1 mark] Use horizontal strips from the parabola x = y²/8 to the line x = (y + 60)/4: Area = \\(\\int_{0}^{12} \\left(\\frac{y + 60}{4} - \\frac{y^{2}}{8}\\right)\\,dy\\).",
+      "[1.5 marks] = \\(\\Big[ \\frac{y^{2}}{8} + 15y - \\frac{y^{3}}{24} \\Big]_{0}^{12}\\) = 18 + 180 − 72.",
+      "[0.5 mark] Area = 126 sq. units."
     ],
-    "finalAnswer": "72 sq. units",
+    "finalAnswer": "126 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1811,15 +1545,16 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A skate-park ramp has a flat side panel bounded by the ground (the x-axis), the curved edge x² = 4y and the straight edge 3x + 2y = 20, with x and y in metres. Draw a rough sketch and, using integration, find the area of the panel.",
-    "answer": "32/3 m²",
+    "questionText": "A skate-park ramp has a flat side panel bounded by the ground (the x-axis), the curved edge x² = 3y and the straight edge 4x + y = 15, with x and y in metres. Draw a rough sketch and, using integration, find the area of the panel.",
+    "answer": "33/8 m²",
     "solutionSteps": [
-      "[1 mark] Diagram: the parabola x² = 4y and the line 3x + 2y = 20 meeting at (4, 4) (from x² + 6x − 40 = 0, x = 4); the line meets the ground at (20/3, 0); the panel between the ground, the curve and the line is shaded.",
-      "[1 mark] Area = \\(\\int_{0}^{4} \\frac{x^{2}}{4}\\,dx\\) + \\(\\int_{4}^{\\frac{20}{3}} \\frac{20 - 3x}{2}\\,dx\\).",
-      "[1 mark] = 16/3 + \\(\\frac{1}{2}\\Big[ 20x - \\frac{3x^{2}}{2} \\Big]_{4}^{\\frac{20}{3}}\\) = 16/3 + (1/2)(200/3 − 56) = 16/3 + 16/3 = 32/3 m²."
+      "[0.5 mark] x²/3 = 15 − 4x gives x² + 12x − 45 = 0, so x = 3 (x = −15 is rejected); the curved and straight edges meet at (3, 3). The straight edge meets the ground at (15/4, 0).",
+      "[0.5 mark] Diagram: the parabola x² = 3y from O to (3, 3) and the line 4x + y = 15 from (3, 3) down to (15/4, 0); the panel between the ground, the curve and the line is shaded.",
+      "[1 mark] Area = \\(\\int_{0}^{3} \\frac{x^{2}}{3}\\,dx\\) + \\(\\int_{3}^{\\frac{15}{4}} (15 - 4x)\\,dx\\).",
+      "[1 mark] = \\(\\Big[ \\frac{x^{3}}{9} \\Big]_{0}^{3}\\) + \\(\\Big[ 15x - 2x^{2} \\Big]_{3}^{\\frac{15}{4}}\\) = 3 + (225/8 − 27) = 3 + 9/8 = 33/8 m²."
     ],
-    "finalAnswer": "32/3 m²",
-    "isCompetencyBased": true,
+    "finalAnswer": "33/8 m²",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2020-65-4-2-36",
@@ -1836,15 +1571,16 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Short",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A wall mural is the region bounded by the floor line (the x-axis), the curve y = x² and the straight line 3x + 2y = 14, with x and y in metres, for x ≥ 0. Draw a rough sketch and, using integration, find the area of the mural.",
-    "answer": "8 m²",
+    "questionText": "A wall mural is the region bounded by the floor line (the x-axis), the curve y = 2x² and the straight line x + y = 3, with x and y in metres, for x ≥ 0. Draw a rough sketch and, using integration, find the area of the mural.",
+    "answer": "8/3 m²",
     "solutionSteps": [
-      "[1 mark] Diagram: the parabola y = x² and the line 3x + 2y = 14 meeting at (2, 4) (from 2x² + 3x − 14 = 0, x = 2); the line meets the x-axis at (14/3, 0); the region between the x-axis, the curve and the line is shaded.",
-      "[1 mark] Area = \\(\\int_{0}^{2} x^{2}\\,dx\\) + \\(\\int_{2}^{\\frac{14}{3}} \\frac{14 - 3x}{2}\\,dx\\).",
-      "[1 mark] = 8/3 + \\(\\frac{1}{2}\\Big[ 14x - \\frac{3x^{2}}{2} \\Big]_{2}^{\\frac{14}{3}}\\) = 8/3 + (1/2)(98/3 − 22) = 8/3 + 16/3 = 8 m²."
+      "[0.5 mark] 2x² = 3 − x gives 2x² + x − 3 = 0, so x = 1 (x = −3/2 is rejected); the point is (1, 2). The line meets the floor at (3, 0).",
+      "[0.5 mark] Diagram: the parabola y = 2x² from O to (1, 2) and the line x + y = 3 from (1, 2) to (3, 0); the region between the x-axis, the curve and the line is shaded.",
+      "[1 mark] Area = \\(\\int_{0}^{1} 2x^{2}\\,dx\\) + \\(\\int_{1}^{3} (3 - x)\\,dx\\).",
+      "[1 mark] = \\(\\Big[ \\frac{2x^{3}}{3} \\Big]_{0}^{1}\\) + \\(\\Big[ 3x - \\frac{x^{2}}{2} \\Big]_{1}^{3}\\) = 2/3 + 2 = 8/3 m²."
     ],
-    "finalAnswer": "8 m²",
-    "isCompetencyBased": true,
+    "finalAnswer": "8/3 m²",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2022-65-4-1-7",
@@ -1864,7 +1600,8 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "questionText": "Draw a rough sketch of the region in the first quadrant bounded by the circle x² + y² = 20, the line y = 2x and the y-axis. Using integration, find its area.",
     "answer": "10 sin⁻¹(1/√5) sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: the circle x² + y² = 20 and the line y = 2x meeting at (2, 4) (x² + 4x² = 20); the region between the y-axis, the line (below) and the arc (above), from x = 0 to x = 2, is shaded.",
+      "[0.5 mark] x² + (2x)² = 20 gives 5x² = 20, so x = 2 in the first quadrant; the point is (2, 4).",
+      "[0.5 mark] Diagram: the circle x² + y² = 20 and the line y = 2x meeting at (2, 4) (x² + 4x² = 20); the region between the y-axis, the line (below) and the arc (above), from x = 0 to x = 2, is shaded.",
       "[1 mark] Area = \\(\\int_{0}^{2} \\left(\\sqrt{20 - x^{2}} - 2x\\right)\\,dx\\) = \\(\\Big[ \\frac{x}{2}\\sqrt{20 - x^{2}} + 10\\sin^{-1}\\frac{x}{2\\sqrt{5}} \\Big]_{0}^{2}\\) − \\(\\Big[ x^{2} \\Big]_{0}^{2}\\).",
       "[1 mark] = (4 + 10 sin⁻¹(1/√5)) − 4 = 10 sin⁻¹(1/√5) sq. units."
     ],
@@ -1886,15 +1623,16 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A badge is cut from an elliptical card whose edge is 3x² + y² = 12, with x and y in centimetres. The badge is the piece in the first quadrant below the straight cut y = 3x and above the x-axis. Draw a rough sketch and, using integration, find the area of the badge.",
-    "answer": "2√3π/3 cm²",
+    "questionText": "A badge is cut from an elliptical card whose edge is 36x² + 25y² = 900, with x and y in centimetres. The badge is the piece in the first quadrant below the straight cut y = 8x/5 and above the x-axis. Draw a rough sketch and, using integration, find the area of the badge.",
+    "answer": "15 sin⁻¹(4/5) cm²",
     "solutionSteps": [
-      "[1 mark] Diagram: the ellipse x²/4 + y²/12 = 1 and the line y = 3x meeting at (1, 3) (3x² + 9x² = 12); the region above the x-axis, below the line from O to (1, 3) and below the ellipse from (1, 3) to (2, 0), is shaded.",
-      "[1 mark] Above the x-axis y = √3·√(4 − x²), so Area = \\(\\int_{0}^{1} 3x\\,dx\\) + \\(\\sqrt{3}\\int_{1}^{2} \\sqrt{4 - x^{2}}\\,dx\\).",
-      "[1 mark] = 3/2 + \\(\\sqrt{3}\\Big[ \\frac{x}{2}\\sqrt{4 - x^{2}} + 2\\sin^{-1}\\frac{x}{2} \\Big]_{1}^{2}\\) = 3/2 + √3(π − √3/2 − π/3) = 3/2 + 2√3π/3 − 3/2 = 2√3π/3 cm²."
+      "[0.5 mark] 36x² + 25(64x²/25) = 900 gives 100x² = 900, so x = 3 in the first quadrant; the cut meets the edge at (3, 24/5).",
+      "[0.5 mark] Diagram: the ellipse x²/25 + y²/36 = 1 and the line y = 8x/5 meeting at (3, 24/5); the region above the x-axis, below the line from O to (3, 24/5) and below the ellipse from (3, 24/5) to (5, 0), is shaded.",
+      "[1 mark] Above the x-axis y = (6/5)√(25 − x²), so Area = \\(\\int_{0}^{3} \\frac{8x}{5}\\,dx\\) + \\(\\frac{6}{5}\\int_{3}^{5} \\sqrt{25 - x^{2}}\\,dx\\).",
+      "[1 mark] = 36/5 + \\(\\frac{6}{5}\\Big[ \\frac{x}{2}\\sqrt{25 - x^{2}} + \\frac{25}{2}\\sin^{-1}\\frac{x}{5} \\Big]_{3}^{5}\\) = 36/5 + (6/5)((25/2)(π/2 − sin⁻¹(3/5)) − 6) = 36/5 + 15 sin⁻¹(4/5) − 36/5 = 15 sin⁻¹(4/5) cm²."
     ],
-    "finalAnswer": "2√3π/3 cm²",
-    "isCompetencyBased": true,
+    "finalAnswer": "15 sin⁻¹(4/5) cm²",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2020-65-4-1-35",
@@ -1968,7 +1706,8 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "questionText": "Draw a rough sketch of the region in the first quadrant bounded by the circle x² + y² = 25, the line y = 3x/4 and the x-axis. Using integration, find its area.",
     "answer": "(25/2) sin⁻¹(3/5) sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: the circle x² + y² = 25 and the line y = 3x/4 meeting at (4, 3); the region above the x-axis, under the line from O to (4, 3) and under the arc from (4, 3) to (5, 0), is shaded.",
+      "[0.5 mark] x² + 9x²/16 = 25 gives x² = 16, so x = 4 in the first quadrant; the point is (4, 3).",
+      "[0.5 mark] Diagram: the circle x² + y² = 25 and the line y = 3x/4 meeting at (4, 3); the region above the x-axis, under the line from O to (4, 3) and under the arc from (4, 3) to (5, 0), is shaded.",
       "[1 mark] Area = \\(\\int_{0}^{4} \\frac{3x}{4}\\,dx\\) + \\(\\int_{4}^{5} \\sqrt{25 - x^{2}}\\,dx\\) = 6 + \\(\\Big[ \\frac{x}{2}\\sqrt{25 - x^{2}} + \\frac{25}{2}\\sin^{-1}\\frac{x}{5} \\Big]_{4}^{5}\\).",
       "[1 mark] = 6 + 25π/4 − 6 − (25/2) sin⁻¹(4/5) = (25/2)(π/2 − sin⁻¹(4/5)) = (25/2) sin⁻¹(3/5) sq. units."
     ],
@@ -1990,17 +1729,17 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A circular pond has the boundary x² + y² = 100, with x and y in metres. A straight water pipe runs along the line y = x − 2, and a straight wall runs along the x-axis. Draw a rough sketch and, using integration, find the area of the part of the pond above the wall and below the pipe, in the first quadrant.",
-    "answer": "50 sin⁻¹(3/5) − 6 m²",
+    "questionText": "A circular pond has the boundary x² + y² = 100, with x and y in metres. A straight water pipe runs along the line y = 2x − 10, and a straight wall runs along the x-axis. Draw a rough sketch and, using integration, find the area of the part of the pond above the wall and below the pipe, in the first quadrant.",
+    "answer": "50 sin⁻¹(3/5) − 15 m²",
     "solutionSteps": [
-      "[1 mark] x² + (x − 2)² = 100 gives x² − 2x − 48 = 0, so x = 8 or −6; the point in the first quadrant is (8, 6). The pipe meets the wall at (2, 0).",
-      "[1 mark] Diagram: the circle x² + y² = 100; the line y = x − 2 through (2, 0) and (8, 6); the region above the x-axis between the line (on the left) and the arc (on the right), from y = 0 to y = 6, is shaded.",
-      "[1 mark] Use horizontal strips from the pipe x = y + 2 to the circle x = √(100 − y²): Area = \\(\\int_{0}^{6} \\left(\\sqrt{100 - y^{2}} - y - 2\\right)\\,dy\\).",
-      "[1.5 marks] = \\(\\Big[ \\frac{y}{2}\\sqrt{100 - y^{2}} + 50\\sin^{-1}\\frac{y}{10} \\Big]_{0}^{6}\\) − \\(\\Big[ \\frac{y^{2}}{2} + 2y \\Big]_{0}^{6}\\) = (24 + 50 sin⁻¹(3/5)) − 30.",
-      "[0.5 mark] Area = 50 sin⁻¹(3/5) − 6 m² (about 26.2 m²)."
+      "[1 mark] x² + (2x − 10)² = 100 gives 5x² − 40x = 0, so x = 0 or 8; the point in the first quadrant is (8, 6) (x = 0 gives (0, −10)). The pipe meets the wall at (5, 0).",
+      "[1 mark] Diagram: the circle x² + y² = 100; the line y = 2x − 10 through (5, 0) and (8, 6); the region above the x-axis between the line (on the left) and the arc (on the right), from y = 0 to y = 6, is shaded.",
+      "[1 mark] Use horizontal strips from the pipe x = (y + 10)/2 to the circle x = √(100 − y²): Area = \\(\\int_{0}^{6} \\left(\\sqrt{100 - y^{2}} - \\frac{y + 10}{2}\\right)\\,dy\\).",
+      "[1.5 marks] = \\(\\Big[ \\frac{y}{2}\\sqrt{100 - y^{2}} + 50\\sin^{-1}\\frac{y}{10} \\Big]_{0}^{6}\\) − \\(\\Big[ \\frac{y^{2}}{4} + 5y \\Big]_{0}^{6}\\) = (24 + 50 sin⁻¹(3/5)) − 39.",
+      "[0.5 mark] Area = 50 sin⁻¹(3/5) − 15 m² (about 17.2 m²)."
     ],
-    "finalAnswer": "50 sin⁻¹(3/5) − 6 m²",
-    "isCompetencyBased": true,
+    "finalAnswer": "50 sin⁻¹(3/5) − 15 m²",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-65-4-2-32",
@@ -2017,17 +1756,17 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "An elliptical lawn has the boundary x²/100 + y²/36 = 1, with x and y in metres. A sprinkler pipe runs from the centre along the line y = (3√3/5)x. Draw a rough sketch and, using integration, find the area of the part of the lawn in the first quadrant that lies below the pipe.",
-    "answer": "10π m²",
+    "questionText": "An elliptical lawn has the boundary x²/169 + y²/1521 = 1, with x and y in metres. A sprinkler pipe runs from the centre along the line y = 5x/4. Draw a rough sketch and, using integration, find the area of the part of the lawn in the first quadrant that lies below the pipe.",
+    "answer": "(507/2) sin⁻¹(5/13) m²",
     "solutionSteps": [
-      "[1 mark] x²/100 + 27x²/900 = 1 gives x² = 25, so the pipe meets the boundary at (5, 3√3).",
-      "[1 mark] Diagram: the ellipse meeting the axes at (±10, 0) and (0, ±6); the line from O to (5, 3√3); the region above the x-axis, under the line from O to (5, 3√3) and under the ellipse from there to (10, 0), is shaded.",
-      "[1 mark] Above the x-axis y = (3/5)√(100 − x²), so Area = \\(\\int_{0}^{5} \\frac{3\\sqrt{3}}{5}x\\,dx\\) + \\(\\frac{3}{5}\\int_{5}^{10} \\sqrt{100 - x^{2}}\\,dx\\).",
-      "[1.5 marks] The first integral is 15√3/2. The second is \\(\\frac{3}{5}\\Big[ \\frac{x}{2}\\sqrt{100 - x^{2}} + 50\\sin^{-1}\\frac{x}{10} \\Big]_{5}^{10}\\) = (3/5)(25π − 25√3/2 − 25π/3) = 10π − 15√3/2.",
-      "[0.5 mark] Area = 15√3/2 + 10π − 15√3/2 = 10π m²."
+      "[1 mark] x²/169 + 25x²/(16 × 1521) = 1 gives 169x²/24336 = 1, so x² = 144 and x = 12; the pipe meets the boundary at (12, 15).",
+      "[1 mark] Diagram: the ellipse meeting the axes at (±13, 0) and (0, ±39); the line from O to (12, 15); the region above the x-axis, under the line from O to (12, 15) and under the ellipse from there to (13, 0), is shaded.",
+      "[1 mark] Above the x-axis y = 3√(169 − x²), so Area = \\(\\int_{0}^{12} \\frac{5x}{4}\\,dx\\) + \\(3\\int_{12}^{13} \\sqrt{169 - x^{2}}\\,dx\\).",
+      "[1.5 marks] The first integral is (5/8)(144) = 90. The second is \\(3\\Big[ \\frac{x}{2}\\sqrt{169 - x^{2}} + \\frac{169}{2}\\sin^{-1}\\frac{x}{13} \\Big]_{12}^{13}\\) = 3(169π/4 − 30 − (169/2) sin⁻¹(12/13)) = (507/2)(π/2 − sin⁻¹(12/13)) − 90 = (507/2) sin⁻¹(5/13) − 90.",
+      "[0.5 mark] Area = 90 + (507/2) sin⁻¹(5/13) − 90 = (507/2) sin⁻¹(5/13) m²."
     ],
-    "finalAnswer": "10π m²",
-    "isCompetencyBased": true,
+    "finalAnswer": "(507/2) sin⁻¹(5/13) m²",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2020-65-4-1-35",
@@ -2047,7 +1786,8 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "questionText": "Draw a rough sketch of the region in the first quadrant bounded by the circle x² + y² = 10, the line y = 3x and the x-axis. Using integration, find its area.",
     "answer": "5π/2 − 5 sin⁻¹(1/√10) sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: the circle x² + y² = 10 and the line y = 3x meeting at (1, 3); the region above the x-axis, under the line from O to (1, 3) and under the arc from (1, 3) to (√10, 0), is shaded.",
+      "[0.5 mark] x² + (3x)² = 10 gives 10x² = 10, so x = 1 in the first quadrant; the point is (1, 3).",
+      "[0.5 mark] Diagram: the circle x² + y² = 10 and the line y = 3x meeting at (1, 3); the region above the x-axis, under the line from O to (1, 3) and under the arc from (1, 3) to (√10, 0), is shaded.",
       "[1 mark] Area = \\(\\int_{0}^{1} 3x\\,dx\\) + \\(\\int_{1}^{\\sqrt{10}} \\sqrt{10 - x^{2}}\\,dx\\) = 3/2 + \\(\\Big[ \\frac{x}{2}\\sqrt{10 - x^{2}} + 5\\sin^{-1}\\frac{x}{\\sqrt{10}} \\Big]_{1}^{\\sqrt{10}}\\).",
       "[1 mark] = 3/2 + 5π/2 − (3/2 + 5 sin⁻¹(1/√10)) = 5π/2 − 5 sin⁻¹(1/√10) sq. units."
     ],
@@ -2067,18 +1807,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
-    "questionText": "Draw a rough sketch of the region in the first quadrant bounded by the ellipse x² + 4y² = 100, the line y = x − 2 and the x-axis that lies above the x-axis and to the right of the line. Using integration, find its area.",
-    "answer": "25 sin⁻¹(4/5) − 4 sq. units",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Draw a rough sketch of the region in the first quadrant bounded by the ellipse x² + 4y² = 100, the line y = 2x − 8 and the x-axis that lies above the x-axis and to the right of the line. Using integration, find its area.",
+    "answer": "25 sin⁻¹(4/5) − 8 sq. units",
     "solutionSteps": [
-      "[1 mark] x² + 4(x − 2)² = 100 gives 5x² − 16x − 84 = 0, so x = 6 or −14/5; the point in the first quadrant is (6, 4). The line meets the x-axis at (2, 0).",
-      "[1 mark] Diagram: the ellipse x²/100 + y²/25 = 1 meeting the axes at (±10, 0) and (0, ±5); the line y = x − 2 through (2, 0) and (6, 4); the region above the x-axis between the line (on the left) and the ellipse (on the right), from y = 0 to y = 4, is shaded.",
-      "[1 mark] Use horizontal strips from the line x = y + 2 to the ellipse x = 2√(25 − y²): Area = \\(\\int_{0}^{4} \\left(2\\sqrt{25 - y^{2}} - y - 2\\right)\\,dy\\).",
-      "[1.5 marks] = \\(2\\Big[ \\frac{y}{2}\\sqrt{25 - y^{2}} + \\frac{25}{2}\\sin^{-1}\\frac{y}{5} \\Big]_{0}^{4}\\) − \\(\\Big[ \\frac{y^{2}}{2} + 2y \\Big]_{0}^{4}\\) = 2(6 + (25/2) sin⁻¹(4/5)) − 16.",
-      "[0.5 mark] Area = 25 sin⁻¹(4/5) − 4 sq. units (about 19.2 sq. units)."
+      "[1 mark] x² + 4(2x − 8)² = 100 gives 17x² − 128x + 156 = 0, so x = 6 or x = 26/17; at x = 26/17, y < 0, so the point in the first quadrant is (6, 4). The line meets the x-axis at (4, 0).",
+      "[1 mark] Diagram: the ellipse x²/100 + y²/25 = 1 meeting the axes at (±10, 0) and (0, ±5); the line y = 2x − 8 through (4, 0) and (6, 4); the region above the x-axis between the line (on the left) and the ellipse (on the right), from y = 0 to y = 4, is shaded.",
+      "[1 mark] Use horizontal strips from the line x = (y + 8)/2 to the ellipse x = 2√(25 − y²): Area = \\(\\int_{0}^{4} \\left(2\\sqrt{25 - y^{2}} - \\frac{y + 8}{2}\\right)\\,dy\\).",
+      "[1.5 marks] = \\(2\\Big[ \\frac{y}{2}\\sqrt{25 - y^{2}} + \\frac{25}{2}\\sin^{-1}\\frac{y}{5} \\Big]_{0}^{4}\\) − \\(\\Big[ \\frac{y^{2}}{4} + 4y \\Big]_{0}^{4}\\) = 2(6 + (25/2) sin⁻¹(4/5)) − 20.",
+      "[0.5 mark] Area = 25 sin⁻¹(4/5) − 8 sq. units (about 15.2 sq. units)."
     ],
-    "finalAnswer": "25 sin⁻¹(4/5) − 4 sq. units",
+    "finalAnswer": "25 sin⁻¹(4/5) − 8 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2094,16 +1834,17 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
-    "questionText": "The line y = 2√3x divides the part of the ellipse 4x² + y² = 16 that lies in the first quadrant into two regions. Draw a rough sketch and, using integration, find the ratio of the area of the region between the y-axis and the line to the area of the other region.",
-    "answer": "1 : 2",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Draw a rough sketch of the region in the first quadrant bounded by the y-axis, the line y = 5x/6 and the ellipse 4x² + y² = 676. Using integration, find its area.",
+    "answer": "169 sin⁻¹(12/13) sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: the ellipse x²/4 + y²/16 = 1 meeting the axes at (2, 0) and (0, 4); the line y = 2√3x meeting it at (1, 2√3) (4x² + 12x² = 16); the first-quadrant part is split by the line into two regions, both marked.",
-      "[1 mark] Above the x-axis y = 2√(4 − x²). The region between the y-axis and the line has area \\(\\int_{0}^{1} \\left(2\\sqrt{4 - x^{2}} - 2\\sqrt{3}x\\right)\\,dx\\) = \\(2\\Big[ \\frac{x}{2}\\sqrt{4 - x^{2}} + 2\\sin^{-1}\\frac{x}{2} \\Big]_{0}^{1}\\) − √3 = (√3 + 2π/3) − √3 = 2π/3.",
-      "[1 mark] The whole first-quadrant part has area \\(\\int_{0}^{2} 2\\sqrt{4 - x^{2}}\\,dx\\) = 2π, so the other region has area 2π − 2π/3 = 4π/3. The ratio is 2π/3 : 4π/3 = 1 : 2."
+      "[0.5 mark] 4x² + 25x²/36 = 676 gives 169x²/36 = 676, so x = 12 in the first quadrant; the line meets the ellipse at (12, 10).",
+      "[0.5 mark] Diagram: the ellipse x²/169 + y²/676 = 1 meeting the axes at (13, 0) and (0, 26); the line y = 5x/6 from O to (12, 10); the region between the y-axis, the line (below) and the ellipse (above), for 0 ≤ x ≤ 12, is shaded.",
+      "[1 mark] Above the x-axis y = 2√(169 − x²), so Area = \\(\\int_{0}^{12} \\left(2\\sqrt{169 - x^{2}} - \\frac{5x}{6}\\right)\\,dx\\).",
+      "[1 mark] = \\(2\\Big[ \\frac{x}{2}\\sqrt{169 - x^{2}} + \\frac{169}{2}\\sin^{-1}\\frac{x}{13} \\Big]_{0}^{12}\\) − \\(\\Big[ \\frac{5x^{2}}{12} \\Big]_{0}^{12}\\) = 2(30 + (169/2) sin⁻¹(12/13)) − 60 = 169 sin⁻¹(12/13) sq. units."
     ],
-    "finalAnswer": "1 : 2",
+    "finalAnswer": "169 sin⁻¹(12/13) sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2221,14 +1962,15 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Draw a rough sketch of the curve y = |2x − 4| and the line y = 6. Using integration, find the area of the region enclosed between them.",
-    "answer": "18 sq. units",
+    "questionText": "Draw a rough sketch of the curve y = (3/2)|x − 2| and the line y = 6. Using integration, find the area of the region enclosed between them.",
+    "answer": "24 sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: the V-shaped graph of y = |2x − 4| with vertex (2, 0); the line y = 6 meeting it at (−1, 6) and (5, 6) (from 2x − 4 = ±6); the triangle between the line and the graph is shaded.",
+      "[0.5 mark] |2x − 4| = 6 gives 2x − 4 = ±6, so x = −1 or x = 5; the points are (−1, 6) and (5, 6).",
+      "[0.5 mark] Diagram: the V-shaped graph of y = |2x − 4| with vertex (2, 0); the line y = 6 meeting it at (−1, 6) and (5, 6) (from 2x − 4 = ±6); the triangle between the line and the graph is shaded.",
       "[1 mark] Area = \\(\\int_{-1}^{5} 6\\,dx\\) − \\(\\int_{-1}^{5} |2x - 4|\\,dx\\) = 36 − [\\(\\int_{-1}^{2} (4 - 2x)\\,dx\\) + \\(\\int_{2}^{5} (2x - 4)\\,dx\\)].",
       "[1 mark] The two integrals are 9 and 9, so Area = 36 − 18 = 18 sq. units."
     ],
-    "finalAnswer": "18 sq. units",
+    "finalAnswer": "24 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2276,12 +2018,13 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "questionText": "The cross-section of a V-shaped drain is the curve y = |x − 4|/2, with x and y in metres and the ground level along the line y = 2. Draw a rough sketch and, using integration, find the area of the cross-section of water when the drain is full to ground level.",
     "answer": "8 m²",
     "solutionSteps": [
-      "[1 mark] Diagram: the V-shaped graph y = |x − 4|/2 with vertex (4, 0); the line y = 2 meeting it at (0, 2) and (8, 2); the triangle between the line and the graph is shaded.",
+      "[0.5 mark] |x − 4|/2 = 2 gives x − 4 = ±4, so x = 0 or x = 8; the points are (0, 2) and (8, 2).",
+      "[0.5 mark] Diagram: the V-shaped graph y = |x − 4|/2 with vertex (4, 0); the line y = 2 meeting it at (0, 2) and (8, 2); the triangle between the line and the graph is shaded.",
       "[1 mark] Area = \\(\\int_{0}^{8} 2\\,dx\\) − \\(\\int_{0}^{8} \\frac{|x - 4|}{2}\\,dx\\) = 16 − [\\(\\int_{0}^{4} \\frac{4 - x}{2}\\,dx\\) + \\(\\int_{4}^{8} \\frac{x - 4}{2}\\,dx\\)].",
       "[1 mark] The two integrals are 4 and 4, so Area = 16 − 8 = 8 m²."
     ],
     "finalAnswer": "8 m²",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2022-65-5-1-12",
@@ -2306,7 +2049,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
       "[1 mark] = \\(\\Big[ \\frac{5x^{2}}{8} \\Big]_{0}^{2}\\) + \\(\\Big[ 5x - \\frac{5x^{2}}{8} \\Big]_{2}^{4}\\) = 5/2 + 5/2 = 5 m²."
     ],
     "finalAnswer": "5 m²",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-4-1-33",
@@ -2321,8 +2064,8 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
     "questionText": "Draw a rough sketch of the curve y = |x − 1| − 2. Using integration, find the area of the region bounded by the curve, the x-axis and the lines x = −2 and x = 4. Is this area equal to \\(\\int_{-2}^{4} (|x - 1| - 2)\\,dx\\)? Justify your answer.",
     "answer": "5 sq. units; no, the integral is −3",
     "solutionSteps": [
@@ -2345,19 +2088,17 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "subject": "Maths",
     "topicKey": "c12-math-application-of-integrals",
     "subtopic": "Area under simple curves: lines, circles, parabolas, ellipses (standard form)",
-    "section": "D",
-    "marks": 5,
-    "format": "Long",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Draw a rough sketch of the curve y = 2|x| + 1. Using integration, find the area of the region bounded by the curve, the x-axis and the lines x = −2 and x = 3.",
     "answer": "18 sq. units",
     "solutionSteps": [
-      "[1 mark] y = 1 − 2x for x ≤ 0 and y = 2x + 1 for x ≥ 0.",
-      "[1 mark] Diagram: the V-shaped graph with vertex (0, 1), through (−2, 5) and (3, 7), lying wholly above the x-axis; the lines x = −2 and x = 3; the region between the graph and the x-axis is shaded.",
+      "[1 mark] Diagram: y = 1 − 2x for x ≤ 0 and y = 2x + 1 for x ≥ 0, a V-shaped graph with vertex (0, 1) through (−2, 5) and (3, 7), lying wholly above the x-axis; the lines x = −2 and x = 3; the region between the graph and the x-axis is shaded.",
       "[1 mark] Area = \\(\\int_{-2}^{0} (1 - 2x)\\,dx\\) + \\(\\int_{0}^{3} (2x + 1)\\,dx\\).",
-      "[1.5 marks] \\(\\Big[ x - x^{2} \\Big]_{-2}^{0}\\) = 0 − (−6) = 6; \\(\\Big[ x^{2} + x \\Big]_{0}^{3}\\) = 12.",
-      "[0.5 mark] Area = 6 + 12 = 18 sq. units."
+      "[1 mark] = \\(\\Big[ x - x^{2} \\Big]_{-2}^{0}\\) + \\(\\Big[ x^{2} + x \\Big]_{0}^{3}\\) = 6 + 12 = 18 sq. units."
     ],
     "finalAnswer": "18 sq. units",
     "isCompetencyBased": false,
@@ -2375,16 +2116,16 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
-    "questionText": "Draw rough sketches of the curves y = |x − 1| and y = 3 − |x − 1|. Using integration, find the area of the region enclosed between them.",
-    "answer": "9/2 sq. units",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The parabola y = x² − 3x dips below the x-axis between its roots. Sketch the graph of y = |x² − 3x| for 0 ≤ x ≤ 4 and, using integration, find the area between this graph and the x-axis over that interval.",
+    "answer": "19/3 sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: the V-shaped graph y = |x − 1| with vertex (1, 0) and the inverted V y = 3 − |x − 1| with vertex (1, 3); they meet where |x − 1| = 3/2, at (−1/2, 3/2) and (5/2, 3/2); the square-shaped region between them is shaded.",
-      "[1 mark] Area = \\(\\int_{-\\frac{1}{2}}^{\\frac{5}{2}} \\big(3 - 2|x - 1|\\big)\\,dx\\) = \\(2\\int_{1}^{\\frac{5}{2}} \\big(3 - 2(x - 1)\\big)\\,dx\\), since the integrand is symmetric about x = 1.",
-      "[1 mark] = \\(2\\Big[ 5x - x^{2} \\Big]_{1}^{\\frac{5}{2}}\\) = 2(25/4 − 4) = 9/2 sq. units."
+      "[1 mark] Diagram: the parabola y = x² − 3x crosses the x-axis at x = 0 and x = 3; the part between them is reflected above the axis, giving an arch over [0, 3] with top (3/2, 9/4), then the rising curve from (3, 0) to (4, 4); the line x = 4; the region between the graph and the x-axis from x = 0 to x = 4 is shaded.",
+      "[1 mark] x² − 3x ≤ 0 on [0, 3] and ≥ 0 on [3, 4], so Area = \\(\\int_{0}^{3} (3x - x^{2})\\,dx\\) + \\(\\int_{3}^{4} (x^{2} - 3x)\\,dx\\).",
+      "[1 mark] = \\(\\Big[ \\frac{3x^{2}}{2} - \\frac{x^{3}}{3} \\Big]_{0}^{3}\\) + \\(\\Big[ \\frac{x^{3}}{3} - \\frac{3x^{2}}{2} \\Big]_{3}^{4}\\) = 9/2 + 11/6 = 19/3 sq. units."
     ],
-    "finalAnswer": "9/2 sq. units",
+    "finalAnswer": "19/3 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2402,13 +2143,13 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A function is defined by f(x) = x² for 0 ≤ x ≤ 2 and f(x) = 6 − x for 2 < x ≤ 6. Using integration, find the area of the region bounded by the graph of f and the x-axis.",
-    "answer": "32/3 sq. units",
+    "questionText": "A function is defined by f(x) = x² for 0 ≤ x ≤ 1 and f(x) = (3 − x)/2 for 1 < x ≤ 3. Using integration, find the area of the region bounded by the graph of f and the x-axis.",
+    "answer": "4/3 sq. units",
     "solutionSteps": [
-      "[1 mark] f(x) ≥ 0 on [0, 6], so Area = \\(\\int_{0}^{2} x^{2}\\,dx\\) + \\(\\int_{2}^{6} (6 - x)\\,dx\\).",
-      "[1 mark] = \\(\\Big[ \\frac{x^{3}}{3} \\Big]_{0}^{2}\\) + \\(\\Big[ 6x - \\frac{x^{2}}{2} \\Big]_{2}^{6}\\) = 8/3 + 8 = 32/3 sq. units."
+      "[1 mark] f(x) ≥ 0 on [0, 3], so Area = \\(\\int_{0}^{1} x^{2}\\,dx\\) + \\(\\int_{1}^{3} \\frac{3 - x}{2}\\,dx\\).",
+      "[1 mark] = \\(\\Big[ \\frac{x^{3}}{3} \\Big]_{0}^{1}\\) + \\(\\frac{1}{2}\\Big[ 3x - \\frac{x^{2}}{2} \\Big]_{1}^{3}\\) = 1/3 + 1 = 4/3 sq. units."
     ],
-    "finalAnswer": "32/3 sq. units",
+    "finalAnswer": "4/3 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2451,14 +2192,14 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A function is defined by f(x) = 2√x for 0 ≤ x ≤ 4 and f(x) = 12 − 2x for 4 < x ≤ 6. Draw a rough sketch of its graph and, using integration, find the area of the region bounded by the graph and the x-axis.",
-    "answer": "44/3 sq. units",
+    "questionText": "A function is defined by f(x) = 3√x for 0 ≤ x ≤ 4 and f(x) = 18 − 3x for 4 < x ≤ 6. Draw a rough sketch of its graph and, using integration, find the area of the region bounded by the graph and the x-axis.",
+    "answer": "22 sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: the parabolic arc y = 2√x from O to (4, 4), then the line y = 12 − 2x from (4, 4) to (6, 0); the region between the graph and the x-axis is shaded.",
-      "[1 mark] Area = \\(\\int_{0}^{4} 2\\sqrt{x}\\,dx\\) + \\(\\int_{4}^{6} (12 - 2x)\\,dx\\).",
-      "[1 mark] = \\(\\Big[ \\frac{4}{3}x^{3/2} \\Big]_{0}^{4}\\) + \\(\\Big[ 12x - x^{2} \\Big]_{4}^{6}\\) = 32/3 + 4 = 44/3 sq. units."
+      "[1 mark] Diagram: the arc y = 3√x from O to (4, 6), then the line y = 18 − 3x from (4, 6) to (6, 0); the region between the graph and the x-axis is shaded.",
+      "[1 mark] Area = \\(\\int_{0}^{4} 3\\sqrt{x}\\,dx\\) + \\(\\int_{4}^{6} (18 - 3x)\\,dx\\).",
+      "[1 mark] = \\(\\Big[ 2x^{3/2} \\Big]_{0}^{4}\\) + \\(\\Big[ 18x - \\frac{3x^{2}}{2} \\Big]_{4}^{6}\\) = 16 + 6 = 22 sq. units."
     ],
-    "finalAnswer": "44/3 sq. units",
+    "finalAnswer": "22 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2498,8 +2239,8 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
     "questionText": "A function is defined by f(x) = −√(4 − x²) for −2 ≤ x ≤ 0 and f(x) = x for 0 < x ≤ 2. Draw a rough sketch of its graph and, using integration, find the area of the region bounded by the graph, the x-axis and the line x = 2.",
     "answer": "π + 2 sq. units",
     "solutionSteps": [
@@ -2523,8 +2264,8 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
     "questionText": "For k > 0, the area of the region bounded by the curve y = x|x|, the x-axis and the lines x = −1 and x = k is 3 sq. units. Draw a rough sketch and, using integration, find k.",
     "answer": "k = 2",
     "solutionSteps": [
@@ -2551,14 +2292,14 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Short",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Using integration, find the area of the triangle bounded by the lines y = 2x + 4, y = 8 − 2x and the x-axis.",
-    "answer": "18 sq. units",
+    "questionText": "Using integration, find the area of the triangle bounded by the lines y = 4x + 8, y = 14 − 2x and the x-axis.",
+    "answer": "54 sq. units",
     "solutionSteps": [
-      "[1 mark] y = 2x + 4 meets the x-axis at (−2, 0), y = 8 − 2x meets it at (4, 0), and the two lines meet at (1, 6).",
-      "[1 mark] Diagram: the triangle with vertices (−2, 0), (4, 0) and (1, 6), its sides on the two lines and the x-axis; the region inside is shaded.",
-      "[1 mark] Area = \\(\\int_{-2}^{1} (2x + 4)\\,dx\\) + \\(\\int_{1}^{4} (8 - 2x)\\,dx\\) = 9 + 9 = 18 sq. units."
+      "[1 mark] y = 4x + 8 meets the x-axis at (−2, 0), y = 14 − 2x meets it at (7, 0), and the two lines meet at (1, 12).",
+      "[1 mark] Diagram: the triangle with vertices (−2, 0), (7, 0) and (1, 12), its sides on the two lines and the x-axis; the region inside is shaded.",
+      "[1 mark] Area = \\(\\int_{-2}^{1} (4x + 8)\\,dx\\) + \\(\\int_{1}^{7} (14 - 2x)\\,dx\\) = 18 + 36 = 54 sq. units."
     ],
-    "finalAnswer": "18 sq. units",
+    "finalAnswer": "54 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2609,7 +2350,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
       "[1 mark] Area = \\(\\int_{0}^{5} \\frac{6x}{5}\\,dx\\) + \\(\\int_{5}^{8} (16 - 2x)\\,dx\\) = 15 + 9 = 24 m²."
     ],
     "finalAnswer": "24 m²",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-65-C-3-32",
@@ -2653,16 +2394,16 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Using integration, find the area of the triangle ABC whose vertices are A(0, 3), B(4, 7) and C(6, 1).",
-    "answer": "16 sq. units",
+    "questionText": "Using integration, find the area of the triangle ABC whose vertices are A(0, 3), B(4, 7) and C(7, 1).",
+    "answer": "18 sq. units",
     "solutionSteps": [
-      "[1.5 marks] Equations of the sides: AB is y = x + 3; BC is y = 19 − 3x; AC is y = (9 − x)/3.",
-      "[1 mark] Diagram: triangle ABC with A on the y-axis, B(4, 7) at the top and C(6, 1); AB and BC lie above AC; the region inside is shaded.",
-      "[1 mark] Area = \\(\\int_{0}^{4} (x + 3)\\,dx\\) + \\(\\int_{4}^{6} (19 - 3x)\\,dx\\) − \\(\\int_{0}^{6} \\frac{9 - x}{3}\\,dx\\).",
-      "[1 mark] The three integrals are 20, 8 and 12.",
-      "[0.5 mark] Area = 20 + 8 − 12 = 16 sq. units."
+      "[1.5 marks] Equations of the sides: AB is y = x + 3; BC is y = 15 − 2x; AC is y = 3 − 2x/7.",
+      "[1 mark] Diagram: triangle ABC with A on the y-axis, B(4, 7) at the top and C(7, 1); AB and BC lie above AC; the region inside is shaded.",
+      "[1 mark] Area = \\(\\int_{0}^{4} (x + 3)\\,dx\\) + \\(\\int_{4}^{7} (15 - 2x)\\,dx\\) − \\(\\int_{0}^{7} \\left(3 - \\frac{2x}{7}\\right)\\,dx\\).",
+      "[1 mark] The three integrals are 20, 12 and 14.",
+      "[0.5 mark] Area = 20 + 12 − 14 = 18 sq. units."
     ],
-    "finalAnswer": "16 sq. units",
+    "finalAnswer": "18 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2680,17 +2421,17 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Three straight roads run along the lines y = x/4 + 5, y = 130 − x and y = 4x − 70, with x and y in metres, and enclose a triangular park. Using integration, find the area of the park.",
-    "answer": "3000 m²",
+    "questionText": "Three straight roads run along the lines y = 2x − 20, y = 100 − x and y = x/4 + 15, with x and y in metres, and enclose a triangular park. Using integration, find the area of the park.",
+    "answer": "840 m²",
     "solutionSteps": [
-      "[1.5 marks] Vertices: A(20, 10) from y = x/4 + 5 and y = 4x − 70; B(100, 30) from y = x/4 + 5 and y = 130 − x; C(40, 90) from y = 130 − x and y = 4x − 70.",
-      "[1 mark] Diagram: triangle ABC with AC on y = 4x − 70, CB on y = 130 − x and AB on y = x/4 + 5; AC and CB lie above AB; the region inside is shaded.",
-      "[1 mark] Area = \\(\\int_{20}^{40} (4x - 70)\\,dx\\) + \\(\\int_{40}^{100} (130 - x)\\,dx\\) − \\(\\int_{20}^{100} \\left(\\frac{x}{4} + 5\\right)\\,dx\\).",
-      "[1 mark] The three integrals are 1000, 3600 and 1600.",
-      "[0.5 mark] Area = 1000 + 3600 − 1600 = 3000 m²."
+      "[1.5 marks] Vertices: A(20, 20) from y = 2x − 20 and y = x/4 + 15; C(40, 60) from y = 2x − 20 and y = 100 − x; B(68, 32) from y = 100 − x and y = x/4 + 15.",
+      "[1 mark] Diagram: triangle ABC with AC on y = 2x − 20, CB on y = 100 − x and AB on y = x/4 + 15; AC and CB lie above AB; the region inside is shaded.",
+      "[1 mark] Area = \\(\\int_{20}^{40} (2x - 20)\\,dx\\) + \\(\\int_{40}^{68} (100 - x)\\,dx\\) − \\(\\int_{20}^{68} \\left(\\frac{x}{4} + 15\\right)\\,dx\\).",
+      "[1 mark] The three integrals are 800, 1288 and 1248.",
+      "[0.5 mark] Area = 800 + 1288 − 1248 = 840 m²."
     ],
-    "finalAnswer": "3000 m²",
-    "isCompetencyBased": true,
+    "finalAnswer": "840 m²",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-65-C-1-34",
@@ -2742,7 +2483,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
       "[0.5 mark] Area = 5/2 + 9 − 6 = 11/2 m²."
     ],
     "finalAnswer": "11/2 m²",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-65-C-3-32",
@@ -2757,15 +2498,15 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
     "questionText": "Using integration, find the area of the triangular region whose sides lie along the lines 3x − 2y = 1, 5x + 2y = 23 and x − 6y = 11.",
     "answer": "16 sq. units",
     "solutionSteps": [
       "[1.5 marks] Vertices: A(−1, −2) from 3x − 2y = 1 and x − 6y = 11; B(3, 4) from 3x − 2y = 1 and 5x + 2y = 23; C(5, −1) from 5x + 2y = 23 and x − 6y = 11.",
       "[1 mark] Diagram: triangle ABC with AB on y = (3x − 1)/2, BC on y = (23 − 5x)/2 and AC on y = (x − 11)/6; the triangle crosses the x-axis, and AB and BC lie above AC; the region inside is shaded.",
       "[1 mark] Area = ∫(upper − lower) dx = \\(\\int_{-1}^{3} \\left(\\frac{3x - 1}{2} - \\frac{x - 11}{6}\\right)\\,dx\\) + \\(\\int_{3}^{5} \\left(\\frac{23 - 5x}{2} - \\frac{x - 11}{6}\\right)\\,dx\\).",
-      "[1 mark] = \\(\\int_{-1}^{3} \\frac{8x + 8}{6}\\,dx\\) + \\(\\int_{3}^{5} \\frac{80 - 16x}{6}\\,dx\\) = 32/3 + 16/3. (Adding the separate integrals of the lines without subtracting the lower one would be wrong here, because parts of the triangle lie below the x-axis.)",
+      "[1 mark] = \\(\\int_{-1}^{3} \\frac{8x + 8}{6}\\,dx\\) + \\(\\int_{3}^{5} \\frac{80 - 16x}{6}\\,dx\\) = 32/3 + 16/3.",
       "[0.5 mark] Area = 16 sq. units."
     ],
     "finalAnswer": "16 sq. units",
@@ -2784,19 +2525,19 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
-    "questionText": "On a town-planning map, with distances in metres, a triangular plot has corners A(0, 40), B(20, −20) and C(60, 20); a straight canal runs along the x-axis and passes through the plot. Using integration, find the area of the plot.",
-    "answer": "1600 m²",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "On a town-planning map, with distances in metres, a triangular plot has corners A(0, 40), B(20, −20) and C(60, 30); a straight canal runs along the x-axis and passes through the plot. Using integration, find the area of the plot.",
+    "answer": "1700 m²",
     "solutionSteps": [
-      "[1.5 marks] Equations of the sides: AC is y = 40 − x/3; AB is y = 40 − 3x; BC is y = x − 40.",
-      "[1 mark] Diagram: triangle ABC with A on the y-axis, B below the x-axis and C(60, 20); AC lies above both AB (for 0 ≤ x ≤ 20) and BC (for 20 ≤ x ≤ 60); the region inside is shaded, crossing the x-axis.",
-      "[1 mark] Area = \\(\\int_{0}^{60} \\left(40 - \\frac{x}{3}\\right)\\,dx\\) − \\(\\int_{0}^{20} (40 - 3x)\\,dx\\) − \\(\\int_{20}^{60} (x - 40)\\,dx\\).",
-      "[1 mark] The three integrals are 1800, 200 and 0. (\\(\\int_{20}^{60} (x - 40)\\,dx\\) = 0 because BC crosses the x-axis at x = 40; the subtraction still gives the correct area since only the differences of the boundaries matter.)",
-      "[0.5 mark] Area = 1800 − 200 − 0 = 1600 m²."
+      "[1.5 marks] Equations of the sides: AC is y = 40 − x/6; AB is y = 40 − 3x; BC is y = 5x/4 − 45.",
+      "[1 mark] Diagram: triangle ABC with A on the y-axis, B below the x-axis and C(60, 30); AC lies above both AB (for 0 ≤ x ≤ 20) and BC (for 20 ≤ x ≤ 60); the region inside is shaded, crossing the x-axis.",
+      "[1 mark] Area = \\(\\int_{0}^{60} \\left(40 - \\frac{x}{6}\\right)\\,dx\\) − \\(\\int_{0}^{20} (40 - 3x)\\,dx\\) − \\(\\int_{20}^{60} \\left(\\frac{5x}{4} - 45\\right)\\,dx\\).",
+      "[1 mark] The three integrals are 2100, 200 and 200.",
+      "[0.5 mark] Area = 2100 − 200 − 200 = 1700 m²."
     ],
-    "finalAnswer": "1600 m²",
-    "isCompetencyBased": true,
+    "finalAnswer": "1700 m²",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2023-65-C-3-32",
@@ -2813,14 +2554,14 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Using integration, find the area of the triangle bounded by the y-axis and the lines y = x + 1 and x + 2y = 11.",
-    "answer": "27/4 sq. units",
+    "questionText": "Using integration, find the area of the triangle bounded by the y-axis and the lines y = x + 2 and 3x + 2y = 14.",
+    "answer": "5 sq. units",
     "solutionSteps": [
-      "[1 mark] The lines meet the y-axis at (0, 1) and (0, 11/2), and meet each other at (3, 4).",
-      "[1 mark] Diagram: the triangle with vertices (0, 1), (0, 11/2) and (3, 4), one side on the y-axis; the line x + 2y = 11 lies above y = x + 1 for 0 ≤ x ≤ 3; the region inside is shaded.",
-      "[1 mark] Area = \\(\\int_{0}^{3} \\left(\\frac{11 - x}{2} - (x + 1)\\right)\\,dx\\) = \\(\\Big[ \\frac{9x}{2} - \\frac{3x^{2}}{4} \\Big]_{0}^{3}\\) = 27/2 − 27/4 = 27/4 sq. units."
+      "[1 mark] The lines meet the y-axis at (0, 2) and (0, 7), and meet each other where 3x + 2(x + 2) = 14, at (2, 4).",
+      "[1 mark] Diagram: the triangle with vertices (0, 2), (0, 7) and (2, 4), one side on the y-axis; y = (14 − 3x)/2 lies above y = x + 2 for 0 ≤ x ≤ 2; the region inside is shaded.",
+      "[1 mark] Area = \\(\\int_{0}^{2} \\left(\\frac{14 - 3x}{2} - (x + 2)\\right)\\,dx\\) = \\(\\Big[ 5x - \\frac{5x^{2}}{4} \\Big]_{0}^{2}\\) = 10 − 5 = 5 sq. units."
     ],
-    "finalAnswer": "27/4 sq. units",
+    "finalAnswer": "5 sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2838,19 +2579,19 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The area of the shaded region in the figure is given by: [Figure: first-quadrant axes x from 0 to 5 and y from 0 to 4; the line y = x/2 + 1 drawn from (0, 1) to (4, 3) and labelled; the vertical line x = 4 drawn; the region between the line and the x-axis from x = 0 to x = 4 is shaded.]",
+    "questionText": "The area of the shaded region in the figure is given by: [Figure: first-quadrant axes x from 0 to 5 and y from 0 to 6; the line y = x/2 + 3 drawn from (0, 3) to (4, 5) and labelled; the vertical line x = 4 drawn; the region between the line and the x-axis from x = 0 to x = 4 is shaded.]",
     "options": [
-      "\\(\\int_{0}^{4} \\left(\\frac{x}{2} + 1\\right)\\,dx\\)",
-      "\\(\\int_{1}^{3} (2y - 2)\\,dy\\)",
-      "\\(\\int_{0}^{4} (x + 1)\\,dx\\)",
-      "\\(\\int_{0}^{3} \\left(\\frac{x}{2} + 1\\right)\\,dx\\)"
+      "\\(\\int_{0}^{4} \\left(\\frac{x}{2} + 3\\right)\\,dx\\)",
+      "\\(\\int_{3}^{5} (2y - 6)\\,dy\\)",
+      "\\(\\int_{0}^{4} (x + 3)\\,dx\\)",
+      "\\(\\int_{0}^{3} \\left(\\frac{x}{2} + 3\\right)\\,dx\\)"
     ],
-    "answer": "\\(\\int_{0}^{4} \\left(\\frac{x}{2} + 1\\right)\\,dx\\)",
+    "answer": "\\(\\int_{0}^{4} \\left(\\frac{x}{2} + 3\\right)\\,dx\\)",
     "solutionSteps": [
-      "[1 mark] The shaded region lies under y = x/2 + 1 from x = 0 to x = 4, so its area is the integral of x/2 + 1 from 0 to 4 (= 8). Correct option: (A)."
+      "[1 mark] The shaded region lies under y = x/2 + 3 from x = 0 to x = 4, so its area is the integral of x/2 + 3 from 0 to 4 (= 16). (B) is only the triangle above the line y = 3. Correct option: (A)."
     ],
-    "finalAnswer": "(A) \\(\\int_{0}^{4} \\left(\\frac{x}{2} + 1\\right)\\,dx\\)",
-    "isCompetencyBased": true,
+    "finalAnswer": "(A) \\(\\int_{0}^{4} \\left(\\frac{x}{2} + 3\\right)\\,dx\\)",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSECB-76",
@@ -2896,18 +2637,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The area of the shaded region in the figure is given by: [Figure: first-quadrant axes; the parabola x² = 4y drawn from O to (4, 4) and labelled; the horizontal line y = 4 drawn from the y-axis to (4, 4); the region between the y-axis and the curve, from y = 0 to y = 4, is shaded.]",
+    "questionText": "The area of the shaded region in the figure is given by: [Figure: first-quadrant axes; the parabola x² = 9y drawn from O to (3, 1) and labelled; the horizontal line y = 1 drawn from the y-axis to (3, 1); the region between the y-axis and the curve, from y = 0 to y = 1, is shaded.]",
     "options": [
-      "\\(\\int_{0}^{4} \\frac{x^{2}}{4}\\,dx\\)",
-      "\\(\\int_{0}^{4} 2\\sqrt{y}\\,dy\\)",
-      "\\(\\int_{0}^{2} 2\\sqrt{y}\\,dy\\)",
-      "\\(\\int_{0}^{4} \\frac{y^{2}}{4}\\,dy\\)"
+      "\\(\\int_{0}^{3} \\frac{x^{2}}{9}\\,dx\\)",
+      "\\(\\int_{0}^{1} 3\\sqrt{y}\\,dy\\)",
+      "\\(\\int_{0}^{3} 3\\sqrt{y}\\,dy\\)",
+      "\\(\\int_{0}^{1} \\frac{y^{2}}{9}\\,dy\\)"
     ],
-    "answer": "\\(\\int_{0}^{4} 2\\sqrt{y}\\,dy\\)",
+    "answer": "\\(\\int_{0}^{1} 3\\sqrt{y}\\,dy\\)",
     "solutionSteps": [
-      "[1 mark] The shaded region lies between the y-axis and the curve x = 2√y for 0 ≤ y ≤ 4, so the area is the integral of 2√y with respect to y from 0 to 4 (= 32/3). Correct option: (B)."
+      "[1 mark] The shaded region lies between the y-axis and the curve x = 3√y for 0 ≤ y ≤ 1, so the area is the integral of 3√y with respect to y from 0 to 1 (= 2). (A) is the unshaded region under the curve. Correct option: (B)."
     ],
-    "finalAnswer": "(B) \\(\\int_{0}^{4} 2\\sqrt{y}\\,dy\\)",
+    "finalAnswer": "(B) \\(\\int_{0}^{1} 3\\sqrt{y}\\,dy\\)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2925,18 +2666,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The area of the shaded region in the figure is given by: [Figure: axes with the circle x² + y² = 16 (centre O, radius 4) drawn and labelled; the vertical line x = 2 drawn; only the part of the disc in the first quadrant to the right of x = 2 is shaded.]",
+    "questionText": "The area of the shaded region in the figure is given by: [Figure: axes with the circle x² + y² = 9 (centre O, radius 3) drawn and labelled; the vertical line x = 1 drawn; only the part of the disc in the first quadrant to the right of x = 1 is shaded.]",
     "options": [
-      "\\(\\int_{0}^{2} \\sqrt{16 - x^{2}}\\,dx\\)",
-      "\\(2\\int_{2}^{4} \\sqrt{16 - x^{2}}\\,dx\\)",
-      "\\(\\int_{2}^{4} (16 - x^{2})\\,dx\\)",
-      "\\(\\int_{2}^{4} \\sqrt{16 - x^{2}}\\,dx\\)"
+      "\\(\\int_{0}^{1} \\sqrt{9 - x^{2}}\\,dx\\)",
+      "\\(2\\int_{1}^{3} \\sqrt{9 - x^{2}}\\,dx\\)",
+      "\\(\\int_{1}^{3} (9 - x^{2})\\,dx\\)",
+      "\\(\\int_{1}^{3} \\sqrt{9 - x^{2}}\\,dx\\)"
     ],
-    "answer": "\\(\\int_{2}^{4} \\sqrt{16 - x^{2}}\\,dx\\)",
+    "answer": "\\(\\int_{1}^{3} \\sqrt{9 - x^{2}}\\,dx\\)",
     "solutionSteps": [
-      "[1 mark] Only the first-quadrant part is shaded, so there is no factor 2: the area is the integral of √(16 − x²) from 2 to 4. Correct option: (D)."
+      "[1 mark] Only the first-quadrant part is shaded, so there is no factor 2: the area is the integral of √(9 − x²) from 1 to 3. Correct option: (D)."
     ],
-    "finalAnswer": "(D) \\(\\int_{2}^{4} \\sqrt{16 - x^{2}}\\,dx\\)",
+    "finalAnswer": "(D) \\(\\int_{1}^{3} \\sqrt{9 - x^{2}}\\,dx\\)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2954,18 +2695,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The area of the shaded region in the figure is given by: [Figure: axes with the downward parabola x² = −2y drawn from O to (2, −2) and labelled; the vertical line x = 2 drawn; the region between the curve and the x-axis from x = 0 to x = 2, below the x-axis, is shaded.]",
+    "questionText": "The area of the shaded region in the figure is given by: [Figure: axes with the downward parabola x² = −2y drawn from O to (3, −9/2) and labelled; the vertical line x = 3 drawn; the region between the curve and the x-axis from x = 0 to x = 3, below the x-axis, is shaded.]",
     "options": [
-      "\\(\\int_{0}^{2} \\frac{x^{2}}{2}\\,dx\\)",
-      "\\(\\int_{0}^{2} \\left(-\\frac{x^{2}}{2}\\right)\\,dx\\)",
-      "\\(\\int_{0}^{2} x^{2}\\,dx\\)",
-      "\\(\\int_{-2}^{0} \\sqrt{-2y}\\,dy\\)"
+      "\\(\\int_{0}^{3} \\frac{x^{2}}{2}\\,dx\\)",
+      "\\(\\int_{0}^{3} \\left(-\\frac{x^{2}}{2}\\right)\\,dx\\)",
+      "\\(\\int_{0}^{3} 2x^{2}\\,dx\\)",
+      "\\(\\int_{-\\frac{9}{2}}^{0} \\sqrt{-2y}\\,dy\\)"
     ],
-    "answer": "\\(\\int_{0}^{2} \\frac{x^{2}}{2}\\,dx\\)",
+    "answer": "\\(\\int_{0}^{3} \\frac{x^{2}}{2}\\,dx\\)",
     "solutionSteps": [
-      "[1 mark] On [0, 2] the curve y = −x²/2 lies below the x-axis, so the area is the integral of x²/2 (= 4/3); the integral of −x²/2 is negative. Correct option: (A)."
+      "[1 mark] On [0, 3] the curve y = −x²/2 lies below the x-axis, so the area is the integral of x²/2 (= 9/2); the integral of −x²/2 is negative, and (D) is the region between the curve and the y-axis. Correct option: (A)."
     ],
-    "finalAnswer": "(A) \\(\\int_{0}^{2} \\frac{x^{2}}{2}\\,dx\\)",
+    "finalAnswer": "(A) \\(\\int_{0}^{3} \\frac{x^{2}}{2}\\,dx\\)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2983,18 +2724,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The area of the shaded region in the figure is given by: [Figure: axes; the line y = x − 2 drawn from (0, −2) to (3, 1) and labelled, crossing the x-axis at (2, 0); the vertical line x = 3 drawn; the triangle below the x-axis between x = 0 and x = 2 and the triangle above it between x = 2 and x = 3 are both shaded.]",
+    "questionText": "The area of the shaded region in the figure is given by: [Figure: axes; the line y = x − 3 drawn from (0, −3) to (4, 1) and labelled, crossing the x-axis at (3, 0); the vertical line x = 4 drawn; the triangle below the x-axis between x = 0 and x = 3 and the triangle above it between x = 3 and x = 4 are both shaded.]",
     "options": [
-      "\\(\\int_{0}^{3} (x - 2)\\,dx\\)",
-      "\\(\\left|\\int_{0}^{3} (x - 2)\\,dx\\right|\\)",
-      "\\(\\int_{0}^{2} (2 - x)\\,dx\\) + \\(\\int_{2}^{3} (x - 2)\\,dx\\)",
-      "\\(\\int_{0}^{3} (2 - x)\\,dx\\)"
+      "\\(\\int_{0}^{4} (x - 3)\\,dx\\)",
+      "\\(\\left|\\int_{0}^{4} (x - 3)\\,dx\\right|\\)",
+      "\\(\\int_{0}^{3} (3 - x)\\,dx\\) + \\(\\int_{3}^{4} (x - 3)\\,dx\\)",
+      "\\(\\int_{0}^{4} (3 - x)\\,dx\\)"
     ],
-    "answer": "\\(\\int_{0}^{2} (2 - x)\\,dx\\) + \\(\\int_{2}^{3} (x - 2)\\,dx\\)",
+    "answer": "\\(\\int_{0}^{3} (3 - x)\\,dx\\) + \\(\\int_{3}^{4} (x - 3)\\,dx\\)",
     "solutionSteps": [
-      "[1 mark] The line crosses the x-axis at x = 2, so the two parts are integrated separately with the sign that makes each positive: 2 + 1/2 = 5/2. A single integral, even with a modulus, gives 3/2. Correct option: (C)."
+      "[1 mark] The line crosses the x-axis at x = 3, so the two parts are integrated separately with the sign that makes each positive: 9/2 + 1/2 = 5. (A) gives −4, and (B) and (D) give 4. Correct option: (C)."
     ],
-    "finalAnswer": "(C) \\(\\int_{0}^{2} (2 - x)\\,dx\\) + \\(\\int_{2}^{3} (x - 2)\\,dx\\)",
+    "finalAnswer": "(C) \\(\\int_{0}^{3} (3 - x)\\,dx\\) + \\(\\int_{3}^{4} (x - 3)\\,dx\\)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3012,18 +2753,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The area of the shaded region in the figure is given by: [Figure: axes with the ellipse x²/9 + y²/4 = 1 drawn and labelled, meeting the axes at (±3, 0) and (0, ±2); only the quarter of the ellipse in the first quadrant is shaded.]",
+    "questionText": "The area of the shaded region in the figure is given by: [Figure: axes with the ellipse x²/36 + y²/4 = 1 drawn and labelled, meeting the axes at (±6, 0) and (0, ±2); only the quarter of the ellipse in the first quadrant is shaded.]",
     "options": [
-      "\\(\\frac{3}{2}\\int_{0}^{3} \\sqrt{9 - x^{2}}\\,dx\\)",
-      "\\(\\frac{2}{3}\\int_{0}^{3} \\sqrt{9 - x^{2}}\\,dx\\)",
-      "\\(\\frac{2}{3}\\int_{0}^{2} \\sqrt{9 - x^{2}}\\,dx\\)",
-      "\\(\\frac{2}{3}\\int_{0}^{3} \\sqrt{4 - x^{2}}\\,dx\\)"
+      "\\(3\\int_{0}^{6} \\sqrt{36 - x^{2}}\\,dx\\)",
+      "\\(\\frac{1}{3}\\int_{0}^{6} \\sqrt{36 - x^{2}}\\,dx\\)",
+      "\\(\\frac{1}{3}\\int_{0}^{2} \\sqrt{36 - x^{2}}\\,dx\\)",
+      "\\(\\frac{1}{3}\\int_{0}^{2} \\sqrt{4 - x^{2}}\\,dx\\)"
     ],
-    "answer": "\\(\\frac{2}{3}\\int_{0}^{3} \\sqrt{9 - x^{2}}\\,dx\\)",
+    "answer": "\\(\\frac{1}{3}\\int_{0}^{6} \\sqrt{36 - x^{2}}\\,dx\\)",
     "solutionSteps": [
-      "[1 mark] From x²/9 + y²/4 = 1, y = (2/3)√(9 − x²) in the first quadrant, and x runs from 0 to 3, so the area is (2/3) times the integral of √(9 − x²) from 0 to 3 (= 3π/2). Correct option: (B)."
+      "[1 mark] From x²/36 + y²/4 = 1, y = (1/3)√(36 − x²) in the first quadrant, and x runs from 0 to 6, so the area is (1/3) times the integral of √(36 − x²) from 0 to 6 (= 3π). Correct option: (B)."
     ],
-    "finalAnswer": "(B) \\(\\frac{2}{3}\\int_{0}^{3} \\sqrt{9 - x^{2}}\\,dx\\)",
+    "finalAnswer": "(B) \\(\\frac{1}{3}\\int_{0}^{6} \\sqrt{36 - x^{2}}\\,dx\\)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3068,8 +2809,8 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
     "questionText": "Which of the following does NOT give the area of the shaded region in the figure? [Figure: axes with the circle x² + y² = 25 (centre O, radius 5) drawn and labelled; only the quarter of the disc in the first quadrant is shaded.]",
     "options": [
       "\\(\\int_{0}^{5} \\sqrt{25 - x^{2}}\\,dx\\)",
@@ -3099,18 +2840,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The area of the shaded region in the figure is given by: [Figure: axes; the graph of y = |x − 1| drawn from (−1, 2) to (2, 1), with vertex (1, 0); the region between the graph and the x-axis from x = −1 to x = 2 is shaded.]",
+    "questionText": "The area of the shaded region in the figure is given by: [Figure: axes; the graph of y = |x − 1| drawn from (−3, 4) to (4, 3), with vertex (1, 0); the region between the graph and the x-axis from x = −3 to x = 4 is shaded.]",
     "options": [
-      "\\(\\int_{-1}^{2} (x - 1)\\,dx\\)",
-      "\\(\\int_{-1}^{2} (1 - x)\\,dx\\)",
-      "\\(\\int_{-1}^{1} (x - 1)\\,dx\\) + \\(\\int_{1}^{2} (x - 1)\\,dx\\)",
-      "\\(\\int_{-1}^{1} (1 - x)\\,dx\\) + \\(\\int_{1}^{2} (x - 1)\\,dx\\)"
+      "\\(\\int_{-3}^{4} (x - 1)\\,dx\\)",
+      "\\(\\int_{-3}^{4} (1 - x)\\,dx\\)",
+      "\\(\\int_{-3}^{1} (1 - x)\\,dx\\)",
+      "\\(\\int_{-3}^{1} (1 - x)\\,dx\\) + \\(\\int_{1}^{4} (x - 1)\\,dx\\)"
     ],
-    "answer": "\\(\\int_{-1}^{1} (1 - x)\\,dx\\) + \\(\\int_{1}^{2} (x - 1)\\,dx\\)",
+    "answer": "\\(\\int_{-3}^{1} (1 - x)\\,dx\\) + \\(\\int_{1}^{4} (x - 1)\\,dx\\)",
     "solutionSteps": [
-      "[1 mark] |x − 1| = 1 − x for x ≤ 1 and x − 1 for x ≥ 1, so the area is the sum of the two integrals in (D) (= 2 + 1/2 = 5/2). Correct option: (D)."
+      "[1 mark] |x − 1| = 1 − x for x ≤ 1 and x − 1 for x ≥ 1, so the area is the sum of the two integrals in (D) (= 8 + 9/2 = 25/2). (A) gives −7/2, (B) gives 7/2 and (C) leaves out the part to the right of x = 1. Correct option: (D)."
     ],
-    "finalAnswer": "(D) \\(\\int_{-1}^{1} (1 - x)\\,dx\\) + \\(\\int_{1}^{2} (x - 1)\\,dx\\)",
+    "finalAnswer": "(D) \\(\\int_{-3}^{1} (1 - x)\\,dx\\) + \\(\\int_{1}^{4} (x - 1)\\,dx\\)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3128,18 +2869,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The area of the shaded region in the figure is given by: [Figure: first-quadrant axes; the parabola y² = 4x drawn from O to (9/4, 3) and labelled; the horizontal lines y = 1 and y = 3 drawn from the y-axis to the curve; the region between the y-axis and the curve from y = 1 to y = 3 is shaded.]",
+    "questionText": "The area of the shaded region in the figure is given by: [Figure: first-quadrant axes; the parabola y² = 2x drawn from O to (9/2, 3) and labelled; the horizontal lines y = 1 and y = 3 drawn from the y-axis to the curve; the region between the y-axis and the curve from y = 1 to y = 3 is shaded.]",
     "options": [
-      "\\(\\int_{1}^{3} 2\\sqrt{x}\\,dx\\)",
-      "\\(\\int_{0}^{3} \\frac{y^{2}}{4}\\,dy\\)",
-      "\\(\\int_{\\frac{1}{4}}^{\\frac{9}{4}} 2\\sqrt{x}\\,dx\\)",
-      "\\(\\int_{1}^{3} \\frac{y^{2}}{4}\\,dy\\)"
+      "\\(\\int_{1}^{3} \\sqrt{2x}\\,dx\\)",
+      "\\(\\int_{0}^{3} \\frac{y^{2}}{2}\\,dy\\)",
+      "\\(\\int_{\\frac{1}{2}}^{\\frac{9}{2}} \\sqrt{2x}\\,dx\\)",
+      "\\(\\int_{1}^{3} \\frac{y^{2}}{2}\\,dy\\)"
     ],
-    "answer": "\\(\\int_{1}^{3} \\frac{y^{2}}{4}\\,dy\\)",
+    "answer": "\\(\\int_{1}^{3} \\frac{y^{2}}{2}\\,dy\\)",
     "solutionSteps": [
-      "[1 mark] The shaded region lies between the y-axis and the curve x = y²/4 for 1 ≤ y ≤ 3, so the area is the y-integral in (D) (= 13/6). Correct option: (D)."
+      "[1 mark] The shaded region lies between the y-axis and the curve x = y²/2 for 1 ≤ y ≤ 3, so the area is the y-integral in (D) (= 13/3). (C) is the region under the curve between x = 1/2 and x = 9/2, a different region. Correct option: (D)."
     ],
-    "finalAnswer": "(D) \\(\\int_{1}^{3} \\frac{y^{2}}{4}\\,dy\\)",
+    "finalAnswer": "(D) \\(\\int_{1}^{3} \\frac{y^{2}}{2}\\,dy\\)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3186,14 +2927,14 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Write an integral for the area of the shaded region in the figure and evaluate it. [Figure: first-quadrant axes; the line y = 2x + 3 drawn from (0, 3) to (2, 7) and labelled; the vertical line x = 2 drawn; the region between the line and the x-axis from x = 0 to x = 2 is shaded.]",
-    "answer": "\\(\\int_{0}^{2} (2x + 3)\\,dx\\) = 10 sq. units",
+    "questionText": "Write an integral for the area of the shaded region in the figure and evaluate it. [Figure: first-quadrant axes; the line y = 3x + 1 drawn from (0, 1) to (2, 7) and labelled; the vertical line x = 2 drawn; the region between the line and the x-axis from x = 0 to x = 2 is shaded.]",
+    "answer": "\\(\\int_{0}^{2} (3x + 1)\\,dx\\) = 8 sq. units",
     "solutionSteps": [
-      "[1 mark] Area = \\(\\int_{0}^{2} (2x + 3)\\,dx\\).",
-      "[1 mark] = \\(\\Big[ x^{2} + 3x \\Big]_{0}^{2}\\) = 4 + 6 = 10 sq. units."
+      "[1 mark] Area = \\(\\int_{0}^{2} (3x + 1)\\,dx\\).",
+      "[1 mark] = \\(\\Big[ \\frac{3x^{2}}{2} + x \\Big]_{0}^{2}\\) = 6 + 2 = 8 sq. units."
     ],
-    "finalAnswer": "\\(\\int_{0}^{2} (2x + 3)\\,dx\\) = 10 sq. units",
-    "isCompetencyBased": true,
+    "finalAnswer": "\\(\\int_{0}^{2} (3x + 1)\\,dx\\) = 8 sq. units",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2025-65-2-2-7",
@@ -3234,13 +2975,13 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The shaded region in the figure is the part of the disc x² + y² ≤ 25 to the right of the line x = 3. Write its area (a) as an integral with respect to x, and (b) as an integral with respect to y. Do not evaluate. [Figure: axes with the circle x² + y² = 25 drawn and labelled; the vertical line x = 3 meeting it at (3, 4) and (3, −4); the part of the disc to the right of x = 3 is shaded.]",
-    "answer": "(a) \\(2\\int_{3}^{5} \\sqrt{25 - x^{2}}\\,dx\\) (b) \\(\\int_{-4}^{4} \\left(\\sqrt{25 - y^{2}} - 3\\right)dy\\)",
+    "questionText": "The shaded region in the figure is the part of the disc x² + y² ≤ 289 to the right of the line x = 15. Write its area (a) as an integral with respect to x, and (b) as an integral with respect to y. Do not evaluate. [Figure: axes with the circle x² + y² = 289 drawn and labelled; the vertical line x = 15 meeting it at (15, 8) and (15, −8); the part of the disc to the right of x = 15 is shaded.]",
+    "answer": "(a) \\(2\\int_{15}^{17} \\sqrt{289 - x^{2}}\\,dx\\) (b) \\(\\int_{-8}^{8} \\left(\\sqrt{289 - y^{2}} - 15\\right)dy\\)",
     "solutionSteps": [
-      "[1 mark] (a) The region is symmetric about the x-axis, so Area = \\(2\\int_{3}^{5} \\sqrt{25 - x^{2}}\\,dx\\).",
-      "[1 mark] (b) A horizontal strip runs from x = 3 to x = √(25 − y²), for −4 ≤ y ≤ 4, so Area = \\(\\int_{-4}^{4} \\left(\\sqrt{25 - y^{2}} - 3\\right)\\,dy\\)."
+      "[1 mark] (a) The region is symmetric about the x-axis, so Area = \\(2\\int_{15}^{17} \\sqrt{289 - x^{2}}\\,dx\\).",
+      "[1 mark] (b) A horizontal strip runs from x = 15 to x = √(289 − y²), for −8 ≤ y ≤ 8, so Area = \\(\\int_{-8}^{8} \\left(\\sqrt{289 - y^{2}} - 15\\right)\\,dy\\)."
     ],
-    "finalAnswer": "(a) \\(2\\int_{3}^{5} \\sqrt{25 - x^{2}}\\,dx\\) (b) \\(\\int_{-4}^{4} \\left(\\sqrt{25 - y^{2}} - 3\\right)dy\\)",
+    "finalAnswer": "(a) \\(2\\int_{15}^{17} \\sqrt{289 - x^{2}}\\,dx\\) (b) \\(\\int_{-8}^{8} \\left(\\sqrt{289 - y^{2}} - 15\\right)dy\\)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3256,15 +2997,15 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "section": "B",
     "marks": 2,
     "format": "VSA",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
-    "questionText": "The shaded region in the figure is bounded by the parabola x² = 9y, the line y = 4 and the y-axis. Asha writes its area as \\(\\int_{0}^{6} \\left(4 - \\frac{x^{2}}{9}\\right)dx\\) and Ravi writes it as \\(\\int_{0}^{4} 3\\sqrt{y}\\,dy\\). Who is correct? Justify your answer and find the area. [Figure: first-quadrant axes; the parabola x² = 9y drawn from O to (6, 4) and labelled; the line y = 4 drawn from (0, 4) to (6, 4); the region between the y-axis, the line y = 4 and the curve is shaded.]",
-    "answer": "Both are correct; 16 sq. units",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "The shaded region in the figure is bounded by the parabola x² = 4y, the line y = 9 and the y-axis. Asha writes its area as \\(\\int_{0}^{6} \\left(9 - \\frac{x^{2}}{4}\\right)dx\\) and Ravi writes it as \\(\\int_{0}^{9} 2\\sqrt{y}\\,dy\\). Who is correct? (One of them, or both of them, may be correct.) Justify your answer and find the area. [Figure: first-quadrant axes; the parabola x² = 4y drawn from O to (6, 9) and labelled; the line y = 9 drawn from (0, 9) to (6, 9); the region between the y-axis, the line y = 9 and the curve is shaded.]",
+    "answer": "Both are correct; 36 sq. units",
     "solutionSteps": [
-      "[1 mark] Both are correct. Asha uses vertical strips from the curve y = x²/9 up to y = 4, for 0 ≤ x ≤ 6; Ravi uses horizontal strips from the y-axis to the curve x = 3√y, for 0 ≤ y ≤ 4.",
-      "[1 mark] Area = \\(\\Big[ 2y^{3/2} \\Big]_{0}^{4}\\) = 16 sq. units (Asha's integral gives 24 − 8 = 16 as well)."
+      "[1 mark] Both are correct. Asha uses vertical strips from the curve y = x²/4 up to y = 9, for 0 ≤ x ≤ 6; Ravi uses horizontal strips from the y-axis to the curve x = 2√y, for 0 ≤ y ≤ 9.",
+      "[1 mark] Area = \\(\\Big[ \\frac{4}{3}y^{3/2} \\Big]_{0}^{9}\\) = 36 sq. units (Asha's integral gives 54 − 18 = 36 as well)."
     ],
-    "finalAnswer": "Both are correct; 16 sq. units",
+    "finalAnswer": "Both are correct; 36 sq. units",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3280,9 +3021,9 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): \\(\\int_{0}^{4} (x - 2)\\,dx\\) = 0.\nReason (R): The area of the region bounded by the line y = x − 2, the x-axis and the lines x = 0 and x = 4 is 0.",
+    "questionText": "Assertion (A): \\(\\int_{0}^{\\frac{3}{2}} (x^{2} - x)\\,dx\\) = 0.\nReason (R): The area of the region bounded by the curve y = x² − x, the x-axis and the lines x = 0 and x = 3/2 is 0.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -3291,7 +3032,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] Assertion (A) is true: \\(\\Big[ \\frac{x^{2}}{2} - 2x \\Big]_{0}^{4}\\) = 0 − 0 = 0. Reason (R) is false: the region is two triangles, one below the x-axis on [0, 2] and one above it on [2, 4], each of area 2, so the area is 4; the integral is 0 only because the part below the axis counts as negative. Correct option: (C)."
+      "[1 mark] Assertion (A) is true: \\(\\Big[ \\frac{x^{3}}{3} - \\frac{x^{2}}{2} \\Big]_{0}^{\\frac{3}{2}}\\) = 9/8 − 9/8 = 0. Reason (R) is false: y = x(x − 1) is below the x-axis on [0, 1] and above it on [1, 3/2], each part having area 1/6, so the area is 1/3; the integral is 0 only because the part below the axis counts as negative. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
@@ -3311,7 +3052,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area of the region bounded by the line y = 3 − x, the x-axis and the lines x = 0 and x = 3 is 9/2 sq. units.\nReason (R): If f is continuous and f(x) ≥ 0 on [a, b], then the area of the region bounded by y = f(x), the x-axis and the lines x = a and x = b is \\(\\int_{a}^{b} f(x)\\,dx\\).",
+    "questionText": "Assertion (A): The area of the region bounded by the line y = 7 − x/2, the x-axis and the lines x = 0 and x = 4 is 24 sq. units.\nReason (R): If f is continuous and f(x) ≥ 0 on [a, b], then the area of the region bounded by y = f(x), the x-axis and the lines x = a and x = b is \\(\\int_{a}^{b} f(x)\\,dx\\).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -3320,7 +3061,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] 3 − x ≥ 0 on [0, 3], so by Reason (R) the area is \\(\\int_{0}^{3} (3 - x)\\,dx\\) = 9 − 9/2 = 9/2. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] 7 − x/2 ≥ 5 > 0 on [0, 4], so by Reason (R) the area is \\(\\int_{0}^{4} \\left(7 - \\frac{x}{2}\\right)\\,dx\\) = 28 − 4 = 24. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -3340,7 +3081,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area of the region bounded by the line y = x − 4, the x-axis and the lines x = 1 and x = 4 is −9/2 sq. units.\nReason (R): \\(\\int_{1}^{4} (x - 4)\\,dx\\) = −9/2.",
+    "questionText": "Assertion (A): The area of the region bounded by the curve y = (x − 3)², the x-axis and the lines x = 3 and x = 5 is equal to the area of the region bounded by the curve y = x², the x-axis and the lines x = 3 and x = 5.\nReason (R): Shifting a region parallel to the x-axis does not change its area.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -3349,7 +3090,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Reason (R) is true: \\(\\Big[ \\frac{x^{2}}{2} - 4x \\Big]_{1}^{4}\\) = −8 − (−7/2) = −9/2. Assertion (A) is false: an area is never negative; the region lies below the x-axis, so its area is 9/2 sq. units. Correct option: (D)."
+      "[1 mark] Reason (R) is true. Assertion (A) is false: the graph of y = (x − 3)² on [3, 5] is the graph of y = x² on [0, 2] shifted 3 units to the right, so its area is \\(\\int_{0}^{2} x^{2}\\,dx\\) = 8/3, while the second area is \\(\\int_{3}^{5} x^{2}\\,dx\\) = 98/3. The shift changes the curve's interval as well. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
@@ -3369,7 +3110,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area of the region enclosed by the parabola y² = 5x and the line x = 5 is \\(2\\int_{0}^{5} \\sqrt{5x}\\,dx\\).\nReason (R): The parabola y² = 5x is symmetric about the x-axis.",
+    "questionText": "Assertion (A): The area of the region enclosed by the parabola y² = 5x and the line x = 3 is \\(2\\int_{0}^{3} \\sqrt{5x}\\,dx\\).\nReason (R): The parabola y² = 5x is symmetric about the x-axis.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -3378,7 +3119,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Replacing y by −y leaves y² = 5x unchanged, so the region is symmetric about the x-axis and its area is twice the area of the part above the axis, where y = √(5x). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] Replacing y by −y leaves y² = 5x unchanged, so the region is symmetric about the x-axis and its area is twice the area of the part above the axis, where y = √(5x) (the area is 4√15). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -3398,7 +3139,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area of the region in the first quadrant bounded by the parabola x² = 8y, the y-axis and the line y = 8 is 128/3 sq. units.\nReason (R): The focus of the parabola x² = 8y is the point (0, 2).",
+    "questionText": "Assertion (A): The area of the region in the first quadrant bounded by the parabola x² = 8y, the y-axis and the line y = 50 is 2000/3 sq. units.\nReason (R): The point (20, 50) lies on the parabola x² = 8y.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -3407,7 +3148,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Assertion (A) is true: Area = \\(\\int_{0}^{8} 2\\sqrt{2}\\sqrt{y}\\,dy\\) = 2√2 × (2/3)(16√2) = 128/3. Reason (R) is true (x² = 4ay with a = 2), but the position of the focus plays no part in finding this area, so Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] Assertion (A) is true: Area = \\(\\int_{0}^{50} 2\\sqrt{2}\\sqrt{y}\\,dy\\) = 2√2 × (2/3)(250√2) = 2000/3. Reason (R) is true (400 = 8 × 50), but it only locates the corner of the region; it does not give the value of the area, so Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -3454,20 +3195,20 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): For every c > 0, the area of the region bounded by the line y = x − c, the x-axis and the lines x = 0 and x = 2c is 0.\nReason (R): For every c > 0, \\(\\int_{0}^{2c} (x - c)\\,dx\\) = 0.",
+    "questionText": "Assertion (A): The area enclosed by the ellipse x²/16 + y²/4 = 1 is half the area enclosed by the circle x² + y² = 16.\nReason (R): For every x in [−4, 4], the ordinate of the ellipse is half the ordinate of the circle.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Reason (R) is true: \\(\\Big[ \\frac{x^{2}}{2} - cx \\Big]_{0}^{2c}\\) = 2c² − 2c² = 0. Assertion (A) is false: the region is two triangles, each of area c²/2, one below the x-axis on [0, c] and one above it on [c, 2c], so the area is c², which is never 0 for c > 0. Correct option: (D)."
+      "[1 mark] From the equations, the ellipse has y = ±(1/2)√(16 − x²) and the circle has y = ±√(16 − x²), so every vertical strip of the ellipse is half the strip of the circle, and the areas are 8π and 16π. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3483,20 +3224,20 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area enclosed by the ellipse x²/16 + y²/9 = 1 is equal to the area enclosed by the ellipse x²/9 + y²/16 = 1.\nReason (R): Interchanging x and y reflects a region in the line y = x, and a reflection does not change area.",
+    "questionText": "Assertion (A): The area enclosed by the ellipse x²/49 + y²/9 = 1 is equal to the area enclosed by the ellipse x²/9 + y²/36 = 1.\nReason (R): Interchanging x and y reflects a region in the line y = x, and a reflection does not change area.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Interchanging x and y turns x²/16 + y²/9 = 1 into x²/9 + y²/16 = 1, so the second region is the reflection of the first in y = x and has the same area (both are 12π). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] Reason (R) is true. Assertion (A) is false: interchanging x and y in x²/49 + y²/9 = 1 gives x²/9 + y²/49 = 1, not the second ellipse. The areas are 7 × 3 × π = 21π and 3 × 6 × π = 18π. Correct option: (D)."
     ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3514,7 +3255,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area of the region bounded by the curve y = |x|, the x-axis and the lines x = −2 and x = 2 is 4 sq. units.\nReason (R): The function f(x) = |x| is not differentiable at x = 0.",
+    "questionText": "Assertion (A): The area of the region bounded by the curve y = |x|, the x-axis and the lines x = −1 and x = 1 is 1 sq. unit.\nReason (R): The function f(x) = |x| is not differentiable at x = 0.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -3523,7 +3264,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Assertion (A) is true: Area = \\(2\\int_{0}^{2} x\\,dx\\) = 4 (two triangles of area 2). Reason (R) is true, but differentiability has nothing to do with the area, so Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] Assertion (A) is true: Area = \\(2\\int_{0}^{1} x\\,dx\\) = 1 (two triangles of area 1/2). Reason (R) is true, but differentiability has nothing to do with the area, so Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -3591,15 +3332,15 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A glass panel in a building has the shape of the region in the first quadrant bounded by the curve x² = 9y, the y-axis and the line y = 4, with x and y in metres. A horizontal bar along the line y = c divides the panel into two parts of equal area. Using integration, find c.",
-    "answer": "c = 2∛2 m",
+    "questionText": "Water flows into an empty tank at the rate r(t) = 3√t litres per minute, where t is the time in minutes. The tank holds 128 litres. The volume of water that flows in from t = 0 to t = T is the area under the graph of r(t) from 0 to T. Draw a rough sketch of the rate graph and, using integration, find how long the tank takes to fill.",
+    "answer": "16 minutes",
     "solutionSteps": [
-      "[0.5 mark] Diagram: the curve x² = 9y from O to (6, 4); the line y = 4; the region between the y-axis and the curve up to y = 4 is shaded, with the bar y = c drawn across it.",
-      "[1 mark] With horizontal strips x = 3√y, the whole panel has area \\(\\int_{0}^{4} 3\\sqrt{y}\\,dy\\) = \\(\\Big[ 2y^{3/2} \\Big]_{0}^{4}\\) = 16 m².",
-      "[1 mark] The part below the bar has area \\(\\int_{0}^{c} 3\\sqrt{y}\\,dy\\) = \\(2c^1.5\\), and \\(2c^1.5\\) = 8 gives \\(c^1.5\\) = 4.",
-      "[0.5 mark] c = \\(4^{2/3}\\) = 2∛2 m (about 2.52 m)."
+      "[1 mark] Diagram: axes t (in minutes) and r (in litres per minute); the curve r = 3√t rising from O; the region under it from t = 0 to t = T is shaded.",
+      "[1 mark] Volume in the first T minutes = \\(\\int_{0}^{T} 3\\sqrt{t}\\,dt\\) = \\(\\Big[ 2t^{3/2} \\Big]_{0}^{T}\\) = \\(2T^{3/2}\\).",
+      "[0.5 mark] The tank is full when \\(2T^{3/2}\\) = 128, so \\(T^{3/2}\\) = 64.",
+      "[0.5 mark] T = 16 minutes."
     ],
-    "finalAnswer": "c = 2∛2 m",
+    "finalAnswer": "16 minutes",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3617,14 +3358,14 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The area of the region in the first quadrant bounded by the ellipse x²/16 + y²/b² = 1 (b > 0), the x-axis and the lines x = 0 and x = 2 is 3√3/2 + π sq. units. Using integration, find b.",
-    "answer": "b = 3",
+    "questionText": "The area of the region in the first quadrant bounded by the ellipse x²/16 + y²/b² = 1 (b > 0), the x-axis and the lines x = 2 and x = 2√3 is 2π sq. units. Using integration, find b.",
+    "answer": "b = 6",
     "solutionSteps": [
-      "[1 mark] In the first quadrant y = (b/4)√(16 − x²), so Area = \\(\\frac{b}{4}\\int_{0}^{2} \\sqrt{16 - x^{2}}\\,dx\\).",
-      "[1 mark] = \\(\\frac{b}{4}\\Big[ \\frac{x}{2}\\sqrt{16 - x^{2}} + 8\\sin^{-1}\\frac{x}{4} \\Big]_{0}^{2}\\) = (b/4)(2√3 + 4π/3) = b(√3/2 + π/3).",
-      "[1 mark] b(√3/2 + π/3) = 3√3/2 + π = 3(√3/2 + π/3), so b = 3."
+      "[1 mark] In the first quadrant y = (b/4)√(16 − x²), so Area = \\(\\frac{b}{4}\\int_{2}^{2\\sqrt{3}} \\sqrt{16 - x^{2}}\\,dx\\).",
+      "[1 mark] = \\(\\frac{b}{4}\\Big[ \\frac{x}{2}\\sqrt{16 - x^{2}} + 8\\sin^{-1}\\frac{x}{4} \\Big]_{2}^{2\\sqrt{3}}\\) = (b/4)[(2√3 + 8π/3) − (2√3 + 4π/3)] = (b/4)(4π/3) = bπ/3.",
+      "[1 mark] bπ/3 = 2π gives b = 6."
     ],
-    "finalAnswer": "b = 3",
+    "finalAnswer": "b = 6",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3642,15 +3383,16 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The line x = k divides the region enclosed by the parabola y² = 4x and the line x = 9 into two parts of equal area. Draw a rough sketch and, using integration, find k.",
-    "answer": "k = 9/∛4",
+    "questionText": "Find the value of k (k > 0) for which the area of the region in the first quadrant bounded by the parabola y² = 5x, the x-axis and the line x = k is equal to the area of the triangle formed by the line y = 2x, the x-axis and the line x = k. Draw a rough sketch and use integration.",
+    "answer": "k = 20/9",
     "solutionSteps": [
-      "[0.5 mark] Diagram: the parabola y² = 4x and the line x = 9 meeting it at (9, ±6); the region inside the parabola up to x = 9 is shaded, with the line x = k drawn across it.",
-      "[1 mark] The whole region has area \\(2\\int_{0}^{9} 2\\sqrt{x}\\,dx\\) = (8/3)(27) = 72.",
-      "[1 mark] The part to the left of x = k has area \\(2\\int_{0}^{k} 2\\sqrt{x}\\,dx\\) = (8/3)\\(k^{3/2}\\), and (8/3)\\(k^{3/2}\\) = 36 gives \\(k^{3/2}\\) = 27/2.",
-      "[0.5 mark] k = \\((27/2)^{2/3}\\) = 9/∛4 (about 5.67)."
+      "[0.5 mark] Diagram: the upper branch y = √(5x) and the line y = 2x meeting at (5/4, 5/2), with the line x = k drawn to the right of x = 5/4; the two regions (under the curve and under the line, each from x = 0 to x = k) are marked.",
+      "[1 mark] Area under the parabola = \\(\\int_{0}^{k} \\sqrt{5}\\sqrt{x}\\,dx\\) = (2√5/3)\\(k^{3/2}\\).",
+      "[0.5 mark] Area of the triangle = \\(\\int_{0}^{k} 2x\\,dx\\) = k².",
+      "[0.5 mark] (2√5/3)\\(k^{3/2}\\) = k² gives √k = 2√5/3.",
+      "[0.5 mark] k = 20/9."
     ],
-    "finalAnswer": "k = 9/∛4",
+    "finalAnswer": "k = 20/9",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3675,7 +3417,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
       "[1 mark] 8k/3 = 4 gives k = 3/2."
     ],
     "finalAnswer": "k = 3/2",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2022-65-2-1-13b",
@@ -3728,7 +3470,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
       "[0.5 mark] Area = 8π − 12√3 m² (about 4.35 m²)."
     ],
     "finalAnswer": "(i) y = (3/4)√(64 − x²) (ii) (4√3, 3) and (4√3, −3) (iii)(a) 8π − 12√3 m²",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-2-1-37a",
@@ -3756,7 +3498,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
       "[0.5 mark] Area = (3/4)(8√3 + 32π/3) = 6√3 + 8π m² (about 35.53 m²)."
     ],
     "finalAnswer": "(i) y = (3/4)√(64 − x²) (ii) (4√3, 3) and (4√3, −3) (iii)(b) 6√3 + 8π m²",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-2-1-37b",
@@ -3773,18 +3515,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Case-Based",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A school playground is a triangle OAB. Taking the corner O as the origin and distances in metres, the corners are O(0, 0), A(10, 0) and B(4, 6); the side OA runs along a straight boundary wall. [Figure: axes with the triangle OAB drawn, O at the origin, A(10, 0) on the x-axis and B(4, 6) above it; the sides OB and AB drawn and labelled; the horizontal dotted line y = 3 drawn across the triangle, with the part of the triangle above it labelled \"sandpit\".] Based on the above information, answer the following questions: (i) Find the equation of the side OB. (ii) Find the equation of the side AB. (iii)(a) Using integration, find the area of the playground.",
-    "answer": "(i) y = 3x/2 (ii) y = 10 − x (iii)(a) 30 m²",
+    "questionText": "A school playground is a triangle OAB. Taking the corner O as the origin and distances in metres, the corners are O(0, 0), A(12, 0) and B(4, 6); the side OA runs along a straight boundary wall. [Figure: axes with the triangle OAB drawn, O at the origin, A(12, 0) on the x-axis and B(4, 6) above it; the sides OB and AB drawn and labelled; the horizontal dotted line y = 3 drawn across the triangle, with the part of the triangle above it labelled \"sandpit\".] Based on the above information, answer the following questions: (i) Find the equation of the side OB. (ii) Find the equation of the side AB. (iii)(a) Using integration, find the area of the playground.",
+    "answer": "(i) y = 3x/2 (ii) 3x + 4y = 36 (iii)(a) 36 m²",
     "solutionSteps": [
       "[1 mark] (i) OB passes through (0, 0) and (4, 6), so its slope is 3/2 and its equation is y = 3x/2.",
-      "[1 mark] (ii) AB passes through (10, 0) and (4, 6), so its slope is −1 and its equation is y = 10 − x.",
-      "[0.5 mark] (iii)(a) For 0 ≤ x ≤ 4 the upper side is OB and for 4 ≤ x ≤ 10 it is AB, so Area = \\(\\int_{0}^{4} \\frac{3x}{2}\\,dx\\) + \\(\\int_{4}^{10} (10 - x)\\,dx\\).",
+      "[1 mark] (ii) AB passes through (12, 0) and (4, 6), so its slope is −3/4 and its equation is y = 9 − 3x/4, that is 3x + 4y = 36.",
+      "[0.5 mark] (iii)(a) For 0 ≤ x ≤ 4 the upper side is OB and for 4 ≤ x ≤ 12 it is AB, so Area = \\(\\int_{0}^{4} \\frac{3x}{2}\\,dx\\) + \\(\\int_{4}^{12} \\left(9 - \\frac{3x}{4}\\right)\\,dx\\).",
       "[0.5 mark] \\(\\int_{0}^{4} \\frac{3x}{2}\\,dx\\) = \\(\\Big[ \\frac{3x^{2}}{4} \\Big]_{0}^{4}\\) = 12.",
-      "[0.5 mark] \\(\\int_{4}^{10} (10 - x)\\,dx\\) = \\(\\Big[ 10x - \\frac{x^{2}}{2} \\Big]_{4}^{10}\\) = 50 − 32 = 18.",
-      "[0.5 mark] Area of the playground = 12 + 18 = 30 m²."
+      "[0.5 mark] \\(\\int_{4}^{12} \\left(9 - \\frac{3x}{4}\\right)\\,dx\\) = \\(\\Big[ 9x - \\frac{3x^{2}}{8} \\Big]_{4}^{12}\\) = 54 − 30 = 24.",
+      "[0.5 mark] Area of the playground = 12 + 24 = 36 m²."
     ],
-    "finalAnswer": "(i) y = 3x/2 (ii) y = 10 − x (iii)(a) 30 m²",
-    "isCompetencyBased": true,
+    "finalAnswer": "(i) y = 3x/2 (ii) 3x + 4y = 36 (iii)(a) 36 m²",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-3-1-38a",
@@ -3799,20 +3541,20 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
-    "bloomSkill": "Analysing",
-    "questionText": "A school playground is a triangle OAB. Taking the corner O as the origin and distances in metres, the corners are O(0, 0), A(10, 0) and B(4, 6); the side OA runs along a straight boundary wall. [Figure: axes with the triangle OAB drawn, O at the origin, A(10, 0) on the x-axis and B(4, 6) above it; the sides OB and AB drawn and labelled; the horizontal dotted line y = 3 drawn across the triangle, with the part of the triangle above it labelled \"sandpit\".] Based on the above information, answer the following questions: (i) Find the equation of the side OB. (ii) Find the equation of the side AB. (iii)(b) The sandpit is the part of the playground above the line y = 3. Using integration, find the area of the sandpit.",
-    "answer": "(i) y = 3x/2 (ii) y = 10 − x (iii)(b) 15/2 m²",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A school playground is a triangle OAB. Taking the corner O as the origin and distances in metres, the corners are O(0, 0), A(12, 0) and B(4, 6); the side OA runs along a straight boundary wall. [Figure: axes with the triangle OAB drawn, O at the origin, A(12, 0) on the x-axis and B(4, 6) above it; the sides OB and AB drawn and labelled; the horizontal dotted line y = 3 drawn across the triangle, with the part of the triangle above it labelled \"sandpit\".] Based on the above information, answer the following questions: (i) Find the equation of the side OB. (ii) Find the equation of the side AB. (iii)(b) The sandpit is the part of the playground above the line y = 3. Using integration, find the area of the sandpit.",
+    "answer": "(i) y = 3x/2 (ii) 3x + 4y = 36 (iii)(b) 9 m²",
     "solutionSteps": [
       "[1 mark] (i) OB passes through (0, 0) and (4, 6), so its slope is 3/2 and its equation is y = 3x/2.",
-      "[1 mark] (ii) AB passes through (10, 0) and (4, 6), so its slope is −1 and its equation is y = 10 − x.",
-      "[0.5 mark] (iii)(b) Use horizontal strips: on OB, x = 2y/3, and on AB, x = 10 − y, so a strip at height y runs from x = 2y/3 to x = 10 − y.",
-      "[0.5 mark] Area = \\(\\int_{3}^{6} \\left(10 - y - \\frac{2y}{3}\\right)\\,dy\\) = \\(\\int_{3}^{6} \\left(10 - \\frac{5y}{3}\\right)\\,dy\\).",
-      "[0.5 mark] = \\(\\Big[ 10y - \\frac{5y^{2}}{6} \\Big]_{3}^{6}\\) = (60 − 30) − (30 − 15/2).",
-      "[0.5 mark] Area of the sandpit = 30 − 45/2 = 15/2 m²."
+      "[1 mark] (ii) AB passes through (12, 0) and (4, 6), so its slope is −3/4 and its equation is y = 9 − 3x/4, that is 3x + 4y = 36.",
+      "[0.5 mark] (iii)(b) Use horizontal strips: on OB, x = 2y/3, and on AB, x = 12 − 4y/3, so a strip at height y runs from x = 2y/3 to x = 12 − 4y/3.",
+      "[0.5 mark] Area = \\(\\int_{3}^{6} \\left(12 - \\frac{4y}{3} - \\frac{2y}{3}\\right)\\,dy\\) = \\(\\int_{3}^{6} (12 - 2y)\\,dy\\).",
+      "[0.5 mark] = \\(\\Big[ 12y - y^{2} \\Big]_{3}^{6}\\) = (72 − 36) − (36 − 9).",
+      "[0.5 mark] Area of the sandpit = 36 − 27 = 9 m²."
     ],
-    "finalAnswer": "(i) y = 3x/2 (ii) y = 10 − x (iii)(b) 15/2 m²",
-    "isCompetencyBased": true,
+    "finalAnswer": "(i) y = 3x/2 (ii) 3x + 4y = 36 (iii)(b) 9 m²",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-65-3-1-38b",
@@ -3829,16 +3571,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Case-Based",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The cross-section of a car headlight reflector is the parabola y² = 9x, where x and y are in centimetres and the vertex of the reflector is at the origin. The flat glass cover is fitted along the line x = 4. [Figure: axes with the parabola y² = 9x opening to the right from O, drawn and labelled \"reflector\"; the vertical line x = 4 drawn and labelled \"glass\", meeting the parabola above and below the x-axis; the region inside the parabola up to the glass is shaded; the dotted horizontal line y = 6 drawn from the y-axis to the parabola.] Based on the above information, answer the following questions: (i) Find the points where the glass meets the reflector. (ii) Write an integral that gives the area of the cross-section enclosed by the reflector and the glass. (iii)(a) Using integration, find the area of this cross-section.",
-    "answer": "(i) (4, 6) and (4, −6) (ii) \\(\\int_{0}^{4} 6\\sqrt{x}\\,dx\\) (iii)(a) 32 cm²",
+    "questionText": "The cross-section of a car headlight reflector is the parabola y² = 9x, where x and y are in centimetres and the vertex of the reflector is at the origin. The flat glass cover is fitted along the line x = 4. [Figure: axes with the parabola y² = 9x opening to the right from O, drawn and labelled \"reflector\"; the vertical line x = 4 drawn and labelled \"glass\", meeting the parabola above and below the x-axis; the region inside the parabola up to the glass is shaded; the dotted horizontal line y = 6 drawn from the y-axis to the parabola.] Based on the above information, answer the following questions: (i) Find the points where the glass meets the reflector. (ii) Find the width of the glass cover. (iii)(a) Using integration, find the area of the cross-section enclosed by the reflector and the glass.",
+    "answer": "(i) (4, 6) and (4, −6) (ii) 12 cm (iii)(a) 32 cm²",
     "solutionSteps": [
       "[1 mark] (i) At x = 4, y² = 36, so y = ±6. The glass meets the reflector at (4, 6) and (4, −6).",
-      "[1 mark] (ii) The region is symmetric about the x-axis and its upper boundary is y = 3√x, so Area = \\(\\int_{0}^{4} 2 \\cdot 3\\sqrt{x}\\,dx\\) = \\(\\int_{0}^{4} 6\\sqrt{x}\\,dx\\).",
-      "[1 mark] (iii)(a) Area = \\(\\int_{0}^{4} 6\\sqrt{x}\\,dx\\) = \\(6\\Big[ \\frac{2}{3}x^{3/2} \\Big]_{0}^{4}\\) = 4(8 − 0).",
-      "[1 mark] Area of the cross-section = 32 cm²."
+      "[1 mark] (ii) The glass runs from (4, −6) to (4, 6), so its width is 12 cm.",
+      "[0.5 mark] (iii)(a) The region is symmetric about the x-axis and its upper boundary is y = 3√x, so Area = \\(2\\int_{0}^{4} 3\\sqrt{x}\\,dx\\).",
+      "[0.5 mark] = \\(2\\Big[ 2x^{3/2} \\Big]_{0}^{4}\\).",
+      "[0.5 mark] = 2 × 16.",
+      "[0.5 mark] Area of the cross-section = 32 cm²."
     ],
-    "finalAnswer": "(i) (4, 6) and (4, −6) (ii) \\(\\int_{0}^{4} 6\\sqrt{x}\\,dx\\) (iii)(a) 32 cm²",
-    "isCompetencyBased": true,
+    "finalAnswer": "(i) (4, 6) and (4, −6) (ii) 12 cm (iii)(a) 32 cm²",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2024-25-18",
@@ -3855,18 +3599,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The cross-section of a car headlight reflector is the parabola y² = 9x, where x and y are in centimetres and the vertex of the reflector is at the origin. The flat glass cover is fitted along the line x = 4. [Figure: axes with the parabola y² = 9x opening to the right from O, drawn and labelled \"reflector\"; the vertical line x = 4 drawn and labelled \"glass\", meeting the parabola above and below the x-axis; the region inside the parabola up to the glass is shaded; the dotted horizontal line y = 6 drawn from the y-axis to the parabola.] Based on the above information, answer the following questions: (i) Find the points where the glass meets the reflector. (ii) Write an integral that gives the area of the cross-section enclosed by the reflector and the glass. (iii)(b) The plastic housing fills the region in the first quadrant between the y-axis, the reflector and the line y = 6. Using integration, find the area of this region.",
-    "answer": "(i) (4, 6) and (4, −6) (ii) \\(\\int_{0}^{4} 6\\sqrt{x}\\,dx\\) (iii)(b) 8 cm²",
+    "questionText": "The cross-section of a car headlight reflector is the parabola y² = 9x, where x and y are in centimetres and the vertex of the reflector is at the origin. The flat glass cover is fitted along the line x = 4. [Figure: axes with the parabola y² = 9x opening to the right from O, drawn and labelled \"reflector\"; the vertical line x = 4 drawn and labelled \"glass\", meeting the parabola above and below the x-axis; the region inside the parabola up to the glass is shaded; the dotted horizontal line y = 6 drawn from the y-axis to the parabola.] Based on the above information, answer the following questions: (i) Find the points where the glass meets the reflector. (ii) Find the width of the glass cover. (iii)(b) The plastic housing fills the region in the first quadrant between the y-axis, the reflector and the line y = 6. Using integration, find the area of this region.",
+    "answer": "(i) (4, 6) and (4, −6) (ii) 12 cm (iii)(b) 8 cm²",
     "solutionSteps": [
       "[1 mark] (i) At x = 4, y² = 36, so y = ±6. The glass meets the reflector at (4, 6) and (4, −6).",
-      "[1 mark] (ii) The region is symmetric about the x-axis and its upper boundary is y = 3√x, so Area = \\(\\int_{0}^{4} 2 \\cdot 3\\sqrt{x}\\,dx\\) = \\(\\int_{0}^{4} 6\\sqrt{x}\\,dx\\).",
+      "[1 mark] (ii) The glass runs from (4, −6) to (4, 6), so its width is 12 cm.",
       "[0.5 mark] (iii)(b) The region lies between the y-axis and the curve, so use horizontal strips with x = y²/9.",
       "[0.5 mark] Area = \\(\\int_{0}^{6} \\frac{y^{2}}{9}\\,dy\\).",
       "[0.5 mark] = \\(\\Big[ \\frac{y^{3}}{27} \\Big]_{0}^{6}\\) = 216/27.",
       "[0.5 mark] Area of the region = 8 cm²."
     ],
-    "finalAnswer": "(i) (4, 6) and (4, −6) (ii) \\(\\int_{0}^{4} 6\\sqrt{x}\\,dx\\) (iii)(b) 8 cm²",
-    "isCompetencyBased": true,
+    "finalAnswer": "(i) (4, 6) and (4, −6) (ii) 12 cm (iii)(b) 8 cm²",
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2024-25-18",
@@ -3894,7 +3638,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
       "[0.5 mark] Area = 12 + 25 sin⁻¹(3/5) m² (about 28.09 m²)."
     ],
     "finalAnswer": "(i) 4 m (ii) \\(\\int_{-5}^{5} \\sqrt{25 - x^{2}}\\,dx\\) (iii)(a) 12 + 25 sin⁻¹(3/5) m²",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-38a",
@@ -3922,7 +3666,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
       "[0.5 mark] Area = 25π/4 − 6 − (25/2) sin⁻¹(4/5) m² (about 2.04 m²)."
     ],
     "finalAnswer": "(i) 4 m (ii) \\(\\int_{-5}^{5} \\sqrt{25 - x^{2}}\\,dx\\) (iii)(b) 25π/4 − 6 − (25/2) sin⁻¹(4/5) m²",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-38b",
@@ -3939,7 +3683,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area of the region bounded by y = x², the x-axis and the lines x = −2 and x = 2 is \\(2\\int_{0}^{2} x^{2}\\,dx\\).\nReason (R): y = x² is an even function, so its graph is symmetric about the y-axis.",
+    "questionText": "Assertion (A): The area of the region bounded by y = x², the x-axis and the lines x = −3 and x = 3 is \\(2\\int_{0}^{3} x^{2}\\,dx\\).\nReason (R): y = x² is an even function, so its graph is symmetric about the y-axis.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -3948,7 +3692,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Because the graph is symmetric about the y-axis, the parts on [−2, 0] and [0, 2] have equal areas, so the area is twice the integral from 0 to 2 (= 16/3). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] Because the graph is symmetric about the y-axis, the parts on [−3, 0] and [0, 3] have equal areas, so the area is twice the integral from 0 to 3 (= 18). Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -3968,7 +3712,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): \\(\\int_{-1}^{1} x|x|\\,dx\\) = 0.\nReason (R): The area of the region bounded by the curve y = x|x|, the x-axis and the lines x = −1 and x = 1 is 0.",
+    "questionText": "Assertion (A): \\(\\int_{-3}^{3} x|x|\\,dx\\) = 0.\nReason (R): The area of the region bounded by the curve y = x|x|, the x-axis and the lines x = −3 and x = 3 is 0.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -3977,7 +3721,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] Assertion (A) is true: x|x| is an odd function, so its integral over [−1, 1] is 0. Reason (R) is false: the curve is below the x-axis on [−1, 0] and above it on [0, 1], each part having area 1/3, so the area is 2/3. Correct option: (C)."
+      "[1 mark] Assertion (A) is true: x|x| is an odd function, so its integral over [−3, 3] is 0. Reason (R) is false: the curve is below the x-axis on [−3, 0] and above it on [0, 3], each part having area 9, so the area is 18. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
@@ -3995,20 +3739,20 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area of the region bounded by the curve y = −x², the x-axis and the lines x = 0 and x = 3 is −9 sq. units.\nReason (R): \\(\\int_{0}^{3} (-x^{2})\\,dx\\) = −9.",
+    "questionText": "Assertion (A): The area of the region in the first quadrant bounded by the parabola y² = 9x, the x-axis and the line x = 25 is \\(\\int_{0}^{15} \\left(25 - \\frac{y^{2}}{9}\\right)\\,dy\\).\nReason (R): The area of this region is also equal to \\(\\int_{0}^{15} \\frac{y^{2}}{9}\\,dy\\).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] Reason (R) is true: \\(\\Big[ -\\frac{x^{3}}{3} \\Big]_{0}^{3}\\) = −9. Assertion (A) is false: the curve lies below the x-axis, so the area is 9 sq. units; an area is never negative. Correct option: (D)."
+      "[1 mark] Assertion (A) is true: a horizontal strip runs from the curve x = y²/9 to the line x = 25, for 0 ≤ y ≤ 15, and the integral is 375 − 125 = 250, which equals \\(\\int_{0}^{25} 3\\sqrt{x}\\,dx\\) = 250. Reason (R) is false: that integral is 125; it is the area between the curve and the y-axis. Correct option: (C)."
     ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4026,18 +3770,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area of the region in the first quadrant bounded by the parabola y² = 4x, the y-axis and the line y = 2 is 2/3 sq. units.\nReason (R): If g is continuous and g(y) ≥ 0 on [c, d], the area of the region bounded by x = g(y), the y-axis and the lines y = c and y = d is \\(\\int_{c}^{d} g(y)\\,dy\\).",
+    "questionText": "Assertion (A): The area of the region bounded by the parabola y² = 6x, the y-axis and the lines y = 1 and y = 4 is 21/2 sq. units.\nReason (R): If g is continuous and g(y) ≥ 0 on [c, d], the area of the region bounded by x = g(y), the y-axis and the lines y = c and y = d is \\(\\int_{c}^{d} g(y)\\,dy\\).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Here x = y²/4 ≥ 0 on [0, 2], so by Reason (R) the area is \\(\\int_{0}^{2} \\frac{y^{2}}{4}\\,dy\\) = 8/12 = 2/3. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] Reason (R) is true. Assertion (A) is false: here x = y²/6 ≥ 0, so by Reason (R) the area is \\(\\int_{1}^{4} \\frac{y^{2}}{6}\\,dy\\) = (64 − 1)/18 = 7/2, not 21/2. Correct option: (D)."
     ],
-    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4084,7 +3828,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area enclosed by the circle x² + y² = 49 is 49π sq. units.\nReason (R): The circle x² + y² = 49 meets the x-axis at the points (7, 0) and (−7, 0).",
+    "questionText": "Assertion (A): The area enclosed by the circle x² + y² = 49 is 49π sq. units.\nReason (R): The circumference of the circle x² + y² = 49 is 14π units.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -4093,7 +3837,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Assertion (A) is true: Area = \\(4\\int_{0}^{7} \\sqrt{49 - x^{2}}\\,dx\\) = 4 × 49π/4 = 49π. Reason (R) is true, but knowing where the circle meets the x-axis does not by itself give the area, so Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] Assertion (A) is true: Area = \\(4\\int_{0}^{7} \\sqrt{49 - x^{2}}\\,dx\\) = 4 × 49π/4 = 49π. Reason (R) is true (2π × 7), but the length of the boundary does not give the area enclosed, so Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -4111,20 +3855,20 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area of the region in the first quadrant bounded by the parabola x² = 4y, the x-axis and the line x = 2 is equal to the area of the region in the first quadrant bounded by the same parabola, the y-axis and the line y = 1.\nReason (R): Both regions lie inside the square 0 ≤ x ≤ 2, 0 ≤ y ≤ 1.",
+    "questionText": "Assertion (A): The area of the region in the first quadrant bounded by the parabola x² = 2y, the y-axis and the line y = 6 is twice the area of the region bounded by the same parabola, the x-axis and the line x = 2√3.\nReason (R): The two regions together fill the rectangle 0 ≤ x ≤ 2√3, 0 ≤ y ≤ 6.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Reason (R) is true: the parabola passes through (2, 1), and the two regions together fill that square. Assertion (A) is false: the first area is \\(\\int_{0}^{2} \\frac{x^{2}}{4}\\,dx\\) = 2/3 and the second is \\(\\int_{0}^{1} 2\\sqrt{y}\\,dy\\) = 4/3 (they add up to the square's area 2). Correct option: (D)."
+      "[1 mark] Assertion (A) is true: \\(\\int_{0}^{6} \\sqrt{2y}\\,dy\\) = 8√3 and \\(\\int_{0}^{2\\sqrt{3}} \\frac{x^{2}}{2}\\,dx\\) = 4√3. Reason (R) is true (8√3 + 4√3 = 12√3, the rectangle's area), but it gives only the total of the two areas, not their ratio, so Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4142,7 +3886,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area of the triangle bounded by the lines y = x, y = 4 − x and the x-axis is 4 sq. units.\nReason (R): This area is equal to \\(\\int_{0}^{2} x\\,dx\\) + \\(\\int_{2}^{4} (4 - x)\\,dx\\).",
+    "questionText": "Assertion (A): The area of the triangle bounded by the lines y = 4x, y = 10 − x and the x-axis is 40 sq. units.\nReason (R): This area is equal to \\(\\int_{0}^{2} 4x\\,dx\\) + \\(\\int_{2}^{10} (10 - x)\\,dx\\).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -4151,7 +3895,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] The lines meet at (2, 2) and meet the x-axis at (0, 0) and (4, 0); the upper boundary is y = x on [0, 2] and y = 4 − x on [2, 4], so the area is 2 + 2 = 4. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] The lines meet at (2, 8) and meet the x-axis at (0, 0) and (10, 0); the upper boundary is y = 4x on [0, 2] and y = 10 − x on [2, 10], so the area is 8 + 32 = 40. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -4171,18 +3915,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): \\(\\int_{-3}^{3} x\\,dx\\) = 0.\nReason (R): The area of the region bounded by the line y = x, the x-axis and the lines x = −3 and x = 3 is 9 sq. units.",
+    "questionText": "Assertion (A): The area of the region bounded by y = x², the x-axis and the lines x = 0 and x = 1 is greater than the area of the region bounded by y = x, the x-axis and the lines x = 0 and x = 1.\nReason (R): x² ≤ x for 0 ≤ x ≤ 1.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Assertion (A) is true because x is an odd function. Reason (R) is true (two triangles of area 9/2 each). But the area being 9 does not explain why the integral is 0, so Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] Reason (R) is true: x² − x = x(x − 1) ≤ 0 on [0, 1]. Assertion (A) is false: by Reason (R) the parabola lies below the line on [0, 1], so its area is the smaller one (1/3 against 1/2). Correct option: (D)."
     ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4200,7 +3944,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area of the region bounded by the line y = 2x, the x-axis and the lines x = −1 and x = 1 is 2 sq. units.\nReason (R): Since y = 2x is an odd function, the area of this region is 0.",
+    "questionText": "Assertion (A): The area of the region enclosed by the curve y = 3|x| and the line y = 6 is 12 sq. units.\nReason (R): This area is equal to \\(\\int_{-2}^{2} (6 - 3x)\\,dx\\).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -4209,7 +3953,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] Assertion (A) is true: Area = \\(\\int_{-1}^{0} (-2x)\\,dx\\) + \\(\\int_{0}^{1} 2x\\,dx\\) = 1 + 1 = 2. Reason (R) is false: for an odd function the integral over [−1, 1] is 0, but the area is not; the part below the x-axis still has positive area. Correct option: (C)."
+      "[1 mark] Assertion (A) is true: the curve meets y = 6 at x = ±2, and Area = \\(2\\int_{0}^{2} (6 - 3x)\\,dx\\) = 2(12 − 6) = 12. Reason (R) is false: \\(\\int_{-2}^{2} (6 - 3x)\\,dx\\) = 24, because it uses y = 3x instead of y = 3|x| on [−2, 0]. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
@@ -4229,7 +3973,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area of the part of the disc x² + y² ≤ 36 that lies in the first quadrant is 6π sq. units.\nReason (R): The area enclosed by a circle of radius r is πr².",
+    "questionText": "Assertion (A): The area of the part of the disc x² + y² ≤ 100 that lies in the first quadrant is 10π sq. units.\nReason (R): The area enclosed by a circle of radius r is πr².",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -4238,7 +3982,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Reason (R) is true. Assertion (A) is false: the quarter-disc has area (1/4)π(6²) = 9π sq. units, not 6π. Correct option: (D)."
+      "[1 mark] Reason (R) is true. Assertion (A) is false: the quarter-disc has area (1/4)π(10²) = 25π sq. units, not 10π. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
@@ -4258,7 +4002,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area of the region enclosed by the curve y = |x| − 1 and the x-axis is 1 sq. unit.\nReason (R): If f is continuous and f(x) ≤ 0 on [a, b], then the area of the region bounded by y = f(x), the x-axis and the lines x = a and x = b is \\(-\\int_{a}^{b} f(x)\\,dx\\).",
+    "questionText": "Assertion (A): The area of the region enclosed by the curve y = 4|x| − 4 and the x-axis is 4 sq. units.\nReason (R): If f is continuous and f(x) ≤ 0 on [a, b], then the area of the region bounded by y = f(x), the x-axis and the lines x = a and x = b is \\(-\\int_{a}^{b} f(x)\\,dx\\).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -4267,7 +4011,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] The curve meets the x-axis at x = ±1 and lies below it on [−1, 1], so by Reason (R) the area is \\(-\\int_{-1}^{1} (|x| - 1)\\,dx\\) = −(1 − 2) = 1. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] The curve meets the x-axis at x = ±1 and lies below it on [−1, 1], so by Reason (R) the area is \\(-\\int_{-1}^{1} (4|x| - 4)\\,dx\\) = −(4 − 8) = 4. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -4287,7 +4031,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area of the region enclosed by the parabola y² = 16x and the line x = 1 is 16/3 sq. units.\nReason (R): The vertex of the parabola y² = 16x is at the origin.",
+    "questionText": "Assertion (A): The area of the region enclosed by the parabola y² = 16x and the line x = 1 is 16/3 sq. units.\nReason (R): The latus rectum of the parabola y² = 16x lies along the line x = 4.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -4296,7 +4040,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Assertion (A) is true: Area = \\(2\\int_{0}^{1} 4\\sqrt{x}\\,dx\\) = 8 × 2/3 = 16/3. Reason (R) is true, but the position of the vertex does not explain the value of the area, so Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] Assertion (A) is true: Area = \\(2\\int_{0}^{1} 4\\sqrt{x}\\,dx\\) = 8 × 2/3 = 16/3. Reason (R) is true (y² = 4ax with a = 4), but the latus rectum is not a boundary of this region, so Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -4314,20 +4058,20 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area of the region bounded by the line y = x − 1, the x-axis and the lines x = 0 and x = 3 is 5/2 sq. units.\nReason (R): This area is equal to \\(\\left|\\int_{0}^{3} (x - 1)\\,dx\\right|\\).",
+    "questionText": "Assertion (A): The area of the region bounded by the curve y = x²/4, the x-axis and the line x = 3 is one-half of the area of the rectangle 0 ≤ x ≤ 3, 0 ≤ y ≤ 9/4.\nReason (R): For every a > 0, \\(\\int_{0}^{a} \\frac{x^{2}}{4}\\,dx\\) = a³/12.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Assertion (A) is true: the line crosses the x-axis at x = 1, so Area = \\(\\int_{0}^{1} (1 - x)\\,dx\\) + \\(\\int_{1}^{3} (x - 1)\\,dx\\) = 1/2 + 2 = 5/2. Reason (R) is false: the modulus of the single integral is |3/2| = 3/2, because the part below the axis has already been subtracted inside it. Correct option: (C)."
+      "[1 mark] Reason (R) is true. Assertion (A) is false: by Reason (R) the area is 27/12 = 9/4, which is one-third of the rectangle's area 27/4, not one-half. Correct option: (D)."
     ],
-    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4345,7 +4089,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area enclosed by the ellipse x²/4 + y²/25 = 1 is 20π sq. units.\nReason (R): The area enclosed by the ellipse x²/a² + y²/b² = 1, where a, b > 0, is πab.",
+    "questionText": "Assertion (A): The area enclosed by the ellipse x²/9 + y²/64 = 1 is 48π sq. units.\nReason (R): The area enclosed by the ellipse x²/a² + y²/b² = 1, where a, b > 0, is πab.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -4354,7 +4098,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Reason (R) is true. Assertion (A) is false: here a = 2 and b = 5, so the area is 10π sq. units, not 20π. Correct option: (D)."
+      "[1 mark] Reason (R) is true. Assertion (A) is false: here a = 3 and b = 8, so the area is 24π sq. units, not 48π. Correct option: (D)."
     ],
     "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
@@ -4374,7 +4118,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area of the region bounded by the curve y = |x − 2|, the x-axis and the lines x = 0 and x = 4 is 4 sq. units.\nReason (R): The graph of y = |x − 2| is symmetric about the line x = 2, so this area is equal to \\(2\\int_{0}^{2} (2 - x)\\,dx\\).",
+    "questionText": "Assertion (A): The area of the region bounded by the curve y = |x − 2|, the x-axis and the lines x = 0 and x = 7 is 29/2 sq. units.\nReason (R): y = |x − 2| is 2 − x for x ≤ 2 and x − 2 for x ≥ 2.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -4383,7 +4127,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] On [0, 4] the graph is symmetric about x = 2, so the area is twice the area on [0, 2], that is 2 × 2 = 4. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
+      "[1 mark] By Reason (R) the area splits at x = 2: \\(\\int_{0}^{2} (2 - x)\\,dx\\) + \\(\\int_{2}^{7} (x - 2)\\,dx\\) = 2 + 25/2 = 29/2. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -4403,7 +4147,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area of the triangle bounded by the line x + y = 4 and the coordinate axes is 8 sq. units.\nReason (R): The line x + y = 4 is equally inclined to the two coordinate axes.",
+    "questionText": "Assertion (A): The area of the triangle bounded by the line 3x + y = 6 and the coordinate axes is 6 sq. units.\nReason (R): The line 3x + y = 6 has slope −3.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -4412,7 +4156,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Assertion (A) is true: Area = \\(\\int_{0}^{4} (4 - x)\\,dx\\) = 16 − 8 = 8. Reason (R) is true (the line makes 45° with each axis), but the angle alone does not fix the area, which depends on the intercepts 4 and 4; so Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] Assertion (A) is true: Area = \\(\\int_{0}^{2} (6 - 3x)\\,dx\\) = 12 − 6 = 6. Reason (R) is true, but the slope alone does not fix the area, which depends on the intercepts 2 and 6; so Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -4432,7 +4176,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area of the region in the first quadrant bounded by the ellipse x²/9 + y²/4 = 1 and the coordinate axes is 3π/2 sq. units.\nReason (R): This area is equal to \\(\\int_{0}^{3} \\sqrt{9 - x^{2}}\\,dx\\).",
+    "questionText": "Assertion (A): The area of the region in the first quadrant bounded by the ellipse x²/49 + y²/4 = 1 and the coordinate axes is 7π/2 sq. units.\nReason (R): This area is equal to \\(\\int_{0}^{7} \\sqrt{49 - x^{2}}\\,dx\\).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -4441,7 +4185,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] Assertion (A) is true: Area = \\(\\frac{2}{3}\\int_{0}^{3} \\sqrt{9 - x^{2}}\\,dx\\) = (2/3)(9π/4) = 3π/2. Reason (R) is false: it leaves out the factor 2/3 from y = (2/3)√(9 − x²), and the integral equals 9π/4. Correct option: (C)."
+      "[1 mark] Assertion (A) is true: Area = \\(\\frac{2}{7}\\int_{0}^{7} \\sqrt{49 - x^{2}}\\,dx\\) = (2/7)(49π/4) = 7π/2. Reason (R) is false: it leaves out the factor 2/7 from y = (2/7)√(49 − x²), and the integral equals 49π/4. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
@@ -4459,20 +4203,20 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): If the area of the region bounded by the curve y = kx², the x-axis and the lines x = 0 and x = 3 is 18 sq. units, then k = 2.\nReason (R): The area of this region is 9|k| sq. units.",
+    "questionText": "Assertion (A): If k > 0 and the area of the region bounded by the curve y = kx², the x-axis and the lines x = 0 and x = 3 is 18 sq. units, then k = 2.\nReason (R): For k > 0, the area of this region is 9k sq. units.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Assertion (A) is false and Reason (R) is true.",
+    "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Reason (R) is true: for k ≠ 0 the curve lies wholly above or wholly below the x-axis, so the area is |\\(\\int_{0}^{3} kx^{2}\\,dx\\)| = |9k| = 9|k|. Assertion (A) is false: 9|k| = 18 gives k = 2 or k = −2, and k = −2 also gives an area of 18. Correct option: (D)."
+      "[1 mark] For k > 0 the curve lies above the x-axis, so the area is \\(\\int_{0}^{3} kx^{2}\\,dx\\) = 9k, and 9k = 18 gives k = 2. Both are true and Reason (R) explains Assertion (A). Correct option: (A)."
     ],
-    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4490,18 +4234,18 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area of the region bounded by the parabola x² = −4y, the x-axis and the lines x = −2 and x = 2 is 4/3 sq. units.\nReason (R): Since the curve lies below the x-axis, this area is equal to \\(\\int_{-2}^{2} \\left(-\\frac{x^{2}}{4}\\right)\\,dx\\).",
+    "questionText": "Assertion (A): If the line x = k divides the region bounded by y = 2x², the x-axis and the line x = 3 into two parts of equal area, then k = 3/2.\nReason (R): For 0 < k < 3, the area of the part to the left of x = k is 2k³/3.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Assertion (A) is true and Reason (R) is false.",
+    "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] Assertion (A) is true: Area = \\(\\int_{-2}^{2} \\frac{x^{2}}{4}\\,dx\\) = 16/12 = 4/3. Reason (R) is false: the integral of −x²/4 is −4/3; for a curve below the x-axis the area is the negative of that integral. Correct option: (C)."
+      "[1 mark] Reason (R) is true: the integral of 2x² from 0 to k is 2k³/3. Assertion (A) is false: the whole area is 18, so 2k³/3 = 9 gives k³ = 27/2 and k = 3/∛2 (about 2.38), not 3/2. Correct option: (D)."
     ],
-    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4519,7 +4263,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area of the region bounded by the curve y = √(16 − x²) and the x-axis is 8π sq. units.\nReason (R): The curve y = √(16 − x²) meets the x-axis at the points (−4, 0) and (4, 0).",
+    "questionText": "Assertion (A): The area of the region bounded by the curve y = √(81 − x²), the x-axis and the lines x = 0 and x = 9/2 is 81√3/8 + 27π/4 sq. units.\nReason (R): The curve y = √(81 − x²) meets the line x = 9/2 at the point (9/2, 9√3/2).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -4528,7 +4272,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Assertion (A) is true: the curve is the upper half of the circle x² + y² = 16, and \\(\\int_{-4}^{4} \\sqrt{16 - x^{2}}\\,dx\\) = 8π. Reason (R) is true, but the points where the curve meets the axis only give the limits; they do not explain the value 8π. So Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] Assertion (A) is true: \\(\\int_{0}^{\\frac{9}{2}} \\sqrt{81 - x^{2}}\\,dx\\) = (9/4)(9√3/2) + (81/2) sin⁻¹(1/2) = 81√3/8 + 27π/4. Reason (R) is true, but the point where the curve meets x = 9/2 only fixes the corner of the region; it does not give the value of the area. So Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
