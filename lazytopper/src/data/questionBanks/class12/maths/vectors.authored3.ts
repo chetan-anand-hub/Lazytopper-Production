@@ -127,14 +127,14 @@ export const C12_MATHS_VECTORS_AUTHORED3: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A survey drone flies the displacement \\(4\\hat{\\imath} + 3\\hat{\\jmath}\\) and then the displacement \\(5\\hat{\\jmath}\\), where \\(\\hat{\\imath}\\) points east, \\(\\hat{\\jmath}\\) points north and distances are in km. (i) Find the angle between the two legs. (ii) How far has the drone moved along its original direction of flight?",
+    "questionText": "A survey drone flies the displacement \\(4\\hat{\\imath} + 3\\hat{\\jmath}\\) and then the displacement \\(5\\hat{\\jmath}\\), where \\(\\hat{\\imath}\\) points east, \\(\\hat{\\jmath}\\) points north and distances are in km. (i) Find the angle between the directions of the two legs. (ii) Find the component (projection) of the drone’s total displacement along the direction of its first leg.",
     "answer": "(i) cos⁻¹(3/5) (ii) 8 km",
     "solutionSteps": [
       "[0.5 mark] (i) Let \\(\\vec{a} = 4\\hat{\\imath} + 3\\hat{\\jmath}\\) and \\(\\vec{b} = 5\\hat{\\jmath}\\). Then \\(\\vec{a} \\cdot \\vec{b}\\) = (4)(0) + (3)(5) = 15.",
       "[0.5 mark] \\(|\\vec{a}|\\) = √(16 + 9) = 5 and \\(|\\vec{b}|\\) = 5.",
-      "[0.5 mark] cos θ = 15/25 = 3/5, so the angle between the two legs is θ = cos⁻¹(3/5).",
+      "[0.5 mark] cos θ = 15/25 = 3/5, so the angle between the directions of the two legs is θ = cos⁻¹(3/5).",
       "[1 mark] (ii) The total displacement is \\(\\vec{a} + \\vec{b} = 4\\hat{\\imath} + 8\\hat{\\jmath}\\), and its projection on the original direction is \\(\\frac{(\\vec{a} + \\vec{b}) \\cdot \\vec{a}}{|\\vec{a}|} = \\frac{(4)(4) + (8)(3)}{5}\\) = 40/5.",
-      "[0.5 mark] The drone has moved 8 km along its original direction of flight."
+      "[0.5 mark] The component of the total displacement along the first leg is 8 km."
     ],
     "finalAnswer": "(i) cos⁻¹(3/5) (ii) 8 km",
     "isCompetencyBased": true,
