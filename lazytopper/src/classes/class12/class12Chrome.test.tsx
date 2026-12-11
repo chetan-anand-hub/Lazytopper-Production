@@ -27,15 +27,18 @@ describe("C12 parity · App chrome predicates", () => {
       expect(isBareFullScreenRoute(p), p).toBe(false);
       expect(isMobileSelfChromedRoute(p, false), p).toBe(true);
       expect(isMobileSelfChromedRoute(p, true), p).toBe(false);
-      expect(isRouteNavHidden(p), p).toBe(false);
+      // The Class 12 home has no Back row (it is a home, as /browse is); every page under it has one.
+      expect(isRouteNavHidden(p), p).toBe(p === "/class-12");
     }
     for (const p of ["/class-120", "/class-12x", "/x/class-12"]) expect(isMobileSelfChromedRoute(p, false), p).toBe(false);
   });
 
   it("the Back row walks up the Class 12 tree", () => {
-    expect(resolveBackTarget("/class-12", 0)).toMatchObject({ to: "/", label: "Home" });
-    expect(resolveBackTarget("/class-12/maths", 0)).toMatchObject({ to: "/class-12", label: "Class 12" });
-    expect(resolveBackTarget("/class-12/maths/exam-trends", 0)).toMatchObject({ to: "/class-12/maths", label: "Maths" });
+    expect(resolveBackTarget("/class-12", 0)).toBeNull();
+    // ONE pill: never the extra "Home" pill, and never a Class 10 target.
+    expect(resolveBackTarget("/class-12/maths", 0)).toEqual({ kind: "parent", to: "/class-12", label: "Class 12", showHome: false });
+    expect(resolveBackTarget("/class-12/physics", 3)).toEqual({ kind: "history", to: "/class-12", label: "Back", showHome: false });
+    expect(resolveBackTarget("/class-12/maths/exam-trends", 0)).toMatchObject({ to: "/class-12/maths", label: "Maths", showHome: false });
   });
 
   it("Class 10 routes keep their existing classification", () => {

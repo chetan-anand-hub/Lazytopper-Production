@@ -34,7 +34,9 @@ export interface Class12NavItem {
 /** The Class 12 sidebar: only destinations that exist. No Tutor, NCERT, Answer Checker or Pricing until their slices. */
 export const CLASS12_NAV_ITEMS: readonly Class12NavItem[] = [
   { to: "/class-12", label: "Class 12 Home", end: true, icon: HOME(18, "2") },
-  { to: "/", label: "Class 10", end: true, icon: SWITCH(18, "2") },
+  // Class 10's own signed-out home (DesktopShell sends a signed-out "/" there too; a signed-in desktop /browse goes on
+  // to "/"). The same target as the mobile tab.
+  { to: "/browse", label: "Class 10", end: true, icon: SWITCH(18, "2") },
 ];
 
 /** The Class 12 mobile tab bar, in BottomNav's item shape. `go` is BottomNav's own deferred navigation. */
