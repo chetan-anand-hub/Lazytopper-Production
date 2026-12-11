@@ -1,0 +1,188 @@
+// TEST-ONLY calibration fixture for authoredDataOriginality.guard.test.ts (C12-GUARDS-2, 11 Dec 2026). NEVER import this file
+// from a served code path. Each case is a pair of question texts documented by an examiner review:
+//   outputs/c12-analysis/authored3/VEC3D/EXAMINER_REVIEW.md, authored3/ALG/EXAMINER_REVIEW_DET_LPP_PRB.md, dedup1/EXAMINER_REVIEW_D.md.
+// The authored texts are the rows AS REVIEWED (draft PRs #2061, #2064 and #2059 before their fixes); `other` is the official row
+// (or, when `bothAuthored`, the other authored row). `expect` is what the guard must say under the owner rulings of 11 Dec 2026.
+export interface CalibrationCase {
+  readonly name: string;
+  readonly other: string;
+  readonly otherTopic: string;
+  readonly text: string;
+  readonly topic: string;
+  readonly bothAuthored: boolean;
+  readonly expect: boolean;
+}
+
+export const DATA_ORIGINALITY_CALIBRATION: readonly CalibrationCase[] = [
+  {
+    name: "VEC3D 3D-093: a PYQ line, different ask",
+    other: "Find the co-ordinates of the foot of the perpendicular drawn from the point (2, 3, −8) to the line \\(\\frac{4 - x}{2} = \\frac{y}{6} = \\frac{1 - z}{3}\\). Also, find the perpendicular distance of the given point from the line.",
+    otherTopic: "c12-math-three-dimensional-geometry",
+    text: "The direction cosines of the line \\(\\frac{4 - x}{2} = \\frac{y}{6} = \\frac{1 - z}{3}\\) are",
+    topic: "c12-math-three-dimensional-geometry",
+    bothAuthored: false,
+    expect: true,
+  },
+  {
+    name: "VEC3D 3D-116: a PYQ line, different ask",
+    other: "Find the coordinates of points on line \\(\\frac{x}{1} = \\frac{y - 1}{2} = \\frac{z + 1}{2}\\) which are at a distance of √11 units from origin.",
+    otherTopic: "c12-math-three-dimensional-geometry",
+    text: "A straight fence wire runs along the line \\(\\frac{x}{1} = \\frac{y - 1}{2} = \\frac{z + 1}{2}\\), with coordinates in metres. A post stands at P(5, 1, 1). The shortest piece of wire from P to the fence meets the fence at",
+    topic: "c12-math-three-dimensional-geometry",
+    bothAuthored: false,
+    expect: true,
+  },
+  {
+    name: "VEC3D VEC-107: a PYQ vector pair",
+    other: "If vector \\(\\vec{a} = 3\\hat{\\imath} + 2\\hat{\\jmath} - \\hat{k}\\) and vector \\(\\vec{b} = \\hat{\\imath} - \\hat{\\jmath} + \\hat{k}\\), then which of the following is correct ?",
+    otherTopic: "c12-math-vectors",
+    text: "Assertion (A) : The vectors \\(3\\hat{\\imath} + 2\\hat{\\jmath} - \\hat{k}\\) and \\(\\hat{\\imath} - \\hat{\\jmath} + \\hat{k}\\) are perpendicular. Reason (R) : If \\(\\vec{a} \\cdot \\vec{b} = 0\\), then \\(\\vec{a} = \\vec{0}\\) or \\(\\vec{b} = \\vec{0}\\).",
+    topic: "c12-math-vectors",
+    bothAuthored: false,
+    expect: true,
+  },
+  {
+    name: "ALG DET-109: NCERT triangle (k, 0), (4, 0), (0, 2)",
+    other: "Find the values of k if the area of the triangle is 4 square units and the vertices are (k, 0), (4, 0), (0, 2).",
+    otherTopic: "c12-math-determinants",
+    text: "Assertion (A): If the area of the triangle with vertices (k, 0), (4, 0) and (0, 2) is 4 sq. units, then k = 0 is the only possible value.\nReason (R): The area of a triangle is the absolute value of half the determinant of its vertices, so an equation for an unknown coordinate splits into two cases.",
+    topic: "c12-math-determinants",
+    bothAuthored: false,
+    expect: true,
+  },
+  {
+    name: "ALG LPP-060: a PYQ constraint set with a story",
+    other: "Solve the following LPP graphically : Minimise z = 5x + 7y subject to the constraints 2x + y ≥ 8, x + 2y ≥ 10, x, y ≥ 0.",
+    otherTopic: "c12-math-linear-programming",
+    text: "A hostel warden mixes two health drinks, P and Q, for the evening snack. With x litres of P and y litres of Q, the nutrient requirements give the unbounded feasible region shown in the figure. [Figure: first quadrant; the line 2x + y = 8 through (4, 0) and (0, 8) and the line x + 2y = 10 through (10, 0) and (0, 5) are drawn and labelled; they meet at (2, 4); the shaded region lies on the side of both lines away from the origin and is open upward and to the right; its corner points are marked on the y-axis, at the meeting point of the lines, and on the x-axis.] Drink P costs ₹6 per litre and drink Q costs ₹5 per litre, so the cost is Z = 6x + 5y (in ₹). Based on the above information, answer the following questions: (i) Write the coordinates of the corner points of the feasible region. (ii) Find the value of Z at each corner point. (iii) Find the minimum cost, and justify that it is the minimum on this unbounded region.",
+    topic: "c12-math-linear-programming",
+    bothAuthored: false,
+    expect: true,
+  },
+  {
+    name: "ALG LPP-064: NCERT 12.1-5 lines drawn in a figure",
+    other: "Solve the following linear programming problem graphically: Maximise Z = 3x + 2y subject to x + 2y ≤ 10, 3x + y ≤ 15, x, y ≥ 0.",
+    otherTopic: "c12-math-linear-programming",
+    text: "[Figure: first quadrant; the lines x + 2y = 10 (through (10, 0) and (0, 5)) and 3x + y = 15 (through (5, 0) and (0, 15)) are drawn and labelled; the shaded region lies on the origin side of both lines.] The corner points of the shaded region are",
+    topic: "c12-math-linear-programming",
+    bothAuthored: false,
+    expect: true,
+  },
+  {
+    name: "ALG LPP-070: NCERT 12.1-1 region x + y ≤ 4",
+    other: "Solve the following linear programming problem graphically: Maximise Z = 3x + 4y subject to the constraints x + y ≤ 4, x ≥ 0, y ≥ 0.",
+    otherTopic: "c12-math-linear-programming",
+    text: "Assertion (A): For the constraints x + y ≤ 4, x ≥ 0, y ≥ 0, the objective function Z = x + y attains its maximum at infinitely many points.\nReason (R): The feasible region given by x + y ≤ 4, x ≥ 0, y ≥ 0 is bounded.",
+    topic: "c12-math-linear-programming",
+    bothAuthored: false,
+    expect: true,
+  },
+  {
+    name: "ALG LPP-074: PYQ-2024-17 region x + y ≥ 4",
+    other: "The number of corner points of the feasible region determined by the constraints x ≥ 0, y ≥ 0, x + y ≥ 4 is :",
+    otherTopic: "c12-math-linear-programming",
+    text: "Assertion (A): On the region x + y ≥ 4, x ≥ 0, y ≥ 0, the objective function Z = x + y has the minimum value 4.\nReason (R): An objective function never has an optimal value on an unbounded feasible region.",
+    topic: "c12-math-linear-programming",
+    bothAuthored: false,
+    expect: true,
+  },
+  {
+    name: "ALG PRB-074: Exemplar 13-48 priors 50/30/20",
+    other: "An item is manufactured by three machines A, B and C. Out of the total number of items manufactured during a specified period, 50% are manufactured on A, 30% on B and 20% on C. 2% of the items produced on A and 2% of items produced on B are defective, and 3% of these produced on C are defective. All the items are stored at one godown. One item is drawn at random and is found to be defective. What is the probability that it was manufactured on machine A?",
+    otherTopic: "c12-math-probability",
+    text: "A mobile-accessories shop in Surat buys its phone chargers from three factories, A, B and C. Factory A supplies 50% of the chargers, factory B 30% and factory C 20%. Of the chargers from A, 2% are defective; from B, 3% are defective; and from C, 5% are defective. A charger is picked at random from the shop's stock. (i) Find the probability that it is defective. (ii) If the charger picked is found to be defective, find the probability that it came from factory C.",
+    topic: "c12-math-probability",
+    bothAuthored: false,
+    expect: true,
+  },
+  {
+    name: "ALG PRB-075: PYQ priors 25/35/40",
+    other: "There are three types of vaccines A₁, A₂, A₃, available in the market to protect the population of the country from spread of certain infection. According to a survey conducted, it was found that 25% of the population was given Vaccine A₁, 35% of the population was given Vaccine A₂ and 40% of the population was given Vaccine A₃. The survey also stated that the probabilities that Vaccines A₁, A₂ and A₃ would protect against the infection were 60%, 55% and 50% respectively. Based on the above information, answer the following questions : Find the probability that : (i) The person taking vaccine A₂ will get infected. (ii) If a person is chosen randomly, he/she will be protected from the infection. (iii)(a) The person was given Vaccine A₁, given that the randomly chosen person is infected.",
+    otherTopic: "c12-math-probability",
+    text: "In a city, 40% of the employees of an office travel to work by metro, 35% by bus and 25% by car. The probability that an employee reaches late is 0.05 for a metro traveller, 0.2 for a bus traveller and 0.12 for a car traveller. (i) Find the probability that an employee chosen at random reaches late on a given day. (ii) An employee reached late on a given day. Find the probability that the employee travelled by bus.",
+    topic: "c12-math-probability",
+    bothAuthored: false,
+    expect: true,
+  },
+  {
+    name: "ALG PRB-076: SQP priors 50/20/30",
+    other: "In an office three employees Jayant, Sonia and Oliver process incoming copies of a certain form. Jayant processes 50% of the forms, Sonia processes 20% and Oliver the remaining 30% of the forms. Jayant has an error rate of 0.06, Sonia has an error rate of 0.04 and Oliver has an error rate of 0.03. Based on the above information, answer the following questions: (i) Find the probability that Sonia processed the form and committed an error. (ii) Find the total probability of committing an error in processing the form. (iii) The manager of the company wants to do a quality check. During inspection, he selects a form at random from the day's output of processed forms. If the form selected at random has an error, find the probability that the form is not processed by Jayant.",
+    otherTopic: "c12-math-probability",
+    text: "A nursery in Nashik buys tomato seeds from three suppliers: 50% from supplier P, 30% from supplier Q and 20% from supplier R. The germination rates of their seeds are 90%, 80% and 60% respectively. A seed is picked at random from the nursery's mixed stock and sown. (i) Find the probability that it does not germinate. (ii) If the seed does not germinate, find the probability that it came from supplier R.",
+    topic: "c12-math-probability",
+    bothAuthored: false,
+    expect: true,
+  },
+  {
+    name: "ALG DET-110: transposed NCERT matrix, different task (examiner: not a copy)",
+    other: "Find X, if Y = \\(\\begin{bmatrix} 3 & 2 \\\\ 1 & 4 \\end{bmatrix}\\) and 2X + Y = \\(\\begin{bmatrix} 1 & 0 \\\\ -3 & 2 \\end{bmatrix}\\).",
+    otherTopic: "c12-math-matrices",
+    text: "Assertion (A): For P = \\(\\begin{bmatrix} 3 & 1 \\\\ 2 & 4 \\end{bmatrix}\\), adj P = \\(\\begin{bmatrix} 4 & -1 \\\\ -2 & 3 \\end{bmatrix}\\).\nReason (R): For every square matrix P, P(adj P) = (adj P)P.",
+    topic: "c12-math-determinants",
+    bothAuthored: false,
+    expect: false,
+  },
+  {
+    name: "ALG LPP-087: one shared two-variable constraint (examiner: not a copy)",
+    other: "Solve the following linear programming problem graphically : Maximise Z = 2x + 3y subject to the constraints : x + y ≤ 6, x ≥ 2, y ≤ 3, x, y ≥ 0.",
+    otherTopic: "c12-math-linear-programming",
+    text: "Assertion (A): For the constraints x + y ≤ 6, x ≥ 2, y ≥ 1, the minimum value of Z = 3x + 5y is 11.\nReason (R): The point (2, 1) satisfies the constraint x + y ≤ 6.",
+    topic: "c12-math-linear-programming",
+    bothAuthored: false,
+    expect: false,
+  },
+  {
+    name: "ALG DET-115/116: the same system, a true/false pair (same data)",
+    other: "Assertion (A): The system x + 2y = 3, 2x + 4y = 7 has a unique solution.\nReason (R): A system PX = B has a unique solution whenever |P| ≠ 0.",
+    otherTopic: "c12-math-determinants",
+    text: "Assertion (A): The system x + 2y = 3, 2x + 4y = 7 has no solution.\nReason (R): Whenever the coefficient matrix P is singular, the system PX = B has no solution.",
+    topic: "c12-math-determinants",
+    bothAuthored: true,
+    expect: true,
+  },
+  {
+    name: "ALG DET-119/120: the same determinant, a true/false pair (same data)",
+    other: "Assertion (A): The minor of the element 7 in \\(\\begin{vmatrix} 1 & 7 \\\\ 3 & 4 \\end{vmatrix}\\) is 3.\nReason (R): The value of the determinant \\(\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix}\\) is ad − bc.",
+    otherTopic: "c12-math-determinants",
+    text: "Assertion (A): The cofactor of the element 7 in \\(\\begin{vmatrix} 1 & 7 \\\\ 3 & 4 \\end{vmatrix}\\) is 3.\nReason (R): The cofactor of the element in row i and column j is \\(A_{ij} = (-1)^{i+j} M_{ij}\\), where \\(M_{ij}\\) is its minor.",
+    topic: "c12-math-determinants",
+    bothAuthored: true,
+    expect: true,
+  },
+  {
+    name: "ALG PRB-106/113: the same two-event space (same data)",
+    other: "Assertion (A): If P(E) = 0.4, P(F) = 0.5 and P(E ∪ F) = 0.7, then E and F are independent.\nReason (R): If P(E ∩ F) = 0, then E and F are independent.",
+    otherTopic: "c12-math-probability",
+    text: "Assertion (A): If P(E) = 0.5, P(F) = 0.4 and P(E ∩ F) = 0.2, then P(E|F) = P(E).\nReason (R): P(E|F) is defined only when P(F) ≠ 0.",
+    topic: "c12-math-probability",
+    bothAuthored: true,
+    expect: true,
+  },
+  {
+    name: "VEC3D 3D-095/VEC-095: shared direction pair, different task (ruling: a variant)",
+    other: "A bracket must be fixed perpendicular to two straight cables that run along the vectors \\(4\\hat{\\imath} + \\hat{\\jmath} - \\hat{k}\\) and \\(-4\\hat{\\imath} + \\hat{\\jmath} + 3\\hat{k}\\). A unit vector along the bracket is",
+    otherTopic: "c12-math-vectors",
+    text: "Find the vector and the Cartesian equations of the line passing through the point (1, −2, 3) and perpendicular to each of the lines \\(\\frac{x - 2}{4} = \\frac{y + 1}{1} = \\frac{z - 3}{-1}\\) and \\(\\frac{x + 1}{-4} = \\frac{y - 2}{1} = \\frac{z}{3}\\). Also find the angle between this line and the line \\(\\frac{x - 5}{4} = \\frac{y + 2}{0} = \\frac{z - 1}{3}\\).",
+    topic: "c12-math-three-dimensional-geometry",
+    bothAuthored: true,
+    expect: false,
+  },
+  {
+    name: "ALG PRB-083/113: shared P(E), P(F), different statement (ruling: a variant)",
+    other: "Assertion (A): If E and F are independent events with P(E) = 0.5 and P(F) = 0.4, then P(E ∪ F) = 0.9.\nReason (R): For independent events E and F, P(E ∩ F) = P(E) P(F).",
+    otherTopic: "c12-math-probability",
+    text: "Assertion (A): If P(E) = 0.5, P(F) = 0.4 and P(E ∩ F) = 0.2, then P(E|F) = P(E).\nReason (R): P(E|F) is defined only when P(F) ≠ 0.",
+    topic: "c12-math-probability",
+    bothAuthored: true,
+    expect: false,
+  },
+  {
+    name: "D MAT-048: the PYQ identity A² − 4A − 5I = O",
+    other: "If A = \\(\\begin{bmatrix} 1 & 2 & 2 \\\\ 2 & 1 & 2 \\\\ 2 & 2 & 1 \\end{bmatrix}\\), then compute A² − 4A − 5I.",
+    otherTopic: "c12-math-matrices",
+    text: "If A is a square matrix such that A² − 4A − 5I = O, then A⁻¹ is equal to",
+    topic: "c12-math-matrices",
+    bothAuthored: false,
+    expect: true,
+  },
+];
