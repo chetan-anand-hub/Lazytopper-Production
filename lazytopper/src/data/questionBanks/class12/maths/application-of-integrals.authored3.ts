@@ -944,14 +944,14 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Short",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Draw a rough sketch of the circle x² + y² = 16 and the lines x = 2 and x = 2√2. Using integration, find the area of the region in the first quadrant inside the circle and between the two lines.",
-    "answer": "4 − 2√3 + 2π/3 sq. units",
+    "questionText": "Draw a rough sketch of the circle x² + y² = 36 and the lines x = 3 and x = 3√3. Using integration, find the area of the region in the first quadrant inside the circle and between the two lines.",
+    "answer": "3π sq. units",
     "solutionSteps": [
-      "[1 mark] Diagram: the quarter of the circle x² + y² = 16 in the first quadrant; the lines x = 2 and x = 2√2 meeting the arc at (2, 2√3) and (2√2, 2√2); the region under the arc, above the x-axis, between the two lines is shaded.",
-      "[1 mark] Area = \\(\\int_{2}^{2\\sqrt{2}} \\sqrt{16 - x^{2}}\\,dx\\) = \\(\\Big[ \\frac{x}{2}\\sqrt{16 - x^{2}} + 8\\sin^{-1}\\frac{x}{4} \\Big]_{2}^{2\\sqrt{2}}\\).",
-      "[1 mark] = (4 + 8 sin⁻¹(1/√2)) − (2√3 + 8 sin⁻¹(1/2)) = 4 + 2π − 2√3 − 4π/3 = 4 − 2√3 + 2π/3 sq. units."
+      "[1 mark] Diagram: the quarter of the circle x² + y² = 36 in the first quadrant; the lines x = 3 and x = 3√3 meeting the arc at (3, 3√3) and (3√3, 3); the region under the arc, above the x-axis, between the two lines is shaded.",
+      "[1 mark] Area = \\(\\int_{3}^{3\\sqrt{3}} \\sqrt{36 - x^{2}}\\,dx\\) = \\(\\Big[ \\frac{x}{2}\\sqrt{36 - x^{2}} + 18\\sin^{-1}\\frac{x}{6} \\Big]_{3}^{3\\sqrt{3}}\\).",
+      "[1 mark] = (9√3/2 + 18 sin⁻¹(√3/2)) − (9√3/2 + 18 sin⁻¹(1/2)) = 6π − 3π = 3π sq. units."
     ],
-    "finalAnswer": "4 − 2√3 + 2π/3 sq. units",
+    "finalAnswer": "3π sq. units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
