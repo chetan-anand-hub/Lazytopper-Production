@@ -264,11 +264,15 @@ export interface ExamTrendsClass12MathsProps {
   topics?: Record<string, Class12TopicTrend>;
   /** Per-chapter action buttons (Learn, Practice ...), supplied by the routing lane. Renders nothing when absent. */
   renderActions?: (topic: Class12TopicTrend) => React.ReactNode;
+  /** C12 S2: the page's toolbar (subject toggle, paper switch), drawn first inside the view, as Class 10 draws its
+   *  Maths | Science toggle inside its Exam Trends page. Renders nothing when absent. */
+  toolbar?: React.ReactNode;
 }
 
 export default function ExamTrendsClass12Maths({
   topics = class12MathTopicTrends.topics,
   renderActions,
+  toolbar,
 }: ExamTrendsClass12MathsProps) {
   const [openBands, setOpenBands] = useState<Record<Band, boolean>>(() => ({
     "must-crack": BAND_DISPLAY["must-crack"].defaultOpen,
@@ -295,6 +299,7 @@ export default function ExamTrendsClass12Maths({
   return (
     <div className="lt-et" data-exam-trends="class12-maths">
       <style>{EXAM_TRENDS_CLASS12_STYLES}</style>
+      {toolbar}
 
       <header className="lt-et-hero">
         <span className="lt-et-cred">
@@ -303,7 +308,7 @@ export default function ExamTrendsClass12Maths({
         </span>
         <h1>Exam Trends</h1>
         <p>
-          Class 12 Maths. Every chapter ranked into three priority bands. Start at the top: the band is the
+          Class 12 Standard Mathematics (041). Every chapter ranked into three priority bands. Start at the top: the band is the
           verdict, so you never have to weigh marks against frequency yourself.
         </p>
       </header>

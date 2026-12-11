@@ -26,6 +26,15 @@ export interface Class12Surface {
   blurb: string;
 }
 
+/** One CBSE paper of a subject that has more than one (Class 12 Maths: Standard 041, Applied 241). Each paper is a
+ *  separate product: a pass for one does not cover the other (owner ruling 11 Dec 2026). */
+export interface Class12Paper {
+  slug: "standard" | "applied";
+  label: string;
+  shortLabel: string;
+  code: string;
+}
+
 export interface ClassSubjectEntry {
   classLevel: OtherClassLevel;
   subject: Class12SubjectKey;
@@ -43,6 +52,8 @@ export interface ClassSubjectEntry {
   topicKeyPrefix: "c12-math-" | "c12-phy-" | "c12-chem-" | "c12-bio-";
   /** The surfaces this subject serves today, in display order. Empty for a coming-soon subject. */
   surfaces: readonly Class12SurfaceKey[];
+  /** Separate papers the student chooses between (`/class-12/<slug>/<paper>/...`). Absent for a one-paper subject. */
+  papers?: readonly Class12Paper[];
 }
 
 export const CLASS12_SURFACES: Readonly<Record<Class12SurfaceKey, Class12Surface>> = {
@@ -61,10 +72,14 @@ export const CLASS_SUBJECTS: readonly ClassSubjectEntry[] = [
     label: "Maths",
     status: "live",
     cbseCode: "041",
-    codeLine: "CBSE subject code 041",
+    codeLine: "Standard Mathematics (041) or Applied Mathematics (241)",
     idPrefix: "C12M",
     topicKeyPrefix: "c12-math-",
     surfaces: ["exam-trends"],
+    papers: [
+      { slug: "standard", label: "Standard Mathematics", shortLabel: "Standard", code: "041" },
+      { slug: "applied", label: "Applied Mathematics", shortLabel: "Applied", code: "241" },
+    ],
   },
   {
     classLevel: "12",
@@ -124,15 +139,32 @@ export function class12SubjectPath(slug: string): string {
   return `/class-12/${slug}`;
 }
 
-export function class12SurfacePath(slug: string, surface: Class12SurfaceKey): string {
-  return `/class-12/${slug}/${surface}`;
+export function findPaper(entry: ClassSubjectEntry, slug: string | null | undefined): Class12Paper | null {
+  if (!slug || !entry.papers) return null;
+  return entry.papers.find((p) => p.slug === slug) ?? null;
+}
+
+export function class12PaperPath(slug: string, paper: string): string {
+  return `/class-12/${slug}/${paper}`;
+}
+
+/** A surface's address: `/class-12/<subject>/<surface>`, or `/class-12/<subject>/<paper>/<surface>` for a paper subject. */
+export function class12SurfacePath(slug: string, surface: Class12SurfaceKey, paper?: string): string {
+  return paper ? `/class-12/${slug}/${paper}/${surface}` : `/class-12/${slug}/${surface}`;
 }
 
 /**
  * Where the subject switcher sends a student who is on `currentSurface` and taps `target` (plan §2.2): the same
- * surface where the target serves it, otherwise the target's home.
+ * surface where the target serves it, otherwise the target's home. A paper subject goes to its paper chooser unless
+ * the student's remembered paper is given, in which case that paper's page (and surface) opens directly.
  */
-export function switchTargetPath(target: ClassSubjectEntry, currentSurface: string | undefined): string {
+export function switchTargetPath(target: ClassSubjectEntry, currentSurface: string | undefined, rememberedPaper?: string | null): string {
+  if (target.papers) {
+    const paper = findPaper(target, rememberedPaper);
+    if (!paper) return class12SubjectPath(target.slug);
+    if (currentSurface && servesSurface(target, currentSurface)) return class12SurfacePath(target.slug, currentSurface, paper.slug);
+    return class12PaperPath(target.slug, paper.slug);
+  }
   if (currentSurface && servesSurface(target, currentSurface)) return class12SurfacePath(target.slug, currentSurface);
   return class12SubjectPath(target.slug);
 }

@@ -18,6 +18,8 @@ vi.mock("../../context/AuthContext", async (importOriginal) => {
 });
 
 const { BottomNav, isBareFullScreenRoute, isMobileSelfChromedRoute } = await import("../../App");
+const { default: Class12App } = await import("./Class12App");
+const { Routes, Route } = await import("react-router-dom");
 
 afterEach(cleanup);
 
@@ -35,7 +37,8 @@ describe("C12 parity · App chrome predicates", () => {
   it("the Back row walks up the Class 12 tree", () => {
     expect(resolveBackTarget("/class-12", 0)).toMatchObject({ to: "/", label: "Home" });
     expect(resolveBackTarget("/class-12/maths", 0)).toMatchObject({ to: "/class-12", label: "Class 12" });
-    expect(resolveBackTarget("/class-12/maths/exam-trends", 0)).toMatchObject({ to: "/class-12/maths", label: "Maths" });
+    expect(resolveBackTarget("/class-12/maths/standard", 0)).toMatchObject({ to: "/class-12/maths", label: "Maths" });
+    expect(resolveBackTarget("/class-12/maths/standard/exam-trends", 0)).toMatchObject({ to: "/class-12/maths/standard", label: "Standard" });
   });
 
   it("Class 10 routes keep their existing classification", () => {
@@ -57,7 +60,30 @@ describe("C12 parity · App chrome predicates", () => {
       v.unmount();
       return out;
     };
-    expect(tabs("/class-12/maths")).toEqual(["Class 12", "Class 10"]);
+    expect(tabs("/class-12/maths")).toEqual(["Class 12", "Exam Trends", "Class 10"]);
     expect(tabs("/exam-trends")).toEqual(["Home", "Exam Trends", "Practice", "Check", "Pricing"]);
+  });
+
+  it("below 1024px a Class 12 page draws the shared MobileShell header (the Class 10 one), above it none", () => {
+    setMatchMediaMatches(false);
+    const m = render(
+      <MemoryRouter initialEntries={["/class-12"]}>
+        <Routes>
+          <Route path="/class-12/*" element={<Class12App />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    expect(m.container.querySelector(".phone-shell header h1")?.textContent).toBe("Class 12");
+    m.unmount();
+    setMatchMediaMatches(true);
+    const d = render(
+      <MemoryRouter initialEntries={["/class-12"]}>
+        <Routes>
+          <Route path="/class-12/*" element={<Class12App />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    expect(d.container.querySelector(".phone-shell")).toBeNull();
+    expect(d.container.querySelector(".lt-et-hero h1")?.textContent).toBe("Class 12");
   });
 });

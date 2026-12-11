@@ -44,11 +44,24 @@ describe("C12 S1 · the class subject registry", () => {
   });
 
   it("the switcher keeps the surface only where the target serves it", () => {
-    const maths = { ...findSubject("12", "maths")!, surfaces: ["exam-trends"] as const };
+    const maths = findSubject("12", "maths")!;
     const physics = findSubject("12", "physics")!;
-    expect(switchTargetPath(maths, "exam-trends")).toBe("/class-12/maths/exam-trends");
-    expect(switchTargetPath(maths, undefined)).toBe("/class-12/maths");
-    expect(switchTargetPath(maths, "nope")).toBe("/class-12/maths");
+    const onePaper = { ...physics, status: "live" as const, surfaces: ["exam-trends"] as const };
+    expect(switchTargetPath(onePaper, "exam-trends")).toBe("/class-12/physics/exam-trends");
+    expect(switchTargetPath(onePaper, "nope")).toBe("/class-12/physics");
     expect(switchTargetPath(physics, "exam-trends")).toBe("/class-12/physics");
+    // Maths has two papers: no remembered paper -> the chooser; a remembered one -> that paper (and surface).
+    expect(switchTargetPath(maths, "exam-trends")).toBe("/class-12/maths");
+    expect(switchTargetPath(maths, "exam-trends", "applied")).toBe("/class-12/maths/applied/exam-trends");
+    expect(switchTargetPath(maths, undefined, "standard")).toBe("/class-12/maths/standard");
+    expect(switchTargetPath(maths, undefined, "bogus")).toBe("/class-12/maths");
+  });
+
+  it("Maths offers two separate papers, Standard (041) and Applied (241); no other subject has papers", () => {
+    expect(findSubject("12", "maths")!.papers!.map((p) => [p.slug, p.code])).toEqual([
+      ["standard", "041"],
+      ["applied", "241"],
+    ]);
+    for (const s of CLASS_SUBJECTS.filter((e) => e.subject !== "maths")) expect(s.papers, s.slug).toBeUndefined();
   });
 });

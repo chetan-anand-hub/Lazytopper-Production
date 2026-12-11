@@ -21,6 +21,7 @@ const svg = (children: ReactNode, size: number, sw: string) => (
   </svg>
 );
 const HOME = (s: number, w: string) => svg(<><path d="M3 11l9-8 9 8" /><path d="M5 10v10h14V10" /></>, s, w);
+const TRENDS = (s: number, w: string) => svg(<><path d="M3 3v18h18" /><path d="M7 16l4-4 4 4 4-4" /></>, s, w);
 const SWITCH = (s: number, w: string) => svg(<><path d="M7 7h11l-3-3" /><path d="M17 17H6l3 3" /></>, s, w);
 
 /** One Class 12 destination, in the sidebar's link shape (DesktopShell NavLinkItem). */
@@ -34,13 +35,21 @@ export interface Class12NavItem {
 /** The Class 12 sidebar: only destinations that exist. No Tutor, NCERT, Answer Checker or Pricing until their slices. */
 export const CLASS12_NAV_ITEMS: readonly Class12NavItem[] = [
   { to: "/class-12", label: "Class 12 Home", end: true, icon: HOME(18, "2") },
+  { to: "/class-12/maths/standard/exam-trends", label: "Exam Trends", icon: TRENDS(18, "2") },
   { to: "/", label: "Class 10", end: true, icon: SWITCH(18, "2") },
 ];
 
 /** The Class 12 mobile tab bar, in BottomNav's item shape. `go` is BottomNav's own deferred navigation. */
 export function class12BottomTabs(current: string, go: (to: string) => void) {
   return [
-    { label: "Class 12", icon: HOME(24, "2.5"), to: "/class-12", active: isClass12Route(current), onClick: () => go("/class-12") },
+    { label: "Class 12", icon: HOME(24, "2.5"), to: "/class-12", active: isClass12Route(current) && !current.endsWith("/exam-trends"), onClick: () => go("/class-12") },
+    {
+      label: "Exam Trends",
+      icon: TRENDS(24, "2.5"),
+      to: "/class-12/maths/standard/exam-trends",
+      active: current.endsWith("/exam-trends"),
+      onClick: () => go("/class-12/maths/standard/exam-trends"),
+    },
     { label: "Class 10", icon: SWITCH(24, "2.5"), to: "/browse", active: false, onClick: () => go("/browse") },
   ];
 }

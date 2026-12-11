@@ -167,4 +167,11 @@ describe("ExamTrendsClass12Maths - brand look is the Class 10 look", () => {
     expect(c10.length).toBeGreaterThan(5000);
     expect(c12).toBe(c10);
   });
+
+  it("C12 parity: the copied lt-ss (paper switch) stylesheet is byte-identical to subjectSwitch.css", async () => {
+    const { SUBJECT_SWITCH_STYLES } = await import("./examTrendsClass12.styles");
+    const c10 = readFileSync(resolve(__dirname, "../components/packs/subjectSwitch.css"), "utf8");
+    expect(c10.length).toBeGreaterThan(500);
+    expect(SUBJECT_SWITCH_STYLES).toBe(c10);
+  });
 });

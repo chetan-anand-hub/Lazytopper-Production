@@ -4,7 +4,8 @@ import { useNavigate } from "react-router-dom";
 import MobileShell from "../../components/mobile/MobileShell";
 import { useIsDesktop } from "../../hooks/useIsDesktop";
 import { EXAM_TRENDS_CLASS12_STYLES } from "../../pages/examTrendsClass12.styles";
-import { switchTargetPath, visibleSubjects } from "../registry";
+import { type ClassSubjectEntry, switchTargetPath, visibleSubjects } from "../registry";
+import { readMathsPaper } from "./paperPref";
 
 /**
  * Class12Page — the frame every Class 12 page renders in (C12 design parity, owner ruling 11 Dec 2026: Class 10 pages
@@ -55,20 +56,59 @@ export function Class12SubjectToggle({ current, surface }: { current: string; su
   const navigate = useNavigate();
   return (
     <div className="lt-et-filters" data-testid="c12-subject-switcher">
-      <span className="lt-et-seg" role="group" aria-label="Class 12 subject">
+      <span className="lt-et-seg lt-c12-seg" role="group" aria-label="Class 12 subject">
         {visibleSubjects("12").map((s) => (
           <button
             key={s.slug}
             type="button"
             aria-pressed={s.slug === current}
             data-subject={s.slug}
-            data-to={switchTargetPath(s, surface)}
-            onClick={() => navigate(switchTargetPath(s, surface))}
+            data-to={switchTargetPath(s, surface, s.papers ? readMathsPaper() : null)}
+            onClick={() => navigate(switchTargetPath(s, surface, s.papers ? readMathsPaper() : null))}
           >
             {s.label}
           </button>
         ))}
       </span>
+    </div>
+  );
+}
+
+/**
+ * The paper switch for a subject with separate papers (Maths: Standard 041 / Applied 241). The Class 10 segmented
+ * radiogroup (`lt-ss*`, SubjectSwitch on /packs) rebuilt over the registry's papers, without editing SubjectSwitch.
+ * Real radio inputs, 44px targets, a check mark on the selected one. `value` null = nothing chosen yet.
+ */
+export function Class12PaperSwitch({
+  entry,
+  value,
+  onChange,
+}: {
+  entry: ClassSubjectEntry;
+  value: string | null;
+  onChange: (paper: string) => void;
+}) {
+  if (!entry.papers) return null;
+  const name = `lt-ss-c12-${entry.slug}-paper`;
+  return (
+    <div role="radiogroup" aria-label={`Class 12 ${entry.label} paper`} className="lt-ss" data-testid="c12-paper-switch">
+      {entry.papers.map((p) => (
+        <label key={p.slug} className={value === p.slug ? "lt-ss__opt lt-ss__opt--on" : "lt-ss__opt"}>
+          <input
+            type="radio"
+            className="lt-ss__in"
+            name={name}
+            value={p.slug}
+            checked={value === p.slug}
+            onChange={() => onChange(p.slug)}
+            data-testid={`c12-paper-${p.slug}`}
+          />
+          <span className="lt-ss__txt">
+            {value === p.slug && <span className="lt-ss__tick" aria-hidden="true">&#10003;</span>}
+            {p.shortLabel} ({p.code})
+          </span>
+        </label>
+      ))}
     </div>
   );
 }
@@ -91,7 +131,7 @@ export default function Class12Page({
   const body = bare ? (
     <div data-class-level="12">{children}</div>
   ) : (
-    <div className="lt-et" data-class-level="12">
+    <div className="lt-et lt-c12-accent" data-class-level="12">
       <style>{EXAM_TRENDS_CLASS12_STYLES}</style>
       {children}
     </div>

@@ -4,6 +4,7 @@ import { MemoryRouter, Navigate, Route, Routes, useLocation, useParams } from "r
 
 import RouteCanonical from "../components/seo/RouteCanonical";
 import Class12App from "./class12/Class12App";
+import { setMatchMediaMatches } from "../test/setup";
 import { class12EquivalentPath } from "./class12GradeRedirect";
 
 afterEach(cleanup);
@@ -77,6 +78,7 @@ function MentorRedirectMirror() {
   return <Navigate to={`/topic-hub/${grade || "10"}/${subject || "Maths"}`} replace />;
 }
 function renderMentorChain(url: string) {
+  setMatchMediaMatches(true); // desktop: the page body only (App's DesktopShell owns the chrome)
   render(
     <MemoryRouter initialEntries={[url]}>
       <RouteCanonical />
@@ -117,9 +119,10 @@ describe("C12 S2 · query strings never trigger the guard", () => {
 
 describe("C12 S2 · /mentor/12/<subject> lands deterministically", () => {
   // Both redirects fire in one commit (the guard first, MentorRedirect's <Navigate> second, so the mentor hop wins),
-  // then the guard sees /topic-hub/12/<subject> and sends it to Class 12, where Class12App settles the subject.
+  // then the guard sees /topic-hub/12/<subject> and sends it to Class 12, where Class12App settles the subject (Maths:
+  // /class-12/maths/exam-trends -> the Standard paper's Exam Trends, owner ruling 11 Dec 2026).
   it.each([
-    ["/mentor/12/Maths", "/class-12/maths/exam-trends"],
+    ["/mentor/12/Maths", "/class-12/maths/standard/exam-trends"],
     ["/mentor/12/X", "/class-12"],
   ])("%s -> %s", async (from, to) => {
     renderMentorChain(from);
