@@ -22,7 +22,7 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED2: CanonicalQuestion[] = 
     "answer": "(i) 60 (ii) not one-one, onto (iii) R is an equivalence relation; [P₂] = {P₂, P₅}",
     "solutionSteps": [
       "[1 mark] (i) The 3 houses must go to 3 different students: 5 × 4 × 3 = 60 one-one functions from H to S.",
-      "[1 mark] (ii) f(P₁) = f(P₃) = Red but P₁ ≠ P₃, so f is not one-one. Every house (Red, Blue, Green) is the image of some student, so f is onto. (“not one-one” earns its mark only with a witness pair such as P₁, P₃.)",
+      "[1 mark] (ii) f(P₁) = f(P₃) = Red but P₁ ≠ P₃, so f is not one-one. Every house (Red, Blue, Green) is the image of some student, so f is onto.",
       "[0.5 mark] (iii) Reflexive: every x is in the same house as itself, so (x, x) ∈ R for every x ∈ S.",
       "[0.5 mark] Symmetric: if x and y are in the same house, then y and x are in the same house, so (x, y) ∈ R ⇒ (y, x) ∈ R.",
       "[0.5 mark] Transitive: each student is in exactly one house, so if x, y are in the same house and y, z are in the same house, then x, z are in the same house. Hence R is an equivalence relation.",
@@ -98,7 +98,7 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED2: CanonicalQuestion[] = 
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A weather station in Leh reports temperatures in degrees Fahrenheit. A reading of x °C is converted by the function f : \\(\\mathbf{R}\\) → \\(\\mathbf{R}\\), f(x) = 9x/5 + 32. For a data project, students also use the function g : \\(\\mathbf{R}\\) → \\(\\mathbf{R}\\), g(x) = x², which squares a reading. Based on the above information, answer the following questions: (i) Show that f is one-one. (ii) Show that f is onto. (iii)(a) Show that g is neither one-one nor onto.",
+    "questionText": "A weather app used in Leh converts a reading of x °C to °F by the function f : \\(\\mathbf{R}\\) → \\(\\mathbf{R}\\), f(x) = 9x/5 + 32. For a data project, students also use the function g : \\(\\mathbf{R}\\) → \\(\\mathbf{R}\\), g(x) = x², which squares a reading. Based on the above information, answer the following questions: (i) Show that f is one-one. (ii) Show that f is onto. (iii)(a) Show that g is neither one-one nor onto.",
     "answer": "(i) f is one-one (ii) f is onto (iii)(a) g(−2) = g(2), so not one-one; −1 has no pre-image, so not onto",
     "solutionSteps": [
       "[1 mark] (i) f(x₁) = f(x₂) ⇒ 9x₁/5 + 32 = 9x₂/5 + 32 ⇒ x₁ = x₂, so f is one-one.",
@@ -124,7 +124,7 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED2: CanonicalQuestion[] = 
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A weather station in Leh reports temperatures in degrees Fahrenheit. A reading of x °C is converted by the function f : \\(\\mathbf{R}\\) → \\(\\mathbf{R}\\), f(x) = 9x/5 + 32. For a data project, students also use the function g : \\(\\mathbf{R}\\) → \\(\\mathbf{R}\\), g(x) = x², which squares a reading. Based on the above information, answer the following questions: (i) Show that f is one-one. (ii) Show that f is onto. (iii)(b) Show that the function h : [0, ∞) → [0, ∞), h(x) = x², is a bijection.",
+    "questionText": "A weather app used in Leh converts a reading of x °C to °F by the function f : \\(\\mathbf{R}\\) → \\(\\mathbf{R}\\), f(x) = 9x/5 + 32. For a data project, students also use the function g : \\(\\mathbf{R}\\) → \\(\\mathbf{R}\\), g(x) = x², which squares a reading. Based on the above information, answer the following questions: (i) Show that f is one-one. (ii) Show that f is onto. (iii)(b) Show that the function h : [0, ∞) → [0, ∞), h(x) = x², is a bijection.",
     "answer": "(i) f is one-one (ii) f is onto (iii)(b) h is one-one and onto (a bijection)",
     "solutionSteps": [
       "[1 mark] (i) f(x₁) = f(x₂) ⇒ 9x₁/5 + 32 = 9x₂/5 + 32 ⇒ x₁ = x₂, so f is one-one.",
@@ -176,16 +176,15 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED2: CanonicalQuestion[] = 
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Six houses on a lane in Mysuru are numbered 1 to 6 in order, so that houses 1 and 2 are next to each other, houses 2 and 3 are next to each other, and so on up to houses 5 and 6. On the set A = {1, 2, 3, 4, 5, 6}, a relation R is defined by R = {(a, b) : houses a and b are next to each other}. Based on the above information, answer the following questions: (i) Write R in roster form. (ii) Is R transitive? Justify your answer. (iii)(b) Let R₁ be the smallest reflexive relation on A that contains R. Find the number of ordered pairs in R₁, and show that R₁ is symmetric but not transitive.",
-    "answer": "(i) R = {(1, 2), (2, 1), (2, 3), (3, 2), (3, 4), (4, 3), (4, 5), (5, 4), (5, 6), (6, 5)} (ii) not transitive (iii)(b) 16 ordered pairs; symmetric, not transitive",
+    "questionText": "Six houses on a lane in Mysuru are numbered 1 to 6 in order, so that houses 1 and 2 are next to each other, houses 2 and 3 are next to each other, and so on up to houses 5 and 6. On the set A = {1, 2, 3, 4, 5, 6}, a relation R is defined by R = {(a, b) : houses a and b are next to each other}. Based on the above information, answer the following questions: (i) Write R in roster form. (ii) Is R transitive? Justify your answer. (iii)(b) Let R₁ be the smallest reflexive relation on A that contains R. Find the number of ordered pairs in R₁, and show that R₁ is not transitive.",
+    "answer": "(i) R = {(1, 2), (2, 1), (2, 3), (3, 2), (3, 4), (4, 3), (4, 5), (5, 4), (5, 6), (6, 5)} (ii) not transitive (iii)(b) 16 ordered pairs; not transitive",
     "solutionSteps": [
       "[1 mark] (i) R = {(1, 2), (2, 1), (2, 3), (3, 2), (3, 4), (4, 3), (4, 5), (5, 4), (5, 6), (6, 5)}.",
       "[1 mark] (ii) (1, 2) ∈ R and (2, 1) ∈ R, but (1, 1) ∉ R (a house is not next to itself). So R is not transitive.",
-      "[0.5 mark] (iii)(b) R₁ = R ∪ {(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6)}, which has 10 + 6 = 16 ordered pairs.",
-      "[0.5 mark] R is symmetric (if a is next to b, then b is next to a) and each (a, a) is its own reverse, so R₁ is symmetric.",
+      "[1 mark] (iii)(b) R₁ = R ∪ {(1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6)}, which has 10 + 6 = 16 ordered pairs.",
       "[1 mark] (1, 2) ∈ R₁ and (2, 3) ∈ R₁, but (1, 3) ∉ R₁. So R₁ is not transitive."
     ],
-    "finalAnswer": "(i) R = {(1, 2), (2, 1), (2, 3), (3, 2), (3, 4), (4, 3), (4, 5), (5, 4), (5, 6), (6, 5)} (ii) not transitive (iii)(b) 16 ordered pairs; symmetric, not transitive",
+    "finalAnswer": "(i) R = {(1, 2), (2, 1), (2, 3), (3, 2), (3, 4), (4, 3), (4, 5), (5, 4), (5, 6), (6, 5)} (ii) not transitive (iii)(b) 16 ordered pairs; not transitive",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -201,7 +200,7 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED2: CanonicalQuestion[] = 
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Let \\(\\mathbf{N}\\) be the set of natural numbers and let R be the relation on \\(\\mathbf{N}\\) × \\(\\mathbf{N}\\) defined by (a, b) R (c, d) if and only if ad = bc. Show that R is an equivalence relation. Also write the equivalence class of (2, 3).",
     "answer": "R is an equivalence relation; [(2, 3)] = {(2k, 3k) : k ∈ \\(\\mathbf{N}\\)} = {(2, 3), (4, 6), (6, 9), …}",
@@ -228,14 +227,15 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED2: CanonicalQuestion[] = 
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "A relation R on \\(\\mathbf{N}\\) × \\(\\mathbf{N}\\) is defined by (a, b) R (c, d) if and only if a − c = 2(b − d). Show that R is an equivalence relation. Also write the equivalence class of (3, 1).",
     "answer": "R is an equivalence relation; [(3, 1)] = {(2b + 1, b) : b ∈ \\(\\mathbf{N}\\)} = {(3, 1), (5, 2), (7, 3), …}",
     "solutionSteps": [
-      "[1.5 marks] Reflexive: a − a = 0 = 2(b − b), so (a, b) R (a, b) for every (a, b).",
+      "[1 mark] Reflexive: a − a = 0 = 2(b − b), so (a, b) R (a, b) for every (a, b).",
       "[1 mark] Symmetric: a − c = 2(b − d) ⇒ c − a = 2(d − b) ⇒ (c, d) R (a, b).",
-      "[1.5 marks] Transitive: a − c = 2(b − d) and c − e = 2(d − f). Adding, a − e = 2(b − f), so (a, b) R (e, f). Hence R is an equivalence relation.",
+      "[1.5 marks] Transitive: (a, b) R (c, d) and (c, d) R (e, f) give a − c = 2(b − d) and c − e = 2(d − f). Adding, a − e = 2(b − f), so (a, b) R (e, f).",
+      "[0.5 mark] R is reflexive, symmetric and transitive, so R is an equivalence relation.",
       "[1 mark] (a, b) R (3, 1) ⇔ a − 3 = 2(b − 1) ⇔ a = 2b + 1. So the class of (3, 1) is {(2b + 1, b) : b ∈ \\(\\mathbf{N}\\)} = {(3, 1), (5, 2), (7, 3), …}."
     ],
     "finalAnswer": "R is an equivalence relation; [(3, 1)] = {(2b + 1, b) : b ∈ \\(\\mathbf{N}\\)} = {(3, 1), (5, 2), (7, 3), …}",
@@ -387,7 +387,7 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED2: CanonicalQuestion[] = 
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Show that the function f : \\(\\mathbf{N}\\) → \\(\\mathbf{N}\\) given by f(n) = n² − n + 1 is one-one but not onto.",
     "answer": "one-one (n + m − 1 ≠ 0); not onto (2 has no pre-image)",
@@ -522,9 +522,9 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED2: CanonicalQuestion[] = 
     ],
     "answer": "3",
     "solutionSteps": [
-      "[1 mark] R is already symmetric and becomes transitive once it is reflexive. Reflexivity needs (1, 1), (2, 2) and (3, 3); then R ∪ {(1, 1), (2, 2), (3, 3)} is an equivalence relation. So 3 pairs. Correct option: (c)."
+      "[1 mark] R is already symmetric and becomes transitive once it is reflexive. Reflexivity needs (1, 1), (2, 2) and (3, 3); then R ∪ {(1, 1), (2, 2), (3, 3)} is an equivalence relation. So 3 pairs. Correct option: (C)."
     ],
-    "finalAnswer": "(c) 3",
+    "finalAnswer": "(C) 3",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -551,9 +551,9 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED2: CanonicalQuestion[] = 
     ],
     "answer": "reflexive and transitive but not symmetric",
     "solutionSteps": [
-      "[1 mark] R contains (a, a), (b, b), (c, c), so it is reflexive. (a, b) ∈ R but (b, a) ∉ R, so it is not symmetric. The only chains are through (a, a), (a, b), (b, b), which give pairs already in R, so it is transitive. Correct option: (b)."
+      "[1 mark] R contains (a, a), (b, b), (c, c), so it is reflexive. (a, b) ∈ R but (b, a) ∉ R, so it is not symmetric. The only chains are through (a, a), (a, b), (b, b), which give pairs already in R, so it is transitive. Correct option: (B)."
     ],
-    "finalAnswer": "(b) reflexive and transitive but not symmetric",
+    "finalAnswer": "(B) reflexive and transitive but not symmetric",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -571,7 +571,7 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED2: CanonicalQuestion[] = 
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The relation R = {(1, 1), (2, 2), (3, 3), (1, 3), (3, 1)} on the set {1, 2, 3} is an equivalence relation.\nReason (R): Every relation that is reflexive and symmetric is also transitive.",
+    "questionText": "Assertion (A): The relation S = {(1, 1), (2, 2), (3, 3), (1, 3), (3, 1)} on the set {1, 2, 3} is an equivalence relation.\nReason (R): Every relation that is reflexive and symmetric is also transitive.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -580,9 +580,9 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED2: CanonicalQuestion[] = 
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] A is true: R is reflexive, symmetric, and transitive ((1, 3), (3, 1) give (1, 1) ∈ R and (3, 1), (1, 3) give (3, 3) ∈ R). R is false: for example {(1, 1), (2, 2), (3, 3), (1, 2), (2, 1), (2, 3), (3, 2)} on {1, 2, 3} is reflexive and symmetric but not transitive, as (1, 3) is missing. Correct option: (c)."
+      "[1 mark] Assertion (A) is true: S is reflexive, symmetric and transitive ((1, 3), (3, 1) give (1, 1) ∈ S, and (3, 1), (1, 3) give (3, 3) ∈ S). Reason (R) is false: for example {(1, 1), (2, 2), (3, 3), (1, 2), (2, 1), (2, 3), (3, 2)} on {1, 2, 3} is reflexive and symmetric but not transitive, as (1, 3) is missing. Correct option: (C)."
     ],
-    "finalAnswer": "(c) Assertion (A) is true and Reason (R) is false.",
+    "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -609,9 +609,9 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED2: CanonicalQuestion[] = 
     ],
     "answer": "2",
     "solutionSteps": [
-      "[1 mark] An equivalence relation splits the set into classes. 1 and 2 must share a class, and so must 3 and 4. So the classes are either {1, 2} and {3, 4}, or the single class {1, 2, 3, 4}: 2 relations. Correct option: (b)."
+      "[1 mark] An equivalence relation splits the set into classes. 1 and 2 must share a class, and so must 3 and 4. So the classes are either {1, 2} and {3, 4}, or the single class {1, 2, 3, 4}: 2 relations. Correct option: (B)."
     ],
-    "finalAnswer": "(b) 2",
+    "finalAnswer": "(B) 2",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -638,9 +638,9 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED2: CanonicalQuestion[] = 
     ],
     "answer": "4",
     "solutionSteps": [
-      "[1 mark] Reflexive needs (1, 1), (2, 2), (3, 3). Transitive needs (1, 3), from (1, 2) and (2, 3). The relation {(1, 1), (2, 2), (3, 3), (1, 2), (2, 3), (1, 3)} is reflexive and transitive (it need not be symmetric). So 4 pairs. Correct option: (b)."
+      "[1 mark] Reflexive needs (1, 1), (2, 2), (3, 3). Transitive needs (1, 3), from (1, 2) and (2, 3). The relation {(1, 1), (2, 2), (3, 3), (1, 2), (2, 3), (1, 3)} is reflexive and transitive (it need not be symmetric). So 4 pairs. Correct option: (B)."
     ],
-    "finalAnswer": "(b) 4",
+    "finalAnswer": "(B) 4",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -658,7 +658,7 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED2: CanonicalQuestion[] = 
     "format": "Assertion-Reasoning",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The relation R on \\(\\mathbf{N}\\) defined by a R b if a divides b is not an equivalence relation.\nReason (R): R is reflexive and transitive.",
+    "questionText": "Assertion (A): The relation S on \\(\\mathbf{N}\\) defined by a S b if a divides b is not an equivalence relation.\nReason (R): S is reflexive and transitive.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -667,9 +667,9 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED2: CanonicalQuestion[] = 
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: 2 divides 4 but 4 does not divide 2, so R is not symmetric and hence not an equivalence relation. R is true: a divides a, and if a divides b and b divides c then a divides c. But reflexivity and transitivity do not explain why R fails to be an equivalence relation; the failure is the lack of symmetry. Correct option: (b)."
+      "[1 mark] Assertion (A) is true: 2 divides 4 but 4 does not divide 2, so S is not symmetric and hence not an equivalence relation. Reason (R) is true: a divides a, and if a divides b and b divides c then a divides c. But Reason (R) does not explain Assertion (A): S fails to be an equivalence relation because it is not symmetric, and being reflexive and transitive is not the cause. Correct option: (B)."
     ],
-    "finalAnswer": "(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -687,13 +687,13 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED2: CanonicalQuestion[] = 
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Let A = {0, 1, 2, …, 10} and let R be the equivalence relation on A given by R = {(a, b) : |a − b| is divisible by 4}. Write the equivalence classes [3] and [0].",
-    "answer": "[3] = {3, 7}; [0] = {0, 4, 8}",
+    "questionText": "Let A = {0, 1, 2, …, 10} and R = {(a, b) : |a − b| is divisible by 4}. Show that R is transitive, and write the equivalence class [3].",
+    "answer": "R is transitive; [3] = {3, 7}",
     "solutionSteps": [
-      "[1 mark] [3] = {b ∈ A : |3 − b| is divisible by 4} = {3, 7}.",
-      "[1 mark] [0] = {b ∈ A : |b| is divisible by 4} = {0, 4, 8}."
+      "[1 mark] If (a, b) ∈ R and (b, c) ∈ R, then a − b = 4m and b − c = 4n for integers m, n, so a − c = 4(m + n) and (a, c) ∈ R. Hence R is transitive.",
+      "[1 mark] [3] = {b ∈ A : |3 − b| is divisible by 4} = {3, 7}."
     ],
-    "finalAnswer": "[3] = {3, 7}; [0] = {0, 4, 8}",
+    "finalAnswer": "R is transitive; [3] = {3, 7}",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -711,13 +711,14 @@ export const C12_MATHS_RELATIONS_AND_FUNCTIONS_AUTHORED2: CanonicalQuestion[] = 
     "format": "VSA",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Let A = {1, 2, 3, …, 12} and let R be the equivalence relation on A given by R = {(a, b) : |a − b| is a multiple of 5}. Write the equivalence classes [2] and [5].",
-    "answer": "[2] = {2, 7, 12}; [5] = {5, 10}",
+    "questionText": "Let A = {1, 2, 3, …, 12} and R = {(a, b) : |a − b| is a multiple of 5}. Show that R is symmetric, and write the equivalence classes [2] and [5].",
+    "answer": "R is symmetric; [2] = {2, 7, 12}; [5] = {5, 10}",
     "solutionSteps": [
-      "[1 mark] [2] = {b ∈ A : |2 − b| is a multiple of 5} = {2, 7, 12}.",
-      "[1 mark] [5] = {b ∈ A : |5 − b| is a multiple of 5} = {5, 10}."
+      "[1 mark] |a − b| = |b − a|, so if |a − b| is a multiple of 5 then so is |b − a|: (a, b) ∈ R ⇒ (b, a) ∈ R. Hence R is symmetric.",
+      "[0.5 mark] [2] = {b ∈ A : |2 − b| is a multiple of 5} = {2, 7, 12}.",
+      "[0.5 mark] [5] = {b ∈ A : |5 − b| is a multiple of 5} = {5, 10}."
     ],
-    "finalAnswer": "[2] = {2, 7, 12}; [5] = {5, 10}",
+    "finalAnswer": "R is symmetric; [2] = {2, 7, 12}; [5] = {5, 10}",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",

@@ -25,7 +25,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
       "[0.5 mark] I.F. = \\(e^{\\int \\frac{2}{y}\\,dy} = e^{2 \\log y}\\) = y².",
       "[0.5 mark] The solution is x · y² = ∫ y³ log y dy.",
       "[1 mark] By parts: ∫ y³ log y dy = (y⁴/4) log y − ∫ (y⁴/4)(1/y) dy = (y⁴/4) log y − y⁴/16.",
-      "[0.5 mark] Hence x y² = (y⁴/4) log y − y⁴/16 + C, i.e. x = (y²/4) log y − y²/16 + C/y² (16xy² = 4y⁴ log y − y⁴ + C₁ is also accepted)."
+      "[0.5 mark] Hence x y² = (y⁴/4) log y − y⁴/16 + C, i.e. x = (y²/4) log y − y²/16 + C/y². Equivalently, 16xy² = 4y⁴ log y − y⁴ + C₁."
     ],
     "finalAnswer": "x y² = (y⁴/4) log y − y⁴/16 + C (or x = (y²/4) log y − y²/16 + C/y²)",
     "isCompetencyBased": false,
@@ -99,17 +99,16 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A cup of tea at 90 °C is left on a table in a room in Darjeeling that is kept at 30 °C. By Newton's law of cooling, the temperature T (in °C) of the tea t minutes later satisfies \\(\\frac{dT}{dt} = -k(T - 30)\\), where k > 0 is a constant. Based on the above information, answer the following questions: (i) Write the differential equation with its variables separated, and state its order. (ii) Find T in terms of k and t. (iii)(a) The tea cools to 60 °C in 10 minutes. Find k, and the time taken for the tea to cool to 45 °C.",
-    "answer": "(i) \\(\\frac{dT}{T - 30} = -k\\,dt\\), order 1 (ii) \\(T = 30 + 60e^{-kt}\\) (iii)(a) k = (log 2)/10; 20 minutes",
+    "questionText": "A cup of tea at 90 °C is left on a table in a room in Darjeeling that is kept at 30 °C. By Newton's law of cooling, the temperature T (in °C) of the tea t minutes later satisfies \\(\\frac{dT}{dt} = -k(T - 30)\\), where k > 0 is a constant. Based on the above information, answer the following questions: (i) Write the order and the degree of the differential equation. (ii) Find T in terms of k and t. (iii)(a) The tea cools to 60 °C in 10 minutes. Find k, and the time taken for the tea to cool to 45 °C.",
+    "answer": "(i) order 1, degree 1 (ii) \\(T = 30 + 60e^{-kt}\\) (iii)(a) k = (log 2)/10; 20 minutes",
     "solutionSteps": [
-      "[0.5 mark] (i) \\(\\frac{dT}{T - 30} = -k\\,dt\\).",
-      "[0.5 mark] The highest derivative is \\(\\frac{dT}{dt}\\), so the order is 1.",
-      "[0.5 mark] (ii) Integrating, log|T − 30| = −kt + C; T = 90 at t = 0 gives C = log 60.",
+      "[1 mark] (i) The highest derivative is \\(\\frac{dT}{dt}\\), of first order, and it occurs to the first power: order 1, degree 1.",
+      "[0.5 mark] (ii) \\(\\frac{dT}{T - 30} = -k\\,dt\\), so log|T − 30| = −kt + C; T = 90 at t = 0 gives C = log 60.",
       "[0.5 mark] So T − 30 = \\(60e^{-kt}\\), i.e. \\(T = 30 + 60e^{-kt}\\).",
       "[1 mark] (iii)(a) T = 60 at t = 10: \\(30 = 60e^{-10k}\\), so \\(e^{-10k} = \\frac{1}{2}\\) and k = (log 2)/10.",
       "[1 mark] For T = 45: \\(15 = 60e^{-kt}\\), so \\(e^{-kt} = \\frac{1}{4}\\), kt = 2 log 2 and t = 2 log 2 × 10/(log 2) = 20 minutes."
     ],
-    "finalAnswer": "(i) \\(\\frac{dT}{T - 30} = -k\\,dt\\), order 1 (ii) \\(T = 30 + 60e^{-kt}\\) (iii)(a) k = (log 2)/10; 20 minutes",
+    "finalAnswer": "(i) order 1, degree 1 (ii) \\(T = 30 + 60e^{-kt}\\) (iii)(a) k = (log 2)/10; 20 minutes",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -127,17 +126,16 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A cup of tea at 90 °C is left on a table in a room in Darjeeling that is kept at 30 °C. By Newton's law of cooling, the temperature T (in °C) of the tea t minutes later satisfies \\(\\frac{dT}{dt} = -k(T - 30)\\), where k > 0 is a constant. Based on the above information, answer the following questions: (i) Write the differential equation with its variables separated, and state its order. (ii) Find T in terms of k and t. (iii)(b) Given that k = (log 2)/10, find the temperature of the tea after 30 minutes.",
-    "answer": "(i) \\(\\frac{dT}{T - 30} = -k\\,dt\\), order 1 (ii) \\(T = 30 + 60e^{-kt}\\) (iii)(b) 37.5 °C",
+    "questionText": "A cup of tea at 90 °C is left on a table in a room in Darjeeling that is kept at 30 °C. By Newton's law of cooling, the temperature T (in °C) of the tea t minutes later satisfies \\(\\frac{dT}{dt} = -k(T - 30)\\), where k > 0 is a constant. Based on the above information, answer the following questions: (i) Write the order and the degree of the differential equation. (ii) Find T in terms of k and t. (iii)(b) Given that k = (log 2)/10, find the temperature of the tea after 30 minutes.",
+    "answer": "(i) order 1, degree 1 (ii) \\(T = 30 + 60e^{-kt}\\) (iii)(b) 37.5 °C",
     "solutionSteps": [
-      "[0.5 mark] (i) \\(\\frac{dT}{T - 30} = -k\\,dt\\).",
-      "[0.5 mark] The highest derivative is \\(\\frac{dT}{dt}\\), so the order is 1.",
-      "[0.5 mark] (ii) Integrating, log|T − 30| = −kt + C; T = 90 at t = 0 gives C = log 60.",
+      "[1 mark] (i) The highest derivative is \\(\\frac{dT}{dt}\\), of first order, and it occurs to the first power: order 1, degree 1.",
+      "[0.5 mark] (ii) \\(\\frac{dT}{T - 30} = -k\\,dt\\), so log|T − 30| = −kt + C; T = 90 at t = 0 gives C = log 60.",
       "[0.5 mark] So T − 30 = \\(60e^{-kt}\\), i.e. \\(T = 30 + 60e^{-kt}\\).",
       "[1 mark] (iii)(b) \\(T(30) = 30 + 60e^{-30k} = 30 + 60e^{-3\\log 2}\\).",
       "[1 mark] \\(e^{-3\\log 2} = \\frac{1}{8}\\), so T(30) = 30 + 60/8 = 37.5 °C."
     ],
-    "finalAnswer": "(i) \\(\\frac{dT}{T - 30} = -k\\,dt\\), order 1 (ii) \\(T = 30 + 60e^{-kt}\\) (iii)(b) 37.5 °C",
+    "finalAnswer": "(i) order 1, degree 1 (ii) \\(T = 30 + 60e^{-kt}\\) (iii)(b) 37.5 °C",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -155,16 +153,16 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Water drains from a cylindrical tank on a rooftop in Jaipur through a small tap at its base. The depth h of the water (in metres) t hours after the tap is opened satisfies \\(\\frac{dh}{dt} = -k\\sqrt{h}\\), where k > 0 is a constant. Based on the above information, answer the following questions: (i) Write the order and the degree of the differential equation. (ii) Find the general solution of the differential equation. (iii)(a) The depth is 4 m when the tap is opened and 1 m after 1 hour. Find k and the constant of integration.",
-    "answer": "(i) order 1, degree 1 (ii) 2√h = −kt + C (iii)(a) k = 2, C = 4",
+    "questionText": "Water drains from the cylindrical overhead tank of a housing society in Jaipur through a valve at its base. The depth h of the water (in metres) t hours after the valve is opened satisfies \\(\\frac{dh}{dt} = -k\\sqrt{h}\\), where k > 0 is a constant. Based on the above information, answer the following questions: (i) Write the order and the degree of the differential equation. (ii) Find the general solution of the differential equation. (iii)(a) The depth is 4 m when the valve is opened and 1 m after 1 hour. Find k.",
+    "answer": "(i) order 1, degree 1 (ii) 2√h = −kt + C (iii)(a) k = 2",
     "solutionSteps": [
       "[1 mark] (i) The only derivative is \\(\\frac{dh}{dt}\\), of first order and first power: order 1, degree 1.",
       "[0.5 mark] (ii) Separating the variables, \\(\\frac{dh}{\\sqrt{h}} = -k\\,dt\\).",
       "[0.5 mark] Integrating, 2√h = −kt + C.",
-      "[1 mark] (iii)(a) h = 4 at t = 0: 2√4 = C, so C = 4.",
-      "[1 mark] h = 1 at t = 1: 2√1 = −k + 4, so k = 2."
+      "[1 mark] (iii)(a) Using 2√h = −kt + C: h = 4 at t = 0 gives 2√4 = C, so C = 4.",
+      "[1 mark] h = 1 at t = 1: 2√1 = −k + 4, so k = 2. (Any equivalent form of the solution, such as √h = −kt/2 + C′ with C′ = 2, gives the same k.)"
     ],
-    "finalAnswer": "(i) order 1, degree 1 (ii) 2√h = −kt + C (iii)(a) k = 2, C = 4",
+    "finalAnswer": "(i) order 1, degree 1 (ii) 2√h = −kt + C (iii)(a) k = 2",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -180,18 +178,18 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Water drains from a cylindrical tank on a rooftop in Jaipur through a small tap at its base. The depth h of the water (in metres) t hours after the tap is opened satisfies \\(\\frac{dh}{dt} = -k\\sqrt{h}\\), where k > 0 is a constant. Based on the above information, answer the following questions: (i) Write the order and the degree of the differential equation. (ii) Find the general solution of the differential equation. (iii)(b) If the depth is 4 m when the tap is opened and k = 2, find the time after which the tank is empty, and the depth of water after 30 minutes.",
-    "answer": "(i) order 1, degree 1 (ii) 2√h = −kt + C (iii)(b) empty after 2 hours; depth 2.25 m after 30 minutes",
+    "questionText": "Water drains from the cylindrical overhead tank of a housing society in Jaipur through a valve at its base. The depth h of the water (in metres) t hours after the valve is opened satisfies \\(\\frac{dh}{dt} = -k\\sqrt{h}\\), where k > 0 is a constant. Based on the above information, answer the following questions: (i) Write the order and the degree of the differential equation. (ii) Find the general solution of the differential equation. (iii)(b) If the depth is 4 m when the valve is opened and k = 2, find the depth of the water half an hour after the valve is opened.",
+    "answer": "(i) order 1, degree 1 (ii) 2√h = −kt + C (iii)(b) 2.25 m",
     "solutionSteps": [
       "[1 mark] (i) The only derivative is \\(\\frac{dh}{dt}\\), of first order and first power: order 1, degree 1.",
       "[0.5 mark] (ii) Separating the variables, \\(\\frac{dh}{\\sqrt{h}} = -k\\,dt\\).",
       "[0.5 mark] Integrating, 2√h = −kt + C.",
-      "[1 mark] (iii)(b) h = 4 at t = 0 gives C = 4, so 2√h = 4 − 2t, i.e. √h = 2 − t. The tank is empty when h = 0, i.e. after t = 2 hours.",
-      "[1 mark] After 30 minutes, t = 1/2: √h = 2 − 1/2 = 3/2, so h = 9/4 = 2.25 m."
+      "[1 mark] (iii)(b) h = 4 at t = 0 gives C = 4, so 2√h = 4 − 2t, i.e. √h = 2 − t (0 ≤ t ≤ 2).",
+      "[1 mark] Half an hour is t = 1/2: √h = 2 − 1/2 = 3/2, so h = 9/4 = 2.25 m."
     ],
-    "finalAnswer": "(i) order 1, degree 1 (ii) 2√h = −kt + C (iii)(b) empty after 2 hours; depth 2.25 m after 30 minutes",
+    "finalAnswer": "(i) order 1, degree 1 (ii) 2√h = −kt + C (iii)(b) 2.25 m",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -234,7 +232,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "On a fish farm in Andhra Pradesh, the number P of fish in a pond t months after it is stocked changes according to \\(\\frac{dP}{dt} = \\frac{P - 900}{2}\\). The equation allows both for natural growth and for the fish taken out each month. Based on the above information, answer the following questions: (i) Write the order and the degree of the differential equation. (ii) Find the general solution of the differential equation. (iii)(b) If the pond is stocked with 1000 fish, find P in terms of t, and the number of fish after 2 log 3 months.",
     "answer": "(i) order 1, degree 1 (ii) \\(P = 900 + Ae^{t/2}\\) (iii)(b) \\(P = 900 + 100e^{t/2}\\); 1200 fish",
@@ -293,9 +291,9 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
     "questionText": "Solve the differential equation x \\(\\frac{dy}{dx}\\) = y + 2x, x > 0.",
     "answer": "y = 2x log x + Cx",
     "solutionSteps": [
-      "[1 mark] Dividing by x: \\(\\frac{dy}{dx} - \\frac{1}{x}y = 2\\), a linear equation with P = −1/x and Q = 2.",
+      "[0.5 mark] Dividing by x: \\(\\frac{dy}{dx} - \\frac{1}{x}y = 2\\), a linear equation with P = −1/x and Q = 2.",
       "[1 mark] I.F. = \\(e^{\\int -\\frac{1}{x}\\,dx} = e^{-\\log x}\\) = 1/x.",
-      "[0.5 mark] The solution is y · (1/x) = ∫ 2 · (1/x) dx = 2 log x + C.",
+      "[1 mark] The solution is y · (1/x) = ∫ 2 · (1/x) dx = 2 log x + C.",
       "[0.5 mark] So y = 2x log x + Cx."
     ],
     "finalAnswer": "y = 2x log x + Cx",
@@ -319,9 +317,9 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
     "questionText": "Solve the differential equation \\(\\frac{dy}{dx} + 2y = e^{-x}\\).",
     "answer": "\\(y = e^{-x} + Ce^{-2x}\\)",
     "solutionSteps": [
-      "[1 mark] This is linear in y with P = 2 and \\(Q = e^{-x}\\).",
+      "[0.5 mark] This is linear in y with P = 2 and \\(Q = e^{-x}\\).",
       "[1 mark] I.F. = \\(e^{\\int 2\\,dx} = e^{2x}\\).",
-      "[0.5 mark] The solution is \\(y e^{2x} = \\int e^{-x} e^{2x}\\,dx = \\int e^{x}\\,dx = e^{x} + C\\).",
+      "[1 mark] The solution is \\(y e^{2x} = \\int e^{-x} e^{2x}\\,dx = \\int e^{x}\\,dx = e^{x} + C\\).",
       "[0.5 mark] So \\(y = e^{-x} + Ce^{-2x}\\)."
     ],
     "finalAnswer": "\\(y = e^{-x} + Ce^{-2x}\\)",
@@ -423,9 +421,9 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
     "questionText": "Find the particular solution of the differential equation \\(\\frac{dy}{dx}\\) + y tan x = cos x, 0 ≤ x < π/2, given that y = 1 when x = 0.",
     "answer": "y = (x + 1) cos x",
     "solutionSteps": [
-      "[1 mark] This is linear in y with P = tan x and Q = cos x.",
+      "[0.5 mark] This is linear in y with P = tan x and Q = cos x.",
       "[1 mark] I.F. = \\(e^{\\int \\tan x\\,dx} = e^{\\log \\sec x}\\) = sec x.",
-      "[0.5 mark] The solution is y sec x = ∫ cos x sec x dx = ∫ 1 dx = x + C.",
+      "[1 mark] The solution is y sec x = ∫ cos x sec x dx = ∫ 1 dx = x + C.",
       "[0.5 mark] y = 1 when x = 0 gives C = 1, so y sec x = x + 1, i.e. y = (x + 1) cos x."
     ],
     "finalAnswer": "y = (x + 1) cos x",
@@ -553,10 +551,10 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
     "questionText": "Find the particular solution of the differential equation y \\(\\frac{dx}{dy}\\) + x = 3y², y > 0, given that x = 2 when y = 1.",
     "answer": "xy = y³ + 1",
     "solutionSteps": [
-      "[0.5 mark] \\(\\frac{dx}{dy} + \\frac{1}{y}x = 3y\\), linear in x; I.F. = \\(e^{\\int \\frac{1}{y}\\,dy}\\) = y.",
+      "[0.5 mark] \\(\\frac{dx}{dy} + \\frac{1}{y}x = 3y\\), linear in x.",
+      "[1 mark] I.F. = \\(e^{\\int \\frac{1}{y}\\,dy}\\) = y.",
       "[1 mark] xy = ∫ 3y · y dy = y³ + C.",
-      "[1 mark] x = 2 when y = 1: 2 = 1 + C, so C = 1.",
-      "[0.5 mark] The particular solution is xy = y³ + 1."
+      "[0.5 mark] x = 2 when y = 1 gives 2 = 1 + C, so C = 1: the particular solution is xy = y³ + 1."
     ],
     "finalAnswer": "xy = y³ + 1",
     "isCompetencyBased": false,
@@ -653,7 +651,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Find the particular solution of the differential equation cos y dx + (x sin y − cos³y) dy = 0, −π/2 < y < π/2, given that x = 1 when y = 0.",
     "answer": "x sec y = 1 + sin y, i.e. x = cos y (1 + sin y)",
@@ -707,7 +705,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "The degree of the differential equation \\(\\left(\\frac{d^{2}y}{dx^{2}}\\right)^{3} + \\sin\\left(\\frac{dy}{dx}\\right) = 0\\) is",
     "options": [
@@ -718,9 +716,9 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "not defined",
     "solutionSteps": [
-      "[1 mark] The term \\(\\sin\\left(\\frac{dy}{dx}\\right)\\) is not a polynomial in the derivative, so the equation is not a polynomial equation in its derivatives and its degree is not defined. Correct option: (d)."
+      "[1 mark] The term \\(\\sin\\left(\\frac{dy}{dx}\\right)\\) is not a polynomial in the derivative, so the equation is not a polynomial equation in its derivatives and its degree is not defined. Correct option: (D)."
     ],
-    "finalAnswer": "(d) not defined",
+    "finalAnswer": "(D) not defined",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -747,9 +745,9 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "2 and 2",
     "solutionSteps": [
-      "[1 mark] Squaring to remove the fractional power: \\(\\left[1 + \\left(\\frac{dy}{dx}\\right)^{2}\\right]^{3} = 16\\left(\\frac{d^{2}y}{dx^{2}}\\right)^{2}\\). The highest derivative is of order 2 and it now appears to the power 2: order 2, degree 2. Correct option: (a)."
+      "[1 mark] Squaring to remove the fractional power: \\(\\left[1 + \\left(\\frac{dy}{dx}\\right)^{2}\\right]^{3} = 16\\left(\\frac{d^{2}y}{dx^{2}}\\right)^{2}\\). The highest derivative is of order 2 and it now appears to the power 2: order 2, degree 2. Correct option: (A)."
     ],
-    "finalAnswer": "(a) 2 and 2",
+    "finalAnswer": "(A) 2 and 2",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -776,9 +774,9 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "2 and 3",
     "solutionSteps": [
-      "[1 mark] Cubing both sides: \\(\\left(\\frac{d^{2}y}{dx^{2}}\\right)^{3} = y + \\left(\\frac{dy}{dx}\\right)^{2}\\), a polynomial equation in the derivatives. The highest derivative is of order 2 and occurs to the power 3: order 2, degree 3. Correct option: (a)."
+      "[1 mark] Cubing both sides: \\(\\left(\\frac{d^{2}y}{dx^{2}}\\right)^{3} = y + \\left(\\frac{dy}{dx}\\right)^{2}\\), a polynomial equation in the derivatives. The highest derivative is of order 2 and occurs to the power 3: order 2, degree 3. Correct option: (A)."
     ],
-    "finalAnswer": "(a) 2 and 3",
+    "finalAnswer": "(A) 2 and 3",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -794,7 +792,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Assertion (A): The degree of the differential equation \\(e^{dy/dx} + \\frac{dy}{dx} = x\\) is not defined.\nReason (R): The degree of a differential equation is defined only when it is a polynomial equation in its derivatives.",
     "options": [
@@ -805,9 +803,9 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] The term \\(e^{dy/dx}\\) is not a polynomial in dy/dx, so the degree is not defined: A is true. R is the condition for the degree to be defined, which is true and explains A. Correct option: (a)."
+      "[1 mark] The term \\(e^{dy/dx}\\) is not a polynomial in dy/dx, so the degree is not defined: Assertion (A) is true. Reason (R) states the condition for the degree to be defined; it is true and it explains Assertion (A). Correct option: (A)."
     ],
-    "finalAnswer": "(a) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -823,7 +821,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Assertion (A): The differential equation \\(\\left(\\frac{d^{3}y}{dx^{3}}\\right)^{2} + \\left(\\frac{d^{2}y}{dx^{2}}\\right)^{3} + y = 0\\) has order 3 and degree 3.\nReason (R): When a differential equation is a polynomial equation in its derivatives, its degree is the highest power of the highest-order derivative in it.",
     "options": [
@@ -834,9 +832,9 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] The highest-order derivative is \\(\\frac{d^{3}y}{dx^{3}}\\) (order 3), and its power is 2, so the degree is 2, not 3. The power 3 belongs to the second derivative, which is not the highest order. So A is false and R is true. Correct option: (d)."
+      "[1 mark] The highest-order derivative is \\(\\frac{d^{3}y}{dx^{3}}\\) (order 3), and its power is 2, so the degree is 2, not 3. The power 3 belongs to the second derivative, which is not the highest order. So Assertion (A) is false and Reason (R) is true. Correct option: (D)."
     ],
-    "finalAnswer": "(d) Assertion (A) is false and Reason (R) is true.",
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -852,7 +850,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Which of the following functions is a solution of the differential equation \\(\\frac{d^{2}y}{dx^{2}} - 3\\frac{dy}{dx} + 2y = 0\\)?",
     "options": [
@@ -863,9 +861,9 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "\\(y = e^{2x}\\)",
     "solutionSteps": [
-      "[1 mark] For \\(y = e^{2x}\\): y′ = \\(2e^{2x}\\), y″ = \\(4e^{2x}\\) and \\(4e^{2x} - 6e^{2x} + 2e^{2x} = 0\\). For the others the left side is \\(6e^{-x}\\), \\(2e^{3x}\\) and \\(-e^{x}\\), none of which is zero. Correct option: (a)."
+      "[1 mark] For \\(y = e^{2x}\\): y′ = \\(2e^{2x}\\), y″ = \\(4e^{2x}\\) and \\(4e^{2x} - 6e^{2x} + 2e^{2x} = 0\\). For the others the left side is \\(6e^{-x}\\), \\(2e^{3x}\\) and \\(-e^{x}\\), none of which is zero. Correct option: (A)."
     ],
-    "finalAnswer": "(a) \\(y = e^{2x}\\)",
+    "finalAnswer": "(A) \\(y = e^{2x}\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -881,7 +879,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Easy",
     "bloomSkill": "Analysing",
     "questionText": "The number of arbitrary constants in a particular solution of a differential equation of order 3 is",
     "options": [
@@ -892,9 +890,9 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "0",
     "solutionSteps": [
-      "[1 mark] The general solution of an equation of order 3 has 3 arbitrary constants, but a particular solution is obtained by giving them definite values, so it has no arbitrary constants. Correct option: (a)."
+      "[1 mark] The general solution of an equation of order 3 has 3 arbitrary constants, but a particular solution is obtained by giving them definite values, so it has no arbitrary constants. Correct option: (A)."
     ],
-    "finalAnswer": "(a) 0",
+    "finalAnswer": "(A) 0",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -910,7 +908,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Which of the following is the general solution of the differential equation \\(\\frac{d^{2}y}{dx^{2}} + y = 0\\)?",
     "options": [
@@ -921,9 +919,9 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "y = A cos x + B sin x",
     "solutionSteps": [
-      "[1 mark] y = A cos x + B sin x gives y″ = −A cos x − B sin x = −y, so it is a solution, and it has 2 arbitrary constants, equal to the order. y = A cos x has only one constant and y = sin x + cos x has none (it is a particular solution). y = A sin x + 1 gives y″ + y = 1 ≠ 0. Correct option: (a)."
+      "[1 mark] y = A cos x + B sin x gives y″ = −A cos x − B sin x = −y, so it is a solution, and it has 2 arbitrary constants, equal to the order. y = A cos x has only one constant and y = sin x + cos x has none (it is a particular solution). y = A sin x + 1 gives y″ + y = 1 ≠ 0. Correct option: (A)."
     ],
-    "finalAnswer": "(a) y = A cos x + B sin x",
+    "finalAnswer": "(A) y = A cos x + B sin x",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",

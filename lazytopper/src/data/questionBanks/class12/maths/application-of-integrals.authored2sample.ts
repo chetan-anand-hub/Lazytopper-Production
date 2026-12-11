@@ -23,7 +23,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED2_SAMPLE: CanonicalQuest
       "[1.5 marks] Solving the lines in pairs gives the vertices (½ each): A(0, 2) from 2x − y + 2 = 0 and x + 3y = 6; B(2, 6) from 2x − y + 2 = 0 and 3x + 2y = 18; C(6, 0) from 3x + 2y = 18 and x + 3y = 6.",
       "[1 mark] Diagram: triangle ABC with AB on y = 2x + 2, BC on y = (18 − 3x)/2 and AC on y = (6 − x)/3; the region inside the triangle is shaded. AB and BC lie above AC.",
       "[1 mark] Area = \\(\\int_{0}^{2} (2x + 2)\\,dx + \\int_{2}^{6} \\frac{18 - 3x}{2}\\,dx - \\int_{0}^{6} \\frac{6 - x}{3}\\,dx\\).",
-      "[1 mark] \\(\\Big[ x^{2} + 2x \\Big]_{0}^{2}\\) = 8; \\(\\frac{1}{2} \\Big[ 18x - \\frac{3x^{2}}{2} \\Big]_{2}^{6}\\) = (1/2)(54 − 30) = 12; \\(\\frac{1}{3} \\Big[ 6x - \\frac{x^{2}}{2} \\Big]_{0}^{6}\\) = 6 (½ if one of the three is wrong).",
+      "[1 mark] \\(\\Big[ x^{2} + 2x \\Big]_{0}^{2}\\) = 8; \\(\\frac{1}{2} \\Big[ 18x - \\frac{3x^{2}}{2} \\Big]_{2}^{6}\\) = (1/2)(54 − 30) = 12; \\(\\frac{1}{3} \\Big[ 6x - \\frac{x^{2}}{2} \\Big]_{0}^{6}\\) = 6.",
       "[0.5 mark] Area = 8 + 12 − 6 = 14 sq. units."
     ],
     "finalAnswer": "14 sq. units",

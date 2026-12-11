@@ -23,7 +23,7 @@ export const C12_MATHS_VECTORS_AUTHORED2_SAMPLE: CanonicalQuestion[] = [
       "[1 mark] (i) \\(|\\overrightarrow{OA}|\\) = √(400 + 100 + 400) = 30 m and \\(|\\overrightarrow{OB}|\\) = √(3600 + 400 + 900) = 70 m.",
       "[1 mark] (ii) \\(\\overrightarrow{OA} \\cdot \\overrightarrow{OB}\\) = 1200 + 200 + 600 = 2000, so cos θ = 2000/(30 × 70) = 20/21.",
       "[1 mark] (iii) \\(\\overrightarrow{OA} \\times \\overrightarrow{OB} = \\begin{vmatrix} \\hat{\\imath} & \\hat{\\jmath} & \\hat{k} \\\\ 20 & 10 & 20 \\\\ 60 & 20 & 30 \\end{vmatrix} = -100\\hat{\\imath} + 600\\hat{\\jmath} - 200\\hat{k}\\).",
-      "[1 mark] Area of triangle OAB = (1/2)\\(|\\overrightarrow{OA} \\times \\overrightarrow{OB}|\\) = (1/2) × 100√(1 + 36 + 4) = 50√41 m². (Alternative accepted: area = ½·|OA|·|OB|·sin θ = ½ × 30 × 70 × √41/21 = 50√41 m², using cos θ = 20/21 from (ii). Award full marks.)"
+      "[1 mark] Area of triangle OAB = (1/2)\\(|\\overrightarrow{OA} \\times \\overrightarrow{OB}|\\) = (1/2) × 100√(1 + 36 + 4) = 50√41 m². Alternative: using cos θ = 20/21 from (ii), sin θ = √41/21 and the area = ½ × OA × OB × sin θ = ½ × 30 × 70 × √41/21 = 50√41 m²."
     ],
     "finalAnswer": "(i) OA = 30 m, OB = 70 m (ii) 20/21 (iii) 50√41 m²",
     "isCompetencyBased": true,

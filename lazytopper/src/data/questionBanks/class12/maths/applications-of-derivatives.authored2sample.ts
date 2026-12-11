@@ -49,7 +49,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2_SAMPLE: CanonicalQu
     "answer": "(i) t = 2 and t = 5 (ii) strictly increasing on [0, 2] and [5, 6], strictly decreasing on [2, 5] (iii) local maximum height 62 m at t = 2 min; local minimum height 35 m at t = 5 min",
     "solutionSteps": [
       "[1 mark] (i) h′(t) = 6t² − 42t + 60 = 6(t − 2)(t − 5). h′(t) = 0 gives t = 2 and t = 5.",
-      "[1 mark] (ii) h′(t) > 0 on (0, 2) and (5, 6), and h′(t) < 0 on (2, 5). So the height is strictly increasing on [0, 2] and [5, 6], and strictly decreasing on [2, 5] (open intervals are also accepted).",
+      "[1 mark] (ii) h′(t) > 0 on (0, 2) and (5, 6), and h′(t) < 0 on (2, 5). So the height is strictly increasing on [0, 2] and [5, 6], and strictly decreasing on [2, 5]. The open intervals (0, 2), (5, 6) and (2, 5) are equally correct.",
       "[1 mark] (iii) h″(t) = 12t − 42. h″(2) = −18 < 0, so t = 2 gives a local maximum: h(2) = 16 − 84 + 120 + 10 = 62 m.",
       "[1 mark] h″(5) = 18 > 0, so t = 5 gives a local minimum: h(5) = 250 − 525 + 300 + 10 = 35 m."
     ],

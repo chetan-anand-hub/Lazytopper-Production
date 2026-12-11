@@ -24,15 +24,15 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
       "[1 mark] (i) \\(A^{2} = \\begin{bmatrix} 3 & 2 \\\\ 4 & 3 \\end{bmatrix} \\begin{bmatrix} 3 & 2 \\\\ 4 & 3 \\end{bmatrix} = \\begin{bmatrix} 17 & 12 \\\\ 24 & 17 \\end{bmatrix}\\).",
       "[1 mark] (ii) \\(A^{2} - 6A + I = \\begin{bmatrix} 17 & 12 \\\\ 24 & 17 \\end{bmatrix} - \\begin{bmatrix} 18 & 12 \\\\ 24 & 18 \\end{bmatrix} + \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 \\\\ 0 & 0 \\end{bmatrix}\\) = O.",
       "[0.5 mark] (iii) |A| = 9 − 8 = 1 ≠ 0, so A⁻¹ exists.",
-      "[0.5 mark] Multiplying A² − 6A + I = O by A⁻¹: A − 6I + A⁻¹ = O, so \\(A^{-1} = 6I - A = \\begin{bmatrix} 3 & -2 \\\\ -4 & 3 \\end{bmatrix}\\). (“Hence” policy: an answer that finds A⁻¹ by adj A/|A| instead gets the ½ for |A| ≠ 0 and the 1 for X, but not this ½.)",
+      "[0.5 mark] Multiplying A² − 6A + I = O by A⁻¹: A − 6I + A⁻¹ = O, so \\(A^{-1} = 6I - A = \\begin{bmatrix} 3 & -2 \\\\ -4 & 3 \\end{bmatrix}\\).",
       "[1 mark] \\(X = A^{-1}Y = \\begin{bmatrix} 3 & -2 \\\\ -4 & 3 \\end{bmatrix} \\begin{bmatrix} 13 \\\\ 18 \\end{bmatrix} = \\begin{bmatrix} 39 - 36 \\\\ -52 + 54 \\end{bmatrix} = \\begin{bmatrix} 3 \\\\ 2 \\end{bmatrix}\\). The pair sent was 3, 2."
     ],
     "finalAnswer": "(i) A² = [17 12; 24 17] (ii) shown (iii) A⁻¹ = [3 −2; −4 3]; X = [3; 2]",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-PYQ-2026-65-4-1-37b",
-    "modelledOn": "C12M-PYQ-2026-65-4-1-37b"
+    "shapedFrom": "C12M-SQP-2020-21-20b",
+    "modelledOn": "C12M-SQP-2020-21-20b"
   },
   {
     "id": "C12M-LT-MAT-033",
@@ -51,15 +51,15 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
       "[1 mark] (i) \\(A^{2} = \\begin{bmatrix} 2 & -1 \\\\ -3 & 2 \\end{bmatrix} \\begin{bmatrix} 2 & -1 \\\\ -3 & 2 \\end{bmatrix} = \\begin{bmatrix} 4 + 3 & -2 - 2 \\\\ -6 - 6 & 3 + 4 \\end{bmatrix} = \\begin{bmatrix} 7 & -4 \\\\ -12 & 7 \\end{bmatrix}\\).",
       "[1 mark] (ii) \\(A^{2} - 4A + I = \\begin{bmatrix} 7 & -4 \\\\ -12 & 7 \\end{bmatrix} - \\begin{bmatrix} 8 & -4 \\\\ -12 & 8 \\end{bmatrix} + \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 \\\\ 0 & 0 \\end{bmatrix}\\) = O.",
       "[0.5 mark] (iii)(a) |A| = 4 − 3 = 1 ≠ 0, so A⁻¹ exists.",
-      "[0.5 mark] Multiplying A² − 4A + I = O by A⁻¹: A − 4I + A⁻¹ = O, so \\(A^{-1} = 4I - A = \\begin{bmatrix} 2 & 1 \\\\ 3 & 2 \\end{bmatrix}\\). (\"Hence\" policy: an answer that finds A⁻¹ by adj A/|A| instead gets the ½ for |A| ≠ 0 but not the marks for the method from (ii).)",
+      "[0.5 mark] Multiplying A² − 4A + I = O by A⁻¹: A − 4I + A⁻¹ = O, so \\(A^{-1} = 4I - A = \\begin{bmatrix} 2 & 1 \\\\ 3 & 2 \\end{bmatrix}\\).",
       "[1 mark] \\(\\begin{bmatrix} x \\\\ y \\end{bmatrix} = A^{-1} \\begin{bmatrix} 3 \\\\ -4 \\end{bmatrix} = \\begin{bmatrix} 2 & 1 \\\\ 3 & 2 \\end{bmatrix} \\begin{bmatrix} 3 \\\\ -4 \\end{bmatrix} = \\begin{bmatrix} 6 - 4 \\\\ 9 - 8 \\end{bmatrix} = \\begin{bmatrix} 2 \\\\ 1 \\end{bmatrix}\\), so P is (2, 1)."
     ],
     "finalAnswer": "(i) \\(A^{2} = \\begin{bmatrix} 7 & -4 \\\\ -12 & 7 \\end{bmatrix}\\) (ii) shown (iii)(a) \\(A^{-1} = \\begin{bmatrix} 2 & 1 \\\\ 3 & 2 \\end{bmatrix}\\); P(2, 1)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-PYQ-2026-65-4-1-37a",
-    "modelledOn": "C12M-PYQ-2026-65-4-1-37a"
+    "shapedFrom": "C12M-SQP-2020-21-20b",
+    "modelledOn": "C12M-SQP-2020-21-20b"
   },
   {
     "id": "C12M-LT-MAT-034",
@@ -84,8 +84,8 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-PYQ-2026-65-4-1-37b",
-    "modelledOn": "C12M-PYQ-2026-65-4-1-37b"
+    "shapedFrom": "C12M-PYQ-2023-65-3-1-34a",
+    "modelledOn": "C12M-PYQ-2023-65-3-1-34a"
   },
   {
     "id": "C12M-LT-MAT-035",
@@ -96,23 +96,23 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "For a treasure hunt at a school in Pune, three numbers written as a column matrix X are encoded as Y = AX, where \\(A = \\begin{bmatrix} 1 & 2 & 2 \\\\ 2 & 1 & 2 \\\\ 2 & 2 & 1 \\end{bmatrix}\\). Based on the above information, answer the following questions: (i) Find A². (ii) Show that A² − 4A − 5I = O, where I is the identity matrix of order 3. (iii)(a) Hence find A⁻¹.",
-    "answer": "(i) \\(A^{2} = \\begin{bmatrix} 9 & 8 & 8 \\\\ 8 & 9 & 8 \\\\ 8 & 8 & 9 \\end{bmatrix}\\) (ii) shown (iii)(a) \\(A^{-1} = \\frac{1}{5} \\begin{bmatrix} -3 & 2 & 2 \\\\ 2 & -3 & 2 \\\\ 2 & 2 & -3 \\end{bmatrix}\\)",
+    "questionText": "For a treasure hunt at a school in Pune, three numbers written as a column matrix X are encoded as Y = AX, where \\(A = \\begin{bmatrix} 3 & -1 & -1 \\\\ -1 & 3 & -1 \\\\ -1 & -1 & 3 \\end{bmatrix}\\). Based on the above information, answer the following questions: (i) Find A². (ii) Show that A² − 5A + 4I = O, where I is the identity matrix of order 3. (iii)(a) Hence find A⁻¹.",
+    "answer": "(i) \\(A^{2} = \\begin{bmatrix} 11 & -5 & -5 \\\\ -5 & 11 & -5 \\\\ -5 & -5 & 11 \\end{bmatrix}\\) (ii) shown (iii)(a) \\(A^{-1} = \\frac{1}{4} \\begin{bmatrix} 2 & 1 & 1 \\\\ 1 & 2 & 1 \\\\ 1 & 1 & 2 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] (i) \\(A^{2} = \\begin{bmatrix} 1 & 2 & 2 \\\\ 2 & 1 & 2 \\\\ 2 & 2 & 1 \\end{bmatrix} \\begin{bmatrix} 1 & 2 & 2 \\\\ 2 & 1 & 2 \\\\ 2 & 2 & 1 \\end{bmatrix} = \\begin{bmatrix} 9 & 8 & 8 \\\\ 8 & 9 & 8 \\\\ 8 & 8 & 9 \\end{bmatrix}\\).",
-      "[1 mark] (ii) \\(A^{2} - 4A - 5I = \\begin{bmatrix} 9 & 8 & 8 \\\\ 8 & 9 & 8 \\\\ 8 & 8 & 9 \\end{bmatrix} - \\begin{bmatrix} 4 & 8 & 8 \\\\ 8 & 4 & 8 \\\\ 8 & 8 & 4 \\end{bmatrix} - \\begin{bmatrix} 5 & 0 & 0 \\\\ 0 & 5 & 0 \\\\ 0 & 0 & 5 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 & 0 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix}\\) = O.",
-      "[0.5 mark] (iii)(a) |A| = 1(1 − 4) − 2(2 − 4) + 2(4 − 2) = −3 + 4 + 4 = 5 ≠ 0, so A⁻¹ exists.",
-      "[0.5 mark] Multiplying A² − 4A − 5I = O by A⁻¹: A − 4I − 5A⁻¹ = O, so A⁻¹ = (1/5)(A − 4I). (\"Hence\" policy: an answer that finds A⁻¹ by adj A/|A| instead gets the ½ for |A| ≠ 0 but not the marks for the method from (ii).)",
-      "[1 mark] \\(A^{-1} = \\frac{1}{5}\\left(\\begin{bmatrix} 1 & 2 & 2 \\\\ 2 & 1 & 2 \\\\ 2 & 2 & 1 \\end{bmatrix} - \\begin{bmatrix} 4 & 0 & 0 \\\\ 0 & 4 & 0 \\\\ 0 & 0 & 4 \\end{bmatrix}\\right) = \\frac{1}{5} \\begin{bmatrix} -3 & 2 & 2 \\\\ 2 & -3 & 2 \\\\ 2 & 2 & -3 \\end{bmatrix}\\)."
+      "[1 mark] (i) \\(A^{2} = \\begin{bmatrix} 3 & -1 & -1 \\\\ -1 & 3 & -1 \\\\ -1 & -1 & 3 \\end{bmatrix} \\begin{bmatrix} 3 & -1 & -1 \\\\ -1 & 3 & -1 \\\\ -1 & -1 & 3 \\end{bmatrix} = \\begin{bmatrix} 11 & -5 & -5 \\\\ -5 & 11 & -5 \\\\ -5 & -5 & 11 \\end{bmatrix}\\).",
+      "[1 mark] (ii) \\(A^{2} - 5A + 4I = \\begin{bmatrix} 11 & -5 & -5 \\\\ -5 & 11 & -5 \\\\ -5 & -5 & 11 \\end{bmatrix} - \\begin{bmatrix} 15 & -5 & -5 \\\\ -5 & 15 & -5 \\\\ -5 & -5 & 15 \\end{bmatrix} + \\begin{bmatrix} 4 & 0 & 0 \\\\ 0 & 4 & 0 \\\\ 0 & 0 & 4 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 & 0 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix}\\) = O.",
+      "[0.5 mark] (iii)(a) |A| = 3(9 − 1) + 1(−3 − 1) − 1(1 + 3) = 24 − 4 − 4 = 16 ≠ 0, so A⁻¹ exists.",
+      "[0.5 mark] Multiplying A² − 5A + 4I = O by A⁻¹: A − 5I + 4A⁻¹ = O, so A⁻¹ = (1/4)(5I − A).",
+      "[1 mark] \\(A^{-1} = \\frac{1}{4}\\left(\\begin{bmatrix} 5 & 0 & 0 \\\\ 0 & 5 & 0 \\\\ 0 & 0 & 5 \\end{bmatrix} - \\begin{bmatrix} 3 & -1 & -1 \\\\ -1 & 3 & -1 \\\\ -1 & -1 & 3 \\end{bmatrix}\\right) = \\frac{1}{4} \\begin{bmatrix} 2 & 1 & 1 \\\\ 1 & 2 & 1 \\\\ 1 & 1 & 2 \\end{bmatrix}\\)."
     ],
-    "finalAnswer": "(i) \\(A^{2} = \\begin{bmatrix} 9 & 8 & 8 \\\\ 8 & 9 & 8 \\\\ 8 & 8 & 9 \\end{bmatrix}\\) (ii) shown (iii)(a) \\(A^{-1} = \\frac{1}{5} \\begin{bmatrix} -3 & 2 & 2 \\\\ 2 & -3 & 2 \\\\ 2 & 2 & -3 \\end{bmatrix}\\)",
+    "finalAnswer": "(i) \\(A^{2} = \\begin{bmatrix} 11 & -5 & -5 \\\\ -5 & 11 & -5 \\\\ -5 & -5 & 11 \\end{bmatrix}\\) (ii) shown (iii)(a) \\(A^{-1} = \\frac{1}{4} \\begin{bmatrix} 2 & 1 & 1 \\\\ 1 & 2 & 1 \\\\ 1 & 1 & 2 \\end{bmatrix}\\)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-PYQ-2026-65-4-1-37a",
-    "modelledOn": "C12M-PYQ-2026-65-4-1-37a"
+    "shapedFrom": "C12M-PYQ-2026-65-4-2-27",
+    "modelledOn": "C12M-PYQ-2026-65-4-2-27"
   },
   {
     "id": "C12M-LT-MAT-036",
@@ -123,22 +123,22 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "For a treasure hunt at a school in Pune, three numbers written as a column matrix X are encoded as Y = AX, where \\(A = \\begin{bmatrix} 1 & 2 & 2 \\\\ 2 & 1 & 2 \\\\ 2 & 2 & 1 \\end{bmatrix}\\). Based on the above information, answer the following questions: (i) Find A². (ii) Show that A² − 4A − 5I = O, where I is the identity matrix of order 3. (iii)(b) Using (ii), show that A³ = 21A + 20I, and hence find A³.",
-    "answer": "(i) \\(A^{2} = \\begin{bmatrix} 9 & 8 & 8 \\\\ 8 & 9 & 8 \\\\ 8 & 8 & 9 \\end{bmatrix}\\) (ii) shown (iii)(b) A³ = 21A + 20I = \\(\\begin{bmatrix} 41 & 42 & 42 \\\\ 42 & 41 & 42 \\\\ 42 & 42 & 41 \\end{bmatrix}\\)",
+    "questionText": "For a treasure hunt at a school in Pune, three numbers written as a column matrix X are encoded as Y = AX, where \\(A = \\begin{bmatrix} 3 & -1 & -1 \\\\ -1 & 3 & -1 \\\\ -1 & -1 & 3 \\end{bmatrix}\\). Based on the above information, answer the following questions: (i) Find A². (ii) Show that A² − 5A + 4I = O, where I is the identity matrix of order 3. (iii)(b) Using (ii), show that A³ = 21A − 20I, and hence find A³.",
+    "answer": "(i) \\(A^{2} = \\begin{bmatrix} 11 & -5 & -5 \\\\ -5 & 11 & -5 \\\\ -5 & -5 & 11 \\end{bmatrix}\\) (ii) shown (iii)(b) A³ = 21A − 20I = \\(\\begin{bmatrix} 43 & -21 & -21 \\\\ -21 & 43 & -21 \\\\ -21 & -21 & 43 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] (i) \\(A^{2} = \\begin{bmatrix} 1 & 2 & 2 \\\\ 2 & 1 & 2 \\\\ 2 & 2 & 1 \\end{bmatrix} \\begin{bmatrix} 1 & 2 & 2 \\\\ 2 & 1 & 2 \\\\ 2 & 2 & 1 \\end{bmatrix} = \\begin{bmatrix} 9 & 8 & 8 \\\\ 8 & 9 & 8 \\\\ 8 & 8 & 9 \\end{bmatrix}\\).",
-      "[1 mark] (ii) \\(A^{2} - 4A - 5I = \\begin{bmatrix} 9 & 8 & 8 \\\\ 8 & 9 & 8 \\\\ 8 & 8 & 9 \\end{bmatrix} - \\begin{bmatrix} 4 & 8 & 8 \\\\ 8 & 4 & 8 \\\\ 8 & 8 & 4 \\end{bmatrix} - \\begin{bmatrix} 5 & 0 & 0 \\\\ 0 & 5 & 0 \\\\ 0 & 0 & 5 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 & 0 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix}\\) = O.",
-      "[1 mark] (iii)(b) From (ii), A² = 4A + 5I. So A³ = A · A² = 4A² + 5A = 4(4A + 5I) + 5A = 21A + 20I.",
-      "[1 mark] \\(A^{3} = 21\\begin{bmatrix} 1 & 2 & 2 \\\\ 2 & 1 & 2 \\\\ 2 & 2 & 1 \\end{bmatrix} + 20I = \\begin{bmatrix} 41 & 42 & 42 \\\\ 42 & 41 & 42 \\\\ 42 & 42 & 41 \\end{bmatrix}\\)."
+      "[1 mark] (i) \\(A^{2} = \\begin{bmatrix} 3 & -1 & -1 \\\\ -1 & 3 & -1 \\\\ -1 & -1 & 3 \\end{bmatrix} \\begin{bmatrix} 3 & -1 & -1 \\\\ -1 & 3 & -1 \\\\ -1 & -1 & 3 \\end{bmatrix} = \\begin{bmatrix} 11 & -5 & -5 \\\\ -5 & 11 & -5 \\\\ -5 & -5 & 11 \\end{bmatrix}\\).",
+      "[1 mark] (ii) \\(A^{2} - 5A + 4I = \\begin{bmatrix} 11 & -5 & -5 \\\\ -5 & 11 & -5 \\\\ -5 & -5 & 11 \\end{bmatrix} - \\begin{bmatrix} 15 & -5 & -5 \\\\ -5 & 15 & -5 \\\\ -5 & -5 & 15 \\end{bmatrix} + \\begin{bmatrix} 4 & 0 & 0 \\\\ 0 & 4 & 0 \\\\ 0 & 0 & 4 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 & 0 \\\\ 0 & 0 & 0 \\\\ 0 & 0 & 0 \\end{bmatrix}\\) = O.",
+      "[1 mark] (iii)(b) From (ii), A² = 5A − 4I. So A³ = A · A² = 5A² − 4A = 5(5A − 4I) − 4A = 21A − 20I.",
+      "[1 mark] \\(A^{3} = 21\\begin{bmatrix} 3 & -1 & -1 \\\\ -1 & 3 & -1 \\\\ -1 & -1 & 3 \\end{bmatrix} - 20I = \\begin{bmatrix} 43 & -21 & -21 \\\\ -21 & 43 & -21 \\\\ -21 & -21 & 43 \\end{bmatrix}\\)."
     ],
-    "finalAnswer": "(i) \\(A^{2} = \\begin{bmatrix} 9 & 8 & 8 \\\\ 8 & 9 & 8 \\\\ 8 & 8 & 9 \\end{bmatrix}\\) (ii) shown (iii)(b) A³ = 21A + 20I = \\(\\begin{bmatrix} 41 & 42 & 42 \\\\ 42 & 41 & 42 \\\\ 42 & 42 & 41 \\end{bmatrix}\\)",
+    "finalAnswer": "(i) \\(A^{2} = \\begin{bmatrix} 11 & -5 & -5 \\\\ -5 & 11 & -5 \\\\ -5 & -5 & 11 \\end{bmatrix}\\) (ii) shown (iii)(b) A³ = 21A − 20I = \\(\\begin{bmatrix} 43 & -21 & -21 \\\\ -21 & 43 & -21 \\\\ -21 & -21 & 43 \\end{bmatrix}\\)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-PYQ-2026-65-4-1-37b",
-    "modelledOn": "C12M-PYQ-2026-65-4-1-37b"
+    "shapedFrom": "C12M-PYQ-2023-65-3-1-34a",
+    "modelledOn": "C12M-PYQ-2023-65-3-1-34a"
   },
   {
     "id": "C12M-LT-MAT-037",
@@ -151,21 +151,21 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In a board game designed by students in Guwahati, a move takes a token from the square (x, y) to the square (x′, y′) given by \\(\\begin{bmatrix} x' \\\\ y' \\end{bmatrix} = A \\begin{bmatrix} x \\\\ y \\end{bmatrix}\\), where \\(A = \\begin{bmatrix} 3 & 1 \\\\ -1 & 2 \\end{bmatrix}\\). Based on the above information, answer the following questions: (i) Find A². (ii) Show that A² − 5A + 7I = O, where I is the identity matrix of order 2. (iii) Hence find A⁻¹.",
-    "answer": "(i) \\(A^{2} = \\begin{bmatrix} 8 & 5 \\\\ -5 & 3 \\end{bmatrix}\\) (ii) shown (iii) \\(A^{-1} = \\frac{1}{7} \\begin{bmatrix} 2 & -1 \\\\ 1 & 3 \\end{bmatrix}\\)",
+    "questionText": "In a board game designed by students in Guwahati, a move takes a token from the square (x, y) to the square (x′, y′) given by \\(\\begin{bmatrix} x' \\\\ y' \\end{bmatrix} = A \\begin{bmatrix} x \\\\ y \\end{bmatrix}\\), where \\(A = \\begin{bmatrix} 4 & 1 \\\\ -2 & 1 \\end{bmatrix}\\). Based on the above information, answer the following questions: (i) Find A². (ii) Show that A² − 5A + 6I = O, where I is the identity matrix of order 2. (iii) Hence find A⁻¹.",
+    "answer": "(i) \\(A^{2} = \\begin{bmatrix} 14 & 5 \\\\ -10 & -1 \\end{bmatrix}\\) (ii) shown (iii) \\(A^{-1} = \\frac{1}{6} \\begin{bmatrix} 1 & -1 \\\\ 2 & 4 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] (i) \\(A^{2} = \\begin{bmatrix} 3 & 1 \\\\ -1 & 2 \\end{bmatrix} \\begin{bmatrix} 3 & 1 \\\\ -1 & 2 \\end{bmatrix} = \\begin{bmatrix} 9 - 1 & 3 + 2 \\\\ -3 - 2 & -1 + 4 \\end{bmatrix} = \\begin{bmatrix} 8 & 5 \\\\ -5 & 3 \\end{bmatrix}\\).",
-      "[1 mark] (ii) \\(A^{2} - 5A + 7I = \\begin{bmatrix} 8 & 5 \\\\ -5 & 3 \\end{bmatrix} - \\begin{bmatrix} 15 & 5 \\\\ -5 & 10 \\end{bmatrix} + \\begin{bmatrix} 7 & 0 \\\\ 0 & 7 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 \\\\ 0 & 0 \\end{bmatrix}\\) = O.",
-      "[0.5 mark] (iii) |A| = 6 + 1 = 7 ≠ 0, so A⁻¹ exists.",
-      "[1 mark] Multiplying A² − 5A + 7I = O by A⁻¹: A − 5I + 7A⁻¹ = O, so A⁻¹ = (1/7)(5I − A). (\"Hence\" policy: an answer that finds A⁻¹ by adj A/|A| instead gets the ½ for |A| ≠ 0 but not the marks for the method from (ii).)",
-      "[0.5 mark] \\(A^{-1} = \\frac{1}{7}\\left(\\begin{bmatrix} 5 & 0 \\\\ 0 & 5 \\end{bmatrix} - \\begin{bmatrix} 3 & 1 \\\\ -1 & 2 \\end{bmatrix}\\right) = \\frac{1}{7} \\begin{bmatrix} 2 & -1 \\\\ 1 & 3 \\end{bmatrix}\\)."
+      "[1 mark] (i) \\(A^{2} = \\begin{bmatrix} 4 & 1 \\\\ -2 & 1 \\end{bmatrix} \\begin{bmatrix} 4 & 1 \\\\ -2 & 1 \\end{bmatrix} = \\begin{bmatrix} 16 - 2 & 4 + 1 \\\\ -8 - 2 & -2 + 1 \\end{bmatrix} = \\begin{bmatrix} 14 & 5 \\\\ -10 & -1 \\end{bmatrix}\\).",
+      "[1 mark] (ii) \\(A^{2} - 5A + 6I = \\begin{bmatrix} 14 & 5 \\\\ -10 & -1 \\end{bmatrix} - \\begin{bmatrix} 20 & 5 \\\\ -10 & 5 \\end{bmatrix} + \\begin{bmatrix} 6 & 0 \\\\ 0 & 6 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 \\\\ 0 & 0 \\end{bmatrix}\\) = O.",
+      "[0.5 mark] (iii) |A| = 4 + 2 = 6 ≠ 0, so A⁻¹ exists.",
+      "[1 mark] Multiplying A² − 5A + 6I = O by A⁻¹: A − 5I + 6A⁻¹ = O, so A⁻¹ = (1/6)(5I − A).",
+      "[0.5 mark] \\(A^{-1} = \\frac{1}{6}\\left(\\begin{bmatrix} 5 & 0 \\\\ 0 & 5 \\end{bmatrix} - \\begin{bmatrix} 4 & 1 \\\\ -2 & 1 \\end{bmatrix}\\right) = \\frac{1}{6} \\begin{bmatrix} 1 & -1 \\\\ 2 & 4 \\end{bmatrix}\\)."
     ],
-    "finalAnswer": "(i) \\(A^{2} = \\begin{bmatrix} 8 & 5 \\\\ -5 & 3 \\end{bmatrix}\\) (ii) shown (iii) \\(A^{-1} = \\frac{1}{7} \\begin{bmatrix} 2 & -1 \\\\ 1 & 3 \\end{bmatrix}\\)",
+    "finalAnswer": "(i) \\(A^{2} = \\begin{bmatrix} 14 & 5 \\\\ -10 & -1 \\end{bmatrix}\\) (ii) shown (iii) \\(A^{-1} = \\frac{1}{6} \\begin{bmatrix} 1 & -1 \\\\ 2 & 4 \\end{bmatrix}\\)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12M-PYQ-2026-65-4-1-37b",
-    "modelledOn": "C12M-PYQ-2026-65-4-1-37b"
+    "shapedFrom": "C12M-SQP-2020-21-20b",
+    "modelledOn": "C12M-SQP-2020-21-20b"
   },
   {
     "id": "C12M-LT-MAT-038",
@@ -176,7 +176,7 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "If A is a matrix of order 2 × 3 and B is a matrix such that both A′B and BA′ are defined, then the order of B is",
     "options": [
@@ -187,9 +187,9 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "2 × 3",
     "solutionSteps": [
-      "[1 mark] A′ has order 3 × 2. A′B is defined, so B has 2 rows; BA′ is defined, so B has 3 columns. Hence B is of order 2 × 3. Correct option: (b)."
+      "[1 mark] A′ has order 3 × 2. A′B is defined, so B has 2 rows; BA′ is defined, so B has 3 columns. Hence B is of order 2 × 3. Correct option: (B)."
     ],
-    "finalAnswer": "(b) 2 × 3",
+    "finalAnswer": "(B) 2 × 3",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -205,20 +205,20 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "If the matrix \\(\\begin{bmatrix} 0 & a & 3 \\\\ 2 & b & -1 \\\\ c & 1 & 0 \\end{bmatrix}\\) is skew-symmetric, then a + b + c is equal to",
+    "questionText": "If the matrix \\(\\begin{bmatrix} 0 & a & -4 \\\\ 5 & b & 2 \\\\ c & -2 & 0 \\end{bmatrix}\\) is skew-symmetric, then a + b + c is equal to",
     "options": [
-      "−5",
-      "5",
       "−1",
-      "1"
+      "1",
+      "−9",
+      "9"
     ],
-    "answer": "−5",
+    "answer": "−1",
     "solutionSteps": [
-      "[1 mark] A skew-symmetric matrix has \\(a_{ji} = -a_{ij}\\) and a zero diagonal. So a = −2, b = 0 and c = −3 (and −1 = −1 checks). Hence a + b + c = −5. Correct option: (a)."
+      "[1 mark] A skew-symmetric matrix has \\(a_{ji} = -a_{ij}\\) and a zero diagonal. So a = −5, b = 0 and c = 4 (and the entries 2 and −2 check). Hence a + b + c = −1. Correct option: (A)."
     ],
-    "finalAnswer": "(a) −5",
+    "finalAnswer": "(A) −1",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -234,9 +234,9 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): For \\(A = \\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\end{bmatrix}\\) and \\(B = \\begin{bmatrix} 1 & 0 \\\\ 3 & 1 \\end{bmatrix}\\), (AB)′ = A′B′.\nReason (R): For any two matrices A and B for which AB is defined, (AB)′ = B′A′.",
+    "questionText": "Assertion (A): For \\(P = \\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\end{bmatrix}\\) and \\(Q = \\begin{bmatrix} 1 & 0 \\\\ 3 & 1 \\end{bmatrix}\\), (PQ)′ = P′Q′.\nReason (R): For any two matrices P and Q for which PQ is defined, (PQ)′ = Q′P′.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -245,9 +245,9 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] AB = \\(\\begin{bmatrix} 7 & 2 \\\\ 3 & 1 \\end{bmatrix}\\), so (AB)′ = \\(\\begin{bmatrix} 7 & 3 \\\\ 2 & 1 \\end{bmatrix}\\), while A′B′ = \\(\\begin{bmatrix} 1 & 0 \\\\ 2 & 1 \\end{bmatrix} \\begin{bmatrix} 1 & 3 \\\\ 0 & 1 \\end{bmatrix} = \\begin{bmatrix} 1 & 3 \\\\ 2 & 7 \\end{bmatrix}\\). So A is false. R is the reversal law for transposes, which is true. Correct option: (d)."
+      "[1 mark] PQ = \\(\\begin{bmatrix} 7 & 2 \\\\ 3 & 1 \\end{bmatrix}\\), so (PQ)′ = \\(\\begin{bmatrix} 7 & 3 \\\\ 2 & 1 \\end{bmatrix}\\), while P′Q′ = \\(\\begin{bmatrix} 1 & 0 \\\\ 2 & 1 \\end{bmatrix} \\begin{bmatrix} 1 & 3 \\\\ 0 & 1 \\end{bmatrix} = \\begin{bmatrix} 1 & 3 \\\\ 2 & 7 \\end{bmatrix}\\). So Assertion (A) is false. Reason (R) is the reversal law for transposes, which is true. Correct option: (D)."
     ],
-    "finalAnswer": "(d) Assertion (A) is false and Reason (R) is true.",
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -263,7 +263,7 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "The number of symmetric matrices of order 2 × 2 whose every entry is 0 or 1 is",
     "options": [
@@ -274,9 +274,9 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "8",
     "solutionSteps": [
-      "[1 mark] A symmetric 2 × 2 matrix has the form \\(\\begin{bmatrix} a & b \\\\ b & d \\end{bmatrix}\\), so it is fixed by a, b and d. Each can be 0 or 1, giving 2 × 2 × 2 = 8 matrices. Correct option: (c)."
+      "[1 mark] A symmetric 2 × 2 matrix has the form \\(\\begin{bmatrix} a & b \\\\ b & d \\end{bmatrix}\\), so it is fixed by a, b and d. Each can be 0 or 1, giving 2 × 2 × 2 = 8 matrices. Correct option: (C)."
     ],
-    "finalAnswer": "(c) 8",
+    "finalAnswer": "(C) 8",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -292,9 +292,9 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "If \\(\\begin{bmatrix} x + y & 2 \\\\ 5 & xy \\end{bmatrix} = \\begin{bmatrix} 6 & 2 \\\\ 5 & 8 \\end{bmatrix}\\), then the number of ordered pairs (x, y) of real numbers satisfying this equation is",
+    "questionText": "If \\(\\begin{bmatrix} x + y & 3 \\\\ 4 & xy \\end{bmatrix} = \\begin{bmatrix} 7 & 3 \\\\ 4 & 12 \\end{bmatrix}\\), then the number of ordered pairs (x, y) of real numbers satisfying this equation is",
     "options": [
       "0",
       "1",
@@ -303,9 +303,9 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "2",
     "solutionSteps": [
-      "[1 mark] Equal matrices give x + y = 6 and xy = 8. So x and y are the roots of t² − 6t + 8 = 0, i.e. 2 and 4, giving the ordered pairs (2, 4) and (4, 2): 2 pairs. Correct option: (c)."
+      "[1 mark] Equal matrices give x + y = 7 and xy = 12. So x and y are the roots of t² − 7t + 12 = 0, i.e. 3 and 4, giving the ordered pairs (3, 4) and (4, 3): 2 pairs. Correct option: (C)."
     ],
-    "finalAnswer": "(c) 2",
+    "finalAnswer": "(C) 2",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -321,7 +321,7 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "If A and B are symmetric matrices of the same order, then AB − BA is",
     "options": [
@@ -332,9 +332,9 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "a skew-symmetric matrix",
     "solutionSteps": [
-      "[1 mark] (AB − BA)′ = B′A′ − A′B′ = BA − AB = −(AB − BA), using A′ = A and B′ = B. So AB − BA is skew-symmetric (it need not be zero). Correct option: (b)."
+      "[1 mark] (AB − BA)′ = B′A′ − A′B′ = BA − AB = −(AB − BA), using A′ = A and B′ = B. So AB − BA is skew-symmetric (it need not be zero). Correct option: (B)."
     ],
-    "finalAnswer": "(b) a skew-symmetric matrix",
+    "finalAnswer": "(B) a skew-symmetric matrix",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -350,9 +350,9 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "Assertion-Reasoning",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): If A and B are non-zero square matrices of order 2, then AB ≠ O.\nReason (R): For \\(A = \\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}\\), A² = O.",
+    "questionText": "Assertion (A): If P and Q are non-zero square matrices of order 2, then PQ ≠ O.\nReason (R): For \\(P = \\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix}\\), P² = O.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -361,9 +361,9 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] A² = \\(\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix} \\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 \\\\ 0 & 0 \\end{bmatrix}\\), so R is true. Taking B = A in A gives two non-zero matrices of order 2 with AB = O, so A is false. Correct option: (d)."
+      "[1 mark] P² = \\(\\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix} \\begin{bmatrix} 0 & 1 \\\\ 0 & 0 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 \\\\ 0 & 0 \\end{bmatrix}\\), so Reason (R) is true. Taking Q = P gives two non-zero matrices of order 2 with PQ = O, so Assertion (A) is false. Correct option: (D)."
     ],
-    "finalAnswer": "(d) Assertion (A) is false and Reason (R) is true.",
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -379,7 +379,7 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "If \\(A = \\begin{bmatrix} 1 & 1 \\\\ 1 & 1 \\end{bmatrix}\\), then A⁵ is equal to",
     "options": [
@@ -390,9 +390,9 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "16A",
     "solutionSteps": [
-      "[1 mark] A² = \\(\\begin{bmatrix} 2 & 2 \\\\ 2 & 2 \\end{bmatrix}\\) = 2A. So A³ = 2A² = 4A, A⁴ = 8A and A⁵ = 16A. Correct option: (b)."
+      "[1 mark] A² = \\(\\begin{bmatrix} 2 & 2 \\\\ 2 & 2 \\end{bmatrix}\\) = 2A. So A³ = 2A² = 4A, A⁴ = 8A and A⁵ = 16A. Correct option: (B)."
     ],
-    "finalAnswer": "(b) 16A",
+    "finalAnswer": "(B) 16A",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -419,9 +419,9 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "A",
     "solutionSteps": [
-      "[1 mark] A · A = I, so A is the inverse of A (the inverse is unique): A⁻¹ = A. Correct option: (a)."
+      "[1 mark] A · A = I, so A is the inverse of A (the inverse is unique): A⁻¹ = A. Correct option: (A)."
     ],
-    "finalAnswer": "(a) A",
+    "finalAnswer": "(A) A",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -448,9 +448,9 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "\\(\\begin{bmatrix} 1 & 2 \\\\ 1 & 3 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] (AB)⁻¹ = B⁻¹A⁻¹ = \\(\\begin{bmatrix} 1 & 0 \\\\ 1 & 1 \\end{bmatrix} \\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\end{bmatrix} = \\begin{bmatrix} 1 & 2 \\\\ 1 & 3 \\end{bmatrix}\\). (A⁻¹B⁻¹ gives the wrong order.) Correct option: (a)."
+      "[1 mark] (AB)⁻¹ = B⁻¹A⁻¹ = \\(\\begin{bmatrix} 1 & 0 \\\\ 1 & 1 \\end{bmatrix} \\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\end{bmatrix} = \\begin{bmatrix} 1 & 2 \\\\ 1 & 3 \\end{bmatrix}\\). (A⁻¹B⁻¹ gives the wrong order.) Correct option: (A)."
     ],
-    "finalAnswer": "(a) \\(\\begin{bmatrix} 1 & 2 \\\\ 1 & 3 \\end{bmatrix}\\)",
+    "finalAnswer": "(A) \\(\\begin{bmatrix} 1 & 2 \\\\ 1 & 3 \\end{bmatrix}\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -477,9 +477,9 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "3I − A",
     "solutionSteps": [
-      "[1 mark] Multiplying A² − 3A + I = O by A⁻¹ gives A − 3I + A⁻¹ = O, so A⁻¹ = 3I − A. Correct option: (a)."
+      "[1 mark] Multiplying A² − 3A + I = O by A⁻¹ gives A − 3I + A⁻¹ = O, so A⁻¹ = 3I − A. Correct option: (A)."
     ],
-    "finalAnswer": "(a) 3I − A",
+    "finalAnswer": "(A) 3I − A",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -506,9 +506,9 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "\\(\\begin{bmatrix} 2 & -3 \\\\ -1 & 2 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] (A′)⁻¹ = (A⁻¹)′ = \\(\\begin{bmatrix} 2 & -3 \\\\ -1 & 2 \\end{bmatrix}\\). Correct option: (a)."
+      "[1 mark] (A′)⁻¹ = (A⁻¹)′ = \\(\\begin{bmatrix} 2 & -3 \\\\ -1 & 2 \\end{bmatrix}\\). Correct option: (A)."
     ],
-    "finalAnswer": "(a) \\(\\begin{bmatrix} 2 & -3 \\\\ -1 & 2 \\end{bmatrix}\\)",
+    "finalAnswer": "(A) \\(\\begin{bmatrix} 2 & -3 \\\\ -1 & 2 \\end{bmatrix}\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -535,9 +535,9 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "A²",
     "solutionSteps": [
-      "[1 mark] A · A² = A² · A = A³ = I, so A⁻¹ = A². Correct option: (b)."
+      "[1 mark] A · A² = A² · A = A³ = I, so A⁻¹ = A². Correct option: (B)."
     ],
-    "finalAnswer": "(b) A²",
+    "finalAnswer": "(B) A²",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -564,9 +564,9 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "\\(\\begin{bmatrix} \\frac{1}{2} & 0 \\\\ 0 & \\frac{1}{5} \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] |A| = 10 ≠ 0 and \\(\\begin{bmatrix} 2 & 0 \\\\ 0 & 5 \\end{bmatrix} \\begin{bmatrix} \\frac{1}{2} & 0 \\\\ 0 & \\frac{1}{5} \\end{bmatrix} = I\\), so \\(A^{-1} = \\begin{bmatrix} \\frac{1}{2} & 0 \\\\ 0 & \\frac{1}{5} \\end{bmatrix}\\). Correct option: (a)."
+      "[1 mark] |A| = 10 ≠ 0 and \\(\\begin{bmatrix} 2 & 0 \\\\ 0 & 5 \\end{bmatrix} \\begin{bmatrix} \\frac{1}{2} & 0 \\\\ 0 & \\frac{1}{5} \\end{bmatrix} = I\\), so \\(A^{-1} = \\begin{bmatrix} \\frac{1}{2} & 0 \\\\ 0 & \\frac{1}{5} \\end{bmatrix}\\). Correct option: (A)."
     ],
-    "finalAnswer": "(a) \\(\\begin{bmatrix} \\frac{1}{2} & 0 \\\\ 0 & \\frac{1}{5} \\end{bmatrix}\\)",
+    "finalAnswer": "(A) \\(\\begin{bmatrix} \\frac{1}{2} & 0 \\\\ 0 & \\frac{1}{5} \\end{bmatrix}\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -582,7 +582,7 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "If \\(A = \\begin{bmatrix} 3 & 1 & 1 \\\\ 1 & 3 & 1 \\\\ 1 & 1 & 3 \\end{bmatrix}\\), show that A² − 7A + 10I = O. Hence find A⁻¹, and express A³ in the form pA + qI.",
     "answer": "Shown; \\(A^{-1} = \\frac{1}{10} \\begin{bmatrix} 4 & -1 & -1 \\\\ -1 & 4 & -1 \\\\ -1 & -1 & 4 \\end{bmatrix}\\); A³ = 39A − 70I",
@@ -611,16 +611,16 @@ export const C12_MATHS_MATRICES_AUTHORED2: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "For \\(A = \\begin{bmatrix} 4 & -3 \\\\ 2 & -1 \\end{bmatrix}\\), find the numbers k and m such that A² = kA + mI. Hence find A⁻¹ and A⁴.",
-    "answer": "k = 3, m = −2; \\(A^{-1} = \\frac{1}{2} \\begin{bmatrix} -1 & 3 \\\\ -2 & 4 \\end{bmatrix}\\); \\(A^{4} = \\begin{bmatrix} 46 & -45 \\\\ 30 & -29 \\end{bmatrix}\\)",
+    "questionText": "For \\(A = \\begin{bmatrix} 5 & -4 \\\\ 3 & -2 \\end{bmatrix}\\), find the numbers k and m such that A² = kA + mI. Hence find A⁻¹ and A⁴.",
+    "answer": "k = 3, m = −2; \\(A^{-1} = \\frac{1}{2} \\begin{bmatrix} -2 & 4 \\\\ -3 & 5 \\end{bmatrix}\\); \\(A^{4} = \\begin{bmatrix} 61 & -60 \\\\ 45 & -44 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] \\(A^{2} = \\begin{bmatrix} 4 & -3 \\\\ 2 & -1 \\end{bmatrix} \\begin{bmatrix} 4 & -3 \\\\ 2 & -1 \\end{bmatrix} = \\begin{bmatrix} 16 - 6 & -12 + 3 \\\\ 8 - 2 & -6 + 1 \\end{bmatrix} = \\begin{bmatrix} 10 & -9 \\\\ 6 & -5 \\end{bmatrix}\\).",
-      "[1 mark] \\(kA + mI = \\begin{bmatrix} 4k + m & -3k \\\\ 2k & -k + m \\end{bmatrix}\\). Comparing entries: −3k = −9 gives k = 3, then 4k + m = 10 gives m = −2 (and −k + m = −5 checks). So A² = 3A − 2I.",
-      "[0.5 mark] |A| = −4 + 6 = 2 ≠ 0, so A⁻¹ exists.",
-      "[1 mark] Multiplying A² − 3A + 2I = O by A⁻¹: A − 3I + 2A⁻¹ = O, so \\(A^{-1} = \\frac{1}{2}(3I - A) = \\frac{1}{2} \\begin{bmatrix} -1 & 3 \\\\ -2 & 4 \\end{bmatrix}\\).",
-      "[1.5 marks] A⁴ = (A²)² = (3A − 2I)² = 9A² − 12A + 4I = 9(3A − 2I) − 12A + 4I = 15A − 14I, so \\(A^{4} = \\begin{bmatrix} 46 & -45 \\\\ 30 & -29 \\end{bmatrix}\\)."
+      "[1 mark] \\(A^{2} = \\begin{bmatrix} 5 & -4 \\\\ 3 & -2 \\end{bmatrix} \\begin{bmatrix} 5 & -4 \\\\ 3 & -2 \\end{bmatrix} = \\begin{bmatrix} 25 - 12 & -20 + 8 \\\\ 15 - 6 & -12 + 4 \\end{bmatrix} = \\begin{bmatrix} 13 & -12 \\\\ 9 & -8 \\end{bmatrix}\\).",
+      "[1 mark] \\(kA + mI = \\begin{bmatrix} 5k + m & -4k \\\\ 3k & -2k + m \\end{bmatrix}\\). Comparing entries: −4k = −12 gives k = 3, then 5k + m = 13 gives m = −2 (and −2k + m = −8 checks). So A² = 3A − 2I.",
+      "[0.5 mark] |A| = −10 + 12 = 2 ≠ 0, so A⁻¹ exists.",
+      "[1 mark] Multiplying A² − 3A + 2I = O by A⁻¹: A − 3I + 2A⁻¹ = O, so \\(A^{-1} = \\frac{1}{2}(3I - A) = \\frac{1}{2} \\begin{bmatrix} -2 & 4 \\\\ -3 & 5 \\end{bmatrix}\\).",
+      "[1.5 marks] A⁴ = (A²)² = (3A − 2I)² = 9A² − 12A + 4I = 9(3A − 2I) − 12A + 4I = 15A − 14I, so \\(A^{4} = \\begin{bmatrix} 61 & -60 \\\\ 45 & -44 \\end{bmatrix}\\)."
     ],
-    "finalAnswer": "k = 3, m = −2; \\(A^{-1} = \\frac{1}{2} \\begin{bmatrix} -1 & 3 \\\\ -2 & 4 \\end{bmatrix}\\); \\(A^{4} = \\begin{bmatrix} 46 & -45 \\\\ 30 & -29 \\end{bmatrix}\\)",
+    "finalAnswer": "k = 3, m = −2; \\(A^{-1} = \\frac{1}{2} \\begin{bmatrix} -2 & 4 \\\\ -3 & 5 \\end{bmatrix}\\); \\(A^{4} = \\begin{bmatrix} 61 & -60 \\\\ 45 & -44 \\end{bmatrix}\\)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",

@@ -153,16 +153,16 @@ export const C12_MATHS_DETERMINANTS_AUTHORED2: CanonicalQuestion[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A theatre in Kolkata sells balcony tickets at ₹x each and stall tickets at ₹y each. For a school play, School A books 4 balcony and 6 stall tickets and pays ₹1,900, while School B books 3 balcony and 5 stall tickets and pays ₹1,500. Based on the above information, answer the following questions: (i) Write the given information as a matrix equation AX = B. (ii) Find |A| and show that the system of equations is consistent. (iii)(b) Find adj A and verify that A(adj A) = |A| I.",
-    "answer": "(i) 4x + 6y = 1900, 3x + 5y = 1500 (ii) |A| = 2 ≠ 0, so consistent (iii)(b) \\(\\operatorname{adj} A = \\begin{bmatrix} 5 & -6 \\\\ -3 & 4 \\end{bmatrix}\\); A(adj A) = 2I = |A| I",
+    "questionText": "A theatre in Kolkata sells balcony tickets at ₹x each and stall tickets at ₹y each. For a school play, School A books 4 balcony and 6 stall tickets and pays ₹1,900, while School B books 3 balcony and 5 stall tickets and pays ₹1,500. Based on the above information, answer the following questions: (i) Write the given information as a matrix equation AX = B. (ii) Find |A| and show that the system of equations is consistent. (iii)(b) A third school books 5 balcony and 2 stall tickets. Using A⁻¹, find the amount it pays.",
+    "answer": "(i) 4x + 6y = 1900, 3x + 5y = 1500 (ii) |A| = 2 ≠ 0, so consistent (iii)(b) ₹1,550",
     "solutionSteps": [
       "[1 mark] (i) 4x + 6y = 1900 and 3x + 5y = 1500, i.e. \\(\\begin{bmatrix} 4 & 6 \\\\ 3 & 5 \\end{bmatrix} \\begin{bmatrix} x \\\\ y \\end{bmatrix} = \\begin{bmatrix} 1900 \\\\ 1500 \\end{bmatrix}\\).",
       "[0.5 mark] (ii) |A| = 4 × 5 − 6 × 3 = 20 − 18 = 2.",
       "[0.5 mark] |A| ≠ 0, so A⁻¹ exists and the system is consistent with a unique solution.",
-      "[1 mark] (iii)(b) Cofactors: A₁₁ = 5, A₁₂ = −3, A₂₁ = −6, A₂₂ = 4, so \\(\\operatorname{adj} A = \\begin{bmatrix} 5 & -6 \\\\ -3 & 4 \\end{bmatrix}\\).",
-      "[1 mark] \\(A(\\operatorname{adj} A) = \\begin{bmatrix} 4 & 6 \\\\ 3 & 5 \\end{bmatrix} \\begin{bmatrix} 5 & -6 \\\\ -3 & 4 \\end{bmatrix} = \\begin{bmatrix} 20 - 18 & -24 + 24 \\\\ 15 - 15 & -18 + 20 \\end{bmatrix} = \\begin{bmatrix} 2 & 0 \\\\ 0 & 2 \\end{bmatrix}\\) = 2I = |A| I. Verified."
+      "[1 mark] (iii)(b) \\(A^{-1} = \\frac{1}{2} \\begin{bmatrix} 5 & -6 \\\\ -3 & 4 \\end{bmatrix}\\) and \\(X = A^{-1}B = \\frac{1}{2} \\begin{bmatrix} 5 & -6 \\\\ -3 & 4 \\end{bmatrix} \\begin{bmatrix} 1900 \\\\ 1500 \\end{bmatrix} = \\begin{bmatrix} 250 \\\\ 150 \\end{bmatrix}\\), so x = 250 and y = 150.",
+      "[1 mark] The third school pays 5 × 250 + 2 × 150 = 1250 + 300 = ₹1,550."
     ],
-    "finalAnswer": "(i) 4x + 6y = 1900, 3x + 5y = 1500 (ii) |A| = 2 ≠ 0, so consistent (iii)(b) \\(\\operatorname{adj} A = \\begin{bmatrix} 5 & -6 \\\\ -3 & 4 \\end{bmatrix}\\); A(adj A) = 2I = |A| I",
+    "finalAnswer": "(i) 4x + 6y = 1900, 3x + 5y = 1500 (ii) |A| = 2 ≠ 0, so consistent (iii)(b) ₹1,550",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -178,7 +178,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED2: CanonicalQuestion[] = [
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "A charitable trust in Lucknow invests a total of ₹10 lakh in three schemes that pay simple interest at 6%, 7% and 8% per annum. The total annual interest is ₹73,000. The amount invested at 8% is equal to the sum of the amounts invested at 6% and at 7%. Let ₹x lakh, ₹y lakh and ₹z lakh be invested at 6%, 7% and 8% respectively. Based on the above information, answer the following questions: (i) Show that x + y + z = 10, 6x + 7y + 8z = 73 and x + y − z = 0, and write these equations in the matrix form AX = B. (ii) Find |A| and state what it tells you about the system. (iii)(a) Find A⁻¹.",
     "answer": "(i) x + y + z = 10, 6x + 7y + 8z = 73, x + y − z = 0 (ii) |A| = −2 ≠ 0, so a unique solution (iii)(a) \\(A^{-1} = \\frac{1}{2} \\begin{bmatrix} 15 & -2 & -1 \\\\ -14 & 2 & 2 \\\\ 1 & 0 & -1 \\end{bmatrix}\\)",
@@ -206,7 +206,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED2: CanonicalQuestion[] = [
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "A charitable trust in Lucknow invests a total of ₹10 lakh in three schemes that pay simple interest at 6%, 7% and 8% per annum. The total annual interest is ₹73,000. The amount invested at 8% is equal to the sum of the amounts invested at 6% and at 7%. Let ₹x lakh, ₹y lakh and ₹z lakh be invested at 6%, 7% and 8% respectively. Based on the above information, answer the following questions: (i) Show that x + y + z = 10, 6x + 7y + 8z = 73 and x + y − z = 0, and write these equations in the matrix form AX = B. (ii) Find |A| and state what it tells you about the system. (iii)(b) Given that \\(A^{-1} = \\frac{1}{2} \\begin{bmatrix} 15 & -2 & -1 \\\\ -14 & 2 & 2 \\\\ 1 & 0 & -1 \\end{bmatrix}\\), find the amount invested in each scheme.",
     "answer": "(i) x + y + z = 10, 6x + 7y + 8z = 73, x + y − z = 0 (ii) |A| = −2 ≠ 0, so a unique solution (iii)(b) ₹2 lakh at 6%, ₹3 lakh at 7%, ₹5 lakh at 8%",
@@ -234,7 +234,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED2: CanonicalQuestion[] = [
     "section": "E",
     "marks": 4,
     "format": "Case-Based",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "A courier service in Bengaluru charges a fixed booking fee of ₹z per parcel, plus ₹x for every kilometre and ₹y for every kilogram. A 2 kg parcel sent 10 km costs ₹185, a 4 kg parcel sent 8 km costs ₹191 and a 1 kg parcel sent 15 km costs ₹230. Based on the above information, answer the following questions: (i) Form the equations in x, y and z and write them in the matrix form AX = B. (ii) Find |A|. Can the charges be found by using A⁻¹? Justify your answer. (iii)(a) Find A⁻¹.",
     "answer": "(i) 10x + 2y + z = 185, 8x + 4y + z = 191, 15x + y + z = 230 (ii) |A| = −8 ≠ 0, so yes (iii)(a) \\(A^{-1} = \\frac{1}{8} \\begin{bmatrix} -3 & 1 & 2 \\\\ -7 & 5 & 2 \\\\ 52 & -20 & -24 \\end{bmatrix}\\)",
@@ -423,7 +423,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED2: CanonicalQuestion[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Find the product AB, where \\(A = \\begin{bmatrix} 1 & -1 & 2 \\\\ 2 & 1 & -3 \\\\ 3 & 2 & -4 \\end{bmatrix}\\) and \\(B = \\begin{bmatrix} 2 & 0 & 1 \\\\ -1 & -10 & 7 \\\\ 1 & -5 & 3 \\end{bmatrix}\\). Hence solve the system of equations x − y + 2z = 6, 2x + y − 3z = 1, 3x + 2y − 4z = 3.",
     "answer": "AB = 5I; x = 3, y = 1, z = 2",
@@ -477,7 +477,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED2: CanonicalQuestion[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Using matrices, solve the following system of equations: 1/x + 2/y − 1/z = 2, 3/x − 1/y + 2/z = 7, 2/x + 1/y + 1/z = 7, where x, y, z ≠ 0.",
     "answer": "x = 1, y = 1/2, z = 1/3",
@@ -564,9 +564,9 @@ export const C12_MATHS_DETERMINANTS_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "k ≠ 4",
     "solutionSteps": [
-      "[1 mark] The coefficient determinant is \\(\\begin{vmatrix} 1 & k \\\\ 2 & 8 \\end{vmatrix}\\) = 8 − 2k, which must be non-zero, so k ≠ 4. Correct option: (a)."
+      "[1 mark] The coefficient determinant is \\(\\begin{vmatrix} 1 & k \\\\ 2 & 8 \\end{vmatrix}\\) = 8 − 2k, which must be non-zero, so k ≠ 4. Correct option: (A)."
     ],
-    "finalAnswer": "(a) k ≠ 4",
+    "finalAnswer": "(A) k ≠ 4",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -665,9 +665,9 @@ export const C12_MATHS_DETERMINANTS_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "2",
     "solutionSteps": [
-      "[1 mark] The coefficient determinant is \\(\\begin{vmatrix} k & 1 & 1 \\\\ 1 & k & 1 \\\\ 1 & 1 & k \\end{vmatrix}\\) = k(k² − 1) − (k − 1) + (1 − k) = k³ − 3k + 2 = (k − 1)²(k + 2). It is zero only for k = 1 and k = −2, so there are 2 such values. Correct option: (c)."
+      "[1 mark] The coefficient determinant is \\(\\begin{vmatrix} k & 1 & 1 \\\\ 1 & k & 1 \\\\ 1 & 1 & k \\end{vmatrix}\\) = k(k² − 1) − (k − 1) + (1 − k) = k³ − 3k + 2 = (k − 1)²(k + 2). It is zero only for k = 1 and k = −2, so there are 2 such values. Correct option: (C)."
     ],
-    "finalAnswer": "(c) 2",
+    "finalAnswer": "(C) 2",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -812,7 +812,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "If the area of the triangle with vertices (k, 0), (4, 0) and (0, 2) is 4 square units, then the value(s) of k is/are",
     "options": [
@@ -823,9 +823,9 @@ export const C12_MATHS_DETERMINANTS_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "0 or 8",
     "solutionSteps": [
-      "[1 mark] Area = \\(\\frac{1}{2}\\left|\\begin{vmatrix} k & 0 & 1 \\\\ 4 & 0 & 1 \\\\ 0 & 2 & 1 \\end{vmatrix}\\right|\\) = ½|k(0 − 2) − 0 + 1(8 − 0)| = ½|8 − 2k|. Setting ½|8 − 2k| = 4 gives 8 − 2k = 8 or 8 − 2k = −8, so k = 0 or k = 8. Correct option: (c)."
+      "[1 mark] Area = \\(\\frac{1}{2}\\left|\\begin{vmatrix} k & 0 & 1 \\\\ 4 & 0 & 1 \\\\ 0 & 2 & 1 \\end{vmatrix}\\right|\\) = ½|k(0 − 2) − 0 + 1(8 − 0)| = ½|8 − 2k|. Setting ½|8 − 2k| = 4 gives 8 − 2k = 8 or 8 − 2k = −8, so k = 0 or k = 8. Correct option: (C)."
     ],
-    "finalAnswer": "(c) 0 or 8",
+    "finalAnswer": "(C) 0 or 8",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -841,7 +841,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "If A is a square matrix of order 3 with |A| = −4, then |A(adj A)| is equal to",
     "options": [
@@ -852,9 +852,9 @@ export const C12_MATHS_DETERMINANTS_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "−64",
     "solutionSteps": [
-      "[1 mark] A(adj A) = |A| I = −4I, a 3 × 3 matrix, so |A(adj A)| = (−4)³ = −64. Correct option: (b)."
+      "[1 mark] A(adj A) = |A| I = −4I, a 3 × 3 matrix, so |A(adj A)| = (−4)³ = −64. Correct option: (B)."
     ],
-    "finalAnswer": "(b) −64",
+    "finalAnswer": "(B) −64",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -870,7 +870,7 @@ export const C12_MATHS_DETERMINANTS_AUTHORED2: CanonicalQuestion[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Let \\(\\Delta = \\begin{vmatrix} 2 & -1 & 3 \\\\ 1 & 4 & -2 \\\\ 0 & 5 & 1 \\end{vmatrix}\\) and let \\(A_{ij}\\) be the cofactor of the element \\(a_{ij}\\). Then a₂₁A₂₁ + a₂₂A₂₂ + a₂₃A₂₃ is equal to",
     "options": [
@@ -881,9 +881,9 @@ export const C12_MATHS_DETERMINANTS_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "44",
     "solutionSteps": [
-      "[1 mark] The sum of the elements of the second row multiplied by their own cofactors is the expansion of Δ along that row, so it equals Δ. Expanding along the first row, Δ = 2(4 + 10) + 1(1 − 0) + 3(5 − 0) = 28 + 1 + 15 = 44. Correct option: (a)."
+      "[1 mark] The sum of the elements of the second row multiplied by their own cofactors is the expansion of Δ along that row, so it equals Δ. Expanding along the first row, Δ = 2(4 + 10) + 1(1 − 0) + 3(5 − 0) = 28 + 1 + 15 = 44. Correct option: (A)."
     ],
-    "finalAnswer": "(a) 44",
+    "finalAnswer": "(A) 44",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -910,9 +910,9 @@ export const C12_MATHS_DETERMINANTS_AUTHORED2: CanonicalQuestion[] = [
     ],
     "answer": "4",
     "solutionSteps": [
-      "[1 mark] |3A| = 3³|A| = 27|A| = 54, so |A| = 2. For a matrix of order 3, |adj A| = |A|² = 4. Correct option: (a)."
+      "[1 mark] |3A| = 3³|A| = 27|A| = 54, so |A| = 2. For a matrix of order 3, |adj A| = |A|² = 4. Correct option: (A)."
     ],
-    "finalAnswer": "(a) 4",
+    "finalAnswer": "(A) 4",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",

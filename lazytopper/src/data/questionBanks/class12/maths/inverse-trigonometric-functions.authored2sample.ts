@@ -23,7 +23,7 @@ export const C12_MATHS_INVERSE_TRIG_AUTHORED2_SAMPLE: CanonicalQuestion[] = [
       "[0.5 mark] Put x = 2 tan θ, where θ = tan⁻¹(x/2) ∈ (−π/2, π/2).",
       "[0.5 mark] Then √(x² + 4) = √(4 tan²θ + 4) = 2 sec θ (sec θ > 0 here), so x/√(x² + 4) = 2 tan θ/(2 sec θ) = sin θ.",
       "[0.5 mark] Since θ ∈ (−π/2, π/2) lies in the principal value branch [−π/2, π/2] of sin⁻¹, sin⁻¹(sin θ) = θ.",
-      "[0.5 mark] So the expression = tan⁻¹(x/2). (The right-triangle method is accepted if the sign or domain argument is given for negative x.)"
+      "[0.5 mark] So the expression = tan⁻¹(x/2). Alternative: a right triangle with opposite side x and adjacent side 2 gives the same result for x > 0; both sides are odd functions of x, so the result also holds for x < 0 (and both are 0 at x = 0)."
     ],
     "finalAnswer": "tan⁻¹(x/2)",
     "isCompetencyBased": false,
