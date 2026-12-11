@@ -340,6 +340,10 @@ import { C12_MATHS_MATRICES_BOARD2026B } from "./matrices.board2026b";
 import { C12_MATHS_INVERSE_TRIG_BOARD2026B } from "./inverse-trigonometric-functions.board2026b";
 import { C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2026B } from "./relations-and-functions.board2026b";
 // C12-BOARD-2024-S23 imports
+// C12-RESTORE-2
+import { C12_MATHS_INVERSE_TRIG_RESTORE2 } from "./inverse-trigonometric-functions.restore2";
+import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_RESTORE2 } from "./continuity-and-differentiability.restore2";
+import { C12_MATHS_APPLICATION_OF_INTEGRALS_RESTORE2 } from "./application-of-integrals.restore2";
 import { C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2024S23 } from "./application-of-integrals.board2024s23";
 import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2024S23 } from "./applications-of-derivatives.board2024s23";
 import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_BOARD2024S23 } from "./continuity-and-differentiability.board2024s23";
@@ -665,4 +669,8 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2024S23,
   ...C12_MATHS_THREE_D_GEOMETRY_BOARD2024S23,
   ...C12_MATHS_VECTORS_BOARD2024S23,
+  // C12-RESTORE-2
+  ...C12_MATHS_INVERSE_TRIG_RESTORE2,
+  ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_RESTORE2,
+  ...C12_MATHS_APPLICATION_OF_INTEGRALS_RESTORE2,
 ];
