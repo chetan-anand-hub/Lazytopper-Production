@@ -458,7 +458,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "modelledOn": "Official Class 12 Maths bank row C12M-NCERT-4-4.4-2"
   },
   {
-    "id": "C12M-LT-Matrix([[2, 5], [1, 3]])-018",
+    "id": "C12M-LT-DET-018",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-determinants",
@@ -483,7 +483,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "modelledOn": "Official Class 12 Maths bank row C12M-NCERT-4-4.4-12"
   },
   {
-    "id": "C12M-LT-Matrix([[2, 5], [1, 3]])-019",
+    "id": "C12M-LT-DET-019",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-determinants",
@@ -508,7 +508,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "modelledOn": "Official Class 12 Maths bank row C12M-NCERT-4-4.5-6"
   },
   {
-    "id": "C12M-LT-Matrix([[2, 5], [1, 3]])-020",
+    "id": "C12M-LT-DET-020",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-determinants",
@@ -533,7 +533,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "modelledOn": "Official Class 12 Maths bank row C12M-NCERT-4-4.4-11"
   },
   {
-    "id": "C12M-LT-Matrix([[2, 5], [1, 3]])-021",
+    "id": "C12M-LT-DET-021",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-determinants",
@@ -558,7 +558,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "modelledOn": "Official Class 12 Maths bank row C12M-SQP-2024-25-4"
   },
   {
-    "id": "C12M-LT-Matrix([[2, 5], [1, 3]])-022",
+    "id": "C12M-LT-DET-022",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-determinants",
@@ -585,7 +585,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "modelledOn": "Official Class 12 Maths bank row C12M-PYQ-2024-32a"
   },
   {
-    "id": "C12M-LT-Matrix([[2, 5], [1, 3]])-023",
+    "id": "C12M-LT-DET-023",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-determinants",
@@ -612,7 +612,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "modelledOn": "Official Class 12 Maths bank row C12M-PYQ-2023-33a"
   },
   {
-    "id": "C12M-LT-Matrix([[2, 5], [1, 3]])-024",
+    "id": "C12M-LT-DET-024",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-determinants",
@@ -639,7 +639,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "modelledOn": "Official Class 12 Maths bank row C12M-PYQ-2023-33a"
   },
   {
-    "id": "C12M-LT-Matrix([[2, 5], [1, 3]])-025",
+    "id": "C12M-LT-DET-025",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-determinants",
@@ -666,7 +666,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "modelledOn": "Official Class 12 Maths bank row C12M-NCERT-4-4.5-16"
   },
   {
-    "id": "C12M-LT-Matrix([[2, 5], [1, 3]])-026",
+    "id": "C12M-LT-DET-026",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-determinants",
@@ -693,7 +693,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "modelledOn": "Official Class 12 Maths bank row C12M-NCERT-4-4.2-3b"
   },
   {
-    "id": "C12M-LT-Matrix([[2, 5], [1, 3]])-027",
+    "id": "C12M-LT-DET-027",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-determinants",
@@ -720,7 +720,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "modelledOn": "Official Class 12 Maths bank row C12M-PYQ-2026-33b"
   },
   {
-    "id": "C12M-LT-Matrix([[2, 5], [1, 3]])-028",
+    "id": "C12M-LT-DET-028",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-determinants",
@@ -746,7 +746,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "modelledOn": "Official Class 12 Maths bank row C12M-SQP-2026-27-38"
   },
   {
-    "id": "C12M-LT-Matrix([[2, 5], [1, 3]])-029",
+    "id": "C12M-LT-DET-029",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-determinants",
@@ -772,7 +772,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "modelledOn": "Official Class 12 Maths bank row C12M-EXEMP-4-11"
   },
   {
-    "id": "C12M-LT-Matrix([[2, 5], [1, 3]])-030",
+    "id": "C12M-LT-DET-030",
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-determinants",

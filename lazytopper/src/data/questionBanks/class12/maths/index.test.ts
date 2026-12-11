@@ -69,6 +69,10 @@ describe("Class 12 Maths bank guards", () => {
       }
     }
   });
+  it("every id is a clean C12M- token (letters, digits, hyphens, NCERT exercise dots)", () => {
+    const bad = class12MathsBank.filter((q) => !/^C12M-[A-Za-z0-9.-]+$/.test(q.id)).map((q) => q.id);
+    expect(bad).toEqual([]);
+  });
   it("canonicalQuestionBank has ZERO rows with classLevel set (isolation)", () => {
     expect(canonicalQuestionBank.filter((q) => q.classLevel !== undefined).map((q) => q.id)).toEqual([]);
     expect(canonicalQuestionBank.some((q) => q.id.startsWith("C12M-"))).toBe(false);
