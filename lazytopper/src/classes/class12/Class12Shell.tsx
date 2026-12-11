@@ -30,8 +30,10 @@ function useClass12Robots() {
     meta.setAttribute("content", CLASS12_ROBOTS);
     return () => {
       if (!meta) return;
+      // Leave the head exactly as found: a tag we added goes, a tag that had no content gets none back.
       if (created) meta.remove();
-      else if (previous !== null) meta.setAttribute("content", previous);
+      else if (previous === null) meta.removeAttribute("content");
+      else meta.setAttribute("content", previous);
     };
   }, []);
 }

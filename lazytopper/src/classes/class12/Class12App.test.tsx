@@ -106,6 +106,17 @@ describe("C12 S1 · head tags", () => {
     expect(meta.getAttribute("content")).toBe("index, follow");
   });
 
+  it("a robots tag that had NO content attribute gets none back on leaving (not a left-over noindex)", () => {
+    const meta = document.createElement("meta");
+    meta.setAttribute("name", "robots");
+    document.head.appendChild(meta);
+    const view = renderAt("/class-12");
+    expect(meta.getAttribute("content")).toBe(CLASS12_ROBOTS);
+    view.unmount();
+    expect(meta.hasAttribute("content")).toBe(false);
+    expect(document.head.querySelectorAll('meta[name="robots"]').length).toBe(1);
+  });
+
   it("creates the robots tag when the head has none, and removes it on leaving", () => {
     const view = renderAt("/class-12");
     expect(document.head.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("noindex, follow");
