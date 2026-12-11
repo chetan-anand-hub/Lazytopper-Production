@@ -5,7 +5,7 @@
 import type { CanonicalQuestion } from "../../../predictionTypes";
 
 export const C12_MATHS_INTEGRALS_BOARD2024S45: CanonicalQuestion[] = [
-  { id: "C12M-PYQ-2024-65-4-1-8", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "The listed standard forms (x^2±a^2, sqrt forms, ax^2+bx+c, (px+q)/... , sqrt(a^2±x^2) ...)", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
+  { id: "C12M-PYQ-2024-65-4-1-8", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "The listed standard forms (x² ± a², √ forms, ax² + bx + c, (px + q)/…, √(a² ± x²) …)", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Applying",
     questionText: "The value of \\(\\int\\limits_{0}^{3}\\,dx\\)/√(9 − x²) is :",
     options: ["π/6", "π/4", "π/2", "π/18"],
     answer: "π/2",
@@ -34,7 +34,7 @@ export const C12_MATHS_INTEGRALS_BOARD2024S45: CanonicalQuestion[] = [
     finalAnswer: "\\(e^{x}\\) · x/√(1 + x²) + c",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/4/1",
   },
-  { id: "C12M-PYQ-2024-65-4-1-28", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "The listed standard forms (x^2±a^2, sqrt forms, ax^2+bx+c, (px+q)/... , sqrt(a^2±x^2) ...)", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
+  { id: "C12M-PYQ-2024-65-4-1-28", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "The listed standard forms (x² ± a², √ forms, ax² + bx + c, (px + q)/…, √(a² ± x²) …)", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Find : ∫ (3x + 5)/√(x² + 2x + 4) dx.",
     answer: "3√(x² + 2x + 4) + 2 log|(x + 1) + √(x² + 2x + 4)| + c",
     solutionSteps: ["[1 mark] Write 3x + 5 = (3/2)(2x + 2) + 2.", "[1 mark] ∫(3/2)(2x + 2)/√(x² + 2x + 4) dx = 3√(x² + 2x + 4).", "[1 mark] 2∫dx/√((x + 1)² + 3) = 2 log|(x + 1) + √(x² + 2x + 4)|, so the integral is 3√(x² + 2x + 4) + 2 log|(x + 1) + √(x² + 2x + 4)| + c."],
@@ -101,7 +101,7 @@ export const C12_MATHS_INTEGRALS_BOARD2024S45: CanonicalQuestion[] = [
     finalAnswer: "−cos⁴x/4 + C",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/5/1",
   },
-  { id: "C12M-PYQ-2024-65-5-1-24b", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "The listed standard forms (x^2±a^2, sqrt forms, ax^2+bx+c, (px+q)/... , sqrt(a^2±x^2) ...)", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
+  { id: "C12M-PYQ-2024-65-5-1-24b", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "The listed standard forms (x² ± a², √ forms, ax² + bx + c, (px + q)/…, √(a² ± x²) …)", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Find : ∫ 1/(5 + 4x − x²) dx",
     answer: "(1/6) log |(1 + x)/(5 − x)| + C",
     solutionSteps: ["[1 mark] 5 + 4x − x² = 9 − (x − 2)², so the integral is ∫ dx/(3² − (x − 2)²).", "[1 mark] = (1/6) log |(3 + x − 2)/(3 − x + 2)| + C = (1/6) log |(1 + x)/(5 − x)| + C."],
@@ -130,7 +130,7 @@ export const C12_MATHS_INTEGRALS_BOARD2024S45: CanonicalQuestion[] = [
     finalAnswer: "(a) 1/2",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/5/2",
   },
-  { id: "C12M-PYQ-2024-65-5-2-12", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "The listed standard forms (x^2±a^2, sqrt forms, ax^2+bx+c, (px+q)/... , sqrt(a^2±x^2) ...)", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
+  { id: "C12M-PYQ-2024-65-5-2-12", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "The listed standard forms (x² ± a², √ forms, ax² + bx + c, (px + q)/…, √(a² ± x²) …)", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "The integral ∫ dx/√(9 − 4x²) is equal to :",
     options: ["(1/6) sin⁻¹(2x/3) + c", "(1/2) sin⁻¹(2x/3) + c", "sin⁻¹(2x/3) + c", "(3/2) sin⁻¹(2x/3) + c"],
     answer: "(1/2) sin⁻¹(2x/3) + c",

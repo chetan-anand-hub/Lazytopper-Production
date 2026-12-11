@@ -56,7 +56,7 @@ export const C12_MATHS_AUTHORED_INVERSE_TRIG: CanonicalQuestion[] = [
     "answer": "(−∞, ∞)",
     "finalAnswer": "(c) (−∞, ∞)",
     "solutionSteps": [
-      "[1 mark] sin⁻¹ needs |2x/(1 + x²)| ≤ 1, i.e. 2|x| ≤ 1 + x², which is (1 − |x|)² ≥ 0 and is true for every real x. So the domain is R. Correct option: (c)."
+      "[1 mark] sin⁻¹ needs |2x/(1 + x²)| ≤ 1, i.e. 2|x| ≤ 1 + x², which is (1 − |x|)² ≥ 0 and is true for every real x. So the domain is \\(\\mathbf{R}\\). Correct option: (c)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -300,7 +300,7 @@ export const C12_MATHS_AUTHORED_INVERSE_TRIG: CanonicalQuestion[] = [
     "questionText": "Find the set of values of x for which π/6 < cot⁻¹(2x − 1) < 2π/3.",
     "answer": "(1 − 1/√3)/2 < x < (1 + √3)/2",
     "solutionSteps": [
-      "[1 mark] cot⁻¹ is a decreasing function on R with range (0, π), so the inequality becomes cot(2π/3) < 2x − 1 < cot(π/6), i.e. −1/√3 < 2x − 1 < √3.",
+      "[1 mark] cot⁻¹ is a decreasing function on \\(\\mathbf{R}\\) with range (0, π), so the inequality becomes cot(2π/3) < 2x − 1 < cot(π/6), i.e. −1/√3 < 2x − 1 < √3.",
       "[1 mark] Adding 1 and halving: (1 − 1/√3)/2 < x < (1 + √3)/2."
     ],
     "finalAnswer": "(1 − 1/√3)/2 < x < (1 + √3)/2",
@@ -679,7 +679,7 @@ export const C12_MATHS_AUTHORED_INVERSE_TRIG: CanonicalQuestion[] = [
     "questionText": "Let g(x) = sin⁻¹(2x/(1 + x²)). (i) Show that g is defined for every real x. (ii) Find the range of g. (iii) Show that g is not one-one by finding two different values of x for which g(x) = π/3. (iv) Find all x for which g(x) = π/6.",
     "answer": "(ii) [−π/2, π/2]  (iii) x = √3 and 1/√3  (iv) x = 2 ± √3",
     "solutionSteps": [
-      "[1 mark] (i) 1 + x² − 2|x| = (1 − |x|)² ≥ 0, so |2x/(1 + x²)| ≤ 1 for all real x and g is defined on R.",
+      "[1 mark] (i) 1 + x² − 2|x| = (1 − |x|)² ≥ 0, so |2x/(1 + x²)| ≤ 1 for all real x and g is defined on \\(\\mathbf{R}\\).",
       "[1 mark] (ii) g(1) = sin⁻¹ 1 = π/2 and g(−1) = −π/2, and 2x/(1 + x²) varies continuously between −1 and 1, so the range is [−π/2, π/2].",
       "[1 mark] (iii) g(√3) = sin⁻¹(2√3/4) = sin⁻¹(√3/2) = π/3, and g(1/√3) = sin⁻¹((2/√3)/(4/3)) = sin⁻¹(√3/2) = π/3.",
       "[1 mark] Since √3 ≠ 1/√3 but g takes the same value, g is not one-one.",

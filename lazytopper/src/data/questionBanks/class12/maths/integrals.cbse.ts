@@ -139,7 +139,7 @@ export const C12_MATHS_INTEGRALS_CBSE: CanonicalQuestion[] = [
   },
   { id: "C12M-CBSECB-6", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "Fundamental Theorem of Calculus (without proof); properties and evaluation of definite integrals", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Varath says \\(\\int_{-3}^{3} \\sqrt{x^{2} - 4}\\,dx\\) = F(3) − F(−3), where F(x) is the antiderivative of √(x² − 4). Which of the following can be said about Varath's statement?",
-    options: ["It is true, as the function is continuous in [−3, 3].", "It is true, as per the fundamental theorem of calculus.", "It is false, as the integral is not defined over the interval.", "It is false, as the antiderivative of any function within a square root does not exist in R."],
+    options: ["It is true, as the function is continuous in [−3, 3].", "It is true, as per the fundamental theorem of calculus.", "It is false, as the integral is not defined over the interval.", "It is false, as the antiderivative of any function within a square root does not exist in \\(\\mathbf{R}\\)."],
     answer: "It is false, as the integral is not defined over the interval.",
     solutionSteps: ["[1 mark] √(x² − 4) is not real for −2 < x < 2, so the integrand is undefined on part of [−3, 3] and the fundamental theorem cannot be applied."],
     finalAnswer: "(C) It is false, as the integral is not defined over the interval.",

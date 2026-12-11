@@ -244,7 +244,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-integrals",
-    "subtopic": "The listed standard forms (x^2±a^2, sqrt forms, ax^2+bx+c, (px+q)/... , sqrt(a^2±x^2) ...)",
+    "subtopic": "The listed standard forms (x² ± a², √ forms, ax² + bx + c, (px + q)/…, √(a² ± x²) …)",
     "section": "B",
     "marks": 2,
     "format": "VSA",
@@ -326,7 +326,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "answer": "2/15",
     "solutionSteps": [
       "[1 mark] Put u = 1 − x², so x² = 1 − u and x dx = −du/2; limits x = 0, 1 become u = 1, 0. The integral becomes (1/2)\\(\\int_{0}^{1} (1 - u)\\sqrt{u}\\,du\\).",
-      "[1 mark] (1/2)[\\(2u^{3/2}\\)/3 − \\(2u^{5/2}\\)/5] from 0 to 1 = (1/2)(2/3 − 2/5) = 2/15."
+      "[1 mark] (1/2)\\(\\Big[ 2u^{3/2} /3 - 2u^{5/2} /5 \\Big]_{0}^{1}\\) = (1/2)(2/3 − 2/5) = 2/15."
     ],
     "finalAnswer": "2/15",
     "isCompetencyBased": false,
@@ -473,7 +473,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "answer": "2π/3",
     "solutionSteps": [
       "[1 mark] Let I = \\(\\int_{0}^{\\pi} x \\sin ^{3}x\\,dx\\). Using \\(\\int_{0}^{a} f(x)\\,dx\\) = \\(\\int_{0}^{a} f(a - x)\\,dx\\): I = ∫ (π − x) sin³x dx. Adding, 2I = π \\(\\int_{0}^{\\pi} \\sin ^{3}x\\,dx\\).",
-      "[1 mark] \\(\\int_{0}^{\\pi} \\sin ^{3}x\\,dx\\) = \\(2\\int_{0}^{\\pi /2} \\sin ^{3}x\\,dx\\) = 2 \\(\\int_{0}^{\\pi /2} (1 - \\cos ^{2}x) \\sin x\\,dx\\) = 2[−cos x + cos³x/3] from 0 to π/2 = 2(2/3) = 4/3.",
+      "[1 mark] \\(\\int_{0}^{\\pi} \\sin ^{3}x\\,dx\\) = \\(2\\int_{0}^{\\pi /2} \\sin ^{3}x\\,dx\\) = 2 \\(\\int_{0}^{\\pi /2} (1 - \\cos ^{2}x) \\sin x\\,dx\\) = \\(2\\Big[ -\\cos x + \\cos ^{3}x/3 \\Big]_{0}^{\\pi /2}\\) = 2(2/3) = 4/3.",
       "[1 mark] 2I = 4π/3, so I = 2π/3."
     ],
     "finalAnswer": "2π/3",
@@ -513,7 +513,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-integrals",
-    "subtopic": "The listed standard forms (x^2±a^2, sqrt forms, ax^2+bx+c, (px+q)/... , sqrt(a^2±x^2) ...)",
+    "subtopic": "The listed standard forms (x² ± a², √ forms, ax² + bx + c, (px + q)/…, √(a² ± x²) …)",
     "section": "C",
     "marks": 3,
     "format": "Short",
@@ -538,7 +538,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-integrals",
-    "subtopic": "The listed standard forms (x^2±a^2, sqrt forms, ax^2+bx+c, (px+q)/... , sqrt(a^2±x^2) ...)",
+    "subtopic": "The listed standard forms (x² ± a², √ forms, ax² + bx + c, (px + q)/…, √(a² ± x²) …)",
     "section": "C",
     "marks": 3,
     "format": "Short",
@@ -574,7 +574,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "solutionSteps": [
       "[1 mark] Let I = \\(\\int_{0}^{\\pi /2} \\sin ^{2}x/(\\sin x + \\cos x)\\,dx\\). Replace x by π/2 − x: I = \\(\\int_{0}^{\\pi /2} \\cos ^{2}x/(\\sin x + \\cos x)\\,dx\\).",
       "[1 mark] Adding: 2I = \\(\\int_{0}^{\\pi /2} \\frac{dx}{\\sin x + \\cos x}\\), since sin²x + cos²x = 1.",
-      "[1 mark] sin x + cos x = √2 sin(x + π/4), so 2I = (1/√2)\\(\\int_{0}^{\\pi /2} \\operatorname{cosec} (x + \\pi /4)\\,dx\\) = (1/√2)[log tan(x/2 + π/8)] from 0 to π/2.",
+      "[1 mark] sin x + cos x = √2 sin(x + π/4), so 2I = (1/√2)\\(\\int_{0}^{\\pi /2} \\operatorname{cosec} (x + \\pi /4)\\,dx\\) = (1/√2)\\(\\Big[ \\log \\tan (x/2 + \\pi /8) \\Big]_{0}^{\\pi /2}\\).",
       "[1 mark] = (1/√2)[log tan(3π/8) − log tan(π/8)] = (1/√2) log((√2 + 1)/(√2 − 1)) = (1/√2) log(√2 + 1)².",
       "[1 mark] So 2I = (2/√2) log(1 + √2) and I = (1/√2) log(1 + √2)."
     ],
@@ -671,7 +671,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-math-integrals",
-    "subtopic": "The listed standard forms (x^2±a^2, sqrt forms, ax^2+bx+c, (px+q)/... , sqrt(a^2±x^2) ...)",
+    "subtopic": "The listed standard forms (x² ± a², √ forms, ax² + bx + c, (px + q)/…, √(a² ± x²) …)",
     "section": "D",
     "marks": 5,
     "format": "Long",
@@ -734,7 +734,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "questionText": "A rooftop solar panel in Jaipur produces power P(t) = 5 sin(π(t − 6)/12) kilowatts, where t is the clock time in hours with 6 ≤ t ≤ 18. The energy produced between times a and b is \\(\\int_{a}^{b} P(t)\\,dt\\) kilowatt-hours. On the basis of this information, answer the following. (i) Find the total energy produced between 6:00 and 18:00. (ii) Find the energy produced between 9:00 and 15:00. (iii) Find the average power over the whole period from 6:00 to 18:00, and say whether it is more or less than half the peak power of 5 kW.",
     "answer": "(i) 120/π kWh (ii) 60√2/π kWh (iii) average power 10/π kW, which is more than 2.5 kW",
     "solutionSteps": [
-      "[1 mark] (i) \\(\\int_{6}^{18} 5 \\sin (\\pi (t - 6)/12)\\,dt\\) = 5 · (12/π)[−cos(π(t − 6)/12)] from 6 to 18 = (60/π)(1 + 1) = 120/π kWh.",
+      "[1 mark] (i) \\(\\int_{6}^{18} 5 \\sin (\\pi (t - 6)/12)\\,dt\\) = 5 · (12/π)\\(\\Big[ -\\cos (\\pi (t - 6)/12) \\Big]_{6}^{18}\\) = (60/π)(1 + 1) = 120/π kWh.",
       "[1 mark] (ii) \\(\\int_{9}^{15}\\) = (60/π)[cos(π/4) − cos(3π/4)] = (60/π)(√2/2 + √2/2) = 60√2/π kWh.",
       "[2 marks] (iii) Average power = (total energy)/(12 h) = (120/π)/12 = 10/π ≈ 3.18 kW. Since 3.18 > 2.5 (half of 5 kW), the average is more than half the peak."
     ],
@@ -761,7 +761,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "solutionSteps": [
       "[1 mark] (i) W = \\(\\int_{0}^{4} 40 t e^{-t/2}\\,dt\\) grams.",
       "[1 mark] (ii) With u = t, dv = \\(e^{-t/2}\\) dt: ∫ t \\(e^{-t/2}\\) dt = −2t \\(e^{-t/2}\\) + 2∫ \\(e^{-t/2}\\) dt = −2t \\(e^{-t/2}\\) − \\(4e^{-t/2}\\) + C.",
-      "[2 marks] (iii) W = 40[−2t \\(e^{-t/2}\\) − \\(4e^{-t/2}\\)] from 0 to 4 = 40[(−8e⁻² − 4e⁻²) − (−4)] = 40(4 − 12e⁻²) = 160 − 480e⁻² grams (about 95 g)."
+      "[2 marks] (iii) W = \\(40\\Big[ -2t e^{-t/2} - 4e^{-t/2} \\Big]_{0}^{4}\\) = 40[(−8e⁻² − 4e⁻²) − (−4)] = 40(4 − 12e⁻²) = 160 − 480e⁻² grams (about 95 g)."
     ],
     "finalAnswer": "(i) \\(\\int_{0}^{4} 40t e^{-t/2}\\,dt\\) (ii) −2t \\(e^{-t/2}\\) − \\(4e^{-t/2}\\) + C (iii) 160 − 480e⁻² grams",
     "isCompetencyBased": true,

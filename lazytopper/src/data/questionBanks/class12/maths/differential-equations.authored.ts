@@ -140,7 +140,7 @@ export const C12_MATHS_DIFFERENTIAL_EQUATIONS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "(x + y)(x − y)³ = C",
     "solutionSteps": [
-      "[1 mark] Put y = vx: x \\(\\frac{dv}{dx}\\) = 2(1 − v²)/(1 + 2v), so (1 + 2v)/(1 − v²) dv = 2 dx/x. Splitting, (1 + 2v)/(1 − v²) = (3/2)/(1 − v) − (1/2)/(1 + v)... check: this gives −(3/2) log|1 − v| − (1/2) log|1 + v| = 2 log|x| + c, i.e. (1 − v)³(1 + v)x⁴ = C, which is (x − y)³(x + y) = C. Correct option: (d)."
+      "[1 mark] Put y = vx: x \\(\\frac{dv}{dx}\\) = 2(1 − v²)/(1 + 2v), so (1 + 2v)/(1 − v²) dv = 2 dx/x. Splitting, (1 + 2v)/(1 − v²) = (3/2)/(1 − v) − (1/2)/(1 + v)… check: this gives −(3/2) log|1 − v| − (1/2) log|1 + v| = 2 log|x| + c, i.e. (1 − v)³(1 + v)x⁴ = C, which is (x − y)³(x + y) = C. Correct option: (d)."
     ],
     "finalAnswer": "(d) (x + y)(x − y)³ = C",
     "isCompetencyBased": false,

@@ -7,7 +7,7 @@ export const C12_MATHS_PROBABILITY_BOARD2025B: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2025-65-4-2-29a", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "C", marks: 3, format: "Short", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Consider the experiment of tossing a coin. If the coin shows head, toss it again; but if it shows a tail, then throw a die. Find the conditional probability of the event A : 'the die shows a number greater than 3' given that B : 'there is at least one tail'.",
     answer: "1/3",
-    solutionSteps: ["[1 mark] Sample space: HH, HT (each 1/4) and T1, ..., T6 (each 1/12). P(A ∩ B) = P(T4, T5, T6) = 3/12 = 1/4.", "[1 mark] P(B) = P(HT, T1, ..., T6) = 1/4 + 6/12 = 3/4.", "[1 mark] P(A|B) = P(A ∩ B)/P(B) = (1/4)/(3/4) = 1/3."],
+    solutionSteps: ["[1 mark] Sample space: HH, HT (each 1/4) and T1, …, T6 (each 1/12). P(A ∩ B) = P(T4, T5, T6) = 3/12 = 1/4.", "[1 mark] P(B) = P(HT, T1, …, T6) = 1/4 + 6/12 = 3/4.", "[1 mark] P(A|B) = P(A ∩ B)/P(B) = (1/4)/(3/4) = 1/3."],
     finalAnswer: "1/3",
     isCompetencyBased: false, pyqYear: "2025", pyqSet: "65/4/2",
   },

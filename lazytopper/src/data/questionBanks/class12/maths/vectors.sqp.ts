@@ -85,7 +85,7 @@ export const C12_MATHS_VECTORS_SQP: CanonicalQuestion[] = [
   },
   { id: "C12M-SQP-2024-25-9", classLevel: "12", subject: "Maths", topicKey: "c12-math-vectors", subtopic: "Scalar (dot) and vector (cross) products: definition, geometry, properties, applications", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "The value of α if the angle between \\(\\vec{p} = 2\\alpha ^{2}\\hat{\\imath} - 3\\alpha \\hat{\\jmath} + \\hat{k}\\) and \\(\\vec{q} = \\hat{\\imath} + \\hat{\\jmath} + \\alpha \\hat{k}\\) is obtuse, is",
-    options: ["R − [0, 1]", "(0, 1)", "[0, ∞)", "[1, ∞)"],
+    options: ["\\(\\mathbf{R}\\) − [0, 1]", "(0, 1)", "[0, ∞)", "[1, ∞)"],
     answer: "(0, 1)",
     solutionSteps: ["[1 mark] For an obtuse angle, \\(\\vec{p} \\cdot \\vec{q}\\) < 0: 2α² − 3α + α < 0 ⇒ 2α² − 2α < 0 ⇒ α(α − 1) < 0 ⇒ α ∈ (0, 1). Correct option: (B)."],
     finalAnswer: "(B) (0, 1)",

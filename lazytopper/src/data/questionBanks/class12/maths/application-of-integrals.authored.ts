@@ -548,7 +548,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED: CanonicalQuestion[] = 
     "answer": "2π − 4 square units",
     "solutionSteps": [
       "[1 mark] Here y = ±(1/2)√(16 − x²), so the area is \\(2\\int_{2\\sqrt{2}}^{4} (1/2)\\sqrt{16 - x^{2}}\\,dx\\) = \\(\\int_{2\\sqrt{2}}^{4} \\sqrt{16 - x^{2}}\\,dx\\).",
-      "[1 mark] = [(x/2)√(16 − x²) + 8 sin⁻¹(x/4)] from 2√2 to 4.",
+      "[1 mark] = \\(\\Big[ (x/2)\\sqrt{16 - x^{2}} + 8 \\sin ^{-1}(x/4) \\Big]_{2\\sqrt{2}}^{4}\\).",
       "[1 mark] At x = 4: 0 + 8(π/2) = 4π. At x = 2√2: (√2)(2√2) + 8(π/4) = 4 + 2π. Difference: 2π − 4 square units."
     ],
     "finalAnswer": "2π − 4 square units",
@@ -761,7 +761,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED: CanonicalQuestion[] = 
     "solutionSteps": [
       "[1 mark] (i) The boundary is x² + y² = 2500. Putting x = 30 gives y² = 1600, so the chord ends are (30, 40) and (30, −40).",
       "[1 mark] (ii) Area = \\(\\int_{30}^{50} 2\\sqrt{2500 - x^{2}}\\,dx\\).",
-      "[2 marks] (iii) = [x√(2500 − x²) + 2500 sin⁻¹(x/50)] from 30 to 50 = 2500(π/2) − (1200 + 2500 sin⁻¹(3/5)) = 1250π − 1200 − 2500 sin⁻¹(3/5) ≈ 3926.99 − 1200 − 1608.8 ≈ 1118 m²."
+      "[2 marks] (iii) = \\(\\Big[ x\\sqrt{2500 - x^{2}} + 2500 \\sin ^{-1}(x/50) \\Big]_{30}^{50}\\) = 2500(π/2) − (1200 + 2500 sin⁻¹(3/5)) = 1250π − 1200 − 2500 sin⁻¹(3/5) ≈ 3926.99 − 1200 − 1608.8 ≈ 1118 m²."
     ],
     "finalAnswer": "(i) x² + y² = 2500; chord end points (30, 40) and (30, −40) (ii) \\(\\int_{30}^{50} 2\\sqrt{2500 - x^{2}}\\,dx\\) (iii) 1250π − 1200 − 2500 sin⁻¹(3/5) ≈ 1118 m²",
     "isCompetencyBased": true,

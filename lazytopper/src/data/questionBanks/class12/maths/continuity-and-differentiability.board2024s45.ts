@@ -134,7 +134,7 @@ export const C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_BOARD2024S45: CanonicalQ
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/5/2",
   },
   { id: "C12M-PYQ-2024-65-5-3-7", classLevel: "12", subject: "Maths", topicKey: "c12-math-continuity-and-differentiability", subtopic: "Continuity, differentiability, chain rule, composite functions", section: "A", marks: 1, format: "MCQ", difficulty: "Medium", bloomSkill: "Applying",
-    questionText: "Let f(x) = |x², sin x; p, −1|, i.e. the determinant of \\(\\begin{bmatrix} x^{2} & \\sin x \\\\ p & -1 \\end{bmatrix}\\), where p is a constant. The value of p for which f′(0) = 1 is :",
+    questionText: "Let f(x) = \\(\\begin{vmatrix} x^{2} & \\sin x \\\\ p & -1 \\end{vmatrix}\\), i.e. the determinant of \\(\\begin{bmatrix} x^{2} & \\sin x \\\\ p & -1 \\end{bmatrix}\\), where p is a constant. The value of p for which f′(0) = 1 is :",
     options: ["R", "1", "0", "−1"],
     answer: "−1",
     solutionSteps: ["[1 mark] f(x) = −x² − p sin x, so f′(x) = −2x − p cos x and f′(0) = −p = 1, giving p = −1. Correct option: (d)."],

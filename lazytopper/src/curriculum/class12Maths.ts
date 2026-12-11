@@ -7,6 +7,9 @@
 // "Area of a triangle formed by three lines (or given vertices), by integration" (area between two CURVES stays OUT; curve + line + axis was
 // already IN); (c) continuity-and-differentiability `in` gains "Differentiating an inverse trigonometric expression after a substitution".
 // The scout JSON and its sha256 are unchanged; build.mjs must not be re-run until the scout is revised (FU-C12-SCOUT-V04).
+// HAND-EDIT 11 Dec 2026 (C12-NOTATION-CONVERT-2, owner notation ruling): two `in` names written in proper notation, "Determinant up to
+// 3 × 3, …" and "The listed standard forms (x² ± a², √ forms, …)"; bank rows and class12MathTopicTrends.ts renamed with them. The scout
+// still has the old ASCII forms, so a build.mjs re-run would undo this (FU-C12-SCOUT-V04).
 // Scout sha256: 3e270a931964d96df4b48262145435fb1e9defcd395c0e0837d2a068dfa651bd
 import type { CurriculumEntry } from "./types";
 import { CLASS12_MATHS_BANNED_SUBTOPICS } from "./class12MathsBanned";
@@ -109,7 +112,7 @@ export const CLASS12_MATHS: CurriculumEntry = {
     "ncertChapter": 4,
     "syllabus": {
       "in": [
-        "Determinant up to 3x3, minors, cofactors",
+        "Determinant up to 3 × 3, minors, cofactors",
         "Area of a triangle using determinants",
         "Adjoint and inverse",
         "Consistency of systems; solving 2- or 3-variable systems with unique solution by inverse"
@@ -166,7 +169,7 @@ export const CLASS12_MATHS: CurriculumEntry = {
     "syllabus": {
       "in": [
         "Integration by substitution, partial fractions, by parts",
-        "The listed standard forms (x^2±a^2, sqrt forms, ax^2+bx+c, (px+q)/... , sqrt(a^2±x^2) ...)",
+        "The listed standard forms (x² ± a², √ forms, ax² + bx + c, (px + q)/…, √(a² ± x²) …)",
         "Fundamental Theorem of Calculus (without proof); properties and evaluation of definite integrals"
       ],
       "out": [

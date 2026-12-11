@@ -196,7 +196,7 @@ export const C12_MATHS_PROBABILITY_BOARD: CanonicalQuestion[] = [
   { id: "C12M-PYQ-2020-65-4-3-26", classLevel: "12", subject: "Maths", topicKey: "c12-math-probability", subtopic: "Conditional probability, multiplication theorem, independent events", section: "B", marks: 2, format: "VSA", difficulty: "Medium", bloomSkill: "Applying",
     questionText: "Three distinct numbers are chosen randomly from the first 50 natural numbers. Find the probability that all the three numbers are divisible by both 2 and 3.",
     answer: "1/350",
-    solutionSteps: ["[1 mark] A number divisible by both 2 and 3 is a multiple of 6. Among 1 to 50 these are 6, 12, ..., 48, i.e. 8 numbers.", "[1 mark] Required probability = C(8, 3)/C(50, 3) = 56/19600 = 1/350."],
+    solutionSteps: ["[1 mark] A number divisible by both 2 and 3 is a multiple of 6. Among 1 to 50 these are 6, 12, …, 48, i.e. 8 numbers.", "[1 mark] Required probability = C(8, 3)/C(50, 3) = 56/19600 = 1/350."],
     finalAnswer: "1/350",
     isCompetencyBased: false, pyqYear: "2020", pyqSet: "65/4/3",
   },

@@ -86,7 +86,7 @@ export const C12_MATHS_INTEGRALS_BOARD2024S23: CanonicalQuestion[] = [
     finalAnswer: "−2/5",
     isCompetencyBased: false, pyqYear: "2024", pyqSet: "65/3/1",
   },
-  { id: "C12M-PYQ-2024-65-3-1-23b", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "The listed standard forms (x^2±a^2, sqrt forms, ax^2+bx+c, (px+q)/... , sqrt(a^2±x^2) ...)", section: "B", marks: 2, format: "VSA", difficulty: "Easy", bloomSkill: "Applying",
+  { id: "C12M-PYQ-2024-65-3-1-23b", classLevel: "12", subject: "Maths", topicKey: "c12-math-integrals", subtopic: "The listed standard forms (x² ± a², √ forms, ax² + bx + c, (px + q)/…, √(a² ± x²) …)", section: "B", marks: 2, format: "VSA", difficulty: "Easy", bloomSkill: "Applying",
     questionText: "Given \\(\\frac{d}{dx}\\) F(x) = 1/√(2x − x²) and F(1) = 0, find F(x).",
     answer: "F(x) = sin⁻¹(x − 1)",
     solutionSteps: ["[0.5 marks] F(x) = ∫ dx/√(2x − x²) = ∫ dx/√(1 − (x − 1)²).", "[0.5 marks] = sin⁻¹(x − 1) + c.", "[0.5 marks] F(1) = 0 gives c = 0.", "[0.5 marks] F(x) = sin⁻¹(x − 1)."],

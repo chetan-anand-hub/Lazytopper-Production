@@ -19,7 +19,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "A sweet shop in Agra makes open boxes for petha from rectangular cards 16 cm long and 10 cm wide. From each corner of a card a square of side x cm is cut off and the four flaps are folded up to make an open box. Based on the above information, answer the following questions: (i) Express the volume V (in cm³) of the box as a function of x, and state the possible values of x. (ii) Find \\(\\frac{dV}{dx}\\) and write it in factorised form. (iii)(a) Find the side of the square to be cut off so that the volume of the box is maximum, and find the maximum volume. Justify that the volume is maximum.",
-    "answer": "(i) V = x(16 − 2x)(10 − 2x) = 4x³ − 52x² + 160x, 0 < x < 5 (ii) dV/dx = 4(3x − 20)(x − 2) (iii)(a) x = 2 cm; maximum volume 144 cm³",
+    "answer": "(i) V = x(16 − 2x)(10 − 2x) = 4x³ − 52x² + 160x, 0 < x < 5 (ii) \\(\\frac{dV}{dx}\\) = 4(3x − 20)(x − 2) (iii)(a) x = 2 cm; maximum volume 144 cm³",
     "solutionSteps": [
       "[0.5 mark] (i) The base of the box is (16 − 2x) cm by (10 − 2x) cm and its height is x cm, so V(x) = x(16 − 2x)(10 − 2x) = 4x³ − 52x² + 160x.",
       "[0.5 mark] The sides must be positive, so 0 < x < 5.",
@@ -29,7 +29,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
       "[0.5 mark] \\(\\frac{d^{2}V}{dx^{2}}\\) < 0 at x = 2, so V is maximum there.",
       "[0.5 mark] Maximum volume V(2) = 2 × 12 × 6 = 144 cm³ (squares of side 2 cm)."
     ],
-    "finalAnswer": "(i) V = x(16 − 2x)(10 − 2x) = 4x³ − 52x² + 160x, 0 < x < 5 (ii) dV/dx = 4(3x − 20)(x − 2) (iii)(a) x = 2 cm; maximum volume 144 cm³",
+    "finalAnswer": "(i) V = x(16 − 2x)(10 − 2x) = 4x³ − 52x² + 160x, 0 < x < 5 (ii) \\(\\frac{dV}{dx}\\) = 4(3x − 20)(x − 2) (iii)(a) x = 2 cm; maximum volume 144 cm³",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -48,7 +48,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "difficulty": "Easy",
     "bloomSkill": "Applying",
     "questionText": "A sweet shop in Agra makes open boxes for petha from rectangular cards 16 cm long and 10 cm wide. From each corner of a card a square of side x cm is cut off and the four flaps are folded up to make an open box. Based on the above information, answer the following questions: (i) Express the volume V (in cm³) of the box as a function of x, and state the possible values of x. (ii) Find \\(\\frac{dV}{dx}\\) and write it in factorised form. (iii)(b) Show that V is strictly increasing on (0, 2) and strictly decreasing on (2, 5).",
-    "answer": "(i) V = x(16 − 2x)(10 − 2x) = 4x³ − 52x² + 160x, 0 < x < 5 (ii) dV/dx = 4(3x − 20)(x − 2) (iii)(b) dV/dx > 0 on (0, 2) and < 0 on (2, 5), as shown",
+    "answer": "(i) V = x(16 − 2x)(10 − 2x) = 4x³ − 52x² + 160x, 0 < x < 5 (ii) \\(\\frac{dV}{dx}\\) = 4(3x − 20)(x − 2) (iii)(b) \\(\\frac{dV}{dx}\\) > 0 on (0, 2) and < 0 on (2, 5), as shown",
     "solutionSteps": [
       "[0.5 mark] (i) The base of the box is (16 − 2x) cm by (10 − 2x) cm and its height is x cm, so V(x) = x(16 − 2x)(10 − 2x) = 4x³ − 52x² + 160x.",
       "[0.5 mark] The sides must be positive, so 0 < x < 5.",
@@ -58,7 +58,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
       "[0.5 mark] Hence V is strictly increasing on (0, 2).",
       "[0.5 mark] For 2 < x < 5, x − 2 > 0, so \\(\\frac{dV}{dx}\\) < 0 and V is strictly decreasing on (2, 5)."
     ],
-    "finalAnswer": "(i) V = x(16 − 2x)(10 − 2x) = 4x³ − 52x² + 160x, 0 < x < 5 (ii) dV/dx = 4(3x − 20)(x − 2) (iii)(b) dV/dx > 0 on (0, 2) and < 0 on (2, 5), as shown",
+    "finalAnswer": "(i) V = x(16 − 2x)(10 − 2x) = 4x³ − 52x² + 160x, 0 < x < 5 (ii) \\(\\frac{dV}{dx}\\) = 4(3x − 20)(x − 2) (iii)(b) \\(\\frac{dV}{dx}\\) > 0 on (0, 2) and < 0 on (2, 5), as shown",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -77,7 +77,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "difficulty": "Easy",
     "bloomSkill": "Applying",
     "questionText": "A farmer near the Godavari has 120 m of fencing wire. She wants to fence a rectangular vegetable plot that lies along a straight stone wall, so only three sides need wire. The two sides perpendicular to the wall are x m each and the side parallel to the wall is y m. Based on the above information, answer the following questions: (i) Express the area A (in m²) of the plot as a function of x only. (ii) Find \\(\\frac{dA}{dx}\\). (iii)(a) Find the dimensions of the plot of greatest area and the greatest area. Justify that the area is maximum.",
-    "answer": "(i) A = 120x − 2x² (ii) dA/dx = 120 − 4x (iii)(a) 30 m by 60 m (60 m along the wall); greatest area 1800 m²",
+    "answer": "(i) A = 120x − 2x² (ii) \\(\\frac{dA}{dx}\\) = 120 − 4x (iii)(a) 30 m by 60 m (60 m along the wall); greatest area 1800 m²",
     "solutionSteps": [
       "[0.5 mark] (i) The wire used is 2x + y = 120, so y = 120 − 2x.",
       "[0.5 mark] A(x) = xy = x(120 − 2x) = 120x − 2x², 0 < x < 60.",
@@ -87,7 +87,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
       "[0.5 mark] Then y = 120 − 60 = 60. The plot is 30 m (perpendicular to the wall) by 60 m (along the wall).",
       "[0.5 mark] Greatest area = 30 × 60 = 1800 m²."
     ],
-    "finalAnswer": "(i) A = 120x − 2x² (ii) dA/dx = 120 − 4x (iii)(a) 30 m by 60 m (60 m along the wall); greatest area 1800 m²",
+    "finalAnswer": "(i) A = 120x − 2x² (ii) \\(\\frac{dA}{dx}\\) = 120 − 4x (iii)(a) 30 m by 60 m (60 m along the wall); greatest area 1800 m²",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -106,7 +106,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "A farmer near the Godavari has 120 m of fencing wire. She wants to fence a rectangular vegetable plot that lies along a straight stone wall, so only three sides need wire. The two sides perpendicular to the wall are x m each and the side parallel to the wall is y m. Based on the above information, answer the following questions: (i) Express the area A (in m²) of the plot as a function of x only. (ii) Find \\(\\frac{dA}{dx}\\). (iii)(b) Next season she needs a plot of area 1250 m² along the same wall. Find the dimensions for which the length of wire needed is least, and find this least length.",
-    "answer": "(i) A = 120x − 2x² (ii) dA/dx = 120 − 4x (iii)(b) 25 m by 50 m (50 m along the wall); least wire 100 m",
+    "answer": "(i) A = 120x − 2x² (ii) \\(\\frac{dA}{dx}\\) = 120 − 4x (iii)(b) 25 m by 50 m (50 m along the wall); least wire 100 m",
     "solutionSteps": [
       "[0.5 mark] (i) The wire used is 2x + y = 120, so y = 120 − 2x.",
       "[0.5 mark] A(x) = xy = x(120 − 2x) = 120x − 2x², 0 < x < 60.",
@@ -116,7 +116,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
       "[0.5 mark] L″(x) = 2500/x³ > 0 at x = 25, so L is least there.",
       "[0.5 mark] y = 1250/25 = 50. The plot is 25 m by 50 m (50 m along the wall) and the least wire is 50 + 50 = 100 m."
     ],
-    "finalAnswer": "(i) A = 120x − 2x² (ii) dA/dx = 120 − 4x (iii)(b) 25 m by 50 m (50 m along the wall); least wire 100 m",
+    "finalAnswer": "(i) A = 120x − 2x² (ii) \\(\\frac{dA}{dx}\\) = 120 − 4x (iii)(b) 25 m by 50 m (50 m along the wall); least wire 100 m",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -656,7 +656,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "A water tank for drip irrigation is in the shape of an inverted right circular cone with its vertex at the bottom. The radius of its top is 1.5 m and its depth is 3 m. Water is pumped into the tank at the constant rate of π/2 m³ per minute. When the depth of water is h m, the radius of the water surface is r m. Based on the above information, answer the following questions: (i) Express r in terms of h, and the volume V of water in terms of h. (ii) Write \\(\\frac{dV}{dt}\\) in terms of h and \\(\\frac{dh}{dt}\\). (iii)(a) Find the rate at which the water level is rising when the depth of water is 2 m.",
-    "answer": "(i) r = h/2, V = πh³/12 (ii) dV/dt = (πh²/4)(dh/dt) (iii)(a) 1/2 m per minute",
+    "answer": "(i) r = h/2, V = πh³/12 (ii) \\(\\frac{dV}{dt}\\) = (πh²/4)(\\(\\frac{dh}{dt}\\)) (iii)(a) 1/2 m per minute",
     "solutionSteps": [
       "[0.5 mark] (i) By similar triangles r/h = 1.5/3, so r = h/2.",
       "[0.5 mark] V = (1/3)πr²h = πh³/12.",
@@ -665,7 +665,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
       "[0.5 mark] So \\(\\frac{dh}{dt}\\) = 1/2.",
       "[1 mark] The water level is rising at 1/2 m per minute (0.5 m/min)."
     ],
-    "finalAnswer": "(i) r = h/2, V = πh³/12 (ii) dV/dt = (πh²/4)(dh/dt) (iii)(a) 1/2 m per minute",
+    "finalAnswer": "(i) r = h/2, V = πh³/12 (ii) \\(\\frac{dV}{dt}\\) = (πh²/4)(\\(\\frac{dh}{dt}\\)) (iii)(a) 1/2 m per minute",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -684,7 +684,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "A water tank for drip irrigation is in the shape of an inverted right circular cone with its vertex at the bottom. The radius of its top is 1.5 m and its depth is 3 m. Water is pumped into the tank at the constant rate of π/2 m³ per minute. When the depth of water is h m, the radius of the water surface is r m. Based on the above information, answer the following questions: (i) Express r in terms of h, and the volume V of water in terms of h. (ii) Write \\(\\frac{dV}{dt}\\) in terms of h and \\(\\frac{dh}{dt}\\). (iii)(b) Find the rate at which the area of the water surface is increasing when the depth of water is 2 m.",
-    "answer": "(i) r = h/2, V = πh³/12 (ii) dV/dt = (πh²/4)(dh/dt) (iii)(b) π/2 m² per minute",
+    "answer": "(i) r = h/2, V = πh³/12 (ii) \\(\\frac{dV}{dt}\\) = (πh²/4)(\\(\\frac{dh}{dt}\\)) (iii)(b) π/2 m² per minute",
     "solutionSteps": [
       "[0.5 mark] (i) By similar triangles r/h = 1.5/3, so r = h/2.",
       "[0.5 mark] V = (1/3)πr²h = πh³/12.",
@@ -694,7 +694,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
       "[0.5 mark] \\(\\frac{dA}{dt} = \\frac{\\pi h}{2}\\,\\frac{dh}{dt}\\) = (2π/2)(1/2).",
       "[0.5 mark] = π/2 m² per minute."
     ],
-    "finalAnswer": "(i) r = h/2, V = πh³/12 (ii) dV/dt = (πh²/4)(dh/dt) (iii)(b) π/2 m² per minute",
+    "finalAnswer": "(i) r = h/2, V = πh³/12 (ii) \\(\\frac{dV}{dt}\\) = (πh²/4)(\\(\\frac{dh}{dt}\\)) (iii)(b) π/2 m² per minute",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -713,7 +713,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "During Makar Sankranti in Ahmedabad, a kite is flying at a constant height of 60 m above the hand of the boy holding its string. The wind carries the kite horizontally away from the boy at 2 m/s. Assume the string is straight. Let x m be the horizontal distance of the kite from the boy's hand and s m the length of string out. Based on the above information, answer the following questions: (i) Write the relation between s and x. (ii) Find \\(\\frac{ds}{dt}\\) in terms of x and s. (iii)(a) Find the rate at which the string is being let out when 100 m of string is out.",
-    "answer": "(i) s² = x² + 3600 (ii) ds/dt = 2x/s (iii)(a) 1.6 m/s",
+    "answer": "(i) s² = x² + 3600 (ii) \\(\\frac{ds}{dt}\\) = 2x/s (iii)(a) 1.6 m/s",
     "solutionSteps": [
       "[1 mark] (i) s² = x² + 60² = x² + 3600.",
       "[0.5 mark] (ii) Differentiating with respect to t: \\(2s\\frac{ds}{dt} = 2x\\frac{dx}{dt}\\).",
@@ -722,7 +722,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
       "[0.5 mark] \\(\\frac{ds}{dt}\\) = 2 × 80/100.",
       "[0.5 mark] = 1.6 m/s. The string is being let out at 1.6 m/s."
     ],
-    "finalAnswer": "(i) s² = x² + 3600 (ii) ds/dt = 2x/s (iii)(a) 1.6 m/s",
+    "finalAnswer": "(i) s² = x² + 3600 (ii) \\(\\frac{ds}{dt}\\) = 2x/s (iii)(a) 1.6 m/s",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -741,7 +741,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "During Makar Sankranti in Ahmedabad, a kite is flying at a constant height of 60 m above the hand of the boy holding its string. The wind carries the kite horizontally away from the boy at 2 m/s. Assume the string is straight. Let x m be the horizontal distance of the kite from the boy's hand and s m the length of string out. Based on the above information, answer the following questions: (i) Write the relation between s and x. (ii) Find \\(\\frac{ds}{dt}\\) in terms of x and s. (iii)(b) Let θ be the angle of elevation of the kite from the boy's hand. Find the rate at which θ is changing when 100 m of string is out.",
-    "answer": "(i) s² = x² + 3600 (ii) ds/dt = 2x/s (iii)(b) θ decreases at 0.012 rad/s (dθ/dt = −0.012 rad/s)",
+    "answer": "(i) s² = x² + 3600 (ii) \\(\\frac{ds}{dt}\\) = 2x/s (iii)(b) θ decreases at 0.012 rad/s (\\(\\frac{d\\theta}{dt}\\) = −0.012 rad/s)",
     "solutionSteps": [
       "[1 mark] (i) s² = x² + 60² = x² + 3600.",
       "[0.5 mark] (ii) Differentiating with respect to t: \\(2s\\frac{ds}{dt} = 2x\\frac{dx}{dt}\\).",
@@ -751,7 +751,7 @@ export const C12_MATHS_APPLICATIONS_OF_DERIVATIVES_AUTHORED2: CanonicalQuestion[
       "[0.5 mark] When s = 100, x² + 3600 = 10000, so \\(\\frac{d\\theta}{dt}\\) = −60 × 2/10000.",
       "[0.5 mark] = −0.012 radian per second: the angle of elevation is decreasing at 0.012 rad/s."
     ],
-    "finalAnswer": "(i) s² = x² + 3600 (ii) ds/dt = 2x/s (iii)(b) θ decreases at 0.012 rad/s (dθ/dt = −0.012 rad/s)",
+    "finalAnswer": "(i) s² = x² + 3600 (ii) \\(\\frac{ds}{dt}\\) = 2x/s (iii)(b) θ decreases at 0.012 rad/s (\\(\\frac{d\\theta}{dt}\\) = −0.012 rad/s)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
