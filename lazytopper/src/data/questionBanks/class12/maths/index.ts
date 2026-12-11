@@ -353,6 +353,19 @@ import { C12_MATHS_PROBABILITY_BOARD2024S23 } from "./probability.board2024s23";
 import { C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2024S23 } from "./relations-and-functions.board2024s23";
 import { C12_MATHS_THREE_D_GEOMETRY_BOARD2024S23 } from "./three-dimensional-geometry.board2024s23";
 import { C12_MATHS_VECTORS_BOARD2024S23 } from "./vectors.board2024s23";
+import { C12_MATHS_APPLICATION_OF_INTEGRALS_CBSE3 } from "./application-of-integrals.cbse3";
+import { C12_MATHS_APPLICATIONS_OF_DERIVATIVES_CBSE3 } from "./applications-of-derivatives.cbse3";
+import { C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_CBSE3 } from "./continuity-and-differentiability.cbse3";
+import { C12_MATHS_DETERMINANTS_CBSE3 } from "./determinants.cbse3";
+import { C12_MATHS_DIFFERENTIAL_EQUATIONS_CBSE3 } from "./differential-equations.cbse3";
+import { C12_MATHS_INTEGRALS_CBSE3 } from "./integrals.cbse3";
+import { C12_MATHS_INVERSE_TRIG_CBSE3 } from "./inverse-trigonometric-functions.cbse3";
+import { C12_MATHS_LINEAR_PROGRAMMING_CBSE3 } from "./linear-programming.cbse3";
+import { C12_MATHS_MATRICES_CBSE3 } from "./matrices.cbse3";
+import { C12_MATHS_PROBABILITY_CBSE3 } from "./probability.cbse3";
+import { C12_MATHS_RELATIONS_AND_FUNCTIONS_CBSE3 } from "./relations-and-functions.cbse3";
+import { C12_MATHS_THREE_D_GEOMETRY_CBSE3 } from "./three-dimensional-geometry.cbse3";
+import { C12_MATHS_VECTORS_CBSE3 } from "./vectors.cbse3";
 export const class12MathsBank: CanonicalQuestion[] = [
   // C12-BOARD-2024-S123 spreads begin
   ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_BOARD2024S123,
@@ -665,4 +678,17 @@ export const class12MathsBank: CanonicalQuestion[] = [
   ...C12_MATHS_RELATIONS_AND_FUNCTIONS_BOARD2024S23,
   ...C12_MATHS_THREE_D_GEOMETRY_BOARD2024S23,
   ...C12_MATHS_VECTORS_BOARD2024S23,
+  ...C12_MATHS_APPLICATION_OF_INTEGRALS_CBSE3,
+  ...C12_MATHS_APPLICATIONS_OF_DERIVATIVES_CBSE3,
+  ...C12_MATHS_CONTINUITY_AND_DIFFERENTIABILITY_CBSE3,
+  ...C12_MATHS_DETERMINANTS_CBSE3,
+  ...C12_MATHS_DIFFERENTIAL_EQUATIONS_CBSE3,
+  ...C12_MATHS_INTEGRALS_CBSE3,
+  ...C12_MATHS_INVERSE_TRIG_CBSE3,
+  ...C12_MATHS_LINEAR_PROGRAMMING_CBSE3,
+  ...C12_MATHS_MATRICES_CBSE3,
+  ...C12_MATHS_PROBABILITY_CBSE3,
+  ...C12_MATHS_RELATIONS_AND_FUNCTIONS_CBSE3,
+  ...C12_MATHS_THREE_D_GEOMETRY_CBSE3,
+  ...C12_MATHS_VECTORS_CBSE3,
 ];
