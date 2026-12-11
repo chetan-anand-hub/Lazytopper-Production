@@ -1545,7 +1545,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A skate-park ramp has a flat side panel bounded by the ground (the x-axis), the curved edge x² = 3y and the straight edge 4x + y = 15, with x and y in metres. Draw a rough sketch and, using integration, find the area of the panel.",
+    "questionText": "A skate-park ramp has a flat side panel in the first quadrant, bounded by the ground (the x-axis), the curved edge x² = 3y and the straight edge 4x + y = 15, with x and y in metres. Draw a rough sketch and, using integration, find the area of the panel.",
     "answer": "33/8 m²",
     "solutionSteps": [
       "[0.5 mark] x²/3 = 15 − 4x gives x² + 12x − 45 = 0, so x = 3 (x = −15 is rejected); the curved and straight edges meet at (3, 3). The straight edge meets the ground at (15/4, 0).",
@@ -3139,7 +3139,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area of the region in the first quadrant bounded by the parabola x² = 8y, the y-axis and the line y = 50 is 2000/3 sq. units.\nReason (R): The point (20, 50) lies on the parabola x² = 8y.",
+    "questionText": "Assertion (A): The area of the region in the first quadrant bounded by the parabola x² = 8y, the y-axis and the line y = 50 is 2000/3 sq. units.\nReason (R): The parabola x² = 8y is symmetric about the y-axis.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -3148,7 +3148,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Assertion (A) is true: Area = \\(\\int_{0}^{50} 2\\sqrt{2}\\sqrt{y}\\,dy\\) = 2√2 × (2/3)(250√2) = 2000/3. Reason (R) is true (400 = 8 × 50), but it only locates the corner of the region; it does not give the value of the area, so Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] Assertion (A) is true: Area = \\(\\int_{0}^{50} 2\\sqrt{2}\\sqrt{y}\\,dy\\) = 2√2 × (2/3)(250√2) = 2000/3. Reason (R) is true (replacing x by −x leaves the equation unchanged), but the region lies only in the first quadrant and symmetry plays no part in finding its area, so Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -3857,7 +3857,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area of the region in the first quadrant bounded by the parabola x² = 2y, the y-axis and the line y = 6 is twice the area of the region bounded by the same parabola, the x-axis and the line x = 2√3.\nReason (R): The two regions together fill the rectangle 0 ≤ x ≤ 2√3, 0 ≤ y ≤ 6.",
+    "questionText": "Assertion (A): The area of the region in the first quadrant bounded by the parabola x² = 2y, the y-axis and the line y = 6 is twice the area of the region bounded by the same parabola, the x-axis and the line x = 2√3.\nReason (R): The line y = 6 meets the parabola x² = 2y at two points.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -3866,7 +3866,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Assertion (A) is true: \\(\\int_{0}^{6} \\sqrt{2y}\\,dy\\) = 8√3 and \\(\\int_{0}^{2\\sqrt{3}} \\frac{x^{2}}{2}\\,dx\\) = 4√3. Reason (R) is true (8√3 + 4√3 = 12√3, the rectangle's area), but it gives only the total of the two areas, not their ratio, so Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] Assertion (A) is true: \\(\\int_{0}^{6} \\sqrt{2y}\\,dy\\) = 8√3 and \\(\\int_{0}^{2\\sqrt{3}} \\frac{x^{2}}{2}\\,dx\\) = 4√3. Reason (R) is true (x² = 12 gives x = ±2√3), but the number of meeting points says nothing about the ratio of the two areas, so Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -4263,7 +4263,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): The area of the region bounded by the curve y = √(81 − x²), the x-axis and the lines x = 0 and x = 9/2 is 81√3/8 + 27π/4 sq. units.\nReason (R): The curve y = √(81 − x²) meets the line x = 9/2 at the point (9/2, 9√3/2).",
+    "questionText": "Assertion (A): The area of the region bounded by the curve y = √(81 − x²), the x-axis and the lines x = 0 and x = 9/2 is 81√3/8 + 27π/4 sq. units.\nReason (R): The region lies entirely inside the square 0 ≤ x ≤ 9, 0 ≤ y ≤ 9.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -4272,7 +4272,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_AUTHORED3: CanonicalQuestion[] =
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Assertion (A) is true: \\(\\int_{0}^{\\frac{9}{2}} \\sqrt{81 - x^{2}}\\,dx\\) = (9/4)(9√3/2) + (81/2) sin⁻¹(1/2) = 81√3/8 + 27π/4. Reason (R) is true, but the point where the curve meets x = 9/2 only fixes the corner of the region; it does not give the value of the area. So Reason (R) does not explain Assertion (A). Correct option: (B)."
+      "[1 mark] Assertion (A) is true: \\(\\int_{0}^{\\frac{9}{2}} \\sqrt{81 - x^{2}}\\,dx\\) = (9/4)(9√3/2) + (81/2) sin⁻¹(1/2) = 81√3/8 + 27π/4. Reason (R) is true (0 ≤ x ≤ 9/2 and 0 ≤ y ≤ 9 on the region), but lying inside a square only bounds the area by 81; it does not give its value. So Reason (R) does not explain Assertion (A). Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
