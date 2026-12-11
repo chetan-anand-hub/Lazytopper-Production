@@ -9,7 +9,7 @@ export const C12_MATHS_APPLICATION_OF_INTEGRALS_BOARD2018: CanonicalQuestion[] =
   { id: "C12M-PYQ-2018-65-1-26", classLevel: "12", subject: "Maths", topicKey: "c12-math-application-of-integrals", subtopic: "Area of a region bounded by a curve and a line (e.g. parabola and line)", section: "D", marks: 5, format: "Long", difficulty: "Hard", bloomSkill: "Applying",
     questionText: "Using integration, find the area of the region in the first quadrant enclosed by the x-axis, the line y = x and the circle x² + y² = 32.",
     answer: "4π square units",
-    solutionSteps: ["[1 mark] Sketch the region: the line y = x meets the circle x² + y² = 32 in the first quadrant at x = 4 (point (4, 4)); the circle meets the x-axis at x = 4√2.", "[1 mark] Area = ∫₀⁴ x dx + ∫₄^(4√2) √(32 − x²) dx.", "[2 marks] ∫₀⁴ x dx = 8 and ∫ √(32 − x²) dx = (x/2)√(32 − x²) + 16 sin⁻¹(x/(4√2)).", "[1 mark] Area = 8 + [0 + 16(π/2) − 8 − 16(π/4)] = 8 + 4π − 8 = 4π square units."],
+    solutionSteps: ["[1 mark] Sketch the region: the line y = x meets the circle x² + y² = 32 in the first quadrant at x = 4 (point (4, 4)); the circle meets the x-axis at x = 4√2.", "[1 mark] Area = \\(\\int\\limits_{0}^{4} x\\,dx\\) + \\(\\int\\limits_{4}^{4\\sqrt{2}} \\sqrt{32 - x^{2}}\\,dx\\).", "[2 marks] \\(\\int\\limits_{0}^{4} x\\,dx\\) = 8 and ∫ √(32 − x²) dx = (x/2)√(32 − x²) + 16 sin⁻¹(x/(4√2)).", "[1 mark] Area = 8 + [0 + 16(π/2) − 8 − 16(π/4)] = 8 + 4π − 8 = 4π square units."],
     finalAnswer: "4π square units",
     isCompetencyBased: false, pyqYear: "2018", pyqSet: "65/1",
   },

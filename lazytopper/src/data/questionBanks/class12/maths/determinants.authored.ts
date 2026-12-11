@@ -85,7 +85,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "answer": "16",
     "finalAnswer": "(b) 16",
     "solutionSteps": [
-      "[1 mark] |adj A| = |A|² = 4, and applying the same rule to adj A gives |adj(adj A)| = |adj A|² = 16 (in general |A|^((n−1)²) = 2⁴). Correct option: (b)."
+      "[1 mark] |adj A| = |A|² = 4, and applying the same rule to adj A gives |adj(adj A)| = |adj A|² = 16 (in general \\(|A|^{(n-1)^{2}}\\) = 2⁴). Correct option: (b)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -133,7 +133,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "If Cᵢⱼ denotes the cofactor of aᵢⱼ in A = [[1, 2, 3], [4, 5, 6], [7, 8, 10]], then a₂₁C₁₁ + a₂₂C₁₂ + a₂₃C₁₃ is equal to",
+    "questionText": "If \\(C_{ij}\\) denotes the cofactor of \\(a_{ij}\\) in A = \\(\\begin{bmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\\\ 7 & 8 & 10 \\end{bmatrix}\\), then a₂₁C₁₁ + a₂₂C₁₂ + a₂₃C₁₃ is equal to",
     "options": [
       "3",
       "4",
@@ -162,7 +162,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "If A = [[2, b], [c, −2]] satisfies A⁻¹ = A, then bc is equal to",
+    "questionText": "If A = \\(\\begin{bmatrix} 2 & b \\\\ c & -2 \\end{bmatrix}\\) satisfies A⁻¹ = A, then bc is equal to",
     "options": [
       "5",
       "−3",
@@ -172,7 +172,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "answer": "−3",
     "finalAnswer": "(b) −3",
     "solutionSteps": [
-      "[1 mark] A⁻¹ = A means A² = I. A² = [[4 + bc, 2b − 2b], [2c − 2c, bc + 4]] = (4 + bc)I, so 4 + bc = 1 and bc = −3. Correct option: (b)."
+      "[1 mark] A⁻¹ = A means A² = I. A² = \\(\\begin{bmatrix} 4 + bc & 2b - 2b \\\\ 2c - 2c & bc + 4 \\end{bmatrix}\\) = (4 + bc)I, so 4 + bc = 1 and bc = −3. Correct option: (b)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -252,7 +252,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "questionText": "Using determinants, find the values of k for which the points (k, 2k + 1), (2, 5) and (−1, 3k) are collinear.",
     "answer": "k = 2 or k = −1/3",
     "solutionSteps": [
-      "[1 mark] Collinear points have area 0, so |[[k, 2k + 1, 1], [2, 5, 1], [−1, 3k, 1]]| = 0, which expands to k(5 − 3k) − (2k + 1)(3) + (6k + 5) = 0.",
+      "[1 mark] Collinear points have area 0, so \\(\\begin{vmatrix} k & 2k + 1 & 1 \\\\ 2 & 5 & 1 \\\\ -1 & 3k & 1 \\end{vmatrix}\\) = 0, which expands to k(5 − 3k) − (2k + 1)(3) + (6k + 5) = 0.",
       "[1 mark] Simplifying: −3k² + 5k + 2 = 0, i.e. 3k² − 5k − 2 = 0, so (3k + 1)(k − 2) = 0 and k = 2 or k = −1/3."
     ],
     "finalAnswer": "k = 2 or k = −1/3",
@@ -273,13 +273,13 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "For A = [[2, −1, 3], [0, 4, 5], [1, −2, 6]], find the minor M₂₃ and the cofactor C₂₃ of the element a₂₃, and hence verify that a₃₁C₃₁ + a₃₂C₃₂ + a₃₃C₃₃ = |A|.",
-    "answer": "M₂₃ = -3, C₂₃ = 3; both expansions give |A| = 51",
+    "questionText": "For A = \\(\\begin{bmatrix} 2 & -1 & 3 \\\\ 0 & 4 & 5 \\\\ 1 & -2 & 6 \\end{bmatrix}\\), find the minor M₂₃ and the cofactor C₂₃ of the element a₂₃, and hence verify that a₃₁C₃₁ + a₃₂C₃₂ + a₃₃C₃₃ = |A|.",
+    "answer": "M₂₃ = −3, C₂₃ = 3; both expansions give |A| = 51",
     "solutionSteps": [
-      "[1 mark] M₂₃ = |[[2, −1], [1, −2]]| = −4 + 1 = -3, and C₂₃ = (−1)²⁺³ M₂₃ = 3.",
-      "[1 mark] C₃₁ = -17, C₃₂ = -10, C₃₃ = 8, so a₃₁C₃₁ + a₃₂C₃₂ + a₃₃C₃₃ = 1(-17) + (-2)(-10) + 6(8) = 51, and |A| = 51 by direct expansion along the first row."
+      "[1 mark] M₂₃ = \\(\\begin{vmatrix} 2 & -1 \\\\ 1 & -2 \\end{vmatrix}\\) = −4 + 1 = −3, and C₂₃ = (−1)²⁺³ M₂₃ = 3.",
+      "[1 mark] C₃₁ = −17, C₃₂ = −10, C₃₃ = 8, so a₃₁C₃₁ + a₃₂C₃₂ + a₃₃C₃₃ = 1(−17) + (−2)(−10) + 6(8) = 51, and |A| = 51 by direct expansion along the first row."
     ],
-    "finalAnswer": "M₂₃ = -3, C₂₃ = 3; both expansions give |A| = 51",
+    "finalAnswer": "M₂₃ = −3, C₂₃ = 3; both expansions give |A| = 51",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-4-4.3-3",
@@ -297,7 +297,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Find all real values of x for which |[[x, 1, 2], [1, x, −1], [2, −1, x]]| = 0.",
+    "questionText": "Find all real values of x for which \\(\\begin{vmatrix} x & 1 & 2 \\\\ 1 & x & -1 \\\\ 2 & -1 & x \\end{vmatrix}\\) = 0.",
     "answer": "x = −2, 1 + √3, 1 − √3",
     "solutionSteps": [
       "[1 mark] Expanding along the first row: x(x² − 1) − 1(x + 2) + 2(−1 − 2x) = x³ − x − x − 2 − 2 − 4x = x³ − 6x − 4.",
@@ -321,13 +321,13 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "For a 2 × 2 matrix A it is given that adj A = [[7, −3], [−5, 2]]. Find A and A⁻¹.",
-    "answer": "A = [[2, 3], [5, 7]]; A⁻¹ = [[−7, 3], [5, −2]]",
+    "questionText": "For a 2 × 2 matrix A it is given that adj A = \\(\\begin{bmatrix} 7 & -3 \\\\ -5 & 2 \\end{bmatrix}\\). Find A and A⁻¹.",
+    "answer": "A = \\(\\begin{bmatrix} 2 & 3 \\\\ 5 & 7 \\end{bmatrix}\\); A⁻¹ = \\(\\begin{bmatrix} -7 & 3 \\\\ 5 & -2 \\end{bmatrix}\\)",
     "solutionSteps": [
-      "[1 mark] For a 2 × 2 matrix adj(adj A) = A: adj of [[7, −3], [−5, 2]] swaps the diagonal and changes the signs of the other entries, so A = [[2, 3], [5, 7]].",
-      "[1 mark] |A| = 14 − 15 = −1, so A⁻¹ = adj A/|A| = −[[7, −3], [−5, 2]] = [[−7, 3], [5, −2]]."
+      "[1 mark] For a 2 × 2 matrix adj(adj A) = A: adj of \\(\\begin{bmatrix} 7 & -3 \\\\ -5 & 2 \\end{bmatrix}\\) swaps the diagonal and changes the signs of the other entries, so A = \\(\\begin{bmatrix} 2 & 3 \\\\ 5 & 7 \\end{bmatrix}\\).",
+      "[1 mark] |A| = 14 − 15 = −1, so A⁻¹ = adj A/|A| = −\\(\\begin{bmatrix} 7 & -3 \\\\ -5 & 2 \\end{bmatrix}\\) = \\(\\begin{bmatrix} -7 & 3 \\\\ 5 & -2 \\end{bmatrix}\\)."
     ],
-    "finalAnswer": "A = [[2, 3], [5, 7]]; A⁻¹ = [[−7, 3], [5, −2]]",
+    "finalAnswer": "A = \\(\\begin{bmatrix} 2 & 3 \\\\ 5 & 7 \\end{bmatrix}\\); A⁻¹ = \\(\\begin{bmatrix} -7 & 3 \\\\ 5 & -2 \\end{bmatrix}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2021-22-T1-15",
@@ -348,8 +348,8 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "questionText": "Solve by the matrix method: 4/x + 3/y = −1, 6/x + 5/y = −2.",
     "answer": "x = 2, y = −1",
     "solutionSteps": [
-      "[1 mark] Put u = 1/x and v = 1/y: [[4, 3], [6, 5]] [u, v]ᵀ = [−1, −2]ᵀ. |A| = 20 − 18 = 2 and A⁻¹ = (1/2)[[5, −3], [−6, 4]].",
-      "[1 mark] [u, v]ᵀ = (1/2)[[5, −3], [−6, 4]] [−1, −2]ᵀ = (1/2)[−5 + 6, 6 − 8]ᵀ = [1/2, −1]ᵀ. So u = 1/2, v = −1, i.e. x = 2 and y = −1."
+      "[1 mark] Put u = 1/x and v = 1/y: \\(\\begin{bmatrix} 4 & 3 \\\\ 6 & 5 \\end{bmatrix}\\) \\(\\begin{bmatrix} u \\\\ v \\end{bmatrix}\\) = \\(\\begin{bmatrix} -1 \\\\ -2 \\end{bmatrix}\\). |A| = 20 − 18 = 2 and A⁻¹ = (1/2)\\(\\begin{bmatrix} 5 & -3 \\\\ -6 & 4 \\end{bmatrix}\\).",
+      "[1 mark] \\(\\begin{bmatrix} u \\\\ v \\end{bmatrix}\\) = (1/2)\\(\\begin{bmatrix} 5 & -3 \\\\ -6 & 4 \\end{bmatrix}\\) \\(\\begin{bmatrix} -1 \\\\ -2 \\end{bmatrix}\\) = (1/2)\\(\\begin{bmatrix} -5 + 6 \\\\ 6 - 8 \\end{bmatrix}\\) = \\(\\begin{bmatrix} \\frac{1}{2} \\\\ -1 \\end{bmatrix}\\). So u = 1/2, v = −1, i.e. x = 2 and y = −1."
     ],
     "finalAnswer": "x = 2, y = −1",
     "isCompetencyBased": false,
@@ -369,7 +369,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Find all real values of λ for which the matrix A = [[λ, 1, 0], [1, λ, 1], [0, 1, λ]] is singular.",
+    "questionText": "Find all real values of λ for which the matrix A = \\(\\begin{bmatrix} \\lambda & 1 & 0 \\\\ 1 & \\lambda & 1 \\\\ 0 & 1 & \\lambda \\end{bmatrix}\\) is singular.",
     "answer": "λ = 0, √2, −√2",
     "solutionSteps": [
       "[1 mark] |A| = λ(λ² − 1) − 1(λ − 0) + 0 = λ³ − 2λ.",
@@ -396,9 +396,9 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "questionText": "Using determinants, find the equation of the line joining (1, 2) and (3, −4). Hence find k if the point (k, −7) lies on this line, and verify your answer by showing that the area of the triangle formed by the three points is zero.",
     "answer": "3x + y = 5; k = 4",
     "solutionSteps": [
-      "[1 mark] A point (x, y) lies on the line iff |[[x, y, 1], [1, 2, 1], [3, −4, 1]]| = 0, i.e. x(2 + 4) − y(1 − 3) + 1(−4 − 6) = 0, which is 6x + 2y − 10 = 0, i.e. 3x + y = 5.",
+      "[1 mark] A point (x, y) lies on the line iff \\(\\begin{vmatrix} x & y & 1 \\\\ 1 & 2 & 1 \\\\ 3 & -4 & 1 \\end{vmatrix}\\) = 0, i.e. x(2 + 4) − y(1 − 3) + 1(−4 − 6) = 0, which is 6x + 2y − 10 = 0, i.e. 3x + y = 5.",
       "[1 mark] For (k, −7): 3k − 7 = 5, so k = 4.",
-      "[1 mark] Verification: ½|[[1, 2, 1], [3, −4, 1], [4, −7, 1]]| = ½|1(−4 + 7) − 2(3 − 4) + 1(−21 + 16)| = ½|3 + 2 − 5| = 0, so the three points are collinear."
+      "[1 mark] Verification: ½\\(\\begin{vmatrix} 1 & 2 & 1 \\\\ 3 & -4 & 1 \\\\ 4 & -7 & 1 \\end{vmatrix}\\) = ½|1(−4 + 7) − 2(3 − 4) + 1(−21 + 16)| = ½|3 + 2 − 5| = 0, so the three points are collinear."
     ],
     "finalAnswer": "3x + y = 5; k = 4",
     "isCompetencyBased": false,
@@ -421,7 +421,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "questionText": "The vertices of a triangular plot, with coordinates in metres, are A(3, −2), B(k, 2) and C(−1, 5). The area of the plot is 12 square metres. Find all possible values of k, and the area when k = 1.",
     "answer": "k = 29/7 or −19/7; area 1 m² at k = 1",
     "solutionSteps": [
-      "[1 mark] Area = ½|[[3, −2, 1], [k, 2, 1], [−1, 5, 1]]| = ½|3(2 − 5) + 2(k + 1) + 1(5k + 2)| = ½|7k − 5|.",
+      "[1 mark] Area = ½\\(\\begin{vmatrix} 3 & -2 & 1 \\\\ k & 2 & 1 \\\\ -1 & 5 & 1 \\end{vmatrix}\\) = ½|3(2 − 5) + 2(k + 1) + 1(5k + 2)| = ½|7k − 5|.",
       "[1 mark] ½|7k − 5| = 12 gives 7k − 5 = ±24, so k = 29/7 or k = −19/7.",
       "[1 mark] For k = 1: area = ½|7 − 5| = 1 square metre."
     ],
@@ -443,14 +443,14 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Find the adjoint of A = [[1, 2, −1], [3, 0, 2], [2, −1, 4]], verify that A(adj A) = |A|I, and write A⁻¹.",
-    "answer": "adj A = [[2, −7, 4], [−8, 6, −5], [−3, 5, −6]]; |A| = -11; A⁻¹ = (1/-11) adj A",
+    "questionText": "Find the adjoint of A = \\(\\begin{bmatrix} 1 & 2 & -1 \\\\ 3 & 0 & 2 \\\\ 2 & -1 & 4 \\end{bmatrix}\\), verify that A(adj A) = |A|I, and write A⁻¹.",
+    "answer": "adj A = \\(\\begin{bmatrix} 2 & -7 & 4 \\\\ -8 & 6 & -5 \\\\ -3 & 5 & -6 \\end{bmatrix}\\); |A| = −11; A⁻¹ = (1/-11) adj A",
     "solutionSteps": [
-      "[1 mark] Cofactors: C₁₁ = 2, C₁₂ = -8, C₁₃ = -3, C₂₁ = -7, C₂₂ = 6, C₂₃ = 5, C₃₁ = 4, C₃₂ = -5, C₃₃ = -6.",
-      "[1 mark] adj A = (cofactor matrix)′ = [[2, −7, 4], [−8, 6, −5], [−3, 5, −6]] and |A| = -11.",
-      "[1 mark] A(adj A) = [[−11, 0, 0], [0, −11, 0], [0, 0, −11]] = -11I = |A|I, so A⁻¹ = (1/-11)[[2, −7, 4], [−8, 6, −5], [−3, 5, −6]]."
+      "[1 mark] Cofactors: C₁₁ = 2, C₁₂ = −8, C₁₃ = −3, C₂₁ = −7, C₂₂ = 6, C₂₃ = 5, C₃₁ = 4, C₃₂ = −5, C₃₃ = −6.",
+      "[1 mark] adj A = (cofactor matrix)′ = \\(\\begin{bmatrix} 2 & -7 & 4 \\\\ -8 & 6 & -5 \\\\ -3 & 5 & -6 \\end{bmatrix}\\) and |A| = −11.",
+      "[1 mark] A(adj A) = \\(\\begin{bmatrix} -11 & 0 & 0 \\\\ 0 & -11 & 0 \\\\ 0 & 0 & -11 \\end{bmatrix}\\) = −11I = |A|I, so A⁻¹ = (1/-11)\\(\\begin{bmatrix} 2 & -7 & 4 \\\\ -8 & 6 & -5 \\\\ -3 & 5 & -6 \\end{bmatrix}\\)."
     ],
-    "finalAnswer": "adj A = [[2, −7, 4], [−8, 6, −5], [−3, 5, −6]]; |A| = -11; A⁻¹ = (1/-11) adj A",
+    "finalAnswer": "adj A = \\(\\begin{bmatrix} 2 & -7 & 4 \\\\ -8 & 6 & -5 \\\\ -3 & 5 & -6 \\end{bmatrix}\\); |A| = −11; A⁻¹ = (1/-11) adj A",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-4-4.4-2",
@@ -468,14 +468,14 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "For A = [[2, 1], [1, 1]] and B = [[1, 2], [0, 1]], find (AB)⁻¹ directly, and show that it equals B⁻¹A⁻¹ but not A⁻¹B⁻¹.",
-    "answer": "(AB)⁻¹ = [[3, −5], [−1, 2]] = B⁻¹A⁻¹ ≠ A⁻¹B⁻¹",
+    "questionText": "For A = \\(\\begin{bmatrix} 2 & 1 \\\\ 1 & 1 \\end{bmatrix}\\) and B = \\(\\begin{bmatrix} 1 & 2 \\\\ 0 & 1 \\end{bmatrix}\\), find (AB)⁻¹ directly, and show that it equals B⁻¹A⁻¹ but not A⁻¹B⁻¹.",
+    "answer": "(AB)⁻¹ = \\(\\begin{bmatrix} 3 & -5 \\\\ -1 & 2 \\end{bmatrix}\\) = B⁻¹A⁻¹ ≠ A⁻¹B⁻¹",
     "solutionSteps": [
-      "[1 mark] AB = [[2, 5], [1, 3]], |AB| = 1, so (AB)⁻¹ = [[3, −5], [−1, 2]].",
-      "[1 mark] A⁻¹ = [[1, −1], [−1, 2]] and B⁻¹ = [[1, −2], [0, 1]], so B⁻¹A⁻¹ = [[3, −5], [−1, 2]], which equals (AB)⁻¹.",
-      "[1 mark] A⁻¹B⁻¹ = [[1, −3], [−1, 4]], which differs from (AB)⁻¹; the inverse of a product reverses the order, (AB)⁻¹ = B⁻¹A⁻¹."
+      "[1 mark] AB = \\(\\begin{bmatrix} 2 & 5 \\\\ 1 & 3 \\end{bmatrix}\\), |AB| = 1, so (AB)⁻¹ = \\(\\begin{bmatrix} 3 & -5 \\\\ -1 & 2 \\end{bmatrix}\\).",
+      "[1 mark] A⁻¹ = \\(\\begin{bmatrix} 1 & -1 \\\\ -1 & 2 \\end{bmatrix}\\) and B⁻¹ = \\(\\begin{bmatrix} 1 & -2 \\\\ 0 & 1 \\end{bmatrix}\\), so B⁻¹A⁻¹ = \\(\\begin{bmatrix} 3 & -5 \\\\ -1 & 2 \\end{bmatrix}\\), which equals (AB)⁻¹.",
+      "[1 mark] A⁻¹B⁻¹ = \\(\\begin{bmatrix} 1 & -3 \\\\ -1 & 4 \\end{bmatrix}\\), which differs from (AB)⁻¹; the inverse of a product reverses the order, (AB)⁻¹ = B⁻¹A⁻¹."
     ],
-    "finalAnswer": "(AB)⁻¹ = [[3, −5], [−1, 2]] = B⁻¹A⁻¹ ≠ A⁻¹B⁻¹",
+    "finalAnswer": "(AB)⁻¹ = \\(\\begin{bmatrix} 3 & -5 \\\\ -1 & 2 \\end{bmatrix}\\) = B⁻¹A⁻¹ ≠ A⁻¹B⁻¹",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-4-4.4-12",
@@ -497,7 +497,7 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "answer": "k = 12; (x, y, z) = (t, 3 − 2t, t)",
     "solutionSteps": [
       "[1 mark] |A| = 1(15 − 16) − 2(10 − 12) + 3(8 − 9) = −1 + 4 − 3 = 0, so the system has no unique solution; it is consistent iff (adj A)B = O.",
-      "[1 mark] adj A = [[−1, 2, −1], [2, −4, 2], [−1, 2, −1]] and B = [6, 9, k]ᵀ, so (adj A)B = [12 − k, 2k − 24, 12 − k]ᵀ, which is O iff k = 12 (for any other k the system is inconsistent).",
+      "[1 mark] adj A = \\(\\begin{bmatrix} -1 & 2 & -1 \\\\ 2 & -4 & 2 \\\\ -1 & 2 & -1 \\end{bmatrix}\\) and B = \\(\\begin{bmatrix} 6 \\\\ 9 \\\\ k \\end{bmatrix}\\), so (adj A)B = \\(\\begin{bmatrix} 12 - k \\\\ 2k - 24 \\\\ 12 - k \\end{bmatrix}\\), which is O iff k = 12 (for any other k the system is inconsistent).",
       "[1 mark] For k = 12 the equations reduce to x + 2y + 3z = 6 and 2x + 3y + 4z = 9; with z = t, subtracting twice the first from the second gives −y − 2t = −3, so y = 3 − 2t and x = t. The solutions are (t, 3 − 2t, t), t ∈ R."
     ],
     "finalAnswer": "k = 12; (x, y, z) = (t, 3 − 2t, t)",
@@ -518,14 +518,14 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Find the inverse of A = [[cos θ, sin θ], [−sin θ, cos θ]] and use it to solve x cos θ + y sin θ = 1, −x sin θ + y cos θ = 0.",
-    "answer": "A⁻¹ = [[cos θ, −sin θ], [sin θ, cos θ]]; x = cos θ, y = sin θ",
+    "questionText": "Find the inverse of A = \\(\\begin{bmatrix} \\cos \\theta & \\sin \\theta \\\\ -\\sin \\theta & \\cos \\theta \\end{bmatrix}\\) and use it to solve x cos θ + y sin θ = 1, −x sin θ + y cos θ = 0.",
+    "answer": "A⁻¹ = \\(\\begin{bmatrix} \\cos \\theta & -\\sin \\theta \\\\ \\sin \\theta & \\cos \\theta \\end{bmatrix}\\); x = cos θ, y = sin θ",
     "solutionSteps": [
-      "[1 mark] |A| = cos²θ + sin²θ = 1 ≠ 0, and adj A = [[cos θ, −sin θ], [sin θ, cos θ]].",
-      "[1 mark] A⁻¹ = adj A/|A| = [[cos θ, −sin θ], [sin θ, cos θ]] (which is A′).",
-      "[1 mark] [x, y]ᵀ = A⁻¹[1, 0]ᵀ = [cos θ, sin θ]ᵀ, so x = cos θ and y = sin θ."
+      "[1 mark] |A| = cos²θ + sin²θ = 1 ≠ 0, and adj A = \\(\\begin{bmatrix} \\cos \\theta & -\\sin \\theta \\\\ \\sin \\theta & \\cos \\theta \\end{bmatrix}\\).",
+      "[1 mark] A⁻¹ = adj A/|A| = \\(\\begin{bmatrix} \\cos \\theta & -\\sin \\theta \\\\ \\sin \\theta & \\cos \\theta \\end{bmatrix}\\) (which is A′).",
+      "[1 mark] \\(\\begin{bmatrix} x \\\\ y \\end{bmatrix}\\) = A⁻¹\\(\\begin{bmatrix} 1 \\\\ 0 \\end{bmatrix}\\) = \\(\\begin{bmatrix} \\cos \\theta \\\\ \\sin \\theta \\end{bmatrix}\\), so x = cos θ and y = sin θ."
     ],
-    "finalAnswer": "A⁻¹ = [[cos θ, −sin θ], [sin θ, cos θ]]; x = cos θ, y = sin θ",
+    "finalAnswer": "A⁻¹ = \\(\\begin{bmatrix} \\cos \\theta & -\\sin \\theta \\\\ \\sin \\theta & \\cos \\theta \\end{bmatrix}\\); x = cos θ, y = sin θ",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-4-4.4-11",
@@ -571,11 +571,11 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "questionText": "Solve by the matrix method: 2x − y + 3z = 0, x + 2y − z = 5, x + y + 2z = 1.",
     "answer": "x = 2, y = 1, z = −1",
     "solutionSteps": [
-      "[1 mark] Write AX = B with A = [[2, −1, 3], [1, 2, −1], [1, 1, 2]], X = [x, y, z]ᵀ, B = [0, 5, 1]ᵀ. |A| = 2(4 + 1) + 1(2 + 1) + 3(1 − 2) = 10 + 3 − 3 = 10 ≠ 0, so A⁻¹ exists and the solution is unique.",
+      "[1 mark] Write AX = B with A = \\(\\begin{bmatrix} 2 & -1 & 3 \\\\ 1 & 2 & -1 \\\\ 1 & 1 & 2 \\end{bmatrix}\\), X = \\(\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix}\\), B = \\(\\begin{bmatrix} 0 \\\\ 5 \\\\ 1 \\end{bmatrix}\\). |A| = 2(4 + 1) + 1(2 + 1) + 3(1 − 2) = 10 + 3 − 3 = 10 ≠ 0, so A⁻¹ exists and the solution is unique.",
       "[1 mark] Cofactors: C₁₁ = 5, C₁₂ = −3, C₁₃ = −1, C₂₁ = 5, C₂₂ = 1, C₂₃ = −3, C₃₁ = −5, C₃₂ = 5, C₃₃ = 5.",
-      "[1 mark] adj A = (cofactor matrix)′ = [[5, 5, −5], [−3, 1, 5], [−1, −3, 5]].",
-      "[1 mark] A⁻¹ = (1/10)[[5, 5, −5], [−3, 1, 5], [−1, −3, 5]].",
-      "[1 mark] X = A⁻¹B = (1/10)[5·0 + 5·5 − 5·1, −3·0 + 1·5 + 5·1, −1·0 − 3·5 + 5·1]ᵀ = (1/10)[20, 10, −10]ᵀ, so x = 2, y = 1, z = −1."
+      "[1 mark] adj A = (cofactor matrix)′ = \\(\\begin{bmatrix} 5 & 5 & -5 \\\\ -3 & 1 & 5 \\\\ -1 & -3 & 5 \\end{bmatrix}\\).",
+      "[1 mark] A⁻¹ = (1/10)\\(\\begin{bmatrix} 5 & 5 & -5 \\\\ -3 & 1 & 5 \\\\ -1 & -3 & 5 \\end{bmatrix}\\).",
+      "[1 mark] X = A⁻¹B = (1/10)\\(\\begin{bmatrix} 5\\cdot 0 + 5\\cdot 5 - 5\\cdot 1 \\\\ -3\\cdot 0 + 1\\cdot 5 + 5\\cdot 1 \\\\ -1\\cdot 0 - 3\\cdot 5 + 5\\cdot 1 \\end{bmatrix}\\) = (1/10)\\(\\begin{bmatrix} 20 \\\\ 10 \\\\ -10 \\end{bmatrix}\\), so x = 2, y = 1, z = −1."
     ],
     "finalAnswer": "x = 2, y = 1, z = −1",
     "isCompetencyBased": false,
@@ -595,14 +595,14 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Let A = [[3, 1, −1], [1, 2, 1], [2, −1, 3]] and B = [[7, −2, 3], [−1, 11, −4], [−5, 5, 5]]. (i) Find AB. (ii) Hence write A⁻¹. (iii) Solve 3x + y − z = 6, x + 2y + z = 4, 2x − y + 3z = −3.",
+    "questionText": "Let A = \\(\\begin{bmatrix} 3 & 1 & -1 \\\\ 1 & 2 & 1 \\\\ 2 & -1 & 3 \\end{bmatrix}\\) and B = \\(\\begin{bmatrix} 7 & -2 & 3 \\\\ -1 & 11 & -4 \\\\ -5 & 5 & 5 \\end{bmatrix}\\). (i) Find AB. (ii) Hence write A⁻¹. (iii) Solve 3x + y − z = 6, x + 2y + z = 4, 2x − y + 3z = −3.",
     "answer": "(i) 25I  (ii) A⁻¹ = B/25  (iii) x = 1, y = 2, z = −1",
     "solutionSteps": [
-      "[1 mark] (i) Row by column: AB = [[21 − 1 + 5, −6 + 11 − 5, 9 − 4 − 5], [7 − 2 − 5, −2 + 22 + 5, 3 − 8 + 5], [14 + 1 − 15, −4 − 11 + 15, 6 + 4 + 15]] = [[25, 0, 0], [0, 25, 0], [0, 0, 25]] = 25I.",
+      "[1 mark] (i) Row by column: AB = \\(\\begin{bmatrix} 21 - 1 + 5 & -6 + 11 - 5 & 9 - 4 - 5 \\\\ 7 - 2 - 5 & -2 + 22 + 5 & 3 - 8 + 5 \\\\ 14 + 1 - 15 & -4 - 11 + 15 & 6 + 4 + 15 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 25 & 0 & 0 \\\\ 0 & 25 & 0 \\\\ 0 & 0 & 25 \\end{bmatrix}\\) = 25I.",
       "[1 mark] (ii) AB = 25I gives A(B/25) = I, so A is invertible and, by uniqueness of the inverse, A⁻¹ = B/25.",
-      "[1 mark] (iii) The system is AX = C with C = [6, 4, −3]ᵀ and X = [x, y, z]ᵀ, so X = A⁻¹C = (1/25)BC.",
-      "[1 mark] BC = [7·6 − 2·4 + 3(−3), −6 + 44 + 12, −30 + 20 − 15]ᵀ = [25, 50, −25]ᵀ.",
-      "[1 mark] X = (1/25)[25, 50, −25]ᵀ = [1, 2, −1]ᵀ, so x = 1, y = 2, z = −1."
+      "[1 mark] (iii) The system is AX = C with C = \\(\\begin{bmatrix} 6 \\\\ 4 \\\\ -3 \\end{bmatrix}\\) and X = \\(\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix}\\), so X = A⁻¹C = (1/25)BC.",
+      "[1 mark] BC = \\(\\begin{bmatrix} 7\\cdot 6 - 2\\cdot 4 + 3(-3) \\\\ -6 + 44 + 12 \\\\ -30 + 20 - 15 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 25 \\\\ 50 \\\\ -25 \\end{bmatrix}\\).",
+      "[1 mark] X = (1/25)\\(\\begin{bmatrix} 25 \\\\ 50 \\\\ -25 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 1 \\\\ 2 \\\\ -1 \\end{bmatrix}\\), so x = 1, y = 2, z = −1."
     ],
     "finalAnswer": "(i) 25I  (ii) A⁻¹ = B/25  (iii) x = 1, y = 2, z = −1",
     "isCompetencyBased": false,
@@ -622,14 +622,14 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "It is given that A = [[1, 2, 1], [0, 1, 2], [0, 0, 1]] and A⁻¹ = [[1, −2, 3], [0, 1, −2], [0, 0, 1]]. Without finding any new inverse, use A⁻¹ to solve the system A′X = B, where X = [x, y, z]ᵀ and B = [2, 3, 5]ᵀ, and state why X ≠ A⁻¹B.",
+    "questionText": "It is given that A = \\(\\begin{bmatrix} 1 & 2 & 1 \\\\ 0 & 1 & 2 \\\\ 0 & 0 & 1 \\end{bmatrix}\\) and A⁻¹ = \\(\\begin{bmatrix} 1 & -2 & 3 \\\\ 0 & 1 & -2 \\\\ 0 & 0 & 1 \\end{bmatrix}\\). Without finding any new inverse, use A⁻¹ to solve the system A′X = B, where X = \\(\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix}\\) and B = \\(\\begin{bmatrix} 2 \\\\ 3 \\\\ 5 \\end{bmatrix}\\), and state why X ≠ A⁻¹B.",
     "answer": "x = 2, y = −1, z = 5",
     "solutionSteps": [
-      "[1 mark] A′ = [[1, 0, 0], [2, 1, 0], [1, 2, 1]], so A′X = B is the given system with X = [x, y, z]ᵀ and B = [2, 3, 5]ᵀ.",
+      "[1 mark] A′ = \\(\\begin{bmatrix} 1 & 0 & 0 \\\\ 2 & 1 & 0 \\\\ 1 & 2 & 1 \\end{bmatrix}\\), so A′X = B is the given system with X = \\(\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix}\\) and B = \\(\\begin{bmatrix} 2 \\\\ 3 \\\\ 5 \\end{bmatrix}\\).",
       "[1 mark] Since AA⁻¹ = I, taking transposes gives (A⁻¹)′A′ = I′ = I, so (A′)⁻¹ = (A⁻¹)′.",
-      "[1 mark] (A⁻¹)′ = [[1, 0, 0], [−2, 1, 0], [3, −2, 1]].",
-      "[1 mark] X = (A′)⁻¹B = (A⁻¹)′B = [2, −4 + 3, 6 − 6 + 5]ᵀ = [2, −1, 5]ᵀ. Check: 2x + y = 3, x + 2y + z = 2 − 2 + 5 = 5.",
-      "[1 mark] The solution of A′X = B is (A′)⁻¹B, not A⁻¹B; A⁻¹B = [11, −7, 5]ᵀ would solve AX = B, which is a different system."
+      "[1 mark] (A⁻¹)′ = \\(\\begin{bmatrix} 1 & 0 & 0 \\\\ -2 & 1 & 0 \\\\ 3 & -2 & 1 \\end{bmatrix}\\).",
+      "[1 mark] X = (A′)⁻¹B = (A⁻¹)′B = \\(\\begin{bmatrix} 2 \\\\ -4 + 3 \\\\ 6 - 6 + 5 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 2 \\\\ -1 \\\\ 5 \\end{bmatrix}\\). Check: 2x + y = 3, x + 2y + z = 2 − 2 + 5 = 5.",
+      "[1 mark] The solution of A′X = B is (A′)⁻¹B, not A⁻¹B; A⁻¹B = \\(\\begin{bmatrix} 11 \\\\ -7 \\\\ 5 \\end{bmatrix}\\) would solve AX = B, which is a different system."
     ],
     "finalAnswer": "x = 2, y = −1, z = 5",
     "isCompetencyBased": false,
@@ -652,10 +652,10 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "questionText": "A school in Chennai bought notebooks, pens and geometry boxes for three classes. Class X took 2 notebooks, 3 pens and 1 geometry box and paid ₹166; Class XI took 1 notebook, 2 pens and 2 geometry boxes and paid ₹209; Class XII took 3 notebooks, 1 pen and 1 geometry box and paid ₹167. Taking the price of a notebook, a pen and a geometry box as ₹x, ₹y and ₹z, form the equations and find the prices using the inverse of the coefficient matrix. Then find the cost of 4 notebooks, 5 pens and 3 geometry boxes.",
     "answer": "Notebook ₹25, pen ₹12, geometry box ₹80; the required cost is ₹400",
     "solutionSteps": [
-      "[1 mark] The equations are 2x + 3y + z = 166, x + 2y + 2z = 209, 3x + y + z = 167, i.e. AX = B with A = [[2, 3, 1], [1, 2, 2], [3, 1, 1]], X = [x, y, z]ᵀ, B = [166, 209, 167]ᵀ.",
+      "[1 mark] The equations are 2x + 3y + z = 166, x + 2y + 2z = 209, 3x + y + z = 167, i.e. AX = B with A = \\(\\begin{bmatrix} 2 & 3 & 1 \\\\ 1 & 2 & 2 \\\\ 3 & 1 & 1 \\end{bmatrix}\\), X = \\(\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix}\\), B = \\(\\begin{bmatrix} 166 \\\\ 209 \\\\ 167 \\end{bmatrix}\\).",
       "[1 mark] |A| = 2(2 − 2) − 3(1 − 6) + 1(1 − 6) = 0 + 15 − 5 = 10 ≠ 0, so A⁻¹ exists.",
-      "[1 mark] adj A = [[0, −2, 4], [5, −1, −3], [−5, 7, 1]] (the transpose of the cofactor matrix), so A⁻¹ = (1/10) adj A.",
-      "[1 mark] X = A⁻¹B = (1/10)[(0)·166 + (−2)·209 + (4)·167, (5)·166 + (−1)·209 + (−3)·167, (−5)·166 + (7)·209 + (1)·167]ᵀ = (1/10)[250, 120, 800]ᵀ = [25, 12, 80]ᵀ, so a notebook costs ₹25, a pen ₹12 and a geometry box ₹80.",
+      "[1 mark] adj A = \\(\\begin{bmatrix} 0 & -2 & 4 \\\\ 5 & -1 & -3 \\\\ -5 & 7 & 1 \\end{bmatrix}\\) (the transpose of the cofactor matrix), so A⁻¹ = (1/10) adj A.",
+      "[1 mark] X = A⁻¹B = (1/10)\\(\\begin{bmatrix} (0)\\cdot 166 + (-2)\\cdot 209 + (4)\\cdot 167 \\\\ (5)\\cdot 166 + (-1)\\cdot 209 + (-3)\\cdot 167 \\\\ (-5)\\cdot 166 + (7)\\cdot 209 + (1)\\cdot 167 \\end{bmatrix}\\) = (1/10)\\(\\begin{bmatrix} 250 \\\\ 120 \\\\ 800 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 25 \\\\ 12 \\\\ 80 \\end{bmatrix}\\), so a notebook costs ₹25, a pen ₹12 and a geometry box ₹80.",
       "[1 mark] Cost of 4 notebooks, 5 pens and 3 boxes = 4(25) + 5(12) + 3(80) = 100 + 60 + 240 = ₹400."
     ],
     "finalAnswer": "Notebook ₹25, pen ₹12, geometry box ₹80; the required cost is ₹400",
@@ -680,8 +680,8 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "answer": "30 square units = 3000 m²",
     "solutionSteps": [
       "[1 mark] Diagonal AC splits the field into triangles ABC and ACD, and the area of each is half the absolute value of a 3 × 3 determinant.",
-      "[1 mark] Area of ABC = ½|[[1, 1, 1], [7, 2, 1], [9, 8, 1]]| = ½|1(2 − 8) − 1(7 − 9) + 1(56 − 18)| = ½|−6 + 2 + 38| = 17 square units.",
-      "[1 mark] Area of ACD = ½|[[1, 1, 1], [9, 8, 1], [3, 6, 1]]| = ½|1(8 − 6) − 1(9 − 3) + 1(54 − 24)| = ½|2 − 6 + 30| = 13 square units.",
+      "[1 mark] Area of ABC = ½\\(\\begin{vmatrix} 1 & 1 & 1 \\\\ 7 & 2 & 1 \\\\ 9 & 8 & 1 \\end{vmatrix}\\) = ½|1(2 − 8) − 1(7 − 9) + 1(56 − 18)| = ½|−6 + 2 + 38| = 17 square units.",
+      "[1 mark] Area of ACD = ½\\(\\begin{vmatrix} 1 & 1 & 1 \\\\ 9 & 8 & 1 \\\\ 3 & 6 & 1 \\end{vmatrix}\\) = ½|1(8 − 6) − 1(9 − 3) + 1(54 − 24)| = ½|2 − 6 + 30| = 13 square units.",
       "[1 mark] The two triangles lie on opposite sides of AC (B and D are on different sides), so the area of ABCD = 17 + 13 = 30 square units.",
       "[1 mark] One unit is 10 m × 10 m = 100 m², so the area is 30 × 100 = 3000 m²."
     ],
@@ -703,16 +703,16 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Let A = [[1, −2, λ], [2, 1, 3], [1, 1, 1]]. (i) Find the value of λ for which A is singular. (ii) For λ = 1, find the cofactors of all elements of A, adj A, and A⁻¹.",
-    "answer": "(i) λ = 4  (ii) adj A = [[−2, 3, −7], [1, 0, −1], [1, −3, 5]]; A⁻¹ = [[2/3, −1, 7/3], [−1/3, 0, 1/3], [−1/3, 1, −5/3]]",
+    "questionText": "Let A = \\(\\begin{bmatrix} 1 & -2 & \\lambda \\\\ 2 & 1 & 3 \\\\ 1 & 1 & 1 \\end{bmatrix}\\). (i) Find the value of λ for which A is singular. (ii) For λ = 1, find the cofactors of all elements of A, adj A, and A⁻¹.",
+    "answer": "(i) λ = 4  (ii) adj A = \\(\\begin{bmatrix} -2 & 3 & -7 \\\\ 1 & 0 & -1 \\\\ 1 & -3 & 5 \\end{bmatrix}\\); A⁻¹ = \\(\\begin{bmatrix} \\frac{2}{3} & -1 & \\frac{7}{3} \\\\ -\\frac{1}{3} & 0 & \\frac{1}{3} \\\\ -\\frac{1}{3} & 1 & -\\frac{5}{3} \\end{bmatrix}\\)",
     "solutionSteps": [
       "[1 mark] (i) |A| = 1(1 − 3) + 2(2 − 3) + λ(2 − 1) = −2 − 2 + λ = λ − 4. A is singular iff λ = 4.",
       "[1 mark] (ii) For λ = 1, |A| = −3 ≠ 0, so A⁻¹ exists.",
-      "[1 mark] Cofactors: C₁₁ = -2, C₁₂ = 1, C₁₃ = 1, C₂₁ = 3, C₂₂ = 0, C₂₃ = -3, C₃₁ = -7, C₃₂ = -1, C₃₃ = 5.",
-      "[1 mark] adj A = (cofactor matrix)′ = [[−2, 3, −7], [1, 0, −1], [1, −3, 5]].",
-      "[1 mark] A⁻¹ = adj A/|A| = −(1/3)[[−2, 3, −7], [1, 0, −1], [1, −3, 5]] = [[2/3, −1, 7/3], [−1/3, 0, 1/3], [−1/3, 1, −5/3]]."
+      "[1 mark] Cofactors: C₁₁ = −2, C₁₂ = 1, C₁₃ = 1, C₂₁ = 3, C₂₂ = 0, C₂₃ = −3, C₃₁ = −7, C₃₂ = −1, C₃₃ = 5.",
+      "[1 mark] adj A = (cofactor matrix)′ = \\(\\begin{bmatrix} -2 & 3 & -7 \\\\ 1 & 0 & -1 \\\\ 1 & -3 & 5 \\end{bmatrix}\\).",
+      "[1 mark] A⁻¹ = adj A/|A| = −(1/3)\\(\\begin{bmatrix} -2 & 3 & -7 \\\\ 1 & 0 & -1 \\\\ 1 & -3 & 5 \\end{bmatrix}\\) = \\(\\begin{bmatrix} \\frac{2}{3} & -1 & \\frac{7}{3} \\\\ -\\frac{1}{3} & 0 & \\frac{1}{3} \\\\ -\\frac{1}{3} & 1 & -\\frac{5}{3} \\end{bmatrix}\\)."
     ],
-    "finalAnswer": "(i) λ = 4  (ii) adj A = [[−2, 3, −7], [1, 0, −1], [1, −3, 5]]; A⁻¹ = [[2/3, −1, 7/3], [−1/3, 0, 1/3], [−1/3, 1, −5/3]]",
+    "finalAnswer": "(i) λ = 4  (ii) adj A = \\(\\begin{bmatrix} -2 & 3 & -7 \\\\ 1 & 0 & -1 \\\\ 1 & -3 & 5 \\end{bmatrix}\\); A⁻¹ = \\(\\begin{bmatrix} \\frac{2}{3} & -1 & \\frac{7}{3} \\\\ -\\frac{1}{3} & 0 & \\frac{1}{3} \\\\ -\\frac{1}{3} & 1 & -\\frac{5}{3} \\end{bmatrix}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2026-33b",
@@ -733,10 +733,10 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "questionText": "A dietician in Hyderabad mixes three protein powders X, Y and Z. One scoop of X gives 2 g protein, 4 g carbohydrate and 1 g fat; one scoop of Y gives 4 g protein, 2 g carbohydrate and 2 g fat; one scoop of Z gives 1 g protein, 1 g carbohydrate and 4 g fat. A client's plan needs exactly 15 g protein, 17 g carbohydrate and 11 g fat. Let x, y, z be the numbers of scoops of X, Y, Z.\n(i) Write the system of equations in the form AX = B, taking the rows of A as protein, carbohydrate and fat.\n(ii) Find |A| and say whether the plan has a unique solution.\n(iii) Find x, y and z using A⁻¹.",
     "answer": "(i) AX = B as above  (ii) |A| = −42, unique solution  (iii) x = 3, y = 2, z = 1",
     "solutionSteps": [
-      "[1 mark] (i) Protein: 2x + 4y + z = 15; carbohydrate: 4x + 2y + z = 17; fat: x + 2y + 4z = 11. So A = [[2, 4, 1], [4, 2, 1], [1, 2, 4]], X = [x, y, z]ᵀ, B = [15, 17, 11]ᵀ.",
+      "[1 mark] (i) Protein: 2x + 4y + z = 15; carbohydrate: 4x + 2y + z = 17; fat: x + 2y + 4z = 11. So A = \\(\\begin{bmatrix} 2 & 4 & 1 \\\\ 4 & 2 & 1 \\\\ 1 & 2 & 4 \\end{bmatrix}\\), X = \\(\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix}\\), B = \\(\\begin{bmatrix} 15 \\\\ 17 \\\\ 11 \\end{bmatrix}\\).",
       "[1 mark] (ii) |A| = 2(8 − 2) − 4(16 − 1) + 1(8 − 2) = 12 − 60 + 6 = −42 ≠ 0, so A is invertible and the plan has a unique solution.",
-      "[1 mark] (iii) adj A = [[6, −14, 2], [−15, 7, 2], [6, 0, −12]], so A⁻¹ = −(1/42) adj A.",
-      "[1 mark] X = A⁻¹B = −(1/42)[(6)·15 + (−14)·17 + (2)·11, (−15)·15 + (7)·17 + (2)·11, (6)·15 + (0)·17 + (−12)·11]ᵀ = −(1/42)[−126, −84, −42]ᵀ = [3, 2, 1]ᵀ: 3 scoops of X, 2 of Y and 1 of Z."
+      "[1 mark] (iii) adj A = \\(\\begin{bmatrix} 6 & -14 & 2 \\\\ -15 & 7 & 2 \\\\ 6 & 0 & -12 \\end{bmatrix}\\), so A⁻¹ = −(1/42) adj A.",
+      "[1 mark] X = A⁻¹B = −(1/42)\\(\\begin{bmatrix} (6)\\cdot 15 + (-14)\\cdot 17 + (2)\\cdot 11 \\\\ (-15)\\cdot 15 + (7)\\cdot 17 + (2)\\cdot 11 \\\\ (6)\\cdot 15 + (0)\\cdot 17 + (-12)\\cdot 11 \\end{bmatrix}\\) = −(1/42)\\(\\begin{bmatrix} -126 \\\\ -84 \\\\ -42 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 3 \\\\ 2 \\\\ 1 \\end{bmatrix}\\): 3 scoops of X, 2 of Y and 1 of Z."
     ],
     "finalAnswer": "(i) AX = B as above  (ii) |A| = −42, unique solution  (iii) x = 3, y = 2, z = 1",
     "isCompetencyBased": true,
@@ -759,8 +759,8 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "questionText": "A farmer in Punjab has a triangular field ABC with A(20, 30), B(80, 10) and C(50, 90), coordinates being in metres. A pole is to be fixed at a point P(k, 50) on the boundary side AC.\n(i) Find the area of the field.\n(ii) Using determinants, find k.\n(iii) For this k, find the area of the triangle ABP.",
     "answer": "(i) 2100 m²  (ii) k = 30  (iii) 700 m²",
     "solutionSteps": [
-      "[1 mark] (i) Area = ½|[[20, 30, 1], [80, 10, 1], [50, 90, 1]]| = ½|20(10 − 90) − 30(80 − 50) + 1(7200 − 500)| = ½|−1600 − 900 + 6700| = 2100 m².",
-      "[1 mark] (ii) A, C, P are collinear, so |[[20, 30, 1], [50, 90, 1], [k, 50, 1]]| = 0: 20(90 − 50) − 30(50 − k) + (2500 − 90k) = 0.",
+      "[1 mark] (i) Area = ½\\(\\begin{vmatrix} 20 & 30 & 1 \\\\ 80 & 10 & 1 \\\\ 50 & 90 & 1 \\end{vmatrix}\\) = ½|20(10 − 90) − 30(80 − 50) + 1(7200 − 500)| = ½|−1600 − 900 + 6700| = 2100 m².",
+      "[1 mark] (ii) A, C, P are collinear, so \\(\\begin{vmatrix} 20 & 30 & 1 \\\\ 50 & 90 & 1 \\\\ k & 50 & 1 \\end{vmatrix}\\) = 0: 20(90 − 50) − 30(50 − k) + (2500 − 90k) = 0.",
       "[1 mark] That gives 800 − 1500 + 30k + 2500 − 90k = 0, i.e. 1800 − 60k = 0, so k = 30.",
       "[1 mark] (iii) P = (30, 50): area of ABP = ½|20(10 − 50) − 30(80 − 30) + 1(4000 − 300)| = ½|−800 − 1500 + 3700| = 700 m²."
     ],
@@ -785,9 +785,9 @@ export const C12_MATHS_AUTHORED_DETERMINANTS: CanonicalQuestion[] = [
     "questionText": "A hostel mess in Pune charges a fixed rate per breakfast, lunch and dinner. Three students record their meals for a month. Anil had 10 breakfasts, 12 lunches and 8 dinners and paid ₹1420; Bela had 14 breakfasts, 10 lunches and 12 dinners and paid ₹1620; Chetan had 12 breakfasts, 8 lunches and 10 dinners and paid ₹1340. Let the rates be ₹x, ₹y and ₹z respectively.\n(i) Write the equations as AX = B and find |A|.\n(ii) Find the rates using A⁻¹.\n(iii) A fourth student claims 24 breakfasts, 22 lunches and 20 dinners (the sum of Anil's and Bela's meals) and a bill of ₹3100 instead of the sum of their bills. Using the first two equations and this one, show that the system is then inconsistent.",
     "answer": "(i) |A| = 24  (ii) breakfast ₹30, lunch ₹60, dinner ₹50  (iii) inconsistent",
     "solutionSteps": [
-      "[1 mark] (i) 10x + 12y + 8z = 1420, 14x + 10y + 12z = 1620, 12x + 8y + 10z = 1340; A = [[10, 12, 8], [14, 10, 12], [12, 8, 10]], and |A| = 10(100 − 96) − 12(140 − 144) + 8(112 − 120) = 40 + 48 − 64 = 24 ≠ 0.",
-      "[1 mark] (ii) adj A = [[4, −56, 64], [4, 4, −8], [−8, 64, −68]], so A⁻¹ = (1/24) adj A.",
-      "[1 mark] X = A⁻¹B = (1/24)[(4)·1420 + (−56)·1620 + (64)·1340, (4)·1420 + (4)·1620 + (−8)·1340, (−8)·1420 + (64)·1620 + (−68)·1340]ᵀ = (1/24)[720, 1440, 1200]ᵀ = [30, 60, 50]ᵀ: breakfast ₹30, lunch ₹60, dinner ₹50.",
+      "[1 mark] (i) 10x + 12y + 8z = 1420, 14x + 10y + 12z = 1620, 12x + 8y + 10z = 1340; A = \\(\\begin{bmatrix} 10 & 12 & 8 \\\\ 14 & 10 & 12 \\\\ 12 & 8 & 10 \\end{bmatrix}\\), and |A| = 10(100 − 96) − 12(140 − 144) + 8(112 − 120) = 40 + 48 − 64 = 24 ≠ 0.",
+      "[1 mark] (ii) adj A = \\(\\begin{bmatrix} 4 & -56 & 64 \\\\ 4 & 4 & -8 \\\\ -8 & 64 & -68 \\end{bmatrix}\\), so A⁻¹ = (1/24) adj A.",
+      "[1 mark] X = A⁻¹B = (1/24)\\(\\begin{bmatrix} (4)\\cdot 1420 + (-56)\\cdot 1620 + (64)\\cdot 1340 \\\\ (4)\\cdot 1420 + (4)\\cdot 1620 + (-8)\\cdot 1340 \\\\ (-8)\\cdot 1420 + (64)\\cdot 1620 + (-68)\\cdot 1340 \\end{bmatrix}\\) = (1/24)\\(\\begin{bmatrix} 720 \\\\ 1440 \\\\ 1200 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 30 \\\\ 60 \\\\ 50 \\end{bmatrix}\\): breakfast ₹30, lunch ₹60, dinner ₹50.",
       "[1 mark] (iii) Let A₁ be A with its third row replaced by (24, 22, 20) = row 1 + row 2 and B₁ the new bill column; then |A₁| = 0. The equation 24x + 22y + 20z would have to equal 1420 + 1620 = 3040, but the claimed bill is ₹3100, so (adj A₁)B₁ ≠ O and the system is inconsistent."
     ],
     "finalAnswer": "(i) |A| = 24  (ii) breakfast ₹30, lunch ₹60, dinner ₹50  (iii) inconsistent",

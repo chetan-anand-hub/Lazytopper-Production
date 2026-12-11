@@ -72,7 +72,7 @@ export const C12_MATHS_LINEAR_PROGRAMMING_BOARD: CanonicalQuestion[] = [
     isCompetencyBased: true, pyqYear: "2020", pyqSet: "65/3/1",
   },
   { id: "C12M-PYQ-2020-65-4-1-8", classLevel: "12", subject: "Maths", topicKey: "c12-math-linear-programming", subtopic: "Terminology, graphical method in two variables, feasible/infeasible regions and solutions, optimal solutions", section: "A", marks: 1, format: "MCQ", difficulty: "Easy", bloomSkill: "Understanding",
-    questionText: "In an LPP, if the objective function z = ax + by has the same maximum value on two corner points of the feasible region, then the number of points at which z_max occurs is",
+    questionText: "In an LPP, if the objective function z = ax + by has the same maximum value on two corner points of the feasible region, then the number of points at which \\(z_{\\text{max}}\\) occurs is",
     options: ["0", "2", "finite", "infinite"],
     answer: "infinite",
     solutionSteps: ["[1 mark] If Z has the same maximum at two corner points, it has the same maximum at every point on the line segment joining them, so there are infinitely many such points. Correct option: (d)."],

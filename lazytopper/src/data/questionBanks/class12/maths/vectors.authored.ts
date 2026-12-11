@@ -15,7 +15,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The vectors a⃗ and b⃗ satisfy |a⃗| = 2, |b⃗| = 3, |a⃗ × b⃗| = 3√3 and a⃗ · b⃗ < 0. Then |2a⃗ + b⃗| equals",
+    "questionText": "The vectors \\(\\vec{a}\\) and \\(\\vec{b}\\) satisfy \\(|\\vec{a}| = 2, |\\vec{b}| = 3, |\\vec{a} \\times \\vec{b}|\\) = 3√3 and \\(\\vec{a} \\cdot \\vec{b}\\) < 0. Then |2\\(\\vec{a}\\) + \\(\\vec{b}\\)| equals",
     "options": [
       "√37",
       "5",
@@ -24,7 +24,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "√13",
     "solutionSteps": [
-      "[1 mark] sin θ = 3√3/(2 × 3) = √3/2 and a⃗ · b⃗ < 0 means θ is obtuse, so θ = 120° and a⃗ · b⃗ = 6 cos 120° = −3. Then |2a⃗ + b⃗|² = 4(4) + 9 + 4(−3) = 13, so |2a⃗ + b⃗| = √13 (the value √37 comes from wrongly taking a⃗ · b⃗ = +3). Correct option: (d)."
+      "[1 mark] sin θ = 3√3/(2 × 3) = √3/2 and \\(\\vec{a} \\cdot \\vec{b}\\) < 0 means θ is obtuse, so θ = 120° and \\(\\vec{a} \\cdot \\vec{b}\\) = 6 cos 120° = −3. Then |2\\(\\vec{a}\\) + \\(\\vec{b}\\)|² = 4(4) + 9 + 4(−3) = 13, so |2\\(\\vec{a}\\) + \\(\\vec{b}\\)| = √13 (the value √37 comes from wrongly taking \\(\\vec{a} \\cdot \\vec{b}\\) = +3). Correct option: (d)."
     ],
     "finalAnswer": "(d) √13",
     "isCompetencyBased": false,
@@ -44,18 +44,18 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "A vector r⃗ of magnitude 4 makes angles of 45° and 60° with the x-axis and the y-axis respectively, and an acute angle with the z-axis. Then r⃗ is",
+    "questionText": "A vector \\(\\vec{r}\\) of magnitude 4 makes angles of 45° and 60° with the x-axis and the y-axis respectively, and an acute angle with the z-axis. Then \\(\\vec{r}\\) is",
     "options": [
-      "2√2 î + 2ĵ − 2k̂",
-      "2î + 2√2 ĵ + 2k̂",
-      "2√2 î + 2ĵ + 2k̂",
-      "√2 î + ĵ + k̂"
+      "2√2 \\(\\hat{\\imath} + 2\\hat{\\jmath} - 2\\hat{k}\\)",
+      "2\\(\\hat{\\imath}\\) + 2√2 \\(\\hat{\\jmath} + 2\\hat{k}\\)",
+      "2√2 \\(\\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\)",
+      "√2 \\(\\hat{\\imath} + \\hat{\\jmath} + \\hat{k}\\)"
     ],
-    "answer": "2√2 î + 2ĵ + 2k̂",
+    "answer": "2√2 \\(\\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\)",
     "solutionSteps": [
-      "[1 mark] cos²α + cos²β + cos²γ = 1 gives 1/2 + 1/4 + cos²γ = 1, so cos γ = 1/2 (acute, so positive). The components are 4 cos 45° = 2√2, 4 cos 60° = 2 and 4 cos 60° = 2, so r⃗ = 2√2 î + 2ĵ + 2k̂. Correct option: (c)."
+      "[1 mark] cos²α + cos²β + cos²γ = 1 gives 1/2 + 1/4 + cos²γ = 1, so cos γ = 1/2 (acute, so positive). The components are 4 cos 45° = 2√2, 4 cos 60° = 2 and 4 cos 60° = 2, so \\(\\vec{r}\\) = 2√2 \\(\\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\). Correct option: (c)."
     ],
-    "finalAnswer": "(c) 2√2 î + 2ĵ + 2k̂",
+    "finalAnswer": "(c) 2√2 \\(\\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-10-2-14",
@@ -102,7 +102,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Three vectors a⃗, b⃗, c⃗ satisfy a⃗ + b⃗ + c⃗ = 0⃗ with |a⃗| = 3, |b⃗| = 5 and |c⃗| = 7. The angle between a⃗ and b⃗ is",
+    "questionText": "Three vectors \\(\\vec{a}, \\vec{b}, \\vec{c}\\) satisfy \\(\\vec{a} + \\vec{b} + \\vec{c} = \\vec{0}\\) with \\(|\\vec{a}| = 3, |\\vec{b}|\\) = 5 and |\\(\\vec{c}\\)| = 7. The angle between \\(\\vec{a}\\) and \\(\\vec{b}\\) is",
     "options": [
       "60°",
       "30°",
@@ -111,7 +111,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "60°",
     "solutionSteps": [
-      "[1 mark] c⃗ = −(a⃗ + b⃗), so 49 = 9 + 25 + 2(3)(5) cos θ, giving cos θ = 15/30 = 1/2 and θ = 60° (120° is the angle between a⃗ and −b⃗, a common slip). Correct option: (a)."
+      "[1 mark] \\(\\vec{c} = -(\\vec{a} + \\vec{b})\\), so 49 = 9 + 25 + 2(3)(5) cos θ, giving cos θ = 15/30 = 1/2 and θ = 60° (120° is the angle between \\(\\vec{a}\\) and \\(-\\vec{b}\\), a common slip). Correct option: (a)."
     ],
     "finalAnswer": "(a) 60°",
     "isCompetencyBased": false,
@@ -140,7 +140,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "9/2",
     "solutionSteps": [
-      "[1 mark] AB⃗ = î + 2ĵ + 2k̂ and AC⃗ = 2î + ĵ − 2k̂. AB⃗ × AC⃗ = −6î + 6ĵ − 3k̂, of magnitude √(36 + 36 + 9) = 9. Area = (1/2)(9) = 9/2 (the value 9 is the parallelogram, not the triangle). Correct option: (d)."
+      "[1 mark] \\(\\overrightarrow{AB} = \\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\) and \\(\\overrightarrow{AC} = 2\\hat{\\imath} + \\hat{\\jmath} - 2\\hat{k}. \\overrightarrow{AB} \\times \\overrightarrow{AC} = -6\\hat{\\imath} + 6\\hat{\\jmath} - 3\\hat{k}\\), of magnitude √(36 + 36 + 9) = 9. Area = (1/2)(9) = 9/2 (the value 9 is the parallelogram, not the triangle). Correct option: (d)."
     ],
     "finalAnswer": "(d) 9/2",
     "isCompetencyBased": false,
@@ -160,7 +160,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "If |a⃗ × b⃗|² + (a⃗ · b⃗)² = 144 and |a⃗| = 4, then |b⃗| equals",
+    "questionText": "If \\(|\\vec{a} \\times \\vec{b}|^{2} + (\\vec{a} \\cdot \\vec{b})^{2}\\) = 144 and |\\(\\vec{a}\\)| = 4, then |\\(\\vec{b}\\)| equals",
     "options": [
       "9",
       "6",
@@ -169,7 +169,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "3",
     "solutionSteps": [
-      "[1 mark] |a⃗ × b⃗|² + (a⃗ · b⃗)² = |a⃗|²|b⃗|²(sin²θ + cos²θ) = |a⃗|²|b⃗|². So 16|b⃗|² = 144, |b⃗|² = 9 and |b⃗| = 3 (not 9). Correct option: (c)."
+      "[1 mark] \\(|\\vec{a} \\times \\vec{b}|^{2} + (\\vec{a} \\cdot \\vec{b})^{2} = |\\vec{a}|^{2}|\\vec{b}|^{2}\\)(sin²θ + cos²θ) = \\(|\\vec{a}|^{2}|\\vec{b}|^{2}\\). So 16\\(|\\vec{b}|^{2} = 144, |\\vec{b}|^{2}\\) = 9 and |\\(\\vec{b}\\)| = 3 (not 9). Correct option: (c)."
     ],
     "finalAnswer": "(c) 3",
     "isCompetencyBased": false,
@@ -189,7 +189,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : If a⃗ ≠ 0⃗, a⃗ · b⃗ = a⃗ · c⃗ and a⃗ × b⃗ = a⃗ × c⃗, then b⃗ = c⃗. Reason (R) : A non-zero vector a⃗ cannot be both perpendicular and parallel to a non-zero vector d⃗.",
+    "questionText": "Assertion (A) : If \\(\\vec{a}\\) ≠ \\(\\vec{0}, \\vec{a} \\cdot \\vec{b} = \\vec{a} \\cdot \\vec{c}\\) and \\(\\vec{a} \\times \\vec{b} = \\vec{a} \\times \\vec{c}\\), then \\(\\vec{b} = \\vec{c}\\). Reason (R) : A non-zero vector \\(\\vec{a}\\) cannot be both perpendicular and parallel to a non-zero vector \\(\\vec{d}\\).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -198,7 +198,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Subtracting gives a⃗ · (b⃗ − c⃗) = 0 and a⃗ × (b⃗ − c⃗) = 0⃗. So a⃗ is both perpendicular and parallel to d⃗ = b⃗ − c⃗; by R this is possible only if d⃗ = 0⃗, hence b⃗ = c⃗. A is true, R is true and R explains A. Correct option: (a)."
+      "[1 mark] Subtracting gives \\(\\vec{a} \\cdot (\\vec{b} - \\vec{c})\\) = 0 and \\(\\vec{a} \\times (\\vec{b} - \\vec{c}) = \\vec{0}\\). So \\(\\vec{a}\\) is both perpendicular and parallel to \\(\\vec{d} = \\vec{b} - \\vec{c}\\); by R this is possible only if \\(\\vec{d} = \\vec{0}\\), hence \\(\\vec{b} = \\vec{c}\\). A is true, R is true and R explains A. Correct option: (a)."
     ],
     "finalAnswer": "(a) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": true,
@@ -218,7 +218,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For non-zero vectors a⃗, b⃗, c⃗, the vector (a⃗ · b⃗)c⃗ − (a⃗ · c⃗)b⃗ is perpendicular to a⃗. Reason (R) : The scalar product of two perpendicular vectors is zero.",
+    "questionText": "Assertion (A) : For non-zero vectors \\(\\vec{a}, \\vec{b}, \\vec{c}\\), the vector \\((\\vec{a} \\cdot \\vec{b})\\vec{c} - (\\vec{a} \\cdot \\vec{c})\\vec{b}\\) is perpendicular to \\(\\vec{a}\\). Reason (R) : The scalar product of two perpendicular vectors is zero.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -227,7 +227,7 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] a⃗ · [(a⃗ · b⃗)c⃗ − (a⃗ · c⃗)b⃗] = (a⃗ · b⃗)(a⃗ · c⃗) − (a⃗ · c⃗)(a⃗ · b⃗) = 0, so A is true; R is a true statement, but it does not explain why this particular scalar product vanishes (that comes from the algebra). Both true, R not the explanation. Correct option: (b)."
+      "[1 mark] \\(\\vec{a}\\) · [\\((\\vec{a} \\cdot \\vec{b})\\vec{c} - (\\vec{a} \\cdot \\vec{c})\\vec{b}\\)] = \\((\\vec{a} \\cdot \\vec{b})(\\vec{a} \\cdot \\vec{c}) - (\\vec{a} \\cdot \\vec{c})(\\vec{a} \\cdot \\vec{b})\\) = 0, so A is true; R is a true statement, but it does not explain why this particular scalar product vanishes (that comes from the algebra). Both true, R not the explanation. Correct option: (b)."
     ],
     "finalAnswer": "(b) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": true,
@@ -247,13 +247,13 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "The position vectors of A and B are 2î − ĵ + k̂ and î + 3ĵ − 2k̂. Find the position vector of the point C on BA produced such that BC = 3BA.",
-    "answer": "4î − 9ĵ + 7k̂",
+    "questionText": "The position vectors of A and B are 2\\(\\hat{\\imath} - \\hat{\\jmath} + \\hat{k}\\) and \\(\\hat{\\imath} + 3\\hat{\\jmath} - 2\\hat{k}\\). Find the position vector of the point C on BA produced such that BC = 3BA.",
+    "answer": "4\\(\\hat{\\imath} - 9\\hat{\\jmath} + 7\\hat{k}\\)",
     "solutionSteps": [
-      "[1 mark] C lies on BA produced with BC⃗ = 3 BA⃗, so OC⃗ = OB⃗ + 3(OA⃗ − OB⃗) = 3OA⃗ − 2OB⃗, i.e. A divides BC internally in the ratio 1 : 2.",
-      "[1 mark] OC⃗ = 3(2î − ĵ + k̂) − 2(î + 3ĵ − 2k̂) = 4î − 9ĵ + 7k̂."
+      "[1 mark] C lies on BA produced with \\(\\overrightarrow{BC} = 3 \\overrightarrow{BA}\\), so \\(\\overrightarrow{OC} = \\overrightarrow{OB} + 3(\\overrightarrow{OA} - \\overrightarrow{OB}) = 3\\overrightarrow{OA} - 2\\overrightarrow{OB}\\), i.e. A divides BC internally in the ratio 1 : 2.",
+      "[1 mark] \\(\\overrightarrow{OC} = 3(2\\hat{\\imath} - \\hat{\\jmath} + \\hat{k}) - 2(\\hat{\\imath} + 3\\hat{\\jmath} - 2\\hat{k}) = 4\\hat{\\imath} - 9\\hat{\\jmath} + 7\\hat{k}\\)."
     ],
-    "finalAnswer": "4î − 9ĵ + 7k̂",
+    "finalAnswer": "4\\(\\hat{\\imath} - 9\\hat{\\jmath} + 7\\hat{k}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2019-65-2-3-5a",
@@ -271,13 +271,13 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Resolve a⃗ = î + ĵ + k̂ into two vectors, one parallel to b⃗ = 2î − ĵ + 3k̂ and the other perpendicular to b⃗.",
-    "answer": "Parallel: (4/7)î − (2/7)ĵ + (6/7)k̂; perpendicular: (3/7)î + (9/7)ĵ + (1/7)k̂",
+    "questionText": "Resolve \\(\\vec{a} = \\hat{\\imath} + \\hat{\\jmath} + \\hat{k}\\) into two vectors, one parallel to \\(\\vec{b} = 2\\hat{\\imath} - \\hat{\\jmath} + 3\\hat{k}\\) and the other perpendicular to \\(\\vec{b}\\).",
+    "answer": "Parallel: (4/7)\\(\\hat{\\imath} - (2/7)\\hat{\\jmath} + (6/7)\\hat{k}\\); perpendicular: (3/7)\\(\\hat{\\imath} + (9/7)\\hat{\\jmath} + (1/7)\\hat{k}\\)",
     "solutionSteps": [
-      "[1 mark] a⃗ · b⃗ = 2 − 1 + 3 = 4 and |b⃗|² = 14, so the component parallel to b⃗ is (a⃗ · b⃗/|b⃗|²) b⃗ = (2/7)(2î − ĵ + 3k̂) = (4/7)î − (2/7)ĵ + (6/7)k̂.",
-      "[1 mark] The perpendicular component is a⃗ − (parallel) = (3/7)î + (9/7)ĵ + (1/7)k̂ (check: its dot product with b⃗ is 6/7 − 9/7 + 3/7 = 0)."
+      "[1 mark] \\(\\vec{a} \\cdot \\vec{b}\\) = 2 − 1 + 3 = 4 and |\\(\\vec{b}\\)|² = 14, so the component parallel to \\(\\vec{b}\\) is \\((\\vec{a} \\cdot \\vec{b}/|\\vec{b}|^{2}) \\vec{b} = (2/7)(2\\hat{\\imath} - \\hat{\\jmath} + 3\\hat{k}) = (4/7)\\hat{\\imath} - (2/7)\\hat{\\jmath} + (6/7)\\hat{k}\\).",
+      "[1 mark] The perpendicular component is \\(\\vec{a}\\) − (parallel) = (3/7)\\(\\hat{\\imath} + (9/7)\\hat{\\jmath} + (1/7)\\hat{k}\\) (check: its dot product with \\(\\vec{b}\\) is 6/7 − 9/7 + 3/7 = 0)."
     ],
-    "finalAnswer": "Parallel: (4/7)î − (2/7)ĵ + (6/7)k̂; perpendicular: (3/7)î + (9/7)ĵ + (1/7)k̂",
+    "finalAnswer": "Parallel: (4/7)\\(\\hat{\\imath} - (2/7)\\hat{\\jmath} + (6/7)\\hat{k}\\); perpendicular: (3/7)\\(\\hat{\\imath} + (9/7)\\hat{\\jmath} + (1/7)\\hat{k}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-10-3-4",
@@ -295,13 +295,13 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "The vectors a⃗ and b⃗ are unit vectors with |a⃗ + b⃗| = 1. Find |a⃗ − b⃗| and |a⃗ × b⃗|.",
-    "answer": "|a⃗ − b⃗| = √3; |a⃗ × b⃗| = √3/2",
+    "questionText": "The vectors \\(\\vec{a}\\) and \\(\\vec{b}\\) are unit vectors with \\(|\\vec{a} + \\vec{b}|\\) = 1. Find \\(|\\vec{a} - \\vec{b}|\\) and \\(|\\vec{a} \\times \\vec{b}|\\).",
+    "answer": "\\(|\\vec{a} - \\vec{b}|\\) = √3; \\(|\\vec{a} \\times \\vec{b}|\\) = √3/2",
     "solutionSteps": [
-      "[1 mark] |a⃗ + b⃗|² = 2 + 2 cos θ = 1, so cos θ = −1/2 and θ = 120°; |a⃗ − b⃗|² = 2 − 2cos θ = 3, so |a⃗ − b⃗| = √3.",
-      "[1 mark] |a⃗ × b⃗| = |a⃗||b⃗| sin 120° = √3/2."
+      "[1 mark] \\(|\\vec{a} + \\vec{b}|^{2}\\) = 2 + 2 cos θ = 1, so cos θ = −1/2 and θ = 120°; \\(|\\vec{a} - \\vec{b}|^{2}\\) = 2 − 2cos θ = 3, so \\(|\\vec{a} - \\vec{b}|\\) = √3.",
+      "[1 mark] \\(|\\vec{a} \\times \\vec{b}| = |\\vec{a}||\\vec{b}|\\) sin 120° = √3/2."
     ],
-    "finalAnswer": "|a⃗ − b⃗| = √3; |a⃗ × b⃗| = √3/2",
+    "finalAnswer": "\\(|\\vec{a} - \\vec{b}|\\) = √3; \\(|\\vec{a} \\times \\vec{b}|\\) = √3/2",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2024-25-10",
@@ -319,13 +319,13 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Find the vectors of magnitude 21 that are perpendicular to both a⃗ = î − 3ĵ and b⃗ = î − 2k̂.",
-    "answer": "±(18î + 6ĵ + 9k̂)",
+    "questionText": "Find the vectors of magnitude 21 that are perpendicular to both \\(\\vec{a} = \\hat{\\imath} - 3\\hat{\\jmath}\\) and \\(\\vec{b} = \\hat{\\imath} - 2\\hat{k}\\).",
+    "answer": "±(18\\(\\hat{\\imath}\\) + 6\\(\\hat{\\jmath}\\) + 9\\(\\hat{k}\\))",
     "solutionSteps": [
-      "[1 mark] a⃗ × b⃗ = (6)î + (2)ĵ + (3)k̂ [(−3)(−2) − 0 = 6, 0 − (1)(−2) = 2, 0 − (−3)(1) = 3] and |a⃗ × b⃗| = √(36 + 4 + 9) = 7.",
-      "[1 mark] The required vectors are ±21 (a⃗ × b⃗)/|a⃗ × b⃗| = ±3(6î + 2ĵ + 3k̂) = ±(18î + 6ĵ + 9k̂) (both signs are valid)."
+      "[1 mark] \\(\\vec{a} \\times \\vec{b} = (6)\\hat{\\imath} + (2)\\hat{\\jmath} + (3)\\hat{k}\\) [(−3)(−2) − 0 = 6, 0 − (1)(−2) = 2, 0 − (−3)(1) = 3] and \\(|\\vec{a} \\times \\vec{b}|\\) = √(36 + 4 + 9) = 7.",
+      "[1 mark] The required vectors are ±21 \\((\\vec{a} \\times \\vec{b})/|\\vec{a} \\times \\vec{b}|\\) = ±3(6\\(\\hat{\\imath}\\) + 2\\(\\hat{\\jmath}\\) + 3\\(\\hat{k}\\)) = ±(18\\(\\hat{\\imath}\\) + 6\\(\\hat{\\jmath}\\) + 9\\(\\hat{k}\\)) (both signs are valid)."
     ],
-    "finalAnswer": "±(18î + 6ĵ + 9k̂)",
+    "finalAnswer": "±(18\\(\\hat{\\imath}\\) + 6\\(\\hat{\\jmath}\\) + 9\\(\\hat{k}\\))",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-10-4-2",
@@ -343,11 +343,11 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Three vectors a⃗, b⃗, c⃗ of magnitudes 3, 4 and 5 are such that each is perpendicular to the sum of the other two. Find |a⃗ + b⃗ + c⃗|.",
+    "questionText": "Three vectors \\(\\vec{a}, \\vec{b}, \\vec{c}\\) of magnitudes 3, 4 and 5 are such that each is perpendicular to the sum of the other two. Find \\(|\\vec{a} + \\vec{b} + \\vec{c}|\\).",
     "answer": "5√2",
     "solutionSteps": [
-      "[1 mark] a⃗ · (b⃗ + c⃗) = 0, b⃗ · (c⃗ + a⃗) = 0 and c⃗ · (a⃗ + b⃗) = 0. Adding, 2(a⃗ · b⃗ + b⃗ · c⃗ + c⃗ · a⃗) = 0, and subtracting pairs shows each of a⃗ · b⃗, b⃗ · c⃗, c⃗ · a⃗ is 0.",
-      "[1 mark] |a⃗ + b⃗ + c⃗|² = 9 + 16 + 25 + 0 = 50, so |a⃗ + b⃗ + c⃗| = 5√2."
+      "[1 mark] \\(\\vec{a} \\cdot (\\vec{b} + \\vec{c}) = 0, \\vec{b} \\cdot (\\vec{c} + \\vec{a})\\) = 0 and \\(\\vec{c} \\cdot (\\vec{a} + \\vec{b})\\) = 0. Adding, 2\\((\\vec{a} \\cdot \\vec{b} + \\vec{b} \\cdot \\vec{c} + \\vec{c} \\cdot \\vec{a})\\) = 0, and subtracting pairs shows each of \\(\\vec{a} \\cdot \\vec{b}, \\vec{b} \\cdot \\vec{c}, \\vec{c} \\cdot \\vec{a}\\) is 0.",
+      "[1 mark] \\(|\\vec{a} + \\vec{b} + \\vec{c}|^{2}\\) = 9 + 16 + 25 + 0 = 50, so \\(|\\vec{a} + \\vec{b} + \\vec{c}|\\) = 5√2."
     ],
     "finalAnswer": "5√2",
     "isCompetencyBased": false,
@@ -367,13 +367,13 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "A vector OP⃗ of magnitude 21 has direction ratios 2, −3, 6 (up to sign) and makes an obtuse angle with the x-axis. Find OP⃗.",
-    "answer": "−6î + 9ĵ − 18k̂",
+    "questionText": "A vector \\(\\overrightarrow{OP}\\) of magnitude 21 has direction ratios 2, −3, 6 (up to sign) and makes an obtuse angle with the x-axis. Find \\(\\overrightarrow{OP}\\).",
+    "answer": "−6\\(\\hat{\\imath} + 9\\hat{\\jmath} - 18\\hat{k}\\)",
     "solutionSteps": [
-      "[1 mark] √(4 + 9 + 36) = 7, so the unit vectors with these ratios are ±(2î − 3ĵ + 6k̂)/7.",
-      "[1 mark] An obtuse angle with the x-axis needs a negative x-component, so OP⃗ = −21(2î − 3ĵ + 6k̂)/7 = −6î + 9ĵ − 18k̂."
+      "[1 mark] √(4 + 9 + 36) = 7, so the unit vectors with these ratios are ±(2\\(\\hat{\\imath}\\) − 3\\(\\hat{\\jmath}\\) + 6\\(\\hat{k}\\))/7.",
+      "[1 mark] An obtuse angle with the x-axis needs a negative x-component, so \\(\\overrightarrow{OP} = -21(2\\hat{\\imath} - 3\\hat{\\jmath} + 6\\hat{k})/7 = -6\\hat{\\imath} + 9\\hat{\\jmath} - 18\\hat{k}\\)."
     ],
-    "finalAnswer": "−6î + 9ĵ − 18k̂",
+    "finalAnswer": "−6\\(\\hat{\\imath} + 9\\hat{\\jmath} - 18\\hat{k}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-10-M-6",
@@ -391,14 +391,14 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "If a⃗ + b⃗ + c⃗ = 0⃗, prove that a⃗ × b⃗ = b⃗ × c⃗ = c⃗ × a⃗, and hence that a⃗, b⃗, c⃗ form a triangle whose area is (1/2)|a⃗ × b⃗|.",
-    "answer": "a⃗ × b⃗ = b⃗ × c⃗ = c⃗ × a⃗; area = (1/2)|a⃗ × b⃗|",
+    "questionText": "If \\(\\vec{a} + \\vec{b} + \\vec{c} = \\vec{0}\\), prove that \\(\\vec{a} \\times \\vec{b} = \\vec{b} \\times \\vec{c} = \\vec{c} \\times \\vec{a}\\), and hence that \\(\\vec{a}, \\vec{b}, \\vec{c}\\) form a triangle whose area is (1/2)\\(|\\vec{a} \\times \\vec{b}|\\).",
+    "answer": "\\(\\vec{a} \\times \\vec{b} = \\vec{b} \\times \\vec{c} = \\vec{c} \\times \\vec{a}\\); area = (1/2)\\(|\\vec{a} \\times \\vec{b}|\\)",
     "solutionSteps": [
-      "[1 mark] c⃗ = −(a⃗ + b⃗). Then b⃗ × c⃗ = −b⃗ × a⃗ − b⃗ × b⃗ = a⃗ × b⃗.",
-      "[1 mark] c⃗ × a⃗ = −(a⃗ + b⃗) × a⃗ = −a⃗ × a⃗ − b⃗ × a⃗ = a⃗ × b⃗, so all three cross products are equal.",
-      "[1 mark] The vectors a⃗, b⃗, c⃗ add to zero, so they are the sides of a triangle taken in order; its area is (1/2)|a⃗ × b⃗| since two sides are a⃗ and b⃗."
+      "[1 mark] \\(\\vec{c} = -(\\vec{a} + \\vec{b})\\). Then \\(\\vec{b} \\times \\vec{c} = -\\vec{b} \\times \\vec{a} - \\vec{b} \\times \\vec{b} = \\vec{a} \\times \\vec{b}\\).",
+      "[1 mark] \\(\\vec{c} \\times \\vec{a} = -(\\vec{a} + \\vec{b}) \\times \\vec{a} = -\\vec{a} \\times \\vec{a} - \\vec{b} \\times \\vec{a} = \\vec{a} \\times \\vec{b}\\), so all three cross products are equal.",
+      "[1 mark] The vectors \\(\\vec{a}, \\vec{b}, \\vec{c}\\) add to zero, so they are the sides of a triangle taken in order; its area is (1/2)\\(|\\vec{a} \\times \\vec{b}|\\) since two sides are \\(\\vec{a}\\) and \\(\\vec{b}\\)."
     ],
-    "finalAnswer": "a⃗ × b⃗ = b⃗ × c⃗ = c⃗ × a⃗; area = (1/2)|a⃗ × b⃗|",
+    "finalAnswer": "\\(\\vec{a} \\times \\vec{b} = \\vec{b} \\times \\vec{c} = \\vec{c} \\times \\vec{a}\\); area = (1/2)\\(|\\vec{a} \\times \\vec{b}|\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2019-65-5-1-8b",
@@ -416,12 +416,12 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "The vectors a⃗, b⃗, c⃗ have magnitudes 2, 3, 4. The vector a⃗ is perpendicular to both b⃗ and c⃗, and the angle between b⃗ and c⃗ is 60°. Find |a⃗ + b⃗ − c⃗|.",
+    "questionText": "The vectors \\(\\vec{a}, \\vec{b}, \\vec{c}\\) have magnitudes 2, 3, 4. The vector \\(\\vec{a}\\) is perpendicular to both \\(\\vec{b}\\) and \\(\\vec{c}\\), and the angle between \\(\\vec{b}\\) and \\(\\vec{c}\\) is 60°. Find \\(|\\vec{a} + \\vec{b} - \\vec{c}|\\).",
     "answer": "√17",
     "solutionSteps": [
-      "[1 mark] a⃗ · b⃗ = 0, a⃗ · c⃗ = 0 and b⃗ · c⃗ = (3)(4) cos 60° = 6.",
-      "[1 mark] |a⃗ + b⃗ − c⃗|² = |a⃗|² + |b⃗|² + |c⃗|² + 2a⃗ · b⃗ − 2a⃗ · c⃗ − 2b⃗ · c⃗.",
-      "[1 mark] = 4 + 9 + 16 + 0 − 0 − 12 = 17, so |a⃗ + b⃗ − c⃗| = √17."
+      "[1 mark] \\(\\vec{a} \\cdot \\vec{b} = 0, \\vec{a} \\cdot \\vec{c}\\) = 0 and \\(\\vec{b} \\cdot \\vec{c}\\) = (3)(4) cos 60° = 6.",
+      "[1 mark] \\(|\\vec{a} + \\vec{b} - \\vec{c}|^{2} = |\\vec{a}|^{2} + |\\vec{b}|^{2} + |\\vec{c}|^{2} + 2\\vec{a} \\cdot \\vec{b} - 2\\vec{a} \\cdot \\vec{c} - 2\\vec{b} \\cdot \\vec{c}\\).",
+      "[1 mark] = 4 + 9 + 16 + 0 − 0 − 12 = 17, so \\(|\\vec{a} + \\vec{b} - \\vec{c}|\\) = √17."
     ],
     "finalAnswer": "√17",
     "isCompetencyBased": false,
@@ -444,9 +444,9 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "questionText": "The points P and Q divide the line segment joining A and B internally and externally respectively in the ratio 3 : 2. Show that PQ = (12/5) AB.",
     "answer": "PQ = (12/5) AB",
     "solutionSteps": [
-      "[1 mark] With position vectors a⃗, b⃗: P = (3b⃗ + 2a⃗)/5 (internal) and Q = (3b⃗ − 2a⃗)/(3 − 2) = 3b⃗ − 2a⃗ (external).",
-      "[1 mark] PQ⃗ = Q − P = 3b⃗ − 2a⃗ − (3b⃗ + 2a⃗)/5 = (12b⃗ − 12a⃗)/5.",
-      "[1 mark] Hence PQ⃗ = (12/5)(b⃗ − a⃗) = (12/5) AB⃗, so PQ = (12/5) AB."
+      "[1 mark] With position vectors \\(\\vec{a}, \\vec{b}\\): P = (3\\(\\vec{b}\\) + 2\\(\\vec{a}\\))/5 (internal) and Q = (3\\(\\vec{b}\\) − 2\\(\\vec{a}\\))/(3 − 2) = 3\\(\\vec{b}\\) − 2\\(\\vec{a}\\) (external).",
+      "[1 mark] \\(\\overrightarrow{PQ} = Q - P = 3\\vec{b} - 2\\vec{a} - (3\\vec{b} + 2\\vec{a})/5 = (12\\vec{b} - 12\\vec{a})\\)/5.",
+      "[1 mark] Hence \\(\\overrightarrow{PQ} = (12/5)(\\vec{b} - \\vec{a}) = (12/5) \\overrightarrow{AB}\\), so PQ = (12/5) AB."
     ],
     "finalAnswer": "PQ = (12/5) AB",
     "isCompetencyBased": false,
@@ -466,14 +466,14 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Find the vector c⃗ which is perpendicular to both a⃗ = î + 2ĵ − k̂ and b⃗ = 2î − ĵ + k̂ and satisfies c⃗ · (î + ĵ − k̂) = 12.",
-    "answer": "4î − 12ĵ − 20k̂",
+    "questionText": "Find the vector \\(\\vec{c}\\) which is perpendicular to both \\(\\vec{a} = \\hat{\\imath} + 2\\hat{\\jmath} - \\hat{k}\\) and \\(\\vec{b} = 2\\hat{\\imath} - \\hat{\\jmath} + \\hat{k}\\) and satisfies \\(\\vec{c} \\cdot (\\hat{\\imath} + \\hat{\\jmath} - \\hat{k})\\) = 12.",
+    "answer": "4\\(\\hat{\\imath} - 12\\hat{\\jmath} - 20\\hat{k}\\)",
     "solutionSteps": [
-      "[1 mark] c⃗ is perpendicular to both, so c⃗ = λ(a⃗ × b⃗); a⃗ × b⃗ = (2 − 1)î − (1 + 2)ĵ + (−1 − 4)k̂ = î − 3ĵ − 5k̂.",
-      "[1 mark] c⃗ · (î + ĵ − k̂) = λ(1 − 3 + 5) = 3λ = 12, so λ = 4.",
-      "[1 mark] c⃗ = 4î − 12ĵ − 20k̂."
+      "[1 mark] \\(\\vec{c}\\) is perpendicular to both, so \\(\\vec{c} = \\lambda (\\vec{a} \\times \\vec{b})\\); \\(\\vec{a} \\times \\vec{b} = (2 - 1)\\hat{\\imath} - (1 + 2)\\hat{\\jmath} + (-1 - 4)\\hat{k} = \\hat{\\imath} - 3\\hat{\\jmath} - 5\\hat{k}\\).",
+      "[1 mark] \\(\\vec{c} \\cdot (\\hat{\\imath} + \\hat{\\jmath} - \\hat{k})\\) = λ(1 − 3 + 5) = 3λ = 12, so λ = 4.",
+      "[1 mark] \\(\\vec{c} = 4\\hat{\\imath} - 12\\hat{\\jmath} - 20\\hat{k}\\)."
     ],
-    "finalAnswer": "4î − 12ĵ − 20k̂",
+    "finalAnswer": "4\\(\\hat{\\imath} - 12\\hat{\\jmath} - 20\\hat{k}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-10-4-2",
@@ -494,8 +494,8 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "questionText": "Show that the points A(1, 3, −2), B(3, 7, −4) and C(6, 13, −7) are collinear, and find the ratio in which B divides AC.",
     "answer": "Collinear; AB : BC = 2 : 3",
     "solutionSteps": [
-      "[1 mark] AB⃗ = 2î + 4ĵ − 2k̂ and AC⃗ = 5î + 10ĵ − 5k̂.",
-      "[1 mark] AC⃗ = (5/2) AB⃗, so AB⃗ ∥ AC⃗ and they share the point A: A, B, C are collinear.",
+      "[1 mark] \\(\\overrightarrow{AB} = 2\\hat{\\imath} + 4\\hat{\\jmath} - 2\\hat{k}\\) and \\(\\overrightarrow{AC} = 5\\hat{\\imath} + 10\\hat{\\jmath} - 5\\hat{k}\\).",
+      "[1 mark] \\(\\overrightarrow{AC} = (5/2) \\overrightarrow{AB}\\), so \\(\\overrightarrow{AB}\\) ∥ \\(\\overrightarrow{AC}\\) and they share the point A: A, B, C are collinear.",
       "[1 mark] AB = (2/5)AC, so BC = (3/5)AC and B lies between A and C: AB : BC = 2 : 3 (B divides AC internally in the ratio 2 : 3)."
     ],
     "finalAnswer": "Collinear; AB : BC = 2 : 3",
@@ -519,9 +519,9 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "questionText": "Using vectors, prove that the angle in a semicircle is a right angle.",
     "answer": "∠APB = 90°",
     "solutionSteps": [
-      "[1 mark] Take the centre O as origin, radius r, diameter AB with OA⃗ = a⃗ and OB⃗ = −a⃗, and let P be any point of the circle with OP⃗ = p⃗, so |a⃗| = |p⃗| = r.",
-      "[1 mark] PA⃗ = a⃗ − p⃗ and PB⃗ = −a⃗ − p⃗.",
-      "[1 mark] PA⃗ · PB⃗ = −|a⃗|² + |p⃗|² = −r² + r² = 0, so PA ⟂ PB and ∠APB = 90°."
+      "[1 mark] Take the centre O as origin, radius r, diameter AB with \\(\\overrightarrow{OA} = \\vec{a}\\) and \\(\\overrightarrow{OB} = -\\vec{a}\\), and let P be any point of the circle with \\(\\overrightarrow{OP} = \\vec{p}\\), so \\(|\\vec{a}| = |\\vec{p}|\\) = r.",
+      "[1 mark] \\(\\overrightarrow{PA} = \\vec{a} - \\vec{p}\\) and \\(\\overrightarrow{PB} = -\\vec{a} - \\vec{p}\\).",
+      "[1 mark] \\(\\overrightarrow{PA} \\cdot \\overrightarrow{PB} = -|\\vec{a}|^{2} + |\\vec{p}|^{2}\\) = −r² + r² = 0, so PA ⟂ PB and ∠APB = 90°."
     ],
     "finalAnswer": "∠APB = 90°",
     "isCompetencyBased": false,
@@ -541,14 +541,14 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Find the vector c⃗ such that a⃗ × c⃗ = b⃗ and a⃗ · c⃗ = 3, where a⃗ = î + ĵ + k̂ and b⃗ = ĵ − k̂.",
-    "answer": "(5/3)î + (2/3)ĵ + (2/3)k̂",
+    "questionText": "Find the vector \\(\\vec{c}\\) such that \\(\\vec{a} \\times \\vec{c} = \\vec{b}\\) and \\(\\vec{a} \\cdot \\vec{c}\\) = 3, where \\(\\vec{a} = \\hat{\\imath} + \\hat{\\jmath} + \\hat{k}\\) and \\(\\vec{b} = \\hat{\\jmath} - \\hat{k}\\).",
+    "answer": "(5/3)\\(\\hat{\\imath} + (2/3)\\hat{\\jmath} + (2/3)\\hat{k}\\)",
     "solutionSteps": [
-      "[1 mark] Let c⃗ = xî + yĵ + zk̂. Then a⃗ · c⃗ = x + y + z = 3.",
-      "[1 mark] a⃗ × c⃗ = (z − y)î + (x − z)ĵ + (y − x)k̂ = ĵ − k̂, so z = y, x = z + 1 and y − x = −1.",
-      "[1 mark] Substituting, x = y + 1, z = y: 3y + 1 = 3, y = 2/3. So c⃗ = (5/3)î + (2/3)ĵ + (2/3)k̂."
+      "[1 mark] Let \\(\\vec{c} = x\\hat{\\imath} + y\\hat{\\jmath}\\) + z\\(\\hat{k}\\). Then \\(\\vec{a} \\cdot \\vec{c}\\) = x + y + z = 3.",
+      "[1 mark] \\(\\vec{a} \\times \\vec{c} = (z - y)\\hat{\\imath} + (x - z)\\hat{\\jmath} + (y - x)\\hat{k} = \\hat{\\jmath} - \\hat{k}\\), so z = y, x = z + 1 and y − x = −1.",
+      "[1 mark] Substituting, x = y + 1, z = y: 3y + 1 = 3, y = 2/3. So \\(\\vec{c} = (5/3)\\hat{\\imath} + (2/3)\\hat{\\jmath} + (2/3)\\hat{k}\\)."
     ],
-    "finalAnswer": "(5/3)î + (2/3)ĵ + (2/3)k̂",
+    "finalAnswer": "(5/3)\\(\\hat{\\imath} + (2/3)\\hat{\\jmath} + (2/3)\\hat{k}\\)",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-NCERT-10-4-6",
@@ -569,11 +569,11 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "questionText": "The vertices of a triangle are A(0, 1, 2), B(1, 3, 4) and C(2, 2, 0). Find (i) the area of the triangle, (ii) the length of the altitude from A to BC, and (iii) the angle at B.",
     "answer": "(i) 9/2 sq. units (ii) 3√2/2 units (iii) 45°",
     "solutionSteps": [
-      "[1 mark] AB⃗ = î + 2ĵ + 2k̂, AC⃗ = 2î + ĵ − 2k̂, BC⃗ = î − ĵ − 4k̂, so |BC⃗| = √18 = 3√2.",
-      "[1 mark] AB⃗ × AC⃗ = −6î + 6ĵ − 3k̂, of magnitude 9.",
+      "[1 mark] \\(\\overrightarrow{AB} = \\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}, \\overrightarrow{AC} = 2\\hat{\\imath} + \\hat{\\jmath} - 2\\hat{k}, \\overrightarrow{BC} = \\hat{\\imath} - \\hat{\\jmath} - 4\\hat{k}\\), so |\\(\\overrightarrow{BC}\\)| = √18 = 3√2.",
+      "[1 mark] \\(\\overrightarrow{AB} \\times \\overrightarrow{AC} = -6\\hat{\\imath} + 6\\hat{\\jmath} - 3\\hat{k}\\), of magnitude 9.",
       "[1 mark] (i) Area = (1/2)(9) = 9/2 square units.",
       "[1 mark] (ii) Altitude from A = 2 × area / |BC| = 9/(3√2) = 3√2/2 units.",
-      "[1 mark] (iii) BA⃗ · BC⃗ = (−1)(1) + (−2)(−1) + (−2)(−4) = 9, |BA⃗| = 3, so cos B = 9/(3 · 3√2) = 1/√2 and B = 45°."
+      "[1 mark] (iii) \\(\\overrightarrow{BA} \\cdot \\overrightarrow{BC} = (-1)(1) + (-2)(-1) + (-2)(-4) = 9, |\\overrightarrow{BA}|\\) = 3, so cos B = 9/(3 · 3√2) = 1/√2 and B = 45°."
     ],
     "finalAnswer": "(i) 9/2 sq. units (ii) 3√2/2 units (iii) 45°",
     "isCompetencyBased": false,
@@ -596,11 +596,11 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "questionText": "In a parallelogram ABCD, A = (1, −1, 2), B = (3, 1, 3) and D = (1, 2, 6). Find (i) the coordinates of C, (ii) the area of the parallelogram, (iii) the distance of D from the line AB, and (iv) cos∠DAB.",
     "answer": "(i) C(3, 4, 7) (ii) 5√5 sq. units (iii) 5√5/3 (iv) 2/3",
     "solutionSteps": [
-      "[1 mark] AB⃗ = 2î + 2ĵ + k̂ (|AB⃗| = 3) and AD⃗ = 3ĵ + 4k̂ (|AD⃗| = 5).",
-      "[1 mark] (i) AC⃗ = AB⃗ + AD⃗, so C = B + AD⃗ = (3, 4, 7).",
-      "[1 mark] (ii) AB⃗ × AD⃗ = 5î − 8ĵ + 6k̂, so the area = √(25 + 64 + 36) = 5√5 square units.",
-      "[1 mark] (iii) Distance of D from AB = area/|AB⃗| = 5√5/3.",
-      "[1 mark] (iv) AB⃗ · AD⃗ = 6 + 4 = 10, so cos∠DAB = 10/(3 × 5) = 2/3 (check: sin = √5/3 and 15 × √5/3 = 5√5)."
+      "[1 mark] \\(\\overrightarrow{AB}\\) = 2\\(\\hat{\\imath}\\) + 2\\(\\hat{\\jmath}\\) + \\(\\hat{k}\\) (|\\(\\overrightarrow{AB}\\)| = 3) and \\(\\overrightarrow{AD}\\) = 3\\(\\hat{\\jmath}\\) + 4\\(\\hat{k}\\) (|\\(\\overrightarrow{AD}\\)| = 5).",
+      "[1 mark] (i) \\(\\overrightarrow{AC} = \\overrightarrow{AB} + \\overrightarrow{AD}\\), so C = B + \\(\\overrightarrow{AD}\\) = (3, 4, 7).",
+      "[1 mark] (ii) \\(\\overrightarrow{AB} \\times \\overrightarrow{AD} = 5\\hat{\\imath} - 8\\hat{\\jmath} + 6\\hat{k}\\), so the area = √(25 + 64 + 36) = 5√5 square units.",
+      "[1 mark] (iii) Distance of D from AB = area/|\\(\\overrightarrow{AB}\\)| = 5√5/3.",
+      "[1 mark] (iv) \\(\\overrightarrow{AB} \\cdot \\overrightarrow{AD}\\) = 6 + 4 = 10, so cos∠DAB = 10/(3 × 5) = 2/3 (check: sin = √5/3 and 15 × √5/3 = 5√5)."
     ],
     "finalAnswer": "(i) C(3, 4, 7) (ii) 5√5 sq. units (iii) 5√5/3 (iv) 2/3",
     "isCompetencyBased": false,
@@ -620,16 +620,16 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Prove that the area of a quadrilateral ABCD is (1/2)|AC⃗ × BD⃗|. Hence find the area of the quadrilateral with vertices A(0, 0, 0), B(6, 0, 0), C(8, 5, 0) and D(2, 7, 0).",
-    "answer": "Area = (1/2)|AC⃗ × BD⃗|; 38 square units",
+    "questionText": "Prove that the area of a quadrilateral ABCD is (1/2)\\(|\\overrightarrow{AC} \\times \\overrightarrow{BD}|\\). Hence find the area of the quadrilateral with vertices A(0, 0, 0), B(6, 0, 0), C(8, 5, 0) and D(2, 7, 0).",
+    "answer": "Area = (1/2)\\(|\\overrightarrow{AC} \\times \\overrightarrow{BD}|\\); 38 square units",
     "solutionSteps": [
-      "[1 mark] Take A as origin with AB⃗ = b⃗, AC⃗ = c⃗, AD⃗ = d⃗. Area = area of △ABC + area of △ACD = (1/2)|b⃗ × c⃗| + (1/2)|c⃗ × d⃗|.",
-      "[1 mark] For the quadrilateral taken in order, b⃗ × c⃗ and c⃗ × d⃗ point the same way, so area = (1/2)|b⃗ × c⃗ + c⃗ × d⃗|.",
-      "[1 mark] AC⃗ × BD⃗ = c⃗ × (d⃗ − b⃗) = c⃗ × d⃗ − c⃗ × b⃗ = c⃗ × d⃗ + b⃗ × c⃗, so area = (1/2)|AC⃗ × BD⃗|.",
-      "[1 mark] AC⃗ = 8î + 5ĵ and BD⃗ = −4î + 7ĵ, so AC⃗ × BD⃗ = (56 + 20)k̂ = 76k̂.",
+      "[1 mark] Take A as origin with \\(\\overrightarrow{AB} = \\vec{b}, \\overrightarrow{AC} = \\vec{c}, \\overrightarrow{AD} = \\vec{d}\\). Area = area of △ABC + area of △ACD = (1/2)\\(|\\vec{b} \\times \\vec{c}| + (1/2)|\\vec{c} \\times \\vec{d}|\\).",
+      "[1 mark] For the quadrilateral taken in order, \\(\\vec{b} \\times \\vec{c}\\) and \\(\\vec{c} \\times \\vec{d}\\) point the same way, so area = (1/2)\\(|\\vec{b} \\times \\vec{c} + \\vec{c} \\times \\vec{d}|\\).",
+      "[1 mark] \\(\\overrightarrow{AC} \\times \\overrightarrow{BD} = \\vec{c} \\times (\\vec{d} - \\vec{b}) = \\vec{c} \\times \\vec{d} - \\vec{c} \\times \\vec{b} = \\vec{c} \\times \\vec{d} + \\vec{b} \\times \\vec{c}\\), so area = (1/2)\\(|\\overrightarrow{AC} \\times \\overrightarrow{BD}|\\).",
+      "[1 mark] \\(\\overrightarrow{AC} = 8\\hat{\\imath} + 5\\hat{\\jmath}\\) and \\(\\overrightarrow{BD} = -4\\hat{\\imath} + 7\\hat{\\jmath}\\), so \\(\\overrightarrow{AC} \\times \\overrightarrow{BD} = (56 + 20)\\hat{k} = 76\\hat{k}\\).",
       "[1 mark] Area = (1/2)(76) = 38 square units."
     ],
-    "finalAnswer": "Area = (1/2)|AC⃗ × BD⃗|; 38 square units",
+    "finalAnswer": "Area = (1/2)\\(|\\overrightarrow{AC} \\times \\overrightarrow{BD}|\\); 38 square units",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2025-23",
@@ -647,14 +647,14 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "The vectors a⃗, b⃗, c⃗ are unit vectors with a⃗ + b⃗ + c⃗ = 0⃗. Find a⃗ · b⃗ + b⃗ · c⃗ + c⃗ · a⃗, the angle between each pair, and the value of |a⃗ − b⃗|² + |b⃗ − c⃗|² + |c⃗ − a⃗|².",
+    "questionText": "The vectors \\(\\vec{a}, \\vec{b}, \\vec{c}\\) are unit vectors with \\(\\vec{a} + \\vec{b} + \\vec{c} = \\vec{0}\\). Find \\(\\vec{a} \\cdot \\vec{b} + \\vec{b} \\cdot \\vec{c} + \\vec{c} \\cdot \\vec{a}\\), the angle between each pair, and the value of \\(|\\vec{a} - \\vec{b}|^{2} + |\\vec{b} - \\vec{c}|^{2} + |\\vec{c} - \\vec{a}|^{2}\\).",
     "answer": "Sum = −3/2; each angle 120°; total = 9",
     "solutionSteps": [
-      "[1 mark] |a⃗ + b⃗ + c⃗|² = 0 gives 3 + 2(a⃗ · b⃗ + b⃗ · c⃗ + c⃗ · a⃗) = 0, so the sum is −3/2.",
-      "[1 mark] c⃗ = −(a⃗ + b⃗), so 1 = |c⃗|² = 2 + 2a⃗ · b⃗ and a⃗ · b⃗ = −1/2.",
-      "[1 mark] In the same way b⃗ · c⃗ = c⃗ · a⃗ = −1/2 (this agrees with the sum −3/2).",
+      "[1 mark] \\(|\\vec{a} + \\vec{b} + \\vec{c}|^{2}\\) = 0 gives 3 + 2\\((\\vec{a} \\cdot \\vec{b} + \\vec{b} \\cdot \\vec{c} + \\vec{c} \\cdot \\vec{a})\\) = 0, so the sum is −3/2.",
+      "[1 mark] \\(\\vec{c} = -(\\vec{a} + \\vec{b})\\), so 1 = \\(|\\vec{c}|^{2} = 2 + 2\\vec{a} \\cdot \\vec{b}\\) and \\(\\vec{a} \\cdot \\vec{b}\\) = −1/2.",
+      "[1 mark] In the same way \\(\\vec{b} \\cdot \\vec{c} = \\vec{c} \\cdot \\vec{a}\\) = −1/2 (this agrees with the sum −3/2).",
       "[1 mark] cos θ = −1/2 for each pair, so every angle is 120°.",
-      "[1 mark] |a⃗ − b⃗|² = 2 − 2(−1/2) = 3, and the same for the other two, so the total is 9."
+      "[1 mark] \\(|\\vec{a} - \\vec{b}|^{2}\\) = 2 − 2(−1/2) = 3, and the same for the other two, so the total is 9."
     ],
     "finalAnswer": "Sum = −3/2; each angle 120°; total = 9",
     "isCompetencyBased": false,
@@ -677,11 +677,11 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "questionText": "Using vectors, prove that the medians of a triangle are concurrent at a point that divides each median in the ratio 2 : 1. Hence find the distance from A to the point of concurrency of the medians of the triangle with A(2, −1, 3), B(4, 3, −5) and C(6, 1, 5).",
     "answer": "G(4, 1, 1); AG = 2√3",
     "solutionSteps": [
-      "[1 mark] Let the position vectors of A, B, C be a⃗, b⃗, c⃗. The midpoint of BC is D = (b⃗ + c⃗)/2.",
-      "[1 mark] The point dividing AD internally in the ratio 2 : 1 is (a⃗ + 2D)/3 = (a⃗ + b⃗ + c⃗)/3.",
-      "[1 mark] The expression is symmetric in a⃗, b⃗, c⃗, so the points dividing the medians from B and C in 2 : 1 are the same point G = (a⃗ + b⃗ + c⃗)/3: the medians are concurrent and G divides each in the ratio 2 : 1.",
+      "[1 mark] Let the position vectors of A, B, C be \\(\\vec{a}, \\vec{b}, \\vec{c}\\). The midpoint of BC is D = \\((\\vec{b} + \\vec{c})\\)/2.",
+      "[1 mark] The point dividing AD internally in the ratio 2 : 1 is \\((\\vec{a} + 2D)/3 = (\\vec{a} + \\vec{b} + \\vec{c})\\)/3.",
+      "[1 mark] The expression is symmetric in \\(\\vec{a}, \\vec{b}, \\vec{c}\\), so the points dividing the medians from B and C in 2 : 1 are the same point G = \\((\\vec{a} + \\vec{b} + \\vec{c})\\)/3: the medians are concurrent and G divides each in the ratio 2 : 1.",
       "[1 mark] G = ((2 + 4 + 6)/3, (−1 + 3 + 1)/3, (3 − 5 + 5)/3) = (4, 1, 1).",
-      "[1 mark] AG⃗ = 2î + 2ĵ − 2k̂, so AG = √12 = 2√3 units."
+      "[1 mark] \\(\\overrightarrow{AG} = 2\\hat{\\imath} + 2\\hat{\\jmath} - 2\\hat{k}\\), so AG = √12 = 2√3 units."
     ],
     "finalAnswer": "G(4, 1, 1); AG = 2√3",
     "isCompetencyBased": false,
@@ -701,16 +701,16 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Evaluating",
-    "questionText": "For non-zero vectors a⃗ and b⃗, prove that (|a⃗|b⃗ + |b⃗|a⃗) is perpendicular to (|a⃗|b⃗ − |b⃗|a⃗). Verify the result for a⃗ = î + 2ĵ + 2k̂ and b⃗ = 5k̂, and explain why |a⃗|b⃗ + |b⃗|a⃗ points along the bisector of the angle between a⃗ and b⃗.",
-    "answer": "Dot product = 0; verified (5î + 10ĵ + 25k̂) · (−5î − 10ĵ + 5k̂) = 0",
+    "questionText": "For non-zero vectors \\(\\vec{a}\\) and \\(\\vec{b}\\), prove that (|\\(\\vec{a}\\)|\\(\\vec{b}\\) + |\\(\\vec{b}\\)|\\(\\vec{a}\\)) is perpendicular to (|\\(\\vec{a}\\)|\\(\\vec{b}\\) − |\\(\\vec{b}\\)|\\(\\vec{a}\\)). Verify the result for \\(\\vec{a} = \\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}\\) and \\(\\vec{b} = 5\\hat{k}\\), and explain why \\(|\\vec{a}|\\vec{b} + |\\vec{b}|\\vec{a}\\) points along the bisector of the angle between \\(\\vec{a}\\) and \\(\\vec{b}\\).",
+    "answer": "Dot product = 0; verified (5\\(\\hat{\\imath}\\) + 10\\(\\hat{\\jmath}\\) + 25\\(\\hat{k}\\)) · (−5\\(\\hat{\\imath}\\) − 10\\(\\hat{\\jmath}\\) + 5\\(\\hat{k}\\)) = 0",
     "solutionSteps": [
-      "[1 mark] (|a⃗|b⃗ + |b⃗|a⃗) · (|a⃗|b⃗ − |b⃗|a⃗) = |a⃗|²|b⃗|² − |a⃗||b⃗|(b⃗ · a⃗) + |a⃗||b⃗|(a⃗ · b⃗) − |b⃗|²|a⃗|².",
+      "[1 mark] (|\\(\\vec{a}\\)|\\(\\vec{b}\\) + |\\(\\vec{b}\\)|\\(\\vec{a}\\)) · (|\\(\\vec{a}\\)|\\(\\vec{b}\\) − |\\(\\vec{b}\\)|\\(\\vec{a}\\)) = |\\(\\vec{a}\\)|²|\\(\\vec{b}\\)|² − |\\(\\vec{a}\\)||\\(\\vec{b}\\)|(\\(\\vec{b}\\) · \\(\\vec{a}\\)) + |\\(\\vec{a}\\)||\\(\\vec{b}\\)|(\\(\\vec{a}\\) · \\(\\vec{b}\\)) − |\\(\\vec{b}\\)|²|\\(\\vec{a}\\)|².",
       "[1 mark] The middle terms cancel and the outer terms are equal, so the product is 0: the two vectors are perpendicular.",
-      "[1 mark] Here |a⃗| = 3 and |b⃗| = 5, so |a⃗|b⃗ + |b⃗|a⃗ = 3(5k̂) + 5(î + 2ĵ + 2k̂) = 5î + 10ĵ + 25k̂.",
-      "[1 mark] |a⃗|b⃗ − |b⃗|a⃗ = 15k̂ − 5î − 10ĵ − 10k̂ = −5î − 10ĵ + 5k̂, and the dot product is −25 − 100 + 125 = 0.",
-      "[1 mark] |a⃗|b⃗ + |b⃗|a⃗ = |a⃗||b⃗|(â + b̂), the sum of two unit vectors, which is the diagonal of a rhombus and so bisects the angle between a⃗ and b⃗."
+      "[1 mark] Here |\\(\\vec{a}\\)| = 3 and |\\(\\vec{b}\\)| = 5, so \\(|\\vec{a}|\\vec{b} + |\\vec{b}|\\vec{a} = 3(5\\hat{k}) + 5(\\hat{\\imath} + 2\\hat{\\jmath} + 2\\hat{k}) = 5\\hat{\\imath} + 10\\hat{\\jmath} + 25\\hat{k}\\).",
+      "[1 mark] \\(|\\vec{a}|\\vec{b} - |\\vec{b}|\\vec{a} = 15\\hat{k} - 5\\hat{\\imath} - 10\\hat{\\jmath} - 10\\hat{k} = -5\\hat{\\imath} - 10\\hat{\\jmath} + 5\\hat{k}\\), and the dot product is −25 − 100 + 125 = 0.",
+      "[1 mark] \\(|\\vec{a}|\\vec{b} + |\\vec{b}|\\vec{a} = |\\vec{a}||\\vec{b}|(\\hat{a} + \\hat{b})\\), the sum of two unit vectors, which is the diagonal of a rhombus and so bisects the angle between \\(\\vec{a}\\) and \\(\\vec{b}\\)."
     ],
-    "finalAnswer": "Dot product = 0; verified (5î + 10ĵ + 25k̂) · (−5î − 10ĵ + 5k̂) = 0",
+    "finalAnswer": "Dot product = 0; verified (5\\(\\hat{\\imath}\\) + 10\\(\\hat{\\jmath}\\) + 25\\(\\hat{k}\\)) · (−5\\(\\hat{\\imath}\\) − 10\\(\\hat{\\jmath}\\) + 5\\(\\hat{k}\\)) = 0",
     "isCompetencyBased": false,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-PYQ-2020-65-5-1-6",
@@ -728,15 +728,15 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "A delivery drone starts from its base B(1, 2, 0) in a Bengaluru tech park (coordinates in hundreds of metres, z = height). It flies in a straight line to a pick-up point P(3, 5, 6). A second drone flies in a straight line from B to a landing pad Q(4, −4, 2).\n(i) Find BP⃗ and the distance the first drone flies. [1 mark]\n(ii) Find the coordinates of the point M where the first drone is when it has covered 3/5 of its journey to P. [1 mark]\n(iii) Show that the two flight paths BP and BQ are perpendicular and find the area of triangle BPQ. [2 marks]",
-    "answer": "(i) BP⃗ = 2î + 3ĵ + 6k̂, 7 units (ii) M(11/5, 19/5, 18/5) (iii) perpendicular; area 49/2 square units",
+    "questionText": "A delivery drone starts from its base B(1, 2, 0) in a Bengaluru tech park (coordinates in hundreds of metres, z = height). It flies in a straight line to a pick-up point P(3, 5, 6). A second drone flies in a straight line from B to a landing pad Q(4, −4, 2).\n(i) Find \\(\\overrightarrow{BP}\\) and the distance the first drone flies. [1 mark]\n(ii) Find the coordinates of the point M where the first drone is when it has covered 3/5 of its journey to P. [1 mark]\n(iii) Show that the two flight paths BP and BQ are perpendicular and find the area of triangle BPQ. [2 marks]",
+    "answer": "(i) \\(\\overrightarrow{BP} = 2\\hat{\\imath} + 3\\hat{\\jmath} + 6\\hat{k}\\), 7 units (ii) M(11/5, 19/5, 18/5) (iii) perpendicular; area 49/2 square units",
     "solutionSteps": [
-      "[1 mark] (i) BP⃗ = 2î + 3ĵ + 6k̂, so BP = √(4 + 9 + 36) = 7 (700 m).",
-      "[1 mark] (ii) M = B + (3/5)BP⃗ = (1 + 6/5, 2 + 9/5, 0 + 18/5) = (11/5, 19/5, 18/5).",
-      "[1 mark] (iii) BQ⃗ = 3î − 6ĵ + 2k̂ and BP⃗ · BQ⃗ = 6 − 18 + 12 = 0, so the paths are perpendicular.",
-      "[1 mark] |BQ⃗| = 7, so area of △BPQ = (1/2)(7)(7) = 49/2 square units (check: |BP⃗ × BQ⃗| = |42î + 14ĵ − 21k̂| = 49)."
+      "[1 mark] (i) \\(\\overrightarrow{BP} = 2\\hat{\\imath} + 3\\hat{\\jmath} + 6\\hat{k}\\), so BP = √(4 + 9 + 36) = 7 (700 m).",
+      "[1 mark] (ii) M = B + (3/5)\\(\\overrightarrow{BP}\\) = (1 + 6/5, 2 + 9/5, 0 + 18/5) = (11/5, 19/5, 18/5).",
+      "[1 mark] (iii) \\(\\overrightarrow{BQ} = 3\\hat{\\imath} - 6\\hat{\\jmath} + 2\\hat{k}\\) and \\(\\overrightarrow{BP} \\cdot \\overrightarrow{BQ}\\) = 6 − 18 + 12 = 0, so the paths are perpendicular.",
+      "[1 mark] |\\(\\overrightarrow{BQ}\\)| = 7, so area of △BPQ = (1/2)(7)(7) = 49/2 square units (check: \\(|\\overrightarrow{BP} \\times \\overrightarrow{BQ}| = |42\\hat{\\imath} + 14\\hat{\\jmath} - 21\\hat{k}|\\) = 49)."
     ],
-    "finalAnswer": "(i) BP⃗ = 2î + 3ĵ + 6k̂, 7 units (ii) M(11/5, 19/5, 18/5) (iii) perpendicular; area 49/2 square units",
+    "finalAnswer": "(i) \\(\\overrightarrow{BP} = 2\\hat{\\imath} + 3\\hat{\\jmath} + 6\\hat{k}\\), 7 units (ii) M(11/5, 19/5, 18/5) (iii) perpendicular; area 49/2 square units",
     "isCompetencyBased": true,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-CBSEPP-2023-24-36a",
@@ -754,15 +754,15 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "A boat crosses the Godavari near Rajahmundry. The river flows along the positive x-direction at 3 km/h and the river is 1.5 km wide, with the banks along the x-axis. The boat's velocity relative to the water is u⃗ = −4î + 3ĵ km/h.\n(i) Find the resultant velocity v⃗ of the boat relative to the ground and its speed. [1 mark]\n(ii) How long does the boat take to reach the other bank, and how far along the bank does it drift in that time (state the direction)? [1 mark]\n(iii) Find the cosine of the angle between u⃗ and v⃗. [2 marks]",
-    "answer": "(i) v⃗ = −î + 3ĵ, speed √10 km/h (ii) 0.5 h; 0.5 km upstream (iii) 13/(5√10) = 13√10/50",
+    "questionText": "A boat crosses the Godavari near Rajahmundry. The river flows along the positive x-direction at 3 km/h and the river is 1.5 km wide, with the banks along the x-axis. The boat's velocity relative to the water is \\(\\vec{u} = -4\\hat{\\imath} + 3\\hat{\\jmath}\\) km/h.\n(i) Find the resultant velocity \\(\\vec{v}\\) of the boat relative to the ground and its speed. [1 mark]\n(ii) How long does the boat take to reach the other bank, and how far along the bank does it drift in that time (state the direction)? [1 mark]\n(iii) Find the cosine of the angle between \\(\\vec{u}\\) and \\(\\vec{v}\\). [2 marks]",
+    "answer": "(i) \\(\\vec{v} = -\\hat{\\imath} + 3\\hat{\\jmath}\\), speed √10 km/h (ii) 0.5 h; 0.5 km upstream (iii) 13/(5√10) = 13√10/50",
     "solutionSteps": [
-      "[1 mark] (i) v⃗ = u⃗ + 3î = −î + 3ĵ km/h; speed = √(1 + 9) = √10 km/h.",
+      "[1 mark] (i) \\(\\vec{v} = \\vec{u} + 3\\hat{\\imath} = -\\hat{\\imath} + 3\\hat{\\jmath}\\) km/h; speed = √(1 + 9) = √10 km/h.",
       "[1 mark] (ii) The crossing is governed by the y-component 3 km/h: time = 1.5/3 = 0.5 h. Drift = (−1)(0.5) = −0.5 km, i.e. 0.5 km against the river flow (upstream).",
-      "[1 mark] (iii) u⃗ · v⃗ = (−4)(−1) + (3)(3) = 13.",
-      "[1 mark] |u⃗| = 5 and |v⃗| = √10, so cos φ = 13/(5√10) = 13√10/50."
+      "[1 mark] (iii) \\(\\vec{u} \\cdot \\vec{v}\\) = (−4)(−1) + (3)(3) = 13.",
+      "[1 mark] |\\(\\vec{u}\\)| = 5 and |\\(\\vec{v}\\)| = √10, so cos φ = 13/(5√10) = 13√10/50."
     ],
-    "finalAnswer": "(i) v⃗ = −î + 3ĵ, speed √10 km/h (ii) 0.5 h; 0.5 km upstream (iii) 13/(5√10) = 13√10/50",
+    "finalAnswer": "(i) \\(\\vec{v} = -\\hat{\\imath} + 3\\hat{\\jmath}\\), speed √10 km/h (ii) 0.5 h; 0.5 km upstream (iii) 13/(5√10) = 13√10/50",
     "isCompetencyBased": true,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-37a",
@@ -780,15 +780,15 @@ export const C12_MATHS_VECTORS_AUTHORED: CanonicalQuestion[] = [
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "A farmer in Haryana has a triangular plot ABC. On a survey map with 1 unit = 10 m, the corners are A(2, 1), B(10, 3) and C(5, 9).\n(i) Write AB⃗ and AC⃗ as vectors. [1 mark]\n(ii) Use the cross product to find the area of the plot in square metres. [1 mark]\n(iii) The farmer wants to run an irrigation channel from C straight to side AB, meeting it at right angles. Find its length in metres. [2 marks]",
-    "answer": "(i) AB⃗ = 8î + 2ĵ, AC⃗ = 3î + 8ĵ (ii) 2900 m² (iii) 290/√17 ≈ 70.3 m",
+    "questionText": "A farmer in Haryana has a triangular plot ABC. On a survey map with 1 unit = 10 m, the corners are A(2, 1), B(10, 3) and C(5, 9).\n(i) Write \\(\\overrightarrow{AB}\\) and \\(\\overrightarrow{AC}\\) as vectors. [1 mark]\n(ii) Use the cross product to find the area of the plot in square metres. [1 mark]\n(iii) The farmer wants to run an irrigation channel from C straight to side AB, meeting it at right angles. Find its length in metres. [2 marks]",
+    "answer": "(i) \\(\\overrightarrow{AB} = 8\\hat{\\imath} + 2\\hat{\\jmath}, \\overrightarrow{AC} = 3\\hat{\\imath} + 8\\hat{\\jmath}\\) (ii) 2900 m² (iii) 290/√17 ≈ 70.3 m",
     "solutionSteps": [
-      "[1 mark] (i) AB⃗ = 8î + 2ĵ and AC⃗ = 3î + 8ĵ.",
-      "[1 mark] (ii) AB⃗ × AC⃗ = (64 − 6)k̂ = 58k̂, so the area = (1/2)(58) = 29 square map units = 29 × 100 = 2900 m².",
-      "[1 mark] (iii) The shortest, perpendicular channel is the altitude from C, equal to 2 × area/|AB⃗|.",
-      "[1 mark] |AB⃗| = √68 = 2√17, so altitude = 58/(2√17) = 29/√17 map units = 290/√17 ≈ 70.3 m."
+      "[1 mark] (i) \\(\\overrightarrow{AB} = 8\\hat{\\imath} + 2\\hat{\\jmath}\\) and \\(\\overrightarrow{AC} = 3\\hat{\\imath} + 8\\hat{\\jmath}\\).",
+      "[1 mark] (ii) \\(\\overrightarrow{AB} \\times \\overrightarrow{AC} = (64 - 6)\\hat{k} = 58\\hat{k}\\), so the area = (1/2)(58) = 29 square map units = 29 × 100 = 2900 m².",
+      "[1 mark] (iii) The shortest, perpendicular channel is the altitude from C, equal to 2 × area/|\\(\\overrightarrow{AB}\\)|.",
+      "[1 mark] |\\(\\overrightarrow{AB}\\)| = √68 = 2√17, so altitude = 58/(2√17) = 29/√17 map units = 290/√17 ≈ 70.3 m."
     ],
-    "finalAnswer": "(i) AB⃗ = 8î + 2ĵ, AC⃗ = 3î + 8ĵ (ii) 2900 m² (iii) 290/√17 ≈ 70.3 m",
+    "finalAnswer": "(i) \\(\\overrightarrow{AB} = 8\\hat{\\imath} + 2\\hat{\\jmath}, \\overrightarrow{AC} = 3\\hat{\\imath} + 8\\hat{\\jmath}\\) (ii) 2900 m² (iii) 290/√17 ≈ 70.3 m",
     "isCompetencyBased": true,
     "questionProvenance": "authored",
     "shapedFrom": "C12M-SQP-2023-24-37a",

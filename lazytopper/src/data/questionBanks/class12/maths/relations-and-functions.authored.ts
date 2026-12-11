@@ -77,7 +77,7 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "bloomSkill": "Analysing",
     "questionText": "Which one of the following is a bijection from R to R?",
     "options": [
-      "f(x) = eˣ",
+      "f(x) = \\(e^{x}\\)",
       "f(x) = x³ − x",
       "f(x) = x|x|",
       "f(x) = x² + x"
@@ -85,7 +85,7 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "answer": "f(x) = x|x|",
     "finalAnswer": "(c) f(x) = x|x|",
     "solutionSteps": [
-      "[1 mark] f(x) = x|x| equals x² for x ≥ 0 and −x² for x < 0, so it is strictly increasing and takes every real value: one-one and onto. x³ − x has f(0) = f(1), x² + x has f(0) = f(−1), and eˣ never takes a value ≤ 0. Correct option: (c)."
+      "[1 mark] f(x) = x|x| equals x² for x ≥ 0 and −x² for x < 0, so it is strictly increasing and takes every real value: one-one and onto. x³ − x has f(0) = f(1), x² + x has f(0) = f(−1), and \\(e^{x}\\) never takes a value ≤ 0. Correct option: (c)."
     ],
     "isCompetencyBased": false,
     "questionProvenance": "authored",
@@ -518,12 +518,12 @@ export const C12_MATHS_AUTHORED_RELATIONS_AND_FUNCTIONS: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Prove that f : N × N → N defined by f(m, n) = 2^(m−1)(2n − 1) is one-one and onto.",
+    "questionText": "Prove that f : N × N → N defined by f(m, n) = \\(2^{m-1}\\)(2n − 1) is one-one and onto.",
     "answer": "f is one-one and onto",
     "solutionSteps": [
-      "[1 mark] One-one: if 2^(m−1)(2n − 1) = 2^(p−1)(2q − 1), then, since 2n − 1 and 2q − 1 are odd, comparing the exact power of 2 on each side gives m − 1 = p − 1, i.e. m = p.",
+      "[1 mark] One-one: if \\(2^{m-1}\\)(2n − 1) = \\(2^{p-1}\\)(2q − 1), then, since 2n − 1 and 2q − 1 are odd, comparing the exact power of 2 on each side gives m − 1 = p − 1, i.e. m = p.",
       "[1 mark] Cancelling the common power of 2 gives 2n − 1 = 2q − 1, so n = q. Hence (m, n) = (p, q).",
-      "[1 mark] Onto: any k ∈ N can be written k = 2^s·t with s ≥ 0 and t odd. Take m = s + 1 and n = (t + 1)/2 ∈ N; then f(m, n) = k."
+      "[1 mark] Onto: any k ∈ N can be written k = \\(2^{s}\\)·t with s ≥ 0 and t odd. Take m = s + 1 and n = (t + 1)/2 ∈ N; then f(m, n) = k."
     ],
     "finalAnswer": "f is one-one and onto",
     "isCompetencyBased": false,

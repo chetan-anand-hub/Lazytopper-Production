@@ -20,16 +20,16 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "∫ dx/(x(x⁵ + 1)) for x > 0 equals",
     "options": [
-      "(1/5) ln|x⁵/(x⁵ + 1)| + C",
-      "(1/5) ln|(x⁵ + 1)/x⁵| + C",
-      "ln|x⁵/(x⁵ + 1)| + C",
-      "(1/5) ln|x⁵(x⁵ + 1)| + C"
+      "(1/5) log|x⁵/(x⁵ + 1)| + C",
+      "(1/5) log|(x⁵ + 1)/x⁵| + C",
+      "log|x⁵/(x⁵ + 1)| + C",
+      "(1/5) log|x⁵(x⁵ + 1)| + C"
     ],
-    "answer": "(1/5) ln|x⁵/(x⁵ + 1)| + C",
+    "answer": "(1/5) log|x⁵/(x⁵ + 1)| + C",
     "solutionSteps": [
-      "[1 mark] Multiply numerator and denominator by x⁴: ∫ x⁴ dx/(x⁵(x⁵ + 1)). Put u = x⁵, du = 5x⁴ dx: (1/5)∫ du/(u(u + 1)) = (1/5)∫ [1/u − 1/(u + 1)] du = (1/5) ln|u/(u + 1)| + C. Correct option: (A)."
+      "[1 mark] Multiply numerator and denominator by x⁴: ∫ x⁴ dx/(x⁵(x⁵ + 1)). Put u = x⁵, du = 5x⁴ dx: (1/5)∫ du/(u(u + 1)) = (1/5)∫ [1/u − 1/(u + 1)] du = (1/5) log|u/(u + 1)| + C. Correct option: (A)."
     ],
-    "finalAnswer": "(A) (1/5) ln|x⁵/(x⁵ + 1)| + C",
+    "finalAnswer": "(A) (1/5) log|x⁵/(x⁵ + 1)| + C",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -47,7 +47,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "∫ from π/6 to π/3 of dx/(1 + √(cot x)) equals",
+    "questionText": "\\(\\int_{\\pi /6}^{\\pi /3} \\frac{dx}{1 + \\sqrt{\\cot x}}\\) equals",
     "options": [
       "π/6",
       "π/12",
@@ -76,18 +76,18 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "∫ eˣ(x² + 1)/(x + 1)² dx equals",
+    "questionText": "∫ \\(e^{x}\\)(x² + 1)/(x + 1)² dx equals",
     "options": [
-      "eˣ(x + 1)/(x − 1) + C",
-      "eˣ/(x + 1)² + C",
-      "eˣ(x − 1)/(x + 1) + C",
-      "eˣ x/(x + 1) + C"
+      "\\(e^{x}\\)(x + 1)/(x − 1) + C",
+      "\\(e^{x}\\)/(x + 1)² + C",
+      "\\(e^{x}\\)(x − 1)/(x + 1) + C",
+      "\\(e^{x}\\) x/(x + 1) + C"
     ],
-    "answer": "eˣ(x − 1)/(x + 1) + C",
+    "answer": "\\(e^{x}\\)(x − 1)/(x + 1) + C",
     "solutionSteps": [
-      "[1 mark] Write (x² + 1)/(x + 1)² = (x − 1)/(x + 1) + 2/(x + 1)². With f(x) = (x − 1)/(x + 1), f′(x) = 2/(x + 1)², so the integrand is eˣ[f(x) + f′(x)] and the integral is eˣ f(x) + C = eˣ(x − 1)/(x + 1) + C. Correct option: (C)."
+      "[1 mark] Write (x² + 1)/(x + 1)² = (x − 1)/(x + 1) + 2/(x + 1)². With f(x) = (x − 1)/(x + 1), f′(x) = 2/(x + 1)², so the integrand is \\(e^{x}\\)[f(x) + f′(x)] and the integral is \\(e^{x}\\) f(x) + C = \\(e^{x}\\)(x − 1)/(x + 1) + C. Correct option: (C)."
     ],
-    "finalAnswer": "(C) eˣ(x − 1)/(x + 1) + C",
+    "finalAnswer": "(C) \\(e^{x}\\)(x − 1)/(x + 1) + C",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -105,7 +105,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The value of ∫ from −2 to 2 of (x|x| + |x|) dx is",
+    "questionText": "The value of \\(\\int_{-2}^{2} (x|x| + |x|)\\,dx\\) is",
     "options": [
       "0",
       "8",
@@ -114,7 +114,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "4",
     "solutionSteps": [
-      "[1 mark] x|x| is an odd function, so its integral over [−2, 2] is 0. |x| is even: ∫_{−2}^{2} |x| dx = 2∫_{0}^{2} x dx = 2 · 2 = 4. Total 4. Correct option: (C)."
+      "[1 mark] x|x| is an odd function, so its integral over [−2, 2] is 0. |x| is even: \\(\\int_{-2}^{2} |x|\\,dx\\) = 2\\(\\int_{0}^{2} x\\,dx\\) = 2 · 2 = 4. Total 4. Correct option: (C)."
     ],
     "finalAnswer": "(C) 4",
     "isCompetencyBased": false,
@@ -136,16 +136,16 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "bloomSkill": "Applying",
     "questionText": "∫ dx/(sin x cos³x) on (0, π/2) equals",
     "options": [
-      "ln|tan x| + (1/2)tan²x + C",
-      "ln|tan x| − (1/2)tan²x + C",
-      "ln|sin x| + tan²x + C",
-      "ln|tan x| + (1/2)cot²x + C"
+      "log|tan x| + (1/2)tan²x + C",
+      "log|tan x| − (1/2)tan²x + C",
+      "log|sin x| + tan²x + C",
+      "log|tan x| + (1/2)cot²x + C"
     ],
-    "answer": "ln|tan x| + (1/2)tan²x + C",
+    "answer": "log|tan x| + (1/2)tan²x + C",
     "solutionSteps": [
-      "[1 mark] Divide numerator and denominator by cos⁴x: the integral is ∫ sec⁴x dx/tan x = ∫ (1 + tan²x) sec²x dx/tan x. Put t = tan x: ∫ (1 + t²)/t dt = ln|t| + t²/2 + C. Correct option: (A)."
+      "[1 mark] Divide numerator and denominator by cos⁴x: the integral is ∫ sec⁴x dx/tan x = ∫ (1 + tan²x) sec²x dx/tan x. Put t = tan x: ∫ (1 + t²)/t dt = log|t| + t²/2 + C. Correct option: (A)."
     ],
-    "finalAnswer": "(A) ln|tan x| + (1/2)tan²x + C",
+    "finalAnswer": "(A) log|tan x| + (1/2)tan²x + C",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -163,7 +163,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "The value of ∫ from 0 to 2π of |sin x − cos x| dx is",
+    "questionText": "The value of \\(\\int_{0}^{2\\pi} |\\sin x - \\cos x|\\,dx\\) is",
     "options": [
       "0",
       "4",
@@ -192,7 +192,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "MCQ",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A): ∫ from −1 to 1 of dx/x² = −2. Reason (R): The Fundamental Theorem of Calculus requires the integrand to be continuous on the closed interval [a, b], and 1/x² is not defined at x = 0.",
+    "questionText": "Assertion (A): \\(\\int_{-1}^{1}\\,dx\\)/x² = −2. Reason (R): The Fundamental Theorem of Calculus requires the integrand to be continuous on the closed interval [a, b], and 1/x² is not defined at x = 0.",
     "options": [
       "Both (A) and (R) are true and (R) is the correct explanation for (A).",
       "Both (A) and (R) are true but (R) is not the correct explanation for (A).",
@@ -230,7 +230,7 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     ],
     "answer": "Both (A) and (R) are true and (R) is the correct explanation for (A).",
     "solutionSteps": [
-      "[1 mark] d/dx(−cos²x/2) = sin x cos x and d/dx(sin²x/2) = sin x cos x, so both are antiderivatives: A is true. They differ by sin²x/2 − (−cos²x/2) = 1/2, a constant, which is exactly what R states (R is true and explains why both forms are acceptable). Correct option: (A)."
+      "[1 mark] \\(\\frac{d}{dx}\\)(−cos²x/2) = sin x cos x and \\(\\frac{d}{dx}\\)(sin²x/2) = sin x cos x, so both are antiderivatives: A is true. They differ by sin²x/2 − (−cos²x/2) = 1/2, a constant, which is exactly what R states (R is true and explains why both forms are acceptable). Correct option: (A)."
     ],
     "finalAnswer": "(A) Both (A) and (R) are true and (R) is the correct explanation for (A).",
     "isCompetencyBased": false,
@@ -251,12 +251,12 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "difficulty": "Hard",
     "bloomSkill": "Applying",
     "questionText": "Find ∫ (x + 3)/√(x² + 4x + 13) dx.",
-    "answer": "√(x² + 4x + 13) + ln|x + 2 + √(x² + 4x + 13)| + C",
+    "answer": "√(x² + 4x + 13) + log|x + 2 + √(x² + 4x + 13)| + C",
     "solutionSteps": [
       "[1 mark] Write x + 3 = (1/2)(2x + 4) + 1. Then ∫ (1/2)(2x + 4)/√(x² + 4x + 13) dx = √(x² + 4x + 13).",
-      "[1 mark] x² + 4x + 13 = (x + 2)² + 3², so ∫ dx/√((x + 2)² + 3²) = ln|x + 2 + √(x² + 4x + 13)|. Add the two parts and the constant."
+      "[1 mark] x² + 4x + 13 = (x + 2)² + 3², so ∫ dx/√((x + 2)² + 3²) = log|x + 2 + √(x² + 4x + 13)|. Add the two parts and the constant."
     ],
-    "finalAnswer": "√(x² + 4x + 13) + ln|x + 2 + √(x² + 4x + 13)| + C",
+    "finalAnswer": "√(x² + 4x + 13) + log|x + 2 + √(x² + 4x + 13)| + C",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -274,11 +274,11 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Evaluate ∫ from 0 to 1 of tan⁻¹x/(1 + x²) dx.",
+    "questionText": "Evaluate \\(\\int_{0}^{1} \\tan ^{-1}x/(1 + x^{2})\\,dx\\).",
     "answer": "π²/32",
     "solutionSteps": [
       "[1 mark] Put u = tan⁻¹x, du = dx/(1 + x²); the limits x = 0, 1 become u = 0, π/4.",
-      "[1 mark] ∫ from 0 to π/4 of u du = [u²/2] = (π/4)²/2 = π²/32."
+      "[1 mark] \\(\\int_{0}^{\\pi /4} u\\,du\\) = [u²/2] = (π/4)²/2 = π²/32."
     ],
     "finalAnswer": "π²/32",
     "isCompetencyBased": false,
@@ -298,13 +298,13 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Find ∫ dx/(eˣ + 1).",
-    "answer": "x − ln(eˣ + 1) + C",
+    "questionText": "Find ∫ dx/(\\(e^{x}\\) + 1).",
+    "answer": "x − log(\\(e^{x}\\) + 1) + C",
     "solutionSteps": [
-      "[1 mark] Write 1/(eˣ + 1) = 1 − eˣ/(eˣ + 1).",
-      "[1 mark] ∫ 1 dx − ∫ eˣ/(eˣ + 1) dx = x − ln(eˣ + 1) + C (the second integral is of the form f′/f)."
+      "[1 mark] Write 1/(\\(e^{x}\\) + 1) = 1 − \\(e^{x}\\)/(\\(e^{x}\\) + 1).",
+      "[1 mark] ∫ 1 dx − ∫ \\(e^{x}\\)/(\\(e^{x}\\) + 1) dx = x − log(\\(e^{x}\\) + 1) + C (the second integral is of the form f′/f)."
     ],
-    "finalAnswer": "x − ln(eˣ + 1) + C",
+    "finalAnswer": "x − log(\\(e^{x}\\) + 1) + C",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -322,11 +322,11 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Evaluate ∫ from 0 to 1 of x³√(1 − x²) dx.",
+    "questionText": "Evaluate \\(\\int_{0}^{1} x^{3}\\sqrt{1 - x^{2}}\\,dx\\).",
     "answer": "2/15",
     "solutionSteps": [
-      "[1 mark] Put u = 1 − x², so x² = 1 − u and x dx = −du/2; limits x = 0, 1 become u = 1, 0. The integral becomes (1/2)∫ from 0 to 1 of (1 − u)√u du.",
-      "[1 mark] (1/2)[2u^(3/2)/3 − 2u^(5/2)/5] from 0 to 1 = (1/2)(2/3 − 2/5) = 2/15."
+      "[1 mark] Put u = 1 − x², so x² = 1 − u and x dx = −du/2; limits x = 0, 1 become u = 1, 0. The integral becomes (1/2)\\(\\int_{0}^{1} (1 - u)\\sqrt{u}\\,du\\).",
+      "[1 mark] (1/2)[2\\(u^{3/2}\\)/3 − 2\\(u^{5/2}\\)/5] from 0 to 1 = (1/2)(2/3 − 2/5) = 2/15."
     ],
     "finalAnswer": "2/15",
     "isCompetencyBased": false,
@@ -346,11 +346,11 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "VSA",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Evaluate ∫ from 1 to 3 of √x/(√x + √(4 − x)) dx.",
+    "questionText": "Evaluate \\(\\int_{1}^{3} \\sqrt{x}/(\\sqrt{x} + \\sqrt{4 - x})\\,dx\\).",
     "answer": "1",
     "solutionSteps": [
-      "[1 mark] Let I be the integral. Since 1 + 3 = 4, replace x by 4 − x: I = ∫ from 1 to 3 of √(4 − x)/(√(4 − x) + √x) dx.",
-      "[1 mark] Adding, 2I = ∫ from 1 to 3 of 1 dx = 2, so I = 1."
+      "[1 mark] Let I be the integral. Since 1 + 3 = 4, replace x by 4 − x: I = \\(\\int_{1}^{3} \\sqrt{4 - x}/(\\sqrt{4 - x} + \\sqrt{x})\\,dx\\).",
+      "[1 mark] Adding, 2I = \\(\\int_{1}^{3} 1\\,dx\\) = 2, so I = 1."
     ],
     "finalAnswer": "1",
     "isCompetencyBased": false,
@@ -371,12 +371,12 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "difficulty": "Hard",
     "bloomSkill": "Applying",
     "questionText": "Find ∫ dx/(x²(x + 1)) for x > 0.",
-    "answer": "−1/x + ln((x + 1)/x) + C",
+    "answer": "−1/x + log((x + 1)/x) + C",
     "solutionSteps": [
       "[1 mark] Partial fractions: 1/(x²(x + 1)) = 1/x² − 1/x + 1/(x + 1) (check: (x + 1) − x(x + 1) + x² = 1).",
-      "[1 mark] Integrate: −1/x − ln x + ln(x + 1) + C = −1/x + ln((x + 1)/x) + C."
+      "[1 mark] Integrate: −1/x − log x + log(x + 1) + C = −1/x + log((x + 1)/x) + C."
     ],
-    "finalAnswer": "−1/x + ln((x + 1)/x) + C",
+    "finalAnswer": "−1/x + log((x + 1)/x) + C",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -395,13 +395,13 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "difficulty": "Hard",
     "bloomSkill": "Applying",
     "questionText": "Find ∫ x² tan⁻¹x dx.",
-    "answer": "(x³/3) tan⁻¹x − x²/6 + (1/6) ln(1 + x²) + C",
+    "answer": "(x³/3) tan⁻¹x − x²/6 + (1/6) log(1 + x²) + C",
     "solutionSteps": [
       "[1 mark] By parts with u = tan⁻¹x, v = x²: ∫ x² tan⁻¹x dx = (x³/3) tan⁻¹x − (1/3)∫ x³/(1 + x²) dx.",
-      "[1 mark] x³/(1 + x²) = x − x/(1 + x²), so ∫ = x²/2 − (1/2) ln(1 + x²).",
-      "[1 mark] Result: (x³/3) tan⁻¹x − (1/3)[x²/2 − (1/2) ln(1 + x²)] + C = (x³/3) tan⁻¹x − x²/6 + (1/6) ln(1 + x²) + C."
+      "[1 mark] x³/(1 + x²) = x − x/(1 + x²), so ∫ = x²/2 − (1/2) log(1 + x²).",
+      "[1 mark] Result: (x³/3) tan⁻¹x − (1/3)[x²/2 − (1/2) log(1 + x²)] + C = (x³/3) tan⁻¹x − x²/6 + (1/6) log(1 + x²) + C."
     ],
-    "finalAnswer": "(x³/3) tan⁻¹x − x²/6 + (1/6) ln(1 + x²) + C",
+    "finalAnswer": "(x³/3) tan⁻¹x − x²/6 + (1/6) log(1 + x²) + C",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -419,14 +419,14 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Find ∫ e^(2x) sin 3x dx.",
-    "answer": "e^(2x)(2 sin 3x − 3 cos 3x)/13 + C",
+    "questionText": "Find ∫ \\(e^{2x}\\) sin 3x dx.",
+    "answer": "\\(e^{2x}\\)(2 sin 3x − 3 cos 3x)/13 + C",
     "solutionSteps": [
-      "[1 mark] Let I = ∫ e^(2x) sin 3x dx. By parts: I = −(1/3)e^(2x) cos 3x + (2/3)∫ e^(2x) cos 3x dx.",
-      "[1 mark] Again by parts: ∫ e^(2x) cos 3x dx = (1/3)e^(2x) sin 3x − (2/3) I.",
-      "[1 mark] Substitute: I = −(1/3)e^(2x) cos 3x + (2/9)e^(2x) sin 3x − (4/9) I, so (13/9) I = e^(2x)(2 sin 3x − 3 cos 3x)/9 and I = e^(2x)(2 sin 3x − 3 cos 3x)/13 + C."
+      "[1 mark] Let I = ∫ \\(e^{2x}\\) sin 3x dx. By parts: I = −(1/3)\\(e^{2x}\\) cos 3x + (2/3)∫ \\(e^{2x}\\) cos 3x dx.",
+      "[1 mark] Again by parts: ∫ \\(e^{2x}\\) cos 3x dx = (1/3)\\(e^{2x}\\) sin 3x − (2/3) I.",
+      "[1 mark] Substitute: I = −(1/3)\\(e^{2x}\\) cos 3x + (2/9)\\(e^{2x}\\) sin 3x − (4/9) I, so (13/9) I = \\(e^{2x}\\)(2 sin 3x − 3 cos 3x)/9 and I = \\(e^{2x}\\)(2 sin 3x − 3 cos 3x)/13 + C."
     ],
-    "finalAnswer": "e^(2x)(2 sin 3x − 3 cos 3x)/13 + C",
+    "finalAnswer": "\\(e^{2x}\\)(2 sin 3x − 3 cos 3x)/13 + C",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -445,13 +445,13 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "difficulty": "Hard",
     "bloomSkill": "Applying",
     "questionText": "Find ∫ (3x + 7)/((x − 1)²(x + 3)) dx for x > 1.",
-    "answer": "(1/8) ln(x − 1) − 5/(2(x − 1)) − (1/8) ln(x + 3) + C",
+    "answer": "(1/8) log(x − 1) − 5/(2(x − 1)) − (1/8) log(x + 3) + C",
     "solutionSteps": [
       "[1 mark] Write (3x + 7)/((x − 1)²(x + 3)) = A/(x − 1) + B/(x − 1)² + C/(x + 3). Put x = 1: 10 = 4B, so B = 5/2. Put x = −3: −2 = 16C, so C = −1/8.",
       "[1 mark] Compare the coefficient of x²: 0 = A + C, so A = 1/8.",
-      "[1 mark] Integrate: (1/8) ln(x − 1) − (5/2)/(x − 1) − (1/8) ln(x + 3) + C."
+      "[1 mark] Integrate: (1/8) log(x − 1) − (5/2)/(x − 1) − (1/8) log(x + 3) + C."
     ],
-    "finalAnswer": "(1/8) ln(x − 1) − 5/(2(x − 1)) − (1/8) ln(x + 3) + C",
+    "finalAnswer": "(1/8) log(x − 1) − 5/(2(x − 1)) − (1/8) log(x + 3) + C",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -469,11 +469,11 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Evaluate ∫ from 0 to π of x sin³x dx.",
+    "questionText": "Evaluate \\(\\int_{0}^{\\pi} x \\sin ^{3}x\\,dx\\).",
     "answer": "2π/3",
     "solutionSteps": [
-      "[1 mark] Let I = ∫ from 0 to π of x sin³x dx. Using ∫₀^a f(x) dx = ∫₀^a f(a − x) dx: I = ∫ (π − x) sin³x dx. Adding, 2I = π ∫₀^π sin³x dx.",
-      "[1 mark] ∫₀^π sin³x dx = 2∫₀^(π/2) sin³x dx = 2 ∫₀^(π/2) (1 − cos²x) sin x dx = 2[−cos x + cos³x/3] from 0 to π/2 = 2(2/3) = 4/3.",
+      "[1 mark] Let I = \\(\\int_{0}^{\\pi} x \\sin ^{3}x\\,dx\\). Using \\(\\int_{0}^{a} f(x)\\,dx\\) = \\(\\int_{0}^{a} f(a - x)\\,dx\\): I = ∫ (π − x) sin³x dx. Adding, 2I = π \\(\\int_{0}^{\\pi} \\sin ^{3}x\\,dx\\).",
+      "[1 mark] \\(\\int_{0}^{\\pi} \\sin ^{3}x\\,dx\\) = 2\\(\\int_{0}^{\\pi /2} \\sin ^{3}x\\,dx\\) = 2 \\(\\int_{0}^{\\pi /2} (1 - \\cos ^{2}x) \\sin x\\,dx\\) = 2[−cos x + cos³x/3] from 0 to π/2 = 2(2/3) = 4/3.",
       "[1 mark] 2I = 4π/3, so I = 2π/3."
     ],
     "finalAnswer": "2π/3",
@@ -494,11 +494,11 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Evaluate ∫ from 0 to π/2 of sin 2x · ln(tan x) dx.",
+    "questionText": "Evaluate \\(\\int_{0}^{\\pi /2} \\sin 2x \\cdot \\log (\\tan x)\\,dx\\).",
     "answer": "0",
     "solutionSteps": [
-      "[1 mark] Let I = ∫₀^(π/2) sin 2x ln(tan x) dx. Replacing x by π/2 − x gives I = ∫₀^(π/2) sin(π − 2x) ln(cot x) dx.",
-      "[1 mark] sin(π − 2x) = sin 2x and ln(cot x) = −ln(tan x), so I = −∫₀^(π/2) sin 2x ln(tan x) dx = −I.",
+      "[1 mark] Let I = \\(\\int_{0}^{\\pi /2} \\sin 2x \\log (\\tan x)\\,dx\\). Replacing x by π/2 − x gives I = \\(\\int_{0}^{\\pi /2} \\sin (\\pi - 2x) \\log (\\cot x)\\,dx\\).",
+      "[1 mark] sin(π − 2x) = sin 2x and log(cot x) = −log(tan x), so I = −\\(\\int_{0}^{\\pi /2} \\sin 2x \\log (\\tan x)\\,dx\\) = −I.",
       "[1 mark] Hence 2I = 0 and I = 0 (the integrand has only integrable logarithmic singularities at the end points)."
     ],
     "finalAnswer": "0",
@@ -545,13 +545,13 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "difficulty": "Hard",
     "bloomSkill": "Applying",
     "questionText": "Find ∫ dx/(sin x + √3 cos x) on an interval where sin(x + π/3) > 0.",
-    "answer": "(1/2) ln|tan(x/2 + π/6)| + C",
+    "answer": "(1/2) log|tan(x/2 + π/6)| + C",
     "solutionSteps": [
       "[1 mark] sin x + √3 cos x = 2[(1/2) sin x + (√3/2) cos x] = 2 sin(x + π/3).",
       "[1 mark] The integral becomes (1/2)∫ cosec(x + π/3) dx.",
-      "[1 mark] Using ∫ cosec u du = ln|tan(u/2)|: result (1/2) ln|tan(x/2 + π/6)| + C."
+      "[1 mark] Using ∫ cosec u du = log|tan(u/2)|: result (1/2) log|tan(x/2 + π/6)| + C."
     ],
-    "finalAnswer": "(1/2) ln|tan(x/2 + π/6)| + C",
+    "finalAnswer": "(1/2) log|tan(x/2 + π/6)| + C",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -569,16 +569,16 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Evaluate ∫ from 0 to π/2 of sin²x/(sin x + cos x) dx.",
-    "answer": "(1/√2) ln(1 + √2)",
+    "questionText": "Evaluate \\(\\int_{0}^{\\pi /2} \\sin ^{2}x/(\\sin x + \\cos x)\\,dx\\).",
+    "answer": "(1/√2) log(1 + √2)",
     "solutionSteps": [
-      "[1 mark] Let I = ∫₀^(π/2) sin²x/(sin x + cos x) dx. Replace x by π/2 − x: I = ∫₀^(π/2) cos²x/(sin x + cos x) dx.",
-      "[1 mark] Adding: 2I = ∫₀^(π/2) dx/(sin x + cos x), since sin²x + cos²x = 1.",
-      "[1 mark] sin x + cos x = √2 sin(x + π/4), so 2I = (1/√2)∫₀^(π/2) cosec(x + π/4) dx = (1/√2)[ln tan(x/2 + π/8)] from 0 to π/2.",
-      "[1 mark] = (1/√2)[ln tan(3π/8) − ln tan(π/8)] = (1/√2) ln((√2 + 1)/(√2 − 1)) = (1/√2) ln(√2 + 1)².",
-      "[1 mark] So 2I = (2/√2) ln(1 + √2) and I = (1/√2) ln(1 + √2)."
+      "[1 mark] Let I = \\(\\int_{0}^{\\pi /2} \\sin ^{2}x/(\\sin x + \\cos x)\\,dx\\). Replace x by π/2 − x: I = \\(\\int_{0}^{\\pi /2} \\cos ^{2}x/(\\sin x + \\cos x)\\,dx\\).",
+      "[1 mark] Adding: 2I = \\(\\int_{0}^{\\pi /2} \\frac{dx}{\\sin x + \\cos x}\\), since sin²x + cos²x = 1.",
+      "[1 mark] sin x + cos x = √2 sin(x + π/4), so 2I = (1/√2)\\(\\int_{0}^{\\pi /2} \\operatorname{cosec} (x + \\pi /4)\\,dx\\) = (1/√2)[log tan(x/2 + π/8)] from 0 to π/2.",
+      "[1 mark] = (1/√2)[log tan(3π/8) − log tan(π/8)] = (1/√2) log((√2 + 1)/(√2 − 1)) = (1/√2) log(√2 + 1)².",
+      "[1 mark] So 2I = (2/√2) log(1 + √2) and I = (1/√2) log(1 + √2)."
     ],
-    "finalAnswer": "(1/√2) ln(1 + √2)",
+    "finalAnswer": "(1/√2) log(1 + √2)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -596,11 +596,11 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "Evaluate ∫ from 0 to π/2 of x sin x cos x/(sin⁴x + cos⁴x) dx.",
+    "questionText": "Evaluate \\(\\int_{0}^{\\pi /2} x \\sin x \\cos x/(\\sin ^{4}x + \\cos ^{4}x)\\,dx\\).",
     "answer": "π²/16",
     "solutionSteps": [
       "[1 mark] Let I be the integral. Replace x by π/2 − x (sin x cos x and sin⁴x + cos⁴x are unchanged): I = ∫ (π/2 − x) sin x cos x/(sin⁴x + cos⁴x) dx.",
-      "[1 mark] Adding: 2I = (π/2) ∫₀^(π/2) sin x cos x/(sin⁴x + cos⁴x) dx.",
+      "[1 mark] Adding: 2I = (π/2) \\(\\int_{0}^{\\pi /2} \\sin x \\cos x/(\\sin ^{4}x + \\cos ^{4}x)\\,dx\\).",
       "[1 mark] Divide numerator and denominator by cos⁴x and put u = tan²x, du = 2 tan x sec²x dx: ∫ sin x cos x/(sin⁴x + cos⁴x) dx = (1/2)∫ du/(1 + u²).",
       "[1 mark] Limits x = 0, π/2 give u = 0, ∞: (1/2)[tan⁻¹u] = (1/2)(π/2) = π/4.",
       "[1 mark] 2I = (π/2)(π/4) = π²/8, so I = π²/16."
@@ -624,15 +624,15 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "difficulty": "Hard",
     "bloomSkill": "Applying",
     "questionText": "Find ∫ (3x² + 2x + 5)/((x − 1)(x² + 4)) dx for x > 1.",
-    "answer": "2 ln(x − 1) + (1/2) ln(x² + 4) + (3/2) tan⁻¹(x/2) + C",
+    "answer": "2 log(x − 1) + (1/2) log(x² + 4) + (3/2) tan⁻¹(x/2) + C",
     "solutionSteps": [
       "[1 mark] Write (3x² + 2x + 5)/((x − 1)(x² + 4)) = A/(x − 1) + (Bx + C)/(x² + 4), so 3x² + 2x + 5 = A(x² + 4) + (Bx + C)(x − 1).",
       "[1 mark] Put x = 1: 10 = 5A, so A = 2.",
       "[1 mark] Compare x²: 3 = A + B, so B = 1; compare the constant: 5 = 4A − C, so C = 3. The decomposition is 2/(x − 1) + (x + 3)/(x² + 4).",
-      "[1 mark] ∫ 2/(x − 1) dx = 2 ln(x − 1); ∫ (x + 3)/(x² + 4) dx = (1/2) ln(x² + 4) + (3/2) tan⁻¹(x/2).",
-      "[1 mark] Add the parts: 2 ln(x − 1) + (1/2) ln(x² + 4) + (3/2) tan⁻¹(x/2) + C."
+      "[1 mark] ∫ 2/(x − 1) dx = 2 log(x − 1); ∫ (x + 3)/(x² + 4) dx = (1/2) log(x² + 4) + (3/2) tan⁻¹(x/2).",
+      "[1 mark] Add the parts: 2 log(x − 1) + (1/2) log(x² + 4) + (3/2) tan⁻¹(x/2) + C."
     ],
-    "finalAnswer": "2 ln(x − 1) + (1/2) ln(x² + 4) + (3/2) tan⁻¹(x/2) + C",
+    "finalAnswer": "2 log(x − 1) + (1/2) log(x² + 4) + (3/2) tan⁻¹(x/2) + C",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -650,12 +650,12 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Evaluate ∫ from 0 to 1 of x² e^(3x) dx.",
+    "questionText": "Evaluate \\(\\int_{0}^{1} x^{2} e^{3x}\\,dx\\).",
     "answer": "(5e³ − 2)/27",
     "solutionSteps": [
-      "[1 mark] By parts with u = x², dv = e^(3x) dx: ∫ x² e^(3x) dx = (x²/3) e^(3x) − (2/3)∫ x e^(3x) dx.",
-      "[1 mark] By parts again: ∫ x e^(3x) dx = (x/3) e^(3x) − (1/9) e^(3x).",
-      "[1 mark] Antiderivative: e^(3x)(x²/3 − 2x/9 + 2/27).",
+      "[1 mark] By parts with u = x², dv = \\(e^{3x}\\) dx: ∫ x² \\(e^{3x}\\) dx = (x²/3) \\(e^{3x}\\) − (2/3)∫ x \\(e^{3x}\\) dx.",
+      "[1 mark] By parts again: ∫ x \\(e^{3x}\\) dx = (x/3) \\(e^{3x}\\) − (1/9) \\(e^{3x}\\).",
+      "[1 mark] Antiderivative: \\(e^{3x}\\)(x²/3 − 2x/9 + 2/27).",
       "[1 mark] At x = 1: e³(1/3 − 2/9 + 2/27) = 5e³/27; at x = 0: 2/27.",
       "[1 mark] Value = 5e³/27 − 2/27 = (5e³ − 2)/27."
     ],
@@ -678,15 +678,15 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "difficulty": "Hard",
     "bloomSkill": "Applying",
     "questionText": "Find ∫ (x + 1)√(5 − 4x − x²) dx.",
-    "answer": "−(1/3)(5 − 4x − x²)^(3/2) − ((x + 2)/2)√(5 − 4x − x²) − (9/2) sin⁻¹((x + 2)/3) + C",
+    "answer": "−(1/3)\\((5 - 4x - x^{2})^{3/2}\\) − ((x + 2)/2)√(5 − 4x − x²) − (9/2) sin⁻¹((x + 2)/3) + C",
     "solutionSteps": [
-      "[1 mark] 5 − 4x − x² = 9 − (x + 2)². Write x + 1 = −(1/2)(−2x − 4) − 1, where −2x − 4 = d/dx(5 − 4x − x²).",
-      "[1 mark] First part: −(1/2)∫ (−2x − 4)√(5 − 4x − x²) dx = −(1/2)(2/3)(5 − 4x − x²)^(3/2) = −(1/3)(5 − 4x − x²)^(3/2).",
+      "[1 mark] 5 − 4x − x² = 9 − (x + 2)². Write x + 1 = −(1/2)(−2x − 4) − 1, where −2x − 4 = \\(\\frac{d}{dx}\\)(5 − 4x − x²).",
+      "[1 mark] First part: −(1/2)∫ (−2x − 4)√(5 − 4x − x²) dx = −(1/2)(2/3)\\((5 - 4x - x^{2})^{3/2}\\) = −(1/3)\\((5 - 4x - x^{2})^{3/2}\\).",
       "[1 mark] Second part: −∫ √(9 − (x + 2)²) dx.",
       "[1 mark] Use ∫ √(a² − u²) du = (u/2)√(a² − u²) + (a²/2) sin⁻¹(u/a) with u = x + 2, a = 3.",
-      "[1 mark] Combine: −(1/3)(5 − 4x − x²)^(3/2) − ((x + 2)/2)√(5 − 4x − x²) − (9/2) sin⁻¹((x + 2)/3) + C."
+      "[1 mark] Combine: −(1/3)\\((5 - 4x - x^{2})^{3/2}\\) − ((x + 2)/2)√(5 − 4x − x²) − (9/2) sin⁻¹((x + 2)/3) + C."
     ],
-    "finalAnswer": "−(1/3)(5 − 4x − x²)^(3/2) − ((x + 2)/2)√(5 − 4x − x²) − (9/2) sin⁻¹((x + 2)/3) + C",
+    "finalAnswer": "−(1/3)\\((5 - 4x - x^{2})^{3/2}\\) − ((x + 2)/2)√(5 − 4x − x²) − (9/2) sin⁻¹((x + 2)/3) + C",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -704,11 +704,11 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "Evaluate ∫ from −1 to 2 of |x³ − x| dx.",
+    "questionText": "Evaluate \\(\\int_{-1}^{2} |x^{3} - x|\\,dx\\).",
     "answer": "11/4",
     "solutionSteps": [
       "[1 mark] x³ − x = x(x − 1)(x + 1) has zeros −1, 0, 1. Sign: positive on (−1, 0), negative on (0, 1), positive on (1, 2).",
-      "[1 mark] So the integral = ∫₋₁⁰ (x³ − x) dx − ∫₀¹ (x³ − x) dx + ∫₁² (x³ − x) dx.",
+      "[1 mark] So the integral = \\(\\int_{-1}^{0} (x^{3} - x)\\,dx\\) − \\(\\int_{0}^{1} (x^{3} - x)\\,dx\\) + \\(\\int_{1}^{2} (x^{3} - x)\\,dx\\).",
       "[1 mark] Antiderivative F(x) = x⁴/4 − x²/2, with F(−1) = −1/4, F(0) = 0, F(1) = −1/4, F(2) = 2.",
       "[1 mark] First: F(0) − F(−1) = 1/4. Second: −[F(1) − F(0)] = 1/4. Third: F(2) − F(1) = 9/4.",
       "[1 mark] Total = 1/4 + 1/4 + 9/4 = 11/4."
@@ -731,11 +731,11 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "A rooftop solar panel in Jaipur produces power P(t) = 5 sin(π(t − 6)/12) kilowatts, where t is the clock time in hours with 6 ≤ t ≤ 18. The energy produced between times a and b is ∫ from a to b of P(t) dt kilowatt-hours. On the basis of this information, answer the following. (i) Find the total energy produced between 6:00 and 18:00. (ii) Find the energy produced between 9:00 and 15:00. (iii) Find the average power over the whole period from 6:00 to 18:00, and say whether it is more or less than half the peak power of 5 kW.",
+    "questionText": "A rooftop solar panel in Jaipur produces power P(t) = 5 sin(π(t − 6)/12) kilowatts, where t is the clock time in hours with 6 ≤ t ≤ 18. The energy produced between times a and b is \\(\\int_{a}^{b} P(t)\\,dt\\) kilowatt-hours. On the basis of this information, answer the following. (i) Find the total energy produced between 6:00 and 18:00. (ii) Find the energy produced between 9:00 and 15:00. (iii) Find the average power over the whole period from 6:00 to 18:00, and say whether it is more or less than half the peak power of 5 kW.",
     "answer": "(i) 120/π kWh (ii) 60√2/π kWh (iii) average power 10/π kW, which is more than 2.5 kW",
     "solutionSteps": [
-      "[1 mark] (i) ∫₆¹⁸ 5 sin(π(t − 6)/12) dt = 5 · (12/π)[−cos(π(t − 6)/12)] from 6 to 18 = (60/π)(1 + 1) = 120/π kWh.",
-      "[1 mark] (ii) ∫₉¹⁵ = (60/π)[cos(π/4) − cos(3π/4)] = (60/π)(√2/2 + √2/2) = 60√2/π kWh.",
+      "[1 mark] (i) \\(\\int_{6}^{18} 5 \\sin (\\pi (t - 6)/12)\\,dt\\) = 5 · (12/π)[−cos(π(t − 6)/12)] from 6 to 18 = (60/π)(1 + 1) = 120/π kWh.",
+      "[1 mark] (ii) \\(\\int_{9}^{15}\\) = (60/π)[cos(π/4) − cos(3π/4)] = (60/π)(√2/2 + √2/2) = 60√2/π kWh.",
       "[2 marks] (iii) Average power = (total energy)/(12 h) = (120/π)/12 = 10/π ≈ 3.18 kW. Since 3.18 > 2.5 (half of 5 kW), the average is more than half the peak."
     ],
     "finalAnswer": "(i) 120/π kWh (ii) 60√2/π kWh (iii) average power 10/π kW, which is more than 2.5 kW",
@@ -756,14 +756,14 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "format": "Case-Based",
     "difficulty": "Hard",
     "bloomSkill": "Applying",
-    "questionText": "On a tea estate in Assam, a plucker's picking rate t hours after the shift begins is r(t) = 40 t e^(−t/2) grams per hour (t ≥ 0), where the rate first rises and then falls as the plucker tires. The total weight picked between t = 0 and t = T is ∫ from 0 to T of r(t) dt. On the basis of this information, answer the following. (i) Write the integral for the weight picked in the first 4 hours. (ii) Use integration by parts to find ∫ t e^(−t/2) dt. (iii) Hence find the weight picked in the first 4 hours.",
-    "answer": "(i) ∫₀⁴ 40t e^(−t/2) dt (ii) −2t e^(−t/2) − 4e^(−t/2) + C (iii) 160 − 480e⁻² grams",
+    "questionText": "On a tea estate in Assam, a plucker's picking rate t hours after the shift begins is r(t) = 40 t \\(e^{-t/2}\\) grams per hour (t ≥ 0), where the rate first rises and then falls as the plucker tires. The total weight picked between t = 0 and t = T is \\(\\int_{0}^{T} r(t)\\,dt\\). On the basis of this information, answer the following. (i) Write the integral for the weight picked in the first 4 hours. (ii) Use integration by parts to find ∫ t \\(e^{-t/2}\\) dt. (iii) Hence find the weight picked in the first 4 hours.",
+    "answer": "(i) \\(\\int_{0}^{4} 40t e^{-t/2}\\,dt\\) (ii) −2t \\(e^{-t/2}\\) − 4\\(e^{-t/2}\\) + C (iii) 160 − 480e⁻² grams",
     "solutionSteps": [
-      "[1 mark] (i) W = ∫₀⁴ 40 t e^(−t/2) dt grams.",
-      "[1 mark] (ii) With u = t, dv = e^(−t/2) dt: ∫ t e^(−t/2) dt = −2t e^(−t/2) + 2∫ e^(−t/2) dt = −2t e^(−t/2) − 4e^(−t/2) + C.",
-      "[2 marks] (iii) W = 40[−2t e^(−t/2) − 4e^(−t/2)] from 0 to 4 = 40[(−8e⁻² − 4e⁻²) − (−4)] = 40(4 − 12e⁻²) = 160 − 480e⁻² grams (about 95 g)."
+      "[1 mark] (i) W = \\(\\int_{0}^{4} 40 t e^{-t/2}\\,dt\\) grams.",
+      "[1 mark] (ii) With u = t, dv = \\(e^{-t/2}\\) dt: ∫ t \\(e^{-t/2}\\) dt = −2t \\(e^{-t/2}\\) + 2∫ \\(e^{-t/2}\\) dt = −2t \\(e^{-t/2}\\) − 4\\(e^{-t/2}\\) + C.",
+      "[2 marks] (iii) W = 40[−2t \\(e^{-t/2}\\) − 4\\(e^{-t/2}\\)] from 0 to 4 = 40[(−8e⁻² − 4e⁻²) − (−4)] = 40(4 − 12e⁻²) = 160 − 480e⁻² grams (about 95 g)."
     ],
-    "finalAnswer": "(i) ∫₀⁴ 40t e^(−t/2) dt (ii) −2t e^(−t/2) − 4e^(−t/2) + C (iii) 160 − 480e⁻² grams",
+    "finalAnswer": "(i) \\(\\int_{0}^{4} 40t e^{-t/2}\\,dt\\) (ii) −2t \\(e^{-t/2}\\) − 4\\(e^{-t/2}\\) + C (iii) 160 − 480e⁻² grams",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -782,13 +782,13 @@ export const C12_MATHS_INTEGRALS_AUTHORED: CanonicalQuestion[] = [
     "difficulty": "Hard",
     "bloomSkill": "Applying",
     "questionText": "During a monsoon spell, the inflow rate of rain-water into a village tank in Rajasthan, t hours after the rain starts, is f(t) = (6t + 10)/((t + 1)(t + 3)) thousand litres per hour. On the basis of this information, answer the following. (i) Express f(t) as a sum of partial fractions. (ii) Find the antiderivative F(t) of f(t) with F(0) = 0. (iii) Find the volume of water that flows into the tank in the first 3 hours.",
-    "answer": "(i) 2/(t + 1) + 4/(t + 3) (ii) F(t) = 2 ln(t + 1) + 4 ln((t + 3)/3) (iii) 8 ln 2 thousand litres",
+    "answer": "(i) 2/(t + 1) + 4/(t + 3) (ii) F(t) = 2 log(t + 1) + 4 log((t + 3)/3) (iii) 8 log 2 thousand litres",
     "solutionSteps": [
       "[1 mark] (i) (6t + 10)/((t + 1)(t + 3)) = A/(t + 1) + B/(t + 3). Put t = −1: 4 = 2A, so A = 2. Put t = −3: −8 = −2B, so B = 4.",
-      "[1 mark] (ii) ∫ f dt = 2 ln(t + 1) + 4 ln(t + 3) + C; F(0) = 0 gives C = −4 ln 3, so F(t) = 2 ln(t + 1) + 4 ln((t + 3)/3).",
-      "[2 marks] (iii) Volume = F(3) − F(0) = 2 ln 4 + 4 ln 2 = 4 ln 2 + 4 ln 2 = 8 ln 2 ≈ 5.55 thousand litres."
+      "[1 mark] (ii) ∫ f dt = 2 log(t + 1) + 4 log(t + 3) + C; F(0) = 0 gives C = −4 log 3, so F(t) = 2 log(t + 1) + 4 log((t + 3)/3).",
+      "[2 marks] (iii) Volume = F(3) − F(0) = 2 log 4 + 4 log 2 = 4 log 2 + 4 log 2 = 8 log 2 ≈ 5.55 thousand litres."
     ],
-    "finalAnswer": "(i) 2/(t + 1) + 4/(t + 3) (ii) F(t) = 2 ln(t + 1) + 4 ln((t + 3)/3) (iii) 8 ln 2 thousand litres",
+    "finalAnswer": "(i) 2/(t + 1) + 4/(t + 3) (ii) F(t) = 2 log(t + 1) + 4 log((t + 3)/3) (iii) 8 log 2 thousand litres",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
