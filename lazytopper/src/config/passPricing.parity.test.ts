@@ -46,6 +46,7 @@ import { PACK_PRICE_INR } from "../services/packs";
 import * as P from "./pricing";
 import * as K from "../services/packs";
 import { predictCbseExamDate } from "../services/cbseExamDate";
+import { C12_SERIES_BASE_INR, c12PriceLine } from "../lib/testSeriesC12/c12Products";
 
 /** PRICE-HOLD-1: the RETIRED 1 Dec 2026 00:00 IST switch instant - kept only as a test probe: nothing changes at it. */
 const OLD_SWITCH_MS = Date.parse("2026-12-01T00:00:00+05:30");
@@ -262,10 +263,18 @@ describe("GST-EXCL-1 — the GST rule is ONE rule, server and client, for the Bo
     // never uses the Class 10 client pack table), so they are checked against their own fixed base instead.
     const C12_SKUS = new Set(["test_series_c12_std", "test_series_c12_app"]);
     for (const [sku, p] of Object.entries(serverPacks.PACK_PRODUCTS)) {
-      if (C12_SKUS.has(sku)) { expect(p.priceInr).toBe(999); continue; }
+      if (C12_SKUS.has(sku)) { expect(p.priceInr).toBe(1499); continue; }
       expect(PACK_PRICE_INR[sku as keyof typeof PACK_PRICE_INR]).toBe(p.priceInr);
     }
     expect(Object.keys(serverPacks.PACK_PRODUCTS).filter((k) => C12_SKUS.has(k)).sort()).toEqual([...C12_SKUS].sort());
+  });
+
+  it("C12-PRICE-1499 (owner 12 Dec 2026 19:35 IST): the Class 12 client base equals the server base, and its total rounds like every pack", () => {
+    for (const sku of ["test_series_c12_std", "test_series_c12_app"]) expect(serverPacks.PACK_PRODUCTS[sku].priceInr).toBe(C12_SERIES_BASE_INR);
+    expect(C12_SERIES_BASE_INR).toBe(1499);
+    expect(P.withGstInr(1499)).toBe(1769); // 1,768.82 -> Math.round, the same rule as passPricing.cjs withGstInr
+    expect(P.buyDisplay(1499, Date.parse("2026-12-12T20:00:00+05:30"))).toBe("₹1,499 + GST (₹1,769 total)");
+    expect(c12PriceLine()).toBe("₹1,499 + GST · valid till 31 Mar 2027");
   });
 
   it("charge, tag and breakup agree on every base at every instant (before, at and after the cut-off; across 1 Dec)", () => {

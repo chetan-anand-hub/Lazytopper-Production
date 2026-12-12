@@ -48,7 +48,7 @@ import "./class12TestSeries.css";
  * Maths | Science; a sticky Buy bar on phones once the card has scrolled away.
  *
  * Data paths are unchanged: ownership and the free test from the server (useC12Ownership, GET /api/packs/mine?c12=1), progress from this
- * student's Class 12 records only, Buy through buyC12Series. One product (Standard 041 or Applied 241), Rs 999 + GST, valid till
+ * student's Class 12 records only, Buy through buyC12Series. One product (Standard 041 or Applied 241), Rs 1,499 + GST, valid till
  * 31 Mar 2027. No Board Pass, no Class 10 product or price anywhere. Dark until VITE_TS_C12_ENABLED=1 ("Coming soon").
  */
 export const C12_TS_H1_LINES = ["Write on paper. Snap a photo.", "Get every step marked like a CBSE examiner."] as const;
@@ -62,7 +62,7 @@ export const C12_TS_PARENT_LABEL = "Forward link to parents";
 /** The picker's remembered choice, per product (never Class 10's "lt-ts-picker"). */
 const memoryKeyOf = (product: C12Product) => `lt-ts-picker-c12-${product}`;
 
-/** "₹12 per test": the base price over the product's 80 tests, whole rupees (Class 10's rule, seriesPerTest.ts). */
+/** "₹19 per test" (1499 / 80 = 18.74): the base price over the product's 80 tests, whole rupees (Class 10's rule, seriesPerTest.ts). */
 export function c12PerTestLine(baseInr: number, total: number): string {
   return `₹${Math.round(baseInr / Math.max(1, total))} per test`;
 }

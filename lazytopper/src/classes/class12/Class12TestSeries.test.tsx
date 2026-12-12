@@ -68,7 +68,7 @@ describe("C12-TS-RUNNER-1 · Class 12 Maths Test Series page (the Class 10 /test
       expect(container.querySelector("header.lt-ts-hero .lt-ts-hero__h1")).not.toBeNull();
       expect(container.querySelector(".lt-ts-offer.lt-ts-offer--hero")).not.toBeNull();
       expect(screen.getByTestId("c12-ts-eyebrow").textContent).toBe(`CBSE Class 12 Maths Test Series · ${label}`);
-      expect(screen.getAllByTestId("c12-ts-price")[0].textContent).toBe("₹999 + GST · valid till 31 Mar 2027");
+      expect(screen.getAllByTestId("c12-ts-price")[0].textContent).toBe("₹1,499 + GST · valid till 31 Mar 2027");
       // C12-TS-UI-REVAMP-1: a 2-line headline, the examiner promise said once (no repeated line under it)
       expect(container.querySelectorAll(".lt-ts-hero__h1 .lt-ts-hero__h1-l").length).toBe(2);
       expect(page.textContent).toContain("Get every step marked like a CBSE examiner.");
@@ -76,9 +76,9 @@ describe("C12-TS-RUNNER-1 · Class 12 Maths Test Series page (the Class 10 /test
       // ONE plan card, with Class 10's trust details: per-test chip, Razorpay + final-payment lines, total in the Buy, parent forward
       expect(container.querySelectorAll(".lt-ts-offer").length).toBe(1);
       expect(screen.getAllByTestId("c12-ts-price").length).toBe(1);
-      expect(screen.getByTestId("c12-ts-per-test").textContent).toBe("₹12 per test");
+      expect(screen.getByTestId("c12-ts-per-test").textContent).toBe("₹19 per test");
       expect(screen.getByTestId("c12-ts-trust").textContent).toContain("Secured by Razorpay");
-      expect(screen.getByTestId("c12-ts-buy").textContent).toBe("Get the Test Series · ₹999 + GST (₹1,179 total)");
+      expect(screen.getByTestId("c12-ts-buy").textContent).toBe("Get the Test Series · ₹1,499 + GST (₹1,769 total)");
       expect(screen.getByTestId("c12-ts-forward").textContent).toBe("Forward link to parents");
       expect(screen.getByTestId("c12-ts-signin").getAttribute("href")).toBe(`/login?redirect=${encodeURIComponent(`/class-12/maths/${slug}/test-series`)}`);
       // the paper switch is the picker's FIRST row (where Class 10 shows Maths | Science), the current paper pressed
@@ -104,7 +104,9 @@ describe("C12-TS-RUNNER-1 · Class 12 Maths Test Series page (the Class 10 /test
       expect(screen.getByTestId("ts-start").getAttribute("href")).toBe(`/class-12/maths/${slug}/test-series/fm/1`);
       expect(picker.textContent).toMatch(/Easier|Standard|Harder/);
       // never a Class 10 product or the Board Pass on this page
-      expect(page.textContent).not.toMatch(/Board Pass|Class 10|₹1,?499/);
+      // C12-PRICE-1499: ₹1,499 is now the Class 12 price itself, so the leak check names Class 10's figures instead (Test Series
+      // ₹999 / ₹1,179 total, Board Pass ₹1,917).
+      expect(page.textContent).not.toMatch(/Board Pass|Class 10|₹999|₹1,?179|₹1,?917/);
       cleanup();
     }
   });

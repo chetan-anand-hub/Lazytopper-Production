@@ -66,7 +66,7 @@ function memoryDb(seed = {}) {
     },
   };
 }
-const pack = (sku) => ({ packId: `${sku}:all`, sku, target: 'all', pricePaidInr: 999, paidAt: NOW - 60_000, orderId: 'o', paymentRef: 'p', creditedToPass: false });
+const pack = (sku) => ({ packId: `${sku}:all`, sku, target: 'all', pricePaidInr: 1769, paidAt: NOW - 60_000, orderId: 'o', paymentRef: 'p', creditedToPass: false });
 const SUBS = {
   free: { tier: 'free' },
   premium: { tier: 'premium', passEnd: new Date(NOW + 30 * 86400000).toISOString() },
@@ -106,12 +106,12 @@ const freeFieldOf = (db, field) => (db.read('packEntitlements/u1') || {})[field]
 
 /* ── 1. products ─────────────────────────────────────────────────────────────────── */
 
-test('SKUs: two separate products, 999 + GST, packId <sku>:all, flat price, covered only by their own packId', () => {
+test('SKUs: two separate products, 1,499 + GST (C12-PRICE-1499), packId <sku>:all, flat price, covered only by their own packId', () => {
   for (const sku of ['test_series_c12_std', 'test_series_c12_app']) {
     assert.equal(P.isPackProduct(sku), true);
-    assert.equal(P.packBaseInrAt(sku, NOW), 999);
-    assert.equal(P.packBaseInrAt(sku, Date.parse('2027-02-01T00:00:00Z')), 999, 'no founding-offer rule for Class 12');
-    assert.deepEqual(P.packAcceptedBasesInr(sku), [999]);
+    assert.equal(P.packBaseInrAt(sku, NOW), 1499);
+    assert.equal(P.packBaseInrAt(sku, Date.parse('2027-02-01T00:00:00Z')), 1499, 'no founding-offer rule for Class 12');
+    assert.deepEqual(P.packAcceptedBasesInr(sku), [1499], 'only the new price: an order at the old 999 is never created or granted');
     assert.equal(P.validateTarget(sku, 'whatever'), 'all');
     assert.equal(P.packIdFor(sku, null), `${sku}:all`);
     assert.deepEqual(P.parsePackId(`${sku}:all`), { sku, target: 'all' });
