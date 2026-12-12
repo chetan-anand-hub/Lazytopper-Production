@@ -233,7 +233,7 @@ async function waitForRenderReady(): Promise<void> {
 
 /** What a caller may ask of the PDF (PACKS contract section 5). Existing callers pass nothing. */
 export interface WorksheetPdfOptions {
-  /** The buyer: printed in every page footer and on the cover; the tiled watermark is then not drawn. */
+  /** The buyer: printed in every page footer and on the cover. WM-LIGHT-1 (owner, 12 Dec 2026): the light watermark is drawn on a licensed copy too. */
   licensee?: { name: string; email: string; orderId: string };
   /** A navy cover page, page 1 of the file. */
   cover?: Pick<PrintCoverProps, "kicker" | "title" | "subtitle" | "stats" | "headline" | "types">;
@@ -1280,7 +1280,7 @@ export async function exportWorksheetPdf(
   const filename = opts?.filename || `lazytopper-${slug(ws.title)}-${codeToken(code)}${suffix}.pdf`;
   const renderSolutionFigure = kind === "answers" ? await loadSolutionFigureRenderer() : undefined;
   return renderElementToPdf(
-    createElement(WorksheetPrintDoc, { ws, kind, code, renderSolutionFigure, watermark: !opts?.licensee, packFile: Boolean(opts?.licensee) && !opts?.sample, ...(opts?.template ? { templateMode: true } : {}), ...(opts?.sample?.full ? { noEndCta: true } : {}) }),
+    createElement(WorksheetPrintDoc, { ws, kind, code, renderSolutionFigure, watermark: true /* WM-LIGHT-1: paid pack copies carry it too (owner, 12 Dec 2026) */, packFile: Boolean(opts?.licensee) && !opts?.sample, ...(opts?.template ? { templateMode: true } : {}), ...(opts?.sample?.full ? { noEndCta: true } : {}) }),
     filename,
     {
       ...opts,
@@ -1408,7 +1408,7 @@ export async function exportWorksheetSetsPdf(
       /* a progress listener never stops the PDF */
     }
     const element = createElement(WorksheetPrintDoc, {
-      ws, kind, code, renderSolutionFigure, watermark: !opts.licensee, packFile: Boolean(opts.licensee) && !opts.sample,
+      ws, kind, code, renderSolutionFigure, watermark: true /* WM-LIGHT-1 */, packFile: Boolean(opts.licensee) && !opts.sample,
       ...(opts.template ? { templateMode: true } : {}),
     });
     await withHost(HOST_WIDTH, element, async (host) => {
