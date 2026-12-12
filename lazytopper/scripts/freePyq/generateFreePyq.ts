@@ -6,6 +6,8 @@
  * Vite dev server + headless Chrome render the paid files' own components (PrintCover, WorksheetPrintDoc) for the chapter and
  * Chrome prints them as TEXT (page.pdf): a fraction of the size of the paid pipeline's page images, sharp at any zoom, and
  * readable by search engines. Cover + body are merged with pdf-lib. Set CHROME_PATH or the "chrome" channel is used.
+ * WM-FREE-1 (owner, 12 Dec 2026): the body pages carry WorksheetPrintDoc's own light watermark; the cover gets the same mark from
+ * scripts/lib/stampFreeWatermark.ts, and the file carries the "lt-watermark=1" marker (public PDFs guard test).
  * Re-run, and commit the PDFs, when the ranking (src/lib/packs/freePyqRank.json), the bank rows or the PDF layout change.
  */
 import fs from "node:fs";
@@ -14,6 +16,7 @@ import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 import { chromium } from "@playwright/test";
 import { PDFDocument } from "pdf-lib";
+import { markPagesWatermarked, saveWatermarked, stampFreeWatermark } from "../lib/stampFreeWatermark";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -53,6 +56,7 @@ async function main(): Promise<void> {
         footerTemplate: `<div ${small}><span>Get your written answers marked like a CBSE examiner: lazytopper.com/check-improve</span><span>Made by an IITian (IIT Kanpur) \u00b7 page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>`,
       });
       const out = await PDFDocument.create();
+      const coverPages = (await PDFDocument.load(cover)).getPageCount();
       for (const buf of [cover, body]) {
         const src = await PDFDocument.load(buf);
         for (const pg of await out.copyPages(src, src.getPageIndices())) out.addPage(pg);
@@ -60,10 +64,13 @@ async function main(): Promise<void> {
       out.setTitle(`${title} - CBSE Class 10 previous year questions with solutions | LazyTopper`);
       out.setAuthor("LazyTopper");
       out.setSubject("CBSE Class 10 board previous year questions with step-marked worked solutions");
+      // WM-FREE-1: body pages were drawn with WorksheetPrintDoc's watermark; stamp the cover; set the marker
+      markPagesWatermarked(out, out.getPageIndices().slice(coverPages));
+      await stampFreeWatermark(out);
       const href: string = await page.evaluate((s) => window.__freePyqHref!(s), slug);
       const dest = path.join(root, "public", href.slice(1));
       fs.mkdirSync(path.dirname(dest), { recursive: true });
-      fs.writeFileSync(dest, await out.save());
+      fs.writeFileSync(dest, await saveWatermarked(out));
       console.log(`${path.basename(dest)}  ${out.getPageCount()} pages  ${fs.statSync(dest).size} bytes`);
     }
   } finally {

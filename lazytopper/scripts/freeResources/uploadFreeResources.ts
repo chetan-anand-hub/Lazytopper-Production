@@ -8,11 +8,14 @@
  * content-addressed and written with ifGenerationMatch=0 (never overwritten); free/current.json is written LAST and only when every
  * object before it is in place. Credentials: FIREBASE_SERVICE_ACCOUNT (the repo secret, JSON), FIREBASE_STORAGE_BUCKET. The key is read
  * from the environment, parsed in memory, never echoed and never written to a file. Without it only --dry-run works.
+ * WM-FREE-1: the files published are the release's PDFs STAMPED with the LazyTopper watermark (stampRelease.ts: verified as downloaded
+ * first, then stamped deterministically - the same bytes buildFreeResources.ts showed).
  */
 import { cert, initializeApp } from "firebase-admin/app";
 import { getStorage } from "firebase-admin/storage";
 import { assertFreePath, CURRENT_PATH, planFreeRelease } from "./freeManifest";
 import { loadRelease } from "./loadRelease";
+import { stampRelease } from "./stampRelease";
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`);
@@ -74,7 +77,7 @@ export async function publishFree(store: FreeStore, release: ReturnType<typeof l
 async function main(): Promise<void> {
   const dir = arg("assets");
   if (!dir) throw new Error("usage: --assets <release dir> [--dry-run]");
-  const release = loadRelease(dir);
+  const release = await stampRelease(loadRelease(dir));
   const store: FreeStore = dryRun
     ? {
         async write(p, data) {

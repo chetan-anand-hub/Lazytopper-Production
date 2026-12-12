@@ -254,3 +254,32 @@ test("kit: accepted by the validator (subject may be omitted or All), kept out o
   bad2.resources[3].kind = "answer_key" as never;
   assert.throws(() => parseReleaseManifest(bad2), /unknown kind/);
 });
+
+// WM-FREE-1 (owner ruling 12 Dec 2026): the published free files carry the LazyTopper watermark.
+test("stampRelease: verifies as downloaded, stamps every PDF, re-pins bytes + sha256 to the stamped file, deterministically", async () => {
+  const { PDFDocument, StandardFonts } = await import("pdf-lib");
+  const { stampRelease } = await import("./stampRelease");
+  const { readWatermark } = await import("../lib/stampFreeWatermark");
+  const real = async (pages: number): Promise<Uint8Array> => {
+    const doc = await PDFDocument.create({ updateMetadata: false });
+    const font = await doc.embedFont(StandardFonts.Helvetica);
+    for (let i = 0; i < pages; i++) doc.addPage([595.28, 841.89]).drawText(`Q${i + 1}`, { x: 50, y: 780, size: 12, font });
+    return doc.save();
+  };
+  const data = await real(2);
+  const manifest: ReleaseManifest = {
+    version: 1,
+    resources: [{ id: "mcq-maths-circles", kind: "mcq_bank", subject: "Maths", chapter: "Circles", title: "Circles", file: "c.pdf", bytes: data.length, sha256: sha256Hex(data), pages: 2, questions: 10 }],
+  };
+  const a = await stampRelease({ manifest, assets: new Map([["c.pdf", data]]) });
+  const b = await stampRelease({ manifest, assets: new Map([["c.pdf", data]]) });
+  const stamped = a.assets.get("c.pdf") as Uint8Array;
+  assert.equal(a.stamped, 1);
+  assert.deepEqual(a.manifest.resources[0], { ...manifest.resources[0], bytes: stamped.length, sha256: sha256Hex(stamped) });
+  assert.equal(sha256Hex(b.assets.get("c.pdf") as Uint8Array), sha256Hex(stamped));
+  assert.deepEqual(await readWatermark(stamped), { doc: true, pages: ["Stamped", "Stamped"] });
+  // the stamped release then passes the publish's own verification
+  await planFreeRelease(a.manifest, a.assets);
+  // a file that does not match its manifest is refused BEFORE anything is stamped
+  await assert.rejects(stampRelease({ manifest, assets: new Map([["c.pdf", await real(1)]]) }), /does not match|bytes/);
+});
