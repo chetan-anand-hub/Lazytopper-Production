@@ -152,23 +152,24 @@ function rulesText({ transport, hasAnyTyped, anyScheme, subjectMode, nonce, docM
     // omits it (review 1: no Maths leak). GRADER_SCIFACT_1_DISABLED=1 omits it everywhere (trunk byte-identical).
     ...(R.SCIFACT_OFF || subjectMode === 'maths' ? [] : [scienceFactCheckFor(examClass)]),
     ...(transport === 'document' ? [R.PAGE_INVENTORY_PROMPT] : []),
-    R.ECF_RULES_PROMPT,
-    R.DEPARTURE_RULES_PROMPT,
-    R.ECF_CASE_LAW_PROMPT,
-    R.PARTS_PROMPT,
+    // SYNC-TRUNK-2: GRADER-SETUP-B-1's re-worded rules are Class 10's; a Class 12 paper keeps dev/class12's text (rules.cjs rulebookTextFor).
+    R.rulebookTextFor('ECF_RULES_PROMPT', examClass),
+    R.rulebookTextFor('DEPARTURE_RULES_PROMPT', examClass),
+    R.rulebookTextFor('ECF_CASE_LAW_PROMPT', examClass),
+    R.rulebookTextFor('PARTS_PROMPT', examClass),
     R.UNATTEMPTED_AND_WITHDRAWN_PROMPT,
     honestHead + ' NEVER guess a mark, and NEVER record an unreadable/absent answer as 0. Only grade answers you can actually read. A legible non-attempt phrase ("Don\'t know") or an answer crossed out completely with nothing in its place is READ — it is unattempted, never couldNotRead.',
     R.ANSWER_MISMATCH_PROMPT,
     R.NO_WORKING_PROMPT,
     R.stateSymbolsText('PRESENTATION_PROMPT', subjectMode),
-    R.stateSymbolsText('SCIENCE_EQUATIONS_PROMPT', subjectMode),
-    R.stateSymbolsText('SCIENCE_CASE_LAW_PROMPT', subjectMode),
+    R.stateSymbolsTextFor('SCIENCE_EQUATIONS_PROMPT', subjectMode, examClass),
+    R.stateSymbolsTextFor('SCIENCE_CASE_LAW_PROMPT', subjectMode, examClass),
     R.DIAGRAM_FAILSAFE_PROMPT,
     R.WORD_PROBLEM_FINAL_ANSWER_PROMPT,
     R.OBJECTIVE_PROMPT,
     // GRADER-HALFMARK-1 R1 (owner ruling 9 Dec 2026): a whole 1-mark question is 0 or 1 — every subject; the mark itself is
     // deterministic (postprocess snapOneMarkQuestion). GRADER_HALFMARK_1M_DISABLED=1 renders trunk's two sentences.
-    R.FINAL_ANSWER_PROMPT_R1,
+    R.rulebookTextFor('FINAL_ANSWER_PROMPT_R1', examClass),
     // GRADER-CREDIT-1 (owner rulings A and B, 5 Nov 2026) — in the ONE rulebook, so every transport and both
     // entry points (handleCheckSolution and gradeStructuredSet, via core.gradeSet) carry them.
     R.SEPARATE_VALUES_PROMPT_R1,

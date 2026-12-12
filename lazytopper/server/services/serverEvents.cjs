@@ -27,6 +27,10 @@
 const crypto = require('crypto');
 const { isPackProduct } = require('./packProducts.cjs');
 const { isTopupProduct } = require('./passPricing.cjs');
+// Review N5 (CHECKS-POLICY-1): a Rs 29 re-check is a usage add-on, like a top-up - never a Purchase / InitiateCheckout conversion.
+const { isRecheckProduct } = require('./recheckTopup.cjs');
+/** Products that send NO ad conversion event (top-ups, the re-check). PURE. */
+const noConversion = (passType) => isTopupProduct(passType) || isRecheckProduct(passType);
 
 const DEFAULT_PIXEL_ID = '2018097265518900';
 const DEFAULT_GA4_ID = 'G-1T8Q12H4RQ';
@@ -395,7 +399,7 @@ function createServerEvents(deps = {}) {
   /**
    * A server-verified paid order: Meta `Purchase` (pass AND pack, META-PURCHASE-UNIFY-1; a pack is `PackPurchase` only under
    * META_PACK_AS_PURCHASE_DISABLED) + GA4 `purchase`. Once per order across
-   * verify + webhook + status. Top-ups send nothing (the browser sends none). Resolves; never rejects.
+   * verify + webhook + status. Top-ups and the Rs 29 re-check send nothing (review N5). Resolves; never rejects.
    */
   async function orderPaid({ orderId, payment } = {}) {
     try {
@@ -406,7 +410,7 @@ function createServerEvents(deps = {}) {
       if (metaOn) {
         jobs.push(() =>
           sendPaidChannel('meta', orderId, pay, async (order) => {
-            if (isTopupProduct(order.passType)) return true;
+            if (noConversion(order.passType)) return true;
             if (metaExcluded(order.uid)) { count('meta.excluded'); return 'excluded'; } // META-CAPI-EXCLUDE-1: nothing sent; settled as 'excluded' (claim treats it like 'sent': never retried)
             const paid = metaPaidEvent(order, packAsPurchase);
             const s = order.adSignals || {};
@@ -426,7 +430,7 @@ function createServerEvents(deps = {}) {
       if (ga4On) {
         jobs.push(() =>
           sendPaidChannel('ga4', orderId, pay, async (order) => {
-            if (isTopupProduct(order.passType)) return true;
+            if (noConversion(order.passType)) return true;
             return sendGa4Body(buildGa4Purchase({ orderId, order, signals: order.adSignals }));
           }),
         );
@@ -458,7 +462,7 @@ function createServerEvents(deps = {}) {
       if (metaExcluded(uid)) return; // META-CAPI-EXCLUDE-1
       const isPack = isPackProduct(passType);
       if (!isPack && truthy(env.META_IC_SERVER_ALL_DISABLED)) return;
-      if (!isPack && isTopupProduct(passType)) return; // a top-up sends no Purchase either
+      if (!isPack && noConversion(passType)) return; // a top-up / re-check sends no conversion either (N5)
       const value = orderValueInr({ amountPaise });
       await sendMetaEvent(
         buildMetaEvent({

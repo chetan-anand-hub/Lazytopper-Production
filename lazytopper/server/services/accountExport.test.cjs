@@ -211,6 +211,10 @@ function realSeed(uid = UID) {
     [`packEntitlements/${uid}`]: { updatedAt: '2026-10-27T06:30:00.000Z' },
     [`packEntitlements/${uid}/packs/pack_chapter:triangles`]: { packId: 'pack_chapter:triangles', sku: 'pack_chapter', target: 'triangles', pricePaidInr: 49, paidAt: 1790490600000, orderId: 'order_P1', paymentRef: 'pay_P1', creditedToPass: false },
     [`packEntitlements/${uid}/grants/pay_P1`]: { paymentRef: 'pay_P1', packId: 'pack_chapter:triangles', orderId: 'order_P1', grantedAt: '2026-10-27T06:30:00.000Z' },
+    // CHECKS-POLICY-1: one paid Rs 29 re-check (the grant marker) and a FIELD-KEYED marking report.
+    [`packEntitlements/${uid}/recheckGrants/pay_R1`]: { paymentRef: 'pay_R1', orderId: 'order_R1', paperKey: 'TS-FM-M1', grantedAt: '2026-12-20T06:30:00.000Z' },
+    'markingReports/u_report_1': { uid, worksheetId: 'fm-ts1-m1--abc', questions: [21], reason: 'my answer matches the key', status: 'open' },
+    'markingReports/z_report_1': { uid: OTHER, worksheetId: 'fm-ts1-m1--xyz', questions: [3], reason: 'other student', status: 'open' },
     // METER-1. The parent is seeded only so the map-driven "every location carries data"
     // test has a row to find; production never writes it (see the phantom-parent test).
     [`usageLedger/${uid}`]: {},

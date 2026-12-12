@@ -1,0 +1,838 @@
+{
+ "_about": "GRADER-SETUP-B-1 synthetic Class 10 cases (12 Dec 2026) for the owner rulings the golden set does not exercise: (a) a wrong set-up in part (i) whose value part (ii) uses; (b) a check step on a carried wrong value; (c) a wrong method with a ticked-looking final answer; (d)-(f) controls (arithmetic slip ECF, signed givens beside a wrong formula, an independent later part). Typed answers with a stored scheme (no scheme generation). expected = the strict reading of the rulings; observed = the live gemini-3.8-flash marks (new = SETUP-B on head a4e9b6f0, old = GRADER_SETUP_B_DISABLED=1). records = every live reply that graded (timeouts / MAX_TOKENS misses dropped). Replayed zero-call by golden.test.cjs §12h.",
+ "model": "gemini-3.8-flash",
+ "cases": [
+  {
+   "id": "SB-A-SETUP-LATER-PART",
+   "ruling": "(a) B1+B2: a WRONG SET-UP in (i) (perimeter written as l + b) loses the forming step AND the solving that depends on it; part (ii) uses the set-up-derived wrong value, so its dependent work earns nothing. Old rules (ruling 3): forming lost, solving and (ii) earn ECF.",
+   "expected": {
+    "new": 0,
+    "old": 2
+   },
+   "request": {
+    "question": "The length of a rectangular field is 4 m more than its breadth and its perimeter is 40 m.\n(i) Form a linear equation and find the breadth of the field.\n(ii) Find the area of the field.",
+    "subject": "Maths",
+    "topic": "Pair of Linear Equations in Two Variables",
+    "marks": 3,
+    "solutionSteps": [
+     "(i) Let breadth = b m, length = (b + 4) m; perimeter: 2(b + b + 4) = 40 [1]",
+     "(i) 4b + 8 = 40 ⇒ b = 8 m [1]",
+     "(ii) length = 12 m; area = 12 × 8 = 96 m² [1]"
+    ],
+    "finalAnswer": "(i) breadth = 8 m (ii) area = 96 m²",
+    "textAnswer": "(i) Let breadth = b m, so length = (b + 4) m.\nPerimeter = length + breadth\nb + (b + 4) = 40\n2b + 4 = 40\n2b = 36\nb = 18 m\n(ii) Length = 18 + 4 = 22 m\nArea = 22 × 18 = 396 m²"
+   },
+   "observed": {
+    "new": 0.5,
+    "old": 2
+   },
+   "liveNote": "Live (2 runs each): new 0.5, 0.5; old 2, 2. New rules: the wrong perimeter set-up, the solving and part (ii) all earn 0; the ½ is the correct variable definition (length = b + 4), independent work the fixed prompt keeps (lenient by ½ against the strict expectation, not a false penalty). Old: ECF 2."
+  },
+  {
+   "id": "SB-B-CHECK-ON-CARRIED",
+   "ruling": "(b) B3: the roots are read with the wrong signs (silly, −1 there); the verification applies the check to the carried wrong roots and earns nothing. Old rules (d): an honest check on the carried value earned its mark (ECF).",
+   "expected": {
+    "new": 1,
+    "old": 2
+   },
+   "request": {
+    "question": "Find the roots of the quadratic equation x² − 5x + 6 = 0 by factorisation and verify the sum of the roots using the relation between zeroes and coefficients.",
+    "subject": "Maths",
+    "topic": "Quadratic Equations",
+    "marks": 3,
+    "solutionSteps": [
+     "Splitting the middle term: x² − 2x − 3x + 6 = 0 ⇒ (x − 2)(x − 3) = 0 [1]",
+     "Roots: x = 2 and x = 3 [1]",
+     "Verification: sum = 2 + 3 = 5 = −b/a = 5 [1]"
+    ],
+    "finalAnswer": "x = 2, x = 3",
+    "textAnswer": "x² − 5x + 6 = 0\nx² − 2x − 3x + 6 = 0\nx(x − 2) − 3(x − 2) = 0\n(x − 2)(x − 3) = 0\nx = −2 or x = −3\nVerification: sum of roots = (−2) + (−3) = −5\n−b/a = −(−5)/1 = 5\nThe sum −5 does not match 5."
+   },
+   "observed": {
+    "new": 1,
+    "old": 2.5
+   },
+   "liveNote": "Live (2 runs each): new 1, 1; old 2.5, 2.5. New: the check on the wrong roots earns 0 (B3) and the sign slip 0. Old gave the check 1 (ECF) and the slip ½."
+  },
+  {
+   "id": "SB-C-WRONG-METHOD-TICKED-ANSWER",
+   "ruling": "(c) B1/B5: the sum is taken as n × (last term) — a wrong method; the correct last term is independent work but the scheme does not pay it on its own; the sum and its answer depend on the wrong method and earn nothing. Expected 0 under both rules (old: case law 11 also zeroes it); a ½ for the last term is the most a lenient reading gives.",
+   "expected": {
+    "new": 0,
+    "old": 0
+   },
+   "request": {
+    "question": "Find the sum of the first 20 terms of the AP 3, 7, 11, 15, …",
+    "subject": "Maths",
+    "topic": "Arithmetic Progressions",
+    "marks": 2,
+    "solutionSteps": [
+     "a = 3, d = 4; S20 = 20/2 [2 × 3 + 19 × 4] [1]",
+     "= 10 × 82 = 820 [1]"
+    ],
+    "finalAnswer": "820",
+    "textAnswer": "a = 3, d = 4\nLast term a20 = 3 + 19 × 4 = 79\nSum of 20 terms = number of terms × last term\n= 20 × 79\n= 1580\nSum = 1580"
+   },
+   "observed": {
+    "new": 1,
+    "old": null
+   },
+   "liveNote": "Live: new 1 (1 graded run of 3; 2 timeouts / MAX_TOKENS); old: no grade in 3 attempts. New gave a, d ½ and a20 ½ as independent correct work, the wrong sum formula and its answer 0: the wrong method costs 1 of 2, not only ½, but ½ above the strict expectation (the scheme does not pay a20). GENEROUS, flagged."
+  },
+  {
+   "id": "SB-D-CONTROL-ARITH-ECF",
+   "ruling": "(d) CONTROL: an ARITHMETIC slip in (i) (9 × 3 written as 24) is performed wrongly; (ii) correctly uses the student's own a10 and keeps its marks (ECF). Same under both rules: 2.",
+   "expected": {
+    "new": 2,
+    "old": 2
+   },
+   "request": {
+    "question": "For the AP 5, 8, 11, 14, …\n(i) Find its 10th term.\n(ii) Find the sum of its first 10 terms.",
+    "subject": "Maths",
+    "topic": "Arithmetic Progressions",
+    "marks": 3,
+    "solutionSteps": [
+     "(i) a10 = 5 + 9 × 3 = 32 [1]",
+     "(ii) S10 = 10/2 (a + a10) [1]",
+     "(ii) = 5 × (5 + 32) = 185 [1]"
+    ],
+    "finalAnswer": "(i) 32 (ii) 185",
+    "textAnswer": "(i) a = 5, d = 3\na10 = a + 9d = 5 + 9 × 3 = 5 + 24 = 29\n(ii) S10 = 10/2 (a + a10)\n= 5 × (5 + 29)\n= 5 × 34 = 170"
+   },
+   "observed": {
+    "new": 2,
+    "old": 2
+   },
+   "liveNote": "Live: new 2, old 2. ECF survives the arithmetic slip under both."
+  },
+  {
+   "id": "SB-E-CONTROL-SIGNED-GIVENS",
+   "ruling": "(e) CONTROL: correctly signed givens (u = −20 cm, f = +10 cm) beside the wrong (mirror) formula keep their ½; the formula and everything computed from it earn nothing. ½ under both rules.",
+   "expected": {
+    "new": 0.5,
+    "old": 0.5
+   },
+   "request": {
+    "question": "An object is placed 20 cm in front of a convex lens of focal length 10 cm. Using the lens formula, find the position of the image.",
+    "subject": "Science",
+    "topic": "Light - Reflection and Refraction",
+    "marks": 2,
+    "solutionSteps": [
+     "Given with signs: u = −20 cm, f = +10 cm [½]",
+     "Lens formula 1/v − 1/u = 1/f [½]",
+     "1/v = 1/10 − 1/20 = 1/20 [½]",
+     "v = +20 cm (behind the lens) [½]"
+    ],
+    "finalAnswer": "v = +20 cm",
+    "textAnswer": "u = −20 cm, f = +10 cm\n1/v + 1/u = 1/f\n1/v = 1/f − 1/u = 1/10 + 1/20 = 3/20\nv = 20/3 = 6.67 cm"
+   },
+   "observed": {
+    "new": 0.5,
+    "old": 0.5
+   },
+   "liveNote": "Live: new 0.5, old 0.5. The signed givens keep their ½ beside the mirror formula."
+  },
+  {
+   "id": "SB-F-CONTROL-INDEPENDENT-PART",
+   "ruling": "(f) CONTROL: (i) names the wrong reaction type (conceptual, 0); (ii) is INDEPENDENT of (i) and is correct, so it keeps its marks. 1 under both rules.",
+   "expected": {
+    "new": 1,
+    "old": 1
+   },
+   "request": {
+    "question": "Calcium carbonate is heated: CaCO₃ → CaO + CO₂.\n(i) Name the type of this reaction.\n(ii) Name the gas evolved and give one test for it.",
+    "subject": "Science",
+    "topic": "Chemical Reactions and Equations",
+    "marks": 2,
+    "solutionSteps": [
+     "(i) Thermal decomposition reaction [1]",
+     "(ii) Carbon dioxide [½]; it turns lime water milky [½]"
+    ],
+    "finalAnswer": "(i) decomposition (ii) CO₂, turns lime water milky",
+    "textAnswer": "(i) It is a combination reaction.\n(ii) The gas evolved is carbon dioxide. When it is passed through lime water, the lime water turns milky."
+   },
+   "observed": {
+    "new": 1,
+    "old": 1
+   },
+   "liveNote": "Live: new 1, old 1. The independent part (ii) keeps its marks."
+  }
+ ],
+ "records": [
+  {
+   "jobKey": "SYN.SB-B-CHECK-ON-CARRIED",
+   "run": "n1",
+   "rules": "new",
+   "entry": "single",
+   "surface": "CI-SINGLE",
+   "caseIds": [
+    "SB-B-CHECK-ON-CARRIED"
+   ],
+   "qNumbers": {
+    "SB-B-CHECK-ON-CARRIED": 1
+   },
+   "requestDigest": "8c9971c2c2eb8b955c71e1af2e89556bdd972f17a77b10f01ecebd10841999e9",
+   "model": "gemini-3.8-flash",
+   "thinkingBudget": -1,
+   "handlerStatus": 200,
+   "wallMs": 39058,
+   "bodyDigest": "86d1026d51527da494ce563d622bea50b5de9ae029a4081d02aeb1ec5cb460f6",
+   "harnessError": null,
+   "calls": [
+    {
+     "ok": true,
+     "text": "{\"results\":[{\"qNumber\":1,\"subject\":\"Maths\",\"couldNotRead\":false,\"note\":null,\"addressesQuestion\":\"yes\",\"mismatchEvidence\":null,\"rubric\":[{\"point\":\"Factorising the quadratic equation by splitting the middle term\",\"marks\":1},{\"point\":\"Finding the roots of the quadratic equation (x = 2, x = 3)\",\"marks\":1},{\"point\":\"Verifying the relation between sum of zeroes and coefficients\",\"marks\":1}],\"marksAwarded\":1,\"annotatedSteps\":[{\"stepNumber\":1,\"part\":null,\"description\":\"Factorise the quadratic equation by splitting the middle term\",\"studentWork\":\"x² − 5x + 6 = 0 x² − 2x − 3x + 6 = 0 x(x − 2) − 3(x − 2) = 0 (x − 2)(x − 3) = 0\",\"status\":\"correct\",\"marksAvailable\":1,\"marksAwarded\":1,\"marksDeducted\":0,\"teacherAnnotation\":\"✓ Correctly factorised to (x − 2)(x − 3) = 0.\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":null,\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":2,\"part\":null,\"description\":\"Find the roots from the linear factors\",\"studentWork\":\"x = −2 or x = −3\",\"status\":\"incorrect\",\"marksAvailable\":1,\"marksAwarded\":0,\"marksDeducted\":1,\"teacherAnnotation\":\"× Roots read off factors with wrong signs: (x − 2)(x − 3) = 0 gives x = 2 or x = 3.\",\"mistakeType\":\"silly\",\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"x − 2 = 0 ⇒ x = 2; x − 3 = 0 ⇒ x = 3\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":3,\"part\":null,\"description\":\"Verify the relation between sum of roots and coefficients\",\"studentWork\":\"Verification: sum of roots = (−2) + (−3) = −5 −b/a = −(−5)/1 = 5 The sum −5 does not match 5.\",\"status\":\"incorrect\",\"marksAvailable\":1,\"marksAwarded\":0,\"marksDeducted\":0,\"teacherAnnotation\":\"× Verification does not hold because incorrect roots were carried forward.\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"Sum of roots = 2 + 3 = 5; −b/a = −(−5)/1 = 5; Sum = −b/a verified.\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false}],\"mistakeSummary\":{\"conceptual\":0,\"calculation\":0,\"silly\":1,\"presentation\":0},\"studentFinalAnswer\":\"x = −2 or x = −3\",\"finalAnswerCorrect\":false,\"teacherNote\":\"You factorised the quadratic equation correctly. However, solving (x − 2) = 0 and (x − 3) = 0 gives x = 2 and x = 3, not −2 and −3. This sign slip prevented your verification step from matching.\"}],\"summary\":\"Your factorisation by splitting the middle term was done accurately. Be careful when finding roots from linear factors so that signs are not inverted. Remember that when a verification check fails to match, it indicates an earlier error in the roots.\"}",
+     "finishReason": "STOP",
+     "http": [
+      {
+       "httpStatus": 200,
+       "errClass": null,
+       "latencyMs": 38957,
+       "finishReason": "STOP",
+       "responseId": "D3cda6erBYCc_uMP_LvI8QI",
+       "modelVersion": "gemini-3.8-flash",
+       "model": "gemini-3.8-flash",
+       "thinkingBudget": -1,
+       "promptTokens": 13960,
+       "cachedTokens": 0,
+       "outputTokens": 789,
+       "thinkingTokens": 5722
+      }
+     ],
+     "chunkKey": "q0",
+     "attempt": 1
+    }
+   ]
+  },
+  {
+   "jobKey": "SYN.SB-A-SETUP-LATER-PART",
+   "run": "n1",
+   "rules": "new",
+   "entry": "single",
+   "surface": "CI-SINGLE",
+   "caseIds": [
+    "SB-A-SETUP-LATER-PART"
+   ],
+   "qNumbers": {
+    "SB-A-SETUP-LATER-PART": 1
+   },
+   "requestDigest": "725d5174dd745e4ce9bd1f65e132c24158d5e2fa4376ee592d7a3f5d81ff2922",
+   "model": "gemini-3.8-flash",
+   "thinkingBudget": -1,
+   "handlerStatus": 200,
+   "wallMs": 69775,
+   "bodyDigest": "eaee0a9dbfe87950b852129a36df4c46530505d99fb8b99ddfbf54f48ae77caa",
+   "harnessError": null,
+   "calls": [
+    {
+     "ok": true,
+     "text": "{\"results\":[{\"qNumber\":1,\"subject\":\"Maths\",\"couldNotRead\":false,\"note\":null,\"addressesQuestion\":\"yes\",\"mismatchEvidence\":null,\"rubric\":[{\"point\":\"Expressing length in terms of breadth (length = b + 4)\",\"marks\":0.5},{\"point\":\"Forming the correct linear equation for perimeter: 2(b + b + 4) = 40\",\"marks\":0.5},{\"point\":\"Solving the equation to find breadth (b = 8 m)\",\"marks\":1},{\"point\":\"Finding length (12 m) and calculating area of the field (96 m²)\",\"marks\":1}],\"marksAwarded\":0.5,\"annotatedSteps\":[{\"stepNumber\":1,\"part\":\"(i)\",\"description\":\"Defining variable and expressing length in terms of breadth\",\"studentWork\":\"(i) Let breadth = b m, so length = (b + 4) m.\",\"status\":\"correct\",\"marksAvailable\":0.5,\"marksAwarded\":0.5,\"marksDeducted\":0,\"teacherAnnotation\":\"✓ Correctly assumed breadth and represented length as b + 4.\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":null,\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":2,\"part\":\"(i)\",\"description\":\"Forming linear equation using perimeter of rectangle\",\"studentWork\":\"Perimeter = length + breadth b + (b + 4) = 40\",\"status\":\"incorrect\",\"marksAvailable\":0.5,\"marksAwarded\":0,\"marksDeducted\":0.5,\"teacherAnnotation\":\"× Incorrect perimeter formula used; perimeter of a rectangle is 2(length + breadth), not length + breadth.\",\"mistakeType\":\"conceptual\",\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"Perimeter = 2(length + breadth) ⇒ 2(b + b + 4) = 40\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":3,\"part\":\"(i)\",\"description\":\"Solving equation to find breadth\",\"studentWork\":\"2b + 4 = 40 2b = 36 b = 18 m\",\"status\":\"incorrect\",\"marksAvailable\":1,\"marksAwarded\":0,\"marksDeducted\":0,\"teacherAnnotation\":\"× Solved from an incorrectly formed equation; dependent solving work scores no marks.\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"4b + 8 = 40 ⇒ 4b = 32 ⇒ b = 8 m\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":4,\"part\":\"(ii)\",\"description\":\"Calculating length and area of the field\",\"studentWork\":\"(ii) Length = 18 + 4 = 22 m Area = 22 × 18 = 396 m²\",\"status\":\"incorrect\",\"marksAvailable\":1,\"marksAwarded\":0,\"marksDeducted\":0,\"teacherAnnotation\":\"× Calculated using the incorrect breadth from part (i); dependent work scores no marks.\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"Length = 8 + 4 = 12 m; Area = 12 m × 8 m = 96 m²\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false}],\"mistakeSummary\":{\"conceptual\":1,\"calculation\":0,\"silly\":0,\"presentation\":0},\"studentFinalAnswer\":\"b = 18 m; Area = 22 × 18 = 396 m²\",\"finalAnswerCorrect\":false,\"teacherNote\":\"You represented the relationship between length and breadth correctly, but perimeter of a rectangle is 2(length + breadth). Because the equation was set up with an incorrect formula, all subsequent dependent calculations could not earn marks.\"}],\"summary\":\"Good start on defining algebraic expressions for geometric dimensions. Be sure to double-check standard mensuration formulae like 2(l + b) for perimeter before setting up equations, as an incorrect set-up invalidates the downstream working.\"}",
+     "finishReason": "STOP",
+     "http": [
+      {
+       "httpStatus": 200,
+       "errClass": null,
+       "latencyMs": 69747,
+       "finishReason": "STOP",
+       "responseId": "D3cda96aBvP3jrEPkJm68AI",
+       "modelVersion": "gemini-3.8-flash",
+       "model": "gemini-3.8-flash",
+       "thinkingBudget": -1,
+       "promptTokens": 14015,
+       "cachedTokens": 0,
+       "outputTokens": 942,
+       "thinkingTokens": 10572
+      }
+     ],
+     "chunkKey": "q0",
+     "attempt": 1
+    }
+   ]
+  },
+  {
+   "jobKey": "SYN.SB-C-WRONG-METHOD-TICKED-ANSWER",
+   "run": "n1",
+   "rules": "new",
+   "entry": "single",
+   "surface": "CI-SINGLE",
+   "caseIds": [
+    "SB-C-WRONG-METHOD-TICKED-ANSWER"
+   ],
+   "qNumbers": {
+    "SB-C-WRONG-METHOD-TICKED-ANSWER": 1
+   },
+   "requestDigest": "b2b19549ec6be46a2b4de96d06f9e729b625031de3df7d5cc6baf676c10ef88c",
+   "model": "gemini-3.8-flash",
+   "thinkingBudget": -1,
+   "handlerStatus": 200,
+   "wallMs": 81852,
+   "bodyDigest": "59057fb3be7d8e3bd134ae905ebf3d24c06d21edade9962a61179c0d382e397e",
+   "harnessError": null,
+   "calls": [
+    {
+     "ok": true,
+     "text": "{\"results\":[{\"qNumber\":1,\"subject\":\"Maths\",\"couldNotRead\":false,\"note\":null,\"addressesQuestion\":\"yes\",\"mismatchEvidence\":null,\"rubric\":[{\"point\":\"Identifying first term a = 3 and common difference d = 4\",\"marks\":0.5},{\"point\":\"Calculating the 20th term a₂₀ = 79\",\"marks\":0.5},{\"point\":\"Stating the formula for the sum of n terms of an AP\",\"marks\":0.5},{\"point\":\"Calculating the correct sum S₂₀ = 820\",\"marks\":0.5}],\"marksAwarded\":1,\"annotatedSteps\":[{\"stepNumber\":1,\"part\":null,\"description\":\"Identify first term a and common difference d\",\"studentWork\":\"a = 3, d = 4\",\"status\":\"correct\",\"marksAvailable\":0.5,\"marksAwarded\":0.5,\"marksDeducted\":0,\"teacherAnnotation\":\"✓ Correctly identified a = 3 and d = 4.\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":null,\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":2,\"part\":null,\"description\":\"Calculate the 20th term a₂₀\",\"studentWork\":\"Last term a20 = 3 + 19 × 4 = 79\",\"status\":\"correct\",\"marksAvailable\":0.5,\"marksAwarded\":0.5,\"marksDeducted\":0,\"teacherAnnotation\":\"✓ a₂₀ = 3 + 19 × 4 = 79.\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":null,\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":3,\"part\":null,\"description\":\"State formula for sum of n terms\",\"studentWork\":\"Sum of 20 terms = number of terms × last term\",\"status\":\"incorrect\",\"marksAvailable\":0.5,\"marksAwarded\":0,\"marksDeducted\":0.5,\"teacherAnnotation\":\"× Incorrect formula: sum of AP terms is Sₙ = n/2(a + l), not n × l.\",\"mistakeType\":\"conceptual\",\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"Sₙ = n/2(a + l)\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":4,\"part\":null,\"description\":\"Substitute values into sum formula\",\"studentWork\":\"= 20 × 79\",\"status\":\"incorrect\",\"marksAvailable\":0,\"marksAwarded\":0,\"marksDeducted\":0,\"teacherAnnotation\":\"× Step depends on incorrect formula.\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"S₂₀ = 20/2(3 + 79)\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":5,\"part\":null,\"description\":\"Calculate sum of 20 terms\",\"studentWork\":\"= 1580\",\"status\":\"incorrect\",\"marksAvailable\":0.5,\"marksAwarded\":0,\"marksDeducted\":0,\"teacherAnnotation\":\"× Calculation follows incorrect formula.\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"= 10 × 82 = 820\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":6,\"part\":null,\"description\":\"State final sum\",\"studentWork\":\"Sum = 1580\",\"status\":\"incorrect\",\"marksAvailable\":0,\"marksAwarded\":0,\"marksDeducted\":0,\"teacherAnnotation\":\"× Final answer is incorrect due to wrong formula.\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"Sum = 820\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false}],\"mistakeSummary\":{\"conceptual\":1,\"calculation\":0,\"silly\":0,\"presentation\":0},\"studentFinalAnswer\":\"Sum = 1580\",\"finalAnswerCorrect\":false,\"teacherNote\":\"You correctly identified the first term, common difference, and computed the 20th term accurately. However, the sum of an AP is given by Sₙ = n/2(a + l) rather than n × l, which led to an incorrect sum.\"}],\"summary\":\"You showed solid understanding in identifying AP parameters and calculating individual terms. Make sure to review the standard formulas for the sum of an AP, specifically Sₙ = n/2(a + l) and Sₙ = n/2[2a + (n - 1)d]. With the right formula in place, you will easily secure full marks.\"}",
+     "finishReason": "STOP",
+     "http": [
+      {
+       "httpStatus": 200,
+       "errClass": null,
+       "latencyMs": 81745,
+       "finishReason": "STOP",
+       "responseId": "rXcda9S_O4j6-sAP8uugwQc",
+       "modelVersion": "gemini-3.8-flash",
+       "model": "gemini-3.8-flash",
+       "thinkingBudget": -1,
+       "promptTokens": 13866,
+       "cachedTokens": 0,
+       "outputTokens": 1094,
+       "thinkingTokens": 13084
+      }
+     ],
+     "chunkKey": "q0",
+     "attempt": 1
+    }
+   ]
+  },
+  {
+   "jobKey": "SYN.SB-D-CONTROL-ARITH-ECF",
+   "run": "n1",
+   "rules": "new",
+   "entry": "single",
+   "surface": "CI-SINGLE",
+   "caseIds": [
+    "SB-D-CONTROL-ARITH-ECF"
+   ],
+   "qNumbers": {
+    "SB-D-CONTROL-ARITH-ECF": 1
+   },
+   "requestDigest": "86198bf327b3d0accfecf5a76166f3828583ffde4d7bec84023c8de5c819682a",
+   "model": "gemini-3.8-flash",
+   "thinkingBudget": -1,
+   "handlerStatus": 200,
+   "wallMs": 90842,
+   "bodyDigest": "b15a5d34c79fa4d6d05f888c4a58baa8f786a3da986d32db9949dc5f8d3e0a98",
+   "harnessError": null,
+   "calls": [
+    {
+     "ok": true,
+     "text": "{\"results\":[{\"qNumber\":1,\"subject\":\"Maths\",\"couldNotRead\":false,\"note\":null,\"addressesQuestion\":\"yes\",\"mismatchEvidence\":null,\"rubric\":[{\"point\":\"Finding the 10th term of the AP (a₁₀ = 32)\",\"marks\":1},{\"point\":\"Formula and substitution for the sum of the first 10 terms S₁₀\",\"marks\":1},{\"point\":\"Calculating the sum of the first 10 terms (S₁₀ = 185)\",\"marks\":1}],\"marksAwarded\":2,\"annotatedSteps\":[{\"stepNumber\":1,\"part\":\"(i)\",\"description\":\"Finding the 10th term of the AP\",\"studentWork\":\"(i) a = 5, d = 3 a10 = a + 9d = 5 + 9 × 3 = 5 + 24 = 29\",\"status\":\"incorrect\",\"marksAvailable\":1,\"marksAwarded\":0,\"marksDeducted\":1,\"teacherAnnotation\":\"× Calculation error: 9 × 3 = 27, giving a₁₀ = 5 + 27 = 32, not 29.\",\"mistakeType\":\"calculation\",\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"a = 5, d = 3; a10 = a + 9d = 5 + 9 × 3 = 5 + 27 = 32\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":2,\"part\":\"(ii)\",\"description\":\"Formula and substitution for sum of first 10 terms\",\"studentWork\":\"(ii) S10 = 10/2 (a + a10) = 5 × (5 + 29)\",\"status\":\"correct\",\"marksAvailable\":1,\"marksAwarded\":1,\"marksDeducted\":0,\"teacherAnnotation\":\"✓ Correct formula and substitution (using carried-forward value of a₁₀).\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":null,\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":3,\"part\":\"(ii)\",\"description\":\"Calculation of the sum of first 10 terms\",\"studentWork\":\"= 5 × 34 = 170\",\"status\":\"correct\",\"marksAvailable\":1,\"marksAwarded\":1,\"marksDeducted\":0,\"teacherAnnotation\":\"✓ Correct calculation carried forward from student's value (5 × 34 = 170).\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":null,\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false}],\"mistakeSummary\":{\"conceptual\":0,\"calculation\":1,\"silly\":0,\"presentation\":0},\"studentFinalAnswer\":\"(i) 29, (ii) 170\",\"finalAnswerCorrect\":false,\"teacherNote\":\"You used the correct standard formulas for both parts. An arithmetic slip in part (i) where 9 × 3 was calculated as 24 instead of 27 cost you the 10th term mark, but full credit was preserved for part (ii) under error carried forward.\"}],\"summary\":\"Strong conceptual foundation shown in applying arithmetic progression formulas. Double-check single-digit multiplications to prevent losing straightforward marks. Your step-by-step presentation and working structure are well organized.\"}",
+     "finishReason": "STOP",
+     "http": [
+      {
+       "httpStatus": 200,
+       "errClass": null,
+       "latencyMs": 90789,
+       "finishReason": "STOP",
+       "responseId": "rXcda8W3PIrH_PUP3b6f6Aw",
+       "modelVersion": "gemini-3.8-flash",
+       "model": "gemini-3.8-flash",
+       "thinkingBudget": -1,
+       "promptTokens": 13960,
+       "cachedTokens": 0,
+       "outputTokens": 774,
+       "thinkingTokens": 13743
+      }
+     ],
+     "chunkKey": "q0",
+     "attempt": 1
+    }
+   ]
+  },
+  {
+   "jobKey": "SYN.SB-F-CONTROL-INDEPENDENT-PART",
+   "run": "n1",
+   "rules": "new",
+   "entry": "single",
+   "surface": "CI-SINGLE",
+   "caseIds": [
+    "SB-F-CONTROL-INDEPENDENT-PART"
+   ],
+   "qNumbers": {
+    "SB-F-CONTROL-INDEPENDENT-PART": 1
+   },
+   "requestDigest": "98ef87a8c3e55721756c6b1ca9a4b2def59d8884be1ccdce263f931fc9d01040",
+   "model": "gemini-3.8-flash",
+   "thinkingBudget": -1,
+   "handlerStatus": 200,
+   "wallMs": 12770,
+   "bodyDigest": "8be4e2f7f06b5c1664d48014fea1ad96bde5afed3e724ae5069fb17dd49214be",
+   "harnessError": null,
+   "calls": [
+    {
+     "ok": true,
+     "text": "{\"results\":[{\"qNumber\":1,\"subject\":\"Science\",\"couldNotRead\":false,\"note\":null,\"addressesQuestion\":\"yes\",\"mismatchEvidence\":null,\"rubric\":[{\"point\":\"(i) Name of reaction type: Thermal decomposition reaction / Decomposition reaction\",\"marks\":1.0},{\"point\":\"(ii) Gas evolved identified as Carbon dioxide (CO2)\",\"marks\":0.5},{\"point\":\"(ii) Confirmatory test for the gas: turns lime water milky\",\"marks\":0.5}],\"marksAwarded\":1.0,\"annotatedSteps\":[{\"stepNumber\":1,\"part\":\"(i)\",\"description\":\"Naming the type of reaction\",\"studentWork\":\"(i) It is a combination reaction.\",\"status\":\"incorrect\",\"marksAvailable\":1.0,\"marksAwarded\":0.0,\"marksDeducted\":1.0,\"teacherAnnotation\":\"× It is a decomposition reaction (thermal decomposition), not a combination reaction.\",\"mistakeType\":\"conceptual\",\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"(i) Decomposition reaction (or Thermal decomposition)\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":2,\"part\":\"(ii)\",\"description\":\"Identifying the gas evolved\",\"studentWork\":\"The gas evolved is carbon dioxide.\",\"status\":\"correct\",\"marksAvailable\":0.5,\"marksAwarded\":0.5,\"marksDeducted\":0.0,\"teacherAnnotation\":\"✓ Correct gas identified.\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":null,\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":3,\"part\":\"(ii)\",\"description\":\"Giving a test for the gas evolved\",\"studentWork\":\"When it is passed through lime water, the lime water turns milky.\",\"status\":\"correct\",\"marksAvailable\":0.5,\"marksAwarded\":0.5,\"marksDeducted\":0.0,\"teacherAnnotation\":\"✓ Correct test described.\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":null,\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false}],\"mistakeSummary\":{\"conceptual\":1,\"calculation\":0,\"silly\":0,\"presentation\":0},\"studentFinalAnswer\":\"(i) It is a combination reaction. (ii) The gas evolved is carbon dioxide. When it is passed through lime water, the lime water turns milky.\",\"finalAnswerCorrect\":false,\"teacherNote\":\"You correctly identified carbon dioxide and its lime water test. However, when a single reactant breaks down on heating into multiple products, it is a decomposition reaction, not a combination reaction.\"}],\"summary\":\"Good job identifying carbon dioxide and the lime water test accurately. Review the definitions of combination and decomposition reactions to avoid conceptual mix-ups.\"}",
+     "finishReason": "STOP",
+     "http": [
+      {
+       "httpStatus": 200,
+       "errClass": null,
+       "latencyMs": 12758,
+       "finishReason": "STOP",
+       "responseId": "CHgda9PjK5XXjMcP6-GmgAc",
+       "modelVersion": "gemini-3.8-flash",
+       "model": "gemini-3.8-flash",
+       "thinkingBudget": -1,
+       "promptTokens": 14514,
+       "cachedTokens": 0,
+       "outputTokens": 626,
+       "thinkingTokens": 1298
+      }
+     ],
+     "chunkKey": "q0",
+     "attempt": 1
+    }
+   ]
+  },
+  {
+   "jobKey": "SYN.SB-E-CONTROL-SIGNED-GIVENS",
+   "run": "n1",
+   "rules": "new",
+   "entry": "single",
+   "surface": "CI-SINGLE",
+   "caseIds": [
+    "SB-E-CONTROL-SIGNED-GIVENS"
+   ],
+   "qNumbers": {
+    "SB-E-CONTROL-SIGNED-GIVENS": 1
+   },
+   "requestDigest": "a2c76c2b14fd231c3ac9b0e40cde29c707a7488e684c3619db24726893093e43",
+   "model": "gemini-3.8-flash",
+   "thinkingBudget": -1,
+   "handlerStatus": 200,
+   "wallMs": 31572,
+   "bodyDigest": "15cd812d4fd94d7fed2cd2407da3e6fe84356bbe2464eef7ec5047cfbe2bf951",
+   "harnessError": null,
+   "calls": [
+    {
+     "ok": true,
+     "text": "{\"results\":[{\"qNumber\":1,\"subject\":\"Science\",\"couldNotRead\":false,\"note\":null,\"addressesQuestion\":\"yes\",\"mismatchEvidence\":null,\"rubric\":[{\"point\":\"Writing given values with correct sign conventions (u = -20 cm, f = +10 cm)\",\"marks\":0.5},{\"point\":\"Writing the lens formula (1/v - 1/u = 1/f)\",\"marks\":0.5},{\"point\":\"Substituting values and solving for 1/v\",\"marks\":0.5},{\"point\":\"Calculating image position v with unit (+20 cm)\",\"marks\":0.5}],\"marksAwarded\":0.5,\"annotatedSteps\":[{\"stepNumber\":1,\"part\":null,\"description\":\"Stating given values with correct signs\",\"studentWork\":\"u = −20 cm, f = +10 cm\",\"status\":\"correct\",\"marksAvailable\":0.5,\"marksAwarded\":0.5,\"marksDeducted\":0,\"teacherAnnotation\":\"✓ Correct sign convention for object distance and focal length.\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":null,\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":2,\"part\":null,\"description\":\"Stating the lens formula\",\"studentWork\":\"1/v + 1/u = 1/f\",\"status\":\"incorrect\",\"marksAvailable\":0.5,\"marksAwarded\":0,\"marksDeducted\":0.5,\"teacherAnnotation\":\"× Incorrect formula: 1/v + 1/u = 1/f is the mirror formula. The lens formula is 1/v − 1/u = 1/f.\",\"mistakeType\":\"conceptual\",\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"1/v − 1/u = 1/f\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":3,\"part\":null,\"description\":\"Substitution and calculation of 1/v\",\"studentWork\":\"1/v = 1/f − 1/u = 1/10 + 1/20 = 3/20\",\"status\":\"incorrect\",\"marksAvailable\":0.5,\"marksAwarded\":0,\"marksDeducted\":0,\"teacherAnnotation\":\"× Dependent on the incorrect formula set-up.\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"1/v = 1/f + 1/u = 1/10 + 1/(−20) = 1/20\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":4,\"part\":null,\"description\":\"Final calculation of image position v\",\"studentWork\":\"v = 20/3 = 6.67 cm\",\"status\":\"incorrect\",\"marksAvailable\":0.5,\"marksAwarded\":0,\"marksDeducted\":0,\"teacherAnnotation\":\"× Incorrect final image position resulting from the wrong formula.\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"v = +20 cm\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false}],\"mistakeSummary\":{\"conceptual\":1,\"calculation\":0,\"silly\":0,\"presentation\":0},\"studentFinalAnswer\":\"v = 20/3 = 6.67 cm\",\"finalAnswerCorrect\":false,\"teacherNote\":\"You correctly identified the signs for focal length and object distance. However, you used the mirror formula instead of the lens formula, which has a minus sign between the reciprocal terms. Remember: for lenses, 1/v − 1/u = 1/f.\"}],\"summary\":\"You demonstrated good understanding of sign conventions for convex lenses. Be sure to double-check whether the question involves a mirror or a lens so you apply the correct formula. Keep practicing numericals on lenses to solidify this concept.\"}",
+     "finishReason": "STOP",
+     "http": [
+      {
+       "httpStatus": 200,
+       "errClass": null,
+       "latencyMs": 31562,
+       "finishReason": "STOP",
+       "responseId": "_3cda_TSLpuU_uMPx6-OQQ",
+       "modelVersion": "gemini-3.8-flash",
+       "model": "gemini-3.8-flash",
+       "thinkingBudget": -1,
+       "promptTokens": 14591,
+       "cachedTokens": 0,
+       "outputTokens": 888,
+       "thinkingTokens": 3450
+      }
+     ],
+     "chunkKey": "q0",
+     "attempt": 1
+    }
+   ]
+  },
+  {
+   "jobKey": "SYN.SB-B-CHECK-ON-CARRIED",
+   "run": "o1",
+   "rules": "old",
+   "entry": "single",
+   "surface": "CI-SINGLE",
+   "caseIds": [
+    "SB-B-CHECK-ON-CARRIED"
+   ],
+   "qNumbers": {
+    "SB-B-CHECK-ON-CARRIED": 1
+   },
+   "requestDigest": "8c9971c2c2eb8b955c71e1af2e89556bdd972f17a77b10f01ecebd10841999e9",
+   "model": "gemini-3.8-flash",
+   "thinkingBudget": -1,
+   "handlerStatus": 200,
+   "wallMs": 59862,
+   "bodyDigest": "edb85bca995727c917b3dd6e629b8c25807a374ce4f5b7c5416dd436518235bd",
+   "harnessError": null,
+   "calls": [
+    {
+     "ok": true,
+     "text": "{\"results\":[{\"qNumber\":1,\"subject\":\"Maths\",\"couldNotRead\":false,\"note\":null,\"addressesQuestion\":\"yes\",\"mismatchEvidence\":null,\"rubric\":[{\"point\":\"Factorising the quadratic equation by splitting the middle term\",\"marks\":1},{\"point\":\"Finding the roots from the linear factors\",\"marks\":1},{\"point\":\"Verifying the sum of the roots using the relation between zeroes and coefficients\",\"marks\":1}],\"marksAwarded\":2,\"annotatedSteps\":[{\"stepNumber\":1,\"part\":null,\"description\":\"Factorising the quadratic equation by splitting the middle term\",\"studentWork\":\"x² − 5x + 6 = 0\\nx² − 2x − 3x + 6 = 0\\nx(x − 2) − 3(x − 2) = 0\\n(x − 2)(x − 3) = 0\",\"status\":\"correct\",\"marksAvailable\":1,\"marksAwarded\":1,\"marksDeducted\":0,\"teacherAnnotation\":\"✓ Correctly split the middle term and factorised to (x − 2)(x − 3) = 0.\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":null,\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":2,\"part\":null,\"description\":\"Finding the roots from the linear factors\",\"studentWork\":\"x = −2 or x = −3\",\"status\":\"incorrect\",\"marksAvailable\":1,\"marksAwarded\":0,\"marksDeducted\":1,\"teacherAnnotation\":\"× Roots read with wrong signs from the factors: x − 2 = 0 ⇒ x = 2 and x − 3 = 0 ⇒ x = 3.\",\"mistakeType\":\"silly\",\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"x − 2 = 0 ⇒ x = 2 or x − 3 = 0 ⇒ x = 3\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":3,\"part\":null,\"description\":\"Verifying the sum of roots with the coefficient relation (−b/a)\",\"studentWork\":\"Verification: sum of roots = (−2) + (−3) = −5\\n−b/a = −(−5)/1 = 5\\nThe sum −5 does not match 5.\",\"status\":\"correct\",\"marksAvailable\":1,\"marksAwarded\":1,\"marksDeducted\":0,\"teacherAnnotation\":\"✓ Verification method correctly applied to the carried-forward roots.\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":null,\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false}],\"mistakeSummary\":{\"conceptual\":0,\"calculation\":0,\"silly\":1,\"presentation\":0},\"studentFinalAnswer\":\"x = −2 or x = −3\",\"finalAnswerCorrect\":false,\"teacherNote\":\"You factorised the quadratic expression cleanly and carried out the verification procedure correctly on your roots. Be careful when solving linear factors: (x − 2) = 0 gives x = 2 and (x − 3) = 0 gives x = 3, not negative values. When your verification sum fails to match −b/a, use that clue to go back and check your roots.\"}],\"summary\":\"You showed good competency in factorising quadratic equations and verifying the relationship between roots and coefficients. Always use a verification discrepancy to alert you to recheck the signs of your roots. Keep up the structured and honest mathematical working!\"}",
+     "finishReason": "STOP",
+     "http": [
+      {
+       "httpStatus": 200,
+       "errClass": null,
+       "latencyMs": 59693,
+       "finishReason": "STOP",
+       "responseId": "JHgda5qwBO2N_PUPjuzfqAQ",
+       "modelVersion": "gemini-3.8-flash",
+       "model": "gemini-3.8-flash",
+       "thinkingBudget": -1,
+       "promptTokens": 13423,
+       "cachedTokens": 0,
+       "outputTokens": 790,
+       "thinkingTokens": 8461
+      }
+     ],
+     "chunkKey": "q0",
+     "attempt": 1
+    }
+   ]
+  },
+  {
+   "jobKey": "SYN.SB-A-SETUP-LATER-PART",
+   "run": "o1",
+   "rules": "old",
+   "entry": "single",
+   "surface": "CI-SINGLE",
+   "caseIds": [
+    "SB-A-SETUP-LATER-PART"
+   ],
+   "qNumbers": {
+    "SB-A-SETUP-LATER-PART": 1
+   },
+   "requestDigest": "725d5174dd745e4ce9bd1f65e132c24158d5e2fa4376ee592d7a3f5d81ff2922",
+   "model": "gemini-3.8-flash",
+   "thinkingBudget": -1,
+   "handlerStatus": 200,
+   "wallMs": 63697,
+   "bodyDigest": "7de3f3d48b2b5831c1c2ae96cd93bc7f13efc72ad9bd3aec9835414ee7e74ac9",
+   "harnessError": null,
+   "calls": [
+    {
+     "ok": true,
+     "text": "{\"results\":[{\"qNumber\":1,\"subject\":\"Maths\",\"couldNotRead\":false,\"note\":null,\"addressesQuestion\":\"yes\",\"mismatchEvidence\":null,\"rubric\":[{\"point\":\"Forming the linear equation for perimeter: 2(b + b + 4) = 40\",\"marks\":1},{\"point\":\"Solving the linear equation to find breadth b = 8 m\",\"marks\":1},{\"point\":\"Finding length = 12 m and calculating area = 96 m²\",\"marks\":1}],\"marksAwarded\":2,\"annotatedSteps\":[{\"stepNumber\":1,\"part\":\"(i)\",\"description\":\"Forming the linear equation using the perimeter of the rectangle\",\"studentWork\":\"(i) Let breadth = b m, so length = (b + 4) m. Perimeter = length + breadth b + (b + 4) = 40\",\"status\":\"incorrect\",\"marksAvailable\":1,\"marksAwarded\":0,\"marksDeducted\":1,\"teacherAnnotation\":\"× Incorrect perimeter formula: perimeter of a rectangle is 2(length + breadth), not length + breadth.\",\"mistakeType\":\"conceptual\",\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"Perimeter = 2(length + breadth) ⇒ 2(b + b + 4) = 40 ⇒ 4b + 8 = 40\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":2,\"part\":\"(i)\",\"description\":\"Solving the linear equation to find breadth\",\"studentWork\":\"2b + 4 = 40 2b = 36 b = 18 m\",\"status\":\"correct\",\"marksAvailable\":1,\"marksAwarded\":1,\"marksDeducted\":0,\"teacherAnnotation\":\"✓ Correctly solved the formed linear equation (error carried forward).\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":null,\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":3,\"part\":\"(ii)\",\"description\":\"Finding length and calculating the area of the field\",\"studentWork\":\"(ii) Length = 18 + 4 = 22 m Area = 22 × 18 = 396 m²\",\"status\":\"correct\",\"marksAvailable\":1,\"marksAwarded\":1,\"marksDeducted\":0,\"teacherAnnotation\":\"✓ Correct method and calculation for length and area using the obtained breadth (error carried forward).\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":null,\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false}],\"mistakeSummary\":{\"conceptual\":1,\"calculation\":0,\"silly\":0,\"presentation\":0},\"studentFinalAnswer\":\"Area = 22 × 18 = 396 m²\",\"finalAnswerCorrect\":false,\"teacherNote\":\"Remember that the perimeter of a rectangle is 2(length + breadth), not length + breadth. Your subsequent algebra and area calculations were completely correct and earned full error-carried-forward marks.\"}],\"summary\":\"You showed strong algebraic solving skills and correctly applied the area formula with units. Be sure to double-check standard perimeter formulas when forming equations from word problems.\"}",
+     "finishReason": "STOP",
+     "http": [
+      {
+       "httpStatus": 200,
+       "errClass": null,
+       "latencyMs": 63670,
+       "finishReason": "STOP",
+       "responseId": "JHgda-X_BLvljMcPwK3CwQg",
+       "modelVersion": "gemini-3.8-flash",
+       "model": "gemini-3.8-flash",
+       "thinkingBudget": -1,
+       "promptTokens": 13424,
+       "cachedTokens": 0,
+       "outputTokens": 725,
+       "thinkingTokens": 9684
+      }
+     ],
+     "chunkKey": "q0",
+     "attempt": 1
+    }
+   ]
+  },
+  {
+   "jobKey": "SYN.SB-D-CONTROL-ARITH-ECF",
+   "run": "o1",
+   "rules": "old",
+   "entry": "single",
+   "surface": "CI-SINGLE",
+   "caseIds": [
+    "SB-D-CONTROL-ARITH-ECF"
+   ],
+   "qNumbers": {
+    "SB-D-CONTROL-ARITH-ECF": 1
+   },
+   "requestDigest": "86198bf327b3d0accfecf5a76166f3828583ffde4d7bec84023c8de5c819682a",
+   "model": "gemini-3.8-flash",
+   "thinkingBudget": -1,
+   "handlerStatus": 200,
+   "wallMs": 77458,
+   "bodyDigest": "9c272660893a6efea0a1f15f97f7f2cb5ad191bd1f33517f8139d822c7399a0e",
+   "harnessError": null,
+   "calls": [
+    {
+     "ok": true,
+     "text": "{\"results\":[{\"qNumber\":1,\"subject\":\"Maths\",\"couldNotRead\":false,\"note\":null,\"addressesQuestion\":\"yes\",\"mismatchEvidence\":null,\"rubric\":[{\"point\":\"(i) Finding the 10th term (a10 = 32)\",\"marks\":1},{\"point\":\"(ii) Stating the sum formula and substituting values\",\"marks\":1},{\"point\":\"(ii) Calculating the sum of first 10 terms (S10 = 185)\",\"marks\":1}],\"marksAwarded\":2,\"annotatedSteps\":[{\"stepNumber\":1,\"part\":\"(i)\",\"description\":\"Finding the 10th term using the nth term formula\",\"studentWork\":\"(i) a = 5, d = 3\\na10 = a + 9d = 5 + 9 × 3 = 5 + 24 = 29\",\"status\":\"incorrect\",\"marksAvailable\":1,\"marksAwarded\":0,\"marksDeducted\":1,\"teacherAnnotation\":\"× Calculation slip: 9 × 3 = 27, not 24; correct value is a10 = 32.\",\"mistakeType\":\"calculation\",\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"a10 = a + 9d = 5 + 9(3) = 5 + 27 = 32\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":2,\"part\":\"(ii)\",\"description\":\"Formula and substitution for the sum of first 10 terms\",\"studentWork\":\"(ii) S10 = 10/2 (a + a10)\\n= 5 × (5 + 29)\",\"status\":\"correct\",\"marksAvailable\":1,\"marksAwarded\":1,\"marksDeducted\":0,\"teacherAnnotation\":\"✓ Correct formula and substitution (ECF applied for carried value a10 = 29).\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":null,\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":3,\"part\":\"(ii)\",\"description\":\"Calculation of the sum of first 10 terms\",\"studentWork\":\"= 5 × 34 = 170\",\"status\":\"correct\",\"marksAvailable\":1,\"marksAwarded\":1,\"marksDeducted\":0,\"teacherAnnotation\":\"✓ Correct evaluation from carried-forward value.\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":null,\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false}],\"mistakeSummary\":{\"conceptual\":0,\"calculation\":1,\"silly\":0,\"presentation\":0},\"studentFinalAnswer\":\"a10 = 29, S10 = 170\",\"finalAnswerCorrect\":false,\"teacherNote\":\"Good work applying the AP formulae clearly and logically. Watch out for simple multiplication slips such as 9 × 3 = 24 instead of 27. Full credit was awarded for part (ii) by error carried forward.\"}],\"summary\":\"Strong conceptual grasp of arithmetic progression formulae and systematic working shown. Be sure to double-check basic arithmetic during intermediate calculations to avoid losing marks. Full marks were preserved in the second part through error carried forward.\"}",
+     "finishReason": "STOP",
+     "http": [
+      {
+       "httpStatus": 200,
+       "errClass": null,
+       "latencyMs": 77365,
+       "finishReason": "STOP",
+       "responseId": "z3gda-K6BJnT_PUPjrvuwA0",
+       "modelVersion": "gemini-3.8-flash",
+       "model": "gemini-3.8-flash",
+       "thinkingBudget": -1,
+       "promptTokens": 13396,
+       "cachedTokens": 0,
+       "outputTokens": 745,
+       "thinkingTokens": 12174
+      }
+     ],
+     "chunkKey": "q0",
+     "attempt": 1
+    }
+   ]
+  },
+  {
+   "jobKey": "SYN.SB-F-CONTROL-INDEPENDENT-PART",
+   "run": "o1",
+   "rules": "old",
+   "entry": "single",
+   "surface": "CI-SINGLE",
+   "caseIds": [
+    "SB-F-CONTROL-INDEPENDENT-PART"
+   ],
+   "qNumbers": {
+    "SB-F-CONTROL-INDEPENDENT-PART": 1
+   },
+   "requestDigest": "98ef87a8c3e55721756c6b1ca9a4b2def59d8884be1ccdce263f931fc9d01040",
+   "model": "gemini-3.8-flash",
+   "thinkingBudget": -1,
+   "handlerStatus": 200,
+   "wallMs": 14488,
+   "bodyDigest": "5dc90a600066bfc9c12fb96a82a6e559d1cf4b756662f191f4e35f074f1e3ce8",
+   "harnessError": null,
+   "calls": [
+    {
+     "ok": true,
+     "text": "{\n  \"results\": [\n    {\n      \"qNumber\": 1,\n      \"subject\": \"Science\",\n      \"couldNotRead\": false,\n      \"addressesQuestion\": \"yes\",\n      \"mismatchEvidence\": null,\n      \"rubric\": [\n        {\n          \"point\": \"Identifying the type of reaction as thermal decomposition reaction (or decomposition reaction)\",\n          \"marks\": 1.0\n        },\n        {\n          \"point\": \"Naming the gas evolved as carbon dioxide\",\n          \"marks\": 0.5\n        },\n        {\n          \"point\": \"Stating one test for carbon dioxide gas (turns lime water milky)\",\n          \"marks\": 0.5\n        }\n      ],\n      \"marksAwarded\": 1.0,\n      \"annotatedSteps\": [\n        {\n          \"stepNumber\": 1,\n          \"part\": \"(i)\",\n          \"description\": \"Identify the type of reaction\",\n          \"studentWork\": \"(i) It is a combination reaction.\",\n          \"status\": \"incorrect\",\n          \"marksAvailable\": 1.0,\n          \"marksAwarded\": 0.0,\n          \"marksDeducted\": 1.0,\n          \"teacherAnnotation\": \"× Incorrect: a single reactant breaking down into multiple products on heating is a thermal decomposition reaction, not a combination reaction.\",\n          \"mistakeType\": \"conceptual\",\n          \"knowledgeEvidence\": null,\n          \"omittedAsk\": null,\n          \"equationFault\": null,\n          \"balancingEvidence\": null,\n          \"correctedWorking\": \"Thermal decomposition reaction (or Decomposition reaction)\",\n          \"isDeparture\": false,\n          \"departureKind\": null,\n          \"isReturn\": false\n        },\n        {\n          \"stepNumber\": 2,\n          \"part\": \"(ii)\",\n          \"description\": \"Name the gas evolved\",\n          \"studentWork\": \"The gas evolved is carbon dioxide.\",\n          \"status\": \"correct\",\n          \"marksAvailable\": 0.5,\n          \"marksAwarded\": 0.5,\n          \"marksDeducted\": 0.0,\n          \"teacherAnnotation\": \"✓ Correct: carbon dioxide.\",\n          \"mistakeType\": null,\n          \"knowledgeEvidence\": null,\n          \"omittedAsk\": null,\n          \"equationFault\": null,\n          \"balancingEvidence\": null,\n          \"correctedWorking\": null,\n          \"isDeparture\": false,\n          \"departureKind\": null,\n          \"isReturn\": false\n        },\n        {\n          \"stepNumber\": 3,\n          \"part\": \"(ii)\",\n          \"description\": \"State a test for carbon dioxide gas\",\n          \"studentWork\": \"When it is passed through lime water, the lime water turns milky.\",\n          \"status\": \"correct\",\n          \"marksAvailable\": 0.5,\n          \"marksAwarded\": 0.5,\n          \"marksDeducted\": 0.0,\n          \"teacherAnnotation\": \"✓ Correct: turning lime water milky confirms carbon dioxide.\",\n          \"mistakeType\": null,\n          \"knowledgeEvidence\": null,\n          \"omittedAsk\": null,\n          \"equationFault\": null,\n          \"balancingEvidence\": null,\n          \"correctedWorking\": null,\n          \"isDeparture\": false,\n          \"departureKind\": null,\n          \"isReturn\": false\n        }\n      ],\n      \"mistakeSummary\": {\n        \"conceptual\": 1,\n        \"calculation\": 0,\n        \"silly\": 0,\n        \"presentation\": 0\n      },\n      \"studentFinalAnswer\": \"(i) It is a combination reaction. (ii) The gas evolved is carbon dioxide. When it is passed through lime water, the lime water turns milky.\",\n      \"finalAnswerCorrect\": false,\n      \"teacherNote\": \"You identified carbon dioxide and gave its correct lime water test in part (ii). However, because a single reactant decomposes upon heating into simpler substances, it is a thermal decomposition reaction, not a combination reaction.\"\n    }\n  ],\n  \"summary\": \"Great work on identifying the gas and its confirmatory chemical test. Review reaction types to ensure you distinguish clearly between combination and thermal decomposition reactions.\"\n}",
+     "finishReason": "STOP",
+     "http": [
+      {
+       "httpStatus": 200,
+       "errClass": null,
+       "latencyMs": 14480,
+       "finishReason": "STOP",
+       "responseId": "MXkda5-HHP2R_uMPnpKLiQc",
+       "modelVersion": "gemini-3.8-flash",
+       "model": "gemini-3.8-flash",
+       "thinkingBudget": -1,
+       "promptTokens": 13950,
+       "cachedTokens": 0,
+       "outputTokens": 945,
+       "thinkingTokens": 1639
+      }
+     ],
+     "chunkKey": "q0",
+     "attempt": 1
+    }
+   ]
+  },
+  {
+   "jobKey": "SYN.SB-E-CONTROL-SIGNED-GIVENS",
+   "run": "o1",
+   "rules": "old",
+   "entry": "single",
+   "surface": "CI-SINGLE",
+   "caseIds": [
+    "SB-E-CONTROL-SIGNED-GIVENS"
+   ],
+   "qNumbers": {
+    "SB-E-CONTROL-SIGNED-GIVENS": 1
+   },
+   "requestDigest": "a2c76c2b14fd231c3ac9b0e40cde29c707a7488e684c3619db24726893093e43",
+   "model": "gemini-3.8-flash",
+   "thinkingBudget": -1,
+   "handlerStatus": 200,
+   "wallMs": 52847,
+   "bodyDigest": "b7808caa4e4f82036a2f898ff115d2cf485fa466ad6db86f95d1492bfab20cd4",
+   "harnessError": null,
+   "calls": [
+    {
+     "ok": true,
+     "text": "{\"results\":[{\"qNumber\":1,\"subject\":\"Science\",\"couldNotRead\":false,\"note\":null,\"addressesQuestion\":\"yes\",\"mismatchEvidence\":null,\"rubric\":[{\"point\":\"Writing given values with correct signs (u = −20 cm, f = +10 cm)\",\"marks\":0.5},{\"point\":\"Stating lens formula: 1/v − 1/u = 1/f\",\"marks\":0.5},{\"point\":\"Substituting values to solve for 1/v\",\"marks\":0.5},{\"point\":\"Calculating final image distance v with sign and unit (v = +20 cm)\",\"marks\":0.5}],\"marksAwarded\":0.5,\"annotatedSteps\":[{\"stepNumber\":1,\"part\":null,\"description\":\"Given values with Cartesian sign convention\",\"studentWork\":\"u = −20 cm, f = +10 cm\",\"status\":\"correct\",\"marksAvailable\":0.5,\"marksAwarded\":0.5,\"marksDeducted\":0.0,\"teacherAnnotation\":\"✓ Given values correctly identified with sign convention.\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":null,\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":2,\"part\":null,\"description\":\"Stating the lens formula\",\"studentWork\":\"1/v + 1/u = 1/f\",\"status\":\"incorrect\",\"marksAvailable\":0.5,\"marksAwarded\":0.0,\"marksDeducted\":0.5,\"teacherAnnotation\":\"× Incorrect formula: 1/v + 1/u = 1/f is the mirror formula; lens formula is 1/v − 1/u = 1/f.\",\"mistakeType\":\"conceptual\",\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"1/v − 1/u = 1/f\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":3,\"part\":null,\"description\":\"Substitution into lens formula to find 1/v\",\"studentWork\":\"1/v = 1/f − 1/u = 1/10 + 1/20 = 3/20\",\"status\":\"incorrect\",\"marksAvailable\":0.5,\"marksAwarded\":0.0,\"marksDeducted\":0.0,\"teacherAnnotation\":\"× Inherited from incorrect formula; evaluating a wrong formula does not earn marks.\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"1/v = 1/f + 1/u = 1/10 + 1/(−20) = 1/10 − 1/20 = 1/20\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":4,\"part\":null,\"description\":\"Calculation of image distance v\",\"studentWork\":\"v = 20/3 = 6.67 cm\",\"status\":\"incorrect\",\"marksAvailable\":0.5,\"marksAwarded\":0.0,\"marksDeducted\":0.0,\"teacherAnnotation\":\"× Incorrect image distance resulting from the wrong formula.\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"v = +20 cm\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false}],\"mistakeSummary\":{\"conceptual\":1,\"calculation\":0,\"silly\":0,\"presentation\":0},\"studentFinalAnswer\":\"v = 20/3 = 6.67 cm\",\"finalAnswerCorrect\":false,\"teacherNote\":\"You correctly wrote the given values with proper signs. However, you used the mirror formula instead of the lens formula (1/v − 1/u = 1/f), which led to an incorrect final image position.\"}],\"summary\":\"You demonstrated good understanding of Cartesian sign conventions for optical devices. Make sure to clearly distinguish between the mirror formula and lens formula to secure full marks in numericals.\"}",
+     "finishReason": "STOP",
+     "http": [
+      {
+       "httpStatus": 200,
+       "errClass": null,
+       "latencyMs": 52838,
+       "finishReason": "STOP",
+       "responseId": "HHkda96dHbPDsOIP88OLkAI",
+       "modelVersion": "gemini-3.8-flash",
+       "model": "gemini-3.8-flash",
+       "thinkingBudget": -1,
+       "promptTokens": 14036,
+       "cachedTokens": 0,
+       "outputTokens": 898,
+       "thinkingTokens": 8157
+      }
+     ],
+     "chunkKey": "q0",
+     "attempt": 1
+    }
+   ]
+  },
+  {
+   "jobKey": "SYN.SB-A-SETUP-LATER-PART",
+   "run": "n2",
+   "rules": "new",
+   "entry": "single",
+   "surface": "CI-SINGLE",
+   "caseIds": [
+    "SB-A-SETUP-LATER-PART"
+   ],
+   "qNumbers": {
+    "SB-A-SETUP-LATER-PART": 1
+   },
+   "requestDigest": "725d5174dd745e4ce9bd1f65e132c24158d5e2fa4376ee592d7a3f5d81ff2922",
+   "model": "gemini-3.8-flash",
+   "thinkingBudget": -1,
+   "handlerStatus": 200,
+   "wallMs": 77762,
+   "bodyDigest": "d956a2471b55171f6dedb2672b83500d07dd03efc817e5e2bcca93144ba585d3",
+   "harnessError": null,
+   "calls": [
+    {
+     "ok": true,
+     "text": "{\"results\":[{\"qNumber\":1,\"subject\":\"Maths\",\"couldNotRead\":false,\"note\":null,\"addressesQuestion\":\"yes\",\"mismatchEvidence\":null,\"rubric\":[{\"point\":\"Expressing length in terms of breadth as length = (b + 4) m\",\"marks\":0.5},{\"point\":\"Forming the correct linear equation using perimeter = 2(length + breadth)\",\"marks\":0.5},{\"point\":\"Solving the linear equation to find breadth = 8 m\",\"marks\":1.0},{\"point\":\"Finding length and calculating the area of the field (Area = 96 m²)\",\"marks\":1.0}],\"marksAwarded\":0.5,\"annotatedSteps\":[{\"stepNumber\":1,\"part\":\"(i)\",\"description\":\"Defining variable for breadth and expressing length\",\"studentWork\":\"Let breadth = b m, so length = (b + 4) m.\",\"status\":\"correct\",\"marksAvailable\":0.5,\"marksAwarded\":0.5,\"marksDeducted\":0.0,\"teacherAnnotation\":\"✓ Correct assumption of breadth and expression for length in terms of b\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":null,\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":2,\"part\":\"(i)\",\"description\":\"Forming linear equation using perimeter formula\",\"studentWork\":\"Perimeter = length + breadth b + (b + 4) = 40\",\"status\":\"incorrect\",\"marksAvailable\":0.5,\"marksAwarded\":0.0,\"marksDeducted\":0.5,\"teacherAnnotation\":\"× Incorrect formula used for perimeter: perimeter of a rectangle is 2(length + breadth), not length + breadth\",\"mistakeType\":\"conceptual\",\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"2(b + b + 4) = 40 ⇒ 4b + 8 = 40\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":3,\"part\":\"(i)\",\"description\":\"Solving linear equation to find breadth\",\"studentWork\":\"2b + 4 = 40 2b = 36 b = 18 m\",\"status\":\"incorrect\",\"marksAvailable\":1.0,\"marksAwarded\":0.0,\"marksDeducted\":0.0,\"teacherAnnotation\":\"× Solving a wrongly set up equation earns no credit\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"4b + 8 = 40 ⇒ 4b = 32 ⇒ b = 8 m\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":4,\"part\":\"(ii)\",\"description\":\"Calculating length and area of the field\",\"studentWork\":\"Length = 18 + 4 = 22 m Area = 22 × 18 = 396 m²\",\"status\":\"incorrect\",\"marksAvailable\":1.0,\"marksAwarded\":0.0,\"marksDeducted\":0.0,\"teacherAnnotation\":\"× Calculation of area depends on the incorrect breadth from the wrong set-up\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"Length = 8 + 4 = 12 m; Area = 12 × 8 = 96 m²\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false}],\"mistakeSummary\":{\"conceptual\":1,\"calculation\":0,\"silly\":0,\"presentation\":0},\"studentFinalAnswer\":\"b = 18 m; Area = 396 m²\",\"finalAnswerCorrect\":false,\"teacherNote\":\"You correctly expressed the length algebraically in terms of the breadth. However, you used the formula Perimeter = length + breadth instead of 2(length + breadth), which invalidated the linear equation and all subsequent calculations. Remember to apply the standard perimeter formula 2(l + b) for rectangles.\"}],\"summary\":\"You demonstrated good algebraic skills in defining variables and manipulating expressions. Make sure to double-check fundamental geometric formulas before setting up equations, as an error at the set-up stage affects all downstream calculations.\"}",
+     "finishReason": "STOP",
+     "http": [
+      {
+       "httpStatus": 200,
+       "errClass": null,
+       "latencyMs": 77641,
+       "finishReason": "STOP",
+       "responseId": "Z3kda5qsOZW5sOIPgKOImQc",
+       "modelVersion": "gemini-3.8-flash",
+       "model": "gemini-3.8-flash",
+       "thinkingBudget": -1,
+       "promptTokens": 14015,
+       "cachedTokens": 0,
+       "outputTokens": 935,
+       "thinkingTokens": 10186
+      }
+     ],
+     "chunkKey": "q0",
+     "attempt": 1
+    }
+   ]
+  },
+  {
+   "jobKey": "SYN.SB-B-CHECK-ON-CARRIED",
+   "run": "n2",
+   "rules": "new",
+   "entry": "single",
+   "surface": "CI-SINGLE",
+   "caseIds": [
+    "SB-B-CHECK-ON-CARRIED"
+   ],
+   "qNumbers": {
+    "SB-B-CHECK-ON-CARRIED": 1
+   },
+   "requestDigest": "8c9971c2c2eb8b955c71e1af2e89556bdd972f17a77b10f01ecebd10841999e9",
+   "model": "gemini-3.8-flash",
+   "thinkingBudget": -1,
+   "handlerStatus": 200,
+   "wallMs": 85405,
+   "bodyDigest": "3f0880628dae4136bfa409451fa9a8dec25ba9c93fe96df84633ed8bc2576855",
+   "harnessError": null,
+   "calls": [
+    {
+     "ok": true,
+     "text": "{\"results\":[{\"qNumber\":1,\"subject\":\"Maths\",\"couldNotRead\":false,\"note\":null,\"addressesQuestion\":\"yes\",\"mismatchEvidence\":null,\"rubric\":[{\"point\":\"Factorising x² − 5x + 6 = 0 by splitting the middle term to obtain (x − 2)(x − 3) = 0\",\"marks\":1.0},{\"point\":\"Finding the roots x = 2 and x = 3 from the linear factors\",\"marks\":1.0},{\"point\":\"Verifying the sum of roots using the relationship sum = −b/a\",\"marks\":1.0}],\"marksAwarded\":1.0,\"annotatedSteps\":[{\"stepNumber\":1,\"part\":null,\"description\":\"Factorise the quadratic equation by splitting the middle term\",\"studentWork\":\"x² − 5x + 6 = 0\\nx² − 2x − 3x + 6 = 0\\nx(x − 2) − 3(x − 2) = 0\\n(x − 2)(x − 3) = 0\",\"status\":\"correct\",\"marksAvailable\":1.0,\"marksAwarded\":1.0,\"marksDeducted\":0.0,\"teacherAnnotation\":\"✓ Correct factorisation by splitting the middle term.\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":null,\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":2,\"part\":null,\"description\":\"Find the roots of the equation from the linear factors\",\"studentWork\":\"x = −2 or x = −3\",\"status\":\"incorrect\",\"marksAvailable\":1.0,\"marksAwarded\":0.0,\"marksDeducted\":1.0,\"teacherAnnotation\":\"× Sign slip when reading roots from factors: x − 2 = 0 gives x = 2 and x − 3 = 0 gives x = 3.\",\"mistakeType\":\"silly\",\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"x − 2 = 0 ⇒ x = 2 or x − 3 = 0 ⇒ x = 3\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":3,\"part\":null,\"description\":\"Verify the sum of roots with −b/a\",\"studentWork\":\"Verification: sum of roots = (−2) + (−3) = −5\\n−b/a = −(−5)/1 = 5\\nThe sum −5 does not match 5.\",\"status\":\"incorrect\",\"marksAvailable\":1.0,\"marksAwarded\":0.0,\"marksDeducted\":0.0,\"teacherAnnotation\":\"× Verification evaluated on incorrect roots does not verify the relation; mark cannot be awarded.\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"Sum of roots = 2 + 3 = 5\\n−b/a = −(−5)/1 = 5\\nSum of roots = −b/a (verified)\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false}],\"mistakeSummary\":{\"conceptual\":0,\"calculation\":0,\"silly\":1,\"presentation\":0},\"studentFinalAnswer\":\"x = −2 or x = −3\",\"finalAnswerCorrect\":false,\"teacherNote\":\"You factorised the quadratic equation correctly by splitting the middle term. However, you made a sign slip when equating each factor to zero, writing x = −2 and x = −3 instead of 2 and 3. Because the roots were incorrect, the verification of the sum of the roots could not be established.\"}],\"summary\":\"Great work on correctly splitting the middle term to factorise the quadratic equation. Always remember that solving x − a = 0 results in x = +a to avoid sign errors when stating the roots. When a verification step does not match, treat it as an alert to re-check the signs of your roots.\"}",
+     "finishReason": "STOP",
+     "http": [
+      {
+       "httpStatus": 200,
+       "errClass": null,
+       "latencyMs": 85309,
+       "finishReason": "STOP",
+       "responseId": "Z3kda-ypOfWR-8YPnoyc-AI",
+       "modelVersion": "gemini-3.8-flash",
+       "model": "gemini-3.8-flash",
+       "thinkingBudget": -1,
+       "promptTokens": 13978,
+       "cachedTokens": 0,
+       "outputTokens": 877,
+       "thinkingTokens": 12548
+      }
+     ],
+     "chunkKey": "q0",
+     "attempt": 1
+    }
+   ]
+  },
+  {
+   "jobKey": "SYN.SB-B-CHECK-ON-CARRIED",
+   "run": "o2",
+   "rules": "old",
+   "entry": "single",
+   "surface": "CI-SINGLE",
+   "caseIds": [
+    "SB-B-CHECK-ON-CARRIED"
+   ],
+   "qNumbers": {
+    "SB-B-CHECK-ON-CARRIED": 1
+   },
+   "requestDigest": "8c9971c2c2eb8b955c71e1af2e89556bdd972f17a77b10f01ecebd10841999e9",
+   "model": "gemini-3.8-flash",
+   "thinkingBudget": -1,
+   "handlerStatus": 200,
+   "wallMs": 19071,
+   "bodyDigest": "efb649899a641e3af2f61288c937cdc4fa3e93ce76aa732b5e0e86621e753c19",
+   "harnessError": null,
+   "calls": [
+    {
+     "ok": true,
+     "text": "{\n  \"results\": [\n    {\n      \"qNumber\": 1,\n      \"subject\": \"Maths\",\n      \"couldNotRead\": false,\n      \"addressesQuestion\": \"yes\",\n      \"mismatchEvidence\": null,\n      \"rubric\": [\n        {\n          \"point\": \"Factorising the quadratic equation by splitting the middle term to obtain (x − 2)(x − 3) = 0\",\n          \"marks\": 1\n        },\n        {\n          \"point\": \"Finding the roots x = 2 and x = 3\",\n          \"marks\": 1\n        },\n        {\n          \"point\": \"Verifying the relation sum of roots = −b/a\",\n          \"marks\": 1\n        }\n      ],\n      \"marksAwarded\": 2,\n      \"annotatedSteps\": [\n        {\n          \"stepNumber\": 1,\n          \"part\": null,\n          \"description\": \"Factorising the quadratic equation by splitting the middle term\",\n          \"studentWork\": \"x² − 5x + 6 = 0\\nx² − 2x − 3x + 6 = 0\\nx(x − 2) − 3(x − 2) = 0\\n(x − 2)(x − 3) = 0\",\n          \"status\": \"correct\",\n          \"marksAvailable\": 1,\n          \"marksAwarded\": 1,\n          \"marksDeducted\": 0,\n          \"teacherAnnotation\": \"✓ Correctly factorised into (x − 2)(x − 3) = 0\",\n          \"mistakeType\": null,\n          \"knowledgeEvidence\": null,\n          \"omittedAsk\": null,\n          \"equationFault\": null,\n          \"balancingEvidence\": null,\n          \"correctedWorking\": null,\n          \"isDeparture\": false,\n          \"departureKind\": null,\n          \"isReturn\": false\n        },\n        {\n          \"stepNumber\": 2,\n          \"part\": null,\n          \"description\": \"Finding the roots from the factors\",\n          \"studentWork\": \"x = −2 or x = −3\",\n          \"status\": \"incorrect\",\n          \"marksAvailable\": 1,\n          \"marksAwarded\": 0,\n          \"marksDeducted\": 1,\n          \"teacherAnnotation\": \"× Sign error reading roots from factors: x − 2 = 0 ⇒ x = 2 and x − 3 = 0 ⇒ x = 3\",\n          \"mistakeType\": \"silly\",\n          \"knowledgeEvidence\": null,\n          \"omittedAsk\": null,\n          \"equationFault\": null,\n          \"balancingEvidence\": null,\n          \"correctedWorking\": \"x − 2 = 0 ⇒ x = 2 or x − 3 = 0 ⇒ x = 3\",\n          \"isDeparture\": false,\n          \"departureKind\": null,\n          \"isReturn\": false\n        },\n        {\n          \"stepNumber\": 3,\n          \"part\": null,\n          \"description\": \"Verifying the sum of roots using −b/a\",\n          \"studentWork\": \"Verification: sum of roots = (−2) + (−3) = −5\\n−b/a = −(−5)/1 = 5\\nThe sum −5 does not match 5.\",\n          \"status\": \"correct\",\n          \"marksAvailable\": 1,\n          \"marksAwarded\": 1,\n          \"marksDeducted\": 0,\n          \"teacherAnnotation\": \"✓ Verification method correctly applied to carried-forward roots with honest conclusion (ECF)\",\n          \"mistakeType\": null,\n          \"knowledgeEvidence\": null,\n          \"omittedAsk\": null,\n          \"equationFault\": null,\n          \"balancingEvidence\": null,\n          \"correctedWorking\": null,\n          \"isDeparture\": false,\n          \"departureKind\": null,\n          \"isReturn\": false\n        }\n      ],\n      \"mistakeSummary\": {\n        \"conceptual\": 0,\n        \"calculation\": 0,\n        \"silly\": 1,\n        \"presentation\": 0\n      },\n      \"studentFinalAnswer\": \"x = −2 or x = −3\",\n      \"finalAnswerCorrect\": false,\n      \"teacherNote\": \"You factored the quadratic equation accurately and knew the exact formula for verifying the sum of roots. Be careful when solving linear factors for x: x − a = 0 gives x = a, not −a. Full credit was preserved for the verification step under error carried forward.\"\n    }\n  ],\n  \"summary\": \"You have a solid grasp of quadratic factorisation and relationship formulas. Take extra care with signs when finding values of roots from linear factors.\"\n}",
+     "finishReason": "STOP",
+     "http": [
+      {
+       "httpStatus": 200,
+       "errClass": null,
+       "latencyMs": 18946,
+       "finishReason": "STOP",
+       "responseId": "Jnoda-KHArCqsOIPqs2LoQw",
+       "modelVersion": "gemini-3.8-flash",
+       "model": "gemini-3.8-flash",
+       "thinkingBudget": -1,
+       "promptTokens": 13432,
+       "cachedTokens": 0,
+       "outputTokens": 1075,
+       "thinkingTokens": 2136
+      }
+     ],
+     "chunkKey": "q0",
+     "attempt": 1
+    }
+   ]
+  },
+  {
+   "jobKey": "SYN.SB-A-SETUP-LATER-PART",
+   "run": "o2",
+   "rules": "old",
+   "entry": "single",
+   "surface": "CI-SINGLE",
+   "caseIds": [
+    "SB-A-SETUP-LATER-PART"
+   ],
+   "qNumbers": {
+    "SB-A-SETUP-LATER-PART": 1
+   },
+   "requestDigest": "725d5174dd745e4ce9bd1f65e132c24158d5e2fa4376ee592d7a3f5d81ff2922",
+   "model": "gemini-3.8-flash",
+   "thinkingBudget": -1,
+   "handlerStatus": 200,
+   "wallMs": 53646,
+   "bodyDigest": "c2aaf85b859cae31f5c96a1c220d3228e7dfb4cc0d0330be903d6007b3676dfc",
+   "harnessError": null,
+   "calls": [
+    {
+     "ok": true,
+     "text": "{\"results\":[{\"qNumber\":1,\"subject\":\"Maths\",\"couldNotRead\":false,\"note\":null,\"addressesQuestion\":\"yes\",\"mismatchEvidence\":null,\"rubric\":[{\"point\":\"Forming the linear equation using perimeter = 2(length + breadth)\",\"marks\":1},{\"point\":\"Solving the linear equation to find breadth\",\"marks\":1},{\"point\":\"Finding length and calculating area of the field\",\"marks\":1}],\"marksAwarded\":2,\"annotatedSteps\":[{\"stepNumber\":1,\"part\":\"(i)\",\"description\":\"Forming the linear equation for perimeter\",\"studentWork\":\"(i) Let breadth = b m, so length = (b + 4) m. Perimeter = length + breadth b + (b + 4) = 40\",\"status\":\"incorrect\",\"marksAvailable\":1,\"marksAwarded\":0,\"marksDeducted\":1,\"teacherAnnotation\":\"× Perimeter of a rectangle is 2(length + breadth), not length + breadth: 2(b + b + 4) = 40.\",\"mistakeType\":\"conceptual\",\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":\"2(b + b + 4) = 40 ⇒ 4b + 8 = 40\",\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":2,\"part\":\"(i)\",\"description\":\"Solving the linear equation to find breadth\",\"studentWork\":\"2b + 4 = 40 2b = 36 b = 18 m\",\"status\":\"correct\",\"marksAvailable\":1,\"marksAwarded\":1,\"marksDeducted\":0,\"teacherAnnotation\":\"✓ Correctly solves the formed linear equation (ECF).\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":null,\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false},{\"stepNumber\":3,\"part\":\"(ii)\",\"description\":\"Finding length and calculating area of the field\",\"studentWork\":\"(ii) Length = 18 + 4 = 22 m Area = 22 × 18 = 396 m²\",\"status\":\"correct\",\"marksAvailable\":1,\"marksAwarded\":1,\"marksDeducted\":0,\"teacherAnnotation\":\"✓ Area correctly calculated using length × breadth from breadth found (ECF).\",\"mistakeType\":null,\"knowledgeEvidence\":null,\"omittedAsk\":null,\"equationFault\":null,\"balancingEvidence\":null,\"correctedWorking\":null,\"isDeparture\":false,\"departureKind\":null,\"isReturn\":false}],\"mistakeSummary\":{\"conceptual\":1,\"calculation\":0,\"silly\":0,\"presentation\":0},\"studentFinalAnswer\":\"b = 18 m; Area = 22 × 18 = 396 m²\",\"finalAnswerCorrect\":false,\"teacherNote\":\"Remember that the perimeter of a rectangle is 2(length + breadth), not length + breadth. You solved your linear equation cleanly and carried the value forward correctly to find the area.\"}],\"summary\":\"Good algebraic solving and correct application of the area formula using your value of breadth. Be sure to use the complete perimeter formula 2(length + breadth) when setting up rectangle equations.\"}",
+     "finishReason": "STOP",
+     "http": [
+      {
+       "httpStatus": 200,
+       "errClass": null,
+       "latencyMs": 53626,
+       "finishReason": "STOP",
+       "responseId": "Jnoda_ePAfDe_uMPyoDzyAg",
+       "modelVersion": "gemini-3.8-flash",
+       "model": "gemini-3.8-flash",
+       "thinkingBudget": -1,
+       "promptTokens": 13406,
+       "cachedTokens": 0,
+       "outputTokens": 706,
+       "thinkingTokens": 9796
+      }
+     ],
+     "chunkKey": "q0",
+     "attempt": 1
+    }
+   ]
+  }
+ ]
+}

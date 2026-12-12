@@ -132,7 +132,9 @@ describe("GRADE-INTERRUPT-1 (c) · the copy says 'free' only when the server tak
     const root = path.resolve(__dirname, "..");
     for (const rel of ["pages/FullMockPage.tsx", "pages/ChapterTestPage.tsx"]) {
       const src = fs.readFileSync(path.join(root, rel), "utf8");
-      expect(src, rel).toMatch(/remarkIsOnlyInterrupted\(paperMissingSummary\(markContext\(missing\)!\.response\)\) \? INTERRUPTED_FREE_LINE : ADD_PAGES_USES_CHECK_LINE/);
+      // CHECKS-POLICY-1: once the policy is live, the not-read / not-received re-upload has its own capped free line (UNREAD_FREE_LINE);
+      // the unconditional interrupted-free line still sits ONLY behind remarkIsOnlyInterrupted.
+      expect(src, rel).toMatch(/remarkIsOnlyInterrupted\(paperMissingSummary\(markContext\(missing\)!\.response\)\) \? INTERRUPTED_FREE_LINE : checksPolicyLive\(\) \? UNREAD_FREE_LINE : ADD_PAGES_USES_CHECK_LINE/);
     }
   });
 });

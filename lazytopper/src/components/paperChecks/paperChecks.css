@@ -1,0 +1,202 @@
+/* CHECKS-POLICY-1 - the scorecard's per-paper checks line, the ₹29 re-check offer and "Report a marking issue". Navy text, green action. */
+.lt-pcx {
+  margin: 12px 0;
+  display: grid;
+  gap: 8px;
+}
+.lt-pcx__checks {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #15233a;
+}
+.lt-pcx__recheck {
+  padding: 14px;
+  border-radius: 12px;
+  background: #f1f8f4;
+  border: 1px solid #bfe5cf;
+  display: grid;
+  gap: 10px;
+}
+.lt-pcx__line {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  font-weight: 600;
+  color: #15233a;
+}
+.lt-pcx__btn {
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #0e7c47;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lt-pcx__btn:hover,
+.lt-pcx__btn:focus-visible {
+  background: #0a5c35;
+}
+.lt-pcx__btn:disabled {
+  background: #9cb8a8;
+  cursor: default;
+}
+.lt-pcx__note {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: #15233a;
+}
+.lt-pcx__link {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: #0e7c47;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.lt-pcx__report {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: #15233a;
+  background: #f5f7fb;
+  border: 1px solid #dde3ee;
+}
+.lt-pcx__report--resolved {
+  background: #f1f8f4;
+  border-color: #bfe5cf;
+}
+
+/* The sheet: a bottom sheet on phones, a centred card from 560px. */
+.lt-pcx-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(21, 35, 58, 0.55);
+}
+.lt-pcx-sheet__card {
+  width: 100%;
+  max-width: 520px;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 18px 16px 20px;
+  border-radius: 16px 16px 0 0;
+  background: #ffffff;
+  color: #15233a;
+}
+@media (min-width: 560px) {
+  .lt-pcx-sheet {
+    align-items: center;
+  }
+  .lt-pcx-sheet__card {
+    border-radius: 16px;
+    padding: 22px 22px 24px;
+  }
+}
+.lt-pcx-sheet__h {
+  margin: 0 0 6px;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.lt-pcx-sheet__code {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #4a5a73;
+}
+.lt-pcx-sheet__lead {
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.lt-pcx-sheet__qs {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.lt-pcx-sheet__legend {
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.lt-pcx-sheet__q {
+  min-width: 64px;
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid #c9d2e1;
+  background: #ffffff;
+  color: #15233a;
+  font: inherit;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.lt-pcx-sheet__q.is-on {
+  border-color: #0e7c47;
+  background: #e6f4ec;
+  box-shadow: inset 0 0 0 1px #0e7c47;
+}
+.lt-pcx-sheet__qn {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.lt-pcx-sheet__qm {
+  font-size: 0.75rem;
+  color: #4a5a73;
+}
+.lt-pcx-sheet__label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.lt-pcx-sheet__reason {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #c9d2e1;
+  font: inherit;
+  font-size: 0.95rem;
+  color: #15233a;
+  resize: vertical;
+}
+.lt-pcx-sheet__count {
+  margin: 4px 0 0;
+  text-align: right;
+  font-size: 0.75rem;
+  color: #4a5a73;
+}
+.lt-pcx-sheet__error {
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #a12a2a;
+}
+.lt-pcx-sheet__actions {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
