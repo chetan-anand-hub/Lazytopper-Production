@@ -2031,6 +2031,7 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
           s.teacherAnnotation = '× ' + text;
           s._flagged = true;
           s._statusContradiction = 'downgraded';
+          s._ecf = false; // the comment's own verdict stands: the CBSE 11 ECF restore below must not give these marks back (live r7 Q4)
           noFullMarks = true;
         } else if (c.weak && c.corrected && !c.ecf) {
           s.marksAwarded = half(s.marksAwarded - 0.5);
@@ -2038,6 +2039,7 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
           s.teacherAnnotation = (s.marksAwarded > 0 ? '½ ' : '× ') + text;
           s._flagged = true;
           s._statusContradiction = 'downgraded';
+          s._ecf = false;
           noFullMarks = true;
         } else {
           if (c.corrected) s.correctedWorking = null;
@@ -2077,6 +2079,8 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
         if (VALUE_SLIPS.has(s.mistakeType) && !depIdx.has(i) && (s.marksAwarded < s._available || s.marksDeducted > 0)) slipInPart.add(k);
         return;
       }
+      // Class 12: a step whose own comment says it is wrong (downgraded above) is not restored by follow-through.
+      if (q && q.examClass === 12 && s._statusContradiction === 'downgraded') return;
       // a step with NO working shown (blank studentWork) carries nothing forward: it stays charged
       if (slipInPart.has(k) && s.studentWork && (s.marksDeducted > 0 || s.marksAwarded < s._available)) s._ecf = true;
     });

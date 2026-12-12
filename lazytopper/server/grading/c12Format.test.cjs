@@ -133,3 +133,23 @@ test('partly delimited text: existing \\( \\) / $ $ spans stay exactly as writte
   assert.equal(F.display(raw.teacherNote, restore), want, 'the model\'s own spans are restored and the gap is wrapped');
   assert.equal(F.delimitLatex(want), want, 'idempotent');
 });
+
+// Live r7 (12 Dec 2026, 5c23b053) Q4: a cofactor slip (calculation), then the system solved with A instead of Aᵀ (conceptual).
+// The model ticked two dependent steps whose own comments say they are wrong; the CBSE 11 follow-through restore gave them back.
+test('Class 12: a downgraded step is not restored by follow-through, and a conceptual set-up error closes follow-through (MS instruction 6: no tick without marks)', () => {
+  const st = (n, av, aw, status, ann, mt = null) => ({ stepNumber: n, description: 'd' + n, studentWork: 'w' + n, status, marksAvailable: av, marksAwarded: aw, marksDeducted: av - aw, teacherAnnotation: ann, mistakeType: mt, correctedWorking: null });
+  const raw = () => ({ qNumber: 4, addressesQuestion: 'yes', finalAnswerCorrect: false, studentFinalAnswer: 'x = 24', teacherNote: 'n', annotatedSteps: [
+    st(1, 1, 1, 'correct', '✓ |A| = -1 correctly evaluated'),
+    st(2, 1.5, 0.5, 'partial', '½ A11 sign is wrong', 'calculation'),
+    st(3, 0.5, 0.5, 'correct', '✓ Did not write A⁻¹ explicitly, and used incorrect adj A'),
+    st(4, 0.5, 0, 'incorrect', '× The coefficient matrix is Aᵀ, not A', 'conceptual'),
+    st(5, 1.5, 1.5, 'correct', '✓ Incorrect values for x, y, z resulting from using A⁻¹ instead of (A⁻¹)ᵀ and wrong cofactors'),
+  ] });
+  const q = (ec) => ({ qNumber: 4, marks: 5, questionText: 'Find A^{-1} and use it to solve the system.', textAnswer: 'typed', ...(ec ? { examClass: ec } : {}) });
+  const o12 = P.normaliseQuestionResult(q(12), raw(), { acceptsV2: true });
+  assert.equal(o12.marksAwarded, 1.5);
+  assert.equal(o12.annotatedSteps[4].marksAwarded, 0);
+  assert.equal(o12.annotatedSteps[4].statusContradiction, 'downgraded');
+  const o10 = P.normaliseQuestionResult(q(null), raw(), { acceptsV2: true });
+  assert.equal(o10.annotatedSteps[4].statusContradiction, undefined, 'Class 10 path unchanged');
+});
