@@ -141,7 +141,9 @@ const FOCUS_MANIFEST_PATH = path.join(__dirname, '..', 'data', 'testSeriesFocusS
 const VERSIONS_MANIFEST_PATH = path.join(__dirname, '..', 'data', 'testSeriesPaperVersions.json');
 /** C12-TS-SERVER-1: the Class 12 Maths manifest (lane C12-TS-PAPERS-1). ABSENT = no Class 12 papers (a missing file is skipped quietly). */
 const C12_MANIFEST_PATH = path.join(__dirname, '..', 'data', 'testSeriesPapersC12.json');
-const MANIFEST_FILES = Object.freeze([MANIFEST_PATH, FOCUS_MANIFEST_PATH, VERSIONS_MANIFEST_PATH, C12_MANIFEST_PATH]);
+// MANIFEST_FILES is the CLASS 10 manifest and nothing else (its 210 papers are pinned by tests); the Class 12 papers load only through ALL_MANIFEST_FILES (the live gate).
+const MANIFEST_FILES = Object.freeze([MANIFEST_PATH, FOCUS_MANIFEST_PATH, VERSIONS_MANIFEST_PATH]);
+const ALL_MANIFEST_FILES = Object.freeze([...MANIFEST_FILES, C12_MANIFEST_PATH]);
 
 /** ★ THE MANIFEST FIELD NAMES - in ONE place. */
 const F = Object.freeze({
@@ -486,7 +488,7 @@ function isLivePack(pack, nowMs, family = DEFAULT_FAMILY) {
 function createTestSeriesChecks(deps = {}) {
   const { adminFirestore = null, telemetry = null, now = () => Date.now(), readBody = null, env = process.env } = deps;
   const newHoldId = typeof deps.newHoldId === 'function' ? deps.newHoldId : () => crypto.randomUUID().replace(/-/g, '');
-  const manifest = deps.manifest || loadManifest(MANIFEST_FILES, deps.logger || console);
+  const manifest = deps.manifest || loadManifest(ALL_MANIFEST_FILES, deps.logger || console);
   // FM-CUSTOM-1: the custom-paper index, read lazily on the first custom request (a server that never sees one never reads it).
   let customIndex = deps.customIndex || null;
   const customIndexOf = () => {
@@ -1026,6 +1028,7 @@ module.exports = {
   FOCUS_MANIFEST_PATH,
   VERSIONS_MANIFEST_PATH,
   MANIFEST_FILES,
+  ALL_MANIFEST_FILES,
   paperVersionOfWorksheetId,
   setTestSeriesDeferred,
   testSeriesDeferredOf,
