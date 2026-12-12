@@ -28,7 +28,21 @@ const PACK_PRODUCTS = Object.freeze({
   // ★ `priceInr` below is ONLY the founding figure. NEVER read `PACK_PRODUCTS[sku].priceInr` for an amount: use `packBaseInrAt(sku, nowMs)`
   //   (a test fails if a server file reads it directly).
   test_series: Object.freeze({ priceInr: 999, needsTarget: null }),
+  // C12-TS-SERVER-1 (owner ruling 12 Dec 2026): two SEPARATE Class 12 Maths products, each Rs 999 + GST (one flat price: no founding rule),
+  // packId `<sku>:all`. Standard (041) never unlocks Applied (241) and vice versa; no Class 10 SKU unlocks either. NOT on sale until the
+  // owner sets TS_C12_ENABLED=1 (isPackOnSale). packBaseInrAt / packAcceptedBasesInr read priceInr below for them (one price).
+  test_series_c12_std: Object.freeze({ priceInr: 999, needsTarget: null }),
+  test_series_c12_app: Object.freeze({ priceInr: 999, needsTarget: null }),
 });
+
+/** C12-TS-SERVER-1: the two Class 12 Maths Test Series SKUs, and the manifest `family` each one's papers carry. */
+const C12_SERIES = Object.freeze({
+  test_series_c12_std: Object.freeze({ family: 'c12-std', label: 'Class 12 Maths Test Series \u2014 Standard' }),
+  test_series_c12_app: Object.freeze({ family: 'c12-app', label: 'Class 12 Maths Test Series \u2014 Applied' }),
+});
+const isC12SeriesSku = (sku) => typeof sku === 'string' && Object.prototype.hasOwnProperty.call(C12_SERIES, sku);
+/** The one packId of a Class 12 series SKU (`<sku>:all`). */
+const c12PackIdOf = (sku) => `${sku}:all`;
 
 /** TS-PRICE-2: the Test Series founding base (until the cut-off) and list base (from it), rupees, GST excluded. */
 const TEST_SERIES_FOUNDING_INR = 999;
@@ -107,12 +121,24 @@ function testSeriesSaleDisabled(env = process.env) {
 }
 
 /**
+ * C12-TS-SERVER-1: the Class 12 series are sold only when TS_C12_ENABLED is exactly "1" (default OFF), and each has its own kill switch
+ * (TS_C12_STD_DISABLED / TS_C12_APP_DISABLED = 1 / true / on / yes). A paid order is still granted; this only stops NEW orders.
+ */
+function c12SeriesOnSale(sku, env = process.env) {
+  if (!isC12SeriesSku(sku)) return false;
+  if (String((env && env.TS_C12_ENABLED) || '').trim() !== '1') return false;
+  const sw = sku === 'test_series_c12_std' ? 'TS_C12_STD_DISABLED' : 'TS_C12_APP_DISABLED';
+  return !/^(1|true|on|yes)$/i.test(String((env && env[sw]) || '').trim());
+}
+
+/**
  * May a NEW order be made for `sku` right now? A pack product with PACKS_ENABLED on - and, for the Test Series Pack, its
  * kill switch off. Every order-creating route asks this (never `packsEnabled` alone), so the switch reaches all of them.
  */
 function isPackOnSale(sku, env = process.env) {
   if (!isPackProduct(sku) || !packsEnabled(env)) return false;
   if (sku === TEST_SERIES_SKU && testSeriesSaleDisabled(env)) return false;
+  if (isC12SeriesSku(sku) && !c12SeriesOnSale(sku, env)) return false;
   return true;
 }
 
@@ -204,6 +230,7 @@ function isAlreadyOwned(packs, sku, target) {
   if (sku === 'pack_mock') return ownsMocks(packs, t);
   if (sku === 'pack_cbq') return ownsCbq(packs, t);
   if (sku === TEST_SERIES_SKU) return ownsTestSeries(packs);
+  if (isC12SeriesSku(sku)) return idSet(packs).has(c12PackIdOf(sku)); // C12-TS-SERVER-1: only its own packId covers it
   if (sku === 'pack_subject') return chaptersOf(t).every((slug) => ownsChapter(packs, slug)) && ownsMocks(packs, t);
   return Object.keys(PACK_CHAPTERS).every((slug) => ownsChapter(packs, slug)) && PACK_SUBJECTS.every((s) => ownsMocks(packs, s));
 }
@@ -232,4 +259,8 @@ module.exports = {
   TEST_SERIES_PACK_ID,
   testSeriesSaleDisabled,
   isPackOnSale,
+  C12_SERIES,
+  isC12SeriesSku,
+  c12PackIdOf,
+  c12SeriesOnSale,
 };

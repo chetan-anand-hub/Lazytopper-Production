@@ -34,8 +34,9 @@ function transportOf({ uploadByNumber, document }) {
   return 'document';
 }
 
-function roleSentence(transport, documentMime, autoDetect) {
-  const head = 'You are a CBSE Class 10 board examiner marking a student\'s answers the way a CBSE examiner marks them, with a red pen. ' +
+function roleSentence(transport, documentMime, autoDetect, examClass = 10) {
+  // C12-TS-SERVER-1: the class word is the ONLY thing that varies; examClass 10 (default) renders byte-identically.
+  const head = 'You are a CBSE Class ' + (examClass === 12 ? '12' : '10') + ' board examiner marking a student\'s answers the way a CBSE examiner marks them, with a red pen. ' +
     (autoDetect ? 'FIRST determine the question\'s total marks, subject and topic from the question itself (see "DETERMINE THE QUESTION FIRST"); THEN grade. ' : '');
   const where = transport === 'typedOnly'
     ? 'The student TYPED their answers — this submission contains NO images and NO document. Each question below carries the student\'s typed answer as TEXT inside its own block. Typed text is legible by definition: grade what it says. An answer that is wrong, off-topic or meaningless scores 0 WITH A REASON — it is never "unreadable". '
@@ -270,7 +271,7 @@ function buildGradingContents(input) {
   // for every chunk of a paper; (3) only then what is particular to THIS request or chunk: the
   // fence declaration with its per-request nonce, the questions, the closing reminder.
   const rulebook =
-    roleSentence(transport, docMime, Boolean(autoDetect)) + '\n\n' +
+    roleSentence(transport, docMime, Boolean(autoDetect), questions.some((q) => q && q.examClass === 12) ? 12 : 10) + '\n\n' +
     R.DERIVE_RUBRIC_FIRST_PROMPT + '\n\n' +
     jsonShape(transport, Boolean(autoDetect)) + '\n\n' +
     rulesText({ transport, hasAnyTyped, anyScheme, subjectMode, docMime });

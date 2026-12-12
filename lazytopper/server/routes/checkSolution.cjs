@@ -1419,6 +1419,8 @@ function createCheckSolutionRoute(deps) {
 
     // ⚠ THIS MAPPER IS A WHITELIST: a field emitted by the prompt builder but not copied
     // here is a silent no-op.
+    // C12-TS-SERVER-1: set ONLY by the series admission from the MANIFEST family (testSeriesChecks.decide) - never from the request body.
+    const examClass12 = !!(req && req.lazytopperTestSeriesCheck && req.lazytopperTestSeriesCheck.examClass === 12);
     const questions = (Array.isArray(payload.questions) ? payload.questions : [])
       .map((q) => ({
         qNumber: Number(q && q.qNumber) || 0,
@@ -1461,6 +1463,8 @@ function createCheckSolutionRoute(deps) {
       .map((q) => (q.objective !== true && printedOptionsUpgrade(q, q.questionText, q.marks) ? { ...q, objective: true } : q))
       // GRADE-MARKS-1 · §13: an MCQ sent with marks > 1 is graded as its 1 mark (see guardedObjectiveMarks).
       .map((q) => { const m = guardedObjectiveMarks(q, q.marks); return m === q.marks ? q : { ...q, marks: m }; })
+      // C12-TS-SERVER-1: a Class 12 series paper grades as Class 12 (wording + LaTeX-aware key comparison); Class 10 questions are untouched.
+      .map((q) => (examClass12 ? { ...q, examClass: 12 } : q))
       .filter((q) => q.qNumber > 0 && q.questionText);
 
     if (questions.length === 0) {

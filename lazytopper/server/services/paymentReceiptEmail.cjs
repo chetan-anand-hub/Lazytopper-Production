@@ -26,7 +26,8 @@ const {
 const { randomBytes } = require('node:crypto');
 const { VALIDITY_LABEL } = require('./validityWindow.cjs'); // VALIDITY-FEB27
 const { senderOnVerifiedDomain } = require('./nudgeEmail.cjs');
-const { isPackProduct, validateTarget } = require('./packProducts.cjs');
+const { isPackProduct, validateTarget, C12_SERIES, isC12SeriesSku } = require('./packProducts.cjs');
+const { C12_TEST_SERIES_UNTIL } = require('./packTerms.cjs'); // C12-TS-SERVER-1
 const { maskIndianMobile, maskEmail, GUEST_PAYER, normaliseIndianMobile, normaliseEmail } = require('./guestPay.cjs');
 const { GST_RATE_PERCENT } = require('./passPricing.cjs');
 // GST-INVOICE-1: the tax invoice link (a signed link for a purchase made without this account's sign-in).
@@ -147,6 +148,8 @@ function itemLabel(passType, packTarget) {
     case 'test_series':
       return 'Test Series Pack (Maths + Science)';
     default:
+      // C12-TS-SERVER-1
+      if (isC12SeriesSku(passType)) return C12_SERIES[passType].label;
       return null;
   }
 }
@@ -222,7 +225,7 @@ function buildReceiptEmail({ passType, packTarget, amountPaise, paymentId, paidA
   if (invoiceResend && !(invoice && typeof invoice.number === 'string' && typeof invoice.url === 'string' && /^https:\/\//.test(invoice.url))) return null;
   const isPack = isPackProduct(passType);
   // MYPACKS-TS-1: the Test Series Pack is ONLINE (no files): its emails say "start", never "download", and link to /test-series.
-  const isSeries = passType === 'test_series';
+  const isSeries = passType === 'test_series' || isC12SeriesSku(passType);
   const amount = formatInr(amountPaise / 100);
   const date = formatIstDay(paidAtMs);
   // GST-EXCL-1: an order created at/after 7 Nov 2026 stored its breakup; the receipt shows it ("₹1,917 + ₹345 GST (18%) =
@@ -290,7 +293,7 @@ function buildReceiptEmail({ passType, packTarget, amountPaise, paymentId, paidA
   let readyHtml = '';
   if (ids) {
     const signInLine = ids.length ? `Sign in at lazytopper.com with ${ids.join(' / ')} to use it.` : 'Sign in at lazytopper.com to use it.';
-    const usage = isSeries ? `Open the menu \u2192 My packs \u2192 Start your Test Series. Valid till ${VALIDITY_LABEL}.` : isPack ? 'Open the menu \u2192 My packs to download.' : passType === 'till_boards' ? `Everything is unlocked, valid till ${VALIDITY_LABEL}.` : `${passNameOf(passType)} is unlocked on your account.`;
+    const usage = isSeries ? `Open the menu \u2192 My packs \u2192 Start your Test Series. Valid till ${isC12SeriesSku(passType) ? C12_TEST_SERIES_UNTIL : VALIDITY_LABEL}.` : isPack ? 'Open the menu \u2192 My packs to download.' : passType === 'till_boards' ? `Everything is unlocked, valid till ${VALIDITY_LABEL}.` : `${passNameOf(passType)} is unlocked on your account.`;
     readyText = `\n\n${signInLine}\n${usage}`;
     readyHtml = `\n<p>${escapeHtml(signInLine)}</p>\n<p>${escapeHtml(usage)}</p>`;
   }
@@ -324,7 +327,7 @@ function buildRecipientReadyEmail({ passType, packTarget, phoneMasked, emailMask
   const where = isPack ? '/packs#my-packs' : '/';
   const loginUrl = `${appUrl}/login?redirect=${encodeURIComponent(isPack ? PAID_PACKS_LANDING : where)}`;
   const ids = [emailMasked ? 'this email address' : '', phoneMasked || ''].filter(Boolean).join(' or ');
-  const lands = passType === 'test_series' ? 'and start your Test Series' : isPack ? 'and open My packs to download it' : 'and the Board Pass is already there';
+  const lands = passType === 'test_series' || isC12SeriesSku(passType) ? 'and start your Test Series' : isPack ? 'and open My packs to download it' : 'and the Board Pass is already there';
   const text = [
     `Your ${name} on LazyTopper is paid for.`,
     `Sign in at lazytopper.com/login with ${ids}, ${lands}.\nSign in: ${loginUrl}`,
@@ -353,7 +356,7 @@ function buildAccountReadyEmail({ passType, packTarget, signInLink, newAccount, 
   const isPack = isPackProduct(passType);
   const name = isPack ? item : 'Board Pass';
   const subject = newAccount ? 'Your LazyTopper account is ready' : `Your ${name} is ready`;
-  const lands = passType === 'test_series' ? 'Your Test Series is ready to start.' : isPack ? 'It is in My packs, ready to download.' : 'The Board Pass is already on it.';
+  const lands = passType === 'test_series' || isC12SeriesSku(passType) ? 'Your Test Series is ready to start.' : isPack ? 'It is in My packs, ready to download.' : 'The Board Pass is already on it.';
   const loginUrl = `${appUrl}/login`;
   const text = [
     newAccount ? `Your LazyTopper account is ready, with ${name}.` : `Your ${name} on LazyTopper is ready.`,
