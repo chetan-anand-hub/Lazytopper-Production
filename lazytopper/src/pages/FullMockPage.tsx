@@ -263,10 +263,10 @@ import SeriesDifficultyChip from "../components/testSeries/SeriesDifficultyChip"
 import { usePaperClass } from "../components/testSeries/paperClassContext";
 import { useC12SeriesAccess } from "../components/testSeries/c12SeriesAccess";
 import { c12FreeWritten } from "../lib/testSeriesC12/c12Access";
-import { c12ScorecardContent } from "../lib/testSeriesC12/c12RecordsNs";
+import { c12ScorecardContent } from "../lib/testSeriesC12/c12PaperView";
 // PHOTO-QUALITY-1 (owner ruling 12 Dec 2026): the "too blurry or small" page check — ON for a Class 12 paper only (Class 10 passes nothing).
 import { C12_PHOTO_QUALITY } from "../lib/testSeriesC12/c12PhotoQuality";
-import { mintUniqueC12SittingCode } from "../services/sessionRecords";
+import { mintUniqueC12SittingCode } from "../services/sessionRecordsC12";
 import { tsPinDisabledFor } from "../lib/testSeries/tsPinFlag";
 import { FOCUS_PARAM, focusSectionsLabel, focusSetCodeOfWorksheetId, focusSetLabel, focusSetOf, focusSetWorksheetId } from "../lib/testSeries/focusSets";
 import { useDerivedWrittenGraded } from "../hooks/useDerivedWrittenGraded";
