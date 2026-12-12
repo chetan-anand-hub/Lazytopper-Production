@@ -371,3 +371,33 @@ test('§K2.6 the second look reads the explicit cache too (rulebook + whole docu
   assert.equal(look.contents[0].parts.length, 2, 'the whole document + the look\'s own part');
   assert.equal(docOf(look.contents).data, DOC.imageBase64);
 });
+
+/* ══ GRADING-COST-1 × C12-GRADER-CONSENSUS-2 · a consensus re-grade reads the paper's explicit cache ═══════════════════════════ */
+
+test('§K1C.1 ★ a Class 12 one-document job paper: the consensus re-grade calls name the SAME explicit cache as the chunk calls (no resent document)', async () => {
+  const DOC = { imageBase64: await pdfOf(4), imageMimeType: 'application/pdf' };
+  const C12Q = (n) => ({ qNumber: n, marks: 5, topic: 'Integrals', topicLabel: 'Integrals', questionText: 'Question ' + n + ': evaluate the integral.', textAnswer: '', finalAnswer: 'x = 7', examClass: 12 });
+  // Every reply: 5/5 with a final answer that MISMATCHES the key -> verify.cjs's key trigger (b) re-grades each 5-marker.
+  const full = (call) => {
+    const nums = numsOf(call);
+    return { pageInventory: [{ page: 1, questionsSeen: nums.map((n) => ({ qNumber: n, firstLine: 'line ' + n })) }], unplacedAnswers: [],
+      results: nums.map((n) => ({ qNumber: n, couldNotRead: false, addressesQuestion: 'yes', studentFinalAnswer: 'x = 9',
+        annotatedSteps: [St('a'), St('b'), St('c'), St('d'), St('x = 9')], teacherNote: 'ok' })), summary: 'S.' };
+  };
+  const C12JOB = { wallMs: 180000, perCallMs: 120000, chunkQuestions: 2 };
+  const got = await withEnv({ ...OFF, C12_CONSENSUS_DISABLED: undefined }, async () => {
+    const m = stubs({ grade: full });
+    await core(m).gradeSet({ questions: [C12Q(1), C12Q(2), C12Q(3), C12Q(4)], document: DOC, subject: 'Maths', label: '[t]', jobTiming: C12JOB });
+    return m;
+  });
+  const cons = got.calls.filter((c) => /^c12cons[23]:/.test(String(c.genConfig.chunkKey || '')));
+  const run1 = got.calls.filter((c) => !/^c12cons/.test(String(c.genConfig.chunkKey || '')) && !isLocate(c));
+  assert.equal(got.caches.created.length, 1, 'one cache for the paper');
+  assert.ok(run1.length >= 2 && run1.every((c) => c.genConfig.cachedContent === 'cachedContents/c1'), 'the chunk calls read the cache');
+  assert.ok(cons.length > 0, 'the key trigger re-graded the 5-markers');
+  for (const c of cons) {
+    assert.equal(c.genConfig.cachedContent, 'cachedContents/c1', c.genConfig.chunkKey);
+    assert.equal(c.genConfig.workloadClass, 'grade-consensus', 'still labelled (and metered) as consensus');
+    assert.equal(docOf(c.contents), null, 'the document is not resent');
+  }
+});
