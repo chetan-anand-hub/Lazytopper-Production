@@ -437,3 +437,61 @@ test('REVIEW v: when run 2 or 3 is used for any question, run 1\'s paper summary
   const tieKeepsRun1 = await grade(harness({ 1: RUN1_KEY, 2: { 3: 1, 4: 5 }, 3: { 3: 3, 4: 2 } }));
   assert.equal(tieKeepsRun1.summary, 'run1', 'median = run 1 everywhere → kept');
 });
+
+// ── rules-2 rebase (coordinator, 12 Dec 2026 evening) ─────────────────────────────────────────────────────────────────────────────
+
+test('OBJECTIVE EXCLUSION (pure): an MCQ / Assertion-Reason / section-A / fill-blank / objective-flagged question is never eligible, whatever its marks', () => {
+  const base = { examClass: 12, marks: 5, questionText: 'Q' };
+  for (const extra of [{ qType: 'mcq' }, { qType: 'assertionreason' }, { qType: 'assertion-reason' }, { qType: 'ar' }, { format: 'objective' },
+    { qType: 'fillblank' }, { section: 'A' }, { section: 'a' }, { objective: true }, { objective: 'true' }]) {
+    assert.equal(K.isConsensusEligible({ ...base, ...extra }), false, JSON.stringify(extra));
+    assert.equal(K.isObjectiveQuestion({ ...base, ...extra }), true, JSON.stringify(extra));
+  }
+  assert.equal(K.isConsensusEligible({ ...base, section: 'D' }), true, 'a section-D long answer stays eligible');
+  assert.equal(K.isConsensusEligible({ ...base, section: 'E', objective: false }), true);
+  assert.equal(K.objectiveResult({ objective: true, marksAwarded: 5 }), true, 'run 1 graded it as objective (the clamp) → excluded');
+  assert.equal(K.objectiveResult({ objective: false }), false);
+});
+
+test('OBJECTIVE EXCLUSION (paper): a 5-mark question typed MCQ — flagged page + key trigger present — makes no consensus call', async () => {
+  const core = createGradingCore({
+    callGemini: async (_m, contents, cfg) => {
+      calls.push(String(cfg.chunkKey || ''));
+      const nums = [...JSON.stringify(contents).matchAll(/ {2}Q(\d+)\. \[/g)].map((x) => Number(x[1]));
+      const results = nums.map((n) => ({ qNumber: n, couldNotRead: false, addressesQuestion: 'yes', annotatedSteps: steps(n === 4 ? 2 : MARKS[n], MARKS[n], 'run1'),
+        teacherNote: 'x', ...(n === 4 ? { studentFinalAnswer: 'x = 7' } : {}) }));
+      return { text: JSON.stringify({ results, summary: 's' }), raw: { usageMetadata: {} } };
+    },
+    GEMINI_MODEL: 'stub', extractJsonObjectFromText: (t) => JSON.parse(t), buildGeminiImagePart: () => ({}), makeFenceNonce: () => 'n',
+    gradingTimingOverride: FAST, telemetry: { increment() {} },
+  });
+  const calls = [];
+  for (const extra of [{ qType: 'mcq' }, { section: 'A' }, { objective: true }, { qType: 'assertionreason' }]) {
+    calls.length = 0;
+    const qs = paper(12).map((q) => (q.qNumber === 4 ? { ...q, ...extra } : q));
+    const sink = gradeTiming.createTimingSink();
+    const out = await core.gradeSet({ questions: qs, subject: 'Maths', acceptsV2: true, single: false, label: '[t]', jobTiming: JOB, pageQuality: FLAG_P2, timingSink: sink });
+    assert.equal(out.ok, true);
+    assert.equal(calls.filter((k) => k.startsWith('c12cons')).length, 0, JSON.stringify(extra));
+    assert.equal(out.results[3]._consensus, undefined);
+    assert.equal(sink.consensus.eligible, 1, 'only the 4-mark Q3 stays eligible ' + JSON.stringify(extra));
+  }
+});
+
+test('KEY TRIGGER after verify.cjs 79559cb0: 3+ values scaled by one factor (incl. −1) and a,b,c,d / l,m,n proportional forms are skip → never trigger', () => {
+  const { normaliseQuestionResult } = require('./postprocess.cjs');
+  const q = (key) => ({ qNumber: 4, marks: 5, questionText: 'Q', textAnswer: 't', examClass: 12, finalAnswer: key });
+  const raw = (m, sfa) => ({ qNumber: 4, couldNotRead: false, addressesQuestion: 'yes', annotatedSteps: steps(m, 5, 'r'), teacherNote: 'ok', studentFinalAnswer: sfa });
+  for (const [key, sfa] of [['x = 1, y = 2, z = 3', 'x = 2, y = 4, z = 6'], ['a = -1, b = 2, c = -3', 'a = 2, b = -4, c = 6'], ['l = 1, m = 2, n = 3', 'l = 2, m = 4, n = 6']]) {
+    for (const m of [1, 4]) {
+      const r = normaliseQuestionResult(q(key), raw(m, sfa), { acceptsV2: true });
+      assert.equal(r._keyCheck, 'skip', sfa);
+      assert.equal(K.keyTrigger(q(key), r), false, sfa + ' at ' + m);
+    }
+  }
+  // A genuine mismatch still triggers at > half.
+  const r = normaliseQuestionResult(q('x = 1, y = 2, z = 3'), raw(4, 'x = 1, y = 2, z = 9'), { acceptsV2: true });
+  assert.equal(r._keyCheck, 'mismatch');
+  assert.equal(r.marksAwarded, 4);
+  assert.equal(K.keyTrigger(q('x = 1, y = 2, z = 3'), r), true, 'a real mismatch at 4/5 triggers');
+});
