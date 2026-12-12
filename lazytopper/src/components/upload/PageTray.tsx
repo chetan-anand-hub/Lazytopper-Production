@@ -62,6 +62,8 @@ export interface TrayQualitySummary {
   flaggedPages: number[];
   /** Of those, the ones the student kept with "Use anyway". */
   usedAnyway: number[];
+  /** C12-GRADER-CONSENSUS-1: the flagged pages as the grade request carries them (page = 1-based tray order = PDF page). */
+  pageQuality: { page: number; small: boolean; blurry: boolean }[];
 }
 
 /** PHOTO-QUALITY-1: what the tray records — a page flagged, Retake, Use anyway, and pages sent while one was flagged. */
@@ -682,12 +684,14 @@ function withoutId(set: ReadonlySet<string>, id: string): ReadonlySet<string> {
 export function qualitySummary(pages: readonly TrayPage[], accepted: ReadonlySet<string>): TrayQualitySummary {
   const flaggedPages: number[] = [];
   const usedAnyway: number[] = [];
+  const pageQuality: TrayQualitySummary["pageQuality"] = [];
   pages.forEach((p, i) => {
     if (!p.quality?.flagged) return;
     flaggedPages.push(i + 1);
+    pageQuality.push({ page: i + 1, small: p.quality.small, blurry: p.quality.blurry });
     if (accepted.has(p.id)) usedAnyway.push(i + 1);
   });
-  return { flaggedPages, usedAnyway };
+  return { flaggedPages, usedAnyway, pageQuality };
 }
 
 // ── Camera OR gallery on a phone (UPLOAD-2-FIX-1) ──────────────────────────────────

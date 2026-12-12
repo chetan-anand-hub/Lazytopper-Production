@@ -13,6 +13,7 @@ import { UPLOAD_LIMIT_SENTENCE, checkUploadFile } from "../../services/uploadLim
 import { paperUploadPages } from "../../services/paper24Flag";
 import PageTray, { PhotoSourceButtons, useCoarsePointer, usePageTray, type PageTrayQualityOptions } from "../upload/PageTray";
 import { PHOTO_ORIGINAL_TIP } from "../../services/photoQuality";
+import type { AnswerSheetUpload } from "../../ai/aiClient";
 
 export default function ChapterTestUploadPanel({
   name,
@@ -34,7 +35,7 @@ export default function ChapterTestUploadPanel({
   grading: boolean;
   error: string | null;
   isSignedIn: boolean;
-  onGrade: (upload: { imageBase64: string; imageMimeType: string }) => void;
+  onGrade: (upload: AnswerSheetUpload) => void;
   onSkip: () => void;
   /** Surface wording overrides (Full Mock: "Full Mock · Result" / "Sections
    *  B–E"). Additive — defaults keep the Chapter Test byte-identical. */
@@ -52,6 +53,8 @@ export default function ChapterTestUploadPanel({
   const [fileName, setFileName] = useState<string | null>(null);
   const [imageBase64, setImageBase64] = useState<string | null>(null);
   const [imageMimeType, setImageMimeType] = useState<string>("application/pdf");
+  // C12-GRADER-CONSENSUS-1: the sheet came from the tray's photos (its pages are the PDF's pages), not a picked PDF / QR hand-off.
+  const [fromTrayPhotos, setFromTrayPhotos] = useState(false);
   const [localError, setLocalError] = useState<string | null>(null);
 
   // UPLOAD-2 — the shared upload step. Its inline size wall (which refused every raw
@@ -65,9 +68,11 @@ export default function ChapterTestUploadPanel({
       if (!p) {
         setFileName(null);
         setImageBase64(null);
+        setFromTrayPhotos(false);
         return;
       }
       setLocalError(null);
+      setFromTrayPhotos(p.pageCount > 0);
       setFileName(p.name);
       setImageMimeType(p.imageMimeType);
       setImageBase64(p.imageBase64);
@@ -169,6 +174,7 @@ export default function ChapterTestUploadPanel({
             disabled={grading}
             onImageReceived={({ imageBase64: b64, imageMimeType: mime }) => {
               setLocalError(null);
+              setFromTrayPhotos(false);
               setFileName(mime === "application/pdf" ? "PDF from your phone" : "Photo from your phone");
               setImageMimeType(mime);
               setImageBase64(b64);
@@ -183,7 +189,9 @@ export default function ChapterTestUploadPanel({
             disabled={grading}
             onClick={() => {
               if (photoQuality) tray.noteSent();
-              onGrade({ imageBase64, imageMimeType });
+              // C12-GRADER-CONSENSUS-1: the flagged pages ride along (Class 12 only: photoQuality is set by the Class 12 runner alone).
+              const flagged = photoQuality && fromTrayPhotos ? tray.qualitySummary().pageQuality : [];
+              onGrade({ imageBase64, imageMimeType, ...(flagged.length > 0 ? { pageQuality: flagged } : {}) });
             }}
           >
             {grading ? (stageLabel || "Grading your answers… ~30–60s") : "Grade my written answers →"}

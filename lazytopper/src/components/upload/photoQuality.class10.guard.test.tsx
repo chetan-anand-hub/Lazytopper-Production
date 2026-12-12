@@ -66,6 +66,18 @@ describe("PHOTO-QUALITY-1 · Class 10 never shows the photo check", () => {
     }
   });
 
+  it("C12-GRADER-CONSENSUS-1: the panel sends pageQuality only with the option on and a tray-photo sheet; the grade services forward it only when non-empty", () => {
+    const panel = src("src/components/chaptertest/ChapterTestUploadPanel.tsx");
+    expect(panel).toContain("const flagged = photoQuality && fromTrayPhotos ? tray.qualitySummary().pageQuality : [];");
+    expect(panel).toContain("...(flagged.length > 0 ? { pageQuality: flagged } : {})");
+    for (const svc of ["src/services/fullMockGradeService.ts", "src/services/chapterTestGradeService.ts"]) {
+      expect(src(svc), svc).toContain("...(upload.pageQuality && upload.pageQuality.length > 0 ? { pageQuality: upload.pageQuality } : {}),");
+    }
+    for (const host of ["src/components/worksheet/WorksheetGradePanel.tsx", "src/components/question/SolutionChecker.tsx", "src/pages/desktop/DesktopCheckImprovePage.tsx"]) {
+      expect(src(host), host).not.toMatch(/pageQuality/);
+    }
+  });
+
   it("no other upload host turns the check on", () => {
     for (const host of [
       "src/components/worksheet/WorksheetGradePanel.tsx",
