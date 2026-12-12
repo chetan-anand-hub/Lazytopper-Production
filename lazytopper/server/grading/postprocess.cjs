@@ -1516,8 +1516,11 @@ function c12VerdictBacked(s, i, { q, raw, steps }) {
   let last = -1;
   steps.forEach((t, j) => { if (!C12_ENDED.includes(t.status) && String(t.studentWork || '').trim()) last = j; });
   if (i === last) {
-    if (raw && (raw.finalAnswerCorrect === false || raw.finalAnswerCorrect === 'false')) return true;
-    if (q && q.finalAnswer && compareFinalAnswer(String((raw && raw.studentFinalAnswer) || '') || s.studentWork || '', q.finalAnswer, { examClass: 12 }) === 'mismatch') return true;
+    // Third review of #2101 (Note A): the key comparison is preferred where a key exists; the model's finalAnswerCorrect: false counts only
+    // when the key does not MATCH (it is false on hundreds of ✓ full-marks last steps in the golden replies).
+    const kc = q && q.finalAnswer ? compareFinalAnswer(String((raw && raw.studentFinalAnswer) || '') || s.studentWork || '', q.finalAnswer, { examClass: 12 }) : 'skip';
+    if (kc === 'mismatch') return true;
+    if (kc !== 'match' && raw && (raw.finalAnswerCorrect === false || raw.finalAnswerCorrect === 'false')) return true;
   }
   return false;
 }

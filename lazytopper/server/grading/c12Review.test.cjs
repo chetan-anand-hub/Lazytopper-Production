@@ -203,3 +203,18 @@ test('owner 18:55: a whole 1-mark NON-objective Class 12 question is 0 or 1 afte
     step(3, 1, 0.5, 'partial', '½ Part (iii): 3 × 4 written as 11 in the last line', { part: '(iii)', mistakeType: 'calculation' }), step(4, 1, 1, 'correct', '✓ Part (iv) correct', { part: '(iv)' })]);
   assert.equal(cs.c12.marksAwarded, 3.5);
 });
+
+test('third review of #2101 (Note A): finalAnswerCorrect: false backs a downgrade only when the key does not MATCH; a key mismatch backs it by itself', () => {
+  const last = (ann, work) => [step(1, 1, 1, 'correct', '✓ Correct set-up'), step(2, 3, 3, 'correct', ann, { studentWork: work })];
+  const ann = '✓ Correct conclusion; the claimed value is wrong';
+  // key matches: the model's false is not a second signal — marks kept, flagged (the separate pre-existing ½ cap on a false verdict is not this rule)
+  const m = grade(Q(4, 'P = 0.4'), last(ann, 'P = 0.4'), { fac: false, sfa: 'P = 0.4' });
+  assert.equal(m.c12.annotatedSteps[1].statusContradiction, 'comment-says-wrong');
+  assert.ok(m.c12.annotatedSteps[1].marksAwarded > 0);
+  // key mismatch: a second signal even when the model said true
+  const x = grade(Q(4, 'P = 0.4'), last(ann, 'P = 0.7'), { fac: true, sfa: 'P = 0.7' });
+  assert.equal(x.c12.annotatedSteps[1].statusContradiction, 'downgraded');
+  // no key: the model's false is the signal
+  const n = grade(Q(4), last(ann, 'P = 0.4'), { fac: false, sfa: 'P = 0.4' });
+  assert.equal(n.c12.annotatedSteps[1].statusContradiction, 'downgraded');
+});
