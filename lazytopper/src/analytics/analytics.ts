@@ -2360,6 +2360,8 @@ export interface OnboardingEventParams {
   inapp_pay_guard_copy: { app: "instagram" | "facebook" | "youtube" | "other"; platform: "android" | "ios" | "other"; surface: string };
   inapp_pay_guard_payhere: { app: "instagram" | "facebook" | "youtube" | "other"; platform: "android" | "ios" | "other"; surface: string };
   inapp_pay_copy_link: { app: "instagram" | "facebook" | "youtube" | "other"; platform: "android" | "ios" | "other"; surface: string };
+  /** PAY-DROPOFF-1: a page opened from our own hand-off link (`via=inapp`) - which browser it opened in (UaClass label); once per page view. */
+  inapp_hop_arrived: { ua: string; surface: string };
 }
 
 /**

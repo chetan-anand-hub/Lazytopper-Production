@@ -83,3 +83,27 @@ describe("UnpaidOrdersCard", () => {
     expect(src).not.toMatch(/localStorage|navigator\.clipboard|mailto:/);
   });
 });
+
+describe("PAY-DROPOFF-1 — Why not paid + Browser columns", () => {
+  it("shows Razorpay's failure note and the in-app browser + hop state; a row without them shows a dash", async () => {
+    const failed = {
+      ...masked,
+      orderId: "order_x",
+      failure: { code: "BAD_REQUEST_ERROR", reason: "payment_timed_out", source: "customer", step: "payment_authentication", atMs: T },
+      browser: { ua: "inapp_facebook", hop: "bypass", family: "facebook", sheet: "returned_unpaid" },
+    };
+    const sheetOnly = { ...full, orderId: "order_s", browser: { ua: "chrome_android", hop: "hopped", family: "chrome", sheet: "returned_unpaid" }, failure: null };
+    const fetchMock = vi.fn(async (..._a: unknown[]) => ({ ok: true, status: 200, json: async () => body({ items: [failed, sheetOnly, masked] }) }));
+    vi.stubGlobal("fetch", fetchMock);
+    render(<UnpaidOrdersCard getToken={async () => "tok"} />);
+    fireEvent.click(screen.getByTestId("uo-24h"));
+    await waitFor(() => expect(screen.getByTestId("uo-table")).toBeTruthy());
+    expect(screen.getByTestId("uo-failure-order_x").textContent).toBe("Razorpay: payment_timed_out · BAD_REQUEST_ERROR (customer / payment_authentication)");
+    expect(screen.getByTestId("uo-browser-order_x").textContent).toBe("Facebook app · chose to pay in the app");
+    expect(screen.getByTestId("uo-failure-order_s").textContent).toBe("left for the UPI app, came back unpaid");
+    expect(screen.getByTestId("uo-browser-order_s").textContent).toBe("Chrome (Android) · arrived via our Chrome link");
+    // An older server (no fields): dashes, nothing invented.
+    expect(screen.getByTestId("uo-failure-order_m").textContent).toBe("—");
+    expect(screen.getByTestId("uo-browser-order_m").textContent).toBe("—");
+  });
+});

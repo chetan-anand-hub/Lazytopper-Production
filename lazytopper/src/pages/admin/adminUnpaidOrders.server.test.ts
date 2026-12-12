@@ -467,3 +467,61 @@ describe("UNPAID-ORDERS-LIST-1 — no PII in logs", () => {
     expect(maskPhone("")).toBe("");
   });
 });
+
+describe("PAY-DROPOFF-1 — why not paid + browser on each row", () => {
+  type Detail = Item & {
+    failure?: { code: string | null; reason: string | null; source: string | null; step: string | null; atMs: number | null } | null;
+    browser?: { ua: string | null; hop: string | null; family: string | null; sheet: string | null };
+  };
+  const orders = (): Doc[] => [
+    created("timedOut", HOUR, {
+      uid: null,
+      payer: "guest",
+      guestPhone: KID_PHONE,
+      lastFailure: { code: "BAD_REQUEST_ERROR", reason: "payment_timed_out", source: "customer", step: "payment_authentication", atMs: NOW - 50 * 60000 },
+      source: { utm_source: "facebook", ua: "inapp_facebook", hop: "bypass" },
+      browserFamily: "facebook",
+      sheetLastOutcome: "returned_unpaid",
+      sheetOutcomes: { opened: 1, returned_unpaid: 1 },
+    }),
+    created("plain", 2 * HOUR),
+    created("junk", 3 * HOUR, {
+      lastFailure: { code: "x\u0000<script>", reason: 42, source: "+919876543948 call me", step: "" },
+      source: { ua: "chrome<script>", hop: "teleported" },
+      browserFamily: "netscape",
+      sheetLastOutcome: "exploded",
+    }),
+  ];
+
+  it("a webhook failure note and the order's browser fields reach the row (closed-list values only)", async () => {
+    const w = use(world(orders()));
+    const r = await w.get();
+    const t = row(r, "timedOut") as Detail;
+    expect(t.failure).toEqual({ code: "BAD_REQUEST_ERROR", reason: "payment_timed_out", source: "customer", step: "payment_authentication", atMs: NOW - 50 * 60000 });
+    expect(t.browser).toEqual({ ua: "inapp_facebook", hop: "bypass", family: "facebook", sheet: "returned_unpaid" });
+    const p = row(r, "plain") as Detail;
+    expect(p.failure).toBeNull();
+    expect(p.browser).toEqual({ ua: null, hop: null, family: null, sheet: null });
+  });
+
+  it("anything outside the closed lists / safe text is dropped - never echoed (no phone, no markup)", async () => {
+    const w = use(world(orders()));
+    const r = await w.get();
+    const j = row(r, "junk") as Detail;
+    expect(j.failure).toBeNull();
+    expect(j.browser).toEqual({ ua: null, hop: null, family: null, sheet: null });
+    const body = JSON.stringify(r.body);
+    for (const bad of ["<script>", "9876543948 call", "teleported", "netscape", "exploded"]) expect(body).not.toContain(bad);
+    expect(w.fs.writes).toEqual([]);
+  });
+
+  it("UNPAID_ORDERS_DETAIL_DISABLED=1 -> the rows exactly as before (no failure, no browser keys)", async () => {
+    const w = use(world(orders(), { env: { UNPAID_ORDERS_DETAIL_DISABLED: "1" } }));
+    const r = await w.get();
+    for (const it of items(r)) {
+      expect(Object.keys(it)).not.toContain("failure");
+      expect(Object.keys(it)).not.toContain("browser");
+    }
+    expect(Object.keys(row(r, "plain")!).sort()).toEqual(["amountInr", "buyerType", "consent", "contacts", "createdAtMs", "orderId", "product"]);
+  });
+});
