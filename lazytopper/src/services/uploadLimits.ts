@@ -105,6 +105,34 @@ export const MAX_UPLOAD_PAGES = 8;
 /** What a student reads when they try to add a 9th page. */
 export const TOO_MANY_PAGES_MESSAGE = "That's a lot — check these 8 first, then the rest";
 
+/** GRADE-INTERRUPT-1 §D: a FULL paper (Chapter Test, Full Mock) is 15–25 answer-sheet pages, so ITS upload tray can take up to this
+ *  many photos. Every other surface stays at MAX_UPLOAD_PAGES.
+ *  SHIPS DARK (coordinator ruling 12 Dec 2026, grader quality rule): the 24-page tray is OFF unless the build sets
+ *  `VITE_PAPER_24_PAGES=1` (exactly "1"); we switch it on only after a real-handwriting eval of a long, harder-compressed PDF.
+ *  Unset, every tray is today's 8-page tray, byte for byte. Use `paperUploadPages()` (services/paper24Flag.ts), never this constant, to size a tray. */
+export const MAX_PAPER_UPLOAD_PAGES = 24;
+
+/** The paper tray's page cap for a given flag value: 24 only for exactly "1", else MAX_UPLOAD_PAGES (8). PURE (the build flag itself is
+ *  read in services/paper24Flag.ts - this file must compile standalone under `tsc --module commonjs`, so it never touches import.meta). */
+export function paperUploadPagesFor(flag: unknown): number {
+  return flag === "1" ? MAX_PAPER_UPLOAD_PAGES : MAX_UPLOAD_PAGES;
+}
+
+/** The assembled-PDF target for a tray of MORE than MAX_UPLOAD_PAGES photos. A tray of 8 or fewer keeps PAGES_PDF_TARGET_BYTES
+ *  exactly. 6.5 MiB sits under MAX_UPLOAD_PDF_BYTES (7 MiB) and, as base64 (x 4/3 = 8.67 MiB) plus the questions JSON
+ *  (NON_FILE_PAYLOAD_ALLOWANCE_BYTES), under REQUEST_BODY_BUDGET_BYTES (9.75 MiB) — pinned by PageTray.paper24.test.tsx. Reachable only when VITE_PAPER_24_PAGES=1. */
+export const LONG_PAPER_PDF_TARGET_BYTES = 6.5 * 1024 * 1024;
+
+/** The PDF target for a tray of `pageCount` photos: the 3.2 MB target up to MAX_UPLOAD_PAGES (unchanged), the long-paper target above. */
+export function pagesPdfTargetFor(pageCount: number): number {
+  return pageCount > MAX_UPLOAD_PAGES ? LONG_PAPER_PDF_TARGET_BYTES : PAGES_PDF_TARGET_BYTES;
+}
+
+/** The "too many pages" line for a tray that holds `max` pages: the original sentence for 8, the same sentence with its number otherwise. */
+export function tooManyPagesMessage(max: number = MAX_UPLOAD_PAGES): string {
+  return max === MAX_UPLOAD_PAGES ? TOO_MANY_PAGES_MESSAGE : `That's a lot — check these ${max} first, then the rest`;
+}
+
 /** Copy helper — so every surface says the same number as the constant it enforces.
  *  Whole numbers stay whole ("3 MB"), halves keep one decimal ("3.5 MB"). */
 export function formatUploadLimit(bytes: number): string {
