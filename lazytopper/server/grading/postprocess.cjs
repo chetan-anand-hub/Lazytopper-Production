@@ -2134,6 +2134,29 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
     //   - a correction beside an otherwise correct step is dropped (COMMENTS_TRUTH: correctedWorking is for incorrect/partial steps).
     //   - a genuine ECF tick ("correct working from your earlier value") keeps its marks; it is flagged only.
     if (q && q.examClass === 12) {
+      // The OTHER direction (long-sheet TS12S-FM-01 Q24): a step at 0 / × whose own comment is a full positive judgement
+      // (c12Format.positiveComment) gets its marks back ONLY when nothing else says it is wrong: no mistake type, no correction, and —
+      // for the answer step — the key comparison does not find it wrong (nor the model's finalAnswerCorrect: false without a key match).
+      // Anything less is left as the model marked it and flagged "positive-comment" (logged, never a restore).
+      let lastWork = -1;
+      steps.forEach((s, i) => { if (!C12_ENDED.includes(s.status) && String(s.studentWork || '').trim()) lastWork = i; });
+      steps.forEach((s, i) => {
+        if (zeroedBy.has(i) || s._flagged || !(s._available > 0) || s.isDeparture || !String(s.studentWork || '').trim()) return;
+        const p = c12Format.positiveComment(s);
+        if (!p) return;
+        let blocked = !p.full || !!s.mistakeType || !!(s.correctedWorking && String(s.correctedWorking).trim());
+        if (!blocked && i === lastWork && q.finalAnswer) {
+          const kc = compareFinalAnswer(String((raw && raw.studentFinalAnswer) || '') || s.studentWork || '', q.finalAnswer, { examClass: 12 });
+          const saidWrong = raw && (raw.finalAnswerCorrect === false || raw.finalAnswerCorrect === 'false');
+          if (kc === 'mismatch' || (saidWrong && kc !== 'match')) blocked = true;
+        }
+        if (blocked) { s._statusContradiction = 'positive-comment'; return; }
+        s.marksAwarded = s._available;
+        s.marksDeducted = 0;
+        s.status = 'correct';
+        s.teacherAnnotation = '✓ ' + String(s.teacherAnnotation || '').replace(/^\s*[×✗✘xX]\s+/, '');
+        s._statusContradiction = 'restored';
+      });
       steps.forEach((s, i) => {
         if (zeroedBy.has(i) || s._flagged) return;
         const c = c12Format.statusContradiction(s);

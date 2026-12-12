@@ -108,13 +108,15 @@ function braceEnd(line, j) {
 /* (2) A step marked "correct" whose OWN comment gives the verdict that it is wrong. Live (df719ebb, Q4 step 5, 1.5/1.5):
    "✓ Incorrect final values due to solving AX = B instead of \(A^T X = B\), along with an arithmetic slip in y".
    - VERDICT: a word that judges THIS step wrong (incorrect, wrong, error, mistake, slip, miscalculated, not correct) once negated
-     phrases are taken out ("no error", "avoided the common mistake", "error-free", "not wrong").
+     phrases are taken out ("no error", "avoided the common mistake", "error-free", "not wrong") — and so are phrases where the STUDENT
+     finds the error the question asks about ("Clearly explained the sign error", "complete explanation of the sign error": long-sheet
+     TS12S-FM-01 Q24, both heavy runs, where the server itself turned the model's ✓ into × and 0).
    - ECF: the comment explains a carried-forward value ("correct working from your earlier value", "carried forward", "ECF",
      "step 2", "previous step") — a genuine ECF tick keeps its marks: the error it names belongs to another step.
    - WEAK: "should be", "instead of", "does not match" without a verdict word — wrongness only implied. */
 const VERDICT = /\b(incorrect(?:ly)?|wrong(?:ly)?|erroneous|errors?|mistakes?|mistaken|slips?|miscalculat\w*|not correct|inaccurate|invalid|not valid|flawed|faulty|misappl\w+|misus\w+|miscop\w+)\b/i;
 const WEAK = /\b(should (?:be|have been)|instead of|does not (?:match|follow|equal))\b/i;
-const NEGATED = /\b(?:no|not an?|without(?: any)?|free of|avoid(?:s|ed|ing)?|avoiding)\s+(?:the\s+|any\s+|a\s+)?(?:common\s+|usual\s+|typical\s+)?(?:errors?|mistakes?|slips?)\b|\bnot (?:incorrect|wrong)\b|\berror-free\b|\bcommon (?:errors?|mistakes?|slips?)\b|\b(?:a |the )?common (?:wrong|incorrect) [\w-]+|\b(?:correct(?:ed|s|ing)|fix(?:ed|es|ing)|rectif(?:ied|ies|ying)|spott(?:ed|ing)|caught|notic(?:ed|ing)|identif(?:ied|ies|ying))\s+(?:(?:the|an?|their|your|his|her|own|earlier|previous|initial|its)\s+)*(?:wrong|incorrect|erroneous|errors?|mistakes?|slips?)\b/gi;
+const NEGATED = /\b(?:no|not an?|without(?: any)?|free of|avoid(?:s|ed|ing)?|avoiding)\s+(?:the\s+|any\s+|a\s+)?(?:common\s+|usual\s+|typical\s+)?(?:errors?|mistakes?|slips?)\b|\bnot (?:incorrect|wrong)\b|\berror-free\b|\bcommon (?:errors?|mistakes?|slips?)\b|\b(?:a |the )?common (?:wrong|incorrect) [\w-]+|\b(?:correct(?:ed|s|ing)|fix(?:ed|es|ing)|rectif(?:ied|ies|ying)|spott(?:ed|ing)|caught|notic(?:ed|ing)|identif(?:ied|ies|ying))\s+(?:(?:the|an?|their|your|his|her|own|earlier|previous|initial|its)\s+)*(?:wrong|incorrect|erroneous|errors?|mistakes?|slips?)\b|\b(?:explain(?:ed|s|ing)?|point(?:ed|s|ing)? out|found|locat(?:ed|es|ing)|describ(?:ed|es|ing)|recogni[sz](?:ed|es|ing)|diagnos(?:ed|es|ing)|highlight(?:ed|s|ing)?|detect(?:ed|s|ing)?|pinpoint(?:ed|s|ing)?|identif(?:ied|ies|ying)|spott(?:ed|ing)|(?:explanation|identification|diagnosis|description|detection) of)\s+(?:(?:the|an?|their|your|his|her|its|this|that)\s+)?(?:(?!(?:but|and|with|made|makes|has|had|is|was|were|in|then|yet)\b)[\w'’-]+\s+){0,2}?(?:errors?|mistakes?|slips?)\b/gi;
 /* C12-GRADER-RULES-1 (owner ruling 12 Dec 2026 (1)): a step that rests on a WRONG SET-UP — a wrong formula / method / matrix / system /
    equation / model / limits / region — is not a carried value, so its comment is never a genuine ECF tick ("✓ Calculated from wrong
    matrix formula", live r9 Q4 step 5). A wrong VALUE carried ("from your wrong value of |A|") is still ECF. */
@@ -134,6 +136,21 @@ function statusContradiction(step) {
   const corrected = typeof step.correctedWorking === 'string' && step.correctedWorking.trim().length > 0;
   if (!verdict && !weak && !corrected) return null;
   return { verdict, weak, ecf, setUp, corrected, saysWrong: verdict || weak };
+}
+
+/* (2b) The OTHER direction (long-sheet TS12S-FM-01 Q24): a step at 0 / × whose own comment is a FULL positive judgement — "correct",
+   "correctly explained", "valid", "accurate", "spot on" — with no negative clause anywhere in it (but, however, only, missing, not,
+   wrong, error …, once the negated / student-finds-the-error phrases are taken out). Returns null when the comment is not positive at all,
+   { full: true } when it is a whole positive judgement, { full: false } when positive words sit beside a qualifier (flag only).
+   The caller decides whether other signals (mistakeType, a correction, the key comparison) forbid a restore. */
+const POSITIVE = /\b(?:correct(?:ly)?|valid(?:ly)?|accurate(?:ly)?|right(?:ly)?|perfect(?:ly)?|excellent(?:ly)?|spot on|well done|complete(?:ly)?)\b/i;
+const QUALIFIER = /\b(?:but|however|although|though|yet|except|only|partly|partial(?:ly)?|incomplete|missing|miss(?:ed|es|ing)|omit\w*|lacks?|lacking|without|not|no|never|forg[eo]t\w*|should|instead|needs?|unclear|insufficient|half|almost|nearly|mostly|idea|method|approach|concept|attempt\w*|tried|start(?:ed|s)?|set[- ]?up|wrong|incorrect|errors?|mistakes?|slips?|invalid|unjustified|unsupported|cannot)\b|n['’]t\b|½|\?/i;
+function positiveComment(step) {
+  if (!step || step.status !== 'incorrect' || Number(step.marksAwarded) > 0) return null;
+  const ann = String(step.teacherAnnotation || '').replace(/^\s*[×✗✘xX]\s+/, '');
+  const live = ann.replace(NEGATED, ' ');
+  if (!POSITIVE.test(live) || VERDICT.test(live)) return null;
+  return { full: !QUALIFIER.test(live) && !WEAK.test(live) };
 }
 
 /* (3) The model may still delimit some maths of its own accord. Every server check (inventory first-line
@@ -171,4 +188,4 @@ function display(text, restore) {
   return delimitLatex(restore && restore.has(text) ? restore.get(text) : text); // the model's own spans kept; gaps between them scanned too
 }
 
-module.exports = { delimitLatex, statusContradiction, SAYS_WRONG, SETUP_WRONG, undelimit, undelimitRaw, display };
+module.exports = { delimitLatex, statusContradiction, positiveComment, SAYS_WRONG, SETUP_WRONG, undelimit, undelimitRaw, display };
