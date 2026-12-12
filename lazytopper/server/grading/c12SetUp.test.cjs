@@ -1,0 +1,152 @@
+'use strict';
+// C12-GRADER-RULES-1 · owner rulings 12 Dec 2026 (Class 12 only): a wrong set-up earns nothing for the later steps that use it, a check
+// applied to a carried wrong value earns nothing, no ✓ beside a comment that says the work is wrong, and a wrong final answer from a
+// wrong method does not lose only ½. Includes the offline replay of live eval r9 Q4 (2.5 / 3.5 / 4 against ~2).
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const P = require('./postprocess.cjs');
+const F = require('./c12Format.cjs');
+const { compareFinalAnswer } = require('./verify.cjs');
+
+const FX = require(path.join(__dirname, 'c12Replay.r9-q4.fixture.json'));
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const run = (q, raw, ec) => P.normaliseQuestionResult({ ...q, ...(ec ? { examClass: ec } : {}) }, clone(raw), { acceptsV2: true });
+const sum = (out, k) => out.annotatedSteps.reduce((a, s) => a + (Number(s[k]) || 0), 0);
+
+test('replay r9 Q4: all three recorded runs land in the expected range 1.5–2.5 (was 2.5 / 3.5 / 4)', () => {
+  const got = FX.runs.map((r) => run(FX.question, r.raw, 12));
+  assert.deepEqual(FX.runs.map((r) => r.recordedAwarded), [2.5, 3.5, 4]);
+  for (const out of got) {
+    assert.ok(out.marksAwarded >= FX.expected.range[0] && out.marksAwarded <= FX.expected.range[1], 'awarded ' + out.marksAwarded);
+    assert.equal(sum(out, 'marksAwarded'), out.marksAwarded, 'steps sum to the mark');
+    const last = out.annotatedSteps[out.annotatedSteps.length - 1];
+    assert.equal(last.marksAwarded, 0, 'the x, y, z step from the wrong set-up earns nothing');
+    assert.ok(!/^\s*[✓✔]/.test(last.teacherAnnotation), 'no ✓ on a step with no marks');
+    const lostByType = Object.values(out.marksLostByType || {}).reduce((a, b) => a + b, 0);
+    assert.equal(Math.round(lostByType * 2) / 2, 5 - out.marksAwarded, 'loss ledger sums');
+  }
+  const spread = Math.max(...got.map((o) => o.marksAwarded)) - Math.min(...got.map((o) => o.marksAwarded));
+  assert.ok(spread <= 0.5, 'spread ' + spread);
+});
+
+test('replay r9 Q4: the solving step is zeroed even when its comment says nothing wrong (the key comparison carries it)', () => {
+  for (const r of FX.runs) {
+    const raw = clone(r.raw);
+    const last = raw.annotatedSteps[raw.annotatedSteps.length - 1];
+    Object.assign(last, { status: 'correct', marksAwarded: last.marksAvailable, marksDeducted: 0, mistakeType: null, teacherAnnotation: '✓ Correct matrix multiplication' });
+    raw.finalAnswerCorrect = null;
+    const out = run(FX.question, raw, 12);
+    const o = out.annotatedSteps[out.annotatedSteps.length - 1];
+    assert.equal(o.marksAwarded, 0);
+    assert.match(o.teacherAnnotation, /^× Uses the wrong set-up from step \d/);
+    assert.ok(out.marksAwarded <= 2.5, 'awarded ' + out.marksAwarded);
+  }
+});
+
+test('Class 12 key comparison reads named values (x = …, y = …) when the key has more numbers than the numeric read takes', () => {
+  const key = FX.question.finalAnswer;
+  assert.equal(compareFinalAnswer('x = 24, y = 44, z = −77', key, { examClass: 12 }), 'mismatch');
+  assert.equal(compareFinalAnswer('x = 24\ny = 44\nz = -77', key, { examClass: 12 }), 'mismatch');
+  assert.equal(compareFinalAnswer('x = 0, y = -5, z = -3', key, { examClass: 12 }), 'match');
+  assert.equal(compareFinalAnswer('x = 0, y = -5', key, { examClass: 12 }), 'skip', 'a variable missing: no verdict');
+  assert.equal(compareFinalAnswer('X = [24, 44, -77]', key, { examClass: 12 }), 'skip', 'unnamed values: no verdict');
+  assert.equal(compareFinalAnswer('x = 2y + 1, y = -5, z = -3', key, { examClass: 12 }), 'skip', 'an expression: no verdict');
+  assert.equal(compareFinalAnswer('x = 0.5, y = 2', 'x = \\frac{1}{2}, y = 2', { examClass: 12 }), 'match');
+  // Class 10 unchanged
+  assert.equal(compareFinalAnswer('x = 24, y = 44, z = −77', key), 'skip');
+  assert.equal(compareFinalAnswer('x = 24, y = 44, z = −77', key, {}), 'skip');
+});
+
+test('Class 12 status contradiction: a ✓ whose comment says the work is wrong is caught (positive phrases)', () => {
+  const sc = (a) => F.statusContradiction({ status: 'correct', marksAwarded: 1, teacherAnnotation: a });
+  for (const a of [
+    '✓ Calculated from wrong matrix formula, with an additional arithmetic slip (-14-8-20 = -42, not -44)',
+    '✓ Solved using the incorrect method',
+    '✓ Used the wrong formula for the area',
+    '✓ Integrated over an invalid region',
+    '✓ Worked correctly from the wrong system you set up',
+    '✓ Final values follow from a flawed set-up',
+    '✓ Arithmetic slip in the last line',
+  ]) {
+    const c = sc(a);
+    assert.ok(c && c.verdict && !c.ecf, a);
+  }
+  assert.ok(sc('✓ Calculated from wrong matrix formula').setUp, 'a wrong set-up is not an ECF tick');
+});
+
+test('Class 12 status contradiction: genuine ticks are not caught (negative phrases)', () => {
+  const sc = (a) => F.statusContradiction({ status: 'correct', marksAwarded: 1, teacherAnnotation: a });
+  for (const a of [
+    '✓ Correctly corrected the wrong sign from the previous line',
+    '✓ Spotted the error in line 2 and fixed it',
+    '✓ Identified the mistake and rectified it',
+    '✓ Correctly identified that the system is AᵀX = B, avoiding the common wrong set-up',
+    '✓ No error in the matrix product',
+    '✓ Correct',
+  ]) assert.equal(sc(a), null, a);
+  // a genuine ECF tick from a wrong VALUE stays an ECF tick (flagged, marks kept)
+  const ecf = sc('✓ Correct working from your wrong value of |A| (ECF)');
+  assert.ok(ecf && ecf.ecf && !ecf.setUp);
+});
+
+const st = (n, av, aw, status, ann, extra = {}) => ({ stepNumber: n, description: 'd' + n, studentWork: 'w' + n, status, marksAvailable: av, marksAwarded: aw, marksDeducted: Math.max(0, av - aw), teacherAnnotation: ann, mistakeType: null, correctedWorking: null, ...extra });
+const Q = (marks, finalAnswer) => ({ qNumber: 1, marks, questionText: 'Solve the system using matrices.', textAnswer: 'typed', ...(finalAnswer ? { finalAnswer } : {}) });
+
+test('Class 12: after a wrong set-up, a later ECF-ticked step earns 0, charged once on the set-up; an independent statement step keeps its mark', () => {
+  const raw = { qNumber: 1, addressesQuestion: 'yes', teacherNote: 'n', annotatedSteps: [
+    st(1, 1, 1, 'correct', '✓ |A| found'),
+    st(2, 1, 0, 'incorrect', '× The system is AᵀX = B, not AX = B', { mistakeType: 'conceptual' }),
+    st(3, 1, 1, 'correct', '✓ Product worked correctly from the student\'s set-up (ECF)'),
+    st(4, 1, 1, 'correct', '✓ Verification by substitution', { description: 'Checking the values' }),
+    st(5, 0.5, 0.5, 'correct', '✓ States that A is non-singular', { description: 'Statement that A⁻¹ exists' }),
+  ] };
+  const o12 = run(Q(4.5), raw, 12);
+  assert.deepEqual(o12.annotatedSteps.map((s) => s.marksAwarded), [1, 0, 0, 0, 0.5]);
+  assert.equal(o12.marksAwarded, 1.5);
+  assert.equal(o12.annotatedSteps[1].marksDeducted, 3, 'charged once, on the set-up step');
+  assert.equal(o12.annotatedSteps[2].marksDeducted, 0);
+  assert.equal(o12.marksLostByType.conceptual, 3);
+  const o10 = run(Q(4.5), raw, null);
+  assert.deepEqual(o10.annotatedSteps.map((s) => s.marksAwarded), [1, 0, 1, 1, 0.5], 'Class 10 unchanged');
+});
+
+test('Class 12: a step after a wrong set-up with no dependency signal keeps its marks (no blanket zeroing)', () => {
+  const raw = { qNumber: 1, addressesQuestion: 'yes', teacherNote: 'n', annotatedSteps: [
+    st(1, 1, 0, 'incorrect', '× Wrong formula for the area', { mistakeType: 'conceptual' }),
+    st(2, 1, 1, 'correct', '✓ Correct sketch of the region'),
+    st(3, 1, 1, 'correct', '✓ Correct intersection points'),
+  ] };
+  assert.deepEqual(run(Q(3), raw, 12).annotatedSteps.map((s) => s.marksAwarded), [0, 1, 1]);
+});
+
+test('Class 12: copied / performed slips still carry forward (ECF) — no set-up error, the later untyped step is restored', () => {
+  const raw = { qNumber: 1, addressesQuestion: 'yes', teacherNote: 'n', annotatedSteps: [
+    st(1, 1, 0.5, 'partial', '½ 3 × 4 written as 11', { mistakeType: 'calculation' }),
+    st(2, 2, 1, 'partial', '½ solved from the value above'),
+  ] };
+  assert.equal(run(Q(3), raw, 12).annotatedSteps[1].marksAwarded, 2);
+});
+
+test('Class 12 (ruling 3): a check step applied to a carried wrong value is not restored by follow-through', () => {
+  const raw = { qNumber: 1, addressesQuestion: 'yes', teacherNote: 'n', annotatedSteps: [
+    st(1, 1, 0.5, 'partial', '½ 3 × 4 written as 11', { mistakeType: 'calculation' }),
+    st(2, 1, 0, 'incorrect', '× the values do not satisfy the equations', { description: 'Verification of the solution' }),
+  ] };
+  assert.equal(run(Q(2), raw, 12).annotatedSteps[1].marksAwarded, 0);
+  assert.equal(run(Q(2), raw, null).annotatedSteps[1].marksAwarded, 1, 'Class 10 unchanged (ECF restores)');
+});
+
+test('Class 12 final-answer guard: without a set-up error, a full-mark answer step whose values the key rejects loses ½; an earlier value slip (ECF) keeps it', () => {
+  const key = 'x = 1, y = 2, z = 3';
+  const mk = (slip) => ({ qNumber: 1, addressesQuestion: 'yes', teacherNote: 'n', studentFinalAnswer: 'x = 1, y = 2, z = 4', annotatedSteps: [
+    slip ? st(1, 2, 1.5, 'partial', '½ a cofactor sign slip', { mistakeType: 'calculation' }) : st(1, 2, 2, 'correct', '✓ adj A correct'),
+    st(2, 1.5, 1.5, 'correct', '✓ x, y, z found', { studentWork: 'x = 1, y = 2, z = 4' }),
+  ] });
+  const a = run(Q(3.5, key), mk(false), 12);
+  assert.equal(a.annotatedSteps[1].marksAwarded, 1);
+  assert.match(a.annotatedSteps[1].teacherAnnotation, /^½ Your final values do not match/);
+  assert.equal(run(Q(3.5, key), mk(true), 12).annotatedSteps[1].marksAwarded, 1.5, 'ECF from a performed slip keeps the answer step');
+  const c10 = run(Q(3.5, key), mk(false), null);
+  assert.equal(c10.annotatedSteps[1].marksAwarded, 1.5, 'Class 10 unchanged');
+});

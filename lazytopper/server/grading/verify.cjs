@@ -809,6 +809,116 @@ function compareFinalAnswerRaw(studentText, keyText, opts) {
   if (unit) return unit;
   return c12SkipIfSymbolic(compareFinalAnswerRawBase(s, k), s, k);
 }
+/* C12-GRADER-RULES-1 (live r9 Q4, 12 Dec 2026): a key that NAMES its values ("A⁻¹ = [...]; x = 0, y = −5, z = −3") has more numbers
+   than the numeric read takes (≤ 3), so a wrong solution "x = 24, y = 44, z = −77" was 'skip'. Read the single-letter assignments
+   with a plain number (integer, decimal or a/b) on both sides: when the student assigns EVERY variable the key assigns, all equal ->
+   'match', any different -> 'mismatch'; anything else (a variable missing, an expression, a matrix) stays 'skip'. The student's LAST
+   assignment of a letter is the one read. Class 12 only, and only where the older comparison gave no verdict. */
+// (c12TestSeries regressions 27/28/31/32 fixed): a ratio side ("x : y = 6 : 4") is not an assignment — no ':' before the letter or after the number.
+// Review of #2083: a percent or a unit after the value is read with it ("i = 1%" = 0.01; "x = 2.5 km" = 2500 m) — never compared bare.
+const C12_ASSIGN = /(?<![A-Za-z0-9_^'′.]|:\s*)(d[a-z]\/d[a-z]|[a-zA-Z])\s*=\s*(-?\s*(?:\d{1,3}(?:,\d{2,3})+(?![\d,])|\d+)(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)(?:\s*(%)|\s*(lakhs?|crores?|years?|yrs?|months?|km|cm|mm|m|kg|mg|g|ml|mL|l|L|sec|s|min|hrs?|h)(?![A-Za-z0-9])|(?!\d|\.\d|[\/A-Za-z^(√]|\s*:))/g;
+const C12_UNITS = { '%': ['pct', 0.01], km: ['len', 1000], m: ['len', 1], cm: ['len', 0.01], mm: ['len', 0.001], kg: ['mass', 1000], g: ['mass', 1], mg: ['mass', 0.001],
+lakh: [null, 1e5], lakhs: [null, 1e5], crore: [null, 1e7], crores: [null, 1e7], year: ['period', 12], years: ['period', 12], yr: ['period', 12], yrs: ['period', 12], month: ['period', 1], months: ['period', 1],
+  l: ['vol', 1], L: ['vol', 1], ml: ['vol', 0.001], mL: ['vol', 0.001], s: ['time', 1], sec: ['time', 1], min: ['time', 60], h: ['time', 3600], hr: ['time', 3600], hrs: ['time', 3600] };
+function c12Assignments(text) {
+  const out = new Map();
+  const t = String(text == null ? '' : text);
+  for (const m of t.matchAll(C12_ASSIGN)) {
+    const raw = m[2].replace(/[\s,]+/g, '');
+    const parts = raw.split('/');
+    const v = parts.length === 2 ? Number(parts[0]) / Number(parts[1]) : Number(parts[0]);
+    const dec = parts.length === 2 ? 0 : (raw.split('.')[1] || '').length;
+    const u = C12_UNITS[m[3] || m[4]] || null;
+    if (Number.isFinite(v)) out.set(m[1], u && u[0] === null ? { v: v * u[1], dec: 0, dim: null, f: 1 } : { v, dec, dim: u ? u[0] : null, f: u ? u[1] : 1 }); // 1.5 lakh = 150000
+  }
+  return out;
+}
+/* The named values respect the older comparison's invariants (c12TestSeries tests 27, 28, 31, 32):
+   - a ROUNDED route is never a mismatch: values within c12Tol of the key (1%, or a unit / half a unit in the key's last printed place) are
+     not a different answer ("x = 100.5" vs "x = 100", "x = 11.01" vs "x = 11") — exact everywhere = 'match', else 'skip';
+   - a whole answer that is a PROPORTIONAL / same-number form of the key (same skeleton, c12Related) stays 'skip', as c12SkipIfSymbolic decided. */
+/** Every number of the answer is the key's times ONE factor other than 1 (all equations and values scaled together) — read digit runs plainly,
+ *  so a list separator is never taken for a thousands comma ("80, 10x"). Such a form stays 'skip' (the scaling invariant). */
+function c12WholeScaled(s, k) {
+  const nums = (t) => (String(t).replace(/[−–]/g, '-').match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+  const x = nums(s);
+  const y = nums(k);
+  if (x.length !== y.length || x.length < 2) return false;
+  let r = null;
+  for (let i = 0; i < x.length; i += 1) {
+    if (x[i] === 0 && y[i] === 0) continue;
+    if (!x[i] || !y[i]) return false;
+    const q = x[i] / y[i];
+    if (r === null) r = q;
+    else if (Math.abs(q - r) > 0.01 * Math.abs(r)) return false;
+  }
+  return r !== null && Math.abs(r - 1) > 0.01;
+}
+function c12NamedOnce(s, k) {
+  const count = (t) => { const c = new Map(); for (const m of String(t).matchAll(C12_ASSIGN)) c.set(m[1], (c.get(m[1]) || 0) + 1); return c; };
+  const kc = count(k);
+  const sc = count(s);
+  if (kc.size < 1) return false;
+  for (const [, n] of sc) if (n > 1) return false;
+  for (const [name, n] of kc) if (n !== 1 || sc.get(name) !== 1) return false;
+  return true;
+}
+function c12NamedValues(s, k) {
+  const kv = c12Assignments(k);
+  if (kv.size < 1) return 'skip';
+  const sv = c12Assignments(s);
+  for (const name of kv.keys()) if (!sv.has(name)) return 'skip';
+  const equationForm = kv.size < (String(k).match(/\d+(?:\.\d+)?/g) || []).length; // the key has numbers beside its named values
+  if (equationForm) {
+    const a = c12Skeleton(s);
+    const b = c12Skeleton(k);
+    if (a.skeleton === b.skeleton && c12Related(a, b)) return 'skip';
+    if (c12WholeScaled(s, k)) return 'skip'; // a scaled equation form, not bare values
+  }
+  // Re-review of #2101: three or more values all scaled by ONE common factor (−1 included) are a proportional form — direction ratios
+  // (a, b, c / l, m, n), plane coefficients (a, b, c, d) — never a mismatch; so is any common scaling of those names. Only a 2-value
+  // solution set under other names (x = 4, y = 6 for x = 2, y = 3) stays a mismatch.
+  {
+    const names = [...kv.keys()];
+    let r = null;
+    let scaled = names.length >= 2;
+    for (const n of names) {
+      const a = sv.get(n);
+      const b = kv.get(n);
+      if (a.dim !== b.dim) { scaled = false; break; }
+      if (a.v === 0 && b.v === 0) continue;
+      if (!a.v || !b.v) { scaled = false; break; }
+      const q = a.v / b.v;
+      if (r === null) r = q;
+      else if (Math.abs(q - r) > 0.01 * Math.abs(r)) { scaled = false; break; }
+    }
+    if (scaled && r !== null && Math.abs(r - 1) > 0.01 && (names.length >= 3 || names.some((n) => /^[abcdlmn]$/.test(n)))) return 'skip';
+  }
+  let exact = true;
+  let unsure = false;
+  for (const [name, key] of kv) {
+    const got = sv.get(name);
+    if (got.dim !== key.dim && (got.dim === 'pct' || key.dim === 'pct') && !(got.dim && key.dim)) {
+      const pv = got.dim === 'pct' ? got.v : key.v;
+      const bare = got.dim === 'pct' ? key.v : got.v;
+      if (c12Near(pv / 100, bare) || c12Near(pv, bare)) continue; // 1% = 0.01 (and "8%" for a key "8" in a percent context)
+    }
+    if (got.dim !== key.dim) {
+      // a unit on one side only, or two different units: equal after converting (1% = 0.01; 2.5 km = 2500 m) is not a different answer;
+      // anything else is not judged here (skip) — "r = 8%" against a key "r = 8" may be the same rate written two ways
+      exact = false;
+      unsure = true;
+      continue;
+    }
+    const gv = got.v * got.f;
+    const kvv = key.v * key.f;
+    if (c12Near(kvv, gv)) continue;
+    exact = false;
+    if (Math.abs(kvv - gv) > c12Tol(kvv, gv, key.dec)) return 'mismatch';
+  }
+  if (unsure) return 'skip';
+  return exact ? 'match' : 'skip';
+}
 function compareFinalAnswer(studentText, keyText, opts) {
   if (!isC12(opts)) return compareFinalAnswerBase(studentText, keyText);
   const s = c12Plain(studentText);
@@ -816,7 +926,14 @@ function compareFinalAnswer(studentText, keyText, opts) {
   if (s && k && c12Squash(s) === c12Squash(k)) return 'match';
   const unit = c12UnitVerdict(s, k);
   if (unit) return unit;
-  return c12SkipIfSymbolic(compareFinalAnswerBase(s, k), s, k);
+  const v = c12SkipIfSymbolic(compareFinalAnswerBase(s, k), s, k);
+  if (v === 'skip' && s && k) return c12NamedValues(s, k);
+  // Review of #2083: the older comparison matches the SAME numbers in any order, so swapped coordinates ("Z = 2300 at x = 40, y = 50"
+  // for "x = 50, y = 40") matched. When the key names its values and the student assigns every one of those names EXACTLY ONCE (and no
+  // name twice), a named value that differs is a mismatch. A name assigned more than once ("minimum at x = 1 …; maximum at x = −1") is
+  // never read here.
+  if (v === 'match' && s && k && c12NamedOnce(s, k) && c12NamedValues(s, k) === 'mismatch') return 'mismatch';
+  return v;
 }
 function equivalentFinalValue(studentText, keyText, opts = {}) {
   if (!isC12(opts)) return equivalentFinalValueBase(studentText, keyText, opts);

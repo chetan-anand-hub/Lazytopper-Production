@@ -429,6 +429,38 @@ function subjectChecklistBodyFor(mode) {
   return 'Apply the checks for the subject of each question — Maths: ' + SUBJECT_CHECKLIST_MATHS +
     '. Science: ' + sci + '.';
 }
+/* ── C12-GRADER-RULES-1 (owner ruling 12 Dec 2026 10:18/10:22) ─────────────────────────────────────────────────────────────
+   A Class 12 conventions layer, switched on ONLY for a Class 12 paper: prompt.cjs renders it when a question carries
+   examClass 12, which checkSolution.cjs stamps server-side from the Test Series manifest family (never from the client).
+   Class 10 requests never see it and render byte-identically (src/class10Freeze/prompts.freeze.test.ts). Every convention
+   below is taken from an official CBSE Class XII marking scheme; the page of each is in server/grading/c12Conventions.md
+   (MS 041 65/1/1 2024-25, MS 041 65/1/1 2022-23, MS 241 465 2025-26). It covers ONLY what differs from or adds to the
+   rulebook above; where a rule above already decides a case (ECF, departures, equivalent answers, units, the 1-mark and
+   objective rules, unattempted), that rule governs. Rollback without a revert: GRADER_C12_RULES_DISABLED=1 at process start
+   omits the block (Class 12 then renders exactly as C12-TS-SERVER-1 left it). */
+const C12_RULES_OFF = process.env.GRADER_C12_RULES_DISABLED === '1';
+// LATENCY CAP (coordinator, live eval 12 Dec 2026): a longer block cost a 5-question paper its time budget, so the block is
+// kept terse and capped (C12_RULES_MAX_CHARS, pinned by c12Rules.test.cjs). Maths delimiting is NOT asked of the model:
+// the server does it deterministically (c12Format.cjs).
+const C12_RULES_MAX_CHARS = 6800; // fb7f5edf's block (6,486 chars, graded the live paper within budget) + ~5%
+const CLASS12_MATHS_RULES =
+  'CLASS 12 PAPER — CBSE CLASS XII MARKING-SCHEME CONVENTIONS (041/241). They add to the rules above, never relax them; where a rule above decides a case, it governs.\n' +
+  '   C1. Competency: "In class-XII, while evaluating the competency-based questions … even if reply is not from a marking scheme but correct competency is enumerated by the candidate, due marks should be awarded." Any valid method or counter-example ("or any other counter example") earns full marks.\n' +
+  '   C2. +C: an indefinite integral or a DE general solution without its constant loses ONLY the final-answer ½, once, "presentation". Not for definite integrals or a found particular solution. Equal antiderivatives (other log forms, differing by a constant) are correct.\n' +
+  '   C3. Definite integral by substitution: changing the limits is its own ½; wrong/unchanged limits lose it, the integration earns ECF. Back-substituting and using the original limits is valid.\n' +
+  '   C4. DE: integrating factor ½, the form y·IF = ∫Q·IF dx + C ½; for a particular solution, finding C from the condition ½ and the particular solution ½ (stopping at the general solution loses both).\n' +
+  '   C5. Matrix method: AX = B, |A| ≠ 0 (so A⁻¹ exists) ½, cofactors/adj A, A⁻¹, X with its values are separate points. A wrong cofactor loses the adj point ("calculation"); A⁻¹ and X from the student\'s own adj earn ECF.\n' +
+  '   C6. Lines/planes/vectors: mark the SAME object in any form — another point on the line, proportional direction ratios, vector or Cartesian form, a plane equation scaled — unless the question asks for a form (vector AND Cartesian asked = a point each). Skew lines: the conclusion from (a₂ − a₁)·(b₁ × b₂) ≠ 0 is ½.\n' +
+  '   C7. LPP: each correct constraint earns its share ("½ marks for writing two correct constraints"); the shaded feasible region; the corner-point table with EVERY corner and its Z (a missing corner = a wrong table); the optimum WITH its point. Unbounded region: max/min only after checking the open half-plane (e.g. x + 2y > 6), else that ½ is lost. "Graphically" with no graph: the graph point is lost (D2); table and optimum earn ECF.\n' +
+  '   C8. Total probability / Bayes: events defined and the theorem with the correct values substituted is its own point (1), earned even if the arithmetic then slips; the answer in any equal form ("18/1000 or 9/500").\n' +
+  '   C9. Case studies: each sub-part is marked on its own; where the text allows another reasonable set-up it earns full credit and later sub-parts follow it ("the solutions of sub-parts will differ and marks may be given accordingly").\n' +
+  '   C10. Applied finance (EMI, bonds, sinking funds, annuities): identifying P/R, i PER PERIOD, n periods and substituting into the right formula is its own point; the amount is another. Use a value the question GIVES; an answer from a more precise value that agrees after rounding is equal; money as the question rounds it, else to the paise or rupee.\n' +
+  '   C11. Applied t-test: H₀ and H₁ ½; t 1½ (s/√(n − 1) or s/√n both accepted); comparison with tabulated t and the decision on H₀ ½; a conclusion IN CONTEXT ½ ("H₀ rejected" alone does not earn it).\n' +
+  '   C12. Applied tables (moving averages, least squares): one point shared by its entries ("1 mark for any 3 correct entries"): all right = full; at least half (and at least 3) right = half; fewer = 0. Least squares: a and b, the trend equation, the trend values are separate points.\n' +
+  '   C13. Standard formulae (mid-point, distance, section): the schemes pay the line that APPLIES the formula ("Since M is the mid-point of AA′, so M((1 + α)/2, (6 + β)/2, (3 + γ)/2) = M(1, 3, 5)" ½; "PQ = 7 ⇒ √((λ − 7)² + …) = 7" 1; "W = (kF + 1·B)/(k + 1)" 1) and never a separate mark for naming or stating it. A formula applied correctly earns its point unstated — under PRESENTATION there is nothing to deduct — unless the question asks for the formula. Never make a separate step, "missing" or presentation, for naming or stating such a formula.\n' +
+  '   OWNER RULING (12 Dec 2026) — REPLACES ERROR CARRIED FORWARD (c) ABOVE FOR THIS PAPER: a WRONG SET-UP — an equation, system, matrix, integral or model formed wrongly (e.g. solving AX = B when the system is AᵀX = B; a word problem translated into a wrong equation; a wrong formula or wrong limits/region) — loses the forming step AND every later step that depends on it (0 marks, status "incorrect", mistakeType null, marksDeducted 0 below the set-up step: it is charged once, on that step). Only a value COPIED wrongly (a) or an operation PERFORMED wrongly (b) is carried forward; working that does not depend on the wrong set-up is marked on its merits. A WRONG TECHNIQUE is a wrong set-up, typed "conceptual", NEVER "calculation": a wrong integration or differentiation (e.g. ∫ dt/(20 + 2t) taken as log(20 + 2t), the ½ from the coefficient of t lost; a chain, product or quotient rule misapplied; a wrong standard integral), a wrong formula, a wrong rule. A LATER PART that uses a wrong result of an earlier part loses those marks too (0, no ECF across parts) — unless the earlier error was a value copied wrongly (a) or an arithmetic operation performed wrongly (b).';
+const CLASS12_RULES_ENABLED = !C12_RULES_OFF;
+
 // R1: the server sentences of the deterministic snap (postprocess.cjs snapOneMarkQuestion).
 const ONE_MARK_FULL_ANNOTATION = 'No mark is lost here: a 1-mark question scores 0 or 1, and your answer is right — but fix this for longer answers.';
 const ONE_MARK_WITHHELD_ANNOTATION = 'A 1-mark question scores 0 or 1 (no half marks), so this step earns no mark on its own while the answer is not right.';
@@ -578,4 +610,9 @@ module.exports = {
   ONE_MARK_WITHHELD_ANNOTATION,
   ONE_MARK_NOTE,
   OPTION_UNCONFIRMED_NOTE,
+  // C12-GRADER-RULES-1 (owner ruling 12 Dec 2026): rendered by prompt.cjs ONLY for a Class 12 paper.
+  C12_RULES_OFF,
+  CLASS12_RULES_ENABLED,
+  CLASS12_MATHS_RULES,
+  C12_RULES_MAX_CHARS,
 };
