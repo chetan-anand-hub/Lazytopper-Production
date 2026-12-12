@@ -3502,19 +3502,19 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "marks": 1,
     "format": "MCQ",
     "difficulty": "Medium",
-    "bloomSkill": "Applying",
-    "questionText": "A small toll booth can clear at most 3 vehicles in a minute. Vehicles arrive at an average of 2 per minute (Poisson). [Use e⁻² = 0.1353] The probability that a queue starts building in a given minute (more than 3 arrivals) is",
+    "bloomSkill": "Evaluating",
+    "questionText": "Vehicles arrive at a toll booth at an average of 2 per minute (Poisson). The highway authority wants the chance that more vehicles arrive in a minute than the booth can clear to be below 5%. [Use e⁻² = 0.1353] The booth must be able to clear at least",
     "options": [
-      "0.8569",
-      "0.1431",
-      "0.8647",
-      "0.3235"
+      "4 vehicles a minute",
+      "5 vehicles a minute",
+      "3 vehicles a minute",
+      "2 vehicles a minute"
     ],
-    "answer": "0.1431",
+    "answer": "5 vehicles a minute",
     "solutionSteps": [
-      "[1 mark] P(X > 3) = 1 − e⁻²(1 + 2 + 2²/2! + 2³/3!) = 1 − 0.1353 × 6.3333 = 0.1431. Correct option: (B)."
+      "[1 mark] P(X > 4) = 1 − e⁻²(1 + 2 + 2 + 4/3 + 2/3) = 1 − 0.1353 × 7 = 0.0529 > 0.05; P(X > 5) = 1 − 0.1353 × 7.2667 = 0.0168 < 0.05. So it must clear 5 a minute. Correct option: (B)."
     ],
-    "finalAnswer": "(B) 0.1431",
+    "finalAnswer": "(B) 5 vehicles a minute",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3561,20 +3561,20 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Easy",
-    "bloomSkill": "Applying",
-    "questionText": "A road junction records an average of 0.4 accidents a day, following a Poisson distribution. [Use e⁻² = 0.1353] The probability of a 5-day stretch with no accident is",
+    "difficulty": "Medium",
+    "bloomSkill": "Evaluating",
+    "questionText": "A road junction records an average of 0.4 accidents a day (Poisson). The traffic police post an extra patrol for a 5-day festival stretch if the chance of getting through it without any accident is below 0.2. [Use e⁻² = 0.1353] They should",
     "options": [
-      "0.1353",
-      "0.8647",
-      "0.6703",
-      "0.2706"
+      "post the patrol, since P(no accident in 5 days) = 0.1353",
+      "not post it, since P(no accident in 5 days) = 0.6703",
+      "not post it, since P(no accident in 5 days) = 0.8647",
+      "post the patrol, since P(no accident in 5 days) = 0.0271"
     ],
-    "answer": "0.1353",
+    "answer": "post the patrol, since P(no accident in 5 days) = 0.1353",
     "solutionSteps": [
-      "[1 mark] m = 0.4 × 5 = 2; P(X = 0) = e⁻² = 0.1353. Correct option: (A)."
+      "[1 mark] For 5 days m = 0.4 × 5 = 2; P(X = 0) = e⁻² = 0.1353 < 0.2, so the patrol should be posted. Correct option: (A)."
     ],
-    "finalAnswer": "(A) 0.1353",
+    "finalAnswer": "(A) post the patrol, since P(no accident in 5 days) = 0.1353",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3591,20 +3591,20 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Easy",
-    "bloomSkill": "Applying",
-    "questionText": "A bakery's oven trips its fuse on average 3 times in 30 days (Poisson). [Use e⁻¹ = 0.3679] The probability that it does not trip at all in a 10-day festival week is",
+    "difficulty": "Medium",
+    "bloomSkill": "Evaluating",
+    "questionText": "A bakery's oven trips its fuse on average 3 times in 30 days (Poisson). For a 10-day festival week the owner will hire a standby generator unless the chance of no trip at all is at least 0.5. [Use e⁻¹ = 0.3679] She should",
     "options": [
-      "0.6321",
-      "0.3679",
-      "0.0498",
-      "0.1840"
+      "not hire it, since P(no trip in 10 days) = 0.6321",
+      "hire the generator, since P(no trip in 10 days) = 0.3679",
+      "not hire it, since P(no trip in 10 days) = 0.9048",
+      "hire the generator, since P(no trip in 10 days) = 0.0498"
     ],
-    "answer": "0.3679",
+    "answer": "hire the generator, since P(no trip in 10 days) = 0.3679",
     "solutionSteps": [
-      "[1 mark] m = 3 × 10/30 = 1; P(X = 0) = e⁻¹ = 0.3679. Correct option: (B)."
+      "[1 mark] For 10 days m = 3 × 10/30 = 1; P(X = 0) = e⁻¹ = 0.3679 < 0.5, so she should hire the generator. Correct option: (B)."
     ],
-    "finalAnswer": "(B) 0.3679",
+    "finalAnswer": "(B) hire the generator, since P(no trip in 10 days) = 0.3679",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3798,13 +3798,13 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A hospital uses on average 2 units of a rare blood group a week (Poisson). It keeps 3 units at the start of each week. [Use e⁻² = 0.1353] Find the probability that the week's need exceeds the stock, and comment.",
-    "answer": "0.1431; the stock is too low; one more in stock would cut the risk sharply",
+    "questionText": "A hospital uses on average 1.5 units of a rare blood group a week (Poisson). It wants the chance of running short in a week to be below 5%. [Use \\(e^{-1.5}\\) = 0.2231] Is a stock of 3 units at the start of each week enough? If not, how many units are needed?",
+    "answer": "No; P(shortage) = 0.0658 with 3 units; 4 units give 0.0187, so keep 4",
     "solutionSteps": [
-      "[1 mark] Demand exceeds stock when X > 3: P = 1 − e⁻²(1 + 2 + 2²/2! + 2³/3!) = 1 − 0.1353 × 6.3333 = 0.1431.",
-      "[1 mark] About 14.3% of the time demand cannot be met, so the stock is too low; one more in stock would cut the risk sharply."
+      "[1 mark] With 3 units: P(X > 3) = 1 − \\(e^{-1.5}\\)(1 + 1.5 + 1.125 + 0.5625) = 1 − 0.2231 × 4.1875 = 0.0658, above 5%.",
+      "[1 mark] With 4 units: P(X > 4) = 1 − 0.2231 × 4.3984 = 0.0187, below 5%, so 4 units are needed."
     ],
-    "finalAnswer": "0.1431; the stock is too low; one more in stock would cut the risk sharply",
+    "finalAnswer": "No; P(shortage) = 0.0658 with 3 units; 4 units give 0.0187, so keep 4",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3923,13 +3923,13 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "Machine A weaves cloth with on average 0.6 flaws per metre and Machine B with 0.4 flaws per metre (Poisson). [Use \\(e^{-1.2}\\) = 0.3012, \\(e^{-0.8}\\) = 0.4493] For a 2-metre saree piece, find the probability that each machine weaves it without a flaw, and advise which machine to use for costly silk.",
-    "answer": "Machine A: 0.3012; Machine B: 0.4493; Machine B",
+    "questionText": "Machine A weaves silk with on average 0.6 flaws per metre and Machine B with 0.4 (Poisson). A 2-metre saree piece with any flaw sells for ₹1,500 less. Weaving on Machine B costs ₹200 more per piece. [Use \\(e^{-1.2}\\) = 0.3012, \\(e^{-0.8}\\) = 0.4493] Which machine gives the smaller expected cost per piece (extra running cost + expected loss from flaws)?",
+    "answer": "Machine B (₹1,026.05 against ₹1,048.20)",
     "solutionSteps": [
-      "[1 mark] Machine A: m = 1.2, P(X = 0) = 0.3012; Machine B: m = 0.8, P(X = 0) = 0.4493.",
-      "[1 mark] Machine B is more likely to give a flawless result, so Machine B should be chosen."
+      "[1 mark] P(flawed piece): A = 1 − 0.3012 = 0.6988; B = 1 − 0.4493 = 0.5507.",
+      "[1 mark] Expected cost: A = 1,500 × 0.6988 = ₹1,048.20; B = 1,500 × 0.5507 + 200 = ₹1,026.05. Machine B is cheaper on average."
     ],
-    "finalAnswer": "Machine A: 0.3012; Machine B: 0.4493; Machine B",
+    "finalAnswer": "Machine B (₹1,026.05 against ₹1,048.20)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3999,14 +3999,14 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A bank's single teller can serve at most 4 customers in a 10-minute slot. Customers arrive at an average of 18 per hour (Poisson). The bank opens a second counter if the chance of more than 4 arrivals in a slot is above 15%. [Use e⁻³ = 0.04979] Should it open a second counter?",
-    "answer": "P(more than 4) = 0.1847; yes",
+    "questionText": "Customers arrive at a bank counter at an average of 18 per hour (Poisson). The bank wants the chance that more customers arrive in a 10-minute slot than one teller can serve to be below 10%. [Use e⁻³ = 0.04979] How many customers must a teller be able to serve in a slot: 4 or 5?",
+    "answer": "5 (P(more than 4) = 0.1847, P(more than 5) = 0.0839)",
     "solutionSteps": [
-      "[1 mark] m = 18 × 10/60 = 3 per slot. P(X ≤ 4) = e⁻³(1 + 3 + 3²/2! + 3³/3! + 3⁴/4!) = 0.04979 × 16.375 = 0.8153.",
-      "[1 mark] P(X > 4) = 1 − 0.8153 = 0.1847.",
-      "[1 mark] This is more than 15%, so the extra staff should be added."
+      "[1 mark] m = 18 × 10/60 = 3 per slot.",
+      "[1 mark] P(X > 4) = 1 − e⁻³(1 + 3 + 9/2 + 27/6 + 81/24) = 1 − 0.04979 × 16.375 = 0.1847, above 10%.",
+      "[1 mark] P(X > 5) = 1 − 0.04979 × 18.4 = 0.0839, below 10%: the teller must be able to serve 5."
     ],
-    "finalAnswer": "P(more than 4) = 0.1847; yes",
+    "finalAnswer": "5 (P(more than 4) = 0.1847, P(more than 5) = 0.0839)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4077,14 +4077,14 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A courier says it loses on average 1 parcel in 1,000. A business sent 2,000 parcels last year and 5 were lost. Assuming the courier's figure and a Poisson distribution, [Use e⁻² = 0.1353] find the probability of losing 5 or more out of 2,000. Is the courier's claim believable?",
-    "answer": "0.0529; no, such a result is not unusual",
+    "questionText": "A courier says it loses on average 1 parcel in 1,000. A business will switch couriers if, assuming the claim, the chance of losing as many parcels as it did is below 5%. It sent 2,000 parcels last year and lost 4. [Use e⁻² = 0.1353] Should it switch?",
+    "answer": "No; P(4 or more) = 0.1431, well above 5%",
     "solutionSteps": [
-      "[1 mark] m = 2. P(X ≥ 5) = 1 − P(X ≤ 4).",
-      "[1 mark] P(X ≤ 4) = e⁻²(1 + 2 + 2²/2! + 2³/3! + 2⁴/4!) = 0.1353 × 7 = 0.9471, so P(X ≥ 5) = 0.0529.",
-      "[1 mark] A chance of 5.29% is not small, so the result does not cast real doubt."
+      "[1 mark] m = 2,000 ÷ 1,000 = 2; P(X ≥ 4) = 1 − P(X ≤ 3).",
+      "[1 mark] P(X ≤ 3) = e⁻²(1 + 2 + 2 + 4/3) = 0.1353 × 6.3333 = 0.8569, so P(X ≥ 4) = 0.1431.",
+      "[1 mark] 0.1431 is not below 5%: losing 4 is quite possible under the claim, so the business has no strong reason to switch."
     ],
-    "finalAnswer": "0.0529; no, such a result is not unusual",
+    "finalAnswer": "No; P(4 or more) = 0.1431, well above 5%",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",

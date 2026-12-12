@@ -3066,20 +3066,20 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A lucky-dip box has 50 envelopes: 1 holds ₹500, 4 hold ₹100 each and the rest are empty. For the game to be fair, one dip should cost",
+    "questionText": "A lucky-dip box has 50 envelopes: 1 holds ₹500, 4 hold ₹100 each and the rest are empty. The organisers charge ₹25 a dip. Their expected profit from 400 dips is",
     "options": [
-      "₹23",
-      "₹18",
-      "₹200",
-      "₹10"
+      "₹7,200",
+      "₹2,800",
+      "₹10,000",
+      "₹2,000"
     ],
-    "answer": "₹18",
+    "answer": "₹2,800",
     "solutionSteps": [
-      "[1 mark] A fair game costs the expected prize: E(prize) = 500 × 1/50 + 100 × 4/50 = 10 + 8 = ₹18. Correct option: (B)."
+      "[1 mark] E(prize) = 500 × 1/50 + 100 × 4/50 = ₹18; expected profit per dip = 25 − 18 = ₹7; for 400 dips, 400 × 7 = ₹2,800. Correct option: (B)."
     ],
-    "finalAnswer": "(B) ₹18",
+    "finalAnswer": "(B) ₹2,800",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3126,20 +3126,20 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Easy",
-    "bloomSkill": "Applying",
-    "questionText": "In a quiz-show round, a contestant answers correctly with probability 0.4 and wins ₹2,500; otherwise she wins nothing. The most a risk-neutral contestant should pay to enter the round is",
+    "difficulty": "Medium",
+    "bloomSkill": "Evaluating",
+    "questionText": "In a quiz-show round a contestant answers correctly with probability 0.4 and wins ₹2,500; otherwise she wins nothing. Before the round the host offers her ₹1,200 to skip it. On expected value she should",
     "options": [
-      "₹1,000",
-      "₹1,500",
-      "₹1,250",
-      "₹500"
+      "take the ₹1,200, since the round is worth only ₹1,000 on average",
+      "play, since she might win ₹2,500",
+      "play, since the round is worth ₹1,500 on average",
+      "take the ₹1,200, since the round is worth ₹1,000 only if she loses"
     ],
-    "answer": "₹1,000",
+    "answer": "take the ₹1,200, since the round is worth only ₹1,000 on average",
     "solutionSteps": [
-      "[1 mark] A fair game costs the expected prize: E(prize) = 2,500 × 0.4 = ₹1,000. Correct option: (A)."
+      "[1 mark] E(round) = 2,500 × 0.4 = ₹1,000 < ₹1,200, so taking the sure ₹1,200 is better on expectation. Correct option: (A)."
     ],
-    "finalAnswer": "(A) ₹1,000",
+    "finalAnswer": "(A) take the ₹1,200, since the round is worth only ₹1,000 on average",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3187,19 +3187,19 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "marks": 1,
     "format": "MCQ",
     "difficulty": "Medium",
-    "bloomSkill": "Applying",
-    "questionText": "A crop insurer charges a farmer ₹2,500 a season and pays ₹40,000 if the crop fails, which happens with probability 0.05. The insurer's expected gain per policy is",
+    "bloomSkill": "Evaluating",
+    "questionText": "A crop insurer pays ₹40,000 if a crop fails, which happens with probability 0.05. It wants an expected profit of at least ₹800 per policy. At its current premium of ₹2,500,",
     "options": [
-      "₹500",
-      "₹2,500",
-      "₹2,000",
-      "−₹500"
+      "the target is missed; the premium must be at least ₹2,800",
+      "the target is met, with ₹500 to spare",
+      "the target is missed; the premium must be at least ₹3,300",
+      "the target is met exactly"
     ],
-    "answer": "₹500",
+    "answer": "the target is missed; the premium must be at least ₹2,800",
     "solutionSteps": [
-      "[1 mark] The insurer gains ₹2,500 with no claim and ₹2,500 − ₹40,000 = −₹37,500 with a claim (probability 0.05); E = 2,500 − 40,000 × 0.05 = ₹500. Correct option: (A)."
+      "[1 mark] Expected claim = 40,000 × 0.05 = ₹2,000; expected profit at ₹2,500 = ₹500 < ₹800; premium needed = 2,000 + 800 = ₹2,800. Correct option: (A)."
     ],
-    "finalAnswer": "(A) ₹500",
+    "finalAnswer": "(A) the target is missed; the premium must be at least ₹2,800",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3248,18 +3248,18 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A bicycle-rental firm charges ₹300 extra for damage cover. It pays ₹4,000 for a damaged cycle, and 6% of rentals return damaged. Its expected gain from the cover per rental is",
+    "questionText": "A bicycle-rental firm pays ₹4,000 for a damaged cycle, and 6% of rentals return damaged. The least charge for damage cover that gives the firm an expected gain of at least ₹100 per rental is",
     "options": [
-      "₹300",
       "₹240",
-      "₹60",
-      "−₹60"
+      "₹400",
+      "₹340",
+      "₹300"
     ],
-    "answer": "₹60",
+    "answer": "₹340",
     "solutionSteps": [
-      "[1 mark] The insurer gains ₹300 with no claim and ₹300 − ₹4,000 = −₹3,700 with a claim (probability 0.06); E = 300 − 4,000 × 0.06 = ₹60. Correct option: (C)."
+      "[1 mark] Expected cost of a rental = 4,000 × 0.06 = ₹240; charge − 240 ≥ 100 gives a charge of at least ₹340. Correct option: (C)."
     ],
-    "finalAnswer": "(C) ₹60",
+    "finalAnswer": "(C) ₹340",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3307,19 +3307,19 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "marks": 1,
     "format": "MCQ",
     "difficulty": "Medium",
-    "bloomSkill": "Applying",
-    "questionText": "In a quiz, a correct answer earns 3 marks and a wrong one loses 1 mark; each question has 4 options. A student can rule out one option for certain and guesses among the rest. Her expected score on that question is",
+    "bloomSkill": "Evaluating",
+    "questionText": "In a quiz a correct answer earns 3 marks and a wrong one loses 1 mark; each question has 4 options. Asha can rule out one option for certain. On expected marks she should",
     "options": [
-      "1",
-      "1/3",
-      "0",
-      "2/3"
+      "skip, since a wrong answer loses a mark",
+      "answer, since guessing among 3 gives an expected 1/3 mark",
+      "skip, since guessing among 3 gives an expected −1/3 mark",
+      "answer, since guessing gives an expected 3/4 mark"
     ],
-    "answer": "1/3",
+    "answer": "answer, since guessing among 3 gives an expected 1/3 mark",
     "solutionSteps": [
-      "[1 mark] E = 3 × 1/3 + (−1) × 2/3 = 1 − 2/3 = 1/3. Correct option: (B)."
+      "[1 mark] Guessing among 3: E = 3 × 1/3 + (−1) × 2/3 = 1/3 > 0, so answering gains marks on average. Correct option: (B)."
     ],
-    "finalAnswer": "(B) 1/3",
+    "finalAnswer": "(B) answer, since guessing among 3 gives an expected 1/3 mark",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3366,20 +3366,20 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Easy",
-    "bloomSkill": "Applying",
-    "questionText": "A tea stall's daily demand for special masala tea (in litres) is 8, 10 or 12 with probabilities 0.3, 0.5 and 0.2. The tea sells at ₹150 a litre. The expected daily revenue from it is",
+    "difficulty": "Medium",
+    "bloomSkill": "Evaluating",
+    "questionText": "A tea stall's daily demand for special masala tea (in litres) is 8, 10 or 12 with probabilities 0.3, 0.5 and 0.2; it sells at ₹150 a litre. Keeping the special tea on the menu costs the stall ₹1,300 a day in ingredients and gas, however much is sold. On expectation, the special tea",
     "options": [
-      "₹1,500",
-      "₹1,800",
-      "₹1,470",
-      "₹735"
+      "is not worth it: expected loss ₹170 a day",
+      "is worth it, as the best case brings ₹1,800",
+      "is worth it: expected gain ₹170 a day",
+      "is not worth it, as the worst case brings only ₹1,200"
     ],
-    "answer": "₹1,470",
+    "answer": "is worth it: expected gain ₹170 a day",
     "solutionSteps": [
-      "[1 mark] E(X) = 8 × 0.3 + 10 × 0.5 + 12 × 0.2 = 9.8; expected revenue = 9.8 × 150 = ₹1,470. Correct option: (C)."
+      "[1 mark] E(X) = 8 × 0.3 + 10 × 0.5 + 12 × 0.2 = 9.8; expected takings = 9.8 × 150 = ₹1,470; against a cost of ₹1,300, the expected gain is ₹170, so it is worth it. Correct option: (C)."
     ],
-    "finalAnswer": "(C) ₹1,470",
+    "finalAnswer": "(C) is worth it: expected gain ₹170 a day",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3396,20 +3396,20 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Easy",
-    "bloomSkill": "Applying",
-    "questionText": "A florist sells 20, 30 or 40 bouquets on a Sunday with probabilities 0.25, 0.45 and 0.3, at ₹250 each. Her expected Sunday takings from bouquets are",
+    "difficulty": "Medium",
+    "bloomSkill": "Evaluating",
+    "questionText": "A florist sells 20, 30 or 40 bouquets at a Sunday market with probabilities 0.25, 0.45 and 0.3, at ₹250 each. The Sunday stall costs her ₹8,000 (rent and flowers) whatever she sells. On expectation, running the Sunday stall",
     "options": [
-      "₹7,500",
-      "₹10,000",
-      "₹3,812.50",
-      "₹7,625"
+      "is worth it: expected gain ₹375 a Sunday",
+      "is worth it, as the best case brings ₹10,000",
+      "is worth it: expected takings ₹7,625",
+      "is not worth it: expected loss ₹375 a day"
     ],
-    "answer": "₹7,625",
+    "answer": "is not worth it: expected loss ₹375 a day",
     "solutionSteps": [
-      "[1 mark] E(X) = 20 × 0.25 + 30 × 0.45 + 40 × 0.3 = 30.5; expected revenue = 30.5 × 250 = ₹7,625. Correct option: (D)."
+      "[1 mark] E(X) = 20 × 0.25 + 30 × 0.45 + 40 × 0.3 = 30.5; expected takings = 30.5 × 250 = ₹7,625; against a cost of ₹8,000, the expected loss is ₹375, so it is not worth it. Correct option: (D)."
     ],
-    "finalAnswer": "(D) ₹7,625",
+    "finalAnswer": "(D) is not worth it: expected loss ₹375 a day",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3426,20 +3426,20 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Easy",
-    "bloomSkill": "Applying",
-    "questionText": "A bookshop sells 0, 1, 2 or 3 copies of a costly atlas in a week with probabilities 0.4, 0.3, 0.2 and 0.1, at ₹1,800 a copy. Expected weekly sales of the atlas are worth",
+    "difficulty": "Medium",
+    "bloomSkill": "Evaluating",
+    "questionText": "A bookshop sells 0, 1, 2 or 3 copies of a costly atlas in a week with probabilities 0.4, 0.3, 0.2 and 0.1, at a margin of ₹1,800 a copy. Giving the atlas a display shelf costs ₹2,000 a week. On expectation, keeping the atlas on display",
     "options": [
-      "₹2,700",
-      "₹5,400",
-      "₹900",
-      "₹1,800"
+      "is worth it: expected gain ₹200 a week",
+      "is worth it, as the best case brings ₹5,400",
+      "is worth it: expected takings ₹1,800",
+      "is not worth it: expected loss ₹200 a week"
     ],
-    "answer": "₹1,800",
+    "answer": "is not worth it: expected loss ₹200 a week",
     "solutionSteps": [
-      "[1 mark] E(X) = 0 × 0.4 + 1 × 0.3 + 2 × 0.2 + 3 × 0.1 = 1; expected revenue = 1 × 1,800 = ₹1,800. Correct option: (D)."
+      "[1 mark] E(X) = 0 × 0.4 + 1 × 0.3 + 2 × 0.2 + 3 × 0.1 = 1; expected takings = 1 × 1,800 = ₹1,800; against a cost of ₹2,000, the expected loss is ₹200, so it is not worth it. Correct option: (D)."
     ],
-    "finalAnswer": "(D) ₹1,800",
+    "finalAnswer": "(D) is not worth it: expected loss ₹200 a week",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3662,14 +3662,14 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "marks": 2,
     "format": "VSA",
     "difficulty": "Medium",
-    "bloomSkill": "Evaluating",
-    "questionText": "A player pays ₹12 to roll a fair die once. A 6 wins ₹50, a 5 wins ₹20 and any other number wins nothing. Find the player's expected gain. Is the game fair? If not, find the fair charge.",
-    "answer": "expected gain −₹1/3 ≈ −₹0.33; not fair (it favours the organiser); fair charge ₹35/3 ≈ ₹11.67",
+    "bloomSkill": "Analysing",
+    "questionText": "A player pays ₹12 to roll a fair die once. A 5 wins ₹20, a 6 wins a bigger prize, and any other number wins nothing. What should the prize for a 6 be to make the game fair? Would the organisers then make any money on average?",
+    "answer": "₹52; no, a fair game gives them nothing on average",
     "solutionSteps": [
-      "[1 mark] E(prize) = 50 × 1/6 + 20 × 1/6 = ₹35/3 ≈ ₹11.67; expected gain = E(prize) − 12 = −₹1/3 ≈ −₹0.33.",
-      "[1 mark] The expected gain is not zero, so the game is not fair: it favours the organiser. It would be fair if a game cost ₹35/3 ≈ ₹11.67."
+      "[1 mark] Fair: E(prize) = cost, so x × 1/6 + 20 × 1/6 = 12, giving x + 20 = 72, x = ₹52.",
+      "[1 mark] In a fair game the expected gain of each side is zero, so the organisers would make nothing on average."
     ],
-    "finalAnswer": "expected gain −₹1/3 ≈ −₹0.33; not fair (it favours the organiser); fair charge ₹35/3 ≈ ₹11.67",
+    "finalAnswer": "₹52; no, a fair game gives them nothing on average",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3712,14 +3712,14 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "marks": 2,
     "format": "VSA",
     "difficulty": "Medium",
-    "bloomSkill": "Evaluating",
-    "questionText": "A player pays ₹10 to throw two fair dice. A doublet wins ₹40, a total of 7 wins ₹25, and anything else wins nothing. Find the player's expected gain and say whether the game is fair. What should it cost to be fair?",
-    "answer": "expected gain ₹5/6 ≈ ₹0.83; not fair (it favours the player); fair charge ₹65/6 ≈ ₹10.83",
+    "bloomSkill": "Analysing",
+    "questionText": "A player pays ₹10 to throw two fair dice. A total of 7 wins ₹25, a doublet wins a prize, and anything else wins nothing. The organisers want an expected profit of ₹1 per game. What should the doublet prize be?",
+    "answer": "₹29",
     "solutionSteps": [
-      "[1 mark] E(prize) = 40 × 1/6 + 25 × 1/6 = ₹65/6 ≈ ₹10.83; expected gain = E(prize) − 10 = ₹5/6 ≈ ₹0.83.",
-      "[1 mark] The expected gain is not zero, so the game is not fair: it favours the player. It would be fair if a game cost ₹65/6 ≈ ₹10.83."
+      "[1 mark] They need E(prize) = 10 − 1 = ₹9. P(doublet) = 6/36 = 1/6, P(total 7) = 1/6.",
+      "[1 mark] x × 1/6 + 25 × 1/6 = 9 gives x + 25 = 54, so the doublet prize is ₹29."
     ],
-    "finalAnswer": "expected gain ₹5/6 ≈ ₹0.83; not fair (it favours the player); fair charge ₹65/6 ≈ ₹10.83",
+    "finalAnswer": "₹29",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3762,14 +3762,14 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "marks": 2,
     "format": "VSA",
     "difficulty": "Medium",
-    "bloomSkill": "Applying",
-    "questionText": "An event insurer covers outdoor weddings against rain. It pays ₹1,20,000 if the event is washed out (probability 0.02) and ₹25,000 if it is partly disrupted (probability 0.08). Find the premium that gives an expected profit of ₹1,000 per policy.",
-    "answer": "₹5,400",
+    "bloomSkill": "Evaluating",
+    "questionText": "An event insurer covers outdoor weddings against rain. It pays ₹1,20,000 if the event is washed out (probability 0.02) and ₹25,000 if it is partly disrupted (probability 0.08). A rival charges ₹5,000 for the same cover. If the insurer matches this premium, will it still make a profit on average? Find the expected profit per policy.",
+    "answer": "yes; ₹600 per policy",
     "solutionSteps": [
-      "[1 mark] Expected claim = 1,20,000 × 0.02 + 25,000 × 0.08 = ₹4,400.",
-      "[1 mark] Premium − 4,400 = 1,000, so the premium = ₹5,400."
+      "[1 mark] Expected claim = 1,20,000 × 0.02 + 25,000 × 0.08 = 2,400 + 2,000 = ₹4,400.",
+      "[1 mark] Expected profit = 5,000 − 4,400 = ₹600 > 0, so matching the rival is still profitable on average."
     ],
-    "finalAnswer": "₹5,400",
+    "finalAnswer": "yes; ₹600 per policy",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3837,14 +3837,14 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "marks": 2,
     "format": "VSA",
     "difficulty": "Medium",
-    "bloomSkill": "Evaluating",
-    "questionText": "A quiz awards +1 for a correct answer and −1/2 for a wrong one; each question has 4 options. Raghav cannot rule out any option. Find his expected score from a blind guess and say whether he should guess.",
-    "answer": "expected score −1/8; leave it (guessing loses marks on average)",
+    "bloomSkill": "Analysing",
+    "questionText": "A quiz awards +1 for a correct answer and −1/2 for a wrong one; each question has 4 options. (i) Should a student who cannot rule out any option guess? (ii) What penalty for a wrong answer would make blind guessing neither help nor hurt on average?",
+    "answer": "(i) no, the expected score is −1/8 (ii) 1/3 mark",
     "solutionSteps": [
-      "[1 mark] Guessing among 4 options: P(correct) = 1/4. E = 1 × 1/4 + (−1/2) × 3/4 = −1/8.",
-      "[1 mark] Since E < 0: leave it (guessing loses marks on average)."
+      "[1 mark] (i) E = 1 × 1/4 − 1/2 × 3/4 = −1/8 < 0, so he should not guess.",
+      "[1 mark] (ii) 1 × 1/4 − x × 3/4 = 0 gives x = 1/3: a penalty of 1/3 mark makes blind guessing neutral."
     ],
-    "finalAnswer": "expected score −1/8; leave it (guessing loses marks on average)",
+    "finalAnswer": "(i) no, the expected score is −1/8 (ii) 1/3 mark",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3911,15 +3911,15 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "section": "B",
     "marks": 2,
     "format": "VSA",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A restaurant can buy vegetables from two farms. The delay (in days) of a delivery is 0, 1, 2 with probabilities 0.5, 0.3, 0.2 for Farm A and 0.6, 0.15, 0.25 for Farm B. Which farm has the smaller expected delay?",
-    "answer": "Farm A: 0.7; Farm B: 0.65; Farm B is better",
+    "questionText": "A restaurant buys vegetables from Farm A or Farm B. The delay (in days) of a delivery is 0, 1, 2 with probabilities 0.5, 0.3, 0.2 for Farm A and 0.6, 0.15, 0.25 for Farm B. Each day of delay costs the restaurant ₹500, and Farm A charges ₹100 more per delivery than Farm B. Which farm is cheaper per delivery on average?",
+    "answer": "Farm B (₹325 against ₹450 for Farm A)",
     "solutionSteps": [
-      "[1 mark] E(Farm A) = 1 × 0.3 + 2 × 0.2 = 0.7; E(Farm B) = 1 × 0.15 + 2 × 0.25 = 0.65 (expected days).",
-      "[1 mark] Farm B has the smaller expected number, so it should be chosen."
+      "[1 mark] E(delay) = 0.3 + 0.4 = 0.7 days for A and 0.15 + 0.5 = 0.65 days for B.",
+      "[1 mark] Expected extra cost: A = 0.7 × 500 + 100 = ₹450; B = 0.65 × 500 = ₹325. Farm B is cheaper on average."
     ],
-    "finalAnswer": "Farm A: 0.7; Farm B: 0.65; Farm B is better",
+    "finalAnswer": "Farm B (₹325 against ₹450 for Farm A)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3961,15 +3961,15 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "section": "B",
     "marks": 2,
     "format": "VSA",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A hostel can hire one of two cooks. The number of complaints a week is 0, 1, 2, 3 with probabilities 0.4, 0.3, 0.2, 0.1 for Cook M and 0.3, 0.5, 0.2, 0 for Cook N. Which cook draws fewer complaints on average?",
-    "answer": "Cook M: 1; Cook N: 0.9; Cook N is better",
+    "questionText": "A hostel can hire one of two cooks. The number of complaints a week is 0, 1, 2, 3 with probabilities 0.4, 0.3, 0.2, 0.1 for Cook M and 0.3, 0.5, 0.2, 0 for Cook N. Each complaint costs ₹300 in refunds, and Cook N asks ₹2,000 a month more. Over a 4-week month, which cook costs the hostel less on average?",
+    "answer": "Cook M (₹1,200 against ₹3,080)",
     "solutionSteps": [
-      "[1 mark] E(Cook M) = 1 × 0.3 + 2 × 0.2 + 3 × 0.1 = 1; E(Cook N) = 1 × 0.5 + 2 × 0.2 + 3 × 0 = 0.9 (expected complaints).",
-      "[1 mark] Cook N has the smaller expected number, so it should be chosen."
+      "[1 mark] E(complaints a week): M = 0.3 + 0.4 + 0.3 = 1; N = 0.5 + 0.4 = 0.9.",
+      "[1 mark] Monthly cost: M = 4 × 1 × 300 = ₹1,200; N = 4 × 0.9 × 300 + 2,000 = ₹3,080. Cook M costs less."
     ],
-    "finalAnswer": "Cook M: 1; Cook N: 0.9; Cook N is better",
+    "finalAnswer": "Cook M (₹1,200 against ₹3,080)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4013,15 +4013,15 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "marks": 3,
     "format": "Short",
     "difficulty": "Medium",
-    "bloomSkill": "Evaluating",
-    "questionText": "A newspaper vendor sells a weekly magazine. Weekly demand is 10, 11 or 12 copies with probabilities 0.3, 0.4 and 0.3. He gains ₹20 on each copy sold and loses ₹15 on each copy left over. Should he stock 11 or 12 copies? Use expected profit.",
-    "answer": "stock 11: ₹209.50; stock 12: ₹205; stock 11 copies",
+    "bloomSkill": "Analysing",
+    "questionText": "A newspaper vendor sells a weekly magazine. Weekly demand is 10, 11 or 12 copies with probabilities 0.3, 0.4 and 0.3. He gains ₹20 on each copy sold. (i) Show that stocking 12 copies instead of 11 changes his expected profit by 20 × 0.3 − L × 0.7, where L is his loss on an unsold copy. (ii) For what loss L are the two choices equally good? (iii) His loss is ₹15. Which should he stock?",
+    "answer": "(ii) L = 60/7 ≈ ₹8.57 (iii) 11 copies",
     "solutionSteps": [
-      "[1 mark] Stock 11: profit for each demand, then E = ₹185 × 0.3 + ₹220 × 0.4 + ₹220 × 0.3 = ₹209.50.",
-      "[1 mark] Stock 12: E = ₹170 × 0.3 + ₹205 × 0.4 + ₹240 × 0.3 = ₹205.",
-      "[1 mark] The expected profit is higher with 11 copies, so the seller should stock 11."
+      "[1 mark] (i) The 12th copy sells only when demand is 12 (probability 0.3), earning ₹20; otherwise (probability 0.7) it is left over, losing L. Change = 20 × 0.3 − 0.7L.",
+      "[1 mark] (ii) 6 − 0.7L = 0 gives L = 60/7 ≈ ₹8.57.",
+      "[1 mark] (iii) L = 15 > 8.57, so the 12th copy lowers expected profit: stock 11."
     ],
-    "finalAnswer": "stock 11: ₹209.50; stock 12: ₹205; stock 11 copies",
+    "finalAnswer": "(ii) L = 60/7 ≈ ₹8.57 (iii) 11 copies",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4065,15 +4065,15 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "marks": 3,
     "format": "Short",
     "difficulty": "Medium",
-    "bloomSkill": "Evaluating",
-    "questionText": "A sweet shop makes fresh rasmalai trays each day. Demand is 3, 4 or 5 trays with probabilities 0.1, 0.3 and 0.6. Each tray sold gives a profit of ₹450 and each unsold tray a loss of ₹250. Should the shop make 4 or 5 trays? Use expected profit.",
-    "answer": "stock 4: ₹1,730; stock 5: ₹1,900; stock 5 trays",
+    "bloomSkill": "Analysing",
+    "questionText": "A sweet shop makes fresh rasmalai trays each day. Demand is 3, 4 or 5 trays with probabilities 0.1, 0.3 and 0.6, and an unsold tray is a loss of ₹250. (i) Find the change in expected profit from making 5 trays instead of 4, if a sold tray earns ₹g. (ii) For what profit per tray is making 5 better? (iii) The profit is ₹450. How many trays should it make?",
+    "answer": "(i) 0.6g − 100 (ii) g > ₹166.67 (iii) 5 trays",
     "solutionSteps": [
-      "[1 mark] Stock 4: profit for each demand, then E = ₹1,100 × 0.1 + ₹1,800 × 0.3 + ₹1,800 × 0.6 = ₹1,730.",
-      "[1 mark] Stock 5: E = ₹850 × 0.1 + ₹1,550 × 0.3 + ₹2,250 × 0.6 = ₹1,900.",
-      "[1 mark] The expected profit is higher with 5 trays, so the seller should stock 5."
+      "[1 mark] (i) The 5th tray sells only when demand is 5 (probability 0.6), else it is a loss of ₹250 (probability 0.4): change = 0.6g − 0.4 × 250 = 0.6g − 100.",
+      "[1 mark] (ii) 0.6g − 100 > 0 gives g > 500/3 ≈ ₹166.67.",
+      "[1 mark] (iii) ₹450 > ₹166.67, so it should make 5 trays."
     ],
-    "finalAnswer": "stock 4: ₹1,730; stock 5: ₹1,900; stock 5 trays",
+    "finalAnswer": "(i) 0.6g − 100 (ii) g > ₹166.67 (iii) 5 trays",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4195,15 +4195,15 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "marks": 3,
     "format": "Short",
     "difficulty": "Medium",
-    "bloomSkill": "Applying",
-    "questionText": "A school receives 12 tablets, 3 of which have a faulty screen. The lab assistant tests 2 tablets drawn at random without replacement and accepts the lot only if both work. Let X be the number of faulty tablets drawn. Find the distribution of X, E(X), and the probability that the lot is accepted.",
-    "answer": "P(X = 0) = 6/11, P(X = 1) = 9/22, P(X = 2) = 1/22; E(X) = 1/2; P(accepted) = 6/11",
+    "bloomSkill": "Evaluating",
+    "questionText": "A school receives 12 tablets, 3 of which have a faulty screen. The lab assistant accepts the lot only if every tablet she tests works. She can test 2 or 3 tablets, drawn at random without replacement. (i) Find the probability that this lot is accepted if she tests 2. (ii) Find it if she tests 3. (iii) Which plan protects the school better, and why?",
+    "answer": "(i) 6/11 (ii) 21/55 (iii) testing 3, since the faulty lot is accepted less often",
     "solutionSteps": [
-      "[1 mark] Out of ¹²C₂ = 66 equally likely pairs: P(X = 0) = 36/66 = 6/11, P(X = 1) = 27/66 = 9/22, P(X = 2) = 3/66 = 1/22.",
-      "[1 mark] E(X) = 0 × 6/11 + 1 × 9/22 + 2 × 1/22 = 1/2.",
-      "[1 mark] The lot is accepted only when X = 0: P = 6/11."
+      "[1 mark] (i) P(both work) = ⁹C₂/¹²C₂ = 36/66 = 6/11.",
+      "[1 mark] (ii) P(all three work) = ⁹C₃/¹²C₃ = 84/220 = 21/55.",
+      "[1 mark] (iii) 21/55 < 6/11: testing 3 lets this faulty lot through less often, so it protects the school better (at the cost of one more test)."
     ],
-    "finalAnswer": "P(X = 0) = 6/11, P(X = 1) = 9/22, P(X = 2) = 1/22; E(X) = 1/2; P(accepted) = 6/11",
+    "finalAnswer": "(i) 6/11 (ii) 21/55 (iii) testing 3, since the faulty lot is accepted less often",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4299,15 +4299,15 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "marks": 3,
     "format": "Short",
     "difficulty": "Medium",
-    "bloomSkill": "Applying",
-    "questionText": "A petrol pump runs a lucky-coupon scheme: a coupon is worth ₹0, ₹20, ₹100 or ₹1,000 with P(X = 0) = 10k, P(X = 20) = 6k, P(X = 100) = 3k and P(X = 1,000) = k, where X is the coupon's value. Find k, the expected value of a coupon, and the expected cost of 5,000 coupons.",
-    "answer": "k = 1/20; E(X) = ₹71; ₹3,55,000",
+    "bloomSkill": "Analysing",
+    "questionText": "A petrol pump runs a lucky-coupon scheme: a coupon is worth ₹0, ₹20, ₹100 or a top prize, with probabilities 10k, 6k, 3k and k. Its budget for 5,000 coupons is ₹3,00,000. (i) Find k. (ii) Find the expected value of a coupon in terms of the top prize x. (iii) What is the largest top prize the budget allows?",
+    "answer": "(i) k = 1/20 (ii) (420 + x)/20 (iii) ₹780",
     "solutionSteps": [
-      "[1 mark] The probabilities add to 1: 20k = 1, so k = 1/20.",
-      "[1 mark] E(X) = (20 × 6 + 100 × 3 + 1,000 × 1)k = 1,420/20 = ₹71.",
-      "[1 mark] Budget = 5,000 × 1,420/20 = ₹3,55,000."
+      "[1 mark] (i) 20k = 1, so k = 1/20.",
+      "[1 mark] (ii) E = (20 × 6 + 100 × 3 + x)/20 = (420 + x)/20.",
+      "[1 mark] (iii) 5,000 × (420 + x)/20 ≤ 3,00,000 gives 420 + x ≤ 1,200, so x ≤ ₹780."
     ],
-    "finalAnswer": "k = 1/20; E(X) = ₹71; ₹3,55,000",
+    "finalAnswer": "(i) k = 1/20 (ii) (420 + x)/20 (iii) ₹780",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4464,16 +4464,16 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A caterer supplies lunch boxes to an office. The number ordered each day is 30, 31, 32 or 33 with probabilities 0.2, 0.4, 0.3 and 0.1. A box sold earns ₹40; an unsold box loses ₹25. Should the caterer pack 31, 32 or 33 boxes a day? Find the expected profit for each choice.",
-    "answer": "stock 31: ₹1,227; stock 32: ₹1,228; stock 33: ₹1,209.50; stock 32 boxes",
+    "questionText": "A caterer supplies lunch boxes to an office. The number ordered each day is 30, 31, 32 or 33 with probabilities 0.2, 0.4, 0.3 and 0.1. A box sold earns ₹40. The caterer now sells unsold boxes to a hostel, so an unsold box loses only ₹4, its packing cost (it used to lose ₹25, when 32 boxes was the best choice). Should the caterer now pack 31, 32 or 33 boxes? Find the expected profit for each choice.",
+    "answer": "stock 31: ₹1,231.20; stock 32: ₹1,244.80; stock 33: ₹1,245.20; pack 33 boxes",
     "solutionSteps": [
-      "[1 mark] With stock s and demand x, profit = 40 × (number sold) − 25 × (number unsold), where number sold = the smaller of s and x.",
-      "[1 mark] Stock 31: profits for demand 30, 31, 32, 33 are ₹1,175, ₹1,240, ₹1,240, ₹1,240; E = 1,175 × 0.2 + 1,240 × 0.4 + 1,240 × 0.3 + 1,240 × 0.1 = ₹1,227.",
-      "[1 mark] Stock 32: profits for demand 30, 31, 32, 33 are ₹1,150, ₹1,215, ₹1,280, ₹1,280; E = 1,150 × 0.2 + 1,215 × 0.4 + 1,280 × 0.3 + 1,280 × 0.1 = ₹1,228.",
-      "[1 mark] Stock 33: profits for demand 30, 31, 32, 33 are ₹1,125, ₹1,190, ₹1,255, ₹1,320; E = 1,125 × 0.2 + 1,190 × 0.4 + 1,255 × 0.3 + 1,320 × 0.1 = ₹1,209.50.",
-      "[1 mark] The largest expected profit is ₹1,228, with 32 boxes; so prepare 32."
+      "[1 mark] With stock s and demand x, profit = 40 × (number sold) − 4 × (number unsold).",
+      "[1 mark] Stock 31: profits ₹1,196, ₹1,240, ₹1,240, ₹1,240 for demand 30, 31, 32, 33; E = 1,196 × 0.2 + 1,240 × 0.4 + 1,240 × 0.3 + 1,240 × 0.1 = ₹1,231.20.",
+      "[1 mark] Stock 32: profits ₹1,192, ₹1,236, ₹1,280, ₹1,280 for demand 30, 31, 32, 33; E = 1,192 × 0.2 + 1,236 × 0.4 + 1,280 × 0.3 + 1,280 × 0.1 = ₹1,244.80.",
+      "[1 mark] Stock 33: profits ₹1,188, ₹1,232, ₹1,276, ₹1,320 for demand 30, 31, 32, 33; E = 1,188 × 0.2 + 1,232 × 0.4 + 1,276 × 0.3 + 1,320 × 0.1 = ₹1,245.20.",
+      "[1 mark] Best is 33 boxes (₹1,245.20): with leftovers cheap, it pays to pack more than the 32 that was best when a leftover lost ₹25."
     ],
-    "finalAnswer": "stock 31: ₹1,227; stock 32: ₹1,228; stock 33: ₹1,209.50; stock 32 boxes",
+    "finalAnswer": "stock 31: ₹1,231.20; stock 32: ₹1,244.80; stock 33: ₹1,245.20; pack 33 boxes",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",

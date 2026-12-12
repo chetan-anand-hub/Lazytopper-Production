@@ -3702,18 +3702,18 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A cooperative bank sets aside ₹24,00,000 at 7.5% p.a. to fund, for ever, annual awards of ₹40,000 each to farmers' children. The greatest number of awards it can give every year without reducing the fund is",
+    "questionText": "A cooperative bank has ₹24,00,000 invested at 7.5% p.a. It wants to give 5 awards of ₹40,000 each at the end of every year, for ever. How much more money must it add to its fund?",
     "options": [
-      "5",
-      "4",
-      "3",
-      "6"
+      "₹26,66,666.67",
+      "₹2,66,666.67",
+      "₹40,000",
+      "₹5,33,333.33"
     ],
-    "answer": "4",
+    "answer": "₹2,66,666.67",
     "solutionSteps": [
-      "[1 mark] Only the interest can be spent: ₹24,00,000 × 7.5/100 = ₹1,80,000 a year; ₹1,80,000 ÷ ₹40,000 = 4.5, so the largest whole number is 4. Correct option: (B)."
+      "[1 mark] Fund needed = 5 × 40,000/0.075 = 2,00,000/0.075 = ₹26,66,666.67; to add = 26,66,666.67 − 24,00,000 = ₹2,66,666.67. Correct option: (B)."
     ],
-    "finalAnswer": "(B) 4",
+    "finalAnswer": "(B) ₹2,66,666.67",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3762,18 +3762,18 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A hospital trust invests ₹33,00,000 at 5.5% p.a. to pay, for ever, ₹35,000 a year towards the treatment of each of a number of poor patients. The largest number of patients it can support every year is",
+    "questionText": "A hospital trust has ₹33,00,000 invested at 5.5% p.a. and wants to support 6 poor patients with ₹35,000 each at the end of every year, for ever. The extra money the trust must raise is",
     "options": [
-      "5",
-      "6",
-      "4",
-      "9"
+      "₹5,18,181.82",
+      "₹38,18,181.82",
+      "₹6,36,363.64",
+      "₹28,500"
     ],
-    "answer": "5",
+    "answer": "₹5,18,181.82",
     "solutionSteps": [
-      "[1 mark] Only the interest can be spent: ₹33,00,000 × 5.5/100 = ₹1,81,500 a year; ₹1,81,500 ÷ ₹35,000 = 5.19, so the largest whole number is 5. Correct option: (A)."
+      "[1 mark] Fund needed = 6 × 35,000/0.055 = 2,10,000/0.055 = ₹38,18,181.82; extra = 38,18,181.82 − 33,00,000 = ₹5,18,181.82. Correct option: (A)."
     ],
-    "finalAnswer": "(A) 5",
+    "finalAnswer": "(A) ₹5,18,181.82",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3822,18 +3822,18 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A retiring cricketer can take ₹5,00,000 now from his club or ₹33,000 at the end of every year for ever. If money is worth 6% p.a., which is worth more today, and by how much?",
+    "questionText": "A retiring cricketer is offered ₹5,00,000 now by his club. He would rather take a fixed sum at the end of every year for ever instead. If money is worth 6% p.a., the least yearly sum that is worth at least as much as the ₹5,00,000 is",
     "options": [
-      "The lump sum, by ₹50,000",
-      "The yearly payment, by ₹50,000",
-      "The yearly payment, by ₹33,000",
-      "Both are worth the same"
+      "₹50,000",
+      "₹30,000",
+      "₹33,000",
+      "₹25,000"
     ],
-    "answer": "The yearly payment, by ₹50,000",
+    "answer": "₹30,000",
     "solutionSteps": [
-      "[1 mark] PV of the yearly payment = R/i = ₹33,000/0.06 = ₹5,50,000, against ₹5,00,000 now; the yearly payment is worth ₹50,000 more. Correct option: (B)."
+      "[1 mark] The perpetuity is worth R/i; R/0.06 ≥ 5,00,000 gives R ≥ 5,00,000 × 0.06 = ₹30,000. Correct option: (B)."
     ],
-    "finalAnswer": "(B) The yearly payment, by ₹50,000",
+    "finalAnswer": "(B) ₹30,000",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3882,18 +3882,18 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A publisher offers an author either ₹80,000 now for the rights of a book or a royalty of ₹5,600 at the end of every year for ever. At 6.5% p.a., which is worth more today, and by how much?",
+    "questionText": "A publisher offers an author ₹80,000 now for the rights of a book. The author would accept a yearly royalty instead, paid at the end of every year for ever, only if it is worth at least as much. At 6.5% p.a., the smallest such royalty is",
     "options": [
-      "The yearly payment, by ₹6,153.85",
-      "The lump sum, by ₹6,153.85",
-      "The yearly payment, by ₹5,600",
-      "Both are worth the same"
+      "₹5,200",
+      "₹8,000",
+      "₹5,600",
+      "₹6,500"
     ],
-    "answer": "The yearly payment, by ₹6,153.85",
+    "answer": "₹5,200",
     "solutionSteps": [
-      "[1 mark] PV of the yearly payment = R/i = ₹5,600/0.065 = ₹86,153.85, against ₹80,000 now; the yearly payment is worth ₹6,153.85 more. Correct option: (A)."
+      "[1 mark] Royalty worth R/0.065 ≥ 80,000 gives R ≥ 80,000 × 0.065 = ₹5,200. Correct option: (A)."
     ],
-    "finalAnswer": "(A) The yearly payment, by ₹6,153.85",
+    "finalAnswer": "(A) ₹5,200",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3941,19 +3941,19 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "marks": 1,
     "format": "MCQ",
     "difficulty": "Medium",
-    "bloomSkill": "Applying",
-    "questionText": "A warehouse on a long lease earns ₹42,000 at the end of every quarter, for ever. An investor wants 12% p.a. compounded quarterly. The highest price worth paying for this income is",
+    "bloomSkill": "Evaluating",
+    "questionText": "A warehouse on a lease that renews for ever earns ₹42,000 at the end of every quarter. Its owner can earn 12% p.a. compounded quarterly elsewhere and is offered ₹13,50,000 for it. He should",
     "options": [
-      "₹3,50,000",
-      "₹14,42,000",
-      "₹14,00,000",
-      "₹56,00,000"
+      "sell it: the offer is more than the rent is worth",
+      "sell it: the offer is 32 times the quarterly rent",
+      "keep it: the rent is worth ₹14,00,000 to him",
+      "keep it: the rent is worth ₹3,50,000 to him"
     ],
-    "answer": "₹14,00,000",
+    "answer": "keep it: the rent is worth ₹14,00,000 to him",
     "solutionSteps": [
-      "[1 mark] i = 12/400 = 0.03 per quarter; value = R/i = ₹42,000/0.03 = ₹14,00,000. Correct option: (C)."
+      "[1 mark] i = 0.03 per quarter; value = 42,000/0.03 = ₹14,00,000, more than the ₹13,50,000 offered, so he should keep the warehouse. Correct option: (C)."
     ],
-    "finalAnswer": "(C) ₹14,00,000",
+    "finalAnswer": "(C) keep it: the rent is worth ₹14,00,000 to him",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4031,19 +4031,19 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "marks": 1,
     "format": "MCQ",
     "difficulty": "Medium",
-    "bloomSkill": "Applying",
-    "questionText": "A shop's owner receives ₹1,400 rent at the end of every half-year for ever, and is offered ₹40,000 for the shop's rent rights. Selling at this price is the same as lending money at (nominal annual rate, compounded half-yearly)",
+    "bloomSkill": "Evaluating",
+    "questionText": "A shop's owner receives ₹1,400 rent at the end of every half-year, for ever, and is offered ₹40,000 for the shop's rent rights. If he can invest money at 8% p.a. compounded half-yearly, he should",
     "options": [
-      "3.5%",
-      "14%",
-      "7%",
-      "2.8571%"
+      "keep: the rent is worth ₹70,000 to him",
+      "keep: the offer gives him only 3.5% per half-year",
+      "sell: the rent is worth only ₹35,000 to him",
+      "sell: the rent is worth ₹17,500 to him"
     ],
-    "answer": "7%",
+    "answer": "sell: the rent is worth only ₹35,000 to him",
     "solutionSteps": [
-      "[1 mark] Price = R/i gives i = 1,400/40,000 = 0.035 per half-year, that is 3.5% × 2 = 7% p.a. compounded half-yearly. Correct option: (C)."
+      "[1 mark] i = 0.04 per half-year; the rent is worth 1,400/0.04 = ₹35,000, less than the ₹40,000 offered, so selling is better. Correct option: (C)."
     ],
-    "finalAnswer": "(C) 7%",
+    "finalAnswer": "(C) sell: the rent is worth only ₹35,000 to him",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4122,18 +4122,18 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A temple trust pays ₹45,000 at the end of every year for ever to run a free kitchen. Its fund earned 7.5% p.a., but the rate has fallen to 6% p.a. The extra money the trust must add to its fund is",
+    "questionText": "A temple trust's fund of ₹6,00,000 pays ₹45,000 at the end of every year for ever to run a free kitchen, as it earns 7.5% p.a. The rate falls to 6% p.a. and the trust cannot add money. To keep the fund intact, the yearly kitchen budget must be cut by",
     "options": [
-      "₹7,50,000",
+      "₹36,000",
+      "₹9,000",
       "₹1,50,000",
-      "₹30,00,000",
-      "₹6,00,000"
+      "₹6,750"
     ],
-    "answer": "₹1,50,000",
+    "answer": "₹9,000",
     "solutionSteps": [
-      "[1 mark] Fund needed at 7.5% = ₹45,000/0.075 = ₹6,00,000; at 6% = ₹45,000/0.06 = ₹7,50,000. Extra = ₹1,50,000. Correct option: (B)."
+      "[1 mark] New yearly payment = 6,00,000 × 0.06 = ₹36,000; cut = 45,000 − 36,000 = ₹9,000. Correct option: (B)."
     ],
-    "finalAnswer": "(B) ₹1,50,000",
+    "finalAnswer": "(B) ₹9,000",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4212,18 +4212,18 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A housing society wants to pay ₹8,000 every year for ever for planting trees, the first payment being made today. If money earns 5% p.a., the fund needed today is",
+    "questionText": "A housing society has ₹1,50,000 to fund tree planting every year for ever, with the first payment today. If money earns 5% p.a., the largest yearly amount it can spend is",
     "options": [
-      "₹1,60,000",
-      "₹1,68,000",
-      "₹1,52,000",
-      "₹1,76,000"
+      "₹7,500",
+      "₹7,142.86",
+      "₹8,000",
+      "₹7,875"
     ],
-    "answer": "₹1,68,000",
+    "answer": "₹7,142.86",
     "solutionSteps": [
-      "[1 mark] The first award is paid now, so PV = R + R/i = ₹8,000 + ₹8,000/0.05 = ₹8,000 + ₹1,60,000 = ₹1,68,000. Correct option: (B)."
+      "[1 mark] First payment today: 1,50,000 = P + P/0.05 = P × 1.05/0.05, so P = 1,50,000 × 0.05/1.05 = ₹7,142.86. Correct option: (B)."
     ],
-    "finalAnswer": "(B) ₹1,68,000",
+    "finalAnswer": "(B) ₹7,142.86",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4301,19 +4301,19 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "marks": 1,
     "format": "MCQ",
     "difficulty": "Medium",
-    "bloomSkill": "Applying",
-    "questionText": "A family wants ₹2,50,000 in 6 years for their daughter's wedding jewellery. They will deposit an equal sum at the end of every half-year in a fund earning 6% p.a. compounded half-yearly. [Use (1.03)¹² = 1.4258] The least half-yearly deposit (to the nearest rupee above) that will be enough is",
+    "bloomSkill": "Evaluating",
+    "questionText": "A family can save ₹15,000 at the end of every half-year for 6 years in a fund earning 6% p.a. compounded half-yearly. It needs ₹2,50,000 then for wedding jewellery. [Use (1.03)¹² = 1.4258] The fund will",
     "options": [
-      "₹20,834",
-      "₹5,261",
-      "₹14,612",
-      "₹17,614"
+      "exceed the need by ₹37,100",
+      "fall short by ₹70,000",
+      "exactly meet the need",
+      "fall short by ₹37,100"
     ],
-    "answer": "₹17,614",
+    "answer": "fall short by ₹37,100",
     "solutionSteps": [
-      "[1 mark] R = Ai/((1 + i)ⁿ − 1) = ₹2,50,000 × 0.03/0.4258 = ₹17,613.90, so ₹17,614 is the least whole-rupee deposit that reaches ₹2,50,000. Correct option: (D)."
+      "[1 mark] Fund = 15,000 × 0.4258/0.03 = ₹2,12,900, short of ₹2,50,000 by ₹37,100. Correct option: (D)."
     ],
-    "finalAnswer": "(D) ₹17,614",
+    "finalAnswer": "(D) fall short by ₹37,100",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4392,18 +4392,18 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A school canteen deposits ₹5,000 at the end of every half-year for 8 years in a fund earning 8% p.a. compounded half-yearly, to replace its kitchen equipment. [Use (1.04)¹⁶ = 1.8730] How much of the final amount is interest earned by the fund?",
+    "questionText": "A school canteen deposits ₹5,000 at the end of every half-year for 8 years in a fund earning 8% p.a. compounded half-yearly. [Use (1.04)¹⁶ = 1.8730] About what percentage of the final fund comes from interest rather than from deposits?",
     "options": [
-      "₹1,09,125",
-      "₹29,125",
-      "₹80,000",
-      "₹25,600"
+      "about 73%",
+      "about 27%",
+      "about 8%",
+      "about 50%"
     ],
-    "answer": "₹29,125",
+    "answer": "about 27%",
     "solutionSteps": [
-      "[1 mark] Amount = R((1 + i)ⁿ − 1)/i = ₹5,000 × 0.8730/0.04 = ₹1,09,125; deposits = 16 × ₹5,000 = ₹80,000; interest = ₹29,125. Correct option: (B)."
+      "[1 mark] Fund = 5,000 × 0.8730/0.04 = ₹1,09,125; deposits = 16 × 5,000 = ₹80,000; interest = ₹29,125, which is 26.7% of the fund. Correct option: (B)."
     ],
-    "finalAnswer": "(B) ₹29,125",
+    "finalAnswer": "(B) about 27%",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4597,13 +4597,13 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A panchayat has ₹15,00,000 to set up a fund that pays ₹96,000 at the end of every year, for ever, for the upkeep of the village pond. Money earns 6.5% p.a. Can the fund do this? Find the shortfall or the surplus.",
-    "answer": "Yes; surplus ₹23,076.92",
+    "questionText": "A panchayat has ₹15,00,000 to fund ₹96,000 a year, for ever, for the upkeep of the village pond, and money earns 6.5% p.a. The villagers want the first payment made today, before the monsoon. Can the fund still do this? Find the shortfall or surplus.",
+    "answer": "No; it needs ₹15,72,923.08, a shortfall of ₹72,923.08",
     "solutionSteps": [
-      "[1 mark] Fund needed = R/i = ₹96,000/0.065 = ₹14,76,923.08.",
-      "[1 mark] Available ₹15,00,000: the fund is more than enough, with a surplus of ₹15,00,000 − ₹14,76,923.08 = ₹23,076.92."
+      "[1 mark] First payment today: fund needed = R + R/i = 96,000 + 96,000/0.065 = 96,000 + 14,76,923.08 = ₹15,72,923.08.",
+      "[1 mark] ₹15,72,923.08 > ₹15,00,000, so the fund falls short by ₹72,923.08."
     ],
-    "finalAnswer": "Yes; surplus ₹23,076.92",
+    "finalAnswer": "No; it needs ₹15,72,923.08, a shortfall of ₹72,923.08",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4647,13 +4647,13 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A library trust has ₹20,00,000 and wants to spend ₹1,40,000 on new books at the end of every year, for ever. At 7.5% p.a., is the fund enough? Find the shortfall or the surplus.",
-    "answer": "Yes; surplus ₹1,33,333.33",
+    "questionText": "A library trust has ₹20,00,000 and spends ₹1,40,000 on new books at the end of every year, for ever, when money earns 7.5% p.a. If the rate falls to 6.5% p.a., is the fund still enough? Find the shortfall or surplus, and the yearly budget the fund can then keep up.",
+    "answer": "No; shortfall ₹1,53,846.15; it can keep up ₹1,30,000 a year",
     "solutionSteps": [
-      "[1 mark] Fund needed = R/i = ₹1,40,000/0.075 = ₹18,66,666.67.",
-      "[1 mark] Available ₹20,00,000: the fund is more than enough, with a surplus of ₹20,00,000 − ₹18,66,666.67 = ₹1,33,333.33."
+      "[1 mark] Fund needed at 6.5% = 1,40,000/0.065 = ₹21,53,846.15, so the shortfall is ₹1,53,846.15.",
+      "[1 mark] Without new money the fund supports 20,00,000 × 0.065 = ₹1,30,000 a year."
     ],
-    "finalAnswer": "Yes; surplus ₹1,33,333.33",
+    "finalAnswer": "No; shortfall ₹1,53,846.15; it can keep up ₹1,30,000 a year",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4697,13 +4697,13 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A franchise owner can sell her brand rights for ₹2,50,000 now or keep receiving a fee of ₹20,000 at the end of every year for ever. (i) At what rate of interest p.a. are the two equal? (ii) If money is worth 9% p.a., which should she choose?",
-    "answer": "(i) 8% p.a. (ii) the lump sum: the yearly payment is worth ₹2,22,222.22 against ₹2,50,000 now",
+    "questionText": "A franchise owner receives a brand fee of ₹20,000 at the end of every year, for ever. A buyer offers her ₹2,40,000 for the rights. (i) If money is worth 9% p.a., what is the least price she should accept? (ii) Should she accept the offer?",
+    "answer": "(i) ₹2,22,222.22 (ii) yes, the offer is higher",
     "solutionSteps": [
-      "[1 mark] (i) Equal when R/i = ₹2,50,000: i = 20,000/2,50,000 = 0.08, that is 8% p.a.",
-      "[1 mark] (ii) At 9% the yearly payment is worth ₹20,000/0.09 = ₹2,22,222.22 today, less than ₹2,50,000, so the lump sum is better."
+      "[1 mark] (i) The fee is worth 20,000/0.09 = ₹2,22,222.22; she should not accept less.",
+      "[1 mark] (ii) ₹2,40,000 > ₹2,22,222.22, so she should accept."
     ],
-    "finalAnswer": "(i) 8% p.a. (ii) the lump sum: the yearly payment is worth ₹2,22,222.22 against ₹2,50,000 now",
+    "finalAnswer": "(i) ₹2,22,222.22 (ii) yes, the offer is higher",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4772,13 +4772,13 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A farmer leases a field to a solar company for ₹5,500 at the end of every quarter, for ever. A buyer offers him ₹2,40,000 for the field. If the farmer can earn 10% p.a. compounded quarterly elsewhere, should he sell? Justify.",
-    "answer": "Yes; the rent is worth ₹2,20,000 to him, less than the offer ₹2,40,000",
+    "questionText": "A farmer leases a field to a solar company for ₹5,500 at the end of every quarter, for ever. He can earn 10% p.a. compounded quarterly elsewhere. (i) What is the least price at which he should sell the field? (ii) A buyer offers ₹2,10,000. Should he sell?",
+    "answer": "(i) ₹2,20,000 (ii) no, the offer is below what the rent is worth to him",
     "solutionSteps": [
-      "[1 mark] i = 0.025 per quarter; value of the rent = R/i = ₹5,500/0.025 = ₹2,20,000.",
-      "[1 mark] Yes; the rent is worth ₹2,20,000 to him, less than the offer ₹2,40,000."
+      "[1 mark] (i) i = 0.025 per quarter; the rent is worth 5,500/0.025 = ₹2,20,000, the least acceptable price.",
+      "[1 mark] (ii) ₹2,10,000 < ₹2,20,000, so he should not sell at that price."
     ],
-    "finalAnswer": "Yes; the rent is worth ₹2,20,000 to him, less than the offer ₹2,40,000",
+    "finalAnswer": "(i) ₹2,20,000 (ii) no, the offer is below what the rent is worth to him",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4847,13 +4847,13 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A perpetual bond pays ₹700 at the end of every quarter and is quoted at ₹42,000. An investor needs 7% p.a. compounded quarterly. Find its value to him and say whether he should buy it at ₹42,000.",
-    "answer": "₹40,000; not a good buy",
+    "questionText": "A perpetual bond pays ₹700 at the end of every quarter and is quoted at ₹42,000. An investor needs a return of at least 7% p.a. compounded quarterly. Find the return the bond gives at the market price, and say whether he should buy it.",
+    "answer": "6.67% p.a. compounded quarterly; no",
     "solutionSteps": [
-      "[1 mark] Value = R/i = ₹700/0.0175 = ₹40,000.",
-      "[1 mark] The market price is ₹42,000, above its value to the investor, so it is not a good buy."
+      "[1 mark] i = 700/42,000 = 1/60 per quarter, so the nominal rate = 4 × 100/60 = 6.67% p.a. compounded quarterly.",
+      "[1 mark] 6.67% < 7%, so the bond does not give the return he needs: he should not buy it."
     ],
-    "finalAnswer": "₹40,000; not a good buy",
+    "finalAnswer": "6.67% p.a. compounded quarterly; no",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4922,13 +4922,13 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A boutique owner needs ₹5,00,000 in 3 years to renovate her shop. She can set aside ₹12,000 at the end of every month in a fund earning 12% p.a. compounded monthly. [Use (1.01)³⁶ = 1.4308] Find the monthly deposit she needs, and say whether ₹12,000 a month is enough.",
-    "answer": "₹11,606.31 per month; yes, ₹12,000 is enough",
+    "questionText": "A boutique owner needs ₹5,00,000 in 3 years to renovate her shop. She sets aside ₹12,000 at the end of every month in a fund earning 12% p.a. compounded monthly. [Use (1.01)³⁶ = 1.4308] How much will the fund hold after 3 years? Will it be enough?",
+    "answer": "₹5,16,960; yes, with ₹16,960 to spare",
     "solutionSteps": [
-      "[1 mark] i = 0.01, n = 36: R = Ai/((1 + i)ⁿ − 1) = 5,00,000 × 0.01/0.4308 = ₹11,606.31 per month.",
-      "[1 mark] ₹12,000 ≥ ₹11,606.31, so the plan works."
+      "[1 mark] Fund = 12,000 × 0.4308/0.01 = ₹5,16,960.",
+      "[1 mark] ₹5,16,960 ≥ ₹5,00,000, so it is enough, with ₹16,960 to spare."
     ],
-    "finalAnswer": "₹11,606.31 per month; yes, ₹12,000 is enough",
+    "finalAnswer": "₹5,16,960; yes, with ₹16,960 to spare",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4996,14 +4996,14 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "marks": 2,
     "format": "VSA",
     "difficulty": "Medium",
-    "bloomSkill": "Evaluating",
-    "questionText": "A gym owner deposits ₹15,000 at the end of every half-year for 5 years in a fund earning 7% p.a. compounded half-yearly. Her treadmills will then cost ₹1,80,000 to replace. [Use (1.035)¹⁰ = 1.4106] Will the fund be enough? Find the surplus or shortfall.",
-    "answer": "No; the fund is ₹1,75,971.43, a shortfall of ₹4,028.57",
+    "bloomSkill": "Applying",
+    "questionText": "A gym owner wants ₹1,80,000 in 5 years to replace her treadmills, saving at the end of every half-year in a fund earning 7% p.a. compounded half-yearly. She now deposits ₹15,000 each half-year. [Use (1.035)¹⁰ = 1.4106] Find the half-yearly deposit she actually needs and how much she must add to each deposit.",
+    "answer": "₹15,343.40; ₹343.40 more each half-year",
     "solutionSteps": [
-      "[1 mark] Amount = R((1 + i)ⁿ − 1)/i = 15,000 × 0.4106/0.035 = ₹1,75,971.43.",
-      "[1 mark] ₹1,80,000 − ₹1,75,971.43 = ₹4,028.57: the fund falls short by ₹4,028.57."
+      "[1 mark] R = 1,80,000 × 0.035/0.4106 = ₹15,343.40.",
+      "[1 mark] She must add 15,343.40 − 15,000 = ₹343.40 to each deposit."
     ],
-    "finalAnswer": "No; the fund is ₹1,75,971.43, a shortfall of ₹4,028.57",
+    "finalAnswer": "₹15,343.40; ₹343.40 more each half-year",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5071,14 +5071,14 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "marks": 2,
     "format": "VSA",
     "difficulty": "Medium",
-    "bloomSkill": "Applying",
-    "questionText": "A market association of 30 shops plans to rebuild its roof in 5 years at a cost of ₹7,50,000. It sets up a sinking fund with equal deposits at the end of every quarter at 8% p.a. compounded quarterly, shared equally by the shops. [Use (1.02)²⁰ = 1.4859] Find each shop's quarterly share.",
-    "answer": "₹1,029.02 per quarter",
+    "bloomSkill": "Evaluating",
+    "questionText": "A market association of 30 shops must rebuild its roof in 5 years at a cost of ₹7,50,000, through a sinking fund with equal deposits at the end of every quarter at 8% p.a. compounded quarterly, shared equally. Each shopkeeper offers ₹1,000 a quarter. [Use (1.02)²⁰ = 1.4859] Is that enough? Find the shortfall per shop, if any.",
+    "answer": "No; each share must be ₹1,029.02, so each shop is short by ₹29.02 a quarter",
     "solutionSteps": [
-      "[1 mark] Society's deposit R = Ai/((1 + i)ⁿ − 1) = 7,50,000 × 0.02/0.4859 = ₹30,870.55 per quarter.",
-      "[1 mark] Share = ₹30,870.55 ÷ 30 = ₹1,029.02 per quarter."
+      "[1 mark] Association's deposit = 7,50,000 × 0.02/0.4859 = ₹30,870.55; share = 30,870.55 ÷ 30 = ₹1,029.02.",
+      "[1 mark] ₹1,000 < ₹1,029.02, so each shop must pay ₹29.02 more a quarter."
     ],
-    "finalAnswer": "₹1,029.02 per quarter",
+    "finalAnswer": "No; each share must be ₹1,029.02, so each shop is short by ₹29.02 a quarter",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5173,14 +5173,14 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "Parents of a 13-year-old want a fund that will pay ₹25,000 at the end of every year for ever to a charity of the child's choice, the first payment at the end of the 5th year from now, when the child turns 18. Money earns 10% p.a. [Use (1.1)⁻⁴ = 0.6830] They have ₹1,75,000. Is it enough? Find the surplus or shortfall.",
-    "answer": "Yes; it needs ₹1,70,750 today, a surplus of ₹4,250",
+    "questionText": "Parents of a 13-year-old put ₹1,75,000 aside today at 10% p.a. They want it to pay a charity of the child's choice a fixed sum at the end of every year for ever, the first payment at the end of the 5th year from now. [Use (1.1)⁴ = 1.4641] (i) What will the money be worth at the end of the 4th year? (ii) What is the largest yearly payment it can then support? (iii) Is ₹25,000 a year possible?",
+    "answer": "(i) ₹2,56,217.50 (ii) ₹25,621.75 (iii) yes",
     "solutionSteps": [
-      "[1 mark] At the end of year 4 the payments form an ordinary perpetuity worth R/i = ₹25,000/0.1 = ₹2,50,000.",
-      "[1 mark] Value today = 2,50,000 × (1.1)⁻⁴ = 2,50,000 × 0.6830 = ₹1,70,750.",
-      "[1 mark] ₹1,75,000 − ₹1,70,750 = ₹4,250: enough, with a surplus of ₹4,250."
+      "[1 mark] (i) 1,75,000 × 1.4641 = ₹2,56,217.50.",
+      "[1 mark] (ii) From then it is an ordinary perpetuity: R = 0.1 × 2,56,217.50 = ₹25,621.75.",
+      "[1 mark] (iii) ₹25,621.75 ≥ ₹25,000, so a ₹25,000 yearly gift is possible."
     ],
-    "finalAnswer": "Yes; it needs ₹1,70,750 today, a surplus of ₹4,250",
+    "finalAnswer": "(i) ₹2,56,217.50 (ii) ₹25,621.75 (iii) yes",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5225,14 +5225,14 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A writer wants to fund a ₹48,000 literary prize every year for ever, the first prize being given at the end of the 6th year from now, after a book series she is writing is complete. Money is worth 9% p.a. [Use (1.09)⁻⁵ = 0.6499] She can put aside ₹3,30,000 now. Is it enough? Find the surplus or shortfall.",
-    "answer": "No; it needs ₹3,46,613.33 today, a shortfall of ₹16,613.33",
+    "questionText": "A writer puts ₹3,30,000 aside today at 9% p.a. to fund a literary prize every year for ever, the first prize at the end of the 6th year from now. [Use (1.09)⁵ = 1.5386] (i) What will the money be worth at the end of the 5th year? (ii) What is the largest yearly prize it can then fund? (iii) Can she promise ₹48,000 a year?",
+    "answer": "(i) ₹5,07,738 (ii) ₹45,696.42 (iii) no",
     "solutionSteps": [
-      "[1 mark] At the end of year 5 the payments form an ordinary perpetuity worth R/i = ₹48,000/0.09 = ₹5,33,333.33.",
-      "[1 mark] Value today = 5,33,333.33 × (1.09)⁻⁵ = 5,33,333.33 × 0.6499 = ₹3,46,613.33.",
-      "[1 mark] ₹3,46,613.33 − ₹3,30,000 = ₹16,613.33: not enough; the shortfall is ₹16,613.33."
+      "[1 mark] (i) 3,30,000 × 1.5386 = ₹5,07,738.",
+      "[1 mark] (ii) R = 0.09 × 5,07,738 = ₹45,696.42.",
+      "[1 mark] (iii) ₹45,696.42 < ₹48,000, so she cannot promise ₹48,000; she can promise at most ₹45,696.42."
     ],
-    "finalAnswer": "No; it needs ₹3,46,613.33 today, a shortfall of ₹16,613.33",
+    "finalAnswer": "(i) ₹5,07,738 (ii) ₹45,696.42 (iii) no",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5276,15 +5276,15 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "marks": 3,
     "format": "Short",
     "difficulty": "Medium",
-    "bloomSkill": "Applying",
-    "questionText": "A tour operator's bus costs ₹15,00,000 now and its price rises 4% a year. In 5 years the bus will be sold for ₹2,00,000 and a new one bought. Equal deposits are made at the end of every year in a fund earning 7% p.a. [Use (1.04)⁵ = 1.2167, (1.07)⁵ = 1.4026] Find the yearly deposit.",
-    "answer": "₹2,82,547.19 per year",
+    "bloomSkill": "Evaluating",
+    "questionText": "A tour operator's bus costs ₹15,00,000 now and its price rises 4% a year. In 5 years the bus will be sold for ₹2,00,000 and a new one bought. The operator can put ₹2,50,000 at the end of every year into a fund earning 7% p.a. [Use (1.04)⁵ = 1.2167, (1.07)⁵ = 1.4026] Will the fund cover the replacement? Find the surplus or shortfall.",
+    "answer": "No; the fund holds ₹14,37,857.14 against ₹16,25,050 needed, a shortfall of ₹1,87,192.86",
     "solutionSteps": [
-      "[1 mark] Cost after 5 years = 15,00,000 × 1.2167 = ₹18,25,050; money needed = 18,25,050 − 2,00,000 = ₹16,25,050.",
-      "[1 mark] i = 0.07, n = 5: R = Ai/((1 + i)ⁿ − 1) = 16,25,050 × 0.07/0.4026.",
-      "[1 mark] R = ₹2,82,547.19 per year."
+      "[1 mark] Money needed = 15,00,000 × 1.2167 − 2,00,000 = ₹16,25,050.",
+      "[1 mark] Fund = 2,50,000 × 0.4026/0.07 = ₹14,37,857.14.",
+      "[1 mark] ₹14,37,857.14 < ₹16,25,050: the fund falls short by ₹1,87,192.86."
     ],
-    "finalAnswer": "₹2,82,547.19 per year",
+    "finalAnswer": "No; the fund holds ₹14,37,857.14 against ₹16,25,050 needed, a shortfall of ₹1,87,192.86",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5328,15 +5328,15 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "marks": 3,
     "format": "Short",
     "difficulty": "Medium",
-    "bloomSkill": "Applying",
-    "questionText": "A school's computer lab costs ₹4,20,000 to set up today, and the cost rises 3% a year. In 8 years the old computers will be sold for ₹30,000 and the lab rebuilt. Equal deposits are made at the end of every year in a fund earning 5% p.a. [Use (1.03)⁸ = 1.2668, (1.05)⁸ = 1.4775] Find the yearly deposit.",
-    "answer": "₹52,571.31 per year",
+    "bloomSkill": "Evaluating",
+    "questionText": "A school's computer lab costs ₹4,20,000 to set up today, and the cost rises 3% a year. In 8 years the old computers will be sold for ₹30,000 and the lab rebuilt. The school can deposit ₹50,000 at the end of every year in a fund earning 5% p.a. [Use (1.03)⁸ = 1.2668, (1.05)⁸ = 1.4775] Is that enough? Find the surplus or shortfall.",
+    "answer": "No; the fund holds ₹4,77,500 against ₹5,02,056, a shortfall of ₹24,556",
     "solutionSteps": [
-      "[1 mark] Cost after 8 years = 4,20,000 × 1.2668 = ₹5,32,056; money needed = 5,32,056 − 30,000 = ₹5,02,056.",
-      "[1 mark] i = 0.05, n = 8: R = Ai/((1 + i)ⁿ − 1) = 5,02,056 × 0.05/0.4775.",
-      "[1 mark] R = ₹52,571.31 per year."
+      "[1 mark] Money needed = 4,20,000 × 1.2668 − 30,000 = ₹5,02,056.",
+      "[1 mark] Fund = 50,000 × 0.4775/0.05 = ₹4,77,500.",
+      "[1 mark] The fund falls short by 5,02,056 − 4,77,500 = ₹24,556."
     ],
-    "finalAnswer": "₹52,571.31 per year",
+    "finalAnswer": "No; the fund holds ₹4,77,500 against ₹5,02,056, a shortfall of ₹24,556",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5380,15 +5380,15 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "marks": 3,
     "format": "Short",
     "difficulty": "Medium",
-    "bloomSkill": "Applying",
-    "questionText": "A cooperative borrows ₹5,00,000 from its members at 10% p.a. interest, paid at the end of every year; the principal is to be returned after 4 years from a sinking fund that earns 8% p.a., with deposits at the end of every year. [Use (1.08)⁴ = 1.3605] Find the cooperative's total yearly payment.",
-    "answer": "₹1,60,957 a year (interest ₹50,000 + deposit ₹1,10,957)",
+    "bloomSkill": "Evaluating",
+    "questionText": "A cooperative borrows ₹5,00,000 from its members at 10% p.a. interest, paid at the end of every year; the principal is to be returned after 4 years from a sinking fund earning 8% p.a., with deposits at the end of every year. Its yearly surplus is ₹1,50,000. [Use (1.08)⁴ = 1.3605] Can it carry the yearly cost? If not, by how much must the surplus rise?",
+    "answer": "No; the yearly cost is ₹1,60,957, so the surplus must rise by ₹10,957",
     "solutionSteps": [
       "[1 mark] Yearly interest = 5,00,000 × 10/100 = ₹50,000.",
-      "[1 mark] Sinking-fund deposit = Ai/((1 + i)ⁿ − 1) = 5,00,000 × 0.08/0.3605 = ₹1,10,957.",
-      "[1 mark] Total yearly outlay = 50,000 + 1,10,957 = ₹1,60,957."
+      "[1 mark] Deposit = 5,00,000 × 0.08/0.3605 = ₹1,10,957; yearly cost = ₹1,60,957.",
+      "[1 mark] ₹1,60,957 > ₹1,50,000, so the surplus must rise by ₹10,957."
     ],
-    "finalAnswer": "₹1,60,957 a year (interest ₹50,000 + deposit ₹1,10,957)",
+    "finalAnswer": "No; the yearly cost is ₹1,60,957, so the surplus must rise by ₹10,957",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5459,14 +5459,14 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Neha planned to save ₹3,00,000 in 7 years for a car by deposits at the end of every year at 8% p.a., but started 2 years late with the same deadline. [Use (1.08)⁷ = 1.7138, (1.08)⁵ = 1.4693] Find (i) the planned deposit, (ii) the deposit she now needs, and (iii) the extra amount she deposits in all.",
-    "answer": "(i) ₹33,622.86 (ii) ₹51,140 (iii) ₹20,339.98",
+    "questionText": "Neha planned to save ₹3,00,000 in 7 years for a car by deposits at the end of every year at 8% p.a. She started 2 years late but kept the planned deposit. [Use (1.08)⁷ = 1.7138, (1.08)⁵ = 1.4693] Find (i) the planned deposit, (ii) what the fund will hold at the deadline, (iii) her shortfall.",
+    "answer": "(i) ₹33,622.86 (ii) ₹1,97,240.10 (iii) ₹1,02,759.90",
     "solutionSteps": [
       "[1 mark] (i) R = 3,00,000 × 0.08/0.7138 = ₹33,622.86.",
-      "[1 mark] (ii) With 5 deposits: R = 3,00,000 × 0.08/0.4693 = ₹51,140.",
-      "[1 mark] (iii) Total deposits: 5 × 51,140 = ₹2,55,700 against 7 × 33,622.86 = ₹2,35,360.02; extra = ₹20,339.98 (less time for interest to work)."
+      "[1 mark] (ii) Only 5 deposits: fund = 33,622.86 × 0.4693/0.08 = ₹1,97,240.10.",
+      "[1 mark] (iii) Shortfall = 3,00,000 − 1,97,240.10 = ₹1,02,759.90."
     ],
-    "finalAnswer": "(i) ₹33,622.86 (ii) ₹51,140 (iii) ₹20,339.98",
+    "finalAnswer": "(i) ₹33,622.86 (ii) ₹1,97,240.10 (iii) ₹1,02,759.90",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5614,15 +5614,15 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "marks": 3,
     "format": "Short",
     "difficulty": "Medium",
-    "bloomSkill": "Analysing",
-    "questionText": "A school has ₹12,90,000 for an annual teaching award, to be paid for ever, and money earns 7.5% p.a. (i) Find the largest yearly award if the first is paid after one year. (ii) Find it if the first award is paid today. (iii) Why is the second award smaller?",
-    "answer": "(i) ₹96,750 (ii) ₹90,000 (iii) paying today uses one award at once, so the rest must fund the later ones",
+    "bloomSkill": "Evaluating",
+    "questionText": "A school has ₹12,90,000 for a teaching award to be paid every year for ever, and money earns 7.5% p.a. It wants the award to be ₹1,00,000, with the first award given today at its annual day. (i) Find the fund needed. (ii) How much must the school add? (iii) If it adds nothing, what is the largest award, first given today?",
+    "answer": "(i) ₹14,33,333.33 (ii) ₹1,43,333.33 (iii) ₹90,000",
     "solutionSteps": [
-      "[1 mark] (i) C = R/i gives R = Ci = 12,90,000 × 0.075 = ₹96,750.",
-      "[1 mark] (ii) First award today: C = R + R/i = R(1 + i)/i, so R = Ci/(1 + i) = 96,750/1.075 = ₹90,000.",
-      "[1 mark] (iii) With the first award paid at once, the fund must cover one extra payment immediately, so each award is smaller."
+      "[1 mark] (i) Fund = R + R/i = 1,00,000 + 1,00,000/0.075 = ₹14,33,333.33.",
+      "[1 mark] (ii) To add = 14,33,333.33 − 12,90,000 = ₹1,43,333.33.",
+      "[1 mark] (iii) R = Ci/(1 + i) = 12,90,000 × 0.075/1.075 = ₹90,000."
     ],
-    "finalAnswer": "(i) ₹96,750 (ii) ₹90,000 (iii) paying today uses one award at once, so the rest must fund the later ones",
+    "finalAnswer": "(i) ₹14,33,333.33 (ii) ₹1,43,333.33 (iii) ₹90,000",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5693,14 +5693,14 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A city club's fund of ₹16,00,000 pays a ₹1,12,000 sports grant at the end of every year for ever at 7% p.a. The bank cuts its rate to 5.6% p.a. (i) What grant can now be paid for ever without new money? (ii) How much new money keeps the grant at ₹1,12,000? (iii) State which option keeps the grant unchanged.",
-    "answer": "(i) ₹89,600 (ii) ₹4,00,000 (iii) adding ₹4,00,000 keeps the payment at ₹1,12,000",
+    "questionText": "A city club's fund of ₹16,00,000 pays a ₹1,12,000 sports grant at the end of every year for ever at 7% p.a. The rate falls to 5.6% p.a. (i) Without new money, by what percentage must the grant fall? (ii) The club settles on a ₹1,00,000 grant. How much new money does that need? (iii) Which costs the members less: keeping ₹1,12,000 or settling on ₹1,00,000, and by how much?",
+    "answer": "(i) 20% (ii) ₹1,85,714.29 (iii) settling on ₹1,00,000, by ₹2,14,285.71",
     "solutionSteps": [
-      "[1 mark] (i) New payment = Ci = 16,00,000 × 0.056 = ₹89,600.",
-      "[1 mark] (ii) Fund needed = 1,12,000/0.056 = ₹20,00,000; to add = 20,00,000 − 16,00,000 = ₹4,00,000.",
-      "[1 mark] (iii) Only adding ₹4,00,000 keeps the promised ₹1,12,000; otherwise the payment drops to ₹89,600."
+      "[1 mark] (i) New grant = 16,00,000 × 0.056 = ₹89,600, a fall of 22,400/1,12,000 = 20%.",
+      "[1 mark] (ii) Fund for ₹1,00,000 = 1,00,000/0.056 = ₹17,85,714.29; new money = ₹1,85,714.29.",
+      "[1 mark] (iii) Keeping ₹1,12,000 needs 1,12,000/0.056 − 16,00,000 = ₹4,00,000; settling needs ₹1,85,714.29, so it costs ₹2,14,285.71 less."
     ],
-    "finalAnswer": "(i) ₹89,600 (ii) ₹4,00,000 (iii) adding ₹4,00,000 keeps the payment at ₹1,12,000",
+    "finalAnswer": "(i) 20% (ii) ₹1,85,714.29 (iii) settling on ₹1,00,000, by ₹2,14,285.71",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5771,14 +5771,14 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A home baker can deposit ₹30,000 at the end of every year in a fund earning 6% p.a. towards a ₹3,00,000 commercial oven. [Use (1.06)⁷ = 1.5036, (1.06)⁸ = 1.5938, (1.06)⁹ = 1.6895] (i) After how many whole years will the fund first cover the cost? (ii) What will the fund then hold?",
-    "answer": "(i) 9 years (ii) ₹3,44,750",
+    "questionText": "A home baker deposits ₹30,000 at the end of every year in a fund earning 6% p.a. towards a ₹3,00,000 commercial oven, but she wants to buy it after 7 years. [Use (1.06)⁷ = 1.5036] (i) What yearly deposit does she need for a 7-year plan? (ii) How much more is that than ₹30,000? (iii) If she keeps ₹30,000, how much will the fund hold after 7 years?",
+    "answer": "(i) ₹35,742.65 (ii) ₹5,742.65 (iii) ₹2,51,800",
     "solutionSteps": [
-      "[1 mark] Need 30,000 × ((1 + i)ⁿ − 1)/0.06 ≥ 3,00,000, that is (1 + i)ⁿ ≥ 1 + 0.06 × 3,00,000/30,000 = 1.6.",
-      "[1 mark] (i) From the given values, n = 9 is the least with (1.06)⁹ = 1.6895 ≥ 1.6: 9 years.",
-      "[1 mark] (ii) Fund = 30,000 × 0.6895/0.06 = ₹3,44,750."
+      "[1 mark] (i) R = 3,00,000 × 0.06/0.5036 = ₹35,742.65.",
+      "[1 mark] (ii) Increase = 35,742.65 − 30,000 = ₹5,742.65.",
+      "[1 mark] (iii) Fund = 30,000 × 0.5036/0.06 = ₹2,51,800, short of the oven's price."
     ],
-    "finalAnswer": "(i) 9 years (ii) ₹3,44,750",
+    "finalAnswer": "(i) ₹35,742.65 (ii) ₹5,742.65 (iii) ₹2,51,800",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5851,16 +5851,16 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A cold-storage company's refrigeration plant costs ₹35,00,000 today; its price rises 5% a year. After 8 years the plant will be sold for ₹4,00,000 and replaced. Equal deposits are made at the end of every year into a fund earning 7% p.a. [Use (1.05)⁸ = 1.4775, (1.07)⁸ = 1.7182] (i) Find the yearly deposit. (ii) Find the interest earned by the fund. (iii) The company's yearly surplus available for this is ₹4,50,000. Can it run the plan?",
-    "answer": "(i) ₹4,65,034.11 per year (ii) ₹10,50,977.12 (iii) no, ₹4,50,000 falls short by ₹15,034.11 per year",
+    "questionText": "A cold-storage company's refrigeration plant costs ₹35,00,000 today; its price rises 5% a year. After 8 years the plant will be sold for ₹4,00,000 and replaced. The company can put only ₹4,50,000 at the end of every year into a fund earning 7% p.a. [Use (1.05)⁸ = 1.4775, (1.07)⁸ = 1.7182] (i) Find the money needed after 8 years. (ii) Find what the fund will hold. (iii) Find the gap, and the extra yearly deposit that would close it.",
+    "answer": "(i) ₹47,71,250 (ii) ₹46,17,000 (iii) gap ₹1,54,250; about ₹15,034.11 more each year",
     "solutionSteps": [
       "[1 mark] Cost after 8 years = 35,00,000 × 1.4775 = ₹51,71,250.",
-      "[1 mark] Money needed = 51,71,250 − 4,00,000 = ₹47,71,250.",
-      "[1 mark] (i) i = 0.07, n = 8: R = 47,71,250 × 0.07/0.7182 = ₹4,65,034.11 per year.",
-      "[1 mark] (ii) Deposits = 8 × 4,65,034.11 = ₹37,20,272.88; interest = 47,71,250 − 37,20,272.88 = ₹10,50,977.12.",
-      "[1 mark] (iii) ₹4,50,000 < ₹4,65,034.11, so the plan is not affordable as it stands; the gap is ₹15,034.11 per year."
+      "[1 mark] (i) Money needed = 51,71,250 − 4,00,000 = ₹47,71,250.",
+      "[1 mark] (ii) Fund = 4,50,000 × 0.7182/0.07 = ₹46,17,000.",
+      "[1 mark] (iii) Gap = 47,71,250 − 46,17,000 = ₹1,54,250.",
+      "[1 mark] Extra yearly deposit = 1,54,250 × 0.07/0.7182 = ₹15,034.11."
     ],
-    "finalAnswer": "(i) ₹4,65,034.11 per year (ii) ₹10,50,977.12 (iii) no, ₹4,50,000 falls short by ₹15,034.11 per year",
+    "finalAnswer": "(i) ₹47,71,250 (ii) ₹46,17,000 (iii) gap ₹1,54,250; about ₹15,034.11 more each year",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5907,16 +5907,16 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A school's fleet of vans costs ₹22,00,000 today, and van prices rise 3% a year. After 10 years the vans will be sold for ₹3,00,000 and replaced. The school deposits an equal amount at the end of every half-year in a fund earning 7% p.a. compounded half-yearly. [Use (1.03)¹⁰ = 1.3439, (1.035)²⁰ = 1.9898] (i) Find the half-yearly deposit. (ii) Find the interest the fund earns. (iii) The school's budget allows ₹85,000 every half-year for this. Is that enough?",
-    "answer": "(i) ₹93,938.47 per half-year (ii) ₹7,77,810.60 (iii) no, ₹85,000 falls short by ₹8,938.47 per half-year",
+    "questionText": "A school's fleet of vans costs ₹22,00,000 today, and van prices rise 3% a year. After 10 years the vans will be sold for ₹3,00,000 and replaced. The school can deposit ₹85,000 at the end of every half-year in a fund earning 7% p.a. compounded half-yearly. [Use (1.03)¹⁰ = 1.3439, (1.035)²⁰ = 1.9898] (i) Find the money needed after 10 years. (ii) Find what the fund will hold. (iii) What share of the money needed will the fund provide, and how much must the school raise at the end?",
+    "answer": "(i) ₹26,56,580 (ii) ₹24,03,800 (iii) about 90.5%; ₹2,52,780",
     "solutionSteps": [
       "[1 mark] Cost after 10 years = 22,00,000 × 1.3439 = ₹29,56,580.",
-      "[1 mark] Money needed = 29,56,580 − 3,00,000 = ₹26,56,580.",
-      "[1 mark] (i) i = 0.035, n = 20: R = 26,56,580 × 0.035/0.9898 = ₹93,938.47 per half-year.",
-      "[1 mark] (ii) Deposits = 20 × 93,938.47 = ₹18,78,769.40; interest = 26,56,580 − 18,78,769.40 = ₹7,77,810.60.",
-      "[1 mark] (iii) ₹85,000 < ₹93,938.47, so the plan is not affordable as it stands; the gap is ₹8,938.47 per half-year."
+      "[1 mark] (i) Money needed = 29,56,580 − 3,00,000 = ₹26,56,580.",
+      "[1 mark] (ii) Fund = 85,000 × 0.9898/0.035 = ₹24,03,800.",
+      "[1 mark] (iii) Share = 24,03,800/26,56,580 ≈ 90.5%.",
+      "[1 mark] To raise at the end = 26,56,580 − 24,03,800 = ₹2,52,780."
     ],
-    "finalAnswer": "(i) ₹93,938.47 per half-year (ii) ₹7,77,810.60 (iii) no, ₹85,000 falls short by ₹8,938.47 per half-year",
+    "finalAnswer": "(i) ₹26,56,580 (ii) ₹24,03,800 (iii) about 90.5%; ₹2,52,780",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5963,16 +5963,16 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "A school started a sinking fund to collect ₹6,00,000 in 6 years for a new science lab, with deposits at the end of every year at 7% p.a. After the 3rd deposit the rate fell to 5% p.a. [Use (1.07)⁶ = 1.5007, (1.07)³ = 1.2250, (1.05)³ = 1.1576] (i) Find the original yearly deposit. (ii) Find the value of the fund just after the 3rd deposit. (iii) Find the yearly deposit needed for the last 3 years to reach the target.",
-    "answer": "(i) ₹83,882.56 (ii) ₹2,69,622.51 (iii) ₹91,334.07",
+    "questionText": "A school started a sinking fund to collect ₹6,00,000 in 6 years for a new science lab, with deposits at the end of every year at 7% p.a. After the 3rd deposit the rate fell to 5% p.a., but the school kept the same deposit. [Use (1.07)⁶ = 1.5007, (1.07)³ = 1.2250, (1.05)³ = 1.1576] (i) Find the yearly deposit. (ii) Find the fund's value just after the 3rd deposit. (iii) Find what the fund will hold after 6 years. (iv) How much will the school be short?",
+    "answer": "(i) ₹83,882.56 (ii) ₹2,69,622.51 (iii) ₹5,76,512.85 (iv) ₹23,487.15",
     "solutionSteps": [
       "[1 mark] (i) R = 6,00,000 × 0.07/0.5007 = ₹83,882.56.",
       "[1 mark] (ii) After 3 deposits: 83,882.56 × 0.2250/0.07 = ₹2,69,622.51.",
-      "[1 mark] This grows over the last 3 years at the new rate to 2,69,622.51 × 1.1576 = ₹3,12,115.02.",
-      "[1 mark] The new deposits must make up 6,00,000 − 3,12,115.02 = ₹2,87,884.98.",
-      "[1 mark] (iii) R′ = 2,87,884.98 × 0.05/0.1576 = ₹91,334.07 (higher than before, as the fund now earns less)."
+      "[1 mark] This grows at 5% for 3 years to 2,69,622.51 × 1.1576 = ₹3,12,115.02; the last 3 deposits grow to 83,882.56 × 0.1576/0.05 = ₹2,64,397.83.",
+      "[1 mark] (iii) Fund = 3,12,115.02 + 2,64,397.83 = ₹5,76,512.85.",
+      "[1 mark] (iv) Shortfall = 6,00,000 − 5,76,512.85 = ₹23,487.15."
     ],
-    "finalAnswer": "(i) ₹83,882.56 (ii) ₹2,69,622.51 (iii) ₹91,334.07",
+    "finalAnswer": "(i) ₹83,882.56 (ii) ₹2,69,622.51 (iii) ₹5,76,512.85 (iv) ₹23,487.15",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6047,16 +6047,16 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "The right to run a toll plaza for 10 years is expected to earn ₹5,00,000 net at the end of every year. A company wants 16% a year on its investment and will recover its price through a sinking fund earning 6% p.a. [Use (1.06)¹⁰ = 1.7908] (i) Find the most it should bid for the right. (ii) A rival bids ₹25,00,000. Should the company outbid him?",
-    "answer": "(i) ₹21,19,788.99 (ii) no: the price worth paying is ₹21,19,788.99, below ₹25,00,000",
+    "questionText": "The right to run a toll plaza for 10 years is expected to earn ₹5,00,000 net at the end of every year. A company pays ₹25,00,000 for it and recovers that price through a sinking fund earning 6% p.a. [Use (1.06)¹⁰ = 1.7908] (i) Find the yearly sinking-fund deposit. (ii) Find what is left each year after the deposit. (iii) Find the yearly rate of return the company earns on its ₹25,00,000. (iv) The company wanted 16%. Was the price too high?",
+    "answer": "(i) ₹1,89,682.50 (ii) ₹3,10,317.50 (iii) 12.41% (iv) yes",
     "solutionSteps": [
-      "[1 mark] Let P be the price. Each year's return must give 16% on P and a sinking-fund deposit that builds P in 10 years: 5,00,000 = 0.16P + Pi/((1 + i)ⁿ − 1).",
-      "[1 mark] With i = 0.06, n = 10: i/((1 + i)ⁿ − 1) = 0.06/0.7908 = 0.075873.",
-      "[1 mark] 5,00,000 = P(0.16 + 0.075873) = 0.235873P.",
-      "[1 mark] (i) P = 5,00,000/0.235873 = ₹21,19,788.99.",
-      "[1 mark] (ii) ₹21,19,788.99 < ₹25,00,000, so paying ₹25,00,000 would give less than the required return: no."
+      "[1 mark] i/((1 + i)ⁿ − 1) = 0.06/0.7908 = 0.075873.",
+      "[1 mark] (i) Deposit = 25,00,000 × 0.075873 = ₹1,89,682.50.",
+      "[1 mark] (ii) Left = 5,00,000 − 1,89,682.50 = ₹3,10,317.50.",
+      "[1 mark] (iii) Return = 3,10,317.50/25,00,000 = 12.41% a year.",
+      "[1 mark] (iv) 12.41% < 16%, so ₹25,00,000 was too high a price for the return wanted."
     ],
-    "finalAnswer": "(i) ₹21,19,788.99 (ii) no: the price worth paying is ₹21,19,788.99, below ₹25,00,000",
+    "finalAnswer": "(i) ₹1,89,682.50 (ii) ₹3,10,317.50 (iii) 12.41% (iv) yes",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6130,17 +6130,17 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "marks": 5,
     "format": "Long",
     "difficulty": "Hard",
-    "bloomSkill": "Evaluating",
-    "questionText": "A shop gives a rent of ₹90,000 at the end of each of the next 2 years, and ₹1,20,000 at the end of every year after that, for ever. A buyer wants 10% p.a. [Use (1.1)⁻² = 0.8264] (i) Find what the shop's rent is worth today, splitting it into a perpetuity of ₹90,000 and an extra ₹30,000 a year from the end of the 3rd year. (ii) The seller asks ₹11,50,000. Is it a fair price for the buyer?",
-    "answer": "(i) ₹11,47,920 (ii) no, since ₹11,47,920 is less than ₹11,50,000",
+    "bloomSkill": "Analysing",
+    "questionText": "A shop gives a rent of ₹90,000 at the end of each of the next 2 years. The owner will sell it today for ₹11,50,000 only if the rent stream is worth at least that to a buyer wanting 10% p.a. He plans to raise the rent from the 3rd year onward, keeping it fixed for ever after. [Use (1.1)⁻² = 0.8264] (i) What is a perpetuity of ₹90,000 worth today? (ii) How much must the increase be worth today? (iii) What must the increase be, and the new rent?",
+    "answer": "(i) ₹9,00,000 (ii) ₹2,50,000 (iii) about ₹30,251.69; rent about ₹1,20,251.69",
     "solutionSteps": [
-      "[1 mark] Perpetuity of ₹90,000 at 10%: 90,000/0.1 = ₹9,00,000.",
-      "[1 mark] The extra ₹30,000 a year from the end of year 3 is worth 30,000/0.1 = ₹3,00,000 at the end of year 2.",
-      "[1 mark] Today: 3,00,000 × 0.8264 = ₹2,47,920.",
-      "[1 mark] (i) Value = 9,00,000 + 2,47,920 = ₹11,47,920.",
-      "[1 mark] (ii) The rent is worth only ₹11,47,920 to him, less than the asking ₹11,50,000, so he should not buy at that price."
+      "[1 mark] (i) 90,000/0.1 = ₹9,00,000.",
+      "[1 mark] (ii) The increase must be worth 11,50,000 − 9,00,000 = ₹2,50,000 today.",
+      "[1 mark] An increase of x a year from the end of year 3 is worth (x/0.1) × 0.8264 today.",
+      "[1 mark] (x/0.1) × 0.8264 = 2,50,000 gives x = 2,50,000 × 0.1/0.8264 = ₹30,251.69.",
+      "[1 mark] (iii) New rent = 90,000 + 30,251.69 = ₹1,20,251.69 a year."
     ],
-    "finalAnswer": "(i) ₹11,47,920 (ii) no, since ₹11,47,920 is less than ₹11,50,000",
+    "finalAnswer": "(i) ₹9,00,000 (ii) ₹2,50,000 (iii) about ₹30,251.69; rent about ₹1,20,251.69",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6215,16 +6215,16 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A trust receives ₹25,00,000. It uses ₹7,00,000 now to build a reading room and invests the rest at 6% p.a. to give yearly grants of ₹16,000 each, at the end of every year, for ever. (i) Find the yearly income. (ii) Find the number of full grants it can give each year. (iii) Find the amount left each year after these grants. (iv) If each year's grants were paid at the start of the year (the first today), how many full grants could it give?",
-    "answer": "(i) ₹1,08,000 (ii) 6 (iii) ₹12,000 (iv) 6",
+    "questionText": "A trust receives ₹25,00,000. It wants to give 8 grants of ₹16,000 each at the end of every year, for ever, from money invested at 6% p.a., and to spend the rest at once on a reading room. (i) Find the yearly amount the grants need. (ii) Find the sum that must be invested. (iii) How much can it spend on the reading room? (iv) A builder quotes ₹7,00,000 for the room. Can the trust afford it and still give 8 grants? (v) If not, how many grants can it give after paying ₹7,00,000?",
+    "answer": "(i) ₹1,28,000 (ii) ₹21,33,333.33 (iii) ₹3,66,666.67 (iv) no (v) 6",
     "solutionSteps": [
-      "[1 mark] Amount invested = 25,00,000 − 7,00,000 = ₹18,00,000.",
-      "[1 mark] (i) Yearly income = 18,00,000 × 0.06 = ₹1,08,000.",
-      "[1 mark] (ii) 1,08,000 ÷ 16,000 = 6.75, so 6 full awards a year.",
-      "[1 mark] (iii) Left over = 1,08,000 − 6 × 16,000 = ₹12,000; it can be added to the fund so that the fund, and the awards it supports, grow.",
-      "[1 mark] (iv) With the first payment today, 18,00,000 = P + P/i gives P = 18,00,000 × 0.06/1.06 = ₹1,01,886.79 a year; 1,01,886.79 ÷ 16,000 = 6.37, so 6 awards."
+      "[1 mark] (i) 8 × 16,000 = ₹1,28,000 a year.",
+      "[1 mark] (ii) Invest 1,28,000/0.06 = ₹21,33,333.33.",
+      "[1 mark] (iii) Reading room budget = 25,00,000 − 21,33,333.33 = ₹3,66,666.67.",
+      "[1 mark] (iv) ₹7,00,000 > ₹3,66,666.67, so it cannot afford both.",
+      "[1 mark] (v) With ₹18,00,000 invested, income = 18,00,000 × 0.06 = ₹1,08,000; 1,08,000 ÷ 16,000 = 6.75, so 6 grants."
     ],
-    "finalAnswer": "(i) ₹1,08,000 (ii) 6 (iii) ₹12,000 (iv) 6",
+    "finalAnswer": "(i) ₹1,28,000 (ii) ₹21,33,333.33 (iii) ₹3,66,666.67 (iv) no (v) 6",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6271,16 +6271,16 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A village association collects ₹12,00,000. It spends ₹3,00,000 now on a computer room and invests the rest at 5% p.a. to award ₹7,000 to each of a number of students at the end of every year, for ever. (i) Find the yearly income. (ii) How many students can it support each year? (iii) What is left each year? (iv) How many students could it support if the awards were paid at the start of each year, the first today?",
-    "answer": "(i) ₹45,000 (ii) 6 (iii) ₹3,000 (iv) 6",
+    "questionText": "A village association collects ₹12,00,000. It wants to award ₹7,000 to each of 7 students at the end of every year, for ever, from money invested at 5% p.a., and to spend the rest now on a computer room. (i) Find the yearly amount needed. (ii) Find the sum to be invested. (iii) Find the computer-room budget. (iv) If the awards were paid at the start of each year instead (the first today), how much would have to be invested? (v) What would the computer-room budget then be?",
+    "answer": "(i) ₹49,000 (ii) ₹9,80,000 (iii) ₹2,20,000 (iv) ₹10,29,000 (v) ₹1,71,000",
     "solutionSteps": [
-      "[1 mark] Amount invested = 12,00,000 − 3,00,000 = ₹9,00,000.",
-      "[1 mark] (i) Yearly income = 9,00,000 × 0.05 = ₹45,000.",
-      "[1 mark] (ii) 45,000 ÷ 7,000 = 6.43, so 6 full awards a year.",
-      "[1 mark] (iii) Left over = 45,000 − 6 × 7,000 = ₹3,000; it can be added to the fund so that the fund, and the awards it supports, grow.",
-      "[1 mark] (iv) With the first payment today, 9,00,000 = P + P/i gives P = 9,00,000 × 0.05/1.05 = ₹42,857.14 a year; 42,857.14 ÷ 7,000 = 6.12, so 6 awards."
+      "[1 mark] (i) 7 × 7,000 = ₹49,000 a year.",
+      "[1 mark] (ii) Invest 49,000/0.05 = ₹9,80,000.",
+      "[1 mark] (iii) Budget = 12,00,000 − 9,80,000 = ₹2,20,000.",
+      "[1 mark] (iv) First payment today: R + R/i = 49,000 + 9,80,000 = ₹10,29,000.",
+      "[1 mark] (v) Budget = 12,00,000 − 10,29,000 = ₹1,71,000."
     ],
-    "finalAnswer": "(i) ₹45,000 (ii) 6 (iii) ₹3,000 (iv) 6",
+    "finalAnswer": "(i) ₹49,000 (ii) ₹9,80,000 (iii) ₹2,20,000 (iv) ₹10,29,000 (v) ₹1,71,000",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",

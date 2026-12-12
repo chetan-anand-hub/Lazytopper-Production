@@ -2105,20 +2105,20 @@ export const C12A_BINOMIAL_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Easy",
-    "bloomSkill": "Applying",
-    "questionText": "A vaccine protects 90% of the people who take it. In a family of 10 vaccinated people, the mean and variance of the number protected are",
+    "difficulty": "Medium",
+    "bloomSkill": "Evaluating",
+    "questionText": "A vaccine protects 90% of the people who take it. A family of 10 is vaccinated, and the father says, 'On average 9 of us will be protected, so we can be almost sure that at least 9 are.' Is he right? [Use (0.9)¹⁰ = 0.3487 and (0.9)⁹ = 0.3874]",
     "options": [
-      "9 and 0.9",
-      "9 and 0.09",
-      "1 and 0.9",
-      "9 and 3"
+      "No: P(at least 9 protected) = 0.7361, so about 1 time in 4 fewer than 9 are protected",
+      "Yes: the mean is 9, so at least 9 are almost sure to be protected",
+      "Yes: P(at least 9 protected) = 0.9",
+      "No: P(at least 9 protected) = 0.3487"
     ],
-    "answer": "9 and 0.9",
+    "answer": "No: P(at least 9 protected) = 0.7361, so about 1 time in 4 fewer than 9 are protected",
     "solutionSteps": [
-      "[1 mark] n = 10, p = 0.9: mean = np = 9; variance = npq = 9 × 0.1 = 0.9. Correct option: (A)."
+      "[1 mark] X = number protected, n = 10, p = 0.9. P(X ≥ 9) = (0.9)¹⁰ + ¹⁰C₉(0.9)⁹(0.1) = 0.3487 + 0.3874 = 0.7361. A mean of 9 does not make 9 or more almost certain. Correct option: (A)."
     ],
-    "finalAnswer": "(A) 9 and 0.9",
+    "finalAnswer": "(A) No: P(at least 9 protected) = 0.7361, so about 1 time in 4 fewer than 9 are protected",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2371,16 +2371,16 @@ export const C12A_BINOMIAL_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Evaluating",
-    "questionText": "A retailer buys charger cables in large lots. A good lot has 5% defective cables and a poor lot has 20%. She inspects 5 cables from each lot. Plan I: accept the lot only if none is defective. Plan II: accept it if at most one is defective. [Use (0.95)⁵ = 0.7738, (0.95)⁴ = 0.8145, (0.8)⁵ = 0.32768, (0.8)⁴ = 0.4096] (i) Find the probability that a good lot is rejected under each plan. (ii) Find the probability that a poor lot is accepted under each plan. (iii) Which plan would you recommend, and why?",
-    "answer": "(i) Plan I: 0.2262; Plan II: 0.0226 (ii) Plan I: 0.32768; Plan II: 0.73728 (iii) Plan I if passing poor lots is costly for her; Plan II only if rejecting good lots is the bigger problem",
+    "questionText": "A retailer buys charger cables in large lots. A good lot has 5% defective cables and a poor lot has 20%. Accepting a poor lot costs her ₹20,000 in returns, while wrongly rejecting a good lot costs her only ₹2,000 in extra shipping. She inspects 5 cables from each lot. Plan I: accept the lot only if none is defective. Plan II: accept it if at most one is defective. [Use (0.95)⁵ = 0.7738, (0.95)⁴ = 0.8145, (0.8)⁵ = 0.32768, (0.8)⁴ = 0.4096] (i) Find the probability that a good lot is rejected under each plan. (ii) Find the probability that a poor lot is accepted under each plan. (iii) For a good lot and a poor lot taken together, compare the expected cost of wrong decisions under each plan, and recommend a plan.",
+    "answer": "(i) Plan I: 0.2262; Plan II: 0.0226 (ii) Plan I: 0.32768; Plan II: 0.73728 (iii) Plan I: ₹7,006; Plan II: ₹14,790.80; recommend Plan I",
     "solutionSteps": [
       "[1 mark] Good lot (p = 0.05): Plan I accepts with P(X = 0) = 0.7738, so it rejects with 1 − 0.7738 = 0.2262.",
       "[1 mark] Plan II accepts with 0.7738 + ⁵C₁(0.05)(0.8145) = 0.7738 + 0.2036 = 0.9774, so it rejects with 0.0226.",
       "[1 mark] Poor lot (p = 0.2): Plan I accepts with (0.8)⁵ = 0.32768.",
       "[1 mark] Plan II accepts with 0.32768 + ⁵C₁(0.2)(0.4096) = 0.32768 + 0.4096 = 0.73728.",
-      "[1 mark] (iii) Plan I lets a poor lot through only 0.32768 of the time but wrongly rejects good lots 0.2262 of the time; Plan II almost never rejects a good lot but accepts a poor lot 0.73728 of the time. If poor cables are costly to her (returns, reputation), Plan I is better; Plan II suits only when rejecting good lots is the bigger problem."
+      "[1 mark] (iii) Expected cost of errors: Plan I = 2,000 × 0.2262 + 20,000 × 0.32768 = ₹7,006; Plan II = 2,000 × 0.0226 + 20,000 × 0.73728 = ₹14,790.80. Plan I costs less, so recommend Plan I."
     ],
-    "finalAnswer": "(i) Plan I: 0.2262; Plan II: 0.0226 (ii) Plan I: 0.32768; Plan II: 0.73728 (iii) Plan I if passing poor lots is costly for her; Plan II only if rejecting good lots is the bigger problem",
+    "finalAnswer": "(i) Plan I: 0.2262; Plan II: 0.0226 (ii) Plan I: 0.32768; Plan II: 0.73728 (iii) Plan I: ₹7,006; Plan II: ₹14,790.80; recommend Plan I",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",

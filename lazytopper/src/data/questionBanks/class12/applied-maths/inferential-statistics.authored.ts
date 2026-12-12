@@ -3994,18 +3994,18 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A city corporation wants to survey 500 households about water supply. The city has 4 zones with very different water sources, and their household numbers are in the ratio 4 : 3 : 2 : 1. The sampling method that best ensures every zone is fairly represented is",
+    "questionText": "A city's transport department wants to estimate how many residents use buses. An officer proposes interviewing 500 people at the main bus terminal. A colleague proposes numbering the city's 60,000 households on the voter list and choosing 500 of them using random numbers. Which statement is correct?",
     "options": [
-      "simple random sampling of 500 households from the whole city",
-      "stratified random sampling, taking 200, 150, 100 and 50 households from the zones",
-      "systematic sampling of every 10th house on one main road",
-      "taking 125 households from each zone"
+      "The officer's plan is better, because everyone at the terminal knows about buses",
+      "The colleague's plan is better: a simple random sample gives every household an equal chance, while terminal interviews over-represent bus users",
+      "Both plans are equally representative, because both use 500 people",
+      "Neither plan is a sample, because only a census can estimate bus use"
     ],
-    "answer": "stratified random sampling, taking 200, 150, 100 and 50 households from the zones",
+    "answer": "The colleague's plan is better: a simple random sample gives every household an equal chance, while terminal interviews over-represent bus users",
     "solutionSteps": [
-      "[1 mark] The zones differ (strata), so draw a random sample from each zone in proportion to its size: 500 × 4/10 = 200, 500 × 3/10 = 150, 500 × 2/10 = 100, 500 × 1/10 = 50: stratified random sampling. Correct option: (B)."
+      "[1 mark] People met at a bus terminal are mostly bus users, so that sample is not representative. Choosing households from a full list with random numbers is simple random sampling, which gives every household the same chance and a representative sample. Correct option: (B)."
     ],
-    "finalAnswer": "(B) stratified random sampling, taking 200, 150, 100 and 50 households from the zones",
+    "finalAnswer": "(B) The colleague's plan is better: a simple random sample gives every household an equal chance, while terminal interviews over-represent bus users",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4080,12 +4080,12 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A juice company fills bottles labelled 250 ml. A quality officer checks 10 bottles: mean 248 ml, s = 4.5 ml. Is the filling machine working correctly? Test at the 5% level. [Use: the table value of t for 9 d.f. at the 5% level of significance (two-tailed) is 2.262. Here s is the standard deviation of the sample calculated with divisor n.]",
+    "questionText": "A juice company fills bottles labelled 250 ml. A quality officer checks 9 bottles: mean 248 ml, s = 4.5 ml. Is the filling machine working correctly? Test at the 5% level. [Use: the table value of t for 8 d.f. at the 5% level of significance (two-tailed) is 2.306. Here s is the sample standard deviation calculated with divisor n − 1.]",
     "answer": "t ≈ −1.33; do not reject H₀ (accept H₀): the machine is working correctly",
     "solutionSteps": [
       "[0.5 mark] H₀ : μ = 250, H₁ : μ ≠ 250 (two-tailed).",
-      "[1 mark] With s computed with divisor n, t = (248 − 250)/(4.5/√(10 − 1)) = −2/1.5 ≈ −1.33.",
-      "[0.5 mark] |t| ≈ 1.33 < 2.262 (9 d.f.), so H₀ is not rejected: the mean fill does not differ significantly from 250 ml."
+      "[1 mark] t = (248 − 250)/(4.5/√9) = −2/1.5 ≈ −1.33.",
+      "[0.5 mark] |t| ≈ 1.33 < 2.306 (8 d.f.), so H₀ is not rejected: the mean fill does not differ significantly from 250 ml."
     ],
     "finalAnswer": "t ≈ −1.33; do not reject H₀ (accept H₀): the machine is working correctly",
     "isCompetencyBased": true,
@@ -4208,11 +4208,11 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A fitness coach claims that the mean resting pulse of his trainees is 75 beats per minute. The pulses of 10 trainees chosen at random are 70, 75, 68, 74, 71, 73, 69, 76, 72, 72. Test the claim at the 5% level. [Use: the table value of t for 9 d.f. at the 5% level of significance (two-tailed) is 2.262. Use √6 ≈ 2.449. Here s is the standard deviation of the sample calculated with divisor n.]",
+    "questionText": "A fitness coach claims that the mean resting pulse of his trainees is 75 beats per minute. The pulses of 10 trainees chosen at random are 70, 75, 68, 74, 71, 73, 69, 76, 72, 72. Test the claim at the 5% level. [Use: the table value of t for 9 d.f. at the 5% level of significance (two-tailed) is 2.262. Use √6 ≈ 2.449. Here s is the sample standard deviation calculated with divisor n − 1.]",
     "answer": "t ≈ −3.67; reject H₀: the mean pulse differs significantly from 75",
     "solutionSteps": [
       "[1 mark] H₀ : μ = 75, H₁ : μ ≠ 75 (two-tailed); \\(\\bar{x}\\) = 720/10 = 72.",
-      "[1 mark] Σ(x − \\(\\bar{x}\\))² = 60; with divisor n, s = √(60/10) = √6 ≈ 2.449; t = (72 − 75)/(2.449/√(10 − 1)) = −3/0.8163 ≈ −3.67.",
+      "[1 mark] Σ(x − \\(\\bar{x}\\))² = 60, so s² = 60/9 = 20/3; t = (72 − 75)/(s/√10) = −3 × √10/√(20/3) = −3√6/2 ≈ −3 × 2.449/2 = −3.67.",
       "[1 mark] |t| ≈ 3.67 > 2.262 (9 d.f.): reject H₀; the coach's claim is not supported."
     ],
     "finalAnswer": "t ≈ −3.67; reject H₀: the mean pulse differs significantly from 75",

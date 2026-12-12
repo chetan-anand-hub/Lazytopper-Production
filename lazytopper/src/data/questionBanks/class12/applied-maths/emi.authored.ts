@@ -3120,19 +3120,19 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "marks": 1,
     "format": "MCQ",
     "difficulty": "Medium",
-    "bloomSkill": "Evaluating",
-    "questionText": "A housing-finance company's chart gives the EMI per ₹1,00,000 borrowed at 8.5% p.a.: 10 years ₹1,240; 15 years ₹985; 20 years ₹868. The Bose family needs ₹30,00,000 and can afford an EMI of at most ₹32,000. The shortest tenure they can take is",
+    "bloomSkill": "Applying",
+    "questionText": "A housing-finance company's chart gives the EMI per ₹1,00,000 borrowed at 8.5% p.a.: 10 years ₹1,240; 15 years ₹985; 20 years ₹868. The Bose family can afford an EMI of at most ₹32,000 and wants to be debt-free in 15 years. The largest loan they can take is about",
     "options": [
-      "10 years",
-      "15 years",
-      "20 years",
-      "25 years"
+      "₹25,80,000",
+      "₹32,48,000",
+      "₹36,86,000",
+      "₹57,60,000"
     ],
-    "answer": "15 years",
+    "answer": "₹32,48,000",
     "solutionSteps": [
-      "[1 mark] EMI = (loan ÷ 1,00,000) × table value. 10 years: 30 × 1,240 = ₹37,200; 15 years: 30 × 985 = ₹29,550; 20 years: 30 × 868 = ₹26,040. The shortest tenure with EMI ≤ ₹32,000 is 15 years. Correct option: (B)."
+      "[1 mark] Loan = (32,000/985) × 1,00,000 = ₹32,48,730.96, about ₹32,48,000. Correct option: (B)."
     ],
-    "finalAnswer": "(B) 15 years",
+    "finalAnswer": "(B) ₹32,48,000",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3209,20 +3209,20 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A store sells a refrigerator for ₹24,000. Option 1: a 'no-cost EMI' of ₹2,000 a month for 12 months plus a one-time processing fee of ₹999. Option 2: pay cash and get ₹1,500 off. Which option is cheaper, and by how much?",
+    "questionText": "A store sells a refrigerator for ₹24,000: either a 'no-cost EMI' of ₹2,000 a month for 12 months plus a ₹999 processing fee, or ₹1,500 off for cash. Compared with paying cash, the 'no-cost' buyer pays extra equal to about what percentage of the cash price?",
     "options": [
-      "The EMI option, by ₹2,499",
-      "Paying cash, by ₹2,499",
-      "Paying cash, by ₹1,500",
-      "Both cost the same"
+      "4.2%",
+      "11.1%",
+      "6.3%",
+      "0%"
     ],
-    "answer": "Paying cash, by ₹2,499",
+    "answer": "11.1%",
     "solutionSteps": [
-      "[1 mark] EMI option: 12 × 2,000 + 999 = ₹24,999. Cash: 24,000 − 1,500 = ₹22,500. Paying cash is cheaper by ₹2,499. Correct option: (B)."
+      "[1 mark] EMI buyer pays 12 × 2,000 + 999 = ₹24,999; cash price = ₹22,500; extra = ₹2,499 = 2,499/22,500 ≈ 11.1% of the cash price, so the EMI is not really 'no-cost'. Correct option: (B)."
     ],
-    "finalAnswer": "(B) Paying cash, by ₹2,499",
+    "finalAnswer": "(B) 11.1%",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3301,18 +3301,18 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A shopkeeper's 5-year loan of ₹8,00,000 at 10.8% p.a. compounded monthly is repaid by an EMI of ₹17,314. How much of his first EMI goes towards the principal?",
+    "questionText": "A shopkeeper's 5-year loan of ₹8,00,000 at 10.8% p.a. compounded monthly is repaid by an EMI of ₹17,314. Just after paying his first EMI, the amount he still owes is",
     "options": [
-      "₹7,200",
-      "₹13,333.33",
-      "₹10,114",
-      "₹17,314"
+      "₹7,82,686",
+      "₹7,92,800",
+      "₹7,89,886",
+      "₹7,86,667"
     ],
-    "answer": "₹10,114",
+    "answer": "₹7,89,886",
     "solutionSteps": [
-      "[1 mark] Interest in month 1 = 8,00,000 × 0.009 = ₹7,200; principal repaid = 17,314 − 7,200 = ₹10,114. Correct option: (C)."
+      "[1 mark] Interest for month 1 = 8,00,000 × 0.009 = ₹7,200; principal repaid = 17,314 − 7,200 = ₹10,114; balance = 8,00,000 − 10,114 = ₹7,89,886. Correct option: (C)."
     ],
-    "finalAnswer": "(C) ₹10,114",
+    "finalAnswer": "(C) ₹7,89,886",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3450,19 +3450,19 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "marks": 1,
     "format": "MCQ",
     "difficulty": "Medium",
-    "bloomSkill": "Evaluating",
-    "questionText": "A finance company offers ₹5,00,000 at '6% flat' for 4 years. A bank offers the same amount at 10.5% p.a. on reducing balance for 4 years, with an EMI of ₹12,802. Which costs less interest, and by how much?",
+    "bloomSkill": "Analysing",
+    "questionText": "A bank lends ₹5,00,000 for 4 years at 10.5% p.a. on reducing balance, with an EMI of ₹12,802. A finance company wants to match the bank's total interest with a flat-rate loan for the same 4 years. Its flat rate should be about",
     "options": [
-      "The bank loan, by ₹5,504",
-      "The flat-rate loan, by ₹5,504",
-      "The bank loan, by ₹1,376",
-      "Both cost the same interest"
+      "5.72% p.a.",
+      "10.5% p.a.",
+      "6% p.a.",
+      "2.86% p.a."
     ],
-    "answer": "The bank loan, by ₹5,504",
+    "answer": "5.72% p.a.",
     "solutionSteps": [
-      "[1 mark] Flat: interest = 5,00,000 × 6 × 4/100 = ₹1,20,000. Bank: interest = 48 × 12,802 − 5,00,000 = ₹1,14,496. The bank loan costs ₹5,504 less. Correct option: (A)."
+      "[1 mark] Bank interest = 48 × 12,802 − 5,00,000 = ₹1,14,496. Flat interest = 5,00,000 × r × 4/100 = 1,14,496 gives r = 1,14,496/20,000 ≈ 5.72%. Correct option: (A)."
     ],
-    "finalAnswer": "(A) The bank loan, by ₹5,504",
+    "finalAnswer": "(A) 5.72% p.a.",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3535,14 +3535,14 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "marks": 2,
     "format": "VSA",
     "difficulty": "Medium",
-    "bloomSkill": "Applying",
-    "questionText": "A cab driver can pay ₹12,000 a month for 5 years. A bank charges 12% p.a. compounded monthly, and he has ₹1,50,000 for the down payment. [Use (1.01)⁻⁶⁰ = 0.5504] Find the largest loan he can take and the most he can spend on a car.",
-    "answer": "loan ₹5,39,520; price up to ₹6,89,520",
+    "bloomSkill": "Evaluating",
+    "questionText": "A cab driver wants a car costing ₹7,50,000. He has ₹1,50,000 for the down payment and can pay at most ₹12,000 a month. A bank lends at 12% p.a. compounded monthly for 5 years. [Use (1.01)⁻⁶⁰ = 0.5504] Find the EMI on the loan he needs, and say whether he can buy this car.",
+    "answer": "₹13,345.20; no, it is more than ₹12,000",
     "solutionSteps": [
-      "[1 mark] i = 0.01, n = 60: P = E(1 − (1 + i)⁻ⁿ)/i = 12,000 × (1 − 0.5504)/0.01 = ₹5,39,520.",
-      "[1 mark] Highest price = loan + down payment = 5,39,520 + 1,50,000 = ₹6,89,520."
+      "[1 mark] Loan = 7,50,000 − 1,50,000 = ₹6,00,000; EMI = 6,00,000 × 0.01/(1 − 0.5504) = ₹13,345.20.",
+      "[1 mark] ₹13,345.20 > ₹12,000, so he cannot afford this car on these terms (he needs a cheaper car or a bigger down payment)."
     ],
-    "finalAnswer": "loan ₹5,39,520; price up to ₹6,89,520",
+    "finalAnswer": "₹13,345.20; no, it is more than ₹12,000",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3787,14 +3787,14 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A bakery owner needs ₹5,00,000 at 12% p.a. compounded monthly for new ovens, repayable over 3 or 5 years. Her shop can spare at most ₹14,000 a month. [Use (1.01)⁻³⁶ = 0.6989, (1.01)⁻⁶⁰ = 0.5504] Find the EMI and total interest for each tenure, and advise her.",
-    "answer": "3 years: EMI ₹16,605.78, interest ₹97,808.08; 5 years: EMI ₹11,121, interest ₹1,67,260; choose 5 years: the 3-year EMI exceeds ₹14,000, though the longer loan costs ₹69,451.92 more interest",
+    "questionText": "A bakery owner needs ₹5,00,000 for new ovens and wants to repay in 3 years at 12% p.a. compounded monthly, but her shop can spare at most ₹14,000 a month. [Use (1.01)⁻³⁶ = 0.6989] (i) Find the EMI on ₹5,00,000. (ii) Find the largest loan ₹14,000 a month can repay in 3 years. (iii) How much must she find from her own money to keep the 3-year plan?",
+    "answer": "(i) ₹16,605.78 (ii) ₹4,21,540 (iii) ₹78,460",
     "solutionSteps": [
-      "[1 mark] 3 years: EMI = 5,00,000 × 0.01/(1 − 0.6989) = ₹16,605.78; interest = 36 × 16,605.78 − 5,00,000 = ₹97,808.08.",
-      "[1 mark] 5 years: EMI = 5,00,000 × 0.01/(1 − 0.5504) = ₹11,121; interest = 60 × 11,121 − 5,00,000 = ₹1,67,260.",
-      "[1 mark] Advice: choose 5 years: the 3-year EMI exceeds ₹14,000, though the longer loan costs ₹69,451.92 more interest."
+      "[1 mark] (i) EMI = 5,00,000 × 0.01/(1 − 0.6989) = ₹16,605.78, more than ₹14,000.",
+      "[1 mark] (ii) P = 14,000 × (1 − 0.6989)/0.01 = ₹4,21,540.",
+      "[1 mark] (iii) Own money needed = 5,00,000 − 4,21,540 = ₹78,460."
     ],
-    "finalAnswer": "3 years: EMI ₹16,605.78, interest ₹97,808.08; 5 years: EMI ₹11,121, interest ₹1,67,260; choose 5 years: the 3-year EMI exceeds ₹14,000, though the longer loan costs ₹69,451.92 more interest",
+    "finalAnswer": "(i) ₹16,605.78 (ii) ₹4,21,540 (iii) ₹78,460",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3865,14 +3865,14 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Hard",
     "bloomSkill": "Analysing",
-    "questionText": "A transporter's ₹8,00,000 truck loan for 5 years at 9% p.a. compounded monthly floats with the market. After 24 EMIs the rate goes up to 10.2% p.a., the end date staying the same. [Use (1.0075)⁻⁶⁰ = 0.6387, (1.0075)⁻³⁶ = 0.7641, (1.0085)⁻³⁶ = 0.7373] Find (i) the original EMI, (ii) the balance after 24 EMIs, (iii) the new EMI.",
-    "answer": "(i) ₹16,606.70 (ii) ₹5,22,336.07 (iii) ₹16,900.86",
+    "questionText": "A transporter's ₹8,00,000 truck loan for 5 years at 9% p.a. compounded monthly floats with the market. After 24 EMIs the rate goes up to 10.2% p.a., the end date staying the same. [Use (1.0075)⁻⁶⁰ = 0.6387, (1.0075)⁻³⁶ = 0.7641, (1.0085)⁻³⁶ = 0.7373] Find (i) the balance after 24 EMIs, (ii) the new EMI, (iii) how much more he pays in all over the remaining 36 months because of the rise.",
+    "answer": "(i) ₹5,22,336.07 (ii) ₹16,900.86 (iii) ₹10,589.76",
     "solutionSteps": [
-      "[1 mark] (i) EMI = 8,00,000 × 0.0075/(1 − 0.6387) = ₹16,606.70.",
-      "[1 mark] (ii) Balance = PV of the remaining 36 EMIs = 16,606.70 × (1 − 0.7641)/0.0075 = ₹5,22,336.07.",
-      "[1 mark] (iii) New EMI = 5,22,336.07 × 0.0085/(1 − 0.7373) = ₹16,900.86, about ₹294.16 more each month."
+      "[1 mark] (i) EMI = 8,00,000 × 0.0075/(1 − 0.6387) = ₹16,606.70; balance = 16,606.70 × (1 − 0.7641)/0.0075 = ₹5,22,336.07.",
+      "[1 mark] (ii) New EMI = 5,22,336.07 × 0.0085/(1 − 0.7373) = ₹16,900.86.",
+      "[1 mark] (iii) Extra = 36 × (16,900.86 − 16,606.70) = ₹10,589.76."
     ],
-    "finalAnswer": "(i) ₹16,606.70 (ii) ₹5,22,336.07 (iii) ₹16,900.86",
+    "finalAnswer": "(i) ₹5,22,336.07 (ii) ₹16,900.86 (iii) ₹10,589.76",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4021,14 +4021,14 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A flat costs ₹45,00,000. The Khans can pay ₹9,00,000 down now, or ₹15,00,000 if they sell a plot first. The loan is at 8.4% p.a. compounded monthly for 20 years, and they can pay at most ₹28,000 a month. [Use (1.007)⁻²⁴⁰ = 0.1875] Find the EMI in each case and say which plan works.",
-    "answer": "₹31,015.38 with ₹9,00,000 down; ₹25,846.15 with ₹15,00,000 down; only the ₹15,00,000 down payment keeps the EMI within ₹28,000",
+    "questionText": "A flat costs ₹45,00,000. The Khans can pay at most ₹28,000 a month on a loan at 8.4% p.a. compounded monthly for 20 years. [Use (1.007)⁻²⁴⁰ = 0.1875] (i) Find the EMI if they pay ₹9,00,000 down. (ii) Find the largest loan ₹28,000 a month can repay. (iii) Find the least down payment they need.",
+    "answer": "(i) ₹31,015.38 (ii) ₹32,50,000 (iii) ₹12,50,000",
     "solutionSteps": [
-      "[1 mark] Loans: 45,00,000 − 9,00,000 = ₹36,00,000 and 45,00,000 − 15,00,000 = ₹30,00,000; i = 0.007, n = 240.",
-      "[1 mark] EMIs: 36,00,000 × 0.007/(1 − 0.1875) = ₹31,015.38; 30,00,000 × 0.007/(1 − 0.1875) = ₹25,846.15.",
-      "[1 mark] Against the limit of ₹28,000: only the ₹15,00,000 down payment keeps the EMI within ₹28,000."
+      "[1 mark] (i) Loan ₹36,00,000: EMI = 36,00,000 × 0.007/(1 − 0.1875) = ₹31,015.38, above their limit.",
+      "[1 mark] (ii) P = 28,000 × (1 − 0.1875)/0.007 = ₹32,50,000.",
+      "[1 mark] (iii) Least down payment = 45,00,000 − 32,50,000 = ₹12,50,000."
     ],
-    "finalAnswer": "₹31,015.38 with ₹9,00,000 down; ₹25,846.15 with ₹15,00,000 down; only the ₹15,00,000 down payment keeps the EMI within ₹28,000",
+    "finalAnswer": "(i) ₹31,015.38 (ii) ₹32,50,000 (iii) ₹12,50,000",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4101,16 +4101,16 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Hard",
     "bloomSkill": "Evaluating",
-    "questionText": "A shop owner borrowed ₹10,00,000 for 10 years at 9.6% p.a. compounded monthly. After 36 EMIs she prepays ₹2,00,000 from a good festive season, keeping the same end date. [Use (1.008)⁻¹²⁰ = 0.3844, (1.008)⁻⁸⁴ = 0.5121] Find (i) the EMI, (ii) the outstanding loan after 36 EMIs, (iii) the new EMI, and (iv) the saving in total payments over the remaining period (counting the prepayment). Comment on the prepayment.",
-    "answer": "(i) ₹12,995.45 (ii) ₹7,92,560.01 (iii) ₹9,716.09 (iv) ₹75,466.24; yes, it cuts the interest paid",
+    "questionText": "A shop owner borrowed ₹10,00,000 for 10 years at 9.6% p.a. compounded monthly. After 36 EMIs she wants to prepay enough to bring her EMI down to ₹10,000, keeping the same end date. [Use (1.008)⁻¹²⁰ = 0.3844, (1.008)⁻⁸⁴ = 0.5121] Find (i) her EMI, (ii) the outstanding loan after 36 EMIs, (iii) the loan that an EMI of ₹10,000 can repay in the remaining 84 months, (iv) the prepayment needed. (v) She has ₹1,50,000 to spare. Is that enough?",
+    "answer": "(i) ₹12,995.45 (ii) ₹7,92,560.01 (iii) ₹6,09,875 (iv) ₹1,82,685.01 (v) no",
     "solutionSteps": [
-      "[1 mark] (i) i = 0.008, n = 120: EMI = 10,00,000 × 0.008/(1 − 0.3844) = ₹12,995.45.",
+      "[1 mark] (i) EMI = 10,00,000 × 0.008/(1 − 0.3844) = ₹12,995.45.",
       "[1 mark] (ii) Outstanding = 12,995.45 × (1 − 0.5121)/0.008 = ₹7,92,560.01.",
-      "[1 mark] (iii) New loan = 7,92,560.01 − 2,00,000 = ₹5,92,560.01; new EMI = 5,92,560.01 × 0.008/(1 − 0.5121) = ₹9,716.09.",
-      "[1 mark] (iv) EMIs fall by 12,995.45 − 9,716.09 = ₹3,279.36 for 84 months, that is ₹2,75,466.24 in all; less the ₹2,00,000 prepaid, the saving is ₹75,466.24.",
-      "[1 mark] The saving is interest that is no longer charged on the prepaid ₹2,00,000, so the prepayment was worthwhile (as long as the money had no better use earning more than 9.6% p.a.)."
+      "[1 mark] (iii) 10,000 × (1 − 0.5121)/0.008 = ₹6,09,875.",
+      "[1 mark] (iv) Prepayment = 7,92,560.01 − 6,09,875 = ₹1,82,685.01.",
+      "[1 mark] (v) ₹1,50,000 < ₹1,82,685.01, so it is not enough to bring the EMI down to ₹10,000."
     ],
-    "finalAnswer": "(i) ₹12,995.45 (ii) ₹7,92,560.01 (iii) ₹9,716.09 (iv) ₹75,466.24; yes, it cuts the interest paid",
+    "finalAnswer": "(i) ₹12,995.45 (ii) ₹7,92,560.01 (iii) ₹6,09,875 (iv) ₹1,82,685.01 (v) no",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4241,16 +4241,16 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A dairy farmer can buy an automatic milking unit for ₹7,00,000, paying ₹1,00,000 down and borrowing the rest at 12% p.a. compounded monthly for 4 years. It is expected to add ₹20,000 a month to his income. [Use (1.01)⁻⁴⁸ = 0.6203] (i) Find the EMI. (ii) Find the total interest. (iii) Does the extra income cover the EMI? (iv) Find his net gain over the 4 years (extra income − down payment − all EMIs), and advise him.",
-    "answer": "(i) ₹15,801.95 (ii) ₹1,58,493.60 (iii) yes (iv) ₹1,01,506.40; go ahead: the machine pays for itself and leaves a gain (the unit is also still owned)",
+    "questionText": "A dairy farmer can buy an automatic milking unit for ₹7,00,000, paying ₹1,00,000 down and borrowing the rest at 12% p.a. compounded monthly for 4 years. [Use (1.01)⁻⁴⁸ = 0.6203] (i) Find the EMI. (ii) Find the total he pays for the unit (down payment + all EMIs). (iii) Find the least extra monthly income over the 4 years at which the unit pays for itself in that time. (iv) He expects ₹20,000 a month more. Should he buy it? (v) What is his expected net gain over the 4 years?",
+    "answer": "(i) ₹15,801.95 (ii) ₹8,58,493.60 (iii) ₹17,885.28 (iv) yes (v) ₹1,01,506.40",
     "solutionSteps": [
-      "[1 mark] Loan = 7,00,000 − 1,00,000 = ₹6,00,000; i = 0.01, n = 48.",
       "[1 mark] (i) EMI = 6,00,000 × 0.01/(1 − 0.6203) = ₹15,801.95.",
-      "[1 mark] (ii) Interest = 48 × 15,801.95 − 6,00,000 = ₹1,58,493.60.",
-      "[1 mark] (iii) Extra profit ₹20,000 ≥ EMI ₹15,801.95, so it covers the EMI.",
-      "[1 mark] (iv) Net gain = 48 × 20,000 − 1,00,000 − 48 × 15,801.95 = ₹1,01,506.40; advice: go ahead: the machine pays for itself and leaves a gain (the unit is also still owned)."
+      "[1 mark] (ii) Total = 1,00,000 + 48 × 15,801.95 = ₹8,58,493.60.",
+      "[1 mark] (iii) Least income = 8,58,493.60 ÷ 48 = ₹17,885.28 a month.",
+      "[1 mark] (iv) ₹20,000 > ₹17,885.28, so the unit pays for itself within the loan term: buy it.",
+      "[1 mark] (v) Net gain = 48 × 20,000 − 8,58,493.60 = ₹1,01,506.40."
     ],
-    "finalAnswer": "(i) ₹15,801.95 (ii) ₹1,58,493.60 (iii) yes (iv) ₹1,01,506.40; go ahead: the machine pays for itself and leaves a gain (the unit is also still owned)",
+    "finalAnswer": "(i) ₹15,801.95 (ii) ₹8,58,493.60 (iii) ₹17,885.28 (iv) yes (v) ₹1,01,506.40",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4351,15 +4351,15 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Mr and Mrs Sen together take home ₹90,000 a month and have saved ₹12,00,000. A bank lends for 20 years at 8.4% p.a. compounded monthly, keeps the EMI at most 40% of take-home pay, and lends at most 80% of a flat's price. [Use (1.007)⁻²⁴⁰ = 0.1875] Based on the above information, answer the following questions: (i) Find the largest EMI the bank will allow. (ii) Find the largest loan they can get. (iii)(a) Find the costliest flat they can buy, keeping both bank rules and using their savings for the rest.",
-    "answer": "(i) ₹36,000 (ii) ₹41,78,571.43 (iii)(a) ₹52,23,214.29",
+    "questionText": "Mr and Mrs Sen together take home ₹90,000 a month and have saved ₹9,00,000 for the down payment. A bank lends for 20 years at 8.4% p.a. compounded monthly; it keeps the EMI at most 40% of take-home pay and lends at most 80% of a flat's price, so the buyers must pay at least 20% themselves. [Use (1.007)⁻²⁴⁰ = 0.1875] Based on the above information, answer the following questions: (i) Find the largest EMI the bank will allow. (ii) Find the largest loan the EMI rule allows. (iii)(a) Find the costliest flat they can buy, and the loan they would take for it.",
+    "answer": "(i) ₹36,000 (ii) ₹41,78,571.43 (iii)(a) ₹45,00,000; loan ₹36,00,000",
     "solutionSteps": [
       "[1 mark] (i) 40% of 90,000 = ₹36,000.",
       "[1 mark] (ii) P = 36,000 × (1 − 0.1875)/0.007 = ₹41,78,571.43.",
-      "[1 mark] (iii)(a) With all their savings: price ≤ 41,78,571.43 + 12,00,000 = ₹53,78,571.43. The 80% rule: price ≤ 41,78,571.43/0.8 = ₹52,23,214.29.",
-      "[1 mark] Both must hold, so the costliest flat is ₹52,23,214.29."
+      "[1 mark] (iii)(a) The EMI rule allows a price up to 41,78,571.43 + 9,00,000 = ₹50,78,571.43. The 80% rule: their ₹9,00,000 must be at least 20% of the price, so price ≤ 9,00,000/0.2 = ₹45,00,000.",
+      "[1 mark] Both rules must hold, so the costliest flat is ₹45,00,000, with a loan of 45,00,000 − 9,00,000 = ₹36,00,000 (80% of the price, and within the EMI limit)."
     ],
-    "finalAnswer": "(i) ₹36,000 (ii) ₹41,78,571.43 (iii)(a) ₹52,23,214.29",
+    "finalAnswer": "(i) ₹36,000 (ii) ₹41,78,571.43 (iii)(a) ₹45,00,000; loan ₹36,00,000",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4378,7 +4378,7 @@ export const C12A_EMI_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Mr and Mrs Sen together take home ₹90,000 a month and have saved ₹12,00,000. A bank lends for 20 years at 8.4% p.a. compounded monthly, keeps the EMI at most 40% of take-home pay, and lends at most 80% of a flat's price. [Use (1.007)⁻²⁴⁰ = 0.1875] Based on the above information, answer the following questions: (i) Find the largest EMI the bank will allow. (ii) Find the largest loan they can get. (iii)(b) If they borrow the largest loan, find the total interest they will pay over 20 years.",
+    "questionText": "Mr and Mrs Sen together take home ₹90,000 a month and have saved ₹9,00,000 for the down payment. A bank lends for 20 years at 8.4% p.a. compounded monthly; it keeps the EMI at most 40% of take-home pay and lends at most 80% of a flat's price, so the buyers must pay at least 20% themselves. [Use (1.007)⁻²⁴⁰ = 0.1875] Based on the above information, answer the following questions: (i) Find the largest EMI the bank will allow. (ii) Find the largest loan the EMI rule allows. (iii)(b) If they borrow the largest loan the EMI rule allows, find the total interest they will pay over 20 years.",
     "answer": "(i) ₹36,000 (ii) ₹41,78,571.43 (iii)(b) ₹44,61,428.57",
     "solutionSteps": [
       "[1 mark] (i) 40% of 90,000 = ₹36,000.",
