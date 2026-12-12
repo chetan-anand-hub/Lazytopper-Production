@@ -30,6 +30,8 @@ const assert = require('node:assert/strict');
 
 const { createCheckSolutionRoute } = require('../routes/checkSolution.cjs');
 const grading = require('./index.cjs');
+// GRADER-SETUP-B-1 (owner rulings 12 Dec 2026): GRADER_SETUP_B_DISABLED=1 restores the previous rules (ruling 3 of 5 Oct 2026).
+const SETUP_B_OFF = process.env.GRADER_SETUP_B_DISABLED === '1';
 const O = require('../routes/objectiveScoring.cjs');
 const { falseEqualities, compareFinalAnswer, fudgedFactorisation } = require('./verify.cjs');
 const { copiesScheme } = require('./postprocess.cjs');
@@ -254,7 +256,12 @@ test('§C2.7 two departures in ONE part are a contradiction and fail safe to no 
   assert.equal(r.departureKind, null);
 });
 
-test('§C2.8 a wrongly FORMED equation then solved: forming mark lost, solving marks kept; the prompt says so and the retired doctrine is gone', async () => {
+// GRADER-SETUP-B-1 (owner ruling 12 Dec 2026, option B — supersedes ruling 3): a wrong SET-UP loses the set-up step AND the
+// steps that depend on it. WHICH steps depend on it is the MODEL's judgement (the prompt): the server never zeroes a step the
+// model credited for a set-up error. The reply below is the old ruling-3 shape (solving steps credited), so its marks are kept on
+// both settings — the recorded set-up error also explains the wrong final answer, so B5 does not fire (§SB.5). The option-B reply
+// shape (dependent steps 0) and its follow-through are pinned in §SB.1.
+test('§C2.8 a wrongly FORMED equation: the prompt states the option-B rule (the old ruling 3 under the kill switch); the reply\'s own marks are kept and the retired doctrine is gone', async () => {
   const steps = [
     S({ description: 'Forms the equation', studentWork: 'x + (x + 2) = 30', status: 'incorrect', marksAwarded: 0, marksDeducted: 1, mistakeType: 'conceptual' }),
     S({ description: 'Solves it', studentWork: '2x = 28, x = 14' }),
@@ -265,7 +272,11 @@ test('§C2.8 a wrongly FORMED equation then solved: forming mark lost, solving m
   assert.deepEqual(r.annotatedSteps.map((s) => s.marksAwarded), [0, 1, 1]);
   assert.equal(r.marksAwarded, 2);
   const p = h.prompt();
-  assert.ok(p.includes('(c) FORMED WRONGLY'));
+  if (SETUP_B_OFF) assert.ok(p.includes('(c) FORMED WRONGLY'));
+  else {
+    assert.ok(p.includes('(c) WRONG SET-UP (owner ruling, 12 Dec 2026)') && !p.includes('(c) FORMED WRONGLY'));
+    assert.ok(p.includes('solving the wrong equation correctly earns NOTHING'));
+  }
   assert.ok(p.includes('Any other miscopy is NEVER a departure and never zeroes later work.'));
   assert.ok(p.includes('A miscopy that changes NO value used in the working (an immaterial transcription) is NOT penalised at all.'), 'D26: the immaterial miscopy rule');
   assert.ok(p.includes('is answering a DIFFERENT PROBLEM (departureKind "different-problem")'), 'D26: a miscopy that removes what is tested');
@@ -379,8 +390,10 @@ test('§C4.4 a stored final answer the student\'s value does not contain blocks 
   const steps = [S({ studentWork: 'HCF of 825, 675 and 450', marksAwarded: 2 }), S({ description: 'Final answer', studentWork: 'Length = 65 cm' })];
   const h = harness({ replies: [REPLY(R(1, steps, { finalAnswerCorrect: true, studentFinalAnswer: '65 cm' }))] });
   const r = (await h.single(single({ finalAnswer: '75 cm' }))).body;
-  assert.equal(r.marksAwarded, 2.5);
-  assert.equal(r.annotatedSteps[1].teacherAnnotation, '½ Your final answer does not match the correct value — re-check this step.');
+  // GRADER-SETUP-B-1 (B5, owner ruling 12 Dec 2026): every step ticked, the key does not match, no recorded slip explains it ⇒ the
+  // step stating the answer earns 0 for it (was: only the −½ cap, 2.5 with "½ Your final answer does not match …").
+  assert.equal(r.marksAwarded, SETUP_B_OFF ? 2.5 : 2);
+  assert.equal(r.annotatedSteps[1].teacherAnnotation, SETUP_B_OFF ? '½ Your final answer does not match the correct value — re-check this step.' : '× ' + grading.SETUP_B_WRONG_FINAL_ANSWER_ANNOTATION);
   assert.equal(compareFinalAnswer('65 cm', '75 cm'), 'mismatch');
   // CONTROL: the matching value earns full marks.
   const ok = harness({ replies: [REPLY(R(1, steps, { finalAnswerCorrect: true, studentFinalAnswer: '75 cm' }))] });
@@ -646,7 +659,8 @@ const LOST_TABLE = [
   ['objective wrong, with working', LETTER_MCQ({ qNumber: 5, textAnswer: 'Answer: (c) since the slopes match' }), R(5, [S({ studentWork: 'Answer: (c) since the slopes match', status: 'incorrect', marksAwarded: 0, mistakeType: 'conceptual' })]), 0, { conceptual: 1 }],
   ['objective right', LETTER_MCQ({ qNumber: 6, textAnswer: '(a)' }), R(6, [S({ studentWork: '(a)', mistakeType: 'silly' })]), 1, {}],
   ['arithmetic flag', sq(7, { marks: 2 }), R(7, [S(), S({ studentWork: '1232/308 = 8' })]), 1.5, { calculation: 0.5 }], // PR-2b: a flag costs ½
-  ['key mismatch cap', sq(8, { marks: 2, finalAnswer: '75 cm' }), R(8, [S(), S({ studentWork: 'Length = 65 cm' })], { finalAnswerCorrect: true, studentFinalAnswer: '65 cm' }), 1.5, { untyped: 0.5 }],
+  // GRADER-SETUP-B-1 (B5): the unexplained wrong answer's step earns 0 (was 1.5, untyped 0.5 — the −½ cap only).
+  ['key mismatch cap', sq(8, { marks: 2, finalAnswer: '75 cm' }), R(8, [S(), S({ studentWork: 'Length = 65 cm' })], { finalAnswerCorrect: true, studentFinalAnswer: '65 cm' }), SETUP_B_OFF ? 1.5 : 1, { untyped: SETUP_B_OFF ? 0.5 : 1 }],
 ];
 const MISMATCH_Q = (n) => sq(n, { textAnswer: 'Photosynthesis makes glucose in the leaves.' });
 const MISMATCH_R = (n) => R(n, [S({ status: 'incorrect', marksAwarded: 0, marksDeducted: 3 })], { addressesQuestion: 'no', mismatchEvidence: { question: 'x^2 - 2x - 8 = 0', work: 'Photosynthesis makes glucose' } });
@@ -959,10 +973,12 @@ test('§C2.12 ★ the August §13.1b rule on the MULTI-question path (C&I multi,
     ['typed set', sheet(qs()), REPLY(...results)],
   ]) {
     const body = (await harness({ replies: [reply] }).sheet(req)).body;
-    assert.deepEqual(body.results.map((r) => r.marksAwarded), [3, 2, 3.5], label);
+    // GRADER-SETUP-B-1 (B5, owner ruling 12 Dec 2026): Q3's "x = 5" is wrong, every step ticked, no slip recorded ⇒ the step stating
+    // it earns 0 (was 3.5 — only full marks withheld). Q9 is unchanged: its wrong answer IS explained by the recorded count slip.
+    assert.deepEqual(body.results.map((r) => r.marksAwarded), [3, 2, SETUP_B_OFF ? 3.5 : 3], label);
     const q9 = body.results[1].annotatedSteps;
     assert.deepEqual([q9[0].marksAwarded + q9[1].marksAwarded, q9[2].marksAwarded], [1, 1], label + ': Q9 (i) 1/2 — method credit kept — and (ii) 1/1');
-    assert.deepEqual(body.results[2].annotatedSteps.map((s) => s.marksAwarded), [1, 1, 1, 0.5], label + ': only FULL marks are withheld (13.1b)');
+    assert.deepEqual(body.results[2].annotatedSteps.map((s) => s.marksAwarded), SETUP_B_OFF ? [1, 1, 1, 0.5] : [1, 1, 1, 0], label + (SETUP_B_OFF ? ': only FULL marks are withheld (13.1b)' : ': the earlier steps stand; the unexplained wrong answer earns 0 (B5)'));
     assert.ok(body.results.every((r) => r.questionDepartureError === false), label + ': nothing here is a departure');
   }
 });
@@ -3605,4 +3621,202 @@ test('§GC1.9 delta review — a form demand is read from the QUESTION TEXT the 
   assert.equal(nqr(gcQ({ questionText: 'General instruction: give every answer correct to two decimal places. An electric iron of 1 kW runs on 220 V. Find the current drawn.' }), raw(), { acceptsV2: true }).marksAwarded, 1);
   // a paper-level field is NOT read (no such field exists on any request today) — pinned so the gap is visible
   assert.equal(nqr(gcQ({ instructions: 'Give every answer correct to two decimal places.' }), raw(), { acceptsV2: true }).marksAwarded, 2);
+});
+
+/* ══ §SB · GRADER-SETUP-B-1 — OWNER RULINGS 12 DEC 2026 (option B) ══════════════════════════════════════════════════════
+   (B1) a WRONG SET-UP loses the set-up step and every later step that depends on it; only a value COPIED (silly) or PERFORMED
+        (calculation) wrongly is carried forward. (B2) across parts: the same. (B3) a check on a carried wrong value earns
+        nothing. (B4) a ✓ whose own comment says wrong is downgraded (ported from Class 12). (B5) a wrong final answer that no
+        recorded error explains: the step stating it earns 0. Kill switch GRADER_SETUP_B_DISABLED=1 — the PROMPT reads it at process
+        start (spawned below), postprocess per grade (toggled in-process below). New gradings only: nothing here re-grades. */
+const withSetupB = async (off, fn) => {
+  const was = process.env.GRADER_SETUP_B_DISABLED;
+  if (off) process.env.GRADER_SETUP_B_DISABLED = '1'; else delete process.env.GRADER_SETUP_B_DISABLED;
+  try { return await fn(); } finally { if (was === undefined) delete process.env.GRADER_SETUP_B_DISABLED; else process.env.GRADER_SETUP_B_DISABLED = was; }
+};
+const sbStep = (n, av, aw, status, ann, mt = null, o = {}) => ({ stepNumber: n, description: 'd' + n, studentWork: 'w' + n, status, marksAvailable: av, marksAwarded: aw, marksDeducted: av - aw, teacherAnnotation: ann, mistakeType: mt, correctedWorking: null, ...o });
+const sbQ = (marks, o = {}) => ({ qNumber: 1, marks, questionText: 'Solve the system of equations.', textAnswer: 'typed', ...o });
+const sbRun = (q, steps, o = {}) => nqr(q, { addressesQuestion: 'yes', finalAnswerCorrect: false, studentFinalAnswer: null, teacherNote: 'n', annotatedSteps: steps, ...o }, { acceptsV2: true });
+
+// The rulebook (prompt.cjs rulesText) sha256 on trunk 95224547 (origin/base/approved-thru-437 at branch time), every transport and
+// subject mode, all other switches unset — measured 12 Dec 2026 by rendering trunk's own prompt.cjs (git archive).
+const TRUNK_95224547_RULEBOOK = {
+  "typedOnly/science": "e774a5466653dc1555d93e9f87ea111fe576641bb335cdfa2c9c141e4e73c4d0",
+  "typedOnly/auto": "520d16fa3ff5c501c528de6090556c7d136834c1eef38bff86ff60d2b08bef55",
+  "typedOnly/maths": "3e03700877f5287ef2b98fb5937ba2e337f6515e6da03e2eb32bd913ce18f427",
+  "perQuestionParts/science": "353dde641cfc0ea96a3a20186e0c8c65545abe32127c843aab9e1829bc242877",
+  "perQuestionParts/auto": "ece7ceabd2d12b5d095c12c4357a518b177a8fe2b402e4632303f99648de0985",
+  "perQuestionParts/maths": "0a93f68b59c96b8ccc09b082500a99c12e72c64472f733006e9e2c26f048986b",
+  "document/science": "66dac1221beaec52a5533e1db3c00e04d1e4bc1ea54a7be99d541fd992d70eeb",
+  "document/auto": "2e4544adf6b971ea6c12b19f0eeda5114f1d769bec79dc796917aa0bf470a80e",
+  "document/maths": "07fb34331022d4a650c960ec63d3c3b2781fbda003e7a340d0b4f5bf04aa9f86",
+};
+const SB_RULEBOOK_SHAS = `
+  const crypto = require('crypto');
+  const P = require(${JSON.stringify(require('path').join(__dirname, 'prompt.cjs'))});
+  const out = {};
+  for (const transport of ['typedOnly', 'perQuestionParts', 'document']) for (const subjectMode of ['science', 'auto', 'maths']) {
+    out[transport + '/' + subjectMode] = crypto.createHash('sha256').update(P.rulesText({ transport, hasAnyTyped: true, anyScheme: false, subjectMode, docMime: 'application/pdf' })).digest('hex');
+  }
+  process.stdout.write(JSON.stringify(out));`;
+const sbShasUnder = (extra) => {
+  const env = { ...process.env, ...extra };
+  for (const k of ['GRADER_SCIFACT_1_DISABLED', 'GRADER_TYPE_1_DISABLED', 'GRADING_SECOND_LOOK_DISABLED', 'GRADER_HALFMARK_1M_DISABLED', 'GRADER_STATESYM_DISABLED']) delete env[k];
+  if (!('GRADER_SETUP_B_DISABLED' in extra)) delete env.GRADER_SETUP_B_DISABLED;
+  const out = require('child_process').spawnSync(process.execPath, ['-e', SB_RULEBOOK_SHAS], { encoding: 'utf8', env });
+  assert.equal(out.status, 0, out.stderr);
+  return JSON.parse(out.stdout);
+};
+
+test('§SB.0 ★★ kill switch: GRADER_SETUP_B_DISABLED=1 renders the trunk rulebook BYTE-FOR-BYTE on every transport and subject; the default moves every one', () => {
+  assert.deepEqual(sbShasUnder({ GRADER_SETUP_B_DISABLED: '1' }), TRUNK_95224547_RULEBOOK);
+  const on = sbShasUnder({});
+  for (const k of Object.keys(TRUNK_95224547_RULEBOOK)) assert.notEqual(on[k], TRUNK_95224547_RULEBOOK[k], k + ': the default moved');
+});
+
+test('§SB.1 ★ (B1) the rulebook states option B on BOTH entry points; the kill switch keeps ruling 3', async () => {
+  const single1 = harness({ replies: [REPLY(R(1, [S()]))] });
+  await single1.single(single());
+  const sheet1 = harness({ replies: [REPLY(R(1, [S()]))] });
+  await sheet1.sheet(sheet([sq(1)]));
+  for (const p of [single1.prompt(), sheet1.prompt()]) {
+    if (SETUP_B_OFF) {
+      assert.ok(p.includes('(c) FORMED WRONGLY') && p.includes('the SOLVING steps earn their marks (ECF)'));
+      assert.ok(p.includes('earns HALF its marks') && !p.includes('WRONG SET-UP'));
+      continue;
+    }
+    assert.ok(p.includes('(c) WRONG SET-UP (owner ruling, 12 Dec 2026)'), 'ECF (c)');
+    assert.ok(p.includes('ONLY a value COPIED wrongly (a) or an operation PERFORMED wrongly (b) is carried forward'), 'only (a)/(b) carry');
+    assert.ok(p.includes('A wrong set-up is NOT a departure: never set "isDeparture" for it'), 'not a departure');
+    assert.ok(p.includes('DEPARTURE — ONLY TWO KINDS ZERO LATER WORK AS A DEPARTURE'), 'departure heading');
+    assert.ok(p.includes('(d) A VERIFICATION / CHECK step applied to a carried-forward WRONG value') && !p.includes('that is carried forward (mistakeType null), not a presentation'), 'B3');
+    assert.ok(p.includes("where the earlier value came from a WRONG SET-UP (ERROR CARRIED FORWARD (c)), the later part's steps that depend on it earn NOTHING"), 'B2 PARTS');
+    assert.ok(p.includes('UNLESS that value came from a WRONG SET-UP'), 'B2 case law 6');
+    assert.ok(p.includes('A wrong QUANTITY CHOSEN for a formula is not this case'), 'case law 1');
+    assert.ok(!p.includes('earns HALF its marks') && p.includes('solving the wrong equation correctly earns nothing'), 'case law 11');
+    assert.ok(p.includes('The step that STATES a wrong final answer never earns its answer mark'), 'B5 FINAL ANSWER');
+    assert.ok(!p.includes('ruling 3: the forming marks are lost and the solving marks are earned'), 'the superseded doctrine is gone');
+  }
+});
+
+test('§SB.2 ★ (B1) a wrong SET-UP ("conceptual") closes follow-through for the rest of its part — a later slip does not re-open it; the kill switch restores (ruling 3)', async () => {
+  const steps = () => [
+    sbStep(1, 1, 0.5, 'partial', '½ 3 × 4 written as 11', 'calculation'),
+    sbStep(2, 1, 0, 'incorrect', '× The system set up is the wrong one', 'conceptual'),
+    sbStep(3, 2, 1, 'partial', '½ solved from the set-up above'),
+  ];
+  assert.equal((await withSetupB(false, () => sbRun(sbQ(4), steps()))).annotatedSteps[2].marksAwarded, 1, 'option B: no follow-through after the wrong set-up');
+  assert.equal((await withSetupB(true, () => sbRun(sbQ(4), steps()))).annotatedSteps[2].marksAwarded, 2, 'kill switch: ruling 3 restores');
+  // a slip AFTER the wrong set-up, in the same part, does not re-open it
+  const after = () => [
+    sbStep(1, 1, 0, 'incorrect', '× wrong equation formed', 'conceptual'),
+    sbStep(2, 1, 0.5, 'partial', '½ 19 × 4 written as 72', 'calculation'),
+    sbStep(3, 2, 1, 'partial', '½ solved on'),
+  ];
+  assert.equal((await withSetupB(false, () => sbRun(sbQ(4), after()))).annotatedSteps[2].marksAwarded, 1, 'still closed');
+  // CONTROL: a slip alone still carries forward (rulings 2 / (a) (b) unchanged)
+  const slipOnly = () => [sbStep(1, 1, 0.5, 'partial', '½ 3 × 4 written as 11', 'calculation'), sbStep(2, 2, 1, 'partial', '½ from the slip')];
+  assert.equal((await withSetupB(false, () => sbRun(sbQ(3), slipOnly()))).annotatedSteps[1].marksAwarded, 2, 'a performed slip: ECF as before');
+  // CONTROL: a slip in ANOTHER part is untouched by a set-up error in this one
+  const parts = () => [
+    sbStep(1, 1, 0, 'incorrect', '× wrong model', 'conceptual', { part: '(i)' }),
+    sbStep(2, 1, 0.5, 'partial', '½ slip', 'calculation', { part: '(ii)' }),
+    sbStep(3, 2, 1, 'partial', '½ from the slip', null, { part: '(ii)' }),
+  ];
+  assert.equal((await withSetupB(false, () => sbRun(sbQ(4), parts()))).annotatedSteps[2].marksAwarded, 2, 'per part');
+});
+
+test('§SB.3 ★ (B3) a VERIFICATION / CHECK step on a carried wrong value is not restored by follow-through; another step is (control); kill switch restores', async () => {
+  const steps = (desc) => [
+    sbStep(1, 1, 0.5, 'partial', '½ a root slip', 'calculation'),
+    sbStep(2, 1, 0, 'incorrect', '× the check fails', null, { description: desc }),
+  ];
+  assert.equal((await withSetupB(false, () => sbRun(sbQ(2), steps('Verification of the sum of roots')))).annotatedSteps[1].marksAwarded, 0, 'a check on a wrong value earns nothing');
+  assert.equal((await withSetupB(false, () => sbRun(sbQ(2), steps('Checks the answer')))).annotatedSteps[1].marksAwarded, 0, '"check" too');
+  assert.equal((await withSetupB(false, () => sbRun(sbQ(2), steps('Finds the other root')))).annotatedSteps[1].marksAwarded, 1, 'CONTROL: ordinary working earns ECF');
+  assert.equal((await withSetupB(true, () => sbRun(sbQ(2), steps('Verification of the sum of roots')))).annotatedSteps[1].marksAwarded, 1, 'kill switch: the old "carried forward" credit');
+});
+
+test('§SB.4 ★ (B4) ported from Class 12 (CBSE instruction 6): a ✓ whose own comment says wrong earns 0; an ECF tick keeps its marks; a correction alone is dropped; a weak implication + correction is −½; not restored by follow-through; kill switch: unchanged', async () => {
+  const base = () => [
+    sbStep(1, 1, 1, 'correct', '✓ Correct determinant'),
+    sbStep(2, 1, 1, 'correct', '✓ Incorrect final values', null, { correctedWorking: 'x = 0' }),
+    sbStep(3, 1, 0, 'incorrect', '× wrong system', 'conceptual'),
+  ];
+  const on = await withSetupB(false, () => sbRun(sbQ(3), base()));
+  assert.deepEqual([on.annotatedSteps[1].marksAwarded, on.annotatedSteps[1].status], [0, 'incorrect']);
+  assert.match(on.annotatedSteps[1].teacherAnnotation, /^× Incorrect final values/);
+  assert.equal(on.marksAwarded, 1);
+  assert.ok(on.annotatedSteps.every((st) => !('statusContradiction' in st)), 'Class 10 response shape unchanged: the flag stays internal');
+  const off = await withSetupB(true, () => sbRun(sbQ(3), base()));
+  assert.deepEqual([off.annotatedSteps[1].marksAwarded, off.annotatedSteps[1].status], [1, 'correct'], 'kill switch: as trunk');
+  const ecf = base(); Object.assign(ecf[1], { correctedWorking: null, teacherAnnotation: '✓ Correct working from your earlier value (ECF); the error in step 1 is not charged again.' });
+  assert.equal((await withSetupB(false, () => sbRun(sbQ(3), ecf))).annotatedSteps[1].marksAwarded, 1, 'an ECF tick keeps its marks');
+  const corr = base(); corr[1].teacherAnnotation = '✓ Correct adjoint';
+  const oc = (await withSetupB(false, () => sbRun(sbQ(3), corr))).annotatedSteps[1];
+  assert.deepEqual([oc.marksAwarded, oc.correctedWorking], [1, null], 'a correction beside a right step is dropped');
+  const weak = base(); weak[1].teacherAnnotation = '✓ Here x should be 3';
+  assert.equal((await withSetupB(false, () => sbRun(sbQ(3), weak))).annotatedSteps[1].marksAwarded, 0.5, 'weak implication + correction: −½');
+  const neg = base(); Object.assign(neg[1], { teacherAnnotation: '✓ No error here, well done', correctedWorking: null });
+  assert.equal((await withSetupB(false, () => sbRun(sbQ(3), neg))).annotatedSteps[1].marksAwarded, 1, 'a negated verdict is not a verdict');
+  // not restored by follow-through (the Class 12 live r7 Q4 shape, on a Class 10 question)
+  const r7 = () => [
+    sbStep(1, 1, 1, 'correct', '✓ |A| = -1 correctly evaluated'),
+    sbStep(2, 1.5, 0.5, 'partial', '½ A11 sign is wrong', 'calculation'),
+    sbStep(3, 0.5, 0.5, 'correct', '✓ Did not write A⁻¹ explicitly, and used incorrect adj A'),
+    sbStep(4, 0.5, 0, 'incorrect', '× The coefficient matrix is Aᵀ, not A', 'conceptual'),
+    sbStep(5, 1.5, 1.5, 'correct', '✓ Incorrect values for x, y, z resulting from using A⁻¹ instead of (A⁻¹)ᵀ and wrong cofactors'),
+  ];
+  const o = await withSetupB(false, () => sbRun(sbQ(5), r7()));
+  assert.equal(o.annotatedSteps[4].marksAwarded, 0);
+  assert.equal(o.marksAwarded, 1.5, 'as Class 12 grades it');
+});
+
+test('§SB.5 ★ (B5) a WRONG final answer that no recorded error explains: the step stating it earns 0 — not only the −½ cap; the controls keep today\'s marks', async () => {
+  const ticked = () => [sbStep(1, 1, 1, 'correct', '✓'), sbStep(2, 1, 1, 'correct', '✓'), sbStep(3, 1, 1, 'correct', '✓ x = 5', null, { studentWork: 'x = 5' })];
+  const on = await withSetupB(false, () => sbRun(sbQ(3), ticked()));
+  assert.deepEqual(on.annotatedSteps.map((st) => st.marksAwarded), [1, 1, 0]);
+  assert.equal(on.annotatedSteps[2].teacherAnnotation, '× ' + grading.SETUP_B_WRONG_FINAL_ANSWER_ANNOTATION);
+  assert.equal(on.annotatedSteps[2].mistakeType, null, 'no cause is guessed');
+  assert.equal((await withSetupB(true, () => sbRun(sbQ(3), ticked()))).marksAwarded, 2.5, 'kill switch: the −½ cap only');
+  // the stored key decides too: a mismatch with the model saying "right"
+  assert.equal((await withSetupB(false, () => sbRun(sbQ(3, { finalAnswer: 'x = 4' }), ticked(), { finalAnswerCorrect: true, studentFinalAnswer: 'x = 5' }))).marksAwarded, 2);
+  // the step STATING the answer is found by the quoted final answer (a later verification line is not it)
+  const withCheck = () => [sbStep(1, 1, 1, 'correct', '✓'), sbStep(2, 1, 1, 'correct', '✓', null, { studentWork: 'x = 5' }), sbStep(3, 1, 1, 'correct', '✓', null, { studentWork: 'Check: 5 + 0 = 5' })];
+  assert.deepEqual((await withSetupB(false, () => sbRun(sbQ(3), withCheck(), { studentFinalAnswer: 'x = 5' }))).annotatedSteps.map((st) => st.marksAwarded), [1, 0, 1]);
+  // CONTROLS — today's marks: a recorded copied / performed slip explains it (ECF); a recorded wrong set-up explains it; a key that
+  // MATCHES outranks the verdict; a multi-part question on the verdict alone; a step already charged with a recorded reason.
+  const slip = ticked(); Object.assign(slip[1], { status: 'partial', marksAwarded: 0.5, marksDeducted: 0.5, mistakeType: 'calculation' });
+  assert.deepEqual((await withSetupB(false, () => sbRun(sbQ(3), slip))).annotatedSteps.map((st) => st.marksAwarded), [1, 0.5, 1], 'explained by a performed slip');
+  const copied = ticked(); Object.assign(copied[0], { status: 'incorrect', marksAwarded: 0, marksDeducted: 1, mistakeType: 'silly' });
+  assert.equal((await withSetupB(false, () => sbRun(sbQ(3), copied))).annotatedSteps[2].marksAwarded, 1, 'explained by a copied slip');
+  const setup = ticked(); Object.assign(setup[0], { status: 'incorrect', marksAwarded: 0, marksDeducted: 1, mistakeType: 'conceptual' });
+  assert.equal((await withSetupB(false, () => sbRun(sbQ(3), setup))).annotatedSteps[2].marksAwarded, 1, 'a recorded wrong set-up: dependence is the model\'s call');
+  assert.equal((await withSetupB(false, () => sbRun(sbQ(3, { finalAnswer: 'x = 5' }), ticked(), { studentFinalAnswer: 'x = 5' }))).annotatedSteps[2].marksAwarded, 0.5, 'the key matches: only the model-verdict −½ cap, as today (B5 would give 0)');
+  const multi = ticked().map((st, i) => ({ ...st, part: i < 2 ? '(i)' : '(ii)' }));
+  assert.equal((await withSetupB(false, () => sbRun(sbQ(3), multi))).annotatedSteps[2].marksAwarded, 0.5, 'multi-part on the verdict alone (which part is wrong is unknown): only the −½ cap, as today');
+  const typed = ticked(); Object.assign(typed[2], { status: 'partial', marksAwarded: 0.5, marksDeducted: 0.5, mistakeType: 'presentation', teacherAnnotation: '½ use the exact term' });
+  assert.equal((await withSetupB(false, () => sbRun(sbQ(3), typed))).annotatedSteps[2].marksAwarded, 0.5, 'already charged with a recorded reason');
+  assert.equal((await withSetupB(false, () => sbRun(sbQ(3), ticked(), { finalAnswerCorrect: undefined }))).annotatedSteps[2].marksAwarded, 1, 'no stated verdict, no key: unchanged');
+});
+
+test('§SB.4b (B4) statusContradiction — the Class 12 unit cases, verbatim, plus the self-correction ticks the golden replay found', () => {
+  const { statusContradiction: sc } = require('./statusContradiction.cjs');
+  const st = (a, c, status = 'correct', m = 1) => ({ status, marksAwarded: m, teacherAnnotation: a, correctedWorking: c });
+  const LIVE = '✓ Incorrect final values due to solving AX = B instead of \\(A^T X = B\\), along with an arithmetic slip in y';
+  assert.deepEqual(sc(st(LIVE, null)), { verdict: true, weak: false, ecf: false, corrected: false, saysWrong: true });
+  assert.deepEqual(sc(st('✓ Incorrect final values', 'x = 0')), { verdict: true, weak: false, ecf: false, corrected: true, saysWrong: true });
+  assert.deepEqual(sc(st('✓ fine', 'x = 0')), { verdict: false, weak: false, ecf: false, corrected: true, saysWrong: false });
+  assert.deepEqual(sc(st('✓ the value should be 3', null)), { verdict: false, weak: true, ecf: false, corrected: false, saysWrong: true });
+  for (const ecf of ['✓ Correct working from your earlier value (ECF); the error in step 2 is not charged again.', '✓ Carried forward correctly from the wrong determinant.', '✓ Correct method; the slip in the previous step is carried forward.'])
+    assert.equal(sc(st(ecf, null)).ecf, true, ecf);
+  for (const ok of [st('✓ No error here', null), st('✓ not wrong: equal form', null), st('✓ Correct', null), st('✓ Correct — you avoided the common mistake of forgetting the transpose.', null),
+    st('✓ Error-free working.', null), st('× Incorrect', 'x', 'incorrect', 0), st('✓ wrong', 'x', 'correct', 0),
+    // GRADER-SETUP-B-1 golden replay (GS-SUP-01, PARM7 Q5, GS-S09-b): the student caught their OWN error — not a verdict
+    st('✓ Correctly identified the conceptual error and substituted correctly into the sum formula', null),
+    st('✓ Recognized error and applied correct formula S₁₀', null),
+    st('✓ Initial arithmetic error correctly struck out and resolved; total resistance R = 30 Ω correct', null)])
+    assert.equal(sc(ok), null, ok.teacherAnnotation);
+  // CONTROL: an error word that IS a verdict on the step still is one
+  for (const bad of ['✓ There is an error in the sign', '✓ Incorrect values for x, y, z', '✓ arithmetic slip in y']) assert.equal(sc(st(bad, null)).verdict, true, bad);
 });

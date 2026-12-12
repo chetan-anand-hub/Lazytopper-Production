@@ -308,13 +308,16 @@ test('§11 the RE-BASELINE (runs/<id>/rebaseline.json) is digest-pinned: a tampe
     // A17 owner rulings 1 and 2 (GRADING-JOBS-1 J0) add two declared classes: the one fixed unit comment,
     // and a subjective non-attempt that is now NOT ATTEMPTED instead of a graded 0; ruling 3 as changed by the
     // owner 2026-10-06 adds the medium class (a Hinglish answer: ½ once, one fixed comment).
-    const DECLARED = ['v2-notGraded-field', 'detect-symbols-restored', 'd38-not-found-pending', 'd38-blank-slot-unattempted', 'a17-r1-units', 'a17-r2-not-attempted', 'a17-r3-medium', 'a17-rb-cap', 'g-conseq-1', 'g-mcq-habit-1', 'g-knowledge-evidence-1', 'g-balancing-1', 'g-missing-type-1'];
+    // GRADER-SETUP-B-1 (owner rulings 2026-12-12) adds g-setup-b-1: the server half of option B (a correction beside a right step
+    // dropped; a ✓ whose comment says wrong downgraded; an unexplained wrong answer's step at 0). On an entry of another class it is
+    // the `setupb` block (its label unchanged), peeled first in §11b.
+    const DECLARED = ['v2-notGraded-field', 'detect-symbols-restored', 'd38-not-found-pending', 'd38-blank-slot-unattempted', 'a17-r1-units', 'a17-r2-not-attempted', 'a17-r3-medium', 'a17-rb-cap', 'g-conseq-1', 'g-mcq-habit-1', 'g-knowledge-evidence-1', 'g-balancing-1', 'g-missing-type-1', 'g-setup-b-1'];
     assert.ok(keys.length > 0 && keys.every((k) => rb.entries[k].class.split('+').every((c) => DECLARED.includes(c))), 'only the declared classes');
     // A LEGACY grading body may change only by controller decision D38 (not found → pending; a blank
     // slot → unattempted) or an A17 owner ruling (1: the unit comment; 2: not attempted); the v2 field
     // and the detect restore never touch one.
     // MCQ-TYPE-2 (owner ruling 2026-10-23) adds g-mcq-habit-1: a RIGHT MCQ with flawed working keeps its type at 0 marks.
-    assert.ok(keys.filter((k) => !k.startsWith('detect:') && !/:V2\./.test(k)).every((k) => rb.entries[k].class.split('+').every((c) => /^(?:d38-|a17-|g-mcq-habit-1$|g-knowledge-evidence-1$|g-balancing-1$|g-missing-type-1$)/.test(c))), 'a legacy body changes only under D38, an A17 ruling, the MCQ-TYPE-2 ruling, the GRADER-QUALITY-1 knowledge-evidence ruling, the GRADER-BALANCE-1 balancing ruling or the MISSING-TYPE-1 ruling');
+    assert.ok(keys.filter((k) => !k.startsWith('detect:') && !/:V2\./.test(k)).every((k) => rb.entries[k].class.split('+').every((c) => /^(?:d38-|a17-|g-mcq-habit-1$|g-knowledge-evidence-1$|g-balancing-1$|g-missing-type-1$|g-setup-b-1$)/.test(c))), 'a legacy body changes only under D38, an A17 ruling, the MCQ-TYPE-2 ruling, the GRADER-QUALITY-1 knowledge-evidence ruling, the GRADER-BALANCE-1 balancing ruling, the MISSING-TYPE-1 ruling or the GRADER-SETUP-B-1 rulings');
     const ok = await evaluateRun(runDir);
     assert.deepStrictEqual([ok.integrity.changed, ok.integrity.rebaselined, ok.integrity.rebaselineStale.length], [0, keys.length, 0]);
     // CONTROL 1: one tampered `to` → that body counts as changed again.
@@ -339,13 +342,35 @@ test('§11b ★ J0-FIXUP — every A17 re-baseline entry is VERIFIED against its
   const quiet = { warn: console.warn, error: console.error };
   console.warn = () => {}; console.error = () => {};
   try {
-    const { loadRun, replayJob } = require('./lib/replay.cjs');
+    const { loadRun, replayJob: replayJobRaw } = require('./lib/replay.cjs');
     const { buildPlan, digest } = require('./lib/planner.cjs');
-    const { undoDelta, classViolations, diffBodies } = require('./lib/rebaselineClasses.cjs');
+    const { undoDelta, classViolations, diffBodies, setupbViolations, SETUPB_CLASS } = require('./lib/rebaselineClasses.cjs');
     const runDir = path.join(GOLDEN, 'runs', floor.runId);
     const R = loadRun(runDir);
-    const rb = R.rebaseline;
     const plan = Object.fromEntries(buildPlan({ includeDetect: true }).map((j) => [j.jobKey, j]));
+    // GRADER-SETUP-B-1 (owner rulings 2026-12-12): every entry carrying a `setupb` block is verified FIRST — it replays to its
+    // pinned `to`, undoing the g-setup-b-1 delta lands exactly on setupb.base, and the delta obeys the class rules
+    // (lib/rebaselineClasses.cjs setupbViolations). The rest of this test then checks the entry's OTHER classes on that peeled
+    // body, exactly as before (its `to` read as setupb.base).
+    const rb = JSON.parse(JSON.stringify(R.rebaseline));
+    const peeled = new Map();
+    const recOf = {};
+    for (const run of Object.keys(R.runs)) for (const rec of R.runs[run]) recOf['run' + run + ':' + rec.jobKey] = rec;
+    let setupbChecked = 0;
+    for (const [k, e] of Object.entries(R.rebaseline.entries)) {
+      if (!e.setupb) continue;
+      const rec = recOf[k];
+      const rep = await replayJobRaw(plan[rec.jobKey], rec, { config: R.manifest && R.manifest.config });
+      assert.strictEqual(digest(rep.body), e.to, k + ': the replayed body is the pinned one (g-setup-b-1)');
+      const prior = undoDelta(rep.body, e.setupb.delta);
+      assert.ok(prior && digest(prior) === e.setupb.base, k + ': undoing the g-setup-b-1 delta must land exactly on setupb.base');
+      assert.deepStrictEqual(setupbViolations(e.setupb.delta, rep.body), [], k + ' (g-setup-b-1)');
+      if (e.class === SETUPB_CLASS) { assert.strictEqual(e.setupb.base, e.from, k + ': a g-setup-b-1-only entry starts from the stored body'); delete rb.entries[k]; }
+      else { rb.entries[k] = { ...e, to: e.setupb.base }; delete rb.entries[k].setupb; peeled.set(rec, prior); }
+      setupbChecked += 1;
+    }
+    assert.ok(setupbChecked > 0, 'CONTROL: there are g-setup-b-1 entries to verify');
+    const replayJob = async (job, rec, cfg) => (peeled.has(rec) ? { body: JSON.parse(JSON.stringify(peeled.get(rec))) } : replayJobRaw(job, rec, cfg));
     const keys = Object.keys(rb.entries).filter((k) => /(^|\+)a17-/.test(rb.entries[k].class) || rb.entries[k].conseq || rb.entries[k].habit || rb.entries[k].balance || rb.entries[k].mtype);
     assert.ok(keys.length > 0, 'CONTROL: there are A17 entries to verify');
     const byKey = {};

@@ -26,7 +26,13 @@ const Q25 = require('../eval/golden/fixtures/grader-quality-1.ws-m-mix-02.json')
 
 const CASES = Object.fromEntries(FIX.cases.map((c) => [c.id, c]));
 const clone = (x) => JSON.parse(JSON.stringify(x));
-const withMarks = (marks, text) => (view) => { view.marks = marks; view.questionText = text; };
+// GRADER-SETUP-B-1: the fixtures are synthetic and carry no key of their own, so the planner job's stored final answer (another
+// question's — Quick Practice and Full Mock carry one) is cleared, as rulings.surfaces.suite.cjs's withMarks does. Under the
+// 12 Dec 2026 ruling (B5) a key mismatch zeroes the untyped step stating the answer, so a stale key would test the wrong thing.
+const withMarks = (marks, text) => (view, req) => {
+  view.marks = marks; view.questionText = text;
+  if (req && req.questions) { if ('finalAnswer' in view) view.finalAnswer = null; } else if (req && 'finalAnswer' in req) req.finalAnswer = null;
+};
 const typesOf = (out) => out.annotatedSteps.map((st) => [st.status, st.marksAwarded, st.mistakeType]);
 const run = (s, c, { steps, acceptsV2 = true, text, marks } = {}) => drive(s, {
   mutateTarget: withMarks(marks || c.marks, text || c.questionText), targetSteps: () => clone(steps || c.modelReply), acceptsV2,
@@ -336,7 +342,8 @@ test('GRADER-TYPE-1 B2 — GRADER_TYPE_1_DISABLED=1 restores the TRUNK PROMPT BY
   // GRADE-SECOND-LOOK-1: the trunk prompt now carries the unplacedAnswers ask (30cafe67…); with GRADING_SECOND_LOOK_DISABLED=1
   // as well it is the pre-second-look trunk c9c7d082…, which the acceptance test pins too.
   const TRUNK = '30cafe67f5b295207dab42af6f5b87669cf74f7553409e4408e5466944b346be';
-  const env = { ...process.env, GRADER_TYPE_1_DISABLED: '1' };
+  // GRADER-SETUP-B-1: the trunk this pins predates the SETUP-B rulebook text, so its switch is set too.
+  const env = { ...process.env, GRADER_TYPE_1_DISABLED: '1', GRADER_SETUP_B_DISABLED: '1' };
   delete env.NODE_TEST_CONTEXT; // a nested `node --test` inside a test run must report on its own stdout
   // routes/checkSolution.test.cjs §7.1 is the pinned-prompt acceptance test; under the switch it pins the TRUNK sha.
   const out = spawnSync(process.execPath, ['--test', '--test-name-pattern=§7.1 ★★ ACCEPTANCE', path.join(__dirname, '..', 'routes', 'checkSolution.test.cjs')], { encoding: 'utf8', env });

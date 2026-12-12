@@ -52,6 +52,18 @@
 //   g-missing-type-1      (MISSING-TYPE-1, owner ruling 2026-11-05 14:04; checked on its own, `mtype: { base, delta }`).
 //                         A BLANK step that lost marks untyped is settled: missing → unattempted (an asked-for
 //                         deliverable) or null → presentation (working not shown); its marks leave "untyped". No mark moves.
+//
+//   g-setup-b-1           (GRADER-SETUP-B-1, owner rulings 12 Dec 2026; checked on its own, `setupb: { base, delta }`). The
+//                         stored replies were written under the OLD prompt, so a replay can show only the SERVER half:
+//                         (B4) a ✓ step whose own comment says wrong is downgraded, and a correction beside a right step is
+//                         dropped; (B5) an unexplained wrong final answer's step earns 0; the follow-through restore no longer
+//                         reaches past a wrong set-up / onto a check / a downgraded step. ONLY, per question:
+//                         (a) a step's correctedWorking string → null on a step that ENDS "correct" (B4: COMMENTS_TRUTH);
+//                         (b) a step's marks go DOWN (never up), its status to "partial" / "incorrect", its marksDeducted up,
+//                             and its annotation ends as the B5 sentence, or as "× " / "½ " + the model's own comment (B4);
+//                         (c) a later step's tick becomes the fixed "worked correctly from your own earlier value" line;
+//                         (d) the question's mark (and percentage, marksLostByType, mistakeSummary, note) moves only with (b),
+//                             by exactly what its steps moved; the paper total by exactly what its questions moved.
 
 const R = require('../../../grading/rules.cjs');
 
@@ -326,6 +338,54 @@ function mtypeViolations(delta, toBody) {
   return out;
 }
 
+const SETUPB_CLASS = 'g-setup-b-1';
+const SETUPB_ECF_TICK = '✓ Worked correctly from your own earlier value (error carried forward), so no further mark is lost here.';
+/** g-setup-b-1 (GRADER-SETUP-B-1, owner rulings 12 Dec 2026) rule violations for ONE delta — see the header. */
+function setupbViolations(delta, toBody) {
+  const out = [];
+  const perResult = new Map();
+  let topGraded = null;
+  for (const [p, from, to] of delta) {
+    if (p.length === 1 && p[0] === 'gradedMarksAwarded') { topGraded = Number(to) - Number(from); continue; }
+    const at = p[0] === 'results' && Number.isInteger(p[1]) ? { prefix: p.slice(0, 2), rest: p.slice(2) } : { prefix: [], rest: p };
+    const key = JSON.stringify(at.prefix);
+    if (!perResult.has(key)) perResult.set(key, { result: getAt(toBody, at.prefix), steps: new Map(), marks: null });
+    const pr = perResult.get(key);
+    const r = at.rest;
+    if (!isObj(pr.result)) { out.push(p.join('.') + ': not inside a question result'); continue; }
+    if (r.length === 3 && r[0] === 'annotatedSteps' && Number.isInteger(r[1])) {
+      const step = (pr.result.annotatedSteps || [])[r[1]] || {};
+      if (r[2] === 'correctedWorking') {
+        if (!(typeof from === 'string' && to === null && step.status === 'correct')) out.push(p.join('.') + ': a correction may only be dropped from a step that ends correct');
+        continue;
+      }
+      if (r[2] === 'marksAwarded') { const d = Number(to) - Number(from); if (!(d < 0)) out.push(p.join('.') + ': marks only go down'); pr.steps.set(r[1], (pr.steps.get(r[1]) || 0) + d); continue; }
+      if (r[2] === 'marksDeducted') { if (!(Number(to) > Number(from))) out.push(p.join('.') + ': a deduction only goes up'); continue; }
+      if (r[2] === 'status') { if (!['partial', 'incorrect'].includes(to)) out.push(p.join('.') + ': a step only moves to partial / incorrect'); continue; }
+      if (r[2] === 'teacherAnnotation') {
+        const body = String(from || '').replace(/^\s*[✓✔√]\s*/, '');
+        const ok = to === '× ' + R.SETUP_B_WRONG_FINAL_ANSWER_ANNOTATION || to === '× ' + body || to === '½ ' + body || to === SETUPB_ECF_TICK;
+        if (!ok) out.push(p.join('.') + ': not a SETUP-B annotation');
+        continue;
+      }
+      out.push(p.join('.') + ': outside the ' + SETUPB_CLASS + ' rules');
+      continue;
+    }
+    if (r.length >= 1 && RESULT_TOTALS.has(r[0])) { if (r[0] === 'marksAwarded' && r.length === 1) pr.marks = Number(to) - Number(from); continue; }
+    out.push(p.join('.') + ': outside the ' + SETUPB_CLASS + ' rules');
+  }
+  let questionMoves = 0;
+  for (const [key, pr] of perResult) {
+    const stepSum = [...pr.steps.values()].reduce((a, b) => a + b, 0);
+    const mark = pr.marks === null ? 0 : pr.marks;
+    if (Math.abs(stepSum - mark) > 1e-9) out.push(key + ': the mark moved ' + mark + ' but the steps moved ' + stepSum);
+    if (mark > 1e-9) out.push(key + ': a mark went up');
+    questionMoves += mark;
+  }
+  if (topGraded !== null && Math.abs(topGraded - questionMoves) > 1e-9) out.push('gradedMarksAwarded moved ' + topGraded + ' but the questions moved ' + questionMoves);
+  return out;
+}
+
 /** Rule violations of `classes` (array) for one entry's delta; [] = accepted. */
 function classViolations(classes, delta, toBody) {
   const cls = new Set(classes);
@@ -390,4 +450,4 @@ function classesFor(delta, toBody) {
   return null;
 }
 
-module.exports = { diffBodies, undoDelta, classViolations, classesFor, A17_CLASSES, CONSEQ_CLASS, conseqViolations, HABIT_CLASS, habitViolations, KNOWL_CLASS, knowlViolations, BALANCE_CLASS, balanceViolations, MTYPE_CLASS, mtypeViolations };
+module.exports = { diffBodies, undoDelta, classViolations, classesFor, A17_CLASSES, CONSEQ_CLASS, conseqViolations, HABIT_CLASS, habitViolations, KNOWL_CLASS, knowlViolations, BALANCE_CLASS, balanceViolations, MTYPE_CLASS, mtypeViolations, SETUPB_CLASS, setupbViolations };

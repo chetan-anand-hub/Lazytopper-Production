@@ -154,6 +154,12 @@ const textOf = (h) => partsOf(h).filter((p) => typeof p.text === 'string').map((
    one path and not the other is exactly the divergence single-sourcing removed.
    ══════════════════════════════════════════════════════════════════════════════ */
 
+// GRADER-SETUP-B-1 (owner ruling 12 Dec 2026, B5): a WRONG final answer that NO recorded error explains — every step ticked — now
+// costs the step STATING it (0 for that answer), not only the −½ "full marks withheld". The step marks BEFORE it still stand (the
+// narrowing below is kept: method marks are never halved). GRADER_SETUP_B_DISABLED=1 restores the previous 3.5 / 88%.
+const SETUP_B_OFF = process.env.GRADER_SETUP_B_DISABLED === '1';
+const UNEXPLAINED_WRONG_4 = SETUP_B_OFF ? 3.5 : 3;
+
 // Anchored = a non-empty marking scheme, which is what lifts the 50% scheme cap.
 const ECF_REQ = (extra = {}) => ({
   question: 'Find the roots of x^2 - 2x - 8 = 0.',
@@ -202,11 +208,11 @@ test('§13.1 ★★★ NARROWED rule 8 — a wrong FINAL ANSWER with NO departur
   }] });
   await h.route.handleCheckSolution(ECF_REQ(), {});
   assert.equal(h.body().totalMarks, 4);
-  assert.equal(h.body().marksAwarded, 3.5,
-    'the solution never left the question, so the four earned step marks STAND; a wrong ' +
-    'final answer withholds full marks only — it does not halve legitimately earned method');
+  assert.equal(h.body().marksAwarded, UNEXPLAINED_WRONG_4,
+    'the solution never left the question, so the earned METHOD marks STAND; a wrong ' +
+    'final answer withholds full marks (and, with no recorded slip, its own step: B5) — it does not halve legitimately earned method');
   assert.notEqual(h.body().marksAwarded, 4, 'a wrong final answer NEVER earns full marks');
-  assert.equal(h.body().percentage, 88);
+  assert.equal(h.body().percentage, SETUP_B_OFF ? 88 : 75);
 });
 
 test('§13.1b ★★★ the SAME narrowed rule on the worksheet path — one doctrine, two call sites', async () => {
@@ -216,10 +222,10 @@ test('§13.1b ★★★ the SAME narrowed rule on the worksheet path — one doc
   })] });
   await h.route.handleGradeWorksheet(ECF_WS(), {});
   assert.equal(r1(h).totalMarks, 4);
-  assert.equal(r1(h).marksAwarded, 3.5,
-    'the worksheet normaliser applies the identical NARROWED rule-8 withholding');
+  assert.equal(r1(h).marksAwarded, UNEXPLAINED_WRONG_4,
+    'the worksheet normaliser applies the identical NARROWED rule-8 withholding (and B5)');
   assert.notEqual(r1(h).marksAwarded, 4, 'a wrong final answer NEVER earns full marks');
-  assert.equal(r1(h).percentage, 88);
+  assert.equal(r1(h).percentage, SETUP_B_OFF ? 88 : 75);
 });
 
 test('§13.1c ★★★ a DEPARTURE fixture still zeroes the work below it (ruling 3, different-problem) — the control proving the narrowing MOVED the rule rather than removed it', async () => {
@@ -276,12 +282,12 @@ test('§13.1f ★★ REQUIRED CASE 4 — a WRONG final answer never reaches full
   }] };
   const anchored = buildRoute(reply);
   await anchored.route.handleCheckSolution(ECF_REQ(), {});
-  assert.equal(anchored.body().marksAwarded, 3.5, 'anchored: 4 earned, full marks withheld');
+  assert.equal(anchored.body().marksAwarded, UNEXPLAINED_WRONG_4, 'anchored: 4 earned, full marks withheld (B5: the unexplained answer step earns 0)');
   assert.notEqual(anchored.body().marksAwarded, 4);
 
   const unanchored = buildRoute(reply);
   await unanchored.route.handleCheckSolution(ECF_REQ({ solutionSteps: [] }), {});
-  assert.equal(unanchored.body().marksAwarded, 3.5, 'unanchored: the SAME withholding, no extra cap');
+  assert.equal(unanchored.body().marksAwarded, UNEXPLAINED_WRONG_4, 'unanchored: the SAME withholding, no extra cap');
   assert.notEqual(unanchored.body().marksAwarded, 4,
     'the removal lifted the 50% cap, NOT the wrong-final-answer rule');
 });
@@ -1029,7 +1035,8 @@ test('§15.6 ★★ TWO departure markers on the STRUCTURED path fails OPEN — 
   await h.route.handleGradeWorksheet(ECF_WS(), {});
 
   assert.equal(h.body().results[0].questionDepartureError, false, 'two markers ⇒ no departure identified');
-  assert.equal(r1(h).marksAwarded, 3.5, 'so nothing is zeroed and the departure cap does NOT fire');
+  // GRADER-SETUP-B-1 (B5): no departure stands, so the four ticked steps are an unexplained wrong final answer — its step earns 0.
+  assert.equal(r1(h).marksAwarded, UNEXPLAINED_WRONG_4, 'so nothing is zeroed and the departure cap does NOT fire');
   assert.equal(r1(h).mistakeSummary.departure, 0, 'and nothing is CHARGED either');
   assert.equal(r1(h).teacherNote, 'Model note.', 'no departure voice on an ambiguous signal');
   // CONTROL — the flags really did arrive; the rule rejected them, the wire did not drop them.
@@ -1647,7 +1654,8 @@ const PORTED = [
   ['PRESENTATION vs MISSING', 'the presentation-vs-missing rule'],
   ['"correctedWorking": for incorrect/partial steps ONLY', 'the correctedWorking instruction'],
   ['Attribute a type PER STEP; never blanket-label', 'per-step attribution'],
-  ['This includes a verification/check step that only', 'the ECF verification clause'],
+  // GRADER-SETUP-B-1 (B3, owner ruling 12 Dec 2026): the clause now says a check on a carried wrong value earns nothing.
+  [SETUP_B_OFF ? 'This includes a verification/check step that only' : 'A VERIFICATION / CHECK step applied to a carried-forward WRONG value', 'the ECF verification clause'],
   ['Do NOT manufacture extra "missing" steps', 'the anti-fabrication clause'],
   ['WHAT THE ERROR REVEALS ABOUT THE STUDENT', 'systemPrompt cause-reasoning'],
 ];

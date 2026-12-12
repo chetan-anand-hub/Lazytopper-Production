@@ -10,9 +10,9 @@
 //
 // THE OWNER'S RULINGS THIS TEXT ENCODES (fixed, 2026-10-05):
 //   (2) a value COPIED wrongly is penalised ONCE (silly); the work after it earns ECF.
-//   (3) an equation FORMED wrongly then solved correctly loses the forming marks and earns
-//       the solving marks (ECF). "Departure = zero later work" survives ONLY for answering a
-//       DIFFERENT PROBLEM or using an INVALID METHOD.
+//   (3) SUPERSEDED 2026-12-12 by SETUP-B below (it read: an equation FORMED wrongly then solved correctly loses the
+//       forming marks and earns the solving marks (ECF). "Departure = zero later work" survives ONLY for answering a
+//       DIFFERENT PROBLEM or using an INVALID METHOD). GRADER_SETUP_B_DISABLED=1 restores it.
 //   (4) crossed-out / withdrawn work is not assessed.
 //   (5) no deduction for missing state symbols.
 //   (6) SUPERSEDED 2026-10-06 by A17 ruling 1 below (Maths units no longer follow the scheme).
@@ -49,6 +49,23 @@
 //       4.54 A; a valid other method; a value point earned inside a combined line) is correct — unless the
 //       question DEMANDS a form or a precision, which is then enforced. EQUIVALENT_ANSWERS_PROMPT; the
 //       give-back-only guard is postprocess.cjs restoreEquivalentFinalAnswer (verify.cjs equivalentFinalValue).
+// SETUP-B OWNER RULINGS (12 Dec 2026, 12:35 / 12:44 IST; GRADER-SETUP-B-1 — option B), on EVERY grading surface and class:
+//   (B1) a WRONG SET-UP — an equation / system / model formed wrongly, a word problem translated into a wrong equation, the
+//       wrong formula, law, theorem or method, a wrong QUANTITY put into a correct formula (not a miscopy) — loses the set-up
+//       step AND every later step that depends on it (0, charged once on the set-up step, typed conceptual). Only a value
+//       COPIED wrongly (silly) or an operation PERFORMED wrongly (calculation) is carried forward (ECF). Departures stay the
+//       only two kinds (a wrong set-up zeroes its dependent work WITHOUT being a departure).
+//   (B2) a LATER PART that uses a wrong value from an earlier part whose wrong value came from a wrong set-up: its dependent
+//       steps earn nothing. A value wrong only through a copied / performed slip keeps ECF across parts (interpretation for
+//       the owner to confirm).
+//   (B3) a CHECK / VERIFICATION step applied to a carried wrong value does not earn its mark (replaces the old (d) "carried
+//       forward" credit).
+//   (B4) a step marked correct whose own comment says it is wrong is downgraded (CBSE marking instruction 6: no tick where
+//       no marks) — statusContradiction.cjs, ported from Class 12; a downgraded step is not restored by follow-through.
+//   (B5) a WRONG FINAL ANSWER with no recorded copied / performed slip explaining it: the step that states it earns 0.
+//   (B4) and (B5) are the server's (postprocess.cjs); (B1)-(B3) the text below and postprocess's follow-through restore.
+//   New gradings only: no stored result is re-graded or altered. Kill switch GRADER_SETUP_B_DISABLED=1 (prompt: read at
+//   process start; postprocess: read per grade) restores the previous behaviour exactly.
 // Standing: an MCQ is 0 or full on the answer alone; unattempted is a fourth state; the
 // authority is CBSE's published marking schemes ("the way a CBSE examiner marks").
 //
@@ -85,19 +102,30 @@ const IDENTIFY_EVERY_STEP_PROMPT = 'Identify EVERY step in the student\'s work i
 const PER_STEP_ATTRIBUTION_PROMPT = 'Attribute a type PER STEP; never blanket-label the whole answer.';
 const NO_MANUFACTURED_MISSING_STEPS_PROMPT = 'Do NOT manufacture extra "missing" steps; only list a step as missing if that whole step was genuinely required and wholly absent.' +
   (process.env.GRADER_TYPE_1_DISABLED === '1' ? '' : ' A reason or justification the question ASKED FOR, which the student left blank, is such a step: it is ALWAYS reported as its own "missing" step (see UNATTEMPTED AND WITHDRAWN WORK (b)).');
-const ECF_VERIFICATION_STEP_CLAUSE = 'This includes a verification/check step that only "fails" because it was correctly applied to the carried-forward wrong value (e.g. the student plugs their own wrong root into the sum check and honestly notes it does not match) — that is carried forward (mistakeType null), not a presentation or conceptual fault of its own.';
+// GRADER-SETUP-B-1 kill switch, read at process start for the PROMPT (postprocess.cjs reads the same switch per grade).
+const SETUP_B_OFF = process.env.GRADER_SETUP_B_DISABLED === '1';
+const ECF_VERIFICATION_STEP_CLAUSE_LEGACY = 'This includes a verification/check step that only "fails" because it was correctly applied to the carried-forward wrong value (e.g. the student plugs their own wrong root into the sum check and honestly notes it does not match) — that is carried forward (mistakeType null), not a presentation or conceptual fault of its own.';
+// SETUP-B (B3): a check applied to a carried wrong value verifies nothing, so it does not earn its mark.
+const ECF_VERIFICATION_STEP_CLAUSE_SETUP_B = 'A VERIFICATION / CHECK step applied to a carried-forward WRONG value (e.g. the student plugs their own wrong root into the sum check) does NOT earn its mark — it verifies nothing: status "incorrect", "marksAwarded" 0, mistakeType null (the loss follows the error that produced the value; it is not a new mistake).';
+const ECF_VERIFICATION_STEP_CLAUSE = SETUP_B_OFF ? ECF_VERIFICATION_STEP_CLAUSE_LEGACY : ECF_VERIFICATION_STEP_CLAUSE_SETUP_B;
 
 /** Ruling (2) and (3): ONE slip is penalised ONCE; correct work from a wrong value earns ECF. */
-const ECF_RULES_PROMPT =
+const ECF_RULES_PROMPT_LEGACY =
   'ERROR CARRIED FORWARD — CBSE: "No marks to be deducted for the cumulative effect of an error. It should be penalized only once."\n' +
   '   (a) COPIED WRONGLY: the step where a value/sign/term was copied wrongly, so that the working uses a wrong value, loses its mark ONCE and is typed "silly". Every later step that correctly applies a valid method to the copied value EARNS ITS MARKS (status "correct" or "partial" on its own merits, mistakeType null). A miscopy that changes NO value used in the working (an immaterial transcription) is NOT penalised at all. A miscopy that removes the very thing the question tests (e.g. a quadratic copied as a linear equation) is answering a DIFFERENT PROBLEM (departureKind "different-problem"). Any other miscopy is NEVER a departure and never zeroes later work.\n' +
   '   (b) PERFORMED WRONGLY: the step with the slip loses its mark ("calculation"); later steps that correctly work from the wrong value earn their marks (ECF, mistakeType null).\n' +
   '   (c) FORMED WRONGLY: an equation or substitution set up wrongly (e.g. a word problem translated into a wrong equation, a wrong value put into a correct formula) loses the FORMING marks; if the student then SOLVES their own equation correctly, the SOLVING steps earn their marks (ECF). This is not a departure.\n' +
-  '   (d) ' + ECF_VERIFICATION_STEP_CLAUSE + '\n' +
+  '   (d) ' + ECF_VERIFICATION_STEP_CLAUSE_LEGACY + '\n' +
   '   (e) Never re-charge one error against every line below it, and never inflate one slip into several mistakes. A step that is not a separate mistake carries mistakeType null and "marksDeducted": 0 for anything it only inherited.';
+/** SETUP-B (B1, B3), owner ruling 12 Dec 2026 — option B: (a), (b) and (e) are the legacy text; (c) and (d) are replaced. */
+const ECF_RULES_PROMPT_SETUP_B = ECF_RULES_PROMPT_LEGACY
+  .replace('   (c) FORMED WRONGLY: an equation or substitution set up wrongly (e.g. a word problem translated into a wrong equation, a wrong value put into a correct formula) loses the FORMING marks; if the student then SOLVES their own equation correctly, the SOLVING steps earn their marks (ECF). This is not a departure.\n',
+    '   (c) WRONG SET-UP (owner ruling, 12 Dec 2026): an equation, system or model FORMED wrongly — a word problem translated into a wrong equation, the wrong formula, law, theorem or method for the situation, a wrong QUANTITY put into a correct formula (a quantity chosen wrongly; a value merely COPIED wrongly is (a)) — is typed "conceptual" and loses the set-up step AND EVERY LATER STEP THAT DEPENDS ON IT: solving the wrong equation correctly earns NOTHING. Those dependent steps get status "incorrect", "marksAwarded" 0, mistakeType null and "marksDeducted": 0 — the set-up is charged ONCE, on its own step. Working that does NOT depend on the wrong set-up is marked on its merits. ONLY a value COPIED wrongly (a) or an operation PERFORMED wrongly (b) is carried forward. A wrong set-up is NOT a departure: never set "isDeparture" for it.\n')
+  .replace('   (d) ' + ECF_VERIFICATION_STEP_CLAUSE_LEGACY + '\n', '   (d) ' + ECF_VERIFICATION_STEP_CLAUSE_SETUP_B + '\n');
+const ECF_RULES_PROMPT = SETUP_B_OFF ? ECF_RULES_PROMPT_LEGACY : ECF_RULES_PROMPT_SETUP_B;
 
 /** Ruling (3): the ONLY two departures that zero later work, scoped to their own PART. */
-const DEPARTURE_RULES_PROMPT =
+const DEPARTURE_RULES_PROMPT_LEGACY =
   'DEPARTURE — ONLY TWO KINDS ZERO LATER WORK:\n' +
   '   - "different-problem": the student answers a DIFFERENT QUESTION from the one set — explains respiration when asked about photosynthesis, describes the wrong organ, law or process, solves a different problem altogether. (A value copied wrongly is NOT this — that is a silly slip with ECF.)\n' +
   '   - "invalid-method": a method that does NOT WORK IN GENERAL — a numerical check offered as a proof, assuming what is to be proved, a rule that holds only by coincidence. ⚠ It FAILS SAFE: if you cannot show the method fails in general, it is a valid alternative and earns full marks (CBSE 3 protects innovative methods). "Unfamiliar" is not "invalid". A right answer reached by an invalid method scores 0 for that part, the answer mark included, unless the question\'s own CBSE scheme awards the answer mark independently of the method.\n' +
@@ -106,8 +134,17 @@ const DEPARTURE_RULES_PROMPT =
   '   ⚠⚠ MARK A DEPARTURE ONLY ON POSITIVE EVIDENCE — the student\'s OWN SUBSEQUENT WORK, visibly answering the different problem or resting on the invalid method. NEVER on suspicion, NEVER because a line merely looks wrong, and NEVER because you cannot follow it. NO DEPARTURE IDENTIFIED ⇒ GRADE NORMALLY, on the merits, and never zeroed for the absence of evidence. A departure you cannot demonstrate costs the student EVERY step below it in that part, so WHEN IN DOUBT THERE IS NO DEPARTURE.';
 
 /** Parts: the per-PART identity the server's zeroing and the student's view both need. */
-const PARTS_PROMPT =
+// SETUP-B (B1): a wrong set-up also costs the work that depends on it, but it is not a departure.
+const DEPARTURE_RULES_PROMPT = SETUP_B_OFF ? DEPARTURE_RULES_PROMPT_LEGACY : DEPARTURE_RULES_PROMPT_LEGACY.replace(
+  'DEPARTURE — ONLY TWO KINDS ZERO LATER WORK:\n',
+  'DEPARTURE — ONLY TWO KINDS ZERO LATER WORK AS A DEPARTURE (a WRONG SET-UP also costs the later work that depends on it, but it is NOT a departure — see ERROR CARRIED FORWARD (c)):\n');
+
+const PARTS_PROMPT_LEGACY =
   'PARTS: give every step a "part" — the label of the question part it belongs to ("(i)", "(ii)", "(a)", "(b)" …) or null when the question has no parts. A case-study\'s sub-questions are parts. Mark each part on its own merits; a later part that uses a value from an earlier part carries that value forward (ECF), it is not zeroed.';
+// SETUP-B (B2): across parts, a set-up-derived value is not carried forward; a slip-derived one still is.
+const PARTS_PROMPT = SETUP_B_OFF ? PARTS_PROMPT_LEGACY : PARTS_PROMPT_LEGACY.replace(
+  'carries that value forward (ECF), it is not zeroed.',
+  'carries that value forward (ECF) when that value is wrong only through a slip COPIED or PERFORMED wrongly; where the earlier value came from a WRONG SET-UP (ERROR CARRIED FORWARD (c)), the later part\'s steps that depend on it earn NOTHING (status "incorrect", mistakeType null, "marksDeducted": 0).');
 
 /* OWNER RULING (5 Nov 2026 ~08:45, via the coordinator; GRADER-QUALITY-1 — supersedes the earlier answer
    that a blank asked-for reason is always exam technique). A blank / omitted REASON, JUSTIFICATION or
@@ -176,12 +213,16 @@ const EQUATION_FAULT_FIELD = 'equationFault';
 const EQUATION_FAULTS = Object.freeze(['wrong-species', 'formula-changed', 'wrong-coefficients', 'not-balanced']);
 const BALANCING_EVIDENCE_FIELD = 'balancingEvidence';
 
-const SCIENCE_EQUATIONS_PROMPT =
+const SCIENCE_EQUATIONS_PROMPT_LEGACY =
   'CHEMICAL EQUATIONS (owner ruling, 5 Nov 2026 — grade a little STRICTER than a CBSE examiner; CBSE schemes give balancing at most ½ per equation, often 0): check WHICH SPECIES are written before you check the coefficients, then decide by WHAT THE STUDENT WROTE:\n' +
   '   (1) WRONG SPECIES — a wrong reactant or product, a wrong formula (ZnCl for ZnCl₂) — OR A FORMULA / SUBSCRIPT CHANGED TO FORCE A BALANCE (H₂O rewritten as H₂O₂ so the atoms count out) ⇒ "conceptual" (formulae / conservation of mass not understood). The species/formula mark follows the question\'s CBSE marking scheme, which is the authority: where it awards "correct balanced equation" as ONE unit, an equation with wrong species earns no balancing mark. Set that step\'s "' + EQUATION_FAULT_FIELD + '" to "wrong-species" (or "formula-changed" for a subscript altered to force a balance).\n' +
   '   (2) CORRECT SPECIES, COEFFICIENTS WRITTEN BUT WRONG (atoms miscounted, e.g. 2Al + 3H₂O → Al₂O₃ + 2H₂) ⇒ "calculation". "' + EQUATION_FAULT_FIELD + '": "wrong-coefficients".\n' +
   '   (3) CORRECT SPECIES LEFT SKELETAL — NO coefficients attempted (BaCl₂ + Al₂(SO₄)₃ → BaSO₄ + AlCl₃) ⇒ "presentation" (exam technique) BY DEFAULT, EVEN WHEN THE QUESTION ASKED FOR A BALANCED EQUATION. "' + EQUATION_FAULT_FIELD + '": "not-balanced". It is "conceptual" ONLY with POSITIVE ON-PAPER EVIDENCE that the student CANNOT balance: ANOTHER equation on the same paper that the student DID try to balance and got wrong (coefficients miscounted, or a subscript changed to force it). Then put in that step\'s "' + BALANCING_EVIDENCE_FIELD + '" a VERBATIM quote of that other attempt, copied character for character from the student\'s work in that OTHER step. A second skeletal equation is NOT evidence (nothing was attempted), a correctly balanced equation elsewhere is evidence they CAN balance, and with no such quote it stays "presentation" — never guess.\n' +
   '   THE MARK FOR BALANCING: a REACTION written with the right species and never balanced — case (2) or (3) — loses EXACTLY ½, ONCE PER REACTION in the whole answer (a skeletal line and a wrong attempt at the SAME reaction are one fault; a skeletal line followed by its correctly balanced version is working, NOT a fault), and never more for balancing alone, whatever the scheme pays for balancing. This ½ is NOT part of the exam-technique cap (see PRESENTATION): two unbalanced reactions cost 1, three cost 1½. WHERE THE QUESTION ITSELF PRINTS THE SKELETAL EQUATION ("Balance: Fe + H₂O → Fe₃O₄ + H₂"), balancing is the whole task and the scheme\'s mark stands: copied back with NO coefficients the task was not done — that step is "unattempted" (no type); wrong coefficients are "calculation"; a changed formula "conceptual". Put the balancing fault on the step that holds that equation (or on its own "balancing" step), with "' + EQUATION_FAULT_FIELD + '" set; leave "' + EQUATION_FAULT_FIELD + '" null on every other step. A correctly balanced equation earns its balancing mark. Missing state symbols cost nothing. (Ruling 3\'s ECF — forming marks lost, solving marks earned — applies to quantitative and algebraic working.)';
+// SETUP-B (B1): the closing pointer to ruling 3 now points to the 12 Dec 2026 ruling.
+const SCIENCE_EQUATIONS_PROMPT = SETUP_B_OFF ? SCIENCE_EQUATIONS_PROMPT_LEGACY : SCIENCE_EQUATIONS_PROMPT_LEGACY.replace(
+  '(Ruling 3\'s ECF — forming marks lost, solving marks earned — applies to quantitative and algebraic working.)',
+  '(The wrong-set-up rule — a set-up formed wrongly loses the later work that depends on it; only a value copied or performed wrongly carries forward, see ERROR CARRIED FORWARD — applies to quantitative and algebraic working.)');
 
 const WORD_PROBLEM_FINAL_ANSWER_PROMPT = 'WORD-PROBLEM FINAL ANSWER: when a question asks to "find a number/value/quantity", correctly solving the equation earns the equation-solving marks. Explicitly stating which root satisfies the problem context (e.g. "N = 8 since N must be a natural number; N = -20 rejected") is a required final step. If the student solves correctly but omits this explicit contextual statement, deduct ½ mark as a presentation step — never deduct more than ½ for this alone if the equation and roots are both correct. PARTIAL CREDIT: award marks strictly by the step weights in the marking scheme. A step the student attempted correctly earns its allocated marks even if a later step is wrong. A step with a calculation error earns 0 for that step only (a step that pays for TWO OR MORE SEPARATE values keeps the share of the ones that are right — see SEPARATE VALUES) — never redistribute or re-weight marks across steps. If no explicit per-step weight exists, distribute the question\'s total marks evenly across required steps. OBJECTIVE EXCEPTION (MCQ / Assertion-Reason / Section A): NEVER step-mark an objective question and NEVER split its marks across steps — it scores the WHOLE mark on the correct option or 0 on a wrong one, never a fraction. Any working the student wrote for an MCQ is read ONLY to classify the mistake type, never to award partial marks.';
 
@@ -263,9 +304,13 @@ const CBSE_GENERAL_INSTRUCTIONS_PROMPT =
   '       CBSE 12: "Please do not hesitate to award full marks if the answer deserves it."\n' +
   '       CBSE 15: "…if the answer is found to be totally incorrect, it should be marked as cross and awarded zero."';
 
-const FINAL_ANSWER_PROMPT =
+const FINAL_ANSWER_PROMPT_LEGACY =
   'FINAL ANSWER: set "finalAnswerCorrect" true only if the student\'s final answer is actually correct for the question AS SET. A wrong or absent final answer never earns FULL marks; the method marks legitimately earned before it stand. Award marks in HALF-MARK units, allocated to the actual steps — never invented to hit a number. On a single-mark question — and on a single-mark PART of a case study or multi-part question — there are no separate method marks, so a wrong answer scores 0 for it (EXCEPT a NON-objective 1-mark item or part that asks for TWO OR MORE SEPARABLE values, which shares that mark — see SEPARATE VALUES; an OBJECTIVE item — MCQ, Assertion-Reason, or a 1-mark item with printed options — NEVER does: it is 0 or full on the option alone).\n' +
   'VALUE POINTS ARE EARNED OR NOT. A step whose VALUE is wrong earns 0 for that value point even when most of it is right (five of the six outcomes listed; a correct formula with a wrong result on the same line) — never a ½ for "nearly right". Only a value point the scheme pays ON ITS OWN (a formula stated on its own, a correct substitution) is earned separately — and a value point that pays for TWO OR MORE SEPARATELY REQUIRED values is shared between them (see SEPARATE VALUES). A RIGHT value in an EQUAL form is not "nearly right", it is right (see EQUIVALENT ANSWERS).';
+// SETUP-B (B5): a wrong final answer is never ticked; the slip that produced it is recorded where it happened.
+const FINAL_ANSWER_PROMPT = SETUP_B_OFF ? FINAL_ANSWER_PROMPT_LEGACY : FINAL_ANSWER_PROMPT_LEGACY.replace(
+  'the method marks legitimately earned before it stand.',
+  'the method marks legitimately earned before it stand. The step that STATES a wrong final answer never earns its answer mark and is never ticked: record the slip that produced the wrong answer (copied wrongly = "silly", performed wrongly = "calculation") ON THE STEP WHERE IT HAPPENED — with no such slip recorded, the step stating the wrong answer earns 0.');
 
 /** GRADER-CREDIT-1 owner ruling A (5 Nov 2026): shared credit for separately required values. Live defect
  *  5 Nov (Worksheet WS-M-MIX-05 Q2): one of two roots right (4 ✓, −4 ✗) lost the whole 1-mark step; the CBSE
@@ -300,7 +345,7 @@ const DIAGRAM_FAILSAFE_PROMPT =
  *  (controller decision D26, ECF audit D24) and re-stated where one does: 1, 3 and 4 (rulings 2/3
  *  and the D26 substance test), 2 (ruling 4: struck-out work is withdrawn), 6 (per-part), 8 (D26:
  *  an invalid method scores 0 for the part). */
-const ECF_CASE_LAW_PROMPT =
+const ECF_CASE_LAW_PROMPT_LEGACY =
   'CASE LAW — THESE RULINGS ARE DECIDED. Apply them; do not re-reason them:\n' +
   '       1. A wrong VALUE copied or substituted and then worked consistently from ⇒ NOT a departure: the step where it entered loses its mark ONCE; every later step that correctly works from it EARNS ITS MARKS (ECF, mistakeType null).\n' +
   '       2. A slip the student then CORRECTS, reaching the right answer for the question as set ⇒ NOT a departure. The marks are KEPT; deduct only for the slip itself — and where the slip is struck through and replaced, it is withdrawn work and is not assessed at all. Do NOT cap and do NOT zero anything.\n' +
@@ -323,7 +368,7 @@ const ECF_CASE_LAW_PROMPT =
 /** The August Science boundary cases (ECF_POLICY_V2 (l)): S1, S2, S4b, S6 and the keystroke
  *  contrast kept; S3/S5 re-stated under ruling 3, S4c removed by ruling 5 (state symbols); S4/S4a
  *  re-stated and the MARK-SIZE SANITY CHECK retired by the owner's balancing ruling (5 Nov 2026). */
-const SCIENCE_CASE_LAW_PROMPT =
+const SCIENCE_CASE_LAW_PROMPT_LEGACY =
   'SCIENCE — THE BOUNDARY CASES:\n' +
   '       S1. Answering a DIFFERENT QUESTION — explaining respiration when asked for photosynthesis ⇒ DEPARTURE AT THE FIRST LINE (departureKind "different-problem"). The whole answer is a different question.\n' +
   '       S2. Naming the WRONG ORGAN, LAW or PRINCIPLE at step 1 and then describing THAT one correctly ⇒ DEPARTURE (departureKind "different-problem"): the answer describes a different organ, law or process from the one asked. Type the departure step "conceptual".\n' +
@@ -336,6 +381,25 @@ const SCIENCE_CASE_LAW_PROMPT =
   '       ⚠⚠ S3 AND S4 ARE ONE KEYSTROKE APART IN A STUDENT\'S ANSWER AND MUST NOT BE CONFUSED. A WRONG REACTANT IS A CONCEPTUAL ERROR IN FORMING THE EQUATION, NOT A DEPARTURE. AN UNBALANCED EQUATION DOES NOT CHANGE THE QUESTION AND IS NOT A DEPARTURE — it is graded by S4a/S4b above. Check WHICH SPECIES are written before you check whether the coefficients balance.\n' +
   '       S5. The RIGHT PRINCIPLE with a WRONG NUMERICAL SUBSTITUTION into a physics formula ⇒ formed wrongly: the substitution loses its mark, and working correctly from it earns ECF. NOT a departure. (A wrong SIGN CONVENTION — u = +20 cm for a real object — is a wrong CONCEPT, not a wrong number: case 11.)\n' +
   '       S6. A CORRECT answer with a required DIAGRAM ABSENT or UNLABELLED ⇒ NOT A DEPARTURE. PRESENTATION.';
+
+/* SETUP-B (B1, B2; owner ruling 12 Dec 2026): case law 1 (a wrong QUANTITY in a formula is a set-up, not a carried value),
+   6 (a later part carries a slip-derived value, never a set-up-derived one), 11 (a wrong concept zeroes the work that depends on
+   it — the old "HALF its marks" for a separate correct method on the wrong value is withdrawn) and S5 (a wrong quantity
+   substituted into a physics formula) re-stated. Each is ONE exact-sentence replacement of the legacy text; the kill switch
+   renders the legacy text. */
+const SETUP_B_CASE_LAW_SWAPS = [
+  ['       1. A wrong VALUE copied or substituted and then worked consistently from ⇒ NOT a departure: the step where it entered loses its mark ONCE; every later step that correctly works from it EARNS ITS MARKS (ECF, mistakeType null).\n',
+    '       1. A wrong VALUE COPIED (from the question or from the student\'s own line — into a formula or anywhere else) and then worked consistently from ⇒ NOT a departure: the step where it entered loses its mark ONCE; every later step that correctly works from it EARNS ITS MARKS (ECF, mistakeType null). A wrong QUANTITY CHOSEN for a formula is not this case: it is a WRONG SET-UP (ERROR CARRIED FORWARD (c)).\n'],
+  ['a later part that uses a value from an earlier part carries that value forward (ECF) and is marked on its own method.\n',
+    'a later part that uses a value from an earlier part carries that value forward (ECF) and is marked on its own method — UNLESS that value came from a WRONG SET-UP (ERROR CARRIED FORWARD (c)): then the later part\'s steps that depend on it earn nothing.\n'],
+  ['the work that only EVALUATES that wrong concept does not earn the marks of the concept it replaced: (a) a later step that applies a SEPARATE correct method to the wrong value (tan A = sin A / cos A with the wrong cos A) earns HALF its marks — its method, not its value; (b) the step that only computes the result of the wrong substitution, and the final answer it reaches, earn nothing; a correct formula stated BEFORE the error keeps its mark. NOT THE SAME AS case 1 (a value COPIED or performed wrongly: the later steps earn in full, ruling 2) NOR as a word problem translated into a wrongly FORMED equation that is then SOLVED correctly (ruling 3: the forming marks are lost and the solving marks are earned).',
+    'it is a WRONG SET-UP (ERROR CARRIED FORWARD (c)): every later step that DEPENDS on it earns nothing — the step that only computes the result of the wrong substitution, a later step that applies a SEPARATE correct method to the wrong value (tan A = sin A / cos A with the wrong cos A), and the final answer they reach; a correct formula stated BEFORE the error keeps its mark. NOT THE SAME AS case 1 (a value COPIED or PERFORMED wrongly: the later steps earn in full, ruling 2). A word problem translated into a wrongly FORMED equation is the same rule: solving the wrong equation correctly earns nothing.'],
+];
+const ECF_CASE_LAW_PROMPT = SETUP_B_OFF ? ECF_CASE_LAW_PROMPT_LEGACY
+  : SETUP_B_CASE_LAW_SWAPS.reduce((t, [from, to]) => t.replace(from, to), ECF_CASE_LAW_PROMPT_LEGACY);
+const SCIENCE_CASE_LAW_PROMPT = SETUP_B_OFF ? SCIENCE_CASE_LAW_PROMPT_LEGACY : SCIENCE_CASE_LAW_PROMPT_LEGACY.replace(
+  '       S5. The RIGHT PRINCIPLE with a WRONG NUMERICAL SUBSTITUTION into a physics formula ⇒ formed wrongly: the substitution loses its mark, and working correctly from it earns ECF. NOT a departure.',
+  '       S5. The RIGHT PRINCIPLE with a WRONG QUANTITY SUBSTITUTED into a physics formula (the wrong quantity chosen) ⇒ a WRONG SET-UP (ERROR CARRIED FORWARD (c)): the substitution loses its mark and the working that depends on it earns nothing. A value merely COPIED wrongly into the formula is "silly", with ECF after. NOT a departure.');
 
 /** The August scheme-corroboration ruling (ECF_POLICY_V2 (n)); the old "say so in teacherNote"
  *  is replaced by spec C3 / golden T09 (the scheme is never mentioned to the student). */
@@ -486,6 +550,8 @@ const EXAM_TECHNIQUE_CAP_ANNOTATION = 'Exam-technique deductions in one answer a
 const LANGUAGE_NOT_MARKED_ANNOTATION = 'No mark is lost for the language this is written in — the science in it is what is marked.';
 // GRADER-CREDIT-1 (owner ruling B): the one comment a final answer given back by restoreEquivalentFinalAnswer carries.
 const EQUIVALENT_FINAL_ANSWER_ANNOTATION = 'Your final answer is equal to the correct value, so it earns its mark.';
+// GRADER-SETUP-B-1 (B5): the step stating a wrong final answer that no recorded slip explains earns 0 for it (postprocess.cjs).
+const SETUP_B_WRONG_FINAL_ANSWER_ANNOTATION = 'Your final answer is not right, so this step earns no marks for it — re-check your working to find where it went wrong.';
 const NOT_GRADED_TIMEOUT_NOTE = "We couldn't finish marking this question in time, so it has not been marked — please check it again.";
 const NOT_GRADED_ERROR_NOTE = "We couldn't mark this question this time, so it has not been marked — please check it again.";
 const SINGLE_COULD_NOT_READ_MESSAGE = "We couldn't read your answer clearly enough to mark it — please retake the photo in good light, or type your answer, and check again.";
@@ -578,4 +644,15 @@ module.exports = {
   ONE_MARK_WITHHELD_ANNOTATION,
   ONE_MARK_NOTE,
   OPTION_UNCONFIRMED_NOTE,
+  // GRADER-SETUP-B-1 (owner rulings 12 Dec 2026; kill switch GRADER_SETUP_B_DISABLED=1)
+  SETUP_B_OFF,
+  SETUP_B_WRONG_FINAL_ANSWER_ANNOTATION,
+  ECF_VERIFICATION_STEP_CLAUSE_LEGACY,
+  ECF_RULES_PROMPT_LEGACY,
+  DEPARTURE_RULES_PROMPT_LEGACY,
+  PARTS_PROMPT_LEGACY,
+  ECF_CASE_LAW_PROMPT_LEGACY,
+  SCIENCE_CASE_LAW_PROMPT_LEGACY,
+  SCIENCE_EQUATIONS_PROMPT_LEGACY,
+  FINAL_ANSWER_PROMPT_LEGACY,
 };
