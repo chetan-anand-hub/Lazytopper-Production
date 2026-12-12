@@ -2953,7 +2953,7 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A cooperative sells x kg of honey at a profit of ₹90 per kg and y kg of jaggery at a profit of ₹25 per kg, but pays a fixed stall fee of ₹500 a day. The quantity to be maximised is",
+    "questionText": "A cooperative sells x kg of honey at a profit of ₹90 per kg and y kg of jaggery at a profit of ₹25 per kg, but pays a fixed stall fee of ₹500 a day. Ignoring the fixed fee (it does not change with x and y), the objective function to be maximised is",
     "options": [
       "Z = 25x + 90y",
       "Z = x + y",
@@ -3726,14 +3726,14 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Find graphically the minimum and the maximum values of Z = 2x + 3y subject to x + y ≥ 6, x + y ≤ 12, x − y ≤ 4, y ≤ 9, x ≥ 0, y ≥ 0.",
-    "answer": "Minimum Z = 13 at (5, 1); maximum Z = 33 at (3, 9)",
+    "questionText": "Find graphically the minimum and the maximum values of Z = 2x + 3y subject to x + y ≥ 6, x + y ≤ 12, x − y ≤ 4, x ≥ 0, y ≥ 0.",
+    "answer": "Minimum Z = 13 at (5, 1); maximum Z = 36 at (0, 12)",
     "solutionSteps": [
-      "[1 mark] Diagram: draw the lines x + y = 6 through (6, 0) and (0, 6); x + y = 12 through (12, 0) and (0, 12); x − y = 4 through (4, 0) and (0, −4); y = 9; shade the common region in the first quadrant (on the correct side of each line). Corner points: (0, 6), (0, 9), (3, 9), (5, 1), (8, 4).",
-      "[1 mark] Value of Z at the corner points: Z(0, 6) = 18; Z(0, 9) = 27; Z(3, 9) = 33; Z(5, 1) = 13; Z(8, 4) = 28.",
-      "[1 mark] Minimum Z = 13 at (5, 1); maximum Z = 33 at (3, 9)."
+      "[1 mark] Diagram: draw the lines x + y = 6 through (6, 0) and (0, 6); x + y = 12 through (12, 0) and (0, 12); x − y = 4 through (4, 0) and (0, −4); shade the common region in the first quadrant (on the correct side of each line). Corner points: (0, 6), (0, 12), (5, 1), (8, 4).",
+      "[1 mark] Value of Z at the corner points: Z(0, 6) = 18; Z(0, 12) = 36; Z(5, 1) = 13; Z(8, 4) = 28.",
+      "[1 mark] Minimum Z = 13 at (5, 1); maximum Z = 36 at (0, 12)."
     ],
-    "finalAnswer": "Minimum Z = 13 at (5, 1); maximum Z = 33 at (3, 9)",
+    "finalAnswer": "Minimum Z = 13 at (5, 1); maximum Z = 36 at (0, 12)",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4014,16 +4014,16 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A dairy makes crates of paneer and crates of curd. A crate of paneer needs 3 hours of processing and 4 hours of chilling; a crate of curd needs 5 hours of processing and 5 hours of chilling. At most 105 hours of processing and 120 hours of chilling are available a day, and the market can take at most 18 crates of paneer. The profit is ₹350 on a crate of paneer and ₹100 on a crate of curd. How many of each should be made to maximise the profit? Formulate the LPP and solve it graphically.",
-    "answer": "18 crates of paneer and 48/5 crates of curd; maximum profit ₹7,260",
+    "questionText": "A dairy makes crates of paneer and crates of curd. A crate of paneer needs 3 hours of processing and 4 hours of chilling; a crate of curd needs 5 hours of processing and 5 hours of chilling. At most 105 hours of processing and 120 hours of chilling are available a day, and the market can take at most 20 crates of paneer. The profit is ₹350 on a crate of paneer and ₹100 on a crate of curd. How many of each should be made to maximise the profit? Formulate the LPP and solve it graphically.",
+    "answer": "20 crates of paneer and 8 crates of curd; maximum profit ₹7,800",
     "solutionSteps": [
       "[1 mark] Let x crates of paneer and y crates of curd be made. Maximise Z = 350x + 100y (in ₹).",
-      "[1 mark] Subject to 3x + 5y ≤ 105, 4x + 5y ≤ 120, x ≤ 18, x ≥ 0, y ≥ 0.",
-      "[1 mark] Diagram: draw the lines 3x + 5y = 105 through (35, 0) and (0, 21); 4x + 5y = 120 through (30, 0) and (0, 24); x = 18; shade the common region in the first quadrant (on the origin side of all three lines). Corner points: (0, 0), (0, 21), (15, 12), (18, 0), (18, 48/5).",
-      "[1 mark] Value of Z at the corner points: Z(0, 0) = 0; Z(0, 21) = 2,100; Z(15, 12) = 6,450; Z(18, 0) = 6,300; Z(18, 48/5) = 7,260.",
-      "[1 mark] Maximum Z = ₹7,260 at (18, 48/5)."
+      "[1 mark] Subject to 3x + 5y ≤ 105, 4x + 5y ≤ 120, x ≤ 20, x ≥ 0, y ≥ 0.",
+      "[1 mark] Diagram: draw the lines 3x + 5y = 105 through (35, 0) and (0, 21); 4x + 5y = 120 through (30, 0) and (0, 24); x = 20; shade the common region in the first quadrant (on the origin side of all three lines). Corner points: (0, 0), (0, 21), (15, 12), (20, 0), (20, 8).",
+      "[1 mark] Value of Z at the corner points: Z(0, 0) = 0; Z(0, 21) = 2,100; Z(15, 12) = 6,450; Z(20, 0) = 7,000; Z(20, 8) = 7,800.",
+      "[1 mark] Maximum Z = ₹7,800 at (20, 8)."
     ],
-    "finalAnswer": "18 crates of paneer and 48/5 crates of curd; maximum profit ₹7,260",
+    "finalAnswer": "20 crates of paneer and 8 crates of curd; maximum profit ₹7,800",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4424,18 +4424,18 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A kombucha brewery bottles cases of ginger kombucha and cases of mint kombucha. A case of ginger kombucha needs 1 hour of brewing and 1 hour of bottling; a case of mint kombucha needs 1 hour of brewing and 3 hours of bottling. At most 22 hours of brewing and 42 hours of bottling are available each week. The profit is ₹60 on a case of ginger kombucha and ₹100 on a case of mint kombucha. If x cases of ginger kombucha and y cases of mint kombucha are made in a week, the brewing constraint is",
+    "questionText": "A kombucha brewery bottles cases of ginger kombucha and cases of mint kombucha. A case of ginger kombucha needs 1 hour of brewing and 1 hour of bottling; a case of mint kombucha needs 1 hour of brewing and 3 hours of bottling. At most 22 hours of brewing and 42 hours of bottling are available each week. The profit is ₹60 on a case of ginger kombucha and ₹100 on a case of mint kombucha. If x cases of ginger kombucha and y cases of mint kombucha are made in a week, the bottling constraint is",
     "options": [
-      "x + 3y ≤ 42",
-      "x + y ≤ 22",
       "x + y ≤ 42",
-      "x + y ≥ 22"
+      "x + 3y ≤ 42",
+      "x + 3y ≥ 42",
+      "3x + y ≤ 42"
     ],
-    "answer": "x + y ≤ 22",
+    "answer": "x + 3y ≤ 42",
     "solutionSteps": [
-      "[1 mark] Each case of ginger kombucha uses 1 and each case of mint kombucha uses 1 of the 22 available, so x + y ≤ 22. Correct option: (B)."
+      "[1 mark] Each case of ginger kombucha uses 1 hour and each case of mint kombucha 3 hours of the 42 bottling hours, so x + 3y ≤ 42. Correct option: (B)."
     ],
-    "finalAnswer": "(B) x + y ≤ 22",
+    "finalAnswer": "(B) x + 3y ≤ 42",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4484,18 +4484,18 @@ export const C12A_LINEAR_PROGRAMMING_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "A women's cooperative stitches cloth bags and aprons. A cloth bag needs 1 hour of cutting and 1 hour of stitching; an apron needs 3 hours of cutting and 5 hours of stitching. At most 60 hours of cutting and 90 hours of stitching are available each week. The profit is ₹150 on a cloth bag and ₹600 on an apron. If x cloth bags and y aprons are made in a week, the cutting constraint is",
+    "questionText": "A women's cooperative stitches cloth bags and aprons. A cloth bag needs 1 hour of cutting and 1 hour of stitching; an apron needs 3 hours of cutting and 5 hours of stitching. At most 60 hours of cutting and 90 hours of stitching are available each week. The profit is ₹150 on a cloth bag and ₹600 on an apron. If x cloth bags and y aprons are made in a week, the stitching constraint is",
     "options": [
-      "x + 3y ≥ 60",
-      "3x + y ≤ 60",
-      "x + 3y ≤ 60",
-      "x + y ≤ 60"
+      "x + 5y ≥ 90",
+      "x + 3y ≤ 90",
+      "x + 5y ≤ 90",
+      "5x + y ≤ 90"
     ],
-    "answer": "x + 3y ≤ 60",
+    "answer": "x + 5y ≤ 90",
     "solutionSteps": [
-      "[1 mark] Each cloth bag uses 1 and each apron uses 3 of the 60 available, so x + 3y ≤ 60. Correct option: (C)."
+      "[1 mark] Each cloth bag uses 1 hour and each apron 5 hours of the 90 stitching hours, so x + 5y ≤ 90. Correct option: (C)."
     ],
-    "finalAnswer": "(C) x + 3y ≤ 60",
+    "finalAnswer": "(C) x + 5y ≤ 90",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",

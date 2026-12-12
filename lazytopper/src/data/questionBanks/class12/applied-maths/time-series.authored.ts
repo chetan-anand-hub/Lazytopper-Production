@@ -4099,7 +4099,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "The table shows the capacity of cold storages in a district. Year : 2009, 2010, 2011, 2012, 2013; Cold-storage capacity (in thousand tonnes) : 60, 60, 58, 53, 52. Fit a straight-line trend by the method of least squares and find the trend values. Also estimate the value for 2015.",
-    "answer": "Y = 56.6 − 2.3X (X = t − 2011); trend values 61.2, 58.9, 56.6, 54.3, 52; estimate for 2015: 47.4",
+    "answer": "Y = 56.6 − 2.3X (X = t − 2011); trend values 61.2, 58.9, 56.6, 54.3, 52; estimate for 2015: 47.4 thousand tonnes",
     "solutionSteps": [
       "[1 mark] X = t − 2011, i.e. X = −2, −1, 0, 1, 2 (origin 2011, unit 1 year); ΣX = 0, Σy = 283, ΣXy = −23, ΣX² = 10.",
       "[1 mark] a = Σy/n = 283/5 = 56.6.",
@@ -4107,7 +4107,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Trend line: Y = 56.6 − 2.3X. Trend values: 61.2, 58.9, 56.6, 54.3, 52.",
       "[1 mark] For 2015, X = 4: Y = 56.6 − 9.2 = 47.4."
     ],
-    "finalAnswer": "Y = 56.6 − 2.3X (X = t − 2011); trend values 61.2, 58.9, 56.6, 54.3, 52; estimate for 2015: 47.4",
+    "finalAnswer": "Y = 56.6 − 2.3X (X = t − 2011); trend values 61.2, 58.9, 56.6, 54.3, 52; estimate for 2015: 47.4 thousand tonnes",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4127,7 +4127,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "The table shows the tea produced by an estate. Year : 2013, 2014, 2015, 2016, 2017; Tea (in thousand kg) : 105, 120, 126, 135, 148. Fit a straight-line trend by the method of least squares and find the trend values. Also estimate the value for 2021.",
-    "answer": "Y = 126.8 + 10.1X (X = t − 2015); trend values 106.6, 116.7, 126.8, 136.9, 147; estimate for 2021: 187.4",
+    "answer": "Y = 126.8 + 10.1X (X = t − 2015); trend values 106.6, 116.7, 126.8, 136.9, 147; estimate for 2021: 187.4 thousand kg",
     "solutionSteps": [
       "[1 mark] X = t − 2015, i.e. X = −2, −1, 0, 1, 2 (origin 2015, unit 1 year); ΣX = 0, Σy = 634, ΣXy = 101, ΣX² = 10.",
       "[1 mark] a = Σy/n = 634/5 = 126.8.",
@@ -4135,7 +4135,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Trend line: Y = 126.8 + 10.1X. Trend values: 106.6, 116.7, 126.8, 136.9, 147.",
       "[1 mark] For 2021, X = 6: Y = 126.8 + 60.6 = 187.4."
     ],
-    "finalAnswer": "Y = 126.8 + 10.1X (X = t − 2015); trend values 106.6, 116.7, 126.8, 136.9, 147; estimate for 2021: 187.4",
+    "finalAnswer": "Y = 126.8 + 10.1X (X = t − 2015); trend values 106.6, 116.7, 126.8, 136.9, 147; estimate for 2021: 187.4 thousand kg",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4155,7 +4155,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "The table shows the passengers handled by a regional airport. Year : 2013, 2014, 2015, 2016, 2017, 2018, 2019; Passengers (in lakhs) : 18, 21, 27, 31, 31, 35, 40. Fit a straight-line trend by the method of least squares and find the trend values. Also estimate the value for 2023.",
-    "answer": "Y = 29 + 3.5X (X = t − 2016); trend values 18.5, 22, 25.5, 29, 32.5, 36, 39.5; estimate for 2023: 53.5",
+    "answer": "Y = 29 + 3.5X (X = t − 2016); trend values 18.5, 22, 25.5, 29, 32.5, 36, 39.5; estimate for 2023: 53.5 lakh passengers",
     "solutionSteps": [
       "[1 mark] X = t − 2016, i.e. X = −3, −2, −1, 0, 1, 2, 3 (origin 2016, unit 1 year); ΣX = 0, Σy = 203, ΣXy = 98, ΣX² = 28.",
       "[1 mark] a = Σy/n = 203/7 = 29.",
@@ -4163,7 +4163,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Trend line: Y = 29 + 3.5X. Trend values: 18.5, 22, 25.5, 29, 32.5, 36, 39.5.",
       "[1 mark] For 2023, X = 7: Y = 29 + 24.5 = 53.5."
     ],
-    "finalAnswer": "Y = 29 + 3.5X (X = t − 2016); trend values 18.5, 22, 25.5, 29, 32.5, 36, 39.5; estimate for 2023: 53.5",
+    "finalAnswer": "Y = 29 + 3.5X (X = t − 2016); trend values 18.5, 22, 25.5, 29, 32.5, 36, 39.5; estimate for 2023: 53.5 lakh passengers",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4183,7 +4183,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "The table shows the wheat procured by a state agency. Year : 2013, 2014, 2015, 2016, 2017, 2018, 2019; Wheat procured (in lakh tonnes) : 45, 54, 58, 57, 58, 61, 66. Fit a straight-line trend by the method of least squares and find the trend values. Also estimate the value for 2023.",
-    "answer": "Y = 57 + 2.75X (X = t − 2016); trend values 48.75, 51.5, 54.25, 57, 59.75, 62.5, 65.25; estimate for 2023: 76.25",
+    "answer": "Y = 57 + 2.75X (X = t − 2016); trend values 48.75, 51.5, 54.25, 57, 59.75, 62.5, 65.25; estimate for 2023: 76.25 lakh tonnes",
     "solutionSteps": [
       "[1 mark] X = t − 2016, i.e. X = −3, −2, −1, 0, 1, 2, 3 (origin 2016, unit 1 year); ΣX = 0, Σy = 399, ΣXy = 77, ΣX² = 28.",
       "[1 mark] a = Σy/n = 399/7 = 57.",
@@ -4191,7 +4191,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Trend line: Y = 57 + 2.75X. Trend values: 48.75, 51.5, 54.25, 57, 59.75, 62.5, 65.25.",
       "[1 mark] For 2023, X = 7: Y = 57 + 19.25 = 76.25."
     ],
-    "finalAnswer": "Y = 57 + 2.75X (X = t − 2016); trend values 48.75, 51.5, 54.25, 57, 59.75, 62.5, 65.25; estimate for 2023: 76.25",
+    "finalAnswer": "Y = 57 + 2.75X (X = t − 2016); trend values 48.75, 51.5, 54.25, 57, 59.75, 62.5, 65.25; estimate for 2023: 76.25 lakh tonnes",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4211,7 +4211,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "The table shows the cement produced by a plant. Year : 2016, 2017, 2018, 2019, 2020, 2021, 2022; Cement (in lakh tonnes) : 31, 36, 38, 43, 45, 47, 47. Fit a straight-line trend by the method of least squares and find the trend values. Also estimate the value for 2025.",
-    "answer": "Y = 41 + 2.75X (X = t − 2019); trend values 32.75, 35.5, 38.25, 41, 43.75, 46.5, 49.25; estimate for 2025: 57.5",
+    "answer": "Y = 41 + 2.75X (X = t − 2019); trend values 32.75, 35.5, 38.25, 41, 43.75, 46.5, 49.25; estimate for 2025: 57.5 lakh tonnes",
     "solutionSteps": [
       "[1 mark] X = t − 2019, i.e. X = −3, −2, −1, 0, 1, 2, 3 (origin 2019, unit 1 year); ΣX = 0, Σy = 287, ΣXy = 77, ΣX² = 28.",
       "[1 mark] a = Σy/n = 287/7 = 41.",
@@ -4219,7 +4219,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Trend line: Y = 41 + 2.75X. Trend values: 32.75, 35.5, 38.25, 41, 43.75, 46.5, 49.25.",
       "[1 mark] For 2025, X = 6: Y = 41 + 16.5 = 57.5."
     ],
-    "finalAnswer": "Y = 41 + 2.75X (X = t − 2019); trend values 32.75, 35.5, 38.25, 41, 43.75, 46.5, 49.25; estimate for 2025: 57.5",
+    "finalAnswer": "Y = 41 + 2.75X (X = t − 2019); trend values 32.75, 35.5, 38.25, 41, 43.75, 46.5, 49.25; estimate for 2025: 57.5 lakh tonnes",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4239,7 +4239,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "The table shows the solar pumps installed in a block. Year : 2010, 2011, 2012, 2013, 2014, 2015; Solar pumps installed : 55, 68, 70, 77, 83, 88. Fit a straight-line trend by the method of least squares and find the trend values. Also estimate the value for 2017.",
-    "answer": "Y = 73.5 + 3.1X (X = 2(t − 2012.5)); trend values 58, 64.2, 70.4, 76.6, 82.8, 89; estimate for 2017: 101.4",
+    "answer": "Y = 73.5 + 3.1X (X = 2(t − 2012.5)); trend values 58, 64.2, 70.4, 76.6, 82.8, 89; estimate for 2017: 101.4 solar pumps installed",
     "solutionSteps": [
       "[1 mark] X = 2(t − 2012.5), i.e. X = −5, −3, −1, 1, 3, 5 (unit: half a year, origin midway between 2012 and 2013); ΣX = 0, Σy = 441, ΣXy = 217, ΣX² = 70.",
       "[1 mark] a = Σy/n = 441/6 = 73.5.",
@@ -4247,7 +4247,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Trend line: Y = 73.5 + 3.1X. Trend values: 58, 64.2, 70.4, 76.6, 82.8, 89.",
       "[1 mark] For 2017, X = 9: Y = 73.5 + 27.9 = 101.4."
     ],
-    "finalAnswer": "Y = 73.5 + 3.1X (X = 2(t − 2012.5)); trend values 58, 64.2, 70.4, 76.6, 82.8, 89; estimate for 2017: 101.4",
+    "finalAnswer": "Y = 73.5 + 3.1X (X = 2(t − 2012.5)); trend values 58, 64.2, 70.4, 76.6, 82.8, 89; estimate for 2017: 101.4 solar pumps installed",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4267,7 +4267,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "The table shows the eggs produced by a poultry farm. Year : 2008, 2009, 2010, 2011, 2012, 2013; Eggs (in lakhs) : 72, 73, 67, 57, 54, 49. Fit a straight-line trend by the method of least squares and find the trend values. Also estimate the value for 2017.",
-    "answer": "Y = 62 − 2.6X (X = 2(t − 2010.5)); trend values 75, 69.8, 64.6, 59.4, 54.2, 49; estimate for 2017: 28.2",
+    "answer": "Y = 62 − 2.6X (X = 2(t − 2010.5)); trend values 75, 69.8, 64.6, 59.4, 54.2, 49; estimate for 2017: 28.2 lakh eggs",
     "solutionSteps": [
       "[1 mark] X = 2(t − 2010.5), i.e. X = −5, −3, −1, 1, 3, 5 (unit: half a year, origin midway between 2010 and 2011); ΣX = 0, Σy = 372, ΣXy = −182, ΣX² = 70.",
       "[1 mark] a = Σy/n = 372/6 = 62.",
@@ -4275,7 +4275,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Trend line: Y = 62 − 2.6X. Trend values: 75, 69.8, 64.6, 59.4, 54.2, 49.",
       "[1 mark] For 2017, X = 13: Y = 62 − 33.8 = 28.2."
     ],
-    "finalAnswer": "Y = 62 − 2.6X (X = 2(t − 2010.5)); trend values 75, 69.8, 64.6, 59.4, 54.2, 49; estimate for 2017: 28.2",
+    "finalAnswer": "Y = 62 − 2.6X (X = 2(t − 2010.5)); trend values 75, 69.8, 64.6, 59.4, 54.2, 49; estimate for 2017: 28.2 lakh eggs",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4295,7 +4295,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "The table shows the fish landed at a harbour. Year : 2009, 2010, 2011, 2012, 2013, 2014; Fish catch (in thousand tonnes) : 28, 34, 38, 43, 47, 50. Fit a straight-line trend by the method of least squares and find the trend values. Also estimate the value for 2018.",
-    "answer": "Y = 40 + 2.2X (X = 2(t − 2011.5)); trend values 29, 33.4, 37.8, 42.2, 46.6, 51; estimate for 2018: 68.6",
+    "answer": "Y = 40 + 2.2X (X = 2(t − 2011.5)); trend values 29, 33.4, 37.8, 42.2, 46.6, 51; estimate for 2018: 68.6 thousand tonnes",
     "solutionSteps": [
       "[1 mark] X = 2(t − 2011.5), i.e. X = −5, −3, −1, 1, 3, 5 (unit: half a year, origin midway between 2011 and 2012); ΣX = 0, Σy = 240, ΣXy = 154, ΣX² = 70.",
       "[1 mark] a = Σy/n = 240/6 = 40.",
@@ -4303,7 +4303,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Trend line: Y = 40 + 2.2X. Trend values: 29, 33.4, 37.8, 42.2, 46.6, 51.",
       "[1 mark] For 2018, X = 13: Y = 40 + 28.6 = 68.6."
     ],
-    "finalAnswer": "Y = 40 + 2.2X (X = 2(t − 2011.5)); trend values 29, 33.4, 37.8, 42.2, 46.6, 51; estimate for 2018: 68.6",
+    "finalAnswer": "Y = 40 + 2.2X (X = 2(t − 2011.5)); trend values 29, 33.4, 37.8, 42.2, 46.6, 51; estimate for 2018: 68.6 thousand tonnes",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4323,7 +4323,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "The table shows the kits sold by a sports-goods shop. Year : 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015; Kits sold (in hundreds) : 69, 64, 59, 50, 46, 45, 41, 44. Fit a straight-line trend by the method of least squares and find the trend values. Also estimate the value for 2017.",
-    "answer": "Y = 52.25 − 2X (X = 2(t − 2011.5)); trend values 66.25, 62.25, 58.25, 54.25, 50.25, 46.25, 42.25, 38.25; estimate for 2017: 30.25",
+    "answer": "Y = 52.25 − 2X (X = 2(t − 2011.5)); trend values 66.25, 62.25, 58.25, 54.25, 50.25, 46.25, 42.25, 38.25; estimate for 2017: 30.25 hundred kits sold",
     "solutionSteps": [
       "[1 mark] X = 2(t − 2011.5), i.e. X = −7, −5, −3, −1, 1, 3, 5, 7 (unit: half a year, origin midway between 2011 and 2012); ΣX = 0, Σy = 418, ΣXy = −336, ΣX² = 168.",
       "[1 mark] a = Σy/n = 418/8 = 52.25.",
@@ -4331,7 +4331,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Trend line: Y = 52.25 − 2X. Trend values: 66.25, 62.25, 58.25, 54.25, 50.25, 46.25, 42.25, 38.25.",
       "[1 mark] For 2017, X = 11: Y = 52.25 − 22 = 30.25."
     ],
-    "finalAnswer": "Y = 52.25 − 2X (X = 2(t − 2011.5)); trend values 66.25, 62.25, 58.25, 54.25, 50.25, 46.25, 42.25, 38.25; estimate for 2017: 30.25",
+    "finalAnswer": "Y = 52.25 − 2X (X = 2(t − 2011.5)); trend values 66.25, 62.25, 58.25, 54.25, 50.25, 46.25, 42.25, 38.25; estimate for 2017: 30.25 hundred kits sold",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4930,18 +4930,18 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The annual figures for a city's EV registrations show ups and downs that repeat roughly every 3 years on top of a rising trend. To smooth out these ups and downs when finding the trend, the period of the moving average should be",
+    "questionText": "An analyst sees that a district's paddy output moves in waves lasting about 3 years. Which moving-average period best removes these waves to show the trend?",
     "options": [
-      "4 years",
-      "2 years (centred)",
-      "3 years",
-      "1 year"
+      "6-yearly (centred)",
+      "4-yearly (centred)",
+      "3-yearly",
+      "2-yearly (centred)"
     ],
-    "answer": "3 years",
+    "answer": "3-yearly",
     "solutionSteps": [
-      "[1 mark] A moving average whose period equals the length of the cycle averages out one full cycle, so a 3-yearly moving average removes it. Correct option: (C)."
+      "[1 mark] A moving average whose period equals the length of the wave averages out one full wave, so a 3-yearly moving average removes it. Correct option: (C)."
     ],
-    "finalAnswer": "(C) 3 years",
+    "finalAnswer": "(C) 3-yearly",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4960,18 +4960,18 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The annual figures for a school chain's admissions show ups and downs that repeat roughly every 5 years on top of a rising trend. To smooth out these ups and downs when finding the trend, the period of the moving average should be",
+    "questionText": "Looking at 20 years of data on a publisher's book sales, a student notices a boom-and-slump pattern of about 4 years. The moving average she should use is",
     "options": [
-      "5 years",
-      "6 years",
-      "4 years (centred)",
-      "1 year"
+      "4-yearly (centred)",
+      "8-yearly (centred)",
+      "5-yearly",
+      "3-yearly"
     ],
-    "answer": "5 years",
+    "answer": "4-yearly (centred)",
     "solutionSteps": [
-      "[1 mark] A moving average whose period equals the length of the cycle averages out one full cycle, so a 5-yearly moving average removes it. Correct option: (A)."
+      "[1 mark] A moving average whose period equals the length of the wave averages out one full wave, so a 4-yearly centred moving average removes it. Correct option: (A)."
     ],
-    "finalAnswer": "(A) 5 years",
+    "finalAnswer": "(A) 4-yearly (centred)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4990,18 +4990,18 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The annual figures for a publisher's book sales show ups and downs that repeat roughly every 4 years on top of a rising trend. To smooth out these ups and downs when finding the trend, the period of the moving average should be",
+    "questionText": "The annual figures for a gym chain's members show ups and downs that repeat roughly every 5 years on top of a rising trend. To smooth out these ups and downs when finding the trend, the period of the moving average should be",
     "options": [
-      "3 years",
-      "5 years",
-      "1 year",
-      "4 years (centred)"
+      "10-yearly (centred)",
+      "4-yearly (centred)",
+      "6-yearly (centred)",
+      "5-yearly"
     ],
-    "answer": "4 years (centred)",
+    "answer": "5-yearly",
     "solutionSteps": [
-      "[1 mark] A moving average whose period equals the length of the cycle averages out one full cycle, so a 4-yearly centred moving average removes it. Correct option: (D)."
+      "[1 mark] A moving average whose period equals the length of the wave averages out one full wave, so a 5-yearly moving average removes it. Correct option: (D)."
     ],
-    "finalAnswer": "(D) 4 years (centred)",
+    "finalAnswer": "(D) 5-yearly",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5020,18 +5020,18 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The annual figures for a city's metro ridership show ups and downs that repeat roughly every 3 years on top of a rising trend. To smooth out these ups and downs when finding the trend, the period of the moving average should be",
+    "questionText": "An analyst sees that a bank branch's new accounts moves in waves lasting about 6 years. Which moving-average period best removes these waves to show the trend?",
     "options": [
-      "1 year",
-      "2 years (centred)",
-      "4 years",
-      "3 years"
+      "5-yearly",
+      "7-yearly",
+      "12-yearly (centred)",
+      "6-yearly (centred)"
     ],
-    "answer": "3 years",
+    "answer": "6-yearly (centred)",
     "solutionSteps": [
-      "[1 mark] A moving average whose period equals the length of the cycle averages out one full cycle, so a 3-yearly moving average removes it. Correct option: (D)."
+      "[1 mark] A moving average whose period equals the length of the wave averages out one full wave, so a 6-yearly centred moving average removes it. Correct option: (D)."
     ],
-    "finalAnswer": "(D) 3 years",
+    "finalAnswer": "(D) 6-yearly (centred)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5050,18 +5050,18 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The annual figures for an app's monthly active users show ups and downs that repeat roughly every 5 years on top of a rising trend. To smooth out these ups and downs when finding the trend, the period of the moving average should be",
+    "questionText": "Looking at 20 years of data on a car dealer's sales, a student notices a boom-and-slump pattern of about 7 years. The moving average she should use is",
     "options": [
-      "4 years (centred)",
-      "5 years",
-      "1 year",
-      "6 years"
+      "6-yearly (centred)",
+      "7-yearly",
+      "8-yearly (centred)",
+      "14-yearly (centred)"
     ],
-    "answer": "5 years",
+    "answer": "7-yearly",
     "solutionSteps": [
-      "[1 mark] A moving average whose period equals the length of the cycle averages out one full cycle, so a 5-yearly moving average removes it. Correct option: (B)."
+      "[1 mark] A moving average whose period equals the length of the wave averages out one full wave, so a 7-yearly moving average removes it. Correct option: (B)."
     ],
-    "finalAnswer": "(B) 5 years",
+    "finalAnswer": "(B) 7-yearly",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5080,18 +5080,18 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The annual figures for an online store's orders show ups and downs that repeat roughly every 4 years on top of a rising trend. To smooth out these ups and downs when finding the trend, the period of the moving average should be",
+    "questionText": "Monthly figures for a dairy's milk collection rise and fall in a pattern that repeats every 12 months, on top of a steady rise. To bring out the trend with a moving average, the period should be",
     "options": [
-      "3 years",
-      "5 years",
-      "1 year",
-      "4 years (centred)"
+      "6 months (centred)",
+      "3 months",
+      "24 months (centred)",
+      "12 months (centred)"
     ],
-    "answer": "4 years (centred)",
+    "answer": "12 months (centred)",
     "solutionSteps": [
-      "[1 mark] A moving average whose period equals the length of the cycle averages out one full cycle, so a 4-yearly centred moving average removes it. Correct option: (D)."
+      "[1 mark] A moving average over one full 12-month pattern averages it out; 12 is even, so the averages are centred. Correct option: (D)."
     ],
-    "finalAnswer": "(D) 4 years (centred)",
+    "finalAnswer": "(D) 12 months (centred)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5110,24 +5110,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The least-squares trend line for an app's monthly active users is Y = 17 + 1.9X (origin 2017, X in years, Y being users (in lakhs)). The trend estimate for 2025 is",
+    "questionText": "The management has set a target of 152 thousand tonnes for a district's paddy output in 2029. The least-squares trend is Y = 122 + 3.6X (origin 2020, X in years, Y being paddy (in thousand tonnes)). If the trend continues, the target will be",
     "options": [
-      "32.2",
-      "30.3",
-      "34.1",
-      "47.4"
+      "met, since the trend gives 154.4 for 2029",
+      "met, since the trend gives 150.8 for 2029",
+      "missed, since the trend gives 150.8 for 2029",
+      "missed, since the trend gives 154.4 for 2029"
     ],
-    "answer": "32.2",
+    "answer": "met, since the trend gives 154.4 for 2029",
     "solutionSteps": [
-      "[1 mark] For 2025, X = 8; Y = 17 + 1.9 × 8 = 32.2. Correct option: (A)."
+      "[1 mark] For 2029, X = 9: Y = 122 + 3.6 × 9 = 154.4, which is at least the target 152, so the target will be met. Correct option: (A)."
     ],
-    "finalAnswer": "(A) 32.2",
+    "finalAnswer": "(A) met, since the trend gives 154.4 for 2029",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2022-465-SET4-8",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2022-465-SET4-8",
-    "variantFamily": "TS-CBQ-M-forecast"
+    "variantFamily": "TS-CBQ-M-forecast-target"
   },
   {
     "id": "C12A-LT-TS-182",
@@ -5140,24 +5140,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The least-squares trend line for an app's monthly active users is Y = 21 + 1.7X (origin midway between 2020 and 2021, X in half-years, Y being users (in lakhs)). The trend estimate for 2024 is",
+    "questionText": "The management has set a target of 127 thousand containers for a port's container traffic in 2024. The least-squares trend is Y = 92 + 3.5X (origin midway between 2018 and 2019, X in half-years, Y being containers (in thousands)). If the trend continues, the target will be",
     "options": [
-      "27.8",
-      "26.95",
-      "32.9",
-      "34.6"
+      "missed, since the trend gives 130.5 for 2024",
+      "missed, since the trend gives 113 for 2024",
+      "met, since the trend gives 130.5 for 2024",
+      "met, since the trend gives 113 for 2024"
     ],
-    "answer": "32.9",
+    "answer": "met, since the trend gives 130.5 for 2024",
     "solutionSteps": [
-      "[1 mark] For 2024, X = 7; Y = 21 + 1.7 × 7 = 32.9. Correct option: (C)."
+      "[1 mark] For 2024, X = 11: Y = 92 + 3.5 × 11 = 130.5, which is at least the target 127, so the target will be met. Correct option: (C)."
     ],
-    "finalAnswer": "(C) 32.9",
+    "finalAnswer": "(C) met, since the trend gives 130.5 for 2024",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2022-COMPTT-465-SET4-C-7",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2022-COMPTT-465-SET4-C-7",
-    "variantFamily": "TS-CBQ-M-forecast"
+    "variantFamily": "TS-CBQ-M-forecast-target"
   },
   {
     "id": "C12A-LT-TS-183",
@@ -5170,24 +5170,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The least-squares trend line for a car dealer's sales is Y = 47 + 3.2X (origin 2017, X in years, Y being cars sold (in hundreds)). The trend estimate for 2024 is",
+    "questionText": "The owner has set a target of 87 tonnes for a farm's mango output in 2029. The least-squares trend is Y = 56 + 3.3X (origin 2020, X in years, Y being mangoes (in tonnes)). If the trend continues, the target will be",
     "options": [
-      "66.2",
-      "69.4",
-      "91.8",
-      "72.6"
+      "missed, since the trend gives 82.4 for 2029",
+      "missed, since the trend gives 85.7 for 2029",
+      "met, since the trend gives 85.7 for 2029",
+      "met, since the trend gives 82.4 for 2029"
     ],
-    "answer": "69.4",
+    "answer": "missed, since the trend gives 85.7 for 2029",
     "solutionSteps": [
-      "[1 mark] For 2024, X = 7; Y = 47 + 3.2 × 7 = 69.4. Correct option: (B)."
+      "[1 mark] For 2029, X = 9: Y = 56 + 3.3 × 9 = 85.7, which is below the target 87, so the target will be missed. Correct option: (B)."
     ],
-    "finalAnswer": "(B) 69.4",
+    "finalAnswer": "(B) missed, since the trend gives 85.7 for 2029",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-34",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-34",
-    "variantFamily": "TS-CBQ-M-forecast"
+    "variantFamily": "TS-CBQ-M-forecast-target"
   },
   {
     "id": "C12A-LT-TS-184",
@@ -5200,24 +5200,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The least-squares trend line for a district's paddy output is Y = 77 − 1.9X (origin midway between 2017 and 2018, X in half-years, Y being paddy (in thousand tonnes)). The trend estimate for 2023 is",
+    "questionText": "A planning team has set a target of 93 thousand litres for a dairy's milk collection in 2023. The least-squares trend is Y = 65 + 3.5X (origin midway between 2018 and 2019, X in half-years, Y being milk collected (in thousand litres)). If the trend continues, the target will be",
     "options": [
-      "56.1",
-      "54.2",
-      "66.55",
-      "65.6"
+      "met, since the trend gives 96.5 for 2023",
+      "met, since the trend gives 82.5 for 2023",
+      "missed, since the trend gives 96.5 for 2023",
+      "missed, since the trend gives 82.5 for 2023"
     ],
-    "answer": "56.1",
+    "answer": "met, since the trend gives 96.5 for 2023",
     "solutionSteps": [
-      "[1 mark] For 2023, X = 11; Y = 77 − 1.9 × 11 = 56.1. Correct option: (A)."
+      "[1 mark] For 2023, X = 9: Y = 65 + 3.5 × 9 = 96.5, which is at least the target 93, so the target will be met. Correct option: (A)."
     ],
-    "finalAnswer": "(A) 56.1",
+    "finalAnswer": "(A) met, since the trend gives 96.5 for 2023",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-38A",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-COMPTT-465-C-38A",
-    "variantFamily": "TS-CBQ-M-forecast"
+    "variantFamily": "TS-CBQ-M-forecast-target"
   },
   {
     "id": "C12A-LT-TS-185",
@@ -5230,24 +5230,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The least-squares trend line for a bank branch's new accounts is Y = 47 + 3.6X (origin 2017, X in years, Y being new accounts (in hundreds)). The trend estimate for 2022 is",
+    "questionText": "A district officer has set a target of 156 thousand tonnes for a district's paddy output in 2029. The least-squares trend is Y = 130 + 3.6X (origin 2021, X in years, Y being paddy (in thousand tonnes)). If the trend continues, the target will be",
     "options": [
-      "61.4",
-      "65",
-      "68.6",
-      "83"
+      "missed, since the trend gives 155.2 for 2029",
+      "met, since the trend gives 158.8 for 2029",
+      "missed, since the trend gives 158.8 for 2029",
+      "met, since the trend gives 155.2 for 2029"
     ],
-    "answer": "65",
+    "answer": "met, since the trend gives 158.8 for 2029",
     "solutionSteps": [
-      "[1 mark] For 2022, X = 5; Y = 47 + 3.6 × 5 = 65. Correct option: (B)."
+      "[1 mark] For 2029, X = 8: Y = 130 + 3.6 × 8 = 158.8, which is at least the target 156, so the target will be met. Correct option: (B)."
     ],
-    "finalAnswer": "(B) 65",
+    "finalAnswer": "(B) met, since the trend gives 158.8 for 2029",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-38B",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-COMPTT-465-C-38B",
-    "variantFamily": "TS-CBQ-M-forecast"
+    "variantFamily": "TS-CBQ-M-forecast-target"
   },
   {
     "id": "C12A-LT-TS-186",
@@ -5260,24 +5260,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The least-squares trend line for a hospital's OPD visits is Y = 120 + 2.5X (origin midway between 2020 and 2021, X in half-years, Y being OPD visits (in thousands)). The trend estimate for 2027 is",
+    "questionText": "The management has set a target of 138 thousand containers for a port's container traffic in 2022. The least-squares trend is Y = 103 + 2.9X (origin midway between 2016 and 2017, X in half-years, Y being containers (in thousands)). If the trend continues, the target will be",
     "options": [
-      "136.25",
-      "155",
-      "152.5",
-      "137.5"
+      "met, since the trend gives 120.4 for 2022",
+      "missed, since the trend gives 120.4 for 2022",
+      "missed, since the trend gives 134.9 for 2022",
+      "met, since the trend gives 134.9 for 2022"
     ],
-    "answer": "152.5",
+    "answer": "missed, since the trend gives 134.9 for 2022",
     "solutionSteps": [
-      "[1 mark] For 2027, X = 13; Y = 120 + 2.5 × 13 = 152.5. Correct option: (C)."
+      "[1 mark] For 2022, X = 11: Y = 103 + 2.9 × 11 = 134.9, which is below the target 138, so the target will be missed. Correct option: (C)."
     ],
-    "finalAnswer": "(C) 152.5",
+    "finalAnswer": "(C) missed, since the trend gives 134.9 for 2022",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-465-SET4-38A",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-38A",
-    "variantFamily": "TS-CBQ-M-forecast"
+    "variantFamily": "TS-CBQ-M-forecast-target"
   },
   {
     "id": "C12A-LT-TS-187",
@@ -5290,24 +5290,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The least-squares trend line for a city's EV registrations is Y = 14 + 2.2X (origin 2017, X in years, Y being EV registrations (in hundreds)). The trend estimate for 2022 is",
+    "questionText": "A planning team has set a target of 52 tonnes for a farm's mango output in 2026. The least-squares trend is Y = 50 + 1.1X (origin 2021, X in years, Y being mangoes (in tonnes)). If the trend continues, the target will be",
     "options": [
-      "36",
-      "22.8",
-      "25",
-      "27.2"
+      "missed, since the trend gives 58.8 for 2026",
+      "missed, since the trend gives 55.5 for 2026",
+      "met, since the trend gives 55.5 for 2026",
+      "met, since the trend gives 58.8 for 2026"
     ],
-    "answer": "25",
+    "answer": "met, since the trend gives 55.5 for 2026",
     "solutionSteps": [
-      "[1 mark] For 2022, X = 5; Y = 14 + 2.2 × 5 = 25. Correct option: (C)."
+      "[1 mark] For 2026, X = 5: Y = 50 + 1.1 × 5 = 55.5, which is at least the target 52, so the target will be met. Correct option: (C)."
     ],
-    "finalAnswer": "(C) 25",
+    "finalAnswer": "(C) met, since the trend gives 55.5 for 2026",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-465-SET4-38B",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-38B",
-    "variantFamily": "TS-CBQ-M-forecast"
+    "variantFamily": "TS-CBQ-M-forecast-target"
   },
   {
     "id": "C12A-LT-TS-188",
@@ -5320,24 +5320,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The least-squares trend line for a bank branch's new accounts is Y = 21 + 0.9X (origin midway between 2017 and 2018, X in half-years, Y being new accounts (in hundreds)). The trend estimate for 2024 is",
+    "questionText": "The owner has set a target of 110 thousand litres for a dairy's milk collection in 2021. The least-squares trend is Y = 85 + 3X (origin midway between 2016 and 2017, X in half-years, Y being milk collected (in thousand litres)). If the trend continues, the target will be",
     "options": [
-      "33.6",
-      "27.3",
-      "26.85",
-      "32.7"
+      "missed, since the trend gives 112 for 2021",
+      "met, since the trend gives 100 for 2021",
+      "missed, since the trend gives 100 for 2021",
+      "met, since the trend gives 112 for 2021"
     ],
-    "answer": "32.7",
+    "answer": "met, since the trend gives 112 for 2021",
     "solutionSteps": [
-      "[1 mark] For 2024, X = 13; Y = 21 + 0.9 × 13 = 32.7. Correct option: (D)."
+      "[1 mark] For 2021, X = 9: Y = 85 + 3 × 9 = 112, which is at least the target 110, so the target will be met. Correct option: (D)."
     ],
-    "finalAnswer": "(D) 32.7",
+    "finalAnswer": "(D) met, since the trend gives 112 for 2021",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-13",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-13",
-    "variantFamily": "TS-CBQ-M-forecast"
+    "variantFamily": "TS-CBQ-M-forecast-target"
   },
   {
     "id": "C12A-LT-TS-189",
@@ -5350,24 +5350,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "The trend line for a factory's power use is Y = 58 − 1.8X, with X measured in half-years from the origin, Y being power used (in thousand units). According to this trend, each year the figure",
+    "questionText": "A newsletter fits the trend Y = 79 + 0.8X to a factory's power use, with X measured in half-years from the origin (Y being power used (in thousand units)). It reports that the figure rises by 1.6 thousand units each year. The report is",
     "options": [
-      "rises by 3.6 thousand units",
-      "falls by 3.6 thousand units",
-      "falls by 58 thousand units",
-      "falls by 1.8 thousand units"
+      "wrong: the yearly rise is 3.2 thousand units",
+      "correct",
+      "wrong: the yearly rise is 79 thousand units",
+      "wrong: the yearly rise is 0.8 thousand units"
     ],
-    "answer": "falls by 3.6 thousand units",
+    "answer": "correct",
     "solutionSteps": [
-      "[1 mark] Y changes by −1.8 per unit of X; one year is 2 units of X, so the yearly change is −3.6: the figure falls by 3.6 thousand units. Correct option: (B)."
+      "[1 mark] One year is 2 units of X, so the yearly rise is 2 × 0.8 = 1.6; the report's 1.6 is correct. Correct option: (B)."
     ],
-    "finalAnswer": "(B) falls by 3.6 thousand units",
+    "finalAnswer": "(B) correct",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2022-465-SET4-8",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2022-465-SET4-8",
-    "variantFamily": "TS-CBQ-M-slope"
+    "variantFamily": "TS-CBQ-M-slope-claim"
   },
   {
     "id": "C12A-LT-TS-190",
@@ -5380,24 +5380,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "The trend line for an online store's orders is Y = 77 + 1.4X, with X measured in years from the origin, Y being orders (in thousands). According to this trend, each year the figure",
+    "questionText": "A newsletter fits the trend Y = 124 + 1.3X to a port's container traffic, with X measured in years from the origin (Y being containers (in thousands)). It reports that the figure rises by 1.3 thousand containers each year. The report is",
     "options": [
-      "falls by 1.4 thousand orders",
-      "rises by 2.8 thousand orders",
-      "rises by 1.4 thousand orders",
-      "rises by 77 thousand orders"
+      "wrong: the yearly rise is 2.6 thousand containers",
+      "wrong: the yearly rise is 124 thousand containers",
+      "correct",
+      "wrong: the yearly rise is 0.65 thousand containers"
     ],
-    "answer": "rises by 1.4 thousand orders",
+    "answer": "correct",
     "solutionSteps": [
-      "[1 mark] Y changes by 1.4 per unit of X; one year is 1 unit of X, so the yearly change is 1.4: the figure rises by 1.4 thousand orders. Correct option: (C)."
+      "[1 mark] One year is 1 unit of X, so the yearly rise is 1.3; the report's 1.3 is correct. Correct option: (C)."
     ],
-    "finalAnswer": "(C) rises by 1.4 thousand orders",
+    "finalAnswer": "(C) correct",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2022-COMPTT-465-SET4-C-7",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2022-COMPTT-465-SET4-C-7",
-    "variantFamily": "TS-CBQ-M-slope"
+    "variantFamily": "TS-CBQ-M-slope-claim"
   },
   {
     "id": "C12A-LT-TS-191",
@@ -5410,24 +5410,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "The trend line for an online store's orders is Y = 100 + 0.8X, with X measured in half-years from the origin, Y being orders (in thousands). According to this trend, each year the figure",
+    "questionText": "A newsletter fits the trend Y = 31 + 1.3X to a car dealer's sales, with X measured in half-years from the origin (Y being cars sold (in hundreds)). It reports that the figure rises by 1.3 hundred cars sold each year. The report is",
     "options": [
-      "rises by 1.6 thousand orders",
-      "rises by 0.8 thousand orders",
-      "falls by 1.6 thousand orders",
-      "rises by 100 thousand orders"
+      "wrong: the yearly rise is 2.6 hundred cars sold",
+      "correct",
+      "wrong: the yearly rise is 1.3 hundred cars sold",
+      "wrong: the yearly rise is 5.2 hundred cars sold"
     ],
-    "answer": "rises by 1.6 thousand orders",
+    "answer": "wrong: the yearly rise is 2.6 hundred cars sold",
     "solutionSteps": [
-      "[1 mark] Y changes by 0.8 per unit of X; one year is 2 units of X, so the yearly change is 1.6: the figure rises by 1.6 thousand orders. Correct option: (A)."
+      "[1 mark] One year is 2 units of X, so the yearly rise is 2 × 1.3 = 2.6; the report's 1.3 is wrong. Correct option: (A)."
     ],
-    "finalAnswer": "(A) rises by 1.6 thousand orders",
+    "finalAnswer": "(A) wrong: the yearly rise is 2.6 hundred cars sold",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-34",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-34",
-    "variantFamily": "TS-CBQ-M-slope"
+    "variantFamily": "TS-CBQ-M-slope-claim"
   },
   {
     "id": "C12A-LT-TS-192",
@@ -5440,24 +5440,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "The trend line for a factory's power use is Y = 69 − 1.5X, with X measured in years from the origin, Y being power used (in thousand units). According to this trend, each year the figure",
+    "questionText": "A newsletter fits the trend Y = 47 + 3X to an app's monthly active users, with X measured in years from the origin (Y being users (in lakhs)). It reports that the figure rises by 6 lakh users each year. The report is",
     "options": [
-      "falls by 1.5 thousand units",
-      "rises by 1.5 thousand units",
-      "falls by 3 thousand units",
-      "falls by 69 thousand units"
+      "wrong: the yearly rise is 3 lakh users",
+      "correct",
+      "wrong: the yearly rise is 6 lakh users",
+      "wrong: the yearly rise is 1.5 lakh users"
     ],
-    "answer": "falls by 1.5 thousand units",
+    "answer": "wrong: the yearly rise is 3 lakh users",
     "solutionSteps": [
-      "[1 mark] Y changes by −1.5 per unit of X; one year is 1 unit of X, so the yearly change is −1.5: the figure falls by 1.5 thousand units. Correct option: (A)."
+      "[1 mark] One year is 1 unit of X, so the yearly rise is 3; the report's 6 is wrong. Correct option: (A)."
     ],
-    "finalAnswer": "(A) falls by 1.5 thousand units",
+    "finalAnswer": "(A) wrong: the yearly rise is 3 lakh users",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-38A",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-COMPTT-465-C-38A",
-    "variantFamily": "TS-CBQ-M-slope"
+    "variantFamily": "TS-CBQ-M-slope-claim"
   },
   {
     "id": "C12A-LT-TS-193",
@@ -5470,24 +5470,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "The trend line for a hospital's OPD visits is Y = 129 + 1.8X, with X measured in half-years from the origin, Y being OPD visits (in thousands). According to this trend, each year the figure",
+    "questionText": "A newsletter fits the trend Y = 57 + 1.7X to a gym chain's members, with X measured in half-years from the origin (Y being members (in hundreds)). It reports that the figure rises by 1.7 hundred members each year. The report is",
     "options": [
-      "rises by 129 thousand OPD visits",
-      "falls by 3.6 thousand OPD visits",
-      "rises by 3.6 thousand OPD visits",
-      "rises by 1.8 thousand OPD visits"
+      "wrong: the yearly rise is 1.7 hundred members",
+      "correct",
+      "wrong: the yearly rise is 3.4 hundred members",
+      "wrong: the yearly rise is 6.8 hundred members"
     ],
-    "answer": "rises by 3.6 thousand OPD visits",
+    "answer": "wrong: the yearly rise is 3.4 hundred members",
     "solutionSteps": [
-      "[1 mark] Y changes by 1.8 per unit of X; one year is 2 units of X, so the yearly change is 3.6: the figure rises by 3.6 thousand OPD visits. Correct option: (C)."
+      "[1 mark] One year is 2 units of X, so the yearly rise is 2 × 1.7 = 3.4; the report's 1.7 is wrong. Correct option: (C)."
     ],
-    "finalAnswer": "(C) rises by 3.6 thousand OPD visits",
+    "finalAnswer": "(C) wrong: the yearly rise is 3.4 hundred members",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-38B",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-COMPTT-465-C-38B",
-    "variantFamily": "TS-CBQ-M-slope"
+    "variantFamily": "TS-CBQ-M-slope-claim"
   },
   {
     "id": "C12A-LT-TS-194",
@@ -5500,24 +5500,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "The trend line for a bank branch's new accounts is Y = 37 + 1.8X, with X measured in years from the origin, Y being new accounts (in hundreds). According to this trend, each year the figure",
+    "questionText": "A newsletter fits the trend Y = 32 + 1.8X to an online store's orders, with X measured in years from the origin (Y being orders (in thousands)). It reports that the figure rises by 1.8 thousand orders each year. The report is",
     "options": [
-      "rises by 1.8 hundred new accounts",
-      "falls by 1.8 hundred new accounts",
-      "rises by 3.6 hundred new accounts",
-      "rises by 37 hundred new accounts"
+      "correct",
+      "wrong: the yearly rise is 32 thousand orders",
+      "wrong: the yearly rise is 0.9 thousand orders",
+      "wrong: the yearly rise is 3.6 thousand orders"
     ],
-    "answer": "rises by 1.8 hundred new accounts",
+    "answer": "correct",
     "solutionSteps": [
-      "[1 mark] Y changes by 1.8 per unit of X; one year is 1 unit of X, so the yearly change is 1.8: the figure rises by 1.8 hundred new accounts. Correct option: (A)."
+      "[1 mark] One year is 1 unit of X, so the yearly rise is 1.8; the report's 1.8 is correct. Correct option: (A)."
     ],
-    "finalAnswer": "(A) rises by 1.8 hundred new accounts",
+    "finalAnswer": "(A) correct",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-465-SET4-38A",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-38A",
-    "variantFamily": "TS-CBQ-M-slope"
+    "variantFamily": "TS-CBQ-M-slope-claim"
   },
   {
     "id": "C12A-LT-TS-195",
@@ -5530,24 +5530,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The trend of a gym chain's members is Y = 42 + 2.5X with origin 2012 (X in years). Shifting the origin to 2015, the trend equation becomes",
+    "questionText": "Two analysts fit straight-line trends to the same data on a district's paddy output. One reports Y = 132 + 1.1X with origin 2018; the other reports Y = 136.4 + 1.1X with origin 2014 (X in years in both). Are the two reports consistent?",
     "options": [
-      "Y = 42 + 10X",
-      "Y = 49.5 + 2.5X",
-      "Y = 49.5 + 5X",
-      "Y = 34.5 + 2.5X"
+      "Yes: they describe the same trend line",
+      "No: with origin 2014 the equation should be Y = 127.6 + 1.1X",
+      "No: with origin 2014 the equation should be Y = 123.2 + 1.1X",
+      "No: shifting the origin must also change the slope"
     ],
-    "answer": "Y = 49.5 + 2.5X",
+    "answer": "No: with origin 2014 the equation should be Y = 127.6 + 1.1X",
     "solutionSteps": [
-      "[1 mark] Year 2015 has X = 3 in the old scale, so the new constant is 42 + 2.5 × (3) = 49.5; the slope is unchanged: Y = 49.5 + 2.5X. Correct option: (B)."
+      "[1 mark] Year 2014 has X = −4 on the first scale, so the constant must be 132 + 1.1 × (−4) = 127.6, with the slope unchanged; the second report has 136.4, so it is wrong. Correct option: (B)."
     ],
-    "finalAnswer": "(B) Y = 49.5 + 2.5X",
+    "finalAnswer": "(B) No: with origin 2014 the equation should be Y = 127.6 + 1.1X",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2022-465-SET4-8",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2022-465-SET4-8",
-    "variantFamily": "TS-CBQ-M-shift-origin"
+    "variantFamily": "TS-CBQ-M-origin-check"
   },
   {
     "id": "C12A-LT-TS-196",
@@ -5560,24 +5560,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The trend of an app's monthly active users is Y = 21 + 1.6X with origin 2012 (X in years). Shifting the origin to 2008, the trend equation becomes",
+    "questionText": "Two analysts fit straight-line trends to the same data on an app's monthly active users. One reports Y = 12 + 1.6X with origin 2014; the other reports Y = 20 + 1.6X with origin 2019 (X in years in both). Are the two reports consistent?",
     "options": [
-      "Y = 14.6 + 3.2X",
-      "Y = 27.4 + 1.6X",
-      "Y = 14.6 + 1.6X",
-      "Y = 21 + 8X"
+      "No: with origin 2019 the equation should be Y = 4 + 1.6X",
+      "No: with origin 2019 the equation should be Y = 28 + 1.6X",
+      "Yes: they describe the same trend line",
+      "No: shifting the origin must also change the slope"
     ],
-    "answer": "Y = 14.6 + 1.6X",
+    "answer": "Yes: they describe the same trend line",
     "solutionSteps": [
-      "[1 mark] Year 2008 has X = −4 in the old scale, so the new constant is 21 + 1.6 × (−4) = 14.6; the slope is unchanged: Y = 14.6 + 1.6X. Correct option: (C)."
+      "[1 mark] Year 2019 has X = 5 on the first scale, so the constant must be 12 + 1.6 × (5) = 20, with the slope unchanged; the second report agrees. Correct option: (C)."
     ],
-    "finalAnswer": "(C) Y = 14.6 + 1.6X",
+    "finalAnswer": "(C) Yes: they describe the same trend line",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2022-COMPTT-465-SET4-C-7",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2022-COMPTT-465-SET4-C-7",
-    "variantFamily": "TS-CBQ-M-shift-origin"
+    "variantFamily": "TS-CBQ-M-origin-check"
   },
   {
     "id": "C12A-LT-TS-197",
@@ -5590,24 +5590,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The trend of a school chain's admissions is Y = 47 + 2.1X with origin 2013 (X in years). Shifting the origin to 2016, the trend equation becomes",
+    "questionText": "Two analysts fit straight-line trends to the same data on a factory's power use. One reports Y = 59 + 1.5X with origin 2015; the other reports Y = 54.5 + 1.5X with origin 2018 (X in years in both). Are the two reports consistent?",
     "options": [
-      "Y = 47 + 8.4X",
-      "Y = 40.7 + 2.1X",
-      "Y = 53.3 + 2.1X",
-      "Y = 53.3 + 4.2X"
+      "Yes: they describe the same trend line",
+      "No: with origin 2018 the equation should be Y = 68 + 1.5X",
+      "No: with origin 2018 the equation should be Y = 63.5 + 1.5X",
+      "No: shifting the origin must also change the slope"
     ],
-    "answer": "Y = 53.3 + 2.1X",
+    "answer": "No: with origin 2018 the equation should be Y = 63.5 + 1.5X",
     "solutionSteps": [
-      "[1 mark] Year 2016 has X = 3 in the old scale, so the new constant is 47 + 2.1 × (3) = 53.3; the slope is unchanged: Y = 53.3 + 2.1X. Correct option: (C)."
+      "[1 mark] Year 2018 has X = 3 on the first scale, so the constant must be 59 + 1.5 × (3) = 63.5, with the slope unchanged; the second report has 54.5, so it is wrong. Correct option: (C)."
     ],
-    "finalAnswer": "(C) Y = 53.3 + 2.1X",
+    "finalAnswer": "(C) No: with origin 2018 the equation should be Y = 63.5 + 1.5X",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-34",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-34",
-    "variantFamily": "TS-CBQ-M-shift-origin"
+    "variantFamily": "TS-CBQ-M-origin-check"
   },
   {
     "id": "C12A-LT-TS-198",
@@ -5620,24 +5620,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The trend of a farm's mango output is Y = 97 + 3.2X with origin 2016 (X in years). Shifting the origin to 2012, the trend equation becomes",
+    "questionText": "Two analysts fit straight-line trends to the same data on a city's EV registrations. One reports Y = 55 + 1X with origin 2013; the other reports Y = 52 + 1X with origin 2010 (X in years in both). Are the two reports consistent?",
     "options": [
-      "Y = 84.2 + 6.4X",
-      "Y = 84.2 + 3.2X",
-      "Y = 109.8 + 3.2X",
-      "Y = 97 + 16X"
+      "No: with origin 2010 the equation should be Y = 49 + 1X",
+      "Yes: they describe the same trend line",
+      "No: shifting the origin must also change the slope",
+      "No: with origin 2010 the equation should be Y = 58 + 1X"
     ],
-    "answer": "Y = 84.2 + 3.2X",
+    "answer": "Yes: they describe the same trend line",
     "solutionSteps": [
-      "[1 mark] Year 2012 has X = −4 in the old scale, so the new constant is 97 + 3.2 × (−4) = 84.2; the slope is unchanged: Y = 84.2 + 3.2X. Correct option: (B)."
+      "[1 mark] Year 2010 has X = −3 on the first scale, so the constant must be 55 + 1 × (−3) = 52, with the slope unchanged; the second report agrees. Correct option: (B)."
     ],
-    "finalAnswer": "(B) Y = 84.2 + 3.2X",
+    "finalAnswer": "(B) Yes: they describe the same trend line",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-38A",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-COMPTT-465-C-38A",
-    "variantFamily": "TS-CBQ-M-shift-origin"
+    "variantFamily": "TS-CBQ-M-origin-check"
   },
   {
     "id": "C12A-LT-TS-199",
@@ -5650,24 +5650,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The trend of a town's water demand is Y = 72 + 1.9X with origin 2015 (X in years). Shifting the origin to 2013, the trend equation becomes",
+    "questionText": "Two analysts fit straight-line trends to the same data on a cooperative's handloom sales. One reports Y = 51 + 2.1X with origin 2018; the other reports Y = 46.8 + 2.1X with origin 2020 (X in years in both). Are the two reports consistent?",
     "options": [
-      "Y = 75.8 + 1.9X",
-      "Y = 72 + 5.7X",
-      "Y = 68.2 + 3.8X",
-      "Y = 68.2 + 1.9X"
+      "No: with origin 2020 the equation should be Y = 59.4 + 2.1X",
+      "No: shifting the origin must also change the slope",
+      "Yes: they describe the same trend line",
+      "No: with origin 2020 the equation should be Y = 55.2 + 2.1X"
     ],
-    "answer": "Y = 68.2 + 1.9X",
+    "answer": "No: with origin 2020 the equation should be Y = 55.2 + 2.1X",
     "solutionSteps": [
-      "[1 mark] Year 2013 has X = −2 in the old scale, so the new constant is 72 + 1.9 × (−2) = 68.2; the slope is unchanged: Y = 68.2 + 1.9X. Correct option: (D)."
+      "[1 mark] Year 2020 has X = 2 on the first scale, so the constant must be 51 + 2.1 × (2) = 55.2, with the slope unchanged; the second report has 46.8, so it is wrong. Correct option: (D)."
     ],
-    "finalAnswer": "(D) Y = 68.2 + 1.9X",
+    "finalAnswer": "(D) No: with origin 2020 the equation should be Y = 55.2 + 2.1X",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-38B",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-COMPTT-465-C-38B",
-    "variantFamily": "TS-CBQ-M-shift-origin"
+    "variantFamily": "TS-CBQ-M-origin-check"
   },
   {
     "id": "C12A-LT-TS-200",
@@ -5680,24 +5680,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The trend of a hospital's OPD visits is Y = 99 + 0.9X with origin 2016 (X in years). Shifting the origin to 2020, the trend equation becomes",
+    "questionText": "Two analysts fit straight-line trends to the same data on a dairy's milk collection. One reports Y = 82 + 2X with origin 2016; the other reports Y = 72 + 2X with origin 2011 (X in years in both). Are the two reports consistent?",
     "options": [
-      "Y = 95.4 + 0.9X",
-      "Y = 102.6 + 0.9X",
-      "Y = 99 + 4.5X",
-      "Y = 102.6 + 1.8X"
+      "No: with origin 2011 the equation should be Y = 62 + 2X",
+      "Yes: they describe the same trend line",
+      "No: with origin 2011 the equation should be Y = 92 + 2X",
+      "No: shifting the origin must also change the slope"
     ],
-    "answer": "Y = 102.6 + 0.9X",
+    "answer": "Yes: they describe the same trend line",
     "solutionSteps": [
-      "[1 mark] Year 2020 has X = 4 in the old scale, so the new constant is 99 + 0.9 × (4) = 102.6; the slope is unchanged: Y = 102.6 + 0.9X. Correct option: (B)."
+      "[1 mark] Year 2011 has X = −5 on the first scale, so the constant must be 82 + 2 × (−5) = 72, with the slope unchanged; the second report agrees. Correct option: (B)."
     ],
-    "finalAnswer": "(B) Y = 102.6 + 0.9X",
+    "finalAnswer": "(B) Yes: they describe the same trend line",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-465-SET4-38A",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-38A",
-    "variantFamily": "TS-CBQ-M-shift-origin"
+    "variantFamily": "TS-CBQ-M-origin-check"
   },
   {
     "id": "C12A-LT-TS-201",
@@ -5890,24 +5890,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The figures for a gym chain's members are: Year : 2013, 2014, 2015, 2016, 2017; Members (in hundreds) : 44, 50, 56, 64, 71. The 3-yearly moving average placed against 2014 is",
+    "questionText": "The figures for a bank branch's new accounts are: Year : 2013, 2014, 2015, 2016, 2017; New accounts (in hundreds) : 43, 37, 33, 26, 23. Using the 3-yearly moving average as the trend value, the actual figure for 2015 was",
     "options": [
-      "47",
-      "56.67",
-      "37.5",
-      "50"
+      "equal to the trend value",
+      "above the trend value by 2",
+      "below the trend value by 1",
+      "above the trend value by 1"
     ],
-    "answer": "50",
+    "answer": "above the trend value by 1",
     "solutionSteps": [
-      "[1 mark] It averages 2013 to 2015: (44 + 50 + 56)/3 = 150/3 = 50. Correct option: (D)."
+      "[1 mark] Trend value for 2015 = (37 + 33 + 26)/3 = 32; the actual value 33 is above it by 1. Correct option: (D)."
     ],
-    "finalAnswer": "(D) 50",
+    "finalAnswer": "(D) above the trend value by 1",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2022-465-SET4-5",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2022-465-SET4-5",
-    "variantFamily": "TS-CBQ-M-ma-value"
+    "variantFamily": "TS-CBQ-M-ma-interpret"
   },
   {
     "id": "C12A-LT-TS-208",
@@ -5920,24 +5920,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The figures for a city's metro ridership are: Year : 2017, 2018, 2019, 2020, 2021, 2022, 2023; Riders (in lakhs) : 20, 25, 28, 31, 36, 39, 44. The 5-yearly moving average placed against 2020 is",
+    "questionText": "The figures for an app's monthly active users are: Year : 2017, 2018, 2019, 2020, 2021, 2022, 2023; Users (in lakhs) : 16, 20, 25, 25, 32, 38, 42. Using the 5-yearly moving average as the trend value, the actual figure for 2021 was",
     "options": [
-      "26.5",
-      "30",
-      "35.6",
-      "31.8"
+      "equal to the trend value",
+      "below the trend value by 1.4",
+      "above the trend value by 0.4",
+      "below the trend value by 0.4"
     ],
-    "answer": "31.8",
+    "answer": "below the trend value by 0.4",
     "solutionSteps": [
-      "[1 mark] It averages 2018 to 2022: (25 + 28 + 31 + 36 + 39)/5 = 159/5 = 31.8. Correct option: (D)."
+      "[1 mark] Trend value for 2021 = (25 + 25 + 32 + 38 + 42)/5 = 32.4; the actual value 32 is below it by 0.4. Correct option: (D)."
     ],
-    "finalAnswer": "(D) 31.8",
+    "finalAnswer": "(D) below the trend value by 0.4",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2022-COMPTT-465-SET4-C-5",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2022-COMPTT-465-SET4-C-5",
-    "variantFamily": "TS-CBQ-M-ma-value"
+    "variantFamily": "TS-CBQ-M-ma-interpret"
   },
   {
     "id": "C12A-LT-TS-209",
@@ -5950,24 +5950,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The figures for a cooperative's handloom sales are: Year : 2012, 2013, 2014, 2015, 2016; Sales (in ₹ lakh) : 46, 57, 65, 70, 82. The 3-yearly moving average placed against 2013 is",
+    "questionText": "The figures for a publisher's book sales are: Year : 2012, 2013, 2014, 2015, 2016; Books sold (in thousands) : 23, 25, 30, 39, 40. Using the 3-yearly moving average as the trend value, the actual figure for 2013 was",
     "options": [
-      "56",
-      "42",
-      "51.5",
-      "64"
+      "below the trend value by 1",
+      "below the trend value by 2",
+      "equal to the trend value",
+      "above the trend value by 1"
     ],
-    "answer": "56",
+    "answer": "below the trend value by 1",
     "solutionSteps": [
-      "[1 mark] It averages 2012 to 2014: (46 + 57 + 65)/3 = 168/3 = 56. Correct option: (A)."
+      "[1 mark] Trend value for 2013 = (23 + 25 + 30)/3 = 26; the actual value 25 is below it by 1. Correct option: (A)."
     ],
-    "finalAnswer": "(A) 56",
+    "finalAnswer": "(A) below the trend value by 1",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-COMPTT-465-C-16",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-COMPTT-465-C-16",
-    "variantFamily": "TS-CBQ-M-ma-value"
+    "variantFamily": "TS-CBQ-M-ma-interpret"
   },
   {
     "id": "C12A-LT-TS-210",
@@ -5980,24 +5980,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The figures for a town's water demand are: Year : 2015, 2016, 2017, 2018, 2019, 2020, 2021; Water demand (in million litres) : 49, 51, 52, 57, 58, 63, 63. The 5-yearly moving average placed against 2019 is",
+    "questionText": "The figures for a resort's guest nights are: Year : 2016, 2017, 2018, 2019, 2020, 2021, 2022; Guest nights (in thousands) : 43, 46, 53, 54, 57, 64, 67. Using the 5-yearly moving average as the trend value, the actual figure for 2018 was",
     "options": [
-      "48.83",
-      "58.6",
-      "57.5",
-      "48.2"
+      "equal to the trend value",
+      "above the trend value by 2.4",
+      "below the trend value by 2.4",
+      "above the trend value by 3.4"
     ],
-    "answer": "58.6",
+    "answer": "above the trend value by 2.4",
     "solutionSteps": [
-      "[1 mark] It averages 2017 to 2021: (52 + 57 + 58 + 63 + 63)/5 = 293/5 = 58.6. Correct option: (B)."
+      "[1 mark] Trend value for 2018 = (43 + 46 + 53 + 54 + 57)/5 = 50.6; the actual value 53 is above it by 2.4. Correct option: (B)."
     ],
-    "finalAnswer": "(B) 58.6",
+    "finalAnswer": "(B) above the trend value by 2.4",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-465-SET4-13",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-13",
-    "variantFamily": "TS-CBQ-M-ma-value"
+    "variantFamily": "TS-CBQ-M-ma-interpret"
   },
   {
     "id": "C12A-LT-TS-211",
@@ -6010,24 +6010,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The figures for a district's paddy output are: Year : 2014, 2015, 2016, 2017, 2018; Paddy (in thousand tonnes) : 105, 122, 119, 116, 130. The 3-yearly moving average placed against 2016 is",
+    "questionText": "The figures for a resort's guest nights are: Year : 2014, 2015, 2016, 2017, 2018; Guest nights (in thousands) : 26, 30, 37, 38, 43. Using the 3-yearly moving average as the trend value, the actual figure for 2016 was",
     "options": [
-      "121.67",
-      "119",
-      "89.25",
-      "120.5"
+      "above the trend value by 3",
+      "above the trend value by 2",
+      "equal to the trend value",
+      "below the trend value by 2"
     ],
-    "answer": "119",
+    "answer": "above the trend value by 2",
     "solutionSteps": [
-      "[1 mark] It averages 2015 to 2017: (122 + 119 + 116)/3 = 357/3 = 119. Correct option: (B)."
+      "[1 mark] Trend value for 2016 = (30 + 37 + 38)/3 = 35; the actual value 37 is above it by 2. Correct option: (B)."
     ],
-    "finalAnswer": "(B) 119",
+    "finalAnswer": "(B) above the trend value by 2",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-COMPTT-465-S-24",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-COMPTT-465-S-24",
-    "variantFamily": "TS-CBQ-M-ma-value"
+    "variantFamily": "TS-CBQ-M-ma-interpret"
   },
   {
     "id": "C12A-LT-TS-212",
@@ -6040,24 +6040,24 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "The figures for a city's EV registrations are: Year : 2012, 2013, 2014, 2015, 2016, 2017, 2018; EV registrations (in hundreds) : 31, 35, 36, 42, 46, 46, 54. The 5-yearly moving average placed against 2015 is",
+    "questionText": "The figures for an app's monthly active users are: Year : 2017, 2018, 2019, 2020, 2021, 2022, 2023; Users (in lakhs) : 19, 23, 29, 31, 32, 36, 42. Using the 5-yearly moving average as the trend value, the actual figure for 2020 was",
     "options": [
-      "41",
-      "44.8",
-      "39.75",
-      "34.17"
+      "above the trend value by 0.8",
+      "equal to the trend value",
+      "above the trend value by 1.8",
+      "below the trend value by 0.8"
     ],
-    "answer": "41",
+    "answer": "above the trend value by 0.8",
     "solutionSteps": [
-      "[1 mark] It averages 2013 to 2017: (35 + 36 + 42 + 46 + 46)/5 = 205/5 = 41. Correct option: (A)."
+      "[1 mark] Trend value for 2020 = (23 + 29 + 31 + 32 + 36)/5 = 30.2; the actual value 31 is above it by 0.8. Correct option: (A)."
     ],
-    "finalAnswer": "(A) 41",
+    "finalAnswer": "(A) above the trend value by 0.8",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-COMPTT-465-S-34B",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2025-COMPTT-465-S-34B",
-    "variantFamily": "TS-CBQ-M-ma-value"
+    "variantFamily": "TS-CBQ-M-ma-interpret"
   },
   {
     "id": "C12A-LT-TS-213",
@@ -6071,12 +6071,12 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
     "questionText": "A planner fits the trend Y = 12 + 3.1X (origin 2021, X in years, Y being users (in lakhs)) to an app's monthly active users. (i) Estimate the values for 2027 and 2031. (ii) The target is 45 lakh users. In which year does the trend first reach it?",
-    "answer": "(i) 30.6 and 43 (ii) 2032",
+    "answer": "(i) 30.6 lakh users and 43 lakh users (ii) 2032",
     "solutionSteps": [
       "[1 mark] (i) X = 6: Y = 12 + 18.6 = 30.6; X = 10: Y = 12 + 31 = 43.",
       "[1 mark] (ii) 12 + 3.1X ≥ 45 needs X ≥ (45 − 12)/3.1 ≈ 10.65, i.e. X = 11: the year 2032."
     ],
-    "finalAnswer": "(i) 30.6 and 43 (ii) 2032",
+    "finalAnswer": "(i) 30.6 lakh users and 43 lakh users (ii) 2032",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6096,12 +6096,12 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
     "questionText": "A planner fits the trend Y = 58 + 2.3X (origin 2019, X in years, Y being guest nights (in thousands)) to a resort's guest nights. (i) Estimate the values for 2025 and 2029. (ii) The target is 87 thousand guest nights. In which year does the trend first reach it?",
-    "answer": "(i) 71.8 and 81 (ii) 2032",
+    "answer": "(i) 71.8 thousand guest nights and 81 thousand guest nights (ii) 2032",
     "solutionSteps": [
       "[1 mark] (i) X = 6: Y = 58 + 13.8 = 71.8; X = 10: Y = 58 + 23 = 81.",
       "[1 mark] (ii) 58 + 2.3X ≥ 87 needs X ≥ (87 − 58)/2.3 ≈ 12.61, i.e. X = 13: the year 2032."
     ],
-    "finalAnswer": "(i) 71.8 and 81 (ii) 2032",
+    "finalAnswer": "(i) 71.8 thousand guest nights and 81 thousand guest nights (ii) 2032",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6121,12 +6121,12 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
     "questionText": "A planner fits the trend Y = 117 + 3.5X (origin 2020, X in years, Y being containers (in thousands)) to a port's container traffic. (i) Estimate the values for 2026 and 2030. (ii) The target is 157 thousand containers. In which year does the trend first reach it?",
-    "answer": "(i) 138 and 152 (ii) 2032",
+    "answer": "(i) 138 thousand containers and 152 thousand containers (ii) 2032",
     "solutionSteps": [
       "[1 mark] (i) X = 6: Y = 117 + 21 = 138; X = 10: Y = 117 + 35 = 152.",
       "[1 mark] (ii) 117 + 3.5X ≥ 157 needs X ≥ (157 − 117)/3.5 ≈ 11.43, i.e. X = 12: the year 2032."
     ],
-    "finalAnswer": "(i) 138 and 152 (ii) 2032",
+    "finalAnswer": "(i) 138 thousand containers and 152 thousand containers (ii) 2032",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6146,12 +6146,12 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
     "questionText": "A planner fits the trend Y = 57 + 3X (origin 2016, X in years, Y being tea exports (in million kg)) to a state's tea exports. (i) Estimate the values for 2022 and 2026. (ii) The target is 81 million kg. In which year does the trend first reach it?",
-    "answer": "(i) 75 and 87 (ii) 2024",
+    "answer": "(i) 75 million kg and 87 million kg (ii) 2024",
     "solutionSteps": [
       "[1 mark] (i) X = 6: Y = 57 + 18 = 75; X = 10: Y = 57 + 30 = 87.",
       "[1 mark] (ii) 57 + 3X ≥ 81 needs X ≥ (81 − 57)/3 ≈ 8.00, i.e. X = 8: the year 2024."
     ],
-    "finalAnswer": "(i) 75 and 87 (ii) 2024",
+    "finalAnswer": "(i) 75 million kg and 87 million kg (ii) 2024",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6271,7 +6271,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
     "questionText": "A manager studies a dairy's milk collection. Year : 2013, 2014, 2015, 2016, 2017; Milk collected (in thousand litres) : 42, 41, 49, 65, 74. Fit a straight-line trend by the method of least squares and find the trend values. The plan for 2019 assumes 92 thousand litres; use the trend to judge whether this is realistic.",
-    "answer": "Y = 54.2 + 8.8X (X = t − 2015); trend values 36.6, 45.4, 54.2, 63, 71.8; 2019: 89.4, so the plan is too optimistic",
+    "answer": "Y = 54.2 + 8.8X (X = t − 2015); trend values 36.6, 45.4, 54.2, 63, 71.8; 2019: 89.4 thousand litres, so the plan is too optimistic",
     "solutionSteps": [
       "[1 mark] X = t − 2015: X = −2, −1, 0, 1, 2; ΣX = 0, Σy = 271, ΣXy = 88, ΣX² = 10.",
       "[1 mark] a = Σy/n = 271/5 = 54.2, b = ΣXy/ΣX² = 8.8.",
@@ -6279,7 +6279,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] For 2019, X = 4: Y = 54.2 + 35.2 = 89.4.",
       "[1 mark] The trend gives 89.4 thousand litres, below the planned 92 thousand litres, so the plan is too optimistic on the present trend."
     ],
-    "finalAnswer": "Y = 54.2 + 8.8X (X = t − 2015); trend values 36.6, 45.4, 54.2, 63, 71.8; 2019: 89.4, so the plan is too optimistic",
+    "finalAnswer": "Y = 54.2 + 8.8X (X = t − 2015); trend values 36.6, 45.4, 54.2, 63, 71.8; 2019: 89.4 thousand litres, so the plan is too optimistic",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6299,7 +6299,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
     "questionText": "A manager studies a city's metro ridership. Year : 2010, 2011, 2012, 2013, 2014, 2015, 2016; Riders (in lakhs) : 43, 45, 46, 49, 53, 60, 61. Fit a straight-line trend by the method of least squares and find the trend values. The plan for 2019 assumes 67 lakh riders; use the trend to judge whether this is realistic.",
-    "answer": "Y = 51 + 3.25X (X = t − 2013); trend values 41.25, 44.5, 47.75, 51, 54.25, 57.5, 60.75; 2019: 70.5, so the plan is realistic",
+    "answer": "Y = 51 + 3.25X (X = t − 2013); trend values 41.25, 44.5, 47.75, 51, 54.25, 57.5, 60.75; 2019: 70.5 lakh riders, so the plan is realistic",
     "solutionSteps": [
       "[1 mark] X = t − 2013: X = −3, −2, −1, 0, 1, 2, 3; ΣX = 0, Σy = 357, ΣXy = 91, ΣX² = 28.",
       "[1 mark] a = Σy/n = 357/7 = 51, b = ΣXy/ΣX² = 3.25.",
@@ -6307,7 +6307,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] For 2019, X = 6: Y = 51 + 19.5 = 70.5.",
       "[1 mark] The trend gives 70.5 lakh riders, at least the planned 67 lakh riders, so the plan is realistic if the trend continues."
     ],
-    "finalAnswer": "Y = 51 + 3.25X (X = t − 2013); trend values 41.25, 44.5, 47.75, 51, 54.25, 57.5, 60.75; 2019: 70.5, so the plan is realistic",
+    "finalAnswer": "Y = 51 + 3.25X (X = t − 2013); trend values 41.25, 44.5, 47.75, 51, 54.25, 57.5, 60.75; 2019: 70.5 lakh riders, so the plan is realistic",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6327,7 +6327,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
     "questionText": "A manager studies an online store's orders. Year : 2010, 2011, 2012, 2013, 2014, 2015; Orders (in thousands) : 44, 51, 66, 69, 85, 93. Fit a straight-line trend by the method of least squares and find the trend values. The plan for 2018 assumes 117 thousand orders; use the trend to judge whether this is realistic.",
-    "answer": "Y = 68 + 5X (X = 2(t − 2012.5)); trend values 43, 53, 63, 73, 83, 93; 2018: 123, so the plan is realistic",
+    "answer": "Y = 68 + 5X (X = 2(t − 2012.5)); trend values 43, 53, 63, 73, 83, 93; 2018: 123 thousand orders, so the plan is realistic",
     "solutionSteps": [
       "[1 mark] X = 2(t − 2012.5): X = −5, −3, −1, 1, 3, 5; ΣX = 0, Σy = 408, ΣXy = 350, ΣX² = 70.",
       "[1 mark] a = Σy/n = 408/6 = 68, b = ΣXy/ΣX² = 5.",
@@ -6335,7 +6335,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] For 2018, X = 11: Y = 68 + 55 = 123.",
       "[1 mark] The trend gives 123 thousand orders, at least the planned 117 thousand orders, so the plan is realistic if the trend continues."
     ],
-    "finalAnswer": "Y = 68 + 5X (X = 2(t − 2012.5)); trend values 43, 53, 63, 73, 83, 93; 2018: 123, so the plan is realistic",
+    "finalAnswer": "Y = 68 + 5X (X = 2(t − 2012.5)); trend values 43, 53, 63, 73, 83, 93; 2018: 123 thousand orders, so the plan is realistic",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6355,7 +6355,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
     "questionText": "A manager studies a state's tea exports. Year : 2017, 2018, 2019, 2020, 2021, 2022, 2023; Tea exports (in million kg) : 80, 87, 88, 94, 104, 112, 114. Fit a straight-line trend by the method of least squares and find the trend values. The plan for 2027 assumes 145 million kg; use the trend to judge whether this is realistic.",
-    "answer": "Y = 97 + 6X (X = t − 2020); trend values 79, 85, 91, 97, 103, 109, 115; 2027: 139, so the plan is too optimistic",
+    "answer": "Y = 97 + 6X (X = t − 2020); trend values 79, 85, 91, 97, 103, 109, 115; 2027: 139 million kg, so the plan is too optimistic",
     "solutionSteps": [
       "[1 mark] X = t − 2020: X = −3, −2, −1, 0, 1, 2, 3; ΣX = 0, Σy = 679, ΣXy = 168, ΣX² = 28.",
       "[1 mark] a = Σy/n = 679/7 = 97, b = ΣXy/ΣX² = 6.",
@@ -6363,7 +6363,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] For 2027, X = 7: Y = 97 + 42 = 139.",
       "[1 mark] The trend gives 139 million kg, below the planned 145 million kg, so the plan is too optimistic on the present trend."
     ],
-    "finalAnswer": "Y = 97 + 6X (X = t − 2020); trend values 79, 85, 91, 97, 103, 109, 115; 2027: 139, so the plan is too optimistic",
+    "finalAnswer": "Y = 97 + 6X (X = t − 2020); trend values 79, 85, 91, 97, 103, 109, 115; 2027: 139 million kg, so the plan is too optimistic",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6383,7 +6383,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
     "questionText": "A manager studies a hospital's OPD visits. Year : 2011, 2012, 2013, 2014, 2015; OPD visits (in thousands) : 68, 69, 83, 94, 97. Fit a straight-line trend by the method of least squares and find the trend values. The plan for 2018 assumes 129 thousand OPD visits; use the trend to judge whether this is realistic.",
-    "answer": "Y = 82.2 + 8.3X (X = t − 2013); trend values 65.6, 73.9, 82.2, 90.5, 98.8; 2018: 123.7, so the plan is too optimistic",
+    "answer": "Y = 82.2 + 8.3X (X = t − 2013); trend values 65.6, 73.9, 82.2, 90.5, 98.8; 2018: 123.7 thousand OPD visits, so the plan is too optimistic",
     "solutionSteps": [
       "[1 mark] X = t − 2013: X = −2, −1, 0, 1, 2; ΣX = 0, Σy = 411, ΣXy = 83, ΣX² = 10.",
       "[1 mark] a = Σy/n = 411/5 = 82.2, b = ΣXy/ΣX² = 8.3.",
@@ -6391,7 +6391,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] For 2018, X = 5: Y = 82.2 + 41.5 = 123.7.",
       "[1 mark] The trend gives 123.7 thousand OPD visits, below the planned 129 thousand OPD visits, so the plan is too optimistic on the present trend."
     ],
-    "finalAnswer": "Y = 82.2 + 8.3X (X = t − 2013); trend values 65.6, 73.9, 82.2, 90.5, 98.8; 2018: 123.7, so the plan is too optimistic",
+    "finalAnswer": "Y = 82.2 + 8.3X (X = t − 2013); trend values 65.6, 73.9, 82.2, 90.5, 98.8; 2018: 123.7 thousand OPD visits, so the plan is too optimistic",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6411,7 +6411,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
     "questionText": "A manager studies a district's paddy output. Year : 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024; Paddy (in thousand tonnes) : 78, 89, 92, 92, 96, 108, 122, 131. Fit a straight-line trend by the method of least squares and find the trend values. The plan for 2027 assumes 152 thousand tonnes; use the trend to judge whether this is realistic.",
-    "answer": "Y = 101 + 3.5X (X = 2(t − 2020.5)); trend values 76.5, 83.5, 90.5, 97.5, 104.5, 111.5, 118.5, 125.5; 2027: 146.5, so the plan is too optimistic",
+    "answer": "Y = 101 + 3.5X (X = 2(t − 2020.5)); trend values 76.5, 83.5, 90.5, 97.5, 104.5, 111.5, 118.5, 125.5; 2027: 146.5 thousand tonnes, so the plan is too optimistic",
     "solutionSteps": [
       "[1 mark] X = 2(t − 2020.5): X = −7, −5, −3, −1, 1, 3, 5, 7; ΣX = 0, Σy = 808, ΣXy = 588, ΣX² = 168.",
       "[1 mark] a = Σy/n = 808/8 = 101, b = ΣXy/ΣX² = 3.5.",
@@ -6419,7 +6419,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] For 2027, X = 13: Y = 101 + 45.5 = 146.5.",
       "[1 mark] The trend gives 146.5 thousand tonnes, below the planned 152 thousand tonnes, so the plan is too optimistic on the present trend."
     ],
-    "finalAnswer": "Y = 101 + 3.5X (X = 2(t − 2020.5)); trend values 76.5, 83.5, 90.5, 97.5, 104.5, 111.5, 118.5, 125.5; 2027: 146.5, so the plan is too optimistic",
+    "finalAnswer": "Y = 101 + 3.5X (X = 2(t − 2020.5)); trend values 76.5, 83.5, 90.5, 97.5, 104.5, 111.5, 118.5, 125.5; 2027: 146.5 thousand tonnes, so the plan is too optimistic",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6439,7 +6439,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
     "questionText": "A manager studies a bank branch's new accounts. Year : 2016, 2017, 2018, 2019, 2020, 2021; New accounts (in hundreds) : 23, 24, 24, 25, 29, 31. Fit a straight-line trend by the method of least squares and find the trend values. The plan for 2024 assumes 28 hundred new accounts; use the trend to judge whether this is realistic.",
-    "answer": "Y = 26 + 0.8X (X = 2(t − 2018.5)); trend values 22, 23.6, 25.2, 26.8, 28.4, 30; 2024: 34.8, so the plan is realistic",
+    "answer": "Y = 26 + 0.8X (X = 2(t − 2018.5)); trend values 22, 23.6, 25.2, 26.8, 28.4, 30; 2024: 34.8 hundred new accounts, so the plan is realistic",
     "solutionSteps": [
       "[1 mark] X = 2(t − 2018.5): X = −5, −3, −1, 1, 3, 5; ΣX = 0, Σy = 156, ΣXy = 56, ΣX² = 70.",
       "[1 mark] a = Σy/n = 156/6 = 26, b = ΣXy/ΣX² = 0.8.",
@@ -6447,7 +6447,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] For 2024, X = 11: Y = 26 + 8.8 = 34.8.",
       "[1 mark] The trend gives 34.8 hundred new accounts, at least the planned 28 hundred new accounts, so the plan is realistic if the trend continues."
     ],
-    "finalAnswer": "Y = 26 + 0.8X (X = 2(t − 2018.5)); trend values 22, 23.6, 25.2, 26.8, 28.4, 30; 2024: 34.8, so the plan is realistic",
+    "finalAnswer": "Y = 26 + 0.8X (X = 2(t − 2018.5)); trend values 22, 23.6, 25.2, 26.8, 28.4, 30; 2024: 34.8 hundred new accounts, so the plan is realistic",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6467,7 +6467,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
     "questionText": "A manager studies a factory's power use. Year : 2017, 2018, 2019, 2020, 2021; Power used (in thousand units) : 68, 71, 71, 81, 77. Fit a straight-line trend by the method of least squares and find the trend values. The plan for 2023 assumes 78 thousand units; use the trend to judge whether this is realistic.",
-    "answer": "Y = 73.6 + 2.8X (X = t − 2019); trend values 68, 70.8, 73.6, 76.4, 79.2; 2023: 84.8, so the plan is realistic",
+    "answer": "Y = 73.6 + 2.8X (X = t − 2019); trend values 68, 70.8, 73.6, 76.4, 79.2; 2023: 84.8 thousand units, so the plan is realistic",
     "solutionSteps": [
       "[1 mark] X = t − 2019: X = −2, −1, 0, 1, 2; ΣX = 0, Σy = 368, ΣXy = 28, ΣX² = 10.",
       "[1 mark] a = Σy/n = 368/5 = 73.6, b = ΣXy/ΣX² = 2.8.",
@@ -6475,7 +6475,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] For 2023, X = 4: Y = 73.6 + 11.2 = 84.8.",
       "[1 mark] The trend gives 84.8 thousand units, at least the planned 78 thousand units, so the plan is realistic if the trend continues."
     ],
-    "finalAnswer": "Y = 73.6 + 2.8X (X = t − 2019); trend values 68, 70.8, 73.6, 76.4, 79.2; 2023: 84.8, so the plan is realistic",
+    "finalAnswer": "Y = 73.6 + 2.8X (X = t − 2019); trend values 68, 70.8, 73.6, 76.4, 79.2; 2023: 84.8 thousand units, so the plan is realistic",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6495,7 +6495,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
     "questionText": "A manager studies a resort's guest nights. Year : 2018, 2019, 2020, 2021, 2022, 2023, 2024; Guest nights (in thousands) : 38, 41, 49, 49, 48, 52, 59. Fit a straight-line trend by the method of least squares and find the trend values. The plan for 2027 assumes 69 thousand guest nights; use the trend to judge whether this is realistic.",
-    "answer": "Y = 48 + 3X (X = t − 2021); trend values 39, 42, 45, 48, 51, 54, 57; 2027: 66, so the plan is too optimistic",
+    "answer": "Y = 48 + 3X (X = t − 2021); trend values 39, 42, 45, 48, 51, 54, 57; 2027: 66 thousand guest nights, so the plan is too optimistic",
     "solutionSteps": [
       "[1 mark] X = t − 2021: X = −3, −2, −1, 0, 1, 2, 3; ΣX = 0, Σy = 336, ΣXy = 84, ΣX² = 28.",
       "[1 mark] a = Σy/n = 336/7 = 48, b = ΣXy/ΣX² = 3.",
@@ -6503,7 +6503,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] For 2027, X = 6: Y = 48 + 18 = 66.",
       "[1 mark] The trend gives 66 thousand guest nights, below the planned 69 thousand guest nights, so the plan is too optimistic on the present trend."
     ],
-    "finalAnswer": "Y = 48 + 3X (X = t − 2021); trend values 39, 42, 45, 48, 51, 54, 57; 2027: 66, so the plan is too optimistic",
+    "finalAnswer": "Y = 48 + 3X (X = t − 2021); trend values 39, 42, 45, 48, 51, 54, 57; 2027: 66 thousand guest nights, so the plan is too optimistic",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6523,7 +6523,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
     "questionText": "A manager studies a cooperative's handloom sales. Year : 2017, 2018, 2019, 2020, 2021, 2022; Sales (in ₹ lakh) : 52, 62, 69, 72, 73, 77. Fit a straight-line trend by the method of least squares and find the trend values. The plan for 2024 assumes ₹94 lakh; use the trend to judge whether this is realistic.",
-    "answer": "Y = 67.5 + 2.3X (X = 2(t − 2019.5)); trend values 56, 60.6, 65.2, 69.8, 74.4, 79; 2024: 88.2, so the plan is too optimistic",
+    "answer": "Y = 67.5 + 2.3X (X = 2(t − 2019.5)); trend values 56, 60.6, 65.2, 69.8, 74.4, 79; 2024: ₹88.2 lakh, so the plan is too optimistic",
     "solutionSteps": [
       "[1 mark] X = 2(t − 2019.5): X = −5, −3, −1, 1, 3, 5; ΣX = 0, Σy = 405, ΣXy = 161, ΣX² = 70.",
       "[1 mark] a = Σy/n = 405/6 = 67.5, b = ΣXy/ΣX² = 2.3.",
@@ -6531,7 +6531,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] For 2024, X = 9: Y = 67.5 + 20.7 = 88.2.",
       "[1 mark] The trend gives ₹88.2 lakh, below the planned ₹94 lakh, so the plan is too optimistic on the present trend."
     ],
-    "finalAnswer": "Y = 67.5 + 2.3X (X = 2(t − 2019.5)); trend values 56, 60.6, 65.2, 69.8, 74.4, 79; 2024: 88.2, so the plan is too optimistic",
+    "finalAnswer": "Y = 67.5 + 2.3X (X = 2(t − 2019.5)); trend values 56, 60.6, 65.2, 69.8, 74.4, 79; 2024: ₹88.2 lakh, so the plan is too optimistic",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6551,7 +6551,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
     "questionText": "A manager studies a port's container traffic. Year : 2012, 2013, 2014, 2015, 2016, 2017, 2018; Containers (in thousands) : 80, 91, 91, 101, 112, 120, 126. Fit a straight-line trend by the method of least squares and find the trend values. The plan for 2022 assumes 163 thousand containers; use the trend to judge whether this is realistic.",
-    "answer": "Y = 103 + 7.75X (X = t − 2015); trend values 79.75, 87.5, 95.25, 103, 110.75, 118.5, 126.25; 2022: 157.25, so the plan is too optimistic",
+    "answer": "Y = 103 + 7.75X (X = t − 2015); trend values 79.75, 87.5, 95.25, 103, 110.75, 118.5, 126.25; 2022: 157.25 thousand containers, so the plan is too optimistic",
     "solutionSteps": [
       "[1 mark] X = t − 2015: X = −3, −2, −1, 0, 1, 2, 3; ΣX = 0, Σy = 721, ΣXy = 217, ΣX² = 28.",
       "[1 mark] a = Σy/n = 721/7 = 103, b = ΣXy/ΣX² = 7.75.",
@@ -6559,7 +6559,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] For 2022, X = 7: Y = 103 + 54.25 = 157.25.",
       "[1 mark] The trend gives 157.25 thousand containers, below the planned 163 thousand containers, so the plan is too optimistic on the present trend."
     ],
-    "finalAnswer": "Y = 103 + 7.75X (X = t − 2015); trend values 79.75, 87.5, 95.25, 103, 110.75, 118.5, 126.25; 2022: 157.25, so the plan is too optimistic",
+    "finalAnswer": "Y = 103 + 7.75X (X = t − 2015); trend values 79.75, 87.5, 95.25, 103, 110.75, 118.5, 126.25; 2022: 157.25 thousand containers, so the plan is too optimistic",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6579,7 +6579,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
     "questionText": "A manager studies a town's water demand. Year : 2011, 2012, 2013, 2014, 2015; Water demand (in million litres) : 56, 59, 59, 59, 64. Fit a straight-line trend by the method of least squares and find the trend values. The plan for 2017 assumes 62 million litres; use the trend to judge whether this is realistic.",
-    "answer": "Y = 59.4 + 1.6X (X = t − 2013); trend values 56.2, 57.8, 59.4, 61, 62.6; 2017: 65.8, so the plan is realistic",
+    "answer": "Y = 59.4 + 1.6X (X = t − 2013); trend values 56.2, 57.8, 59.4, 61, 62.6; 2017: 65.8 million litres, so the plan is realistic",
     "solutionSteps": [
       "[1 mark] X = t − 2013: X = −2, −1, 0, 1, 2; ΣX = 0, Σy = 297, ΣXy = 16, ΣX² = 10.",
       "[1 mark] a = Σy/n = 297/5 = 59.4, b = ΣXy/ΣX² = 1.6.",
@@ -6587,7 +6587,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] For 2017, X = 4: Y = 59.4 + 6.4 = 65.8.",
       "[1 mark] The trend gives 65.8 million litres, at least the planned 62 million litres, so the plan is realistic if the trend continues."
     ],
-    "finalAnswer": "Y = 59.4 + 1.6X (X = t − 2013); trend values 56.2, 57.8, 59.4, 61, 62.6; 2017: 65.8, so the plan is realistic",
+    "finalAnswer": "Y = 59.4 + 1.6X (X = t − 2013); trend values 56.2, 57.8, 59.4, 61, 62.6; 2017: 65.8 million litres, so the plan is realistic",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6607,7 +6607,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
     "questionText": "A manager studies a publisher's book sales. Year : 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018; Books sold (in thousands) : 36, 41, 41, 44, 51, 58, 63, 63. Fit a straight-line trend by the method of least squares and find the trend values. The plan for 2020 assumes 70 thousand books sold; use the trend to judge whether this is realistic.",
-    "answer": "Y = 49.625 + 2.125X (X = 2(t − 2014.5)); trend values 34.75, 39, 43.25, 47.5, 51.75, 56, 60.25, 64.5; 2020: 73, so the plan is realistic",
+    "answer": "Y = 49.625 + 2.125X (X = 2(t − 2014.5)); trend values 34.75, 39, 43.25, 47.5, 51.75, 56, 60.25, 64.5; 2020: 73 thousand books sold, so the plan is realistic",
     "solutionSteps": [
       "[1 mark] X = 2(t − 2014.5): X = −7, −5, −3, −1, 1, 3, 5, 7; ΣX = 0, Σy = 397, ΣXy = 357, ΣX² = 168.",
       "[1 mark] a = Σy/n = 397/8 = 49.625, b = ΣXy/ΣX² = 2.125.",
@@ -6615,7 +6615,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] For 2020, X = 11: Y = 49.625 + 23.375 = 73.",
       "[1 mark] The trend gives 73 thousand books sold, at least the planned 70 thousand books sold, so the plan is realistic if the trend continues."
     ],
-    "finalAnswer": "Y = 49.625 + 2.125X (X = 2(t − 2014.5)); trend values 34.75, 39, 43.25, 47.5, 51.75, 56, 60.25, 64.5; 2020: 73, so the plan is realistic",
+    "finalAnswer": "Y = 49.625 + 2.125X (X = 2(t − 2014.5)); trend values 34.75, 39, 43.25, 47.5, 51.75, 56, 60.25, 64.5; 2020: 73 thousand books sold, so the plan is realistic",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6635,7 +6635,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
     "questionText": "A manager studies a car dealer's sales. Year : 2012, 2013, 2014, 2015, 2016, 2017; Cars sold (in hundreds) : 20, 22, 25, 26, 29, 31. Fit a straight-line trend by the method of least squares and find the trend values. The plan for 2021 assumes 42 hundred cars sold; use the trend to judge whether this is realistic.",
-    "answer": "Y = 25.5 + 1.1X (X = 2(t − 2014.5)); trend values 20, 22.2, 24.4, 26.6, 28.8, 31; 2021: 39.8, so the plan is too optimistic",
+    "answer": "Y = 25.5 + 1.1X (X = 2(t − 2014.5)); trend values 20, 22.2, 24.4, 26.6, 28.8, 31; 2021: 39.8 hundred cars sold, so the plan is too optimistic",
     "solutionSteps": [
       "[1 mark] X = 2(t − 2014.5): X = −5, −3, −1, 1, 3, 5; ΣX = 0, Σy = 153, ΣXy = 77, ΣX² = 70.",
       "[1 mark] a = Σy/n = 153/6 = 25.5, b = ΣXy/ΣX² = 1.1.",
@@ -6643,7 +6643,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] For 2021, X = 13: Y = 25.5 + 14.3 = 39.8.",
       "[1 mark] The trend gives 39.8 hundred cars sold, below the planned 42 hundred cars sold, so the plan is too optimistic on the present trend."
     ],
-    "finalAnswer": "Y = 25.5 + 1.1X (X = 2(t − 2014.5)); trend values 20, 22.2, 24.4, 26.6, 28.8, 31; 2021: 39.8, so the plan is too optimistic",
+    "finalAnswer": "Y = 25.5 + 1.1X (X = 2(t − 2014.5)); trend values 20, 22.2, 24.4, 26.6, 28.8, 31; 2021: 39.8 hundred cars sold, so the plan is too optimistic",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -7132,16 +7132,16 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "The quarterly figures (Q1 to Q4) for a hospital's OPD visits are: 2020 : 91, 103, 110, 102; 2021 : 100, 110, 114, 117; 2022 : 112, 125, 133, 138. Compute the trend by 4-quarterly centred moving averages, comment on the trend, and say which quarter is usually the strongest.",
-    "answer": "2020 Q3: 102.625; 2020 Q4: 104.625; 2021 Q1: 106; 2021 Q2: 108.375; 2021 Q3: 111.75; 2021 Q4: 115.125; 2022 Q1: 119.375; 2022 Q2: 124.375; rising trend; Q3 is usually strongest",
+    "questionText": "The quarterly figures (Q1 to Q4) for a hospital's OPD visits are: 2020 : 91, 103, 110, 102; 2021 : 100, 110, 114, 117; 2022 : 112, 125, 133, 132. Compute the trend by 4-quarterly centred moving averages, comment on the trend, and say which quarter is usually the strongest.",
+    "answer": "2020 Q3: 102.625; 2020 Q4: 104.625; 2021 Q1: 106; 2021 Q2: 108.375; 2021 Q3: 111.75; 2021 Q4: 115.125; 2022 Q1: 119.375; 2022 Q2: 123.625; rising trend; Q3 is usually strongest",
     "solutionSteps": [
-      "[1 mark] 4-quarterly moving totals: 406, 415, 422, 426, 441, 453, 468, 487, 508.",
-      "[1 mark] Centred (2-item) totals: 821, 837, 848, 867, 894, 921, 955, 995.",
-      "[1 mark] Trend values (÷ 8): 2020 Q3: 102.625; 2020 Q4: 104.625; 2021 Q1: 106; 2021 Q2: 108.375; 2021 Q3: 111.75; 2021 Q4: 115.125; 2022 Q1: 119.375; 2022 Q2: 124.375.",
-      "[1 mark] The trend rises from 102.625 to 124.375.",
-      "[1 mark] Q3 has the highest quarterly total over the three years (303, 338, 357, 357 for Q1 to Q4), so it is usually the strongest quarter."
+      "[1 mark] 4-quarterly moving totals: 406, 415, 422, 426, 441, 453, 468, 487, 502.",
+      "[1 mark] Centred (2-item) totals: 821, 837, 848, 867, 894, 921, 955, 989.",
+      "[1 mark] Trend values (÷ 8): 2020 Q3: 102.625; 2020 Q4: 104.625; 2021 Q1: 106; 2021 Q2: 108.375; 2021 Q3: 111.75; 2021 Q4: 115.125; 2022 Q1: 119.375; 2022 Q2: 123.625.",
+      "[1 mark] The trend rises from 102.625 to 123.625.",
+      "[1 mark] Quarterly totals over the three years are 303, 338, 357, 351 for Q1 to Q4; Q3 has the highest, so it is usually the strongest quarter."
     ],
-    "finalAnswer": "2020 Q3: 102.625; 2020 Q4: 104.625; 2021 Q1: 106; 2021 Q2: 108.375; 2021 Q3: 111.75; 2021 Q4: 115.125; 2022 Q1: 119.375; 2022 Q2: 124.375; rising trend; Q3 is usually strongest",
+    "finalAnswer": "2020 Q3: 102.625; 2020 Q4: 104.625; 2021 Q1: 106; 2021 Q2: 108.375; 2021 Q3: 111.75; 2021 Q4: 115.125; 2022 Q1: 119.375; 2022 Q2: 123.625; rising trend; Q3 is usually strongest",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -7300,15 +7300,15 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A company tracks a city's metro ridership. Year : 2019, 2020, 2021, 2022, 2023; Riders (in lakhs) : 26, 23, 32, 38, 37. In 2022 a fire briefly disrupted operations. Based on the above information, answer the following questions: (i) Which component of a time series does the 2022 disruption represent? (ii) Find the 3-yearly moving average for 2021. (iii)(a) Fit the least-squares trend (origin 2021) and estimate the value for 2025.",
-    "answer": "(i) irregular variation (ii) 31 (iii)(a) Y = 31.2 + 3.7X; 46",
+    "questionText": "A company tracks a city's metro ridership. Year : 2016, 2017, 2018, 2019, 2020; Riders (in lakhs) : 23, 28, 28, 19, 31. In 2019 a flood briefly disrupted operations, and that year's figure fell below the general trend. Based on the above information, answer the following questions: (i) Which component of a time series does the 2019 dip represent? (ii) Find the 3-yearly moving average for 2018. (iii)(a) Fit the least-squares trend (origin 2018) and estimate the value for 2023.",
+    "answer": "(i) irregular variation (ii) 25 (iii)(a) Y = 25.8 + 0.7X; 29.3 lakh riders",
     "solutionSteps": [
       "[1 mark] (i) An unforeseen one-off event: irregular variation.",
-      "[1 mark] (ii) (23 + 32 + 38)/3 = 31.",
-      "[1 mark] (iii)(a) ΣX = 0, Σy = 156, ΣXy = 37, ΣX² = 10: a = 31.2, b = 3.7.",
-      "[1 mark] For 2025, X = 4: Y = 46 lakh riders."
+      "[1 mark] (ii) (28 + 28 + 19)/3 = 25.",
+      "[1 mark] (iii)(a) ΣX = 0, Σy = 129, ΣXy = 7, ΣX² = 10: a = 25.8, b = 0.7.",
+      "[1 mark] For 2023, X = 5: Y = 29.3 lakh riders."
     ],
-    "finalAnswer": "(i) irregular variation (ii) 31 (iii)(a) Y = 31.2 + 3.7X; 46",
+    "finalAnswer": "(i) irregular variation (ii) 25 (iii)(a) Y = 25.8 + 0.7X; 29.3 lakh riders",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -7327,15 +7327,15 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A company tracks a city's metro ridership. Year : 2019, 2020, 2021, 2022, 2023; Riders (in lakhs) : 26, 23, 32, 38, 37. In 2022 a fire briefly disrupted operations. Based on the above information, answer the following questions: (i) Which component of a time series does the 2022 disruption represent? (ii) Find the 3-yearly moving average for 2021. (iii)(b) Fit the least-squares trend (origin 2021) and find the first year in which it reaches 56 lakh riders.",
-    "answer": "(i) irregular variation (ii) 31 (iii)(b) Y = 31.2 + 3.7X; 2028",
+    "questionText": "A company tracks a city's metro ridership. Year : 2016, 2017, 2018, 2019, 2020; Riders (in lakhs) : 23, 28, 28, 19, 31. In 2019 a flood briefly disrupted operations, and that year's figure fell below the general trend. Based on the above information, answer the following questions: (i) Which component of a time series does the 2019 dip represent? (ii) Find the 3-yearly moving average for 2018. (iii)(b) Fit the least-squares trend (origin 2018) and find the first year in which it reaches 31 lakh riders.",
+    "answer": "(i) irregular variation (ii) 25 (iii)(b) Y = 25.8 + 0.7X; 2026",
     "solutionSteps": [
       "[1 mark] (i) An unforeseen one-off event: irregular variation.",
-      "[1 mark] (ii) (23 + 32 + 38)/3 = 31.",
-      "[1 mark] (iii)(b) ΣX = 0, Σy = 156, ΣXy = 37, ΣX² = 10: a = 31.2, b = 3.7.",
-      "[1 mark] 31.2 + 3.7X ≥ 56 gives X ≥ (56 − 31.2)/3.7 ≈ 6.70, so X = 7: the year 2028."
+      "[1 mark] (ii) (28 + 28 + 19)/3 = 25.",
+      "[1 mark] (iii)(b) ΣX = 0, Σy = 129, ΣXy = 7, ΣX² = 10: a = 25.8, b = 0.7.",
+      "[1 mark] 25.8 + 0.7X ≥ 31 gives X ≥ (31 − 25.8)/0.7 ≈ 7.43, so X = 8: the year 2026."
     ],
-    "finalAnswer": "(i) irregular variation (ii) 31 (iii)(b) Y = 31.2 + 3.7X; 2028",
+    "finalAnswer": "(i) irregular variation (ii) 25 (iii)(b) Y = 25.8 + 0.7X; 2026",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -7354,15 +7354,15 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A company tracks a hospital's OPD visits. Year : 2018, 2019, 2020, 2021, 2022; OPD visits (in thousands) : 95, 96, 102, 114, 122. In 2021 a flood briefly disrupted operations. Based on the above information, answer the following questions: (i) Which component of a time series does the 2021 disruption represent? (ii) Find the 3-yearly moving average for 2020. (iii)(a) Fit the least-squares trend (origin 2020) and estimate the value for 2026.",
-    "answer": "(i) irregular variation (ii) 104 (iii)(a) Y = 105.8 + 7.2X; 149",
+    "questionText": "A company tracks a hospital's OPD visits. Year : 2016, 2017, 2018, 2019, 2020; OPD visits (in thousands) : 67, 77, 85, 81, 93. In 2019 a fire briefly disrupted operations, and that year's figure fell below the general trend. Based on the above information, answer the following questions: (i) Which component of a time series does the 2019 dip represent? (ii) Find the 3-yearly moving average for 2018. (iii)(a) Fit the least-squares trend (origin 2018) and estimate the value for 2024.",
+    "answer": "(i) irregular variation (ii) 81 (iii)(a) Y = 80.6 + 5.6X; 114.2 thousand OPD visits",
     "solutionSteps": [
       "[1 mark] (i) An unforeseen one-off event: irregular variation.",
-      "[1 mark] (ii) (96 + 102 + 114)/3 = 104.",
-      "[1 mark] (iii)(a) ΣX = 0, Σy = 529, ΣXy = 72, ΣX² = 10: a = 105.8, b = 7.2.",
-      "[1 mark] For 2026, X = 6: Y = 149 thousand OPD visits."
+      "[1 mark] (ii) (77 + 85 + 81)/3 = 81.",
+      "[1 mark] (iii)(a) ΣX = 0, Σy = 403, ΣXy = 56, ΣX² = 10: a = 80.6, b = 5.6.",
+      "[1 mark] For 2024, X = 6: Y = 114.2 thousand OPD visits."
     ],
-    "finalAnswer": "(i) irregular variation (ii) 104 (iii)(a) Y = 105.8 + 7.2X; 149",
+    "finalAnswer": "(i) irregular variation (ii) 81 (iii)(a) Y = 80.6 + 5.6X; 114.2 thousand OPD visits",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -7381,15 +7381,15 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A company tracks a hospital's OPD visits. Year : 2018, 2019, 2020, 2021, 2022; OPD visits (in thousands) : 95, 96, 102, 114, 122. In 2021 a flood briefly disrupted operations. Based on the above information, answer the following questions: (i) Which component of a time series does the 2021 disruption represent? (ii) Find the 3-yearly moving average for 2020. (iii)(b) Fit the least-squares trend (origin 2020) and find the first year in which it reaches 142 thousand OPD visits.",
-    "answer": "(i) irregular variation (ii) 104 (iii)(b) Y = 105.8 + 7.2X; 2026",
+    "questionText": "A company tracks a hospital's OPD visits. Year : 2016, 2017, 2018, 2019, 2020; OPD visits (in thousands) : 67, 77, 85, 81, 93. In 2019 a fire briefly disrupted operations, and that year's figure fell below the general trend. Based on the above information, answer the following questions: (i) Which component of a time series does the 2019 dip represent? (ii) Find the 3-yearly moving average for 2018. (iii)(b) Fit the least-squares trend (origin 2018) and find the first year in which it reaches 107 thousand OPD visits.",
+    "answer": "(i) irregular variation (ii) 81 (iii)(b) Y = 80.6 + 5.6X; 2023",
     "solutionSteps": [
       "[1 mark] (i) An unforeseen one-off event: irregular variation.",
-      "[1 mark] (ii) (96 + 102 + 114)/3 = 104.",
-      "[1 mark] (iii)(b) ΣX = 0, Σy = 529, ΣXy = 72, ΣX² = 10: a = 105.8, b = 7.2.",
-      "[1 mark] 105.8 + 7.2X ≥ 142 gives X ≥ (142 − 105.8)/7.2 ≈ 5.03, so X = 6: the year 2026."
+      "[1 mark] (ii) (77 + 85 + 81)/3 = 81.",
+      "[1 mark] (iii)(b) ΣX = 0, Σy = 403, ΣXy = 56, ΣX² = 10: a = 80.6, b = 5.6.",
+      "[1 mark] 80.6 + 5.6X ≥ 107 gives X ≥ (107 − 80.6)/5.6 ≈ 4.71, so X = 5: the year 2023."
     ],
-    "finalAnswer": "(i) irregular variation (ii) 104 (iii)(b) Y = 105.8 + 7.2X; 2026",
+    "finalAnswer": "(i) irregular variation (ii) 81 (iii)(b) Y = 80.6 + 5.6X; 2023",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -7408,15 +7408,15 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A company tracks a factory's power use. Year : 2016, 2017, 2018, 2019, 2020; Power used (in thousand units) : 73, 74, 83, 83, 86. In 2019 a flood briefly disrupted operations. Based on the above information, answer the following questions: (i) Which component of a time series does the 2019 disruption represent? (ii) Find the 3-yearly moving average for 2018. (iii)(a) Fit the least-squares trend (origin 2018) and estimate the value for 2022.",
-    "answer": "(i) irregular variation (ii) 80 (iii)(a) Y = 79.8 + 3.5X; 93.8",
+    "questionText": "A company tracks a factory's power use. Year : 2017, 2018, 2019, 2020, 2021; Power used (in thousand units) : 69, 72, 85, 83, 103. In 2020 a long power outage briefly disrupted operations, and that year's figure fell below the general trend. Based on the above information, answer the following questions: (i) Which component of a time series does the 2020 dip represent? (ii) Find the 3-yearly moving average for 2019. (iii)(a) Fit the least-squares trend (origin 2019) and estimate the value for 2025.",
+    "answer": "(i) irregular variation (ii) 80 (iii)(a) Y = 82.4 + 7.9X; 129.8 thousand units",
     "solutionSteps": [
       "[1 mark] (i) An unforeseen one-off event: irregular variation.",
-      "[1 mark] (ii) (74 + 83 + 83)/3 = 80.",
-      "[1 mark] (iii)(a) ΣX = 0, Σy = 399, ΣXy = 35, ΣX² = 10: a = 79.8, b = 3.5.",
-      "[1 mark] For 2022, X = 4: Y = 93.8 thousand units."
+      "[1 mark] (ii) (72 + 85 + 83)/3 = 80.",
+      "[1 mark] (iii)(a) ΣX = 0, Σy = 412, ΣXy = 79, ΣX² = 10: a = 82.4, b = 7.9.",
+      "[1 mark] For 2025, X = 6: Y = 129.8 thousand units."
     ],
-    "finalAnswer": "(i) irregular variation (ii) 80 (iii)(a) Y = 79.8 + 3.5X; 93.8",
+    "finalAnswer": "(i) irregular variation (ii) 80 (iii)(a) Y = 82.4 + 7.9X; 129.8 thousand units",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -7435,15 +7435,15 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A company tracks a factory's power use. Year : 2016, 2017, 2018, 2019, 2020; Power used (in thousand units) : 73, 74, 83, 83, 86. In 2019 a flood briefly disrupted operations. Based on the above information, answer the following questions: (i) Which component of a time series does the 2019 disruption represent? (ii) Find the 3-yearly moving average for 2018. (iii)(b) Fit the least-squares trend (origin 2018) and find the first year in which it reaches 96 thousand units.",
-    "answer": "(i) irregular variation (ii) 80 (iii)(b) Y = 79.8 + 3.5X; 2023",
+    "questionText": "A company tracks a factory's power use. Year : 2017, 2018, 2019, 2020, 2021; Power used (in thousand units) : 69, 72, 85, 83, 103. In 2020 a long power outage briefly disrupted operations, and that year's figure fell below the general trend. Based on the above information, answer the following questions: (i) Which component of a time series does the 2020 dip represent? (ii) Find the 3-yearly moving average for 2019. (iii)(b) Fit the least-squares trend (origin 2019) and find the first year in which it reaches 124 thousand units.",
+    "answer": "(i) irregular variation (ii) 80 (iii)(b) Y = 82.4 + 7.9X; 2025",
     "solutionSteps": [
       "[1 mark] (i) An unforeseen one-off event: irregular variation.",
-      "[1 mark] (ii) (74 + 83 + 83)/3 = 80.",
-      "[1 mark] (iii)(b) ΣX = 0, Σy = 399, ΣXy = 35, ΣX² = 10: a = 79.8, b = 3.5.",
-      "[1 mark] 79.8 + 3.5X ≥ 96 gives X ≥ (96 − 79.8)/3.5 ≈ 4.63, so X = 5: the year 2023."
+      "[1 mark] (ii) (72 + 85 + 83)/3 = 80.",
+      "[1 mark] (iii)(b) ΣX = 0, Σy = 412, ΣXy = 79, ΣX² = 10: a = 82.4, b = 7.9.",
+      "[1 mark] 82.4 + 7.9X ≥ 124 gives X ≥ (124 − 82.4)/7.9 ≈ 5.27, so X = 6: the year 2025."
     ],
-    "finalAnswer": "(i) irregular variation (ii) 80 (iii)(b) Y = 79.8 + 3.5X; 2023",
+    "finalAnswer": "(i) irregular variation (ii) 80 (iii)(b) Y = 82.4 + 7.9X; 2025",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -7462,15 +7462,15 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A company tracks a port's container traffic. Year : 2017, 2018, 2019, 2020, 2021; Containers (in thousands) : 107, 117, 117, 126, 139. In 2020 a fire briefly disrupted operations. Based on the above information, answer the following questions: (i) Which component of a time series does the 2020 disruption represent? (ii) Find the 3-yearly moving average for 2019. (iii)(a) Fit the least-squares trend (origin 2019) and estimate the value for 2025.",
-    "answer": "(i) irregular variation (ii) 120 (iii)(a) Y = 121.2 + 7.3X; 165",
+    "questionText": "A company tracks a port's container traffic. Year : 2016, 2017, 2018, 2019, 2020; Containers (in thousands) : 107, 115, 112, 109, 133. In 2019 a transport strike briefly disrupted operations, and that year's figure fell below the general trend. Based on the above information, answer the following questions: (i) Which component of a time series does the 2019 dip represent? (ii) Find the 3-yearly moving average for 2018. (iii)(a) Fit the least-squares trend (origin 2018) and estimate the value for 2024.",
+    "answer": "(i) irregular variation (ii) 112 (iii)(a) Y = 115.2 + 4.6X; 142.8 thousand containers",
     "solutionSteps": [
       "[1 mark] (i) An unforeseen one-off event: irregular variation.",
-      "[1 mark] (ii) (117 + 117 + 126)/3 = 120.",
-      "[1 mark] (iii)(a) ΣX = 0, Σy = 606, ΣXy = 73, ΣX² = 10: a = 121.2, b = 7.3.",
-      "[1 mark] For 2025, X = 6: Y = 165 thousand containers."
+      "[1 mark] (ii) (115 + 112 + 109)/3 = 112.",
+      "[1 mark] (iii)(a) ΣX = 0, Σy = 576, ΣXy = 46, ΣX² = 10: a = 115.2, b = 4.6.",
+      "[1 mark] For 2024, X = 6: Y = 142.8 thousand containers."
     ],
-    "finalAnswer": "(i) irregular variation (ii) 120 (iii)(a) Y = 121.2 + 7.3X; 165",
+    "finalAnswer": "(i) irregular variation (ii) 112 (iii)(a) Y = 115.2 + 4.6X; 142.8 thousand containers",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -7489,15 +7489,15 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A company tracks a port's container traffic. Year : 2017, 2018, 2019, 2020, 2021; Containers (in thousands) : 107, 117, 117, 126, 139. In 2020 a fire briefly disrupted operations. Based on the above information, answer the following questions: (i) Which component of a time series does the 2020 disruption represent? (ii) Find the 3-yearly moving average for 2019. (iii)(b) Fit the least-squares trend (origin 2019) and find the first year in which it reaches 153 thousand containers.",
-    "answer": "(i) irregular variation (ii) 120 (iii)(b) Y = 121.2 + 7.3X; 2024",
+    "questionText": "A company tracks a port's container traffic. Year : 2016, 2017, 2018, 2019, 2020; Containers (in thousands) : 107, 115, 112, 109, 133. In 2019 a transport strike briefly disrupted operations, and that year's figure fell below the general trend. Based on the above information, answer the following questions: (i) Which component of a time series does the 2019 dip represent? (ii) Find the 3-yearly moving average for 2018. (iii)(b) Fit the least-squares trend (origin 2018) and find the first year in which it reaches 144 thousand containers.",
+    "answer": "(i) irregular variation (ii) 112 (iii)(b) Y = 115.2 + 4.6X; 2025",
     "solutionSteps": [
       "[1 mark] (i) An unforeseen one-off event: irregular variation.",
-      "[1 mark] (ii) (117 + 117 + 126)/3 = 120.",
-      "[1 mark] (iii)(b) ΣX = 0, Σy = 606, ΣXy = 73, ΣX² = 10: a = 121.2, b = 7.3.",
-      "[1 mark] 121.2 + 7.3X ≥ 153 gives X ≥ (153 − 121.2)/7.3 ≈ 4.36, so X = 5: the year 2024."
+      "[1 mark] (ii) (115 + 112 + 109)/3 = 112.",
+      "[1 mark] (iii)(b) ΣX = 0, Σy = 576, ΣXy = 46, ΣX² = 10: a = 115.2, b = 4.6.",
+      "[1 mark] 115.2 + 4.6X ≥ 144 gives X ≥ (144 − 115.2)/4.6 ≈ 6.26, so X = 7: the year 2025."
     ],
-    "finalAnswer": "(i) irregular variation (ii) 120 (iii)(b) Y = 121.2 + 7.3X; 2024",
+    "finalAnswer": "(i) irregular variation (ii) 112 (iii)(b) Y = 115.2 + 4.6X; 2025",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -7516,15 +7516,15 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A company tracks a car dealer's sales. Year : 2016, 2017, 2018, 2019, 2020; Cars sold (in hundreds) : 17, 17, 21, 25, 30. In 2019 a fire briefly disrupted operations. Based on the above information, answer the following questions: (i) Which component of a time series does the 2019 disruption represent? (ii) Find the 3-yearly moving average for 2018. (iii)(a) Fit the least-squares trend (origin 2018) and estimate the value for 2024.",
-    "answer": "(i) irregular variation (ii) 21 (iii)(a) Y = 22 + 3.4X; 42.4",
+    "questionText": "A company tracks a car dealer's sales. Year : 2020, 2021, 2022, 2023, 2024; Cars sold (in hundreds) : 21, 22, 23, 24, 41. In 2023 a flood briefly disrupted operations, and that year's figure fell below the general trend. Based on the above information, answer the following questions: (i) Which component of a time series does the 2023 dip represent? (ii) Find the 3-yearly moving average for 2022. (iii)(a) Fit the least-squares trend (origin 2022) and estimate the value for 2028.",
+    "answer": "(i) irregular variation (ii) 23 (iii)(a) Y = 26.2 + 4.2X; 51.4 hundred cars sold",
     "solutionSteps": [
       "[1 mark] (i) An unforeseen one-off event: irregular variation.",
-      "[1 mark] (ii) (17 + 21 + 25)/3 = 21.",
-      "[1 mark] (iii)(a) ΣX = 0, Σy = 110, ΣXy = 34, ΣX² = 10: a = 22, b = 3.4.",
-      "[1 mark] For 2024, X = 6: Y = 42.4 hundred cars sold."
+      "[1 mark] (ii) (22 + 23 + 24)/3 = 23.",
+      "[1 mark] (iii)(a) ΣX = 0, Σy = 131, ΣXy = 42, ΣX² = 10: a = 26.2, b = 4.2.",
+      "[1 mark] For 2028, X = 6: Y = 51.4 hundred cars sold."
     ],
-    "finalAnswer": "(i) irregular variation (ii) 21 (iii)(a) Y = 22 + 3.4X; 42.4",
+    "finalAnswer": "(i) irregular variation (ii) 23 (iii)(a) Y = 26.2 + 4.2X; 51.4 hundred cars sold",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -7543,15 +7543,15 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A company tracks a car dealer's sales. Year : 2016, 2017, 2018, 2019, 2020; Cars sold (in hundreds) : 17, 17, 21, 25, 30. In 2019 a fire briefly disrupted operations. Based on the above information, answer the following questions: (i) Which component of a time series does the 2019 disruption represent? (ii) Find the 3-yearly moving average for 2018. (iii)(b) Fit the least-squares trend (origin 2018) and find the first year in which it reaches 39 hundred cars sold.",
-    "answer": "(i) irregular variation (ii) 21 (iii)(b) Y = 22 + 3.4X; 2023",
+    "questionText": "A company tracks a car dealer's sales. Year : 2020, 2021, 2022, 2023, 2024; Cars sold (in hundreds) : 21, 22, 23, 24, 41. In 2023 a flood briefly disrupted operations, and that year's figure fell below the general trend. Based on the above information, answer the following questions: (i) Which component of a time series does the 2023 dip represent? (ii) Find the 3-yearly moving average for 2022. (iii)(b) Fit the least-squares trend (origin 2022) and find the first year in which it reaches 51 hundred cars sold.",
+    "answer": "(i) irregular variation (ii) 23 (iii)(b) Y = 26.2 + 4.2X; 2028",
     "solutionSteps": [
       "[1 mark] (i) An unforeseen one-off event: irregular variation.",
-      "[1 mark] (ii) (17 + 21 + 25)/3 = 21.",
-      "[1 mark] (iii)(b) ΣX = 0, Σy = 110, ΣXy = 34, ΣX² = 10: a = 22, b = 3.4.",
-      "[1 mark] 22 + 3.4X ≥ 39 gives X ≥ (39 − 22)/3.4 ≈ 5.00, so X = 5: the year 2023."
+      "[1 mark] (ii) (22 + 23 + 24)/3 = 23.",
+      "[1 mark] (iii)(b) ΣX = 0, Σy = 131, ΣXy = 42, ΣX² = 10: a = 26.2, b = 4.2.",
+      "[1 mark] 26.2 + 4.2X ≥ 51 gives X ≥ (51 − 26.2)/4.2 ≈ 5.90, so X = 6: the year 2028."
     ],
-    "finalAnswer": "(i) irregular variation (ii) 21 (iii)(b) Y = 22 + 3.4X; 2023",
+    "finalAnswer": "(i) irregular variation (ii) 23 (iii)(b) Y = 26.2 + 4.2X; 2028",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -7570,15 +7570,15 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A company tracks an app's monthly active users. Year : 2020, 2021, 2022, 2023, 2024; Users (in lakhs) : 18, 22, 26, 30, 27. In 2023 a flood briefly disrupted operations. Based on the above information, answer the following questions: (i) Which component of a time series does the 2023 disruption represent? (ii) Find the 3-yearly moving average for 2022. (iii)(a) Fit the least-squares trend (origin 2022) and estimate the value for 2028.",
-    "answer": "(i) irregular variation (ii) 26 (iii)(a) Y = 24.6 + 2.6X; 40.2",
+    "questionText": "A company tracks an app's monthly active users. Year : 2017, 2018, 2019, 2020, 2021; Users (in lakhs) : 19, 24, 36, 30, 43. In 2020 a fire briefly disrupted operations, and that year's figure fell below the general trend. Based on the above information, answer the following questions: (i) Which component of a time series does the 2020 dip represent? (ii) Find the 3-yearly moving average for 2019. (iii)(a) Fit the least-squares trend (origin 2019) and estimate the value for 2025.",
+    "answer": "(i) irregular variation (ii) 30 (iii)(a) Y = 30.4 + 5.4X; 62.8 lakh users",
     "solutionSteps": [
       "[1 mark] (i) An unforeseen one-off event: irregular variation.",
-      "[1 mark] (ii) (22 + 26 + 30)/3 = 26.",
-      "[1 mark] (iii)(a) ΣX = 0, Σy = 123, ΣXy = 26, ΣX² = 10: a = 24.6, b = 2.6.",
-      "[1 mark] For 2028, X = 6: Y = 40.2 lakh users."
+      "[1 mark] (ii) (24 + 36 + 30)/3 = 30.",
+      "[1 mark] (iii)(a) ΣX = 0, Σy = 152, ΣXy = 54, ΣX² = 10: a = 30.4, b = 5.4.",
+      "[1 mark] For 2025, X = 6: Y = 62.8 lakh users."
     ],
-    "finalAnswer": "(i) irregular variation (ii) 26 (iii)(a) Y = 24.6 + 2.6X; 40.2",
+    "finalAnswer": "(i) irregular variation (ii) 30 (iii)(a) Y = 30.4 + 5.4X; 62.8 lakh users",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -7597,15 +7597,15 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A company tracks an app's monthly active users. Year : 2020, 2021, 2022, 2023, 2024; Users (in lakhs) : 18, 22, 26, 30, 27. In 2023 a flood briefly disrupted operations. Based on the above information, answer the following questions: (i) Which component of a time series does the 2023 disruption represent? (ii) Find the 3-yearly moving average for 2022. (iii)(b) Fit the least-squares trend (origin 2022) and find the first year in which it reaches 47 lakh users.",
-    "answer": "(i) irregular variation (ii) 26 (iii)(b) Y = 24.6 + 2.6X; 2031",
+    "questionText": "A company tracks an app's monthly active users. Year : 2017, 2018, 2019, 2020, 2021; Users (in lakhs) : 19, 24, 36, 30, 43. In 2020 a fire briefly disrupted operations, and that year's figure fell below the general trend. Based on the above information, answer the following questions: (i) Which component of a time series does the 2020 dip represent? (ii) Find the 3-yearly moving average for 2019. (iii)(b) Fit the least-squares trend (origin 2019) and find the first year in which it reaches 62 lakh users.",
+    "answer": "(i) irregular variation (ii) 30 (iii)(b) Y = 30.4 + 5.4X; 2025",
     "solutionSteps": [
       "[1 mark] (i) An unforeseen one-off event: irregular variation.",
-      "[1 mark] (ii) (22 + 26 + 30)/3 = 26.",
-      "[1 mark] (iii)(b) ΣX = 0, Σy = 123, ΣXy = 26, ΣX² = 10: a = 24.6, b = 2.6.",
-      "[1 mark] 24.6 + 2.6X ≥ 47 gives X ≥ (47 − 24.6)/2.6 ≈ 8.62, so X = 9: the year 2031."
+      "[1 mark] (ii) (24 + 36 + 30)/3 = 30.",
+      "[1 mark] (iii)(b) ΣX = 0, Σy = 152, ΣXy = 54, ΣX² = 10: a = 30.4, b = 5.4.",
+      "[1 mark] 30.4 + 5.4X ≥ 62 gives X ≥ (62 − 30.4)/5.4 ≈ 5.85, so X = 6: the year 2025."
     ],
-    "finalAnswer": "(i) irregular variation (ii) 26 (iii)(b) Y = 24.6 + 2.6X; 2031",
+    "finalAnswer": "(i) irregular variation (ii) 30 (iii)(b) Y = 30.4 + 5.4X; 2025",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",

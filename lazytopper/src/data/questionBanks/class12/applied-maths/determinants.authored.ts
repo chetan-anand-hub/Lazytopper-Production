@@ -2462,7 +2462,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "A is a 2 × 2 matrix with |A| = 2. The value of |adj (3A)| is",
     "options": [
@@ -2824,7 +2824,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "If \\(\\begin{vmatrix} 3x & 2 \\\\ 5 & x \\end{vmatrix} = \\begin{vmatrix} 4 & -1 \\\\ 2 & 5 \\end{vmatrix}\\), then x is equal to",
+    "questionText": "If \\(\\begin{vmatrix} 3x & 2 \\\\ 5 & x \\end{vmatrix} = \\begin{vmatrix} 4 & -1 \\\\ 6 & 5 \\end{vmatrix}\\), then x is equal to",
     "options": [
       "±√22",
       "±2√3",
@@ -2833,7 +2833,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "±2√3",
     "solutionSteps": [
-      "[1 mark] 3x² − 10 = 20 + 2 = 22, so x² = 12 and x = ±2√3. Correct option: (B)."
+      "[1 mark] 3x² − 10 = 20 + 6 = 26, so 3x² = 36, x² = 12 and x = ±2√3. Correct option: (B)."
     ],
     "finalAnswer": "(B) ±2√3",
     "isCompetencyBased": false,
@@ -3600,13 +3600,13 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "A cricket academy bought 3 bats and 8 balls for ₹4,950, and later 2 bats and 15 balls for ₹4,750, at the same prices. Using Cramer's rule, find the price of a bat and of a ball.",
-    "answer": "bat ₹1250, ball ₹150",
+    "answer": "bat ₹1,250, ball ₹150",
     "solutionSteps": [
       "[1 mark] Let the prices be ₹x and ₹y: 3x + 8y = 4950, 2x + 15y = 4750.",
       "[1 mark] Δ = 29, Δx = 36250, Δy = 4350.",
-      "[1 mark] x = Δx/Δ = 1250, y = Δy/Δ = 150: bat ₹1250, ball ₹150."
+      "[1 mark] x = Δx/Δ = 1250, y = Δy/Δ = 150: bat ₹1,250, ball ₹150."
     ],
-    "finalAnswer": "bat ₹1250, ball ₹150",
+    "finalAnswer": "bat ₹1,250, ball ₹150",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3846,15 +3846,15 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "An electronics store sells LED bulbs, extension boards and table fans. A hostel bought 2 LED bulbs, 5 extension boards and 2 table fans for ₹11,920. A school bought 2 extension boards and 5 table fans for ₹9,580. A clinic bought 3 LED bulbs, 2 extension boards and 1 table fan for ₹7,280. Write the data as AX = B and use A⁻¹ to find the price of each.",
-    "answer": "LED bulb ₹1020, extension board ₹1440, table fan ₹1340",
+    "answer": "LED bulb ₹1,020, extension board ₹1,440, table fan ₹1,340",
     "solutionSteps": [
       "[1 mark] AX = B with A = \\(\\begin{bmatrix} 2 & 5 & 2 \\\\ 0 & 2 & 5 \\\\ 3 & 2 & 1 \\end{bmatrix}\\), X = \\(\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix}\\), B = \\(\\begin{bmatrix} 11920 \\\\ 9580 \\\\ 7280 \\end{bmatrix}\\); |A| = 47 ≠ 0, so A⁻¹ exists and the system has a unique solution.",
       "[1 mark] Cofactors: A₁₁ = −8, A₁₂ = 15, A₁₃ = −6, A₂₁ = −1, A₂₂ = −4, A₂₃ = 11, A₃₁ = 21, A₃₂ = −10, A₃₃ = 4.",
       "[1 mark] adj A = \\(\\begin{bmatrix} -8 & -1 & 21 \\\\ 15 & -4 & -10 \\\\ -6 & 11 & 4 \\end{bmatrix}\\), so A⁻¹ = (1/47) adj A.",
       "[1 mark] X = A⁻¹B = (1/47) \\(\\begin{bmatrix} 47940 \\\\ 67680 \\\\ 62980 \\end{bmatrix}\\).",
-      "[1 mark] x = 1020, y = 1440, z = 1340: LED bulb ₹1020, extension board ₹1440, table fan ₹1340."
+      "[1 mark] x = 1020, y = 1440, z = 1340: LED bulb ₹1,020, extension board ₹1,440, table fan ₹1,340."
     ],
-    "finalAnswer": "LED bulb ₹1020, extension board ₹1440, table fan ₹1340",
+    "finalAnswer": "LED bulb ₹1,020, extension board ₹1,440, table fan ₹1,340",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3986,15 +3986,15 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "A fertiliser depot sells bags of urea, DAP and potash to farmers at fixed rates. Farmer Gurpreet bought 2 bags of urea and 2 bags of potash for ₹4,700. Farmer Lakshmi bought 2 bags of urea, 6 bags of DAP and 3 bags of potash for ₹11,950. Farmer Anil bought 1 bag of urea and 5 bags of potash for ₹7,350. Using Cramer's rule, find the price of each.",
-    "answer": "bag of urea ₹1100, bag of DAP ₹1000, bag of potash ₹1250",
+    "answer": "bag of urea ₹1,100, bag of DAP ₹1,000, bag of potash ₹1,250",
     "solutionSteps": [
       "[1 mark] Let the prices be ₹x, ₹y, ₹z: 2x + 2z = 4700, 2x + 6y + 3z = 11950, x + 5z = 7350. Δ = \\(\\begin{vmatrix} 2 & 0 & 2 \\\\ 2 & 6 & 3 \\\\ 1 & 0 & 5 \\end{vmatrix}\\) = 48 ≠ 0, so the system has a unique solution and Cramer's rule applies.",
       "[1 mark] Δx = \\(\\begin{vmatrix} 4700 & 0 & 2 \\\\ 11950 & 6 & 3 \\\\ 7350 & 0 & 5 \\end{vmatrix}\\) = 52800.",
       "[1 mark] Δy = \\(\\begin{vmatrix} 2 & 4700 & 2 \\\\ 2 & 11950 & 3 \\\\ 1 & 7350 & 5 \\end{vmatrix}\\) = 48000.",
       "[1 mark] Δz = \\(\\begin{vmatrix} 2 & 0 & 4700 \\\\ 2 & 6 & 11950 \\\\ 1 & 0 & 7350 \\end{vmatrix}\\) = 60000.",
-      "[1 mark] x = Δx/Δ = 52800/48 = 1100, y = Δy/Δ = 48000/48 = 1000, z = Δz/Δ = 60000/48 = 1250: bag of urea ₹1100, bag of DAP ₹1000, bag of potash ₹1250."
+      "[1 mark] x = Δx/Δ = 52800/48 = 1100, y = Δy/Δ = 48000/48 = 1000, z = Δz/Δ = 60000/48 = 1250: bag of urea ₹1,100, bag of DAP ₹1,000, bag of potash ₹1,250."
     ],
-    "finalAnswer": "bag of urea ₹1100, bag of DAP ₹1000, bag of potash ₹1250",
+    "finalAnswer": "bag of urea ₹1,100, bag of DAP ₹1,000, bag of potash ₹1,250",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4937,7 +4937,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A taxi service in Nagpur charges a fixed booking fee and a fare per km. One customer's bill for 4 km was ₹148 and another's for 5 km was ₹170. Taking the booking fee as ₹x and the fare per km as ₹y, so that x + 4y = 148 and x + 5y = 170, and using Cramer's rule, the booking fee is",
+    "questionText": "A taxi service in Nagpur charges a fixed booking fee and a fare per km. One customer's bill for 4 km was ₹148 and another's for 5 km was ₹170. Taking the booking fee as ₹x and the fare per km as ₹y and using Cramer's rule, the booking fee is",
     "options": [
       "₹22",
       "₹82",
@@ -4967,7 +4967,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A broadband provider in Nashik charges a fixed monthly rent and a rate for each GB used beyond the plan. One customer's bill for 4 extra GB was ₹400 and another's for 16 extra GB was ₹700. Taking the monthly rent as ₹x and the rate per extra GB as ₹y, so that x + 4y = 400 and x + 16y = 700, and using Cramer's rule, the rate per extra GB is",
+    "questionText": "A broadband provider in Nashik charges a fixed monthly rent and a rate for each GB used beyond the plan. One customer's bill for 4 extra GB was ₹400 and another's for 16 extra GB was ₹700. Taking the monthly rent as ₹x and the rate per extra GB as ₹y and using Cramer's rule, the rate per extra GB is",
     "options": [
       "₹25",
       "₹300",
@@ -4997,7 +4997,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The electricity board in Bhopal charges a fixed monthly meter rent and a rate per unit consumed. One customer's bill for 150 units was ₹990 and another's for 293 units was ₹1,848. Taking the meter rent as ₹x and the rate per unit as ₹y, so that x + 150y = 990 and x + 293y = 1848, and using Cramer's rule, the bill for 298 units would be",
+    "questionText": "The electricity board in Bhopal charges a fixed monthly meter rent and a rate per unit consumed. One customer's bill for 150 units was ₹990 and another's for 293 units was ₹1,848. Taking the meter rent as ₹x and the rate per unit as ₹y and using Cramer's rule, the bill for 298 units would be",
     "options": [
       "₹1,854",
       "₹1,878",
@@ -5027,7 +5027,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A plumber in Jodhpur charges a fixed visiting fee and an hourly rate. One customer's bill for 2 hours was ₹800 and another's for 5 hours was ₹1,550. Taking the visiting fee as ₹x and the hourly rate as ₹y, so that x + 2y = 800 and x + 5y = 1550, and using Cramer's rule, the most hours a customer can use with a budget of ₹2,800 is",
+    "questionText": "A plumber in Jodhpur charges a fixed visiting fee and an hourly rate. One customer's bill for 2 hours was ₹800 and another's for 5 hours was ₹1,550. Taking the visiting fee as ₹x and the hourly rate as ₹y and using Cramer's rule, the most hours a customer can use with a budget of ₹2,800 is",
     "options": [
       "11",
       "13",
@@ -5057,7 +5057,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A printing shop in Nagpur charges a fixed design fee and a rate per hundred copies. One customer's bill for 4 hundred copies was ₹820 and another's for 8 hundred copies was ₹1,140. Taking the design fee as ₹x and the rate per hundred copies as ₹y, so that x + 4y = 820 and x + 8y = 1140, and using Cramer's rule, the design fee is",
+    "questionText": "A printing shop in Nagpur charges a fixed design fee and a rate per hundred copies. One customer's bill for 4 hundred copies was ₹820 and another's for 8 hundred copies was ₹1,140. Taking the design fee as ₹x and the rate per hundred copies as ₹y and using Cramer's rule, the design fee is",
     "options": [
       "₹580",
       "₹500",
@@ -5087,7 +5087,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A coaching class in Vadodara charges a one-time registration fee and a monthly fee. One customer's bill for 4 months was ₹9,500 and another's for 7 months was ₹15,800. Taking the registration fee as ₹x and the monthly fee as ₹y, so that x + 4y = 9500 and x + 7y = 15800, and using Cramer's rule, the monthly fee is",
+    "questionText": "A coaching class in Vadodara charges a one-time registration fee and a monthly fee. One customer's bill for 4 months was ₹9,500 and another's for 7 months was ₹15,800. Taking the registration fee as ₹x and the monthly fee as ₹y and using Cramer's rule, the monthly fee is",
     "options": [
       "₹4,200",
       "₹1,100",
@@ -5117,7 +5117,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A water-tanker supplier in Vadodara charges a fixed delivery charge and a rate per kilolitre. One customer's bill for 9 kilolitres was ₹480 and another's for 14 kilolitres was ₹680. Taking the delivery charge as ₹x and the rate per kilolitre as ₹y, so that x + 9y = 480 and x + 14y = 680, and using Cramer's rule, the bill for 18 kilolitres would be",
+    "questionText": "A water-tanker supplier in Vadodara charges a fixed delivery charge and a rate per kilolitre. One customer's bill for 9 kilolitres was ₹480 and another's for 14 kilolitres was ₹680. Taking the delivery charge as ₹x and the rate per kilolitre as ₹y and using Cramer's rule, the bill for 18 kilolitres would be",
     "options": [
       "₹840",
       "₹720",
@@ -5147,7 +5147,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "A parking lot in Agra charges a fixed entry fee and an hourly rate. One customer's bill for 6 hours was ₹290 and another's for 9 hours was ₹410. Taking the entry fee as ₹x and the hourly rate as ₹y, so that x + 6y = 290 and x + 9y = 410, and using Cramer's rule, the most hours a customer can use with a budget of ₹570 is",
+    "questionText": "A parking lot in Agra charges a fixed entry fee and an hourly rate. One customer's bill for 6 hours was ₹290 and another's for 9 hours was ₹410. Taking the entry fee as ₹x and the hourly rate as ₹y and using Cramer's rule, the most hours a customer can use with a budget of ₹570 is",
     "options": [
       "13",
       "12",
@@ -5177,7 +5177,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "At a cinema canteen, one bill shows 4 popcorn tubs and 5 cold coffees for ₹2,450, and another shows 12 popcorn tubs and 15 cold coffees for ₹7,350, at the same prices. Writing the prices as ₹x and ₹y, the bills give 4x + 5y = 2450 and 12x + 15y = 7350. Using determinants, which statement is correct?",
+    "questionText": "At a cinema canteen, one bill shows 4 popcorn tubs and 5 cold coffees for ₹2,450, and another shows 12 popcorn tubs and 15 cold coffees for ₹7,350, at the same prices. Using determinants, which statement is correct?",
     "options": [
       "the prices can be found uniquely",
       "infinitely many price pairs fit both bills, so the prices cannot be fixed",
@@ -5207,18 +5207,18 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "At a pharmacy, one bill shows 2 strips of vitamin tablets and 3 bottles of cough syrup for ₹730, and another shows 6 strips of vitamin tablets and 9 bottles of cough syrup for ₹2,210, at the same prices. Writing the prices as ₹x and ₹y, the bills give 2x + 3y = 730 and 6x + 9y = 2210. Using determinants, which statement is correct?",
+    "questionText": "At a pharmacy, one bill shows 2 strips of vitamin tablets and 3 bottles of cough syrup for ₹730, and another shows 6 strips of vitamin tablets and 9 bottles of cough syrup for ₹2,210, at the same prices. An auditor finds that the second total was typed wrongly. For the two bills to be consistent, the second total should have been",
     "options": [
-      "the two items must have the same price",
-      "no prices fit both bills, so one bill must be wrong",
-      "the prices can be found uniquely",
-      "infinitely many price pairs fit both bills, so the prices cannot be fixed"
+      "₹2,920",
+      "₹2,190",
+      "₹1,460",
+      "₹2,210"
     ],
-    "answer": "no prices fit both bills, so one bill must be wrong",
+    "answer": "₹2,190",
     "solutionSteps": [
-      "[1 mark] Δ = 2 × 9 − 3 × 6 = 0, but ₹2,210 ≠ 3 × ₹730, so Δx ≠ 0: the equations are inconsistent. Correct option: (B)."
+      "[1 mark] With prices ₹x and ₹y, Δ = 2 × 9 − 3 × 6 = 0, so the bills can agree only if the second equation is 3 times the first: 3 × 730 = ₹2,190 (then Δx = Δy = 0). Correct option: (B)."
     ],
-    "finalAnswer": "(B) no prices fit both bills, so one bill must be wrong",
+    "finalAnswer": "(B) ₹2,190",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5237,7 +5237,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "At a garment outlet, one bill shows 6 T-shirts and 6 pairs of jeans for ₹7,200, and another shows 7 T-shirts and 8 pairs of jeans for ₹9,300, at the same prices. Writing the prices as ₹x and ₹y, the bills give 6x + 6y = 7200 and 7x + 8y = 9300. Using determinants, which statement is correct?",
+    "questionText": "At a garment outlet, one bill shows 6 T-shirts and 6 pairs of jeans for ₹7,200, and another shows 7 T-shirts and 8 pairs of jeans for ₹9,300, at the same prices. Using determinants, which statement is correct?",
     "options": [
       "the two items must have the same price",
       "infinitely many price pairs fit both bills, so the prices cannot be fixed",
@@ -5267,7 +5267,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "At a pharmacy, one bill shows 5 strips of vitamin tablets and 2 bottles of cough syrup for ₹590, and another shows 15 strips of vitamin tablets and 6 bottles of cough syrup for ₹1,770, at the same prices. Writing the prices as ₹x and ₹y, the bills give 5x + 2y = 590 and 15x + 6y = 1770. Using determinants, which statement is correct?",
+    "questionText": "At a pharmacy, one bill shows 5 strips of vitamin tablets and 2 bottles of cough syrup for ₹590, and another shows 15 strips of vitamin tablets and 6 bottles of cough syrup for ₹1,770, at the same prices. Using determinants, which statement is correct?",
     "options": [
       "the two items must have the same price",
       "no prices fit both bills, so one bill must be wrong",
@@ -5297,18 +5297,18 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "At a tea stall, one bill shows 5 cups of tea and 6 samosas for ₹146, and another shows 15 cups of tea and 18 samosas for ₹448, at the same prices. Writing the prices as ₹x and ₹y, the bills give 5x + 6y = 146 and 15x + 18y = 448. Using determinants, which statement is correct?",
+    "questionText": "At a tea stall, one bill shows 5 cups of tea and 6 samosas for ₹146, and another shows 15 cups of tea and 18 samosas for ₹448. The owner wants a second bill from which, together with the first, both prices can be found uniquely. Which second purchase would work?",
     "options": [
-      "no prices fit both bills, so one bill must be wrong",
-      "the prices can be found uniquely",
-      "infinitely many price pairs fit both bills, so the prices cannot be fixed",
-      "the two items must have the same price"
+      "15 cups of tea and 20 samosas",
+      "10 cups of tea and 12 samosas",
+      "25 cups of tea and 30 samosas",
+      "20 cups of tea and 24 samosas"
     ],
-    "answer": "no prices fit both bills, so one bill must be wrong",
+    "answer": "15 cups of tea and 20 samosas",
     "solutionSteps": [
-      "[1 mark] Δ = 5 × 18 − 6 × 15 = 0, but ₹448 ≠ 3 × ₹146, so Δx ≠ 0: the equations are inconsistent. Correct option: (A)."
+      "[1 mark] The prices are unique only if Δ ≠ 0. For 15 cups and 20 samosas, Δ = 5 × 20 − 6 × 15 = 10 ≠ 0; each other purchase is a multiple of (5, 6), giving Δ = 0. Correct option: (A)."
     ],
-    "finalAnswer": "(A) no prices fit both bills, so one bill must be wrong",
+    "finalAnswer": "(A) 15 cups of tea and 20 samosas",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5327,18 +5327,18 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "At a cinema canteen, one bill shows 4 popcorn tubs and 4 cold coffees for ₹1,840, and another shows 7 popcorn tubs and 4 cold coffees for ₹2,590, at the same prices. Writing the prices as ₹x and ₹y, the bills give 4x + 4y = 1840 and 7x + 4y = 2590. Using determinants, which statement is correct?",
+    "questionText": "At a cinema canteen, one bill shows 4 popcorn tubs and 4 cold coffees for ₹1,840, and another shows 7 popcorn tubs and 4 cold coffees for ₹2,590, at the same prices. Using Cramer's rule, the price of a cold coffee is",
     "options": [
-      "the two items must have the same price",
-      "no prices fit both bills, so one bill must be wrong",
-      "infinitely many price pairs fit both bills, so the prices cannot be fixed",
-      "the prices can be found uniquely"
+      "₹250",
+      "₹230",
+      "₹190",
+      "₹210"
     ],
-    "answer": "the prices can be found uniquely",
+    "answer": "₹210",
     "solutionSteps": [
-      "[1 mark] Δ = 4 × 4 − 4 × 7 = −12 ≠ 0, so the system has a unique solution. Correct option: (D)."
+      "[1 mark] 4x + 4y = 1840, 7x + 4y = 2590: Δ = 16 − 28 = −12, Δy = 4 × 2590 − 1840 × 7 = −2,520, so y = −2520/(−12) = 210. Correct option: (D)."
     ],
-    "finalAnswer": "(D) the prices can be found uniquely",
+    "finalAnswer": "(D) ₹210",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5537,7 +5537,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A museum sells adult tickets at ₹140 and student tickets at ₹60. One day it sold 461 tickets and collected ₹46,700. With x adult and y student tickets, x + y = 461 and 140x + 60y = 46700. Using Cramer's rule, the number of adult tickets sold was",
+    "questionText": "A museum sells adult tickets at ₹140 and student tickets at ₹60. One day it sold 461 tickets and collected ₹46,700. Using Cramer's rule, the number of adult tickets sold was",
     "options": [
       "223",
       "230",
@@ -5567,7 +5567,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A water park sells adult tickets at ₹220 and child tickets at ₹80. One day it sold 378 tickets and collected ₹53,340. With x adult and y child tickets, x + y = 378 and 220x + 80y = 53340. Using Cramer's rule, the number of adult tickets sold was",
+    "questionText": "A water park sells adult tickets at ₹220 and child tickets at ₹80. One day it sold 378 tickets and collected ₹53,340. Using Cramer's rule, the number of adult tickets sold was",
     "options": [
       "165",
       "213",
@@ -5597,7 +5597,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A planetarium show sells regular tickets at ₹340 and student tickets at ₹300. One day it sold 362 tickets and collected ₹1,18,200. With x regular and y student tickets, x + y = 362 and 340x + 300y = 118200. Using Cramer's rule, the number of regular tickets sold was",
+    "questionText": "A planetarium show sells regular tickets at ₹340 and student tickets at ₹300. One day it sold 362 tickets and collected ₹1,18,200. Using Cramer's rule, the number of regular tickets sold was",
     "options": [
       "122",
       "250",
@@ -5627,7 +5627,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A science fair sells visitor tickets at ₹220 and school-group tickets at ₹100. One day it sold 309 tickets and collected ₹53,340. With x visitor and y school-group tickets, x + y = 309 and 220x + 100y = 53340. Using Cramer's rule, the number of visitor tickets sold was",
+    "questionText": "A science fair sells visitor tickets at ₹220 and school-group tickets at ₹100. One day it sold 309 tickets and collected ₹53,340. Using Cramer's rule, the number of visitor tickets sold was",
     "options": [
       "122",
       "187",
@@ -5657,7 +5657,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A cricket club match sells stand tickets at ₹380 and pavilion tickets at ₹190. One day it sold 364 tickets and collected ₹1,21,030. With x stand and y pavilion tickets, x + y = 364 and 380x + 190y = 121030. Using Cramer's rule, the number of stand tickets sold was",
+    "questionText": "A cricket club match sells stand tickets at ₹380 and pavilion tickets at ₹190. One day it sold 364 tickets and collected ₹1,21,030. Using Cramer's rule, the number of stand tickets sold was",
     "options": [
       "273",
       "91",
@@ -5687,7 +5687,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A folk-dance festival sells general tickets at ₹360 and senior-citizen tickets at ₹220. One day it sold 512 tickets and collected ₹1,46,100. With x general and y senior-citizen tickets, x + y = 512 and 360x + 220y = 146100. Using Cramer's rule, the number of general tickets sold was",
+    "questionText": "A folk-dance festival sells general tickets at ₹360 and senior-citizen tickets at ₹220. One day it sold 512 tickets and collected ₹1,46,100. Using Cramer's rule, the number of general tickets sold was",
     "options": [
       "239",
       "249",
@@ -5717,7 +5717,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Leela invested ₹1,70,000 in two schemes paying 5% and 8% simple interest a year, and earned ₹12,250 in one year. Writing x + y = 1,70,000 and 5x + 8y = 12,25,000 and solving by Cramer's rule, the amount in the 8% scheme is",
+    "questionText": "Leela invested ₹1,70,000 in two schemes paying 5% and 8% simple interest a year, and earned ₹12,250 in one year. Using Cramer's rule, the amount in the 8% scheme is",
     "options": [
       "₹1,30,000",
       "₹45,000",
@@ -5747,7 +5747,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Tara invested ₹60,000 in two schemes paying 8% and 12% simple interest a year, and earned ₹6,800 in one year. Writing x + y = 60,000 and 8x + 12y = 6,80,000 and solving by Cramer's rule, the amount in the 12% scheme is",
+    "questionText": "Tara invested ₹60,000 in two schemes paying 8% and 12% simple interest a year, and earned ₹6,800 in one year. Using Cramer's rule, the amount in the 12% scheme is",
     "options": [
       "₹10,000",
       "₹55,000",
@@ -5777,7 +5777,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Farhan invested ₹2,00,000 in two schemes paying 5% and 12% simple interest a year, and earned ₹20,850 in one year. Writing x + y = 2,00,000 and 5x + 12y = 20,85,000 and solving by Cramer's rule, the amount in the 12% scheme is",
+    "questionText": "Farhan invested ₹2,00,000 in two schemes paying 5% and 12% simple interest a year, and earned ₹20,850 in one year. Using Cramer's rule, the amount in the 12% scheme is",
     "options": [
       "₹45,000",
       "₹1,00,000",
@@ -5807,7 +5807,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Simran invested ₹1,70,000 in two schemes paying 10% and 12% simple interest a year, and earned ₹17,700 in one year. Writing x + y = 1,70,000 and 10x + 12y = 17,70,000 and solving by Cramer's rule, the amount in the 12% scheme is",
+    "questionText": "Simran invested ₹1,70,000 in two schemes paying 10% and 12% simple interest a year, and earned ₹17,700 in one year. Using Cramer's rule, the amount in the 12% scheme is",
     "options": [
       "₹1,35,000",
       "₹35,000",
@@ -5837,7 +5837,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Tanvi invested ₹1,10,000 in two schemes paying 6% and 7% simple interest a year, and earned ₹7,150 in one year. Writing x + y = 1,10,000 and 6x + 7y = 7,15,000 and solving by Cramer's rule, the amount in the 7% scheme is",
+    "questionText": "Tanvi invested ₹1,10,000 in two schemes paying 6% and 7% simple interest a year, and earned ₹7,150 in one year. Using Cramer's rule, the amount in the 7% scheme is",
     "options": [
       "₹55,000",
       "₹60,000",
@@ -5867,7 +5867,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A lab has acid solution with 30% acid and acid solution with 60% acid. It needs 50 litres with 54% acid. Using Cramer's rule on x + y = 50 and 30x + 60y = 2700, the litres of the 30% acid solution needed are",
+    "questionText": "A lab has acid solution with 30% acid and acid solution with 60% acid. It needs 50 litres with 54% acid. Using Cramer's rule, the litres of the 30% acid solution needed are",
     "options": [
       "25 litres",
       "40 litres",
@@ -5897,7 +5897,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A lab has sugar syrup with 10% sugar and sugar syrup with 30% sugar. It needs 50 litres with 14% sugar. Using Cramer's rule on x + y = 50 and 10x + 30y = 700, the litres of the 10% sugar syrup needed are",
+    "questionText": "A lab has sugar syrup with 10% sugar and sugar syrup with 30% sugar. It needs 50 litres with 14% sugar. Using Cramer's rule, the litres of the 10% sugar syrup needed are",
     "options": [
       "10 litres",
       "45 litres",
@@ -5927,7 +5927,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A lab has saline solution with 40% salt and saline solution with 60% salt. It needs 20 litres with 45% salt. Using Cramer's rule on x + y = 20 and 40x + 60y = 900, the litres of the 40% saline solution needed are",
+    "questionText": "A lab has saline solution with 40% salt and saline solution with 60% salt. It needs 20 litres with 45% salt. Using Cramer's rule, the litres of the 40% saline solution needed are",
     "options": [
       "20 litres",
       "5 litres",
@@ -5957,7 +5957,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A lab has disinfectant with 20% active ingredient and disinfectant with 50% active ingredient. It needs 30 litres with 40% active ingredient. Using Cramer's rule on x + y = 30 and 20x + 50y = 1200, the litres of the 20% disinfectant needed are",
+    "questionText": "A lab has disinfectant with 20% active ingredient and disinfectant with 50% active ingredient. It needs 30 litres with 40% active ingredient. Using Cramer's rule, the litres of the 20% disinfectant needed are",
     "options": [
       "20 litres",
       "10 litres",
@@ -6387,7 +6387,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "An auditor checks two bills of a bakery: 5 loaves of bread and 4 cupcakes for ₹1,640, and 20 loaves of bread and 16 cupcakes for ₹6,560. Using determinants, decide whether the prices of the two items can be found from these bills.",
+    "questionText": "An auditor checks two bills of a bakery: 5 loaves of bread and 4 cupcakes for ₹1,640, and 20 loaves of bread and 16 cupcakes for ₹6,560. The quantity matrix is Q = \\(\\begin{bmatrix} 5 & 4 \\\\ 20 & 16 \\end{bmatrix}\\) (rows: bills; columns: items). Using determinants, decide whether the prices of the two items can be found from these bills.",
     "answer": "the prices cannot be found uniquely (infinitely many solutions)",
     "solutionSteps": [
       "[1 mark] Δ = 5 × 16 − 4 × 20 = 0, so the system has no unique solution.",
@@ -6437,7 +6437,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "An auditor checks two bills of a bakery: 2 loaves of bread and 7 cupcakes for ₹860, and 4 loaves of bread and 14 cupcakes for ₹1,720. Using determinants, decide whether the prices of the two items can be found from these bills.",
+    "questionText": "An auditor checks two bills of a bakery: 2 loaves of bread and 7 cupcakes for ₹860, and 4 loaves of bread and 14 cupcakes for ₹1,720. The quantity matrix is Q = \\(\\begin{bmatrix} 2 & 7 \\\\ 4 & 14 \\end{bmatrix}\\) (rows: bills; columns: items). Using determinants, decide whether the prices of the two items can be found from these bills.",
     "answer": "the prices cannot be found uniquely (infinitely many solutions)",
     "solutionSteps": [
       "[1 mark] Δ = 2 × 14 − 7 × 4 = 0, so the system has no unique solution.",
@@ -6462,7 +6462,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "An auditor checks two bills of an electronics store: 2 LED bulbs and 6 extension cords for ₹510, and 8 LED bulbs and 24 extension cords for ₹2,020. Using determinants, decide whether the prices of the two items can be found from these bills.",
+    "questionText": "An auditor checks two bills of an electronics store: 2 LED bulbs and 6 extension cords for ₹510, and 8 LED bulbs and 24 extension cords for ₹2,020. The quantity matrix is Q = \\(\\begin{bmatrix} 2 & 6 \\\\ 8 & 24 \\end{bmatrix}\\) (rows: bills; columns: items). Using determinants, decide whether the prices of the two items can be found from these bills.",
     "answer": "no prices fit both bills (inconsistent), so a bill is wrong",
     "solutionSteps": [
       "[1 mark] Δ = 2 × 24 − 6 × 8 = 0, so the system has no unique solution.",
@@ -6799,14 +6799,14 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A factory blends a 40% saline solution costing ₹70 a litre with a 60% saline solution costing ₹70 a litre to make 50 litres of a 48% saline solution. (i) Using the matrix method, find how many litres of each are used. (ii) Find the cost of the blend per litre.",
-    "answer": "(i) 30 litres of 40% and 20 litres of 60% (ii) ₹70 per litre",
+    "questionText": "A factory blends a 40% saline solution costing ₹70 a litre with a 60% saline solution costing ₹95 a litre to make 50 litres of a 48% saline solution. (i) Using the matrix method, find how many litres of each are used. (ii) Find the cost of the blend per litre.",
+    "answer": "(i) 30 litres of 40% and 20 litres of 60% (ii) ₹80 per litre",
     "solutionSteps": [
       "[1 mark] \\(\\begin{bmatrix} 1 & 1 \\\\ 40 & 60 \\end{bmatrix}\\)\\(\\begin{bmatrix} x \\\\ y \\end{bmatrix}\\) = \\(\\begin{bmatrix} 50 \\\\ 2400 \\end{bmatrix}\\); |A| = 20, adj A = \\(\\begin{bmatrix} 60 & -1 \\\\ -40 & 1 \\end{bmatrix}\\).",
       "[1 mark] X = (1/20)\\(\\begin{bmatrix} 600 \\\\ 400 \\end{bmatrix}\\): x = 30 litres, y = 20 litres.",
-      "[1 mark] (ii) Cost = 70 × 30 + 70 × 20 = ₹3,500, i.e. ₹70 per litre."
+      "[1 mark] (ii) Cost = 70 × 30 + 95 × 20 = ₹4,000, i.e. ₹80 per litre."
     ],
-    "finalAnswer": "(i) 30 litres of 40% and 20 litres of 60% (ii) ₹70 per litre",
+    "finalAnswer": "(i) 30 litres of 40% and 20 litres of 60% (ii) ₹80 per litre",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6903,7 +6903,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Gautam priced the same shopping list of clay diya sets and jute bags at two shops. Shop 1 charges ₹110 and ₹170 each and the list costs ₹1,220; shop 2 charges ₹120 and ₹175 each and the list costs ₹1,310. Using Cramer's rule, find how many of each item are on the list, and check your answer.",
+    "questionText": "Gautam priced the same shopping list of clay diya sets and jute bags at two shops. Their prices (in ₹ each) are P = \\(\\begin{bmatrix} 110 & 170 \\\\ 120 & 175 \\end{bmatrix}\\) (rows: shop 1, shop 2; columns: clay diya sets, jute bags), and the list costs ₹1,220 at shop 1 and ₹1,310 at shop 2. Using Cramer's rule, find how many of each item are on the list, and check your answer.",
     "answer": "8 clay diya sets and 2 jute bags",
     "solutionSteps": [
       "[1 mark] 110x + 170y = 1220, 120x + 175y = 1310; Δ = −1150.",
@@ -6929,7 +6929,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Simran priced the same shopping list of tennis balls and skipping ropes at two shops. Shop 1 charges ₹100 and ₹150 each and the list costs ₹2,050; shop 2 charges ₹115 and ₹170 each and the list costs ₹2,335. Using Cramer's rule, find how many of each item are on the list, and check your answer.",
+    "questionText": "Simran priced the same shopping list of tennis balls and skipping ropes at two shops. Their prices (in ₹ each) are P = \\(\\begin{bmatrix} 100 & 150 \\\\ 115 & 170 \\end{bmatrix}\\) (rows: shop 1, shop 2; columns: tennis balls, skipping ropes), and the list costs ₹2,050 at shop 1 and ₹2,335 at shop 2. Using Cramer's rule, find how many of each item are on the list, and check your answer.",
     "answer": "7 tennis balls and 9 skipping ropes",
     "solutionSteps": [
       "[1 mark] 100x + 150y = 2050, 115x + 170y = 2335; Δ = −250.",
@@ -6955,7 +6955,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Tanvi priced the same shopping list of T-shirts and pairs of jeans at two shops. Shop 1 charges ₹600 and ₹1,100 each and the list costs ₹11,100; shop 2 charges ₹615 and ₹1,120 each and the list costs ₹11,310. Using Cramer's rule, find how many of each item are on the list, and check your answer.",
+    "questionText": "Tanvi priced the same shopping list of T-shirts and pairs of jeans at two shops. Their prices (in ₹ each) are P = \\(\\begin{bmatrix} 600 & 1100 \\\\ 615 & 1120 \\end{bmatrix}\\) (rows: shop 1, shop 2; columns: T-shirts, pairs of jeans), and the list costs ₹11,100 at shop 1 and ₹11,310 at shop 2. Using Cramer's rule, find how many of each item are on the list, and check your answer.",
     "answer": "2 T-shirts and 9 pairs of jeans",
     "solutionSteps": [
       "[1 mark] 600x + 1100y = 11100, 615x + 1120y = 11310; Δ = −4500.",
@@ -6981,7 +6981,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Tanvi priced the same shopping list of charging cables and screen guards at two shops. Shop 1 charges ₹250 and ₹200 each and the list costs ₹3,550; shop 2 charges ₹240 and ₹220 each and the list costs ₹3,660. Using Cramer's rule, find how many of each item are on the list, and check your answer.",
+    "questionText": "Tanvi priced the same shopping list of charging cables and screen guards at two shops. Their prices (in ₹ each) are P = \\(\\begin{bmatrix} 250 & 200 \\\\ 240 & 220 \\end{bmatrix}\\) (rows: shop 1, shop 2; columns: charging cables, screen guards), and the list costs ₹3,550 at shop 1 and ₹3,660 at shop 2. Using Cramer's rule, find how many of each item are on the list, and check your answer.",
     "answer": "7 charging cables and 9 screen guards",
     "solutionSteps": [
       "[1 mark] 250x + 200y = 3550, 240x + 220y = 3660; Δ = 7000.",
@@ -7007,7 +7007,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A ration shop in Dehradun serves three types of card-holder families. Each month type A gets 3 kg of rice, 5 kg of wheat, 2 kg of sugar; type B gets 1 kg of rice, 6 kg of wheat, 5 kg of sugar; type C gets 2 kg of rice, 2 kg of wheat, 1 kg of sugar. This month it gave out 207 kg of rice, 423 kg of wheat, 242 kg of sugar in all. Find the number of families of each type using the matrix method.",
+    "questionText": "A ration shop in Dehradun serves three types of card-holder families. The monthly allocation (in kg per family) is A = \\(\\begin{bmatrix} 3 & 1 & 2 \\\\ 5 & 6 & 2 \\\\ 2 & 5 & 1 \\end{bmatrix}\\) (rows: rice, wheat, sugar; columns: family types A, B, C). This month it gave out 207 kg of rice, 423 kg of wheat, 242 kg of sugar in all. Find the number of families of each type using the matrix method.",
     "answer": "type A 43, type B 26, type C 26 families",
     "solutionSteps": [
       "[1 mark] AX = B with A = \\(\\begin{bmatrix} 3 & 1 & 2 \\\\ 5 & 6 & 2 \\\\ 2 & 5 & 1 \\end{bmatrix}\\), X = \\(\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix}\\), B = \\(\\begin{bmatrix} 207 \\\\ 423 \\\\ 242 \\end{bmatrix}\\); |A| = 13 ≠ 0, so the system has a unique solution.",
@@ -7035,7 +7035,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A ration shop in Ranchi serves three types of card-holder families. Each month type A gets 3 kg of rice, 1 kg of pulses, 4 kg of edible oil; type B gets 3 kg of rice, 4 kg of pulses, 4 kg of edible oil; type C gets 1 kg of rice, 3 kg of pulses, 1 kg of edible oil. This month it gave out 404 kg of rice, 408 kg of pulses, 512 kg of edible oil in all. Find the number of families of each type using Cramer's rule.",
+    "questionText": "A ration shop in Ranchi serves three types of card-holder families. The monthly allocation (in kg per family) is A = \\(\\begin{bmatrix} 3 & 3 & 1 \\\\ 1 & 4 & 3 \\\\ 4 & 4 & 1 \\end{bmatrix}\\) (rows: rice, pulses, edible oil; columns: family types A, B, C). This month it gave out 404 kg of rice, 408 kg of pulses, 512 kg of edible oil in all. Find the number of families of each type using Cramer's rule.",
     "answer": "type A 88, type B 20, type C 80 families",
     "solutionSteps": [
       "[1 mark] With x, y, z families of types A, B, C: 3x + 3y + z = 404, x + 4y + 3z = 408, 4x + 4y + z = 512. Δ = \\(\\begin{vmatrix} 3 & 3 & 1 \\\\ 1 & 4 & 3 \\\\ 4 & 4 & 1 \\end{vmatrix}\\) = −3 ≠ 0, so Cramer's rule applies.",
@@ -7063,7 +7063,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A ration shop in Ludhiana serves three types of card-holder families. Each month type A gets 6 kg of wheat flour, 3 kg of rice, 4 kg of salt; type B gets 4 kg of wheat flour, 3 kg of rice, 3 kg of salt; type C gets 6 kg of wheat flour, 3 kg of rice, 2 kg of salt. This month it gave out 1,054 kg of wheat flour, 594 kg of rice, 607 kg of salt in all. Find the number of families of each type using the matrix method.",
+    "questionText": "A ration shop in Ludhiana serves three types of card-holder families. The monthly allocation (in kg per family) is A = \\(\\begin{bmatrix} 6 & 4 & 6 \\\\ 3 & 3 & 3 \\\\ 4 & 3 & 2 \\end{bmatrix}\\) (rows: wheat flour, rice, salt; columns: family types A, B, C). This month it gave out 1,054 kg of wheat flour, 594 kg of rice, 607 kg of salt in all. Find the number of families of each type using the matrix method.",
     "answer": "type A 72, type B 67, type C 59 families",
     "solutionSteps": [
       "[1 mark] AX = B with A = \\(\\begin{bmatrix} 6 & 4 & 6 \\\\ 3 & 3 & 3 \\\\ 4 & 3 & 2 \\end{bmatrix}\\), X = \\(\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix}\\), B = \\(\\begin{bmatrix} 1054 \\\\ 594 \\\\ 607 \\end{bmatrix}\\); |A| = −12 ≠ 0, so the system has a unique solution.",
@@ -7091,7 +7091,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A ration shop in Mysuru serves three types of card-holder families. Each month type A gets 5 kg of millet, 5 kg of pulses, 2 kg of sugar; type B gets 4 kg of millet, 1 kg of pulses, 4 kg of sugar; type C gets 5 kg of millet, 1 kg of pulses, 2 kg of sugar. This month it gave out 625 kg of millet, 226 kg of pulses, 310 kg of sugar in all. Find the number of families of each type using Cramer's rule.",
+    "questionText": "A ration shop in Mysuru serves three types of card-holder families. The monthly allocation (in kg per family) is A = \\(\\begin{bmatrix} 5 & 4 & 5 \\\\ 5 & 1 & 1 \\\\ 2 & 4 & 2 \\end{bmatrix}\\) (rows: millet, pulses, sugar; columns: family types A, B, C). This month it gave out 625 kg of millet, 226 kg of pulses, 310 kg of sugar in all. Find the number of families of each type using Cramer's rule.",
     "answer": "type A 24, type B 25, type C 81 families",
     "solutionSteps": [
       "[1 mark] With x, y, z families of types A, B, C: 5x + 4y + 5z = 625, 5x + y + z = 226, 2x + 4y + 2z = 310. Δ = \\(\\begin{vmatrix} 5 & 4 & 5 \\\\ 5 & 1 & 1 \\\\ 2 & 4 & 2 \\end{vmatrix}\\) = 48 ≠ 0, so Cramer's rule applies.",
@@ -7119,16 +7119,16 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A housing society invests ₹190 thousand in three deposits paying 7%, 8% and 9% simple interest a year, and expects ₹15,000 interest in a year. Also, the amount in the first is 2 times that in the third. Taking the amounts as ₹x, ₹y and ₹z thousand, find them by the matrix method.",
-    "answer": "₹40 thousand, ₹130 thousand and ₹20 thousand",
+    "questionText": "A housing society invests ₹1,90,000 in three deposits paying 7%, 8% and 9% simple interest a year, and expects ₹15,000 interest in a year. Also, the amount in the first is 2 times that in the third. Taking the amounts as x, y and z (in ₹ thousand), find them by the matrix method.",
+    "answer": "₹40,000, ₹1,30,000 and ₹20,000",
     "solutionSteps": [
       "[1 mark] Interest in ₹ ten: 7x + 8y + 9z = 1500; with x + y + z = 190 and x − 2z = 0: AX = B with A = \\(\\begin{bmatrix} 1 & 1 & 1 \\\\ 7 & 8 & 9 \\\\ 1 & 0 & -2 \\end{bmatrix}\\), X = \\(\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix}\\), B = \\(\\begin{bmatrix} 190 \\\\ 1500 \\\\ 0 \\end{bmatrix}\\); |A| = −1 ≠ 0, so the system has a unique solution.",
       "[1 mark] Cofactors: A₁₁ = −16, A₁₂ = 23, A₁₃ = −8, A₂₁ = 2, A₂₂ = −3, A₂₃ = 1, A₃₁ = 1, A₃₂ = −2, A₃₃ = 1.",
       "[1 mark] adj A = \\(\\begin{bmatrix} -16 & 2 & 1 \\\\ 23 & -3 & -2 \\\\ -8 & 1 & 1 \\end{bmatrix}\\), so A⁻¹ = −(1/1) adj A.",
       "[1 mark] X = A⁻¹B = −(1/1) \\(\\begin{bmatrix} -40 \\\\ -130 \\\\ -20 \\end{bmatrix}\\).",
-      "[1 mark] x = 40, y = 130, z = 20: ₹40 thousand at 7%, ₹130 thousand at 8%, ₹20 thousand at 9%."
+      "[1 mark] x = 40, y = 130, z = 20: ₹40,000 at 7%, ₹1,30,000 at 8%, ₹20,000 at 9%."
     ],
-    "finalAnswer": "₹40 thousand, ₹130 thousand and ₹20 thousand",
+    "finalAnswer": "₹40,000, ₹1,30,000 and ₹20,000",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -7147,16 +7147,16 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A school welfare fund invests ₹345 thousand in three deposits paying 5%, 6% and 12% simple interest a year, and expects ₹22,550 interest in a year. Also, the first two together exceed the third by ₹235 thousand. Taking the amounts as ₹x, ₹y and ₹z thousand, find them by the matrix method.",
-    "answer": "₹145 thousand, ₹145 thousand and ₹55 thousand",
+    "questionText": "A school welfare fund invests ₹3,45,000 in three deposits paying 5%, 6% and 12% simple interest a year, and expects ₹22,550 interest in a year. Also, the first two together exceed the third by ₹2,35,000. Taking the amounts as x, y and z (in ₹ thousand), find them by the matrix method.",
+    "answer": "₹1,45,000, ₹1,45,000 and ₹55,000",
     "solutionSteps": [
       "[1 mark] Interest in ₹ ten: 5x + 6y + 12z = 2255; with x + y + z = 345 and x + y − z = 235: AX = B with A = \\(\\begin{bmatrix} 1 & 1 & 1 \\\\ 5 & 6 & 12 \\\\ 1 & 1 & -1 \\end{bmatrix}\\), X = \\(\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix}\\), B = \\(\\begin{bmatrix} 345 \\\\ 2255 \\\\ 235 \\end{bmatrix}\\); |A| = −2 ≠ 0, so the system has a unique solution.",
       "[1 mark] Cofactors: A₁₁ = −18, A₁₂ = 17, A₁₃ = −1, A₂₁ = 2, A₂₂ = −2, A₂₃ = 0, A₃₁ = 6, A₃₂ = −7, A₃₃ = 1.",
       "[1 mark] adj A = \\(\\begin{bmatrix} -18 & 2 & 6 \\\\ 17 & -2 & -7 \\\\ -1 & 0 & 1 \\end{bmatrix}\\), so A⁻¹ = −(1/2) adj A.",
       "[1 mark] X = A⁻¹B = −(1/2) \\(\\begin{bmatrix} -290 \\\\ -290 \\\\ -110 \\end{bmatrix}\\).",
-      "[1 mark] x = 145, y = 145, z = 55: ₹145 thousand at 5%, ₹145 thousand at 6%, ₹55 thousand at 12%."
+      "[1 mark] x = 145, y = 145, z = 55: ₹1,45,000 at 5%, ₹1,45,000 at 6%, ₹55,000 at 12%."
     ],
-    "finalAnswer": "₹145 thousand, ₹145 thousand and ₹55 thousand",
+    "finalAnswer": "₹1,45,000, ₹1,45,000 and ₹55,000",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -7175,16 +7175,16 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A temple trust invests ₹325 thousand in three deposits paying 7%, 9% and 10% simple interest a year, and expects ₹26,250 interest in a year. Also, the amount in the first is 2 times that in the third. Taking the amounts as ₹x, ₹y and ₹z thousand, find them by the matrix method.",
-    "answer": "₹200 thousand, ₹25 thousand and ₹100 thousand",
+    "questionText": "A temple trust invests ₹3,25,000 in three deposits paying 7%, 9% and 10% simple interest a year, and expects ₹26,250 interest in a year. Also, the amount in the first is 2 times that in the third. Taking the amounts as x, y and z (in ₹ thousand), find them by the matrix method.",
+    "answer": "₹2,00,000, ₹25,000 and ₹1,00,000",
     "solutionSteps": [
       "[1 mark] Interest in ₹ ten: 7x + 9y + 10z = 2625; with x + y + z = 325 and x − 2z = 0: AX = B with A = \\(\\begin{bmatrix} 1 & 1 & 1 \\\\ 7 & 9 & 10 \\\\ 1 & 0 & -2 \\end{bmatrix}\\), X = \\(\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix}\\), B = \\(\\begin{bmatrix} 325 \\\\ 2625 \\\\ 0 \\end{bmatrix}\\); |A| = −3 ≠ 0, so the system has a unique solution.",
       "[1 mark] Cofactors: A₁₁ = −18, A₁₂ = 24, A₁₃ = −9, A₂₁ = 2, A₂₂ = −3, A₂₃ = 1, A₃₁ = 1, A₃₂ = −3, A₃₃ = 2.",
       "[1 mark] adj A = \\(\\begin{bmatrix} -18 & 2 & 1 \\\\ 24 & -3 & -3 \\\\ -9 & 1 & 2 \\end{bmatrix}\\), so A⁻¹ = −(1/3) adj A.",
       "[1 mark] X = A⁻¹B = −(1/3) \\(\\begin{bmatrix} -600 \\\\ -75 \\\\ -300 \\end{bmatrix}\\).",
-      "[1 mark] x = 200, y = 25, z = 100: ₹200 thousand at 7%, ₹25 thousand at 9%, ₹100 thousand at 10%."
+      "[1 mark] x = 200, y = 25, z = 100: ₹2,00,000 at 7%, ₹25,000 at 9%, ₹1,00,000 at 10%."
     ],
-    "finalAnswer": "₹200 thousand, ₹25 thousand and ₹100 thousand",
+    "finalAnswer": "₹2,00,000, ₹25,000 and ₹1,00,000",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -7203,16 +7203,16 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A school welfare fund invests ₹255 thousand in three deposits paying 5%, 8% and 12% simple interest a year, and expects ₹20,900 interest in a year. Also, the first two together exceed the third by ₹95 thousand. Taking the amounts as ₹x, ₹y and ₹z thousand, find them by the matrix method.",
-    "answer": "₹90 thousand, ₹85 thousand and ₹80 thousand",
+    "questionText": "A school welfare fund invests ₹2,55,000 in three deposits paying 5%, 8% and 12% simple interest a year, and expects ₹20,900 interest in a year. Also, the first two together exceed the third by ₹95,000. Taking the amounts as x, y and z (in ₹ thousand), find them by the matrix method.",
+    "answer": "₹90,000, ₹85,000 and ₹80,000",
     "solutionSteps": [
       "[1 mark] Interest in ₹ ten: 5x + 8y + 12z = 2090; with x + y + z = 255 and x + y − z = 95: AX = B with A = \\(\\begin{bmatrix} 1 & 1 & 1 \\\\ 5 & 8 & 12 \\\\ 1 & 1 & -1 \\end{bmatrix}\\), X = \\(\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix}\\), B = \\(\\begin{bmatrix} 255 \\\\ 2090 \\\\ 95 \\end{bmatrix}\\); |A| = −6 ≠ 0, so the system has a unique solution.",
       "[1 mark] Cofactors: A₁₁ = −20, A₁₂ = 17, A₁₃ = −3, A₂₁ = 2, A₂₂ = −2, A₂₃ = 0, A₃₁ = 4, A₃₂ = −7, A₃₃ = 3.",
       "[1 mark] adj A = \\(\\begin{bmatrix} -20 & 2 & 4 \\\\ 17 & -2 & -7 \\\\ -3 & 0 & 3 \\end{bmatrix}\\), so A⁻¹ = −(1/6) adj A.",
       "[1 mark] X = A⁻¹B = −(1/6) \\(\\begin{bmatrix} -540 \\\\ -510 \\\\ -480 \\end{bmatrix}\\).",
-      "[1 mark] x = 90, y = 85, z = 80: ₹90 thousand at 5%, ₹85 thousand at 8%, ₹80 thousand at 12%."
+      "[1 mark] x = 90, y = 85, z = 80: ₹90,000 at 5%, ₹85,000 at 8%, ₹80,000 at 12%."
     ],
-    "finalAnswer": "₹90 thousand, ₹85 thousand and ₹80 thousand",
+    "finalAnswer": "₹90,000, ₹85,000 and ₹80,000",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -7231,7 +7231,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A dietician blends oats, peanuts and milk powder for a patient's supplement. 10 g of oats gives 4 units of protein, 1 unit of fat, 7 units of carbohydrate; 10 g of peanuts gives 9 units of protein, 7 units of fat, 1 unit of carbohydrate; 10 g of milk powder gives 3 units of protein, 2 units of fat, 1 unit of carbohydrate. The blend must give exactly 43 units of protein, 24 units of fat, 33 units of carbohydrate. Taking x, y, z as the amounts in tens of grams, find the grams of each food by Cramer's rule.",
+    "questionText": "A dietician blends oats, peanuts and milk powder for a patient's supplement. The units of nutrient in 10 g of each food are given by N = \\(\\begin{bmatrix} 4 & 9 & 3 \\\\ 1 & 7 & 2 \\\\ 7 & 1 & 1 \\end{bmatrix}\\) (rows: protein, fat, carbohydrate; columns: oats, peanuts, milk powder). The blend must give exactly 43 units of protein, 24 units of fat, 33 units of carbohydrate. Taking x, y, z as the amounts in tens of grams, find the grams of each food by Cramer's rule.",
     "answer": "40 g, 20 g and 30 g",
     "solutionSteps": [
       "[1 mark] 4x + 9y + 3z = 43, x + 7y + 2z = 24, 7x + y + z = 33. Δ = \\(\\begin{vmatrix} 4 & 9 & 3 \\\\ 1 & 7 & 2 \\\\ 7 & 1 & 1 \\end{vmatrix}\\) = −7 ≠ 0, so Cramer's rule applies.",
@@ -7259,7 +7259,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A dietician blends soya chunks, rice and lentils for a patient's supplement. 10 g of soya chunks gives 6 units of protein, 2 units of iron, 1 unit of fibre; 10 g of rice gives 1 unit of protein, 6 units of iron, 9 units of fibre; 10 g of lentils gives 8 units of protein, 4 units of iron, 3 units of fibre. The blend must give exactly 98 units of protein, 100 units of iron, 118 units of fibre. Taking x, y, z as the amounts in tens of grams, find the grams of each food by the matrix method.",
+    "questionText": "A dietician blends soya chunks, rice and lentils for a patient's supplement. The units of nutrient in 10 g of each food are given by N = \\(\\begin{bmatrix} 6 & 1 & 8 \\\\ 2 & 6 & 4 \\\\ 1 & 9 & 3 \\end{bmatrix}\\) (rows: protein, iron, fibre; columns: soya chunks, rice, lentils). The blend must give exactly 98 units of protein, 100 units of iron, 118 units of fibre. Taking x, y, z as the amounts in tens of grams, find the grams of each food by the matrix method.",
     "answer": "40 g, 100 g and 80 g",
     "solutionSteps": [
       "[1 mark] AX = B with A = \\(\\begin{bmatrix} 6 & 1 & 8 \\\\ 2 & 6 & 4 \\\\ 1 & 9 & 3 \\end{bmatrix}\\), X = \\(\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix}\\), B = \\(\\begin{bmatrix} 98 \\\\ 100 \\\\ 118 \\end{bmatrix}\\); |A| = −14 ≠ 0, so the system has a unique solution.",
@@ -7287,7 +7287,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A dietician blends ragi, jaggery and almonds for a patient's supplement. 10 g of ragi gives 7 units of calcium, 6 units of iron, 9 units of energy; 10 g of jaggery gives 7 units of calcium, 6 units of iron, 6 units of energy; 10 g of almonds gives 9 units of calcium, 8 units of iron, 1 unit of energy. The blend must give exactly 151 units of calcium, 132 units of iron, 90 units of energy. Taking x, y, z as the amounts in tens of grams, find the grams of each food by Cramer's rule.",
+    "questionText": "A dietician blends ragi, jaggery and almonds for a patient's supplement. The units of nutrient in 10 g of each food are given by N = \\(\\begin{bmatrix} 7 & 7 & 9 \\\\ 6 & 6 & 8 \\\\ 9 & 6 & 1 \\end{bmatrix}\\) (rows: calcium, iron, energy; columns: ragi, jaggery, almonds). The blend must give exactly 151 units of calcium, 132 units of iron, 90 units of energy. Taking x, y, z as the amounts in tens of grams, find the grams of each food by Cramer's rule.",
     "answer": "70 g, 30 g and 90 g",
     "solutionSteps": [
       "[1 mark] 7x + 7y + 9z = 151, 6x + 6y + 8z = 132, 9x + 6y + z = 90. Δ = \\(\\begin{vmatrix} 7 & 7 & 9 \\\\ 6 & 6 & 8 \\\\ 9 & 6 & 1 \\end{vmatrix}\\) = 6 ≠ 0, so Cramer's rule applies.",
@@ -7315,7 +7315,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A dietician blends sprouts, paneer and banana for a patient's supplement. 10 g of sprouts gives 7 units of protein, 3 units of calcium, 8 units of potassium; 10 g of paneer gives 7 units of protein, 6 units of calcium, 9 units of potassium; 10 g of banana gives 7 units of protein, 6 units of calcium, 8 units of potassium. The blend must give exactly 119 units of protein, 75 units of calcium, 139 units of potassium. Taking x, y, z as the amounts in tens of grams, find the grams of each food by the matrix method.",
+    "questionText": "A dietician blends sprouts, paneer and banana for a patient's supplement. The units of nutrient in 10 g of each food are given by N = \\(\\begin{bmatrix} 7 & 7 & 7 \\\\ 3 & 6 & 6 \\\\ 8 & 9 & 8 \\end{bmatrix}\\) (rows: protein, calcium, potassium; columns: sprouts, paneer, banana). The blend must give exactly 119 units of protein, 75 units of calcium, 139 units of potassium. Taking x, y, z as the amounts in tens of grams, find the grams of each food by the matrix method.",
     "answer": "90 g, 30 g and 50 g",
     "solutionSteps": [
       "[1 mark] AX = B with A = \\(\\begin{bmatrix} 7 & 7 & 7 \\\\ 3 & 6 & 6 \\\\ 8 & 9 & 8 \\end{bmatrix}\\), X = \\(\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix}\\), B = \\(\\begin{bmatrix} 119 \\\\ 75 \\\\ 139 \\end{bmatrix}\\); |A| = −21 ≠ 0, so the system has a unique solution.",
@@ -7605,5 +7605,559 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "shapedFrom": "C12A-PYQ-2023-465-SET4-23A",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-23A",
     "variantFamily": "DET-CBQ-E-invest"
+  },
+  {
+    "id": "C12A-LT-DET-270",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Inverse of a matrix using cofactors",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A school's science lab labels its cupboards with two-letter codes. Each code (A = 1, …, Z = 26, written as a column X) is stored as EX with E = \\(\\begin{bmatrix} 9 & 10 \\\\ 8 & 9 \\end{bmatrix}\\). One stored code is \\(\\begin{bmatrix} 268 \\\\ 241 \\end{bmatrix}\\). Using E⁻¹, the cupboard code is",
+    "options": [
+      "BY",
+      "YB",
+      "DO",
+      "OR"
+    ],
+    "answer": "BY",
+    "solutionSteps": [
+      "[1 mark] |E| = 1, so E⁻¹ = adj E = \\(\\begin{bmatrix} 9 & -10 \\\\ -8 & 9 \\end{bmatrix}\\); X = E⁻¹ times the column = \\(\\begin{bmatrix} 2 \\\\ 25 \\end{bmatrix}\\), i.e. B = 2, Y = 25: BY. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) BY",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-33B",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-33B",
+    "variantFamily": "DET-CBQ-M-decode-2"
+  },
+  {
+    "id": "C12A-LT-DET-271",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Inverse of a matrix using cofactors",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "In a cyber-safety workshop, students hide two-letter words by multiplying the column of alphabet positions by K = \\(\\begin{bmatrix} 3 & 1 \\\\ 8 & 3 \\end{bmatrix}\\). A group's hidden word is \\(\\begin{bmatrix} 44 \\\\ 119 \\end{bmatrix}\\). Decoding with K⁻¹, the word is",
+    "options": [
+      "EM",
+      "OF",
+      "OR",
+      "ME"
+    ],
+    "answer": "ME",
+    "solutionSteps": [
+      "[1 mark] |E| = 1, so E⁻¹ = adj E = \\(\\begin{bmatrix} 3 & -1 \\\\ -8 & 3 \\end{bmatrix}\\); X = E⁻¹ times the column = \\(\\begin{bmatrix} 13 \\\\ 5 \\end{bmatrix}\\), i.e. M = 13, E = 5: ME. Correct option: (D)."
+    ],
+    "finalAnswer": "(D) ME",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-33B",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-33B",
+    "variantFamily": "DET-CBQ-M-decode-2"
+  },
+  {
+    "id": "C12A-LT-DET-272",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Inverse of a matrix using cofactors",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A cricket captain's signals are two-letter words sent as EX, where X holds the alphabet positions (A = 1, …, Z = 26) and E = \\(\\begin{bmatrix} 3 & 4 \\\\ 5 & 7 \\end{bmatrix}\\). The coach receives \\(\\begin{bmatrix} 103 \\\\ 178 \\end{bmatrix}\\). The signal is",
+    "options": [
+      "DO",
+      "SI",
+      "IS",
+      "OF"
+    ],
+    "answer": "IS",
+    "solutionSteps": [
+      "[1 mark] |E| = 1, so E⁻¹ = adj E = \\(\\begin{bmatrix} 7 & -4 \\\\ -5 & 3 \\end{bmatrix}\\); X = E⁻¹ times the column = \\(\\begin{bmatrix} 9 \\\\ 19 \\end{bmatrix}\\), i.e. I = 9, S = 19: IS. Correct option: (C)."
+    ],
+    "finalAnswer": "(C) IS",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-33B",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-33B",
+    "variantFamily": "DET-CBQ-M-decode-2"
+  },
+  {
+    "id": "C12A-LT-DET-273",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Inverse of a matrix using cofactors",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A shop's two-letter discount code is printed as the column \\(\\begin{bmatrix} 141 \\\\ 91 \\end{bmatrix}\\), obtained by multiplying the letter column (A = 1, …, Z = 26) by \\(\\begin{bmatrix} 11 & 3 \\\\ 7 & 2 \\end{bmatrix}\\). Using the inverse matrix, the discount code is",
+    "options": [
+      "OF",
+      "IN",
+      "OR",
+      "NI"
+    ],
+    "answer": "IN",
+    "solutionSteps": [
+      "[1 mark] |E| = 1, so E⁻¹ = adj E = \\(\\begin{bmatrix} 2 & -3 \\\\ -7 & 11 \\end{bmatrix}\\); X = E⁻¹ times the column = \\(\\begin{bmatrix} 9 \\\\ 14 \\end{bmatrix}\\), i.e. I = 9, N = 14: IN. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) IN",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-33B",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-33B",
+    "variantFamily": "DET-CBQ-M-decode-2"
+  },
+  {
+    "id": "C12A-LT-DET-274",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Inverse of a matrix using cofactors",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A puzzle magazine encodes a two-letter answer as MX with M = \\(\\begin{bmatrix} 9 & 2 \\\\ 4 & 1 \\end{bmatrix}\\) and X the column of alphabet positions. This week's printed column is \\(\\begin{bmatrix} 221 \\\\ 100 \\end{bmatrix}\\). The answer is",
+    "options": [
+      "PU",
+      "UP",
+      "IN",
+      "DO"
+    ],
+    "answer": "UP",
+    "solutionSteps": [
+      "[1 mark] |E| = 1, so E⁻¹ = adj E = \\(\\begin{bmatrix} 1 & -2 \\\\ -4 & 9 \\end{bmatrix}\\); X = E⁻¹ times the column = \\(\\begin{bmatrix} 21 \\\\ 16 \\end{bmatrix}\\), i.e. U = 21, P = 16: UP. Correct option: (B)."
+    ],
+    "finalAnswer": "(B) UP",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-33B",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-33B",
+    "variantFamily": "DET-CBQ-M-decode-2"
+  },
+  {
+    "id": "C12A-LT-DET-275",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Inverse of a matrix using cofactors",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A family writes its Wi-Fi hint as \\(\\begin{bmatrix} 104 \\\\ 83 \\end{bmatrix}\\), which is \\(\\begin{bmatrix} 9 & 5 \\\\ 7 & 4 \\end{bmatrix}\\) times the column of alphabet positions (A = 1, …, Z = 26) of a two-letter word. Decoding with the inverse, the word is",
+    "options": [
+      "AS",
+      "BY",
+      "SA",
+      "IS"
+    ],
+    "answer": "AS",
+    "solutionSteps": [
+      "[1 mark] |E| = 1, so E⁻¹ = adj E = \\(\\begin{bmatrix} 4 & -5 \\\\ -7 & 9 \\end{bmatrix}\\); X = E⁻¹ times the column = \\(\\begin{bmatrix} 1 \\\\ 19 \\end{bmatrix}\\), i.e. A = 1, S = 19: AS. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) AS",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-33B",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-33B",
+    "variantFamily": "DET-CBQ-M-decode-2"
+  },
+  {
+    "id": "C12A-LT-DET-276",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Inverse of a matrix using cofactors",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A hostel's room-lock passwords are four letters. They are stored as C = EX, X holding the letters (A = 1, …, Z = 26) column by column, with E = \\(\\begin{bmatrix} 8 & 9 \\\\ 7 & 8 \\end{bmatrix}\\). One stored matrix is C = \\(\\begin{bmatrix} 157 & 332 \\\\ 138 & 293 \\end{bmatrix}\\). Find E⁻¹ and recover the password.",
+    "answer": "inverse \\(\\begin{bmatrix} 8 & -9 \\\\ -7 & 8 \\end{bmatrix}\\); NEST",
+    "solutionSteps": [
+      "[1 mark] The determinant is 1, so the inverse is the adjoint: \\(\\begin{bmatrix} 8 & -9 \\\\ -7 & 8 \\end{bmatrix}\\).",
+      "[1 mark] Inverse × code = \\(\\begin{bmatrix} 14 & 19 \\\\ 5 & 20 \\end{bmatrix}\\), i.e. N = 14, E = 5, S = 19, T = 20: the word is NEST."
+    ],
+    "finalAnswer": "inverse \\(\\begin{bmatrix} 8 & -9 \\\\ -7 & 8 \\end{bmatrix}\\); NEST",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-33B",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-33B",
+    "variantFamily": "DET-CBQ-B-decode-2"
+  },
+  {
+    "id": "C12A-LT-DET-277",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Inverse of a matrix using cofactors",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A drama club hides the title word of its next play: the letters (A = 1, …, Z = 26) are put column by column into X and the club posts KX, K = \\(\\begin{bmatrix} 11 & 1 \\\\ 10 & 1 \\end{bmatrix}\\). The posted matrix is \\(\\begin{bmatrix} 177 & 228 \\\\ 161 & 208 \\end{bmatrix}\\). Find K⁻¹ and the title word.",
+    "answer": "inverse \\(\\begin{bmatrix} 1 & -1 \\\\ -10 & 11 \\end{bmatrix}\\); PATH",
+    "solutionSteps": [
+      "[1 mark] The determinant is 1, so the inverse is the adjoint: \\(\\begin{bmatrix} 1 & -1 \\\\ -10 & 11 \\end{bmatrix}\\).",
+      "[1 mark] Inverse × code = \\(\\begin{bmatrix} 16 & 20 \\\\ 1 & 8 \\end{bmatrix}\\), i.e. P = 16, A = 1, T = 20, H = 8: the word is PATH."
+    ],
+    "finalAnswer": "inverse \\(\\begin{bmatrix} 1 & -1 \\\\ -10 & 11 \\end{bmatrix}\\); PATH",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-33B",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-33B",
+    "variantFamily": "DET-CBQ-B-decode-2"
+  },
+  {
+    "id": "C12A-LT-DET-278",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Inverse of a matrix using cofactors",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A logistics firm stamps four-letter route codes as PX, where X holds the alphabet positions column by column and P = \\(\\begin{bmatrix} 9 & 10 \\\\ 8 & 9 \\end{bmatrix}\\). A parcel shows \\(\\begin{bmatrix} 221 & 85 \\\\ 197 & 76 \\end{bmatrix}\\). Use P⁻¹ to read the route code.",
+    "answer": "inverse \\(\\begin{bmatrix} 9 & -10 \\\\ -8 & 9 \\end{bmatrix}\\); SEED",
+    "solutionSteps": [
+      "[1 mark] The determinant is 1, so the inverse is the adjoint: \\(\\begin{bmatrix} 9 & -10 \\\\ -8 & 9 \\end{bmatrix}\\).",
+      "[1 mark] Inverse × code = \\(\\begin{bmatrix} 19 & 5 \\\\ 5 & 4 \\end{bmatrix}\\), i.e. S = 19, E = 5, E = 5, D = 4: the word is SEED."
+    ],
+    "finalAnswer": "inverse \\(\\begin{bmatrix} 9 & -10 \\\\ -8 & 9 \\end{bmatrix}\\); SEED",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-33B",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-33B",
+    "variantFamily": "DET-CBQ-B-decode-2"
+  },
+  {
+    "id": "C12A-LT-DET-279",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Inverse of a matrix using cofactors",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "In a maths-week game, each team gets a four-letter clue coded as EX with E = \\(\\begin{bmatrix} 12 & 5 \\\\ 7 & 3 \\end{bmatrix}\\) (letters A = 1, …, Z = 26 written column by column in X). Team Red's code is \\(\\begin{bmatrix} 285 & 73 \\\\ 167 & 43 \\end{bmatrix}\\). Find E⁻¹ and decode the clue.",
+    "answer": "inverse \\(\\begin{bmatrix} 3 & -5 \\\\ -7 & 12 \\end{bmatrix}\\); TIDE",
+    "solutionSteps": [
+      "[1 mark] The determinant is 1, so the inverse is the adjoint: \\(\\begin{bmatrix} 3 & -5 \\\\ -7 & 12 \\end{bmatrix}\\).",
+      "[1 mark] Inverse × code = \\(\\begin{bmatrix} 20 & 4 \\\\ 9 & 5 \\end{bmatrix}\\), i.e. T = 20, I = 9, D = 4, E = 5: the word is TIDE."
+    ],
+    "finalAnswer": "inverse \\(\\begin{bmatrix} 3 & -5 \\\\ -7 & 12 \\end{bmatrix}\\); TIDE",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-33B",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-33B",
+    "variantFamily": "DET-CBQ-B-decode-2"
+  },
+  {
+    "id": "C12A-LT-DET-280",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Solving systems of equations by Cramer's rule and the inverse method",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Gautam prices one fixed basket of tennis balls, skipping ropes and yoga mats at three branches of a sports shop. The prices (in ₹ each) are P = \\(\\begin{bmatrix} 30 & 250 & 1100 \\\\ 60 & 250 & 1100 \\\\ 50 & 260 & 1200 \\end{bmatrix}\\) (rows: branches 1, 2, 3; columns: tennis balls, skipping ropes, yoga mats), and the basket costs ₹2,910, ₹3,120 and ₹3,270 at branches 1, 2 and 3. Using the matrix method, find how many of each item the basket holds.",
+    "answer": "7 tennis balls, 2 skipping ropes, 2 yoga mats",
+    "solutionSteps": [
+      "[1 mark] PX = B with P = \\(\\begin{bmatrix} 30 & 250 & 1100 \\\\ 60 & 250 & 1100 \\\\ 50 & 260 & 1200 \\end{bmatrix}\\), X = \\(\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix}\\), B = \\(\\begin{bmatrix} 2910 \\\\ 3120 \\\\ 3270 \\end{bmatrix}\\); |P| = −420000 ≠ 0, so the system has a unique solution.",
+      "[1 mark] Cofactors: A₁₁ = 14000, A₁₂ = −17000, A₁₃ = 3100, A₂₁ = −14000, A₂₂ = −19000, A₂₃ = 4700, A₃₁ = 0, A₃₂ = 33000, A₃₃ = −7500.",
+      "[1 mark] adj P = \\(\\begin{bmatrix} 14000 & -14000 & 0 \\\\ -17000 & -19000 & 33000 \\\\ 3100 & 4700 & -7500 \\end{bmatrix}\\), so P⁻¹ = −(1/420000) adj P.",
+      "[1 mark] X = P⁻¹B = −(1/420000) \\(\\begin{bmatrix} -2940000 \\\\ -840000 \\\\ -840000 \\end{bmatrix}\\).",
+      "[1 mark] x = 7, y = 2, z = 2: the basket holds 7 tennis balls, 2 skipping ropes and 2 yoga mats."
+    ],
+    "finalAnswer": "7 tennis balls, 2 skipping ropes, 2 yoga mats",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2025-26-32A",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2025-26-32A",
+    "variantFamily": "DET-CBQ-D-basket-3"
+  },
+  {
+    "id": "C12A-LT-DET-281",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Solving systems of equations by Cramer's rule and the inverse method",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Arjun prices one fixed basket of popcorn tubs, cold coffees and hot dogs at three branches of a cinema canteen. The prices (in ₹ each) are P = \\(\\begin{bmatrix} 300 & 200 & 180 \\\\ 300 & 220 & 160 \\\\ 250 & 220 & 180 \\end{bmatrix}\\) (rows: branches 1, 2, 3; columns: popcorn tubs, cold coffees, hot dogs), and the basket costs ₹4,220, ₹4,220 and ₹3,850 at branches 1, 2 and 3. Using the matrix method, find how many of each item the basket holds.",
+    "answer": "9 popcorn tubs, 4 cold coffees, 4 hot dogs",
+    "solutionSteps": [
+      "[1 mark] PX = B with P = \\(\\begin{bmatrix} 300 & 200 & 180 \\\\ 300 & 220 & 160 \\\\ 250 & 220 & 180 \\end{bmatrix}\\), X = \\(\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix}\\), B = \\(\\begin{bmatrix} 4220 \\\\ 4220 \\\\ 3850 \\end{bmatrix}\\); |P| = 500000 ≠ 0, so the system has a unique solution.",
+      "[1 mark] Cofactors: A₁₁ = 4400, A₁₂ = −14000, A₁₃ = 11000, A₂₁ = 3600, A₂₂ = 9000, A₂₃ = −16000, A₃₁ = −7600, A₃₂ = 6000, A₃₃ = 6000.",
+      "[1 mark] adj P = \\(\\begin{bmatrix} 4400 & 3600 & -7600 \\\\ -14000 & 9000 & 6000 \\\\ 11000 & -16000 & 6000 \\end{bmatrix}\\), so P⁻¹ = (1/500000) adj P.",
+      "[1 mark] X = P⁻¹B = (1/500000) \\(\\begin{bmatrix} 4500000 \\\\ 2000000 \\\\ 2000000 \\end{bmatrix}\\).",
+      "[1 mark] x = 9, y = 4, z = 4: the basket holds 9 popcorn tubs, 4 cold coffees and 4 hot dogs."
+    ],
+    "finalAnswer": "9 popcorn tubs, 4 cold coffees, 4 hot dogs",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2025-26-32A",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2025-26-32A",
+    "variantFamily": "DET-CBQ-D-basket-3"
+  },
+  {
+    "id": "C12A-LT-DET-282",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Solving systems of equations by Cramer's rule and the inverse method",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Farhan prices one fixed basket of rose bunches, lily bunches and orchid pots at three branches of a florist. The prices (in ₹ each) are P = \\(\\begin{bmatrix} 130 & 190 & 550 \\\\ 140 & 210 & 550 \\\\ 110 & 180 & 500 \\end{bmatrix}\\) (rows: branches 1, 2, 3; columns: rose bunches, lily bunches, orchid pots), and the basket costs ₹3,370, ₹3,540 and ₹3,090 at branches 1, 2 and 3. Using the matrix method, find how many of each item the basket holds.",
+    "answer": "3 rose bunches, 7 lily bunches, 3 orchid pots",
+    "solutionSteps": [
+      "[1 mark] PX = B with P = \\(\\begin{bmatrix} 130 & 190 & 550 \\\\ 140 & 210 & 550 \\\\ 110 & 180 & 500 \\end{bmatrix}\\), X = \\(\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix}\\), B = \\(\\begin{bmatrix} 3370 \\\\ 3540 \\\\ 3090 \\end{bmatrix}\\); |P| = 130000 ≠ 0, so the system has a unique solution.",
+      "[1 mark] Cofactors: A₁₁ = 6000, A₁₂ = −9500, A₁₃ = 2100, A₂₁ = 4000, A₂₂ = 4500, A₂₃ = −2500, A₃₁ = −11000, A₃₂ = 5500, A₃₃ = 700.",
+      "[1 mark] adj P = \\(\\begin{bmatrix} 6000 & 4000 & -11000 \\\\ -9500 & 4500 & 5500 \\\\ 2100 & -2500 & 700 \\end{bmatrix}\\), so P⁻¹ = (1/130000) adj P.",
+      "[1 mark] X = P⁻¹B = (1/130000) \\(\\begin{bmatrix} 390000 \\\\ 910000 \\\\ 390000 \\end{bmatrix}\\).",
+      "[1 mark] x = 3, y = 7, z = 3: the basket holds 3 rose bunches, 7 lily bunches and 3 orchid pots."
+    ],
+    "finalAnswer": "3 rose bunches, 7 lily bunches, 3 orchid pots",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2025-26-32A",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2025-26-32A",
+    "variantFamily": "DET-CBQ-D-basket-3"
+  },
+  {
+    "id": "C12A-LT-DET-283",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Solving systems of equations by Cramer's rule and the inverse method",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Gautam prices one fixed basket of loaves of bread, cupcakes and pizza base packs at three branches of a bakery. The prices (in ₹ each) are P = \\(\\begin{bmatrix} 55 & 90 & 80 \\\\ 55 & 95 & 90 \\\\ 50 & 80 & 50 \\end{bmatrix}\\) (rows: branches 1, 2, 3; columns: loaves of bread, cupcakes, pizza base packs), and the basket costs ₹1,225, ₹1,300 and ₹1,010 at branches 1, 2 and 3. Using the matrix method, find how many of each item the basket holds.",
+    "answer": "5 loaves of bread, 7 cupcakes, 4 pizza base packs",
+    "solutionSteps": [
+      "[1 mark] PX = B with P = \\(\\begin{bmatrix} 55 & 90 & 80 \\\\ 55 & 95 & 90 \\\\ 50 & 80 & 50 \\end{bmatrix}\\), X = \\(\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix}\\), B = \\(\\begin{bmatrix} 1225 \\\\ 1300 \\\\ 1010 \\end{bmatrix}\\); |P| = −5250 ≠ 0, so the system has a unique solution.",
+      "[1 mark] Cofactors: A₁₁ = −2450, A₁₂ = 1750, A₁₃ = −350, A₂₁ = 1900, A₂₂ = −1250, A₂₃ = 100, A₃₁ = 500, A₃₂ = −550, A₃₃ = 275.",
+      "[1 mark] adj P = \\(\\begin{bmatrix} -2450 & 1900 & 500 \\\\ 1750 & -1250 & -550 \\\\ -350 & 100 & 275 \\end{bmatrix}\\), so P⁻¹ = −(1/5250) adj P.",
+      "[1 mark] X = P⁻¹B = −(1/5250) \\(\\begin{bmatrix} -26250 \\\\ -36750 \\\\ -21000 \\end{bmatrix}\\).",
+      "[1 mark] x = 5, y = 7, z = 4: the basket holds 5 loaves of bread, 7 cupcakes and 4 pizza base packs."
+    ],
+    "finalAnswer": "5 loaves of bread, 7 cupcakes, 4 pizza base packs",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2025-26-32A",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2025-26-32A",
+    "variantFamily": "DET-CBQ-D-basket-3"
+  },
+  {
+    "id": "C12A-LT-DET-284",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Inverse of a matrix using cofactors",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A bank sends a three-letter branch code as EX, where X is the column of alphabet positions (A = 1, …, Z = 26) and E = \\(\\begin{bmatrix} 1 & 0 & 2 \\\\ -1 & 1 & -4 \\\\ 2 & -2 & 9 \\end{bmatrix}\\). The received column is \\(\\begin{bmatrix} 47 \\\\ -54 \\\\ 122 \\end{bmatrix}\\). Find E⁻¹ using cofactors and decode the word.",
+    "answer": "E⁻¹ = \\(\\begin{bmatrix} 1 & -4 & -2 \\\\ 1 & 5 & 2 \\\\ 0 & 2 & 1 \\end{bmatrix}\\); SUN",
+    "solutionSteps": [
+      "[1 mark] |E| = 1 ≠ 0, so E⁻¹ exists.",
+      "[1 mark] Cofactors: A₁₁ = 1, A₁₂ = 1, A₁₃ = 0, A₂₁ = −4, A₂₂ = 5, A₂₃ = 2, A₃₁ = −2, A₃₂ = 2, A₃₃ = 1.",
+      "[1 mark] E⁻¹ = adj E = \\(\\begin{bmatrix} 1 & -4 & -2 \\\\ 1 & 5 & 2 \\\\ 0 & 2 & 1 \\end{bmatrix}\\).",
+      "[1 mark] X = E⁻¹C = \\(\\begin{bmatrix} 19 \\\\ 21 \\\\ 14 \\end{bmatrix}\\).",
+      "[1 mark] S = 19, U = 21, N = 14: the word is SUN."
+    ],
+    "finalAnswer": "E⁻¹ = \\(\\begin{bmatrix} 1 & -4 & -2 \\\\ 1 & 5 & 2 \\\\ 0 & 2 & 1 \\end{bmatrix}\\); SUN",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-33B",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-33B",
+    "variantFamily": "DET-CBQ-D-decode-3"
+  },
+  {
+    "id": "C12A-LT-DET-285",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Inverse of a matrix using cofactors",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A museum's audio-guide hides each three-letter room tag as EX, where X is the column of alphabet positions (A = 1, …, Z = 26) and E = \\(\\begin{bmatrix} 1 & -2 & 2 \\\\ 2 & -3 & 3 \\\\ 1 & -2 & 3 \\end{bmatrix}\\). The received column is \\(\\begin{bmatrix} 43 \\\\ 71 \\\\ 59 \\end{bmatrix}\\). Find E⁻¹ using cofactors and decode the word.",
+    "answer": "E⁻¹ = \\(\\begin{bmatrix} -3 & 2 & 0 \\\\ -3 & 1 & 1 \\\\ -1 & 0 & 1 \\end{bmatrix}\\); MAP",
+    "solutionSteps": [
+      "[1 mark] |E| = 1 ≠ 0, so E⁻¹ exists.",
+      "[1 mark] Cofactors: A₁₁ = −3, A₁₂ = −3, A₁₃ = −1, A₂₁ = 2, A₂₂ = 1, A₂₃ = 0, A₃₁ = 0, A₃₂ = 1, A₃₃ = 1.",
+      "[1 mark] E⁻¹ = adj E = \\(\\begin{bmatrix} -3 & 2 & 0 \\\\ -3 & 1 & 1 \\\\ -1 & 0 & 1 \\end{bmatrix}\\).",
+      "[1 mark] X = E⁻¹C = \\(\\begin{bmatrix} 13 \\\\ 1 \\\\ 16 \\end{bmatrix}\\).",
+      "[1 mark] M = 13, A = 1, P = 16: the word is MAP."
+    ],
+    "finalAnswer": "E⁻¹ = \\(\\begin{bmatrix} -3 & 2 & 0 \\\\ -3 & 1 & 1 \\\\ -1 & 0 & 1 \\end{bmatrix}\\); MAP",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-33B",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-33B",
+    "variantFamily": "DET-CBQ-D-decode-3"
+  },
+  {
+    "id": "C12A-LT-DET-286",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Inverse of a matrix using cofactors",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A coaching institute shares a three-letter batch code as EX, where X is the column of alphabet positions (A = 1, …, Z = 26) and E = \\(\\begin{bmatrix} 1 & -1 & 0 \\\\ -2 & 3 & 1 \\\\ 2 & -2 & 1 \\end{bmatrix}\\). The received column is \\(\\begin{bmatrix} 6 \\\\ 18 \\\\ 37 \\end{bmatrix}\\). Find E⁻¹ using cofactors and decode the word.",
+    "answer": "E⁻¹ = \\(\\begin{bmatrix} 5 & 1 & -1 \\\\ 4 & 1 & -1 \\\\ -2 & 0 & 1 \\end{bmatrix}\\); KEY",
+    "solutionSteps": [
+      "[1 mark] |E| = 1 ≠ 0, so E⁻¹ exists.",
+      "[1 mark] Cofactors: A₁₁ = 5, A₁₂ = 4, A₁₃ = −2, A₂₁ = 1, A₂₂ = 1, A₂₃ = 0, A₃₁ = −1, A₃₂ = −1, A₃₃ = 1.",
+      "[1 mark] E⁻¹ = adj E = \\(\\begin{bmatrix} 5 & 1 & -1 \\\\ 4 & 1 & -1 \\\\ -2 & 0 & 1 \\end{bmatrix}\\).",
+      "[1 mark] X = E⁻¹C = \\(\\begin{bmatrix} 11 \\\\ 5 \\\\ 25 \\end{bmatrix}\\).",
+      "[1 mark] K = 11, E = 5, Y = 25: the word is KEY."
+    ],
+    "finalAnswer": "E⁻¹ = \\(\\begin{bmatrix} 5 & 1 & -1 \\\\ 4 & 1 & -1 \\\\ -2 & 0 & 1 \\end{bmatrix}\\); KEY",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2026-27-33B",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2026-27-33B",
+    "variantFamily": "DET-CBQ-D-decode-3"
+  },
+  {
+    "id": "C12A-LT-DET-287",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Solving systems of equations by Cramer's rule and the inverse method",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A fair-price shop in Rajkot serves two kinds of ration cards. The monthly allocation (in kg per card) is A = \\(\\begin{bmatrix} 5 & 9 \\\\ 2 & 5 \\end{bmatrix}\\) (rows: millet, edible oil; columns: card types I, II). This month it issued 1,502 kg of millet and 773 kg of edible oil. Using the matrix method, find the number of cards of each type.",
+    "answer": "79 type I and 123 type II cards",
+    "solutionSteps": [
+      "[1 mark] AX = B with X = \\(\\begin{bmatrix} x \\\\ y \\end{bmatrix}\\) (cards of types I, II) and B = \\(\\begin{bmatrix} 1502 \\\\ 773 \\end{bmatrix}\\); |A| = 7 ≠ 0.",
+      "[1 mark] adj A = \\(\\begin{bmatrix} 5 & -9 \\\\ -2 & 5 \\end{bmatrix}\\), so X = (1/7) \\(\\begin{bmatrix} 553 \\\\ 861 \\end{bmatrix}\\).",
+      "[1 mark] x = 79, y = 123: 79 type I cards and 123 type II cards."
+    ],
+    "finalAnswer": "79 type I and 123 type II cards",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-27B",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-27B",
+    "variantFamily": "DET-CBQ-C-ration-2"
+  },
+  {
+    "id": "C12A-LT-DET-288",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Solving systems of equations by Cramer's rule and the inverse method",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A fair-price shop in Rajkot serves two kinds of ration cards. The monthly allocation (in kg per card) is A = \\(\\begin{bmatrix} 6 & 8 \\\\ 2 & 2 \\end{bmatrix}\\) (rows: rice, sugar; columns: card types I, II). This month it issued 440 kg of rice and 126 kg of sugar. Using the matrix method, find the number of cards of each type.",
+    "answer": "32 type I and 31 type II cards",
+    "solutionSteps": [
+      "[1 mark] AX = B with X = \\(\\begin{bmatrix} x \\\\ y \\end{bmatrix}\\) (cards of types I, II) and B = \\(\\begin{bmatrix} 440 \\\\ 126 \\end{bmatrix}\\); |A| = −4 ≠ 0.",
+      "[1 mark] adj A = \\(\\begin{bmatrix} 2 & -8 \\\\ -2 & 6 \\end{bmatrix}\\), so X = −(1/4) \\(\\begin{bmatrix} -128 \\\\ -124 \\end{bmatrix}\\).",
+      "[1 mark] x = 32, y = 31: 32 type I cards and 31 type II cards."
+    ],
+    "finalAnswer": "32 type I and 31 type II cards",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-27B",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-27B",
+    "variantFamily": "DET-CBQ-C-ration-2"
+  },
+  {
+    "id": "C12A-LT-DET-289",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-determinants",
+    "subtopic": "Solving systems of equations by Cramer's rule and the inverse method",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A fair-price shop in Udaipur serves two kinds of ration cards. The monthly allocation (in kg per card) is A = \\(\\begin{bmatrix} 4 & 9 \\\\ 4 & 5 \\end{bmatrix}\\) (rows: wheat, pulses; columns: card types I, II). This month it issued 662 kg of wheat and 510 kg of pulses. Using the matrix method, find the number of cards of each type.",
+    "answer": "80 type I and 38 type II cards",
+    "solutionSteps": [
+      "[1 mark] AX = B with X = \\(\\begin{bmatrix} x \\\\ y \\end{bmatrix}\\) (cards of types I, II) and B = \\(\\begin{bmatrix} 662 \\\\ 510 \\end{bmatrix}\\); |A| = −16 ≠ 0.",
+      "[1 mark] adj A = \\(\\begin{bmatrix} 5 & -9 \\\\ -4 & 4 \\end{bmatrix}\\), so X = −(1/16) \\(\\begin{bmatrix} -1280 \\\\ -608 \\end{bmatrix}\\).",
+      "[1 mark] x = 80, y = 38: 80 type I cards and 38 type II cards."
+    ],
+    "finalAnswer": "80 type I and 38 type II cards",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-27B",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-27B",
+    "variantFamily": "DET-CBQ-C-ration-2"
   }
 ];

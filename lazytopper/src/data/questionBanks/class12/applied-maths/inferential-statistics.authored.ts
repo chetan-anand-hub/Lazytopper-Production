@@ -4010,25 +4010,26 @@ export const C12A_INFERENTIAL_STATISTICS_AUTHORED: C12AAuthoredRow[] = [
     "classLevel": "12",
     "subject": "Maths",
     "topicKey": "c12-amath-inferential-statistics",
-    "subtopic": "Central limit theorem and confidence intervals (conceptual)",
+    "subtopic": "Hypothesis testing and the one-sample t-test",
     "section": "B",
     "marks": 2,
     "format": "VSA",
     "difficulty": "Medium",
-    "bloomSkill": "Understanding",
-    "questionText": "A survey of 400 households reports a 99% confidence interval of (₹18,200, ₹21,800) for the mean monthly grocery spending of households in a town. Interpret this interval, and say whether a 95% interval from the same sample would be wider or narrower.",
-    "answer": "We are 99% confident that the town's mean monthly grocery spending lies between ₹18,200 and ₹21,800; a 95% interval would be narrower",
+    "bloomSkill": "Evaluating",
+    "questionText": "A school canteen claims that students wait 6 minutes on average to be served. The student council times 9 randomly chosen students and finds a mean waiting time of 7.2 minutes, with standard deviation s = 1.5 minutes. Should the council accept the canteen's claim at the 5% level? [Use: the table value of t for 8 d.f. at the 5% level of significance (two-tailed) is 2.306. Here s is the sample standard deviation calculated with divisor n − 1.]",
+    "answer": "t = 2.4; reject H₀: the claim of a 6-minute mean wait is not supported",
     "solutionSteps": [
-      "[1 mark] The method used captures the true mean in 99% of samples, so we are 99% confident that the town's mean monthly grocery spending lies between ₹18,200 and ₹21,800.",
-      "[1 mark] A lower confidence level needs a smaller margin of error, so the 95% interval from the same sample would be narrower."
+      "[0.5 mark] H₀ : μ = 6, H₁ : μ ≠ 6 (two-tailed).",
+      "[1 mark] t = (7.2 − 6)/(1.5/√9) = 1.2/0.5 = 2.4.",
+      "[0.5 mark] |t| = 2.4 > 2.306 (8 d.f.), so H₀ is rejected: the canteen's claim is not supported; the mean wait differs significantly from 6 minutes."
     ],
-    "finalAnswer": "We are 99% confident that the town's mean monthly grocery spending lies between ₹18,200 and ₹21,800; a 95% interval would be narrower",
-    "isCompetencyBased": false,
+    "finalAnswer": "t = 2.4; reject H₀: the claim of a 6-minute mean wait is not supported",
+    "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
-    "shapedFrom": "C12A-PYQ-2025-COMPTT-465-S-23",
-    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2025-COMPTT-465-S-23",
-    "variantFamily": "INF-B-ci-interpret"
+    "shapedFrom": "C12A-SQP-2023-24-25",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2023-24-25",
+    "variantFamily": "INF-B-t-test-claim"
   },
   {
     "id": "C12A-LT-INF-139",

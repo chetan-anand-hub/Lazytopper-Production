@@ -3183,7 +3183,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The size N of a video's daily views satisfies \\(\\frac{dN}{dt}\\) = 0.04N (t in years). The time for it to become 2 times its present size is [Use log 2 = 0.6931]",
+    "questionText": "A video's daily views grow continuously at 4% of their current total per year. How long will it take to become 2 times its present size? [Use log 2 = 0.6931]",
     "options": [
       "about 34.7 years",
       "about 50.0 years",
@@ -3192,7 +3192,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "about 17.3 years",
     "solutionSteps": [
-      "[1 mark] N = \\(N_{0}e^{0.04t}\\); N = 2N₀ gives 0.04t = log 2, so t = 0.6931/0.04 ≈ 17.3 years. Correct option: (C)."
+      "[1 mark] The model is \\(\\frac{dN}{dt}\\) = 0.04N, so N = \\(N_{0}e^{0.04t}\\); N = 2N₀ gives 0.04t = log 2, so t = 0.6931/0.04 ≈ 17.3 years. Correct option: (C)."
     ],
     "finalAnswer": "(C) about 17.3 years",
     "isCompetencyBased": true,
@@ -3213,7 +3213,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The size N of the bacteria in a sample satisfies \\(\\frac{dN}{dt}\\) = 0.04N (t in days). The time for it to become 3 times its present size is [Use log 3 = 1.0986]",
+    "questionText": "The bacteria in a sample grow continuously at 4% of their current total per day. How long will it take to become 3 times its present size? [Use log 3 = 1.0986]",
     "options": [
       "about 27.5 days",
       "about 75.0 days",
@@ -3222,7 +3222,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "about 27.5 days",
     "solutionSteps": [
-      "[1 mark] N = \\(N_{0}e^{0.04t}\\); N = 3N₀ gives 0.04t = log 3, so t = 1.0986/0.04 ≈ 27.5 days. Correct option: (A)."
+      "[1 mark] The model is \\(\\frac{dN}{dt}\\) = 0.04N, so N = \\(N_{0}e^{0.04t}\\); N = 3N₀ gives 0.04t = log 3, so t = 1.0986/0.04 ≈ 27.5 days. Correct option: (A)."
     ],
     "finalAnswer": "(A) about 27.5 days",
     "isCompetencyBased": true,
@@ -3243,7 +3243,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The size N of a start-up's user base satisfies \\(\\frac{dN}{dt}\\) = 0.05N (t in days). The time for it to become 4 times its present size is [Use log 4 = 1.3863]",
+    "questionText": "A start-up's user base grows continuously at 5% of its current size per day. How long will it take to become 4 times its present size? [Use log 4 = 1.3863]",
     "options": [
       "about 0.07 days",
       "about 55.5 days",
@@ -3252,7 +3252,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "about 27.7 days",
     "solutionSteps": [
-      "[1 mark] N = \\(N_{0}e^{0.05t}\\); N = 4N₀ gives 0.05t = log 4, so t = 1.3863/0.05 ≈ 27.7 days. Correct option: (D)."
+      "[1 mark] The model is \\(\\frac{dN}{dt}\\) = 0.05N, so N = \\(N_{0}e^{0.05t}\\); N = 4N₀ gives 0.05t = log 4, so t = 1.3863/0.05 ≈ 27.7 days. Correct option: (D)."
     ],
     "finalAnswer": "(D) about 27.7 days",
     "isCompetencyBased": true,
@@ -3273,7 +3273,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The amount N of a radioactive tracer satisfies \\(\\frac{dN}{dt}\\) = −0.12N (t in days). The time for it to fall to 1/2 of its present amount is [Use log 2 = 0.6931]",
+    "questionText": "A radioactive tracer decays continuously at 12% of the amount present per day. How long will it take to fall to 1/2 of its present amount? [Use log 2 = 0.6931]",
     "options": [
       "about 0.08 days",
       "about 16.7 days",
@@ -3282,7 +3282,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "about 5.8 days",
     "solutionSteps": [
-      "[1 mark] N = \\(N_{0}e^{-0.12t}\\); N = N₀/2 gives 0.12t = log 2, so t = 0.6931/0.12 ≈ 5.8 days. Correct option: (C)."
+      "[1 mark] The model is \\(\\frac{dN}{dt}\\) = −0.12N, so N = \\(N_{0}e^{-0.12t}\\); N = N₀/2 gives 0.12t = log 2, so t = 0.6931/0.12 ≈ 5.8 days. Correct option: (C)."
     ],
     "finalAnswer": "(C) about 5.8 days",
     "isCompetencyBased": true,
@@ -3303,7 +3303,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The amount N of an antibiotic in the blood satisfies \\(\\frac{dN}{dt}\\) = −0.2N (t in years). The time for it to fall to 1/4 of its present amount is [Use log 4 = 1.3863]",
+    "questionText": "An antibiotic in the blood decays continuously at 20% of the amount present per year. How long will it take to fall to 1/4 of its present amount? [Use log 4 = 1.3863]",
     "options": [
       "about 13.9 years",
       "about 6.9 years",
@@ -3312,7 +3312,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "about 6.9 years",
     "solutionSteps": [
-      "[1 mark] N = \\(N_{0}e^{-0.2t}\\); N = N₀/4 gives 0.2t = log 4, so t = 1.3863/0.2 ≈ 6.9 years. Correct option: (B)."
+      "[1 mark] The model is \\(\\frac{dN}{dt}\\) = −0.2N, so N = \\(N_{0}e^{-0.2t}\\); N = N₀/4 gives 0.2t = log 4, so t = 1.3863/0.2 ≈ 6.9 years. Correct option: (B)."
     ],
     "finalAnswer": "(B) about 6.9 years",
     "isCompetencyBased": true,
@@ -3333,7 +3333,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The size N of a deposit under continuous compounding satisfies \\(\\frac{dN}{dt}\\) = 0.15N (t in years). The time for it to become 2 times its present size is [Use log 2 = 0.6931]",
+    "questionText": "A deposit under continuous compounding grows continuously at 15% of its current size per year. How long will it take to become 2 times its present size? [Use log 2 = 0.6931]",
     "options": [
       "about 9.2 years",
       "about 0.10 years",
@@ -3342,7 +3342,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "about 4.6 years",
     "solutionSteps": [
-      "[1 mark] N = \\(N_{0}e^{0.15t}\\); N = 2N₀ gives 0.15t = log 2, so t = 0.6931/0.15 ≈ 4.6 years. Correct option: (D)."
+      "[1 mark] The model is \\(\\frac{dN}{dt}\\) = 0.15N, so N = \\(N_{0}e^{0.15t}\\); N = 2N₀ gives 0.15t = log 2, so t = 0.6931/0.15 ≈ 4.6 years. Correct option: (D)."
     ],
     "finalAnswer": "(D) about 4.6 years",
     "isCompetencyBased": true,
@@ -3813,18 +3813,18 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A pension fund holds ₹3,57,500. It earns 8% p.a. compounded continuously and ₹27,000 a year is withdrawn continuously, so \\(\\frac{dA}{dt}\\) = 0.08A − 27000. Over time the fund will",
+    "questionText": "A pension fund earns 8% p.a. compounded continuously, and ₹27,000 a year is withdrawn from it continuously. The smallest balance the fund must hold now so that it never runs down is",
     "options": [
-      "run down and eventually run out",
-      "stay at exactly ₹3,57,500",
-      "keep growing",
-      "double every year"
+      "₹3,64,500",
+      "₹2,16,000",
+      "₹3,37,500",
+      "₹3,57,500"
     ],
-    "answer": "keep growing",
+    "answer": "₹3,37,500",
     "solutionSteps": [
-      "[1 mark] \\(\\frac{dA}{dt}\\) > 0 exactly when A > 27000/0.08 = ₹3,37,500. Here A = ₹3,57,500 is above this level, so the fund will keep growing. Correct option: (C)."
+      "[1 mark] \\(\\frac{dA}{dt}\\) = 0.08A − 27000 ≥ 0 needs A ≥ 27000/0.08 = ₹3,37,500. Correct option: (C)."
     ],
-    "finalAnswer": "(C) keep growing",
+    "finalAnswer": "(C) ₹3,37,500",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3843,18 +3843,18 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A state plans one new hospital for whichever of two towns will be larger in 10 years. Town X now has 17 thousand people and grows as \\(\\frac{dP}{dt}\\) = 0.07P; town Y has 18 thousand and grows as \\(\\frac{dP}{dt}\\) = 0.04P (t in years). [Use \\(e^{0.7}\\) = 2.0138, \\(e^{0.4}\\) = 1.4918] The correct conclusion is",
+    "questionText": "A state will build a new hospital in whichever of two towns becomes larger. Town X now has 17 thousand people and grows as \\(\\frac{dP}{dt}\\) = 0.07P; town Y has 18 thousand and grows as \\(\\frac{dP}{dt}\\) = 0.04P (t in years). Town X overtakes town Y after about [Use log (18/17) = 0.0572]",
     "options": [
-      "both towns grow by the same number of people",
-      "town X will be larger after 10 years",
-      "town Y will be larger after 10 years",
-      "both towns double in 10 years"
+      "5.7 years",
+      "1.9 years",
+      "it never overtakes Y",
+      "0.8 years"
     ],
-    "answer": "town X will be larger after 10 years",
+    "answer": "1.9 years",
     "solutionSteps": [
-      "[1 mark] After 10 years X ≈ 17 × 2.0138 ≈ 34.2 thousand and Y ≈ 18 × 1.4918 ≈ 26.9 thousand, so town X will be larger after 10 years. Correct option: (B)."
+      "[1 mark] \\(17e^{0.07t}\\) = \\(18e^{0.04t}\\) gives \\(e^{0.03t}\\) = 18/17, so 0.03t = 0.0572 and t ≈ 1.9 years. Correct option: (B)."
     ],
-    "finalAnswer": "(B) town X will be larger after 10 years",
+    "finalAnswer": "(B) 1.9 years",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4228,13 +4228,13 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A temple's maintenance fund earns 4% p.a. compounded continuously, and ₹30,000 a year is paid out continuously, so \\(\\frac{dA}{dt}\\) = 0.04A − 30000. It now holds ₹8,40,000. Find the balance at which the fund neither grows nor shrinks, and say whether this fund will grow or run down.",
-    "answer": "₹7,50,000; it will grow",
+    "questionText": "A temple's maintenance fund earns 4% p.a. compounded continuously and now holds ₹8,40,000. The trustees pay out ₹30,000 a year continuously, so \\(\\frac{dA}{dt}\\) = 0.04A − 30000. What yearly payout would keep the balance exactly steady at ₹8,40,000, and is the fund growing or shrinking at the present payout?",
+    "answer": "₹33,600 a year; at ₹30,000 the fund is growing",
     "solutionSteps": [
-      "[1 mark] \\(\\frac{dA}{dt}\\) = 0 when 0.04A = 30000, i.e. A = ₹7,50,000.",
-      "[1 mark] Since ₹8,40,000 is above ₹7,50,000, \\(\\frac{dA}{dt}\\) is positive, so the fund will grow."
+      "[1 mark] The balance is steady when \\(\\frac{dA}{dt}\\) = 0, i.e. payout W = 0.04 × 8,40,000 = ₹33,600 a year.",
+      "[1 mark] At W = 30,000, \\(\\frac{dA}{dt}\\) = 33,600 − 30,000 = 3,600 > 0, so the fund is growing."
     ],
-    "finalAnswer": "₹7,50,000; it will grow",
+    "finalAnswer": "₹33,600 a year; at ₹30,000 the fund is growing",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4649,16 +4649,16 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A dairy cooperative's members grow at a rate proportional to their number. There were 6,000 in 2021 and 9,000 in 2023. (i) Form and solve the differential equation. (ii) Predict the number in 2027. (iii) The present facilities can handle at most 17,350. In about which year will they need expanding? [Use log 3/2 = 0.4055 and log 2.8917 = 1.0618]",
-    "answer": "(ii) 20,250 (iii) during 2026 (about 5.24 years after 2021)",
+    "questionText": "A dairy cooperative's members grow at a rate proportional to their number. There were 6,000 in 2021 and 9,000 in 2023. (i) Form and solve the differential equation. (ii) Predict the number in 2027. (iii) The present facilities can handle at most 17,350. After how many years from 2021 will they need expanding? [Use log 1.5 = 0.4055 and log 2.8917 = 1.0618]",
+    "answer": "(ii) 20,250 (iii) after about 5.24 years",
     "solutionSteps": [
       "[1 mark] (i) \\(\\frac{dN}{dt}\\) = kN; separating and integrating, log N = kt + C, so N = \\(6{,}000e^{kt}\\) (t in years from 2021).",
       "[1 mark] 9,000 = \\(6{,}000e^{2k}\\) gives \\(e^{2k}\\) = 3/2, so k = 0.4055/2.",
       "[1 mark] (ii) In 2027, N = 6,000 × (3/2)³ = 20,250.",
       "[1 mark] (iii) N = 17,350 when kt = log(17,350/6,000) = 1.0618, so t = 2 × 1.0618/0.4055 ≈ 5.24 years.",
-      "[1 mark] That is during 2026, so the facilities must be expanded by then."
+      "[1 mark] So the facilities must be expanded about 5.24 years after 2021 (the count passes the limit then)."
     ],
-    "finalAnswer": "(ii) 20,250 (iii) during 2026 (about 5.24 years after 2021)",
+    "finalAnswer": "(ii) 20,250 (iii) after about 5.24 years",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4677,16 +4677,16 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A metro line's daily riders grow at a rate proportional to their number. There were 8,000 in 2021 and 24,000 in 2023. (i) Form and solve the differential equation. (ii) Predict the number in 2027. (iii) The present facilities can handle at most 2,13,700. In about which year will they need expanding? [Use log 3 = 1.0986 and log 26.7125 = 3.2851]",
-    "answer": "(ii) 2,16,000 (iii) during 2026 (about 5.98 years after 2021)",
+    "questionText": "A metro line's daily riders grow at a rate proportional to their number. There were 8,000 in 2021 and 24,000 in 2023. (i) Form and solve the differential equation. (ii) Predict the number in 2027. (iii) The present facilities can handle at most 2,13,700. After how many years from 2021 will they need expanding? [Use log 3 = 1.0986 and log 26.7125 = 3.2851]",
+    "answer": "(ii) 2,16,000 (iii) after about 5.98 years",
     "solutionSteps": [
       "[1 mark] (i) \\(\\frac{dN}{dt}\\) = kN; separating and integrating, log N = kt + C, so N = \\(8{,}000e^{kt}\\) (t in years from 2021).",
       "[1 mark] 24,000 = \\(8{,}000e^{2k}\\) gives \\(e^{2k}\\) = 3, so k = 1.0986/2.",
       "[1 mark] (ii) In 2027, N = 8,000 × (3)³ = 2,16,000.",
       "[1 mark] (iii) N = 2,13,700 when kt = log(2,13,700/8,000) = 3.2851, so t = 2 × 3.2851/1.0986 ≈ 5.98 years.",
-      "[1 mark] That is during 2026, so the facilities must be expanded by then."
+      "[1 mark] So the facilities must be expanded about 5.98 years after 2021 (the count passes the limit then)."
     ],
-    "finalAnswer": "(ii) 2,16,000 (iii) during 2026 (about 5.98 years after 2021)",
+    "finalAnswer": "(ii) 2,16,000 (iii) after about 5.98 years",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4705,16 +4705,16 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A city's solar rooftops grow at a rate proportional to their number. There were 4,000 in 2021 and 12,000 in 2025. (i) Form and solve the differential equation. (ii) Predict the number in 2033. (iii) The present facilities can handle at most 1,06,700. In about which year will they need expanding? [Use log 3 = 1.0986 and log 26.675 = 3.2837]",
-    "answer": "(ii) 1,08,000 (iii) during 2032 (about 11.96 years after 2021)",
+    "questionText": "A city's solar rooftops grow at a rate proportional to their number. There were 4,000 in 2021 and 12,000 in 2025. (i) Form and solve the differential equation. (ii) Predict the number in 2033. (iii) The present facilities can handle at most 1,06,700. After how many years from 2021 will they need expanding? [Use log 3 = 1.0986 and log 26.675 = 3.2837]",
+    "answer": "(ii) 1,08,000 (iii) after about 11.96 years",
     "solutionSteps": [
       "[1 mark] (i) \\(\\frac{dN}{dt}\\) = kN; separating and integrating, log N = kt + C, so N = \\(4{,}000e^{kt}\\) (t in years from 2021).",
       "[1 mark] 12,000 = \\(4{,}000e^{4k}\\) gives \\(e^{4k}\\) = 3, so k = 1.0986/4.",
       "[1 mark] (ii) In 2033, N = 4,000 × (3)³ = 1,08,000.",
       "[1 mark] (iii) N = 1,06,700 when kt = log(1,06,700/4,000) = 3.2837, so t = 4 × 3.2837/1.0986 ≈ 11.96 years.",
-      "[1 mark] That is during 2032, so the facilities must be expanded by then."
+      "[1 mark] So the facilities must be expanded about 11.96 years after 2021 (the count passes the limit then)."
     ],
-    "finalAnswer": "(ii) 1,08,000 (iii) during 2032 (about 11.96 years after 2021)",
+    "finalAnswer": "(ii) 1,08,000 (iii) after about 11.96 years",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4760,15 +4760,15 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A district's population was 80,000 in 2020 and grows at 5% a year continuously, so \\(\\frac{dP}{dt}\\) = 0.05P. [Use \\(e^{0.25}\\) = 1.284, log 2 = 0.6931] Based on the above information, answer the following questions: (i) Separate the variables and integrate. (ii) Write P in terms of t (t in years from 2020). (iii)(b) In which year will the population first double?",
-    "answer": "(i) log P = 0.05t + C (ii) P = \\(80{,}000e^{0.05t}\\) (iii)(b) 2034",
+    "questionText": "A district's population was 80,000 in 2020 and grows at 5% a year continuously, so \\(\\frac{dP}{dt}\\) = 0.05P. [Use \\(e^{0.25}\\) = 1.284, log 2 = 0.6931] Based on the above information, answer the following questions: (i) Separate the variables and integrate. (ii) Write P in terms of t (t in years from 2020). (iii)(b) After how many years will the population double?",
+    "answer": "(i) log P = 0.05t + C (ii) P = \\(80{,}000e^{0.05t}\\) (iii)(b) after about 13.9 years",
     "solutionSteps": [
       "[1 mark] (i) \\(\\frac{dP}{P}\\) = 0.05 dt, so log P = 0.05t + C.",
       "[1 mark] (ii) P = \\(80{,}000e^{0.05t}\\), since P = 80,000 at t = 0.",
       "[1 mark] (iii)(b) 0.05t = log 2 gives t = 0.6931/0.05 ≈ 13.9 years.",
-      "[1 mark] So the population doubles during 2033, i.e. it has doubled by 2034."
+      "[1 mark] So the population doubles about 13.9 years after 2020."
     ],
-    "finalAnswer": "(i) log P = 0.05t + C (ii) P = \\(80{,}000e^{0.05t}\\) (iii)(b) 2034",
+    "finalAnswer": "(i) log P = 0.05t + C (ii) P = \\(80{,}000e^{0.05t}\\) (iii)(b) after about 13.9 years",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",

@@ -4901,16 +4901,16 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "A matrix A of order 2 × 6 has one row for each of 2 teams and one column for each of 6 match outcomes (win, draw, loss). To get the points of each team as a single product AB, the matrix B listing the points for each outcome must have order",
+    "questionText": "A league table A of order 6 × 3 has one row for each of 6 teams and one column for each of the 3 match outcomes (win, draw, loss), recording how many matches of each kind a team had. If B is the column of points for a win, a draw and a loss, the order of the matrix AB, which gives each team's points, is",
     "options": [
-      "6 × 2",
+      "1 × 6",
       "6 × 1",
-      "2 × 1",
-      "1 × 6"
+      "3 × 1",
+      "6 × 3"
     ],
     "answer": "6 × 1",
     "solutionSteps": [
-      "[1 mark] AB is defined only if B has 6 rows; one column of the points for each outcome gives AB of order 2 × 1, one entry per team. Correct option: (B)."
+      "[1 mark] A is 6 × 3 and B is 3 × 1, so AB is 6 × 1: one total per team. Correct option: (B)."
     ],
     "finalAnswer": "(B) 6 × 1",
     "isCompetencyBased": true,
@@ -4961,18 +4961,18 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "A matrix A of order 6 × 5 has one row for each of 6 depots and one column for each of 5 goods. To get the load at each depot as a single product AB, the matrix B listing the weight of one unit of each good must have order",
+    "questionText": "A matrix A of order 6 × 5 records the number of units of each of 5 goods (columns) stored at each of 6 depots (rows), and B is the 5 × 1 column of the weight of one unit of each good. Which product can a clerk use to find the load at each depot?",
     "options": [
-      "6 × 1",
-      "1 × 5",
-      "5 × 6",
-      "5 × 1"
+      "BA only (AB is not defined)",
+      "both AB and BA",
+      "neither AB nor BA",
+      "AB only (BA is not defined)"
     ],
-    "answer": "5 × 1",
+    "answer": "AB only (BA is not defined)",
     "solutionSteps": [
-      "[1 mark] AB is defined only if B has 5 rows; one column of the weight of one unit gives AB of order 6 × 1, one entry per depot. Correct option: (D)."
+      "[1 mark] AB is (6 × 5)(5 × 1), defined, giving a 6 × 1 column of loads; BA would be (5 × 1)(6 × 5), which is not defined since 1 ≠ 6. Correct option: (D)."
     ],
-    "finalAnswer": "(D) 5 × 1",
+    "finalAnswer": "(D) AB only (BA is not defined)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5021,18 +5021,18 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Matrix Q records data with rows: shops; columns: items, and the column matrix C gives the cost (₹) of one unit of each item. The (2, 1) entry of QC represents",
+    "questionText": "A stationery wholesaler records the units bought in a month as Q (rows: Gupta Stores, Nair Traders, Bose & Sons; columns: pens, notebooks, files), and the column C gives the cost (₹) of one pen, one notebook and one file. The (2, 1) entry of QC represents",
     "options": [
-      "the cost of one unit of item 2",
-      "the number of items bought by shop 2",
-      "the total cost of all items bought by shop 2",
-      "the cost of item 2 at shop 1"
+      "the number of notebooks bought by Gupta Stores",
+      "the total spent by all three shops on notebooks",
+      "the amount Nair Traders spent on all three items",
+      "the cost of one notebook"
     ],
-    "answer": "the total cost of all items bought by shop 2",
+    "answer": "the amount Nair Traders spent on all three items",
     "solutionSteps": [
-      "[1 mark] Row 2 of Q times the column C multiplies each quantity by its rate and adds, giving the total cost of all items bought by shop 2. Correct option: (C)."
+      "[1 mark] Row 2 of Q (Nair Traders' purchases) times the cost column multiplies each quantity by its unit cost and adds, giving Nair Traders' total spending. Correct option: (C)."
     ],
-    "finalAnswer": "(C) the total cost of all items bought by shop 2",
+    "finalAnswer": "(C) the amount Nair Traders spent on all three items",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5051,18 +5051,18 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Matrix M records data with rows: students; columns: subjects, and the column matrix W gives the weight given to each subject. The (3, 1) entry of MW represents",
+    "questionText": "A coaching centre stores the marks of its students as M (rows: Aman, Bina, Charu, Dev; columns: Physics, Chemistry, Maths), and the column W gives the weight of each subject in the final score. The (3, 1) entry of MW represents",
     "options": [
-      "the weighted total score of student 3",
-      "the weight of subject 3",
-      "the average of subject 3 over all students",
-      "the marks of student 1 in subject 3"
+      "Charu's weighted final score",
+      "the weight given to Maths",
+      "Aman's marks in Maths",
+      "the class average in Maths"
     ],
-    "answer": "the weighted total score of student 3",
+    "answer": "Charu's weighted final score",
     "solutionSteps": [
-      "[1 mark] Row 3 of M times the column W multiplies each quantity by its rate and adds, giving the weighted total score of student 3. Correct option: (A)."
+      "[1 mark] Row 3 of M (Charu's marks) times W multiplies each mark by its weight and adds, giving Charu's weighted final score. Correct option: (A)."
     ],
-    "finalAnswer": "(A) the weighted total score of student 3",
+    "finalAnswer": "(A) Charu's weighted final score",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5081,16 +5081,16 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Matrix T records data with rows: routes; columns: types of tickets sold, and the column matrix F gives the fare (₹) for each type of ticket. The (1, 1) entry of TF represents",
+    "questionText": "A bus depot records the tickets sold as T (rows: routes 1 and 2; columns: full, half and student tickets), and the column F gives the fare (₹) of each kind of ticket. The (1, 1) entry of TF represents",
     "options": [
-      "the total fare of all routes",
+      "the fare of a full ticket",
       "the number of tickets sold on route 1",
       "the fare collected on route 1",
-      "the fare of the first type of ticket"
+      "the total fare collected on both routes"
     ],
     "answer": "the fare collected on route 1",
     "solutionSteps": [
-      "[1 mark] Row 1 of T times the column F multiplies each quantity by its rate and adds, giving the fare collected on route 1. Correct option: (C)."
+      "[1 mark] Row 1 of T (route 1's ticket counts) times the fare column gives the money collected on route 1. Correct option: (C)."
     ],
     "finalAnswer": "(C) the fare collected on route 1",
     "isCompetencyBased": true,
@@ -5111,18 +5111,18 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Matrix H records data with rows: workers; columns: days, and the column matrix R gives the hours worked each day (as a column of 1s times the wage rate). The (2, 1) entry of HR represents",
+    "questionText": "A contractor records the hours worked as H (rows: workers Asha, Bilal, Chetna; columns: Monday to Saturday), and the column R gives the hourly wage (₹) paid on each day. The (2, 1) entry of HR represents",
     "options": [
-      "the hours worked by all workers on day 2",
-      "the wages earned by worker 2",
-      "the number of days worked by worker 2",
-      "the wage rate on day 2"
+      "the hourly wage paid on Tuesday",
+      "the wages Bilal earned in the week",
+      "the hours worked by all workers on Tuesday",
+      "the number of days Bilal worked"
     ],
-    "answer": "the wages earned by worker 2",
+    "answer": "the wages Bilal earned in the week",
     "solutionSteps": [
-      "[1 mark] Row 2 of H times the column R multiplies each quantity by its rate and adds, giving the wages earned by worker 2. Correct option: (B)."
+      "[1 mark] Row 2 of H (Bilal's hours on each day) times the wage column multiplies hours by the day's wage and adds, giving Bilal's wages for the week. Correct option: (B)."
     ],
-    "finalAnswer": "(B) the wages earned by worker 2",
+    "finalAnswer": "(B) the wages Bilal earned in the week",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5141,16 +5141,16 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Matrix D records data with rows: households; columns: appliances (number owned), and the column matrix K gives the monthly units of electricity used by one appliance of each type. The (4, 1) entry of DK represents",
+    "questionText": "An electricity survey records the appliances owned as D (rows: households 1 to 5; columns: fans, fridges, ACs), and the column K gives the monthly units used by one appliance of each kind. The (4, 1) entry of DK represents",
     "options": [
-      "the units used by one appliance of type 4",
-      "the number of appliances of type 4",
+      "the monthly units used by one AC",
+      "the number of ACs owned by household 4",
       "the total units used by all households",
       "the monthly units used by household 4"
     ],
     "answer": "the monthly units used by household 4",
     "solutionSteps": [
-      "[1 mark] Row 4 of D times the column K multiplies each quantity by its rate and adds, giving the monthly units used by household 4. Correct option: (D)."
+      "[1 mark] Row 4 of D (household 4's appliances) times K gives the electricity used by household 4 in a month. Correct option: (D)."
     ],
     "finalAnswer": "(D) the monthly units used by household 4",
     "isCompetencyBased": true,
@@ -5171,18 +5171,18 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Matrix N records data with rows: dieticians' plans; columns: foods (grams), and the column matrix V gives the calories per gram of each food. The (1, 1) entry of NV represents",
+    "questionText": "A dietician lists two meal plans as N (rows: plan A, plan B; columns: grams of rice, dal and vegetables), and the column V gives the calories in one gram of each food. The (1, 1) entry of NV represents",
     "options": [
-      "the calories per gram of food 1",
-      "the calories in plan 1",
-      "the total grams in plan 1",
-      "the grams of food 1 in all plans"
+      "the calories in one gram of rice",
+      "the calories in plan A",
+      "the grams of rice in plan A",
+      "the total grams of food in plan A"
     ],
-    "answer": "the calories in plan 1",
+    "answer": "the calories in plan A",
     "solutionSteps": [
-      "[1 mark] Row 1 of N times the column V multiplies each quantity by its rate and adds, giving the calories in plan 1. Correct option: (B)."
+      "[1 mark] Row 1 of N (plan A's grams) times V multiplies grams by calories per gram and adds, giving the calories in plan A. Correct option: (B)."
     ],
-    "finalAnswer": "(B) the calories in plan 1",
+    "finalAnswer": "(B) the calories in plan A",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6164,14 +6164,14 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A fruit-juice bar plans to close the outlet with the lowest weekly profit. The weekly sales are S = \\(\\begin{bmatrix} 17 & 15 & 14 \\\\ 28 & 27 & 13 \\\\ 20 & 17 & 21 \\end{bmatrix}\\) (rows: Store 1, Store 2, Store 3; columns: glasses of mosambi juice, mango shakes, fruit bowls); the selling prices are ₹30, ₹60, ₹80 and the cost prices ₹25, ₹55, ₹75. Using matrices, find each outlet's revenue and cost, and decide which outlet is closed.",
-    "answer": "profits Store 1 ₹230, Store 2 ₹340, Store 3 ₹290; close Store 1",
+    "questionText": "A fruit-juice bar plans to close the outlet with the lowest weekly profit. The weekly sales are S = \\(\\begin{bmatrix} 17 & 15 & 14 \\\\ 28 & 27 & 13 \\\\ 20 & 17 & 21 \\end{bmatrix}\\) (rows: Store 1, Store 2, Store 3; columns: glasses of mosambi juice, mango shakes, fruit bowls); the selling prices are ₹30, ₹60, ₹80 and the cost prices ₹22, ₹48, ₹71. Using matrices, find each outlet's revenue and cost, and decide which outlet is closed.",
+    "answer": "profits Store 1 ₹442, Store 2 ₹665, Store 3 ₹553; close Store 1",
     "solutionSteps": [
       "[1 mark] Revenue = S × (selling-price column) = \\(\\begin{bmatrix} 2530 \\\\ 3500 \\\\ 3300 \\end{bmatrix}\\).",
-      "[1 mark] Cost = S × (cost-price column) = \\(\\begin{bmatrix} 2300 \\\\ 3160 \\\\ 3010 \\end{bmatrix}\\).",
-      "[1 mark] Profit = \\(\\begin{bmatrix} 230 \\\\ 340 \\\\ 290 \\end{bmatrix}\\); the lowest is ₹230, so Store 1 is closed."
+      "[1 mark] Cost = S × (cost-price column) = \\(\\begin{bmatrix} 2088 \\\\ 2835 \\\\ 2747 \\end{bmatrix}\\).",
+      "[1 mark] Profit = \\(\\begin{bmatrix} 442 \\\\ 665 \\\\ 553 \\end{bmatrix}\\); the lowest is ₹442, so Store 1 is closed."
     ],
-    "finalAnswer": "profits Store 1 ₹230, Store 2 ₹340, Store 3 ₹290; close Store 1",
+    "finalAnswer": "profits Store 1 ₹442, Store 2 ₹665, Store 3 ₹553; close Store 1",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6216,15 +6216,15 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A pharmacy in Nagpur runs three sales points. One day they sold S = \\(\\begin{bmatrix} 28 & 29 & 7 \\\\ 15 & 10 & 10 \\\\ 19 & 8 & 21 \\end{bmatrix}\\) (rows: Stall A, Stall B, Stall C; columns: strips of vitamin tablets, bottles of cough syrup, boxes of bandages), and the prices were ₹60 per strip of vitamin tablets, ₹100 per bottle of cough syrup, ₹120 per box of bandages. Let P be the price column. Based on the above information, answer the following questions: (i) Write the order of S, of P and of SP. (ii) Find the revenue of Stall B. (iii)(a) Find SP. If the staff earn 5% commission on sales, find the total commission paid.",
-    "answer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹3,100 (iii)(a) SP = \\(\\begin{bmatrix} 5420 \\\\ 3100 \\\\ 4460 \\end{bmatrix}\\); commission ₹649",
+    "questionText": "A pharmacy in Nagpur runs three sales points. One day they sold S = \\(\\begin{bmatrix} 28 & 29 & 7 \\\\ 15 & 10 & 10 \\\\ 19 & 8 & 21 \\end{bmatrix}\\) (rows: Stall A, Stall B, Stall C; columns: strips of vitamin tablets, bottles of cough syrup, boxes of bandages), and the prices were ₹60 per strip of vitamin tablets, ₹100 per bottle of cough syrup, ₹120 per box of bandages. Let C be the price column. Based on the above information, answer the following questions: (i) Write the order of S, of C and of SC. (ii) Find the revenue of Stall B. (iii)(a) Find SC. If the staff earn 5% commission on sales, find the total commission paid.",
+    "answer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹3,100 (iii)(a) SC = \\(\\begin{bmatrix} 5420 \\\\ 3100 \\\\ 4460 \\end{bmatrix}\\); commission ₹649",
     "solutionSteps": [
-      "[1 mark] (i) S is 3 × 3 and P is 3 × 1, so SP is 3 × 1: one revenue per sales point.",
-      "[1 mark] (ii) Row 2 of S times P: 15 × 60 + 10 × 100 + 10 × 120 = ₹3,100.",
-      "[1 mark] (iii)(a) SP = \\(\\begin{bmatrix} 5420 \\\\ 3100 \\\\ 4460 \\end{bmatrix}\\); total sales = ₹12,980.",
+      "[1 mark] (i) S is 3 × 3 and C is 3 × 1, so SC is 3 × 1: one revenue per sales point.",
+      "[1 mark] (ii) Row 2 of S times C: 15 × 60 + 10 × 100 + 10 × 120 = ₹3,100.",
+      "[1 mark] (iii)(a) SC = \\(\\begin{bmatrix} 5420 \\\\ 3100 \\\\ 4460 \\end{bmatrix}\\); total sales = ₹12,980.",
       "[1 mark] Commission = 5% of 12,980 = ₹649."
     ],
-    "finalAnswer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹3,100 (iii)(a) SP = \\(\\begin{bmatrix} 5420 \\\\ 3100 \\\\ 4460 \\end{bmatrix}\\); commission ₹649",
+    "finalAnswer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹3,100 (iii)(a) SC = \\(\\begin{bmatrix} 5420 \\\\ 3100 \\\\ 4460 \\end{bmatrix}\\); commission ₹649",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6243,11 +6243,11 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A pharmacy in Nagpur runs three sales points. One day they sold S = \\(\\begin{bmatrix} 28 & 29 & 7 \\\\ 15 & 10 & 10 \\\\ 19 & 8 & 21 \\end{bmatrix}\\) (rows: Stall A, Stall B, Stall C; columns: strips of vitamin tablets, bottles of cough syrup, boxes of bandages), and the prices were ₹60 per strip of vitamin tablets, ₹100 per bottle of cough syrup, ₹120 per box of bandages. Let P be the price column. Based on the above information, answer the following questions: (i) Write the order of S, of P and of SP. (ii) Find the revenue of Stall B. (iii)(b) Next day every price is cut by 20%. If Stall B sells the same quantities, find its new revenue and its loss of revenue.",
+    "questionText": "A pharmacy in Nagpur runs three sales points. One day they sold S = \\(\\begin{bmatrix} 28 & 29 & 7 \\\\ 15 & 10 & 10 \\\\ 19 & 8 & 21 \\end{bmatrix}\\) (rows: Stall A, Stall B, Stall C; columns: strips of vitamin tablets, bottles of cough syrup, boxes of bandages), and the prices were ₹60 per strip of vitamin tablets, ₹100 per bottle of cough syrup, ₹120 per box of bandages. Let C be the price column. Based on the above information, answer the following questions: (i) Write the order of S, of C and of SC. (ii) Find the revenue of Stall B. (iii)(b) Next day every price is cut by 20%. If Stall B sells the same quantities, find its new revenue and its loss of revenue.",
     "answer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹3,100 (iii)(b) ₹2,480; loss ₹620",
     "solutionSteps": [
-      "[1 mark] (i) S is 3 × 3 and P is 3 × 1, so SP is 3 × 1: one revenue per sales point.",
-      "[1 mark] (ii) Row 2 of S times P: 15 × 60 + 10 × 100 + 10 × 120 = ₹3,100.",
+      "[1 mark] (i) S is 3 × 3 and C is 3 × 1, so SC is 3 × 1: one revenue per sales point.",
+      "[1 mark] (ii) Row 2 of S times C: 15 × 60 + 10 × 100 + 10 × 120 = ₹3,100.",
       "[1 mark] (iii)(b) New prices ₹48, ₹80, ₹96; new revenue = 15 × 48 + 10 × 80 + 10 × 96 = ₹2,480.",
       "[1 mark] Loss = 3,100 − 2,480 = ₹620."
     ],
@@ -6270,15 +6270,15 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "An electronics store in Bhopal runs three sales points. One day they sold S = \\(\\begin{bmatrix} 13 & 26 & 7 \\\\ 10 & 23 & 11 \\\\ 27 & 29 & 17 \\end{bmatrix}\\) (rows: Stall A, Stall B, Stall C; columns: LED bulbs, extension cords, desk lamps), and the prices were ₹170 per LED bulb, ₹400 per extension cord, ₹1,000 per desk lamp. Let P be the price column. Based on the above information, answer the following questions: (i) Write the order of S, of P and of SP. (ii) Find the revenue of Stall B. (iii)(a) Find SP. If the staff earn 5% commission on sales, find the total commission paid.",
-    "answer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹21,900 (iii)(a) SP = \\(\\begin{bmatrix} 19610 \\\\ 21900 \\\\ 33190 \\end{bmatrix}\\); commission ₹3,735",
+    "questionText": "An electronics store in Bhopal runs three sales points. One day they sold S = \\(\\begin{bmatrix} 13 & 26 & 7 \\\\ 10 & 23 & 11 \\\\ 27 & 29 & 17 \\end{bmatrix}\\) (rows: Stall A, Stall B, Stall C; columns: LED bulbs, extension cords, desk lamps), and the prices were ₹170 per LED bulb, ₹400 per extension cord, ₹1,000 per desk lamp. Let C be the price column. Based on the above information, answer the following questions: (i) Write the order of S, of C and of SC. (ii) Find the revenue of Stall B. (iii)(a) Find SC. If the staff earn 5% commission on sales, find the total commission paid.",
+    "answer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹21,900 (iii)(a) SC = \\(\\begin{bmatrix} 19610 \\\\ 21900 \\\\ 33190 \\end{bmatrix}\\); commission ₹3,735",
     "solutionSteps": [
-      "[1 mark] (i) S is 3 × 3 and P is 3 × 1, so SP is 3 × 1: one revenue per sales point.",
-      "[1 mark] (ii) Row 2 of S times P: 10 × 170 + 23 × 400 + 11 × 1000 = ₹21,900.",
-      "[1 mark] (iii)(a) SP = \\(\\begin{bmatrix} 19610 \\\\ 21900 \\\\ 33190 \\end{bmatrix}\\); total sales = ₹74,700.",
+      "[1 mark] (i) S is 3 × 3 and C is 3 × 1, so SC is 3 × 1: one revenue per sales point.",
+      "[1 mark] (ii) Row 2 of S times C: 10 × 170 + 23 × 400 + 11 × 1000 = ₹21,900.",
+      "[1 mark] (iii)(a) SC = \\(\\begin{bmatrix} 19610 \\\\ 21900 \\\\ 33190 \\end{bmatrix}\\); total sales = ₹74,700.",
       "[1 mark] Commission = 5% of 74,700 = ₹3,735."
     ],
-    "finalAnswer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹21,900 (iii)(a) SP = \\(\\begin{bmatrix} 19610 \\\\ 21900 \\\\ 33190 \\end{bmatrix}\\); commission ₹3,735",
+    "finalAnswer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹21,900 (iii)(a) SC = \\(\\begin{bmatrix} 19610 \\\\ 21900 \\\\ 33190 \\end{bmatrix}\\); commission ₹3,735",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6297,11 +6297,11 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "An electronics store in Bhopal runs three sales points. One day they sold S = \\(\\begin{bmatrix} 13 & 26 & 7 \\\\ 10 & 23 & 11 \\\\ 27 & 29 & 17 \\end{bmatrix}\\) (rows: Stall A, Stall B, Stall C; columns: LED bulbs, extension cords, desk lamps), and the prices were ₹170 per LED bulb, ₹400 per extension cord, ₹1,000 per desk lamp. Let P be the price column. Based on the above information, answer the following questions: (i) Write the order of S, of P and of SP. (ii) Find the revenue of Stall B. (iii)(b) Next day every price is cut by 20%. If Stall C sells the same quantities, find its new revenue and its loss of revenue.",
+    "questionText": "An electronics store in Bhopal runs three sales points. One day they sold S = \\(\\begin{bmatrix} 13 & 26 & 7 \\\\ 10 & 23 & 11 \\\\ 27 & 29 & 17 \\end{bmatrix}\\) (rows: Stall A, Stall B, Stall C; columns: LED bulbs, extension cords, desk lamps), and the prices were ₹170 per LED bulb, ₹400 per extension cord, ₹1,000 per desk lamp. Let C be the price column. Based on the above information, answer the following questions: (i) Write the order of S, of C and of SC. (ii) Find the revenue of Stall B. (iii)(b) Next day every price is cut by 20%. If Stall C sells the same quantities, find its new revenue and its loss of revenue.",
     "answer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹21,900 (iii)(b) ₹26,552; loss ₹6,638",
     "solutionSteps": [
-      "[1 mark] (i) S is 3 × 3 and P is 3 × 1, so SP is 3 × 1: one revenue per sales point.",
-      "[1 mark] (ii) Row 2 of S times P: 10 × 170 + 23 × 400 + 11 × 1000 = ₹21,900.",
+      "[1 mark] (i) S is 3 × 3 and C is 3 × 1, so SC is 3 × 1: one revenue per sales point.",
+      "[1 mark] (ii) Row 2 of S times C: 10 × 170 + 23 × 400 + 11 × 1000 = ₹21,900.",
       "[1 mark] (iii)(b) New prices ₹136, ₹320, ₹800; new revenue = 27 × 136 + 29 × 320 + 17 × 800 = ₹26,552.",
       "[1 mark] Loss = 33,190 − 26,552 = ₹6,638."
     ],
@@ -6324,15 +6324,15 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "An organic store in Udaipur runs three sales points. One day they sold S = \\(\\begin{bmatrix} 20 & 22 & 26 \\\\ 20 & 13 & 27 \\\\ 20 & 23 & 14 \\end{bmatrix}\\) (rows: Branch North, Branch South, Branch East; columns: kg of millet, litres of cold-pressed oil, jars of honey), and the prices were ₹140 per kg of millet, ₹260 per litre of cold-pressed oil, ₹400 per jar of honey. Let P be the price column. Based on the above information, answer the following questions: (i) Write the order of S, of P and of SP. (ii) Find the revenue of Branch South. (iii)(a) Find SP. If the staff earn 5% commission on sales, find the total commission paid.",
-    "answer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹16,980 (iii)(a) SP = \\(\\begin{bmatrix} 18920 \\\\ 16980 \\\\ 14380 \\end{bmatrix}\\); commission ₹2,514",
+    "questionText": "An organic store in Udaipur runs three sales points. One day they sold S = \\(\\begin{bmatrix} 20 & 22 & 26 \\\\ 20 & 13 & 27 \\\\ 20 & 23 & 14 \\end{bmatrix}\\) (rows: Branch North, Branch South, Branch East; columns: kg of millet, litres of cold-pressed oil, jars of honey), and the prices were ₹140 per kg of millet, ₹260 per litre of cold-pressed oil, ₹400 per jar of honey. Let C be the price column. Based on the above information, answer the following questions: (i) Write the order of S, of C and of SC. (ii) Find the revenue of Branch South. (iii)(a) Find SC. If the staff earn 5% commission on sales, find the total commission paid.",
+    "answer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹16,980 (iii)(a) SC = \\(\\begin{bmatrix} 18920 \\\\ 16980 \\\\ 14380 \\end{bmatrix}\\); commission ₹2,514",
     "solutionSteps": [
-      "[1 mark] (i) S is 3 × 3 and P is 3 × 1, so SP is 3 × 1: one revenue per sales point.",
-      "[1 mark] (ii) Row 2 of S times P: 20 × 140 + 13 × 260 + 27 × 400 = ₹16,980.",
-      "[1 mark] (iii)(a) SP = \\(\\begin{bmatrix} 18920 \\\\ 16980 \\\\ 14380 \\end{bmatrix}\\); total sales = ₹50,280.",
+      "[1 mark] (i) S is 3 × 3 and C is 3 × 1, so SC is 3 × 1: one revenue per sales point.",
+      "[1 mark] (ii) Row 2 of S times C: 20 × 140 + 13 × 260 + 27 × 400 = ₹16,980.",
+      "[1 mark] (iii)(a) SC = \\(\\begin{bmatrix} 18920 \\\\ 16980 \\\\ 14380 \\end{bmatrix}\\); total sales = ₹50,280.",
       "[1 mark] Commission = 5% of 50,280 = ₹2,514."
     ],
-    "finalAnswer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹16,980 (iii)(a) SP = \\(\\begin{bmatrix} 18920 \\\\ 16980 \\\\ 14380 \\end{bmatrix}\\); commission ₹2,514",
+    "finalAnswer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹16,980 (iii)(a) SC = \\(\\begin{bmatrix} 18920 \\\\ 16980 \\\\ 14380 \\end{bmatrix}\\); commission ₹2,514",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6351,11 +6351,11 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "An organic store in Udaipur runs three sales points. One day they sold S = \\(\\begin{bmatrix} 20 & 22 & 26 \\\\ 20 & 13 & 27 \\\\ 20 & 23 & 14 \\end{bmatrix}\\) (rows: Branch North, Branch South, Branch East; columns: kg of millet, litres of cold-pressed oil, jars of honey), and the prices were ₹140 per kg of millet, ₹260 per litre of cold-pressed oil, ₹400 per jar of honey. Let P be the price column. Based on the above information, answer the following questions: (i) Write the order of S, of P and of SP. (ii) Find the revenue of Branch South. (iii)(b) Next day every price is cut by 20%. If Branch South sells the same quantities, find its new revenue and its loss of revenue.",
+    "questionText": "An organic store in Udaipur runs three sales points. One day they sold S = \\(\\begin{bmatrix} 20 & 22 & 26 \\\\ 20 & 13 & 27 \\\\ 20 & 23 & 14 \\end{bmatrix}\\) (rows: Branch North, Branch South, Branch East; columns: kg of millet, litres of cold-pressed oil, jars of honey), and the prices were ₹140 per kg of millet, ₹260 per litre of cold-pressed oil, ₹400 per jar of honey. Let C be the price column. Based on the above information, answer the following questions: (i) Write the order of S, of C and of SC. (ii) Find the revenue of Branch South. (iii)(b) Next day every price is cut by 20%. If Branch South sells the same quantities, find its new revenue and its loss of revenue.",
     "answer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹16,980 (iii)(b) ₹13,584; loss ₹3,396",
     "solutionSteps": [
-      "[1 mark] (i) S is 3 × 3 and P is 3 × 1, so SP is 3 × 1: one revenue per sales point.",
-      "[1 mark] (ii) Row 2 of S times P: 20 × 140 + 13 × 260 + 27 × 400 = ₹16,980.",
+      "[1 mark] (i) S is 3 × 3 and C is 3 × 1, so SC is 3 × 1: one revenue per sales point.",
+      "[1 mark] (ii) Row 2 of S times C: 20 × 140 + 13 × 260 + 27 × 400 = ₹16,980.",
       "[1 mark] (iii)(b) New prices ₹112, ₹208, ₹320; new revenue = 20 × 112 + 13 × 208 + 27 × 320 = ₹13,584.",
       "[1 mark] Loss = 16,980 − 13,584 = ₹3,396."
     ],
@@ -6378,15 +6378,15 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A craft stall in Ludhiana runs three sales points. One day they sold S = \\(\\begin{bmatrix} 5 & 10 & 25 \\\\ 17 & 29 & 9 \\\\ 9 & 16 & 25 \\end{bmatrix}\\) (rows: Outlet P, Outlet Q, Outlet R; columns: clay diya sets, jute bags, bamboo lamps), and the prices were ₹110 per clay diya set, ₹150 per jute bag, ₹500 per bamboo lamp. Let P be the price column. Based on the above information, answer the following questions: (i) Write the order of S, of P and of SP. (ii) Find the revenue of Outlet P. (iii)(a) Find SP. If the staff earn 4% commission on sales, find the total commission paid.",
-    "answer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹14,550 (iii)(a) SP = \\(\\begin{bmatrix} 14550 \\\\ 10720 \\\\ 15890 \\end{bmatrix}\\); commission ₹1,646",
+    "questionText": "A craft stall in Ludhiana runs three sales points. One day they sold S = \\(\\begin{bmatrix} 5 & 10 & 25 \\\\ 17 & 29 & 9 \\\\ 9 & 16 & 25 \\end{bmatrix}\\) (rows: Outlet P, Outlet Q, Outlet R; columns: clay diya sets, jute bags, bamboo lamps), and the prices were ₹110 per clay diya set, ₹150 per jute bag, ₹500 per bamboo lamp. Let C be the price column. Based on the above information, answer the following questions: (i) Write the order of S, of C and of SC. (ii) Find the revenue of Outlet P. (iii)(a) Find SC. If the staff earn 4% commission on sales, find the total commission paid.",
+    "answer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹14,550 (iii)(a) SC = \\(\\begin{bmatrix} 14550 \\\\ 10720 \\\\ 15890 \\end{bmatrix}\\); commission ₹1,646.40",
     "solutionSteps": [
-      "[1 mark] (i) S is 3 × 3 and P is 3 × 1, so SP is 3 × 1: one revenue per sales point.",
-      "[1 mark] (ii) Row 1 of S times P: 5 × 110 + 10 × 150 + 25 × 500 = ₹14,550.",
-      "[1 mark] (iii)(a) SP = \\(\\begin{bmatrix} 14550 \\\\ 10720 \\\\ 15890 \\end{bmatrix}\\); total sales = ₹41,160.",
-      "[1 mark] Commission = 4% of 41,160 = ₹1,646."
+      "[1 mark] (i) S is 3 × 3 and C is 3 × 1, so SC is 3 × 1: one revenue per sales point.",
+      "[1 mark] (ii) Row 1 of S times C: 5 × 110 + 10 × 150 + 25 × 500 = ₹14,550.",
+      "[1 mark] (iii)(a) SC = \\(\\begin{bmatrix} 14550 \\\\ 10720 \\\\ 15890 \\end{bmatrix}\\); total sales = ₹41,160.",
+      "[1 mark] Commission = 4% of 41,160 = ₹1,646.40."
     ],
-    "finalAnswer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹14,550 (iii)(a) SP = \\(\\begin{bmatrix} 14550 \\\\ 10720 \\\\ 15890 \\end{bmatrix}\\); commission ₹1,646",
+    "finalAnswer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹14,550 (iii)(a) SC = \\(\\begin{bmatrix} 14550 \\\\ 10720 \\\\ 15890 \\end{bmatrix}\\); commission ₹1,646.40",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6405,11 +6405,11 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A craft stall in Ludhiana runs three sales points. One day they sold S = \\(\\begin{bmatrix} 5 & 10 & 25 \\\\ 17 & 29 & 9 \\\\ 9 & 16 & 25 \\end{bmatrix}\\) (rows: Outlet P, Outlet Q, Outlet R; columns: clay diya sets, jute bags, bamboo lamps), and the prices were ₹110 per clay diya set, ₹150 per jute bag, ₹500 per bamboo lamp. Let P be the price column. Based on the above information, answer the following questions: (i) Write the order of S, of P and of SP. (ii) Find the revenue of Outlet P. (iii)(b) Next day every price is cut by 20%. If Outlet R sells the same quantities, find its new revenue and its loss of revenue.",
+    "questionText": "A craft stall in Ludhiana runs three sales points. One day they sold S = \\(\\begin{bmatrix} 5 & 10 & 25 \\\\ 17 & 29 & 9 \\\\ 9 & 16 & 25 \\end{bmatrix}\\) (rows: Outlet P, Outlet Q, Outlet R; columns: clay diya sets, jute bags, bamboo lamps), and the prices were ₹110 per clay diya set, ₹150 per jute bag, ₹500 per bamboo lamp. Let C be the price column. Based on the above information, answer the following questions: (i) Write the order of S, of C and of SC. (ii) Find the revenue of Outlet P. (iii)(b) Next day every price is cut by 20%. If Outlet R sells the same quantities, find its new revenue and its loss of revenue.",
     "answer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹14,550 (iii)(b) ₹12,712; loss ₹3,178",
     "solutionSteps": [
-      "[1 mark] (i) S is 3 × 3 and P is 3 × 1, so SP is 3 × 1: one revenue per sales point.",
-      "[1 mark] (ii) Row 1 of S times P: 5 × 110 + 10 × 150 + 25 × 500 = ₹14,550.",
+      "[1 mark] (i) S is 3 × 3 and C is 3 × 1, so SC is 3 × 1: one revenue per sales point.",
+      "[1 mark] (ii) Row 1 of S times C: 5 × 110 + 10 × 150 + 25 × 500 = ₹14,550.",
       "[1 mark] (iii)(b) New prices ₹88, ₹120, ₹400; new revenue = 9 × 88 + 16 × 120 + 25 × 400 = ₹12,712.",
       "[1 mark] Loss = 15,890 − 12,712 = ₹3,178."
     ],
@@ -6432,15 +6432,15 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A craft stall in Ranchi runs three sales points. One day they sold S = \\(\\begin{bmatrix} 23 & 23 & 7 \\\\ 16 & 14 & 20 \\\\ 7 & 11 & 16 \\end{bmatrix}\\) (rows: Store 1, Store 2, Store 3; columns: clay diya sets, jute bags, bamboo lamps), and the prices were ₹80 per clay diya set, ₹350 per jute bag, ₹900 per bamboo lamp. Let P be the price column. Based on the above information, answer the following questions: (i) Write the order of S, of P and of SP. (ii) Find the revenue of Store 1. (iii)(a) Find SP. If the staff earn 2% commission on sales, find the total commission paid.",
-    "answer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹16,190 (iii)(a) SP = \\(\\begin{bmatrix} 16190 \\\\ 24180 \\\\ 18810 \\end{bmatrix}\\); commission ₹1,183",
+    "questionText": "A craft stall in Ranchi runs three sales points. One day they sold S = \\(\\begin{bmatrix} 23 & 23 & 7 \\\\ 16 & 14 & 20 \\\\ 7 & 11 & 16 \\end{bmatrix}\\) (rows: Store 1, Store 2, Store 3; columns: clay diya sets, jute bags, bamboo lamps), and the prices were ₹80 per clay diya set, ₹350 per jute bag, ₹900 per bamboo lamp. Let C be the price column. Based on the above information, answer the following questions: (i) Write the order of S, of C and of SC. (ii) Find the revenue of Store 1. (iii)(a) Find SC. If the staff earn 2% commission on sales, find the total commission paid.",
+    "answer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹16,190 (iii)(a) SC = \\(\\begin{bmatrix} 16190 \\\\ 24180 \\\\ 18810 \\end{bmatrix}\\); commission ₹1,183.60",
     "solutionSteps": [
-      "[1 mark] (i) S is 3 × 3 and P is 3 × 1, so SP is 3 × 1: one revenue per sales point.",
-      "[1 mark] (ii) Row 1 of S times P: 23 × 80 + 23 × 350 + 7 × 900 = ₹16,190.",
-      "[1 mark] (iii)(a) SP = \\(\\begin{bmatrix} 16190 \\\\ 24180 \\\\ 18810 \\end{bmatrix}\\); total sales = ₹59,180.",
-      "[1 mark] Commission = 2% of 59,180 = ₹1,183."
+      "[1 mark] (i) S is 3 × 3 and C is 3 × 1, so SC is 3 × 1: one revenue per sales point.",
+      "[1 mark] (ii) Row 1 of S times C: 23 × 80 + 23 × 350 + 7 × 900 = ₹16,190.",
+      "[1 mark] (iii)(a) SC = \\(\\begin{bmatrix} 16190 \\\\ 24180 \\\\ 18810 \\end{bmatrix}\\); total sales = ₹59,180.",
+      "[1 mark] Commission = 2% of 59,180 = ₹1,183.60."
     ],
-    "finalAnswer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹16,190 (iii)(a) SP = \\(\\begin{bmatrix} 16190 \\\\ 24180 \\\\ 18810 \\end{bmatrix}\\); commission ₹1,183",
+    "finalAnswer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹16,190 (iii)(a) SC = \\(\\begin{bmatrix} 16190 \\\\ 24180 \\\\ 18810 \\end{bmatrix}\\); commission ₹1,183.60",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6459,11 +6459,11 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A craft stall in Ranchi runs three sales points. One day they sold S = \\(\\begin{bmatrix} 23 & 23 & 7 \\\\ 16 & 14 & 20 \\\\ 7 & 11 & 16 \\end{bmatrix}\\) (rows: Store 1, Store 2, Store 3; columns: clay diya sets, jute bags, bamboo lamps), and the prices were ₹80 per clay diya set, ₹350 per jute bag, ₹900 per bamboo lamp. Let P be the price column. Based on the above information, answer the following questions: (i) Write the order of S, of P and of SP. (ii) Find the revenue of Store 1. (iii)(b) Next day every price is cut by 20%. If Store 2 sells the same quantities, find its new revenue and its loss of revenue.",
+    "questionText": "A craft stall in Ranchi runs three sales points. One day they sold S = \\(\\begin{bmatrix} 23 & 23 & 7 \\\\ 16 & 14 & 20 \\\\ 7 & 11 & 16 \\end{bmatrix}\\) (rows: Store 1, Store 2, Store 3; columns: clay diya sets, jute bags, bamboo lamps), and the prices were ₹80 per clay diya set, ₹350 per jute bag, ₹900 per bamboo lamp. Let C be the price column. Based on the above information, answer the following questions: (i) Write the order of S, of C and of SC. (ii) Find the revenue of Store 1. (iii)(b) Next day every price is cut by 20%. If Store 2 sells the same quantities, find its new revenue and its loss of revenue.",
     "answer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹16,190 (iii)(b) ₹19,344; loss ₹4,836",
     "solutionSteps": [
-      "[1 mark] (i) S is 3 × 3 and P is 3 × 1, so SP is 3 × 1: one revenue per sales point.",
-      "[1 mark] (ii) Row 1 of S times P: 23 × 80 + 23 × 350 + 7 × 900 = ₹16,190.",
+      "[1 mark] (i) S is 3 × 3 and C is 3 × 1, so SC is 3 × 1: one revenue per sales point.",
+      "[1 mark] (ii) Row 1 of S times C: 23 × 80 + 23 × 350 + 7 × 900 = ₹16,190.",
       "[1 mark] (iii)(b) New prices ₹64, ₹280, ₹720; new revenue = 16 × 64 + 14 × 280 + 20 × 720 = ₹19,344.",
       "[1 mark] Loss = 24,180 − 19,344 = ₹4,836."
     ],
@@ -6486,15 +6486,15 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A craft stall in Rajkot runs three sales points. One day they sold S = \\(\\begin{bmatrix} 29 & 13 & 8 \\\\ 21 & 30 & 16 \\\\ 10 & 29 & 10 \\end{bmatrix}\\) (rows: Counter X, Counter Y, Counter Z; columns: clay diya sets, jute bags, bamboo lamps), and the prices were ₹120 per clay diya set, ₹280 per jute bag, ₹850 per bamboo lamp. Let P be the price column. Based on the above information, answer the following questions: (i) Write the order of S, of P and of SP. (ii) Find the revenue of Counter Y. (iii)(a) Find SP. If the staff earn 2% commission on sales, find the total commission paid.",
-    "answer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹24,520 (iii)(a) SP = \\(\\begin{bmatrix} 13920 \\\\ 24520 \\\\ 17820 \\end{bmatrix}\\); commission ₹1,125",
+    "questionText": "A craft stall in Rajkot runs three sales points. One day they sold S = \\(\\begin{bmatrix} 29 & 13 & 8 \\\\ 21 & 30 & 16 \\\\ 10 & 29 & 10 \\end{bmatrix}\\) (rows: Counter X, Counter Y, Counter Z; columns: clay diya sets, jute bags, bamboo lamps), and the prices were ₹120 per clay diya set, ₹280 per jute bag, ₹850 per bamboo lamp. Let C be the price column. Based on the above information, answer the following questions: (i) Write the order of S, of C and of SC. (ii) Find the revenue of Counter Y. (iii)(a) Find SC. If the staff earn 2% commission on sales, find the total commission paid.",
+    "answer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹24,520 (iii)(a) SC = \\(\\begin{bmatrix} 13920 \\\\ 24520 \\\\ 17820 \\end{bmatrix}\\); commission ₹1,125.20",
     "solutionSteps": [
-      "[1 mark] (i) S is 3 × 3 and P is 3 × 1, so SP is 3 × 1: one revenue per sales point.",
-      "[1 mark] (ii) Row 2 of S times P: 21 × 120 + 30 × 280 + 16 × 850 = ₹24,520.",
-      "[1 mark] (iii)(a) SP = \\(\\begin{bmatrix} 13920 \\\\ 24520 \\\\ 17820 \\end{bmatrix}\\); total sales = ₹56,260.",
-      "[1 mark] Commission = 2% of 56,260 = ₹1,125."
+      "[1 mark] (i) S is 3 × 3 and C is 3 × 1, so SC is 3 × 1: one revenue per sales point.",
+      "[1 mark] (ii) Row 2 of S times C: 21 × 120 + 30 × 280 + 16 × 850 = ₹24,520.",
+      "[1 mark] (iii)(a) SC = \\(\\begin{bmatrix} 13920 \\\\ 24520 \\\\ 17820 \\end{bmatrix}\\); total sales = ₹56,260.",
+      "[1 mark] Commission = 2% of 56,260 = ₹1,125.20."
     ],
-    "finalAnswer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹24,520 (iii)(a) SP = \\(\\begin{bmatrix} 13920 \\\\ 24520 \\\\ 17820 \\end{bmatrix}\\); commission ₹1,125",
+    "finalAnswer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹24,520 (iii)(a) SC = \\(\\begin{bmatrix} 13920 \\\\ 24520 \\\\ 17820 \\end{bmatrix}\\); commission ₹1,125.20",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -6513,11 +6513,11 @@ export const C12A_MATRICES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A craft stall in Rajkot runs three sales points. One day they sold S = \\(\\begin{bmatrix} 29 & 13 & 8 \\\\ 21 & 30 & 16 \\\\ 10 & 29 & 10 \\end{bmatrix}\\) (rows: Counter X, Counter Y, Counter Z; columns: clay diya sets, jute bags, bamboo lamps), and the prices were ₹120 per clay diya set, ₹280 per jute bag, ₹850 per bamboo lamp. Let P be the price column. Based on the above information, answer the following questions: (i) Write the order of S, of P and of SP. (ii) Find the revenue of Counter Y. (iii)(b) Next day every price is cut by 10%. If Counter X sells the same quantities, find its new revenue and its loss of revenue.",
+    "questionText": "A craft stall in Rajkot runs three sales points. One day they sold S = \\(\\begin{bmatrix} 29 & 13 & 8 \\\\ 21 & 30 & 16 \\\\ 10 & 29 & 10 \\end{bmatrix}\\) (rows: Counter X, Counter Y, Counter Z; columns: clay diya sets, jute bags, bamboo lamps), and the prices were ₹120 per clay diya set, ₹280 per jute bag, ₹850 per bamboo lamp. Let C be the price column. Based on the above information, answer the following questions: (i) Write the order of S, of C and of SC. (ii) Find the revenue of Counter Y. (iii)(b) Next day every price is cut by 10%. If Counter X sells the same quantities, find its new revenue and its loss of revenue.",
     "answer": "(i) 3 × 3, 3 × 1, 3 × 1 (ii) ₹24,520 (iii)(b) ₹12,528; loss ₹1,392",
     "solutionSteps": [
-      "[1 mark] (i) S is 3 × 3 and P is 3 × 1, so SP is 3 × 1: one revenue per sales point.",
-      "[1 mark] (ii) Row 2 of S times P: 21 × 120 + 30 × 280 + 16 × 850 = ₹24,520.",
+      "[1 mark] (i) S is 3 × 3 and C is 3 × 1, so SC is 3 × 1: one revenue per sales point.",
+      "[1 mark] (ii) Row 2 of S times C: 21 × 120 + 30 × 280 + 16 × 850 = ₹24,520.",
       "[1 mark] (iii)(b) New prices ₹108, ₹252, ₹765; new revenue = 29 × 108 + 13 × 252 + 8 × 765 = ₹12,528.",
       "[1 mark] Loss = 13,920 − 12,528 = ₹1,392."
     ],
