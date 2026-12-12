@@ -36,6 +36,7 @@ const { chooseNonce } = require('./fence.cjs');
 const { GRADING_RESPONSE_SCHEMA, GRADING_RESPONSE_SCHEMA_AUTODETECT, GRADING_RESPONSE_SCHEMA_INVENTORY } = require('./schema.cjs');
 const { normaliseQuestionResult, inventoryStable } = require('./postprocess.cjs');
 const c12Chunks = require('./c12Chunks.cjs'); // C12-GRADER-RULES-1: Class 12 papers are chunked by marks
+const c12Consensus = require('./c12Consensus.cjs'); // C12-GRADER-CONSENSUS-1: Class 12 4/5-markers graded twice (job path only)
 const secondLookLib = require('./secondLook.cjs');
 const locateLib = require('./locate.cjs');
 const timingLib = require('./timing.cjs');
@@ -376,9 +377,11 @@ function createGradingCore(deps) {
       responseSchema: autoDetect ? GRADING_RESPONSE_SCHEMA_AUTODETECT : inventory ? GRADING_RESPONSE_SCHEMA_INVENTORY : GRADING_RESPONSE_SCHEMA,
       // TELEMETRY hints only — geminiClient's buildBody reads a closed key set, so neither
       // reaches the wire. A single question carries its marks band; a set carries none.
-      workloadClass: single ? 'grade-single' : uploadByNumber.size > 0 ? 'grade-batch' : 'worksheet',
+      // C12-GRADER-CONSENSUS-1: a consensus re-grade carries its own label (c.workloadClass); every other call: as before.
+      workloadClass: c.workloadClass || (single ? 'grade-single' : uploadByNumber.size > 0 ? 'grade-batch' : 'worksheet'),
       // C12-GRADER-RULES-1: a Class 12 grading call carries a fixed seed (c12Chunks.cjs); every other call's config is unchanged.
-      ...(c12Chunks.isClass12Group(questions) && !c12Chunks.C12_SEED_OFF ? { seed: c12Chunks.C12_GRADING_SEED } : {}),
+      // C12-GRADER-CONSENSUS-1: a consensus re-grade passes its own seed (c.seed); absent, the fixed seed as before.
+      ...(c12Chunks.isClass12Group(questions) && !c12Chunks.C12_SEED_OFF ? { seed: Number.isInteger(c.seed) ? c.seed : c12Chunks.C12_GRADING_SEED } : {}),
       ...(single ? { marks: Number(questions[0] && questions[0].marks) || 1 } : {}),
       // C8 · the per-call time budget (read by geminiClient, never sent) and the chunk's
       // identity for the golden replay (lib/replay.cjs keys stored calls on it).
@@ -677,6 +680,13 @@ function createGradingCore(deps) {
         : planChunks(g.questions, chunked ? chunkSize : Math.max(1, g.questions.length));
       for (const qs of plan) chunks.push({ model: g.model, subject: g.subject, questions: qs });
     }
+    // C12-GRADER-CONSENSUS-1 (c12Consensus.cjs): on a BACKGROUND JOB only, the Class 12 questions worth ≥ 4 marks that go to the
+    // model are graded again. Empty for every Class 10 paper, every synchronous request and with C12_CONSENSUS_DISABLED=1 — then
+    // nothing below differs from before.
+    const consensusIds = job && !single && !autoDetect && !c12Consensus.consensusDisabled(process.env)
+      ? questions.map((q, i) => i).filter((i) => !deterministic.has(i) && c12Consensus.isConsensusEligible(questions[i]))
+      : [];
+    const consensusSet = new Set(consensusIds);
 
     // The per-question context of the ONE normaliser — shared by the final results below and the
     // job's per-part rows (onPartSettled), so a row judged on its own part differs from its final
@@ -724,7 +734,9 @@ function createGradingCore(deps) {
         const result = normaliseQuestionResult(q, raw ? structuredClone(raw) : null, normCtx(q, own, null, siblings));
         // GRADE-SECOND-LOOK-1 (review #5): a row the second look may still change is never published as final.
         const mayLookAgain = inventoryPossible && secondLookOn && secondLookLib.SECOND_LOOK_REASONS.includes(result && result._reason);
-        const final = !mayLookAgain && (!inventoryPossible || unread || inventoryStable(own, raw));
+        // C12-GRADER-CONSENSUS-1: a row the consensus may still replace is provisional until the paper ends.
+        const mayRegrade = consensusSet.has(idOf.get(q)) && result && result._reason === 'graded';
+        const final = !mayLookAgain && !mayRegrade && (!inventoryPossible || unread || inventoryStable(own, raw));
         return { index: idOf.get(q), final, result };
       });
     };
@@ -750,6 +762,18 @@ function createGradingCore(deps) {
       paperHasAnyTyped: questions.some((q) => String((q && q.textAnswer) || '').trim().length > 0),
       paperAnyScheme: questions.some((q) => Array.isArray(q.solutionSteps) && q.solutionSteps.length > 0),
     };
+    // C12-GRADER-CONSENSUS-1 (only when needed): trigger (a) — a flagged page holds the answer — is known now (the request's
+    // pageQuality + the locate map), so THOSE questions' run 2 starts NOW, beside run 1. Triggers (b)/(c) need run 1's reply
+    // (finishConsensus). Never rejects.
+    const consensusMeters = [];
+    const consensusCalls = { n: 0, byRun: { 2: 0, 3: 0 }, capped: 0 };
+    const flaggedPages = consensusIds.length > 0 ? c12Consensus.flaggedPagesOf(input.pageQuality) : new Set();
+    const earlyIds = consensusIds.filter((i) => c12Consensus.pageTrigger(questions[i], located, flaggedPages));
+    const consensusRun2 = earlyIds.length > 0
+      ? runConsensusPass({ run: 2, ids: earlyIds, questions, chunks, ctx, job, callDeadlineAt, normCtx, consensusMeters, consensusCalls, minLeftMs: c12Consensus.EARLY_MIN_MS })
+        // Review note ii: handled HERE, at once — if run 1 throws before finishConsensus awaits this, it is never an unhandled rejection.
+        .catch((e) => { console.warn(label + ' c12 consensus run 2 failed (first grading kept): ' + (e && e.message ? e.message : e)); return new Map(); })
+      : Promise.resolve(new Map());
     const settled = await Promise.allSettled(chunks.map((c) => {
       const p = gradeChunk(c, ctx);
       if (!onPartSettled) return p;
@@ -827,6 +851,7 @@ function createGradingCore(deps) {
     }
     const modelUsed = modelsUsed.length ? modelsUsed.join('+') : (routerMode ? 'none' : chosenModel);
     if (!anyOk) {
+      for (const { meter } of consensusMeters) settleMeterGroup(meter, 0); // C12-GRADER-CONSENSUS-1: never charged
       // Every chunk failed. A provider error (timeout, HTTP failure) keeps each handler's own
       // 500 path, as before; replies that were all unusable are { ok:false } (its 200 copy).
       if (firstError) throw firstError;
@@ -867,6 +892,12 @@ function createGradingCore(deps) {
       notGradedById.has(i) ? null : rawById.get(i) || null,
       normCtx(q, inventoryById.get(i) || null, notGradedById.get(i) || null, siblingsById.get(i) || null),
     ));
+    // C12-GRADER-CONSENSUS-1: the comparison (and any third run) runs BESIDE the second look below: the consensus replaces only rows
+    // run 1 GRADED, the second look only rows it did not, so the two never touch the same question. Never rejects.
+    const consensusDone = consensusIds.length > 0
+      ? finishConsensus({ ids: consensusIds, earlyIds, run2: consensusRun2, results, questions, chunks, ctx, job, callDeadlineAt, normCtx, consensusMeters, consensusCalls, label, timingSink })
+        .catch((e) => { console.warn(label + ' c12 consensus failed (first grading kept): ' + (e && e.message ? e.message : e)); })
+      : null;
     // GRADE-SECOND-LOOK-1 — ONE extra call on a one-document paper whose first reading left questions
     // "not found" / "no working": look again for THOSE questions only, by content (secondLook.cjs). A
     // rescue replaces a result only when every guard passes; anything else keeps the first reading.
@@ -881,6 +912,14 @@ function createGradingCore(deps) {
         console.warn(label + ' second look failed (first reading kept): ' + (e && e.message ? e.message : e));
       }
     }
+    // Review note v: when the consensus replaced any question's grading with run 2's or 3's, run 1's paper summary (written about run
+    // 1's marks) is DROPPED, exactly as after a second-look rescue with no summary of its own: a consensus run graded only its own
+    // question(s), so it has no paper-level summary to offer, and a stale one could contradict the marks shown.
+    const consensusOutcome = consensusDone ? await consensusDone : null;
+    if (consensusOutcome && consensusOutcome.changed > 0) summary = '';
+    // C12-GRADER-CONSENSUS-1: the consensus calls are the platform's cost, never the student's (share 0: the premium meter and
+    // the checks are unchanged; the global cost ledger still records them, as workload 'grade-consensus').
+    for (const { meter } of consensusMeters) settleMeterGroup(meter, 0);
     // A17 ruling 5 · the premium meter counts graded questions only: each call's usage is written
     // scaled by the chargeable share of the questions IT graded (0 when none was graded). A chunk's
     // failed first attempt and its retries are metered against their own questions the same way.
@@ -903,6 +942,122 @@ function createGradingCore(deps) {
       });
     }
     return { ok: true, results, summary, modelUsed, detection, chunkCount: chunks.length };
+  }
+
+  /**
+   * C12-GRADER-CONSENSUS-1 — ONE independent re-grade (run 2 or 3) of the questions `ids`, with the same prompt builder, schema and
+   * chunk planner as run 1 (planChunksByMarks, here at most CONSENSUS_MAX_MARKS_PER_CALL marks per call, within each routed group;
+   * at most MAX_RUN2_CALLS / MAX_RUN3_CALLS calls per paper), its own seed and the
+   * 'grade-consensus' workload label. One attempt per chunk, no retry, each call capped by the job's per-call cap and call deadline.
+   * Never throws. Resolves Map(question id → post-processed result | null).
+   */
+  async function runConsensusPass({ run, ids, questions, chunks, ctx, job, callDeadlineAt, normCtx, consensusMeters, consensusCalls, minLeftMs }) {
+    const out = new Map(ids.map((i) => [i, null]));
+    // `minLeftMs` is measured against the time left before the job's call deadline; each call is then capped as run 1's are.
+    const wallLeft = callDeadlineAt - now();
+    if (!(wallLeft >= minLeftMs)) return out;
+    const left = Math.min(job.perCallMs, wallLeft);
+    const groupsOf = new Map();
+    for (const i of ids) {
+      const chunk = chunks.find((c) => c.questions.includes(questions[i])) || chunks[0];
+      const key = chunk.model + '\u0000' + subjectModeOf(chunk.subject);
+      if (!groupsOf.has(key)) groupsOf.set(key, { chunk, qs: [] });
+      groupsOf.get(key).qs.push(questions[i]);
+    }
+    const parts = [];
+    for (const { chunk, qs } of groupsOf.values()) {
+      for (const p of c12Chunks.planChunksByMarks(qs, { maxMarks: c12Consensus.CONSENSUS_MAX_MARKS_PER_CALL, maxQuestions: Math.max(1, Math.floor(job.chunkQuestions) || 1) })) parts.push({ chunk, qs: p });
+    }
+    // Review note iii: the per-paper cap on extra calls, reserved synchronously (early and late passes share run 2's cap).
+    const cap = run === 3 ? c12Consensus.MAX_RUN3_CALLS : c12Consensus.MAX_RUN2_CALLS;
+    const room = Math.max(0, cap - consensusCalls.byRun[run]);
+    if (parts.length > room) consensusCalls.capped += parts.length - room;
+    parts.splice(room);
+    consensusCalls.byRun[run] += parts.length;
+    const seed = c12Chunks.C12_GRADING_SEED + run - 1;
+    await Promise.all(parts.map(async ({ chunk, qs }) => {
+      const nums = new Set(qs.map((q) => Number(q.qNumber)));
+      consensusCalls.n += 1;
+      const a = await attemptChunk({
+        model: chunk.model, questions: qs, uploadByNumber: new Map([...ctx.uploadByNumber].filter(([n]) => nums.has(n))), document: ctx.document,
+        subject: chunk.subject, single: false, autoDetect: null, label: ctx.label, attempt: 1, timeoutMs: left, deadlineAt: callDeadlineAt,
+        others: ctx.document ? Math.max(0, ctx.total - qs.length) : 0, chunkKey: 'c12cons' + run + ':' + qs.map((q) => 'q' + ctx.idOf.get(q)).join('+'),
+        nonce: ctx.nonce, paperHasAnyTyped: ctx.paperHasAnyTyped, paperAnyScheme: ctx.paperAnyScheme, meters: consensusMeters,
+        timingSink: null, located: ctx.located, seed, workloadClass: c12Consensus.C12_CONSENSUS_WORKLOAD,
+      });
+      if (!a || !a.results) return;
+      const byNumber = new Map();
+      for (const r of a.results) if (r && r.qNumber != null) byNumber.set(Number(r.qNumber), r);
+      const partial = Boolean(ctx.document) && qs.length < ctx.total;
+      for (const q of qs) {
+        const raw = byNumber.get(Number(q.qNumber)) || null;
+        if (!raw) continue;
+        const n = Number(q.qNumber);
+        const inv = a.inventory ? { present: a.inventory.has(n), firstLines: [...(a.inventory.get(n) || [])], partial } : null;
+        try {
+          out.set(ctx.idOf.get(q), normaliseQuestionResult(q, structuredClone(raw), normCtx(q, inv, null, siblingStepsOf(byNumber, qs, q))));
+        } catch { /* an unusable reading is simply not used */ }
+      }
+    }));
+    return out;
+  }
+
+  /**
+   * C12-GRADER-CONSENSUS-1 — decide which eligible questions are re-graded (only when needed: the page trigger started its run 2
+   * beside run 1; the key / legibility triggers read run 1's result and start theirs now, with at least LATE_MIN_MS left), compare,
+   * and where run 1 and run 2 differ by more than 1 mark run 3 decides and the median-total run is used WHOLE. Mutates `results` only
+   * at the indices whose chosen run is 2 or 3; every compared question's final result carries the internal, NON-enumerable
+   * `_consensus` = { runs: [marks…], chosen, reason, triggers } (never serialised to a student).
+   */
+  async function finishConsensus({ ids, earlyIds, run2, results, questions, chunks, ctx, job, callDeadlineAt, normCtx, consensusMeters, consensusCalls, label, timingSink }) {
+    const early = new Set(earlyIds);
+    const triggersOf = new Map();
+    for (const i of ids) {
+      if (c12Consensus.gradedMarksOf(results[i]) === null) continue; // not graded by run 1: nothing to compare (kept as today)
+      if (c12Consensus.objectiveResult(results[i])) continue; // graded as objective (1 or 0 on the option): never re-graded
+      const t = (early.has(i) ? ['page'] : []).concat(c12Consensus.resultTriggers(questions[i], results[i]));
+      if (t.length > 0) triggersOf.set(i, t);
+    }
+    const lateIds = [...triggersOf.keys()].filter((i) => !early.has(i));
+    const [firstPass, latePass] = await Promise.all([
+      run2,
+      lateIds.length > 0
+        ? runConsensusPass({ run: 2, ids: lateIds, questions, chunks, ctx, job, callDeadlineAt, normCtx, consensusMeters, consensusCalls, minLeftMs: c12Consensus.LATE_MIN_MS })
+        : Promise.resolve(new Map()),
+    ]);
+    const second = new Map([...firstPass, ...latePass]);
+    const compared = [...triggersOf.keys()];
+    const runs = new Map(compared.map((i) => [i, [results[i], second.get(i) || null]]));
+    const marksOf = (i) => runs.get(i).map((r) => c12Consensus.gradedMarksOf(r));
+    const third = compared.filter((i) => c12Consensus.decide(marksOf(i)).needThird);
+    if (third.length > 0) {
+      // Too little time left, a failed call or an unreadable reply → that question's third mark is null → run 1 stands.
+      const run3 = await runConsensusPass({ run: 3, ids: third, questions, chunks, ctx, job, callDeadlineAt, normCtx, consensusMeters, consensusCalls, minLeftMs: c12Consensus.LATE_MIN_MS });
+      for (const i of third) runs.get(i).push(run3.get(i) || null);
+    }
+    let changed = 0;
+    let agreed = 0;
+    let fallback = 0;
+    const byTrigger = { page: 0, key: 0, legibility: 0 };
+    const lines = [];
+    for (const i of compared) {
+      const m = marksOf(i);
+      const { chosen, reason } = c12Consensus.decide(m);
+      const triggers = triggersOf.get(i);
+      for (const t of triggers) byTrigger[t] += 1;
+      if (reason === 'agree') agreed += 1;
+      if (reason === 'second-unusable' || reason === 'third-unusable') fallback += 1;
+      if (chosen !== 1) { results[i] = runs.get(i)[chosen - 1]; changed += 1; }
+      Object.defineProperty(results[i], '_consensus', { value: Object.freeze({ runs: m, chosen, reason, triggers: Object.freeze(triggers.slice()) }), configurable: true });
+      lines.push('q' + i + ' [' + triggers.join('+') + '] ' + m.map((v) => (v === null ? '-' : String(v))).join('/') + '>' + chosen + ' ' + reason);
+    }
+    // Numbers only (question position, trigger names, marks, run, reason) — never content.
+    console.log(label + ' [c12-consensus] ' + ids.length + ' eligible, ' + compared.length + ' triggered, ' + consensusCalls.n + ' extra call(s)' + (lines.length ? ': ' + lines.join('; ') : ''));
+    if (timingSink) {
+      timingSink.consensus = { eligible: ids.length, compared: compared.length, calls: consensusCalls.n, agreed, third: third.length, changed, fallback,
+        page: byTrigger.page, key: byTrigger.key, legibility: byTrigger.legibility, capped: consensusCalls.capped };
+    }
+    return { changed };
   }
 
   /**
