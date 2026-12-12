@@ -173,6 +173,38 @@ const RETIRED_BASE = /^\/app(?:\/|$)/;
 export interface PinEnv {
   VERCEL_DEPLOYMENT_ID?: string;
   VERCEL_SKEW_PROTECTION_ENABLED?: string;
+  /** STAGING-API-ORIGIN-1 — see `stagingApiCookie`. Set ONLY as a Preview variable scoped to one branch. */
+  LT_API_ORIGIN?: string;
+}
+
+/**
+ * STAGING-API-ORIGIN-1 — let ONE branch's Vercel PREVIEWS call the STAGING Railway backend,
+ * with production untouched.
+ *
+ * vercel.json cannot read environment variables, and this middleware's matcher deliberately
+ * never runs on /api or /shared-api (no extra hop on any API call). So the switch is split:
+ *
+ *   1. HERE: when `LT_API_ORIGIN` equals exactly STAGING_API_ORIGIN, a document response also
+ *      sets the session cookie `lt_api_staging=1` (Path=/, so the browser sends it on /api).
+ *   2. vercel.json: two rewrites placed BEFORE the production /api and /shared-api proxies send
+ *      a request to STAGING_API_ORIGIN only when BOTH the cookie is `1` AND the host ends in
+ *      `.vercel.app`. Every other request falls through to the production rewrites, unchanged.
+ *
+ * ★ PRODUCTION CANNOT REACH STAGING. www.lazytopper.com / lazytopper.com never end in
+ *   `.vercel.app`, so a forged cookie there changes nothing; and with the variable unset (it is
+ *   set nowhere in Production) no cookie is ever issued and no response gains a header.
+ * ★ FAIL CLOSED TO PRODUCTION. Any other value of `LT_API_ORIGIN` (a typo, another URL) issues
+ *   nothing: only the one origin hard-coded in vercel.json can be selected. A test asserts the
+ *   constant below equals the vercel.json destinations.
+ */
+export const STAGING_API_ORIGIN = "https://lazytopper-production-staging.up.railway.app";
+export const STAGING_API_COOKIE_NAME = "lt_api_staging";
+
+/** The staging-switch cookie, or null (= nothing issued) unless the variable names the staging origin exactly. */
+export function stagingApiCookie(env: PinEnv): string | null {
+  const origin = typeof env.LT_API_ORIGIN === "string" ? env.LT_API_ORIGIN.trim().replace(/\/+$/, "") : "";
+  if (origin !== STAGING_API_ORIGIN) return null;
+  return `${STAGING_API_COOKIE_NAME}=1; Path=/; Secure; HttpOnly; SameSite=Lax`;
 }
 
 /** A document request — not an asset, an API call, a static file or a retired base URL. */
@@ -251,14 +283,27 @@ export function serveRequest(
     rewriteTo = null;
   }
 
+  // STAGING-API-ORIGIN-1 — a second Set-Cookie, documents only, and only when the Preview variable
+  // names the staging origin. Unset (production): null, and every line below behaves as before.
+  let stagingCookie: string | null = null;
+  try {
+    stagingCookie = isDocumentRequest(request) ? stagingApiCookie(readEnv()) : null;
+  } catch {
+    stagingCookie = null;
+  }
+  // Two Set-Cookie headers cannot share a Record key, so the tuple form is used ONLY when the
+  // staging cookie exists; otherwise the exact Record from before is passed through.
+  const init: HeadersInit =
+    stagingCookie === null ? headers : [...Object.entries(headers), ["set-cookie", stagingCookie]];
+
   try {
     if (rewriteTo !== null) {
       const destination = new URL(request.url);
       destination.pathname = rewriteTo;
-      return rewrite(destination, { headers });
+      return rewrite(destination, { headers: init });
     }
-    if (Object.keys(headers).length === 0) return undefined;
-    return next({ headers });
+    if (Object.keys(headers).length === 0 && stagingCookie === null) return undefined;
+    return next({ headers: init });
   } catch {
     return pinned;
   }
