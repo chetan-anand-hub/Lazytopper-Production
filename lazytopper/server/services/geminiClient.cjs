@@ -135,6 +135,9 @@ const WORKLOAD_CLASSES = Object.freeze([
   'step-solution',
   'more-like-this',
   'warm-pool',
+  // C12-GRADER-CONSENSUS-1: the extra grading of a Class 12 4/5-marker (grading/c12Consensus.cjs) — its own label so its cost is
+  // visible apart from the grade it checks (token telemetry and the global aiCostDaily ledger split by this axis).
+  'grade-consensus',
 ]);
 const UNCLASSIFIED_WORKLOAD = 'unclassified';
 
