@@ -3,7 +3,7 @@
 import { PACK_SAMPLES, sampleMeta, samplePackName } from "../../src/lib/packs/packSamples";
 import { buildPackSample } from "../../src/lib/packs/packSampleBuild";
 import { PACK_MINI_SAMPLES, miniSampleBonusLine, miniSampleHeadline } from "../../src/lib/packs/packMiniSamples";
-import { buildMiniSample } from "../../src/lib/packs/packMiniSampleBuild";
+import { buildMiniSample, miniPartPaper } from "../../src/lib/packs/packMiniSampleBuild";
 import { packSummaryRows } from "../../src/lib/packs/packManifest";
 import { PACK_PRICE_INR, packPriceLabel } from "../../src/services/packs";
 
@@ -25,6 +25,7 @@ declare global {
     __genMini?: (id: string, nowIso: string) => Promise<string[]>;
     __miniIds?: string[];
     __miniClosing?: (id: string) => MiniClosing;
+    __miniHasCover?: (id: string) => Promise<boolean>;
   }
 }
 
@@ -42,6 +43,12 @@ const miniSpec = (id: string) => {
 };
 window.__miniIds = PACK_MINI_SAMPLES.map((s) => s.id);
 window.__genMini = async (id: string, nowIso: string) => buildMiniSample(miniSpec(id), nowIso);
+// WM-FREE-1: does the first questions piece start with the pack's own cover (buildMiniSample: part 0's file has a cover)? That page
+// carries no watermark of its own, so the generator stamps it.
+window.__miniHasCover = async (id: string) => {
+  const spec = miniSpec(id);
+  return Boolean((await miniPartPaper(spec, spec.parts[0])).file.source.cover);
+};
 window.__miniClosing = (id: string) => {
   const spec = miniSpec(id);
   const target = spec.target === "all" ? undefined : spec.target;

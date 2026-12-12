@@ -752,6 +752,9 @@ describe("SPEED-CI-3 — in-app browsers get the door; a web view without storag
       // INAPP-PAY-1: read when a checkout starts (event flag) or after a closed pay sheet (rescue card). INAPP-PAY-CHOICE-1: also when a
       // buy area mounts (the extra option, signed-out in-app visitors only); that is NOT a first frame of /check-improve.
       "utils/inAppPay.ts",
+      // PAY-DROPOFF-1: read once, only on a page opened from our own hand-off link (`via=inapp`), into the `inapp_hop_arrived`
+      // event (coarse UaClass label). Called from the pay guard host (selling pages only); nothing renders from it.
+      "utils/inAppPayFirst.ts",
     ]);
   });
 

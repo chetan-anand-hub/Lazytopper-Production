@@ -60,6 +60,9 @@ beforeEach(() => {
   resetInAppPayFirst();
   resetInAppGuard();
   vi.stubEnv("VITE_PAYMENTS_ENABLED", "true");
+  // PAY-DROPOFF-1: this suite pins the automatic-hop behaviour, which copy-first replaced on Android Instagram / Facebook. With its
+  // kill switch on, the app is exactly as before, so every case below still holds there (copy-first: utils/inAppPayDropoff.test.tsx).
+  vi.stubEnv("VITE_INAPP_COPY_FIRST_DISABLED", "1");
 });
 afterEach(() => {
   cleanup();
