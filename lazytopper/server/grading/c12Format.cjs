@@ -112,9 +112,13 @@ function braceEnd(line, j) {
    - ECF: the comment explains a carried-forward value ("correct working from your earlier value", "carried forward", "ECF",
      "step 2", "previous step") — a genuine ECF tick keeps its marks: the error it names belongs to another step.
    - WEAK: "should be", "instead of", "does not match" without a verdict word — wrongness only implied. */
-const VERDICT = /\b(incorrect(?:ly)?|wrong(?:ly)?|erroneous|errors?|mistakes?|mistaken|slips?|miscalculat\w*|not correct)\b/i;
+const VERDICT = /\b(incorrect(?:ly)?|wrong(?:ly)?|erroneous|errors?|mistakes?|mistaken|slips?|miscalculat\w*|not correct|inaccurate|invalid|not valid|flawed|faulty|misappl\w+|misus\w+|miscop\w+)\b/i;
 const WEAK = /\b(should (?:be|have been)|instead of|does not (?:match|follow|equal))\b/i;
-const NEGATED = /\b(?:no|not an?|without(?: any)?|free of|avoid(?:s|ed|ing)?|avoiding)\s+(?:the\s+|any\s+|a\s+)?(?:common\s+|usual\s+|typical\s+)?(?:errors?|mistakes?|slips?)\b|\bnot (?:incorrect|wrong)\b|\berror-free\b|\bcommon (?:errors?|mistakes?|slips?)\b/gi;
+const NEGATED = /\b(?:no|not an?|without(?: any)?|free of|avoid(?:s|ed|ing)?|avoiding)\s+(?:the\s+|any\s+|a\s+)?(?:common\s+|usual\s+|typical\s+)?(?:errors?|mistakes?|slips?)\b|\bnot (?:incorrect|wrong)\b|\berror-free\b|\bcommon (?:errors?|mistakes?|slips?)\b|\b(?:a |the )?common (?:wrong|incorrect) [\w-]+|\b(?:correct(?:ed|s|ing)|fix(?:ed|es|ing)|rectif(?:ied|ies|ying)|spott(?:ed|ing)|caught|notic(?:ed|ing)|identif(?:ied|ies|ying))\s+(?:(?:the|an?|their|your|his|her|own|earlier|previous|initial|its)\s+)*(?:wrong|incorrect|erroneous|errors?|mistakes?|slips?)\b/gi;
+/* C12-GRADER-RULES-1 (owner ruling 12 Dec 2026 (1)): a step that rests on a WRONG SET-UP — a wrong formula / method / matrix / system /
+   equation / model / limits / region — is not a carried value, so its comment is never a genuine ECF tick ("✓ Calculated from wrong
+   matrix formula", live r9 Q4 step 5). A wrong VALUE carried ("from your wrong value of |A|") is still ECF. */
+const SETUP_WRONG = /\b(?:wrong(?:ly)?|incorrect(?:ly)?|erroneous|invalid|flawed)\s+(?:[\w⁻¹ᵀ^()'-]+\s+){0,2}?(?:set[- ]?ups?|formula[es]?|formulae|methods?|matri(?:x|ces)|systems?|equations?|models?|limits?|regions?|integrands?|substitutions?|approach(?:es)?|relations?|configurations?)\b|\b(?:set[- ]?up|formula|method|system|equation|matrix)\s+(?:is|was)\s+(?:wrong|incorrect)\b/i;
 const ECF = /\b(ECF|carr(?:y|ies|ied|ying)\b[^.;]{0,20}\bforward|carried-forward|follows? (?:correctly )?from|(?:from|using|with|on|of) (?:your|the) (?:own )?(?:earlier|previous|wrong|incorrect|carried)\b|(?:earlier|previous) (?:step|part|line|value|result|answer|error|slip|mistake)s?|consistent with your|step \d+|part \(?[ivx\d]+\)?)/i;
 const SAYS_WRONG = VERDICT;
 
@@ -125,10 +129,11 @@ function statusContradiction(step) {
   const live = ann.replace(NEGATED, ' ');
   const verdict = VERDICT.test(live);
   const weak = !verdict && WEAK.test(live);
-  const ecf = ECF.test(ann);
+  const setUp = SETUP_WRONG.test(live);
+  const ecf = !setUp && ECF.test(ann);
   const corrected = typeof step.correctedWorking === 'string' && step.correctedWorking.trim().length > 0;
   if (!verdict && !weak && !corrected) return null;
-  return { verdict, weak, ecf, corrected, saysWrong: verdict || weak };
+  return { verdict, weak, ecf, setUp, corrected, saysWrong: verdict || weak };
 }
 
 /* (3) The model may still delimit some maths of its own accord. Every server check (inventory first-line
@@ -166,4 +171,4 @@ function display(text, restore) {
   return delimitLatex(restore && restore.has(text) ? restore.get(text) : text); // the model's own spans kept; gaps between them scanned too
 }
 
-module.exports = { delimitLatex, statusContradiction, SAYS_WRONG, undelimit, undelimitRaw, display };
+module.exports = { delimitLatex, statusContradiction, SAYS_WRONG, SETUP_WRONG, undelimit, undelimitRaw, display };

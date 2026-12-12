@@ -1467,6 +1467,78 @@ const FUDGED_LATER_ANNOTATION = 'This follows from a factorisation that does not
 const FUDGED_NOTE = 'Your factorisation does not multiply out to your own quadratic (which has no real roots), so the roots and the answer that follow from it cannot earn marks, even though the final number looks right. Check a factorisation by expanding it.';
 const ECF_AFTER_FLAG_ANNOTATION = 'Worked correctly from your own earlier value (error carried forward), so no further mark is lost here.';
 
+/* C12-GRADER-RULES-1 · OWNER RULINGS 12 Dec 2026 (1)(3)(4)(5) · CLASS 12 ONLY (called from the examClass === 12 block).
+   Live r9 Q4 (C12M-PYQ-2026-33a, 3 runs 2.5 / 3.5 / 4 against ~2): the student solved X = A⁻¹B where the system is AᵀX = B; the model
+   charged the set-up step (0, "conceptual") and then ticked the solving step at full marks ("✓ Calculated from wrong matrix formula").
+   Within ONE part, once a step is a WRONG SET-UP (mistakeType "conceptual", no marks), a LATER step of that part that still holds marks
+   earns nothing when it depends on the set-up. Dependency is read from explicit signals only:
+     - its comment says it was carried / worked from the earlier or wrong work (ECF, "carried forward", "from student's …", "resulting
+       from", "due to using …"), or names a wrong formula / method / matrix / system (c12Format.SETUP_WRONG);
+     - it is a check / verification step (ruling 3: a check applied to a wrong value earns nothing);
+     - it is the answer step (the last step with working) and the final values are wrong — the key comparison says 'mismatch' or the
+       model itself said finalAnswerCorrect: false (ruling 5: a wrong answer from a wrong method does not lose only ½).
+   A pure statement / presentation step is left to its own merits (except as the answer step). The loss is charged ONCE, on the set-up
+   step (zeroedBy, as the departure and fudged-factorisation ledgers). Without a set-up error, an answer step at FULL marks whose final
+   values the key comparison finds wrong loses ½ — unless an earlier value slip in its part explains it (CBSE ECF: copied / performed
+   slips still carry forward in Class 12). */
+const C12_DEPENDS = /\b(?:ECF|carr(?:y|ies|ied|ying)\b[^.;]{0,20}\bforward|carried-forward|follows? (?:correctly )?from|(?:from|using|with|on|of|based on) (?:(?:the|your|this|that|their|his|her|student'?s|own)\s+){0,2}(?:earlier|previous|above|wrong|incorrect|carried|erroneous)\b|(?:from|using|with|on) (?:the )?(?:student'?s|your) (?:own )?\w+|(?:resulting|results?|arising|derived|obtained|computed|calculated) from|due to (?:the |using |solving |taking |applying )|because of (?:the )?(?:wrong|incorrect)|consistent with (?:your|the)|step \d+)/i;
+const C12_CHECK = /\b(?:verif\w*|check(?:s|ed|ing)?|cross-check\w*)\b/i;
+const C12_STATEMENT = /^\s*(?:stat(?:e|es|ed|ing|ement)|conclu\w*|final statement|writing the (?:final )?(?:answer|conclusion|result)|hence\b)/i;
+const C12_SETUP_LATER_ANNOTATION = (n) => 'Uses the wrong set-up from step ' + n + ', so no marks (CBSE: cumulative error from a wrong method earns nothing).';
+const C12_KEY_FINAL_ANNOTATION = 'Your final values do not match the correct answer — re-check this step.';
+const C12_ENDED = ['unattempted', 'missing', 'withdrawn'];
+function c12SetUpDependents(steps, { q, raw, zeroedBy, departures, onZero }) {
+  if (!steps.length || (departures && departures.length)) return null;
+  let fi = -1;
+  steps.forEach((s, i) => { if (!C12_ENDED.includes(s.status) && String(s.studentWork || '').trim()) fi = i; });
+  let keyCheck = 'skip';
+  if (q && q.finalAnswer && fi >= 0) keyCheck = compareFinalAnswer(String((raw && raw.studentFinalAnswer) || '') || steps[fi].studentWork || '', q.finalAnswer, { examClass: 12 });
+  const statedWrong = raw && (raw.finalAnswerCorrect === false || raw.finalAnswerCorrect === 'false');
+  const finalWrong = keyCheck === 'mismatch' || (statedWrong && keyCheck !== 'match');
+  const setUpOf = new Map(); // part -> index of its first wrong set-up
+  const zeroed = [];
+  steps.forEach((s, i) => {
+    if (zeroedBy.has(i) || C12_ENDED.includes(s.status)) return;
+    const k = partKey(s.part);
+    if (!setUpOf.has(k)) {
+      if (s.mistakeType === 'conceptual' && !(Number(s.marksAwarded) > 0)) setUpOf.set(k, i);
+      return;
+    }
+    if (!(Number(s.marksAwarded) > 0)) return;
+    const ann = String(s.teacherAnnotation || '');
+    const desc = String(s.description || '');
+    const statement = s.mistakeType === 'presentation' || C12_STATEMENT.test(desc);
+    const answerStep = i === fi && finalWrong;
+    const depends = answerStep || (!statement && (C12_DEPENDS.test(ann) || c12Format.SETUP_WRONG.test(ann) || C12_CHECK.test(desc) || C12_CHECK.test(ann)));
+    if (!depends) return;
+    const si = setUpOf.get(k);
+    s.marksAwarded = 0;
+    s.status = 'incorrect';
+    s.mistakeType = null;
+    s._ecf = false;
+    s._flagged = true;
+    s.teacherAnnotation = '× ' + C12_SETUP_LATER_ANNOTATION(steps[si].stepNumber != null ? steps[si].stepNumber : si + 1);
+    Object.defineProperty(s, '_c12SetUpOf', { value: si, enumerable: false, configurable: true, writable: true });
+    zeroedBy.set(i, si);
+    zeroed.push(i);
+  });
+  let keyHalf = null;
+  if (keyCheck === 'mismatch' && fi >= 0 && !zeroedBy.has(fi)) {
+    const f = steps[fi];
+    const k = partKey(f.part);
+    const slipBefore = steps.some((t, j) => j < fi && partKey(t.part) === k && VALUE_SLIPS.has(t.mistakeType) && (Number(t.marksAwarded) < t._available || t.marksDeducted > 0));
+    if (!setUpOf.has(k) && !slipBefore && f._available > 0 && Number(f.marksAwarded) >= f._available) {
+      f.marksAwarded = half(f.marksAwarded - 0.5);
+      f.status = f.marksAwarded > 0 ? 'partial' : 'incorrect';
+      f.teacherAnnotation = (f.marksAwarded > 0 ? '½ ' : '× ') + C12_KEY_FINAL_ANNOTATION;
+      f._flagged = true;
+      keyHalf = fi;
+    }
+  }
+  if (zeroed.length || keyHalf !== null) onZero();
+  return { zeroed, keyHalf, keyCheck };
+}
+
 /** PR-2b: a rubric point that states the very value the arithmetic check found WRONG was derived
  *  from the student's answer, not the question (GS-M12-a: "Evaluating R² − r² = 8 … (1)", where
  *  1232/308 is 4) — it is dropped rather than shown as the scheme. */
@@ -2046,6 +2118,7 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
           if (c.saysWrong) s._statusContradiction = c.ecf ? 'ecf-tick' : 'comment-says-wrong';
         }
       });
+      c12SetUpDependents(steps, { q, raw, zeroedBy, departures, onZero: () => { noFullMarks = true; } });
     }
     // PR-2b: the model ticked the LATER steps of that part believing the flagged value was right
     // ("✓ Correct values of outer and inner radii" over R = 4.5 from 1232/308 = 8, GS-MM-05.Q4).
@@ -2084,6 +2157,8 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
       }
       // Class 12: a step whose own comment says it is wrong (downgraded above) is not restored by follow-through.
       if (q && q.examClass === 12 && s._statusContradiction === 'downgraded') return;
+      // Class 12 · owner ruling 12 Dec 2026 (3): a check / verification applied to a carried wrong value is not restored either.
+      if (q && q.examClass === 12 && (C12_CHECK.test(String(s.description || '')) || C12_CHECK.test(String(s.teacherAnnotation || '')))) return;
       // a step with NO working shown (blank studentWork) carries nothing forward: it stays charged
       if (slipInPart.has(k) && s.studentWork && (s.marksDeducted > 0 || s.marksAwarded < s._available)) s._ecf = true;
     });
@@ -2216,6 +2291,17 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
       let carried = 0;
       zeroedBy.forEach((src, j) => { if (src === fudged.index) carried += Math.max(0, steps[j]._available - steps[j].marksAwarded); });
       f.marksDeducted = half(half(Math.max(0, f._available - f.marksAwarded)) + carried);
+    }
+    // C12-GRADER-RULES-1: the steps zeroed below a wrong set-up (c12SetUpDependents) are charged ONCE, on the set-up step.
+    if (q && q.examClass === 12) {
+      const sources = new Set();
+      steps.forEach((t) => { if (t._c12SetUpOf != null) sources.add(t._c12SetUpOf); });
+      for (const si of sources) {
+        const f = steps[si];
+        let carried = 0;
+        steps.forEach((t) => { if (t._c12SetUpOf === si) carried += Math.max(0, t._available - t.marksAwarded); });
+        f.marksDeducted = half(half(Math.max(0, f._available - f.marksAwarded)) + carried);
+      }
     }
     if (departures.length === 0) {
       const lost = half(totalMarks - marksAwarded);

@@ -55,6 +55,7 @@ function parseArgs(argv) {
     else if (v === '--full') a.full = true;
     else if (v === '--out-pdf') a.outPdf = argv[++i];
     else if (v === '--json') a.json = argv[++i];
+    else if (v === '--raw') a.raw = true;
     else if (v === '--pages-dir') a.pagesDir = argv[++i];
     else if (v === '--model') a.model = argv[++i];
     else if (v === '--plan-manifest') { a.planManifest = argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : DEFAULT_C12_MANIFEST; }
@@ -240,7 +241,7 @@ export async function runOne({ route, jobCtx }, req0, { pollMs = 250, maxWaitMs 
 }
 
 /** Wraps the model client: one line per model call — kind, chunk, attempt, latency, tokens (thinking included), finish reason. */
-export function meteredCall(callGemini, log) {
+export function meteredCall(callGemini, log, { raw = false } = {}) {
   return async (m, contents, cfg) => {
     const parts = (contents && contents[0] && contents[0].parts) || [];
     const text = parts.filter((p) => typeof p.text === 'string').map((p) => p.text).join('');
@@ -252,6 +253,7 @@ export function meteredCall(callGemini, log) {
       const u = (out && out.raw && out.raw.usageMetadata) || (out && out.usageMetadata) || {};
       Object.assign(row, { ok: true, promptTokens: u.promptTokenCount ?? null, outputTokens: u.candidatesTokenCount ?? null, thinkingTokens: u.thoughtsTokenCount ?? null,
         finish: (out && out.finishReason) || (out && out.raw && out.raw.candidates && out.raw.candidates[0] && out.raw.candidates[0].finishReason) || null });
+      if (raw && row.kind === 'grade' && out && typeof out.text === 'string') row.rawText = out.text; // --raw: the model's reply, for offline replay fixtures
       return out;
     } catch (e) {
       row.error = (e && (e.status ? 'HTTP ' + e.status + ' ' : '') + (e.gradingDeadline ? 'deadline ' : '') + String(e.message || e).slice(0, 120)) || 'error';
@@ -492,7 +494,7 @@ async function main() {
 
   const { callGemini, model } = liveClient(cli);
   const calls = [];
-  const wired = makeRoute(meteredCall(callGemini, calls), model, { jobs: cli.path === 'job' });
+  const wired = makeRoute(meteredCall(callGemini, calls, { raw: !!cli.raw }), model, { jobs: cli.path === 'job' });
   const timing = require(join(ROOT, 'server', 'grading', 'timing.cjs'));
   if (cli.path === 'job') { const jt = timing.jobTiming(); console.log(`path: JOB (as the Test Series runner) · chunks of ${jt.chunkQuestions} · per call ${jt.perCallMs} ms · wall ${jt.wallMs} ms`); } else console.log('path: SYNC handler');
   const rows = [];
@@ -512,6 +514,7 @@ async function main() {
         const qn = r.qMap ? 1 : it.qNumber;
         const row = compare(it, results.find((x) => Number(x.qNumber) === qn));
         if (rep === 1) rows.push(row); // the summary below is run 1's; --repeat adds the stability table
+        else (callLog[callLog.length - 1].rows ||= []).push(row); // later runs' rows kept in the JSON (replay fixtures)
         printRow(row);
         const k = (n + 1) + ':' + it.qNumber;
         if (!runsByQuestion.has(k)) runsByQuestion.set(k, { it, awarded: [] });
