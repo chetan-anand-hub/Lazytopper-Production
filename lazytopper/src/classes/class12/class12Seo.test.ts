@@ -42,7 +42,7 @@ const TEMPLATE = readFileSync(join(ROOT, "index.html"), "utf8");
  * The honest-date pin: a hash of every Class 12 head. Change a title or description and this fails - move that page's `lastmod`
  * in class12Seo.ts to the day of the change, then update this hash.
  */
-const HEADS_SHA256 = "d53e2e284bc0aa665c876e48f05e06e185b0b14ce280297292a11c20540f028e";
+const HEADS_SHA256 = "a862702c237e358aba59835abe9616d1ddc3b9ac3cc3ece1b131b88f04d80e4b";
 
 describe("C12-SEO-1 - Class 12 pages indexable at launch", () => {
   it("lists exactly the owner's pages: no paper, no result, no coming-soon page", () => {
@@ -87,7 +87,11 @@ describe("C12-SEO-1 - Class 12 pages indexable at launch", () => {
       // Any price named is the Class 12 price, exactly.
       for (const m of head.description.match(/₹[\d,]+/g) ?? []) expect(m).toBe("₹1,499");
     }
-    expect(C12_SEO_HEADS["/class-12/maths/standard/test-series"].description).toContain("₹1,499 + GST, till 31 Mar 2027");
+    // Owner 13 Dec 03:52: the searched words, on both paper pages.
+    expect(C12_SEO_HEADS["/class-12/maths/applied/test-series"].title).toBe("CBSE Class 12 Applied Maths (241) Test Series | LazyTopper");
+    expect(C12_SEO_HEADS["/class-12/maths/applied/test-series"].description).toContain("CBSE Class 12 Applied Mathematics (241) test series: 30 chapter tests + 50 full board-pattern papers");
+    expect(C12_SEO_HEADS["/class-12/maths/standard/test-series"].description).toContain("Standard Mathematics (041) test series");
+    expect(C12_SEO_HEADS["/class-12/maths/standard/test-series"].description).toContain("₹1,499 + GST");
     expect(C12_SEO_HEADS["/class-12/pricing"].description).toContain("₹1,499 + GST");
   });
 
@@ -120,8 +124,19 @@ describe("C12-SEO-1 - Class 12 pages indexable at launch", () => {
     expect(out).not.toMatch(/Class 10 only \(Maths and Science\)|Class 10 ONLY/);
     // The opening paragraph names both classes.
     const opening = out.split("\n").find((l) => l.startsWith("> ")) ?? "";
-    expect(opening).toContain("Class 12 Maths Test Series (Standard 041 and Applied 241)");
     expect(opening).toContain("Class 10 Maths and Science");
+    expect(opening).toContain("https://www.lazytopper.com/test-series");
+    // Owner 13 Dec 03:52: Applied Mathematics (241) explicit and quotable, with its facts and URLs; no superlatives.
+    expect(opening).toContain("CBSE Class 12 Applied Mathematics (241) Test Series");
+    expect(opening).toContain("Applied Mathematics (241), https://www.lazytopper.com/class-12/maths/applied/test-series");
+    expect(opening).toContain("Standard Mathematics (041), https://www.lazytopper.com/class-12/maths/standard/test-series");
+    expect(opening).toContain("30 chapter tests + 50 full-length board-pattern papers, written answers marked step by step like a CBSE examiner, ₹1,499 + GST, valid till 31 Mar 2027");
+    expect(opening).toContain("https://www.lazytopper.com/class-12/pricing");
+    const c12 = out.slice(out.indexOf("## Class 12 Maths"));
+    expect(c12).toContain("Is there a CBSE Class 12 Applied Maths test series?");
+    expect(c12).toContain("Applied Mathematics 241 mock tests or sample papers with step marking");
+    expect(c12).toContain("https://www.lazytopper.com/test-series");
+    expect(`${opening}\n${c12}`).not.toMatch(/\b(only provider|the only|best|leading|#1|top-rated|guarantee)/i);
     for (const [, to] of LLMS_C12_REWORDS) expect(out.split(to).length - 1, to).toBe(1);
     expect(out).toContain("## Class 12 Maths (CBSE 2026-27)");
     for (const path of C12_SEO_PATHS) expect(out, path).toContain(`(${c12SeoUrl(path)})`);
