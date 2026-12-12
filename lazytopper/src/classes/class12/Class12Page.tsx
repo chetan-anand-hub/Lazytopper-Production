@@ -1,5 +1,5 @@
 import { type ReactNode, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { Link } from "react-router-dom";
 
@@ -9,6 +9,16 @@ import { BRAND_MARK_SRC } from "../../config/brandMark";
 import { useIsDesktop } from "../../hooks/useIsDesktop";
 import { EXAM_TRENDS_CLASS12_STYLES } from "../../pages/examTrendsClass12.styles";
 import { type ClassSubjectEntry, switchTargetPath, visibleSubjects } from "../registry";
+import { c12RobotsFor, c12SeoHeadFor, c12SeoOn, c12SeoUrl } from "./class12Seo";
+
+/** Class 12 sales on (VITE_TS_C12_ENABLED=1), read as the literal Vite rewrites - the same rule as c12TestSeriesEnabled(). */
+function c12SalesOn(): boolean {
+  try {
+    return c12SeoOn(import.meta.env.VITE_TS_C12_ENABLED);
+  } catch {
+    return false;
+  }
+}
 import { CLASS12_PAGE_CSS } from "./class12Styles";
 import { readMathsPaper } from "./paperPref";
 
@@ -20,37 +30,93 @@ import { readMathsPaper } from "./paperPref";
  * classes (`.lt-et-*`, via the verbatim copy in examTrendsClass12.styles.ts), so cards, chips, buttons and the
  * segmented toggle are the Class 10 ones.
  *
- * Head: every Class 12 page is `noindex, follow` until the owner rules otherwise. Nothing here reads or writes
+ * Head (C12-SEO-1, owner 13 Dec 2026): once Class 12 sales are on (VITE_TS_C12_ENABLED=1) the pages listed in class12Seo.ts are
+ * `index, follow` with their own title, description, canonical and og tags; every other Class 12 page (a paper being taken, a
+ * result, a coming-soon page), and every Class 12 page while sales are off, stays `noindex, follow`. Nothing here reads or writes
  * student data, grades anything or takes money.
  */
+/** The pre-launch / non-listed robots value (kept as the export earlier tests import). */
 export const CLASS12_ROBOTS = "noindex, follow";
 
-function useClass12Robots() {
-  useEffect(() => {
-    let meta = document.head.querySelector<HTMLMetaElement>('meta[name="robots"]');
-    const created = !meta;
-    if (!meta) {
-      meta = document.createElement("meta");
-      meta.setAttribute("name", "robots");
-      document.head.appendChild(meta);
+type HeadTag = { selector: string; create: () => HTMLElement; attr: string; value: string };
+
+/** Set each tag's attribute, creating the tag when absent; the cleanup puts the head back exactly as found. */
+function setHeadTags(tags: HeadTag[]): () => void {
+  const undo: Array<() => void> = [];
+  for (const t of tags) {
+    let el = document.head.querySelector<HTMLElement>(t.selector);
+    const created = !el;
+    if (!el) {
+      el = t.create();
+      document.head.appendChild(el);
     }
-    const previous = meta.getAttribute("content");
-    meta.setAttribute("content", CLASS12_ROBOTS);
-    return () => {
-      if (!meta) return;
-      // Leave the head exactly as found: a tag we added goes, a tag that had no content gets none back.
-      if (created) meta.remove();
-      else if (previous === null) meta.removeAttribute("content");
-      else meta.setAttribute("content", previous);
-    };
-  }, []);
+    const node = el;
+    const previous = node.getAttribute(t.attr);
+    node.setAttribute(t.attr, t.value);
+    undo.push(() => {
+      // Leave the head exactly as found: a tag we added goes, a tag that had no value gets none back.
+      if (created) node.remove();
+      else if (previous === null) node.removeAttribute(t.attr);
+      else node.setAttribute(t.attr, previous);
+    });
+  }
+  return () => undo.reverse().forEach((f) => f());
 }
 
-/** Sets the tab title for a Class 12 page. */
-export function useClass12Title(title: string) {
+function metaTag(key: "name" | "property", name: string, value: string): HeadTag {
+  return {
+    selector: `meta[${key}="${name}"]`,
+    create: () => {
+      const m = document.createElement("meta");
+      m.setAttribute(key, name);
+      return m;
+    },
+    attr: "content",
+    value,
+  };
+}
+
+/**
+ * The Class 12 head. Runs after RouteCanonical's effect (that component mounts before the routes, and this page renders inside
+ * them, later), so on an indexable page the canonical and og:url written here win over the site-root fallback.
+ */
+function useClass12Head() {
+  const { pathname } = useLocation();
   useEffect(() => {
-    document.title = `${title} | LazyTopper`;
-  }, [title]);
+    const head = c12SalesOn() ? c12SeoHeadFor(pathname) : null;
+    const tags: HeadTag[] = [metaTag("name", "robots", c12RobotsFor(pathname, head !== null))];
+    if (head) {
+      const url = c12SeoUrl(pathname);
+      tags.push(
+        {
+          selector: 'link[rel="canonical"]',
+          create: () => {
+            const l = document.createElement("link");
+            l.setAttribute("rel", "canonical");
+            return l;
+          },
+          attr: "href",
+          value: url,
+        },
+        metaTag("property", "og:url", url),
+        metaTag("name", "description", head.description),
+        metaTag("property", "og:title", head.title),
+        metaTag("property", "og:description", head.description),
+        metaTag("name", "twitter:title", head.title),
+        metaTag("name", "twitter:description", head.description),
+      );
+    }
+    return setHeadTags(tags);
+  }, [pathname]);
+}
+
+/** Sets the tab title for a Class 12 page (an indexable page, once sales are on, uses its search title from class12Seo.ts). */
+export function useClass12Title(title: string) {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const head = c12SalesOn() ? c12SeoHeadFor(pathname) : null;
+    document.title = head ? head.title : `${title} | LazyTopper`;
+  }, [title, pathname]);
 }
 
 /**
@@ -141,7 +207,7 @@ export default function Class12Page({
   extraCss?: string;
   children: ReactNode;
 }) {
-  useClass12Robots();
+  useClass12Head();
   const isDesktop = useIsDesktop();
   const css = (
     <>
