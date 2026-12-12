@@ -83,7 +83,7 @@ describe("C12-SEO-1 - Class 12 pages indexable at launch", () => {
       expect(head.title.length, `${path} title: ${head.title}`).toBeLessThanOrEqual(60);
       expect(head.description.length, `${path} description`).toBeLessThanOrEqual(160);
       expect(head.lastmod).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      expect(`${head.title} ${head.description}`).not.toMatch(/rating|review|Ã|â€/i);
+      expect(`${head.title} ${head.description}`).not.toMatch(/rating|review|\u00c3|\u00e2\u20ac/i);
       // Any price named is the Class 12 price, exactly.
       for (const m of head.description.match(/₹[\d,]+/g) ?? []) expect(m).toBe("₹1,499");
     }
