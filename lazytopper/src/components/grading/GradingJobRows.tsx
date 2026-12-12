@@ -2,13 +2,23 @@
 //
 // GRADING-JOBS-1 J2 — the rows of a background grade, question by question, as they land
 // (contract v1.0 §4): a `final: true` row shows its mark (or its honest not-graded reason); a
-// `final: false` row is PROVISIONAL and shows NO mark — it may change at done. No totals: they
-// exist only at done (§4), and the surface's own scorecard shows them then. On an interruption
-// (§6) the final rows stay and the rest are offered back as "Grade the remaining N".
+// `final: false` row is PROVISIONAL and shows NO mark — it may change at done. No whole-paper
+// totals and no percentage: they exist only at done (§4), and the surface's own scorecard shows
+// them then. On an interruption (§6) the final rows stay and the rest are offered back as "Grade
+// the remaining N".
+//
+// ★ AMENDED by owner ruling 12 Dec 2026 17:53 IST (GRADING-SO-FAR-1): §4's "no totals until done"
+// now has ONE exception here — a running "So far" line, e.g. "So far: 23 / 30 marks from 9
+// answers marked", summing ONLY the rows that are `final: true` AND graded (`soFarMarks.ts`).
+// Provisional, interrupted and not-graded rows never count; hidden until one answer is fully
+// marked; kept on an interruption for the marked rows. Still never a whole-paper total or a
+// percentage. The rows are the job's rows only: device-scored objective sections (Full Mock /
+// Chapter Test MCQs, `scoreObjectiveSection`) are not sent to the job, so they are not in it.
 
 import type { GradingJobInterruptedError, GradingJobProgress, GradingJobRow } from "../../ai/gradingJobs";
 import { gradeRemainingLabel, isInterruptedRow } from "../../ai/gradingJobs";
 import { gradeStateCopy, isGradedQuestion, NOT_GRADED_INTERRUPTED_COPY } from "../../lib/mistakeDisplay";
+import { soFarLine, soFarMarks, type SoFarStyle } from "./soFarMarks";
 import "./gradingJobRows.css";
 
 function rowValue(row: GradingJobRow): { text: string; muted: boolean; provisional: boolean } {
@@ -26,19 +36,27 @@ export interface GradingJobRowsProps {
   /** Present → the "Grade the remaining N" button (the document is still on this device). */
   onGradeRemaining?: () => void;
   busy?: boolean;
+  /** The "So far" wording: "out-of" (shipped) adds the marks the counted answers carry. */
+  soFarStyle?: SoFarStyle;
 }
 
-export default function GradingJobRows({ progress, interrupted, onGradeRemaining, busy }: GradingJobRowsProps) {
+export default function GradingJobRows({ progress, interrupted, onGradeRemaining, busy, soFarStyle = "out-of" }: GradingJobRowsProps) {
   const rows = interrupted ? interrupted.rows : progress?.rows ?? [];
   if (!interrupted && !progress) return null;
   const total = interrupted ? interrupted.rows.length : progress?.total ?? 0;
   const done = interrupted ? interrupted.rows.length : progress?.done ?? 0;
   const remaining = interrupted ? interrupted.remaining.length : 0;
+  const soFar = soFarLine(soFarMarks(rows), soFarStyle);
   return (
     <section className="lt-gj" aria-live="polite" data-testid="grading-job-rows">
       <p className="lt-gj__head">
         {interrupted ? "The check was interrupted" : total > 0 ? `Marked ${done} of ${total}` : "Marking your answers…"}
       </p>
+      {soFar ? (
+        <p className="lt-gj__note" data-testid="grading-job-so-far">
+          <strong>{soFar}</strong>
+        </p>
+      ) : null}
       {interrupted ? (
         <p className="lt-gj__note">
           {remaining === 0

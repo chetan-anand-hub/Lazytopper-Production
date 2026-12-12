@@ -86,3 +86,62 @@ describe("GradingJobRows — interrupted (§6)", () => {
     expect(screen.getByText("Upload your answers again to grade the remaining 2.")).toBeTruthy();
   });
 });
+
+/**
+ * GRADING-SO-FAR-1 — owner ruling 12 Dec 2026 17:53 IST: a running "So far" line counts ONLY
+ * `final: true` AND graded rows. MUTATION M3 (count provisional rows) turns "provisional excluded" RED;
+ * M4 (count not-graded / interrupted rows) turns those RED.
+ */
+describe("GradingJobRows — the So far line (GRADING-SO-FAR-1)", () => {
+  const soFar = () => screen.queryByTestId("grading-job-so-far");
+
+  it("is hidden until one answer is fully marked (only provisional rows so far)", () => {
+    render(<GradingJobRows progress={{ state: "running", total: 3, done: 1, rows: [row(0, false, 2)] }} />);
+    expect(soFar()).toBeNull();
+  });
+
+  it("is hidden with no rows yet", () => {
+    render(<GradingJobRows progress={{ state: "queued", total: 3, done: 0, rows: [] }} />);
+    expect(soFar()).toBeNull();
+  });
+
+  it("sums final graded rows only; provisional and not-graded rows excluded; half marks kept", () => {
+    render(
+      <GradingJobRows
+        progress={{
+          state: "running",
+          total: 6,
+          done: 5,
+          rows: [
+            row(0, true, 2.5),
+            row(1, true, 3),
+            row(2, false, 3), // provisional — excluded (M3)
+            row(3, true, 0, { notGraded: "timeout", couldNotRead: true }), // not graded — excluded (M4)
+            row(4, true, 0, { couldNotRead: true }), // could not read — excluded
+          ],
+        }}
+      />,
+    );
+    expect(soFar()?.textContent).toBe("So far: 5.5 / 6 marks from 2 answers marked");
+    expect(soFar()?.textContent).not.toMatch(/%/);
+  });
+
+  it("a graded 0 counts as a marked answer", () => {
+    render(<GradingJobRows progress={{ state: "running", total: 2, done: 1, rows: [row(0, true, 0)] }} />);
+    expect(soFar()?.textContent).toBe("So far: 0 / 3 marks from 1 answer marked");
+  });
+
+  it("the plain wording drops the out-of", () => {
+    render(<GradingJobRows soFarStyle="plain" progress={{ state: "running", total: 3, done: 2, rows: [row(0, true, 2), row(1, true, 1.5)] }} />);
+    expect(soFar()?.textContent).toBe("So far: 3.5 marks from 2 answers marked");
+  });
+
+  it("on an interruption it stays for the marked rows; interrupted rows are excluded (M4)", () => {
+    const err = new GradingJobInterruptedError(
+      [row(0, true, 3), row(1, true, 1.5), row(2, true, 0, { notGraded: "interrupted" as never, couldNotRead: true })],
+      "ws-1",
+    );
+    render(<GradingJobRows interrupted={err} />);
+    expect(soFar()?.textContent).toBe("So far: 4.5 / 6 marks from 2 answers marked");
+  });
+});
