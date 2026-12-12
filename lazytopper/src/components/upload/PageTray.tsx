@@ -38,6 +38,7 @@ import {
   type PreparePhotoOptions,
 } from "../../services/preparePhoto";
 import type { AssembledPdf, PdfPageInput } from "../../services/assemblePagesPdf";
+import { PHOTO_QUALITY_MESSAGE, PHOTO_QUALITY_RETAKE, PHOTO_QUALITY_USE_ANYWAY, type PhotoQuality } from "../../services/photoQuality";
 import {
   MAX_UPLOAD_PAGES,
   tooManyPagesMessage,
@@ -55,6 +56,25 @@ export interface TrayPayload {
   pageCount: number;
 }
 
+/** PHOTO-QUALITY-1: what the tray's pages measured, for the host's internal record. */
+export interface TrayQualitySummary {
+  /** Pages the check flagged (too small or blurry), 1-based, in tray order. */
+  flaggedPages: number[];
+  /** Of those, the ones the student kept with "Use anyway". */
+  usedAnyway: number[];
+}
+
+/** PHOTO-QUALITY-1: what the tray records — a page flagged, Retake, Use anyway, and pages sent while one was flagged. */
+export type PhotoQualityEvent = "warned" | "retake" | "used_anyway" | "sent_flagged";
+
+/** PHOTO-QUALITY-1 (owner ruling 12 Dec 2026): the per-surface switch. Absent = no check, no message, no tip — today's tray. */
+export interface PageTrayQualityOptions {
+  /** Measure one decoded photo (photoQuality.ts `measurePhotoQuality`). */
+  check: (photo: DecodedPhoto) => PhotoQuality;
+  /** The internal record: a page was flagged / the student tapped Retake / Use anyway. Never throws into the tray. */
+  onEvent?: (event: PhotoQualityEvent) => void;
+}
+
 export interface TrayPage {
   id: string;
   file: File;
@@ -62,6 +82,8 @@ export interface TrayPage {
   rotation: PhotoRotation;
   prepared: PreparedPhoto;
   thumbUrl: string;
+  /** PHOTO-QUALITY-1: set only when the host turned the check on. */
+  quality?: PhotoQuality;
 }
 
 interface CropSession {
@@ -91,6 +113,8 @@ export interface UsePageTrayOptions {
   /** UPLOAD-SHRINK-1: shrink a picked PDF before the guard sees it. Default: `shrinkPdf` (loaded lazily). */
   shrink?: (file: File, onProgress: (done: number, total: number) => void, signal: AbortSignal) => Promise<File>;
   renderPreview?: (photo: DecodedPhoto, rotation: PhotoRotation) => { url: string };
+  /** PHOTO-QUALITY-1: turn the "too blurry or small" check on for this surface. Absent: off (Class 10 today). */
+  quality?: PageTrayQualityOptions;
 }
 
 export interface PageTrayApi {
@@ -117,6 +141,18 @@ export interface PageTrayApi {
   move: (id: string, delta: -1 | 1) => void;
   clear: () => void;
   renderPreview?: (photo: DecodedPhoto, rotation: PhotoRotation) => { url: string };
+  /** PHOTO-QUALITY-1: the check is on for this tray. */
+  qualityOn: boolean;
+  /** Replace a flagged page with a new photo (the crop step opens for it, in the same place). */
+  retake: (id: string, files: FileList | File[] | null | undefined) => void;
+  /** Keep a flagged page as it is. */
+  acceptQuality: (id: string) => void;
+  /** Flagged pages the student has not answered yet (neither retaken nor kept). */
+  qualityPending: (page: TrayPage) => boolean;
+  /** The internal record of this tray's pages. */
+  qualitySummary: () => TrayQualitySummary;
+  /** The host is sending these pages: records "sent_flagged" when any page was flagged. A no-op with the check off. */
+  noteSent: () => void;
 }
 
 const isImage = (f: File) => f.type === "image/jpeg" || f.type === "image/png";
@@ -203,6 +239,14 @@ export function usePageTray(options: UsePageTrayOptions): PageTrayApi {
     };
   }, []);
 
+  const qualityEvent = (e: PhotoQualityEvent) => {
+    try {
+      optsRef.current.quality?.onEvent?.(e);
+    } catch {
+      /* the record never affects the student */
+    }
+  };
+
   const decode = useCallback((f: File) => (optsRef.current.decode ?? decodePhoto)(f), []);
   const prepare = useCallback(
     (p: DecodedPhoto, o: PreparePhotoOptions) => (optsRef.current.prepare ?? preparePhoto)(p, o),
@@ -218,6 +262,25 @@ export function usePageTray(options: UsePageTrayOptions): PageTrayApi {
     },
     [],
   );
+
+  /** PHOTO-QUALITY-1: ids of flagged pages the student kept ("Use anyway"). Held apart from `pages`, so keeping a page
+   *  never re-assembles the PDF or retracts the host's payload. */
+  const [accepted, setAccepted] = useState<ReadonlySet<string>>(() => new Set());
+  const acceptedRef = useRef<ReadonlySet<string>>(accepted);
+  acceptedRef.current = accepted;
+
+  /** PHOTO-QUALITY-1: measure a page, only when the host turned the check on. A failed check never blocks a page. */
+  const measure = useCallback((p: DecodedPhoto): PhotoQuality | undefined => {
+    const q = optsRef.current.quality;
+    if (!q) return undefined;
+    try {
+      const out = q.check(p);
+      if (out.flagged) qualityEvent("warned");
+      return out;
+    } catch {
+      return undefined;
+    }
+  }, []);
 
   /** Send a file through the guard UNCHANGED — a PDF, or the honest-degrade original. */
   const sendAsIs = useCallback(async (original: File) => {
@@ -321,7 +384,8 @@ export function usePageTray(options: UsePageTrayOptions): PageTrayApi {
           try {
             photo = await decode(file);
             const prepared = await prepare(photo, {});
-            added.push({ id: nextPageId(), file, rotation: 0, prepared, thumbUrl: thumb(photo, {}) });
+            const quality = measure(photo);
+            added.push({ id: nextPageId(), file, rotation: 0, prepared, thumbUrl: thumb(photo, {}), ...(quality ? { quality } : {}) });
           } catch {
             failed += 1;
           } finally {
@@ -336,7 +400,7 @@ export function usePageTray(options: UsePageTrayOptions): PageTrayApi {
         }
       }
     },
-    [decode, prepare, thumb, maxPages],
+    [decode, prepare, thumb, measure, maxPages],
   );
 
   const addFiles = useCallback(
@@ -398,6 +462,11 @@ export function usePageTray(options: UsePageTrayOptions): PageTrayApi {
           const prepared = await prepare(session.photo, selection);
           const thumbUrl = thumb(session.photo, selection);
           if (!mountedRef.current) return;
+          // PHOTO-QUALITY-1: a re-crop of the SAME photo keeps its measurement (and the student's "Use anyway");
+          // a new photo — a new page or a Retake — is measured.
+          const before = session.editingId ? pagesRef.current.find((p) => p.id === session.editingId) : undefined;
+          const sameShot = before !== undefined && before.file === session.photo.file && before.quality !== undefined;
+          const quality = sameShot ? before.quality : measure(session.photo);
           const page: TrayPage = {
             id: session.editingId ?? nextPageId(),
             file: session.photo.file,
@@ -405,7 +474,10 @@ export function usePageTray(options: UsePageTrayOptions): PageTrayApi {
             rotation: selection.rotation,
             prepared,
             thumbUrl,
+            ...(quality ? { quality } : {}),
           };
+          // A NEW photo for this page (Retake) has not been kept yet; a re-crop of the same shot keeps the answer.
+          if (session.editingId && !sameShot) setAccepted((prev) => withoutId(prev, session.editingId as string));
           setPages((prev) =>
             session.editingId
               ? prev.map((p) => (p.id === session.editingId ? page : p))
@@ -423,7 +495,7 @@ export function usePageTray(options: UsePageTrayOptions): PageTrayApi {
         }
       })();
     },
-    [prepare, thumb, maxPages],
+    [prepare, thumb, measure, maxPages],
   );
 
   const cancelCrop = useCallback(() => {
@@ -438,6 +510,24 @@ export function usePageTray(options: UsePageTrayOptions): PageTrayApi {
     },
     [openCrop],
   );
+
+  /** PHOTO-QUALITY-1 "Retake": a new photo for THIS page, through the same crop step, in the same place. */
+  const retake = useCallback(
+    (id: string, list: FileList | File[] | null | undefined) => {
+      const file = (list ? Array.from(list) : []).find(isImage);
+      const page = pagesRef.current.find((p) => p.id === id);
+      if (!file || !page) return;
+      optsRef.current.onError(null);
+      qualityEvent("retake");
+      void openCrop(file, { ...page, crop: undefined, rotation: 0 });
+    },
+    [openCrop],
+  );
+
+  const acceptQuality = useCallback((id: string) => {
+    qualityEvent("used_anyway");
+    setAccepted((prev) => new Set(prev).add(id));
+  }, []);
 
   const canAddPage = useCallback(() => {
     if (pagesRef.current.length >= maxPages) {
@@ -570,7 +660,34 @@ export function usePageTray(options: UsePageTrayOptions): PageTrayApi {
     move,
     clear,
     renderPreview: options.renderPreview,
+    qualityOn: Boolean(options.quality),
+    retake,
+    acceptQuality,
+    qualityPending: (page) => Boolean(page.quality?.flagged) && !accepted.has(page.id),
+    qualitySummary: () => qualitySummary(pagesRef.current, acceptedRef.current),
+    noteSent: () => {
+      if (optsRef.current.quality && qualitySummary(pagesRef.current, acceptedRef.current).flaggedPages.length > 0) qualityEvent("sent_flagged");
+    },
   };
+}
+
+function withoutId(set: ReadonlySet<string>, id: string): ReadonlySet<string> {
+  if (!set.has(id)) return set;
+  const next = new Set(set);
+  next.delete(id);
+  return next;
+}
+
+/** PHOTO-QUALITY-1: the tray's pages -> the host's internal summary. */
+export function qualitySummary(pages: readonly TrayPage[], accepted: ReadonlySet<string>): TrayQualitySummary {
+  const flaggedPages: number[] = [];
+  const usedAnyway: number[] = [];
+  pages.forEach((p, i) => {
+    if (!p.quality?.flagged) return;
+    flaggedPages.push(i + 1);
+    if (accepted.has(p.id)) usedAnyway.push(i + 1);
+  });
+  return { flaggedPages, usedAnyway };
 }
 
 // ── Camera OR gallery on a phone (UPLOAD-2-FIX-1) ──────────────────────────────────
@@ -720,8 +837,13 @@ export interface PageTrayProps {
  */
 export default function PageTray({ tray, disabled = false, inlineCrop = false, cropCopy }: PageTrayProps) {
   const addInputRef = useRef<HTMLInputElement>(null);
+  // PHOTO-QUALITY-1 "Retake": a phone opens its camera, a desktop its file picker; both replace the SAME page.
+  const retakeCameraRef = useRef<HTMLInputElement>(null);
+  const retakeFileRef = useRef<HTMLInputElement>(null);
+  const retakeIdRef = useRef<string | null>(null);
   const coarse = useCoarsePointer();
   const { pages, cropSession, busy, notice, allowMultiPage, optimising, skipOptimise } = tray;
+  const qualityOn = tray.qualityOn === true;
 
   const cropStep = cropSession ? (
     <PhotoCropStep
@@ -756,10 +878,23 @@ export default function PageTray({ tray, disabled = false, inlineCrop = false, c
     e.target.value = "";
     tray.addFiles(picked);
   };
+  const onRetake = (id: string) => {
+    retakeIdRef.current = id;
+    (coarse ? retakeCameraRef : retakeFileRef).current?.click();
+  };
+  const onRetakePicked = (e: ChangeEvent<HTMLInputElement>) => {
+    const picked = e.target.files ? Array.from(e.target.files) : [];
+    e.target.value = "";
+    const id = retakeIdRef.current;
+    retakeIdRef.current = null;
+    if (id) tray.retake(id, picked);
+  };
 
   return (
     <>
       <style>{PT_CSS}</style>
+      {/* PHOTO-QUALITY-1: only where the check is on, so a Class 10 tray emits exactly the CSS it did before. */}
+      {qualityOn && <style>{PT_QUALITY_CSS}</style>}
       {cropStep &&
         (inlineCrop || typeof document === "undefined"
           ? cropStep
@@ -798,7 +933,7 @@ export default function PageTray({ tray, disabled = false, inlineCrop = false, c
               <li key={p.id} className="lt-pt__item" data-testid="page-tray-item">
                 <button
                   type="button"
-                  className="lt-pt__thumb"
+                  className={qualityOn && tray.qualityPending(p) ? "lt-pt__thumb lt-pt__thumb--warn" : "lt-pt__thumb"}
                   onClick={() => tray.recrop(p.id)}
                   disabled={disabled || busy}
                   aria-label={`Page ${i + 1} — tap to crop or rotate`}
@@ -838,6 +973,59 @@ export default function PageTray({ tray, disabled = false, inlineCrop = false, c
               </li>
             ))}
           </ol>
+          {qualityOn &&
+            pages.map((p, i) =>
+              tray.qualityPending(p) ? (
+                <div key={`q-${p.id}`} className="lt-pt__warn" data-testid="page-quality-warn" aria-live="polite">
+                  <p className="lt-pt__warnt">
+                    {pages.length > 1 && <b>Page {i + 1}: </b>}
+                    {PHOTO_QUALITY_MESSAGE}
+                  </p>
+                  <div className="lt-pt__warnrow">
+                    <button
+                      type="button"
+                      className="lt-pt__retake"
+                      onClick={() => onRetake(p.id)}
+                      disabled={disabled || busy}
+                      data-testid="page-quality-retake"
+                    >
+                      {PHOTO_QUALITY_RETAKE}
+                    </button>
+                    <button
+                      type="button"
+                      className="lt-pt__skip"
+                      onClick={() => tray.acceptQuality(p.id)}
+                      disabled={disabled || busy}
+                      data-testid="page-quality-use-anyway"
+                    >
+                      {PHOTO_QUALITY_USE_ANYWAY}
+                    </button>
+                  </div>
+                </div>
+              ) : null,
+            )}
+          {qualityOn && (
+            <>
+              {/* NEVER `multiple` on the camera input (Android drops the camera with it). */}
+              <input
+                ref={retakeCameraRef}
+                className="lt-pt__file"
+                type="file"
+                accept="image/*"
+                capture="environment"
+                onChange={onRetakePicked}
+                data-testid="page-quality-retake-camera"
+              />
+              <input
+                ref={retakeFileRef}
+                className="lt-pt__file"
+                type="file"
+                accept="image/jpeg,image/png"
+                onChange={onRetakePicked}
+                data-testid="page-quality-retake-input"
+              />
+            </>
+          )}
           {allowMultiPage &&
             (coarse ? (
               // A phone: the camera and the gallery are two separate choices.
@@ -957,4 +1145,21 @@ const PT_CSS = `
   .lt-pt__modal { padding: 0; align-items: stretch; }
   .lt-pt__sheet { max-width: none; border-radius: 0; min-height: 100%; padding: 14px 12px 10px; }
 }
+`;
+
+/** PHOTO-QUALITY-1: a flagged page — amber, kind, two buttons (Retake primary, Use anyway secondary). Emitted only with the check on. */
+const PT_QUALITY_CSS = `
+.lt-pt__thumb--warn { border: 2px solid #f59e0b; }
+.lt-pt__warn {
+  margin: 4px 0 8px; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid #fcd34d; background: #fffbeb; color: #78350f;
+}
+.lt-pt__warnt { margin: 0 0 8px; font-size: 13px; line-height: 1.45; }
+.lt-pt__warnrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.lt-pt__retake {
+  min-height: 44px; padding: 0 18px; border-radius: 10px; cursor: pointer;
+  border: 1px solid var(--pt-green-d); background: var(--pt-green-d); color: #fff;
+  font: 700 13px "Inter", system-ui, sans-serif;
+}
+.lt-pt__retake:disabled, .lt-pt__warn .lt-pt__skip:disabled { opacity: 0.5; cursor: default; }
 `;

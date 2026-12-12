@@ -15,6 +15,7 @@ import { useRef, useState, type ReactNode } from "react";
 import PageTray, { PhotoSourceButtons, useCoarsePointer, usePageTray, type TrayPayload, type UsePageTrayOptions } from "../upload/PageTray";
 import { MARK_ON_PHOTO_CSS } from "../checkimprove/MarkOnPhoto";
 import { checkUploadFile } from "../../services/uploadLimits";
+import { PHOTO_ORIGINAL_TIP } from "../../services/photoQuality";
 import { INTERRUPTED_DIALOG_SEND, INTERRUPTED_DIALOG_SUB, INTERRUPTED_DIALOG_TITLE, MISSING_PAGE_DIALOG_SUB, MISSING_PAGE_DIALOG_TITLE } from "../../lib/missingPage";
 
 export interface MissingPagesDialogProps {
@@ -34,7 +35,7 @@ export interface MissingPagesDialogProps {
   onSubmit: (image: { imageBase64: string; imageMimeType: string }) => void;
   onClose: () => void;
   /** Test seams for the tray (jsdom has no canvas). */
-  trayOptions?: Pick<UsePageTrayOptions, "decode" | "prepare" | "thumb" | "assemble" | "shrink" | "renderPreview">;
+  trayOptions?: Pick<UsePageTrayOptions, "decode" | "prepare" | "thumb" | "assemble" | "shrink" | "renderPreview" | "quality">;
 }
 
 export default function MissingPagesDialog({ lines, maxPages, hasInterrupted = false, busy, error, notice, usesCheckLine, onSubmit, onClose, trayOptions }: MissingPagesDialogProps) {
@@ -70,6 +71,8 @@ export default function MissingPagesDialog({ lines, maxPages, hasInterrupted = f
         ))}
         <p className="lt-mop-sub">{sub}</p>
         {usesCheckLine && <p className="lt-mop-sub" data-testid="missing-page-uses-check">{usesCheckLine}</p>}
+        {/* PHOTO-QUALITY-1: only where the host turned the page check on (Class 12 Test Series). */}
+        {trayOptions?.quality && <p className="lt-mop-sub" data-testid="photo-original-tip">{PHOTO_ORIGINAL_TIP}</p>}
         <input
           ref={fileRef}
           type="file"
@@ -112,7 +115,11 @@ export default function MissingPagesDialog({ lines, maxPages, hasInterrupted = f
             className="lt-mop-btn"
             data-testid="missing-pages-send"
             disabled={busy || !payload}
-            onClick={() => payload && onSubmit({ imageBase64: payload.imageBase64, imageMimeType: payload.imageMimeType })}
+            onClick={() => {
+              if (!payload) return;
+              if (trayOptions?.quality) tray.noteSent();
+              onSubmit({ imageBase64: payload.imageBase64, imageMimeType: payload.imageMimeType });
+            }}
           >
             {INTERRUPTED_DIALOG_SEND}
           </button>

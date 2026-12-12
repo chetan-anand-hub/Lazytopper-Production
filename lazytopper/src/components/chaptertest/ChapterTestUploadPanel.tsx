@@ -11,7 +11,8 @@ import { useCallback, useRef, useState } from "react";
 import QrAnswerHandoff from "../qr/QrAnswerHandoff";
 import { UPLOAD_LIMIT_SENTENCE, checkUploadFile } from "../../services/uploadLimits";
 import { paperUploadPages } from "../../services/paper24Flag";
-import PageTray, { PhotoSourceButtons, useCoarsePointer, usePageTray } from "../upload/PageTray";
+import PageTray, { PhotoSourceButtons, useCoarsePointer, usePageTray, type PageTrayQualityOptions } from "../upload/PageTray";
+import { PHOTO_ORIGINAL_TIP } from "../../services/photoQuality";
 
 export default function ChapterTestUploadPanel({
   name,
@@ -25,6 +26,7 @@ export default function ChapterTestUploadPanel({
   eyebrow = "Chapter Test · Result",
   sectionsLabel = "Sections B–D",
   stageLabel,
+  photoQuality,
 }: {
   name: string;
   code: string;
@@ -41,6 +43,9 @@ export default function ChapterTestUploadPanel({
   /** GRADE-RESULT-COPY-1 — while grading, a slow-retry stage line REPLACES the in-progress text
    *  (one line, never two). Absent → the panel is byte-identical to before. */
   stageLabel?: string | null;
+  /** PHOTO-QUALITY-1: the "too blurry or small" page check + the original-photo tip. Set by the Class 12 runner only;
+   *  absent (every Class 10 surface) → the panel is byte-identical to before. */
+  photoQuality?: PageTrayQualityOptions;
 }) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const coarsePointer = useCoarsePointer();
@@ -71,6 +76,7 @@ export default function ChapterTestUploadPanel({
     // GRADE-INTERRUPT-1 §D: a full paper's answer sheet is 15-25 pages; this panel (Chapter Test + Full Mock) takes up to 24 photos
     // WHEN the build turns that on (VITE_PAPER_24_PAGES=1, dark by default): else 8, exactly as before.
     maxPages: paperUploadPages(),
+    ...(photoQuality ? { quality: photoQuality } : {}),
   });
 
   const handleFile = useCallback(
@@ -175,7 +181,10 @@ export default function ChapterTestUploadPanel({
             type="button"
             className="lt-ct__grade"
             disabled={grading}
-            onClick={() => onGrade({ imageBase64, imageMimeType })}
+            onClick={() => {
+              if (photoQuality) tray.noteSent();
+              onGrade({ imageBase64, imageMimeType });
+            }}
           >
             {grading ? (stageLabel || "Grading your answers… ~30–60s") : "Grade my written answers →"}
           </button>
@@ -185,6 +194,12 @@ export default function ChapterTestUploadPanel({
           <div className="lt-ct__err" role="alert">
             {error || localError}
           </div>
+        )}
+
+        {photoQuality && (
+          <p className="lt-ct__tip" data-testid="photo-original-tip">
+            {PHOTO_ORIGINAL_TIP}
+          </p>
         )}
 
         <p className="lt-ct__tip">
