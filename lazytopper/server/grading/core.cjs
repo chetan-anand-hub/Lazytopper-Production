@@ -766,11 +766,13 @@ function createGradingCore(deps) {
     // pageQuality + the locate map), so THOSE questions' run 2 starts NOW, beside run 1. Triggers (b)/(c) need run 1's reply
     // (finishConsensus). Never rejects.
     const consensusMeters = [];
-    const consensusCalls = { n: 0 };
+    const consensusCalls = { n: 0, byRun: { 2: 0, 3: 0 }, capped: 0 };
     const flaggedPages = consensusIds.length > 0 ? c12Consensus.flaggedPagesOf(input.pageQuality) : new Set();
     const earlyIds = consensusIds.filter((i) => c12Consensus.pageTrigger(questions[i], located, flaggedPages));
     const consensusRun2 = earlyIds.length > 0
-      ? runConsensusPass({ run: 2, ids: earlyIds, questions, chunks, ctx, job, callDeadlineAt, normCtx, consensusMeters, consensusCalls, minLeftMs: timing.minRetryMs })
+      ? runConsensusPass({ run: 2, ids: earlyIds, questions, chunks, ctx, job, callDeadlineAt, normCtx, consensusMeters, consensusCalls, minLeftMs: c12Consensus.EARLY_MIN_MS })
+        // Review note ii: handled HERE, at once — if run 1 throws before finishConsensus awaits this, it is never an unhandled rejection.
+        .catch((e) => { console.warn(label + ' c12 consensus run 2 failed (first grading kept): ' + (e && e.message ? e.message : e)); return new Map(); })
       : Promise.resolve(new Map());
     const settled = await Promise.allSettled(chunks.map((c) => {
       const p = gradeChunk(c, ctx);
@@ -910,7 +912,11 @@ function createGradingCore(deps) {
         console.warn(label + ' second look failed (first reading kept): ' + (e && e.message ? e.message : e));
       }
     }
-    if (consensusDone) await consensusDone;
+    // Review note v: when the consensus replaced any question's grading with run 2's or 3's, run 1's paper summary (written about run
+    // 1's marks) is DROPPED, exactly as after a second-look rescue with no summary of its own: a consensus run graded only its own
+    // question(s), so it has no paper-level summary to offer, and a stale one could contradict the marks shown.
+    const consensusOutcome = consensusDone ? await consensusDone : null;
+    if (consensusOutcome && consensusOutcome.changed > 0) summary = '';
     // C12-GRADER-CONSENSUS-1: the consensus calls are the platform's cost, never the student's (share 0: the premium meter and
     // the checks are unchanged; the global cost ledger still records them, as workload 'grade-consensus').
     for (const { meter } of consensusMeters) settleMeterGroup(meter, 0);
@@ -940,7 +946,8 @@ function createGradingCore(deps) {
 
   /**
    * C12-GRADER-CONSENSUS-1 — ONE independent re-grade (run 2 or 3) of the questions `ids`, with the same prompt builder, schema and
-   * chunk planner as run 1 (planChunksByMarks at the job's chunk size, within each routed group), its own seed and the
+   * chunk planner as run 1 (planChunksByMarks, here at most CONSENSUS_MAX_MARKS_PER_CALL marks per call, within each routed group;
+   * at most MAX_RUN2_CALLS / MAX_RUN3_CALLS calls per paper), its own seed and the
    * 'grade-consensus' workload label. One attempt per chunk, no retry, each call capped by the job's per-call cap and call deadline.
    * Never throws. Resolves Map(question id → post-processed result | null).
    */
@@ -959,8 +966,14 @@ function createGradingCore(deps) {
     }
     const parts = [];
     for (const { chunk, qs } of groupsOf.values()) {
-      for (const p of c12Chunks.planChunksByMarks(qs, { maxQuestions: Math.max(1, Math.floor(job.chunkQuestions) || 1) })) parts.push({ chunk, qs: p });
+      for (const p of c12Chunks.planChunksByMarks(qs, { maxMarks: c12Consensus.CONSENSUS_MAX_MARKS_PER_CALL, maxQuestions: Math.max(1, Math.floor(job.chunkQuestions) || 1) })) parts.push({ chunk, qs: p });
     }
+    // Review note iii: the per-paper cap on extra calls, reserved synchronously (early and late passes share run 2's cap).
+    const cap = run === 3 ? c12Consensus.MAX_RUN3_CALLS : c12Consensus.MAX_RUN2_CALLS;
+    const room = Math.max(0, cap - consensusCalls.byRun[run]);
+    if (parts.length > room) consensusCalls.capped += parts.length - room;
+    parts.splice(room);
+    consensusCalls.byRun[run] += parts.length;
     const seed = c12Chunks.C12_GRADING_SEED + run - 1;
     await Promise.all(parts.map(async ({ chunk, qs }) => {
       const nums = new Set(qs.map((q) => Number(q.qNumber)));
@@ -1041,8 +1054,9 @@ function createGradingCore(deps) {
     console.log(label + ' [c12-consensus] ' + ids.length + ' eligible, ' + compared.length + ' triggered, ' + consensusCalls.n + ' extra call(s)' + (lines.length ? ': ' + lines.join('; ') : ''));
     if (timingSink) {
       timingSink.consensus = { eligible: ids.length, compared: compared.length, calls: consensusCalls.n, agreed, third: third.length, changed, fallback,
-        page: byTrigger.page, key: byTrigger.key, legibility: byTrigger.legibility };
+        page: byTrigger.page, key: byTrigger.key, legibility: byTrigger.legibility, capped: consensusCalls.capped };
     }
+    return { changed };
   }
 
   /**
