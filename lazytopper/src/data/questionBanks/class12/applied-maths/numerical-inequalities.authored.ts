@@ -4184,7 +4184,7 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
         "it fails, since 246.5 < 250",
         "it fails, since |m − 250| = 3.5 is more than 2% of 250",
         "it passes, since |m − 250| = 3.5 ≤ 5",
-        "it passes, since 246.5 ≥ 245.5"
+        "it fails, since it is below 247.5"
       ],
       "answer": "it passes, since |m − 250| = 3.5 ≤ 5",
       "solutionSteps": [
@@ -5838,7 +5838,7 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "section": "D",
       "marks": 5,
       "format": "Long",
-      "difficulty": "Hard",
+      "difficulty": "Medium",
       "bloomSkill": "Analysing",
       "questionText": "A garment unit's weekly profit (₹ hundred) from x hundred shirts is P = −x² + 60x − 500. Its machines can make at most 35 hundred shirts a week. (i) For which x is the profit at least ₹ 30,000? (ii) Taking the capacity into account, which whole-number outputs meet this? (iii) Which of these outputs gives the largest profit, and what is it?",
       "answer": "(i) 20 ≤ x ≤ 40 (ii) x = 20 to 35 (iii) x = 30, profit ₹ 40,000",
@@ -5894,7 +5894,7 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "section": "D",
       "marks": 5,
       "format": "Long",
-      "difficulty": "Hard",
+      "difficulty": "Medium",
       "bloomSkill": "Analysing",
       "questionText": "A dairy's daily profit (₹ hundred) from x hundred litres of curd is P = −2x² + 80x − 600. Its cold store holds at most 22 hundred litres. (i) For which x is the profit at least ₹ 15,000? (ii) Taking the capacity into account, which whole-number outputs meet this? (iii) Which of these outputs gives the largest profit, and what is it?",
       "answer": "(i) 15 ≤ x ≤ 25 (ii) x = 15 to 22 (iii) x = 20, profit ₹ 20,000",
