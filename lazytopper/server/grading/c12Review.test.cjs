@@ -153,3 +153,53 @@ test('re-review of #2101 (adv3): statistics / probability / finance comments whe
     assert.equal(grade(Q(4), tick(ann)).c12.marksAwarded, 4, ann);
   }
 });
+
+/* ── Owner, 12 Dec 18:55 IST: "MCQs are always given either 1 or 0, even if a student has written steps for it — as per CBSE" (GRADER-HALFMARK-1
+   R1). Every Class 12 post-processing rule lives inside normaliseQuestionResult's `if (!questionIsObjective)` block, so it never runs on an
+   objective question (bank MCQ / Assertion-Reason / section A, a 1-mark q.objective, an uploaded MCQ upgraded by uploadedMcqPicked) — the
+   question's mark there is clampObjectiveResult's verdict. For a whole 1-mark NON-objective question the Class 12 rules run BEFORE the
+   6b snap (snapOneMarkQuestion), so the snap has the last word: 0 or 1. A 1-mark PART of a longer question still shares (½). ────────── */
+const mcq = (format, extra = {}) => ({ qNumber: 7, marks: 1, format, section: 'A', questionText: 'Class 12 objective question text for testing', options: ['(a) 1', '(b) 2', '(c) 3', '(d) 4'], answer: '(b)', examClass: 12, ...extra });
+// Class 12 triggers in the working: an explicit verdict with a correction (downgrade), a wrong set-up with an ECF step after it,
+// a × with a full positive comment (restore), a wrong technique typed "calculation" (retype)
+const busyWorking = (pick, workStatus) => [
+  step(1, 0.5, workStatus === 'correct' ? 0.5 : 0, workStatus, workStatus === 'correct' ? '✓ Incorrect working: the integral is wrong' : '× Wrong formula for the area element',
+    { mistakeType: workStatus === 'correct' ? null : 'conceptual', correctedWorking: workStatus === 'correct' ? '∫ = 2' : null, studentWork: '∫ x dx = x' }),
+  step(2, 0.25, 0, 'incorrect', '× Correct', { studentWork: 'so the value is 2' }),
+  step(3, 0.25, 0.25, 'correct', '✓ Option worked from your earlier value (ECF)', { studentWork: pick }),
+];
+
+test('owner 18:55: a Class 12 MCQ / Assertion-Reason is 1 or 0 on the option alone, whatever the Class 12 rules would do to its steps', () => {
+  for (const fmt of ['MCQ', 'Assertion-Reason']) {
+    const right = grade(mcq(fmt), busyWorking('(b)', 'incorrect'), { fac: true, sfa: '(b)' });
+    assert.equal(right.c12.marksAwarded, 1, fmt + ': correct option + wrong written steps -> full');
+    assert.equal(right.c10.marksAwarded, 1);
+    const wrong = grade(mcq(fmt), busyWorking('(c)', 'correct'), { fac: false, sfa: '(c)' });
+    assert.equal(wrong.c12.marksAwarded, 0, fmt + ': wrong option + perfect steps -> 0');
+    for (const o of [right.c12, wrong.c12]) {
+      assert.ok(o.annotatedSteps.every((s) => !s.statusContradiction), 'no Class 12 step rule ran on an objective question');
+      assert.ok(o.annotatedSteps.every((s) => !/Uses the wrong set-up|Built on the wrong result/.test(s.teacherAnnotation)));
+    }
+  }
+  // a q.objective 1-mark question (uploaded paper) is objective too
+  const flagged = grade({ ...mcq('VSA'), section: 'B', objective: true }, busyWorking('(b)', 'incorrect'), { fac: true, sfa: '(b)' });
+  assert.equal(flagged.c12.marksAwarded, 1);
+});
+
+test('owner 18:55: a whole 1-mark NON-objective Class 12 question is 0 or 1 after every Class 12 rule (the snap runs last); a 1-mark PART still shares ½', () => {
+  const one = (steps, x) => grade({ ...Q(1, 'x = 2'), format: 'VSA', section: 'B' }, steps, x);
+  const cases = [
+    [step(1, 0.5, 0.5, 'correct', '✓ Correct set-up'), step(2, 0.5, 0.5, 'correct', '✓ Incorrect final value', { studentWork: 'x = 3', correctedWorking: 'x = 2' })],
+    [step(1, 0.5, 0, 'incorrect', '× Wrong formula used', { mistakeType: 'conceptual' }), step(2, 0.5, 0.5, 'correct', '✓ Worked from your set-up (ECF)', { studentWork: 'x = 2' })],
+    [step(1, 0.5, 0.5, 'correct', '✓ Correct set-up'), step(2, 0.5, 0, 'incorrect', '× Correctly found', { studentWork: 'x = 2' })],
+    [step(1, 0.5, 0, 'incorrect', '× Missed division by the coefficient of t when integrating', { mistakeType: 'calculation' }), step(2, 0.5, 0.5, 'correct', '✓ From your result (ECF)', { studentWork: 'x = 2' })],
+  ];
+  for (const st of cases) {
+    const o = one(st, { sfa: st[st.length - 1].studentWork });
+    assert.ok(o.c12.marksAwarded === 0 || o.c12.marksAwarded === 1, 'whole 1-mark question: ' + o.c12.marksAwarded);
+  }
+  // a case study whose part (ii) is worth 1 mark: the part shares — ½ stands (R1 is for a WHOLE 1-mark question)
+  const cs = grade(Q(4), [step(1, 1, 1, 'correct', '✓ Part (i) correct', { part: '(i)' }), step(2, 1, 1, 'correct', '✓ Part (ii) correct', { part: '(ii)' }),
+    step(3, 1, 0.5, 'partial', '½ Part (iii): 3 × 4 written as 11 in the last line', { part: '(iii)', mistakeType: 'calculation' }), step(4, 1, 1, 'correct', '✓ Part (iv) correct', { part: '(iv)' })]);
+  assert.equal(cs.c12.marksAwarded, 3.5);
+});
