@@ -682,7 +682,7 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The differential equation of the family x²y = A, where A is an arbitrary constant, is x\\(\\frac{dy}{dx}\\) + 2y = 0. Reason (R) : Differentiating x²y = A gives 2xy + x²\\(\\frac{dy}{dx}\\) = 0; dividing by x removes A.",
+    "questionText": "Assertion (A) : The differential equation of the family x²y = A, where A is an arbitrary constant, is x\\(\\frac{dy}{dx}\\) + 2y = 0. Reason (R) : Differentiating x²y = A gives 2xy + x²\\(\\frac{dy}{dx}\\) = 0, which no longer contains A; dividing by x then gives the equation in A.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",

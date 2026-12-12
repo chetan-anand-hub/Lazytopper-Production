@@ -2541,7 +2541,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "answer": "0.2873",
     "solutionSteps": [
       "[1 mark] P(X = 2 | X ≥ 1) = P(X = 2)/P(X ≥ 1), since X = 2 lies inside X ≥ 1.",
-      "[1 mark] = 0.2613/0.9093 = 0.2873."
+      "[1 mark] = 0.26127/0.90928 = 0.2873."
     ],
     "finalAnswer": "0.2873",
     "isCompetencyBased": true,
@@ -2976,7 +2976,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "questionText": "A courier hub finds on average 0.5 damaged parcels per consignment. Of 200 consignments, about how many would you expect to have no damaged parcel, exactly one, and two or more? Assume a Poisson distribution. [Use \\(e^{-0.5}\\) = 0.6065]",
     "answer": "0: about 121, 1: about 61, 2 or more: about 18",
     "solutionSteps": [
-      "[1 mark] P(0) = 0.6065, P(1) = 0.3033, P(X ≥ 2) = 1 − 0.9098 = 0.0903.",
+      "[1 mark] P(0) = 0.6065, P(1) = 0.5 × 0.6065 = 0.30325, P(X ≥ 2) = 1 − 0.90975 = 0.09025 ≈ 0.0903.",
       "[1 mark] Multiply by 200: 200 × 0.6065 = 121.3, 200 × 0.3033 = 60.66, 200 × 0.0903 = 18.06.",
       "[1 mark] 0: about 121, 1: about 61, 2 or more: about 18."
     ],
@@ -2999,14 +2999,14 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A firm finds that 2.5% of its pressure gauges are faulty. They are packed in boxes of 80. Using the Poisson distribution, find the probability that a box has (i) no faulty gauge, (ii) exactly one faulty gauge, (iii) at most 2 faulty gauges. (iv) Out of 500 boxs, in about how many would you expect at most 2 faulty gauges? [Use e⁻² = 0.1353]",
+    "questionText": "A firm finds that 2.5% of its pressure gauges are faulty. They are packed in boxes of 80. Using the Poisson distribution, find the probability that a box has (i) no faulty gauge, (ii) exactly one faulty gauge, (iii) at most 2 faulty gauges. (iv) Out of 500 boxes, in about how many would you expect at most 2 faulty gauges? [Use e⁻² = 0.1353]",
     "answer": "(i) 0.1353 (ii) 0.2706 (iii) 0.6765 (iv) about 338",
     "solutionSteps": [
       "[1 mark] m = np = 80 × 1/40 = 2.",
       "[1 mark] (i) P(X = 0) = e⁻² = 0.1353.",
       "[1 mark] (ii) P(X = 1) = 2 × 0.1353 = 0.2706.",
       "[1 mark] (iii) P(X ≤ 2) = e⁻²(1 + 2 + 2) = 0.6765.",
-      "[1 mark] (iv) 500 × 0.6765 = 338.25, i.e. about 338 boxs."
+      "[1 mark] (iv) 500 × 0.6765 = 338.25, i.e. about 338 boxes."
     ],
     "finalAnswer": "(i) 0.1353 (ii) 0.2706 (iii) 0.6765 (iv) about 338",
     "isCompetencyBased": true,
@@ -3395,7 +3395,7 @@ export const C12A_POISSON_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "answer": "(i) 0.0803 (ii) 3 units",
     "solutionSteps": [
       "[1 mark] Demand cannot be met when X > 2, i.e. X ≥ 3.",
-      "[1 mark] (i) P(X ≥ 3) = 1 − e⁻¹(1 + 1 + 1/2) = 1 − 0.9198 = 0.0803.",
+      "[1 mark] (i) P(X ≥ 3) = 1 − e⁻¹(1 + 1 + 1/2) = 1 − 2.5 × 0.3679 = 1 − 0.91975 = 0.08025 ≈ 0.0803.",
       "[1 mark] (ii) With s units the shortage probability is P(X ≥ s + 1) = 1 − P(X ≤ s).",
       "[1 mark] s = 2: 0.0803; s = 3: 0.0189.",
       "[1 mark] The smallest stock with probability below 0.05 is 3 units."
