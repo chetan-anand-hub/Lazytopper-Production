@@ -43,6 +43,7 @@ vi.mock("../services/freeCheckClient", () => ({
 
 import { checkSolutionImage, gradeWorksheet, type WorksheetGradeResponse } from "./aiClient";
 import { __setGradingSleepForTests, GradingNetworkError, IDEMPOTENCY_HEADER } from "./gradingTransport";
+import { jobSavesToAccount } from "../components/grading/gradingJobNotes";
 import {
   __setGradingJobTimersForTests,
   GradingJobGoneError,
@@ -222,6 +223,27 @@ describe("§3/§4 — a 202 polls; rows land provisional then final; done return
     ];
     await gradeWorksheet(REQ, { surface: "worksheet", job: { store, paperKey: "ws-1" } });
     expect((stored as unknown as StoredGradingJob).planKey).toBeUndefined();
+  });
+
+  it("GRADING-SO-FAR-1 (owner 18:07 IST): while rows land, the store proves whether the server will save the result (leave-page line)", async () => {
+    const recordPlan = { v: 1, key: "k".repeat(32), kind: "full-mock", code: "FM-M-01" } as never;
+    for (const withPlan of [true, false]) {
+      const store = memoryStore();
+      const savesAtEachProgress: boolean[] = [];
+      requests = [];
+      script = [
+        () => ({ status: 202, body: ACCEPTED }),
+        () => ({ status: 200, body: { ok: true, jobId: JOB_ID, state: "running", total: 3, done: 1, results: [row(0, true)] } }),
+        () => ({ status: 200, body: { ok: true, jobId: JOB_ID, state: "done", total: 3, done: 3, model: "m", results: [row(0, true), row(1, true), row(2, true)], final: FINAL } }),
+      ];
+      await gradeWorksheet(withPlan ? { ...REQ, recordPlan } : REQ, {
+        surface: "full-mock",
+        job: { store, paperKey: "ws-1", onProgress: () => savesAtEachProgress.push(jobSavesToAccount(store)) },
+      });
+      expect(savesAtEachProgress.length).toBeGreaterThan(0);
+      expect(savesAtEachProgress.every((v) => v === withPlan)).toBe(true);
+      expect(jobSavesToAccount(store)).toBe(false); // done: the store is cleared, the rows are gone
+    }
   });
 
   it("polls the status endpoint, reports rows as they land, and returns the v2 body at done", async () => {
