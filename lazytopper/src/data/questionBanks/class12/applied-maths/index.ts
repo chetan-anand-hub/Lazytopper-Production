@@ -68,6 +68,13 @@ import { C12A_APPLICATIONS_OF_DERIVATIVES_AUTHORED } from "./applications-of-der
 import { C12A_INTEGRATION_AUTHORED } from "./integration.authored";
 import { C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED } from "./applications-of-integration.authored";
 import { C12A_DIFFERENTIATION_AUTHORED } from "./differentiation.authored";
+import { C12A_NUMERICAL_INEQUALITIES_AUTHORED } from "./numerical-inequalities.authored";
+import { C12A_BINOMIAL_DISTRIBUTION_AUTHORED } from "./binomial-distribution.authored";
+import { C12A_NORMAL_DISTRIBUTION_AUTHORED } from "./normal-distribution.authored";
+import { C12A_CAGR_AUTHORED } from "./cagr.authored";
+import { C12A_LINEAR_DEPRECIATION_AUTHORED } from "./linear-depreciation.authored";
+import { C12A_ALLIGATION_AND_MIXTURE_AUTHORED } from "./alligation-and-mixture.authored";
+import { C12A_BOND_VALUATION_AUTHORED } from "./bond-valuation.authored";
 
 export const class12AppliedMathsBank: CanonicalQuestion[] = [
   ...C12A_ALLIGATION_AND_MIXTURE_PYQ,
@@ -135,4 +142,12 @@ export const class12AppliedMathsBank: CanonicalQuestion[] = [
   ...C12A_INTEGRATION_AUTHORED,
   ...C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED,
   ...C12A_DIFFERENTIATION_AUTHORED,
+  // C12-AMATH-AUTHORED-3 lane B (small chapters)
+  ...C12A_NUMERICAL_INEQUALITIES_AUTHORED,
+  ...C12A_BINOMIAL_DISTRIBUTION_AUTHORED,
+  ...C12A_NORMAL_DISTRIBUTION_AUTHORED,
+  ...C12A_CAGR_AUTHORED,
+  ...C12A_LINEAR_DEPRECIATION_AUTHORED,
+  ...C12A_ALLIGATION_AND_MIXTURE_AUTHORED,
+  ...C12A_BOND_VALUATION_AUTHORED,
 ];

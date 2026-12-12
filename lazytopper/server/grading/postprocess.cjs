@@ -28,6 +28,9 @@ const {
 } = require('../routes/objectiveScoring.cjs');
 const R = require('./rules.cjs');
 const { falseEqualities, compareFinalAnswer, fudgedFactorisation, equivalentFinalValue } = require('./verify.cjs');
+// C12-TS-SERVER-1 (FU-C12-VERIFY-LATEX): the key comparisons read LaTeX only for a request graded as Class 12 (q.examClass, stamped server-side
+// from the manifest family in routes/checkSolution.cjs). Absent (every Class 10 question) -> {} -> the old call, byte for byte.
+const c12Opt = (q) => (q && q.examClass === 12 ? { examClass: 12 } : {});
 const { readEquations, atomsOf } = require('./chemEquation.cjs');
 
 const TYPES = R.MISTAKE_TYPES;
@@ -1088,7 +1091,7 @@ function workingNotShown(steps, q, { preCap = false } = {}) {
   // right, so the cap never gives back marks for working not shown that 7d will then type; 7d re-decides on final state.
   const lastWorked = [...live].reverse().find((s) => String(s.studentWork || '').trim()) || null;
   const answerEqualsKey = Boolean(preCap && lastWorked && q && String(q.finalAnswer || '').trim()
-    && equivalentFinalValue(lastWorked.studentWork, q.finalAnswer, { requireWorking: true }) === 'equivalent');
+    && equivalentFinalValue(lastWorked.studentWork, q.finalAnswer, { requireWorking: true, ...c12Opt(q) }) === 'equivalent');
   for (const u of live) {
     // review (lower priority): a blank step the model judged "incorrect" is handled like missing / unattempted here —
     // a correct step after it shows the answer was reached, so it is not a bare wrong answer (§4.1).
@@ -1536,9 +1539,9 @@ function restoreEquivalentFinalAnswer(steps, { q, raw, zeroedBy, finalAnswerCorr
   if (lostHere && (!VALUE_COMPLAINT.test(String(s.teacherAnnotation || '')) || NOT_A_VALUE_COMPLAINT.test(String(s.teacherAnnotation || '')))) return null;
   if ((s.mistakeType === 'calculation' || s.mistakeType === 'silly') && /\n/.test(String(s.studentWork).trim())) return null;
   if (falseEqualities(s.studentWork, { quoted: true, source: q.textAnswer }).length) return null;
-  if (equivalentFinalValue(s.studentWork, q.finalAnswer, { requireWorking: true }) !== 'equivalent') return null;
+  if (equivalentFinalValue(s.studentWork, q.finalAnswer, { requireWorking: true, ...c12Opt(q) }) !== 'equivalent') return null;
   const quoted = String((raw && raw.studentFinalAnswer) || '').trim();
-  if (quoted && equivalentFinalValue(quoted, q.finalAnswer) !== 'equivalent') return null;
+  if (quoted && equivalentFinalValue(quoted, q.finalAnswer, c12Opt(q)) !== 'equivalent') return null;
   if (lostHere) {
     s.marksAwarded = s._available;
     s.marksDeducted = 0;
@@ -2096,7 +2099,7 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
     // C4.2 · the stored final answer, compared before full marks are allowed.
     if (q.finalAnswer) {
       const last = [...steps].reverse().find((s) => s.studentWork) || null;
-      keyCheck = compareFinalAnswer(raw.studentFinalAnswer || (last && last.studentWork) || '', q.finalAnswer);
+      keyCheck = compareFinalAnswer(raw.studentFinalAnswer || (last && last.studentWork) || '', q.finalAnswer, c12Opt(q));
       if (keyCheck === 'mismatch') { noFullMarks = true; finalAnswerCorrect = false; }
     }
     if (finalAnswerCorrect === false) noFullMarks = true;
