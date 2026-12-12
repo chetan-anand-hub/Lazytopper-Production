@@ -13,6 +13,8 @@
     "VITE_PARENT_PAY_ENABLED": "1",
     "VITE_EMAIL_CODE_SIGNIN_ENABLED": "1",
     "VITE_GUEST_PAY_ENABLED": "1",
+    "VITE_CHECKS_POLICY_CUTOFF_MS": "2026-12-13T03:00:00+05:30",
+    "VITE_TS_C12_ENABLED": "1",
     "VITE_FIREBASE_API_KEY": "ui-e2e-hermetic-not-a-key",
     "VITE_FIREBASE_AUTH_DOMAIN": "ui-e2e-hermetic.invalid",
     "VITE_FIREBASE_PROJECT_ID": "ui-e2e-hermetic",
