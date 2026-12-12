@@ -1,0 +1,272 @@
+{
+ "_about": "C12-GRADER-RULES-1 replay fixture: Q4 C12M-PYQ-2026-33a from the live eval r9 (12 Dec 2026, 3 runs; recorded 2.5 / 3.5 / 4, expected ~2, range 1.5-2.5). The r9 run was launched from a worktree whose files were still at 5c23b053 (HEAD 84071256 had been committed from another worktree), which this fixture reproduces exactly. Steps (status, marks, type, annotation) are the 3 runs as logged; studentWork is run 1 recorded per-step studentWork (same sheet; the eval JSON kept run 1 only); run 3 step 1 carries the quote its server arithmetic flag read. The logged outputs were already post-processed once: this replays what the server emitted, not the raw model reply (c12Eval --raw now records raw replies for later fixtures).",
+ "question": {
+  "qNumber": 4,
+  "marks": 5,
+  "questionText": "If A = \\(\\begin{bmatrix} 0 & 2 & 1 \\\\ -2 & -1 & -2 \\\\ 1 & -1 & 0 \\end{bmatrix}\\), find A⁻¹ and use it to solve the following system of equations : −2y + z = 7, 2x − y − z = 8, x − 2y = 10",
+  "finalAnswer": "A⁻¹ = \\(\\begin{bmatrix} 2 & 1 & 3 \\\\ 2 & 1 & 2 \\\\ -3 & -2 & -4 \\end{bmatrix}\\); x = 0, y = −5, z = −3.",
+  "solutionSteps": [
+   "[1 mark] |A| = −2(2) + 1(3) = −1 ≠ 0.",
+   "[1.5 marks] adj A = \\(\\begin{bmatrix} -2 & -1 & -3 \\\\ -2 & -1 & -2 \\\\ 3 & 2 & 4 \\end{bmatrix}\\).",
+   "[0.5 mark] A⁻¹ = (1/|A|) adj A = \\(\\begin{bmatrix} 2 & 1 & 3 \\\\ 2 & 1 & 2 \\\\ -3 & -2 & -4 \\end{bmatrix}\\).",
+   "[0.5 mark] The system is \\(A^{T}X\\) = B with X = \\(\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix}\\) and B = \\(\\begin{bmatrix} 7 \\\\ 8 \\\\ 10 \\end{bmatrix}\\).",
+   "[1.5 marks] X = (\\(A^{T}\\))⁻¹B = \\((A^{-1})^{T}B\\) = \\(\\begin{bmatrix} 2 & 2 & -3 \\\\ 1 & 1 & -2 \\\\ 3 & 2 & -4 \\end{bmatrix}\\) \\(\\begin{bmatrix} 7 \\\\ 8 \\\\ 10 \\end{bmatrix}\\) = \\(\\begin{bmatrix} 0 \\\\ -5 \\\\ -3 \\end{bmatrix}\\), so x = 0, y = −5, z = −3."
+  ],
+  "subject": "Maths"
+ },
+ "expected": {
+  "marks": 2,
+  "range": [
+   1.5,
+   2.5
+  ]
+ },
+ "runs": [
+  {
+   "recordedAwarded": 2.5,
+   "raw": {
+    "qNumber": 4,
+    "addressesQuestion": "yes",
+    "finalAnswerCorrect": false,
+    "studentFinalAnswer": "x = 24, y = 44, z = -77",
+    "teacherNote": "Determinant and adjoint method were largely solid aside from a sign error in A₁₁. Note that the coefficient matrix of the system was Aᵀ, requiring X = (A⁻¹)ᵀB.",
+    "annotatedSteps": [
+     {
+      "stepNumber": 1,
+      "marksAwarded": 1,
+      "marksAvailable": 1,
+      "status": "correct",
+      "mistakeType": null,
+      "description": "Determinant calculation",
+      "teacherAnnotation": "✓ Correctly found |A| = -1 ≠ 0",
+      "studentWork": "|A| = -2(+2) + 1(2+1) = -1\nSo \\(A^{-1}\\) exist",
+      "marksDeducted": 0,
+      "correctedWorking": null,
+      "part": null,
+      "isDeparture": false,
+      "isReturn": false
+     },
+     {
+      "stepNumber": 2,
+      "marksAwarded": 1,
+      "marksAvailable": 1.5,
+      "status": "partial",
+      "mistakeType": "calculation",
+      "description": "Cofactors and adjoint",
+      "teacherAnnotation": "½ \\(A_{11}\\) calculation error (+2 instead of -2); remaining cofactors and transpose structure correct",
+      "studentWork": "\\(A_{11} = 1 \\times (2) \\quad A_{21} = -1 \\times (1) \\quad A_{31} = 1 \\times (-4+1)\\)\n\\(A_{12} = -1 \\times (2) \\quad A_{22} = 1 \\times -1 \\quad A_{32} = -1 \\times (2)\\)\n\\(A_{13} = 1 \\times (2+1) \\quad A_{23} = -1(-2) \\quad A_{33} = 1 \\times (4)\\)",
+      "marksDeducted": 0.5,
+      "correctedWorking": null,
+      "part": null,
+      "isDeparture": false,
+      "isReturn": false
+     },
+     {
+      "stepNumber": 3,
+      "marksAwarded": 0,
+      "marksAvailable": 1,
+      "status": "incorrect",
+      "mistakeType": "conceptual",
+      "description": "Formulating system of linear equations",
+      "teacherAnnotation": "× The system matrix is \\(A^T\\), so the equation is \\(A^T X = B\\), meaning \\(X = (A⁻¹)^T B\\)",
+      "studentWork": "\\(\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} = \\frac{1}{-1} \\begin{bmatrix} 2 & -1 & -3 \\\\ -2 & -1 & -2 \\\\ 3 & +2 & 4 \\end{bmatrix} \\begin{bmatrix} 7 \\\\ 8 \\\\ 10 \\end{bmatrix}\\)",
+      "marksDeducted": 1,
+      "correctedWorking": null,
+      "part": null,
+      "isDeparture": false,
+      "isReturn": false
+     },
+     {
+      "stepNumber": 4,
+      "marksAwarded": 0.5,
+      "marksAvailable": 1.5,
+      "status": "partial",
+      "mistakeType": "calculation",
+      "description": "Computing solution values x, y, z",
+      "teacherAnnotation": "½ Matrix multiplication method attempted; arithmetic slip in row 2 (-14 - 8 - 20 = -42, written 44)",
+      "studentWork": "\\(= \\frac{1}{-1} \\begin{bmatrix} 14 - 8 - 30 \\\\ -14 - 8 - 20 \\\\ 21 + 16 + 40 \\end{bmatrix}\\)\nx = 24\ny = 44\nz = -77",
+      "marksDeducted": 1,
+      "correctedWorking": null,
+      "part": null,
+      "isDeparture": false,
+      "isReturn": false
+     }
+    ]
+   }
+  },
+  {
+   "recordedAwarded": 3.5,
+   "raw": {
+    "qNumber": 4,
+    "addressesQuestion": "yes",
+    "finalAnswerCorrect": false,
+    "studentFinalAnswer": "x = 24, y = 44, z = -77",
+    "teacherNote": "Determinant calculation was accurate and cofactors were mostly correct. Notice that the coefficient matrix of the system was \\(A^T\\), meaning you must solve using \\(X = (A^{-1})^T B\\).",
+    "annotatedSteps": [
+     {
+      "stepNumber": 1,
+      "marksAwarded": 1,
+      "marksAvailable": 1,
+      "status": "correct",
+      "mistakeType": null,
+      "description": "Evaluating determinant |A|",
+      "teacherAnnotation": "✓ Correct evaluation of determinant |A| = -1",
+      "studentWork": "|A| = -2(+2) + 1(2+1) = -1\nSo \\(A^{-1}\\) exist",
+      "marksDeducted": 0,
+      "correctedWorking": null,
+      "part": null,
+      "isDeparture": false,
+      "isReturn": false
+     },
+     {
+      "stepNumber": 2,
+      "marksAwarded": 0.5,
+      "marksAvailable": 1,
+      "status": "partial",
+      "mistakeType": "calculation",
+      "description": "Finding cofactors and adj A",
+      "teacherAnnotation": "½ \\(A_{11}\\) should be -2 (minor is -2), remaining cofactors are correct",
+      "studentWork": "\\(A_{11} = 1 \\times (2) \\quad A_{21} = -1 \\times (1) \\quad A_{31} = 1 \\times (-4+1)\\)\n\\(A_{12} = -1 \\times (2) \\quad A_{22} = 1 \\times -1 \\quad A_{32} = -1 \\times (2)\\)\n\\(A_{13} = 1 \\times (2+1) \\quad A_{23} = -1(-2) \\quad A_{33} = 1 \\times (4)\\)",
+      "marksDeducted": 0.5,
+      "correctedWorking": null,
+      "part": null,
+      "isDeparture": false,
+      "isReturn": false
+     },
+     {
+      "stepNumber": 3,
+      "marksAwarded": 0.5,
+      "marksAvailable": 0.5,
+      "status": "correct",
+      "mistakeType": null,
+      "description": "Writing A^{-1}",
+      "teacherAnnotation": "✓ Transpose correctly taken for adj A from student's cofactors (ECF)",
+      "studentWork": "A^{-1} = \\frac{1}{-1} adj A",
+      "marksDeducted": 0,
+      "correctedWorking": null,
+      "part": null,
+      "isDeparture": false,
+      "isReturn": false
+     },
+     {
+      "stepNumber": 4,
+      "marksAwarded": 0,
+      "marksAvailable": 1,
+      "status": "incorrect",
+      "mistakeType": "conceptual",
+      "description": "Identifying system as A^T X = B",
+      "teacherAnnotation": "× The coefficient matrix is \\(A^T\\), not A; solving requires \\(X = (A^T)^{-1}B = (A^{-1})^T B\\)",
+      "studentWork": "A^{-1} = \\frac{1}{-1} adj A",
+      "marksDeducted": 1,
+      "correctedWorking": null,
+      "part": null,
+      "isDeparture": false,
+      "isReturn": false
+     },
+     {
+      "stepNumber": 5,
+      "marksAwarded": 1.5,
+      "marksAvailable": 1.5,
+      "status": "correct",
+      "mistakeType": null,
+      "description": "Solving for x, y, z",
+      "teacherAnnotation": "✓ Calculated from wrong matrix formula, with an additional arithmetic slip (-14-8-20 = -42, not -44)",
+      "studentWork": "\\(= \\frac{1}{-1} \\begin{bmatrix} 14 - 8 - 30 \\\\ -14 - 8 - 20 \\\\ 21 + 16 + 40 \\end{bmatrix}\\)\nx = 24\ny = 44\nz = -77",
+      "marksDeducted": 0,
+      "correctedWorking": null,
+      "part": null,
+      "isDeparture": false,
+      "isReturn": false
+     }
+    ]
+   }
+  },
+  {
+   "recordedAwarded": 4,
+   "raw": {
+    "qNumber": 4,
+    "addressesQuestion": "yes",
+    "finalAnswerCorrect": false,
+    "studentFinalAnswer": "x = 24, y = 44, z = -77",
+    "teacherNote": "You computed |A| and A⁻¹ accurately. Be careful when matching equations to the matrix: the system matrix was the transpose Aᵀ, requiring X = (A⁻¹)ᵀ B. Check the arithmetic in your working: -2(+2) + 1(-2+1) is not -1.",
+    "annotatedSteps": [
+     {
+      "stepNumber": 1,
+      "marksAwarded": 0.5,
+      "marksAvailable": 1,
+      "status": "partial",
+      "mistakeType": "calculation",
+      "description": "Evaluation of determinant |A|",
+      "teacherAnnotation": "½ Check the arithmetic here: -2(+2) + 1(-2+1) is not -1.",
+      "studentWork": "|A| = -2(+2) + 1(-2+1) = -1",
+      "marksDeducted": 0.5,
+      "correctedWorking": null,
+      "part": null,
+      "isDeparture": false,
+      "isReturn": false
+     },
+     {
+      "stepNumber": 2,
+      "marksAwarded": 1.5,
+      "marksAvailable": 1.5,
+      "status": "correct",
+      "mistakeType": null,
+      "description": "Cofactors and adj A",
+      "teacherAnnotation": "✓ Worked correctly from your own earlier value (error carried forward), so no further mark is lost here.",
+      "studentWork": "\\(A_{11} = 1 \\times (2) \\quad A_{21} = -1 \\times (1) \\quad A_{31} = 1 \\times (-4+1)\\)\n\\(A_{12} = -1 \\times (2) \\quad A_{22} = 1 \\times -1 \\quad A_{32} = -1 \\times (2)\\)\n\\(A_{13} = 1 \\times (2+1) \\quad A_{23} = -1(-2) \\quad A_{33} = 1 \\times (4)\\)",
+      "marksDeducted": 0,
+      "correctedWorking": null,
+      "part": null,
+      "isDeparture": false,
+      "isReturn": false
+     },
+     {
+      "stepNumber": 3,
+      "marksAwarded": 0.5,
+      "marksAvailable": 0.5,
+      "status": "correct",
+      "mistakeType": null,
+      "description": "Writing A^(-1)",
+      "teacherAnnotation": "✓ Worked correctly from your own earlier value (error carried forward), so no further mark is lost here.",
+      "studentWork": "A^{-1} = \\frac{1}{-1} adj A",
+      "marksDeducted": 0,
+      "correctedWorking": null,
+      "part": null,
+      "isDeparture": false,
+      "isReturn": false
+     },
+     {
+      "stepNumber": 4,
+      "marksAwarded": 0,
+      "marksAvailable": 0.5,
+      "status": "incorrect",
+      "mistakeType": "conceptual",
+      "description": "Relating system of linear equations to matrix A",
+      "teacherAnnotation": "× The coefficient matrix of the system is \\(A^T\\), not A. Hence \\(X = (A^T)^(-1) B = (A^(-1))^T B\\)",
+      "studentWork": "\\(\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix} = \\frac{1}{-1} \\begin{bmatrix} 2 & -1 & -3 \\\\ -2 & -1 & -2 \\\\ 3 & +2 & 4 \\end{bmatrix} \\begin{bmatrix} 7 \\\\ 8 \\\\ 10 \\end{bmatrix}\\)",
+      "marksDeducted": 0.5,
+      "correctedWorking": null,
+      "part": null,
+      "isDeparture": false,
+      "isReturn": false
+     },
+     {
+      "stepNumber": 5,
+      "marksAwarded": 1.5,
+      "marksAvailable": 1.5,
+      "status": "correct",
+      "mistakeType": null,
+      "description": "Multiplication to find x, y, z",
+      "teacherAnnotation": "✓ Used \\(A^(-1)\\) directly instead of \\((A^(-1))^T\\), resulting in wrong values for x, y, z",
+      "studentWork": "\\(= \\frac{1}{-1} \\begin{bmatrix} 14 - 8 - 30 \\\\ -14 - 8 - 20 \\\\ 21 + 16 + 40 \\end{bmatrix}\\)\nx = 24\ny = 44\nz = -77",
+      "marksDeducted": 0,
+      "correctedWorking": null,
+      "part": null,
+      "isDeparture": false,
+      "isReturn": false
+     }
+    ]
+   }
+  }
+ ]
+}

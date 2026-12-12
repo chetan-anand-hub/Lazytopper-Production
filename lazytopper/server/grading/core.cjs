@@ -35,6 +35,7 @@ const { buildGradingContents } = require('./prompt.cjs');
 const { chooseNonce } = require('./fence.cjs');
 const { GRADING_RESPONSE_SCHEMA, GRADING_RESPONSE_SCHEMA_AUTODETECT, GRADING_RESPONSE_SCHEMA_INVENTORY } = require('./schema.cjs');
 const { normaliseQuestionResult, inventoryStable } = require('./postprocess.cjs');
+const c12Chunks = require('./c12Chunks.cjs'); // C12-GRADER-RULES-1: Class 12 papers are chunked by marks
 const secondLookLib = require('./secondLook.cjs');
 const locateLib = require('./locate.cjs');
 const timingLib = require('./timing.cjs');
@@ -376,6 +377,8 @@ function createGradingCore(deps) {
       // TELEMETRY hints only — geminiClient's buildBody reads a closed key set, so neither
       // reaches the wire. A single question carries its marks band; a set carries none.
       workloadClass: single ? 'grade-single' : uploadByNumber.size > 0 ? 'grade-batch' : 'worksheet',
+      // C12-GRADER-RULES-1: a Class 12 grading call carries a fixed seed (c12Chunks.cjs); every other call's config is unchanged.
+      ...(c12Chunks.isClass12Group(questions) && !c12Chunks.C12_SEED_OFF ? { seed: c12Chunks.C12_GRADING_SEED } : {}),
       ...(single ? { marks: Number(questions[0] && questions[0].marks) || 1 } : {}),
       // C8 · the per-call time budget (read by geminiClient, never sent) and the chunk's
       // identity for the golden replay (lib/replay.cjs keys stored calls on it).
@@ -667,7 +670,12 @@ function createGradingCore(deps) {
     const chunkSize = job ? Math.max(1, Math.floor(job.chunkQuestions) || 1) : timingLib.MAX_CHUNK_QUESTIONS;
     const chunks = [];
     for (const g of groups.values()) {
-      for (const qs of planChunks(g.questions, chunked ? chunkSize : Math.max(1, g.questions.length))) chunks.push({ model: g.model, subject: g.subject, questions: qs });
+      // C12-GRADER-RULES-1: a Class 12 paper (examClass 12, stamped server-side) is cut by MARKS — at most 15 per call (c12Chunks.cjs
+      // gives the live measurement) — and, in a job, at most the job's chunk size in questions. Every other paper: planChunks, unchanged.
+      const plan = c12Chunks.isClass12Group(g.questions) && !c12Chunks.C12_CHUNK_OFF
+        ? c12Chunks.planChunksByMarks(g.questions, { maxQuestions: chunked ? chunkSize : Infinity })
+        : planChunks(g.questions, chunked ? chunkSize : Math.max(1, g.questions.length));
+      for (const qs of plan) chunks.push({ model: g.model, subject: g.subject, questions: qs });
     }
 
     // The per-question context of the ONE normaliser — shared by the final results below and the
