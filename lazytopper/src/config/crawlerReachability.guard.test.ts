@@ -128,15 +128,27 @@ interface Rule {
   destination: string;
 }
 
+/**
+ * STAGING-API-ORIGIN-1 — true ONLY for a rule gated on BOTH a `.vercel.app` host suffix AND the
+ * `lt_api_staging=1` cookie (the two preview-only staging proxies). Such a rule can never apply to a
+ * production request (host www.lazytopper.com), so the model leaves it out. Every OTHER conditional
+ * rule — e.g. one keyed on host www — stays in the model and is checked like any other rule.
+ */
+function isPreviewOnlyStagingRule(rule: { has?: unknown; missing?: unknown }): boolean {
+  if (rule.missing !== undefined || !Array.isArray(rule.has)) return false;
+  const has = rule.has as Array<{ type?: unknown; key?: unknown; value?: unknown }>;
+  const val = (v: unknown, k: string) => (v && typeof v === "object" ? (v as Record<string, unknown>)[k] : undefined);
+  const hostGate = has.some((c) => c.type === "host" && val(c.value, "suf") === ".vercel.app");
+  const cookieGate = has.some((c) => c.type === "cookie" && c.key === "lt_api_staging" && val(c.value, "eq") === "1");
+  return hostGate && cookieGate;
+}
+
 function readVercelConfig(): { redirects: Rule[]; rewrites: Rule[] } {
   const raw = JSON.parse(readFileSync(VERCEL_JSON, "utf8"));
   return {
     redirects: (raw.redirects ?? []) as Rule[],
-    // STAGING-API-ORIGIN-1 — a CONDITIONAL rule (`has` / `missing`) never applies to the plain
-    // request this model resolves (no cookie; host www.lazytopper.com), so it is left out: the
-    // two staging proxies require a `.vercel.app` host AND the `lt_api_staging` cookie.
     rewrites: ((raw.rewrites ?? []) as Array<Rule & { has?: unknown; missing?: unknown }>).filter(
-      (w) => w.has === undefined && w.missing === undefined,
+      (w) => !isPreviewOnlyStagingRule(w),
     ),
   };
 }
@@ -1574,5 +1586,33 @@ describe("vercel.json — the SPA fallback is the clean shell (OR-A1-1)", () => 
       const r = resolvePath(probe);
       expect(r.kind === "file" && r.path, `${probe} must fall back to the clean shell`).toBe(SPA_SHELL_SERVED);
     }
+  });
+});
+
+describe("STAGING-API-ORIGIN-1 — only the preview-only staging proxies are left out of the model", () => {
+  const STAGING_HAS = [
+    { type: "host", value: { suf: ".vercel.app" } },
+    { type: "cookie", key: "lt_api_staging", value: { eq: "1" } },
+  ];
+
+  it("the two vercel.json staging rules are exactly the rules left out", () => {
+    const raw = JSON.parse(readFileSync(VERCEL_JSON, "utf8")) as { rewrites: Array<Rule & { has?: unknown }> };
+    const dropped = raw.rewrites.filter((w) => isPreviewOnlyStagingRule(w)).map((w) => w.source);
+    expect(dropped).toEqual(["/api/:path*", "/shared-api/:path*"]);
+    expect(readVercelConfig().rewrites.length).toBe(raw.rewrites.length - 2);
+  });
+
+  it("★ a conditional rule keyed on host www is NOT ignored", () => {
+    expect(isPreviewOnlyStagingRule({ has: [{ type: "host", value: "www.lazytopper.com" }] })).toBe(false);
+    expect(isPreviewOnlyStagingRule({ has: [{ type: "host", value: { eq: "www.lazytopper.com" } }, STAGING_HAS[1]] })).toBe(false);
+    expect(isPreviewOnlyStagingRule({ missing: [{ type: "host", value: "www.lazytopper.com" }] })).toBe(false);
+  });
+
+  it("either gate alone, or the pair plus a `missing`, is NOT ignored", () => {
+    expect(isPreviewOnlyStagingRule({ has: [STAGING_HAS[0]] })).toBe(false);
+    expect(isPreviewOnlyStagingRule({ has: [STAGING_HAS[1]] })).toBe(false);
+    expect(isPreviewOnlyStagingRule({ has: STAGING_HAS, missing: [{ type: "query", key: "x" }] })).toBe(false);
+    expect(isPreviewOnlyStagingRule({})).toBe(false);
+    expect(isPreviewOnlyStagingRule({ has: STAGING_HAS })).toBe(true);
   });
 });
