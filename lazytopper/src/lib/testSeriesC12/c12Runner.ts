@@ -11,6 +11,7 @@ import { FM_BLUEPRINT, type DrawnFullMock, type FMBlueprintRow, type FMChapterWe
 import type { CanonicalQuestion } from "../../data/predictionTypes";
 import type { PersistedWorksheetQuestion } from "../../services/worksheetSessionStore";
 import { C12_CHAPTERS, C12_UNITS, unitOfChapter, type C12Product } from "./c12Catalogue";
+import { isGeneratedOrAuthoredRow } from "../boardQuestions/selectionRule";
 import { c12PaperDef, loadC12Bank, resolveC12Paper, type C12PaperDef } from "./c12Paper";
 
 export interface C12Identity {
@@ -37,7 +38,7 @@ function cbqOf(bank: ReadonlyMap<string, CanonicalQuestion>, questions: readonly
 function pyqCountOf(bank: ReadonlyMap<string, CanonicalQuestion>, questions: readonly PersistedWorksheetQuestion[]): number {
   return questions.filter((q) => {
     const row = bank.get(q.id);
-    return Boolean(row?.pyqYear) && row?.origin !== "lt-generated";
+    return row !== undefined && Boolean(row.pyqYear) && !isGeneratedOrAuthoredRow(row);
   }).length;
 }
 
