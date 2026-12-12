@@ -56,13 +56,13 @@ function stubs({ grade = gradeAll, locate = null, create = null } = {}) {
     const call = { model, contents, genConfig };
     calls.push(call);
     let r = isLocate(call) ? (locate || new Error('no locate')) : grade(call, calls);
-    if (typeof r === 'function') r = r(call);
+    if (typeof r === 'function') r = await r(call);
     if (r instanceof Error) throw r;
     return { text: JSON.stringify(r), raw: {} };
   };
   const geminiCache = {
     create: async (model, contents, cfg) => {
-      caches.created.push({ model, contents, cfg });
+      caches.created.push({ model, contents, cfg, at: Date.now() });
       if (create) return create(model, contents, cfg);
       return { name: 'cachedContents/c' + caches.created.length, tokens: 20000 };
     },
@@ -72,7 +72,7 @@ function stubs({ grade = gradeAll, locate = null, create = null } = {}) {
 }
 function core(m, deps = {}) {
   return createGradingCore({
-    callGemini: m.callGemini, GEMINI_MODEL: 'test-model', extractJsonObjectFromText: lenient,
+    callGemini: m.callGemini, GEMINI_MODEL: 'gemini-3.8-flash', extractJsonObjectFromText: lenient,
     buildGeminiImagePart: ({ mimeType, base64 }) => ({ inlineData: { mimeType, data: base64 } }),
     makeFenceNonce: () => 'testnonce', telemetry: { increment: () => {} }, geminiCache: m.geminiCache, ...deps,
   });
@@ -84,7 +84,7 @@ async function withEnv(env, fn) {
   keys.forEach((k) => { if (env[k] === undefined) delete process.env[k]; else process.env[k] = env[k]; });
   try { return await fn(); } finally { keys.forEach((k, i) => { if (before[i] === undefined) delete process.env[k]; else process.env[k] = before[i]; }); }
 }
-const OFF = { GRADING_LOCATE_DISABLED: '1', GRADING_DOC_CACHE_DISABLED: undefined, GRADING_PAGE_SUBSET_DISABLED: undefined, GRADING_PAGE_SUBSET_ENABLED: '1' };
+const OFF = { GRADING_LOCATE_DISABLED: '1', GRADING_DOC_CACHE_DISABLED: undefined, GRADING_PAGE_SUBSET_DISABLED: undefined, GRADING_PAGE_SUBSET_ENABLED: undefined };
 
 /* ══ §K1 · the explicit cache ═══════════════════════════════════════════════════ */
 
@@ -103,7 +103,7 @@ test('§K1.1 ★ a chunked one-document paper: ONE cache of [rulebook, document]
   });
   assert.equal(got.m.caches.created.length, 1, 'one cache for the paper');
   const made = got.m.caches.created[0];
-  assert.equal(made.model, 'test-model');
+  assert.equal(made.model, 'gemini-3.8-flash');
   assert.equal(made.contents[0].parts.length, 2);
   assert.ok(made.contents[0].parts[0].text.includes('GRADING RULES:'), 'the rulebook');
   assert.equal(made.contents[0].parts[1].inlineData.data, DOC.imageBase64, 'the whole document');
@@ -173,11 +173,86 @@ test('§K1.3 ★ a cache MISS (expired / deleted) is re-sent inline at once; the
 test('§K1.4 the cache is made for the model the calls are SENT to; a call on another model goes inline', async () => {
   const DOC = { imageBase64: await pdfOf(4), imageMimeType: 'application/pdf' };
   const m = stubs();
-  await withEnv(OFF, () => core(m, { GRADING_MODEL: 'strong-model', GRADING_MODE: 'router', GRADING_LIGHT_MODEL: 'light-model' }).gradeSet({
+  await withEnv(OFF, () => core(m, { GRADING_MODEL: 'gemini-3.8-flash', GRADING_MODE: 'router', GRADING_LIGHT_MODEL: 'gemini-2.5-flash' }).gradeSet({
     questions: PAPER(), document: DOC, subject: 'Maths', label: '[t]', jobTiming: JOB }));
   for (const made of m.caches.created) {
     for (const c of m.calls.filter((x) => x.genConfig.cachedContent === 'cachedContents/c' + (m.caches.created.indexOf(made) + 1))) assert.equal(c.model, made.model);
   }
+});
+
+/* ══ §K1R · review #2104 notes ═════════════════════════════════════════════════════ */
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+test('§K1R.1 ★ note 1: the cache create runs IN PARALLEL with the locate step (not after it)', async () => {
+  const DOC = { imageBase64: await pdfOf(4), imageMimeType: 'application/pdf' };
+  const LOC = { answers: [{ page: 1, labelAsWritten: '1)', firstLine: 'line 1', answersQuestion: 1 }] };
+  let locateStart = 0;
+  let locateEnd = 0;
+  const m = stubs({ locate: async () => { locateStart = Date.now(); await sleep(400); locateEnd = Date.now(); return LOC; },
+    create: async () => { await sleep(400); return { name: 'cachedContents/p1', tokens: 1 }; } });
+  const t0 = Date.now();
+  const out = await withEnv({ ...OFF, GRADING_LOCATE_DISABLED: undefined }, () => core(m).gradeSet({ questions: PAPER(), document: DOC, subject: 'Maths', label: '[t]', jobTiming: JOB }));
+  assert.ok(out.results.every((r) => r.marksAwarded === 2));
+  assert.equal(m.caches.created.length, 1);
+  assert.ok(m.caches.created[0].at < locateEnd, 'the create started before the locate step finished');
+  assert.ok(Date.now() - t0 < 750, 'locate 400 ms and create 400 ms overlap (took ' + (Date.now() - t0) + ' ms)');
+  assert.ok(m.calls.filter((c) => !isLocate(c)).every((c) => c.genConfig.cachedContent === 'cachedContents/p1'));
+  assert.ok(locateStart > 0);
+});
+
+test('§K1R.2 ★ note 1: a create slower than the cap is abandoned — the paper is graded INLINE, and the late cache is deleted', async () => {
+  const { DOC_CACHE_CREATE_TIMEOUT_MS } = require('./core.cjs');
+  assert.equal(DOC_CACHE_CREATE_TIMEOUT_MS, 4000);
+  const DOC = { imageBase64: await pdfOf(4), imageMimeType: 'application/pdf' };
+  const m = stubs({ create: async (_m, _c, cfg) => { assert.equal(cfg.timeoutMs, 4000, 'the client aborts at the cap too'); await sleep(4300); return { name: 'cachedContents/late', tokens: 1 }; } });
+  const t0 = Date.now();
+  const out = await withEnv(OFF, () => core(m).gradeSet({ questions: PAPER(), document: DOC, subject: 'Maths', label: '[t]', jobTiming: JOB }));
+  const took = Date.now() - t0;
+  assert.ok(took >= 3900 && took < 4250, 'waited the cap, not the create (' + took + ' ms)');
+  assert.ok(out.results.every((r) => r.marksAwarded === 2));
+  for (const c of m.calls) {
+    assert.equal(c.genConfig.cachedContent, undefined);
+    assert.ok(textOf(c.contents).includes('GRADING RULES:') && docOf(c.contents), 'inline');
+  }
+  await sleep(500);
+  assert.deepEqual(m.caches.removed, ['cachedContents/late'], 'the late cache is deleted, never used');
+});
+
+test('§K1R.3 note 1: the SYNCHRONOUS path (a chunked paper, no job) gets the cache too', async () => {
+  const DOC = { imageBase64: await pdfOf(4), imageMimeType: 'application/pdf' };
+  const many = Array.from({ length: 12 }, (_, i) => Q(i + 1));
+  const m = stubs();
+  const out = await withEnv(OFF, () => core(m).gradeSet({ questions: many, document: DOC, subject: 'Maths', label: '[t]' }));
+  assert.equal(out.ok, true);
+  const g = m.calls;
+  assert.ok(g.length >= 2, 'a chunked synchronous paper');
+  assert.equal(m.caches.created.length, 1);
+  assert.ok(g.every((c) => c.genConfig.cachedContent === 'cachedContents/c1'));
+});
+
+test('§K1R.4 note 2: the cache write is metered under the SAME workload class as the chunk calls that read it', async () => {
+  const DOC = { imageBase64: await pdfOf(4), imageMimeType: 'application/pdf' };
+  const m = stubs();
+  await withEnv(OFF, () => core(m).gradeSet({ questions: PAPER(), document: DOC, subject: 'Maths', label: '[t]', jobTiming: JOB }));
+  const classes = new Set(m.calls.map((c) => c.genConfig.workloadClass));
+  assert.equal(classes.size, 1);
+  assert.equal(m.caches.created[0].cfg.workloadClass, [...classes][0]);
+  assert.equal(m.caches.created[0].cfg.workloadClass, 'worksheet');
+});
+
+test('§K1R.5 ★ note 3: a model outside the explicit-cache allow-list never pays a create; its requests are byte-identical to the kill switch', async () => {
+  const { explicitCacheSupported } = require('./core.cjs');
+  for (const ok of ['gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-3-pro-preview']) assert.equal(explicitCacheSupported(ok), true, ok);
+  for (const no of ['gemini-4-argon', 'gemini-4.0-flash', 'gemini-2.0-flash', 'test-model', '', null]) assert.equal(explicitCacheSupported(no), false, String(no));
+  const DOC = { imageBase64: await pdfOf(4), imageMimeType: 'application/pdf' };
+  const kill = stubs();
+  await withEnv({ ...OFF, GRADING_DOC_CACHE_DISABLED: '1' }, () => core(kill, { GEMINI_MODEL: 'gemini-4-argon' }).gradeSet({ questions: PAPER(), document: DOC, subject: 'Maths', label: '[t]', jobTiming: JOB }));
+  const m = stubs();
+  await withEnv(OFF, () => core(m, { GEMINI_MODEL: 'gemini-4-argon' }).gradeSet({ questions: PAPER(), document: DOC, subject: 'Maths', label: '[t]', jobTiming: JOB }));
+  assert.equal(m.caches.created.length, 0, 'no create on an unsupported model');
+  assert.equal(m.calls.length, kill.calls.length);
+  m.calls.forEach((c, i) => assert.equal(JSON.stringify(c.contents), JSON.stringify(kill.calls[i].contents)));
 });
 
 /* ══ §K2 · page subsets ═══════════════════════════════════════════════════════════ */
@@ -188,7 +263,7 @@ test('§K2.0 ★ lever 2 is OFF by default: no env → no subset even with a ful
   assert.equal(S.pageSubsetDisabled({ GRADING_PAGE_SUBSET_ENABLED: '1', GRADING_PAGE_SUBSET_DISABLED: 'true' }), true);
   const DOC = { imageBase64: await pdfOf(10), imageMimeType: 'application/pdf' };
   const m = stubs({ locate: LOCATE_ALL });
-  await withEnv({ ...OFF, GRADING_LOCATE_DISABLED: undefined, GRADING_PAGE_SUBSET_ENABLED: undefined, GRADING_DOC_CACHE_DISABLED: '1' },
+  await withEnv({ ...OFF, GRADING_LOCATE_DISABLED: undefined, GRADING_PAGE_SUBSET_ENABLED: '1', GRADING_PAGE_SUBSET_ENABLED: undefined, GRADING_DOC_CACHE_DISABLED: '1' },
     () => core(m).gradeSet({ questions: PAPER(), document: DOC, subject: 'Maths', label: '[t]', jobTiming: JOB }));
   for (const c of m.calls.filter((x) => !isLocate(x))) assert.equal(docOf(c.contents).data, DOC.imageBase64);
 });
@@ -230,7 +305,7 @@ const LOCATE_ALL = { answers: [
 test('§K2.3 ★ with a locate map, each chunk gets ONLY its pages ±1 (renumbered hints, the PAGES sentence); the cache then holds the rulebook alone', async () => {
   const DOC = { imageBase64: await pdfOf(10), imageMimeType: 'application/pdf' };
   const m = stubs({ locate: LOCATE_ALL });
-  const out = await withEnv({ ...OFF, GRADING_LOCATE_DISABLED: undefined }, () => core(m).gradeSet({ questions: PAPER(), document: DOC, subject: 'Maths', label: '[t]', jobTiming: JOB }));
+  const out = await withEnv({ ...OFF, GRADING_LOCATE_DISABLED: undefined, GRADING_PAGE_SUBSET_ENABLED: '1' }, () => core(m).gradeSet({ questions: PAPER(), document: DOC, subject: 'Maths', label: '[t]', jobTiming: JOB }));
   assert.ok(out.results.every((r) => r.marksAwarded === 2));
   assert.equal(m.caches.created.length, 1);
   assert.equal(m.caches.created[0].contents[0].parts.length, 1, 'rulebook only');
@@ -245,7 +320,7 @@ test('§K2.3 ★ with a locate map, each chunk gets ONLY its pages ±1 (renumber
   for (const c of g) assert.equal(c.genConfig.cachedContent, 'cachedContents/c1');
   // CONTROL: the kill switch → whole document, no PAGES sentence, cache holds the document too.
   const k = stubs({ locate: LOCATE_ALL });
-  await withEnv({ ...OFF, GRADING_LOCATE_DISABLED: undefined, GRADING_PAGE_SUBSET_DISABLED: '1' }, () => core(k).gradeSet({ questions: PAPER(), document: DOC, subject: 'Maths', label: '[t]', jobTiming: JOB }));
+  await withEnv({ ...OFF, GRADING_LOCATE_DISABLED: undefined, GRADING_PAGE_SUBSET_ENABLED: '1', GRADING_PAGE_SUBSET_DISABLED: '1' }, () => core(k).gradeSet({ questions: PAPER(), document: DOC, subject: 'Maths', label: '[t]', jobTiming: JOB }));
   assert.equal(k.caches.created[0].contents[0].parts.length, 2);
   for (const c of k.calls.filter((x) => !isLocate(x))) assert.ok(!textOf(c.contents).includes('PAGES: the attached PDF'));
 });
@@ -254,12 +329,12 @@ test('§K2.4 ★ fail-open: a chunk with an unlocated question gets the WHOLE do
   const DOC = { imageBase64: await pdfOf(10), imageMimeType: 'application/pdf' };
   const partial = { answers: LOCATE_ALL.answers.filter((a) => a.answersQuestion !== 4) };
   const m = stubs({ locate: partial });
-  await withEnv({ ...OFF, GRADING_LOCATE_DISABLED: undefined, GRADING_DOC_CACHE_DISABLED: '1' }, () => core(m).gradeSet({ questions: PAPER(), document: DOC, subject: 'Maths', label: '[t]', jobTiming: JOB }));
+  await withEnv({ ...OFF, GRADING_LOCATE_DISABLED: undefined, GRADING_PAGE_SUBSET_ENABLED: '1', GRADING_DOC_CACHE_DISABLED: '1' }, () => core(m).gradeSet({ questions: PAPER(), document: DOC, subject: 'Maths', label: '[t]', jobTiming: JOB }));
   const byChunk = Object.fromEntries(m.calls.filter((c) => !isLocate(c)).map((c) => [c.genConfig.chunkKey, c]));
   assert.equal((await widthsOf(docOf(byChunk['q0+q1'].contents).data)).length, 3);
   assert.equal(docOf(byChunk['q2+q3'].contents).data, DOC.imageBase64, 'Q4 unlocated → whole document');
   const failed = stubs({ locate: new Error('locate down') });
-  await withEnv({ ...OFF, GRADING_LOCATE_DISABLED: undefined, GRADING_DOC_CACHE_DISABLED: '1' }, () => core(failed).gradeSet({ questions: PAPER(), document: DOC, subject: 'Maths', label: '[t]', jobTiming: JOB }));
+  await withEnv({ ...OFF, GRADING_LOCATE_DISABLED: undefined, GRADING_PAGE_SUBSET_ENABLED: '1', GRADING_DOC_CACHE_DISABLED: '1' }, () => core(failed).gradeSet({ questions: PAPER(), document: DOC, subject: 'Maths', label: '[t]', jobTiming: JOB }));
   for (const c of failed.calls.filter((x) => !isLocate(x))) assert.equal(docOf(c.contents).data, DOC.imageBase64);
 });
 
@@ -271,7 +346,7 @@ test('§K2.5 ★ a question its subset call did not find is looked for AGAIN on 
       results: [{ qNumber: 3, couldNotRead: false, addressesQuestion: 'yes', annotatedSteps: [St('line 3'), St('done 3')], teacherNote: 'ok' }], summary: 'S2.' }
     : gradeAll(call, { notFound: [3] }));
   const m = stubs({ locate: LOCATE_ALL, grade });
-  const out = await withEnv({ ...OFF, GRADING_LOCATE_DISABLED: undefined, GRADING_DOC_CACHE_DISABLED: '1' }, () => core(m).gradeSet({ questions: PAPER(), document: DOC, subject: 'Maths', label: '[t]', jobTiming: JOB }));
+  const out = await withEnv({ ...OFF, GRADING_LOCATE_DISABLED: undefined, GRADING_PAGE_SUBSET_ENABLED: '1', GRADING_DOC_CACHE_DISABLED: '1' }, () => core(m).gradeSet({ questions: PAPER(), document: DOC, subject: 'Maths', label: '[t]', jobTiming: JOB }));
   const look = m.calls.filter(isLook);
   assert.equal(look.length, 1, 'one second look');
   assert.equal(docOf(look[0].contents).data, DOC.imageBase64, 'the second look sees the whole sheet');
@@ -279,7 +354,7 @@ test('§K2.5 ★ a question its subset call did not find is looked for AGAIN on 
   assert.equal(out.results[2].marksAwarded, 2, 'Q3 rescued');
   // CONTROL: the same miss on the WHOLE document (subsets off) with no unplaced answer → no second look (G0 unchanged).
   const k = stubs({ locate: LOCATE_ALL, grade });
-  await withEnv({ ...OFF, GRADING_LOCATE_DISABLED: undefined, GRADING_DOC_CACHE_DISABLED: '1', GRADING_PAGE_SUBSET_DISABLED: '1' }, () => core(k).gradeSet({ questions: PAPER(), document: DOC, subject: 'Maths', label: '[t]', jobTiming: JOB }));
+  await withEnv({ ...OFF, GRADING_LOCATE_DISABLED: undefined, GRADING_PAGE_SUBSET_ENABLED: '1', GRADING_DOC_CACHE_DISABLED: '1', GRADING_PAGE_SUBSET_DISABLED: '1' }, () => core(k).gradeSet({ questions: PAPER(), document: DOC, subject: 'Maths', label: '[t]', jobTiming: JOB }));
   assert.equal(k.calls.filter(isLook).length, 0);
 });
 
@@ -290,7 +365,7 @@ test('§K2.6 the second look reads the explicit cache too (rulebook + whole docu
       results: [{ qNumber: 3, couldNotRead: false, addressesQuestion: 'yes', annotatedSteps: [St('line 3'), St('done 3')], teacherNote: 'ok' }], summary: 'S2.' }
     : gradeAll(call, { notFound: [3] }));
   const m = stubs({ locate: LOCATE_ALL, grade });
-  await withEnv({ ...OFF, GRADING_LOCATE_DISABLED: undefined }, () => core(m).gradeSet({ questions: PAPER(), document: DOC, subject: 'Maths', label: '[t]', jobTiming: JOB }));
+  await withEnv({ ...OFF, GRADING_LOCATE_DISABLED: undefined, GRADING_PAGE_SUBSET_ENABLED: '1' }, () => core(m).gradeSet({ questions: PAPER(), document: DOC, subject: 'Maths', label: '[t]', jobTiming: JOB }));
   const look = m.calls.filter(isLook)[0];
   assert.equal(look.genConfig.cachedContent, 'cachedContents/c1');
   assert.equal(look.contents[0].parts.length, 2, 'the whole document + the look\'s own part');

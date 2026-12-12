@@ -87,7 +87,17 @@ const FALLBACK_COUNTER = 'grading.model_fallback';
 // GRADING-COST-1: the explicit cache's lifetime. The paper deletes it when gradeSet ends; the TTL only bounds a cache a
 // crashed process never deleted (25k tokens x 15 min at $0.50/1M/h is ~$0.003).
 const DOC_CACHE_TTL_SECONDS = 900;
-const DOC_CACHE_CREATE_TIMEOUT_MS = 20000;
+// Review #2104 note 1: the create runs IN PARALLEL with the locate step and is capped; past the cap the paper is graded inline
+// (measured live: 0.5–1.2 s for a 13–21 page sheet).
+const DOC_CACHE_CREATE_TIMEOUT_MS = 4000;
+/**
+ * Review #2104 note 3: explicit caching exists only on the models below (Google's caching page: not on Gemini 4 and later).
+ * Any other model — a switch to a newer family included — never pays a create; its calls go inline as before.
+ */
+const EXPLICIT_CACHE_MODEL_RE = /^gemini-(?:2\.5|3(?:\.\d+)?)-(?:flash|pro)(?:-[a-z0-9.-]+)?$/;
+function explicitCacheSupported(model) {
+  return EXPLICIT_CACHE_MODEL_RE.test(String(model || '').trim().toLowerCase());
+}
 /** Kill switch for lever 1, read per grade: GRADING_DOC_CACHE_DISABLED=1 (or true/yes/on) → every call inline, as before. */
 function docCacheDisabled(env = process.env) {
   return /^(1|true|yes|on)$/i.test(String((env && env.GRADING_DOC_CACHE_DISABLED) || '').trim());
@@ -426,27 +436,41 @@ function createGradingCore(deps) {
    * GRADING-COST-1 lever 1 — create the explicit cache of ONE routed group's shared prefix (never throws: null = inline).
    * Its write is metered with the group's questions (A17 ruling 5), like any call made for them.
    */
-  async function createDocCache({ group, ctx, withDocument, label, meters, timingSink }) {
+  async function createDocCache({ group, paper, withDocument, label, meters, timingSink }) {
     const t0 = now();
     try {
-      const { contents, transport, rulebook } = buildGradingContents({ questions: group.questions, uploadByNumber: new Map(), document: ctx.document,
-        subject: group.subject, nonce: ctx.nonce, buildGeminiImagePart, autoDetect: null, otherQuestionsInDocument: 1,
-        paperHasAnyTyped: ctx.paperHasAnyTyped, paperAnyScheme: ctx.paperAnyScheme });
-      const parts = contents[0].parts;
-      if (transport !== 'document' || parts.length !== 3 || parts[0].text !== rulebook) return null;
       // The cache is made for the model the group's calls are SENT to (the counted fallback when it is active).
       const sendModel = group.model === chosenModel && fallback.active && chosenModel !== GRADING_FALLBACK_MODEL ? GRADING_FALLBACK_MODEL : group.model;
+      if (!explicitCacheSupported(sendModel)) {
+        if (timingSink) timingSink.docCache = { ...(timingSink.docCache || {}), unsupportedModel: 1 };
+        return null;
+      }
+      const { contents, transport, rulebook } = buildGradingContents({ questions: group.questions, uploadByNumber: new Map(), document: paper.document,
+        subject: group.subject, nonce: 'cachePrefix', buildGeminiImagePart, autoDetect: null, otherQuestionsInDocument: 1,
+        paperHasAnyTyped: paper.paperHasAnyTyped, paperAnyScheme: paper.paperAnyScheme });
+      const parts = contents[0].parts;
+      if (transport !== 'document' || parts.length !== 3 || parts[0].text !== rulebook) return null;
       const prefix = withDocument ? [parts[0], parts[1]] : [parts[0]];
       const meter = createMeterGroup();
       meters.push({ questions: group.questions, meter });
-      const made = await runInMeterGroup(meter, () => geminiCache.create(sendModel, [{ role: 'user', parts: prefix }], {
-        ttlSeconds: DOC_CACHE_TTL_SECONDS, timeoutMs: DOC_CACHE_CREATE_TIMEOUT_MS, workloadClass: 'grade-batch' }));
+      // Review #2104 note 2: metered under the SAME workload class as the chunk calls that read it (attemptChunk genConfig).
+      const workloadClass = paper.single ? 'grade-single' : 'worksheet';
+      const creating = runInMeterGroup(meter, () => geminiCache.create(sendModel, [{ role: 'user', parts: prefix }], {
+        ttlSeconds: DOC_CACHE_TTL_SECONDS, timeoutMs: DOC_CACHE_CREATE_TIMEOUT_MS, workloadClass }));
+      let made;
+      try {
+        made = await withinBudget(creating, DOC_CACHE_CREATE_TIMEOUT_MS);
+      } catch (err) {
+        // Past the cap: grade inline; a cache that still arrives later is deleted at once (it is never used).
+        if (err && err.gradingDeadline) creating.then((late) => { if (late && typeof late.name === 'string') Promise.resolve(geminiCache.remove(late.name)).catch(() => {}); }, () => {});
+        throw err;
+      }
       if (!made || typeof made.name !== 'string') return null;
       if (timingSink) timingSink.docCache = { ...(timingSink.docCache || {}), created: ((timingSink.docCache && timingSink.docCache.created) || 0) + 1,
         tokens: ((timingSink.docCache && timingSink.docCache.tokens) || 0) + (Number(made.tokens) || 0), ms: now() - t0, withDocument };
       return { name: made.name, model: sendModel, rulebook, docPart: withDocument ? parts[1] : null, withDocument, alive: true, deleted: false, misses: 0 };
     } catch (err) {
-      console.warn(label + ' explicit cache not created (' + (err && (err.code || err.status) ? (err.code || 'HTTP ' + err.status) : 'error') + ') — this paper is graded inline, as before.');
+      console.warn(label + ' explicit cache not created (' + (err && err.gradingDeadline ? 'over ' + DOC_CACHE_CREATE_TIMEOUT_MS + ' ms' : err && (err.code || err.status) ? (err.code || 'HTTP ' + err.status) : 'error') + ') — this paper is graded inline, as before.');
       if (timingSink) timingSink.docCache = { ...(timingSink.docCache || {}), failed: 1, ms: now() - t0 };
       return null;
     }
@@ -839,6 +863,32 @@ function createGradingCore(deps) {
     for (const g of groups.values()) {
       for (const qs of planChunks(g.questions, chunked ? chunkSize : Math.max(1, g.questions.length))) chunks.push({ model: g.model, subject: g.subject, questions: qs });
     }
+    // GRADING-COST-1 lever 1 — THE EXPLICIT CACHE: one per routed group (model + subject rules) that sends the document to
+    // two or more chunks. It holds that group's rulebook + the document (the rulebook alone when page subsets are switched on,
+    // since chunks may then send different pages). Review #2104 note 1: started HERE, in parallel with the locate step (which
+    // is awaited just below), capped at DOC_CACHE_CREATE_TIMEOUT_MS; a failure, an unsupported model or the cap → inline.
+    const caching = (async () => {
+      if (!geminiCache || !document || autoDetect || docCacheDisabled(process.env)) return null;
+      const groupsToCache = new Map();
+      for (const c of chunks) {
+        const key = groupKeyOf(c);
+        if (!groupsToCache.has(key)) groupsToCache.set(key, { model: c.model, subject: c.subject, questions: [], chunks: 0 });
+        const g = groupsToCache.get(key);
+        g.chunks += 1;
+        g.questions.push(...c.questions);
+      }
+      const paper = { document, single,
+        paperHasAnyTyped: questions.some((q) => String((q && q.textAnswer) || '').trim().length > 0),
+        paperAnyScheme: questions.some((q) => Array.isArray(q.solutionSteps) && q.solutionSteps.length > 0) };
+      const withDocument = pageSubsetLib.pageSubsetDisabled(process.env);
+      const made = await Promise.all([...groupsToCache].filter(([, g]) => g.chunks >= 2).map(async ([key, g]) => {
+        const entry = await createDocCache({ group: g, paper, withDocument, label, meters, timingSink });
+        if (entry) caches.push(entry);
+        return entry ? [key, entry] : null;
+      }));
+      const live = made.filter(Boolean);
+      return live.length > 0 ? new Map(live) : null;
+    })().catch(() => null);
 
     // The per-question context of the ONE normaliser — shared by the final results below and the
     // job's per-part rows (onPartSettled), so a row judged on its own part differs from its final
@@ -938,26 +988,8 @@ function createGradingCore(deps) {
         if (timingSink) timingSink.pageSubset = { pages: pageCount, chunks: chunks.filter((c) => pageSubsetLib.pagesFor(c.questions, locatedRaw, pageCount)).length };
       }
     }
-    // GRADING-COST-1 lever 1 — THE EXPLICIT CACHE: one per routed group (model + subject rules) that sends the document to
-    // two or more chunks. It holds that group's rulebook + the document (or the rulebook alone when page subsets are on,
-    // since the chunks then send different pages). Created once, before the chunks start; a failure grades inline.
-    if (geminiCache && document && !autoDetect && !docCacheDisabled(process.env)) {
-      const groupsToCache = new Map();
-      for (const c of chunks) {
-        const key = groupKeyOf(c);
-        if (!groupsToCache.has(key)) groupsToCache.set(key, { model: c.model, subject: c.subject, questions: [], chunks: 0 });
-        const g = groupsToCache.get(key);
-        g.chunks += 1;
-        g.questions.push(...c.questions);
-      }
-      const made = await Promise.all([...groupsToCache].filter(([, g]) => g.chunks >= 2).map(async ([key, g]) => {
-        const entry = await createDocCache({ group: g, ctx, withDocument: !ctx.pageSubset, label, meters, timingSink });
-        return entry ? [key, entry] : null;
-      }));
-      const live = made.filter(Boolean);
-      for (const [, entry] of live) caches.push(entry);
-      if (live.length > 0) ctx.docCaches = new Map(live);
-    }
+    // GRADING-COST-1 lever 1: the caches started beside the locate step (above); by now they have landed or hit their cap.
+    ctx.docCaches = await caching;
     const settled = await Promise.allSettled(chunks.map((c) => {
       const p = gradeChunk(c, ctx);
       if (!onPartSettled) return p;
@@ -1228,6 +1260,6 @@ function createGradingCore(deps) {
 }
 
 module.exports = {
-  createGradingCore, rescuableAttempt, isSchemeCandidate, schemeFieldsOf, knownPick, pageInventoryOf, planChunks, subjectModeOf,
+  createGradingCore, rescuableAttempt, explicitCacheSupported, DOC_CACHE_CREATE_TIMEOUT_MS, isSchemeCandidate, schemeFieldsOf, knownPick, pageInventoryOf, planChunks, subjectModeOf,
   SINGLE_MAX_OUTPUT_TOKENS, SET_MAX_OUTPUT_TOKENS, FALLBACK_COUNTER, THINKING_REJECTED_COUNTER,
 };
