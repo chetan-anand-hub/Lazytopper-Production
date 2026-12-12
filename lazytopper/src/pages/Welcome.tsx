@@ -4,6 +4,7 @@ import { sendAnalyticsHit } from "../analytics/analytics";
 import PublicLegalFooter from "../components/ux/PublicLegalFooter";
 import ExamPracticeStrip from "../components/seoPages/ExamPracticeStrip";
 import { BOARD_PASS_NAME, boardPassFoundingLabel, boardPassPriceLine, PRICE_FREE_DISPLAY } from "../config/pricing";
+import { c12TestSeriesEnabled } from "../lib/testSeriesC12/c12Flag";
 import { predictCbseExamDate } from "../services/cbseExamDate";
 
 /**
@@ -304,6 +305,10 @@ const CSS = `
 .lt-landing-cls button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .lt-landing-cls button[disabled]{opacity:.45;cursor:default}
 
+.lt-landing a.lt-landing-c12{display:flex;align-items:center;gap:10px;margin:12px var(--pad) 0;background:var(--navy);color:#fff;
+  text-decoration:none;border:2px solid var(--g);border-radius:14px;padding:12px 16px;font-size:15px;min-height:56px}
+.lt-landing-c12>span{flex:1}
+.lt-landing-c12 i{font-style:normal;font-weight:800;background:var(--g);border-radius:999px;padding:2px 9px}
 .lt-landing-hero{padding:14px var(--pad) 0}
 .lt-landing h1{font-size:clamp(42px,12.2vw,92px);line-height:.94;max-width:7.9em}
 .lt-landing h1 em{font-style:normal;display:block;color:var(--g)}
@@ -471,7 +476,8 @@ export function PaidPlanHead() {
 /* LANDING-PRICING-1 — `landing_pricing_click` { where }. Vendor-only, like guide_public_arm_assigned: the name is
    deliberately NOT in NamedAnalyticsEvent, because that union must equal activityClient's and the server's
    ACTIVITY_EVENTS, and this page is for signed-out visitors, whom the first-party log never records. */
-function fireLandingPricingClick(where: "header" | "hero"): void {
+/* C12-ANNOUNCE-1: where "c12" = the Class 12 strip, which opens /class-12/pricing (the Class 12 plans). */
+function fireLandingPricingClick(where: "header" | "hero" | "c12"): void {
   try {
     const data = { where };
     sendAnalyticsHit("event", { name: "landing_pricing_click", data }, { ga4: data });
@@ -671,6 +677,19 @@ export default function Welcome() {
             Class 12
           </Link>
         </div>
+
+        {/* C12-ANNOUNCE-1 (owner rulings 13 Dec 2026, 02:07-02:15) — the Class 12 Maths Test Series, said plainly and
+            prominently above the hero (the "Class 12" pill alone was ignored): exactly the owner's words, no price, the whole
+            strip one tap to /class-12/pricing (both plans side by side). Gate: only while VITE_TS_C12_ENABLED=1 (Class 12
+            sales on); hidden otherwise. Reads only the import-free c12Flag module: no Class 12 code in the entry chunk. */}
+        {c12TestSeriesEnabled() && (
+          <Link className="lt-landing-c12" to="/class-12/pricing" onClick={() => fireLandingPricingClick("c12")} data-testid="landing-c12-strip">
+            <span>
+              <i>New</i> &middot; <b>Class 12 Maths Test Series</b> &mdash; Standard (041) &amp; Applied (241)
+            </span>
+            <i aria-hidden="true">&rarr;</i>
+          </Link>
+        )}
 
         {/* ADDENDUM-A A3 — the "BOARDS: FEBRUARY 2027" pill is REMOVED. It was a
             hardcoded month that would contradict the countdown the day CBSE

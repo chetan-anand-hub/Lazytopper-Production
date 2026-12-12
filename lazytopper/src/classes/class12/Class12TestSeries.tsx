@@ -131,7 +131,7 @@ function ComingSoon({ product }: { product: C12Product }) {
 type Buying = "idle" | "busy" | C12BuyOutcome["status"];
 
 /** The Buy, shared by the plan card and the phone's sticky bar: one purchase, one status. */
-function useC12Buy(product: C12Product, uid: string | null, refresh: () => void) {
+export function useC12Buy(product: C12Product, uid: string | null, refresh: () => void) {
   const navigate = useNavigate();
   const [buying, setBuying] = useState<Buying>("idle");
   const onBuy = async () => {
@@ -181,7 +181,7 @@ function BuyStatus({ buying }: { buying: Buying }) {
   return null;
 }
 
-function OfferCard({
+export function OfferCard({
   product,
   items,
   state,
