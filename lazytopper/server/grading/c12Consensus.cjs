@@ -47,6 +47,16 @@ const C12_CONSENSUS_WORKLOAD = 'grade-consensus';
 // call budget left. Live, one consensus call took 10–102 s (r11/r12) and a paper reached 171 s of its 180 s wall at a 30 s gate.
 const LATE_MIN_MS = 45000;
 const RUN3_MIN_MS = LATE_MIN_MS;
+// The page trigger's run 2 starts beside run 1, but only with at least this much of the call budget left (review note i: it used
+// the 10 s retry floor, which could start a call bound to be cut off).
+const EARLY_MIN_MS = 30000;
+// Review note iii: pageQuality and the answers are client-controlled, so the extra calls are capped per paper whatever the triggers
+// say. Questions past a cap are not re-graded (run 1 stands: reason 'second-unusable' / 'third-unusable', cap counted in telemetry).
+const MAX_RUN2_CALLS = 4;
+const MAX_RUN3_CALLS = 2;
+// Review note iv: a consensus call carries at most this many marks (one 4- or 5-marker): live, a 10-mark call took 91–102 s and
+// stretched the paper; single-question calls run in parallel instead.
+const CONSENSUS_MAX_MARKS_PER_CALL = 5;
 
 const consensusDisabled = (env = process.env) => String((env && env.C12_CONSENSUS_DISABLED) || '').trim() === '1';
 
@@ -157,7 +167,7 @@ function resultTriggers(q, result) {
 }
 
 module.exports = {
-  C12_CONSENSUS_MIN_MARKS, C12_CONSENSUS_MAX_GAP, C12_CONSENSUS_WORKLOAD, RUN3_MIN_MS, LATE_MIN_MS, PAGE_UNKNOWN_MIN_MARKS, LEGIBILITY_WORDS,
+  C12_CONSENSUS_MIN_MARKS, C12_CONSENSUS_MAX_GAP, C12_CONSENSUS_WORKLOAD, RUN3_MIN_MS, LATE_MIN_MS, EARLY_MIN_MS, MAX_RUN2_CALLS, MAX_RUN3_CALLS, CONSENSUS_MAX_MARKS_PER_CALL, PAGE_UNKNOWN_MIN_MARKS, LEGIBILITY_WORDS,
   consensusDisabled, isConsensusEligible, gradedMarksOf, decide,
   flaggedPagesOf, sanitisePageQuality, pageTrigger, keyTrigger, legibilityTrigger, resultTriggers,
 };
