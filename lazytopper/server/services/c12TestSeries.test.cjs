@@ -346,7 +346,7 @@ test('verify (Class 12): \\frac{1}{2} vs 1/2 vs 0.5, x^{2} vs x², \\sqrt{3} vs 
   assert.equal(cmp('\\vec{a}', 'a'), 'match');
   assert.equal(cmp('₹1,21,000', '₹ 121000'), 'match');
   assert.equal(cmp('Rs. 1,21,000', '\\text{₹}1,21,000'), 'match');
-  assert.equal(cmp('₹1,21,000', '₹ 120000'), 'mismatch');
+  assert.equal(cmp('₹1,21,000', '₹ 100000'), 'mismatch');
   assert.equal(cmp('12.5%', '12.5\\%'), 'match');
   assert.equal(cmp('12.5 %', '12.5\\%'), 'match');
   assert.equal(cmp('15%', '12.5\\%'), 'mismatch');
@@ -483,7 +483,7 @@ test('verify (Class 12): same skeleton + different numbers = MISMATCH; different
   const one = (a, b) => [V.compareFinalAnswer(a, b, C12), V.compareFinalAnswerRaw(a, b, C12)];
   for (const [a, b] of [
     ['\\frac{1}{3}\\log|x| + C', '\\frac{1}{2}\\log|x| + C'], ['x = 5', 'x = 4'], ['(2, 3)', '(2, −3)'], ['(2, -3)', '(2, 3)'], ['2x + 3', '2x + 4'],
-    ['x^{3}/3 + C', 'x^{2}/3 + C'], ['\\frac{1}{2}x^{2}', '\\frac{1}{2}x^{3}'], ['₹1,21,000', '₹1,22,000'], ['A = \\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}', 'A = \\begin{bmatrix}1&2\\\\3&5\\end{bmatrix}'],
+    ['x^{3}/3 + C', 'x^{2}/3 + C'], ['\\frac{1}{2}x^{2}', '\\frac{1}{2}x^{3}'], ['₹1,21,000', '₹1,50,000'], ['A = \\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}', 'A = \\begin{bmatrix}1&2\\\\3&5\\end{bmatrix}'],
   ]) assert.deepEqual(one(a, b), ['mismatch', 'mismatch'], JSON.stringify([a, b]));
   for (const [a, b] of [
     ['(2/4)\\log|x| + C', '\\frac{1}{2}\\log|x| + C'], ['x = 4, x = -2', 'x = -2, x = 4'], ['x−3', 'x-3'], ['x^{2}/2', '\\frac{1}{2}x^{2}'], ['log|x|/2 + C', '\\frac{1}{2}\\log|x| + C'],
@@ -525,4 +525,39 @@ test('verify (Class 12): the safety net on the REAL banks - one digit altered in
   }
   assert.ok(withDigit > 1000);
   assert.ok(capped / withDigit >= 0.7, `only ${capped}/${withDigit} altered keys are capped (measured 2554/3304; pre-F1 behaviour 910)`);
+});
+
+/* ── Round 4: rounding routes are never capped (within 1% or 1 unit of the key's last printed decimal) ───────────────────────────────── */
+
+test('verify (Class 12): C12A-LT-DE-053 - a rounded route is never a mismatch; a clearly different number still is', () => {
+  const key = '(i) V = 8,00,000 × \\((1/2)^{t/4}\\) (ii) about ₹2,82,800 (iii) 12 years';
+  const stu = (v) => `(i) V = 8,00,000 × \\((1/2)^{t/4}\\) (ii) about ${v} (iii) 12 years`;
+  for (const v of ['₹2,82,885', '₹2,82,900', '₹2,82,800', '₹2,83,000']) for (const r of [V.compareFinalAnswer(stu(v), key, C12), V.compareFinalAnswerRaw(stu(v), key, C12)]) assert.notEqual(r, 'mismatch', v);
+  assert.equal(V.compareFinalAnswer(stu('₹2,28,800'), key, C12), 'mismatch');
+  assert.equal(V.compareFinalAnswer(stu('₹2,82,800').replace('12 years', '10 years'), key, C12), 'mismatch', 'another number elsewhere in the key is still caught');
+  // decimals: one unit in the key's last printed place, 1% otherwise
+  for (const [a, b] of [['0.2874', '0.2873'], ['0.2872', '0.2873'], ['₹2,82,885', '₹2,82,800'], ['(2.01, -3)', '(2, -3)'], ['x = 100.5', 'x = 100']]) for (const r of [V.compareFinalAnswer(a, b, C12), V.compareFinalAnswerRaw(a, b, C12)]) assert.notEqual(r, 'mismatch', JSON.stringify([a, b]));
+  for (const [a, b] of [['0.2973', '0.2873'], ['(2.5, -3)', '(2, -3)'], ['x = 105', 'x = 100']]) assert.equal(V.compareFinalAnswer(a, b, C12), 'mismatch', JSON.stringify([a, b]));
+});
+
+test('verify (Class 12): every REAL bank key perturbed by +/-0.05% on its numbers is never a mismatch (rounding routes)', { skip: !fs.existsSync(BANK_DIR) }, () => {
+  const keys = new Set();
+  const walk = (d) => {
+    for (const f of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, f.name);
+      if (f.isDirectory()) walk(p);
+      else if (/\.ts$/.test(f.name)) for (const m of fs.readFileSync(p, 'utf8').matchAll(/finalAnswer:\s*"((?:[^"\\]|\\.)*)"/g)) { try { keys.add(JSON.parse('"' + m[1] + '"')); } catch { /* not a plain string */ } }
+    }
+  };
+  walk(BANK_DIR);
+  let n = 0;
+  for (const k of keys) {
+    for (const f of [1.0005, 0.9995]) {
+      const alt = k.replace(/\d{1,3}(?:,\d{2,3})+(?:\.\d+)?|\d+(?:\.\d+)?/g, (t, off, whole) => { if (whole[off - 1] === '/' || whole[off + t.length] === '/' || /^ \d+\//.test(whole.slice(off + t.length))) return t; const d = (t.split('.')[1] || '').length; return String(Number((Number(t.replace(/,/g, '')) * f).toFixed(d + 2))); });
+      if (alt === k) continue;
+      n += 1;
+      for (const v of [V.compareFinalAnswer(alt, k, C12), V.compareFinalAnswerRaw(alt, k, C12)]) assert.notEqual(v, 'mismatch', JSON.stringify([k, alt]));
+    }
+  }
+  assert.ok(n > 1000, `perturbed ${n}`);
 });

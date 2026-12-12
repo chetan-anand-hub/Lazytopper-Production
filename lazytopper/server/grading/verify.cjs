@@ -713,32 +713,43 @@ function c12Skeleton(plain) {
   t = t.replace(new RegExp(`\\((-?${C12_NUM})/(${C12_NUM})\\)`, 'g'), (m, a, b) => (c12Num(b) ? c12Canon(c12Num(a) / c12Num(b)) : m));
   t = t.replace(new RegExp(`(^|[=(,;\\[])(-?${C12_NUM})/(${C12_NUM})(?![\\w.^/(√π])`, 'g'), (m, pre, a, b) => (c12Num(b) ? pre + c12Canon(c12Num(a) / c12Num(b)) : m));
   const nums = [];
+  const decs = [];
   const skeleton = t.replace(new RegExp(`(^|[=(,;\\[<>^])(-?)(${C12_NUM})|(${C12_NUM})`, 'g'), (m, pre, neg, n1, n2) => {
-    nums.push((neg ? -1 : 1) * c12Num(n1 !== undefined && n1 !== '' ? n1 : n2));
+    const tok = n1 !== undefined && n1 !== '' ? n1 : n2;
+    nums.push((neg ? -1 : 1) * c12Num(tok));
+    decs.push((String(tok).split('.')[1] || '').length);
     return (pre || '') + '#';
   });
-  return { skeleton, nums };
+  return { skeleton, nums, decs };
 }
-// the SAME numbers in any order (`x = 4, x = -2` vs `x = -2, x = 4`) are not a different answer
-const c12SameNums = (x, y) => {
+// the SAME numbers in any order (`x = 4, x = -2` vs `x = -2, x = 4`) are not a different answer. So are numbers that differ only by rounding: within 1% (relative)
+// or 1 unit in the last printed decimal place of a KEY that has decimals - applied finance / statistics keys accept rounded routes (₹2,82,800 vs ₹2,82,885; 0.2873 vs 0.2874).
+const c12SameNums = (x, y, keyDecs) => {
   if (x.length !== y.length) return false;
-  const a = [...x].sort((p, q) => p - q);
-  const b = [...y].sort((p, q) => p - q);
-  return a.every((v, i) => Math.abs(v - b[i]) <= 1e-9 * Math.max(1, Math.abs(v), Math.abs(b[i])));
+  const idx = (arr) => arr.map((v, i) => i).sort((p, q) => arr[p] - arr[q]);
+  const xi = idx(x);
+  const yi = idx(y);
+  return xi.every((i, n) => {
+    const j = yi[n];
+    const dec = keyDecs && keyDecs[j] !== undefined ? keyDecs[j] : 0;
+    const ulp = dec > 0 ? Math.pow(10, -dec) : 0; // a whole-number key has no last decimal place: 4 vs 5 is a different answer, only the 1% applies
+    return Math.abs(x[i] - y[j]) <= Math.max(0.01 * Math.max(Math.abs(x[i]), Math.abs(y[j])), ulp) + 1e-9;
+  });
 };
+const C12_NUM_PRODUCT = /(?:^|[=(,;])#(?:[×·*]#)+(?:$|[),;])/; // a pure product of numbers (`2 × 6`): other numbers can be the same value
 const C12_LISTLIKE = /^[#,()[\];=%₹°<>]*$/; // a point / tuple / list of numbers: no arithmetic between them
 function c12SkipIfSymbolic(verdict, s, k) {
   if (verdict !== 'mismatch' && verdict !== 'skip') return verdict;
   const numeric = c12IsNumeric(s) && c12IsNumeric(k);
-  if (verdict === 'mismatch' && numeric) return verdict;
   const a = c12Skeleton(s);
   const b = c12Skeleton(k);
-  const sameShape = a.skeleton === b.skeleton && a.skeleton.includes('#') && !c12SameNums(a.nums, b.nums);
+  if (verdict === 'mismatch' && numeric) return a.skeleton === b.skeleton && c12SameNums(a.nums, b.nums, b.decs) ? 'skip' : verdict; // a rounding route is never capped
+  const sameShape = a.skeleton === b.skeleton && a.skeleton.includes('#') && !c12SameNums(a.nums, b.nums, b.decs);
   if (verdict === 'mismatch') return sameShape ? 'mismatch' : 'skip';
   if (!sameShape) return 'skip';
   // the base check could not read it (a tuple, a matrix, `2x + 3`): the same shape with other numbers is a different answer - except where different
   // numbers can be equal values (`sin 30°` = `sin 150°`, `2 × 6` = `3 × 4`), which stay SKIP
-  const valueRisk = /(?:sin|cos|tan|cot|sec|csc)/i.test(a.skeleton) || /#[×·*]#/.test(a.skeleton) || /#[×·*]#/.test(b.skeleton);
+  const valueRisk = /(?:sin|cos|tan|cot|sec|csc)/i.test(a.skeleton) || C12_NUM_PRODUCT.test(a.skeleton) || C12_NUM_PRODUCT.test(b.skeleton);
   return numeric ? (C12_LISTLIKE.test(a.skeleton) ? 'mismatch' : 'skip') : (valueRisk ? 'skip' : 'mismatch');
 }
 /** A bare quantity with a unit: `26%`, `45°`, `π/4`, `3π/4`, `(1/2)`, `0.5`. -> { v (in the unit's own scale), unit } or null. */
