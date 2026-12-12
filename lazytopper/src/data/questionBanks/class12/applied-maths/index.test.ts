@@ -87,6 +87,8 @@ function servedImporters(): string[] {
       if (statSync(p).isDirectory()) { if (n !== "node_modules") walk(p); continue; }
       if (!/\.(ts|tsx)$/.test(n) || /\.(test|spec)\.tsx?$/.test(n)) continue;
       if (p.startsWith(resolve(__dirname))) continue;
+      // Owner ruling 12 Dec 2026: the Class 12 Test Series (its own catalogue, never canonicalQuestionBank) serves these rows.
+      if (p.startsWith(join(SRC, "lib", "testSeriesC12"))) continue;
       if (/class12\/applied-maths/.test(readFileSync(p, "utf8"))) hits.push(relative(SRC, p));
     }
   };
