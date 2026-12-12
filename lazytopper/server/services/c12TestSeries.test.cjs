@@ -346,7 +346,7 @@ test('verify (Class 12): \\frac{1}{2} vs 1/2 vs 0.5, x^{2} vs x², \\sqrt{3} vs 
   assert.equal(cmp('\\vec{a}', 'a'), 'match');
   assert.equal(cmp('₹1,21,000', '₹ 121000'), 'match');
   assert.equal(cmp('Rs. 1,21,000', '\\text{₹}1,21,000'), 'match');
-  assert.equal(cmp('₹1,21,000', '₹ 120000'), 'mismatch');
+  assert.equal(cmp('₹1,21,000', '₹ 100000'), 'mismatch');
   assert.equal(cmp('12.5%', '12.5\\%'), 'match');
   assert.equal(cmp('12.5 %', '12.5\\%'), 'match');
   assert.equal(cmp('15%', '12.5\\%'), 'mismatch');
@@ -399,7 +399,8 @@ test('verify (Class 12): F3 - a scalar-factor matrix key (A^{-1} = \\frac{1}{10}
   const key = 'A^{-1} = \\frac{1}{10}\\begin{bmatrix} 4 & -2 \\\\ -3 & 1 \\end{bmatrix}';
   for (const stu of ['\\begin{bmatrix} 0.4 & -0.2 \\\\ -0.3 & 0.1 \\end{bmatrix}', '1/10 [4,-2;-3,1]', '\\frac{1}{10}\\begin{bmatrix} 4 & -2 \\\\ -3 & 1 \\end{bmatrix}']) notMismatch(stu, key, 'scalar-factor matrix');
   assert.equal(V.compareFinalAnswer('\\begin{bmatrix} 0.4 & -0.2 \\\\ -0.3 & 0.1 \\end{bmatrix}', key, C12), 'skip');
-  notMismatch('[[1,2],[3,4]]', '\\begin{bmatrix}1&5\\\\3&4\\end{bmatrix}', 'matrices are compared as text only: match or skip');
+  assert.equal(V.compareFinalAnswer('[[1,2],[3,4]]', '\\begin{bmatrix}1&5\\\\3&4\\end{bmatrix}', C12), 'mismatch', 'the same matrix shape with another entry is a different answer');
+  notMismatch('[[1,2],[3,4]]', '\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}', 'the same matrix');
 });
 
 // The real Class 12 banks (src/data/questionBanks/class12): every finalAnswer with a fraction coefficient before a letter / bracket / digit.
@@ -474,4 +475,143 @@ test('F2 e2e: a client-sent examClass is IGNORED without admission, and the Clas
   await ctl.route.handleGradeWorksheet(e2eReq({ lazytopperTestSeriesCheck: { paperKey: 'TS-CT-M01', used: 1, left: 1, checksPerPaper: 2 } }), {});
   assert.match(textOf(ctl), /CBSE Class 10 board examiner/);
   assert.ok(ctl.body().results[0].marksAwarded < 1);
+});
+
+/* ── Round 3: the safety net is back (same skeleton, other numbers = MISMATCH) and percent/degree units never mismatch ─────────────────── */
+
+test('verify (Class 12): same skeleton + different numbers = MISMATCH; different skeleton = SKIP; same numbers in another order / folded fractions = not a mismatch', () => {
+  const one = (a, b) => [V.compareFinalAnswer(a, b, C12), V.compareFinalAnswerRaw(a, b, C12)];
+  for (const [a, b] of [
+    ['\\frac{1}{3}\\log|x| + C', '\\frac{1}{2}\\log|x| + C'], ['x = 5', 'x = 4'], ['(2, 3)', '(2, −3)'], ['(2, -3)', '(2, 3)'], ['2x + 3', '2x + 4'],
+    ['x^{3}/3 + C', 'x^{2}/3 + C'], ['\\frac{1}{2}x^{2}', '\\frac{1}{2}x^{3}'], ['₹1,21,000', '₹1,50,000'], ['A = \\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}', 'A = \\begin{bmatrix}1&2\\\\3&5\\end{bmatrix}'],
+  ]) assert.deepEqual(one(a, b), ['mismatch', 'mismatch'], JSON.stringify([a, b]));
+  for (const [a, b] of [
+    ['(2/4)\\log|x| + C', '\\frac{1}{2}\\log|x| + C'], ['x = 4, x = -2', 'x = -2, x = 4'], ['x−3', 'x-3'], ['x^{2}/2', '\\frac{1}{2}x^{2}'], ['log|x|/2 + C', '\\frac{1}{2}\\log|x| + C'],
+    ['\\frac{1}{3}\\log|x| + C', '\\frac{1}{2}\\log|x|']
+  ]) for (const v of one(a, b)) assert.notEqual(v, 'mismatch', JSON.stringify([a, b]));
+});
+
+test('verify (Class 12): percent <-> decimal and degrees <-> radians are equal when they convert equal, otherwise SKIP - never a mismatch', () => {
+  for (const [a, b] of [['26%', '0.26'], ['0.26', '26%'], ['50%', '1/2'], ['50\\%', '\\frac{1}{2}'], ['45°', '\\frac{\\pi}{4}'], ['\\frac{\\pi}{4}', '45°'], ['180°', 'π'], ['90°', '\\frac{\\pi}{2}'], ['\\frac{3\\pi}{4}', '135°']]) {
+    assert.deepEqual([V.compareFinalAnswer(a, b, C12), V.compareFinalAnswerRaw(a, b, C12)], ['match', 'match'], JSON.stringify([a, b]));
+  }
+  for (const [a, b] of [['27%', '0.26'], ['30°', 'π/4'], ['45°', '45'], ['0.5', '60°'], ['50%', '45°']]) {
+    for (const v of [V.compareFinalAnswer(a, b, C12), V.compareFinalAnswer(b, a, C12), V.compareFinalAnswerRaw(a, b, C12)]) assert.equal(v, 'skip', JSON.stringify([a, b]));
+  }
+  assert.equal(V.compareFinalAnswer('26%', '27%', C12), 'mismatch', 'the same unit is still compared');
+  // Class 10 is untouched
+  assert.equal(V.compareFinalAnswer('26%', '0.26'), V.compareFinalAnswer('26%', '0.26', {}));
+});
+
+test('verify (Class 12): the safety net on the REAL banks - one digit altered in each key is capped (>= the pre-F1 behaviour), and correct alternative forms are never a mismatch', { skip: !fs.existsSync(BANK_DIR) }, () => {
+  const keys = new Set();
+  const walk = (d) => {
+    for (const f of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, f.name);
+      if (f.isDirectory()) walk(p);
+      else if (/\.ts$/.test(f.name)) for (const m of fs.readFileSync(p, 'utf8').matchAll(/finalAnswer:\s*"((?:[^"\\]|\\.)*)"/g)) { try { keys.add(JSON.parse('"' + m[1] + '"')); } catch { /* not a plain string */ } }
+    }
+  };
+  walk(BANK_DIR);
+  let withDigit = 0; let capped = 0;
+  const forms = [
+    (k) => k.replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)'), (k) => k.replace(/\\d?frac\{1\}\{2\}/g, '0.5'),
+    (k) => k.replace(/−/g, '-'), (k) => k.replace(/(?<!\w)-(?=\d)/g, '−'), (k) => k.replace(/ /g, ''), (k) => k.replace(/\\\(|\\\)/g, ''),
+  ];
+  for (const k of keys) {
+    const i = k.search(/\d/);
+    if (i >= 0) { withDigit += 1; if (V.compareFinalAnswer(k.slice(0, i) + ((Number(k[i]) + 1) % 10) + k.slice(i + 1), k, C12) === 'mismatch') capped += 1; }
+    for (const f of forms) { const alt = f(k); if (alt !== k) for (const v of [V.compareFinalAnswer(alt, k, C12), V.compareFinalAnswerRaw(alt, k, C12), V.compareFinalAnswer(k, alt, C12)]) assert.notEqual(v, 'mismatch', JSON.stringify([k, alt])); }
+  }
+  assert.ok(withDigit > 1000);
+  assert.ok(capped / withDigit >= 0.7, `only ${capped}/${withDigit} altered keys are capped (measured 2554/3304; pre-F1 behaviour 910)`);
+});
+
+/* ── Round 4: rounding routes are never capped (within 1% or 1 unit of the key's last printed decimal) ───────────────────────────────── */
+
+test('verify (Class 12): C12A-LT-DE-053 - a rounded route is never a mismatch; a clearly different number still is', () => {
+  const key = '(i) V = 8,00,000 × \\((1/2)^{t/4}\\) (ii) about ₹2,82,800 (iii) 12 years';
+  const stu = (v) => `(i) V = 8,00,000 × \\((1/2)^{t/4}\\) (ii) about ${v} (iii) 12 years`;
+  for (const v of ['₹2,82,885', '₹2,82,900', '₹2,82,800', '₹2,83,000']) for (const r of [V.compareFinalAnswer(stu(v), key, C12), V.compareFinalAnswerRaw(stu(v), key, C12)]) assert.notEqual(r, 'mismatch', v);
+  assert.equal(V.compareFinalAnswer(stu('₹2,28,800'), key, C12), 'mismatch');
+  assert.equal(V.compareFinalAnswer(stu('₹2,82,800').replace('12 years', '10 years'), key, C12), 'mismatch', 'another number elsewhere in the key is still caught');
+  // decimals: one unit in the key's last printed place, 1% otherwise
+  for (const [a, b] of [['0.2874', '0.2873'], ['0.2872', '0.2873'], ['₹2,82,885', '₹2,82,800'], ['(2.01, -3)', '(2, -3)'], ['x = 100.5', 'x = 100']]) for (const r of [V.compareFinalAnswer(a, b, C12), V.compareFinalAnswerRaw(a, b, C12)]) assert.notEqual(r, 'mismatch', JSON.stringify([a, b]));
+  for (const [a, b] of [['0.2973', '0.2873'], ['(2.8, -3)', '(2, -3)'], ['x = 105', 'x = 100']]) assert.equal(V.compareFinalAnswer(a, b, C12), 'mismatch', JSON.stringify([a, b]));
+});
+
+test('verify (Class 12): every REAL bank key perturbed by +/-0.05% on its numbers is never a mismatch (rounding routes)', { skip: !fs.existsSync(BANK_DIR) }, () => {
+  const keys = new Set();
+  const walk = (d) => {
+    for (const f of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, f.name);
+      if (f.isDirectory()) walk(p);
+      else if (/\.ts$/.test(f.name)) for (const m of fs.readFileSync(p, 'utf8').matchAll(/finalAnswer:\s*"((?:[^"\\]|\\.)*)"/g)) { try { keys.add(JSON.parse('"' + m[1] + '"')); } catch { /* not a plain string */ } }
+    }
+  };
+  walk(BANK_DIR);
+  let n = 0;
+  for (const k of keys) {
+    if (/\d·\d/.test(k)) continue; // a raised-dot decimal (`21·19%`): a number split by a dot is not something a student rounds
+    for (const f of [1.0005, 0.9995]) {
+      const alt = k.replace(/\d{1,3}(?:,\d{2,3})+(?:\.\d+)?|\d+(?:\.\d+)?/g, (t, off, whole) => { if (whole[off - 1] === '/' || whole[off + t.length] === '/' || /^ \d+\//.test(whole.slice(off + t.length))) return t; const d = (t.split('.')[1] || '').length; return String(Number((Number(t.replace(/,/g, '')) * f).toFixed(d + 2))); });
+      if (alt === k) continue;
+      n += 1;
+      for (const v of [V.compareFinalAnswer(alt, k, C12), V.compareFinalAnswerRaw(alt, k, C12)]) assert.notEqual(v, 'mismatch', JSON.stringify([k, alt]));
+    }
+  }
+  assert.ok(n > 1000, `perturbed ${n}`);
+});
+
+/* ── Round 5: proportional forms, half-digit precision, lowest terms ─────────────────────────────────────────────────────────────────── */
+
+test('verify (Class 12): proportional forms with the same skeleton are SKIP (direction ratios, line / plane equations, vectors), a lone different number is still a mismatch', () => {
+  const all = (a, b) => [V.compareFinalAnswer(a, b, C12), V.compareFinalAnswerRaw(a, b, C12), V.compareFinalAnswer(b, a, C12)];
+  for (const [a, b] of [
+    ['2, 4, 6', '1, 2, 3'], ['(2, 4, 6)', '(1, 2, 3)'], ['(-1, -2, -3)', '(1, 2, 3)'],
+    ['\\frac{x-1}{4}=\\frac{y-2}{6}=\\frac{z-3}{8}', '\\frac{x-1}{2}=\\frac{y-2}{3}=\\frac{z-3}{4}'],
+    ['r = a + λ(6i + 8j)', 'r = a + λ(3i + 4j)'], ['\\vec{r} = \\vec{a} + \\lambda(-3\\hat{i} - 4\\hat{j})', '\\vec{r} = \\vec{a} + \\lambda(3\\hat{i} + 4\\hat{j})'],
+    ['4x + 6y = 12', '2x + 3y = 6'], ['2x + 3y - 6z = 12', '4x + 6y - 12z = 24'],
+  ]) for (const v of all(a, b)) assert.notEqual(v, 'mismatch', JSON.stringify([a, b]));
+  for (const [a, b] of [['2x + 3y = 7', '2x + 3y = 6'], ['(2, 4, 7)', '(1, 2, 3)'], ['x = 5', 'x = 4']]) assert.equal(V.compareFinalAnswer(a, b, C12), 'mismatch', JSON.stringify([a, b]));
+});
+
+test('verify (Class 12): precision - a student with more decimals than the key is within half a unit of the key\'s last printed digit (2 vs 1.97, 26 vs 25.7, 8% vs 7.9%), beyond it still mismatches', () => {
+  for (const [stu, key] of [['1.97', '2'], ['25.7', '26'], ['7.9%', '8%'], ['2.04', '2'], ['4.4', '4']]) for (const v of [V.compareFinalAnswer(stu, key, C12), V.compareFinalAnswerRaw(stu, key, C12)]) assert.notEqual(v, 'mismatch', JSON.stringify([stu, key]));
+  for (const [stu, key] of [['1.4', '2'], ['5', '4'], ['25', '26'], ['7%', '8%']]) assert.equal(V.compareFinalAnswer(stu, key, C12), 'mismatch', JSON.stringify([stu, key]));
+});
+
+test('verify (Class 12): unreduced fractions and ratios compare in lowest terms (4x/6 = 2x/3, 6:4 = 3:2)', () => {
+  for (const [a, b] of [['4x/6', '2x/3'], ['\\frac{4x}{6}', '\\frac{2x}{3}'], ['6:4', '3:2'], ['x : y = 6 : 4', 'x : y = 3 : 2'], ['(1/2)·6:4', '(1/2)·3:2']]) for (const v of [V.compareFinalAnswer(a, b, C12), V.compareFinalAnswer(b, a, C12)]) assert.notEqual(v, 'mismatch', JSON.stringify([a, b]));
+  assert.equal(V.compareFinalAnswer('x : y = 3 : 5', 'x : y = 3 : 2', C12), 'mismatch');
+});
+
+test('verify (Class 12): proportional scaling of EVERY real bank line / direction-ratio / plane / vector key (all numbers x2; only the denominators of x/y/z line equations x2) is never a mismatch', { skip: !fs.existsSync(BANK_DIR) }, () => {
+  const keys = new Set();
+  const walk = (d) => {
+    for (const f of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, f.name);
+      if (f.isDirectory()) walk(p);
+      else if (/\.ts$/.test(f.name)) for (const m of fs.readFileSync(p, 'utf8').matchAll(/finalAnswer:\s*"((?:[^"\\]|\\.)*)"/g)) { try { keys.add(JSON.parse('"' + m[1] + '"')); } catch { /* not a plain string */ } }
+    }
+  };
+  walk(BANK_DIR);
+  const NUM = /\d{1,3}(?:,\d{2,3})+(?:\.\d+)?|\d+(?:\.\d+)?/g;
+  // a line / direction-ratio / plane / vector key
+  const LINE_KEY = /\\d?frac\{[^{}]*[xyz][^{}]*\}\{-?\d+\}|\\hat\{|[0-9][xyz]\s*[+−-]\s*\d*[xyz][^=]*=|\(\s*[-−]?\d+\s*,\s*[-−]?\d+\s*,\s*[-−]?\d+\s*\)/;
+  const scale = (k, f) => k.replace(NUM, (t, off, whole) => (/^\d+$/.test(t) && !/\d·|·\d/.test(whole.slice(Math.max(0, off - 1), off + t.length + 1)) ? String(Number(t) * Math.abs(f)) : t));
+  let n = 0; let lines = 0;
+  for (const k of keys) {
+    if (/\d·\d/.test(k)) continue;
+    const forms = [];
+    if (LINE_KEY.test(k) && !/[√^²³]|\d[.,]\d/.test(k) && (k.match(/(?<![\d.,])[1-9]\d*(?![\d.,])/g) || []).length >= 2) forms.push(scale(k, 2)); // one scaled number is just a different number
+
+    if (/\\frac\{[^{}]*[xyz][^{}]*\}\{-?\d+\}/.test(k)) { lines += 1; forms.push(k.replace(/(\\frac\{[^{}]*[xyz][^{}]*\}\{)(-?\d+)\}/g, (m, p, d) => `${p}${Number(d) * 2}}`)); }
+    for (const alt of forms) {
+      if (alt === k) continue;
+      n += 1;
+      for (const v of [V.compareFinalAnswer(alt, k, C12), V.compareFinalAnswerRaw(alt, k, C12), V.compareFinalAnswer(k, alt, C12)]) assert.notEqual(v, 'mismatch', JSON.stringify([k, alt]));
+    }
+  }
+  assert.ok(n >= 50 && lines > 0, `scaled ${n}, line keys ${lines}`);
 });
