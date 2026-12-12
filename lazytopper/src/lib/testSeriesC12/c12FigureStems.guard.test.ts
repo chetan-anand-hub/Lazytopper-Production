@@ -33,7 +33,7 @@ describe("C12 Test Series: no figure-dependent stem without its figure", () => {
 
   it("control: the pattern catches the old Q34 wording and passes the new one", () => {
     expect(SHOWN_PICTURE.test("The shaded region in the graph represents the area bounded by the graph of f(x) = x² − 4")).toBe(true);
-    expect(SHOWN_PICTURE.test("Find the area of the region bounded by the curve y = x² − 4, the x-axis and the lines x = −3 and x = 3.")).toBe(false);
+    expect(SHOWN_PICTURE.test("A region is bounded by the graph of f(x) = x² − 4, the lines x = −3, x = 3 and the x-axis. Find the area of this region.")).toBe(false);
     expect(SHOWN_PICTURE.test("Draw a rough sketch of the parabola y² = 16x.")).toBe(false);
     expect(SHOWN_PICTURE.test("The figures for a bank branch's new accounts are: Year : 2013")).toBe(false);
   });
