@@ -307,3 +307,42 @@
   font-size: 0.9rem;
   cursor: pointer;
 }
+
+/* PAY-DROPOFF-1 - the Android Instagram / Facebook copy-first sheet: numbered steps, the link field after a copy, and a sheet that
+   scrolls inside a short 360 x 640 screen (the parent panel can open below). */
+.lt-pay-guard__sheet--scroll {
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.lt-pay-guard__sheet--scroll a.lt-pay-choice__btn {
+  text-align: center;
+}
+
+.lt-pay-guard__steps {
+  margin: 0;
+  padding-left: 1.3em;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.lt-pay-guard__link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--lt-ink-2, #4a5a73);
+}
+
+.lt-pay-guard__link input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid var(--lt-line, #c9d3e0);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--lt-ink, #0b1b3a);
+  background: #f6f8fb;
+}

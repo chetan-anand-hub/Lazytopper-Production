@@ -1,6 +1,7 @@
 import { trackOnboardingEvent } from "../analytics/analytics";
 import { handoffSourceParams, setOrderHopProvider, type OrderHop } from "../analytics/visitSource";
 import { currentInAppPayChoice, inAppChoiceChromeIntent, type InAppBuyTarget } from "./inAppPay";
+import { uaClass } from "./inAppBrowser";
 
 /**
  * INAPP-PAY-FIRST-1 - inside Instagram / Facebook on ANDROID, a SIGNED-OUT Buy tap goes straight to the Chrome intent for that exact item
@@ -26,6 +27,40 @@ export function isInAppStuckCopyDisabled(): boolean {
   }
 }
 
+/**
+ * PAY-DROPOFF-1 (owner approval 12 Dec 2026, 18:37 IST) - COPY-FIRST on Android Instagram / Facebook.
+ * Production 28 Nov - 12 Dec (Vercel): 69 devices took the automatic Chrome hop; on 60 of them (87%) the page was still visible 2.5 s
+ * later (Chrome never opened). 30 Android Instagram / Facebook devices reached Razorpay's sheet INSIDE the app; 0 paid. So on
+ * Android Instagram / Facebook a signed-out Buy no longer hops on its own: it opens the in-app guard sheet, which on these two apps
+ * leads with "Copy payment link" (open Chrome, paste), then "Open in Chrome" (the old hop, now an explicit tap), then the parent
+ * hand-off (WhatsApp / QR: pay from another phone), then "Try paying here". Needs the guard (INAPP-GAP-1) on: if
+ * VITE_INAPP_GAP_DISABLED=1 the old automatic hop stays, so the visitor is never left with neither.
+ * Kill switch: VITE_INAPP_COPY_FIRST_DISABLED=1 -> today's behaviour exactly (automatic hop, then the guard after a stuck hop).
+ */
+export function isInAppCopyFirstDisabled(): boolean {
+  return envOn(() => import.meta.env.VITE_INAPP_COPY_FIRST_DISABLED);
+}
+
+/** The guard's own switch (INAPP-GAP-1), read here too so copy-first never removes the hop while the guard is off. */
+function inAppGuardSwitchOff(): boolean {
+  return envOn(() => import.meta.env.VITE_INAPP_GAP_DISABLED);
+}
+
+function envOn(read: () => unknown): boolean {
+  try {
+    const raw = read();
+    return /^(1|true|on|yes)$/i.test(raw === undefined || raw === null ? "" : String(raw).trim());
+  } catch {
+    return false;
+  }
+}
+
+/** PAY-DROPOFF-1: Android Instagram / Facebook with copy-first on (and the guard available): the guard sheet replaces the automatic hop. */
+export function inAppCopyFirstActive(): boolean {
+  if (isInAppCopyFirstDisabled() || inAppGuardSwitchOff()) return false;
+  return inFacebookFamilyOnAndroid();
+}
+
 export function isInAppPayFirstDisabled(): boolean {
   try {
     const raw: unknown = import.meta.env.VITE_INAPP_PAY_FIRST_DISABLED;
@@ -45,8 +80,27 @@ function notify(): void {
   listeners.forEach((l) => l());
 }
 
+let arrivalSent = false; // PAY-DROPOFF-1: `inapp_hop_arrived` fires once per page view
+
+/**
+ * PAY-DROPOFF-1 - measurement only: a page opened from our own hand-off link (`via=inapp`: the Chrome hop, a copied payment link)
+ * reports ONCE which browser it actually opened in (the coarse UaClass label: chrome_android, inapp_facebook, ...). Tells "the link
+ * reached Chrome" apart from "the intent fell back inside the app". Nothing else rides along; nothing when the marker is absent.
+ */
+export function reportInAppHopArrival(surface: string): void {
+  try {
+    if (arrivalSent || typeof window === "undefined" || new URLSearchParams(window.location.search).get("via") !== "inapp") return;
+    arrivalSent = true;
+    const nav = typeof navigator !== "undefined" ? (navigator as Navigator & { standalone?: boolean }) : null;
+    trackOnboardingEvent("inapp_hop_arrived", { ua: uaClass(nav?.userAgent, nav?.standalone === true), surface });
+  } catch {
+    /* measurement must never break a page */
+  }
+}
+
 /** Test seam. */
 export function resetInAppPayFirst(): void {
+  arrivalSent = false;
   bypass = false;
   stuck = false;
   hopping = false;
@@ -67,7 +121,7 @@ function inFacebookFamilyOnAndroid(): boolean {
 
 /** True when a signed-out Buy tap should hop to Chrome now (and the note + "Pay here instead" show under the button). */
 export function inAppPayFirstActive(signedIn: boolean): boolean {
-  if (signedIn || bypass || stuck || isInAppPayFirstDisabled()) return false;
+  if (signedIn || bypass || stuck || isInAppPayFirstDisabled() || inAppCopyFirstActive()) return false;
   return inFacebookFamilyOnAndroid();
 }
 

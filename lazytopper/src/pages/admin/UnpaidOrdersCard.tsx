@@ -7,6 +7,9 @@
  *   only, consent or not. This card never unmasks anything.
  * ★ Orders the same buyer has since paid for (same product) are hidden by the server and shown here only as a count.
  * ★ Loads ON REQUEST, like every other card on the page (the page pins its own reads: one list + one summary on mount).
+ * ★ PAY-DROPOFF-1: two read-only columns from what the order already holds - "Why not paid" (Razorpay's signed payment.failed note,
+ *   e.g. "payment_timed_out", or how the sheet ended when no failure was reported) and "Browser" (where the order was made, the in-app
+ *   hop state). Absent fields (server switch UNPAID_ORDERS_DETAIL_DISABLED=1, or an older server) show a dash.
  * ★ Kill switch: the server answers 404 when UNPAID_ORDERS_LIST_DISABLED=1, and the card then renders nothing.
  */
 import { useCallback, useState } from "react";
@@ -31,6 +34,10 @@ export interface UnpaidOrderItem {
   buyerType: UnpaidBuyerType;
   consent: boolean;
   contacts: UnpaidContact[];
+  /** PAY-DROPOFF-1: Razorpay's signed failure note, or null. Absent on an older server. */
+  failure?: { code: string | null; reason: string | null; source: string | null; step: string | null; atMs: number | null } | null;
+  /** PAY-DROPOFF-1: where the order was made + how the sheet ended (closed-list values; null when not recorded). */
+  browser?: { ua: string | null; hop: string | null; family: string | null; sheet: string | null };
 }
 
 export interface UnpaidOrdersResponse {
@@ -74,6 +81,47 @@ export function contactText(c: UnpaidContact): string {
 
 export function amountText(inr: number | null): string {
   return typeof inr === "number" && Number.isFinite(inr) ? `₹${inr.toLocaleString("en-IN", { maximumFractionDigits: 2 })}` : "—";
+}
+
+const UA_LABEL: Record<string, string> = {
+  inapp_facebook: "Facebook app",
+  inapp_instagram: "Instagram app",
+  inapp_youtube: "YouTube app",
+  android_webview: "Android app webview",
+  ios_webview: "iOS app webview",
+  chrome_android: "Chrome (Android)",
+  desktop: "Desktop",
+  other: "Other browser",
+};
+const HOP_LABEL: Record<string, string> = { hopped: "arrived via our Chrome link", stuck: "Chrome did not open", bypass: "chose to pay in the app" };
+const SHEET_LABEL: Record<string, string> = {
+  opened: "sheet opened, no result",
+  dismissed: "closed the sheet",
+  failed: "failed in the sheet",
+  returned_unpaid: "left for the UPI app, came back unpaid",
+  paid: "sheet said paid (not verified)",
+};
+
+/** PAY-DROPOFF-1: "Why not paid" - Razorpay's failure note first, else how the sheet ended, else a dash. */
+function failureText(it: UnpaidOrderItem): string {
+  const f = it.failure;
+  if (f && (f.reason || f.code)) {
+    const what = [f.reason, f.code && f.code !== f.reason ? f.code : null].filter(Boolean).join(" · ");
+    const where = [f.source, f.step].filter(Boolean).join(" / ");
+    return `Razorpay: ${what}${where ? ` (${where})` : ""}`;
+  }
+  const sheet = it.browser?.sheet;
+  if (sheet) return SHEET_LABEL[sheet] || sheet;
+  return "—";
+}
+
+/** PAY-DROPOFF-1: "Browser" - the browser class the order was made in, plus the in-app hop state when there was one. */
+function browserText(it: UnpaidOrderItem): string {
+  const b = it.browser;
+  if (!b) return "—";
+  const ua = b.ua ? UA_LABEL[b.ua] || b.ua : b.family ? `${b.family} (sheet)` : null;
+  const hop = b.hop && b.hop !== "none" ? HOP_LABEL[b.hop] || b.hop : null;
+  return [ua, hop].filter(Boolean).join(" · ") || "—";
 }
 
 export default function UnpaidOrdersCard({ getToken }: { getToken: () => Promise<string | null> }) {
@@ -144,6 +192,8 @@ export default function UnpaidOrdersCard({ getToken }: { getToken: () => Promise
                     <th scope="col">Buyer</th>
                     <th scope="col">Payer contact</th>
                     <th scope="col">Consent</th>
+                    <th scope="col">Why not paid</th>
+                    <th scope="col">Browser</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -170,6 +220,8 @@ export default function UnpaidOrdersCard({ getToken }: { getToken: () => Promise
                       <td data-testid={`uo-consent-${it.orderId}`} aria-label={it.consent ? "consent given" : "no consent"}>
                         {it.consent ? "✓" : "✗"}
                       </td>
+                      <td data-testid={`uo-failure-${it.orderId}`}>{failureText(it)}</td>
+                      <td data-testid={`uo-browser-${it.orderId}`}>{browserText(it)}</td>
                     </tr>
                   ))}
                 </tbody>
