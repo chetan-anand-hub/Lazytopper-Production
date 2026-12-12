@@ -64,6 +64,10 @@ import { C12A_MATRICES_AUTHORED } from "./matrices.authored";
 import { C12A_POISSON_DISTRIBUTION_AUTHORED } from "./poisson-distribution.authored";
 import { C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED } from "./probability-distributions.authored";
 import { C12A_DIFFERENTIAL_EQUATIONS_AUTHORED } from "./differential-equations.authored";
+import { C12A_APPLICATIONS_OF_DERIVATIVES_AUTHORED } from "./applications-of-derivatives.authored";
+import { C12A_INTEGRATION_AUTHORED } from "./integration.authored";
+import { C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED } from "./applications-of-integration.authored";
+import { C12A_DIFFERENTIATION_AUTHORED } from "./differentiation.authored";
 import { C12A_NUMERICAL_INEQUALITIES_AUTHORED } from "./numerical-inequalities.authored";
 import { C12A_BINOMIAL_DISTRIBUTION_AUTHORED } from "./binomial-distribution.authored";
 import { C12A_NORMAL_DISTRIBUTION_AUTHORED } from "./normal-distribution.authored";
@@ -133,6 +137,11 @@ export const class12AppliedMathsBank: CanonicalQuestion[] = [
   ...C12A_POISSON_DISTRIBUTION_AUTHORED,
   ...C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED,
   ...C12A_DIFFERENTIAL_EQUATIONS_AUTHORED,
+  // C12-AMATH-AUTHORED-3 lane A (calculus)
+  ...C12A_APPLICATIONS_OF_DERIVATIVES_AUTHORED,
+  ...C12A_INTEGRATION_AUTHORED,
+  ...C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED,
+  ...C12A_DIFFERENTIATION_AUTHORED,
   // C12-AMATH-AUTHORED-3 lane B (small chapters)
   ...C12A_NUMERICAL_INEQUALITIES_AUTHORED,
   ...C12A_BINOMIAL_DISTRIBUTION_AUTHORED,
