@@ -1141,6 +1141,20 @@ export interface WorksheetGradeUpload {
   imageMimeType?: string;
 }
 
+/** C12-GRADER-CONSENSUS-1 — one flagged page of the upload (PHOTO-QUALITY-1's verdict, no measurement, no image). */
+export interface PageQualityFlag {
+  page: number;
+  small: boolean;
+  blurry: boolean;
+}
+
+/** An answer-sheet upload as a grade service receives it. `pageQuality` only from a Class 12 tray with a flagged page. */
+export interface AnswerSheetUpload {
+  imageBase64: string;
+  imageMimeType: string;
+  pageQuality?: PageQualityFlag[];
+}
+
 /** Grade a whole worksheet from ONE uploaded PDF against its known question set,
  *  in a single structured call (spec §6).
  *
@@ -1158,6 +1172,9 @@ export async function gradeWorksheet(req: {
   uploads?: WorksheetGradeUpload[];
   /** DURABLE-RESULTS-1 — sent only with a background job (opts.job): the server saves the paper when the job ends. */
   recordPlan?: import("../services/durableRecordPlan").RecordPlan;
+  /** C12-GRADER-CONSENSUS-1 — the Class 12 tray's FLAGGED pages (photo-quality check), 1-based in the sent PDF's page order.
+   *  Set only on Class 12 surfaces; the server reads it only on a Class 12 series paper (to grade a 4/5-marker twice). */
+  pageQuality?: PageQualityFlag[];
 }, opts?: PaidCallOptions): Promise<WorksheetGradeResponse> {
   const identity = opts?.freeCheck ? await freeCheckJsonHeaders() : await paidJsonHeaders();
   // FAIR-USE-2 (F3): a paper (surface + paperKey) carries its server-issued pass. No pass

@@ -270,6 +270,11 @@ export const ACTIVITY_EVENTS = [
   "guest_pay_self_start",
   "guest_pay_paid",
   "guest_pay_claimed",
+  // PHOTO-QUALITY-1 - a flagged page photo (Class 12 Test Series upload) and the student's answer to it. Names only.
+  "photo_quality_warned",
+  "photo_quality_retake",
+  "photo_quality_used_anyway",
+  "photo_quality_sent_flagged",
 ] as const;
 export type ActivityEvent = (typeof ACTIVITY_EVENTS)[number];
 

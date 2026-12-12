@@ -11,7 +11,9 @@ import { useCallback, useRef, useState } from "react";
 import QrAnswerHandoff from "../qr/QrAnswerHandoff";
 import { UPLOAD_LIMIT_SENTENCE, checkUploadFile } from "../../services/uploadLimits";
 import { paperUploadPages } from "../../services/paper24Flag";
-import PageTray, { PhotoSourceButtons, useCoarsePointer, usePageTray } from "../upload/PageTray";
+import PageTray, { PhotoSourceButtons, useCoarsePointer, usePageTray, type PageTrayQualityOptions } from "../upload/PageTray";
+import { PHOTO_ORIGINAL_TIP } from "../../services/photoQuality";
+import type { AnswerSheetUpload } from "../../ai/aiClient";
 
 export default function ChapterTestUploadPanel({
   name,
@@ -25,6 +27,7 @@ export default function ChapterTestUploadPanel({
   eyebrow = "Chapter Test · Result",
   sectionsLabel = "Sections B–D",
   stageLabel,
+  photoQuality,
 }: {
   name: string;
   code: string;
@@ -32,7 +35,7 @@ export default function ChapterTestUploadPanel({
   grading: boolean;
   error: string | null;
   isSignedIn: boolean;
-  onGrade: (upload: { imageBase64: string; imageMimeType: string }) => void;
+  onGrade: (upload: AnswerSheetUpload) => void;
   onSkip: () => void;
   /** Surface wording overrides (Full Mock: "Full Mock · Result" / "Sections
    *  B–E"). Additive — defaults keep the Chapter Test byte-identical. */
@@ -41,12 +44,17 @@ export default function ChapterTestUploadPanel({
   /** GRADE-RESULT-COPY-1 — while grading, a slow-retry stage line REPLACES the in-progress text
    *  (one line, never two). Absent → the panel is byte-identical to before. */
   stageLabel?: string | null;
+  /** PHOTO-QUALITY-1: the "too blurry or small" page check + the original-photo tip. Set by the Class 12 runner only;
+   *  absent (every Class 10 surface) → the panel is byte-identical to before. */
+  photoQuality?: PageTrayQualityOptions;
 }) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const coarsePointer = useCoarsePointer();
   const [fileName, setFileName] = useState<string | null>(null);
   const [imageBase64, setImageBase64] = useState<string | null>(null);
   const [imageMimeType, setImageMimeType] = useState<string>("application/pdf");
+  // C12-GRADER-CONSENSUS-1: the sheet came from the tray's photos (its pages are the PDF's pages), not a picked PDF / QR hand-off.
+  const [fromTrayPhotos, setFromTrayPhotos] = useState(false);
   const [localError, setLocalError] = useState<string | null>(null);
 
   // UPLOAD-2 — the shared upload step. Its inline size wall (which refused every raw
@@ -60,9 +68,11 @@ export default function ChapterTestUploadPanel({
       if (!p) {
         setFileName(null);
         setImageBase64(null);
+        setFromTrayPhotos(false);
         return;
       }
       setLocalError(null);
+      setFromTrayPhotos(p.pageCount > 0);
       setFileName(p.name);
       setImageMimeType(p.imageMimeType);
       setImageBase64(p.imageBase64);
@@ -71,6 +81,7 @@ export default function ChapterTestUploadPanel({
     // GRADE-INTERRUPT-1 §D: a full paper's answer sheet is 15-25 pages; this panel (Chapter Test + Full Mock) takes up to 24 photos
     // WHEN the build turns that on (VITE_PAPER_24_PAGES=1, dark by default): else 8, exactly as before.
     maxPages: paperUploadPages(),
+    ...(photoQuality ? { quality: photoQuality } : {}),
   });
 
   const handleFile = useCallback(
@@ -163,6 +174,7 @@ export default function ChapterTestUploadPanel({
             disabled={grading}
             onImageReceived={({ imageBase64: b64, imageMimeType: mime }) => {
               setLocalError(null);
+              setFromTrayPhotos(false);
               setFileName(mime === "application/pdf" ? "PDF from your phone" : "Photo from your phone");
               setImageMimeType(mime);
               setImageBase64(b64);
@@ -175,7 +187,12 @@ export default function ChapterTestUploadPanel({
             type="button"
             className="lt-ct__grade"
             disabled={grading}
-            onClick={() => onGrade({ imageBase64, imageMimeType })}
+            onClick={() => {
+              if (photoQuality) tray.noteSent();
+              // C12-GRADER-CONSENSUS-1: the flagged pages ride along (Class 12 only: photoQuality is set by the Class 12 runner alone).
+              const flagged = photoQuality && fromTrayPhotos ? tray.qualitySummary().pageQuality : [];
+              onGrade({ imageBase64, imageMimeType, ...(flagged.length > 0 ? { pageQuality: flagged } : {}) });
+            }}
           >
             {grading ? (stageLabel || "Grading your answers… ~30–60s") : "Grade my written answers →"}
           </button>
@@ -185,6 +202,12 @@ export default function ChapterTestUploadPanel({
           <div className="lt-ct__err" role="alert">
             {error || localError}
           </div>
+        )}
+
+        {photoQuality && (
+          <p className="lt-ct__tip" data-testid="photo-original-tip">
+            {PHOTO_ORIGINAL_TIP}
+          </p>
         )}
 
         <p className="lt-ct__tip">
