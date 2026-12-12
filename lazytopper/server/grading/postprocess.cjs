@@ -2422,7 +2422,7 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
       isDeparture: s.isDeparture,
       isReturn: s.isReturn,
     };
-    // C12-GRADER-RULES-1 · Class 12 only: maths in the text fields is delimited \( \) for the app's MathText (backstop to the prompt's "MATHS IN YOUR REPLY"), and a
+    // C12-GRADER-RULES-1 · Class 12 only: maths in the text fields is delimited \( \) for the app's MathText (done here, deterministically — the prompt does not ask the model to), and a
     // step whose comment contradicts its status carries the flag. A Class 10 step is emitted exactly as before.
     if (q && q.examClass === 12) {
       for (const k of ['studentWork', 'correctedWorking', 'teacherAnnotation']) base[k] = c12Format.display(base[k], c12Restore);

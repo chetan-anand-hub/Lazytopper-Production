@@ -12,7 +12,7 @@ const { buildGradingContents } = require('./prompt.cjs');
 const { createCheckSolutionRoute } = require('../routes/checkSolution.cjs');
 
 const BLOCK = R.CLASS12_MATHS_RULES;
-const HEAD = 'CLASS 12 PAPER — CONVENTIONS OF THE CBSE CLASS XII MARKING SCHEMES';
+const HEAD = 'CLASS 12 PAPER — CBSE CLASS XII MARKING-SCHEME CONVENTIONS';
 const Q = { qNumber: 1, questionText: 'Find ∫ x √(1 + 2x) dx.', marks: 2, topic: 'integrals', solutionSteps: ['[1 mark] a', '[1 mark] b'], textAnswer: 'x' };
 const TRANSPORTS = {
   typedOnly: {},
@@ -138,4 +138,15 @@ test('route: Class 10 paths never carry it — a Class 10 admission, no admissio
   await h.r.handleCheckSolution({ question: 'Find the roots of x^2 - 2x - 8 = 0.', marks: 3, subject: 'Maths', textAnswer: 'x = 4, x = -2', examClass: 12 }, {});
   assert.ok(h.text().length > 0);
   assert.ok(!h.text().includes(HEAD), 'the single-question Answer Checker path never stamps examClass');
+});
+
+/* ── LATENCY BUDGET (coordinator, live eval 12 Dec 2026): 8cf51b61's longer block (+ a "wrap every expression" paragraph) pushed a real
+   5-question Class 12 paper past its time budget; fb7f5edf's (6,486 chars) graded it within budget. The block is capped. ─────────── */
+test('latency budget: the Class 12 block is at most C12_RULES_MAX_CHARS (6,800 = fb7f5edf 6,486 + ~5%), and that is all a Class 12 rulebook adds', () => {
+  assert.equal(R.C12_RULES_MAX_CHARS, 6800, 'raising the cap is a latency decision: re-run the live paper eval first');
+  assert.ok(BLOCK.length <= R.C12_RULES_MAX_CHARS, 'block is ' + BLOCK.length + ' chars');
+  for (const subject of ['Maths', '']) {
+    const added = build(12, subject, {}).rulebook.length - build(undefined, subject, {}).rulebook.length;
+    assert.ok(added <= R.C12_RULES_MAX_CHARS + 8, subject + ': a Class 12 rulebook adds ' + added + ' chars');
+  }
 });

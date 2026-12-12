@@ -47,16 +47,20 @@ ECF ("penalized only once": M25 p.2 ¶10), full marks when deserved (M25 p.2 ¶1
 the scheme being "suggested value points … Guidelines only" (M25 p.1 ¶4), equal forms ("18/1000 or 9/500"), and per-part
 marking. These are the same instructions the Class 10 rulebook already quotes under its own paragraph numbers.
 
-## Not a marking convention
+## Maths formatting and the latency cap (coordinator, live eval 12 Dec 2026)
 
-**MATHS IN YOUR REPLY** is a formatting instruction, not a marking convention, so it has no scheme source. It was added after
-the live eval of 12 Dec 2026: on a Class 12 result, every maths expression in the reply's text fields must be wrapped in
-`\( \)` so the app can render it.
+**No prompt instruction.** A prompt paragraph asking the model to wrap its maths in `\( \)` (commit 8cf51b61) pushed a real
+5-question paper past its time budget. It was removed. The prompt block was also trimmed to 3,382 chars, under a cap of
+6,800 chars: commit fb7f5edf's block (6,486 chars) graded that paper within budget, and the cap allows about 5% more. The
+cap is `C12_RULES_MAX_CHARS`, pinned by `c12Rules.test.cjs`.
 
-The server also has backstops in `c12Format.cjs`, called from `postprocess.cjs` for Class 12 results only:
+**Delimiting on the server.** `c12Format.cjs`, called from `postprocess.cjs` for Class 12 results only, delimits maths
+deterministically:
 
-- **Delimiters.** The model's `\( \)` are removed before the checks run and put back on the way out. Any raw LaTeX left
-  undelimited is then wrapped.
-- **Contradiction check.** A step marked "correct" whose comment says it is wrong, and which also carries a correction,
-  loses ½. If only one of those two signals is present, the mark does not change: the correction is dropped, or the
-  "wrong" comment is flagged on the step.
+- Any `\( \)` the model wrote of its own accord is removed before the checks run and put back for text the server did
+  not change.
+- Raw LaTeX left undelimited is wrapped.
+
+**Contradiction check.** A step marked "correct" whose comment says it is wrong, and which also carries a correction,
+loses ½. If only one of those two signals is present, the mark does not change: the correction is dropped, or the step is
+flagged.

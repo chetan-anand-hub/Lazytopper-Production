@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { APP_UPLOAD, loadInput, buildRequest, questionInput, compare, summarise, keyLooksUnset } from './c12Eval.mjs';
+import { APP_UPLOAD, loadInput, buildRequest, questionInput, compare, summarise, keyLooksUnset, makeRoute, runOne, meteredCall } from './c12Eval.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
@@ -76,7 +76,7 @@ test('through the REAL handler with a stub model (0 calls): the typed request ca
   await route.handleGradeWorksheet(buildRequest(typed, [{ ...typed.items[0], qNumber: 1 }], null), { writeHead() {}, setHeader() {}, end() {}, once() {}, on() {} });
   assert.equal(seen.length, 1);
   assert.match(seen[0], /CBSE Class 12 board examiner/);
-  assert.ok(seen[0].includes('CLASS 12 PAPER — CONVENTIONS'));
+  assert.ok(seen[0].includes('CLASS 12 PAPER — CBSE CLASS XII MARKING-SCHEME CONVENTIONS'));
 });
 
 test('compare / summarise: Δ, range, step agreement, mistake types', () => {
@@ -95,4 +95,22 @@ test('compare / summarise: Δ, range, step agreement, mistake types', () => {
 test('the key guard refuses unset and placeholder keys', () => {
   for (const v of [undefined, '', 'xxxx', 'your-key-here-please-123456', '${API_KEY}', 'changeme-changeme-changeme']) assert.equal(keyLooksUnset(v), true, String(v));
   assert.equal(keyLooksUnset('AIzaSyA1b2C3d4E5f6G7h8I9j0KlMnOpQrStU'), false);
+});
+
+test('the default eval path is the production JOB path (Prefer: respond-async, job budget): a job runs to done; every call is metered', async () => {
+  const timing = require(join(ROOT, 'server', 'grading', 'timing.cjs'));
+  const paper = loadInput(PAPER);
+  const log = [];
+  const seen = [];
+  const stub = async (_m, c) => { seen.push(JSON.stringify(c)); return { text: JSON.stringify({ answers: [], results: paper.items.map((it) => ({ qNumber: it.qNumber, couldNotRead: true, note: 'stub' })) }), raw: { usageMetadata: { thoughtsTokenCount: 7, candidatesTokenCount: 3, promptTokenCount: 11 } } }; };
+  const out = await runOne(makeRoute(meteredCall(stub, log), { gemini: 'stub' }, { jobs: true }), buildRequest(paper, paper.items, { base64: 'JVBERi0xLjQK', mime: 'application/pdf' }), { pollMs: 10 });
+  assert.equal(out.path, 'job');
+  assert.equal(out.jobState, 'done');
+  const grade = log.filter((c) => c.kind === 'grade');
+  assert.ok(grade.length >= 1);
+  assert.equal(grade[0].timeoutMs, timing.jobTiming().perCallMs, 'the job per-call budget, not the synchronous deadline');
+  assert.equal(grade[0].thinkingTokens, 7);
+  assert.ok(seen.some((t) => t.includes('CLASS 12 PAPER — CBSE CLASS XII MARKING-SCHEME CONVENTIONS')));
+  const sync = await runOne(makeRoute(stub, { gemini: 'stub' }), buildRequest(paper, paper.items, { base64: 'JVBERi0xLjQK', mime: 'application/pdf' }));
+  assert.equal(sync.path, 'sync');
 });

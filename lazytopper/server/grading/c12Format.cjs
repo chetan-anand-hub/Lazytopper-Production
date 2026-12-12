@@ -2,7 +2,8 @@
 // server/grading/c12Format.cjs — C12-GRADER-RULES-1 follow-up (coordinator, live eval of 12 Dec 2026). Applied ONLY to a Class 12
 // result (postprocess.cjs, q.examClass === 12 — stamped server-side); a Class 10 result never reaches this file.
 //
-// (1) delimitLatex — a BACKSTOP for the prompt's instruction (rules.cjs CLASS12_MATHS_RULES, "MATHS IN YOUR REPLY"). The live eval returned studentWork /
+// (1) delimitLatex — the ONE place Class 12 maths gets its \( \) (the prompt does not ask for it: a prompt paragraph asking for it
+//     pushed a live 5-question paper past its time budget, coordinator 12 Dec 2026). The live eval returned studentWork /
 //     correctedWorking / teacherNote with raw LaTeX and no \( \) ("y = x^{\log x} + …", "\begin{bmatrix} … \end{bmatrix}", "A^T"),
 //     which the scorecard and the graded sheet print as source. The app's MathText renders \( … \) spans; a text that already has
 //     one (or a \[ … \] / $ … $ span) is left exactly as it is. Otherwise every maximal run of mathematics that carries a LaTeX
@@ -109,7 +110,7 @@ function statusContradiction(step) {
   return { saysWrong, corrected };
 }
 
-/* (3) The model is asked to delimit its maths (the prompt's "MATHS IN YOUR REPLY"). Every server check below it (inventory first-line
+/* (3) The model may still delimit some maths of its own accord. Every server check (inventory first-line
    match, key comparison, arithmetic, wording scrubs) was written for — and tested on — undelimited text, so on a Class 12 result the
    delimiters are taken off the model's reply BEFORE post-processing (undelimitRaw), and put back on the way out (display): a text the
    server did not change is emitted as the model delimited it; a text the server wrote or changed goes through delimitLatex. */
