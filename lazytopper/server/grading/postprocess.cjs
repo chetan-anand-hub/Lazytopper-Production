@@ -1487,8 +1487,34 @@ const C12_STATEMENT = /^\s*(?:stat(?:e|es|ed|ing|ement)|conclu\w*|final statemen
 const C12_SETUP_LATER_ANNOTATION = (n) => 'Uses the wrong set-up from step ' + n + ', so no marks (CBSE: cumulative error from a wrong method earns nothing).';
 const C12_KEY_FINAL_ANNOTATION = 'Your final values do not match the correct answer — re-check this step.';
 const C12_ENDED = ['unattempted', 'missing', 'withdrawn'];
+/* Owner ruling 12 Dec 2026 (long-sheet eval TS12S-FM-01 Q35, both runs +2): a WRONG TECHNIQUE — a wrong integration / differentiation
+   (∫ dt/(20 + 2t) taken as log(20 + 2t), the ½ from the coefficient of t lost), a chain / product / quotient rule misapplied, a wrong
+   formula, rule or identity — is a wrong set-up ("conceptual"), never a "calculation" slip, whatever type the model gave it. Read from the
+   step's own comment; a comment that names an arithmetic / copying slip is left as the model typed it. */
+const C12_TECHNIQUE_CALC = /\bdivi(?:de|ded|ding|sion) by (?:the )?(?:coefficient|derivative)\b|\bcoefficient(?: of \w+)?(?: [^\s,.;:]+)? (?:omitted|missing|missed|dropped|ignored|forgotten|left out)\b|\b(?:missing|missed|omitt(?:ed|ing)|dropp(?:ed|ing)|forg(?:ot|otten|etting)|without)(?: (?:the|a))? (?:factor|coefficient|division)\b/i;
+const C12_CALCULUS = /integrat|differentiat|derivative|∫|\bd\/d[a-zθ]|\blog\b|\bln\b|chain rule/i;
+const C12_TECHNIQUE_ANY = /\b(?:chain|product|quotient) rule\b|\b(?:wrong(?:ly)?|incorrect(?:ly)?) (?:integrat\w*|differentiat\w*|anti-?derivative|derivative|standard (?:integral|result|form)|formula|rule|identity)\b|\b(?:integration|differentiation|anti-?derivative|formula|rule|identity) (?:is |was )?(?:wrong|incorrect|misapplied)\b|\bmisappl\w+ (?:the )?(?:\w+ )?(?:rule|formula|identity)\b/i;
+const C12_ARITH_SLIP = /\b(?:arithmetic|copied|copying|miscop\w*|transcri\w*|misread)\b/i;
+function c12TechniqueError(s) {
+  const ann = String(s.teacherAnnotation || '');
+  if (C12_ARITH_SLIP.test(ann)) return false;
+  return C12_TECHNIQUE_ANY.test(ann) || (C12_TECHNIQUE_CALC.test(ann) && C12_CALCULUS.test(ann + ' ' + String(s.correctedWorking || '')));
+}
+/* Owner ruling 12 Dec 2026: a LATER PART that uses a wrong result of an earlier part loses those marks (no ECF across parts) unless the
+   earlier error is a copied / performed slip. Across parts only the model's explicit carried-forward signals are read (ECF, "carried",
+   "from the student's general solution", "using the result of part (ii)") — an independent later part is marked on its merits. */
+const C12_CROSS_PART = /\bcarried\b|\b(?:using|from|with|based on|uses?|on) (?:the )?(?:result|value|answer|solution|expression|equation|constant)s? (?:of|from|in|obtained in) (?:part|\(?[ivx]+\)|step)|\bstudent'?s (?:own )?(?:general solution|solution|result|value|answer|expression|equation|constant|integrated|K\b)/i;
+const C12_CROSS_PART_ANNOTATION = (n) => 'Built on the wrong result of step ' + n + ' in an earlier part, so no marks (a later part using a wrong earlier result earns nothing).';
 function c12SetUpDependents(steps, { q, raw, zeroedBy, departures, onZero }) {
   if (!steps.length || (departures && departures.length)) return null;
+  steps.forEach((s, i) => {
+    if (zeroedBy.has(i) || s._flagged || C12_ENDED.includes(s.status) || !VALUE_SLIPS.has(s.mistakeType)) return;
+    if (!(Number(s.marksAwarded) < s._available || s.marksDeducted > 0)) return;
+    if (c12TechniqueError(s)) {
+      s.mistakeType = 'conceptual';
+      Object.defineProperty(s, '_c12Technique', { value: true, enumerable: false, configurable: true, writable: true });
+    }
+  });
   let fi = -1;
   steps.forEach((s, i) => { if (!C12_ENDED.includes(s.status) && String(s.studentWork || '').trim()) fi = i; });
   let keyCheck = 'skip';
@@ -1497,11 +1523,27 @@ function c12SetUpDependents(steps, { q, raw, zeroedBy, departures, onZero }) {
   const finalWrong = keyCheck === 'mismatch' || (statedWrong && keyCheck !== 'match');
   const setUpOf = new Map(); // part -> index of its first wrong set-up
   const zeroed = [];
+  let lastSetUp = -1; // the latest wrong set-up so far, any part (for a later part built on it)
   steps.forEach((s, i) => {
     if (zeroedBy.has(i) || C12_ENDED.includes(s.status)) return;
     const k = partKey(s.part);
     if (!setUpOf.has(k)) {
-      if (s.mistakeType === 'conceptual' && !(Number(s.marksAwarded) > 0)) setUpOf.set(k, i);
+      if (s.mistakeType === 'conceptual' && !(Number(s.marksAwarded) > 0)) { setUpOf.set(k, i); lastSetUp = i; return; }
+      // a later part: a step credited only because it carries the earlier part's wrong result earns nothing
+      if (lastSetUp >= 0 && partKey(steps[lastSetUp].part) !== k && Number(s.marksAwarded) > 0) {
+        const ann = String(s.teacherAnnotation || '');
+        // (a "Stating the particular solution" step counts here: across parts only an explicit carried-forward signal is read)
+        if (!s.mistakeType && (C12_DEPENDS.test(ann) || C12_CROSS_PART.test(ann) || c12Format.SETUP_WRONG.test(ann))) {
+          s.marksAwarded = 0;
+          s.status = 'incorrect';
+          s._ecf = false;
+          s._flagged = true;
+          s.teacherAnnotation = '× ' + C12_CROSS_PART_ANNOTATION(steps[lastSetUp].stepNumber != null ? steps[lastSetUp].stepNumber : lastSetUp + 1);
+          Object.defineProperty(s, '_c12SetUpOf', { value: lastSetUp, enumerable: false, configurable: true, writable: true });
+          zeroedBy.set(i, lastSetUp);
+          zeroed.push(i);
+        }
+      }
       return;
     }
     if (!(Number(s.marksAwarded) > 0)) return;
