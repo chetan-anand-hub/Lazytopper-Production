@@ -131,7 +131,7 @@ function stubModel({ marksOf, verdictOf, inventoryOf, onCall, failWith, qNumberO
   const ctxUids = [];
   async function callGemini(model, contents, cfg) {
     const ids = String((cfg && cfg.chunkKey) || '').split('+').filter(Boolean).map((k) => Number(k.slice(1)));
-    calls.push({ ids, cfg: { timeoutMs: cfg.timeoutMs, attempt: cfg.attempt, chunkKey: cfg.chunkKey, deadlineAt: cfg.deadlineAt } });
+    calls.push({ ids, cfg: { timeoutMs: cfg.timeoutMs, attempt: cfg.attempt, chunkKey: cfg.chunkKey, deadlineAt: cfg.deadlineAt, ...(cfg.thinkingConfig ? { thinkingConfig: cfg.thinkingConfig } : {}) } });
     ctxUids.push(ledgerLib.currentUid());
     if (onCall) onCall(model); // J1b: what geminiClient does after a successful call (usageLedger.recordUsage)
     if (holdNext && holdNext(ids)) {
@@ -654,8 +654,9 @@ test('J1b (d) · a BACKGROUND job records the same meter cost and the same real 
 
 /* ════════════════════════ D14 · job timing (the synchronous timing unchanged) ════════════════════════ */
 test('J1 D14 / J3 · a job grades in chunks of 8 with the J1 120 s per-call cap and 180 s wall (an aborted chunk: one-question retries at 180 s within 270 s); the sync path keeps 1 call / 45 s chunks', async () => {
-  assert.deepEqual(timingLib.jobTiming(), { wallMs: 180000, perCallMs: 120000, chunkQuestions: 8, abortRetry: { perCallMs: 180000, wallMs: 270000 } },
-    'J3 round 6 (cofounder ruling): J1 budget for every chunk; the larger budget only for the split retry of an aborted chunk');
+  assert.deepEqual(timingLib.jobTiming(), { wallMs: 180000, perCallMs: 120000, chunkQuestions: 8, abortRetry: { perCallMs: 180000, wallMs: 270000 },
+    rescue: { perCallMs: 180000, wallMs: 450000 } },
+    'J3 round 6 (cofounder ruling): J1 budget for every chunk; the larger budget only for the split retry of an aborted chunk; LONG-PAPER-TIME-1: one rescue call per question still not graded after its retry');
   const h = harness();
   await h.submit({ key: KEY(40), payload: typedPaper(10) });
   await until(() => h.model.calls.length === 2, 'two job chunks');
@@ -765,6 +766,74 @@ test('J3 R6 (c)+(d) · a split call that aborts AGAIN ends its question "not gra
   const ng = done.final.results.map((r, i) => [i, r.notGraded]).filter(([, g]) => g).map(([i, g]) => i + ':' + g);
   assert.deepEqual(ng, ['7:timeout', '9:timeout']);
   assert.deepEqual(h.trialWrites, [{ uid: 'stu-1', counts: { checks: 8 } }], '(d) only the 8 graded questions are charged');
+});
+
+/* ═════════ LONG-PAPER-TIME-1 · ONE rescue call per question still not graded after its retry ═════════
+   Long-sheet eval (12 Dec 2026): a Class 12 job's one-question abort retry for Q29 ran into its own cap (139 s) and Q29 ended
+   "not marked in time" at 268 s, while the client polls for 20 minutes. Now (production jobTiming) a question still without a
+   grade after its retry gets ONE more one-question call (attempt 3) inside the 450 s rescue wall. First attempts and retries
+   are sent exactly as before. */
+test('LONG-PAPER-TIME-1 (a) · a job whose calls land (first time, or on the retry) makes no rescue call and sends every request as before', async () => {
+  const ok = harness();
+  await runJob(ok, 71);
+  assert.ok(ok.model.calls.every((c) => c.cfg.attempt === 1 && c.cfg.thinkingConfig === undefined), 'first attempts only, unchanged');
+  const h = harness({ model: stubModel({ failWith: (ids, cfg) => (ids.includes(9) && cfg.attempt === 1 ? abortError() : null) }) });
+  const done = await runJob(h, 70);
+  assert.equal(h.model.calls.length, 2 + 5, 'two first calls + the 5 split calls of the aborted chunk; no rescue');
+  assert.ok(h.model.calls.every((c) => c.cfg.attempt <= 2 && c.cfg.thinkingConfig === undefined));
+  for (const c of h.model.calls.filter((x) => x.cfg.attempt === 2)) assert.equal(c.cfg.timeoutMs, 180000, 'the abort retry keeps its J3 budget');
+  assert.ok(done.final.results.every((r) => !r.notGraded));
+});
+
+test('LONG-PAPER-TIME-1 (b) · a split retry that aborts AGAIN gets ONE rescue call (180 s, inside the 450 s wall) and the question is graded and charged', async () => {
+  const h = harness({ model: stubModel({ failWith: (ids, cfg) => (ids.includes(9) && cfg.attempt === 1 ? abortError() : cfg.attempt === 2 && ids[0] === 7 ? abortError() : null) }) });
+  const done = await runJob(h, 73);
+  const first = h.model.calls.find((c) => c.ids.includes(9) && c.cfg.attempt === 1);
+  const rescue = h.model.calls.filter((c) => c.cfg.attempt === 3);
+  assert.equal(h.model.calls.length, 2 + 5 + 1, 'two first calls + 5 split calls + ONE rescue call');
+  assert.equal(rescue.length, 1);
+  assert.deepEqual(rescue[0].ids, [7], 'only the question still without a grade');
+  assert.equal(rescue[0].cfg.timeoutMs, timingLib.JOB_RESCUE_PER_CALL_MS);
+  assert.equal(rescue[0].cfg.deadlineAt - first.cfg.deadlineAt, timingLib.JOB_RESCUE_WALL_MS - timingLib.JOB_WALL_MS, 'the rescue wall (450 s from the same start)');
+  assert.equal(rescue[0].cfg.thinkingConfig, undefined, 'the same request as the retry');
+  assert.equal(done.state, 'done');
+  assert.ok(done.final.results.every((r) => !r.notGraded), 'no question ends "not marked in time"');
+  assert.deepEqual(h.trialWrites, [{ uid: 'stu-1', counts: { checks: 10 } }], 'all 10 graded and charged once');
+});
+
+test('LONG-PAPER-TIME-1 (c) · a rescue that fails too ends "not graded" (timeout), uncharged — never a 4th call; a 4xx is never rescued; a failed 5xx retry is rescued per question', async () => {
+  const h = harness({ model: stubModel({ failWith: (ids, cfg) => (ids.includes(9) && cfg.attempt === 1 ? abortError() : cfg.attempt >= 2 && ids[0] === 7 ? abortError() : null) }) });
+  const done = await runJob(h, 74);
+  assert.equal(h.model.calls.filter((c) => c.cfg.attempt === 3).length, 1);
+  assert.equal(h.model.calls.filter((c) => c.cfg.attempt > 3).length, 0);
+  const ng = done.final.results.map((r, i) => [i, r.notGraded]).filter(([, g]) => g).map(([i, g]) => i + ':' + g);
+  assert.deepEqual(ng, ['7:timeout']);
+  assert.deepEqual(h.trialWrites, [{ uid: 'stu-1', counts: { checks: 9 } }]);
+  // A bad request (4xx) is never retried, so never rescued.
+  const b = harness({ model: stubModel({ failWith: (ids) => (ids.includes(9) ? Object.assign(new Error('bad request'), { status: 400 }) : null) }) });
+  await runJob(b, 75);
+  assert.equal(b.model.calls.filter((c) => c.cfg.attempt > 1).length, 0);
+  // A 5xx whose retry fails as well: one rescue call per question of that part, then the job is done.
+  const f = harness({ model: stubModel({ failWith: (ids, cfg) => (ids.includes(9) && cfg.attempt <= 2 ? Object.assign(new Error('overloaded'), { status: 503 }) : null) }) });
+  const fd = await runJob(f, 76);
+  const fr = f.model.calls.filter((c) => c.cfg.attempt === 3);
+  assert.deepEqual(fr.map((c) => c.ids).sort((x, y) => x[0] - y[0]), [[5], [6], [7], [8], [9]], 'the failed part, one call per question');
+  assert.ok(fd.final.results.every((r) => !r.notGraded));
+  assert.deepEqual(f.trialWrites, [{ uid: 'stu-1', counts: { checks: 10 } }]);
+});
+
+test('LONG-PAPER-TIME-1 (d) · a job plan without `rescue` (eval replays) and the synchronous path behave exactly as before', async () => {
+  const h = harness({
+    model: stubModel({ failWith: (ids, cfg) => (ids.includes(9) && cfg.attempt === 1 ? abortError() : cfg.attempt === 2 && ids[0] === 7 ? abortError() : null) }),
+    jobTimingFor: () => ({ ...TWO_PARTS_OF_5(), abortRetry: timingLib.jobTiming().abortRetry }),
+  });
+  const done = await runJob(h, 77);
+  assert.equal(h.model.calls.filter((c) => c.cfg.attempt === 3).length, 0, 'no rescue without the plan');
+  assert.deepEqual(done.final.results.map((r, i) => [i, r.notGraded]).filter(([, g]) => g).map(([i]) => i), [7]);
+  // Synchronous: a 12-question paper whose chunk keeps timing out — one retry, never a rescue.
+  const s = harness({ switchOn: false, model: stubModel({ failWith: (ids) => (ids.includes(11) ? abortError() : null) }) });
+  await s.submit({ key: KEY(78), payload: typedPaper(12) });
+  assert.ok(s.model.calls.length > 4 && s.model.calls.every((c) => c.cfg.attempt <= 2));
 });
 
 /* ═══════════ CORS · the opt-in header is allowed; the poll route is live with the switch OFF ═══════════ */

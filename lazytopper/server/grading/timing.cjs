@@ -107,6 +107,23 @@ const JOB_CHUNK_QUESTIONS = 8;
    above exactly (same request, same timing). Measured: #1009. */
 const JOB_ABORT_RETRY_PER_CALL_MS = 180000;
 const JOB_ABORT_RETRY_WALL_MS = 270000;
+/* LONG-PAPER-TIME-1 (12 Dec 2026) — a job question must not end "not marked in time" while the client is still polling.
+   Long-sheet eval (gemini-3.8-flash, 16 job runs, ~90 grading calls): a call's time is ~4 s + its GENERATED tokens (thinking +
+   output) at 130–200 tok/s; the prompt (18–28k tokens for 6–21 pages) adds only that intercept. A 6-question chunk on a long
+   sheet generates 5–18k tokens (25–118 s) and in 6 of 16 runs one chunk ran into the 120 s cap; its one-question split calls
+   then took 13–115 s each (one question alone: 15.6k thinking tokens, 115 s). Before this, a split call that ran into ITS cap
+   ended the question "not marked in time" (Class 12 Q29: 139 s, job at 268 s) — while the client polls for 20 minutes
+   (src/ai/gradingJobs.ts MAX_POLL_WINDOW_MS) and a job holds no web request (no proxy or Railway request limit applies).
+     JOB_RESCUE_PER_CALL_MS   180 000 — the cap of ONE rescue call (attempt 3): above the slowest one-question call measured
+                              (115 s) with room, as the abort retry's 180 s.
+     JOB_RESCUE_WALL_MS       450 000 — from the same start. A question still without a grade after its retry gets ONE more
+                              one-question call if it can start with at least GRADING_MIN_RETRY_MS before it. Worst case:
+                              locate 15 s + first call 120 s + abort retry ≤ 135 s (inside 270 s) + rescue ≤ 180 s. The
+                              heartbeat keeps the job live meanwhile; a job whose calls finish in time never reaches it.
+   (A thinking cap on the retry was measured and dropped: with thinkingBudget 8192 a one-question retry still thought 15,583
+   tokens — gemini-3.8-flash does not hold to it — so it bounds nothing and would only change the retry's request.) */
+const JOB_RESCUE_PER_CALL_MS = 180000;
+const JOB_RESCUE_WALL_MS = 450000;
 /* LOCATE-FIRST-1 (owner, 25 Nov 2026): the cap of the ONE locate call (locate.cjs) made before grading a one-document
    paper — measured 2.8–6 s with no thinking (one 20 s outlier in 20 runs). A locate that has not answered by then is
    abandoned and the paper is graded exactly as before (fail-open). Not env-driven. */
@@ -120,7 +137,9 @@ const JOB_STALE_MS = 30000;
 /** The job budget the grading core takes as `jobTiming` (a fresh object; never env-driven). */
 function jobTiming() {
   return { wallMs: JOB_WALL_MS, perCallMs: JOB_PER_CALL_MS, chunkQuestions: JOB_CHUNK_QUESTIONS,
-    abortRetry: { perCallMs: JOB_ABORT_RETRY_PER_CALL_MS, wallMs: JOB_ABORT_RETRY_WALL_MS } };
+    abortRetry: { perCallMs: JOB_ABORT_RETRY_PER_CALL_MS, wallMs: JOB_ABORT_RETRY_WALL_MS },
+    // LONG-PAPER-TIME-1: absent (an eval/test plan built without it) → no rescue call, exactly as before.
+    rescue: { perCallMs: JOB_RESCUE_PER_CALL_MS, wallMs: JOB_RESCUE_WALL_MS } };
 }
 
 function clampInt(raw, lo, hi, dflt) {
@@ -218,6 +237,8 @@ module.exports = {
   JOB_CHUNK_QUESTIONS,
   JOB_ABORT_RETRY_PER_CALL_MS,
   JOB_ABORT_RETRY_WALL_MS,
+  JOB_RESCUE_PER_CALL_MS,
+  JOB_RESCUE_WALL_MS,
   JOB_HEARTBEAT_MS,
   JOB_STALE_MS,
   LOCATE_TIMEOUT_MS,

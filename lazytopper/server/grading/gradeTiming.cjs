@@ -22,7 +22,7 @@
 //   schemeJoined   GRADE-SPEED-1b: true when this grade WAITED for an in-flight scheme generation (cacheHit is then false)
 //   transport      GRADE-SPEED-1 S6: closed set typedOnly | perQuestionParts | document; null before a call is built
 //   marks          GRADE-SPEED-1 S6: the question's marks for a one-question request; null for a paper
-//   attempts[]     one row per model call: n = 1 first / 2 retry, ms, finishReason, thoughtsTokenCount,
+//   attempts[]     one row per model call: n = 1 first / 2 retry / 3 job rescue call (LONG-PAPER-TIME-1), ms, finishReason, thoughtsTokenCount,
 //                  outputTokens (candidatesTokenCount), promptTokens (promptTokenCount), parseMiss (a reply
 //                  arrived but held no results; its finishReason is the row's finishReason), retryReason (why a retry was made: timeout |
 //                  http_<status> | unparseable | max_tokens; null on a first attempt)

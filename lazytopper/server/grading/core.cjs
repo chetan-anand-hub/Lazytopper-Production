@@ -409,7 +409,7 @@ function createGradingCore(deps) {
     }
   }
 
-  /** C8 · one chunk: a first attempt, then at most ONE retry inside the time left. */
+  /** C8 · one chunk: a first attempt, then at most ONE retry inside the time left (a job: then the rescue call below). */
   async function gradeChunk(chunk, ctx) {
     const keyOf = (qs) => qs.map((q) => 'q' + ctx.idOf.get(q)).join('+');
     const uploadsFor = (qs) => {
@@ -423,6 +423,26 @@ function createGradingCore(deps) {
       nonce: ctx.nonce, paperHasAnyTyped: ctx.paperHasAnyTyped, paperAnyScheme: ctx.paperAnyScheme, meters: ctx.meters,
       timingSink: ctx.timingSink, located: ctx.located, ...(extra || {}),
     });
+    /* LONG-PAPER-TIME-1 — THE RESCUE CALL (a background job only: timing.cjs jobTiming().rescue). A part that is STILL without
+       a grade after its retry — a timeout, a retryable HTTP failure or an unparseable reply; never a 4xx — gets ONE more call
+       per question (attempt 3), the same request as its retry, if that call can start with at least minRetryMs before the
+       rescue wall. One question's grading time varies a lot from call to call (long-sheet eval: Ananya Q27 alone 115 s in one
+       run, 40 s in the next), so a fresh call almost always lands; its questions are then graded inside the same job (rows,
+       totals, charge) instead of ending "not marked in time". A part that was graded, a synchronous request and a job plan
+       without `rescue` resolve exactly as before. */
+    const rescue = async (qs, a) => {
+      const done = [{ questions: qs, attempt: a }];
+      const plan = ctx.job && ctx.job.rescue;
+      if (!plan || a.results || (a.error && !timingLib.isRetryableError(a.error))) return done;
+      const rescueDeadlineAt = ctx.startedAt + plan.wallMs - timing.marginMs;
+      const leftX = Math.min(plan.perCallMs, rescueDeadlineAt - now());
+      if (leftX < timing.minRetryMs) return done;
+      const partsX = qs.map((q) => [q]);
+      console.warn(ctx.label + ' chunk ' + keyOf(qs) + ' still not graded after its retry — one rescue call per question (' + partsX.length +
+        ') within ' + Math.round(leftX) + ' ms.');
+      const got = await Promise.all(partsX.map((p) => run(p, 3, leftX, rescueDeadlineAt, { retryReason: gradeTimingLib.retryReasonOf(a) })));
+      return partsX.map((p, i) => ({ questions: p, attempt: got[i] }));
+    };
     const left0 = ctx.callDeadlineAt - now();
     if (left0 <= 0) return [{ questions: chunk.questions, attempt: { error: deadlineError(0), model: chunk.model, timedOut: true } }];
     // In a CHUNKED paper a multi-question chunk's first attempt is capped (its retry can be
@@ -446,15 +466,15 @@ function createGradingCore(deps) {
     if (abortRetry) {
       const retryDeadlineAt = ctx.startedAt + abortRetry.wallMs - timing.marginMs;
       const leftR = Math.min(abortRetry.perCallMs, retryDeadlineAt - now());
-      if (leftR < timing.minRetryMs) return [{ questions: chunk.questions, attempt: first }];
+      if (leftR < timing.minRetryMs) return rescue(chunk.questions, first);
       const partsR = chunk.questions.length > 1 ? chunk.questions.map((q) => [q]) : [chunk.questions];
       console.warn(ctx.label + ' chunk ' + keyOf(chunk.questions) + ' timed out — retrying once as ' + partsR.length +
         ' single-question call(s) within ' + Math.round(leftR) + ' ms (abort retry).');
-      const retriedR = await Promise.all(partsR.map((qs) => run(qs, 2, leftR, retryDeadlineAt, { retryReason: gradeTimingLib.retryReasonOf(first) })));
-      return partsR.map((qs, i) => ({ questions: qs, attempt: retriedR[i] }));
+      const retriedR = await Promise.all(partsR.map((qs) => run(qs, 2, leftR, retryDeadlineAt, { retryReason: gradeTimingLib.retryReasonOf(first) }).then((a) => rescue(qs, a))));
+      return retriedR.flat();
     }
     const left = jobCap ? jobCap(ctx.callDeadlineAt - now()) : ctx.callDeadlineAt - now();
-    if (left < timing.minRetryMs) return [{ questions: chunk.questions, attempt: first }];
+    if (left < timing.minRetryMs) return rescue(chunk.questions, first);
     const split = Boolean(first.timedOut) && chunk.questions.length > 1;
     const parts = split ? chunk.questions.map((q) => [q]) : [chunk.questions];
     console.warn(ctx.label + ' chunk ' + keyOf(chunk.questions) + ' ' + (first.error ? (first.timedOut ? 'timed out' : 'failed') : 'unparseable') +
@@ -467,8 +487,8 @@ function createGradingCore(deps) {
       const base = ctx.single ? SINGLE_MAX_OUTPUT_TOKENS : SET_MAX_OUTPUT_TOKENS;
       retryExtra.maxOutputTokens = Math.min(RETRY_MAX_OUTPUT_TOKENS_CEILING, Math.round(base * RETRY_MAX_OUTPUT_TOKENS_FACTOR));
     }
-    const retried = await Promise.all(parts.map((qs) => run(qs, 2, left, undefined, retryExtra)));
-    return parts.map((qs, i) => ({ questions: qs, attempt: retried[i] }));
+    const retried = await Promise.all(parts.map((qs) => run(qs, 2, left, undefined, retryExtra).then((a) => rescue(qs, a))));
+    return retried.flat();
   }
 
   /**
