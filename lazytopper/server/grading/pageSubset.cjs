@@ -12,13 +12,22 @@
 // paper (locate gives it no place), an image upload, a parse failure — the call gets the whole document, exactly as
 // before. The SECOND LOOK always gets the whole document (core.cjs: it looks for what the first reading missed).
 // ±1 page: an answer that starts on page p and runs on to p+1 is covered; one that STARTS on the page before a located
-// continuation is too. Kill switch: GRADING_PAGE_SUBSET_DISABLED=1 (or true/yes) → never subset.
+// continuation is too.
+//
+// ★ OFF BY DEFAULT (live A/B, 12 Dec 2026). With lever 1 on, the whole document is already read from the explicit cache
+// at the CACHED rate (10% of input); a subset must be sent inline at the FULL rate after a rulebook-only cache. Measured
+// input saving per paper, cache alone vs cache + subsets: Sanchita Rs 2.21 vs Rs 2.12, Ananya Rs 6.93 vs Rs 6.26 (output
+// and thinking unchanged within run-to-run noise), and a tray PDF assembled by the app (jsPDF: one resource dictionary
+// shared by every page) is barely smaller in bytes (3.143 MB → 3.138 MB). It stays here, switched off, for a
+// deploy WITHOUT the explicit cache (a proxy-only key), where it does cut input tokens.
+// On: GRADING_PAGE_SUBSET_ENABLED=1 (or true/yes/on). Kill switch: GRADING_PAGE_SUBSET_DISABLED=1 wins over it.
 
 const ON_RE = /^(1|true|yes|on)$/i;
 
-/** Kill switch, read per grade. */
+/** Lever 2 is used only when switched ON and not killed; read per grade. */
 function pageSubsetDisabled(env = process.env) {
-  return ON_RE.test(String((env && env.GRADING_PAGE_SUBSET_DISABLED) || '').trim());
+  if (ON_RE.test(String((env && env.GRADING_PAGE_SUBSET_DISABLED) || '').trim())) return true;
+  return !ON_RE.test(String((env && env.GRADING_PAGE_SUBSET_ENABLED) || '').trim());
 }
 
 /**

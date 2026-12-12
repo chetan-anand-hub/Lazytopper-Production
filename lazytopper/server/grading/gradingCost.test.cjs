@@ -84,7 +84,7 @@ async function withEnv(env, fn) {
   keys.forEach((k) => { if (env[k] === undefined) delete process.env[k]; else process.env[k] = env[k]; });
   try { return await fn(); } finally { keys.forEach((k, i) => { if (before[i] === undefined) delete process.env[k]; else process.env[k] = before[i]; }); }
 }
-const OFF = { GRADING_LOCATE_DISABLED: '1', GRADING_DOC_CACHE_DISABLED: undefined, GRADING_PAGE_SUBSET_DISABLED: undefined };
+const OFF = { GRADING_LOCATE_DISABLED: '1', GRADING_DOC_CACHE_DISABLED: undefined, GRADING_PAGE_SUBSET_DISABLED: undefined, GRADING_PAGE_SUBSET_ENABLED: '1' };
 
 /* ══ §K1 · the explicit cache ═══════════════════════════════════════════════════ */
 
@@ -181,6 +181,17 @@ test('§K1.4 the cache is made for the model the calls are SENT to; a call on an
 });
 
 /* ══ §K2 · page subsets ═══════════════════════════════════════════════════════════ */
+
+test('§K2.0 ★ lever 2 is OFF by default: no env → no subset even with a full locate map; _ENABLED turns it on; _DISABLED wins', async () => {
+  assert.equal(S.pageSubsetDisabled({}), true);
+  assert.equal(S.pageSubsetDisabled({ GRADING_PAGE_SUBSET_ENABLED: '1' }), false);
+  assert.equal(S.pageSubsetDisabled({ GRADING_PAGE_SUBSET_ENABLED: '1', GRADING_PAGE_SUBSET_DISABLED: 'true' }), true);
+  const DOC = { imageBase64: await pdfOf(10), imageMimeType: 'application/pdf' };
+  const m = stubs({ locate: LOCATE_ALL });
+  await withEnv({ ...OFF, GRADING_LOCATE_DISABLED: undefined, GRADING_PAGE_SUBSET_ENABLED: undefined, GRADING_DOC_CACHE_DISABLED: '1' },
+    () => core(m).gradeSet({ questions: PAPER(), document: DOC, subject: 'Maths', label: '[t]', jobTiming: JOB }));
+  for (const c of m.calls.filter((x) => !isLocate(x))) assert.equal(docOf(c.contents).data, DOC.imageBase64);
+});
 
 test('§K2.1 pagesFor: located pages ±1, ascending; any unlocated question, a page out of range, or a subset that is the whole → null', () => {
   const map = new Map([[1, [{ page: 2, label: '1)', firstLine: 'a' }]], [2, [{ page: 5, label: null, firstLine: 'b' }, { page: 6, label: null, firstLine: 'c' }]], [3, []], [4, null]]);
