@@ -377,6 +377,8 @@ function createGradingCore(deps) {
       // TELEMETRY hints only — geminiClient's buildBody reads a closed key set, so neither
       // reaches the wire. A single question carries its marks band; a set carries none.
       workloadClass: single ? 'grade-single' : uploadByNumber.size > 0 ? 'grade-batch' : 'worksheet',
+      // C12-GRADER-RULES-1: a Class 12 grading call carries a fixed seed (c12Chunks.cjs); every other call's config is unchanged.
+      ...(c12Chunks.isClass12Group(questions) && !c12Chunks.C12_SEED_OFF ? { seed: c12Chunks.C12_GRADING_SEED } : {}),
       ...(single ? { marks: Number(questions[0] && questions[0].marks) || 1 } : {}),
       // C8 · the per-call time budget (read by geminiClient, never sent) and the chunk's
       // identity for the golden replay (lib/replay.cjs keys stored calls on it).

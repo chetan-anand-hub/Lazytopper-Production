@@ -54,10 +54,10 @@ test('mixed/unknown-subject Class 12 request: the Science fact check says "NCERT
   assert.ok(R.SCIENCE_FACT_CHECK_PROMPT.includes('Judge truth at the NCERT Class 10 level'), 'the Class 10 rule text is untouched');
 });
 
-test('every convention C1..C12 in the block has a row in c12Conventions.md citing a staged CBSE marking scheme page', () => {
+test('every convention C1..C13 in the block has a row in c12Conventions.md citing a staged CBSE marking scheme page', () => {
   const md = fs.readFileSync(path.join(__dirname, 'c12Conventions.md'), 'utf8');
   const ids = [...BLOCK.matchAll(/\n {3}(C\d+)\. /g)].map((m) => m[1]);
-  assert.deepEqual(ids, Array.from({ length: 12 }, (_, i) => 'C' + (i + 1)));
+  assert.deepEqual(ids, Array.from({ length: 13 }, (_, i) => 'C' + (i + 1)));
   for (const id of ids) {
     const row = md.split('\n').find((l) => l.startsWith('| ' + id + ' |'));
     assert.ok(row, id + ' has an evidence row');
