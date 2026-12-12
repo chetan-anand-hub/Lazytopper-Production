@@ -40,6 +40,15 @@ is two rows `<qno>A` / `<qno>B`.
 - 241 limits: no trigonometry; differential equations are formation and variable separable only (no inverse-trig integrals).
 - Generator, verifier (`verify.py`, 580 rows, 0 failures) and lane JSON: `outputs/c12-amath/authored2/`.
 
+## LazyTopper-authored rows, batch 3 lane A (C12-AMATH-AUTHORED-3, 12 Dec 2026)
+
+- Files: `applications-of-derivatives.authored.ts` (139), `integration.authored.ts` (77), `applications-of-integration.authored.ts` (94),
+  `differentiation.authored.ts` (58); ids `C12A-LT-<AOD|INT|AOI|DIF>-NNN`; same conventions and guards as batches 1–2; counts meet the
+  per-section "short" numbers of the 12 Dec shortfall (addendum). A-R: 30 per chapter counting official A-R (15 for differentiation).
+- 241 limits kept: no trigonometry, no inverse-trig integrals, no properties of definite integrals, no geometric optimisation, no
+  logarithmic differentiation, no third-order derivatives, no area between a curve and a line (surplus questions instead).
+- Every answer, option and printed intermediate was checked with sympy by the lane generator (assertion per row).
+
 ## LazyTopper-authored rows, batch 3 lane B (C12-AMATH-AUTHORED-3, 12 Dec 2026)
 
 - Files: `numerical-inequalities.authored.ts`, `binomial-distribution.authored.ts`, `normal-distribution.authored.ts`, `cagr.authored.ts`,
