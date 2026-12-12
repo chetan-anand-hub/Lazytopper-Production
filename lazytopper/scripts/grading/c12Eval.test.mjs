@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { APP_UPLOAD, loadInput, buildRequest, questionInput, compare, summarise, keyLooksUnset, makeRoute, runOne, meteredCall, planManifestPaper, loadC12Bank } from './c12Eval.mjs';
+import { APP_UPLOAD, loadInput, buildRequest, questionInput, compare, summarise, keyLooksUnset, makeRoute, runOne, meteredCall, planManifestPaper, loadC12Bank, stability } from './c12Eval.mjs';
 import { existsSync } from 'node:fs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -133,4 +133,14 @@ test('Full Mock chunk plan: every chunk ≤ 15 marks and ≤ the job chunk size,
     const plan = planManifestPaper(manifest, bank, p.key); // throws on any breach
     assert.equal(plan.questions, 38, p.key);
   }
+});
+
+test('--repeat stability: per-question min / max / spread, run totals, and a 5-marker moving by more than 1 mark is flagged', () => {
+  const q = (n, marks) => ({ qNumber: n, questionId: 'Q' + n, question: { marks } });
+  const st = stability([{ it: q(1, 3), awarded: [3, 3, 2.5] }, { it: q(4, 5), awarded: [3.5, 2, 2] }, { it: q(5, 5), awarded: [4, null, 4] }]);
+  assert.deepEqual(st.questions.map((x) => [x.min, x.max, x.spread, x.unstable]), [[2.5, 3, 0.5, false], [2, 3.5, 1.5, true], [4, 4, 0, false]]);
+  assert.equal(st.questions[2].notGradedRuns, 1);
+  assert.deepEqual(st.totals, [10.5, 5, 8.5]);
+  assert.equal(st.maxSpread, 1.5);
+  assert.equal(st.unstable.length, 1);
 });

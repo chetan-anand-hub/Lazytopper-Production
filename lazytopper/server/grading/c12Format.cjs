@@ -105,18 +105,30 @@ function braceEnd(line, j) {
   return line.length;
 }
 
-/** A comment that says the step is wrong (never a negated "not wrong" / "no error"). */
-const SAYS_WRONG = /\b(incorrect|wrong|erroneous|mistaken?|error|not correct|should (?:be|have been)|instead of|miscalculat\w*|does not (?:match|follow|equal))\b/i;
-const NEGATED_WRONG = /\b(no|not an?|without (?:any )?)\s+(error|mistake)s?\b|\bnot (?:incorrect|wrong)\b/i;
+/* (2) A step marked "correct" whose OWN comment gives the verdict that it is wrong. Live (df719ebb, Q4 step 5, 1.5/1.5):
+   "✓ Incorrect final values due to solving AX = B instead of \(A^T X = B\), along with an arithmetic slip in y".
+   - VERDICT: a word that judges THIS step wrong (incorrect, wrong, error, mistake, slip, miscalculated, not correct) once negated
+     phrases are taken out ("no error", "avoided the common mistake", "error-free", "not wrong").
+   - ECF: the comment explains a carried-forward value ("correct working from your earlier value", "carried forward", "ECF",
+     "step 2", "previous step") — a genuine ECF tick keeps its marks: the error it names belongs to another step.
+   - WEAK: "should be", "instead of", "does not match" without a verdict word — wrongness only implied. */
+const VERDICT = /\b(incorrect(?:ly)?|wrong(?:ly)?|erroneous|errors?|mistakes?|mistaken|slips?|miscalculat\w*|not correct)\b/i;
+const WEAK = /\b(should (?:be|have been)|instead of|does not (?:match|follow|equal))\b/i;
+const NEGATED = /\b(?:no|not an?|without(?: any)?|free of|avoid(?:s|ed|ing)?|avoiding)\s+(?:the\s+|any\s+|a\s+)?(?:common\s+|usual\s+|typical\s+)?(?:errors?|mistakes?|slips?)\b|\bnot (?:incorrect|wrong)\b|\berror-free\b|\bcommon (?:errors?|mistakes?|slips?)\b/gi;
+const ECF = /\b(ECF|carr(?:y|ies|ied|ying)\b[^.;]{0,20}\bforward|carried-forward|follows? (?:correctly )?from|(?:from|using|with|on|of) (?:your|the) (?:own )?(?:earlier|previous|wrong|incorrect|carried)\b|(?:earlier|previous) (?:step|part|line|value|result|answer|error|slip|mistake)s?|consistent with your|step \d+|part \(?[ivx\d]+\)?)/i;
+const SAYS_WRONG = VERDICT;
 
-/** For a step with status "correct" and marks: which contradictions it carries. */
+/** For a step with status "correct" and marks: which contradictions it carries (null = none). */
 function statusContradiction(step) {
   if (!step || step.status !== 'correct' || !(Number(step.marksAwarded) > 0)) return null;
   const ann = String(step.teacherAnnotation || '');
-  const saysWrong = SAYS_WRONG.test(ann) && !NEGATED_WRONG.test(ann);
+  const live = ann.replace(NEGATED, ' ');
+  const verdict = VERDICT.test(live);
+  const weak = !verdict && WEAK.test(live);
+  const ecf = ECF.test(ann);
   const corrected = typeof step.correctedWorking === 'string' && step.correctedWorking.trim().length > 0;
-  if (!saysWrong && !corrected) return null;
-  return { saysWrong, corrected };
+  if (!verdict && !weak && !corrected) return null;
+  return { verdict, weak, ecf, corrected, saysWrong: verdict || weak };
 }
 
 /* (3) The model may still delimit some maths of its own accord. Every server check (inventory first-line
