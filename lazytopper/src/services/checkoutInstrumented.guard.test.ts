@@ -31,6 +31,8 @@ describe("PAY-DROPOFF-1 · every Razorpay sheet is built from the instrumented c
   it("the files that construct Razorpay are exactly the known buy flows (a new one must be checked here)", () => {
     const constructing = files.filter((f) => /new Razorpay\(/.test(f.code)).map((f) => f.p).sort();
     expect(constructing).toEqual([
+      // CHECKS-POLICY-1: the Rs 29 + GST re-check (same pay-first pieces as the top-up; constructor from loadCheckoutScript()).
+      "components/paperChecks/recheckBuy.ts",
       "components/topup/topupBuy.ts",
       "services/checkout.ts",
       "services/checkoutWho.ts",

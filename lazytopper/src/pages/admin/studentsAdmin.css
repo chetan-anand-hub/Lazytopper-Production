@@ -778,3 +778,20 @@
 .sa-buyer-cold {
   color: var(--sa-white-2);
 }
+
+/* CHECKS-POLICY-1 - Marking reports: the reply box and the two answers on one wrapping line. */
+.mr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.mr-reply {
+  flex: 1 1 220px;
+  min-height: 36px;
+  padding: 6px 8px;
+  border: 1px solid #c9d2e1;
+  border-radius: 8px;
+  font: inherit;
+}

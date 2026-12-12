@@ -7,7 +7,7 @@ import { useSubscription } from "../hooks/useSubscription";
 import { getSessionRecordsFromCloud } from "../services/sessionRecords";
 import { predictCbseExamDate } from "../services/cbseExamDate";
 import { boardPassPriceDisplay, FOUNDING_OFFER_LAST_DAY_LABEL, foundingOfferOpen } from "../config/pricing";
-import { isPacksClientEnabled, isTestSeriesPackOffered, packBuyLabel, packPriceLabel, testSeriesFoundingClause, testSeriesPriceLine, TEST_SERIES_CHECKS_PER_PAPER } from "../services/packs";
+import { isPacksClientEnabled, isTestSeriesPackOffered, packBuyLabel, packPriceLabel, testSeriesFoundingClause, testSeriesPriceLine } from "../services/packs";
 import { isPaidPremium } from "../services/subscriptionService";
 import { useTestSeriesOwnership } from "../components/testSeries/testSeriesOwnership";
 import { freeWrittenCheckDisabled } from "../lib/testSeries/seriesAccess";
@@ -30,7 +30,9 @@ import UnpaidOrderNudge from "../components/payRescue/UnpaidOrderNudgeSlot";
 import { isParentPayFirstDisabled, trackParentForward } from "../components/payRescue/parentForward";
 import TestSeriesPaperPicker from "../components/testSeries/TestSeriesPaperPicker";
 import TsFreeSamplePicker, { tsFreePickerOn } from "../components/testSeries/TsFreeSamplePicker";
-import { TEST_SERIES_CHECKS_EXPLAINER, TEST_SERIES_VALIDITY, TEST_SERIES_VALIDITY_LONG, TEST_SERIES_WRITTEN_SECTIONS } from "../lib/packs/packLabels";
+import { testSeriesChecksCopy, testSeriesChecksExplainer, TEST_SERIES_VALIDITY, TEST_SERIES_VALIDITY_LONG, TEST_SERIES_WRITTEN_SECTIONS } from "../lib/packs/packLabels";
+// CHECKS-POLICY-1: the new-buyer words (1 check per full paper, 2 per chapter test, Rs 29 + GST re-check) once the cutoff passes.
+import { checksPolicyLive, CHECKS_FAQ_A, CHECKS_FAQ_Q } from "../lib/checksPolicy/checksPolicy";
 import {
   TEST_SERIES_BUY_FROM_PATH,
   TEST_SERIES_NAME,
@@ -526,7 +528,7 @@ export default function TestSeriesPage() {
         <ul className="lt-ts-offer__list">
           <li>All {totals.total} tests: {totals.chapterTests} chapter tests + {totals.fullMocks} full-length board papers</li>
           <li>
-            Written answers, {TEST_SERIES_WRITTEN_SECTIONS}, checked step by step: <strong>{TEST_SERIES_CHECKS_PER_PAPER} checks per paper</strong>
+            Written answers, {TEST_SERIES_WRITTEN_SECTIONS}, checked step by step: <strong>{testSeriesChecksCopy()}</strong>
           </li>
           <li>Full scorecard and your graded answer sheet on screen</li>
           <li>After-test analysis: weakest chapters, time per question, mistake notebook</li>
@@ -553,7 +555,7 @@ export default function TestSeriesPage() {
       )}
       {!ownsSeries && !holdsPremium && !ownerUnknown && (
         <p className="lt-ts-offer__checks" data-testid={hero ? "ts-hero-checks" : "ts-offer-checks"}>
-          {TEST_SERIES_CHECKS_EXPLAINER}
+          {testSeriesChecksExplainer()}
         </p>
       )}
     </div>
@@ -766,7 +768,7 @@ export default function TestSeriesPage() {
                     <li>Section A (the MCQs) is marked the moment you submit, free on every account.</li>
                     <li>
                       {TEST_SERIES_WRITTEN_SECTIONS}: write on paper and upload a photo. <strong>The Test Series checks every written
-                      answer step by step</strong>, {TEST_SERIES_CHECKS_PER_PAPER} checks per paper, like a CBSE examiner, and shows where each
+                      answer step by step</strong>, {testSeriesChecksCopy()}, like a CBSE examiner, and shows where each
                       mark was lost.
                     </li>
                     <li>Downloading and printing these papers comes with the Test Series and the Board Pass.</li>
@@ -789,7 +791,7 @@ export default function TestSeriesPage() {
               </section>
 
               <div className="lt-sp__w lt-ts-sec">
-                <SalesFaq items={[tsChooseFaq(totals.total, totals.chapterTests, totals.fullMocks), fairUseFaq()]} headingId="ts-faq-h" testId="ts-faq" />
+                <SalesFaq items={[tsChooseFaq(totals.total, totals.chapterTests, totals.fullMocks), ...(checksPolicyLive() ? [{ q: CHECKS_FAQ_Q, a: CHECKS_FAQ_A }] : []), fairUseFaq()]} headingId="ts-faq-h" testId="ts-faq" />
               </div>
 
               {schedule && (

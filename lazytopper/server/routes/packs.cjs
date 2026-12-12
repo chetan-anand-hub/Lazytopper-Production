@@ -49,6 +49,20 @@ function bonusSubjectOf(packId) {
 /** The subscription document the Board Pass quote is read from (same collection passGrant writes). */
 const SUBSCRIPTIONS_COLLECTION = 'subscriptions';
 
+/**
+ * CHECKS-POLICY-1 - the policy fields a Test Series / free-test status carries (each present only when the service sent it, i.e.
+ * only while the policy is live or once an extra check was granted). PURE.
+ */
+function policyFieldsOf(t) {
+  const out = {};
+  if (t && (t.policy === 'v1' || t.policy === 'v2')) out.policy = t.policy;
+  if (t && Number.isInteger(t.checksPerFullPaper)) out.checksPerFullPaper = t.checksPerFullPaper;
+  if (t && Number.isInteger(t.checksPerChapterPaper)) out.checksPerChapterPaper = t.checksPerChapterPaper;
+  if (t && t.extra && typeof t.extra === 'object') out.extra = t.extra;
+  if (t && Number.isInteger(t.recheckBaseInr)) out.recheckBaseInr = t.recheckBaseInr;
+  return out;
+}
+
 function createPackRoutes(deps = {}) {
   const { sendJson, verifiedCaller, adminFirestore, getLicensee, telemetry, cbqTutorTaste, testSeriesChecks, now = () => Date.now(), foundingOfferOpen, packPdf, env = process.env } = deps;
 
@@ -180,7 +194,7 @@ function createPackRoutes(deps = {}) {
     if (owned.some((p) => p && p.sku === TEST_SERIES_SKU)) {
       try {
         const t = testSeriesChecks && typeof testSeriesChecks.status === 'function' ? await testSeriesChecks.status(uid) : null;
-        if (t) testSeries = { validUntilMs: t.validUntilMs, checksPerPaper: t.checksPerPaper, used: t.used, ...(t.freeRecheck ? { freeRecheck: t.freeRecheck } : {}) };
+        if (t) testSeries = { validUntilMs: t.validUntilMs, checksPerPaper: t.checksPerPaper, used: t.used, ...(t.freeRecheck ? { freeRecheck: t.freeRecheck } : {}), ...policyFieldsOf(t) };
       } catch {
         testSeries = undefined;
       }
@@ -194,9 +208,20 @@ function createPackRoutes(deps = {}) {
     if (premium === false && !owned.some((p) => p && p.sku === TEST_SERIES_SKU) && testSeriesChecks && typeof testSeriesChecks.freeTestStatus === 'function') {
       try {
         const f = await testSeriesChecks.freeTestStatus(uid);
-        if (f) freeTest = { paperKey: f.paperKey, checksPerPaper: f.checksPerPaper, used: f.used, ...(f.freeRecheck ? { freeRecheck: true } : {}) };
+        if (f) freeTest = { paperKey: f.paperKey, checksPerPaper: f.checksPerPaper, used: f.used, ...(f.freeRecheck ? { freeRecheck: true } : {}), ...policyFieldsOf(f) };
       } catch {
         freeTest = undefined;
+      }
+    }
+    // CHECKS-POLICY-1: a NEW (v2) Board Pass buyer's per-paper check counts (READ ONLY). Present only while the policy is live and
+    // only for a v2 Premium buyer, so every other response (and every response before go-live) is byte-identical to before.
+    let boardPassChecks;
+    if (premium === true && testSeriesChecks && typeof testSeriesChecks.boardPassStatus === 'function') {
+      try {
+        const b = await testSeriesChecks.boardPassStatus(uid);
+        if (b) boardPassChecks = b;
+      } catch {
+        boardPassChecks = undefined;
       }
     }
     // BONUS-BOOK-1: the packIds of the open CBQ Packs whose subject's complete book is uploaded (packs/bonus/). Absent otherwise, so
@@ -238,6 +263,7 @@ function createPackRoutes(deps = {}) {
       ...(ownsTestSeries ? { ownsTestSeries: true } : {}),
       ...(testSeries ? { testSeries } : {}),
       ...(freeTest ? { freeTest } : {}),
+      ...(boardPassChecks ? { boardPassChecks } : {}),
       ...(bonusBooks.length > 0 ? { bonusBooks } : {}),
       ...(boardPassBooks.length > 0 ? { boardPassBooks } : {}),
       ...(cc27.length > 0 ? { cc27 } : {}),

@@ -72,6 +72,10 @@ const fmCustom = require('./fullMockCustom.cjs');
 // GRADE-INTERRUPT-1: a settle write (the interrupted list, a re-mark's clear) is tracked like the ledger's writes, so a graceful drain
 // waits for it (gracefulDrain's pendingWrites) instead of exiting with it still on the wire.
 const { trackWrite: track } = require('./usageLedger.cjs');
+// CHECKS-POLICY-1 (owner rulings 12 Dec 2026): per-paper allowances by product and buyer version (v1 = today's, v2 = new buyers:
+// 1 check per FULL paper, 2 per chapter test), extra checks (a paid Rs 29 re-check / an owner's free re-mark), the Board Pass
+// per-paper rule for v2 Board Pass buyers, and free re-marks of unread / not-received answers. Dormant until CHECKS_POLICY_CUTOFF_MS.
+const policy = require('./checksPolicy.cjs');
 
 /** Owner ruling 18 Nov 2026 (19:38 IST): each Test Series paper can be checked at most 2 times on the pack. */
 const CHECKS_PER_PAPER = 2;
@@ -87,6 +91,11 @@ const FREE_FIELD = 'testSeriesFreeRechecks';
 // A re-mark request whose questions are ALL in that list is the student finishing the check the restart cut short: it takes no
 // check (and no free-test check) and, when it grades, removes those questions from the list. Never written from a request body.
 const INTERRUPTED_FIELD = 'testSeriesInterrupted';
+// CHECKS-POLICY-1 (owner ruling 3, 12 Dec 2026): answers we could not read or did not receive. While the policy is live, a finished
+// check records the question ids it left unmarked (couldNotRead / not graded, from the stored job); a later re-mark of ONLY those
+// questions (with ids from the interrupted list) takes no check - at most UNREAD_REMARKS_PER_PAPER such re-marks per paper.
+//   testSeriesUnread: { <paper key>: { q: [question id...], atMs, n } }   n = unread re-marks used on the paper
+const UNREAD_FIELD = 'testSeriesUnread';
 const SETTLED_REFS = new WeakSet(); // TS-RECHECK-1: deferred refs already settled (replay guard)
 const FREE_RECHECKS_PER_PAPER = 1;
 /** At least this share of the check's written questions must be unreadable / not on the sheet. */
@@ -494,11 +503,41 @@ function interruptedOn(data, paperKey) {
 
 /** Is a re-mark of exactly these question IDS (the id verifySubmission binds to the paper's text) the student finishing an
  *  interrupted check: every one of them interrupted on this paper? PURE. */
-function isFreeRemark(data, paperKey, ids) {
+function isFreeRemark(data, paperKey, ids, unreadOk = false) {
   const asked = idsOf(ids);
   if (!asked) return false;
   const have = interruptedOn(data, paperKey);
-  return asked.every((n) => have.includes(n));
+  // CHECKS-POLICY-1: the unread / not-received list counts too while the policy is live and the paper's unread re-marks are left.
+  const unread = unreadOk ? unreadEntryOf(data, paperKey) : null;
+  const more = unread && unread.n < policy.UNREAD_REMARKS_PER_PAPER ? unread.q : [];
+  return asked.every((n) => have.includes(n) || more.includes(n));
+}
+
+/** CHECKS-POLICY-1: the paper's unread entry { q: [ids], n } (server-written; see UNREAD_FIELD). PURE. */
+function unreadEntryOf(data, paperKey) {
+  const e = mapOf(data, UNREAD_FIELD)[paperKey];
+  const q = idsOf(e && typeof e === 'object' ? e.q : null) || [];
+  const n = e && typeof e === 'object' && Number.isInteger(e.n) && e.n > 0 ? e.n : 0;
+  return { q, n };
+}
+
+/** CHECKS-POLICY-1: the UNREAD map with this paper's entry replaced (kept while it has ids or a spent count). PURE. */
+function unreadMapWith(data, paperKey, ids, n, nowMs) {
+  const map = { ...mapOf(data, UNREAD_FIELD) };
+  const q = idsOf([...new Set(ids || [])]) || [];
+  if (q.length > 0 || n > 0) map[paperKey] = { q, atMs: nowMs, n };
+  else delete map[paperKey];
+  return map;
+}
+
+/**
+ * CHECKS-POLICY-1: the checks a SERIES paper allows this student: the product's included checks for the version (CHECKS_PER_PAPER for a
+ * key the policy cannot classify - today's rule) plus any extra checks granted on it. PURE.
+ */
+function allowedOnSeries(data, paperKey, version) {
+  const cls = policy.paperClassOfSeriesKey(paperKey);
+  const included = policy.includedChecks('c10_test_series', version, cls);
+  return (included === null ? CHECKS_PER_PAPER : included) + policy.extraOn(data, paperKey);
 }
 
 /** Does this request ask for a background job (`Prefer: respond-async` or body `async: true`, the same test the grade route makes)? A free
@@ -534,6 +573,29 @@ function createTestSeriesChecks(deps = {}) {
   const { adminFirestore = null, telemetry = null, now = () => Date.now(), readBody = null, env = process.env } = deps;
   const newHoldId = typeof deps.newHoldId === 'function' ? deps.newHoldId : () => crypto.randomUUID().replace(/-/g, '');
   const manifest = deps.manifest || loadManifest(MANIFEST_FILES, deps.logger || console);
+  // CHECKS-POLICY-1: the buyer version (v1 = bought before the cutoff / policy off; v2 = a new buyer), from the server's own records.
+  const versions = deps.versionResolver || policy.createBuyerVersionResolver({ adminFirestore, env, now });
+  /** The caller's buyer version, read only while the policy is live (no read at all otherwise). Never throws; doubt -> v1. */
+  async function buyerVersion(uid) {
+    if (!policy.policyLive(env, now())) return policy.VERSION_V1;
+    try {
+      const r = await versions.versionFor(uid);
+      return r && r.version === policy.VERSION_V2 ? policy.VERSION_V2 : policy.VERSION_V1;
+    } catch {
+      return policy.VERSION_V1;
+    }
+  }
+  /**
+   * The free test's version: from the time its paper was pinned (now, for a paper not pinned yet). PURE apart from env.
+   * ★ RULED (#2109 review N4, 12 Dec 2026): a NON-BUYER's free test pinned AFTER the cutoff follows the new rules - 1 check on a
+   *   full paper, 2 on a chapter test. A pin made before the cutoff keeps today's 2 checks. Do not "fix" this to always 2.
+   */
+  const freeTestVersionOf = (data, nowMs) => {
+    const pin = data && data[FREE_TEST_FIELD];
+    const at = pin && typeof pin === 'object' && Number.isFinite(Number(pin.atMs)) ? Number(pin.atMs) : nowMs;
+    return policy.versionForTime(at, env, nowMs);
+  };
+  const unreadOn = () => policy.policyLive(env, now());
   // FM-CUSTOM-1: the custom-paper index, read lazily on the first custom request (a server that never sees one never reads it).
   let customIndex = deps.customIndex || null;
   const customIndexOf = () => {
@@ -585,23 +647,43 @@ function createTestSeriesChecks(deps = {}) {
       if (!pack || pack.sku !== TEST_SERIES_SKU) return null;
       const data = userSnap && userSnap.exists ? userSnap.data() || {} : {};
       const nowMs = now();
+      // CHECKS-POLICY-1: the buyer's version decides each paper's allowance (v1 = today's 2 per paper).
+      const version = await buyerVersion(id);
       const holds = liveHolds(data, nowMs);
       const used = {};
       const freeRecheck = {};
+      const extra = {};
       for (const p of manifest.papers) {
         const n = usedOn(data, p.key) + heldOn(holds, p.key);
-        if (n > 0) used[p.key] = Math.min(n, CHECKS_PER_PAPER);
+        if (n > 0) used[p.key] = Math.min(n, allowedOnSeries(data, p.key, version));
+        const x = policy.extraOn(data, p.key);
+        if (x > 0) extra[p.key] = x;
         // TS-RECHECK-1: the paper's latest check was NOT counted (its free re-check) and no check has been made since.
         if (freeRecheckSpent(data, p.key) && mapOf(data, FREE_FIELD)[p.key] === usedOn(data, p.key) && heldOn(holds, p.key) === 0) freeRecheck[p.key] = true;
       }
       return {
         owned: true, active: isLivePack(pack, nowMs), validUntilMs: TEST_SERIES_ENDS_MS, checksPerPaper: CHECKS_PER_PAPER, used,
         ...(Object.keys(freeRecheck).length > 0 ? { freeRecheck } : {}),
+        // CHECKS-POLICY-1: present only while the policy is live, so every response before go-live is byte-identical to before.
+        ...(policy.policyLive(env, nowMs) ? policyFields(version, null) : {}),
+        // Extra checks (a paid re-check / the owner's free re-mark) exist only once granted, so older answers are unchanged.
+        ...(Object.keys(extra).length > 0 ? { extra } : {}),
       };
     } catch {
       emit('test_series.read_failed');
       return null;
     }
+  }
+
+  /** CHECKS-POLICY-1: { policy, checksPerFullPaper, checksPerChapterPaper, extra? } for a status answer. PURE apart from env. */
+  function policyFields(version, extra) {
+    return {
+      policy: version,
+      checksPerFullPaper: policy.includedChecks('c10_test_series', version, 'full') || CHECKS_PER_PAPER,
+      checksPerChapterPaper: policy.includedChecks('c10_test_series', version, 'chapter') || CHECKS_PER_PAPER,
+      ...(extra && Object.keys(extra).length > 0 ? { extra } : {}),
+      ...(policy.recheckOnSale(env, now()) ? { recheckBaseInr: policy.RECHECK_BASE_INR } : {}),
+    };
   }
 
   /**
@@ -614,7 +696,7 @@ function createTestSeriesChecks(deps = {}) {
    * this paper -> held like an owner's (2 per paper); any other paper -> 'free_test_used'. Two parallel requests for two different
    * papers serialise on the parent document: exactly one pins, the other is refused.
    */
-  async function hold(uid, paper, ids = null) {
+  async function hold(uid, paper, ids = null, opts = {}) {
     const id = docId(uid);
     if (!id || !transacts()) return { kind: 'unavailable' };
     const nowMs = now();
@@ -633,21 +715,26 @@ function createTestSeriesChecks(deps = {}) {
         const data = userSnap && userSnap.exists ? userSnap.data() || {} : {};
         const pinned = owner ? null : freeTestPaperOf(data);
         if (!owner && pinned && pinned !== paper.key) return { kind: 'free_test_used', freePaperKey: pinned };
+        // CHECKS-POLICY-1: an owner's allowance follows their buyer version (read before this transaction); the free test's follows
+        // the time its paper was pinned (now, for the pin this request may write). v1 = CHECKS_PER_PAPER on every paper, as before.
+        const version = owner ? (opts && opts.version === policy.VERSION_V2 ? policy.VERSION_V2 : policy.VERSION_V1) : freeTestVersionOf(data, nowMs);
+        const allowed = allowedOnSeries(data, paper.key, version);
         const holds = liveHolds(data, nowMs);
         const taken = usedOn(data, paper.key) + heldOn(holds, paper.key);
         // GRADE-INTERRUPT-1: a re-mark of questions a restart interrupted (server-recorded, never from the body) takes NO check - not
         // even when the paper's checks are used up - and pins no free test. Its hold only carries the settle (it never counts).
-        if (isFreeRemark(data, paper.key, ids)) {
+        // CHECKS-POLICY-1 (ruling 3): so does a re-mark of answers the check could not read / did not receive (policy live, capped).
+        if (isFreeRemark(data, paper.key, ids, unreadOn())) {
           holds[holdId] = { paper: paper.key, atMs: nowMs, remark: true };
           tx.set(userRef, { [HOLDS_FIELD]: holds, updatedAt: new Date(nowMs) }, { merge: true });
-          return { kind: 'held', holdId, used: Math.min(taken, CHECKS_PER_PAPER), left: Math.max(0, CHECKS_PER_PAPER - taken), remark: idsOf(ids), ...(owner ? {} : { freeTest: true }) };
+          return { kind: 'held', holdId, used: Math.min(taken, allowed), left: Math.max(0, allowed - taken), allowed, version, remark: idsOf(ids), ...(owner ? {} : { freeTest: true }) };
         }
-        if (taken >= CHECKS_PER_PAPER) return { kind: 'exhausted', used: CHECKS_PER_PAPER, left: 0, ...(owner ? {} : { freeTest: true }) };
+        if (taken >= allowed) return { kind: 'exhausted', used: allowed, left: 0, allowed, version, ...(owner ? {} : { freeTest: true }) };
         holds[holdId] = { paper: paper.key, atMs: nowMs };
         const write = { [HOLDS_FIELD]: holds, updatedAt: new Date(nowMs) };
         if (!owner && !pinned) write[FREE_TEST_FIELD] = { paper: paper.key, atMs: nowMs };
         tx.set(userRef, write, { merge: true });
-        return { kind: 'held', holdId, used: taken + 1, left: CHECKS_PER_PAPER - taken - 1, ...(owner ? {} : { freeTest: true, pinned: !pinned }) };
+        return { kind: 'held', holdId, used: taken + 1, left: allowed - taken - 1, allowed, version, ...(owner ? {} : { freeTest: true, pinned: !pinned }) };
       });
     } catch {
       emit('test_series.hold_failed');
@@ -661,7 +748,7 @@ function createTestSeriesChecks(deps = {}) {
    * and (first time) the paper's slot `testSeriesCustomPapers[<key>] = now`; slots older than the window are pruned in the same write.
    * Never throws. -> { kind: 'held', holdId, used, left } | 'not_owner' | 'expired' | 'exhausted' | 'custom_week_cap' | 'unavailable'
    */
-  async function holdCustom(uid, paper, ids = null) {
+  async function holdCustom(uid, paper, ids = null, opts = {}) {
     const id = docId(uid);
     if (!id || !transacts()) return { kind: 'unavailable' };
     const nowMs = now();
@@ -676,26 +763,30 @@ function createTestSeriesChecks(deps = {}) {
         if (!pack || pack.sku !== TEST_SERIES_SKU) return { kind: 'not_owner' };
         if (!isLivePack(pack, nowMs)) return { kind: 'expired' };
         const data = userSnap && userSnap.exists ? userSnap.data() || {} : {};
+        // CHECKS-POLICY-1: a custom paper is a FULL paper - CUSTOM_CHECKS_PER_PAPER at v1 (as before), the v2 full allowance otherwise.
+        const version = opts && opts.version === policy.VERSION_V2 ? policy.VERSION_V2 : policy.VERSION_V1;
+        const allowed = (version === policy.VERSION_V2 ? (policy.includedChecks('c10_test_series', version, 'full') || fmCustom.CUSTOM_CHECKS_PER_PAPER) : fmCustom.CUSTOM_CHECKS_PER_PAPER)
+          + policy.extraOn(data, paper.key);
         const papers = fmCustom.liveCustomPapers(data, nowMs);
         const started = Object.prototype.hasOwnProperty.call(papers, paper.key);
         // GRADE-INTERRUPT-1: the same free re-mark as a series paper's (no check, no weekly slot - the paper was started already).
-        if (isFreeRemark(data, paper.key, ids)) {
+        if (isFreeRemark(data, paper.key, ids, unreadOn())) {
           const open = liveHolds(data, nowMs);
           open[holdId] = { paper: paper.key, atMs: nowMs, remark: true };
           tx.set(userRef, { [HOLDS_FIELD]: open, updatedAt: new Date(nowMs) }, { merge: true });
           const taken = usedOn(data, paper.key) + heldOn(open, paper.key);
-          return { kind: 'held', holdId, used: Math.min(taken, fmCustom.CUSTOM_CHECKS_PER_PAPER), left: Math.max(0, fmCustom.CUSTOM_CHECKS_PER_PAPER - taken), remark: idsOf(ids) };
+          return { kind: 'held', holdId, used: Math.min(taken, allowed), left: Math.max(0, allowed - taken), allowed, version, remark: idsOf(ids) };
         }
         if (!started && Object.keys(papers).length >= perWeek) {
           return { kind: 'custom_week_cap', perWeek, used: Object.keys(papers).length };
         }
         const holds = liveHolds(data, nowMs);
         const taken = usedOn(data, paper.key) + heldOn(holds, paper.key);
-        if (taken >= fmCustom.CUSTOM_CHECKS_PER_PAPER) return { kind: 'exhausted', used: fmCustom.CUSTOM_CHECKS_PER_PAPER, left: 0 };
+        if (taken >= allowed) return { kind: 'exhausted', used: allowed, left: 0, allowed, version };
         holds[holdId] = { paper: paper.key, atMs: nowMs };
         if (!started) papers[paper.key] = nowMs;
         tx.set(userRef, { [HOLDS_FIELD]: holds, [fmCustom.CUSTOM_FIELD]: papers, updatedAt: new Date(nowMs) }, { merge: true });
-        return { kind: 'held', holdId, used: taken + 1, left: fmCustom.CUSTOM_CHECKS_PER_PAPER - taken - 1 };
+        return { kind: 'held', holdId, used: taken + 1, left: allowed - taken - 1, allowed, version };
       });
     } catch {
       emit('test_series.custom.hold_failed');
@@ -718,19 +809,20 @@ function createTestSeriesChecks(deps = {}) {
       return { kind: 'refused', reason: 'series_paper_mismatch', detail: verdict.reason, paperKey: paper.key };
     }
     const bq = questionIdsOfBody(body);
-    const r = await holdCustom(uid, paper, wantsJob(req, body) ? bq.ids : null);
+    const version = await buyerVersion(uid);
+    const r = await holdCustom(uid, paper, wantsJob(req, body) ? bq.ids : null, { version });
     if (r.kind !== 'held') {
       emit(`test_series.custom.refused.${r.kind}`);
       return {
         kind: 'refused', reason: r.kind, paperKey: paper.key, custom: true,
-        ...(r.kind === 'exhausted' ? { used: r.used, left: 0 } : {}),
+        ...(r.kind === 'exhausted' ? { used: r.used, left: 0, allowed: r.allowed, version: r.version } : {}),
         ...(r.kind === 'custom_week_cap' ? { perWeek: r.perWeek } : {}),
       };
     }
     setTestSeriesDeferred(res, { uid: docId(uid), paper: paper.key, holdId: r.holdId, ...(r.remark ? { remark: r.remark } : {}), ...(bq.qids ? { qids: bq.qids } : {}) });
     settleOnEnd(res, uid, { key: paper.key }, r.holdId, env, r.remark || null);
     emit(r.remark ? 'test_series.remark_free_held' : 'test_series.custom.check_held');
-    return { kind: 'admitted', paperKey: paper.key, used: r.used, left: r.left, custom: true, ...(r.remark ? { remark: true } : {}) };
+    return { kind: 'admitted', paperKey: paper.key, used: r.used, left: r.left, allowed: r.allowed, version: r.version, custom: true, ...(r.remark ? { remark: true } : {}) };
   }
 
   /**
@@ -741,6 +833,8 @@ function createTestSeriesChecks(deps = {}) {
     const remark = extra && idsOf(extra.remark) ? idsOf(extra.remark) : null; // a free re-mark's question ids
     const syncRemark = !!remark && !!extra && extra.sync === true; // a free hold that was answered synchronously: an ordinary check
     const interrupted = extra && idsOf(extra.interrupted) ? idsOf(extra.interrupted) : null; // the ids an interruption / this re-mark left unmarked
+    // CHECKS-POLICY-1 (ruling 3): the ids a FINISHED check could not read / did not receive (policy live only; see UNREAD_FIELD).
+    const unreadNew = extra && idsOf(extra.unread) ? idsOf(extra.unread) : null;
     const id = docId(uid);
     if (!id || !transacts()) return false;
     try {
@@ -759,24 +853,46 @@ function createTestSeriesChecks(deps = {}) {
           const mine = interruptedOn(data, paperKey);
           write[INTERRUPTED_FIELD] = { ...mapOf(data, INTERRUPTED_FIELD), [paperKey]: { q: idsOf([...new Set([...mine, ...interrupted])]), atMs: nowMs } };
         }
+        if (unreadNew && keep && !remark) {
+          const u = unreadEntryOf(data, paperKey);
+          write[UNREAD_FIELD] = { ...mapOf(data, UNREAD_FIELD), [paperKey]: { q: idsOf([...new Set([...u.q, ...unreadNew])]), atMs: nowMs, n: u.n } };
+        }
         if (syncRemark && keep) {
           const map = { ...mapOf(data, INTERRUPTED_FIELD) };
           const rest = interruptedOn(data, paperKey).filter((n) => !remark.includes(n));
           if (rest.length > 0) map[paperKey] = { q: rest, atMs: nowMs };
           else delete map[paperKey];
           write[INTERRUPTED_FIELD] = map;
+          const u = unreadEntryOf(data, paperKey);
+          if (u.q.some((n) => remark.includes(n))) write[UNREAD_FIELD] = unreadMapWith(data, paperKey, u.q.filter((n) => !remark.includes(n)), u.n, nowMs);
         }
         if (remark && !syncRemark && keep) {
+          // CHECKS-POLICY-1: a re-mark that took any id from the UNREAD list (not the interrupted one) spends one of the paper's unread
+          // re-marks, and what it still left unmarked goes back to the unread list (capped), never to the uncapped interrupted list.
+          const interruptedNow = interruptedOn(data, paperKey);
+          const u = unreadEntryOf(data, paperKey);
+          const fromUnread = remark.some((n) => !interruptedNow.includes(n));
           // the questions this re-mark graded leave the list; any it was itself interrupted on stay (or join) it
-          const left = idsOf([...new Set([...interruptedOn(data, paperKey).filter((n) => !remark.includes(n)), ...(interrupted || [])])]) || [];
+          const left = idsOf([...new Set([...interruptedNow.filter((n) => !remark.includes(n)), ...(fromUnread ? [] : interrupted || [])])]) || [];
           const map = { ...mapOf(data, INTERRUPTED_FIELD) };
           if (left.length > 0) map[paperKey] = { q: left, atMs: nowMs };
           else delete map[paperKey];
           write[INTERRUPTED_FIELD] = map;
+          if (fromUnread || u.q.length > 0) {
+            const rest = u.q.filter((n) => !remark.includes(n));
+            write[UNREAD_FIELD] = unreadMapWith(data, paperKey, fromUnread ? [...rest, ...(interrupted || [])] : rest, u.n + (fromUnread ? 1 : 0), nowMs);
+          }
           tx.set(userRef, write, { merge: true });
           return 'remark_committed';
         }
         if (remark && !syncRemark) {
+          // CHECKS-POLICY-1: a re-mark from the UNREAD list spends one of the paper's unread re-marks even when it graded nothing
+          // (an unreadable page sent again still costs a model call), so the cap bounds the free retries.
+          const interruptedNow = interruptedOn(data, paperKey);
+          if (remark.some((n) => !interruptedNow.includes(n))) {
+            const u = unreadEntryOf(data, paperKey);
+            write[UNREAD_FIELD] = unreadMapWith(data, paperKey, u.q, u.n + 1, nowMs);
+          }
           tx.set(userRef, write, { merge: true });
           return had ? 'released' : 'release_noop';
         }
@@ -883,12 +999,14 @@ function createTestSeriesChecks(deps = {}) {
       return { kind: 'refused', reason: 'series_paper_mismatch', detail: verdict.reason, paperKey: paper.key };
     }
     const bq = questionIdsOfBody(body);
-    const r = await hold(uid, paper, wantsJob(req, body) ? bq.ids : null);
+    // CHECKS-POLICY-1: the owner's buyer version (no read while the policy is dormant). A non-owner's free test ignores it.
+    const version = await buyerVersion(uid);
+    const r = await hold(uid, paper, wantsJob(req, body) ? bq.ids : null, { version });
     if (r.kind !== 'held') {
       emit(`test_series.refused.${r.kind}`);
       return {
         kind: 'refused', reason: r.kind, paperKey: paper.key,
-        ...(r.kind === 'exhausted' ? { used: r.used, left: 0 } : {}),
+        ...(r.kind === 'exhausted' ? { used: r.used, left: 0, allowed: r.allowed, version: r.version } : {}),
         ...(r.freeTest ? { freeTest: true } : {}),
         ...(r.kind === 'free_test_used' ? { freeTest: true, freePaperKey: r.freePaperKey } : {}),
       };
@@ -899,7 +1017,165 @@ function createTestSeriesChecks(deps = {}) {
     settleOnEnd(res, uid, paper, r.holdId, env, r.remark || null);
     emit(r.remark ? 'test_series.remark_free_held' : 'test_series.check_held');
     if (r.freeTest && !r.remark) emit(r.pinned ? 'test_series.free_test.pinned' : 'test_series.free_test.held');
-    return { kind: 'admitted', paperKey: paper.key, used: r.used, left: r.left, ...(r.freeTest ? { freeTest: true } : {}), ...(r.remark ? { remark: true } : {}) };
+    return { kind: 'admitted', paperKey: paper.key, used: r.used, left: r.left, allowed: r.allowed, version: r.version, ...(r.freeTest ? { freeTest: true } : {}), ...(r.remark ? { remark: true } : {}) };
+  }
+
+  /* ── CHECKS-POLICY-1 · the Board Pass per-paper rule for NEW (v2) Board Pass buyers ─────────────────────────────── */
+
+  /**
+   * The paper a Board Pass grade-worksheet body names, for the per-paper rule: { key, cls, seriesKey } or null (not limited: a
+   * worksheet, an Answer Checker paper, a focus set, a Class 12 id, an unusable id). PURE apart from the manifest.
+   */
+  function boardPassPaperOf(body) {
+    if (!body || typeof body !== 'object' || typeof body.worksheetId !== 'string') return null;
+    const series = manifest.count > 0 ? seriesPaperOf(body, manifest, paperOpts(env)) : null;
+    const cls = series ? policy.paperClassOfSeriesKey(series.key) : policy.paperClassOfWorksheetId(body.worksheetId);
+    const included = policy.includedChecks('c10_board_pass', policy.VERSION_V2, cls);
+    if (included === null) return null;
+    const key = policy.boardPassKeyOf(body.worksheetId, series ? series.key : null);
+    return key ? { key, cls, included, seriesKey: series ? series.key : null } : null;
+  }
+
+  /**
+   * ONE transaction for a v2 Board Pass holder's paper: committed checks + live holds against the included checks + extra checks;
+   * a hold when one is left. A free re-mark (interrupted / unread answers) takes no check. Never throws.
+   * -> { kind: 'held', holdId, used, left, allowed, remark? } | { kind: 'exhausted', ... } | { kind: 'unavailable' }
+   */
+  async function holdBoardPass(uid, paper, ids = null) {
+    const id = docId(uid);
+    if (!id || !transacts()) return { kind: 'unavailable' };
+    const nowMs = now();
+    const holdId = newHoldId();
+    try {
+      return await adminFirestore.runTransaction(async (tx) => {
+        const userRef = userRefOf(id);
+        const snap = await tx.get(userRef);
+        const data = snap && snap.exists ? snap.data() || {} : {};
+        const allowed = paper.included + policy.extraOn(data, paper.key);
+        const holds = liveHolds(data, nowMs);
+        const taken = usedOn(data, paper.key) + heldOn(holds, paper.key);
+        if (isFreeRemark(data, paper.key, ids, unreadOn())) {
+          holds[holdId] = { paper: paper.key, atMs: nowMs, remark: true };
+          tx.set(userRef, { [HOLDS_FIELD]: holds, updatedAt: new Date(nowMs) }, { merge: true });
+          return { kind: 'held', holdId, used: Math.min(taken, allowed), left: Math.max(0, allowed - taken), allowed, remark: idsOf(ids) };
+        }
+        if (taken >= allowed) return { kind: 'exhausted', used: allowed, left: 0, allowed };
+        holds[holdId] = { paper: paper.key, atMs: nowMs };
+        tx.set(userRef, { [HOLDS_FIELD]: holds, updatedAt: new Date(nowMs) }, { merge: true });
+        return { kind: 'held', holdId, used: taken + 1, left: allowed - taken - 1, allowed };
+      });
+    } catch {
+      emit('checks_policy.board_pass.hold_failed');
+      return { kind: 'unavailable' };
+    }
+  }
+
+  /**
+   * The Board Pass rule on /api/grade-worksheet, for an ENTITLED Premium caller (entitlement.cjs asks only for those). Never throws.
+   *   { kind: 'not_limited' }                        policy off, not a v2 buyer, not a full paper / chapter test, any doubt: as today
+   *   { kind: 'admitted', paperKey, used, left, allowed }   held; settles like a series check (res.end or the job's end)
+   *   { kind: 'refused', reason: 'exhausted', paperKey, allowed, cls }
+   * A store that cannot be reached is 'not_limited' (fail toward the paying student - the fair-use ceiling still applies).
+   */
+  async function decideBoardPass(req, res, uid) {
+    try {
+      if (!policy.policyLive(env, now()) || testSeriesChecksDisabled(env)) return { kind: 'not_limited' };
+      const body = await bodyOf(req);
+      const paper = boardPassPaperOf(body);
+      if (!paper) return { kind: 'not_limited' };
+      if ((await buyerVersion(uid)) !== policy.VERSION_V2) return { kind: 'not_limited' };
+      const bq = questionIdsOfBody(body);
+      const r = await holdBoardPass(uid, paper, wantsJob(req, body) ? bq.ids : null);
+      if (r.kind === 'exhausted') {
+        emit('checks_policy.board_pass.exhausted');
+        return { kind: 'refused', reason: 'exhausted', paperKey: paper.key, allowed: r.allowed, cls: paper.cls };
+      }
+      if (r.kind !== 'held') {
+        emit('checks_policy.board_pass.unavailable');
+        return { kind: 'not_limited' };
+      }
+      setTestSeriesDeferred(res, { uid: docId(uid), paper: paper.key, holdId: r.holdId, ...(r.remark ? { remark: r.remark } : {}), ...(bq.qids ? { qids: bq.qids } : {}) });
+      settleOnEnd(res, uid, { key: paper.key }, r.holdId, env, r.remark || null);
+      emit(r.remark ? 'checks_policy.board_pass.remark_free_held' : 'checks_policy.board_pass.check_held');
+      return { kind: 'admitted', paperKey: paper.key, used: r.used, left: r.left, allowed: r.allowed, ...(r.remark ? { remark: true } : {}) };
+    } catch {
+      return { kind: 'not_limited' };
+    }
+  }
+
+  /**
+   * GET /api/packs/mine for a Premium caller: { policy: 'v2', checksPerFullPaper, checksPerChapterPaper, used: { <BP key>: n },
+   * extra?, recheckBaseInr? } for a v2 Board Pass buyer while the policy is live; null otherwise (a v1 Board Pass holder sees
+   * exactly today's page: no per-paper limit). READ ONLY.
+   */
+  async function boardPassStatus(uid) {
+    const id = docId(uid);
+    if (!id || !usable() || !policy.policyLive(env, now())) return null;
+    try {
+      if ((await buyerVersion(id)) !== policy.VERSION_V2) return null;
+      const snap = await userRefOf(id).get();
+      const data = snap && snap.exists ? snap.data() || {} : {};
+      const holds = liveHolds(data, now());
+      const used = {};
+      const extra = {};
+      const keys = new Set([...Object.keys(mapOf(data, CHECKS_FIELD)), ...Object.values(holds).map((h) => h.paper), ...Object.keys(mapOf(data, policy.EXTRA_FIELD))]);
+      for (const k of keys) {
+        if (!k.startsWith(policy.BOARD_PASS_KEY_PREFIX)) continue;
+        const n = usedOn(data, k) + heldOn(holds, k);
+        if (n > 0) used[k] = n;
+        const x = policy.extraOn(data, k);
+        if (x > 0) extra[k] = x;
+      }
+      return {
+        policy: policy.VERSION_V2,
+        checksPerFullPaper: policy.includedChecks('c10_board_pass', policy.VERSION_V2, 'full'),
+        checksPerChapterPaper: policy.includedChecks('c10_board_pass', policy.VERSION_V2, 'chapter'),
+        used,
+        ...(Object.keys(extra).length > 0 ? { extra } : {}),
+        ...(policy.recheckOnSale(env, now()) ? { recheckBaseInr: policy.RECHECK_BASE_INR } : {}),
+      };
+    } catch {
+      emit('checks_policy.board_pass.read_failed');
+      return null;
+    }
+  }
+
+  /**
+   * CHECKS-POLICY-1 - which per-paper key a re-check / a marking report for `worksheetId` is counted under for this student, and
+   * whether that paper is a FULL paper whose included checks are used. READ ONLY. Never throws.
+   *   -> { key, cls, product: 'test_series'|'board_pass', allowed, used, included } | null (not a paper the rules count)
+   * `premium` (the caller's verified tier is Premium) picks the Board Pass key; otherwise the Test Series key (owner or free test).
+   */
+  async function paperCheckState(uid, worksheetId, premium) {
+    const id = docId(uid);
+    if (!id || !usable()) return null;
+    try {
+      const snap = await userRefOf(id).get();
+      const data = snap && snap.exists ? snap.data() || {} : {};
+      const nowMs = now();
+      const holds = liveHolds(data, nowMs);
+      if (premium) {
+        const paper = boardPassPaperOf({ worksheetId });
+        if (!paper) return null;
+        const version = await buyerVersion(id);
+        if (version !== policy.VERSION_V2) return null; // a v1 Board Pass has no per-paper limit: nothing to re-check or grant
+        return { key: paper.key, cls: paper.cls, product: 'board_pass', owned: true, included: paper.included, allowed: paper.included + policy.extraOn(data, paper.key), used: usedOn(data, paper.key) + heldOn(holds, paper.key), version };
+      }
+      const custom = customPaperFor({ worksheetId });
+      const series = custom ? null : seriesPaperOf({ worksheetId }, manifest, paperOpts(env));
+      const key = custom ? custom.key : series ? series.key : null;
+      if (!key) return null;
+      const packSnap = await packRefOf(id).get();
+      const pack = packSnap && packSnap.exists ? packSnap.data() || {} : null;
+      const owner = !!pack && pack.sku === TEST_SERIES_SKU;
+      if (!owner && freeTestPaperOf(data) !== key) return null;
+      const version = owner ? await buyerVersion(id) : freeTestVersionOf(data, nowMs);
+      const included = allowedOnSeries({}, key, version);
+      // `owned`: false for a non-owner's free test (a report is allowed on it; a paid re-check is not - it is not a paper they own).
+      return { key, cls: policy.paperClassOfSeriesKey(key), product: 'test_series', owned: owner, included, allowed: included + policy.extraOn(data, key), used: usedOn(data, key) + heldOn(holds, key), version };
+    } catch {
+      return null;
+    }
   }
 
   /* ── TS-FREE-CHECK-1 · the non-owner's ONE free test ─────────────────────────────────────────────────────── */
@@ -972,11 +1248,21 @@ function createTestSeriesChecks(deps = {}) {
     const st = await freeTestStateOf(uid);
     if (!st || st.owner) return null;
     const key = st.pinned;
-    if (!key) return { paperKey: null, checksPerPaper: CHECKS_PER_PAPER, used: 0 };
-    const holds = liveHolds(st.data, now());
-    const used = Math.min(usedOn(st.data, key) + heldOn(holds, key), CHECKS_PER_PAPER);
+    const nowMs = now();
+    // CHECKS-POLICY-1: the free test's version is the pin's (none yet: now). Policy fields only while the policy is live.
+    const version = freeTestVersionOf(st.data, nowMs);
+    const live = policy.policyLive(env, nowMs);
+    const extraFields = {
+      ...(live ? policyFields(version, null) : {}),
+      ...(key && policy.extraOn(st.data, key) > 0 ? { extra: { [key]: policy.extraOn(st.data, key) } } : {}),
+    };
+    if (!key) return { paperKey: null, checksPerPaper: CHECKS_PER_PAPER, used: 0, ...extraFields };
+    const holds = liveHolds(st.data, nowMs);
+    const allowed = allowedOnSeries(st.data, key, version);
+    const used = Math.min(usedOn(st.data, key) + heldOn(holds, key), allowed);
     const recheck = freeRecheckSpent(st.data, key) && mapOf(st.data, FREE_FIELD)[key] === usedOn(st.data, key) && heldOn(holds, key) === 0;
-    return { paperKey: key, checksPerPaper: CHECKS_PER_PAPER, used, ...(recheck ? { freeRecheck: true } : {}) };
+    // `checksPerPaper` is THIS paper's INCLUDED allowance (v1: CHECKS_PER_PAPER, exactly as before); `extra` is added on top.
+    return { paperKey: key, checksPerPaper: allowed - policy.extraOn(st.data, key), used, ...(recheck ? { freeRecheck: true } : {}), ...extraFields };
   }
 
   /**
@@ -1073,7 +1359,13 @@ function createTestSeriesChecks(deps = {}) {
       const qids = qidsMapOf(ref.qids) || {};
       const leftIds = idsOf([...new Set((Array.isArray(detail && detail.questions) ? detail.questions : []).map((n) => qids[String(n)]).filter(Boolean))]);
       const left = remark ? (leftIds || []) : (interrupted && keep ? leftIds : null);
-      track(Promise.resolve(settleHold(ref.uid, ref.paper, ref.holdId, keep, free, remark || left ? { ...(remark ? { remark } : {}), ...(left && left.length ? { interrupted: left } : {}) } : null)).catch(() => {}));
+      // CHECKS-POLICY-1 (owner ruling 3): a FINISHED check (not interrupted, not a re-mark) that left answers unread / not received
+      // records them, so re-uploading those pages re-marks them without a check. Policy live only (today: exactly as before).
+      const unread = !remark && !interrupted && keep && unreadOn() && leftIds && leftIds.length ? leftIds : null;
+      const extraArg = remark || left || unread
+        ? { ...(remark ? { remark } : {}), ...(left && left.length ? { interrupted: left } : {}), ...(unread ? { unread } : {}) }
+        : null;
+      track(Promise.resolve(settleHold(ref.uid, ref.paper, ref.holdId, keep, free, extraArg)).catch(() => {}));
     } catch {
       emit('test_series.settle_failed');
     }
@@ -1085,6 +1377,8 @@ function createTestSeriesChecks(deps = {}) {
     holdCustom, ownerCustomPaper,
     // TS-FREE-CHECK-1
     freeTestOn, freeTestGrade, freeTestPaper, freeTestStatus,
+    // CHECKS-POLICY-1
+    decideBoardPass, holdBoardPass, boardPassStatus, boardPassPaperOf, paperCheckState, buyerVersion,
   };
 }
 
@@ -1121,6 +1415,8 @@ module.exports = {
   CHECKS_FIELD,
   HOLDS_FIELD,
   FREE_FIELD,
+  UNREAD_FIELD,
+  INTERRUPTED_FIELD,
   FREE_RECHECKS_PER_PAPER,
   UNREADABLE_SHARE,
   HOLD_TTL_MS,

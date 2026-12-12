@@ -40,6 +40,9 @@ import type { TestSeriesFreeTest, TestSeriesStatus } from "../../services/packs"
 import { TEST_SERIES_BUY_PATH, seriesPaperKeyOfWorksheetId, seriesTotals } from "../../lib/testSeries/testSeries";
 import { checkNotCountedLine, type NotCountedReason, packBuyLabel, packPriceLabel, testSeriesChecksLeftLine, testSeriesPriceLine, testSeriesRecheckNote } from "../../services/packs";
 import { useTestSeriesOwnership } from "./testSeriesOwnership";
+// CHECKS-POLICY-1: per-paper allowances from the server's status, the Rs 29 re-check and the cutoff-aware Board Pass line.
+import { checksOnPaper, checksPolicyLive, recheckOffered, RECHECK_PRICE_LABEL } from "../../lib/checksPolicy/checksPolicy";
+import RecheckButton from "../paperChecks/RecheckButton";
 import "./writtenCheckGate.css";
 
 export const BOARD_PASS_PATH = "/board-pass";
@@ -205,7 +208,18 @@ function paperCodeOfKey(key: string | null): string | null {
 
 /** The plain sentence for a series paper whose checks are all used (live-test finding: say it before any upgrade offer). */
 export function checksUsedLine(code: string | null, per: number): string {
+  // CHECKS-POLICY-1: a new buyer's full paper has ONE check ("the check"); other papers keep their own allowance.
+  if (per === 1) return `You've used the check on this paper${code ? ` (${code})` : ""}. Your other papers have their own checks.`;
   return `You've used ${per === 2 ? "both checks" : `all ${per} checks`} on this paper${code ? ` (${code})` : ""}. Your other papers have their own ${per} checks each.`;
+}
+
+/** CHECKS-POLICY-1: the sentence after "checks used" - the Rs 29 re-check on a full paper when the SERVER offers it; else today's Board Pass line. */
+export const RECHECK_AFTER_USED_LINE = `To have it checked again after fixing your answers, it's ${RECHECK_PRICE_LABEL}.`;
+export const BOARD_PASS_NO_LIMIT_LINE = "The Board Pass checks every answer, with no per-paper limit.";
+/** From the cutoff the Board Pass too has a per-paper allowance for new buyers, so the "no per-paper limit" promise is not made. */
+export const BOARD_PASS_EVERY_PAPER_LINE = "The Board Pass checks written answers on every paper.";
+export function boardPassUpsellLine(live: boolean = checksPolicyLive()): string {
+  return live ? BOARD_PASS_EVERY_PAPER_LINE : BOARD_PASS_NO_LIMIT_LINE;
 }
 
 /** TS-FREE-CHECK-1: the free test's checks are all used. */
@@ -217,16 +231,33 @@ export function freeTestChecksUsedLine(code: string | null, per: number): string
  * Beside the upload when a series paper has 0 checks left: say so (no point uploading) and offer the Board Pass (only).
  * TS-FREE-CHECK-1: on the free test (`freeTest`), both offers - the student has bought neither.
  */
-export function NoChecksLeftCard({ code, per = 2, freeTest = false }: { code?: string | null; per?: number; freeTest?: boolean } = {}) {
+export function NoChecksLeftCard({
+  code,
+  per = 2,
+  freeTest = false,
+  recheckWorksheetId = null,
+  onRecheckPaid,
+}: { code?: string | null; per?: number; freeTest?: boolean; recheckWorksheetId?: string | null; onRecheckPaid?: () => void } = {}) {
   return (
     <div className="lt-wcg" role="status" data-testid="series-no-checks-left">
       <p className="lt-wcg__checks" data-testid="series-zero-checks-line">
-        0 of {per} checks left on this paper
+        0 of {per} {per === 1 ? "check" : "checks"} left on this paper
       </p>
       <p className="lt-wcg__line">
-        {freeTest ? freeTestChecksUsedLine(code ?? null, per) : `${checksUsedLine(code ?? null, per)} The Board Pass checks every answer, with no per-paper limit.`}
+        {freeTest
+          ? freeTestChecksUsedLine(code ?? null, per)
+          : recheckWorksheetId
+            ? `${checksUsedLine(code ?? null, per)} ${RECHECK_AFTER_USED_LINE}`
+            : `${checksUsedLine(code ?? null, per)} ${boardPassUpsellLine()}`}
       </p>
-      {freeTest ? <SeriesOfferButtons testIdPrefix="no-checks" /> : <SeriesOfferButtons testIdPrefix="no-checks" only="board-pass" />}
+      {/* CHECKS-POLICY-1: a full paper whose check is used offers the Rs 29 re-check (server-priced) instead of the Board Pass. */}
+      {freeTest ? (
+        <SeriesOfferButtons testIdPrefix="no-checks" />
+      ) : recheckWorksheetId ? (
+        <RecheckButton worksheetId={recheckWorksheetId} onPaid={onRecheckPaid} />
+      ) : (
+        <SeriesOfferButtons testIdPrefix="no-checks" only="board-pass" />
+      )}
     </div>
   );
 }
@@ -240,7 +271,7 @@ export function SeriesOwnerNotice({ onClose, worksheetId, status }: { onClose: (
   return (
     <div className="lt-wcg" role="alert" data-testid="series-owner-notice">
       <p className="lt-wcg__line">
-        {key ? `${checksUsedLine(paperCodeOfKey(key), status?.checksPerPaper ?? 2)} The Board Pass checks every answer, with no per-paper limit.` : SERIES_ONLY_NOTE}
+        {key ? `${checksUsedLine(paperCodeOfKey(key), status ? checksOnPaper(status, key).allowed : 2)} ${boardPassUpsellLine()}` : SERIES_ONLY_NOTE}
       </p>
       <SeriesOfferButtons testIdPrefix="series-owner" only="board-pass" />
       <button type="button" className="lt-wcg-tutor__close" onClick={onClose}>
@@ -270,11 +301,15 @@ export function ResultAccessSlot({
 }) {
   if (uploadAllowed) {
     const key = seriesPaperKeyOfWorksheetId(worksheetId);
-    const left = access.ownsSeries && key && access.status ? access.status.checksPerPaper - (access.status.used[key] ?? 0) : null;
-    if (left !== null && left <= 0) return <NoChecksLeftCard code={paperCodeOfKey(key)} per={access.status?.checksPerPaper ?? 2} />;
+    // CHECKS-POLICY-1: THIS paper's allowance from the server (a v2 owner's full paper: 1, + any extra check).
+    const onPaper = access.ownsSeries && key && access.status ? checksOnPaper(access.status, key) : null;
+    if (onPaper && onPaper.left <= 0) {
+      const recheck = key && worksheetId && recheckOffered(access.status, key) ? worksheetId : null;
+      return <NoChecksLeftCard code={paperCodeOfKey(key)} per={onPaper.allowed} recheckWorksheetId={recheck} onRecheckPaid={access.retry} />;
+    }
     // TS-FREE-CHECK-1: the free test's paper with both checks used (the SERVER's count).
     const free = !access.ownsSeries && !access.canCheck && key && access.freeTest && access.freeTest.paperKey === key ? access.freeTest : null;
-    if (free && free.checksPerPaper - free.used <= 0) return <NoChecksLeftCard code={paperCodeOfKey(key)} per={free.checksPerPaper} freeTest />;
+    if (free && free.checksPerPaper + (free.extra?.[free.paperKey ?? ""] ?? 0) - free.used <= 0) return <NoChecksLeftCard code={paperCodeOfKey(key)} per={free.checksPerPaper} freeTest />;
     return <>{upload}</>;
   }
   if (access.checking) return <AccessChecking />;
@@ -331,7 +366,7 @@ export function SeriesChecksLeftLine({
           </p>
         )}
         <p className="lt-wcg__checks" role="status" data-testid="series-checks-left">
-          {FREE_TEST_CHECKS_LABEL} · Checks left on this paper: {Math.max(0, f.checksPerPaper - used)} of {f.checksPerPaper}
+          {FREE_TEST_CHECKS_LABEL} · Checks left on this paper: {Math.max(0, f.checksPerPaper + (f.extra?.[paperKey] ?? 0) - used)} of {f.checksPerPaper + (f.extra?.[paperKey] ?? 0)}
         </p>
       </>
     );

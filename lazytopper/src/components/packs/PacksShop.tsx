@@ -49,6 +49,7 @@ import {
   type PackSubject,
 } from "../../services/packs";
 import { BUNDLE_NAME, TEST_SERIES_NAME, TEST_SERIES_VALID_TILL, packChapterLabel } from "../../lib/packs/packLabels";
+import { NEW_BUYER_CHECKS_SHORT, RECHECK_PRICE_LABEL } from "../../lib/checksPolicy/checksPolicy";
 import { TEST_SERIES_PATH, seriesContentsLine, seriesProgress, seriesTotals, type SeriesProgress } from "../../lib/testSeries/testSeries";
 import { readPacksQuery } from "../../lib/packs/packEntry";
 import { isPacksWarmupPath, schedulePacksWarmup } from "../../lib/packs/packsMobilePreload";
@@ -1590,7 +1591,10 @@ function OwnedTestSeriesRow({ pack, mine, when, tidy }: { pack: OwnedPack; mine:
   const body = (
     <>
       <p className="lt-packs__muted" data-testid="packs-owned-test-series-line">
-        {`${seriesContentsLine()}. Your written answers are checked step by step, ${per === 2 ? "twice" : `${per} times`} per paper.`}
+        {/* CHECKS-POLICY-1: the owner's OWN allowance, from the server (a v2 buyer: once per full paper, twice per chapter test). */}
+        {mine.testSeries?.policy === "v2"
+          ? `${seriesContentsLine()}. Your written answers are checked step by step: ${NEW_BUYER_CHECKS_SHORT}; a full paper can be re-checked for ${RECHECK_PRICE_LABEL}.`
+          : `${seriesContentsLine()}. Your written answers are checked step by step, ${per === 2 ? "twice" : `${per} times`} per paper.`}
       </p>
       {progressLine && <p className="lt-packs__muted" data-testid="packs-owned-test-series-progress">{progressLine}</p>}
       <p className="lt-packs__muted" data-testid="packs-owned-test-series-valid">{`Valid till ${TEST_SERIES_VALID_TILL}`}</p>
