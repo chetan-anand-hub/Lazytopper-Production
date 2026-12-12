@@ -102,3 +102,88 @@ test('Q35 variant: other technique wordings are conceptual (chain rule, wrong an
     assert.equal(out.marksAwarded, 2, ann);
   }
 });
+
+/* ── Q24: a step at 0 / × whose own comment says the explanation is correct ─────────────────────────────────────────────────────────── */
+const F = require('./c12Format.cjs');
+
+test('replay long-sheet Q24: all three recorded runs land on the expected 2 (were 1 / 1 / 2)', () => {
+  assert.deepEqual(FX.runs['24'].map((r) => r.recordedAwarded), [1, 1, 2]);
+  for (const r of FX.runs['24']) {
+    const out = run(Q24, r.raw, 12);
+    assert.equal(out.marksAwarded, 2, r.run);
+    assert.ok(out.annotatedSteps.every((s) => s.statusContradiction !== 'downgraded'), r.run + ': "explained the sign error" is not a verdict on the step');
+    assert.ok(out.annotatedSteps.every((s) => /^✓/.test(s.teacherAnnotation)));
+  }
+});
+
+const xVariant = (r, patch = {}) => {
+  const raw = clone(r.raw);
+  const s = raw.annotatedSteps[1];
+  Object.assign(s, { status: 'incorrect', marksAwarded: 0, marksDeducted: 1, teacherAnnotation: s.teacherAnnotation.replace(/^✓\s*/, '× ') }, patch);
+  return raw;
+};
+
+test('Q24: the model\'s own × beside a full positive comment is restored (statusContradiction "restored"); Class 10 unchanged', () => {
+  for (const r of FX.runs['24']) {
+    const out = run(Q24, xVariant(r), 12);
+    assert.equal(out.marksAwarded, 2, r.run);
+    const s = out.annotatedSteps[1];
+    assert.equal(s.statusContradiction, 'restored');
+    assert.equal(s.status, 'correct');
+    assert.match(s.teacherAnnotation, /^✓ /);
+    assert.equal(s.marksDeducted, 0);
+    for (const ec of [undefined, 10]) {
+      const o10 = run(Q24, xVariant(r), ec);
+      assert.equal(o10.marksAwarded, 1, 'Class 10 path keeps the model\'s ×');
+      assert.ok(!('statusContradiction' in o10.annotatedSteps[1]));
+    }
+  }
+});
+
+test('Q24: false restores — a qualified or mixed comment, a mistake type, a correction, a wrong key never give marks back', () => {
+  const r = FX.runs['24'][0];
+  const cases = [
+    [{ teacherAnnotation: '× correct idea but wrong value' }, null],
+    [{ teacherAnnotation: '× Correct idea, but the sign is not fixed in the final answer' }, 'positive-comment'],
+    [{ teacherAnnotation: '× Correct; missing the final answer' }, 'positive-comment'],
+    [{ teacherAnnotation: '× Partially correct explanation' }, 'positive-comment'],
+    [{ teacherAnnotation: '× Correct method' }, 'positive-comment'],
+    [{ teacherAnnotation: '× Correctly identified the step but did not explain' }, 'positive-comment'],
+    [{ teacherAnnotation: '× Not correct' }, null],
+    [{ teacherAnnotation: '× Explained the error but made a sign error' }, null],
+    [{ teacherAnnotation: '× Correct?' }, 'positive-comment'],
+    [{ teacherAnnotation: '× Correct explanation', mistakeType: 'conceptual' }, 'positive-comment'],
+    [{ teacherAnnotation: '× Correct explanation', correctedWorking: '∫ cosec θ cot θ dθ = −cosec θ + C' }, 'positive-comment'],
+  ];
+  for (const [patch, flag] of cases) {
+    const out = run(Q24, xVariant(r, patch), 12);
+    const s = out.annotatedSteps[1];
+    assert.equal(s.marksAwarded, 0, patch.teacherAnnotation);
+    assert.equal(out.marksAwarded, 1, patch.teacherAnnotation);
+    assert.equal(s.statusContradiction, flag === null ? undefined : flag, patch.teacherAnnotation);
+  }
+});
+
+test('Q24: the answer step is not restored when the key comparison finds it wrong, or the model said the final answer is wrong', () => {
+  const q = { qNumber: 9, marks: 2, subject: 'Maths', questionText: 'Find x if 2x + 3 = 11.', finalAnswer: 'x = 4', solutionSteps: ['[1 mark] 2x = 8', '[1 mark] x = 4'] };
+  const raw = (work, extra = {}) => ({ qNumber: 9, addressesQuestion: true, ...extra, annotatedSteps: [
+    { description: 'Transpose', studentWork: '2x = 8', status: 'correct', marksAwarded: 1, marksDeducted: 0, marksAvailable: 1, teacherAnnotation: '✓ Correct', mistakeType: null, correctedWorking: null, part: null },
+    { description: 'Solve', studentWork: work, status: 'incorrect', marksAwarded: 0, marksDeducted: 1, marksAvailable: 1, teacherAnnotation: '× Correct', mistakeType: null, correctedWorking: null, part: null },
+  ] });
+  const mism = run(q, raw('x = 5'), 12);
+  assert.equal(mism.annotatedSteps[1].marksAwarded, 0);
+  assert.equal(mism.annotatedSteps[1].statusContradiction, 'positive-comment');
+  const said = run(q, raw('so the value of x is as found', { finalAnswerCorrect: false }), 12);
+  assert.equal(said.annotatedSteps[1].marksAwarded, 0, 'finalAnswerCorrect: false with no key match');
+  const ok = run(q, raw('x = 4'), 12);
+  assert.equal(ok.annotatedSteps[1].marksAwarded, 1, 'key match: restored');
+  assert.equal(ok.marksAwarded, 2);
+});
+
+test('c12Format: the student-finds-the-error phrases are not a verdict, a real verdict beside them still is', () => {
+  const st = (a) => ({ status: 'correct', marksAwarded: 1, teacherAnnotation: a });
+  for (const a of ['✓ Clearly explained the sign error and gave the correct answer', '✓ Complete and clear explanation of the sign error', '✓ Identified the sign error correctly', '✓ Pointed out the mistake in Step 4'])
+    assert.equal(F.statusContradiction(st(a)), null, a);
+  for (const a of ['✓ Explained, but made an error', '✓ Explained the method with an error', '✓ Explained the error and made another error', '✓ Incorrect explanation of the sign'])
+    assert.equal(F.statusContradiction(st(a)).verdict, true, a);
+});
