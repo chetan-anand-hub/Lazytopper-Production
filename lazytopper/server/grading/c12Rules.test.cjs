@@ -150,3 +150,14 @@ test('latency budget: the Class 12 block is at most C12_RULES_MAX_CHARS (6,800 =
     assert.ok(added <= R.C12_RULES_MAX_CHARS + 8, subject + ': a Class 12 rulebook adds ' + added + ' chars');
   }
 });
+
+/* ── owner ruling 12 Dec 2026 (long-sheet eval TS12S-FM-01 Q35): a wrong integration / differentiation technique, formula or rule is a
+   wrong set-up ("conceptual", never "calculation"), and a later part built on a wrong earlier result loses those marks. ───────────── */
+test('Class 12 block: a wrong integration/differentiation technique, formula or rule is conceptual; no ECF across parts except a slip', () => {
+  assert.match(BLOCK, /A WRONG TECHNIQUE is a wrong set-up, typed "conceptual", NEVER "calculation"/);
+  assert.match(BLOCK, /wrong integration or differentiation/);
+  assert.match(BLOCK, /a wrong formula, a wrong rule/);
+  assert.match(BLOCK, /A LATER PART that uses a wrong result of an earlier part loses those marks too/);
+  assert.match(BLOCK, /unless the earlier error was a value copied wrongly \(a\) or an arithmetic operation performed wrongly \(b\)/);
+  assert.ok(!build(undefined, 'Maths', {}).rulebook.includes('A WRONG TECHNIQUE'), 'Class 10 rulebook unchanged');
+});
