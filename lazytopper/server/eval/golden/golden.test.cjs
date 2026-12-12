@@ -912,3 +912,36 @@ test('§12g GRADER-SETUP-B-1 — the STORED live replies of the five questions t
   assert.deepEqual(fix['S.CI.GS-M12-a'], { total: 2.5, steps: [0.5, 1, 0, 0.5, 0.5] }, 'GS-M12-a fixed prompt: the identity step is its own ½ (ECF)');
   assert.deepEqual(fix['S.OA2.OA2-Q23'], { total: 1, steps: [0.5, 0, 0, 0, 0.5, 0] }, 'OA2-Q23 fixed prompt: the signed givens are their own ½; the mirror formula and its dependent work earn nothing');
 });
+
+test('§12h GRADER-SETUP-B-1 — the SYNTHETIC ruling cases (wrong set-up used by a later part, check on a carried wrong value, wrong method, and three controls) replay zero-call to their live marks under BOTH rule sets: the new rules take what the rulings take and never touch the controls', async () => {
+  const { replayJob } = require('./lib/replay.cjs');
+  const { digest } = require('./lib/planner.cjs');
+  const fx = JSON.parse(fs.readFileSync(path.join(GOLDEN, 'fixtures', 'grader-setup-b-1.synthetic.json'), 'utf8'));
+  const byId = Object.fromEntries(fx.cases.map((c) => [c.id, c]));
+  const quiet = { warn: console.warn, error: console.error, log: console.log };
+  const was = process.env.GRADER_SETUP_B_DISABLED;
+  const got = {};
+  try {
+    for (const rec of fx.records) {
+      const c = byId[rec.caseIds[0]];
+      const job = { jobKey: rec.jobKey, entry: 'single', handler: 'handleCheckSolution', surface: 'CI-SINGLE', caseIds: rec.caseIds, qNumbers: rec.qNumbers, request: c.request, requestDigest: digest(c.request) };
+      // the post-processing reads the kill switch per grade: each record replays under the rules it was graded with
+      if (rec.rules === 'old') process.env.GRADER_SETUP_B_DISABLED = '1'; else delete process.env.GRADER_SETUP_B_DISABLED;
+      console.warn = () => {}; console.error = () => {}; console.log = () => {};
+      let rep;
+      try { rep = await replayJob(job, rec, { model: fx.model, schemeStep: true }); } finally { console.warn = quiet.warn; console.error = quiet.error; console.log = quiet.log; }
+      assert.ok(rep.requestDigestMatches, rec.jobKey + ': the stored record answers the fixture request');
+      assert.equal(rep.body.ok, true, rec.jobKey + ' ' + rec.run);
+      assert.equal(rep.body.marksAwarded, c.observed[rec.rules], rec.jobKey + ' ' + rec.rules + ' ' + rec.run);
+      (got[c.id] = got[c.id] || {})[rec.rules] = rep.body.marksAwarded;
+    }
+  } finally { if (was === undefined) delete process.env.GRADER_SETUP_B_DISABLED; else process.env.GRADER_SETUP_B_DISABLED = was; }
+  // the rulings: the new rules take marks the old ones gave on (a) and (b); the controls are equal on both
+  assert.ok(got['SB-A-SETUP-LATER-PART'].new < got['SB-A-SETUP-LATER-PART'].old, '(a) a later part on a set-up-derived value loses its marks');
+  assert.ok(got['SB-B-CHECK-ON-CARRIED'].new < got['SB-B-CHECK-ON-CARRIED'].old, '(b) a check on a carried wrong value earns nothing');
+  assert.ok(got['SB-C-WRONG-METHOD-TICKED-ANSWER'].new <= 1, '(c) a wrong method loses more than ½ of 2');
+  for (const id of ['SB-D-CONTROL-ARITH-ECF', 'SB-E-CONTROL-SIGNED-GIVENS', 'SB-F-CONTROL-INDEPENDENT-PART']) {
+    assert.equal(got[id].new, got[id].old, id + ': a control is untouched by the new rules');
+    assert.equal(got[id].new, byId[id].expected.new, id + ': at its expected marks');
+  }
+});
