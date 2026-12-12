@@ -1042,7 +1042,7 @@ export const C12A_APPLICATIONS_OF_DERIVATIVES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For f(x) = 4x³ − 48x, f′(2) = 0. Reason (R) : The graph of f(x) = 4x³ − 48x passes through the origin.",
+    "questionText": "Assertion (A) : For f(x) = 4x³ − 48x, f′(2) = 0. Reason (R) : A cubic polynomial function has at most two stationary points.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1051,7 +1051,7 @@ export const C12A_APPLICATIONS_OF_DERIVATIVES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: f′(x) = 12x² − 48 = 0 at x = 2. R is true (f(0) = 0), but it says nothing about f′(2). Correct option: (B)."
+      "[1 mark] A is true: f′(x) = 12x² − 48 = 0 at x = 2. R is true (f′ is quadratic), but it does not show that x = 2 is one of them. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1192,7 +1192,7 @@ export const C12A_APPLICATIONS_OF_DERIVATIVES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For the demand function p = 50 − 2x, the total revenue is greatest at x = 12.5. Reason (R) : At x = 12.5 the price is ₹ 25.",
+    "questionText": "Assertion (A) : For the demand function p = 50 − 2x, the total revenue is greatest at x = 12.5. Reason (R) : The total revenue from selling x units at price p is px.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1201,7 +1201,7 @@ export const C12A_APPLICATIONS_OF_DERIVATIVES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: R = 50x − 2x², MR = 50 − 4x = 0 at x = 12.5. R is true (50 − 25 = 25), but the price does not explain where revenue peaks. Correct option: (B)."
+      "[1 mark] A is true: R = 50x − 2x², MR = 50 − 4x = 0 at x = 12.5 and R″ < 0. R is true (it defines revenue), but it does not show where the revenue peaks. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1282,7 +1282,7 @@ export const C12A_APPLICATIONS_OF_DERIVATIVES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The function f(x) = x³ − 3x has a local maximum at x = −1. Reason (R) : f(−x) = −f(x) for every real x when f(x) = x³ − 3x.",
+    "questionText": "Assertion (A) : The function f(x) = x³ − 3x has a local maximum at x = −1. Reason (R) : For f(x) = x³ − 3x, f′(x) = 3x² − 3 vanishes at x = 1 and at x = −1.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1291,7 +1291,7 @@ export const C12A_APPLICATIONS_OF_DERIVATIVES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: f′(−1) = 0 and f″(−1) = −6 < 0. R is true (f is odd), but symmetry is not the reason for the maximum. Correct option: (B)."
+      "[1 mark] A is true: f″(−1) = −6 < 0. R is true, but f′ = 0 alone does not decide between a maximum and a minimum; the second derivative test does. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1312,7 +1312,7 @@ export const C12A_APPLICATIONS_OF_DERIVATIVES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : For the profit function P(x) = −x² + 16x − 39 (in rupees), the maximum profit is ₹ 25. Reason (R) : P′(8) = 0 and P″(8) < 0.",
+    "questionText": "Assertion (A) : For the profit function P(x) = −x² + 16x − 39 (in rupees), the maximum profit is ₹ 25. Reason (R) : P′(8) = 0, P″(8) < 0 and P(8) = 25.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1642,7 +1642,7 @@ export const C12A_APPLICATIONS_OF_DERIVATIVES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For C(x) = 100 + 6x + 0.5x² (in rupees), the marginal cost at x = 4 is ₹ 10. Reason (R) : For this cost function, the average cost at x = 4 is ₹ 33.",
+    "questionText": "Assertion (A) : For C(x) = 100 + 6x + 0.5x² (in rupees), the marginal cost at x = 4 is ₹ 10. Reason (R) : The marginal cost of a quadratic cost function is a linear function of x.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1651,7 +1651,7 @@ export const C12A_APPLICATIONS_OF_DERIVATIVES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: MC = 6 + x = 10 at x = 4. R is true: AC = 25 + 6 + 2 = 33. But R gives the average cost, not the marginal cost. Correct option: (B)."
+      "[1 mark] A is true: MC = 6 + x = 10 at x = 4. R is true, but knowing MC is linear does not give its value ₹ 10 at x = 4. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -2797,7 +2797,7 @@ export const C12A_APPLICATIONS_OF_DERIVATIVES_AUTHORED: C12AAuthoredRow[] = [
     "section": "C",
     "marks": 3,
     "format": "Short",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "A farmer can harvest 120 quintals of potatoes now and sell them at ₹ 2,000 a quintal. Each week he waits, the crop grows by 20 quintals but the price falls by ₹ 100 a quintal. After how many weeks should he harvest to get the greatest revenue, and what is it?",
     "answer": "After 7 weeks; ₹ 3,38,000",
@@ -3106,7 +3106,7 @@ export const C12A_APPLICATIONS_OF_DERIVATIVES_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] S′ > 0 for 0 < t < 10 and S′ < 0 for 10 < t < 12.",
       "[1 mark] (ii) The sales are greatest at t = 10 (S′ changes from + to −): S(10) = −1000 + 1200 + 600 = 800 thousand bottles.",
       "[1 mark] (iii) The growth rate is S′(t); its derivative S″(t) = −6t + 24 = 0 at t = 4.",
-      "[1 mark] The third derivative −6 < 0, so S′ is greatest at t = 4 (S′(4) = 108 thousand bottles a week)."
+      "[1 mark] S″(t) > 0 for t < 4 and S″(t) < 0 for t > 4, so S′ rises and then falls: the growth rate is greatest at t = 4 (S′(4) = 108 thousand bottles a week)."
     ],
     "finalAnswer": "(i) Increasing for 0 < t < 10, decreasing for 10 < t < 12 (ii) t = 10; 800 thousand bottles (iii) at t = 4",
     "isCompetencyBased": true,
@@ -3863,15 +3863,15 @@ export const C12A_APPLICATIONS_OF_DERIVATIVES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A snack stall pays ₹ 6,000 a month in rent. Each plate of snacks costs ₹ 25 to make and is sold for ₹ 55. Based on the above information, answer the following questions: (i) Write the monthly cost and revenue functions for x plates. (ii) Find the break-even number of plates. (iii)(a) How many plates must be sold in a month for a profit of ₹ 9,000?",
-    "answer": "(i) C(x) = 6000 + 25x, R(x) = 55x (ii) 200 plates (iii)(a) 500 plates",
+    "questionText": "A snack stall pays ₹ 6,000 a month in rent. Each plate of snacks costs ₹ 25 to make and is sold for ₹ 55. Based on the above information, answer the following questions: (i) Write the monthly cost and revenue functions for x plates, and find the marginal cost and marginal revenue. (ii) Find the break-even number of plates, and explain using the marginal profit why every plate sold after it adds to the profit. (iii)(a) How many plates must be sold in a month for a profit of ₹ 9,000?",
+    "answer": "(i) C(x) = 6000 + 25x, R(x) = 55x; MC = ₹ 25, MR = ₹ 55 (ii) 200 plates; marginal profit ₹ 30 > 0 (iii)(a) 500 plates",
     "solutionSteps": [
-      "[1 mark] (i) C(x) = 6000 + 25x and R(x) = 55x.",
-      "[1 mark] (ii) R = C gives 30x = 6000, so x = 200 plates.",
+      "[1 mark] (i) C(x) = 6000 + 25x and R(x) = 55x, so MC = C′(x) = ₹ 25 and MR = R′(x) = ₹ 55.",
+      "[1 mark] (ii) R = C gives 30x = 6000, so x = 200 plates; the marginal profit MR − MC = ₹ 30 > 0, so each plate beyond 200 adds ₹ 30 to the profit.",
       "[1 mark] (iii)(a) P(x) = 30x − 6000 = 9000.",
       "[1 mark] 30x = 15000, so x = 500 plates."
     ],
-    "finalAnswer": "(i) C(x) = 6000 + 25x, R(x) = 55x (ii) 200 plates (iii)(a) 500 plates",
+    "finalAnswer": "(i) C(x) = 6000 + 25x, R(x) = 55x; MC = ₹ 25, MR = ₹ 55 (ii) 200 plates; marginal profit ₹ 30 > 0 (iii)(a) 500 plates",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3890,15 +3890,15 @@ export const C12A_APPLICATIONS_OF_DERIVATIVES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A snack stall pays ₹ 6,000 a month in rent. Each plate of snacks costs ₹ 25 to make and is sold for ₹ 55. Based on the above information, answer the following questions: (i) Write the monthly cost and revenue functions for x plates. (ii) Find the break-even number of plates. (iii)(b) If the price is raised to ₹ 65 a plate (other figures unchanged), find the new break-even point and the profit on 400 plates.",
-    "answer": "(i) C(x) = 6000 + 25x, R(x) = 55x (ii) 200 plates (iii)(b) 150 plates; ₹ 10,000",
+    "questionText": "A snack stall pays ₹ 6,000 a month in rent. Each plate of snacks costs ₹ 25 to make and is sold for ₹ 55. Based on the above information, answer the following questions: (i) Write the monthly cost and revenue functions for x plates, and find the marginal cost and marginal revenue. (ii) Find the break-even number of plates, and explain using the marginal profit why every plate sold after it adds to the profit. (iii)(b) If the price is raised to ₹ 65 a plate (other figures unchanged), find the new break-even point and the profit on 400 plates.",
+    "answer": "(i) C(x) = 6000 + 25x, R(x) = 55x; MC = ₹ 25, MR = ₹ 55 (ii) 200 plates; marginal profit ₹ 30 > 0 (iii)(b) 150 plates; ₹ 10,000",
     "solutionSteps": [
-      "[1 mark] (i) C(x) = 6000 + 25x and R(x) = 55x.",
-      "[1 mark] (ii) R = C gives 30x = 6000, so x = 200 plates.",
+      "[1 mark] (i) C(x) = 6000 + 25x and R(x) = 55x, so MC = C′(x) = ₹ 25 and MR = R′(x) = ₹ 55.",
+      "[1 mark] (ii) R = C gives 30x = 6000, so x = 200 plates; the marginal profit MR − MC = ₹ 30 > 0, so each plate beyond 200 adds ₹ 30 to the profit.",
       "[1 mark] (iii)(b) New P(x) = 40x − 6000, zero at x = 150 plates.",
       "[1 mark] P(400) = 16000 − 6000 = ₹ 10,000."
     ],
-    "finalAnswer": "(i) C(x) = 6000 + 25x, R(x) = 55x (ii) 200 plates (iii)(b) 150 plates; ₹ 10,000",
+    "finalAnswer": "(i) C(x) = 6000 + 25x, R(x) = 55x; MC = ₹ 25, MR = ₹ 55 (ii) 200 plates; marginal profit ₹ 30 > 0 (iii)(b) 150 plates; ₹ 10,000",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",

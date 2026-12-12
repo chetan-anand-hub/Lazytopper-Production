@@ -652,7 +652,7 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For the supply function p = 5 + 2x, the producer's surplus when 5 units are sold is 25. Reason (R) : For the demand function p = 25 − 2x, the consumer's surplus when 5 units are bought is also 25.",
+    "questionText": "Assertion (A) : For the supply function p = 5 + 2x, the producer's surplus when 5 units are sold is 25. Reason (R) : The supply curve p = 5 + 2x lies below the line p = 15 for 0 ≤ x < 5.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -661,7 +661,7 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: p₀ = 15 and PS = 75 − 50 = 25. R is true (p₀ = 15, CS = 100 − 75 = 25), but it concerns a different curve and does not explain A. Correct option: (B)."
+      "[1 mark] A is true: p₀ = 15 and PS = 75 − 50 = 25. R is true, so the surplus region lies between the two, but R does not give its size. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -802,7 +802,7 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The area of the region under y = 3x² and above the x-axis, for 0 ≤ x ≤ 2, is 8 sq units. Reason (R) : The area under the same curve for 0 ≤ x ≤ 1 is 1 sq unit.",
+    "questionText": "Assertion (A) : The area of the region under y = 3x² and above the x-axis, for 0 ≤ x ≤ 2, is 8 sq units. Reason (R) : The curve y = 3x² lies on or above the x-axis for every real x.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -811,7 +811,7 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: \\(\\left[x^{3}\\right]_{0}^{2}\\) = 8. R is true (\\(\\left[x^{3}\\right]_{0}^{1}\\) = 1), but it is a different region and does not give A. Correct option: (B)."
+      "[1 mark] A is true: \\(\\left[x^{3}\\right]_{0}^{2}\\) = 8. R is true, and it shows the area equals the integral, but it does not give the value 8. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -892,7 +892,7 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For the demand function p = 20 − 2x, the consumer's surplus when 5 units are bought is 25. Reason (R) : For this demand function, the total revenue px is greatest at x = 5.",
+    "questionText": "Assertion (A) : For the demand function p = 20 − 2x, the consumer's surplus when 5 units are bought is 25. Reason (R) : When 5 units are bought, the consumers spend ₹ 50 in all.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -901,7 +901,7 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: p₀ = 10 and CS = (100 − 25) − 50 = 25. R is true (20 − 4x = 0 at x = 5), but revenue maximisation does not explain the surplus. Correct option: (B)."
+      "[1 mark] A is true: p₀ = 10 and CS = (100 − 25) − 50 = 25. R is true (10 × 5), but it is only the amount spent; the surplus also needs the area under the demand curve. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -922,7 +922,7 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : If MC = 4 + 0.2x, the extra cost of raising output from 10 to 20 units is ₹ 70. Reason (R) : The marginal cost at x = 20 is ₹ 8.",
+    "questionText": "Assertion (A) : If MC = 4 + 0.2x, the extra cost of raising output from 10 to 20 units is ₹ 70. Reason (R) : The extra cost of raising output does not depend on the fixed cost.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -931,7 +931,7 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: \\(\\left[4x + 0.1x^{2}\\right]_{10}^{20}\\) = 120 − 50 = 70. R is true (4 + 4 = 8), but a single MC value does not give the extra cost. Correct option: (B)."
+      "[1 mark] A is true: \\(\\left[4x + 0.1x^{2}\\right]_{10}^{20}\\) = 120 − 50 = 70. R is true (the fixed cost cancels in C(20) − C(10)), but it does not give the value ₹ 70. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -982,7 +982,7 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Understanding",
-    "questionText": "Assertion (A) : If MR = 3x² + 2, then the demand function is p = x² + 2. Reason (R) : The price is p = R/x, where R = ∫MR dx and R(0) = 0.",
+    "questionText": "Assertion (A) : If MR = 20 − 3x², then the demand function is p = 20 − x². Reason (R) : The price is p = R/x, where R = ∫MR dx and R(0) = 0.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -991,7 +991,7 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] By R, R = x³ + 2x and p = x² + 2. Both are true and R explains A. Correct option: (A)."
+      "[1 mark] By R, R = 20x − x³ and p = 20 − x². Both are true and R explains A. Correct option: (A)."
     ],
     "finalAnswer": "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1342,7 +1342,7 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For the demand function p = 30 − 3x, the consumer's surplus when 4 units are bought is 24. Reason (R) : For this demand function, the total revenue is greatest at x = 5.",
+    "questionText": "Assertion (A) : For the demand function p = 30 − 3x, the consumer's surplus when 4 units are bought is 24. Reason (R) : When 4 units are bought, the market price is ₹ 18.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1351,7 +1351,7 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: p₀ = 18 and CS = (120 − 24) − 72 = 24. R is true (30 − 6x = 0 at x = 5), but it does not explain the surplus. Correct option: (B)."
+      "[1 mark] A is true: CS = (120 − 24) − 72 = 24. R is true (30 − 12 = 18), but the price alone does not give the surplus. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1372,7 +1372,7 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The area of the region under y = 6 − 2x and above the x-axis, for 0 ≤ x ≤ 3, is 9 sq units. Reason (R) : The line y = 6 − 2x has slope −2.",
+    "questionText": "Assertion (A) : The area of the region under y = 6 − 2x and above the x-axis, for 0 ≤ x ≤ 3, is 9 sq units. Reason (R) : The line y = 6 − 2x lies above the x-axis for 0 ≤ x < 3.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1381,7 +1381,7 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: \\(\\left[6x - x^{2}\\right]_{0}^{3}\\) = 9. R is true, but the slope alone does not give the area. Correct option: (B)."
+      "[1 mark] A is true: \\(\\left[6x - x^{2}\\right]_{0}^{3}\\) = 9. R is true, so the area equals the integral, but R does not give its value. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1740,16 +1740,16 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "For a brand of sandals, the demand function is p = 30 − 2x − x², where p is the price per unit (in ₹) and x the number of units demanded. Find the consumer's surplus when the market price is ₹ 15.",
-    "answer": "CS = ₹ 27",
+    "questionText": "For a brand of sandals, the demand function is p = 30 − 2x − x², where p is the price per unit (in ₹) and x the number of units demanded. (i) Find the consumer's surplus when the market price is ₹ 15. (ii) If the price falls to ₹ 6, by how much does the consumer's surplus increase?",
+    "answer": "(i) CS = ₹ 27 (ii) increase ₹ 95/3 ≈ ₹ 31.67",
     "solutionSteps": [
-      "[1 mark] At p₀ = 15: 30 − 2x − x² = 15 gives x₀ = 3.",
-      "[1 mark] CS = \\(\\int_{0}^{3} \\left(30 - 2x - x^{2}\\right)dx\\) − p₀x₀.",
-      "[1 mark] = \\(\\left[-x^{3}/3 - x^{2} + 30x\\right]_{0}^{3}\\) − 15 × 3.",
-      "[1 mark] = 72 − 45.",
-      "[1 mark] CS = ₹ 27."
+      "[1 mark] (i) 30 − 2x − x² = 15 gives x₀ = 3.",
+      "[1 mark] CS = \\(\\int_{0}^{3} \\left(30 - 2x - x^{2}\\right)dx\\) − 15 × 3 = \\(\\left[-x^{3}/3 - x^{2} + 30x\\right]_{0}^{3}\\) − 45.",
+      "[1 mark] CS = 72 − 45 = ₹ 27.",
+      "[1 mark] (ii) At ₹ 6, x₁ = 4 and CS = \\(\\left[-x^{3}/3 - x^{2} + 30x\\right]_{0}^{4}\\) − 24 = ₹ 176/3 ≈ ₹ 58.67.",
+      "[1 mark] Increase = 176/3 − 27 = ₹ 95/3 ≈ ₹ 31.67."
     ],
-    "finalAnswer": "CS = ₹ 27",
+    "finalAnswer": "(i) CS = ₹ 27 (ii) increase ₹ 95/3 ≈ ₹ 31.67",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1768,16 +1768,16 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "For a breakfast cereal, the demand function is p = 50 − x², where p is the price per unit (in ₹) and x the number of units demanded. Find the consumer's surplus when the market price is ₹ 14.",
-    "answer": "CS = ₹ 144",
+    "questionText": "For a breakfast cereal, the demand function is p = 50 − x², where p is the price per unit (in ₹) and x the number of units demanded. (i) Find the consumer's surplus when the market price is ₹ 14. (ii) If the price falls to ₹ 1, by how much does the consumer's surplus increase?",
+    "answer": "(i) CS = ₹ 144 (ii) increase ₹ 254/3 ≈ ₹ 84.67",
     "solutionSteps": [
-      "[1 mark] At p₀ = 14: 50 − x² = 14 gives x₀ = 6.",
-      "[1 mark] CS = \\(\\int_{0}^{6} \\left(50 - x^{2}\\right)dx\\) − p₀x₀.",
-      "[1 mark] = \\(\\left[-x^{3}/3 + 50x\\right]_{0}^{6}\\) − 14 × 6.",
-      "[1 mark] = 228 − 84.",
-      "[1 mark] CS = ₹ 144."
+      "[1 mark] (i) 50 − x² = 14 gives x₀ = 6.",
+      "[1 mark] CS = \\(\\int_{0}^{6} \\left(50 - x^{2}\\right)dx\\) − 14 × 6 = \\(\\left[-x^{3}/3 + 50x\\right]_{0}^{6}\\) − 84.",
+      "[1 mark] CS = 228 − 84 = ₹ 144.",
+      "[1 mark] (ii) At ₹ 1, x₁ = 7 and CS = \\(\\left[-x^{3}/3 + 50x\\right]_{0}^{7}\\) − 7 = ₹ 686/3 ≈ ₹ 228.67.",
+      "[1 mark] Increase = 686/3 − 144 = ₹ 254/3 ≈ ₹ 84.67."
     ],
-    "finalAnswer": "CS = ₹ 144",
+    "finalAnswer": "(i) CS = ₹ 144 (ii) increase ₹ 254/3 ≈ ₹ 84.67",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1796,16 +1796,16 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "For a board game, the demand function is p = 40 − 3x, where p is the price per unit (in ₹) and x the number of units demanded. Find the consumer's surplus when the market price is ₹ 16.",
-    "answer": "CS = ₹ 96",
+    "questionText": "For a board game, the demand function is p = 40 − 3x, where p is the price per unit (in ₹) and x the number of units demanded. (i) Find the consumer's surplus when the market price is ₹ 16. (ii) If the price falls to ₹ 10, by how much does the consumer's surplus increase?",
+    "answer": "(i) CS = ₹ 96 (ii) increase ₹ 54",
     "solutionSteps": [
-      "[1 mark] At p₀ = 16: 40 − 3x = 16 gives x₀ = 8.",
-      "[1 mark] CS = \\(\\int_{0}^{8} \\left(40 - 3x\\right)dx\\) − p₀x₀.",
-      "[1 mark] = \\(\\left[-3x^{2}/2 + 40x\\right]_{0}^{8}\\) − 16 × 8.",
-      "[1 mark] = 224 − 128.",
-      "[1 mark] CS = ₹ 96."
+      "[1 mark] (i) 40 − 3x = 16 gives x₀ = 8.",
+      "[1 mark] CS = \\(\\int_{0}^{8} \\left(40 - 3x\\right)dx\\) − 16 × 8 = \\(\\left[-3x^{2}/2 + 40x\\right]_{0}^{8}\\) − 128.",
+      "[1 mark] CS = 224 − 128 = ₹ 96.",
+      "[1 mark] (ii) At ₹ 10, x₁ = 10 and CS = \\(\\left[-3x^{2}/2 + 40x\\right]_{0}^{10}\\) − 100 = ₹ 150.",
+      "[1 mark] Increase = 150 − 96 = ₹ 54."
     ],
-    "finalAnswer": "CS = ₹ 96",
+    "finalAnswer": "(i) CS = ₹ 96 (ii) increase ₹ 54",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1824,16 +1824,16 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "For a pack of coloured pencils, the demand function is p = 48 − 4x − x², where p is the price per unit (in ₹) and x the number of units demanded. Find the consumer's surplus when the market price is ₹ 16.",
-    "answer": "CS = ₹ 224/3 ≈ ₹ 74.67",
+    "questionText": "For a pack of coloured pencils, the demand function is p = 48 − 4x − x², where p is the price per unit (in ₹) and x the number of units demanded. (i) Find the consumer's surplus when the market price is ₹ 16. (ii) If the price falls to ₹ 3, by how much does the consumer's surplus increase?",
+    "answer": "(i) CS = ₹ 224/3 ≈ ₹ 74.67 (ii) increase ₹ 176/3 ≈ ₹ 58.67",
     "solutionSteps": [
-      "[1 mark] At p₀ = 16: 48 − 4x − x² = 16 gives x₀ = 4.",
-      "[1 mark] CS = \\(\\int_{0}^{4} \\left(48 - 4x - x^{2}\\right)dx\\) − p₀x₀.",
-      "[1 mark] = \\(\\left[-x^{3}/3 - 2x^{2} + 48x\\right]_{0}^{4}\\) − 16 × 4.",
-      "[1 mark] = 416/3 − 64.",
-      "[1 mark] CS = ₹ 224/3 ≈ ₹ 74.67."
+      "[1 mark] (i) 48 − 4x − x² = 16 gives x₀ = 4.",
+      "[1 mark] CS = \\(\\int_{0}^{4} \\left(48 - 4x - x^{2}\\right)dx\\) − 16 × 4 = \\(\\left[-x^{3}/3 - 2x^{2} + 48x\\right]_{0}^{4}\\) − 64.",
+      "[1 mark] CS = 416/3 − 64 = ₹ 224/3 ≈ ₹ 74.67.",
+      "[1 mark] (ii) At ₹ 3, x₁ = 5 and CS = \\(\\left[-x^{3}/3 - 2x^{2} + 48x\\right]_{0}^{5}\\) − 15 = ₹ 400/3 ≈ ₹ 133.33.",
+      "[1 mark] Increase = 400/3 − 224/3 = ₹ 176/3 ≈ ₹ 58.67."
     ],
-    "finalAnswer": "CS = ₹ 224/3 ≈ ₹ 74.67",
+    "finalAnswer": "(i) CS = ₹ 224/3 ≈ ₹ 74.67 (ii) increase ₹ 176/3 ≈ ₹ 58.67",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1850,7 +1850,7 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "section": "D",
     "marks": 5,
     "format": "Long",
-    "difficulty": "Hard",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "The demand function for a printer cartridge is p = 60/(x + 2), where p is the price (in ₹ hundred) and x the number sold (in hundreds). Find the consumer's surplus when the market price is 10 (₹ hundred). [Use log 3 = 1.0986]",
     "answer": "CS = 60 log 3 − 40 ≈ 25.92 (₹ hundred)",
@@ -1880,16 +1880,16 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "For a brand of rice, the supply function is p = x² + 2x + 5, where p is the price per unit (in ₹) and x the quantity supplied. Find the producer's surplus when the market price is ₹ 20.",
-    "answer": "PS = ₹ 27",
+    "questionText": "For a brand of rice, the supply function is p = x² + 2x + 5, where p is the price per unit (in ₹) and x the quantity supplied. (i) Find the producer's surplus when the market price is ₹ 20. (ii) If the price rises to ₹ 29, by how much does the producer's surplus increase?",
+    "answer": "(i) PS = ₹ 27 (ii) increase ₹ 95/3 ≈ ₹ 31.67",
     "solutionSteps": [
-      "[1 mark] At p₀ = 20: x² + 2x + 5 = 20 gives x₀ = 3.",
-      "[1 mark] PS = p₀x₀ − \\(\\int_{0}^{3} \\left(x^{2} + 2x + 5\\right)dx\\).",
-      "[1 mark] = 20 × 3 − \\(\\left[x^{3}/3 + x^{2} + 5x\\right]_{0}^{3}\\).",
-      "[1 mark] = 60 − 33.",
-      "[1 mark] PS = ₹ 27."
+      "[1 mark] (i) x² + 2x + 5 = 20 gives x₀ = 3.",
+      "[1 mark] PS = 20 × 3 − \\(\\int_{0}^{3} \\left(x^{2} + 2x + 5\\right)dx\\) = 60 − \\(\\left[x^{3}/3 + x^{2} + 5x\\right]_{0}^{3}\\).",
+      "[1 mark] PS = 60 − 33 = ₹ 27.",
+      "[1 mark] (ii) At ₹ 29, x₁ = 4 and PS = 116 − \\(\\left[x^{3}/3 + x^{2} + 5x\\right]_{0}^{4}\\) = ₹ 176/3 ≈ ₹ 58.67.",
+      "[1 mark] Increase = 176/3 − 27 = ₹ 95/3 ≈ ₹ 31.67."
     ],
-    "finalAnswer": "PS = ₹ 27",
+    "finalAnswer": "(i) PS = ₹ 27 (ii) increase ₹ 95/3 ≈ ₹ 31.67",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1908,16 +1908,16 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "For a type of ceramic tile, the supply function is p = 3 + x + x², where p is the price per unit (in ₹) and x the quantity supplied. Find the producer's surplus when the market price is ₹ 33.",
-    "answer": "PS = ₹ 575/6 ≈ ₹ 95.83",
+    "questionText": "For a type of ceramic tile, the supply function is p = 3 + x + x², where p is the price per unit (in ₹) and x the quantity supplied. (i) Find the producer's surplus when the market price is ₹ 33. (ii) If the price rises to ₹ 45, by how much does the producer's surplus increase?",
+    "answer": "(i) PS = ₹ 575/6 ≈ ₹ 95.83 (ii) increase ₹ 397/6 ≈ ₹ 66.17",
     "solutionSteps": [
-      "[1 mark] At p₀ = 33: 3 + x + x² = 33 gives x₀ = 5.",
-      "[1 mark] PS = p₀x₀ − \\(\\int_{0}^{5} \\left(3 + x + x^{2}\\right)dx\\).",
-      "[1 mark] = 33 × 5 − \\(\\left[x^{3}/3 + x^{2}/2 + 3x\\right]_{0}^{5}\\).",
-      "[1 mark] = 165 − 415/6.",
-      "[1 mark] PS = ₹ 575/6 ≈ ₹ 95.83."
+      "[1 mark] (i) 3 + x + x² = 33 gives x₀ = 5.",
+      "[1 mark] PS = 33 × 5 − \\(\\int_{0}^{5} \\left(3 + x + x^{2}\\right)dx\\) = 165 − \\(\\left[x^{3}/3 + x^{2}/2 + 3x\\right]_{0}^{5}\\).",
+      "[1 mark] PS = 165 − 415/6 = ₹ 575/6 ≈ ₹ 95.83.",
+      "[1 mark] (ii) At ₹ 45, x₁ = 6 and PS = 270 − \\(\\left[x^{3}/3 + x^{2}/2 + 3x\\right]_{0}^{6}\\) = ₹ 162.",
+      "[1 mark] Increase = 162 − 575/6 = ₹ 397/6 ≈ ₹ 66.17."
     ],
-    "finalAnswer": "PS = ₹ 575/6 ≈ ₹ 95.83",
+    "finalAnswer": "(i) PS = ₹ 575/6 ≈ ₹ 95.83 (ii) increase ₹ 397/6 ≈ ₹ 66.17",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1936,16 +1936,16 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "For a brand of bottled water, the supply function is p = 2 + 3x, where p is the price per unit (in ₹) and x the quantity supplied. Find the producer's surplus when the market price is ₹ 26.",
-    "answer": "PS = ₹ 96",
+    "questionText": "For a brand of bottled water, the supply function is p = 2 + 3x, where p is the price per unit (in ₹) and x the quantity supplied. (i) Find the producer's surplus when the market price is ₹ 26. (ii) If the price rises to ₹ 32, by how much does the producer's surplus increase?",
+    "answer": "(i) PS = ₹ 96 (ii) increase ₹ 54",
     "solutionSteps": [
-      "[1 mark] At p₀ = 26: 2 + 3x = 26 gives x₀ = 8.",
-      "[1 mark] PS = p₀x₀ − \\(\\int_{0}^{8} \\left(2 + 3x\\right)dx\\).",
-      "[1 mark] = 26 × 8 − \\(\\left[3x^{2}/2 + 2x\\right]_{0}^{8}\\).",
-      "[1 mark] = 208 − 112.",
-      "[1 mark] PS = ₹ 96."
+      "[1 mark] (i) 2 + 3x = 26 gives x₀ = 8.",
+      "[1 mark] PS = 26 × 8 − \\(\\int_{0}^{8} \\left(2 + 3x\\right)dx\\) = 208 − \\(\\left[3x^{2}/2 + 2x\\right]_{0}^{8}\\).",
+      "[1 mark] PS = 208 − 112 = ₹ 96.",
+      "[1 mark] (ii) At ₹ 32, x₁ = 10 and PS = 320 − \\(\\left[3x^{2}/2 + 2x\\right]_{0}^{10}\\) = ₹ 150.",
+      "[1 mark] Increase = 150 − 96 = ₹ 54."
     ],
-    "finalAnswer": "PS = ₹ 96",
+    "finalAnswer": "(i) PS = ₹ 96 (ii) increase ₹ 54",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1964,16 +1964,16 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "For a variety of apples, the supply function is p = 5 + x²/2, where p is the price per unit (in ₹) and x the quantity supplied. Find the producer's surplus when the market price is ₹ 37.",
-    "answer": "PS = ₹ 512/3 ≈ ₹ 170.67",
+    "questionText": "For a variety of apples, the supply function is p = 5 + x²/2, where p is the price per unit (in ₹) and x the quantity supplied. (i) Find the producer's surplus when the market price is ₹ 37. (ii) If the price rises to ₹ 55, by how much does the producer's surplus increase?",
+    "answer": "(i) PS = ₹ 512/3 ≈ ₹ 170.67 (ii) increase ₹ 488/3 ≈ ₹ 162.67",
     "solutionSteps": [
-      "[1 mark] At p₀ = 37: 5 + x²/2 = 37 gives x₀ = 8.",
-      "[1 mark] PS = p₀x₀ − \\(\\int_{0}^{8} \\left(5 + x^{2}/2\\right)dx\\).",
-      "[1 mark] = 37 × 8 − \\(\\left[x^{3}/6 + 5x\\right]_{0}^{8}\\).",
-      "[1 mark] = 296 − 376/3.",
-      "[1 mark] PS = ₹ 512/3 ≈ ₹ 170.67."
+      "[1 mark] (i) 5 + x²/2 = 37 gives x₀ = 8.",
+      "[1 mark] PS = 37 × 8 − \\(\\int_{0}^{8} \\left(5 + x^{2}/2\\right)dx\\) = 296 − \\(\\left[x^{3}/6 + 5x\\right]_{0}^{8}\\).",
+      "[1 mark] PS = 296 − 376/3 = ₹ 512/3 ≈ ₹ 170.67.",
+      "[1 mark] (ii) At ₹ 55, x₁ = 10 and PS = 550 − \\(\\left[x^{3}/6 + 5x\\right]_{0}^{10}\\) = ₹ 1000/3 ≈ ₹ 333.33.",
+      "[1 mark] Increase = 1000/3 − 512/3 = ₹ 488/3 ≈ ₹ 162.67."
     ],
-    "finalAnswer": "PS = ₹ 512/3 ≈ ₹ 170.67",
+    "finalAnswer": "(i) PS = ₹ 512/3 ≈ ₹ 170.67 (ii) increase ₹ 488/3 ≈ ₹ 162.67",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1992,16 +1992,16 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "For a kind of handmade soap, the supply function is p = 10 + 2x + x², where p is the price per unit (in ₹) and x the quantity supplied. Find the producer's surplus when the market price is ₹ 34.",
-    "answer": "PS = ₹ 176/3 ≈ ₹ 58.67",
+    "questionText": "For a kind of handmade soap, the supply function is p = 10 + 2x + x², where p is the price per unit (in ₹) and x the quantity supplied. (i) Find the producer's surplus when the market price is ₹ 34. (ii) If the price rises to ₹ 45, by how much does the producer's surplus increase?",
+    "answer": "(i) PS = ₹ 176/3 ≈ ₹ 58.67 (ii) increase ₹ 149/3 ≈ ₹ 49.67",
     "solutionSteps": [
-      "[1 mark] At p₀ = 34: 10 + 2x + x² = 34 gives x₀ = 4.",
-      "[1 mark] PS = p₀x₀ − \\(\\int_{0}^{4} \\left(10 + 2x + x^{2}\\right)dx\\).",
-      "[1 mark] = 34 × 4 − \\(\\left[x^{3}/3 + x^{2} + 10x\\right]_{0}^{4}\\).",
-      "[1 mark] = 136 − 232/3.",
-      "[1 mark] PS = ₹ 176/3 ≈ ₹ 58.67."
+      "[1 mark] (i) 10 + 2x + x² = 34 gives x₀ = 4.",
+      "[1 mark] PS = 34 × 4 − \\(\\int_{0}^{4} \\left(10 + 2x + x^{2}\\right)dx\\) = 136 − \\(\\left[x^{3}/3 + x^{2} + 10x\\right]_{0}^{4}\\).",
+      "[1 mark] PS = 136 − 232/3 = ₹ 176/3 ≈ ₹ 58.67.",
+      "[1 mark] (ii) At ₹ 45, x₁ = 5 and PS = 225 − \\(\\left[x^{3}/3 + x^{2} + 10x\\right]_{0}^{5}\\) = ₹ 325/3 ≈ ₹ 108.33.",
+      "[1 mark] Increase = 325/3 − 176/3 = ₹ 149/3 ≈ ₹ 49.67."
     ],
-    "finalAnswer": "PS = ₹ 176/3 ≈ ₹ 58.67",
+    "finalAnswer": "(i) PS = ₹ 176/3 ≈ ₹ 58.67 (ii) increase ₹ 149/3 ≈ ₹ 49.67",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2328,16 +2328,16 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "For a firm making garden chairs, the marginal revenue and marginal cost functions are MR = 40 − 2x and MC = 10 + x (in ₹ hundred), where x is the output, and the fixed cost is 100. Find the profit-maximising output and the maximum profit.",
-    "answer": "x₀ = 10; maximum profit 50",
+    "questionText": "For a firm making garden chairs, the marginal revenue and marginal cost functions are MR = 40 − 2x and MC = 10 + x (in ₹ hundred), where x is the output, and the fixed cost is ₹ 100 hundred. Find the profit-maximising output and the maximum profit.",
+    "answer": "x₀ = 10; maximum profit ₹ 50 hundred = ₹ 5,000",
     "solutionSteps": [
       "[1 mark] Profit is maximum where MR = MC: 40 − 2x = 10 + x, which gives x₀ = 10.",
       "[1 mark] The derivative of MR − MC at x₀ is −3 < 0, so the profit is maximum there.",
       "[1 mark] P(x₀) = \\(\\int_{0}^{10} \\left(-3x + 30\\right)dx\\) − (fixed cost).",
       "[1 mark] = \\(\\left[-3x^{2}/2 + 30x\\right]_{0}^{10}\\) − 100 = 150 − 100.",
-      "[1 mark] Maximum profit = 50."
+      "[1 mark] Maximum profit = ₹ 50 hundred = ₹ 5,000."
     ],
-    "finalAnswer": "x₀ = 10; maximum profit 50",
+    "finalAnswer": "x₀ = 10; maximum profit ₹ 50 hundred = ₹ 5,000",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2356,16 +2356,16 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "For a company making water purifiers, the marginal revenue and marginal cost functions are MR = 80 − x² and MC = 17 + 2x (in ₹ thousand), where x is the output, and the fixed cost is 150. Find the profit-maximising output and the maximum profit.",
-    "answer": "x₀ = 7; maximum profit 383/3 ≈ 127.67",
+    "questionText": "For a company making water purifiers, the marginal revenue and marginal cost functions are MR = 80 − x² and MC = 17 + 2x (in ₹ thousand), where x is the output, and the fixed cost is ₹ 150 thousand. Find the profit-maximising output and the maximum profit.",
+    "answer": "x₀ = 7; maximum profit ₹ 383/3 thousand ≈ ₹ 127.67 thousand",
     "solutionSteps": [
       "[1 mark] Profit is maximum where MR = MC: 80 − x² = 17 + 2x, which gives x₀ = 7.",
       "[1 mark] The derivative of MR − MC at x₀ is −16 < 0, so the profit is maximum there.",
       "[1 mark] P(x₀) = \\(\\int_{0}^{7} \\left(-x^{2} - 2x + 63\\right)dx\\) − (fixed cost).",
       "[1 mark] = \\(\\left[-x^{3}/3 - x^{2} + 63x\\right]_{0}^{7}\\) − 150 = 833/3 − 150.",
-      "[1 mark] Maximum profit = 383/3 ≈ 127.67."
+      "[1 mark] Maximum profit = ₹ 383/3 thousand ≈ ₹ 127.67 thousand."
     ],
-    "finalAnswer": "x₀ = 7; maximum profit 383/3 ≈ 127.67",
+    "finalAnswer": "x₀ = 7; maximum profit ₹ 383/3 thousand ≈ ₹ 127.67 thousand",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2384,16 +2384,16 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "For a firm producing electric fans, the marginal revenue and marginal cost functions are MR = 100 − 4x and MC = x² − 8x + 40 (in ₹ thousand), where x is the output, and the fixed cost is 200. Find the profit-maximising output and the maximum profit.",
-    "answer": "x₀ = 10; maximum profit 800/3 ≈ 266.67",
+    "questionText": "For a firm producing electric fans, the marginal revenue and marginal cost functions are MR = 100 − 4x and MC = x² − 8x + 40 (in ₹ thousand), where x is the output, and the fixed cost is ₹ 200 thousand. Find the profit-maximising output and the maximum profit.",
+    "answer": "x₀ = 10; maximum profit ₹ 800/3 thousand ≈ ₹ 266.67 thousand",
     "solutionSteps": [
       "[1 mark] Profit is maximum where MR = MC: 100 − 4x = x² − 8x + 40, which gives x₀ = 10.",
       "[1 mark] The derivative of MR − MC at x₀ is −16 < 0, so the profit is maximum there.",
       "[1 mark] P(x₀) = \\(\\int_{0}^{10} \\left(-x^{2} + 4x + 60\\right)dx\\) − (fixed cost).",
       "[1 mark] = \\(\\left[-x^{3}/3 + 2x^{2} + 60x\\right]_{0}^{10}\\) − 200 = 1400/3 − 200.",
-      "[1 mark] Maximum profit = 800/3 ≈ 266.67."
+      "[1 mark] Maximum profit = ₹ 800/3 thousand ≈ ₹ 266.67 thousand."
     ],
-    "finalAnswer": "x₀ = 10; maximum profit 800/3 ≈ 266.67",
+    "finalAnswer": "x₀ = 10; maximum profit ₹ 800/3 thousand ≈ ₹ 266.67 thousand",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2412,16 +2412,16 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "For a farm selling eggs in a competitive market, the marginal revenue and marginal cost functions are MR = 30 and MC = 6 + x/5 (in ₹), where x is the output, and the fixed cost is 1000. Find the profit-maximising output and the maximum profit.",
-    "answer": "x₀ = 120; maximum profit 440",
+    "questionText": "For a farm selling eggs in a competitive market, the marginal revenue and marginal cost functions are MR = 30 and MC = 6 + x/5 (in ₹), where x is the output, and the fixed cost is ₹ 1,000. Find the profit-maximising output and the maximum profit.",
+    "answer": "x₀ = 120; maximum profit ₹ 440",
     "solutionSteps": [
       "[1 mark] Profit is maximum where MR = MC: 30 = 6 + x/5, which gives x₀ = 120.",
       "[1 mark] The derivative of MR − MC at x₀ is −1/5 < 0, so the profit is maximum there.",
       "[1 mark] P(x₀) = \\(\\int_{0}^{120} \\left(-x/5 + 24\\right)dx\\) − (fixed cost).",
       "[1 mark] = \\(\\left[-x^{2}/10 + 24x\\right]_{0}^{120}\\) − 1000 = 1440 − 1000.",
-      "[1 mark] Maximum profit = 440."
+      "[1 mark] Maximum profit = ₹ 440."
     ],
-    "finalAnswer": "x₀ = 120; maximum profit 440",
+    "finalAnswer": "x₀ = 120; maximum profit ₹ 440",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2440,16 +2440,16 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Easy",
     "bloomSkill": "Applying",
-    "questionText": "Using integration, find the area of the region bounded by the curve y = x² + 2, the x-axis and the lines x = 1 and x = 3. Draw a rough sketch of the region.",
-    "answer": "38/3 sq units",
+    "questionText": "Draw a rough sketch of the region under the curve y = x² + 2 and above the x-axis between x = 0 and x = 3. Using integration, find (i) the area of the part of this region between x = 1 and x = 3, and (ii) the area of the part between x = 0 and x = 1, and hence the whole area.",
+    "answer": "(i) 38/3 sq units (ii) 7/3 sq units; whole area 15 sq units",
     "solutionSteps": [
-      "[1 mark] Diagram: the parabola y = x² + 2 lies above the x-axis; the region under it between x = 1 and x = 3 is shaded.",
-      "[1 mark] The curve is above the x-axis on [1, 3], so the area is \\(\\int_{1}^{3} (x^{2} + 2)\\,dx\\).",
-      "[1 mark] = \\(\\left[x^{3}/3 + 2x\\right]_{1}^{3}\\).",
-      "[1 mark] = (9 + 6) − (1/3 + 2).",
-      "[1 mark] = 15 − 7/3 = 38/3 sq units."
+      "[1 mark] Diagram: the parabola y = x² + 2 lies above the x-axis; the region under it from x = 0 to x = 3 is shaded, with the line x = 1 dividing it.",
+      "[1 mark] (i) Area = \\(\\int_{1}^{3} (x^{2} + 2)\\,dx\\) = \\(\\left[x^{3}/3 + 2x\\right]_{1}^{3}\\).",
+      "[1 mark] = (9 + 6) − (1/3 + 2) = 38/3 sq units.",
+      "[1 mark] (ii) Area = \\(\\int_{0}^{1} (x^{2} + 2)\\,dx\\) = 1/3 + 2 = 7/3 sq units.",
+      "[1 mark] Whole area = 38/3 + 7/3 = 15 sq units."
     ],
-    "finalAnswer": "38/3 sq units",
+    "finalAnswer": "(i) 38/3 sq units (ii) 7/3 sq units; whole area 15 sq units",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2634,15 +2634,15 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In a cinema's snack market, the demand function for popcorn tubs is p = 43 − x² and the supply function is p = 7 + 3x², where p is the price (in ₹) and x the number of tubs sold (in hundreds). Based on the above information, answer the following questions: (i) Find the equilibrium quantity and price. (ii) Find the total amount spent at equilibrium. (iii)(a) Find the consumer's surplus.",
-    "answer": "(i) x₀ = 3, p₀ = 34 (ii) 102 (iii)(a) CS = 18",
+    "questionText": "In a cinema's snack market, the demand function for popcorn tubs is p = 43 − x² and the supply function is p = 7 + 3x², where p is the price (in ₹) and x the number of tubs sold (in hundreds), so money amounts come out in ₹ hundred. Based on the above information, answer the following questions: (i) Find the equilibrium quantity and price. (ii) Find the total amount spent at equilibrium. (iii)(a) Find the consumer's surplus.",
+    "answer": "(i) x₀ = 3, p₀ = ₹ 34 (ii) ₹ 102 hundred = ₹ 10,200 (iii)(a) CS = ₹ 18 hundred = ₹ 1,800",
     "solutionSteps": [
       "[1 mark] (i) 43 − x² = 7 + 3x² gives 4x² = 36, so x₀ = 3 and p₀ = 34.",
-      "[1 mark] (ii) p₀x₀ = 34 × 3 = 102.",
+      "[1 mark] (ii) p₀x₀ = 34 × 3 = 102, i.e. ₹ 102 hundred = ₹ 10,200.",
       "[1 mark] (iii)(a) CS = \\(\\int_{0}^{3} (43 - x^{2})\\,dx\\) − 102 = (129 − 9) − 102.",
-      "[1 mark] CS = 18."
+      "[1 mark] CS = 18, i.e. ₹ 18 hundred = ₹ 1,800."
     ],
-    "finalAnswer": "(i) x₀ = 3, p₀ = 34 (ii) 102 (iii)(a) CS = 18",
+    "finalAnswer": "(i) x₀ = 3, p₀ = ₹ 34 (ii) ₹ 102 hundred = ₹ 10,200 (iii)(a) CS = ₹ 18 hundred = ₹ 1,800",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2661,15 +2661,15 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In a cinema's snack market, the demand function for popcorn tubs is p = 43 − x² and the supply function is p = 7 + 3x², where p is the price (in ₹) and x the number of tubs sold (in hundreds). Based on the above information, answer the following questions: (i) Find the equilibrium quantity and price. (ii) Find the total amount spent at equilibrium. (iii)(b) Find the producer's surplus.",
-    "answer": "(i) x₀ = 3, p₀ = 34 (ii) 102 (iii)(b) PS = 54",
+    "questionText": "In a cinema's snack market, the demand function for popcorn tubs is p = 43 − x² and the supply function is p = 7 + 3x², where p is the price (in ₹) and x the number of tubs sold (in hundreds), so money amounts come out in ₹ hundred. Based on the above information, answer the following questions: (i) Find the equilibrium quantity and price. (ii) Find the total amount spent at equilibrium. (iii)(b) Find the producer's surplus.",
+    "answer": "(i) x₀ = 3, p₀ = ₹ 34 (ii) ₹ 102 hundred = ₹ 10,200 (iii)(b) PS = ₹ 54 hundred = ₹ 5,400",
     "solutionSteps": [
       "[1 mark] (i) 43 − x² = 7 + 3x² gives 4x² = 36, so x₀ = 3 and p₀ = 34.",
-      "[1 mark] (ii) p₀x₀ = 34 × 3 = 102.",
+      "[1 mark] (ii) p₀x₀ = 34 × 3 = 102, i.e. ₹ 102 hundred = ₹ 10,200.",
       "[1 mark] (iii)(b) PS = 102 − \\(\\int_{0}^{3} (7 + 3x^{2})\\,dx\\) = 102 − (21 + 27).",
-      "[1 mark] PS = 54."
+      "[1 mark] PS = 54, i.e. ₹ 54 hundred = ₹ 5,400."
     ],
-    "finalAnswer": "(i) x₀ = 3, p₀ = 34 (ii) 102 (iii)(b) PS = 54",
+    "finalAnswer": "(i) x₀ = 3, p₀ = ₹ 34 (ii) ₹ 102 hundred = ₹ 10,200 (iii)(b) PS = ₹ 54 hundred = ₹ 5,400",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
