@@ -162,8 +162,9 @@ const TEMPLATE_CSS = `.lt-wsp [${STAMP_ATTR}="generated"] { visibility: hidden; 
 export function WorksheetPrintDoc({ ws, kind, code, renderSolutionFigure, watermark = true, packFile = false, templateMode = false, noEndCta = false }: WorksheetPrintDocProps) {
   const isAnswers = kind === "answers";
   const groups = groupBySection(ws.questions);
-  // Enough watermark tiles to cover a multi-page worksheet (overflow clips extras).
-  const wmCount = Math.min(300, Math.max(45, ws.questions.length * 6));
+  // WM-LIGHT-1 (owner, 12 Dec 2026: "too many times, minimise it") - ONE large mark roughly every half page, in a single
+  // column, instead of a dense 3-across tile grid. Enough marks for a long paper (overflow clips extras).
+  const wmCount = Math.min(80, Math.max(8, ws.questions.length));
   const secOf = new Map<number, string>(ws.questions.map((q) => [q.qNumber, String(q.section || "").toUpperCase()]));
 
   return (
@@ -449,8 +450,8 @@ const PRINT_CSS = `
 .lt-wsp__content { position: relative; z-index: 1; }
 
 .lt-wsp__wm { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
-  display: grid; grid-template-columns: repeat(3, 1fr); align-content: start; gap: 64px 0; padding-top: 70px; }
-.lt-wsp__wm span { font-family: var(--p-fd); font-weight: 600; font-size: 30px; color: var(--p-green);
+  display: grid; grid-template-columns: 1fr; align-content: start; gap: 460px 0; padding-top: 380px; }
+.lt-wsp__wm span { font-family: var(--p-fd); font-weight: 600; font-size: 64px; color: var(--p-green);
   transform: rotate(-30deg); text-align: center; letter-spacing: 0.05em; white-space: nowrap; }
 .lt-wsp__wm--light span { opacity: 0.05; }
 .lt-wsp__wm--key span { opacity: 0.10; }
