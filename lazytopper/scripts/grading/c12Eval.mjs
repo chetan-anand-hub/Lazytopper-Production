@@ -245,7 +245,8 @@ export function meteredCall(callGemini, log, { raw = false } = {}) {
   return async (m, contents, cfg) => {
     const parts = (contents && contents[0] && contents[0].parts) || [];
     const text = parts.filter((p) => typeof p.text === 'string').map((p) => p.text).join('');
-    const row = { kind: /Only find the answers\./.test(text) ? 'locate' : 'grade', chunk: (cfg && cfg.chunkKey) || null, attempt: (cfg && cfg.attempt) || 1,
+    // C12-GRADER-CONSENSUS-1: a consensus re-grade (chunkKey c12cons2:/c12cons3:) is its own kind, so its calls and tokens are counted apart.
+    const row = { kind: /Only find the answers\./.test(text) ? 'locate' : /^c12cons\d:/.test(String((cfg && cfg.chunkKey) || '')) ? 'consensus' : 'grade', chunk: (cfg && cfg.chunkKey) || null, attempt: (cfg && cfg.attempt) || 1,
       promptChars: text.length, timeoutMs: (cfg && cfg.timeoutMs) || null, ms: null, ok: false, promptTokens: null, outputTokens: null, thinkingTokens: null, finish: null, error: null };
     const t0 = Date.now();
     try {
@@ -253,7 +254,7 @@ export function meteredCall(callGemini, log, { raw = false } = {}) {
       const u = (out && out.raw && out.raw.usageMetadata) || (out && out.usageMetadata) || {};
       Object.assign(row, { ok: true, promptTokens: u.promptTokenCount ?? null, outputTokens: u.candidatesTokenCount ?? null, thinkingTokens: u.thoughtsTokenCount ?? null,
         finish: (out && out.finishReason) || (out && out.raw && out.raw.candidates && out.raw.candidates[0] && out.raw.candidates[0].finishReason) || null });
-      if (raw && row.kind === 'grade' && out && typeof out.text === 'string') row.rawText = out.text; // --raw: the model's reply, for offline replay fixtures
+      if (raw && row.kind !== 'locate' && out && typeof out.text === 'string') row.rawText = out.text; // --raw: the model's reply, for offline replay fixtures
       return out;
     } catch (e) {
       row.error = (e && (e.status ? 'HTTP ' + e.status + ' ' : '') + (e.gradingDeadline ? 'deadline ' : '') + String(e.message || e).slice(0, 120)) || 'error';
@@ -499,16 +500,21 @@ async function main() {
   if (cli.path === 'job') { const jt = timing.jobTiming(); console.log(`path: JOB (as the Test Series runner) · chunks of ${jt.chunkQuestions} · per call ${jt.perCallMs} ms · wall ${jt.wallMs} ms`); } else console.log('path: SYNC handler');
   const rows = [];
   const callLog = [];
+  // C12-GRADER-CONSENSUS-1: the core's numbers-only "[c12-consensus]" line (per question: run marks > chosen run, reason) is kept per run.
+  const consensusLines = [];
+  const log0 = console.log;
+  console.log = (...a) => { const t = a.map(String).join(' '); if (t.includes('[c12-consensus]')) consensusLines.push(t); log0(...a); };
   const runsByQuestion = new Map(); // `${request}:${qNumber}` -> { it, awarded: [] } (--repeat)
   for (const [n, r] of requests.entries()) {
     for (let rep = 1; rep <= cli.repeat; rep += 1) {
       const t0 = Date.now();
       calls.length = 0;
+      consensusLines.length = 0;
       const out = await runOne(wired, r.req);
       const body = out.body || {};
       console.log(`\n════ request ${n + 1}/${requests.length}${cli.repeat > 1 ? ' · run ' + rep + '/' + cli.repeat : ''} · ${out.path}${out.jobState ? ' (' + out.jobState + ')' : ''} · HTTP ${out.status} · ${Math.round((Date.now() - t0) / 100) / 10}s${body.ok === false ? ' · ' + (body.error || 'not ok') : ''}`);
       printCalls(calls);
-      callLog.push({ request: n + 1, run: rep, path: out.path, jobState: out.jobState || null, wallMs: Date.now() - t0, calls: calls.map((c) => ({ ...c })) });
+      callLog.push({ request: n + 1, run: rep, path: out.path, jobState: out.jobState || null, wallMs: Date.now() - t0, calls: calls.map((c) => ({ ...c })), consensus: [...consensusLines] });
       const results = Array.isArray(body.results) ? body.results : [];
       for (const it of r.items) {
         const qn = r.qMap ? 1 : it.qNumber;
