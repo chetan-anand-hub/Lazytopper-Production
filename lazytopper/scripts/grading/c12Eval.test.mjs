@@ -147,8 +147,10 @@ test('--repeat stability: per-question min / max / spread, run totals, and a 5-m
 
 test('C12-GRADER-CONSENSUS-1 through the REAL job path (stub model): the median run is used whole; scorecard, sheet and charge agree; consensus calls metered apart', async () => {
   const MARKS = { 1: 2, 2: 3, 3: 4, 4: 5 };
-  // run 1 / run 2 / run 3 marks per question: Q3 2/4/3 → 3 (run 3); Q4 5/2/2.5 → 2.5 (run 3); Q1, Q2 graded once.
-  const PLAN = { 1: { 1: 2, 2: 3, 3: 2, 4: 5 }, 2: { 3: 4, 4: 2 }, 3: { 3: 3, 4: 2.5 } };
+  // Only when needed: run 1's key check triggers Q3 (3/4 but the final answer wrong) and Q4 (2/5 but the final answer right).
+  // run 1 / run 2 / run 3 marks: Q3 3/1/2 → 2 (run 3); Q4 2/5/2.5 → 2.5 (run 3); Q1, Q2 graded once.
+  const PLAN = { 1: { 1: 2, 2: 3, 3: 3, 4: 2 }, 2: { 3: 1, 4: 5 }, 3: { 3: 2, 4: 2.5 } };
+  const FAC = { 3: false, 4: true };
   const spec = { kind: 'typed', name: 'e2e', paperKey: 'TS-C12S-FM1', subject: 'Maths' };
   const items = [1, 2, 3, 4].map((n) => ({ qNumber: n, questionId: 'C12-CONS-' + n, question: { questionText: 'Question ' + n + ' text', marks: MARKS[n], section: 'C' }, studentAnswer: 'typed answer ' + n, expected: { marks: 0 } }));
   const steps = (m, total, tag) => Array.from({ length: total }, (_, i) => {
@@ -159,7 +161,8 @@ test('C12-GRADER-CONSENSUS-1 through the REAL job path (stub model): the median 
   const stub = async (_m, contents, cfg) => {
     const nums = [...JSON.stringify(contents).matchAll(/ {2}Q(\d+)\. \[/g)].map((x) => Number(x[1]));
     const run = /^c12cons3:/.test(cfg.chunkKey) ? 3 : /^c12cons2:/.test(cfg.chunkKey) ? 2 : 1;
-    const results = nums.map((n) => ({ qNumber: n, couldNotRead: false, addressesQuestion: 'yes', annotatedSteps: steps(PLAN[run][n], MARKS[n], 'run' + run), teacherNote: 'run' + run }));
+    const results = nums.map((n) => ({ qNumber: n, couldNotRead: false, addressesQuestion: 'yes', annotatedSteps: steps(PLAN[run][n], MARKS[n], 'run' + run), teacherNote: 'run' + run,
+      ...(run === 1 && n in FAC ? { finalAnswerCorrect: FAC[n] } : {}) }));
     return { text: JSON.stringify({ results, summary: 'ok' }), raw: { usageMetadata: { thoughtsTokenCount: 7, candidatesTokenCount: 3, promptTokenCount: 11 } } };
   };
   const log = [];
@@ -167,13 +170,40 @@ test('C12-GRADER-CONSENSUS-1 through the REAL job path (stub model): the median 
   const out = await runOne(wired, buildRequest(spec, items, null), { pollMs: 10 });
   assert.equal(out.jobState, 'done');
   const body = out.body;
-  assert.deepEqual(body.results.map((r) => r.marksAwarded), [2, 3, 3, 2.5]);
+  assert.deepEqual(body.results.map((r) => r.marksAwarded), [2, 3, 2, 2.5]);
   assert.deepEqual(body.results.map((r) => r.annotatedSteps[0].teacherAnnotation.split(' ')[0]), ['run1', 'run1', 'run3', 'run3']);
   for (const r of body.results) assert.equal(r.annotatedSteps.reduce((s, x) => s + x.marksAwarded, 0), r.marksAwarded, 'sheet = question marks');
-  assert.equal(body.gradedMarksAwarded, 10.5, 'scorecard = sum of the chosen runs');
+  assert.equal(body.gradedMarksAwarded, 9.5, 'scorecard = sum of the chosen runs');
   assert.equal(body.gradedCount, 4);
   assert.equal(/consensus|"chosen"/.test(JSON.stringify(body)), false, 'the consensus record is internal');
   const job = [...wired.jobCtx.fs.docs.values()].map((d) => d && d.job).find(Boolean);
   assert.equal(job.chargedCount, 4, 'charged per graded question, exactly as without the consensus');
   assert.deepEqual(log.map((c) => c.kind).sort(), ['consensus', 'consensus', 'grade']);
+});
+
+test('C12-GRADER-CONSENSUS-1 ROUTE: the request body\'s pageQuality reaches the page trigger on the Class 12 job path (sanitised); without it, a clean paper makes no extra call', async () => {
+  const MARKS = { 1: 2, 2: 5 };
+  const spec = { kind: 'typed', name: 'pq', paperKey: 'TS-C12S-FM1', subject: 'Maths' };
+  const items = [1, 2].map((n) => ({ qNumber: n, questionId: 'C12-PQ-' + n, question: { questionText: 'Question ' + n + ' text', marks: MARKS[n], section: 'D' }, studentAnswer: 'typed answer ' + n, expected: { marks: 0 } }));
+  const steps = (m, total) => Array.from({ length: total }, (_, i) => {
+    const got = Math.max(0, Math.min(1, m - i));
+    return { description: 'Step ' + (i + 1), studentWork: 'line ' + (i + 1), status: got === 1 ? 'correct' : got > 0 ? 'partial' : 'incorrect', marksAwarded: got, marksDeducted: 1 - got,
+      teacherAnnotation: 's', mistakeType: got === 1 ? null : 'conceptual', correctedWorking: null };
+  });
+  const stub = async (_m, contents) => {
+    const nums = [...JSON.stringify(contents).matchAll(/ {2}Q(\d+)\. \[/g)].map((x) => Number(x[1]));
+    const results = nums.map((n) => ({ qNumber: n, couldNotRead: false, addressesQuestion: 'yes', annotatedSteps: steps(n === 2 ? 5 : 2, MARKS[n]), teacherNote: 'ok' }));
+    return { text: JSON.stringify({ results, summary: 'ok' }), raw: { usageMetadata: {} } };
+  };
+  const FLAG = [{ page: 3, small: true, blurry: false, junk: 1 }];
+  for (const [sp, pageQuality, want] of [[spec, FLAG, ['consensus', 'grade']], [spec, null, ['grade']], [spec, [{ page: 3, small: false, blurry: false }], ['grade']],
+    [{ ...spec, examClass: 10 }, FLAG, ['grade']]]) {
+    const log = [];
+    const wired = makeRoute(meteredCall(stub, log), { gemini: 'stub' }, { jobs: true });
+    const req = buildRequest(sp, items, null, { pageQuality });
+    const out = await runOne(wired, req, { pollMs: 10 });
+    assert.equal(out.jobState, 'done');
+    assert.deepEqual(out.body.results.map((r) => r.marksAwarded), [2, 5]);
+    assert.deepEqual(log.map((c) => c.kind).sort(), want, JSON.stringify([sp.examClass, pageQuality]));
+  }
 });
