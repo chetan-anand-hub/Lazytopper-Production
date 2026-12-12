@@ -195,4 +195,13 @@ describe("WorksheetPrintDoc - PDF-REBRAND-1: source tag, chips, key box", () => 
     cleanup();
     expect(render(<WorksheetPrintDoc ws={makeWs(1)} kind="questions" />).container.querySelector(".lt-wsp__wm")).not.toBeNull();
   });
+  it("WM-FREE-1: the watermark carries NO text (outlines in a CSS background), so a printed PDF never extracts 'LazyTopper' from it", () => {
+    const { container } = render(<WorksheetPrintDoc ws={makeWs(3)} kind="questions" />);
+    const wm = container.querySelector(".lt-wsp__wm") as HTMLElement;
+    expect(wm.querySelectorAll("span").length).toBeGreaterThanOrEqual(8);
+    expect(wm.textContent).toBe("");
+    const css = container.querySelector("style")?.textContent ?? "";
+    expect(css).toMatch(/\.lt-wsp__wm span \{[^}]*background: url\("data:image\/svg\+xml,/);
+    expect(css).not.toMatch(/\.lt-wsp__wm span \{[^}]*font-size/);
+  });
 });

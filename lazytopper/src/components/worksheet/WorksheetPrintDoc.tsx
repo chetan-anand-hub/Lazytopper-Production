@@ -4,6 +4,7 @@ import { PRINT_FIGURE_CSS, PrintQuestionFigures, type RenderSolutionFigure } fro
 import type { PersistedWorksheet, PersistedWorksheetQuestion } from "../../services/worksheetSessionStore";
 import { BRAND_MARK_SRC } from "../../config/brandMark";
 import { STAMP_ATTR } from "./pdfTemplateMarks";
+import { WM_GLYPH_ASCENT, WM_GLYPH_DESCENT, WM_GLYPH_PATH, WM_GLYPH_UPM, WM_GLYPH_WIDTH } from "./watermarkGlyphs";
 import { isObjectiveSteps, stripStepMarks } from "../../lib/marks/objectiveSteps";
 
 const BRAND_WORDMARK_SRC = BRAND_MARK_SRC.replace(/[^/]+$/, "lazytopper-wordmark.png"); // public/brand/ - the owner's script wordmark
@@ -176,7 +177,7 @@ export function WorksheetPrintDoc({ ws, kind, code, renderSolutionFigure, waterm
       {watermark && (
         <div className={`lt-wsp__wm ${isAnswers ? "lt-wsp__wm--key" : "lt-wsp__wm--light"}`} aria-hidden="true">
           {Array.from({ length: wmCount }).map((_, i) => (
-            <span key={i}>LazyTopper</span>
+            <span key={i} />
           ))}
         </div>
       )}
@@ -424,6 +425,17 @@ function AnswerBlock({ q, section, renderSolutionFigure }: { q: PersistedWorkshe
   );
 }
 
+// WM-LIGHT-1 / WM-FREE-1 (owner, 12 Dec 2026) - the watermark word is drawn from glyph OUTLINES (watermarkGlyphs.ts: Fraunces 700, the
+// face the site loads, with the old 0.05em letter-spacing) as an SVG background, never as text: a PDF printed from this page (Chrome
+// page.pdf for the free PDFs) must not carry "LazyTopper" as extractable text inside the questions. Same look as the old text mark:
+// 64px, --p-green (hsl(152, 55%, 30%) = #22774F), rotated -30deg, centred in a 64px x line-height 1.6 box.
+const WM_FONT_PX = 64;
+const WM_W_PX = +((WM_GLYPH_WIDTH / WM_GLYPH_UPM) * WM_FONT_PX).toFixed(2);
+const WM_H_PX = +(((WM_GLYPH_ASCENT - WM_GLYPH_DESCENT) / WM_GLYPH_UPM) * WM_FONT_PX).toFixed(2);
+const WM_LINE_PX = +(WM_FONT_PX * 1.6).toFixed(2);
+const WM_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${-WM_GLYPH_ASCENT} ${WM_GLYPH_WIDTH} ${WM_GLYPH_ASCENT - WM_GLYPH_DESCENT}"><path fill="#22774F" d="${WM_GLYPH_PATH}"/></svg>`;
+const WM_BG = `url("data:image/svg+xml,${encodeURIComponent(WM_SVG)}")`;
+
 const PRINT_CSS = `
 .lt-wsp {
   --p-accent: #3fbf82;
@@ -451,8 +463,8 @@ const PRINT_CSS = `
 
 .lt-wsp__wm { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
   display: grid; grid-template-columns: 1fr; align-content: start; gap: 460px 0; padding-top: 380px; }
-.lt-wsp__wm span { font-family: var(--p-fd); font-weight: 600; font-size: 64px; color: var(--p-green);
-  transform: rotate(-30deg); text-align: center; letter-spacing: 0.05em; white-space: nowrap; }
+.lt-wsp__wm span { display: block; height: ${WM_LINE_PX}px; transform: rotate(-30deg);
+  background: ${WM_BG} center / ${WM_W_PX}px ${WM_H_PX}px no-repeat; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .lt-wsp__wm--light span { opacity: 0.05; }
 .lt-wsp__wm--key span { opacity: 0.10; }
 
