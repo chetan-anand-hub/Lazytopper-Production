@@ -762,12 +762,16 @@ function createGradingCore(deps) {
       paperHasAnyTyped: questions.some((q) => String((q && q.textAnswer) || '').trim().length > 0),
       paperAnyScheme: questions.some((q) => Array.isArray(q.solutionSteps) && q.solutionSteps.length > 0),
     };
-    // C12-GRADER-CONSENSUS-1: run 2 starts NOW, beside run 1 (it does not need run 1's reply). Never rejects.
+    // C12-GRADER-CONSENSUS-1 (only when needed): trigger (a) — a flagged page holds the answer — is known now (the request's
+    // pageQuality + the locate map), so THOSE questions' run 2 starts NOW, beside run 1. Triggers (b)/(c) need run 1's reply
+    // (finishConsensus). Never rejects.
     const consensusMeters = [];
     const consensusCalls = { n: 0 };
-    const consensusRun2 = consensusIds.length > 0
-      ? runConsensusPass({ run: 2, ids: consensusIds, questions, chunks, ctx, job, callDeadlineAt, normCtx, consensusMeters, consensusCalls, minLeftMs: timing.minRetryMs })
-      : null;
+    const flaggedPages = consensusIds.length > 0 ? c12Consensus.flaggedPagesOf(input.pageQuality) : new Set();
+    const earlyIds = consensusIds.filter((i) => c12Consensus.pageTrigger(questions[i], located, flaggedPages));
+    const consensusRun2 = earlyIds.length > 0
+      ? runConsensusPass({ run: 2, ids: earlyIds, questions, chunks, ctx, job, callDeadlineAt, normCtx, consensusMeters, consensusCalls, minLeftMs: timing.minRetryMs })
+      : Promise.resolve(new Map());
     const settled = await Promise.allSettled(chunks.map((c) => {
       const p = gradeChunk(c, ctx);
       if (!onPartSettled) return p;
@@ -888,8 +892,8 @@ function createGradingCore(deps) {
     ));
     // C12-GRADER-CONSENSUS-1: the comparison (and any third run) runs BESIDE the second look below: the consensus replaces only rows
     // run 1 GRADED, the second look only rows it did not, so the two never touch the same question. Never rejects.
-    const consensusDone = consensusRun2
-      ? finishConsensus({ ids: consensusIds, run2: consensusRun2, results, questions, chunks, ctx, job, callDeadlineAt, normCtx, consensusMeters, consensusCalls, label, timingSink })
+    const consensusDone = consensusIds.length > 0
+      ? finishConsensus({ ids: consensusIds, earlyIds, run2: consensusRun2, results, questions, chunks, ctx, job, callDeadlineAt, normCtx, consensusMeters, consensusCalls, label, timingSink })
         .catch((e) => { console.warn(label + ' c12 consensus failed (first grading kept): ' + (e && e.message ? e.message : e)); })
       : null;
     // GRADE-SECOND-LOOK-1 — ONE extra call on a one-document paper whose first reading left questions
@@ -986,13 +990,29 @@ function createGradingCore(deps) {
   }
 
   /**
-   * C12-GRADER-CONSENSUS-1 — compare run 1 (the paper's results) with run 2; where they differ by more than 1 mark, run 3 decides and
-   * the median-total run is used WHOLE. Mutates `results` only at the indices whose chosen run is 2 or 3; every compared question's
-   * final result carries the internal, NON-enumerable `_consensus` = { runs: [marks…], chosen, reason } (never serialised to a student).
+   * C12-GRADER-CONSENSUS-1 — decide which eligible questions are re-graded (only when needed: the page trigger started its run 2
+   * beside run 1; the key / legibility triggers read run 1's result and start theirs now, with at least RUN3_MIN_MS left), compare,
+   * and where run 1 and run 2 differ by more than 1 mark run 3 decides and the median-total run is used WHOLE. Mutates `results` only
+   * at the indices whose chosen run is 2 or 3; every compared question's final result carries the internal, NON-enumerable
+   * `_consensus` = { runs: [marks…], chosen, reason, triggers } (never serialised to a student).
    */
-  async function finishConsensus({ ids, run2, results, questions, chunks, ctx, job, callDeadlineAt, normCtx, consensusMeters, consensusCalls, label, timingSink }) {
-    const second = await run2;
-    const compared = ids.filter((i) => c12Consensus.gradedMarksOf(results[i]) !== null);
+  async function finishConsensus({ ids, earlyIds, run2, results, questions, chunks, ctx, job, callDeadlineAt, normCtx, consensusMeters, consensusCalls, label, timingSink }) {
+    const early = new Set(earlyIds);
+    const triggersOf = new Map();
+    for (const i of ids) {
+      if (c12Consensus.gradedMarksOf(results[i]) === null) continue; // not graded by run 1: nothing to compare (kept as today)
+      const t = (early.has(i) ? ['page'] : []).concat(c12Consensus.resultTriggers(questions[i], results[i]));
+      if (t.length > 0) triggersOf.set(i, t);
+    }
+    const lateIds = [...triggersOf.keys()].filter((i) => !early.has(i));
+    const [firstPass, latePass] = await Promise.all([
+      run2,
+      lateIds.length > 0
+        ? runConsensusPass({ run: 2, ids: lateIds, questions, chunks, ctx, job, callDeadlineAt, normCtx, consensusMeters, consensusCalls, minLeftMs: c12Consensus.RUN3_MIN_MS })
+        : Promise.resolve(new Map()),
+    ]);
+    const second = new Map([...firstPass, ...latePass]);
+    const compared = [...triggersOf.keys()];
     const runs = new Map(compared.map((i) => [i, [results[i], second.get(i) || null]]));
     const marksOf = (i) => runs.get(i).map((r) => c12Consensus.gradedMarksOf(r));
     const third = compared.filter((i) => c12Consensus.decide(marksOf(i)).needThird);
@@ -1004,19 +1024,25 @@ function createGradingCore(deps) {
     let changed = 0;
     let agreed = 0;
     let fallback = 0;
+    const byTrigger = { page: 0, key: 0, legibility: 0 };
     const lines = [];
     for (const i of compared) {
       const m = marksOf(i);
       const { chosen, reason } = c12Consensus.decide(m);
+      const triggers = triggersOf.get(i);
+      for (const t of triggers) byTrigger[t] += 1;
       if (reason === 'agree') agreed += 1;
       if (reason === 'second-unusable' || reason === 'third-unusable') fallback += 1;
       if (chosen !== 1) { results[i] = runs.get(i)[chosen - 1]; changed += 1; }
-      Object.defineProperty(results[i], '_consensus', { value: Object.freeze({ runs: m, chosen, reason }), configurable: true });
-      lines.push('q' + i + ' ' + m.map((v) => (v === null ? '-' : String(v))).join('/') + '>' + chosen + ' ' + reason);
+      Object.defineProperty(results[i], '_consensus', { value: Object.freeze({ runs: m, chosen, reason, triggers: Object.freeze(triggers.slice()) }), configurable: true });
+      lines.push('q' + i + ' [' + triggers.join('+') + '] ' + m.map((v) => (v === null ? '-' : String(v))).join('/') + '>' + chosen + ' ' + reason);
     }
-    // Numbers only (question position, marks, run, reason) — never content.
-    console.log(label + ' [c12-consensus] ' + compared.length + ' compared, ' + consensusCalls.n + ' extra call(s): ' + lines.join('; '));
-    if (timingSink) timingSink.consensus = { compared: compared.length, calls: consensusCalls.n, agreed, third: third.length, changed, fallback };
+    // Numbers only (question position, trigger names, marks, run, reason) — never content.
+    console.log(label + ' [c12-consensus] ' + ids.length + ' eligible, ' + compared.length + ' triggered, ' + consensusCalls.n + ' extra call(s)' + (lines.length ? ': ' + lines.join('; ') : ''));
+    if (timingSink) {
+      timingSink.consensus = { eligible: ids.length, compared: compared.length, calls: consensusCalls.n, agreed, third: third.length, changed, fallback,
+        page: byTrigger.page, key: byTrigger.key, legibility: byTrigger.legibility };
+    }
   }
 
   /**
