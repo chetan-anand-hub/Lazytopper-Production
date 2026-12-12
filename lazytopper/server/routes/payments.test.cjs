@@ -3238,3 +3238,64 @@ test('CLICKID-1 · a valid adClick is stored on the order with a 90-day expiry; 
   assert.equal(off.db.read(`payOrders/${o2.orderId}`).adClick, undefined);
   assert.deepEqual(off.db.read(`payOrders/${o2.orderId}`).source, { utm_source: 'google' });
 });
+
+/* ══════════════════════════════════════════════════════════════════════════
+   STAGING-SWITCH-1 - LT_STAGING refuses payment order creation unless the Razorpay key id starts with rzp_test_
+   ══════════════════════════════════════════════════════════════════════════ */
+
+test('STAGING-SWITCH-1 · LT_STAGING + a live key id -> 503 and NO Razorpay order; a rzp_test_ key (KEY_ID) still creates; unset is unchanged', async (t) => {
+  const rzp = fakeRazorpay();
+  const live = await startRoutes({ env: { ...ENV_ON, LT_STAGING: '1', STAGING_ALLOWED_UIDS: 'u1', RAZORPAY_KEY_ID: 'rzp_live_abc123' }, rzp });
+  t.after(live.close);
+  const r = await request(live.port, PAY_ORDER_PATH, { body: { passType: 'till_boards' }, headers: asUid('u1') });
+  assert.equal(r.status, 503);
+  assert.equal(r.json.error, 'staging_live_keys_refused');
+  assert.equal(live.db.read('payOrders'), undefined, 'no order may be stored');
+  const test = await startRoutes({ env: { ...ENV_ON, LT_STAGING: '1', STAGING_ALLOWED_UIDS: 'u1' } });
+  t.after(test.close);
+  assert.ok((await createOrder(test, 'u1', 'till_boards')).orderId);
+  const plain = await startRoutes({ env: { ...ENV_ON } });
+  t.after(plain.close);
+  assert.ok((await createOrder(plain, 'u1', 'till_boards')).orderId, 'control: production behaviour is unchanged');
+});
+
+test('STAGING-SWITCH-1 · grants (verify, status, webhook) and writes happen ONLY for an allow-listed uid; any other uid -> 403, nothing granted, no payOrders write', async (t) => {
+  const rzp = fakeRazorpay();
+  const db = memoryFirestore();
+  // Orders for u1 (allow-listed) and u2 (not) are created by a NON-staging server on the shared db (as real students' would be).
+  const plain = await startRoutes({ db, rzp });
+  t.after(plain.close);
+  const o1 = (await createOrder(plain, 'u1', 'till_boards')).orderId;
+  const o2 = (await createOrder(plain, 'u2', 'till_boards')).orderId;
+  const p1 = rzp.pay(o1);
+  const p2 = rzp.pay(o2);
+  const staging = await startRoutes({ db, rzp, env: { ...ENV_ON, LT_STAGING: '1', STAGING_ALLOWED_UIDS: 'u1, u9' } });
+  t.after(staging.close);
+  const snapshot = () => JSON.stringify(db.read(`payOrders/${o2}`));
+  const before2 = snapshot();
+  const orig = console.log;
+  console.log = () => {};
+  try {
+    // u2 on every grant path
+    const v = await request(staging.port, PAY_VERIFY_PATH, { body: { orderId: o2, paymentId: p2.id, signature: checkoutSig(o2, p2.id) }, headers: asUid('u2') });
+    assert.equal(v.status, 403, v.text);
+    assert.equal(v.json.error, 'staging_uid_not_allowed');
+    const st = await request(staging.port, PAY_STATUS_PATH, { body: { orderId: o2 }, headers: asUid('u2') });
+    assert.equal(st.status, 403, st.text);
+    const wh = await sendWebhook(staging, webhookBody(p2));
+    assert.equal(wh.status, 403, wh.text);
+    const wf = await sendWebhook(staging, webhookBody(failedPayment(o2), 'payment.failed'));
+    assert.equal(wf.status, 200);
+    const nu = await request(staging.port, PAY_ORDER_PATH, { body: { passType: 'till_boards' }, headers: asUid('u2') });
+    assert.equal(nu.status, 403, nu.text);
+  } finally {
+    console.log = orig;
+  }
+  assert.equal(snapshot(), before2, 'the u2 order doc must be byte-identical (no status change, no lastFailure)');
+  assert.equal(db.read('subscriptions/u2'), undefined, 'no grant for u2');
+  assert.equal([...db.docs.keys()].filter((k) => k.startsWith('payOrders/')).length, 2, 'no new order');
+  // u1 (allow-listed) is granted exactly as before.
+  const v1 = await request(staging.port, PAY_VERIFY_PATH, { body: { orderId: o1, paymentId: p1.id, signature: checkoutSig(o1, p1.id) }, headers: asUid('u1') });
+  assert.equal(v1.status, 200, v1.text);
+  assert.ok(db.read('subscriptions/u1'), 'the allow-listed uid is granted');
+});

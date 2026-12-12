@@ -248,6 +248,7 @@ function createUnclaimedSweeper(deps = {}) {
 
   /** On boot (after a short delay) and then on an interval. Returns stop(). Arms nothing when both switches are off. */
   function start({ intervalMs } = {}) {
+    if (require('./stagingMode.cjs').isStaging(env)) { require('./stagingMode.cjs').logSuppressed('unclaimed-order sweeper (scheduler not armed)'); return () => {}; } // STAGING-SWITCH-1
     if (isSweepDisabled(env) && isAlertDisabled(env)) {
       log('[unclaimed] OFF (UNCLAIMED_SWEEP_DISABLED and UNCLAIMED_ALERT_DISABLED set) - nothing scheduled.');
       return () => {};

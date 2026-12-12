@@ -165,6 +165,9 @@ export const NOT_GRADED_TRY_AGAIN_COPY = "We couldn't grade this question this t
  *  (server restart) before this question was marked. Not charged; the page offers "grade the
  *  remaining N". Wording from the contract's own example; owner wording check pending. */
 export const NOT_GRADED_INTERRUPTED_COPY = "Not graded — the check was interrupted before this question was marked. You have not been charged for it";
+/** GRADE-INTERRUPT-1 — what a RESULT row says for a question the interrupted check never reached: not the student's doing, so
+ *  never "Not attempted" and never a mistake; the way forward is a free upload of those pages. */
+export const NOT_MARKED_YET_INTERRUPTED_COPY = "Not marked yet — the check was interrupted. Upload these pages again to mark them (free).";
 
 /** SUBJECT-SCOPE-1 — the checked subjects and a mixed paper's row for another subject. MIRRORS of
  *  config/subjectScope.ts (SUBJECTS_PHRASE / OUT_OF_SCOPE_ROW_COPY), kept here because this module
@@ -498,7 +501,7 @@ export function gradeStateCopy(q: GradedQuestionLike | null | undefined): string
     case "not-graded":
       {
       const reason = notGradedReasonOf(q);
-      if (reason === "interrupted") return NOT_GRADED_INTERRUPTED_COPY;
+      if (reason === "interrupted") return NOT_MARKED_YET_INTERRUPTED_COPY;
       // SUBJECT-SCOPE-1 — a question from another subject: never "try again" (it will not be checked).
       if (reason === "outOfScope") return OUT_OF_SCOPE_COPY;
       return reason === "withheld" ? NOT_GRADED_WITHHELD_COPY : NOT_GRADED_TRY_AGAIN_COPY;
