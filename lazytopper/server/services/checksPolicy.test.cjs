@@ -409,3 +409,59 @@ test('paperCheckState: the server key for a re-check / report - Test Series owne
   const old = setup({ seed: { 'subscriptions/u1': premiumSub(CUTOFF - DAY) } });
   assert.equal(await old.checks.paperCheckState('u1', 'fm-mz9k2a-x1y2z3', true), null);
 });
+
+/* ── SYNC-TRUNK-2 (trunk d1f6ae8d into dev/class12): the Class 10 policy never reaches a Class 12 paper ─────────────────────────────
+   A v2 (new) Class 10 buyer who also owns a Class 12 pack: the Class 12 family keeps dev/class12's rules - 2 checks per paper, no
+   policy fields in its status, no unread free re-mark, no Rs 29 re-check / Class 10 report key (lane C12-CHECKS-1 decides those). */
+const { c12PackIdOf } = require('./packProducts.cjs');
+const C12_TEXT = 'Evaluate the integral of 1/x from 1 to e.';
+const C12_MANIFEST = indexManifest([
+  ...MANIFEST.papers.map((p) => ({ ...p })),
+  { key: 'TS12S-FM-01', paperCode: 'FM-01', worksheetIdPrefix: 'fm-tsc12s-1--', family: 'c12-std', questionIds: ['c12-std-a1', 'c12-std-b1'],
+    sectionBEQuestionIds: ['c12-std-b1'], textHashes: { 'c12-std-b1': canonicalQuestionTextHash(C12_TEXT) } },
+]);
+const C12_BODY = { worksheetId: 'fm-tsc12s-1--mz1abc-7f3', questions: [{ qNumber: 26, questionId: 'c12-std-b1', questionText: C12_TEXT, marks: 5 }] };
+const c12Pack = () => ({ packId: c12PackIdOf('test_series_c12_std'), sku: 'test_series_c12_std', target: 'all', pricePaidInr: 1499, paidAt: new Date(CUTOFF + DAY).toISOString(), orderId: 'order_c12' });
+function c12Setup(extraUser = {}) {
+  const db = memoryDb({
+    'packEntitlements/u1/packs/test_series:all': tsPack(CUTOFF + DAY),
+    [`packEntitlements/u1/packs/${c12PackIdOf('test_series_c12_std')}`]: c12Pack(),
+    'packEntitlements/u1': extraUser,
+  });
+  const checks = createTestSeriesChecks({ adminFirestore: db, telemetry: { increment() {} }, now: () => NOW, manifest: C12_MANIFEST, readBody: async (r) => r.body, env: ENV_LIVE });
+  return { db, checks };
+}
+
+test('SYNC-TRUNK-2: a v2 Class 10 buyer\'s Class 12 paper keeps 2 checks; the Class 12 status carries no Class 10 policy fields', async () => {
+  const s = c12Setup();
+  assert.equal(s.checks.manifest.byKey.get('TS12S-FM-01').family, 'c12-std');
+  for (let i = 0; i < 2; i += 1) {
+    const res = fakeRes();
+    const v = await s.checks.decide(reqWith(C12_BODY), res, 'u1');
+    assert.deepEqual([v.kind, v.allowed, v.examClass], ['admitted', 2, 12], `check ${i + 1}`);
+    res.serve(200, 1);
+    await settle();
+  }
+  assert.equal((await s.checks.decide(reqWith(C12_BODY), fakeRes(), 'u1')).reason, 'exhausted');
+  const c12 = await s.checks.status('u1', 'c12-std');
+  assert.deepEqual(Object.keys(c12).sort(), ['active', 'checksPerPaper', 'owned', 'used', 'validUntilMs']);
+  assert.deepEqual([c12.checksPerPaper, c12.used], [2, { 'TS12S-FM-01': 2 }]);
+  const c10 = await s.checks.status('u1');
+  assert.deepEqual([c10.policy, c10.checksPerFullPaper], ['v2', 1], 'the Class 10 status still carries the policy');
+});
+
+test('SYNC-TRUNK-2: a Class 12 check never records unread answers (no free re-mark); paperCheckState is null for a Class 12 paper', async () => {
+  const s = c12Setup();
+  const res = fakeRes();
+  const v = await s.checks.decide(reqWith(C12_BODY, { prefer: 'respond-async' }), res, 'u1');
+  assert.equal(v.kind, 'admitted');
+  const ref = require('./testSeriesChecks.cjs').testSeriesDeferredOf(res);
+  res.statusCode = 202;
+  res.end();
+  s.checks.settleDeferred({ testSeries: ref }, 1, { questions: [26] });
+  await settle();
+  assert.equal(committed(s.db, 'TS12S-FM-01'), 1);
+  assert.equal((s.db.read('packEntitlements/u1') || {})[UNREAD_FIELD], undefined, 'no unread list for a Class 12 paper');
+  assert.equal(await s.checks.paperCheckState('u1', C12_BODY.worksheetId, false), null);
+  assert.equal(await s.checks.paperCheckState('u1', C12_BODY.worksheetId, true), null);
+});
