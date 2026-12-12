@@ -32,6 +32,8 @@ describe("PAY-DROPOFF-1 · every Razorpay sheet is built from the instrumented c
     const constructing = files.filter((f) => /new Razorpay\(/.test(f.code)).map((f) => f.p).sort();
     expect(constructing).toEqual([
       "components/topup/topupBuy.ts",
+      // dev/class12: the Class 12 Test Series checkout (checked by the next test: it takes loadCheckoutScript()).
+      "lib/testSeriesC12/c12Checkout.ts",
       "services/checkout.ts",
       "services/checkoutWho.ts",
       "services/guestPay.ts",
