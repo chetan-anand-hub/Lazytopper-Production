@@ -1132,7 +1132,7 @@ export const C12A_DIFFERENTIATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : If y = \\(e^{2x}\\), then \\(\\frac{d^{2}y}{dx^{2}}\\) − 4y = 0. Reason (R) : The second derivative of \\(e^{2x}\\) is a constant multiple of \\(e^{2x}\\).",
+    "questionText": "Assertion (A) : If y = \\(e^{2x}\\), then \\(\\frac{d^{2}y}{dx^{2}}\\) − 4y = 0. Reason (R) : For every \\(k \\neq 0\\), the second derivative of \\(e^{kx}\\) is a positive multiple of \\(e^{kx}\\).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
