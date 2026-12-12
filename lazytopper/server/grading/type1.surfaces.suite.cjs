@@ -26,13 +26,7 @@ const Q25 = require('../eval/golden/fixtures/grader-quality-1.ws-m-mix-02.json')
 
 const CASES = Object.fromEntries(FIX.cases.map((c) => [c.id, c]));
 const clone = (x) => JSON.parse(JSON.stringify(x));
-// GRADER-SETUP-B-1: the fixtures are synthetic and carry no key of their own, so the planner job's stored final answer (another
-// question's — Quick Practice and Full Mock carry one) is cleared, as rulings.surfaces.suite.cjs's withMarks does. Under the
-// 12 Dec 2026 ruling (B5) a key mismatch zeroes the untyped step stating the answer, so a stale key would test the wrong thing.
-const withMarks = (marks, text) => (view, req) => {
-  view.marks = marks; view.questionText = text;
-  if (req && req.questions) { if ('finalAnswer' in view) view.finalAnswer = null; } else if (req && 'finalAnswer' in req) req.finalAnswer = null;
-};
+const withMarks = (marks, text) => (view) => { view.marks = marks; view.questionText = text; };
 const typesOf = (out) => out.annotatedSteps.map((st) => [st.status, st.marksAwarded, st.mistakeType]);
 const run = (s, c, { steps, acceptsV2 = true, text, marks } = {}) => drive(s, {
   mutateTarget: withMarks(marks || c.marks, text || c.questionText), targetSteps: () => clone(steps || c.modelReply), acceptsV2,

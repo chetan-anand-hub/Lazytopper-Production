@@ -33,8 +33,18 @@ const { readEquations, atomsOf } = require('./chemEquation.cjs');
 const { statusContradiction } = require('./statusContradiction.cjs');
 // Kill switch, read PER GRADE (like GRADER_TYPE_1_DISABLED): GRADER_SETUP_B_DISABLED=1 restores the previous behaviour exactly.
 const setupBDisabled = () => process.env.GRADER_SETUP_B_DISABLED === '1';
-// SETUP-B (B3): a verification / check step, by the model's own step description (the field the blank-reason rules read).
-const VERIFY_STEP = /\b(?:verif\w*|check\w*)\b/i;
+// SETUP-B (B3): a verification / check OF THE ANSWER, by the model's own step description (the field the blank-reason rules
+// read) — "verify", "verification", "checking", "check(s) the answer / solution / result" — never "check the discriminant".
+const VERIFY_STEP = /\b(?:verif(?:y|ies|ied|ying|ication)|checking|checks?\s+(?:of\s+)?(?:the\s+|your\s+|my\s+)?(?:final\s+)?(?:answer|solution|result)s?)\b/i;
+// SETUP-B (B1, review of #2089): the follow-through is closed only by a MATHS, VALUE-PRODUCING set-up — a step whose work forms
+// an equation / substitution ("=") — never by a wrong REASON in a proof or a Science explanation.
+const REASON_STEP_DESC = /\b(?:reason\w*|justif\w*|explain\w*|explanation|conclu\w*|proofs?|prov(?:e|es|ed|ing)|statement|stat(?:e|es|ing)\s+(?:the\s+)?(?:theorem|property|principle|law))\b/i;
+const isMathsSubject = (subject) => /\bmath/i.test(String(subject || ''));
+const isValueSetUp = (s) => /=/.test(String(s.studentWork || '')) && !REASON_STEP_DESC.test(String(s.description || ''));
+// SETUP-B (B5, review of #2089): the KEY-MISMATCH trigger stays OFF until every surface's per-question key is proven to be that
+// question's own key (Quick Practice passes the bank row's own finalAnswer — quickPracticeSessionService.ts buildBatchQuestionInput
+// — but bank keys are known to disagree with their own steps, FU-BANK-VSA004-KEY-STEPS-MISMATCH). Opt in: GRADER_SETUP_B_KEY_MISMATCH=1.
+const setupBKeyMismatchEnabled = () => process.env.GRADER_SETUP_B_KEY_MISMATCH === '1';
 
 const TYPES = R.MISTAKE_TYPES;
 const VALID_TYPES = new Set(TYPES);
@@ -1714,7 +1724,8 @@ function snapOneMarkQuestion(steps, right) {
 }
 
 /** GRADER-SETUP-B-1 (B5, owner ruling 12 Dec 2026: "wrong final answer, every step ticked"). The final answer is WRONG — the
- *  stored key does not match it (keyCheck 'mismatch'), or, on a question with ONE part, the model STATED finalAnswerCorrect false —
+ *  stored key does not match it (keyCheck 'mismatch' — only with GRADER_SETUP_B_KEY_MISMATCH=1, default OFF), or the model STATED
+ *  finalAnswerCorrect false; on a question with ONE part only, and never after an arithmetic flag —
  *  and EVERY other step of that part earned its marks: no step records what went wrong (a copied / performed slip, typed or
  *  flagged by the arithmetic check; a carried value `_ecf`; a wrong set-up "conceptual" — interpretation, stated in the PR: the
  *  cause IS recorded and whether the answer depends on it is the model's call under option B; or a missing / wrong step the model
@@ -1723,15 +1734,19 @@ function snapOneMarkQuestion(steps, right) {
  *  (ticked, or part-marked with no recorded reason); a key that MATCHES outranks a stated "wrong". Skipped: a departure or a fudged factorisation (their own rules zero the work), a step already zeroed, a step
  *  that earned nothing. The step that states the answer is the last worked step whose work contains the quoted final
  *  answer, else the last worked step. Returns the step it zeroed, or null. */
-function setupBWrongFinalAnswer(steps, { raw, zeroedBy, keyCheck, finalAnswerCorrect, departures, fudged }) {
-  if (departures.length || fudged) return null;
+function setupBWrongFinalAnswer(steps, { raw, zeroedBy, keyCheck, finalAnswerCorrect, departures, fudged, arithmeticFlags = 0 }) {
+  // the same skips as restoreEquivalentFinalAnswer: after a departure, a fudged line or an arithmetic flag the equal-form give-back
+  // never ran, so a key "mismatch" there may be an equal form — today's −½ cap stands.
+  if (departures.length || fudged || arithmeticFlags > 0) return null;
   const worked = steps.filter((s) => s && !['withdrawn', 'unattempted', 'missing'].includes(s.status) && String(s.studentWork || '').trim());
   if (!worked.length) return null;
   // the model's STATED verdict only (a verdict derived from the last step's status is not a statement that the answer is wrong)
   const statedWrong = Boolean(raw) && (raw.finalAnswerCorrect === false || raw.finalAnswerCorrect === 'false') && finalAnswerCorrect === false;
   const parts = new Set(steps.filter((s) => s && s.status !== 'withdrawn').map((s) => partKey(s.part)));
   // a key that MATCHES the answer outranks the model's verdict (its "wrong" is then about something else — a rejected root, a term)
-  const wrong = keyCheck === 'mismatch' || (statedWrong && keyCheck !== 'match' && parts.size === 1);
+  // ONE part only, on either trigger; the key-mismatch trigger only when opted in (setupBKeyMismatchEnabled, above).
+  const keyTrigger = keyCheck === 'mismatch' && setupBKeyMismatchEnabled();
+  const wrong = parts.size <= 1 && (keyTrigger || (statedWrong && keyCheck !== 'match'));
   if (!wrong) return null;
   const norm = (t) => String(t || '').replace(/\s+/g, '').toLowerCase();
   const quoted = norm(raw && raw.studentFinalAnswer);
@@ -1745,7 +1760,7 @@ function setupBWrongFinalAnswer(steps, { raw, zeroedBy, keyCheck, finalAnswerCor
   // format loss ("presentation") explains nothing; against the model's verdict alone it may be the very thing it judged wrong
   // (golden GS-M10-a: the conclusion line missing; GS-S06-b: "clotting cells" for platelets).
   const explained = steps.some((t, j) => j !== at && partKey(t.part) === k && !zeroedBy.has(j) && t.status !== 'withdrawn'
-    && (t._ecf || ((keyCheck !== 'mismatch' || t.mistakeType !== 'presentation')
+    && (t._ecf || ((!keyTrigger || t.mistakeType !== 'presentation')
       && ((Number(t._available) || 0) > (Number(t.marksAwarded) || 0) || Number(t.marksDeducted) > 0 || ['missing', 'incorrect', 'partial', 'unattempted'].includes(t.status)))));
   if (explained) return null;
   answerStep.marksAwarded = 0;
@@ -2114,6 +2129,7 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
     // wrong set-up, not on a carried value — and a later copied / performed slip in that part does not re-open it.
     const setupB = !setupBDisabled();
     const setupInPart = new Set();
+    const mathsQuestion = isMathsSubject(ctx.subjectHint || raw.subject || q.subject);
     steps.forEach((s, i) => {
       if (zeroedBy.has(i) || ['withdrawn', 'unattempted', 'missing'].includes(s.status)) return;
       const k = partKey(s.part);
@@ -2123,7 +2139,7 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
         // misconception, not a carried value (golden GS-SUP-01); presentation carries nothing.
         if (VALUE_SLIPS.has(s.mistakeType) && !depIdx.has(i) && (s.marksAwarded < s._available || s.marksDeducted > 0)) {
           if (!setupInPart.has(k)) slipInPart.add(k);
-        } else if (setupB && s.mistakeType === 'conceptual') { slipInPart.delete(k); setupInPart.add(k); }
+        } else if (setupB && s.mistakeType === 'conceptual' && mathsQuestion && isValueSetUp(s)) { slipInPart.delete(k); setupInPart.add(k); }
         return;
       }
       if (setupB) {
@@ -2202,7 +2218,7 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
     if (finalAnswerCorrect === false) noFullMarks = true;
     // GRADER-SETUP-B-1 (B5, owner ruling 12 Dec 2026): a WRONG final answer that no recorded copied / performed slip explains
     // earns 0 on the step that states it (its answer marks), not only the −½ cap below.
-    if (!setupBDisabled()) setupBWrongFinalAnswer(steps, { raw, zeroedBy, keyCheck, finalAnswerCorrect, departures, fudged });
+    if (!setupBDisabled()) setupBWrongFinalAnswer(steps, { raw, zeroedBy, keyCheck, finalAnswerCorrect, departures, fudged, arithmeticFlags });
     const cap = noFullMarks ? Math.max(0, totalMarks - 0.5) : totalMarks;
     // CBSE 11 · ECF steps earn what they could earn, within the room the question's cap leaves
     // (so an over-allocated model ledger is never inflated by the restoration).
