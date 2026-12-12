@@ -269,14 +269,18 @@ export function NoChecksLeftCard({
     return (
       <div className="lt-wcg" role="status" data-testid="series-no-checks-left">
         <p className="lt-wcg__checks" data-testid="series-zero-checks-line">
-          0 of {per} checks left on this paper
+          0 of {per} {per === 1 ? "check" : "checks"} left on this paper
         </p>
         <p className="lt-wcg__line">
           {freeTest
-            ? `You've used ${per === 2 ? "both checks" : `all ${per} checks`} on your free test${code ? ` (${code})` : ""}. The ${pc.productLabel} Test Series checks your written answers on every paper.`
-            : checksUsedLine(code ?? null, per)}
+            ? `You've used ${per === 1 ? "the check" : per === 2 ? "both checks" : `all ${per} checks`} on your free test${code ? ` (${code})` : ""}. The ${pc.productLabel} Test Series checks your written answers on every paper.`
+            : recheckWorksheetId
+              ? `${checksUsedLine(code ?? null, per)} ${RECHECK_AFTER_USED_LINE}`
+              : checksUsedLine(code ?? null, per)}
         </p>
         {freeTest && <C12OfferButton pc={pc} testIdPrefix="no-checks" />}
+        {/* C12-CHECKS-1: a Class 12 owner's full paper whose check is used offers the Rs 29 re-check too (never the Board Pass). */}
+        {!freeTest && recheckWorksheetId && <RecheckButton worksheetId={recheckWorksheetId} onPaid={onRecheckPaid} />}
       </div>
     );
   }
@@ -314,7 +318,7 @@ export function SeriesOwnerNotice({ onClose, worksheetId, status }: { onClose: (
   if (pc) {
     return (
       <div className="lt-wcg" role="alert" data-testid="series-owner-notice">
-        <p className="lt-wcg__line">{checksUsedLine(c12CodeOfKey(key), status?.checksPerPaper ?? 2)}</p>
+        <p className="lt-wcg__line">{checksUsedLine(c12CodeOfKey(key), key && status ? checksOnPaper(status, key).allowed : status?.checksPerPaper ?? 2)}</p>
         <button type="button" className="lt-wcg-tutor__close" onClick={onClose}>
           Not now
         </button>
@@ -356,26 +360,15 @@ export function ResultAccessSlot({
   if (uploadAllowed) {
     const key = paperKeyFor(pc, worksheetId);
     const codeOf = pc ? c12CodeOfKey : paperCodeOfKey;
-    if (pc) {
-      // SYNC-TRUNK-2: a Class 12 paper keeps dev/class12's count (checksPerPaper; no Rs 29 re-check) - the Class 10 checks policy is not
-      // applied to Class 12 here (lane C12-CHECKS-1 decides that separately).
-      const left = access.ownsSeries && key && access.status ? access.status.checksPerPaper - (access.status.used[key] ?? 0) : null;
-      if (left !== null && left <= 0) return <NoChecksLeftCard code={codeOf(key)} per={access.status?.checksPerPaper ?? 2} />;
-    } else {
-      // CHECKS-POLICY-1: THIS paper's allowance from the server (a v2 owner's full paper: 1, + any extra check).
-      const onPaper = access.ownsSeries && key && access.status ? checksOnPaper(access.status, key) : null;
-      if (onPaper && onPaper.left <= 0) {
-        const recheck = key && worksheetId && recheckOffered(access.status, key) ? worksheetId : null;
-        return <NoChecksLeftCard code={paperCodeOfKey(key)} per={onPaper.allowed} recheckWorksheetId={recheck} onRecheckPaid={access.retry} />;
-      }
+    // CHECKS-POLICY-1: THIS paper's allowance from the server (a v2 owner's full paper: 1, + any extra check). C12-CHECKS-1: Class 12 too.
+    const onPaper = access.ownsSeries && key && access.status ? checksOnPaper(access.status, key) : null;
+    if (onPaper && onPaper.left <= 0) {
+      const recheck = key && worksheetId && recheckOffered(access.status, key) ? worksheetId : null;
+      return <NoChecksLeftCard code={codeOf(key)} per={onPaper.allowed} recheckWorksheetId={recheck} onRecheckPaid={access.retry} />;
     }
     // TS-FREE-CHECK-1: the free test's paper with both checks used (the SERVER's count).
     const free = !access.ownsSeries && !access.canCheck && key && access.freeTest && access.freeTest.paperKey === key ? access.freeTest : null;
-    if (pc) {
-      if (free && free.checksPerPaper - free.used <= 0) return <NoChecksLeftCard code={codeOf(key)} per={free.checksPerPaper} freeTest />;
-    } else if (free && free.checksPerPaper + (free.extra?.[free.paperKey ?? ""] ?? 0) - free.used <= 0) {
-      return <NoChecksLeftCard code={paperCodeOfKey(key)} per={free.checksPerPaper} freeTest />;
-    }
+    if (free && free.checksPerPaper + (free.extra?.[free.paperKey ?? ""] ?? 0) - free.used <= 0) return <NoChecksLeftCard code={codeOf(key)} per={free.checksPerPaper} freeTest />;
     return <>{upload}</>;
   }
   if (access.checking) return <AccessChecking />;

@@ -320,3 +320,34 @@ test('N7: the admin list carries the STORED marks - the server grading record fi
   await none.call('create', { uid: 'u1', body: REPORT });
   assert.equal((await none.call('adminList', { admin: true })).body.items[0].stored, null, 'nothing stored -> null (the card says it could not be read)');
 });
+
+test('C12-CHECKS-2: a Class 12 paper\'s title is derived on the server (TS12S / TS12A keys) and reaches the stored report + Telegram', async () => {
+  assert.equal(serverPaperTitle('TS12S-FM-01', 'fm-c12s-01--x'), 'Class 12 Mathematics (041) Full-Length Paper 1');
+  assert.equal(serverPaperTitle('TS12A-CT-07', 'ct-c12a-07--x'), 'Class 12 Applied Mathematics (241) Chapter Test 7');
+  assert.equal(serverPaperTitle('TS12X-FM-01', 'fm-c12x-01--x'), null);
+  assert.equal(serverPaperTitle('TS-FM-M3', 'fm-ts1-m3--x'), 'Maths Full-Length Test 3', 'Class 10 unchanged');
+  const sent = [];
+  const s = setup({
+    state: async () => ({ key: 'TS12S-FM-01', cls: 'full', product: 'test_series', owned: true, allowed: 1, used: 1 }),
+    sendTelegram: async (t) => { sent.push(t); return { ok: true }; },
+  });
+  const r = await s.call('create', { uid: 'u1', body: { ...REPORT, worksheetId: 'fm-c12s-01--mz1abc-7f3', paperCode: 'C12S-FM-01', paperTitle: 'anything the student typed' } });
+  const doc = s.db.read(`markingReports/${r.body.id}`);
+  assert.deepEqual([doc.paperKey, doc.paperTitle, doc.paperTitleSource], ['TS12S-FM-01', 'Class 12 Mathematics (041) Full-Length Paper 1', 'server']);
+  await s.svc.lastNotification();
+  assert.match(sent[0], /Class 12 Mathematics \(041\) Full-Length Paper 1/);
+  assert.doesNotMatch(sent[0], /anything the student typed/);
+});
+
+test('C12-CHECKS-2 (review B2): a Class 12 report needs the paper\'s own Class 12 state - a Board Pass holder without it is refused (403); with it, accepted', async () => {
+  const body = { ...REPORT, worksheetId: 'fm-c12s-01--mz1abc-7f3', paperCode: 'C12S-FM-01' };
+  const bp = setup({ premium: true, state: async () => null });
+  const r = await bp.call('create', { uid: 'u1', body });
+  assert.equal(r.status, 403, 'the Board Pass never covers a Class 12 paper');
+  const owner = setup({ premium: true, state: async () => ({ key: 'TS12S-FM-01', cls: 'full', product: 'test_series', owned: true, allowed: 1, used: 1 }) });
+  const ok = await owner.call('create', { uid: 'u1', body });
+  assert.equal(ok.status, 200);
+  assert.equal(owner.db.read(`markingReports/${ok.body.id}`).product, 'test_series');
+  const c10 = setup({ premium: true, state: async () => null });
+  assert.equal((await c10.call('create', { uid: 'u1', body: { ...REPORT, worksheetId: 'fm-mz9k2a-x1y2z3' } })).status, 200, 'a Class 10 Board Pass report is unchanged');
+});

@@ -24,7 +24,7 @@
  * Kill switch: MARKING_REPORTS_DISABLED=1 -> the student routes answer 404 (the admin list still reads).
  */
 const { scrubChallenge } = require('./keyTrust.cjs');
-const { EXTRA_FIELD } = require('./checksPolicy.cjs');
+const { EXTRA_FIELD, isClass12Paper } = require('./checksPolicy.cjs');
 const stagingMode = require('./stagingMode.cjs');
 
 /* ── Owner notification (owner request 12 Dec 2026, 22:45 IST: "I must get the notification") ─────────────────────────
@@ -56,6 +56,7 @@ const plain = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001F\u00
  *   Organisms Reproduce (paper 2)" · TS-FS-M-LA-1 -> "Maths Focus Set LA 1" · TS-CU-M-… -> "Maths chosen-chapters paper".
  */
 const SUBJECTS = { M: 'Maths', S: 'Science' };
+const C12_PRODUCTS = { S: 'Mathematics (041)', A: 'Applied Mathematics (241)' };
 const SMALL = new Set(['and', 'of', 'its', 'to', 'do', 'the', 'in']);
 const titleCase = (slug) => String(slug || '').split('-').filter(Boolean).map((w, i) => (i > 0 && SMALL.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(' ');
 function serverPaperTitle(paperKey, worksheetId) {
@@ -73,6 +74,9 @@ function serverPaperTitle(paperKey, worksheetId) {
   if (m) return `${SUBJECTS[m[1]]} Focus Set ${m[2]} ${Number(m[3])}`;
   m = /^TS-CU-([MS])-/.exec(key);
   if (m) return `${SUBJECTS[m[1]]} chosen-chapters paper`;
+  // C12-CHECKS-2: a Class 12 Test Series paper (TS12S = Mathematics 041, TS12A = Applied Mathematics 241), named from its key alone.
+  m = /^TS12([SA])-(FM|CT)-(\d{1,2})$/.exec(key);
+  if (m) return `Class 12 ${C12_PRODUCTS[m[1]]} ${m[2] === 'FM' ? 'Full-Length Paper' : 'Chapter Test'} ${Number(m[3])}`;
   return null;
 }
 
@@ -251,7 +255,10 @@ function createMarkingReports(deps = {}) {
     } catch {
       state = null;
     }
-    if (!premium && !state) {
+    // C12-CHECKS-2: the Board Pass never covers a Class 12 paper, so a Class 12 report needs the paper's own Class 12 state (an owned
+    // Class 12 series paper or the student's Class 12 free test), whatever the caller's tier.
+    const c12 = isClass12Paper(r.worksheetId) || !!(state && isClass12Paper(state.key));
+    if ((c12 || !premium) && !state) {
       emit('marking_reports.refused.not_entitled');
       return send(res, 403, { ok: false, error: 'Reports are for Test Series and Board Pass papers.' });
     }
@@ -277,7 +284,7 @@ function createMarkingReports(deps = {}) {
           paperTitle: titleOf.title,
           paperTitleSource: titleOf.source,
           paperKey: state ? state.key : null,
-          product: state ? state.product : premium ? 'board_pass' : null,
+          product: state ? state.product : premium && !c12 ? 'board_pass' : null,
           questions: r.questions,
           reason: r.reason,
           rows: r.rows,
@@ -296,7 +303,7 @@ function createMarkingReports(deps = {}) {
       return send(res, 429, { ok: false, code: 'too_many_open', error: `You have ${OPEN_CAP} reports waiting for an answer. We'll reply to those first.` });
     }
     emit('marking_reports.created');
-    notifyOwner(uid, { ...r, paperTitle: titleOf.title, paperTitleSource: titleOf.source, product: state ? state.product : premium ? 'board_pass' : null }); // fire and forget: never awaited
+    notifyOwner(uid, { ...r, paperTitle: titleOf.title, paperTitleSource: titleOf.source, product: state ? state.product : premium && !c12 ? 'board_pass' : null }); // fire and forget: never awaited
     return send(res, 200, { ok: true, id });
   }
 

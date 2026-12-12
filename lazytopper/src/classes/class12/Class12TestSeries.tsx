@@ -11,15 +11,19 @@ import { FOOTER_SOCIAL } from "../../config/socialProfiles";
 import { LEGAL_ENTITY_NAME } from "../../config/legalEntity";
 import { buyDisplay } from "../../config/pricing";
 import { useAuth } from "../../context/AuthContext";
-import { TEST_SERIES_CHECKS_EXPLAINER } from "../../lib/packs/packLabels";
+import { testSeriesChecksExplainer } from "../../lib/packs/packLabels";
+// C12-CHECKS-1: the checks-policy words (1 per full paper, 2 per chapter test, Rs 29 + GST re-check) once the cutoff passes.
+import { checksPolicyLive, CHECKS_FAQ_A } from "../../lib/checksPolicy/checksPolicy";
 import { freeWrittenCheckDisabled } from "../../lib/testSeries/seriesAccess";
 import { C12_FM_MIN_CBQ_MARKS, type C12Product } from "../../lib/testSeriesC12/c12Catalogue";
 import { buyC12Series, type C12BuyOutcome } from "../../lib/testSeriesC12/c12Checkout";
 import { C12_PAPER_DIFFICULTY } from "../../lib/testSeriesC12/c12Difficulty";
 import { useC12Ownership, type C12OwnershipState } from "../../lib/testSeriesC12/c12Ownership";
 import {
+  C12_CHECKS_SELLING_LINE,
   C12_PRODUCT_INFO,
   C12_SERIES_VALID_TILL,
+  c12ChecksShort,
   c12PriceLine,
   c12ProductOfPaper,
   c12SeriesPath,
@@ -232,7 +236,7 @@ function OfferCard({
       </p>
       <ul className="lt-ts-offer__list">
         <li>
-          Written answers, Sections B to E, checked step by step: <strong>2 checks per paper</strong>
+          Written answers, Sections B to E, checked step by step: <strong>{c12ChecksShort()}</strong>
         </li>
         <li>Your scorecard and graded answer sheet on screen</li>
         <li>Download and print every paper</li>
@@ -282,7 +286,7 @@ function OfferCard({
       )}
       {selling && (
         <p className="lt-ts-offer__checks" data-testid="c12-ts-checks">
-          {TEST_SERIES_CHECKS_EXPLAINER}
+          {checksPolicyLive() ? `${C12_CHECKS_SELLING_LINE[0].toUpperCase()}${C12_CHECKS_SELLING_LINE.slice(1)}.` : testSeriesChecksExplainer(false)}
         </p>
       )}
       <BuyStatus buying={buying} />
@@ -498,7 +502,7 @@ function SeriesBody({ product }: { product: C12Product }) {
     },
     {
       q: "How many times can a paper be checked?",
-      a: TEST_SERIES_CHECKS_EXPLAINER,
+      a: checksPolicyLive() ? CHECKS_FAQ_A : testSeriesChecksExplainer(false),
     },
     {
       q: "How long does it last?",
@@ -667,7 +671,7 @@ function SeriesBody({ product }: { product: C12Product }) {
                 </span>
                 <span>
                   <strong>Upload:</strong> write Sections B to E on paper and upload a photo. Every written answer is checked step by step,
-                  like a CBSE examiner, 2 checks per paper.
+                  like a CBSE examiner, {c12ChecksShort()}.
                 </span>
               </li>
               <li>

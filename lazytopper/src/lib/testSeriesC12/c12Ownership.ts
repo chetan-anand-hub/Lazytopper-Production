@@ -9,13 +9,21 @@ import { useCallback, useEffect, useState } from "react";
 import type { C12Product } from "./c12Catalogue";
 import { ownsC12Product } from "./c12Products";
 
-export interface C12SeriesStatus {
+/** C12-CHECKS-1: the checks-policy fields the server sends while the policy is live (lib/checksPolicy reads them). */
+export interface C12PolicyFields {
+  policy?: "v1" | "v2";
+  checksPerFullPaper?: number;
+  checksPerChapterPaper?: number;
+  extra?: Readonly<Record<string, number>>;
+  recheckBaseInr?: number;
+}
+export interface C12SeriesStatus extends C12PolicyFields {
   validUntilMs: number;
   checksPerPaper: number;
   used: Readonly<Record<string, number>>;
   freeRecheck?: Readonly<Record<string, true>>;
 }
-export interface C12FreeTest {
+export interface C12FreeTest extends C12PolicyFields {
   /** The paper the server pinned as this product's free test ("TS12S-FM-01"), or null (none yet). */
   paperKey: string | null;
   checksPerPaper: number;
@@ -41,6 +49,24 @@ export interface MineC12 {
 export type FetchPacks = () => Promise<MineC12>;
 
 const C12_KEY = /^TS12[SA]-(CT|FM)-\d{2}$/;
+const posInt = (v: unknown): number | undefined => (typeof v === "number" && Number.isInteger(v) && v > 0 ? v : undefined);
+/** C12-CHECKS-1: the policy fields, sanitised (unknown / bad values dropped). PURE. */
+export function readC12PolicyFields(raw: Record<string, unknown>): C12PolicyFields {
+  const out: { -readonly [K in keyof C12PolicyFields]: C12PolicyFields[K] } = {};
+  if (raw.policy === "v1" || raw.policy === "v2") out.policy = raw.policy;
+  const full = posInt(raw.checksPerFullPaper);
+  const chapter = posInt(raw.checksPerChapterPaper);
+  const recheck = posInt(raw.recheckBaseInr);
+  if (full) out.checksPerFullPaper = full;
+  if (chapter) out.checksPerChapterPaper = chapter;
+  if (recheck) out.recheckBaseInr = recheck;
+  if (raw.extra && typeof raw.extra === "object") {
+    const extra: Record<string, number> = {};
+    for (const [k, v] of Object.entries(raw.extra as Record<string, unknown>)) { const n = posInt(v); if (C12_KEY.test(k) && n) extra[k] = n; }
+    if (Object.keys(extra).length) out.extra = extra;
+  }
+  return out;
+}
 const FIELD: Record<C12Product, "std" | "app"> = { standard: "std", applied: "app" };
 
 /** The server's `c12.<std|app>` entry -> a sane value. PURE. */
@@ -55,13 +81,16 @@ export function readC12Entry(raw: unknown, packs: ReadonlyArray<{ packId: string
   if (owns && r.status && typeof r.status === "object") {
     const s = r.status as { validUntilMs?: unknown; checksPerPaper?: unknown; used?: unknown; freeRecheck?: unknown };
     const per = typeof s.checksPerPaper === "number" && s.checksPerPaper > 0 ? Math.floor(s.checksPerPaper) : 2;
+    const pol = readC12PolicyFields(s as Record<string, unknown>);
     const used: Record<string, number> = {};
+    // C12-CHECKS-1: a count is clamped to THAT paper's allowance (v1: per; v2 / extra checks: the server's fields).
+    const capOf = (k: string) => (/-FM-/.test(k) ? pol.checksPerFullPaper ?? per : pol.checksPerChapterPaper ?? per) + (pol.extra?.[k] ?? 0);
     if (s.used && typeof s.used === "object")
-      for (const [k, v] of Object.entries(s.used as Record<string, unknown>)) if (C12_KEY.test(k) && typeof v === "number" && v > 0) used[k] = Math.min(per, Math.floor(v));
+      for (const [k, v] of Object.entries(s.used as Record<string, unknown>)) if (C12_KEY.test(k) && typeof v === "number" && v > 0) used[k] = Math.min(capOf(k), Math.floor(v));
     const freeRecheck: Record<string, true> = {};
     if (s.freeRecheck && typeof s.freeRecheck === "object")
       for (const [k, v] of Object.entries(s.freeRecheck as Record<string, unknown>)) if (C12_KEY.test(k) && v === true) freeRecheck[k] = true;
-    status = { validUntilMs: typeof s.validUntilMs === "number" ? s.validUntilMs : 0, checksPerPaper: per, used, ...(Object.keys(freeRecheck).length ? { freeRecheck } : {}) };
+    status = { validUntilMs: typeof s.validUntilMs === "number" ? s.validUntilMs : 0, checksPerPaper: per, used, ...(Object.keys(freeRecheck).length ? { freeRecheck } : {}), ...pol };
   }
   let freeTest: C12FreeTest | null = null;
   if (!owns && r.freeTest && typeof r.freeTest === "object") {
@@ -70,7 +99,7 @@ export function readC12Entry(raw: unknown, packs: ReadonlyArray<{ packId: string
     if (paperKey !== undefined) {
       const per = typeof f.checksPerPaper === "number" && f.checksPerPaper > 0 ? Math.floor(f.checksPerPaper) : 2;
       const used = paperKey && typeof f.used === "number" && f.used > 0 ? Math.min(per, Math.floor(f.used)) : 0;
-      freeTest = { paperKey, checksPerPaper: per, used, ...(paperKey && f.freeRecheck === true ? { freeRecheck: true as const } : {}) };
+      freeTest = { paperKey, checksPerPaper: per, used, ...(paperKey && f.freeRecheck === true ? { freeRecheck: true as const } : {}), ...readC12PolicyFields(f as Record<string, unknown>) };
     }
   }
   return { owns, status, freeTest };
