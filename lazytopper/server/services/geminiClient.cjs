@@ -874,6 +874,12 @@ function createGeminiClient(cfg) {
       if (config && config.thinkingConfig && typeof config.thinkingConfig === 'object') {
         body.generationConfig.thinkingConfig = config.thinkingConfig;
       }
+      // C12-GRADER-RULES-1 (coordinator, 12 Dec 2026): a fixed sampling seed, forwarded ONLY when the caller sets an integer `seed`
+      // (today: Class 12 grading calls, server/grading/core.cjs). Same invariant as thinkingConfig: every other call's body is
+      // byte-identical to before; this only ever ADDS the key.
+      if (config && Number.isInteger(config.seed)) {
+        body.generationConfig.seed = config.seed;
+      }
       // GRADING-COST-1 (owner, 12 Dec 2026): a reference to an EXPLICIT context cache (createCachedContent below) that
       // holds the request's shared prefix. Forwarded ONLY when the caller passes a non-empty string — every other call
       // (no `cachedContent`) is byte-identical to before; this only ever ADDS the key.
@@ -1155,7 +1161,7 @@ function createGeminiClient(cfg) {
         workloadClass: classifyWorkload(config, telemetryCallerStack),
         // `config.marks` is a TELEMETRY-ONLY hint, exactly like `callClass`.
         // `buildBody` reads a closed set of config keys (temperature,
-        // maxOutputTokens, responseMimeType, responseSchema, thinkingConfig), so
+        // maxOutputTokens, responseMimeType, responseSchema, thinkingConfig, seed), so
         // neither this nor `workloadClass` can reach the wire. That invariant is
         // what makes #578's sha256(contents) pin unmovable by this lane.
         marks: config && config.marks,
