@@ -545,6 +545,7 @@ function createGuestPayRoutes(deps = {}) {
 
   /* ── POST /api/pay/guest/order ─────────────────────────────────────────────── */
   async function handleOrder(req, res) {
+    if (require('../services/stagingMode.cjs').uidRefused(null, { env })) return sendJson(res, 403, { ok: false, error: 'staging_uid_not_allowed' }); // STAGING-SWITCH-1
     if (!admitGuestCall(req, res, 'order', GUEST_ORDER_PATH)) return undefined;
     const keys = readKeys();
     if (!keys.keyId || !keys.keySecret) return unavailable(res);
@@ -1105,6 +1106,7 @@ function createGuestPayRoutes(deps = {}) {
 
   /* ── POST /api/pay/guest/verify — every check, then paid_unclaimed (no grant) ── */
   async function handleVerify(req, res) {
+    if (require('../services/stagingMode.cjs').uidRefused(null, { env })) return sendJson(res, 403, { ok: false, error: 'staging_uid_not_allowed' }); // STAGING-SWITCH-1
     if (!admitGuestCall(req, res, 'verify', GUEST_VERIFY_PATH)) return undefined;
     const keys = readKeys();
     if (!keys.keyId || !keys.keySecret) return unavailable(res);
@@ -1261,6 +1263,7 @@ function createGuestPayRoutes(deps = {}) {
   }
 
   async function handleOrderStatus(req, res) {
+    if (require('../services/stagingMode.cjs').uidRefused(null, { env })) return sendJson(res, 403, { ok: false, error: 'staging_uid_not_allowed' }); // STAGING-SWITCH-1
     // Kill switch FIRST: before the limiter, the store or Razorpay.
     if (isPayReturnDisabled(env)) return sendJson(res, 404, NOT_FOUND_BODY);
     if (!isGuestPayEnabled(env) && !isCheckoutWhoEnabled(env)) return sendJson(res, 404, NOT_FOUND_BODY);
@@ -1624,6 +1627,7 @@ function createGuestPayRoutes(deps = {}) {
   }
 
   async function attachOrder(orderId, uid, matches, via, extra) {
+    if (require('../services/stagingMode.cjs').uidRefused(uid, { env })) return null; // STAGING-SWITCH-1: before takeOrder's first write
     try {
       const order = await takeOrder(orderId, uid, matches, via, extra);
       if (!order) return null;
@@ -1708,6 +1712,7 @@ function createGuestPayRoutes(deps = {}) {
    * Idempotent: a second attach after a success answers the same and changes nothing.
    */
   async function handleAttach(req, res) {
+    if (require('../services/stagingMode.cjs').uidRefused(null, { env })) return sendJson(res, 403, { ok: false, error: 'staging_uid_not_allowed' }); // STAGING-SWITCH-1
     // Kill switch / dark check FIRST: indistinguishable from a route that does not exist.
     if (isSelfAttachDisabled(env) || !isCheckoutWhoEnabled(env) || isSelfPayDisabled(env)) return sendJson(res, 404, NOT_FOUND_BODY);
     if (!admitGuestCall(req, res, 'attach', GUEST_ATTACH_PATH)) return undefined;

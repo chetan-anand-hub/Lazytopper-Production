@@ -581,6 +581,7 @@ function createTrialEndingEmailer(deps = {}) {
   /** One pass. Never throws; returns a summary (also logged). */
   async function runOnce() {
     const summary = { mode: config.mode, candidates: 0, wouldSend: 0, sent: 0, failed: 0, skipped: {} };
+    if (require('./stagingMode.cjs').suppressOutbound('trial email run', { env: deps.env || process.env })) { summary.skipped.staging = 1; return summary; } // STAGING-SWITCH-1
     const skip = (reason) => {
       summary.skipped[reason] = (summary.skipped[reason] || 0) + 1;
     };

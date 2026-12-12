@@ -752,6 +752,7 @@ function createOpsReporter(deps = {}) {
 
   /** The 08:00 IST run. Never throws. */
   async function runScheduled() {
+    if (require('./stagingMode.cjs').suppressOutbound('ops report run', { env: deps.env || process.env })) return { ran: false, reason: 'staging' }; // STAGING-SWITCH-1
     if (config.mode === 'off') return { ran: false, reason: 'off' };
     const nowMs = now();
     if (!isDueAt(nowMs)) return { ran: false, reason: 'not-due' };
@@ -861,6 +862,7 @@ function createOpsReporter(deps = {}) {
    * block the 08:00 send). Without a sendable config it returns the rendered report instead.
    */
   async function sendNow() {
+    if (require('./stagingMode.cjs').suppressOutbound('ops report send-now', { env: deps.env || process.env })) return { status: 409, body: { ok: false, error: 'staging_suppressed' } }; // STAGING-SWITCH-1
     const nowMs = now();
     if (nowMs - lastManualMs < MANUAL_COOLDOWN_MS) return { status: 429, body: { ok: false, error: 'Wait a minute between test sends.' } };
     lastManualMs = nowMs;

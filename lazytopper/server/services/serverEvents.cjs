@@ -400,6 +400,7 @@ function createServerEvents(deps = {}) {
   async function orderPaid({ orderId, payment } = {}) {
     try {
       if (!(metaOn || ga4On) || typeof orderId !== 'string' || !orderId) return;
+      if (require('./stagingMode.cjs').suppressOutbound('server conversion (no claim written)', { env })) return; // STAGING-SWITCH-1
       const pay = payment && typeof payment === 'object' ? payment : {};
       const jobs = [];
       if (metaOn) {

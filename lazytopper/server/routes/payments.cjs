@@ -831,6 +831,7 @@ function createPaymentRoutes(deps = {}) {
       offerKey: quote.offerKey,
     };
 
+    if (require('../services/stagingMode.cjs').uidRefused(uid, { env })) return sendJson(res, 403, { ok: false, error: 'staging_uid_not_allowed' }); // STAGING-SWITCH-1
     if (require('../services/stagingMode.cjs').liveKeyRefused(keys, { env })) return sendJson(res, 503, { ok: false, error: 'staging_live_keys_refused' }); // STAGING-SWITCH-1
     // MONEY-DUPGUARD-1 (§2.4) - the caller's own open, unpaid order for the SAME terms is handed back instead of a second
     // order: two tabs then share ONE Razorpay order, and Razorpay binds a single successful payment to an order. Pass
@@ -1009,6 +1010,7 @@ function createPaymentRoutes(deps = {}) {
     }
     if (!order) return reject(res, 'verify', 'unknown_order', { orderId, paymentId });
     if (order.uid !== uid) return reject(res, 'verify', 'uid_mismatch', { orderId, paymentId, status: order.status });
+    if (require('../services/stagingMode.cjs').uidRefused(uid, { env })) return sendJson(res, 403, { ok: false, error: 'staging_uid_not_allowed' }); // STAGING-SWITCH-1
     if (!Number.isInteger(order.amountPaise) || order.amountPaise <= 0) return reject(res, 'verify', 'bad_order', { orderId, paymentId, status: order.status });
 
     // 3. What Razorpay says was actually paid.
@@ -1055,6 +1057,7 @@ function createPaymentRoutes(deps = {}) {
    * handleOrder wrote. Verify, webhook and status all arrive here after the SAME Z4 checks.
    */
   async function grantAndRespond(res, scope, { uid, passType, paymentId, orderId, orderStatus }, extra) {
+    if (require('../services/stagingMode.cjs').uidRefused(uid, { env })) return sendJson(res, 403, { ok: false, error: 'staging_uid_not_allowed' }); // STAGING-SWITCH-1: before the first grant write
     const refusedCtx = (e) => ({ event: scope === 'webhook' ? 'payment.captured' : undefined, orderId, paymentId, status: orderStatus, error: e && e.message });
     if (isPackProduct(passType)) {
       // PACKS-SERVER-1: a paid pack is always granted, even if PACKS_ENABLED was switched off after the order
@@ -1153,6 +1156,7 @@ function createPaymentRoutes(deps = {}) {
         const snap = await tx.get(ref);
         const order = snap && snap.exists ? snap.data() || {} : null;
         if (!order || order.status !== 'created' || order.uid === ERASED_UID) return;
+        if (require('../services/stagingMode.cjs').uidRefused(order.uid, { env })) return; // STAGING-SWITCH-1: no write for a uid that is not allow-listed
         // PAY-FAIL-1A: a signed-in order (non-empty string uid) OR a signed-out GUEST order (uid is literally null, guestPay.cjs).
         // Anything else (undefined, number, empty string) stays skipped.
         const isGuest = order.uid === null;
@@ -1239,6 +1243,7 @@ function createPaymentRoutes(deps = {}) {
     }
     // PAY-PHONE-1 - a guest order has no uid yet: the SAME Z4 checks, then `created -> paid_unclaimed` only. The grant
     // happens at claim time (routes/guestPay.cjs), for the account whose VERIFIED token carries the order's phone.
+    if (require('../services/stagingMode.cjs').uidRefused(order.uid, { env })) return sendJson(res, 403, { ok: false, error: 'staging_uid_not_allowed' }); // STAGING-SWITCH-1: a guest order has no uid
     if (order.payer === GUEST_PAYER) return handleGuestCaptured(res, { entity, order, orderId, paymentId });
     // The account was erased (Z7 anonymises its orders): there is no one to grant to.
     if (order.uid === ERASED_UID || typeof order.uid !== 'string' || !order.uid) {
@@ -1408,6 +1413,7 @@ function createPaymentRoutes(deps = {}) {
         amountInr,
       });
     }
+    if (require('../services/stagingMode.cjs').uidRefused(order.uid, { env })) return sendJson(res, 403, { ok: false, error: 'staging_uid_not_allowed' }); // STAGING-SWITCH-1
     if (order.status !== 'created') return reject(res, 'status', 'bad_order', { orderId, status: order && order.status });
 
     // 2. Created: ask Razorpay what was actually paid against this order.

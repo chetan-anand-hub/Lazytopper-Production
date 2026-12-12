@@ -17,6 +17,9 @@ const { createApproxCitySweeper } = require('../routes/visitorGeo.cjs');
 const { scheduleWarmPool } = require('./warmQuestionPool.cjs');
 const { createCallMeBotSender, createTelegramSender } = require('./aiBillingAlert.cjs');
 const { createServerEvents } = require('./serverEvents.cjs');
+const { createGstInvoicer } = require('./gstInvoice.cjs');
+const { createAiBillingAlert } = require('./aiBillingAlert.cjs');
+const { allowedUids, uidRefused } = require('./stagingMode.cjs');
 
 const ON = { LT_STAGING: '1' };
 
@@ -239,4 +242,79 @@ test('GET /api/health reports staging:true only when LT_STAGING is on (real serv
   const prod = await probe({});
   assert.equal('staging' in prod.body, false);
   assert.doesNotMatch(prod.out, /\[staging\]/);
+});
+
+/** A Firestore that fails the test on ANY access: proves a path writes (and reads) nothing. */
+function untouchableDb() {
+  const touched = [];
+  const db = new Proxy({}, { get: (_t, k) => { touched.push(String(k)); return () => { throw new Error(`db touched: ${String(k)}`); }; } });
+  return { db, touched };
+}
+
+test('uidRefused / allowedUids: only listed uids pass on staging; null and empty never; unset switch never refuses', () => {
+  const quiet = { log: () => {} };
+  const env = { ...ON, STAGING_ALLOWED_UIDS: ' u1 , u2 ,,' };
+  assert.deepEqual([...allowedUids(env)], ['u1', 'u2']);
+  assert.equal(uidRefused('u1', { env, ...quiet }), false);
+  assert.equal(uidRefused('u2', { env, ...quiet }), false);
+  assert.equal(uidRefused('u3', { env, ...quiet }), true);
+  assert.equal(uidRefused(null, { env, ...quiet }), true);
+  assert.equal(uidRefused('', { env, ...quiet }), true);
+  assert.equal(uidRefused('u1', { env: ON, ...quiet }), true, 'no allow-list = nobody');
+  assert.equal(uidRefused('u3', { env: {}, ...quiet }), false);
+  const lines = [];
+  uidRefused('secret-uid-123', { env: ON, log: (l) => lines.push(l) });
+  assert.ok(lines.length === 1 && !lines[0].includes('secret-uid-123'), 'the uid is never logged');
+});
+
+test('F1a GST invoicing on staging: run / issueNow / issueBackdated allocate no number and touch no Firestore; unset reaches the store', async () => {
+  const { db, touched } = untouchableDb();
+  const inv = createGstInvoicer({ adminFirestore: db, env: { ...ON, GST_INVOICE_ENABLED: '1' }, config: { enabled: true } });
+  const lines = await captureLogAsync(async () => {
+    assert.deepEqual(await inv.issueForPayment({ orderId: 'order_1', paymentId: 'pay_1', payment: {} }), { skipped: 'staging' });
+    assert.deepEqual(await inv.issueNow({ orderId: 'order_1' }), { skipped: 'staging' });
+    assert.deepEqual(await inv.issueBackdated({ orderId: 'order_1' }), { skipped: 'staging' });
+  });
+  assert.deepEqual(touched, []);
+  assert.deepEqual(lines, ['[staging] suppressed gst-invoice', '[staging] suppressed gst-invoice', '[staging] suppressed gst-invoice']);
+  const control = untouchableDb();
+  const live = createGstInvoicer({ adminFirestore: { ...control.db, runTransaction: async () => { throw new Error('reached the store'); }, collection: () => { throw new Error('reached the store'); } }, env: {}, config: { enabled: true } });
+  const r = await live.issueForPayment({ orderId: 'order_1', paymentId: 'pay_1', payment: {} }).catch((e) => ({ threw: e.message }));
+  assert.notDeepEqual(r, { skipped: 'staging' }, 'control: with the switch unset the invoicer proceeds as before');
+});
+
+test('F2 a suppressed send writes NO marker: receipt / recipient / invoice-email entry points and server conversions touch no Firestore on staging', async () => {
+  const { db, touched } = untouchableDb();
+  const mailer = createPaymentReceiptEmailer({ env: { ...ON, PAYMENT_EMAIL_ENABLED: '1', RESEND_API_KEY: 're_test_key' }, adminFirestore: db, fetchImpl: async () => { throw new Error('must not fetch'); } });
+  await captureLogAsync(async () => {
+    assert.deepEqual(await mailer.sendForPayment({ orderId: 'order_1', paymentId: 'pay_1', email: 'a@b.co' }), { skipped: 'staging' });
+    assert.deepEqual(await mailer.sendRecipientReady({ orderId: 'order_1', paymentId: 'pay_1' }), { skipped: 'staging' });
+    assert.deepEqual(await mailer.queueInvoiceEmail({ orderId: 'order_1' }), { skipped: 'staging' });
+    await mailer.drainInvoiceEmails();
+    assert.equal(await mailer.drainHeldReceipts(), 0);
+  });
+  const ev = createServerEvents({ firestore: db, env: { ...ON, META_CAPI_ACCESS_TOKEN: 't', GA4_API_SECRET: 's' }, fetchImpl: async () => { throw new Error('must not fetch'); }, logger: { log() {} } });
+  await captureLogAsync(async () => { await ev.orderPaid({ orderId: 'order_1', payment: {} }); });
+  const trial = createTrialEndingEmailer({ env: { ...ON, TRIAL_EMAIL_ENABLED: '1' }, adminFirestore: db, log: () => {} });
+  const ops = createOpsReporter({ env: { ...ON, OPS_REPORT_ENABLED: '1' }, adminFirestore: db, log: () => {} });
+  await captureLogAsync(async () => {
+    assert.equal((await trial.runOnce()).skipped.staging, 1);
+    assert.deepEqual(await ops.runScheduled(), { ran: false, reason: 'staging' });
+    assert.equal((await ops.sendNow()).status, 409);
+  });
+  assert.deepEqual(touched, [], 'a suppressed send must not claim, mark or read any shared document');
+});
+
+test('bootTelegramHelp on staging: no getUpdates request; unset reads getUpdates (control)', async () => {
+  const calls = [];
+  const fetchImpl = async (url) => { calls.push(String(url)); return { ok: true, status: 200, json: async () => ({ ok: true, result: [] }) }; };
+  const TG = { TELEGRAM_ALERT_BOT_TOKEN: '123456:abcDEF-ghi' };
+  const off = createAiBillingAlert({ env: { ...TG, ...ON }, fetchImpl, log: () => {} });
+  const lines = await captureLogAsync(async () => { await off.bootTelegramHelp(); });
+  assert.equal(calls.length, 0);
+  assert.deepEqual(lines, ['[staging] suppressed telegram getUpdates']);
+  const on = createAiBillingAlert({ env: TG, fetchImpl, log: () => {} });
+  await on.bootTelegramHelp();
+  assert.equal(calls.length, 1);
+  assert.match(calls[0], /getUpdates/);
 });

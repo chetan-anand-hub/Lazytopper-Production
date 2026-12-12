@@ -2272,6 +2272,7 @@ function createNudgeEmailer(deps = {}) {
   /** One pass. Never throws; returns a summary (also logged). */
   async function runOnce() {
     const summary = { mode: config.mode, candidates: 0, wouldSend: 0, sent: 0, failed: 0, skipped: {}, byKind: { d1: 0, d3: 0, founding: 0, checkout_help: 0, founder_checkin: 0, comeback: 0, pack_nudge_1: 0, pack_nudge_2: 0, abandoned_checkout: 0, sample_followup: 0, pass_start: 0, guest_abandoned_checkout: 0 } };
+    if (require('./stagingMode.cjs').suppressOutbound('nudge email run', { env: deps.env || process.env })) { summary.skipped.staging = 1; return summary; } // STAGING-SWITCH-1
     const skip = (reason) => {
       summary.skipped[reason] = (summary.skipped[reason] || 0) + 1;
     };

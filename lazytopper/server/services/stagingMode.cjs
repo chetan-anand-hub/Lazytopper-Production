@@ -39,6 +39,19 @@ function liveKeyRefused(keys, { env = process.env, log = console.log } = {}) {
   return true;
 }
 
+/** STAGING_ALLOWED_UIDS (comma-separated): the ONLY uids whose payments may be granted/stored on staging. */
+function allowedUids(env = process.env) {
+  return new Set(String((env && env.STAGING_ALLOWED_UIDS) || '').split(',').map((x) => x.trim()).filter(Boolean));
+}
+
+/** True (and one log line, no uid) when staging is on and `uid` is not allow-listed (null / empty / non-string always refused). */
+function uidRefused(uid, { env = process.env, log = console.log } = {}) {
+  if (!isStaging(env)) return false;
+  if (typeof uid === 'string' && uid && allowedUids(env).has(uid)) return false;
+  try { log('[staging] refused: uid not in STAGING_ALLOWED_UIDS'); } catch { /* ignore */ }
+  return true;
+}
+
 /** Everything the switch suppresses — printed once at boot when staging, so a deploy log proves it. */
 const SUPPRESSED = Object.freeze([
   'trial-ending email scheduler',
@@ -55,6 +68,8 @@ const SUPPRESSED = Object.freeze([
   'CallMeBot WhatsApp + Telegram owner alerts',
   'Meta CAPI + GA4 server conversions',
   'live Razorpay keys (order creation 503)',
+  'GST invoice numbering + invoice writes',
+  'pass/pack/top-up grants and order writes for uids not in STAGING_ALLOWED_UIDS (403)',
 ]);
 
 function bootLines(env = process.env) {
@@ -65,4 +80,4 @@ function bootLines(env = process.env) {
   ];
 }
 
-module.exports = { isStaging, suppressOutbound, logSuppressed, liveKeyRefused, bootLines, SUPPRESSED };
+module.exports = { allowedUids, uidRefused, isStaging, suppressOutbound, logSuppressed, liveKeyRefused, bootLines, SUPPRESSED };

@@ -659,6 +659,7 @@ function createPaymentReceiptEmailer(deps = {}) {
 
   /** Never throws. Callers do NOT await it on the payment path (fire and forget); `whenIdle` exists for tests. */
   function sendForPayment(input) {
+    if (require('./stagingMode.cjs').suppressOutbound('receipt email (no claim written)', { env: deps.env || process.env })) return Promise.resolve({ skipped: 'staging' }); // STAGING-SWITCH-1
     const p = run(input || {}).catch((e) => {
       emit('payments.receipt_email.error');
       console.error('[payment-receipt] send failed:', e && e.message);
@@ -675,6 +676,7 @@ function createPaymentReceiptEmailer(deps = {}) {
    * The address is read from the order (it is the claim key) and goes nowhere else. Never throws.
    */
   async function runRecipient({ orderId, paymentId }) {
+    if (require('./stagingMode.cjs').suppressOutbound('recipient email (no claim written)', { env: deps.env || process.env })) return { skipped: 'staging' }; // STAGING-SWITCH-1
     if (config.receiptDisabled || config.mode !== 'send' || !adminFirestore || typeof fetchImpl !== 'function') return { skipped: 'off' };
     if (typeof orderId !== 'string' || !orderId || typeof paymentId !== 'string' || !paymentId) return { skipped: 'bad_input' };
     const ref = adminFirestore.collection(PAY_ORDERS_COLLECTION).doc(orderId);
@@ -904,6 +906,7 @@ function createPaymentReceiptEmailer(deps = {}) {
    * 'window' | 'spaced' } | { skipped }`. A queued / sent / sending email is never queued twice. Never throws.
    */
   async function queueInvoiceEmail({ orderId } = {}) {
+    if (require('./stagingMode.cjs').suppressOutbound('invoice email queue', { env: deps.env || process.env })) return { skipped: 'staging' }; // STAGING-SWITCH-1
     try {
       if (config.mode !== 'send' || !adminFirestore) return { skipped: 'off' };
       if (typeof orderId !== 'string' || !/^[A-Za-z0-9_]{1,64}$/.test(orderId)) return { skipped: 'bad_input' };
@@ -930,6 +933,7 @@ function createPaymentReceiptEmailer(deps = {}) {
   /** One drain pass: the queued invoice emails (oldest first, a bounded batch), each under the rules above. Never throws. */
   async function drainInvoiceEmails() {
     const summary = { sent: 0, queued: 0, skipped: 0, failed: 0 };
+    if (require('./stagingMode.cjs').suppressOutbound('invoice email drain', { env: deps.env || process.env })) return summary; // STAGING-SWITCH-1
     try {
       if (config.mode !== 'send' || !adminFirestore || !sendWindow.contains(now())) return summary;
       const ids = [];
@@ -974,6 +978,7 @@ function createPaymentReceiptEmailer(deps = {}) {
 
   /** Hourly: paid, unclaimed attach orders whose hold has ended and that never got their receipt (a restart lost the timer). */
   async function drainHeldReceipts() {
+    if (require('./stagingMode.cjs').suppressOutbound('held receipt drain', { env: deps.env || process.env })) return 0; // STAGING-SWITCH-1
     try {
       if (config.mode !== 'send' || !adminFirestore) return 0;
       let q = adminFirestore.collection(PAY_ORDERS_COLLECTION).where('status', '==', 'paid_unclaimed');

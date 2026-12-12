@@ -4041,3 +4041,30 @@ require('../services/payOrderTiming.cases.cjs');
     assert.equal(srv.db.read(`payOrders/${o.json.orderId}`).status, 'paid_unclaimed');
   });
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   STAGING-SWITCH-1 - a guest has no uid, so on LT_STAGING the guest pay flow refuses (403) before any write
+   ══════════════════════════════════════════════════════════════════════════ */
+
+test('STAGING-SWITCH-1 · guest order (who / self / pack) on LT_STAGING -> 403 and nothing stored; unset unchanged', async (t) => {
+  const staging = await startRoutes({ env: { ...ENV_ON, LT_STAGING: '1', STAGING_ALLOWED_UIDS: 'anyone', RAZORPAY_KEY_ID: 'rzp_live_x' } });
+  t.after(staging.close);
+  const orig = console.log;
+  const lines = [];
+  console.log = (...a) => lines.push(a.join(' '));
+  try {
+    for (const body of [{ sku: 'pack_mock', target: 'maths', phone: PHONE }, { sku: 'till_boards', phone: PHONE }, { sku: 'till_boards', phone: OTHER_PHONE, who: 'other' }]) {
+      const r = await guestOrder(staging, body);
+      assert.equal(r.status, 403, r.text);
+      assert.equal(r.json.error, 'staging_uid_not_allowed');
+    }
+  } finally {
+    console.log = orig;
+  }
+  assert.equal(staging.db.keys('payOrders/').length, 0, 'no guest order may be written on staging');
+  assert.equal(staging.rzp.calls.filter((c) => c.method === 'POST').length, 0, 'no Razorpay order may be created');
+  assert.ok(lines.some((l) => l.includes('[staging] refused')));
+  const plain = await startRoutes();
+  t.after(plain.close);
+  assert.equal((await guestOrder(plain, { sku: 'pack_mock', target: 'maths', phone: PHONE })).status, 200, 'control: unset is unchanged');
+});
