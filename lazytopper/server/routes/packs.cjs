@@ -229,6 +229,29 @@ function createPackRoutes(deps = {}) {
     } catch {
       cc27 = [];
     }
+    // C12-TS-RUNNER-1: ONLY when the Class 12 Test Series page asks (`/api/packs/mine?c12=1`), per Class 12 product: whether it is
+    // owned (its own packId, never the Class 10 series or a Board Pass), its per-paper check counts, and a non-owner's free-test state
+    // for THAT product. Read only; every other response (every Class 10 page) is byte-identical to before.
+    let c12;
+    if (/[?&]c12=1(&|$)/.test(String((req && req.url) || ''))) {
+      c12 = {};
+      for (const [field, family, sku] of [['std', 'c12-std', 'test_series_c12_std'], ['app', 'c12-app', 'test_series_c12_app']]) {
+        const owns = packs.some((p) => p && p.sku === sku);
+        const entry = { owns };
+        try {
+          if (owns && testSeriesChecks && typeof testSeriesChecks.status === 'function') {
+            const t = await testSeriesChecks.status(uid, family);
+            if (t) entry.status = { validUntilMs: t.validUntilMs, checksPerPaper: t.checksPerPaper, used: t.used, ...(t.freeRecheck ? { freeRecheck: t.freeRecheck } : {}) };
+          } else if (!owns && testSeriesChecks && typeof testSeriesChecks.freeTestStatus === 'function') {
+            const f = await testSeriesChecks.freeTestStatus(uid, family);
+            if (f) entry.freeTest = { paperKey: f.paperKey, checksPerPaper: f.checksPerPaper, used: f.used, ...(f.freeRecheck ? { freeRecheck: true } : {}) };
+          }
+        } catch {
+          /* the page shows "couldn't confirm" for that product's checks; the server still decides every grade */
+        }
+        c12[field] = entry;
+      }
+    }
     return sendJson(res, 200, {
       packs,
       licensee,
@@ -241,6 +264,7 @@ function createPackRoutes(deps = {}) {
       ...(bonusBooks.length > 0 ? { bonusBooks } : {}),
       ...(boardPassBooks.length > 0 ? { boardPassBooks } : {}),
       ...(cc27.length > 0 ? { cc27 } : {}),
+      ...(c12 ? { c12 } : {}),
     });
   }
 

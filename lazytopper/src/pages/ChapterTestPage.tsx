@@ -128,6 +128,13 @@ import {
 } from "../components/results/scorecardVariants";
 import { trackOnboardingEvent } from "../analytics/analytics";
 import { buildTutorPath } from "./tutor/tutorPath";
+// C12-TS-RUNNER-1: a Class 12 Test Series chapter test runs on THIS page through the class context (Class12App provides it). With no
+// provider (every Class 10 route) `pc` is null and every line below behaves exactly as before.
+import { usePaperClass } from "../components/testSeries/paperClassContext";
+import { useC12SeriesAccess } from "../components/testSeries/c12SeriesAccess";
+import { c12FreeWritten } from "../lib/testSeriesC12/c12Access";
+import { c12ScorecardContent } from "../lib/testSeriesC12/c12RecordsNs";
+import { mintUniqueC12SittingCode } from "../services/sessionRecords";
 import {
   SCORECARD_REVIEW_PARAM,
   recordBelongsToUid,
@@ -213,6 +220,13 @@ const SECTION_MARK_HINT: Record<string, string> = {
   D: "write on paper ✍️",
 };
 
+/** C12-TS-RUNNER-1: a Class 12 scorecard carries no Class 10 offer, guide link, chapter practice or tutor (owner ruling 12 Dec 2026). */
+function forC12Scorecard<V extends object>(pc: { seriesPath: string } | null, v: V): V {
+  if (!pc) return v;
+  const { saleMockSubject: _s, guideTarget: _g, onPractiseChapter: _p, onPractise: _q, onRevisit: _r, ...rest } = v as V & { saleMockSubject?: unknown; guideTarget?: unknown; onPractiseChapter?: unknown; onPractise?: unknown; onRevisit?: unknown };
+  return c12ScorecardContent(rest as V, pc.seriesPath);
+}
+
 function subjectFromParam(raw: string): SubjectKey {
   return raw?.toLowerCase().includes("science") ? "Science" : "Maths";
 }
@@ -292,12 +306,17 @@ export default function ChapterTestPage() {
   const location = useLocation();
   const { user, loading: authLoading } = useAuth();
 
-  const grade = params.grade || "10";
-  const subject = subjectFromParam(params.subject || sp.get("subject") || "Maths");
+  const pc = usePaperClass();
+  /** C12-TS-RUNNER-1: the student's records for THIS page: Class 10 as before; a Class 12 page only its own product's Class 12 records. */
+  const readPageRecords = (uid: string | null | undefined) =>
+    pc ? getSessionRecordsFromCloud(uid, { ns: "c12" }).then((rs) => rs.filter((r) => r.id.includes(`-C12${pc.tag}-`))) : getSessionRecordsFromCloud(uid);
+  const grade = pc ? "12" : params.grade || "10";
+  const subject = pc ? "Maths" : subjectFromParam(params.subject || sp.get("subject") || "Maths");
   const sessionSubject: SessionSubject = subject === "Science" ? "science" : "maths";
-  const rawTopicKey = params.topicKey || sp.get("topic") || "";
-  const topicKey = normalizeTopicKey(rawTopicKey) || rawTopicKey;
-  const topicName = resolveTopicDisplayName(subject, topicKey);
+  const rawTopicKey = pc ? pc.paperKey : params.topicKey || sp.get("topic") || "";
+  // C12-TS-RUNNER-1: a Class 12 test is keyed by its paper key (TS12S-CT-01): unique per test, never a Class 10 chapter slug.
+  const topicKey = pc ? pc.paperKey : normalizeTopicKey(rawTopicKey) || rawTopicKey;
+  const topicName = pc ? pc.title : resolveTopicDisplayName(subject, topicKey);
   // TEST-SERIES-1 — `?series=1` opens this chapter's FIXED Test Series paper (same questions for every student; served history
   // ignored). Kill switch: VITE_TEST_SERIES_DISABLED=1 (the param is then ignored and the fresh draw opens, as before).
   const seriesTopicKey = resolveCanonicalSlug(topicKey) || topicKey;
@@ -305,7 +324,7 @@ export default function ChapterTestPage() {
   // VITE_TS_MORE_DISABLED: only paper 1 exists (seriesChapterPaperNumber returns null for k > 1).
   const seriesPaperK = seriesChapterPaperNumber(sp.get(CT_PAPER_PARAM));
   const seriesTest =
-    import.meta.env?.VITE_TEST_SERIES_DISABLED !== "1" && seriesPaperK !== null && isChapterTestSeriesRequest(sp.get(CT_SERIES_PARAM), seriesTopicKey)
+    !pc && import.meta.env?.VITE_TEST_SERIES_DISABLED !== "1" && seriesPaperK !== null && isChapterTestSeriesRequest(sp.get(CT_SERIES_PARAM), seriesTopicKey)
       ? seriesChapterTestOf(seriesTopicKey, seriesPaperK)
       : null;
   const isSignedIn = !!user?.uid && !user?.isLocalSession;
@@ -328,12 +347,14 @@ export default function ChapterTestPage() {
   // TS-NAV-1 — a Test Series paper's parent is /test-series (child -> parent), not the chapter's Topic Hub. Kill switch
   // VITE_TS_NAV_DISABLED restores the Topic Hub target. "Revisit in Topic Hub" keeps going to the Topic Hub (its label says so).
   const seriesNavOn = !!seriesTest && !tsNavDisabled();
+  /** C12-TS-RUNNER-1: a series paper (Class 10's catalogue, or any Class 12 paper). */
+  const onSeries = !!seriesTest || !!pc;
   // TS-UX-SCORE-1: a paper opened from the Practice-hub chooser carries a safe `returnTo` and Back leads there; else /test-series.
   const seriesBack = seriesPaperBackTarget(location.search);
-  const backTo = seriesNavOn ? seriesBack.to : topicBackTo;
-  const backLabel = seriesNavOn ? `Back to ${seriesBack.word}` : navState?.backLabel || `Back to ${topicName} · Topic Hub`;
+  const backTo = pc ? pc.seriesPath : seriesNavOn ? seriesBack.to : topicBackTo;
+  const backLabel = pc ? "Back to Test Series" : seriesNavOn ? `Back to ${seriesBack.word}` : navState?.backLabel || `Back to ${topicName} · Topic Hub`;
   // TS-NAV-1 — this paper's own URL (series param kept, one-shot review/upload dropped): what a link that leaves the paper returns to.
-  const seriesPaperUrl = seriesNavOn ? seriesPaperPath(location.pathname, location.search) : null;
+  const seriesPaperUrl = pc ? pc.paperPath : seriesNavOn ? seriesPaperPath(location.pathname, location.search) : null;
 
   // ── Durable identity + the fresh draw ────────────────────────────────────────
   const [mintedNomen, setMintedNomen] = useState<{ code: string; name: string } | null>(null);
@@ -371,7 +392,7 @@ export default function ChapterTestPage() {
     try {
       // TS-VERSION-1: alongside the (unchanged) read, whether the history could be read from the server; if not ("history unknown"),
       // the Test Series builders serve the paper's ORIGINAL version.
-      const [all, readable] = await Promise.all([getSessionRecordsFromCloud(user?.uid), cloudHistoryReadable(user?.uid)]);
+      const [all, readable] = await Promise.all([readPageRecords(user?.uid), cloudHistoryReadable(user?.uid)]);
       sittingRecordsRef.current = readable ? all : null;
       // REVEAL-SUBJECT-1: a record saved under the wrong subject (a Maths mock as science) is listed, counted and re-opened under
       // the subject its own code encodes (display + filters only; nothing is written).
@@ -382,6 +403,8 @@ export default function ChapterTestPage() {
       setRecords([]);
       return [] as SessionRecord[];
     }
+    // pc is fixed for the page's life (its route provides it)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.uid]);
 
   // On mount: read the cross-device records ONCE, mint the durable CT code/#NN from
@@ -396,7 +419,10 @@ export default function ChapterTestPage() {
       // used; a check that cannot be completed mints nothing and the page says so (with a retry).
       let nm: Awaited<ReturnType<typeof mintUniqueChapterTestNomenclature>>;
       try {
-        nm = await mintUniqueChapterTestNomenclature(sessionSubject, topicKey, topicName, all, user);
+        // C12-TS-RUNNER-1: a Class 12 sitting's code (`CT-C12S-01-S1`), never a Class 10 CT code.
+        nm = pc
+          ? await mintUniqueC12SittingCode("chapter-test", pc.tag, pc.number, all, user).then((code) => ({ code, name: pc.title, sequence: 0 }) as Awaited<ReturnType<typeof mintUniqueChapterTestNomenclature>>)
+          : await mintUniqueChapterTestNomenclature(sessionSubject, topicKey, topicName, all, user);
       } catch (error) {
         if (!(error instanceof RecordCodeCheckError)) console.warn("[ChapterTestPage] code mint failed", error);
         if (!live) return;
@@ -433,19 +459,41 @@ export default function ChapterTestPage() {
 
   // BANK-SPLIT-1 PR-2 (L4): the draw reads this chapter from the per-chapter cache, so it
   // waits until the chapter chunk has loaded (the "Building your test…" state covers it).
-  const bank = useBankChapters([topicKey]);
+  // C12-TS-RUNNER-1: a Class 12 test reads its own Class 12 bank (lazy, in its builder); no Class 10 chapter is loaded for it.
+  const bank = useBankChapters(pc ? [] : [topicKey]);
 
   // TS-PIN-1 - a series paper is BUILT FROM ITS PINNED QUESTION IDS (lazy chunk), not re-drawn from the pool, so a bank edit never
   // moves it. A paper that cannot be built (no pinned entry, a failed chunk) falls back to the seeded draw below rather than a blank
   // page; VITE_TS_PIN_DISABLED restores the seeded draw outright.
-  const pinKey = seriesTest && !tsPinDisabledFor(`TS-${seriesTest.code}`) && mintedNomen && bank.ready ? `${mintedNomen.code}|${seriesTest.code}` : null;
+  const pinKey = pc
+    ? mintedNomen
+      ? `${mintedNomen.code}|${pc.paperKey}`
+      : null
+    : seriesTest && !tsPinDisabledFor(`TS-${seriesTest.code}`) && mintedNomen && bank.ready ? `${mintedNomen.code}|${seriesTest.code}` : null;
   const [pinned, setPinned] = useState<{ key: string; drawn: DrawnChapterTest | null; missingIds: string[]; failed: boolean } | null>(null);
   useEffect(() => {
-    if (!pinKey || !seriesTest || !mintedNomen) return undefined;
+    if (!pinKey || !mintedNomen || !(seriesTest || pc)) return undefined;
     let live = true;
     const done = (drawn: DrawnChapterTest | null, missingIds: string[]) => {
       if (live) setPinned({ key: pinKey, drawn, missingIds, failed: !drawn });
     };
+    if (pc) {
+      // C12-TS-RUNNER-1: the pinned Class 12 test, from the product's own Class 12 bank.
+      import("../lib/testSeriesC12/c12Runner")
+        .then((m) =>
+          m.buildC12Paper(pc.product, "chapter", pc.number, {
+            worksheetId: mintChapterTestId().replace(/^ct-/, pc.worksheetIdPrefix),
+            code: mintedNomen.code,
+            name: mintedNomen.name,
+          }),
+        )
+        .then((r) => done(r ? (r.drawn as DrawnChapterTest) : null, r ? r.missingIds : []))
+        .catch(() => done(null, []));
+      return () => {
+        live = false;
+      };
+    }
+    if (!seriesTest) return undefined;
     // TS-VERSION-1: this student's saved records + this tab's in-progress sittings (null when the records could not be read - the
     // builder then serves the paper's ORIGINAL version, never moving a paper under a student we cannot see).
     const sittingRecords = sittingRecordsRef.current;
@@ -470,7 +518,7 @@ export default function ChapterTestPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pinKey]);
   const pinState = pinned && pinned.key === pinKey ? pinned : null;
-  const pinActive = !!seriesTest && !tsPinDisabledFor(`TS-${seriesTest.code}`) && !pinState?.failed;
+  const pinActive = pc ? true : !!seriesTest && !tsPinDisabledFor(`TS-${seriesTest.code}`) && !pinState?.failed;
 
   const draw: DrawnChapterTest | null = useMemo(() => {
     if (!mintedNomen || !bank.ready) return null;
@@ -494,7 +542,7 @@ export default function ChapterTestPage() {
 
   /** FRESH-SET-TESTS — log this paper as served on this device (start / download). */
   const markServed = useCallback((p: PersistedWorksheet | null) => {
-    if (!p) return;
+    if (!p || pc) return; // C12-TS-RUNNER-1: Class 10's served history never holds Class 12 rows
     recordServed(servedOwner(isSignedIn ? user?.uid : null), {
       surface: "chapter-test",
       scope: resolveCanonicalSlug(topicKey) || topicKey,
@@ -520,6 +568,11 @@ export default function ChapterTestPage() {
   }, []);
 
   const topicRecords = useMemo(() => {
+    // C12-TS-RUNNER-1: "My results" of a Class 12 test = its own sittings (codes CT-C12S-01-S<k>).
+    if (pc) {
+      const head = `CT-C12${pc.tag}-${String(pc.number).padStart(2, "0")}-`;
+      return records.filter((r) => r.surface === "chapter-test" && r.id.startsWith(head)).sort((a, b) => b.gradedAt - a.gradedAt);
+    }
     const slug = resolveCanonicalSlug(topicKey);
     return records
       .filter(
@@ -581,18 +634,21 @@ export default function ChapterTestPage() {
   // TEST-SERIES-1 (owner ruling 18 Nov 19:31 IST) — written-answer checking and the paper download need the Test Series or the Board Pass here.
   // TS-PACK-1: a signed-in Test Series Pack owner gets through too (ownsTestSeries from /api/packs/mine).
   // MYPACKS-TS-1: three-state (checking / failed / decided); downloads also open for a PDF pack that covers this chapter.
-  const seriesAccess = useSeriesAccess(user?.uid ?? null, { kind: "chapter-test", chapterSlug: resolveCanonicalSlug(topicKey) || null });
+  const c10SeriesAccess = useSeriesAccess(pc ? null : user?.uid ?? null, { kind: "chapter-test", chapterSlug: resolveCanonicalSlug(topicKey) || null });
+  // C12-TS-RUNNER-1: a Class 12 paper is checked ONLY with its own product's pack (never a Board Pass or the Class 10 series).
+  const c12SeriesAccess = useC12SeriesAccess(user?.uid ?? null, pc);
+  const seriesAccess = pc ? c12SeriesAccess : c10SeriesAccess;
   const seriesPaperAccess = seriesAccess.canCheck;
   // LIVE-FIX-1 (live run 23 Nov 2026): on a Test Series paper the fair-use panel offers the Test Series beside its Board Pass - only
   // once access is DECIDED and the account can't check (a Board Pass holder or a Test Series owner never sees it; the panel itself
   // also draws it on a trial refusal only).
   const fairUseSeriesOffer =
-    !!seriesTest && !seriesAccess.checking && !seriesAccess.failed && !seriesAccess.canCheck ? <SeriesOfferButtons testIdPrefix="fair-use" only="test-series" showTotal /> : null;
+    onSeries && !seriesAccess.checking && !seriesAccess.failed && !seriesAccess.canCheck ? <SeriesOfferButtons testIdPrefix="fair-use" only="test-series" showTotal /> : null;
   const seriesDownloadAccess = seriesAccess.canDownload;
   // FREE-TS-WEEKLY (owner addition 27 Nov 13:19 IST): a Test Series paper is view-only for Basic / trial / signed out; tapping Download
   // (the paper or its solutions) opens the Test Series + Board Pass offer instead of hiding the button. Kill switch VITE_FREE_TS_WEEKLY_DISABLED.
   const [dlPaywall, setDlPaywall] = useState(false);
-  const dlPaywallOn = downloadPaywallOn() && !!seriesTest && !seriesDownloadAccess && !seriesAccess.checking;
+  const dlPaywallOn = downloadPaywallOn() && onSeries && !seriesDownloadAccess && !seriesAccess.checking;
   const openDlPaywall = useCallback(() => setDlPaywall(true), []);
   // FAIRUSE-TS-OWNER-1: the trial paper wall is never drawn for a Board Pass holder, nor for a Test Series owner on a series
   // paper (the server mints both without the trial limit). `seriesPaper` is decided by the caller (this page's URL, or the saved
@@ -611,7 +667,7 @@ export default function ChapterTestPage() {
   );
   // FAIRUSE-TS-OWNER-1: a Test Series owner's series paper never downloads against the weekly count (limits.cjs), and a Board Pass
   // holder is not metered - so the LIMITS-1 "first download is free" chip is not theirs to read.
-  const hideDownloadChip = !tsOwnerWallExemptDisabled() && (paidPremium || (!!seriesTest && seriesAccess.ownsSeries));
+  const hideDownloadChip = !tsOwnerWallExemptDisabled() && (paidPremium || (onSeries && seriesAccess.ownsSeries));
   // TEST-SERIES-1 (owner 19:44 IST): one test in total for free / trial; the scorecard's tutor entry is Board Pass only.
   const boardPassHolder = useBoardPassHolder();
   const [startWall, setStartWall] = useState(false);
@@ -704,8 +760,8 @@ export default function ChapterTestPage() {
   // TS-FREE-CHECK-1 (owner ruling 23 Nov 2026): a free / trial account's ONE free test includes written-answer checking on a Test
   // Series paper - this paper's key (the sitting's, else the series paper opened) against the server's free-test pin + the
   // one-test rule's records. The SERVER pins the free paper and refuses every other one; this only decides what the page SHOWS.
-  const freeTestPaperKey = seriesPaperKeyOfWorksheetId(paper?.worksheetId) ?? (seriesTest ? `TS-${seriesTest.code}` : null);
-  const freeWritten = isSignedIn && seriesFreeTestWritten(seriesAccess, freeTestPaperKey, records);
+  const freeTestPaperKey = pc ? pc.paperKey : seriesPaperKeyOfWorksheetId(paper?.worksheetId) ?? (seriesTest ? `TS-${seriesTest.code}` : null);
+  const freeWritten = isSignedIn && (pc ? c12FreeWritten(seriesAccess, pc.paperKey, records) : seriesFreeTestWritten(seriesAccess, freeTestPaperKey, records));
   // CT-RESUME-2 — the start screen describes the paper the student will actually sit: the SAVED
   // paper when one is being offered for resume (its counts, marks, sections and CBQ share), else
   // this visit's fresh draw. Never the hidden new draw behind a resume.
@@ -1058,7 +1114,7 @@ export default function ChapterTestPage() {
     // TEST-SERIES-1 (owner 19:44 IST): a free / trial account takes ONE test in total; signed out signs in first.
     // LIVE-FIX-1 (live run 23 Nov 2026): decided BEFORE the daily fair-use check - a trial account that has used its one free
     // test is told THAT, with the Test Series AND the Board Pass, not the fair-use limit with the Board Pass alone.
-    const startDecision = seriesStartDecision({ entitled: seriesPaperAccess, signedIn: isSignedIn, testsTaken: countTestsTaken(records), weeklyOpens: !freeTsWeeklyDisabled() && !!seriesTest });
+    const startDecision = seriesStartDecision({ entitled: seriesPaperAccess, signedIn: isSignedIn, testsTaken: countTestsTaken(records), weeklyOpens: !freeTsWeeklyDisabled() && onSeries });
     if (startDecision === "upgrade" && seriesAccess.checking) {
       setLimitNotice(ACCESS_CHECKING_LINE);
       return;
@@ -1098,7 +1154,7 @@ export default function ChapterTestPage() {
     // FAIR-USE-UI-1 (UI3): today's chapter test already used -> the panel, not the paper. FAIRUSE-TS-OWNER-1 (resolves
     // [FU-FAIRUSE-TS-OWNER-EXEMPT]): the server now mints a trial Test Series owner's series paper and a Board Pass holder's paper
     // without the trial limit, so neither is walled here; while ownership is unknown the page waits.
-    const wall = wallVerdictFor(!!seriesTest);
+    const wall = wallVerdictFor(onSeries);
     if (wall === "wait") {
       setLimitNotice(ACCESS_CHECKING_LINE);
       return;
@@ -1107,10 +1163,11 @@ export default function ChapterTestPage() {
       setStartWall(true);
       return;
     }
-    if (wall !== "exempt" && fairUse.blockPaperStart()) return;
+    // C12-TS-RUNNER-1: Class 10's weekly paper limit is not a Class 12 paper's (the server decides a Class 12 check by its product).
+    if (!pc && wall !== "exempt" && fairUse.blockPaperStart()) return;
     // CT-RESUME-2: starting a paper is a NEW paper. A visit the daily gate let through uncounted
     // (it looked like a resume) is counted now — or refused at today's limit.
-    if (!claimNewPaperView(location.pathname, user?.uid ?? null, isPremium || (seriesAccess.ownsSeries && !!seriesTest), location.search)) {
+    if (!claimNewPaperView(location.pathname, user?.uid ?? null, isPremium || (seriesAccess.ownsSeries && onSeries), location.search)) {
       setLimitNotice(NEW_PAPER_LIMIT_LINE);
       return;
     }
@@ -1326,7 +1383,7 @@ export default function ChapterTestPage() {
   const downloadTest = useCallback(async () => {
     if (!paper || !nomen || downloading || !seriesDownloadAccess) return;
     // CT-RESUME-2: downloading THIS visit's draw is a new paper (the saved paper on offer is not).
-    if (!restoredPaper && !claimNewPaperView(location.pathname, user?.uid ?? null, isPremium || (seriesAccess.ownsSeries && !!seriesTest), location.search)) {
+    if (!restoredPaper && !claimNewPaperView(location.pathname, user?.uid ?? null, isPremium || (seriesAccess.ownsSeries && onSeries), location.search)) {
       setLimitNotice(NEW_PAPER_LIMIT_LINE);
       return;
     }
@@ -1546,7 +1603,8 @@ export default function ChapterTestPage() {
           seriesAccess.retry();
           return;
         }
-        if (wall !== "exempt" && fairUse.blockPaperStart()) return;
+        // C12-TS-RUNNER-1: Class 10's weekly paper limit is not a Class 12 paper's (the server decides a Class 12 check by its product).
+    if (!pc && wall !== "exempt" && fairUse.blockPaperStart()) return;
         setReopen(null);
         setPickPaper(snap);
         setPhase("pick");
@@ -1862,7 +1920,8 @@ export default function ChapterTestPage() {
   const ctTutorAskFor = useCallback(
     (record: SessionRecord | null | undefined, response: WorksheetGradeResponse | null | undefined) =>
       (qNumber: number): ScorecardTutorAsk | null => {
-        if (!reviewUid || !record || record.surface !== "chapter-test" || !recordBelongsToUid(record, reviewUid)) return null;
+        // C12-TS-RUNNER-1: no tutor on a Class 12 scorecard (owner ruling 12 Dec 2026).
+        if (pc || !reviewUid || !record || record.surface !== "chapter-test" || !recordBelongsToUid(record, reviewUid)) return null;
         const chapter = record.topicKeys.length === 1 ? record.topicKeys[0] : null;
         const hop = savedPaperQuestionHop(record, response, qNumber, () => chapter);
         if (!hop) return null;
@@ -1939,7 +1998,7 @@ export default function ChapterTestPage() {
     void (async () => {
       let opened = false;
       try {
-        const all = await getSessionRecordsFromCloud(reviewUid);
+        const all = await readPageRecords(reviewUid);
         const record = all.find((r) => r.id === reviewParam && r.surface === "chapter-test" && recordBelongsToUid(r, reviewUid));
         if (record) {
           await openStored(record);
@@ -1964,7 +2023,7 @@ export default function ChapterTestPage() {
       <style>{CT_CSS}</style>
       <UsageWarning scope="chapter-test" snapshot={fairUse.snapshot} />
       {downloadWall}
-      {dlPaywall && dlPaywallOn && seriesTest && <DownloadPaywall paperCode={seriesTest.code} signedIn={isSignedIn} onClose={() => setDlPaywall(false)} />}
+      {dlPaywall && dlPaywallOn && (seriesTest || pc) && <DownloadPaywall paperCode={pc ? pc.paperKey : seriesTest?.code ?? ""} signedIn={isSignedIn} onClose={() => setDlPaywall(false)} />}
       {tutorWall && <TutorBoardPassWall onClose={() => setTutorWall(false)} />}
       {paperNotice && (
         <div className="lt-paper-dl lt-paper-dl--signedout" role="status" data-testid="paper-notice">
@@ -1978,7 +2037,7 @@ export default function ChapterTestPage() {
           limitKey={{ kind: "chapter-test", resultKey: reopen.record.id, worksheetId: reopen.record.worksheetId }} // LIMITS-1 PR-2 — stored re-open
           pdfProgress={pdfProgress} // PDF-FEEDBACK-1
           pdfError={pdfError}
-          variant={withMissingPage(withRevealAnswer(withMarkOnPhoto(withPaperTutorAsks(withGuideTarget(storedChapterTestScorecardVariant(reopen.record, {
+          variant={forC12Scorecard(pc, withMissingPage(withRevealAnswer(withMarkOnPhoto(withPaperTutorAsks(withGuideTarget(storedChapterTestScorecardVariant(reopen.record, {
             gradedDateLabel: new Date(reopen.record.gradedAt).toLocaleDateString("en-GB", {
               day: "numeric",
               month: "short",
@@ -2009,7 +2068,7 @@ export default function ChapterTestPage() {
             onReveal: revealContext("reopen") ? revealQuestion("reopen") : null,
             busy: revealBusy,
             error: revealError,
-          }), reopen.response, { onUpload: markContext("reopen") ? openMissing("reopen") : null, busy: missingBusy })}
+          }), reopen.response, { onUpload: markContext("reopen") ? openMissing("reopen") : null, busy: missingBusy }))}
           onClose={() => setReopen(null)}
         />
       )}
@@ -2077,9 +2136,9 @@ export default function ChapterTestPage() {
               ← {backLabel}
             </button>
             <span className="lt-ct__pagetitle">Chapter Test</span>
-            {seriesNavOn && seriesBack.to !== TEST_SERIES_NAV_PATH && <SeriesCrumb />}
+            {!pc && seriesNavOn && seriesBack.to !== TEST_SERIES_NAV_PATH && <SeriesCrumb />}
             {/* GUIDE-PAGES-1 — Byte's "?" helper (first visit opens once; a fixed card, no shift). */}
-            <PageGuide id="ct_entry" step="page" uid={user && !user.isLocalSession ? user.uid : null} placement="end" bare />
+            {!pc && <PageGuide id="ct_entry" step="page" uid={user && !user.isLocalSession ? user.uid : null} placement="end" bare />}
           </div>
 
           {/* SESSIONS-PICKER-2 - "My results": the history rail moved, unchanged, into this panel. */}
@@ -2100,8 +2159,8 @@ export default function ChapterTestPage() {
             <div className="lt-ct__setup-main">
               <ChapterTestResultsButton records={railRecords} loading={recordsLoading} onOpen={openResults} />
               <div className="lt-ct__card">
-                <div className="lt-ct__eyebrow" data-testid={seriesTest ? "ct-series-label" : undefined}>
-                  {seriesTest ? `${chapterTestSeriesLabel(seriesTest)} · ${topicName}` : `Chapter Test · ${topicName}`}
+                <div className="lt-ct__eyebrow" data-testid={seriesTest || pc ? "ct-series-label" : undefined}>
+                  {pc ? `Test Series · Class 12 ${pc.productLabel}` : seriesTest ? `${chapterTestSeriesLabel(seriesTest)} · ${topicName}` : `Chapter Test · ${topicName}`}
                 </div>
                 <div className="lt-ct__title lt-ct__fr">Ready for a board-pattern test?</div>
                 <div className="lt-ct__sub">
@@ -2218,7 +2277,7 @@ export default function ChapterTestPage() {
                       </div>
                     )}
                     {/* GUIDE-PAGES-1 — reserved for COMPANION-1's optional pre-test "breathe" moment (renders nothing today). */}
-                    <PreTestSlot surface="chapter_test" />
+                    {!pc && <PreTestSlot surface="chapter_test" />}
                     <div className="lt-ct__startrow">
                       {restoredPaper ? (
                         <button type="button" className="lt-ct__btn lt-ct__btn--primary" onClick={() => void resumeTest()} disabled={starting}>
@@ -2283,7 +2342,7 @@ export default function ChapterTestPage() {
                       />
                     )}
                     {/* PASS-OWNER-PACKS-1: a Board Pass owner who just downloaded this test - ONE quiet line, this chapter's Chapter Pack. */}
-                    {downloadedNote && isSignedIn && (
+                    {!pc && downloadedNote && isSignedIn && (
                       <PassOwnerOfferLazy
                         placement="pass_download"
                         hint={{ chapterSlug: chapterCover(topicKey)?.chapters[0] ?? null, chapterName: topicName, subject: sessionSubject }}
@@ -2295,6 +2354,7 @@ export default function ChapterTestPage() {
                         flex:1, so placing it in the row would have resized the two
                         existing buttons. Out here it keeps its natural width and the
                         start row renders exactly as it does on production. */}
+                    {!pc && (
                     <Link
                       to={`/cbse/class-10?returnTo=${encodeURIComponent(seriesPaperUrl ?? location.pathname)}`
                         + (seriesPaperUrl ? "&from=test-series" : "")
@@ -2304,16 +2364,17 @@ export default function ChapterTestPage() {
                     >
                       See CBSE’s official marking scheme →
                     </Link>
+                    )}
 
                     <div className="lt-ct__honest">
                       <span>·</span>
                       <span>
                         {seriesDownloadAccess ? "Prefer paper? Download this test, solve it, and upload the whole thing. " : ""}Opens
                         full-screen so you can focus.{" "}
-                        {restoredPaper ? null /* CT-RESUME-2: the freshness line describes the NEW draw — not shown while a saved paper is offered */ : seriesTest ? (
+                        {restoredPaper ? null /* CT-RESUME-2: the freshness line describes the NEW draw — not shown while a saved paper is offered */ : seriesTest || pc ? (
                           // TEST-SERIES-1 — a fixed paper: not a fresh draw, so no freshness claim.
                           <span data-testid="ct-series-line">
-                            <b>A Test Series paper</b> — every student gets the same {topicName} test ({seriesTest.code}).
+                            <b>A Test Series paper</b> — every student gets the same {topicName} test ({pc ? pc.paperKey.replace(/^TS12/, "C12") : seriesTest?.code}).
                             {pinState && pinState.missingIds.length > 0 ? (
                               // TS-PIN-1 - a pinned question that no longer exists anywhere is left out, never swapped for another.
                               <span data-testid="ct-series-missing">
@@ -2353,7 +2414,7 @@ export default function ChapterTestPage() {
               ← {backLabel}
             </button>
             <span className="lt-ct__pagetitle">Chapter Test · Upload</span>
-            {seriesNavOn && seriesBack.to !== TEST_SERIES_NAV_PATH && <SeriesCrumb />}
+            {!pc && seriesNavOn && seriesBack.to !== TEST_SERIES_NAV_PATH && <SeriesCrumb />}
           </div>
           <SectionAPicker
             eyebrow={`Chapter Test · ${topicName}`}
@@ -2544,7 +2605,7 @@ export default function ChapterTestPage() {
               ← {backLabel}
             </button>
             <span className="lt-ct__pagetitle">Chapter Test · Result</span>
-            {seriesNavOn && seriesBack.to !== TEST_SERIES_NAV_PATH && <SeriesCrumb />}
+            {!pc && seriesNavOn && seriesBack.to !== TEST_SERIES_NAV_PATH && <SeriesCrumb />}
           </div>
 
           {resultsPhase === "partial" && fairUse.limit ? <FairUseLimitPanel limit={fairUse.limit} offers={paperOffers} seriesOffer={fairUseSeriesOffer} tsOwner={seriesAccess.ownsSeries} /> : null}
@@ -2669,6 +2730,13 @@ export default function ChapterTestPage() {
                     <span>{pdfError}</span>
                   </div>
                 )}
+                {pc ? (
+                <div className="lt-ct__startrow">
+                  <button type="button" className="lt-ct__btn lt-ct__btn--ghost lt-ct__btn--sm" onClick={() => navigate(pc.seriesPath)}>
+                    All {pc.productLabel} tests
+                  </button>
+                </div>
+                ) : (
                 <div className="lt-ct__startrow">
                   <button type="button" className="lt-ct__btn lt-ct__btn--ghost lt-ct__btn--sm" onClick={practiseTopic}>
                     Practise this chapter
@@ -2677,6 +2745,7 @@ export default function ChapterTestPage() {
                     Revisit in Topic Hub
                   </button>
                 </div>
+                )}
                 <div className="lt-ct__honest">
                   <span>·</span>
                   <span>
@@ -2701,7 +2770,8 @@ export default function ChapterTestPage() {
             />
           )}
 
-          {/* TS-ANALYSIS-1 — re-attempt / time per question / weakest chapters / plan / notebook. */}
+          {/* TS-ANALYSIS-1 — re-attempt / time per question / weakest chapters / plan / notebook. Class 10 only (it reads Class 10 history). */}
+          {!pc && (
           <Suspense fallback={null}>
             <TestAnalysisPanel
               surface="chapter-test"
@@ -2724,6 +2794,7 @@ export default function ChapterTestPage() {
               returnTo={seriesPaperUrl ? withScorecardReviewParam(seriesPaperUrl, nomen.code) : location.pathname}
             />
           </Suspense>
+          )}
 
           {scorecardOpen && resultsPhase === "partial" && (
             <ResultsScorecard
@@ -2760,7 +2831,7 @@ export default function ChapterTestPage() {
             <ResultsScorecard
               askFirstFeedback // FIRST-FEEDBACK-1 — live, just-graded scorecard only
               limitKey={{ kind: "chapter-test", resultKey: nomen.code, worksheetId: paper.worksheetId }} // LIMITS-1 PR-2 — Chapter Test surface
-              variant={withMissingPage(withRevealAnswer(withMarkOnPhoto(withSeriesWorksheet(withPaperTutorAsks(withGuideTarget(chapterTestScorecardVariant({
+              variant={forC12Scorecard(pc, withMissingPage(withRevealAnswer(withMarkOnPhoto(withSeriesWorksheet(withPaperTutorAsks(withGuideTarget(chapterTestScorecardVariant({
                 name: nomen.name,
                 code: nomen.code,
                 phase: "full",
@@ -2799,7 +2870,7 @@ export default function ChapterTestPage() {
                 onReveal: revealContext("fresh") ? revealQuestion("fresh") : null,
                 busy: revealBusy,
                 error: revealError,
-              }), fullResponse, { onUpload: markContext("fresh") ? openMissing("fresh") : null, busy: missingBusy })}
+              }), fullResponse, { onUpload: markContext("fresh") ? openMissing("fresh") : null, busy: missingBusy }))}
               onClose={() => setScorecardOpen(false)}
             />
           )}

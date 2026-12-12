@@ -1324,3 +1324,28 @@ test('TS-FREE-CHECK-1 · /api/packs/mine: `freeTest` for a non-owner only; absen
   const tri = await call(srv2.port, 'GET', PACKS_MINE_PATH, { headers: asUid('tri') });
   assert.deepEqual(tri.json.freeTest, { paperKey: null, checksPerPaper: 2, used: 0 }, 'a trial account gets its free test');
 });
+
+/* ── C12-TS-RUNNER-1: /api/packs/mine?c12=1 ─────────────────────────────────────── */
+test('C12-TS-RUNNER-1 · /mine?c12=1 says which Class 12 product is owned (its own packId only) and its free-test state; plain /mine is unchanged', async (t) => {
+  const db = memoryFirestore();
+  seedPack(db, 'c1', 'test_series_c12_app', 'all');
+  seedPack(db, 'c1', 'test_series', 'all');
+  const calls = [];
+  const testSeriesChecks = {
+    status: async (uid, family) => { calls.push(['status', uid, family]); return { validUntilMs: 1, checksPerPaper: 2, used: { 'TS12A-FM-01': 1 } }; },
+    freeTestStatus: async (uid, family) => { calls.push(['free', uid, family]); return family === 'c12-std' ? { paperKey: null, checksPerPaper: 2, used: 0 } : null; },
+  };
+  const srv = await start({ db, testSeriesChecks, licensees: { c1: { name: 'Riya', email: 'riya@example.com' } } });
+  t.after(srv.close);
+  const plain = await call(srv.port, 'GET', PACKS_MINE_PATH, { headers: asUid('c1') });
+  assert.equal(plain.status, 200, plain.text);
+  assert.equal('c12' in plain.json, false, 'a Class 10 page never gets the Class 12 field');
+  const mine = await call(srv.port, 'GET', `${PACKS_MINE_PATH}?c12=1`, { headers: asUid('c1') });
+  assert.equal(mine.status, 200, mine.text);
+  assert.deepEqual(mine.json.c12, {
+    std: { owns: false, freeTest: { paperKey: null, checksPerPaper: 2, used: 0 } },
+    app: { owns: true, status: { validUntilMs: 1, checksPerPaper: 2, used: { 'TS12A-FM-01': 1 } } },
+  });
+  assert.ok(calls.some((c) => c[0] === 'status' && c[2] === 'c12-app'));
+  assert.ok(calls.some((c) => c[0] === 'free' && c[2] === 'c12-std'));
+});

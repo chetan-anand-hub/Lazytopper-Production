@@ -58,6 +58,18 @@ export interface TestSeriesPaperPickerProps {
   focusProgress?: Record<string, FocusSetProgress> | null;
   /** "Bonus: 30 focus sets" - the count, from code. */
   focusCount?: number;
+  /**
+   * C12-TS-RUNNER-1 (additive; every default = today's Class 10 picker exactly). The Class 12 Test Series page renders THIS picker with:
+   *   subjects       - the subject segment's options; one subject -> no subject segment (default Maths | Science);
+   *   difficulty     - the labels, given (no lazy Class 10 load); `difficultyKeyOf` maps a test code to its label key (default `TS-<code>`);
+   *   memoryKey      - the sessionStorage key of the remembered choice (default "lt-ts-picker"), so the two classes never share it;
+   *   roundLabel     - the full-length optgroup label (default "Round 1 (Dec): 1–13").
+   */
+  subjects?: readonly SeriesSubject[];
+  difficulty?: PaperDifficultyMap | null;
+  difficultyKeyOf?: (code: string) => string;
+  memoryKey?: string;
+  roundLabel?: (r: SeriesMockRound) => string;
 }
 
 export function statusWords(p: SeriesTestProgress | undefined, signedIn: boolean): string {
@@ -94,10 +106,10 @@ export interface PickerMemory {
 const posInt = (v: unknown, d: number) => (typeof v === "number" && Number.isInteger(v) && v >= 1 && v <= 999 ? v : d);
 
 /** The remembered choice, or null (nothing stored, unreadable, malformed, or the kill switch). Never throws. */
-export function readPickerMemory(): PickerMemory | null {
+export function readPickerMemory(key: string = TS_PICKER_STORAGE_KEY): PickerMemory | null {
   if (tsNav2Disabled()) return null;
   try {
-    const raw = window.sessionStorage.getItem(TS_PICKER_STORAGE_KEY);
+    const raw = window.sessionStorage.getItem(key);
     if (!raw) return null;
     const o = JSON.parse(raw) as Record<string, unknown>;
     if (!o || typeof o !== "object") return null;
@@ -120,10 +132,10 @@ export function readPickerMemory(): PickerMemory | null {
 }
 
 /** Remember the choice; storage errors are ignored (the picker then simply forgets). */
-export function writePickerMemory(m: PickerMemory): void {
+export function writePickerMemory(m: PickerMemory, key: string = TS_PICKER_STORAGE_KEY): void {
   if (tsNav2Disabled()) return;
   try {
-    window.sessionStorage.setItem(TS_PICKER_STORAGE_KEY, JSON.stringify(m));
+    window.sessionStorage.setItem(key, JSON.stringify(m));
   } catch {
     /* private mode / quota: forget */
   }
@@ -172,10 +184,25 @@ function MiniProgress({ done, total, show, testId, noun = "tests" }: { done: num
   );
 }
 
-export default function TestSeriesPaperPicker({ chapters, mocks, rounds, progress, mocksPerSubject, focusSets = [], focusProgress = null, focusCount = 0 }: TestSeriesPaperPickerProps) {
+export default function TestSeriesPaperPicker({
+  chapters,
+  mocks,
+  rounds,
+  progress,
+  mocksPerSubject,
+  focusSets = [],
+  focusProgress = null,
+  focusCount = 0,
+  subjects = SUBJECTS,
+  difficulty,
+  difficultyKeyOf,
+  memoryKey = TS_PICKER_STORAGE_KEY,
+  roundLabel,
+}: TestSeriesPaperPickerProps) {
   const signedIn = Boolean(progress);
   // TS-NAV-2: the remembered choice (read once, on mount). A restored choice counts as the student's own: the "next test" seed never overrides it.
-  const [memory] = useState(readPickerMemory);
+  const [memory] = useState(() => readPickerMemory(memoryKey));
+  const writeMemory = (m: PickerMemory) => writePickerMemory(m, memoryKey);
   const [subject, setSubject] = useState<SeriesSubject>(memory?.subject ?? "Maths");
   const [type, setType] = useState<SeriesType>(memory?.type ?? "chapter");
   const [chapterKey, setChapterKey] = useState<string>(memory?.chapterKey ?? "");
@@ -186,11 +213,11 @@ export default function TestSeriesPaperPicker({ chapters, mocks, rounds, progres
   const rootRef = useRef<HTMLDivElement>(null);
   const seeded = useRef(false);
   // TS-DIFF-1: the labels arrive after mount (lazy chunk); null = not loaded, killed, or failed -> no chip, no filter.
-  const [diff, setDiff] = useState<PaperDifficultyMap | null>(null);
+  const [diff, setDiff] = useState<PaperDifficultyMap | null>(difficulty ?? null);
   const [diffFilter, setDiffFilter] = useState<DiffFilter>("all");
   const [chDiffFilter, setChDiffFilter] = useState<DiffFilter>("all");
   useEffect(() => {
-    if (tsDifficultyDisabled()) return;
+    if (tsDifficultyDisabled() || difficulty !== undefined) return;
     let live = true;
     void loadPaperDifficulty().then((m) => {
       if (live) setDiff(m);
@@ -199,7 +226,8 @@ export default function TestSeriesPaperPicker({ chapters, mocks, rounds, progres
       live = false;
     };
   }, []);
-  const labelOf = (code: string): PaperDifficultyLabel | undefined => diff?.[`TS-${code}`]?.label;
+  const diffKey = (code: string) => (difficultyKeyOf ? difficultyKeyOf(code) : `TS-${code}`);
+  const labelOf = (code: string): PaperDifficultyLabel | undefined => diff?.[diffKey(code)]?.label;
   // TS-THEMES-1: the focus-set marks / minutes come from the pins chunk, fetched only when the "Focus sets" segment is opened.
   const hasFocus = focusSets.length > 0;
   const [focusTheme, setFocusTheme] = useState<FocusThemeId | "">((memory?.focusTheme as FocusThemeId | undefined) ?? "");
@@ -207,7 +235,7 @@ export default function TestSeriesPaperPicker({ chapters, mocks, rounds, progres
   // TS-NAV-2: returning from a paper -> bring the picker into view ONCE (after this commit's route-change scroll reset), then drop the flag.
   useEffect(() => {
     if (!memory) return undefined;
-    writePickerMemory({ ...memory, back: false });
+    writeMemory({ ...memory, back: false });
     if (!memory.back) return undefined;
     const t = window.setTimeout(() => rootRef.current?.scrollIntoView?.({ block: "start" }), 0);
     return () => window.clearTimeout(t);
@@ -216,7 +244,7 @@ export default function TestSeriesPaperPicker({ chapters, mocks, rounds, progres
   const memoryNow = (back: boolean): PickerMemory => ({ subject, type, chapterKey, paper, fullN, focusTheme, focusN, back });
   // Remember every choice the student made (never the untouched defaults, so a first visit still gets the "next test" seed later).
   useEffect(() => {
-    if (touched.current) writePickerMemory(memoryNow(false));
+    if (touched.current) writeMemory(memoryNow(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [subject, type, chapterKey, paper, fullN, focusTheme, focusN]);
   const [focusMeta, setFocusMeta] = useState<Record<string, FocusSetMeta> | null>(null);
@@ -269,7 +297,7 @@ export default function TestSeriesPaperPicker({ chapters, mocks, rounds, progres
   // The filter only narrows the full-length list; an empty result (cannot happen with real labels) falls back to the whole list.
   const filteredMocks = useMemo(() => {
     if (!diff || diffFilter === "all") return subjectMocks;
-    const f = subjectMocks.filter((m) => diff[`TS-${m.code}`]?.label === diffFilter);
+    const f = subjectMocks.filter((m) => diff[diffKey(m.code)]?.label === diffFilter);
     return f.length ? f : subjectMocks;
   }, [diff, diffFilter, subjectMocks]);
   const fullTest = filteredMocks.find((m) => m.n === fullN) ?? filteredMocks[0];
@@ -312,8 +340,9 @@ export default function TestSeriesPaperPicker({ chapters, mocks, rounds, progres
 
   return (
     <div className="lt-ts-pick" data-testid="ts-picker" ref={rootRef}>
+      {subjects.length > 1 && (
       <div className="lt-ts-pick__seg" role="group" aria-label="Subject" data-testid="ts-pick-subject">
-        {SUBJECTS.map((s) => (
+        {subjects.map((s) => (
           <button
             key={s}
             type="button"
@@ -334,6 +363,7 @@ export default function TestSeriesPaperPicker({ chapters, mocks, rounds, progres
           </button>
         ))}
       </div>
+      )}
       <div className={`lt-ts-pick__seg${hasFocus ? " lt-ts-pick__seg--3" : ""}`} role="group" aria-label="Test type" data-testid="ts-pick-type">
         <button
           type="button"
@@ -514,7 +544,7 @@ export default function TestSeriesPaperPicker({ chapters, mocks, rounds, progres
               {rounds
                 .filter((r) => filteredMocks.some((m) => m.n >= r.from && m.n <= r.to))
                 .map((r) => (
-                <optgroup key={r.id} label={`${r.id === "round1" ? "Round 1 (Dec)" : "Round 2 (Jan)"}: ${r.from}–${r.to}`}>
+                <optgroup key={r.id} label={roundLabel ? roundLabel(r) : `${r.id === "round1" ? "Round 1 (Dec)" : "Round 2 (Jan)"}: ${r.from}–${r.to}`}>
                   {filteredMocks
                     .filter((m) => m.n >= r.from && m.n <= r.to)
                     .map((m) => (
@@ -537,7 +567,7 @@ export default function TestSeriesPaperPicker({ chapters, mocks, rounds, progres
             data-testid="ts-start"
             data-code={selected.code}
             data-status={selectedStatus}
-            onClick={() => writePickerMemory(memoryNow(true))}
+            onClick={() => writeMemory(memoryNow(true))}
           >
             {goLabel} →
           </Link>

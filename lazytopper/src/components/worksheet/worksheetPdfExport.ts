@@ -296,6 +296,11 @@ interface CoreOptions extends WorksheetPdfOptions {
    * declines or fails at. Graded sheets only; never with a cover, bridge pages, a sample, a template or a licensee.
    */
   textPages?: boolean;
+  /**
+   * C12-TS-RUNNER-1 - draw each stacked KaTeX formula (matrix, determinant, tall bracket) as an image the browser made of it
+   * (katexPrintImages.ts) before the capture: html2canvas breaks them. Class 12 papers only; absent -> byte-for-byte as before.
+   */
+  mathImages?: boolean;
 }
 
 /**
@@ -604,7 +609,7 @@ function drawChrome(pdf: Doc, page: number, total: number, bodyIndex: number, op
 }
 
 /** A detached offscreen host that holds ONLY the element handed in; always cleaned up. */
-async function withHost<T>(width: number, element: ReactElement, run: (host: HTMLElement) => Promise<T>, imageTimeoutMs?: number): Promise<T> {
+async function withHost<T>(width: number, element: ReactElement, run: (host: HTMLElement) => Promise<T>, imageTimeoutMs?: number, mathImages?: boolean): Promise<T> {
   const host = document.createElement("div");
   host.setAttribute("aria-hidden", "true");
   host.style.position = "fixed";
@@ -625,6 +630,7 @@ async function withHost<T>(width: number, element: ReactElement, run: (host: HTM
     await waitForRenderReady();
     await waitForImages(host, imageTimeoutMs);
     await svgsToImages(host);
+    if (mathImages) await (await import("./katexPrintImages")).katexToPrintImages(host);
     return await run(host);
   } finally {
     root.unmount();
@@ -936,7 +942,7 @@ export async function renderElementToPdf(element: ReactElement, filename: string
       }
     }
     return rasterBody(host);
-  });
+  }, undefined, opts.mathImages);
 
   async function rasterBody(host: HTMLElement): Promise<string> {
     // Where a page may be cut, measured now (the laid-out DOM) and converted to canvas pixels after the capture.
@@ -1290,6 +1296,8 @@ export async function exportWorksheetPdf(
       // the questions sheet (the one that is written on and uploaded) also carries a small QR. BRIDGE-PDF-1: paid pack papers too
       // (owner 8 Nov 20:17); free samples stay untouched.
       ...(code && !opts?.sample ? { paperCode: code, paperQr: kind === "questions" } : {}),
+      // C12-TS-RUNNER-1: a Class 12 paper's matrices are drawn as browser-made images (katexPrintImages).
+      ...(ws.grade === "12" ? { mathImages: true } : {}),
     },
   );
 }
@@ -1530,7 +1538,7 @@ export async function exportGradedWorksheetPdf(args: {
       ...(gradedAt !== undefined && gradedAt !== null ? { gradedAt } : {}),
     }),
     filename,
-    { runningHeader: gradedRunningHeader([ws.subject, name || ws.title, "Graded sheet"]), lightPages: true, trimTail: true, textPages: args.render !== "raster", ...(onProgress ? { onProgress } : {}) },
+    { runningHeader: gradedRunningHeader([ws.subject, name || ws.title, "Graded sheet"]), lightPages: true, trimTail: true, textPages: args.render !== "raster", ...(onProgress ? { onProgress } : {}), ...(ws.grade === "12" ? { mathImages: true } : {}) },
   );
 }
 
