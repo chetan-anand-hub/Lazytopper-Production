@@ -294,6 +294,7 @@ function createServerEvents(deps = {}) {
 
   /** POST JSON with a 3 s timeout and ONE retry (network error, 429 or 5xx). Resolves true/false; never throws. */
   async function postJson(url, body, channel) {
+    if (require('./stagingMode.cjs').suppressOutbound(`${channel} server conversion`, { env })) return false; // STAGING-SWITCH-1
     for (let attempt = 0; attempt < 2; attempt += 1) {
       let timer;
       try {

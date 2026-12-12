@@ -831,6 +831,7 @@ function createPaymentRoutes(deps = {}) {
       offerKey: quote.offerKey,
     };
 
+    if (require('../services/stagingMode.cjs').liveKeyRefused(keys, { env })) return sendJson(res, 503, { ok: false, error: 'staging_live_keys_refused' }); // STAGING-SWITCH-1
     // MONEY-DUPGUARD-1 (§2.4) - the caller's own open, unpaid order for the SAME terms is handed back instead of a second
     // order: two tabs then share ONE Razorpay order, and Razorpay binds a single successful payment to an order. Pass
     // orders only. Any read failure -> a fresh order, exactly as before (never blocks the student).

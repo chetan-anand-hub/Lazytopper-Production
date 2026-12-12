@@ -655,6 +655,7 @@ function createGuestPayRoutes(deps = {}) {
       return sendJson(res, 500, { ok: false, error: 'Could not start the payment.' });
     }
 
+    if (require('../services/stagingMode.cjs').liveKeyRefused(keys, { env })) return sendJson(res, 503, { ok: false, error: 'staging_live_keys_refused' }); // STAGING-SWITCH-1
     let created;
     try {
       created = await razorpay(keys, 'POST', '/orders', {
@@ -878,6 +879,7 @@ function createGuestPayRoutes(deps = {}) {
       return sendJson(res, 500, { ok: false, error: 'Could not start the payment.' });
     }
 
+    if (require('../services/stagingMode.cjs').liveKeyRefused(keys, { env })) return sendJson(res, 503, { ok: false, error: 'staging_live_keys_refused' }); // STAGING-SWITCH-1
     let created;
     try {
       created = await razorpay(keys, 'POST', '/orders', {
@@ -958,6 +960,7 @@ function createGuestPayRoutes(deps = {}) {
       console.error('[pay/guest/order] quote failed:', e && e.message);
       return sendJson(res, 500, { ok: false, error: 'Could not price this.' });
     }
+    if (require('../services/stagingMode.cjs').liveKeyRefused(keys, { env })) return sendJson(res, 503, { ok: false, error: 'staging_live_keys_refused' }); // STAGING-SWITCH-1
     let created;
     try {
       created = await razorpay(keys, 'POST', '/orders', {

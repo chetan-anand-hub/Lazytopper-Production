@@ -965,6 +965,7 @@ function createPaymentReceiptEmailer(deps = {}) {
 
   /** The hourly drain (started by server/index.cjs only while invoicing AND payment email are on). Returns stop(). */
   function startInvoiceEmailRunner({ intervalMs = INVOICE_EMAIL_INTERVAL_MS } = {}) {
+    if (require('./stagingMode.cjs').isStaging(deps.env || process.env)) { require('./stagingMode.cjs').logSuppressed('GST invoice email drain (scheduler not armed)'); return () => {}; } // STAGING-SWITCH-1
     if (config.mode !== 'send') return () => {};
     const timer = setInterval(() => void drainInvoiceEmails(), intervalMs);
     if (timer && typeof timer.unref === 'function') timer.unref();
@@ -1003,6 +1004,7 @@ function createPaymentReceiptEmailer(deps = {}) {
 
   /** R2: the held-receipt sweep runs on its OWN hourly timer (not only while invoicing is on). Returns stop(). */
   function startHeldReceiptRunner({ intervalMs = INVOICE_EMAIL_INTERVAL_MS } = {}) {
+    if (require('./stagingMode.cjs').isStaging(deps.env || process.env)) { require('./stagingMode.cjs').logSuppressed('held receipt sweep (scheduler not armed)'); return () => {}; } // STAGING-SWITCH-1
     if (config.mode !== 'send' || config.receiptDisabled) return () => {};
     const timer = setInterval(() => void drainHeldReceipts(), intervalMs);
     if (timer && typeof timer.unref === 'function') timer.unref();

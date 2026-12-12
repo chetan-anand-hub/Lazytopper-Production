@@ -3238,3 +3238,23 @@ test('CLICKID-1 · a valid adClick is stored on the order with a 90-day expiry; 
   assert.equal(off.db.read(`payOrders/${o2.orderId}`).adClick, undefined);
   assert.deepEqual(off.db.read(`payOrders/${o2.orderId}`).source, { utm_source: 'google' });
 });
+
+/* ══════════════════════════════════════════════════════════════════════════
+   STAGING-SWITCH-1 - LT_STAGING refuses payment order creation unless the Razorpay key id starts with rzp_test_
+   ══════════════════════════════════════════════════════════════════════════ */
+
+test('STAGING-SWITCH-1 · LT_STAGING + a live key id -> 503 and NO Razorpay order; a rzp_test_ key (KEY_ID) still creates; unset is unchanged', async (t) => {
+  const rzp = fakeRazorpay();
+  const live = await startRoutes({ env: { ...ENV_ON, LT_STAGING: '1', RAZORPAY_KEY_ID: 'rzp_live_abc123' }, rzp });
+  t.after(live.close);
+  const r = await request(live.port, PAY_ORDER_PATH, { body: { passType: 'till_boards' }, headers: asUid('u1') });
+  assert.equal(r.status, 503);
+  assert.equal(r.json.error, 'staging_live_keys_refused');
+  assert.equal(live.db.read('payOrders'), undefined, 'no order may be stored');
+  const test = await startRoutes({ env: { ...ENV_ON, LT_STAGING: '1' } });
+  t.after(test.close);
+  assert.ok((await createOrder(test, 'u1', 'till_boards')).orderId);
+  const plain = await startRoutes({ env: { ...ENV_ON } });
+  t.after(plain.close);
+  assert.ok((await createOrder(plain, 'u1', 'till_boards')).orderId, 'control: production behaviour is unchanged');
+});

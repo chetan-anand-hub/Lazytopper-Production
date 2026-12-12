@@ -2558,6 +2558,7 @@ function createNudgeEmailer(deps = {}) {
 
   /** Arm the hourly job. Off -> logs one line and schedules NOTHING. */
   function schedule() {
+    if (require('./stagingMode.cjs').isStaging(deps.env || process.env)) { require('./stagingMode.cjs').logSuppressed('nudge email (scheduler not armed)'); return null; } // STAGING-SWITCH-1
     log(describeNudgeConfig(config));
     if (config.mode === 'off') return null;
     // Offset from the trial email's first run so the two jobs do not start together.

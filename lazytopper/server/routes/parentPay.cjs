@@ -796,6 +796,7 @@ function createParentPayRoutes(deps = {}) {
       if (packCreditInr > 0) emit('payments.parent.order.pack_credit_applied');
     }
 
+    if (require('../services/stagingMode.cjs').liveKeyRefused(keys, { env })) return sendJson(res, 503, { ok: false, error: 'staging_live_keys_refused' }); // STAGING-SWITCH-1
     let created;
     try {
       created = await razorpay(keys, 'POST', '/orders', {
@@ -886,6 +887,7 @@ function createParentPayRoutes(deps = {}) {
     const packQuote = tableQuote(pack.priceInr, now());
     const amountPaise = packQuote.amountPaise;
 
+    if (require('../services/stagingMode.cjs').liveKeyRefused(keys, { env })) return sendJson(res, 503, { ok: false, error: 'staging_live_keys_refused' }); // STAGING-SWITCH-1
     let created;
     try {
       created = await razorpay(keys, 'POST', '/orders', {

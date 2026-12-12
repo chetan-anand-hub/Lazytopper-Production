@@ -653,6 +653,7 @@ function buildOpsReport(d) {
 
 /** One POST to Resend (same REST call as the trial email; no SDK). */
 async function sendViaResend({ fetchImpl, apiKey, from, to, subject, text, html, idempotencyKey }) {
+  if (require('./stagingMode.cjs').suppressOutbound('email')) return { ok: false, retryable: false, suppressed: true, code: 'staging_suppressed' }; // STAGING-SWITCH-1
   try {
     const res = await fetchImpl(RESEND_ENDPOINT, {
       method: 'POST',
@@ -837,6 +838,7 @@ function createOpsReporter(deps = {}) {
 
   /** Arm the daily job: a boot catch-up (if already past 08:00 IST), then every 08:00 IST. */
   function schedule() {
+    if (require('./stagingMode.cjs').isStaging(deps.env || process.env)) { require('./stagingMode.cjs').logSuppressed('ops report (scheduler not armed)'); return null; } // STAGING-SWITCH-1
     log(describeConfig(config));
     if (config.mode === 'off') return null;
     const timers = {};
