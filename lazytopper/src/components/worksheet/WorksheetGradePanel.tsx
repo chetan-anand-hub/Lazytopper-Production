@@ -62,6 +62,7 @@ import { isPremiumRequiredRefusal, isTrialLimitRefusal } from "../limits/limitsC
 import { resolveCanonicalSlug } from "../../data/syllabus/canonicalTopicSlug";
 import { gradeRemainingLabel, resumableJob, sessionJobStore, type GradingJobInterruptedError } from "../../ai/gradingJobs";
 import GradingJobRows from "../grading/GradingJobRows";
+import { jobSavesToAccount } from "../grading/gradingJobNotes";
 import { useGradingJob } from "../grading/useGradingJob";
 // GRADE-INTERRUPT-1: an interrupted worksheet always reaches its scorecard; `withMissingPage` here adds the interrupted line to the box.
 import { interruptedSubjectiveResponse, withMissingPage } from "../grading/interruptedResult";
@@ -322,6 +323,8 @@ export default function WorksheetGradePanel({
   // "grade the remaining N" after an interruption. One slot per worksheet (sessionStorage).
   const jobUi = useGradingJob();
   const jobStore = useMemo(() => sessionJobStore(`worksheet:${ws.worksheetId}`), [ws.worksheetId]);
+  // GRADING-SO-FAR-1 (owner 18:07 IST): the server saves this grade into the account only when it was sent with a record plan.
+  const wsSavesToAccount = !!jobUi.progress && jobSavesToAccount(jobStore);
 
   // Restore a previously-saved grade for this worksheet (revisit). The scorecard
   // does NOT auto-open on a cache restore (it would be jarring on mount); a "View
@@ -871,11 +874,19 @@ export default function WorksheetGradePanel({
             </button>
           )}
           {grading && (
-            <p className="lt-wg__progress">Reading each answer and marking it against the scheme. Please keep this page open.</p>
+            <p className="lt-wg__progress">
+              {/* GRADING-SO-FAR-1: "keep this page open" is dropped only where the rows say the page may be closed (the result is
+                  saved to the account); everywhere else it stays true and stays. */}
+              {jobUi.progress && !jobUi.interrupted && wsSavesToAccount
+                ? "Reading each answer and marking it against the scheme."
+                : "Reading each answer and marking it against the scheme. Please keep this page open."}
+            </p>
           )}
           <GradingJobRows
             progress={jobUi.progress}
             interrupted={jobUi.interrupted}
+            expectation="short"
+            savedToAccount={wsSavesToAccount}
             onGradeRemaining={
               jobUi.interrupted && imageBase64 ? () => void runGrade({ continueFrom: jobUi.interrupted! }) : undefined
             }

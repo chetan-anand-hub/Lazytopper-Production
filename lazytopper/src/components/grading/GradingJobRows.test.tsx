@@ -145,3 +145,41 @@ describe("GradingJobRows — the So far line (GRADING-SO-FAR-1)", () => {
     expect(soFar()?.textContent).toBe("So far: 4.5 / 6 marks from 2 answers marked");
   });
 });
+
+/** GRADING-SO-FAR-1 — owner ruling 12 Dec 2026 18:07 IST: the expectation and leave-page lines. */
+describe("GradingJobRows — expectation and leave-page lines", () => {
+  const running = { state: "running" as const, total: 3, done: 2, rows: [row(0, true, 2), row(1, false, 1)] };
+  const expectEl = () => screen.queryByTestId("grading-job-expect");
+  const leaveEl = () => screen.queryByTestId("grading-job-leave");
+
+  it("all three lines while running: expectation, leave-page (saved to account), So far", () => {
+    render(<GradingJobRows progress={running} expectation="full-paper" savedToAccount />);
+    expect(expectEl()?.textContent).toBe("A full paper takes 2–4 minutes. You'll see each answer's marks as they come in.");
+    expect(leaveEl()?.textContent).toBe("You can close this page — your results will be saved and waiting for you.");
+    expect(screen.getByTestId("grading-job-so-far").textContent).toBe("So far: 2 / 3 marks from 1 answer marked");
+  });
+
+  it("the expectation shows before any answer is marked", () => {
+    render(<GradingJobRows progress={{ state: "running", total: 3, done: 0, rows: [] }} expectation="short" />);
+    expect(expectEl()?.textContent).toBe("This usually takes about a minute. You'll see each answer's marks as they come in.");
+    expect(screen.queryByTestId("grading-job-so-far")).toBeNull();
+  });
+
+  it("no leave-page line unless the job saves to the account", () => {
+    render(<GradingJobRows progress={running} expectation="short" />);
+    expect(leaveEl()).toBeNull();
+  });
+
+  it("no expectation prop → no expectation line", () => {
+    render(<GradingJobRows progress={running} savedToAccount />);
+    expect(expectEl()).toBeNull();
+  });
+
+  it("after an interruption neither line shows (the job is over); So far stays", () => {
+    const err = new GradingJobInterruptedError([row(0, true, 3), row(1, true, 0, { notGraded: "interrupted" as never, couldNotRead: true })], "ws-1");
+    render(<GradingJobRows interrupted={err} expectation="full-paper" savedToAccount />);
+    expect(expectEl()).toBeNull();
+    expect(leaveEl()).toBeNull();
+    expect(screen.getByTestId("grading-job-so-far").textContent).toBe("So far: 3 / 3 marks from 1 answer marked");
+  });
+});

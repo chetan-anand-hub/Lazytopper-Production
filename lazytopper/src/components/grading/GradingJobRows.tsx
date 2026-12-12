@@ -14,11 +14,18 @@
 // marked; kept on an interruption for the marked rows. Still never a whole-paper total or a
 // percentage. The rows are the job's rows only: device-scored objective sections (Full Mock /
 // Chapter Test MCQs, `scoreObjectiveSection`) are not sent to the job, so they are not in it.
+//
+// ★ Owner ruling 12 Dec 2026 18:07 IST: while the job is RUNNING (not after an interruption) two
+// more lines may show above the rows — the expectation ("A full paper takes 2–4 minutes. …", per
+// surface, `expectation`) and, ONLY when the job was sent with a record plan so the server saves
+// the result into the account (`savedToAccount`), "You can close this page — …". See
+// gradingJobNotes.ts for the timings and the resume path behind each line.
 
 import type { GradingJobInterruptedError, GradingJobProgress, GradingJobRow } from "../../ai/gradingJobs";
 import { gradeRemainingLabel, isInterruptedRow } from "../../ai/gradingJobs";
 import { gradeStateCopy, isGradedQuestion, NOT_GRADED_INTERRUPTED_COPY } from "../../lib/mistakeDisplay";
 import { soFarLine, soFarMarks, type SoFarStyle } from "./soFarMarks";
+import { expectationLine, LEAVE_PAGE_NOTE, type GradingExpectation } from "./gradingJobNotes";
 import "./gradingJobRows.css";
 
 function rowValue(row: GradingJobRow): { text: string; muted: boolean; provisional: boolean } {
@@ -38,20 +45,36 @@ export interface GradingJobRowsProps {
   busy?: boolean;
   /** The "So far" wording: "out-of" (shipped) adds the marks the counted answers carry. */
   soFarStyle?: SoFarStyle;
+  /** The time expectation for this surface (absent → no line). Shown only while the job runs. */
+  expectation?: GradingExpectation | null;
+  /** True only when the server will save this job's result into the account (`jobSavesToAccount`). */
+  savedToAccount?: boolean;
 }
 
-export default function GradingJobRows({ progress, interrupted, onGradeRemaining, busy, soFarStyle = "out-of" }: GradingJobRowsProps) {
+export default function GradingJobRows({ progress, interrupted, onGradeRemaining, busy, soFarStyle = "out-of", expectation = null, savedToAccount = false }: GradingJobRowsProps) {
   const rows = interrupted ? interrupted.rows : progress?.rows ?? [];
   if (!interrupted && !progress) return null;
   const total = interrupted ? interrupted.rows.length : progress?.total ?? 0;
   const done = interrupted ? interrupted.rows.length : progress?.done ?? 0;
   const remaining = interrupted ? interrupted.remaining.length : 0;
   const soFar = soFarLine(soFarMarks(rows), soFarStyle);
+  const expectText = interrupted ? null : expectationLine(expectation);
+  const leaveNote = !interrupted && savedToAccount ? LEAVE_PAGE_NOTE : null;
   return (
     <section className="lt-gj" aria-live="polite" data-testid="grading-job-rows">
       <p className="lt-gj__head">
         {interrupted ? "The check was interrupted" : total > 0 ? `Marked ${done} of ${total}` : "Marking your answers…"}
       </p>
+      {expectText ? (
+        <p className="lt-gj__note" data-testid="grading-job-expect">
+          {expectText}
+        </p>
+      ) : null}
+      {leaveNote ? (
+        <p className="lt-gj__note" data-testid="grading-job-leave">
+          {leaveNote}
+        </p>
+      ) : null}
       {soFar ? (
         <p className="lt-gj__note" data-testid="grading-job-so-far">
           <strong>{soFar}</strong>

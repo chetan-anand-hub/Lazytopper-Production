@@ -115,7 +115,7 @@ export default function QuickPracticeJobResume({ user }: { user: AuthUser | null
         {phase === "polling" ? "Still grading your last practice set…" : "Your last practice set"}
       </p>
       {message ? <p className="lt-gj__note">{message}</p> : null}
-      <GradingJobRows progress={jobUi.progress} interrupted={jobUi.interrupted} />
+      <GradingJobRows progress={jobUi.progress} interrupted={jobUi.interrupted} expectation="short" />
     </section>
   );
 }

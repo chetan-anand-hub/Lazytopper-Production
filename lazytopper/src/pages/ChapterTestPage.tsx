@@ -170,6 +170,7 @@ import { UpgradeSheet } from "../components/subscription/UpgradeSheet";
 import { isPremiumRequiredRefusal, isTrialLimitRefusal } from "../components/limits/limitsCopy";
 import { resumableJob, sessionJobStore, type GradingJobInterruptedError } from "../ai/gradingJobs";
 import GradingJobRows from "../components/grading/GradingJobRows";
+import { jobSavesToAccount } from "../components/grading/gradingJobNotes";
 import { useGradingJob } from "../components/grading/useGradingJob";
 // GRADE-INTERRUPT-1: an interrupted paper always reaches its scorecard; `withMissingPage` here adds the interrupted line to the box.
 import { interruptedSubjectiveResponse, withMissingPage } from "../components/grading/interruptedResult";
@@ -2721,6 +2722,8 @@ export default function ChapterTestPage() {
             <GradingJobRows
               progress={jobUi.progress}
               interrupted={jobUi.interrupted}
+              expectation="full-paper"
+              savedToAccount={jobSavesToAccount(jobStore)}
               onGradeRemaining={
                 jobUi.interrupted && lastUploadRef.current
                   ? () => void handleGrade(lastUploadRef.current!, { continueFrom: jobUi.interrupted! })

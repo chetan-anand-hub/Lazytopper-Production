@@ -32,6 +32,7 @@ import { gradingStageLabel, type GradingStage } from "../../ai/gradingTransport"
 import { resumableJob, sessionJobStore, type GradingJobInterruptedError } from "../../ai/gradingJobs";
 import { recordableInterruptedRows, recordedIndicesOf } from "../../ai/gradingJobRecords";
 import GradingJobRows from "../../components/grading/GradingJobRows";
+import { jobSavesToAccount } from "../../components/grading/gradingJobNotes";
 import { PDF_EXPORT_FAILED_LINE, PDF_EXPORT_FAILED_LINE_DESKTOP, usePdfDownload } from "../../components/worksheet/pdfExportStatus";
 import { usePdfPreload } from "../../components/worksheet/pdfPreload";
 import { isGradingJobGone, useGradingJob } from "../../components/grading/useGradingJob";
@@ -4721,6 +4722,8 @@ const DesktopCheckImprovePageInner: React.FC<{
         <GradingJobRows
           progress={ciJob.progress}
           interrupted={ciJob.interrupted}
+          expectation="untimed"
+          savedToAccount={!!ciJob.progress && jobSavesToAccount(ciJobStore)}
           onGradeRemaining={
             ciJob.interrupted && imageBase64
               ? () => void gradeMultiQuestion(ciLastLimitRef.current, { continueFrom: ciJob.interrupted! })

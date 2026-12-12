@@ -5216,6 +5216,7 @@ const packTopicKey = useMemo(() => {
           <GradingJobRows
             progress={qpJob.progress}
             interrupted={qpJob.interrupted}
+            expectation="short"
             onGradeRemaining={
               qpJob.interrupted ? () => void runGradeBatch(qpLastLimitRef.current, qpJob.interrupted!) : undefined
             }
