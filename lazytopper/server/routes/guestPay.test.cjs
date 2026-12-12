@@ -4068,3 +4068,24 @@ test('STAGING-SWITCH-1 · guest order (who / self / pack) on LT_STAGING -> 403 a
   t.after(plain.close);
   assert.equal((await guestOrder(plain, { sku: 'pack_mock', target: 'maths', phone: PHONE })).status, 200, 'control: unset is unchanged');
 });
+
+test('STAGING-SWITCH-1 · claim and claim-with-proof refuse a non-allow-listed uid on LT_STAGING before any write; allow-listed passes the guard', async (t) => {
+  const staging = await startRoutes({ env: { ...ENV_ON, LT_STAGING: '1', STAGING_ALLOWED_UIDS: 'uAllowed', RAZORPAY_KEY_ID: 'rzp_test_x' } });
+  t.after(staging.close);
+  const orig = console.log;
+  console.log = () => {};
+  try {
+    const before = staging.db.keys('').length;
+    const c = await claim(staging, signedIn('uOther', PHONE));
+    assert.equal(c.status, 403, c.text);
+    assert.equal(c.json.error, 'staging_uid_not_allowed');
+    const p = await request(staging.port, GUEST_PROOF_CLAIM_PATH, { body: { orderId: 'order_x1', paymentId: 'pay_x1', signature: 'ab'.repeat(32) }, headers: signedIn('uOther', PHONE) });
+    assert.equal(p.status, 403, p.text);
+    assert.equal(p.json.error, 'staging_uid_not_allowed');
+    assert.equal(staging.db.keys('').length, before, 'nothing written for a refused uid');
+    const ok = await claim(staging, signedIn('uAllowed', PHONE));
+    assert.notEqual(ok.status, 403, 'an allow-listed uid passes the staging guard');
+  } finally {
+    console.log = orig;
+  }
+});

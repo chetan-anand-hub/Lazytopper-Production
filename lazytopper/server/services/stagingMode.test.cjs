@@ -318,3 +318,23 @@ test('bootTelegramHelp on staging: no getUpdates request; unset reads getUpdates
   assert.equal(calls.length, 1);
   assert.match(calls[0], /getUpdates/);
 });
+
+test('GST buyer details on staging: submit touches no Firestore; unset reaches the store (control)', async () => {
+  const { createGstOrderDetails } = require('./gstOrderDetails.cjs');
+  let touched = 0;
+  const throwingDb = { collection() { touched++; throw new Error('firestore touched'); }, runTransaction() { touched++; throw new Error('firestore touched'); } };
+  const prev = process.env.LT_STAGING;
+  try {
+    process.env.LT_STAGING = '1';
+    const svc = createGstOrderDetails({ adminFirestore: throwingDb });
+    const r = await svc.submit({ orderId: 'order_ABC123def456', raw: { stateCode: '19', pin: '713201' } });
+    assert.deepEqual(r, { error: 'unavailable' });
+    assert.equal(touched, 0);
+    delete process.env.LT_STAGING;
+    const svc2 = createGstOrderDetails({ adminFirestore: throwingDb });
+    await svc2.submit({ orderId: 'order_ABC123def456', raw: { stateCode: '19', pin: '713201' } }).catch(() => {});
+    assert.ok(touched > 0, 'unset: the store is reached');
+  } finally {
+    if (prev === undefined) delete process.env.LT_STAGING; else process.env.LT_STAGING = prev;
+  }
+});

@@ -2017,6 +2017,7 @@ function createGuestPayRoutes(deps = {}) {
     if (isPutOnAccountDisabled(env) || !isPaymentsEnabled(env) || (!isCheckoutWhoEnabled(env) && !isGuestPayEnabled(env))) return sendJson(res, 404, NOT_FOUND_BODY);
     const uid = await payerUidOf(req);
     if (!uid) return sendJson(res, 401, { ok: false, error: 'unauthenticated' });
+    if (require('../services/stagingMode.cjs').uidRefused(uid, { env })) return sendJson(res, 403, { ok: false, error: 'staging_uid_not_allowed' }); // STAGING-SWITCH-1: before mergeAccount
     const verdict = limiters.claim.check(req, GUEST_PROOF_CLAIM_PATH, uid);
     if (!verdict.allowed) {
       emit('payments.guest.put_on_account.rate_limited');
@@ -2174,6 +2175,7 @@ function createGuestPayRoutes(deps = {}) {
     const identity = resolve ? await resolve(req) : { uid: '', phoneNumber: '' };
     const uid = identity && typeof identity.uid === 'string' ? identity.uid : '';
     if (!uid || uid === ERASED_UID) return sendJson(res, 401, { ok: false, error: 'unauthenticated' });
+    if (require('../services/stagingMode.cjs').uidRefused(uid, { env })) return sendJson(res, 403, { ok: false, error: 'staging_uid_not_allowed' }); // STAGING-SWITCH-1: before claim/first-sign-in writes
     const verdict = limiters.claim.check(req, GUEST_CLAIM_PATH, uid);
     if (!verdict.allowed) {
       emit('payments.guest.claim.rate_limited');
