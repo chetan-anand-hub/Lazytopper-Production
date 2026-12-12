@@ -60,7 +60,7 @@ export default function MissingPagesDialog({ lines, maxPages, hasInterrupted = f
   };
   const shownError = localError || error;
   return (
-    <div className="lt-mop-back lt-mop-back--top" role="dialog" aria-modal="true" aria-label={title} data-testid="missing-pages-dialog">
+    <div className="lt-mop-back lt-mop-back--top" role="dialog" aria-modal="true" aria-label={title} data-testid="missing-page-dialog">
       <style>{MARK_ON_PHOTO_CSS}</style>
       <div className="lt-mop-card">
         {notice}
@@ -97,13 +97,13 @@ export default function MissingPagesDialog({ lines, maxPages, hasInterrupted = f
             />
           ) : (
             <div className="lt-mop-row">
-              <button type="button" className="lt-mop-btn" data-testid="missing-pages-pick" disabled={busy} onClick={() => fileRef.current?.click()}>
+              <button type="button" className="lt-mop-btn" data-testid="missing-page-pick" disabled={busy} onClick={() => fileRef.current?.click()}>
                 Choose photos of the pages
               </button>
             </div>
           )
         )}
-        <PageTray tray={tray} disabled={busy} />
+        <PageTray tray={tray} disabled={busy} inlineCrop />
         {busy && <p className="lt-mop-busy" role="status">Marking…</p>}
         {shownError && <p className="lt-mop-err" role="alert">{shownError}</p>}
         <div className="lt-mop-row">

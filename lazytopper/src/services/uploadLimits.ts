@@ -109,18 +109,13 @@ export const TOO_MANY_PAGES_MESSAGE = "That's a lot — check these 8 first, the
  *  many photos. Every other surface stays at MAX_UPLOAD_PAGES.
  *  SHIPS DARK (coordinator ruling 12 Dec 2026, grader quality rule): the 24-page tray is OFF unless the build sets
  *  `VITE_PAPER_24_PAGES=1` (exactly "1"); we switch it on only after a real-handwriting eval of a long, harder-compressed PDF.
- *  Unset, every tray is today's 8-page tray, byte for byte. Use `paperUploadPages()`, never this constant, to size a tray. */
+ *  Unset, every tray is today's 8-page tray, byte for byte. Use `paperUploadPages()` (services/paper24Flag.ts), never this constant, to size a tray. */
 export const MAX_PAPER_UPLOAD_PAGES = 24;
 
-/** Is the 24-page paper tray on in this build? Exactly "1" enables it; anything else (unset, "0", "true") is off. */
-export function paper24PagesOn(): boolean {
-  return import.meta.env?.VITE_PAPER_24_PAGES === "1";
-}
-
-/** How many photos a FULL paper's upload tray (Chapter Test, Full Mock, and the missing-page upload of their interrupted rows)
- *  takes: 24 when `paper24PagesOn()`, else MAX_UPLOAD_PAGES (8). */
-export function paperUploadPages(): number {
-  return paper24PagesOn() ? MAX_PAPER_UPLOAD_PAGES : MAX_UPLOAD_PAGES;
+/** The paper tray's page cap for a given flag value: 24 only for exactly "1", else MAX_UPLOAD_PAGES (8). PURE (the build flag itself is
+ *  read in services/paper24Flag.ts - this file must compile standalone under `tsc --module commonjs`, so it never touches import.meta). */
+export function paperUploadPagesFor(flag: unknown): number {
+  return flag === "1" ? MAX_PAPER_UPLOAD_PAGES : MAX_UPLOAD_PAGES;
 }
 
 /** The assembled-PDF target for a tray of MORE than MAX_UPLOAD_PAGES photos. A tray of 8 or fewer keeps PAGES_PDF_TARGET_BYTES

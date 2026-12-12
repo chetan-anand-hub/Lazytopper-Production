@@ -174,7 +174,7 @@ import { CT_CSS } from "../components/chaptertest/chapterTestStyles";
 import NotFoundAddPageLine from "../components/chaptertest/NotFoundAddPageLine";
 import { ADD_PAGES_USES_CHECK_LINE, notCountedReasonOf } from "../lib/notFoundNotAttempted";
 import { MISSING_PAGE_EARLIER_COPY, MISSING_PAGE_STILL_COPY, interruptedBoxLine, INTERRUPTED_FREE_LINE, remarkIsOnlyInterrupted, paperMissingSummary, notFoundBoxLine, unreadableBoxLine } from "../lib/missingPage";
-import { paperUploadPages } from "../services/uploadLimits";
+import { paperUploadPages } from "../services/paper24Flag";
 import { FM_CSS } from "../components/fullmock/fullMockStyles";
 // TS-FREE-SIGNEDOUT — a signed-out visitor sits a Test Series paper; sign-in is asked for only to get it marked.
 import SignInToMarkCard from "../components/testSeries/SignInToMarkCard";

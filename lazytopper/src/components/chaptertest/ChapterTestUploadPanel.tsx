@@ -9,7 +9,8 @@
 
 import { useCallback, useRef, useState } from "react";
 import QrAnswerHandoff from "../qr/QrAnswerHandoff";
-import { UPLOAD_LIMIT_SENTENCE, checkUploadFile, paperUploadPages } from "../../services/uploadLimits";
+import { UPLOAD_LIMIT_SENTENCE, checkUploadFile } from "../../services/uploadLimits";
+import { paperUploadPages } from "../../services/paper24Flag";
 import PageTray, { PhotoSourceButtons, useCoarsePointer, usePageTray } from "../upload/PageTray";
 
 export default function ChapterTestUploadPanel({

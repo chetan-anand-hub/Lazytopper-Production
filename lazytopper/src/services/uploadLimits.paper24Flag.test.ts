@@ -9,7 +9,8 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { MAX_PAPER_UPLOAD_PAGES, MAX_UPLOAD_PAGES, paper24PagesOn, paperUploadPages, tooManyPagesMessage, TOO_MANY_PAGES_MESSAGE } from "./uploadLimits";
+import { MAX_PAPER_UPLOAD_PAGES, MAX_UPLOAD_PAGES, tooManyPagesMessage, TOO_MANY_PAGES_MESSAGE } from "./uploadLimits";
+import { paper24PagesOn, paperUploadPages } from "./paper24Flag";
 
 afterEach(() => vi.unstubAllEnvs());
 

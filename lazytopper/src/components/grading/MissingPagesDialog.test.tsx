@@ -105,18 +105,20 @@ describe("GRADE-INTERRUPT-1 · which dialog opens", () => {
     const props = { lines: ["Q3 · No answer found on your pages — counted as Not attempted · 0."], busy: false, error: null, onSubmit: vi.fn(), onClose: () => {} };
     const { unmount } = render(<MissingPageUploadDialog {...props} />);
     expect(await screen.findByTestId("missing-page-dialog", {}, { timeout: 30000 })).toBeTruthy();
-    expect(screen.queryByTestId("missing-pages-dialog")).toBeNull();
+    expect(screen.queryByTestId("missing-pages-file")).toBeNull(); // the one-photo dialog
+    expect(screen.getByTestId("missing-page-file")).toBeTruthy();
     unmount();
     render(<MissingPageUploadDialog {...props} lines={LINES} multiPageMax={24} trayOptions={trayOptions} />);
-    expect(await screen.findByTestId("missing-pages-dialog", {}, { timeout: 30000 })).toBeTruthy();
-    expect(screen.queryByTestId("missing-page-dialog")).toBeNull();
+    expect(await screen.findByTestId("missing-page-dialog", {}, { timeout: 30000 })).toBeTruthy();
+    expect(screen.getByTestId("missing-pages-file")).toBeTruthy(); // the several-page dialog
+    expect(screen.queryByTestId("missing-page-file")).toBeNull();
   }, 90000);
 
   it("★ not-found / unreadable rows take several pages too, in the 10 Dec words (same title and sentence); a 3-page upload is one request", async () => {
     const onSubmit = vi.fn();
     const lines = ["Q5–Q6, Q8 · No answer found on your pages — counted as Not attempted · 0."];
     render(<MissingPageUploadDialog lines={lines} busy={false} error={null} onSubmit={onSubmit} onClose={() => {}} multiPageMax={8} usesCheckLine={ADD_PAGES_USES_CHECK_LINE} trayOptions={trayOptions} />);
-    expect(await screen.findByTestId("missing-pages-dialog", {}, { timeout: 30000 })).toBeTruthy();
+    expect(await screen.findByTestId("missing-page-dialog", {}, { timeout: 30000 })).toBeTruthy();
     expect(screen.getByText(MISSING_PAGE_DIALOG_TITLE)).toBeTruthy();
     expect(screen.getByText(MISSING_PAGE_DIALOG_SUB)).toBeTruthy();
     expect(screen.queryByText(INTERRUPTED_DIALOG_TITLE)).toBeNull();

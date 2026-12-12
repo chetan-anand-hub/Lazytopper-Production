@@ -194,8 +194,8 @@ describe("GRADE-INTERRUPT-1 · Full Mock — a restart never leaves a student wi
     svc.missing.mockResolvedValue({ kind: "marked", response: after, record: savedRecord(after) });
     fireEvent.click(screen.getByTestId("sc-missing-page-btn"));
     // interrupted questions open the SEVERAL-page dialog (a paper is many pages); it lists the interrupted question
-    expect(await screen.findByTestId("missing-pages-dialog", {}, { timeout: 30000 })).toBeTruthy();
-    expect(screen.queryByTestId("missing-page-dialog")).toBeNull(); // not the one-photo dialog
+    expect(await screen.findByTestId("missing-page-dialog", {}, { timeout: 30000 })).toBeTruthy();
+    expect(screen.getByTestId("missing-pages-file")).toBeTruthy(); // the several-page dialog (the one-photo one has "missing-page-file")
     expect(screen.getByTestId("missing-page-line").textContent).toMatch(/^Q3 · Not marked yet/);
     expect(svc.missing).not.toHaveBeenCalled();
   }, 150000);
