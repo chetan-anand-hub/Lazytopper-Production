@@ -816,8 +816,9 @@ function compareFinalAnswerRaw(studentText, keyText, opts) {
    assignment of a letter is the one read. Class 12 only, and only where the older comparison gave no verdict. */
 // (c12TestSeries regressions 27/28/31/32 fixed): a ratio side ("x : y = 6 : 4") is not an assignment — no ':' before the letter or after the number.
 // Review of #2083: a percent or a unit after the value is read with it ("i = 1%" = 0.01; "x = 2.5 km" = 2500 m) — never compared bare.
-const C12_ASSIGN = /(?<![A-Za-z0-9_^'′.]|:\s*)(d[a-z]\/d[a-z]|[a-zA-Z])\s*=\s*(-?\s*(?:\d{1,3}(?:,\d{2,3})+(?![\d,])|\d+)(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)(?:\s*(%)|\s*(km|cm|mm|m|kg|mg|g|ml|mL|l|L|sec|s|min|hrs?|h)(?![A-Za-z0-9])|(?!\d|\.\d|[\/A-Za-z^(√]|\s*:))/g;
+const C12_ASSIGN = /(?<![A-Za-z0-9_^'′.]|:\s*)(d[a-z]\/d[a-z]|[a-zA-Z])\s*=\s*(-?\s*(?:\d{1,3}(?:,\d{2,3})+(?![\d,])|\d+)(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)(?:\s*(%)|\s*(lakhs?|crores?|years?|yrs?|months?|km|cm|mm|m|kg|mg|g|ml|mL|l|L|sec|s|min|hrs?|h)(?![A-Za-z0-9])|(?!\d|\.\d|[\/A-Za-z^(√]|\s*:))/g;
 const C12_UNITS = { '%': ['pct', 0.01], km: ['len', 1000], m: ['len', 1], cm: ['len', 0.01], mm: ['len', 0.001], kg: ['mass', 1000], g: ['mass', 1], mg: ['mass', 0.001],
+lakh: [null, 1e5], lakhs: [null, 1e5], crore: [null, 1e7], crores: [null, 1e7], year: ['period', 12], years: ['period', 12], yr: ['period', 12], yrs: ['period', 12], month: ['period', 1], months: ['period', 1],
   l: ['vol', 1], L: ['vol', 1], ml: ['vol', 0.001], mL: ['vol', 0.001], s: ['time', 1], sec: ['time', 1], min: ['time', 60], h: ['time', 3600], hr: ['time', 3600], hrs: ['time', 3600] };
 function c12Assignments(text) {
   const out = new Map();
@@ -828,7 +829,7 @@ function c12Assignments(text) {
     const v = parts.length === 2 ? Number(parts[0]) / Number(parts[1]) : Number(parts[0]);
     const dec = parts.length === 2 ? 0 : (raw.split('.')[1] || '').length;
     const u = C12_UNITS[m[3] || m[4]] || null;
-    if (Number.isFinite(v)) out.set(m[1], { v, dec, dim: u ? u[0] : null, f: u ? u[1] : 1 });
+    if (Number.isFinite(v)) out.set(m[1], u && u[0] === null ? { v: v * u[1], dec: 0, dim: null, f: 1 } : { v, dec, dim: u ? u[0] : null, f: u ? u[1] : 1 }); // 1.5 lakh = 150000
   }
   return out;
 }
@@ -873,6 +874,25 @@ function c12NamedValues(s, k) {
     const b = c12Skeleton(k);
     if (a.skeleton === b.skeleton && c12Related(a, b)) return 'skip';
     if (c12WholeScaled(s, k)) return 'skip'; // a scaled equation form, not bare values
+  }
+  // Re-review of #2101: three or more values all scaled by ONE common factor (−1 included) are a proportional form — direction ratios
+  // (a, b, c / l, m, n), plane coefficients (a, b, c, d) — never a mismatch; so is any common scaling of those names. Only a 2-value
+  // solution set under other names (x = 4, y = 6 for x = 2, y = 3) stays a mismatch.
+  {
+    const names = [...kv.keys()];
+    let r = null;
+    let scaled = names.length >= 2;
+    for (const n of names) {
+      const a = sv.get(n);
+      const b = kv.get(n);
+      if (a.dim !== b.dim) { scaled = false; break; }
+      if (a.v === 0 && b.v === 0) continue;
+      if (!a.v || !b.v) { scaled = false; break; }
+      const q = a.v / b.v;
+      if (r === null) r = q;
+      else if (Math.abs(q - r) > 0.01 * Math.abs(r)) { scaled = false; break; }
+    }
+    if (scaled && r !== null && Math.abs(r - 1) > 0.01 && (names.length >= 3 || names.some((n) => /^[abcdlmn]$/.test(n)))) return 'skip';
   }
   let exact = true;
   let unsure = false;
