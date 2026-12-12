@@ -69,6 +69,9 @@ const { chargeableCountOf, unreadableSummaryOf } = require('../grading/charge.cj
 // paper (beyond the 180), verified against the generated custom index and counted by the SAME hold -> settle machinery below
 // (CUSTOM_CHECKS_PER_PAPER per paper + a rolling weekly cap of distinct custom papers). See fullMockCustom.cjs for the full rule.
 const fmCustom = require('./fullMockCustom.cjs');
+// GRADE-INTERRUPT-1: a settle write (the interrupted list, a re-mark's clear) is tracked like the ledger's writes, so a graceful drain
+// waits for it (gracefulDrain's pendingWrites) instead of exiting with it still on the wire.
+const { trackWrite: track } = require('./usageLedger.cjs');
 
 /** Owner ruling 18 Nov 2026 (19:38 IST): each Test Series paper can be checked at most 2 times on the pack. */
 const CHECKS_PER_PAPER = 2;
@@ -114,11 +117,34 @@ function qNumbersOf(v) {
   }
   return out.sort((a, b) => a - b);
 }
+/** A non-empty array of unique, non-empty question-id strings (sorted), else null. PURE. */
+function idsOf(v) {
+  if (!Array.isArray(v) || v.length === 0) return null;
+  const out = [];
+  for (const x of v) {
+    if (typeof x !== 'string' || !x || x.length > 200) return null;
+    if (out.includes(x)) return null;
+    out.push(x);
+  }
+  return out.sort();
+}
+/** `{ "<qNumber>": "<question id>" }` as a plain, bounded map, else null. PURE. */
+function qidsMapOf(v) {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+  const out = {};
+  const keys = Object.keys(v);
+  if (keys.length === 0 || keys.length > 200) return null;
+  for (const k of keys) {
+    if (!/^-?\d{1,6}$/.test(k) || typeof v[k] !== 'string' || !v[k] || v[k].length > 200) return null;
+    out[k] = v[k];
+  }
+  return out;
+}
 /** The plain-data hold ref `{ uid, paper, holdId }` (+ `remark`: the question numbers of a free re-mark) on this response, or null. PURE. */
 function testSeriesDeferredOf(res) {
   const d = res && (typeof res === 'object' || typeof res === 'function') ? res[TS_DEFERRED] : undefined;
   return d && typeof d.uid === 'string' && typeof d.paper === 'string' && typeof d.holdId === 'string'
-    ? { uid: d.uid, paper: d.paper, holdId: d.holdId, ...(qNumbersOf(d.remark) ? { remark: qNumbersOf(d.remark) } : {}) }
+    ? { uid: d.uid, paper: d.paper, holdId: d.holdId, ...(idsOf(d.remark) ? { remark: idsOf(d.remark) } : {}), ...(qidsMapOf(d.qids) ? { qids: qidsMapOf(d.qids) } : {}) }
     : null;
 }
 
@@ -463,21 +489,28 @@ function heldOn(holds, paperKey) {
 /** The question numbers a restart interrupted on this paper (server-written; see INTERRUPTED_FIELD). PURE. */
 function interruptedOn(data, paperKey) {
   const e = mapOf(data, INTERRUPTED_FIELD)[paperKey];
-  return qNumbersOf(e && typeof e === 'object' ? e.q : null) || [];
+  return idsOf(e && typeof e === 'object' ? e.q : null) || [];
 }
 
-/** Is a re-mark of exactly `qNumbers` the student finishing an interrupted check: every one of them interrupted on this paper? PURE. */
-function isFreeRemark(data, paperKey, qNumbers) {
-  const asked = qNumbersOf(qNumbers);
+/** Is a re-mark of exactly these question IDS (the id verifySubmission binds to the paper's text) the student finishing an
+ *  interrupted check: every one of them interrupted on this paper? PURE. */
+function isFreeRemark(data, paperKey, ids) {
+  const asked = idsOf(ids);
   if (!asked) return false;
   const have = interruptedOn(data, paperKey);
   return asked.every((n) => have.includes(n));
 }
 
-/** The question numbers of a request body's `questions` (null when any lacks an integer qNumber). PURE. */
-function questionNumbersOfBody(body) {
+/** The request's question ids and its qNumber -> id map. `ids` is null when any id is missing or repeated; `qids` is null when a
+ *  qNumber is missing or repeated (a relabelled / duplicated body is never a free re-mark). PURE. */
+function questionIdsOfBody(body) {
   const qs = body && Array.isArray(body.questions) ? body.questions : null;
-  return qs ? qNumbersOf(qs.map((q) => (q && typeof q === 'object' ? q.qNumber : null))) : null;
+  if (!qs) return { ids: null, qids: null };
+  const ids = idsOf(qs.map((q) => (q && typeof q === 'object' ? q[REQUEST_ID_FIELD] : null)));
+  const nums = qs.map((q) => (q && typeof q === 'object' ? q.qNumber : null));
+  const uniqueNums = nums.every((n) => Number.isInteger(n)) && new Set(nums).size === nums.length;
+  const qids = uniqueNums && ids ? qidsMapOf(Object.fromEntries(qs.map((q) => [String(q.qNumber), q[REQUEST_ID_FIELD]]))) : null;
+  return { ids: qids ? ids : null, qids };
 }
 
 /** True when this stored pack document is a live Test Series Pack at `nowMs`. PURE. */
@@ -574,7 +607,7 @@ function createTestSeriesChecks(deps = {}) {
    * this paper -> held like an owner's (2 per paper); any other paper -> 'free_test_used'. Two parallel requests for two different
    * papers serialise on the parent document: exactly one pins, the other is refused.
    */
-  async function hold(uid, paper, qNumbers = null) {
+  async function hold(uid, paper, ids = null) {
     const id = docId(uid);
     if (!id || !transacts()) return { kind: 'unavailable' };
     const nowMs = now();
@@ -597,10 +630,10 @@ function createTestSeriesChecks(deps = {}) {
         const taken = usedOn(data, paper.key) + heldOn(holds, paper.key);
         // GRADE-INTERRUPT-1: a re-mark of questions a restart interrupted (server-recorded, never from the body) takes NO check - not
         // even when the paper's checks are used up - and pins no free test. Its hold only carries the settle (it never counts).
-        if (isFreeRemark(data, paper.key, qNumbers)) {
+        if (isFreeRemark(data, paper.key, ids)) {
           holds[holdId] = { paper: paper.key, atMs: nowMs, remark: true };
           tx.set(userRef, { [HOLDS_FIELD]: holds, updatedAt: new Date(nowMs) }, { merge: true });
-          return { kind: 'held', holdId, used: Math.min(taken, CHECKS_PER_PAPER), left: Math.max(0, CHECKS_PER_PAPER - taken), remark: qNumbersOf(qNumbers), ...(owner ? {} : { freeTest: true }) };
+          return { kind: 'held', holdId, used: Math.min(taken, CHECKS_PER_PAPER), left: Math.max(0, CHECKS_PER_PAPER - taken), remark: idsOf(ids), ...(owner ? {} : { freeTest: true }) };
         }
         if (taken >= CHECKS_PER_PAPER) return { kind: 'exhausted', used: CHECKS_PER_PAPER, left: 0, ...(owner ? {} : { freeTest: true }) };
         holds[holdId] = { paper: paper.key, atMs: nowMs };
@@ -621,7 +654,7 @@ function createTestSeriesChecks(deps = {}) {
    * and (first time) the paper's slot `testSeriesCustomPapers[<key>] = now`; slots older than the window are pruned in the same write.
    * Never throws. -> { kind: 'held', holdId, used, left } | 'not_owner' | 'expired' | 'exhausted' | 'custom_week_cap' | 'unavailable'
    */
-  async function holdCustom(uid, paper, qNumbers = null) {
+  async function holdCustom(uid, paper, ids = null) {
     const id = docId(uid);
     if (!id || !transacts()) return { kind: 'unavailable' };
     const nowMs = now();
@@ -639,12 +672,12 @@ function createTestSeriesChecks(deps = {}) {
         const papers = fmCustom.liveCustomPapers(data, nowMs);
         const started = Object.prototype.hasOwnProperty.call(papers, paper.key);
         // GRADE-INTERRUPT-1: the same free re-mark as a series paper's (no check, no weekly slot - the paper was started already).
-        if (isFreeRemark(data, paper.key, qNumbers)) {
+        if (isFreeRemark(data, paper.key, ids)) {
           const open = liveHolds(data, nowMs);
           open[holdId] = { paper: paper.key, atMs: nowMs, remark: true };
           tx.set(userRef, { [HOLDS_FIELD]: open, updatedAt: new Date(nowMs) }, { merge: true });
           const taken = usedOn(data, paper.key) + heldOn(open, paper.key);
-          return { kind: 'held', holdId, used: Math.min(taken, fmCustom.CUSTOM_CHECKS_PER_PAPER), left: Math.max(0, fmCustom.CUSTOM_CHECKS_PER_PAPER - taken), remark: qNumbersOf(qNumbers) };
+          return { kind: 'held', holdId, used: Math.min(taken, fmCustom.CUSTOM_CHECKS_PER_PAPER), left: Math.max(0, fmCustom.CUSTOM_CHECKS_PER_PAPER - taken), remark: idsOf(ids) };
         }
         if (!started && Object.keys(papers).length >= perWeek) {
           return { kind: 'custom_week_cap', perWeek, used: Object.keys(papers).length };
@@ -677,7 +710,8 @@ function createTestSeriesChecks(deps = {}) {
       emit(`test_series.custom.mismatch.${verdict.reason}`);
       return { kind: 'refused', reason: 'series_paper_mismatch', detail: verdict.reason, paperKey: paper.key };
     }
-    const r = await holdCustom(uid, paper, questionNumbersOfBody(body));
+    const bq = questionIdsOfBody(body);
+    const r = await holdCustom(uid, paper, bq.ids);
     if (r.kind !== 'held') {
       emit(`test_series.custom.refused.${r.kind}`);
       return {
@@ -686,7 +720,7 @@ function createTestSeriesChecks(deps = {}) {
         ...(r.kind === 'custom_week_cap' ? { perWeek: r.perWeek } : {}),
       };
     }
-    setTestSeriesDeferred(res, { uid: docId(uid), paper: paper.key, holdId: r.holdId, ...(r.remark ? { remark: r.remark } : {}) });
+    setTestSeriesDeferred(res, { uid: docId(uid), paper: paper.key, holdId: r.holdId, ...(r.remark ? { remark: r.remark } : {}), ...(bq.qids ? { qids: bq.qids } : {}) });
     settleOnEnd(res, uid, { key: paper.key }, r.holdId, env, r.remark || null);
     emit(r.remark ? 'test_series.remark_free_held' : 'test_series.custom.check_held');
     return { kind: 'admitted', paperKey: paper.key, used: r.used, left: r.left, custom: true, ...(r.remark ? { remark: true } : {}) };
@@ -697,8 +731,8 @@ function createTestSeriesChecks(deps = {}) {
    * way. A commit whose hold already expired still counts the delivered grade. Never throws; never below 0.
    */
   async function settleHold(uid, paperKey, holdId, keep, free = false, extra = null) {
-    const remark = extra && qNumbersOf(extra.remark) ? qNumbersOf(extra.remark) : null; // a free re-mark's question numbers
-    const interrupted = extra && qNumbersOf(extra.interrupted) ? qNumbersOf(extra.interrupted) : null; // what an interruption left
+    const remark = extra && idsOf(extra.remark) ? idsOf(extra.remark) : null; // a free re-mark's question ids
+    const interrupted = extra && idsOf(extra.interrupted) ? idsOf(extra.interrupted) : null; // the ids an interruption / this re-mark left unmarked
     const id = docId(uid);
     if (!id || !transacts()) return false;
     try {
@@ -715,11 +749,11 @@ function createTestSeriesChecks(deps = {}) {
         // graded removes its questions from that list and counts nothing (no check, no free re-check).
         if (interrupted && !remark) {
           const mine = interruptedOn(data, paperKey);
-          write[INTERRUPTED_FIELD] = { ...mapOf(data, INTERRUPTED_FIELD), [paperKey]: { q: qNumbersOf([...mine, ...interrupted]), atMs: nowMs } };
+          write[INTERRUPTED_FIELD] = { ...mapOf(data, INTERRUPTED_FIELD), [paperKey]: { q: idsOf([...new Set([...mine, ...interrupted])]), atMs: nowMs } };
         }
         if (remark && keep) {
           // the questions this re-mark graded leave the list; any it was itself interrupted on stay (or join) it
-          const left = qNumbersOf([...interruptedOn(data, paperKey).filter((n) => !remark.includes(n)), ...(interrupted || [])]) || [];
+          const left = idsOf([...new Set([...interruptedOn(data, paperKey).filter((n) => !remark.includes(n)), ...(interrupted || [])])]) || [];
           const map = { ...mapOf(data, INTERRUPTED_FIELD) };
           if (left.length > 0) map[paperKey] = { q: left, atMs: nowMs };
           else delete map[paperKey];
@@ -768,10 +802,12 @@ function createTestSeriesChecks(deps = {}) {
   function settleOnEnd(res, uid, paper, holdId, env = process.env, remark = null) {
     if (!res) return;
     let settled = false;
-    const settle = (keep, free = false) => {
+    const settle = (keep, free = false, charged = 0) => {
       if (settled) return;
       settled = true;
-      void Promise.resolve(settleHold(uid, paper.key, holdId, keep, free, remark ? { remark } : null)).catch(() => {});
+      // A synchronous grade reports only HOW MANY questions it graded, not which: clear the free list only when it graded them all.
+      const stay = remark && charged < remark.length ? remark : null;
+      track(Promise.resolve(settleHold(uid, paper.key, holdId, keep, free, remark ? { remark, ...(stay ? { interrupted: stay } : {}) } : null)).catch(() => {}));
     };
     if (typeof res.end === 'function') {
       const end = res.end;
@@ -785,7 +821,7 @@ function createTestSeriesChecks(deps = {}) {
           } else {
             const charged = chargeableCountOf(res);
             const keep = status >= 200 && status < 300 && charged !== undefined && charged > 0;
-            settle(keep, keep && !testSeriesRecheckDisabled(env) && mostlyUnreadable(unreadableSummaryOf(res)));
+            settle(keep, keep && !testSeriesRecheckDisabled(env) && mostlyUnreadable(unreadableSummaryOf(res)), charged || 0);
           }
         }
         return end.apply(this, arguments);
@@ -831,7 +867,8 @@ function createTestSeriesChecks(deps = {}) {
       emit(`test_series.mismatch.${verdict.reason}`);
       return { kind: 'refused', reason: 'series_paper_mismatch', detail: verdict.reason, paperKey: paper.key };
     }
-    const r = await hold(uid, paper, questionNumbersOfBody(body));
+    const bq = questionIdsOfBody(body);
+    const r = await hold(uid, paper, bq.ids);
     if (r.kind !== 'held') {
       emit(`test_series.refused.${r.kind}`);
       return {
@@ -843,7 +880,7 @@ function createTestSeriesChecks(deps = {}) {
     }
     // TS-PACK-JOBFIX: graded like every other paper (a background job when the browser asks for one). The hold goes with the
     // response so the grade route can put it into the job's `deferred`; a synchronous answer settles it from res.end.
-    setTestSeriesDeferred(res, { uid: docId(uid), paper: paper.key, holdId: r.holdId, ...(r.remark ? { remark: r.remark } : {}) });
+    setTestSeriesDeferred(res, { uid: docId(uid), paper: paper.key, holdId: r.holdId, ...(r.remark ? { remark: r.remark } : {}), ...(bq.qids ? { qids: bq.qids } : {}) });
     settleOnEnd(res, uid, paper, r.holdId, env, r.remark || null);
     emit(r.remark ? 'test_series.remark_free_held' : 'test_series.check_held');
     if (r.freeTest && !r.remark) emit(r.pinned ? 'test_series.free_test.pinned' : 'test_series.free_test.held');
@@ -1015,9 +1052,13 @@ function createTestSeriesChecks(deps = {}) {
       const interrupted = !!detail && typeof detail === 'object' && detail.interrupted === true;
       const keep = Math.floor(Number(graded) || 0) > 0;
       const free = keep && !testSeriesRecheckDisabled(env) && mostlyUnreadable(detail);
-      const remark = qNumbersOf(ref.remark);
-      const left = interrupted && keep ? qNumbersOf(detail.questions) : null;
-      void Promise.resolve(settleHold(ref.uid, ref.paper, ref.holdId, keep, free, remark || left ? { ...(remark ? { remark } : {}), ...(left ? { interrupted: left } : {}) } : null)).catch(() => {});
+      const remark = idsOf(ref.remark);
+      // The job reports the question NUMBERS it left unmarked (interrupted rows, or rows a finished job could not grade); the ids
+      // are the ones bound to those numbers in THIS request (ref.qids), never anything a later request says.
+      const qids = qidsMapOf(ref.qids) || {};
+      const leftIds = idsOf([...new Set((Array.isArray(detail && detail.questions) ? detail.questions : []).map((n) => qids[String(n)]).filter(Boolean))]);
+      const left = remark ? (leftIds || []) : (interrupted && keep ? leftIds : null);
+      track(Promise.resolve(settleHold(ref.uid, ref.paper, ref.holdId, keep, free, remark || left ? { ...(remark ? { remark } : {}), ...(left && left.length ? { interrupted: left } : {}) } : null)).catch(() => {}));
     } catch {
       emit('test_series.settle_failed');
     }

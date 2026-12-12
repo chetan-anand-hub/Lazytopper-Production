@@ -279,7 +279,7 @@ test('GRADE-INTERRUPT-1 (b): a custom paper\'s free re-mark of ONLY its interrup
   const res = fakeRes();
   const req = reqWith(asked);
   assert.equal(await s.gate.applyToRequest(req, res, GRADE, s.uid), false, 'admitted');
-  assert.equal(require('./testSeriesChecks.cjs').testSeriesDeferredOf(res).remark.join(), '34,36');
+  assert.equal(require('./testSeriesChecks.cjs').testSeriesDeferredOf(res).remark.join(), 'pl4,po5');
   res.serve(200, 2);
   await settle();
   assert.equal(usedOn(s, WID), 1, 'the free re-mark added no check');

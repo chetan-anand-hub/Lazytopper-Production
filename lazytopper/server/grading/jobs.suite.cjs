@@ -963,7 +963,7 @@ test('TS-PACK-JOBFIX · an INTERRUPTED job (its process died) settles once: the 
   assert.equal(h.commits[0].graded, 5, 'fair use still charges the graded rows, once');
   assert.deepEqual(h.commits[0].detail, { interrupted: true, questions: [6, 7, 8, 9, 10] }, 'read from the stored job: the rows that were not final');
   assert.equal(h.committed(), 1, 'a partly graded paper was checked once, exactly as before this lane');
-  assert.deepEqual(h.interrupted(), [6, 7, 8, 9, 10]);
+  assert.deepEqual(h.interrupted(), [6, 7, 8, 9, 10].map((n) => 'TSQ-' + n).sort(), 'recorded as the question IDS');
   assert.equal(h.holds(), 0);
 });
 
@@ -1022,7 +1022,8 @@ test('GRADE-INTERRUPT-1 (b) · the free re-mark is admitted even when the interr
 
 test('GRADE-INTERRUPT-1 (b) · a re-upload of 13 interrupted rows (the one request a 3-page upload sends) is free: the paper ends with the check count it had, and a request that adds a marked question is an ordinary check', async () => {
   const offset = { v: 0 };
-  const h = seriesHarness({ n: 18, jobTimingFor: TWO_PARTS_OF_5, model: stubModel({ qNumberOf: (id) => id + 1 + offset.v }) });
+  const unreadPos = { v: -1 };
+  const h = seriesHarness({ n: 18, jobTimingFor: TWO_PARTS_OF_5, model: stubModel({ qNumberOf: (id) => id + 1 + offset.v, verdictOf: (id) => (id === unreadPos.v ? 'unread' : 'correct') }) });
   h.model.holdWhen((ids) => ids.some((id) => id >= 5)); // Q1-Q5 graded; Q6-Q18 (13 rows) never return
   const res = await h.submit({ key: KEY(971) });
   const { jobId } = JSON.parse(res.body);
@@ -1032,7 +1033,7 @@ test('GRADE-INTERRUPT-1 (b) · a re-upload of 13 interrupted rows (the one reque
   await until(() => h.commits.length === 1 && h.holds() === 0, 'interruption settled');
   h.model.releaseAll();
   await settle(60);
-  assert.deepEqual(h.interrupted(), [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18], 'the server recorded the 13 rows from the stored job');
+  assert.deepEqual(h.interrupted(), [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18].map((n) => 'TSQ-' + n).sort(), 'the server recorded the 13 question ids from the stored job');
   const checksBefore = h.committed();
   assert.equal(checksBefore, 1);
   // A request that also names a question that WAS marked (Q5) is not "only the interrupted ones": an ordinary check.
@@ -1044,8 +1045,9 @@ test('GRADE-INTERRUPT-1 (b) · a re-upload of 13 interrupted rows (the one reque
   await until(() => h.holds() === 0, 'mixed settled');
   assert.equal(h.committed(), 2, 'the paper\'s second check');
   assert.deepEqual(h.interrupted().length, 13, 'and it did not clear the interrupted list (it was not a free re-mark)');
-  // ONLY the 13: free - even now that the paper has used both of its checks.
+  // ONLY the 13: free - even now that the paper has used both of its checks. The grader could not read the LAST one (Q18).
   offset.v = 5;
+  unreadPos.v = 12;
   const free = await h.submit({ key: KEY(973), payload: { ...all, questions: all.questions.slice(5) } });
   assert.equal(free.statusCode, 202, 'admitted although both checks are used: ' + free.body);
   assert.equal(h.committedHolds(), 0, 'no check held');
@@ -1053,7 +1055,12 @@ test('GRADE-INTERRUPT-1 (b) · a re-upload of 13 interrupted rows (the one reque
   await until(() => h.holds() === 0, 'free settled');
   await settle(30);
   assert.equal(h.committed(), 2, 'the paper ends with the count it had before the re-upload');
-  assert.equal(h.interrupted(), null, 'the 13 are consumed');
+  assert.deepEqual(h.interrupted(), ['TSQ-18'], '12 graded leave the list; the ungraded 13th stays');
+  // ...and the 13th is still free next time.
+  unreadPos.v = -1;
+  const last = await h.submit({ key: KEY(974), payload: { ...all, questions: all.questions.slice(17) } });
+  assert.equal(last.statusCode, 202, last.body);
+  assert.equal(h.committedHolds(), 0);
 });
 
 test('TS-PACK-JOBFIX · a job that OUTLIVES the hold TTL still commits its check when it ends graded (never a free grade)', async () => {
