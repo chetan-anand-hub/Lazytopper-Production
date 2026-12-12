@@ -13,7 +13,7 @@ on:
     # block, so the real verdict is taken when a draft is marked ready -- this re-runs it.
     # Pinned by ci_speed_acceptance.mjs (w12). NOT added to quality-gate.yml, by design.
     types: [opened, synchronize, reopened, ready_for_review]
-    branches: [base/approved-thru-437]
+    branches: [base/approved-thru-437, dev/class12]
   # ★ READY FOR A FUTURE MERGE QUEUE (FU-CI1-NIGHTLY-RESTORE, controller decision D3). `lane-overlap`
   # is a REQUIRED check, so a queue would wait forever for it unless it reports on merge_group too.
   # On merge_group it is a PASS-THROUGH: every queued PR already passed lane-overlap on its own
