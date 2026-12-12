@@ -655,7 +655,7 @@ test('J1b (d) · a BACKGROUND job records the same meter cost and the same real 
 /* ════════════════════════ D14 · job timing (the synchronous timing unchanged) ════════════════════════ */
 test('J1 D14 / J3 · a job grades in chunks of 8 with the J1 120 s per-call cap and 180 s wall (an aborted chunk: one-question retries at 180 s within 270 s); the sync path keeps 1 call / 45 s chunks', async () => {
   assert.deepEqual(timingLib.jobTiming(), { wallMs: 180000, perCallMs: 120000, chunkQuestions: 8, abortRetry: { perCallMs: 180000, wallMs: 270000 },
-    rescue: { perCallMs: 180000, wallMs: 450000 } },
+    rescue: { perCallMs: 180000, wallMs: 450000, maxInFlight: 3 } },
     'J3 round 6 (cofounder ruling): J1 budget for every chunk; the larger budget only for the split retry of an aborted chunk; LONG-PAPER-TIME-1: one rescue call per question still not graded after its retry');
   const h = harness();
   await h.submit({ key: KEY(40), payload: typedPaper(10) });
@@ -834,6 +834,98 @@ test('LONG-PAPER-TIME-1 (d) · a job plan without `rescue` (eval replays) and th
   const s = harness({ switchOn: false, model: stubModel({ failWith: (ids) => (ids.includes(11) ? abortError() : null) }) });
   await s.submit({ key: KEY(78), payload: typedPaper(12) });
   assert.ok(s.model.calls.length > 4 && s.model.calls.every((c) => c.cfg.attempt <= 2));
+});
+
+/* LONG-PAPER-TIME-1 review (#2099 HOLD): what is rescued, progress before a rescue, bounded fan-out. */
+const noRescuePlan = () => { const j = timingLib.jobTiming(); delete j.rescue; return j; };
+function wrapModel(base, override) {
+  const calls = [];
+  let active = 0;
+  const stats = { maxActiveRescue: 0 };
+  return {
+    ...base, calls, stats,
+    async callGemini(m, c, cfg) {
+      const ids = String((cfg && cfg.chunkKey) || '').split('+').filter(Boolean).map((k) => Number(k.slice(1)));
+      calls.push({ ids, cfg: { attempt: cfg.attempt, timeoutMs: cfg.timeoutMs } });
+      if (cfg.attempt === 3) { active += 1; stats.maxActiveRescue = Math.max(stats.maxActiveRescue, active); }
+      try {
+        const o = await override(ids, cfg);
+        if (o instanceof Error) throw o;
+        if (o) return o;
+        return await base.callGemini(m, c, cfg);
+      } finally { if (cfg.attempt === 3) active -= 1; }
+    },
+  };
+}
+const outcomeOf = (done) => done.final.results.map((r) => [r.notGraded || null, r.couldNotRead === true, r.marksAwarded]);
+
+test('LONG-PAPER-TIME-1 (e) · never rescued: a 429 (credits / rate limit), a SAFETY / RECITATION / OTHER / blocked-prompt reply, a MAX_TOKENS reply — same calls and same outcome as without the rescue plan', async () => {
+  const cases = {
+    'http 429 (credits exhausted)': () => Object.assign(new Error('Gemini rate limited (429): {"error":{"status":"RESOURCE_EXHAUSTED","message":"credits depleted"}}'), { status: 429 }),
+    SAFETY: () => ({ text: '', raw: { candidates: [{ finishReason: 'SAFETY' }] } }),
+    RECITATION: () => ({ text: '', raw: { candidates: [{ finishReason: 'RECITATION' }] } }),
+    OTHER: () => ({ text: '', raw: { candidates: [{ finishReason: 'OTHER' }] } }),
+    'prompt blocked': () => ({ text: '', raw: { promptFeedback: { blockReason: 'PROHIBITED_CONTENT' } } }),
+    MAX_TOKENS: () => ({ text: '{"results": [{"qNumber": 6, "annot', raw: { candidates: [{ finishReason: 'MAX_TOKENS' }] } }),
+  };
+  let k = 80;
+  for (const [name, reply] of Object.entries(cases)) {
+    const over = (ids) => (ids.includes(9) ? reply() : null);
+    const h = harness({ model: wrapModel(stubModel(), over) });
+    const done = await runJob(h, k++);
+    assert.equal(h.model.calls.filter((c) => c.cfg.attempt === 3).length, 0, name + ': no rescue call');
+    const b = harness({ model: wrapModel(stubModel(), over), jobTimingFor: noRescuePlan });
+    const base = await runJob(b, k++);
+    assert.deepEqual(h.model.calls.map((c) => c.ids.join('+') + '#' + c.cfg.attempt).sort(), b.model.calls.map((c) => c.ids.join('+') + '#' + c.cfg.attempt).sort(), name + ': the same calls as base');
+    assert.deepEqual(outcomeOf(done), outcomeOf(base), name + ': the same outcome as base');
+    assert.ok(done.final.results.slice(5).some((r) => r.notGraded || r.couldNotRead), name + ': the failing part stays unmarked, as before');
+  }
+  assert.equal(jobsLib && require('./core.cjs').rescuableAttempt({ error: Object.assign(new Error('x'), { status: 503 }) }), true, 'a 5xx is rescued');
+  assert.equal(require('./core.cjs').rescuableAttempt({ reply: { raw: {} }, finishReason: 'STOP' }), true, 'an unparseable STOP reply is rescued');
+  assert.equal(require('./core.cjs').rescuableAttempt({ reply: { raw: {} }, finishReason: 'STREAM_DEADLINE' }), false);
+});
+
+test('LONG-PAPER-TIME-1 (f) · progress: the chunk\'s graded rows are published BEFORE its rescue is awaited; the rescued question is published once, when it lands', async () => {
+  let release;
+  const gate = new Promise((r) => { release = r; });
+  const over = async (ids, cfg) => {
+    if (ids.includes(9) && cfg.attempt === 1) return abortError();
+    if (cfg.attempt === 2 && ids[0] === 7) return abortError();
+    if (cfg.attempt === 3) { await gate; return null; }
+    return null;
+  };
+  const h = harness({ model: wrapModel(stubModel(), over) });
+  const res = await h.submit({ key: KEY(90), payload: typedPaper(10) });
+  const { jobId } = JSON.parse(res.body);
+  await until(() => h.model.calls.some((c) => c.cfg.attempt === 3), 'the rescue call started');
+  await settle();
+  const rows = h.recordOf('stu-1', jobId).job.rows;
+  assert.equal(h.recordOf('stu-1', jobId).job.state, 'running');
+  assert.deepEqual(Object.keys(rows).sort(), ['q0', 'q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q8', 'q9'], 'every settled question is published while Q8 (id 7) is being rescued');
+  assert.ok(!rows.q7, 'the question being rescued is not published as "not graded" first');
+  release();
+  await until(() => h.recordOf('stu-1', jobId).job.state === 'done', 'job done', 2000);
+  await settle();
+  const done = (await h.poll(jobId)).json;
+  assert.ok(done.final.results.every((r) => !r.notGraded));
+  assert.deepEqual(h.trialWrites, [{ uid: 'stu-1', counts: { checks: 10 } }]);
+});
+
+test('LONG-PAPER-TIME-1 (g) · a 5xx storm on an 8-question chunk: 8 rescue calls, never more than 3 in flight', async () => {
+  const over = async (ids, cfg) => {
+    if (cfg.attempt <= 2 && ids.length === 8) return Object.assign(new Error('overloaded'), { status: 503 });
+    if (cfg.attempt === 3) await new Promise((r) => setTimeout(r, 5));
+    return null;
+  };
+  const h = harness({ model: wrapModel(stubModel(), over) });
+  const res = await h.submit({ key: KEY(91), payload: typedPaper(8) });
+  const { jobId } = JSON.parse(res.body);
+  await until(() => h.recordOf('stu-1', jobId).job.state === 'done', 'job done', 4000);
+  await settle();
+  const done = (await h.poll(jobId)).json;
+  assert.equal(h.model.calls.filter((c) => c.cfg.attempt === 3).length, 8, 'one rescue call per question');
+  assert.ok(h.model.stats.maxActiveRescue <= timingLib.JOB_RESCUE_MAX_IN_FLIGHT && h.model.stats.maxActiveRescue >= 2, 'bounded fan-out: ' + h.model.stats.maxActiveRescue);
+  assert.ok(done.final.results.every((r) => !r.notGraded));
 });
 
 /* ═══════════ CORS · the opt-in header is allowed; the poll route is live with the switch OFF ═══════════ */

@@ -122,7 +122,10 @@ const JOB_ABORT_RETRY_WALL_MS = 270000;
                               heartbeat keeps the job live meanwhile; a job whose calls finish in time never reaches it.
    (A thinking cap on the retry was measured and dropped: with thinkingBudget 8192 a one-question retry still thought 15,583
    tokens — gemini-3.8-flash does not hold to it — so it bounds nothing and would only change the retry's request.) */
+/*   JOB_RESCUE_MAX_IN_FLIGHT 3 — at most this many rescue calls of ONE job at once (each re-sends the whole document), so
+                              a 5xx storm never fans out into N parallel full-document calls. */
 const JOB_RESCUE_PER_CALL_MS = 180000;
+const JOB_RESCUE_MAX_IN_FLIGHT = 3;
 const JOB_RESCUE_WALL_MS = 450000;
 /* LOCATE-FIRST-1 (owner, 25 Nov 2026): the cap of the ONE locate call (locate.cjs) made before grading a one-document
    paper — measured 2.8–6 s with no thinking (one 20 s outlier in 20 runs). A locate that has not answered by then is
@@ -139,7 +142,7 @@ function jobTiming() {
   return { wallMs: JOB_WALL_MS, perCallMs: JOB_PER_CALL_MS, chunkQuestions: JOB_CHUNK_QUESTIONS,
     abortRetry: { perCallMs: JOB_ABORT_RETRY_PER_CALL_MS, wallMs: JOB_ABORT_RETRY_WALL_MS },
     // LONG-PAPER-TIME-1: absent (an eval/test plan built without it) → no rescue call, exactly as before.
-    rescue: { perCallMs: JOB_RESCUE_PER_CALL_MS, wallMs: JOB_RESCUE_WALL_MS } };
+    rescue: { perCallMs: JOB_RESCUE_PER_CALL_MS, wallMs: JOB_RESCUE_WALL_MS, maxInFlight: JOB_RESCUE_MAX_IN_FLIGHT } };
 }
 
 function clampInt(raw, lo, hi, dflt) {
@@ -238,6 +241,7 @@ module.exports = {
   JOB_ABORT_RETRY_PER_CALL_MS,
   JOB_ABORT_RETRY_WALL_MS,
   JOB_RESCUE_PER_CALL_MS,
+  JOB_RESCUE_MAX_IN_FLIGHT,
   JOB_RESCUE_WALL_MS,
   JOB_HEARTBEAT_MS,
   JOB_STALE_MS,

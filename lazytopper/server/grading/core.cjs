@@ -177,6 +177,38 @@ function schemeFieldsOf(q, requestSubject) {
   };
 }
 
+/**
+ * LONG-PAPER-TIME-1: may a job part that is still without a grade after its retry get a rescue call? Only a failure a fresh
+ * call can fix: a timeout, an HTTP 5xx, or an unparseable reply that ended normally (finishReason STOP, or none) and was
+ * not a blocked prompt. Never a 429 (rate limit / exhausted credits), another 4xx, SAFETY, RECITATION, PROHIBITED_CONTENT,
+ * BLOCKLIST, OTHER, MAX_TOKENS or any other finish reason.
+ */
+function rescuableAttempt(a) {
+  if (!a || a.results) return false;
+  if (a.error) {
+    if (a.timedOut) return true;
+    const status = Number(a.error.status || a.error.statusCode);
+    return Number.isFinite(status) && status >= 500;
+  }
+  const raw = a.reply && a.reply.raw && typeof a.reply.raw === 'object' ? a.reply.raw : null;
+  if (raw && raw.promptFeedback && raw.promptFeedback.blockReason) return false;
+  return a.finishReason === 'STOP' || a.finishReason === null || a.finishReason === undefined;
+}
+
+/** LONG-PAPER-TIME-1: at most `max` tasks in flight (the job's rescue calls). */
+function createSlots(max) {
+  const cap = Math.max(1, Math.floor(Number(max)) || 1);
+  let active = 0;
+  const waiting = [];
+  const next = () => {
+    if (active >= cap || waiting.length === 0) return;
+    active += 1;
+    const { task, resolve, reject } = waiting.shift();
+    Promise.resolve().then(task).then(resolve, reject).finally(() => { active -= 1; next(); });
+  };
+  return { max: cap, run: (task) => new Promise((resolve, reject) => { waiting.push({ task, resolve, reject }); next(); }) };
+}
+
 function createGradingCore(deps) {
   const {
     callGemini,
@@ -423,25 +455,35 @@ function createGradingCore(deps) {
       nonce: ctx.nonce, paperHasAnyTyped: ctx.paperHasAnyTyped, paperAnyScheme: ctx.paperAnyScheme, meters: ctx.meters,
       timingSink: ctx.timingSink, located: ctx.located, ...(extra || {}),
     });
-    /* LONG-PAPER-TIME-1 — THE RESCUE CALL (a background job only: timing.cjs jobTiming().rescue). A part that is STILL without
-       a grade after its retry — a timeout, a retryable HTTP failure or an unparseable reply; never a 4xx — gets ONE more call
-       per question (attempt 3), the same request as its retry, if that call can start with at least minRetryMs before the
-       rescue wall. One question's grading time varies a lot from call to call (long-sheet eval: Ananya Q27 alone 115 s in one
-       run, 40 s in the next), so a fresh call almost always lands; its questions are then graded inside the same job (rows,
-       totals, charge) instead of ending "not marked in time". A part that was graded, a synchronous request and a job plan
-       without `rescue` resolve exactly as before. */
-    const rescue = async (qs, a) => {
-      const done = [{ questions: qs, attempt: a }];
+    /* LONG-PAPER-TIME-1 — THE RESCUE CALL (a background job only: timing.cjs jobTiming().rescue). After a chunk's retry,
+       a part STILL without a grade gets ONE more call per question (attempt 3), the same request as its retry — but only
+       for a failure a fresh call can fix (rescuableAttempt below): a timeout, an HTTP 5xx, or an unparseable reply that
+       ended normally (finishReason STOP / none). Never a 429 (a rate limit or exhausted credits), a 4xx, a blocked prompt,
+       SAFETY / RECITATION / PROHIBITED_CONTENT / BLOCKLIST / OTHER, or MAX_TOKENS: those end exactly as before.
+       One question's grading time varies a lot from call to call (long-sheet eval: Ananya Q27 alone 115 s in one run, 40 s
+       in the next), so a fresh call almost always lands, inside the same job (rows, totals, charge).
+       • Progress (rows once): the chunk's parts that are already settled are published BEFORE the rescue is awaited; a part
+         being rescued is published once, when its rescue lands (or fails).
+       • Fan-out: at most rescue.maxInFlight rescue calls of one job run at once (ctx.rescueSlots).
+       • The rescue wall then also bounds the second look (ctx.rescueDeadlineAt), so a rescue never makes it skip.
+       A part that was graded, a synchronous request and a job plan without `rescue` resolve exactly as before. */
+    const finishWithRescue = async (settledParts) => {
       const plan = ctx.job && ctx.job.rescue;
-      if (!plan || a.results || (a.error && !timingLib.isRetryableError(a.error))) return done;
+      const need = plan ? settledParts.filter((p) => rescuableAttempt(p.attempt)) : [];
+      if (need.length === 0) return settledParts;
       const rescueDeadlineAt = ctx.startedAt + plan.wallMs - timing.marginMs;
-      const leftX = Math.min(plan.perCallMs, rescueDeadlineAt - now());
-      if (leftX < timing.minRetryMs) return done;
-      const partsX = qs.map((q) => [q]);
-      console.warn(ctx.label + ' chunk ' + keyOf(qs) + ' still not graded after its retry — one rescue call per question (' + partsX.length +
-        ') within ' + Math.round(leftX) + ' ms.');
-      const got = await Promise.all(partsX.map((p) => run(p, 3, leftX, rescueDeadlineAt, { retryReason: gradeTimingLib.retryReasonOf(a) })));
-      return partsX.map((p, i) => ({ questions: p, attempt: got[i] }));
+      if (rescueDeadlineAt - now() < timing.minRetryMs) return settledParts;
+      const early = settledParts.filter((p) => !need.includes(p));
+      if (early.length > 0 && typeof ctx.emitEarly === 'function') ctx.emitEarly(early);
+      console.warn(ctx.label + ' ' + need.map((p) => keyOf(p.questions)).join(', ') + ' still not graded after the retry — one rescue call per question, at most ' +
+        ctx.rescueSlots.max + ' at once.');
+      const tasks = need.flatMap((p) => p.questions.map((q) => ctx.rescueSlots.run(async () => {
+        const leftX = Math.min(plan.perCallMs, rescueDeadlineAt - now());
+        if (leftX < timing.minRetryMs) return { questions: [q], attempt: p.attempt };
+        ctx.rescueDeadlineAt = rescueDeadlineAt;
+        return { questions: [q], attempt: await run([q], 3, leftX, rescueDeadlineAt, { retryReason: gradeTimingLib.retryReasonOf(p.attempt) }) };
+      })));
+      return early.concat(await Promise.all(tasks));
     };
     const left0 = ctx.callDeadlineAt - now();
     if (left0 <= 0) return [{ questions: chunk.questions, attempt: { error: deadlineError(0), model: chunk.model, timedOut: true } }];
@@ -466,15 +508,15 @@ function createGradingCore(deps) {
     if (abortRetry) {
       const retryDeadlineAt = ctx.startedAt + abortRetry.wallMs - timing.marginMs;
       const leftR = Math.min(abortRetry.perCallMs, retryDeadlineAt - now());
-      if (leftR < timing.minRetryMs) return rescue(chunk.questions, first);
+      if (leftR < timing.minRetryMs) return finishWithRescue([{ questions: chunk.questions, attempt: first }]);
       const partsR = chunk.questions.length > 1 ? chunk.questions.map((q) => [q]) : [chunk.questions];
       console.warn(ctx.label + ' chunk ' + keyOf(chunk.questions) + ' timed out — retrying once as ' + partsR.length +
         ' single-question call(s) within ' + Math.round(leftR) + ' ms (abort retry).');
-      const retriedR = await Promise.all(partsR.map((qs) => run(qs, 2, leftR, retryDeadlineAt, { retryReason: gradeTimingLib.retryReasonOf(first) }).then((a) => rescue(qs, a))));
-      return retriedR.flat();
+      const retriedR = await Promise.all(partsR.map((qs) => run(qs, 2, leftR, retryDeadlineAt, { retryReason: gradeTimingLib.retryReasonOf(first) })));
+      return finishWithRescue(partsR.map((qs, i) => ({ questions: qs, attempt: retriedR[i] })));
     }
     const left = jobCap ? jobCap(ctx.callDeadlineAt - now()) : ctx.callDeadlineAt - now();
-    if (left < timing.minRetryMs) return rescue(chunk.questions, first);
+    if (left < timing.minRetryMs) return finishWithRescue([{ questions: chunk.questions, attempt: first }]);
     const split = Boolean(first.timedOut) && chunk.questions.length > 1;
     const parts = split ? chunk.questions.map((q) => [q]) : [chunk.questions];
     console.warn(ctx.label + ' chunk ' + keyOf(chunk.questions) + ' ' + (first.error ? (first.timedOut ? 'timed out' : 'failed') : 'unparseable') +
@@ -487,8 +529,8 @@ function createGradingCore(deps) {
       const base = ctx.single ? SINGLE_MAX_OUTPUT_TOKENS : SET_MAX_OUTPUT_TOKENS;
       retryExtra.maxOutputTokens = Math.min(RETRY_MAX_OUTPUT_TOKENS_CEILING, Math.round(base * RETRY_MAX_OUTPUT_TOKENS_FACTOR));
     }
-    const retried = await Promise.all(parts.map((qs) => run(qs, 2, left, undefined, retryExtra).then((a) => rescue(qs, a))));
-    return retried.flat();
+    const retried = await Promise.all(parts.map((qs) => run(qs, 2, left, undefined, retryExtra)));
+    return finishWithRescue(parts.map((qs, i) => ({ questions: qs, attempt: retried[i] })));
   }
 
   /**
@@ -753,9 +795,17 @@ function createGradingCore(deps) {
       if (loc.ok && loc.map instanceof Map) located = locateLib.hintableMap(loc.map, questions);
       if (timingSink) timingSink.locate = { ms: loc.ms, ok: Boolean(located), n: loc.n || 0 };
     }
+    // LONG-PAPER-TIME-1: parts published before their chunk finished (ahead of a rescue) — never published twice.
+    const emittedEarly = new Set();
     const ctx = {
       idOf, uploadByNumber, document, single, autoDetect, label, callDeadlineAt, total: questions.length, chunked, meters, job, startedAt, timingSink,
       located,
+      rescueSlots: createSlots(job && job.rescue && Number.isFinite(job.rescue.maxInFlight) ? job.rescue.maxInFlight : timingLib.JOB_RESCUE_MAX_IN_FLIGHT),
+      rescueDeadlineAt: null,
+      emitEarly: onPartSettled ? (ps) => {
+        for (const p of ps) emittedEarly.add(p);
+        try { emitRows(ps.flatMap(rowsOfPart)); } catch { /* never affects the grade */ }
+      } : null,
       // D31: request-level, so all chunks share them (see attemptChunk). The located labels/first lines are student text
       // fenced with the same nonce, so it must occur in none of them either (absent a map: the same texts as before).
       nonce: chooseNonce(questions.flatMap((q) => [q.questionText, q.textAnswer, q.pickedOption]).concat(located ? locateLib.locatedTexts(located) : []), makeFenceNonce),
@@ -766,7 +816,7 @@ function createGradingCore(deps) {
       const p = gradeChunk(c, ctx);
       if (!onPartSettled) return p;
       return p.then((ps) => {
-        try { emitRows(ps.flatMap(rowsOfPart)); } catch { /* never affects the grade */ }
+        try { emitRows(ps.filter((p) => !emittedEarly.has(p)).flatMap(rowsOfPart)); } catch { /* never affects the grade */ }
         return ps;
       });
     }));
@@ -884,7 +934,10 @@ function createGradingCore(deps) {
     // rescue replaces a result only when every guard passes; anything else keeps the first reading.
     if (document && !autoDetect && anyInventory && secondLookOn) {
       try {
-        const look = await runSecondLook({ questions, results, inventoryById, siblingsById, chunks, ctx, job, callDeadlineAt, normCtx, label, timingSink, unplaced: paperUnplaced });
+        // LONG-PAPER-TIME-1: when a rescue call ran, the second look runs against the rescue wall (still inside it), not the
+        // 180 s job wall the rescue may already have passed — a rescue never makes the second look skip.
+        const lookDeadlineAt = Number.isFinite(ctx.rescueDeadlineAt) ? Math.max(callDeadlineAt, ctx.rescueDeadlineAt) : callDeadlineAt;
+        const look = await runSecondLook({ questions, results, inventoryById, siblingsById, chunks, ctx, job, callDeadlineAt: lookDeadlineAt, normCtx, label, timingSink, unplaced: paperUnplaced });
         // The first reading's summary was written about the paper BEFORE the rescue (live 25 Nov: "answers 1 to 4 ... cannot be
         // awarded marks" above a 12/12 score). After a rescue the second look's own summary is used; if it gave none, the first
         // summary is dropped rather than shown contradicting the marks.
@@ -1023,6 +1076,6 @@ function createGradingCore(deps) {
 }
 
 module.exports = {
-  createGradingCore, isSchemeCandidate, schemeFieldsOf, knownPick, pageInventoryOf, planChunks, subjectModeOf,
+  createGradingCore, rescuableAttempt, isSchemeCandidate, schemeFieldsOf, knownPick, pageInventoryOf, planChunks, subjectModeOf,
   SINGLE_MAX_OUTPUT_TOKENS, SET_MAX_OUTPUT_TOKENS, FALLBACK_COUNTER, THINKING_REJECTED_COUNTER,
 };
