@@ -1493,20 +1493,29 @@ const C12_ENDED = ['unattempted', 'missing', 'withdrawn'];
    step's own comment; a comment that names an arithmetic / copying slip is left as the model typed it. */
 const C12_TECHNIQUE_CALC = /\bdivi(?:de|ded|ding|sion) by (?:the )?(?:coefficient|derivative)\b|\bcoefficient(?: of \w+)?(?: [^\s,.;:]+)? (?:omitted|missing|missed|dropped|ignored|forgotten|left out)\b|\b(?:missing|missed|omitt(?:ed|ing)|dropp(?:ed|ing)|forg(?:ot|otten|etting)|without)(?: (?:the|a))? (?:factor|coefficient|division)\b/i;
 const C12_CALCULUS = /integrat|differentiat|derivative|∫|\bd\/d[a-zθ]|\blog\b|\bln\b|chain rule/i;
-const C12_TECHNIQUE_ANY = /\b(?:chain|product|quotient) rule\b|\b(?:wrong(?:ly)?|incorrect(?:ly)?) (?:integrat\w*|differentiat\w*|anti-?derivative|derivative|standard (?:integral|result|form)|formula|rule|identity)\b|\b(?:integration|differentiation|anti-?derivative|formula|rule|identity) (?:is |was )?(?:wrong|incorrect|misapplied)\b|\bmisappl\w+ (?:the )?(?:\w+ )?(?:rule|formula|identity)\b/i;
+const C12_TECHNIQUE_ANY = /\b(?:misappl\w+|wrongly applied|incorrectly applied|not applied|ignored|forg(?:ot|otten|etting)|missing|missed|omitt(?:ed|ing)|without)\b[^.;]{0,30}?\b(?:chain|product|quotient) rule\b|\b(?:chain|product|quotient) rule\b[^.;]{0,30}?\b(?:misapplied|not applied|ignored|wrongly|incorrectly|missed|omitted|missing)\b|\b(?:wrong(?:ly)?|incorrect(?:ly)?) (?:integrat\w*|differentiat\w*|anti-?derivative|derivative|standard (?:integral|result|form)|formula|rule|identity)\b|\b(?:integration|differentiation|anti-?derivative|formula|rule|identity) (?:is |was )?(?:wrong|incorrect|misapplied)\b|\bmisappl\w+ (?:the )?(?:\w+ )?(?:rule|formula|identity)\b/i;
 /* Long-sheet Q29 (LPP): a wrong feasible region — region / shading / half-plane / inequality direction wrong, a corner point outside the
    region, corner points taken from a wrong region — is a wrong set-up too ("correct corner points", "region correctly shaded" are not). */
-const C12_LPP_WRONG_REGION = /\b(?:wrong(?:ly)?|incorrect(?:ly)?|mistaken(?:ly)?)\s+(?:[\w-]+\s+){0,2}?(?:feasible region|region|shading|shaded|half-planes?|inequalit(?:y|ies)|corner points?)\b|\b(?:feasible region|region|shading|shaded region|half-planes?|inequalit(?:y|ies)|inequality signs?|corner points?)\b(?:(?!\bbut\b|\bhowever\b|\byet\b)[^.;]){0,40}?\b(?:wrong(?:ly)?|incorrect(?:ly)?|mistaken(?:ly)?|violat\w*|revers\w*|flipped)\b|\b(?:not (?:in|inside|within)|outside) the feasible region\b|\binfeasible (?:point|corner|vertex)\b|\bwrong side of\b/i;
-const C12_ARITH_SLIP = /\b(?:arithmetic|copied|copying|miscop\w*|transcri\w*|misread)\b/i;
+const C12_LPP_WRONG_REGION = /\b(?:wrong(?:ly)?|incorrect(?:ly)?|mistaken(?:ly)?)\s+(?:[\w-]+\s+){0,2}?(?:feasible region|region|shading|shaded|half-planes?|inequalit(?:y|ies)|corner points?)\b|\b(?:feasible region|region|shading|shaded region|half-planes?|inequalit(?:y|ies)|inequality signs?)\b(?:(?!\bbut\b|\bhowever\b|\byet\b)[^.;]){0,40}?\b(?:wrong(?:ly)?|incorrect(?:ly)?|mistaken(?:ly)?|violat\w*|revers\w*|flipped)\b|\b(?:not (?:in|inside|within)|outside) the feasible region\b|\binfeasible (?:point|corner|vertex)\b|\bwrong side of\b/i;
+const C12_ARITH_SLIP = /\b(?:arithmetic|copied|copying|miscop\w*|transcri\w*|misread|slip|written as)\b/i;
+// review of #2083: "Chain rule applied correctly, but 2·3 written as 5" names the technique only to say it was RIGHT — never a retype.
+const C12_TECHNIQUE_RIGHT = /\b(?:chain|product|quotient) rule (?:is |was )?(?:applied |used )?correctly\b|\bcorrect(?:ly)? (?:applied |used |application of )?(?:the )?(?:chain|product|quotient) rule\b|\b(?:set up|applied|used|method) correctly\b/i;
 function c12TechniqueError(s) {
   const ann = String(s.teacherAnnotation || '');
-  if (C12_ARITH_SLIP.test(ann)) return false;
+  if (C12_ARITH_SLIP.test(ann) || C12_TECHNIQUE_RIGHT.test(ann)) return false;
   return C12_TECHNIQUE_ANY.test(ann) || C12_LPP_WRONG_REGION.test(ann) || (C12_TECHNIQUE_CALC.test(ann) && C12_CALCULUS.test(ann + ' ' + String(s.correctedWorking || '')));
 }
 /* Owner ruling 12 Dec 2026: a LATER PART that uses a wrong result of an earlier part loses those marks (no ECF across parts) unless the
    earlier error is a copied / performed slip. Across parts only the model's explicit carried-forward signals are read (ECF, "carried",
    "from the student's general solution", "using the result of part (ii)") — an independent later part is marked on its merits. */
 const C12_CROSS_PART = /\bcarried\b|\b(?:using|from|with|based on|uses?|on) (?:the )?(?:result|value|answer|solution|expression|equation|constant)s? (?:of|from|in|obtained in) (?:part|\(?[ivx]+\)|step)|\bstudent'?s (?:own )?(?:general solution|solution|result|value|answer|expression|equation|constant|integrated|K\b)/i;
+/* Review of #2083: a step typed "conceptual" for something NOT WRITTEN ("Did not state that A⁻¹ exists since |A| ≠ 0", "reason missing") is an
+   omission, not a wrong set-up: the later correct steps do not depend on it and keep their marks. */
+const C12_OMISSION = /\b(?:did not|didn't|does not|doesn't|not|forgot to|failed to) (?:state|write|mention|give|justify|explain|include|label|name)\b|\bnot (?:stated|written|mentioned|justified|labelled|labeled)\b|\b(?:statement|reason|justification|explanation|condition|conclusion|mention)s?\b[^.;]{0,40}?\b(?:is |was |are |were )?(?:missing|omitted|absent|not (?:given|written|stated))\b|\b(?:missing|omitted|no) (?:statement|reason|justification|explanation|mention|condition|conclusion)s?\b/i;
+const c12IsSetUp = (s) => s.mistakeType === 'conceptual' && String(s.studentWork || '').trim() && !C12_OMISSION.test(String(s.teacherAnnotation || '')) && (!(Number(s.marksAwarded) > 0) || s._c12Technique);
+/* Review of #2083: a later part that uses a result the QUESTION GIVES ("show that …", "prove that …", "using the given result") is never
+   zeroed for an error in the earlier part — the student may use the given result whatever they wrote above. */
+const C12_GIVEN_RESULT = /\bgiven\b|\b(?:show|prove|verify)(?:n|d)? that\b|\bas shown\b/i;
 const C12_CROSS_PART_ANNOTATION = (n) => 'Built on the wrong result of step ' + n + ' in an earlier part, so no marks (a later part using a wrong earlier result earns nothing).';
 function c12SetUpDependents(steps, { q, raw, zeroedBy, departures, onZero }) {
   if (!steps.length || (departures && departures.length)) return null;
@@ -1532,12 +1541,13 @@ function c12SetUpDependents(steps, { q, raw, zeroedBy, departures, onZero }) {
     if (zeroedBy.has(i) || C12_ENDED.includes(s.status)) return;
     const k = partKey(s.part);
     if (!setUpOf.has(k)) {
-      if (s.mistakeType === 'conceptual' && (!(Number(s.marksAwarded) > 0) || s._c12Technique)) { setUpOf.set(k, i); lastSetUp = i; return; }
+      if (c12IsSetUp(s)) { setUpOf.set(k, i); lastSetUp = i; return; }
       // a later part: a step credited only because it carries the earlier part's wrong result earns nothing
       if (lastSetUp >= 0 && partKey(steps[lastSetUp].part) !== k && Number(s.marksAwarded) > 0) {
         const ann = String(s.teacherAnnotation || '');
         // (a "Stating the particular solution" step counts here: across parts only an explicit carried-forward signal is read)
-        if (!s.mistakeType && (C12_DEPENDS.test(ann) || C12_CROSS_PART.test(ann) || c12Format.SETUP_WRONG.test(ann))) {
+        const givenResult = C12_GIVEN_RESULT.test(ann) || C12_GIVEN_RESULT.test(String((q && q.questionText) || ''));
+        if (!s.mistakeType && !givenResult && (C12_DEPENDS.test(ann) || C12_CROSS_PART.test(ann) || c12Format.SETUP_WRONG.test(ann))) {
           s.marksAwarded = 0;
           s.status = 'incorrect';
           s._ecf = false;
@@ -1555,7 +1565,10 @@ function c12SetUpDependents(steps, { q, raw, zeroedBy, departures, onZero }) {
     const desc = String(s.description || '');
     const statement = s.mistakeType === 'presentation' || C12_STATEMENT.test(desc);
     const answerStep = i === fi && finalWrong;
-    const depends = answerStep || (!statement && (C12_DEPENDS.test(ann) || c12Format.SETUP_WRONG.test(ann) || C12_CHECK.test(desc) || C12_CHECK.test(ann)));
+    // review of #2083: a check / verification step is zeroed only when it verifies the carried wrong value (its comment says so — C12_DEPENDS),
+    // (a dependent step of this set-up was already zeroed above it in the part), never merely for being a check after an unrelated wrong step
+    const checksCarried = (C12_CHECK.test(desc) || C12_CHECK.test(ann)) && zeroed.some((j) => j < i && partKey(steps[j].part) === k && steps[j]._c12SetUpOf === setUpOf.get(k));
+    const depends = answerStep || (!statement && (C12_DEPENDS.test(ann) || c12Format.SETUP_WRONG.test(ann) || checksCarried));
     if (!depends) return;
     const si = setUpOf.get(k);
     s.marksAwarded = 0;
@@ -2166,7 +2179,7 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
         const c = c12Format.statusContradiction(s);
         if (!c) return;
         const text = String(s.teacherAnnotation || '').replace(/^\s*[✓✔√]\s*/, '');
-        if (c.verdict && !c.ecf) {
+        if (c.explicit && !c.ecf) {
           s.marksAwarded = 0;
           s.status = 'incorrect';
           s.teacherAnnotation = '× ' + text;

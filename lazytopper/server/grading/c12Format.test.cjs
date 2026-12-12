@@ -36,10 +36,10 @@ test('undelimitRaw / display: the model\'s own \\( \\) are removed for the check
 test('statusContradiction: a verdict word about THIS step, a weak implication, a correction; ECF ticks and negations are recognised', () => {
   const st = (a, c, status = 'correct', m = 1) => ({ status, marksAwarded: m, teacherAnnotation: a, correctedWorking: c });
   const LIVE = '✓ Incorrect final values due to solving AX = B instead of \\(A^T X = B\\), along with an arithmetic slip in y';
-  assert.deepEqual(F.statusContradiction(st(LIVE, null)), { verdict: true, weak: false, ecf: false, setUp: false, corrected: false, saysWrong: true });
-  assert.deepEqual(F.statusContradiction(st('✓ Incorrect final values', 'x = 0')), { verdict: true, weak: false, ecf: false, setUp: false, corrected: true, saysWrong: true });
-  assert.deepEqual(F.statusContradiction(st('✓ fine', 'x = 0')), { verdict: false, weak: false, ecf: false, setUp: false, corrected: true, saysWrong: false });
-  assert.deepEqual(F.statusContradiction(st('✓ the value should be 3', null)), { verdict: false, weak: true, ecf: false, setUp: false, corrected: false, saysWrong: true });
+  assert.deepEqual(F.statusContradiction(st(LIVE, null)), { verdict: true, explicit: true, weak: false, ecf: false, setUp: false, corrected: false, saysWrong: true });
+  assert.deepEqual(F.statusContradiction(st('✓ Incorrect final values', 'x = 0')), { verdict: true, explicit: true, weak: false, ecf: false, setUp: false, corrected: true, saysWrong: true });
+  assert.deepEqual(F.statusContradiction(st('✓ fine', 'x = 0')), { verdict: false, explicit: false, weak: false, ecf: false, setUp: false, corrected: true, saysWrong: false });
+  assert.deepEqual(F.statusContradiction(st('✓ the value should be 3', null)), { verdict: false, explicit: false, weak: true, ecf: false, setUp: false, corrected: false, saysWrong: true });
   for (const ecf of ['✓ Correct working from your earlier value (ECF); the error in step 2 is not charged again.', '✓ Carried forward correctly from the wrong determinant.', '✓ Correct method; the slip in the previous step is carried forward.'])
     assert.equal(F.statusContradiction(st(ecf, null)).ecf, true, ecf);
   for (const ok of [st('✓ No error here', null), st('✓ not wrong: equal form', null), st('✓ Correct', null), st('✓ Correct — you avoided the common mistake of forgetting the transpose.', null),

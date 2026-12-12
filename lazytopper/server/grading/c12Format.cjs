@@ -128,33 +128,62 @@ const ECF = /\b(ECF|carr(?:y|ies|ied|ying)\b[^.;]{0,20}\bforward|carried-forward
 const OWN_RESULT_WRONG = /\b(?:but|however|yet|although|though)\b(?![^.;]*\b(?:earlier|previous|above|step \d|part \(?[ivx\d]))[^.;]*?\b(?:result(?:ing|s)?|final|maximum|minimum|max|min|optimum|optimal|answer|conclusion|value of [A-Za-z])\b[^.;]*?\b(?:incorrect|wrong|not correct|erroneous|invalid)\b/i;
 const SAYS_WRONG = VERDICT;
 
-/** For a step with status "correct" and marks: which contradictions it carries (null = none). */
+/* Independent review of #2083 (12 Dec 2026): a ✓ full-marks step was zeroed because its comment merely CONTAINED an error word ("no arithmetic
+   errors", "rightly rejects the incorrect root", "the standard error s/√n", "Type I error", "the invalid case x = 0 is correctly excluded").
+   A downgrade now needs an EXPLICIT verdict about THIS step's own work; a verdict word anywhere else is only flagged (marks unchanged):
+   - the comment OPENS with the verdict ("✓ Incorrect final values due to …", "✓ Sign error in expanding …", "✓ This step is wrong");
+   - its own work is the subject of the verdict ("the value obtained is wrong", "the final answer is incorrect", "wrong final values");
+   - a contrast clause judges it ("correct method, but the answer is wrong", "(ECF), but the resulting maximum is incorrect") — unless the
+     clause points back to an earlier step / part / value, or says the earlier error does not affect this step;
+   - it rests on a wrong set-up (SETUP_WRONG: "from wrong matrix formula").
+   Statistics / approximation terms (standard error, Type I error, sum of squared errors, percentage error, error probability, the error
+   using differentials) are taken out first: they are topics, never verdicts. */
+const STAT_TERMS = /\b(?:standard|type[- ]?(?:i{1,2}|1|2)|squared|sampling|margin of|percentage|percent|relative|absolute|approximate|approximation|rounding|probable|mean|random|experimental|measurement)\s+errors?\b|\berrors?\s+(?:probability|of approximation|in (?:measurement|approximation)|using differentials|tolerance|term|bound)\b|\bsum of (?:the )?squared errors\b|\berrors? of\s+[-−]?[\d.]+|\bthe error\b(?=\s+(?:using|is approximately|is about|≈|=))/gi;
+const V_WORD = '(?:incorrect(?:ly)?|wrong(?:ly)?|not correct|erroneous|invalid|inaccurate|miscalculat\\w*|miscop\\w*|misappl\\w*)';
+const EXPLICIT = [
+  new RegExp('^\\s*(?:(?:this|the) (?:step|working|line) (?:is|was) )?' + V_WORD + '\\b', 'i'),
+  /^\s*(?:[\w-]+\s+){0,2}(?:errors?|slips?|mistakes?)\s+(?:in|while|when|on)\b/i,
+  new RegExp('\\b(?:this|the|your|its|their|his|her) (?:[\\w-]+ ){0,2}?(?:step|working|answer|values?|results?|calculation|simplification|substitution|expansion|expression|equation|solution|maximum|minimum|integral|derivative|determinant|final answer|conclusion|computation|area|value obtained|values obtained)(?: [\\w-]+){0,2}? (?:is|are|was|were) ' + V_WORD + '\\b', 'i'),
+  new RegExp('\\b' + V_WORD + ' (?:final )?(?:values?|answers?|results?|maximum|minimum|simplification|calculation|computation|substitution|expansion)\\b', 'i'),
+  new RegExp('\\b(?:but|however|yet|although|though)\\b(?![^.;]*\\b(?:earlier|previous|above|step \\d|part \\(?[ivx\\d]|does not affect|doesn\'t affect|carried))[^.;]*?\\b' + V_WORD + '\\b', 'i'),
+  new RegExp('\\b(?:used|uses|using|took|takes|wrote|writes|obtained|found|got|gave|applied|substituted|chose|picked)\\s+(?:an?\\s+|the\\s+)?' + V_WORD + '\\b', 'i'),
+  /\b(?:but|however|yet)\b(?![^.;]*\b(?:earlier|previous|above|step \d|part \(?[ivx\d]|does not affect|doesn't affect|carried))[^.;]*?\b(?:made|makes|making|has|have|with|contains?)\s+(?:an?\s+|some\s+|another\s+)?(?:[\w-]+\s+)?(?:errors?|mistakes?|slips?)\b/i,
+];
+function explicitVerdict(live) {
+  return EXPLICIT.some((re) => re.test(live)) || SETUP_WRONG.test(live);
+}
+
+/** For a step with status "correct" and marks: which contradictions it carries (null = none).
+ *  verdict: a verdict word anywhere (flag); explicit: a verdict about THIS step (downgrade). */
 function statusContradiction(step) {
   if (!step || step.status !== 'correct' || !(Number(step.marksAwarded) > 0)) return null;
   const ann = String(step.teacherAnnotation || '');
-  const live = ann.replace(NEGATED, ' ');
+  const live = ann.replace(/^\s*[✓✔√]\s*/, '').replace(STAT_TERMS, ' ').replace(NEGATED, ' ');
   const verdict = VERDICT.test(live);
+  const explicit = verdict && explicitVerdict(live);
   const weak = !verdict && WEAK.test(live);
   const setUp = SETUP_WRONG.test(live);
   const ecf = !setUp && ECF.test(ann) && !(verdict && OWN_RESULT_WRONG.test(live));
   const corrected = typeof step.correctedWorking === 'string' && step.correctedWorking.trim().length > 0;
   if (!verdict && !weak && !corrected) return null;
-  return { verdict, weak, ecf, setUp, corrected, saysWrong: verdict || weak };
+  return { verdict, explicit, weak, ecf, setUp, corrected, saysWrong: verdict || weak };
 }
 
-/* (2b) The OTHER direction (long-sheet TS12S-FM-01 Q24): a step at 0 / × whose own comment is a FULL positive judgement — "correct",
-   "correctly explained", "valid", "accurate", "spot on" — with no negative clause anywhere in it (but, however, only, missing, not,
-   wrong, error …, once the negated / student-finds-the-error phrases are taken out). Returns null when the comment is not positive at all,
-   { full: true } when it is a whole positive judgement, { full: false } when positive words sit beside a qualifier (flag only).
-   The caller decides whether other signals (mistakeType, a correction, the key comparison) forbid a restore. */
+/* (2b) The OTHER direction (long-sheet TS12S-FM-01 Q24): a step at 0 / × whose own comment is a FULL positive judgement of the STUDENT'S work.
+   Review of #2083: "× The correct value here is 12", "× Correct expression would be …", "× The correct integrating factor is e^{2x}",
+   "× A complete justification is required" are CORRECTIONS, not judgements — never restored. full = the comment OPENS with a judgement
+   ("Correct.", "Correctly shown", "Clearly explained …", "Valid", "Accurate explanation …") and carries no correction clause ("the correct X
+   is / would be", "should", "required", "missing", "=") and no qualifier. Anything else positive is { full: false } (flag only). */
 const POSITIVE = /\b(?:correct(?:ly)?|valid(?:ly)?|accurate(?:ly)?|right(?:ly)?|perfect(?:ly)?|excellent(?:ly)?|spot on|well done|complete(?:ly)?)\b/i;
+const JUDGEMENT_START = /^\s*(?:(?:clearly|correctly|accurately|fully|neatly|properly|completely|validly|rightly)\s+[a-z]+|(?:correct|valid|accurate|right|perfect|excellent|spot on|well done)\s*(?:[.!;]|$)|(?:correct|valid|accurate|complete|clear)(?:\s+and\s+(?:complete|clear|accurate|correct))?\s+(?:explanation|working|identification|proof|derivation|reasoning|justification|steps?|method and answer)\b)/i;
+const CORRECTION = /\b(?:would be|would have|should|is required|required|needs?|must|missing|instead|ought|expected)\b|\b(?:the|a|an)\s+(?:correct|right|valid|proper|complete|accurate)\s+(?:[^\s.;,]+\s+){0,3}?(?:is|are|was|were)\b|=|:\s*\S/i;
 const QUALIFIER = /\b(?:but|however|although|though|yet|except|only|partly|partial(?:ly)?|incomplete|missing|miss(?:ed|es|ing)|omit\w*|lacks?|lacking|without|not|no|never|forg[eo]t\w*|should|instead|needs?|unclear|insufficient|half|almost|nearly|mostly|idea|method|approach|concept|attempt\w*|tried|start(?:ed|s)?|set[- ]?up|wrong|incorrect|errors?|mistakes?|slips?|invalid|unjustified|unsupported|cannot)\b|n['’]t\b|½|\?/i;
 function positiveComment(step) {
   if (!step || step.status !== 'incorrect' || Number(step.marksAwarded) > 0) return null;
   const ann = String(step.teacherAnnotation || '').replace(/^\s*[×✗✘xX]\s+/, '');
   const live = ann.replace(NEGATED, ' ');
   if (!POSITIVE.test(live) || VERDICT.test(live)) return null;
-  return { full: !QUALIFIER.test(live) && !WEAK.test(live) };
+  return { full: JUDGEMENT_START.test(ann) && !CORRECTION.test(live) && !QUALIFIER.test(live) && !WEAK.test(live) };
 }
 
 /* (3) The model may still delimit some maths of its own accord. Every server check (inventory first-line

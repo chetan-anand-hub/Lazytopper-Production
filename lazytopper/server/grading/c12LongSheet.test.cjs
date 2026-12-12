@@ -214,7 +214,8 @@ test('replay long-sheet Q29: the live run that kept the (ECF) ✓ beside "the re
     assert.equal(lost(out), 3 - out.marksAwarded, 'loss ledger sums');
   }
   const o2 = run(Q29, runOf('heavy-0c290fc9-2').raw, 12);
-  assert.deepEqual(o2.annotatedSteps.map((s) => s.mistakeType), ['conceptual', 'conceptual', null], 'wrong region / corners from it are conceptual');
+  // review of #2083: "corner point (5, 0) was wrongly replaced by (10, 0)" names no region, so it keeps the model's type (calculation)
+  assert.deepEqual(o2.annotatedSteps.map((s) => s.mistakeType), ['conceptual', 'calculation', null], 'the wrong region is conceptual');
   assert.equal(o2.annotatedSteps[2].marksAwarded, 0);
   assert.ok(!/^\s*✓/.test(o2.annotatedSteps[2].teacherAnnotation));
   // Class 10: unchanged
