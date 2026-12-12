@@ -1039,7 +1039,7 @@ export const C12A_BINOMIAL_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The mean number of heads in 20 tosses of a fair coin is 10. Reason (R) : The variance of the number of heads in 20 tosses of a fair coin is 5.",
+    "questionText": "Assertion (A) : The mean number of heads in 20 tosses of a fair coin is 10. Reason (R) : In 20 tosses of a fair coin, 10 heads is the most likely number of heads.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1048,7 +1048,7 @@ export const C12A_BINOMIAL_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: np = 10. R is true too (npq = 5), but it is about the variance, not the mean. Correct option: (B)."
+      "[1 mark] A is true: np = 10. R is also true, but it is about the most likely value, not the mean. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1201,7 +1201,7 @@ export const C12A_BINOMIAL_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Variance = npq = 30 × 5/6 = 25, so SD = 5."
     ],
     "finalAnswer": "Mean 30, SD 5",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2026-465-23B",
@@ -1276,7 +1276,7 @@ export const C12A_BINOMIAL_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] P(X = 1) = 3 × (1/9)(8/9)² = 3 × 64/729 = 64/243."
     ],
     "finalAnswer": "64/243",
-    "isCompetencyBased": true,
+    "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2025-465-25A",
@@ -1619,7 +1619,7 @@ export const C12A_BINOMIAL_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "On a delivery route, each egg in a tray of 5 has a 10% chance of cracking, independently of the others. Find the probability that a tray has (i) no cracked egg, (ii) exactly one cracked egg, (iii) at most one cracked egg.",
+    "questionText": "On a delivery route, each egg in a tray of 5 has a 10% chance of cracking, independently of the others. Find the probability that a tray has (i) no cracked egg, (ii) exactly one cracked egg, (iii) at most one cracked egg. [Use (0.9)⁴ = 0.6561 and (0.9)⁵ = 0.59049]",
     "answer": "(i) 0.59049 (ii) 0.32805 (iii) 0.91854",
     "solutionSteps": [
       "[1 mark] (i) P(X = 0) = (0.9)⁵ = 0.59049.",
@@ -1853,7 +1853,7 @@ export const C12A_BINOMIAL_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "20% of the patients given a new medicine show a mild side effect. For a group of 5 patients, find (i) the mean and the variance of the number with the side effect, (ii) the probability that none of them shows it.",
+    "questionText": "20% of the patients given a new medicine show a mild side effect. For a group of 5 patients, find (i) the mean and the variance of the number with the side effect, (ii) the probability that none of them shows it. [Use (0.8)⁵ = 0.32768]",
     "answer": "(i) mean 1, variance 0.8 (ii) 0.32768",
     "solutionSteps": [
       "[1 mark] X ~ B(5, 0.2).",
@@ -1879,7 +1879,7 @@ export const C12A_BINOMIAL_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "For X ~ B(5, p), P(X = 0) = 0.32768. Find p, the mean of X and P(X = 1).",
+    "questionText": "For X ~ B(5, p), P(X = 0) = 0.32768. Find p, the mean of X and P(X = 1). [Use (0.8)⁴ = 0.4096 and (0.8)⁵ = 0.32768]",
     "answer": "p = 0.2; mean 1; P(X = 1) = 0.4096",
     "solutionSteps": [
       "[1 mark] q⁵ = 0.32768 = (0.8)⁵, so q = 0.8 and p = 0.2.",
@@ -1931,7 +1931,7 @@ export const C12A_BINOMIAL_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A quality inspector finds that 20% of the toys from a line have a paint defect. She checks 6 toys chosen at random (with replacement). Find the probability that (i) no toy is defective, (ii) exactly one is defective, (iii) at most two are defective. (iv) Find the mean and variance of the number of defective toys.",
+    "questionText": "A quality inspector finds that 20% of the toys from a line have a paint defect. She checks 6 toys chosen at random (with replacement). Find the probability that (i) no toy is defective, (ii) exactly one is defective, (iii) at most two are defective. (iv) Find the mean and variance of the number of defective toys. [Use (0.8)⁴ = 0.4096, (0.8)⁵ = 0.32768 and (0.8)⁶ = 0.262144]",
     "answer": "(i) 0.262144 (ii) 0.393216 (iii) 0.90112 (iv) mean 1.2, variance 0.96",
     "solutionSteps": [
       "[1 mark] X ~ B(6, 0.2); P(X = r) = ⁶Cᵣ(0.2)ʳ(0.8)⁶⁻ʳ.",

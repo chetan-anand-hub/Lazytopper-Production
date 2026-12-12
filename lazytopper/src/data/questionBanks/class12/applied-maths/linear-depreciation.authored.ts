@@ -859,7 +859,7 @@ export const C12A_LINEAR_DEPRECIATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : A van bought for ₹ 6,00,000 with zero scrap value after 5 years is depreciated at 20% of its cost per year under the linear method. Reason (R) : Under the linear method, the book value of an asset at the end of its useful life equals its scrap value.",
+    "questionText": "Assertion (A) : A van bought for ₹ 6,00,000 with zero scrap value after 5 years is depreciated at 20% of its cost per year under the linear method. Reason (R) : Under the linear method, the book value of this van at the end of 2 years is ₹ 3,60,000.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -868,7 +868,7 @@ export const C12A_LINEAR_DEPRECIATION_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: D = 6,00,000/5 = 1,20,000, which is 20% of cost. R is also true, but it describes the end value, not how the rate is found. Correct option: (B)."
+      "[1 mark] A is true: D = 6,00,000/5 = 1,20,000, which is 20% of cost. R is also true (6,00,000 − 2,40,000), but it uses the rate rather than explaining it. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,

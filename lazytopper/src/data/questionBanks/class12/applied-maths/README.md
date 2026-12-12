@@ -43,7 +43,7 @@ is two rows `<qno>A` / `<qno>B`.
 ## LazyTopper-authored rows, batch 3 lane B (C12-AMATH-AUTHORED-3, 12 Dec 2026)
 
 - Files: `numerical-inequalities.authored.ts`, `binomial-distribution.authored.ts`, `normal-distribution.authored.ts`, `cagr.authored.ts`,
-  `linear-depreciation.authored.ts`, `alligation-and-mixture.authored.ts`, `bond-valuation.authored.ts` (457 rows; ids
+  `linear-depreciation.authored.ts`, `alligation-and-mixture.authored.ts`, `bond-valuation.authored.ts` (460 rows; ids
   `C12A-LT-<NI|BIN|NRM|CAGR|DEP|ALG|BND>-NNN`), same conventions and guards as batches 1–2. Per-section counts meet the addendum's
   shortfall targets (C12_AMATH_SHORTFALL_2026-12-12). A-R: 29 for numerical inequalities, 11–15 for the small chapters.
 - Every root, power, log and normal-table value a question needs is printed in the stem; answers are computed from the printed

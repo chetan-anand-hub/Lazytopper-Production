@@ -82,15 +82,18 @@ export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
   "C12A-LT-NI-076": 3,
   "C12A-LT-NI-077": 3,
   "C12A-LT-NI-078": 3,
-  "C12A-LT-NI-079": 8,
-  "C12A-LT-NI-080": 8,
-  "C12A-LT-NI-081": 8,
+  "C12A-LT-NI-079": 5,
+  "C12A-LT-NI-080": 5,
+  "C12A-LT-NI-081": 5,
   "C12A-LT-NI-082": 8,
   "C12A-LT-NI-083": 8,
   "C12A-LT-NI-084": 8,
   "C12A-LT-NI-085": 10,
   "C12A-LT-NI-086": 8,
   "C12A-LT-NI-087": 8,
+  "C12A-LT-NI-088": 8,
+  "C12A-LT-NI-089": 8,
+  "C12A-LT-NI-090": 8,
 };
 
 export const SOLVE_MINUTES_OVERRIDES: Readonly<Record<string, string>> = {};

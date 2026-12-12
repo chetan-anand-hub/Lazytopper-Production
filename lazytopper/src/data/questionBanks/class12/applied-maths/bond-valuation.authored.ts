@@ -949,7 +949,7 @@ export const C12A_BOND_VALUATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : A ₹ 1,000 bond with a 10% annual coupon, redeemable at par, is valued above ₹ 1,000 at a yield of 8% per annum. Reason (R) : A bond selling below its face value is said to sell at a discount.",
+    "questionText": "Assertion (A) : A ₹ 1,000 bond with a 10% annual coupon, redeemable at par, is valued above ₹ 1,000 at a yield of 8% per annum. Reason (R) : A bond whose value is above its face value is said to be at a premium.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -958,7 +958,7 @@ export const C12A_BOND_VALUATION_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: the coupon rate exceeds the yield, so the bond is at a premium. R is a true definition, but it describes the opposite case. Correct option: (B)."
+      "[1 mark] A is true: the coupon rate exceeds the yield, so the value is above ₹ 1,000. R is true and names this case, but it does not explain why the value is higher. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1039,7 +1039,7 @@ export const C12A_BOND_VALUATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : A bond redeemable at par whose coupon rate equals the yield rate is priced at its face value. Reason (R) : Bond coupons are usually paid annually or half-yearly.",
+    "questionText": "Assertion (A) : A bond redeemable at par whose coupon rate equals the yield rate is priced at its face value. Reason (R) : The present value of the redemption amount alone is less than the face value whenever the yield is positive.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1048,7 +1048,7 @@ export const C12A_BOND_VALUATION_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: discounting at the coupon rate returns the face value. R is also true, but the payment frequency is not the reason for A. Correct option: (B)."
+      "[1 mark] A is true: discounting at the coupon rate returns the face value. R is true, but it is about one part of the value; it does not explain why the total equals face value. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,

@@ -1399,7 +1399,7 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The solution set of x² − 5x + 6 < 0 is (2, 3). Reason (R) : A quadratic inequality can have the empty set as its solution set.",
+    "questionText": "Assertion (A) : The solution set of x² − 5x + 6 < 0 is (2, 3). Reason (R) : The roots of x² − 5x + 6 = 0 are 2 and 3.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1408,7 +1408,7 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: (x − 2)(x − 3) < 0 for 2 < x < 3. R is true (e.g. x² < −1), but it does not explain A. Correct option: (B)."
+      "[1 mark] A is true: (x − 2)(x − 3) < 0 for 2 < x < 3. R is true and gives the end points, but not why the solution lies between the roots. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1609,7 +1609,7 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For whole numbers x, the solution set of 5x − 3 < 7 is {0, 1}. Reason (R) : Every natural number is a whole number.",
+    "questionText": "Assertion (A) : For whole numbers x, the solution set of 5x − 3 < 7 is {0, 1}. Reason (R) : 0 is a whole number but not a natural number.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1618,7 +1618,7 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: x < 2 gives the whole numbers 0, 1. R is true, but it does not lead to A. Correct option: (B)."
+      "[1 mark] A is true: x < 2 gives the whole numbers 0 and 1. R is true and is why 0 is listed, but it does not explain the solution of the inequality. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1699,7 +1699,7 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The solution set of 3x > 0 is (0, ∞). Reason (R) : The solution set of 3x ≥ 0 is [0, ∞).",
+    "questionText": "Assertion (A) : The solution set of 3x > 0 is (0, ∞). Reason (R) : The solution set of 3x > 0 contains no negative number.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1708,7 +1708,7 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] Both are true. R is a different (non-strict) inequality and does not explain why 0 is excluded in A. Correct option: (B)."
+      "[1 mark] Both are true. R is a consequence of A, not the reason for it. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1819,7 +1819,7 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The solution set of (x − 2)/(x + 1) ≥ 0 is (−∞, −1) ∪ [2, ∞). Reason (R) : For every non-zero real number a, a² > 0.",
+    "questionText": "Assertion (A) : The solution set of (x − 2)/(x + 1) ≥ 0 is (−∞, −1) ∪ [2, ∞). Reason (R) : At x = 2 the expression (x − 2)/(x + 1) equals 0.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1828,7 +1828,7 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true from the signs of x − 2 and x + 1 (x ≠ −1). R is true, but A is not obtained from it. Correct option: (B)."
+      "[1 mark] A is true from the signs of x − 2 and x + 1 (x ≠ −1). R is true and is why 2 is included, but it does not give the rest of the solution set. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1849,7 +1849,7 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : x = 3 satisfies 2x − 1 > 4. Reason (R) : A strict inequality is written with the symbol < or >.",
+    "questionText": "Assertion (A) : x = 3 satisfies 2x − 1 > 4. Reason (R) : x = 2 does not satisfy 2x − 1 > 4.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1858,7 +1858,7 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: 2(3) − 1 = 5 > 4. R is true, but it only describes the notation. Correct option: (B)."
+      "[1 mark] A is true: 2(3) − 1 = 5 > 4. R is also true (2(2) − 1 = 3), but a value that fails does not explain why x = 3 satisfies it. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -2059,7 +2059,7 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : If x > 0, y > 0 and x + y = 10, then xy ≤ 25. Reason (R) : If x + y = 10, then xy ≤ 25 holds only when x = y = 5.",
+    "questionText": "Assertion (A) : If x > 0, y > 0 and x + y = 10, then xy ≤ 25. Reason (R) : If x > 0, y > 0 and x + y = 10, then xy = 25.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -2068,7 +2068,7 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Assertion (A) is true and Reason (R) is false.",
     "solutionSteps": [
-      "[1 mark] A is true: √(xy) ≤ (x + y)/2 = 5. R is false: xy ≤ 25 holds for every such pair, with equality only at x = y = 5. Correct option: (C)."
+      "[1 mark] A is true: √(xy) ≤ (x + y)/2 = 5. R is false: x = 2, y = 8 gives xy = 16. Correct option: (C)."
     ],
     "finalAnswer": "(C) Assertion (A) is true and Reason (R) is false.",
     "isCompetencyBased": false,
@@ -2314,18 +2314,16 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
     "subject": "Maths",
     "topicKey": "c12-amath-numerical-inequalities",
     "subtopic": "Numerical inequalities and algebraic inequations",
-    "section": "D",
-    "marks": 5,
-    "format": "Long",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Solve 2 ≤ |x + 1| ≤ 5 and represent the solution set on the number line.",
     "answer": "x ∈ [−6, −3] ∪ [1, 4]",
     "solutionSteps": [
-      "[1 mark] |x + 1| ≥ 2 ⇒ x + 1 ≤ −2 or x + 1 ≥ 2 ⇒ x ≤ −3 or x ≥ 1.",
-      "[1 mark] |x + 1| ≤ 5 ⇒ −5 ≤ x + 1 ≤ 5 ⇒ −6 ≤ x ≤ 4.",
-      "[1 mark] Combining: −6 ≤ x ≤ −3 or 1 ≤ x ≤ 4.",
-      "[1 mark] Solution set: [−6, −3] ∪ [1, 4].",
+      "[1 mark] |x + 1| ≥ 2 ⇒ x ≤ −3 or x ≥ 1; |x + 1| ≤ 5 ⇒ −6 ≤ x ≤ 4.",
+      "[1 mark] Combining: −6 ≤ x ≤ −3 or 1 ≤ x ≤ 4, i.e. [−6, −3] ∪ [1, 4].",
       "[1 mark] Number line: two closed segments, from −6 to −3 and from 1 to 4, with filled dots at −6, −3, 1 and 4."
     ],
     "finalAnswer": "x ∈ [−6, −3] ∪ [1, 4]",
@@ -2342,17 +2340,15 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
     "subject": "Maths",
     "topicKey": "c12-amath-numerical-inequalities",
     "subtopic": "Numerical inequalities and algebraic inequations",
-    "section": "D",
-    "marks": 5,
-    "format": "Long",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "Solve for x ∈ \\(\\mathbf{R}\\): (x − 2)/4 + (3x + 1)/6 ≤ (2x + 5)/3 − 1, and represent the solution on the number line.",
     "answer": "x ∈ (−∞, 12]",
     "solutionSteps": [
-      "[1 mark] Multiplying by 12 (positive): 3(x − 2) + 2(3x + 1) ≤ 4(2x + 5) − 12.",
-      "[1 mark] 3x − 6 + 6x + 2 ≤ 8x + 20 − 12.",
-      "[1 mark] 9x − 4 ≤ 8x + 8.",
+      "[1 mark] Multiplying by 12 (positive): 3(x − 2) + 2(3x + 1) ≤ 4(2x + 5) − 12, i.e. 9x − 4 ≤ 8x + 8.",
       "[1 mark] x ≤ 12, i.e. x ∈ (−∞, 12].",
       "[1 mark] Number line: a filled dot at 12 with the ray shaded to the left."
     ],
@@ -2370,19 +2366,17 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
     "subject": "Maths",
     "topicKey": "c12-amath-numerical-inequalities",
     "subtopic": "Numerical inequalities and algebraic inequations",
-    "section": "D",
-    "marks": 5,
-    "format": "Long",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
     "questionText": "Solve for x: (x + 1)(x − 4)/(x − 2) ≥ 0.",
     "answer": "x ∈ [−1, 2) ∪ [4, ∞)",
     "solutionSteps": [
-      "[1 mark] Critical points: x = −1, 2, 4; x ≠ 2.",
-      "[1 mark] For x < −1 the expression is (−)(−)/(−) < 0; for −1 < x < 2 it is (+)(−)/(−) > 0.",
-      "[1 mark] For 2 < x < 4 it is (+)(−)/(+) < 0; for x > 4 it is (+)(+)/(+) > 0.",
-      "[1 mark] It equals 0 at x = −1 and x = 4, which are included; x = 2 is excluded.",
-      "[1 mark] Solution set: [−1, 2) ∪ [4, ∞)."
+      "[1 mark] Critical points x = −1, 2, 4 (x ≠ 2).",
+      "[1 mark] Signs: negative on (−∞, −1), positive on (−1, 2), negative on (2, 4), positive on (4, ∞).",
+      "[1 mark] Including the zeros x = −1 and x = 4: [−1, 2) ∪ [4, ∞)."
     ],
     "finalAnswer": "x ∈ [−1, 2) ∪ [4, ∞)",
     "isCompetencyBased": false,
@@ -2559,5 +2553,89 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
     "shapedFrom": "C12A-SQP-2022-23-7",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2022-23-7",
     "variantFamily": "NI-D-ctx-trip"
+  },
+  {
+    "id": "C12A-LT-NI-088",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-numerical-inequalities",
+    "subtopic": "Numerical inequalities and algebraic inequations",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Analysing",
+    "questionText": "Solve for x: (i) (x − 1)/(x + 2) > 2, (ii) |2x − 3| ≥ x.",
+    "answer": "(i) x ∈ (−5, −2) (ii) x ∈ (−∞, 1] ∪ [3, ∞)",
+    "solutionSteps": [
+      "[1 mark] (i) (x − 1)/(x + 2) − 2 > 0 ⇒ (−x − 5)/(x + 2) > 0 ⇒ (x + 5)/(x + 2) < 0.",
+      "[1 mark] So −5 < x < −2, i.e. x ∈ (−5, −2).",
+      "[1 mark] (ii) For x ≥ 3/2: 2x − 3 ≥ x ⇒ x ≥ 3.",
+      "[1 mark] For x < 3/2: 3 − 2x ≥ x ⇒ x ≤ 1.",
+      "[1 mark] Solution set: (−∞, 1] ∪ [3, ∞)."
+    ],
+    "finalAnswer": "(i) x ∈ (−5, −2) (ii) x ∈ (−∞, 1] ∪ [3, ∞)",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2023-465-SET4-22",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-22",
+    "variantFamily": "NI-D-mixed"
+  },
+  {
+    "id": "C12A-LT-NI-089",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-numerical-inequalities",
+    "subtopic": "Numerical inequalities and algebraic inequations",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "A chemical reaction runs safely only between 104 °F and 113 °F (both included). (i) Using C = 5(F − 32)/9, find the safe range in °C. (ii) A vessel at 25 °C is heated so that its temperature rises by 1.5 °C every minute. For how many minutes after heating starts is the vessel in the safe range?",
+    "answer": "(i) 40 °C to 45 °C (ii) from 10 minutes to 40/3 minutes (about 13.33 minutes) after heating starts",
+    "solutionSteps": [
+      "[1 mark] (i) 104 ≤ F ≤ 113 ⇒ 72 ≤ F − 32 ≤ 81.",
+      "[1 mark] C = 5(F − 32)/9 gives 40 ≤ C ≤ 45.",
+      "[1 mark] (ii) Temperature after t minutes = 25 + 1.5t; 40 ≤ 25 + 1.5t ≤ 45.",
+      "[1 mark] 15 ≤ 1.5t ≤ 20 ⇒ 10 ≤ t ≤ 40/3.",
+      "[1 mark] The vessel is in the safe range from 10 minutes to about 13.33 minutes after heating starts."
+    ],
+    "finalAnswer": "(i) 40 °C to 45 °C (ii) from 10 minutes to 40/3 minutes (about 13.33 minutes) after heating starts",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-SQP-2022-23-7",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-SQP-2022-23-7",
+    "variantFamily": "NI-D-ctx-temperature"
+  },
+  {
+    "id": "C12A-LT-NI-090",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-numerical-inequalities",
+    "subtopic": "Numerical inequalities and algebraic inequations",
+    "section": "D",
+    "marks": 5,
+    "format": "Long",
+    "difficulty": "Medium",
+    "bloomSkill": "Applying",
+    "questionText": "Solve the system (3x − 4)/2 ≥ (x + 1)/4 − 1, 7x − 1 < 5x + 9 and |x − 2| ≤ 2 for x ∈ \\(\\mathbf{R}\\). Also list the integer solutions.",
+    "answer": "x ∈ [1, 4]; integers 1, 2, 3, 4",
+    "solutionSteps": [
+      "[1 mark] Multiplying by 4: 2(3x − 4) ≥ x + 1 − 4 ⇒ 6x − 8 ≥ x − 3 ⇒ x ≥ 1.",
+      "[1 mark] 7x − 1 < 5x + 9 ⇒ 2x < 10 ⇒ x < 5.",
+      "[1 mark] |x − 2| ≤ 2 ⇒ 0 ≤ x ≤ 4.",
+      "[1 mark] All three hold for 1 ≤ x ≤ 4, i.e. x ∈ [1, 4].",
+      "[1 mark] Integer solutions: 1, 2, 3, 4."
+    ],
+    "finalAnswer": "x ∈ [1, 4]; integers 1, 2, 3, 4",
+    "isCompetencyBased": false,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2026-465-32",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-465-32",
+    "variantFamily": "NI-D-system"
   }
 ];

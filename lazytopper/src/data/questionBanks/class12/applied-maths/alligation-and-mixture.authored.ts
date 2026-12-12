@@ -649,7 +649,7 @@ export const C12A_ALLIGATION_AND_MIXTURE_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : Tea costing ₹ 80 per kg and ₹ 100 per kg, mixed in the ratio 1 : 3, gives a mixture worth ₹ 95 per kg. Reason (R) : The rule of alligation gives the ratio in which ingredients are mixed, not the mean price of a given mixture.",
+    "questionText": "Assertion (A) : Tea costing ₹ 80 per kg and ₹ 100 per kg, mixed in the ratio 1 : 3, gives a mixture worth ₹ 95 per kg. Reason (R) : In a mixture of tea costing ₹ 80 and ₹ 100 per kg, the mean price is nearer to ₹ 100 when more of the dearer tea is used.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -658,7 +658,7 @@ export const C12A_ALLIGATION_AND_MIXTURE_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: (80 + 300)/4 = 95. R is true, but A is found from the weighted average, not from the alligation ratio. Correct option: (B)."
+      "[1 mark] A is true: (80 + 300)/4 = 95. R is true and related, but it only says where the mean lies; the value 95 comes from the weighted average. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -919,7 +919,7 @@ export const C12A_ALLIGATION_AND_MIXTURE_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : Mixing 6 kg of flour at ₹ 25 per kg with 4 kg at ₹ 30 per kg gives a mixture costing ₹ 270 in all. Reason (R) : A mixture sold at a price above its mean cost price earns a profit.",
+    "questionText": "Assertion (A) : Mixing 6 kg of flour at ₹ 25 per kg with 4 kg at ₹ 30 per kg gives a mixture costing ₹ 270 in all. Reason (R) : The mean cost price of this mixture is ₹ 27 per kg.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -928,7 +928,7 @@ export const C12A_ALLIGATION_AND_MIXTURE_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: 150 + 120 = 270. R is also true, but it is about selling the mixture, not about its cost. Correct option: (B)."
+      "[1 mark] A is true: 150 + 120 = 270. R is also true (270/10 = 27), but it follows from A; it does not explain the total cost. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,

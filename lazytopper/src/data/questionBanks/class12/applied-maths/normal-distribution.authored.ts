@@ -409,7 +409,7 @@ export const C12A_NORMAL_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The standard normal variate has mean 0. Reason (R) : The normal curve never touches the horizontal axis.",
+    "questionText": "Assertion (A) : The standard normal variate has mean 0. Reason (R) : The standard normal variate has standard deviation 1.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -418,7 +418,7 @@ export const C12A_NORMAL_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true. R is also true, but it describes the tails, not the mean. Correct option: (B)."
+      "[1 mark] Both are true, but the standard deviation of Z does not explain its mean. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -499,7 +499,7 @@ export const C12A_NORMAL_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : If P(0 < Z < 1.2) = 0.3849, then P(Z > 1.2) = 0.1151. Reason (R) : For the standard normal variate, P(Z > 0) = 0.5.",
+    "questionText": "Assertion (A) : If P(0 < Z < 1.2) = 0.3849, then P(Z > 1.2) = 0.1151. Reason (R) : P(Z > 1.2) = 0.5 − P(0 < Z < 1.2).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -709,7 +709,7 @@ export const C12A_NORMAL_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For X ~ N(20, 4²), the value x = 26 has z-score 1.5. Reason (R) : A z-score can be negative.",
+    "questionText": "Assertion (A) : For X ~ N(20, 4²), the value x = 26 has z-score 1.5. Reason (R) : For X ~ N(20, 4²), the value x = 14 has z-score −1.5.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -718,7 +718,7 @@ export const C12A_NORMAL_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: (26 − 20)/4 = 1.5. R is true (for values below the mean), but it does not explain A. Correct option: (B)."
+      "[1 mark] A is true: (26 − 20)/4 = 1.5. R is also true ((14 − 20)/4 = −1.5), but it is about a different value and does not explain A. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -739,7 +739,7 @@ export const C12A_NORMAL_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : P(−1.5 < Z < 1.5) = 2P(0 < Z < 1.5). Reason (R) : The total area under the standard normal curve is 1.",
+    "questionText": "Assertion (A) : P(−1.5 < Z < 1.5) = 2P(0 < Z < 1.5). Reason (R) : P(0 < Z < 1.5) = 0.4332.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -748,7 +748,7 @@ export const C12A_NORMAL_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true by symmetry about 0. R is true, but it is not the symmetry that gives A. Correct option: (B)."
+      "[1 mark] A is true by symmetry about 0. R is a true table value, but it does not explain why the two areas are related. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1230,14 +1230,14 @@ export const C12A_NORMAL_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Scores in a scholarship test are normally distributed with mean 68 and standard deviation 9. (i) The top 10% get a scholarship; find the least score needed. (ii) What percentage of candidates score above 86? [Use P(Z > 1.28) = 0.10 and P(0 < Z < 2) = 0.4772]",
-    "answer": "(i) 79.52 (ii) 2.28%",
+    "questionText": "Scores in a scholarship test are normally distributed with mean 68 and standard deviation 9. (i) The top 10% get a scholarship; find the least score (a whole number of marks) needed. (ii) What percentage of candidates score above 86? [Use P(Z > 1.28) = 0.10 and P(0 < Z < 2) = 0.4772]",
+    "answer": "(i) 80 (ii) 2.28%",
     "solutionSteps": [
       "[1 mark] (i) The cut-off has z = 1.28.",
-      "[1 mark] Cut-off = 68 + 1.28 × 9 = 79.52.",
+      "[1 mark] Cut-off = 68 + 1.28 × 9 = 79.52, so the least whole-number score is 80.",
       "[1 mark] (ii) z = (86 − 68)/9 = 2; P(Z > 2) = 0.0228 = 2.28%."
     ],
-    "finalAnswer": "(i) 79.52 (ii) 2.28%",
+    "finalAnswer": "(i) 80 (ii) 2.28%",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1412,7 +1412,7 @@ export const C12A_NORMAL_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The finishing times of the 2,000 runners in a city marathon are normally distributed with mean 240 minutes and standard deviation 20 minutes. [Use P(0 < Z < 1) = 0.3413, P(0 < Z < 1.5) = 0.4332, P(0 < Z < 2) = 0.4772 and P(Z < −1.28) = 0.10] Based on the above information, answer the following questions: (i) Find the z-score of a finishing time of 270 minutes. (ii) What percentage of runners finish within 240 minutes? (iii)(a) Find the number of runners who finish between 220 and 280 minutes.",
+    "questionText": "The finishing times of the 2,000 runners in a city marathon are normally distributed with mean 240 minutes and standard deviation 20 minutes. [Use P(0 < Z < 1) = 0.3413 and P(0 < Z < 2) = 0.4772] Based on the above information, answer the following questions: (i) Find the z-score of a finishing time of 270 minutes. (ii) What percentage of runners finish within 240 minutes? (iii)(a) Find the number of runners who finish between 220 and 280 minutes.",
     "answer": "(i) 1.5 (ii) 50% (iii)(a) 1,637",
     "solutionSteps": [
       "[1 mark] (i) z = (270 − 240)/20 = 1.5.",
@@ -1439,7 +1439,7 @@ export const C12A_NORMAL_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The finishing times of the 2,000 runners in a city marathon are normally distributed with mean 240 minutes and standard deviation 20 minutes. [Use P(0 < Z < 1) = 0.3413, P(0 < Z < 1.5) = 0.4332, P(0 < Z < 2) = 0.4772 and P(Z < −1.28) = 0.10] Based on the above information, answer the following questions: (i) Find the z-score of a finishing time of 270 minutes. (ii) What percentage of runners finish within 240 minutes? (iii)(b) The fastest 10% of runners get a medal. Find the longest finishing time that earns a medal.",
+    "questionText": "The finishing times of the 2,000 runners in a city marathon are normally distributed with mean 240 minutes and standard deviation 20 minutes. [Use P(Z < −1.28) = 0.10] Based on the above information, answer the following questions: (i) Find the z-score of a finishing time of 270 minutes. (ii) What percentage of runners finish within 240 minutes? (iii)(b) The fastest 10% of runners get a medal. Find the longest finishing time that earns a medal.",
     "answer": "(i) 1.5 (ii) 50% (iii)(b) 214.4 minutes",
     "solutionSteps": [
       "[1 mark] (i) z = (270 − 240)/20 = 1.5.",
@@ -1493,7 +1493,7 @@ export const C12A_NORMAL_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "The weights of apples from an orchard are normally distributed with mean 150 g and standard deviation 12 g. Apples heavier than 168 g are graded 'large'. [Use P(0 < Z < 0.5) = 0.1915, P(0 < Z < 1) = 0.3413 and P(0 < Z < 1.5) = 0.4332] Based on the above information, answer the following questions: (i) Find the z-score of an apple weighing 168 g. (ii) Find the probability that an apple is graded 'large'. (iii)(b) Find the weight below which 15.87% of the apples lie.",
+    "questionText": "The weights of apples from an orchard are normally distributed with mean 150 g and standard deviation 12 g. Apples heavier than 168 g are graded 'large'. [Use P(0 < Z < 1) = 0.3413 and P(0 < Z < 1.5) = 0.4332] Based on the above information, answer the following questions: (i) Find the z-score of an apple weighing 168 g. (ii) Find the probability that an apple is graded 'large'. (iii)(b) Find the weight below which 15.87% of the apples lie.",
     "answer": "(i) 1.5 (ii) 0.0668 (iii)(b) 138 g",
     "solutionSteps": [
       "[1 mark] (i) z = (168 − 150)/12 = 1.5.",
@@ -1520,15 +1520,15 @@ export const C12A_NORMAL_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A call centre handled 1,200 calls in a week. The call durations are normally distributed with mean 8 minutes and standard deviation 2 minutes. [Use P(0 < Z < 1.5) = 0.4332, P(0 < Z < 1) = 0.3413 and P(0 < Z < 2) = 0.4772] Based on the above information, answer the following questions: (i) Find the probability that a call lasts more than 8 minutes. (ii) Find the probability that a call lasts more than 11 minutes. (iii)(a) Find the number of calls that lasted between 6 and 12 minutes.",
-    "answer": "(i) 0.5 (ii) 0.0668 (iii)(a) about 982",
+    "questionText": "A call centre handled 1,200 calls in a week. The call durations are normally distributed with mean 8 minutes and standard deviation 2 minutes. [Use P(0 < Z < 1.5) = 0.4332, P(0 < Z < 1) = 0.3413 and P(0 < Z < 2) = 0.4772] Give numbers of calls to the nearest whole number. Based on the above information, answer the following questions: (i) Find the probability that a call lasts more than 8 minutes. (ii) Find the probability that a call lasts more than 11 minutes. (iii)(a) Find the number of calls that lasted between 6 and 12 minutes.",
+    "answer": "(i) 0.5 (ii) 0.0668 (iii)(a) 982",
     "solutionSteps": [
       "[1 mark] (i) 8 is the mean, so P(X > 8) = 0.5.",
       "[1 mark] (ii) z = (11 − 8)/2 = 1.5; P(Z > 1.5) = 0.5 − 0.4332 = 0.0668.",
       "[1 mark] (iii)(a) z-scores −1 and 2; P = 0.3413 + 0.4772 = 0.8185.",
-      "[1 mark] Number = 1,200 × 0.8185 = 982.2 ≈ 982."
+      "[1 mark] Number = 1,200 × 0.8185 = 982.2, i.e. 982 calls."
     ],
-    "finalAnswer": "(i) 0.5 (ii) 0.0668 (iii)(a) about 982",
+    "finalAnswer": "(i) 0.5 (ii) 0.0668 (iii)(a) 982",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1547,15 +1547,15 @@ export const C12A_NORMAL_DISTRIBUTION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A call centre handled 1,200 calls in a week. The call durations are normally distributed with mean 8 minutes and standard deviation 2 minutes. [Use P(0 < Z < 1.5) = 0.4332, P(0 < Z < 1) = 0.3413 and P(0 < Z < 2) = 0.4772] Based on the above information, answer the following questions: (i) Find the probability that a call lasts more than 8 minutes. (ii) Find the probability that a call lasts more than 11 minutes. (iii)(b) Calls longer than 12 minutes are reviewed by a supervisor. How many calls are reviewed?",
-    "answer": "(i) 0.5 (ii) 0.0668 (iii)(b) about 27",
+    "questionText": "A call centre handled 1,200 calls in a week. The call durations are normally distributed with mean 8 minutes and standard deviation 2 minutes. [Use P(0 < Z < 1.5) = 0.4332 and P(0 < Z < 2) = 0.4772] Give numbers of calls to the nearest whole number. Based on the above information, answer the following questions: (i) Find the probability that a call lasts more than 8 minutes. (ii) Find the probability that a call lasts more than 11 minutes. (iii)(b) Calls longer than 12 minutes are reviewed by a supervisor. How many calls are reviewed?",
+    "answer": "(i) 0.5 (ii) 0.0668 (iii)(b) 27",
     "solutionSteps": [
       "[1 mark] (i) 8 is the mean, so P(X > 8) = 0.5.",
       "[1 mark] (ii) z = (11 − 8)/2 = 1.5; P(Z > 1.5) = 0.5 − 0.4332 = 0.0668.",
       "[1 mark] (iii)(b) z = (12 − 8)/2 = 2; P(Z > 2) = 0.5 − 0.4772 = 0.0228.",
-      "[1 mark] Number = 1,200 × 0.0228 = 27.36 ≈ 27."
+      "[1 mark] Number = 1,200 × 0.0228 = 27.36, i.e. 27 calls."
     ],
-    "finalAnswer": "(i) 0.5 (ii) 0.0668 (iii)(b) about 27",
+    "finalAnswer": "(i) 0.5 (ii) 0.0668 (iii)(b) 27",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",

@@ -1029,13 +1029,13 @@ export const C12A_CAGR_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "In how many years will an investment of ₹ 60,000 grow to ₹ 1,50,000 at a CAGR of 12%? [Use log 2.5 = 0.3979 and log 1.12 = 0.0492]",
-    "answer": "About 8.09 years, i.e. a little over 8 years",
+    "questionText": "After how many complete years will an investment of ₹ 60,000 first be worth at least ₹ 1,50,000 if it grows at a CAGR of 12%? [Use log 2.5 = 0.3979 and log 1.12 = 0.0492]",
+    "answer": "9 years (n ≈ 8.09)",
     "solutionSteps": [
-      "[1 mark] (1.12)ⁿ = 1,50,000/60,000 = 2.5 ⇒ n log 1.12 = log 2.5.",
-      "[1 mark] n = 0.3979/0.0492 = 8.09 ≈ 8 years."
+      "[1 mark] (1.12)ⁿ ≥ 1,50,000/60,000 = 2.5 ⇒ n log 1.12 ≥ log 2.5.",
+      "[1 mark] n ≥ 0.3979/0.0492 = 8.09, so after 9 complete years."
     ],
-    "finalAnswer": "About 8.09 years, i.e. a little over 8 years",
+    "finalAnswer": "9 years (n ≈ 8.09)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1229,7 +1229,7 @@ export const C12A_CAGR_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A state's tea exports grow from 2.5 lakh tonnes to 4 lakh tonnes at a CAGR of 8%. How many years does this take? [Use log 1.6 = 0.2041 and log 1.08 = 0.0334]",
+    "questionText": "A state's tea exports grow from 2.5 lakh tonnes to 4 lakh tonnes at a CAGR of 8%. Approximately how many years does this take? [Use log 1.6 = 0.2041 and log 1.08 = 0.0334]",
     "answer": "About 6.1 years",
     "solutionSteps": [
       "[1 mark] (1.08)ⁿ = 4/2.5 = 1.6 ⇒ n log 1.08 = log 1.6.",
@@ -1674,7 +1674,7 @@ export const C12A_CAGR_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Riya invested ₹ 1,25,000 in an index fund at the start of 2021. The value of her investment at the end of 2021, 2022, 2023 and 2024 was ₹ 1,40,000, ₹ 1,32,000, ₹ 1,72,000 and ₹ 2,16,000 respectively. [Use √1.056 = 1.0276, \\((1.728)^{1/4}\\) = 1.1465 and (1.1465)² = 1.3145] Based on the above information, answer the following questions: (i) Find the absolute return on her investment over the 4 years. (ii) Find the CAGR of her investment over the first 2 years. (iii)(a) Find the CAGR of her investment over the 4 years.",
+    "questionText": "Riya invested ₹ 1,25,000 in an index fund at the start of 2021. The value of her investment at the end of 2021, 2022, 2023 and 2024 was ₹ 1,40,000, ₹ 1,32,000, ₹ 1,72,000 and ₹ 2,16,000 respectively. [Use √1.056 = 1.0276 and \\((1.728)^{1/4}\\) = 1.1465] Based on the above information, answer the following questions: (i) Find the absolute return on her investment over the 4 years. (ii) Find the CAGR of her investment over the first 2 years. (iii)(a) Find the CAGR of her investment over the 4 years.",
     "answer": "(i) 72.8% (ii) 2.76% (iii)(a) 14.65%",
     "solutionSteps": [
       "[1 mark] (i) Absolute return = (2,16,000 − 1,25,000)/1,25,000 × 100% = 72.8%.",
@@ -1701,7 +1701,7 @@ export const C12A_CAGR_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Riya invested ₹ 1,25,000 in an index fund at the start of 2021. The value of her investment at the end of 2021, 2022, 2023 and 2024 was ₹ 1,40,000, ₹ 1,32,000, ₹ 1,72,000 and ₹ 2,16,000 respectively. [Use √1.056 = 1.0276, \\((1.728)^{1/4}\\) = 1.1465 and (1.1465)² = 1.3145] Based on the above information, answer the following questions: (i) Find the absolute return on her investment over the 4 years. (ii) Find the CAGR of her investment over the first 2 years. (iii)(b) If the investment keeps growing at a CAGR of 14.65%, estimate its value at the end of 2026.",
+    "questionText": "Riya invested ₹ 1,25,000 in an index fund at the start of 2021. The value of her investment at the end of 2021, 2022, 2023 and 2024 was ₹ 1,40,000, ₹ 1,32,000, ₹ 1,72,000 and ₹ 2,16,000 respectively. [Use √1.056 = 1.0276 and (1.1465)² = 1.3145] Based on the above information, answer the following questions: (i) Find the absolute return on her investment over the 4 years. (ii) Find the CAGR of her investment over the first 2 years. (iii)(b) If the investment keeps growing at a CAGR of 14.65%, estimate its value at the end of 2026.",
     "answer": "(i) 72.8% (ii) 2.76% (iii)(b) ₹ 2,83,932",
     "solutionSteps": [
       "[1 mark] (i) Absolute return = (2,16,000 − 1,25,000)/1,25,000 × 100% = 72.8%.",
