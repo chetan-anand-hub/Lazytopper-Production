@@ -1,3 +1,60 @@
+## [CURRENT - 2026-12-12 (daily; covers IST merges 10 Dec 17:27 to 12 Dec 01:40, i.e. 10 Dec 11:57 UTC to 11 Dec 20:10 UTC; written 12 Dec IST) - #2013 to #2066 - #2068 to #2071: Class 12 Maths banks (Standard 041 and Applied 241), Class 12 shell and Standard Exam Trends live, honest Not-attempted scorecards, Class 10 freeze] `#2013` to `#2066` `#2068` to `#2071`
+
+*(Daily docs PR for 10 Dec evening to 12 Dec early IST under CLAUDE.md section 10. It records every PR merged after the `#2012` docs PR (10 Dec 17:16 IST): `#2013` to `#2066` and `#2068` to `#2071`, 58 PRs. `#2067` is an issue, not a pull request (see `[FU-CLOCK-RUN-2067]`). The `#2013`-`#2027` merges of 10 Dec evening IST were in no earlier block, so they are recorded here. Trunk at writing: **`fb1ab40c`** (`#2071`) [git: `git ls-remote origin base/approved-thru-437`]. Merge SHAs, times and file counts [git: REST `pulls/<N>`]. Rulings: the owner's messages of 10-11 Dec, as quoted in PR bodies, in `outputs/c12-amath/OWNER_RULINGS_2026-12-11.md` and `outputs/c12-analysis/RULING_SIMILAR_PRACTICE_2026-12-11.md`, and by the coordinator [owner; coordinator]. Earlier `[CURRENT ...]` blocks are left as written.)*
+
+**Stage.** Class 12 Maths pilot, Phase 1. The Class 12 shell, the subject picker, the Maths paper chooser and the Standard (041) Maths Exam Trends page are live behind `noindex, follow` (`#2066`, `#2069`). Class 12 banks are merged but **not served** on any practice, test or grading surface. Class 10 is unchanged and pinned by the freeze tests (`#2013`, `#2065`).
+
+**Class 12 bank counts [coordinator; Applied counted on trunk `fb1ab40c`].**
+- Standard Maths (041): **6,265 rows** [coordinator].
+- Applied Maths (241): **638 official** (`#2070`) + **671 authored** (`#2071`; six `*.authored.ts` files: perpetuity and sinking fund 125, EMI 107, linear programming 83, determinants 78, time series 143, inferential statistics 135) [git: `"id": "C12A-LT-` count on trunk]. The `#2071` title and body say 518 and "inferential statistics not started"; the round-2 commits of 12 Dec added the inferential statistics file before merge, so the merged tree holds 671.
+- In flight: `#2072` (`lane/c12-amath-authored-2`, draft, head `d79e4599`): 580 more authored Applied rows in six chapters. Its round-2 fixes are being pushed, and the last 4 Applied chapters (numerical inequalities, integration, applications of integration, applications of derivatives) are being written [coordinator].
+
+**PR state.** Open: `#2072` (draft). No other PR open from this window.
+
+| PR | merge SHA | merged (IST) | what it changed |
+|---|---|---|---|
+| `#2013` | `a9e95d24` | 10 Dec 17:27 | C10-FREEZE-1: Class 10 freeze tests (74 routes, bank identity 10,171 rows, chapter keys, AI prompts, public URLs, grade defaults). Tests only. 9 files [git]. |
+| `#2014` | `a920c5f6` | 10 Dec 17:41 | PWA-MANIFEST-1: web-app manifest + 3 icons, no service worker (owner 10 Dec). Live check owed on an Android phone. 5 files [git]. |
+| `#2015` | `8189fe90` | 10 Dec 17:57 | C12-CURRICULUM-1: optional `classLevel`, Class 12 Maths curriculum registry, empty typed bank and guards. Nothing served. 12 files [git]. |
+| `#2016` | `02cb8b3b` | 10 Dec 20:03 | C12-PYQ-BANK-1: 183 board PYQ rows, set 65/1/1, 2023-2026, + 9 figures. 30 files [git]. |
+| `#2017` | `866a61f8` | 10 Dec 20:22 | SCORECARD-HONEST-1 (owner R1-R5, 10 Dec): Quick Practice final at Finish (unanswered = Not attempted 0); no reveal on Not-attempted rows; MI headline counts mistakes only; PDF header counts answered questions. 35 files [git]. |
+| `#2018` | `8a49e1c9` | 10 Dec 21:00 | DELTA-NA-1 (owner 10 Dec 20:36, partly reverses R4): the down arrow shows again with " - N marks not attempted". Display only. 7 files [git]. |
+| `#2019` | `ab37df42` | 10 Dec 21:21 | ESTIMATE-NA-1 (owner 10 Dec 20:52): the Full Mock board estimate leaves out a paper with more than 40 of 80 marks not attempted. 4 files [git]. |
+| `#2020` | `d3aaee32` | 10 Dec 22:11 | C12-PYQ-FIG-2: 11 case-study images, 18 row bindings (owner 10 Dec 21:54). 15 files [git]. |
+| `#2024` | `6a75e350` | 10 Dec 22:57 | C12-FIG-WIRE-1: `getFiguresForQuestion` also reads the Class 12 figure array (own lazy chunk; PERF-3 entry 168,850 gz). 2 files [git]. |
+| `#2025`, `#2026` | `ef66a611`, `22814b5a` | 10 Dec 23:07, 23:18 | NCERT Exemplar Class 12 Maths ch 1-8 (349 rows) and ch 9-13 (220 rows). 10 + 6 files [git]. |
+| `#2027` | `e28cd3ed` | 10 Dec 23:27 | C12-NIGHT-BOARD: board PYQs 2019, 2020, 2024 compartment. 15 files [git]. |
+| `#2023` | `6faa3d16` | 10 Dec 23:37 | NCERT Class 12 Maths Part I ch 1-6 (482 rows). 7 files [git]. |
+| `#2021` | `fd959bdf` | 11 Dec 00:00 | C12-NIGHT-SQP: SQPs 2018-19 to 2026-27, CBSE practice papers, Question Bank cases. 108 files [git]. |
+| `#2022`, `#2028` | `165522ab`, `ef1ce205` | 11 Dec 00:10, 01:54 | NCERT Class 12 Maths Part II ch 7-9 (367 rows) and ch 10-13 (209 rows). 4 + 5 files [git]. |
+| `#2031`, `#2030`, `#2032` | `2359807d`, `3cf995da`, `da9153f8` | 11 Dec 02:30, 02:40, 02:50 | C12-AUTHORED-B (120), -A (120), -C (150): first authored hard Standard rows, each modelled on a cited official row. `#2030` also exempted `class12/maths/*.authored.ts` in `ltGenerated.guard.test.ts`. 6 + 5 + 6 files [git]. |
+| `#2029` | `02952ac1` | 11 Dec 03:07 | C12-CBSECB-2: Competency booklet Vol 2 free-response rows. (Its PR body is a copy of `#2031`'s; title is authoritative.) 24 files [git]. |
+| `#2033`, `#2041` | `89c48ef2`, `0033e786` | 11 Dec 03:39, 04:03 | Board-row `pyqSet` guard widened to 65/<1-7,S,C>/<1-3> and to 2018's 65/<1-3>. Tests only. 1 + 1 file [git]. |
+| `#2034`-`#2040`, `#2042`-`#2048` | see `git log` | 11 Dec 03:49 to 06:34 | Class 12 Maths board PYQs 2022-2026, all series and compartments, deduped set by set against every bank row; banned sub-topics dropped; case photos and figures bound (webp, at most 150 KB). 14 PRs; 10-28 files each [git]. |
+| `#2049` | `47467e30` | 11 Dec 07:03 | C12-BOARD-SWEEP: 18 images bound to 24 rows; impossible and duplicate board rows dropped. 29 files [git]. |
+| `#2051` | `592271cb` | 11 Dec 08:06 | C12-BANK-FIX-1: 13 malformed determinants ids renamed; one row moved to Continuity; id-shape guard. 4 files [git]. |
+| `#2050` | `a015f943` | 11 Dec 08:19 | C12-CBSECB-V1: CBSE + Ei Competency booklet Vol 1, 168 rows. 18 files [git]. |
+| `#2052` | `d89a50f9` | 11 Dec 08:30 | C12 syllabus rulings 2 (owner 11 Dec): one-substitution inverse-trig simplification and differentiation, triangle-by-three-lines area IN; 40 rows restored. 7 files [git]. |
+| `#2054` | `75f7fd2e` | 11 Dec 09:34 | C12-TRENDS-PAGE-1: Class 12 Maths Exam Trends data (13 chapters, 10 exams 2016-2026) + component, not routed. 6 files [git]. |
+| `#2053` | `72f3a4a4` | 11 Dec 10:01 | C12-NOTATION-CONVERT-1: 9,135 strings in 2,917 rows converted to the NCERT/board notation standard + notation guard. Data only. 235 files [git]. |
+| `#2055` | `ac14c793` | 11 Dec 10:28 | C12-AUTHORED-2C: 115 rows (DE, Determinants, R&F, Matrices) + corrected owner sample. 15 files [git]. |
+| `#2057`, `#2056` | `c1c8ea21`, `0c80f344` | 11 Dec 12:01, 12:11 | C12-AUTHORED-2B (159 rows) and -2A (195 rows). 5 + 6 files [git]. |
+| `#2058` | `f155c809` | 11 Dec 12:29 | C12-NOTATION-CONVERT-2 (owner 11 Dec 10:00, 10:15): no raw or improvised maths symbol in any field; all-field notation guard; registry rename incl. `src/data/class12MathTopicTrends.ts`. 105 files [git]. |
+| `#2059` | `a02bc65e` | 11 Dec 13:45 | C12-AUTHORED-DEDUP-1: 56 copied batch-1 authored rows replaced (+8 more) + text originality guard. 23 files [git]. |
+| `#2060` | `2e9d7854` | 11 Dec 14:29 | C12-SOLVE-TIME-1: approximate solve time for every Standard row (side maps, pure rule; an all-Medium paper sums to 117 min). No UI. 323 files [git]. |
+| `#2061` | `cf00b572` | 11 Dec 15:31 | C12-AUTHORED-3 VEC3D: 96 rows; A-R reaches 30 per chapter. 5 files [git]. |
+| `#2068` | `180ef1ce` | 11 Dec 16:50 | C12-GUARDS-2: data-level originality guard + MCQ key-balance guard (27 rows replaced, 4 re-keyed). 18 files [git]. |
+| `#2063`, `#2064`, `#2062` | `fb3f88e5`, `4977dd58`, `042d690c` | 11 Dec 17:27, 17:39, 17:53 | C12-AUTHORED-3 CALC (272), ALG (283), AOI (171). A-R 30 per chapter; `competencyVerified` not set. 9 + 13 + 3 files [git]. |
+| `#2065` | `769356b5` | 11 Dec 18:12 | C10-FREEZE-UPDATE (C12 S0, owner 11 Dec): route and public-URL freezes partitioned so `/class-(9,11,12)` paths are set aside; Class 10 fixtures unchanged. 4 files [git]. |
+| `#2070` | `610d85c5` | 11 Dec 20:14 | C12-AMATH-OFFICIAL-1: 638 official Applied Maths (241) rows (368 board PYQ 2022-2026, 270 SQP), 23 chapters. Not served. 102 files [git]. |
+| `#2066` | `2d167309` | 12 Dec 00:07 | C12-SURFACE S1: Class 12 shell. PCMB registry (Maths live; Physics, Chemistry, Biology coming soon), `/class-12/*` lazy route, subject picker, Maths home. Owner-approved edits to `App.tsx` and `DesktopShell.tsx`. Every Class 12 page `noindex, follow`. PERF-3 entry 168,953 gz. 33 files [git]. |
+| `#2069` | `49dc2502` | 12 Dec 00:17 | C12-SURFACE S2: Standard Maths Exam Trends live at `/class-12/maths/exam-trends`; grade-12 guard on Class 10 `:grade` routes; Welcome Class 12 chip links to `/class-12` (owner-approved); "What this is built from" removed. PERF-3 entry 169,133 gz (budget 171,177). 31 files [git]. |
+| `#2071` | `fb1ab40c` | 12 Dec 01:40 | C12-AMATH-AUTHORED-1: authored Applied rows (671 on merge, see above) + Applied originality, data-originality and key-balance guards; `ltGenerated.guard.test.ts` regex now includes `applied-maths` (owner-approved). 20 files [git]. |
+
+**Live checks.** Owed: owner live check of the `/class-12` pages, signed in as a Class 10 student (`[FU-C12-OWNER-LIVE-CHECK]`); `#2014` install from the home screen on an Android phone; `#2017` Quick Practice + Chapter Test + MI card on Home. None recorded in this window.
+
+**Grading surface check (CLAUDE.md section 4a).** No grader prompt, mark rule, mistake type, departure handling or objective clamp changed in this window. `#2017` changes finalisation and display on all six surfaces (Quick Practice R1/R2/R5; Worksheet, Chapter Test, Full Mock R2/R5, + R4 on Chapter Test and Full Mock; Answer Checker single and multi R2/R5; no server change), per its body. `#2018` and `#2019` change display and the board estimate only. The Class 12 banks reach no grading surface: they are not served, and Class 12 grading needs the `verify.cjs` LaTeX-key change first (`[FU-C12-VERIFY-LATEX]`).
+
 ## [CURRENT - 2026-12-10 (daily; covers IST merges 10 Dec 00:58 to 16:17, i.e. 9 Dec 19:28 to 10 Dec 10:47 UTC; written 10 Dec evening IST) - #2006 - #2005 - #2007 - #2008 - #2009 - #2010 - #2011: reveal-the-answer, lighter and real-text graded-sheet PDFs, not-attempted rules, results saved to the account even if the tab closes, one missing-page box] `#2006` `#2005` `#2007` `#2008` `#2009` `#2010` `#2011`
 
 *(Daily docs PR for 10 Dec IST under CLAUDE.md section 10: `#2005` to `#2011`. Trunk at writing: **`9e2df08c`** (`#2011`) [git: `git ls-remote origin base/approved-thru-437`]. Merge SHAs, times and file counts [git: REST `pulls/<N>`]. Rulings: the owner's messages of 9-10 Dec as quoted in the PR bodies [owner]. Stage: product trunk only; no stage change. Earlier `[CURRENT ...]` blocks are left as written.)*

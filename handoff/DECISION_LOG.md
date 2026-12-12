@@ -1,3 +1,26 @@
+## 2026-12-12 (daily; covers IST merges 10 Dec 17:27 to 12 Dec 01:40, i.e. 10 Dec 11:57 UTC to 11 Dec 20:10 UTC; written 12 Dec IST) - #2013 to #2066 - #2068 to #2071: DECISIONS AND RULINGS
+
+> **SCOPE.** No D number is minted. **[owner]** rulings (owner's messages of 10-11 Dec, as quoted in PR bodies and in `outputs/c12-amath/OWNER_RULINGS_2026-12-11.md` and `outputs/c12-analysis/RULING_SIMILAR_PRACTICE_2026-12-11.md`); the rest **[coordinator]**.
+
+- [owner] 11 Dec 18:46: Class 12 Maths has two papers, Standard (041) and Applied (241). They launch together. Reason: a Class 12 student sits one or the other, so both must be ready on day one. **Scope discovered:** Applied (241) was not in the Class 12 Maths Phase 1 plan; see SURFACE_TRACKER section 2a.
+- [owner] 11 Dec 18:46: each paper is its own one-time pass at Rs 1,999 + GST, separate SKUs, never mixed; a student buys Standard OR Applied. Reason: the two papers have different syllabi and banks, so one pass per paper keeps entitlement and grading unambiguous.
+- [owner] 11 Dec: Class 10 pages are the north star for Class 12 UI: reuse the Class 10 shell and components (same cards, interactions, colours, pickers, dropdowns). Reason: one product feel, and proven components instead of new ones.
+- [owner] 11 Dec: approved protected-file edits. Reason: Class 12 cannot share the shell without them, and each edit is kept to the named lines.
+  - `DesktopShell.tsx`: the class-aware sidebar, plus the one pill line `cls === "10"` (`#2066`).
+  - `App.tsx`: the `/class-12` route, the shell and bottom-nav lines, and the `TrialBanner` gate (`#2066`).
+  - `Welcome.tsx`: the Class 12 chip only (`#2069`).
+  - `src/data/class12MathTopicTrends.ts`: copy changes (`#2058`, `#2069`).
+  - `lazytopper/src/data/ltGenerated.guard.test.ts`: the `C12_AUTHORED` regex now includes `applied-maths` (`#2071`).
+- [owner] 11 Dec: "What this is built from" removed from Class 12 Exam Trends (`#2069`). Reason: the page should show the trends, not the method.
+- [owner] 11 Dec 18:46: Applied syllabus rulings A1-A13, all approved as recommended. A1 optimisation is cost, revenue and profit only; A2 DE formation + variable separable only; A3 confidence intervals as interpretation only; A4 numerical sampling distributions OUT; A5 z-test OUT, t-test IN; A6 determinant-property proofs OUT; A7 inverse-trig integrals OUT; A8 logarithmic differentiation OUT; A9 third-order derivatives OUT; A10 seasonal indices OUT; A12 area between curve and line OUT (consumer and producer surplus instead); A13 definite-integral properties OUT. **A11 (transportation LPP) is IN when it reduces to two variables** (the 18:46 file had it on HOLD until the coordinator checked the 2026-27 wording; the later ruling is recorded here, the file is left as written). Reason: questions must match what the 2026-27 241 paper can ask.
+- [coordinator] 11 Dec, from the 2026-27 syllabus text: t-tests two-tailed only, small samples (n at most 26/30); Hoskold mine valuation IN; break-even IN; E(aX+b) and Var(aX+b) OUT; Poisson fitting OUT. Reason: the syllabus text names these limits.
+- [owner] 11 Dec: Assertion-Reason rows: 30 per chapter. [coordinator] False Reasons (key C) are allowed and balanced across keys; a key-B Reason must be about a plainly different fact. Reason: enough A-R practice per chapter, and keys that cannot be guessed from a pattern (`#2068` key-balance guard).
+- [owner] 11 Dec 15:35: "Some of the questions also should be of similar types so that students can practice and perfect." [coordinator] Similar-type practice families are allowed inside our own bank, tagged `variantFamily`; each variant needs numbers that change the working; difficulty steps up within a family; mocks, chapter tests and worksheets take at most one row per family per paper. Copies of official, NCERT, Exemplar, PYQ or SQP questions are still replaced. Reason: students master a method by solving several of one type, but a paper should stay varied.
+- [coordinator] 11 Dec: strict CBQ test for authored rows (a row is CBQ only if it truly tests competency); the official rows' `competencyVerified` comes later. Reason: CBQ counts shown to students must be honest.
+- [owner] 10 Dec: SCORECARD-HONEST-1 rulings R1-R5 (`#2017`); 20:36 the down arrow shows again with a not-attempted note, "a student may not really know the answers, that's also a drop" (`#2018`); 20:52 the board estimate leaves out a mostly-blank paper (`#2019`). Reason: Not attempted is never a mistake, but a drop is still a drop.
+- [owner] 10 Dec: app step 1 is a manifest and icons only, no service worker (`#2014`). Reason: no offline cache, so no stale pages.
+- [owner] 11 Dec: C10-FREEZE-UPDATE (C12 S0) approved (`#2065`). Reason: the first `/class-12` route would otherwise turn the whole-table freeze red; the partition keeps Class 10 pinned byte for byte.
+
 ## 2026-12-10 (daily; covers IST merges 3 Dec 19:38 to 10 Dec 16:17; written 10 Dec evening IST) - #1971 - #1972 - #1981 to #2011: DECISIONS AND RULINGS
 
 > **SCOPE.** No D number is minted. **[owner]** rulings (as quoted in PR bodies or by the cofounder); the rest **[coordinator]**.

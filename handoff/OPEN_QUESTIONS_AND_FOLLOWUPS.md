@@ -24,6 +24,60 @@ The check is cheap and should be standing: for every `[FU-...]` referenced anywh
 
 
 
+## 2026-12-12 (daily; covers IST merges 10 Dec 17:27 to 12 Dec 01:40, i.e. 10 Dec 11:57 UTC to 11 Dec 20:10 UTC; written 12 Dec IST) - #2013 to #2066 - #2068 to #2071 FOLLOW-UPS
+
+### OPEN - [FU-C12-PALETTE-GRADE12] command palette builds grade-12 Class 10 links
+The command palette builds `/.../12/...` links (Class 10 `:grade` routes with grade 12). `#2069`'s grade guard redirects them to `/class-12`, but the palette should build Class 12 links itself [coordinator].
+
+### OPEN - [FU-C12-PARITY-NITS] Class 12 parity nits
+Class 12 parity nits against the Class 10 pages [coordinator]: (1) mobile "Start free" on the brand bar; (2) long amber chapter notes; (3) identical subject icons for P, C, M, B; (4) UsageCard / TopupAction show in Settings on Class 12: gate them before `VITE_TOPUP_ENABLED` is turned on.
+
+### OPEN - [FU-C12-AMATH-CURRICULUM] Applied Maths (241) curriculum registry entry
+Applied Maths (241) has no curriculum registry entry; `#2070` keeps its topic keys local to `applied-maths/chapters.ts`. Add the 241 entry (chapters, unit marks, banned list per A1-A13 and the coordinator rulings) to `src/curriculum` [git: `#2070` body].
+
+### OPEN - [FU-C12-AMATH-SOLVETIME-INDEX] solve-time index for Applied Maths
+No served solve-time index or generator for 241 yet (`#2070` body); the Standard index (`src/data/solveTime/class12Maths.ts`, `#2060`) does not read `applied-maths/`.
+
+### OPEN - [FU-C12-AMATH-TRENDS-PAGE] Applied Maths Exam Trends page
+Build the Applied Maths Exam Trends page from the dataset at `outputs/c12-amath/exam_trends_241.json` (report `EXAM_TRENDS_241.md`), on the `#2069` generic route `/class-12/:subject/exam-trends` or a paper-aware variant. Today it shows "coming soon".
+
+### OPEN - [FU-C12-VERIFY-LATEX] verify.cjs LaTeX-key stripping before serving Class 12
+`verify.cjs` `compareFinalAnswer` / `compareFinalAnswerRaw` / `equivalentFinalValue` skip any key that contains letters or `\`, so converted Class 12 keys are never compared. Add a shared LaTeX strip applied to both sides, gated to the Class 12 Maths rule family so Class 10 output is unchanged. **A grading change:** needs an independent Opus review and the section 4a six-surface enumeration. Blocks serving Class 12 [coordinator; `outputs/c12-analysis/C12_SURFACE_PLAN.md` section 4].
+
+### OPEN - [FU-C12-MATHTEXT-6] MathText missing on 6 surfaces
+Six surfaces render bank text without MathText: `components/notes/Note.tsx`, `pages/MockPaper.tsx`, `pages/ExamSimulationPage.tsx`, `components/ciDemo/ciDemoChunk.tsx`, `pages/desktop/DesktopPracticePage.tsx` (per `NOTATION_AUDIT.md` section 1). None is on a Class 12 route yet; a guard should fail if a `/class-12` route reaches one [coordinator].
+
+### OPEN - [FU-C12-FIGURE-SPECS] figure rendering for [Figure: ...] specs
+Rows with `[Figure: ...]` specs need a drawn figure, or must be excluded from serving until they have one, enforced by a guard [coordinator].
+
+### OPEN - [FU-C12-CHALLENGE-LEAK] Challenge leak guard
+Challenge rows (`C12M-CH-`) must never reach mock, test or worksheet builders: a property test that the builders never emit `-CH-` ids [coordinator].
+
+### OPEN - [FU-C12-SOLVETIME-UI] solve-time UI
+Show "~N min" per question and a paper total from the `#2060` maps, with a guard requiring an entry for every served id [git: `#2060` body].
+
+### OPEN - [FU-C12-MOCK-ONE-PER-FAMILY] mock assembly takes one row per variantFamily
+Mock, chapter-test and worksheet assembly must take at most one row per `variantFamily` per paper (owner ruling 11 Dec 15:35, similar-type practice) [coordinator].
+
+### OPEN - [FU-C12-SCOUT-V04] curriculum scout v0.4
+Curriculum scout v0.4 for Class 12 Maths: fold the 11 Dec syllabus rulings (`#2052`) and the Applied rulings into the scout, and re-pin the registry sha256 [coordinator].
+
+### OPEN - [FU-C12-COMPETENCY-VERIFIED] competencyVerified for both papers
+Set `competencyVerified` on both papers after a blind solve: authored rows under the strict CBQ test, then the official rows [coordinator].
+
+### OPEN - [FU-C12-STD-DRILLS-CHALLENGE] Standard drill ladders and Challenge rows
+Standard (041) drill ladders (about 440 rows, SHAPE_PLAN_2 Part D, built on `variantFamily`) and Challenge rows (about 195, Part C) are not written yet [coordinator].
+
+### OPEN - [FU-C12-SURFACES-S2B-S6] Class 12 surfaces S2b-S6+
+Remaining Class 12 surfaces, in plan order (`C12_SURFACE_PLAN.md` section 5): S2b section-marks decoupling; practice; worksheets; chapter tests; mocks; Answer Checker; grader curriculum; Firestore `classData/12`; `classPasses`; the two passes (Standard and Applied, Rs 1,999 + GST each); the 3-day trial; the cost meter. Grading, money and persistence slices each need an independent Opus review and an owner live check.
+
+### OPEN - [FU-C12-OWNER-LIVE-CHECK] owner live check of /class-12
+Owner live check of the `/class-12` pages, signed in as a Class 10 student: picker, paper chooser, Standard Exam Trends, coming-soon pages, the Welcome chip, and that Class 10 pages and the Class 10 trial banner are unchanged [coordinator].
+
+### OPEN - [FU-CLOCK-RUN-2067] nightly clock run failed on cf00b572
+Issue `#2067` (opened 11 Dec 16:42 IST): the nightly full vitest + ops matrix under `LT_TEST_CLOCK=2030-06-15` failed on `cf00b572` (`#2061`). A date-dependent test is missing from `lazytopper/scripts/testClock/date-sensitive-tests.json` or broken at that clock [git: issue body].
+
+
 ## 2026-12-10 (daily; covers IST merges 3 Dec 19:38 to 10 Dec 16:17; written 10 Dec evening IST) - #1971 - #1972 - #1981 to #2011 FOLLOW-UPS
 
 ### OPEN - [FU-DURABLE-CI-2] cloud-saved records for Quick Practice and Important Questions, and the `#2011` leftovers
