@@ -1480,3 +1480,27 @@ describe("PRICING-CTA-UP-1 - price + Buy near the top of every card; an honest b
     expect(screen.getByTestId("pricing-sticky-bar")).not.toHaveTextContent("upgrade");
   });
 });
+
+describe("C12-ANNOUNCE-1 · the one Class 12 line on /pricing", () => {
+  it("sales on: a small link under the plan selector to /class-12/pricing, no price; sales off: absent", async () => {
+    try {
+      vi.stubEnv("VITE_TS_C12_ENABLED", "1");
+      setSub({});
+      await renderAt("/pricing");
+      const link = screen.getByTestId("pricing-c12-link");
+      expect(link.getAttribute("href")).toBe("/class-12/pricing");
+      expect(link.textContent?.trim()).toBe("Class 12? See the Class 12 Maths Test Series →");
+      expect(link.closest("p")?.className).toBe("lt-ph-c12");
+      // under the selector, above the cards
+      const cards = screen.getByTestId("hub-cards");
+      expect(screen.getByTestId("hub-tabs").compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(link.compareDocumentPosition(cards) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      cleanup();
+      vi.stubEnv("VITE_TS_C12_ENABLED", "");
+      await renderAt("/pricing");
+      expect(screen.queryByTestId("pricing-c12-link")).toBeNull();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+});

@@ -10,6 +10,9 @@
  */
 import type { C12Family, C12Product } from "./c12Catalogue";
 import { formatInr } from "../../config/pricing";
+import { c12TestSeriesEnabled } from "./c12Flag";
+
+export { c12TestSeriesEnabled };
 
 export type C12SeriesSku = "test_series_c12_std" | "test_series_c12_app";
 
@@ -64,16 +67,6 @@ export function c12ProductOfPaper(slug: string | undefined | null): C12Product |
 /** "₹1,499 + GST · valid till 31 Mar 2027" - one price line for both products (one flat price, no founding rule). */
 export function c12PriceLine(): string {
   return `${formatInr(C12_SERIES_BASE_INR)} + GST · valid till ${C12_SERIES_VALID_TILL}`;
-}
-
-/** Dark until launch: VITE_TS_C12_ENABLED must be exactly "1" (read as the literal expression Vite rewrites). */
-export function c12TestSeriesEnabled(): boolean {
-  try {
-    const raw: unknown = import.meta.env.VITE_TS_C12_ENABLED;
-    return typeof raw === "string" && raw.trim() === "1";
-  } catch {
-    return false;
-  }
 }
 
 /** The product's Test Series page. */

@@ -1,0 +1,68 @@
+/* C12-ANNOUNCE-1 - /class-12/pricing: two Test Series plan cards (Standard 041 | Applied 241). Navy, soft white, green accent. */
+.lt-c12p {
+  padding: 20px 16px 40px;
+}
+.lt-c12p-head {
+  max-width: 1040px;
+  margin: 0 auto 16px;
+}
+.lt-c12p-h1 {
+  font-size: clamp(26px, 6vw, 38px);
+  line-height: 1.1;
+  color: #0a1a30;
+  margin: 6px 0 8px;
+}
+.lt-c12p-help {
+  margin: 0 0 12px;
+  color: #48607c;
+  font-size: 15px;
+}
+.lt-c12p-grid {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+  .lt-c12p-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.lt-c12p-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #fff;
+  border: 1px solid #dde6f0;
+  border-top: 4px solid hsl(152, 55%, 32%);
+  border-radius: 16px;
+  padding: 16px;
+}
+.lt-c12p-card__h {
+  margin: 0;
+  font-size: 20px;
+}
+.lt-c12p-card__h a {
+  color: #0a1a30;
+  text-decoration: none;
+}
+.lt-c12p-card__code {
+  color: hsl(152, 55%, 32%);
+}
+.lt-c12p-card__valid {
+  margin: 0;
+  color: #48607c;
+  font-size: 13px;
+}
+.lt-c12p .lt-c12p-card .lt-ts-offer {
+  margin: 0;
+  max-width: none;
+}
+.lt-c12p-card__more {
+  align-self: flex-start;
+  color: hsl(152, 60%, 26%);
+  font-weight: 800;
+  text-decoration: none;
+  padding: 10px 0;
+}
