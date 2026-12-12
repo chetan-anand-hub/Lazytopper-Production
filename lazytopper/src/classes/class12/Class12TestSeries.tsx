@@ -18,7 +18,7 @@ import {
 } from "../../lib/testSeriesC12/c12Products";
 import { c12DifficultyKeyOf, c12SeriesItems, c12SeriesProgress } from "../../lib/testSeriesC12/c12SeriesModel";
 import type { SeriesProgress } from "../../lib/testSeries/testSeries";
-import { getSessionRecordsFromCloud } from "../../services/sessionRecords";
+import { getSessionRecordsFromCloudIn } from "../../services/sessionRecords";
 import { class12PaperPath, class12SurfacePath, findPaper, findSubject } from "../registry";
 import Class12Page, { Class12PaperSwitch, useClass12Title } from "./Class12Page";
 import { rememberMathsPaper } from "./paperPref";
@@ -156,7 +156,7 @@ function SeriesBody({ product }: { product: C12Product }) {
     }
     let live = true;
     // ONLY this student's Class 12 records (sessionRecordsC12) - never a Class 10 record.
-    getSessionRecordsFromCloud(user.uid, { ns: "c12" })
+    getSessionRecordsFromCloudIn(user.uid, "c12")
       .then((rs) => live && setProgress(c12SeriesProgress(product, rs)))
       .catch(() => live && setProgress(c12SeriesProgress(product, [])));
     return () => {

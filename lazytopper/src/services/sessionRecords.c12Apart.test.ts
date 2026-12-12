@@ -39,7 +39,9 @@ vi.mock("firebase/firestore", () => ({
 
 import {
   getSessionRecordsFromCloud,
+  getSessionRecordsFromCloudIn,
   loadLocalSessionRecords,
+  loadLocalSessionRecordsIn,
   mintUniqueC12SittingCode,
   recordsNamespaceOf,
   writeSessionRecord,
@@ -107,9 +109,9 @@ describe("C12-TS-RUNNER-1 · Class 12 records apart", () => {
     expect(h.sends.every((p) => p.startsWith(`sessionRecordsC12/${UID}/`))).toBe(true);
     expect(h.sends).toContain(`sessionRecordsC12/${UID}/records/FM-C12S-01-S1`);
     expect(loadLocalSessionRecords(UID).map((r) => r.id)).toEqual([]); // Class 10 device list
-    expect(loadLocalSessionRecords(UID, { ns: "c12" }).map((r) => r.id)).toEqual(["FM-C12S-01-S1"]);
+    expect(loadLocalSessionRecordsIn(UID, "c12").map((r) => r.id)).toEqual(["FM-C12S-01-S1"]);
     expect((await getSessionRecordsFromCloud(UID)).map((r) => r.id)).toEqual([]); // Class 10 My results / Me / MI read
-    expect((await getSessionRecordsFromCloud(UID, { ns: "c12" })).map((r) => r.id)).toEqual(["FM-C12S-01-S1"]);
+    expect((await getSessionRecordsFromCloudIn(UID, "c12")).map((r) => r.id)).toEqual(["FM-C12S-01-S1"]);
   });
 
   it("a Class 10 sitting writes exactly the paths it always wrote (sessionRecords/{uid}/records|perQuestion) and the Class 12 list never sees it", async () => {
@@ -121,7 +123,7 @@ describe("C12-TS-RUNNER-1 · Class 12 records apart", () => {
     expect(h.sends).toContain(`sessionRecords/${UID}/perQuestion/fm:FM-M-04`);
     expect(localStorage.getItem(`lazytopper.user.${UID}.sessionRecords.v1`)).toContain("FM-M-04");
     expect(localStorage.getItem(`lazytopper.user.${UID}.sessionRecordsC12.v1`)).toBeNull();
-    expect((await getSessionRecordsFromCloud(UID, { ns: "c12" })).map((r) => r.id)).toEqual([]);
+    expect((await getSessionRecordsFromCloudIn(UID, "c12")).map((r) => r.id)).toEqual([]);
   });
 
   it("Class 12 codes: FM-C12S-01-S<k>, the next free sitting (never Class 10's FM-M-#NN sequence)", async () => {

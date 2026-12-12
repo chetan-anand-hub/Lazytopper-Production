@@ -349,7 +349,7 @@ function payloadsKey(uid: string, ns: RecordsNamespace = "c10"): string {
 // A Class 12 Test Series sitting's record code is `FM-C12S-01-S1` / `CT-C12A-07-S2` (its per-question ref `fm:FM-C12S-...`).
 // Every read / write that has a code or ref in hand routes it by that prefix: Firestore `sessionRecordsC12/{uid}/...` and its
 // own localStorage keys. Every LIST read defaults to the Class 10 namespace, so Class 10 My results, Me/Progress, MI and the score
-// trend never see a Class 12 record; a Class 12 page asks with `{ ns: "c12" }`. A Class 10 code never matches, so every Class 10
+// trend never see a Class 12 record; a Class 12 page reads through the `...In(uid, "c12")` functions. A Class 10 code never matches, so every Class 10
 // path reads and writes exactly what it did before.
 const rootFor = recordsRootFor;
 
@@ -388,11 +388,25 @@ function sanitizeDocId(id: string): string {
   return id.replace(/[/.#$[\]\s]/g, "_");
 }
 
-export function loadLocalSessionRecords(uid?: string | null, opts?: { ns?: RecordsNamespace }): SessionRecord[] {
+export function loadLocalSessionRecords(uid?: string | null): SessionRecord[] {
   const id = readableUid(uid);
   if (typeof window === "undefined" || !id) return [];
   try {
-    const raw = window.localStorage.getItem(recordsKey(id, opts?.ns));
+    const raw = window.localStorage.getItem(recordsKey(id));
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter(isSessionRecord) : [];
+  } catch {
+    return [];
+  }
+}
+
+/** C12-TS-RUNNER-1 - the local read of ONE records namespace ("c12": sessionRecordsC12). The Class 10 read above is unchanged. */
+export function loadLocalSessionRecordsIn(uid: string | null | undefined, ns: RecordsNamespace): SessionRecord[] {
+  const id = readableUid(uid);
+  if (typeof window === "undefined" || !id) return [];
+  try {
+    const raw = window.localStorage.getItem(recordsKey(id, ns));
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed.filter(isSessionRecord) : [];
@@ -429,11 +443,29 @@ function mergeById(primary: SessionRecord[], secondary: SessionRecord[]): Sessio
  * localStorage mirror on any miss), then merges the durable subcollection over it
  * and refreshes the mirror. Never throws — honest-degrade to local on cloud error.
  */
-export async function getSessionRecordsFromCloud(uid?: string | null, opts?: { ns?: RecordsNamespace }): Promise<SessionRecord[]> {
+export async function getSessionRecordsFromCloud(uid?: string | null): Promise<SessionRecord[]> {
   const id = readableUid(uid);
   if (!id) return [];
-  const ns = opts?.ns ?? "c10";
-  const local = loadLocalSessionRecords(id, { ns });
+  const local = loadLocalSessionRecords(id);
+  if (!isFirestoreEnabled()) return local;
+  try {
+    const snap = await withFirestore(({ fs, db }) => fs.getDocs(fs.collection(db, "sessionRecords", id, "records")));
+    const rows = snap.docs.map((d) => d.data()).filter(isSessionRecord) as SessionRecord[];
+    if (!rows.length) return local;
+    const merged = mergeById(rows, local);
+    writeLocalSessionRecords(id, merged);
+    return merged;
+  } catch (error) {
+    console.warn("[sessionRecords] cloud read failed", { uid: id, error });
+    return local;
+  }
+}
+
+/** C12-TS-RUNNER-1 - the cloud read of ONE records namespace ("c12": sessionRecordsC12/{uid}/records). The Class 10 read above is unchanged. */
+export async function getSessionRecordsFromCloudIn(uid: string | null | undefined, ns: RecordsNamespace): Promise<SessionRecord[]> {
+  const id = readableUid(uid);
+  if (!id) return [];
+  const local = loadLocalSessionRecordsIn(id, ns);
   if (!isFirestoreEnabled()) return local;
   try {
     const snap = await withFirestore(({ fs, db }) => fs.getDocs(fs.collection(db, recordsRootOf(ns), id, "records")));
@@ -645,7 +677,7 @@ export function currentCodeForPaper(
 ): string {
   const uid = user && user.uid && !user.isLocalSession ? user.uid : null;
   if (!uid || !worksheetId) return code;
-  const own = loadLocalSessionRecords(uid, { ns: recordsNamespaceOf(code) }).filter((r) => r.worksheetId === worksheetId && r.surface === surface);
+  const own = loadLocalSessionRecordsIn(uid, recordsNamespaceOf(code)).filter((r) => r.worksheetId === worksheetId && r.surface === surface);
   return own.some((r) => r.id === code) ? code : own[0]?.id ?? code;
 }
 
@@ -658,7 +690,7 @@ function relocateMirror(uid: string, original: SessionRecord, landed: LandedReco
   try {
     const moved = relocateRecord(original, landed.id);
     const ns = recordsNamespaceOf(original.id);
-    const all = loadLocalSessionRecords(uid, { ns });
+    const all = loadLocalSessionRecordsIn(uid, ns);
     const rest = all.filter((r) => r.worksheetId !== original.worksheetId);
     const taken = new Set(all.map((r) => r.id));
     taken.add(landed.id);
@@ -803,7 +835,7 @@ function paperStoreFor(code: string): string {
 async function codeState(uid: string, code: string, known: ReadonlySet<string>, retryMs: number): Promise<CodeState> {
   const id = sanitizeDocId(code);
   if (known.has(code) || known.has(id)) return "taken";
-  if (loadLocalSessionRecords(uid, { ns: recordsNamespaceOf(code) }).some((r) => r.id === code || r.id === id)) return "taken";
+  if (loadLocalSessionRecordsIn(uid, recordsNamespaceOf(code)).some((r) => r.id === code || r.id === id)) return "taken";
   if (!isFirestoreEnabled()) return "free";
   const rec = await readDocState(uid, "records", id, retryMs);
   if (rec.state !== "free") return rec.state;
@@ -954,7 +986,7 @@ function writeSessionRecordCore(
   // here (so a device-only session is protected too); the cloud doc is read before the write
   // below. A different paper's record under this id means the grade is saved under a fresh code.
   const ns = recordsNamespaceOf(record.id);
-  const mirror = loadLocalSessionRecords(uid, { ns });
+  const mirror = loadLocalSessionRecordsIn(uid, ns);
   const clash = mirror.find((r) => r.id === record.id);
   if (clash && !recordsAreSamePaper(clash, record)) {
     // F1: THIS paper's own record may already live at another code (it was moved while no page was open): REUSE it
@@ -1188,7 +1220,7 @@ export async function resendOutboxEntry(
   // read that put an older copy back can no longer change what is re-sent.
   const body = (entry.body ??
     (entry.kind === "record"
-      ? loadLocalSessionRecords(uid, { ns: recordsNamespaceOf(entry.id) }).find((r) => r.id === entry.id)
+      ? loadLocalSessionRecordsIn(uid, recordsNamespaceOf(entry.id)).find((r) => r.id === entry.id)
       : readLocalPayloads(uid, recordsNamespaceOf(entry.id))[entry.id])) as SessionRecord | SessionPerQuestionPayload | undefined;
   if (!body) return "no-local-copy";
   // a mirror fallback (the entry's own body was stripped) is used ONLY if it is the same grade: the cloud-wins read can have put an
@@ -1210,7 +1242,7 @@ export async function resendOutboxEntry(
     const redirected = chase(uid, pb.code, pb.worksheetId);
     const rec = redirected
       ? undefined
-      : loadLocalSessionRecords(uid, { ns: recordsNamespaceOf(pb.ref) }).find((r) => r.worksheetId === pb.worksheetId && r.perQuestionRef && r.perQuestionRef !== pb.ref && r.surface === pb.surface);
+      : loadLocalSessionRecordsIn(uid, recordsNamespaceOf(pb.ref)).find((r) => r.worksheetId === pb.worksheetId && r.perQuestionRef && r.perQuestionRef !== pb.ref && r.surface === pb.surface);
     const target = followRedirect(pb, redirected ?? (rec ? { id: rec.id, perQuestionRef: rec.perQuestionRef } : undefined));
     // F2a: never replace a graded paper's payload with a partial/pending one. The record's refusal is remembered for
     // this session; across a reload it is re-derived by reading the record itself.
@@ -1247,7 +1279,7 @@ export async function resendOutboxEntry(
 function localPayloadIsStale(uid: string, ref: string, local: SessionPerQuestionPayload): boolean {
   const at = Number(local.gradedAt);
   if (!Number.isFinite(at)) return false;
-  const rec = loadLocalSessionRecords(uid, { ns: recordsNamespaceOf(ref) }).find((r) => r.perQuestionRef === ref);
+  const rec = loadLocalSessionRecordsIn(uid, recordsNamespaceOf(ref)).find((r) => r.perQuestionRef === ref);
   return !!rec && Number(rec.gradedAt) > at;
 }
 

@@ -39,6 +39,7 @@ import {
 } from "../lib/mistakeDisplay";
 import {
   getSessionRecordsFromCloud,
+  getSessionRecordsFromCloudIn,
   getSessionPerQuestion,
   mintUniqueChapterTestNomenclature,
   nameForCode,
@@ -313,7 +314,7 @@ export default function ChapterTestPage() {
   const pc = usePaperClass();
   /** C12-TS-RUNNER-1: the student's records for THIS page: Class 10 as before; a Class 12 page only its own product's Class 12 records. */
   const readPageRecords = (uid: string | null | undefined) =>
-    pc ? getSessionRecordsFromCloud(uid, { ns: "c12" }).then((rs) => rs.filter((r) => r.id.includes(`-C12${pc.tag}-`))) : getSessionRecordsFromCloud(uid);
+    pc ? getSessionRecordsFromCloudIn(uid, "c12").then((rs) => rs.filter((r) => r.id.includes(`-C12${pc.tag}-`))) : getSessionRecordsFromCloud(uid);
   const grade = pc ? "12" : params.grade || "10";
   const subject = pc ? "Maths" : subjectFromParam(params.subject || sp.get("subject") || "Maths");
   const sessionSubject: SessionSubject = subject === "Science" ? "science" : "maths";

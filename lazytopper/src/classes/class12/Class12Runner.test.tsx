@@ -41,8 +41,12 @@ vi.mock("../../services/sessionRecords", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../../services/sessionRecords")>();
   return {
     ...actual,
-    getSessionRecordsFromCloud: async (_uid: unknown, opts?: unknown) => {
-      recordReads.opts.push(opts ?? null);
+    getSessionRecordsFromCloud: async () => {
+      recordReads.opts.push("c10");
+      return [];
+    },
+    getSessionRecordsFromCloudIn: async (_uid: unknown, ns: unknown) => {
+      recordReads.opts.push(ns);
       return [];
     },
     getSessionPerQuestion: async () => null,
@@ -98,7 +102,7 @@ describe("C12-TS-RUNNER-1 · a Class 12 paper on the Class 10 runner", () => {
     expect(text).toContain("Relations and Functions"); // the 041 unit legend
     // Class 12 record space only; never a Class 10 list read
     expect(recordReads.opts.length).toBeGreaterThan(0);
-    expect(recordReads.opts.every((o) => (o as { ns?: string } | null)?.ns === "c12")).toBe(true);
+    expect(recordReads.opts.every((o) => o === "c12")).toBe(true);
     // a Board Pass and the Class 10 Test Series do NOT unlock it: no download, the Class 12 offer only
     expect(screen.queryByText(/Download this paper/)).toBeNull();
     expect(screen.getByTestId("download-with-plan").textContent).toContain("Test Series");
@@ -124,7 +128,7 @@ describe("C12-TS-RUNNER-1 · a Class 12 paper on the Class 10 runner", () => {
     expect(screen.getByTestId("ct-series-label").textContent).toBe("Test Series · Class 12 Applied (241)");
     expect(container.textContent).toMatch(/15\s*questions/);
     expect(container.textContent).not.toMatch(/Board Pass|Topic Hub|Class 10/);
-    expect(recordReads.opts.every((o) => (o as { ns?: string } | null)?.ns === "c12")).toBe(true);
+    expect(recordReads.opts.every((o) => o === "c12")).toBe(true);
   }, 90000);
 
   it("an unknown paper number goes back to the product's Test Series page", async () => {
