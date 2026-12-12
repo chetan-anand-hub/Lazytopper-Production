@@ -69,7 +69,31 @@ describe("C12-TS-RUNNER-1 · Class 12 Maths Test Series page (the Class 10 /test
       expect(container.querySelector(".lt-ts-offer.lt-ts-offer--hero")).not.toBeNull();
       expect(screen.getByTestId("c12-ts-eyebrow").textContent).toBe(`CBSE Class 12 Maths Test Series · ${label}`);
       expect(screen.getAllByTestId("c12-ts-price")[0].textContent).toBe("₹999 + GST · valid till 31 Mar 2027");
-      expect(page.textContent).toContain("Your written answers marked step by step like a CBSE examiner");
+      // C12-TS-UI-REVAMP-1: a 2-line headline, the examiner promise said once (no repeated line under it)
+      expect(container.querySelectorAll(".lt-ts-hero__h1 .lt-ts-hero__h1-l").length).toBe(2);
+      expect(page.textContent).toContain("Get every step marked like a CBSE examiner.");
+      expect(page.textContent).not.toContain("Your written answers marked step by step like a CBSE examiner");
+      // ONE plan card, with Class 10's trust details: per-test chip, Razorpay + final-payment lines, total in the Buy, parent forward
+      expect(container.querySelectorAll(".lt-ts-offer").length).toBe(1);
+      expect(screen.getAllByTestId("c12-ts-price").length).toBe(1);
+      expect(screen.getByTestId("c12-ts-per-test").textContent).toBe("₹12 per test");
+      expect(screen.getByTestId("c12-ts-trust").textContent).toContain("Secured by Razorpay");
+      expect(screen.getByTestId("c12-ts-buy").textContent).toBe("Get the Test Series · ₹999 + GST (₹1,179 total)");
+      expect(screen.getByTestId("c12-ts-forward").textContent).toBe("Forward link to parents");
+      expect(screen.getByTestId("c12-ts-signin").getAttribute("href")).toBe(`/login?redirect=${encodeURIComponent(`/class-12/maths/${slug}/test-series`)}`);
+      // the paper switch is the picker's FIRST row (where Class 10 shows Maths | Science), the current paper pressed
+      const seg = screen.getByTestId("c12-ts-paper-seg");
+      expect(screen.getByTestId("ts-picker").firstElementChild).toBe(seg);
+      expect(screen.getByTestId(`c12-ts-paper-${slug}`).getAttribute("aria-pressed")).toBe("true");
+      // signed out: "Take 1 test free" with the first chapter test and full-length paper 1 of THIS paper
+      expect(screen.getByTestId("c12-ts-free").textContent).toContain("Take 1 test free");
+      expect(screen.getByTestId("c12-ts-free-ct").getAttribute("href")).toBe(`/class-12/maths/${slug}/test-series/ct/1`);
+      expect(screen.getByTestId("c12-ts-free-fm").getAttribute("href")).toBe(`/class-12/maths/${slug}/test-series/fm/1`);
+      // how-to-choose, Questions, the calendar ending at the board date, the Class 12 footer
+      expect(screen.getByTestId("c12-ts-choose").textContent).toContain("At least 40 of the 80 marks");
+      expect(screen.getByTestId("c12-ts-faq").textContent).toContain("Standard (041) or Applied (241): which one should I buy?");
+      expect(screen.getByTestId("c12-ts-cal-final").textContent).toContain("Board exam on 9 Mar 2027");
+      expect(screen.getByTestId("c12-ts-footer").textContent).not.toMatch(/Class 10/);
       expect(screen.getByTestId("c12-ts-contents").textContent).toContain("30 chapter tests + 50 full-length board papers");
       // the Class 10 picker itself: no subject segment (one subject), chapters and the full-length list
       const picker = screen.getByTestId("ts-picker");
@@ -114,6 +138,29 @@ describe("C12-TS-RUNNER-1 · Class 12 Maths Test Series page (the Class 10 /test
     cleanup();
     renderAt("/class-12/maths/applied/test-series");
     expect((await screen.findAllByTestId("c12-ts-owned")).length).toBeGreaterThan(0);
+  });
+
+  it("C12-TS-UI-REVAMP-1: the picker's paper switch opens the other paper's Test Series", async () => {
+    vi.stubEnv("VITE_TS_C12_ENABLED", "1");
+    renderAt("/class-12/maths/standard/test-series");
+    fireEvent.click(await screen.findByTestId("c12-ts-paper-applied"));
+    expect((await screen.findByTestId("c12-test-series")).getAttribute("data-product")).toBe("applied");
+  });
+
+  it("C12-TS-UI-REVAMP-1: signed in without the series, the free box shows the server's pinned free test; an owner sees no Buy and no free box", async () => {
+    vi.stubEnv("VITE_TS_C12_ENABLED", "1");
+    auth.user = { uid: "u1" };
+    mine.c12 = { std: { owns: false, freeTest: { paperKey: "TS12S-FM-03", checksPerPaper: 2, used: 1 } }, app: { owns: true } };
+    renderAt("/class-12/maths/standard/test-series");
+    expect((await screen.findByTestId("c12-ts-free")).textContent).toContain("Your free test");
+    expect(screen.getByTestId("c12-ts-free-pinned").getAttribute("href")).toBe("/class-12/maths/standard/test-series/fm/3");
+    expect(screen.getByTestId("c12-ts-free").textContent).toContain("1 of 2 checks used");
+    cleanup();
+    renderAt("/class-12/maths/applied/test-series");
+    expect(await screen.findByTestId("c12-ts-owner-box")).toBeTruthy();
+    expect(screen.queryByTestId("c12-ts-buy")).toBeNull();
+    expect(screen.queryByTestId("c12-ts-free")).toBeNull();
+    expect(screen.getByTestId("c12-ts-sticky").hidden).toBe(true);
   });
 
   it("the paper home lists the Test Series card", () => {

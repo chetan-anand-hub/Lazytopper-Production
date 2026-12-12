@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import {
   DIFFICULTY_EXPLAINER,
@@ -70,6 +70,11 @@ export interface TestSeriesPaperPickerProps {
   difficultyKeyOf?: (code: string) => string;
   memoryKey?: string;
   roundLabel?: (r: SeriesMockRound) => string;
+  /**
+   * C12-TS-UI-REVAMP-1 (additive; absent = Class 10 exactly): a first row inside the picker card, where Class 10 shows its subject
+   * segment. The Class 12 page puts its Standard (041) | Applied (241) segment here.
+   */
+  lead?: ReactNode;
 }
 
 export function statusWords(p: SeriesTestProgress | undefined, signedIn: boolean): string {
@@ -198,6 +203,7 @@ export default function TestSeriesPaperPicker({
   difficultyKeyOf,
   memoryKey = TS_PICKER_STORAGE_KEY,
   roundLabel,
+  lead,
 }: TestSeriesPaperPickerProps) {
   const signedIn = Boolean(progress);
   // TS-NAV-2: the remembered choice (read once, on mount). A restored choice counts as the student's own: the "next test" seed never overrides it.
@@ -340,6 +346,7 @@ export default function TestSeriesPaperPicker({
 
   return (
     <div className="lt-ts-pick" data-testid="ts-picker" ref={rootRef}>
+      {lead}
       {subjects.length > 1 && (
       <div className="lt-ts-pick__seg" role="group" aria-label="Subject" data-testid="ts-pick-subject">
         {subjects.map((s) => (
