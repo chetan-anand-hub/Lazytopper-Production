@@ -14,14 +14,14 @@
  *      lets requests and background grading jobs finish, then exits — services/gracefulDrain.cjs);
  *   3. exit 0 once the gateway has exited AND no request is in flight here, or at the deadline
  *      (PARENT_DRAIN_DEADLINE_MS), whichever comes first. Railway's SIGKILL follows
- *      `deploy.drainingSeconds` (120) after the SIGTERM, so the deadline sits inside it.
+ *      `deploy.drainingSeconds` (600) after the SIGTERM, so the deadline sits inside it.
  *
  * Every timer is injected, so the tests drive time without reading a clock.
  */
 import type { IncomingMessage, ServerResponse } from "http";
 
-/** Inside Railway's 120 s draining window; the gateway's own deadline (110 s) comes first. */
-export const PARENT_DRAIN_DEADLINE_MS = 115_000;
+/** Inside Railway's 600 s draining window; the gateway's own deadline (570 s) comes first. */
+export const PARENT_DRAIN_DEADLINE_MS = 585_000;
 
 export interface ShutdownChild {
   kill(signal?: NodeJS.Signals): boolean;

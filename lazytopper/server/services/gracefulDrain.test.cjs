@@ -229,7 +229,7 @@ test('PIN 4 · a job still running at the deadline is ended INTERRUPTED (final r
   assert.deepEqual(commits, [{ deferred: { paper: 'p1' }, graded: 1 }], 'only the final graded row is charged');
   assert.deepEqual(exits, [0]);
   assert.deepEqual(await ended, { ending: 'deadline', interrupted: 1 });
-  assert.ok(DRAIN_DEADLINE_MS <= 120000, 'the drain fits inside Railway drainingSeconds (120)');
+  assert.ok(DRAIN_DEADLINE_MS < 600000, 'the drain fits inside Railway drainingSeconds (600)');
 });
 
 test('PIN 5 · an idle process exits at once on SIGTERM, closes its listener, and a second SIGTERM changes nothing', async () => {
@@ -350,8 +350,34 @@ test('PIN 10 · a ledger write that NEVER settles cannot hold the exit past dead
   await timers.advance(1);
   assert.deepEqual(exits, [0], 'the deadline guard still ends it');
   assert.deepEqual(await ended, { ending: 'deadline', interrupted: -1 });
-  assert.ok(DRAIN_DEADLINE_MS + INTERRUPT_GUARD_MS < 115000, 'child exits before the parent deadline (115 s) and SIGKILL (120 s)');
+  assert.ok(DRAIN_DEADLINE_MS + INTERRUPT_GUARD_MS < 585000, 'child exits before the parent deadline (585 s) and SIGKILL (600 s)');
   held.release(); // tidy the module-wide set for any later test
   await settle(50);
   assert.equal(pendingWrites(), 0);
+});
+
+test('GRADE-INTERRUPT-1 PIN A · a full paper can finish inside a restart: the ORDER gateway < parent < Railway holds, and the window is >= 5 minutes', () => {
+  const railway = JSON.parse(fs.readFileSync(path.resolve(__dirname, '..', '..', '..', 'railway.json'), 'utf8'));
+  const parentSrc = fs.readFileSync(path.resolve(__dirname, '..', '..', '..', 'artifacts', 'api-server', 'src', 'lib', 'gracefulShutdown.ts'), 'utf8');
+  const parent = Number(/PARENT_DRAIN_DEADLINE_MS\s*=\s*([0-9_]+)/.exec(parentSrc)[1].replace(/_/g, ''));
+  const railwayMs = railway.deploy.drainingSeconds * 1000;
+  assert.ok(DRAIN_DEADLINE_MS + INTERRUPT_GUARD_MS < parent, 'the gateway (deadline + interrupt guard) ends before the parent gives up');
+  assert.ok(parent < railwayMs, 'the parent ends before Railway SIGKILLs');
+  assert.ok(DRAIN_DEADLINE_MS >= 5 * 60 * 1000, 'an in-flight 80-mark paper grade gets at least five minutes');
+  assert.equal(railway.deploy.drainingSeconds, 600);
+});
+
+test('GRADE-INTERRUPT-1 PIN A2 · the longer window changes nothing for NEW work: 5 minutes into the drain a new request is still refused with the retryable 503', async () => {
+  const timers = fakeTimers();
+  const { drain, exits } = drainWith(timers, { stats: () => ({ live: 1 }), interruptAll: async () => 0 });
+  let handled = 0;
+  const handler = drain.wrap(() => { handled += 1; });
+  void drain.begin('SIGTERM');
+  await timers.advance(300000);
+  assert.deepEqual(exits, [], 'a live job keeps the process up inside the longer window');
+  const res = fakeRes();
+  handler({ method: 'POST', url: '/api/grade-worksheet' }, res);
+  assert.equal(handled, 0, 'nothing new starts');
+  assert.equal(res.statusCode, 503);
+  assert.equal(JSON.parse(res.body).retryable, true);
 });
