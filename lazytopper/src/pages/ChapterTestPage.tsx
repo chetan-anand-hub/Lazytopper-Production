@@ -27,7 +27,7 @@ import { PageGuide } from "../components/guide/pages/pageGuides";
 import { PreTestSlot } from "../components/guide/pages/preTestSlot";
 import { MathText, loadKatex } from "../components/question/MathText";
 import { QuestionVisualAid } from "../components/question/QuestionVisualAid";
-import type { WorksheetGradeResponse } from "../ai/aiClient";
+import type { AnswerSheetUpload, WorksheetGradeResponse } from "../ai/aiClient";
 import type { PersistedWorksheet } from "../services/worksheetSessionStore";
 import {
   coachingLine as sharedCoachingLine,
@@ -134,6 +134,8 @@ import { usePaperClass } from "../components/testSeries/paperClassContext";
 import { useC12SeriesAccess } from "../components/testSeries/c12SeriesAccess";
 import { c12FreeWritten } from "../lib/testSeriesC12/c12Access";
 import { c12ScorecardContent } from "../lib/testSeriesC12/c12RecordsNs";
+// PHOTO-QUALITY-1 (owner ruling 12 Dec 2026): the "too blurry or small" page check — ON for a Class 12 paper only (Class 10 passes nothing).
+import { C12_PHOTO_QUALITY } from "../lib/testSeriesC12/c12PhotoQuality";
 import { mintUniqueC12SittingCode } from "../services/sessionRecords";
 import {
   SCORECARD_REVIEW_PARAM,
@@ -758,7 +760,7 @@ export default function ChapterTestPage() {
   const jobStore = useMemo(() => sessionJobStore(`chapter-test:${topicKey}`), [topicKey]);
   const [resumedCt, setResumedCt] = useState<ChapterTestJobContext | null>(null);
   const [resumePending, setResumePending] = useState(false);
-  const lastUploadRef = useRef<{ imageBase64: string; imageMimeType: string } | null>(null);
+  const lastUploadRef = useRef<AnswerSheetUpload | null>(null);
   // CT-RELOAD-1 — the paper of an in-progress attempt, restored after a reload (see below).
   const [restoredPaper, setRestoredPaper] = useState<PersistedWorksheet | null>(null);
   const paper = resumedCt?.paper ?? restoredPaper ?? draw?.paper ?? null;
@@ -1280,7 +1282,7 @@ export default function ChapterTestPage() {
   // ── Upload → full ────────────────────────────────────────────────────────────
   const handleGrade = useCallback(
     async (
-      upload: { imageBase64: string; imageMimeType: string },
+      upload: AnswerSheetUpload,
       mode: { resume?: boolean; continueFrom?: GradingJobInterruptedError } = {},
     ) => {
       if (!paper || !nomen || !objective || grading) return;
@@ -2106,6 +2108,7 @@ export default function ChapterTestPage() {
             usesCheckLine={!boardPassHolder && seriesPaperKeyOfWorksheetId(markContext(missing)!.paper.worksheetId) !== null ? (remarkIsOnlyInterrupted(paperMissingSummary(markContext(missing)!.response)) ? INTERRUPTED_FREE_LINE : ADD_PAGES_USES_CHECK_LINE) : null}
             // GRADE-INTERRUPT-1: every listed row takes SEVERAL pages (a missed answer often spans pages) (this surface's own tray cap), sent as one request.
             multiPageMax={paperUploadPages()}
+            {...(pc ? { trayOptions: { quality: C12_PHOTO_QUALITY } } : {})}
             hasInterrupted={paperMissingSummary(markContext(missing)!.response)!.interrupted.length > 0}
             onSubmit={(image) => void submitMissing(image)}
             onClose={() => {
@@ -2668,6 +2671,7 @@ export default function ChapterTestPage() {
                     onGrade={(upload) => void handleGrade(upload)}
                     stageLabel={grading && gradeStage?.kind === "retrying" ? gradingStageLabel(gradeStage) : null}
                     onSkip={() => navigate(backTo)}
+                    {...(pc ? { photoQuality: C12_PHOTO_QUALITY } : {})}
                   />
                   {/* REVEAL-ANSWER-1 (coordinator ruling 10 Dec 2026) — never going to upload some written answers? The scorecard
                       offers "show the answer" per question and for the whole written part (it asks first). */}

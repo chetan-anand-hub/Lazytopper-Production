@@ -34,7 +34,7 @@ import { MathText } from "../components/question/MathText";
 // LOW-END-1: maths on the first screen — KaTeX up front, never a plain-text stand-in.
 import "../components/question/katexEager";
 import { QuestionVisualAid } from "../components/question/QuestionVisualAid";
-import type { WorksheetGradeResponse } from "../ai/aiClient";
+import type { AnswerSheetUpload, WorksheetGradeResponse } from "../ai/aiClient";
 import {
   coachingLine as sharedCoachingLine,
   effectivePaperCounts,
@@ -259,6 +259,8 @@ import { usePaperClass } from "../components/testSeries/paperClassContext";
 import { useC12SeriesAccess } from "../components/testSeries/c12SeriesAccess";
 import { c12FreeWritten } from "../lib/testSeriesC12/c12Access";
 import { c12ScorecardContent } from "../lib/testSeriesC12/c12RecordsNs";
+// PHOTO-QUALITY-1 (owner ruling 12 Dec 2026): the "too blurry or small" page check — ON for a Class 12 paper only (Class 10 passes nothing).
+import { C12_PHOTO_QUALITY } from "../lib/testSeriesC12/c12PhotoQuality";
 import { mintUniqueC12SittingCode } from "../services/sessionRecords";
 import { tsPinDisabledFor } from "../lib/testSeries/tsPinFlag";
 import { FOCUS_PARAM, focusSectionsLabel, focusSetCodeOfWorksheetId, focusSetLabel, focusSetOf, focusSetWorksheetId } from "../lib/testSeries/focusSets";
@@ -1408,10 +1410,10 @@ export default function FullMockPage() {
   // GRADING-JOBS-1 J2 — a background grade: rows as they land; the job lives on the persisted
   // awaiting-upload session, so a reload resumes it; "grade the remaining N" after an interruption.
   const jobUi = useGradingJob();
-  const lastUploadRef = useRef<{ imageBase64: string; imageMimeType: string } | null>(null);
+  const lastUploadRef = useRef<AnswerSheetUpload | null>(null);
   const handleGrade = useCallback(
     async (
-      upload: { imageBase64: string; imageMimeType: string },
+      upload: AnswerSheetUpload,
       mode: { resume?: boolean; continueFrom?: GradingJobInterruptedError } = {},
     ) => {
       const a = activeRef.current;
@@ -2493,6 +2495,7 @@ export default function FullMockPage() {
             usesCheckLine={!boardPassHolder && seriesPaperKeyOfWorksheetId(markContext(missing)!.paper.worksheetId) !== null ? (remarkIsOnlyInterrupted(paperMissingSummary(markContext(missing)!.response)) ? INTERRUPTED_FREE_LINE : ADD_PAGES_USES_CHECK_LINE) : null}
             // GRADE-INTERRUPT-1: every listed row takes SEVERAL pages (a missed answer often spans pages) (this surface's own tray cap), sent as one request.
             multiPageMax={paperUploadPages()}
+            {...(pc ? { trayOptions: { quality: C12_PHOTO_QUALITY } } : {})}
             hasInterrupted={paperMissingSummary(markContext(missing)!.response)!.interrupted.length > 0}
             onSubmit={(image) => void submitMissing(image)}
             onClose={() => {
@@ -3318,6 +3321,7 @@ export default function FullMockPage() {
                     onGrade={(upload) => void handleGrade(upload)}
                     stageLabel={grading && gradeStage?.kind === "retrying" ? gradingStageLabel(gradeStage) : null}
                     onSkip={() => setPhase("setup")}
+                    {...(pc ? { photoQuality: C12_PHOTO_QUALITY } : {})}
                   />
                   {/* REVEAL-ANSWER-1 (coordinator ruling 10 Dec 2026) — never going to upload some written answers? The scorecard
                       offers "show the answer" per question and for the whole written part (it asks first). */}
