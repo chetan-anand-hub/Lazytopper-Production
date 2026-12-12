@@ -1399,18 +1399,18 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Medium",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The solution set of x² − 5x + 6 < 0 is (2, 3). Reason (R) : The roots of x² − 5x + 6 = 0 are 2 and 3.",
+    "questionText": "Assertion (A) : The solution set of x² − 5x + 6 < 0 is (−∞, 2) ∪ (3, ∞). Reason (R) : (x − 2)(x − 3) < 0 exactly when x lies strictly between 2 and 3.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
       "Assertion (A) is true and Reason (R) is false.",
       "Assertion (A) is false and Reason (R) is true."
     ],
-    "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "answer": "Assertion (A) is false and Reason (R) is true.",
     "solutionSteps": [
-      "[1 mark] A is true: (x − 2)(x − 3) < 0 for 2 < x < 3. R is true and gives the end points, but not why the solution lies between the roots. Correct option: (B)."
+      "[1 mark] R is true: the factors have opposite signs only for 2 < x < 3. So the solution set is (2, 3), and A is false (x = 4 gives 2 > 0). Correct option: (D)."
     ],
-    "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+    "finalAnswer": "(D) Assertion (A) is false and Reason (R) is true.",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2593,7 +2593,7 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A chemical reaction runs safely only between 104 °F and 113 °F (both included). (i) Using C = 5(F − 32)/9, find the safe range in °C. (ii) A vessel at 25 °C is heated so that its temperature rises by 1.5 °C every minute. For how many minutes after heating starts is the vessel in the safe range?",
+    "questionText": "A chemical reaction runs safely only between 104 °F and 113 °F (both included). (i) Using C = 5(F − 32)/9, find the safe range in °C. (ii) A vessel at 25 °C is heated so that its temperature rises by 1.5 °C every minute. During which period after heating starts is the vessel in the safe range?",
     "answer": "(i) 40 °C to 45 °C (ii) from 10 minutes to 40/3 minutes (about 13.33 minutes) after heating starts",
     "solutionSteps": [
       "[1 mark] (i) 104 ≤ F ≤ 113 ⇒ 72 ≤ F − 32 ≤ 81.",
