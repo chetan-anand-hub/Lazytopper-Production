@@ -1014,6 +1014,7 @@ function createGradingCore(deps) {
     const triggersOf = new Map();
     for (const i of ids) {
       if (c12Consensus.gradedMarksOf(results[i]) === null) continue; // not graded by run 1: nothing to compare (kept as today)
+      if (c12Consensus.objectiveResult(results[i])) continue; // graded as objective (1 or 0 on the option): never re-graded
       const t = (early.has(i) ? ['page'] : []).concat(c12Consensus.resultTriggers(questions[i], results[i]));
       if (t.length > 0) triggersOf.set(i, t);
     }

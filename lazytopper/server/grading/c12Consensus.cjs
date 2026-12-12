@@ -58,10 +58,23 @@ const MAX_RUN3_CALLS = 2;
 // stretched the paper; single-question calls run in parallel instead.
 const CONSENSUS_MAX_MARKS_PER_CALL = 5;
 
+const { isObjective } = require('../routes/objectiveScoring.cjs');
+
 const consensusDisabled = (env = process.env) => String((env && env.C12_CONSENSUS_DISABLED) || '').trim() === '1';
 
-/** Is this question re-graded (Class 12, total marks ≥ 4)? */
-const isConsensusEligible = (q) => Boolean(q) && q.examClass === 12 && Number(q.marks) >= C12_CONSENSUS_MIN_MARKS;
+/**
+ * OBJECTIVE EXCLUSION (coordinator, 12 Dec 2026, with the owner's MCQ rule): an objective question — MCQ, Assertion-Reason, a
+ * section-A item, fill-in-the-blank (the canonical classifier, objectiveScoring.isObjective), or one the detect step / request flags
+ * `objective: true` — is NEVER re-graded, whatever its marks: it scores 1 or 0 on the option alone, so a second reading of working
+ * has nothing to decide. (A run-1 RESULT the clamp treated as objective is excluded too: see objectiveResult.)
+ */
+const isObjectiveQuestion = (q) => Boolean(q) && (isObjective(q) || q.objective === true || q.objective === 'true');
+
+/** Is this question re-graded when a trigger holds (Class 12, total marks ≥ 4, not objective)? */
+const isConsensusEligible = (q) => Boolean(q) && q.examClass === 12 && Number(q.marks) >= C12_CONSENSUS_MIN_MARKS && !isObjectiveQuestion(q);
+
+/** Run 1's post-processed result was graded as objective (the clamp's own verdict, incl. an uploaded option-pick upgrade). */
+const objectiveResult = (result) => Boolean(result) && result.objective === true;
 
 /** The awarded marks of a post-processed result that was actually GRADED, else null (not graded, unread, mismatch …). */
 function gradedMarksOf(result) {
@@ -168,6 +181,6 @@ function resultTriggers(q, result) {
 
 module.exports = {
   C12_CONSENSUS_MIN_MARKS, C12_CONSENSUS_MAX_GAP, C12_CONSENSUS_WORKLOAD, RUN3_MIN_MS, LATE_MIN_MS, EARLY_MIN_MS, MAX_RUN2_CALLS, MAX_RUN3_CALLS, CONSENSUS_MAX_MARKS_PER_CALL, PAGE_UNKNOWN_MIN_MARKS, LEGIBILITY_WORDS,
-  consensusDisabled, isConsensusEligible, gradedMarksOf, decide,
+  consensusDisabled, isConsensusEligible, isObjectiveQuestion, objectiveResult, gradedMarksOf, decide,
   flaggedPagesOf, sanitisePageQuality, pageTrigger, keyTrigger, legibilityTrigger, resultTriggers,
 };
