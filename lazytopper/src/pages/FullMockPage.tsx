@@ -2865,7 +2865,7 @@ export default function FullMockPage() {
                     {fairUse.limit ? <FairUseLimitPanel limit={fairUse.limit} onDismiss={fairUse.clearLimit} offers={paperOffers} seriesOffer={fairUseSeriesOffer} tsOwner={seriesAccess.ownsSeries} /> : null}
 
                     {/* GUIDE-PAGES-1 — reserved for COMPANION-1's optional pre-test "breathe" moment (renders nothing today). */}
-                    {!pc && <PreTestSlot surface="full_mock" />}
+                    <PreTestSlot surface="full_mock" />
                     <div className="lt-ct__startrow">
                       <button
                         type="button"

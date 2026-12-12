@@ -2301,7 +2301,7 @@ export default function ChapterTestPage() {
                       </div>
                     )}
                     {/* GUIDE-PAGES-1 — reserved for COMPANION-1's optional pre-test "breathe" moment (renders nothing today). */}
-                    {!pc && <PreTestSlot surface="chapter_test" />}
+                    <PreTestSlot surface="chapter_test" />
                     <div className="lt-ct__startrow">
                       {restoredPaper ? (
                         <button type="button" className="lt-ct__btn lt-ct__btn--primary" onClick={() => void resumeTest()} disabled={starting}>
