@@ -30,7 +30,8 @@
 const { escapeHtml } = require('./trialEndingEmail.cjs');
 const { VALIDITY_LABEL } = require('./validityWindow.cjs'); // VALIDITY-FEB27
 const pricing = require('./passPricing.cjs');
-const { PACK_CHAPTERS, isPackProduct, packIdFor, parsePackId, isAlreadyOwned, testSeriesSaleDisabled } = require('./packProducts.cjs');
+const { PACK_CHAPTERS, isPackProduct, packIdFor, parsePackId, isAlreadyOwned, testSeriesSaleDisabled, C12_SERIES, isC12SeriesSku, c12SeriesOnSale } = require('./packProducts.cjs');
+const { C12_TEST_SERIES_UNTIL } = require('./packTerms.cjs'); // C12-TS-SERVER-1
 const { packDisplayName } = require('./packNudge.cjs');
 
 const HOUR_MS = 60 * 60 * 1000;
@@ -72,6 +73,7 @@ function productOf(order) {
   if (pricing.isTopupProduct(passType)) return { reason: 'topup-order' };
   // TS-PACK-1: while the Test Series Pack is switched off (TS_PACK_DISABLED) no email asks anyone to finish paying for it.
   if (passType === 'test_series' && testSeriesSaleDisabled()) return { reason: 'not-on-sale' };
+  if (isC12SeriesSku(passType) && !c12SeriesOnSale(passType)) return { reason: 'not-on-sale' }; // C12-TS-SERVER-1: off until TS_C12_ENABLED=1
   if (isPackProduct(passType)) {
     const packId = packIdFor(passType, order.packTarget);
     const parsed = packId ? parsePackId(packId) : null;
@@ -230,7 +232,7 @@ const utm = (content) => `utm_source=email&utm_medium=email&utm_campaign=abandon
 function finishPayingUrl(appUrl, product) {
   if (product.kind === BOARD_PASS) return `${appUrl}/pricing?buy=board_pass&${utm('finish')}`;
   const q = new URLSearchParams({ buy: product.sku });
-  if (product.sku !== 'pack_bundle' && product.sku !== 'test_series') q.set('t', product.target);
+  if (product.sku !== 'pack_bundle' && product.sku !== 'test_series' && !isC12SeriesSku(product.sku)) q.set('t', product.target);
   return `${appUrl}/packs?${q.toString()}&${utm('finish')}`;
 }
 
@@ -265,6 +267,9 @@ function benefitLine(product) {
       return 'Competency questions of every type, chapter-wise.';
     case 'pack_mock':
       return '8 board-pattern mock papers with step-marking keys.';
+    case 'test_series_c12_std':
+    case 'test_series_c12_app':
+      return `Class 12 Maths full-length and chapter tests, with your written answers checked step by step, valid till ${C12_TEST_SERIES_UNTIL}.`;
     case 'test_series':
       return `Numbered chapter tests and full mocks, with your written answers checked step by step, valid till ${VALIDITY_LABEL}.`;
     default:
@@ -384,6 +389,7 @@ const UPI_LINE = 'If your card was declined, UPI usually works.';
 
 /** The product's name in the email. PURE. */
 function productName(product) {
+  if (product.kind !== BOARD_PASS && isC12SeriesSku(product.sku)) return C12_SERIES[product.sku].label; // C12-TS-SERVER-1
   return product.kind === BOARD_PASS ? 'Board Pass' : packDisplayName(product.packId);
 }
 

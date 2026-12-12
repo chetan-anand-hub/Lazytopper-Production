@@ -29,7 +29,8 @@
 const crypto = require('node:crypto');
 const { VALIDITY_LABEL } = require('./validityWindow.cjs'); // VALIDITY-FEB27
 const { GST_EXCLUSIVE_FROM_MS, GST_RATE_PERCENT, IST_OFFSET_MS } = require('./passPricing.cjs');
-const { isPackProduct } = require('./packProducts.cjs');
+const { isPackProduct, C12_SERIES, isC12SeriesSku } = require('./packProducts.cjs');
+const { C12_TEST_SERIES_UNTIL } = require('./packTerms.cjs'); // C12-TS-SERVER-1
 // TS-UPGRADE-CREDIT-1: a Board Pass bought as an upgrade from the Test Series Pack (the Test Series base credited).
 const { isConsistentTsUpgradeOrder } = require('./tsUpgradeCredit.cjs');
 
@@ -274,6 +275,8 @@ function productLineFor(order) {
     case 'test_series':
       return { description: `LazyTopper Test Series Pack (Maths + Science, valid till ${VALIDITY_LABEL})`, sacKind: 'boardPass' };
     default:
+      // C12-TS-SERVER-1: an ONLINE service too (Board Pass SAC), labelled by its own product.
+      if (isC12SeriesSku(order.passType)) return { description: `LazyTopper ${C12_SERIES[order.passType].label} (valid till ${C12_TEST_SERIES_UNTIL})`, sacKind: 'boardPass' };
       return null;
   }
 }
