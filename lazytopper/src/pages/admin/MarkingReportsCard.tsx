@@ -20,6 +20,7 @@ export interface MarkingReportItem {
   student: string | null;
   worksheetId: string;
   paperCode: string | null;
+  paperTitle?: string | null;
   paperKey: string | null;
   product: "test_series" | "board_pass" | null;
   kind: "full-mock" | "chapter-test";
@@ -87,7 +88,8 @@ function ReportRow({ it, getToken, onDone }: { it: MarkingReportItem; getToken: 
   return (
     <li data-testid={`mr-item-${it.id}`}>
       <p>
-        <strong>{reportPaperLabel(it)}</strong> · Q{it.questions.join(", Q")}
+        <strong>{reportPaperLabel(it)}</strong>
+        {it.paperTitle ? <> · {it.paperTitle}</> : null} · Q{it.questions.join(", Q")}
       </p>
       <p className="sa-muted">
         {it.student || it.uid} · {formatIstDateTime(it.createdAtMs)} · <code>{it.worksheetId}</code>
@@ -149,7 +151,7 @@ export default function MarkingReportsCard({ getToken }: { getToken: () => Promi
     setState((s) => (s.status === "ok" ? { ...s, items: s.items.map((x) => (x.id === next.id ? next : x)), open: Math.max(0, s.open - 1) } : s));
 
   return (
-    <section className="gh-card" aria-labelledby="mr-title" data-testid="marking-reports">
+    <section id="marking-reports" className="gh-card" aria-labelledby="mr-title" data-testid="marking-reports">
       <h2 id="mr-title" className="gh-title">
         Marking reports
       </h2>

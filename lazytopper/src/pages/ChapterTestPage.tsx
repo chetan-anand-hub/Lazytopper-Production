@@ -2644,6 +2644,7 @@ export default function ChapterTestPage() {
                     <PaperCheckExtras
                       worksheetId={paper.worksheetId}
                       paperCode={nomen.code}
+                      paperTitle={nomen.name}
                       premium={boardPassHolder}
                       refreshKey={`${resultsPhase}:${grading}`}
                       rows={(fullResponse.results ?? []).map((r) => ({ qNumber: r.qNumber, marksAwarded: r.marksAwarded ?? null, totalMarks: r.totalMarks, note: r.teacherNote ?? null }))}

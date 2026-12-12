@@ -25,6 +25,47 @@
  */
 const { scrubChallenge } = require('./keyTrust.cjs');
 const { EXTRA_FIELD } = require('./checksPolicy.cjs');
+const stagingMode = require('./stagingMode.cjs');
+
+/* ── Owner notification (owner request 12 Dec 2026, 22:45 IST: "I must get the notification") ─────────────────────────
+ * One Telegram message per NEW report, through the existing alert bot (aiBillingAlert.createTelegramSender:
+ * TELEGRAM_ALERT_BOT_TOKEN + TELEGRAM_ALERT_CHAT_ID, already set in production). FIRE AND FORGET: sent after the report is
+ * stored, never awaited by the request, 4 s timeout, every failure caught and logged (code only - never the token or URL).
+ * PLAIN TEXT (no parse_mode): Telegram applies no markup to plain text, so nothing needs escaping; control characters are
+ * stripped and the reason is cut to 200 characters. Not sent when MARKING_REPORTS_DISABLED=1, never on staging (LT_STAGING). */
+const NOTIFY_TIMEOUT_MS = 4000;
+const NOTIFY_REASON_MAX = 200;
+const ADMIN_REPORTS_URL = 'https://www.lazytopper.com/admin/students#marking-reports';
+
+/** "rahul@gmail.com" -> "r***@gmail.com"; anything else -> null. PURE. */
+function maskEmail(email) {
+  const m = /^([^@\s]+)@([^@\s]+)$/.exec(typeof email === 'string' ? email.trim() : '');
+  return m ? `${m[1].charAt(0)}***@${m[2]}` : null;
+}
+/** The first word of a display name, or null. PURE. */
+function firstNameOf(displayName) {
+  const w = typeof displayName === 'string' ? displayName.trim().split(/\s+/)[0] : '';
+  return w ? w.slice(0, 40) : null;
+}
+const plain = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001F\u007F\u2028\u2029]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+
+/** PURE. The owner's Telegram message for one report (plain text). */
+function buildReportMessage({ student = {}, report = {} } = {}) {
+  const who = [firstNameOf(student.displayName), maskEmail(student.email)].filter(Boolean).join(' · ') || 'a student';
+  const product = report.product === 'board_pass' ? 'Board Pass' : report.product === 'test_series' ? 'Test Series' : null;
+  const kind = report.kind === 'full-mock' ? 'Full Mock' : 'Chapter Test';
+  const title = plain(report.paperTitle, 80);
+  const code = plain(report.paperCode || report.worksheetId, 60);
+  const paper = `${title ? `${title} · ` : ''}${code} (${[product, kind].filter(Boolean).join(' ')})`;
+  const rows = Array.isArray(report.rows) ? report.rows : [];
+  const qs = (Array.isArray(report.questions) ? report.questions : []).map((q) => {
+    const r = rows.find((x) => x && x.q === q);
+    return r && r.awarded !== null && r.awarded !== undefined && r.total !== null && r.total !== undefined ? `Q${q} (${r.awarded}/${r.total})` : `Q${q}`;
+  });
+  let reason = plain(report.reason, 10000);
+  if (reason.length > NOTIFY_REASON_MAX) reason = `${reason.slice(0, NOTIFY_REASON_MAX - 1)}…`;
+  return ['🚩 Marking report', `Student: ${who}`, `Paper: ${paper}`, `Questions: ${qs.join(', ')}`, `Reason: ${reason}`, ADMIN_REPORTS_URL].join('\n');
+}
 
 // Held in objects (the studentDataMap drift guard reads `.collection(UPPER_CONST)` as a TOP-LEVEL collection name).
 const COLLECTIONS = Object.freeze({ markingReports: 'markingReports', packEntitlements: 'packEntitlements', subscriptions: 'subscriptions' });
@@ -69,6 +110,8 @@ function validateReport(body) {
   const reason = scrubChallenge(b.reason);
   if (reason.length < REASON_MIN) return { ok: false, error: 'Write a short reason (a few words is enough).' };
   const paperCode = typeof b.paperCode === 'string' && PAPER_CODE.test(b.paperCode.trim()) ? b.paperCode.trim() : null;
+  // The paper's title as the student's page shows it ("Maths Full-Length Test 1"); display only (the owner's message + the card).
+  const paperTitle = typeof b.paperTitle === 'string' ? oneLine(b.paperTitle, 80) || null : null;
   const rows = (Array.isArray(b.rows) ? b.rows : [])
     .filter((r) => r && typeof r === 'object' && Number.isInteger(r.q) && questions.includes(r.q))
     .slice(0, MAX_QUESTIONS)
@@ -78,7 +121,7 @@ function validateReport(body) {
       total: Number.isFinite(Number(r.total)) ? Math.max(0, Math.min(99, Number(r.total))) : null,
       note: scrubChallenge(oneLine(r.note, NOTE_MAX)).slice(0, NOTE_MAX),
     }));
-  return { ok: true, value: { worksheetId, kind, questions, reason, paperCode, rows } };
+  return { ok: true, value: { worksheetId, kind, questions, reason, paperCode, paperTitle, rows } };
 }
 
 /** The student-facing view of one report. PURE. */
@@ -102,6 +145,11 @@ function mineView(id, v) {
  */
 function createMarkingReports(deps = {}) {
   const { sendJson, sendJsonWithHeaders, readJson, adminFirestore, verifiedCaller, requireAdmin, paperCheckState, isPremium, firebaseAdmin = null, telemetry = null, env = process.env } = deps;
+  /** The Telegram sender (test seam); default: the existing alert bot, 4 s timeout. Resolves { ok, code }; never rejects. */
+  const sendTelegram = typeof deps.sendTelegram === 'function'
+    ? deps.sendTelegram
+    : require('./aiBillingAlert.cjs').createTelegramSender({ env, timeoutMs: NOTIFY_TIMEOUT_MS });
+  const logger = deps.logger || console;
   const now = typeof deps.now === 'function' ? deps.now : () => Date.now();
   const send = (res, status, body) =>
     typeof sendJsonWithHeaders === 'function' ? sendJsonWithHeaders(res, status, body, NO_STORE) : sendJson(res, status, body);
@@ -170,6 +218,7 @@ function createMarkingReports(deps = {}) {
           worksheetId: r.worksheetId,
           kind: r.kind,
           paperCode: r.paperCode,
+          paperTitle: r.paperTitle,
           paperKey: state ? state.key : null,
           product: state ? state.product : premium ? 'board_pass' : null,
           questions: r.questions,
@@ -190,7 +239,48 @@ function createMarkingReports(deps = {}) {
       return send(res, 429, { ok: false, code: 'too_many_open', error: `You have ${OPEN_CAP} reports waiting for an answer. We'll reply to those first.` });
     }
     emit('marking_reports.created');
+    notifyOwner(uid, { ...r, product: state ? state.product : premium ? 'board_pass' : null }); // fire and forget: never awaited
     return send(res, 200, { ok: true, id });
+  }
+
+  let lastNotify = null;
+  /**
+   * Fire-and-forget owner notification. Returns the promise (for tests); the request never awaits it, and it never rejects.
+   * Suppressed under MARKING_REPORTS_DISABLED and on staging (LT_STAGING).
+   */
+  function notifyOwner(uid, report) {
+    if (disabled(env)) return Promise.resolve({ ok: false, code: 'disabled' });
+    if (stagingMode.suppressOutbound('marking report telegram', { env })) return Promise.resolve({ ok: false, code: 'staging_suppressed' });
+    const fail = (code) => {
+      emit('marking_reports.notify_failed');
+      try {
+        logger.error(`[marking-reports] owner notification not sent: ${code}`);
+      } catch {
+        /* logging never fails a request */
+      }
+      return { ok: false, code };
+    };
+    const run = (async () => {
+      let student = {};
+      try {
+        if (firebaseAdmin && typeof firebaseAdmin.auth === 'function') {
+          let timer;
+          const u = await Promise.race([
+            firebaseAdmin.auth().getUser(uid),
+            new Promise((_, rej) => { timer = setTimeout(() => rej(new Error('timeout')), NOTIFY_TIMEOUT_MS); }),
+          ]).finally(() => clearTimeout(timer));
+          student = { displayName: u && u.displayName, email: u && u.email };
+        }
+      } catch {
+        student = {};
+      }
+      const out = await sendTelegram(buildReportMessage({ student, report }));
+      if (!out || !out.ok) return fail((out && out.code) || 'unknown');
+      emit('marking_reports.notified');
+      return out;
+    })().catch((e) => fail((e && e.name) || 'error'));
+    lastNotify = run;
+    return run;
   }
 
   /** GET /api/marking-reports/mine */
@@ -255,6 +345,7 @@ function createMarkingReports(deps = {}) {
           product: v.product === 'board_pass' || v.product === 'test_series' ? v.product : null,
           paperKey: typeof v.paperKey === 'string' ? v.paperKey : null,
           reason: typeof v.reason === 'string' ? v.reason : '',
+          paperTitle: typeof v.paperTitle === 'string' ? v.paperTitle : null,
           rows: Array.isArray(v.rows) ? v.rows : [],
         };
       });
@@ -348,7 +439,7 @@ function createMarkingReports(deps = {}) {
     return undefined;
   }
 
-  return { create, mine, adminList, adminResolve, handle };
+  return { create, mine, adminList, adminResolve, handle, notifyOwner, lastNotification: () => lastNotify };
 }
 
 function isMarkingReportsPath(method, reqPath) {
@@ -358,6 +449,10 @@ function isMarkingReportsPath(method, reqPath) {
 
 module.exports = {
   createMarkingReports,
+  buildReportMessage,
+  maskEmail,
+  ADMIN_REPORTS_URL,
+  NOTIFY_TIMEOUT_MS,
   isMarkingReportsPath,
   validateReport,
   PATHS,

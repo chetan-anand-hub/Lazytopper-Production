@@ -13,6 +13,7 @@ export const REPORT_SENT_LINE = "Sent. We'll reply on this scorecard.";
 export default function ReportIssueSheet({
   worksheetId,
   paperCode = null,
+  paperTitle = null,
   rows,
   onClose,
   onSent,
@@ -20,6 +21,7 @@ export default function ReportIssueSheet({
 }: {
   worksheetId: string;
   paperCode?: string | null;
+  paperTitle?: string | null;
   rows: ReadonlyArray<MarkingReportRow>;
   onClose: () => void;
   onSent: () => void;
@@ -47,7 +49,7 @@ export default function ReportIssueSheet({
     if (!ready) return;
     setBusy(true);
     setError(null);
-    const r = await send({ worksheetId, paperCode, questions: picked, reason: reason.trim(), rows: rows.filter((x) => picked.includes(x.q)) });
+    const r = await send({ worksheetId, paperCode, ...(paperTitle ? { paperTitle } : {}), questions: picked, reason: reason.trim(), rows: rows.filter((x) => picked.includes(x.q)) });
     setBusy(false);
     if (r.ok) onSent();
     else setError(r.message);

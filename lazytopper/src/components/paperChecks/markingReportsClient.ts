@@ -33,6 +33,8 @@ export type SendReportResult = { ok: true } | { ok: false; message: string };
 export async function sendMarkingReport(input: {
   worksheetId: string;
   paperCode?: string | null;
+  /** The paper's title as the page shows it (display only: the owner's notification and the admin card). */
+  paperTitle?: string | null;
   questions: number[];
   reason: string;
   rows?: MarkingReportRow[];
@@ -44,6 +46,7 @@ export async function sendMarkingReport(input: {
       body: JSON.stringify({
         worksheetId: input.worksheetId,
         ...(input.paperCode ? { paperCode: input.paperCode } : {}),
+        ...(input.paperTitle ? { paperTitle: input.paperTitle.slice(0, 80) } : {}),
         questions: input.questions,
         reason: input.reason.slice(0, REPORT_REASON_MAX),
         rows: (input.rows ?? []).slice(0, REPORT_QUESTIONS_MAX),

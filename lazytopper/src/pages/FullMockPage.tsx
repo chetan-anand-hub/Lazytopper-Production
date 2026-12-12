@@ -3304,6 +3304,7 @@ export default function FullMockPage() {
                     <PaperCheckExtras
                       worksheetId={activeMock.paper.worksheetId}
                       paperCode={activeMock.code}
+                      paperTitle={activeMock.name}
                       premium={boardPassHolder}
                       refreshKey={`${resultsPhase}:${grading}`}
                       rows={(fullResponse.results ?? []).map((r) => ({ qNumber: r.qNumber, marksAwarded: r.marksAwarded ?? null, totalMarks: r.totalMarks, note: r.teacherNote ?? null }))}

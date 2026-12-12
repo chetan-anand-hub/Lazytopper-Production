@@ -20,6 +20,8 @@ describe("MarkingReportsCard", () => {
     vi.stubGlobal("fetch", fetchMock);
     render(<MarkingReportsCard getToken={async () => "tok"} />);
     expect(fetchMock).not.toHaveBeenCalled();
+    // The owner's Telegram link lands on /admin/students#marking-reports.
+    expect(screen.getByTestId("marking-reports").id).toBe("marking-reports");
     fireEvent.click(screen.getByTestId("mr-load"));
     await waitFor(() => expect(screen.getByTestId("mr-list")).toBeTruthy());
     expect(screen.getByTestId("mr-open-count").textContent).toBe("1 open");

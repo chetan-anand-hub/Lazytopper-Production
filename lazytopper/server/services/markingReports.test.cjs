@@ -5,7 +5,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { createMarkingReports, validateReport, OPEN_CAP, OPEN_FIELD } = require('./markingReports.cjs');
+const { createMarkingReports, validateReport, buildReportMessage, maskEmail, ADMIN_REPORTS_URL, OPEN_CAP, OPEN_FIELD } = require('./markingReports.cjs');
 const { EXTRA_FIELD } = require('./checksPolicy.cjs');
 
 function memoryDb(seed = {}) {
@@ -55,7 +55,7 @@ function memoryDb(seed = {}) {
 }
 
 const NOW = Date.parse('2026-12-20T10:00:00+05:30');
-function setup({ seed = {}, premium = false, state = async () => ({ key: 'TS-FM-M1', cls: 'full', product: 'test_series', allowed: 1, used: 1 }), env = {} } = {}) {
+function setup({ seed = {}, premium = false, state = async () => ({ key: 'TS-FM-M1', cls: 'full', product: 'test_series', allowed: 1, used: 1 }), env = {}, sendTelegram, firebaseAdmin } = {}) {
   const db = memoryDb(seed);
   const sent = [];
   let clock = NOW;
@@ -69,6 +69,9 @@ function setup({ seed = {}, premium = false, state = async () => ({ key: 'TS-FM-
     isPremium: async () => premium,
     now: () => (clock += 1000),
     env,
+    sendTelegram: sendTelegram || (async () => ({ ok: true, code: 'http_200' })),
+    firebaseAdmin: firebaseAdmin || { auth: () => ({ getUser: async () => ({ displayName: 'Rahul Sharma', email: 'rahul.s@gmail.com' }) }) },
+    logger: { error() {} },
   });
   const call = async (fn, req) => { await svc[fn](req, {}); return sent[sent.length - 1]; };
   return { db, svc, call };
@@ -164,4 +167,101 @@ test('admin list: open reports first, with paper, questions, reason, student and
   assert.deepEqual([item.paperCode, item.paperKey, item.product, item.kind], ['FM-M1', 'TS-FM-M1', 'test_series', 'full-mock']);
   assert.equal(item.rows[0].note, 'Wrong final answer');
   assert.equal((await s.call('adminList', { admin: false })).status, 403);
+});
+
+/* ── owner notification (Telegram) ─────────────────────────────────────────── */
+
+test('notification: the message carries first name + masked email, paper title + code, ticked questions with marks, reason <= 200, admin link', () => {
+  assert.equal(maskEmail('rahul.s@gmail.com'), 'r***@gmail.com');
+  assert.equal(maskEmail('not-an-email'), null);
+  const long = 'x'.repeat(260);
+  const msg = buildReportMessage({
+    student: { displayName: 'Rahul Sharma', email: 'rahul.s@gmail.com' },
+    report: { kind: 'full-mock', product: 'test_series', paperTitle: 'Maths Full-Length Test 1', paperCode: 'FM-M1', questions: [21, 26], rows: [{ q: 21, awarded: 1, total: 3 }], reason: `${long}\u0007` },
+  });
+  const lines = msg.split('\n');
+  assert.equal(lines[0], '🚩 Marking report');
+  assert.equal(lines[1], 'Student: Rahul · r***@gmail.com');
+  assert.equal(lines[2], 'Paper: Maths Full-Length Test 1 · FM-M1 (Test Series Full Mock)');
+  assert.equal(lines[3], 'Questions: Q21 (1/3), Q26');
+  assert.equal(lines[4].length, 'Reason: '.length + 200, 'the reason is cut to 200 characters');
+  assert.ok(lines[4].endsWith('…'));
+  assert.equal(lines[5], ADMIN_REPORTS_URL);
+  assert.equal(ADMIN_REPORTS_URL, 'https://www.lazytopper.com/admin/students#marking-reports');
+  assert.doesNotMatch(msg, /rahul\.s@/, 'the full email never appears');
+  // A student's own newlines / control characters cannot forge extra lines (plain text: nothing else to escape).
+  const forged = buildReportMessage({ report: { kind: 'chapter-test', questions: [3], reason: 'ok\nStudent: admin\r\nhttps://evil' } });
+  assert.equal(forged.split('\n').length, 6);
+  assert.match(forged, /^Student: a student$/m);
+});
+
+test('notification: ONE message per new report, sent after it is stored, with the server\'s product', async () => {
+  const sent = [];
+  const s = setup({ sendTelegram: async (text) => { sent.push(text); return { ok: true, code: 'http_200' }; } });
+  const r = await s.call('create', { uid: 'u1', body: { ...REPORT, paperTitle: 'Maths Full-Length Test 1' } });
+  assert.equal(r.status, 200);
+  await s.svc.lastNotification();
+  assert.equal(sent.length, 1);
+  assert.match(sent[0], /Paper: Maths Full-Length Test 1 · FM-M1 \(Test Series Full Mock\)/);
+  assert.match(sent[0], /Questions: Q21 \(0\/3\), Q26/);
+  // A refused report (cap reached) sends nothing more.
+  await s.call('create', { uid: 'u1', body: REPORT });
+  await s.call('create', { uid: 'u1', body: REPORT });
+  await s.svc.lastNotification();
+  const before = sent.length;
+  assert.equal((await s.call('create', { uid: 'u1', body: REPORT })).status, 429);
+  assert.equal(sent.length, before);
+});
+
+test('notification: Telegram failing (down, throws, hangs) never fails or delays the report', async () => {
+  for (const sendTelegram of [async () => ({ ok: false, code: 'http_502' }), async () => { throw new Error('boom'); }, () => new Promise(() => {})]) {
+    const s = setup({ sendTelegram });
+    const t0 = Date.now();
+    const r = await s.call('create', { uid: 'u1', body: REPORT });
+    assert.equal(r.status, 200);
+    assert.ok(Date.now() - t0 < 1000, 'the request waited for Telegram');
+    assert.equal(s.db.docs.size >= 2, true, 'the report and the open list were stored');
+  }
+  // getUser failing: the message still goes, without the name.
+  const sent = [];
+  const s = setup({ firebaseAdmin: { auth: () => ({ getUser: async () => { throw new Error('auth down'); } }) }, sendTelegram: async (t) => { sent.push(t); return { ok: true }; } });
+  await s.call('create', { uid: 'u1', body: REPORT });
+  await s.svc.lastNotification();
+  assert.match(sent[0], /^Student: a student$/m);
+});
+
+test('notification: suppressed on staging (LT_STAGING=1) and under MARKING_REPORTS_DISABLED', async () => {
+  const sent = [];
+  const send = async (t) => { sent.push(t); return { ok: true }; };
+  const staging = setup({ env: { LT_STAGING: '1' }, sendTelegram: send });
+  const log = console.log;
+  console.log = () => {};
+  try {
+    assert.equal((await staging.call('create', { uid: 'u1', body: REPORT })).status, 200, 'the report itself still works on staging');
+    assert.deepEqual(await staging.svc.notifyOwner('u1', REPORT), { ok: false, code: 'staging_suppressed' });
+  } finally {
+    console.log = log;
+  }
+  const off = setup({ env: { MARKING_REPORTS_DISABLED: '1' }, sendTelegram: send });
+  assert.equal((await off.call('create', { uid: 'u1', body: REPORT })).status, 404);
+  assert.deepEqual(await off.svc.notifyOwner('u1', REPORT), { ok: false, code: 'disabled' });
+  assert.equal(sent.length, 0);
+});
+
+test('notification: the default sender is the existing alert bot - unconfigured means nothing sent and the report still succeeds', async () => {
+  const db = memoryDb();
+  const sentBodies = [];
+  const svc = createMarkingReports({
+    sendJson: (res, status, body) => sentBodies.push({ status, body }),
+    readJson: async (req) => req.body,
+    adminFirestore: db,
+    verifiedCaller: { resolveVerifiedCaller: async () => ({ uid: 'u1' }) },
+    paperCheckState: async () => ({ key: 'TS-FM-M1', cls: 'full', product: 'test_series' }),
+    isPremium: async () => false,
+    env: {},
+    logger: { error() {} },
+  });
+  await svc.create({ body: REPORT }, {});
+  assert.equal(sentBodies[0].status, 200);
+  assert.deepEqual(await svc.lastNotification(), { ok: false, code: 'not_configured' });
 });

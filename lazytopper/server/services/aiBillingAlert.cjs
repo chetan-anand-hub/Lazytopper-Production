@@ -276,7 +276,9 @@ function buildTelegramSendRequest({ token, chatId, text }) {
  * The Telegram sender: one POST to sendMessage, 10 s timeout. Resolves { ok, code }; never rejects; the code never
  * carries the URL or token. `ok` needs HTTP 2xx and, when the body is JSON, Telegram's own `ok: true`.
  */
-function createTelegramSender({ env = process.env, fetchImpl } = {}) {
+function createTelegramSender({ env = process.env, fetchImpl, timeoutMs = TELEGRAM_TIMEOUT_MS } = {}) {
+  // CHECKS-POLICY-1: `timeoutMs` (optional, additive) lets a fire-and-forget caller use a shorter timeout; default unchanged (10 s).
+  const waitMs = Number.isFinite(timeoutMs) && timeoutMs > 0 ? timeoutMs : TELEGRAM_TIMEOUT_MS;
   return async function sendTelegram(text) {
     if (require('./stagingMode.cjs').suppressOutbound('telegram alert', { env })) return { ok: false, code: 'staging_suppressed' }; // STAGING-SWITCH-1
     try {
@@ -289,7 +291,7 @@ function createTelegramSender({ env = process.env, fetchImpl } = {}) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: req.body,
-        signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(TELEGRAM_TIMEOUT_MS) : undefined,
+        signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(waitMs) : undefined,
       });
       if (!res || !res.ok) return { ok: false, code: res ? `http_${res.status}` : 'no_response' };
       let apiOk = true;

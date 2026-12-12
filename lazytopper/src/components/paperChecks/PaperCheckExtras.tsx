@@ -65,6 +65,7 @@ type Pay = "idle" | "paying" | "paid" | "pending" | "failed";
 export default function PaperCheckExtras({
   worksheetId,
   paperCode = null,
+  paperTitle = null,
   rows,
   premium,
   refreshKey,
@@ -73,6 +74,7 @@ export default function PaperCheckExtras({
 }: {
   worksheetId: string;
   paperCode?: string | null;
+  paperTitle?: string | null;
   rows: ReadonlyArray<PaperCheckRow>;
   /** A PAID Board Pass holder (isPaidPremium). */
   premium: boolean;
@@ -158,6 +160,7 @@ export default function PaperCheckExtras({
         <ReportIssueSheet
           worksheetId={worksheetId}
           paperCode={paperCode}
+          paperTitle={paperTitle}
           rows={reportRows}
           onClose={() => setSheetOpen(false)}
           onSent={() => {

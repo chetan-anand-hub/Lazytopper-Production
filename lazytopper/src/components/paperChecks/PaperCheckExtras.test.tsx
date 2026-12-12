@@ -75,6 +75,15 @@ describe("ReportIssueSheet", () => {
     expect(send).toHaveBeenCalledWith({ worksheetId: "fm-mz9k2a-x1y2z3", paperCode: "FM-M1", questions: [21], reason: "My answer matches the key", rows: [{ q: 21, awarded: 1, total: 3, note: "x" }] });
   });
 
+  it("sends the paper's title for the owner's notification when it is known", async () => {
+    const send = vi.fn(async () => ({ ok: true as const }));
+    render(<ReportIssueSheet worksheetId="fm-x-1" paperCode="FM-M1" paperTitle="Maths Full-Length Test 1" rows={[{ q: 21, awarded: 1, total: 3, note: "" }]} onClose={() => undefined} onSent={() => undefined} send={send} />);
+    fireEvent.click(screen.getByTestId("report-q-21"));
+    fireEvent.change(screen.getByTestId("report-reason"), { target: { value: "matches the key" } });
+    fireEvent.click(screen.getByTestId("report-send"));
+    await waitFor(() => expect(send).toHaveBeenCalledWith(expect.objectContaining({ paperTitle: "Maths Full-Length Test 1" })));
+  });
+
   it("shows the server's refusal in words (e.g. too many open reports)", async () => {
     const send = vi.fn(async () => ({ ok: false as const, message: "You have 3 reports waiting for an answer. We'll reply to those first." }));
     render(<ReportIssueSheet worksheetId="ct-mz9k2a-a1" rows={[{ q: 6, awarded: 0, total: 2, note: "" }]} onClose={() => undefined} onSent={() => undefined} send={send} />);
