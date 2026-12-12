@@ -1350,6 +1350,22 @@ test('C12-TS-RUNNER-1 · /mine?c12=1 says which Class 12 product is owned (its o
   assert.ok(calls.some((c) => c[0] === 'free' && c[2] === 'c12-std'));
 });
 
+test('C12-CHECKS-1 · /mine?c12=1 carries the checks-policy fields (1 per full paper, 2 per chapter, extra, the Rs 29 price) for the owner and the free test', async (t) => {
+  const db = memoryFirestore();
+  seedPack(db, 'c1', 'test_series_c12_app', 'all');
+  const pol = { policy: 'v2', checksPerFullPaper: 1, checksPerChapterPaper: 2, recheckBaseInr: 29 };
+  const testSeriesChecks = {
+    status: async () => ({ active: true, validUntilMs: 1, checksPerPaper: 2, used: { 'TS12A-FM-01': 1 }, extra: { 'TS12A-FM-01': 1 }, ...pol }),
+    freeTestStatus: async (uid, family) => (family === 'c12-std' ? { paperKey: 'TS12S-FM-02', checksPerPaper: 1, used: 1, ...pol } : null),
+  };
+  const srv = await start({ db, testSeriesChecks, licensees: { c1: { name: 'Riya', email: 'riya@example.com' } } });
+  t.after(srv.close);
+  const mine = await call(srv.port, 'GET', `${PACKS_MINE_PATH}?c12=1`, { headers: asUid('c1') });
+  assert.equal(mine.status, 200, mine.text);
+  assert.deepEqual(mine.json.c12.app.status, { active: true, validUntilMs: 1, checksPerPaper: 2, used: { 'TS12A-FM-01': 1 }, extra: { 'TS12A-FM-01': 1 }, ...pol });
+  assert.deepEqual(mine.json.c12.std.freeTest, { paperKey: 'TS12S-FM-02', checksPerPaper: 1, used: 1, ...pol });
+});
+
 test('C12-TS-RUNNER-1 · /mine?c12=1: an EXPIRED Class 12 pack is not "owned" (never reads "can check"); a wrong packId never counts', async (t) => {
   const { C12_TEST_SERIES_ENDS_MS } = require('../services/packTerms.cjs');
   const db = memoryFirestore();

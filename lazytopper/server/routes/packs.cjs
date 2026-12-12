@@ -260,6 +260,8 @@ function createPackRoutes(deps = {}) {
     let c12;
     if (/[?&]c12=1(&|$)/.test(String((req && req.url) || ''))) {
       c12 = {};
+      // C12-CHECKS-1: the checks-policy fields (present only while the policy is live / once an extra check is granted) ride along.
+      const c12PolicyFields = (x) => Object.fromEntries(['policy', 'checksPerFullPaper', 'checksPerChapterPaper', 'extra', 'recheckBaseInr'].filter((k) => x[k] !== undefined).map((k) => [k, x[k]]));
       const { isLivePack } = require('../services/testSeriesChecks.cjs');
       const c12Now = now();
       for (const [field, family, sku] of [['std', 'c12-std', 'test_series_c12_std'], ['app', 'c12-app', 'test_series_c12_app']]) {
@@ -269,10 +271,10 @@ function createPackRoutes(deps = {}) {
         try {
           if (owns && testSeriesChecks && typeof testSeriesChecks.status === 'function') {
             const t = await testSeriesChecks.status(uid, family);
-            if (t) entry.status = { active: t.active === true, validUntilMs: t.validUntilMs, checksPerPaper: t.checksPerPaper, used: t.used, ...(t.freeRecheck ? { freeRecheck: t.freeRecheck } : {}) };
+            if (t) entry.status = { active: t.active === true, validUntilMs: t.validUntilMs, checksPerPaper: t.checksPerPaper, used: t.used, ...(t.freeRecheck ? { freeRecheck: t.freeRecheck } : {}), ...c12PolicyFields(t) };
           } else if (!owns && testSeriesChecks && typeof testSeriesChecks.freeTestStatus === 'function') {
             const f = await testSeriesChecks.freeTestStatus(uid, family);
-            if (f) entry.freeTest = { paperKey: f.paperKey, checksPerPaper: f.checksPerPaper, used: f.used, ...(f.freeRecheck ? { freeRecheck: true } : {}) };
+            if (f) entry.freeTest = { paperKey: f.paperKey, checksPerPaper: f.checksPerPaper, used: f.used, ...(f.freeRecheck ? { freeRecheck: true } : {}), ...c12PolicyFields(f) };
           }
         } catch {
           /* the page shows "couldn't confirm" for that product's checks; the server still decides every grade */
