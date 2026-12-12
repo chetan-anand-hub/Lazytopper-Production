@@ -29,6 +29,7 @@
     "check:mojibake": "node scripts/check-mojibake.cjs",
     "gen:sitemap": "tsx scripts/generateSitemap.ts",
     "gen:test-series-manifest": "node scripts/testSeries/writePaperManifest.mjs",
+    "gen:c12-test-series-manifest": "node scripts/testSeries/writeC12PaperManifest.mjs",
     "gen:fm-custom-index": "node scripts/fullmock/writeCustomIndex.mjs",
     "gen:bank-chapters": "tsx scripts/generateBankChapters.ts",
     "gen:c12-solve-time": "tsx scripts/genC12SolveTime.ts",
