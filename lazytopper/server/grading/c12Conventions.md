@@ -46,3 +46,17 @@ The marking schemes were read with pymupdf (text layer plus rendered pages; the 
 ECF ("penalized only once": M25 p.2 ¶10), full marks when deserved (M25 p.2 ¶11), totally incorrect = 0 (M25 p.2 ¶14),
 the scheme being "suggested value points … Guidelines only" (M25 p.1 ¶4), equal forms ("18/1000 or 9/500"), and per-part
 marking. These are the same instructions the Class 10 rulebook already quotes under its own paragraph numbers.
+
+## Not a marking convention
+
+**MATHS IN YOUR REPLY** is a formatting instruction, not a marking convention, so it has no scheme source. It was added after
+the live eval of 12 Dec 2026: on a Class 12 result, every maths expression in the reply's text fields must be wrapped in
+`\( \)` so the app can render it.
+
+The server also has backstops in `c12Format.cjs`, called from `postprocess.cjs` for Class 12 results only:
+
+- **Delimiters.** The model's `\( \)` are removed before the checks run and put back on the way out. Any raw LaTeX left
+  undelimited is then wrapped.
+- **Contradiction check.** A step marked "correct" whose comment says it is wrong, and which also carries a correction,
+  loses ½. If only one of those two signals is present, the mark does not change: the correction is dropped, or the
+  "wrong" comment is flagged on the step.

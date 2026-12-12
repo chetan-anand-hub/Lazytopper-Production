@@ -31,6 +31,8 @@ const { falseEqualities, compareFinalAnswer, fudgedFactorisation, equivalentFina
 // C12-TS-SERVER-1 (FU-C12-VERIFY-LATEX): the key comparisons read LaTeX only for a request graded as Class 12 (q.examClass, stamped server-side
 // from the manifest family in routes/checkSolution.cjs). Absent (every Class 10 question) -> {} -> the old call, byte for byte.
 const c12Opt = (q) => (q && q.examClass === 12 ? { examClass: 12 } : {});
+// C12-GRADER-RULES-1: Class 12 output formatting and the status/comment contradiction check (Class 12 results only).
+const c12Format = require('./c12Format.cjs');
 const { readEquations, atomsOf } = require('./chemEquation.cjs');
 
 const TYPES = R.MISTAKE_TYPES;
@@ -1711,6 +1713,12 @@ function snapOneMarkQuestion(steps, right) {
 }
 
 function normaliseQuestionResult(q, raw, ctx = {}) {
+  // C12-GRADER-RULES-1 · Class 12 only: the model's \( \) delimiters come off before the checks and go back on at the end.
+  let c12Restore = null;
+  if (q && q.examClass === 12 && raw && typeof raw === 'object') ({ raw, restore: c12Restore } = c12Format.undelimitRaw(raw));
+  if (q && q.examClass === 12 && ctx && ctx.inventory && Array.isArray(ctx.inventory.firstLines)) {
+    ctx = { ...ctx, inventory: { ...ctx.inventory, firstLines: ctx.inventory.firstLines.map(c12Format.undelimit) } };
+  }
   const v2 = ctx.acceptsV2 === true;
   const totalMarks = Number(q.marks) > 0 ? Number(q.marks) : 1;
   const typed = String((q && q.textAnswer) || '').trim().length > 0;
@@ -2003,6 +2011,30 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
       s._flagged = true;
     });
     if (arithmeticFlags > 0) noFullMarks = true;
+    // C12-GRADER-RULES-1 (coordinator, live eval 12 Dec 2026) · CLASS 12 ONLY (q.examClass, stamped server-side): a step marked
+    // "correct" whose OWN comment says it is wrong AND which carries a correctedWorking (live: "✓ Incorrect final values" + a
+    // correction) is not left at full marks: it loses ½ — the smallest CBSE unit, as the arithmetic flag above — and its tick goes.
+    // One signal alone changes no mark: a correction beside a correct step is dropped (COMMENTS_TRUTH: correctedWorking is for
+    // incorrect/partial steps only); a "wrong" comment alone is flagged on the step (statusContradiction) for review.
+    if (q && q.examClass === 12) {
+      steps.forEach((s, i) => {
+        if (zeroedBy.has(i) || s._flagged) return;
+        const c = c12Format.statusContradiction(s);
+        if (!c) return;
+        if (c.saysWrong && c.corrected) {
+          s.marksAwarded = half(s.marksAwarded - 0.5);
+          s.status = s.marksAwarded > 0 ? 'partial' : 'incorrect';
+          s.teacherAnnotation = (s.marksAwarded > 0 ? '½ ' : '× ') + String(s.teacherAnnotation || '').replace(/^\s*[✓✔√]\s*/, '');
+          s._flagged = true;
+          s._statusContradiction = 'downgraded';
+          noFullMarks = true;
+        } else if (c.corrected) {
+          s.correctedWorking = null;
+        } else {
+          s._statusContradiction = 'comment-says-wrong';
+        }
+      });
+    }
     // PR-2b: the model ticked the LATER steps of that part believing the flagged value was right
     // ("✓ Correct values of outer and inner radii" over R = 4.5 from 1232/308 = 8, GS-MM-05.Q4).
     // They stay credited (ECF), but a tick that calls a carried wrong value "correct" is not left
@@ -2390,6 +2422,12 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
       isDeparture: s.isDeparture,
       isReturn: s.isReturn,
     };
+    // C12-GRADER-RULES-1 · Class 12 only: maths in the text fields is delimited \( \) for the app's MathText (backstop to the prompt's "MATHS IN YOUR REPLY"), and a
+    // step whose comment contradicts its status carries the flag. A Class 10 step is emitted exactly as before.
+    if (q && q.examClass === 12) {
+      for (const k of ['studentWork', 'correctedWorking', 'teacherAnnotation']) base[k] = c12Format.display(base[k], c12Restore);
+      if (s._statusContradiction) base.statusContradiction = s._statusContradiction;
+    }
     if (v2) {
       base.part = s.part;
       base.marksAvailable = s.status === 'withdrawn' ? 0 : s._available;
@@ -2411,7 +2449,7 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
     percentage: Math.round((marksAwarded / totalMarks) * 100),
     annotatedSteps: outSteps,
     mistakeSummary,
-    teacherNote: note,
+    teacherNote: q && q.examClass === 12 ? c12Format.display(note, c12Restore) : note,
     questionDepartureError: departures.length > 0,
     objective: questionIsObjective,
   };

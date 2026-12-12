@@ -1,0 +1,146 @@
+'use strict';
+// server/grading/c12Format.cjs — C12-GRADER-RULES-1 follow-up (coordinator, live eval of 12 Dec 2026). Applied ONLY to a Class 12
+// result (postprocess.cjs, q.examClass === 12 — stamped server-side); a Class 10 result never reaches this file.
+//
+// (1) delimitLatex — a BACKSTOP for the prompt's instruction (rules.cjs CLASS12_MATHS_RULES, "MATHS IN YOUR REPLY"). The live eval returned studentWork /
+//     correctedWorking / teacherNote with raw LaTeX and no \( \) ("y = x^{\log x} + …", "\begin{bmatrix} … \end{bmatrix}", "A^T"),
+//     which the scorecard and the graded sheet print as source. The app's MathText renders \( … \) spans; a text that already has
+//     one (or a \[ … \] / $ … $ span) is left exactly as it is. Otherwise every maximal run of mathematics that carries a LaTeX
+//     marker (a \command, x^…, x_…) is wrapped in \( \); prose words stay outside; plain-unicode maths with no marker is untouched.
+// (2) statusContradiction — a step the model marked "correct" whose own comment says it is wrong, and/or that carries a
+//     correctedWorking (COMMENTS_TRUTH: correctedWorking is for incorrect/partial steps ONLY). See postprocess.cjs for the action.
+
+// Function names that are maths, not prose, inside a run.
+const MATH_WORDS = new Set(['sin', 'cos', 'tan', 'cot', 'sec', 'cosec', 'csc', 'log', 'ln', 'exp', 'lim', 'max', 'min', 'det', 'adj', 'mod']);
+// Two-letter English words; any other two-letter word (dx, dy, xy, ab) is read as maths.
+const PROSE_2 = new Set(['is', 'of', 'to', 'in', 'on', 'at', 'by', 'so', 'as', 'an', 'be', 'we', 'it', 'if', 'or', 'no', 'do', 'up', 'us', 'my', 'he', 'me', 'am', 'go', 'ok']);
+/** A prose word starting at j (letters only, not after a backslash / ^ / _), or null. */
+function proseWordAt(line, j) {
+  if (j > 0 && /[A-Za-z\\^_]/.test(line[j - 1])) return null;
+  const m = line.slice(j).match(/^[A-Za-z]+/);
+  if (!m) return null;
+  const w = m[0]; const lw = w.toLowerCase();
+  if (w.length === 1 || MATH_WORDS.has(lw)) return null;
+  if (w.length === 2 && !PROSE_2.has(lw)) return null;
+  return w;
+}
+const HAS_DELIMITED = /\\\(|\\\[|(^|[^\\])\$[^$\n]+\$/;
+const LATEX_MARKER = /\\[A-Za-z]+|[A-Za-z0-9)}\]]\s*[\^_]\s*[{A-Za-z0-9(\\]/;
+const RUN_CHAR = /[0-9A-Za-z+\-−=*/×·÷<>≤≥≠≈±∓()[\]|,.'′&!%\s√∞πθαβγλμσΣ∫∂⁻⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉^_]/;
+
+/** Wrap undelimited LaTeX in \( \). Returns the input unchanged when it has no LaTeX marker or already has a delimited span. */
+function delimitLatex(text) {
+  if (typeof text !== 'string' || !text) return text;
+  if (HAS_DELIMITED.test(text) || !LATEX_MARKER.test(text)) return text;
+  return text.split('\n').map(delimitLine).join('\n');
+}
+
+function delimitLine(line) {
+  if (!LATEX_MARKER.test(line)) return line;
+  let out = '';
+  let i = 0;
+  while (i < line.length) {
+    const prose = proseWordAt(line, i);
+    if (prose) { out += prose; i += prose.length; continue; }
+    const end = mathRunEnd(line, i);
+    if (end > i) {
+      const run = line.slice(i, end);
+      const lead = run.match(/^\s*/)[0];
+      const trail = run.match(/[\s,.;:]*$/)[0];
+      const core = run.slice(lead.length, run.length - trail.length);
+      out += core && LATEX_MARKER.test(core) ? lead + '\\(' + core + '\\)' + trail : run;
+      i = end;
+    } else {
+      out += line[i];
+      i += 1;
+    }
+  }
+  return out;
+}
+
+/** End index of the maths run starting at `i` (== i when line[i] does not start one). A run stops at a prose word. */
+function mathRunEnd(line, i) {
+  let j = i;
+  let sawMath = false;
+  while (j < line.length) {
+    const ch = line[j];
+    if (ch === '\\') {
+      const m = line.slice(j).match(/^\\([A-Za-z]+|\\|.)/);
+      j += m ? m[0].length : 1;
+      sawMath = true;
+      continue;
+    }
+    if (ch === '{') { j = braceEnd(line, j); sawMath = true; continue; }
+    if (/[A-Za-z]/.test(ch)) {
+      const w = line.slice(j).match(/^[A-Za-z]+/)[0];
+      if (proseWordAt(line, j)) break;
+      j += w.length;
+      sawMath = true;
+      continue;
+    }
+    if (!RUN_CHAR.test(ch)) break;
+    if (!/\s/.test(ch)) sawMath = true;
+    j += 1;
+  }
+  return sawMath ? j : i;
+}
+
+function braceEnd(line, j) {
+  let depth = 0;
+  for (let k = j; k < line.length; k += 1) {
+    if (line[k] === '\\') { k += 1; continue; }
+    if (line[k] === '{') depth += 1;
+    else if (line[k] === '}') { depth -= 1; if (depth === 0) return k + 1; }
+  }
+  return line.length;
+}
+
+/** A comment that says the step is wrong (never a negated "not wrong" / "no error"). */
+const SAYS_WRONG = /\b(incorrect|wrong|erroneous|mistaken?|error|not correct|should (?:be|have been)|instead of|miscalculat\w*|does not (?:match|follow|equal))\b/i;
+const NEGATED_WRONG = /\b(no|not an?|without (?:any )?)\s+(error|mistake)s?\b|\bnot (?:incorrect|wrong)\b/i;
+
+/** For a step with status "correct" and marks: which contradictions it carries. */
+function statusContradiction(step) {
+  if (!step || step.status !== 'correct' || !(Number(step.marksAwarded) > 0)) return null;
+  const ann = String(step.teacherAnnotation || '');
+  const saysWrong = SAYS_WRONG.test(ann) && !NEGATED_WRONG.test(ann);
+  const corrected = typeof step.correctedWorking === 'string' && step.correctedWorking.trim().length > 0;
+  if (!saysWrong && !corrected) return null;
+  return { saysWrong, corrected };
+}
+
+/* (3) The model is asked to delimit its maths (the prompt's "MATHS IN YOUR REPLY"). Every server check below it (inventory first-line
+   match, key comparison, arithmetic, wording scrubs) was written for — and tested on — undelimited text, so on a Class 12 result the
+   delimiters are taken off the model's reply BEFORE post-processing (undelimitRaw), and put back on the way out (display): a text the
+   server did not change is emitted as the model delimited it; a text the server wrote or changed goes through delimitLatex. */
+const DELIM = /(?<!\\)\\[()[\]]/g;
+const undelimit = (t) => (typeof t === 'string' ? t.replace(DELIM, '') : t);
+const TEXT_FIELDS = ['studentWork', 'correctedWorking', 'teacherAnnotation'];
+
+function undelimitRaw(raw) {
+  const restore = new Map();
+  const keep = (orig) => { const u = undelimit(orig); if (typeof orig === 'string' && u !== orig) restore.set(u, orig); return u; };
+  const out = { ...raw };
+  if (Array.isArray(raw.annotatedSteps)) {
+    out.annotatedSteps = raw.annotatedSteps.map((st) => {
+      if (!st || typeof st !== 'object') return st;
+      const c = { ...st };
+      for (const k of TEXT_FIELDS) if (typeof c[k] === 'string') c[k] = keep(c[k]);
+      return c;
+    });
+  }
+  for (const k of ['teacherNote', 'studentFinalAnswer']) if (typeof out[k] === 'string') out[k] = keep(out[k]);
+  if (Array.isArray(raw.pageInventory)) {
+    out.pageInventory = raw.pageInventory.map((p) => (p && Array.isArray(p.questionsSeen)
+      ? { ...p, questionsSeen: p.questionsSeen.map((x) => (x && typeof x.firstLine === 'string' ? { ...x, firstLine: undelimit(x.firstLine) } : x)) } : p));
+  }
+  return { raw: out, restore };
+}
+
+/** The display form of a Class 12 text: the model's own delimited text when the server left it unchanged, else delimitLatex. */
+function display(text, restore) {
+  if (typeof text !== 'string' || !text) return text;
+  return restore && restore.has(text) ? restore.get(text) : delimitLatex(text);
+}
+
+module.exports = { delimitLatex, statusContradiction, SAYS_WRONG, undelimit, undelimitRaw, display };
