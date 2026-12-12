@@ -19,6 +19,7 @@ import {
   type PaperChecksStatus,
 } from "../../lib/checksPolicy/checksPolicy";
 import { seriesPaperKeyOfWorksheetId } from "../../lib/testSeries/testSeries";
+import { c12PaperKeyOfWorksheetId } from "../../lib/testSeriesC12/c12Access";
 import type { BoardPassChecks, TestSeriesFreeTest, TestSeriesStatus } from "../../services/packs";
 import { fetchMyMarkingReports, reportStatusLine, type MarkingReportRow, type MyMarkingReport } from "./markingReportsClient";
 import ReportIssueSheet from "./ReportIssueSheet";
@@ -41,8 +42,10 @@ export interface MineChecks {
 /** Which status and key this student's checks on this paper are counted under (display only). PURE. */
 export function paperChecksView(mine: MineChecks | null, worksheetId: string, premium: boolean): { status: PaperChecksStatus; key: string; boardPass: boolean } | null {
   if (!mine) return null;
-  const seriesKey = seriesPaperKeyOfWorksheetId(worksheetId);
-  if (premium) {
+  // C12-CHECKS-1: a Class 12 paper is counted on its own Class 12 product (never the Board Pass, whatever the caller's tier).
+  const c12Key = c12PaperKeyOfWorksheetId(worksheetId);
+  const seriesKey = c12Key ?? seriesPaperKeyOfWorksheetId(worksheetId);
+  if (premium && !c12Key) {
     const key = boardPassKeyFor(worksheetId, seriesKey);
     return mine.boardPassChecks && key ? { status: mine.boardPassChecks, key, boardPass: true } : null;
   }
@@ -93,7 +96,15 @@ export default function PaperCheckExtras({
   const reload = useCallback(() => setBump((n) => n + 1), []);
   useEffect(() => {
     let live = true;
-    const read = loadMine ?? (async () => (await import("../../services/packs")).fetchMyPacks());
+    const c12Key = c12PaperKeyOfWorksheetId(worksheetId);
+    // C12-CHECKS-1: a Class 12 paper reads ITS product's state (GET /api/packs/mine?c12=1), never the Class 10 fetch.
+    const readC12 = async (): Promise<MineChecks | null> => {
+      const { readC12Ownership } = await import("../../lib/testSeriesC12/c12Ownership");
+      const o = await readC12Ownership(c12Key!.startsWith("TS12S-") ? "standard" : "applied");
+      if (!o) return null;
+      return { ...(o.owns && o.status ? { testSeries: o.status as TestSeriesStatus } : {}), ...(o.freeTest ? { freeTest: o.freeTest as TestSeriesFreeTest } : {}) };
+    };
+    const read = loadMine ?? (c12Key ? readC12 : async () => (await import("../../services/packs")).fetchMyPacks());
     read().then((m) => live && setMine(m), () => undefined);
     return () => {
       live = false;

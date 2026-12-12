@@ -632,3 +632,75 @@ test('verify (Class 12): proportional scaling of EVERY real bank line / directio
   }
   assert.ok(n >= 50 && lines > 0, `scaled ${n}, line keys ${lines}`);
 });
+
+/* ── C12-CHECKS-1 (owner, 12 Dec 2026): Class 12 is on the checks policy - every Class 12 owner is v2 while it is live ─────────── */
+
+const CUT = Date.parse('2026-12-13T03:00:00+05:30'); // the owner's cutoff; NOW (20 Dec) is after it
+const LIVE = { CHECKS_POLICY_CUTOFF_MS: String(CUT), TS_FREE_WRITTEN_CHECK_DISABLED: '1' };
+const TEXT2 = { fm: 'Evaluate the integral of 2x from 0 to 3.', ct: 'Find the derivative of x cubed.' };
+const C12_REAL = indexManifest([
+  entry('TS12S-FM-01', 'fm-c12s-01--', 'c12fm-b1', TEXT2.fm, { family: 'c12-std' }),
+  entry('TS12S-CT-01', 'ct-c12s-01--', 'c12ct-b1', TEXT2.ct, { family: 'c12-std' }),
+  entry('TS-CT-M01', 'ct-ts1-real-numbers--', 'c10-b1', TEXT.c10),
+]);
+const FM = { worksheetId: 'fm-c12s-01--abc', questions: [q('c12fm-b1', 1, TEXT2.fm)] };
+const CT = { worksheetId: 'ct-c12s-01--abc', questions: [q('c12ct-b1', 1, TEXT2.ct)] };
+async function checksUntilRefused(s, body, max = 4) {
+  let n = 0;
+  for (; n < max; n += 1) {
+    const res = fakeRes();
+    const a = await ask(s, body, res);
+    if (a.refused) return { n, refusal: a.sent[0] };
+    res.serve(1);
+    await new Promise((x) => setTimeout(x, 20));
+  }
+  return { n, refusal: null };
+}
+
+test('C12-CHECKS-1 · policy live: a Standard owner gets 1 check on a FULL paper and 2 on a CHAPTER test, then 402 exhausted (with the re-check message on the full paper)', async () => {
+  const full = await checksUntilRefused(setup({ packs: [pack('test_series_c12_std')], manifest: C12_REAL, env: LIVE }), FM);
+  assert.equal(full.n, 1);
+  assert.equal(full.refusal.status, 402);
+  assert.equal(full.refusal.body.testSeries.reason, 'exhausted');
+  assert.match(JSON.stringify(full.refusal.body), /Check again/, 'the full paper names the Rs 29 re-check');
+  const ch = await checksUntilRefused(setup({ packs: [pack('test_series_c12_std')], manifest: C12_REAL, env: LIVE }), CT);
+  assert.equal(ch.n, 2);
+});
+
+test('C12-CHECKS-1 · a Class 12 owner is v2 even with a Board Pass bought BEFORE the cutoff (no Class 10 grandfathering); dormant policy: today\'s 2 checks', async () => {
+  const before = new Date(CUT - 10 * 86400000).toISOString();
+  const s = setup({ sub: 'premium', packs: [pack('test_series_c12_std')], manifest: C12_REAL, env: LIVE });
+  await s.db.collection('subscriptions').doc('u1').set({ tier: 'premium', passStart: before, passEnd: new Date(NOW + 30 * 86400000).toISOString() });
+  assert.equal((await checksUntilRefused(s, FM)).n, 1, 'v2 on Class 12 although the Board Pass predates the cutoff');
+  const dormant = setup({ packs: [pack('test_series_c12_std')], manifest: C12_REAL, env: { TS_FREE_WRITTEN_CHECK_DISABLED: '1' } });
+  assert.equal((await checksUntilRefused(dormant, FM)).n, 2, 'no cutoff set: 2 per paper, exactly as before');
+  const off = setup({ packs: [pack('test_series_c12_std')], manifest: C12_REAL, env: { ...LIVE, CHECKS_POLICY_DISABLED: '1' } });
+  assert.equal((await checksUntilRefused(off, FM)).n, 2, 'kill switch: 2 per paper');
+});
+
+test('C12-CHECKS-1 · status(c12-std) speaks the policy for the Class 12 product (1 full / 2 chapter, re-check price); paperCheckState counts a Class 12 paper on its own product, even for a Premium caller', async () => {
+  const s = setup({ sub: 'premium', packs: [pack('test_series_c12_std')], manifest: C12_REAL, env: LIVE });
+  const st = await s.checks.status('u1', 'c12-std');
+  assert.equal(st.policy, 'v2');
+  assert.equal(st.checksPerFullPaper, 1);
+  assert.equal(st.checksPerChapterPaper, 2);
+  assert.equal(st.recheckBaseInr, 29);
+  for (const premium of [false, true]) {
+    const pcs = await s.checks.paperCheckState('u1', 'fm-c12s-01--abc', premium);
+    assert.ok(pcs, `premium=${premium}`);
+    assert.equal(pcs.product, 'test_series');
+    assert.equal(pcs.key, 'TS12S-FM-01');
+    assert.equal(pcs.cls, 'full');
+    assert.equal(pcs.owned, true);
+    assert.equal(pcs.included, 1);
+  }
+  assert.equal(await s.checks.paperCheckState('u1', 'fm-c12a-01--abc', false), null, 'not a paper of a product this student owns');
+});
+
+test('C12-CHECKS-1 · the Board Pass per-paper rule never counts a Class 12 paper (by series key or by id)', () => {
+  const s = setup({ manifest: C12_REAL, env: LIVE });
+  assert.equal(s.checks.boardPassPaperOf(FM), null);
+  assert.equal(s.checks.boardPassPaperOf(CT), null);
+  assert.equal(s.checks.boardPassPaperOf({ worksheetId: 'fm-c12a-07--zz' }), null);
+  assert.ok(s.checks.boardPassPaperOf({ worksheetId: 'ct-ts1-real-numbers--abc', questions: [q('c10-b1', 1, TEXT.c10)] }), 'a Class 10 chapter test still is');
+});
