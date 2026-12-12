@@ -374,3 +374,47 @@ test('§L5.10 (live 25 Nov) after a rescue the paper summary is the second look\
   const none = (await harness({ replies: [{ ...FIRST_SKIPPED, summary: 'Keep going.' }] }).sheet(sheet())).body;
   assert.match(String(none.summary || none.overallSummary || ''), /Keep going/);
 });
+
+test('§L5.11 (LONG-PAPER-TIME-1 review) a rescue never makes the second look skip: after a rescue it runs against the rescue wall (inside it); without a rescue plan the same late paper skips as before', async () => {
+  const timingLib = require('./timing.cjs');
+  const { createGradingCore } = require('./core.cjs');
+  const run = async (withRescue) => {
+    const T0 = 1_000_000;
+    let clock = T0;
+    const calls = [];
+    const timeout = () => Object.assign(new Error('Gemini request timed out'), { status: 504 });
+    const core = createGradingCore({
+      now: () => clock,
+      callGemini: async (_m, _c, cfg) => {
+        calls.push({ key: cfg.chunkKey, attempt: cfg.attempt, deadlineAt: cfg.deadlineAt, timeoutMs: cfg.timeoutMs });
+        const key = String(cfg.chunkKey);
+        if (key.startsWith('look2:')) return { text: JSON.stringify(REPLY(INV([8, Q8_LINE]), R(8, Q8_WORK), NF(6), NF(7))), raw: {} };
+        if (cfg.attempt === 1) { clock += 120000; throw timeout(); }
+        if (key === 'q0') return { text: JSON.stringify(REPLY(INV([5, Q5_LINE]), R(5, Q5_WORK))), raw: {} };
+        if (key === 'q1') return { text: JSON.stringify(UNPLACED(REPLY(INV([5, Q5_LINE]), NF(6)), ['1) ' + Q8_LINE])), raw: {} };
+        if (key === 'q2') return { text: JSON.stringify(REPLY(INV([5, Q5_LINE]), NF(7))), raw: {} };
+        if (key === 'q3' && cfg.attempt === 2) { clock += 135000; throw timeout(); }
+        if (key === 'q3' && cfg.attempt === 3) { clock += 20000; return { text: JSON.stringify(REPLY(INV([5, Q5_LINE]), NF(8))), raw: {} }; }
+        throw new Error('unexpected call ' + key + '#' + cfg.attempt);
+      },
+      GEMINI_MODEL: 'test-model', extractJsonObjectFromText: lenient, buildGeminiImagePart: ({ mimeType, base64 }) => ({ inlineData: { mimeType, data: base64 } }),
+      makeFenceNonce: () => 'testnonce', telemetry: { increment: () => {} },
+    });
+    const jt = timingLib.jobTiming();
+    if (!withRescue) delete jt.rescue;
+    const sink = gt.createTimingSink();
+    const out = await core.gradeSet({ questions: PAPER(), document: DOC, subject: 'Maths', acceptsV2: true, startedAt: T0, jobTiming: jt, timingSink: sink });
+    return { out, calls, sink, T0 };
+  };
+  const a = await run(true);
+  const look = a.calls.filter((c) => String(c.key).startsWith('look2:'));
+  assert.equal(a.calls.filter((c) => c.attempt === 3).length, 1, 'the rescue ran (at 255 s, past the 180 s job wall)');
+  assert.equal(look.length, 1, 'the second look still ran');
+  assert.equal(look[0].deadlineAt, a.T0 + timingLib.JOB_RESCUE_WALL_MS - timingLib.GRADING_MARGIN_MS, 'against the rescue wall, never past it');
+  assert.ok(look[0].timeoutMs <= L.SECOND_LOOK_MAX_MS);
+  assert.equal(a.out.results[3].marksAwarded, 3, 'Q8 found and graded by the second look');
+  assert.equal(a.sink.secondLook.skipped, 0);
+  const b = await run(false);
+  assert.equal(b.calls.filter((c) => c.attempt === 3 || String(c.key).startsWith('look2:')).length, 0, 'no rescue plan: no rescue, and the late second look skips as before');
+  assert.equal(b.sink.secondLook.skipped, 1);
+});
