@@ -30,6 +30,44 @@
   "rewrites": [
     {
       "source": "/api/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": {
+            "suf": ".vercel.app"
+          }
+        },
+        {
+          "type": "cookie",
+          "key": "lt_api_staging",
+          "value": {
+            "eq": "1"
+          }
+        }
+      ],
+      "destination": "https://lazytopper-production-staging.up.railway.app/api/:path*"
+    },
+    {
+      "source": "/shared-api/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": {
+            "suf": ".vercel.app"
+          }
+        },
+        {
+          "type": "cookie",
+          "key": "lt_api_staging",
+          "value": {
+            "eq": "1"
+          }
+        }
+      ],
+      "destination": "https://lazytopper-production-staging.up.railway.app/shared-api/:path*"
+    },
+    {
+      "source": "/api/:path*",
       "destination": "https://lazytopper-production-production.up.railway.app/api/:path*"
     },
     {
