@@ -91,7 +91,7 @@ function paperTitleOfKey(items: C12SeriesItems, key: string | null): { title: st
   const code = key.replace(/^TS12/, "C12");
   const ch = items.chapters.find((c) => c.code === code);
   if (ch) {
-    const many = items.chapters.filter((c) => c.topicKey === ch.topicKey).length > 1;
+    const many = items.chapters.filter((c) => c.baseCode === ch.baseCode).length > 1;
     return {
       title: `${ch.label} chapter test${many ? `, paper ${ch.paper}` : ""}`,
       href: ch.href,
