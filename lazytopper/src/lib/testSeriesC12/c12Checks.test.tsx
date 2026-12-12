@@ -10,6 +10,9 @@ import { C12_CHECKS_SELLING_LINE, c12ChecksShort } from "./c12Products";
 import { readC12Entry } from "./c12Ownership";
 import { isFullPaperKey, recheckOffered } from "../checksPolicy/checksPolicy";
 import PaperCheckExtras, { paperChecksView, type MineChecks } from "../../components/paperChecks/PaperCheckExtras";
+import { MemoryRouter } from "react-router-dom";
+import { PaperClassContext, type C12PaperClass } from "../../components/testSeries/paperClassContext";
+import { ResultAccessSlot, SeriesOwnerNotice } from "../../components/testSeries/WrittenCheckGate";
 
 const ROWS = [{ qNumber: 34, marksAwarded: 2, totalMarks: 5, note: "" }];
 const noReports = async () => [];
@@ -19,7 +22,8 @@ const V2: MineChecks = {
 
 describe("C12-CHECKS-1", () => {
   it("the selling words: the owner's line word for word; the short form switches with the policy", () => {
-    expect(C12_CHECKS_SELLING_LINE).toBe("1 check per full paper, 2 per chapter test; re-check a full paper for ₹29 + GST; pages we couldn't read re-uploaded free");
+    // C12-CHECKS-2: the final #2109 (N11) price label from the pricing module: "₹29 + GST (₹34 total)".
+    expect(C12_CHECKS_SELLING_LINE).toBe("1 check per full paper, 2 per chapter test; re-check a full paper for ₹29 + GST (₹34 total); pages we couldn't read re-uploaded free");
     expect(c12ChecksShort(true)).toBe("1 check per full paper, 2 per chapter test");
     expect(c12ChecksShort(false)).toBe("2 checks per paper");
   });
@@ -47,5 +51,30 @@ describe("C12-CHECKS-1", () => {
     expect(await screen.findByTestId("recheck-buy")).toHaveTextContent("Check again after fixing — ₹29 + GST");
     expect(screen.getByTestId("report-issue-open")).toHaveTextContent("Report a marking issue");
     expect(screen.queryByTestId("bp-checks-left")).toBeNull();
+  });
+
+  it("C12-CHECKS-2 · the Class 12 runner gate reads the server's per-paper allowance: a used full paper shows 0 of 1 + the re-check; a chapter test with 1 of 2 used still uploads", () => {
+    const pc = { classLevel: "12", product: "std", tag: "S", kind: "mock", number: 1, paperKey: "TS12S-FM-01", title: "Paper 1", worksheetIdPrefix: "fm-c12s-01--",
+      seriesPath: "/class-12/maths/standard/test-series", productLabel: "Standard (041)", paperPath: "/x" } as unknown as C12PaperClass;
+    const status = { ...V2.testSeries!, used: { "TS12S-FM-01": 1, "TS12S-CT-01": 1 } };
+    const access = { canCheck: true, canDownload: true, checking: false, failed: false, ownsSeries: true, status, freeTest: null, retry: () => {} } as never;
+    const { unmount } = render(
+      <MemoryRouter><PaperClassContext.Provider value={pc}>
+        <ResultAccessSlot access={access} uploadAllowed worksheetId="fm-c12s-01--abc" upgrade={null} upload={<p>upload</p>} />
+        <SeriesOwnerNotice onClose={() => {}} worksheetId="fm-c12s-01--abc" status={status} />
+      </PaperClassContext.Provider></MemoryRouter>,
+    );
+    expect(screen.getByTestId("series-zero-checks-line")).toHaveTextContent("0 of 1 check left on this paper");
+    expect(screen.getByTestId("recheck-buy")).toHaveTextContent("₹29 + GST (₹34 total)");
+    expect(screen.getByTestId("series-owner-notice")).toHaveTextContent("You've used the check on this paper (C12S-FM-01)");
+    unmount();
+    const ct = { ...pc, kind: "chapter", paperKey: "TS12S-CT-01", worksheetIdPrefix: "ct-c12s-01--" } as unknown as C12PaperClass;
+    render(
+      <MemoryRouter><PaperClassContext.Provider value={ct}>
+        <ResultAccessSlot access={access} uploadAllowed worksheetId="ct-c12s-01--abc" upgrade={null} upload={<p>upload-open</p>} />
+      </PaperClassContext.Provider></MemoryRouter>,
+    );
+    expect(screen.getByText("upload-open")).toBeTruthy();
+    expect(screen.queryByTestId("series-no-checks-left")).toBeNull();
   });
 });

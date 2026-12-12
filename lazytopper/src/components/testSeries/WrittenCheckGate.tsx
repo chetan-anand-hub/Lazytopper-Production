@@ -269,11 +269,11 @@ export function NoChecksLeftCard({
     return (
       <div className="lt-wcg" role="status" data-testid="series-no-checks-left">
         <p className="lt-wcg__checks" data-testid="series-zero-checks-line">
-          0 of {per} checks left on this paper
+          0 of {per} {per === 1 ? "check" : "checks"} left on this paper
         </p>
         <p className="lt-wcg__line">
           {freeTest
-            ? `You've used ${per === 2 ? "both checks" : `all ${per} checks`} on your free test${code ? ` (${code})` : ""}. The ${pc.productLabel} Test Series checks your written answers on every paper.`
+            ? `You've used ${per === 1 ? "the check" : per === 2 ? "both checks" : `all ${per} checks`} on your free test${code ? ` (${code})` : ""}. The ${pc.productLabel} Test Series checks your written answers on every paper.`
             : recheckWorksheetId
               ? `${checksUsedLine(code ?? null, per)} ${RECHECK_AFTER_USED_LINE}`
               : checksUsedLine(code ?? null, per)}
