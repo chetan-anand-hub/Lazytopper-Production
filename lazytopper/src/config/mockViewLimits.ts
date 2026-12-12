@@ -44,7 +44,10 @@ export const FREE_TS_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 export function freeTsWeeklyDisabled(): boolean {
   try {
-    return import.meta.env?.VITE_FREE_TS_WEEKLY_DISABLED === "1";
+    // ENV-OBJECT-1 (C12-LAUNCH-FLAGS-1): plain `import.meta.env.X`, never `import.meta.env?.X`. Vite statically replaces
+    // only the plain form; `?.` made it inline the WHOLE env object into the entry chunk (every VITE_ key, ~700 chars). The
+    // try/catch keeps a non-Vite runtime (plain node, where import.meta.env is undefined) on the same fallback.
+    return import.meta.env.VITE_FREE_TS_WEEKLY_DISABLED === "1";
   } catch {
     return false;
   }
