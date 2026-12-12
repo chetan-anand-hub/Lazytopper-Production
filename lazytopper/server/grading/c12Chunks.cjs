@@ -14,6 +14,12 @@
 const C12_CHUNK_MAX_MARKS = 15;
 const C12_CHUNK_OFF = process.env.GRADER_C12_CHUNK_DISABLED === '1';
 
+// The fixed sampling seed of every Class 12 GRADING call (core.cjs genConfig → geminiClient buildBody `seed`). Live --repeat 3 at
+// 299b4898 (temperature already 0): a 5-mark question scored 2.5 / 3.5 / 2.5. A pinned seed removes the sampling part of that spread.
+// Rollback without a revert: GRADER_C12_SEED_DISABLED=1 at process start.
+const C12_GRADING_SEED = 1212;
+const C12_SEED_OFF = process.env.GRADER_C12_SEED_DISABLED === '1';
+
 const marksOf = (q) => (Number(q && q.marks) > 0 ? Number(q.marks) : 1);
 
 /**
@@ -43,4 +49,4 @@ function planChunksByMarks(questions, { maxMarks = C12_CHUNK_MAX_MARKS, maxQuest
 
 const isClass12Group = (questions) => (questions || []).some((q) => q && q.examClass === 12);
 
-module.exports = { planChunksByMarks, isClass12Group, marksOf, C12_CHUNK_MAX_MARKS, C12_CHUNK_OFF };
+module.exports = { planChunksByMarks, isClass12Group, marksOf, C12_CHUNK_MAX_MARKS, C12_CHUNK_OFF, C12_GRADING_SEED, C12_SEED_OFF };
