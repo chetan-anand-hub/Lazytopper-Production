@@ -5014,7 +5014,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-27B",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-27B",
-    "variantFamily": "DET-CBQ-M-tariff-predict"
+    "variantFamily": "DET-CBQ-M-tariff"
   },
   {
     "id": "C12A-LT-DET-176",
@@ -5044,7 +5044,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-465-SET4-22",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-22",
-    "variantFamily": "DET-CBQ-M-tariff-budget"
+    "variantFamily": "DET-CBQ-M-tariff"
   },
   {
     "id": "C12A-LT-DET-177",
@@ -5134,7 +5134,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-465-SET4-22",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-22",
-    "variantFamily": "DET-CBQ-M-tariff-predict"
+    "variantFamily": "DET-CBQ-M-tariff"
   },
   {
     "id": "C12A-LT-DET-180",
@@ -5164,7 +5164,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-23A",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-23A",
-    "variantFamily": "DET-CBQ-M-tariff-budget"
+    "variantFamily": "DET-CBQ-M-tariff"
   },
   {
     "id": "C12A-LT-DET-181",
@@ -5734,7 +5734,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-465-SET4-22",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-22",
-    "variantFamily": "DET-CBQ-M-invest"
+    "variantFamily": "DET-CBQ-M-two-part-mix"
   },
   {
     "id": "C12A-LT-DET-200",
@@ -5764,7 +5764,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-23A",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-23A",
-    "variantFamily": "DET-CBQ-M-invest"
+    "variantFamily": "DET-CBQ-M-two-part-mix"
   },
   {
     "id": "C12A-LT-DET-201",
@@ -5794,7 +5794,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-27B",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-27B",
-    "variantFamily": "DET-CBQ-M-invest"
+    "variantFamily": "DET-CBQ-M-two-part-mix"
   },
   {
     "id": "C12A-LT-DET-202",
@@ -5824,7 +5824,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-465-SET4-22",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-22",
-    "variantFamily": "DET-CBQ-M-invest"
+    "variantFamily": "DET-CBQ-M-two-part-mix"
   },
   {
     "id": "C12A-LT-DET-203",
@@ -5854,7 +5854,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-23A",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-23A",
-    "variantFamily": "DET-CBQ-M-invest"
+    "variantFamily": "DET-CBQ-M-two-part-mix"
   },
   {
     "id": "C12A-LT-DET-204",
@@ -5884,7 +5884,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-465-SET4-22",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-22",
-    "variantFamily": "DET-CBQ-M-mixture"
+    "variantFamily": "DET-CBQ-M-two-part-mix"
   },
   {
     "id": "C12A-LT-DET-205",
@@ -5914,7 +5914,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2023-465-SET4-23A",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2023-465-SET4-23A",
-    "variantFamily": "DET-CBQ-M-mixture"
+    "variantFamily": "DET-CBQ-M-two-part-mix"
   },
   {
     "id": "C12A-LT-DET-206",
@@ -5944,7 +5944,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2026-COMPTT-465-7-27B",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2026-COMPTT-465-7-27B",
-    "variantFamily": "DET-CBQ-M-mixture"
+    "variantFamily": "DET-CBQ-M-two-part-mix"
   },
   {
     "id": "C12A-LT-DET-207",
@@ -5974,7 +5974,7 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "questionProvenance": "authored",
     "shapedFrom": "C12A-PYQ-2024-465-SET4-22",
     "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2024-465-SET4-22",
-    "variantFamily": "DET-CBQ-M-mixture"
+    "variantFamily": "DET-CBQ-M-two-part-mix"
   },
   {
     "id": "C12A-LT-DET-208",
@@ -6981,14 +6981,14 @@ export const C12A_DETERMINANTS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Short",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Tanvi priced the same shopping list of charging cables and screen guards at two shops. Their prices (in ₹ each) are P = \\(\\begin{bmatrix} 250 & 200 \\\\ 240 & 220 \\end{bmatrix}\\) (rows: shop 1, shop 2; columns: charging cables, screen guards), and the list costs ₹3,550 at shop 1 and ₹3,660 at shop 2. Using Cramer's rule, find how many of each item are on the list, and check your answer.",
-    "answer": "7 charging cables and 9 screen guards",
+    "questionText": "Tanvi priced the same shopping list of charging cables and screen guards at two shops. Their prices (in ₹ each) are P = \\(\\begin{bmatrix} 250 & 200 \\\\ 240 & 220 \\end{bmatrix}\\) (rows: shop 1, shop 2; columns: charging cables, screen guards), and the list costs ₹3,500 at shop 1 and ₹3,640 at shop 2. Using Cramer's rule, find how many of each item are on the list, and check your answer.",
+    "answer": "6 charging cables and 10 screen guards",
     "solutionSteps": [
-      "[1 mark] 250x + 200y = 3550, 240x + 220y = 3660; Δ = 7000.",
-      "[1 mark] Δx = 49000, Δy = 63000, so x = 7 and y = 9.",
-      "[1 mark] Check: shop 1 250 × 7 + 200 × 9 = 3,550 and shop 2 240 × 7 + 220 × 9 = 3,660."
+      "[1 mark] 250x + 200y = 3500, 240x + 220y = 3640; Δ = 7000.",
+      "[1 mark] Δx = 42000, Δy = 70000, so x = 6 and y = 10.",
+      "[1 mark] Check: shop 1 250 × 6 + 200 × 10 = 3,500 and shop 2 240 × 6 + 220 × 10 = 3,640."
     ],
-    "finalAnswer": "7 charging cables and 9 screen guards",
+    "finalAnswer": "6 charging cables and 10 screen guards",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",

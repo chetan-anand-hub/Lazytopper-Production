@@ -4323,7 +4323,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "The table shows the kits sold by a sports-goods shop. Year : 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015; Kits sold (in hundreds) : 69, 64, 59, 50, 46, 45, 41, 44. Fit a straight-line trend by the method of least squares and find the trend values. Also estimate the value for 2017.",
-    "answer": "Y = 52.25 − 2X (X = 2(t − 2011.5)); trend values 66.25, 62.25, 58.25, 54.25, 50.25, 46.25, 42.25, 38.25; estimate for 2017: 30.25 hundred kits sold",
+    "answer": "Y = 52.25 − 2X (X = 2(t − 2011.5)); trend values 66.25, 62.25, 58.25, 54.25, 50.25, 46.25, 42.25, 38.25; estimate for 2017: 30.25 hundred kits",
     "solutionSteps": [
       "[1 mark] X = 2(t − 2011.5), i.e. X = −7, −5, −3, −1, 1, 3, 5, 7 (unit: half a year, origin midway between 2011 and 2012); ΣX = 0, Σy = 418, ΣXy = −336, ΣX² = 168.",
       "[1 mark] a = Σy/n = 418/8 = 52.25.",
@@ -4331,7 +4331,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
       "[1 mark] Trend line: Y = 52.25 − 2X. Trend values: 66.25, 62.25, 58.25, 54.25, 50.25, 46.25, 42.25, 38.25.",
       "[1 mark] For 2017, X = 11: Y = 52.25 − 22 = 30.25."
     ],
-    "finalAnswer": "Y = 52.25 − 2X (X = 2(t − 2011.5)); trend values 66.25, 62.25, 58.25, 54.25, 50.25, 46.25, 42.25, 38.25; estimate for 2017: 30.25 hundred kits sold",
+    "finalAnswer": "Y = 52.25 − 2X (X = 2(t − 2011.5)); trend values 66.25, 62.25, 58.25, 54.25, 50.25, 46.25, 42.25, 38.25; estimate for 2017: 30.25 hundred kits",
     "isCompetencyBased": false,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5444,7 +5444,7 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "options": [
       "wrong: the yearly rise is 3 lakh users",
       "correct",
-      "wrong: the yearly rise is 6 lakh users",
+      "wrong: the yearly rise is 12 lakh users",
       "wrong: the yearly rise is 1.5 lakh users"
     ],
     "answer": "wrong: the yearly rise is 3 lakh users",
@@ -5500,18 +5500,18 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Understanding",
-    "questionText": "A newsletter fits the trend Y = 32 + 1.8X to an online store's orders, with X measured in years from the origin (Y being orders (in thousands)). It reports that the figure rises by 1.8 thousand orders each year. The report is",
+    "questionText": "A newsletter fits the trend Y = 32 + 1.8X to an online store's orders, with X measured in half-years from the origin (Y being orders (in thousands)). It reports that the figure rises by 1.8 thousand orders each year. The report is",
     "options": [
-      "correct",
+      "wrong: the yearly rise is 3.6 thousand orders",
       "wrong: the yearly rise is 32 thousand orders",
-      "wrong: the yearly rise is 0.9 thousand orders",
-      "wrong: the yearly rise is 3.6 thousand orders"
+      "correct",
+      "wrong: the yearly rise is 0.9 thousand orders"
     ],
-    "answer": "correct",
+    "answer": "wrong: the yearly rise is 3.6 thousand orders",
     "solutionSteps": [
-      "[1 mark] One year is 1 unit of X, so the yearly rise is 1.8; the report's 1.8 is correct. Correct option: (A)."
+      "[1 mark] One year is 2 units of X, so the yearly rise is 2 × 1.8 = 3.6; the report's 1.8 is wrong (it treats X as years). Correct option: (A)."
     ],
-    "finalAnswer": "(A) correct",
+    "finalAnswer": "(A) wrong: the yearly rise is 3.6 thousand orders",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -5620,18 +5620,18 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Two analysts fit straight-line trends to the same data on a city's EV registrations. One reports Y = 55 + 1X with origin 2013; the other reports Y = 52 + 1X with origin 2010 (X in years in both). Are the two reports consistent?",
+    "questionText": "Two analysts fit straight-line trends to the same data on a city's EV registrations. One reports Y = 55 + X with origin 2013; the other reports Y = 49 + X with origin 2010 (X in years in both). Are the two reports consistent?",
     "options": [
-      "No: with origin 2010 the equation should be Y = 49 + 1X",
       "Yes: they describe the same trend line",
+      "No: with origin 2010 the equation should be Y = 52 + X",
       "No: shifting the origin must also change the slope",
-      "No: with origin 2010 the equation should be Y = 58 + 1X"
+      "No: with origin 2010 the equation should be Y = 58 + X"
     ],
-    "answer": "Yes: they describe the same trend line",
+    "answer": "No: with origin 2010 the equation should be Y = 52 + X",
     "solutionSteps": [
-      "[1 mark] Year 2010 has X = −3 on the first scale, so the constant must be 55 + 1 × (−3) = 52, with the slope unchanged; the second report agrees. Correct option: (B)."
+      "[1 mark] Year 2010 has X = −3 on the first scale, so the constant must be 55 + 1 × (−3) = 52, with the slope unchanged; the second report has 49, so it is wrong. Correct option: (B)."
     ],
-    "finalAnswer": "(B) Yes: they describe the same trend line",
+    "finalAnswer": "(B) No: with origin 2010 the equation should be Y = 52 + X",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -7516,15 +7516,15 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A company tracks a car dealer's sales. Year : 2020, 2021, 2022, 2023, 2024; Cars sold (in hundreds) : 21, 22, 23, 24, 41. In 2023 a flood briefly disrupted operations, and that year's figure fell below the general trend. Based on the above information, answer the following questions: (i) Which component of a time series does the 2023 dip represent? (ii) Find the 3-yearly moving average for 2022. (iii)(a) Fit the least-squares trend (origin 2022) and estimate the value for 2028.",
-    "answer": "(i) irregular variation (ii) 23 (iii)(a) Y = 26.2 + 4.2X; 51.4 hundred cars sold",
+    "questionText": "A company tracks a car dealer's sales. Year : 2020, 2021, 2022, 2023, 2024; Cars sold (in hundreds) : 21, 24, 27, 21, 32. In 2023 a flood briefly disrupted operations, and that year's figure fell below the general trend. Based on the above information, answer the following questions: (i) Which component of a time series does the 2023 dip represent? (ii) Find the 3-yearly moving average for 2022. (iii)(a) Fit the least-squares trend (origin 2022) and estimate the value for 2028.",
+    "answer": "(i) irregular variation (ii) 24 (iii)(a) Y = 25 + 1.9X; 36.4 hundred cars sold",
     "solutionSteps": [
       "[1 mark] (i) An unforeseen one-off event: irregular variation.",
-      "[1 mark] (ii) (22 + 23 + 24)/3 = 23.",
-      "[1 mark] (iii)(a) ΣX = 0, Σy = 131, ΣXy = 42, ΣX² = 10: a = 26.2, b = 4.2.",
-      "[1 mark] For 2028, X = 6: Y = 51.4 hundred cars sold."
+      "[1 mark] (ii) (24 + 27 + 21)/3 = 24.",
+      "[1 mark] (iii)(a) ΣX = 0, Σy = 125, ΣXy = 19, ΣX² = 10: a = 25, b = 1.9.",
+      "[1 mark] For 2028, X = 6: Y = 25 + 11.4 = 36.4 hundred cars sold."
     ],
-    "finalAnswer": "(i) irregular variation (ii) 23 (iii)(a) Y = 26.2 + 4.2X; 51.4 hundred cars sold",
+    "finalAnswer": "(i) irregular variation (ii) 24 (iii)(a) Y = 25 + 1.9X; 36.4 hundred cars sold",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -7543,15 +7543,15 @@ export const C12A_TIME_SERIES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Case-Based",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A company tracks a car dealer's sales. Year : 2020, 2021, 2022, 2023, 2024; Cars sold (in hundreds) : 21, 22, 23, 24, 41. In 2023 a flood briefly disrupted operations, and that year's figure fell below the general trend. Based on the above information, answer the following questions: (i) Which component of a time series does the 2023 dip represent? (ii) Find the 3-yearly moving average for 2022. (iii)(b) Fit the least-squares trend (origin 2022) and find the first year in which it reaches 51 hundred cars sold.",
-    "answer": "(i) irregular variation (ii) 23 (iii)(b) Y = 26.2 + 4.2X; 2028",
+    "questionText": "A company tracks a car dealer's sales. Year : 2020, 2021, 2022, 2023, 2024; Cars sold (in hundreds) : 21, 24, 27, 21, 32. In 2023 a flood briefly disrupted operations, and that year's figure fell below the general trend. Based on the above information, answer the following questions: (i) Which component of a time series does the 2023 dip represent? (ii) Find the 3-yearly moving average for 2022. (iii)(b) Fit the least-squares trend (origin 2022) and find the first year in which it reaches 35 hundred cars sold.",
+    "answer": "(i) irregular variation (ii) 24 (iii)(b) Y = 25 + 1.9X; 2028",
     "solutionSteps": [
       "[1 mark] (i) An unforeseen one-off event: irregular variation.",
-      "[1 mark] (ii) (22 + 23 + 24)/3 = 23.",
-      "[1 mark] (iii)(b) ΣX = 0, Σy = 131, ΣXy = 42, ΣX² = 10: a = 26.2, b = 4.2.",
-      "[1 mark] 26.2 + 4.2X ≥ 51 gives X ≥ (51 − 26.2)/4.2 ≈ 5.90, so X = 6: the year 2028."
+      "[1 mark] (ii) (24 + 27 + 21)/3 = 24.",
+      "[1 mark] (iii)(b) ΣX = 0, Σy = 125, ΣXy = 19, ΣX² = 10: a = 25, b = 1.9.",
+      "[1 mark] 25 + 1.9X ≥ 35 gives X ≥ (35 − 25)/1.9 ≈ 5.26, so X = 6: the year 2028."
     ],
-    "finalAnswer": "(i) irregular variation (ii) 23 (iii)(b) Y = 26.2 + 4.2X; 2028",
+    "finalAnswer": "(i) irregular variation (ii) 24 (iii)(b) Y = 25 + 1.9X; 2028",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",

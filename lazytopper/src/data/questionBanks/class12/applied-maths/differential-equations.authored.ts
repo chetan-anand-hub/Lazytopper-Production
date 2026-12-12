@@ -3303,18 +3303,18 @@ export const C12A_DIFFERENTIAL_EQUATIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "An antibiotic in the blood decays continuously at 20% of the amount present per year. How long will it take to fall to 1/4 of its present amount? [Use log 4 = 1.3863]",
+    "questionText": "An antibiotic in the blood decays continuously at 20% of the amount present per hour. How long will it take to fall to 1/4 of its present amount? [Use log 4 = 1.3863]",
     "options": [
-      "about 13.9 years",
-      "about 6.9 years",
-      "about 20.0 years",
-      "about 0.28 years"
+      "about 13.9 hours",
+      "about 6.9 hours",
+      "about 20.0 hours",
+      "about 0.28 hours"
     ],
-    "answer": "about 6.9 years",
+    "answer": "about 6.9 hours",
     "solutionSteps": [
-      "[1 mark] The model is \\(\\frac{dN}{dt}\\) = −0.2N, so N = \\(N_{0}e^{-0.2t}\\); N = N₀/4 gives 0.2t = log 4, so t = 1.3863/0.2 ≈ 6.9 years. Correct option: (B)."
+      "[1 mark] The model is \\(\\frac{dN}{dt}\\) = −0.2N, so N = \\(N_{0}e^{-0.2t}\\); N = N₀/4 gives 0.2t = log 4, so t = 1.3863/0.2 ≈ 6.9 hours. Correct option: (B)."
     ],
-    "finalAnswer": "(B) about 6.9 years",
+    "finalAnswer": "(B) about 6.9 hours",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
