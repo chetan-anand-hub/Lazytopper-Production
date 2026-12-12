@@ -314,7 +314,7 @@ const FINAL_ANSWER_PROMPT_LEGACY =
 // SETUP-B (B5): a wrong final answer is never ticked; the slip that produced it is recorded where it happened.
 const FINAL_ANSWER_PROMPT = SETUP_B_OFF ? FINAL_ANSWER_PROMPT_LEGACY : FINAL_ANSWER_PROMPT_LEGACY.replace(
   'the method marks legitimately earned before it stand.',
-  'the method marks legitimately earned before it stand. The step that STATES a wrong final answer never earns its answer mark and is never ticked: record the slip that produced the wrong answer (copied wrongly = "silly", performed wrongly = "calculation") ON THE STEP WHERE IT HAPPENED — with no such slip recorded, the step stating the wrong answer earns 0.');
+  'the method marks legitimately earned before it stand. The step that STATES a wrong final answer never earns its answer mark unless it follows correctly from a slip recorded earlier (ECF) — the slip is never charged twice: record the slip that produced the wrong answer (copied wrongly = "silly", performed wrongly = "calculation") ON THE STEP WHERE IT HAPPENED; with no such slip recorded, the step stating the wrong answer earns 0 and is never ticked.');
 
 /** GRADER-CREDIT-1 owner ruling A (5 Nov 2026): shared credit for separately required values. Live defect
  *  5 Nov (Worksheet WS-M-MIX-05 Q2): one of two roots right (4 ✓, −4 ✗) lost the whole 1-mark step; the CBSE

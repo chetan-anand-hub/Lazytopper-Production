@@ -34,8 +34,12 @@ const { statusContradiction } = require('./statusContradiction.cjs');
 // Kill switch, read PER GRADE (like GRADER_TYPE_1_DISABLED): GRADER_SETUP_B_DISABLED=1 restores the previous behaviour exactly.
 const setupBDisabled = () => process.env.GRADER_SETUP_B_DISABLED === '1';
 // SETUP-B (B3): a verification / check OF THE ANSWER, by the model's own step description (the field the blank-reason rules
-// read) — "verify", "verification", "checking", "check(s) the answer / solution / result" — never "check the discriminant".
-const VERIFY_STEP = /\b(?:verif(?:y|ies|ied|ying|ication)|checking|checks?\s+(?:of\s+)?(?:the\s+|your\s+|my\s+)?(?:final\s+)?(?:answer|solution|result)s?)\b/i;
+// read) — "verify", "verification", "check(ing) the answer / solution / result", "substituting back to check". Never a
+// root-selection or condition check ("Checking which root is valid", "Checking the condition on length", rejecting −6):
+// that is ordinary working, restored by ECF as before (independent review of #2089, N1: 2.5 -> 1.5 false penalty).
+const VERIFY_STEP = /\b(?:verif(?:y|ies|ied|ying|ication)|check(?:s|ing)?\s+(?:of\s+)?(?:the\s+|your\s+|my\s+)?(?:final\s+)?(?:answer|solution|result)s?|substitut\w*\s+back\b[^.]{0,40}?\bcheck\w*)\b/i;
+const NOT_A_VERIFY_STEP = /\b(?:which\s+(?:root|value|solution)|valid|invalid|reject\w*|condition|admissible|acceptable|discard\w*|cannot\s+be\s+negative|natural\s+number)\b/i;
+const isVerifyStep = (s) => VERIFY_STEP.test(String(s.description || '')) && !NOT_A_VERIFY_STEP.test(String(s.description || ''));
 // SETUP-B (B1, review of #2089): the follow-through is closed only by a MATHS, VALUE-PRODUCING set-up — a step whose work forms
 // an equation / substitution ("=") — never by a wrong REASON in a proof or a Science explanation.
 const REASON_STEP_DESC = /\b(?:reason\w*|justif\w*|explain\w*|explanation|conclu\w*|proofs?|prov(?:e|es|ed|ing)|statement|stat(?:e|es|ing)\s+(?:the\s+)?(?:theorem|property|principle|law))\b/i;
@@ -49,6 +53,8 @@ const valueTokens = (work) => new Set((String(work || '').match(/\b[a-zA-Z]\b|\d
 const usesTokens = (work, tokens) => (String(work || '').match(/\b[a-zA-Z]\b|\d+(?:\.\d+)?/g) || []).some((t) => tokens.has(t.toLowerCase()));
 // SETUP-B (B4, re-review of #2089): the "✓ but the comment says wrong" downgrade stays OFF on Class 10 until a live eval —
 // GRADER_SETUP_B_TICK=1 turns it on; a Class 12 question (examClass 12, stamped server-side) always has it.
+// N4 (independent review of #2089): GRADER_SETUP_B_TICK stays OFF for Class 10. Nothing on dev/class12 imports this file's
+// statusContradiction.cjs — the Class 12 rules use c12Format.cjs's own two-signal detector (checked on dev/class12 1d772669).
 const setupBTickEnabled = (q) => Boolean(q && q.examClass === 12) || process.env.GRADER_SETUP_B_TICK === '1';
 // SETUP-B (B5, review of #2089): the KEY-MISMATCH trigger stays OFF until every surface's per-question key is proven to be that
 // question's own key (Quick Practice passes the bank row's own finalAnswer — quickPracticeSessionService.ts buildBatchQuestionInput
@@ -1755,7 +1761,10 @@ function setupBWrongFinalAnswer(steps, { raw, zeroedBy, keyCheck, finalAnswerCor
   // a key that MATCHES the answer outranks the model's verdict (its "wrong" is then about something else — a rejected root, a term)
   // ONE part only, on either trigger; the key-mismatch trigger only when opted in (setupBKeyMismatchEnabled, above).
   const keyTrigger = keyCheck === 'mismatch' && setupBKeyMismatchEnabled();
-  const wrong = parts.size <= 1 && (keyTrigger || (statedWrong && keyCheck !== 'match'));
+  // independent review of #2089 (N3): the model's stated "wrong" alone is never enough — with NO key comparison (keyCheck 'skip')
+  // a correct S10 = 155 or a ticked Science explanation was zeroed. The stated verdict counts only where the stored key ALSO
+  // says mismatch; with no key (or a key that matches) the question keeps the base behaviour (the −½ cap below).
+  const wrong = parts.size <= 1 && keyCheck === 'mismatch' && (keyTrigger || statedWrong);
   if (!wrong) return null;
   const norm = (t) => String(t || '').replace(/\s+/g, '').toLowerCase();
   const quoted = norm(raw && raw.studentFinalAnswer);
@@ -2160,7 +2169,7 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
         // B4: a step whose own comment says it is wrong (downgraded above) is not restored by follow-through.
         if (s._statusContradiction === 'downgraded') return;
         // B3: a verification / check step applied to a carried wrong value verifies nothing — it is not restored either.
-        if (VERIFY_STEP.test(String(s.description || ''))) return;
+        if (isVerifyStep(s)) return;
       }
       // a step with NO working shown (blank studentWork) carries nothing forward: it stays charged
       if (slipInPart.has(k) && s.studentWork && (s.marksDeducted > 0 || s.marksAwarded < s._available)) s._ecf = true;
