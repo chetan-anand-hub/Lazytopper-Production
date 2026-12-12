@@ -328,12 +328,14 @@ const shasUnder = (extraEnv) => {
   return JSON.parse(out.stdout);
 };
 
+// GRADER-SETUP-B-1 (12 Dec 2026): c701fd66 predates the SETUP-B rulebook text, so a comparison with c701fd66 also sets
+// GRADER_SETUP_B_DISABLED=1 (that switch's own byte-identity is pinned in core.test.cjs §SB.0).
 test('GRADER-HALFMARK-1 kill switches — BOTH set: the rulebook is BYTE-IDENTICAL to trunk c701fd66 on every transport and subject', () => {
-  assert.deepEqual(shasUnder({ GRADER_HALFMARK_1M_DISABLED: '1', GRADER_STATESYM_DISABLED: '1' }), TRUNK_C701_RULEBOOK);
+  assert.deepEqual(shasUnder({ GRADER_HALFMARK_1M_DISABLED: '1', GRADER_STATESYM_DISABLED: '1', GRADER_SETUP_B_DISABLED: '1' }), TRUNK_C701_RULEBOOK);
 });
 
 test('GRADER-HALFMARK-1 kill switches — each alone restores ITS OWN sentences: R1 off leaves only Science/mixed moved (R2); R2 off moves every subject (R1)', () => {
-  const r1Off = shasUnder({ GRADER_HALFMARK_1M_DISABLED: '1' });
+  const r1Off = shasUnder({ GRADER_HALFMARK_1M_DISABLED: '1', GRADER_SETUP_B_DISABLED: '1' }); // compared with c701fd66 below
   const r2Off = shasUnder({ GRADER_STATESYM_DISABLED: '1' });
   const on = shasUnder({});
   for (const k of Object.keys(TRUNK_C701_RULEBOOK)) {
@@ -348,7 +350,7 @@ test('GRADER-HALFMARK-1 kill switches — each alone restores ITS OWN sentences:
 });
 
 test('GRADER-HALFMARK-1 kill switches — the pinned Maths REQUEST (routes/checkSolution.test.cjs §7.1) is trunk\'s sha under GRADER_HALFMARK_1M_DISABLED=1', () => {
-  const env = { ...process.env, GRADER_HALFMARK_1M_DISABLED: '1', GRADER_STATESYM_DISABLED: '1' };
+  const env = { ...process.env, GRADER_HALFMARK_1M_DISABLED: '1', GRADER_STATESYM_DISABLED: '1', GRADER_SETUP_B_DISABLED: '1' };
   delete env.NODE_TEST_CONTEXT;
   delete env.GRADER_SCIFACT_1_DISABLED; delete env.GRADER_TYPE_1_DISABLED; delete env.GRADING_SECOND_LOOK_DISABLED;
   const out = spawnSync(process.execPath, ['--test', '--test-name-pattern=§7.1 ★★ ACCEPTANCE', path.join(__dirname, '..', 'routes', 'checkSolution.test.cjs')], { encoding: 'utf8', env });
