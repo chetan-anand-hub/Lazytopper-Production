@@ -404,6 +404,23 @@ const testSeriesChecks = createTestSeriesChecks({
   readBody: (r) => fairUseModule.preReadGradingBody(r, readJson),
 });
 const entitlementGate = createEntitlementGate({ adminFirestore, firebaseAdmin, telemetry, sendJson, cbqTutorTaste, testSeriesChecks });
+// CHECKS-POLICY-1: marking reports (see services/markingReports.cjs). The paper key comes from testSeriesChecks.paperCheckState.
+const markingReportsLib = require('./services/markingReports.cjs');
+const markingReports = markingReportsLib.createMarkingReports({
+  sendJson,
+  sendJsonWithHeaders: (...a) => sendJsonWithHeaders(...a),
+  readJson,
+  adminFirestore,
+  firebaseAdmin,
+  telemetry,
+  verifiedCaller,
+  requireAdmin: (req) => adminTelemetryRoutes.requireFirebaseAdmin(req),
+  paperCheckState: (uid, worksheetId, premium) => testSeriesChecks.paperCheckState(uid, worksheetId, premium),
+  isPremium: async (uid) => {
+    const snap = await adminFirestore.collection('subscriptions').doc(uid).get();
+    return require('./services/entitlement.cjs').deriveEffectiveTier(snap && snap.exists ? snap.data() || {} : {}, Date.now()).tier === 'premium';
+  },
+});
 // FAIRUSE-TS-OWNER-1: a trial Test Series owner's series paper is minted without the trial paper limit (kill switch
 // FAIRUSE_TS_OWNER_EXEMPT_DISABLED). The same server-truth helper LIMITS-1 uses below.
 const fairUse = createFairUse({
@@ -529,6 +546,8 @@ const paymentRoutes = createPaymentRoutes({
   invoicer: gstInvoicer,
   // CHECKOUT-WHO-2: the webhook runs the guest routes' recipient delivery too (late-bound: guestPayRoutes is built below).
   afterGuestPaid: (input) => guestPayRoutes.afterRecipientPaid(input),
+  // CHECKS-POLICY-1: which per-paper key a Rs 29 re-check order is for (server truth; the order never trusts the body's paper).
+  paperCheckState: (uid, worksheetId, premium) => testSeriesChecks.paperCheckState(uid, worksheetId, premium),
 });
 // PACKS-SERVER-1: the packs a verified student owns. Not behind PACKS_ENABLED (owned packs stay downloadable).
 const packPdfService = createPackPdfService({
@@ -758,6 +777,9 @@ async function handleRequest(req, res) {
       reqPath === '/api/qr-upload/new' ||
       // REVEAL-ANSWER-1: a credentialed POST (the student's own reveal), preflighted like the others.
       reqPath === revealedAnswersLib.REVEAL_ANSWER_PATH ||
+      // CHECKS-POLICY-1: the student's marking report (credentialed POST) and their own list (credentialed GET).
+      reqPath === markingReportsLib.PATHS.create ||
+      reqPath === markingReportsLib.PATHS.mine ||
       // ★ MOUNT IS NOT REACH. The browser sends Authorization on this POST, so
       // without a preflight entry the student's request never leaves the browser.
       reqPath === ACCOUNT_ERASE_PATH ||
@@ -1267,6 +1289,9 @@ async function handleRequest(req, res) {
     return adminTelemetryRoutes.handleGetTokenTelemetry(req, res);
   }
   if (req.method === 'GET' && (reqPath === '/api/admin/students' || reqPath.startsWith('/api/admin/students/'))) return require('./routes/adminStudents.cjs').handleAdminStudents(req, res, { sendJson, sendJsonWithHeaders, firebaseAdmin, adminFirestore, requireAdmin: adminTelemetryRoutes.requireFirebaseAdmin }); // STUDENT-ACTIVITY-1 PR-2: admin "Students" page, READ-ONLY, behind the shared ADMIN_FIREBASE_UIDS gate (see the module)
+  // CHECKS-POLICY-1: "Report a marking issue" (student: create + own list, verified uid) and the admin review list + resolve (SAME
+  // ADMIN_FIREBASE_UIDS gate). A free re-mark adds one check to the paper's per-paper key, decided by the server.
+  if (markingReportsLib.isMarkingReportsPath(req.method, reqPath)) return markingReports.handle(req, res, reqPath);
   if ((req.method === 'GET' && reqPath === '/api/admin/key-disputes') || (req.method === 'POST' && reqPath === '/api/admin/key-disputes/resolve')) return require('./routes/adminKeyDisputes.cjs').handleAdminKeyDisputes(req, res, { sendJson, sendJsonWithHeaders, readJson, adminFirestore, requireAdmin: adminTelemetryRoutes.requireFirebaseAdmin }); // TUTOR-KEY-TRUST-1: disputed answer keys queue, behind the SAME ADMIN_FIREBASE_UIDS gate; same-origin from /admin/students
   if (req.method === 'GET' && reqPath === '/api/admin/ai-cost-daily') return require('./routes/adminAiCostDaily.cjs').handleAdminAiCostDaily(req, res, { sendJson, sendJsonWithHeaders, adminFirestore, requireAdmin: adminTelemetryRoutes.requireFirebaseAdmin }); // COST-TRUTH-1: true daily AI cost (every Gemini call), read-only, SAME ADMIN_FIREBASE_UIDS gate; same-origin from /admin/students
   if (req.method === 'GET' && reqPath === '/api/admin/visit-quality') return require('./routes/adminVisitQuality.cjs').handleAdminVisitQuality(req, res, { sendJson, sendJsonWithHeaders, adminFirestore, requireAdmin: adminTelemetryRoutes.requireFirebaseAdmin }); // QUICK-LEAVE-1: quick-leave rate by source x landing page, read-only, SAME ADMIN_FIREBASE_UIDS gate; same-origin from /admin/students

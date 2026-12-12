@@ -446,7 +446,7 @@ async function handleJsonResponse<T>(res: Pick<Response, "ok" | "status" | "text
     let details: {
       error?: string; message?: string; raw?: string; class?: string; resetAt?: string;
       feature?: string; tier?: string; trialEndedAt?: string; reason?: string;
-      remaining?: unknown; window?: unknown;
+      remaining?: unknown; window?: unknown; code?: string;
     };
     try {
       details = JSON.parse(text);
@@ -490,6 +490,11 @@ async function handleJsonResponse<T>(res: Pick<Response, "ok" | "status" | "text
       throw new AnswerRevealedError(details.error || "You chose to see the answer to this question, so it can't be marked now.");
     }
 
+    // CHECKS-POLICY-1: a paper whose included checks are used (a NEW Board Pass buyer's full paper / chapter test). Expected
+    // operation, not a fault: the server's own plain sentence, no console.error, never the upgrade sheet (the student has the pass).
+    if (res.status === 409 && details?.code === "paper_checks_used") {
+      throw new Error(typeof details.error === "string" && details.error ? details.error : "You've used the checks on this paper.");
+    }
     if (res.status === 409 && details?.error === "trial_limit") {
       throw new FairUseLimitError(
         "trial_limit",

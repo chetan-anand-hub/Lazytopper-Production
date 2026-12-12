@@ -16,7 +16,8 @@
  * the PDF exporter live in src/lib/packs/** and are reached only through dynamic imports.
  */
 import { isCc27ClientEnabled, isCc27FileKey } from "../config/crashCourse";
-import { BUNDLE_CHAPTERS, BUNDLE_MOCKS } from "../lib/packs/packLabels";
+import { BUNDLE_CHAPTERS, BUNDLE_MOCKS, testSeriesChecksCopy } from "../lib/packs/packLabels";
+import { checksAllowedOn, checksOnPaper } from "../lib/checksPolicy/checksPolicy";
 import { FOUNDING_OFFER_LAST_DAY_LABEL, boardPassGstExclusive, buyDisplay, displayPlusGst, foundingOfferOpen, gstBreakdownFor, payDisplay, priceWithGst } from "../config/pricing";
 import { ACTIVITY_TOPIC_SLUGS } from "./activityPages";
 import {
@@ -274,6 +275,8 @@ export interface MyPacks {
   bonusBooks?: string[];
   /** BP-CBQBOOKS-1 - the subjects whose CBQ complete book a running paid Board Pass holder may download (uploaded only); absent otherwise. */
   boardPassBooks?: BoardPassBookSubject[];
+  /** CHECKS-POLICY-1 - a NEW (v2) Board Pass buyer's per-paper check counts; absent for everyone else. */
+  boardPassChecks?: BoardPassChecks;
   /** CC27-SITE-1 - the Crash Course 2027 file keys (`book:<subject>`, `ch:<subject>-<chapter>`) the SERVER says this account may download and that are uploaded; absent otherwise. */
   cc27?: string[];
 }
@@ -303,6 +306,58 @@ export interface TestSeriesFreeTest {
   used: number;
   /** TS-RECHECK-1 on the free paper: its latest check was NOT counted (the sheet could not be read). */
   freeRecheck?: true;
+  /** CHECKS-POLICY-1 (present only while the policy is live / once granted): the server's version and per-class allowances. */
+  policy?: "v1" | "v2";
+  checksPerFullPaper?: number;
+  checksPerChapterPaper?: number;
+  extra?: Readonly<Record<string, number>>;
+  recheckBaseInr?: number;
+}
+
+/** CHECKS-POLICY-1 - the optional policy fields a server status carries -> sane values only. PURE. */
+export function readPolicyFields(raw: unknown): { policy?: "v1" | "v2"; checksPerFullPaper?: number; checksPerChapterPaper?: number; extra?: Record<string, number>; recheckBaseInr?: number } {
+  if (!raw || typeof raw !== "object") return {};
+  const r = raw as Record<string, unknown>;
+  const int = (v: unknown): v is number => typeof v === "number" && Number.isInteger(v) && v > 0 && v < 100;
+  const extra: Record<string, number> = {};
+  if (r.extra && typeof r.extra === "object" && !Array.isArray(r.extra)) {
+    for (const [k, v] of Object.entries(r.extra as Record<string, unknown>)) if (int(v)) extra[k] = v;
+  }
+  return {
+    ...(r.policy === "v1" || r.policy === "v2" ? { policy: r.policy } : {}),
+    ...(int(r.checksPerFullPaper) ? { checksPerFullPaper: r.checksPerFullPaper } : {}),
+    ...(int(r.checksPerChapterPaper) ? { checksPerChapterPaper: r.checksPerChapterPaper } : {}),
+    ...(Object.keys(extra).length > 0 ? { extra } : {}),
+    ...(int(r.recheckBaseInr) ? { recheckBaseInr: r.recheckBaseInr } : {}),
+  };
+}
+
+/**
+ * CHECKS-POLICY-1 - a NEW (v2) Board Pass buyer's per-paper counts (GET /api/packs/mine `boardPassChecks`; absent for everyone else,
+ * so a v1 Board Pass holder's pages stay exactly as they are). Display only: the server decides every grade.
+ */
+export interface BoardPassChecks {
+  policy: "v2";
+  checksPerFullPaper: number;
+  checksPerChapterPaper: number;
+  used: Readonly<Record<string, number>>;
+  extra?: Readonly<Record<string, number>>;
+  recheckBaseInr?: number;
+}
+
+/** The server's `boardPassChecks` -> a sane value, or null. PURE. */
+export function readBoardPassChecks(raw: unknown): BoardPassChecks | null {
+  if (!raw || typeof raw !== "object") return null;
+  const f = readPolicyFields(raw);
+  if (f.policy !== "v2" || !f.checksPerFullPaper || !f.checksPerChapterPaper) return null;
+  const used: Record<string, number> = {};
+  const u = (raw as { used?: unknown }).used;
+  if (u && typeof u === "object") {
+    for (const [k, v] of Object.entries(u as Record<string, unknown>)) {
+      if (k.startsWith("BP|") && typeof v === "number" && Number.isFinite(v) && v > 0) used[k] = Math.min(99, Math.floor(v));
+    }
+  }
+  return { policy: "v2", checksPerFullPaper: f.checksPerFullPaper, checksPerChapterPaper: f.checksPerChapterPaper, used, ...(f.extra ? { extra: f.extra } : {}), ...(f.recheckBaseInr ? { recheckBaseInr: f.recheckBaseInr } : {}) };
 }
 
 /** The server's `freeTest` object -> a sane value, or null (then the page shows today's MCQ-only free test). PURE. */
@@ -312,8 +367,11 @@ export function readTestSeriesFreeTest(raw: unknown): TestSeriesFreeTest | null 
   const paperKey = typeof r.paperKey === "string" && /^TS-[A-Z0-9-]{2,40}$/.test(r.paperKey) ? r.paperKey : r.paperKey === null ? null : undefined;
   if (paperKey === undefined) return null;
   const per = typeof r.checksPerPaper === "number" && Number.isInteger(r.checksPerPaper) && r.checksPerPaper > 0 ? r.checksPerPaper : TEST_SERIES_CHECKS_PER_PAPER;
-  const used = typeof r.used === "number" && Number.isFinite(r.used) && r.used > 0 ? Math.min(per, Math.floor(r.used)) : 0;
-  return { paperKey, checksPerPaper: per, used: paperKey ? used : 0, ...(paperKey && r.freeRecheck === true ? { freeRecheck: true as const } : {}) };
+  // CHECKS-POLICY-1: clamped to THIS paper's allowance (its included checks + any extra granted on it) - v1: `per`, as before.
+  const fields = readPolicyFields(raw);
+  const cap = per + (paperKey && fields.extra ? fields.extra[paperKey] ?? 0 : 0);
+  const used = typeof r.used === "number" && Number.isFinite(r.used) && r.used > 0 ? Math.min(cap, Math.floor(r.used)) : 0;
+  return { paperKey, checksPerPaper: per, used: paperKey ? used : 0, ...(paperKey && r.freeRecheck === true ? { freeRecheck: true as const } : {}), ...fields };
 }
 
 /**
@@ -347,6 +405,12 @@ export interface TestSeriesStatus {
   used: Readonly<Record<string, number>>;
   /** TS-RECHECK-1 - paper keys whose latest check was NOT counted (the sheet could not be read): show the re-upload note. */
   freeRecheck?: Readonly<Record<string, true>>;
+  /** CHECKS-POLICY-1 (present only while the policy is live / once an extra check is granted). */
+  policy?: "v1" | "v2";
+  checksPerFullPaper?: number;
+  checksPerChapterPaper?: number;
+  extra?: Readonly<Record<string, number>>;
+  recheckBaseInr?: number;
 }
 
 /** The server's `testSeries` object -> a sane status, or null. PURE. */
@@ -355,17 +419,19 @@ export function readTestSeriesStatus(raw: unknown): TestSeriesStatus | null {
   const r = raw as { validUntilMs?: unknown; checksPerPaper?: unknown; used?: unknown; freeRecheck?: unknown };
   if (typeof r.validUntilMs !== "number" || !Number.isFinite(r.validUntilMs)) return null;
   const per = typeof r.checksPerPaper === "number" && Number.isInteger(r.checksPerPaper) && r.checksPerPaper > 0 ? r.checksPerPaper : TEST_SERIES_CHECKS_PER_PAPER;
+  // CHECKS-POLICY-1: each count is clamped to THAT paper's allowance (v1: `per`, exactly as before; v2 / extra checks: server fields).
+  const fields = readPolicyFields(raw);
   const used: Record<string, number> = {};
   if (r.used && typeof r.used === "object") {
     for (const [k, v] of Object.entries(r.used as Record<string, unknown>)) {
-      if (typeof v === "number" && Number.isFinite(v) && v > 0) used[k] = Math.min(per, Math.floor(v));
+      if (typeof v === "number" && Number.isFinite(v) && v > 0) used[k] = Math.min(checksAllowedOn({ checksPerPaper: per, ...fields, used: {} }, k), Math.floor(v));
     }
   }
   const freeRecheck: Record<string, true> = {};
   if (r.freeRecheck && typeof r.freeRecheck === "object") {
     for (const [k, v] of Object.entries(r.freeRecheck as Record<string, unknown>)) if (v === true) freeRecheck[k] = true;
   }
-  return { validUntilMs: r.validUntilMs, checksPerPaper: per, used, ...(Object.keys(freeRecheck).length > 0 ? { freeRecheck } : {}) };
+  return { validUntilMs: r.validUntilMs, checksPerPaper: per, used, ...(Object.keys(freeRecheck).length > 0 ? { freeRecheck } : {}), ...fields };
 }
 
 /** TS-RECHECK-1 - the plain note shown when the server did not count a check because the sheet could not be read. */
@@ -404,9 +470,9 @@ export function testSeriesRecheckNote(status: TestSeriesStatus | null | undefine
  */
 export function testSeriesChecksLeftLine(status: TestSeriesStatus | null | undefined, paperKey: string): string | null {
   if (!status || !paperKey) return null;
-  const used = status.used[paperKey] ?? 0;
-  const left = Math.max(0, status.checksPerPaper - used);
-  return `Checks left on this paper: ${left} of ${status.checksPerPaper}`;
+  // CHECKS-POLICY-1: THIS paper's allowance (a v2 owner's full paper: 1; extra checks added) - v1 is checksPerPaper, as before.
+  const { left, allowed } = checksOnPaper(status, paperKey);
+  return `Checks left on this paper: ${left} of ${allowed}`;
 }
 
 /** A credit only when every field is a sane server number; anything else is no credit. */
@@ -531,7 +597,7 @@ export async function fetchMyPacks(): Promise<MyPacks> {
     }
     throw new Error(`request failed: ${res.status}`);
   }
-  const json = (await res.json()) as { packs?: unknown; licensee?: { name?: unknown; email?: unknown; phone?: unknown }; boardPassCredit?: unknown; tutorTaste?: unknown; ownsTestSeries?: unknown; testSeries?: unknown; freeTest?: unknown; bonusBooks?: unknown; boardPassBooks?: unknown; cc27?: unknown };
+  const json = (await res.json()) as { packs?: unknown; licensee?: { name?: unknown; email?: unknown; phone?: unknown }; boardPassCredit?: unknown; tutorTaste?: unknown; ownsTestSeries?: unknown; testSeries?: unknown; freeTest?: unknown; bonusBooks?: unknown; boardPassBooks?: unknown; cc27?: unknown; boardPassChecks?: unknown };
   const packs = Array.isArray(json.packs) ? json.packs.map(readOwned).filter((p): p is OwnedPack => p !== null) : [];
   const licensee: PackLicensee = {
     name: typeof json.licensee?.name === "string" ? json.licensee.name : "",
@@ -554,6 +620,8 @@ export async function fetchMyPacks(): Promise<MyPacks> {
   const boardPassBooks = readBoardPassBooks(json.boardPassBooks);
   // CC27-SITE-1: only well-formed file keys, and nothing at all while the client kill switch is on.
   const cc27 = isCc27ClientEnabled() && Array.isArray(json.cc27) ? [...new Set(json.cc27.filter(isCc27FileKey))] : [];
+  // CHECKS-POLICY-1: a NEW Board Pass buyer's per-paper counts (display only).
+  const boardPassChecks = readBoardPassChecks(json.boardPassChecks);
   return {
     packs,
     licensee,
@@ -566,6 +634,7 @@ export async function fetchMyPacks(): Promise<MyPacks> {
     ...(bonusBooks.length > 0 ? { bonusBooks } : {}),
     ...(boardPassBooks.length > 0 ? { boardPassBooks } : {}),
     ...(cc27.length > 0 ? { cc27 } : {}),
+    ...(boardPassChecks ? { boardPassChecks } : {}),
   };
 }
 
@@ -607,7 +676,7 @@ export function packCheckoutDescription(sku: PackSku, target: string | undefined
     case "pack_bundle":
       return `Maths + Science Bundle · all ${BUNDLE_CHAPTERS} chapters + ${BUNDLE_MOCKS} mocks`;
     case "test_series":
-      return `Test Series Pack · Maths + Science · written answers checked step by step, ${TEST_SERIES_CHECKS_PER_PAPER} checks per paper`;
+      return `Test Series Pack · Maths + Science · written answers checked step by step, ${testSeriesChecksCopy()}`;
   }
 }
 

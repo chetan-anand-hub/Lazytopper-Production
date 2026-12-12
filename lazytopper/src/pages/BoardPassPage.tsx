@@ -42,6 +42,7 @@ import BoardsCountdownStrip from "../components/urgency/BoardsCountdownStrip";
 import ParentReturnLink from "../components/parents/ParentReturnLink";
 import PublicLegalFooter from "../components/ux/PublicLegalFooter";
 import SalesFaq from "../components/salesPages/SalesFaq";
+import { checksPolicyLive, CHECKS_FAQ_A, CHECKS_FAQ_Q } from "../lib/checksPolicy/checksPolicy"; // CHECKS-POLICY-1
 import SalesStickyBar, { boardPassStickyCopy } from "../components/salesPages/SalesStickyBar";
 import { useDesktopLayout } from "../components/salesPages/useDesktopLayout";
 import {
@@ -310,7 +311,8 @@ export default function BoardPassPage() {
   else trialAction = trialState("You've used your free trial.", false);
 
   const payForChild = paymentsOn && (checkoutWho || isParentPayClientEnabled()) ? payForChildAnswer(checkoutWho) : null;
-  const faq: SalesFaqItem[] = [FAQ_SUBSCRIPTION, ...(payForChild ? [{ q: FAQ_PAY_FOR_CHILD_Q, a: payForChild }] : []), BP_FAQ_BASIC, fairUseFaq()];
+  // CHECKS-POLICY-1: from the cutoff, the per-paper check allowance for NEW buyers (1 per full paper, 2 per chapter test, Rs 29 re-check).
+  const faq: SalesFaqItem[] = [FAQ_SUBSCRIPTION, ...(payForChild ? [{ q: FAQ_PAY_FOR_CHILD_Q, a: payForChild }] : []), BP_FAQ_BASIC, ...(checksPolicyLive() ? [{ q: CHECKS_FAQ_Q, a: CHECKS_FAQ_A }] : []), fairUseFaq()];
 
   const video = <PricingProof />;
 

@@ -988,13 +988,34 @@ const R1_CONTENTS_SHA256 = SCIFACT_OFF
   : (process.env.GRADER_TYPE_1_DISABLED === '1'
     ? (LOOK2_OFF ? 'c4f9855805ddc763f9e1b7696944d1f42f42c0c643206bf3c7d42321b43c7e5c' : '67542043ea541042c1d5a52e7918fdf7e131c7054cbfbc5b26a9de8a218e049b')
     : (LOOK2_OFF ? '4909d5ddbc5ce64a8e237e0d519cc3eede54962163dfeff0f5892f1ca28cf2d8' : 'd956afda5e8f82e333a203d02282656bd85176ac1da6f4b5a9d9b9444f08a504'));
-const NO_UPLOADS_CONTENTS_SHA256 = !HALFMARK_1M_OFF ? R1_CONTENTS_SHA256 : SCIFACT_OFF
+const PRE_SETUP_B_CONTENTS_SHA256 = !HALFMARK_1M_OFF ? R1_CONTENTS_SHA256 : SCIFACT_OFF
   ? (process.env.GRADER_TYPE_1_DISABLED === '1'
     ? (LOOK2_OFF ? 'c9c7d082996e62ca538d48ff795b3b0d58713dbbc6b0fb62e56dd4e60eb48860' : '30cafe67f5b295207dab42af6f5b87669cf74f7553409e4408e5466944b346be')
     : (LOOK2_OFF ? '3c7f7797cf7f76dbeec275515c320bc2dff56b54a0fe46dee522e66d87503fa5' : 'd5d0008055c1c8b7b04ef835db3d7c3bf10c43a0981238ad5c865859a8d261fb'))
   : (process.env.GRADER_TYPE_1_DISABLED === '1'
     ? (LOOK2_OFF ? '7c9d1d79be49f0a4c8f3d09cfd122428190071fc2e2ffe5037570557fcdf3d38' : '5e61fbc54385554594757a3d4beef52a0ce61eab7aecd6f527569d9a045f998e')
     : (LOOK2_OFF ? '9c9d2ad90a9d3aee669db04b4f96899d7a5e5a21a2a104b1564ef468375ce061' : 'b62ba756a93bf7197c9f2467a93151186f96113e901a201358ef34abfe26bf52'));
+
+// GRADER-SETUP-B-1 (owner rulings 12 Dec 2026, option B — supersedes ruling 3): ERROR CARRIED FORWARD (c)/(d), the DEPARTURE heading,
+// PARTS, case law 1/6/11, S5, the CHEMICAL EQUATIONS pointer and one FINAL ANSWER sentence are re-stated in the ONE rulebook (every
+// transport moved together). GRADER_SETUP_B_DISABLED=1 restores the PREVIOUS shas above BYTE-FOR-BYTE, in all sixteen combinations
+// with the four older switches (measured 12 Dec 2026, every combination). With the switch unset, the pins below, by the same
+// combinations: [SCIFACT_OFF][TYPE_1_OFF][LOOK2_OFF][HALFMARK_1M_OFF]. Re-measured 12 Dec 2026 (setupb fix: ERROR CARRIED FORWARD (c) now says
+// independent correct work stays its own step and is never merged into the wrong step, a scheme value point bundling both is split;
+// review N2: the FINAL ANSWER sentence names the ECF exception; the kill switch is unchanged).
+const SETUP_B_OFF = process.env.GRADER_SETUP_B_DISABLED === '1';
+const SETUP_B_SHAS = {
+  '0000': '8148bf4da2a0d863bd0d37b6ae5bfaf535cfac0db6c7398731aea24c49911a1f', '0001': '427cd1815810f7667dd1e3d7b831ae0424927642facdafa8bf7528e895732579',
+  '0010': '4d01a9f01cf027295e30035c574a6f691e9d8812ca23b76b52d0a9f2f5d165f1', '0011': '236f35f418919aa6464149bee2f385c2249a6d9c03db767b419bcf3dfa066c6e',
+  '0100': 'd33096c1d8be9edbc77262e5f594ed343ab931a9cc0d7f573197c7e4b4ddc69c', '0101': 'e8139db1ea3fda3fe6435c3e78e1130ef0eb93cf02b8713501a1a8b10d22b182',
+  '0110': 'cc5213b5a299150e55bcd2647b7b490787423e10d67fa91612fb49230b7e71ce', '0111': '7f9bd0c51a44ff793c817166267810c0064794a9cda1e120866f80fa051fe013',
+  '1000': '7261bb35d2e3e8df1a6106112aa9ca868e210cf2bcbb95a3a72bb081c7494be3', '1001': 'b6803bdea3fa9d3b9208d31ffdb9ebd3a8e3821d33e1e5e8ca95c90b17e98f82',
+  '1010': 'c0dc9c3a6367aa5de5ed5c44bf4623a1be04ac77a1d3253496acd382f5e55f9c', '1011': 'a24096e1d0722db1d1affe6486b3cf3ce729391151e8308ef20c77615d5ca5d7',
+  '1100': '41c0a06339026e3dc137aeb8a7d700835d84a45be086c98b713ceadaa4a7bb35', '1101': 'e5396a6b8f58f0fa9f9aee249e081dffa68c37dce0f1f3a868b9634dc4205f25',
+  '1110': 'e6b04f76aca4c676eb8c32b5e85a3b8df45592e9c30710a9e8fd948d762c1c07', '1111': 'ec0758fbe1027b46bfd7b047ec9e66c2edf70fbe6525e1f4d28dd649c1898266',
+};
+const NO_UPLOADS_CONTENTS_SHA256 = SETUP_B_OFF ? PRE_SETUP_B_CONTENTS_SHA256
+  : SETUP_B_SHAS[[SCIFACT_OFF, process.env.GRADER_TYPE_1_DISABLED === '1', LOOK2_OFF, HALFMARK_1M_OFF].map((b) => (b ? '1' : '0')).join('')];
 
 const PINNED_REQ = () => ({
   worksheetId: 'ws-pin',

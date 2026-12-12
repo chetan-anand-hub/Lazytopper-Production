@@ -328,7 +328,12 @@ test('grader: a C12 request says "CBSE Class 12 board examiner"; Class 10 (and a
   // C12-GRADER-RULES-1: the Class 12 conventions block (rules.cjs CLASS12_MATHS_RULES) is the only other difference.
   const block = JSON.stringify('\n\n' + require('../grading/rules.cjs').CLASS12_MATHS_RULES).slice(1, -1);
   assert.ok(c12.includes(block), 'the Class 12 conventions block is rendered for a Class 12 paper');
-  assert.equal(c12.replace(block, '').replace('Class 12', 'Class 10'), c10, 'the class word and the Class 12 block are the ONLY differences');
+  // SYNC-TRUNK-2: GRADER-SETUP-B-1 (#2089) re-worded five of Class 10's numbered rules; a Class 12 paper keeps the pre-SETUP-B text
+  // dev/class12 shipped, i.e. Class 10's rulebook as it renders with GRADER_SETUP_B_DISABLED=1 (read at process start).
+  const script = "const {buildGradingContents}=require('../grading/prompt.cjs');process.stdout.write(JSON.stringify(buildGradingContents({questions:[{qNumber:1,questionText:'Q?',topic:'t',marks:3}],uploadByNumber:new Map(),document:null,subject:'maths',nonce:'n0nce',buildGeminiImagePart:()=>({}),autoDetect:null}).contents));";
+  const legacyC10 = require('node:child_process').spawnSync(process.execPath, ['-e', script], { cwd: __dirname, env: { ...process.env, GRADER_SETUP_B_DISABLED: '1' }, encoding: 'utf8' }).stdout;
+  assert.match(legacyC10, /You are a CBSE Class 10 board examiner/);
+  assert.equal(c12.replace(block, '').replace('Class 12', 'Class 10'), legacyC10, 'the class word and the Class 12 block are the ONLY differences from the pre-SETUP-B Class 10 rulebook');
 });
 
 test('locate: the wording follows the class; Class 10 unchanged', () => {

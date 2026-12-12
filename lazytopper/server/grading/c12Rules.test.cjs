@@ -24,6 +24,17 @@ const build = (examClass, subject, extra) => buildGradingContents({
   buildGeminiImagePart: () => ({ inlineData: { mimeType: 'stub', data: 'stub' } }), ...extra,
 });
 const allText = (contents) => JSON.stringify(contents);
+// SYNC-TRUNK-2: Class 10's rulebook as it renders with GRADER_SETUP_B_DISABLED=1 (rules.cjs reads that switch at process start).
+const LEGACY_C10 = (() => {
+  const script = "const {buildGradingContents}=require('./prompt.cjs');" +
+    "const Q=" + JSON.stringify(Q) + ";const T={typedOnly:{},perQuestionParts:{uploadByNumber:new Map([[1,{imageBase64:'AA',imageMimeType:'image/jpeg'}]])},document:{document:{imageBase64:'AA',imageMimeType:'application/pdf'}}};" +
+    "const out={};for(const [n,x] of Object.entries(T))for(const s of ['Maths','','Applied Mathematics'])for(const ec of [null,10])" +
+    "out[n+'|'+s+'|'+ec]=buildGradingContents({questions:[{...Q,...(ec?{examClass:ec}:{})}],uploadByNumber:new Map(),document:null,subject:s,nonce:'n0nce',buildGeminiImagePart:()=>({inlineData:{mimeType:'stub',data:'stub'}}),...x}).rulebook;" +
+    "process.stdout.write(JSON.stringify(out));";
+  const r = spawnSync(process.execPath, ['-e', script], { cwd: __dirname, env: { ...process.env, GRADER_SETUP_B_DISABLED: '1' }, encoding: 'utf8' });
+  return JSON.parse(r.stdout);
+})();
+const legacyC10 = (ec, subject, transport) => LEGACY_C10[transport + '|' + subject + '|' + (ec || null)];
 
 test('the block is rendered for a Class 12 paper on EVERY transport and subject mode; never for Class 10 or an unmarked request', () => {
   for (const [name, extra] of Object.entries(TRANSPORTS)) {
@@ -34,8 +45,10 @@ test('the block is rendered for a Class 12 paper on EVERY transport and subject 
       for (const ec of [undefined, 10]) {
         const c10 = build(ec, subject, extra);
         assert.ok(!allText(c10.contents).includes(HEAD), name + '/' + subject + ': Class 10 never carries the block');
-        assert.equal(c12.rulebook.replace('\n\n' + BLOCK, '').replace(/Class 12/g, 'Class 10'), c10.rulebook,
-          name + '/' + subject + ': the class word(s) and the block are the ONLY differences');
+        // SYNC-TRUNK-2: since GRADER-SETUP-B-1 (#2089) re-worded five of Class 10's numbered rules, a Class 12 rulebook is Class 10's
+        // as it renders with GRADER_SETUP_B_DISABLED=1 (the pre-SETUP-B text dev/class12 shipped) + the class word(s) + the block.
+        assert.equal(c12.rulebook.replace('\n\n' + BLOCK, '').replace(/Class 12/g, 'Class 10'), legacyC10(ec, subject, name),
+          name + '/' + subject + ': the class word(s) and the block are the ONLY differences from the pre-SETUP-B Class 10 rulebook');
       }
     }
   }
@@ -90,9 +103,11 @@ test('kill switch GRADER_C12_RULES_DISABLED=1 omits the block (Class 12 renders 
   const run = (env) => JSON.parse(spawnSync(process.execPath, ['-e', script], { cwd: __dirname, env: { ...process.env, ...env }, encoding: 'utf8' }).stdout);
   const [off12, off10] = run({ GRADER_C12_RULES_DISABLED: '1' });
   const [on12, on10] = run({ GRADER_C12_RULES_DISABLED: '' });
+  // SYNC-TRUNK-2: a Class 12 paper keeps the pre-SETUP-B numbered rules, i.e. Class 10's as rendered with GRADER_SETUP_B_DISABLED=1.
+  const [, legacy10] = run({ GRADER_C12_RULES_DISABLED: '1', GRADER_SETUP_B_DISABLED: '1' });
   assert.ok(!off12.includes(HEAD));
   assert.ok(on12.includes(HEAD));
-  assert.equal(off12.replace(/Class 12/g, 'Class 10'), off10);
+  assert.equal(off12.replace(/Class 12/g, 'Class 10'), legacy10);
   assert.equal(off10, on10, 'Class 10 is the same with the switch on or off');
 });
 

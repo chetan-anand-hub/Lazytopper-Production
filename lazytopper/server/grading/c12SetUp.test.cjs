@@ -134,7 +134,16 @@ test('Class 12 (ruling 3): a check step applied to a carried wrong value is not 
     st(2, 1, 0, 'incorrect', '× the values do not satisfy the equations', { description: 'Verification of the solution' }),
   ] };
   assert.equal(run(Q(2), raw, 12).annotatedSteps[1].marksAwarded, 0);
-  assert.equal(run(Q(2), raw, null).annotatedSteps[1].marksAwarded, 1, 'Class 10 unchanged (ECF restores)');
+  // SYNC-TRUNK-2: Class 10 now follows trunk's GRADER-SETUP-B-1 B3 (#2089) — a verification step on a carried wrong value is not
+  // restored either; GRADER_SETUP_B_DISABLED=1 (read per grade) restores Class 10's previous ECF restore exactly.
+  assert.equal(run(Q(2), raw, null).annotatedSteps[1].marksAwarded, 0, 'Class 10: trunk SETUP-B B3');
+  const prev = process.env.GRADER_SETUP_B_DISABLED;
+  process.env.GRADER_SETUP_B_DISABLED = '1';
+  try {
+    assert.equal(run(Q(2), raw, null).annotatedSteps[1].marksAwarded, 1, 'Class 10 with SETUP-B off: ECF restores, as before');
+  } finally {
+    if (prev === undefined) delete process.env.GRADER_SETUP_B_DISABLED; else process.env.GRADER_SETUP_B_DISABLED = prev;
+  }
 });
 
 test('Class 12 final-answer guard: without a set-up error, a full-mark answer step whose values the key rejects loses ½; an earlier value slip (ECF) keeps it', () => {

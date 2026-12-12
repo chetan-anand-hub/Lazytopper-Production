@@ -4,6 +4,7 @@
  */
 import { desktopTopicBySlug } from "../desktop/topics";
 import { VALIDITY_LABEL, VALIDITY_LONG, VALIDITY_SHORT } from "../../config/validity";
+import { checksPolicyLive, NEW_BUYER_CHECKS_EXPLAINER, NEW_BUYER_CHECKS_SHORT } from "../checksPolicy/checksPolicy";
 
 /** The pack tiers' shared name for the both-subjects pack (the sku stays `pack_bundle`). */
 export const BUNDLE_NAME = "Maths + Science Bundle";
@@ -21,13 +22,27 @@ export const MOCKS_PER_SUBJECT = 8;
  * (lib/testSeries/testSeries.ts seriesTotals / seriesContentsLine / testSeriesPackLine), never typed here.
  */
 export const TEST_SERIES_NAME = "Test Series Pack";
-export const TEST_SERIES_CHECKS_PER_PAPER_COPY = "2 checks per paper";
+/** Today's words (existing buyers; and every page until the owner sets the CHECKS-POLICY-1 cutoff). */
+export const TEST_SERIES_CHECKS_PER_PAPER_COPY_V1 = "2 checks per paper";
+/**
+ * CHECKS-POLICY-1 (owner ruling 6, 12 Dec 2026): from the cutoff the SELLING words say "1 check per full paper, 2 per chapter test"
+ * (lib/checksPolicy). Read once when the module loads (a page open across the cutoff switches on its next load).
+ */
+export function testSeriesChecksCopy(live: boolean = checksPolicyLive()): string {
+  return live ? NEW_BUYER_CHECKS_SHORT : TEST_SERIES_CHECKS_PER_PAPER_COPY_V1;
+}
+export const TEST_SERIES_CHECKS_PER_PAPER_COPY = testSeriesChecksCopy();
 /** TS-UX-PAGE-1 (owner, 19 Nov 2026): the ONE validity phrase for the Test Series, on every surface. */
 /** TS-UX-PAGE-1: the ONE wording for which sections the written check covers. */
 export const TEST_SERIES_WRITTEN_SECTIONS = "Sections B\u2013D (B\u2013E in full-length tests)";
 /** TS-UX-PAGE-1: what "2 checks per paper" means, said before buying (/test-series, /pricing, /packs). */
-export const TEST_SERIES_CHECKS_EXPLAINER =
+export const TEST_SERIES_CHECKS_EXPLAINER_V1 =
   "Each paper can be checked twice: upload your answers, see your marks, then fix and upload once more. If we can't read your photo, that check isn't counted.";
+/** CHECKS-POLICY-1: the explainer for NEW buyers once the cutoff has passed (lib/checksPolicy). */
+export function testSeriesChecksExplainer(live: boolean = checksPolicyLive()): string {
+  return live ? NEW_BUYER_CHECKS_EXPLAINER : TEST_SERIES_CHECKS_EXPLAINER_V1;
+}
+export const TEST_SERIES_CHECKS_EXPLAINER = testSeriesChecksExplainer();
 export const BUNDLE_MOCKS = MOCKS_PER_SUBJECT * 2;
 
 /** Mock paper pattern shown for Maths (Standard, subject code 041). */

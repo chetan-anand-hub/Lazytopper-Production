@@ -54,6 +54,9 @@ const { createRateLimiter } = require('../services/rateLimiter.cjs');
 // TOPUP-1 (DARK): the extra-usage packs. Everything below is behind PAYMENTS_ENABLED AND TOPUP_ENABLED.
 const { TOPUP_PRODUCTS, isTopupProduct, boardPassChargeFor, chargeFor } = require('../services/passPricing.cjs');
 const { grantTopup, TopupInputError, isTopupFlagOn } = require('../services/usageCredit.cjs');
+// CHECKS-POLICY-1: the Rs 29 + GST re-check of one full paper (services/recheckTopup.cjs). Sold only while the policy is live.
+const { isRecheckProduct, recheckTargetOf, recheckEligibility, grantRecheck, RecheckGrantInputError } = require('../services/recheckTopup.cjs');
+const { recheckOnSale, RECHECK_BASE_INR } = require('../services/checksPolicy.cjs');
 const { deriveEffectiveTier } = require('../services/entitlement.cjs');
 // PACKS-SERVER-1 (DARK): one-time PDF packs. Behind PAYMENTS_ENABLED AND PACKS_ENABLED=1.
 const { packBaseInrAt, isPackProduct, isPackOnSale, validateTarget, packIdFor, isAlreadyOwned } = require('../services/packProducts.cjs');
@@ -482,6 +485,11 @@ function createPaymentRoutes(deps = {}) {
     invoicer,
     /** SERVER-EVENTS-1 - optional serverEvents service (Meta CAPI + GA4 MP). Absent -> nothing. Only ever called through `fire`. */
     serverEvents,
+    /**
+     * CHECKS-POLICY-1 - optional async (uid, worksheetId, premium) => { key, cls, allowed, used } | null (testSeriesChecks.paperCheckState):
+     * which per-paper key a re-check order is for. Absent -> no re-check is sold (404, like an unknown route).
+     */
+    paperCheckState,
   } = deps;
 
   /**
@@ -492,7 +500,7 @@ function createPaymentRoutes(deps = {}) {
   function sendReceipt(orderId, paymentId, payment, passType) {
     // GST-INVOICE-1: the invoice (if invoicing is on) is issued first, so the receipt can link it; a top-up gets no
     // receipt but still reaches the invoicer (which HOLDS it: no SAC is configured for a top-up).
-    const wantsReceipt = !!receiptEmailer && typeof receiptEmailer.sendForPayment === 'function' && !isTopupProduct(passType);
+    const wantsReceipt = !!receiptEmailer && typeof receiptEmailer.sendForPayment === 'function' && !isTopupProduct(passType) && !isRecheckProduct(passType);
     const email = payment && typeof payment.email === 'string' ? payment.email : '';
     // SERVER-EVENTS-1: fire and forget, once per order (the service claims a marker on the paid order doc). Cannot throw here.
     if (serverEvents) fireServerEvent(() => serverEvents.orderPaid({ orderId, payment }));
@@ -685,6 +693,8 @@ function createPaymentRoutes(deps = {}) {
     if (!body) return undefined;
     const passType = body.passType;
     const isTopup = isTopupProduct(passType);
+    // CHECKS-POLICY-1: the re-check is its own branch, decided and stored entirely here (never a pass, a pack or a top-up).
+    if (isRecheckProduct(passType)) return handleRecheckOrder(req, res, uid, keys, body);
     // PACKS-SERVER-1 dark proof: with PACKS_ENABLED off a pack key is NOT a pack - it falls through to the
     // unknown-passType 400 below, byte for byte what any unknown key gets.
     // TS-PACK-1: `isPackOnSale` is PACKS_ENABLED plus the Test Series Pack's own kill switch (TS_PACK_DISABLED) - a pack that
@@ -915,6 +925,87 @@ function createPaymentRoutes(deps = {}) {
   }
 
   /**
+   * CHECKS-POLICY-1 - POST /api/pay/order { passType: "recheck_29", packTarget: <worksheetId> }. The SERVER decides which paper key it
+   * is (paperCheckState), that it is a FULL paper whose included checks are used, and the price (Rs 29 base + GST from the server
+   * table). The key is stored ON the order; the grant reads only the stored order. No open-order reuse (one order per tap is the
+   * browser's dedupe; an unpaid order lapses and grants nothing).
+   */
+  async function handleRecheckOrder(req, res, uid, keys, body) {
+    if (!recheckOnSale(env, now()) || typeof paperCheckState !== 'function') return sendJson(res, 404, NOT_FOUND_BODY);
+    const worksheetId = recheckTargetOf(body.packTarget);
+    if (!worksheetId) {
+      emit('payments.order.recheck_bad_target');
+      return sendJson(res, 400, { ok: false, error: 'invalid_pack_target' });
+    }
+    let state;
+    try {
+      const snap = await adminFirestore.collection(SUBSCRIPTIONS_COLLECTION).doc(uid).get();
+      const stored = snap && snap.exists ? snap.data() || {} : {};
+      const premium = deriveEffectiveTier(stored, now()).tier === 'premium';
+      state = await paperCheckState(uid, worksheetId, premium);
+    } catch (e) {
+      // Fail CLOSED: without the paper's count we cannot promise the student is paying for something.
+      emit('payments.order.recheck_read_failed');
+      console.error('[pay/order] re-check read failed:', e && e.message);
+      return sendJson(res, 500, { ok: false, error: 'Could not price this re-check.' });
+    }
+    const ok = recheckEligibility(state);
+    if (!ok.ok) {
+      emit(`payments.order.recheck_refused.${ok.reason}`);
+      return sendJson(res, 409, {
+        ok: false,
+        error: ok.reason === 'checks_left' ? 'checks_left' : 'not_rechecked',
+        message: ok.reason === 'checks_left' ? 'This paper still has a check left - upload your answers to use it.' : 'Only a full paper you own can be re-checked.',
+      });
+    }
+    const quote = tableQuote(RECHECK_BASE_INR, now());
+    const gstBuyer = gstBuyerFromBody(body.gstBuyer);
+    for (const d of gstBuyer.dropped) emit(`payments.order.gst_buyer_dropped.${d}`);
+    if (require('../services/stagingMode.cjs').uidRefused(uid, { env })) return sendJson(res, 403, { ok: false, error: 'staging_uid_not_allowed' }); // STAGING-SWITCH-1
+    if (require('../services/stagingMode.cjs').liveKeyRefused(keys, { env })) return sendJson(res, 503, { ok: false, error: 'staging_live_keys_refused' }); // STAGING-SWITCH-1
+    let created;
+    try {
+      created = await razorpay(keys, 'POST', '/orders', {
+        amount: quote.amountPaise,
+        currency: CURRENCY,
+        notes: { uid, passType: body.passType, recheckPaperKey: state.key },
+      });
+    } catch (e) {
+      emit('payments.order.razorpay_unreachable');
+      console.error('[pay/order] razorpay unreachable:', e && e.message);
+      return sendJson(res, 502, { ok: false, error: 'Payment provider is unreachable.' });
+    }
+    const order = created.json || {};
+    if (!created.ok || typeof order.id !== 'string' || !ID_PATTERN.test(order.id) || order.amount !== quote.amountPaise || order.currency !== CURRENCY) {
+      emit('payments.order.razorpay_refused');
+      console.error('[pay/order] razorpay refused the order, status', created.status);
+      return sendJson(res, 502, { ok: false, error: 'Payment provider refused the order.' });
+    }
+    try {
+      await adminFirestore.collection(PAY_ORDERS_COLLECTION).doc(order.id).set({
+        uid,
+        passType: body.passType,
+        amountPaise: quote.amountPaise,
+        recheckPaperKey: state.key,
+        recheckWorksheetId: worksheetId,
+        recheckProduct: state.product === 'board_pass' ? 'board_pass' : 'test_series',
+        ...gstOrderFields(quote),
+        ...gstBuyer.fields,
+        ...orderSourceField(body, env),
+        offerKey: null,
+        status: 'created',
+        createdAt: new Date(now()),
+      });
+    } catch (e) {
+      emit('payments.order.store_failed');
+      console.error('[pay/order] could not store the order:', e && e.message);
+      return sendJson(res, 500, { ok: false, error: 'Could not record the order.' });
+    }
+    emit('payments.order.recheck_created');
+    return sendJson(res, 200, { ok: true, orderId: order.id, keyId: keys.keyId, amountPaise: quote.amountPaise, ...gstResponseFields(quote, 0, {}) });
+  }
+
+  /**
    * The payment as Razorpay reports it, captured if it was only authorized.
    * Returns { payment } or { error: reason, upstream: bool }.
    */
@@ -1075,6 +1166,22 @@ function createPaymentRoutes(deps = {}) {
         emit(`payments.${scope}.grant_failed`);
         console.error(`[pay/${scope}] pack grant failed:`, e && e.message);
         return sendJson(res, 500, { ok: false, error: 'Pack grant failed' });
+      }
+    }
+    if (isRecheckProduct(passType)) {
+      // CHECKS-POLICY-1: a paid re-check is ALWAYS granted (one extra check on the paper the STORED order names), even if the sale was
+      // switched off after the order was made. Never a pass, a pack or a top-up. Idempotent on the payment id.
+      try {
+        const granted = await grantRecheck({ db: adminFirestore, uid, orderId, paymentRef: paymentId, nowMs: now() });
+        emit(granted.replayed ? `payments.${scope}.recheck_replayed` : granted.duplicate ? `payments.${scope}.recheck_duplicate_payment` : `payments.${scope}.recheck_granted`);
+        if (extra && extra.counter) emit(extra.counter);
+        const body = { ok: true, replayed: granted.replayed, recheck: true, paperKey: granted.paperKey, ...(granted.duplicate ? { duplicate: true } : {}) };
+        return sendJson(res, 200, extra && extra.body ? { ...body, ...extra.body } : body);
+      } catch (e) {
+        if (e instanceof RecheckGrantInputError) return reject(res, scope, 'grant_refused', refusedCtx(e));
+        emit(`payments.${scope}.grant_failed`);
+        console.error(`[pay/${scope}] re-check grant failed:`, e && e.message);
+        return sendJson(res, 500, { ok: false, error: 'Re-check grant failed' });
       }
     }
     if (isTopupProduct(passType)) {
@@ -1380,6 +1487,18 @@ function createPaymentRoutes(deps = {}) {
           packId: packIdFor(order.passType, order.packTarget),
           sku: order.passType,
           target: validateTarget(order.passType, order.packTarget),
+          paymentId: typeof order.paymentId === 'string' ? order.paymentId : null,
+          amountInr,
+        });
+      }
+      // CHECKS-POLICY-1: a paid re-check reports the paper it added a check to (never a pass).
+      if (isRecheckProduct(order.passType)) {
+        emit('payments.status.paid');
+        return sendJson(res, 200, {
+          ok: true,
+          state: 'paid',
+          recheck: true,
+          paperKey: typeof order.recheckPaperKey === 'string' ? order.recheckPaperKey : null,
           paymentId: typeof order.paymentId === 'string' ? order.paymentId : null,
           amountInr,
         });
