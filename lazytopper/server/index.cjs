@@ -331,6 +331,12 @@ const routeDeps = {
   revealedAnswers,
   sendJson, sendJsonWithHeaders, readJson: cachedReadJson(readJson),
   callGemini, callClaude,
+  // GRADING-COST-1 (owner, 12 Dec 2026): the explicit context cache the grading core keeps a paper's shared prefix in
+  // (server/grading/core.cjs). Kill switch: GRADING_DOC_CACHE_DISABLED=1.
+  geminiCache: {
+    create: (model, contents, cfg) => geminiClientModule.createCachedContent(model, contents, cfg),
+    remove: (name) => geminiClientModule.deleteCachedContent(name),
+  },
   GEMINI_MODEL: config.GEMINI_MODEL,
   GEMINI_TUTOR_MODEL: config.GEMINI_TUTOR_MODEL,
   // GRADER-CORE-1 PR-2 (D17): the grading-only model reaches the two grading routes
