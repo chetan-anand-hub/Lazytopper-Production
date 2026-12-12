@@ -1325,6 +1325,25 @@ test('TS-FREE-CHECK-1 · /api/packs/mine: `freeTest` for a non-owner only; absen
   assert.deepEqual(tri.json.freeTest, { paperKey: null, checksPerPaper: 2, used: 0 }, 'a trial account gets its free test');
 });
 
+/* ── C12-PRICE-1499 (owner ruling 12 Dec 2026 19:35 IST): each Class 12 series is Rs 1,499 + GST = Rs 1,769 charged ───────── */
+test('C12-PRICE-1499 · a NEW Class 12 order (either product) is charged 1,499 + 18% GST = 176900 paise from the server price; switched off, it is refused', async (t) => {
+  const srv = await start({ nowMs: TS_AFTER_GST, env: { ...ENV_ON, TS_C12_ENABLED: '1' }, licensees: { c12a: { name: 'A', email: 'a@example.com' }, c12b: { name: 'B', email: 'b@example.com' } } });
+  t.after(srv.close);
+  for (const [uid, sku] of [['c12a', 'test_series_c12_std'], ['c12b', 'test_series_c12_app']]) {
+    const r = await order(srv, uid, sku, { packTarget: 'all', amount: 1, amountPaise: 117900, priceInr: 999 });
+    assert.equal(r.status, 200, r.text);
+    assert.equal(r.json.amountPaise, 176900, sku);
+    assert.deepEqual(r.json.gst, { baseInr: 1499, gstInr: 270, totalInr: 1769 }, sku);
+    const created = srv.rzp.calls.filter((x) => x.url.endsWith('/orders') && x.method === 'POST').pop();
+    assert.equal(created.body.amount, 176900, 'Razorpay is asked for the server amount, never the body (a body 999 is ignored)');
+    assert.equal(srv.db.read(`payOrders/${r.json.orderId}`).baseInr, 1499);
+  }
+  const off = await start({ nowMs: TS_AFTER_GST, licensees: { c12c: { name: 'C', email: 'c@example.com' } } });
+  t.after(off.close);
+  const refused = await order(off, 'c12c', 'test_series_c12_std', { packTarget: 'all' });
+  assert.notEqual(refused.status, 200, 'TS_C12_ENABLED unset (production): no Class 12 order can be created at any price');
+});
+
 /* ── C12-TS-RUNNER-1: /api/packs/mine?c12=1 ─────────────────────────────────────── */
 test('C12-TS-RUNNER-1 · /mine?c12=1 says which Class 12 product is owned (its own packId only) and its free-test state; plain /mine is unchanged', async (t) => {
   const db = memoryFirestore();

@@ -100,10 +100,10 @@ describe("exportWorksheetPdf - licensee", () => {
     }
   });
 
-  it("does not draw the tiled watermark for a licensed copy; draws it without a licensee", async () => {
+  it("WM-LIGHT-1: draws the watermark on a licensed (paid pack) copy and without a licensee", async () => {
     await exportWorksheetPdf(ws, "questions", undefined, { licensee });
     await exportWorksheetPdf(ws, "answers");
-    expect(captures[0].watermark).toBe(false);
+    expect(captures[0].watermark).toBe(true);
     expect(captures[1].watermark).toBe(true);
   });
 

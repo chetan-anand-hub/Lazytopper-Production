@@ -2547,6 +2547,59 @@ test('TS-FAIRUSE · NOT applied to a non-owner, a non-series paper, or a trial /
   assert.equal((await tsfRun(bp)).res.sent.status, 429, 'Board Pass keeps its own cap');
 });
 
+/* C12-FAIRUSE-1 (dev/class12): the Class 12 Test Series papers are held to the SAME caps, through the REAL ownership read on the
+   REAL manifests on disk (ALL_MANIFEST_FILES = Class 10 + testSeriesPapersC12.json). A Class 12 pack is `<sku>:all` of its family. */
+function c12OwnerRig(owned) {
+  const { createTestSeriesChecks } = require('./testSeriesChecks.cjs');
+  const adminFirestore = {
+    collection: () => ({
+      doc: (uid) => ({
+        collection: () => ({
+          doc: (packId) => ({
+            get: async () => (owned[uid] === packId
+              ? { exists: true, data: () => ({ packId, sku: packId.replace(/:all$/, ''), target: 'all' }) }
+              : { exists: false, data: () => undefined }),
+          }),
+        }),
+      }),
+    }),
+  };
+  const checks = createTestSeriesChecks({ adminFirestore, now: () => NOW, logger: { error() {}, warn() {}, log() {} } });
+  return (uid, surface, paperKey) => checks.ownerSeriesPaper(uid, surface, paperKey);
+}
+
+test('C12-FAIRUSE · a free-tier Class 12 owner grading its OWN family\'s paper gets the Premium cost windows (429 at the day cap); other family / Class 10 owner: not this branch', async () => {
+  const days = { [TODAY]: { costMicroInr: 38 * INR } };
+  const std = c12OwnerRig({ 'stu-1': 'test_series_c12_std:all' });
+  for (const [surface, paperKey] of [['full-mock', 'fm-c12s-01--fm-x'], ['chapter-test', 'ct-c12s-01--ct-x']]) {
+    const r = rig({ tier: 'free', days, seriesOwnerPaper: std });
+    const out = await run(r, { path: GRADE_WORKSHEET_PATH, surface, body: TSF_BODY(paperKey) });
+    assert.deepEqual(out.res.sent, { status: 429, body: { error: 'usage_limit', window: 'day', resetAt: NEXT_IST_MIDNIGHT } }, paperKey);
+    assert.equal(r.telemetry.count('fair_use.ts_owner_capped'), 1, paperKey);
+  }
+  const app = c12OwnerRig({ 'stu-1': 'test_series_c12_app:all' });
+  const ra = rig({ tier: 'free', days, seriesOwnerPaper: app });
+  assert.equal((await run(ra, { path: GRADE_WORKSHEET_PATH, surface: 'full-mock', body: TSF_BODY('fm-c12a-01--fm-x') })).res.sent.status, 429, 'Applied owner on an Applied paper');
+  for (const owned of [{ 'stu-1': 'test_series_c12_app:all' }, { 'stu-1': 'test_series:all' }]) {
+    const r = rig({ tier: 'free', days, seriesOwnerPaper: c12OwnerRig(owned) });
+    await run(r, { path: GRADE_WORKSHEET_PATH, surface: 'full-mock', body: TSF_BODY('fm-c12s-01--fm-x') });
+    assert.equal(r.telemetry.count('fair_use.ts_owner_capped'), 0, `${owned['stu-1']} does not own a Standard paper (entitlement refuses it before any grade)`);
+  }
+  const bp = rig({ tier: 'premium', days, seriesOwnerPaper: std });
+  assert.equal((await run(bp, { path: GRADE_WORKSHEET_PATH, surface: 'full-mock', body: TSF_BODY('fm-c12s-01--fm-x') })).res.sent.status, 429, 'a Premium tier keeps its own cap on a Class 12 paper');
+});
+
+test('C12-FAIRUSE · a TRIAL Class 12 owner mints a paper pass on its own family\'s paper past the trial paper limit (as Class 10 owners); a non-owner does not', async () => {
+  const std = c12OwnerRig({ 'stu-1': 'test_series_c12_std:all' });
+  const r = rig({ env: PASS_ENV, days: SPENT(), seriesOwnerPaper: std });
+  assert.equal((await mint(r, { surface: 'full-mock', paperKey: 'fm-c12s-01--fm-x' })).status, 200);
+  assert.equal((await mint(r, { surface: 'chapter-test', paperKey: 'ct-c12s-01--ct-x' })).status, 200);
+  assert.equal((await mint(r, { surface: 'chapter-test', paperKey: 'fm-c12s-01--fm-x' })).status, 409, 'kind must match');
+  assert.equal((await mint(r, { surface: 'full-mock', paperKey: 'fm-c12a-01--fm-x' })).status, 409, 'the other family keeps the limit');
+  const none = rig({ env: PASS_ENV, days: SPENT(), seriesOwnerPaper: c12OwnerRig({}) });
+  assert.equal((await mint(none, { surface: 'full-mock', paperKey: 'fm-c12s-01--fm-x' })).status, 409);
+});
+
 test('TS-FAIRUSE · kill switch TS_FAIRUSE_CAP_DISABLED -> trunk behaviour, owner uncapped and the ownership dep never asked', async () => {
   const days = { [TODAY]: { costMicroInr: 500 * INR } };
   for (const v of ['1', 'true', 'on', 'yes']) {

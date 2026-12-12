@@ -22,7 +22,7 @@
 //   schemeJoined   GRADE-SPEED-1b: true when this grade WAITED for an in-flight scheme generation (cacheHit is then false)
 //   transport      GRADE-SPEED-1 S6: closed set typedOnly | perQuestionParts | document; null before a call is built
 //   marks          GRADE-SPEED-1 S6: the question's marks for a one-question request; null for a paper
-//   attempts[]     one row per model call: n = 1 first / 2 retry, ms, finishReason, thoughtsTokenCount,
+//   attempts[]     one row per model call: n = 1 first / 2 retry / 3 job rescue call (LONG-PAPER-TIME-1), ms, finishReason, thoughtsTokenCount,
 //                  outputTokens (candidatesTokenCount), promptTokens (promptTokenCount), parseMiss (a reply
 //                  arrived but held no results; its finishReason is the row's finishReason), retryReason (why a retry was made: timeout |
 //                  http_<status> | unparseable | max_tokens; null on a first attempt)
@@ -39,6 +39,12 @@
 //                    failed: second-look calls that timed out / failed / did not parse,
 //                    reassigned: "does not address" questions whose answer was re-matched to its real question }
 //                  (its model call is also an `attempts` row)
+//   consensus      C12-GRADER-CONSENSUS-1: present on every Class 12 job paper with 4/5-mark questions (eligible):
+//                  { eligible, compared: questions a trigger sent to a second grading, calls: extra model calls,
+//                    agreed (|run1 − run2| ≤ 1), third: questions sent to a third run, changed: questions whose median run was
+//                    not run 1, fallback: run 2/3 unusable → run 1 kept, page / key / legibility: questions per trigger,
+//                    capped: consensus calls NOT made because the per-paper cap was reached }
+//                  (its calls are NOT `attempts` rows)
 //   locate         LOCATE-FIRST-1: present only when a one-document paper ran the locate step:
 //                  { ms: its duration, ok: true when a usable map was used (false = fail-open, graded as before),
 //                    n: answers it listed } (its call is NOT an `attempts` row)
@@ -140,6 +146,12 @@ function formatGradeTimingLine({ route, surface, status, mode, preMs, sink, tota
   }
   if (s.secondLook && typeof s.secondLook === 'object') {
     rec.secondLook = { asked: count(s.secondLook.asked), rescued: count(s.secondLook.rescued), skipped: count(s.secondLook.skipped), failed: count(s.secondLook.failed || 0), reassigned: count(s.secondLook.reassigned || 0) };
+  }
+  // C12-GRADER-CONSENSUS-1: present only when a Class 12 job paper had questions graded twice (numbers only).
+  if (s.consensus && typeof s.consensus === 'object') {
+    const c = s.consensus;
+    rec.consensus = { eligible: count(c.eligible), compared: count(c.compared), calls: count(c.calls), agreed: count(c.agreed), third: count(c.third), changed: count(c.changed), fallback: count(c.fallback),
+      page: count(c.page), key: count(c.key), legibility: count(c.legibility), capped: count(c.capped || 0) };
   }
   return '[grade-timing] ' + JSON.stringify(rec);
 }

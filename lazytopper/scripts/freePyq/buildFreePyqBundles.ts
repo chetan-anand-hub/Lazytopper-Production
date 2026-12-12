@@ -7,13 +7,15 @@
  *
  * Run AFTER generateFreePyq.ts. Reads the chapter list from src/lib/packs/freePyqRank.json (app code is not imported: it pulls in
  * CSS), the chapter titles from each chapter PDF's own title, prints a contents page with Chrome (TEXT, like the chapter files) and
- * appends every chapter PDF unchanged. Set CHROME_PATH or the "chrome" channel is used.
+ * appends every chapter PDF unchanged. WM-FREE-1: the chapter pages keep their watermark (their page markers travel with them); the
+ * contents page is stamped by scripts/lib/stampFreeWatermark.ts and the file gets the "lt-watermark=1" marker. Set CHROME_PATH or the "chrome" channel is used.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
 import { PDFDocument } from "pdf-lib";
+import { saveWatermarked, stampFreeWatermark } from "../lib/stampFreeWatermark";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const rank = JSON.parse(fs.readFileSync(path.join(root, "src/lib/packs/freePyqRank.json"), "utf8")) as Record<string, { years: number[] }[]>;
@@ -107,8 +109,9 @@ async function main(): Promise<void> {
       out.setTitle(`All ${label} PYQs - CBSE Class 10 previous year questions with solutions, chapter-wise | LazyTopper`);
       out.setAuthor("LazyTopper");
       out.setSubject(`CBSE Class 10 ${label} board previous year questions, chapter-wise, with step-marked worked solutions`);
+      await stampFreeWatermark(out); // only the unmarked contents page is drawn on
       const dest = bundleFile(subject);
-      fs.writeFileSync(dest, await out.save());
+      fs.writeFileSync(dest, await saveWatermarked(out));
       console.log(`${path.basename(dest)}  ${out.getPageCount()} pages  ${fs.statSync(dest).size} bytes`);
     }
   } finally {

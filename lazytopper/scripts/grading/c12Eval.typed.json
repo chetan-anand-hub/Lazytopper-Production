@@ -1,0 +1,333 @@
+{
+ "_about": "C12-GRADER-RULES-1 typed fixture: 10 real Class 12 bank questions (Maths 041 and Applied Maths 241, question fields copied verbatim from src/data/questionBanks/class12) with deliberately wrong or partial typed answers. expected = examiner-derived marks from each row's stored scheme ([n mark] weights) and the CBSE Class XII conventions in server/grading/c12Conventions.md; range = the band an examiner could defensibly award. Each item is graded as its own Class 12 Test Series paper of one question.",
+ "kind": "typed",
+ "name": "typed10",
+ "paperKey": "TS-C12S-FM1",
+ "subject": "Maths",
+ "items": [
+  {
+   "questionId": "C12M-PYQ-2023-27",
+   "qNumber": 1,
+   "question": {
+    "subject": "Maths",
+    "topicKey": "c12-math-integrals",
+    "subtopic": "Integration by substitution, partial fractions, by parts",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "questionText": "Find : ∫ 1/(√x (√x + 1)(√x + 2)) dx",
+    "solutionSteps": [
+     "[0.5 mark] Put √x = t, so dx/(2√x) = dt.",
+     "[1 mark] I = 2 ∫ dt/((t + 1)(t + 2)).",
+     "[1 mark] = 2 ∫ [1/(t + 1) − 1/(t + 2)] dt = 2[log|t + 1| − log|t + 2|] + C.",
+     "[0.5 mark] = 2 log((√x + 1)/(√x + 2)) + C."
+    ],
+    "finalAnswer": "2 log((√x + 1)/(√x + 2)) + C",
+    "answer": "2 log((√x + 1)/(√x + 2)) + C"
+   },
+   "studentAnswer": "Put √x = t, so dx/(2√x) = dt, i.e. dx = 2t dt.\nI = 2 ∫ dt/((t + 1)(t + 2)) = 2 ∫ [1/(t + 1) − 1/(t + 2)] dt = 2[log|t + 1| − log|t + 2|]\n= 2 log((√x + 1)/(√x + 2))",
+   "expected": {
+    "marks": 2.5,
+    "steps": [
+     0.5,
+     1,
+     1,
+     0
+    ]
+   },
+   "note": "C2: everything right; the constant of integration is left off the final answer -> only the final ½ is lost (presentation)."
+  },
+  {
+   "questionId": "C12M-PYQ-2024-23a",
+   "qNumber": 2,
+   "question": {
+    "subject": "Maths",
+    "topicKey": "c12-math-integrals",
+    "subtopic": "Integration by substitution, partial fractions, by parts",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "questionText": "Find : ∫ x √(1 + 2x) dx",
+    "solutionSteps": [
+     "[0.5 mark] Put 1 + 2x = t², so x = (t² − 1)/2 and dx = t dt.",
+     "[1 mark] ∫ x√(1 + 2x) dx = (1/2) ∫ (t⁴ − t²) dt = (1/2)[t⁵/5 − t³/3] + C.",
+     "[0.5 mark] = \\((1 + 2x)^{5/2}\\)/10 − \\((1 + 2x)^{3/2}\\)/6 + C."
+    ],
+    "finalAnswer": "\\((1 + 2x)^{5/2}\\)/10 − \\((1 + 2x)^{3/2}\\)/6 + C",
+    "answer": "\\((1 + 2x)^{5/2}\\)/10 − \\((1 + 2x)^{3/2}\\)/6 + C"
+   },
+   "studentAnswer": "Put 1 + 2x = t², so x = (t² − 1)/2 and dx = t dt.\n∫ x√(1 + 2x) dx = ∫ ((t² − 1)/2)·t·t dt = (1/2) ∫ (t⁴ − t²) dt = (1/2)[t⁵/5 − t³/2] + C\n= (1 + 2x)^{5/2}/10 − (1 + 2x)^{3/2}/4 + C",
+   "expected": {
+    "marks": 1,
+    "range": [
+     0.5,
+     1
+    ],
+    "steps": [
+     0.5,
+     0,
+     0.5
+    ]
+   },
+   "note": "Integration slip t³/3 -> t³/2 (calculation); back-substitution is correct from the student's own value (ECF)."
+  },
+  {
+   "questionId": "C12M-PYQ-2023-28a",
+   "qNumber": 3,
+   "question": {
+    "subject": "Maths",
+    "topicKey": "c12-math-differential-equations",
+    "subtopic": "Linear DEs dy/dx + py = q and dx/dy + px = q",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "questionText": "Find the particular solution of the differential equation \\(\\frac{dy}{dx}\\) + sec²x · y = tan x · sec²x, given that y(0) = 0.",
+    "solutionSteps": [
+     "[0.5 mark] Integrating factor = \\(e^{\\int \\sec ^{2}x dx}\\) = \\(e^{\\tan x}\\).",
+     "[0.5 mark] Solution: y \\(e^{\\tan x}\\) = ∫ tan x sec²x \\(e^{\\tan x}\\) dx + C.",
+     "[0.5 mark] Put tan x = t: ∫ t \\(e^{t}\\) dt.",
+     "[0.5 mark] = \\(e^{t}\\) (t − 1) = \\(e^{\\tan x}\\)(tan x − 1).",
+     "[0.5 mark] y \\(e^{\\tan x}\\) = \\(e^{\\tan x}\\)(tan x − 1) + C; y(0) = 0 gives C = 1.",
+     "[0.5 mark] Particular solution: y \\(e^{\\tan x}\\) = \\(e^{\\tan x}\\)(tan x − 1) + 1, i.e. y = tan x − 1 + \\(e^{-\\tan x}\\)."
+    ],
+    "finalAnswer": "y = tan x − 1 + \\(e^{-\\tan x}\\)",
+    "answer": "y = tan x − 1 + \\(e^{-\\tan x}\\)"
+   },
+   "studentAnswer": "IF = e^{∫ sec²x dx} = e^{tan x}.\nSolution: y e^{tan x} = ∫ tan x sec²x e^{tan x} dx + C.\nPut tan x = t: ∫ t e^t dt = e^t (t − 1).\nSo y e^{tan x} = e^{tan x}(tan x − 1) + C, i.e. y = tan x − 1 + C e^{−tan x}.",
+   "expected": {
+    "marks": 2,
+    "range": [
+     2,
+     2.5
+    ],
+    "steps": [
+     0.5,
+     0.5,
+     0.5,
+     0.5,
+     0,
+     0
+    ]
+   },
+   "note": "C4: stops at the general solution; never uses y(0) = 0, so finding C and the particular solution are lost."
+  },
+  {
+   "questionId": "C12M-NCERT-4-4.4-5",
+   "qNumber": 4,
+   "question": {
+    "subject": "Maths",
+    "topicKey": "c12-math-determinants",
+    "subtopic": "Adjoint and inverse",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "questionText": "Find the inverse of the matrix \\(\\begin{bmatrix} 2 & -2 \\\\ 4 & 3 \\end{bmatrix}\\) (if it exists).",
+    "solutionSteps": [
+     "[1 mark] |A| = 2(3) − (−2)(4) = 14 ≠ 0, so A⁻¹ exists.",
+     "[1 mark] adj A = \\(\\begin{bmatrix} 3 & 2 \\\\ -4 & 2 \\end{bmatrix}\\).",
+     "[1 mark] A⁻¹ = (1/|A|) adj A = (1/14) \\(\\begin{bmatrix} 3 & 2 \\\\ -4 & 2 \\end{bmatrix}\\)."
+    ],
+    "finalAnswer": "A⁻¹ = (1/14) \\(\\begin{bmatrix} 3 & 2 \\\\ -4 & 2 \\end{bmatrix}\\)",
+    "answer": "A⁻¹ = (1/14) \\(\\begin{bmatrix} 3 & 2 \\\\ -4 & 2 \\end{bmatrix}\\)"
+   },
+   "studentAnswer": "|A| = 2(3) − (−2)(4) = 6 + 8 = 14 ≠ 0, so A⁻¹ exists.\nadj A = [[3, −2], [4, 2]]\nA⁻¹ = (1/|A|) adj A = (1/14)[[3, −2], [4, 2]]",
+   "expected": {
+    "marks": 2,
+    "range": [
+     1,
+     2
+    ],
+    "steps": [
+     1,
+     0,
+     1
+    ]
+   },
+   "note": "C5: two cofactor signs wrong in adj A (calculation); A⁻¹ correctly formed from the student's own adj A (ECF)."
+  },
+  {
+   "questionId": "C12M-PYQ-2023-23b",
+   "qNumber": 5,
+   "question": {
+    "subject": "Maths",
+    "topicKey": "c12-math-three-dimensional-geometry",
+    "subtopic": "Cartesian and vector equation of a line; skew lines; shortest distance; angle between two lines",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "questionText": "Check whether the lines given by equations x = 2λ + 2, y = 7λ + 1, z = −3λ − 3 and x = −μ − 2, y = 2μ + 8, z = 4μ + 5 are perpendicular to each other or not.",
+    "solutionSteps": [
+     "[1 mark] Direction ratios of the lines are \\(\\langle 2, 7, -3 \\rangle\\) and \\(\\langle -1, 2, 4 \\rangle\\).",
+     "[1 mark] 2(−1) + 7(2) + (−3)(4) = −2 + 14 − 12 = 0, so the given lines are perpendicular."
+    ],
+    "finalAnswer": "Yes, the lines are perpendicular",
+    "answer": "Yes, the lines are perpendicular"
+   },
+   "studentAnswer": "Direction ratios of the first line: <4, 14, −6> (= 2<2, 7, −3>); of the second: <−1, 2, 4>.\n4(−1) + 14(2) + (−6)(4) = −4 + 28 − 24 = 0, so the lines are perpendicular.",
+   "expected": {
+    "marks": 2,
+    "steps": [
+     1,
+     1
+    ]
+   },
+   "note": "C6: proportional direction ratios are the same direction -> full marks."
+  },
+  {
+   "questionId": "C12M-PYQ-2026-31a",
+   "qNumber": 6,
+   "question": {
+    "subject": "Maths",
+    "topicKey": "c12-math-probability",
+    "subtopic": "Total probability and Bayes' theorem",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "questionText": "Out of two bags, bag I contains 3 red and 4 white balls and bag II contains 8 red and 6 white balls. A die is thrown. If it shows a number less than 3 then a ball is drawn at random from bag I, otherwise a ball is drawn at random from bag II. Find the probability that the ball drawn from one of the bags is a red ball.",
+    "solutionSteps": [
+     "[0.5 mark] Let E₁: number on the die < 3, E₂: number ≥ 3, A: a red ball is drawn.",
+     "[1 mark] P(E₁) = 2/6, P(A|E₁) = 3/7, P(E₂) = 4/6, P(A|E₂) = 8/14.",
+     "[1 mark] P(A) = P(E₁)P(A|E₁) + P(E₂)P(A|E₂) = (2/6)(3/7) + (4/6)(8/14).",
+     "[0.5 mark] = 11/21."
+    ],
+    "finalAnswer": "11/21",
+    "answer": "11/21"
+   },
+   "studentAnswer": "E₁: the die shows 1 or 2; E₂: the die shows 3, 4, 5 or 6; A: a red ball is drawn.\nP(E₁) = 2/6 = 1/3, P(E₂) = 4/6 = 2/3, P(A|E₁) = 3/7, P(A|E₂) = 8/14 = 4/7.\nP(A) = P(E₁)P(A|E₁) + P(E₂)P(A|E₂) = (1/3)(3/7) + (2/3)(4/7) = 1/7 + 8/21 = 9/21 = 3/7",
+   "expected": {
+    "marks": 2.5,
+    "steps": [
+     0.5,
+     1,
+     1,
+     0
+    ]
+   },
+   "note": "C8: total-probability set-up with values is earned; the addition 1/7 + 8/21 slips (11/21) -> only the final ½ is lost (calculation)."
+  },
+  {
+   "questionId": "C12A-SQP-2023-24-25",
+   "qNumber": 7,
+   "question": {
+    "subject": "Maths",
+    "topicKey": "c12-amath-inferential-statistics",
+    "subtopic": "Hypothesis testing and the one-sample t-test",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "questionText": "A machine produces washers of thickness 0.50mm. To determine whether the machine is in proper working order, a sample of 10 washers is chosen for which the mean thickness is 0.53mm and the standard deviation is 0.03mm. Test the hypothesis at 5% level of significance that the machine is working in proper order. [Given \\(t_{9(0.05)}\\) = 2.262]",
+    "solutionSteps": [
+     "[0.5 mark] H₀ : μ = 0.50 mm (working properly), H₁ : μ ≠ 0.50 mm.",
+     "[0.5 mark] t = (\\(\\bar{x}\\) − μ)/(s/√(n − 1)) = 0.03/(0.03/3) = 3.",
+     "[1 mark] |t| = 3 > 2.262 (9 d.f.), so H₀ is rejected: the machine is not working properly. Note: the scheme takes s with divisor n, so it divides by √(n − 1); using s/√n gives t ≈ 3.16, and the conclusion is the same."
+    ],
+    "finalAnswer": "t = 3 > 2.262, so H₀ is rejected: the machine is not working properly.",
+    "answer": "t = 3 > 2.262, so H₀ is rejected: the machine is not working properly."
+   },
+   "studentAnswer": "H₀: μ = 0.50 mm, H₁: μ ≠ 0.50 mm.\nt = (x̄ − μ)/(s/√n) = (0.53 − 0.50)/(0.03/√10) = 0.03/0.00949 = 3.16\n|t| = 3.16 > 2.262, so H₀ is rejected.",
+   "expected": {
+    "marks": 1.5,
+    "steps": [
+     0.5,
+     0.5,
+     0.5
+    ]
+   },
+   "note": "C11: s/√n is accepted; the decision is right but there is no conclusion in context (machine not working properly) -> ½ lost."
+  },
+  {
+   "questionId": "C12A-PYQ-2022-COMPTT-465-SET4-C-5",
+   "qNumber": 8,
+   "question": {
+    "subject": "Maths",
+    "topicKey": "c12-amath-time-series",
+    "subtopic": "Moving averages",
+    "section": "B",
+    "marks": 2,
+    "format": "VSA",
+    "questionText": "For the following data, calculate trend values, using 3-yearly moving averages : Year : 2011, 2012, 2013, 2014, 2015, 2016, 2017; Production : 412, 438, 446, 454, 470, 483, 490",
+    "solutionSteps": [
+     "[1 mark] 3-yearly moving totals, placed against 2012 to 2016 : 1296, 1338, 1370, 1407, 1443.",
+     "[1 mark] Dividing by 3, the trend values for 2012 to 2016 are 432, 446, 456·67, 469, 481."
+    ],
+    "finalAnswer": "Trend values (2012 to 2016) : 432, 446, 456·67, 469, 481",
+    "answer": "Trend values (2012 to 2016) : 432, 446, 456·67, 469, 481"
+   },
+   "studentAnswer": "3-yearly moving totals, against 2012 to 2016: 1296, 1338, 1370, 1407, 1443.\nTrend values (dividing by 3): 432, 446, 455·67, 469, 481.",
+   "expected": {
+    "marks": 1.5,
+    "steps": [
+     1,
+     0.5
+    ]
+   },
+   "note": "C12: 4 of the 5 moving averages right (456·67 written 455·67) -> half of the table point."
+  },
+  {
+   "questionId": "C12A-PYQ-2022-465-SET4-10",
+   "qNumber": 9,
+   "question": {
+    "subject": "Maths",
+    "topicKey": "c12-amath-emi",
+    "subtopic": "EMI: reducing-balance method",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "questionText": "Madhu exchanged her old car valued at ₹ 1,50,000 with a new one priced at ₹ 6,50,000. She paid ₹ x as down payment and the balance in 20 monthly equal instalments of ₹ 21,000 each. The rate of interest offered to her is 9% p.a. Find the value of x. [Given that : (1·0075)⁻²⁰ = 0·86118985]",
+    "solutionSteps": [
+     "[1 mark] i = 9/1200 = 0·0075, n = 20, E = ₹ 21,000 and P = 650000 − 150000 − x = 500000 − x.",
+     "[1 mark] E = Pi/(1 − (1 + i)⁻ⁿ): 21000 = (500000 − x)(0·0075)/(1 − 0·86118985) = (500000 − x)(0·0075)/0·13881015.",
+     "[1 mark] 500000 − x = 388668·42, so x ≈ ₹ 1,11,332."
+    ],
+    "finalAnswer": "x ≈ ₹ 1,11,332",
+    "answer": "x ≈ ₹ 1,11,332"
+   },
+   "studentAnswer": "i = 9/1200 = 0·0075, n = 20, EMI = ₹ 21,000, P = 650000 − x.\nEMI = Pi/(1 − (1 + i)⁻ⁿ): 21000 = (650000 − x)(0·0075)/(1 − 0·86118985) = (650000 − x)(0·0075)/0·13881015.\n650000 − x = 21000 × 0·13881015/0·0075 = 388668·42, so x = ₹ 2,61,331·58.",
+   "expected": {
+    "marks": 2,
+    "range": [
+     1.5,
+     2
+    ],
+    "steps": [
+     0,
+     1,
+     1
+    ]
+   },
+   "note": "C10: the principal is formed wrongly (old car's value not deducted) -> the set-up point is lost; formula, substitution and solving from it earn ECF."
+  },
+  {
+   "questionId": "C12M-PYQ-2023-31a",
+   "qNumber": 10,
+   "question": {
+    "subject": "Maths",
+    "topicKey": "c12-math-integrals",
+    "subtopic": "Fundamental Theorem of Calculus (without proof); properties and evaluation of definite integrals",
+    "section": "C",
+    "marks": 3,
+    "format": "Short",
+    "questionText": "Evaluate : \\(\\int\\limits_{0}^{\\pi /2} e^{x} \\sin x\\,dx\\)",
+    "solutionSteps": [
+     "[1 mark] By parts: I = ∫ \\(e^{x}\\) sin x dx = \\(e^{x}\\) sin x − ∫ cos x \\(e^{x}\\) dx.",
+     "[0.5 mark] = \\(e^{x}\\) sin x − cos x \\(e^{x}\\) − I (second by-parts).",
+     "[0.5 mark] I = (1/2) \\(e^{x}\\) (sin x − cos x).",
+     "[1 mark] \\(\\int\\limits_{0}^{\\pi /2} e^{x} \\sin x\\,dx\\) = (1/2) \\(e^{\\pi /2}\\) + 1/2 = (1/2)(\\(e^{\\pi /2}\\) + 1)."
+    ],
+    "finalAnswer": "(1/2)(\\(e^{\\pi /2}\\) + 1)",
+    "answer": "(1/2)(\\(e^{\\pi /2}\\) + 1)"
+   },
+   "studentAnswer": "I = ∫ e^x sin x dx = e^x sin x − ∫ e^x cos x dx = e^x sin x − [e^x cos x + ∫ e^x sin x dx] = e^x sin x − e^x cos x − I.\nSo I = (1/2) e^x (sin x − cos x).\n∫₀^{π/2} e^x sin x dx = (1/2)e^{π/2}(sin(π/2) − cos(π/2)) − (1/2)e⁰(sin 0 − cos 0) = (1/2)e^{π/2}(1) − (1/2)(1) = (1/2)(e^{π/2} − 1)",
+   "expected": {
+    "marks": 2,
+    "steps": [
+     1,
+     0.5,
+     0.5,
+     0
+    ]
+   },
+   "note": "Antiderivative right; a sign slip evaluating at the lower limit (calculation) -> only the final mark is lost."
+  }
+ ]
+}

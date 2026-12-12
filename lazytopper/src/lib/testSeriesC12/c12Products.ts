@@ -1,10 +1,11 @@
 /**
  * C12-TS-UI-1 - the two Class 12 Maths Test Series PRODUCTS as the browser sees them (owner rulings 12 Dec 2026): Standard (041) and
- * Applied (241), each Rs 999 + GST, valid till 31 March 2027, SEPARATE products. The SKUs, packIds and validity mirror the server
+ * Applied (241), each Rs 1,499 + GST (C12-PRICE-1499, owner 12 Dec 2026 19:35 IST; was 999), valid till 31 March 2027, SEPARATE products. The SKUs, packIds and validity mirror the server
  * (PR #2078: packProducts.cjs C12_SERIES, packTerms.cjs C12_TEST_SERIES_UNTIL). Never a Class 10 SKU, never the Board Pass: nothing
  * here reads or offers either. Pure data + the dark-launch flag.
  */
 import type { C12Family, C12Product } from "./c12Catalogue";
+import { formatInr } from "../../config/pricing";
 
 export type C12SeriesSku = "test_series_c12_std" | "test_series_c12_app";
 
@@ -23,7 +24,7 @@ export interface C12ProductInfo {
   baseInr: number;
 }
 
-export const C12_SERIES_BASE_INR = 999;
+export const C12_SERIES_BASE_INR = 1499;
 export const C12_SERIES_VALID_TILL = "31 Mar 2027";
 
 export const C12_PRODUCT_INFO: Readonly<Record<C12Product, C12ProductInfo>> = {
@@ -56,9 +57,9 @@ export function c12ProductOfPaper(slug: string | undefined | null): C12Product |
   return slug === "standard" || slug === "applied" ? slug : null;
 }
 
-/** "₹999 + GST · valid till 31 Mar 2027" - one price line for both products (one flat price, no founding rule). */
+/** "₹1,499 + GST · valid till 31 Mar 2027" - one price line for both products (one flat price, no founding rule). */
 export function c12PriceLine(): string {
-  return `₹${C12_SERIES_BASE_INR} + GST · valid till ${C12_SERIES_VALID_TILL}`;
+  return `${formatInr(C12_SERIES_BASE_INR)} + GST · valid till ${C12_SERIES_VALID_TILL}`;
 }
 
 /** Dark until launch: VITE_TS_C12_ENABLED must be exactly "1" (read as the literal expression Vite rewrites). */

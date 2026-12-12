@@ -29,6 +29,15 @@
  *     any order          -> the WhatsApp number the visitor ticked consent for.
  *   Nothing here exports, emails or writes anything. Logs carry error codes only - never a phone, an email or a uid.
  *
+ * ★ PAY-DROPOFF-1 (12 Dec 2026) - WHY IT DID NOT GO THROUGH. Each row also carries what the order already holds (nothing new is
+ *   written): `failure` = Razorpay's signed payment.failed note (`lastFailure`, routes/payments.cjs: Razorpay's own short code / reason /
+ *   source / step strings + the time; null when no failure was reported), and `browser` = where the order was made and how the sheet
+ *   ended - `ua` (the coarse UaClass, e.g. inapp_facebook / chrome_android), `hop` (none | hopped | stuck | bypass, ORDER-SOURCE-1 /
+ *   INAPP-GAP-1), `family` and `sheet` (CHECKOUT-LEAK-1: chrome | facebook | ... and opened | dismissed | failed | paid | returned_unpaid).
+ *   Only closed-list values pass; anything else is null. A UPI timeout reaches us ONLY through the webhook (the browser has usually left
+ *   the sheet long before Razorpay times the payment out), so this note is the one place such a failure shows.
+ *   Kill switch: UNPAID_ORDERS_DETAIL_DISABLED=1 -> the rows exactly as before (no `failure`, no `browser`).
+ *
  * ★ KILL SWITCH. UNPAID_ORDERS_LIST_DISABLED=1 (or true/on/yes) -> 404 before the gate; the card then hides itself.
  * Gate pattern is adminPurchases.cjs: requireAdmin FIRST, 503 if gate / Firestore missing, no-store.
  */
@@ -55,6 +64,18 @@ const BUYER_TYPE = Object.freeze({ signedIn: 'signed_in', guest: 'guest', forSom
 function isUnpaidOrdersListDisabled(env = process.env) {
   return /^(1|true|on|yes)$/i.test(String((env && env.UNPAID_ORDERS_LIST_DISABLED) || '').trim());
 }
+
+/** PAY-DROPOFF-1 switch: 1 / true / on / yes leaves the rows exactly as before. PURE. */
+function isUnpaidOrdersDetailDisabled(env = process.env) {
+  return /^(1|true|on|yes)$/i.test(String((env && env.UNPAID_ORDERS_DETAIL_DISABLED) || '').trim());
+}
+
+// The closed lists the browser fields may take (orderSource.cjs UA_CLASSES / HOP_STATES, checkoutOutcome.cjs BROWSERS / OUTCOMES).
+const UA_VALUES = Object.freeze(['inapp_youtube', 'inapp_instagram', 'inapp_facebook', 'android_webview', 'ios_webview', 'chrome_android', 'desktop', 'other']);
+const HOP_VALUES = Object.freeze(['none', 'hopped', 'stuck', 'bypass']);
+const FAMILY_VALUES = Object.freeze(['chrome', 'instagram', 'facebook', 'safari', 'other']);
+const SHEET_VALUES = Object.freeze(['opened', 'dismissed', 'failed', 'paid', 'returned_unpaid']);
+const FAILURE_TEXT = /^[A-Za-z0-9_ .,'():/-]{1,80}$/;
 
 const msOf = (v) => (v instanceof Date ? v.getTime() : v && typeof v.toMillis === 'function' ? v.toMillis() : typeof v === 'number' && Number.isFinite(v) ? v : null);
 const str = (v) => (typeof v === 'string' && v.trim() ? v.trim() : null);
@@ -121,6 +142,27 @@ function buyerKeysOf(o) {
   const e = normaliseEmail(typeof o.guestEmail === 'string' ? o.guestEmail : '');
   if (e) keys.add(`email:${e}`);
   return keys;
+}
+
+/** PAY-DROPOFF-1: Razorpay's failure note on the order, or null. Short safe strings only (the webhook already capped them). PURE. */
+function failureOf(o) {
+  const f = o && o.lastFailure;
+  if (!f || typeof f !== 'object' || Array.isArray(f)) return null;
+  const text = (x) => (typeof x === 'string' && FAILURE_TEXT.test(x.trim()) ? x.trim() : null);
+  const out = { code: text(f.code), reason: text(f.reason), source: text(f.source), step: text(f.step), atMs: msOf(f.atMs) };
+  return out.code || out.reason || out.source || out.step ? out : null;
+}
+
+/** PAY-DROPOFF-1: where the order was made and how its sheet ended - closed-list values only, else null. PURE. */
+function browserOf(o) {
+  const pick = (v, list) => (typeof v === 'string' && list.includes(v) ? v : null);
+  const src = o && o.source && typeof o.source === 'object' && !Array.isArray(o.source) ? o.source : {};
+  return {
+    ua: pick(src.ua, UA_VALUES),
+    hop: pick(src.hop, HOP_VALUES),
+    family: pick(o && o.browserFamily, FAMILY_VALUES),
+    sheet: pick(o && o.sheetLastOutcome, SHEET_VALUES),
+  };
 }
 
 /** signed_in | guest | for_someone | parent. PURE. */
@@ -303,10 +345,12 @@ function createAdminUnpaidOrdersRoutes(deps = {}) {
       }
       const profiles = await profilesFor([...lookup]);
 
+      const detail = !isUnpaidOrdersDetailDisabled(env);
       const items = shown.map(({ id, o, createdAtMs }) => {
         const buyerType = buyerTypeOf(o);
         const consent = consentPhoneOf(o) !== null;
         return {
+          ...(detail ? { failure: failureOf(o), browser: browserOf(o) } : {}),
           orderId: id,
           createdAtMs,
           product: { name: productNameOf(o), passType: str(o.passType) || '', packTarget: str(o.packTarget) },
@@ -346,6 +390,9 @@ module.exports = {
   createAdminUnpaidOrdersRoutes,
   handleAdminUnpaidOrders,
   isUnpaidOrdersListDisabled,
+  isUnpaidOrdersDetailDisabled,
+  failureOf,
+  browserOf,
   maskPhone,
   productKeyOf,
   buyerKeysOf,

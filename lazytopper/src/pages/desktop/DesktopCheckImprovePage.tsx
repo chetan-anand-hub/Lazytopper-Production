@@ -32,6 +32,7 @@ import { gradingStageLabel, type GradingStage } from "../../ai/gradingTransport"
 import { resumableJob, sessionJobStore, type GradingJobInterruptedError } from "../../ai/gradingJobs";
 import { recordableInterruptedRows, recordedIndicesOf } from "../../ai/gradingJobRecords";
 import GradingJobRows from "../../components/grading/GradingJobRows";
+import { jobSavesToAccount } from "../../components/grading/gradingJobNotes";
 import { PDF_EXPORT_FAILED_LINE, PDF_EXPORT_FAILED_LINE_DESKTOP, usePdfDownload } from "../../components/worksheet/pdfExportStatus";
 import { usePdfPreload } from "../../components/worksheet/pdfPreload";
 import { isGradingJobGone, useGradingJob } from "../../components/grading/useGradingJob";
@@ -1549,6 +1550,8 @@ const DesktopCheckImprovePageInner: React.FC<{
   // interruption to offer back, and the limit the grade was sent with (for the remaining N).
   const ciJob = useGradingJob();
   const ciJobStore = useMemo(() => sessionJobStore("check-improve-paper"), []);
+  // GRADING-SO-FAR-1 (review N4): read the job store once per progress update, not on every render.
+  const ciJobSavedToAccount = useMemo(() => !!ciJob.progress && jobSavesToAccount(ciJobStore), [ciJob.progress, ciJobStore]);
   const ciLastLimitRef = useRef<number | null>(null);
   // TRIAL-PAPER-1 — the R the paper on screen was graded with (null = the whole paper).
   const [ciPaperLimit, setCiPaperLimit] = useState<number | null>(null);
@@ -4721,6 +4724,8 @@ const DesktopCheckImprovePageInner: React.FC<{
         <GradingJobRows
           progress={ciJob.progress}
           interrupted={ciJob.interrupted}
+          expectation="untimed"
+          savedToAccount={ciJobSavedToAccount}
           onGradeRemaining={
             ciJob.interrupted && imageBase64
               ? () => void gradeMultiQuestion(ciLastLimitRef.current, { continueFrom: ciJob.interrupted! })

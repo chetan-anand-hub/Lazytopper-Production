@@ -239,6 +239,7 @@ import { UpgradeSheet } from "../components/subscription/UpgradeSheet";
 import { isPremiumRequiredRefusal, isTrialLimitRefusal } from "../components/limits/limitsCopy";
 import { resumableJob, type GradingJobInterruptedError } from "../ai/gradingJobs";
 import GradingJobRows from "../components/grading/GradingJobRows";
+import { jobSavesToAccount } from "../components/grading/gradingJobNotes";
 import { useGradingJob } from "../components/grading/useGradingJob";
 // GRADE-INTERRUPT-1: an interrupted paper always reaches its scorecard; `withMissingPage` here adds the interrupted line to the box.
 import { interruptedSubjectiveResponse, withMissingPage } from "../components/grading/interruptedResult";
@@ -1410,6 +1411,11 @@ export default function FullMockPage() {
   // GRADING-JOBS-1 J2 — a background grade: rows as they land; the job lives on the persisted
   // awaiting-upload session, so a reload resumes it; "grade the remaining N" after an interruption.
   const jobUi = useGradingJob();
+  // GRADING-SO-FAR-1 (review N4): read the job store once per progress update, not on every render.
+  const jobSavedToAccount = useMemo(
+    () => !!jobUi.progress && !!activeMock && jobSavesToAccount(fullMockJobStore(sessionUid, activeMock.code)),
+    [jobUi.progress, activeMock, sessionUid],
+  );
   const lastUploadRef = useRef<AnswerSheetUpload | null>(null);
   const handleGrade = useCallback(
     async (
@@ -3282,6 +3288,8 @@ export default function FullMockPage() {
             <GradingJobRows
               progress={jobUi.progress}
               interrupted={jobUi.interrupted}
+              expectation="full-mock"
+              savedToAccount={jobSavedToAccount}
               onGradeRemaining={
                 jobUi.interrupted && lastUploadRef.current
                   ? () => void handleGrade(lastUploadRef.current!, { continueFrom: jobUi.interrupted! })

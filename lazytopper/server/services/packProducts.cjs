@@ -31,8 +31,11 @@ const PACK_PRODUCTS = Object.freeze({
   // C12-TS-SERVER-1 (owner ruling 12 Dec 2026): two SEPARATE Class 12 Maths products, each Rs 999 + GST (one flat price: no founding rule),
   // packId `<sku>:all`. Standard (041) never unlocks Applied (241) and vice versa; no Class 10 SKU unlocks either. NOT on sale until the
   // owner sets TS_C12_ENABLED=1 (isPackOnSale). packBaseInrAt / packAcceptedBasesInr read priceInr below for them (one price).
-  test_series_c12_std: Object.freeze({ priceInr: 999, needsTarget: null }),
-  test_series_c12_app: Object.freeze({ priceInr: 999, needsTarget: null }),
+  // C12-PRICE-1499 (owner ruling 12 Dec 2026 19:35 IST): each Class 12 series is Rs 1,499 + GST (Rs 1,769 charged). One flat price:
+  // packAcceptedBasesInr is [1499] only, so a NEW order is created and granted at 1,499 alone (no Class 12 order could exist at 999:
+  // TS_C12_ENABLED was never "1" in production, so c12SeriesOnSale refused every Class 12 order).
+  test_series_c12_std: Object.freeze({ priceInr: 1499, needsTarget: null }),
+  test_series_c12_app: Object.freeze({ priceInr: 1499, needsTarget: null }),
 });
 
 /** C12-TS-SERVER-1: the two Class 12 Maths Test Series SKUs, and the manifest `family` each one's papers carry. */

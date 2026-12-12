@@ -135,6 +135,9 @@ const WORKLOAD_CLASSES = Object.freeze([
   'step-solution',
   'more-like-this',
   'warm-pool',
+  // C12-GRADER-CONSENSUS-1: the extra grading of a Class 12 4/5-marker (grading/c12Consensus.cjs) — its own label so its cost is
+  // visible apart from the grade it checks (token telemetry and the global aiCostDaily ledger split by this axis).
+  'grade-consensus',
 ]);
 const UNCLASSIFIED_WORKLOAD = 'unclassified';
 
@@ -874,6 +877,18 @@ function createGeminiClient(cfg) {
       if (config && config.thinkingConfig && typeof config.thinkingConfig === 'object') {
         body.generationConfig.thinkingConfig = config.thinkingConfig;
       }
+      // C12-GRADER-RULES-1 (coordinator, 12 Dec 2026): a fixed sampling seed, forwarded ONLY when the caller sets an integer `seed`
+      // (today: Class 12 grading calls, server/grading/core.cjs). Same invariant as thinkingConfig: every other call's body is
+      // byte-identical to before; this only ever ADDS the key.
+      if (config && Number.isInteger(config.seed)) {
+        body.generationConfig.seed = config.seed;
+      }
+      // GRADING-COST-1 (owner, 12 Dec 2026): a reference to an EXPLICIT context cache (createCachedContent below) that
+      // holds the request's shared prefix. Forwarded ONLY when the caller passes a non-empty string — every other call
+      // (no `cachedContent`) is byte-identical to before; this only ever ADDS the key.
+      if (config && typeof config.cachedContent === 'string' && config.cachedContent.trim()) {
+        body.cachedContent = config.cachedContent.trim();
+      }
       return body;
     };
 
@@ -981,8 +996,11 @@ function createGeminiClient(cfg) {
 
     const primaryUrl = DIRECT_GEMINI_API_KEY ? directUrl : proxyUrl;
     const primaryKey = DIRECT_GEMINI_API_KEY ? DIRECT_GEMINI_API_KEY : REPLIT_GEMINI_API_KEY;
-    const fallbackUrl = DIRECT_GEMINI_API_KEY && HAS_REPLIT_PROXY ? proxyUrl : null;
-    const fallbackKey = DIRECT_GEMINI_API_KEY && HAS_REPLIT_PROXY ? REPLIT_GEMINI_API_KEY : null;
+    // GRADING-COST-1: a call that references an explicit cache never hops to the Replit proxy — the cache lives on the
+    // direct key's project, so the proxy could only fail it (the grading core re-sends such a call inline instead).
+    const usesCache = Boolean(config && typeof config.cachedContent === 'string' && config.cachedContent.trim());
+    const fallbackUrl = DIRECT_GEMINI_API_KEY && HAS_REPLIT_PROXY && !usesCache ? proxyUrl : null;
+    const fallbackKey = DIRECT_GEMINI_API_KEY && HAS_REPLIT_PROXY && !usesCache ? REPLIT_GEMINI_API_KEY : null;
 
     // ★ WIDENED BY PR-C2 to cover responseSchema as well as responseMimeType. Both are
     // `generationConfig` structured-output fields, both are stripped together by the
@@ -1070,7 +1088,9 @@ function createGeminiClient(cfg) {
 
     if (!response.ok) {
       // AI-BILLING-ALERT-1: 401 / 402 / 403 (or a bad-key 400) after every retry and fallback.
-      observeGeminiFailure(response.status, rawText, billingCall);
+      // GRADING-COST-1: an expired / deleted explicit cache answers 403 "CachedContent not found" — a cache miss the
+      // grading core recovers from inline, never a key or billing failure, so it raises no alert.
+      if (!(usesCache && isCachedContentMiss(response.status, rawText))) observeGeminiFailure(response.status, rawText, billingCall);
       const err = new Error(
         `Gemini request failed: ${response.status} ${response.statusText} - ${rawText}`
       );
@@ -1144,7 +1164,7 @@ function createGeminiClient(cfg) {
         workloadClass: classifyWorkload(config, telemetryCallerStack),
         // `config.marks` is a TELEMETRY-ONLY hint, exactly like `callClass`.
         // `buildBody` reads a closed set of config keys (temperature,
-        // maxOutputTokens, responseMimeType, responseSchema, thinkingConfig), so
+        // maxOutputTokens, responseMimeType, responseSchema, thinkingConfig, seed), so
         // neither this nor `workloadClass` can reach the wire. That invariant is
         // what makes #578's sha256(contents) pin unmovable by this lane.
         marks: config && config.marks,
@@ -1333,11 +1353,110 @@ function createGeminiClient(cfg) {
   // SSE chunk, so measuring it means changing the drain loop, and the streaming
   // path currently has NO consumer — index.cjs wraps it and nothing calls the
   // wrapper. Instrumenting a dead path was not worth the risk to a live one.
-  return { callGemini, callGeminiStream, getTokenTelemetry };
+  /**
+   * GRADING-COST-1 (owner, 12 Dec 2026) — an EXPLICIT context cache of a request prefix (the grading rulebook + one
+   * answer-sheet document), so every chunk / retry / rescue / second look of ONE paper reads that prefix at the cached
+   * input rate instead of resending it. Direct key only (the Replit proxy has no cachedContents endpoint): without one
+   * it throws { code: 'NO_DIRECT_KEY' } and the caller grades inline. Measured 12 Dec on the eval key: a 13-page PDF
+   * cache is created in ~1.2 s; a generateContent naming it accepts responseSchema + thinkingConfig.
+   *
+   * METERED like a call: the cached tokens are written to the usage ledger and the daily cost ledger ONCE, at the
+   * FULL input rate (conservative: the cache write is never under-counted); reads are metered by the calls that use
+   * it (usageMetadata.cachedContentTokenCount, priced at the cached rate). Storage ($/1M tokens/hour, modelPrices)
+   * is not metered: a paper's cache lives ~2-4 min and is deleted by the caller (~Rs 0.01).
+   * @returns {Promise<{ name: string, tokens: number, expireTime: string|null }>}
+   */
+  async function createCachedContent(model, contents, config) {
+    if (!DIRECT_GEMINI_API_KEY) {
+      const e = new Error('explicit context cache needs a direct Gemini key');
+      e.code = 'NO_DIRECT_KEY';
+      throw e;
+    }
+    const telemetryCallerStack = captureCallerStack();
+    const startedAt = Date.now();
+    const ttlSeconds = Math.max(60, Math.floor(Number(config && config.ttlSeconds) || 900));
+    const timeoutMs = Math.max(1000, Math.floor(Number(config && config.timeoutMs) || 20000));
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    let response;
+    let rawText;
+    try {
+      response = await fetch('https://generativelanguage.googleapis.com/v1beta/cachedContents', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': DIRECT_GEMINI_API_KEY },
+        body: JSON.stringify({ model: 'models/' + String(model), contents, ttl: ttlSeconds + 's' }),
+        signal: controller.signal,
+      });
+      rawText = await response.text();
+    } catch (err) {
+      if (err && err.name === 'AbortError') {
+        const t = new Error('cache create timed out after ' + timeoutMs + 'ms');
+        t.status = 504;
+        throw t;
+      }
+      throw err;
+    } finally {
+      clearTimeout(timer);
+    }
+    if (!response.ok) {
+      const e = new Error('cache create failed: ' + response.status);
+      e.status = response.status;
+      throw e;
+    }
+    const data = JSON.parse(rawText || '{}');
+    const tokens = toCount(data && data.usageMetadata && data.usageMetadata.totalTokenCount);
+    if (!data || typeof data.name !== 'string' || !data.name) throw new Error('cache create: no name in the reply');
+    // The cache write, metered once at the full input rate (see above). Numbers only — the content firewall holds.
+    try {
+      const record = buildTokenTelemetryRecord({
+        usageMetadata: { promptTokenCount: tokens, candidatesTokenCount: 0, thoughtsTokenCount: 0, totalTokenCount: tokens },
+        model,
+        callClass: classifyCall(config, telemetryCallerStack),
+        workloadClass: classifyWorkload(config, telemetryCallerStack),
+        latencyMs: Date.now() - startedAt,
+        attempts: 1,
+      });
+      emitTokenTelemetry(record);
+      recordLedgerUsage(record);
+      recordDailyCost(record, true);
+    } catch {
+      /* metering never fails the cache */
+    }
+    return { name: data.name, tokens, expireTime: typeof data.expireTime === 'string' ? data.expireTime : null };
+  }
+
+  /** GRADING-COST-1: delete an explicit cache (ends its storage charge). Best effort: never throws. */
+  async function deleteCachedContent(name) {
+    try {
+      if (!DIRECT_GEMINI_API_KEY || typeof name !== 'string' || !/^cachedContents\/[A-Za-z0-9_-]+$/.test(name)) return false;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10000);
+      try {
+        const r = await fetch('https://generativelanguage.googleapis.com/v1beta/' + name, {
+          method: 'DELETE', headers: { 'x-goog-api-key': DIRECT_GEMINI_API_KEY }, signal: controller.signal,
+        });
+        return r.ok;
+      } finally {
+        clearTimeout(timer);
+      }
+    } catch {
+      return false;
+    }
+  }
+
+  return { callGemini, callGeminiStream, getTokenTelemetry, createCachedContent, deleteCachedContent };
+}
+
+/** GRADING-COST-1: is this failed reply an explicit-cache MISS (expired / deleted / unknown cache)? */
+function isCachedContentMiss(status, body) {
+  const s = Number(status);
+  return (s === 403 || s === 404 || s === 400) && /cached ?content/i.test(String(body || ''));
 }
 
 module.exports = {
   createGeminiClient,
+  // GRADING-COST-1
+  isCachedContentMiss,
   // UPLOAD-READ-1 PR-A2 — exported for the stream tests.
   toStreamUrl,
   readGeminiSseUntilDeadline,
