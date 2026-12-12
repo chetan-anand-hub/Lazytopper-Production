@@ -409,6 +409,12 @@ function createGradingJobs(deps = {}) {
         // only the ones it actually graded leave the student's "interrupted" list (testSeriesChecks.settleDeferred). Others: no change.
         const ts = job.deferred && job.deferred.testSeries;
         if (ts && Array.isArray(ts.remark)) claim.detail = { ...(claim.detail || {}), questions: unmarkedQuestionsOf(outcome.body) };
+        // CHECKS-POLICY-1 (owner ruling 3): an ordinary check reports the questions it left unread / not received too, so the server can
+        // let their re-upload re-mark them without a check. testSeriesChecks.settleDeferred uses it only while the policy is live.
+        else if (ts && require('../services/checksPolicy.cjs').policyLive(process.env, now())) {
+          const unmarked = unmarkedQuestionsOf(outcome.body);
+          if (unmarked.length > 0) claim.detail = { ...(claim.detail || {}), questions: unmarked };
+        }
       });
     try {
       try {

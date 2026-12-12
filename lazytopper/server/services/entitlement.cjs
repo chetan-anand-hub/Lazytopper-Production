@@ -306,6 +306,17 @@ const TEST_SERIES_FREE_TEST_EXHAUSTED_FEATURE = Object.freeze({
   feature: 'test-series-check',
   message: `You've had your free test checked ${TEST_SERIES_CHECKS_PER_PAPER === 2 ? 'twice' : `${TEST_SERIES_CHECKS_PER_PAPER} times`}. The Test Series and the Board Pass check your written answers on every paper.`,
 });
+// CHECKS-POLICY-1 (owner rulings 12 Dec 2026): the words for a paper whose included checks are used, by version. Version 1 keeps the
+// exact sentences above; version 2 (a new buyer) points at the Rs 29 + GST re-check on the paper's scorecard.
+const { recheckOnSale, RECHECK_BASE_INR, VERSION_V2 } = require('./checksPolicy.cjs');
+const PAPER_CHECKS_USED_CODE = 'paper_checks_used';
+function paperChecksUsedMessage(allowed, cls) {
+  const times = allowed === 1 ? 'once' : allowed === 2 ? 'twice' : `${allowed} times`;
+  const what = cls === 'chapter' ? 'chapter test' : 'paper';
+  return cls === 'full'
+    ? `You've had this ${what} checked ${times}. To check it again after fixing your answers, use "Check again" on its scorecard (₹${RECHECK_BASE_INR} + GST). Pages we couldn't read are re-uploaded free.`
+    : `You've had this ${what} checked ${times}. Pages we couldn't read are re-uploaded free.`;
+}
 const TEST_SERIES_MISMATCH_MESSAGE =
   "This paper doesn't match the Test Series paper it names. Reload the test and try again.";
 const TEST_SERIES_UNAVAILABLE_MESSAGE = "We couldn't check your Test Series Pack just now. Please try again in a minute.";
@@ -879,7 +890,7 @@ function createEntitlementGate(deps = {}) {
     if (verdict.kind === 'admitted') {
       emit(TEST_SERIES_ADMIT_EVENT);
       req.lazytopperTestSeriesCheck = {
-        paperKey: verdict.paperKey, used: verdict.used, left: verdict.left, checksPerPaper: TEST_SERIES_CHECKS_PER_PAPER,
+        paperKey: verdict.paperKey, used: verdict.used, left: verdict.left, checksPerPaper: Number.isInteger(verdict.allowed) ? verdict.allowed : TEST_SERIES_CHECKS_PER_PAPER,
         ...(verdict.freeTest ? { freeTest: true } : {}),
         // C12-TS-SERVER-1: the exam class comes from the MANIFEST family (never the client); only a Class 12 paper carries it.
         ...(verdict.examClass === 12 ? { examClass: 12 } : {}),
@@ -897,10 +908,14 @@ function createEntitlementGate(deps = {}) {
         const exhausted = verdict.reason === 'exhausted';
         const freeUsed = verdict.reason === 'free_test_used';
         const weekCap = verdict.reason === 'custom_week_cap';
+        // CHECKS-POLICY-1: a v2 owner (or a free test pinned after the cutoff) is told about the re-check, not "2 checks".
+        const v2Exhausted = exhausted && verdict.version === VERSION_V2;
         const spec = weekCap
           ? TEST_SERIES_CUSTOM_WEEK_CAP_FEATURE
           : freeUsed
           ? TEST_SERIES_FREE_TEST_USED_FEATURE
+          : v2Exhausted
+            ? Object.freeze({ feature: 'test-series-check', message: paperChecksUsedMessage(verdict.allowed, verdict.freeTest ? 'free' : /^TS-(FM|CU)-/.test(String(verdict.paperKey)) ? 'full' : 'chapter') })
           : exhausted
             ? (verdict.freeTest ? TEST_SERIES_FREE_TEST_EXHAUSTED_FEATURE : TEST_SERIES_EXHAUSTED_FEATURE)
             : TEST_SERIES_FEATURE;
@@ -910,8 +925,9 @@ function createEntitlementGate(deps = {}) {
           testSeries: {
             reason: verdict.reason,
             paperKey: verdict.paperKey,
-            checksPerPaper: TEST_SERIES_CHECKS_PER_PAPER,
+            checksPerPaper: exhausted && Number.isInteger(verdict.allowed) ? verdict.allowed : TEST_SERIES_CHECKS_PER_PAPER,
             left: exhausted ? 0 : null,
+            ...(v2Exhausted ? { policy: VERSION_V2 } : {}),
             ...(verdict.freeTest ? { freeTest: true } : {}),
             ...(freeUsed && typeof verdict.freePaperKey === 'string' ? { freePaperKey: verdict.freePaperKey } : {}),
             ...(verdict.custom ? { custom: true } : {}),
@@ -919,6 +935,32 @@ function createEntitlementGate(deps = {}) {
           },
         });
       }
+    }
+    return 'responded';
+  }
+
+  /** CHECKS-POLICY-1 - the Board Pass per-paper rule (testSeriesChecks.decideBoardPass). Returns 'admit' | 'responded'. */
+  async function applyBoardPassRule(req, res, verifiedUid) {
+    let verdict;
+    try {
+      verdict = await testSeriesChecks.decideBoardPass(req, res, verifiedUid);
+    } catch {
+      verdict = { kind: 'not_limited' };
+    }
+    if (verdict && verdict.kind === 'admitted') {
+      emit('entitlement.board_pass_checks.admitted');
+      req.lazytopperTestSeriesCheck = { paperKey: verdict.paperKey, used: verdict.used, left: verdict.left, checksPerPaper: verdict.allowed, boardPass: true };
+      return 'admit';
+    }
+    if (!verdict || verdict.kind !== 'refused') return 'admit';
+    emit('entitlement.board_pass_checks.refused');
+    if (typeof sendJson === 'function') {
+      // A 409 the client shows as plain words (never the upgrade sheet: this student already has the Board Pass).
+      sendJson(res, 409, {
+        error: paperChecksUsedMessage(verdict.allowed, verdict.cls),
+        code: PAPER_CHECKS_USED_CODE,
+        paperChecks: { product: 'board_pass', paperKey: verdict.paperKey, allowed: verdict.allowed, left: 0, ...(recheckOnSale(env, now()) && verdict.cls === 'full' ? { recheckBaseInr: RECHECK_BASE_INR } : {}) },
+      });
     }
     return 'responded';
   }
@@ -955,6 +997,11 @@ function createEntitlementGate(deps = {}) {
       // its own family's pack (or that family's free test). Class 10 papers, and every request while no Class 12 paper is loaded: unchanged.
       if (series && typeof testSeriesChecks.isC12Request === 'function' && (await testSeriesChecks.isC12Request(req)) === true) {
         return (await applySeriesRule(req, res, verifiedUid, decision)) === 'responded';
+      }
+      // CHECKS-POLICY-1: a NEW (v2) Board Pass buyer's full paper / chapter test is counted per paper (1 / 2 checks). Dormant until the
+      // owner sets CHECKS_POLICY_CUTOFF_MS; a v1 buyer, any other paper, and any doubt are served exactly as before.
+      if (series && decision.tier === 'premium' && typeof testSeriesChecks.decideBoardPass === 'function') {
+        return (await applyBoardPassRule(req, res, verifiedUid)) === 'responded';
       }
       return false;
     }

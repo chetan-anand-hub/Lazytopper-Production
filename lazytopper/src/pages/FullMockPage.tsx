@@ -174,6 +174,8 @@ import { boardEstimateDisabled } from "../lib/fullmock/boardEstimateFlag";
 import { CT_CSS } from "../components/chaptertest/chapterTestStyles";
 import NotFoundAddPageLine from "../components/chaptertest/NotFoundAddPageLine";
 import { ADD_PAGES_USES_CHECK_LINE, notCountedReasonOf } from "../lib/notFoundNotAttempted";
+// CHECKS-POLICY-1 (owner ruling 3): from the cutoff, re-uploading answers we could not read / did not receive takes no check.
+import { checksPolicyLive, UNREAD_FREE_LINE } from "../lib/checksPolicy/checksPolicy";
 import { MISSING_PAGE_EARLIER_COPY, MISSING_PAGE_STILL_COPY, interruptedBoxLine, INTERRUPTED_FREE_LINE, remarkIsOnlyInterrupted, paperMissingSummary, notFoundBoxLine, unreadableBoxLine } from "../lib/missingPage";
 import { paperUploadPages } from "../services/paper24Flag";
 import { FM_CSS } from "../components/fullmock/fullMockStyles";
@@ -224,6 +226,8 @@ const TestAnalysisPanel = lazy(() => import("../components/testAnalysis/TestAnal
 const MarkOnPhotoDialog = lazy(() => import("../components/checkimprove/MarkOnPhoto").then((m) => ({ default: m.MarkOnPhotoDialog })));
 // MISSING-PAGE-1 — the "Upload the missing / clearer page" dialog, its own chunk (fetched on the first tap).
 const MissingPageDialog = lazy(() => import("../components/grading/MissingPageUploadDialog"));
+// CHECKS-POLICY-1: the scorecard's re-check offer and "Report a marking issue" (lazy: only a signed-in result screen loads it).
+const PaperCheckExtras = lazy(() => import("../components/paperChecks/PaperCheckExtras"));
 import FullMockPendingBanner from "../components/fullmock/FullMockPendingBanner";
 import { pendingMockRecords } from "../components/fullmock/pendingMocks";
 // FAIR-USE-UI-1 — the fair-use panel (UI1 at grading, UI3 before the mock starts).
@@ -2496,7 +2500,7 @@ export default function FullMockPage() {
             busy={missingBusy}
             error={missingError}
             notice={fairUse.limit ? <FairUseLimitPanel limit={fairUse.limit} offers={paperOffers} seriesOffer={fairUseSeriesOffer} tsOwner={seriesAccess.ownsSeries} /> : null}
-            usesCheckLine={!boardPassHolder && seriesPaperKeyOfWorksheetId(markContext(missing)!.paper.worksheetId) !== null ? (remarkIsOnlyInterrupted(paperMissingSummary(markContext(missing)!.response)) ? INTERRUPTED_FREE_LINE : ADD_PAGES_USES_CHECK_LINE) : null}
+            usesCheckLine={!boardPassHolder && seriesPaperKeyOfWorksheetId(markContext(missing)!.paper.worksheetId) !== null ? (remarkIsOnlyInterrupted(paperMissingSummary(markContext(missing)!.response)) ? INTERRUPTED_FREE_LINE : checksPolicyLive() ? UNREAD_FREE_LINE : ADD_PAGES_USES_CHECK_LINE) : null}
             // GRADE-INTERRUPT-1: every listed row takes SEVERAL pages (a missed answer often spans pages) (this surface's own tray cap), sent as one request.
             multiPageMax={paperUploadPages()}
             hasInterrupted={paperMissingSummary(markContext(missing)!.response)!.interrupted.length > 0}
@@ -3352,6 +3356,19 @@ export default function FullMockPage() {
                   {fullResponse ? resultCardParts(fullResponse).tail : ""}
                 </div>
                 <SeriesChecksLeftLine uid={user?.uid ?? null} worksheetId={activeMock.paper.worksheetId} refreshKey={`${resultsPhase}:${grading}`} freeTest={freeWritten} notCountedReason={notCountedReasonOf(fullResponse?.results)} />
+                {/* CHECKS-POLICY-1: a new Board Pass buyer's checks left, the Rs 29 re-check of a full paper whose check is used, and
+                    "Report a marking issue". Every number is the server's (lazy chunk; nothing shows for a signed-out student). */}
+                {user?.uid && fullResponse && (
+                  <Suspense fallback={null}>
+                    <PaperCheckExtras
+                      worksheetId={activeMock.paper.worksheetId}
+                      paperCode={activeMock.code}
+                      premium={boardPassHolder}
+                      refreshKey={`${resultsPhase}:${grading}`}
+                      rows={(fullResponse.results ?? []).map((r) => ({ qNumber: r.qNumber, marksAwarded: r.marksAwarded ?? null, totalMarks: r.totalMarks, note: r.teacherNote ?? null }))}
+                    />
+                  </Suspense>
+                )}
                 <NotFoundAddPageLine
                   response={fullResponse}
                   onAddPage={markContext("fresh") ? openMissing("fresh") : undefined}

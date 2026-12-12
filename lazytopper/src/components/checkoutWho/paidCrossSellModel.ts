@@ -17,11 +17,10 @@
 import { VALIDITY_SHORT } from "../../config/validity";
 import { BOARD_PASS_NAME, boardPassPayDisplay, boardPassPriceDisplay, formatInr } from "../../config/pricing";
 import { BOARD_PASS_BUY_PATH } from "../pricing/boardPassBuy";
-import { BUNDLE_NAME } from "../../lib/packs/packLabels";
+import { BUNDLE_NAME, testSeriesChecksCopy } from "../../lib/packs/packLabels";
 import { TEST_SERIES_BUY_PATH, seriesTotals } from "../../lib/testSeries/testSeries";
 import {
   PACK_SUBJECTS,
-  TEST_SERIES_CHECKS_PER_PAPER,
   isAlreadyOwned,
   ownsCbq,
   ownsTestSeries,
@@ -60,7 +59,8 @@ export const PDF_XSELL_BENEFIT = "Printed papers with answer explanations for of
 export const CBQ_XSELL_BENEFIT = "Case-based questions in print, for the competency part of the board paper";
 /** Every figure is the code's own: the series paper count and the per-paper check limit. */
 export function testSeriesXsellBenefit(): string {
-  return `Get your written answers checked step by step, ${TEST_SERIES_CHECKS_PER_PAPER} checks per paper, ${seriesTotals().total} board-pattern tests`;
+  // CHECKS-POLICY-1: the new-buyer words once the cutoff passes (testSeriesChecksCopy); today's "2 checks per paper" until then.
+  return `Get your written answers checked step by step, ${testSeriesChecksCopy()}, ${seriesTotals().total} board-pattern tests`;
 }
 
 /** The one PDF-pack buy entry the pop-up suggests: the Bundle's one-tap /packs path (PacksShop's ?buy= resume contract). */
