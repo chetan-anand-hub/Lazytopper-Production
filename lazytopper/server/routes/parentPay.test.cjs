@@ -1671,3 +1671,46 @@ test('CLICKID-1 · a PACK link carries the child\'s click too; kill switch -> ne
   const o2 = await request(off.port, PARENT_ORDER_PATH, { body: { token: m2.json.token, product: 'pack' } });
   assert.equal(off.db.read(`payOrders/${o2.json.orderId}`).adClick, undefined);
 });
+
+/* ══════════════════════════════════════════════════════════════════════════
+   STAGING-SWITCH-1 - on LT_STAGING a parent order is created only for an allow-listed child uid, and only with a rzp_test_ key
+   ══════════════════════════════════════════════════════════════════════════ */
+
+test('STAGING-SWITCH-1 · parent order (pass AND pack): a child uid not in STAGING_ALLOWED_UIDS -> 403 and nothing stored; allow-listed + live key -> 503; allow-listed + test key creates; unset unchanged', async (t) => {
+  const db = memoryFirestore();
+  const plain = await startRoutes({ db, env: ENV_PACKS });
+  t.after(plain.close);
+  const passTok = (await mint(plain)).token;
+  const packTok = (await mintPack(plain, { sku: 'pack_mock', target: 'maths' })).json.token;
+  const before = db.keys('payOrders/').length;
+  const lines = [];
+  const orig = console.log;
+  console.log = (...a) => lines.push(a.join(' '));
+  try {
+    const denied = await startRoutes({ db, env: { ...ENV_PACKS, LT_STAGING: '1', STAGING_ALLOWED_UIDS: 'someone_else' } });
+    t.after(denied.close);
+    for (const [tok, pt] of [[passTok, 'till_boards'], [packTok, 'pack_mock']]) {
+      const r = await parentOrder(denied, tok, pt, pt === 'pack_mock' ? { product: 'pack' } : {});
+      assert.equal(r.status, 403, r.text);
+      assert.equal(r.json.error, 'staging_uid_not_allowed');
+    }
+    assert.equal(db.keys('payOrders/').length, before, 'nothing may be written for a uid that is not allow-listed');
+    const live = await startRoutes({ db, env: { ...ENV_PACKS, LT_STAGING: '1', STAGING_ALLOWED_UIDS: 'child1', RAZORPAY_KEY_ID: 'rzp_live_x' } });
+    t.after(live.close);
+    for (const [tok, pt] of [[passTok, 'till_boards'], [packTok, 'pack_mock']]) {
+      const r = await parentOrder(live, tok, pt, pt === 'pack_mock' ? { product: 'pack' } : {});
+      assert.equal(r.status, 503, r.text);
+      assert.equal(r.json.error, 'staging_live_keys_refused');
+    }
+    assert.equal(db.keys('payOrders/').length, before);
+  } finally {
+    console.log = orig;
+  }
+  assert.ok(lines.some((l) => l.includes('[staging] refused')));
+  const ok = await startRoutes({ db, env: { ...ENV_PACKS, LT_STAGING: '1', STAGING_ALLOWED_UIDS: 'child1' } });
+  t.after(ok.close);
+  assert.equal((await parentOrder(ok, passTok, 'till_boards')).status, 200, 'allow-listed + test key creates');
+  const control = await startRoutes({ db, env: ENV_PACKS });
+  t.after(control.close);
+  assert.equal((await parentOrder(control, packTok, 'pack_mock', { product: 'pack' })).status, 200, 'control: unset is unchanged');
+});

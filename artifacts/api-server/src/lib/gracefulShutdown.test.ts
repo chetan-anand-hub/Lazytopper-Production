@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { EventEmitter } from "node:events";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -127,8 +128,15 @@ describe("api-server graceful shutdown (GRACEFUL-DEPLOY)", () => {
     const railway = JSON.parse(
       fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..", "railway.json"), "utf8"),
     );
-    assert.equal(railway.deploy.drainingSeconds, 120);
+    assert.equal(railway.deploy.drainingSeconds, 600);
     assert.ok(PARENT_DRAIN_DEADLINE_MS < railway.deploy.drainingSeconds * 1000, "the exit comes before Railway's SIGKILL");
+    // GRADE-INTERRUPT-1: pin the ORDERING gateway < parent < Railway, and that a full paper has room (>= 5 min).
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { DRAIN_DEADLINE_MS, INTERRUPT_GUARD_MS } = createRequire(import.meta.url)(
+      path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "..", "lazytopper", "server", "services", "gracefulDrain.cjs"),
+    ) as { DRAIN_DEADLINE_MS: number; INTERRUPT_GUARD_MS: number };
+    assert.ok(DRAIN_DEADLINE_MS + INTERRUPT_GUARD_MS < PARENT_DRAIN_DEADLINE_MS, "gateway (deadline + guard) < parent");
+    assert.ok(DRAIN_DEADLINE_MS >= 300_000, "in-flight paper grading gets at least 5 minutes");
   });
 
   it("PIN P5 · index.ts — the entry Railway starts — installs the SIGTERM handler, registers the spawned child, and refuses to respawn during shutdown", () => {

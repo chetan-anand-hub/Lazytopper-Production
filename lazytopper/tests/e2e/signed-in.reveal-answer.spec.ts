@@ -180,6 +180,8 @@ test("signed in, 1280: reveal on the fresh result -> persisted after a reload (M
     await dialog.getByTestId("missing-page-pick").click();
     await (await chooser).setFiles(ANSWER_PHOTO);
     await dialog.getByRole("button", { name: "Use whole photo" }).click();
+    // the dialog now takes SEVERAL pages (a missed answer often spans pages): the page joins the tray, and one tap sends them
+    await dialog.getByTestId("missing-pages-send").click();
     await expect.poll(() => j.posts.length, { timeout: 20_000 }).toBe(2);
     expect(j.posts[1].qNumbers, "ONLY the listed questions are graded (Q13 revealed is never sent)").toEqual([14, 15]);
     expect(j.posts[1].hasPhoto, "the one page goes as the document").toBe(true);

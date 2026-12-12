@@ -108,6 +108,16 @@ function presetRowsOf(preset) {
   return out;
 }
 
+/** GRADE-INTERRUPT-1: the question numbers a finished job's body leaves unmarked (a row the grader could not read / find, or not graded). */
+function unmarkedQuestionsOf(body) {
+  try {
+    const rows = JSON.parse(body).results;
+    return (Array.isArray(rows) ? rows : []).flatMap((r) => (r && (r.couldNotRead === true || r.notGraded) && Number.isInteger(r.qNumber) ? [r.qNumber] : []));
+  } catch {
+    return [];
+  }
+}
+
 /** The v2 "not graded" row for a question an interrupted job did not finish (postprocess pending shape). */
 function interruptedRow(meta) {
   const totalMarks = Number(meta && meta.totalMarks) > 0 ? Number(meta.totalMarks) : 1;
@@ -220,7 +230,13 @@ function createGradingJobs(deps = {}) {
       });
       for (const w of writes) tx.set(w.ref, w.data);
       written = writes.length;
-      claim = { won, graded, deferred: job.deferred || null };
+      // GRADE-INTERRUPT-1: the questions this end left unmarked (the rows that were not final), read from the stored job - the server's
+      // own record of "interrupted", which a later re-mark of exactly these questions is checked against (testSeriesChecks).
+      const left = meta.flatMap((m, i) => {
+        const row = rows[ROW_KEY(i)];
+        return !(row && row.final === true) && m && Number.isInteger(m.qNumber) ? [m.qNumber] : [];
+      });
+      claim = { won, graded, deferred: job.deferred || null, left };
     });
     try {
       await attempt(true);
@@ -232,7 +248,9 @@ function createGradingJobs(deps = {}) {
     if (!claim) return false;
     durable.noteWritten(written);
     emit('grading_jobs.interrupted.' + reason);
-    if (claim.won) commitDeferred(claim.deferred, claim.graded);
+    // GRADE-INTERRUPT-1: the third argument says THIS end is an interruption (a restart / a dead worker), so a Test Series hold is
+    // given back instead of spent: the paper is checked in full by the re-mark of the interrupted questions (testSeriesChecks.settleDeferred).
+    if (claim.won) commitDeferred(claim.deferred, claim.graded, { interrupted: true, questions: claim.left });
     return true;
   }
 
@@ -387,6 +405,10 @@ function createGradingJobs(deps = {}) {
         claim = { won, graded: outcome.graded, deferred: job.deferred || null };
         // TS-RECHECK-1: the unreadable summary rides to commitDeferred as a THIRD argument, only when the outcome carries one.
         if (Number.isFinite(outcome.unreadable) && Number.isFinite(outcome.total)) claim.detail = { unreadable: outcome.unreadable, total: outcome.total };
+        // GRADE-INTERRUPT-1: a FREE RE-MARK (its hold carries `remark`) says which questions this finished job still left unmarked, so
+        // only the ones it actually graded leave the student's "interrupted" list (testSeriesChecks.settleDeferred). Others: no change.
+        const ts = job.deferred && job.deferred.testSeries;
+        if (ts && Array.isArray(ts.remark)) claim.detail = { ...(claim.detail || {}), questions: unmarkedQuestionsOf(outcome.body) };
       });
     try {
       try {
