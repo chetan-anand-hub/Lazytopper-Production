@@ -3297,7 +3297,7 @@ export default function FullMockPage() {
                   {fullResponse ? resultCardParts(fullResponse).tail : ""}
                 </div>
                 <SeriesChecksLeftLine uid={user?.uid ?? null} worksheetId={activeMock.paper.worksheetId} refreshKey={`${resultsPhase}:${grading}`} freeTest={freeWritten} notCountedReason={notCountedReasonOf(fullResponse?.results)} />
-                {/* CHECKS-POLICY-1: a new Board Pass buyer's checks left, the ₹29 re-check of a full paper whose check is used, and
+                {/* CHECKS-POLICY-1: a new Board Pass buyer's checks left, the Rs 29 re-check of a full paper whose check is used, and
                     "Report a marking issue". Every number is the server's (lazy chunk; nothing shows for a signed-out student). */}
                 {user?.uid && fullResponse && (
                   <Suspense fallback={null}>

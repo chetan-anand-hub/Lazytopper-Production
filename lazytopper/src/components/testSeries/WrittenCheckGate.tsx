@@ -40,7 +40,7 @@ import type { TestSeriesFreeTest, TestSeriesStatus } from "../../services/packs"
 import { TEST_SERIES_BUY_PATH, seriesPaperKeyOfWorksheetId, seriesTotals } from "../../lib/testSeries/testSeries";
 import { checkNotCountedLine, type NotCountedReason, packBuyLabel, packPriceLabel, testSeriesChecksLeftLine, testSeriesPriceLine, testSeriesRecheckNote } from "../../services/packs";
 import { useTestSeriesOwnership } from "./testSeriesOwnership";
-// CHECKS-POLICY-1: per-paper allowances from the server's status, the ₹29 re-check and the cutoff-aware Board Pass line.
+// CHECKS-POLICY-1: per-paper allowances from the server's status, the Rs 29 re-check and the cutoff-aware Board Pass line.
 import { checksOnPaper, checksPolicyLive, recheckOffered, RECHECK_PRICE_LABEL } from "../../lib/checksPolicy/checksPolicy";
 import RecheckButton from "../paperChecks/RecheckButton";
 import "./writtenCheckGate.css";
@@ -213,7 +213,7 @@ export function checksUsedLine(code: string | null, per: number): string {
   return `You've used ${per === 2 ? "both checks" : `all ${per} checks`} on this paper${code ? ` (${code})` : ""}. Your other papers have their own ${per} checks each.`;
 }
 
-/** CHECKS-POLICY-1: the sentence after "checks used" - the ₹29 re-check on a full paper when the SERVER offers it; else today's Board Pass line. */
+/** CHECKS-POLICY-1: the sentence after "checks used" - the Rs 29 re-check on a full paper when the SERVER offers it; else today's Board Pass line. */
 export const RECHECK_AFTER_USED_LINE = `To have it checked again after fixing your answers, it's ${RECHECK_PRICE_LABEL}.`;
 export const BOARD_PASS_NO_LIMIT_LINE = "The Board Pass checks every answer, with no per-paper limit.";
 /** From the cutoff the Board Pass too has a per-paper allowance for new buyers, so the "no per-paper limit" promise is not made. */
@@ -250,7 +250,7 @@ export function NoChecksLeftCard({
             ? `${checksUsedLine(code ?? null, per)} ${RECHECK_AFTER_USED_LINE}`
             : `${checksUsedLine(code ?? null, per)} ${boardPassUpsellLine()}`}
       </p>
-      {/* CHECKS-POLICY-1: a full paper whose check is used offers the ₹29 re-check (server-priced) instead of the Board Pass. */}
+      {/* CHECKS-POLICY-1: a full paper whose check is used offers the Rs 29 re-check (server-priced) instead of the Board Pass. */}
       {freeTest ? (
         <SeriesOfferButtons testIdPrefix="no-checks" />
       ) : recheckWorksheetId ? (
