@@ -200,3 +200,48 @@ test('named-value comparison: rounded routes, ratio sides and a wholly scaled eq
   assert.equal(cmp('(i) 5x − 4y = 40, 5x − 8y = −80 (iii) x = 30, y = 30', '(i) 5x − 4y = 40, 5x − 8y = −80 (iii) x = 32, y = 30', C), 'mismatch', 'one wrong named value');
   assert.equal(cmp('x = 0, y = -5, z = -3', 'x = 0, y = −5, z = −3', C), 'match');
 });
+
+/* ── Q29 (LPP): a wrong feasible region is a wrong set-up; a ✓ "(ECF)" step whose own result is called incorrect keeps nothing ────── */
+const Q29 = FX.questions['29'];
+const runOf = (tag) => FX.runs['29'].find((r) => r.run === tag);
+
+test('replay long-sheet Q29: the live run that kept the (ECF) ✓ beside "the resulting maximum is incorrect" drops 2 -> 1; the others do not move up', () => {
+  const want = { 'heavy-ca7a83b7-1': 0.5, 'light-ca7a83b7-1': 0, 'heavy-0c290fc9-1': 1.5, 'heavy-0c290fc9-2': 1 };
+  for (const r of FX.runs['29']) {
+    const out = run(Q29, r.raw, 12);
+    assert.equal(out.marksAwarded, want[r.run], r.run);
+    assert.equal(sum(out, 'marksAwarded'), out.marksAwarded);
+    assert.equal(lost(out), 3 - out.marksAwarded, 'loss ledger sums');
+  }
+  const o2 = run(Q29, runOf('heavy-0c290fc9-2').raw, 12);
+  assert.deepEqual(o2.annotatedSteps.map((s) => s.mistakeType), ['conceptual', 'conceptual', null], 'wrong region / corners from it are conceptual');
+  assert.equal(o2.annotatedSteps[2].marksAwarded, 0);
+  assert.ok(!/^\s*✓/.test(o2.annotatedSteps[2].teacherAnnotation));
+  // Class 10: unchanged
+  assert.equal(run(Q29, runOf('heavy-0c290fc9-2').raw).marksAwarded, 2);
+});
+
+const lpp = (ann1, ann3, extra3 = {}) => ({ qNumber: 29, addressesQuestion: true, annotatedSteps: [
+  { description: 'Graph and feasible region', studentWork: 'lines x + 2y = 10, 3x + y = 15 drawn; region shaded', status: 'partial', marksAwarded: 0.5, marksDeducted: 0.5, marksAvailable: 1, teacherAnnotation: ann1, mistakeType: 'calculation', correctedWorking: null, part: null },
+  { description: 'Intersection point', studentWork: 'x + 2y = 10, 3x + y = 15 ⇒ (4, 3)', status: 'correct', marksAwarded: 1, marksDeducted: 0, marksAvailable: 1, teacherAnnotation: '✓ Intersection (4, 3)', mistakeType: null, correctedWorking: null, part: null },
+  { description: 'Corner-point table', studentWork: 'Z(0,0) = 0, Z(4,3) = 18, Z(0,5) = 10', status: 'correct', marksAwarded: 1, marksDeducted: 0, marksAvailable: 1, teacherAnnotation: ann3, mistakeType: null, correctedWorking: null, part: null, ...extra3 },
+] });
+
+test('Q29 wordings: a wrong region / shading / inequality direction / outside-region corner is conceptual; correct-region comments are not', () => {
+  for (const ann of ['½ Shaded the wrong side of 3x + y = 15', '½ Feasible region wrongly identified', '½ Inequality direction reversed for 3x + y ≤ 15', '½ Corner point (10, 0) is not in the feasible region', '½ Incorrect shading of the half-plane', '½ Corner points taken from a wrong region'])
+    assert.equal(run(Q29, lpp(ann, '✓ Z table worked from the student\'s corner points (ECF)'), 12).annotatedSteps[0].mistakeType, 'conceptual', ann);
+  for (const ann of ['½ Correct corner points but a slip in plotting the line x + 2y = 10', '½ Region correctly shaded, but an arithmetic slip in the intercept', '½ Correct feasible region; intercept 7.5 plotted as 7'])
+    assert.equal(run(Q29, lpp(ann, '✓ Correct corner points and Z values'), 12).annotatedSteps[0].mistakeType, 'calculation', ann);
+  const keep = run(Q29, lpp('½ Correct corner points but a slip in plotting the line x + 2y = 10', '✓ Correct corner points and Z values'), 12);
+  assert.equal(keep.annotatedSteps[2].marksAwarded, 1, '"correct corner points" stays');
+});
+
+test('Q29 contradiction: ECF ticks that blame an EARLIER value keep their marks; one that calls its own result wrong does not', () => {
+  const F2 = require('./c12Format.cjs');
+  const st = (a) => ({ status: 'correct', marksAwarded: 1, teacherAnnotation: a });
+  assert.equal(F2.statusContradiction(st('✓ Z evaluated correctly for listed points (ECF), but the resulting maximum is incorrect')).ecf, false);
+  assert.equal(F2.statusContradiction(st('✓ ECF: correct, but the final answer is wrong')).ecf, false);
+  assert.equal(F2.statusContradiction(st('✓ Correct working from your earlier value, but the value from step 2 is wrong')).ecf, true);
+  assert.equal(F2.statusContradiction(st('✓ ECF: the maximum follows correctly, although the previous corner point was wrong')).ecf, true);
+  assert.equal(F2.statusContradiction(st('✓ Correct corner points and Z values')), null);
+});

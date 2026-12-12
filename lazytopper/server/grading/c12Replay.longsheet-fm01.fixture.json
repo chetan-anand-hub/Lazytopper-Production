@@ -1,5 +1,5 @@
 {
- "_about": "Long-sheet eval 12 Dec 2026, synthetic Class 12 Full-Length Paper 1 TS12S-FM-01 (/home/claude/longsheet/c12: res-heavy-tray24.json runs 1-2, res-light-control.json run 1). The eval ran without --raw, so the model replies are rebuilt from the logged annotatedSteps (the fields the model returns). Q35 steps were not changed by post-processing (no flags), so they are the model reply. Q24 heavy runs: step 2 carried statusContradiction \"downgraded\" (the server, not the model, put the ×: \"Clearly explained the sign error\" read as a verdict); it is rebuilt here as the model sent it (✓, full marks). finalAnswerCorrect / studentFinalAnswer were not logged and are left out.",
+ "_about": "Long-sheet eval 12 Dec 2026, synthetic Class 12 Full-Length Paper 1 TS12S-FM-01 (/home/claude/longsheet/c12: res-heavy-tray24.json runs 1-2, res-light-control.json run 1). The eval ran without --raw, so the model replies are rebuilt from the logged annotatedSteps (the fields the model returns). Q35 steps were not changed by post-processing (no flags), so they are the model reply. Q24 heavy runs: step 2 carried statusContradiction \"downgraded\" (the server, not the model, put the ×: \"Clearly explained the sign error\" read as a verdict); it is rebuilt here as the model sent it (✓, full marks). finalAnswerCorrect / studentFinalAnswer were not logged and are left out. Q29 (LPP, wrong feasible region): logged steps of heavy ca7a83b7 run 1 (run 2 could not read), light run 1, and the two live heavy runs at 0c290fc9 (/home/claude/scratch-ecf/res-heavy-ecf.json); light run 1 step 2 already carries the server's set-up zero.",
  "questions": {
   "35": {
    "qNumber": 35,
@@ -25,6 +25,18 @@
     "[1 mark] She integrated cosec θ cot θ as cosec θ instead of −cosec θ (since d/dθ(cosec θ) = −cosec θ cot θ), so the correct result is −√(p² + 1)/p + C."
    ],
    "subject": "Maths"
+  },
+  "29": {
+   "qNumber": 29,
+   "marks": 3,
+   "questionText": "Solve the following linear programming problem graphically: Maximise Z = 3x + 2y subject to x + 2y ≤ 10, 3x + y ≤ 15, x, y ≥ 0.",
+   "finalAnswer": "Maximum Z = 18 at (4, 3)",
+   "solutionSteps": [
+    "[1 mark] The lines x + 2y = 10 and 3x + y = 15 meet at (4, 3); the corner points of the bounded region are O(0, 0), (5, 0), (4, 3) and (0, 5).",
+    "[1 mark] Z(0, 0) = 0, Z(5, 0) = 15, Z(4, 3) = 18, Z(0, 5) = 10.",
+    "[1 mark] The maximum value is Z = 18 at (4, 3)."
+   ],
+   "subject": "Maths"
   }
  },
  "expected": {
@@ -42,6 +54,14 @@
    "range": [
     2,
     2
+   ]
+  },
+  "29": {
+   "marks": 3,
+   "expected": 0.5,
+   "range": [
+    0.5,
+    1
    ]
   }
  },
@@ -422,6 +442,234 @@
        "teacherAnnotation": "✓ Accurate explanation and correct formula given",
        "mistakeType": null,
        "correctedWorking": null,
+       "isDeparture": false,
+       "isReturn": false,
+       "part": null
+      }
+     ]
+    }
+   }
+  ],
+  "29": [
+   {
+    "run": "heavy-ca7a83b7-1",
+    "recordedAwarded": 0.5,
+    "raw": {
+     "qNumber": 29,
+     "addressesQuestion": true,
+     "teacherNote": "You identified the wrong feasible region on the x-axis: the point (10, 0) violates 3x + y ≤ 15 since 3(10) + 0 = 30 > 15. The boundary point on the x-axis is (5, 0), giving the maximum Z = 18 at (4, 3).",
+     "annotatedSteps": [
+      {
+       "description": "Graph and identifying feasible region",
+       "studentWork": "Maximise Z = 3x + 2y\nx + 2y ≤ 10 : points (0, 5), (10, 0)\n3x + y ≤ 15 : points (0, 15), (5, 0)\nx, y ≥ 0\n[Graph drawn with shaded region including vertices (0,0), (0,5), B(4,3), and (10,0) instead of (5,0)]",
+       "status": "partial",
+       "marksAwarded": 0.5,
+       "marksDeducted": 0.5,
+       "marksAvailable": 1,
+       "teacherAnnotation": "½ The shaded region mistakenly extends to (10,0) violating the constraint 3x + y ≤ 15",
+       "mistakeType": "conceptual",
+       "correctedWorking": "The feasible region is bounded by (0,0), (5,0), (4,3), and (0,5).",
+       "isDeparture": false,
+       "isReturn": false,
+       "part": null
+      },
+      {
+       "description": "Corner points identification",
+       "studentWork": "Corner points of feasible region : O(0, 0) , A(10, 0) , B(4, 3) , C(0, 5)",
+       "status": "incorrect",
+       "marksAwarded": 0,
+       "marksDeducted": 0.5,
+       "marksAvailable": 0.5,
+       "teacherAnnotation": "× Included incorrect corner point (10, 0) instead of (5, 0)",
+       "mistakeType": null,
+       "correctedWorking": "Corner points: (0, 0), (5, 0), (4, 3), (0, 5)",
+       "isDeparture": false,
+       "isReturn": false,
+       "part": null
+      },
+      {
+       "description": "Evaluating Z at corner points",
+       "studentWork": "Corner point | Z = 3x + 2y\nO(0, 0) | 0\nA(10, 0) | 30\nB(4, 3) | 18\nC(0, 5) | 10",
+       "status": "incorrect",
+       "marksAwarded": 0,
+       "marksDeducted": 1,
+       "marksAvailable": 1,
+       "teacherAnnotation": "× Evaluated at an invalid corner point outside the feasible region",
+       "mistakeType": null,
+       "correctedWorking": "Z(0, 0) = 0, Z(5, 0) = 15, Z(4, 3) = 18, Z(0, 5) = 10",
+       "isDeparture": false,
+       "isReturn": false,
+       "part": null
+      },
+      {
+       "description": "Optimal value and conclusion",
+       "studentWork": "∴ Maximum Z = 30 at (10, 0)",
+       "status": "incorrect",
+       "marksAwarded": 0,
+       "marksDeducted": 0.5,
+       "marksAvailable": 0.5,
+       "teacherAnnotation": "× Incorrect maximum value and point",
+       "mistakeType": null,
+       "correctedWorking": "Maximum Z = 18 at (4, 3)",
+       "isDeparture": false,
+       "isReturn": false,
+       "part": null
+      }
+     ]
+    }
+   },
+   {
+    "run": "light-ca7a83b7-1",
+    "recordedAwarded": 0,
+    "raw": {
+     "qNumber": 29,
+     "addressesQuestion": true,
+     "teacherNote": "Take care when determining the feasible region for '≤' constraints. Point (10, 0) does not satisfy 3x + y ≤ 15; the correct x-axis corner point is (5, 0), giving a maximum of 18 at (4, 3).",
+     "annotatedSteps": [
+      {
+       "description": "Graph and feasible region identification",
+       "studentWork": "Maximise Z = 3x + 2y\nx + 2y ≤ 10 : points (0, 5), (10, 0)\n3x + y ≤ 15 : points (0, 15), (5, 0)\nx, y ≥ 0\n[Graph drawn with shaded region from origin to (10, 0), B(4, 3), and (0, 5)]\nSolving x + 2y = 10 and 3x + y = 15 :\nx + 2y = 10 and 6x + 2y = 30 ⇒ 5x = 20 ⇒ x = 4 , y = 3\nCorner points of feasible region : O(0, 0) , A(10, 0) , B(4, 3) , C(0, 5)",
+       "status": "incorrect",
+       "marksAwarded": 0,
+       "marksDeducted": 2,
+       "marksAvailable": 1,
+       "teacherAnnotation": "× Feasible region wrongly identified: includes (10, 0) which violates 3x + y ≤ 15; correct corner point is (5, 0)",
+       "mistakeType": "conceptual",
+       "correctedWorking": "Corner points of the feasible region are O(0, 0), (5, 0), B(4, 3), and C(0, 5).",
+       "isDeparture": false,
+       "isReturn": false,
+       "part": null
+      },
+      {
+       "description": "Evaluating Z at the corner points",
+       "studentWork": "Corner point | Z = 3x + 2y\nO(0, 0) | 0\nA(10, 0) | 30\nB(4, 3) | 18\nC(0, 5) | 10",
+       "status": "incorrect",
+       "marksAwarded": 0,
+       "marksDeducted": 0,
+       "marksAvailable": 1,
+       "teacherAnnotation": "× Uses the wrong set-up from step 1, so no marks (CBSE: cumulative error from a wrong method earns nothing).",
+       "mistakeType": null,
+       "correctedWorking": null,
+       "isDeparture": false,
+       "isReturn": false,
+       "part": null
+      },
+      {
+       "description": "Maximum value determination",
+       "studentWork": "∴ Maximum Z = 30 at (10, 0)",
+       "status": "incorrect",
+       "marksAwarded": 0,
+       "marksDeducted": 1,
+       "marksAvailable": 1,
+       "teacherAnnotation": "× False maximum resulting from invalid corner point (10, 0)",
+       "mistakeType": null,
+       "correctedWorking": "Maximum Z = 18 at (4, 3)",
+       "isDeparture": false,
+       "isReturn": false,
+       "part": null
+      }
+     ]
+    }
+   },
+   {
+    "run": "heavy-0c290fc9-1",
+    "recordedAwarded": 1.5,
+    "raw": {
+     "qNumber": 29,
+     "addressesQuestion": true,
+     "teacherNote": "The graph and intersection point (4, 3) were found accurately. However, (10, 0) violates 3x + y ≤ 15 and is not a corner point of the feasible region; the fourth corner point is (5, 0), giving the maximum Z = 18 at (4, 3).",
+     "annotatedSteps": [
+      {
+       "description": "Plotting constraint lines and shading feasible region",
+       "studentWork": "Maximise Z = 3x + 2y; x + 2y ≤ 10 : points (0, 5), (10, 0); 3x + y ≤ 15 : points (0, 15), (5, 0); x, y ≥ 0; [Graph drawn with shaded region]",
+       "status": "correct",
+       "marksAwarded": 1,
+       "marksDeducted": 0,
+       "marksAvailable": 1,
+       "teacherAnnotation": "✓ Graph lines and feasible region plotted correctly",
+       "mistakeType": null,
+       "correctedWorking": null,
+       "isDeparture": false,
+       "isReturn": false,
+       "part": null
+      },
+      {
+       "description": "Finding intersection point and stating corner points",
+       "studentWork": "Solving x + 2y = 10 and 3x + y = 15 : x + 2y = 10 and 6x + 2y = 30 ⇒ 5x = 20 ⇒ x = 4, y = 3; Corner points of feasible region : O(0, 0) , A(10, 0) , B(4, 3) , C(0, 5)",
+       "status": "partial",
+       "marksAwarded": 0.5,
+       "marksDeducted": 0.5,
+       "marksAvailable": 1,
+       "teacherAnnotation": "½ Intersection (4, 3) is correct, but (10, 0) is not in the feasible region; (5, 0) should be included instead",
+       "mistakeType": "conceptual",
+       "correctedWorking": "Corner points of the feasible region are O(0, 0), (5, 0), B(4, 3), and C(0, 5)",
+       "isDeparture": false,
+       "isReturn": false,
+       "part": null
+      },
+      {
+       "description": "Evaluating Z at corner points and finding maximum value",
+       "studentWork": "Corner point | Z = 3x + 2y; O(0, 0) | 0; A(10, 0) | 30; B(4, 3) | 18; C(0, 5) | 10; ∴ Maximum Z = 30 at (10, 0)",
+       "status": "incorrect",
+       "marksAwarded": 0,
+       "marksDeducted": 1,
+       "marksAvailable": 1,
+       "teacherAnnotation": "× Maximum evaluated at an infeasible point; maximum is Z = 18 at (4, 3)",
+       "mistakeType": null,
+       "correctedWorking": "Z(0, 0) = 0, Z(5, 0) = 15, Z(4, 3) = 18, Z(0, 5) = 10. Maximum Z = 18 at (4, 3)",
+       "isDeparture": false,
+       "isReturn": false,
+       "part": null
+      }
+     ]
+    }
+   },
+   {
+    "run": "heavy-0c290fc9-2",
+    "recordedAwarded": 2,
+    "raw": {
+     "qNumber": 29,
+     "addressesQuestion": true,
+     "teacherNote": "Intersection (4, 3) was correctly calculated, but (10, 0) was selected as a boundary vertex instead of (5, 0), which violates 3x + y ≤ 15. The feasible region on the x-axis must stop at (5, 0), giving the maximum Z = 18 at (4, 3).",
+     "annotatedSteps": [
+      {
+       "description": "Graph and identify feasible region",
+       "studentWork": "Maximise Z = 3x + 2y\nx + 2y ≤ 10 : points (0, 5), (10, 0)\n3x + y ≤ 15 : points (0, 15), (5, 0)\nx, y ≥ 0\n[Graph drawn with shaded region including (10, 0) instead of (5, 0)]",
+       "status": "partial",
+       "marksAwarded": 0.5,
+       "marksDeducted": 0.5,
+       "marksAvailable": 1,
+       "teacherAnnotation": "½ The shaded feasible region incorrectly includes the point (10, 0) instead of (5, 0)",
+       "mistakeType": "calculation",
+       "correctedWorking": "The correct corner points of the feasible region defined by both constraints and x, y ≥ 0 are O(0, 0), (5, 0), (4, 3), and (0, 5).",
+       "isDeparture": false,
+       "isReturn": false,
+       "part": null
+      },
+      {
+       "description": "Find intersection of lines and list corner points",
+       "studentWork": "Solving x + 2y = 10 and 3x + y = 15 :\nx + 2y = 10 and 6x + 2y = 30 ⇒ 5x = 20 ⇒ x = 4, y = 3\nCorner points of feasible region : O(0, 0) , A(10, 0) , B(4, 3) , C(0, 5)",
+       "status": "partial",
+       "marksAwarded": 0.5,
+       "marksDeducted": 0.5,
+       "marksAvailable": 1,
+       "teacherAnnotation": "½ Intersection (4, 3) is correct, but corner point (5, 0) was wrongly replaced by (10, 0)",
+       "mistakeType": "calculation",
+       "correctedWorking": "Corner points: O(0, 0), (5, 0), B(4, 3), C(0, 5)",
+       "isDeparture": false,
+       "isReturn": false,
+       "part": null
+      },
+      {
+       "description": "Evaluate objective function at corner points and identify maximum",
+       "studentWork": "Corner point | Z = 3x + 2y\nO(0, 0) | 0\nA(10, 0) | 30\nB(4, 3) | 18\nC(0, 5) | 10\n∴ Maximum Z = 30 at (10, 0)",
+       "status": "correct",
+       "marksAwarded": 1,
+       "marksDeducted": 0,
+       "marksAvailable": 1,
+       "teacherAnnotation": "✓ Z evaluated correctly for listed points (ECF), but the resulting maximum is incorrect",
+       "mistakeType": null,
+       "correctedWorking": "At (5, 0), Z = 15; at (4, 3), Z = 18; maximum Z = 18 at (4, 3).",
        "isDeparture": false,
        "isReturn": false,
        "part": null
