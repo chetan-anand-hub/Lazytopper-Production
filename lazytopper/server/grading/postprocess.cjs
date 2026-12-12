@@ -2011,27 +2011,37 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
       s._flagged = true;
     });
     if (arithmeticFlags > 0) noFullMarks = true;
-    // C12-GRADER-RULES-1 (coordinator, live eval 12 Dec 2026) · CLASS 12 ONLY (q.examClass, stamped server-side): a step marked
-    // "correct" whose OWN comment says it is wrong AND which carries a correctedWorking (live: "✓ Incorrect final values" + a
-    // correction) is not left at full marks: it loses ½ — the smallest CBSE unit, as the arithmetic flag above — and its tick goes.
-    // One signal alone changes no mark: a correction beside a correct step is dropped (COMMENTS_TRUTH: correctedWorking is for
-    // incorrect/partial steps only); a "wrong" comment alone is flagged on the step (statusContradiction) for review.
+    // C12-GRADER-RULES-1 (coordinator, live evals 12 Dec 2026) · CLASS 12 ONLY (q.examClass, stamped server-side). A step cannot be
+    // both ✓ and wrong (owner-facing). For a step marked "correct" (c12Format.statusContradiction):
+    //   - its OWN comment gives the verdict "wrong" (incorrect / error / mistake / slip …) and does not explain a carried-forward
+    //     value ⇒ the comment is believed: the value point is not earned (VALUE POINTS ARE EARNED OR NOT) — 0, "incorrect", ×.
+    //     Live df719ebb Q4 step 5: "✓ Incorrect final values due to solving AX = B instead of …" at 1.5/1.5.
+    //   - wrongness only implied ("should be …", "instead of …") AND a correctedWorking ⇒ −½, as the arithmetic flag above.
+    //   - a correction beside an otherwise correct step is dropped (COMMENTS_TRUTH: correctedWorking is for incorrect/partial steps).
+    //   - a genuine ECF tick ("correct working from your earlier value") keeps its marks; it is flagged only.
     if (q && q.examClass === 12) {
       steps.forEach((s, i) => {
         if (zeroedBy.has(i) || s._flagged) return;
         const c = c12Format.statusContradiction(s);
         if (!c) return;
-        if (c.saysWrong && c.corrected) {
-          s.marksAwarded = half(s.marksAwarded - 0.5);
-          s.status = s.marksAwarded > 0 ? 'partial' : 'incorrect';
-          s.teacherAnnotation = (s.marksAwarded > 0 ? '½ ' : '× ') + String(s.teacherAnnotation || '').replace(/^\s*[✓✔√]\s*/, '');
+        const text = String(s.teacherAnnotation || '').replace(/^\s*[✓✔√]\s*/, '');
+        if (c.verdict && !c.ecf) {
+          s.marksAwarded = 0;
+          s.status = 'incorrect';
+          s.teacherAnnotation = '× ' + text;
           s._flagged = true;
           s._statusContradiction = 'downgraded';
           noFullMarks = true;
-        } else if (c.corrected) {
-          s.correctedWorking = null;
+        } else if (c.weak && c.corrected && !c.ecf) {
+          s.marksAwarded = half(s.marksAwarded - 0.5);
+          s.status = s.marksAwarded > 0 ? 'partial' : 'incorrect';
+          s.teacherAnnotation = (s.marksAwarded > 0 ? '½ ' : '× ') + text;
+          s._flagged = true;
+          s._statusContradiction = 'downgraded';
+          noFullMarks = true;
         } else {
-          s._statusContradiction = 'comment-says-wrong';
+          if (c.corrected) s.correctedWorking = null;
+          if (c.saysWrong) s._statusContradiction = c.ecf ? 'ecf-tick' : 'comment-says-wrong';
         }
       });
     }

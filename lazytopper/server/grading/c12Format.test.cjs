@@ -33,15 +33,19 @@ test('undelimitRaw / display: the model\'s own \\( \\) are removed for the check
   assert.equal(F.display('Server wrote A^T', restore), 'Server wrote \\(A^T\\)');
 });
 
-test('statusContradiction: a "correct" step whose comment says wrong and/or carries a correction; negations are not contradictions', () => {
+test('statusContradiction: a verdict word about THIS step, a weak implication, a correction; ECF ticks and negations are recognised', () => {
   const st = (a, c, status = 'correct', m = 1) => ({ status, marksAwarded: m, teacherAnnotation: a, correctedWorking: c });
-  assert.deepEqual(F.statusContradiction(st('✓ Incorrect final values', 'x = 0')), { saysWrong: true, corrected: true });
-  assert.deepEqual(F.statusContradiction(st('✓ fine', 'x = 0')), { saysWrong: false, corrected: true });
-  assert.deepEqual(F.statusContradiction(st('✓ the value should be 3', null)), { saysWrong: true, corrected: false });
-  for (const ok of [st('✓ No error here', null), st('✓ not wrong: equal form', null), st('✓ Correct', null), st('× Incorrect', 'x', 'incorrect', 0), st('✓ wrong', 'x', 'correct', 0)])
+  const LIVE = '✓ Incorrect final values due to solving AX = B instead of \\(A^T X = B\\), along with an arithmetic slip in y';
+  assert.deepEqual(F.statusContradiction(st(LIVE, null)), { verdict: true, weak: false, ecf: false, corrected: false, saysWrong: true });
+  assert.deepEqual(F.statusContradiction(st('✓ Incorrect final values', 'x = 0')), { verdict: true, weak: false, ecf: false, corrected: true, saysWrong: true });
+  assert.deepEqual(F.statusContradiction(st('✓ fine', 'x = 0')), { verdict: false, weak: false, ecf: false, corrected: true, saysWrong: false });
+  assert.deepEqual(F.statusContradiction(st('✓ the value should be 3', null)), { verdict: false, weak: true, ecf: false, corrected: false, saysWrong: true });
+  for (const ecf of ['✓ Correct working from your earlier value (ECF); the error in step 2 is not charged again.', '✓ Carried forward correctly from the wrong determinant.', '✓ Correct method; the slip in the previous step is carried forward.'])
+    assert.equal(F.statusContradiction(st(ecf, null)).ecf, true, ecf);
+  for (const ok of [st('✓ No error here', null), st('✓ not wrong: equal form', null), st('✓ Correct', null), st('✓ Correct — you avoided the common mistake of forgetting the transpose.', null),
+    st('✓ Error-free working.', null), st('× Incorrect', 'x', 'incorrect', 0), st('✓ wrong', 'x', 'correct', 0)])
     assert.equal(F.statusContradiction(ok), null, ok.teacherAnnotation);
 });
-
 const Q = (ec) => ({ qNumber: 1, marks: 3, questionText: 'Solve the system x + 2y = 5, 3x + 4y = 6 using matrices.', textAnswer: 'typed', ...(ec ? { examClass: ec } : {}) });
 const RAW = () => ({
   qNumber: 1, addressesQuestion: 'yes', finalAnswerCorrect: false, studentFinalAnswer: 'x = 24', teacherNote: 'The system is A^T X = B, not AX = B.',
@@ -54,28 +58,38 @@ const RAW = () => ({
 });
 const run = (ec, raw = RAW()) => P.normaliseQuestionResult(Q(ec), raw, { acceptsV2: true });
 
-test('postprocess, Class 12: maths delimited in studentWork / correctedWorking / teacherNote; "✓ Incorrect …" + correction loses ½ and its tick', () => {
+test('postprocess, Class 12: maths delimited in studentWork / correctedWorking / teacherNote; "✓ Incorrect …" earns 0 and loses its tick', () => {
   const o = run(12);
   const s2 = o.annotatedSteps[1];
-  assert.equal(o.marksAwarded, 1.5);
-  assert.equal(s2.status, 'partial');
-  assert.equal(s2.marksAwarded, 0.5);
-  assert.match(s2.teacherAnnotation, /^½ Incorrect final values/);
+  assert.equal(o.marksAwarded, 1);
+  assert.equal(s2.status, 'incorrect');
+  assert.equal(s2.marksAwarded, 0);
+  assert.match(s2.teacherAnnotation, /^× Incorrect final values/);
   assert.equal(s2.statusContradiction, 'downgraded');
   assert.equal(s2.studentWork, '\\(adj A = \\begin{bmatrix} 2 & 1 \\\\ 0 & 3 \\end{bmatrix}\\)');
   assert.equal(o.annotatedSteps[2].correctedWorking, '\\(X = (A^T)^{-1} B\\)');
   assert.equal(o.teacherNote.startsWith('The system is \\(A^T X = B\\), not AX = B.'), true);
 });
-
-test('postprocess, Class 12: one signal changes no mark — a correction beside a correct step is dropped; a "wrong" comment alone is flagged', () => {
+test('postprocess, Class 12: the live Q4 step 5 (✓ 1.5/1.5, verdict, no correction) earns 0; a genuine ECF tick keeps full marks; a correction alone is dropped', () => {
+  const live = RAW();
+  Object.assign(live.annotatedSteps[1], { description: 'Matrix multiplication and values of x, y, z', marksAvailable: 1, correctedWorking: null,
+    teacherAnnotation: '✓ Incorrect final values due to solving AX = B instead of \\(A^T X = B\\), along with an arithmetic slip in y' });
+  const ol = run(12, live).annotatedSteps[1];
+  assert.equal(ol.marksAwarded, 0); assert.equal(ol.status, 'incorrect'); assert.equal(ol.statusContradiction, 'downgraded');
+  assert.match(ol.teacherAnnotation, /^× Incorrect final values due to solving AX = B instead of \\\(A\^T X = B\\\)/);
+  const ecf = RAW();
+  Object.assign(ecf.annotatedSteps[1], { correctedWorking: null, teacherAnnotation: '✓ Correct working from your earlier value (ECF); the error in step 1 is not charged again.' });
+  const oe = run(12, ecf).annotatedSteps[1];
+  assert.equal(oe.marksAwarded, 1); assert.equal(oe.status, 'correct'); assert.equal(oe.statusContradiction, 'ecf-tick');
   const a = RAW(); a.annotatedSteps[1].teacherAnnotation = '✓ Correct adjoint';
   const oa = run(12, a).annotatedSteps[1];
   assert.equal(oa.marksAwarded, 1); assert.equal(oa.correctedWorking, null); assert.equal(oa.statusContradiction, undefined);
-  const b = RAW(); b.annotatedSteps[1].correctedWorking = null;
-  const ob = run(12, b).annotatedSteps[1];
-  assert.equal(ob.marksAwarded, 1); assert.equal(ob.status, 'correct'); assert.equal(ob.statusContradiction, 'comment-says-wrong');
+  const w = RAW(); w.annotatedSteps[1].teacherAnnotation = '✓ Here x should be 3';
+  const ow = run(12, w).annotatedSteps[1];
+  assert.equal(ow.marksAwarded, 0.5, 'weak implication + correction: −½ as before'); assert.equal(ow.statusContradiction, 'downgraded');
+  const w2 = RAW(); w2.annotatedSteps[1].teacherAnnotation = '✓ Here x should be 3'; w2.annotatedSteps[1].correctedWorking = null;
+  assert.equal(run(12, w2).annotatedSteps[1].statusContradiction, 'comment-says-wrong', 'weak implication alone: flag only');
 });
-
 test('postprocess, Class 12: text the model already delimited comes back exactly as it wrote it (and the checks saw it undelimited)', () => {
   const raw = RAW();
   raw.annotatedSteps[0].studentWork = '\\(|A| = -1\\)';

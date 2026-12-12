@@ -21,7 +21,7 @@
 // Usage (from lazytopper/):
 //   node scripts/grading/c12Eval.mjs <input.json> --dry-run [--out-pdf /tmp/paper.pdf] [--full] [--path job|sync]   # exact requests, 0 calls
 //   node scripts/grading/c12Eval.mjs --plan-manifest [server/data/testSeriesPapersC12.json] [--paper TS12S-FM-01]   # Full Mock chunk plan, 0 calls
-//   set -a; . ~/.lazytopper-eval.env; set +a; node scripts/grading/c12Eval.mjs <input.json> [--json out.json] [--pages-dir DIR]
+//   set -a; . ~/.lazytopper-eval.env; set +a; node scripts/grading/c12Eval.mjs <input.json> [--json out.json] [--pages-dir DIR] [--repeat N]
 // The key is read from API_KEY in the environment (AI_PROVIDER is forced to gemini). It is never printed or written.
 
 import { createRequire } from 'node:module';
@@ -48,7 +48,7 @@ export const APP_UPLOAD = Object.freeze({
 });
 
 function parseArgs(argv) {
-  const a = { input: null, dryRun: false, full: false, outPdf: null, json: null, pagesDir: null, model: null, path: 'job', planManifest: null, paper: null };
+  const a = { input: null, dryRun: false, full: false, outPdf: null, json: null, pagesDir: null, model: null, path: 'job', planManifest: null, paper: null, repeat: 1 };
   for (let i = 0; i < argv.length; i++) {
     const v = argv[i];
     if (v === '--dry-run') a.dryRun = true;
@@ -59,11 +59,12 @@ function parseArgs(argv) {
     else if (v === '--model') a.model = argv[++i];
     else if (v === '--plan-manifest') { a.planManifest = argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : DEFAULT_C12_MANIFEST; }
     else if (v === '--paper') a.paper = argv[++i];
+    else if (v === '--repeat') { a.repeat = Number(argv[++i]); if (!Number.isInteger(a.repeat) || a.repeat < 1 || a.repeat > 10) throw new Error('--repeat N (1..10)'); }
     else if (v === '--path') { a.path = argv[++i]; if (a.path !== 'job' && a.path !== 'sync') throw new Error('--path job|sync'); }
     else if (!a.input) a.input = v;
     else throw new Error('unknown argument: ' + v);
   }
-  if (!a.input && !a.planManifest) throw new Error('usage: node scripts/grading/c12Eval.mjs --plan-manifest [manifest.json] [--paper KEY]  |  usage: node scripts/grading/c12Eval.mjs <input.json> [--dry-run] [--out-pdf F] [--json F] [--pages-dir D] [--model M] [--path job|sync] [--full]');
+  if (!a.input && !a.planManifest) throw new Error('usage: node scripts/grading/c12Eval.mjs --plan-manifest [manifest.json] [--paper KEY]  |  usage: node scripts/grading/c12Eval.mjs <input.json> [--dry-run] [--out-pdf F] [--json F] [--pages-dir D] [--model M] [--path job|sync] [--repeat N] [--full]');
   return a;
 }
 
@@ -422,6 +423,20 @@ async function planMain(cli) {
   }
 }
 
+/** --repeat: per question, the awarded marks of every run, their range, and whether a 5-mark question moved by more than 1 mark. */
+export function stability(entries) {
+  const questions = entries.map(({ it, awarded }) => {
+    const got = awarded.filter((x) => x !== null && x !== undefined);
+    const min = got.length ? Math.min(...got) : null; const max = got.length ? Math.max(...got) : null;
+    const spread = got.length ? max - min : null;
+    const marks = it.question.marks;
+    return { qNumber: it.qNumber, questionId: it.questionId, marks, awarded, min, max, spread, notGradedRuns: awarded.length - got.length, unstable: marks >= 5 && spread !== null && spread > 1 };
+  });
+  const runs = Math.max(0, ...entries.map((e) => e.awarded.length));
+  const totals = Array.from({ length: runs }, (_, r) => entries.reduce((s, e) => s + (Number(e.awarded[r]) || 0), 0));
+  return { questions, maxSpread: Math.max(0, ...questions.map((q) => q.spread || 0)), totals, unstable: questions.filter((q) => q.unstable) };
+}
+
 async function main() {
   const cli = parseArgs(process.argv.slice(2));
   if (cli.planManifest) { await planMain(cli); return; }
@@ -482,20 +497,35 @@ async function main() {
   if (cli.path === 'job') { const jt = timing.jobTiming(); console.log(`path: JOB (as the Test Series runner) · chunks of ${jt.chunkQuestions} · per call ${jt.perCallMs} ms · wall ${jt.wallMs} ms`); } else console.log('path: SYNC handler');
   const rows = [];
   const callLog = [];
+  const runsByQuestion = new Map(); // `${request}:${qNumber}` -> { it, awarded: [] } (--repeat)
   for (const [n, r] of requests.entries()) {
-    const t0 = Date.now();
-    calls.length = 0;
-    const out = await runOne(wired, r.req);
-    const body = out.body || {};
-    console.log(`\n════ request ${n + 1}/${requests.length} · ${out.path}${out.jobState ? ' (' + out.jobState + ')' : ''} · HTTP ${out.status} · ${Math.round((Date.now() - t0) / 100) / 10}s${body.ok === false ? ' · ' + (body.error || 'not ok') : ''}`);
-    printCalls(calls);
-    callLog.push({ request: n + 1, path: out.path, jobState: out.jobState || null, wallMs: Date.now() - t0, calls: calls.map((c) => ({ ...c })) });
-    const results = Array.isArray(body.results) ? body.results : [];
-    for (const it of r.items) {
-      const qn = r.qMap ? 1 : it.qNumber;
-      const row = compare(it, results.find((x) => Number(x.qNumber) === qn));
-      rows.push(row); printRow(row);
+    for (let rep = 1; rep <= cli.repeat; rep += 1) {
+      const t0 = Date.now();
+      calls.length = 0;
+      const out = await runOne(wired, r.req);
+      const body = out.body || {};
+      console.log(`\n════ request ${n + 1}/${requests.length}${cli.repeat > 1 ? ' · run ' + rep + '/' + cli.repeat : ''} · ${out.path}${out.jobState ? ' (' + out.jobState + ')' : ''} · HTTP ${out.status} · ${Math.round((Date.now() - t0) / 100) / 10}s${body.ok === false ? ' · ' + (body.error || 'not ok') : ''}`);
+      printCalls(calls);
+      callLog.push({ request: n + 1, run: rep, path: out.path, jobState: out.jobState || null, wallMs: Date.now() - t0, calls: calls.map((c) => ({ ...c })) });
+      const results = Array.isArray(body.results) ? body.results : [];
+      for (const it of r.items) {
+        const qn = r.qMap ? 1 : it.qNumber;
+        const row = compare(it, results.find((x) => Number(x.qNumber) === qn));
+        if (rep === 1) rows.push(row); // the summary below is run 1's; --repeat adds the stability table
+        printRow(row);
+        const k = (n + 1) + ':' + it.qNumber;
+        if (!runsByQuestion.has(k)) runsByQuestion.set(k, { it, awarded: [] });
+        runsByQuestion.get(k).awarded.push(row.awarded ?? null);
+      }
     }
+  }
+  if (cli.repeat > 1) {
+    const st = stability([...runsByQuestion.values()]);
+    console.log(`\n════ STABILITY over ${cli.repeat} runs (awarded per run · min–max · spread)`);
+    for (const q of st.questions) console.log(`Q${q.qNumber} ${q.questionId || ''} [${q.marks}m]: ${q.awarded.map(fmt).join(' / ')} · ${fmt(q.min)}–${fmt(q.max)} · spread ${fmt(q.spread)}${q.unstable ? '  ⚠ > 1 mark on a 5-marker' : ''}`);
+    console.log(`max spread ${fmt(st.maxSpread)} · paper totals per run ${st.totals.map(fmt).join(' / ')}`);
+    if (st.unstable.length) console.log('⚠ ' + st.unstable.length + ' five-mark question(s) moved by more than 1 mark between runs. Cheapest stabiliser to consider (NOT built): pin a `seed` in the grading generationConfig (temperature is already 0; geminiClient buildBody reads a closed key set, so `seed` must be added there) — then, only if spread persists, a second look limited to Class 12 5-markers whose steps contradict. Ask before building either.');
+    if (cli.json) callLog.push({ stability: st });
   }
   const s = summarise(rows);
   console.log('\n════ SUMMARY');

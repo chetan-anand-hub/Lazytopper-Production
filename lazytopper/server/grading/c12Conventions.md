@@ -61,9 +61,13 @@ deterministically:
   not change.
 - Raw LaTeX left undelimited is wrapped.
 
-**Contradiction check.** A step marked "correct" whose comment says it is wrong, and which also carries a correction,
-loses ½. If only one of those two signals is present, the mark does not change: the correction is dropped, or the step is
-flagged.
+**Contradiction check.** This applies to a step marked "correct" (✓):
+
+- **Comment says the step is wrong:** if its own comment says the step is wrong ("incorrect", "error", "mistake", "slip") and
+  does not explain a carried-forward value, the comment is believed. The step earns 0 and is marked ×.
+- **Genuine ECF tick:** a comment such as "correct working from your earlier value" keeps its marks; the step is flagged only.
+- **Wrongness only implied:** a comment such as "should be …", together with a correction, loses ½.
+- **Correction only:** a correction beside an otherwise correct step is dropped.
 
 **Chunking by marks.** A Class 12 paper is cut into grading calls of at most 15 marks each (`c12Chunks.cjs`, used by
 `core.cjs` for Class 12 groups only); Class 10 chunking is unchanged. On the live sheet, one call for 19 marks took 95.2 s of
