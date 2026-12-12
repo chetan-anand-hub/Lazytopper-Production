@@ -971,12 +971,12 @@ test('§C2.12 ★ the August §13.1b rule on the MULTI-question path (C&I multi,
     ['typed set', sheet(qs()), REPLY(...results)],
   ]) {
     const body = (await harness({ replies: [reply] }).sheet(req)).body;
-    // GRADER-SETUP-B-1 (B5, owner ruling 12 Dec 2026): Q3's "x = 5" is wrong, every step ticked, no slip recorded ⇒ the step stating
-    // it earns 0 (was 3.5 — only full marks withheld). Q9 is unchanged: its wrong answer IS explained by the recorded count slip.
-    assert.deepEqual(body.results.map((r) => r.marksAwarded), [3, 2, SETUP_B_OFF ? 3.5 : 3], label);
+    // GRADER-SETUP-B-1 (B5) fires only where a stored KEY also says mismatch (independent review of #2089, N3): Q3 has no key, so
+    // the base rule stands — only full marks are withheld (13.1b). Q9 is unchanged: its wrong answer is explained by the count slip.
+    assert.deepEqual(body.results.map((r) => r.marksAwarded), [3, 2, 3.5], label);
     const q9 = body.results[1].annotatedSteps;
     assert.deepEqual([q9[0].marksAwarded + q9[1].marksAwarded, q9[2].marksAwarded], [1, 1], label + ': Q9 (i) 1/2 — method credit kept — and (ii) 1/1');
-    assert.deepEqual(body.results[2].annotatedSteps.map((s) => s.marksAwarded), SETUP_B_OFF ? [1, 1, 1, 0.5] : [1, 1, 1, 0], label + (SETUP_B_OFF ? ': only FULL marks are withheld (13.1b)' : ': the earlier steps stand; the unexplained wrong answer earns 0 (B5)'));
+    assert.deepEqual(body.results[2].annotatedSteps.map((s) => s.marksAwarded), [1, 1, 1, 0.5], label + ': only FULL marks are withheld (13.1b; no key, so B5 does not fire)');
     assert.ok(body.results.every((r) => r.questionDepartureError === false), label + ': nothing here is a departure');
   }
 });
@@ -3760,7 +3760,12 @@ test('§SB.3 ★ (B3) a VERIFICATION / CHECK step on a carried wrong value is no
   ];
   assert.equal((await withSetupB(false, () => sbRun(sbQ(2), steps('Verification of the sum of roots')))).annotatedSteps[1].marksAwarded, 0, 'a check on a wrong value earns nothing');
   assert.equal((await withSetupB(false, () => sbRun(sbQ(2), steps('Checks the answer')))).annotatedSteps[1].marksAwarded, 0, '"check" too');
-  assert.equal((await withSetupB(false, () => sbRun(sbQ(2), steps('Checking')))).annotatedSteps[1].marksAwarded, 0, '"checking"');
+  assert.equal((await withSetupB(false, () => sbRun(sbQ(2), steps('Checking the answer by substitution')))).annotatedSteps[1].marksAwarded, 0, '"checking the answer"');
+  assert.equal((await withSetupB(false, () => sbRun(sbQ(2), steps('Substituting back to check')))).annotatedSteps[1].marksAwarded, 0, '"substituting back to check"');
+  // independent review of #2089 (N1): a bare "checking", a root-selection or a condition check is ordinary working — ECF restores it
+  for (const d of ['Checking', 'Checking which root is valid', 'Checking the condition on length', 'Rejecting the negative root', 'Verify which root is admissible']) {
+    assert.equal((await withSetupB(false, () => sbRun(sbQ(2), steps(d)))).annotatedSteps[1].marksAwarded, 1, 'N1 CONTROL: ' + d);
+  }
   assert.equal((await withSetupB(false, () => sbRun(sbQ(2), steps('Finds the other root')))).annotatedSteps[1].marksAwarded, 1, 'CONTROL: ordinary working earns ECF');
   assert.equal((await withSetupB(false, () => sbRun(sbQ(2), steps('Check the discriminant')))).annotatedSteps[1].marksAwarded, 1, 'CONTROL: "check the discriminant" is working, not a check of the answer');
   assert.equal((await withSetupB(true, () => sbRun(sbQ(2), steps('Verification of the sum of roots')))).annotatedSteps[1].marksAwarded, 1, 'kill switch: the old "carried forward" credit');
@@ -3811,15 +3816,19 @@ test('§SB.4 ★ (B4) ✓-with-wrong-comment: OFF by default on Class 10 (GRADER
   } finally { if (tickWas === undefined) delete process.env.GRADER_SETUP_B_TICK; else process.env.GRADER_SETUP_B_TICK = tickWas; }
 });
 
-test('§SB.5 ★ (B5) a WRONG final answer that no recorded error explains: the step stating it earns 0 — not only the −½ cap; the controls keep today\'s marks', async () => {
+test('§SB.5 ★ (B5) a WRONG final answer that no recorded error explains — the model says wrong AND the stored key says mismatch: the step stating it earns 0, not only the −½ cap; with NO key the base −½ cap (review N3); the controls keep today\'s marks', async () => {
   const ticked = () => [sbStep(1, 1, 1, 'correct', '✓'), sbStep(2, 1, 1, 'correct', '✓'), sbStep(3, 1, 1, 'correct', '✓ x = 5', null, { studentWork: 'x = 5' })];
-  const on = await withSetupB(false, () => sbRun(sbQ(3), ticked()));
+  const keyQ = sbQ(3, { finalAnswer: 'x = 4' });
+  const statedWrong = { finalAnswerCorrect: false, studentFinalAnswer: 'x = 5' };
+  const on = await withSetupB(false, () => sbRun(keyQ, ticked(), statedWrong));
   assert.deepEqual(on.annotatedSteps.map((st) => st.marksAwarded), [1, 1, 0]);
   assert.equal(on.annotatedSteps[2].teacherAnnotation, '× ' + grading.SETUP_B_WRONG_FINAL_ANSWER_ANNOTATION);
   assert.equal(on.annotatedSteps[2].mistakeType, null, 'no cause is guessed');
-  assert.equal((await withSetupB(true, () => sbRun(sbQ(3), ticked()))).marksAwarded, 2.5, 'kill switch: the −½ cap only');
+  assert.equal((await withSetupB(true, () => sbRun(keyQ, ticked(), statedWrong))).marksAwarded, 2.5, 'kill switch: the −½ cap only');
+  // N3: the model's stated "wrong" with NO key comparison never zeroes the step (a correct S10 = 155, a ticked Science explanation)
+  assert.deepEqual((await withSetupB(false, () => sbRun(sbQ(3), ticked()))).annotatedSteps.map((st) => st.marksAwarded), [1, 1, 0.5], 'N3: no key — the base −½ cap');
+  assert.equal((await withSetupB(false, () => sbRun(sbQ(3, { subject: 'Science' }), ticked()))).marksAwarded, 2.5, 'N3: Science, no key — the base −½ cap');
   // the KEY-MISMATCH trigger is opt-in (review of #2089): default OFF → today's −½ cap; GRADER_SETUP_B_KEY_MISMATCH=1 → B5
-  const keyQ = sbQ(3, { finalAnswer: 'x = 4' });
   const keyRaw = { finalAnswerCorrect: true, studentFinalAnswer: 'x = 5' };
   assert.equal((await withSetupB(false, () => sbRun(keyQ, ticked(), keyRaw))).marksAwarded, 2.5, 'key mismatch, default: the −½ cap only');
   assert.equal((await withEnvVar('GRADER_SETUP_B_KEY_MISMATCH', '1', () => withSetupB(false, () => sbRun(keyQ, ticked(), keyRaw)))).marksAwarded, 2, 'opted in: B5');
@@ -3829,20 +3838,20 @@ test('§SB.5 ★ (B5) a WRONG final answer that no recorded error explains: the 
   assert.equal((await withEnvVar('GRADER_SETUP_B_KEY_MISMATCH', '1', () => withSetupB(false, () => sbRun(keyQ, flagged, keyRaw)))).annotatedSteps[2].marksAwarded, 1, 'opted in, after an arithmetic flag: the answer step keeps its mark (the equal-form give-back never ran)');
   // the step STATING the answer is found by the quoted final answer (a later verification line is not it)
   const withCheck = () => [sbStep(1, 1, 1, 'correct', '✓'), sbStep(2, 1, 1, 'correct', '✓', null, { studentWork: 'x = 5' }), sbStep(3, 1, 1, 'correct', '✓', null, { studentWork: 'Check: 5 + 0 = 5' })];
-  assert.deepEqual((await withSetupB(false, () => sbRun(sbQ(3), withCheck(), { studentFinalAnswer: 'x = 5' }))).annotatedSteps.map((st) => st.marksAwarded), [1, 0, 1]);
+  assert.deepEqual((await withSetupB(false, () => sbRun(keyQ, withCheck(), statedWrong))).annotatedSteps.map((st) => st.marksAwarded), [1, 0, 1]);
   // CONTROLS — today's marks: a recorded copied / performed slip explains it (ECF); a recorded wrong set-up explains it; a key that
   // MATCHES outranks the verdict; a multi-part question on the verdict alone; a step already charged with a recorded reason.
   const slip = ticked(); Object.assign(slip[1], { status: 'partial', marksAwarded: 0.5, marksDeducted: 0.5, mistakeType: 'calculation' });
-  assert.deepEqual((await withSetupB(false, () => sbRun(sbQ(3), slip))).annotatedSteps.map((st) => st.marksAwarded), [1, 0.5, 1], 'explained by a performed slip');
+  assert.deepEqual((await withSetupB(false, () => sbRun(keyQ, slip, statedWrong))).annotatedSteps.map((st) => st.marksAwarded), [1, 0.5, 1], 'explained by a performed slip');
   const copied = ticked(); Object.assign(copied[0], { status: 'incorrect', marksAwarded: 0, marksDeducted: 1, mistakeType: 'silly' });
-  assert.equal((await withSetupB(false, () => sbRun(sbQ(3), copied))).annotatedSteps[2].marksAwarded, 1, 'explained by a copied slip');
+  assert.equal((await withSetupB(false, () => sbRun(keyQ, copied, statedWrong))).annotatedSteps[2].marksAwarded, 1, 'explained by a copied slip');
   const setup = ticked(); Object.assign(setup[0], { status: 'incorrect', marksAwarded: 0, marksDeducted: 1, mistakeType: 'conceptual' });
-  assert.equal((await withSetupB(false, () => sbRun(sbQ(3), setup))).annotatedSteps[2].marksAwarded, 1, 'a recorded wrong set-up: dependence is the model\'s call');
+  assert.equal((await withSetupB(false, () => sbRun(keyQ, setup, statedWrong))).annotatedSteps[2].marksAwarded, 1, 'a recorded wrong set-up: dependence is the model\'s call');
   assert.equal((await withSetupB(false, () => sbRun(sbQ(3, { finalAnswer: 'x = 5' }), ticked(), { studentFinalAnswer: 'x = 5' }))).annotatedSteps[2].marksAwarded, 0.5, 'the key matches: only the model-verdict −½ cap, as today (B5 would give 0)');
   const multi = ticked().map((st, i) => ({ ...st, part: i < 2 ? '(i)' : '(ii)' }));
-  assert.equal((await withSetupB(false, () => sbRun(sbQ(3), multi))).annotatedSteps[2].marksAwarded, 0.5, 'multi-part on the verdict alone (which part is wrong is unknown): only the −½ cap, as today');
+  assert.equal((await withSetupB(false, () => sbRun(keyQ, multi, statedWrong))).annotatedSteps[2].marksAwarded, 0.5, 'multi-part on the verdict alone (which part is wrong is unknown): only the −½ cap, as today');
   const typed = ticked(); Object.assign(typed[2], { status: 'partial', marksAwarded: 0.5, marksDeducted: 0.5, mistakeType: 'presentation', teacherAnnotation: '½ use the exact term' });
-  assert.equal((await withSetupB(false, () => sbRun(sbQ(3), typed))).annotatedSteps[2].marksAwarded, 0.5, 'already charged with a recorded reason');
+  assert.equal((await withSetupB(false, () => sbRun(keyQ, typed, statedWrong))).annotatedSteps[2].marksAwarded, 0.5, 'already charged with a recorded reason');
   assert.equal((await withSetupB(false, () => sbRun(sbQ(3), ticked(), { finalAnswerCorrect: undefined }))).annotatedSteps[2].marksAwarded, 1, 'no stated verdict, no key: unchanged');
 });
 

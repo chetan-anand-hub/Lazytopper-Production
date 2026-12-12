@@ -1002,17 +1002,17 @@ const PRE_SETUP_B_CONTENTS_SHA256 = !HALFMARK_1M_OFF ? R1_CONTENTS_SHA256 : SCIF
 // with the four older switches (measured 12 Dec 2026, every combination). With the switch unset, the pins below, by the same
 // combinations: [SCIFACT_OFF][TYPE_1_OFF][LOOK2_OFF][HALFMARK_1M_OFF]. Re-measured 12 Dec 2026 (setupb fix: ERROR CARRIED FORWARD (c) now says
 // independent correct work stays its own step and is never merged into the wrong step, a scheme value point bundling both is split;
-// the kill switch is unchanged).
+// review N2: the FINAL ANSWER sentence names the ECF exception; the kill switch is unchanged).
 const SETUP_B_OFF = process.env.GRADER_SETUP_B_DISABLED === '1';
 const SETUP_B_SHAS = {
-  '0000': '6eec03c605cfcc77676a937c0c3d4a77fc9dea247bd9d0165e1dbaf0c56e5119', '0001': '5d7a3ce9658976b607ae62bbc39b24b24ce1fe6e50596f46ceb71bcd64f7814d',
-  '0010': '5170ec3401cbf843d2ec94b22ad508160cdb7f0fef86964bc979b29fc1047daa', '0011': 'a9cfc2d1be19af1ff01fd25ba96db93eb179887f98814d543a53f0e5db085b56',
-  '0100': '2a8fedc07661909c75f312c3f132dee930df1b9ddd5b857aab594986629e544a', '0101': 'dee511906499e1fc122d5bcd21e2b7c7607d14f53f606696910599a649f7fd65',
-  '0110': '4305e519b1d0bcfbf3237a6c2b23d272b3a14b473b3137c8b4ace51715216894', '0111': '8e9c255baa7e9f1e156ca36e337465b3312490bd9db1792456df85067f6815d1',
-  '1000': '8f5de375ceba62899bf8b6cadb8a4537725dd2c684fe63aec702bfe705af5e67', '1001': '1108400dc6f9b64a7e701446f890ec1cf77d71b28ca963a9e1c055de696d1df5',
-  '1010': 'ea1012fee820dc874a0fc8508d4b074a59b22e8d8fefa81d2aef2a926ac77595', '1011': '573c96e9bae0ee45ebc086f10abff87d132d15ddc8172cc45cb7ad13ee5c59bb',
-  '1100': '750cc5ed6979d0bbae312fa5c7c84393f1d60a6b9bd1c0fdf1e6134f464980a2', '1101': 'afc638b0c5dbd7d534f1337c25ee448006f23048710efeb0066784722e71417b',
-  '1110': 'e64c79d3e60b780ab31589e2ab09040823916d5e87c031d314e4c08cdbfb0cbe', '1111': '7ba07c5494f8e818833125f5ff997dbf4dd36fecab664e51a24263ee31679484',
+  '0000': '8148bf4da2a0d863bd0d37b6ae5bfaf535cfac0db6c7398731aea24c49911a1f', '0001': '427cd1815810f7667dd1e3d7b831ae0424927642facdafa8bf7528e895732579',
+  '0010': '4d01a9f01cf027295e30035c574a6f691e9d8812ca23b76b52d0a9f2f5d165f1', '0011': '236f35f418919aa6464149bee2f385c2249a6d9c03db767b419bcf3dfa066c6e',
+  '0100': 'd33096c1d8be9edbc77262e5f594ed343ab931a9cc0d7f573197c7e4b4ddc69c', '0101': 'e8139db1ea3fda3fe6435c3e78e1130ef0eb93cf02b8713501a1a8b10d22b182',
+  '0110': 'cc5213b5a299150e55bcd2647b7b490787423e10d67fa91612fb49230b7e71ce', '0111': '7f9bd0c51a44ff793c817166267810c0064794a9cda1e120866f80fa051fe013',
+  '1000': '7261bb35d2e3e8df1a6106112aa9ca868e210cf2bcbb95a3a72bb081c7494be3', '1001': 'b6803bdea3fa9d3b9208d31ffdb9ebd3a8e3821d33e1e5e8ca95c90b17e98f82',
+  '1010': 'c0dc9c3a6367aa5de5ed5c44bf4623a1be04ac77a1d3253496acd382f5e55f9c', '1011': 'a24096e1d0722db1d1affe6486b3cf3ce729391151e8308ef20c77615d5ca5d7',
+  '1100': '41c0a06339026e3dc137aeb8a7d700835d84a45be086c98b713ceadaa4a7bb35', '1101': 'e5396a6b8f58f0fa9f9aee249e081dffa68c37dce0f1f3a868b9634dc4205f25',
+  '1110': 'e6b04f76aca4c676eb8c32b5e85a3b8df45592e9c30710a9e8fd948d762c1c07', '1111': 'ec0758fbe1027b46bfd7b047ec9e66c2edf70fbe6525e1f4d28dd649c1898266',
 };
 const NO_UPLOADS_CONTENTS_SHA256 = SETUP_B_OFF ? PRE_SETUP_B_CONTENTS_SHA256
   : SETUP_B_SHAS[[SCIFACT_OFF, process.env.GRADER_TYPE_1_DISABLED === '1', LOOK2_OFF, HALFMARK_1M_OFF].map((b) => (b ? '1' : '0')).join('')];

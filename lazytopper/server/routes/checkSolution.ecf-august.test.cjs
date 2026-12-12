@@ -154,11 +154,11 @@ const textOf = (h) => partsOf(h).filter((p) => typeof p.text === 'string').map((
    one path and not the other is exactly the divergence single-sourcing removed.
    ══════════════════════════════════════════════════════════════════════════════ */
 
-// GRADER-SETUP-B-1 (owner ruling 12 Dec 2026, B5): a WRONG final answer that NO recorded error explains — every step ticked — now
-// costs the step STATING it (0 for that answer), not only the −½ "full marks withheld". The step marks BEFORE it still stand (the
-// narrowing below is kept: method marks are never halved). GRADER_SETUP_B_DISABLED=1 restores the previous 3.5 / 88%.
+// GRADER-SETUP-B-1 (owner ruling 12 Dec 2026, B5): a WRONG final answer that NO recorded error explains costs the step stating it
+// ONLY where a stored KEY also says mismatch (independent review of #2089, N3). These cases carry no key, so the base rule stands on
+// both settings: only full marks are withheld (3.5 / 88%); method marks are never halved.
 const SETUP_B_OFF = process.env.GRADER_SETUP_B_DISABLED === '1';
-const UNEXPLAINED_WRONG_4 = SETUP_B_OFF ? 3.5 : 3;
+const UNEXPLAINED_WRONG_4 = 3.5;
 
 // Anchored = a non-empty marking scheme, which is what lifts the 50% scheme cap.
 const ECF_REQ = (extra = {}) => ({
@@ -212,7 +212,7 @@ test('§13.1 ★★★ NARROWED rule 8 — a wrong FINAL ANSWER with NO departur
     'the solution never left the question, so the earned METHOD marks STAND; a wrong ' +
     'final answer withholds full marks (and, with no recorded slip, its own step: B5) — it does not halve legitimately earned method');
   assert.notEqual(h.body().marksAwarded, 4, 'a wrong final answer NEVER earns full marks');
-  assert.equal(h.body().percentage, SETUP_B_OFF ? 88 : 75);
+  assert.equal(h.body().percentage, 88);
 });
 
 test('§13.1b ★★★ the SAME narrowed rule on the worksheet path — one doctrine, two call sites', async () => {
@@ -225,7 +225,7 @@ test('§13.1b ★★★ the SAME narrowed rule on the worksheet path — one doc
   assert.equal(r1(h).marksAwarded, UNEXPLAINED_WRONG_4,
     'the worksheet normaliser applies the identical NARROWED rule-8 withholding (and B5)');
   assert.notEqual(r1(h).marksAwarded, 4, 'a wrong final answer NEVER earns full marks');
-  assert.equal(r1(h).percentage, SETUP_B_OFF ? 88 : 75);
+  assert.equal(r1(h).percentage, 88);
 });
 
 test('§13.1c ★★★ a DEPARTURE fixture still zeroes the work below it (ruling 3, different-problem) — the control proving the narrowing MOVED the rule rather than removed it', async () => {
@@ -282,7 +282,7 @@ test('§13.1f ★★ REQUIRED CASE 4 — a WRONG final answer never reaches full
   }] };
   const anchored = buildRoute(reply);
   await anchored.route.handleCheckSolution(ECF_REQ(), {});
-  assert.equal(anchored.body().marksAwarded, UNEXPLAINED_WRONG_4, 'anchored: 4 earned, full marks withheld (B5: the unexplained answer step earns 0)');
+  assert.equal(anchored.body().marksAwarded, UNEXPLAINED_WRONG_4, 'anchored: 4 earned, full marks withheld (no key: B5 does not fire)');
   assert.notEqual(anchored.body().marksAwarded, 4);
 
   const unanchored = buildRoute(reply);
@@ -1035,7 +1035,7 @@ test('§15.6 ★★ TWO departure markers on the STRUCTURED path fails OPEN — 
   await h.route.handleGradeWorksheet(ECF_WS(), {});
 
   assert.equal(h.body().results[0].questionDepartureError, false, 'two markers ⇒ no departure identified');
-  // GRADER-SETUP-B-1 (B5): no departure stands, so the four ticked steps are an unexplained wrong final answer — its step earns 0.
+  // GRADER-SETUP-B-1 (B5): no departure stands; with no key, B5 does not fire (review N3) — only full marks are withheld.
   assert.equal(r1(h).marksAwarded, UNEXPLAINED_WRONG_4, 'so nothing is zeroed and the departure cap does NOT fire');
   assert.equal(r1(h).mistakeSummary.departure, 0, 'and nothing is CHARGED either');
   assert.equal(r1(h).teacherNote, 'Model note.', 'no departure voice on an ambiguous signal');
