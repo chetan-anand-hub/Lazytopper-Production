@@ -24,7 +24,7 @@
  * Kill switch: MARKING_REPORTS_DISABLED=1 -> the student routes answer 404 (the admin list still reads).
  */
 const { scrubChallenge } = require('./keyTrust.cjs');
-const { EXTRA_FIELD } = require('./checksPolicy.cjs');
+const { EXTRA_FIELD, isClass12Paper } = require('./checksPolicy.cjs');
 const stagingMode = require('./stagingMode.cjs');
 
 /* ── Owner notification (owner request 12 Dec 2026, 22:45 IST: "I must get the notification") ─────────────────────────
@@ -255,7 +255,10 @@ function createMarkingReports(deps = {}) {
     } catch {
       state = null;
     }
-    if (!premium && !state) {
+    // C12-CHECKS-2: the Board Pass never covers a Class 12 paper, so a Class 12 report needs the paper's own Class 12 state (an owned
+    // Class 12 series paper or the student's Class 12 free test), whatever the caller's tier.
+    const c12 = isClass12Paper(r.worksheetId) || !!(state && isClass12Paper(state.key));
+    if ((c12 || !premium) && !state) {
       emit('marking_reports.refused.not_entitled');
       return send(res, 403, { ok: false, error: 'Reports are for Test Series and Board Pass papers.' });
     }
@@ -281,7 +284,7 @@ function createMarkingReports(deps = {}) {
           paperTitle: titleOf.title,
           paperTitleSource: titleOf.source,
           paperKey: state ? state.key : null,
-          product: state ? state.product : premium ? 'board_pass' : null,
+          product: state ? state.product : premium && !c12 ? 'board_pass' : null,
           questions: r.questions,
           reason: r.reason,
           rows: r.rows,
@@ -300,7 +303,7 @@ function createMarkingReports(deps = {}) {
       return send(res, 429, { ok: false, code: 'too_many_open', error: `You have ${OPEN_CAP} reports waiting for an answer. We'll reply to those first.` });
     }
     emit('marking_reports.created');
-    notifyOwner(uid, { ...r, paperTitle: titleOf.title, paperTitleSource: titleOf.source, product: state ? state.product : premium ? 'board_pass' : null }); // fire and forget: never awaited
+    notifyOwner(uid, { ...r, paperTitle: titleOf.title, paperTitleSource: titleOf.source, product: state ? state.product : premium && !c12 ? 'board_pass' : null }); // fire and forget: never awaited
     return send(res, 200, { ok: true, id });
   }
 

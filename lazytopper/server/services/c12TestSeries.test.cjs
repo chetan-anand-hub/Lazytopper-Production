@@ -704,3 +704,23 @@ test('C12-CHECKS-1 · the Board Pass per-paper rule never counts a Class 12 pape
   assert.equal(s.checks.boardPassPaperOf({ worksheetId: 'fm-c12a-07--zz' }), null);
   assert.ok(s.checks.boardPassPaperOf({ worksheetId: 'ct-ts1-real-numbers--abc', questions: [q('c10-b1', 1, TEXT.c10)] }), 'a Class 10 chapter test still is');
 });
+
+/* ── C12-CHECKS-2 (review of #2110, B1): the Class 12 402 bodies speak the Class 12 paper type, never "chapter test" for a full paper ── */
+
+test('C12-CHECKS-2 · 402 bodies: owner exhausted on a Class 12 FULL paper (once + Rs 29 re-check), on a CHAPTER test (twice), and a free test exhausted', async () => {
+  const full = await checksUntilRefused(setup({ packs: [pack('test_series_c12_std')], manifest: C12_REAL, env: LIVE }), FM);
+  assert.equal(full.n, 1);
+  assert.deepEqual([full.refusal.status, full.refusal.body.error, full.refusal.body.feature], [402, 'premium_required', 'test-series-check']);
+  assert.deepEqual(full.refusal.body.testSeries, { reason: 'exhausted', paperKey: 'TS12S-FM-01', checksPerPaper: 1, left: 0, policy: 'v2' });
+  assert.equal(full.refusal.body.message, "You've had this paper checked once. To check it again after fixing your answers, use \"Check again\" on its scorecard (₹29 + GST (₹34 total)). Pages we couldn't read are re-uploaded free.");
+  assert.doesNotMatch(full.refusal.body.message, /chapter test/, 'a Class 12 full paper is never called a chapter test');
+  const ch = await checksUntilRefused(setup({ packs: [pack('test_series_c12_std')], manifest: C12_REAL, env: LIVE }), CT);
+  assert.equal(ch.n, 2);
+  assert.deepEqual(ch.refusal.body.testSeries, { reason: 'exhausted', paperKey: 'TS12S-CT-01', checksPerPaper: 2, left: 0, policy: 'v2' });
+  assert.equal(ch.refusal.body.message, "You've had this chapter test checked twice. Pages we couldn't read are re-uploaded free.");
+  // A non-owner's ONE free test (free check on): a Class 12 full paper is 1 check, and no paid re-check is offered (not a paper they own).
+  const free = await checksUntilRefused(setup({ manifest: C12_REAL, env: { CHECKS_POLICY_CUTOFF_MS: String(CUT) } }), FM);
+  assert.equal(free.n, 1);
+  assert.deepEqual(free.refusal.body.testSeries, { reason: 'exhausted', paperKey: 'TS12S-FM-01', checksPerPaper: 1, left: 0, policy: 'v2', freeTest: true });
+  assert.equal(free.refusal.body.message, "You've had this paper checked once. Pages we couldn't read are re-uploaded free.");
+});

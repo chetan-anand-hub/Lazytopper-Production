@@ -115,7 +115,10 @@ export default function PaperCheckExtras({
   const counts = view ? checksOnPaper(view.status, view.key) : null;
   const offer = view ? recheckOffered(view.status, view.key) : false;
   // The report button: once the policy is live (the client's switch) or the server already speaks it for this student.
-  const reportOn = checksPolicyLive() || Boolean(view && view.status.policy);
+  // C12-CHECKS-2: on a Class 12 paper only when the student's OWN Class 12 state counts it (owned product / their free test) - the
+  // server accepts a Class 12 report only then (the Board Pass never covers a Class 12 paper).
+  const isC12 = c12PaperKeyOfWorksheetId(worksheetId) !== null;
+  const reportOn = isC12 ? Boolean(view) && (checksPolicyLive() || Boolean(view?.status.policy)) : checksPolicyLive() || Boolean(view && view.status.policy);
   // The student's reports are read ONLY when reporting is on: a dormant build (no cutoff) makes no new request at all.
   useEffect(() => {
     if (!reportOn) return undefined;
