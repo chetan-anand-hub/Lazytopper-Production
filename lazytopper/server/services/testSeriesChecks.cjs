@@ -165,9 +165,9 @@ function testSeriesDeferredOf(res) {
  * never cover it. Each family has its own free-test pin field, so one never consumes another's.
  */
 const FAMILIES = Object.freeze({
-  test_series: Object.freeze({ sku: TEST_SERIES_SKU, packId: TEST_SERIES_PACK_ID, freeField: 'testSeriesFreeTest', endsMs: TEST_SERIES_ENDS_MS, examClass: 10 }),
-  'c12-std': Object.freeze({ sku: 'test_series_c12_std', packId: c12PackIdOf('test_series_c12_std'), freeField: 'testSeriesFreeTestC12Std', endsMs: C12_TEST_SERIES_ENDS_MS, examClass: 12 }),
-  'c12-app': Object.freeze({ sku: 'test_series_c12_app', packId: c12PackIdOf('test_series_c12_app'), freeField: 'testSeriesFreeTestC12App', endsMs: C12_TEST_SERIES_ENDS_MS, examClass: 12 }),
+  test_series: Object.freeze({ sku: TEST_SERIES_SKU, packId: TEST_SERIES_PACK_ID, freeField: 'testSeriesFreeTest', endsMs: TEST_SERIES_ENDS_MS, examClass: 10, productId: 'c10_test_series' }),
+  'c12-std': Object.freeze({ sku: 'test_series_c12_std', packId: c12PackIdOf('test_series_c12_std'), freeField: 'testSeriesFreeTestC12Std', endsMs: C12_TEST_SERIES_ENDS_MS, examClass: 12, productId: 'c12_test_series_041' }),
+  'c12-app': Object.freeze({ sku: 'test_series_c12_app', packId: c12PackIdOf('test_series_c12_app'), freeField: 'testSeriesFreeTestC12App', endsMs: C12_TEST_SERIES_ENDS_MS, examClass: 12, productId: 'c12_test_series_241' }),
 });
 const DEFAULT_FAMILY = 'test_series';
 const familyOfPaper = (paper) => (paper && typeof paper.family === 'string' && Object.prototype.hasOwnProperty.call(FAMILIES, paper.family) ? paper.family : DEFAULT_FAMILY);
@@ -569,7 +569,8 @@ function unreadMapWith(data, paperKey, ids, n, nowMs) {
  */
 function allowedOnSeries(data, paperKey, version) {
   const cls = policy.paperClassOfSeriesKey(paperKey);
-  const included = policy.includedChecks('c10_test_series', version, cls);
+  // C12-CHECKS-1: the paper's OWN product (a Class 12 key counts under its Class 12 product, never c10_test_series).
+  const included = policy.includedChecks(policy.productIdOfSeriesKey(paperKey), version, cls);
   return (included === null ? CHECKS_PER_PAPER : included) + policy.extraOn(data, paperKey);
 }
 
@@ -626,6 +627,13 @@ function createTestSeriesChecks(deps = {}) {
     return policy.versionForTime(at, env, nowMs);
   };
   const unreadOn = () => policy.policyLive(env, now());
+  /** C12-CHECKS-1: the version a paper's PRODUCT applies (Class 12: v2 whenever the policy is live; Class 10: `version`). */
+  const productVersion = (productId, version) => policy.versionForProduct(productId, version, env, now());
+  /** C12-CHECKS-1: an owner's version for a family - Class 12 needs no grandfathering read (no buyer predates the cutoff). */
+  async function familyVersion(uid, family) {
+    const fam = FAMILIES[family] || FAMILIES[DEFAULT_FAMILY];
+    return productVersion(fam.productId, fam.examClass === 12 ? policy.VERSION_V1 : await buyerVersion(uid));
+  }
   // FM-CUSTOM-1: the custom-paper index, read lazily on the first custom request (a server that never sees one never reads it).
   let customIndex = deps.customIndex || null;
   const customIndexOf = () => {
@@ -679,7 +687,7 @@ function createTestSeriesChecks(deps = {}) {
       const data = userSnap && userSnap.exists ? userSnap.data() || {} : {};
       const nowMs = now();
       // CHECKS-POLICY-1: the buyer's version decides each paper's allowance (v1 = today's 2 per paper).
-      const version = await buyerVersion(id);
+      const version = await familyVersion(id, family);
       const holds = liveHolds(data, nowMs);
       const used = {};
       const freeRecheck = {};
@@ -697,7 +705,7 @@ function createTestSeriesChecks(deps = {}) {
         owned: true, active: isLivePack(pack, nowMs, family), validUntilMs: fam.endsMs, checksPerPaper: CHECKS_PER_PAPER, used,
         ...(Object.keys(freeRecheck).length > 0 ? { freeRecheck } : {}),
         // CHECKS-POLICY-1: present only while the policy is live, so every response before go-live is byte-identical to before.
-        ...(policy.policyLive(env, nowMs) ? policyFields(version, null) : {}),
+        ...(policy.policyLive(env, nowMs) ? policyFields(version, null, fam.productId) : {}),
         // Extra checks (a paid re-check / the owner's free re-mark) exist only once granted, so older answers are unchanged.
         ...(Object.keys(extra).length > 0 ? { extra } : {}),
       };
@@ -708,11 +716,11 @@ function createTestSeriesChecks(deps = {}) {
   }
 
   /** CHECKS-POLICY-1: { policy, checksPerFullPaper, checksPerChapterPaper, extra? } for a status answer. PURE apart from env. */
-  function policyFields(version, extra) {
+  function policyFields(version, extra, productId = 'c10_test_series') {
     return {
       policy: version,
-      checksPerFullPaper: policy.includedChecks('c10_test_series', version, 'full') || CHECKS_PER_PAPER,
-      checksPerChapterPaper: policy.includedChecks('c10_test_series', version, 'chapter') || CHECKS_PER_PAPER,
+      checksPerFullPaper: policy.includedChecks(productId, version, 'full') || CHECKS_PER_PAPER,
+      checksPerChapterPaper: policy.includedChecks(productId, version, 'chapter') || CHECKS_PER_PAPER,
       ...(extra && Object.keys(extra).length > 0 ? { extra } : {}),
       ...(policy.recheckOnSale(env, now()) ? { recheckBaseInr: policy.RECHECK_BASE_INR } : {}),
     };
@@ -752,7 +760,7 @@ function createTestSeriesChecks(deps = {}) {
         if (!owner && pinned && pinned !== paper.key) return { kind: 'free_test_used', freePaperKey: pinned };
         // CHECKS-POLICY-1: an owner's allowance follows their buyer version (read before this transaction); the free test's follows
         // the time its paper was pinned (now, for the pin this request may write). v1 = CHECKS_PER_PAPER on every paper, as before.
-        const version = owner ? (opts && opts.version === policy.VERSION_V2 ? policy.VERSION_V2 : policy.VERSION_V1) : freeTestVersionOf(data, nowMs);
+        const version = productVersion(fam.productId, owner ? (opts && opts.version === policy.VERSION_V2 ? policy.VERSION_V2 : policy.VERSION_V1) : freeTestVersionOf(data, nowMs));
         const allowed = allowedOnSeries(data, paper.key, version);
         const holds = liveHolds(data, nowMs);
         const taken = usedOn(data, paper.key) + heldOn(holds, paper.key);
@@ -1089,6 +1097,8 @@ function createTestSeriesChecks(deps = {}) {
   function boardPassPaperOf(body) {
     if (!body || typeof body !== 'object' || typeof body.worksheetId !== 'string') return null;
     const series = manifest.count > 0 ? seriesPaperOf(body, manifest, paperOpts(env)) : null;
+    // C12-CHECKS-1: the Board Pass never covers a Class 12 paper, so its per-paper rule never counts one.
+    if ((series && isC12Paper(series)) || policy.isClass12Paper(body.worksheetId)) return null;
     const cls = series ? policy.paperClassOfSeriesKey(series.key) : policy.paperClassOfWorksheetId(body.worksheetId);
     const included = policy.includedChecks('c10_board_pass', policy.VERSION_V2, cls);
     if (included === null) return null;
@@ -1214,7 +1224,8 @@ function createTestSeriesChecks(deps = {}) {
       const data = snap && snap.exists ? snap.data() || {} : {};
       const nowMs = now();
       const holds = liveHolds(data, nowMs);
-      if (premium) {
+      // C12-CHECKS-1: a Class 12 paper is never a Board Pass paper - even for a Premium caller it is counted on its own product.
+      if (premium && !policy.isClass12Paper(worksheetId)) {
         const paper = boardPassPaperOf({ worksheetId });
         if (!paper) return null;
         const version = await buyerVersion(id);
@@ -1225,11 +1236,14 @@ function createTestSeriesChecks(deps = {}) {
       const series = custom ? null : seriesPaperOf({ worksheetId }, manifest, paperOpts(env));
       const key = custom ? custom.key : series ? series.key : null;
       if (!key) return null;
-      const packSnap = await packRefOf(id).get();
+      // C12-CHECKS-1: the pack, its sku and the free-test pin of THIS paper's family (Class 10 / a custom paper: unchanged).
+      const family = series ? familyOfPaper(series) : DEFAULT_FAMILY;
+      const fam = FAMILIES[family];
+      const packSnap = await packRefOf(id, family).get();
       const pack = packSnap && packSnap.exists ? packSnap.data() || {} : null;
-      const owner = !!pack && pack.sku === TEST_SERIES_SKU;
-      if (!owner && freeTestPaperOf(data) !== key) return null;
-      const version = owner ? await buyerVersion(id) : freeTestVersionOf(data, nowMs);
+      const owner = !!pack && pack.sku === fam.sku;
+      if (!owner && freeTestPaperOf(data, fam.freeField) !== key) return null;
+      const version = owner ? await familyVersion(id, family) : productVersion(fam.productId, freeTestVersionOf(data, nowMs));
       const included = allowedOnSeries({}, key, version);
       // `owned`: false for a non-owner's free test (a report is allowed on it; a paid re-check is not - it is not a paper they own).
       return { key, cls: policy.paperClassOfSeriesKey(key), product: 'test_series', owned: owner, included, allowed: included + policy.extraOn(data, key), used: usedOn(data, key) + heldOn(holds, key), version };
@@ -1311,10 +1325,11 @@ function createTestSeriesChecks(deps = {}) {
     const key = st.pinned;
     const nowMs = now();
     // CHECKS-POLICY-1: the free test's version is the pin's (none yet: now). Policy fields only while the policy is live.
-    const version = freeTestVersionOf(st.data, nowMs);
+    const famPid = (FAMILIES[family] || FAMILIES[DEFAULT_FAMILY]).productId;
+    const version = productVersion(famPid, freeTestVersionOf(st.data, nowMs));
     const live = policy.policyLive(env, nowMs);
     const extraFields = {
-      ...(live ? policyFields(version, null) : {}),
+      ...(live ? policyFields(version, null, famPid) : {}),
       ...(key && policy.extraOn(st.data, key) > 0 ? { extra: { [key]: policy.extraOn(st.data, key) } } : {}),
     };
     if (!key) return { paperKey: null, checksPerPaper: CHECKS_PER_PAPER, used: 0, ...extraFields };

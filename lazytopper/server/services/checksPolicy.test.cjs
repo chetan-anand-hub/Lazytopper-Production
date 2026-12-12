@@ -154,7 +154,9 @@ test('policy: allowances per product - Test Series v1 2/2, v2 1 full / 2 chapter
   assert.deepEqual([inc('c10_test_series', 'v2', 'full'), inc('c10_test_series', 'v2', 'chapter'), inc('c10_test_series', 'v2', 'focus')], [1, 2, 2]);
   assert.deepEqual([inc('c10_board_pass', 'v1', 'full'), inc('c10_board_pass', 'v1', 'chapter')], [null, null], 'a v1 Board Pass keeps no per-paper limit');
   assert.deepEqual([inc('c10_board_pass', 'v2', 'full'), inc('c10_board_pass', 'v2', 'chapter'), inc('c10_board_pass', 'v2', 'focus')], [1, 2, null]);
-  assert.equal(inc('c12_test_series_041', 'v2', 'full'), null, 'Class 12 is not live in this lane');
+  // C12-CHECKS-1 (dev/class12): Class 12 is on - v2 1 per full paper / 2 per chapter test, the same as a new Class 10 buyer.
+  assert.equal(inc('c12_test_series_041', 'v2', 'full'), 1);
+  assert.equal(inc('c12_test_series_241', 'v2', 'chapter'), 2);
   assert.equal(policy.PRODUCTS.c12_test_series_041.listBaseInr, 1499);
   assert.equal(policy.PRODUCTS.c12_test_series_241.listBaseInr, 1499);
   assert.equal(policy.paperClassOfSeriesKey('TS-FM-M21'), 'full');
@@ -166,7 +168,9 @@ test('policy: allowances per product - Test Series v1 2/2, v2 1 full / 2 chapter
   assert.equal(policy.paperClassOfWorksheetId('fm-tsfs-mla1--mz9k2a'), 'focus');
   assert.equal(policy.paperClassOfWorksheetId('ct-mz9k2a-a1b2c3'), 'chapter');
   assert.equal(policy.paperClassOfWorksheetId('ws-mz9k2a-a1'), null, 'a worksheet is never limited');
-  assert.equal(policy.paperClassOfWorksheetId('fm-c12a-x--1'), null, 'a Class 12 paper is never limited by the Class 10 config');
+  // C12-CHECKS-1: Class 12 ids are classified (the Board Pass rule still never counts one: boardPassPaperOf refuses Class 12).
+  assert.equal(policy.paperClassOfWorksheetId('fm-c12a-x--1'), 'full');
+  assert.equal(policy.paperClassOfWorksheetId('ct-c12s-07--abc'), 'chapter');
 });
 
 /* ── grandfathering (the buyer version) ──────────────────────────────────────── */
@@ -408,4 +412,34 @@ test('paperCheckState: the server key for a re-check / report - Test Series owne
   assert.equal((await bp.checks.paperCheckState('u1', 'fm-mz9k2a-x1y2z3', true)).key, 'BP|fm-mz9k2a-x1y2z3');
   const old = setup({ seed: { 'subscriptions/u1': premiumSub(CUTOFF - DAY) } });
   assert.equal(await old.checks.paperCheckState('u1', 'fm-mz9k2a-x1y2z3', true), null);
+});
+
+/* ── C12-CHECKS-1 (dev/class12): the two Class 12 products ───────────────────────────────────────────────────────────────────────── */
+
+test('C12-CHECKS-1 · keys, products and classes: TS12S/TS12A full + chapter; products 041 / 241; Class 10 keys unchanged', () => {
+  assert.equal(policy.paperClassOfSeriesKey('TS12S-FM-01'), 'full');
+  assert.equal(policy.paperClassOfSeriesKey('TS12A-FM-50'), 'full');
+  assert.equal(policy.paperClassOfSeriesKey('TS12S-CT-07'), 'chapter');
+  assert.equal(policy.paperClassOfSeriesKey('TS12A-CT-30'), 'chapter');
+  assert.equal(policy.paperClassOfSeriesKey('TS12X-FM-01'), null);
+  assert.equal(policy.productIdOfSeriesKey('TS12S-FM-01'), 'c12_test_series_041');
+  assert.equal(policy.productIdOfSeriesKey('TS12A-CT-03'), 'c12_test_series_241');
+  assert.equal(policy.productIdOfSeriesKey('TS-FM-M1'), 'c10_test_series');
+  assert.equal(policy.isClass12Paper('TS12S-FM-01'), true);
+  assert.equal(policy.isClass12Paper('fm-c12a-01--x'), true);
+  assert.equal(policy.isClass12Paper('fm-ts1-m2--x'), false);
+  for (const id of ['c12_test_series_041', 'c12_test_series_241']) {
+    assert.equal(policy.PRODUCTS[id].enabled, true);
+    assert.equal(policy.PRODUCTS[id].listBaseInr, 1499);
+  }
+});
+
+test('C12-CHECKS-1 · versionForProduct: every Class 12 owner is v2 while the policy is live (no grandfathering); v1 when off / before the cutoff / switched off; Class 10 passes its version through', () => {
+  for (const id of ['c12_test_series_041', 'c12_test_series_241']) {
+    assert.equal(policy.versionForProduct(id, 'v1', ENV_LIVE, NOW), 'v2', 'a Class 10 v1 history does not carry to Class 12');
+    assert.equal(policy.versionForProduct(id, 'v1', {}, NOW), 'v1', 'dormant: today');
+    assert.equal(policy.versionForProduct(id, 'v2', { ...ENV_LIVE, CHECKS_POLICY_DISABLED: '1' }, NOW), 'v1', 'kill switch');
+  }
+  assert.equal(policy.versionForProduct('c10_test_series', 'v1', ENV_LIVE, NOW), 'v1');
+  assert.equal(policy.versionForProduct('c10_test_series', 'v2', ENV_LIVE, NOW), 'v2');
 });

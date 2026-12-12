@@ -40,14 +40,15 @@ const PRODUCTS = Object.freeze({
     v1: null, // today: no per-paper limit
     v2: Object.freeze({ full: 1, chapter: 2, focus: null }),
   }),
-  // ── Class 12 hooks (owner ruling 1, 12 Dec 2026): Rs 1,499 + GST each. NOT live in this lane; the dev/class12 lane turns them on.
+  // ── Class 12 (owner ruling 1, 12 Dec 2026): Rs 1,499 + GST each. C12-CHECKS-1 (dev/class12) turns them on. Class 12 has no
+  //    buyer from before the cutoff, so while the policy is live EVERY Class 12 owner is v2 (versionForProduct; no grandfathering read).
   c12_test_series_041: Object.freeze({
-    classLevel: 12, kind: 'test_series', enabled: false, subjectCode: '041', listBaseInr: 1499,
+    classLevel: 12, kind: 'test_series', enabled: true, subjectCode: '041', listBaseInr: 1499,
     v1: Object.freeze({ full: 2, chapter: 2, focus: 2 }),
     v2: Object.freeze({ full: 1, chapter: 2, focus: 2 }),
   }),
   c12_test_series_241: Object.freeze({
-    classLevel: 12, kind: 'test_series', enabled: false, subjectCode: '241', listBaseInr: 1499,
+    classLevel: 12, kind: 'test_series', enabled: true, subjectCode: '241', listBaseInr: 1499,
     v1: Object.freeze({ full: 2, chapter: 2, focus: 2 }),
     v2: Object.freeze({ full: 1, chapter: 2, focus: 2 }),
   }),
@@ -98,18 +99,47 @@ function versionForTime(startMs, env = process.env, nowMs = Date.now()) {
   return Number.isFinite(startMs) && startMs >= c ? VERSION_V2 : VERSION_V1;
 }
 
-/** "full" | "chapter" | "focus" | null for a Test Series paper key ("TS-FM-M1", "TS-CT-M01-2", "TS-FS-M-LA-1", "TS-CU-…"). PURE. */
+/** "full" | "chapter" | "focus" | null for a Test Series paper key ("TS-FM-M1", "TS-CT-M01-2", "TS-FS-M-LA-1", "TS-CU-…"; Class 12
+ *  "TS12S-FM-01" / "TS12A-CT-07"). PURE. */
 function paperClassOfSeriesKey(key) {
   const k = typeof key === 'string' ? key : '';
   if (/^TS-FS-/.test(k)) return 'focus';
-  if (/^TS-FM-/.test(k) || /^TS-CU-/.test(k)) return 'full';
-  if (/^TS-CT-/.test(k)) return 'chapter';
+  if (/^TS-FM-/.test(k) || /^TS-CU-/.test(k) || /^TS12[SA]-FM-/.test(k)) return 'full';
+  if (/^TS-CT-/.test(k) || /^TS12[SA]-CT-/.test(k)) return 'chapter';
   return null;
 }
 
-/** A Board Pass sitting's class from its worksheet id (Class 10 only; a Class 12 id is never limited here). PURE. */
+/** C12-CHECKS-1: the product a series paper key is counted under ("TS12S-…" Standard 041, "TS12A-…" Applied 241, else Class 10). PURE. */
+function productIdOfSeriesKey(key) {
+  const k = typeof key === 'string' ? key : '';
+  if (/^TS12S-/.test(k)) return 'c12_test_series_041';
+  if (/^TS12A-/.test(k)) return 'c12_test_series_241';
+  return 'c10_test_series';
+}
+
+/** Is this a Class 12 Test Series paper (series key or worksheet id)? The Board Pass never covers one. PURE. */
+function isClass12Paper(keyOrWorksheetId) {
+  const k = typeof keyOrWorksheetId === 'string' ? keyOrWorksheetId.trim() : '';
+  return /^TS12[SA]-/.test(k) || /^(fm|ct)-c12[sa]-/.test(k);
+}
+
+/**
+ * C12-CHECKS-1: the version a product applies. Class 12 has no buyer from before the cutoff, so while the policy is live every
+ * Class 12 owner (and free test) is v2 whatever their Class 10 history; off / before the cutoff it is v1 like everyone. Class 10:
+ * the version given (the grandfathering read). PURE apart from env.
+ */
+function versionForProduct(productId, version, env = process.env, nowMs = Date.now()) {
+  const p = PRODUCTS[productId];
+  if (p && p.classLevel === 12 && p.enabled === true) return policyLive(env, nowMs) ? VERSION_V2 : VERSION_V1;
+  return version === VERSION_V2 ? VERSION_V2 : VERSION_V1;
+}
+
+/** A sitting's class from its worksheet id. C12-CHECKS-1: a Class 12 series id ("fm-c12s-01--…" full, "ct-c12a-07--…" chapter) is
+ *  classified too; the BOARD PASS rule never limits one (boardPassPaperOf refuses Class 12 - the Board Pass does not cover it). PURE. */
 function paperClassOfWorksheetId(worksheetId) {
   const id = typeof worksheetId === 'string' ? worksheetId.trim() : '';
+  if (/^fm-c12[sa]-/.test(id)) return 'full';
+  if (/^ct-c12[sa]-/.test(id)) return 'chapter';
   if (!id || /-c12[a-z]?-/.test(id) || /^(fm|ct)-c12/.test(id)) return null;
   if (id.startsWith('fm-tsfs-')) return 'focus';
   if (id.startsWith('fm-')) return 'full';
@@ -252,6 +282,9 @@ module.exports = {
   versionForTime,
   paperClassOfSeriesKey,
   paperClassOfWorksheetId,
+  productIdOfSeriesKey,
+  isClass12Paper,
+  versionForProduct,
   productIdFor,
   includedChecks,
   boardPassKeyOf,
