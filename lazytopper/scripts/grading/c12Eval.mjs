@@ -1,0 +1,360 @@
+#!/usr/bin/env node
+// scripts/grading/c12Eval.mjs — the Class 12 grader eval harness (C12-GRADER-RULES-1). MANUAL ONLY: a live run calls the
+// real model and spends quota, so it is wired into no chain, workflow or hook. The coordinator runs it.
+//
+// It grades through the REAL paper path: routes/checkSolution.cjs handleGradeWorksheet, with the Test Series admission that
+// production's entitlement middleware sets (req.lazytopperTestSeriesCheck = { paperKey, examClass: 12 }). The handler stamps
+// examClass 12 on the questions itself, so the model gets the Class 12 rulebook (role line and CLASS12_MATHS_RULES), and the
+// Class 12 key comparison runs in postprocess. Nothing here copies a grading rule.
+//
+// Two input shapes (one JSON file per run):
+//   kind "typed": items[], each with its own answer (typed `studentAnswer`, or `answerImage` = one photo for that question).
+//                 Every item is graded as its own paper of one question (so each result is attributable to one answer).
+//   kind "paper": ONE handwritten answer sheet. `pages` (photos, in order) are prepared and assembled into ONE PDF the way
+//                 the app's page tray does (src/services/preparePhoto.ts → src/services/assemblePagesPdf.ts), and the whole
+//                 paper (items[] = its questions) is graded in ONE request, as the Test Series runner sends it.
+// Each item: { questionId, qNumber?, question: {bank fields}, studentAnswer?, answerImage?, expected: { marks, range?, steps? }, note? }
+//
+// Usage (from lazytopper/):
+//   node scripts/grading/c12Eval.mjs <input.json> --dry-run [--out-pdf /tmp/paper.pdf] [--full]   # prints the exact requests, 0 calls
+//   set -a; . ~/.lazytopper-eval.env; set +a; node scripts/grading/c12Eval.mjs <input.json> [--json out.json] [--pages-dir DIR]
+// The key is read from API_KEY in the environment (AI_PROVIDER is forced to gemini). It is never printed or written.
+
+import { createRequire } from 'node:module';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { resolve, dirname, join, isAbsolute } from 'node:path';
+import { createHash } from 'node:crypto';
+
+const require = createRequire(import.meta.url);
+const ROOT = resolve(dirname(new URL(import.meta.url).pathname), '..', '..');
+
+// ── the app's upload constants (src/services/preparePhoto.ts, assemblePagesPdf.ts, uploadLimits.ts) ───────────────────────
+// Kept in step by test (scripts/grading/c12Eval.test.cjs reads the TS sources and compares).
+export const APP_UPLOAD = Object.freeze({
+  PHOTO_MAX_LONG_EDGE: 2000,
+  PHOTO_MIN_LONG_EDGE: 1600,
+  PHOTO_QUALITY_LADDER: [0.85, 0.75, 0.65, 0.55, 0.45],
+  PHOTO_TARGET_BYTES: 2.5 * 1024 * 1024,
+  MAX_UPLOAD_IMAGE_BYTES: 3 * 1024 * 1024,
+  PAGES_PDF_TARGET_BYTES: 3.2 * 1024 * 1024,
+  MAX_UPLOAD_PAGES: 8,
+  PDF_PAGE_WIDTH_PT: 595.28,
+  PER_PAGE_OVERHEAD: 1024,
+  PDF_RUNGS: [[2000, 0.85], [2000, 0.75], [2000, 0.65], [2000, 0.55], [1600, 0.65], [1600, 0.55], [1600, 0.45], [1600, 0.4]],
+});
+
+function parseArgs(argv) {
+  const a = { input: null, dryRun: false, full: false, outPdf: null, json: null, pagesDir: null, model: null };
+  for (let i = 0; i < argv.length; i++) {
+    const v = argv[i];
+    if (v === '--dry-run') a.dryRun = true;
+    else if (v === '--full') a.full = true;
+    else if (v === '--out-pdf') a.outPdf = argv[++i];
+    else if (v === '--json') a.json = argv[++i];
+    else if (v === '--pages-dir') a.pagesDir = argv[++i];
+    else if (v === '--model') a.model = argv[++i];
+    else if (!a.input) a.input = v;
+    else throw new Error('unknown argument: ' + v);
+  }
+  if (!a.input) throw new Error('usage: node scripts/grading/c12Eval.mjs <input.json> [--dry-run] [--out-pdf F] [--json F] [--pages-dir D] [--model M] [--full]');
+  return a;
+}
+
+/** Validate the input file; returns it normalised (qNumber defaulted to position). Throws on a malformed file. */
+export function loadInput(file) {
+  const spec = JSON.parse(readFileSync(file, 'utf8'));
+  if (spec.kind !== 'typed' && spec.kind !== 'paper') throw new Error('input.kind must be "typed" or "paper"');
+  if (!Array.isArray(spec.items) || spec.items.length === 0) throw new Error('input.items must be a non-empty array');
+  spec.items = spec.items.map((it, i) => {
+    const q = it.question || {};
+    for (const f of ['questionText', 'marks']) if (q[f] === undefined) throw new Error('item ' + (i + 1) + ': question.' + f + ' missing');
+    if (!it.expected || typeof it.expected.marks !== 'number') throw new Error('item ' + (i + 1) + ': expected.marks (number) missing');
+    if (spec.kind === 'typed' && !String(it.studentAnswer || '').trim() && !it.answerImage) throw new Error('item ' + (i + 1) + ': studentAnswer or answerImage required');
+    return { ...it, qNumber: Number(it.qNumber) || i + 1 };
+  });
+  if (spec.kind === 'paper' && (!Array.isArray(spec.pages) || spec.pages.length === 0)) throw new Error('paper: pages[] required');
+  if (spec.kind === 'paper' && spec.pages.length > APP_UPLOAD.MAX_UPLOAD_PAGES) throw new Error('paper: at most ' + APP_UPLOAD.MAX_UPLOAD_PAGES + ' pages (the app\'s limit)');
+  return spec;
+}
+
+/** The question as the app sends it (src/services/chapterTestGradeService.ts chapterTestQuestionInput). */
+export function questionInput(it) {
+  const q = it.question;
+  const label = q.topicLabel || String(q.topicKey || '').replace(/^c12-a?math-/, '').split('-').map((w) => (w === 'and' || w === 'of' ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(' ');
+  return {
+    qNumber: it.qNumber,
+    ...(it.questionId ? { questionId: String(it.questionId) } : {}),
+    marks: q.marks, topic: label, topicLabel: label, questionText: q.questionText,
+    section: q.section, answer: q.answer ?? null, options: q.options ?? null,
+    solutionSteps: q.solutionSteps, finalAnswer: q.finalAnswer,
+  };
+}
+
+// ── pages → ONE PDF, as the page tray does ─────────────────────────────────────────────────────────────────────────────────
+function loadCanvas() {
+  // @napi-rs/canvas is pdfjs-dist's Node canvas (a dependency of lazytopper); it stands in for the browser canvas the app uses.
+  const r = createRequire(require.resolve('pdfjs-dist/package.json'));
+  return r('@napi-rs/canvas');
+}
+
+/** preparePhoto (full frame, no crop): long edge ≤ 2,000 px, first JPEG quality under the per-photo target. */
+export async function preparePage(file, canvasLib) {
+  const img = await canvasLib.loadImage(readFileSync(file));
+  const long = Math.max(img.width, img.height);
+  const edges = long <= APP_UPLOAD.PHOTO_MIN_LONG_EDGE ? [long] : [Math.min(APP_UPLOAD.PHOTO_MAX_LONG_EDGE, long), APP_UPLOAD.PHOTO_MIN_LONG_EDGE];
+  const cap = Math.min(APP_UPLOAD.PHOTO_TARGET_BYTES, APP_UPLOAD.MAX_UPLOAD_IMAGE_BYTES);
+  for (const edge of edges) {
+    for (const quality of APP_UPLOAD.PHOTO_QUALITY_LADDER) {
+      const out = await encodeAt(img, edge, quality, canvasLib);
+      if (out.bytes.length <= cap) return { ...out, source: { width: img.width, height: img.height }, quality };
+    }
+  }
+  throw new Error('page too large even at the floor: ' + file);
+}
+async function encodeAt(img, longEdge, quality, canvasLib) {
+  const scale = Math.min(1, longEdge / Math.max(img.width, img.height));
+  const w = Math.max(1, Math.round(img.width * scale)); const h = Math.max(1, Math.round(img.height * scale));
+  const cv = canvasLib.createCanvas(w, h); const ctx = cv.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+  return { bytes: await cv.encode('jpeg', Math.round(quality * 100)), width: w, height: h };
+}
+
+/** assemblePagesPdf: rung 0 = every page as prepared; else every page steps down one rung together. */
+export async function assemblePdf(pages, canvasLib, jsPDF) {
+  const build = (encoded) => {
+    let doc = null;
+    for (const p of encoded) {
+      const w = APP_UPLOAD.PDF_PAGE_WIDTH_PT; const h = (w * p.height) / Math.max(1, p.width);
+      const orientation = w > h ? 'landscape' : 'portrait';
+      if (!doc) doc = new jsPDF({ unit: 'pt', format: [w, h], orientation, compress: true }); else doc.addPage([w, h], orientation);
+      doc.addImage(new Uint8Array(p.bytes), 'JPEG', 0, 0, w, h, undefined, 'NONE');
+    }
+    return Buffer.from(doc.output('arraybuffer'));
+  };
+  const fits = (encoded) => encoded.reduce((s, e) => s + e.bytes.length, 0) + APP_UPLOAD.PER_PAGE_OVERHEAD * encoded.length <= APP_UPLOAD.PAGES_PDF_TARGET_BYTES;
+  const candidates = [{ quality: null, get: async () => pages }];
+  for (const [edge, quality] of APP_UPLOAD.PDF_RUNGS) {
+    candidates.push({ quality, get: async () => { const out = []; for (const p of pages) out.push(await encodeAt(await canvasLib.loadImage(p.bytes), Math.min(edge, Math.max(p.width, p.height)), quality, canvasLib)); return out; } });
+  }
+  for (const c of candidates) {
+    const encoded = await c.get();
+    if (!fits(encoded)) continue;
+    const pdf = build(encoded);
+    if (pdf.length > APP_UPLOAD.PAGES_PDF_TARGET_BYTES) continue;
+    return { pdf, pages: encoded.map((e) => ({ width: e.width, height: e.height, quality: c.quality })) };
+  }
+  throw new Error('These pages are too much to send in one go (the app would refuse them too).');
+}
+
+// ── the real handler ────────────────────────────────────────────────────────────────────────────────────────────────────────
+function fakeRes() {
+  let done; const p = new Promise((r) => { done = r; });
+  return { statusCode: 0, body: null, writeHead(s) { this.statusCode = s; }, setHeader() {}, end(b) { this.body = b; done(); }, once() {}, on() {}, done: p };
+}
+
+function makeRoute(callGemini, model) {
+  const { createCheckSolutionRoute } = require(join(ROOT, 'server', 'routes', 'checkSolution.cjs'));
+  const { createHttpUtils, extractJsonObjectFromText } = require(join(ROOT, 'server', 'services', 'httpUtils.cjs'));
+  const { buildGeminiImagePart, validateMentorImagePayload } = require(join(ROOT, 'server', 'mentorImageSupport.cjs'));
+  const { sendJson } = createHttpUtils('*');
+  return createCheckSolutionRoute({
+    sendJson, readJson: async (req) => req.__payload, callGemini,
+    GEMINI_MODEL: model.gemini, ...(model.grading ? { GRADING_MODEL: model.grading, GRADING_THINKING_BUDGET: model.thinking ?? null } : {}),
+    ACTIVE_PROVIDER: 'gemini', isStubMode: () => false, extractJsonObjectFromText, buildGeminiImagePart, validateMentorImagePayload,
+    solutionCache: { getOrCreateModelSolution: async () => null },
+  });
+}
+
+/** One request: the payload the app sends + the admission the server's middleware sets (never client-sent). */
+export function buildRequest(spec, items, doc) {
+  const payload = {
+    worksheetId: spec.worksheetId || 'fm-tsc12s-eval--' + (spec.name || 'run'),
+    subject: spec.subject || 'Maths',
+    acceptsV2: true,
+    questions: items.map((it) => ({ ...questionInput(it), ...(spec.kind === 'typed' && it.studentAnswer ? { textAnswer: String(it.studentAnswer) } : {}) })),
+    ...(doc ? { imageBase64: doc.base64, imageMimeType: doc.mime } : {}),
+    ...(items.some((it) => it.upload) ? { uploads: items.filter((it) => it.upload).map((it) => ({ qNumber: it.qNumber, imageBase64: it.upload.base64, imageMimeType: it.upload.mime })) } : {}),
+  };
+  return { __payload: payload, lazytopperTestSeriesCheck: { paperKey: spec.paperKey || 'TS-C12S-FM1', examClass: spec.examClass === 10 ? undefined : 12 } };
+}
+
+async function runOne(route, req) {
+  const res = fakeRes();
+  await route.handleGradeWorksheet(JSON.parse(JSON.stringify(req)), res);
+  await res.done;
+  try { return { status: res.statusCode, body: JSON.parse(res.body) }; } catch { return { status: res.statusCode, body: res.body }; }
+}
+
+// ── report ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+const fmt = (n) => (n === null || n === undefined ? '—' : String(Math.round(Number(n) * 100) / 100));
+
+/** Compare one graded result with its expectation. Exported for the offline test. */
+export function compare(it, r) {
+  const exp = it.expected;
+  if (!r) return { qNumber: it.qNumber, questionId: it.questionId, missing: true, expected: exp.marks };
+  const awarded = r.couldNotRead ? null : Number(r.marksAwarded);
+  const delta = awarded === null ? null : awarded - exp.marks;
+  const inRange = awarded !== null && Array.isArray(exp.range) ? awarded >= exp.range[0] && awarded <= exp.range[1] : null;
+  const steps = Array.isArray(r.annotatedSteps) ? r.annotatedSteps : [];
+  let stepAgreement = null;
+  if (Array.isArray(exp.steps)) {
+    const got = steps.filter((s) => s.status !== 'withdrawn').map((s) => Number(s.marksAwarded) || 0);
+    stepAgreement = got.length === exp.steps.length
+      ? { comparable: true, agree: got.filter((g, i) => Math.abs(g - exp.steps[i]) < 1e-9).length, of: exp.steps.length }
+      : { comparable: false, got: got.length, expected: exp.steps.length };
+  }
+  const types = {};
+  for (const s of steps) if (s.mistakeType) types[s.mistakeType] = (types[s.mistakeType] || 0) + 1;
+  return { qNumber: it.qNumber, questionId: it.questionId, total: r.totalMarks ?? it.question.marks, awarded, expected: exp.marks, delta, inRange, stepAgreement, types,
+    couldNotRead: !!r.couldNotRead, note: r.teacherNote || r.note || '', steps };
+}
+
+export function summarise(rows) {
+  const graded = rows.filter((x) => x.delta !== null && x.delta !== undefined);
+  const abs = graded.map((x) => Math.abs(x.delta));
+  const sum = (a) => a.reduce((s, v) => s + v, 0);
+  const types = {};
+  for (const x of rows) for (const [k, v] of Object.entries(x.types || {})) types[k] = (types[k] || 0) + v;
+  const sa = rows.map((x) => x.stepAgreement).filter((s) => s && s.comparable);
+  return {
+    questions: rows.length, graded: graded.length, notGraded: rows.length - graded.length,
+    awardedTotal: sum(graded.map((x) => x.awarded)), expectedTotal: sum(rows.map((x) => x.expected)),
+    meanAbsDelta: abs.length ? sum(abs) / abs.length : null, maxAbsDelta: abs.length ? Math.max(...abs) : null,
+    exact: abs.filter((d) => d < 1e-9).length, withinHalf: abs.filter((d) => d <= 0.5 + 1e-9).length,
+    inRange: rows.filter((x) => x.inRange === true).length, withRange: rows.filter((x) => x.inRange !== null && x.inRange !== undefined).length,
+    stepAgreement: sa.length ? { agree: sum(sa.map((s) => s.agree)), of: sum(sa.map((s) => s.of)), questions: sa.length } : null,
+    mistakeTypes: types,
+  };
+}
+
+function printRow(x) {
+  if (x.missing) { console.log(`Q${x.qNumber} ${x.questionId || ''}: NO RESULT (expected ${fmt(x.expected)})`); return; }
+  const range = x.inRange === null ? '' : x.inRange ? ' [in range]' : ' [OUT OF RANGE]';
+  console.log(`Q${x.qNumber} ${x.questionId || ''}: awarded ${fmt(x.awarded)}/${fmt(x.total)} · expected ${fmt(x.expected)} · Δ ${x.delta === null ? '—' : (x.delta > 0 ? '+' : '') + fmt(x.delta)}${range}${x.couldNotRead ? ' · COULD NOT READ' : ''}`);
+  for (const s of x.steps) {
+    console.log(`   ${String(s.stepNumber ?? '').padStart(2)} ${s.part ? s.part + ' ' : ''}[${fmt(s.marksAwarded)}/${fmt(s.marksAvailable)}] ${s.status}${s.mistakeType ? ' · ' + s.mistakeType : ''} — ${s.description || ''}`);
+    if (s.teacherAnnotation) console.log('        ' + String(s.teacherAnnotation).replace(/\s+/g, ' '));
+  }
+  if (x.stepAgreement) console.log('   steps vs expected: ' + (x.stepAgreement.comparable ? `${x.stepAgreement.agree}/${x.stepAgreement.of} agree` : `not comparable (${x.stepAgreement.got} steps vs ${x.stepAgreement.expected})`));
+  if (x.note) console.log('   note: ' + String(x.note).replace(/\s+/g, ' '));
+}
+
+// ── key ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+export function keyLooksUnset(v) {
+  const k = String(v || '').trim();
+  return k.length < 20 || /^(x+|changeme|your|todo|test|dummy|placeholder)/i.test(k) || /\s/.test(k) || /^\$\{?API_KEY/.test(k);
+}
+
+function liveClient(cli) {
+  if (keyLooksUnset(process.env.API_KEY)) {
+    console.error('API_KEY is not set (or looks like a placeholder). Load the eval key in the SAME command: set -a; . ~/.lazytopper-eval.env; set +a; node scripts/grading/c12Eval.mjs …  Refusing to run.');
+    process.exit(2);
+  }
+  process.env.AI_PROVIDER = 'gemini';
+  const { resolveConfig } = require(join(ROOT, 'server', 'services', 'serverConfig.cjs'));
+  const { createGeminiClient } = require(join(ROOT, 'server', 'services', 'geminiClient.cjs'));
+  const config = resolveConfig();
+  if (!config.DIRECT_GEMINI_API_KEY && !config.GEMINI_API_KEY) { console.error('No Gemini key resolved from API_KEY. Refusing to run.'); process.exit(2); }
+  const gem = createGeminiClient({
+    GEMINI_API_KEY: config.GEMINI_API_KEY, HAS_REPLIT_PROXY: config.HAS_REPLIT_PROXY, REPLIT_GEMINI_BASE_URL: config.REPLIT_GEMINI_BASE_URL,
+    REPLIT_GEMINI_API_KEY: config.REPLIT_GEMINI_API_KEY, DIRECT_GEMINI_API_KEY: config.DIRECT_GEMINI_API_KEY,
+    GEMINI_TUTOR_MODEL: config.GEMINI_TUTOR_MODEL, GEMINI_TIMEOUT_MS: config.GEMINI_TIMEOUT_MS,
+  });
+  const model = { gemini: cli.model || config.GEMINI_MODEL, grading: cli.model || config.GRADING_MODEL, thinking: config.GRADING_THINKING_BUDGET };
+  console.log('model: ' + (model.grading || model.gemini) + ' · key: PRESENT (not shown)');
+  return { callGemini: (m, c, cfg) => gem.callGemini(m, c, cfg), model };
+}
+
+// ── dry run ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+const sha = (b) => createHash('sha256').update(b).digest('hex').slice(0, 16);
+function redactPayload(req) {
+  const p = JSON.parse(JSON.stringify(req.__payload));
+  if (p.imageBase64) p.imageBase64 = `<${p.imageMimeType} · ${Buffer.from(p.imageBase64, 'base64').length} bytes · sha256 ${sha(Buffer.from(p.imageBase64, 'base64'))}>`;
+  for (const u of p.uploads || []) u.imageBase64 = `<${u.imageMimeType} · ${Buffer.from(u.imageBase64, 'base64').length} bytes>`;
+  return { lazytopperTestSeriesCheck: req.lazytopperTestSeriesCheck, payload: p };
+}
+function printContents(i, contents, full) {
+  const parts = (contents && contents[0] && contents[0].parts) || [];
+  const text = parts.filter((p) => typeof p.text === 'string').map((p) => p.text).join('');
+  const kind = /Do NOT grade anything\. Only find the answers\./.test(text) ? 'LOCATE (finds each answer on the pages)' : 'GRADE';
+  console.log(`── model call ${i}: ${kind} · ${parts.length} part(s)` + (kind === 'GRADE' ? ` · Class 12 role line: ${/CBSE Class 12 board examiner/.test(text) ? 'yes' : 'NO'} · Class 12 conventions block: ${text.includes('CLASS 12 PAPER — CONVENTIONS') ? 'yes' : 'NO'}` : ''));
+  for (const p of parts) {
+    if (typeof p.text === 'string') console.log(full ? p.text : p.text.length > 4000 ? p.text.slice(0, 1500) + `\n   … [${p.text.length - 3000} chars omitted; --full prints all] …\n` + p.text.slice(-1500) : p.text);
+    else if (p.inlineData || p.inline_data) { const d = p.inlineData || p.inline_data; console.log(`<inline image/document part ${d.mimeType || d.mime_type} · ${Buffer.from(String(d.data || ''), 'base64').length} bytes>`); }
+    else console.log('<' + Object.keys(p).join(',') + '>');
+  }
+}
+
+// ── main ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+async function main() {
+  const cli = parseArgs(process.argv.slice(2));
+  const spec = loadInput(cli.input);
+  const baseDir = cli.pagesDir || spec.pagesDir || dirname(resolve(cli.input));
+  const at = (f) => (isAbsolute(f) ? f : join(baseDir, f));
+
+  // Build every request first (identical for dry and live runs).
+  const requests = [];
+  if (spec.kind === 'paper') {
+    const canvasLib = loadCanvas();
+    const { jsPDF } = require('jspdf');
+    const prepared = [];
+    for (const f of spec.pages) {
+      if (!existsSync(at(f))) throw new Error('page not found: ' + at(f));
+      const p = await preparePage(at(f), canvasLib);
+      prepared.push(p);
+      console.log(`page ${prepared.length}: ${f} · ${p.source.width}x${p.source.height} → ${p.width}x${p.height} JPEG q${p.quality} · ${p.bytes.length} bytes`);
+    }
+    const { pdf, pages } = await assemblePdf(prepared, canvasLib, jsPDF);
+    console.log(`assembled PDF: ${pages.length} page(s) · ${pdf.length} bytes · page rung ${pages[0].quality === null ? '0 (as prepared)' : 'q' + pages[0].quality}`);
+    if (cli.outPdf) { writeFileSync(cli.outPdf, pdf); console.log('wrote ' + cli.outPdf); }
+    requests.push({ items: spec.items, req: buildRequest(spec, spec.items, { base64: pdf.toString('base64'), mime: 'application/pdf' }) });
+  } else {
+    const canvasLib = spec.items.some((it) => it.answerImage) ? loadCanvas() : null;
+    for (const it of spec.items) {
+      let item = it;
+      if (it.answerImage) { const p = await preparePage(at(it.answerImage), canvasLib); item = { ...it, upload: { base64: p.bytes.toString('base64'), mime: 'image/jpeg' } }; }
+      requests.push({ items: [item], req: buildRequest(spec, [{ ...item, qNumber: 1 }], null), qMap: { 1: it.qNumber } });
+    }
+  }
+
+  if (cli.dryRun) {
+    console.log(`DRY RUN — ${requests.length} request(s); no model is called and no key is read.\n`);
+    for (const [n, r] of requests.entries()) {
+      console.log(`════ request ${n + 1}/${requests.length} (POST /api/grade-worksheet, Test Series admission set server-side)`);
+      console.log(JSON.stringify(redactPayload(r.req), null, 1));
+      const calls = [];
+      const stub = async (_m, contents) => { calls.push(contents); return { text: JSON.stringify({ answers: [], results: r.items.map((_, i) => ({ qNumber: i + 1, couldNotRead: true, note: 'dry run' })) }), raw: {} }; };
+      await runOne(makeRoute(stub, { gemini: 'dry-run-model' }), r.req);
+      calls.forEach((c, i) => printContents(i + 1, c, cli.full));
+      console.log('');
+    }
+    return;
+  }
+
+  const { callGemini, model } = liveClient(cli);
+  const route = makeRoute(callGemini, model);
+  const rows = [];
+  for (const [n, r] of requests.entries()) {
+    const t0 = Date.now();
+    const out = await runOne(route, r.req);
+    const body = out.body || {};
+    console.log(`\n════ request ${n + 1}/${requests.length} · HTTP ${out.status} · ${Math.round((Date.now() - t0) / 100) / 10}s${body.ok === false ? ' · ' + (body.error || 'not ok') : ''}`);
+    const results = Array.isArray(body.results) ? body.results : [];
+    for (const it of r.items) {
+      const qn = r.qMap ? 1 : it.qNumber;
+      const row = compare(it, results.find((x) => Number(x.qNumber) === qn));
+      rows.push(row); printRow(row);
+    }
+  }
+  const s = summarise(rows);
+  console.log('\n════ SUMMARY');
+  console.log(`awarded ${fmt(s.awardedTotal)} / expected ${fmt(s.expectedTotal)} · graded ${s.graded}/${s.questions}`);
+  console.log(`|Δ| mean ${fmt(s.meanAbsDelta)} · max ${fmt(s.maxAbsDelta)} · exact ${s.exact} · within ½ ${s.withinHalf}` + (s.withRange ? ` · in expected range ${s.inRange}/${s.withRange}` : ''));
+  if (s.stepAgreement) console.log(`step agreement ${s.stepAgreement.agree}/${s.stepAgreement.of} (over ${s.stepAgreement.questions} question(s) with comparable steps)`);
+  console.log('mistake types ' + JSON.stringify(s.mistakeTypes));
+  if (cli.json) { writeFileSync(cli.json, JSON.stringify({ input: cli.input, model: model.grading || model.gemini, rows, summary: s }, null, 1) + '\n'); console.log('wrote ' + cli.json); }
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) {
+  main().catch((e) => { console.error('c12Eval: ' + (e && e.message ? e.message : e)); process.exit(1); });
+}

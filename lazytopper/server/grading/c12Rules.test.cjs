@@ -1,0 +1,141 @@
+'use strict';
+// C12-GRADER-RULES-1 (owner ruling 12 Dec 2026): the Class 12 conventions block is rendered ONLY for a Class 12 paper
+// (examClass 12, stamped server-side by checkSolution.cjs from the Test Series manifest family). Zero model calls.
+// Run: pnpm --filter lazytopper run test:server:c12-grader-rules
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+const { spawnSync } = require('child_process');
+const R = require('./rules.cjs');
+const { buildGradingContents } = require('./prompt.cjs');
+const { createCheckSolutionRoute } = require('../routes/checkSolution.cjs');
+
+const BLOCK = R.CLASS12_MATHS_RULES;
+const HEAD = 'CLASS 12 PAPER — CONVENTIONS OF THE CBSE CLASS XII MARKING SCHEMES';
+const Q = { qNumber: 1, questionText: 'Find ∫ x √(1 + 2x) dx.', marks: 2, topic: 'integrals', solutionSteps: ['[1 mark] a', '[1 mark] b'], textAnswer: 'x' };
+const TRANSPORTS = {
+  typedOnly: {},
+  perQuestionParts: { uploadByNumber: new Map([[1, { imageBase64: 'AA', imageMimeType: 'image/jpeg' }]]) },
+  document: { document: { imageBase64: 'AA', imageMimeType: 'application/pdf' } },
+};
+const build = (examClass, subject, extra) => buildGradingContents({
+  questions: [{ ...Q, ...(examClass ? { examClass } : {}) }], uploadByNumber: new Map(), document: null, subject, nonce: 'n0nce',
+  buildGeminiImagePart: () => ({ inlineData: { mimeType: 'stub', data: 'stub' } }), ...extra,
+});
+const allText = (contents) => JSON.stringify(contents);
+
+test('the block is rendered for a Class 12 paper on EVERY transport and subject mode; never for Class 10 or an unmarked request', () => {
+  for (const [name, extra] of Object.entries(TRANSPORTS)) {
+    for (const subject of ['Maths', '', 'Applied Mathematics']) {
+      const c12 = build(12, subject, extra);
+      assert.ok(c12.rulebook.includes('\n\n' + BLOCK), name + '/' + subject + ': Class 12 carries the block');
+      assert.doesNotMatch(c12.rulebook, /Class 10/, name + '/' + subject + ': no Class 10 wording in a Class 12 rulebook');
+      for (const ec of [undefined, 10]) {
+        const c10 = build(ec, subject, extra);
+        assert.ok(!allText(c10.contents).includes(HEAD), name + '/' + subject + ': Class 10 never carries the block');
+        assert.equal(c12.rulebook.replace('\n\n' + BLOCK, '').replace(/Class 12/g, 'Class 10'), c10.rulebook,
+          name + '/' + subject + ': the class word(s) and the block are the ONLY differences');
+      }
+    }
+  }
+});
+
+test('the block follows the numbered rules (the numbering of every rule above is unchanged) and ends the rulebook', () => {
+  const c12 = build(12, 'Maths', {}).rulebook;
+  assert.ok(c12.endsWith('\n\n' + BLOCK));
+  const numbered = (s) => s.split('\n').filter((l) => /^\d+\. /.test(l)).map((l) => l.slice(0, 12));
+  assert.deepEqual(numbered(c12), numbered(build(undefined, 'Maths', {}).rulebook));
+});
+
+test('mixed/unknown-subject Class 12 request: the Science fact check says "NCERT Class 12 level"; Class 10 keeps "Class 10"', () => {
+  assert.match(build(12, '', {}).rulebook, /Judge truth at the NCERT Class 12 level/);
+  assert.match(build(undefined, '', {}).rulebook, /Judge truth at the NCERT Class 10 level/);
+  assert.ok(R.SCIENCE_FACT_CHECK_PROMPT.includes('Judge truth at the NCERT Class 10 level'), 'the Class 10 rule text is untouched');
+});
+
+test('every convention C1..C12 in the block has a row in c12Conventions.md citing a staged CBSE marking scheme page', () => {
+  const md = fs.readFileSync(path.join(__dirname, 'c12Conventions.md'), 'utf8');
+  const ids = [...BLOCK.matchAll(/\n {3}(C\d+)\. /g)].map((m) => m[1]);
+  assert.deepEqual(ids, Array.from({ length: 12 }, (_, i) => 'C' + (i + 1)));
+  for (const id of ids) {
+    const row = md.split('\n').find((l) => l.startsWith('| ' + id + ' |'));
+    assert.ok(row, id + ' has an evidence row');
+    assert.match(row, /(M25|M23|A26) p\.\d+/, id + ' cites a scheme page');
+  }
+  for (const key of ['M25', 'M23', 'A26']) assert.match(md, new RegExp('\\*\\*' + key + '\\*\\*.*(041|241)'), key + ' names its scheme');
+});
+
+test('the scheme words the block QUOTES as the board\'s ("...") appear in the evidence file — nothing quoted is invented', () => {
+  const md = fs.readFileSync(path.join(__dirname, 'c12Conventions.md'), 'utf8').replace(/\\\|/g, '|');
+  const fold = (s) => s.replace(/[·]/g, '.').replace(/\s+/g, ' ').toLowerCase();
+  const sourced = [
+    'In class-XII, while evaluating the competency-based questions',
+    'or any other counter example',
+    'the solutions of sub-parts will differ and marks may be given accordingly',
+    '½ marks for writing two correct constraints',
+    '1 mark for any 3 correct entries',
+    '18/1000 or 9/500',
+  ];
+  for (const s of sourced) {
+    assert.ok(fold(BLOCK).includes(fold(s)), 'block quotes: ' + s);
+    assert.ok(fold(md).includes(fold(s)), 'evidence file carries: ' + s);
+  }
+});
+
+test('kill switch GRADER_C12_RULES_DISABLED=1 omits the block (Class 12 renders as C12-TS-SERVER-1 left it); Class 10 unaffected', () => {
+  const script = "const {buildGradingContents}=require('./prompt.cjs');" +
+    "const b=(ec)=>buildGradingContents({questions:[{qNumber:1,questionText:'Q?',marks:3,...(ec?{examClass:ec}:{})}],uploadByNumber:new Map(),document:null,subject:'Maths',nonce:'n',buildGeminiImagePart:()=>({})}).rulebook;" +
+    "process.stdout.write(JSON.stringify([b(12),b(undefined)]));";
+  const run = (env) => JSON.parse(spawnSync(process.execPath, ['-e', script], { cwd: __dirname, env: { ...process.env, ...env }, encoding: 'utf8' }).stdout);
+  const [off12, off10] = run({ GRADER_C12_RULES_DISABLED: '1' });
+  const [on12, on10] = run({ GRADER_C12_RULES_DISABLED: '' });
+  assert.ok(!off12.includes(HEAD));
+  assert.ok(on12.includes(HEAD));
+  assert.equal(off12.replace(/Class 12/g, 'Class 10'), off10);
+  assert.equal(off10, on10, 'Class 10 is the same with the switch on or off');
+});
+
+/* ── through the REAL route: only the server's admission stamp switches the block on ─────────────────────────────────────────── */
+
+function route() {
+  const calls = [];
+  const r = createCheckSolutionRoute({
+    sendJson: () => {}, readJson: async (req) => req,
+    callGemini: async (_m, contents) => { calls.push(contents); return { text: JSON.stringify({ results: [{ qNumber: 1, couldNotRead: false, annotatedSteps: [{ description: 'a', studentWork: 'x', status: 'correct', marksAwarded: 1, marksDeducted: 0, teacherAnnotation: 'ok', mistakeType: null, correctedWorking: null }] }], summary: 'ok' }), raw: {} }; },
+    GEMINI_MODEL: 'test-model', ACTIVE_PROVIDER: 'test', isStubMode: () => false,
+    extractJsonObjectFromText: (t) => { try { return JSON.parse(t); } catch { return null; } },
+    buildGeminiImagePart: () => ({ inlineData: {} }), validateMentorImagePayload: () => ({ ok: true }), makeFenceNonce: () => 'testnonce',
+  });
+  return { r, text: () => calls.map((c) => JSON.stringify(c)).join('') };
+}
+const ws = (extra, q = {}) => ({ worksheetId: 'fm-tsc12s-1--t', imageBase64: 'BASE64', imageMimeType: 'application/pdf', subject: 'Maths',
+  questions: [{ qNumber: 1, marks: 2, questionText: 'Find ∫ x √(1 + 2x) dx.', ...q }], ...extra });
+
+test('route: an admitted Class 12 series paper (lazytopperTestSeriesCheck.examClass 12) carries the block — document and typed', async () => {
+  for (const q of [{}, { textAnswer: '(1 + 2x)^{5/2}/10 − (1 + 2x)^{3/2}/6' }]) {
+    const h = route();
+    await h.r.handleGradeWorksheet(ws({ lazytopperTestSeriesCheck: { paperKey: 'TS-C12S-FM1', examClass: 12 } }, q), {});
+    assert.ok(h.text().includes(HEAD), 'Class 12 admission -> block');
+  }
+});
+
+test('route: Class 10 paths never carry it — a Class 10 admission, no admission, a client-forged examClass, and the single-question path', async () => {
+  const cases = [
+    ws({ lazytopperTestSeriesCheck: { paperKey: 'TS-CT-M01', used: 1, left: 1, checksPerPaper: 2 } }),
+    ws({}),
+    ws({}, { examClass: 12 }),
+    { ...ws({}), examClass: 12 },
+  ];
+  for (const req of cases) {
+    const h = route();
+    await h.r.handleGradeWorksheet(req, {});
+    assert.ok(h.text().length > 0, 'the model was called');
+    assert.ok(!h.text().includes(HEAD));
+    assert.match(h.text(), /CBSE Class 10 board examiner/);
+  }
+  const h = route();
+  await h.r.handleCheckSolution({ question: 'Find the roots of x^2 - 2x - 8 = 0.', marks: 3, subject: 'Maths', textAnswer: 'x = 4, x = -2', examClass: 12 }, {});
+  assert.ok(h.text().length > 0);
+  assert.ok(!h.text().includes(HEAD), 'the single-question Answer Checker path never stamps examClass');
+});
