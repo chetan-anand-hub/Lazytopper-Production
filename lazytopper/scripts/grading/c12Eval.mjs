@@ -56,6 +56,7 @@ function parseArgs(argv) {
     else if (v === '--out-pdf') a.outPdf = argv[++i];
     else if (v === '--json') a.json = argv[++i];
     else if (v === '--raw') a.raw = true;
+    else if (v === '--no-page-quality') a.noPageQuality = true;
     else if (v === '--pages-dir') a.pagesDir = argv[++i];
     else if (v === '--model') a.model = argv[++i];
     else if (v === '--plan-manifest') { a.planManifest = argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : DEFAULT_C12_MANIFEST; }
@@ -65,7 +66,7 @@ function parseArgs(argv) {
     else if (!a.input) a.input = v;
     else throw new Error('unknown argument: ' + v);
   }
-  if (!a.input && !a.planManifest) throw new Error('usage: node scripts/grading/c12Eval.mjs --plan-manifest [manifest.json] [--paper KEY]  |  usage: node scripts/grading/c12Eval.mjs <input.json> [--dry-run] [--out-pdf F] [--json F] [--pages-dir D] [--model M] [--path job|sync] [--repeat N] [--full]');
+  if (!a.input && !a.planManifest) throw new Error('usage: node scripts/grading/c12Eval.mjs --plan-manifest [manifest.json] [--paper KEY]  |  usage: node scripts/grading/c12Eval.mjs <input.json> [--dry-run] [--out-pdf F] [--json F] [--pages-dir D] [--model M] [--path job|sync] [--repeat N] [--full] [--no-page-quality]');
   return a;
 }
 
@@ -107,15 +108,45 @@ function loadCanvas() {
 }
 
 /** preparePhoto (full frame, no crop): long edge ≤ 2,000 px, first JPEG quality under the per-photo target. */
+// C12-GRADER-CONSENSUS-1: the page tray's photo-quality check (src/services/photoQuality.ts, PHOTO-QUALITY-1 #2096), mirrored so the
+// eval sends the same `pageQuality` the Class 12 runner sends: SMALL = original long side < 1500 or short side < 900; BLURRY =
+// variance of the 4-neighbour Laplacian on a ≤ 768 px grey copy < 60. Keep these numbers equal to photoQuality.ts.
+export const PAGE_QUALITY = Object.freeze({ MIN_LONG_SIDE: 1500, MIN_SHORT_SIDE: 900, MIN_BLUR_SCORE: 60, ANALYSIS_LONG_EDGE: 768 });
+export function assessPage({ width, height, blurScore }) {
+  const long = Math.max(width, height); const short = Math.min(width, height);
+  const small = long < PAGE_QUALITY.MIN_LONG_SIDE || short < PAGE_QUALITY.MIN_SHORT_SIDE;
+  const blurry = blurScore !== null && blurScore < PAGE_QUALITY.MIN_BLUR_SCORE;
+  return { small, blurry, blurScore };
+}
+function blurScoreOf(img, canvasLib) {
+  try {
+    const scale = Math.min(1, PAGE_QUALITY.ANALYSIS_LONG_EDGE / Math.max(img.width, img.height));
+    const w = Math.max(1, Math.round(img.width * scale)); const h = Math.max(1, Math.round(img.height * scale));
+    const cv = canvasLib.createCanvas(w, h); const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+    const d = ctx.getImageData(0, 0, w, h).data;
+    const g = new Float32Array(w * h);
+    for (let i = 0, j = 0; i < w * h; i += 1, j += 4) g[i] = 0.299 * d[j] + 0.587 * d[j + 1] + 0.114 * d[j + 2];
+    if (w < 3 || h < 3) return 0;
+    let sum = 0; let sq = 0; let n = 0;
+    for (let y = 1; y < h - 1; y += 1) for (let x = 1; x < w - 1; x += 1) {
+      const i = y * w + x; const lap = g[i - 1] + g[i + 1] + g[i - w] + g[i + w] - 4 * g[i];
+      sum += lap; sq += lap * lap; n += 1;
+    }
+    const mean = sum / n; return Math.max(0, sq / n - mean * mean);
+  } catch { return null; }
+}
+
 export async function preparePage(file, canvasLib) {
   const img = await canvasLib.loadImage(readFileSync(file));
+  const pageQuality = assessPage({ width: img.width, height: img.height, blurScore: blurScoreOf(img, canvasLib) });
   const long = Math.max(img.width, img.height);
   const edges = long <= APP_UPLOAD.PHOTO_MIN_LONG_EDGE ? [long] : [Math.min(APP_UPLOAD.PHOTO_MAX_LONG_EDGE, long), APP_UPLOAD.PHOTO_MIN_LONG_EDGE];
   const cap = Math.min(APP_UPLOAD.PHOTO_TARGET_BYTES, APP_UPLOAD.MAX_UPLOAD_IMAGE_BYTES);
   for (const edge of edges) {
     for (const quality of APP_UPLOAD.PHOTO_QUALITY_LADDER) {
       const out = await encodeAt(img, edge, quality, canvasLib);
-      if (out.bytes.length <= cap) return { ...out, source: { width: img.width, height: img.height }, quality };
+      if (out.bytes.length <= cap) return { ...out, source: { width: img.width, height: img.height }, quality, pageQuality };
     }
   }
   throw new Error('page too large even at the floor: ' + file);
@@ -187,7 +218,7 @@ export function makeRoute(callGemini, model, { jobs = false } = {}) {
 }
 
 /** One request: the payload the app sends + the admission the server's middleware sets (never client-sent). */
-export function buildRequest(spec, items, doc) {
+export function buildRequest(spec, items, doc, { pageQuality = null } = {}) {
   const payload = {
     worksheetId: spec.worksheetId || 'fm-tsc12s-eval--' + (spec.name || 'run'),
     subject: spec.subject || 'Maths',
@@ -195,6 +226,8 @@ export function buildRequest(spec, items, doc) {
     questions: items.map((it) => ({ ...questionInput(it), ...(spec.kind === 'typed' && it.studentAnswer ? { textAnswer: String(it.studentAnswer) } : {}) })),
     ...(doc ? { imageBase64: doc.base64, imageMimeType: doc.mime } : {}),
     ...(items.some((it) => it.upload) ? { uploads: items.filter((it) => it.upload).map((it) => ({ qNumber: it.qNumber, imageBase64: it.upload.base64, imageMimeType: it.upload.mime })) } : {}),
+    // C12-GRADER-CONSENSUS-1: the tray's flagged pages ([{ page, small, blurry }]), as the Class 12 runner sends them.
+    ...(Array.isArray(pageQuality) && pageQuality.length ? { pageQuality } : {}),
   };
   return { __payload: payload, lazytopperTestSeriesCheck: { paperKey: spec.paperKey || 'TS-C12S-FM1', examClass: spec.examClass === 10 ? undefined : 12 } };
 }
@@ -457,12 +490,15 @@ async function main() {
       if (!existsSync(at(f))) throw new Error('page not found: ' + at(f));
       const p = await preparePage(at(f), canvasLib);
       prepared.push(p);
-      console.log(`page ${prepared.length}: ${f} · ${p.source.width}x${p.source.height} → ${p.width}x${p.height} JPEG q${p.quality} · ${p.bytes.length} bytes`);
+      console.log(`page ${prepared.length}: ${f} · ${p.source.width}x${p.source.height} → ${p.width}x${p.height} JPEG q${p.quality} · ${p.bytes.length} bytes · quality ${p.pageQuality.small ? 'SMALL' : 'ok-size'} blur ${p.pageQuality.blurScore === null ? '?' : Math.round(p.pageQuality.blurScore)}${p.pageQuality.blurry ? ' BLURRY' : ''}`);
     }
+    // C12-GRADER-CONSENSUS-1: the flagged pages, as the Class 12 tray sends them (--no-page-quality: none, as an unflagged tray).
+    const pageQuality = cli.noPageQuality ? null : prepared.map((p, i) => ({ page: i + 1, small: p.pageQuality.small, blurry: p.pageQuality.blurry })).filter((e) => e.small || e.blurry);
+    console.log('pageQuality sent: ' + (pageQuality && pageQuality.length ? JSON.stringify(pageQuality) : 'none'));
     const { pdf, pages } = await assemblePdf(prepared, canvasLib, jsPDF);
     console.log(`assembled PDF: ${pages.length} page(s) · ${pdf.length} bytes · page rung ${pages[0].quality === null ? '0 (as prepared)' : 'q' + pages[0].quality}`);
     if (cli.outPdf) { writeFileSync(cli.outPdf, pdf); console.log('wrote ' + cli.outPdf); }
-    requests.push({ items: spec.items, req: buildRequest(spec, spec.items, { base64: pdf.toString('base64'), mime: 'application/pdf' }) });
+    requests.push({ items: spec.items, req: buildRequest(spec, spec.items, { base64: pdf.toString('base64'), mime: 'application/pdf' }, { pageQuality }) });
   } else {
     const canvasLib = spec.items.some((it) => it.answerImage) ? loadCanvas() : null;
     for (const it of spec.items) {
