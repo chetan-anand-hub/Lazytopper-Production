@@ -809,6 +809,30 @@ function compareFinalAnswerRaw(studentText, keyText, opts) {
   if (unit) return unit;
   return c12SkipIfSymbolic(compareFinalAnswerRawBase(s, k), s, k);
 }
+/* C12-GRADER-RULES-1 (live r9 Q4, 12 Dec 2026): a key that NAMES its values ("A⁻¹ = [...]; x = 0, y = −5, z = −3") has more numbers
+   than the numeric read takes (≤ 3), so a wrong solution "x = 24, y = 44, z = −77" was 'skip'. Read the single-letter assignments
+   with a plain number (integer, decimal or a/b) on both sides: when the student assigns EVERY variable the key assigns, all equal ->
+   'match', any different -> 'mismatch'; anything else (a variable missing, an expression, a matrix) stays 'skip'. The student's LAST
+   assignment of a letter is the one read. Class 12 only, and only where the older comparison gave no verdict. */
+const C12_ASSIGN = /(?<![A-Za-z0-9_^'′.])([a-zA-Z])\s*=\s*(-?\s*\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)(?!\d|\.\d|[\/A-Za-z^(√])/g;
+function c12Assignments(text) {
+  const out = new Map();
+  const t = String(text == null ? '' : text);
+  for (const m of t.matchAll(C12_ASSIGN)) {
+    const parts = m[2].replace(/\s+/g, '').split('/');
+    const v = parts.length === 2 ? Number(parts[0]) / Number(parts[1]) : Number(parts[0]);
+    if (Number.isFinite(v)) out.set(m[1], v);
+  }
+  return out;
+}
+function c12NamedValues(s, k) {
+  const kv = c12Assignments(k);
+  if (kv.size < 1) return 'skip';
+  const sv = c12Assignments(s);
+  for (const name of kv.keys()) if (!sv.has(name)) return 'skip';
+  for (const [name, v] of kv) if (!c12Near(v, sv.get(name))) return 'mismatch';
+  return 'match';
+}
 function compareFinalAnswer(studentText, keyText, opts) {
   if (!isC12(opts)) return compareFinalAnswerBase(studentText, keyText);
   const s = c12Plain(studentText);
@@ -816,7 +840,8 @@ function compareFinalAnswer(studentText, keyText, opts) {
   if (s && k && c12Squash(s) === c12Squash(k)) return 'match';
   const unit = c12UnitVerdict(s, k);
   if (unit) return unit;
-  return c12SkipIfSymbolic(compareFinalAnswerBase(s, k), s, k);
+  const v = c12SkipIfSymbolic(compareFinalAnswerBase(s, k), s, k);
+  return v === 'skip' && s && k ? c12NamedValues(s, k) : v;
 }
 function equivalentFinalValue(studentText, keyText, opts = {}) {
   if (!isC12(opts)) return equivalentFinalValueBase(studentText, keyText, opts);
