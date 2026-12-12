@@ -4,7 +4,6 @@ import { sendAnalyticsHit } from "../analytics/analytics";
 import PublicLegalFooter from "../components/ux/PublicLegalFooter";
 import ExamPracticeStrip from "../components/seoPages/ExamPracticeStrip";
 import { BOARD_PASS_NAME, boardPassFoundingLabel, boardPassPriceLine, PRICE_FREE_DISPLAY } from "../config/pricing";
-import { c12TestSeriesEnabled } from "../lib/testSeriesC12/c12Flag";
 import { predictCbseExamDate } from "../services/cbseExamDate";
 
 /**
@@ -305,10 +304,6 @@ const CSS = `
 .lt-landing-cls button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
 .lt-landing-cls button[disabled]{opacity:.45;cursor:default}
 
-.lt-landing a.lt-landing-c12{display:flex;align-items:center;gap:10px;margin:12px var(--pad) 0;background:var(--navy);color:#fff;
-  text-decoration:none;border:2px solid var(--g);border-radius:14px;padding:12px 16px;font-size:15px;min-height:56px}
-.lt-landing-c12>span{flex:1}
-.lt-landing-c12 i{font-style:normal;font-weight:800;background:var(--g);border-radius:999px;padding:2px 9px}
 .lt-landing-hero{padding:14px var(--pad) 0}
 .lt-landing h1{font-size:clamp(42px,12.2vw,92px);line-height:.94;max-width:7.9em}
 .lt-landing h1 em{font-style:normal;display:block;color:var(--g)}
@@ -681,14 +676,16 @@ export default function Welcome() {
         {/* C12-ANNOUNCE-1 (owner rulings 13 Dec 2026, 02:07-02:15) — the Class 12 Maths Test Series, said plainly and
             prominently above the hero (the "Class 12" pill alone was ignored): exactly the owner's words, no price, the whole
             strip one tap to /class-12/pricing (both plans side by side). Gate: only while VITE_TS_C12_ENABLED=1 (Class 12
-            sales on); hidden otherwise. Reads only the import-free c12Flag module: no Class 12 code in the entry chunk. */}
-        {c12TestSeriesEnabled() && (
-          <Link className="lt-landing-c12" to="/class-12/pricing" onClick={() => fireLandingPricingClick("c12")} data-testid="landing-c12-strip">
-            <span>
-              <i>New</i> &middot; <b>Class 12 Maths Test Series</b> &mdash; Standard (041) &amp; Applied (241)
-            </span>
-            <i aria-hidden="true">&rarr;</i>
-          </Link>
+            sales on; the same exact-"1" test as lib/testSeriesC12/c12Flag, inlined: no import, and a dark build drops it).
+            Reuses the hero's .btn styles, and its two CSS rules ship
+            inside the same gate, so a dark build carries none of it (PERF-3 entry budget). */}
+        {import.meta.env.VITE_TS_C12_ENABLED === "1" && (
+          <>
+            <style>{".lt-landing .lt-landing-c12{display:flex;margin:12px var(--pad) 0;white-space:normal;background:var(--navy);border-color:var(--g)}.lt-landing-c12 b{color:var(--gl)}"}</style>
+            <Link className="btn solid lt-landing-c12" to="/class-12/pricing" onClick={() => fireLandingPricingClick("c12")} data-testid="landing-c12-strip">
+              <b>New</b> &middot; Class 12 Maths Test Series &mdash; Standard (041) &amp; Applied (241) &rarr;
+            </Link>
+          </>
         )}
 
         {/* ADDENDUM-A A3 — the "BOARDS: FEBRUARY 2027" pill is REMOVED. It was a

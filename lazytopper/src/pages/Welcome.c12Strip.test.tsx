@@ -27,10 +27,8 @@ describe("C12-ANNOUNCE-1 · the landing's Class 12 strip", () => {
     const strip = screen.getByTestId("landing-c12-strip");
     expect(strip.tagName).toBe("A");
     expect(strip.getAttribute("href")).toBe("/class-12/pricing");
-    expect(strip.querySelector("span")?.textContent?.replace(/\s+/g, " ").trim()).toBe(
-      "New · Class 12 Maths Test Series — Standard (041) & Applied (241)",
-    );
-    expect(strip.lastElementChild?.textContent).toBe("→");
+    expect(strip.textContent?.replace(/\s+/g, " ").trim()).toBe("New · Class 12 Maths Test Series — Standard (041) & Applied (241) →");
+    expect(strip.querySelector("b")?.textContent).toBe("New");
     expect(strip.textContent).not.toMatch(/₹|GST/);
     const h1 = container.querySelector(".lt-landing-hero h1")!;
     expect(strip.compareDocumentPosition(h1) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -44,13 +42,10 @@ describe("C12-ANNOUNCE-1 · the landing's Class 12 strip", () => {
     expect(screen.queryByTestId("landing-c12-strip")).toBeNull();
   });
 
-  it("entry-chunk diet: Welcome imports only the import-free flag module from Class 12 code, and nothing new from pricing", () => {
+  it("entry-chunk diet: Welcome imports no Class 12 module (the flag test is inlined)", () => {
     const src = readFileSync(resolve(__dirname, "Welcome.tsx"), "utf8");
     const imports = src.split("\n").filter((l) => /^import /.test(l));
-    expect(imports.filter((l) => /testSeriesC12|classes\/class12/.test(l))).toEqual([
-      'import { c12TestSeriesEnabled } from "../lib/testSeriesC12/c12Flag";',
-    ]);
-    const flag = readFileSync(resolve(__dirname, "../lib/testSeriesC12/c12Flag.ts"), "utf8");
-    expect(flag).not.toMatch(/^import /m);
+    expect(imports.filter((l) => /testSeriesC12|class12/i.test(l))).toEqual([]);
+    expect(src).toContain('import.meta.env.VITE_TS_C12_ENABLED === "1"');
   });
 });
