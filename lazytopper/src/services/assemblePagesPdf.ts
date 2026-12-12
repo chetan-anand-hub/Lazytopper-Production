@@ -25,7 +25,7 @@ import {
   base64ToBytes,
   bytesToBase64,
 } from "./preparePhoto";
-import { MAX_UPLOAD_PAGES, PAGES_PDF_TARGET_BYTES } from "./uploadLimits";
+import { MAX_UPLOAD_PAGES, pagesPdfTargetFor } from "./uploadLimits";
 
 /** One page as the tray holds it: an already-prepared photo (≤ 2,000 px, JPEG or PNG). */
 export interface PdfPageInput {
@@ -114,7 +114,7 @@ export const canvasReencoder: PageReencoder = async (page, longEdge, quality) =>
 type JsPdfModule = typeof import("jspdf");
 
 /**
- * Assemble 2..8 prepared pages into ONE PDF under the cap. Throws PagesTooLargeError
+ * Assemble 2..8 prepared pages (up to `opts.maxPages` — a full paper's tray passes MAX_PAPER_UPLOAD_PAGES) into ONE PDF under the cap. Throws PagesTooLargeError
  * (a student-worded message) when even the floor does not fit.
  */
 export async function assemblePagesPdf(
@@ -133,7 +133,8 @@ export async function assemblePagesPdf(
   if (pages.length === 0) throw new Error("Add a page first.");
   const maxPages = opts.maxPages ?? MAX_UPLOAD_PAGES;
   if (pages.length > maxPages) throw new Error(`At most ${maxPages} pages per upload.`);
-  const capBytes = opts.capBytes ?? PAGES_PDF_TARGET_BYTES;
+  // GRADE-INTERRUPT-1 §D: 8 pages or fewer keep the 3.2 MB target byte for byte; a longer paper gets the long-paper target.
+  const capBytes = opts.capBytes ?? pagesPdfTargetFor(pages.length);
   const reencode = opts.reencode ?? canvasReencoder;
   const loadJsPdf = opts.loadJsPdf ?? (() => import("jspdf"));
 

@@ -653,6 +653,7 @@ function buildOpsReport(d) {
 
 /** One POST to Resend (same REST call as the trial email; no SDK). */
 async function sendViaResend({ fetchImpl, apiKey, from, to, subject, text, html, idempotencyKey }) {
+  if (require('./stagingMode.cjs').suppressOutbound('email')) return { ok: false, retryable: false, suppressed: true, code: 'staging_suppressed' }; // STAGING-SWITCH-1
   try {
     const res = await fetchImpl(RESEND_ENDPOINT, {
       method: 'POST',
@@ -751,6 +752,7 @@ function createOpsReporter(deps = {}) {
 
   /** The 08:00 IST run. Never throws. */
   async function runScheduled() {
+    if (require('./stagingMode.cjs').suppressOutbound('ops report run', { env: deps.env || process.env })) return { ran: false, reason: 'staging' }; // STAGING-SWITCH-1
     if (config.mode === 'off') return { ran: false, reason: 'off' };
     const nowMs = now();
     if (!isDueAt(nowMs)) return { ran: false, reason: 'not-due' };
@@ -837,6 +839,7 @@ function createOpsReporter(deps = {}) {
 
   /** Arm the daily job: a boot catch-up (if already past 08:00 IST), then every 08:00 IST. */
   function schedule() {
+    if (require('./stagingMode.cjs').isStaging(deps.env || process.env)) { require('./stagingMode.cjs').logSuppressed('ops report (scheduler not armed)'); return null; } // STAGING-SWITCH-1
     log(describeConfig(config));
     if (config.mode === 'off') return null;
     const timers = {};
@@ -859,6 +862,7 @@ function createOpsReporter(deps = {}) {
    * block the 08:00 send). Without a sendable config it returns the rendered report instead.
    */
   async function sendNow() {
+    if (require('./stagingMode.cjs').suppressOutbound('ops report send-now', { env: deps.env || process.env })) return { status: 409, body: { ok: false, error: 'staging_suppressed' } }; // STAGING-SWITCH-1
     const nowMs = now();
     if (nowMs - lastManualMs < MANUAL_COOLDOWN_MS) return { status: 429, body: { ok: false, error: 'Wait a minute between test sends.' } };
     lastManualMs = nowMs;
