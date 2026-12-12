@@ -42,7 +42,8 @@
 //   consensus      C12-GRADER-CONSENSUS-1: present on every Class 12 job paper with 4/5-mark questions (eligible):
 //                  { eligible, compared: questions a trigger sent to a second grading, calls: extra model calls,
 //                    agreed (|run1 − run2| ≤ 1), third: questions sent to a third run, changed: questions whose median run was
-//                    not run 1, fallback: run 2/3 unusable → run 1 kept, page / key / legibility: questions per trigger }
+//                    not run 1, fallback: run 2/3 unusable → run 1 kept, page / key / legibility: questions per trigger,
+//                    capped: consensus calls NOT made because the per-paper cap was reached }
 //                  (its calls are NOT `attempts` rows)
 //   locate         LOCATE-FIRST-1: present only when a one-document paper ran the locate step:
 //                  { ms: its duration, ok: true when a usable map was used (false = fail-open, graded as before),
@@ -150,7 +151,7 @@ function formatGradeTimingLine({ route, surface, status, mode, preMs, sink, tota
   if (s.consensus && typeof s.consensus === 'object') {
     const c = s.consensus;
     rec.consensus = { eligible: count(c.eligible), compared: count(c.compared), calls: count(c.calls), agreed: count(c.agreed), third: count(c.third), changed: count(c.changed), fallback: count(c.fallback),
-      page: count(c.page), key: count(c.key), legibility: count(c.legibility) };
+      page: count(c.page), key: count(c.key), legibility: count(c.legibility), capped: count(c.capped || 0) };
   }
   return '[grade-timing] ' + JSON.stringify(rec);
 }

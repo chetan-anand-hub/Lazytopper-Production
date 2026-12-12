@@ -178,7 +178,7 @@ test('C12-GRADER-CONSENSUS-1 through the REAL job path (stub model): the median 
   assert.equal(/consensus|"chosen"/.test(JSON.stringify(body)), false, 'the consensus record is internal');
   const job = [...wired.jobCtx.fs.docs.values()].map((d) => d && d.job).find(Boolean);
   assert.equal(job.chargedCount, 4, 'charged per graded question, exactly as without the consensus');
-  assert.deepEqual(log.map((c) => c.kind).sort(), ['consensus', 'consensus', 'grade']);
+  assert.deepEqual(log.map((c) => c.kind).sort(), ['consensus', 'consensus', 'consensus', 'consensus', 'grade'], 'runs 2 and 3: one call per question (≤ 5 marks per call)');
 });
 
 test('C12-GRADER-CONSENSUS-1 ROUTE: the request body\'s pageQuality reaches the page trigger on the Class 12 job path (sanitised); without it, a clean paper makes no extra call', async () => {

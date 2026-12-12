@@ -72,9 +72,10 @@ function harness(plan, { deps = {} } = {}) {
 }
 
 // Q1 2 marks, Q2 3 marks, Q3 4 marks, Q4 5 marks — only Q3 and Q4 are eligible.
-const MARKS = { 1: 2, 2: 3, 3: 4, 4: 5 };
+// Q1–Q4 form the usual paper; Q5–Q8 (5 marks each) are added only by the per-paper cap test (`n: 8`).
+const MARKS = { 1: 2, 2: 3, 3: 4, 4: 5, 5: 5, 6: 5, 7: 5, 8: 5 };
 // Every question carries a key ('x = 7'): a reply without studentFinalAnswer compares its last line ('line N') → 'skip'.
-const paper = (examClass = 12) => Object.keys(MARKS).map((n) => ({ qNumber: Number(n), marks: MARKS[n], questionText: 'Question ' + n + ' text',
+const paper = (examClass = 12, count = 4) => Object.keys(MARKS).slice(0, count).map((n) => ({ qNumber: Number(n), marks: MARKS[n], questionText: 'Question ' + n + ' text',
   textAnswer: 'typed answer ' + n, finalAnswer: 'x = 7', ...(examClass ? { examClass } : {}) }));
 // A clean run 1: no trigger (Q3 2/4 with a wrong last step = exactly half; Q4 5/5 right) — nothing is graded again.
 const RUN1 = { 1: 2, 2: 3, 3: 2, 4: 5 };
@@ -85,8 +86,8 @@ const RUN1_KEY = { 1: 2, 2: 3, 3: { m: 3, sfa: 'x = 9' }, 4: { m: 2, sfa: 'x = 7
 const RUN1_FAC_ONLY = { 1: 2, 2: 3, 3: { m: 3, fac: false }, 4: { m: 2, fac: true } };
 const FLAG_P2 = [{ page: 2, small: true, blurry: false }];
 
-async function grade(h, { examClass = 12, job = JOB, onPartSettled = null, timingSink = null, pageQuality = null } = {}) {
-  return h.core.gradeSet({ questions: paper(examClass), subject: 'Maths', acceptsV2: true, single: false, label: '[t]',
+async function grade(h, { examClass = 12, job = JOB, onPartSettled = null, timingSink = null, pageQuality = null, n = 4 } = {}) {
+  return h.core.gradeSet({ questions: paper(examClass, n), subject: 'Maths', acceptsV2: true, single: false, label: '[t]',
     ...(job ? { jobTiming: job } : {}), ...(onPartSettled ? { onPartSettled } : {}), ...(timingSink ? { timingSink } : {}),
     ...(pageQuality ? { pageQuality } : {}) });
 }
@@ -149,7 +150,7 @@ test('NO TRIGGER: a clean Class 12 job paper (no flagged page, key and marks agr
   assert.equal(h.calls.filter((c) => c.run !== 1).length, 0);
   assert.deepEqual(out.results.map((r) => r.marksAwarded), [2, 3, 2, 5]);
   assert.ok(out.results.every((r) => r._consensus === undefined && tagOf(r) === 'run1'));
-  assert.deepEqual(sink.consensus, { eligible: 2, compared: 0, calls: 0, agreed: 0, third: 0, changed: 0, fallback: 0, page: 0, key: 0, legibility: 0 });
+  assert.deepEqual(sink.consensus, { eligible: 2, compared: 0, calls: 0, agreed: 0, third: 0, changed: 0, fallback: 0, page: 0, key: 0, legibility: 0, capped: 0 });
   // A flagged page with no locate map counts only for 5-markers; a 3-mark question is never eligible.
   const h2 = harness({ 1: RUN1, 2: { 3: 0, 4: 4 } });
   const out2 = await grade(h2, { pageQuality: FLAG_P2 });
@@ -189,10 +190,9 @@ test('KEY TRIGGER (b) → run 2 after run 1; AGREE keeps run 1 untouched; seed +
   const out = await grade(h, { timingSink: sink });
   assert.equal(out.ok, true);
   const cons = h.calls.filter((c) => c.run !== 1);
-  assert.equal(cons.length, 1, 'Q3 + Q4 (9 marks) → one consensus call');
-  assert.deepEqual(cons[0].nums.sort(), [3, 4]);
-  assert.equal(cons[0].cfg.workloadClass, 'grade-consensus');
-  assert.equal(cons[0].cfg.seed, C12.C12_GRADING_SEED + 1);
+  assert.equal(cons.length, 2, 'Q3 (4 marks) and Q4 (5 marks): one consensus call EACH (≤ 5 marks per call), in parallel');
+  assert.deepEqual(cons.map((c) => c.nums).sort(), [[3], [4]]);
+  assert.ok(cons.every((c) => c.cfg.workloadClass === 'grade-consensus' && c.cfg.seed === C12.C12_GRADING_SEED + 1));
   assert.ok(h.calls.filter((c) => c.run === 1).every((c) => c.cfg.seed === C12.C12_GRADING_SEED && c.cfg.workloadClass !== 'grade-consensus'));
   assert.deepEqual(out.results.map((r) => r.marksAwarded), [2, 3, 3, 2]);
   assert.ok(out.results.every((r) => tagOf(r) === 'run1'));
@@ -201,9 +201,9 @@ test('KEY TRIGGER (b) → run 2 after run 1; AGREE keeps run 1 untouched; seed +
   assert.equal(out.results[0]._consensus, undefined, 'a 2-mark question is never compared');
   assert.equal(Object.keys(out.results[2]).includes('_consensus'), false, 'internal: never serialised');
   assert.equal(JSON.stringify(out.results[2]).includes('consensus'), false);
-  assert.deepEqual(sink.consensus, { eligible: 2, compared: 2, calls: 1, agreed: 2, third: 0, changed: 0, fallback: 0, page: 0, key: 2, legibility: 0 });
+  assert.deepEqual(sink.consensus, { eligible: 2, compared: 2, calls: 2, agreed: 2, third: 0, changed: 0, fallback: 0, page: 0, key: 2, legibility: 0, capped: 0 });
   assert.match(gradeTiming.formatGradeTimingLine({ route: '/api/grade-worksheet', mode: 'job', sink, totalMs: 1 }),
-    /"consensus":\{"eligible":2,"compared":2,"calls":1,"agreed":2,"third":0,"changed":0,"fallback":0,"page":0,"key":2,"legibility":0\}/);
+    /"consensus":\{"eligible":2,"compared":2,"calls":2,"agreed":2,"third":0,"changed":0,"fallback":0,"page":0,"key":2,"legibility":0,"capped":0\}/);
 });
 
 test('KEY = verify.cjs ONLY: the model\'s finalAnswerCorrect alone (key check skip) never triggers a regrade', async () => {
@@ -225,7 +225,7 @@ test('LATE GATE 45 s: a key-triggered run 2 starts only with ≥ 45 s of the cal
   assert.equal(out.results[2]._consensus.reason, 'second-unusable');
   const roomy = harness({ 1: RUN1_KEY, 2: { 3: 3, 4: 2 } });
   await grade(roomy, { job: { wallMs: 60000, perCallMs: 40000, chunkQuestions: 8 } });
-  assert.equal(roomy.calls.filter((c) => c.run === 2).length, 1, '60 s wall: the late regrade runs');
+  assert.equal(roomy.calls.filter((c) => c.run === 2).length, 2, '60 s wall: the late regrades run (one per question)');
 });
 
 test('LEGIBILITY TRIGGER (c): run 1 graded Q3 but says a line was hard to read → re-graded; Q4 (clean) is not', async () => {
@@ -243,8 +243,8 @@ test('DISAGREE → MEDIAN: a third run decides; the median run\'s FULL step outp
   const h = harness({ 1: RUN1_KEY, 2: { 3: 1, 4: 5 }, 3: { 3: 2, 4: 2.5 } });
   const out = await grade(h);
   const cons = h.calls.filter((c) => c.run !== 1);
-  assert.deepEqual(cons.map((c) => c.run), [2, 3]);
-  assert.equal(cons[1].cfg.seed, C12.C12_GRADING_SEED + 2);
+  assert.deepEqual(cons.map((c) => c.run), [2, 2, 3, 3]);
+  assert.ok(cons.filter((c) => c.run === 3).every((c) => c.cfg.seed === C12.C12_GRADING_SEED + 2 && c.nums.length === 1));
   assert.deepEqual(out.results.map((r) => r.marksAwarded), [2, 3, 2, 2.5]);
   assert.deepEqual(out.results.map(tagOf), ['run1', 'run1', 'run3', 'run3']);
   for (const r of out.results) {
@@ -262,7 +262,7 @@ test('LEDGER: every consensus call is metered in its own group settled at 0 (the
   await grade(h);
   const run1 = h.calls.filter((c) => c.run === 1);
   const cons = h.calls.filter((c) => c.run !== 1);
-  assert.ok(cons.length === 2 && cons.every((c) => c.group && settledShare.get(c.group) === 0), 'consensus groups settled at 0');
+  assert.ok(cons.length === 4 && cons.every((c) => c.group && settledShare.get(c.group) === 0), 'consensus groups settled at 0');
   assert.ok(run1.length > 0 && run1.every((c) => c.group && settledShare.get(c.group) === 1), 'run 1 groups settled at the graded share (1)');
 });
 
@@ -291,9 +291,9 @@ test('DEADLINE NEAR: with less than RUN3_MIN_MS of the job wall left, no late ru
   assert.deepEqual(out.results.map((r) => r.marksAwarded), [2, 3, 3, 2]);
   assert.equal(out.results[3]._consensus.reason, 'second-unusable');
   assert.ok(out.results.every((r) => r._reason === 'graded' && !r.notGraded), 'the fallback leaves no question "not marked in time"');
-  // A page trigger's run 2 started early, but run 3 needs 45 s: none.
+  // A page trigger's run 2 starts early (≥ 30 s left of a 40 s wall), but run 3 needs 45 s: none.
   const h2 = harness({ 1: RUN1, 2: { 4: 2 }, 3: { 4: 2.5 } });
-  const out2 = await grade(h2, { job: { wallMs: 20000, perCallMs: 15000, chunkQuestions: 8 }, pageQuality: FLAG_P2 });
+  const out2 = await grade(h2, { job: { wallMs: 40000, perCallMs: 15000, chunkQuestions: 8 }, pageQuality: FLAG_P2 });
   assert.equal(h2.calls.filter((c) => c.run === 3).length, 0);
   assert.equal(out2.results[3]._consensus.reason, 'third-unusable');
   assert.equal(out2.results[3].marksAwarded, 5);
@@ -356,4 +356,84 @@ test('KILL SWITCH: C12_CONSENSUS_DISABLED=1 → a triggered Class 12 job paper i
   assert.ok(on.calls.some((c) => c.run === 2));
   const strip = (c) => { const { deadlineAt, timeoutMs, ...rest } = c.cfg; return rest; };
   assert.deepEqual(on.calls.filter((c) => c.run === 1).map(strip), base.calls.map(strip));
+});
+
+// ── independent-review notes (12 Dec 2026) ───────────────────────────────────────────────────────────────────────────────────────
+
+test('REVIEW i: the page trigger\'s concurrent run 2 starts only with ≥ 30 s of the call budget left (not the 10 s retry floor)', async () => {
+  assert.equal(K.EARLY_MIN_MS, 30000);
+  const tight = harness({ 1: RUN1, 2: { 4: 2 } });
+  const out = await grade(tight, { job: { wallMs: 29000, perCallMs: 20000, chunkQuestions: 8 }, pageQuality: FLAG_P2 });
+  assert.equal(tight.calls.filter((c) => c.run !== 1).length, 0, '29 s wall: no early regrade');
+  assert.equal(out.results[3]._consensus.reason, 'second-unusable');
+  assert.ok(out.results.every((r) => r._reason === 'graded'));
+  const ok = harness({ 1: RUN1, 2: { 4: 4.5 } });
+  await grade(ok, { job: { wallMs: 31000, perCallMs: 20000, chunkQuestions: 8 }, pageQuality: FLAG_P2 });
+  assert.equal(ok.calls.filter((c) => c.run === 2).length, 1, '31 s wall: the early regrade runs');
+});
+
+test('REVIEW ii: a run 2 that REJECTS while run 1 fails outright is handled — no unhandled rejection; run 1\'s own error path is unchanged', async () => {
+  const unhandled = [];
+  const onUnhandled = (e) => unhandled.push(e);
+  process.on('unhandledRejection', onUnhandled);
+  const orig = C12.planChunksByMarks;
+  // The consensus planner (≤ 5 marks per call) throws → runConsensusPass rejects; run 1's model call fails.
+  C12.planChunksByMarks = (qs, opt) => { if (opt && opt.maxMarks === K.CONSENSUS_MAX_MARKS_PER_CALL) throw new Error('planner boom'); return orig(qs, opt); };
+  try {
+    const core = createGradingCore({
+      callGemini: async () => { await new Promise((r) => setTimeout(r, 20)); const e = new Error('provider down'); e.status = 500; throw e; },
+      GEMINI_MODEL: 'stub', extractJsonObjectFromText: (t) => JSON.parse(t), buildGeminiImagePart: () => ({}), makeFenceNonce: () => 'n',
+      gradingTimingOverride: FAST, telemetry: { increment() {} },
+    });
+    await assert.rejects(core.gradeSet({ questions: paper(12), subject: 'Maths', acceptsV2: true, single: false, label: '[t]', jobTiming: JOB, pageQuality: FLAG_P2 }));
+    // The same rejecting run 2 beside a run 1 that succeeds: run 1 stands.
+    const h = harness({ 1: RUN1 });
+    const out = await grade(h, { pageQuality: FLAG_P2 });
+    assert.equal(out.ok, true);
+    assert.deepEqual(out.results.map((r) => r.marksAwarded), [2, 3, 2, 5]);
+    assert.equal(out.results[3]._consensus.reason, 'second-unusable');
+    await new Promise((r) => setTimeout(r, 30));
+    assert.deepEqual(unhandled, [], 'no unhandled rejection');
+  } finally {
+    C12.planChunksByMarks = orig;
+    process.off('unhandledRejection', onUnhandled);
+  }
+});
+
+test('REVIEW iii: per-paper cap — at most 4 run-2 and 2 run-3 consensus calls, whatever the (client-controlled) triggers say', async () => {
+  assert.equal(K.MAX_RUN2_CALLS, 4);
+  assert.equal(K.MAX_RUN3_CALLS, 2);
+  // Six 5-markers (Q4–Q8 + the 4-mark Q3 is not page-triggered: page unknown), all flagged → 5 wanted, 4 made; every one disagrees
+  // → 4 wanted at run 3, 2 made.
+  const run2 = { 4: 1, 5: 1, 6: 1, 7: 1, 8: 1 };
+  const run3 = { 4: 3, 5: 3, 6: 3, 7: 3, 8: 3 };
+  const h = harness({ 1: { ...RUN1, 5: 5, 6: 5, 7: 5, 8: 5 }, 2: run2, 3: run3 });
+  const sink = gradeTiming.createTimingSink();
+  const out = await grade(h, { n: 8, pageQuality: [{ page: 1, small: true }, { page: 2, blurry: true }], timingSink: sink });
+  assert.equal(out.ok, true);
+  assert.equal(h.calls.filter((c) => c.run === 2).length, 4);
+  assert.equal(h.calls.filter((c) => c.run === 3).length, 2);
+  assert.equal(sink.consensus.capped, 1 + 2, 'one run-2 call and two run-3 calls not made');
+  const reasons = out.results.slice(3).map((r) => r._consensus.reason).sort();
+  assert.deepEqual(reasons, ['median', 'median', 'second-unusable', 'third-unusable', 'third-unusable']);
+  assert.ok(out.results.every((r) => r._reason === 'graded'), 'a capped question keeps run 1 (never ungraded)');
+});
+
+test('REVIEW iv: a consensus call carries at most 5 marks (one 4/5-marker) — the eligible questions are re-graded in parallel calls', async () => {
+  assert.equal(K.CONSENSUS_MAX_MARKS_PER_CALL, 5);
+  const h = harness({ 1: RUN1_KEY, 2: { 3: 3, 4: 2 } });
+  await grade(h);
+  const cons = h.calls.filter((c) => c.run === 2);
+  assert.deepEqual(cons.map((c) => c.nums).sort(), [[3], [4]]);
+  for (const c of cons) assert.ok(c.nums.reduce((t, n) => t + MARKS[n], 0) <= 5);
+});
+
+test('REVIEW v: when run 2 or 3 is used for any question, run 1\'s paper summary is dropped (it described run 1\'s marks); otherwise kept', async () => {
+  const changed = await grade(harness({ 1: RUN1_KEY, 2: { 3: 1, 4: 5 }, 3: { 3: 2, 4: 2.5 } }));
+  assert.deepEqual(changed.results.map(tagOf), ['run1', 'run1', 'run3', 'run3']);
+  assert.equal(changed.summary, '');
+  const agreed = await grade(harness({ 1: RUN1_KEY, 2: { 3: 3, 4: 2 } }));
+  assert.equal(agreed.summary, 'run1', 'all agree → run 1 used everywhere → its summary stands');
+  const tieKeepsRun1 = await grade(harness({ 1: RUN1_KEY, 2: { 3: 1, 4: 5 }, 3: { 3: 3, 4: 2 } }));
+  assert.equal(tieKeepsRun1.summary, 'run1', 'median = run 1 everywhere → kept');
 });
