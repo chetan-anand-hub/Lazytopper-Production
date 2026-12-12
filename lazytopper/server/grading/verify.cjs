@@ -814,24 +814,58 @@ function compareFinalAnswerRaw(studentText, keyText, opts) {
    with a plain number (integer, decimal or a/b) on both sides: when the student assigns EVERY variable the key assigns, all equal ->
    'match', any different -> 'mismatch'; anything else (a variable missing, an expression, a matrix) stays 'skip'. The student's LAST
    assignment of a letter is the one read. Class 12 only, and only where the older comparison gave no verdict. */
-const C12_ASSIGN = /(?<![A-Za-z0-9_^'′.])([a-zA-Z])\s*=\s*(-?\s*\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)(?!\d|\.\d|[\/A-Za-z^(√])/g;
+// (c12TestSeries regressions 27/28/31/32 fixed): a ratio side ("x : y = 6 : 4") is not an assignment — no ':' before the letter or after the number.
+const C12_ASSIGN = /(?<![A-Za-z0-9_^'′.]|:\s*)([a-zA-Z])\s*=\s*(-?\s*\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)(?!\d|\.\d|[\/A-Za-z^(√]|\s*:)/g;
 function c12Assignments(text) {
   const out = new Map();
   const t = String(text == null ? '' : text);
   for (const m of t.matchAll(C12_ASSIGN)) {
-    const parts = m[2].replace(/\s+/g, '').split('/');
+    const raw = m[2].replace(/\s+/g, '');
+    const parts = raw.split('/');
     const v = parts.length === 2 ? Number(parts[0]) / Number(parts[1]) : Number(parts[0]);
-    if (Number.isFinite(v)) out.set(m[1], v);
+    const dec = parts.length === 2 ? 0 : (raw.split('.')[1] || '').length;
+    if (Number.isFinite(v)) out.set(m[1], { v, dec });
   }
   return out;
+}
+/* The named values respect the older comparison's invariants (c12TestSeries tests 27, 28, 31, 32):
+   - a ROUNDED route is never a mismatch: values within c12Tol of the key (1%, or a unit / half a unit in the key's last printed place) are
+     not a different answer ("x = 100.5" vs "x = 100", "x = 11.01" vs "x = 11") — exact everywhere = 'match', else 'skip';
+   - a whole answer that is a PROPORTIONAL / same-number form of the key (same skeleton, c12Related) stays 'skip', as c12SkipIfSymbolic decided. */
+/** Every number of the answer is the key's times ONE factor other than 1 (all equations and values scaled together) — read digit runs plainly,
+ *  so a list separator is never taken for a thousands comma ("80, 10x"). Such a form stays 'skip' (the scaling invariant). */
+function c12WholeScaled(s, k) {
+  const nums = (t) => (String(t).replace(/[−–]/g, '-').match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+  const x = nums(s);
+  const y = nums(k);
+  if (x.length !== y.length || x.length < 2) return false;
+  let r = null;
+  for (let i = 0; i < x.length; i += 1) {
+    if (x[i] === 0 && y[i] === 0) continue;
+    if (!x[i] || !y[i]) return false;
+    const q = x[i] / y[i];
+    if (r === null) r = q;
+    else if (Math.abs(q - r) > 0.01 * Math.abs(r)) return false;
+  }
+  return r !== null && Math.abs(r - 1) > 0.01;
 }
 function c12NamedValues(s, k) {
   const kv = c12Assignments(k);
   if (kv.size < 1) return 'skip';
   const sv = c12Assignments(s);
   for (const name of kv.keys()) if (!sv.has(name)) return 'skip';
-  for (const [name, v] of kv) if (!c12Near(v, sv.get(name))) return 'mismatch';
-  return 'match';
+  const a = c12Skeleton(s);
+  const b = c12Skeleton(k);
+  if (a.skeleton === b.skeleton && c12Related(a, b)) return 'skip';
+  if (kv.size < (String(k).match(/\d+(?:\.\d+)?/g) || []).length && c12WholeScaled(s, k)) return 'skip'; // a scaled equation form, not bare values
+  let exact = true;
+  for (const [name, key] of kv) {
+    const got = sv.get(name).v;
+    if (c12Near(key.v, got)) continue;
+    exact = false;
+    if (Math.abs(key.v - got) > c12Tol(key.v, got, key.dec)) return 'mismatch';
+  }
+  return exact ? 'match' : 'skip';
 }
 function compareFinalAnswer(studentText, keyText, opts) {
   if (!isC12(opts)) return compareFinalAnswerBase(studentText, keyText);
