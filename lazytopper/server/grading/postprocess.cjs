@@ -29,6 +29,31 @@ const {
 const R = require('./rules.cjs');
 const { falseEqualities, compareFinalAnswer, fudgedFactorisation, equivalentFinalValue } = require('./verify.cjs');
 const { readEquations, atomsOf } = require('./chemEquation.cjs');
+// GRADER-SETUP-B-1 (owner rulings 12 Dec 2026): the status/comment contradiction check, ported from Class 12 to every class.
+const { statusContradiction } = require('./statusContradiction.cjs');
+// Kill switch, read PER GRADE (like GRADER_TYPE_1_DISABLED): GRADER_SETUP_B_DISABLED=1 restores the previous behaviour exactly.
+const setupBDisabled = () => process.env.GRADER_SETUP_B_DISABLED === '1';
+// SETUP-B (B3): a verification / check OF THE ANSWER, by the model's own step description (the field the blank-reason rules
+// read) — "verify", "verification", "checking", "check(s) the answer / solution / result" — never "check the discriminant".
+const VERIFY_STEP = /\b(?:verif(?:y|ies|ied|ying|ication)|checking|checks?\s+(?:of\s+)?(?:the\s+|your\s+|my\s+)?(?:final\s+)?(?:answer|solution|result)s?)\b/i;
+// SETUP-B (B1, review of #2089): the follow-through is closed only by a MATHS, VALUE-PRODUCING set-up — a step whose work forms
+// an equation / substitution ("=") — never by a wrong REASON in a proof or a Science explanation.
+const REASON_STEP_DESC = /\b(?:reason\w*|justif\w*|explain\w*|explanation|conclu\w*|proofs?|prov(?:e|es|ed|ing)|statement|stat(?:e|es|ing)\s+(?:the\s+)?(?:theorem|property|principle|law))\b/i;
+const isMathsSubject = (subject) => /\bmath/i.test(String(subject || ''));
+// re-review: a reason written beside an equality ("∠A = ∠B (alternate angles)") is a justification, not a set-up
+const REASON_IN_WORK = /\((?:[^)]*\b(?:angles?|alternate|corresponding|vertically|interior|exterior|given|theorem|property|axiom|postulate|identity|BPT|SSS|SAS|ASA|AAS|RHS|AAA|AA|CPCT|congruen\w*|similar\w*|common|radius|radii|tangents?)\b[^)]*)\)|\b(?:because|since|as|by)\s+(?:the\s+)?(?:\w+\s+){0,3}(?:theorem|property|axiom|rule|identity|angles?)\b/i;
+const isValueSetUp = (s) => /=/.test(String(s.studentWork || '')) && !REASON_STEP_DESC.test(String(s.description || ''))
+  && !REASON_STEP_DESC.test(String(s.teacherAnnotation || '')) && !REASON_IN_WORK.test(String(s.studentWork || ''));
+// the set-up's own symbols and numbers ("x + (x + 2) = 30" → x, 2, 30); a LATER step of the part must use one of them
+const valueTokens = (work) => new Set((String(work || '').match(/\b[a-zA-Z]\b|\d+(?:\.\d+)?/g) || []).map((t) => t.toLowerCase()));
+const usesTokens = (work, tokens) => (String(work || '').match(/\b[a-zA-Z]\b|\d+(?:\.\d+)?/g) || []).some((t) => tokens.has(t.toLowerCase()));
+// SETUP-B (B4, re-review of #2089): the "✓ but the comment says wrong" downgrade stays OFF on Class 10 until a live eval —
+// GRADER_SETUP_B_TICK=1 turns it on; a Class 12 question (examClass 12, stamped server-side) always has it.
+const setupBTickEnabled = (q) => Boolean(q && q.examClass === 12) || process.env.GRADER_SETUP_B_TICK === '1';
+// SETUP-B (B5, review of #2089): the KEY-MISMATCH trigger stays OFF until every surface's per-question key is proven to be that
+// question's own key (Quick Practice passes the bank row's own finalAnswer — quickPracticeSessionService.ts buildBatchQuestionInput
+// — but bank keys are known to disagree with their own steps, FU-BANK-VSA004-KEY-STEPS-MISMATCH). Opt in: GRADER_SETUP_B_KEY_MISMATCH=1.
+const setupBKeyMismatchEnabled = () => process.env.GRADER_SETUP_B_KEY_MISMATCH === '1';
 
 const TYPES = R.MISTAKE_TYPES;
 const VALID_TYPES = new Set(TYPES);
@@ -1707,6 +1732,55 @@ function snapOneMarkQuestion(steps, right) {
   return 'zero';
 }
 
+/** GRADER-SETUP-B-1 (B5, owner ruling 12 Dec 2026: "wrong final answer, every step ticked"). The final answer is WRONG — the
+ *  stored key does not match it (keyCheck 'mismatch' — only with GRADER_SETUP_B_KEY_MISMATCH=1, default OFF), or the model STATED
+ *  finalAnswerCorrect false; on a question with ONE part only, and never after an arithmetic flag —
+ *  and EVERY other step of that part earned its marks: no step records what went wrong (a copied / performed slip, typed or
+ *  flagged by the arithmetic check; a carried value `_ecf`; a wrong set-up "conceptual" — interpretation, stated in the PR: the
+ *  cause IS recorded and whether the answer depends on it is the model's call under option B; or a missing / wrong step the model
+ *  left untyped; a FORMAT loss ("presentation") only against the model's verdict, never against a key mismatch). Then the step that states the final answer earns 0 for it:
+ *  marksAwarded 0, status "incorrect", ×, untyped (no cause is recorded — never guessed). Only a step the model left UNTYPED
+ *  (ticked, or part-marked with no recorded reason); a key that MATCHES outranks a stated "wrong". Skipped: a departure or a fudged factorisation (their own rules zero the work), a step already zeroed, a step
+ *  that earned nothing. The step that states the answer is the last worked step whose work contains the quoted final
+ *  answer, else the last worked step. Returns the step it zeroed, or null. */
+function setupBWrongFinalAnswer(steps, { raw, zeroedBy, keyCheck, finalAnswerCorrect, departures, fudged, arithmeticFlags = 0 }) {
+  // the same skips as restoreEquivalentFinalAnswer: after a departure, a fudged line or an arithmetic flag the equal-form give-back
+  // never ran, so a key "mismatch" there may be an equal form — today's −½ cap stands.
+  if (departures.length || fudged || arithmeticFlags > 0) return null;
+  const worked = steps.filter((s) => s && !['withdrawn', 'unattempted', 'missing'].includes(s.status) && String(s.studentWork || '').trim());
+  if (!worked.length) return null;
+  // the model's STATED verdict only (a verdict derived from the last step's status is not a statement that the answer is wrong)
+  const statedWrong = Boolean(raw) && (raw.finalAnswerCorrect === false || raw.finalAnswerCorrect === 'false') && finalAnswerCorrect === false;
+  const parts = new Set(steps.filter((s) => s && s.status !== 'withdrawn').map((s) => partKey(s.part)));
+  // a key that MATCHES the answer outranks the model's verdict (its "wrong" is then about something else — a rejected root, a term)
+  // ONE part only, on either trigger; the key-mismatch trigger only when opted in (setupBKeyMismatchEnabled, above).
+  const keyTrigger = keyCheck === 'mismatch' && setupBKeyMismatchEnabled();
+  const wrong = parts.size <= 1 && (keyTrigger || (statedWrong && keyCheck !== 'match'));
+  if (!wrong) return null;
+  const norm = (t) => String(t || '').replace(/\s+/g, '').toLowerCase();
+  const quoted = norm(raw && raw.studentFinalAnswer);
+  const answerStep = (quoted && [...worked].reverse().find((s) => norm(s.studentWork).includes(quoted))) || worked[worked.length - 1];
+  const at = steps.indexOf(answerStep);
+  // only a step the model left UNTYPED: a step it already charged with a recorded reason (a term, a unit, a slip) keeps that charge
+  if (at < 0 || zeroedBy.has(at) || !(answerStep.marksAwarded > 0) || answerStep.mistakeType) return null;
+  const k = partKey(answerStep.part);
+  // "every step ticked": ANY other step of that part that lost marks (a slip, a wrong set-up, a missing or wrong step — typed or
+  // not), or that carries a value forward, is the model's own record of what went wrong. Against a KEY mismatch (a wrong VALUE) a
+  // format loss ("presentation") explains nothing; against the model's verdict alone it may be the very thing it judged wrong
+  // (golden GS-M10-a: the conclusion line missing; GS-S06-b: "clotting cells" for platelets).
+  const explained = steps.some((t, j) => j !== at && partKey(t.part) === k && !zeroedBy.has(j) && t.status !== 'withdrawn'
+    && (t._ecf || ((!keyTrigger || t.mistakeType !== 'presentation')
+      && ((Number(t._available) || 0) > (Number(t.marksAwarded) || 0) || Number(t.marksDeducted) > 0 || ['missing', 'incorrect', 'partial', 'unattempted'].includes(t.status)))));
+  if (explained) return null;
+  answerStep.marksAwarded = 0;
+  answerStep.status = 'incorrect';
+  answerStep.teacherAnnotation = '× ' + R.SETUP_B_WRONG_FINAL_ANSWER_ANNOTATION;
+  answerStep._flagged = true;
+  answerStep._ecf = false;
+  answerStep._setupBFinalAnswer = true;
+  return answerStep;
+}
+
 function normaliseQuestionResult(q, raw, ctx = {}) {
   const v2 = ctx.acceptsV2 === true;
   const totalMarks = Number(q.marks) > 0 ? Number(q.marks) : 1;
@@ -2000,6 +2074,43 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
       s._flagged = true;
     });
     if (arithmeticFlags > 0) noFullMarks = true;
+    // GRADER-SETUP-B-1 (B4; owner ruling 12 Dec 2026, CBSE marking instruction 6: no tick where no marks) — ported from
+    // C12-GRADER-RULES-1's Class 12 block to EVERY class. A step cannot be both ✓ and wrong. For a step marked "correct"
+    // (statusContradiction.cjs):
+    //   - its OWN comment gives the verdict "wrong" (incorrect / error / mistake / slip …) and does not explain a carried-forward
+    //     value ⇒ the comment is believed: the value point is not earned (VALUE POINTS ARE EARNED OR NOT) — 0, "incorrect", ×.
+    //   - wrongness only implied ("should be …", "instead of …") AND a correctedWorking ⇒ −½, as the arithmetic flag above.
+    //   - a correction beside an otherwise correct step is dropped (COMMENTS_TRUTH: correctedWorking is for incorrect/partial steps).
+    //   - a genuine ECF tick ("correct working from your earlier value") keeps its marks.
+    // A downgraded step is not restored by the CBSE 11 follow-through below. Kill switch: GRADER_SETUP_B_DISABLED=1.
+    if (!setupBDisabled() && setupBTickEnabled(q)) {
+      steps.forEach((s, i) => {
+        if (zeroedBy.has(i) || s._flagged) return;
+        const c = statusContradiction(s);
+        if (!c) return;
+        const text = String(s.teacherAnnotation || '').replace(/^\s*[✓✔√]\s*/, '');
+        if (c.verdict && !c.ecf) {
+          s.marksAwarded = 0;
+          s.status = 'incorrect';
+          s.teacherAnnotation = '× ' + text;
+          s._flagged = true;
+          s._statusContradiction = 'downgraded';
+          s._ecf = false;
+          noFullMarks = true;
+        } else if (c.weak && c.corrected && !c.ecf) {
+          s.marksAwarded = half(s.marksAwarded - 0.5);
+          s.status = s.marksAwarded > 0 ? 'partial' : 'incorrect';
+          s.teacherAnnotation = (s.marksAwarded > 0 ? '½ ' : '× ') + text;
+          s._flagged = true;
+          s._statusContradiction = 'downgraded';
+          s._ecf = false;
+          noFullMarks = true;
+        } else {
+          if (c.corrected) s.correctedWorking = null;
+          if (c.saysWrong) s._statusContradiction = c.ecf ? 'ecf-tick' : 'comment-says-wrong';
+        }
+      });
+    }
     // PR-2b: the model ticked the LATER steps of that part believing the flagged value was right
     // ("✓ Correct values of outer and inner radii" over R = 4.5 from 1232/308 = 8, GS-MM-05.Q4).
     // They stay credited (ECF), but a tick that calls a carried wrong value "correct" is not left
@@ -2022,6 +2133,12 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
     // departure (zeroed there by ruling 3), never for unattempted / missing / withdrawn steps.
     const depIdx = new Set(departures.map((d) => d.index));
     const slipInPart = new Set();
+    // GRADER-SETUP-B-1 (B1, owner ruling 12 Dec 2026 — option B; C12-GRADER-RULES-1's Class 12 rule, now every class, and
+    // stricter): a WRONG SET-UP ("conceptual") closes follow-through for the REST OF ITS PART — the later working rests on the
+    // wrong set-up, not on a carried value — and a later copied / performed slip in that part does not re-open it.
+    const setupB = !setupBDisabled();
+    const setupInPart = new Set();
+    const mathsQuestion = isMathsSubject(ctx.subjectHint || raw.subject || q.subject);
     steps.forEach((s, i) => {
       if (zeroedBy.has(i) || ['withdrawn', 'unattempted', 'missing'].includes(s.status)) return;
       const k = partKey(s.part);
@@ -2029,8 +2146,21 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
         // Only a slip that CARRIES A VALUE opens ECF: copied wrongly ("silly") or performed wrongly
         // ("calculation"). A wrong formula / method ("conceptual") applied again below is the same
         // misconception, not a carried value (golden GS-SUP-01); presentation carries nothing.
-        if (VALUE_SLIPS.has(s.mistakeType) && !depIdx.has(i) && (s.marksAwarded < s._available || s.marksDeducted > 0)) slipInPart.add(k);
+        if (VALUE_SLIPS.has(s.mistakeType) && !depIdx.has(i) && (s.marksAwarded < s._available || s.marksDeducted > 0)) {
+          if (!setupInPart.has(k)) slipInPart.add(k);
+        } else if (setupB && s.mistakeType === 'conceptual' && mathsQuestion && isValueSetUp(s)) {
+          // ... and only when a LATER step of the part uses the value it produced (the set-up comes BEFORE what depends on it)
+          const tokens = valueTokens(s.studentWork);
+          const usedLater = steps.some((t, j) => j > i && partKey(t.part) === k && !['withdrawn', 'unattempted'].includes(t.status) && usesTokens(t.studentWork, tokens));
+          if (usedLater) { slipInPart.delete(k); setupInPart.add(k); }
+        }
         return;
+      }
+      if (setupB) {
+        // B4: a step whose own comment says it is wrong (downgraded above) is not restored by follow-through.
+        if (s._statusContradiction === 'downgraded') return;
+        // B3: a verification / check step applied to a carried wrong value verifies nothing — it is not restored either.
+        if (VERIFY_STEP.test(String(s.description || ''))) return;
       }
       // a step with NO working shown (blank studentWork) carries nothing forward: it stays charged
       if (slipInPart.has(k) && s.studentWork && (s.marksDeducted > 0 || s.marksAwarded < s._available)) s._ecf = true;
@@ -2100,6 +2230,9 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
       if (keyCheck === 'mismatch') { noFullMarks = true; finalAnswerCorrect = false; }
     }
     if (finalAnswerCorrect === false) noFullMarks = true;
+    // GRADER-SETUP-B-1 (B5, owner ruling 12 Dec 2026): a WRONG final answer that no recorded copied / performed slip explains
+    // earns 0 on the step that states it (its answer marks), not only the −½ cap below.
+    if (!setupBDisabled()) setupBWrongFinalAnswer(steps, { raw, zeroedBy, keyCheck, finalAnswerCorrect, departures, fudged, arithmeticFlags });
     const cap = noFullMarks ? Math.max(0, totalMarks - 0.5) : totalMarks;
     // CBSE 11 · ECF steps earn what they could earn, within the room the question's cap leaves
     // (so an over-allocated model ledger is never inflated by the restoration).

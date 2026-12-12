@@ -336,7 +336,8 @@ test('GRADER-TYPE-1 B2 — GRADER_TYPE_1_DISABLED=1 restores the TRUNK PROMPT BY
   // GRADE-SECOND-LOOK-1: the trunk prompt now carries the unplacedAnswers ask (30cafe67…); with GRADING_SECOND_LOOK_DISABLED=1
   // as well it is the pre-second-look trunk c9c7d082…, which the acceptance test pins too.
   const TRUNK = '30cafe67f5b295207dab42af6f5b87669cf74f7553409e4408e5466944b346be';
-  const env = { ...process.env, GRADER_TYPE_1_DISABLED: '1' };
+  // GRADER-SETUP-B-1: the trunk this pins predates the SETUP-B rulebook text, so its switch is set too.
+  const env = { ...process.env, GRADER_TYPE_1_DISABLED: '1', GRADER_SETUP_B_DISABLED: '1' };
   delete env.NODE_TEST_CONTEXT; // a nested `node --test` inside a test run must report on its own stdout
   // routes/checkSolution.test.cjs §7.1 is the pinned-prompt acceptance test; under the switch it pins the TRUNK sha.
   const out = spawnSync(process.execPath, ['--test', '--test-name-pattern=§7.1 ★★ ACCEPTANCE', path.join(__dirname, '..', 'routes', 'checkSolution.test.cjs')], { encoding: 'utf8', env });
