@@ -1505,6 +1505,22 @@ function c12TechniqueError(s) {
   if (C12_ARITH_SLIP.test(ann) || C12_TECHNIQUE_RIGHT.test(ann)) return false;
   return C12_TECHNIQUE_ANY.test(ann) || C12_LPP_WRONG_REGION.test(ann) || (C12_TECHNIQUE_CALC.test(ann) && C12_CALCULUS.test(ann + ' ' + String(s.correctedWorking || '')));
 }
+/* Re-review of #2101 (see the status-contradiction block): the second signal that must back a verdict word before a ✓ step loses its marks. */
+const C12_OPENS_VERDICT = /^\s*[✓✔√]?\s*(?:×|incorrect(?:ly)?\b|wrong(?:ly)?\b|not correct\b|erroneous\b)/i;
+function c12VerdictBacked(s, i, { q, raw, steps }) {
+  if (s.mistakeType) return true;
+  if (typeof s.correctedWorking === 'string' && s.correctedWorking.trim()) return true;
+  const ann = String(s.teacherAnnotation || '');
+  const firstClause = ann.split(/[;.]/)[0];
+  if (C12_OPENS_VERDICT.test(ann) && !/\bcorrect(?:ly)?\b/i.test(firstClause)) return true; // not "Wrong options eliminated correctly"
+  let last = -1;
+  steps.forEach((t, j) => { if (!C12_ENDED.includes(t.status) && String(t.studentWork || '').trim()) last = j; });
+  if (i === last) {
+    if (raw && (raw.finalAnswerCorrect === false || raw.finalAnswerCorrect === 'false')) return true;
+    if (q && q.finalAnswer && compareFinalAnswer(String((raw && raw.studentFinalAnswer) || '') || s.studentWork || '', q.finalAnswer, { examClass: 12 }) === 'mismatch') return true;
+  }
+  return false;
+}
 /* Owner ruling 12 Dec 2026: a LATER PART that uses a wrong result of an earlier part loses those marks (no ECF across parts) unless the
    earlier error is a copied / performed slip. Across parts only the model's explicit carried-forward signals are read (ECF, "carried",
    "from the student's general solution", "using the result of part (ii)") — an independent later part is marked on its merits. */
@@ -2179,6 +2195,14 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
         const c = c12Format.statusContradiction(s);
         if (!c) return;
         const text = String(s.teacherAnnotation || '').replace(/^\s*[✓✔√]\s*/, '');
+        // Re-review of #2101: in probability / statistics / finance "wrong", "incorrect", "invalid" are often the SUBJECT ("the probability that
+        // the result is incorrect", "3 correct and 2 wrong answers", "rejects the incorrect flat-rate method"). An explicit verdict downgrades
+        // a ✓ step only when a SECOND signal backs it: the model typed a mistake, gave a correction, the answer step's key comparison says
+        // mismatch (or the model's finalAnswerCorrect is false), or the comment OPENS with the verdict on the step itself. Else flag only.
+        if (c.explicit && !c.ecf && !c12VerdictBacked(s, i, { q, raw, steps })) {
+          s._statusContradiction = 'comment-says-wrong';
+          return;
+        }
         if (c.explicit && !c.ecf) {
           s.marksAwarded = 0;
           s.status = 'incorrect';

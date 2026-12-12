@@ -34,14 +34,30 @@ test('review 1: a ✓ step is never zeroed for a topical error word — only fla
   }
 });
 
-test('review 1: an EXPLICIT verdict on the step\'s own work still downgrades (live df719ebb, r7 Q4, r9 Q4, long-sheet Q29)', () => {
-  for (const ann of ['✓ Incorrect final values due to solving AX = B instead of A^T X = B', '✓ Calculated from wrong matrix formula', '✓ Correct method, but the answer is wrong',
-    '✓ Sign error in expanding the determinant', '✓ The value obtained is wrong', '✓ Did not write A⁻¹ explicitly, and used incorrect adj A', '✓ Explained, but made an error',
-    '✓ Z evaluated correctly for listed points (ECF), but the resulting maximum is incorrect']) {
+test('review 1 (re-review of #2101): an explicit verdict downgrades a ✓ step only with a SECOND signal; without one it is flagged', () => {
+  // opens with the verdict on the step itself
+  for (const ann of ['✓ Incorrect final values due to solving AX = B instead of A^T X = B', '✓ Wrong value of t: 2.1']) {
     const r = grade(Q(4), tick(ann));
-    assert.equal(r.c12.annotatedSteps[1].marksAwarded, 0, ann);
     assert.equal(r.c12.annotatedSteps[1].statusContradiction, 'downgraded', ann);
+    assert.equal(r.c12.annotatedSteps[1].marksAwarded, 0, ann);
     assert.equal(r.c10.annotatedSteps[1].marksAwarded, 2, 'Class 10 unchanged');
+  }
+  const noSignal = ['✓ Calculated from wrong matrix formula', '✓ Correct method, but the answer is wrong', '✓ Sign error in expanding the determinant', '✓ The value obtained is wrong',
+    '✓ Did not write A⁻¹ explicitly, and used incorrect adj A', '✓ Explained, but made an error', '✓ Z evaluated correctly for listed points (ECF), but the resulting maximum is incorrect',
+    '✓ Wrong options eliminated correctly; correct option (b) chosen', '✓ Correctly found the probability that the result is incorrect given a positive test, 0.32'];
+  for (const ann of noSignal) {
+    const r = grade(Q(4), tick(ann));
+    assert.equal(r.c12.annotatedSteps[1].marksAwarded, 2, ann);
+    assert.equal(r.c12.annotatedSteps[1].statusContradiction, 'comment-says-wrong', ann);
+  }
+  // the same comments WITH a second signal: a mistake type, a correction, or (answer step) the model's finalAnswerCorrect: false
+  for (const ann of noSignal.slice(0, 7)) {
+    const typed = tick(ann); typed[1].mistakeType = 'calculation';
+    assert.equal(grade(Q(4), typed).c12.annotatedSteps[1].marksAwarded, 0, 'typed: ' + ann);
+    const corr = tick(ann); corr[1].correctedWorking = 'x = 0';
+    assert.equal(grade(Q(4), corr).c12.annotatedSteps[1].statusContradiction, 'downgraded', 'corrected: ' + ann);
+    const last = [step(1, 1, 1, 'correct', '✓ Correct set-up'), step(2, 2, 2, 'correct', ann)];
+    assert.equal(grade(Q(3), last, { fac: false }).c12.annotatedSteps[1].marksAwarded, 0, 'answer step, finalAnswerCorrect false: ' + ann);
   }
 });
 
@@ -52,7 +68,10 @@ test('review 2: a × whose comment states a CORRECTION is never restored; an una
     assert.equal(r.c12.marksAwarded, 2, ann);
     assert.equal(r.c12.annotatedSteps[1].marksAwarded, 0, ann);
   }
-  for (const ann of ['× Correct.', '× Correctly shown', '× Valid', '× Clearly explained the sign error and gave the correct answer']) {
+  for (const ann of ['× Correctly copied the given data', '× Correctly stated the formula only']) {
+    assert.equal(grade(Q(4), cross(ann)).c12.marksAwarded, 2, ann + ' (a sub-action, not the step\'s result)');
+  }
+  for (const ann of ['× Correct.', '× Correctly shown', '× Valid', '× Clearly explained the sign error and gave the correct answer', '× Correctly found the trend values.']) {
     const r = grade(Q(4), cross(ann));
     assert.equal(r.c12.annotatedSteps[1].statusContradiction, 'restored', ann);
     assert.equal(r.c12.marksAwarded, 4, ann);
@@ -107,6 +126,13 @@ test('review 6: a verification step after an UNRELATED wrong step keeps its mark
 
 test('review 7: named values read a percent or a unit with the value; swapped coordinates, dy/dx and scaled bare values are caught', () => {
   const C = { examClass: 12 };
+  // re-review of #2101: proportional forms of 3+ values or of a, b, c, d, l, m, n (incl. all signs flipped) are skip; lakh / crore;
+  // years <-> months only when both sides name the unit
+  for (const [a, b] of [['a = 2, b = 4, c = 6', 'a = 1, b = 2, c = 3'], ['l = 2, m = 4, n = 6', 'l = 1, m = 2, n = 3'], ['a = −1, b = −2, c = −3', 'a = 1, b = 2, c = 3'],
+    ['a = 4, b = −2, c = 6, d = 10', 'a = 2, b = −1, c = 3, d = 5'], ['n = 5 years', 'n = 60']])
+    assert.equal(V.compareFinalAnswer(a, b, C), 'skip', JSON.stringify([a, b]));
+  for (const [a, b] of [['x = 1.5 lakh', 'x = 150000'], ['n = 5 years', 'n = 60 months'], ['x = 2 crore', 'x = 20000000']]) assert.equal(V.compareFinalAnswer(a, b, C), 'match', JSON.stringify([a, b]));
+  assert.equal(V.compareFinalAnswer('n = 4 years', 'n = 60 months', C), 'mismatch');
   for (const [a, b] of [['i = 1%, n = 60', 'i = 0.01, n = 60'], ['r = 8% p.a.', 'r = 0.08'], ['x = 2.5 km', 'x = 2500 m'], ['P = 2,000', 'P = 2000'], ['A = 1,10,000', 'A = 110000']])
     assert.notEqual(V.compareFinalAnswer(a, b, C), 'mismatch', JSON.stringify([a, b]));
   assert.equal(V.compareFinalAnswer('x = 2.5 km', 'x = 2500 m', C), 'match');
@@ -116,4 +142,14 @@ test('review 7: named values read a percent or a unit with the value; swapped co
   for (const [a, b] of [['minimum at x = 1, f = 3; maximum at x = −1', 'minimum at x = 1'], ['x = 3 or x = −2; x = −2 rejected as x > 0 ... hence x = 3', 'x = 3'], ['dy/dx = 12 at x = 2', 'dy/dx = 12']])
     assert.notEqual(V.compareFinalAnswer(a, b, C), 'mismatch', JSON.stringify([a, b]));
   assert.equal(V.compareFinalAnswer('x = 24, y = 44, z = −77', 'x = 0, y = −5, z = −3'), V.compareFinalAnswer('x = 24, y = 44, z = −77', 'x = 0, y = −5, z = −3', {}), 'Class 10 path is the base comparison');
+});
+
+test('re-review of #2101 (adv3): statistics / probability / finance comments where "wrong / incorrect / invalid" is the subject keep their marks', () => {
+  for (const ann of ['✓ Correct conclusion in context: the claimed mean value is incorrect at the 5% level', '✓ Correctly rejects the incorrect flat-rate method and uses the reducing balance formula',
+    '✓ Correct sinking fund deposit; the incorrect values in the question\'s table were not used', '✓ Correctly found the probability that the result is incorrect given a positive test, 0.32',
+    '✓ Correct expected score: 3 correct and 2 wrong answers give 3(4) − 2(1) = 10', '✓ Correctly uses the incorrect-answer probability 3/4 in the distribution',
+    '✓ Correctly picked the wrong envelopes case count as 2 for the derangement', '✓ Wrong options eliminated correctly; correct option (b) chosen',
+    '✓ Correctly shows the system is inconsistent since |A| = 0 and (adj A)B ≠ 0; the claimed solution is invalid', '✓ Correct: H₀ is rejected, so the manufacturer\'s claim is wrong']) {
+    assert.equal(grade(Q(4), tick(ann)).c12.marksAwarded, 4, ann);
+  }
 });

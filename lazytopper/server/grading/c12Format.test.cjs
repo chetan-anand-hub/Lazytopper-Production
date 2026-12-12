@@ -147,7 +147,10 @@ test('Class 12: a downgraded step is not restored by follow-through, and a conce
   ] });
   const q = (ec) => ({ qNumber: 4, marks: 5, questionText: 'Find A^{-1} and use it to solve the system.', textAnswer: 'typed', ...(ec ? { examClass: ec } : {}) });
   const o12 = P.normaliseQuestionResult(q(12), raw(), { acceptsV2: true });
-  assert.equal(o12.marksAwarded, 1.5);
+  // re-review of #2101: step 3's "used incorrect adj A" has no second signal (no mistake type, no correction, not the answer step, does not
+  // open with the verdict), so it is flagged and keeps its ½ — 2, not 1.5. Step 5 opens with "Incorrect" and is still downgraded.
+  assert.equal(o12.marksAwarded, 2);
+  assert.equal(o12.annotatedSteps[2].statusContradiction, 'comment-says-wrong');
   assert.equal(o12.annotatedSteps[4].marksAwarded, 0);
   assert.equal(o12.annotatedSteps[4].statusContradiction, 'downgraded');
   const o10 = P.normaliseQuestionResult(q(null), raw(), { acceptsV2: true });
