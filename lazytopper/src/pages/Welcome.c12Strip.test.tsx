@@ -21,8 +21,9 @@ function renderWelcome() {
 }
 
 describe("C12-ANNOUNCE-1 · the landing's Class 12 strip", () => {
-  it("sales on: one full-width link to /class-12/pricing, exactly the owner's words, above the hero h1, no price", () => {
+  it("sales on + strip flag on: one full-width link to /class-12/pricing, exactly the owner's words, above the hero h1, no price", () => {
     vi.stubEnv("VITE_TS_C12_ENABLED", "1");
+    vi.stubEnv("VITE_C12_LANDING_STRIP", "1");
     const { container } = renderWelcome();
     const strip = screen.getByTestId("landing-c12-strip");
     expect(strip.tagName).toBe("A");
@@ -38,6 +39,23 @@ describe("C12-ANNOUNCE-1 · the landing's Class 12 strip", () => {
 
   it("sales off (the default): no strip", () => {
     vi.stubEnv("VITE_TS_C12_ENABLED", "");
+    vi.stubEnv("VITE_C12_LANDING_STRIP", "");
+    renderWelcome();
+    expect(screen.queryByTestId("landing-c12-strip")).toBeNull();
+  });
+
+  // C12-LAUNCH-FLAGS-1 (owner decision 13 Dec 04:0x): Class 12 launches with sales on and the strip OFF.
+  it("sales on, strip flag off (the launch build): no strip, the Class 12 chip stays", () => {
+    vi.stubEnv("VITE_TS_C12_ENABLED", "1");
+    vi.stubEnv("VITE_C12_LANDING_STRIP", "");
+    renderWelcome();
+    expect(screen.queryByTestId("landing-c12-strip")).toBeNull();
+    expect(screen.getByTestId("landing-class12-chip").getAttribute("href")).toBe("/class-12");
+  });
+
+  it("strip flag on, sales off: no strip (the strip never shows while Class 12 cannot be bought)", () => {
+    vi.stubEnv("VITE_TS_C12_ENABLED", "");
+    vi.stubEnv("VITE_C12_LANDING_STRIP", "1");
     renderWelcome();
     expect(screen.queryByTestId("landing-c12-strip")).toBeNull();
   });
@@ -46,6 +64,6 @@ describe("C12-ANNOUNCE-1 · the landing's Class 12 strip", () => {
     const src = readFileSync(resolve(__dirname, "Welcome.tsx"), "utf8");
     const imports = src.split("\n").filter((l) => /^import /.test(l));
     expect(imports.filter((l) => /testSeriesC12|class12/i.test(l))).toEqual([]);
-    expect(src).toContain('import.meta.env.VITE_TS_C12_ENABLED === "1"');
+    expect(src).toContain('import.meta.env.VITE_TS_C12_ENABLED === "1" && import.meta.env.VITE_C12_LANDING_STRIP === "1"');
   });
 });
