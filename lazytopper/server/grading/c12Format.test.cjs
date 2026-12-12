@@ -96,6 +96,6 @@ test('postprocess, Class 10 (no examClass, or 10): byte-identical — no delimit
   assert.ok(plain.annotatedSteps.every((s) => !('statusContradiction' in s)));
 });
 
-test('the Class 12 block asks for \\( \\) in the four text fields', () => {
-  assert.match(R.CLASS12_MATHS_RULES, /MATHS IN YOUR REPLY[^\n]*"studentWork", "correctedWorking", "teacherAnnotation" and "teacherNote", wrap EVERY mathematical expression in \\\( and \\\)/);
+test('the Class 12 block does NOT ask the model to delimit maths (latency: the server does it, c12Format.cjs)', () => {
+  assert.doesNotMatch(R.CLASS12_MATHS_RULES, /MATHS IN YOUR REPLY|wrap EVERY mathematical expression/);
 });

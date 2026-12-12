@@ -2,7 +2,10 @@
 // scripts/grading/c12Eval.mjs — the Class 12 grader eval harness (C12-GRADER-RULES-1). MANUAL ONLY: a live run calls the
 // real model and spends quota, so it is wired into no chain, workflow or hook. The coordinator runs it.
 //
-// It grades through the REAL paper path: routes/checkSolution.cjs handleGradeWorksheet, with the Test Series admission that
+// It grades through the REAL paper path — by default the BACKGROUND-JOB path the Test Series runner uses (`Prefer: respond-async`,
+// GRADING_JOBS on, production's job budget from grading/timing.cjs; the job record lives in an in-memory Firestore, as in the golden
+// job replay); `--path sync` uses the synchronous handler instead. Per model call it prints latency and tokens (thinking included).
+// Both run routes/checkSolution.cjs handleGradeWorksheet, with the Test Series admission that
 // production's entitlement middleware sets (req.lazytopperTestSeriesCheck = { paperKey, examClass: 12 }). The handler stamps
 // examClass 12 on the questions itself, so the model gets the Class 12 rulebook (role line and CLASS12_MATHS_RULES), and the
 // Class 12 key comparison runs in postprocess. Nothing here copies a grading rule.
@@ -16,7 +19,7 @@
 // Each item: { questionId, qNumber?, question: {bank fields}, studentAnswer?, answerImage?, expected: { marks, range?, steps? }, note? }
 //
 // Usage (from lazytopper/):
-//   node scripts/grading/c12Eval.mjs <input.json> --dry-run [--out-pdf /tmp/paper.pdf] [--full]   # prints the exact requests, 0 calls
+//   node scripts/grading/c12Eval.mjs <input.json> --dry-run [--out-pdf /tmp/paper.pdf] [--full] [--path job|sync]   # exact requests, 0 calls
 //   set -a; . ~/.lazytopper-eval.env; set +a; node scripts/grading/c12Eval.mjs <input.json> [--json out.json] [--pages-dir DIR]
 // The key is read from API_KEY in the environment (AI_PROVIDER is forced to gemini). It is never printed or written.
 
@@ -44,7 +47,7 @@ export const APP_UPLOAD = Object.freeze({
 });
 
 function parseArgs(argv) {
-  const a = { input: null, dryRun: false, full: false, outPdf: null, json: null, pagesDir: null, model: null };
+  const a = { input: null, dryRun: false, full: false, outPdf: null, json: null, pagesDir: null, model: null, path: 'job' };
   for (let i = 0; i < argv.length; i++) {
     const v = argv[i];
     if (v === '--dry-run') a.dryRun = true;
@@ -53,10 +56,11 @@ function parseArgs(argv) {
     else if (v === '--json') a.json = argv[++i];
     else if (v === '--pages-dir') a.pagesDir = argv[++i];
     else if (v === '--model') a.model = argv[++i];
+    else if (v === '--path') { a.path = argv[++i]; if (a.path !== 'job' && a.path !== 'sync') throw new Error('--path job|sync'); }
     else if (!a.input) a.input = v;
     else throw new Error('unknown argument: ' + v);
   }
-  if (!a.input) throw new Error('usage: node scripts/grading/c12Eval.mjs <input.json> [--dry-run] [--out-pdf F] [--json F] [--pages-dir D] [--model M] [--full]');
+  if (!a.input) throw new Error('usage: node scripts/grading/c12Eval.mjs <input.json> [--dry-run] [--out-pdf F] [--json F] [--pages-dir D] [--model M] [--path job|sync] [--full]');
   return a;
 }
 
@@ -152,17 +156,29 @@ function fakeRes() {
   return { statusCode: 0, body: null, writeHead(s) { this.statusCode = s; }, setHeader() {}, end(b) { this.body = b; done(); }, once() {}, on() {}, done: p };
 }
 
-function makeRoute(callGemini, model) {
+/** The route as production wires it. With `jobs` (default): GRADING_JOBS on + a job runner over an in-memory Firestore — the path the
+ *  Test Series runner takes (`Prefer: respond-async`), with production's job budget (timing.cjs jobTiming: chunks, per-call and wall
+ *  deadlines, abort retry). Without: the synchronous handler (`--path sync`). */
+export function makeRoute(callGemini, model, { jobs = false } = {}) {
   const { createCheckSolutionRoute } = require(join(ROOT, 'server', 'routes', 'checkSolution.cjs'));
   const { createHttpUtils, extractJsonObjectFromText } = require(join(ROOT, 'server', 'services', 'httpUtils.cjs'));
   const { buildGeminiImagePart, validateMentorImagePayload } = require(join(ROOT, 'server', 'mentorImageSupport.cjs'));
   const { sendJson } = createHttpUtils('*');
-  return createCheckSolutionRoute({
+  let jobCtx = null;
+  if (jobs) {
+    const { memoryFirestore } = require(join(ROOT, 'server', 'eval', 'golden', 'lib', 'jobReplay.cjs'));
+    const jobsLib = require(join(ROOT, 'server', 'grading', 'jobs.cjs'));
+    const fs = memoryFirestore();
+    jobCtx = { fs, runner: jobsLib.createGradingJobs({ resolveFirestore: () => ({ db: fs.db }), commitDeferred: () => null }) };
+  }
+  const route = createCheckSolutionRoute({
     sendJson, readJson: async (req) => req.__payload, callGemini,
     GEMINI_MODEL: model.gemini, ...(model.grading ? { GRADING_MODEL: model.grading, GRADING_THINKING_BUDGET: model.thinking ?? null } : {}),
     ACTIVE_PROVIDER: 'gemini', isStubMode: () => false, extractJsonObjectFromText, buildGeminiImagePart, validateMentorImagePayload,
     solutionCache: { getOrCreateModelSolution: async () => null },
+    ...(jobs ? { GRADING_JOBS: true, gradingJobs: jobCtx.runner } : {}),
   });
+  return { route, jobCtx };
 }
 
 /** One request: the payload the app sends + the admission the server's middleware sets (never client-sent). */
@@ -178,11 +194,76 @@ export function buildRequest(spec, items, doc) {
   return { __payload: payload, lazytopperTestSeriesCheck: { paperKey: spec.paperKey || 'TS-C12S-FM1', examClass: spec.examClass === 10 ? undefined : 12 } };
 }
 
-async function runOne(route, req) {
+let jobSeq = 0;
+export async function runOne({ route, jobCtx }, req0, { pollMs = 250, maxWaitMs = 15 * 60 * 1000 } = {}) {
+  const req = JSON.parse(JSON.stringify(req0));
+  if (!jobCtx) {
+    const res = fakeRes();
+    await route.handleGradeWorksheet(req, res);
+    await res.done;
+    try { return { status: res.statusCode, body: JSON.parse(res.body), path: 'sync' }; } catch { return { status: res.statusCode, body: res.body, path: 'sync' }; }
+  }
+  // The job path exactly as production reaches it: an idempotency-claimed attempt + `Prefer: respond-async` (golden lib/jobReplay.cjs).
+  const { GRADING_ATTEMPT, idempotencyAttemptId } = require(join(ROOT, 'server', 'services', 'fairUse.cjs'));
+  const uid = 'c12-eval';
+  const attemptId = idempotencyAttemptId('/api/grade-worksheet', 'c12-eval-' + process.pid + '-' + (jobSeq += 1));
+  const claimId = 'claim-' + attemptId.slice(0, 8);
+  const recPath = 'gradingResults/' + uid + '/attempts/' + attemptId;
+  jobCtx.fs.docs.set(recPath, { state: 'pending', claimId, claimedAtMs: Date.now(), expiresAtMs: Date.now() + 86400000 });
+  req.headers = { prefer: 'respond-async' };
+  Object.defineProperty(req, GRADING_ATTEMPT, { value: { uid, attemptId, path: '/api/grade-worksheet', claimId } });
   const res = fakeRes();
-  await route.handleGradeWorksheet(JSON.parse(JSON.stringify(req)), res);
+  await route.handleGradeWorksheet(req, res);
   await res.done;
-  try { return { status: res.statusCode, body: JSON.parse(res.body) }; } catch { return { status: res.statusCode, body: res.body }; }
+  if (res.statusCode !== 202) {
+    try { return { status: res.statusCode, body: JSON.parse(res.body), path: 'sync-fallback' }; } catch { return { status: res.statusCode, body: res.body, path: 'sync-fallback' }; }
+  }
+  const t0 = Date.now();
+  let job = null;
+  for (;;) {
+    job = (jobCtx.fs.docs.get(recPath) || {}).job;
+    if (job && (job.state === 'done' || job.state === 'interrupted')) break;
+    if (Date.now() - t0 > maxWaitMs) return { status: 504, body: { ok: false, error: 'job did not finish within ' + maxWaitMs + ' ms' }, path: 'job' };
+    await new Promise((r) => setTimeout(r, pollMs));
+  }
+  let body = null;
+  try { body = job.final ? JSON.parse(job.final) : null; } catch { body = null; }
+  if (!body) {
+    const rows = Object.entries(job.rows || {}).sort(([a], [b]) => Number(a.slice(1)) - Number(b.slice(1))).map(([, r]) => { try { return JSON.parse(r.json); } catch { return null; } });
+    body = { ok: false, error: 'job ' + job.state + ' without a final body', results: rows.filter(Boolean) };
+  }
+  return { status: 200, body, path: 'job', jobState: job.state };
+}
+
+/** Wraps the model client: one line per model call — kind, chunk, attempt, latency, tokens (thinking included), finish reason. */
+export function meteredCall(callGemini, log) {
+  return async (m, contents, cfg) => {
+    const parts = (contents && contents[0] && contents[0].parts) || [];
+    const text = parts.filter((p) => typeof p.text === 'string').map((p) => p.text).join('');
+    const row = { kind: /Only find the answers\./.test(text) ? 'locate' : 'grade', chunk: (cfg && cfg.chunkKey) || null, attempt: (cfg && cfg.attempt) || 1,
+      promptChars: text.length, timeoutMs: (cfg && cfg.timeoutMs) || null, ms: null, ok: false, promptTokens: null, outputTokens: null, thinkingTokens: null, finish: null, error: null };
+    const t0 = Date.now();
+    try {
+      const out = await callGemini(m, contents, cfg);
+      const u = (out && out.raw && out.raw.usageMetadata) || (out && out.usageMetadata) || {};
+      Object.assign(row, { ok: true, promptTokens: u.promptTokenCount ?? null, outputTokens: u.candidatesTokenCount ?? null, thinkingTokens: u.thoughtsTokenCount ?? null,
+        finish: (out && out.finishReason) || (out && out.raw && out.raw.candidates && out.raw.candidates[0] && out.raw.candidates[0].finishReason) || null });
+      return out;
+    } catch (e) {
+      row.error = (e && (e.status ? 'HTTP ' + e.status + ' ' : '') + (e.gradingDeadline ? 'deadline ' : '') + String(e.message || e).slice(0, 120)) || 'error';
+      throw e;
+    } finally {
+      row.ms = Date.now() - t0;
+      log.push(row);
+    }
+  };
+}
+
+export function printCalls(calls) {
+  console.log('   model calls (kind · chunk · attempt · ms · thinking/output/prompt tokens · prompt chars · finish):');
+  for (const c of calls) {
+    console.log(`   - ${c.kind} · ${c.chunk || '—'} · #${c.attempt} · ${c.ms} ms${c.timeoutMs ? ' (cap ' + c.timeoutMs + ')' : ''} · ${c.thinkingTokens ?? '?'}/${c.outputTokens ?? '?'}/${c.promptTokens ?? '?'} · ${c.promptChars} chars · ${c.ok ? c.finish || 'ok' : 'FAILED ' + c.error}`);
+  }
 }
 
 // ── report ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -277,7 +358,7 @@ function printContents(i, contents, full) {
   const parts = (contents && contents[0] && contents[0].parts) || [];
   const text = parts.filter((p) => typeof p.text === 'string').map((p) => p.text).join('');
   const kind = /Do NOT grade anything\. Only find the answers\./.test(text) ? 'LOCATE (finds each answer on the pages)' : 'GRADE';
-  console.log(`── model call ${i}: ${kind} · ${parts.length} part(s)` + (kind === 'GRADE' ? ` · Class 12 role line: ${/CBSE Class 12 board examiner/.test(text) ? 'yes' : 'NO'} · Class 12 conventions block: ${text.includes('CLASS 12 PAPER — CONVENTIONS') ? 'yes' : 'NO'}` : ''));
+  console.log(`── model call ${i}: ${kind} · ${parts.length} part(s)` + (kind === 'GRADE' ? ` · Class 12 role line: ${/CBSE Class 12 board examiner/.test(text) ? 'yes' : 'NO'} · Class 12 conventions block: ${text.includes('CLASS 12 PAPER — CBSE CLASS XII MARKING-SCHEME CONVENTIONS') ? 'yes' : 'NO'}` : ''));
   for (const p of parts) {
     if (typeof p.text === 'string') console.log(full ? p.text : p.text.length > 4000 ? p.text.slice(0, 1500) + `\n   … [${p.text.length - 3000} chars omitted; --full prints all] …\n` + p.text.slice(-1500) : p.text);
     else if (p.inlineData || p.inline_data) { const d = p.inlineData || p.inline_data; console.log(`<inline image/document part ${d.mimeType || d.mime_type} · ${Buffer.from(String(d.data || ''), 'base64').length} bytes>`); }
@@ -317,28 +398,42 @@ async function main() {
     }
   }
 
+  {
+    const R = require(join(ROOT, 'server', 'grading', 'rules.cjs'));
+    console.log(`Class 12 rules block: ${R.CLASS12_MATHS_RULES.length} chars (cap ${R.C12_RULES_MAX_CHARS})${R.CLASS12_RULES_ENABLED ? '' : ' — DISABLED by GRADER_C12_RULES_DISABLED'}`);
+  }
   if (cli.dryRun) {
-    console.log(`DRY RUN — ${requests.length} request(s); no model is called and no key is read.\n`);
+    console.log(`DRY RUN — ${requests.length} request(s) via the ${cli.path === 'job' ? 'JOB path (production Test Series path: Prefer: respond-async, job budget)' : 'SYNC handler'}; no model is called and no key is read.\n`);
     for (const [n, r] of requests.entries()) {
       console.log(`════ request ${n + 1}/${requests.length} (POST /api/grade-worksheet, Test Series admission set server-side)`);
       console.log(JSON.stringify(redactPayload(r.req), null, 1));
       const calls = [];
+      const metered = [];
       const stub = async (_m, contents) => { calls.push(contents); return { text: JSON.stringify({ answers: [], results: r.items.map((_, i) => ({ qNumber: i + 1, couldNotRead: true, note: 'dry run' })) }), raw: {} }; };
-      await runOne(makeRoute(stub, { gemini: 'dry-run-model' }), r.req);
+      const out = await runOne(makeRoute(meteredCall(stub, metered), { gemini: 'dry-run-model' }, { jobs: cli.path === 'job' }), r.req, { pollMs: 20 });
       calls.forEach((c, i) => printContents(i + 1, c, cli.full));
+      console.log(`── path: ${out.path}${out.jobState ? ' (' + out.jobState + ')' : ''}`);
+      printCalls(metered);
       console.log('');
     }
     return;
   }
 
   const { callGemini, model } = liveClient(cli);
-  const route = makeRoute(callGemini, model);
+  const calls = [];
+  const wired = makeRoute(meteredCall(callGemini, calls), model, { jobs: cli.path === 'job' });
+  const timing = require(join(ROOT, 'server', 'grading', 'timing.cjs'));
+  if (cli.path === 'job') { const jt = timing.jobTiming(); console.log(`path: JOB (as the Test Series runner) · chunks of ${jt.chunkQuestions} · per call ${jt.perCallMs} ms · wall ${jt.wallMs} ms`); } else console.log('path: SYNC handler');
   const rows = [];
+  const callLog = [];
   for (const [n, r] of requests.entries()) {
     const t0 = Date.now();
-    const out = await runOne(route, r.req);
+    calls.length = 0;
+    const out = await runOne(wired, r.req);
     const body = out.body || {};
-    console.log(`\n════ request ${n + 1}/${requests.length} · HTTP ${out.status} · ${Math.round((Date.now() - t0) / 100) / 10}s${body.ok === false ? ' · ' + (body.error || 'not ok') : ''}`);
+    console.log(`\n════ request ${n + 1}/${requests.length} · ${out.path}${out.jobState ? ' (' + out.jobState + ')' : ''} · HTTP ${out.status} · ${Math.round((Date.now() - t0) / 100) / 10}s${body.ok === false ? ' · ' + (body.error || 'not ok') : ''}`);
+    printCalls(calls);
+    callLog.push({ request: n + 1, path: out.path, jobState: out.jobState || null, wallMs: Date.now() - t0, calls: calls.map((c) => ({ ...c })) });
     const results = Array.isArray(body.results) ? body.results : [];
     for (const it of r.items) {
       const qn = r.qMap ? 1 : it.qNumber;
@@ -352,9 +447,9 @@ async function main() {
   console.log(`|Δ| mean ${fmt(s.meanAbsDelta)} · max ${fmt(s.maxAbsDelta)} · exact ${s.exact} · within ½ ${s.withinHalf}` + (s.withRange ? ` · in expected range ${s.inRange}/${s.withRange}` : ''));
   if (s.stepAgreement) console.log(`step agreement ${s.stepAgreement.agree}/${s.stepAgreement.of} (over ${s.stepAgreement.questions} question(s) with comparable steps)`);
   console.log('mistake types ' + JSON.stringify(s.mistakeTypes));
-  if (cli.json) { writeFileSync(cli.json, JSON.stringify({ input: cli.input, model: model.grading || model.gemini, rows, summary: s }, null, 1) + '\n'); console.log('wrote ' + cli.json); }
+  if (cli.json) { writeFileSync(cli.json, JSON.stringify({ input: cli.input, path: cli.path, model: model.grading || model.gemini, rows, summary: s, calls: callLog }, null, 1) + '\n'); console.log('wrote ' + cli.json); }
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) {
-  main().catch((e) => { console.error('c12Eval: ' + (e && e.message ? e.message : e)); process.exit(1); });
+  main().then(() => process.exit(0), (e) => { console.error('c12Eval: ' + (e && e.message ? e.message : e)); process.exit(1); });
 }
