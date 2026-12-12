@@ -389,12 +389,20 @@ function sanitizeDocId(id: string): string {
   return id.replace(/[/.#$[\]\s]/g, "_");
 }
 
-/** The Class 10 local read: exactly loadLocalSessionRecordsIn(uid, "c10") (C12-ENTRY-DIET-1 folded the identical copy). */
 export function loadLocalSessionRecords(uid?: string | null): SessionRecord[] {
-  return loadLocalSessionRecordsIn(uid, "c10");
+  const id = readableUid(uid);
+  if (typeof window === "undefined" || !id) return [];
+  try {
+    const raw = window.localStorage.getItem(recordsKey(id));
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter(isSessionRecord) : [];
+  } catch {
+    return [];
+  }
 }
 
-/** C12-TS-RUNNER-1 - the local read of ONE records namespace ("c12": sessionRecordsC12; "c10": the Class 10 read above). */
+/** C12-TS-RUNNER-1 - the local read of ONE records namespace ("c12": sessionRecordsC12). The Class 10 read above is unchanged. */
 export function loadLocalSessionRecordsIn(uid: string | null | undefined, ns: RecordsNamespace): SessionRecord[] {
   const id = readableUid(uid);
   if (typeof window === "undefined" || !id) return [];
@@ -437,12 +445,24 @@ function mergeById(primary: SessionRecord[], secondary: SessionRecord[]): Sessio
  * and refreshes the mirror. Never throws — honest-degrade to local on cloud error.
  */
 export async function getSessionRecordsFromCloud(uid?: string | null): Promise<SessionRecord[]> {
-  // C12-ENTRY-DIET-1: the Class 10 namespace of the read below (it was an identical copy: `sessionRecords/{uid}/records`, the
-  // Class 10 mirror key, the same merge and the same warning).
-  return getSessionRecordsFromCloudIn(uid, "c10");
+  const id = readableUid(uid);
+  if (!id) return [];
+  const local = loadLocalSessionRecords(id);
+  if (!isFirestoreEnabled()) return local;
+  try {
+    const snap = await withFirestore(({ fs, db }) => fs.getDocs(fs.collection(db, "sessionRecords", id, "records")));
+    const rows = snap.docs.map((d) => d.data()).filter(isSessionRecord) as SessionRecord[];
+    if (!rows.length) return local;
+    const merged = mergeById(rows, local);
+    writeLocalSessionRecords(id, merged);
+    return merged;
+  } catch (error) {
+    console.warn("[sessionRecords] cloud read failed", { uid: id, error });
+    return local;
+  }
 }
 
-/** C12-TS-RUNNER-1 - the cloud read of ONE records namespace ("c12": sessionRecordsC12/{uid}/records; "c10": sessionRecords/{uid}/records). */
+/** C12-TS-RUNNER-1 - the cloud read of ONE records namespace ("c12": sessionRecordsC12/{uid}/records). The Class 10 read above is unchanged. */
 export async function getSessionRecordsFromCloudIn(uid: string | null | undefined, ns: RecordsNamespace): Promise<SessionRecord[]> {
   const id = readableUid(uid);
   if (!id) return [];
