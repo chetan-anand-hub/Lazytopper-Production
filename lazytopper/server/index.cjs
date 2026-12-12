@@ -1113,6 +1113,7 @@ async function handleRequest(req, res) {
     return sendJson(res, 200, {
       ok: true,
       service: 'lazytopper-ai-server',
+      ...(require('./services/stagingMode.cjs').isStaging() ? { staging: true } : {}), // STAGING-SWITCH-1
       providers: {
         gemini: {
           active: !config.STUB_MODE,
@@ -1374,6 +1375,8 @@ server.listen(config.PORT, () => {
     `Routing: visual→${config.HAS_ANTHROPIC_PROXY ? 'claude-sonnet' : 'gemini'} | chat→gemini | MaxHistory: ${config.MAX_HISTORY_TURNS} turns`
   );
   if (envUsedLabel) console.log(`EnvUsed: ${envUsedLabel}`);
+  // STAGING-SWITCH-1 — prints what LT_STAGING suppresses (nothing when it is off). Each scheduler/sender also checks the switch itself.
+  require('./services/stagingMode.cjs').bootLines().forEach((line) => console.log(line));
 
   // TRIAL-END-1 — prints its mode (OFF / DRY RUN / SENDING) and arms nothing when OFF.
   trialEndingEmailer.schedule();

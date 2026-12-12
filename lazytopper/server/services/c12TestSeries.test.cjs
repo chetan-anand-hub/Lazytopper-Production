@@ -13,7 +13,7 @@ const path = require('node:path');
 const { EventEmitter } = require('node:events');
 const { createEntitlementGate } = require('./entitlement.cjs');
 const {
-  createTestSeriesChecks, canonicalQuestionTextHash, indexManifest, loadManifest, FAMILIES, examClassOfPaper, C12_MANIFEST_PATH, MANIFEST_FILES, isLivePack,
+  createTestSeriesChecks, canonicalQuestionTextHash, indexManifest, loadManifest, FAMILIES, examClassOfPaper, C12_MANIFEST_PATH, MANIFEST_FILES, ALL_MANIFEST_FILES, isLivePack,
 } = require('./testSeriesChecks.cjs');
 const P = require('./packProducts.cjs');
 const T = require('./packTerms.cjs');
@@ -170,14 +170,23 @@ test('manifest: papers default to family test_series; C12 entries carry their fa
   assert.equal(dupPrefix.dropped, 1, 'a duplicate prefix across the two files is dropped');
 });
 
-test('manifest: the C12 file is read from MANIFEST_FILES; ABSENT = no Class 12 papers and nothing logged; present = its papers load', () => {
-  assert.ok(MANIFEST_FILES.includes(C12_MANIFEST_PATH));
-  assert.equal(fs.existsSync(C12_MANIFEST_PATH), false, 'this lane commits no C12 manifest (lane C12-TS-PAPERS-1 does)');
+test('manifest: Class 10 MANIFEST_FILES never includes the C12 file (210 papers, all test_series); the live gate loads it via ALL_MANIFEST_FILES; an ABSENT C12 file is silent', () => {
+  assert.equal(MANIFEST_FILES.includes(C12_MANIFEST_PATH), false);
+  assert.ok(ALL_MANIFEST_FILES.includes(C12_MANIFEST_PATH));
   const logged = [];
   const real = loadManifest(MANIFEST_FILES, { error: (m) => logged.push(m) });
   assert.equal(real.papers.filter((p) => p.family !== 'test_series').length, 0);
-  assert.equal(real.count, 210, "Class 10 papers (180 series + 30 focus sets): exactly as before");
+  assert.equal(real.count, 210, 'Class 10 papers (180 series + 30 focus sets): exactly as before');
   assert.deepEqual(logged, []);
+  if (fs.existsSync(C12_MANIFEST_PATH)) {
+    const all = loadManifest(ALL_MANIFEST_FILES, { error: (m) => logged.push(m) });
+    assert.deepEqual(logged, []);
+    assert.equal(all.dropped, 0);
+    assert.equal(all.papers.filter((p) => p.family === 'test_series').length, 210);
+    assert.ok(all.papers.some((p) => p.family === 'c12-std') && all.papers.some((p) => p.family === 'c12-app'));
+  }
+  const absent = loadManifest([...MANIFEST_FILES, path.join(os.tmpdir(), 'no-such-c12.json')], { error: (m) => logged.push(m) });
+  assert.equal(absent.count, 210);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'c12-'));
   const f = path.join(dir, 'c12.json');
   fs.writeFileSync(f, JSON.stringify(RAW.slice(1)));
