@@ -14,7 +14,7 @@ const SECTION_MARKS: Record<string, number> = { A: 1, B: 2, C: 3, D: 5, E: 4 };
 const STEP = /^\s*\[(\d+(?:\.\d+)?)\s*marks?\]/i;
 const ID = /^C12A-(?:PYQ-20(?:2[2-6])(?:-COMPTT)?-465(?:-SET4)?(?:-[CS7])?|SQP-20\d\d-\d\d(?:-Term[12]|-VIC)?)-\d{1,2}[AB]?$/;
 // C12-AMATH-AUTHORED-1: LazyTopper-authored rows (*.authored.ts).
-const AUTHORED_ID = /^C12A-LT-(?:PSF|EMI|LPP|DET|TS|INF|NP|MOD|MAT|POI|PD|DE)-\d{3}$/; // -2 adds NP, MOD, MAT, POI, PD, DE
+const AUTHORED_ID = /^C12A-LT-(?:PSF|EMI|LPP|DET|TS|INF|NP|MOD|MAT|POI|PD|DE|AOD|INT|AOI|DIF)-\d{3}$/; // -2 adds NP, MOD, MAT, POI, PD, DE; -3 lane A adds AOD, INT, AOI, DIF
 // Board papers with no official marking scheme staged: their steps are LazyTopper's and must be declared.
 const NO_SCHEME = /^C12A-PYQ-(?:2022-COMPTT|2023-COMPTT)-/;
 
@@ -31,7 +31,7 @@ export function checkC12ARows(rows: readonly CanonicalQuestion[]): string[] {
     else if (!ch.subtopics.includes(q.subtopic)) errs.push(`${at}: subtopic "${q.subtopic}" not in ${q.topicKey}`);
     const authored = q.questionProvenance === "authored" || q.origin === "lt-generated" || q.id.startsWith("C12A-LT-");
     if (authored) {
-      if (!AUTHORED_ID.test(q.id)) errs.push(`${at}: an authored id must be C12A-LT-<PSF|EMI|LPP|DET|TS|INF|NP|MOD|MAT|POI|PD|DE>-NNN`);
+      if (!AUTHORED_ID.test(q.id)) errs.push(`${at}: an authored id must be C12A-LT-<PSF|EMI|LPP|DET|TS|INF|NP|MOD|MAT|POI|PD|DE|AOD|INT|AOI|DIF>-NNN`);
       if (q.origin !== "lt-generated" || q.questionProvenance !== "authored") errs.push(`${at}: authored rows carry origin "lt-generated" and questionProvenance "authored"`);
       if (!q.shapedFrom || !ID.test(String(q.shapedFrom)) || q.modelledOn !== `Class 12 Applied Maths official bank row ${q.shapedFrom}`)
         errs.push(`${at}: shapedFrom must be an official 241 id and modelledOn must name it`);

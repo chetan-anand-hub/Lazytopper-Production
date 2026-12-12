@@ -1,7 +1,7 @@
 /**
  * Class 12 Applied Mathematics (241) question bank: official CBSE board papers 2022-2026 (main + compartment) and SQPs
  * 2021-22 to 2026-27 (C12-AMATH-OFFICIAL-1), plus LazyTopper-authored rows (`*.authored.ts`, id C12A-LT-<CH>-NNN,
- * C12-AMATH-AUTHORED-1 and -2). A 241 row is told from a 041 row by its id prefix C12A- and its topicKey prefix
+ * C12-AMATH-AUTHORED-1, -2 and -3). A 241 row is told from a 041 row by its id prefix C12A- and its topicKey prefix
  * c12-amath-* (subject stays "Maths", classLevel "12"; no type change). Chapter keys: ./chapters.ts.
  * NEVER spread this array into `canonicalQuestionBank` and never import it from a served code path (tests only).
  */
@@ -64,6 +64,10 @@ import { C12A_MATRICES_AUTHORED } from "./matrices.authored";
 import { C12A_POISSON_DISTRIBUTION_AUTHORED } from "./poisson-distribution.authored";
 import { C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED } from "./probability-distributions.authored";
 import { C12A_DIFFERENTIAL_EQUATIONS_AUTHORED } from "./differential-equations.authored";
+import { C12A_APPLICATIONS_OF_DERIVATIVES_AUTHORED } from "./applications-of-derivatives.authored";
+import { C12A_INTEGRATION_AUTHORED } from "./integration.authored";
+import { C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED } from "./applications-of-integration.authored";
+import { C12A_DIFFERENTIATION_AUTHORED } from "./differentiation.authored";
 
 export const class12AppliedMathsBank: CanonicalQuestion[] = [
   ...C12A_ALLIGATION_AND_MIXTURE_PYQ,
@@ -126,4 +130,9 @@ export const class12AppliedMathsBank: CanonicalQuestion[] = [
   ...C12A_POISSON_DISTRIBUTION_AUTHORED,
   ...C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED,
   ...C12A_DIFFERENTIAL_EQUATIONS_AUTHORED,
+  // C12-AMATH-AUTHORED-3 lane A (calculus)
+  ...C12A_APPLICATIONS_OF_DERIVATIVES_AUTHORED,
+  ...C12A_INTEGRATION_AUTHORED,
+  ...C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED,
+  ...C12A_DIFFERENTIATION_AUTHORED,
 ];
