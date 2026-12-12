@@ -585,7 +585,11 @@ function createTestSeriesChecks(deps = {}) {
       return policy.VERSION_V1;
     }
   }
-  /** The free test's version: from the time its paper was pinned (now, for a paper not pinned yet). PURE apart from env. */
+  /**
+   * The free test's version: from the time its paper was pinned (now, for a paper not pinned yet). PURE apart from env.
+   * ★ RULED (#2109 review N4, 12 Dec 2026): a NON-BUYER's free test pinned AFTER the cutoff follows the new rules - 1 check on a
+   *   full paper, 2 on a chapter test. A pin made before the cutoff keeps today's 2 checks. Do not "fix" this to always 2.
+   */
   const freeTestVersionOf = (data, nowMs) => {
     const pin = data && data[FREE_TEST_FIELD];
     const at = pin && typeof pin === 'object' && Number.isFinite(Number(pin.atMs)) ? Number(pin.atMs) : nowMs;

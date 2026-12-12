@@ -21,12 +21,20 @@ export interface MarkingReportItem {
   worksheetId: string;
   paperCode: string | null;
   paperTitle?: string | null;
+  /** N10: "server" = derived from the paper key; "student" = the student's (scrubbed) text, shown labelled. */
+  paperTitleSource?: "server" | "student" | null;
   paperKey: string | null;
   product: "test_series" | "board_pass" | null;
   kind: "full-mock" | "chapter-test";
   questions: number[];
   reason: string;
   rows: { q: number; awarded: number | null; total: number | null; note: string }[];
+  /**
+   * Review N7: the marks read on the SERVER for these questions. "server" = our grading record for the paper (server-only, ~24 h);
+   * "saved" = the saved result in the student's account (written by our server or the student's app). null = could not be read.
+   * Absent for answered reports.
+   */
+  stored?: { source: "server" | "saved"; rows: { q: number; awarded: number | null; total: number | null; note: string }[]; atMs: number | null } | null;
   status: "open" | "resolved";
   resolution: "free_remark" | "no_change" | null;
   reply: string | null;
@@ -70,6 +78,47 @@ export function reportPaperLabel(it: Pick<MarkingReportItem, "product" | "paperC
   return `${product} · ${it.paperCode || it.worksheetId} (${kind})`;
 }
 
+/** N7 - the stored marks next to the reported questions, with where they came from. */
+export const STORED_CHECK_NOTE = "Check the stored result before granting a free re-mark.";
+function StoredMarks({ it }: { it: MarkingReportItem }) {
+  const st = it.stored;
+  const label =
+    st?.source === "server"
+      ? "Stored marks (our server's grading record)"
+      : st?.source === "saved"
+        ? "Stored marks (saved result in the student's account)"
+        : null;
+  return (
+    <div data-testid={`mr-stored-${it.id}`}>
+      <p className="sa-muted">{STORED_CHECK_NOTE}</p>
+      {st && label ? (
+        <>
+          <p>
+            <strong>{label}</strong>
+            {st.atMs ? <span className="sa-muted"> · {formatIstDateTime(st.atMs)}</span> : null}
+          </p>
+          <ul>
+            {st.rows.map((r) => {
+              const sent = it.rows.find((x) => x.q === r.q);
+              const differs = sent && (sent.awarded !== r.awarded || sent.total !== r.total);
+              return (
+                <li key={r.q} data-testid={`mr-stored-${it.id}-q${r.q}`}>
+                  Q{r.q}: {r.awarded ?? "not marked"}
+                  {r.total !== null ? `/${r.total}` : ""}
+                  {r.note ? ` - ${r.note}` : ""}
+                  {differs ? <strong className="sa-warn"> · differs from what the browser sent ({sent!.awarded ?? "?"}/{sent!.total ?? "?"})</strong> : null}
+                </li>
+              );
+            })}
+          </ul>
+        </>
+      ) : (
+        <p className="sa-warn">The stored result could not be read. Open the student&apos;s results before deciding.</p>
+      )}
+    </div>
+  );
+}
+
 function ReportRow({ it, getToken, onDone }: { it: MarkingReportItem; getToken: () => Promise<string | null>; onDone: (next: MarkingReportItem) => void }) {
   const [reply, setReply] = useState("");
   const [busy, setBusy] = useState(false);
@@ -89,16 +138,24 @@ function ReportRow({ it, getToken, onDone }: { it: MarkingReportItem; getToken: 
     <li data-testid={`mr-item-${it.id}`}>
       <p>
         <strong>{reportPaperLabel(it)}</strong>
-        {it.paperTitle ? <> · {it.paperTitle}</> : null} · Q{it.questions.join(", Q")}
+        {it.paperTitle ? (
+          <>
+            {" · "}
+            {it.paperTitle}
+            {it.paperTitleSource === "student" ? <span className="sa-muted"> (title as sent by the student)</span> : null}
+          </>
+        ) : null}{" "}
+        · Q{it.questions.join(", Q")}
       </p>
       <p className="sa-muted">
         {it.student || it.uid} · {formatIstDateTime(it.createdAtMs)} · <code>{it.worksheetId}</code>
         {it.paperKey ? <> · key <code>{it.paperKey}</code></> : " · no per-paper limit (a free re-mark grants nothing)"}
       </p>
       <p data-testid={`mr-reason-${it.id}`}>&ldquo;{it.reason}&rdquo;</p>
+      {it.status === "open" && <StoredMarks it={it} />}
       {it.rows.length > 0 && (
         <details>
-          <summary>Graded sheet rows (as the student&apos;s page showed them)</summary>
+          <summary>Marks the student&apos;s browser sent (not verified)</summary>
           <ul>
             {it.rows.map((r) => (
               <li key={r.q}>

@@ -5,7 +5,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { createMarkingReports, validateReport, buildReportMessage, maskEmail, ADMIN_REPORTS_URL, OPEN_CAP, OPEN_FIELD } = require('./markingReports.cjs');
+const { createMarkingReports, validateReport, buildReportMessage, maskEmail, serverPaperTitle, ADMIN_REPORTS_URL, OPEN_CAP, OPEN_FIELD } = require('./markingReports.cjs');
 const { EXTRA_FIELD } = require('./checksPolicy.cjs');
 
 function memoryDb(seed = {}) {
@@ -24,13 +24,13 @@ function memoryDb(seed = {}) {
       limit: () => query(prefix, filters),
       async get() {
         await yieldNow();
-        const rows = [...docs].filter(([k, e]) => k.startsWith(`${prefix}/`) && !k.slice(prefix.length + 1).includes('/') && filters.every(([f, v]) => e.data[f] === v))
+        const rows = [...docs].filter(([k, e]) => k.startsWith(`${prefix}/`) && !k.slice(prefix.length + 1).includes('/') && filters.every(([f, v]) => f.split('.').reduce((o, k) => (o == null ? undefined : o[k]), e.data) === v))
           .map(([k, e]) => ({ id: k.split('/').pop(), data: () => clone(e.data) }));
         return { size: rows.length, docs: rows };
       },
     };
   }
-  const ref = (key) => ({ key, async get() { await yieldNow(); return snapOf(docs.get(key)); } });
+  const ref = (key) => ({ key, collection: (sub) => ({ doc: (id) => ref(`${key}/${sub}/${id}`), ...query(`${key}/${sub}`) }), async get() { await yieldNow(); return snapOf(docs.get(key)); } });
   return {
     docs,
     read: (k) => (docs.get(k) ? clone(docs.get(k).data) : undefined),
@@ -264,4 +264,59 @@ test('notification: the default sender is the existing alert bot - unconfigured 
   await svc.create({ body: REPORT }, {});
   assert.equal(sentBodies[0].status, 200);
   assert.deepEqual(await svc.lastNotification(), { ok: false, code: 'not_configured' });
+});
+
+/* ── review N10 (title) + N7 (stored marks) ───────────────────────────────── */
+
+test('N10: the title is DERIVED on the server from the paper key; the student\'s text is ignored when the server can name the paper', async () => {
+  assert.equal(serverPaperTitle('TS-FM-M3', 'fm-ts1-m3--x'), 'Maths Full-Length Test 3');
+  assert.equal(serverPaperTitle('TS-CT-S07-2', 'ct-ts1p2-how-do-organisms-reproduce--x'), 'Science Chapter Test: How do Organisms Reproduce (paper 2)');
+  assert.equal(serverPaperTitle('BP|TS-CT-M01', 'ct-ts1-real-numbers--x'), 'Maths Chapter Test: Real Numbers');
+  assert.equal(serverPaperTitle('TS-FS-M-LA-1', 'fm-tsfs-mla1--x'), 'Maths Focus Set LA 1');
+  assert.equal(serverPaperTitle('BP|fm-mz9k2a-x1', 'fm-mz9k2a-x1'), null);
+  const sent = [];
+  const s = setup({ sendTelegram: async (t) => { sent.push(t); return { ok: true }; } });
+  const { id } = (await s.call('create', { uid: 'u1', body: { ...REPORT, paperTitle: 'FREE MONEY call +91 98765 43210' } })).body;
+  const doc = s.db.read(`markingReports/${id}`);
+  assert.deepEqual([doc.paperTitle, doc.paperTitleSource], ['Maths Full-Length Test 1', 'server']);
+  await s.svc.lastNotification();
+  assert.doesNotMatch(sent[0], /FREE MONEY|98765/);
+});
+
+test('N10: with no server key the student\'s title is scrubbed like the reason and LABELLED, on the card data and in Telegram', async () => {
+  const sent = [];
+  const s = setup({ state: async () => null, premium: true, sendTelegram: async (t) => { sent.push(t); return { ok: true }; } });
+  const { id } = (await s.call('create', { uid: 'u1', body: { ...REPORT, worksheetId: 'fm-mz9k2a-x1y2z3', paperTitle: 'Mock for a@b.co call 9876543210\u0007' } })).body;
+  const doc = s.db.read(`markingReports/${id}`);
+  assert.equal(doc.paperTitleSource, 'student');
+  assert.doesNotMatch(doc.paperTitle, /a@b\.co|9876543210|\u0007/);
+  assert.match(doc.paperTitle, /\[email\]/);
+  await s.svc.lastNotification();
+  assert.match(sent[0], /\(title as sent by the student\)/);
+  const list = await s.call('adminList', { admin: true });
+  assert.equal(list.body.items[0].paperTitleSource, 'student');
+});
+
+test('N7: the admin list carries the STORED marks - the server grading record first, else the saved result - never the browser copy', async () => {
+  const final = JSON.stringify({ results: [{ qNumber: 21, couldNotRead: false, marksAwarded: 2, totalMarks: 3, teacherNote: 'Sign slip in step 2.' }, { qNumber: 26, couldNotRead: true, notGraded: 'interrupted', totalMarks: 5 }] });
+  const s = setup({ seed: {
+    'gradingResults/u1/attempts/a1': { job: { state: 'done', doneAtMs: 100, final, deferred: { testSeries: { paper: 'TS-FM-M1', uid: 'u1', holdId: 'h' } } } },
+    'gradingResults/u1/attempts/a0': { job: { state: 'done', doneAtMs: 50, final: JSON.stringify({ results: [{ qNumber: 21, marksAwarded: 0, totalMarks: 3 }] }), deferred: { testSeries: { paper: 'TS-FM-M1' } } } },
+  } });
+  await s.call('create', { uid: 'u1', body: REPORT }); // the browser sent Q21 = 0/3
+  const item = (await s.call('adminList', { admin: true })).body.items[0];
+  assert.equal(item.stored.source, 'server');
+  assert.equal(item.stored.atMs, 100, 'the LATEST finished job');
+  assert.deepEqual(item.stored.rows[0], { q: 21, awarded: 2, total: 3, note: 'Sign slip in step 2.' });
+  assert.deepEqual([item.stored.rows[1].q, item.stored.rows[1].awarded], [26, null], 'an unmarked row is shown as not marked, never 0');
+  assert.equal(item.rows[0].awarded, 0, 'the browser copy is kept separately');
+
+  const saved = setup({ seed: { 'sessionRecords/u1/perQuestion/p1': { worksheetId: REPORT.worksheetId, gradedAt: 7, response: { results: [{ qNumber: 21, marksAwarded: 1, totalMarks: 3 }] } } } });
+  await saved.call('create', { uid: 'u1', body: REPORT });
+  const it2 = (await saved.call('adminList', { admin: true })).body.items[0];
+  assert.deepEqual([it2.stored.source, it2.stored.rows[0].awarded], ['saved', 1]);
+
+  const none = setup();
+  await none.call('create', { uid: 'u1', body: REPORT });
+  assert.equal((await none.call('adminList', { admin: true })).body.items[0].stored, null, 'nothing stored -> null (the card says it could not be read)');
 });

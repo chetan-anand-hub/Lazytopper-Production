@@ -49,12 +49,40 @@ function firstNameOf(displayName) {
 }
 const plain = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001F\u007F\u2028\u2029]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 
+/**
+ * Review N10: the paper's title derived on the SERVER from its paper key + worksheet id (never the student's text), or null when
+ * the paper has no key the server can name (e.g. a Board Pass student's own random mock). PURE.
+ *   TS-FM-M3 -> "Maths Full-Length Test 3" · TS-CT-S07-2 (ct-ts1p2-how-do-organisms-reproduce--) -> "Science Chapter Test: How Do
+ *   Organisms Reproduce (paper 2)" · TS-FS-M-LA-1 -> "Maths Focus Set LA 1" · TS-CU-M-… -> "Maths chosen-chapters paper".
+ */
+const SUBJECTS = { M: 'Maths', S: 'Science' };
+const SMALL = new Set(['and', 'of', 'its', 'to', 'do', 'the', 'in']);
+const titleCase = (slug) => String(slug || '').split('-').filter(Boolean).map((w, i) => (i > 0 && SMALL.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(' ');
+function serverPaperTitle(paperKey, worksheetId) {
+  const key = typeof paperKey === 'string' ? paperKey.replace(/^BP\|/, '') : '';
+  const ws = typeof worksheetId === 'string' ? worksheetId : '';
+  let m = /^TS-FM-([MS])(\d{1,2})$/.exec(key);
+  if (m) return `${SUBJECTS[m[1]]} Full-Length Test ${Number(m[2])}`;
+  m = /^TS-CT-([MS])\d{2}(?:-(\d))?$/.exec(key);
+  if (m) {
+    const w = /^ct-ts1(?:p\d)?-([a-z0-9-]+?)--/.exec(ws);
+    const k = m[2] ? Number(m[2]) : 1;
+    return `${SUBJECTS[m[1]]} Chapter Test${w ? `: ${titleCase(w[1])}` : ''}${k > 1 ? ` (paper ${k})` : ''}`;
+  }
+  m = /^TS-FS-([MS])-([A-Z]{2})-(\d+)$/.exec(key);
+  if (m) return `${SUBJECTS[m[1]]} Focus Set ${m[2]} ${Number(m[3])}`;
+  m = /^TS-CU-([MS])-/.exec(key);
+  if (m) return `${SUBJECTS[m[1]]} chosen-chapters paper`;
+  return null;
+}
+
 /** PURE. The owner's Telegram message for one report (plain text). */
 function buildReportMessage({ student = {}, report = {} } = {}) {
   const who = [firstNameOf(student.displayName), maskEmail(student.email)].filter(Boolean).join(' · ') || 'a student';
   const product = report.product === 'board_pass' ? 'Board Pass' : report.product === 'test_series' ? 'Test Series' : null;
   const kind = report.kind === 'full-mock' ? 'Full Mock' : 'Chapter Test';
-  const title = plain(report.paperTitle, 80);
+  // N10: a student-sent title (no server key to name the paper) is marked as theirs; it was scrubbed like the reason when stored.
+  const title = plain(report.paperTitle, 80) + (report.paperTitle && report.paperTitleSource === 'student' ? ' (title as sent by the student)' : '');
   const code = plain(report.paperCode || report.worksheetId, 60);
   const paper = `${title ? `${title} · ` : ''}${code} (${[product, kind].filter(Boolean).join(' ')})`;
   const rows = Array.isArray(report.rows) ? report.rows : [];
@@ -68,7 +96,10 @@ function buildReportMessage({ student = {}, report = {} } = {}) {
 }
 
 // Held in objects (the studentDataMap drift guard reads `.collection(UPPER_CONST)` as a TOP-LEVEL collection name).
-const COLLECTIONS = Object.freeze({ markingReports: 'markingReports', packEntitlements: 'packEntitlements', subscriptions: 'subscriptions' });
+const COLLECTIONS = Object.freeze({ markingReports: 'markingReports', packEntitlements: 'packEntitlements', subscriptions: 'subscriptions', gradingResults: 'gradingResults', sessionRecords: 'sessionRecords' });
+const SEGMENTS = Object.freeze({ attempts: 'attempts', perQuestion: 'perQuestion' });
+/** Review N7: how many OPEN reports get their stored marks read per admin list (bounded reads). */
+const STORED_READ_CAP = 30;
 const OPEN_FIELD = 'markingReportsOpen';
 const OPEN_CAP = 3;
 const MAX_QUESTIONS = 10;
@@ -111,7 +142,8 @@ function validateReport(body) {
   if (reason.length < REASON_MIN) return { ok: false, error: 'Write a short reason (a few words is enough).' };
   const paperCode = typeof b.paperCode === 'string' && PAPER_CODE.test(b.paperCode.trim()) ? b.paperCode.trim() : null;
   // The paper's title as the student's page shows it ("Maths Full-Length Test 1"); display only (the owner's message + the card).
-  const paperTitle = typeof b.paperTitle === 'string' ? oneLine(b.paperTitle, 80) || null : null;
+  // Review N10: scrubbed EXACTLY like the reason (scrubChallenge: emails / long numbers removed, control characters collapsed).
+  const paperTitle = typeof b.paperTitle === 'string' ? scrubChallenge(b.paperTitle).slice(0, 80) || null : null;
   const rows = (Array.isArray(b.rows) ? b.rows : [])
     .filter((r) => r && typeof r === 'object' && Number.isInteger(r.q) && questions.includes(r.q))
     .slice(0, MAX_QUESTIONS)
@@ -122,6 +154,27 @@ function validateReport(body) {
       note: scrubChallenge(oneLine(r.note, NOTE_MAX)).slice(0, NOTE_MAX),
     }));
   return { ok: true, value: { worksheetId, kind, questions, reason, paperCode, paperTitle, rows } };
+}
+
+/** The stored rows { q, awarded, total, note } of `questions` from a grade response body (object or JSON string). PURE. */
+function rowsFromResponse(body, questions) {
+  let parsed = body;
+  if (typeof body === 'string') {
+    try {
+      parsed = JSON.parse(body);
+    } catch {
+      return null;
+    }
+  }
+  const results = parsed && Array.isArray(parsed.results) ? parsed.results : null;
+  if (!results) return null;
+  const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+  return questions.map((q) => {
+    const r = results.find((x) => x && x.qNumber === q);
+    if (!r) return { q, awarded: null, total: null, note: 'not in the stored result' };
+    const unread = r.couldNotRead === true || !!r.notGraded;
+    return { q, awarded: unread ? null : num(r.marksAwarded), total: num(r.totalMarks), note: oneLine(unread ? r.note || 'not marked (could not read / not received)' : r.teacherNote || '', NOTE_MAX) };
+  });
 }
 
 /** The student-facing view of one report. PURE. */
@@ -202,6 +255,9 @@ function createMarkingReports(deps = {}) {
       emit('marking_reports.refused.not_entitled');
       return send(res, 403, { ok: false, error: 'Reports are for Test Series and Board Pass papers.' });
     }
+    // Review N10: the title the server can derive from the paper key wins; the student's (scrubbed) text is only a labelled fallback.
+    const derived = serverPaperTitle(state ? state.key : null, r.worksheetId);
+    const titleOf = derived ? { title: derived, source: 'server' } : r.paperTitle ? { title: r.paperTitle, source: 'student' } : { title: null, source: null };
     const nowMs = now();
     const id = `${uid}_${nowMs.toString(36)}_${require('node:crypto').randomBytes(3).toString('hex')}`;
     const userRef = db.collection(COLLECTIONS.packEntitlements).doc(uid);
@@ -218,7 +274,8 @@ function createMarkingReports(deps = {}) {
           worksheetId: r.worksheetId,
           kind: r.kind,
           paperCode: r.paperCode,
-          paperTitle: r.paperTitle,
+          paperTitle: titleOf.title,
+          paperTitleSource: titleOf.source,
           paperKey: state ? state.key : null,
           product: state ? state.product : premium ? 'board_pass' : null,
           questions: r.questions,
@@ -239,7 +296,7 @@ function createMarkingReports(deps = {}) {
       return send(res, 429, { ok: false, code: 'too_many_open', error: `You have ${OPEN_CAP} reports waiting for an answer. We'll reply to those first.` });
     }
     emit('marking_reports.created');
-    notifyOwner(uid, { ...r, product: state ? state.product : premium ? 'board_pass' : null }); // fire and forget: never awaited
+    notifyOwner(uid, { ...r, paperTitle: titleOf.title, paperTitleSource: titleOf.source, product: state ? state.product : premium ? 'board_pass' : null }); // fire and forget: never awaited
     return send(res, 200, { ok: true, id });
   }
 
@@ -331,6 +388,42 @@ function createMarkingReports(deps = {}) {
     }
   }
 
+  /**
+   * Review N7 - the STORED marks of the reported questions, read on the server (never the browser's copy):
+   *   1. "server": the server's own grading record for this paper (gradingResults/{uid}/attempts, the latest finished job whose
+   *      check was held on this paper key - server-only, but kept about 24 h);
+   *   2. "saved":  the latest saved result for this sitting (sessionRecords/{uid}/perQuestion where worksheetId == the report's),
+   *      which our server or the student's app writes.
+   * -> { source, rows, atMs } | null (nothing found / unreadable). Never throws.
+   */
+  async function storedMarksOf(v) {
+    const uid = docId(v.uid);
+    const questions = Array.isArray(v.questions) ? v.questions.filter((n) => Number.isInteger(n)) : [];
+    if (!uid || questions.length === 0) return null;
+    const db = store();
+    try {
+      if (typeof v.paperKey === 'string' && v.paperKey) {
+        const snap = await db.collection(COLLECTIONS.gradingResults).doc(uid).collection(SEGMENTS.attempts).where('job.deferred.testSeries.paper', '==', v.paperKey).get();
+        const jobs = (snap && Array.isArray(snap.docs) ? snap.docs : [])
+          .map((d) => (d.data() || {}).job)
+          .filter((j) => j && j.final && (j.state === 'done' || j.state === 'interrupted'))
+          .sort((a, b) => (Number(b.doneAtMs || b.interruptedAtMs) || 0) - (Number(a.doneAtMs || a.interruptedAtMs) || 0));
+        const rows = jobs.length ? rowsFromResponse(jobs[0].final, questions) : null;
+        if (rows) return { source: 'server', rows, atMs: Number(jobs[0].doneAtMs || jobs[0].interruptedAtMs) || null };
+      }
+    } catch {
+      /* fall through to the saved result */
+    }
+    try {
+      const snap = await db.collection(COLLECTIONS.sessionRecords).doc(uid).collection(SEGMENTS.perQuestion).where('worksheetId', '==', v.worksheetId).get();
+      const docs = (snap && Array.isArray(snap.docs) ? snap.docs : []).map((d) => d.data() || {}).sort((a, b) => (Number(b.gradedAt) || 0) - (Number(a.gradedAt) || 0));
+      const rows = docs.length ? rowsFromResponse(docs[0].response, questions) : null;
+      return rows ? { source: 'saved', rows, atMs: Number(docs[0].gradedAt) || null } : null;
+    } catch {
+      return null;
+    }
+  }
+
   /** GET /api/admin/marking-reports */
   async function adminList(req, res) {
     if (!(await adminGate(req, res))) return;
@@ -346,16 +439,21 @@ function createMarkingReports(deps = {}) {
           paperKey: typeof v.paperKey === 'string' ? v.paperKey : null,
           reason: typeof v.reason === 'string' ? v.reason : '',
           paperTitle: typeof v.paperTitle === 'string' ? v.paperTitle : null,
+          paperTitleSource: v.paperTitleSource === 'server' || v.paperTitleSource === 'student' ? v.paperTitleSource : null,
           rows: Array.isArray(v.rows) ? v.rows : [],
         };
       });
       rows.sort((a, b) => (a.status === b.status ? (b.createdAtMs || 0) - (a.createdAtMs || 0) : a.status === 'open' ? -1 : 1));
       const shown = rows.slice(0, 100);
+      // N7: the stored marks, for OPEN reports only (bounded); a read failure leaves `stored` null ("could not read").
+      const raw = new Map((snap && Array.isArray(snap.docs) ? snap.docs : []).map((d) => [d.id, d.data() || {}]));
+      const stored = new Map();
+      for (const r of shown.filter((x) => x.status === 'open').slice(0, STORED_READ_CAP)) stored.set(r.id, await storedMarksOf(raw.get(r.id) || {}));
       const emails = new Map();
       for (const r of shown) if (r.uid && !emails.has(r.uid)) emails.set(r.uid, await emailOf(r.uid));
       return send(res, 200, {
         ok: true,
-        items: shown.map((r) => ({ ...r, student: emails.get(r.uid) || null })),
+        items: shown.map((r) => ({ ...r, student: emails.get(r.uid) || null, ...(stored.has(r.id) ? { stored: stored.get(r.id) } : {}) })),
         open: rows.filter((r) => r.status === 'open').length,
       });
     } catch (e) {
@@ -450,6 +548,7 @@ function isMarkingReportsPath(method, reqPath) {
 module.exports = {
   createMarkingReports,
   buildReportMessage,
+  serverPaperTitle,
   maskEmail,
   ADMIN_REPORTS_URL,
   NOTIFY_TIMEOUT_MS,
@@ -460,4 +559,5 @@ module.exports = {
   OPEN_FIELD,
   MAX_QUESTIONS,
   COLLECTIONS,
+  rowsFromResponse,
 };

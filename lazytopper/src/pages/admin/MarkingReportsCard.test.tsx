@@ -50,6 +50,28 @@ describe("MarkingReportsCard", () => {
     await waitFor(() => expect(screen.getByTestId("mr-resolved-u1_abc_1").textContent).toContain("Free re-mark given"));
   });
 
+  it("N7: shows the STORED marks (labelled by source) next to the browser's, flags a difference, and always says to check first", async () => {
+    const stored = { source: "server", atMs: 1765000000000, rows: [{ q: 21, awarded: 2, total: 3, note: "Sign slip." }, { q: 26, awarded: null, total: 5, note: "not marked" }] };
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, status: 200, json: async () => ({ ok: true, items: [item({ stored, paperTitle: "Mock from student", paperTitleSource: "student" })], open: 1 }) })));
+    render(<MarkingReportsCard getToken={async () => "tok"} />);
+    fireEvent.click(screen.getByTestId("mr-load"));
+    await waitFor(() => expect(screen.getByTestId("mr-stored-u1_abc_1")).toBeTruthy());
+    const box = screen.getByTestId("mr-stored-u1_abc_1");
+    expect(box.textContent).toContain("Check the stored result before granting a free re-mark.");
+    expect(box.textContent).toContain("Stored marks (our server's grading record)");
+    expect(screen.getByTestId("mr-stored-u1_abc_1-q21").textContent).toContain("differs from what the browser sent (1/3)");
+    expect(screen.getByTestId("mr-stored-u1_abc_1-q26").textContent).toContain("Q26: not marked/5");
+    expect(screen.getByText(/Marks the student's browser sent \(not verified\)/)).toBeTruthy();
+    expect(screen.getByText(/\(title as sent by the student\)/)).toBeTruthy();
+  });
+
+  it("N7: a stored result that could not be read says so", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, status: 200, json: async () => ({ ok: true, items: [item({ stored: null })], open: 1 }) })));
+    render(<MarkingReportsCard getToken={async () => "tok"} />);
+    fireEvent.click(screen.getByTestId("mr-load"));
+    await waitFor(() => expect(screen.getByTestId("mr-stored-u1_abc_1").textContent).toContain("could not be read"));
+  });
+
   it("labels a Board Pass chapter test paper", () => {
     expect(reportPaperLabel({ product: "board_pass", paperCode: null, kind: "chapter-test", worksheetId: "ct-mz9k2a-a1" })).toBe("Board Pass · ct-mz9k2a-a1 (Chapter Test)");
   });
