@@ -74,6 +74,7 @@ import { seoPageHeadForPath, seoPageJsonLd } from "../../src/components/seoPages
 import { faqJsonLdForPath } from "../../src/components/seo/faqContent";
 import { packsAnswerJsonLd } from "../../src/components/seo/packsProductLd";
 import { testimonialVideoJsonLdFor } from "./testimonialVideoJsonLd";
+import { C12_SEO_HEADS, c12SeoOn, c12SeoUrl, withC12Llms, withC12Sitemap } from "../../src/classes/class12/class12Seo";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const LAZYTOPPER_ROOT = resolve(here, "..", "..");
@@ -903,6 +904,44 @@ async function resolveBasename(): Promise<string> {
   return base.endsWith("/") ? base.slice(0, -1) : base;
 }
 
+/**
+ * C12-SEO-1 (owner 13 Dec 2026) - the Class 12 pages become visible to search engines at the launch, and not before.
+ *
+ * ★ GATED BY THE SAME FLAG AS CLASS 12 SALES, READ FROM THE BUILD'S ENV. VITE_TS_C12_ENABLED is a build-time variable (Vite inlines
+ * it into the bundle from the same process env this script runs in), so the build that switches sales on is the build that makes
+ * the pages indexable, and a build with it off emits nothing here: every /class-12 URL then keeps falling through vercel.json's
+ * rewrite to the noindex `__shell.html`. With it on, for each page in class12Seo.ts this writes both file shapes (as the Class 10
+ * heads above; Vercel serves a file before a rewrite) stamped from the indexable template, and adds the Class 12 URLs to the BUILT
+ * sitemap.xml and llms.txt. The committed public/ files stay Class 10 only, so every Class 10 guard reads exactly what it read.
+ * No JSON-LD: the Class 10 Test Series page carries none either. Returns the files written.
+ */
+export function writeClass12Seo(outDir: string, template: string, flag: string | undefined): string[] {
+  if (!c12SeoOn(flag)) {
+    // eslint-disable-next-line no-console
+    console.log("C12_SEO: off (VITE_TS_C12_ENABLED is not 1) - Class 12 pages stay noindex, sitemap/llms unchanged");
+    return [];
+  }
+  const written: string[] = [];
+  for (const [path, head] of Object.entries(C12_SEO_HEADS)) {
+    const html = applyHead(template, { path, url: c12SeoUrl(path), title: head.title, description: head.description });
+    const relative = path.replace(/^\//, "");
+    for (const target of [`${relative}.html`, join(relative, "index.html")]) {
+      const file = join(outDir, target);
+      mkdirSync(dirname(file), { recursive: true });
+      writeFileSync(file, html, "utf8");
+      written.push(target.replace(/\\/g, "/"));
+    }
+  }
+  for (const [name, add] of [["sitemap.xml", withC12Sitemap], ["llms.txt", withC12Llms]] as const) {
+    const file = join(outDir, name);
+    if (!existsSync(file)) throw new Error(`C12_SEO: no built ${name} at ${file} - the Class 12 URLs would be advertised nowhere`);
+    writeFileSync(file, add(readFileSync(file, "utf8")), "utf8");
+  }
+  // eslint-disable-next-line no-console
+  console.log(`C12_SEO: on - pages=${written.length / 2} files=${written.length} + sitemap.xml + llms.txt`);
+  return written;
+}
+
 async function main(): Promise<void> {
   const outDir = await resolveOutDir();
   const basename = await resolveBasename();
@@ -955,6 +994,9 @@ async function main(): Promise<void> {
       written.push(target.replace(/\\/g, "/"));
     }
   }
+
+  // C12-SEO-1: kept out of `written`, so the Class 10 STATIC_HEADS line below reads exactly as before.
+  writeClass12Seo(outDir, template, process.env.VITE_TS_C12_ENABLED);
 
   // ★ NAMES ITS SUBJECT ON EVERY RUN, GREEN INCLUDED. A run that silently wrote
   // nothing — an empty path list, a template that stopped matching — must be

@@ -18,6 +18,7 @@ vi.mock("../../lib/testSeriesC12/c12Checkout", async (orig) => ({
 
 import Class12App from "./Class12App";
 import { C12_PRODUCT_INFO } from "../../lib/testSeriesC12/c12Products";
+import { C12_SEO_HEADS } from "./class12Seo";
 
 const mine = { packs: [] as Array<{ packId: string; sku: string }>, c12: undefined as unknown };
 
@@ -115,5 +116,29 @@ describe("C12-ANNOUNCE-1 · /class-12/pricing (the two Class 12 Maths Test Serie
     expect(within(app).queryByTestId("c12-ts-buy")).toBeNull();
     expect(within(app).getByTestId("c12-pricing-details-applied").textContent).toContain("Open your tests");
     expect(await within(screen.getByTestId("c12-pricing-card-standard")).findByTestId("c12-ts-buy")).toBeTruthy();
+  });
+});
+
+describe("C12-SEO-1 · /class-12/pricing head", () => {
+  afterEach(() => {
+    document.head.querySelectorAll('meta[name="robots"], link[rel="canonical"], meta[name="description"]').forEach((m) => m.remove());
+  });
+
+  it("flag on: index,follow, self-canonical, its search title", async () => {
+    vi.stubEnv("VITE_TS_C12_ENABLED", "1");
+    renderAt("/class-12/pricing");
+    await waitFor(() =>
+      expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute("href")).toBe("https://www.lazytopper.com/class-12/pricing"),
+    );
+    expect(document.head.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("index, follow");
+    expect(document.title).toBe(C12_SEO_HEADS["/class-12/pricing"].title);
+  });
+
+  it("flag off: the coming-soon pricing page stays noindex", async () => {
+    vi.stubEnv("VITE_TS_C12_ENABLED", "");
+    renderAt("/class-12/pricing");
+    await screen.findByTestId("c12-pricing-soon");
+    expect(document.head.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("noindex, follow");
+    expect(document.head.querySelector('link[rel="canonical"]')).toBeNull();
   });
 });

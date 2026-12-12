@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
@@ -6,6 +6,7 @@ import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 
 import Class12App from "./Class12App";
 import { CLASS12_ROBOTS } from "./Class12Page";
+import { C12_SEO_HEADS } from "./class12Seo";
 import { setMatchMediaMatches } from "../../test/setup";
 
 function LocationProbe() {
@@ -226,5 +227,46 @@ describe("C12 S2 · Maths Exam Trends per paper", () => {
       const src = readFileSync(resolve(__dirname, f), "utf8");
       expect(src, f).not.toMatch(/questionBanks|firebase|firestore|razorpay|grade(Structured|Service)|checkSolution|subscription/i);
     }
+  });
+});
+
+describe("C12-SEO-1 · indexable at launch (VITE_TS_C12_ENABLED=1)", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    document.head.querySelectorAll('link[rel="canonical"], meta[name="description"], meta[property^="og:"], meta[name^="twitter:"]').forEach((m) => m.remove());
+  });
+
+  it("flag on: a listed page is index,follow with its own canonical, description and og tags; leaving restores the head", () => {
+    vi.stubEnv("VITE_TS_C12_ENABLED", "1");
+    const canonical = document.createElement("link");
+    canonical.setAttribute("rel", "canonical");
+    canonical.setAttribute("href", "https://www.lazytopper.com/");
+    document.head.appendChild(canonical);
+    const view = renderAt("/class-12/maths");
+    const head = C12_SEO_HEADS["/class-12/maths"];
+    expect(document.head.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("index, follow");
+    expect(canonical.getAttribute("href")).toBe("https://www.lazytopper.com/class-12/maths");
+    expect(document.head.querySelector('meta[property="og:url"]')?.getAttribute("content")).toBe("https://www.lazytopper.com/class-12/maths");
+    expect(document.head.querySelector('meta[name="description"]')?.getAttribute("content")).toBe(head.description);
+    expect(document.head.querySelector('meta[property="og:title"]')?.getAttribute("content")).toBe(head.title);
+    expect(document.title).toBe(head.title);
+    view.unmount();
+    expect(canonical.getAttribute("href")).toBe("https://www.lazytopper.com/");
+    expect(document.head.querySelector('meta[name="robots"]')).toBeNull();
+  });
+
+  it("flag on: a page not in the list (a paper's home) stays noindex and keeps its own title", () => {
+    vi.stubEnv("VITE_TS_C12_ENABLED", "1");
+    renderAt("/class-12/maths/standard");
+    expect(document.head.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe(CLASS12_ROBOTS);
+    expect(document.head.querySelector('link[rel="canonical"]')).toBeNull();
+    expect(document.title).toBe("Class 12 Standard Mathematics | LazyTopper");
+  });
+
+  it("flag off: even a listed page stays noindex with no Class 12 canonical", () => {
+    vi.stubEnv("VITE_TS_C12_ENABLED", "0");
+    renderAt("/class-12");
+    expect(document.head.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe(CLASS12_ROBOTS);
+    expect(document.head.querySelector('link[rel="canonical"]')).toBeNull();
   });
 });

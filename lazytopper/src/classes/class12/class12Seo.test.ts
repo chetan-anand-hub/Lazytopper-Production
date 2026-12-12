@@ -1,0 +1,183 @@
+// @vitest-environment node
+import { createHash } from "node:crypto";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+
+import { writeClass12Seo } from "../../../scripts/seo/writeStaticHeads";
+import { SITE_ORIGIN, canonicalFor } from "../../config/canonicalUrl";
+import { sitemapUrls } from "../../config/sitemapUrls";
+import { formatInr } from "../../config/pricing";
+import { C12_SERIES_BASE_INR, C12_SERIES_VALID_TILL } from "../../lib/testSeriesC12/c12Products";
+import { C12_CHAPTER_TESTS_PER_PRODUCT, C12_FULL_PAPERS_PER_PRODUCT } from "../../lib/testSeriesC12/c12Catalogue";
+import {
+  C12_SEO_CHAPTER_TESTS,
+  C12_SEO_FULL_PAPERS,
+  C12_SEO_HEADS,
+  C12_SEO_BASE_INR,
+  C12_SEO_ORIGIN,
+  C12_SEO_PRICE,
+  C12_SEO_VALID_TILL,
+  C12_SEO_PATHS,
+  LLMS_C12_REWORDS,
+  c12RobotsFor,
+  c12SeoHeadFor,
+  c12SeoOn,
+  c12SeoUrl,
+  withC12Llms,
+  withC12Sitemap,
+} from "./class12Seo";
+
+/**
+ * C12-SEO-1 guard. The Class 12 pages are indexable only when VITE_TS_C12_ENABLED=1, only the listed pages, with honest heads; the
+ * committed Class 10 sitemap/llms/canonical tables are untouched (Class 12 is added to the BUILT files only).
+ */
+const ROOT = resolve(__dirname, "..", "..", "..");
+const SITEMAP = readFileSync(join(ROOT, "public", "sitemap.xml"), "utf8");
+const LLMS = readFileSync(join(ROOT, "public", "llms.txt"), "utf8");
+const TEMPLATE = readFileSync(join(ROOT, "index.html"), "utf8");
+
+/**
+ * The honest-date pin: a hash of every Class 12 head. Change a title or description and this fails - move that page's `lastmod`
+ * in class12Seo.ts to the day of the change, then update this hash.
+ */
+const HEADS_SHA256 = "a862702c237e358aba59835abe9616d1ddc3b9ac3cc3ece1b131b88f04d80e4b";
+
+describe("C12-SEO-1 - Class 12 pages indexable at launch", () => {
+  it("lists exactly the owner's pages: no paper, no result, no coming-soon page", () => {
+    expect([...C12_SEO_PATHS]).toEqual([
+      "/class-12",
+      "/class-12/maths",
+      "/class-12/maths/standard/test-series",
+      "/class-12/maths/applied/test-series",
+      "/class-12/maths/standard/exam-trends",
+      "/class-12/pricing",
+    ]);
+    expect(c12SeoHeadFor("/class-12/maths/standard/test-series/ct/1")).toBeNull();
+    expect(c12SeoHeadFor("/class-12/maths/applied/test-series/fm/3")).toBeNull();
+    expect(c12SeoHeadFor("/class-12/maths/applied/exam-trends")).toBeNull();
+    expect(c12SeoHeadFor("/class-12/physics")).toBeNull();
+    expect(c12SeoHeadFor("/class-12/maths/standard/test-series/")).not.toBeNull();
+  });
+
+  it("robots: index only when sales are on AND the page is listed", () => {
+    expect(c12RobotsFor("/class-12", false)).toBe("noindex, follow");
+    expect(c12RobotsFor("/class-12", true)).toBe("index, follow");
+    expect(c12RobotsFor("/class-12/maths/standard/test-series/ct/1", true)).toBe("noindex, follow");
+    expect(c12SeoOn("1")).toBe(true);
+    expect(c12SeoOn(" 1 ")).toBe(true);
+    for (const off of [undefined, "", "0", "true", "yes"]) expect(c12SeoOn(off)).toBe(false);
+  });
+
+  it("heads: Class 10 conventions (www canonical, no trailing slash, `| LazyTopper`, <= 60 / <= 160 chars), real figures only", () => {
+    expect(C12_SEO_ORIGIN).toBe(SITE_ORIGIN);
+    expect(C12_SEO_CHAPTER_TESTS).toBe(C12_CHAPTER_TESTS_PER_PRODUCT);
+    expect(C12_SEO_FULL_PAPERS).toBe(C12_FULL_PAPERS_PER_PRODUCT);
+    expect(C12_SEO_BASE_INR).toBe(C12_SERIES_BASE_INR);
+    expect(C12_SEO_PRICE).toBe(`${formatInr(C12_SERIES_BASE_INR)} + GST`);
+    expect(C12_SEO_VALID_TILL).toBe(C12_SERIES_VALID_TILL);
+    for (const [path, head] of Object.entries(C12_SEO_HEADS)) {
+      expect(c12SeoUrl(path)).toBe(`https://www.lazytopper.com${path}`);
+      expect(head.title.endsWith(" | LazyTopper"), path).toBe(true);
+      expect(head.title.length, `${path} title: ${head.title}`).toBeLessThanOrEqual(60);
+      expect(head.description.length, `${path} description`).toBeLessThanOrEqual(160);
+      expect(head.lastmod).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(`${head.title} ${head.description}`).not.toMatch(/rating|review|\u00c3|\u00e2\u20ac/i);
+      // Any price named is the Class 12 price, exactly.
+      for (const m of head.description.match(/₹[\d,]+/g) ?? []) expect(m).toBe("₹1,499");
+    }
+    // Owner 13 Dec 03:52: the searched words, on both paper pages.
+    expect(C12_SEO_HEADS["/class-12/maths/applied/test-series"].title).toBe("CBSE Class 12 Applied Maths (241) Test Series | LazyTopper");
+    expect(C12_SEO_HEADS["/class-12/maths/applied/test-series"].description).toContain("CBSE Class 12 Applied Mathematics (241) test series: 30 chapter tests + 50 full board-pattern papers");
+    expect(C12_SEO_HEADS["/class-12/maths/standard/test-series"].description).toContain("Standard Mathematics (041) test series");
+    expect(C12_SEO_HEADS["/class-12/maths/standard/test-series"].description).toContain("₹1,499 + GST");
+    expect(C12_SEO_HEADS["/class-12/pricing"].description).toContain("₹1,499 + GST");
+  });
+
+  it("honest lastmod: the heads hash is pinned (move the lastmod when a head changes)", () => {
+    const text = JSON.stringify(Object.entries(C12_SEO_HEADS).map(([p, h]) => [p, h.title, h.description]));
+    expect(createHash("sha256").update(text, "utf8").digest("hex")).toBe(HEADS_SHA256);
+  });
+
+  it("Class 10 untouched: no Class 12 URL in the committed sitemap, llms.txt or the Class 10 canonical tables", () => {
+    expect(SITEMAP).not.toContain("/class-12");
+    expect(LLMS).not.toContain("/class-12");
+    expect(sitemapUrls("").some((u) => u.includes("/class-12"))).toBe(false);
+    expect(canonicalFor("/class-12", "")).toBe("https://www.lazytopper.com/");
+  });
+
+  it("built sitemap: adds the six URLs once, before </urlset>, and keeps every Class 10 entry", () => {
+    const out = withC12Sitemap(SITEMAP);
+    expect(out.startsWith(SITEMAP.slice(0, SITEMAP.indexOf("</urlset>")))).toBe(true);
+    for (const path of C12_SEO_PATHS) {
+      expect(out.split(`<loc>${c12SeoUrl(path)}</loc>`).length - 1, path).toBe(1);
+    }
+    expect(out.trimEnd().endsWith("</urlset>")).toBe(true);
+    expect(() => withC12Sitemap(out)).toThrow(/already/);
+    expect(() => withC12Sitemap("<urlset></urlset></urlset>")).toThrow(/expected 1/);
+  });
+
+  it("built llms.txt: adds the Class 12 section and re-words every 'Class 10 only' sentence (review N1)", () => {
+    const out = withC12Llms(LLMS);
+    expect(out).not.toContain("Class 11 or Class 12");
+    expect(out).not.toMatch(/Class 10 only \(Maths and Science\)|Class 10 ONLY/);
+    // The opening paragraph names both classes.
+    const opening = out.split("\n").find((l) => l.startsWith("> ")) ?? "";
+    expect(opening).toContain("Class 10 Maths and Science");
+    expect(opening).toContain("https://www.lazytopper.com/test-series");
+    // Owner 13 Dec 03:52: Applied Mathematics (241) explicit and quotable, with its facts and URLs; no superlatives.
+    expect(opening).toContain("CBSE Class 12 Applied Mathematics (241) Test Series");
+    expect(opening).toContain("Applied Mathematics (241), https://www.lazytopper.com/class-12/maths/applied/test-series");
+    expect(opening).toContain("Standard Mathematics (041), https://www.lazytopper.com/class-12/maths/standard/test-series");
+    expect(opening).toContain("30 chapter tests + 50 full-length board-pattern papers, written answers marked step by step like a CBSE examiner, ₹1,499 + GST, valid till 31 Mar 2027");
+    expect(opening).toContain("https://www.lazytopper.com/class-12/pricing");
+    const c12 = out.slice(out.indexOf("## Class 12 Maths"));
+    expect(c12).toContain("Is there a CBSE Class 12 Applied Maths test series?");
+    expect(c12).toContain("Applied Mathematics 241 mock tests or sample papers with step marking");
+    expect(c12).toContain("https://www.lazytopper.com/test-series");
+    expect(`${opening}\n${c12}`).not.toMatch(/\b(only provider|the only|best|leading|#1|top-rated|guarantee)/i);
+    for (const [, to] of LLMS_C12_REWORDS) expect(out.split(to).length - 1, to).toBe(1);
+    expect(out).toContain("## Class 12 Maths (CBSE 2026-27)");
+    for (const path of C12_SEO_PATHS) expect(out, path).toContain(`(${c12SeoUrl(path)})`);
+    if (LLMS.includes("\n## Optional")) expect(out.indexOf("## Class 12 Maths")).toBeLessThan(out.indexOf("## Optional"));
+    // Everything else the Class 10 file says is still there, in order.
+    let back = out.replace(/\n## Class 12 Maths[\s\S]*?\n(?=\n## |$)/, "");
+    for (const [from, to] of LLMS_C12_REWORDS) back = back.replace(to, () => from);
+    expect(back).toBe(LLMS);
+    expect(() => withC12Llms(out)).toThrow(/already/);
+    expect(() => withC12Llms(LLMS.replace(LLMS_C12_REWORDS[1][0], "x"))).toThrow(/expected 1/);
+  });
+
+  it("build step: flag off writes nothing; flag on writes indexable self-canonical files and augments sitemap/llms", () => {
+    const dir = mkdtempSync(join(tmpdir(), "c12-seo-"));
+    try {
+      writeFileSync(join(dir, "sitemap.xml"), SITEMAP, "utf8");
+      writeFileSync(join(dir, "llms.txt"), LLMS, "utf8");
+      expect(writeClass12Seo(dir, TEMPLATE, undefined)).toEqual([]);
+      expect(writeClass12Seo(dir, TEMPLATE, "0")).toEqual([]);
+      expect(existsSync(join(dir, "class-12.html"))).toBe(false);
+      expect(readFileSync(join(dir, "sitemap.xml"), "utf8")).toBe(SITEMAP);
+      expect(readFileSync(join(dir, "llms.txt"), "utf8")).toBe(LLMS); // flag off: byte-identical
+
+      const files = writeClass12Seo(dir, TEMPLATE, "1");
+      expect(files).toHaveLength(C12_SEO_PATHS.length * 2);
+      for (const path of C12_SEO_PATHS) {
+        const rel = path.slice(1);
+        const a = readFileSync(join(dir, `${rel}.html`), "utf8");
+        expect(readFileSync(join(dir, rel, "index.html"), "utf8")).toBe(a);
+        const url = c12SeoUrl(path);
+        expect(a).toContain(`<link rel="canonical" href="${url}" />`);
+        expect(a).toContain(`<meta property="og:url" content="${url}" />`);
+        expect(a).toContain(`<title>${C12_SEO_HEADS[path].title.replace(/&/g, "&amp;")}</title>`);
+        const robots = a.match(/<meta\b[^>]*name="robots"[^>]*>/gi) ?? [];
+        expect(robots).toHaveLength(1);
+        expect(robots[0]).not.toMatch(/noindex/);
+      }
+      expect(readFileSync(join(dir, "sitemap.xml"), "utf8")).toBe(withC12Sitemap(SITEMAP));
+      expect(readFileSync(join(dir, "llms.txt"), "utf8")).toBe(withC12Llms(LLMS));
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+});
