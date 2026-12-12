@@ -30,3 +30,12 @@ is two rows `<qno>A` / `<qno>B`.
   tuples), `authoredKeyBalance.guard.test.ts` (40% rule, no run of 3, no key cycle; A-R rows use all four keys with 15–35% false Reasons).
 - Every authored t-test is two-tailed with n ≤ 26 and prints its table value; the stem states the divisor convention for s, never the formula.
 - Generator, verifier and review files: `outputs/c12-amath/authored1/` (scripts/, verify_output.txt, lane_rows.json, ROUND2_LOG.md).
+
+## LazyTopper-authored rows, batch 2 (C12-AMATH-AUTHORED-2, 12 Dec 2026)
+
+- Files: `numerical-problems.authored.ts`, `modulo-arithmetic.authored.ts`, `matrices.authored.ts`, `poisson-distribution.authored.ts`,
+  `probability-distributions.authored.ts`, `differential-equations.authored.ts` (580 rows; ids `C12A-LT-<NP|MOD|MAT|POI|PD|DE>-NNN`), same
+  conventions and guards as batch 1. A-R: 30 per chapter counting the chapter's official A-R; keys use all four letters with (C) at 15–35%.
+- Every e⁻ᵐ, log or root a question needs is printed in the stem (4 decimal places, or 4 significant figures below 0.1).
+- 241 limits: no trigonometry; differential equations are formation and variable separable only (no inverse-trig integrals).
+- Generator, verifier (`verify.py`, 580 rows, 0 failures) and lane JSON: `outputs/c12-amath/authored2/`.
