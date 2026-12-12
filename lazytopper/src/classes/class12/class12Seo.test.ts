@@ -20,7 +20,7 @@ import {
   C12_SEO_PRICE,
   C12_SEO_VALID_TILL,
   C12_SEO_PATHS,
-  LLMS_C12_DENIAL_LAUNCHED,
+  LLMS_C12_REWORDS,
   c12RobotsFor,
   c12SeoHeadFor,
   c12SeoOn,
@@ -114,18 +114,24 @@ describe("C12-SEO-1 - Class 12 pages indexable at launch", () => {
     expect(() => withC12Sitemap("<urlset></urlset></urlset>")).toThrow(/expected 1/);
   });
 
-  it("built llms.txt: adds the Class 12 section and drops the 'does not cover Class 12' claim", () => {
+  it("built llms.txt: adds the Class 12 section and re-words every 'Class 10 only' sentence (review N1)", () => {
     const out = withC12Llms(LLMS);
     expect(out).not.toContain("Class 11 or Class 12");
-    expect(out).toContain(LLMS_C12_DENIAL_LAUNCHED);
+    expect(out).not.toMatch(/Class 10 only \(Maths and Science\)|Class 10 ONLY/);
+    // The opening paragraph names both classes.
+    const opening = out.split("\n").find((l) => l.startsWith("> ")) ?? "";
+    expect(opening).toContain("Class 12 Maths Test Series (Standard 041 and Applied 241)");
+    expect(opening).toContain("Class 10 Maths and Science");
+    for (const [, to] of LLMS_C12_REWORDS) expect(out.split(to).length - 1, to).toBe(1);
     expect(out).toContain("## Class 12 Maths (CBSE 2026-27)");
     for (const path of C12_SEO_PATHS) expect(out, path).toContain(`(${c12SeoUrl(path)})`);
     if (LLMS.includes("\n## Optional")) expect(out.indexOf("## Class 12 Maths")).toBeLessThan(out.indexOf("## Optional"));
     // Everything else the Class 10 file says is still there, in order.
-    expect(out.replace(/\n## Class 12 Maths[\s\S]*?\n(?=\n## |$)/, "").replace(LLMS_C12_DENIAL_LAUNCHED, "X")).toBe(
-      LLMS.replace("It does not cover Class 9, Class 11 or Class 12, and the Answer Checker", "X"),
-    );
+    let back = out.replace(/\n## Class 12 Maths[\s\S]*?\n(?=\n## |$)/, "");
+    for (const [from, to] of LLMS_C12_REWORDS) back = back.replace(to, () => from);
+    expect(back).toBe(LLMS);
     expect(() => withC12Llms(out)).toThrow(/already/);
+    expect(() => withC12Llms(LLMS.replace(LLMS_C12_REWORDS[1][0], "x"))).toThrow(/expected 1/);
   });
 
   it("build step: flag off writes nothing; flag on writes indexable self-canonical files and augments sitemap/llms", () => {
@@ -137,6 +143,7 @@ describe("C12-SEO-1 - Class 12 pages indexable at launch", () => {
       expect(writeClass12Seo(dir, TEMPLATE, "0")).toEqual([]);
       expect(existsSync(join(dir, "class-12.html"))).toBe(false);
       expect(readFileSync(join(dir, "sitemap.xml"), "utf8")).toBe(SITEMAP);
+      expect(readFileSync(join(dir, "llms.txt"), "utf8")).toBe(LLMS); // flag off: byte-identical
 
       const files = writeClass12Seo(dir, TEMPLATE, "1");
       expect(files).toHaveLength(C12_SEO_PATHS.length * 2);

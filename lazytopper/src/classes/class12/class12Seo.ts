@@ -134,10 +134,28 @@ export function withC12Sitemap(xml: string): string {
   return xml.replace("</urlset>", `${c12SitemapEntries()}\n</urlset>`);
 }
 
-/** The Class 10 llms.txt sentence that denies Class 12, and what it reads once Class 12 is on sale. */
-export const LLMS_C12_DENIAL = "It does not cover Class 9, Class 11 or Class 12, and the Answer Checker";
-export const LLMS_C12_DENIAL_LAUNCHED =
-  "It does not cover Class 9 or Class 11; for Class 12 it has the Maths Test Series and Exam Trends (see Class 12 Maths below), and the Answer Checker";
+/**
+ * The Class 10 llms.txt sentences that say LazyTopper is Class 10 only, and what each reads once Class 12 is on sale (review N1 on
+ * #2115: the opening must not say "Class 10 only" above a Class 12 section). Each must occur exactly once in the built file.
+ */
+export const LLMS_C12_REWORDS: ReadonlyArray<readonly [string, string]> = [
+  [
+    "is a CBSE Class 10 Maths and Science preparation website: a board-exam preparation web app",
+    "is a CBSE board-exam preparation website for Class 10 Maths and Science, and for the Class 12 Maths Test Series (Standard 041 and Applied 241): a board-exam preparation web app",
+  ],
+  [
+    "It covers CBSE Class 10 only (Maths and Science).",
+    "It covers CBSE Class 10 (Maths and Science) and, for Class 12, the Maths Test Series and Exam Trends (Standard 041 and Applied 241).",
+  ],
+  [
+    "CBSE Class 10 ONLY, Maths and Science, for the 2027 boards (2026-27 syllabus). It does not cover Class 9, Class 11 or Class 12, and the Answer Checker",
+    "CBSE Class 10 Maths and Science, and the Class 12 Maths Test Series and Exam Trends (Standard 041 and Applied 241), for the 2027 boards (2026-27 syllabus). It does not cover Class 9 or Class 11, and the Answer Checker",
+  ],
+  [
+    "is a CBSE Class 10 Maths and Science preparation website for the 2027 boards, not a mattress topper",
+    "is a CBSE Class 10 Maths and Science (and Class 12 Maths Test Series) preparation website for the 2027 boards, not a mattress topper",
+  ],
+];
 
 /** The Class 12 section of llms.txt, in the file's own style (a `##` heading, then `- [Name](url): what it is` lines). */
 export function c12LlmsSection(): string {
@@ -156,14 +174,17 @@ export function c12LlmsSection(): string {
 
 /**
  * Add the Class 12 section to a built llms.txt: before `## Optional` (the file's last section) when present, else at the end; and
- * turn the one sentence that says Class 12 is not covered into the launched wording. Throws if that sentence is missing (the copy
- * changed: re-word LLMS_C12_DENIAL rather than ship a file that both denies and offers Class 12) or Class 12 is already listed.
+ * re-word each "Class 10 only" sentence (LLMS_C12_REWORDS). Throws if one is missing (the copy changed: update LLMS_C12_REWORDS
+ * rather than ship a file that both denies and offers Class 12) or Class 12 is already listed.
  */
 export function withC12Llms(txt: string): string {
   if (txt.includes(`${C12_SEO_ORIGIN}/class-12`)) throw new Error("C12-SEO-1: llms.txt already lists a Class 12 URL");
-  const denials = txt.split(LLMS_C12_DENIAL).length - 1;
-  if (denials !== 1) throw new Error(`C12-SEO-1: llms.txt has ${denials} copies of the Class 12 denial sentence, expected 1`);
-  const out = txt.replace(LLMS_C12_DENIAL, LLMS_C12_DENIAL_LAUNCHED);
+  let out = txt;
+  for (const [from, to] of LLMS_C12_REWORDS) {
+    const n = out.split(from).length - 1;
+    if (n !== 1) throw new Error(`C12-SEO-1: llms.txt has ${n} copies of "${from.slice(0, 60)}...", expected 1`);
+    out = out.replace(from, () => to);
+  }
   const section = c12LlmsSection();
   const at = out.indexOf("\n## Optional");
   return at === -1 ? `${out.replace(/\n*$/, "")}\n\n${section}\n` : `${out.slice(0, at)}\n${section}\n${out.slice(at)}`;
