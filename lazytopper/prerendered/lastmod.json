@@ -4,8 +4,8 @@
     "lastmod": "2026-12-11"
   },
   "/board-pass": {
-    "sha256": "62eb233f95b17d6fae03fe1f79d328f429b4bd242c3496996c38c47545925cdc",
-    "lastmod": "2026-12-03"
+    "sha256": "a45368d893341dd00e789e87ed9d7bf762c1bfb70881ff1856587d85c0435b1c",
+    "lastmod": "2026-12-13"
   },
   "/cbq-class-10": {
     "sha256": "d8f38b346d2a1ebfbf1595110d5fb3ec29ccb8d6255eabe6bf3a5d983c3a8485",
@@ -772,15 +772,15 @@
     "lastmod": "2026-12-09"
   },
   "/packs": {
-    "sha256": "2fb7415c0e168828c2112b1f5d6d40c64042892758a70ef263226594db30198e",
-    "lastmod": "2026-12-02"
+    "sha256": "4f3561d39b8956ab4874bb1c6fab20ff8acfbf2f53683ef4a74c00b01fde06df",
+    "lastmod": "2026-12-13"
   },
   "/practice-hub": {
     "sha256": "8c216949d9ed1e1b919e4b231a0ad73a77a6e95a0adfbea928ef985830ebc3b5",
     "lastmod": "2026-12-09"
   },
   "/pricing": {
-    "sha256": "d7985be0da8ecc30703ed8c8505ff7c4a3f3f3d3e41436a9afed6e86c7268f4a",
+    "sha256": "88111f38d67e6f6b254d231e4c60e360505e1a8b9f91bb9adc64cc67cbce7481",
     "lastmod": "2026-12-13"
   },
   "/question-bank-class-10": {
@@ -788,12 +788,12 @@
     "lastmod": "2026-12-09"
   },
   "/sample-paper-class-10": {
-    "sha256": "a93fc3c181f2dbdc4af3fe0d34c7897eb3e0397846f53c5dfce1a1c0c9fec666",
-    "lastmod": "2026-12-09"
+    "sha256": "6bea5eaab0e66cf0d436eb8a2af4bd8bfc0a81eeef08331a903ef586c37356b5",
+    "lastmod": "2026-12-13"
   },
   "/test-series": {
-    "sha256": "b3012554baefbc334b88332f6dd00534edd10d11000258a0f542201195ff3c8d",
-    "lastmod": "2026-12-09"
+    "sha256": "17e47d88ed166baa68457645cbbe97881f9913b2cf4cb88f843f20f32f38fcf9",
+    "lastmod": "2026-12-13"
   },
   "/topic-hub/acids-bases-and-salts": {
     "sha256": "6d245288c63bbc4e8dd7b81f85ee55210b8387271ecf03eb980df75d84bd3419",
