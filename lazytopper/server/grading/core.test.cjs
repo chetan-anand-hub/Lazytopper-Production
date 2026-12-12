@@ -3706,15 +3706,24 @@ test('§SB.2 ★ (B1) a MATHS, value-producing wrong SET-UP ("conceptual", with 
   const steps = () => [
     sbStep(1, 1, 0.5, 'partial', '½ 3 × 4 written as 11', 'calculation', { studentWork: '3 × 4 = 11' }),
     sbStep(2, 1, 0, 'incorrect', '× The system set up is the wrong one', 'conceptual', { description: 'Forms the equations', studentWork: 'x + y = 11, x − y = 3' }),
-    sbStep(3, 2, 1, 'partial', '½ solved from the set-up above'),
+    sbStep(3, 2, 1, 'partial', '½ solved from the set-up above', null, { studentWork: '2x = 14, x = 7, y = 4' }),
   ];
   assert.equal((await withSetupB(false, () => sbRun(sbQ(4), steps()))).annotatedSteps[2].marksAwarded, 1, 'option B: no follow-through after the wrong set-up');
+  // re-review: the set-up must come BEFORE a step that USES its value; a later step that uses none of it keeps today's follow-through
+  const unused = steps(); unused[2] = { ...unused[2], studentWork: 'Hence proved' };
+  assert.equal((await withSetupB(false, () => sbRun(sbQ(4), unused))).annotatedSteps[2].marksAwarded, 2, 'no later step uses the value: not closed');
+  // re-review: a REASON written beside an equality is a justification, not a set-up ("∠A = ∠B (alternate angles)")
+  const angle = steps(); angle[1] = { ...angle[1], description: 'Angle relation', studentWork: '∠A = ∠B (alternate angles)', teacherAnnotation: '× these are not alternate angles' };
+  angle[2] = { ...angle[2], studentWork: '∠A = 40°, so ∠B = 40°' };
+  assert.equal((await withSetupB(false, () => sbRun(sbQ(4), angle))).annotatedSteps[2].marksAwarded, 2, 'a reason beside "=" does not close it');
+  const annReason = steps(); annReason[1] = { ...annReason[1], teacherAnnotation: '× wrong justification for x + y = 11' };
+  assert.equal((await withSetupB(false, () => sbRun(sbQ(4), annReason))).annotatedSteps[2].marksAwarded, 2, 'an annotation that marks it a justification does not close it');
   assert.equal((await withSetupB(true, () => sbRun(sbQ(4), steps()))).annotatedSteps[2].marksAwarded, 2, 'kill switch: ruling 3 restores');
   // a slip AFTER the wrong set-up, in the same part, does not re-open it
   const after = () => [
     sbStep(1, 1, 0, 'incorrect', '× wrong equation formed', 'conceptual', { description: 'Forms the equation', studentWork: 'x + (x + 2) = 30' }),
     sbStep(2, 1, 0.5, 'partial', '½ 19 × 4 written as 72', 'calculation', { studentWork: '19 × 4 = 72' }),
-    sbStep(3, 2, 1, 'partial', '½ solved on'),
+    sbStep(3, 2, 1, 'partial', '½ solved on', null, { studentWork: 'x = 14' }),
   ];
   assert.equal((await withSetupB(false, () => sbRun(sbQ(4), after()))).annotatedSteps[2].marksAwarded, 1, 'still closed');
   // NOT A SET-UP — a wrong REASON in a proof (no value produced) and a SCIENCE explanation leave today's follow-through
@@ -3753,7 +3762,16 @@ test('§SB.3 ★ (B3) a VERIFICATION / CHECK step on a carried wrong value is no
   assert.equal((await withSetupB(true, () => sbRun(sbQ(2), steps('Verification of the sum of roots')))).annotatedSteps[1].marksAwarded, 1, 'kill switch: the old "carried forward" credit');
 });
 
-test('§SB.4 ★ (B4) ported from Class 12 (CBSE instruction 6): a ✓ whose own comment says wrong earns 0; an ECF tick keeps its marks; a correction alone is dropped; a weak implication + correction is −½; not restored by follow-through; kill switch: unchanged', async () => {
+test('§SB.4 ★ (B4) ✓-with-wrong-comment: OFF by default on Class 10 (GRADER_SETUP_B_TICK=1 turns it on), ON for a Class 12 question; when on, a ✓ whose own comment is a verdict earns 0; an ECF tick keeps its marks; a correction alone is dropped; a weak implication + correction is −½; not restored by follow-through; kill switch: unchanged', async () => {
+  const base0 = () => [sbStep(1, 1, 1, 'correct', '✓ Correct determinant'), sbStep(2, 1, 1, 'correct', '✓ Incorrect final values', null, { correctedWorking: 'x = 0' }), sbStep(3, 1, 0, 'incorrect', '× wrong system', 'conceptual')];
+  // default: Class 10 untouched (re-review of #2089 — until a live eval); a Class 12 question always has it
+  const def = await withEnvVar('GRADER_SETUP_B_TICK', undefined, () => withSetupB(false, () => sbRun(sbQ(3), base0())));
+  assert.deepEqual([def.annotatedSteps[1].marksAwarded, def.annotatedSteps[1].status, def.annotatedSteps[1].correctedWorking], [1, 'correct', 'x = 0'], 'Class 10 default: as trunk');
+  const c12 = await withEnvVar('GRADER_SETUP_B_TICK', undefined, () => withSetupB(false, () => sbRun(sbQ(3, { examClass: 12 }), base0())));
+  assert.deepEqual([c12.annotatedSteps[1].marksAwarded, c12.annotatedSteps[1].status], [0, 'incorrect'], 'Class 12: on');
+  const tickWas = process.env.GRADER_SETUP_B_TICK;
+  process.env.GRADER_SETUP_B_TICK = '1';
+  try {
   const base = () => [
     sbStep(1, 1, 1, 'correct', '✓ Correct determinant'),
     sbStep(2, 1, 1, 'correct', '✓ Incorrect final values', null, { correctedWorking: 'x = 0' }),
@@ -3786,6 +3804,7 @@ test('§SB.4 ★ (B4) ported from Class 12 (CBSE instruction 6): a ✓ whose own
   const o = await withSetupB(false, () => sbRun(sbQ(5), r7()));
   assert.equal(o.annotatedSteps[4].marksAwarded, 0);
   assert.equal(o.marksAwarded, 1.5, 'as Class 12 grades it');
+  } finally { if (tickWas === undefined) delete process.env.GRADER_SETUP_B_TICK; else process.env.GRADER_SETUP_B_TICK = tickWas; }
 });
 
 test('§SB.5 ★ (B5) a WRONG final answer that no recorded error explains: the step stating it earns 0 — not only the −½ cap; the controls keep today\'s marks', async () => {
@@ -3823,25 +3842,31 @@ test('§SB.5 ★ (B5) a WRONG final answer that no recorded error explains: the 
   assert.equal((await withSetupB(false, () => sbRun(sbQ(3), ticked(), { finalAnswerCorrect: undefined }))).annotatedSteps[2].marksAwarded, 1, 'no stated verdict, no key: unchanged');
 });
 
-test('§SB.4b (B4) statusContradiction — the fault word is a VERDICT only when it leads the comment or judges "your …"; the 12 review strings (independent review of #2089) and the Class 12 unit cases', () => {
+test('§SB.4b (B4) statusContradiction — the fault word is a VERDICT only when it leads the comment or judges "your …"; the 22 review strings (#2089 rounds 1 and 2), the 3 live downgrades and the Class 12 unit cases', async () => {
   const { statusContradiction: sc } = require('./statusContradiction.cjs');
   const st = (a, c = null, status = 'correct', m = 1) => ({ status, marksAwarded: m, teacherAnnotation: a, correctedWorking: c });
-  // MUST STAY ✓ with full marks (genuine ticks; the fault word describes the mathematics, not the step)
-  for (const keep of ['✓ Correctly concludes that Rahim is wrong, since 0.3333 is rational.', '✓ Correctly states the given statement is incorrect…',
+  // MUST STAY ✓ with full marks — all 22 review strings (#2089 rounds 1 and 2) + the 3 golden self-correction ticks
+  const KEEP = ['✓ Correctly concludes that Rahim is wrong, since 0.3333 is rational.', '✓ Correctly states the given statement is incorrect…',
     '✓ Rightly says the claim is not correct because 7×11×13+13 is composite.', '✓ …so the assumption was wrong.', '✓ Correctly explains why the reason given is incorrect.',
     '✓ Correctly identifies the wrong statement among the options.', '✓ Percentage error correctly calculated.', '✓ Correct. Students often make the error of adding the radii here.',
     '✓ Correct substitution; avoided an incorrect sign.',
-    // the golden replay's self-correction ticks (GS-SUP-01, PARM7 Q5, GS-S09-b)
+    '✓ Wrong options eliminated correctly.', '✓ Incorrect assumption correctly rejected.', '✓ Wrongly-placed decimal fixed in the next line.',
+    '✓ Incorrectly matched pairs identified and corrected.', '✓ Did not need to rationalise here…', "✓ Didn't forget the negative root — good.",
+    '✓ Did not divide by zero — correct handling.', '✓ Correctly shows your assumption is wrong, so √2 is irrational.', '✓ Shows your initial claim was wrong by contradiction.',
+    '✓ Correct — your reasoning that the statement is incorrect is valid.', '✓ Not only … but also …', "✓ Your answer is correct; the textbook's figure is wrong.",
     '✓ Correctly identified the conceptual error and substituted correctly into the sum formula', '✓ Recognized error and applied correct formula S₁₀',
-    '✓ Initial arithmetic error correctly struck out and resolved; total resistance R = 30 Ω correct']) assert.equal(sc(st(keep)), null, keep);
-  // MUST DOWNGRADE (the verdict on the student's own step)
-  for (const down of ['✓ Incorrect final values due to solving AX = B instead of \\(A^T X = B\\), along with an arithmetic slip in y',
+    '✓ Initial arithmetic error correctly struck out and resolved; total resistance R = 30 Ω correct'];
+  assert.equal(KEEP.length, 24);
+  for (const keep of KEEP) assert.equal(sc(st(keep)), null, keep);
+  // MUST DOWNGRADE — the 3 live strings (df719ebb Q4 step 5; r7 Q4 steps 3 and 5) and a "your … is wrong"
+  const DOWN = ['✓ Incorrect final values due to solving AX = B instead of \\(A^T X = B\\), along with an arithmetic slip in y',
     '✓ Incorrect values for x, y, z resulting from using A⁻¹ instead of (A⁻¹)ᵀ and wrong cofactors', '✓ Did not write A⁻¹ explicitly, and used incorrect adj A',
-    '✓ Your value of the discriminant is wrong.']) assert.deepEqual([sc(st(down)).verdict, sc(st(down)).ecf], [true, false], down);
+    '✓ Your value of the discriminant is wrong.'];
+  for (const down of DOWN) assert.deepEqual([sc(st(down)).verdict, sc(st(down)).ecf], [true, false], down);
   // and through postprocess: the 9 + 3 keep full marks, the 3 downgrade to 0
-  const one = (ann) => nqr(sbQ(2), { addressesQuestion: 'yes', finalAnswerCorrect: true, teacherNote: 'n', annotatedSteps: [sbStep(1, 1, 1, 'correct', '✓'), sbStep(2, 1, 1, 'correct', ann)] }, { acceptsV2: true }).annotatedSteps[1].marksAwarded;
-  for (const keep of ['✓ Correctly concludes that Rahim is wrong, since 0.3333 is rational.', '✓ Percentage error correctly calculated.', '✓ Correct. Students often make the error of adding the radii here.']) assert.equal(one(keep), 1, keep);
-  assert.equal(one('✓ Did not write A⁻¹ explicitly, and used incorrect adj A'), SETUP_B_OFF ? 1 : 0, 'downgraded (kill switch: as trunk)');
+  const one = (ann) => withEnvVar('GRADER_SETUP_B_TICK', '1', () => nqr(sbQ(2), { addressesQuestion: 'yes', finalAnswerCorrect: true, teacherNote: 'n', annotatedSteps: [sbStep(1, 1, 1, 'correct', '✓'), sbStep(2, 1, 1, 'correct', ann)] }, { acceptsV2: true }).annotatedSteps[1].marksAwarded);
+  for (const keep of KEEP) assert.equal(await one(keep), 1, keep);
+  for (const down of DOWN.slice(0, 3)) assert.equal(await one(down), SETUP_B_OFF ? 1 : 0, 'downgraded (kill switch: as trunk): ' + down);
   // Class 12 unit cases kept: a correction alone, a weak implication, ECF ticks, negations, a step that is not ✓
   assert.deepEqual(sc(st('✓ Incorrect final values', 'x = 0')), { verdict: true, weak: false, ecf: false, corrected: true, saysWrong: true });
   assert.deepEqual(sc(st('✓ fine', 'x = 0')), { verdict: false, weak: false, ecf: false, corrected: true, saysWrong: false });

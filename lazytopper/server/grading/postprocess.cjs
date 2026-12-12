@@ -40,7 +40,16 @@ const VERIFY_STEP = /\b(?:verif(?:y|ies|ied|ying|ication)|checking|checks?\s+(?:
 // an equation / substitution ("=") — never by a wrong REASON in a proof or a Science explanation.
 const REASON_STEP_DESC = /\b(?:reason\w*|justif\w*|explain\w*|explanation|conclu\w*|proofs?|prov(?:e|es|ed|ing)|statement|stat(?:e|es|ing)\s+(?:the\s+)?(?:theorem|property|principle|law))\b/i;
 const isMathsSubject = (subject) => /\bmath/i.test(String(subject || ''));
-const isValueSetUp = (s) => /=/.test(String(s.studentWork || '')) && !REASON_STEP_DESC.test(String(s.description || ''));
+// re-review: a reason written beside an equality ("∠A = ∠B (alternate angles)") is a justification, not a set-up
+const REASON_IN_WORK = /\((?:[^)]*\b(?:angles?|alternate|corresponding|vertically|interior|exterior|given|theorem|property|axiom|postulate|identity|BPT|SSS|SAS|ASA|AAS|RHS|AAA|AA|CPCT|congruen\w*|similar\w*|common|radius|radii|tangents?)\b[^)]*)\)|\b(?:because|since|as|by)\s+(?:the\s+)?(?:\w+\s+){0,3}(?:theorem|property|axiom|rule|identity|angles?)\b/i;
+const isValueSetUp = (s) => /=/.test(String(s.studentWork || '')) && !REASON_STEP_DESC.test(String(s.description || ''))
+  && !REASON_STEP_DESC.test(String(s.teacherAnnotation || '')) && !REASON_IN_WORK.test(String(s.studentWork || ''));
+// the set-up's own symbols and numbers ("x + (x + 2) = 30" → x, 2, 30); a LATER step of the part must use one of them
+const valueTokens = (work) => new Set((String(work || '').match(/\b[a-zA-Z]\b|\d+(?:\.\d+)?/g) || []).map((t) => t.toLowerCase()));
+const usesTokens = (work, tokens) => (String(work || '').match(/\b[a-zA-Z]\b|\d+(?:\.\d+)?/g) || []).some((t) => tokens.has(t.toLowerCase()));
+// SETUP-B (B4, re-review of #2089): the "✓ but the comment says wrong" downgrade stays OFF on Class 10 until a live eval —
+// GRADER_SETUP_B_TICK=1 turns it on; a Class 12 question (examClass 12, stamped server-side) always has it.
+const setupBTickEnabled = (q) => Boolean(q && q.examClass === 12) || process.env.GRADER_SETUP_B_TICK === '1';
 // SETUP-B (B5, review of #2089): the KEY-MISMATCH trigger stays OFF until every surface's per-question key is proven to be that
 // question's own key (Quick Practice passes the bank row's own finalAnswer — quickPracticeSessionService.ts buildBatchQuestionInput
 // — but bank keys are known to disagree with their own steps, FU-BANK-VSA004-KEY-STEPS-MISMATCH). Opt in: GRADER_SETUP_B_KEY_MISMATCH=1.
@@ -2074,7 +2083,7 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
     //   - a correction beside an otherwise correct step is dropped (COMMENTS_TRUTH: correctedWorking is for incorrect/partial steps).
     //   - a genuine ECF tick ("correct working from your earlier value") keeps its marks.
     // A downgraded step is not restored by the CBSE 11 follow-through below. Kill switch: GRADER_SETUP_B_DISABLED=1.
-    if (!setupBDisabled()) {
+    if (!setupBDisabled() && setupBTickEnabled(q)) {
       steps.forEach((s, i) => {
         if (zeroedBy.has(i) || s._flagged) return;
         const c = statusContradiction(s);
@@ -2139,7 +2148,12 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
         // misconception, not a carried value (golden GS-SUP-01); presentation carries nothing.
         if (VALUE_SLIPS.has(s.mistakeType) && !depIdx.has(i) && (s.marksAwarded < s._available || s.marksDeducted > 0)) {
           if (!setupInPart.has(k)) slipInPart.add(k);
-        } else if (setupB && s.mistakeType === 'conceptual' && mathsQuestion && isValueSetUp(s)) { slipInPart.delete(k); setupInPart.add(k); }
+        } else if (setupB && s.mistakeType === 'conceptual' && mathsQuestion && isValueSetUp(s)) {
+          // ... and only when a LATER step of the part uses the value it produced (the set-up comes BEFORE what depends on it)
+          const tokens = valueTokens(s.studentWork);
+          const usedLater = steps.some((t, j) => j > i && partKey(t.part) === k && !['withdrawn', 'unattempted'].includes(t.status) && usesTokens(t.studentWork, tokens));
+          if (usedLater) { slipInPart.delete(k); setupInPart.add(k); }
+        }
         return;
       }
       if (setupB) {
