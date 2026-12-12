@@ -815,16 +815,20 @@ function compareFinalAnswerRaw(studentText, keyText, opts) {
    'match', any different -> 'mismatch'; anything else (a variable missing, an expression, a matrix) stays 'skip'. The student's LAST
    assignment of a letter is the one read. Class 12 only, and only where the older comparison gave no verdict. */
 // (c12TestSeries regressions 27/28/31/32 fixed): a ratio side ("x : y = 6 : 4") is not an assignment — no ':' before the letter or after the number.
-const C12_ASSIGN = /(?<![A-Za-z0-9_^'′.]|:\s*)([a-zA-Z])\s*=\s*(-?\s*\d+(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)(?!\d|\.\d|[\/A-Za-z^(√]|\s*:)/g;
+// Review of #2083: a percent or a unit after the value is read with it ("i = 1%" = 0.01; "x = 2.5 km" = 2500 m) — never compared bare.
+const C12_ASSIGN = /(?<![A-Za-z0-9_^'′.]|:\s*)(d[a-z]\/d[a-z]|[a-zA-Z])\s*=\s*(-?\s*(?:\d{1,3}(?:,\d{2,3})+(?![\d,])|\d+)(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)(?:\s*(%)|\s*(km|cm|mm|m|kg|mg|g|ml|mL|l|L|sec|s|min|hrs?|h)(?![A-Za-z0-9])|(?!\d|\.\d|[\/A-Za-z^(√]|\s*:))/g;
+const C12_UNITS = { '%': ['pct', 0.01], km: ['len', 1000], m: ['len', 1], cm: ['len', 0.01], mm: ['len', 0.001], kg: ['mass', 1000], g: ['mass', 1], mg: ['mass', 0.001],
+  l: ['vol', 1], L: ['vol', 1], ml: ['vol', 0.001], mL: ['vol', 0.001], s: ['time', 1], sec: ['time', 1], min: ['time', 60], h: ['time', 3600], hr: ['time', 3600], hrs: ['time', 3600] };
 function c12Assignments(text) {
   const out = new Map();
   const t = String(text == null ? '' : text);
   for (const m of t.matchAll(C12_ASSIGN)) {
-    const raw = m[2].replace(/\s+/g, '');
+    const raw = m[2].replace(/[\s,]+/g, '');
     const parts = raw.split('/');
     const v = parts.length === 2 ? Number(parts[0]) / Number(parts[1]) : Number(parts[0]);
     const dec = parts.length === 2 ? 0 : (raw.split('.')[1] || '').length;
-    if (Number.isFinite(v)) out.set(m[1], { v, dec });
+    const u = C12_UNITS[m[3] || m[4]] || null;
+    if (Number.isFinite(v)) out.set(m[1], { v, dec, dim: u ? u[0] : null, f: u ? u[1] : 1 });
   }
   return out;
 }
@@ -849,22 +853,50 @@ function c12WholeScaled(s, k) {
   }
   return r !== null && Math.abs(r - 1) > 0.01;
 }
+function c12NamedOnce(s, k) {
+  const count = (t) => { const c = new Map(); for (const m of String(t).matchAll(C12_ASSIGN)) c.set(m[1], (c.get(m[1]) || 0) + 1); return c; };
+  const kc = count(k);
+  const sc = count(s);
+  if (kc.size < 1) return false;
+  for (const [, n] of sc) if (n > 1) return false;
+  for (const [name, n] of kc) if (n !== 1 || sc.get(name) !== 1) return false;
+  return true;
+}
 function c12NamedValues(s, k) {
   const kv = c12Assignments(k);
   if (kv.size < 1) return 'skip';
   const sv = c12Assignments(s);
   for (const name of kv.keys()) if (!sv.has(name)) return 'skip';
-  const a = c12Skeleton(s);
-  const b = c12Skeleton(k);
-  if (a.skeleton === b.skeleton && c12Related(a, b)) return 'skip';
-  if (kv.size < (String(k).match(/\d+(?:\.\d+)?/g) || []).length && c12WholeScaled(s, k)) return 'skip'; // a scaled equation form, not bare values
-  let exact = true;
-  for (const [name, key] of kv) {
-    const got = sv.get(name).v;
-    if (c12Near(key.v, got)) continue;
-    exact = false;
-    if (Math.abs(key.v - got) > c12Tol(key.v, got, key.dec)) return 'mismatch';
+  const equationForm = kv.size < (String(k).match(/\d+(?:\.\d+)?/g) || []).length; // the key has numbers beside its named values
+  if (equationForm) {
+    const a = c12Skeleton(s);
+    const b = c12Skeleton(k);
+    if (a.skeleton === b.skeleton && c12Related(a, b)) return 'skip';
+    if (c12WholeScaled(s, k)) return 'skip'; // a scaled equation form, not bare values
   }
+  let exact = true;
+  let unsure = false;
+  for (const [name, key] of kv) {
+    const got = sv.get(name);
+    if (got.dim !== key.dim && (got.dim === 'pct' || key.dim === 'pct') && !(got.dim && key.dim)) {
+      const pv = got.dim === 'pct' ? got.v : key.v;
+      const bare = got.dim === 'pct' ? key.v : got.v;
+      if (c12Near(pv / 100, bare) || c12Near(pv, bare)) continue; // 1% = 0.01 (and "8%" for a key "8" in a percent context)
+    }
+    if (got.dim !== key.dim) {
+      // a unit on one side only, or two different units: equal after converting (1% = 0.01; 2.5 km = 2500 m) is not a different answer;
+      // anything else is not judged here (skip) — "r = 8%" against a key "r = 8" may be the same rate written two ways
+      exact = false;
+      unsure = true;
+      continue;
+    }
+    const gv = got.v * got.f;
+    const kvv = key.v * key.f;
+    if (c12Near(kvv, gv)) continue;
+    exact = false;
+    if (Math.abs(kvv - gv) > c12Tol(kvv, gv, key.dec)) return 'mismatch';
+  }
+  if (unsure) return 'skip';
   return exact ? 'match' : 'skip';
 }
 function compareFinalAnswer(studentText, keyText, opts) {
@@ -875,7 +907,13 @@ function compareFinalAnswer(studentText, keyText, opts) {
   const unit = c12UnitVerdict(s, k);
   if (unit) return unit;
   const v = c12SkipIfSymbolic(compareFinalAnswerBase(s, k), s, k);
-  return v === 'skip' && s && k ? c12NamedValues(s, k) : v;
+  if (v === 'skip' && s && k) return c12NamedValues(s, k);
+  // Review of #2083: the older comparison matches the SAME numbers in any order, so swapped coordinates ("Z = 2300 at x = 40, y = 50"
+  // for "x = 50, y = 40") matched. When the key names its values and the student assigns every one of those names EXACTLY ONCE (and no
+  // name twice), a named value that differs is a mismatch. A name assigned more than once ("minimum at x = 1 …; maximum at x = −1") is
+  // never read here.
+  if (v === 'match' && s && k && c12NamedOnce(s, k) && c12NamedValues(s, k) === 'mismatch') return 'mismatch';
+  return v;
 }
 function equivalentFinalValue(studentText, keyText, opts = {}) {
   if (!isC12(opts)) return equivalentFinalValueBase(studentText, keyText, opts);
