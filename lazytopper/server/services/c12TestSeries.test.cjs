@@ -325,7 +325,10 @@ test('grader: a C12 request says "CBSE Class 12 board examiner"; Class 10 (and a
   const c12 = promptText(gradingInput(12));
   assert.match(c12, /You are a CBSE Class 12 board examiner/);
   assert.doesNotMatch(c12, /Class 10/);
-  assert.equal(c12.replace('Class 12', 'Class 10'), c10, 'the class word is the ONLY difference');
+  // C12-GRADER-RULES-1: the Class 12 conventions block (rules.cjs CLASS12_MATHS_RULES) is the only other difference.
+  const block = JSON.stringify('\n\n' + require('../grading/rules.cjs').CLASS12_MATHS_RULES).slice(1, -1);
+  assert.ok(c12.includes(block), 'the Class 12 conventions block is rendered for a Class 12 paper');
+  assert.equal(c12.replace(block, '').replace('Class 12', 'Class 10'), c10, 'the class word and the Class 12 block are the ONLY differences');
 });
 
 test('locate: the wording follows the class; Class 10 unchanged', () => {

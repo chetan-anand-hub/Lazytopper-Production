@@ -1,0 +1,98 @@
+// C12-GRADER-RULES-1: offline checks of the Class 12 eval harness (zero model calls, no key read).
+// Run: pnpm --filter lazytopper run test:server:c12-grader-rules
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+import { APP_UPLOAD, loadInput, buildRequest, questionInput, compare, summarise, keyLooksUnset } from './c12Eval.mjs';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(HERE, '..', '..');
+const require = createRequire(import.meta.url);
+const TYPED = join(HERE, 'c12Eval.typed.json');
+const PAPER = join(HERE, 'c12Eval.paper-2026-12-12.json');
+
+test('the harness assembles pages with the app\'s own constants (preparePhoto / assemblePagesPdf / uploadLimits)', () => {
+  const src = (f) => readFileSync(join(ROOT, 'src', 'services', f), 'utf8');
+  const num = (s, name) => { const m = s.match(new RegExp('export const ' + name + '\\s*=\\s*([^;]+);')); assert.ok(m, name); return Function('return (' + m[1] + ')')(); };
+  const photo = src('preparePhoto.ts'); const limits = src('uploadLimits.ts'); const pdf = src('assemblePagesPdf.ts');
+  assert.equal(num(photo, 'PHOTO_MAX_LONG_EDGE'), APP_UPLOAD.PHOTO_MAX_LONG_EDGE);
+  assert.equal(num(photo, 'PHOTO_MIN_LONG_EDGE'), APP_UPLOAD.PHOTO_MIN_LONG_EDGE);
+  assert.deepEqual(num(photo.replace(/: readonly number\[\]/, ''), 'PHOTO_QUALITY_LADDER'), APP_UPLOAD.PHOTO_QUALITY_LADDER);
+  for (const k of ['PHOTO_TARGET_BYTES', 'MAX_UPLOAD_IMAGE_BYTES', 'PAGES_PDF_TARGET_BYTES', 'MAX_UPLOAD_PAGES']) assert.equal(num(limits, k), APP_UPLOAD[k], k);
+  assert.match(pdf, new RegExp('PAGE_WIDTH_PT = ' + APP_UPLOAD.PDF_PAGE_WIDTH_PT.toString().replace('.', '\\.')));
+  assert.match(pdf, new RegExp('PER_PAGE_OVERHEAD = ' + APP_UPLOAD.PER_PAGE_OVERHEAD));
+  const rungs = [...pdf.slice(pdf.indexOf('PDF_RUNGS'), pdf.indexOf('];', pdf.indexOf('PDF_RUNGS'))).matchAll(/\[(PHOTO_(MAX|MIN)_LONG_EDGE), ([\d.]+)\]/g)]
+    .map((m) => [m[2] === 'MAX' ? APP_UPLOAD.PHOTO_MAX_LONG_EDGE : APP_UPLOAD.PHOTO_MIN_LONG_EDGE, Number(m[3])]);
+  assert.deepEqual(rungs, APP_UPLOAD.PDF_RUNGS);
+});
+
+test('fixtures load; every expected per-step list sums to its expected mark and matches the stored scheme\'s step count and weights', () => {
+  const typed = loadInput(TYPED);
+  assert.equal(typed.kind, 'typed');
+  assert.equal(typed.items.length, 10);
+  for (const it of typed.items) {
+    const w = it.question.solutionSteps.map((s) => Number((String(s).match(/^\[(\d+(?:\.\d+)?) marks?\]/) || [])[1]));
+    assert.ok(w.every((x) => x > 0), it.questionId + ': every stored step carries a [n mark] weight');
+    assert.equal(w.reduce((a, b) => a + b, 0), it.question.marks, it.questionId + ': weights sum to the marks');
+    assert.equal(it.expected.steps.length, w.length, it.questionId + ': one expected mark per stored step');
+    it.expected.steps.forEach((e, i) => assert.ok(e >= 0 && e <= w[i] && (e * 2) % 1 === 0, it.questionId + ' step ' + (i + 1)));
+    assert.equal(it.expected.steps.reduce((a, b) => a + b, 0), it.expected.marks, it.questionId);
+    assert.ok(it.expected.marks < it.question.marks || /full marks/.test(it.note), it.questionId + ': wrong/partial unless the note says full marks');
+    assert.ok(String(it.studentAnswer).trim() && it.note);
+  }
+  const paper = loadInput(PAPER);
+  assert.equal(paper.kind, 'paper');
+  assert.equal(paper.pages.length, 5);
+  assert.equal(paper.items.reduce((a, it) => a + it.question.marks, 0), 19);
+  assert.equal(paper.items.reduce((a, it) => a + it.expected.marks, 0), paper.expectedTotal.marks);
+});
+
+test('the request is the app\'s payload plus the server-side Class 12 admission; typed answers ride as textAnswer', () => {
+  const typed = loadInput(TYPED);
+  const req = buildRequest(typed, [{ ...typed.items[0], qNumber: 1 }], null);
+  assert.deepEqual(req.lazytopperTestSeriesCheck, { paperKey: 'TS-C12S-FM1', examClass: 12 });
+  assert.equal(req.__payload.acceptsV2, true);
+  assert.equal(req.__payload.questions[0].textAnswer, typed.items[0].studentAnswer);
+  assert.equal(req.__payload.questions[0].questionId, typed.items[0].questionId);
+  assert.deepEqual(Object.keys(questionInput(typed.items[0])), ['qNumber', 'questionId', 'marks', 'topic', 'topicLabel', 'questionText', 'section', 'answer', 'options', 'solutionSteps', 'finalAnswer']);
+  const paper = loadInput(PAPER);
+  const preq = buildRequest(paper, paper.items, { base64: 'JVBERi0=', mime: 'application/pdf' });
+  assert.equal(preq.__payload.imageMimeType, 'application/pdf');
+  assert.ok(preq.__payload.questions.every((q) => !('textAnswer' in q)));
+});
+
+test('through the REAL handler with a stub model (0 calls): the typed request carries the Class 12 role line and conventions block', async () => {
+  const { createCheckSolutionRoute } = require(join(ROOT, 'server', 'routes', 'checkSolution.cjs'));
+  const typed = loadInput(TYPED);
+  const seen = [];
+  const route = createCheckSolutionRoute({
+    sendJson: () => {}, readJson: async (r) => r.__payload, GEMINI_MODEL: 'stub', ACTIVE_PROVIDER: 'test', isStubMode: () => false,
+    callGemini: async (_m, c) => { seen.push(JSON.stringify(c)); return { text: '{"results":[{"qNumber":1,"couldNotRead":true}]}', raw: {} }; },
+    extractJsonObjectFromText: (t) => JSON.parse(t), buildGeminiImagePart: () => ({}), validateMentorImagePayload: () => ({ ok: true }), makeFenceNonce: () => 'n',
+  });
+  await route.handleGradeWorksheet(buildRequest(typed, [{ ...typed.items[0], qNumber: 1 }], null), { writeHead() {}, setHeader() {}, end() {}, once() {}, on() {} });
+  assert.equal(seen.length, 1);
+  assert.match(seen[0], /CBSE Class 12 board examiner/);
+  assert.ok(seen[0].includes('CLASS 12 PAPER — CONVENTIONS'));
+});
+
+test('compare / summarise: Δ, range, step agreement, mistake types', () => {
+  const it = { qNumber: 1, questionId: 'X', question: { marks: 3 }, expected: { marks: 2, range: [1.5, 2.5], steps: [1, 1, 0] } };
+  const r = { qNumber: 1, marksAwarded: 1.5, totalMarks: 3, annotatedSteps: [
+    { marksAwarded: 1, status: 'correct', mistakeType: null }, { marksAwarded: 0.5, status: 'partial', mistakeType: 'calculation' },
+    { marksAwarded: 0, status: 'withdrawn' }, { marksAwarded: 0, status: 'incorrect', mistakeType: 'conceptual' }] };
+  const row = compare(it, r);
+  assert.equal(row.delta, -0.5); assert.equal(row.inRange, true);
+  assert.deepEqual(row.stepAgreement, { comparable: true, agree: 2, of: 3 });
+  assert.deepEqual(row.types, { calculation: 1, conceptual: 1 });
+  const s = summarise([row, compare({ ...it, qNumber: 2 }, { qNumber: 2, couldNotRead: true }), compare({ ...it, qNumber: 3 }, undefined)]);
+  assert.equal(s.graded, 1); assert.equal(s.notGraded, 2); assert.equal(s.meanAbsDelta, 0.5); assert.equal(s.withinHalf, 1);
+});
+
+test('the key guard refuses unset and placeholder keys', () => {
+  for (const v of [undefined, '', 'xxxx', 'your-key-here-please-123456', '${API_KEY}', 'changeme-changeme-changeme']) assert.equal(keyLooksUnset(v), true, String(v));
+  assert.equal(keyLooksUnset('AIzaSyA1b2C3d4E5f6G7h8I9j0KlMnOpQrStU'), false);
+});
