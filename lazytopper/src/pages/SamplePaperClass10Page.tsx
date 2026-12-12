@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { checksPolicyLive, RECHECK_PRICE_LABEL } from "../lib/checksPolicy/checksPolicy"; // CHECKS-POLICY-1
 import SeoLandingShell from "../components/seoPages/SeoLandingShell";
 import SeoBuyCta from "../components/seoPages/SeoBuyCta";
 import SeoPriceLine from "../components/seoPages/SeoPriceLine";
@@ -187,7 +188,8 @@ export default function SamplePaperClass10Page() {
           If you would rather write on paper from the first page, the Mock Pack is a printable PDF of {MOCKS_PER_SUBJECT}{" "}
           full board-pattern papers for one subject, each with a marking guide. The {TEST_SERIES_NAME} is the online route:{" "}
           {totals.fullMocks} full-length tests ({totals.mocksPerSubject} for each subject) and {totals.chapterTests} chapter tests, with
-          your written answers checked twice per paper.
+          your written answers checked{" "}
+          {checksPolicyLive() ? `once per full paper and twice per chapter test (re-check a full paper for ${RECHECK_PRICE_LABEL})` : "twice per paper"}.
         </p>
         <ul className="lt-seol__cards" data-testid="sample-pack-prices">
           <li>

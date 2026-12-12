@@ -273,6 +273,9 @@ function productLineFor(order) {
     // TS-PACK-1: an ONLINE service (written-answer checking on the series papers; no tutor), like the Board Pass - not a PDF - so it takes the Board Pass SAC.
     case 'test_series':
       return { description: `LazyTopper Test Series Pack (Maths + Science, valid till ${VALIDITY_LABEL})`, sacKind: 'boardPass' };
+    // CHECKS-POLICY-1: the Rs 29 re-check - an online service (one more written-answer check of one full paper), the Board Pass SAC.
+    case 'recheck_29':
+      return { description: 'LazyTopper re-check of one full paper (one extra written-answer check)', sacKind: 'boardPass' };
     default:
       return null;
   }

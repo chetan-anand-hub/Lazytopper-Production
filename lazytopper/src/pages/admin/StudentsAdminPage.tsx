@@ -19,6 +19,7 @@ import StudentDetailPanel from "./StudentDetailPanel";
 import GraderHealthCard from "./GraderHealthCard";
 import TrueAiCostCard from "./TrueAiCostCard";
 import KeyDisputesCard from "./KeyDisputesCard";
+import MarkingReportsCard from "./MarkingReportsCard";
 import PurchasesCard from "./PurchasesCard";
 import UnpaidOrdersCard from "./UnpaidOrdersCard";
 import VisitQualityCard from "./VisitQualityCard";
@@ -402,6 +403,9 @@ export default function StudentsAdminPage() {
 
           {/* TUTOR-KEY-TRUST-1: disputed answer keys, loads on request, admin API answered OK. */}
           {list.status === "ok" && <KeyDisputesCard getToken={stableGetToken} />}
+
+          {/* CHECKS-POLICY-1: students' marking reports (Test Series / Board Pass papers) - free re-mark or no change with a reply. */}
+          {list.status === "ok" && <MarkingReportsCard getToken={stableGetToken} />}
 
           {/* ADMIN-PURCHASES-1: who bought what (paid orders only), loads on request, admin API answered OK. */}
           {list.status === "ok" && <PurchasesCard getToken={stableGetToken} />}

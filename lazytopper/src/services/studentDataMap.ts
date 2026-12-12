@@ -656,7 +656,9 @@ export const STUDENT_DATA_MAP: readonly StudentDataLocation[] = [
       "bundle): which pack, what they paid, when, and the order and payment it came from. " +
       "Lives in the packs and grants subcollections; this parent document holds a last-updated time and, for a " +
       "student with a CBQ Pack, how many of their 3 bonus tutor questions have been used (cbqTutorTasteUsed); for a student " +
-      "with the Test Series Pack, how many times each Test Series paper has been checked (testSeriesChecks, keyed by a hash of the paper).",
+      "with the Test Series Pack, how many times each Test Series paper has been checked (testSeriesChecks, keyed by a hash of the paper); " +
+      "CHECKS-POLICY-1: for a new Board Pass buyer the same per-paper counts under a 'BP|' key, extra checks bought or granted " +
+      "per paper (testSeriesExtraChecks) and the questions a check could not read (testSeriesUnread).",
     mechanism: "admin-sdk-required",
     exportable: true,
     notes:
@@ -691,6 +693,20 @@ export const STUDENT_DATA_MAP: readonly StudentDataLocation[] = [
     notes:
       "★ Doc id = the Razorpay payment id. Same accounting character as the payments ledger. " +
       "Student data: erased with the account and included in the export.",
+  },
+  {
+    id: "packEntitlements.recheckGrants",
+    kind: "firestore-subcollection",
+    parentId: "packEntitlements",
+    path: "packEntitlements/{uid}/recheckGrants/{paymentId}",
+    holds:
+      "One record per paid re-check (CHECKS-POLICY-1, Rs 29 + GST): which paper it added one extra check to, the order " +
+      "and when. It is also the idempotency record: a payment already here is never granted twice.",
+    mechanism: "admin-sdk-required",
+    exportable: true,
+    notes:
+      "★ Doc id = the Razorpay payment id. Written only by server/services/recheckTopup.cjs (Admin SDK) in the " +
+      "grant transaction. Student data: erased with the account and included in the export.",
   },
 
   // ── Firestore: per-student activity log (server-only, STUDENT-ACTIVITY-1) ──────────
@@ -933,6 +949,24 @@ export const STUDENT_DATA_MAP: readonly StudentDataLocation[] = [
       "and marked resolved by the admin 'Disputed answer keys' card. NOT declared in " +
       "firestore.rules: browsers fall to the deny-all catch-all. Erased with the account and " +
       "included in the export.",
+  },
+
+  // ── Firestore: marking reports (server-only, CHECKS-POLICY-1) ──────────────────────
+  {
+    id: "markingReports",
+    kind: "firestore-collection",
+    path: "markingReports/{reportId}",
+    holds:
+      "A student's \"Report a marking issue\" on a Test Series or Board Pass paper: which paper and questions, a short reason " +
+      "(email addresses and long numbers removed), the marks and teacher notes of those questions as their page showed them, " +
+      "and the owner's answer (a free re-mark or no change, with a short reply).",
+    mechanism: "admin-sdk-required",
+    exportable: true,
+    notes:
+      "★★ FIELD-KEYED: a `uid` FIELD (the verified uid), not a document id, so export and erasure must QUERY " +
+      "`where('uid','==',uid)` (the payOrders pattern). Written ONLY by server/services/markingReports.cjs through the Admin SDK; " +
+      "read and answered by the admin 'Marking reports' card. NOT declared in firestore.rules: browsers fall to the deny-all " +
+      "catch-all. Erased with the account and included in the export.",
   },
 
   // ── Firestore: QR upload slots (server-only) ─────────────────────────────────────
