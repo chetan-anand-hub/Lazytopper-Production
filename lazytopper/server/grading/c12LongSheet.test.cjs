@@ -187,3 +187,16 @@ test('c12Format: the student-finds-the-error phrases are not a verdict, a real v
   for (const a of ['✓ Explained, but made an error', '✓ Explained the method with an error', '✓ Explained the error and made another error', '✓ Incorrect explanation of the sign'])
     assert.equal(F.statusContradiction(st(a)).verdict, true, a);
 });
+
+/* ── ca7a83b7 regressions in c12TestSeries.test.cjs (27, 28, 31, 32): the named-value key comparison must keep the older invariants ─── */
+test('named-value comparison: rounded routes, ratio sides and a wholly scaled equation form are never a mismatch; a wrong solution still is', () => {
+  const { compareFinalAnswer: cmp } = require('./verify.cjs');
+  const C = { examClass: 12 };
+  for (const [a, b] of [['x = 100.5', 'x = 100'], ['(iii) x = 11.01', '(iii) x = 11'], ['x : y = 6 : 4', 'x : y = 3 : 2'],
+    ['(i) 10x − 8y = 80, 10x − 16y = −160 (iii) x = 64, y = 60', '(i) 5x − 4y = 40, 5x − 8y = −80 (iii) x = 32, y = 30']])
+    assert.notEqual(cmp(a, b, C), 'mismatch', JSON.stringify([a, b]));
+  assert.equal(cmp('x = 105', 'x = 100', C), 'mismatch');
+  assert.equal(cmp('x = 24, y = 44, z = −77', 'A⁻¹ = [2 1 3; 2 1 2; −3 −2 −4]; x = 0, y = −5, z = −3', C), 'mismatch', 'r9 Q4 still caught');
+  assert.equal(cmp('(i) 5x − 4y = 40, 5x − 8y = −80 (iii) x = 30, y = 30', '(i) 5x − 4y = 40, 5x − 8y = −80 (iii) x = 32, y = 30', C), 'mismatch', 'one wrong named value');
+  assert.equal(cmp('x = 0, y = -5, z = -3', 'x = 0, y = −5, z = −3', C), 'match');
+});
