@@ -1042,7 +1042,7 @@ export const C12A_DIFFERENTIATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : If y = x⁴, then the value of \\(\\frac{d^{2}y}{dx^{2}}\\) at x = 1 is 12. Reason (R) : For y = x⁴, \\(\\frac{dy}{dx}\\) = 4x³.",
+    "questionText": "Assertion (A) : If y = x⁴, then the value of \\(\\frac{d^{2}y}{dx^{2}}\\) at x = 1 is 12. Reason (R) : The second derivative of a polynomial of degree 4 is a polynomial of degree 2.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1051,7 +1051,7 @@ export const C12A_DIFFERENTIATION_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: y₂ = 12x² = 12 at x = 1. R is true, but it is only the first derivative; it does not by itself give the value of y₂ at x = 1. Correct option: (B)."
+      "[1 mark] A is true: y₂ = 12x² = 12 at x = 1. R is true, but knowing the degree of y₂ does not give its value 12 at x = 1. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1132,7 +1132,7 @@ export const C12A_DIFFERENTIATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : If y = \\(e^{2x}\\), then \\(\\frac{d^{2}y}{dx^{2}}\\) − 4y = 0. Reason (R) : For y = \\(e^{2x}\\), \\(\\frac{dy}{dx} = 2e^{2x}\\).",
+    "questionText": "Assertion (A) : If y = \\(e^{2x}\\), then \\(\\frac{d^{2}y}{dx^{2}}\\) − 4y = 0. Reason (R) : The second derivative of \\(e^{2x}\\) is a constant multiple of \\(e^{2x}\\).",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1141,7 +1141,7 @@ export const C12A_DIFFERENTIATION_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: y₂ = \\(4e^{2x}\\) = 4y. R is true, but it gives only the first derivative, not the relation y₂ − 4y = 0. Correct option: (B)."
+      "[1 mark] A is true: y₂ = \\(4e^{2x}\\) = 4y. R is true, but it does not say that the multiple is 4, which A needs. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1783,20 +1783,20 @@ export const C12A_DIFFERENTIATION_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A goods lift rises so that its height after t seconds is s = 2t³ + t² metres. Its acceleration at t = 2 s is",
+    "questionText": "A goods lift rises so that its height after t seconds is s = 2t³ + t² metres. Which statement describes the lift at t = 2 s?",
     "options": [
-      "26 m/s²",
-      "20 m/s²",
-      "28 m/s²",
-      "13 m/s²"
+      "It is moving up at 28 m/s and speeding up",
+      "It is moving down at 28 m/s",
+      "It is moving up at 28 m/s and slowing down",
+      "It is moving up at 26 m/s and speeding up"
     ],
-    "answer": "26 m/s²",
+    "answer": "It is moving up at 28 m/s and speeding up",
     "solutionSteps": [
-      "[1 mark] \\(\\frac{ds}{dt}\\) = 6t² + 2t and \\(\\frac{d^{2}s}{dt^{2}}\\) = 12t + 2 = 26 m/s² at t = 2. Correct option: (A)."
+      "[1 mark] v = \\(\\frac{ds}{dt}\\) = 6t² + 2t = 28 > 0 (upwards) and a = \\(\\frac{d^{2}s}{dt^{2}}\\) = 12t + 2 = 26 > 0, the same sign as v, so it is speeding up. Correct option: (A)."
     ],
-    "finalAnswer": "(A) 26 m/s²",
+    "finalAnswer": "(A) It is moving up at 28 m/s and speeding up",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1905,18 +1905,18 @@ export const C12A_DIFFERENTIATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A workshop's output after t months is x = 2t + 3 thousand units and its cost is C = t³ + 6t (₹ lakh). The value of the second derivative of C with respect to x at t = 2 is",
+    "questionText": "A workshop's output after t months is x = 2t + 3 thousand units and its cost is C = t³ + 6t (₹ lakh). At t = 2, what is happening to its marginal cost as output grows?",
     "options": [
-      "3",
-      "3/2",
-      "6",
-      "12"
+      "It is rising, by about ₹ 3 lakh per thousand units for each extra thousand units",
+      "It is constant at ₹ 9 lakh per thousand units",
+      "It is falling, by about ₹ 3 lakh per thousand units for each extra thousand units",
+      "It is rising, by about ₹ 6 lakh per thousand units for each extra thousand units"
     ],
-    "answer": "3",
+    "answer": "It is rising, by about ₹ 3 lakh per thousand units for each extra thousand units",
     "solutionSteps": [
-      "[1 mark] \\(\\frac{dC}{dx}\\) = (3t² + 6)/2, so its t-derivative is 3t = 6, and dividing by \\(\\frac{dx}{dt}\\) = 2 gives 3. Correct option: (A)."
+      "[1 mark] \\(\\frac{dC}{dx}\\) = (3t² + 6)/2; its t-derivative is 3t = 6, and dividing by \\(\\frac{dx}{dt}\\) = 2 gives \\(\\frac{d^{2}C}{dx^{2}}\\) = 3 > 0, so MC is rising. Correct option: (A)."
     ],
-    "finalAnswer": "(A) 3",
+    "finalAnswer": "(A) It is rising, by about ₹ 3 lakh per thousand units for each extra thousand units",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1933,20 +1933,20 @@ export const C12A_DIFFERENTIATION_AUTHORED: C12AAuthoredRow[] = [
     "section": "A",
     "marks": 1,
     "format": "MCQ",
-    "difficulty": "Easy",
+    "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A car brakes so that its distance after t seconds is s = 30t − 2t³ metres (for small t). Its acceleration at t = 1 s is",
+    "questionText": "A car brakes so that its distance after t seconds is s = 30t − 2t³ metres (for small t). Which statement describes the car at t = 1 s?",
     "options": [
-      "28 m/s²",
-      "−6 m/s²",
-      "−12 m/s²",
-      "24 m/s²"
+      "It has stopped",
+      "It is moving forward at 12 m/s and slowing down",
+      "It is moving forward at 24 m/s and slowing down",
+      "It is moving forward at 24 m/s and speeding up"
     ],
-    "answer": "−12 m/s²",
+    "answer": "It is moving forward at 24 m/s and slowing down",
     "solutionSteps": [
-      "[1 mark] \\(\\frac{d^{2}s}{dt^{2}}\\) = −12t = −12 m/s² at t = 1 (it is slowing down). Correct option: (C)."
+      "[1 mark] v = 30 − 6t² = 24 > 0 and a = \\(\\frac{d^{2}s}{dt^{2}}\\) = −12t = −12 < 0; a is opposite in sign to v, so the car is slowing down. Correct option: (C)."
     ],
-    "finalAnswer": "(C) −12 m/s²",
+    "finalAnswer": "(C) It is moving forward at 24 m/s and slowing down",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -1995,18 +1995,18 @@ export const C12A_DIFFERENTIATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "An oven heats up so that its temperature after t minutes is T = 200 − \\(180e^{-0.1t}\\) °C. The value of \\(\\frac{d^{2}T}{dt^{2}}\\) at t = 0 is",
+    "questionText": "An oven heats up so that its temperature after t minutes is T = 200 − \\(180e^{-0.1t}\\) °C. Which statement is true at t = 5 minutes?",
     "options": [
-      "−1.8 °C per min²",
-      "18 °C per min²",
-      "1.8 °C per min²",
-      "−18 °C per min²"
+      "The temperature is still rising, but more and more slowly",
+      "The temperature is rising faster and faster",
+      "The temperature is falling",
+      "The temperature has stopped changing"
     ],
-    "answer": "−1.8 °C per min²",
+    "answer": "The temperature is still rising, but more and more slowly",
     "solutionSteps": [
-      "[1 mark] \\(\\frac{dT}{dt}\\) = \\(18e^{-0.1t}\\) and \\(\\frac{d^{2}T}{dt^{2}}\\) = \\(-1.8e^{-0.1t}\\) = −1.8 at t = 0: the heating slows. Correct option: (A)."
+      "[1 mark] \\(\\frac{dT}{dt}\\) = \\(18e^{-0.1t}\\) > 0 (rising) and \\(\\frac{d^{2}T}{dt^{2}}\\) = \\(-1.8e^{-0.1t}\\) < 0 (the rise is slowing) for every t. Correct option: (A)."
     ],
-    "finalAnswer": "(A) −1.8 °C per min²",
+    "finalAnswer": "(A) The temperature is still rising, but more and more slowly",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2025,18 +2025,18 @@ export const C12A_DIFFERENTIATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "MCQ",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "A deposit grows continuously so that its value after t years is A = \\(5000e^{0.08t}\\) rupees. At t = 0 the rate of change of its growth rate is",
+    "questionText": "A deposit grows continuously so that its value after t years is A = \\(5000e^{0.08t}\\) rupees. Which statement about the deposit at t = 0 is true?",
     "options": [
-      "₹ 3.2 per year²",
-      "₹ 400 per year²",
-      "₹ 40 per year²",
-      "₹ 32 per year²"
+      "It is growing at ₹ 32 a year, and this growth rate is increasing",
+      "It is growing at ₹ 400 a year, and this growth rate is decreasing",
+      "It is growing at a constant ₹ 5,000 a year",
+      "It is growing at ₹ 400 a year, and this growth rate is itself increasing"
     ],
-    "answer": "₹ 32 per year²",
+    "answer": "It is growing at ₹ 400 a year, and this growth rate is itself increasing",
     "solutionSteps": [
-      "[1 mark] \\(\\frac{d^{2}A}{dt^{2}}\\) = \\(5000 \\times 0.0064e^{0.08t}\\) = ₹ 32 per year² at t = 0. Correct option: (D)."
+      "[1 mark] \\(\\frac{dA}{dt}\\) = \\(400e^{0.08t}\\) = ₹ 400 a year at t = 0, and \\(\\frac{d^{2}A}{dt^{2}}\\) = \\(32e^{0.08t}\\) > 0, so the growth rate is increasing. Correct option: (D)."
     ],
-    "finalAnswer": "(D) ₹ 32 per year²",
+    "finalAnswer": "(D) It is growing at ₹ 400 a year, and this growth rate is itself increasing",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -2348,13 +2348,13 @@ export const C12A_DIFFERENTIATION_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "A firm's output after t weeks is x = t² + 1 thousand units and its total cost is C = 2t³ + 3t (₹ lakh). Find the marginal cost \\(\\frac{dC}{dx}\\) and \\(\\frac{d^{2}C}{dx^{2}}\\) at t = 1.",
-    "answer": "\\(\\frac{dC}{dx}\\) = 9/2; \\(\\frac{d^{2}C}{dx^{2}}\\) = 3/4",
+    "answer": "\\(\\frac{dC}{dx}\\) = ₹ 4.5 lakh per thousand units; \\(\\frac{d^{2}C}{dx^{2}}\\) = 0.75 (₹ lakh per thousand units, per thousand units)",
     "solutionSteps": [
       "[1 mark] \\(\\frac{dC}{dx}\\) = (6t² + 3)/(2t), which is 9/2 at t = 1.",
       "[1 mark] \\(\\frac{d}{dt}\\left(\\frac{6t^{2} + 3}{2t}\\right) = 3 - \\frac{3}{2t^{2}}\\) = 3/2 at t = 1.",
       "[1 mark] \\(\\frac{d^{2}C}{dx^{2}}\\) = (3/2) ÷ (2t) = 3/4 at t = 1."
     ],
-    "finalAnswer": "\\(\\frac{dC}{dx}\\) = 9/2; \\(\\frac{d^{2}C}{dx^{2}}\\) = 3/4",
+    "finalAnswer": "\\(\\frac{dC}{dx}\\) = ₹ 4.5 lakh per thousand units; \\(\\frac{d^{2}C}{dx^{2}}\\) = 0.75 (₹ lakh per thousand units, per thousand units)",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",

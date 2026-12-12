@@ -3162,12 +3162,12 @@ export const C12A_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "difficulty": "Medium",
     "bloomSkill": "Applying",
     "questionText": "After an advertisement, a brand's sales run at \\(200e^{-0.5t}\\) units per week, t weeks later. Find the sales in the first 2 weeks. [Use \\(e^{-1}\\) = 0.3679]",
-    "answer": "about 252.8 units",
+    "answer": "about 253 units",
     "solutionSteps": [
       "[1 mark] Sales = \\(\\int_{0}^{2} 200e^{-0.5t}\\,dt\\) = \\(\\left[-400e^{-0.5t}\\right]\\) from 0 to 2 = \\(400(1 - e^{-1})\\).",
-      "[1 mark] = 400 × 0.6321 ≈ 252.8 units."
+      "[1 mark] = 400 × 0.6321 = 252.84, i.e. about 253 units."
     ],
-    "finalAnswer": "about 252.8 units",
+    "finalAnswer": "about 253 units",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -3236,7 +3236,7 @@ export const C12A_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "VSA",
     "difficulty": "Medium",
     "bloomSkill": "Applying",
-    "questionText": "Plan A pays a salesperson commission at the steady rate of ₹ 4,000 a month; plan B pays at the rate of 1000 + 600t rupees a month in the t-th month of the year. Over 12 months, which plan pays more, and by how much?",
+    "questionText": "Plan A pays a salesperson commission at the steady rate of ₹ 4,000 a month; plan B pays at the rate of ₹ (1000 + 600t) per month, t months after the start of the year. Over 12 months, which plan pays more, and by how much?",
     "answer": "Plan B pays ₹ 7,200 more",
     "solutionSteps": [
       "[1 mark] A pays 4000 × 12 = 48,000; B pays \\(\\int_{0}^{12} (1000 + 600t)\\,dt\\) = 12000 + 43200 = 55,200.",

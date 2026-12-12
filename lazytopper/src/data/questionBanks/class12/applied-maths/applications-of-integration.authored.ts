@@ -802,7 +802,7 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The area of the region under y = 3x² and above the x-axis, for 0 ≤ x ≤ 2, is 8 sq units. Reason (R) : The curve y = 3x² lies on or above the x-axis for every real x.",
+    "questionText": "Assertion (A) : The area of the region under y = 3x² and above the x-axis, for 0 ≤ x ≤ 2, is 8 sq units. Reason (R) : The area of this region is less than 24 sq units, the area of the rectangle with base 2 and height 12 that encloses it.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -811,7 +811,7 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: \\(\\left[x^{3}\\right]_{0}^{2}\\) = 8. R is true, and it shows the area equals the integral, but it does not give the value 8. Correct option: (B)."
+      "[1 mark] A is true: \\(\\left[x^{3}\\right]_{0}^{2}\\) = 8. R is true (8 < 24), but an upper bound does not give the value 8. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
@@ -1372,7 +1372,7 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : The area of the region under y = 6 − 2x and above the x-axis, for 0 ≤ x ≤ 3, is 9 sq units. Reason (R) : The line y = 6 − 2x lies above the x-axis for 0 ≤ x < 3.",
+    "questionText": "Assertion (A) : The area of the region under y = 6 − 2x and above the x-axis, for 0 ≤ x ≤ 3, is 9 sq units. Reason (R) : The area of this region is less than 18 sq units, the area of the rectangle with base 3 and height 6 that encloses it.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1381,7 +1381,7 @@ export const C12A_APPLICATIONS_OF_INTEGRATION_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: \\(\\left[6x - x^{2}\\right]_{0}^{3}\\) = 9. R is true, so the area equals the integral, but R does not give its value. Correct option: (B)."
+      "[1 mark] A is true: \\(\\left[6x - x^{2}\\right]_{0}^{3}\\) = 9. R is true (9 < 18), but an upper bound does not give the value 9. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,

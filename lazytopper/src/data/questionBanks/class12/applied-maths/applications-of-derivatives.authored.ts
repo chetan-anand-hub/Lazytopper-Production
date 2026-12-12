@@ -1192,7 +1192,7 @@ export const C12A_APPLICATIONS_OF_DERIVATIVES_AUTHORED: C12AAuthoredRow[] = [
     "format": "Assertion-Reasoning",
     "difficulty": "Easy",
     "bloomSkill": "Analysing",
-    "questionText": "Assertion (A) : For the demand function p = 50 − 2x, the total revenue is greatest at x = 12.5. Reason (R) : The total revenue from selling x units at price p is px.",
+    "questionText": "Assertion (A) : For the demand function p = 50 − 2x, the total revenue is greatest at x = 12.5. Reason (R) : For this demand, the total revenue is a quadratic in x with a negative x² coefficient, so it has a greatest value.",
     "options": [
       "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
       "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
@@ -1201,7 +1201,7 @@ export const C12A_APPLICATIONS_OF_DERIVATIVES_AUTHORED: C12AAuthoredRow[] = [
     ],
     "answer": "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "solutionSteps": [
-      "[1 mark] A is true: R = 50x − 2x², MR = 50 − 4x = 0 at x = 12.5 and R″ < 0. R is true (it defines revenue), but it does not show where the revenue peaks. Correct option: (B)."
+      "[1 mark] A is true: R = 50x − 2x², MR = 50 − 4x = 0 at x = 12.5 and R″ < 0. R is true, but it shows only that a greatest value exists, not that it is at x = 12.5. Correct option: (B)."
     ],
     "finalAnswer": "(B) Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
     "isCompetencyBased": false,
