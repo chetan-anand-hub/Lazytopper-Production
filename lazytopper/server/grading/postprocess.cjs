@@ -2077,6 +2077,9 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
         // ("calculation"). A wrong formula / method ("conceptual") applied again below is the same
         // misconception, not a carried value (golden GS-SUP-01); presentation carries nothing.
         if (VALUE_SLIPS.has(s.mistakeType) && !depIdx.has(i) && (s.marksAwarded < s._available || s.marksDeducted > 0)) slipInPart.add(k);
+        // C12 · owner ruling 12 Dec 2026 (option B): a wrong set-up ("conceptual") closes follow-through for the rest of its part —
+        // the later working rests on the wrong set-up, not on a carried value. Class 10 is unchanged.
+        else if (q && q.examClass === 12 && s.mistakeType === 'conceptual') slipInPart.delete(k);
         return;
       }
       // Class 12: a step whose own comment says it is wrong (downgraded above) is not restored by follow-through.

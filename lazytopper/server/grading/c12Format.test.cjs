@@ -153,3 +153,17 @@ test('Class 12: a downgraded step is not restored by follow-through, and a conce
   const o10 = P.normaliseQuestionResult(q(null), raw(), { acceptsV2: true });
   assert.equal(o10.annotatedSteps[4].statusContradiction, undefined, 'Class 10 path unchanged');
 });
+
+// Owner ruling 12 Dec 2026 (option B), Class 12 only: a wrong set-up ("conceptual") after a value slip closes follow-through,
+// so a later partial step is not topped up by the CBSE 11 ECF restore. Class 10 keeps its ruling (3) behaviour.
+test('Class 12: a conceptual set-up error closes follow-through; Class 10 still restores (ruling 3)', () => {
+  const st = (n, av, aw, status, ann, mt = null) => ({ stepNumber: n, description: 'd' + n, studentWork: 'w' + n, status, marksAvailable: av, marksAwarded: aw, marksDeducted: av - aw, teacherAnnotation: ann, mistakeType: mt, correctedWorking: null });
+  const raw = () => ({ qNumber: 2, addressesQuestion: 'yes', finalAnswerCorrect: false, studentFinalAnswer: 'x = 9', teacherNote: 'n', annotatedSteps: [
+    st(1, 1, 0.5, 'partial', '½ 3 × 4 written as 11', 'calculation'),
+    st(2, 1, 0, 'incorrect', '× The system set up is the wrong one', 'conceptual'),
+    st(3, 2, 1, 'partial', '½ solved from the set-up above'),
+  ] });
+  const q = (ec) => ({ qNumber: 2, marks: 4, questionText: 'Solve the system using matrices.', textAnswer: 'typed', ...(ec ? { examClass: ec } : {}) });
+  assert.equal(P.normaliseQuestionResult(q(12), raw(), { acceptsV2: true }).annotatedSteps[2].marksAwarded, 1);
+  assert.equal(P.normaliseQuestionResult(q(null), raw(), { acceptsV2: true }).annotatedSteps[2].marksAwarded, 2);
+});
