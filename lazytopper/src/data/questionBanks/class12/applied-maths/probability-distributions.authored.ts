@@ -3403,13 +3403,13 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
       "is worth it: expected gain ₹375 a Sunday",
       "is worth it, as the best case brings ₹10,000",
       "is worth it: expected takings ₹7,625",
-      "is not worth it: expected loss ₹375 a day"
+      "is not worth it: expected loss ₹375 a Sunday"
     ],
-    "answer": "is not worth it: expected loss ₹375 a day",
+    "answer": "is not worth it: expected loss ₹375 a Sunday",
     "solutionSteps": [
       "[1 mark] E(X) = 20 × 0.25 + 30 × 0.45 + 40 × 0.3 = 30.5; expected takings = 30.5 × 250 = ₹7,625; against a cost of ₹8,000, the expected loss is ₹375, so it is not worth it. Correct option: (D)."
     ],
-    "finalAnswer": "(D) is not worth it: expected loss ₹375 a day",
+    "finalAnswer": "(D) is not worth it: expected loss ₹375 a Sunday",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
@@ -4464,16 +4464,16 @@ export const C12A_PROBABILITY_DISTRIBUTIONS_AUTHORED: C12AAuthoredRow[] = [
     "format": "Long",
     "difficulty": "Medium",
     "bloomSkill": "Evaluating",
-    "questionText": "A caterer supplies lunch boxes to an office. The number ordered each day is 30, 31, 32 or 33 with probabilities 0.2, 0.4, 0.3 and 0.1. A box sold earns ₹40. The caterer now sells unsold boxes to a hostel, so an unsold box loses only ₹4, its packing cost (it used to lose ₹25, when 32 boxes was the best choice). Should the caterer now pack 31, 32 or 33 boxes? Find the expected profit for each choice.",
-    "answer": "stock 31: ₹1,231.20; stock 32: ₹1,244.80; stock 33: ₹1,245.20; pack 33 boxes",
+    "questionText": "A caterer supplies lunch boxes to a call centre. The number ordered each day is 30, 31, 32 or 33 with probabilities 0.1, 0.3, 0.3 and 0.3. A box sold earns ₹40. Unsold boxes are sold to a hostel at cost, so an unsold box loses only ₹2, its packing cost. Should the caterer now pack 31, 32 or 33 boxes? Find the expected profit for each choice.",
+    "answer": "stock 31: ₹1,235.80; stock 32: ₹1,259; stock 33: ₹1,269.60; pack 33 boxes",
     "solutionSteps": [
-      "[1 mark] With stock s and demand x, profit = 40 × (number sold) − 4 × (number unsold).",
-      "[1 mark] Stock 31: profits ₹1,196, ₹1,240, ₹1,240, ₹1,240 for demand 30, 31, 32, 33; E = 1,196 × 0.2 + 1,240 × 0.4 + 1,240 × 0.3 + 1,240 × 0.1 = ₹1,231.20.",
-      "[1 mark] Stock 32: profits ₹1,192, ₹1,236, ₹1,280, ₹1,280 for demand 30, 31, 32, 33; E = 1,192 × 0.2 + 1,236 × 0.4 + 1,280 × 0.3 + 1,280 × 0.1 = ₹1,244.80.",
-      "[1 mark] Stock 33: profits ₹1,188, ₹1,232, ₹1,276, ₹1,320 for demand 30, 31, 32, 33; E = 1,188 × 0.2 + 1,232 × 0.4 + 1,276 × 0.3 + 1,320 × 0.1 = ₹1,245.20.",
-      "[1 mark] Best is 33 boxes (₹1,245.20): with leftovers cheap, it pays to pack more than the 32 that was best when a leftover lost ₹25."
+      "[1 mark] With stock s and demand x, profit = 40 × (number sold) − 2 × (number unsold).",
+      "[1 mark] Stock 31: profits ₹1,198, ₹1,240, ₹1,240, ₹1,240 for demand 30, 31, 32, 33; E = 1,198 × 0.1 + 1,240 × 0.3 + 1,240 × 0.3 + 1,240 × 0.3 = ₹1,235.80.",
+      "[1 mark] Stock 32: profits ₹1,196, ₹1,238, ₹1,280, ₹1,280 for demand 30, 31, 32, 33; E = 1,196 × 0.1 + 1,238 × 0.3 + 1,280 × 0.3 + 1,280 × 0.3 = ₹1,259.",
+      "[1 mark] Stock 33: profits ₹1,194, ₹1,236, ₹1,278, ₹1,320 for demand 30, 31, 32, 33; E = 1,194 × 0.1 + 1,236 × 0.3 + 1,278 × 0.3 + 1,320 × 0.3 = ₹1,269.60.",
+      "[1 mark] Best is 33 boxes (₹1,269.60, ₹10.60 a day more than the next choice): when a leftover costs little, it pays to pack for the highest demand."
     ],
-    "finalAnswer": "stock 31: ₹1,231.20; stock 32: ₹1,244.80; stock 33: ₹1,245.20; pack 33 boxes",
+    "finalAnswer": "stock 31: ₹1,235.80; stock 32: ₹1,259; stock 33: ₹1,269.60; pack 33 boxes",
     "isCompetencyBased": true,
     "origin": "lt-generated",
     "questionProvenance": "authored",
