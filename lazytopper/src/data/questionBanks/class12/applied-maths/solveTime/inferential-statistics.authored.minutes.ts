@@ -140,4 +140,9 @@ export const SOLVE_MINUTES: Readonly<Record<string, number>> = {
   "C12A-LT-INF-133": 5,
   "C12A-LT-INF-134": 5,
   "C12A-LT-INF-135": 5,
+  "C12A-LT-INF-136": 3,
+  "C12A-LT-INF-137": 3,
+  "C12A-LT-INF-138": 3,
+  "C12A-LT-INF-139": 2,
+  "C12A-LT-INF-140": 2,
 };
