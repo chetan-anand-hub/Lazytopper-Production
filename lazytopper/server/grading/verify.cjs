@@ -712,6 +712,10 @@ function c12Skeleton(plain) {
   let t = String(plain).replace(/\s+/g, '').replace(/[−–]/g, '-');
   t = t.replace(new RegExp(`\\((-?${C12_NUM})/(${C12_NUM})\\)`, 'g'), (m, a, b) => (c12Num(b) ? c12Canon(c12Num(a) / c12Num(b)) : m));
   t = t.replace(new RegExp(`(^|[=(,;\\[])(-?${C12_NUM})/(${C12_NUM})(?![\\w.^/(√π])`, 'g'), (m, pre, a, b) => (c12Num(b) ? pre + c12Canon(c12Num(a) / c12Num(b)) : m));
+  // unreduced fractions and ratios compare in lowest terms: 4x/6 = 2x/3, 6:4 = 3:2
+  const gcd = (m, n) => (n ? gcd(n, m % n) : m);
+  t = t.replace(/(?<![\d.])(\d+)([A-Za-z√π]*)\/(\d+)(?![\d.^(])/g, (m, a, v, b) => { const g = gcd(Number(a), Number(b)); return g > 1 ? `${Number(a) / g}${v}/${Number(b) / g}` : m; });
+  t = t.replace(/(?<![\d.])(\d+):(\d+)(?![\d.])/g, (m, a, b) => { const g = gcd(Number(a), Number(b)); return g > 1 ? `${Number(a) / g}:${Number(b) / g}` : m; });
   const nums = [];
   const decs = [];
   const skeleton = t.replace(new RegExp(`(^|[=(,;\\[<>^])(-?)(${C12_NUM})|(${C12_NUM})`, 'g'), (m, pre, neg, n1, n2) => {
@@ -724,6 +728,7 @@ function c12Skeleton(plain) {
 }
 // the SAME numbers in any order (`x = 4, x = -2` vs `x = -2, x = 4`) are not a different answer. So are numbers that differ only by rounding: within 1% (relative)
 // or 1 unit in the last printed decimal place of a KEY that has decimals - applied finance / statistics keys accept rounded routes (₹2,82,800 vs ₹2,82,885; 0.2873 vs 0.2874).
+const c12Tol = (x, y, dec) => Math.max(0.01 * Math.max(Math.abs(x), Math.abs(y)), dec > 0 ? Math.pow(10, -dec) : 0, 0.5 * Math.pow(10, -dec)) + 1e-9; // also: 2 vs 1.97, 26 vs 25.7, 8% vs 7.9% (within half a unit of the key's last printed digit)
 const c12SameNums = (x, y, keyDecs) => {
   if (x.length !== y.length) return false;
   const idx = (arr) => arr.map((v, i) => i).sort((p, q) => arr[p] - arr[q]);
@@ -731,11 +736,22 @@ const c12SameNums = (x, y, keyDecs) => {
   const yi = idx(y);
   return xi.every((i, n) => {
     const j = yi[n];
-    const dec = keyDecs && keyDecs[j] !== undefined ? keyDecs[j] : 0;
-    const ulp = dec > 0 ? Math.pow(10, -dec) : 0; // a whole-number key has no last decimal place: 4 vs 5 is a different answer, only the 1% applies
-    return Math.abs(x[i] - y[j]) <= Math.max(0.01 * Math.max(Math.abs(x[i]), Math.abs(y[j])), ulp) + 1e-9;
+    return Math.abs(x[i] - y[j]) <= c12Tol(x[i], y[j], keyDecs && keyDecs[j] !== undefined ? keyDecs[j] : 0);
   });
 };
+/** Same shape, and the numbers that DIFFER are all in one ratio other than 1 (2,4,6 vs 1,2,3; `/4 /6 /8` vs `/2 /3 /4`; `6i + 8j` vs `3i + 4j`; `2x + 3y = 6` vs
+    `4x + 6y = 12`; a reversed direction is ratio -1). Two or more differing numbers are needed (or one plus two shared zeros): one number alone is just a different number. */
+const c12Proportional = (x, y, keyDecs) => {
+  if (x.length !== y.length) return false;
+  const diff = [];
+  for (let i = 0; i < x.length; i += 1) if (Math.abs(x[i] - y[i]) > c12Tol(x[i], y[i], keyDecs && keyDecs[i] !== undefined ? keyDecs[i] : 0)) diff.push(i);
+  // one differing number is proportional only inside a list that also holds zeros (direction ratios 0, 0, 1 vs 0, 0, 2); one number alone is just a different number
+  const zeros = x.filter((v, i) => v === 0 && y[i] === 0).length;
+  if (diff.length < 1 || (diff.length === 1 && zeros < 2) || diff.some((i) => !x[i] || !y[i])) return false;
+  const r0 = x[diff[0]] / y[diff[0]];
+  return diff.every((i) => Math.abs(x[i] / y[i] - r0) <= 0.01 * Math.abs(r0));
+};
+const c12Related = (a, b) => c12SameNums(a.nums, b.nums, b.decs) || c12Proportional(a.nums, b.nums, b.decs);
 const C12_NUM_PRODUCT = /(?:^|[=(,;])#(?:[×·*]#)+(?:$|[),;])/; // a pure product of numbers (`2 × 6`): other numbers can be the same value
 const C12_LISTLIKE = /^[#,()[\];=%₹°<>]*$/; // a point / tuple / list of numbers: no arithmetic between them
 function c12SkipIfSymbolic(verdict, s, k) {
@@ -743,8 +759,8 @@ function c12SkipIfSymbolic(verdict, s, k) {
   const numeric = c12IsNumeric(s) && c12IsNumeric(k);
   const a = c12Skeleton(s);
   const b = c12Skeleton(k);
-  if (verdict === 'mismatch' && numeric) return a.skeleton === b.skeleton && c12SameNums(a.nums, b.nums, b.decs) ? 'skip' : verdict; // a rounding route is never capped
-  const sameShape = a.skeleton === b.skeleton && a.skeleton.includes('#') && !c12SameNums(a.nums, b.nums, b.decs);
+  if (verdict === 'mismatch' && numeric) return a.skeleton === b.skeleton && c12Related(a, b) ? 'skip' : verdict; // a rounding route or a scaled form is never capped
+  const sameShape = a.skeleton === b.skeleton && a.skeleton.includes('#') && !c12Related(a, b);
   if (verdict === 'mismatch') return sameShape ? 'mismatch' : 'skip';
   if (!sameShape) return 'skip';
   // the base check could not read it (a tuple, a matrix, `2x + 3`): the same shape with other numbers is a different answer - except where different
