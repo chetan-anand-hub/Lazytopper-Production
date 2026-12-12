@@ -39,6 +39,9 @@ const c12Chunks = require('./c12Chunks.cjs'); // C12-GRADER-RULES-1: Class 12 pa
 const c12Consensus = require('./c12Consensus.cjs'); // C12-GRADER-CONSENSUS-1: Class 12 4/5-markers graded twice (job path only)
 const secondLookLib = require('./secondLook.cjs');
 const locateLib = require('./locate.cjs');
+// GRADING-COST-1 (owner, 12 Dec 2026): lever 1 — the explicit context cache of a paper's shared prefix; lever 2 — page subsets.
+const pageSubsetLib = require('./pageSubset.cjs');
+const { isCachedContentMiss } = require('../services/geminiClient.cjs');
 const timingLib = require('./timing.cjs');
 const gradeTimingLib = require('./gradeTiming.cjs');
 const { isChargeable } = require('./charge.cjs');
@@ -83,6 +86,24 @@ const RETRY_MAX_OUTPUT_TOKENS_CEILING = 48000;
 // LOCATE-FIRST-1: the locate call's output cap (a list of answers' first lines, no thinking).
 const LOCATE_MAX_OUTPUT_TOKENS = 8000;
 const FALLBACK_COUNTER = 'grading.model_fallback';
+// GRADING-COST-1: the explicit cache's lifetime. The paper deletes it when gradeSet ends; the TTL only bounds a cache a
+// crashed process never deleted (25k tokens x 15 min at $0.50/1M/h is ~$0.003).
+const DOC_CACHE_TTL_SECONDS = 900;
+// Review #2104 note 1: the create runs IN PARALLEL with the locate step and is capped; past the cap the paper is graded inline
+// (measured live: 0.5–1.2 s for a 13–21 page sheet).
+const DOC_CACHE_CREATE_TIMEOUT_MS = 4000;
+/**
+ * Review #2104 note 3: explicit caching exists only on the models below (Google's caching page: not on Gemini 4 and later).
+ * Any other model — a switch to a newer family included — never pays a create; its calls go inline as before.
+ */
+const EXPLICIT_CACHE_MODEL_RE = /^gemini-(?:2\.5|3(?:\.\d+)?)-(?:flash|pro)(?:-[a-z0-9.-]+)?$/;
+function explicitCacheSupported(model) {
+  return EXPLICIT_CACHE_MODEL_RE.test(String(model || '').trim().toLowerCase());
+}
+/** Kill switch for lever 1, read per grade: GRADING_DOC_CACHE_DISABLED=1 (or true/yes/on) → every call inline, as before. */
+function docCacheDisabled(env = process.env) {
+  return /^(1|true|yes|on)$/i.test(String((env && env.GRADING_DOC_CACHE_DISABLED) || '').trim());
+}
 const THINKING_REJECTED_COUNTER = 'grading.thinking_cap_rejected';
 const PROOF_RE = /\b(prove|proof|show that|hence show|verify that|justify)\b/i;
 
@@ -179,6 +200,38 @@ function schemeFieldsOf(q, requestSubject) {
   };
 }
 
+/**
+ * LONG-PAPER-TIME-1: may a job part that is still without a grade after its retry get a rescue call? Only a failure a fresh
+ * call can fix: a timeout, an HTTP 5xx, or an unparseable reply that ended normally (finishReason STOP, or none) and was
+ * not a blocked prompt. Never a 429 (rate limit / exhausted credits), another 4xx, SAFETY, RECITATION, PROHIBITED_CONTENT,
+ * BLOCKLIST, OTHER, MAX_TOKENS or any other finish reason.
+ */
+function rescuableAttempt(a) {
+  if (!a || a.results) return false;
+  if (a.error) {
+    if (a.timedOut) return true;
+    const status = Number(a.error.status || a.error.statusCode);
+    return Number.isFinite(status) && status >= 500;
+  }
+  const raw = a.reply && a.reply.raw && typeof a.reply.raw === 'object' ? a.reply.raw : null;
+  if (raw && raw.promptFeedback && raw.promptFeedback.blockReason) return false;
+  return a.finishReason === 'STOP' || a.finishReason === null || a.finishReason === undefined;
+}
+
+/** LONG-PAPER-TIME-1: at most `max` tasks in flight (the job's rescue calls). */
+function createSlots(max) {
+  const cap = Math.max(1, Math.floor(Number(max)) || 1);
+  let active = 0;
+  const waiting = [];
+  const next = () => {
+    if (active >= cap || waiting.length === 0) return;
+    active += 1;
+    const { task, resolve, reject } = waiting.shift();
+    Promise.resolve().then(task).then(resolve, reject).finally(() => { active -= 1; next(); });
+  };
+  return { max: cap, run: (task) => new Promise((resolve, reject) => { waiting.push({ task, resolve, reject }); next(); }) };
+}
+
 function createGradingCore(deps) {
   const {
     callGemini,
@@ -192,6 +245,9 @@ function createGradingCore(deps) {
     solutionCache,
     makeFenceNonce,
   } = deps;
+  // GRADING-COST-1: { create(model, contents, cfg), remove(name) } — server/index.cjs passes geminiClient's
+  // createCachedContent / deleteCachedContent. Absent (every test, the golden replay, a proxy-only deploy): no cache.
+  const geminiCache = deps.geminiCache && typeof deps.geminiCache.create === 'function' ? deps.geminiCache : null;
   // The fallback alert counter goes to the server's telemetry singleton (the one
   // /api/admin/token-telemetry reads) unless a test injects its own sink.
   const telemetry = deps.telemetry || require('../telemetry.cjs');
@@ -264,7 +320,7 @@ function createGradingCore(deps) {
 
   /** One model request on `model` (thinking cap only on the chosen grading model), with the
    *  automatic, COUNTED fallback when that model is unavailable to this key. */
-  async function callModel(model, contents, genConfig) {
+  async function callModel(model, contents, genConfig, cached = null) {
     const strong = model === chosenModel;
     const useFallback = strong && fallback.active && chosenModel !== GRADING_FALLBACK_MODEL;
     const sendModel = useFallback ? GRADING_FALLBACK_MODEL : model;
@@ -272,6 +328,20 @@ function createGradingCore(deps) {
     if (strong && !useFallback && chosenThinking !== null && !thinkingCap.rejected) cfg.thinkingConfig = { thinkingBudget: chosenThinking };
     if (useFallback) telemetry.increment(FALLBACK_COUNTER, 1);
     try {
+      // GRADING-COST-1 lever 1: the same request with its shared prefix read from the paper's explicit cache — only on the
+      // model the cache was made for. A cache MISS (expired / deleted) marks the cache dead for the paper and the call is
+      // sent inline at once, exactly as without a cache; any other error takes the ordinary path below.
+      if (cached && cached.entry && cached.entry.alive && cached.entry.model === sendModel) {
+        try {
+          const reply = await callGemini(sendModel, cached.contents, { ...cfg, cachedContent: cached.entry.name });
+          return { reply, model: sendModel, viaCache: true };
+        } catch (err) {
+          if (!(err && isCachedContentMiss(err.status || err.statusCode, err.body)) || cached.entry.deleted) throw err;
+          cached.entry.alive = false;
+          cached.entry.misses += 1;
+          console.warn('[grading] explicit cache miss (HTTP ' + (err.status || err.statusCode) + ') — this paper\'s remaining calls go inline.');
+        }
+      }
       const reply = await callGemini(sendModel, contents, cfg);
       return { reply, model: sendModel };
     } catch (err) {
@@ -284,7 +354,7 @@ function createGradingCore(deps) {
           console.warn('[grading] thinking cap ' + chosenThinking + ' rejected by ' + sendModel + ' (HTTP 400) — grading continues on the same model without it for the rest of this process; counted as ' + THINKING_REJECTED_COUNTER + '.');
         }
         telemetry.increment(THINKING_REJECTED_COUNTER, 1);
-        return callModel(model, contents, genConfig); // cap now omitted; fallback logic still applies
+        return callModel(model, contents, genConfig, cached); // cap now omitted; fallback logic still applies
       }
       if (strong && !useFallback && chosenModel !== GRADING_FALLBACK_MODEL && isModelUnavailable(err)) {
         fallback.active = true;
@@ -343,6 +413,72 @@ function createGradingCore(deps) {
   }
 
   /**
+   * GRADING-COST-1 lever 1 — the cached form of a one-document request, or null (send it inline). A chunk's request is
+   * [rulebook, document, this chunk's questions] (prompt.cjs, `others > 0`); the paper's cache holds [rulebook, document]
+   * (or [rulebook] alone when page subsets are on), so the call sends only what follows. Any mismatch → inline.
+   */
+  function cachedVariantOf(entry, contents, transport, rulebook, subsetted) {
+    if (!entry || !entry.alive || transport !== 'document') return null;
+    const parts = contents && contents[0] && Array.isArray(contents[0].parts) ? contents[0].parts : null;
+    if (!parts || parts.length !== 3 || typeof rulebook !== 'string' || rulebook !== entry.rulebook || parts[0].text !== entry.rulebook) return null;
+    if (entry.withDocument) {
+      if (subsetted || !entry.docPart || !sameInline(parts[1], entry.docPart)) return null;
+      return { entry, contents: [{ role: 'user', parts: [parts[2]] }] };
+    }
+    return { entry, contents: [{ role: 'user', parts: [parts[1], parts[2]] }] };
+  }
+  const inlineDataOf = (p) => (p && (p.inlineData || p.inline_data)) || null;
+  const sameInline = (a, b) => {
+    const x = inlineDataOf(a);
+    const y = inlineDataOf(b);
+    return Boolean(x && y && x.data === y.data && (x.mimeType || x.mime_type) === (y.mimeType || y.mime_type));
+  };
+
+  /**
+   * GRADING-COST-1 lever 1 — create the explicit cache of ONE routed group's shared prefix (never throws: null = inline).
+   * Its write is metered with the group's questions (A17 ruling 5), like any call made for them.
+   */
+  async function createDocCache({ group, paper, withDocument, label, meters, timingSink }) {
+    const t0 = now();
+    try {
+      // The cache is made for the model the group's calls are SENT to (the counted fallback when it is active).
+      const sendModel = group.model === chosenModel && fallback.active && chosenModel !== GRADING_FALLBACK_MODEL ? GRADING_FALLBACK_MODEL : group.model;
+      if (!explicitCacheSupported(sendModel)) {
+        if (timingSink) timingSink.docCache = { ...(timingSink.docCache || {}), unsupportedModel: 1 };
+        return null;
+      }
+      const { contents, transport, rulebook } = buildGradingContents({ questions: group.questions, uploadByNumber: new Map(), document: paper.document,
+        subject: group.subject, nonce: 'cachePrefix', buildGeminiImagePart, autoDetect: null, otherQuestionsInDocument: 1,
+        paperHasAnyTyped: paper.paperHasAnyTyped, paperAnyScheme: paper.paperAnyScheme });
+      const parts = contents[0].parts;
+      if (transport !== 'document' || parts.length !== 3 || parts[0].text !== rulebook) return null;
+      const prefix = withDocument ? [parts[0], parts[1]] : [parts[0]];
+      const meter = createMeterGroup();
+      meters.push({ questions: group.questions, meter });
+      // Review #2104 note 2: metered under the SAME workload class as the chunk calls that read it (attemptChunk genConfig).
+      const workloadClass = paper.single ? 'grade-single' : 'worksheet';
+      const creating = runInMeterGroup(meter, () => geminiCache.create(sendModel, [{ role: 'user', parts: prefix }], {
+        ttlSeconds: DOC_CACHE_TTL_SECONDS, timeoutMs: DOC_CACHE_CREATE_TIMEOUT_MS, workloadClass }));
+      let made;
+      try {
+        made = await withinBudget(creating, DOC_CACHE_CREATE_TIMEOUT_MS);
+      } catch (err) {
+        // Past the cap: grade inline; a cache that still arrives later is deleted at once (it is never used).
+        if (err && err.gradingDeadline) creating.then((late) => { if (late && typeof late.name === 'string') Promise.resolve(geminiCache.remove(late.name)).catch(() => {}); }, () => {});
+        throw err;
+      }
+      if (!made || typeof made.name !== 'string') return null;
+      if (timingSink) timingSink.docCache = { ...(timingSink.docCache || {}), created: ((timingSink.docCache && timingSink.docCache.created) || 0) + 1,
+        tokens: ((timingSink.docCache && timingSink.docCache.tokens) || 0) + (Number(made.tokens) || 0), ms: now() - t0, withDocument };
+      return { name: made.name, model: sendModel, rulebook, docPart: withDocument ? parts[1] : null, withDocument, alive: true, deleted: false, misses: 0 };
+    } catch (err) {
+      console.warn(label + ' explicit cache not created (' + (err && err.gradingDeadline ? 'over ' + DOC_CACHE_CREATE_TIMEOUT_MS + ' ms' : err && (err.code || err.status) ? (err.code || 'HTTP ' + err.status) : 'error') + ') — this paper is graded inline, as before.');
+      if (timingSink) timingSink.docCache = { ...(timingSink.docCache || {}), failed: 1, ms: now() - t0 };
+      return null;
+    }
+  }
+
+  /**
    * ONE model call for one chunk (prompt → model → parse). Never throws: a provider error or a
    * blown budget comes back as { error }. The call carries its explicit per-call timeout and
    * the absolute deadline (geminiClient clamps every HTTP attempt to them) plus TELEMETRY-ONLY
@@ -357,12 +493,20 @@ function createGradingCore(deps) {
     // D31: ONE nonce per request, shared by all its chunks (and their retries), and the paper's
     // rulebook switches, so every chunk's prompt starts with the same bytes (implicit caching).
     const nonce = c.nonce || chooseNonce(questions.flatMap((q) => [q.questionText, q.textAnswer, q.pickedOption]), makeFenceNonce);
-    const { contents, transport } = buildGradingContents({ questions, uploadByNumber, document, subject, nonce, buildGeminiImagePart, autoDetect, otherQuestionsInDocument: others,
+    // GRADING-COST-1 lever 2: this call's PAGE SUBSET of the paper's one document (pageSubset.cjs), or null = the whole document
+    // (always for the second look, and whenever a question of the call was not located). Absent a subset, byte-identical.
+    const sub = c.pageSubset && !c.secondLook && document ? await c.pageSubset(questions) : null;
+    const { contents, transport, rulebook } = buildGradingContents({ questions, uploadByNumber, document: sub ? sub.document : document, subject, nonce, buildGeminiImagePart, autoDetect, otherQuestionsInDocument: others,
       paperHasAnyTyped: c.paperHasAnyTyped, paperAnyScheme: c.paperAnyScheme,
       // LOCATE-FIRST-1: only when the locate step succeeded for this paper; absent, the request is byte-identical.
-      ...(c.located ? { located: c.located } : {}),
+      ...(c.located ? { located: sub ? pageSubsetLib.renumberLocated(c.located, sub.pages) : c.located } : {}),
+      ...(sub ? { pageSubset: { pages: sub.pages, total: sub.total } } : {}),
       // GRADE-SECOND-LOOK-1: only the second-look call carries it; every other call renders as before.
       ...(c.secondLook ? { secondLook: c.secondLook } : {}) });
+    if (sub && Array.isArray(c.subsetIds)) for (const q of questions) c.subsetIds.push(q);
+    // GRADING-COST-1 lever 1: the request WITHOUT the prefix the paper's explicit cache holds — only when this call's rendered
+    // prefix is byte-identical to the cached one (the rulebook, and the whole document when the cache holds it).
+    const cached = cachedVariantOf(c.docCache, contents, transport, rulebook, Boolean(sub));
     // GRADE-SPEED-1 S6: the transport for the [grade-timing] line (a closed set, never content).
     if (c.timingSink && typeof c.timingSink === 'object' && typeof transport === 'string') c.timingSink.transport = transport;
     // D23: ONE document for the whole set is the only transport where the server cannot know
@@ -393,7 +537,8 @@ function createGradingCore(deps) {
     const firstQ = questions[0] ? questions[0].qNumber : 1;
     const t0 = now();
     try {
-      const { reply, model: used } = await withinBudget(runInMeterGroup(meter, () => callModel(model, contents, genConfig)), Math.min(timeoutMs, deadlineAt - now()));
+      const { reply, model: used, viaCache } = await withinBudget(runInMeterGroup(meter, () => callModel(model, contents, genConfig, cached)), Math.min(timeoutMs, deadlineAt - now()));
+      if (c.timingSink && viaCache) c.timingSink.cacheReads = (Number(c.timingSink.cacheReads) || 0) + 1;
       const parsed = extractJsonObjectFromText(reply && reply.text);
       const results = resultsOf(parsed, single, firstQ);
       if (!results) {
@@ -415,7 +560,7 @@ function createGradingCore(deps) {
     }
   }
 
-  /** C8 · one chunk: a first attempt, then at most ONE retry inside the time left. */
+  /** C8 · one chunk: a first attempt, then at most ONE retry inside the time left (a job: then the rescue call below). */
   async function gradeChunk(chunk, ctx) {
     const keyOf = (qs) => qs.map((q) => 'q' + ctx.idOf.get(q)).join('+');
     const uploadsFor = (qs) => {
@@ -428,7 +573,40 @@ function createGradingCore(deps) {
       others: ctx.document ? Math.max(0, ctx.total - qs.length) : 0, chunkKey: keyOf(qs),
       nonce: ctx.nonce, paperHasAnyTyped: ctx.paperHasAnyTyped, paperAnyScheme: ctx.paperAnyScheme, meters: ctx.meters,
       timingSink: ctx.timingSink, located: ctx.located, ...(extra || {}),
+      // GRADING-COST-1: the group's explicit cache (lever 1) and the paper's page-subset builder (lever 2), when on.
+      docCache: ctx.docCaches ? ctx.docCaches.get(groupKeyOf(chunk)) || null : null,
+      pageSubset: ctx.pageSubset, subsetIds: ctx.subsetIds,
     });
+    /* LONG-PAPER-TIME-1 — THE RESCUE CALL (a background job only: timing.cjs jobTiming().rescue). After a chunk's retry,
+       a part STILL without a grade gets ONE more call per question (attempt 3), the same request as its retry — but only
+       for a failure a fresh call can fix (rescuableAttempt below): a timeout, an HTTP 5xx, or an unparseable reply that
+       ended normally (finishReason STOP / none). Never a 429 (a rate limit or exhausted credits), a 4xx, a blocked prompt,
+       SAFETY / RECITATION / PROHIBITED_CONTENT / BLOCKLIST / OTHER, or MAX_TOKENS: those end exactly as before.
+       One question's grading time varies a lot from call to call (long-sheet eval: Ananya Q27 alone 115 s in one run, 40 s
+       in the next), so a fresh call almost always lands, inside the same job (rows, totals, charge).
+       • Progress (rows once): the chunk's parts that are already settled are published BEFORE the rescue is awaited; a part
+         being rescued is published once, when its rescue lands (or fails).
+       • Fan-out: at most rescue.maxInFlight rescue calls of one job run at once (ctx.rescueSlots).
+       • The rescue wall then also bounds the second look (ctx.rescueDeadlineAt), so a rescue never makes it skip.
+       A part that was graded, a synchronous request and a job plan without `rescue` resolve exactly as before. */
+    const finishWithRescue = async (settledParts) => {
+      const plan = ctx.job && ctx.job.rescue;
+      const need = plan ? settledParts.filter((p) => rescuableAttempt(p.attempt)) : [];
+      if (need.length === 0) return settledParts;
+      const rescueDeadlineAt = ctx.startedAt + plan.wallMs - timing.marginMs;
+      if (rescueDeadlineAt - now() < timing.minRetryMs) return settledParts;
+      const early = settledParts.filter((p) => !need.includes(p));
+      if (early.length > 0 && typeof ctx.emitEarly === 'function') ctx.emitEarly(early);
+      console.warn(ctx.label + ' ' + need.map((p) => keyOf(p.questions)).join(', ') + ' still not graded after the retry — one rescue call per question, at most ' +
+        ctx.rescueSlots.max + ' at once.');
+      const tasks = need.flatMap((p) => p.questions.map((q) => ctx.rescueSlots.run(async () => {
+        const leftX = Math.min(plan.perCallMs, rescueDeadlineAt - now());
+        if (leftX < timing.minRetryMs) return { questions: [q], attempt: p.attempt };
+        ctx.rescueDeadlineAt = rescueDeadlineAt;
+        return { questions: [q], attempt: await run([q], 3, leftX, rescueDeadlineAt, { retryReason: gradeTimingLib.retryReasonOf(p.attempt) }) };
+      })));
+      return early.concat(await Promise.all(tasks));
+    };
     const left0 = ctx.callDeadlineAt - now();
     if (left0 <= 0) return [{ questions: chunk.questions, attempt: { error: deadlineError(0), model: chunk.model, timedOut: true } }];
     // In a CHUNKED paper a multi-question chunk's first attempt is capped (its retry can be
@@ -452,15 +630,15 @@ function createGradingCore(deps) {
     if (abortRetry) {
       const retryDeadlineAt = ctx.startedAt + abortRetry.wallMs - timing.marginMs;
       const leftR = Math.min(abortRetry.perCallMs, retryDeadlineAt - now());
-      if (leftR < timing.minRetryMs) return [{ questions: chunk.questions, attempt: first }];
+      if (leftR < timing.minRetryMs) return finishWithRescue([{ questions: chunk.questions, attempt: first }]);
       const partsR = chunk.questions.length > 1 ? chunk.questions.map((q) => [q]) : [chunk.questions];
       console.warn(ctx.label + ' chunk ' + keyOf(chunk.questions) + ' timed out — retrying once as ' + partsR.length +
         ' single-question call(s) within ' + Math.round(leftR) + ' ms (abort retry).');
       const retriedR = await Promise.all(partsR.map((qs) => run(qs, 2, leftR, retryDeadlineAt, { retryReason: gradeTimingLib.retryReasonOf(first) })));
-      return partsR.map((qs, i) => ({ questions: qs, attempt: retriedR[i] }));
+      return finishWithRescue(partsR.map((qs, i) => ({ questions: qs, attempt: retriedR[i] })));
     }
     const left = jobCap ? jobCap(ctx.callDeadlineAt - now()) : ctx.callDeadlineAt - now();
-    if (left < timing.minRetryMs) return [{ questions: chunk.questions, attempt: first }];
+    if (left < timing.minRetryMs) return finishWithRescue([{ questions: chunk.questions, attempt: first }]);
     const split = Boolean(first.timedOut) && chunk.questions.length > 1;
     const parts = split ? chunk.questions.map((q) => [q]) : [chunk.questions];
     console.warn(ctx.label + ' chunk ' + keyOf(chunk.questions) + ' ' + (first.error ? (first.timedOut ? 'timed out' : 'failed') : 'unparseable') +
@@ -474,7 +652,7 @@ function createGradingCore(deps) {
       retryExtra.maxOutputTokens = Math.min(RETRY_MAX_OUTPUT_TOKENS_CEILING, Math.round(base * RETRY_MAX_OUTPUT_TOKENS_FACTOR));
     }
     const retried = await Promise.all(parts.map((qs) => run(qs, 2, left, undefined, retryExtra)));
-    return parts.map((qs, i) => ({ questions: qs, attempt: retried[i] }));
+    return finishWithRescue(parts.map((qs, i) => ({ questions: qs, attempt: retried[i] })));
   }
 
   /**
@@ -540,7 +718,23 @@ function createGradingCore(deps) {
    *   that result is already the one the finished paper will carry (postprocess inventoryStable).
    *   A hook that throws is ignored. Absent: nothing is computed (the synchronous path is as before).
    */
+  const groupKeyOf = (chunk) => chunk.model + '\u0000' + subjectModeOf(chunk.subject);
+
+  /** GRADING-COST-1: gradeSet, then the paper's explicit caches are deleted (best effort, not awaited) however it ended. */
   async function gradeSet(input) {
+    const caches = [];
+    try {
+      return await gradeSetInner(input, caches);
+    } finally {
+      for (const entry of caches) {
+        entry.deleted = true;
+        entry.alive = false;
+        try { Promise.resolve(geminiCache.remove(entry.name)).catch(() => {}); } catch { /* best effort */ }
+      }
+    }
+  }
+
+  async function gradeSetInner(input, caches) {
     const single = input.single === true;
     const label = input.label || (single ? '[check-solution]' : '[grade-worksheet]');
     const autoDetect = single && input.autoDetect ? input.autoDetect : null;
@@ -680,6 +874,32 @@ function createGradingCore(deps) {
         : planChunks(g.questions, chunked ? chunkSize : Math.max(1, g.questions.length));
       for (const qs of plan) chunks.push({ model: g.model, subject: g.subject, questions: qs });
     }
+    // GRADING-COST-1 lever 1 — THE EXPLICIT CACHE: one per routed group (model + subject rules) that sends the document to
+    // two or more chunks. It holds that group's rulebook + the document (the rulebook alone when page subsets are switched on,
+    // since chunks may then send different pages). Review #2104 note 1: started HERE, in parallel with the locate step (which
+    // is awaited just below), capped at DOC_CACHE_CREATE_TIMEOUT_MS; a failure, an unsupported model or the cap → inline.
+    const caching = (async () => {
+      if (!geminiCache || !document || autoDetect || docCacheDisabled(process.env)) return null;
+      const groupsToCache = new Map();
+      for (const c of chunks) {
+        const key = groupKeyOf(c);
+        if (!groupsToCache.has(key)) groupsToCache.set(key, { model: c.model, subject: c.subject, questions: [], chunks: 0 });
+        const g = groupsToCache.get(key);
+        g.chunks += 1;
+        g.questions.push(...c.questions);
+      }
+      const paper = { document, single,
+        paperHasAnyTyped: questions.some((q) => String((q && q.textAnswer) || '').trim().length > 0),
+        paperAnyScheme: questions.some((q) => Array.isArray(q.solutionSteps) && q.solutionSteps.length > 0) };
+      const withDocument = pageSubsetLib.pageSubsetDisabled(process.env);
+      const made = await Promise.all([...groupsToCache].filter(([, g]) => g.chunks >= 2).map(async ([key, g]) => {
+        const entry = await createDocCache({ group: g, paper, withDocument, label, meters, timingSink });
+        if (entry) caches.push(entry);
+        return entry ? [key, entry] : null;
+      }));
+      const live = made.filter(Boolean);
+      return live.length > 0 ? new Map(live) : null;
+    })().catch(() => null);
     // C12-GRADER-CONSENSUS-1 (c12Consensus.cjs): on a BACKGROUND JOB only, the Class 12 questions worth ≥ 4 marks that go to the
     // model are graded again. Empty for every Class 10 paper, every synchronous request and with C12_CONSENSUS_DISABLED=1 — then
     // nothing below differs from before.
@@ -747,21 +967,49 @@ function createGradingCore(deps) {
 
     // LOCATE-FIRST-1: the located map, or null (fail-open: every grading request is then byte-identical to before).
     let located = null;
+    let locatedRaw = null; // GRADING-COST-1 lever 2: every located place (objective questions included) — for page subsets only
     if (locating) {
       const loc = await locating;
       // Review S2/N1: hints only for questions that can carry one; none left → no block anywhere (byte-identical).
       if (loc.ok && loc.map instanceof Map) located = locateLib.hintableMap(loc.map, questions);
+      if (loc.ok && loc.map instanceof Map) locatedRaw = loc.map;
       if (timingSink) timingSink.locate = { ms: loc.ms, ok: Boolean(located), n: loc.n || 0 };
     }
+    // LONG-PAPER-TIME-1: parts published before their chunk finished (ahead of a rescue) — never published twice.
+    const emittedEarly = new Set();
     const ctx = {
       idOf, uploadByNumber, document, single, autoDetect, label, callDeadlineAt, total: questions.length, chunked, meters, job, startedAt, timingSink,
       located,
+      rescueSlots: createSlots(job && job.rescue && Number.isFinite(job.rescue.maxInFlight) ? job.rescue.maxInFlight : timingLib.JOB_RESCUE_MAX_IN_FLIGHT),
+      rescueDeadlineAt: null,
+      emitEarly: onPartSettled ? (ps) => {
+        for (const p of ps) emittedEarly.add(p);
+        try { emitRows(ps.flatMap(rowsOfPart)); } catch { /* never affects the grade */ }
+      } : null,
       // D31: request-level, so all chunks share them (see attemptChunk). The located labels/first lines are student text
       // fenced with the same nonce, so it must occur in none of them either (absent a map: the same texts as before).
       nonce: chooseNonce(questions.flatMap((q) => [q.questionText, q.textAnswer, q.pickedOption]).concat(located ? locateLib.locatedTexts(located) : []), makeFenceNonce),
       paperHasAnyTyped: questions.some((q) => String((q && q.textAnswer) || '').trim().length > 0),
       paperAnyScheme: questions.some((q) => Array.isArray(q.solutionSteps) && q.solutionSteps.length > 0),
+      docCaches: null,
+      pageSubset: null,
+      subsetIds: [],
     };
+    // GRADING-COST-1 lever 2 — PAGE SUBSETS (pageSubset.cjs): only on a one-document PDF paper whose locate step gave a map;
+    // a call gets a subset only when every one of its questions was located on a page (else the whole document).
+    if (document && !autoDetect && locatedRaw && chunks.length > 1 && !pageSubsetLib.pageSubsetDisabled(process.env)) {
+      const source = pageSubsetLib.createPageSource(document);
+      const pageCount = await source.pageCount();
+      if (pageCount > 1 && chunks.some((c) => pageSubsetLib.pagesFor(c.questions, locatedRaw, pageCount))) {
+        ctx.pageSubset = async (qs) => {
+          const pages = pageSubsetLib.pagesFor(qs, locatedRaw, pageCount);
+          return pages ? source.subset(pages) : null;
+        };
+        if (timingSink) timingSink.pageSubset = { pages: pageCount, chunks: chunks.filter((c) => pageSubsetLib.pagesFor(c.questions, locatedRaw, pageCount)).length };
+      }
+    }
+    // GRADING-COST-1 lever 1: the caches started beside the locate step (above); by now they have landed or hit their cap.
+    ctx.docCaches = await caching;
     // C12-GRADER-CONSENSUS-1 (only when needed): trigger (a) — a flagged page holds the answer — is known now (the request's
     // pageQuality + the locate map), so THOSE questions' run 2 starts NOW, beside run 1. Triggers (b)/(c) need run 1's reply
     // (finishConsensus). Never rejects.
@@ -778,7 +1026,7 @@ function createGradingCore(deps) {
       const p = gradeChunk(c, ctx);
       if (!onPartSettled) return p;
       return p.then((ps) => {
-        try { emitRows(ps.flatMap(rowsOfPart)); } catch { /* never affects the grade */ }
+        try { emitRows(ps.filter((p) => !emittedEarly.has(p)).flatMap(rowsOfPart)); } catch { /* never affects the grade */ }
         return ps;
       });
     }));
@@ -903,7 +1151,10 @@ function createGradingCore(deps) {
     // rescue replaces a result only when every guard passes; anything else keeps the first reading.
     if (document && !autoDetect && anyInventory && secondLookOn) {
       try {
-        const look = await runSecondLook({ questions, results, inventoryById, siblingsById, chunks, ctx, job, callDeadlineAt, normCtx, label, timingSink, unplaced: paperUnplaced });
+        // LONG-PAPER-TIME-1: when a rescue call ran, the second look runs against the rescue wall (still inside it), not the
+        // 180 s job wall the rescue may already have passed — a rescue never makes the second look skip.
+        const lookDeadlineAt = Number.isFinite(ctx.rescueDeadlineAt) ? Math.max(callDeadlineAt, ctx.rescueDeadlineAt) : callDeadlineAt;
+        const look = await runSecondLook({ questions, results, inventoryById, siblingsById, chunks, ctx, job, callDeadlineAt: lookDeadlineAt, normCtx, label, timingSink, unplaced: paperUnplaced });
         // The first reading's summary was written about the paper BEFORE the rescue (live 25 Nov: "answers 1 to 4 ... cannot be
         // awarded marks" above a 12/12 score). After a rescue the second look's own summary is used; if it gave none, the first
         // summary is dropped rather than shown contradicting the marks.
@@ -984,6 +1235,8 @@ function createGradingCore(deps) {
         others: ctx.document ? Math.max(0, ctx.total - qs.length) : 0, chunkKey: 'c12cons' + run + ':' + qs.map((q) => 'q' + ctx.idOf.get(q)).join('+'),
         nonce: ctx.nonce, paperHasAnyTyped: ctx.paperHasAnyTyped, paperAnyScheme: ctx.paperAnyScheme, meters: consensusMeters,
         timingSink: null, located: ctx.located, seed, workloadClass: c12Consensus.C12_CONSENSUS_WORKLOAD,
+        // GRADING-COST-1 x C12-GRADER-CONSENSUS-2: a consensus call reads the paper's explicit cache like the chunk calls (same group).
+        docCache: ctx.docCaches ? ctx.docCaches.get(groupKeyOf(chunk)) || null : null,
       });
       if (!a || !a.results) return;
       const byNumber = new Map();
@@ -1092,7 +1345,11 @@ function createGradingCore(deps) {
       for (const l of (inv && Array.isArray(inv.firstLines) ? inv.firstLines : [])) mismatchLines.push(l);
     });
     const open = secondLookLib.openUnplaced((Array.isArray(unplaced) ? unplaced : []).concat(mismatchLines), claimedWorks, questionTexts);
-    const missed = secondLookLib.worthALook(candidates0, results, open);
+    // GRADING-COST-1 lever 2: a question whose call saw only a PAGE SUBSET and did not find its answer is always looked
+    // for again on the whole document (its unplaced answers may be on pages that call never saw).
+    const subsetSaw = new Set((ctx.subsetIds || []).map((q) => ctx.idOf.get(q)).filter((i) => i !== undefined));
+    const missed0 = secondLookLib.worthALook(candidates0, results, open);
+    const missed = missed0.concat(candidates0.filter((i) => subsetSaw.has(i) && !missed0.includes(i))).sort((a, b) => a - b);
     if (missed.length === 0) {
       if (timingSink) timingSink.secondLook = { asked: 0, rescued: 0, skipped: 0 };
       return;
@@ -1124,6 +1381,8 @@ function createGradingCore(deps) {
         nonce, paperHasAnyTyped: ctx.paperHasAnyTyped, paperAnyScheme: ctx.paperAnyScheme, meters: ctx.meters,
         // Review S1: the second look never repeats the locate map (it may be what the first reading got wrong).
         timingSink, secondLook: { claimed, unplaced: open },
+        // GRADING-COST-1: the group's explicit cache (the second look always sends the WHOLE document).
+        docCache: ctx.docCaches ? ctx.docCaches.get(groupKeyOf(chunk)) || null : null,
       });
       if (!outcome || !outcome.results) { failed += 1; return []; }
       if (!lookSummary) lookSummary = String((outcome.parsed && outcome.parsed.summary) || '').trim();
@@ -1166,6 +1425,6 @@ function createGradingCore(deps) {
 }
 
 module.exports = {
-  createGradingCore, isSchemeCandidate, schemeFieldsOf, knownPick, pageInventoryOf, planChunks, subjectModeOf,
+  createGradingCore, rescuableAttempt, explicitCacheSupported, DOC_CACHE_CREATE_TIMEOUT_MS, isSchemeCandidate, schemeFieldsOf, knownPick, pageInventoryOf, planChunks, subjectModeOf,
   SINGLE_MAX_OUTPUT_TOKENS, SET_MAX_OUTPUT_TOKENS, FALLBACK_COUNTER, THINKING_REJECTED_COUNTER,
 };

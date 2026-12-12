@@ -45,9 +45,9 @@ window.__mountFreePyq = async (slug, part, nowIso) => {
       createElement(
         Fragment,
         null,
-        createElement(WorksheetPrintDoc, { ws, kind: "questions", watermark: false }),
+        createElement(WorksheetPrintDoc, { ws, kind: "questions" }), // WM-FREE-1: the light watermark is on (owner, 12 Dec 2026)
         createElement("div", { className: "free-pyq-break" }),
-        createElement(WorksheetPrintDoc, { ws, kind: "answers", renderSolutionFigure: fig, watermark: false }),
+        createElement(WorksheetPrintDoc, { ws, kind: "answers", renderSolutionFigure: fig }),
       ),
     );
   }

@@ -249,6 +249,21 @@ function locatedBlock(located, questions, nonce) {
 }
 
 /**
+ * GRADING-COST-1 (owner, 12 Dec 2026) — the ONE sentence a call carries when its PDF is a page subset of the student's
+ * answer sheet: which pages it holds, and that page numbers in this request count the pages of THIS PDF. '' when absent.
+ * `pageSubset`: { pages: number[] (1-based, of the whole sheet), total: number }.
+ */
+function pageSubsetSentence(pageSubset) {
+  const pages = pageSubset && Array.isArray(pageSubset.pages) ? pageSubset.pages.filter((p) => Number.isInteger(p) && p > 0) : [];
+  const total = Math.floor(Number(pageSubset && pageSubset.total));
+  if (pages.length === 0 || !(total > pages.length)) return '';
+  return 'PAGES: the attached PDF holds only ' + (pages.length === 1 ? 'page ' : 'pages ') + pages.join(', ') + ' of the student\'s ' + total +
+    '-page answer sheet — the pages where the answers to the questions below were found beforehand, with the page before and the page after each. ' +
+    'Every page number in this request (and "page" in "pageInventory") counts the pages of THIS PDF, 1 = its first page. ' +
+    'If a question\'s answer is not on these pages, set "couldNotRead": true for it with the note "not found on the uploaded pages" — it is looked for again on the whole sheet.';
+}
+
+/**
  * @param {{
  *   questions: Array<object>, uploadByNumber: Map<number, {imageBase64:string, imageMimeType:string}>,
  *   document: {imageBase64:string, imageMimeType:string}|null, subject: string, nonce: string,
@@ -296,6 +311,9 @@ function buildGradingContents(input) {
         questions.map((q) => 'Q' + q.qNumber).join(', ') + '). The document also holds the student\'s answers to ' + others +
         ' other question' + (others === 1 ? '' : 's') + ', which are marked separately — do not grade them and do not include them in "results".\n\n'
       : '') +
+    // GRADING-COST-1 (lever 2): only when this call's document is a PAGE SUBSET of the answer sheet (core.cjs, pageSubset.cjs);
+    // absent, the request is byte-identical.
+    (transport === 'document' && pageSubsetSentence(input.pageSubset) ? pageSubsetSentence(input.pageSubset) + '\n\n' : '') +
     // LOCATE-FIRST-1: only with a located map (a successful locate step); absent, the request is byte-identical.
     (transport === 'document' && input.located instanceof Map && input.located.size > 0 && locatedBlock(input.located, questions, nonce)
       ? locatedBlock(input.located, questions, nonce) + '\n\n' : '') +
@@ -335,4 +353,4 @@ function buildGradingContents(input) {
   return { contents: [{ role: 'user', parts }], transport, hasAnyTyped, rulebook };
 }
 
-module.exports = { buildGradingContents, transportOf, questionBlock, rulesText, secondLookBlock, locatedBlock, LOCATED_FENCE, CLAIMED_FENCE, QUESTION_FENCE, WORK_FENCE, OPTION_FENCE };
+module.exports = { buildGradingContents, transportOf, questionBlock, rulesText, secondLookBlock, locatedBlock, pageSubsetSentence, LOCATED_FENCE, CLAIMED_FENCE, QUESTION_FENCE, WORK_FENCE, OPTION_FENCE };
