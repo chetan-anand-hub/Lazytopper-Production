@@ -17,6 +17,8 @@
 //     a paper is never rebuilt or guessed.
 
 import { isFirestoreEnabled, withFirestore } from "./firestoreSdk";
+// C12-TS-RUNNER-1: a Class 12 code routes to sessionRecordsC12 (a Class 10 code is unchanged).
+import { recordsRootFor } from "../lib/testSeriesC12/c12RecordsNs";
 import { forgetQueuedPaperSnapshot, queuePaperSnapshot } from "./paperSnapshotSync";
 import type { AuthUser } from "../context/AuthContext";
 import type { PersistedWorksheet } from "./worksheetSessionStore";
@@ -127,7 +129,7 @@ export async function loadChapterTestPaper(
   if (local && !(opts.preferServer && isFirestoreEnabled())) return local;
   if (!isFirestoreEnabled()) return null;
   try {
-    const snap = await withFirestore(({ fs, db }) => fs.getDoc(fs.doc(db, "sessionRecords", uid, "chapterTestPapers", code)));
+    const snap = await withFirestore(({ fs, db }) => fs.getDoc(fs.doc(db, recordsRootFor(code), uid, "chapterTestPapers", code)));
     const data = snap.exists() ? snap.data() : null;
     if (!isSnapshot(data)) return local ?? null;
     writeLocal(uid, [data, ...readLocal(uid).filter((s) => s.code !== code)]);
@@ -150,7 +152,7 @@ export function deleteChapterTestPaper(user: AuthUser | null | undefined, code: 
   forgetQueuedPaperSnapshot(uid, "chapterTestPapers", code, worksheetId);
   try {
     void withFirestore(async ({ fs, db }) => {
-      const ref = fs.doc(db, "sessionRecords", uid, "chapterTestPapers", code);
+      const ref = fs.doc(db, recordsRootFor(code), uid, "chapterTestPapers", code);
       if (worksheetId) {
         const snap = await fs.getDoc(ref);
         if (!snap.exists() || (snap.data() as { paper?: { worksheetId?: string } })?.paper?.worksheetId !== worksheetId) return;

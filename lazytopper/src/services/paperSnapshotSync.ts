@@ -12,6 +12,8 @@
 // already holds a DIFFERENT paper is never overwritten (the entry settles without writing). TEXT ONLY — never an image.
 
 import { withFirestore, isFirestoreEnabled } from "./firestoreSdk";
+// C12-TS-RUNNER-1: a Class 12 code routes to sessionRecordsC12 (a Class 10 code is unchanged).
+import { recordsRootFor } from "../lib/testSeriesC12/c12RecordsNs";
 import { forgetOutboxEntry, readOutbox, trackCloudWrite, type OutboxEntry, type ResendOutcome } from "./sessionRecordsOutbox";
 
 export type PaperStore = "fullMockPapers" | "chapterTestPapers";
@@ -40,7 +42,7 @@ function isPaperBody(v: unknown): v is PaperBody {
 /** The guarded write (unchanged rule): a code holding a DIFFERENT paper is left alone. */
 async function writeGuarded(uid: string, body: PaperBody, isCurrent: () => boolean = () => true): Promise<ResendOutcome> {
   return withFirestore(async ({ fs, db }) => {
-    const ref = fs.doc(db, "sessionRecords", uid, body.store, body.code);
+    const ref = fs.doc(db, recordsRootFor(body.code), uid, body.store, body.code);
     const snap = await fs.getDoc(ref);
     if (snap.metadata && snap.metadata.fromCache) throw new Error("cache-only snapshot read"); // retried, never written blind
     if (snap.exists() && (snap.data() as { paper?: { worksheetId?: string } })?.paper?.worksheetId !== body.data.paper.worksheetId) {

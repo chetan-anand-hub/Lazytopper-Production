@@ -65,7 +65,8 @@ describe("C12 parity · App chrome predicates", () => {
       v.unmount();
       return out;
     };
-    expect(tabs("/class-12/maths")).toEqual(["Class 12", "Exam Trends", "Class 10"]);
+    // C12-TS-RUNNER-1: the Test Series tab joins the Class 12 bar (the Class 10 bar below is unchanged).
+    expect(tabs("/class-12/maths")).toEqual(["Class 12", "Exam Trends", "Test Series", "Class 10"]);
     expect(tabs("/exam-trends")).toEqual(["Home", "Exam Trends", "Practice", "Check", "Pricing"]);
   });
 
@@ -105,6 +106,7 @@ describe("C12 parity · App chrome predicates", () => {
     localStorage.setItem("lt.c12.mathsPaper", "applied");
     expect(class12TrendsPath()).toBe("/class-12/maths/applied/exam-trends");
     expect(CLASS12_NAV_ITEMS.find((n) => n.label === "Exam Trends")?.to).toBe("/class-12/maths/applied/exam-trends");
+    expect(CLASS12_NAV_ITEMS.find((n) => n.label === "Test Series")?.to).toBe("/class-12/maths/applied/test-series");
     localStorage.setItem("lt.c12.mathsPaper", "bogus");
     expect(class12TrendsPath()).toBe("/class-12/maths/standard/exam-trends");
     localStorage.removeItem("lt.c12.mathsPaper");

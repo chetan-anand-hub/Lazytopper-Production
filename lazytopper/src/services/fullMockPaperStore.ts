@@ -27,6 +27,8 @@
 //     keeps the honest "sat on another device" message — no fabricated paper.
 
 import { isFirestoreEnabled, withFirestore } from "./firestoreSdk";
+// C12-TS-RUNNER-1: a Class 12 code routes to sessionRecordsC12 (a Class 10 code is unchanged).
+import { recordsRootFor } from "../lib/testSeriesC12/c12RecordsNs";
 import { forgetQueuedPaperSnapshot, queuePaperSnapshot, queuedPaperSnapshot } from "./paperSnapshotSync";
 import type { AuthUser } from "../context/AuthContext";
 import type { PersistedWorksheet } from "./worksheetSessionStore";
@@ -113,7 +115,7 @@ export async function fetchFullMockPaperSnapshot(
   const uid = cloudUid(user);
   if (!uid || !isFirestoreEnabled()) return null;
   try {
-    const snap = await withFirestore(({ fs, db }) => fs.getDoc(fs.doc(db, "sessionRecords", uid, "fullMockPapers", code)));
+    const snap = await withFirestore(({ fs, db }) => fs.getDoc(fs.doc(db, recordsRootFor(code), uid, "fullMockPapers", code)));
     const data = snap.exists() ? snap.data() : null;
     if (isSnapshot(data)) return data;
   } catch (error) {
@@ -135,7 +137,7 @@ export function deleteFullMockPaperSnapshot(
   forgetQueuedPaperSnapshot(uid, "fullMockPapers", code, worksheetId);
   try {
     void withFirestore(async ({ fs, db }) => {
-      const ref = fs.doc(db, "sessionRecords", uid, "fullMockPapers", code);
+      const ref = fs.doc(db, recordsRootFor(code), uid, "fullMockPapers", code);
       if (worksheetId) {
         const snap = await fs.getDoc(ref);
         if (!snap.exists() || (snap.data() as { paper?: { worksheetId?: string } })?.paper?.worksheetId !== worksheetId) return;

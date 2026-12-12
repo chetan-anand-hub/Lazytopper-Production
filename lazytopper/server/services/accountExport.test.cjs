@@ -166,6 +166,12 @@ function realSeed(uid = UID) {
     [`sessionRecords/${uid}/worksheetPapers/w1`]: {},
     // IQ-RESULTS-1: each Important Questions answer check (question, marks, grade) is exported with the account.
     [`sessionRecords/${uid}/iqChecks/iq1`]: { marksAwarded: 2 },
+    // C12-TS-RUNNER-1: the Class 12 Test Series records live apart (sessionRecordsC12) and are exported with the account too.
+    [`sessionRecordsC12/${uid}`]: {},
+    [`sessionRecordsC12/${uid}/records/r1`]: { score: 61 },
+    [`sessionRecordsC12/${uid}/perQuestion/q1`]: { typed: 'A^{-1} = adj A / |A|' },
+    [`sessionRecordsC12/${uid}/fullMockPapers/p1`]: {},
+    [`sessionRecordsC12/${uid}/chapterTestPapers/c1`]: {},
     [`practiceInsights/${uid}`]: {},
     [`practiceInsights/${uid}/attempts/at1`]: { correct: false },
     // FEEDBACK-2: the optional "Tell us more" note is student data, exported with the account.

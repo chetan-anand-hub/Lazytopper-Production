@@ -296,6 +296,54 @@ export const STUDENT_DATA_MAP: readonly StudentDataLocation[] = [
     exportable: true,
   },
 
+  // ── Firestore: Class 12 session records tree (C12-TS-RUNNER-1) ───────────────────
+  // The Class 12 Test Series keeps its records APART from Class 10 (owner ruling 12 Dec 2026): the same shapes as
+  // sessionRecords, under their own root, chosen by the code's C12 prefix (lib/testSeriesC12/c12RecordsNs.ts).
+  {
+    id: "sessionRecordsC12",
+    kind: "firestore-collection",
+    path: "sessionRecordsC12/{uid}",
+    holds: "Class 12 Test Series session container document.",
+    mechanism: "browser-sdk",
+    exportable: true,
+  },
+  {
+    id: "sessionRecordsC12.records",
+    kind: "firestore-subcollection",
+    parentId: "sessionRecordsC12",
+    path: "sessionRecordsC12/{uid}/records/{recordId}",
+    holds: "Each graded Class 12 Test Series sitting: score, timing, per-session outcome.",
+    mechanism: "browser-sdk",
+    exportable: true,
+  },
+  {
+    id: "sessionRecordsC12.perQuestion",
+    kind: "firestore-subcollection",
+    parentId: "sessionRecordsC12",
+    path: "sessionRecordsC12/{uid}/perQuestion/{ref}",
+    holds: "★ Per-question graded work of a Class 12 Test Series paper — the answer the child wrote and the grade awarded.",
+    mechanism: "browser-sdk",
+    exportable: true,
+  },
+  {
+    id: "sessionRecordsC12.fullMockPapers",
+    kind: "firestore-subcollection",
+    parentId: "sessionRecordsC12",
+    path: "sessionRecordsC12/{uid}/fullMockPapers/{code}",
+    holds: "Class 12 full papers held for the student.",
+    mechanism: "browser-sdk",
+    exportable: true,
+  },
+  {
+    id: "sessionRecordsC12.chapterTestPapers",
+    kind: "firestore-subcollection",
+    parentId: "sessionRecordsC12",
+    path: "sessionRecordsC12/{uid}/chapterTestPapers/{code}",
+    holds: "Class 12 chapter test papers held for the student, with their Section A result.",
+    mechanism: "browser-sdk",
+    exportable: true,
+  },
+
   // ── Firestore: derived analytics ─────────────────────────────────────────────────
   {
     id: "practiceInsights",

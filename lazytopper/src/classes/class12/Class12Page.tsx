@@ -88,15 +88,18 @@ export function Class12PaperSwitch({
   entry,
   value,
   onChange,
+  tone,
 }: {
   entry: ClassSubjectEntry;
   value: string | null;
   onChange: (paper: string) => void;
+  /** C12-TS-RUNNER-1 - "on-dark": the Class 10 on-dark switch tokens (lt-ss--dark), for a navy hero. Absent: as before. */
+  tone?: "on-dark";
 }) {
   if (!entry.papers) return null;
   const name = `lt-ss-c12-${entry.slug}-paper`;
   return (
-    <div role="radiogroup" aria-label={`Class 12 ${entry.label} paper`} className="lt-ss lt-c12-ss" data-testid="c12-paper-switch">
+    <div role="radiogroup" aria-label={`Class 12 ${entry.label} paper`} className={tone === "on-dark" ? "lt-ss lt-ss--dark lt-c12-ss" : "lt-ss lt-c12-ss"} data-testid="c12-paper-switch">
       {entry.papers.map((p) => (
         <label key={p.slug} className={value === p.slug ? "lt-ss__opt lt-ss__opt--on" : "lt-ss__opt"}>
           <input

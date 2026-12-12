@@ -24,6 +24,19 @@ const path = require('path');
 
 const PLAN_LIB_PATH = path.join(__dirname, '..', '..', 'src', 'services', 'durableRecordPlan.ts');
 const RECORDS = 'sessionRecords';
+/**
+ * C12-TS-RUNNER-1: a Class 12 Test Series paper (worksheetId `ct-c12s-` / `fm-c12s-` / `ct-c12a-` / `fm-c12a-`) is recorded APART, in
+ * `sessionRecordsC12/{uid}/...`, and WITHOUT Mistake-Intelligence intake rows (Class 12 sittings never feed Class 10 MI / progress).
+ * Every other worksheetId: `sessionRecords`, exactly as before.
+ */
+const C12_RECORDS = 'sessionRecordsC12';
+const C12_WORKSHEET = /^(ct|fm)-c12[sa]-/;
+function isC12WorksheetId(worksheetId) {
+  return C12_WORKSHEET.test(String(worksheetId || ''));
+}
+function recordsRootFor(worksheetId) {
+  return isC12WorksheetId(worksheetId) ? C12_RECORDS : RECORDS;
+}
 /** Sub-collections of sessionRecords/{uid} (studentDataMap: sessionRecords.records / sessionRecords.perQuestion). */
 const RECORD_SEGMENTS = Object.freeze({ records: 'records', perQuestion: 'perQuestion' });
 /** The plan is kept on the job record (for the interrupted-by-a-reader path) only up to this size.
@@ -118,6 +131,13 @@ function createDurableRecords(deps = {}) {
       const built = lib.finalizeRecordPlan(plan, grade, uid);
       if (!built) { emit('durable_records.nothing_to_record'); return null; }
       const at = new Date(now()).toISOString();
+      if (isC12WorksheetId(worksheetId)) {
+        // C12-TS-RUNNER-1: no MI intake for a Class 12 paper - nothing for any page to claim into Class 10 MI.
+        const record = JSON.parse(JSON.stringify({ ...built.record, updatedAt: at }));
+        const payload = JSON.parse(JSON.stringify({ ...built.payload, updatedAt: at }));
+        if (Buffer.byteLength(JSON.stringify(payload), 'utf8') > PAYLOAD_MAX_BYTES) { emit('durable_records.too_large'); return null; }
+        return { record, payload, worksheetId };
+      }
       const record = JSON.parse(JSON.stringify({ ...built.record, miIntake: lib.MI_INTAKE_PENDING, miIntakeKey: plan.key, updatedAt: at }));
       let payload = JSON.parse(JSON.stringify({ ...built.payload, miIntake: built.mi, miIntakeKey: plan.key, updatedAt: at }));
       if (Buffer.byteLength(JSON.stringify(payload), 'utf8') > PAYLOAD_MAX_BYTES) {
@@ -143,7 +163,7 @@ function createDurableRecords(deps = {}) {
    */
   async function readAndDecide(tx, db, uid, prepared) {
     if (!prepared) return [];
-    const base = db.collection(RECORDS).doc(uid);
+    const base = db.collection(recordsRootFor(prepared.worksheetId)).doc(uid);
     const recordRef = base.collection(RECORD_SEGMENTS.records).doc(sanitizeDocId(prepared.record.id));
     const payloadRef = base.collection(RECORD_SEGMENTS.perQuestion).doc(sanitizeDocId(prepared.payload.ref));
     const recSnap = await tx.get(recordRef);
@@ -168,6 +188,8 @@ function createDurableRecords(deps = {}) {
 
 module.exports = {
   createDurableRecords,
+  isC12WorksheetId,
+  recordsRootFor,
   planJsonOf,
   sanitizeDocId,
   defaultLoadPlanLib,

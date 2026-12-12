@@ -46,6 +46,7 @@ import {
 import type { PersistedWorksheet } from "../services/worksheetSessionStore";
 import {
   getSessionRecordsFromCloud,
+  getSessionRecordsFromCloudIn,
   getSessionPerQuestion,
   mintUniqueFullMockNomenclature,
   nameForCode,
@@ -252,6 +253,13 @@ import { TEST_SERIES_NAV_PATH, seriesPaperBackTarget, seriesPaperPath, tsNavDisa
 import { cloudHistoryReadable } from "../services/recordsReadStatus";
 import { FM_PAPER_PARAM, fullMockSeriesLabel, seriesMockNumber, seriesMockWorksheetId, seriesPaperKeyOfWorksheetId } from "../lib/testSeries/testSeries";
 import SeriesDifficultyChip from "../components/testSeries/SeriesDifficultyChip";
+// C12-TS-RUNNER-1: a Class 12 Test Series full paper runs on THIS page through the class context (Class12App provides it). With no
+// provider (every Class 10 route) `pc` is null and every line below behaves exactly as before.
+import { usePaperClass } from "../components/testSeries/paperClassContext";
+import { useC12SeriesAccess } from "../components/testSeries/c12SeriesAccess";
+import { c12FreeWritten } from "../lib/testSeriesC12/c12Access";
+import { c12ScorecardContent } from "../lib/testSeriesC12/c12RecordsNs";
+import { mintUniqueC12SittingCode } from "../services/sessionRecords";
 import { tsPinDisabledFor } from "../lib/testSeries/tsPinFlag";
 import { FOCUS_PARAM, focusSectionsLabel, focusSetCodeOfWorksheetId, focusSetLabel, focusSetOf, focusSetWorksheetId } from "../lib/testSeries/focusSets";
 import { useDerivedWrittenGraded } from "../hooks/useDerivedWrittenGraded";
@@ -312,6 +320,13 @@ function coachingLine(resp: WorksheetGradeResponse): string {
   });
 }
 
+/** C12-TS-RUNNER-1: a Class 12 scorecard carries no Class 10 offer, guide link, chapter practice or tutor (owner ruling 12 Dec 2026). */
+function forC12Scorecard<V extends object>(pc: { seriesPath: string } | null, v: V): V {
+  if (!pc) return v;
+  const { saleMockSubject: _s, guideTarget: _g, onPractiseChapter: _p, ...rest } = v as V & { saleMockSubject?: unknown; guideTarget?: unknown; onPractiseChapter?: unknown };
+  return c12ScorecardContent(rest as V, pc.seriesPath);
+}
+
 /** The active mock — a fresh draw or a resumed/rehydrated session. */
 interface ActiveMock {
   paper: PersistedWorksheet;
@@ -330,12 +345,19 @@ export default function FullMockPage() {
   const location = useLocation();
   const { user, loading: authLoading } = useAuth();
 
-  const grade = params.grade || "10";
-  const subject = subjectFromParam(params.subject || sp.get("subject") || "Maths");
+  const pc = usePaperClass();
+  /** C12-TS-RUNNER-1: the record space this page reads ("c10" = today's everywhere). */
+  const recNs = pc ? ("c12" as const) : ("c10" as const);
+  /** C12-TS-RUNNER-1: the student's records for THIS page: Class 10 as before; a Class 12 page only its own product's Class 12 records. */
+  const readPageRecords = (uid: string | null | undefined) =>
+    pc ? getSessionRecordsFromCloudIn(uid, "c12").then((rs) => rs.filter((r) => r.id.includes(`-C12${pc.tag}-`))) : getSessionRecordsFromCloud(uid);
+  const grade = pc ? "12" : params.grade || "10";
+  const subject = pc ? "Maths" : subjectFromParam(params.subject || sp.get("subject") || "Maths");
   const sessionSubject: SessionSubject = subject === "Science" ? "science" : "maths";
   // TEST-SERIES-1 — `?paper=<n>` opens series Full Mock #n: the SAME paper as PDF Mock #n, for every student.
   // Kill switch: VITE_TEST_SERIES_DISABLED=1 (the param is then ignored and the fresh mock opens, as before).
-  const seriesN = import.meta.env?.VITE_TEST_SERIES_DISABLED === "1" ? null : seriesMockNumber(sp.get(FM_PAPER_PARAM));
+  // C12-TS-RUNNER-1: a Class 12 paper's number comes from its route (always a series paper).
+  const seriesN = pc ? (pc.kind === "mock" ? pc.number : null) : import.meta.env?.VITE_TEST_SERIES_DISABLED === "1" ? null : seriesMockNumber(sp.get(FM_PAPER_PARAM));
   // TS-THEMES-1 — `?focus=FS-M-LA-1` opens a Test Series FOCUS SET (a short one-question-type paper, pinned) on this page: the same
   // grading, access rules and server admission as a series Full-Length Test. A `?paper=` wins; VITE_TS_FOCUS_SETS_DISABLED (inside
   // focusSetOf) or VITE_TEST_SERIES_DISABLED -> the param is ignored and the ordinary fresh mock opens.
@@ -378,7 +400,7 @@ export default function FullMockPage() {
     const v = import.meta.env?.VITE_TS_NAV2_DISABLED;
     return typeof v === "string" && !["", "0", "false"].includes(v.trim().toLowerCase());
   })();
-  const seriesPaperName = tsNav2Off ? null : seriesN !== null ? `${subject} · Full-Length Test ${seriesN}` : focusSet ? `${subject} · ${focusSet.themeTitle} · Set ${focusSet.n}` : null;
+  const seriesPaperName = pc ? pc.title : tsNav2Off ? null : seriesN !== null ? `${subject} · Full-Length Test ${seriesN}` : focusSet ? `${subject} · ${focusSet.themeTitle} · Set ${focusSet.n}` : null;
   const isSignedIn = !!user?.uid && !user?.isLocalSession;
   // TS-FREE-SIGNEDOUT (owner ruling 26 Nov 2026, 19:23 IST): a SIGNED-OUT visitor may open and sit a Test Series paper (a full-length
   // test or a focus set); the account is asked for only at "get my answers marked". Nothing is marked, written or recorded signed out.
@@ -386,7 +408,7 @@ export default function FullMockPage() {
   // Owner decision (26 Nov ~20:10 IST): only the fixed signed-out SAMPLE papers (SIGNED_OUT_SAMPLE_CODES: Full-Length Test 1 of each
   // subject) open signed out; every other paper and every focus set keeps the sign-in-first path.
   const signedOutSitting =
-    !isSignedIn && seriesN !== null && !focusSet && isSignedOutSample(`FM-${subject === "Science" ? "S" : "M"}${seriesN}`) && !tsFreeSignedOutDisabled();
+    !pc && !isSignedIn && seriesN !== null && !focusSet && isSignedOutSample(`FM-${subject === "Science" ? "S" : "M"}${seriesN}`) && !tsFreeSignedOutDisabled();
   const fairUse = useFairUse("full-mock", isSignedIn);
   // CT-RESUME-2: premium is unlimited on the daily paper gate — read live (see ChapterTestPage).
   const { isPremium, status: subscriptionStatus } = useSubscription();
@@ -394,7 +416,10 @@ export default function FullMockPage() {
   // TEST-SERIES-1 (owner ruling 18 Nov 19:31 IST) — written-answer checking and the paper download need the Test Series or the Board Pass here.
   // TS-PACK-1: a signed-in Test Series Pack owner gets through too (ownsTestSeries from /api/packs/mine).
   // MYPACKS-TS-1: three-state (checking / failed / decided); downloads also open for a PDF pack that covers this subject's mocks.
-  const seriesAccess = useSeriesAccess(user?.uid ?? null, { kind: "full-mock", subject: subject === "Science" ? "science" : "maths" });
+  const c10SeriesAccess = useSeriesAccess(pc ? null : user?.uid ?? null, { kind: "full-mock", subject: subject === "Science" ? "science" : "maths" });
+  // C12-TS-RUNNER-1: a Class 12 paper is checked ONLY with its own product's pack (never a Board Pass or the Class 10 series).
+  const c12SeriesAccess = useC12SeriesAccess(user?.uid ?? null, pc);
+  const seriesAccess = pc ? c12SeriesAccess : c10SeriesAccess;
   const seriesPaperAccess = seriesAccess.canCheck;
   // LIVE-FIX-1 (live run 23 Nov 2026): on a Test Series paper the fair-use panel offers the Test Series beside its Board Pass - only
   // once access is DECIDED and the account can't check (a Board Pass holder or a Test Series owner never sees it; the panel itself
@@ -405,7 +430,7 @@ export default function FullMockPage() {
   // FREE-TS-WEEKLY (owner addition 27 Nov 13:19 IST): see ChapterTestPage - the same view-only paywall on a series full-length test / focus set.
   const [dlPaywall, setDlPaywall] = useState(false);
   const dlPaywallOn = downloadPaywallOn() && onSeriesPaper && !seriesDownloadAccess && !seriesAccess.checking;
-  const dlPaywallCode = focusSet ? focusSet.code : seriesN !== null ? `FM-${subject === "Science" ? "S" : "M"}${seriesN}` : "";
+  const dlPaywallCode = pc ? pc.paperKey : focusSet ? focusSet.code : seriesN !== null ? `FM-${subject === "Science" ? "S" : "M"}${seriesN}` : "";
   const openDlPaywall = useCallback(() => setDlPaywall(true), []);
   // FAIRUSE-TS-OWNER-1: the trial paper wall is never drawn for a Board Pass holder, nor for a Test Series owner on a series
   // paper / focus set (the server mints both without the trial limit). `seriesPaper` is decided by the caller (this page's URL,
@@ -433,11 +458,11 @@ export default function FullMockPage() {
   // TS-NAV-1 — a Test Series paper's parent is /test-series, not Practice (kill switch VITE_TS_NAV_DISABLED -> Practice, as before).
   const seriesNavOn = onSeriesPaper && !tsNavDisabled();
   // TS-UX-SCORE-1: a paper opened from the Practice-hub chooser carries a safe `returnTo` and Back leads there; else /test-series.
-  const seriesBack = seriesPaperBackTarget(location.search);
-  const backTo = seriesNavOn ? seriesBack.to : "/practice-hub";
-  const backWord = seriesNavOn ? seriesBack.word : "Practice";
+  const seriesBack = pc ? { to: pc.seriesPath, word: "Test Series" } : seriesPaperBackTarget(location.search);
+  const backTo = pc ? pc.seriesPath : seriesNavOn ? seriesBack.to : "/practice-hub";
+  const backWord = pc ? "Test Series" : seriesNavOn ? seriesBack.word : "Practice";
   // This paper's own URL (`?paper=<n>` kept, one-shot review/upload dropped): where a link that leaves the paper returns to.
-  const seriesPaperUrl = seriesNavOn ? seriesPaperPath(location.pathname, location.search) : null;
+  const seriesPaperUrl = pc ? pc.paperPath : seriesNavOn ? seriesPaperPath(location.pathname, location.search) : null;
 
   // ── Records (history panel · pending banner · durable #NN) ──────────────────
   const [records, setRecords] = useState<SessionRecord[]>([]);
@@ -451,10 +476,18 @@ export default function FullMockPage() {
     try {
       // TS-VERSION-1: alongside the (unchanged) read, whether the history could be read from the server; if not ("history unknown"),
       // the Test Series builders serve the paper's ORIGINAL version.
-      const [all, readable] = await Promise.all([getSessionRecordsFromCloud(user?.uid), cloudHistoryReadable(user?.uid)]);
+      // C12-TS-RUNNER-1: a Class 12 page reads ONLY its own product's Class 12 records (sessionRecordsC12); Class 10 reads as before.
+      const [all, readable] = await Promise.all([
+        readPageRecords(user?.uid),
+        cloudHistoryReadable(user?.uid),
+      ]);
       sittingRecordsRef.current = readable ? all : null;
       // MISSING-PAGE-1 (live finding FM-M-07): a sitting the account holds as SUBMITTED is never "in progress" on this device.
-      setInProgress((cur) => (cur && submittedSittingCodes(user?.uid, all).has(cur.code) ? findInProgressSession(user?.uid, submittedSittingCodes(user?.uid, all)) : cur));
+      setInProgress((cur) =>
+        cur && submittedSittingCodes(user?.uid, all, recNs).has(cur.code)
+          ? findInProgressSession(user?.uid, submittedSittingCodes(user?.uid, all, recNs), recNs)
+          : cur,
+      );
       // REVEAL-SUBJECT-1: a record saved under the wrong subject (a Maths mock as science) is listed, counted and re-opened under
       // the subject its own code encodes (display + filters only; nothing is written).
       setRecords(withPaperSubjects(all));
@@ -464,6 +497,8 @@ export default function FullMockPage() {
       setRecords([]);
       return [] as SessionRecord[];
     }
+    // pc is fixed for the page's life (its route provides it)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.uid]);
 
   const [nomen, setNomen] = useState<{ code: string; name: string } | null>(null);
@@ -494,7 +529,10 @@ export default function FullMockPage() {
       // RECORD-SAFE-1: checked against the student's real records and saved papers; unknown -> mint nothing.
       let nm: Awaited<ReturnType<typeof mintUniqueFullMockNomenclature>>;
       try {
-        nm = await mintUniqueFullMockNomenclature(sessionSubject, all, user);
+        // C12-TS-RUNNER-1: a Class 12 sitting's code (`FM-C12S-01-S1`), never Class 10's FM-M-#NN sequence.
+        nm = pc
+          ? await mintUniqueC12SittingCode("full-mock", pc.tag, pc.number, all, user).then((code) => ({ code, name: pc.title, sequence: 0 }) as Awaited<ReturnType<typeof mintUniqueFullMockNomenclature>>)
+          : await mintUniqueFullMockNomenclature(sessionSubject, all, user);
       } catch (error) {
         if (!(error instanceof RecordCodeCheckError)) console.warn("[FullMockPage] code mint failed", error);
         if (!live) return;
@@ -525,7 +563,8 @@ export default function FullMockPage() {
   // ── The fresh draw (only for a NEW mock; resume restores its own paper) ─────
   // BANK-SPLIT-1 PR-2 (L4): the draw reads every chapter of this subject from the
   // per-chapter cache, so it waits until they have loaded ("Building your mock…").
-  const bank = useBankSubject(subject);
+  // C12-TS-RUNNER-1: a Class 12 paper reads its own Class 12 bank (lazy, in its builder); no Class 10 chapter is loaded for it.
+  const bank = useBankSubject(pc ? "class-12" : subject);
   // TEST-SERIES-1 — the series paper is drawn by the pack's own code (lazy chunk, after a paint so "Building your mock…" shows).
   // A paper that cannot be drawn falls back to the ordinary fresh mock rather than a blank page.
   // TS-PIN-1 - the paper is built from its PINNED question ids (seriesFullMock.buildSeriesFullMock); `missingIds` are pinned ids that no
@@ -540,7 +579,7 @@ export default function FullMockPage() {
     // builders then serve the paper's ORIGINAL version, never moving a paper under a student we cannot see).
     const records = sittingRecordsRef.current;
     const versionInput = {
-      sittings: records ? [...records.map((r) => r.worksheetId), ...listFullMockSessions(sessionUid).map((x) => x.paper?.worksheetId)] : null,
+      sittings: records ? [...records.map((r) => r.worksheetId), ...listFullMockSessions(sessionUid, recNs).map((x) => x.paper?.worksheetId)] : null,
     };
     const timer = setTimeout(() => {
       const build: Promise<{ drawn: DrawnFullMock; missingIds: string[]; durationMs?: number } | null> = focusSet
@@ -551,7 +590,15 @@ export default function FullMockPage() {
               name: seriesPaperName ?? nomen.name,
             }, versionInput),
           )
-        : import("../lib/testSeries/seriesFullMock").then((m) =>
+        : pc
+          ? import("../lib/testSeriesC12/c12Runner").then((m) =>
+              m.buildC12Paper(pc.product, "mock", pc.number, {
+                worksheetId: mintFullMockId().replace(/^fm-/, pc.worksheetIdPrefix),
+                code: nomen.code,
+                name: pc.title,
+              }) as Promise<{ drawn: DrawnFullMock; missingIds: string[] } | null>,
+            )
+          : import("../lib/testSeries/seriesFullMock").then((m) =>
             m.buildSeriesFullMock(subject, seriesN as number, {
               worksheetId: seriesMockWorksheetId(mintFullMockId(), subject, seriesN as number),
               code: nomen.code,
@@ -654,7 +701,7 @@ export default function FullMockPage() {
   // TS-FREE-CHECK-1 (owner ruling 23 Nov 2026): a free / trial account's ONE free test includes written-answer checking on a Test
   // Series paper - this paper's key (the sitting's, else the series paper opened) against the server's free-test pin + the
   // one-test rule's records. The SERVER pins the free paper and refuses every other one; this only decides what the page SHOWS.
-  const freeTestPaperKey =
+  const freeTestPaperKey = pc ? pc.paperKey :
     seriesPaperKeyOfWorksheetId(activeMock?.paper.worksheetId) ??
     (seriesN !== null
       ? seriesPaperKeyOfWorksheetId(seriesMockWorksheetId("fm-0-0", subject === "Science" ? "Science" : "Maths", seriesN))
@@ -662,7 +709,7 @@ export default function FullMockPage() {
         focusSet
         ? seriesPaperKeyOfWorksheetId(focusSetWorksheetId("fm-0-0", focusSet))
         : null);
-  const freeWritten = isSignedIn && seriesFreeTestWritten(seriesAccess, freeTestPaperKey, records);
+  const freeWritten = isSignedIn && (pc ? c12FreeWritten(seriesAccess, pc.paperKey, records) : seriesFreeTestWritten(seriesAccess, freeTestPaperKey, records));
   // RECORD-SAFE-1: when a record had to be saved under a different code than the paper was drawn with (that code
   // belonged to another paper), the sitting follows it - scorecard, graded sheet, detail lock, delta line and
   // downloads all read `activeMock.code`.
@@ -802,8 +849,8 @@ export default function FullMockPage() {
   // ── In-progress resume (§8a) ─────────────────────────────────────────────────
   const [inProgress, setInProgress] = useState<FullMockSessionState | null>(null);
   useEffect(() => {
-    if (phase === "setup") setInProgress(findInProgressSession(sessionUid, submittedSittingCodes(sessionUid, records)));
-  }, [phase, sessionUid, records]);
+    if (phase === "setup") setInProgress(findInProgressSession(sessionUid, submittedSittingCodes(sessionUid, records, recNs), recNs));
+  }, [phase, sessionUid, records, recNs]);
 
   // ── Results state (two-phase) ────────────────────────────────────────────────
   const [objective, setObjective] = useState<ObjectiveScore | null>(null);
@@ -1252,7 +1299,8 @@ export default function FullMockPage() {
       setStartWall(true);
       return;
     }
-    if (wall !== "exempt" && fairUse.blockPaperStart()) return;
+    // C12-TS-RUNNER-1: Class 10's weekly mock limit is not a Class 12 paper's (the server decides a Class 12 check by its product).
+    if (!pc && wall !== "exempt" && fairUse.blockPaperStart()) return;
     // CT-RESUME-2: a visit let through as a RESUME of a saved mock was not counted. Starting a NEW
     // mock instead is counted now — or refused when today's papers are used up.
     if (!claimNewPaperView(location.pathname, user?.uid ?? null, isPremium || (seriesAccess.ownsSeries && onSeriesPaper), location.search)) {
@@ -1292,18 +1340,20 @@ export default function FullMockPage() {
     }
     setFocusSeed({ ...EMPTY_FOCUS });
     focusRef.current = { ...EMPTY_FOCUS };
-    recordServed(servedOwnerId, {
-      surface: "full-mock",
-      scope: sessionSubject,
-      ids: draw.paper.questions.map((q) => String(q.id ?? "")),
-    });
+    // C12-TS-RUNNER-1: Class 10's served-question history (fresh draws) never holds Class 12 rows.
+    if (!pc)
+      recordServed(servedOwnerId, {
+        surface: "full-mock",
+        scope: sessionSubject,
+        ids: draw.paper.questions.map((q) => String(q.id ?? "")),
+      });
     setPhase("taking");
     trackUxEvent("full_mock_start", "FullMockPage", { subject, code: nomen.code });
   }, [draw, nomen, paperName, subject, fairUse.blockPaperStart, wallVerdictFor, servedOwnerId, sessionSubject, location.pathname, location.search, user?.uid, isPremium, inProgress, seriesPaperAccess, seriesAccess.checking, seriesAccess.ownsSeries, onSeriesPaper, focusActive, freeWritten, seriesState?.durationMs, isSignedIn, records, navigate, signedOutSitting, signedOutKept]);
 
   const resumeMock = useCallback(() => {
     // MISSING-PAGE-1 (FM-M-07): a sitting the account holds as submitted is never resumed.
-    const s = inProgress ?? findInProgressSession(sessionUid, submittedSittingCodes(sessionUid, records));
+    const s = inProgress ?? findInProgressSession(sessionUid, submittedSittingCodes(sessionUid, records, recNs), recNs);
     if (!s) return;
     signedOutLatch.current = false;
     noAutoSubmitRef.current = false;
@@ -1467,7 +1517,7 @@ export default function FullMockPage() {
   useEffect(() => {
     if (resumeCheckedRef.current || !sessionUid) return;
     resumeCheckedRef.current = true;
-    const s = listFullMockSessions(sessionUid).find(
+    const s = listFullMockSessions(sessionUid, recNs).find(
       (x) => x.phase === "awaiting-upload" && !!x.objective && !!resumableJob(fullMockJobStore(sessionUid, x.code), x.paper.worksheetId),
     );
     if (!s || !s.objective) return;
@@ -1522,7 +1572,8 @@ export default function FullMockPage() {
             seriesAccess.retry();
             return;
           }
-          if (wall !== "exempt" && fairUse.blockPaperStart()) return;
+          // C12-TS-RUNNER-1: Class 10's weekly mock limit is not a Class 12 paper's (the server decides a Class 12 check by its product).
+    if (!pc && wall !== "exempt" && fairUse.blockPaperStart()) return;
           setReopen(null);
           setPickSnap(snap);
           setPhase("pick");
@@ -1898,7 +1949,8 @@ export default function FullMockPage() {
   const fmTutorAskFor = useCallback(
     (record: SessionRecord | null | undefined, response: WorksheetGradeResponse | null | undefined) =>
       (qNumber: number): ScorecardTutorAsk | null => {
-        if (!reviewUid || !record || record.surface !== "full-mock" || !recordBelongsToUid(record, reviewUid)) return null;
+        // C12-TS-RUNNER-1: no tutor on a Class 12 scorecard (owner ruling 12 Dec 2026).
+        if (pc || !reviewUid || !record || record.surface !== "full-mock" || !recordBelongsToUid(record, reviewUid)) return null;
         const hop = savedPaperQuestionHop(record, response, qNumber, (id) => resolveCanonicalSlug(bankRowMeta(id)?.topicKey) || null);
         if (!hop) return null;
         return {
@@ -1950,10 +2002,10 @@ export default function FullMockPage() {
     void (async () => {
       let opened = false;
       try {
-        const all = await getSessionRecordsFromCloud(reviewUid);
+        const all = await readPageRecords(reviewUid);
         // MISSING-PAGE-1 (live finding FM-M-07): "See results" from Home opens THIS paper's result — and a sitting it closed is
         // kept off the resume card first, so no stale "in progress" card stands in front of it.
-        setInProgress((cur) => (cur && submittedSittingCodes(reviewUid, all).has(cur.code) ? findInProgressSession(reviewUid, submittedSittingCodes(reviewUid, all)) : cur));
+        setInProgress((cur) => (cur && submittedSittingCodes(reviewUid, all, recNs).has(cur.code) ? findInProgressSession(reviewUid, submittedSittingCodes(reviewUid, all, recNs), recNs) : cur));
         const record = all.find((r) => r.id === reviewParam && r.surface === "full-mock" && recordBelongsToUid(r, reviewUid));
         if (record) {
           await openStored(record);
@@ -1985,10 +2037,10 @@ export default function FullMockPage() {
         const own = (r: SessionRecord) =>
           r.id === uploadParam && r.surface === "full-mock" && r.status !== "graded" && recordBelongsToUid(r, reviewUid);
         // This device's records first (a mock the Answer Checker found only locally), then the cloud list.
-        let record = getSurfaceHistory("full-mock", reviewUid).find(own);
+        let record = pc ? undefined : getSurfaceHistory("full-mock", reviewUid).find(own);
         if (!record) {
           try {
-            record = (await getSessionRecordsFromCloud(reviewUid)).find(own);
+            record = (await readPageRecords(reviewUid)).find(own);
           } catch {
             /* offline: nothing more to look at */
           }
@@ -2049,11 +2101,12 @@ export default function FullMockPage() {
     try {
       await exportWorksheetPdf(paperForExport, "questions", codeForExport);
       exported = true;
-      recordServed(servedOwnerId, {
-        surface: "full-mock",
-        scope: sessionSubject,
-        ids: paperForExport.questions.map((q) => String(q.id ?? "")),
-      });
+      if (!pc)
+        recordServed(servedOwnerId, {
+          surface: "full-mock",
+          scope: sessionSubject,
+          ids: paperForExport.questions.map((q) => String(q.id ?? "")),
+        });
       // AWAIT-1-PAPERS: the downloaded paper is kept under the code PRINTED on it — a
       // pending-upload record (nothing graded) + the paper with no Section A result, no
       // timer and no focus — so "Upload now" can come back to THIS paper. Signed out: export
@@ -2281,6 +2334,8 @@ export default function FullMockPage() {
   // out of 80. Read-only: nothing is written.
   const boardScore = useMemo(() => {
     if (!fullResponse || !activeMock) return null;
+    // C12-TS-RUNNER-1: no Class 10 board estimate / trend on a Class 12 scorecard (Class 12 progress is out of scope today).
+    if (pc) return null;
     // TS-THEMES-1: a focus set is not a full board paper - no full-paper line, trend or board estimate on its scorecard.
     if (focusSetCodeOfWorksheetId(activeMock.paper.worksheetId)) return null;
     // FM-CUSTOM-1 (owner ruling 9 Dec 2026): a chosen-chapters paper JOINS the trend, marked "Custom: N chapters", and never the
@@ -2382,7 +2437,7 @@ export default function FullMockPage() {
           limitKey={{ kind: "full-mock", resultKey: reopen.record.id, worksheetId: reopen.record.worksheetId }} // LIMITS-1 PR-2 — stored re-open
           pdfProgress={pdfProgress} // PDF-FEEDBACK-1
           pdfError={pdfError}
-          variant={withMissingPage(withRevealAnswer(withMarkOnPhoto(withPaperTutorAsks(storedFullMockScorecardVariant(reopen.record, {
+          variant={forC12Scorecard(pc, withMissingPage(withRevealAnswer(withMarkOnPhoto(withPaperTutorAsks(storedFullMockScorecardVariant(reopen.record, {
             gradedDateLabel: new Date(reopen.record.gradedAt).toLocaleDateString("en-GB", {
               day: "numeric",
               month: "short",
@@ -2391,7 +2446,7 @@ export default function FullMockPage() {
             response: reopen.response,
             awaitingDetail: reopen.awaitingDetail,
             // TS-BOARDSCORE-1 - the board view as of THIS record (papers graded at or before it), so it reads as the live card did.
-            boardScore: focusSetCodeOfWorksheetId(reopen.record.worksheetId) || (fmCustomDisabled() && customPaperOfWorksheetId(reopen.record.worksheetId))
+            boardScore: pc || focusSetCodeOfWorksheetId(reopen.record.worksheetId) || (fmCustomDisabled() && customPaperOfWorksheetId(reopen.record.worksheetId))
               ? null // TS-THEMES-1: a re-opened focus set has no board view either (FM-CUSTOM-1: nor a custom paper with the switch off).
               : buildBoardScoreView({
                   paper: reopenBoardPaper(reopen.record, reopen.response),
@@ -2419,7 +2474,7 @@ export default function FullMockPage() {
             onReveal: revealContext("reopen") ? revealQuestion("reopen") : null,
             busy: revealBusy,
             error: revealError,
-          }), reopen.response, { onUpload: markContext("reopen") ? openMissing("reopen") : null, busy: missingBusy })}
+          }), reopen.response, { onUpload: markContext("reopen") ? openMissing("reopen") : null, busy: missingBusy }))}
           onClose={() => setReopen(null)}
         />
       )}
@@ -2519,9 +2574,9 @@ export default function FullMockPage() {
               ← {backWord}
             </button>
             <span className="lt-ct__pagetitle">Full Mock</span>
-            {seriesNavOn && seriesBack.to !== TEST_SERIES_NAV_PATH && <SeriesCrumb />}
-            {/* GUIDE-PAGES-1 — Byte's "?" helper (first visit opens once; a fixed card, no shift). */}
-            <PageGuide id="fm_entry" step="page" uid={user && !user.isLocalSession ? user.uid : null} placement="end" bare />
+            {!pc && seriesNavOn && seriesBack.to !== TEST_SERIES_NAV_PATH && <SeriesCrumb />}
+            {/* GUIDE-PAGES-1 — Byte's "?" helper (first visit opens once; a fixed card, no shift). Class 10's guide only. */}
+            {!pc && <PageGuide id="fm_entry" step="page" uid={user && !user.isLocalSession ? user.uid : null} placement="end" bare />}
           </div>
 
           <div className="lt-ct__setup">
@@ -2529,7 +2584,9 @@ export default function FullMockPage() {
               <div className="lt-fm__headrow">
                 <div>
                   <div className="lt-ct__eyebrow" data-testid={seriesActive ? "fm-series-label" : undefined}>
-                    {focusActive && focusSet
+                    {pc
+                      ? `Test Series · Class 12 ${pc.productLabel}`
+                      : focusActive && focusSet
                       ? `${focusSetLabel(focusSet)} · ${subject}`
                       : seriesActive && seriesN
                         ? tsNav2Off
@@ -2870,13 +2927,14 @@ export default function FullMockPage() {
                       />
                     )}
                     {/* PASS-OWNER-PACKS-1: a Board Pass owner who just downloaded this paper - ONE quiet line, this subject's Mock Pack. */}
-                    {downloadedNote && isSignedIn && (
+                    {!pc && downloadedNote && isSignedIn && (
                       <PassOwnerOfferLazy placement="pass_download" hint={{ subject: sessionSubject }} />
                     )}
 
                     {/* CBSE-PAGE-1 — a real <Link>, deliberately OUTSIDE
                         .lt-ct__startrow (that rule gives buttons inside it flex:1,
                         so an extra child would have resized the existing two). */}
+                    {!pc && (
                     <Link
                       to={`/cbse/class-10?returnTo=${encodeURIComponent(seriesPaperUrl ?? `/full-mock/${grade}/${subject}`)}${seriesPaperUrl ? "&from=test-series" : ""}`
                         + `&backLabel=${encodeURIComponent(`Back to the ${subject} full mock`)}`
@@ -2885,6 +2943,7 @@ export default function FullMockPage() {
                     >
                       See CBSE’s official marking scheme →
                     </Link>
+                    )}
 
                     <div className="lt-ct__honest">
                       <span>·</span>
@@ -2901,7 +2960,7 @@ export default function FullMockPage() {
                               </>
                             ) : (
                               <>
-                                <b>A Test Series paper</b> — every student gets the same {subject} Full-Length Test {seriesN}.
+                                <b>A Test Series paper</b> — every student gets the same {pc ? pc.title : `${subject} Full-Length Test ${seriesN}`}.
                               </>
                             )}
                             {seriesState && seriesState.missingIds.length > 0 ? (
@@ -2955,7 +3014,7 @@ export default function FullMockPage() {
               ← {backWord}
             </button>
             <span className="lt-ct__pagetitle">Mock · Upload</span>
-            {seriesNavOn && seriesBack.to !== TEST_SERIES_NAV_PATH && <SeriesCrumb />}
+            {!pc && seriesNavOn && seriesBack.to !== TEST_SERIES_NAV_PATH && <SeriesCrumb />}
           </div>
           <SectionAPicker
             eyebrow={`Full mock · ${subject}`}
@@ -3206,7 +3265,7 @@ export default function FullMockPage() {
               ← {backWord}
             </button>
             <span className="lt-ct__pagetitle">Mock · Result</span>
-            {seriesNavOn && seriesBack.to !== TEST_SERIES_NAV_PATH && <SeriesCrumb />}
+            {!pc && seriesNavOn && seriesBack.to !== TEST_SERIES_NAV_PATH && <SeriesCrumb />}
           </div>
 
           {resultsPhase === "partial" && fairUse.limit ? <FairUseLimitPanel limit={fairUse.limit} offers={paperOffers} seriesOffer={fairUseSeriesOffer} tsOwner={seriesAccess.ownsSeries} /> : null}
@@ -3357,17 +3416,17 @@ export default function FullMockPage() {
                   <span>·</span>
                   <span>
                     Solution-key marks follow the <b>real CBSE scheme per step</b> (variable, not a
-                    flat 1/step). Saved as <b>{activeMock.name}</b> — now in “My results” and feeding
-                    Me / Progress.
+                    flat 1/step). Saved as <b>{activeMock.name}</b> — now in “My results”{pc ? "." : " and feeding Me / Progress."}
                   </span>
                 </div>
               </div>
               {/* PASS-OWNER-PACKS-1: a fully graded mock - ONE card under the result, this subject's Mock Pack (Board Pass owners only). */}
-              <PassOwnerOfferLazy placement="pass_mock" hint={{ subject: sessionSubject }} />
+              {!pc && <PassOwnerOfferLazy placement="pass_mock" hint={{ subject: sessionSubject }} />}
             </div>
           )}
 
-          {/* TS-ANALYSIS-1 — re-attempt / time per question / weakest chapters / plan / notebook. */}
+          {/* TS-ANALYSIS-1 — re-attempt / time per question / weakest chapters / plan / notebook. Class 10 only (it reads Class 10 history). */}
+          {!pc && (
           <Suspense fallback={null}>
             <TestAnalysisPanel
               surface="full-mock"
@@ -3394,11 +3453,12 @@ export default function FullMockPage() {
               returnTo={seriesPaperUrl ? withScorecardReviewParam(seriesPaperUrl, activeMock.code) : location.pathname}
             />
           </Suspense>
+          )}
 
           {scorecardOpen && resultsPhase === "partial" && (
             <ResultsScorecard
               askFirstFeedback // FIRST-FEEDBACK-1 — live, just-graded scorecard only
-              variant={withRevealAnswer(withSeriesWorksheet(fullMockScorecardVariant({
+              variant={forC12Scorecard(pc, withRevealAnswer(withSeriesWorksheet(fullMockScorecardVariant({
                 // TS-UX-SCORE-1: the SAME allow-logic the paywall below uses (ResultAccessSlot `uploadAllowed`); while the read is
                 // pending or failed the page shows neither paywall nor card, so the scorecard keeps today's upload prompt.
                 uploadNotAllowed: scorecardUploadNotAllowed({ canCheck: seriesPaperAccess || freeWritten, createdMs: Date.parse(activeMock.paper.createdAt), checking: seriesAccess.checking, failed: seriesAccess.failed }),
@@ -3422,7 +3482,7 @@ export default function FullMockPage() {
                 onRevealAll: canRevealPartial ? (ix: number[]) => void revealPartial(ix) : null,
                 busy: revealBusy,
                 error: revealError,
-              })}
+              }))}
               onClose={() => setScorecardOpen(false)}
             />
           )}
@@ -3431,7 +3491,7 @@ export default function FullMockPage() {
             <ResultsScorecard
               askFirstFeedback // FIRST-FEEDBACK-1 — live, just-graded scorecard only
               limitKey={{ kind: "full-mock", resultKey: activeMock.code, worksheetId: activeMock.paper.worksheetId }} // LIMITS-1 PR-2 — Full Mock surface
-              variant={withMissingPage(withRevealAnswer(withMarkOnPhoto(withSeriesWorksheet(withSaleMock(withPaperTutorAsks(withGuideTarget(fullMockScorecardVariant({
+              variant={forC12Scorecard(pc, withMissingPage(withRevealAnswer(withMarkOnPhoto(withSeriesWorksheet(withSaleMock(withPaperTutorAsks(withGuideTarget(fullMockScorecardVariant({
                 name: activeMock.name,
                 code: activeMock.code,
                 phase: "full",
@@ -3471,7 +3531,7 @@ export default function FullMockPage() {
                 onReveal: revealContext("fresh") ? revealQuestion("fresh") : null,
                 busy: revealBusy,
                 error: revealError,
-              }), fullResponse, { onUpload: markContext("fresh") ? openMissing("fresh") : null, busy: missingBusy })}
+              }), fullResponse, { onUpload: markContext("fresh") ? openMissing("fresh") : null, busy: missingBusy }))}
               onClose={() => setScorecardOpen(false)}
             />
           )}
