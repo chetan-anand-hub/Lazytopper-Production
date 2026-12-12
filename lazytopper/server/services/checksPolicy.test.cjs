@@ -362,7 +362,7 @@ test('Board Pass: a NEW (v2) buyer gets ONE check per full mock, TWO per chapter
   assert.equal(last.status, 409);
   assert.equal(last.body.code, 'paper_checks_used');
   assert.equal(last.body.paperChecks.recheckBaseInr, 29);
-  assert.match(last.body.error, /₹29 \+ GST/);
+  assert.match(last.body.error, /₹29 \+ GST \(₹34 total\)/);
   assert.equal(await gateGrade(s, BP_CT_BODY), false);
   assert.equal(await gateGrade(s, BP_CT_BODY), false);
   assert.equal(await gateGrade(s, BP_CT_BODY), true);

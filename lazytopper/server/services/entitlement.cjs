@@ -310,11 +310,14 @@ const TEST_SERIES_FREE_TEST_EXHAUSTED_FEATURE = Object.freeze({
 // exact sentences above; version 2 (a new buyer) points at the Rs 29 + GST re-check on the paper's scorecard.
 const { recheckOnSale, RECHECK_BASE_INR, VERSION_V2 } = require('./checksPolicy.cjs');
 const PAPER_CHECKS_USED_CODE = 'paper_checks_used';
+// Review N11: the house format "₹29 + GST (₹34 total)", from the server's pricing mirror (one GST computation, never typed).
+const { formatInr: fmtInr, withGstInr: gstInr } = require('./passPricing.cjs');
+const RECHECK_PRICE_LINE = `${fmtInr(RECHECK_BASE_INR)} + GST (${fmtInr(gstInr(RECHECK_BASE_INR))} total)`;
 function paperChecksUsedMessage(allowed, cls) {
   const times = allowed === 1 ? 'once' : allowed === 2 ? 'twice' : `${allowed} times`;
   const what = cls === 'chapter' ? 'chapter test' : 'paper';
   return cls === 'full'
-    ? `You've had this ${what} checked ${times}. To check it again after fixing your answers, use "Check again" on its scorecard (₹${RECHECK_BASE_INR} + GST). Pages we couldn't read are re-uploaded free.`
+    ? `You've had this ${what} checked ${times}. To check it again after fixing your answers, use "Check again" on its scorecard (${RECHECK_PRICE_LINE}). Pages we couldn't read are re-uploaded free.`
     : `You've had this ${what} checked ${times}. Pages we couldn't read are re-uploaded free.`;
 }
 const TEST_SERIES_MISMATCH_MESSAGE =

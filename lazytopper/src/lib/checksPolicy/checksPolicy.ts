@@ -12,11 +12,18 @@
  *   server) and VITE_CHECKS_POLICY_DISABLED (the client twin of the server kill switch). Unset -> today's words everywhere.
  */
 
+import { formatInr, withGstInr } from "../../config/pricing";
+
 /** The re-check's product key and base price (server-priced; this is only the label). */
 export const RECHECK_SKU = "recheck_29";
 export const RECHECK_BASE_INR = 29;
-export const RECHECK_PRICE_LABEL = `₹${RECHECK_BASE_INR} + GST`;
-/** The scorecard offer on a full paper whose included check is used (owner ruling 5, word for word). */
+/**
+ * Review N11 (house format): "₹29 + GST (₹34 total)" on every line that names the price. The total is the pricing module's ONE GST
+ * computation (withGstInr; no clock read here - the GST cut-off passed on 7 Nov 2026), never typed.
+ */
+export const RECHECK_TOTAL_INR = withGstInr(RECHECK_BASE_INR);
+export const RECHECK_PRICE_LABEL = `${formatInr(RECHECK_BASE_INR)} + GST (${formatInr(RECHECK_TOTAL_INR)} total)`;
+/** The scorecard offer on a full paper whose included check is used (owner ruling 5's words, with the house total - N11). */
 export const RECHECK_OFFER_LABEL = `Check again after fixing — ${RECHECK_PRICE_LABEL}`;
 
 /** The new-buyer allowance in one line (owner ruling 6, word for word). */

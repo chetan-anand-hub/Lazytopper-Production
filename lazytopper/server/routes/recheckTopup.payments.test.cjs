@@ -259,3 +259,20 @@ test('recheck grant: another account cannot take the order; a second payment on 
   assert.equal(db.read('packEntitlements/u1/recheckGrants/pay_2').duplicate, true);
   await assert.rejects(grantRecheck({ db: memoryDb({ 'payOrders/o': { uid: 'u1', passType: 'topup_49', status: 'created' } }), uid: 'u1', orderId: 'o', paymentRef: 'p', nowMs: NOW }), RecheckGrantInputError);
 });
+
+test('recheck (review N5): a paid Rs 29 re-check sends NO ad conversion - no Meta Purchase, no GA4 purchase, no InitiateCheckout; a Board Pass order in the same setup does', async () => {
+  const { createServerEvents } = require('../services/serverEvents.cjs');
+  const calls = [];
+  const fetchImpl = async (url, init) => { calls.push({ url: String(url), body: JSON.parse(init.body) }); return { ok: true, status: 200 }; };
+  const db = memoryDb({
+    'payOrders/order_R': { uid: 'u1', passType: 'recheck_29', amountPaise: 3400, status: 'paid', paymentId: 'pay_R', recheckPaperKey: 'TS-FM-M1', createdAt: new Date(NOW).toISOString() },
+    'payOrders/order_B': { uid: 'u1', passType: 'till_boards', amountPaise: 226200, status: 'paid', paymentId: 'pay_B', createdAt: new Date(NOW).toISOString() },
+  });
+  const se = createServerEvents({ firestore: db, env: { META_CAPI_ACCESS_TOKEN: 'tok_test', GA4_API_SECRET: 'ga_secret_test', META_TEST_EVENT_CODE: 'TEST123' }, fetchImpl, now: () => NOW });
+  assert.equal(se.metaOn && se.ga4On, true, 'the instrument is live (else the zero below would prove nothing)');
+  await se.orderPaid({ orderId: 'order_R', payment: { id: 'pay_R', email: 'a@b.co' } });
+  await se.orderCreated({ orderId: 'order_R', passType: 'recheck_29', amountPaise: 3400, uid: 'u1', signals: {} });
+  assert.equal(calls.length, 0, 'a re-check reported a conversion');
+  await se.orderPaid({ orderId: 'order_B', payment: { id: 'pay_B', email: 'a@b.co' } });
+  assert.ok(calls.some((c) => c.url.includes('graph.facebook.com')), 'CONTROL: a Board Pass order does send Purchase');
+});

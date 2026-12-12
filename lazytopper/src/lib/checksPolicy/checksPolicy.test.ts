@@ -7,6 +7,7 @@ import {
   checksPolicyLive,
   isFullPaperKey,
   NEW_BUYER_CHECKS_LINE,
+  CHECKS_FAQ_A,
   RECHECK_OFFER_LABEL,
   recheckOffered,
 } from "./checksPolicy";
@@ -28,8 +29,10 @@ describe("CHECKS-POLICY-1 client switch", () => {
   });
 
   it("the owner's words, verbatim (ruling 5 + 6)", () => {
-    expect(NEW_BUYER_CHECKS_LINE).toBe("1 check per full paper, 2 per chapter test; re-check any full paper for ₹29 + GST; unreadable pages re-uploaded free");
-    expect(RECHECK_OFFER_LABEL).toBe("Check again after fixing — ₹29 + GST");
+    // Review N11: the house price format "₹X + GST (₹Y total)" wherever the price is named.
+    expect(NEW_BUYER_CHECKS_LINE).toBe("1 check per full paper, 2 per chapter test; re-check any full paper for ₹29 + GST (₹34 total); unreadable pages re-uploaded free");
+    expect(RECHECK_OFFER_LABEL).toBe("Check again after fixing — ₹29 + GST (₹34 total)");
+    expect(CHECKS_FAQ_A).toContain("₹29 + GST (₹34 total)");
   });
 
   it("selling copy: today's '2 checks per paper' until the cutoff, the new-buyer words after it (the suite runs without a cutoff)", () => {
@@ -38,7 +41,7 @@ describe("CHECKS-POLICY-1 client switch", () => {
     expect(testSeriesChecksCopy(false)).toBe("2 checks per paper");
     expect(testSeriesChecksCopy(true)).toBe("1 check per full paper, 2 per chapter test");
     expect(testSeriesChecksExplainer(true)).toMatch(/full paper is checked once and each chapter test twice/);
-    expect(testSeriesChecksExplainer(true)).toMatch(/₹29 \+ GST/);
+    expect(testSeriesChecksExplainer(true)).toContain("₹29 + GST (₹34 total)");
     expect(testSeriesChecksExplainer(true)).toMatch(/re-uploaded free/);
     expect(boardPassUpsellLine(false)).toBe("The Board Pass checks every answer, with no per-paper limit.");
     expect(boardPassUpsellLine(true)).not.toMatch(/no per-paper limit/);

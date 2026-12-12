@@ -19,7 +19,7 @@ describe("PaperCheckExtras (CHECKS-POLICY-1)", () => {
   it("a NEW Board Pass buyer's full mock with its one check used: '0 of 1' and 'Check again after fixing — ₹29 + GST'", async () => {
     render(<PaperCheckExtras worksheetId="fm-mz9k2a-x1y2z3" rows={ROWS} premium loadMine={async () => BP_V2} loadReports={noReports} />);
     expect(await screen.findByTestId("bp-checks-left")).toHaveTextContent("Checks left on this paper: 0 of 1");
-    expect(screen.getByTestId("recheck-buy")).toHaveTextContent("Check again after fixing — ₹29 + GST");
+    expect(screen.getByTestId("recheck-buy")).toHaveTextContent("Check again after fixing — ₹29 + GST (₹34 total)");
     expect(screen.getByTestId("report-issue-open")).toHaveTextContent("Report a marking issue");
   });
 
