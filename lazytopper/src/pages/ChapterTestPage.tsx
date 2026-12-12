@@ -27,7 +27,7 @@ import { PageGuide } from "../components/guide/pages/pageGuides";
 import { PreTestSlot } from "../components/guide/pages/preTestSlot";
 import { MathText, loadKatex } from "../components/question/MathText";
 import { QuestionVisualAid } from "../components/question/QuestionVisualAid";
-import type { WorksheetGradeResponse } from "../ai/aiClient";
+import type { AnswerSheetUpload, WorksheetGradeResponse } from "../ai/aiClient";
 import type { PersistedWorksheet } from "../services/worksheetSessionStore";
 import {
   coachingLine as sharedCoachingLine,
@@ -760,7 +760,7 @@ export default function ChapterTestPage() {
   const jobStore = useMemo(() => sessionJobStore(`chapter-test:${topicKey}`), [topicKey]);
   const [resumedCt, setResumedCt] = useState<ChapterTestJobContext | null>(null);
   const [resumePending, setResumePending] = useState(false);
-  const lastUploadRef = useRef<{ imageBase64: string; imageMimeType: string } | null>(null);
+  const lastUploadRef = useRef<AnswerSheetUpload | null>(null);
   // CT-RELOAD-1 — the paper of an in-progress attempt, restored after a reload (see below).
   const [restoredPaper, setRestoredPaper] = useState<PersistedWorksheet | null>(null);
   const paper = resumedCt?.paper ?? restoredPaper ?? draw?.paper ?? null;
@@ -1282,7 +1282,7 @@ export default function ChapterTestPage() {
   // ── Upload → full ────────────────────────────────────────────────────────────
   const handleGrade = useCallback(
     async (
-      upload: { imageBase64: string; imageMimeType: string },
+      upload: AnswerSheetUpload,
       mode: { resume?: boolean; continueFrom?: GradingJobInterruptedError } = {},
     ) => {
       if (!paper || !nomen || !objective || grading) return;

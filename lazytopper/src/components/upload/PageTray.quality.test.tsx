@@ -99,7 +99,15 @@ describe("PHOTO-QUALITY-1 · the tray warning (check ON — a Class 12 Test Seri
     expect(events).toEqual(["warned"]);
     // Never a hard block: the page is in the payload as usual.
     await waitFor(() => expect(lastPayload?.pageCount).toBe(1));
-    expect(JSON.parse(screen.getByTestId("host-summary").textContent!)).toEqual({ flaggedPages: [1], usedAnyway: [] });
+    expect(JSON.parse(screen.getByTestId("host-summary").textContent!)).toEqual({ flaggedPages: [1], usedAnyway: [], pageQuality: [{ page: 1, small: true, blurry: false }] });
+  });
+
+  it("C12-GRADER-CONSENSUS-1: the summary's pageQuality lists the flagged pages by tray position (= PDF page), good pages left out", async () => {
+    render(<Host withQuality />);
+    await addOne("good-p1.jpg");
+    await addOne("small-p2.jpg");
+    await waitFor(() => expect(lastPayload?.pageCount).toBe(2));
+    expect(JSON.parse(screen.getByTestId("host-summary").textContent!).pageQuality).toEqual([{ page: 2, small: true, blurry: false }]);
   });
 
   it("a good page shows nothing; the check ran on it", async () => {
@@ -120,7 +128,7 @@ describe("PHOTO-QUALITY-1 · the tray warning (check ON — a Class 12 Test Seri
     fireEvent.click(screen.getByTestId("page-quality-use-anyway"));
     expect(screen.queryByTestId("page-quality-warn")).toBeNull();
     expect(screen.getAllByTestId("page-tray-item")).toHaveLength(2);
-    expect(JSON.parse(screen.getByTestId("host-summary").textContent!)).toEqual({ flaggedPages: [2], usedAnyway: [2] });
+    expect(JSON.parse(screen.getByTestId("host-summary").textContent!)).toEqual({ flaggedPages: [2], usedAnyway: [2], pageQuality: [{ page: 2, small: true, blurry: false }] });
     fireEvent.click(screen.getByTestId("host-send"));
     expect(events).toEqual(["warned", "used_anyway", "sent_flagged"]);
   });
@@ -138,7 +146,7 @@ describe("PHOTO-QUALITY-1 · the tray warning (check ON — a Class 12 Test Seri
     await waitFor(() => expect(screen.queryByTestId("page-quality-warn")).toBeNull());
     expect(screen.getAllByTestId("page-tray-item")).toHaveLength(1);
     expect(events).toEqual(["warned", "retake"]);
-    expect(JSON.parse(screen.getByTestId("host-summary").textContent!)).toEqual({ flaggedPages: [], usedAnyway: [] });
+    expect(JSON.parse(screen.getByTestId("host-summary").textContent!)).toEqual({ flaggedPages: [], usedAnyway: [], pageQuality: [] });
     fireEvent.click(screen.getByTestId("host-send"));
     expect(events).toEqual(["warned", "retake"]); // nothing flagged left: no sent_flagged
   });

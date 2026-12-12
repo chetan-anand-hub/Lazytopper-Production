@@ -28,6 +28,7 @@ import type { GradingJobOptions } from "../ai/gradingJobs";
 import { recordableInterruptedRows, recordedQNumbersOf } from "../ai/gradingJobRecords";
 import {
   gradeWorksheet,
+  type AnswerSheetUpload,
   type CheckSolutionResponse,
   type PaidCallOptions,
   type WorksheetGradeResponse,
@@ -221,7 +222,7 @@ export async function gradeFullMockUpload(args: {
   subject: SessionSubject;
   objective: ObjectiveScore;
   subjectiveQuestions: PersistedWorksheetQuestion[];
-  upload: { imageBase64: string; imageMimeType: string };
+  upload: AnswerSheetUpload;
   focus?: SessionFocusAggregates;
   /** GRADING-JOBS-1 J2 — grade as a background job (rows land one by one; resume after a reload). */
   job?: GradingJobOptions;
@@ -267,6 +268,8 @@ export async function gradeFullMockUpload(args: {
     imageBase64: upload.imageBase64,
     imageMimeType: upload.imageMimeType,
     ...(recordPlan ? { recordPlan } : {}),
+    // C12-GRADER-CONSENSUS-1: the Class 12 tray's flagged pages (absent on every Class 10 upload).
+    ...(upload.pageQuality && upload.pageQuality.length > 0 ? { pageQuality: upload.pageQuality } : {}),
   }, { surface: "full-mock", paperKey: paper.worksheetId, ...(args.onStage ? { onStage: args.onStage } : {}), ...(args.job ? { job: args.job } : {}) });
   } catch (err) {
     // J2b (D30-2) — an interrupted background grade: its FINAL graded rows are recorded now,

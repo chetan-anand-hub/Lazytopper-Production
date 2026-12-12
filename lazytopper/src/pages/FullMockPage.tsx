@@ -34,7 +34,7 @@ import { MathText } from "../components/question/MathText";
 // LOW-END-1: maths on the first screen — KaTeX up front, never a plain-text stand-in.
 import "../components/question/katexEager";
 import { QuestionVisualAid } from "../components/question/QuestionVisualAid";
-import type { WorksheetGradeResponse } from "../ai/aiClient";
+import type { AnswerSheetUpload, WorksheetGradeResponse } from "../ai/aiClient";
 import {
   coachingLine as sharedCoachingLine,
   effectivePaperCounts,
@@ -1410,10 +1410,10 @@ export default function FullMockPage() {
   // GRADING-JOBS-1 J2 — a background grade: rows as they land; the job lives on the persisted
   // awaiting-upload session, so a reload resumes it; "grade the remaining N" after an interruption.
   const jobUi = useGradingJob();
-  const lastUploadRef = useRef<{ imageBase64: string; imageMimeType: string } | null>(null);
+  const lastUploadRef = useRef<AnswerSheetUpload | null>(null);
   const handleGrade = useCallback(
     async (
-      upload: { imageBase64: string; imageMimeType: string },
+      upload: AnswerSheetUpload,
       mode: { resume?: boolean; continueFrom?: GradingJobInterruptedError } = {},
     ) => {
       const a = activeRef.current;
