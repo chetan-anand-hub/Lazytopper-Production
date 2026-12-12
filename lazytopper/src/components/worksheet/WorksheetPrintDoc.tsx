@@ -433,7 +433,8 @@ const WM_FONT_PX = 64;
 const WM_W_PX = +((WM_GLYPH_WIDTH / WM_GLYPH_UPM) * WM_FONT_PX).toFixed(2);
 const WM_H_PX = +(((WM_GLYPH_ASCENT - WM_GLYPH_DESCENT) / WM_GLYPH_UPM) * WM_FONT_PX).toFixed(2);
 const WM_LINE_PX = +(WM_FONT_PX * 1.6).toFixed(2);
-const WM_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 ${-WM_GLYPH_ASCENT} ${WM_GLYPH_WIDTH} ${WM_GLYPH_ASCENT - WM_GLYPH_DESCENT}"><path fill="#22774F" d="${WM_GLYPH_PATH}"/></svg>`;
+// width/height on the root: html2canvas sizes an SVG background from its intrinsic size (none -> 300x150, which cropped the word)
+const WM_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="${WM_W_PX}" height="${WM_H_PX}" viewBox="0 ${-WM_GLYPH_ASCENT} ${WM_GLYPH_WIDTH} ${WM_GLYPH_ASCENT - WM_GLYPH_DESCENT}"><path fill="#22774F" d="${WM_GLYPH_PATH}"/></svg>`;
 const WM_BG = `url("data:image/svg+xml,${encodeURIComponent(WM_SVG)}")`;
 
 const PRINT_CSS = `
