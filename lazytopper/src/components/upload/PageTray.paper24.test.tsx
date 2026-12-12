@@ -128,7 +128,7 @@ describe("GRADE-INTERRUPT-1 §D · the page cap", () => {
   it("only the Chapter Test / Full Mock upload panel opts into 24; no other host passes maxPages", () => {
     const root = path.resolve(__dirname, "..", "..");
     const read = (rel: string) => fs.readFileSync(path.join(root, rel), "utf8");
-    expect(read("components/chaptertest/ChapterTestUploadPanel.tsx")).toMatch(/maxPages:\s*MAX_PAPER_UPLOAD_PAGES/);
+    expect(read("components/chaptertest/ChapterTestUploadPanel.tsx")).toMatch(/maxPages:\s*paperUploadPages\(\)/);
     for (const rel of [
       "components/worksheet/WorksheetGradePanel.tsx",
       "components/question/SolutionChecker.tsx",

@@ -43,6 +43,7 @@
 // WHERE IT LIVES. On the existing server-only parent document packEntitlements/{uid}:
 //   testSeriesChecks: { <paper key>: n }                 committed checks per paper ("TS-CT-M01": 1)
 //   testSeriesHolds:  { <holdId>: { paper, atMs } }      in-flight holds (each removed when its request settles)
+//   testSeriesInterrupted: { <paper key>: { q: [n...], atMs } }   GRADE-INTERRUPT-1: questions a restart cut short (see INTERRUPTED_FIELD)
 // No new collection; no firestore.rules change (the Admin SDK bypasses rules; no client can reach the document).
 //
 // TS-FREE-CHECK-1 (owner ruling 23 Nov 2026, 19:59 IST) - THE FREE TEST INCLUDES WRITTEN-ANSWER MARKING. A signed-in student WITHOUT
@@ -78,6 +79,11 @@ const HOLDS_FIELD = 'testSeriesHolds';
 // paper whose free re-check was given, the committed count AT THAT MOMENT (presence = the free re-check is spent; the value lets
 // the status say "the last check was not counted" until the next check lands). Kill switch: TS_RECHECK_DISABLED=1.
 const FREE_FIELD = 'testSeriesFreeRechecks';
+// GRADE-INTERRUPT-1 (owner ruling 12 Dec 2026, review follow-up): the questions a background check was INTERRUPTED on (a restart),
+// per paper, written by the server from the job it ended: `testSeriesInterrupted: { <paper key>: { q: [qNumber...], atMs } }`.
+// A re-mark request whose questions are ALL in that list is the student finishing the check the restart cut short: it takes no
+// check (and no free-test check) and, when it grades, removes those questions from the list. Never written from a request body.
+const INTERRUPTED_FIELD = 'testSeriesInterrupted';
 const SETTLED_REFS = new WeakSet(); // TS-RECHECK-1: deferred refs already settled (replay guard)
 const FREE_RECHECKS_PER_PAPER = 1;
 /** At least this share of the check's written questions must be unreadable / not on the sheet. */
@@ -98,10 +104,22 @@ function setTestSeriesDeferred(res, ref) {
     /* a frozen test double: the hold then settles by TTL */
   }
 }
-/** The plain-data hold ref `{ uid, paper, holdId }` on this response, or null. PURE. */
+/** A non-empty array of integer question numbers (de-duplicated, sorted), else null. PURE. */
+function qNumbersOf(v) {
+  if (!Array.isArray(v) || v.length === 0) return null;
+  const out = [];
+  for (const n of v) {
+    if (!Number.isInteger(n)) return null;
+    if (!out.includes(n)) out.push(n);
+  }
+  return out.sort((a, b) => a - b);
+}
+/** The plain-data hold ref `{ uid, paper, holdId }` (+ `remark`: the question numbers of a free re-mark) on this response, or null. PURE. */
 function testSeriesDeferredOf(res) {
   const d = res && (typeof res === 'object' || typeof res === 'function') ? res[TS_DEFERRED] : undefined;
-  return d && typeof d.uid === 'string' && typeof d.paper === 'string' && typeof d.holdId === 'string' ? { uid: d.uid, paper: d.paper, holdId: d.holdId } : null;
+  return d && typeof d.uid === 'string' && typeof d.paper === 'string' && typeof d.holdId === 'string'
+    ? { uid: d.uid, paper: d.paper, holdId: d.holdId, ...(qNumbersOf(d.remark) ? { remark: qNumbersOf(d.remark) } : {}) }
+    : null;
 }
 
 /** Where TEST-SERIES-1 commits the manifest. */
@@ -432,13 +450,34 @@ function liveHolds(data, nowMs) {
   const out = {};
   for (const [id, h] of Object.entries(mapOf(data, HOLDS_FIELD))) {
     const at = h && typeof h === 'object' ? Number(h.atMs) : NaN;
-    if (h && typeof h.paper === 'string' && Number.isFinite(at) && nowMs - at < HOLD_TTL_MS && at - nowMs < HOLD_TTL_MS) out[id] = { paper: h.paper, atMs: at };
+    if (h && typeof h.paper === 'string' && Number.isFinite(at) && nowMs - at < HOLD_TTL_MS && at - nowMs < HOLD_TTL_MS) out[id] = { paper: h.paper, atMs: at, ...(h.remark === true ? { remark: true } : {}) };
   }
   return out;
 }
 
+/** Holds on a paper that count toward its checks. A free re-mark's hold (GRADE-INTERRUPT-1) is not a check. */
 function heldOn(holds, paperKey) {
-  return Object.values(holds).filter((h) => h.paper === paperKey).length;
+  return Object.values(holds).filter((h) => h.paper === paperKey && h.remark !== true).length;
+}
+
+/** The question numbers a restart interrupted on this paper (server-written; see INTERRUPTED_FIELD). PURE. */
+function interruptedOn(data, paperKey) {
+  const e = mapOf(data, INTERRUPTED_FIELD)[paperKey];
+  return qNumbersOf(e && typeof e === 'object' ? e.q : null) || [];
+}
+
+/** Is a re-mark of exactly `qNumbers` the student finishing an interrupted check: every one of them interrupted on this paper? PURE. */
+function isFreeRemark(data, paperKey, qNumbers) {
+  const asked = qNumbersOf(qNumbers);
+  if (!asked) return false;
+  const have = interruptedOn(data, paperKey);
+  return asked.every((n) => have.includes(n));
+}
+
+/** The question numbers of a request body's `questions` (null when any lacks an integer qNumber). PURE. */
+function questionNumbersOfBody(body) {
+  const qs = body && Array.isArray(body.questions) ? body.questions : null;
+  return qs ? qNumbersOf(qs.map((q) => (q && typeof q === 'object' ? q.qNumber : null))) : null;
 }
 
 /** True when this stored pack document is a live Test Series Pack at `nowMs`. PURE. */
@@ -535,7 +574,7 @@ function createTestSeriesChecks(deps = {}) {
    * this paper -> held like an owner's (2 per paper); any other paper -> 'free_test_used'. Two parallel requests for two different
    * papers serialise on the parent document: exactly one pins, the other is refused.
    */
-  async function hold(uid, paper) {
+  async function hold(uid, paper, qNumbers = null) {
     const id = docId(uid);
     if (!id || !transacts()) return { kind: 'unavailable' };
     const nowMs = now();
@@ -556,6 +595,13 @@ function createTestSeriesChecks(deps = {}) {
         if (!owner && pinned && pinned !== paper.key) return { kind: 'free_test_used', freePaperKey: pinned };
         const holds = liveHolds(data, nowMs);
         const taken = usedOn(data, paper.key) + heldOn(holds, paper.key);
+        // GRADE-INTERRUPT-1: a re-mark of questions a restart interrupted (server-recorded, never from the body) takes NO check - not
+        // even when the paper's checks are used up - and pins no free test. Its hold only carries the settle (it never counts).
+        if (isFreeRemark(data, paper.key, qNumbers)) {
+          holds[holdId] = { paper: paper.key, atMs: nowMs, remark: true };
+          tx.set(userRef, { [HOLDS_FIELD]: holds, updatedAt: new Date(nowMs) }, { merge: true });
+          return { kind: 'held', holdId, used: Math.min(taken, CHECKS_PER_PAPER), left: Math.max(0, CHECKS_PER_PAPER - taken), remark: qNumbersOf(qNumbers), ...(owner ? {} : { freeTest: true }) };
+        }
         if (taken >= CHECKS_PER_PAPER) return { kind: 'exhausted', used: CHECKS_PER_PAPER, left: 0, ...(owner ? {} : { freeTest: true }) };
         holds[holdId] = { paper: paper.key, atMs: nowMs };
         const write = { [HOLDS_FIELD]: holds, updatedAt: new Date(nowMs) };
@@ -575,7 +621,7 @@ function createTestSeriesChecks(deps = {}) {
    * and (first time) the paper's slot `testSeriesCustomPapers[<key>] = now`; slots older than the window are pruned in the same write.
    * Never throws. -> { kind: 'held', holdId, used, left } | 'not_owner' | 'expired' | 'exhausted' | 'custom_week_cap' | 'unavailable'
    */
-  async function holdCustom(uid, paper) {
+  async function holdCustom(uid, paper, qNumbers = null) {
     const id = docId(uid);
     if (!id || !transacts()) return { kind: 'unavailable' };
     const nowMs = now();
@@ -592,6 +638,14 @@ function createTestSeriesChecks(deps = {}) {
         const data = userSnap && userSnap.exists ? userSnap.data() || {} : {};
         const papers = fmCustom.liveCustomPapers(data, nowMs);
         const started = Object.prototype.hasOwnProperty.call(papers, paper.key);
+        // GRADE-INTERRUPT-1: the same free re-mark as a series paper's (no check, no weekly slot - the paper was started already).
+        if (isFreeRemark(data, paper.key, qNumbers)) {
+          const open = liveHolds(data, nowMs);
+          open[holdId] = { paper: paper.key, atMs: nowMs, remark: true };
+          tx.set(userRef, { [HOLDS_FIELD]: open, updatedAt: new Date(nowMs) }, { merge: true });
+          const taken = usedOn(data, paper.key) + heldOn(open, paper.key);
+          return { kind: 'held', holdId, used: Math.min(taken, fmCustom.CUSTOM_CHECKS_PER_PAPER), left: Math.max(0, fmCustom.CUSTOM_CHECKS_PER_PAPER - taken), remark: qNumbersOf(qNumbers) };
+        }
         if (!started && Object.keys(papers).length >= perWeek) {
           return { kind: 'custom_week_cap', perWeek, used: Object.keys(papers).length };
         }
@@ -623,7 +677,7 @@ function createTestSeriesChecks(deps = {}) {
       emit(`test_series.custom.mismatch.${verdict.reason}`);
       return { kind: 'refused', reason: 'series_paper_mismatch', detail: verdict.reason, paperKey: paper.key };
     }
-    const r = await holdCustom(uid, paper);
+    const r = await holdCustom(uid, paper, questionNumbersOfBody(body));
     if (r.kind !== 'held') {
       emit(`test_series.custom.refused.${r.kind}`);
       return {
@@ -632,17 +686,19 @@ function createTestSeriesChecks(deps = {}) {
         ...(r.kind === 'custom_week_cap' ? { perWeek: r.perWeek } : {}),
       };
     }
-    setTestSeriesDeferred(res, { uid: docId(uid), paper: paper.key, holdId: r.holdId });
-    settleOnEnd(res, uid, { key: paper.key }, r.holdId, env);
-    emit('test_series.custom.check_held');
-    return { kind: 'admitted', paperKey: paper.key, used: r.used, left: r.left, custom: true };
+    setTestSeriesDeferred(res, { uid: docId(uid), paper: paper.key, holdId: r.holdId, ...(r.remark ? { remark: r.remark } : {}) });
+    settleOnEnd(res, uid, { key: paper.key }, r.holdId, env, r.remark || null);
+    emit(r.remark ? 'test_series.remark_free_held' : 'test_series.custom.check_held');
+    return { kind: 'admitted', paperKey: paper.key, used: r.used, left: r.left, custom: true, ...(r.remark ? { remark: true } : {}) };
   }
 
   /**
    * Settle ONE hold: `keep` -> the check is spent (committed count + 1); otherwise it is given back. The hold is removed either
    * way. A commit whose hold already expired still counts the delivered grade. Never throws; never below 0.
    */
-  async function settleHold(uid, paperKey, holdId, keep, free = false) {
+  async function settleHold(uid, paperKey, holdId, keep, free = false, extra = null) {
+    const remark = extra && qNumbersOf(extra.remark) ? qNumbersOf(extra.remark) : null; // a free re-mark's question numbers
+    const interrupted = extra && qNumbersOf(extra.interrupted) ? qNumbersOf(extra.interrupted) : null; // what an interruption left
     const id = docId(uid);
     if (!id || !transacts()) return false;
     try {
@@ -655,6 +711,26 @@ function createTestSeriesChecks(deps = {}) {
         const had = Object.prototype.hasOwnProperty.call(holds, holdId);
         delete holds[holdId];
         const write = { [HOLDS_FIELD]: holds, updatedAt: new Date(nowMs) };
+        // GRADE-INTERRUPT-1: an interruption records the questions it left (the only way a re-mark can be free); a free re-mark that
+        // graded removes its questions from that list and counts nothing (no check, no free re-check).
+        if (interrupted && !remark) {
+          const mine = interruptedOn(data, paperKey);
+          write[INTERRUPTED_FIELD] = { ...mapOf(data, INTERRUPTED_FIELD), [paperKey]: { q: qNumbersOf([...mine, ...interrupted]), atMs: nowMs } };
+        }
+        if (remark && keep) {
+          // the questions this re-mark graded leave the list; any it was itself interrupted on stay (or join) it
+          const left = qNumbersOf([...interruptedOn(data, paperKey).filter((n) => !remark.includes(n)), ...(interrupted || [])]) || [];
+          const map = { ...mapOf(data, INTERRUPTED_FIELD) };
+          if (left.length > 0) map[paperKey] = { q: left, atMs: nowMs };
+          else delete map[paperKey];
+          write[INTERRUPTED_FIELD] = map;
+          tx.set(userRef, write, { merge: true });
+          return 'remark_committed';
+        }
+        if (remark) {
+          tx.set(userRef, write, { merge: true });
+          return had ? 'released' : 'release_noop';
+        }
         // TS-RECHECK-1: a kept check whose sheet was mostly unreadable is given back ONCE per paper. Decided here, in the same
         // transaction that reads the counter, so two parallel settles cannot both take the free re-check. Only for a hold that is
         // still live: a hold that expired before settle is counted exactly as before this lane (no refund for an expired hold).
@@ -689,13 +765,13 @@ function createTestSeriesChecks(deps = {}) {
    * a 2xx that graded at least one question, released otherwise - or released when the connection closes before the handler
    * ever answered. Never on a close that follows an end (that was the abort-then-replay refund hole).
    */
-  function settleOnEnd(res, uid, paper, holdId, env = process.env) {
+  function settleOnEnd(res, uid, paper, holdId, env = process.env, remark = null) {
     if (!res) return;
     let settled = false;
     const settle = (keep, free = false) => {
       if (settled) return;
       settled = true;
-      void Promise.resolve(settleHold(uid, paper.key, holdId, keep, free)).catch(() => {});
+      void Promise.resolve(settleHold(uid, paper.key, holdId, keep, free, remark ? { remark } : null)).catch(() => {});
     };
     if (typeof res.end === 'function') {
       const end = res.end;
@@ -755,7 +831,7 @@ function createTestSeriesChecks(deps = {}) {
       emit(`test_series.mismatch.${verdict.reason}`);
       return { kind: 'refused', reason: 'series_paper_mismatch', detail: verdict.reason, paperKey: paper.key };
     }
-    const r = await hold(uid, paper);
+    const r = await hold(uid, paper, questionNumbersOfBody(body));
     if (r.kind !== 'held') {
       emit(`test_series.refused.${r.kind}`);
       return {
@@ -767,11 +843,11 @@ function createTestSeriesChecks(deps = {}) {
     }
     // TS-PACK-JOBFIX: graded like every other paper (a background job when the browser asks for one). The hold goes with the
     // response so the grade route can put it into the job's `deferred`; a synchronous answer settles it from res.end.
-    setTestSeriesDeferred(res, { uid: docId(uid), paper: paper.key, holdId: r.holdId });
-    settleOnEnd(res, uid, paper, r.holdId, env);
-    emit('test_series.check_held');
-    if (r.freeTest) emit(r.pinned ? 'test_series.free_test.pinned' : 'test_series.free_test.held');
-    return { kind: 'admitted', paperKey: paper.key, used: r.used, left: r.left, ...(r.freeTest ? { freeTest: true } : {}) };
+    setTestSeriesDeferred(res, { uid: docId(uid), paper: paper.key, holdId: r.holdId, ...(r.remark ? { remark: r.remark } : {}) });
+    settleOnEnd(res, uid, paper, r.holdId, env, r.remark || null);
+    emit(r.remark ? 'test_series.remark_free_held' : 'test_series.check_held');
+    if (r.freeTest && !r.remark) emit(r.pinned ? 'test_series.free_test.pinned' : 'test_series.free_test.held');
+    return { kind: 'admitted', paperKey: paper.key, used: r.used, left: r.left, ...(r.freeTest ? { freeTest: true } : {}), ...(r.remark ? { remark: true } : {}) };
   }
 
   /* ── TS-FREE-CHECK-1 · the non-owner's ONE free test ─────────────────────────────────────────────────────── */
@@ -931,14 +1007,17 @@ function createTestSeriesChecks(deps = {}) {
       // A replayed settle of the SAME deferred is a no-op (the job claim winner settles once; this guards a replay in-process).
       if (SETTLED_REFS.has(ref)) return;
       SETTLED_REFS.add(ref);
-      // GRADE-INTERRUPT-1 (owner ruling 12 Dec 2026): a check that a RESTART ended is not a check the student had. The hold is given
-      // back whatever was graded before the interruption; the re-mark of the interrupted questions (an ordinary request for those
-      // questions, carrying the paper's own id) then takes the paper's one check when it grades. Net: one check per paper, exactly
-      // as if the restart had never happened - never two. (Graded questions are still charged per question by fair use, once.)
+      // GRADE-INTERRUPT-1 (owner ruling 12 Dec 2026): the check keeps exactly the rule it always had (kept when at least one question
+      // was graded, released otherwise). What changes is the RE-MARK: when the job ended `interrupted` with graded rows, the server
+      // records which questions the restart left (detail.questions, read from the stored job), and a later request for exactly
+      // those questions takes NO check and no free test - so the paper costs the one check its first run took, never two. An
+      // interruption with nothing graded was released, records nothing, and its re-mark is an ordinary check.
       const interrupted = !!detail && typeof detail === 'object' && detail.interrupted === true;
-      const keep = !interrupted && Math.floor(Number(graded) || 0) > 0;
+      const keep = Math.floor(Number(graded) || 0) > 0;
       const free = keep && !testSeriesRecheckDisabled(env) && mostlyUnreadable(detail);
-      void Promise.resolve(settleHold(ref.uid, ref.paper, ref.holdId, keep, free)).catch(() => {});
+      const remark = qNumbersOf(ref.remark);
+      const left = interrupted && keep ? qNumbersOf(detail.questions) : null;
+      void Promise.resolve(settleHold(ref.uid, ref.paper, ref.holdId, keep, free, remark || left ? { ...(remark ? { remark } : {}), ...(left ? { interrupted: left } : {}) } : null)).catch(() => {});
     } catch {
       emit('test_series.settle_failed');
     }

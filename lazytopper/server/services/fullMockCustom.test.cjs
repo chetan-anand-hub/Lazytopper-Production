@@ -265,6 +265,33 @@ test('PACK-ONLY OWNER: the weekly cap of distinct custom papers (default 3); a f
   }
 });
 
+test('GRADE-INTERRUPT-1 (b): a custom paper\'s free re-mark of ONLY its interrupted questions takes no check and no weekly slot; anything else is the ordinary rule', async () => {
+  const s = setup();
+  const first = fakeRes();
+  assert.equal(await s.gate.applyToRequest(reqWith(body()), first, GRADE, s.uid), false);
+  first.serve(202, 0);
+  await settle();
+  const ref = require('./testSeriesChecks.cjs').testSeriesDeferredOf(first);
+  s.checks.settleDeferred({ uid: s.uid, testSeries: ref }, 2, { interrupted: true, questions: [34, 36] }); // restart: Q34, Q36 left
+  await settle();
+  assert.equal(usedOn(s, WID), 1, 'the partly graded paper took its one check');
+  const asked = body({ questions: [q('po5', 34), q('pl4', 36)] });
+  const res = fakeRes();
+  const req = reqWith(asked);
+  assert.equal(await s.gate.applyToRequest(req, res, GRADE, s.uid), false, 'admitted');
+  assert.equal(require('./testSeriesChecks.cjs').testSeriesDeferredOf(res).remark.join(), '34,36');
+  res.serve(200, 2);
+  await settle();
+  assert.equal(usedOn(s, WID), 1, 'the free re-mark added no check');
+  assert.deepEqual(customPapers(s), [keyOf(WID)], 'and no second weekly slot');
+  assert.equal(holds(s), 0);
+  const ordinary = fakeRes();
+  assert.equal(await s.gate.applyToRequest(reqWith(asked), ordinary, GRADE, s.uid), false);
+  ordinary.serve(200, 2);
+  await settle();
+  assert.equal(usedOn(s, WID), 2, 'the same questions again (consumed) are an ordinary check');
+});
+
 test('PACK-ONLY OWNER: FM_CUSTOM_PACK_PAPERS_PER_WEEK=0 -> no custom papers on the pack (402), nothing held', async () => {
   const s = setup({ env: { FM_CUSTOM_PACK_PAPERS_PER_WEEK: '0' } });
   assert.equal(await s.gate.applyToRequest(reqWith(body()), fakeRes(), GRADE, s.uid), true);

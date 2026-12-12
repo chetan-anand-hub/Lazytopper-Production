@@ -124,7 +124,7 @@ function pipeRes() {
 }
 
 /* ── The stubbed model: per-question grades; any call can be HELD until released ── */
-function stubModel({ marksOf, verdictOf, inventoryOf, onCall, failWith } = {}) {
+function stubModel({ marksOf, verdictOf, inventoryOf, onCall, failWith, qNumberOf } = {}) {
   const calls = [];
   const holds = [];
   let holdNext = null;
@@ -141,7 +141,7 @@ function stubModel({ marksOf, verdictOf, inventoryOf, onCall, failWith } = {}) {
     const failure = failWith ? failWith(ids, cfg) : null;
     if (failure) throw failure;
     const results = ids.map((id) => {
-      const qNumber = id + 1;
+      const qNumber = qNumberOf ? qNumberOf(id) : id + 1;
       const marks = marksOf ? marksOf(id) : 2;
       const v = verdictOf ? verdictOf(id) : 'correct';
       if (v === 'unread') return { qNumber, couldNotRead: true, note: 'Could not read this answer.' };
@@ -881,8 +881,10 @@ function seriesHarness({ n = 4, model = stubModel(), used, jobTimingFor } = {}) 
   const committed = () => (userDoc()[tsLib.CHECKS_FIELD] || {})['TS-CT-M01'] || 0;
   const holds = () => Object.keys(userDoc()[tsLib.HOLDS_FIELD] || {}).length;
   const freeRecheck = () => (userDoc()[tsLib.FREE_FIELD] || {})['TS-CT-M01'];
+  const interrupted = () => ((userDoc().testSeriesInterrupted || {})['TS-CT-M01'] || {}).q || null;
+  const committedHolds = () => Object.values(userDoc()[tsLib.HOLDS_FIELD] || {}).filter((x) => x.remark !== true).length;
   const recordOf = (jobId) => fs.docs.get('gradingResults/' + TS_UID + '/attempts/' + jobId) || null;
-  return { fs, clock, model, submit, poll, commits, committed, holds, freeRecheck, recordOf, handlerRuns: () => handlerRuns };
+  return { fs, clock, model, submit, poll, commits, committed, holds, freeRecheck, interrupted, committedHolds, recordOf, handlerRuns: () => handlerRuns };
 }
 const fairUseModuleForTs = require('../services/fairUse.cjs');
 
@@ -945,7 +947,7 @@ test('TS-PACK-JOBFIX · replays and polls never double-commit: same key -> the s
   assert.equal(h.holds(), 0);
 });
 
-test('TS-PACK-JOBFIX · an INTERRUPTED job (its process died) settles once: GRADE-INTERRUPT-1 - the hold is GIVEN BACK, not kept', async () => {
+test('TS-PACK-JOBFIX · an INTERRUPTED job (its process died) settles once: the check it spent stays spent, and the server records which questions it left', async () => {
   const h = seriesHarness({ n: 10, jobTimingFor: TWO_PARTS_OF_5 });
   h.model.holdWhen((ids) => ids.includes(9));
   const res = await h.submit({ key: KEY(905) });
@@ -959,13 +961,15 @@ test('TS-PACK-JOBFIX · an INTERRUPTED job (its process died) settles once: GRAD
   await settle(60);
   assert.equal(h.commits.length, 1, 'the late worker finish settles nothing');
   assert.equal(h.commits[0].graded, 5, 'fair use still charges the graded rows, once');
-  assert.deepEqual(h.commits[0].detail, { interrupted: true });
-  assert.equal(h.committed(), 0, 'a restart is not a check the student had: the paper still has both its checks');
+  assert.deepEqual(h.commits[0].detail, { interrupted: true, questions: [6, 7, 8, 9, 10] }, 'read from the stored job: the rows that were not final');
+  assert.equal(h.committed(), 1, 'a partly graded paper was checked once, exactly as before this lane');
+  assert.deepEqual(h.interrupted(), [6, 7, 8, 9, 10]);
   assert.equal(h.holds(), 0);
 });
 
-test('GRADE-INTERRUPT-1 · C — an interrupted paper plus the re-mark of its interrupted questions spends ONE check, never two (the paper keeps its second)', async () => {
-  const h = seriesHarness({ n: 10, jobTimingFor: TWO_PARTS_OF_5 });
+test('GRADE-INTERRUPT-1 (b) · an interrupted paper plus the FREE re-mark of its interrupted questions costs ONE check in all - and the paper keeps its second', async () => {
+  const offset = { v: 0 };
+  const h = seriesHarness({ n: 10, jobTimingFor: TWO_PARTS_OF_5, model: stubModel({ qNumberOf: (id) => id + 1 + offset.v }) });
   h.model.holdWhen((ids) => ids.includes(9));
   const res = await h.submit({ key: KEY(951) });
   const { jobId } = JSON.parse(res.body);
@@ -975,22 +979,81 @@ test('GRADE-INTERRUPT-1 · C — an interrupted paper plus the re-mark of its in
   await until(() => h.commits.length === 1 && h.holds() === 0, 'interruption settled');
   h.model.releaseAll();
   await settle(60);
-  assert.equal(h.committed(), 0, 'the interrupted run spent nothing');
-  // The re-mark: ONLY the interrupted questions (the same paper id), a fresh request.
+  assert.equal(h.committed(), 1, "the interrupted run spent the paper's one check");
+  // The re-mark: ONLY the interrupted questions, with the paper's own id - a fresh request (Q6..Q10).
   const paper = seriesPaper(10);
-  // (renumbered 1..5 only because the stub model answers by chunk position; the series check sees the same ids and texts)
-  const remaining = { ...paper, questions: paper.questions.slice(5).map((q, i) => ({ ...q, qNumber: i + 1 })) };
+  const remaining = { ...paper, questions: paper.questions.slice(5) };
+  offset.v = 5;
   const again = await h.submit({ key: KEY(952), payload: remaining });
   assert.equal(again.statusCode, 202, again.body);
+  assert.equal(h.committedHolds(), 0, 'the re-mark counts as no check while it runs');
   const second = JSON.parse(again.body).jobId;
   await until(() => h.recordOf(second).job.state === 'done', 're-mark done');
   await until(() => h.commits.length === 2 && h.holds() === 0, 're-mark settled');
-  await until(() => h.committed() >= 1, 're-mark committed');
   await settle(30);
-  assert.equal(h.committed(), 1, 'the paper has been checked ONCE in total (trunk: 2 - the interrupted run kept its check)');
-  // ...so the student still has the paper's second check.
+  assert.equal(h.committed(), 1, 'the paper has been checked ONCE in total (the re-mark took no check)');
+  assert.equal(h.interrupted(), null, 'the interrupted questions are cleared once re-marked');
+  // ...so the student still has the paper's second check: the same questions are an ordinary request now.
   const next = await h.submit({ key: KEY(953), payload: remaining });
   assert.equal(next.statusCode, 202, 'a second check is still admitted: ' + next.body);
+});
+
+test('GRADE-INTERRUPT-1 (b) · the free re-mark is admitted even when the interrupted paper had used both its checks', async () => {
+  const offset = { v: 0 };
+  const h = seriesHarness({ n: 10, jobTimingFor: TWO_PARTS_OF_5, used: { 'TS-CT-M01': 1 }, model: stubModel({ qNumberOf: (id) => id + 1 + offset.v }) });
+  h.model.holdWhen((ids) => ids.includes(9));
+  const res = await h.submit({ key: KEY(961) });
+  const { jobId } = JSON.parse(res.body);
+  await until(() => Object.keys(h.recordOf(jobId).job.rows || {}).length === 5, 'first chunk rows');
+  h.clock.now += timingLib.JOB_STALE_MS + 1;
+  await h.poll(jobId);
+  await until(() => h.commits.length === 1 && h.holds() === 0, 'interruption settled');
+  h.model.releaseAll();
+  await settle(60);
+  assert.equal(h.committed(), 2, 'both checks of the paper are spent (the earlier one and this run)');
+  const remaining = { ...seriesPaper(10), questions: seriesPaper(10).questions.slice(5) };
+  offset.v = 5;
+  const again = await h.submit({ key: KEY(962), payload: remaining });
+  assert.equal(again.statusCode, 202, 'free: ' + again.body);
+  await until(() => h.commits.length === 2, 're-mark settled');
+  await settle(30);
+  assert.equal(h.committed(), 2, 'still 2 - the re-mark added none');
+});
+
+test('GRADE-INTERRUPT-1 (b) · a re-upload of 13 interrupted rows (the one request a 3-page upload sends) is free: the paper ends with the check count it had, and a request that adds a marked question is an ordinary check', async () => {
+  const offset = { v: 0 };
+  const h = seriesHarness({ n: 18, jobTimingFor: TWO_PARTS_OF_5, model: stubModel({ qNumberOf: (id) => id + 1 + offset.v }) });
+  h.model.holdWhen((ids) => ids.some((id) => id >= 5)); // Q1-Q5 graded; Q6-Q18 (13 rows) never return
+  const res = await h.submit({ key: KEY(971) });
+  const { jobId } = JSON.parse(res.body);
+  await until(() => Object.keys(h.recordOf(jobId).job.rows || {}).length === 5, 'first chunk rows');
+  h.clock.now += timingLib.JOB_STALE_MS + 1;
+  await h.poll(jobId);
+  await until(() => h.commits.length === 1 && h.holds() === 0, 'interruption settled');
+  h.model.releaseAll();
+  await settle(60);
+  assert.deepEqual(h.interrupted(), [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18], 'the server recorded the 13 rows from the stored job');
+  const checksBefore = h.committed();
+  assert.equal(checksBefore, 1);
+  // A request that also names a question that WAS marked (Q5) is not "only the interrupted ones": an ordinary check.
+  const all = seriesPaper(18);
+  offset.v = 4;
+  const mixed = await h.submit({ key: KEY(972), payload: { ...all, questions: all.questions.slice(4) } });
+  assert.equal(mixed.statusCode, 202, mixed.body);
+  await until(() => h.recordOf(JSON.parse(mixed.body).jobId).job.state === 'done', 'mixed done');
+  await until(() => h.holds() === 0, 'mixed settled');
+  assert.equal(h.committed(), 2, 'the paper\'s second check');
+  assert.deepEqual(h.interrupted().length, 13, 'and it did not clear the interrupted list (it was not a free re-mark)');
+  // ONLY the 13: free - even now that the paper has used both of its checks.
+  offset.v = 5;
+  const free = await h.submit({ key: KEY(973), payload: { ...all, questions: all.questions.slice(5) } });
+  assert.equal(free.statusCode, 202, 'admitted although both checks are used: ' + free.body);
+  assert.equal(h.committedHolds(), 0, 'no check held');
+  await until(() => h.recordOf(JSON.parse(free.body).jobId).job.state === 'done', 'free done');
+  await until(() => h.holds() === 0, 'free settled');
+  await settle(30);
+  assert.equal(h.committed(), 2, 'the paper ends with the count it had before the re-upload');
+  assert.equal(h.interrupted(), null, 'the 13 are consumed');
 });
 
 test('TS-PACK-JOBFIX · a job that OUTLIVES the hold TTL still commits its check when it ends graded (never a free grade)', async () => {

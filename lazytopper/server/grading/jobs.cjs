@@ -220,7 +220,13 @@ function createGradingJobs(deps = {}) {
       });
       for (const w of writes) tx.set(w.ref, w.data);
       written = writes.length;
-      claim = { won, graded, deferred: job.deferred || null };
+      // GRADE-INTERRUPT-1: the questions this end left unmarked (the rows that were not final), read from the stored job - the server's
+      // own record of "interrupted", which a later re-mark of exactly these questions is checked against (testSeriesChecks).
+      const left = meta.flatMap((m, i) => {
+        const row = rows[ROW_KEY(i)];
+        return !(row && row.final === true) && m && Number.isInteger(m.qNumber) ? [m.qNumber] : [];
+      });
+      claim = { won, graded, deferred: job.deferred || null, left };
     });
     try {
       await attempt(true);
@@ -234,7 +240,7 @@ function createGradingJobs(deps = {}) {
     emit('grading_jobs.interrupted.' + reason);
     // GRADE-INTERRUPT-1: the third argument says THIS end is an interruption (a restart / a dead worker), so a Test Series hold is
     // given back instead of spent: the paper is checked in full by the re-mark of the interrupted questions (testSeriesChecks.settleDeferred).
-    if (claim.won) commitDeferred(claim.deferred, claim.graded, { interrupted: true });
+    if (claim.won) commitDeferred(claim.deferred, claim.graded, { interrupted: true, questions: claim.left });
     return true;
   }
 

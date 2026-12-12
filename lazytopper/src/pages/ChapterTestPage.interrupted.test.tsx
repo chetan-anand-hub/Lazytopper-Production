@@ -85,6 +85,8 @@ function mount(at = PAGE) {
 // The page opens the dialog with a lazy import(): load the (stubbed) module up front, so a cold run does not spend the wait
 // below transforming it.
 beforeAll(async () => {
+  await import("../components/grading/MissingPageUploadDialog");
+  await import("../components/grading/MissingPagesDialog");
   await import("../components/results/MissingPageDialog");
 });
 
@@ -103,7 +105,7 @@ afterEach(() => {
 });
 
 describe("GRADE-INTERRUPT-1 · Chapter Test — reopened from My results", () => {
-  it("★★ a partial record with an interrupted question is NOT a dead end: the box names it and offers the free one-page upload", async () => {
+  it("★★ a partial record with an interrupted question is NOT a dead end: the box names it and offers the free upload", async () => {
     store.list = [record({ status: "partial", marksAwarded: 3 })];
     store.response = resp([row(1, 1, 1), row(2, 3, 2), interrupted(3, 3)]);
     snap.value = { code: CODE, name: "Real Numbers · Test #7", subject: "Maths", topicKey: "real-numbers", paper: { worksheetId: "ct-1", questions: [] }, objective: { results: [], awarded: 1, total: 1, answeredCount: 1, totalQuestions: 1 } };

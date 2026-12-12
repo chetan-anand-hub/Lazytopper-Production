@@ -53,7 +53,7 @@ import QrAnswerHandoff from "../qr/QrAnswerHandoff";
 import FairUseLimitPanel from "../usage/FairUseLimitPanel";
 import UsageWarning from "../usage/UsageWarning";
 import { useFairUse } from "../usage/useFairUse";
-import { UPLOAD_LIMIT_SENTENCE, checkUploadFile } from "../../services/uploadLimits";
+import { MAX_UPLOAD_PAGES, UPLOAD_LIMIT_SENTENCE, checkUploadFile } from "../../services/uploadLimits";
 import PageTray, { PhotoSourceButtons, useCoarsePointer, usePageTray } from "../upload/PageTray";
 import { gradingErrorMessage, gradingStageLabel, type GradingStage } from "../../ai/gradingTransport";
 import { UpgradeSheet } from "../subscription/UpgradeSheet";
@@ -79,7 +79,7 @@ import { MARK_ON_PHOTO_ACTION, MARK_STILL_UNREAD_COPY, isBankMarkableRow, markEr
 // MARK-ON-PHOTO-2 — the "Mark it on your photo" dialog, its own chunk (fetched on the first tap).
 const MarkOnPhotoDialog = lazy(() => import("../checkimprove/MarkOnPhoto").then((m) => ({ default: m.MarkOnPhotoDialog })));
 // MISSING-PAGE-1 — the "Upload the missing / clearer page" dialog, its own chunk (fetched on the first tap).
-const MissingPageDialog = lazy(() => import("../results/MissingPageDialog"));
+const MissingPageDialog = lazy(() => import("../grading/MissingPageUploadDialog"));
 import type {
   CheckSolutionAnnotatedStep,
   MistakeType,
@@ -935,6 +935,9 @@ export default function WorksheetGradePanel({
             busy={missingBusy}
             error={missingError}
             notice={fairUse.limit ? <FairUseLimitPanel limit={fairUse.limit} offers={paperOffers} /> : null}
+            // GRADE-INTERRUPT-1: every listed row takes SEVERAL pages (a missed answer often spans pages), up to this surface's own tray cap (8), sent as one request.
+            multiPageMax={MAX_UPLOAD_PAGES}
+            hasInterrupted={missingSum.interrupted.length > 0}
             onSubmit={(image) => void submitMissing(image)}
             onClose={() => {
               if (!missingBusy) {

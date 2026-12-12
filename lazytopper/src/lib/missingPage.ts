@@ -31,6 +31,13 @@ export const MISSING_PAGE_ACTION = "Upload the missing page";
 export const CLEARER_PHOTO_ACTION = "upload a clearer photo";
 /** GRADE-INTERRUPT-1: the button beside the interrupted line (the upload dialog is the same one-page dialog). */
 export const INTERRUPTED_UPLOAD_ACTION = "Upload these pages";
+/** GRADE-INTERRUPT-1: the dialog for interrupted rows takes SEVERAL pages (a paper is many), sent as one request. */
+export const INTERRUPTED_DIALOG_TITLE = "Upload your pages again";
+export const INTERRUPTED_DIALOG_SUB =
+  "Add a photo of each page that has these answers, in order. Only these questions are marked; everything already marked stays.";
+export const INTERRUPTED_DIALOG_SEND = "Mark these pages";
+/** The server takes no check for a re-mark of ONLY the questions an interruption left (testSeriesChecks, GRADE-INTERRUPT-1); said only then. */
+export const INTERRUPTED_FREE_LINE = "This does not use one of this paper's checks.";
 /** The one-page upload dialog's title (it takes the missing page or the clearer photo). */
 export const MISSING_PAGE_DIALOG_TITLE = "Upload the missing / clearer page";
 export const NOT_FOUND_NOTHING_OWED = "Didn't answer these? Nothing to do — the model answers are in your graded sheet.";
@@ -236,4 +243,10 @@ export function mergeMissingPageReply(
     worksheetTotalMarks: Number(response.worksheetTotalMarks) || half(results.reduce((s, r) => s + (Number(r.totalMarks) || 0), 0)),
   };
   return { response: withEffectiveCounts(merged), changed };
+}
+
+/** GRADE-INTERRUPT-1: is a re-mark of everything `summary` lists ONLY interrupted questions - the one case the server takes no check
+ *  for? (A list that also has a not-found or unreadable question is an ordinary check.) PURE. */
+export function remarkIsOnlyInterrupted(summary: MissingPageSummary | null | undefined): boolean {
+  return !!summary && summary.interrupted.length > 0 && summary.notFound.length === 0 && summary.unreadable.length === 0;
 }

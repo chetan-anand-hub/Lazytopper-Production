@@ -173,7 +173,8 @@ import { boardEstimateDisabled } from "../lib/fullmock/boardEstimateFlag";
 import { CT_CSS } from "../components/chaptertest/chapterTestStyles";
 import NotFoundAddPageLine from "../components/chaptertest/NotFoundAddPageLine";
 import { ADD_PAGES_USES_CHECK_LINE, notCountedReasonOf } from "../lib/notFoundNotAttempted";
-import { MISSING_PAGE_EARLIER_COPY, MISSING_PAGE_STILL_COPY, interruptedBoxLine, paperMissingSummary, notFoundBoxLine, unreadableBoxLine } from "../lib/missingPage";
+import { MISSING_PAGE_EARLIER_COPY, MISSING_PAGE_STILL_COPY, interruptedBoxLine, INTERRUPTED_FREE_LINE, remarkIsOnlyInterrupted, paperMissingSummary, notFoundBoxLine, unreadableBoxLine } from "../lib/missingPage";
+import { paperUploadPages } from "../services/uploadLimits";
 import { FM_CSS } from "../components/fullmock/fullMockStyles";
 // TS-FREE-SIGNEDOUT — a signed-out visitor sits a Test Series paper; sign-in is asked for only to get it marked.
 import SignInToMarkCard from "../components/testSeries/SignInToMarkCard";
@@ -221,7 +222,7 @@ const TestAnalysisPanel = lazy(() => import("../components/testAnalysis/TestAnal
 // MARK-ON-PHOTO-2 — the "Mark it on your photo" dialog, its own chunk (fetched on the first tap).
 const MarkOnPhotoDialog = lazy(() => import("../components/checkimprove/MarkOnPhoto").then((m) => ({ default: m.MarkOnPhotoDialog })));
 // MISSING-PAGE-1 — the "Upload the missing / clearer page" dialog, its own chunk (fetched on the first tap).
-const MissingPageDialog = lazy(() => import("../components/results/MissingPageDialog"));
+const MissingPageDialog = lazy(() => import("../components/grading/MissingPageUploadDialog"));
 import FullMockPendingBanner from "../components/fullmock/FullMockPendingBanner";
 import { pendingMockRecords } from "../components/fullmock/pendingMocks";
 // FAIR-USE-UI-1 — the fair-use panel (UI1 at grading, UI3 before the mock starts).
@@ -2434,7 +2435,10 @@ export default function FullMockPage() {
             busy={missingBusy}
             error={missingError}
             notice={fairUse.limit ? <FairUseLimitPanel limit={fairUse.limit} offers={paperOffers} seriesOffer={fairUseSeriesOffer} tsOwner={seriesAccess.ownsSeries} /> : null}
-            usesCheckLine={!boardPassHolder && seriesPaperKeyOfWorksheetId(markContext(missing)!.paper.worksheetId) !== null ? ADD_PAGES_USES_CHECK_LINE : null}
+            usesCheckLine={!boardPassHolder && seriesPaperKeyOfWorksheetId(markContext(missing)!.paper.worksheetId) !== null ? (remarkIsOnlyInterrupted(paperMissingSummary(markContext(missing)!.response)) ? INTERRUPTED_FREE_LINE : ADD_PAGES_USES_CHECK_LINE) : null}
+            // GRADE-INTERRUPT-1: every listed row takes SEVERAL pages (a missed answer often spans pages) (this surface's own tray cap), sent as one request.
+            multiPageMax={paperUploadPages()}
+            hasInterrupted={paperMissingSummary(markContext(missing)!.response)!.interrupted.length > 0}
             onSubmit={(image) => void submitMissing(image)}
             onClose={() => {
               if (!missingBusy) {

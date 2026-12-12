@@ -4,7 +4,9 @@
 //   pnpm exec vitest run --maxWorkers=1 src/lib/missingPage.interrupted.test.ts
 import { describe, it, expect } from "vitest";
 import type { WorksheetGradeResponse, WorksheetQuestionGrade } from "../ai/aiClient";
-import { interruptedBoxLine, isInterruptedPaperRow, mergeMissingPageReply, missingPageSheetLines, missingPageSummary, paperMissingSummary } from "./missingPage";
+import { INTERRUPTED_FREE_LINE, interruptedBoxLine, isInterruptedPaperRow, mergeMissingPageReply, missingPageSheetLines, missingPageSummary, paperMissingSummary, remarkIsOnlyInterrupted } from "./missingPage";
+import fs from "node:fs";
+import path from "node:path";
 import { gradeStateCopy, gradeStateOf, isGradedQuestion, NOT_MARKED_YET_INTERRUPTED_COPY } from "./mistakeDisplay";
 import { isNotFoundNotAttempted } from "./notFoundNotAttempted";
 import { interruptedSubjectiveResponse, withMissingPage } from "../components/grading/interruptedResult";
@@ -112,5 +114,45 @@ describe("GRADE-INTERRUPT-1 · B — the interrupted job's rows become the paper
     expect(out.missingPage.onUpload).toBe(onUpload);
     const clean = withMissingPage(variant, paper([graded(1, 1, 1), graded(2, 3, 3)]), { onUpload }) as unknown as { missingPage?: unknown };
     expect(clean.missingPage).toBeUndefined();
+  });
+});
+
+describe("GRADE-INTERRUPT-1 (c) · the copy says 'free' only when the server takes no check", () => {
+  const notFoundRow = unreadable(4, 3); // a page too blurry to read: listed, and an ordinary check
+  const resp = (rows: WorksheetQuestionGrade[]) => ({ results: rows }) as unknown as WorksheetGradeResponse;
+  it("remarkIsOnlyInterrupted: only a list of interrupted questions (the one case the server takes no check for)", () => {
+    expect(remarkIsOnlyInterrupted(paperMissingSummary(resp([graded(1, 2, 2), interrupted(2, 3), interrupted(3, 3)])))).toBe(true);
+    expect(remarkIsOnlyInterrupted(paperMissingSummary(resp([graded(1, 2, 2), interrupted(2, 3), notFoundRow])))).toBe(false); // mixed: an ordinary check
+    expect(remarkIsOnlyInterrupted(paperMissingSummary(resp([graded(1, 2, 2), notFoundRow])))).toBe(false);
+    expect(remarkIsOnlyInterrupted(paperMissingSummary(resp([graded(1, 2, 2)])))).toBe(false);
+    expect(remarkIsOnlyInterrupted(null)).toBe(false);
+  });
+  it("the line and the hosts: 'does not use one of this paper's checks' only behind remarkIsOnlyInterrupted; the uses-a-check line stays for everything else", () => {
+    expect(INTERRUPTED_FREE_LINE).toBe("This does not use one of this paper's checks.");
+    const root = path.resolve(__dirname, "..");
+    for (const rel of ["pages/FullMockPage.tsx", "pages/ChapterTestPage.tsx"]) {
+      const src = fs.readFileSync(path.join(root, rel), "utf8");
+      expect(src, rel).toMatch(/remarkIsOnlyInterrupted\(paperMissingSummary\(markContext\(missing\)!\.response\)\) \? INTERRUPTED_FREE_LINE : ADD_PAGES_USES_CHECK_LINE/);
+    }
+  });
+});
+
+describe("GRADE-INTERRUPT-1 · a several-page upload re-grading NOT-FOUND questions (the 10 Dec box, any page count)", () => {
+  const nf = (n: number) => ({ qNumber: n, couldNotRead: true, totalMarks: 3, note: "We couldn't find your answer to this question on the uploaded pages, so it has not been marked." }) as WorksheetQuestionGrade;
+  it("★ one reply graded from a 3-page PDF merges the 4 listed questions; the marked ones stay; the summary lists nothing after", () => {
+    const rows = [graded(1, 2, 2), nf(5), nf(6), graded(7, 2, 2), nf(8), nf(9)];
+    const before = { ok: true, results: rows, totalQuestions: 6, gradedCount: 2, pendingCount: 4, gradedMarksAwarded: 5, gradedMarksTotal: 5, worksheetTotalMarks: 17, summary: "x" } as unknown as WorksheetGradeResponse;
+    const sum = paperMissingSummary(before)!;
+    expect(sum.notFound).toEqual([5, 6, 8, 9]);
+    expect(sum.interrupted).toEqual([]);
+    expect(remarkIsOnlyInterrupted(sum)).toBe(false); // an ordinary check, as ruled on 10 Dec
+    const reply = { ok: true, results: [graded(5, 3, 2), graded(6, 3, 3), graded(8, 3, 1), graded(9, 3, 3)], totalQuestions: 4, gradedCount: 4, pendingCount: 0 } as unknown as WorksheetGradeResponse;
+    const { response, changed } = mergeMissingPageReply(before, sum.indexes, reply);
+    expect(changed).toEqual([1, 2, 4, 5]);
+    expect(response.results[0]).toEqual(rows[0]);
+    expect(response.results[3]).toEqual(rows[3]);
+    expect(response.gradedCount).toBe(6);
+    expect(response.gradedMarksAwarded).toBe(2 + 2 + 2 + 3 + 1 + 3);
+    expect(paperMissingSummary(response)).toBeNull();
   });
 });

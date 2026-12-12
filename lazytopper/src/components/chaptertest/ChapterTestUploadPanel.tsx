@@ -9,7 +9,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import QrAnswerHandoff from "../qr/QrAnswerHandoff";
-import { MAX_PAPER_UPLOAD_PAGES, UPLOAD_LIMIT_SENTENCE, checkUploadFile } from "../../services/uploadLimits";
+import { UPLOAD_LIMIT_SENTENCE, checkUploadFile, paperUploadPages } from "../../services/uploadLimits";
 import PageTray, { PhotoSourceButtons, useCoarsePointer, usePageTray } from "../upload/PageTray";
 
 export default function ChapterTestUploadPanel({
@@ -67,8 +67,9 @@ export default function ChapterTestUploadPanel({
       setImageBase64(p.imageBase64);
     },
     onError: setLocalError,
-    // GRADE-INTERRUPT-1 §D: a full paper's answer sheet is 15-25 pages; this panel (Chapter Test + Full Mock) takes up to 24 photos.
-    maxPages: MAX_PAPER_UPLOAD_PAGES,
+    // GRADE-INTERRUPT-1 §D: a full paper's answer sheet is 15-25 pages; this panel (Chapter Test + Full Mock) takes up to 24 photos
+    // WHEN the build turns that on (VITE_PAPER_24_PAGES=1, dark by default): else 8, exactly as before.
+    maxPages: paperUploadPages(),
   });
 
   const handleFile = useCallback(

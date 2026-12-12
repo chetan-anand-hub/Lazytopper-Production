@@ -182,7 +182,7 @@ const usedOnPaper = (db, uid, paperKey) => {
 /** Committed checks + live holds on a paper (what the allowance sees). */
 const takenOn = (db, uid, paperKey) => {
   const d = db.read(`packEntitlements/${uid}`) || {};
-  const holds = Object.values(d[HOLDS_FIELD] || {}).filter((h) => h.paper === paperKey).length;
+  const holds = Object.values(d[HOLDS_FIELD] || {}).filter((h) => h.paper === paperKey && h.remark !== true).length;
   return ((d[CHECKS_FIELD] || {})[paperKey] || 0) + holds;
 };
 const holdsOf = (db, uid) => Object.keys((db.read(`packEntitlements/${uid}`) || {})[HOLDS_FIELD] || {}).length;
@@ -454,20 +454,106 @@ test('PREMIUM: unaffected - served on any paper, series or not, body never read,
   assert.equal(req.lazytopperSyncOnly, undefined);
 });
 
-test('GRADE-INTERRUPT-1: a job that ended INTERRUPTED gives its hold back even with graded rows - and the same end WITHOUT the flag still commits (non-interrupted behaviour unchanged)', async () => {
-  for (const [detail, expectUsed] of [[{ interrupted: true }, 0], [undefined, 1]]) {
-    const s = setup();
-    const res = fakeRes();
-    assert.equal(await s.gate.applyToRequest(reqWith(seriesBody()), res, GRADE, s.uid), false);
-    res.serve(202, 0);
-    await settle();
-    assert.equal(holdsOf(s.db, s.uid), 1);
-    const ref = require('./testSeriesChecks.cjs').testSeriesDeferredOf(res);
-    s.checks.settleDeferred({ uid: s.uid, testSeries: ref }, 5, detail);
-    await settle();
-    assert.equal(holdsOf(s.db, s.uid), 0, 'the hold is gone either way');
-    assert.equal(usedOnPaper(s.db, s.uid, CT), expectUsed, detail ? 'interrupted: not a check the student had' : 'ended graded: the check is spent, as before');
-  }
+const INTERRUPTED = 'testSeriesInterrupted';
+const interruptedList = (db, uid, paperKey) => (((db.read(`packEntitlements/${uid}`) || {})[INTERRUPTED] || {})[paperKey] || {}).q || null;
+/** Admit a series check, take its job to a 202, and end it the way grading/jobs.cjs does (settleDeferred with `detail`). */
+async function endJob(s, body, graded, detail) {
+  const res = fakeRes();
+  assert.equal(await s.gate.applyToRequest(reqWith(body), res, GRADE, s.uid), false);
+  res.serve(202, 0);
+  await settle();
+  const ref = require('./testSeriesChecks.cjs').testSeriesDeferredOf(res);
+  s.checks.settleDeferred({ uid: s.uid, testSeries: ref }, graded, detail);
+  await settle();
+  return ref;
+}
+
+test('GRADE-INTERRUPT-1: a job ended INTERRUPTED keeps the check it always did (graded rows) and the SERVER records the questions it left; with nothing graded it is released and records nothing', async () => {
+  const kept = setup();
+  await endJob(kept, seriesBody(), 5, { interrupted: true, questions: [9, 6, 6] });
+  assert.equal(holdsOf(kept.db, kept.uid), 0);
+  assert.equal(usedOnPaper(kept.db, kept.uid, CT), 1, 'a partly graded paper was checked: one check, exactly as before this lane');
+  assert.deepEqual(interruptedList(kept.db, kept.uid, CT), [6, 9], 'recorded sorted and de-duplicated');
+  const none = setup();
+  await endJob(none, seriesBody(), 0, { interrupted: true, questions: [6, 9] });
+  assert.equal(usedOnPaper(none.db, none.uid, CT), 0, 'nothing graded: nothing spent');
+  assert.equal(interruptedList(none.db, none.uid, CT), null, 'and nothing to re-mark for free - its re-mark is an ordinary check');
+  const plain = setup();
+  await endJob(plain, seriesBody(), 5, undefined);
+  assert.equal(usedOnPaper(plain.db, plain.uid, CT), 1);
+  assert.equal(interruptedList(plain.db, plain.uid, CT), null, 'a job that did not end interrupted records nothing');
+});
+
+test('GRADE-INTERRUPT-1 (b): a re-mark of ONLY the questions the server recorded as interrupted takes no check - even on an exhausted paper - and a graded one clears them', async () => {
+  const s = setup();
+  await endJob(s, seriesBody(), 5, { interrupted: true, questions: [6, 9] }); // check 1 of 2
+  const before = usedOnPaper(s.db, s.uid, CT);
+  const res = fakeRes();
+  assert.equal(await s.gate.applyToRequest(reqWith(seriesBody()), res, GRADE, s.uid), false, 'admitted');
+  const ref = require('./testSeriesChecks.cjs').testSeriesDeferredOf(res);
+  assert.deepEqual(ref.remark, [6, 9], 'the hold rides its job with the free re-mark marker');
+  const holdsNow = Object.values((s.db.read(`packEntitlements/${s.uid}`) || {})[HOLDS_FIELD] || {});
+  assert.equal(holdsNow.length, 1);
+  assert.equal(holdsNow[0].remark, true);
+  assert.equal(takenOn(s.db, s.uid, CT), before, 'the free hold is not a check: the allowance sees the same count');
+  res.serve(200, 2); // a synchronous grade that graded both
+  await settle();
+  assert.equal(usedOnPaper(s.db, s.uid, CT), before, 'graded and ended: the paper still shows the same checks');
+  assert.equal(holdsOf(s.db, s.uid), 0);
+  assert.equal(interruptedList(s.db, s.uid, CT), null, 'consumed: the same questions are not free a second time');
+  // ...so the same request again IS an ordinary check
+  const again = fakeRes();
+  assert.equal(await s.gate.applyToRequest(reqWith(seriesBody()), again, GRADE, s.uid), false);
+  assert.equal(takenOn(s.db, s.uid, CT), before + 1, 'an ordinary check (the second of the paper)');
+});
+
+test('GRADE-INTERRUPT-1 (b): the free re-mark works when the paper has no checks left, and takes no free test from a non-owner', async () => {
+  const s = setup({ owns: false, sub: 'free', used: usedMap(CT, 2) });
+  // a record the server wrote earlier (a legitimate interrupted end on a free-test paper)
+  await s.checks.settleHold(s.uid, CT, 'seed', false, false, { interrupted: [6, 9] });
+  const refused = await s.checks.decide(reqWith(seriesBody({ questions: [q('m-ct-01-b1', 6), q('m-ct-01-d1', 12)] })), fakeRes(), s.uid);
+  assert.equal(refused.kind, 'refused', 'a request that is not ONLY interrupted questions follows the ordinary rule');
+  const res = fakeRes();
+  const v = await s.checks.decide(reqWith(seriesBody()), res, s.uid);
+  assert.equal(v.kind, 'admitted');
+  assert.equal(v.remark, true);
+  assert.equal((s.db.read(`packEntitlements/${s.uid}`) || {}).testSeriesFreeTest, undefined, 'no free test pinned by a re-mark');
+});
+
+test('GRADE-INTERRUPT-1 (b): the client cannot make a re-mark free - an unrecorded, a partly recorded, or a forged list is an ordinary check', async () => {
+  const s = setup();
+  const res = fakeRes();
+  const none = await s.checks.decide(reqWith(seriesBody({ interrupted: true, interruptedQuestions: [6, 9], remark: [6, 9] })), res, s.uid);
+  assert.equal(none.kind, 'admitted');
+  assert.equal(none.remark, undefined, 'body fields are never read');
+  assert.equal(takenOn(s.db, s.uid, CT), 1);
+  const s2 = setup();
+  await endJob(s2, seriesBody(), 5, { interrupted: true, questions: [6] });
+  const v = await s2.checks.decide(reqWith(seriesBody()), fakeRes(), s2.uid); // asks 6 AND 9; only 6 was interrupted
+  assert.equal(v.remark, undefined);
+});
+
+test('GRADE-INTERRUPT-1 (b): a free re-mark that is itself interrupted keeps what it left, an empty one releases and keeps all, and an expired hold still clears what it graded', async () => {
+  const s = setup();
+  await endJob(s, seriesBody({ questions: [q('m-ct-01-b1', 6), q('m-ct-01-c1', 9), q('m-ct-01-d1', 12)] }), 1, { interrupted: true, questions: [6, 9, 12] });
+  assert.deepEqual(interruptedList(s.db, s.uid, CT), [6, 9, 12]);
+  const res = fakeRes();
+  assert.equal(await s.gate.applyToRequest(reqWith(seriesBody({ questions: [q('m-ct-01-b1', 6), q('m-ct-01-c1', 9), q('m-ct-01-d1', 12)] })), res, GRADE, s.uid), false);
+  res.serve(202, 0);
+  await settle();
+  const ref = require('./testSeriesChecks.cjs').testSeriesDeferredOf(res);
+  s.checks.settleDeferred({ uid: s.uid, testSeries: ref }, 0, { interrupted: true, questions: [6, 9, 12] });
+  await settle();
+  assert.deepEqual(interruptedList(s.db, s.uid, CT), [6, 9, 12], 'nothing graded: nothing cleared');
+  const res2 = fakeRes();
+  assert.equal(await s.gate.applyToRequest(reqWith(seriesBody({ questions: [q('m-ct-01-b1', 6), q('m-ct-01-c1', 9), q('m-ct-01-d1', 12)] })), res2, GRADE, s.uid), false);
+  res2.serve(202, 0);
+  await settle();
+  const ref2 = require('./testSeriesChecks.cjs').testSeriesDeferredOf(res2);
+  s.checks.settleDeferred({ uid: s.uid, testSeries: ref2 }, 2, { interrupted: true, questions: [12] });
+  await settle();
+  assert.deepEqual(interruptedList(s.db, s.uid, CT), [12], 'two graded leave the list; the one it was interrupted on stays');
+  assert.equal(usedOnPaper(s.db, s.uid, CT), 1, 'still the one check the first run took');
 });
 
 test('TS-PACK-JOBFIX: a 202 (a background job took the grade) settles NOTHING here - the hold waits for the job; a later close is a no-op', async () => {

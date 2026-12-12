@@ -110,6 +110,8 @@ function mount(search = "") {
 // The page opens the dialog with a lazy import(): load the (stubbed) module up front, so a cold run does not spend the wait
 // below transforming it.
 beforeAll(async () => {
+  await import("../components/grading/MissingPageUploadDialog");
+  await import("../components/grading/MissingPagesDialog");
   await import("../components/results/MissingPageDialog");
 });
 
@@ -180,7 +182,7 @@ describe("GRADE-INTERRUPT-1 · Full Mock — a restart never leaves a student wi
     expect(screen.getByTestId("ct-add-interrupted")).toBeTruthy();
   }, 150000);
 
-  it("★★ (3) RE-OPENED from My results: an interrupted record offers the one-page upload; the re-mark merges and the box goes", async () => {
+  it("★★ (3) RE-OPENED from My results: an interrupted record opens the several-page upload dialog listing the interrupted question", async () => {
     const before = interruptedResponse();
     records.list = [savedRecord(before)];
     records.response = before;
@@ -191,9 +193,10 @@ describe("GRADE-INTERRUPT-1 · Full Mock — a restart never leaves a student wi
     const after = resp([row(1, 1, 1), row(2, 3, 2), row(3, 3, 3)]);
     svc.missing.mockResolvedValue({ kind: "marked", response: after, record: savedRecord(after) });
     fireEvent.click(screen.getByTestId("sc-missing-page-btn"));
-    // the dialog is the same one-page dialog; it lists the interrupted question
-    const dialog = await screen.findByText(/Q3 · Not marked yet/, {}, { timeout: 30000 });
-    expect(dialog).toBeTruthy();
+    // interrupted questions open the SEVERAL-page dialog (a paper is many pages); it lists the interrupted question
+    expect(await screen.findByTestId("missing-pages-dialog", {}, { timeout: 30000 })).toBeTruthy();
+    expect(screen.queryByTestId("missing-page-dialog")).toBeNull(); // not the one-photo dialog
+    expect(screen.getByTestId("missing-page-line").textContent).toMatch(/^Q3 · Not marked yet/);
     expect(svc.missing).not.toHaveBeenCalled();
   }, 150000);
 });
