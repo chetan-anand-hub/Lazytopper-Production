@@ -1,5 +1,5 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { CLEARER_PHOTO_ACTION, MISSED_PAGE_LEAD, MISSED_PAGE_TAIL, MISSING_PAGE_ACTION, MISSING_PAGE_EARLIER_COPY, NOT_FOUND_NOTHING_OWED, MISSING_PAGE_STILL_COPY, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../../lib/missingPage";
+import { CLEARER_PHOTO_ACTION, INTERRUPTED_UPLOAD_ACTION, MISSED_PAGE_LEAD, MISSED_PAGE_TAIL, MISSING_PAGE_ACTION, MISSING_PAGE_EARLIER_COPY, NOT_FOUND_NOTHING_OWED, MISSING_PAGE_STILL_COPY, interruptedBoxLine, paperMissingSummary, notFoundBoxLine, unreadableBoxLine } from "../../lib/missingPage";
 import { getSurfaceHistory } from "../../services/progressStore";
 import { getSessionPerQuestion } from "../../services/sessionRecords";
 import { StandaloneRevealAnswerBlock } from "../results/RevealAnswerBlock";
@@ -21,7 +21,6 @@ import {
   singleChapterPracticeTarget,
   withGuideTarget,
   withMarkOnPhoto,
-  withMissingPage,
   withRevealAnswer,
   type ScorecardVariant,
   withPaperTutorAsks,
@@ -61,9 +60,13 @@ import { UpgradeSheet } from "../subscription/UpgradeSheet";
 import { subjectOfChapter } from "../../services/packs";
 import { isPremiumRequiredRefusal, isTrialLimitRefusal } from "../limits/limitsCopy";
 import { resolveCanonicalSlug } from "../../data/syllabus/canonicalTopicSlug";
-import { resumableJob, sessionJobStore, type GradingJobInterruptedError } from "../../ai/gradingJobs";
+import { gradeRemainingLabel, resumableJob, sessionJobStore, type GradingJobInterruptedError } from "../../ai/gradingJobs";
 import GradingJobRows from "../grading/GradingJobRows";
 import { useGradingJob } from "../grading/useGradingJob";
+// GRADE-INTERRUPT-1: an interrupted worksheet always reaches its scorecard; `withMissingPage` here adds the interrupted line to the box.
+import { interruptedSubjectiveResponse, withMissingPage } from "../grading/interruptedResult";
+import { worksheetFinalResponse } from "../../services/paperGradeResponse";
+import { saveWorksheetGrade } from "../../services/worksheetSessionStore";
 import {
   gradeWorksheetAndRecord,
   markWorksheetQuestion,
@@ -408,7 +411,7 @@ export default function WorksheetGradePanel({
   const [missingOpen, setMissingOpen] = useState(false);
   const [missingBusy, setMissingBusy] = useState(false);
   const [missingError, setMissingError] = useState<string | null>(null);
-  const missingSum = response && response.ok ? missingPageSummary(response) : null;
+  const missingSum = response && response.ok ? paperMissingSummary(response) : null;
   useEffect(() => {
     setMissingOpen(false);
     setMissingBusy(false);
@@ -442,7 +445,7 @@ export default function WorksheetGradePanel({
           ...(out.sessionCode ? { sessionCode: out.sessionCode, sessionName: out.sessionName } : {}),
         } : prev));
         // #2010 review N1: the earlier page was finished first — the dialog stays, saying so, for this page to be sent again.
-        if (out.earlierPage && missingPageSummary(out.response.results)) setMissingError(MISSING_PAGE_EARLIER_COPY);
+        if (out.earlierPage && paperMissingSummary(out.response.results)) setMissingError(MISSING_PAGE_EARLIER_COPY);
         else {
           setMissingOpen(false);
           setScorecardOpen(true);
@@ -706,6 +709,17 @@ export default function WorksheetGradePanel({
       // J2 §6: an interrupted background grade keeps its marked rows and offers the rest back.
       if (jobUi.captureInterrupted(err)) {
         setStage(null);
+        // GRADE-INTERRUPT-1: ...and the worksheet STILL gets its scorecard, graded-sheet download and re-upload offer for the
+        // questions that were marked (the server saved the same paper as a "partial" record; this is its own reduction).
+        const sub = interruptedSubjectiveResponse(ws.worksheetId, err);
+        if (sub) {
+          const interruptedResponse = worksheetFinalResponse(ws, sub);
+          saveWorksheetGrade(ws.worksheetId, interruptedResponse);
+          freshGradedAtRef.current = Date.now();
+          setOutcome({ response: interruptedResponse, miOutcomes: [] });
+          setFromCache(false);
+          setScorecardOpen(true);
+        }
         return;
       }
       // FAIR-USE-UI-1 (UI1): a fair-use refusal shows the calm panel instead of the error.
@@ -917,7 +931,7 @@ export default function WorksheetGradePanel({
       {missingOpen && missingSum && (
         <Suspense fallback={null}>
           <MissingPageDialog
-            lines={[missingSum.notFound.length ? notFoundBoxLine(missingSum.notFound) : "", missingSum.unreadable.length ? unreadableBoxLine(missingSum.unreadable) : ""].filter(Boolean)}
+            lines={[missingSum.notFound.length ? notFoundBoxLine(missingSum.notFound) : "", missingSum.unreadable.length ? unreadableBoxLine(missingSum.unreadable) : "", missingSum.interrupted.length ? interruptedBoxLine(missingSum.interrupted) : ""].filter(Boolean)}
             busy={missingBusy}
             error={missingError}
             notice={fairUse.limit ? <FairUseLimitPanel limit={fairUse.limit} offers={paperOffers} /> : null}
@@ -1012,6 +1026,21 @@ export default function WorksheetGradePanel({
                               <button type="button" className="lt-wg__viewsc" data-testid={missingSum.notFound.length > 0 ? "wg-missing-page-clearer-btn" : "wg-missing-page-btn"} disabled={missingBusy} onClick={openMissing}>
                                 {CLEARER_PHOTO_ACTION}
                               </button>{" "}
+                            </>
+                          )}
+                          {/* GRADE-INTERRUPT-1: questions an interrupted check never reached — free to mark by uploading those pages. */}
+                          {missingSum.interrupted.length > 0 && (
+                            <>
+                              <b data-testid="wg-missing-page-interrupted">{interruptedBoxLine(missingSum.interrupted)}</b>{" "}
+                              <button type="button" className="lt-wg__viewsc" data-testid="wg-missing-page-interrupted-btn" disabled={missingBusy} onClick={openMissing}>
+                                {INTERRUPTED_UPLOAD_ACTION}
+                              </button>{" "}
+                              {/* The upload is still in this page's memory: re-mark the rest without choosing a file again. */}
+                              {jobUi.interrupted && imageBase64 && (
+                                <button type="button" className="lt-wg__viewsc" data-testid="wg-grade-remaining-btn" disabled={grading} onClick={() => void runGrade({ continueFrom: jobUi.interrupted! })}>
+                                  {gradeRemainingLabel(missingSum.interrupted.length)}
+                                </button>
+                              )}
                             </>
                           )}
                         </span>

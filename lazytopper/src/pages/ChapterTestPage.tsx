@@ -120,7 +120,6 @@ import {
   chapterTestDeltaLine,
   withGuideTarget,
   withMarkOnPhoto,
-  withMissingPage,
   withRevealAnswer,
   withPaperTutorAsks,
   withSeriesWorksheet,
@@ -142,7 +141,7 @@ import { GRADED_SHEET_KIND } from "../components/worksheet/WorksheetGradedPrintD
 import { resultCardParts } from "../components/results/scoreTotals";
 import { CT_CSS } from "../components/chaptertest/chapterTestStyles";
 import NotFoundAddPageLine from "../components/chaptertest/NotFoundAddPageLine";
-import { MISSING_PAGE_EARLIER_COPY, MISSING_PAGE_STILL_COPY, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../lib/missingPage";
+import { MISSING_PAGE_EARLIER_COPY, MISSING_PAGE_STILL_COPY, interruptedBoxLine, paperMissingSummary, notFoundBoxLine, unreadableBoxLine } from "../lib/missingPage";
 import { ADD_PAGES_USES_CHECK_LINE, notCountedReasonOf } from "../lib/notFoundNotAttempted";
 import ChapterTestNavigator from "../components/chaptertest/ChapterTestNavigator";
 import ChapterTestResultsPanel, { ChapterTestResultsButton } from "../components/chaptertest/ChapterTestResultsPanel";
@@ -171,6 +170,10 @@ import { isPremiumRequiredRefusal, isTrialLimitRefusal } from "../components/lim
 import { resumableJob, sessionJobStore, type GradingJobInterruptedError } from "../ai/gradingJobs";
 import GradingJobRows from "../components/grading/GradingJobRows";
 import { useGradingJob } from "../components/grading/useGradingJob";
+// GRADE-INTERRUPT-1: an interrupted paper always reaches its scorecard; `withMissingPage` here adds the interrupted line to the box.
+import { interruptedSubjectiveResponse, withMissingPage } from "../components/grading/interruptedResult";
+import { chapterTestFinalResponse } from "../services/paperGradeResponse";
+import { saveWorksheetGrade } from "../services/worksheetSessionStore";
 import { useScrollTopOnChange } from "../hooks/useScrollTopOnRouteChange";
 import { ACCESS_CHECKING_LINE, ACCESS_FAILED_LINE, AccessChecking, AccessFailed, DownloadPaywall, DownloadWithPlanLink, downloadPaywallOn, FreeTestNote, ResultAccessSlot, SeriesChecksLeftLine, SeriesOwnerNotice, SeriesOfferButtons, SeriesStartWall, TutorBoardPassWall, WrittenCheckUpgradeCard, seriesFreeTestWritten, useBoardPassHolder, useSeriesAccess } from "../components/testSeries/WrittenCheckGate";
 import { FREE_TESTS_ALLOWED, countTestsTaken, isBeforeSeriesRules, scorecardUploadNotAllowed, seriesStartDecision } from "../lib/testSeries/seriesAccess";
@@ -1261,7 +1264,7 @@ export default function ChapterTestPage() {
           // Fully graded: the record + per-question payload are the durable copy now.
           const gradedAs = adoptSavedCode(outcome.savedCode, nomen);
           // LIVE-FIX-1 #5: a paper with answers not found on the pages keeps its copy - "Upload all pages again" re-opens its upload step.
-          if (outcome.response.pendingCount === 0 && missingPageSummary(outcome.response.results) === null) {
+          if (outcome.response.pendingCount === 0 && paperMissingSummary(outcome.response.results) === null) {
             // only THIS paper's saved copy (by identity), under the code it was saved under and the one it was graded as
             deleteChapterTestPaper(user, nomen.code, paper.worksheetId);
             if (gradedAs.code !== nomen.code) deleteChapterTestPaper(user, gradedAs.code, paper.worksheetId);
@@ -1274,7 +1277,21 @@ export default function ChapterTestPage() {
         }
       } catch (err) {
         // J2 §6: an interrupted background grade keeps its marked rows and offers the rest back.
-        if (jobUi.captureInterrupted(err)) return;
+        if (jobUi.captureInterrupted(err)) {
+          // GRADE-INTERRUPT-1: ...and the paper STILL gets its scorecard, graded-sheet download and re-upload offer for the questions
+          // that were marked, whether or not the upload is still in this page's memory (the server saved the same paper as "partial").
+          const sub = interruptedSubjectiveResponse(paper.worksheetId, err);
+          if (sub) {
+            const response = chapterTestFinalResponse({ paper, objective, subjectiveQuestions: subjectiveQs, subjectiveResponse: sub });
+            saveWorksheetGrade(paper.worksheetId, response);
+            fullGradedAtRef.current = Date.now();
+            setFullResponse(response);
+            setResultsPhase("full");
+            setScorecardOpen(true);
+            void loadRecords();
+          }
+          return;
+        }
         // FAIR-USE-UI-1 (UI1): a fair-use refusal shows the calm panel instead of the error.
         // PAPER-WALLS-1: a Basic 402 is the upgrade sheet, never red text.
         if (isPremiumRequiredRefusal(err)) {
@@ -1607,7 +1624,7 @@ export default function ChapterTestPage() {
       }
       // REVIEW NIT4: "Upload all pages again" only when this paper's saved copy is there to open (never the no-paper dead end).
       let canAddPages = false;
-      if (missingPageSummary(payload?.response?.results)) {
+      if (paperMissingSummary(payload?.response?.results)) {
         const snap = await loadChapterTestPaper(user, record.id);
         canAddPages = Boolean(snap && snap.objective && !needsSectionAPicks(snap));
         if (canAddPages && snap) {
@@ -1680,7 +1697,7 @@ export default function ChapterTestPage() {
         void loadRecords();
         // As the fresh grade does: once no answer is missing from the pages and nothing is pending, this paper's saved copy has
         // done its job (only THIS paper's copy, by identity, under the code it was saved under and the one it now carries).
-        if (out.response.pendingCount === 0 && missingPageSummary(out.response.results) === null) {
+        if (out.response.pendingCount === 0 && paperMissingSummary(out.response.results) === null) {
           deleteChapterTestPaper(user, ctx.code, ctx.paper.worksheetId);
           if (out.savedCode && out.savedCode !== ctx.code) deleteChapterTestPaper(user, out.savedCode, ctx.paper.worksheetId);
         }
@@ -1728,7 +1745,7 @@ export default function ChapterTestPage() {
     async (image: { imageBase64: string; imageMimeType: string }) => {
       const where = missing;
       const ctx = where ? markContext(where) : null;
-      const sum = ctx ? missingPageSummary(ctx.response) : null;
+      const sum = ctx ? paperMissingSummary(ctx.response) : null;
       if (!where || !ctx || !sum || missingBusy) return;
       const token = ++markSeq.current;
       const stillShowing = () => markSeq.current === token;
@@ -1743,7 +1760,7 @@ export default function ChapterTestPage() {
         }
         fairUse.noteGraded();
         void loadRecords();
-        if (out.response.pendingCount === 0 && missingPageSummary(out.response.results) === null) {
+        if (out.response.pendingCount === 0 && paperMissingSummary(out.response.results) === null) {
           deleteChapterTestPaper(user, ctx.code, ctx.paper.worksheetId);
           if (out.savedCode && out.savedCode !== ctx.code) deleteChapterTestPaper(user, out.savedCode, ctx.paper.worksheetId);
         }
@@ -1756,7 +1773,7 @@ export default function ChapterTestPage() {
           setReopen((r) => (r && r.record.id === ctx.code ? { ...r, ...(out.record ? { record: out.record } : {}), response: out.response } : r));
         }
         // #2010 review N1: the earlier page was finished first — the dialog stays, saying so, for this page to be sent again.
-        if (out.earlierPage && missingPageSummary(out.response.results)) setMissingError(MISSING_PAGE_EARLIER_COPY);
+        if (out.earlierPage && paperMissingSummary(out.response.results)) setMissingError(MISSING_PAGE_EARLIER_COPY);
         else setMissing(null);
       } catch (e) {
         if (!stillShowing()) return;
@@ -1795,7 +1812,7 @@ export default function ChapterTestPage() {
         }
         void loadRecords();
         // As a grade and a mark do: once nothing is missing or pending, this paper's saved copy has done its job.
-        if (out.response.pendingCount === 0 && missingPageSummary(out.response.results) === null) {
+        if (out.response.pendingCount === 0 && paperMissingSummary(out.response.results) === null) {
           deleteChapterTestPaper(user, ctx.code, ctx.paper.worksheetId);
           if (out.savedCode && out.savedCode !== ctx.code) deleteChapterTestPaper(user, out.savedCode, ctx.paper.worksheetId);
         }
@@ -1804,7 +1821,7 @@ export default function ChapterTestPage() {
           if (nomen) adoptSavedCode(out.savedCode, nomen);
         } else {
           setReopen((r) => (r && r.record.id === ctx.code
-            ? { ...r, ...(out.record ? { record: out.record } : {}), response: out.response, canAddPages: r.canAddPages && missingPageSummary(out.response.results) !== null }
+            ? { ...r, ...(out.record ? { record: out.record } : {}), response: out.response, canAddPages: r.canAddPages && paperMissingSummary(out.response.results) !== null }
             : r));
         }
       } finally {
@@ -2015,12 +2032,12 @@ export default function ChapterTestPage() {
       )}
 
       {/* MISSING-PAGE-1 — upload just the missing / clearer page; only the listed questions are graded and merged into this paper. */}
-      {missing && markContext(missing) && missingPageSummary(markContext(missing)!.response) && (
+      {missing && markContext(missing) && paperMissingSummary(markContext(missing)!.response) && (
         <Suspense fallback={null}>
           <MissingPageDialog
             lines={(() => {
-              const sum = missingPageSummary(markContext(missing)!.response)!;
-              return [sum.notFound.length ? notFoundBoxLine(sum.notFound) : "", sum.unreadable.length ? unreadableBoxLine(sum.unreadable) : ""].filter(Boolean);
+              const sum = paperMissingSummary(markContext(missing)!.response)!;
+              return [sum.notFound.length ? notFoundBoxLine(sum.notFound) : "", sum.unreadable.length ? unreadableBoxLine(sum.unreadable) : "", sum.interrupted.length ? interruptedBoxLine(sum.interrupted) : ""].filter(Boolean);
             })()}
             busy={missingBusy}
             error={missingError}
@@ -2609,7 +2626,15 @@ export default function ChapterTestPage() {
                   {fullResponse ? resultCardParts(fullResponse).tail : ""}
                 </div>
                 <SeriesChecksLeftLine uid={user?.uid ?? null} worksheetId={paper.worksheetId} refreshKey={`${resultsPhase}:${grading}`} freeTest={freeWritten} notCountedReason={notCountedReasonOf(fullResponse?.results)} />
-                <NotFoundAddPageLine response={fullResponse} onAddPage={markContext("fresh") ? openMissing("fresh") : undefined} />
+                <NotFoundAddPageLine
+                  response={fullResponse}
+                  onAddPage={markContext("fresh") ? openMissing("fresh") : undefined}
+                  onGradeRemaining={
+                    jobUi.interrupted && lastUploadRef.current && !grading
+                      ? () => void handleGrade(lastUploadRef.current!, { continueFrom: jobUi.interrupted! })
+                      : undefined
+                  }
+                />
                 {/* MARK-ON-PHOTO-2 — the same action as the scorecard's, for each question that can be pointed to on the photo. */}
                 {bankMarkableRows(fullResponse).length > 0 && (
                   <p className="lt-ct__nfna" data-testid="ct-mark-on-photo">

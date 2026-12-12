@@ -232,7 +232,9 @@ function createGradingJobs(deps = {}) {
     if (!claim) return false;
     durable.noteWritten(written);
     emit('grading_jobs.interrupted.' + reason);
-    if (claim.won) commitDeferred(claim.deferred, claim.graded);
+    // GRADE-INTERRUPT-1: the third argument says THIS end is an interruption (a restart / a dead worker), so a Test Series hold is
+    // given back instead of spent: the paper is checked in full by the re-mark of the interrupted questions (testSeriesChecks.settleDeferred).
+    if (claim.won) commitDeferred(claim.deferred, claim.graded, { interrupted: true });
     return true;
   }
 

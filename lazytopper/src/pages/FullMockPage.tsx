@@ -134,7 +134,6 @@ import {
   withPaperTutorAsks,
   withGuideTarget,
   withMarkOnPhoto,
-  withMissingPage,
   withRevealAnswer,
   type ScorecardTutorAsk,
   withSaleMock,
@@ -174,7 +173,7 @@ import { boardEstimateDisabled } from "../lib/fullmock/boardEstimateFlag";
 import { CT_CSS } from "../components/chaptertest/chapterTestStyles";
 import NotFoundAddPageLine from "../components/chaptertest/NotFoundAddPageLine";
 import { ADD_PAGES_USES_CHECK_LINE, notCountedReasonOf } from "../lib/notFoundNotAttempted";
-import { MISSING_PAGE_EARLIER_COPY, MISSING_PAGE_STILL_COPY, missingPageSummary, notFoundBoxLine, unreadableBoxLine } from "../lib/missingPage";
+import { MISSING_PAGE_EARLIER_COPY, MISSING_PAGE_STILL_COPY, interruptedBoxLine, paperMissingSummary, notFoundBoxLine, unreadableBoxLine } from "../lib/missingPage";
 import { FM_CSS } from "../components/fullmock/fullMockStyles";
 // TS-FREE-SIGNEDOUT — a signed-out visitor sits a Test Series paper; sign-in is asked for only to get it marked.
 import SignInToMarkCard from "../components/testSeries/SignInToMarkCard";
@@ -239,6 +238,10 @@ import { isPremiumRequiredRefusal, isTrialLimitRefusal } from "../components/lim
 import { resumableJob, type GradingJobInterruptedError } from "../ai/gradingJobs";
 import GradingJobRows from "../components/grading/GradingJobRows";
 import { useGradingJob } from "../components/grading/useGradingJob";
+// GRADE-INTERRUPT-1: an interrupted paper always reaches its scorecard; `withMissingPage` here adds the interrupted line to the box.
+import { interruptedSubjectiveResponse, withMissingPage } from "../components/grading/interruptedResult";
+import { fullMockFinalResponse } from "../services/paperGradeResponse";
+import { saveWorksheetGrade } from "../services/worksheetSessionStore";
 import { useBankSubject } from "../data/bankChapters/useBankChapters";
 import { useScrollTopOnChange } from "../hooks/useScrollTopOnRouteChange";
 import { ACCESS_CHECKING_LINE, ACCESS_FAILED_LINE, AccessChecking, AccessFailed, DownloadPaywall, DownloadWithPlanLink, downloadPaywallOn, FreeTestNote, ResultAccessSlot, SeriesOwnerNotice, SeriesOfferButtons, SeriesStartWall, TutorBoardPassWall, WrittenCheckUpgradeCard, seriesFreeTestWritten, useBoardPassHolder, useSeriesAccess, SeriesChecksLeftLine } from "../components/testSeries/WrittenCheckGate";
@@ -1402,7 +1405,7 @@ export default function FullMockPage() {
           // Fully graded — the durable record + perQuestion payload exist; the
           // cross-device paper snapshot has done its job. Only THIS paper's copy (by identity).
           // LIVE-FIX-1 #5: a paper with answers not found on the pages keeps its snapshot - "Upload all pages again" re-opens its upload step.
-          if (missingPageSummary(outcome.response.results) === null) {
+          if (paperMissingSummary(outcome.response.results) === null) {
             deleteFullMockPaperSnapshot(user, a.code, a.paper.worksheetId);
             if (gradedAs.code !== a.code) deleteFullMockPaperSnapshot(user, gradedAs.code, a.paper.worksheetId);
           }
@@ -1414,7 +1417,27 @@ export default function FullMockPage() {
         }
       } catch (err) {
         // J2 §6: an interrupted background grade keeps its marked rows and offers the rest back.
-        if (jobUi.captureInterrupted(err)) return;
+        if (jobUi.captureInterrupted(err)) {
+          // GRADE-INTERRUPT-1: ...and the paper STILL gets its scorecard, graded-sheet download and re-upload offer for the questions
+          // that were marked (the upload being gone from this page's memory, or a reload, changes nothing). The server saved the same
+          // paper as a "partial" record; this is that record's own reduction (interruptedBody), shown now.
+          const sub = interruptedSubjectiveResponse(a.paper.worksheetId, err);
+          if (sub) {
+            const response = fullMockFinalResponse({
+              paper: a.paper,
+              objective,
+              subjectiveQuestions: fullMockSubjectiveQuestions(a.paper),
+              subjectiveResponse: sub,
+            });
+            saveWorksheetGrade(a.paper.worksheetId, response);
+            fullGradedAtRef.current = Date.now();
+            setFullResponse(response);
+            setResultsPhase("full");
+            setScorecardOpen(true);
+            void loadRecords();
+          }
+          return;
+        }
         // FAIR-USE-UI-1 (UI1): a fair-use refusal shows the calm panel instead of the error.
         // PAPER-WALLS-1: a Basic 402 is the upgrade sheet, never red text.
         if (isPremiumRequiredRefusal(err)) {
@@ -1599,7 +1622,7 @@ export default function FullMockPage() {
       let canAddPages = false;
       // MARK-ON-PHOTO-2: the saved copy's paper (and the sitting's focus figures, as the record carries them) for a mark.
       let saved: { paper: PersistedWorksheet; focus?: SessionFocusAggregates; objective?: ObjectiveScore | null } | null = null;
-      if (missingPageSummary(response?.results)) {
+      if (paperMissingSummary(response?.results)) {
         const local = loadFullMockSession(sessionUid, record.id);
         if (local && local.phase === "awaiting-upload" && local.objective) {
           canAddPages = true;
@@ -1684,7 +1707,7 @@ export default function FullMockPage() {
         fairUse.noteGraded();
         void loadRecords();
         // As the fresh grade does: once no answer is missing from the pages, this paper's snapshot has done its job (by identity).
-        if (missingPageSummary(out.response.results) === null) {
+        if (paperMissingSummary(out.response.results) === null) {
           deleteFullMockPaperSnapshot(user, ctx.code, ctx.paper.worksheetId);
           if (out.savedCode && out.savedCode !== ctx.code) deleteFullMockPaperSnapshot(user, out.savedCode, ctx.paper.worksheetId);
         }
@@ -1732,7 +1755,7 @@ export default function FullMockPage() {
     async (image: { imageBase64: string; imageMimeType: string }) => {
       const where = missing;
       const ctx = where ? markContext(where) : null;
-      const sum = ctx ? missingPageSummary(ctx.response) : null;
+      const sum = ctx ? paperMissingSummary(ctx.response) : null;
       if (!where || !ctx || !sum || missingBusy) return;
       const token = ++markSeq.current;
       const stillShowing = () => markSeq.current === token;
@@ -1747,7 +1770,7 @@ export default function FullMockPage() {
         }
         fairUse.noteGraded();
         void loadRecords();
-        if (missingPageSummary(out.response.results) === null) {
+        if (paperMissingSummary(out.response.results) === null) {
           deleteFullMockPaperSnapshot(user, ctx.code, ctx.paper.worksheetId);
           if (out.savedCode && out.savedCode !== ctx.code) deleteFullMockPaperSnapshot(user, out.savedCode, ctx.paper.worksheetId);
         }
@@ -1760,7 +1783,7 @@ export default function FullMockPage() {
           setReopen((r) => (r && r.record.id === ctx.code ? { ...r, ...(out.record ? { record: out.record } : {}), response: out.response } : r));
         }
         // #2010 review N1: the earlier page was finished first — the dialog stays, saying so, for this page to be sent again.
-        if (out.earlierPage && missingPageSummary(out.response.results)) setMissingError(MISSING_PAGE_EARLIER_COPY);
+        if (out.earlierPage && paperMissingSummary(out.response.results)) setMissingError(MISSING_PAGE_EARLIER_COPY);
         else setMissing(null);
       } catch (e) {
         if (!stillShowing()) return;
@@ -1798,7 +1821,7 @@ export default function FullMockPage() {
           return;
         }
         void loadRecords();
-        if (missingPageSummary(out.response.results) === null && out.response.pendingCount === 0) {
+        if (paperMissingSummary(out.response.results) === null && out.response.pendingCount === 0) {
           deleteFullMockPaperSnapshot(user, ctx.code, ctx.paper.worksheetId);
           if (out.savedCode && out.savedCode !== ctx.code) deleteFullMockPaperSnapshot(user, out.savedCode, ctx.paper.worksheetId);
         }
@@ -1807,7 +1830,7 @@ export default function FullMockPage() {
           if (activeMock) adoptFmCode(out.savedCode, activeMock);
         } else {
           setReopen((r) => (r && r.record.id === ctx.code
-            ? { ...r, ...(out.record ? { record: out.record } : {}), response: out.response, canAddPages: r.canAddPages && missingPageSummary(out.response.results) !== null }
+            ? { ...r, ...(out.record ? { record: out.record } : {}), response: out.response, canAddPages: r.canAddPages && paperMissingSummary(out.response.results) !== null }
             : r));
         }
       } finally {
@@ -2401,12 +2424,12 @@ export default function FullMockPage() {
       )}
 
       {/* MISSING-PAGE-1 — upload just the missing / clearer page; only the listed questions are graded and merged into this paper. */}
-      {missing && markContext(missing) && missingPageSummary(markContext(missing)!.response) && (
+      {missing && markContext(missing) && paperMissingSummary(markContext(missing)!.response) && (
         <Suspense fallback={null}>
           <MissingPageDialog
             lines={(() => {
-              const sum = missingPageSummary(markContext(missing)!.response)!;
-              return [sum.notFound.length ? notFoundBoxLine(sum.notFound) : "", sum.unreadable.length ? unreadableBoxLine(sum.unreadable) : ""].filter(Boolean);
+              const sum = paperMissingSummary(markContext(missing)!.response)!;
+              return [sum.notFound.length ? notFoundBoxLine(sum.notFound) : "", sum.unreadable.length ? unreadableBoxLine(sum.unreadable) : "", sum.interrupted.length ? interruptedBoxLine(sum.interrupted) : ""].filter(Boolean);
             })()}
             busy={missingBusy}
             error={missingError}
@@ -3258,7 +3281,15 @@ export default function FullMockPage() {
                   {fullResponse ? resultCardParts(fullResponse).tail : ""}
                 </div>
                 <SeriesChecksLeftLine uid={user?.uid ?? null} worksheetId={activeMock.paper.worksheetId} refreshKey={`${resultsPhase}:${grading}`} freeTest={freeWritten} notCountedReason={notCountedReasonOf(fullResponse?.results)} />
-                <NotFoundAddPageLine response={fullResponse} onAddPage={markContext("fresh") ? openMissing("fresh") : undefined} />
+                <NotFoundAddPageLine
+                  response={fullResponse}
+                  onAddPage={markContext("fresh") ? openMissing("fresh") : undefined}
+                  onGradeRemaining={
+                    jobUi.interrupted && lastUploadRef.current && !grading
+                      ? () => void handleGrade(lastUploadRef.current!, { continueFrom: jobUi.interrupted! })
+                      : undefined
+                  }
+                />
                 {/* MARK-ON-PHOTO-2 — the same action as the scorecard's, for each question that can be pointed to on the photo. */}
                 {bankMarkableRows(fullResponse).length > 0 && (
                   <p className="lt-ct__nfna" data-testid="fm-mark-on-photo">

@@ -921,7 +921,8 @@ function createTestSeriesChecks(deps = {}) {
 
   /**
    * TS-PACK-JOBFIX - a background grading job ended (grading/jobs.cjs commitDeferred, called ONCE by the claim winner): keep the
-   * hold when at least one question was graded, release it otherwise. A deferred without a series hold does nothing. Never throws.
+   * hold when at least one question was graded, release it otherwise - and ALWAYS release it when the job ended `interrupted`
+   * (detail.interrupted, GRADE-INTERRUPT-1). A deferred without a series hold does nothing. Never throws.
    */
   function settleDeferred(deferred, graded, detail) {
     try {
@@ -930,7 +931,12 @@ function createTestSeriesChecks(deps = {}) {
       // A replayed settle of the SAME deferred is a no-op (the job claim winner settles once; this guards a replay in-process).
       if (SETTLED_REFS.has(ref)) return;
       SETTLED_REFS.add(ref);
-      const keep = Math.floor(Number(graded) || 0) > 0;
+      // GRADE-INTERRUPT-1 (owner ruling 12 Dec 2026): a check that a RESTART ended is not a check the student had. The hold is given
+      // back whatever was graded before the interruption; the re-mark of the interrupted questions (an ordinary request for those
+      // questions, carrying the paper's own id) then takes the paper's one check when it grades. Net: one check per paper, exactly
+      // as if the restart had never happened - never two. (Graded questions are still charged per question by fair use, once.)
+      const interrupted = !!detail && typeof detail === 'object' && detail.interrupted === true;
+      const keep = !interrupted && Math.floor(Number(graded) || 0) > 0;
       const free = keep && !testSeriesRecheckDisabled(env) && mostlyUnreadable(detail);
       void Promise.resolve(settleHold(ref.uid, ref.paper, ref.holdId, keep, free)).catch(() => {});
     } catch {

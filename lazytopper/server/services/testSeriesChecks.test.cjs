@@ -454,6 +454,22 @@ test('PREMIUM: unaffected - served on any paper, series or not, body never read,
   assert.equal(req.lazytopperSyncOnly, undefined);
 });
 
+test('GRADE-INTERRUPT-1: a job that ended INTERRUPTED gives its hold back even with graded rows - and the same end WITHOUT the flag still commits (non-interrupted behaviour unchanged)', async () => {
+  for (const [detail, expectUsed] of [[{ interrupted: true }, 0], [undefined, 1]]) {
+    const s = setup();
+    const res = fakeRes();
+    assert.equal(await s.gate.applyToRequest(reqWith(seriesBody()), res, GRADE, s.uid), false);
+    res.serve(202, 0);
+    await settle();
+    assert.equal(holdsOf(s.db, s.uid), 1);
+    const ref = require('./testSeriesChecks.cjs').testSeriesDeferredOf(res);
+    s.checks.settleDeferred({ uid: s.uid, testSeries: ref }, 5, detail);
+    await settle();
+    assert.equal(holdsOf(s.db, s.uid), 0, 'the hold is gone either way');
+    assert.equal(usedOnPaper(s.db, s.uid, CT), expectUsed, detail ? 'interrupted: not a check the student had' : 'ended graded: the check is spent, as before');
+  }
+});
+
 test('TS-PACK-JOBFIX: a 202 (a background job took the grade) settles NOTHING here - the hold waits for the job; a later close is a no-op', async () => {
   const s = setup();
   const res = fakeRes();

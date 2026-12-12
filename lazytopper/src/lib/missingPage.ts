@@ -18,7 +18,7 @@
  * PURE: no React, no Firebase.
  */
 import type { WorksheetGradeResponse, WorksheetQuestionGrade } from "../ai/aiClient";
-import { gradeStateOf, isGradedQuestion, isNotFoundOnPages, withEffectiveCounts } from "./mistakeDisplay";
+import { gradeStateOf, isGradedQuestion, isNotFoundOnPages, notGradedReasonOf, withEffectiveCounts } from "./mistakeDisplay";
 import { isNotFoundNotAttempted } from "./notFoundNotAttempted";
 import { AWAITING_UPLOAD_NOTE } from "./revealAnswerCopy";
 
@@ -29,6 +29,8 @@ import { AWAITING_UPLOAD_NOTE } from "./revealAnswerCopy";
  *     "Q31 · Page too blurry to read — [upload a clearer photo]"   (still not graded) */
 export const MISSING_PAGE_ACTION = "Upload the missing page";
 export const CLEARER_PHOTO_ACTION = "upload a clearer photo";
+/** GRADE-INTERRUPT-1: the button beside the interrupted line (the upload dialog is the same one-page dialog). */
+export const INTERRUPTED_UPLOAD_ACTION = "Upload these pages";
 /** The one-page upload dialog's title (it takes the missing page or the clearer photo). */
 export const MISSING_PAGE_DIALOG_TITLE = "Upload the missing / clearer page";
 export const NOT_FOUND_NOTHING_OWED = "Didn't answer these? Nothing to do — the model answers are in your graded sheet.";
@@ -91,10 +93,24 @@ export function isUnreadableRow(r: WorksheetQuestionGrade | null | undefined): b
   return s === "could-not-read" || s === "unread-option";
 }
 
+/** GRADE-INTERRUPT-1: a row the server never reached because the check was interrupted (a restart): not marked yet, and NOT the
+ *  student's doing. Re-uploadable through this same machinery — free (the server never counts a re-mark of these as a check). */
+export function isInterruptedPaperRow(r: WorksheetQuestionGrade | null | undefined): boolean {
+  if (!r || r.revealedAnswer === true || awaitingUpload(r)) return false;
+  return notGradedReasonOf(r) === "interrupted";
+}
+
+/** "Q14, Q22 · Not marked yet — the check was interrupted. Upload these pages again to mark them (free)." */
+export function interruptedBoxLine(qs: ReadonlyArray<number>): string {
+  return `${qRange(qs)} · Not marked yet — the check was interrupted. Upload these pages again to mark them (free).`;
+}
+
 export interface MissingPageSummary {
   /** Question numbers, paper order. */
   notFound: number[];
   unreadable: number[];
+  /** GRADE-INTERRUPT-1: questions an interrupted check never marked (their indexes are in `indexes` too). */
+  interrupted: number[];
   /** The indexes (in `results`) of every listed row — what a missing-page grade sends. */
   indexes: number[];
   /** Every not-found answer is counted "Not attempted · 0" (nothing is owed for it). */
@@ -104,6 +120,10 @@ export interface MissingPageSummary {
 /** What the box lists for `response` (a response, or its rows), or null when nothing is missing or unreadable. PURE. */
 export function missingPageSummary(
   response: WorksheetGradeResponse | ReadonlyArray<WorksheetQuestionGrade> | null | undefined,
+  /** GRADE-INTERRUPT-1: `includeInterrupted` makes the questions an interrupted check never marked part of the summary (their
+   *  indexes in `indexes`, so the one-page upload sends them). OFF by default: a surface that has not been taught to show the
+   *  interrupted line (Quick Practice, Answer Checker) sees exactly what it saw before. The paper surfaces use `paperMissingSummary`. */
+  opts: { includeInterrupted?: boolean } = {},
 ): MissingPageSummary | null {
   const rows: ReadonlyArray<WorksheetQuestionGrade> = Array.isArray(response)
     ? response
@@ -112,6 +132,7 @@ export function missingPageSummary(
       : [];
   const notFound: number[] = [];
   const unreadable: number[] = [];
+  const interrupted: number[] = [];
   const indexes: number[] = [];
   let notFoundCounted = true;
   rows.forEach((r, i) => {
@@ -122,11 +143,22 @@ export function missingPageSummary(
     } else if (isUnreadableRow(r)) {
       unreadable.push(r.qNumber);
       indexes.push(i);
+    } else if (isInterruptedPaperRow(r)) {
+      interrupted.push(r.qNumber);
+      if (opts.includeInterrupted) indexes.push(i);
     }
   });
   if (indexes.length === 0) return null;
   const byN = (a: number, b: number) => a - b;
-  return { notFound: [...new Set(notFound)].sort(byN), unreadable: [...new Set(unreadable)].sort(byN), indexes, notFoundCounted };
+  return { notFound: [...new Set(notFound)].sort(byN), unreadable: [...new Set(unreadable)].sort(byN), interrupted: [...new Set(interrupted)].sort(byN), indexes, notFoundCounted };
+}
+
+/** The summary a PAPER surface (Worksheet, Chapter Test, Full Mock) uses: missing, unreadable AND interrupted questions, all
+ *  re-uploadable through the one missing-page upload. PURE. */
+export function paperMissingSummary(
+  response: WorksheetGradeResponse | ReadonlyArray<WorksheetQuestionGrade> | null | undefined,
+): MissingPageSummary | null {
+  return missingPageSummary(response, { includeInterrupted: true });
 }
 
 /**
@@ -140,10 +172,12 @@ export function missingPageSheetLines(response: WorksheetGradeResponse | null | 
   const counted = rows.filter((r) => r.revealedAnswer !== true && isNotFoundNotAttempted(r)).map((r) => r.qNumber);
   const notMarked = rows.filter((r) => r.revealedAnswer !== true && !isNotFoundNotAttempted(r) && isNotFoundOnPages(r)).map((r) => r.qNumber);
   const unread = rows.filter((r) => isUnreadableRow(r)).map((r) => r.qNumber);
+  const interrupted = rows.filter((r) => isInterruptedPaperRow(r)).map((r) => r.qNumber);
   const out: string[] = [];
   if (counted.length) out.push(`${qList(counted)} · Not attempted · 0 — no answer found on your pages`);
   if (notMarked.length) out.push(`${qList(notMarked)} · Not graded — no answer found on your pages`);
   if (unread.length) out.push(`${qList(unread)} · Not graded — page could not be read`);
+  if (interrupted.length) out.push(`${qList(interrupted)} · Not marked yet — the check was interrupted`);
   return out;
 }
 
