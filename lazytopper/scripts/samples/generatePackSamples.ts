@@ -12,6 +12,9 @@
  *
  * Chrome: set CHROME_PATH, otherwise the system "chrome" channel is used. Re-run it, and commit the PDFs, whenever the bank, the
  * PDF layout or a pack price changes (the price is printed on the page; packSamples.test.ts compares the page text to the catalogue).
+ * WM-FREE-1 (owner, 12 Dec 2026): every sample carries the light watermark. Body pages get it from WorksheetPrintDoc (the exporter
+ * draws it); the mini sample's cover and last page are stamped by scripts/lib/stampFreeWatermark.ts; every file gets the
+ * "lt-watermark=1" marker (public PDFs guard test).
  * Anti-fabrication: the page is a real question page from the real bank; nothing is typed into it by this script.
  */
 import fs from "node:fs";
@@ -20,6 +23,7 @@ import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 import { chromium, type Page } from "@playwright/test";
 import { PDFDocument } from "pdf-lib";
+import { loadForStamp, markPagesWatermarked, saveWatermarked, stampFreeWatermark } from "../lib/stampFreeWatermark";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const outDir = path.join(root, "public", "samples");
@@ -53,6 +57,11 @@ async function main(): Promise<void> {
       ]);
       const dest = path.join(outDir, `${id}.pdf`);
       await download.saveAs(dest);
+      // WM-FREE-1: the page was drawn with WorksheetPrintDoc's watermark; record it (marker only, the page is not redrawn)
+      const doc = await loadForStamp(fs.readFileSync(dest));
+      markPagesWatermarked(doc, doc.getPageIndices());
+      await stampFreeWatermark(doc);
+      fs.writeFileSync(dest, await saveWatermarked(doc, { plain: true }));
       console.log(`${id}.pdf  ${fs.statSync(dest).size} bytes`);
     }
   } finally {
@@ -88,20 +97,26 @@ async function generateMini(page: Page, context: Awaited<ReturnType<Awaited<Retu
     const missing = names.filter((n) => !saved.has(n));
     if (missing.length) throw new Error(`${id}: pieces not saved: ${missing.join(", ")}`);
     const closing = await page.evaluate((i) => window.__miniClosing!(i), id);
+    const hasCover: boolean = await page.evaluate((i) => window.__miniHasCover!(i), id);
     const closingPage = await context.newPage();
     await closingPage.setContent(closingHtml(closing), { waitUntil: "load" });
     const closingPdf = await closingPage.pdf({ format: "A4", printBackground: true, margin: { top: "0", bottom: "0", left: "0", right: "0" } });
     await closingPage.close();
     const out = await PDFDocument.create();
-    for (const buf of [...names.map((n) => fs.readFileSync(saved.get(n)!)), closingPdf]) {
+    const pieces = names.map((n) => fs.readFileSync(saved.get(n)!));
+    for (const buf of [...pieces, closingPdf]) {
       const src = await PDFDocument.load(buf);
       for (const pg of await out.copyPages(src, src.getPageIndices())) out.addPage(pg);
     }
+    // WM-FREE-1: the exporter's body pages carry the watermark; the cover (first page, when the pack has one) and the last page do not
+    const total = out.getPageCount();
+    markPagesWatermarked(out, out.getPageIndices().filter((i) => i !== total - 1 && !(hasCover && i === 0)));
+    await stampFreeWatermark(out);
     out.setTitle("LazyTopper free sample");
     out.setAuthor("LazyTopper");
     out.setSubject(closing.meta);
     const dest = path.join(dir, `${id}.pdf`);
-    fs.writeFileSync(dest, await out.save());
+    fs.writeFileSync(dest, await saveWatermarked(out));
     console.log(`mini/${id}.pdf  ${out.getPageCount()} pages  ${fs.statSync(dest).size} bytes`);
   }
   fs.rmSync(path.dirname(tmp), { recursive: true, force: true });
@@ -160,6 +175,7 @@ declare global {
     __sampleIds?: string[];
     __genMini?: (id: string, nowIso: string) => Promise<string[]>;
     __miniIds?: string[];
+    __miniHasCover?: (id: string) => Promise<boolean>;
     __miniClosing?: (id: string) => { headline: string; packName: string; price: string; rows: Array<{ label: string; value: string }>; bonus: string | null; subjectWord: string; buyPath: string; meta: string };
   }
 }
