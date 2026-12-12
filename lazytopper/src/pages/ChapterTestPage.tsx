@@ -2166,7 +2166,9 @@ export default function ChapterTestPage() {
                 <div className="lt-ct__sub">
                   {seriesPaperAccess || freeWritten
                     ? "Objective questions are scored the moment you submit. Write the rest on paper, upload, and get your full graded result with a mistake breakdown."
-                    : "Objective questions (MCQs) are scored the moment you submit. Written answers are checked step by step with the Test Series or the Board Pass."}
+                    : pc
+                      ? "Objective questions (MCQs) are scored the moment you submit. Written answers are checked step by step with the Class 12 Test Series."
+                      : "Objective questions (MCQs) are scored the moment you submit. Written answers are checked step by step with the Test Series or the Board Pass."}
                 </div>
 
                 {!shownFacts && bank.error ? (
@@ -2799,7 +2801,7 @@ export default function ChapterTestPage() {
           {scorecardOpen && resultsPhase === "partial" && (
             <ResultsScorecard
               askFirstFeedback // FIRST-FEEDBACK-1 — live, just-graded scorecard only
-              variant={withRevealAnswer(withSeriesWorksheet(chapterTestScorecardVariant({
+              variant={forC12Scorecard(pc, withRevealAnswer(withSeriesWorksheet(chapterTestScorecardVariant({
                 // TS-UX-SCORE-1: the SAME allow-logic the paywall below uses (ResultAccessSlot `uploadAllowed`); while the read is
                 // pending or failed the page shows neither paywall nor card, so the scorecard keeps today's upload prompt.
                 uploadNotAllowed: scorecardUploadNotAllowed({ canCheck: seriesPaperAccess || freeWritten, createdMs: Date.parse(paper.createdAt), checking: seriesAccess.checking, failed: seriesAccess.failed }),
@@ -2822,7 +2824,7 @@ export default function ChapterTestPage() {
                 onRevealAll: canRevealPartial ? (ix: number[]) => void revealPartial(ix) : null,
                 busy: revealBusy,
                 error: revealError,
-              })}
+              }))}
               onClose={() => setScorecardOpen(false)}
             />
           )}

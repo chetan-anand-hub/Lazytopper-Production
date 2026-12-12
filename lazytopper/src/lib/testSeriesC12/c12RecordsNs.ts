@@ -34,6 +34,8 @@ export function c12ScorecardContent<V extends object>(v: V, seriesPath?: string)
   const o = v as V & { actions?: Array<{ tag?: string }>; subtitle?: unknown };
   const out: Record<string, unknown> = { ...o };
   if (Array.isArray(o.actions)) out.actions = o.actions.filter((a) => a?.tag !== "Practise" && a?.tag !== "Study");
+  const m = (v as { message?: unknown }).message;
+  if (typeof m === "string") out.message = m.replace(/ with the Test Series or the Board Pass\./, " with the Class 12 Test Series (the Board Pass does not include Class 12).");
   if (typeof o.subtitle === "string") out.subtitle = o.subtitle.replace(/ · saved to your progress$/, " · saved to your Class 12 results");
   // The guide's "Practise more like these" goes to this product's Class 12 Test Series, never the Class 10 Practice hub.
   if (seriesPath) out.guideTarget = { to: seriesPath };

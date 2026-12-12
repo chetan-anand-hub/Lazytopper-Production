@@ -24,5 +24,8 @@ describe("C12-TS-RUNNER-1 c12RecordsNs", () => {
     expect(v.actions).toHaveLength(5); // input untouched
     expect(c12ScorecardContent(v, "/class-12/maths/standard/test-series")).toMatchObject({ guideTarget: { to: "/class-12/maths/standard/test-series" } });
     expect("guideTarget" in out).toBe(false);
+    expect(c12ScorecardContent({ message: "Section A marked: 15/20. Your written answers (Sections B–E) are checked with the Test Series or the Board Pass." }).message).toBe(
+      "Section A marked: 15/20. Your written answers (Sections B–E) are checked with the Class 12 Test Series (the Board Pass does not include Class 12).",
+    );
   });
 });

@@ -132,6 +132,8 @@ function class12Parent(rest: string | undefined): string {
   const segs = (rest ?? "").split("/").filter(Boolean);
   if (segs.length === 0) return "/class-12";
   segs.pop();
+  // C12-TS-RUNNER-1: a Test Series paper (…/test-series/fm/1) goes back to its series page; "/fm" and "/ct" are not pages.
+  if (segs.length >= 2 && segs[segs.length - 2] === "test-series" && /^(fm|ct)$/.test(segs[segs.length - 1])) segs.pop();
   return segs.length ? `/class-12/${segs.join("/")}` : "/class-12";
 }
 

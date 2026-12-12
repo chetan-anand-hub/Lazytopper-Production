@@ -134,3 +134,11 @@ describe("NAV-1 hidden on Home and on focused flows", () => {
     }
   });
 });
+
+describe("C12-TS-RUNNER-1 - a Class 12 Test Series paper goes back to its series page", () => {
+  it("…/test-series/fm/1 and …/ct/3 -> the series page, labelled Test series", () => {
+    expect(resolveBackTarget("/class-12/maths/standard/test-series/fm/1", null)).toMatchObject({ kind: "parent", to: "/class-12/maths/standard/test-series", label: "Test series" });
+    expect(resolveBackTarget("/class-12/maths/applied/test-series/ct/3", null)).toMatchObject({ to: "/class-12/maths/applied/test-series" });
+    expect(resolveBackTarget("/class-12/maths/standard/test-series", null)).toMatchObject({ to: "/class-12/maths/standard" });
+  });
+});
