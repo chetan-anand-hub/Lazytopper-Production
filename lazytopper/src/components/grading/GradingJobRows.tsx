@@ -16,10 +16,13 @@
 // Chapter Test MCQs, `scoreObjectiveSection`) are not sent to the job, so they are not in it.
 //
 // ★ Owner ruling 12 Dec 2026 18:07 IST: while the job is RUNNING (not after an interruption) two
-// more lines may show above the rows — the expectation ("A full paper takes 2–4 minutes. …", per
-// surface, `expectation`) and, ONLY when the job was sent with a record plan so the server saves
+// more lines may show above the rows — the expectation (per surface, `expectation`) and, ONLY when the job was sent with a record plan so the server saves
 // the result into the account (`savedToAccount`), "You can close this page — …". See
 // gradingJobNotes.ts for the timings and the resume path behind each line.
+//
+// Review of #2100 (coordinator, 12 Dec): the heading reads "Checked N of M" (it counts every row
+// that came back, unreadable and not-graded included), so it never clashes with "from N answers
+// marked"; aria-live sits on ONE summary node (heading + So far, aria-atomic), rows outside it.
 
 import type { GradingJobInterruptedError, GradingJobProgress, GradingJobRow } from "../../ai/gradingJobs";
 import { gradeRemainingLabel, isInterruptedRow } from "../../ai/gradingJobs";
@@ -61,10 +64,19 @@ export default function GradingJobRows({ progress, interrupted, onGradeRemaining
   const expectText = interrupted ? null : expectationLine(expectation);
   const leaveNote = !interrupted && savedToAccount ? LEAVE_PAGE_NOTE : null;
   return (
-    <section className="lt-gj" aria-live="polite" data-testid="grading-job-rows">
-      <p className="lt-gj__head">
-        {interrupted ? "The check was interrupted" : total > 0 ? `Marked ${done} of ${total}` : "Marking your answers…"}
-      </p>
+    <section className="lt-gj" data-testid="grading-job-rows">
+      {/* One live summary (review N4): the heading and the So far line are announced together; the rows and the static notes
+          stay outside the live region, so a screen reader is not read every row as it lands. */}
+      <div aria-live="polite" aria-atomic="true" data-testid="grading-job-summary">
+        <p className="lt-gj__head">
+          {interrupted ? "The check was interrupted" : total > 0 ? `Checked ${done} of ${total}` : "Marking your answers…"}
+        </p>
+        {soFar ? (
+          <p className="lt-gj__note" data-testid="grading-job-so-far">
+            <strong>{soFar}</strong>
+          </p>
+        ) : null}
+      </div>
       {expectText ? (
         <p className="lt-gj__note" data-testid="grading-job-expect">
           {expectText}
@@ -73,11 +85,6 @@ export default function GradingJobRows({ progress, interrupted, onGradeRemaining
       {leaveNote ? (
         <p className="lt-gj__note" data-testid="grading-job-leave">
           {leaveNote}
-        </p>
-      ) : null}
-      {soFar ? (
-        <p className="lt-gj__note" data-testid="grading-job-so-far">
-          <strong>{soFar}</strong>
         </p>
       ) : null}
       {interrupted ? (

@@ -1359,6 +1359,11 @@ export default function FullMockPage() {
   // GRADING-JOBS-1 J2 — a background grade: rows as they land; the job lives on the persisted
   // awaiting-upload session, so a reload resumes it; "grade the remaining N" after an interruption.
   const jobUi = useGradingJob();
+  // GRADING-SO-FAR-1 (review N4): read the job store once per progress update, not on every render.
+  const jobSavedToAccount = useMemo(
+    () => !!jobUi.progress && !!activeMock && jobSavesToAccount(fullMockJobStore(sessionUid, activeMock.code)),
+    [jobUi.progress, activeMock, sessionUid],
+  );
   const lastUploadRef = useRef<{ imageBase64: string; imageMimeType: string } | null>(null);
   const handleGrade = useCallback(
     async (
@@ -3221,8 +3226,8 @@ export default function FullMockPage() {
             <GradingJobRows
               progress={jobUi.progress}
               interrupted={jobUi.interrupted}
-              expectation="full-paper"
-              savedToAccount={!!activeMock && jobSavesToAccount(fullMockJobStore(sessionUid, activeMock.code))}
+              expectation="full-mock"
+              savedToAccount={jobSavedToAccount}
               onGradeRemaining={
                 jobUi.interrupted && lastUploadRef.current
                   ? () => void handleGrade(lastUploadRef.current!, { continueFrom: jobUi.interrupted! })

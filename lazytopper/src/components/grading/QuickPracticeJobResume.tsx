@@ -110,11 +110,14 @@ export default function QuickPracticeJobResume({ user }: { user: AuthUser | null
 
   if (!stored) return null;
   return (
-    <section className="lt-gj" data-testid="qp-job-resume" aria-live="polite">
-      <p className="lt-gj__head">
-        {phase === "polling" ? "Still grading your last practice set…" : "Your last practice set"}
-      </p>
-      {message ? <p className="lt-gj__note">{message}</p> : null}
+    <section className="lt-gj" data-testid="qp-job-resume">
+      {/* GRADING-SO-FAR-1 review N4: the live region is this summary only; the rows below carry their own (heading + So far). */}
+      <div aria-live="polite">
+        <p className="lt-gj__head">
+          {phase === "polling" ? "Still grading your last practice set…" : "Your last practice set"}
+        </p>
+        {message ? <p className="lt-gj__note">{message}</p> : null}
+      </div>
       <GradingJobRows progress={jobUi.progress} interrupted={jobUi.interrupted} expectation="short" />
     </section>
   );

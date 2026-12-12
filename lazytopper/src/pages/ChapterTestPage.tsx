@@ -700,6 +700,8 @@ export default function ChapterTestPage() {
   // cleared at submit), and the page re-opens the upload step on that paper and resumes the poll.
   const jobUi = useGradingJob();
   const jobStore = useMemo(() => sessionJobStore(`chapter-test:${topicKey}`), [topicKey]);
+  // GRADING-SO-FAR-1 (review N4): read the job store once per progress update, not on every render.
+  const jobSavedToAccount = useMemo(() => !!jobUi.progress && jobSavesToAccount(jobStore), [jobUi.progress, jobStore]);
   const [resumedCt, setResumedCt] = useState<ChapterTestJobContext | null>(null);
   const [resumePending, setResumePending] = useState(false);
   const lastUploadRef = useRef<{ imageBase64: string; imageMimeType: string } | null>(null);
@@ -2722,8 +2724,8 @@ export default function ChapterTestPage() {
             <GradingJobRows
               progress={jobUi.progress}
               interrupted={jobUi.interrupted}
-              expectation="full-paper"
-              savedToAccount={jobSavesToAccount(jobStore)}
+              expectation="chapter-test"
+              savedToAccount={jobSavedToAccount}
               onGradeRemaining={
                 jobUi.interrupted && lastUploadRef.current
                   ? () => void handleGrade(lastUploadRef.current!, { continueFrom: jobUi.interrupted! })

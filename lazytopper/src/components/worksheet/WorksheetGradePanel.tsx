@@ -324,7 +324,7 @@ export default function WorksheetGradePanel({
   const jobUi = useGradingJob();
   const jobStore = useMemo(() => sessionJobStore(`worksheet:${ws.worksheetId}`), [ws.worksheetId]);
   // GRADING-SO-FAR-1 (owner 18:07 IST): the server saves this grade into the account only when it was sent with a record plan.
-  const wsSavesToAccount = !!jobUi.progress && jobSavesToAccount(jobStore);
+  const wsSavesToAccount = useMemo(() => !!jobUi.progress && jobSavesToAccount(jobStore), [jobUi.progress, jobStore]);
 
   // Restore a previously-saved grade for this worksheet (revisit). The scorecard
   // does NOT auto-open on a cache restore (it would be jarring on mount); a "View
