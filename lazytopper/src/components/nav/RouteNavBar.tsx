@@ -1,7 +1,7 @@
 import { type MouseEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 
-import { readHistoryIdx, resolveBackTarget, type BackTarget } from "../../lib/nav/routeParents";
+import { readHistoryIdx, resolveBackTarget, targetLabel, type BackTarget } from "../../lib/nav/routeParents";
 import { seriesBackFromSearch } from "../../lib/testSeries/seriesNav";
 import { withParentFlag } from "../../lib/parentReturn";
 
@@ -55,7 +55,7 @@ export default function RouteNavBar({ placement = "page" }: { placement?: "page"
           <span>{target.label}</span>
         </Link>
         {target.showHome && (
-          <Link className="lt-routenav__btn" to={tag("/")} aria-label="Go to Home" data-testid="route-nav-home">
+          <Link className="lt-routenav__btn" to={tag(target.homeTo ?? "/")} aria-label={target.homeTo ? `Go to ${targetLabel(target.homeTo)} Home` : "Go to Home"} data-testid="route-nav-home">
             <svg
               className="lt-routenav__icon"
               aria-hidden="true"

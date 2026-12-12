@@ -163,8 +163,20 @@ export function isInternalNavPath(path: string): boolean {
 }
 
 export type BackTarget =
-  | { readonly kind: "history"; readonly to: string; readonly label: string; readonly showHome: boolean }
-  | { readonly kind: "parent"; readonly to: string; readonly label: string; readonly showHome: boolean };
+  | { readonly kind: "history"; readonly to: string; readonly label: string; readonly showHome: boolean; readonly homeTo?: string }
+  | { readonly kind: "parent"; readonly to: string; readonly label: string; readonly showHome: boolean; readonly homeTo?: string };
+
+/**
+ * C12-TS-UI-REVAMP-1 (owner, 12 Dec 2026): a Class 12 Test Series page shows Class 10's compact pill row - "← Class 12 Maths" (the
+ * paper's home) + "Home" (the Class 12 home, never Class 10's "/") - instead of a bare "← Back" / "← Standard". Only that page.
+ */
+const C12_SERIES_PAGE = /^\/class-12\/([a-z-]+)\/([a-z-]+)\/test-series\/?$/;
+function class12SeriesTarget(pathname: string): BackTarget | null {
+  const m = C12_SERIES_PAGE.exec(pathname);
+  if (!m) return null;
+  const subject = m[1].charAt(0).toUpperCase() + m[1].slice(1).replace(/-/g, " ");
+  return { kind: "parent", to: `/class-12/${m[1]}/${m[2]}`, label: `Class 12 ${subject}`, showHome: true, homeTo: "/class-12" };
+}
 
 interface RouteMatch {
   readonly entry: RouteNavEntry;
@@ -194,6 +206,8 @@ export function findRouteEntry(pathname: string): RouteNavEntry {
 export function resolveBackTarget(pathname: string, historyIdx: number | null): BackTarget | null {
   const { entry, params } = matchRoute(pathname);
   if (entry.home || entry.noBack) return null;
+  const c12Series = class12SeriesTarget(pathname);
+  if (c12Series) return c12Series;
   const class12 = pathname.startsWith("/class-12/");
   const raw = typeof entry.parent === "function" ? entry.parent(params) : entry.parent ?? "/";
   const parentPath = isInternalNavPath(raw) && !raw.includes("//") ? raw : "/";
