@@ -42,6 +42,15 @@ describe("PaperCheckExtras (CHECKS-POLICY-1)", () => {
     expect(screen.queryByTestId("bp-checks-left")).toBeNull(); // the Test Series line is SeriesChecksLeftLine's
   });
 
+  it("dormant policy + a v1 student: the reports are never requested (no new /api call before go-live)", async () => {
+    const loadReports = vi.fn(async () => []);
+    const loadMine = vi.fn(async () => ({}));
+    render(<PaperCheckExtras worksheetId="fm-mz9k2a-x1y2z3" rows={ROWS} premium loadMine={loadMine} loadReports={loadReports} />);
+    await waitFor(() => expect(loadMine).toHaveBeenCalled());
+    await new Promise((r) => setTimeout(r, 20));
+    expect(loadReports).not.toHaveBeenCalled();
+  });
+
   it("the owner's reply to an earlier report shows on the scorecard", async () => {
     const reports = async () => [{ id: "r1", worksheetId: "fm-mz9k2a-x1y2z3", paperCode: "FM-M1", questions: [21], status: "resolved" as const, resolution: "no_change" as const, reply: "Step 2 has a sign error.", createdAtMs: 1 }];
     render(<PaperCheckExtras worksheetId="fm-mz9k2a-x1y2z3" rows={ROWS} premium loadMine={async () => BP_V2} loadReports={reports} />);

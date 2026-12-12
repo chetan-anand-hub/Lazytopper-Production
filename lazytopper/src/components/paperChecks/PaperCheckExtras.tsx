@@ -95,17 +95,25 @@ export default function PaperCheckExtras({
     let live = true;
     const read = loadMine ?? (async () => (await import("../../services/packs")).fetchMyPacks());
     read().then((m) => live && setMine(m), () => undefined);
-    loadReports().then((r) => live && setReports(r.filter((x) => x.worksheetId === worksheetId)), () => undefined);
     return () => {
       live = false;
     };
-  }, [worksheetId, refreshKey, bump, loadMine, loadReports]);
+  }, [worksheetId, refreshKey, bump, loadMine]);
 
   const view = paperChecksView(mine, worksheetId, premium);
   const counts = view ? checksOnPaper(view.status, view.key) : null;
   const offer = view ? recheckOffered(view.status, view.key) : false;
   // The report button: once the policy is live (the client's switch) or the server already speaks it for this student.
   const reportOn = checksPolicyLive() || Boolean(view && view.status.policy);
+  // The student's reports are read ONLY when reporting is on: a dormant build (no cutoff) makes no new request at all.
+  useEffect(() => {
+    if (!reportOn) return undefined;
+    let live = true;
+    loadReports().then((r) => live && setReports(r.filter((x) => x.worksheetId === worksheetId)), () => undefined);
+    return () => {
+      live = false;
+    };
+  }, [reportOn, worksheetId, refreshKey, bump, loadReports]);
   if (!view && !reportOn && reports.length === 0) return null;
 
   const buy = async () => {
