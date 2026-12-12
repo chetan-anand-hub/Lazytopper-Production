@@ -5,6 +5,13 @@
  * page is marked (/LTWatermark /Stamped: drawn by scripts/lib/stampFreeWatermark.ts; /Native: drawn by WorksheetPrintDoc itself).
  * A new free PDF without it turns this red: run `pnpm exec tsx scripts/lib/stampFreeWatermark.ts <file>` or its generator.
  * Exemptions must be listed below WITH a reason and agreed by the owner; nothing is skipped silently.
+ *
+ * NEVER TEXT (coordinator follow-up, 12 Dec 2026): the free PDFs are indexed and copy-pasted, so the watermark must add NO extractable
+ * text. freePdfText.fingerprints.json records, per file, the sha256 of the text pdf.js extracts from it WITHOUT the watermark (the
+ * restamped files: their pre-watermark originals on base/approved-thru-437; the regenerated samples: their own text). The file's
+ * extracted text must still hash to it. A deliberate CONTENT change re-records it:
+ *   UPDATE_FREE_PDF_TEXT=1 pnpm exec vitest run src/lib/packs/freePdfWatermark.test.ts
+ * (only after checking the new text has no stray watermark letters).
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -18,6 +25,20 @@ import {
   stampPdfBytes,
 } from "../../../scripts/lib/stampFreeWatermark";
 import { createHash } from "node:crypto";
+
+const FINGERPRINTS = path.join(__dirname, "freePdfText.fingerprints.json");
+
+/** The text pdf.js extracts, every item joined with U+0001 and pages with "\n" (any extra item, even a lone letter, changes it). */
+async function extractText(bytes: Uint8Array): Promise<string> {
+  const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+  const doc = await pdfjs.getDocument({ data: new Uint8Array(bytes), disableFontFace: true, verbosity: 0 }).promise;
+  const pages: string[] = [];
+  for (let i = 1; i <= doc.numPages; i++) {
+    const content = await (await doc.getPage(i)).getTextContent();
+    pages.push(content.items.map((it) => ("str" in it ? it.str : "")).join("\u0001"));
+  }
+  return pages.join("\n");
+}
 
 const PUBLIC = path.resolve(__dirname, "../../../public");
 
@@ -59,6 +80,27 @@ describe("every public PDF carries the LazyTopper watermark", () => {
 });
 
 const sha256Hex = (b: Uint8Array): string => createHash("sha256").update(b).digest("hex");
+
+describe("the watermark adds no extractable text", () => {
+  it("every public PDF's text is exactly its pre-watermark text (fingerprint)", async () => {
+    const recorded = fs.existsSync(FINGERPRINTS) ? (JSON.parse(fs.readFileSync(FINGERPRINTS, "utf8")) as Record<string, string>) : {};
+    const actual: Record<string, string> = {};
+    for (const rel of files) actual[rel] = sha256Hex(new TextEncoder().encode(await extractText(fs.readFileSync(path.join(PUBLIC, rel)))));
+    if (process.env.UPDATE_FREE_PDF_TEXT === "1") {
+      fs.writeFileSync(FINGERPRINTS, `${JSON.stringify(actual, null, 1)}\n`);
+      return;
+    }
+    expect(Object.keys(recorded).sort()).toEqual(files);
+    const changed = files.filter((f) => recorded[f] !== actual[f]);
+    expect(changed, "extracted text changed (a text watermark, or content): see the comment at the top").toEqual([]);
+  }, 300000);
+
+  it("the shared stamp itself adds no text: a stamped page extracts exactly what it did before", async () => {
+    const src = await plainPdf(2);
+    expect(await extractText(await stampPdfBytes(src))).toBe(await extractText(src));
+    expect(await extractText(src)).toContain("Question 1");
+  });
+});
 
 async function plainPdf(pages: number): Promise<Uint8Array> {
   const doc = await PDFDocument.create({ updateMetadata: false });
