@@ -3955,18 +3955,18 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "MCQ",
       "difficulty": "Easy",
       "bloomSkill": "Applying",
-      "questionText": "A kayaker paddles 21 km downstream in 1 hour 30 minutes and 12 km upstream in 1 hour 30 minutes. The speed of the stream is",
+      "questionText": "A kayaker paddles 21 km downstream in 1 hour 30 minutes and 12 km upstream in 1 hour 30 minutes. Her speed in still water is",
       "options": [
-        "11 km/h",
-        "6 km/h",
         "3 km/h",
-        "4 km/h"
+        "6 km/h",
+        "11 km/h",
+        "14 km/h"
       ],
-      "answer": "3 km/h",
+      "answer": "11 km/h",
       "solutionSteps": [
-        "[1 mark] Downstream 14 km/h, upstream 8 km/h; stream = (14 − 8)/2 = 3 km/h. Correct option: (C)."
+        "[1 mark] Downstream 21/1.5 = 14 km/h, upstream 12/1.5 = 8 km/h; still-water speed = (14 + 8)/2 = 11 km/h. Correct option: (C)."
       ],
-      "finalAnswer": "(C) 3 km/h",
+      "finalAnswer": "(C) 11 km/h",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -4195,18 +4195,18 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "MCQ",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "A tour boat moves at 12 km/h in still water on a river flowing at 3 km/h and is hired for 8 hours. How far upstream can it go if it must be back at the start in that time?",
+      "questionText": "A tour boat moves at 12 km/h in still water on a river flowing at 3 km/h and is hired for 8 hours. If it goes only 30 km upstream and back, the longest halt it can make is",
       "options": [
-        "36 km",
-        "45 km",
-        "48 km",
-        "60 km"
+        "3 hours",
+        "2 hours 40 minutes",
+        "2 hours",
+        "5 hours 20 minutes"
       ],
-      "answer": "45 km",
+      "answer": "2 hours 40 minutes",
       "solutionSteps": [
-        "[1 mark] d/9 + d/15 = 8 ⇒ d(15 + 9)/135 = 8 ⇒ d = 8 × 135/24 = 45 km. Correct option: (B)."
+        "[1 mark] Sailing time = 30/9 + 30/15 = 10/3 + 2 = 16/3 hours = 5 hours 20 minutes, so the halt can be 8 h − 5 h 20 min = 2 hours 40 minutes. Correct option: (B)."
       ],
-      "finalAnswer": "(B) 45 km",
+      "finalAnswer": "(B) 2 hours 40 minutes",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -4315,18 +4315,18 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "MCQ",
       "difficulty": "Easy",
       "bloomSkill": "Applying",
-      "questionText": "A swimming pool is filled by its main inlet in 14 hours and by a booster inlet in 35 hours. With both working together, the time to fill it from empty is",
+      "questionText": "A swimming pool is filled by its main inlet in 14 hours and by a booster inlet in 35 hours. Both run for 6 hours, and then the booster is switched off. The empty pool is full after",
       "options": [
-        "24.5 hours",
         "10 hours",
-        "21 hours",
-        "12 hours"
+        "11 hours 36 minutes",
+        "20 hours",
+        "11 hours 6 minutes"
       ],
-      "answer": "10 hours",
+      "answer": "11 hours 36 minutes",
       "solutionSteps": [
-        "[1 mark] Together per hour: 1/14 + 1/35 = 1/10, so time = 10 hours. Correct option: (B)."
+        "[1 mark] In 6 hours both fill 6(1/14 + 1/35) = 3/5; the main inlet fills the other 2/5 in 2/5 × 14 = 5.6 hours; total 11.6 hours = 11 hours 36 minutes. Correct option: (B)."
       ],
-      "finalAnswer": "(B) 10 hours",
+      "finalAnswer": "(B) 11 hours 36 minutes",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -4555,18 +4555,18 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "MCQ",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "An old motor fills a society tank in 12 hours at ₹ 30 an hour; a new motor fills it in 8 hours at ₹ 48 an hour. If both run together to fill the empty tank, the running cost is",
+      "questionText": "An old motor fills a society tank in 12 hours at ₹ 30 an hour; a new motor fills it in 8 hours at ₹ 48 an hour. Running both together costs more than the old motor alone by",
       "options": [
-        "₹ 360",
-        "₹ 384",
-        "₹ 374.40",
-        "₹ 744"
+        "₹ 24",
+        "₹ 9.60",
+        "₹ 14.40",
+        "₹ 0"
       ],
-      "answer": "₹ 374.40",
+      "answer": "₹ 14.40",
       "solutionSteps": [
-        "[1 mark] Together time = 12 × 8/(12 + 8) = 4.8 hours; cost = 4.8 × (30 + 48) = ₹ 374.40. Correct option: (C)."
+        "[1 mark] Old alone: 12 × 30 = ₹ 360; together: 4.8 hours × 78 = ₹ 374.40; difference ₹ 14.40. Correct option: (C)."
       ],
-      "finalAnswer": "(C) ₹ 374.40",
+      "finalAnswer": "(C) ₹ 14.40",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -4675,18 +4675,18 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "MCQ",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "In a 5,000 m cycling time trial, rider P beats rider Q by 200 m or 40 seconds. The winner's time for the race is",
+      "questionText": "In a 5,000 m cycling time trial, rider P beats rider Q by 200 m or 40 seconds. Rider Q's time for the race is",
       "options": [
-        "960 seconds",
         "1,000 seconds",
-        "920 seconds",
-        "1,040 seconds"
+        "960 seconds",
+        "1,040 seconds",
+        "1,250 seconds"
       ],
-      "answer": "960 seconds",
+      "answer": "1,000 seconds",
       "solutionSteps": [
-        "[1 mark] The loser runs 200 m in 40 s, i.e. 5 m/s, so takes 5,000/5 = 1,000 s; the winner takes 1,000 − 40 = 960 s. Correct option: (A)."
+        "[1 mark] Q rides 200 m in 40 s, i.e. 5 m/s, so Q takes 5,000/5 = 1,000 s. Correct option: (A)."
       ],
-      "finalAnswer": "(A) 960 seconds",
+      "finalAnswer": "(A) 1,000 seconds",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -4915,18 +4915,18 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "MCQ",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "A racing cyclist rides 6/5 times as fast as a casual rider. In a 1,200 m race, how much start should the faster one give so that the race ends in a dead heat?",
+      "questionText": "A racing cyclist rides 6/5 times as fast as a casual rider. In a 1,200 m race the casual rider is given a 150 m start. The result is",
       "options": [
-        "240 m",
-        "200 m",
-        "100 m",
-        "220 m"
+        "the casual rider wins by 50 m",
+        "the racing cyclist wins by 50 m",
+        "a dead heat",
+        "the racing cyclist wins by 150 m"
       ],
-      "answer": "200 m",
+      "answer": "the racing cyclist wins by 50 m",
       "solutionSteps": [
-        "[1 mark] In the time the faster covers 1,200 m, the slower covers 1,200 × 5/6 = 1,000 m; start = 200 m. Correct option: (B)."
+        "[1 mark] While the racer rides 1,200 m the casual rider rides 1,000 m, reaching 150 + 1,000 = 1,150 m: the racer wins by 50 m. Correct option: (B)."
       ],
-      "finalAnswer": "(B) 200 m",
+      "finalAnswer": "(B) the racing cyclist wins by 50 m",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5035,18 +5035,18 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "MCQ",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "Two children run round a 300 m circular park track in opposite directions from the same point at 4 m/s and 2 m/s. They first meet again after",
+      "questionText": "Two children run round a 300 m circular park track in opposite directions from the same point at 4 m/s and 2 m/s. In the first 5 minutes, how many times do they meet (not counting the start)?",
       "options": [
-        "150 seconds",
-        "50 seconds",
-        "75 seconds",
-        "100 seconds"
+        "5",
+        "6",
+        "3",
+        "12"
       ],
-      "answer": "50 seconds",
+      "answer": "6",
       "solutionSteps": [
-        "[1 mark] Relative speed = 4 + 2 = 6 m/s; one lap of 300 m of gap is closed in 300/6 = 50 s. Correct option: (B)."
+        "[1 mark] Closing speed 4 + 2 = 6 m/s, so they meet every 300/6 = 50 s; in 300 s that is 300/50 = 6 meetings. Correct option: (B)."
       ],
-      "finalAnswer": "(B) 50 seconds",
+      "finalAnswer": "(B) 6",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5165,13 +5165,13 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Easy",
       "bloomSkill": "Applying",
-      "questionText": "During a regatta, a boat covers 26 km downstream in 2 hours and 16 km upstream in 2 hours. Find the speed of the boat in still water and the speed of the stream.",
-      "answer": "Boat 10.5 km/h, stream 2.5 km/h",
+      "questionText": "During a regatta, a boat covers 26 km downstream in 2 hours and 16 km upstream in 2 hours. How long will it take on a course of 52 km downstream followed by 24 km upstream?",
+      "answer": "7 hours",
       "solutionSteps": [
         "[1 mark] Downstream speed = 26/2 = 13 km/h; upstream speed = 16/2 = 8 km/h.",
-        "[1 mark] Boat = (13 + 8)/2 = 10.5 km/h; stream = (13 − 8)/2 = 2.5 km/h."
+        "[1 mark] Time = 52/13 + 24/8 = 4 + 3 = 7 hours."
       ],
-      "finalAnswer": "Boat 10.5 km/h, stream 2.5 km/h",
+      "finalAnswer": "7 hours",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5190,11 +5190,11 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Evaluating",
-      "questionText": "A ferry with still-water speed 18 km/h runs 40 km downstream to an island and back on a river flowing at 2 km/h. The operator has a 4 hours 30 minutes slot. Find the time needed for the round trip and say whether it fits.",
+      "questionText": "A ferry with still-water speed 18 km/h runs 40 km downstream to an island and back on a river flowing at 2 km/h. The operator has a 4 hours 45 minutes slot. Find the time needed for the round trip and say whether it fits.",
       "answer": "4 hours 30 minutes; it fits",
       "solutionSteps": [
         "[1 mark] Time = 40/20 + 40/16 = 2 + 2.5 = 4.5 hours, that is 4 hours 30 minutes.",
-        "[1 mark] 4.5 ≤ 4.5, so the trip fits in the time available."
+        "[1 mark] 4.5 ≤ 4.75, so the trip fits in the time available."
       ],
       "finalAnswer": "4 hours 30 minutes; it fits",
       "isCompetencyBased": true,
@@ -5265,13 +5265,13 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Evaluating",
-      "questionText": "A ration boat with still-water speed 10 km/h goes 24 km upstream to a camp and back on a river flowing at 2 km/h; it must be back before dark, within 5 hours. Find the time needed for the round trip and say whether it fits.",
-      "answer": "5 hours; it fits",
+      "questionText": "A ration boat with still-water speed 10 km/h goes 24 km upstream to a camp and back on a river flowing at 2 km/h. It must be back at its base before dark, at 6:30 p.m. Find the time needed for the round trip and the latest time it can leave the base.",
+      "answer": "5 hours; it must leave by 1:30 p.m.",
       "solutionSteps": [
-        "[1 mark] Time = 24/12 + 24/8 = 2 + 3 = 5 hours.",
-        "[1 mark] 5 ≤ 5, so the trip fits in the time available."
+        "[1 mark] Time = 24/8 + 24/12 = 3 + 2 = 5 hours.",
+        "[1 mark] Latest departure = 6:30 p.m. − 5 hours = 1:30 p.m."
       ],
-      "finalAnswer": "5 hours; it fits",
+      "finalAnswer": "5 hours; it must leave by 1:30 p.m.",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5390,13 +5390,13 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "A speedboat with still-water speed 25 km/h has fuel for 6 hours on a river flowing at 5 km/h. How far upstream can they go and still return to the start in time?",
-      "answer": "72 km",
+      "questionText": "A speedboat with still-water speed 25 km/h has fuel for 6 hours on a river flowing at 5 km/h. It must go 60 km upstream and come back. Is the fuel enough, and how much running time is to spare?",
+      "answer": "Yes; 1 hour to spare",
       "solutionSteps": [
-        "[1 mark] Upstream 20 km/h, downstream 30 km/h; d/20 + d/30 = 6.",
-        "[1 mark] d × 50/600 = 6 ⇒ d = 72 km."
+        "[1 mark] Upstream 20 km/h, downstream 30 km/h: time = 60/20 + 60/30 = 3 + 2 = 5 hours.",
+        "[1 mark] 5 < 6, so the fuel is enough, with 1 hour to spare."
       ],
-      "finalAnswer": "72 km",
+      "finalAnswer": "Yes; 1 hour to spare",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5415,13 +5415,13 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "A boy rows at 7 km/h in still water on a river flowing at 3 km/h and must be home in 7 hours. How far upstream can they go and still return to the start in time?",
-      "answer": "20 km",
+      "questionText": "A boy rows at 7 km/h in still water on a river flowing at 3 km/h. He wants to row 24 km upstream to a fair and come straight back. How long will it take, and can he be home within 7 hours?",
+      "answer": "8 hours 24 minutes; no",
       "solutionSteps": [
-        "[1 mark] Upstream 4 km/h, downstream 10 km/h; d/4 + d/10 = 7.",
-        "[1 mark] d × 14/40 = 7 ⇒ d = 20 km."
+        "[1 mark] Upstream 4 km/h, downstream 10 km/h: time = 24/4 + 24/10 = 6 + 2.4 = 8.4 hours, that is 8 hours 24 minutes.",
+        "[1 mark] 8 hours 24 minutes is more than 7 hours, so he cannot be home in time."
       ],
-      "finalAnswer": "20 km",
+      "finalAnswer": "8 hours 24 minutes; no",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5540,13 +5540,13 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Easy",
       "bloomSkill": "Applying",
-      "questionText": "A delivery boat moving at 16 km/h in still water takes three times as long against the current as with it on the same route. Find the speed of the stream.",
-      "answer": "8 km/h",
+      "questionText": "A delivery boat moving at 16 km/h in still water takes three times as long against the current as with it on the same route. The trip downstream takes 1 hour. How long is the route, and how long does the return take?",
+      "answer": "24 km; 3 hours",
       "solutionSteps": [
-        "[1 mark] Same distance, so (16 + s) = 3(16 − s).",
-        "[1 mark] 16 + s = 48 − 3s ⇒ 4s = 32 ⇒ s = 8 km/h."
+        "[1 mark] 16 + s = 3(16 − s) ⇒ 4s = 32 ⇒ s = 8 km/h, so downstream 24 km/h and upstream 8 km/h.",
+        "[1 mark] Route = 24 × 1 = 24 km; return = 24/8 = 3 hours."
       ],
-      "finalAnswer": "8 km/h",
+      "finalAnswer": "24 km; 3 hours",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5640,13 +5640,13 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Easy",
       "bloomSkill": "Evaluating",
-      "questionText": "A temple's tank fills from pipe P in 21 hours and from pipe Q in 28 hours; a festival starts in 12 hours. If both are opened together on the empty tank, will it be full in time?",
-      "answer": "12 hours; yes",
+      "questionText": "A temple's tank fills from pipe P in 21 hours and from pipe Q in 28 hours; a festival starts in 13 hours. If both are opened together on the empty tank, will it be full in time, and with how much time to spare?",
+      "answer": "12 hours; yes, with 1 hour to spare",
       "solutionSteps": [
         "[1 mark] Part filled per hour = 1/21 + 1/28 = 1/12, so the time is 12 hours.",
-        "[1 mark] 12 ≤ 12, so yes, it is full in time."
+        "[1 mark] 12 < 13, so yes, with 13 − 12 = 1 hour to spare."
       ],
-      "finalAnswer": "12 hours; yes",
+      "finalAnswer": "12 hours; yes, with 1 hour to spare",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5765,13 +5765,13 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Easy",
       "bloomSkill": "Applying",
-      "questionText": "A water tanker's tank fills in 3 hours, but a faulty valve stretches this to 4 hours. How long would the leak alone take to empty the full tank?",
-      "answer": "12 hours",
+      "questionText": "A water tanker's tank fills in 3 hours, but a faulty valve stretches this to 4 hours. The tank is filled and the pump switched off. How long does the leak take to half-empty the full tank?",
+      "answer": "6 hours",
       "solutionSteps": [
-        "[1 mark] Leak empties per hour: 1/3 − 1/4 = 1/12.",
-        "[1 mark] So the leak alone empties it in 12 hours."
+        "[1 mark] The leak alone empties 1/3 − 1/4 = 1/12 of the tank an hour, so a full tank in 12 hours.",
+        "[1 mark] Half the tank takes 12/2 = 6 hours."
       ],
-      "finalAnswer": "12 hours",
+      "finalAnswer": "6 hours",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5790,13 +5790,13 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Easy",
       "bloomSkill": "Applying",
-      "questionText": "An aquarium is filled in 20 minutes; with its filter's drain left open it takes 25 minutes. How long would the leak alone take to empty the full tank?",
-      "answer": "100 minutes",
+      "questionText": "An aquarium is filled in 20 minutes; with its filter's drain left open it takes 25 minutes. The drain lets out 2 litres a minute. Find the capacity of the aquarium.",
+      "answer": "200 litres",
       "solutionSteps": [
-        "[1 mark] Leak empties per minute: 1/20 − 1/25 = 1/100.",
-        "[1 mark] So the leak alone empties it in 100 minutes."
+        "[1 mark] The drain alone empties 1/20 − 1/25 = 1/100 of the aquarium a minute, so a full aquarium in 100 minutes.",
+        "[1 mark] Capacity = 2 × 100 = 200 litres."
       ],
-      "finalAnswer": "100 minutes",
+      "finalAnswer": "200 litres",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5915,13 +5915,13 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "A hostel tank fills in 8 hours; with a 5 litres a minute outflow to the kitchen, it fills in 10 hours. Find the capacity of the tank.",
-      "answer": "12,000 litres",
+      "questionText": "A hostel tank fills in 8 hours; with a 5 litres a minute outflow to the kitchen, it fills in 10 hours. How many litres a minute does the filling pump deliver?",
+      "answer": "25 litres a minute",
       "solutionSteps": [
-        "[1 mark] Let the capacity be C litres. Per hour: C/8 − 300 = C/10.",
-        "[1 mark] C(1/8 − 1/10) = 300 ⇒ C × 1/40 = 300 ⇒ C = 12,000 litres."
+        "[1 mark] Capacity C: C/8 − 300 = C/10 per hour ⇒ C/40 = 300 ⇒ C = 12,000 litres.",
+        "[1 mark] The pump delivers 12,000 litres in 8 hours = 480 minutes: 25 litres a minute."
       ],
-      "finalAnswer": "12,000 litres",
+      "finalAnswer": "25 litres a minute",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5991,12 +5991,12 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "difficulty": "Easy",
       "bloomSkill": "Evaluating",
       "questionText": "An electric motor fills a tank in 6 hours at ₹ 55 an hour; a diesel motor fills it in 4 hours at ₹ 85 an hour. Which is cheaper for one fill, and by how much?",
-      "answer": "the first pump, by ₹ 10",
+      "answer": "the electric motor, by ₹ 10",
       "solutionSteps": [
-        "[1 mark] First pump: 6 × 55 = ₹ 330; second pump: 4 × 85 = ₹ 340.",
-        "[1 mark] The first is cheaper by ₹ 10."
+        "[1 mark] Electric motor: 6 × 55 = ₹ 330; diesel motor: 4 × 85 = ₹ 340.",
+        "[1 mark] The electric motor is cheaper by ₹ 10."
       ],
-      "finalAnswer": "the first pump, by ₹ 10",
+      "finalAnswer": "the electric motor, by ₹ 10",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6015,13 +6015,13 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Easy",
       "bloomSkill": "Evaluating",
-      "questionText": "A hand-operated pump fills a tank in 9 hours (labour ₹ 36 an hour); a motor pump fills it in 6 hours at ₹ 50 an hour. Which is cheaper for one fill, and by how much?",
-      "answer": "the second pump, by ₹ 24",
+      "questionText": "A hand-operated pump fills a tank in 9 hours (labour ₹ 36 an hour); a motor pump fills it in 6 hours at ₹ 50 an hour. The tank is filled twice a week. How much does using the cheaper pump save in 10 weeks?",
+      "answer": "₹ 480 (with the motor pump)",
       "solutionSteps": [
-        "[1 mark] First pump: 9 × 36 = ₹ 324; second pump: 6 × 50 = ₹ 300.",
-        "[1 mark] The second is cheaper by ₹ 24."
+        "[1 mark] One fill: hand pump 9 × 36 = ₹ 324, motor pump 6 × 50 = ₹ 300; the motor pump saves ₹ 24 a fill.",
+        "[1 mark] 10 weeks = 20 fills, so the saving is 20 × 24 = ₹ 480."
       ],
-      "finalAnswer": "the second pump, by ₹ 24",
+      "finalAnswer": "₹ 480 (with the motor pump)",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6066,12 +6066,12 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "difficulty": "Medium",
       "bloomSkill": "Applying",
       "questionText": "In a 300 m race, Neel beats Om by 18 m or 3 seconds. Find the time each of them takes to finish the race.",
-      "answer": "Winner 47 seconds, loser 50 seconds",
+      "answer": "Neel 47 seconds, Om 50 seconds",
       "solutionSteps": [
         "[1 mark] Loser's speed = 18/3 = 6 m/s, so the loser's time = 300/6 = 50 s.",
         "[1 mark] The winner finishes 3 s earlier: 50 − 3 = 47 s."
       ],
-      "finalAnswer": "Winner 47 seconds, loser 50 seconds",
+      "finalAnswer": "Neel 47 seconds, Om 50 seconds",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6140,13 +6140,13 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "In a 1,200 m inter-house race, the Blue House runner beats the Green House runner by 50 m or 10 seconds. Find the time each of them takes to finish the race.",
-      "answer": "Winner 230 seconds, loser 240 seconds",
+      "questionText": "In a 1,200 m inter-house race, the Blue House runner beats the Green House runner by 50 m or 10 seconds. In a second race over 1,200 m, the Green House runner starts 30 m ahead. Who wins, and by how many seconds?",
+      "answer": "The Blue House runner, by 4 seconds",
       "solutionSteps": [
-        "[1 mark] Loser's speed = 50/10 = 5 m/s, so the loser's time = 1,200/5 = 240 s.",
-        "[1 mark] The winner finishes 10 s earlier: 240 − 10 = 230 s."
+        "[1 mark] Green's speed = 50/10 = 5 m/s, so Green takes 1,200/5 = 240 s and Blue 230 s for 1,200 m.",
+        "[1 mark] With the start Green runs 1,170 m in 234 s, so the Blue House runner still wins by 234 − 230 = 4 s."
       ],
-      "finalAnswer": "Winner 230 seconds, loser 240 seconds",
+      "finalAnswer": "The Blue House runner, by 4 seconds",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6165,13 +6165,13 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "In a 250 m skating race, Ali beats Ben by 10 m or 4 seconds. Find the time each of them takes to finish the race.",
-      "answer": "Winner 96 seconds, loser 100 seconds",
+      "questionText": "In a 250 m skating race, Ali beats Ben by 10 m or 4 seconds. In the next race over 250 m, Ali gives Ben a 10 m start. Who wins?",
+      "answer": "Neither: it is a dead heat (both take 96 seconds)",
       "solutionSteps": [
-        "[1 mark] Loser's speed = 10/4 = 2.5 m/s, so the loser's time = 250/2.5 = 100 s.",
-        "[1 mark] The winner finishes 4 s earlier: 100 − 4 = 96 s."
+        "[1 mark] Ben's speed = 10/4 = 2.5 m/s, so Ben takes 250/2.5 = 100 s and Ali 100 − 4 = 96 s for 250 m.",
+        "[1 mark] With the start Ben skates 240 m in 240/2.5 = 96 s, the same as Ali: a dead heat."
       ],
-      "finalAnswer": "Winner 96 seconds, loser 100 seconds",
+      "finalAnswer": "Neither: it is a dead heat (both take 96 seconds)",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6290,13 +6290,13 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "Over 200 m, a swimmer takes 25 seconds and her friend 32 seconds, each at a steady speed. How much start should the faster give the slower over 200 m for a dead heat?",
-      "answer": "43.75 m",
+      "questionText": "Over 200 m, a swimmer takes 25 seconds and her friend 32 seconds, each at a steady speed. In a 200 m race the friend is given a 35 m start. Who wins, and by how much time?",
+      "answer": "The swimmer, by 1.4 seconds",
       "solutionSteps": [
-        "[1 mark] In 25 s the slower covers 200 × 25/32 = 156.25 m.",
-        "[1 mark] Start = 200 − 156.25 = 43.75 m."
+        "[1 mark] The friend's speed = 200/32 = 6.25 m/s, so she swims 165 m in 165/6.25 = 26.4 s.",
+        "[1 mark] The swimmer takes 25 s, so she wins by 1.4 s."
       ],
-      "finalAnswer": "43.75 m",
+      "finalAnswer": "The swimmer, by 1.4 seconds",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6390,13 +6390,13 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "In a 200 m race, P can give Q 16 m and R 30 m start. In a 460 m race, how much start can the second runner give the third?",
-      "answer": "35 m",
+      "questionText": "In a 200 m race, P can give Q 16 m and R 30 m start. In a 460 m race, how much start can P give R?",
+      "answer": "69 m",
       "solutionSteps": [
-        "[1 mark] While the second runs 184 m, the third runs 170 m.",
-        "[1 mark] In a 460 m race the third covers 460 × 170/184 = 425 m, so the start is 35 m."
+        "[1 mark] While P runs 200 m, R runs 170 m.",
+        "[1 mark] In a 460 m race R covers 460 × 170/200 = 391 m while P finishes, so P can give R 69 m."
       ],
-      "finalAnswer": "35 m",
+      "finalAnswer": "69 m",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6515,13 +6515,13 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "In a 200-point table-tennis practice game, a coach can give a senior 40 points and the senior can give a junior 30 points. How many points can the first give the third in a game of 200?",
-      "answer": "64 points",
+      "questionText": "In a 200-point table-tennis practice game, a coach can give a senior 40 points and the senior can give a junior 30 points. How many points can the coach give the junior in a game of 100 points?",
+      "answer": "32 points",
       "solutionSteps": [
-        "[1 mark] When the second scores 200, the third scores 170; when the second scores 160, the third scores 170 × 160/200 = 136.",
-        "[1 mark] So the first can give the third 200 − 136 = 64 points."
+        "[1 mark] When the senior scores 200 the junior scores 170, so when the senior scores 160 the junior scores 136: 136 for the coach's 200.",
+        "[1 mark] For the coach's 100 the junior scores 68, so the coach can give 100 − 68 = 32 points."
       ],
-      "finalAnswer": "64 points",
+      "finalAnswer": "32 points",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6540,13 +6540,13 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "In a 150-point darts game, X can give Y 30 points and Y can give Z 20 points. How many points can the first give the third in a game of 150?",
-      "answer": "46 points",
+      "questionText": "In a 150-point darts game, X can give Y 30 points and Y can give Z 20 points. How many points can X give Z in a game of 300 points?",
+      "answer": "92 points",
       "solutionSteps": [
-        "[1 mark] When the second scores 150, the third scores 130; when the second scores 120, the third scores 130 × 120/150 = 104.",
-        "[1 mark] So the first can give the third 150 − 104 = 46 points."
+        "[1 mark] When Y scores 150, Z scores 130; when Y scores 120, Z scores 130 × 120/150 = 104. So Z scores 104 for X's 150.",
+        "[1 mark] For X's 300, Z scores 208, so X can give Z 300 − 208 = 92 points."
       ],
-      "finalAnswer": "46 points",
+      "finalAnswer": "92 points",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6665,13 +6665,13 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "Two horses on a 600 m practice track take 72 seconds and 120 seconds per lap, starting together from the post in the same direction. (i) After how long are they together at the starting point again? (ii) After how long does the faster first overtake the slower?",
-      "answer": "(i) 360 seconds (ii) 180 seconds",
+      "questionText": "Two horses on a 600 m practice track take 72 seconds and 120 seconds per lap, starting together from the post in the same direction. (i) Find their speeds. (ii) How many laps has the faster horse run when it first overtakes the slower?",
+      "answer": "(i) 25/3 m/s and 5 m/s (ii) 2.5 laps",
       "solutionSteps": [
-        "[1 mark] (i) They are at the start together after lcm(72, 120) = 360 s.",
-        "[1 mark] (ii) Speeds 25/3 and 5 m/s; the faster gains one lap of 600 m in 600/(25/3 − 5) = 180 s."
+        "[1 mark] (i) 600/72 = 25/3 m/s and 600/120 = 5 m/s.",
+        "[1 mark] (ii) It gains 600 m in 600/(25/3 − 5) = 180 s, by which time it has run 180/72 = 2.5 laps."
       ],
-      "finalAnswer": "(i) 360 seconds (ii) 180 seconds",
+      "finalAnswer": "(i) 25/3 m/s and 5 m/s (ii) 2.5 laps",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6765,13 +6765,13 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "A small launch at 12 km/h in still water makes a return trip on a river flowing at 6 km/h. Find the average speed for the whole trip and compare it with the still-water speed.",
-      "answer": "9 km/h, less than 12 km/h",
+      "questionText": "A small launch at 12 km/h in still water goes 27 km upstream to a jetty and back on a river flowing at 6 km/h. Find the time taken and the average speed for the trip.",
+      "answer": "6 hours; 9 km/h",
       "solutionSteps": [
-        "[1 mark] For equal distances, average speed = 2uv/(u + v) with u = 6, v = 18: 2 × 6 × 18/24 = 9 km/h.",
-        "[1 mark] 9 < 12: the time lost upstream is more than the time saved downstream."
+        "[1 mark] Upstream 6 km/h, downstream 18 km/h: 27/6 + 27/18 = 4.5 + 1.5 = 6 hours.",
+        "[1 mark] Average speed = 54/6 = 9 km/h, less than the still-water speed of 12 km/h."
       ],
-      "finalAnswer": "9 km/h, less than 12 km/h",
+      "finalAnswer": "6 hours; 9 km/h",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6918,14 +6918,14 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "Short",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "A tour boat covers 36 km downstream and 24 km upstream in 4 hours, and 54 km downstream and 12 km upstream in 4 hours. Find the speed of the boat in still water and the speed of the stream.",
-      "answer": "Boat 15 km/h, stream 3 km/h",
+      "questionText": "A tour boat covers 36 km downstream and 24 km upstream in 4 hours, and 54 km downstream and 12 km upstream in 4 hours. How long will it take to go 45 km upstream to a fort and come back?",
+      "answer": "6 hours 15 minutes",
       "solutionSteps": [
-        "[1 mark] Let downstream and upstream speeds be d and u: 36/d + 24/u = 4 and 54/d + 12/u = 4.",
+        "[1 mark] With downstream and upstream speeds d and u: 36/d + 24/u = 4 and 54/d + 12/u = 4.",
         "[1 mark] Solving for 1/d and 1/u: 1/d = 1/18, 1/u = 1/12, so d = 18 km/h and u = 12 km/h.",
-        "[1 mark] Boat = (18 + 12)/2 = 15 km/h; stream = (18 − 12)/2 = 3 km/h."
+        "[1 mark] Time = 45/12 + 45/18 = 3.75 + 2.5 = 6.25 hours, that is 6 hours 15 minutes."
       ],
-      "finalAnswer": "Boat 15 km/h, stream 3 km/h",
+      "finalAnswer": "6 hours 15 minutes",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6942,7 +6942,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "section": "C",
       "marks": 3,
       "format": "Short",
-      "difficulty": "Hard",
+      "difficulty": "Medium",
       "bloomSkill": "Analysing",
       "questionText": "A doctor rows 24 km upstream to a village clinic, spends 1 hour there and rows back, all in 6 hours. The river flows at 2 km/h. Find the speed of the boat in still water.",
       "answer": "10 km/h",
@@ -6968,7 +6968,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "section": "C",
       "marks": 3,
       "format": "Short",
-      "difficulty": "Hard",
+      "difficulty": "Medium",
       "bloomSkill": "Analysing",
       "questionText": "A postman's boat goes 36 km downstream, waits 1 hour, and returns, taking 10 hours in all, on a river flowing at 3 km/h. Find the speed of the boat in still water.",
       "answer": "9 km/h",
@@ -6994,7 +6994,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "section": "C",
       "marks": 3,
       "format": "Short",
-      "difficulty": "Hard",
+      "difficulty": "Medium",
       "bloomSkill": "Analysing",
       "questionText": "A relief boat goes 48 km downstream, halts 2 hours to unload, and comes back, taking 11 hours in all, on a river flowing at 4 km/h. Find the speed of the boat in still water.",
       "answer": "12 km/h",
@@ -7020,7 +7020,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "section": "C",
       "marks": 3,
       "format": "Short",
-      "difficulty": "Hard",
+      "difficulty": "Medium",
       "bloomSkill": "Analysing",
       "questionText": "A boy rows 12 km upstream to a fair, stays 30 minutes, and rows back, taking 5 hours 30 minutes in all; the stream flows at 1 km/h. Find the speed of the boat in still water.",
       "answer": "5 km/h",
@@ -7230,14 +7230,14 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "Short",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "An irrigation tank has inlets filling it in 5 hours and 20 hours and an outlet to the fields that empties it in 10 hours; all three open together. (i) Will the tank ever fill? (ii) If so, how long does it take? (iii) How long would it take if the outlet were closed?",
-      "answer": "(i) Yes (ii) 6 hours 40 minutes (iii) 4 hours",
+      "questionText": "An irrigation tank has inlets filling it in 5 hours and 20 hours and an outlet to the fields that empties it in 10 hours. The inlets are opened on the empty tank, and the outlet is opened 2 hours later. (i) What part of the tank is full when the outlet opens? (ii) How long does the tank take to fill in all? (iii) How much longer is this than with the outlet kept shut?",
+      "answer": "(i) 1/2 (ii) 5 hours 20 minutes (iii) 1 hour 20 minutes longer",
       "solutionSteps": [
-        "[1 mark] (i) Net part filled per hour = 1/5 + 1/20 − 1/10 = 3/20 > 0, so yes.",
-        "[1 mark] (ii) Time = 1 ÷ 3/20 = 20/3 hours, that is 6 hours 40 minutes.",
-        "[1 mark] (iii) Without the outlet: 1/5 + 1/20 = 1/4, so 4 hours."
+        "[1 mark] (i) 2(1/5 + 1/20) = 2 × 1/4 = 1/2 of the tank.",
+        "[1 mark] (ii) Then the net rate is 1/4 − 1/10 = 3/20, so the other half takes (1/2) ÷ (3/20) = 10/3 hours = 3 hours 20 minutes: 5 hours 20 minutes in all.",
+        "[1 mark] (iii) With the outlet shut, 1/4 per hour gives 4 hours, so it takes 1 hour 20 minutes longer."
       ],
-      "finalAnswer": "(i) Yes (ii) 6 hours 40 minutes (iii) 4 hours",
+      "finalAnswer": "(i) 1/2 (ii) 5 hours 20 minutes (iii) 1 hour 20 minutes longer",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -7438,14 +7438,14 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "Short",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "In a 1,200 m race for veterans, Hari finishes in 200 seconds, beats Isaac by 400 m, and Isaac beats Jatin by 300 m. Find the speeds of all three and the time the third takes.",
-      "answer": "6, 4, 3 m/s; third takes 400 seconds",
+      "questionText": "In a 1,200 m race for veterans, Hari finishes in 200 seconds, beats Isaac by 400 m, and Isaac beats Jatin by 300 m. (i) What start should Hari give Jatin over 1,200 m for a dead heat? (ii) By how many seconds does Isaac beat Jatin?",
+      "answer": "(i) 600 m (ii) 100 seconds",
       "solutionSteps": [
-        "[1 mark] First: 1,200/200 = 6 m/s. In 200 s the second covers 800 m: 4 m/s.",
-        "[1 mark] While the second runs 1,200 m the third runs 900 m, so the third's speed = 4 × 900 ÷ 1,200 = 3 m/s.",
-        "[1 mark] Third's time = 1,200/3 = 400 s."
+        "[1 mark] Hari: 1,200/200 = 6 m/s; Isaac: 800 m in 200 s = 4 m/s; Jatin runs 900 m while Isaac runs 1,200 m, so 3 m/s.",
+        "[1 mark] (i) In Hari's 200 s Jatin runs 600 m, so the start is 1,200 − 600 = 600 m.",
+        "[1 mark] (ii) Isaac takes 300 s and Jatin 400 s: Isaac wins by 100 s."
       ],
-      "finalAnswer": "6, 4, 3 m/s; third takes 400 seconds",
+      "finalAnswer": "(i) 600 m (ii) 100 seconds",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -7542,14 +7542,14 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "Short",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "A cyclist rides 6/5 times as fast as her friend, gives her a 20 m start and wins by 10 m. How long is the race?",
-      "answer": "180 m",
+      "questionText": "A cyclist rides 6/5 times as fast as her friend, gives her a 20 m start and wins by 10 m. How long is the race, and what start should she give over the same distance for a dead heat?",
+      "answer": "180 m; a 30 m start",
       "solutionSteps": [
-        "[1 mark] In the time the faster runs L m, the slower runs 5L/6 m.",
-        "[1 mark] The slower covers L − 20 − 10 m in that time (it is 10 m short when the faster finishes).",
-        "[1 mark] 5L/6 = L − 30 ⇒ L/6 = 30 ⇒ L = 180 m."
+        "[1 mark] In the time she rides L m, her friend rides 5L/6 m, which is L − 20 − 10 m.",
+        "[1 mark] 5L/6 = L − 30 ⇒ L/6 = 30 ⇒ L = 180 m.",
+        "[1 mark] For a dead heat the start must be 180 − 5 × 180/6 = 180 − 150 = 30 m."
       ],
-      "finalAnswer": "180 m",
+      "finalAnswer": "180 m; a 30 m start",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -7568,7 +7568,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "Short",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "Two friends walk round a 600 m lake path from the same point in opposite directions at 5 m/s and 3 m/s. (i) After how long do they first meet? (ii) How many times do they meet before they are together again at the starting point? (iii) When does that happen?",
+      "questionText": "Two friends walk round a 600 m lake path from the same point in opposite directions at 5 m/s and 3 m/s. (i) After how long do they first meet? (ii) How many times do they meet (not counting the meeting at the start) before they are together again at the starting point? (iii) When does that happen?",
       "answer": "(i) 75 seconds (ii) 7 times (iii) after 600 seconds",
       "solutionSteps": [
         "[1 mark] (i) Closing speed 5 + 3 = 8 m/s; they meet every 600/8 = 75 s.",
@@ -7594,7 +7594,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "Short",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "Two cyclists ride round a 900 m park loop in opposite directions from the gate at 6 m/s and 4 m/s. (i) After how long do they first meet? (ii) How many times do they meet before they are together again at the starting point? (iii) When does that happen?",
+      "questionText": "Two cyclists ride round a 900 m park loop in opposite directions from the gate at 6 m/s and 4 m/s. (i) After how long do they first meet? (ii) How many times do they meet (not counting the meeting at the start) before they are together again at the starting point? (iii) When does that happen?",
       "answer": "(i) 90 seconds (ii) 4 times (iii) after 450 seconds",
       "solutionSteps": [
         "[1 mark] (i) Closing speed 6 + 4 = 10 m/s; they meet every 900/10 = 90 s.",
@@ -7620,7 +7620,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "Short",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "Two children run round a 480 m school track in opposite directions from the start at 4 m/s and 2 m/s. (i) After how long do they first meet? (ii) How many times do they meet before they are together again at the starting point? (iii) When does that happen?",
+      "questionText": "Two children run round a 480 m school track in opposite directions from the start at 4 m/s and 2 m/s. (i) After how long do they first meet? (ii) How many times do they meet (not counting the meeting at the start) before they are together again at the starting point? (iii) When does that happen?",
       "answer": "(i) 80 seconds (ii) 2 times (iii) after 240 seconds",
       "solutionSteps": [
         "[1 mark] (i) Closing speed 4 + 2 = 6 m/s; they meet every 480/6 = 80 s.",
@@ -7646,7 +7646,7 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "Short",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "A motorbike and a bicycle go round a 1,000 m test track in opposite directions from the pit at 20 m/s and 5 m/s. (i) After how long do they first meet? (ii) How many times do they meet before they are together again at the starting point? (iii) When does that happen?",
+      "questionText": "A motorbike and a bicycle go round a 1,000 m test track in opposite directions from the pit at 20 m/s and 5 m/s. (i) After how long do they first meet? (ii) How many times do they meet (not counting the meeting at the start) before they are together again at the starting point? (iii) When does that happen?",
       "answer": "(i) 40 seconds (ii) 4 times (iii) after 200 seconds",
       "solutionSteps": [
         "[1 mark] (i) Closing speed 20 + 5 = 25 m/s; they meet every 1,000/25 = 40 s.",
@@ -7750,14 +7750,14 @@ export const C12A_NUMERICAL_PROBLEMS_AUTHORED: C12AAuthoredRow[] = [
       "format": "Short",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "Two rowers start towards each other from points 30 km apart, the first from the upstream point, on a stream flowing at 1 km/h. They row at 9 km/h and 6 km/h in still water. When and where do they meet?",
-      "answer": "After 2 hours, 20 km from the upstream start",
+      "questionText": "Two rowers start towards each other from points 30 km apart, the first from the upstream point, on a stream flowing at 1 km/h. They row at 9 km/h and 6 km/h in still water. After they meet, the first rower carries on to the downstream point. When does he get there?",
+      "answer": "3 hours after the start (they meet after 2 hours, 20 km from his start)",
       "solutionSteps": [
-        "[1 mark] Downstream speed of the first = 9 + 1 = 10; upstream speed of the second = 6 − 1 = 5 km/h.",
-        "[1 mark] Closing speed = 10 + 5 = 15 km/h (the stream cancels), so time = 30/15 = 2 hours.",
-        "[1 mark] The first covers 10 × 2 = 20 km, so they meet 20 km from the upstream start."
+        "[1 mark] Closing speed = (9 + 1) + (6 − 1) = 15 km/h, so they meet after 30/15 = 2 hours.",
+        "[1 mark] The first rower has covered 10 × 2 = 20 km; 10 km remain.",
+        "[1 mark] At 10 km/h that takes 1 hour, so he arrives 3 hours after the start."
       ],
-      "finalAnswer": "After 2 hours, 20 km from the upstream start",
+      "finalAnswer": "3 hours after the start (they meet after 2 hours, 20 km from his start)",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",

@@ -3200,18 +3200,18 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "MCQ",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "A cheese is set to age for 75 hours, starting at 2:00 p.m. It is ready at",
+      "questionText": "A cheese must age for 75 hours and has to be ready at 5:00 p.m. on the day of a fair. At what time must the ageing start?",
       "options": [
-        "5:00 p.m.",
-        "5:00 a.m.",
-        "6:00 p.m.",
-        "4:00 p.m."
+        "2:00 p.m.",
+        "2:00 a.m.",
+        "8:00 p.m.",
+        "11:00 a.m."
       ],
-      "answer": "5:00 p.m.",
+      "answer": "2:00 p.m.",
       "solutionSteps": [
-        "[1 mark] 75 ≡ 3 (mod 24); 2:00 p.m. + 3 hours gives 5:00 p.m. Correct option: (A)."
+        "[1 mark] 75 ≡ 3 (mod 24), so start 3 hours before 5:00 p.m. (on an earlier day): 2:00 p.m. Correct option: (A)."
       ],
-      "finalAnswer": "(A) 5:00 p.m.",
+      "finalAnswer": "(A) 2:00 p.m.",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -3620,18 +3620,18 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "MCQ",
       "difficulty": "Easy",
       "bloomSkill": "Applying",
-      "questionText": "A store packs 1,250 bottles into crates of 24, filling each completely. The number of bottles left over is",
+      "questionText": "A store packs 1,250 bottles into crates of 24 and ships only full crates. To ship every bottle, it orders the fewest extra bottles needed to fill the last crate. How many bottles does it order?",
       "options": [
-        "3",
         "2",
         "22",
-        "52"
+        "24",
+        "20"
       ],
-      "answer": "2",
+      "answer": "22",
       "solutionSteps": [
-        "[1 mark] 1,250 = 24 × 52 + 2, so 1,250 ≡ 2 (mod 24). Correct option: (B)."
+        "[1 mark] 1,250 = 24 × 52 + 2, so 1,250 ≡ 2 (mod 24): 2 bottles are in a 53rd crate, which needs 24 − 2 = 22 more. Correct option: (B)."
       ],
-      "finalAnswer": "(B) 2",
+      "finalAnswer": "(B) 22",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -3710,18 +3710,18 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "MCQ",
       "difficulty": "Easy",
       "bloomSkill": "Applying",
-      "questionText": "A store packs 5,003 cans into cartons of 48, filling each completely. The number of cans left over is",
+      "questionText": "A store has 5,003 cans to pack in cartons of 48 and ships only full cartons. It can either sell the leftover cans loose or buy cans to fill one more carton. Which choice moves fewer cans?",
       "options": [
-        "12",
-        "11",
-        "37",
-        "104"
+        "buying 37 cans",
+        "selling 11 cans loose",
+        "selling 37 cans loose",
+        "buying 11 cans"
       ],
-      "answer": "11",
+      "answer": "selling 11 cans loose",
       "solutionSteps": [
-        "[1 mark] 5,003 = 48 × 104 + 11, so 5,003 ≡ 11 (mod 48). Correct option: (B)."
+        "[1 mark] 5,003 = 48 × 104 + 11, so 11 cans are left over; filling another carton would need 48 − 11 = 37 cans, so selling the 11 loose moves fewer. Correct option: (B)."
       ],
-      "finalAnswer": "(B) 11",
+      "finalAnswer": "(B) selling 11 cans loose",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -3830,18 +3830,18 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "MCQ",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "Mangoes leave 5 over when packed 8 to a bag and 1 over when packed 3 to a bag. There are between 30 and 60 mangoes. The number is",
+      "questionText": "Mangoes leave 5 over when packed 8 to a bag and 1 over when packed 3 to a bag; there are between 30 and 60 of them. The least number of mangoes the seller must add so that they fill bags of 8 exactly is",
       "options": [
-        "36",
-        "37",
-        "39",
-        "42"
+        "5",
+        "3",
+        "1",
+        "7"
       ],
-      "answer": "37",
+      "answer": "3",
       "solutionSteps": [
-        "[1 mark] x ≡ 5 (mod 8) and x ≡ 1 (mod 3); in the range only 37 fits (37 = 8 × 4 + 5 = 3 × 12 + 1). Correct option: (B)."
+        "[1 mark] x ≡ 5 (mod 8) and x ≡ 1 (mod 3) with 30 < x < 60 gives x = 37; 37 + 3 = 40 = 8 × 5, so 3 must be added. Correct option: (B)."
       ],
-      "finalAnswer": "(B) 37",
+      "finalAnswer": "(B) 3",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -3980,18 +3980,18 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "MCQ",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "An EAN-13 barcode on a tin of tea has first twelve digits 890314159268. The check digit c makes (sum of digits in odd places) + 3 × (sum of digits in even places) + c ≡ 0 (mod 10). The check digit is",
+      "questionText": "In an EAN-13 barcode, (sum of digits in odd places) + 3 × (sum of digits in even places) + check digit ≡ 0 (mod 10). A scanner reads 8903141592682 on a tin of tea. Then",
       "options": [
-        "8",
-        "5",
-        "7",
-        "2"
+        "the check digit should be 8",
+        "the check digit should be 0",
+        "the code is invalid, since 8 + 9 + 0 + … is odd",
+        "the code is valid"
       ],
-      "answer": "2",
+      "answer": "the code is valid",
       "solutionSteps": [
-        "[1 mark] Weighted sum = 118 ≡ 8 (mod 10), so c ≡ −8 ≡ 2 (mod 10). Correct option: (D)."
+        "[1 mark] The first twelve digits give 118; 118 + 2 = 120 ≡ 0 (mod 10), so the code is valid. Correct option: (D)."
       ],
-      "finalAnswer": "(D) 2",
+      "finalAnswer": "(D) the code is valid",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -4430,18 +4430,18 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "MCQ",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "10 January 2028 is a Monday. A shop that opened that day celebrates its first anniversary on 10 January 2029, which is a",
+      "questionText": "10 January 2028 is a Monday. A shop that opened that day wants to hold an anniversary sale on a 10 January that is also a Monday. The first such year after 2028 is",
       "options": [
-        "Wednesday",
-        "Tuesday",
-        "Thursday",
-        "Friday"
+        "2033",
+        "2034",
+        "2035",
+        "2029"
       ],
-      "answer": "Wednesday",
+      "answer": "2033",
       "solutionSteps": [
-        "[1 mark] The year in between has 366 days and 366 ≡ 2 (mod 7), so 2 days after Monday: Wednesday. Correct option: (A)."
+        "[1 mark] Across 29 February 2028 the day moves on 2: 2029 Wed; then 1 a year: 2030 Thu, 2031 Fri, 2032 Sat; across 29 February 2032 it moves 2 again: 2033 Mon. Correct option: (A)."
       ],
-      "finalAnswer": "(A) Wednesday",
+      "finalAnswer": "(A) 2033",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -4550,18 +4550,18 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "MCQ",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "A Caesar cipher moves every letter 9 places forward in the alphabet, counting modulo 26 (after Z comes A again). The word ZOOM is sent as",
+      "questionText": "A Caesar cipher moves every letter 9 places forward in the alphabet, counting modulo 26 (after Z comes A again). A received word is IXXV. The word that was sent is",
       "options": [
-        "JYYW",
-        "IXXV",
-        "HWWU",
-        "QFFD"
+        "RGGE",
+        "ZOOM",
+        "APPN",
+        "YNNU"
       ],
-      "answer": "IXXV",
+      "answer": "ZOOM",
       "solutionSteps": [
-        "[1 mark] Each letter moves 9 places, wrapping past Z: ZOOM → IXXV. Correct option: (B)."
+        "[1 mark] Decoding moves each letter 9 places back (equivalently 17 forward, since −9 ≡ 17 mod 26): IXXV → ZOOM. Correct option: (B)."
       ],
-      "finalAnswer": "(B) IXXV",
+      "finalAnswer": "(B) ZOOM",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -4770,13 +4770,13 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "A cycle rally plans its next edition 333 days after this year's rally, held on a Sunday. On which day of the week will the next rally fall? Is it a weekend day?",
-      "answer": "Thursday; No, it is a weekday.",
+      "questionText": "A cycle rally is held on a Sunday. The organisers want the next edition on a Sunday again, between 330 and 340 days later. How many days later should it be, and is there only one choice?",
+      "answer": "336 days; yes, only one",
       "solutionSteps": [
-        "[1 mark] 333 = 7 × 47 + 4, so 333 ≡ 4 (mod 7).",
-        "[1 mark] 4 days after Sunday is Thursday. No, it is a weekday."
+        "[1 mark] The next edition is a Sunday exactly when the number of days n ≡ 0 (mod 7).",
+        "[1 mark] Between 330 and 340 the only multiple of 7 is 336 = 7 × 48, so 336 days is the one choice."
       ],
-      "finalAnswer": "Thursday; No, it is a weekday.",
+      "finalAnswer": "336 days; yes, only one",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -4920,13 +4920,13 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "A school reopens on 1 July 2027, a Thursday. Children's Day falls on 14 November 2027. Using congruence modulo 7, find the day of the week of 14 November 2027.",
-      "answer": "Sunday",
+      "questionText": "A school reopens on 1 July 2027, a Thursday. It plans a fair on the first Sunday on or after 10 November 2027. Using congruence modulo 7, find the date of the fair.",
+      "answer": "14 November 2027",
       "solutionSteps": [
-        "[1 mark] Days from 1 July 2027 to 14 November 2027 = 136, and 136 ≡ 3 (mod 7).",
-        "[1 mark] 3 days after Thursday is Sunday."
+        "[1 mark] Days from 1 July to 10 November 2027 = 132 ≡ 6 (mod 7), so 10 November is 6 days after Thursday: a Wednesday.",
+        "[1 mark] The next Sunday is 4 days later: 14 November 2027."
       ],
-      "finalAnswer": "Sunday",
+      "finalAnswer": "14 November 2027",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5146,12 +5146,12 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "difficulty": "Medium",
       "bloomSkill": "Applying",
       "questionText": "A courier van leaves a warehouse at 13:55 and reaches its destination 29 hours 20 minutes later. Write the arrival time on the 24-hour clock.",
-      "answer": "19:15",
+      "answer": "19:15 the next day",
       "solutionSteps": [
         "[1 mark] 13:55 is 835 minutes past midnight; adding 29 h 20 min = 1,760 minutes gives 2,595 minutes past midnight of the start day.",
-        "[1 mark] 2,595 = 1,440 × 1 + 1,155, so the clock shows 19:15."
+        "[1 mark] 2,595 = 1,440 × 1 + 1,155, so the clock shows 19:15 on the next day."
       ],
-      "finalAnswer": "19:15",
+      "finalAnswer": "19:15 the next day",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5445,13 +5445,13 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "A UPC-A barcode has 12 digits. Its check digit d₁₂ is chosen so that 3 × (d₁ + d₃ + … + d₁₁) + (d₂ + d₄ + … + d₁₀) + d₁₂ ≡ 0 (mod 10). The first eleven digits on a bag of rice are 01234567890. Find the check digit.",
-      "answer": "5",
+      "questionText": "A UPC-A code is valid when 3 × (d₁ + d₃ + … + d₁₁) + (d₂ + d₄ + … + d₁₂) ≡ 0 (mod 10). A bag of rice carries 012345678905. Show that it is valid, and that a clerk who types 012435678905 (two digits swapped) is caught.",
+      "answer": "90 ≡ 0, valid; the swapped code gives 88 ≢ 0, so it is caught",
       "solutionSteps": [
-        "[1 mark] Odd-place sum = 20, even-place sum = 25; 3 × 20 + 25 = 85 ≡ 5 (mod 10).",
-        "[1 mark] d₁₂ ≡ −5 ≡ 5 (mod 10), so the check digit is 5."
+        "[1 mark] 012345678905: 3 × 20 + 30 = 90 ≡ 0 (mod 10), so it is valid.",
+        "[1 mark] 012435678905: 3 × 21 + 25 = 88 ≡ 8 (mod 10), not 0, so the till rejects it."
       ],
-      "finalAnswer": "5",
+      "finalAnswer": "90 ≡ 0, valid; the swapped code gives 88 ≢ 0, so it is caught",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5470,13 +5470,13 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "A UPC-A barcode has 12 digits. Its check digit d₁₂ is chosen so that 3 × (d₁ + d₃ + … + d₁₁) + (d₂ + d₄ + … + d₁₀) + d₁₂ ≡ 0 (mod 10). The first eleven digits on a box of tissues are 08880612354. Find the check digit.",
-      "answer": "3",
+      "questionText": "A UPC-A barcode has 12 digits, and it is valid when 3 × (d₁ + d₃ + … + d₁₁) + (d₂ + d₄ + … + d₁₀) + d₁₂ ≡ 0 (mod 10). A shop's till rejects the code 088806123540 typed for a box of tissues, whose first eleven digits are correct. Show why it is rejected and find the correct check digit.",
+      "answer": "3 × 16 + 29 + 0 = 77 ≢ 0 (mod 10); the check digit should be 3",
       "solutionSteps": [
-        "[1 mark] Odd-place sum = 16, even-place sum = 29; 3 × 16 + 29 = 77 ≡ 7 (mod 10).",
-        "[1 mark] d₁₂ ≡ −7 ≡ 3 (mod 10), so the check digit is 3."
+        "[1 mark] Odd-place sum = 16, even-place sum = 29; 3 × 16 + 29 + 0 = 77 ≡ 7 (mod 10), not 0, so the code is invalid.",
+        "[1 mark] d₁₂ ≡ −77 ≡ 3 (mod 10): the correct check digit is 3."
       ],
-      "finalAnswer": "3",
+      "finalAnswer": "3 × 16 + 29 + 0 = 77 ≢ 0 (mod 10); the check digit should be 3",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5595,13 +5595,13 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "An online store adds a cookbook to its catalogue. The first nine ISBN-10 digits are 935089142, and the check digit d₁₀ satisfies 10d₁ + 9d₂ + … + 2d₉ + d₁₀ ≡ 0 (mod 11), a value of 10 being written X. Find d₁₀.",
-      "answer": "5",
+      "questionText": "An online store lists a cookbook with ISBN-10 9350891425, where 10d₁ + 9d₂ + … + 2d₉ + d₁₀ ≡ 0 (mod 11) for a valid code. A clerk types 9350819425, swapping two neighbouring digits. Show that the check detects the error.",
+      "answer": "275 ≡ 0 (valid); 267 ≡ 3 (mod 11), so the typo is detected",
       "solutionSteps": [
-        "[1 mark] Weighted sum of the first nine digits = 270 = 11 × 24 + 6 ≡ 6 (mod 11).",
-        "[1 mark] d₁₀ ≡ −6 ≡ 5 (mod 11), so d₁₀ = 5."
+        "[1 mark] 9350891425: weighted sum 275 = 11 × 25 ≡ 0 (mod 11), so it is valid.",
+        "[1 mark] 9350819425: weighted sum 267 = 11 × 24 + 3 ≢ 0 (mod 11), so the swap is detected."
       ],
-      "finalAnswer": "5",
+      "finalAnswer": "275 ≡ 0 (valid); 267 ≡ 3 (mod 11), so the typo is detected",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5670,13 +5670,13 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Easy",
       "bloomSkill": "Applying",
-      "questionText": "A unit packs 617 medicine strips in boxes of 15. Using modulo 15, find how many medicine strips are left over, and how many more medicine strips would be needed to fill one more box completely.",
-      "answer": "2 left over; 13 more needed",
+      "questionText": "A unit packs 617 medicine strips in boxes of 15, and the chemist buys only full boxes. Leftover strips can be sold to a clinic at a loss of ₹ 4 a strip, or extra strips can be bought at ₹ 9 each to fill one more box. Using modulo 15, decide which is cheaper.",
+      "answer": "Sell the 2 leftover strips (loss ₹ 8, against ₹ 117 to fill a box)",
       "solutionSteps": [
-        "[1 mark] 617 = 15 × 41 + 2, so 617 ≡ 2 (mod 15): 2 medicine strips are left over.",
-        "[1 mark] One more full box needs 15 − 2 = 13 more medicine strips."
+        "[1 mark] 617 = 15 × 41 + 2, so 617 ≡ 2 (mod 15): 2 strips are left over, and filling a box needs 13 more.",
+        "[1 mark] Selling: 2 × 4 = ₹ 8; buying: 13 × 9 = ₹ 117. Selling the 2 strips is cheaper."
       ],
-      "finalAnswer": "2 left over; 13 more needed",
+      "finalAnswer": "Sell the 2 leftover strips (loss ₹ 8, against ₹ 117 to fill a box)",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5695,13 +5695,13 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Easy",
       "bloomSkill": "Applying",
-      "questionText": "A unit packs 9,999 tiles in pallets of 64. Using modulo 64, find how many tiles are left over, and how many more tiles would be needed to fill one more pallet completely.",
-      "answer": "15 left over; 49 more needed",
+      "questionText": "A unit has 9,999 tiles to load on pallets of 64, and every pallet it ships must be full. Using modulo 64, decide whether it is quicker to hold back some tiles or to buy a few more, and say how many.",
+      "answer": "Hold back 15 tiles (buying would need 49 more)",
       "solutionSteps": [
-        "[1 mark] 9,999 = 64 × 156 + 15, so 9,999 ≡ 15 (mod 64): 15 tiles are left over.",
-        "[1 mark] One more full pallet needs 64 − 15 = 49 more tiles."
+        "[1 mark] 9,999 = 64 × 156 + 15, so 9,999 ≡ 15 (mod 64): 15 tiles are over 156 full pallets.",
+        "[1 mark] Filling a 157th pallet needs 64 − 15 = 49 more tiles, so holding back 15 tiles is the smaller change."
       ],
-      "finalAnswer": "15 left over; 49 more needed",
+      "finalAnswer": "Hold back 15 tiles (buying would need 49 more)",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5820,13 +5820,13 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "Seeds counted in tens leave 3 over and counted in sevens leave 1 over. A packet has more than 60 seeds. Find the least possible number.",
-      "answer": "113",
+      "questionText": "Seeds counted in tens leave 3 over and counted in sevens leave 1 over. A packet has between 100 and 200 seeds. Find all the possible numbers.",
+      "answer": "113 or 183",
       "solutionSteps": [
-        "[1 mark] x ≡ 3 (mod 10) gives x = 3, 13, 23, …; the first that is also ≡ 1 (mod 7) repeats every 70.",
-        "[1 mark] The least such x above 60 is 113 (113 = 10 × 11 + 3 = 7 × 16 + 1)."
+        "[1 mark] x ≡ 3 (mod 10) and x ≡ 1 (mod 7): of 3, 13, 23, 33, 43, … the first ≡ 1 (mod 7) is 43, so x ≡ 43 (mod 70).",
+        "[1 mark] Between 100 and 200: 113 and 183."
       ],
-      "finalAnswer": "113",
+      "finalAnswer": "113 or 183",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5845,13 +5845,13 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "A school's students form groups of 5 with 4 left over and groups of 3 with 2 left over. There are more than 200 students. Find the least possible number.",
-      "answer": "209",
+      "questionText": "A school's students form groups of 5 with 4 left over and groups of 3 with 2 left over. There are fewer than 250 students. Find the greatest possible number.",
+      "answer": "239",
       "solutionSteps": [
-        "[1 mark] x ≡ 4 (mod 5) gives x = 4, 9, 14, …; the first that is also ≡ 2 (mod 3) repeats every 15.",
-        "[1 mark] The least such x above 200 is 209 (209 = 5 × 41 + 4 = 3 × 69 + 2)."
+        "[1 mark] x ≡ 4 (mod 5) and x ≡ 2 (mod 3): checking 4, 9, 14, … the first that is ≡ 2 (mod 3) is 14, so x ≡ 14 (mod 15).",
+        "[1 mark] x = 14 + 15k < 250 gives k ≤ 15, so the greatest is 14 + 225 = 239 (239 = 5 × 47 + 4 = 3 × 79 + 2)."
       ],
-      "finalAnswer": "209",
+      "finalAnswer": "239",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5895,13 +5895,13 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Easy",
       "bloomSkill": "Applying",
-      "questionText": "A stopwatch's seconds hand points at 45. Where does it point 250 seconds later?",
-      "answer": "55",
+      "questionText": "A judge times a 250-second race using only a stopwatch's seconds hand, which points at 45 at the start. Where does it point at the finish? Could a judge who saw only this reading tell that the race lasted 250 seconds rather than 190 or 310 seconds?",
+      "answer": "55; no, 190 s and 310 s also end at 55",
       "solutionSteps": [
-        "[1 mark] New position ≡ 45 + 250 = 295 (mod 60).",
-        "[1 mark] 295 = 60 × 4 + 55, so it is at 55."
+        "[1 mark] 45 + 250 = 295 ≡ 55 (mod 60), so the hand points at 55.",
+        "[1 mark] Any time t with t ≡ 10 (mod 60), such as 190 or 310, also ends at 55, so the minutes must be counted too."
       ],
-      "finalAnswer": "55",
+      "finalAnswer": "55; no, 190 s and 310 s also end at 55",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6045,13 +6045,13 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "A couple married on 3 March 2025, a Monday. On which day of the week does their 5th anniversary, 3 March 2030, fall?",
-      "answer": "Sunday",
+      "questionText": "A couple married on 3 March 2025, a Monday. In which year does their anniversary next fall on a Monday?",
+      "answer": "2031",
       "solutionSteps": [
-        "[1 mark] The 5 years contain 1 leap day, so 1,826 days; since 365 ≡ 1 (mod 7), 1,826 = 365 × 5 + 1 ≡ 5 + 1 ≡ 6 (mod 7).",
-        "[1 mark] 6 days after Monday is Sunday."
+        "[1 mark] 3 March moves on 1 day a year, or 2 when a 29 February comes before it: 2026 Tue, 2027 Wed, 2028 Fri (29 February 2028).",
+        "[1 mark] Then 2029 Sat, 2030 Sun, 2031 Mon: the year is 2031."
       ],
-      "finalAnswer": "Sunday",
+      "finalAnswer": "2031",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6145,13 +6145,13 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "A class quiz team moves each letter of a word 15 places forward in the alphabet, counting modulo 26 so that the alphabet wraps round after Z. The received word is FJXO. Decode it.",
-      "answer": "QUIZ",
+      "questionText": "A class quiz team moves each letter of a word 15 places forward in the alphabet, counting modulo 26 so that the alphabet wraps round after Z. It wants to send the word GAME. What does it send, and how many places back must the receiver move each letter?",
+      "answer": "VPBT; 15 places back (or 11 forward)",
       "solutionSteps": [
-        "[1 mark] With A = 0, …, Z = 25, a received letter y comes from x ≡ y − 15 ≡ y + 11 (mod 26): move each letter 15 places back.",
-        "[1 mark] FJXO → QUIZ."
+        "[1 mark] With A = 0, …, Z = 25: G = 6 → 21 = V, A = 0 → 15 = P, M = 12 → 27 ≡ 1 = B, E = 4 → 19 = T, so it sends VPBT.",
+        "[1 mark] The receiver undoes x ↦ x + 15 by moving 15 places back, which is the same as 11 forward since −15 ≡ 11 (mod 26)."
       ],
-      "finalAnswer": "QUIZ",
+      "finalAnswer": "VPBT; 15 places back (or 11 forward)",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6195,13 +6195,13 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "A fruit seller's price board moves each letter of a word 23 places forward in the alphabet, counting modulo 26 so that the alphabet wraps round after Z. The received word is JXKDL. Decode it.",
-      "answer": "MANGO",
+      "questionText": "A fruit seller's price board moves each letter 23 places forward in the alphabet, counting modulo 26. A customer says this is the same as moving each letter 3 places back. Is she right? Encode the word KIWI.",
+      "answer": "Yes, since 23 ≡ −3 (mod 26); KIWI → HFTF",
       "solutionSteps": [
-        "[1 mark] With A = 0, …, Z = 25, a received letter y comes from x ≡ y − 23 ≡ y + 3 (mod 26): move each letter 23 places back.",
-        "[1 mark] JXKDL → MANGO."
+        "[1 mark] 23 ≡ −3 (mod 26), so moving 23 forward equals moving 3 back: she is right.",
+        "[1 mark] K → H, I → F, W → T, I → F: KIWI → HFTF."
       ],
-      "finalAnswer": "MANGO",
+      "finalAnswer": "Yes, since 23 ≡ −3 (mod 26); KIWI → HFTF",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6350,14 +6350,14 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "Short",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "A library card is issued on 5 November 2027, a Friday. Using congruence modulo 7, find the day of the week of (i) 1 January 2028 (ii) 15 June 2028.",
-      "answer": "(i) Saturday (ii) Thursday",
+      "questionText": "A library card is issued on 5 November 2027, a Friday, and is valid for 225 days. Using congruence modulo 7, find (i) the day of the week of 1 January 2028 (ii) the date and day of the week on which the card expires (225 days after issue).",
+      "answer": "(i) Saturday (ii) 17 June 2028, a Saturday",
       "solutionSteps": [
-        "[1 mark] (i) Days from 5 November 2027 to 1 January 2028 = 57 ≡ 1 (mod 7).",
-        "[1 mark] So 1 January 2028 is 1 day after Friday: Saturday.",
-        "[1 mark] (ii) Days to 15 June 2028 = 223 ≡ 6 (mod 7), so it is a Thursday."
+        "[1 mark] (i) Days from 5 November 2027 to 1 January 2028 = 57 ≡ 1 (mod 7): Saturday.",
+        "[1 mark] (ii) 225 days after 5 November 2027 (with 29 February 2028 counted) is 17 June 2028.",
+        "[1 mark] 225 = 7 × 32 + 1 ≡ 1 (mod 7), so it is 1 day after Friday: a Saturday."
       ],
-      "finalAnswer": "(i) Saturday (ii) Thursday",
+      "finalAnswer": "(i) Saturday (ii) 17 June 2028, a Saturday",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6454,14 +6454,14 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "Short",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "A blurred online listing shows the ISBN-10 8?24719631, where ? is an unreadable digit. A valid ISBN-10 d₁d₂…d₁₀ satisfies 10d₁ + 9d₂ + … + 2d₉ + d₁₀ ≡ 0 (mod 11). Find the missing digit.",
-      "answer": "6",
+      "questionText": "A blurred online listing shows the ISBN-10 8?24719631, where ? is an unreadable digit. A valid ISBN-10 d₁d₂…d₁₀ satisfies 10d₁ + 9d₂ + … + 2d₉ + d₁₀ ≡ 0 (mod 11). A buyer guesses that the digit is 5. Show that the guess is wrong and find the correct digit.",
+      "answer": "With 5 the sum is 277 ≢ 0 (mod 11); the digit is 6",
       "solutionSteps": [
         "[1 mark] The ? is d₂, with weight 9; the other nine digits give a weighted sum of 232 ≡ 1 (mod 11).",
-        "[1 mark] Need 1 + 9d ≡ 0 (mod 11), that is 9d ≡ 10 (mod 11).",
-        "[1 mark] Trying d = 0, 1, …, 9: only d = 6 works (9 × 6 = 54 ≡ 10). The missing digit is 6."
+        "[1 mark] With d₂ = 5 the sum is 232 + 45 = 277 = 11 × 25 + 2 ≢ 0, so the guess is wrong.",
+        "[1 mark] Need 1 + 9d ≡ 0 (mod 11): d = 6 gives 1 + 54 = 55 ≡ 0. The digit is 6."
       ],
-      "finalAnswer": "6",
+      "finalAnswer": "With 5 the sum is 277 ≢ 0 (mod 11); the digit is 6",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6584,14 +6584,14 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "Short",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "In an EAN-13 barcode the digits in odd places have weight 1 and those in even places weight 3, and the weighted sum of all 13 digits must be ≡ 0 (mod 10). The barcode on a toothpaste tube reads 890267812?345, where ? is a smudged digit. Find it.",
-      "answer": "3",
+      "questionText": "In an EAN-13 barcode the digits in odd places have weight 1 and those in even places weight 3, and the weighted sum of all 13 digits must be ≡ 0 (mod 10). A till rejects 8902678128345, typed for a toothpaste tube; only the 10th digit is wrong. Explain the rejection and find the correct 10th digit.",
+      "answer": "The sum 125 ≢ 0 (mod 10); the 10th digit is 3",
       "solutionSteps": [
-        "[1 mark] The ? is in place 10, which has weight 3.",
-        "[1 mark] Weighted sum of the other twelve digits = 101 ≡ 1 (mod 10); need 1 + 3d ≡ 0 (mod 10).",
-        "[1 mark] 3d ≡ 9 (mod 10) gives d = 3 (check: 101 + 9 = 110). The smudged digit is 3."
+        "[1 mark] Weighted sum of 8902678128345 = 125 ≡ 5 (mod 10), not 0, so it is rejected.",
+        "[1 mark] Without the 10th digit (weight 3) the sum is 125 − 24 = 101 ≡ 1; need 1 + 3d ≡ 0 (mod 10).",
+        "[1 mark] 3d ≡ 9 (mod 10) gives d = 3 (101 + 9 = 110). The 10th digit is 3."
       ],
-      "finalAnswer": "3",
+      "finalAnswer": "The sum 125 ≢ 0 (mod 10); the 10th digit is 3",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6610,14 +6610,14 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "Short",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "In an EAN-13 barcode the digits in odd places have weight 1 and those in even places weight 3, and the weighted sum of all 13 digits must be ≡ 0 (mod 10). The barcode on a notebook reads 89011122233?4, where ? is a smudged digit. Find it.",
-      "answer": "4",
+      "questionText": "In an EAN-13 barcode the digits in odd places have weight 1 and those in even places weight 3, and the weighted sum of all 13 digits must be ≡ 0 (mod 10). A cashier keys in 8901112223314 for a notebook and the till rejects it; only the 12th digit was mistyped. Explain the rejection and find the correct 12th digit.",
+      "answer": "The sum 71 ≢ 0 (mod 10); the 12th digit is 4",
       "solutionSteps": [
-        "[1 mark] The ? is in place 12, which has weight 3.",
-        "[1 mark] Weighted sum of the other twelve digits = 68 ≡ 8 (mod 10); need 8 + 3d ≡ 0 (mod 10).",
-        "[1 mark] 3d ≡ 2 (mod 10) gives d = 4 (check: 68 + 12 = 80). The smudged digit is 4."
+        "[1 mark] Weighted sum of 8901112223314 = 71 ≡ 1 (mod 10), not 0, so the till rejects it.",
+        "[1 mark] Without the 12th digit (weight 3) the sum is 71 − 3 × 1 = 68 ≡ 8; need 8 + 3d ≡ 0 (mod 10).",
+        "[1 mark] 3d ≡ 2 (mod 10) gives d = 4 (68 + 12 = 80). The 12th digit is 4."
       ],
-      "finalAnswer": "4",
+      "finalAnswer": "The sum 71 ≢ 0 (mod 10); the 12th digit is 4",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6637,13 +6637,13 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
       "questionText": "Riya gets a day off every 6th day and her sister Neha every 8th day. Both are off today, a Sunday. (i) After how many days will the two events again fall on the same day? (ii) On which day of the week will that be? (iii) Will they ever coincide on a Sunday again within a year? Explain briefly.",
-      "answer": "(i) 24 days (ii) Wednesday (iii) Yes, after 7 × 24 = 168 days (within a year)",
+      "answer": "(i) 24 days (ii) Wednesday (iii) Yes, after 7 × 24 = 168 days",
       "solutionSteps": [
         "[1 mark] (i) The events coincide every lcm(6, 8) = 24 days.",
         "[1 mark] (ii) 24 ≡ 3 (mod 7), so the day is Wednesday.",
         "[1 mark] (iii) A coincidence day k × 24 is a Sunday only when 7 divides k × 24, that is k = 7: after 168 days, which is within a year."
       ],
-      "finalAnswer": "(i) 24 days (ii) Wednesday (iii) Yes, after 7 × 24 = 168 days (within a year)",
+      "finalAnswer": "(i) 24 days (ii) Wednesday (iii) Yes, after 7 × 24 = 168 days",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6663,13 +6663,13 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
       "questionText": "A bakery restocks flour every 4 days and sugar every 10 days. Both were restocked today, a Wednesday. (i) After how many days will the two events again fall on the same day? (ii) On which day of the week will that be? (iii) Will they ever coincide on a Wednesday again within a year? Explain briefly.",
-      "answer": "(i) 20 days (ii) Tuesday (iii) Yes, after 7 × 20 = 140 days (within a year)",
+      "answer": "(i) 20 days (ii) Tuesday (iii) Yes, after 7 × 20 = 140 days",
       "solutionSteps": [
         "[1 mark] (i) The events coincide every lcm(4, 10) = 20 days.",
         "[1 mark] (ii) 20 ≡ 6 (mod 7), so the day is Tuesday.",
         "[1 mark] (iii) A coincidence day k × 20 is a Wednesday only when 7 divides k × 20, that is k = 7: after 140 days, which is within a year."
       ],
-      "finalAnswer": "(i) 20 days (ii) Tuesday (iii) Yes, after 7 × 20 = 140 days (within a year)",
+      "finalAnswer": "(i) 20 days (ii) Tuesday (iii) Yes, after 7 × 20 = 140 days",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6689,13 +6689,13 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
       "questionText": "Two lighthouse keepers inspect a lamp, one every 9 days and the other every 12 days. Both inspected it today, a Friday. (i) After how many days will the two events again fall on the same day? (ii) On which day of the week will that be? (iii) Will they ever coincide on a Friday again within a year? Explain briefly.",
-      "answer": "(i) 36 days (ii) Saturday (iii) Yes, after 7 × 36 = 252 days (within a year)",
+      "answer": "(i) 36 days (ii) Saturday (iii) Yes, after 7 × 36 = 252 days",
       "solutionSteps": [
         "[1 mark] (i) The events coincide every lcm(9, 12) = 36 days.",
         "[1 mark] (ii) 36 ≡ 1 (mod 7), so the day is Saturday.",
         "[1 mark] (iii) A coincidence day k × 36 is a Friday only when 7 divides k × 36, that is k = 7: after 252 days, which is within a year."
       ],
-      "finalAnswer": "(i) 36 days (ii) Saturday (iii) Yes, after 7 × 36 = 252 days (within a year)",
+      "finalAnswer": "(i) 36 days (ii) Saturday (iii) Yes, after 7 × 36 = 252 days",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6714,14 +6714,14 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "Short",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "A clinic's eye camp is held every 15 days and its dental camp every 21 days. Both were held today, a Monday. (i) After how many days will the two events again fall on the same day? (ii) On which day of the week will that be? (iii) Will they ever coincide on a Monday again within a year? Explain briefly.",
-      "answer": "(i) 105 days (ii) Monday (iii) Yes, every coincidence is a Monday",
+      "questionText": "A clinic's eye camp is held every 10 days and its dental camp every 25 days. Both were held today, a Monday. (i) After how many days will the two events again fall on the same day? (ii) On which day of the week will that be? (iii) Will they ever coincide on a Monday again within a year? Explain briefly.",
+      "answer": "(i) 50 days (ii) Tuesday (iii) Yes, after 7 × 50 = 350 days",
       "solutionSteps": [
-        "[1 mark] (i) The events coincide every lcm(15, 21) = 105 days.",
-        "[1 mark] (ii) 105 ≡ 0 (mod 7), so the day is Monday.",
-        "[1 mark] (iii) 105 ≡ 0 (mod 7), so every coincidence falls on a Monday."
+        "[1 mark] (i) The events coincide every lcm(10, 25) = 50 days.",
+        "[1 mark] (ii) 50 ≡ 1 (mod 7), so the day is Tuesday.",
+        "[1 mark] (iii) A coincidence day k × 50 is a Monday only when 7 divides k × 50, that is k = 7: after 350 days, which is within a year."
       ],
-      "finalAnswer": "(i) 105 days (ii) Monday (iii) Yes, every coincidence is a Monday",
+      "finalAnswer": "(i) 50 days (ii) Tuesday (iii) Yes, after 7 × 50 = 350 days",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6740,14 +6740,14 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "Short",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "Two buses on a hill route are serviced every 14 days and every 35 days. Both were serviced today, a Saturday. (i) After how many days will the two events again fall on the same day? (ii) On which day of the week will that be? (iii) Will they ever coincide on a Saturday again within a year? Explain briefly.",
-      "answer": "(i) 70 days (ii) Saturday (iii) Yes, every coincidence is a Saturday",
+      "questionText": "Two buses on a hill route are serviced every 16 days and every 20 days. Both were serviced today, a Saturday, and the depot is closed on Sundays. (i) After how many days are both serviced on the same day again? (ii) On which day of the week is that? (iii) Within the next year, will a joint service day ever fall on a Sunday? Explain.",
+      "answer": "(i) 80 days (ii) Tuesday (iii) No: joint days in the year fall on Tuesday, Friday, Monday and Thursday",
       "solutionSteps": [
-        "[1 mark] (i) The events coincide every lcm(14, 35) = 70 days.",
-        "[1 mark] (ii) 70 ≡ 0 (mod 7), so the day is Saturday.",
-        "[1 mark] (iii) 70 ≡ 0 (mod 7), so every coincidence falls on a Saturday."
+        "[1 mark] (i) Joint service every lcm(16, 20) = 80 days.",
+        "[1 mark] (ii) 80 ≡ 3 (mod 7), so 3 days after Saturday: Tuesday.",
+        "[1 mark] (iii) Joint days within 365 days are 80k for k = 1 to 4, with 80k ≡ 3, 6, 2, 5 (mod 7): Tuesday, Friday, Monday, Thursday. A Sunday needs ≡ 1, so never."
       ],
-      "finalAnswer": "(i) 70 days (ii) Saturday (iii) Yes, every coincidence is a Saturday",
+      "finalAnswer": "(i) 80 days (ii) Tuesday (iii) No: joint days in the year fall on Tuesday, Friday, Monday and Thursday",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6844,14 +6844,14 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "Short",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "A long-distance runner sets off at 3:50 p.m. Using arithmetic modulo 24 on the hours, find the time, with a.m. or p.m., (i) 44 hours 25 minutes later (ii) 200 hours earlier.",
-      "answer": "(i) 12:15 p.m. (ii) 7:50 a.m.",
+      "questionText": "A long-distance runner sets off at 3:50 p.m. Using arithmetic modulo 24 on the hours, find the time, with a.m. or p.m., (i) 44 hours 25 minutes before she set off (ii) 200 hours after she set off.",
+      "answer": "(i) 7:25 p.m. (ii) 11:50 p.m.",
       "solutionSteps": [
-        "[1 mark] (i) 44 hours ≡ 20 hours (mod 24), and 24 hours leave both the clock reading and a.m./p.m. unchanged.",
-        "[1 mark] 3:50 p.m. + 20 h 25 min gives 12:15 p.m.",
-        "[1 mark] (ii) 200 ≡ 8 (mod 24); 3:50 p.m. − 8 hours gives 7:50 a.m."
+        "[1 mark] (i) 44 hours ≡ 20 hours (mod 24), and whole days do not change the clock reading or a.m./p.m.",
+        "[1 mark] 3:50 p.m. − 20 h 25 min gives 7:25 p.m. (on an earlier day).",
+        "[1 mark] (ii) 200 ≡ 8 (mod 24); 3:50 p.m. + 8 hours gives 11:50 p.m."
       ],
-      "finalAnswer": "(i) 12:15 p.m. (ii) 7:50 a.m.",
+      "finalAnswer": "(i) 7:25 p.m. (ii) 11:50 p.m.",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6894,7 +6894,7 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "section": "C",
       "marks": 3,
       "format": "Short",
-      "difficulty": "Hard",
+      "difficulty": "Medium",
       "bloomSkill": "Analysing",
       "questionText": "Kits for a science camp leave 1 over when packed in threes, 2 over in fours and 3 over in fives. The store holds between 100 and 160 kits. Write the conditions as congruences and find the exact number.",
       "answer": "118",
@@ -6920,7 +6920,7 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "section": "C",
       "marks": 3,
       "format": "Short",
-      "difficulty": "Hard",
+      "difficulty": "Medium",
       "bloomSkill": "Analysing",
       "questionText": "Plants in a nursery fill rows of 7 exactly, but leave 1 over in rows of 2 and 1 over in rows of 3. There are between 50 and 100 plants. Write the conditions as congruences and find the exact number.",
       "answer": "91",
@@ -6972,16 +6972,16 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "section": "C",
       "marks": 3,
       "format": "Short",
-      "difficulty": "Hard",
+      "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "A theatre's seats leave 1 over in rows of 4 and of 5, and none over in rows of 9. There are between 200 and 300 seats. Write the conditions as congruences and find the exact number.",
-      "answer": "261",
+      "questionText": "A theatre's seats leave 1 over in rows of 4 and of 5, and none over in rows of 9. There are between 200 and 300 seats. (i) Find the number of seats. (ii) The manager wants rows of 4, 5 and 9 all to come out exact. What is the least number of seats to add?",
+      "answer": "(i) 261 (ii) 99 seats (to make 360)",
       "solutionSteps": [
-        "[1 mark] x ≡ 1 (mod 4), x ≡ 1 (mod 5), x ≡ 0 (mod 9).",
-        "[1 mark] The first two hold together for x ≡ 1 (mod 20): x = 1, 21, 41, 61, …",
-        "[1 mark] Of these, the one in range with x ≡ 0 (mod 9) is 261."
+        "[1 mark] (i) x ≡ 1 (mod 20) and x ≡ 0 (mod 9): of 201, 221, 241, 261, 281 only 261 = 9 × 29 works.",
+        "[1 mark] (ii) Rows of 4, 5 and 9 are all exact for multiples of lcm(4, 5, 9) = 180.",
+        "[1 mark] The next multiple after 261 is 360, so 99 seats must be added."
       ],
-      "finalAnswer": "261",
+      "finalAnswer": "(i) 261 (ii) 99 seats (to make 360)",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6998,7 +6998,7 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "section": "C",
       "marks": 3,
       "format": "Short",
-      "difficulty": "Hard",
+      "difficulty": "Medium",
       "bloomSkill": "Analysing",
       "questionText": "A batch of bulbs leaves 5 over in boxes of 6, 3 over in boxes of 4, and none over in boxes of 5. There are fewer than 60 bulbs. Write the conditions as congruences and find the exact number.",
       "answer": "35",
@@ -7130,14 +7130,14 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "Short",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "A school library opened on 30 June 2025, a Monday. A 10-year celebration is planned on 30 June 2035. (i) How many leap days (29 February) lie between the two dates? (ii) Using 365 ≡ 1 (mod 7), find the day of the week of 30 June 2035.",
-      "answer": "(i) 2 (ii) Saturday",
+      "questionText": "A school library opened on 30 June 2025, a Monday. (i) How many leap days lie between 30 June 2025 and 30 June 2031? (ii) Using 365 ≡ 1 (mod 7), show that 30 June 2031 is the first later 30 June to fall on a Monday.",
+      "answer": "(i) 1 (ii) 2031",
       "solutionSteps": [
-        "[1 mark] (i) The 29 Februaries between the dates are 2028, 2032: 2 in all.",
-        "[1 mark] (ii) Number of days = 365 × 10 + 2 ≡ 10 + 2 = 12 ≡ 5 (mod 7).",
-        "[1 mark] 5 days after Monday is Saturday."
+        "[1 mark] (i) Only 29 February 2028 lies between the dates: 1 leap day.",
+        "[1 mark] (ii) Each year shifts 30 June by 1 day, and by 2 across 29 February 2028: 2026 Tue, 2027 Wed, 2028 Fri.",
+        "[1 mark] Then 2029 Sat, 2030 Sun, 2031 Mon; the total shift 6 + 1 = 7 ≡ 0 (mod 7) is first reached in 2031."
       ],
-      "finalAnswer": "(i) 2 (ii) Saturday",
+      "finalAnswer": "(i) 1 (ii) 2031",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -7234,14 +7234,14 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "Short",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "A greenhouse sprinkler runs every 10 hours, first at 1:00 p.m. on a Sunday. At what time and on which day of the week is the 25th run due?",
-      "answer": "1:00 p.m. on Wednesday",
+      "questionText": "A greenhouse sprinkler runs every 10 hours, first at 1:00 p.m. on a Sunday. Which run is the first after that to fall again at 1:00 p.m. on a Sunday, and after how many weeks?",
+      "answer": "The 85th run, after 5 weeks",
       "solutionSteps": [
-        "[1 mark] The 25th is 24 × 10 = 240 hours after the first.",
-        "[1 mark] 1:00 p.m. on Sunday is 780 minutes into the day; adding 14,400 minutes gives 15,180 = 1,440 × 10 + 780, so the time is 1:00 p.m.",
-        "[1 mark] It is 10 days later, and 10 ≡ 3 (mod 7): Wednesday."
+        "[1 mark] Run k + 1 is 10k hours after the first; it is again 1:00 p.m. on a Sunday when 10k ≡ 0 (mod 168), 168 being the hours in a week.",
+        "[1 mark] The least such 10k is lcm(10, 168) = 840, so k = 84.",
+        "[1 mark] That is the 85th run, 840 hours = 5 weeks after the first."
       ],
-      "finalAnswer": "1:00 p.m. on Wednesday",
+      "finalAnswer": "The 85th run, after 5 weeks",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -7364,14 +7364,14 @@ export const C12A_MODULO_ARITHMETIC_AUTHORED: C12AAuthoredRow[] = [
       "format": "Short",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "A shopkeeper hides his price codes with a Caesar shift of k places (modulo 26), and M is written as I. (i) Find k. (ii) Decode the word IWNGAP.",
-      "answer": "(i) k = 22 (ii) MARKET",
+      "questionText": "A shopkeeper hides his price codes with a Caesar shift of k places (modulo 26). M is written as I and A as W. (i) Show that both give the same k. (ii) Encode the word SALE.",
+      "answer": "(i) k = 22 from both (ii) OWHA",
       "solutionSteps": [
-        "[1 mark] (i) M = 12 and I = 8; 12 + k ≡ 8 (mod 26).",
-        "[1 mark] k ≡ 8 − 12 ≡ 22 (mod 26).",
-        "[1 mark] (ii) Shifting each letter back 22 places: IWNGAP → MARKET."
+        "[1 mark] (i) M = 12 → I = 8: k ≡ 8 − 12 ≡ 22 (mod 26).",
+        "[1 mark] A = 0 → W = 22: k ≡ 22. Both give k = 22.",
+        "[1 mark] (ii) S → O, A → W, L → H, E → A: SALE → OWHA."
       ],
-      "finalAnswer": "(i) k = 22 (ii) MARKET",
+      "finalAnswer": "(i) k = 22 from both (ii) OWHA",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",

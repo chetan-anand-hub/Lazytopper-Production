@@ -2739,18 +2739,18 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "format": "MCQ",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "A courier charges ₹ 500 per consignment plus ₹ 75 per kg. A trader has ₹ 2,100 for one consignment. The greatest whole number of kilograms he can send is",
+      "questionText": "A courier charges ₹ 500 per consignment plus ₹ 75 per kg, and a trader has ₹ 2,100 for one consignment. If the charge per kg rises to ₹ 90, how many fewer whole kilograms can he send?",
       "options": [
-        "22",
-        "28",
-        "21",
-        "20"
+        "3",
+        "5",
+        "4",
+        "2"
       ],
-      "answer": "21",
+      "answer": "4",
       "solutionSteps": [
-        "[1 mark] 500 + 75n ≤ 2,100 ⇒ n ≤ 1,600/75 = 21.33; the greatest whole number is 21. Correct option: (C)."
+        "[1 mark] Before: 75n ≤ 1,600 ⇒ n ≤ 21.33, so 21 kg. After: 90n ≤ 1,600 ⇒ n ≤ 17.78, so 17 kg. He can send 4 kg fewer. Correct option: (C)."
       ],
-      "finalAnswer": "(C) 21",
+      "finalAnswer": "(C) 4",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -2919,18 +2919,18 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "format": "MCQ",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "Auto A charges ₹ 40 plus ₹ 12 per km; auto B charges ₹ 100 plus ₹ 9 per km. Auto B is cheaper for a trip of d km when",
+      "questionText": "Auto A charges ₹ 40 plus ₹ 12 per km; auto B charges ₹ 100 plus ₹ 9 per km. Auto A is the cheaper choice for a trip of d km when",
       "options": [
-        "d < 20",
         "d > 20",
-        "d > 40",
+        "d < 20",
+        "d < 40",
         "d < 10"
       ],
-      "answer": "d > 20",
+      "answer": "d < 20",
       "solutionSteps": [
-        "[1 mark] 100 + 9d < 40 + 12d ⇒ d > 20. Correct option: (B)."
+        "[1 mark] 40 + 12d < 100 + 9d ⇒ 3d < 60 ⇒ d < 20. Correct option: (B)."
       ],
-      "finalAnswer": "(B) d > 20",
+      "finalAnswer": "(B) d < 20",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -3099,18 +3099,18 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "format": "MCQ",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "A sports quota needs an average fitness score of at least 85 over five trials (each out of 100). Ananya scored 88, 92, 79 and 85. Her fifth score s must satisfy",
+      "questionText": "A sports quota needs an average fitness score of at least 85 over five trials (each out of 100). Ananya scored 88, 92, 79 and 85, and then 76 in the fifth trial. The least number of extra marks she needed in the fifth trial to qualify is",
       "options": [
-        "85 ≤ s ≤ 100",
-        "76 ≤ s ≤ 100",
-        "81 ≤ s ≤ 100",
-        "81 ≤ s ≤ 101"
+        "9",
+        "1",
+        "5",
+        "4"
       ],
-      "answer": "81 ≤ s ≤ 100",
+      "answer": "5",
       "solutionSteps": [
-        "[1 mark] (88 + 92 + 79 + 85 + s)/5 ≥ 85 ⇒ 344 + s ≥ 425 ⇒ s ≥ 81; also s ≤ 100. Correct option: (C)."
+        "[1 mark] (344 + s)/5 ≥ 85 ⇒ s ≥ 81; she scored 76, so she needed 81 − 76 = 5 more. Correct option: (C)."
       ],
-      "finalAnswer": "(C) 81 ≤ s ≤ 100",
+      "finalAnswer": "(C) 5",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -3279,18 +3279,18 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "format": "MCQ",
       "difficulty": "Easy",
       "bloomSkill": "Applying",
-      "questionText": "An airline allows 40 kg of check-in baggage. A suitcase weighs 6 kg empty and each packed gift box 1.5 kg. The greatest number of boxes is",
+      "questionText": "An airline sells check-in allowances in whole kilograms. A suitcase weighs 6 kg empty and each packed gift box 1.5 kg. To carry 25 boxes, the least allowance she must buy is",
       "options": [
-        "23",
-        "26",
-        "21",
-        "22"
+        "43 kg",
+        "38 kg",
+        "46 kg",
+        "44 kg"
       ],
-      "answer": "22",
+      "answer": "44 kg",
       "solutionSteps": [
-        "[1 mark] 6 + 1.5n ≤ 40 ⇒ n ≤ 34/1.5 = 22.67; so at most 22. Correct option: (D)."
+        "[1 mark] 6 + 1.5 × 25 = 43.5 ≤ A, so the least whole-kg allowance is 44 kg. Correct option: (D)."
       ],
-      "finalAnswer": "(D) 22",
+      "finalAnswer": "(D) 44 kg",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -3399,18 +3399,18 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "format": "MCQ",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "A small unit making notebooks has fixed costs of ₹ 6,000 a month and a cost of ₹ 35 per item; each sells for ₹ 55. The least number it must sell in a month to make a profit is",
+      "questionText": "A small unit making notebooks has fixed costs of ₹ 7,000 a month and a cost of ₹ 35 per item; each sells for ₹ 55. The least number it must sell in a month to make a profit is",
       "options": [
-        "300",
-        "109",
-        "311",
-        "301"
+        "350",
+        "127",
+        "361",
+        "351"
       ],
-      "answer": "301",
+      "answer": "351",
       "solutionSteps": [
-        "[1 mark] Profit > 0 ⇒ 55x > 6,000 + 35x ⇒ 20x > 6,000 ⇒ x > 300; least whole number 301. Correct option: (D)."
+        "[1 mark] Profit > 0 ⇒ 55x > 7,000 + 35x ⇒ 20x > 7,000 ⇒ x > 350; least whole number 351. Correct option: (D)."
       ],
-      "finalAnswer": "(D) 301",
+      "finalAnswer": "(D) 351",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -3429,18 +3429,18 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "format": "MCQ",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "A small unit making T-shirts has fixed costs of ₹ 30,000 a month and a cost of ₹ 90 per item; each sells for ₹ 240. The least number it must sell in a month to make a profit is",
+      "questionText": "A small unit making T-shirts has fixed costs of ₹ 30,000 a month and a cost of ₹ 90 per item. It expects to sell only 180 a month. The least whole-rupee price at which it then makes a profit is",
       "options": [
-        "201",
-        "200",
-        "125",
-        "211"
+        "₹ 257",
+        "₹ 256",
+        "₹ 240",
+        "₹ 167"
       ],
-      "answer": "201",
+      "answer": "₹ 257",
       "solutionSteps": [
-        "[1 mark] Profit > 0 ⇒ 240x > 30,000 + 90x ⇒ 150x > 30,000 ⇒ x > 200; least whole number 201. Correct option: (A)."
+        "[1 mark] 180p > 30,000 + 90 × 180 = 46,200 ⇒ p > 256.67, so the least whole-rupee price is ₹ 257. Correct option: (A)."
       ],
-      "finalAnswer": "(A) 201",
+      "finalAnswer": "(A) ₹ 257",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -3819,18 +3819,18 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "format": "MCQ",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "A shop's monthly profit from x units is P = −x² + 60x − 500 (₹ hundred). It needs P ≥ 300 to pay its rent. This holds when",
+      "questionText": "A shop's monthly profit from x units is P = −x² + 60x − 500 (₹ hundred). The shop runs at a loss (P < 0) when",
       "options": [
-        "x ≤ 20 or x ≥ 40",
-        "20 ≤ x ≤ 40",
-        "0 ≤ x ≤ 40",
-        "20 ≤ x ≤ 60"
+        "10 < x < 50",
+        "0 ≤ x < 10 or x > 50",
+        "x > 50",
+        "0 ≤ x < 20 or x > 40"
       ],
-      "answer": "20 ≤ x ≤ 40",
+      "answer": "0 ≤ x < 10 or x > 50",
       "solutionSteps": [
-        "[1 mark] −x² + 60x − 500 ≥ 300 ⇒ x² − 60x + 800 ≤ 0 ⇒ (x − 20)(x − 40) ≤ 0 ⇒ 20 ≤ x ≤ 40. Correct option: (B)."
+        "[1 mark] −x² + 60x − 500 < 0 ⇒ x² − 60x + 500 > 0 ⇒ (x − 10)(x − 50) > 0 ⇒ x < 10 or x > 50, with x ≥ 0. Correct option: (B)."
       ],
-      "finalAnswer": "(B) 20 ≤ x ≤ 40",
+      "finalAnswer": "(B) 0 ≤ x < 10 or x > 50",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -3879,18 +3879,18 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "format": "MCQ",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "A cinema's profit from a show with x hundred tickets sold is P = −5x² + 150x − 1,000 (₹ hundred). The show is profitable (P > 0) when",
+      "questionText": "A cinema's profit from a show with x hundred tickets sold is P = −5x² + 150x − 1,000 (₹ hundred). Can a show ever earn a profit of at least ₹ 25,000 (250 hundred)?",
       "options": [
-        "x < 10 or x > 20",
-        "0 < x < 20",
-        "10 < x < 30",
-        "10 < x < 20"
+        "Yes, for 10 < x < 20",
+        "Yes, at x = 15",
+        "Yes, for x > 20",
+        "No, the largest profit is ₹ 12,500"
       ],
-      "answer": "10 < x < 20",
+      "answer": "No, the largest profit is ₹ 12,500",
       "solutionSteps": [
-        "[1 mark] −5x² + 150x − 1,000 > 0 ⇒ 5(x² − 30x + 200) < 0 ⇒ (x − 10)(x − 20) < 0 ⇒ 10 < x < 20. Correct option: (D)."
+        "[1 mark] P ≥ 250 ⇔ x² − 30x + 250 ≤ 0, whose discriminant 900 − 1,000 < 0, so never; the largest P is at x = 15: P = 125 (₹ hundred) = ₹ 12,500. Correct option: (D)."
       ],
-      "finalAnswer": "(D) 10 < x < 20",
+      "finalAnswer": "(D) No, the largest profit is ₹ 12,500",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -3999,18 +3999,18 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "format": "MCQ",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "A tour operator's cost for a group of x travellers is ₹ (50,000 + 300x). The cost per traveller does not exceed ₹ 550 when",
+      "questionText": "A tour operator's cost for a group of x travellers is ₹ (50,000 + 300x), and it charges ₹ 600 per traveller. It covers its cost when the group size x satisfies",
       "options": [
+        "x ≥ 167",
+        "x ≥ 166",
         "x ≥ 200",
-        "x ≤ 200",
-        "x ≥ 1000/11",
-        "x ≥ 400"
+        "x ≥ 84"
       ],
-      "answer": "x ≥ 200",
+      "answer": "x ≥ 167",
       "solutionSteps": [
-        "[1 mark] (x > 0) 50,000 + 300x ≤ 550x ⇒ 50,000 ≤ 250x ⇒ x ≥ 200. Correct option: (A)."
+        "[1 mark] 600x ≥ 50,000 + 300x ⇒ 300x ≥ 50,000 ⇒ x ≥ 166.67; as x is a whole number, x ≥ 167. Correct option: (A)."
       ],
-      "finalAnswer": "(A) x ≥ 200",
+      "finalAnswer": "(A) x ≥ 167",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -4179,18 +4179,18 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "format": "MCQ",
       "difficulty": "Medium",
       "bloomSkill": "Understanding",
-      "questionText": "A medicine tablet should contain 250 mg of the drug with a tolerance of 2%, that is |m − 250| ≤ 5. A tablet fails the test when",
+      "questionText": "A medicine tablet should contain 250 mg of the drug with a tolerance of 2%, that is |m − 250| ≤ 5. A tablet is found to contain 246.5 mg. Then",
       "options": [
-        "245 ≤ m ≤ 255",
-        "m > 255",
-        "m < 245 or m > 255",
-        "m ≤ 245 or m ≥ 255"
+        "it fails, since 246.5 < 250",
+        "it fails, since |m − 250| = 3.5 is more than 2% of 250",
+        "it passes, since |m − 250| = 3.5 ≤ 5",
+        "it passes, since 246.5 ≥ 245.5"
       ],
-      "answer": "m < 245 or m > 255",
+      "answer": "it passes, since |m − 250| = 3.5 ≤ 5",
       "solutionSteps": [
-        "[1 mark] Accepted: 245 ≤ m ≤ 255; rejected is the rest: m < 245 or m > 255. Correct option: (C)."
+        "[1 mark] |246.5 − 250| = 3.5 ≤ 5 (2% of 250 is 5), so the tablet passes. Correct option: (C)."
       ],
-      "finalAnswer": "(C) m < 245 or m > 255",
+      "finalAnswer": "(C) it passes, since |m − 250| = 3.5 ≤ 5",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -4599,18 +4599,18 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "format": "MCQ",
       "difficulty": "Medium",
       "bloomSkill": "Analysing",
-      "questionText": "x mL of water is added to 120 mL of 90% alcohol sanitiser. For a strength between 60% and 75% (both excluded), x must satisfy",
+      "questionText": "x mL of water is added to 120 mL of 90% alcohol sanitiser. For the sanitiser to stay effective it must be at least 60% alcohol. The amount of water x must satisfy",
       "options": [
-        "12 < x < 30",
-        "24 ≤ x ≤ 60",
-        "x > 60",
-        "24 < x < 60"
+        "x ≥ 60",
+        "0 ≤ x ≤ 24",
+        "0 ≤ x ≤ 180",
+        "0 ≤ x ≤ 60"
       ],
-      "answer": "24 < x < 60",
+      "answer": "0 ≤ x ≤ 60",
       "solutionSteps": [
-        "[1 mark] Strength = 108/(120 + x); 60% < 108/(120 + x) × 100% < 75% gives 24 < x < 60. Correct option: (D)."
+        "[1 mark] 108/(120 + x) ≥ 0.6 ⇒ 108 ≥ 72 + 0.6x ⇒ x ≤ 60, with x ≥ 0. Correct option: (D)."
       ],
-      "finalAnswer": "(D) 24 < x < 60",
+      "finalAnswer": "(D) 0 ≤ x ≤ 60",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -4704,13 +4704,13 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "A medical representative earns ₹ 20,000 a month plus 2.5% commission on orders. Taking S (in ₹) as his monthly orders, write the condition for a monthly income of at least ₹ 32,500 as an inequality and solve it.",
-      "answer": "S ≥ ₹ 5,00,000",
+      "questionText": "A medical representative earns ₹ 20,000 a month plus 2.5% commission on orders. This month his orders were ₹ 4,20,000. Find his income, and the extra orders he would have needed for an income of at least ₹ 32,500.",
+      "answer": "₹ 30,500; ₹ 80,000 more orders",
       "solutionSteps": [
-        "[1 mark] 20,000 + 2.5% of S ≥ 32,500 ⇒ 0.025S ≥ 12,500.",
-        "[1 mark] S ≥ 12,500/0.025 = 5,00,000, so S must be at least ₹ 5,00,000."
+        "[1 mark] Income = 20,000 + 0.025 × 4,20,000 = 20,000 + 10,500 = ₹ 30,500.",
+        "[1 mark] 20,000 + 0.025S ≥ 32,500 ⇒ S ≥ 5,00,000, so he needed 5,00,000 − 4,20,000 = ₹ 80,000 more orders."
       ],
-      "finalAnswer": "S ≥ ₹ 5,00,000",
+      "finalAnswer": "₹ 30,500; ₹ 80,000 more orders",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -4904,13 +4904,13 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "A furniture unit's monthly cost of x chairs is ₹ (2,50,000 + 1,200x). For how many chairs is the average cost at most ₹ 1,700? Give the least such number.",
-      "answer": "x ≥ 500; least 500 chairs",
+      "questionText": "A furniture unit's monthly cost of x chairs is ₹ (2,50,000 + 1,200x); it sells each chair for ₹ 1,750 and can make at most 900 chairs a month. For which outputs is the monthly profit at least ₹ 1,00,000?",
+      "answer": "637 ≤ x ≤ 900 chairs",
       "solutionSteps": [
-        "[1 mark] (x > 0) (2,50,000 + 1,200x)/x ≤ 1,700 ⇒ 2,50,000 ≤ 500x.",
-        "[1 mark] x ≥ 2,50,000/500 = 500, so at least 500 chairs."
+        "[1 mark] 1,750x − (2,50,000 + 1,200x) ≥ 1,00,000 ⇒ 550x ≥ 3,50,000 ⇒ x ≥ 636.36.",
+        "[1 mark] x is a whole number with x ≤ 900, so 637 ≤ x ≤ 900 chairs."
       ],
-      "finalAnswer": "x ≥ 500; least 500 chairs",
+      "finalAnswer": "637 ≤ x ≤ 900 chairs",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -4954,7 +4954,7 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Evaluating",
-      "questionText": "Caterer A charges ₹ 1,500 plus ₹ 12 per plate; caterer B charges ₹ 4,000 plus ₹ 7 per plate. A school expects 400 guests. Taking n as the number of plates in a month, find as an inequality when the first option is cheaper, and say which option suits this use.",
+      "questionText": "Caterer A charges ₹ 1,500 plus ₹ 12 per plate; caterer B charges ₹ 4,000 plus ₹ 7 per plate. A school expects 400 guests. Taking n as the number of plates, find as an inequality when the first option is cheaper, and say which option suits this use.",
       "answer": "First option cheaper when n < 500; the first option suits n = 400",
       "solutionSteps": [
         "[1 mark] 1,500 + 12n < 4,000 + 7n ⇒ 5n < 2,500 ⇒ n < 500.",
@@ -5004,13 +5004,13 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "format": "VSA",
       "difficulty": "Medium",
       "bloomSkill": "Evaluating",
-      "questionText": "Photocopier rental X costs ₹ 2,500 a month plus ₹ 4 per 100 copies; rental Y costs ₹ 1,000 a month plus ₹ 10 per 100 copies. An office makes 20,000 copies a month. Taking n as the number of hundreds of copies in a month, find as an inequality when the first option is cheaper, and say which option suits this use.",
-      "answer": "First option cheaper when n > 250; the second option suits n = 200",
+      "questionText": "Photocopier rental X costs ₹ 2,500 a month plus ₹ 4 per 100 copies; rental Y costs ₹ 1,000 a month plus ₹ 10 per 100 copies. An office now makes 30,000 copies a month. Taking n as the number of hundreds of copies in a month, find when X is cheaper, and the monthly saving with the better option at this use.",
+      "answer": "X cheaper when n > 250; X saves ₹ 300 a month at n = 300",
       "solutionSteps": [
         "[1 mark] 2,500 + 4n < 1,000 + 10n ⇒ 6n > 1,500 ⇒ n > 250.",
-        "[1 mark] For n = 200: it does not satisfy n > 250, so the second option is cheaper."
+        "[1 mark] n = 300 > 250, so X is cheaper: X costs 2,500 + 1,200 = ₹ 3,700 and Y costs 1,000 + 3,000 = ₹ 4,000, a saving of ₹ 300."
       ],
-      "finalAnswer": "First option cheaper when n > 250; the second option suits n = 200",
+      "finalAnswer": "X cheaper when n > 250; X saves ₹ 300 a month at n = 300",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5105,12 +5105,12 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "difficulty": "Medium",
       "bloomSkill": "Applying",
       "questionText": "x litres of water are added to 80 litres of a 25% fertiliser solution. The solution is safe for plants only if it is at most 20% fertiliser. Find the values of x.",
-      "answer": "x ≥ 20",
+      "answer": "x ≥ 20 litres",
       "solutionSteps": [
         "[1 mark] 20/(80 + x) ≤ 0.2 ⇒ 20 ≤ 0.2(80 + x).",
         "[1 mark] 20 ≤ 16 + 0.2x ⇒ x ≥ 20."
       ],
-      "finalAnswer": "x ≥ 20",
+      "finalAnswer": "x ≥ 20 litres",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5130,12 +5130,12 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "difficulty": "Medium",
       "bloomSkill": "Applying",
       "questionText": "x mL of water is added to 600 mL of a 12% phenyl cleaner. A hospital wants the cleaner to be at most 8%. Find the values of x.",
-      "answer": "x ≥ 300",
+      "answer": "x ≥ 300 mL",
       "solutionSteps": [
         "[1 mark] 72/(600 + x) ≤ 0.08 ⇒ 72 ≤ 0.08(600 + x).",
         "[1 mark] 72 ≤ 48 + 0.08x ⇒ x ≥ 300."
       ],
-      "finalAnswer": "x ≥ 300",
+      "finalAnswer": "x ≥ 300 mL",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5155,12 +5155,12 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "difficulty": "Medium",
       "bloomSkill": "Applying",
       "questionText": "x kg of plain cement is added to 50 kg of a mix that has 30% waterproofing powder. The mix must have at most 24% powder. Find the values of x.",
-      "answer": "x ≥ 12.5",
+      "answer": "x ≥ 12.5 kg",
       "solutionSteps": [
         "[1 mark] 15/(50 + x) ≤ 0.24 ⇒ 15 ≤ 0.24(50 + x).",
         "[1 mark] 15 ≤ 12 + 0.24x ⇒ x ≥ 12.5."
       ],
-      "finalAnswer": "x ≥ 12.5",
+      "finalAnswer": "x ≥ 12.5 kg",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5462,14 +5462,14 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "format": "Short",
       "difficulty": "Medium",
       "bloomSkill": "Evaluating",
-      "questionText": "A state scheme gives a laptop to a student whose Class 12 percentage p is at least 75 and whose family income I (₹ lakh a year) satisfies 2I + 1 < 9. Riya's family income is a whole number of lakhs. Which incomes qualify, and does Riya qualify with p = 78 and I = 4?",
-      "answer": "I ∈ {0, 1, 2, 3}; Riya (I = 4) does not qualify",
+      "questionText": "A state scheme gives a laptop to a student whose Class 12 percentage p is at least 75 and whose family income I (₹ lakh a year) satisfies 2I + 1 < 9. Family incomes are counted in whole lakhs, at least 1. Which incomes qualify, and does Riya qualify with p = 78 and I = 4?",
+      "answer": "I ∈ {1, 2, 3}; Riya (I = 4) does not qualify",
       "solutionSteps": [
         "[1 mark] 2I + 1 < 9 ⇒ 2I < 8 ⇒ I < 4.",
-        "[1 mark] Whole-number incomes: I = 0, 1, 2, 3 (₹ lakh).",
+        "[1 mark] Whole-number incomes of at least 1 lakh: I = 1, 2, 3 (₹ lakh).",
         "[1 mark] Riya's p = 78 ≥ 75, but I = 4 is not below 4, so she does not qualify."
       ],
-      "finalAnswer": "I ∈ {0, 1, 2, 3}; Riya (I = 4) does not qualify",
+      "finalAnswer": "I ∈ {1, 2, 3}; Riya (I = 4) does not qualify",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5810,7 +5810,7 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "section": "D",
       "marks": 5,
       "format": "Long",
-      "difficulty": "Hard",
+      "difficulty": "Medium",
       "bloomSkill": "Analysing",
       "questionText": "A juice plant has 1,000 litres of a drink with 5% fruit pulp (costing ₹ 12 a litre) and can add a 25% pulp concentrate (₹ 40 a litre). The blend must contain more than 9% but less than 15% pulp. (i) Find the range of x, the litres of concentrate added. (ii) Between what amounts does the total cost of the blend lie?",
       "answer": "(i) 250 < x < 1,000 (ii) between ₹ 22,000 and ₹ 52,000 (both excluded)",
@@ -5841,15 +5841,15 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "difficulty": "Hard",
       "bloomSkill": "Analysing",
       "questionText": "A garment unit's weekly profit (₹ hundred) from x hundred shirts is P = −x² + 60x − 500. Its machines can make at most 35 hundred shirts a week. (i) For which x is the profit at least ₹ 30,000? (ii) Taking the capacity into account, which whole-number outputs meet this? (iii) Which of these outputs gives the largest profit, and what is it?",
-      "answer": "(i) 20 ≤ x ≤ 40 (ii) x = 20 to 35 (iii) x = 30, P = 400 (₹ hundred)",
+      "answer": "(i) 20 ≤ x ≤ 40 (ii) x = 20 to 35 (iii) x = 30, profit ₹ 40,000",
       "solutionSteps": [
         "[1 mark] (i) P ≥ 300 ⇒ x² − 60x + 800 ≤ 0.",
         "[1 mark] (x − 20)(x − 40) ≤ 0 ⇒ 20 ≤ x ≤ 40.",
         "[1 mark] (ii) With x ≤ 35: 20 ≤ x ≤ 35 (the upper bound 40 is above capacity); whole numbers 20 to 35.",
         "[1 mark] (iii) P = −(x − 30)² + 400 is largest at x = 30.",
-        "[1 mark] Largest profit at x = 30: P = 400 (₹ hundred)."
+        "[1 mark] Largest profit at x = 30: P = 400 (₹ hundred), that is ₹ 40,000."
       ],
-      "finalAnswer": "(i) 20 ≤ x ≤ 40 (ii) x = 20 to 35 (iii) x = 30, P = 400 (₹ hundred)",
+      "finalAnswer": "(i) 20 ≤ x ≤ 40 (ii) x = 20 to 35 (iii) x = 30, profit ₹ 40,000",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5866,18 +5866,18 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "section": "D",
       "marks": 5,
       "format": "Long",
-      "difficulty": "Hard",
+      "difficulty": "Medium",
       "bloomSkill": "Analysing",
       "questionText": "A bakery's daily profit (₹ hundred) from x trays of bread is P = −x² + 36x − 180. Its oven can bake at most 20 trays a day. (i) For which x is the profit positive? (ii) Taking the capacity into account, which whole-number outputs meet this? (iii) Which of these outputs gives the largest profit, and what is it?",
-      "answer": "(i) 6 < x < 30 (ii) x = 7 to 20 (iii) x = 18, P = 144 (₹ hundred)",
+      "answer": "(i) 6 < x < 30 (ii) x = 7 to 20 (iii) x = 18, profit ₹ 14,400",
       "solutionSteps": [
         "[1 mark] (i) P > 0 ⇒ x² − 36x + 180 < 0.",
         "[1 mark] (x − 6)(x − 30) < 0 ⇒ 6 < x < 30.",
         "[1 mark] (ii) With x ≤ 20: 6 < x ≤ 20 (the upper bound 30 is above capacity); whole numbers 7 to 20.",
         "[1 mark] (iii) P = −(x − 18)² + 144 is largest at x = 18.",
-        "[1 mark] Largest profit at x = 18: P = 144 (₹ hundred)."
+        "[1 mark] Largest profit at x = 18: P = 144 (₹ hundred), that is ₹ 14,400."
       ],
-      "finalAnswer": "(i) 6 < x < 30 (ii) x = 7 to 20 (iii) x = 18, P = 144 (₹ hundred)",
+      "finalAnswer": "(i) 6 < x < 30 (ii) x = 7 to 20 (iii) x = 18, profit ₹ 14,400",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -5897,15 +5897,15 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "difficulty": "Hard",
       "bloomSkill": "Analysing",
       "questionText": "A dairy's daily profit (₹ hundred) from x hundred litres of curd is P = −2x² + 80x − 600. Its cold store holds at most 22 hundred litres. (i) For which x is the profit at least ₹ 15,000? (ii) Taking the capacity into account, which whole-number outputs meet this? (iii) Which of these outputs gives the largest profit, and what is it?",
-      "answer": "(i) 15 ≤ x ≤ 25 (ii) x = 15 to 22 (iii) x = 20, P = 200 (₹ hundred)",
+      "answer": "(i) 15 ≤ x ≤ 25 (ii) x = 15 to 22 (iii) x = 20, profit ₹ 20,000",
       "solutionSteps": [
         "[1 mark] (i) P ≥ 150 ⇒ 2x² − 80x + 750 ≤ 0 ⇒ x² − 40x + 375 ≤ 0.",
         "[1 mark] (x − 15)(x − 25) ≤ 0 ⇒ 15 ≤ x ≤ 25.",
         "[1 mark] (ii) With x ≤ 22: 15 ≤ x ≤ 22 (the upper bound 25 is above capacity); whole numbers 15 to 22.",
         "[1 mark] (iii) P = −2(x − 20)² + 200 is largest at x = 20.",
-        "[1 mark] Largest profit at x = 20: P = 200 (₹ hundred)."
+        "[1 mark] Largest profit at x = 20: P = 200 (₹ hundred), that is ₹ 20,000."
       ],
-      "finalAnswer": "(i) 15 ≤ x ≤ 25 (ii) x = 15 to 22 (iii) x = 20, P = 200 (₹ hundred)",
+      "finalAnswer": "(i) 15 ≤ x ≤ 25 (ii) x = 15 to 22 (iii) x = 20, profit ₹ 20,000",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6036,15 +6036,15 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "format": "Case-Based",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "A city taxi charges ₹ 60 for the first 2 km and ₹ 18 for every km after that. A ride-share app charges a flat ₹ 25 booking fee plus ₹ 15 per km for the whole distance. Let d (d > 2) be the length of a ride in km. Based on the above information, answer the following questions: (i) Write the taxi fare for a ride of d km. (ii) For which rides is the app cheaper than the taxi? (iii)(a) Ira can spend at most ₹ 400 on a taxi. What is the longest ride (in whole km) she can take?",
-      "answer": "(i) ₹ (18d + 24) (ii) d > 1/3, so every ride with d > 2 km (iii)(a) 20 km",
+      "questionText": "A city taxi charges ₹ 60 for the first 2 km and ₹ 18 for every km after that. A ride-share app charges a flat ₹ 70 booking fee plus ₹ 15 per km for the whole distance. Let d (d > 2) be the length of a ride in km. Based on the above information, answer the following questions: (i) Write the taxi fare for a ride of d km. (ii) For which rides is the app cheaper than the taxi? (iii)(a) Ira can spend at most ₹ 400 on a taxi. What is the longest ride (in whole km) she can take?",
+      "answer": "(i) ₹ (18d + 24) (ii) d > 46/3, that is rides longer than about 15.3 km (iii)(a) 20 km",
       "solutionSteps": [
         "[1 mark] (i) Taxi fare = 60 + 18(d − 2) = 18d + 24 (₹).",
-        "[1 mark] (ii) 25 + 15d < 18d + 24 ⇒ 1 < 3d ⇒ d > 1/3: every ride over 2 km is cheaper on the app.",
+        "[1 mark] (ii) 70 + 15d < 18d + 24 ⇒ 46 < 3d ⇒ d > 46/3 ≈ 15.33: only rides longer than about 15.3 km are cheaper on the app.",
         "[1 mark] (iii)(a) 18d + 24 ≤ 400 ⇒ 18d ≤ 376 ⇒ d ≤ 376/18 ≈ 20.89.",
         "[1 mark] So the longest ride in whole km is 20 km."
       ],
-      "finalAnswer": "(i) ₹ (18d + 24) (ii) d > 1/3, so every ride with d > 2 km (iii)(a) 20 km",
+      "finalAnswer": "(i) ₹ (18d + 24) (ii) d > 46/3, that is rides longer than about 15.3 km (iii)(a) 20 km",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
@@ -6063,15 +6063,15 @@ export const C12A_NUMERICAL_INEQUALITIES_AUTHORED: C12AAuthoredRow[] = [
       "format": "Case-Based",
       "difficulty": "Medium",
       "bloomSkill": "Applying",
-      "questionText": "A city taxi charges ₹ 60 for the first 2 km and ₹ 18 for every km after that. A ride-share app charges a flat ₹ 25 booking fee plus ₹ 15 per km for the whole distance. Let d (d > 2) be the length of a ride in km. Based on the above information, answer the following questions: (i) Write the taxi fare for a ride of d km. (ii) For which rides is the app cheaper than the taxi? (iii)(b) For a ride whose taxi fare is between ₹ 240 and ₹ 330 (both included), find the possible distances.",
-      "answer": "(i) ₹ (18d + 24) (ii) d > 1/3, so every ride with d > 2 km (iii)(b) 12 ≤ d ≤ 17",
+      "questionText": "A city taxi charges ₹ 60 for the first 2 km and ₹ 18 for every km after that. A ride-share app charges a flat ₹ 70 booking fee plus ₹ 15 per km for the whole distance. Let d (d > 2) be the length of a ride in km. Based on the above information, answer the following questions: (i) Write the taxi fare for a ride of d km. (ii) For which rides is the app cheaper than the taxi? (iii)(b) For a ride whose taxi fare is between ₹ 240 and ₹ 330 (both included), find the possible distances.",
+      "answer": "(i) ₹ (18d + 24) (ii) d > 46/3, that is rides longer than about 15.3 km (iii)(b) 12 ≤ d ≤ 17",
       "solutionSteps": [
         "[1 mark] (i) Taxi fare = 60 + 18(d − 2) = 18d + 24 (₹).",
-        "[1 mark] (ii) 25 + 15d < 18d + 24 ⇒ 1 < 3d ⇒ d > 1/3: every ride over 2 km is cheaper on the app.",
+        "[1 mark] (ii) 70 + 15d < 18d + 24 ⇒ 46 < 3d ⇒ d > 46/3 ≈ 15.33: only rides longer than about 15.3 km are cheaper on the app.",
         "[1 mark] (iii)(b) 240 ≤ 18d + 24 ≤ 330 ⇒ 216 ≤ 18d ≤ 306.",
         "[1 mark] ⇒ 12 ≤ d ≤ 17 (km)."
       ],
-      "finalAnswer": "(i) ₹ (18d + 24) (ii) d > 1/3, so every ride with d > 2 km (iii)(b) 12 ≤ d ≤ 17",
+      "finalAnswer": "(i) ₹ (18d + 24) (ii) d > 46/3, that is rides longer than about 15.3 km (iii)(b) 12 ≤ d ≤ 17",
       "isCompetencyBased": true,
       "origin": "lt-generated",
       "questionProvenance": "authored",
