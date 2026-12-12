@@ -678,7 +678,11 @@ function c12Plain(text) {
   // fractions (innermost first) and roots
   for (let i = 0; i < 6; i += 1) {
     const before = t;
-    t = t.replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, (m, a, b) => `${SIMPLE_TOKEN.test(a.trim()) ? a.trim() : '(' + a.trim() + ')'}/${SIMPLE_TOKEN.test(b.trim()) ? b.trim() : '(' + b.trim() + ')'}`);
+    t = t.replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, (m, a, b, off, whole) => {
+      const f = `${SIMPLE_TOKEN.test(a.trim()) ? a.trim() : '(' + a.trim() + ')'}/${SIMPLE_TOKEN.test(b.trim()) ? b.trim() : '(' + b.trim() + ')'}`;
+      // a coefficient fraction (`\\frac{1}{2}\\log|x|`, `\\frac{1}{2}x^{2}`) must stay ONE factor: "1/2log|x|" would read as 1/(2log|x|)
+      return /^\s*(?:[A-Za-z(|\\[]|\d)/.test(whole.slice(off + m.length)) ? '(' + f + ')' : f;
+    });
     t = t.replace(/\\sqrt\s*\[([^\]]*)\]\s*\{([^{}]*)\}/g, (m, n, x) => `(${x.trim()})^(1/${n.trim()})`);
     t = t.replace(/\\sqrt\s*\{([^{}]*)\}/g, (m, x) => (SIMPLE_TOKEN.test(x.trim()) ? '√' + x.trim() : '√(' + x.trim() + ')'));
     t = t.replace(/\^\s*\{([^{}]*)\}/g, (m, e) => (SIMPLE_TOKEN.test(e.trim()) ? '^' + e.trim() : '^(' + e.trim() + ')'));
@@ -692,6 +696,12 @@ function c12Plain(text) {
   t = t.replace(/\bRs\.?\s*/g, '₹').replace(/₹\s+/g, '₹').replace(/\s+%/g, '%');
   return t.replace(/\s+/g, ' ').trim();
 }
+/* "When unsure, SKIP": a Class 12 MISMATCH is only ever reported between two purely numeric keys. A symbolic key (letters: `\\frac{1}{2}\\log|x| + C`
+   vs `log|x|/2 + C`, `x²/2` vs `\\frac{1}{2}x^{2}`) can only be compared as text here, and text can not tell two equal expressions apart. */
+const C12_LHS = /^\s*[A-Za-z][A-Za-z0-9_']*(?:\([^)]*\))?\s*=\s*/;
+const C12_NUMERIC = /^[\d\s.,+\-*×÷·/^()%₹√π±°=<>≤≥≠∞]*$/;
+const c12IsNumeric = (plain) => C12_NUMERIC.test(String(plain).replace(C12_LHS, ''));
+const c12SkipIfSymbolic = (verdict, s, k) => (verdict === 'mismatch' && !(c12IsNumeric(s) && c12IsNumeric(k)) ? 'skip' : verdict);
 const c12Squash = (t) => String(t).replace(/\s+/g, '').toLowerCase();
 const isC12 = (opts) => !!opts && opts.examClass === 12;
 
@@ -700,14 +710,14 @@ function compareFinalAnswerRaw(studentText, keyText, opts) {
   const s = c12Plain(studentText);
   const k = c12Plain(keyText);
   if (s && k && c12Squash(s) === c12Squash(k)) return 'match'; // the same plain form on both sides (covers √, π, ±, matrices the numeric read skips)
-  return compareFinalAnswerRawBase(s, k);
+  return c12SkipIfSymbolic(compareFinalAnswerRawBase(s, k), s, k);
 }
 function compareFinalAnswer(studentText, keyText, opts) {
   if (!isC12(opts)) return compareFinalAnswerBase(studentText, keyText);
   const s = c12Plain(studentText);
   const k = c12Plain(keyText);
   if (s && k && c12Squash(s) === c12Squash(k)) return 'match';
-  return compareFinalAnswerBase(s, k);
+  return c12SkipIfSymbolic(compareFinalAnswerBase(s, k), s, k);
 }
 function equivalentFinalValue(studentText, keyText, opts = {}) {
   if (!isC12(opts)) return equivalentFinalValueBase(studentText, keyText, opts);

@@ -4,6 +4,7 @@
 // No model, no network: an in-memory Firestore, the REAL entitlement gate, a fixture manifest with one Class 10 paper and one Class 12 paper
 // per family (the real C12 manifest comes from lane C12-TS-PAPERS-1; an ABSENT file must mean "no Class 12 papers").
 
+process.env.GRADING_LOCATE_DISABLED = '1'; // the e2e below stubs ONE model reply per call; the locate step is tested in locate.test.cjs
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -368,4 +369,109 @@ test('verify (Class 10): a request without examClass is byte-identical - LaTeX k
 test('verify: c12Plain is idempotent and leaves plain text alone', () => {
   for (const t of ['x = 4', '12.5%', '₹1,21,000', '√3', 'a/b']) assert.equal(V.c12Plain(V.c12Plain(t)), V.c12Plain(t));
   assert.equal(V.c12Plain('x = 4'), 'x = 4');
+});
+
+/* ── F1: a Class 12 MISMATCH is never reported for a symbolic key (coefficient fractions, derivatives, matrices) ─────────────────────── */
+
+const cmp12 = (a, b) => [V.compareFinalAnswer(a, b, C12), V.compareFinalAnswerRaw(a, b, C12), V.compareFinalAnswer(b, a, C12)];
+const notMismatch = (a, b, why) => { for (const v of cmp12(a, b)) assert.notEqual(v, 'mismatch', `${why || ''} ${JSON.stringify([a, b])}`); };
+
+test('verify (Class 12): a coefficient fraction stays ONE factor, and a correct alternative form is never a MISMATCH', () => {
+  assert.equal(V.c12Plain('\\frac{1}{2}\\log|x| + C'), '(1/2)log|x| + C');
+  assert.equal(V.c12Plain('\\frac{1}{2}x^{2}'), '(1/2)x^2');
+  assert.equal(V.c12Plain('\\frac{1}{10}\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}'), '(1/10)[1,2;3,4]');
+  assert.equal(V.c12Plain('\\frac{3}{4}'), '3/4', 'a bare fraction is unchanged');
+  notMismatch('log|x|/2 + C', '\\frac{1}{2}\\log|x| + C');
+  notMismatch('\\frac{1}{2}\\log|x| + C', 'log|x|/2 + C');
+  notMismatch('x²/2', '\\frac{1}{2}x^{2}');
+  notMismatch('0.5x^2', '\\frac{1}{2}x^{2}');
+  notMismatch('\\frac{x^{2}}{2} + C', '\\frac{1}{2}x^{2} + C');
+  notMismatch('\\frac{1}{3}\\sin 3x + C', 'sin(3x)/3 + C');
+  notMismatch('(1/2)(x + 1)', '\\frac{1}{2}(x+1)');
+  // identical keys still match, and a purely numeric wrong answer is still a mismatch
+  assert.equal(V.compareFinalAnswer('\\frac{1}{2}\\log|x|+C', '\\frac{1}{2}\\log|x| + C', C12), 'match');
+  assert.equal(V.compareFinalAnswer('0.7', '\\frac{1}{2}', C12), 'mismatch');
+  assert.equal(V.compareFinalAnswer('x = 5', 'x = 4', C12), 'mismatch', 'a bare variable on the left is still numeric');
+  assert.equal(V.compareFinalAnswer('x = 5', 'x = \\frac{1}{2}', C12), 'mismatch');
+});
+
+test('verify (Class 12): F3 - a scalar-factor matrix key (A^{-1} = \\frac{1}{10}[...]) is SKIP, never a mismatch', () => {
+  const key = 'A^{-1} = \\frac{1}{10}\\begin{bmatrix} 4 & -2 \\\\ -3 & 1 \\end{bmatrix}';
+  for (const stu of ['\\begin{bmatrix} 0.4 & -0.2 \\\\ -0.3 & 0.1 \\end{bmatrix}', '1/10 [4,-2;-3,1]', '\\frac{1}{10}\\begin{bmatrix} 4 & -2 \\\\ -3 & 1 \\end{bmatrix}']) notMismatch(stu, key, 'scalar-factor matrix');
+  assert.equal(V.compareFinalAnswer('\\begin{bmatrix} 0.4 & -0.2 \\\\ -0.3 & 0.1 \\end{bmatrix}', key, C12), 'skip');
+  notMismatch('[[1,2],[3,4]]', '\\begin{bmatrix}1&5\\\\3&4\\end{bmatrix}', 'matrices are compared as text only: match or skip');
+});
+
+// The real Class 12 banks (src/data/questionBanks/class12): every finalAnswer with a fraction coefficient before a letter / bracket / digit.
+const BANK_DIR = path.join(__dirname, '..', '..', 'src', 'data', 'questionBanks', 'class12');
+function bankKeys() {
+  const out = new Set();
+  const walk = (d) => {
+    for (const f of fs.readdirSync(d, { withFileTypes: true })) {
+      const p = path.join(d, f.name);
+      if (f.isDirectory()) walk(p);
+      else if (/\.ts$/.test(f.name)) {
+        for (const m of fs.readFileSync(p, 'utf8').matchAll(/finalAnswer:\s*"((?:[^"\\]|\\.)*)"/g)) {
+          let v; try { v = JSON.parse('"' + m[1] + '"'); } catch { continue; }
+          if (/\\d?frac\{[^{}]*\}\{[^{}]*\}\s*(?:[A-Za-z(|\\[]|\d)/.test(v)) out.add(v);
+        }
+      }
+    }
+  };
+  walk(BANK_DIR);
+  return [...out];
+}
+test('verify (Class 12): every REAL bank key with a coefficient fraction vs its plain-slash student form is never a MISMATCH', { skip: !fs.existsSync(BANK_DIR) }, () => {
+  const keys = bankKeys();
+  assert.ok(keys.length >= 17, `expected at least the 17 coefficient-fraction keys, found ${keys.length}`);
+  for (const key of keys) {
+    const slash = key.replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)'); // a student's "(a)/(b)" way of writing it
+    const decimal = key.replace(/\\d?frac\{1\}\{2\}/g, '0.5');
+    for (const stu of [slash, decimal, key]) notMismatch(stu, key, 'bank key');
+  }
+});
+
+/* ── F2: end to end - an admitted Class 12 series question reaches verify with examClass 12 (and a Class 10 control does not) ───────── */
+
+const { createCheckSolutionRoute } = require('../routes/checkSolution.cjs');
+function gradeRoute(reply) {
+  const calls = [];
+  let captured = null;
+  const route = createCheckSolutionRoute({
+    sendJson: (_res, status, body) => { captured = { status, body }; },
+    readJson: async (req) => req,
+    callGemini: async (model, contents) => { calls.push(contents); return { text: JSON.stringify(reply), raw: {} }; },
+    GEMINI_MODEL: 'test-model', ACTIVE_PROVIDER: 'test', isStubMode: () => false,
+    extractJsonObjectFromText: (t) => { try { const v = JSON.parse(t); return v && typeof v === 'object' ? v : null; } catch { return null; } },
+    buildGeminiImagePart: () => ({ inlineData: {} }), validateMentorImagePayload: () => ({ ok: true }), makeFenceNonce: () => 'testnonce',
+  });
+  return { route, calls, body: () => captured && captured.body };
+}
+const E2E_REPLY = {
+  results: [{ qNumber: 1, studentFinalAnswer: '0.5', finalAnswerCorrect: true, annotatedSteps: [{ description: 'Answer', studentWork: '0.5', status: 'correct', marksAwarded: 1, marksDeducted: 0, teacherAnnotation: 'ok', mistakeType: null, correctedWorking: null }] }],
+  summary: 'ok',
+};
+const e2eReq = (extra) => ({ worksheetId: 'fm-tsc12s-1--abc', imageBase64: 'BASE64', imageMimeType: 'application/pdf', subject: 'Maths', questions: [{ qNumber: 1, marks: 1, questionText: 'Find sin 30 degrees.', finalAnswer: '\\frac{1}{2}' }], ...extra });
+const textOf = (h) => h.calls[0][0].parts.filter((p) => typeof p.text === 'string').map((p) => p.text).join('');
+
+test('F2 e2e: an admitted Class 12 request is stamped examClass 12 server-side -> Class 12 prompt AND the LaTeX-aware key check (full marks for 0.5 vs \\frac{1}{2})', async () => {
+  const h = gradeRoute(E2E_REPLY);
+  await h.route.handleGradeWorksheet(e2eReq({ lazytopperTestSeriesCheck: { paperKey: 'TS-C12S-FM1', examClass: 12 } }), {});
+  assert.match(textOf(h), /CBSE Class 12 board examiner/, 'the checkSolution stamp reaches the prompt');
+  const r = h.body().results[0];
+  assert.equal(r.marksAwarded, 1, 'postprocess c12Opt reaches compareFinalAnswer: 0.5 equals \\frac{1}{2}, no 0.5 cap');
+});
+
+test('F2 e2e: a client-sent examClass is IGNORED without admission, and the Class 10 control is capped exactly as before (no LaTeX read)', async () => {
+  const h = gradeRoute(E2E_REPLY);
+  const req = e2eReq({});
+  req.questions[0].examClass = 12; // a client forging the flag
+  await h.route.handleGradeWorksheet(req, {});
+  assert.match(textOf(h), /CBSE Class 10 board examiner/);
+  assert.doesNotMatch(textOf(h), /Class 12/);
+  assert.ok(h.body().results[0].marksAwarded < 1, 'Class 10 reads the LaTeX key as a mismatch and withholds full marks, as today');
+  const ctl = gradeRoute(E2E_REPLY);
+  await ctl.route.handleGradeWorksheet(e2eReq({ lazytopperTestSeriesCheck: { paperKey: 'TS-CT-M01', used: 1, left: 1, checksPerPaper: 2 } }), {});
+  assert.match(textOf(ctl), /CBSE Class 10 board examiner/);
+  assert.ok(ctl.body().results[0].marksAwarded < 1);
 });
