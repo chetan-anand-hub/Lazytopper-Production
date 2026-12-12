@@ -453,7 +453,7 @@ function unitsIn(text) {
  * student's answer. Everything else is 'match' or 'skip' (a skip never costs a mark).
  * @returns {'match'|'mismatch'|'skip'}
  */
-function compareFinalAnswer(studentText, keyText) {
+function compareFinalAnswerBase(studentText, keyText) {
   const first = compareFinalAnswerRaw(studentText, keyText);
   if (first !== 'mismatch') return first;
   // GRADER-FIX (examiner gap): a "mismatch" read off the WRITTEN FORM is retried on the VALUE —
@@ -523,7 +523,7 @@ function valueForm(text, opts = {}) {
   });
   return t;
 }
-function compareFinalAnswerRaw(studentText, keyText) {
+function compareFinalAnswerRawBase(studentText, keyText) {
   const key = String(keyText == null ? '' : keyText);
   const stu = String(studentText == null ? '' : studentText);
   if (!key.trim() || !stu.trim()) return 'skip';
@@ -628,7 +628,7 @@ function workingGivesKey(studentText, k) {
  *   give the key's value too (workingGivesKey) — used for the step the guard gives back.
  * @returns {'equivalent'|'different'|'skip'}
  */
-function equivalentFinalValue(studentText, keyText, opts = {}) {
+function equivalentFinalValueBase(studentText, keyText, opts = {}) {
   // Review round 1 (item 4): a key of more than one line ("x = 4\nx = −4") is several values — never one.
   if (String(keyText == null ? '' : keyText).split(/\n/).filter((l) => l.trim()).length !== 1) return 'skip';
   const s = finalValueParsed(studentText);
@@ -653,4 +653,75 @@ function equivalentFinalValue(studentText, keyText, opts = {}) {
   return workingGivesKey(studentText, k);
 }
 
-module.exports = { normaliseExpr, evaluate, falseEqualities, compareFinalAnswer, numbersIn, fudgedFactorisation, parseQuadratic, parseFactorised, equivalentFinalValue };
+/* ── C12-TS-SERVER-1 · FU-C12-VERIFY-LATEX ─────────────────────────────────────────────────────────────
+   Class 12 keys are LaTeX (`\frac{1}{2}`, `x^{2}`, `\sqrt{3}`, `\begin{pmatrix}…`), which the Class 10 comparisons above cannot read (they
+   see "1", "2" inside braces, or skip a key with a backslash). `c12Plain` rewrites BOTH sides to one plain form, and ONLY a request graded as
+   Class 12 (`opts.examClass === 12`, set server-side from the manifest family - never from the client) goes through it. Every function
+   below is the old function untouched when `opts.examClass` is absent: Class 10 output is byte-identical. */
+const SIMPLE_TOKEN = /^[A-Za-z0-9.]+$/;
+const C12_SYMBOLS = Object.freeze({ times: '×', cdot: '·', div: '÷', pi: 'π', pm: '±', mp: '∓', infty: '∞', leq: '≤', le: '≤', geq: '≥', ge: '≥', neq: '≠', ne: '≠', circ: '°', theta: 'θ', rightarrow: '→', Rightarrow: '⇒', therefore: '∴' });
+function c12SuperscriptOf(run) {
+  const body = run.split('').map((c) => SUPERSCRIPT[c]).join('');
+  return /^-?\d$/.test(body) ? '^' + body : '^(' + body + ')';
+}
+/** PURE. LaTeX / unicode-math -> one plain form (see above). Idempotent. */
+function c12Plain(text) {
+  let t = String(text == null ? '' : text);
+  if (!t) return t;
+  t = t.replace(/\$+/g, '').replace(/\\[()[\]]/g, '');
+  // matrices / vectors: \begin{pmatrix} a & b \\ c & d \end{pmatrix} -> [a,b;c,d]; [[a,b],[c,d]] -> [a,b;c,d]
+  t = t.replace(/\\begin\{[pbvBV]?matrix\}([\s\S]*?)\\end\{[pbvBV]?matrix\}/g, (m, body) => '[' + body.trim().split(/\\\\/).map((r) => r.split('&').map((c) => c.trim()).join(',')).join(';') + ']');
+  t = t.replace(/\\left|\\right/g, '').replace(/\\(?:quad|qquad)/g, ' ').replace(/\\[,;:! ]/g, ' ');
+  t = t.replace(/\\(?:text|mathrm|mathbf|textbf|operatorname|mathit)\{([^{}]*)\}/g, '$1');
+  t = t.replace(/\\(?:vec|overrightarrow|hat|bar|overline)\{([^{}]*)\}/g, '$1');
+  t = t.replace(/\[\s*\[([^[\]]*(?:\]\s*,\s*\[[^[\]]*)*)\]\s*\]/g, (m, inner) => '[' + inner.replace(/\]\s*,\s*\[/g, ';') + ']');
+  // fractions (innermost first) and roots
+  for (let i = 0; i < 6; i += 1) {
+    const before = t;
+    t = t.replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, (m, a, b, off, whole) => {
+      const f = `${SIMPLE_TOKEN.test(a.trim()) ? a.trim() : '(' + a.trim() + ')'}/${SIMPLE_TOKEN.test(b.trim()) ? b.trim() : '(' + b.trim() + ')'}`;
+      // a coefficient fraction (`\\frac{1}{2}\\log|x|`, `\\frac{1}{2}x^{2}`) must stay ONE factor: "1/2log|x|" would read as 1/(2log|x|)
+      return /^\s*(?:[A-Za-z(|\\[]|\d)/.test(whole.slice(off + m.length)) ? '(' + f + ')' : f;
+    });
+    t = t.replace(/\\sqrt\s*\[([^\]]*)\]\s*\{([^{}]*)\}/g, (m, n, x) => `(${x.trim()})^(1/${n.trim()})`);
+    t = t.replace(/\\sqrt\s*\{([^{}]*)\}/g, (m, x) => (SIMPLE_TOKEN.test(x.trim()) ? '√' + x.trim() : '√(' + x.trim() + ')'));
+    t = t.replace(/\^\s*\{([^{}]*)\}/g, (m, e) => (SIMPLE_TOKEN.test(e.trim()) ? '^' + e.trim() : '^(' + e.trim() + ')'));
+    t = t.replace(/_\s*\{([^{}]*)\}/g, (m, e) => '_' + e.trim());
+    if (t === before) break;
+  }
+  t = t.replace(/\\%/g, '%').replace(/\\([A-Za-z]+)/g, (m, w) => (Object.prototype.hasOwnProperty.call(C12_SYMBOLS, w) ? C12_SYMBOLS[w] : w));
+  t = t.replace(/[{}]/g, '');
+  t = t.replace(SUPERSCRIPT_RUN, (run) => c12SuperscriptOf(run));
+  t = t.replace(/√\(\s*([A-Za-z0-9.]+)\s*\)/g, '√$1'); // √(3) = √3
+  t = t.replace(/\bRs\.?\s*/g, '₹').replace(/₹\s+/g, '₹').replace(/\s+%/g, '%');
+  return t.replace(/\s+/g, ' ').trim();
+}
+/* "When unsure, SKIP": a Class 12 MISMATCH is only ever reported between two purely numeric keys. A symbolic key (letters: `\\frac{1}{2}\\log|x| + C`
+   vs `log|x|/2 + C`, `x²/2` vs `\\frac{1}{2}x^{2}`) can only be compared as text here, and text can not tell two equal expressions apart. */
+const C12_LHS = /^\s*[A-Za-z][A-Za-z0-9_']*(?:\([^)]*\))?\s*=\s*/;
+const C12_NUMERIC = /^[\d\s.,+\-*×÷·/^()%₹√π±°=<>≤≥≠∞]*$/;
+const c12IsNumeric = (plain) => C12_NUMERIC.test(String(plain).replace(C12_LHS, ''));
+const c12SkipIfSymbolic = (verdict, s, k) => (verdict === 'mismatch' && !(c12IsNumeric(s) && c12IsNumeric(k)) ? 'skip' : verdict);
+const c12Squash = (t) => String(t).replace(/\s+/g, '').toLowerCase();
+const isC12 = (opts) => !!opts && opts.examClass === 12;
+
+function compareFinalAnswerRaw(studentText, keyText, opts) {
+  if (!isC12(opts)) return compareFinalAnswerRawBase(studentText, keyText);
+  const s = c12Plain(studentText);
+  const k = c12Plain(keyText);
+  if (s && k && c12Squash(s) === c12Squash(k)) return 'match'; // the same plain form on both sides (covers √, π, ±, matrices the numeric read skips)
+  return c12SkipIfSymbolic(compareFinalAnswerRawBase(s, k), s, k);
+}
+function compareFinalAnswer(studentText, keyText, opts) {
+  if (!isC12(opts)) return compareFinalAnswerBase(studentText, keyText);
+  const s = c12Plain(studentText);
+  const k = c12Plain(keyText);
+  if (s && k && c12Squash(s) === c12Squash(k)) return 'match';
+  return c12SkipIfSymbolic(compareFinalAnswerBase(s, k), s, k);
+}
+function equivalentFinalValue(studentText, keyText, opts = {}) {
+  if (!isC12(opts)) return equivalentFinalValueBase(studentText, keyText, opts);
+  return equivalentFinalValueBase(c12Plain(studentText), c12Plain(keyText), opts);
+}
+
+module.exports = { c12Plain, compareFinalAnswerRaw, normaliseExpr, evaluate, falseEqualities, compareFinalAnswer, numbersIn, fudgedFactorisation, parseQuadratic, parseFactorised, equivalentFinalValue };

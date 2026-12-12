@@ -59,6 +59,8 @@ function coveringPackIds(sku, target) {
   if (sku === 'pack_cbq') return [`pack_cbq:${target}`];
   // TS-PACK-1: the Test Series Pack is covered by nothing but itself (it is NOT the bundle's fallback below).
   if (sku === 'test_series') return ['test_series:all'];
+  // C12-TS-SERVER-1: a Class 12 series is covered by nothing but its own packId (Board Pass / Class 10 series / the other family never cover it).
+  if (sku === 'test_series_c12_std' || sku === 'test_series_c12_app') return [`${sku}:all`];
   if (sku === 'pack_subject') return [...subjectIds(target), bundle];
   return [bundle, ...PACK_SUBJECTS.flatMap(subjectIds)];
 }

@@ -13,7 +13,7 @@ const own = (...ids) => ids.map((packId) => ({ packId }));
 test('prices and target kinds are the owner-confirmed table', () => {
   assert.deepEqual(
     Object.fromEntries(Object.entries(P.PACK_PRODUCTS).map(([k, v]) => [k, [v.priceInr, v.needsTarget]])),
-    { pack_chapter: [49, 'chapter'], pack_mock: [99, 'subject'], pack_subject: [199, 'subject'], pack_bundle: [299, null], pack_cbq: [199, 'subject'], test_series: [999, null] },
+    { pack_chapter: [49, 'chapter'], pack_mock: [99, 'subject'], pack_subject: [199, 'subject'], pack_bundle: [299, null], pack_cbq: [199, 'subject'], test_series: [999, null], test_series_c12_std: [999, null], test_series_c12_app: [999, null] },
   );
   assert.ok(Object.isFrozen(P.PACK_PRODUCTS) && Object.isFrozen(P.PACK_CHAPTERS));
 });

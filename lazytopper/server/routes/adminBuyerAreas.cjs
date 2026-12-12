@@ -43,7 +43,7 @@ const MAX_DAYS = 180;
 const READ_CAP = 2000;
 const GUEST_READ_CAP = 300;
 const GUEST_STATUSES = Object.freeze(['paid_unclaimed', 'claimed']);
-const PRODUCTS = Object.freeze(['pass', 'test_series', 'pack', 'cbq', 'topup', 'other']);
+const PRODUCTS = Object.freeze(['pass', 'test_series', 'test_series_c12', 'pack', 'cbq', 'topup', 'other']);
 const NO_STORE = Object.freeze({ 'Cache-Control': 'no-store' });
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -53,6 +53,7 @@ const msOf = (v) => (v instanceof Date ? v.getTime() : v && typeof v.toMillis ==
 function productOf(passType) {
   if (passType === 'month' || passType === 'till_boards') return 'pass';
   if (passType === 'test_series') return 'test_series';
+  if (passType === 'test_series_c12_std' || passType === 'test_series_c12_app') return 'test_series_c12'; // C12-TS-SERVER-1: Class 12 Maths Test Series (Standard / Applied), never mixed with Class 10
   if (passType === 'pack_cbq') return 'cbq';
   if (typeof passType === 'string' && passType.startsWith('pack_')) return 'pack';
   if (typeof passType === 'string' && passType.startsWith('topup_')) return 'topup';

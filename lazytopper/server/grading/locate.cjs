@@ -88,10 +88,11 @@ const LOCATE_RESPONSE_SCHEMA = Object.freeze({
 
 /** The locate request's contents: the question list (fenced) + the document. */
 function buildLocateContents({ questions, document, nonce, buildGeminiImagePart }) {
+  const examClass = questions.some((q) => q && q.examClass === 12) ? '12' : '10'; // C12-TS-SERVER-1: the class word only
   const mime = String((document && document.imageMimeType) || 'application/pdf');
   const what = mime === 'application/pdf' ? 'PDF' : 'image';
   const text =
-    'The attached ' + what + ' holds a CBSE Class 10 student\'s handwritten answers to some of the questions listed below. ' +
+    'The attached ' + what + ' holds a CBSE Class ' + examClass + ' student\'s handwritten answers to some of the questions listed below. ' +
     'Students often answer in a DIFFERENT ORDER from the paper, number their answers their OWN way (1), 2), (a) …) or not at all, and continue an answer on a later page. ' +
     'Do NOT grade anything. Only find the answers.\n\n' +
     fencedNotInstructionsPrompt(nonce) + '\n\n' +
