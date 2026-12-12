@@ -132,7 +132,12 @@ function readVercelConfig(): { redirects: Rule[]; rewrites: Rule[] } {
   const raw = JSON.parse(readFileSync(VERCEL_JSON, "utf8"));
   return {
     redirects: (raw.redirects ?? []) as Rule[],
-    rewrites: (raw.rewrites ?? []) as Rule[],
+    // STAGING-API-ORIGIN-1 — a CONDITIONAL rule (`has` / `missing`) never applies to the plain
+    // request this model resolves (no cookie; host www.lazytopper.com), so it is left out: the
+    // two staging proxies require a `.vercel.app` host AND the `lt_api_staging` cookie.
+    rewrites: ((raw.rewrites ?? []) as Array<Rule & { has?: unknown; missing?: unknown }>).filter(
+      (w) => w.has === undefined && w.missing === undefined,
+    ),
   };
 }
 
