@@ -6,7 +6,7 @@
  */
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
-import { C12_CHECKS_SELLING_LINE, c12ChecksShort } from "./c12Products";
+import { C12_CHECKS_SELLING_LINE, c12ChecksShort } from "./c12ChecksCopy";
 import { readC12Entry } from "./c12Ownership";
 import { isFullPaperKey, recheckOffered } from "../checksPolicy/checksPolicy";
 import PaperCheckExtras, { paperChecksView, type MineChecks } from "../../components/paperChecks/PaperCheckExtras";
