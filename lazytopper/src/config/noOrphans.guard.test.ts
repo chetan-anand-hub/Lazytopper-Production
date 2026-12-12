@@ -56,10 +56,8 @@ export const ALLOWED_ORPHANS: Record<string, string> = {
   "src/components/startHere/startHereAvailabilitySource.ts": "QP-SCORECARD-2 D3: build-time source of startHereAvailability.generated.ts - read only by scripts/generateStartHereAvailability.mjs and the drift guard in startHereBank.test.ts; the live app imports the generated file",
   "src/lib/testSeries/focusSetDraw.ts": "TS-THEMES-1 (23 Nov 2026): the one-time draw + theme rules of the Test Series focus sets - read only by focusSets.guard.test.ts (write mode creates focusSetIds.json / server testSeriesFocusSets.json; guard mode re-checks every pinned set against the rules); the live app builds each set from its pins (pinnedFocusSet.ts)",
   // C12-CURRICULUM-1 (10 Dec 2026): Class 12 curriculum registry. No live importer until C12-SURFACE-1 wires it behind a flag; read by its own tests. Remove these entries when wired: [FU-C12-REGISTRY-WIRE].
-  "src/curriculum/types.ts": "Class 12 curriculum registry (C12-CURRICULUM-1); read by src/curriculum tests until C12-SURFACE-1 wires it; [FU-C12-REGISTRY-WIRE]",
+  // C12-TS-UI-1: types.ts, class12Maths.ts and class12MathsBanned.ts are now live (the Class 12 Test Series catalogue reads the 041 unit marks).
   "src/curriculum/class10.ts": "Class 12 curriculum registry (C12-CURRICULUM-1); read by src/curriculum tests until C12-SURFACE-1 wires it; [FU-C12-REGISTRY-WIRE]",
-  "src/curriculum/class12Maths.ts": "Class 12 curriculum registry (C12-CURRICULUM-1); read by src/curriculum tests until C12-SURFACE-1 wires it; [FU-C12-REGISTRY-WIRE]",
-  "src/curriculum/class12MathsBanned.ts": "Class 12 curriculum registry (C12-CURRICULUM-1); read by src/curriculum tests until C12-SURFACE-1 wires it; [FU-C12-REGISTRY-WIRE]",
   "src/curriculum/index.ts": "Class 12 curriculum registry (C12-CURRICULUM-1); read by src/curriculum tests until C12-SURFACE-1 wires it; [FU-C12-REGISTRY-WIRE]",
 };
 
