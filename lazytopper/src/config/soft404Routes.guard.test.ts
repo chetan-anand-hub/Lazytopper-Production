@@ -286,7 +286,20 @@ describe("SOFT404-1 — everything except the shell rules is exactly as it was",
     // GOOGLE-REDIRECT-1 — the Firebase auth handler served from our own domain (reverse proxy,
     // Firebase "Best practices for using signInWithRedirect"), BEFORE every shell rule.
     const FIREBASE_HOSTING = "https://lazzyy-topper.firebaseapp.com";
-    expect(vercel.rewrites.slice(0, 6)).toEqual([
+    // STAGING-API-ORIGIN-1 — the two CONDITIONAL staging proxies sit first (first match wins). They
+    // need a `.vercel.app` host AND the `lt_api_staging=1` cookie (issued by middleware.ts only when
+    // the Preview variable LT_API_ORIGIN names staging), so production falls through to the two
+    // unconditional production proxies below, byte-identical to before.
+    const STAGING = "https://lazytopper-production-staging.up.railway.app";
+    const whenStaging = [
+      { type: "host", value: { suf: ".vercel.app" } },
+      { type: "cookie", key: "lt_api_staging", value: { eq: "1" } },
+    ];
+    expect(vercel.rewrites.slice(0, 2)).toEqual([
+      { source: "/api/:path*", has: whenStaging, destination: `${STAGING}/api/:path*` },
+      { source: "/shared-api/:path*", has: whenStaging, destination: `${STAGING}/shared-api/:path*` },
+    ]);
+    expect(vercel.rewrites.slice(2, 8)).toEqual([
       { source: "/api/:path*", destination: `${RAILWAY}/api/:path*` },
       { source: "/shared-api/:path*", destination: `${RAILWAY}/shared-api/:path*` },
       { source: `${RETIRED}/assets/:path(.*)`, destination: "/__asset-not-found__" },
@@ -294,7 +307,7 @@ describe("SOFT404-1 — everything except the shell rules is exactly as it was",
       { source: "/__/auth/:path*", destination: `${FIREBASE_HOSTING}/__/auth/:path*` },
       { source: "/__/firebase/:path*", destination: `${FIREBASE_HOSTING}/__/firebase/:path*` },
     ]);
-    expect(vercel.rewrites.length).toBe(6 + shellRules.length);
+    expect(vercel.rewrites.length).toBe(8 + shellRules.length);
     expect(vercel.headers.slice(0, 2)).toEqual([
       { source: "/__shell.html", headers: [{ key: "X-Robots-Tag", value: "noindex" }] },
       {

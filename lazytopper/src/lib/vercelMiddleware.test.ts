@@ -10,8 +10,13 @@ import middleware, {
   isDocumentRequest,
   pinAssetsToDeployment,
   serveRequest,
+  stagingApiCookie,
+  STAGING_API_ORIGIN,
+  STAGING_API_COOKIE_NAME,
   type PinEnv,
 } from "../../../middleware";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { PIN_REFRESH_PATH } from "./chunkReload";
 import { desktopVariantFile, paintPagesFor } from "../../scripts/seo/applyPrerendered";
 import { PAINT_PATHS } from "../../scripts/seo/loginPaint";
@@ -399,5 +404,89 @@ describe("SEO-5 PR-2 (D2) — each device gets its own capture of an advertised 
     for (const path of sitemapPaths()) {
       expect(desktopVariantPath(path)).toBe(`/${desktopVariantFile(path)}`);
     }
+  });
+});
+
+/**
+ * STAGING-API-ORIGIN-1 — a Preview deployment whose (branch-scoped) LT_API_ORIGIN names the staging
+ * Railway origin issues `lt_api_staging=1`; vercel.json's conditional rewrites then send that
+ * browser's /api and /shared-api calls to staging. Unset (production) changes NOTHING.
+ */
+describe("STAGING-API-ORIGIN-1 — the staging switch is inert unless the Preview variable names staging", () => {
+  const STAGING_COOKIE = `${STAGING_API_COOKIE_NAME}=1; Path=/; Secure; HttpOnly; SameSite=Lax`;
+  const ADVERTISED = new Set(["/", "/pricing"]);
+  const setCookies = (res: Response | undefined) => (res ? res.headers.getSetCookie() : []);
+
+  it("stagingApiCookie: only the exact staging origin (a trailing slash tolerated) issues the cookie", () => {
+    expect(stagingApiCookie({})).toBeNull();
+    expect(stagingApiCookie({ LT_API_ORIGIN: "" })).toBeNull();
+    expect(stagingApiCookie({ LT_API_ORIGIN: "https://lazytopper-production-production.up.railway.app" })).toBeNull();
+    expect(stagingApiCookie({ LT_API_ORIGIN: "https://evil.example" })).toBeNull();
+    expect(stagingApiCookie({ LT_API_ORIGIN: "http://lazytopper-production-staging.up.railway.app" })).toBeNull();
+    expect(stagingApiCookie({ LT_API_ORIGIN: STAGING_API_ORIGIN })).toBe(STAGING_COOKIE);
+    expect(stagingApiCookie({ LT_API_ORIGIN: ` ${STAGING_API_ORIGIN}/ ` })).toBe(STAGING_COOKIE);
+  });
+
+  it("★ PRODUCTION (variable unset): every response is byte-identical to the pre-change behaviour", () => {
+    // Pin only: exactly the one pin cookie + x-middleware-next, as before.
+    const pinOnly = serveRequest(req("/notes/trigonometry"), () => ON, ADVERTISED);
+    expect([...pinOnly!.headers.keys()].sort()).toEqual(["set-cookie", "x-middleware-next"]);
+    expect(setCookies(pinOnly)).toEqual([EXPECTED]);
+    // Nothing configured, non-advertised page: untouched (undefined), as before.
+    expect(serveRequest(req("/notes/trigonometry"), () => ({}), ADVERTISED)).toBeUndefined();
+    // Advertised page, desktop: rewrite + Vary + pin, no staging cookie.
+    const desk = serveRequest(
+      req("/pricing", { headers: { "sec-ch-ua-mobile": "?0" } }),
+      () => ON,
+      ADVERTISED,
+    );
+    expect(desk!.headers.get("x-middleware-rewrite")).toContain("/__desktop/pricing.html");
+    expect(setCookies(desk)).toEqual([EXPECTED]);
+  });
+
+  it("PREVIEW (variable = staging): a document gets the staging cookie alongside the pin cookie", () => {
+    const env: PinEnv = { ...ON, LT_API_ORIGIN: STAGING_API_ORIGIN };
+    expect(setCookies(serveRequest(req("/notes/trigonometry"), () => env, ADVERTISED))).toEqual([EXPECTED, STAGING_COOKIE]);
+    // Without skew protection the staging cookie still goes out on its own.
+    const alone = serveRequest(req("/notes/trigonometry"), () => ({ LT_API_ORIGIN: STAGING_API_ORIGIN }), ADVERTISED);
+    expect(setCookies(alone)).toEqual([STAGING_COOKIE]);
+    expect(alone!.headers.get("x-middleware-next")).toBe("1");
+    // A desktop rewrite carries it too.
+    const desk = serveRequest(req("/pricing", { headers: { "sec-ch-ua-mobile": "?0" } }), () => env, ADVERTISED);
+    expect(desk!.headers.get("x-middleware-rewrite")).toContain("/__desktop/pricing.html");
+    expect(setCookies(desk)).toEqual([EXPECTED, STAGING_COOKIE]);
+  });
+
+  it("PREVIEW: a non-document (asset, API, POST, image fetch) never gets it", () => {
+    const env = () => ({ LT_API_ORIGIN: STAGING_API_ORIGIN });
+    expect(serveRequest(req("/assets/index-abc.js"), env, ADVERTISED)).toBeUndefined();
+    expect(serveRequest(req("/api/health"), env, ADVERTISED)).toBeUndefined();
+    expect(serveRequest(req("/pricing", { method: "POST" }), env, ADVERTISED)).toBeUndefined();
+    expect(serveRequest(req("/x", { headers: { "sec-fetch-dest": "image" } }), env, ADVERTISED)).toBeUndefined();
+  });
+
+  it("the matcher still never runs on /api or /shared-api (no extra hop on any API call)", () => {
+    const re = new RegExp(`^${config.matcher[0]}$`);
+    for (const p of ["/api/health", "/shared-api/health", "/api/grade-worksheet"]) expect(re.test(p), p).toBe(false);
+    expect(re.test("/pricing")).toBe(true);
+  });
+
+  it("vercel.json: the staging rules are conditional, sit before the production proxies, and name STAGING_API_ORIGIN", () => {
+    const vercel = JSON.parse(readFileSync(resolve(__dirname, "../../../vercel.json"), "utf8")) as {
+      rewrites: Array<{ source: string; destination: string; has?: unknown; missing?: unknown }>;
+    };
+    const apiRules = vercel.rewrites.filter((w) => w.source === "/api/:path*" || w.source === "/shared-api/:path*");
+    const when = [
+      { type: "host", value: { suf: ".vercel.app" } },
+      { type: "cookie", key: STAGING_API_COOKIE_NAME, value: { eq: "1" } },
+    ];
+    expect(apiRules).toEqual([
+      { source: "/api/:path*", has: when, destination: `${STAGING_API_ORIGIN}/api/:path*` },
+      { source: "/shared-api/:path*", has: when, destination: `${STAGING_API_ORIGIN}/shared-api/:path*` },
+      { source: "/api/:path*", destination: "https://lazytopper-production-production.up.railway.app/api/:path*" },
+      { source: "/shared-api/:path*", destination: "https://lazytopper-production-production.up.railway.app/shared-api/:path*" },
+    ]);
+    // Every rule that can reach staging is conditional on BOTH the .vercel.app host and the cookie.
+    for (const w of vercel.rewrites.filter((r) => r.destination.includes("staging"))) expect(w.has).toEqual(when);
   });
 });
