@@ -39,3 +39,13 @@ is two rows `<qno>A` / `<qno>B`.
 - Every e⁻ᵐ, log or root a question needs is printed in the stem (4 decimal places, or 4 significant figures below 0.1).
 - 241 limits: no trigonometry; differential equations are formation and variable separable only (no inverse-trig integrals).
 - Generator, verifier (`verify.py`, 580 rows, 0 failures) and lane JSON: `outputs/c12-amath/authored2/`.
+
+## LazyTopper-authored rows, batch 3 lane B (C12-AMATH-AUTHORED-3, 12 Dec 2026)
+
+- Files: `numerical-inequalities.authored.ts`, `binomial-distribution.authored.ts`, `normal-distribution.authored.ts`, `cagr.authored.ts`,
+  `linear-depreciation.authored.ts`, `alligation-and-mixture.authored.ts`, `bond-valuation.authored.ts` (457 rows; ids
+  `C12A-LT-<NI|BIN|NRM|CAGR|DEP|ALG|BND>-NNN`), same conventions and guards as batches 1–2. Per-section counts meet the addendum's
+  shortfall targets (C12_AMATH_SHORTFALL_2026-12-12). A-R: 29 for numerical inequalities, 11–15 for the small chapters.
+- Every root, power, log and normal-table value a question needs is printed in the stem; answers are computed from the printed
+  values (normal-table values checked against scipy to 4 dp). Bond and CAGR working shows intermediates that add up to the printed answer.
+- Solve-time maps: `solveTime/<chapter>.authored.minutes.ts`, every value at the rule.
