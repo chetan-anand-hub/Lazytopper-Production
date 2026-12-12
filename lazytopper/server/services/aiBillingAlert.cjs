@@ -200,6 +200,7 @@ function buildCallMeBotUrl({ phone, text, apiKey }) {
  */
 function createCallMeBotSender({ env = process.env, fetchImpl } = {}) {
   return async function sendWhatsApp(text) {
+    if (require('./stagingMode.cjs').suppressOutbound('whatsapp alert', { env })) return { ok: false, code: 'staging_suppressed' }; // STAGING-SWITCH-1
     try {
       const phone = whatsappNumber(env);
       const apiKey = env && typeof env.CALLMEBOT_APIKEY === 'string' ? env.CALLMEBOT_APIKEY.trim() : '';
@@ -277,6 +278,7 @@ function buildTelegramSendRequest({ token, chatId, text }) {
  */
 function createTelegramSender({ env = process.env, fetchImpl } = {}) {
   return async function sendTelegram(text) {
+    if (require('./stagingMode.cjs').suppressOutbound('telegram alert', { env })) return { ok: false, code: 'staging_suppressed' }; // STAGING-SWITCH-1
     try {
       const token = telegramToken(env);
       const chatId = telegramChatId(env);
@@ -497,6 +499,7 @@ function createAiBillingAlert(deps = {}) {
    * id itself, and ignores groups and channels. Never logs the token. Resolves (never rejects) when done.
    */
   async function bootTelegramHelp() {
+    if (require('./stagingMode.cjs').suppressOutbound('telegram getUpdates', { env })) return; // STAGING-SWITCH-1
     const say = (line) => {
       try {
         log(line);

@@ -457,6 +457,7 @@ function createGstBackdate(deps = {}) {
   }
 
   function startRunner({ intervalMs = RUNNER_INTERVAL_MS } = {}) {
+    if (require('./stagingMode.cjs').isStaging(env)) { require('./stagingMode.cjs').logSuppressed('GST backdate drain (scheduler not armed)'); return () => {}; } // STAGING-SWITCH-1
     if (!enabled() || !rails || !rails.canSend() || !secret()) return () => {};
     const timer = setInterval(() => void drain(), intervalMs);
     if (timer && typeof timer.unref === 'function') timer.unref();

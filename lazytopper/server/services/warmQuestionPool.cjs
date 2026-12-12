@@ -268,6 +268,7 @@ function scheduleWarmPool(options = {}) {
 
   const timers = { startupTimer: null, topUpTimer: null };
   if (!gates) return timers;
+  if (require('./stagingMode.cjs').isStaging(options.env || process.env)) { require('./stagingMode.cjs').logSuppressed('warm question pool (scheduler not armed)'); return timers; } // STAGING-SWITCH-1
 
   const launch = (label) => {
     if (isRunning()) {
