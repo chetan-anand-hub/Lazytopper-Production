@@ -991,7 +991,7 @@ function createGradingCore(deps) {
 
   /**
    * C12-GRADER-CONSENSUS-1 — decide which eligible questions are re-graded (only when needed: the page trigger started its run 2
-   * beside run 1; the key / legibility triggers read run 1's result and start theirs now, with at least RUN3_MIN_MS left), compare,
+   * beside run 1; the key / legibility triggers read run 1's result and start theirs now, with at least LATE_MIN_MS left), compare,
    * and where run 1 and run 2 differ by more than 1 mark run 3 decides and the median-total run is used WHOLE. Mutates `results` only
    * at the indices whose chosen run is 2 or 3; every compared question's final result carries the internal, NON-enumerable
    * `_consensus` = { runs: [marks…], chosen, reason, triggers } (never serialised to a student).
@@ -1008,7 +1008,7 @@ function createGradingCore(deps) {
     const [firstPass, latePass] = await Promise.all([
       run2,
       lateIds.length > 0
-        ? runConsensusPass({ run: 2, ids: lateIds, questions, chunks, ctx, job, callDeadlineAt, normCtx, consensusMeters, consensusCalls, minLeftMs: c12Consensus.RUN3_MIN_MS })
+        ? runConsensusPass({ run: 2, ids: lateIds, questions, chunks, ctx, job, callDeadlineAt, normCtx, consensusMeters, consensusCalls, minLeftMs: c12Consensus.LATE_MIN_MS })
         : Promise.resolve(new Map()),
     ]);
     const second = new Map([...firstPass, ...latePass]);
@@ -1018,7 +1018,7 @@ function createGradingCore(deps) {
     const third = compared.filter((i) => c12Consensus.decide(marksOf(i)).needThird);
     if (third.length > 0) {
       // Too little time left, a failed call or an unreadable reply → that question's third mark is null → run 1 stands.
-      const run3 = await runConsensusPass({ run: 3, ids: third, questions, chunks, ctx, job, callDeadlineAt, normCtx, consensusMeters, consensusCalls, minLeftMs: c12Consensus.RUN3_MIN_MS });
+      const run3 = await runConsensusPass({ run: 3, ids: third, questions, chunks, ctx, job, callDeadlineAt, normCtx, consensusMeters, consensusCalls, minLeftMs: c12Consensus.LATE_MIN_MS });
       for (const i of third) runs.get(i).push(run3.get(i) || null);
     }
     let changed = 0;
