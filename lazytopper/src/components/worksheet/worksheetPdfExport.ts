@@ -1529,7 +1529,8 @@ export async function exportGradedWorksheetPdf(args: {
   /** PDF-TEXT-1 - "raster" forces the PDF-LIGHT-1 palette raster (comparison harness / tests); absent: text, raster as fallback. */
   render?: "raster";
 }): Promise<string> {
-  const { ws, response, name, code, coaching, kindLabel, gradedAt, onProgress } = args;
+  const { ws, response, name, code, kindLabel, gradedAt, onProgress } = args;
+  const coaching = ws.grade === "12" ? class12CoachingLine(args.coaching) : args.coaching;
   const filename = `lazytopper-${slug(name || ws.title)}-${codeToken(code)}graded.pdf`;
   return renderElementToPdf(
     createElement(WorksheetGradedPrintDoc, {
@@ -1540,6 +1541,14 @@ export async function exportGradedWorksheetPdf(args: {
     filename,
     { runningHeader: gradedRunningHeader([ws.subject, name || ws.title, "Graded sheet"]), lightPages: true, trimTail: true, textPages: args.render !== "raster", ...(onProgress ? { onProgress } : {}), ...(ws.grade === "12" ? { mathImages: true } : {}) },
   );
+}
+
+/** C12-TS-RUNNER-1 - Class 12 has no chapter practice: the graded sheet's "practise ... until the method is yours" reads as revising and
+ *  taking the next paper. Grade-12 papers only; every Class 10 line is untouched. */
+export function class12CoachingLine(line: string): string {
+  return String(line ?? "")
+    .replace(/\bpractise (.+?) until the method is yours/g, "revise $1, then take the next paper")
+    .replace(/^Practise the chapters that cost you marks\.?$/, "Revise the chapters that cost you marks, then take the next paper.");
 }
 
 /**

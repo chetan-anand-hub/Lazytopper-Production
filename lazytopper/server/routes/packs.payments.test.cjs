@@ -1332,7 +1332,7 @@ test('C12-TS-RUNNER-1 · /mine?c12=1 says which Class 12 product is owned (its o
   seedPack(db, 'c1', 'test_series', 'all');
   const calls = [];
   const testSeriesChecks = {
-    status: async (uid, family) => { calls.push(['status', uid, family]); return { validUntilMs: 1, checksPerPaper: 2, used: { 'TS12A-FM-01': 1 } }; },
+    status: async (uid, family) => { calls.push(['status', uid, family]); return { active: true, validUntilMs: 1, checksPerPaper: 2, used: { 'TS12A-FM-01': 1 } }; },
     freeTestStatus: async (uid, family) => { calls.push(['free', uid, family]); return family === 'c12-std' ? { paperKey: null, checksPerPaper: 2, used: 0 } : null; },
   };
   const srv = await start({ db, testSeriesChecks, licensees: { c1: { name: 'Riya', email: 'riya@example.com' } } });
@@ -1343,9 +1343,29 @@ test('C12-TS-RUNNER-1 · /mine?c12=1 says which Class 12 product is owned (its o
   const mine = await call(srv.port, 'GET', `${PACKS_MINE_PATH}?c12=1`, { headers: asUid('c1') });
   assert.equal(mine.status, 200, mine.text);
   assert.deepEqual(mine.json.c12, {
-    std: { owns: false, freeTest: { paperKey: null, checksPerPaper: 2, used: 0 } },
-    app: { owns: true, status: { validUntilMs: 1, checksPerPaper: 2, used: { 'TS12A-FM-01': 1 } } },
+    std: { owns: false, active: false, freeTest: { paperKey: null, checksPerPaper: 2, used: 0 } },
+    app: { owns: true, active: true, status: { active: true, validUntilMs: 1, checksPerPaper: 2, used: { 'TS12A-FM-01': 1 } } },
   });
   assert.ok(calls.some((c) => c[0] === 'status' && c[2] === 'c12-app'));
   assert.ok(calls.some((c) => c[0] === 'free' && c[2] === 'c12-std'));
+});
+
+test('C12-TS-RUNNER-1 · /mine?c12=1: an EXPIRED Class 12 pack is not "owned" (never reads "can check"); a wrong packId never counts', async (t) => {
+  const { C12_TEST_SERIES_ENDS_MS } = require('../services/packTerms.cjs');
+  const db = memoryFirestore();
+  seedPack(db, 'c1', 'test_series_c12_app', 'all');
+  seedPack(db, 'c1', 'test_series_c12_std', 'maths'); // right sku, wrong packId
+  const calls = [];
+  const testSeriesChecks = {
+    status: async (uid, family) => { calls.push(['status', family]); return { active: false, validUntilMs: C12_TEST_SERIES_ENDS_MS, checksPerPaper: 2, used: {} }; },
+    freeTestStatus: async () => null,
+  };
+  const late = await start({ db, testSeriesChecks, nowMs: C12_TEST_SERIES_ENDS_MS + 1, licensees: { c1: { name: 'Riya', email: 'riya@example.com' } } });
+  t.after(late.close);
+  const mine = await call(late.port, 'GET', `${PACKS_MINE_PATH}?c12=1`, { headers: asUid('c1') });
+  assert.equal(mine.status, 200, mine.text);
+  assert.equal(mine.json.c12.app.owns, false, 'expired: not owned');
+  assert.equal(mine.json.c12.app.active, false);
+  assert.equal(mine.json.c12.std.owns, false, 'a wrong packId never counts');
+  assert.equal(calls.length, 0, 'no owner status read for a pack that is not live');
 });

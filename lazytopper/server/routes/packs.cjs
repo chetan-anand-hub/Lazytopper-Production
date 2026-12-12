@@ -235,13 +235,16 @@ function createPackRoutes(deps = {}) {
     let c12;
     if (/[?&]c12=1(&|$)/.test(String((req && req.url) || ''))) {
       c12 = {};
+      const { isLivePack } = require('../services/testSeriesChecks.cjs');
+      const c12Now = now();
       for (const [field, family, sku] of [['std', 'c12-std', 'test_series_c12_std'], ['app', 'c12-app', 'test_series_c12_app']]) {
-        const owns = packs.some((p) => p && p.sku === sku);
-        const entry = { owns };
+        // `owns` = a LIVE pack of this product (its own sku + packId, not past its end date) - an expired one never reads "can check".
+        const owns = packs.some((p) => p && p.sku === sku && isLivePack(p, c12Now, family));
+        const entry = { owns, active: owns };
         try {
           if (owns && testSeriesChecks && typeof testSeriesChecks.status === 'function') {
             const t = await testSeriesChecks.status(uid, family);
-            if (t) entry.status = { validUntilMs: t.validUntilMs, checksPerPaper: t.checksPerPaper, used: t.used, ...(t.freeRecheck ? { freeRecheck: t.freeRecheck } : {}) };
+            if (t) entry.status = { active: t.active === true, validUntilMs: t.validUntilMs, checksPerPaper: t.checksPerPaper, used: t.used, ...(t.freeRecheck ? { freeRecheck: t.freeRecheck } : {}) };
           } else if (!owns && testSeriesChecks && typeof testSeriesChecks.freeTestStatus === 'function') {
             const f = await testSeriesChecks.freeTestStatus(uid, family);
             if (f) entry.freeTest = { paperKey: f.paperKey, checksPerPaper: f.checksPerPaper, used: f.used, ...(f.freeRecheck ? { freeRecheck: true } : {}) };

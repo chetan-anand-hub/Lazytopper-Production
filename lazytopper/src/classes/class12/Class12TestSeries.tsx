@@ -25,6 +25,7 @@ import { rememberMathsPaper } from "./paperPref";
 import "../../components/salesPages/salesPages.css";
 import "../../pages/testSeriesPage.css";
 import "../../components/packs/testSeriesPerTest.css";
+import "../../components/packs/subjectSwitch.css";
 
 /**
  * `/class-12/maths/:paper/test-series` (C12-TS-UI-1, rebuilt by C12-TS-RUNNER-1 for design parity - owner ruling 12 Dec 2026, 09:53:
@@ -220,6 +221,7 @@ function SeriesBody({ product }: { product: C12Product }) {
             {entry && (
               <Class12PaperSwitch
                 entry={entry}
+                tone="on-dark"
                 value={info.paperSlug}
                 onChange={(p) => {
                   rememberMathsPaper(p);

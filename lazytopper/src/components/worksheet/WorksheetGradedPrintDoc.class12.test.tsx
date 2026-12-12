@@ -30,3 +30,14 @@ describe("graded sheet header class", () => {
     expect(tag(ws())).toBe("CBSE · CLASS 10 · GRADED ANSWER SHEET");
   });
 });
+
+describe("Class 12 graded-sheet coaching line", () => {
+  it("practise -> revise + next paper (grade 12 helper); other lines untouched", async () => {
+    const { class12CoachingLine } = await import("./worksheetPdfExport");
+    expect(class12CoachingLine("Learn this: 3 marks to gain — practise the chapters that cost you marks until the method is yours.")).toBe(
+      "Learn this: 3 marks to gain — revise the chapters that cost you marks, then take the next paper.",
+    );
+    expect(class12CoachingLine("Practise the chapters that cost you marks.")).toBe("Revise the chapters that cost you marks, then take the next paper.");
+    expect(class12CoachingLine("You already know this: 1 mark to gain — slow down and check each line.")).toBe("You already know this: 1 mark to gain — slow down and check each line.");
+  });
+});
