@@ -122,6 +122,10 @@ const NEGATED = /\b(?:no|not an?|without(?: any)?|free of|avoid(?:s|ed|ing)?|avo
    matrix formula", live r9 Q4 step 5). A wrong VALUE carried ("from your wrong value of |A|") is still ECF. */
 const SETUP_WRONG = /\b(?:wrong(?:ly)?|incorrect(?:ly)?|erroneous|invalid|flawed)\s+(?:[\w⁻¹ᵀ^()'-]+\s+){0,2}?(?:set[- ]?ups?|formula[es]?|formulae|methods?|matri(?:x|ces)|systems?|equations?|models?|limits?|regions?|integrands?|substitutions?|approach(?:es)?|relations?|configurations?)\b|\b(?:set[- ]?up|formula|method|system|equation|matrix)\s+(?:is|was)\s+(?:wrong|incorrect)\b/i;
 const ECF = /\b(ECF|carr(?:y|ies|ied|ying)\b[^.;]{0,20}\bforward|carried-forward|follows? (?:correctly )?from|(?:from|using|with|on|of) (?:your|the) (?:own )?(?:earlier|previous|wrong|incorrect|carried)\b|(?:earlier|previous) (?:step|part|line|value|result|answer|error|slip|mistake)s?|consistent with your|step \d+|part \(?[ivx\d]+\)?)/i;
+/* Long-sheet Q29: "✓ Z evaluated correctly for listed points (ECF), but the resulting maximum is incorrect" — an ECF signal does not cover a
+   contrast clause that judges THIS step's own result (resulting / final maximum, minimum, answer, value, conclusion) wrong; such a tick is a
+   verdict, not a genuine ECF tick. A clause that points back to an earlier step / part / value keeps the ECF reading. */
+const OWN_RESULT_WRONG = /\b(?:but|however|yet|although|though)\b(?![^.;]*\b(?:earlier|previous|above|step \d|part \(?[ivx\d]))[^.;]*?\b(?:result(?:ing|s)?|final|maximum|minimum|max|min|optimum|optimal|answer|conclusion|value of [A-Za-z])\b[^.;]*?\b(?:incorrect|wrong|not correct|erroneous|invalid)\b/i;
 const SAYS_WRONG = VERDICT;
 
 /** For a step with status "correct" and marks: which contradictions it carries (null = none). */
@@ -132,7 +136,7 @@ function statusContradiction(step) {
   const verdict = VERDICT.test(live);
   const weak = !verdict && WEAK.test(live);
   const setUp = SETUP_WRONG.test(live);
-  const ecf = !setUp && ECF.test(ann);
+  const ecf = !setUp && ECF.test(ann) && !(verdict && OWN_RESULT_WRONG.test(live));
   const corrected = typeof step.correctedWorking === 'string' && step.correctedWorking.trim().length > 0;
   if (!verdict && !weak && !corrected) return null;
   return { verdict, weak, ecf, setUp, corrected, saysWrong: verdict || weak };

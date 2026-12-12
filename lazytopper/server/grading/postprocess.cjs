@@ -1494,11 +1494,14 @@ const C12_ENDED = ['unattempted', 'missing', 'withdrawn'];
 const C12_TECHNIQUE_CALC = /\bdivi(?:de|ded|ding|sion) by (?:the )?(?:coefficient|derivative)\b|\bcoefficient(?: of \w+)?(?: [^\s,.;:]+)? (?:omitted|missing|missed|dropped|ignored|forgotten|left out)\b|\b(?:missing|missed|omitt(?:ed|ing)|dropp(?:ed|ing)|forg(?:ot|otten|etting)|without)(?: (?:the|a))? (?:factor|coefficient|division)\b/i;
 const C12_CALCULUS = /integrat|differentiat|derivative|∫|\bd\/d[a-zθ]|\blog\b|\bln\b|chain rule/i;
 const C12_TECHNIQUE_ANY = /\b(?:chain|product|quotient) rule\b|\b(?:wrong(?:ly)?|incorrect(?:ly)?) (?:integrat\w*|differentiat\w*|anti-?derivative|derivative|standard (?:integral|result|form)|formula|rule|identity)\b|\b(?:integration|differentiation|anti-?derivative|formula|rule|identity) (?:is |was )?(?:wrong|incorrect|misapplied)\b|\bmisappl\w+ (?:the )?(?:\w+ )?(?:rule|formula|identity)\b/i;
+/* Long-sheet Q29 (LPP): a wrong feasible region — region / shading / half-plane / inequality direction wrong, a corner point outside the
+   region, corner points taken from a wrong region — is a wrong set-up too ("correct corner points", "region correctly shaded" are not). */
+const C12_LPP_WRONG_REGION = /\b(?:wrong(?:ly)?|incorrect(?:ly)?|mistaken(?:ly)?)\s+(?:[\w-]+\s+){0,2}?(?:feasible region|region|shading|shaded|half-planes?|inequalit(?:y|ies)|corner points?)\b|\b(?:feasible region|region|shading|shaded region|half-planes?|inequalit(?:y|ies)|inequality signs?|corner points?)\b(?:(?!\bbut\b|\bhowever\b|\byet\b)[^.;]){0,40}?\b(?:wrong(?:ly)?|incorrect(?:ly)?|mistaken(?:ly)?|violat\w*|revers\w*|flipped)\b|\b(?:not (?:in|inside|within)|outside) the feasible region\b|\binfeasible (?:point|corner|vertex)\b|\bwrong side of\b/i;
 const C12_ARITH_SLIP = /\b(?:arithmetic|copied|copying|miscop\w*|transcri\w*|misread)\b/i;
 function c12TechniqueError(s) {
   const ann = String(s.teacherAnnotation || '');
   if (C12_ARITH_SLIP.test(ann)) return false;
-  return C12_TECHNIQUE_ANY.test(ann) || (C12_TECHNIQUE_CALC.test(ann) && C12_CALCULUS.test(ann + ' ' + String(s.correctedWorking || '')));
+  return C12_TECHNIQUE_ANY.test(ann) || C12_LPP_WRONG_REGION.test(ann) || (C12_TECHNIQUE_CALC.test(ann) && C12_CALCULUS.test(ann + ' ' + String(s.correctedWorking || '')));
 }
 /* Owner ruling 12 Dec 2026: a LATER PART that uses a wrong result of an earlier part loses those marks (no ECF across parts) unless the
    earlier error is a copied / performed slip. Across parts only the model's explicit carried-forward signals are read (ECF, "carried",
@@ -1508,10 +1511,11 @@ const C12_CROSS_PART_ANNOTATION = (n) => 'Built on the wrong result of step ' + 
 function c12SetUpDependents(steps, { q, raw, zeroedBy, departures, onZero }) {
   if (!steps.length || (departures && departures.length)) return null;
   steps.forEach((s, i) => {
-    if (zeroedBy.has(i) || s._flagged || C12_ENDED.includes(s.status) || !VALUE_SLIPS.has(s.mistakeType)) return;
+    if (zeroedBy.has(i) || s._flagged || C12_ENDED.includes(s.status) || !(VALUE_SLIPS.has(s.mistakeType) || s.mistakeType === 'conceptual')) return;
     if (!(Number(s.marksAwarded) < s._available || s.marksDeducted > 0)) return;
     if (c12TechniqueError(s)) {
       s.mistakeType = 'conceptual';
+      // a named wrong technique / region is a set-up even where the step kept part of its marks (Q29: the lines drawn earn ½)
       Object.defineProperty(s, '_c12Technique', { value: true, enumerable: false, configurable: true, writable: true });
     }
   });
@@ -1528,7 +1532,7 @@ function c12SetUpDependents(steps, { q, raw, zeroedBy, departures, onZero }) {
     if (zeroedBy.has(i) || C12_ENDED.includes(s.status)) return;
     const k = partKey(s.part);
     if (!setUpOf.has(k)) {
-      if (s.mistakeType === 'conceptual' && !(Number(s.marksAwarded) > 0)) { setUpOf.set(k, i); lastSetUp = i; return; }
+      if (s.mistakeType === 'conceptual' && (!(Number(s.marksAwarded) > 0) || s._c12Technique)) { setUpOf.set(k, i); lastSetUp = i; return; }
       // a later part: a step credited only because it carries the earlier part's wrong result earns nothing
       if (lastSetUp >= 0 && partKey(steps[lastSetUp].part) !== k && Number(s.marksAwarded) > 0) {
         const ann = String(s.teacherAnnotation || '');
