@@ -116,7 +116,7 @@ function fakeRes() {
   res.drop = () => res.emit('close');
   return res;
 }
-const reqWith = (b) => ({ method: 'POST', headers: { authorization: 'Bearer t' }, body: b });
+const reqWith = (b, headers = {}) => ({ method: 'POST', headers: { authorization: 'Bearer t', ...headers }, body: b });
 const settle = () => new Promise((r) => setTimeout(r, 30));
 const docOf = (s) => s.db.read(`packEntitlements/${s.uid}`) || {};
 const keyOf = (wid) => C.customPaperOf(wid, INDEX).key;
@@ -277,10 +277,12 @@ test('GRADE-INTERRUPT-1 (b): a custom paper\'s free re-mark of ONLY its interrup
   assert.equal(usedOn(s, WID), 1, 'the partly graded paper took its one check');
   const asked = body({ questions: [q('po5', 34), q('pl4', 36)] });
   const res = fakeRes();
-  const req = reqWith(asked);
+  const req = reqWith(asked, { prefer: 'respond-async' });
   assert.equal(await s.gate.applyToRequest(req, res, GRADE, s.uid), false, 'admitted');
   assert.equal(require('./testSeriesChecks.cjs').testSeriesDeferredOf(res).remark.join(), 'pl4,po5');
-  res.serve(200, 2);
+  res.serve(202, 0);
+  await settle();
+  s.checks.settleDeferred({ uid: s.uid, testSeries: require('./testSeriesChecks.cjs').testSeriesDeferredOf(res) }, 2, {});
   await settle();
   assert.equal(usedOn(s, WID), 1, 'the free re-mark added no check');
   assert.deepEqual(customPapers(s), [keyOf(WID)], 'and no second weekly slot');

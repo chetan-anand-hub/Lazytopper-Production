@@ -501,6 +501,13 @@ function isFreeRemark(data, paperKey, ids) {
   return asked.every((n) => have.includes(n));
 }
 
+/** Does this request ask for a background job (`Prefer: respond-async` or body `async: true`, the same test the grade route makes)? A free
+ *  re-mark exists ONLY on the job path: a synchronous request cannot say which questions it graded, so it is an ordinary check. PURE. */
+function wantsJob(req, body) {
+  const raw = req && req.headers ? req.headers.prefer : undefined;
+  const header = String(Array.isArray(raw) ? raw.join(',') : raw || '');
+  return header.split(',').some((t) => t.split(';')[0].trim().toLowerCase() === 'respond-async') || !!(body && body.async === true);
+}
 /** The request's question ids and its qNumber -> id map. `ids` is null when any id is missing or repeated; `qids` is null when a
  *  qNumber is missing or repeated (a relabelled / duplicated body is never a free re-mark). PURE. */
 function questionIdsOfBody(body) {
@@ -700,7 +707,7 @@ function createTestSeriesChecks(deps = {}) {
    * FM-CUSTOM-1 - the decision for a NON-entitled caller's custom paper (entitlement.cjs asks only for those). A caller who does not
    * own the pack is 'not_series' (the ordinary 402, exactly as for any full mock); an unreadable ownership is 'unavailable'.
    */
-  async function decideCustom(res, uid, body, paper) {
+  async function decideCustom(res, uid, body, paper, req = null) {
     emit('test_series.custom.request');
     const owns = await ownsActive(uid);
     if (owns === false) return { kind: 'not_series' };
@@ -711,7 +718,7 @@ function createTestSeriesChecks(deps = {}) {
       return { kind: 'refused', reason: 'series_paper_mismatch', detail: verdict.reason, paperKey: paper.key };
     }
     const bq = questionIdsOfBody(body);
-    const r = await holdCustom(uid, paper, bq.ids);
+    const r = await holdCustom(uid, paper, wantsJob(req, body) ? bq.ids : null);
     if (r.kind !== 'held') {
       emit(`test_series.custom.refused.${r.kind}`);
       return {
@@ -732,6 +739,7 @@ function createTestSeriesChecks(deps = {}) {
    */
   async function settleHold(uid, paperKey, holdId, keep, free = false, extra = null) {
     const remark = extra && idsOf(extra.remark) ? idsOf(extra.remark) : null; // a free re-mark's question ids
+    const syncRemark = !!remark && !!extra && extra.sync === true; // a free hold that was answered synchronously: an ordinary check
     const interrupted = extra && idsOf(extra.interrupted) ? idsOf(extra.interrupted) : null; // the ids an interruption / this re-mark left unmarked
     const id = docId(uid);
     if (!id || !transacts()) return false;
@@ -751,7 +759,14 @@ function createTestSeriesChecks(deps = {}) {
           const mine = interruptedOn(data, paperKey);
           write[INTERRUPTED_FIELD] = { ...mapOf(data, INTERRUPTED_FIELD), [paperKey]: { q: idsOf([...new Set([...mine, ...interrupted])]), atMs: nowMs } };
         }
-        if (remark && keep) {
+        if (syncRemark && keep) {
+          const map = { ...mapOf(data, INTERRUPTED_FIELD) };
+          const rest = interruptedOn(data, paperKey).filter((n) => !remark.includes(n));
+          if (rest.length > 0) map[paperKey] = { q: rest, atMs: nowMs };
+          else delete map[paperKey];
+          write[INTERRUPTED_FIELD] = map;
+        }
+        if (remark && !syncRemark && keep) {
           // the questions this re-mark graded leave the list; any it was itself interrupted on stay (or join) it
           const left = idsOf([...new Set([...interruptedOn(data, paperKey).filter((n) => !remark.includes(n)), ...(interrupted || [])])]) || [];
           const map = { ...mapOf(data, INTERRUPTED_FIELD) };
@@ -761,7 +776,7 @@ function createTestSeriesChecks(deps = {}) {
           tx.set(userRef, write, { merge: true });
           return 'remark_committed';
         }
-        if (remark) {
+        if (remark && !syncRemark) {
           tx.set(userRef, write, { merge: true });
           return had ? 'released' : 'release_noop';
         }
@@ -802,12 +817,12 @@ function createTestSeriesChecks(deps = {}) {
   function settleOnEnd(res, uid, paper, holdId, env = process.env, remark = null) {
     if (!res) return;
     let settled = false;
-    const settle = (keep, free = false, charged = 0) => {
+    const settle = (keep, free = false) => {
       if (settled) return;
       settled = true;
-      // A synchronous grade reports only HOW MANY questions it graded, not which: clear the free list only when it graded them all.
-      const stay = remark && charged < remark.length ? remark : null;
-      track(Promise.resolve(settleHold(uid, paper.key, holdId, keep, free, remark ? { remark, ...(stay ? { interrupted: stay } : {}) } : null)).catch(() => {}));
+      // A synchronous answer (the job store refused the job, or the client never asked for one) cannot say WHICH questions it graded:
+      // a kept free hold becomes an ordinary check and clears every asked id (settleHold, `sync`).
+      track(Promise.resolve(settleHold(uid, paper.key, holdId, keep, free, remark ? { remark, sync: true } : null)).catch(() => {}));
     };
     if (typeof res.end === 'function') {
       const end = res.end;
@@ -821,7 +836,7 @@ function createTestSeriesChecks(deps = {}) {
           } else {
             const charged = chargeableCountOf(res);
             const keep = status >= 200 && status < 300 && charged !== undefined && charged > 0;
-            settle(keep, keep && !testSeriesRecheckDisabled(env) && mostlyUnreadable(unreadableSummaryOf(res)), charged || 0);
+            settle(keep, keep && !testSeriesRecheckDisabled(env) && mostlyUnreadable(unreadableSummaryOf(res)));
           }
         }
         return end.apply(this, arguments);
@@ -855,7 +870,7 @@ function createTestSeriesChecks(deps = {}) {
     if (opts && opts.allowCustom === true && !testSeriesChecksDisabled(env) && !fmCustom.fmCustomDisabled(env)) {
       const cbody = await bodyOf(req);
       const custom = customPaperFor(cbody);
-      if (custom) return decideCustom(res, uid, cbody, custom);
+      if (custom) return decideCustom(res, uid, cbody, custom, req);
     }
     if (manifest.count === 0) return { kind: 'not_series' };
     const body = await bodyOf(req);
@@ -868,7 +883,7 @@ function createTestSeriesChecks(deps = {}) {
       return { kind: 'refused', reason: 'series_paper_mismatch', detail: verdict.reason, paperKey: paper.key };
     }
     const bq = questionIdsOfBody(body);
-    const r = await hold(uid, paper, bq.ids);
+    const r = await hold(uid, paper, wantsJob(req, body) ? bq.ids : null);
     if (r.kind !== 'held') {
       emit(`test_series.refused.${r.kind}`);
       return {
