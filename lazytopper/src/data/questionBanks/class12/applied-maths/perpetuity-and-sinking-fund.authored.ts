@@ -3662,6 +3662,36 @@ export const C12A_PERPETUITY_AND_SINKING_FUND_AUTHORED: C12AAuthoredRow[] = [
     "variantFamily": "PSF-E-bus-replacement"
   },
   {
+    "id": "C12A-LT-PSF-126",
+    "classLevel": "12",
+    "subject": "Maths",
+    "topicKey": "c12-amath-perpetuity-and-sinking-fund",
+    "subtopic": "Perpetuity",
+    "section": "A",
+    "marks": 1,
+    "format": "MCQ",
+    "difficulty": "Easy",
+    "bloomSkill": "Applying",
+    "questionText": "A trust wants to award a scholarship of ₹5,400 at the end of every year for ever. If money earns 7.5% p.a., the amount it must invest now is",
+    "options": [
+      "₹72,000",
+      "₹77,400",
+      "₹54,000",
+      "₹40,500"
+    ],
+    "answer": "₹72,000",
+    "solutionSteps": [
+      "[1 mark] Present value of a perpetuity = R/i = 5,400/0.075 = ₹72,000. Correct option: (A)."
+    ],
+    "finalAnswer": "(A) ₹72,000",
+    "isCompetencyBased": true,
+    "origin": "lt-generated",
+    "questionProvenance": "authored",
+    "shapedFrom": "C12A-PYQ-2025-465-12",
+    "modelledOn": "Class 12 Applied Maths official bank row C12A-PYQ-2025-465-12",
+    "variantFamily": "PSF-M-perpetuity-pv"
+  },
+  {
     "id": "C12A-LT-PSF-127",
     "classLevel": "12",
     "subject": "Maths",
