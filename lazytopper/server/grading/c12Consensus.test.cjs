@@ -40,8 +40,8 @@ function steps(m, total, tag) {
 }
 
 /**
- * A core whose model answers from `plan`: plan[run][qNumber] = marks, or { m, fac, note } (fac = the reply's finalAnswerCorrect,
- * note = its teacherNote) (run 1 = an ordinary grading call; 2/3 = consensus calls by their chunkKey). A value 'hang' never answers;
+ * A core whose model answers from `plan`: plan[run][qNumber] = marks, or { m, sfa, fac, note } (sfa = the reply's
+ * studentFinalAnswer, checked by verify.cjs against the question's key 'x = 7'; fac = its finalAnswerCorrect; note = its teacherNote) (run 1 = an ordinary grading call; 2/3 = consensus calls by their chunkKey). A value 'hang' never answers;
  * 'unread' replies couldNotRead.
  */
 function harness(plan, { deps = {} } = {}) {
@@ -59,7 +59,7 @@ function harness(plan, { deps = {} } = {}) {
         if (v === 'unread' || v === undefined) return { qNumber: n, couldNotRead: true, note: 'unread' };
         const o = typeof v === 'object' ? v : { m: v };
         return { qNumber: n, couldNotRead: false, addressesQuestion: 'yes', annotatedSteps: steps(o.m, MARKS[n], 'run' + run), teacherNote: o.note || 'run' + run,
-          ...(o.fac !== undefined ? { finalAnswerCorrect: o.fac } : {}) };
+          ...(o.sfa !== undefined ? { studentFinalAnswer: o.sfa } : {}), ...(o.fac !== undefined ? { finalAnswerCorrect: o.fac } : {}) };
       });
       return { text: JSON.stringify({ results, summary: 'run' + run }), raw: { usageMetadata: { promptTokenCount: 10, candidatesTokenCount: 5, thoughtsTokenCount: 5 } } };
     },
@@ -73,13 +73,16 @@ function harness(plan, { deps = {} } = {}) {
 
 // Q1 2 marks, Q2 3 marks, Q3 4 marks, Q4 5 marks — only Q3 and Q4 are eligible.
 const MARKS = { 1: 2, 2: 3, 3: 4, 4: 5 };
+// Every question carries a key ('x = 7'): a reply without studentFinalAnswer compares its last line ('line N') → 'skip'.
 const paper = (examClass = 12) => Object.keys(MARKS).map((n) => ({ qNumber: Number(n), marks: MARKS[n], questionText: 'Question ' + n + ' text',
-  textAnswer: 'typed answer ' + n, ...(examClass ? { examClass } : {}) }));
+  textAnswer: 'typed answer ' + n, finalAnswer: 'x = 7', ...(examClass ? { examClass } : {}) }));
 // A clean run 1: no trigger (Q3 2/4 with a wrong last step = exactly half; Q4 5/5 right) — nothing is graded again.
 const RUN1 = { 1: 2, 2: 3, 3: 2, 4: 5 };
-// Run 1 with BOTH eligible questions triggered by the key check (b): Q3 3/4 but the final answer wrong (possible misread credit),
-// Q4 2/5 but the final answer right (possible misread penalty).
-const RUN1_KEY = { 1: 2, 2: 3, 3: { m: 3, fac: false }, 4: { m: 2, fac: true } };
+// Run 1 with BOTH eligible questions triggered by verify.cjs's key check (b): Q3 3/4 but its final answer 'x = 9' mismatches the key
+// (possible misread credit), Q4 2/5 but its final answer 'x = 7' matches (possible misread penalty).
+const RUN1_KEY = { 1: 2, 2: 3, 3: { m: 3, sfa: 'x = 9' }, 4: { m: 2, sfa: 'x = 7' } };
+// The same marks with ONLY the model's finalAnswerCorrect saying so (no comparable final answer → key check 'skip'): never a trigger.
+const RUN1_FAC_ONLY = { 1: 2, 2: 3, 3: { m: 3, fac: false }, 4: { m: 2, fac: true } };
 const FLAG_P2 = [{ page: 2, small: true, blurry: false }];
 
 async function grade(h, { examClass = 12, job = JOB, onPartSettled = null, timingSink = null, pageQuality = null } = {}) {
@@ -123,9 +126,12 @@ test('TRIGGERS (pure): page flag by located page / unknown page → 5-markers on
     _reason: { value: extra.reason || 'graded' }, _keyCheck: { value: extra.kc || 'skip' }, _finalAnswerCorrect: { value: extra.fac } });
   assert.equal(K.keyTrigger({ marks: 5 }, r(3, 5, { kc: 'mismatch' })), true, 'mismatch, more than half → possible misread credit');
   assert.equal(K.keyTrigger({ marks: 5 }, r(2.5, 5, { kc: 'mismatch' })), false, 'mismatch at exactly half → no');
-  assert.equal(K.keyTrigger({ marks: 4 }, r(3, 4, { fac: false })), true, 'finalAnswerCorrect false, more than half');
+  assert.equal(K.keyTrigger({ marks: 4 }, r(3, 4, { fac: false })), false, 'finalAnswerCorrect false ALONE never triggers (key check skip)');
   assert.equal(K.keyTrigger({ marks: 5 }, r(2.5, 5, { kc: 'match' })), true, 'match, at most half → possible misread penalty');
-  assert.equal(K.keyTrigger({ marks: 5 }, r(2, 5, { fac: true })), true);
+  assert.equal(K.keyTrigger({ marks: 5 }, r(2, 5, { fac: true })), false, 'finalAnswerCorrect true ALONE never triggers');
+  assert.equal(K.keyTrigger({ marks: 5 }, r(2, 5, { kc: 'mismatch', fac: true })), false, 'the key check decides, not the model');
+  // verify.cjs 'skip' (no key, a value within rounding tolerance, a scaled / proportional form) NEVER triggers, at any marks.
+  for (const m of [0, 1, 2.5, 3, 5]) assert.equal(K.keyTrigger({ marks: 5 }, r(m, 5, { kc: 'skip', fac: m > 2.5 })), false, 'skip at ' + m);
   assert.equal(K.keyTrigger({ marks: 5 }, r(4, 5, { kc: 'match', fac: true })), false, 'match and well marked → no');
   assert.equal(K.keyTrigger({ marks: 5 }, r(1, 5, { kc: 'mismatch', fac: false })), false, 'mismatch and low → no');
   assert.equal(K.keyTrigger({ marks: 5 }, r(4, 5, { kc: 'match', fac: true, reason: 'couldNotRead' })), false, 'not graded → no');
@@ -200,6 +206,28 @@ test('KEY TRIGGER (b) → run 2 after run 1; AGREE keeps run 1 untouched; seed +
     /"consensus":\{"eligible":2,"compared":2,"calls":1,"agreed":2,"third":0,"changed":0,"fallback":0,"page":0,"key":2,"legibility":0\}/);
 });
 
+test('KEY = verify.cjs ONLY: the model\'s finalAnswerCorrect alone (key check skip) never triggers a regrade', async () => {
+  const h = harness({ 1: RUN1_FAC_ONLY, 2: { 3: 0, 4: 0 } });
+  const sink = gradeTiming.createTimingSink();
+  const out = await grade(h, { timingSink: sink });
+  assert.equal(h.calls.filter((c) => c.run !== 1).length, 0);
+  assert.deepEqual(out.results.map((r) => r.marksAwarded), [2, 3, 3, 2]);
+  assert.equal(sink.consensus.key, 0);
+});
+
+test('LATE GATE 45 s: a key-triggered run 2 starts only with ≥ 45 s of the call budget left; below it run 1 stands, every question graded', async () => {
+  assert.equal(K.LATE_MIN_MS, 45000);
+  assert.equal(K.RUN3_MIN_MS, 45000);
+  const tight = harness({ 1: RUN1_KEY, 2: { 3: 1, 4: 5 } });
+  const out = await grade(tight, { job: { wallMs: 44000, perCallMs: 40000, chunkQuestions: 8 } });
+  assert.equal(tight.calls.filter((c) => c.run !== 1).length, 0, '44 s wall: no late regrade');
+  assert.ok(out.results.every((r) => r._reason === 'graded' && !r.notGraded && r.couldNotRead === false), 'nothing left "not marked in time"');
+  assert.equal(out.results[2]._consensus.reason, 'second-unusable');
+  const roomy = harness({ 1: RUN1_KEY, 2: { 3: 3, 4: 2 } });
+  await grade(roomy, { job: { wallMs: 60000, perCallMs: 40000, chunkQuestions: 8 } });
+  assert.equal(roomy.calls.filter((c) => c.run === 2).length, 1, '60 s wall: the late regrade runs');
+});
+
 test('LEGIBILITY TRIGGER (c): run 1 graded Q3 but says a line was hard to read → re-graded; Q4 (clean) is not', async () => {
   const h = harness({ 1: { ...RUN1, 3: { m: 2, note: 'The entry in row 2 of your matrix is hard to read.' } }, 2: { 3: 2.5 } });
   const out = await grade(h);
@@ -255,14 +283,15 @@ test('TIMEOUT: a third run cut off by its per-call cap → run 1 kept (third-unu
 });
 
 test('DEADLINE NEAR: with less than RUN3_MIN_MS of the job wall left, no late run 2 / no run 3 → run 1 kept', async () => {
-  assert.equal(K.RUN3_MIN_MS, 30000);
+  assert.equal(K.RUN3_MIN_MS, 45000);
   // Key triggers fire after run 1 — too late in a 20 s wall: no extra call at all.
   const h = harness({ 1: RUN1_KEY, 2: { 3: 1, 4: 5 }, 3: { 3: 2, 4: 2.5 } });
   const out = await grade(h, { job: { wallMs: 20000, perCallMs: 15000, chunkQuestions: 8 } });
   assert.equal(h.calls.filter((c) => c.run !== 1).length, 0);
   assert.deepEqual(out.results.map((r) => r.marksAwarded), [2, 3, 3, 2]);
   assert.equal(out.results[3]._consensus.reason, 'second-unusable');
-  // A page trigger's run 2 started early, but run 3 needs 30 s: none.
+  assert.ok(out.results.every((r) => r._reason === 'graded' && !r.notGraded), 'the fallback leaves no question "not marked in time"');
+  // A page trigger's run 2 started early, but run 3 needs 45 s: none.
   const h2 = harness({ 1: RUN1, 2: { 4: 2 }, 3: { 4: 2.5 } });
   const out2 = await grade(h2, { job: { wallMs: 20000, perCallMs: 15000, chunkQuestions: 8 }, pageQuality: FLAG_P2 });
   assert.equal(h2.calls.filter((c) => c.run === 3).length, 0);
@@ -291,12 +320,14 @@ test('JOB ROWS: an eligible graded row is provisional (final:false) until the pa
 });
 
 test('CLASS 10 never enters: same paper (every trigger present) without examClass 12 → no consensus call, no seed, no _consensus', async () => {
-  const h = harness({ 1: { ...RUN1_KEY, 3: { m: 3, fac: false, note: 'hard to read' } }, 2: { 3: 0, 4: 0 }, 3: { 3: 0, 4: 0 } });
+  const h = harness({ 1: { ...RUN1_KEY, 3: { m: 3, sfa: 'x = 9', note: 'hard to read' } }, 2: { 3: 0, 4: 0 }, 3: { 3: 0, 4: 0 } });
   const out = await grade(h, { examClass: null, pageQuality: FLAG_P2 });
   assert.equal(h.calls.filter((c) => c.run !== 1).length, 0);
   assert.ok(h.calls.every((c) => !('seed' in c.cfg) && c.cfg.workloadClass !== 'grade-consensus'));
   assert.ok(out.results.every((r) => r._consensus === undefined));
-  assert.deepEqual(out.results.map((r) => r.marksAwarded), [2, 3, 3, 2]);
+  // Identical to the same Class 10 paper graded with no pageQuality at all (Class 10's own rules decide its marks).
+  const plain = await grade(harness({ 1: { ...RUN1_KEY, 3: { m: 3, sfa: 'x = 9', note: 'hard to read' } } }), { examClass: null });
+  assert.deepEqual(out.results.map((r) => r.marksAwarded), plain.results.map((r) => r.marksAwarded));
   const h10 = harness({ 1: RUN1_KEY, 2: { 3: 0, 4: 0 } });
   await grade(h10, { examClass: 10, pageQuality: FLAG_P2 });
   assert.equal(h10.calls.filter((c) => c.run !== 1).length, 0);

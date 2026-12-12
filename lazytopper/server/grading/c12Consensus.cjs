@@ -11,14 +11,18 @@
 //   (a) 'page'       — a page its answer sits on was flagged by the photo-quality check (the request's `pageQuality`, set by the
 //                      Class 12 tray from qualitySummary()). Its pages come from the locate map; when they are unknown, a flagged
 //                      page anywhere in the paper counts for its 5-markers (marks ≥ 5) only.
-//   (b) 'key'        — run 1's key check says the final answer MISMATCHES (verify.cjs, incl. the C12 named-value check, or
-//                      finalAnswerCorrect false) while it still earned MORE than half marks (possible misread credit), or MATCHES
-//                      (key check 'match' or finalAnswerCorrect true) while it earned AT MOST half (possible misread penalty).
+//   (b) 'key'        — verify.cjs's OWN key comparison of run 1's final answer (incl. the C12 named-value check; result._keyCheck)
+//                      says MISMATCH while it still earned MORE than half marks (possible misread credit), or MATCH while it earned
+//                      AT MOST half (possible misread penalty). The model's own finalAnswerCorrect alone NEVER triggers (coordinator
+//                      decision 12 Dec 2026, within the owner's wording "the answer doesn't match the key"): a wrong final answer
+//                      that still earns > half is ordinary step marking, and it fired on every repeat live.
 //   (c) 'legibility' — run 1 GRADED it but its own words say part of it was hard to read (the schema has no per-step legibility
 //                      field; `couldNotRead` is whole-question and such a question is not graded, so it is never compared: it keeps
 //                      today's honest "re-upload this page"). Read from teacherNote / step annotations with LEGIBILITY_WORDS.
 //   (a) is known before run 1 (the locate map and the request), so its run 2 starts BESIDE run 1; (b)/(c) need run 1's reply, so
-//   their run 2 starts after it, only with at least RUN3_MIN_MS of the job's call budget left.
+//   their run 2 starts after it, only with at least LATE_MIN_MS (45 s) of the job's call budget left; a third run needs the same.
+//   Every consensus call is capped at the job's call deadline, and a late, failed or unreadable run leaves run 1's result as it is:
+//   the extra pass can never turn a graded question into "not marked in time".
 //
 // HOW (core.cjs gradeSet; this file holds the pure parts):
 //   • run 1 is the ordinary grading. Run 2 re-grades ONLY the triggered questions with the SAME prompt builder, schema, rulebook and
@@ -29,7 +33,7 @@
 //   • runs 2 and 3 carry a DIFFERENT fixed seed (C12_GRADING_SEED + run − 1): with run 1's seed at temperature 0 they would largely
 //     repeat run 1, which is not an independent second reading.
 //   • the time budget (timing.cjs job wall): every consensus call ends by the job's call deadline; run 3 starts only with at least
-//     RUN3_MIN_MS left. Anything unfinished, failed or unreadable → run 1 stands. The extra pass never fails or delays a paper past
+//     LATE_MIN_MS (45 s) left. Anything unfinished, failed or unreadable → run 1 stands. The extra pass never fails or delays a paper past
 //     its wall.
 //   • cost: every consensus call is labelled workload 'grade-consensus' (geminiClient WORKLOAD_CLASSES → token telemetry and the
 //     global aiCostDaily ledger), and its meter group is settled at 0 — the student's premium meter and checks are never charged.
@@ -39,9 +43,10 @@
 const C12_CONSENSUS_MIN_MARKS = 4;
 const C12_CONSENSUS_MAX_GAP = 1;
 const C12_CONSENSUS_WORKLOAD = 'grade-consensus';
-// A third run is started only with at least this much of the job's call budget left: live, a Class 12 chunk took ~5 s per mark
-// (c12Chunks.cjs), so a call with less than 30 s left would most likely be cut off and wasted.
-const RUN3_MIN_MS = 30000;
+// A regrade that starts AFTER run 1 (a key / legibility run 2, or any third run) starts only with at least this much of the job's
+// call budget left. Live, one consensus call took 10–102 s (r11/r12) and a paper reached 171 s of its 180 s wall at a 30 s gate.
+const LATE_MIN_MS = 45000;
+const RUN3_MIN_MS = LATE_MIN_MS;
 
 const consensusDisabled = (env = process.env) => String((env && env.C12_CONSENSUS_DISABLED) || '').trim() === '1';
 
@@ -121,18 +126,15 @@ function pageTrigger(q, located, flagged) {
   return Number(q.marks) >= PAGE_UNKNOWN_MIN_MARKS;
 }
 
-/** (b) Key check vs marks: mismatch but > half earned, or match but ≤ half earned. Reads run 1's internal _keyCheck/_finalAnswerCorrect. */
+/** (b) verify.cjs's key comparison vs marks: 'mismatch' but > half earned, or 'match' but ≤ half. Reads run 1's internal _keyCheck only. */
 function keyTrigger(q, result) {
   const m = gradedMarksOf(result);
   const total = Number(result && result.totalMarks) || Number(q && q.marks) || 0;
   if (m === null || !(total > 0)) return false;
   const kc = result._keyCheck;
-  const fac = result._finalAnswerCorrect;
-  const mismatch = kc === 'mismatch' || (fac === false && kc !== 'match');
-  const match = kc === 'match' || (fac === true && kc !== 'mismatch');
-  if (mismatch) return m > total / 2 + 1e-9;
-  if (match) return m <= total / 2 + 1e-9;
-  return false;
+  if (kc === 'mismatch') return m > total / 2 + 1e-9;
+  if (kc === 'match') return m <= total / 2 + 1e-9;
+  return false; // 'skip' (no key, or not comparable) — and finalAnswerCorrect alone — never triggers
 }
 
 /** Words a grader uses when part of an answer was hard to read (not "unclear reasoning"). Case-insensitive. */
@@ -155,7 +157,7 @@ function resultTriggers(q, result) {
 }
 
 module.exports = {
-  C12_CONSENSUS_MIN_MARKS, C12_CONSENSUS_MAX_GAP, C12_CONSENSUS_WORKLOAD, RUN3_MIN_MS, PAGE_UNKNOWN_MIN_MARKS, LEGIBILITY_WORDS,
+  C12_CONSENSUS_MIN_MARKS, C12_CONSENSUS_MAX_GAP, C12_CONSENSUS_WORKLOAD, RUN3_MIN_MS, LATE_MIN_MS, PAGE_UNKNOWN_MIN_MARKS, LEGIBILITY_WORDS,
   consensusDisabled, isConsensusEligible, gradedMarksOf, decide,
   flaggedPagesOf, sanitisePageQuality, pageTrigger, keyTrigger, legibilityTrigger, resultTriggers,
 };

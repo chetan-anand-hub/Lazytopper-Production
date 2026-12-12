@@ -147,12 +147,12 @@ test('--repeat stability: per-question min / max / spread, run totals, and a 5-m
 
 test('C12-GRADER-CONSENSUS-1 through the REAL job path (stub model): the median run is used whole; scorecard, sheet and charge agree; consensus calls metered apart', async () => {
   const MARKS = { 1: 2, 2: 3, 3: 4, 4: 5 };
-  // Only when needed: run 1's key check triggers Q3 (3/4 but the final answer wrong) and Q4 (2/5 but the final answer right).
+  // Only when needed: verify.cjs's key check triggers Q3 (3/4 but its final answer 'x = 9' mismatches) and Q4 (2/5 but 'x = 7' matches).
   // run 1 / run 2 / run 3 marks: Q3 3/1/2 → 2 (run 3); Q4 2/5/2.5 → 2.5 (run 3); Q1, Q2 graded once.
   const PLAN = { 1: { 1: 2, 2: 3, 3: 3, 4: 2 }, 2: { 3: 1, 4: 5 }, 3: { 3: 2, 4: 2.5 } };
-  const FAC = { 3: false, 4: true };
+  const SFA = { 3: 'x = 9', 4: 'x = 7' };
   const spec = { kind: 'typed', name: 'e2e', paperKey: 'TS-C12S-FM1', subject: 'Maths' };
-  const items = [1, 2, 3, 4].map((n) => ({ qNumber: n, questionId: 'C12-CONS-' + n, question: { questionText: 'Question ' + n + ' text', marks: MARKS[n], section: 'C' }, studentAnswer: 'typed answer ' + n, expected: { marks: 0 } }));
+  const items = [1, 2, 3, 4].map((n) => ({ qNumber: n, questionId: 'C12-CONS-' + n, question: { questionText: 'Question ' + n + ' text', marks: MARKS[n], section: 'C', finalAnswer: 'x = 7' }, studentAnswer: 'typed answer ' + n, expected: { marks: 0 } }));
   const steps = (m, total, tag) => Array.from({ length: total }, (_, i) => {
     const got = Math.max(0, Math.min(1, m - i));
     return { description: 'Step ' + (i + 1), studentWork: 'line ' + (i + 1), status: got === 1 ? 'correct' : got > 0 ? 'partial' : 'incorrect', marksAwarded: got, marksDeducted: 1 - got,
@@ -162,7 +162,7 @@ test('C12-GRADER-CONSENSUS-1 through the REAL job path (stub model): the median 
     const nums = [...JSON.stringify(contents).matchAll(/ {2}Q(\d+)\. \[/g)].map((x) => Number(x[1]));
     const run = /^c12cons3:/.test(cfg.chunkKey) ? 3 : /^c12cons2:/.test(cfg.chunkKey) ? 2 : 1;
     const results = nums.map((n) => ({ qNumber: n, couldNotRead: false, addressesQuestion: 'yes', annotatedSteps: steps(PLAN[run][n], MARKS[n], 'run' + run), teacherNote: 'run' + run,
-      ...(run === 1 && n in FAC ? { finalAnswerCorrect: FAC[n] } : {}) }));
+      ...(run === 1 && n in SFA ? { studentFinalAnswer: SFA[n] } : {}) }));
     return { text: JSON.stringify({ results, summary: 'ok' }), raw: { usageMetadata: { thoughtsTokenCount: 7, candidatesTokenCount: 3, promptTokenCount: 11 } } };
   };
   const log = [];
