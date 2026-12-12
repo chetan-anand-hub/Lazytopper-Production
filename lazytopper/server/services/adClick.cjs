@@ -209,6 +209,7 @@ function createAdClickSweeper({ db, env = process.env, now = () => Date.now(), l
     }
   }
   function start() {
+    if (require('./stagingMode.cjs').isStaging(env)) { require('./stagingMode.cjs').logSuppressed('ad-click sweeper (scheduler not armed)'); return null; } // STAGING-SWITCH-1
     if (!db || isOn(env && env.AD_CLICK_SWEEP_DISABLED)) {
       log('[ad-click] retention sweep OFF');
       return null;

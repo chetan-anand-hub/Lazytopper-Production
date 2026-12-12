@@ -24,6 +24,7 @@ function createGstOrderDetails({ adminFirestore, invoicer, mailer } = {}) {
    */
   async function submit({ orderId, raw, authorize }) {
     if (!adminFirestore || typeof adminFirestore.runTransaction !== 'function') return { error: 'unavailable' };
+    if (require('./stagingMode.cjs').isStaging()) return { error: 'unavailable' }; // STAGING-SWITCH-1: no GST details written to shared orders
     if (typeof orderId !== 'string' || !ID_PATTERN.test(orderId)) return { error: 'unknown_order' };
     const parsed = gstBuyerFromBody(raw);
     const buyer = parsed.fields.gstBuyer;

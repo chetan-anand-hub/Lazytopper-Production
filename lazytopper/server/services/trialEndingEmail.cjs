@@ -397,6 +397,7 @@ function unsubscribeUrlFor(appUrl, uid, secret) {
  * email certainly did not go out or the provider's Idempotency-Key makes a retry safe.
  */
 async function sendViaResend({ fetchImpl, apiKey, from, replyTo, to, subject, text, html, unsubscribeUrl, idempotencyKey, category }) {
+  if (require('./stagingMode.cjs').suppressOutbound('email')) return { ok: false, retryable: false, suppressed: true, code: 'staging_suppressed' }; // STAGING-SWITCH-1
   try {
     const body = {
       from,
@@ -580,6 +581,7 @@ function createTrialEndingEmailer(deps = {}) {
   /** One pass. Never throws; returns a summary (also logged). */
   async function runOnce() {
     const summary = { mode: config.mode, candidates: 0, wouldSend: 0, sent: 0, failed: 0, skipped: {} };
+    if (require('./stagingMode.cjs').suppressOutbound('trial email run', { env: deps.env || process.env })) { summary.skipped.staging = 1; return summary; } // STAGING-SWITCH-1
     const skip = (reason) => {
       summary.skipped[reason] = (summary.skipped[reason] || 0) + 1;
     };
@@ -732,6 +734,7 @@ function createTrialEndingEmailer(deps = {}) {
 
   /** Arm the hourly job. Off -> logs one line and schedules NOTHING. Returns the timers (tests). */
   function schedule() {
+    if (require('./stagingMode.cjs').isStaging(deps.env || process.env)) { require('./stagingMode.cjs').logSuppressed('trial-ending email (scheduler not armed)'); return null; } // STAGING-SWITCH-1
     log(describeConfig(config));
     if (config.mode === 'off') return null;
     const first = setTimeoutFn(() => {

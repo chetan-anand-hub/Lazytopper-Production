@@ -549,6 +549,7 @@ function createGstInvoicer(deps = {}) {
 
   async function run({ orderId, paymentId, payment }) {
     if (!config.enabled) return { skipped: 'off' };
+    if (require('./stagingMode.cjs').suppressOutbound('gst-invoice', { env: deps.env || process.env })) return { skipped: 'staging' }; // STAGING-SWITCH-1: no number, no invoice write
     if (!adminFirestore || typeof adminFirestore.runTransaction !== 'function') return { skipped: 'no_store' };
     if (typeof orderId !== 'string' || !orderId || typeof paymentId !== 'string' || !paymentId) return { skipped: 'bad_input' };
     const ref = adminFirestore.collection(PAY_ORDERS_COLLECTION).doc(orderId);
@@ -609,6 +610,7 @@ function createGstInvoicer(deps = {}) {
    */
   async function issueBackdated({ orderId } = {}) {
     if (!config.enabled) return { skipped: 'off' };
+    if (require('./stagingMode.cjs').suppressOutbound('gst-invoice', { env: deps.env || process.env })) return { skipped: 'staging' }; // STAGING-SWITCH-1: no number, no invoice write
     if (!adminFirestore || typeof adminFirestore.runTransaction !== 'function') return { skipped: 'no_store' };
     if (typeof orderId !== 'string' || !/^[A-Za-z0-9_]{1,64}$/.test(orderId)) return { skipped: 'bad_input' };
     const ref = adminFirestore.collection(PAY_ORDERS_COLLECTION).doc(orderId);
@@ -697,6 +699,7 @@ function createGstInvoicer(deps = {}) {
    */
   async function issueNow({ orderId } = {}) {
     if (!config.enabled) return { skipped: 'off' };
+    if (require('./stagingMode.cjs').suppressOutbound('gst-invoice', { env: deps.env || process.env })) return { skipped: 'staging' }; // STAGING-SWITCH-1: no number, no invoice write
     if (!adminFirestore || typeof orderId !== 'string' || !/^[A-Za-z0-9_]{1,64}$/.test(orderId)) return { skipped: 'bad_input' };
     try {
       const snap = await adminFirestore.collection(PAY_ORDERS_COLLECTION).doc(orderId).get();

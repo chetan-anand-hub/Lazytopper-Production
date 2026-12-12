@@ -796,6 +796,8 @@ function createParentPayRoutes(deps = {}) {
       if (packCreditInr > 0) emit('payments.parent.order.pack_credit_applied');
     }
 
+    if (require('../services/stagingMode.cjs').uidRefused(uid, { env })) return sendJson(res, 403, { ok: false, error: 'staging_uid_not_allowed' }); // STAGING-SWITCH-1
+    if (require('../services/stagingMode.cjs').liveKeyRefused(keys, { env })) return sendJson(res, 503, { ok: false, error: 'staging_live_keys_refused' }); // STAGING-SWITCH-1
     let created;
     try {
       created = await razorpay(keys, 'POST', '/orders', {
@@ -886,6 +888,8 @@ function createParentPayRoutes(deps = {}) {
     const packQuote = tableQuote(pack.priceInr, now());
     const amountPaise = packQuote.amountPaise;
 
+    if (require('../services/stagingMode.cjs').uidRefused(uid, { env })) return sendJson(res, 403, { ok: false, error: 'staging_uid_not_allowed' }); // STAGING-SWITCH-1
+    if (require('../services/stagingMode.cjs').liveKeyRefused(keys, { env })) return sendJson(res, 503, { ok: false, error: 'staging_live_keys_refused' }); // STAGING-SWITCH-1
     let created;
     try {
       created = await razorpay(keys, 'POST', '/orders', {
@@ -972,6 +976,7 @@ function createParentPayRoutes(deps = {}) {
     if (!order) return reject(res, 'verify', 'unknown_order');
     if (order.payer !== PARENT_PAYER || order.parentLinkId !== resolved.linkId) return reject(res, 'verify', 'link_mismatch');
     if (order.uid !== resolved.link.uid) return reject(res, 'verify', 'uid_mismatch');
+    if (require('../services/stagingMode.cjs').uidRefused(order.uid, { env })) return sendJson(res, 403, { ok: false, error: 'staging_uid_not_allowed' }); // STAGING-SWITCH-1
     if (!Number.isInteger(order.amountPaise) || order.amountPaise <= 0) return reject(res, 'verify', 'bad_order');
 
     // 3. What Razorpay says was actually paid.
