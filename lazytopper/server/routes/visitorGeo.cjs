@@ -248,6 +248,7 @@ function createApproxCitySweeper({ db, env = process.env, now = () => Date.now()
     }
   }
   function start() {
+    if (require('../services/stagingMode.cjs').isStaging(env)) { require('../services/stagingMode.cjs').logSuppressed('visitor-geo sweeper (scheduler not armed)'); return null; } // STAGING-SWITCH-1
     if (!db || /^(1|true|on|yes)$/i.test(String((env && env.APPROX_CITY_SWEEP_DISABLED) || '').trim())) {
       log('[visitor-geo] retention sweep OFF');
       return null;

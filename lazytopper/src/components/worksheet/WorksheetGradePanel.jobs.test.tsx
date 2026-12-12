@@ -33,8 +33,10 @@ vi.mock("../usage/useFairUse", () => ({
 vi.mock("../../services/worksheetGradeService", () => ({
   gradeWorksheetAndRecord: (...args: unknown[]) => gradeWorksheetAndRecord(...args),
 }));
+const saveWorksheetGrade = vi.fn();
 vi.mock("../../services/worksheetSessionStore", () => ({
   getWorksheetGrade: () => null,
+  saveWorksheetGrade: (...args: unknown[]) => saveWorksheetGrade(...args),
   listStoredWorksheetsLite: () => [],
 }));
 // The QR handoff fills the SAME state the file input fills — the shortest honest way to
@@ -93,6 +95,7 @@ function renderWithFile() {
 
 beforeEach(() => {
   gradeWorksheetAndRecord.mockReset();
+  saveWorksheetGrade.mockReset();
   stubPointer(false);
 });
 
@@ -176,6 +179,12 @@ describe("J2 · Worksheet panel — background grade", () => {
     const err = new GradingJobInterruptedError([row(0, true), row(1, true, { couldNotRead: true, marksAwarded: 0, notGraded: "interrupted" as never })], "ws-1");
     gradeWorksheetAndRecord.mockRejectedValueOnce(err).mockResolvedValueOnce(RESPONSE);
     fireEvent.click(renderWithFile());
+    // GRADE-INTERRUPT-1: the interrupted worksheet STILL gets its scorecard (the marked row, and the interrupted one named in the
+    // re-upload box); closing it leaves the "Grade the remaining N" offer exactly as before.
+    expect(await screen.findByTestId("sc-missing-page")).toBeTruthy();
+    expect(screen.getByTestId("sc-missing-page-not-found").textContent).toMatch(/Q2 · Not marked yet — the check was interrupted\. Upload these pages again to mark them \(free\)\./);
+    expect(saveWorksheetGrade).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
     const remaining = await screen.findByRole("button", { name: "Grade the remaining 1 question" });
     expect(screen.queryByRole("alert")).toBeNull();
     fireEvent.click(remaining);

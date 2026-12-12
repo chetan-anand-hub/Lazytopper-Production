@@ -40,8 +40,8 @@ import {
 import type { AssembledPdf, PdfPageInput } from "../../services/assemblePagesPdf";
 import {
   MAX_UPLOAD_PAGES,
+  tooManyPagesMessage,
   MAX_UPLOAD_PDF_BYTES,
-  TOO_MANY_PAGES_MESSAGE,
   type UploadCheck,
 } from "../../services/uploadLimits";
 
@@ -81,11 +81,13 @@ export interface UsePageTrayOptions {
   onError: (message: string | null) => void;
   /** Offer "Add another page" (R6). Off where a path cannot take a PDF. */
   allowMultiPage?: boolean;
+  /** GRADE-INTERRUPT-1 §D: how many photos this tray takes. Absent = MAX_UPLOAD_PAGES (8) — every surface but a full paper's. */
+  maxPages?: number;
   // ── test seams (jsdom has no canvas) ──
   decode?: (file: File) => Promise<DecodedPhoto>;
   prepare?: (photo: DecodedPhoto, opts: PreparePhotoOptions) => Promise<PreparedPhoto>;
   thumb?: (photo: DecodedPhoto, opts: { crop?: CropFraction; rotation?: PhotoRotation }) => string;
-  assemble?: (pages: PdfPageInput[]) => Promise<AssembledPdf>;
+  assemble?: (pages: PdfPageInput[], maxPages?: number) => Promise<AssembledPdf>;
   /** UPLOAD-SHRINK-1: shrink a picked PDF before the guard sees it. Default: `shrinkPdf` (loaded lazily). */
   shrink?: (file: File, onProgress: (done: number, total: number) => void, signal: AbortSignal) => Promise<File>;
   renderPreview?: (photo: DecodedPhoto, rotation: PhotoRotation) => { url: string };
@@ -158,10 +160,10 @@ async function defaultShrink(
   return out;
 }
 
-async function defaultAssemble(pages: PdfPageInput[]): Promise<AssembledPdf> {
+async function defaultAssemble(pages: PdfPageInput[], maxPages?: number): Promise<AssembledPdf> {
   // The module (and with it jspdf) is fetched only when a SECOND page exists.
   const { assemblePagesPdf } = await import("../../services/assemblePagesPdf");
-  return assemblePagesPdf(pages);
+  return assemblePagesPdf(pages, maxPages !== undefined && maxPages > MAX_UPLOAD_PAGES ? { maxPages } : {});
 }
 
 let pageSeq = 0;
@@ -169,6 +171,8 @@ const nextPageId = () => `page-${Date.now().toString(36)}-${(pageSeq += 1)}`;
 
 export function usePageTray(options: UsePageTrayOptions): PageTrayApi {
   const allowMultiPage = options.allowMultiPage !== false;
+  const maxPages = options.maxPages !== undefined && options.maxPages >= 1 ? Math.floor(options.maxPages) : MAX_UPLOAD_PAGES;
+  const tooManyMessage = tooManyPagesMessage(maxPages);
   const optsRef = useRef(options);
   optsRef.current = options;
 
@@ -327,12 +331,12 @@ export function usePageTray(options: UsePageTrayOptions): PageTrayApi {
       } finally {
         if (mountedRef.current) {
           setBusy(false);
-          if (added.length) setPages((prev) => [...prev, ...added].slice(0, MAX_UPLOAD_PAGES));
+          if (added.length) setPages((prev) => [...prev, ...added].slice(0, maxPages));
           if (failed) optsRef.current.onError(PHOTO_UNREADABLE_MESSAGE);
         }
       }
     },
-    [decode, prepare, thumb],
+    [decode, prepare, thumb, maxPages],
   );
 
   const addFiles = useCallback(
@@ -371,17 +375,17 @@ export function usePageTray(options: UsePageTrayOptions): PageTrayApi {
         void openCrop(images[0], null);
         return;
       }
-      const room = MAX_UPLOAD_PAGES - pagesRef.current.length;
+      const room = maxPages - pagesRef.current.length;
       if (room <= 0) {
-        setNotice(TOO_MANY_PAGES_MESSAGE);
+        setNotice(tooManyMessage);
         return;
       }
       const take = images.slice(0, room);
-      if (images.length > room) setNotice(TOO_MANY_PAGES_MESSAGE);
+      if (images.length > room) setNotice(tooManyMessage);
       if (take.length === 1) void openCrop(take[0], null);
       else void addWholePages(take);
     },
-    [allowMultiPage, openCrop, addWholePages, sendAsIs],
+    [allowMultiPage, openCrop, addWholePages, sendAsIs, maxPages, tooManyMessage],
   );
 
   const confirmCrop = useCallback(
@@ -405,7 +409,7 @@ export function usePageTray(options: UsePageTrayOptions): PageTrayApi {
           setPages((prev) =>
             session.editingId
               ? prev.map((p) => (p.id === session.editingId ? page : p))
-              : [...prev, page].slice(0, MAX_UPLOAD_PAGES),
+              : [...prev, page].slice(0, maxPages),
           );
           session.photo.release();
           setCropSession(null);
@@ -419,7 +423,7 @@ export function usePageTray(options: UsePageTrayOptions): PageTrayApi {
         }
       })();
     },
-    [prepare, thumb],
+    [prepare, thumb, maxPages],
   );
 
   const cancelCrop = useCallback(() => {
@@ -436,12 +440,12 @@ export function usePageTray(options: UsePageTrayOptions): PageTrayApi {
   );
 
   const canAddPage = useCallback(() => {
-    if (pagesRef.current.length >= MAX_UPLOAD_PAGES) {
-      setNotice(TOO_MANY_PAGES_MESSAGE);
+    if (pagesRef.current.length >= maxPages) {
+      setNotice(tooManyMessage);
       return false;
     }
     return true;
-  }, []);
+  }, [maxPages, tooManyMessage]);
 
   const remove = useCallback((id: string) => {
     setNotice(null);
@@ -517,14 +521,15 @@ export function usePageTray(options: UsePageTrayOptions): PageTrayApi {
     setAssemblyNote("Preparing your pages…");
     void (async () => {
       try {
-        const pdf = await (o.assemble ?? defaultAssemble)(
-          pages.map((p) => ({
-            base64: p.prepared.base64,
-            mimeType: p.prepared.mimeType,
-            width: p.prepared.width,
-            height: p.prepared.height,
-          })),
-        );
+        const inputs = pages.map((p) => ({
+          base64: p.prepared.base64,
+          mimeType: p.prepared.mimeType,
+          width: p.prepared.width,
+          height: p.prepared.height,
+        }));
+        const assemble = o.assemble ?? defaultAssemble;
+        // GRADE-INTERRUPT-1 §D: the page cap rides along ONLY for a tray longer than the usual 8 (every other call is unchanged).
+        const pdf = await (maxPages > MAX_UPLOAD_PAGES ? assemble(inputs, maxPages) : assemble(inputs));
         if (!mountedRef.current || generation !== generationRef.current) return;
         const name = `${pages.length} pages (one PDF)`;
         const check = optsRef.current.check(preparedToFile({ base64: pdf.base64, mimeType: "application/pdf" }, name));

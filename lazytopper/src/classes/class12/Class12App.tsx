@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Navigate, Route, Routes, useParams } from "react-router-dom";
 
 import { findSubject } from "../registry";
@@ -15,10 +16,16 @@ import Class12SubjectPicker from "./Class12SubjectPicker";
  *   /class-12/:subject/:seg                 a paper's home (Maths: standard | applied); a bare surface key goes to
  *                                           that surface (/class-12/maths/exam-trends -> .../standard/exam-trends)
  *   /class-12/:subject/:paper/exam-trends   the paper's Exam Trends (Standard live, Applied coming soon)
+ *   /class-12/:subject/:paper/test-series   the paper's Test Series (C12-TS-UI-1; "Coming soon" until VITE_TS_C12_ENABLED=1)
+ *   /class-12/:subject/:paper/test-series/(ct|fm)/:n   one chapter test / full paper of it
  *   anything else                           back inside Class 12
  *
  * Class 10 is untouched: this module and everything it imports load only through App's `import()`.
  */
+// C12-TS-UI-1: the Test Series pages (pricing, checkout, the C12 paper resolver) load in their own chunks, only on their routes.
+const Class12TestSeries = lazy(() => import("./Class12TestSeries"));
+const Class12TestPaper = lazy(() => import("./Class12TestPaper"));
+
 function ToSubjectHome() {
   const entry = findSubject("12", useParams().subject);
   return <Navigate to={entry ? `/class-12/${entry.slug}` : "/class-12"} replace />;
@@ -31,6 +38,8 @@ export default function Class12App() {
       <Route path=":subject" element={<Class12SubjectHome />} />
       <Route path=":subject/:seg" element={<Class12SubjectSegment />} />
       <Route path=":subject/:paper/exam-trends" element={<Class12ExamTrends />} />
+      <Route path=":subject/:paper/test-series" element={<Suspense fallback={null}><Class12TestSeries /></Suspense>} />
+      <Route path=":subject/:paper/test-series/:kind/:n" element={<Suspense fallback={null}><Class12TestPaper /></Suspense>} />
       <Route path=":subject/*" element={<ToSubjectHome />} />
       <Route path="*" element={<Navigate to="/class-12" replace />} />
     </Routes>

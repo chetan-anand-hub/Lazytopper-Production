@@ -881,6 +881,8 @@ function createEntitlementGate(deps = {}) {
       req.lazytopperTestSeriesCheck = {
         paperKey: verdict.paperKey, used: verdict.used, left: verdict.left, checksPerPaper: TEST_SERIES_CHECKS_PER_PAPER,
         ...(verdict.freeTest ? { freeTest: true } : {}),
+        // C12-TS-SERVER-1: the exam class comes from the MANIFEST family (never the client); only a Class 12 paper carries it.
+        ...(verdict.examClass === 12 ? { examClass: 12 } : {}),
       };
       return 'admit';
     }
@@ -949,6 +951,11 @@ function createEntitlementGate(deps = {}) {
       if (series && decision.tier === 'trial') {
         return (await applySeriesRule(req, res, verifiedUid, decision)) === 'responded';
       }
+      // C12-TS-SERVER-1 (owner ruling 12 Dec 2026): Premium / a Board Pass NEVER covers a Class 12 Maths series paper - it is checked only on
+      // its own family's pack (or that family's free test). Class 10 papers, and every request while no Class 12 paper is loaded: unchanged.
+      if (series && typeof testSeriesChecks.isC12Request === 'function' && (await testSeriesChecks.isC12Request(req)) === true) {
+        return (await applySeriesRule(req, res, verifiedUid, decision)) === 'responded';
+      }
       return false;
     }
     if (limitsBypass) {
@@ -1001,7 +1008,8 @@ function createEntitlementGate(deps = {}) {
     // anything that is not one is the 402 below exactly as before. TS_FREE_WRITTEN_CHECK_DISABLED=1: a non-owner never has the
     // body read for this - one document read, then the 402 below, exactly as before this lane.
     const freeTestOn = series && typeof testSeriesChecks.freeTestOn === 'function' && testSeriesChecks.freeTestOn() === true;
-    if (series && (freeTestOn || (await testSeriesChecks.ownsActive(verifiedUid)) === true)) {
+    if (series && (freeTestOn || (await testSeriesChecks.ownsActive(verifiedUid)) === true
+      || (typeof testSeriesChecks.ownsC12ForRequest === 'function' && (await testSeriesChecks.ownsC12ForRequest(req, verifiedUid)) === true))) {
       const r = await applySeriesRule(req, res, verifiedUid, decision);
       if (r === 'admit') return false;
       if (r === 'responded') return true;

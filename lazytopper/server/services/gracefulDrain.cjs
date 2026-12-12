@@ -5,7 +5,7 @@
 // Proof evidence: the OLD deployment's log line "[graceful-drain] SIGTERM: ... N job(s) in flight" with N >= 1.
 //
 // WHAT HAPPENS ON A RAILWAY REDEPLOY. The new deployment passes its healthcheck and takes the traffic;
-// then (after `deploy.overlapSeconds`) the OLD one gets SIGTERM, and SIGKILL `deploy.drainingSeconds`
+// then (after `deploy.overlapSeconds`) the OLD one gets SIGTERM, and SIGKILL `deploy.drainingSeconds` (600)
 // later (railway.json). This process is the AI gateway, a CHILD of artifacts/api-server, which now
 // forwards SIGTERM to it (artifacts/api-server/src/lib/gracefulShutdown.ts). On that signal it DRAINS:
 //   1. NEW requests are refused with an honest, retryable 503 (`server_restarting`, Retry-After,
@@ -28,9 +28,11 @@
 
 const { pendingWrites: ledgerPendingWrites, settledWrites: ledgerSettledWrites } = require('./usageLedger.cjs');
 
-/** The child's drain budget. Railway sends SIGKILL `drainingSeconds` (120) after SIGTERM, and the
- *  parent allows itself PARENT_DRAIN_DEADLINE_MS (115 s); this leaves room for the interrupt writes. */
-const DRAIN_DEADLINE_MS = 110000;
+/** The child's drain budget. Railway sends SIGKILL `drainingSeconds` (600) after SIGTERM, and the
+ *  parent allows itself PARENT_DRAIN_DEADLINE_MS (585 s); this leaves room for the interrupt writes.
+ *  570 s is long enough for a full 80-mark paper's background grading job to finish (GRADE-INTERRUPT-1);
+ *  only IN-FLIGHT work gets the longer window, new work is still refused with the retryable 503. */
+const DRAIN_DEADLINE_MS = 570000;
 /** How often the drain looks at "is anything still in flight". */
 const DRAIN_POLL_MS = 500;
 /** The longest the deadline's interruptAll + its ledger writes may take before the process exits regardless. */

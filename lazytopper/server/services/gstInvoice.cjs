@@ -29,7 +29,8 @@
 const crypto = require('node:crypto');
 const { VALIDITY_LABEL } = require('./validityWindow.cjs'); // VALIDITY-FEB27
 const { GST_EXCLUSIVE_FROM_MS, GST_RATE_PERCENT, IST_OFFSET_MS } = require('./passPricing.cjs');
-const { isPackProduct } = require('./packProducts.cjs');
+const { isPackProduct, C12_SERIES, isC12SeriesSku } = require('./packProducts.cjs');
+const { C12_TEST_SERIES_UNTIL } = require('./packTerms.cjs'); // C12-TS-SERVER-1
 // TS-UPGRADE-CREDIT-1: a Board Pass bought as an upgrade from the Test Series Pack (the Test Series base credited).
 const { isConsistentTsUpgradeOrder } = require('./tsUpgradeCredit.cjs');
 
@@ -274,6 +275,8 @@ function productLineFor(order) {
     case 'test_series':
       return { description: `LazyTopper Test Series Pack (Maths + Science, valid till ${VALIDITY_LABEL})`, sacKind: 'boardPass' };
     default:
+      // C12-TS-SERVER-1: an ONLINE service too (Board Pass SAC), labelled by its own product.
+      if (isC12SeriesSku(order.passType)) return { description: `LazyTopper ${C12_SERIES[order.passType].label} (valid till ${C12_TEST_SERIES_UNTIL})`, sacKind: 'boardPass' };
       return null;
   }
 }
@@ -546,6 +549,7 @@ function createGstInvoicer(deps = {}) {
 
   async function run({ orderId, paymentId, payment }) {
     if (!config.enabled) return { skipped: 'off' };
+    if (require('./stagingMode.cjs').suppressOutbound('gst-invoice', { env: deps.env || process.env })) return { skipped: 'staging' }; // STAGING-SWITCH-1: no number, no invoice write
     if (!adminFirestore || typeof adminFirestore.runTransaction !== 'function') return { skipped: 'no_store' };
     if (typeof orderId !== 'string' || !orderId || typeof paymentId !== 'string' || !paymentId) return { skipped: 'bad_input' };
     const ref = adminFirestore.collection(PAY_ORDERS_COLLECTION).doc(orderId);
@@ -606,6 +610,7 @@ function createGstInvoicer(deps = {}) {
    */
   async function issueBackdated({ orderId } = {}) {
     if (!config.enabled) return { skipped: 'off' };
+    if (require('./stagingMode.cjs').suppressOutbound('gst-invoice', { env: deps.env || process.env })) return { skipped: 'staging' }; // STAGING-SWITCH-1: no number, no invoice write
     if (!adminFirestore || typeof adminFirestore.runTransaction !== 'function') return { skipped: 'no_store' };
     if (typeof orderId !== 'string' || !/^[A-Za-z0-9_]{1,64}$/.test(orderId)) return { skipped: 'bad_input' };
     const ref = adminFirestore.collection(PAY_ORDERS_COLLECTION).doc(orderId);
@@ -694,6 +699,7 @@ function createGstInvoicer(deps = {}) {
    */
   async function issueNow({ orderId } = {}) {
     if (!config.enabled) return { skipped: 'off' };
+    if (require('./stagingMode.cjs').suppressOutbound('gst-invoice', { env: deps.env || process.env })) return { skipped: 'staging' }; // STAGING-SWITCH-1: no number, no invoice write
     if (!adminFirestore || typeof orderId !== 'string' || !/^[A-Za-z0-9_]{1,64}$/.test(orderId)) return { skipped: 'bad_input' };
     try {
       const snap = await adminFirestore.collection(PAY_ORDERS_COLLECTION).doc(orderId).get();

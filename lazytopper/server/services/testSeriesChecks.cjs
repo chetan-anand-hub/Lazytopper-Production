@@ -43,6 +43,7 @@
 // WHERE IT LIVES. On the existing server-only parent document packEntitlements/{uid}:
 //   testSeriesChecks: { <paper key>: n }                 committed checks per paper ("TS-CT-M01": 1)
 //   testSeriesHolds:  { <holdId>: { paper, atMs } }      in-flight holds (each removed when its request settles)
+//   testSeriesInterrupted: { <paper key>: { q: [n...], atMs } }   GRADE-INTERRUPT-1: questions a restart cut short (see INTERRUPTED_FIELD)
 // No new collection; no firestore.rules change (the Admin SDK bypasses rules; no client can reach the document).
 //
 // TS-FREE-CHECK-1 (owner ruling 23 Nov 2026, 19:59 IST) - THE FREE TEST INCLUDES WRITTEN-ANSWER MARKING. A signed-in student WITHOUT
@@ -61,13 +62,16 @@ const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { ENTITLEMENTS_COLLECTION, PACK_SEGMENTS } = require('./packGrant.cjs');
-const { TEST_SERIES_ENDS_MS } = require('./packTerms.cjs');
-const { TEST_SERIES_SKU, TEST_SERIES_PACK_ID } = require('./packProducts.cjs');
+const { TEST_SERIES_ENDS_MS, C12_TEST_SERIES_ENDS_MS } = require('./packTerms.cjs');
+const { TEST_SERIES_SKU, TEST_SERIES_PACK_ID, c12PackIdOf } = require('./packProducts.cjs');
 const { chargeableCountOf, unreadableSummaryOf } = require('../grading/charge.cjs');
 // FM-CUSTOM-1 (owner rulings 9 Dec 2026): a pack-only owner's "Choose chapters" full-length paper is checked on the pack as an EXTRA
 // paper (beyond the 180), verified against the generated custom index and counted by the SAME hold -> settle machinery below
 // (CUSTOM_CHECKS_PER_PAPER per paper + a rolling weekly cap of distinct custom papers). See fullMockCustom.cjs for the full rule.
 const fmCustom = require('./fullMockCustom.cjs');
+// GRADE-INTERRUPT-1: a settle write (the interrupted list, a re-mark's clear) is tracked like the ledger's writes, so a graceful drain
+// waits for it (gracefulDrain's pendingWrites) instead of exiting with it still on the wire.
+const { trackWrite: track } = require('./usageLedger.cjs');
 
 /** Owner ruling 18 Nov 2026 (19:38 IST): each Test Series paper can be checked at most 2 times on the pack. */
 const CHECKS_PER_PAPER = 2;
@@ -78,6 +82,11 @@ const HOLDS_FIELD = 'testSeriesHolds';
 // paper whose free re-check was given, the committed count AT THAT MOMENT (presence = the free re-check is spent; the value lets
 // the status say "the last check was not counted" until the next check lands). Kill switch: TS_RECHECK_DISABLED=1.
 const FREE_FIELD = 'testSeriesFreeRechecks';
+// GRADE-INTERRUPT-1 (owner ruling 12 Dec 2026, review follow-up): the questions a background check was INTERRUPTED on (a restart),
+// per paper, written by the server from the job it ended: `testSeriesInterrupted: { <paper key>: { q: [qNumber...], atMs } }`.
+// A re-mark request whose questions are ALL in that list is the student finishing the check the restart cut short: it takes no
+// check (and no free-test check) and, when it grades, removes those questions from the list. Never written from a request body.
+const INTERRUPTED_FIELD = 'testSeriesInterrupted';
 const SETTLED_REFS = new WeakSet(); // TS-RECHECK-1: deferred refs already settled (replay guard)
 const FREE_RECHECKS_PER_PAPER = 1;
 /** At least this share of the check's written questions must be unreadable / not on the sheet. */
@@ -98,11 +107,64 @@ function setTestSeriesDeferred(res, ref) {
     /* a frozen test double: the hold then settles by TTL */
   }
 }
-/** The plain-data hold ref `{ uid, paper, holdId }` on this response, or null. PURE. */
+/** A non-empty array of integer question numbers (de-duplicated, sorted), else null. PURE. */
+function qNumbersOf(v) {
+  if (!Array.isArray(v) || v.length === 0) return null;
+  const out = [];
+  for (const n of v) {
+    if (!Number.isInteger(n)) return null;
+    if (!out.includes(n)) out.push(n);
+  }
+  return out.sort((a, b) => a - b);
+}
+/** A non-empty array of unique, non-empty question-id strings (sorted), else null. PURE. */
+function idsOf(v) {
+  if (!Array.isArray(v) || v.length === 0) return null;
+  const out = [];
+  for (const x of v) {
+    if (typeof x !== 'string' || !x || x.length > 200) return null;
+    if (out.includes(x)) return null;
+    out.push(x);
+  }
+  return out.sort();
+}
+/** `{ "<qNumber>": "<question id>" }` as a plain, bounded map, else null. PURE. */
+function qidsMapOf(v) {
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+  const out = {};
+  const keys = Object.keys(v);
+  if (keys.length === 0 || keys.length > 200) return null;
+  for (const k of keys) {
+    if (!/^-?\d{1,6}$/.test(k) || typeof v[k] !== 'string' || !v[k] || v[k].length > 200) return null;
+    out[k] = v[k];
+  }
+  return out;
+}
+/** The plain-data hold ref `{ uid, paper, holdId }` (+ `remark`: the question numbers of a free re-mark) on this response, or null. PURE. */
 function testSeriesDeferredOf(res) {
   const d = res && (typeof res === 'object' || typeof res === 'function') ? res[TS_DEFERRED] : undefined;
-  return d && typeof d.uid === 'string' && typeof d.paper === 'string' && typeof d.holdId === 'string' ? { uid: d.uid, paper: d.paper, holdId: d.holdId } : null;
+  return d && typeof d.uid === 'string' && typeof d.paper === 'string' && typeof d.holdId === 'string'
+    ? { uid: d.uid, paper: d.paper, holdId: d.holdId, ...(idsOf(d.remark) ? { remark: idsOf(d.remark) } : {}), ...(qidsMapOf(d.qids) ? { qids: qidsMapOf(d.qids) } : {}) }
+    : null;
 }
+
+/**
+ * C12-TS-SERVER-1 (owner ruling 12 Dec 2026): a paper belongs to a FAMILY. Class 10 papers (every entry of the three files below)
+ * are family "test_series" - the default, so every existing behaviour is identical. The Class 12 Maths papers (testSeriesPapersC12.json,
+ * generated by lane C12-TS-PAPERS-1) carry `family` "c12-std" (Standard 041) or "c12-app" (Applied 241). A paper is checked ONLY on the
+ * live pack of ITS family (or that family's own free test): Premium, a Board Pass, the Class 10 series and the other Class 12 family
+ * never cover it. Each family has its own free-test pin field, so one never consumes another's.
+ */
+const FAMILIES = Object.freeze({
+  test_series: Object.freeze({ sku: TEST_SERIES_SKU, packId: TEST_SERIES_PACK_ID, freeField: 'testSeriesFreeTest', endsMs: TEST_SERIES_ENDS_MS, examClass: 10 }),
+  'c12-std': Object.freeze({ sku: 'test_series_c12_std', packId: c12PackIdOf('test_series_c12_std'), freeField: 'testSeriesFreeTestC12Std', endsMs: C12_TEST_SERIES_ENDS_MS, examClass: 12 }),
+  'c12-app': Object.freeze({ sku: 'test_series_c12_app', packId: c12PackIdOf('test_series_c12_app'), freeField: 'testSeriesFreeTestC12App', endsMs: C12_TEST_SERIES_ENDS_MS, examClass: 12 }),
+});
+const DEFAULT_FAMILY = 'test_series';
+const familyOfPaper = (paper) => (paper && typeof paper.family === 'string' && Object.prototype.hasOwnProperty.call(FAMILIES, paper.family) ? paper.family : DEFAULT_FAMILY);
+const isC12Paper = (paper) => FAMILIES[familyOfPaper(paper)].examClass === 12;
+/** The exam class (10 | 12) a paper is graded as - derived from the manifest, never from the request. PURE. */
+const examClassOfPaper = (paper) => FAMILIES[familyOfPaper(paper)].examClass;
 
 /** Where TEST-SERIES-1 commits the manifest. */
 const MANIFEST_PATH = path.join(__dirname, '..', 'data', 'testSeriesPapers.json');
@@ -121,7 +183,11 @@ const FOCUS_MANIFEST_PATH = path.join(__dirname, '..', 'data', 'testSeriesFocusS
  * version 1 (every sitting minted before this lane), checked exactly as before.
  */
 const VERSIONS_MANIFEST_PATH = path.join(__dirname, '..', 'data', 'testSeriesPaperVersions.json');
+/** C12-TS-SERVER-1: the Class 12 Maths manifest (lane C12-TS-PAPERS-1). ABSENT = no Class 12 papers (a missing file is skipped quietly). */
+const C12_MANIFEST_PATH = path.join(__dirname, '..', 'data', 'testSeriesPapersC12.json');
+// MANIFEST_FILES is the CLASS 10 manifest and nothing else (its 210 papers are pinned by tests); the Class 12 papers load only through ALL_MANIFEST_FILES (the live gate).
 const MANIFEST_FILES = Object.freeze([MANIFEST_PATH, FOCUS_MANIFEST_PATH, VERSIONS_MANIFEST_PATH]);
+const ALL_MANIFEST_FILES = Object.freeze([...MANIFEST_FILES, C12_MANIFEST_PATH]);
 
 /** ★ THE MANIFEST FIELD NAMES - in ONE place. */
 const F = Object.freeze({
@@ -133,6 +199,8 @@ const F = Object.freeze({
   textHashes: 'textHashes',
   /** TS-VERSION-1: present (an integer ≥ 2) only on a paper VERSION entry (testSeriesPaperVersions.json). */
   version: 'version',
+  /** C12-TS-SERVER-1: "c12-std" | "c12-app" on a Class 12 entry; absent = Class 10 (family "test_series"). */
+  family: 'family',
 });
 /** The per-question id field the browser sends in each `questions[]` entry of a series grading request. */
 const REQUEST_ID_FIELD = 'questionId';
@@ -178,8 +246,14 @@ function indexManifest(raw) {
     const questionIds = Array.isArray(p && p[F.questionIds]) ? p[F.questionIds].map(str) : null;
     const writtenIds = Array.isArray(p && p[F.writtenIds]) ? p[F.writtenIds].map(str) : null;
     const hashes = p && p[F.textHashes] && typeof p[F.textHashes] === 'object' && !Array.isArray(p[F.textHashes]) ? p[F.textHashes] : null;
+    // C12-TS-SERVER-1: the family. Absent = Class 10. A named family must be a known one, else the paper is dropped (fail closed).
+    const rawFamily = p && p[F.family];
+    const family = rawFamily === undefined || rawFamily === null ? DEFAULT_FAMILY : (typeof rawFamily === 'string' && Object.prototype.hasOwnProperty.call(FAMILIES, rawFamily) ? rawFamily : null);
+    // A Class 12 prefix may never be, or extend, any other paper's prefix (the "no prefix is a prefix of another" rule across both files).
+    const prefixClash = family !== null && family !== DEFAULT_FAMILY && prefix && [...prefixes].some((x) => x.startsWith(prefix) || prefix.startsWith(x));
     const ok =
-      key && prefix && PREFIX_SHAPE.test(prefix) && questionIds && writtenIds && hashes && writtenIds.length > 0
+      family !== null && !prefixClash
+      && key && prefix && PREFIX_SHAPE.test(prefix) && questionIds && writtenIds && hashes && writtenIds.length > 0
       && questionIds.every(Boolean) && writtenIds.every(Boolean)
       && new Set(writtenIds).size === writtenIds.length
       && writtenIds.every((id) => questionIds.includes(id) && Object.prototype.hasOwnProperty.call(hashes, id) && typeof hashes[id] === 'string' && HEX64.test(hashes[id]))
@@ -190,6 +264,7 @@ function indexManifest(raw) {
     }
     const paper = Object.freeze({
       key,
+      family,
       paperCode: str(p[F.paperCode]) || null,
       prefix,
       written: new Map(writtenIds.map((id) => [id, hashes[id]])),
@@ -271,6 +346,8 @@ function loadManifest(file = MANIFEST_PATH, logger = console) {
           if (Array.isArray(raw)) all.push(...raw);
           read += 1;
         } catch (e) {
+          // C12-TS-SERVER-1: the Class 12 manifest is OPTIONAL (generated by another lane): absent = no Class 12 papers, no noise.
+          if (f === C12_MANIFEST_PATH && e && e.code === 'ENOENT') continue;
           try {
             logger.error(`[test-series] manifest file unreadable (${f}) - its papers cannot be checked on the pack: ${(e && e.message) || e}`);
           } catch {
@@ -366,8 +443,8 @@ function testSeriesFreeCheckDisabled(env = process.env) {
 }
 
 /** TS-FREE-CHECK-1: the paper key pinned as this student's free test, or null (none yet / unusable). PURE. */
-function freeTestPaperOf(data) {
-  const v = data && data[FREE_TEST_FIELD];
+function freeTestPaperOf(data, field = FREE_TEST_FIELD) {
+  const v = data && data[field];
   return v && typeof v === 'object' && !Array.isArray(v) && typeof v.paper === 'string' && v.paper.trim() ? v.paper.trim() : null;
 }
 
@@ -432,19 +509,55 @@ function liveHolds(data, nowMs) {
   const out = {};
   for (const [id, h] of Object.entries(mapOf(data, HOLDS_FIELD))) {
     const at = h && typeof h === 'object' ? Number(h.atMs) : NaN;
-    if (h && typeof h.paper === 'string' && Number.isFinite(at) && nowMs - at < HOLD_TTL_MS && at - nowMs < HOLD_TTL_MS) out[id] = { paper: h.paper, atMs: at };
+    if (h && typeof h.paper === 'string' && Number.isFinite(at) && nowMs - at < HOLD_TTL_MS && at - nowMs < HOLD_TTL_MS) out[id] = { paper: h.paper, atMs: at, ...(h.remark === true ? { remark: true } : {}) };
   }
   return out;
 }
 
+/** Holds on a paper that count toward its checks. A free re-mark's hold (GRADE-INTERRUPT-1) is not a check. */
 function heldOn(holds, paperKey) {
-  return Object.values(holds).filter((h) => h.paper === paperKey).length;
+  return Object.values(holds).filter((h) => h.paper === paperKey && h.remark !== true).length;
+}
+
+/** The question numbers a restart interrupted on this paper (server-written; see INTERRUPTED_FIELD). PURE. */
+function interruptedOn(data, paperKey) {
+  const e = mapOf(data, INTERRUPTED_FIELD)[paperKey];
+  return idsOf(e && typeof e === 'object' ? e.q : null) || [];
+}
+
+/** Is a re-mark of exactly these question IDS (the id verifySubmission binds to the paper's text) the student finishing an
+ *  interrupted check: every one of them interrupted on this paper? PURE. */
+function isFreeRemark(data, paperKey, ids) {
+  const asked = idsOf(ids);
+  if (!asked) return false;
+  const have = interruptedOn(data, paperKey);
+  return asked.every((n) => have.includes(n));
+}
+
+/** Does this request ask for a background job (`Prefer: respond-async` or body `async: true`, the same test the grade route makes)? A free
+ *  re-mark exists ONLY on the job path: a synchronous request cannot say which questions it graded, so it is an ordinary check. PURE. */
+function wantsJob(req, body) {
+  const raw = req && req.headers ? req.headers.prefer : undefined;
+  const header = String(Array.isArray(raw) ? raw.join(',') : raw || '');
+  return header.split(',').some((t) => t.split(';')[0].trim().toLowerCase() === 'respond-async') || !!(body && body.async === true);
+}
+/** The request's question ids and its qNumber -> id map. `ids` is null when any id is missing or repeated; `qids` is null when a
+ *  qNumber is missing or repeated (a relabelled / duplicated body is never a free re-mark). PURE. */
+function questionIdsOfBody(body) {
+  const qs = body && Array.isArray(body.questions) ? body.questions : null;
+  if (!qs) return { ids: null, qids: null };
+  const ids = idsOf(qs.map((q) => (q && typeof q === 'object' ? q[REQUEST_ID_FIELD] : null)));
+  const nums = qs.map((q) => (q && typeof q === 'object' ? q.qNumber : null));
+  const uniqueNums = nums.every((n) => Number.isInteger(n)) && new Set(nums).size === nums.length;
+  const qids = uniqueNums && ids ? qidsMapOf(Object.fromEntries(qs.map((q) => [String(q.qNumber), q[REQUEST_ID_FIELD]]))) : null;
+  return { ids: qids ? ids : null, qids };
 }
 
 /** True when this stored pack document is a live Test Series Pack at `nowMs`. PURE. */
-function isLivePack(pack, nowMs) {
-  return !!pack && pack.sku === TEST_SERIES_SKU && pack.packId === TEST_SERIES_PACK_ID
-    && Number.isFinite(nowMs) && nowMs <= TEST_SERIES_ENDS_MS;
+function isLivePack(pack, nowMs, family = DEFAULT_FAMILY) {
+  const fam = FAMILIES[family] || FAMILIES[DEFAULT_FAMILY];
+  return !!pack && pack.sku === fam.sku && pack.packId === fam.packId
+    && Number.isFinite(nowMs) && nowMs <= fam.endsMs;
 }
 
 /**
@@ -454,7 +567,7 @@ function isLivePack(pack, nowMs) {
 function createTestSeriesChecks(deps = {}) {
   const { adminFirestore = null, telemetry = null, now = () => Date.now(), readBody = null, env = process.env } = deps;
   const newHoldId = typeof deps.newHoldId === 'function' ? deps.newHoldId : () => crypto.randomUUID().replace(/-/g, '');
-  const manifest = deps.manifest || loadManifest(MANIFEST_FILES, deps.logger || console);
+  const manifest = deps.manifest || loadManifest(ALL_MANIFEST_FILES, deps.logger || console);
   // FM-CUSTOM-1: the custom-paper index, read lazily on the first custom request (a server that never sees one never reads it).
   let customIndex = deps.customIndex || null;
   const customIndexOf = () => {
@@ -476,17 +589,17 @@ function createTestSeriesChecks(deps = {}) {
     }
   };
   const userRefOf = (uid) => adminFirestore.collection(ENTITLEMENTS_COLLECTION).doc(uid);
-  const packRefOf = (uid) => userRefOf(uid).collection(PACK_SEGMENTS.packs).doc(TEST_SERIES_PACK_ID);
+  const packRefOf = (uid, family = DEFAULT_FAMILY) => userRefOf(uid).collection(PACK_SEGMENTS.packs).doc((FAMILIES[family] || FAMILIES[DEFAULT_FAMILY]).packId);
   const usable = () => !!adminFirestore && typeof adminFirestore.collection === 'function';
   const transacts = () => !!adminFirestore && typeof adminFirestore.runTransaction === 'function';
 
   /** Does the uid own a live Test Series Pack? true / false, or null when it cannot be read. */
-  async function ownsActive(uid) {
+  async function ownsActive(uid, family = DEFAULT_FAMILY) {
     const id = docId(uid);
     if (!id || !usable()) return null;
     try {
-      const snap = await packRefOf(id).get();
-      return isLivePack(snap && snap.exists ? snap.data() || {} : null, now());
+      const snap = await packRefOf(id, family).get();
+      return isLivePack(snap && snap.exists ? snap.data() || {} : null, now(), family);
     } catch {
       emit('test_series.read_failed');
       return null;
@@ -497,26 +610,28 @@ function createTestSeriesChecks(deps = {}) {
    * The owner's view for GET /api/packs/mine: { owned, active, validUntilMs, checksPerPaper, used: { <paper key>: n } } (only
    * papers with a committed check or a live hold), or null when not owned / unreadable.
    */
-  async function status(uid) {
+  async function status(uid, family = DEFAULT_FAMILY) {
     const id = docId(uid);
     if (!id || !usable()) return null;
+    const fam = FAMILIES[family] || FAMILIES[DEFAULT_FAMILY];
     try {
-      const [packSnap, userSnap] = await Promise.all([packRefOf(id).get(), userRefOf(id).get()]);
+      const [packSnap, userSnap] = await Promise.all([packRefOf(id, family).get(), userRefOf(id).get()]);
       const pack = packSnap && packSnap.exists ? packSnap.data() || {} : null;
-      if (!pack || pack.sku !== TEST_SERIES_SKU) return null;
+      if (!pack || pack.sku !== fam.sku) return null;
       const data = userSnap && userSnap.exists ? userSnap.data() || {} : {};
       const nowMs = now();
       const holds = liveHolds(data, nowMs);
       const used = {};
       const freeRecheck = {};
       for (const p of manifest.papers) {
+        if (familyOfPaper(p) !== (FAMILIES[family] ? family : DEFAULT_FAMILY)) continue; // C12-TS-SERVER-1: only this family's papers
         const n = usedOn(data, p.key) + heldOn(holds, p.key);
         if (n > 0) used[p.key] = Math.min(n, CHECKS_PER_PAPER);
         // TS-RECHECK-1: the paper's latest check was NOT counted (its free re-check) and no check has been made since.
         if (freeRecheckSpent(data, p.key) && mapOf(data, FREE_FIELD)[p.key] === usedOn(data, p.key) && heldOn(holds, p.key) === 0) freeRecheck[p.key] = true;
       }
       return {
-        owned: true, active: isLivePack(pack, nowMs), validUntilMs: TEST_SERIES_ENDS_MS, checksPerPaper: CHECKS_PER_PAPER, used,
+        owned: true, active: isLivePack(pack, nowMs, family), validUntilMs: fam.endsMs, checksPerPaper: CHECKS_PER_PAPER, used,
         ...(Object.keys(freeRecheck).length > 0 ? { freeRecheck } : {}),
       };
     } catch {
@@ -535,31 +650,41 @@ function createTestSeriesChecks(deps = {}) {
    * this paper -> held like an owner's (2 per paper); any other paper -> 'free_test_used'. Two parallel requests for two different
    * papers serialise on the parent document: exactly one pins, the other is refused.
    */
-  async function hold(uid, paper) {
+  async function hold(uid, paper, ids = null) {
     const id = docId(uid);
     if (!id || !transacts()) return { kind: 'unavailable' };
     const nowMs = now();
     const holdId = newHoldId();
     const freeOn = !testSeriesFreeCheckDisabled(env);
+    // C12-TS-SERVER-1: the pack, its expiry and the free-test pin are all THIS PAPER'S family's (Class 10: unchanged).
+    const family = familyOfPaper(paper);
+    const fam = FAMILIES[family];
     try {
       return await adminFirestore.runTransaction(async (tx) => {
         const userRef = userRefOf(id);
         // Every read before any write (Firestore's transaction contract).
-        const packSnap = await tx.get(packRefOf(id));
+        const packSnap = await tx.get(packRefOf(id, family));
         const userSnap = await tx.get(userRef);
         const pack = packSnap && packSnap.exists ? packSnap.data() || {} : null;
-        const owner = !!pack && pack.sku === TEST_SERIES_SKU;
+        const owner = !!pack && pack.sku === fam.sku;
         if (!owner && !freeOn) return { kind: 'not_owner' };
-        if (owner && !isLivePack(pack, nowMs)) return { kind: 'expired' };
+        if (owner && !isLivePack(pack, nowMs, family)) return { kind: 'expired' };
         const data = userSnap && userSnap.exists ? userSnap.data() || {} : {};
-        const pinned = owner ? null : freeTestPaperOf(data);
+        const pinned = owner ? null : freeTestPaperOf(data, fam.freeField);
         if (!owner && pinned && pinned !== paper.key) return { kind: 'free_test_used', freePaperKey: pinned };
         const holds = liveHolds(data, nowMs);
         const taken = usedOn(data, paper.key) + heldOn(holds, paper.key);
+        // GRADE-INTERRUPT-1: a re-mark of questions a restart interrupted (server-recorded, never from the body) takes NO check - not
+        // even when the paper's checks are used up - and pins no free test. Its hold only carries the settle (it never counts).
+        if (isFreeRemark(data, paper.key, ids)) {
+          holds[holdId] = { paper: paper.key, atMs: nowMs, remark: true };
+          tx.set(userRef, { [HOLDS_FIELD]: holds, updatedAt: new Date(nowMs) }, { merge: true });
+          return { kind: 'held', holdId, used: Math.min(taken, CHECKS_PER_PAPER), left: Math.max(0, CHECKS_PER_PAPER - taken), remark: idsOf(ids), ...(owner ? {} : { freeTest: true }) };
+        }
         if (taken >= CHECKS_PER_PAPER) return { kind: 'exhausted', used: CHECKS_PER_PAPER, left: 0, ...(owner ? {} : { freeTest: true }) };
         holds[holdId] = { paper: paper.key, atMs: nowMs };
         const write = { [HOLDS_FIELD]: holds, updatedAt: new Date(nowMs) };
-        if (!owner && !pinned) write[FREE_TEST_FIELD] = { paper: paper.key, atMs: nowMs };
+        if (!owner && !pinned) write[fam.freeField] = { paper: paper.key, atMs: nowMs };
         tx.set(userRef, write, { merge: true });
         return { kind: 'held', holdId, used: taken + 1, left: CHECKS_PER_PAPER - taken - 1, ...(owner ? {} : { freeTest: true, pinned: !pinned }) };
       });
@@ -575,7 +700,7 @@ function createTestSeriesChecks(deps = {}) {
    * and (first time) the paper's slot `testSeriesCustomPapers[<key>] = now`; slots older than the window are pruned in the same write.
    * Never throws. -> { kind: 'held', holdId, used, left } | 'not_owner' | 'expired' | 'exhausted' | 'custom_week_cap' | 'unavailable'
    */
-  async function holdCustom(uid, paper) {
+  async function holdCustom(uid, paper, ids = null) {
     const id = docId(uid);
     if (!id || !transacts()) return { kind: 'unavailable' };
     const nowMs = now();
@@ -592,6 +717,14 @@ function createTestSeriesChecks(deps = {}) {
         const data = userSnap && userSnap.exists ? userSnap.data() || {} : {};
         const papers = fmCustom.liveCustomPapers(data, nowMs);
         const started = Object.prototype.hasOwnProperty.call(papers, paper.key);
+        // GRADE-INTERRUPT-1: the same free re-mark as a series paper's (no check, no weekly slot - the paper was started already).
+        if (isFreeRemark(data, paper.key, ids)) {
+          const open = liveHolds(data, nowMs);
+          open[holdId] = { paper: paper.key, atMs: nowMs, remark: true };
+          tx.set(userRef, { [HOLDS_FIELD]: open, updatedAt: new Date(nowMs) }, { merge: true });
+          const taken = usedOn(data, paper.key) + heldOn(open, paper.key);
+          return { kind: 'held', holdId, used: Math.min(taken, fmCustom.CUSTOM_CHECKS_PER_PAPER), left: Math.max(0, fmCustom.CUSTOM_CHECKS_PER_PAPER - taken), remark: idsOf(ids) };
+        }
         if (!started && Object.keys(papers).length >= perWeek) {
           return { kind: 'custom_week_cap', perWeek, used: Object.keys(papers).length };
         }
@@ -613,7 +746,7 @@ function createTestSeriesChecks(deps = {}) {
    * FM-CUSTOM-1 - the decision for a NON-entitled caller's custom paper (entitlement.cjs asks only for those). A caller who does not
    * own the pack is 'not_series' (the ordinary 402, exactly as for any full mock); an unreadable ownership is 'unavailable'.
    */
-  async function decideCustom(res, uid, body, paper) {
+  async function decideCustom(res, uid, body, paper, req = null) {
     emit('test_series.custom.request');
     const owns = await ownsActive(uid);
     if (owns === false) return { kind: 'not_series' };
@@ -623,7 +756,8 @@ function createTestSeriesChecks(deps = {}) {
       emit(`test_series.custom.mismatch.${verdict.reason}`);
       return { kind: 'refused', reason: 'series_paper_mismatch', detail: verdict.reason, paperKey: paper.key };
     }
-    const r = await holdCustom(uid, paper);
+    const bq = questionIdsOfBody(body);
+    const r = await holdCustom(uid, paper, wantsJob(req, body) ? bq.ids : null);
     if (r.kind !== 'held') {
       emit(`test_series.custom.refused.${r.kind}`);
       return {
@@ -632,17 +766,20 @@ function createTestSeriesChecks(deps = {}) {
         ...(r.kind === 'custom_week_cap' ? { perWeek: r.perWeek } : {}),
       };
     }
-    setTestSeriesDeferred(res, { uid: docId(uid), paper: paper.key, holdId: r.holdId });
-    settleOnEnd(res, uid, { key: paper.key }, r.holdId, env);
-    emit('test_series.custom.check_held');
-    return { kind: 'admitted', paperKey: paper.key, used: r.used, left: r.left, custom: true };
+    setTestSeriesDeferred(res, { uid: docId(uid), paper: paper.key, holdId: r.holdId, ...(r.remark ? { remark: r.remark } : {}), ...(bq.qids ? { qids: bq.qids } : {}) });
+    settleOnEnd(res, uid, { key: paper.key }, r.holdId, env, r.remark || null);
+    emit(r.remark ? 'test_series.remark_free_held' : 'test_series.custom.check_held');
+    return { kind: 'admitted', paperKey: paper.key, used: r.used, left: r.left, custom: true, ...(r.remark ? { remark: true } : {}) };
   }
 
   /**
    * Settle ONE hold: `keep` -> the check is spent (committed count + 1); otherwise it is given back. The hold is removed either
    * way. A commit whose hold already expired still counts the delivered grade. Never throws; never below 0.
    */
-  async function settleHold(uid, paperKey, holdId, keep, free = false) {
+  async function settleHold(uid, paperKey, holdId, keep, free = false, extra = null) {
+    const remark = extra && idsOf(extra.remark) ? idsOf(extra.remark) : null; // a free re-mark's question ids
+    const syncRemark = !!remark && !!extra && extra.sync === true; // a free hold that was answered synchronously: an ordinary check
+    const interrupted = extra && idsOf(extra.interrupted) ? idsOf(extra.interrupted) : null; // the ids an interruption / this re-mark left unmarked
     const id = docId(uid);
     if (!id || !transacts()) return false;
     try {
@@ -655,6 +792,33 @@ function createTestSeriesChecks(deps = {}) {
         const had = Object.prototype.hasOwnProperty.call(holds, holdId);
         delete holds[holdId];
         const write = { [HOLDS_FIELD]: holds, updatedAt: new Date(nowMs) };
+        // GRADE-INTERRUPT-1: an interruption records the questions it left (the only way a re-mark can be free); a free re-mark that
+        // graded removes its questions from that list and counts nothing (no check, no free re-check).
+        if (interrupted && !remark) {
+          const mine = interruptedOn(data, paperKey);
+          write[INTERRUPTED_FIELD] = { ...mapOf(data, INTERRUPTED_FIELD), [paperKey]: { q: idsOf([...new Set([...mine, ...interrupted])]), atMs: nowMs } };
+        }
+        if (syncRemark && keep) {
+          const map = { ...mapOf(data, INTERRUPTED_FIELD) };
+          const rest = interruptedOn(data, paperKey).filter((n) => !remark.includes(n));
+          if (rest.length > 0) map[paperKey] = { q: rest, atMs: nowMs };
+          else delete map[paperKey];
+          write[INTERRUPTED_FIELD] = map;
+        }
+        if (remark && !syncRemark && keep) {
+          // the questions this re-mark graded leave the list; any it was itself interrupted on stay (or join) it
+          const left = idsOf([...new Set([...interruptedOn(data, paperKey).filter((n) => !remark.includes(n)), ...(interrupted || [])])]) || [];
+          const map = { ...mapOf(data, INTERRUPTED_FIELD) };
+          if (left.length > 0) map[paperKey] = { q: left, atMs: nowMs };
+          else delete map[paperKey];
+          write[INTERRUPTED_FIELD] = map;
+          tx.set(userRef, write, { merge: true });
+          return 'remark_committed';
+        }
+        if (remark && !syncRemark) {
+          tx.set(userRef, write, { merge: true });
+          return had ? 'released' : 'release_noop';
+        }
         // TS-RECHECK-1: a kept check whose sheet was mostly unreadable is given back ONCE per paper. Decided here, in the same
         // transaction that reads the counter, so two parallel settles cannot both take the free re-check. Only for a hold that is
         // still live: a hold that expired before settle is counted exactly as before this lane (no refund for an expired hold).
@@ -689,13 +853,15 @@ function createTestSeriesChecks(deps = {}) {
    * a 2xx that graded at least one question, released otherwise - or released when the connection closes before the handler
    * ever answered. Never on a close that follows an end (that was the abort-then-replay refund hole).
    */
-  function settleOnEnd(res, uid, paper, holdId, env = process.env) {
+  function settleOnEnd(res, uid, paper, holdId, env = process.env, remark = null) {
     if (!res) return;
     let settled = false;
     const settle = (keep, free = false) => {
       if (settled) return;
       settled = true;
-      void Promise.resolve(settleHold(uid, paper.key, holdId, keep, free)).catch(() => {});
+      // A synchronous answer (the job store refused the job, or the client never asked for one) cannot say WHICH questions it graded:
+      // a kept free hold becomes an ordinary check and clears every asked id (settleHold, `sync`).
+      track(Promise.resolve(settleHold(uid, paper.key, holdId, keep, free, remark ? { remark, sync: true } : null)).catch(() => {}));
     };
     if (typeof res.end === 'function') {
       const end = res.end;
@@ -743,7 +909,7 @@ function createTestSeriesChecks(deps = {}) {
     if (opts && opts.allowCustom === true && !testSeriesChecksDisabled(env) && !fmCustom.fmCustomDisabled(env)) {
       const cbody = await bodyOf(req);
       const custom = customPaperFor(cbody);
-      if (custom) return decideCustom(res, uid, cbody, custom);
+      if (custom) return decideCustom(res, uid, cbody, custom, req);
     }
     if (manifest.count === 0) return { kind: 'not_series' };
     const body = await bodyOf(req);
@@ -755,7 +921,8 @@ function createTestSeriesChecks(deps = {}) {
       emit(`test_series.mismatch.${verdict.reason}`);
       return { kind: 'refused', reason: 'series_paper_mismatch', detail: verdict.reason, paperKey: paper.key };
     }
-    const r = await hold(uid, paper);
+    const bq = questionIdsOfBody(body);
+    const r = await hold(uid, paper, wantsJob(req, body) ? bq.ids : null);
     if (r.kind !== 'held') {
       emit(`test_series.refused.${r.kind}`);
       return {
@@ -767,11 +934,36 @@ function createTestSeriesChecks(deps = {}) {
     }
     // TS-PACK-JOBFIX: graded like every other paper (a background job when the browser asks for one). The hold goes with the
     // response so the grade route can put it into the job's `deferred`; a synchronous answer settles it from res.end.
-    setTestSeriesDeferred(res, { uid: docId(uid), paper: paper.key, holdId: r.holdId });
-    settleOnEnd(res, uid, paper, r.holdId, env);
-    emit('test_series.check_held');
-    if (r.freeTest) emit(r.pinned ? 'test_series.free_test.pinned' : 'test_series.free_test.held');
-    return { kind: 'admitted', paperKey: paper.key, used: r.used, left: r.left, ...(r.freeTest ? { freeTest: true } : {}) };
+    setTestSeriesDeferred(res, { uid: docId(uid), paper: paper.key, holdId: r.holdId, ...(r.remark ? { remark: r.remark } : {}), ...(bq.qids ? { qids: bq.qids } : {}) });
+    settleOnEnd(res, uid, paper, r.holdId, env, r.remark || null);
+    emit(r.remark ? 'test_series.remark_free_held' : 'test_series.check_held');
+    if (r.freeTest && !r.remark) emit(r.pinned ? 'test_series.free_test.pinned' : 'test_series.free_test.held');
+    return { kind: 'admitted', paperKey: paper.key, used: r.used, left: r.left, ...(r.freeTest ? { freeTest: true } : {}), ...(r.remark ? { remark: true } : {}), ...(isC12Paper(paper) ? { examClass: 12 } : {}) };
+  }
+
+  /**
+   * C12-TS-SERVER-1 - does this grade-worksheet request name a CLASS 12 series paper? Premium and a Board Pass never cover one, so the
+   * entitlement gate asks this for an otherwise-entitled caller. Zero cost (no body read) while no Class 12 paper is loaded. Never throws; false on any doubt.
+   */
+  async function isC12Request(req) {
+    try {
+      if (testSeriesChecksDisabled(env) || !manifest.papers.some(isC12Paper)) return false;
+      const paper = seriesPaperOf(await bodyOf(req), manifest, paperOpts(env));
+      return !!paper && isC12Paper(paper);
+    } catch {
+      return false;
+    }
+  }
+
+  /** C12-TS-SERVER-1 - does this uid own the live pack of the Class 12 family the request names? false when no Class 12 paper is loaded or named. */
+  async function ownsC12ForRequest(req, uid) {
+    try {
+      if (testSeriesChecksDisabled(env) || !manifest.papers.some(isC12Paper)) return false;
+      const paper = seriesPaperOf(await bodyOf(req), manifest, paperOpts(env));
+      return !!paper && isC12Paper(paper) && (await ownsActive(uid, familyOfPaper(paper))) === true;
+    } catch {
+      return false;
+    }
   }
 
   /* ── TS-FREE-CHECK-1 · the non-owner's ONE free test ─────────────────────────────────────────────────────── */
@@ -782,14 +974,15 @@ function createTestSeriesChecks(deps = {}) {
   }
 
   /** { owner, pinned, data } for this uid (two reads, no transaction - for READ-ONLY questions), or null when it cannot be read. */
-  async function freeTestStateOf(uid) {
+  async function freeTestStateOf(uid, family = DEFAULT_FAMILY) {
     const id = docId(uid);
     if (!id || !usable()) return null;
+    const fam = FAMILIES[family] || FAMILIES[DEFAULT_FAMILY];
     try {
-      const [packSnap, userSnap] = await Promise.all([packRefOf(id).get(), userRefOf(id).get()]);
+      const [packSnap, userSnap] = await Promise.all([packRefOf(id, family).get(), userRefOf(id).get()]);
       const pack = packSnap && packSnap.exists ? packSnap.data() || {} : null;
       const data = userSnap && userSnap.exists ? userSnap.data() || {} : {};
-      return { owner: !!pack && pack.sku === TEST_SERIES_SKU, pinned: freeTestPaperOf(data), data };
+      return { owner: !!pack && pack.sku === fam.sku, pinned: freeTestPaperOf(data, fam.freeField), data };
     } catch {
       emit('test_series.read_failed');
       return null;
@@ -808,7 +1001,7 @@ function createTestSeriesChecks(deps = {}) {
       const body = await bodyOf(req);
       const paper = seriesPaperOf(body, manifest, paperOpts(env));
       if (!paper || !verifySubmission(body, paper).ok) return false;
-      const st = await freeTestStateOf(uid);
+      const st = await freeTestStateOf(uid, familyOfPaper(paper));
       return !!st && !st.owner && (!st.pinned || st.pinned === paper.key);
     } catch {
       return false;
@@ -826,7 +1019,7 @@ function createTestSeriesChecks(deps = {}) {
       if (!paper) return false;
       const paperKind = paper.prefix.startsWith('ct-') ? 'chapter-test' : paper.prefix.startsWith('fm-') ? 'full-mock' : '';
       if (kind !== paperKind) return false;
-      const st = await freeTestStateOf(uid);
+      const st = await freeTestStateOf(uid, familyOfPaper(paper));
       return !!st && !st.owner && st.pinned === paper.key;
     } catch {
       return false;
@@ -839,9 +1032,9 @@ function createTestSeriesChecks(deps = {}) {
    * `paperKey` null = no written check taken yet (the browser's first test may take it). null when the rule is off, the caller owns
    * the pack (the owner view applies), or nothing can be read. READ ONLY.
    */
-  async function freeTestStatus(uid) {
+  async function freeTestStatus(uid, family = DEFAULT_FAMILY) {
     if (!freeTestOn()) return null;
-    const st = await freeTestStateOf(uid);
+    const st = await freeTestStateOf(uid, family);
     if (!st || st.owner) return null;
     const key = st.pinned;
     if (!key) return { paperKey: null, checksPerPaper: CHECKS_PER_PAPER, used: 0 };
@@ -881,7 +1074,7 @@ function createTestSeriesChecks(deps = {}) {
       if (!paper) return false;
       const paperKind = paper.prefix.startsWith('ct-') ? 'chapter-test' : paper.prefix.startsWith('fm-') ? 'full-mock' : '';
       if (kind !== paperKind) return false;
-      return (await ownsActive(uid)) === true;
+      return (await ownsActive(uid, familyOfPaper(paper))) === true;
     } catch {
       return false;
     }
@@ -913,7 +1106,7 @@ function createTestSeriesChecks(deps = {}) {
       const body = await bodyOf(req);
       const paper = seriesPaperOf(body, manifest, paperOpts(env));
       if (!paper || !verifySubmission(body, paper).ok) return false;
-      return (await ownsActive(uid)) === true;
+      return (await ownsActive(uid, familyOfPaper(paper))) === true;
     } catch {
       return false;
     }
@@ -921,7 +1114,8 @@ function createTestSeriesChecks(deps = {}) {
 
   /**
    * TS-PACK-JOBFIX - a background grading job ended (grading/jobs.cjs commitDeferred, called ONCE by the claim winner): keep the
-   * hold when at least one question was graded, release it otherwise. A deferred without a series hold does nothing. Never throws.
+   * hold when at least one question was graded, release it otherwise - and ALWAYS release it when the job ended `interrupted`
+   * (detail.interrupted, GRADE-INTERRUPT-1). A deferred without a series hold does nothing. Never throws.
    */
   function settleDeferred(deferred, graded, detail) {
     try {
@@ -930,16 +1124,28 @@ function createTestSeriesChecks(deps = {}) {
       // A replayed settle of the SAME deferred is a no-op (the job claim winner settles once; this guards a replay in-process).
       if (SETTLED_REFS.has(ref)) return;
       SETTLED_REFS.add(ref);
+      // GRADE-INTERRUPT-1 (owner ruling 12 Dec 2026): the check keeps exactly the rule it always had (kept when at least one question
+      // was graded, released otherwise). What changes is the RE-MARK: when the job ended `interrupted` with graded rows, the server
+      // records which questions the restart left (detail.questions, read from the stored job), and a later request for exactly
+      // those questions takes NO check and no free test - so the paper costs the one check its first run took, never two. An
+      // interruption with nothing graded was released, records nothing, and its re-mark is an ordinary check.
+      const interrupted = !!detail && typeof detail === 'object' && detail.interrupted === true;
       const keep = Math.floor(Number(graded) || 0) > 0;
       const free = keep && !testSeriesRecheckDisabled(env) && mostlyUnreadable(detail);
-      void Promise.resolve(settleHold(ref.uid, ref.paper, ref.holdId, keep, free)).catch(() => {});
+      const remark = idsOf(ref.remark);
+      // The job reports the question NUMBERS it left unmarked (interrupted rows, or rows a finished job could not grade); the ids
+      // are the ones bound to those numbers in THIS request (ref.qids), never anything a later request says.
+      const qids = qidsMapOf(ref.qids) || {};
+      const leftIds = idsOf([...new Set((Array.isArray(detail && detail.questions) ? detail.questions : []).map((n) => qids[String(n)]).filter(Boolean))]);
+      const left = remark ? (leftIds || []) : (interrupted && keep ? leftIds : null);
+      track(Promise.resolve(settleHold(ref.uid, ref.paper, ref.holdId, keep, free, remark || left ? { ...(remark ? { remark } : {}), ...(left && left.length ? { interrupted: left } : {}) } : null)).catch(() => {}));
     } catch {
       emit('test_series.settle_failed');
     }
   }
 
   return {
-    decide, ownsActive, isSeriesPaperId, ownerSeriesPaper, ownerSeriesGrade, status, hold, settleHold, settleDeferred, manifest,
+    decide, ownsActive, isC12Request, ownsC12ForRequest, isSeriesPaperId, ownerSeriesPaper, ownerSeriesGrade, status, hold, settleHold, settleDeferred, manifest,
     // FM-CUSTOM-1
     holdCustom, ownerCustomPaper,
     // TS-FREE-CHECK-1
@@ -963,6 +1169,7 @@ module.exports = {
   FOCUS_MANIFEST_PATH,
   VERSIONS_MANIFEST_PATH,
   MANIFEST_FILES,
+  ALL_MANIFEST_FILES,
   paperVersionOfWorksheetId,
   setTestSeriesDeferred,
   testSeriesDeferredOf,
@@ -976,6 +1183,11 @@ module.exports = {
   usedOn,
   liveHolds,
   isLivePack,
+  FAMILIES,
+  familyOfPaper,
+  isC12Paper,
+  examClassOfPaper,
+  C12_MANIFEST_PATH,
   CHECKS_PER_PAPER,
   CHECKS_FIELD,
   HOLDS_FIELD,

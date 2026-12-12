@@ -96,7 +96,7 @@ function timeMs(v) {
   return NaN;
 }
 
-const PACK_SKU = /^(pack_[a-z]{1,20}|test_series)$/;
+const PACK_SKU = /^(pack_[a-z]{1,20}|test_series|test_series_c12_(?:std|app))$/;
 const TARGET = /^[A-Za-z0-9_-]{1,64}$/;
 /** PURE. What an order is for, in the browser's `?buy=` terms: the Board Pass, or a pack (+ target); null for anything else. */
 function productOf(order) {
