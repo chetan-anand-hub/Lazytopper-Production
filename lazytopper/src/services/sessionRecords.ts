@@ -338,11 +338,12 @@ const STORAGE_PREFIX = "lazytopper.user";
 const MAX_LOCAL_RECORDS = 200;
 const MAX_LOCAL_PAYLOADS = 25;
 
+// C12-ENTRY-DIET-1: the same keys as before (c10 `….sessionRecords.v1`, c12 `….sessionRecordsC12.v1`), in fewer entry bytes.
 function recordsKey(uid: string, ns: RecordsNamespace = "c10"): string {
-  return ns === "c12" ? `${STORAGE_PREFIX}.${uid}.sessionRecordsC12.v1` : `${STORAGE_PREFIX}.${uid}.sessionRecords.v1`;
+  return `${STORAGE_PREFIX}.${uid}.sessionRecords${ns === "c12" ? "C12" : ""}.v1`;
 }
 function payloadsKey(uid: string, ns: RecordsNamespace = "c10"): string {
-  return ns === "c12" ? `${STORAGE_PREFIX}.${uid}.sessionPerQuestionC12.v1` : `${STORAGE_PREFIX}.${uid}.sessionPerQuestion.v1`;
+  return `${STORAGE_PREFIX}.${uid}.sessionPerQuestion${ns === "c12" ? "C12" : ""}.v1`;
 }
 
 // ── C12-TS-RUNNER-1: Class 12 records live APART ──────────────────────────────────────────────────
@@ -907,26 +908,20 @@ export async function mintUniqueFullMockNomenclature(
 }
 
 /**
- * C12-TS-RUNNER-1 - a Class 12 Test Series sitting's code: `<kind>-<paperCode>-S<k>` (`FM-C12S-01-S1`, `CT-C12A-07-S2`), k = the
- * first sitting number free in the student's CLASS 12 records and saved papers (never Class 10's FM-M-#NN sequence). The `FM-` /
- * `CT-` head keeps every surface rule (saved-paper store, record plan) as it is for Class 10. Verified like the Class 10 codes; a
- * check that cannot complete throws RecordCodeCheckError. Signed out: S1 (nothing in the cloud to collide with).
+ * C12-ENTRY-DIET-1 (PERF-3) - the verification step of mintUniqueC12SittingCode, which moved to ./sessionRecordsC12.ts (lazy: only the
+ * Class 12 Chapter Test / Full Mock pages mint) so its code stays out of the entry chunk. Signed out: `first` (nothing in the cloud to
+ * collide with); signed in: the first sequence from `first` whose code is free, exactly as the Class 10 mints verify. Throws
+ * RecordCodeCheckError when a check cannot complete.
  */
-export async function mintUniqueC12SittingCode(
-  kind: "chapter-test" | "full-mock",
-  product: "S" | "A",
-  paperNumber: number,
-  records: readonly SessionRecord[],
+export async function firstFreeSequenceFor(
   user: AuthUser | null | undefined,
-  opts: { retryDelayMs?: number } = {},
-): Promise<string> {
-  const base = `${kind === "chapter-test" ? "CT" : "FM"}-C12${product}-${String(paperNumber).padStart(2, "0")}`;
-  if (recordsNamespaceOf(base) !== "c12") throw new Error("not a Class 12 paper code");
-  const codeOf = (k: number) => `${base}-S${k}`;
-  const first = 1 + records.filter((r) => r.id.startsWith(`${base}-S`)).length;
+  first: number,
+  codeOf: (n: number) => string,
+  records: readonly SessionRecord[],
+  retryDelayMs?: number,
+): Promise<number> {
   const uid = writableUid(user);
-  if (!uid) return codeOf(first);
-  return codeOf(await firstFreeSequence(uid, first, codeOf, records, opts.retryDelayMs ?? RECORD_CODE_RETRY_MS));
+  return uid ? firstFreeSequence(uid, first, codeOf, records, retryDelayMs ?? RECORD_CODE_RETRY_MS) : first;
 }
 
 // ── Writes ───────────────────────────────────────────────────────────────────

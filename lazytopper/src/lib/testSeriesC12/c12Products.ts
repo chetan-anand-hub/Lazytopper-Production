@@ -3,10 +3,13 @@
  * Applied (241), each Rs 1,499 + GST (C12-PRICE-1499, owner 12 Dec 2026 19:35 IST; was 999), valid till 31 March 2027, SEPARATE products. The SKUs, packIds and validity mirror the server
  * (PR #2078: packProducts.cjs C12_SERIES, packTerms.cjs C12_TEST_SERIES_UNTIL). Never a Class 10 SKU, never the Board Pass: nothing
  * here reads or offers either. Pure data + the dark-launch flag.
+ * C12-ENTRY-DIET-1 (PERF-3): the checks SELLING words moved to ./c12ChecksCopy.ts, so this module never imports checksPolicy.ts. The
+ * Class 10 Chapter Test / Full Mock pages reach this file (through c12Runner) and PaperCheckExtras loads it dynamically (through
+ * c12Ownership); a checksPolicy import here split checksPolicy.ts out of its packLabels chunk and added a chunk to ~44 lazy routes
+ * in the ENTRY's preload table.
  */
 import type { C12Family, C12Product } from "./c12Catalogue";
 import { formatInr } from "../../config/pricing";
-import { checksPolicyLive, NEW_BUYER_CHECKS_SHORT, RECHECK_PRICE_LABEL } from "../checksPolicy/checksPolicy";
 
 export type C12SeriesSku = "test_series_c12_std" | "test_series_c12_app";
 
@@ -86,16 +89,4 @@ export function c12PaperPath(product: C12Product, kind: "chapter" | "mock", n: n
 export function ownsC12Product(packs: ReadonlyArray<{ packId: string }>, product: C12Product): boolean {
   const id = C12_PRODUCT_INFO[product].packId;
   return packs.some((p) => p.packId === id);
-}
-
-/**
- * C12-CHECKS-1 (owner, 12 Dec 2026): Class 12 has no buyer from before the checks-policy cutoff, so once it passes EVERY Class 12 buyer
- * gets 1 check per full paper and 2 per chapter test (server: checksPolicy.cjs versionForProduct). These are the SELLING words; the
- * same switch as Class 10 (VITE_CHECKS_POLICY_CUTOFF_MS). Before the cutoff the server still allows 2 per paper, so the words say so.
- */
-export const C12_CHECKS_SELLING_LINE =
-  `1 check per full paper, 2 per chapter test; re-check a full paper for ${RECHECK_PRICE_LABEL}; pages we couldn't read re-uploaded free`;
-export const C12_CHECKS_V1_SHORT = "2 checks per paper";
-export function c12ChecksShort(live: boolean = checksPolicyLive()): string {
-  return live ? NEW_BUYER_CHECKS_SHORT : C12_CHECKS_V1_SHORT;
 }

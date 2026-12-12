@@ -42,13 +42,13 @@ import {
   getSessionRecordsFromCloudIn,
   loadLocalSessionRecords,
   loadLocalSessionRecordsIn,
-  mintUniqueC12SittingCode,
   recordsNamespaceOf,
   writeSessionRecord,
   writeSessionPerQuestion,
   __resetRecordSafeForTests,
   type SessionRecord,
 } from "./sessionRecords";
+import { mintUniqueC12SittingCode } from "./sessionRecordsC12";
 import { __resetOutboxForTests } from "./sessionRecordsOutbox";
 import { recordFullMockQuestion } from "./fullMockGradeService";
 import { recordChapterTestQuestion } from "./chapterTestGradeService";

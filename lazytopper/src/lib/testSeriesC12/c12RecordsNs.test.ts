@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { c12ScorecardContent, isC12WorksheetId, recordsNamespaceOf } from "./c12RecordsNs";
+import { recordsNamespaceOf } from "./c12RecordsNs";
+import { c12ScorecardContent, isC12WorksheetId } from "./c12PaperView";
 
 describe("C12-TS-RUNNER-1 c12RecordsNs", () => {
   it("routes by code / worksheetId prefix only", () => {

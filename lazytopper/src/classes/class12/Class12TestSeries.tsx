@@ -20,15 +20,14 @@ import { buyC12Series, type C12BuyOutcome } from "../../lib/testSeriesC12/c12Che
 import { C12_PAPER_DIFFICULTY } from "../../lib/testSeriesC12/c12Difficulty";
 import { useC12Ownership, type C12OwnershipState } from "../../lib/testSeriesC12/c12Ownership";
 import {
-  C12_CHECKS_SELLING_LINE,
   C12_PRODUCT_INFO,
   C12_SERIES_VALID_TILL,
-  c12ChecksShort,
   c12PriceLine,
   c12ProductOfPaper,
   c12SeriesPath,
   c12TestSeriesEnabled,
 } from "../../lib/testSeriesC12/c12Products";
+import { C12_CHECKS_SELLING_LINE, c12ChecksShort } from "../../lib/testSeriesC12/c12ChecksCopy";
 import { c12CurrentRow, c12Schedule, type C12ScheduleRow } from "../../lib/testSeriesC12/c12Schedule";
 import { c12DifficultyKeyOf, c12SeriesItems, c12SeriesProgress, type C12SeriesItems } from "../../lib/testSeriesC12/c12SeriesModel";
 import type { SeriesProgress } from "../../lib/testSeries/testSeries";

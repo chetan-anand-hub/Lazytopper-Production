@@ -77,7 +77,7 @@ import { finalizeRecordPlan, interruptedBody, planIfFits, type FullMockRecordPla
 import { durablePlanWanted, noteGradeSaved, noteGradeSent, pageMiIntake, resumedPlanKey } from "./gradedWhileAway";
 // C12-TS-RUNNER-1: a Class 12 Test Series paper (worksheetId ct-c12s- / fm-c12a- ...) NEVER feeds Class 10 Mistake Intelligence,
 // practice attempts, the "graded while away" notice or the MI-intake claim. Every Class 10 worksheetId: unchanged.
-import { isC12WorksheetId } from "../lib/testSeriesC12/c12RecordsNs";
+import { isC12WorksheetId } from "../lib/testSeriesC12/c12PaperView";
 
 /** pageMiIntake, except for a Class 12 paper: nothing is fed and nothing is kept pending. */
 function pageMiIntakeUnlessC12<T>(worksheetId: string, args: Parameters<typeof pageMiIntake<T>>[0]): Promise<{ keepPending: boolean }> {
