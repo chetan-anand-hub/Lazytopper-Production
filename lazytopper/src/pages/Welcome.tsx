@@ -681,7 +681,7 @@ export default function Welcome() {
             inside the same gate, so a dark build carries none of it (PERF-3 entry budget). */}
         {import.meta.env.VITE_TS_C12_ENABLED === "1" && (
           <>
-            <style>{".lt-landing .lt-landing-c12{display:flex;margin:12px var(--pad) 0;white-space:normal;background:var(--navy);border-color:var(--g)}.lt-landing-c12 b{color:var(--gl)}"}</style>
+            <style>{".lt-landing a.btn.lt-landing-c12{display:block;text-align:center;margin:12px var(--pad) 0;white-space:normal;background:var(--navy);border-color:var(--g)}.lt-landing-c12 b{color:var(--gl)}"}</style>
             <Link className="btn solid lt-landing-c12" to="/class-12/pricing" onClick={() => fireLandingPricingClick("c12")} data-testid="landing-c12-strip">
               <b>New</b> &middot; Class 12 Maths Test Series &mdash; Standard (041) &amp; Applied (241) &rarr;
             </Link>
