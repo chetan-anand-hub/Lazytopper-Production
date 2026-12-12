@@ -26,15 +26,18 @@ function proseWordAt(line, j) {
   return w;
 }
 const HAS_DELIMITED = /\\\(|\\\[|(^|[^\\])\$[^$\n]+\$/;
-const LATEX_MARKER = /\\[A-Za-z]+|[A-Za-z0-9)}\]]\s*[\^_]\s*[{A-Za-z0-9(\\]/;
+const LATEX_MARKER = /\\[A-Za-z]+|[A-Za-z0-9)}\]]\s*[\^_]\s*[-−+]?\s*[{A-Za-z0-9(\\]/;
 const RUN_CHAR = /[0-9A-Za-z+\-−=*/×·÷<>≤≥≠≈±∓()[\]|,.'′&!%\s√∞πθαβγλμσΣ∫∂⁻⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉^_]/;
 
-/** Wrap undelimited LaTeX in \( \). Returns the input unchanged when it has no LaTeX marker or already has a delimited span. */
+/** Wrap undelimited LaTeX in \( \). Unchanged when it has no LaTeX marker; spans already delimited are never touched. */
 function delimitLatex(text) {
-  if (typeof text !== 'string' || !text) return text;
-  if (HAS_DELIMITED.test(text) || !LATEX_MARKER.test(text)) return text;
-  return text.split('\n').map(delimitLine).join('\n');
+  if (typeof text !== 'string' || !text || !LATEX_MARKER.test(text)) return text;
+  if (!HAS_DELIMITED.test(text)) return text.split('\n').map(delimitLine).join('\n');
+  // Partly delimited (live: "\\(X\\) … but A^-1 …"): the spans already delimited stay exactly as written; only the text BETWEEN
+  // them is scanned.
+  return text.split(DELIMITED_SPAN).map((seg, i) => (i % 2 === 1 ? seg : seg.split('\n').map(delimitLine).join('\n'))).join('');
 }
+const DELIMITED_SPAN = /(\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|(?<!\\)\$[^$\n]+\$)/;
 
 function delimitLine(line) {
   if (!LATEX_MARKER.test(line)) return line;
@@ -49,7 +52,7 @@ function delimitLine(line) {
       const lead = run.match(/^\s*/)[0];
       const trail = run.match(/[\s,.;:]*$/)[0];
       const core = run.slice(lead.length, run.length - trail.length);
-      out += core && LATEX_MARKER.test(core) ? lead + '\\(' + core + '\\)' + trail : run;
+      out += core && LATEX_MARKER.test(core) ? lead + '\\(' + braceScripts(core) + '\\)' + trail : run;
       i = end;
     } else {
       out += line[i];
@@ -84,6 +87,12 @@ function mathRunEnd(line, i) {
     j += 1;
   }
   return sawMath ? j : i;
+}
+
+/** Inside a run we wrap: a signed or multi-digit exponent/subscript gets braces, so it typesets whole ("A^-1" → "A^{-1}",
+ *  "2^10" → "2^{10}"). A single letter ("A^T") and an existing brace group are left alone. */
+function braceScripts(core) {
+  return core.replace(/([\^_])\s*([-−+]?\d+(?:\.\d+)?)/g, (m, op, v) => (v.length > 1 ? op + '{' + v.replace('−', '-') + '}' : m));
 }
 
 function braceEnd(line, j) {
@@ -138,10 +147,11 @@ function undelimitRaw(raw) {
   return { raw: out, restore };
 }
 
-/** The display form of a Class 12 text: the model's own delimited text when the server left it unchanged, else delimitLatex. */
+/** The display form of a Class 12 text: the model's own delimited text when the server left it unchanged (its spans kept, the raw LaTeX
+ *  between them wrapped too — live: "A^-1" in the prose of a partly delimited annotation), else the server's text through delimitLatex. */
 function display(text, restore) {
   if (typeof text !== 'string' || !text) return text;
-  return restore && restore.has(text) ? restore.get(text) : delimitLatex(text);
+  return delimitLatex(restore && restore.has(text) ? restore.get(text) : text); // the model's own spans kept; gaps between them scanned too
 }
 
 module.exports = { delimitLatex, statusContradiction, SAYS_WRONG, undelimit, undelimitRaw, display };

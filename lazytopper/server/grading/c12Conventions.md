@@ -64,3 +64,10 @@ deterministically:
 **Contradiction check.** A step marked "correct" whose comment says it is wrong, and which also carries a correction,
 loses ½. If only one of those two signals is present, the mark does not change: the correction is dropped, or the step is
 flagged.
+
+**Chunking by marks.** A Class 12 paper is cut into grading calls of at most 15 marks each (`c12Chunks.cjs`, used by
+`core.cjs` for Class 12 groups only); Class 10 chunking is unchanged. On the live sheet, one call for 19 marks took 95.2 s of
+its 120 s cap, about 5 s per mark, so a 15-mark call should take about 75 s.
+
+A Class 12 Full Mock sends its 18 subjective questions (60 marks) to the grader. They are graded in 5 parallel calls of
+13, 15, 15, 13 and 4 marks.

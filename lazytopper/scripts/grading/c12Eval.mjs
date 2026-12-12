@@ -20,6 +20,7 @@
 //
 // Usage (from lazytopper/):
 //   node scripts/grading/c12Eval.mjs <input.json> --dry-run [--out-pdf /tmp/paper.pdf] [--full] [--path job|sync]   # exact requests, 0 calls
+//   node scripts/grading/c12Eval.mjs --plan-manifest [server/data/testSeriesPapersC12.json] [--paper TS12S-FM-01]   # Full Mock chunk plan, 0 calls
 //   set -a; . ~/.lazytopper-eval.env; set +a; node scripts/grading/c12Eval.mjs <input.json> [--json out.json] [--pages-dir DIR]
 // The key is read from API_KEY in the environment (AI_PROVIDER is forced to gemini). It is never printed or written.
 
@@ -47,7 +48,7 @@ export const APP_UPLOAD = Object.freeze({
 });
 
 function parseArgs(argv) {
-  const a = { input: null, dryRun: false, full: false, outPdf: null, json: null, pagesDir: null, model: null, path: 'job' };
+  const a = { input: null, dryRun: false, full: false, outPdf: null, json: null, pagesDir: null, model: null, path: 'job', planManifest: null, paper: null };
   for (let i = 0; i < argv.length; i++) {
     const v = argv[i];
     if (v === '--dry-run') a.dryRun = true;
@@ -56,11 +57,13 @@ function parseArgs(argv) {
     else if (v === '--json') a.json = argv[++i];
     else if (v === '--pages-dir') a.pagesDir = argv[++i];
     else if (v === '--model') a.model = argv[++i];
+    else if (v === '--plan-manifest') { a.planManifest = argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[++i] : DEFAULT_C12_MANIFEST; }
+    else if (v === '--paper') a.paper = argv[++i];
     else if (v === '--path') { a.path = argv[++i]; if (a.path !== 'job' && a.path !== 'sync') throw new Error('--path job|sync'); }
     else if (!a.input) a.input = v;
     else throw new Error('unknown argument: ' + v);
   }
-  if (!a.input) throw new Error('usage: node scripts/grading/c12Eval.mjs <input.json> [--dry-run] [--out-pdf F] [--json F] [--pages-dir D] [--model M] [--path job|sync] [--full]');
+  if (!a.input && !a.planManifest) throw new Error('usage: node scripts/grading/c12Eval.mjs --plan-manifest [manifest.json] [--paper KEY]  |  usage: node scripts/grading/c12Eval.mjs <input.json> [--dry-run] [--out-pdf F] [--json F] [--pages-dir D] [--model M] [--path job|sync] [--full]');
   return a;
 }
 
@@ -367,8 +370,61 @@ function printContents(i, contents, full) {
 }
 
 // ── main ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+// ── chunk plan of a real Class 12 Full Mock (dry: no model, no key) ────────────────────────────────────────────────────────────
+const DEFAULT_C12_MANIFEST = join(ROOT, 'server', 'data', 'testSeriesPapersC12.json');
+
+/** The Class 12 banks (TS), loaded through tsx — the same rows the Test Series papers are built from. */
+export async function loadC12Bank() {
+  const { tsImport } = await import(require.resolve('tsx/esm/api'));
+  const M = await tsImport(join(ROOT, 'src', 'data', 'questionBanks', 'class12', 'maths', 'index.ts'), import.meta.url);
+  const A = await tsImport(join(ROOT, 'src', 'data', 'questionBanks', 'class12', 'applied-maths', 'index.ts'), import.meta.url);
+  return new Map([...M.class12MathsBank, ...A.class12AppliedMathsBank].map((q) => [q.id, q]));
+}
+
+/**
+ * The chunks production would grade a Full Mock manifest paper in. The Full Mock sends ONLY its subjective questions (sections B–E,
+ * `sectionBEQuestionIds`; src/services/fullMockGradeService.ts), numbered by their place in the paper; they are stamped examClass 12
+ * as the server does, and planned by core.cjs's Class 12 rule (c12Chunks.planChunksByMarks) at the job's chunk size. Throws when a
+ * chunk breaks the cap, so the plan is an assertion, not just a print.
+ */
+export function planManifestPaper(manifest, bank, paperKey = null) {
+  const C = require(join(ROOT, 'server', 'grading', 'c12Chunks.cjs'));
+  const timing = require(join(ROOT, 'server', 'grading', 'timing.cjs'));
+  const paper = paperKey ? manifest.find((p) => p.key === paperKey) : manifest.find((p) => p.kind === 'mock' && p.questionIds.length === 38);
+  if (!paper) throw new Error('no such Full Mock paper in the manifest: ' + (paperKey || '(first 38-question mock)'));
+  const missing = paper.questionIds.filter((id) => !bank.has(id));
+  if (missing.length) throw new Error(paper.key + ': ' + missing.length + ' question id(s) not in the Class 12 banks: ' + missing.slice(0, 3).join(', '));
+  const all = paper.questionIds.map((id, i) => ({ qNumber: i + 1, questionId: id, marks: bank.get(id).marks, section: bank.get(id).section, examClass: 12 }));
+  const sent = new Set(paper.sectionBEQuestionIds);
+  const graded = all.filter((q) => sent.has(q.questionId));
+  const chunkQuestions = timing.jobTiming().chunkQuestions;
+  const chunks = C.planChunksByMarks(graded, { maxQuestions: chunkQuestions });
+  const marks = (c) => c.reduce((s, q) => s + q.marks, 0);
+  for (const c of chunks) {
+    if (c.length > 1 && marks(c) > C.C12_CHUNK_MAX_MARKS) throw new Error(paper.key + ': a chunk of ' + marks(c) + ' marks exceeds ' + C.C12_CHUNK_MAX_MARKS);
+    if (c.length > chunkQuestions) throw new Error(paper.key + ': a chunk of ' + c.length + ' questions exceeds the job chunk size');
+  }
+  if (chunks.flat().length !== graded.length) throw new Error(paper.key + ': the plan does not cover every graded question exactly once');
+  return { paper: paper.key, family: paper.family, questions: all.length, paperMarks: marks(all), graded: graded.length, gradedMarks: marks(graded),
+    capMarks: C.C12_CHUNK_MAX_MARKS, chunkQuestions, chunks: chunks.map((c) => ({ qNumbers: c.map((q) => q.qNumber), marks: marks(c), questions: c.length, ids: c.map((q) => q.questionId) })) };
+}
+
+async function planMain(cli) {
+  if (!existsSync(cli.planManifest)) throw new Error('manifest not found: ' + cli.planManifest + ' (it is on dev/class12: server/data/testSeriesPapersC12.json; pass its path)');
+  const manifest = JSON.parse(readFileSync(cli.planManifest, 'utf8'));
+  const bank = await loadC12Bank();
+  const keys = cli.paper ? [cli.paper] : [...new Set(['c12-std', 'c12-app'].map((f) => (manifest.find((p) => p.kind === 'mock' && p.family === f && p.questionIds.length === 38) || {}).key).filter(Boolean))];
+  for (const key of keys) {
+    const plan = planManifestPaper(manifest, bank, key);
+    console.log(`${plan.paper} (${plan.family}): ${plan.questions} questions / ${plan.paperMarks} marks; graded by the model: ${plan.graded} subjective questions / ${plan.gradedMarks} marks`);
+    console.log(`  plan: ${plan.chunks.length} parallel call(s), each ≤ ${plan.capMarks} marks and ≤ ${plan.chunkQuestions} questions — OK`);
+    plan.chunks.forEach((c, i) => console.log(`  chunk ${i + 1}: Q${c.qNumbers.join(', Q')} · ${c.questions} question(s) · ${c.marks} marks`));
+  }
+}
+
 async function main() {
   const cli = parseArgs(process.argv.slice(2));
+  if (cli.planManifest) { await planMain(cli); return; }
   const spec = loadInput(cli.input);
   const baseDir = cli.pagesDir || spec.pagesDir || dirname(resolve(cli.input));
   const at = (f) => (isAbsolute(f) ? f : join(baseDir, f));

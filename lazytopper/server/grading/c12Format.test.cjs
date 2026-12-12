@@ -99,3 +99,23 @@ test('postprocess, Class 10 (no examClass, or 10): byte-identical — no delimit
 test('the Class 12 block does NOT ask the model to delimit maths (latency: the server does it, c12Format.cjs)', () => {
   assert.doesNotMatch(R.CLASS12_MATHS_RULES, /MATHS IN YOUR REPLY|wrap EVERY mathematical expression/);
 });
+
+test('inline ^ / _ tokens inside prose are wrapped, with signed / multi-digit scripts braced (live: "A^-1", "(A^-1)^T")', () => {
+  const cases = [
+    ['You found A^-1 instead of (A^-1)^T, so X is wrong.', 'You found \\(A^{-1}\\) instead of \\((A^{-1})^T\\), so X is wrong.'],
+    ['The answer 2^10 = 1024 is right.', 'The answer \\(2^{10} = 1024\\) is right.'],
+    ['Use x_1 and x_12 as roots.', 'Use \\(x_1\\) and \\(x_{12}\\) as roots.'],
+    ['Write A^T, not A.', 'Write \\(A^T\\), not A.'],
+  ];
+  for (const [inp, want] of cases) assert.equal(F.delimitLatex(inp), want, inp);
+});
+
+test('partly delimited text: existing \\( \\) / $ $ spans stay exactly as written; raw LaTeX between them is wrapped (also via display)', () => {
+  const t = '× You wrote \\(X = A^{-1}B\\), but the system needs (A^-1)^T B.';
+  const want = '× You wrote \\(X = A^{-1}B\\), but the system needs \\((A^{-1})^T B\\).';
+  assert.equal(F.delimitLatex(t), want);
+  assert.equal(F.delimitLatex('\\(a\\) and $b^2$ then c^-1'), '\\(a\\) and $b^2$ then \\(c^{-1}\\)');
+  const { raw, restore } = F.undelimitRaw({ teacherNote: t });
+  assert.equal(F.display(raw.teacherNote, restore), want, 'the model\'s own spans are restored and the gap is wrapped');
+  assert.equal(F.delimitLatex(want), want, 'idempotent');
+});

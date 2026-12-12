@@ -6,7 +6,8 @@ import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { APP_UPLOAD, loadInput, buildRequest, questionInput, compare, summarise, keyLooksUnset, makeRoute, runOne, meteredCall } from './c12Eval.mjs';
+import { APP_UPLOAD, loadInput, buildRequest, questionInput, compare, summarise, keyLooksUnset, makeRoute, runOne, meteredCall, planManifestPaper, loadC12Bank } from './c12Eval.mjs';
+import { existsSync } from 'node:fs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..', '..');
@@ -113,4 +114,23 @@ test('the default eval path is the production JOB path (Prefer: respond-async, j
   assert.ok(seen.some((t) => t.includes('CLASS 12 PAPER — CBSE CLASS XII MARKING-SCHEME CONVENTIONS')));
   const sync = await runOne(makeRoute(stub, { gemini: 'stub' }), buildRequest(paper, paper.items, { base64: 'JVBERi0xLjQK', mime: 'application/pdf' }));
   assert.equal(sync.path, 'sync');
+});
+
+test('Full Mock chunk plan: every chunk ≤ 15 marks and ≤ the job chunk size, covering each graded question once (real manifest when present)', async () => {
+  const bank = await loadC12Bank();
+  const typed = loadInput(TYPED); const paper = loadInput(PAPER);
+  const ids = [...typed.items, ...paper.items].map((it) => it.questionId);
+  const synthetic = [{ key: 'SYN-FM', kind: 'mock', family: 'c12-std', questionIds: ids, sectionBEQuestionIds: ids }];
+  const syn = planManifestPaper(synthetic, bank, 'SYN-FM');
+  assert.equal(syn.graded, ids.length);
+  assert.ok(syn.chunks.every((c) => c.marks <= 15 || c.questions === 1));
+  const file = join(ROOT, 'server', 'data', 'testSeriesPapersC12.json');
+  if (!existsSync(file)) return; // the manifest lives on dev/class12; CI runs this PR merged with it
+  const manifest = JSON.parse(readFileSync(file, 'utf8'));
+  const mocks = manifest.filter((p) => p.kind === 'mock');
+  assert.ok(mocks.length > 0);
+  for (const p of mocks) {
+    const plan = planManifestPaper(manifest, bank, p.key); // throws on any breach
+    assert.equal(plan.questions, 38, p.key);
+  }
 });
