@@ -1000,17 +1000,19 @@ const PRE_SETUP_B_CONTENTS_SHA256 = !HALFMARK_1M_OFF ? R1_CONTENTS_SHA256 : SCIF
 // PARTS, case law 1/6/11, S5, the CHEMICAL EQUATIONS pointer and one FINAL ANSWER sentence are re-stated in the ONE rulebook (every
 // transport moved together). GRADER_SETUP_B_DISABLED=1 restores the PREVIOUS shas above BYTE-FOR-BYTE, in all sixteen combinations
 // with the four older switches (measured 12 Dec 2026, every combination). With the switch unset, the pins below, by the same
-// combinations: [SCIFACT_OFF][TYPE_1_OFF][LOOK2_OFF][HALFMARK_1M_OFF].
+// combinations: [SCIFACT_OFF][TYPE_1_OFF][LOOK2_OFF][HALFMARK_1M_OFF]. Re-measured 12 Dec 2026 (setupb fix: ERROR CARRIED FORWARD (c) now says
+// independent correct work stays its own step and is never merged into the wrong step, a scheme value point bundling both is split;
+// the kill switch is unchanged).
 const SETUP_B_OFF = process.env.GRADER_SETUP_B_DISABLED === '1';
 const SETUP_B_SHAS = {
-  '0000': 'd45e4c7686117988a7314da9d5f855cbb29e4030542118a650c96e9304836fd9', '0001': 'af1a96ada68b725831676a52c746bd87dad3be66880060498b717379e7c7a233',
-  '0010': 'd6556a1545fd0a8f4e36529025a4d9d5d53615ec28c05e093fafb8fb89fda158', '0011': 'a8edb56a8d6ee945482ed5c570d88753852352510e6c20cad6a3968a4de04390',
-  '0100': '69fc5f95845f1533d9d5dcd1bd27ab6b34129ffbb275de120d7b8a73befab19f', '0101': '4e594dc1dfc8bbdb09f0931d91a186b7c6ed20d11dfec2fb72f9669da5d56b6d',
-  '0110': 'b875b931aee15462d43ab42468582e62e9822b5c5af6c28d635f0dad2b43e3bb', '0111': '6495a26a3ad17e6084304da3c9331fd3746ea7bba46721eeb225a40e7a27f5df',
-  '1000': 'fb03bdcfbd63db45f06adaad700d003185d07b58a476cfbbac5c8cbb3f209b7d', '1001': '574dfa07e6080345a28a93d7459f13194f299b797a6d8d0b38af690c9523a24b',
-  '1010': '0b1923ce0577e530bf9359fea2a50f1a6b1b6d2cedfdb6930611e04f6cefd61e', '1011': '46efd27fb4fddfe507bb2abf1180a5166478fa2ea19f5aabf96c27770d5ed94f',
-  '1100': '56072fadeb520c1c33fe8aadc8fc4173c4988ba3de72bd744213ca047efc5c45', '1101': '6e7c8a396653685a93ece8638123e32047fb92815bbf04630ea3bf2c549fc23e',
-  '1110': 'da2913af52c685c78fb98c0db5f20f7037b5ece58f2308f9c3440ff02bf03252', '1111': '311d3ba8baeb04dacc801f66abc4e53838038b55648e8e0c020fa7ba21754cd3',
+  '0000': '6eec03c605cfcc77676a937c0c3d4a77fc9dea247bd9d0165e1dbaf0c56e5119', '0001': '5d7a3ce9658976b607ae62bbc39b24b24ce1fe6e50596f46ceb71bcd64f7814d',
+  '0010': '5170ec3401cbf843d2ec94b22ad508160cdb7f0fef86964bc979b29fc1047daa', '0011': 'a9cfc2d1be19af1ff01fd25ba96db93eb179887f98814d543a53f0e5db085b56',
+  '0100': '2a8fedc07661909c75f312c3f132dee930df1b9ddd5b857aab594986629e544a', '0101': 'dee511906499e1fc122d5bcd21e2b7c7607d14f53f606696910599a649f7fd65',
+  '0110': '4305e519b1d0bcfbf3237a6c2b23d272b3a14b473b3137c8b4ace51715216894', '0111': '8e9c255baa7e9f1e156ca36e337465b3312490bd9db1792456df85067f6815d1',
+  '1000': '8f5de375ceba62899bf8b6cadb8a4537725dd2c684fe63aec702bfe705af5e67', '1001': '1108400dc6f9b64a7e701446f890ec1cf77d71b28ca963a9e1c055de696d1df5',
+  '1010': 'ea1012fee820dc874a0fc8508d4b074a59b22e8d8fefa81d2aef2a926ac77595', '1011': '573c96e9bae0ee45ebc086f10abff87d132d15ddc8172cc45cb7ad13ee5c59bb',
+  '1100': '750cc5ed6979d0bbae312fa5c7c84393f1d60a6b9bd1c0fdf1e6134f464980a2', '1101': 'afc638b0c5dbd7d534f1337c25ee448006f23048710efeb0066784722e71417b',
+  '1110': 'e64c79d3e60b780ab31589e2ab09040823916d5e87c031d314e4c08cdbfb0cbe', '1111': '7ba07c5494f8e818833125f5ff997dbf4dd36fecab664e51a24263ee31679484',
 };
 const NO_UPLOADS_CONTENTS_SHA256 = SETUP_B_OFF ? PRE_SETUP_B_CONTENTS_SHA256
   : SETUP_B_SHAS[[SCIFACT_OFF, process.env.GRADER_TYPE_1_DISABLED === '1', LOOK2_OFF, HALFMARK_1M_OFF].map((b) => (b ? '1' : '0')).join('')];

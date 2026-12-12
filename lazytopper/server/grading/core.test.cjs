@@ -3692,6 +3692,10 @@ test('§SB.1 ★ (B1) the rulebook states option B on BOTH entry points; the kil
     assert.ok(p.includes('ONLY a value COPIED wrongly (a) or an operation PERFORMED wrongly (b) is carried forward'), 'only (a)/(b) carry');
     assert.ok(p.includes('A wrong set-up is NOT a departure: never set "isDeparture" for it'), 'not a departure');
     assert.ok(p.includes('DEPARTURE — ONLY TWO KINDS ZERO LATER WORK AS A DEPARTURE'), 'departure heading');
+    // live eval 12 Dec 2026 (GS-M12-a, OA2-Q23): correct work that does not USE the wrong set-up stays its OWN step, never merged
+    assert.ok(p.includes('stays its OWN step with its OWN marks: NEVER merge it into the wrong step, even where ONE value point of the scheme covers both (split that value point: the correct part keeps its half-mark share — all of it when the value point is ½); only the steps that USE the wrong set-up\'s result earn nothing.'), 'independent work stays its own step');
+    assert.ok(p.includes('the givens written with correct signs and units, a correct standard formula or identity, a correctly formed OTHER equation, a correct diagram or data'), 'what independent work is');
+    assert.ok(p.includes('Likewise for a slip ((a), (b)): the step holding the error never absorbs a correct step beside it.'), 'a slip never absorbs a correct step');
     assert.ok(p.includes('(d) A VERIFICATION / CHECK step applied to a carried-forward WRONG value') && !p.includes('that is carried forward (mistakeType null), not a presentation'), 'B3');
     assert.ok(p.includes("where the earlier value came from a WRONG SET-UP (ERROR CARRIED FORWARD (c)), the later part's steps that depend on it earn NOTHING"), 'B2 PARTS');
     assert.ok(p.includes('UNLESS that value came from a WRONG SET-UP'), 'B2 case law 6');

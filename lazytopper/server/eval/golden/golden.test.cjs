@@ -876,3 +876,39 @@ test('§12f GRADER-TYPE-1 — the STORED full golden candidate (T1-cand2, paid o
     assert.deepEqual(ok.integrity.replayIncomplete, []);
   } finally { console.warn = quiet.warn; console.error = quiet.error; }
 });
+
+test('§12g GRADER-SETUP-B-1 — the STORED live replies of the five questions that moved (12 Dec 2026) replay zero-call: the two set-up moves still lose marks, CP04 is unchanged, and the post-processing never strips independent credit the model scored as its own step', async () => {
+  const { replayJob } = require('./lib/replay.cjs');
+  const { buildPlan } = require('./lib/planner.cjs');
+  const fx = JSON.parse(fs.readFileSync(path.join(GOLDEN, 'fixtures', 'grader-setup-b-1.merge.json'), 'utf8'));
+  const plan = Object.fromEntries(buildPlan({ includeDetect: true }).map((j) => [j.jobKey, j]));
+  const quiet = { warn: console.warn, error: console.error };
+  const replay = async (rec) => {
+    console.warn = () => {}; console.error = () => {};
+    let rep;
+    try { rep = await replayJob(plan[rec.jobKey], rec, { config: fx.config, detectModel: fx.detectModel, schemeStep: fx.schemeStep }); } finally { console.warn = quiet.warn; console.error = quiet.error; }
+    assert.equal(rep.harnessError, null, rec.jobKey);
+    assert.ok(rep.requestDigestMatches, rec.jobKey + ': the stored record answers today\'s planned request');
+    const r = Array.isArray(rep.body.results) ? rep.body.results[0] : rep.body;
+    return { total: r.marksAwarded, steps: r.annotatedSteps.map((s) => s.marksAwarded) };
+  };
+  const on = {}; for (const rec of fx.on) on[rec.jobKey] = await replay(rec);
+  const off = {}; for (const rec of fx.off) off[rec.jobKey] = await replay(rec);
+  // CORRECT under the 12 Dec ruling — they must STILL lose marks: a wrong equation solved correctly earns nothing (old rules: 2, 4).
+  assert.deepEqual(on['S.CI.GS-M15-a'], { total: 1, steps: [1, 0, 0, 0, 0] }, 'GS-M15-a: the wrong set-up\'s dependent steps earn nothing');
+  assert.deepEqual(on['S.CP.CP01-Q08-a'], { total: 1.5, steps: [0.5, 0, 1, 0, 0, 0] }, 'CP01-Q08-a: the correctly formed OTHER equation keeps its 1; the solving of the wrong system earns nothing');
+  // step-split noise — unchanged
+  assert.deepEqual(on['S.CP.CP04-Q08-a'], { total: 4, steps: [1, 1, 0, 1, 1] }, 'CP04-Q08-a unchanged');
+  // THE TWO FALSE PENALTIES are in the MODEL's reply (it merged correct independent work into the wrong step); the post-processing
+  // neither causes them nor can safely undo them (the scheme bundles that work with the wrong part in ONE value point), so the fix is
+  // the prompt (rules.cjs ERROR CARRIED FORWARD (c): independent correct work stays its OWN step). Pinned so a change is seen.
+  assert.deepEqual(on['S.CI.GS-M12-a'], { total: 2, steps: [0.5, 1, 0, 0.5] }, 'GS-M12-a merged reply (identity step inside the slip step)');
+  assert.deepEqual(on['S.OA2.OA2-Q23'], { total: 0.5, steps: [0, 0, 0, 0.5, 0] }, 'OA2-Q23 merged reply (signed givens inside the wrong-formula step)');
+  // ... and when the model keeps that work as its OWN step, today's post-processing (SETUP-B on) keeps its credit.
+  assert.deepEqual(off['S.CI.GS-M12-a'], { total: 2.5, steps: [0.5, 1, 0, 0.5, 0.5] }, 'GS-M12-a split reply: the R + r identity step keeps its ½ (ECF)');
+  assert.deepEqual(off['S.OA2.OA2-Q23'], { total: 1, steps: [0.5, 0, 0, 0.5, 0] }, 'OA2-Q23 split reply: the correctly signed givens keep their ½');
+  // the FIXED prompt (live re-check, 12 Dec 2026): the model now keeps that work as its own step, and both are back to the old-rules marks
+  const fix = {}; for (const rec of fx.fix) fix[rec.jobKey] = await replay(rec);
+  assert.deepEqual(fix['S.CI.GS-M12-a'], { total: 2.5, steps: [0.5, 1, 0, 0.5, 0.5] }, 'GS-M12-a fixed prompt: the identity step is its own ½ (ECF)');
+  assert.deepEqual(fix['S.OA2.OA2-Q23'], { total: 1, steps: [0.5, 0, 0, 0, 0.5, 0] }, 'OA2-Q23 fixed prompt: the signed givens are their own ½; the mirror formula and its dependent work earn nothing');
+});
