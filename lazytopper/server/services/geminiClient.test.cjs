@@ -1511,3 +1511,77 @@ test('§11.18 P3: a stream whose usageMetadata is present but EMPTY or all zeros
     } finally { f.restore(); }
   }
 });
+
+/* ── GRADING-COST-1 · the explicit context cache ──────────────────────────── */
+
+test('GRADING-COST-1: cachedContent reaches the wire ONLY when passed; absent, the body has no such key', async () => {
+  const f = stubFetch([jsonResponse(okBody())]);
+  try {
+    const client = createGeminiClient({ ...GEMINI_CFG, telemetry: recorder(), usageLedger: { recordUsage: () => {} } });
+    await client.callGemini('gemini-3.8-flash', CONTENTS, { temperature: 0, maxOutputTokens: 10 });
+    await client.callGemini('gemini-3.8-flash', CONTENTS, { temperature: 0, maxOutputTokens: 10, cachedContent: 'cachedContents/abc123' });
+    assert.equal('cachedContent' in f.seen[0].body, false, 'control: no key without the option');
+    assert.equal(f.seen[1].body.cachedContent, 'cachedContents/abc123');
+  } finally {
+    f.restore();
+  }
+});
+
+test('GRADING-COST-1: a cached call never hops to the Replit proxy, and a cache MISS raises no billing alert', async () => {
+  const miss = { error: { code: 403, message: 'CachedContent not found (or permission denied)', status: 'PERMISSION_DENIED' } };
+  const f = stubFetch([jsonResponse(miss, 403)]);
+  const alerts = [];
+  try {
+    const client = createGeminiClient({ ...GEMINI_CFG, HAS_REPLIT_PROXY: true, REPLIT_GEMINI_BASE_URL: 'https://proxy.example/v1', REPLIT_GEMINI_API_KEY: 'p',
+      telemetry: recorder(), usageLedger: { recordUsage: () => {} }, billingAlert: { note: (...a) => alerts.push(a), noteOk: () => {}, classifyGeminiFailure: () => 'key', snippetOf: () => '' } });
+    await assert.rejects(client.callGemini('gemini-3.8-flash', CONTENTS, { cachedContent: 'cachedContents/gone' }), (e) => e.status === 403);
+    assert.equal(f.seen.length, 1, 'one request: no proxy fallback for a cached call');
+    assert.equal(alerts.length, 0, 'a cache miss is not a key / billing failure');
+    // CONTROL: the same 403 on an ordinary call does hop to the proxy and does raise the alert.
+    await assert.rejects(client.callGemini('gemini-3.8-flash', CONTENTS, {}));
+    assert.ok(f.seen.length >= 3, 'an ordinary call falls back to the proxy');
+    assert.equal(alerts.length, 1);
+  } finally {
+    f.restore();
+  }
+});
+
+test('GRADING-COST-1: createCachedContent posts model + contents + ttl, returns the name, and meters the write ONCE at the full input rate', async () => {
+  const f = stubFetch([jsonResponse({ name: 'cachedContents/xyz', usageMetadata: { totalTokenCount: 7342 }, expireTime: '2026-12-12T14:13:56Z' })]);
+  const ledger = [];
+  try {
+    const client = createGeminiClient({ ...GEMINI_CFG, telemetry: recorder(), usageLedger: { recordUsage: (r) => ledger.push(r) } });
+    const made = await client.createCachedContent('gemini-3.8-flash', CONTENTS, { ttlSeconds: 600, workloadClass: 'grade-batch' });
+    assert.deepEqual(made, { name: 'cachedContents/xyz', tokens: 7342, expireTime: '2026-12-12T14:13:56Z' });
+    assert.ok(f.seen[0].url.endsWith('/v1beta/cachedContents'));
+    assert.deepEqual(f.seen[0].body, { model: 'models/gemini-3.8-flash', contents: CONTENTS, ttl: '600s' });
+    assert.equal(ledger.length, 1);
+    assert.equal(ledger[0].promptTokenCount, 7342);
+    assert.equal(ledger[0].cachedContentTokenCount, 0, 'the write is priced at the input rate, never the cached rate');
+    assert.equal(ledger[0].model, 'gemini-3.8-flash');
+  } finally {
+    f.restore();
+  }
+});
+
+test('GRADING-COST-1: no direct key → createCachedContent throws NO_DIRECT_KEY without a request; a failed create throws its status', async () => {
+  const f = stubFetch([jsonResponse({ error: { message: 'too small' } }, 400)]);
+  try {
+    const proxyOnly = createGeminiClient({ ...GEMINI_CFG, DIRECT_GEMINI_API_KEY: '', HAS_REPLIT_PROXY: true, REPLIT_GEMINI_BASE_URL: 'https://proxy.example/v1', REPLIT_GEMINI_API_KEY: 'p', telemetry: recorder() });
+    await assert.rejects(proxyOnly.createCachedContent('m', CONTENTS, {}), (e) => e.code === 'NO_DIRECT_KEY');
+    assert.equal(f.seen.length, 0);
+    const client = createGeminiClient({ ...GEMINI_CFG, telemetry: recorder(), usageLedger: { recordUsage: () => {} } });
+    await assert.rejects(client.createCachedContent('m', CONTENTS, {}), (e) => e.status === 400);
+    assert.equal(await client.deleteCachedContent('not a name'), false, 'a malformed name is never sent');
+  } finally {
+    f.restore();
+  }
+});
+
+test('GRADING-COST-1: isCachedContentMiss — a cache 403/404/400, never an ordinary 403', () => {
+  const { isCachedContentMiss } = require('./geminiClient.cjs');
+  assert.equal(isCachedContentMiss(403, '{"error":{"message":"CachedContent not found (or permission denied)"}}'), true);
+  assert.equal(isCachedContentMiss(404, 'cachedContent expired'), true);
+  assert.equal(isCachedContentMiss(403, '{"error":{"message":"API key not valid"}}'), false);
+  assert.equal(isCachedContentMiss(500, 'CachedContent not found'), false);
+});
