@@ -50,13 +50,10 @@ import {
   type SessionPerQuestionPayload,
 } from "./sessionRecords";
 import { getMistakeLogs, type MistakeLogEntry } from "./mistakeLogService";
-import {
-  classifyPointLoss,
-  entryForPoint,
-  indexEntriesByQid,
-  wonBackByPoint,
-  type PointLoss,
-} from "./miLossLedger";
+// MI-FIX-1 — the loss ledger is loaded ON DEMAND by the cloud read (PERF-3: this module is in the
+// entry chunk; the ledger is not). Only its types are imported statically.
+import type { PointLoss } from "./miLossLedger";
+type LossLedger = typeof import("./miLossLedger");
 import { getActiveProgressUser } from "./studentProgressStore";
 // BANK-LEAN-1 (C4): the pure shape + predicates come from the bank-free module. The
 // bank-backed `conceptForQuestionId` is NOT imported statically — it is loaded with
@@ -862,6 +859,8 @@ interface GradedPoint {
 
 /** MI-FIX-1 — what the unified stream needs to build the loss ledger (the cloud read passes it). */
 interface LedgerInputs {
+  /** The ledger's functions (loaded on demand). */
+  fns: Pick<LossLedger, "classifyPointLoss" | "entryForPoint" | "wonBackByPoint">;
   rowOf: ConceptRowOf;
   /** Paper slot id → bank id (aligned records only). */
   bankIdBySessionQid: Record<string, string>;
@@ -1093,12 +1092,12 @@ function buildUnifiedGradedPoints(
             pid: attemptPid(a),
             attemptRef: attemptRefOf(a),
             conceptKey: conceptOf(PAPER_SLOT_QID.test(qid) ? ledger.bankIdBySessionQid[qid] : qid),
-            loss: classifyPointLoss({
+            loss: ledger.fns.classifyPointLoss({
               available: aAvailable,
               scored: aScored,
               notAttempted: a.notAttempted === true ? Math.max(0, aAvailable - aScored) : 0,
               v2: entryMarksLost(a),
-              entry: entryForPoint(ledger.entriesByQid, qid, a.timestamp),
+              entry: ledger.fns.entryForPoint(ledger.entriesByQid, qid, a.timestamp),
             }),
           }
         : {}),
@@ -1140,12 +1139,12 @@ function buildUnifiedGradedPoints(
               pid: slot,
               attemptRef: `${prefix}:${r.worksheetId}`,
               conceptKey: conceptOf(r.questionIds[idx]),
-              loss: classifyPointLoss({
+              loss: ledger.fns.classifyPointLoss({
                 available,
                 scored: rScored,
                 notAttempted: rNotAttempted,
                 v2: questionMarksLost(res),
-                entry: entryForPoint(ledger.entriesByQid, slot, r.gradedAt),
+                entry: ledger.fns.entryForPoint(ledger.entriesByQid, slot, r.gradedAt),
               }),
             }
           : {}),
@@ -1164,7 +1163,7 @@ function buildUnifiedGradedPoints(
 
   // MI-FIX-1 (R5) — knowledge marks won back, per losing answer (miLossLedger.wonBackByPoint).
   if (ledger) {
-    const won = wonBackByPoint(
+    const won = ledger.fns.wonBackByPoint(
       points.map((p) => ({
         pid: p.pid ?? "",
         ts: p.ts,
@@ -1185,13 +1184,17 @@ function buildUnifiedGradedPoints(
   return points;
 }
 
-/** MI-FIX-1 — the ledger facts of each answer by identity, for the concept / section builder. */
-type LedgerInfo = ReadonlyMap<string, { loss: PointLoss; wonBack: number }>;
+/** MI-FIX-1 — the ledger facts of each answer by identity, for the concept / section builder, and
+ *  the classifier for an answer the unified stream did not carry. */
+interface LedgerInfo {
+  byPid: ReadonlyMap<string, { loss: PointLoss; wonBack: number }>;
+  classify: LossLedger["classifyPointLoss"];
+}
 
-function ledgerInfoOf(points: GradedPoint[]): Map<string, { loss: PointLoss; wonBack: number }> {
-  const out = new Map<string, { loss: PointLoss; wonBack: number }>();
-  for (const p of points) if (p.pid && p.loss) out.set(p.pid, { loss: p.loss, wonBack: p.wonBack ?? 0 });
-  return out;
+function ledgerInfoOf(points: GradedPoint[], classify: LossLedger["classifyPointLoss"]): LedgerInfo {
+  const byPid = new Map<string, { loss: PointLoss; wonBack: number }>();
+  for (const p of points) if (p.pid && p.loss) byPid.set(p.pid, { loss: p.loss, wonBack: p.wonBack ?? 0 });
+  return { byPid, classify };
 }
 
 function buildSubjectRung(points: GradedPoint[]): RungTrend[] {
@@ -1267,8 +1270,8 @@ function buildConceptSectionRungs(
     if (!(Number(available) > 0)) return;
     // MI-FIX-1 — the answer's ledger facts (the unified stream's, by the same identity); an answer
     // the unified stream did not carry is classified alone (no fallback entry, nothing won back).
-    const facts = info ? (pid ? info.get(pid) : undefined) ?? {
-      loss: classifyPointLoss({ available, scored, notAttempted }),
+    const facts = info ? (pid ? info.byPid.get(pid) : undefined) ?? {
+      loss: info.classify({ available, scored, notAttempted }),
       wonBack: 0,
     } : undefined;
     const point: MarkPoint = {
@@ -1599,10 +1602,12 @@ export async function getWindowedProgress(
   );
   // MI-FIX-1 — the loss ledger: each answer's attempted loss by owner group and the knowledge marks
   // later won back. The fallback type source is the mistake log this read already holds.
+  const ledgerFns = await import("./miLossLedger");
   const ledger: LedgerInputs = {
+    fns: ledgerFns,
     rowOf,
     bankIdBySessionQid: sessionBankIds(winRecords, payloads),
-    entriesByQid: indexEntriesByQid(mistakes),
+    entriesByQid: ledgerFns.indexEntriesByQid(mistakes),
   };
   const unified = buildUnifiedGradedPoints(winAttempts, winRecords, payloads, bankLookup, topicFilter, ledger);
   const { concepts, sections, evidence, lostMatched } = buildConceptSectionRungs(
@@ -1612,7 +1617,7 @@ export async function getWindowedProgress(
     bankLookup,
     rowOf,
     topicFilter,
-    ledgerInfoOf(unified),
+    ledgerInfoOf(unified, ledgerFns.classifyPointLoss),
   );
 
   const subjectTotals: WindowedProgress["subjectTotals"] = {};
