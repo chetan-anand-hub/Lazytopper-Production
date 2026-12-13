@@ -23,6 +23,7 @@ import { MemoryRouter } from "react-router-dom";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { PracticeAttempt } from "../services/practiceInsights";
+import { typedLoss } from "../test/miLossFixture";
 
 const HOUR = 60 * 60 * 1000;
 const NOW = Date.now();
@@ -130,7 +131,7 @@ function eight(ids: string[], chapter: string, scored: (i: number) => number): P
       correct: scored(i) >= 2,
       mode: "graded",
     } as unknown as PracticeAttempt;
-  });
+  }).map((a) => typedLoss(a)); // MI-FIX-1: these losses are knowledge gaps (only those make a chapter weak)
 }
 
 /** AP: its biggest concept loses everything (16), its second loses half (8) → AP lost 24.
