@@ -780,14 +780,15 @@ describe("I · the first-run example", () => {
     expect(within(first).getByText(/Example — not your marks/i)).toBeInTheDocument();
   });
 
-  it("★ the example's tag and its sentence agree — a conceptual gap, described as one", async () => {
-    // A prototype iteration tagged a dropped-state-symbols slip (which is PRESENTATION)
-    // as a conceptual gap, in the first sentence a new student ever reads.
+  it("★ a new student sees the example preview of the new layout, tagged, marks-only, with the fill-in line", async () => {
     renderPage();
     const first = await screen.findByTestId("me-first-run");
-    expect(within(first).getByText("Conceptual")).toBeInTheDocument();
-    expect(first.textContent).toContain("Balancing chemical equations");
-    expect(first.textContent).not.toMatch(/state symbols/i);
+    const preview = within(first).getByTestId("me-example-preview");
+    expect(within(first).getByText(/Example — not your marks/i)).toBeInTheDocument();
+    for (const id of ["me-summary", "me-trend", "me-coverage", "me-effort"]) expect(within(preview).getByTestId(id)).toBeInTheDocument();
+    expect(preview.textContent).not.toContain("%");
+    expect(first.textContent).toContain("This fills in with your own results after your first graded test");
+    expect(within(first).getByTestId("me-cta-first-check")).toBeInTheDocument();
   });
 
   it("★ CONTROL: with graded work there is no example at all", async () => {
@@ -795,6 +796,9 @@ describe("I · the first-run example", () => {
     renderPage();
     await screen.findByTestId("me-hero-bar");
     expect(screen.queryByTestId("me-first-run")).toBeNull();
+    // a student with graded work sees no example anywhere - not even the tag
+    expect(screen.queryByTestId("me-example-preview")).toBeNull();
+    expect(document.body.textContent).not.toMatch(/Example — not your marks|Aarav/);
   });
 });
 

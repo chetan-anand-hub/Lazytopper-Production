@@ -85,7 +85,7 @@ import {
   SummaryCard,
   WeekEffort,
 } from "../components/meProgress/ProgressSections";
-import { coverageFor, lastTestOf, testPointsFor, weeklyEffort } from "../components/meProgress/progressModel";
+import { coverageFor, lastTestOf, testPointsFor, weeklyEffort, type CoverageRow, type TestPoint } from "../components/meProgress/progressModel";
 
 /**
  * MeProgressPage - ONE responsive Me / Progress surface for every width.
@@ -1586,6 +1586,27 @@ function JourneyLine({ rung }: { rung: RungTrend | null }) {
  * contradiction in the first sentence a new student ever reads. Dropped state symbols
  * are Presentation; this example is a genuine conceptual gap and says so.
  */
+/* ME-PROGRESS-2 - ONE fixed, named example student for the first-run preview. Marks only (no %), never the student's own name or
+   numbers; it is drawn inside the dashed "Example - not your marks" frame and never reaches a real block. */
+const EXAMPLE_DAY = 86_400_000;
+const EXAMPLE_T0 = Date.UTC(2026, 10, 18);
+const EXAMPLE_POINTS: TestPoint[] = [
+  { id: "ex1", kind: "full-mock", at: EXAMPLE_T0, awarded: 38, total: 80, pct: 48 },
+  { id: "ex2", kind: "chapter-test", at: EXAMPLE_T0 + 7 * EXAMPLE_DAY, awarded: 11, total: 20, pct: 55 },
+  { id: "ex3", kind: "full-mock", at: EXAMPLE_T0 + 14 * EXAMPLE_DAY, awarded: 46, total: 80, pct: 58 },
+  { id: "ex4", kind: "full-mock", at: EXAMPLE_T0 + 23 * EXAMPLE_DAY, awarded: 52, total: 80, pct: 65 },
+];
+const EXAMPLE_LAST = lastTestOf(EXAMPLE_POINTS);
+const EXAMPLE_FIX = ["Chemical Reactions", "Life Processes", "Electricity"];
+const EXAMPLE_COVERAGE: CoverageRow[] = [
+  { key: "e1", label: "Light", practised: true, pct: 82, tone: "good" },
+  { key: "e2", label: "Metals", practised: true, pct: 60, tone: "mid" },
+  { key: "e3", label: "Electricity", practised: true, pct: 34, tone: "low" },
+  { key: "e4", label: "Our Environment", practised: false, pct: null, tone: "none" },
+];
+const EXAMPLE_WEEK = { days: 4, tests: 3, answers: 18 };
+const EXAMPLE_LAST_WEEK = { days: 2, tests: 2, answers: 11 };
+
 function FirstRun({
   practiceAttempts,
   quickPracticePath,
@@ -1601,43 +1622,19 @@ function FirstRun({
       <div className="lt-me__example">
         <span className="lt-me__extag">Example &mdash; not your marks</span>
         <p className="lt-me__exnote">
-          <b>Aarav</b>, fourteen answers graded. Yours will replace this.
+          A made-up student, <b>Aarav</b>. None of these are your marks.
         </p>
-        <div className="lt-me__exin" aria-hidden="true">
-          <div className="lt-me__card">
-            <div className="lt-me__barcap">
-              <span>Aarav&rsquo;s last 80 marks &middot; Science</span>
-              <span>51 secured</span>
-            </div>
-            <div className="lt-me__bar">
-              <div className="lt-me__seg" style={{ width: "63.8%", background: SECURED_TONE }}>
-                51
-              </div>
-              <div className="lt-me__seg" style={{ width: "20.0%", background: MISTAKE_TONE.silly }}>
-                16
-              </div>
-              <div
-                className="lt-me__seg"
-                style={{ width: "12.5%", background: MISTAKE_TONE.conceptual }}
-              >
-                10
-              </div>
-              <div className="lt-me__seg" style={{ width: "3.7%", background: UNCLASSIFIED_TONE }} />
-            </div>
-            <div className="lt-me__chapter lt-me__chapter--flat">
-              <div className="lt-me__chapter-main">
-                <p className="lt-me__chapter-name">Balancing chemical equations</p>
-                <p className="lt-me__chapter-meta">
-                  <span className="lt-me__tag" data-tone="conceptual">
-                    Conceptual
-                  </span>
-                  <span className="lt-me__worth">7 marks on the table</span>
-                </p>
-              </div>
-            </div>
-          </div>
+        <div className="lt-me__exin" aria-hidden="true" data-testid="me-example-preview">
+          <SummaryCard paper="Science" last={EXAMPLE_LAST} fixNext={EXAMPLE_FIX} next={null} share={null} />
+          <ScoreTrend paper="Science" points={EXAMPLE_POINTS} example />
+          <ChapterCoverage paper="Science" rows={EXAMPLE_COVERAGE} windowPhrase="" example />
+          <WeekEffort thisWeek={EXAMPLE_WEEK} lastWeek={EXAMPLE_LAST_WEEK} />
         </div>
       </div>
+
+      <p className="lt-me__empty-body" data-testid="me-first-run-line">
+        This fills in with your own results after your first graded test.
+      </p>
 
       <div className="lt-me__card lt-me__unlock">
         <div className="lt-me__stepc">{done} of 5 answers graded</div>

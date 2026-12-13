@@ -85,7 +85,8 @@ const TOP = 26;
 const BASE = 108;
 const MAX_POINTS = 8;
 
-export function ScoreTrend({ paper, points }: { paper: string; points: TestPoint[] }) {
+/** `example` = the first-run preview: the SAME chart, but labelled in marks (never a %), with no list and no toggle. */
+export function ScoreTrend({ paper, points, example = false }: { paper: string; points: TestPoint[]; example?: boolean }) {
   const [showList, setShowList] = useState(false);
   const shown = points.slice(-MAX_POINTS);
   const xy = shown.map((p, i) => ({
@@ -99,7 +100,7 @@ export function ScoreTrend({ paper, points }: { paper: string; points: TestPoint
     <section className="lt-mp__card" aria-label="Score trend" data-testid="me-trend">
       <div className="lt-mp__cardhead">
         <h2>Score trend</h2>
-        <span>{shown.length > 0 ? `% of marks, last ${shown.length} test${shown.length === 1 ? "" : "s"}` : paper}</span>
+        <span>{shown.length > 0 ? `${example ? "marks" : "% of marks"}, last ${shown.length} test${shown.length === 1 ? "" : "s"}` : paper}</span>
       </div>
       {shown.length === 0 ? (
         <p className="lt-mp__empty" data-testid="me-trend-empty">
@@ -112,7 +113,7 @@ export function ScoreTrend({ paper, points }: { paper: string; points: TestPoint
             viewBox={`0 0 ${W} ${H}`}
             role="img"
             aria-label={`${paper} scores over ${shown.length} test${shown.length === 1 ? "" : "s"}: ${shown
-              .map((p) => `${p.pct}%`)
+              .map((p) => (example ? `${p.awarded} of ${p.total}` : `${p.pct}%`))
               .join(", ")}`}
           >
             <line x1="0" y1={BASE} x2={W} y2={BASE} className="lt-mp__axis" />
@@ -130,7 +131,7 @@ export function ScoreTrend({ paper, points }: { paper: string; points: TestPoint
               />
             ))}
             <text x={xy[xy.length - 1].x} y={xy[xy.length - 1].y - 11} textAnchor="middle" className="lt-mp__val">
-              {lastP.pct}%
+              {example ? `${lastP.awarded}/${lastP.total}` : `${lastP.pct}%`}
             </text>
             <text x={Math.max(PAD_X, xy[0].x)} y={H - 4} textAnchor={shown.length === 1 ? "middle" : "start"} className="lt-mp__tick">
               {dayLabel(first.at)}
@@ -148,9 +149,11 @@ export function ScoreTrend({ paper, points }: { paper: string; points: TestPoint
             <span>
               <i className="lt-mp__key" aria-hidden="true" /> Chapter test
             </span>
+            {example ? null : (
             <button type="button" className="lt-mp__link" aria-expanded={showList} data-testid="me-trend-list-toggle" onClick={() => setShowList((v) => !v)}>
               {showList ? "Hide list" : "See list"}
             </button>
+            )}
           </div>
           {showList ? (
             <ol className="lt-mp__list" data-testid="me-trend-list">
@@ -178,7 +181,9 @@ export function ScoreTrend({ paper, points }: { paper: string; points: TestPoint
 
 /* ----------------------------------------------------------- coverage */
 
-export function ChapterCoverage({ paper, rows, windowPhrase }: { paper: string; rows: CoverageRow[]; windowPhrase: string }) {
+const TONE_WORD = { good: "Strong", mid: "Getting there", low: "Needs work", none: "Not practised" } as const;
+
+export function ChapterCoverage({ paper, rows, windowPhrase, example = false }: { paper: string; rows: CoverageRow[]; windowPhrase: string; example?: boolean }) {
   const practised = rows.filter((r) => r.practised).length;
   return (
     <section className="lt-mp__card" aria-label="Chapter coverage" data-testid="me-coverage">
@@ -192,13 +197,15 @@ export function ChapterCoverage({ paper, rows, windowPhrase }: { paper: string; 
         {rows.map((r) => (
           <li key={r.key} className="lt-mp__tile" data-tone={r.tone} data-testid={`me-coverage-${r.key}`}>
             <b>{r.label}</b>
-            <span>{r.practised ? `${r.pct}%` : "Not practised"}</span>
+            <span>{example ? TONE_WORD[r.tone] : r.practised ? `${r.pct}%` : "Not practised"}</span>
           </li>
         ))}
       </ul>
-      <p className="lt-mp__fine">
-        {paper} · {windowPhrase}
-      </p>
+      {example ? null : (
+        <p className="lt-mp__fine">
+          {paper} · {windowPhrase}
+        </p>
+      )}
     </section>
   );
 }
