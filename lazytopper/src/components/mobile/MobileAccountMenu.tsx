@@ -303,6 +303,22 @@ export function MobileAccountMenu() {
               {/* SETTINGS-1: pass, sign-in methods, mascots and "Your data" live in ONE
                   Settings window, identical on phone and desktop. Closes the dropdown
                   first so the modal is not rendered under an open menu. */}
+              {/* C12-NAV-SWITCH-1: the Class 10 bottom bar is full, so the way over is here; on Class 12 pages the bar's own
+                  "Class 10" tab does that job, so no row there. */}
+              {!isClass12Route(location.pathname) && (
+                <button
+                  type="button"
+                  role="menuitem"
+                  data-testid="menu-switch-class-12"
+                  onClick={() => {
+                    setOpen(false);
+                    navigate("/class-12");
+                  }}
+                  style={menuItemStyle("var(--mob-fg)", 600)}
+                >
+                  Switch to Class 12
+                </button>
+              )}
               <button
                 type="button"
                 role="menuitem"

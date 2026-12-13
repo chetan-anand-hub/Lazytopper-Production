@@ -81,12 +81,30 @@ describe("MobileAccountMenu — legal row (Lane C)", () => {
 });
 
 describe("MobileAccountMenu account dropdown — SETTINGS-1 · one Settings entry" , () => {
-  it("lists exactly Me / Progress, Settings, Log out, in that order", () => {
+  it("lists exactly Me / Progress, Switch to Class 12, Settings, Log out, in that order (C12-NAV-SWITCH-1)", () => {
     signInAndOpenMenu();
     const menu = screen.getByRole("menu", { name: "Account menu" });
     const names = Array.from(menu.querySelectorAll("[role='menuitem']")).map((n) => n.textContent);
-    expect(names).toEqual(["Me / Progress", "Settings", "Log out"]);
+    expect(names).toEqual(["Me / Progress", "Switch to Class 12", "Settings", "Log out"]);
     expect(menu.textContent).not.toMatch(/subscription/i);
+  });
+
+  it("C12-NAV-SWITCH-1: 'Switch to Class 12' goes to /class-12 and closes the menu", () => {
+    signInAndOpenMenu();
+    fireEvent.click(screen.getByRole("menuitem", { name: "Switch to Class 12" }));
+    expect(screen.getByTestId("pathname").textContent).toBe("/class-12");
+    expect(screen.queryByRole("menu", { name: "Account menu" })).toBeNull();
+  });
+
+  it("C12-NAV-SWITCH-1: no 'Switch to Class 12' row on a Class 12 page (its tab bar has Class 10)", () => {
+    authState.user = { uid: "test-uid", displayName: "Asha Rao", email: "asha@example.com" };
+    render(
+      <MemoryRouter initialEntries={["/class-12/maths"]}>
+        <MobileAccountMenu />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Open account menu" }));
+    expect(screen.queryByRole("menuitem", { name: "Switch to Class 12" })).toBeNull();
   });
 
   it("LINK-SIGNIN-1: Settings offers 'Ways to sign in' (removing the section turns this red)", async () => {

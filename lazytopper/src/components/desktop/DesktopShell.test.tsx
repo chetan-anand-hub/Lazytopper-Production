@@ -68,8 +68,8 @@ function railEntries(): Array<[string, string | null]> {
   ]);
 }
 
-describe("DesktopShell rail — the six routed destinations (anti-regression)", () => {
-  it("renders the six items, in order, with their existing destinations", () => {
+describe("DesktopShell rail — the routed destinations (anti-regression)", () => {
+  it("renders the items, in order, with their existing destinations", () => {
     signIn();
     renderShell();
 
@@ -82,6 +82,7 @@ describe("DesktopShell rail — the six routed destinations (anti-regression)", 
       ["Answer Checker", "/check-improve"],
       ["Pricing", "/pricing?source=sidebar"], // NAV-PRICING-1
       ["Me / Progress", "/me"],
+      ["Class 12", "/class-12"], // C12-NAV-SWITCH-1
     ]);
   });
 
@@ -98,6 +99,7 @@ describe("DesktopShell rail — the six routed destinations (anti-regression)", 
       "/check-improve",
       "/pricing?source=sidebar", // NAV-PRICING-1
       "/me",
+      "/class-12", // C12-NAV-SWITCH-1 (visible signed out too)
     ]);
   });
 });

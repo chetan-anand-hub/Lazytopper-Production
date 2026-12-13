@@ -79,6 +79,7 @@ const C10_SIDEBAR = [
   ["Answer Checker", "/check-improve"],
   ["Pricing", "/pricing?source=sidebar"],
   ["Me / Progress", "/me"],
+  ["Class 12", "/class-12"], // C12-NAV-SWITCH-1: the only addition
 ];
 const C10_TABS = [
   ["Home", "/browse"],
@@ -89,7 +90,7 @@ const C10_TABS = [
 ];
 // NAV-PRICING-1: a Board Pass holder gets "Me" for the 5th tab and no Pricing in the sidebar.
 const C10_TABS_PASS = [...C10_TABS.slice(0, 4), ["Me", "/me"]];
-const C10_SIDEBAR_PASS_LABELS = ["Home", "Tutor", "Exam Trends", "Practice", "NCERT Hub", "Answer Checker", "Me / Progress"];
+const C10_SIDEBAR_PASS_LABELS = ["Home", "Tutor", "Exam Trends", "Practice", "NCERT Hub", "Answer Checker", "Me / Progress", "Class 12"];
 
 describe("C10-FREEZE Part F · DesktopShell on Class 10 pages", () => {
   for (const path of ["/", "/exam-trends", "/practice-hub", "/me", "/topic-hub/triangles"]) {
@@ -120,6 +121,8 @@ describe("C10-FREEZE Part F · DesktopShell on Class 10 pages", () => {
     expect(s.text).toContain("CBSE · Class 12");
     expect(s.text).not.toContain("CBSE · Class 10");
     expect(s.mi).toBe(false);
+    // C12-NAV-SWITCH-1: the Class 12 sidebar is unchanged - it still ends at "Class 10" and gains no "Class 12" item.
+    expect(s.entries.map((e) => e[0])).toEqual(["Class 12 Home", "Exam Trends", "Test Series", "Class 10"]);
   });
 });
 

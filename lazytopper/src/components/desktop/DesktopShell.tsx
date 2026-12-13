@@ -16,7 +16,7 @@ import PendingBell from "../home/PendingBell";
 import TrialAsk from "../trial/TrialAsk";
 import { BRAND_MARK_SRC } from "../../config/brandMark";
 import { PacksEntry } from "../../lib/packs/packEntryLazy";
-import { CLASS12_NAV_ITEMS, classForPath } from "../../lib/nav/class12Nav"; // C12 parity: the one class-aware switch
+import { CLASS12_NAV_ITEMS, CLASS10_TO_12_NAV_ITEM, classForPath } from "../../lib/nav/class12Nav"; // C12 parity: the one class-aware switch
 
 
 /**
@@ -218,6 +218,8 @@ const NAV_ITEMS: NavItem[] = [
       </svg>
     ),
   },
+  // C12-NAV-SWITCH-1: the way over to Class 12 (the Class 12 sidebar already has its "Class 10" item).
+  CLASS10_TO_12_NAV_ITEM as NavItem,
 ];
 
 /**
