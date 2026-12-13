@@ -514,6 +514,14 @@ describe("ME-CONCEPT-1 · ONE gate (Me's): below it nothing is named; above it M
     // The chapter's concept ACTIVITY (marks lost on attempted work, any kind) is Me's breakdown rows.
     const meRows = viewRowsFrom(chapterConcepts).slice(0, 3);
     expect(meRows.map((r) => r.label)).toEqual(expect.arrayContaining([IRR]));
-    expect((brief.chapter?.concepts ?? []).filter((c) => c.marksLost > 0).map((c) => ({ name: c.name, marksLost: c.marksLost }))).toEqual(meRows.map((r) => ({ name: r.label, marksLost: r.lost })));
+    // Same rows and marks; MI-FIX-1 (T2) orders the tutor's list weakness-first (open knowledge-gap
+    // marks), so compare as sets — and the weak FTA leads it.
+    const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
+    const tutorRows = (brief.chapter?.concepts ?? []).filter((c) => c.marksLost > 0);
+    expect(tutorRows.map((c) => ({ name: c.name, marksLost: c.marksLost })).sort(byName)).toEqual(meRows.map((r) => ({ name: r.label, marksLost: r.lost })).sort(byName));
+    const gap = (n: string) => tutorRows.find((c) => c.name === n)?.knowledgeGapMarks;
+    expect(tutorRows.map((c) => c.knowledgeGapMarks ?? 0)).toEqual([...tutorRows.map((c) => c.knowledgeGapMarks ?? 0)].sort((x, y) => y - x));
+    expect(gap(FTA)).toBe(8); // 12 knowledge-gap marks, 4 won back by the later fta-2 answer
+    expect(gap(IRR)).toBe(0); // careless only
   });
 });

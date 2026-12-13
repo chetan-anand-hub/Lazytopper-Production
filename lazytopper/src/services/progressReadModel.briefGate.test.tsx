@@ -77,6 +77,7 @@ import { assembleTutorBrief, briefFromModel, TUTOR_BRIEF_WINDOW } from "../pages
 import { MistakeIntelCard, computeMiCardSummary } from "../components/desktop/MistakeIntelCard";
 import { zeroMarksLost } from "../lib/mistakeDisplay";
 import { resetMeHomeMemo } from "./meHomeSummary";
+import { lostAs } from "../test/miLossFixture";
 
 const UID = "u-gate";
 const CHAPTER = "arithmetic-progression";
@@ -95,6 +96,8 @@ function attempt(agoMs: number, scored: number, available: number, questionId?: 
     marksScored: scored,
     marksAvailable: available,
     mode: "graded",
+    // MI-FIX-1 — the fixture's losses are knowledge gaps (only those make a concept weak).
+    ...(scored < available ? { marksLostByType: lostAs(available - scored), marksLostByTypeVersion: 1 } : {}),
   } as unknown as PracticeAttempt;
 }
 function mistake(id: string, agoMs: number, concept: string, questionId: string): MistakeLogEntry {

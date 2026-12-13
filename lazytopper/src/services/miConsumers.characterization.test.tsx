@@ -11,6 +11,9 @@
  * no longer counts not-attempted marks), Quick Practice's "My weak areas" rows (careless-only
  * Chemical Reactions & Equations — calculation slips — is no longer a weak concept) and the Weak
  * Area list (Chemical Reactions dropped; Maths / Light ranked by knowledge-gap marks only).
+ * The tutor-brief snapshot moved too (coordinator-relayed tutor audit T1/T2): the brief gains the
+ * `graded` block and per-concept knowledgeGap / careless / examTechnique / wonBack marks, and a
+ * concept's `marksLost` is attempted-only (Light's 6 → 4: 2 not-attempted marks left it).
  *
  * Consumers pinned (each with the exact figures, labels, selected weak areas and action targets
  * it produces today):
@@ -342,16 +345,24 @@ describe("Tutor brief (assembleTutorBrief — the tutor's MI context)", () => {
             "concepts": [
               {
                 "attempts": 10,
+                "carelessMarks": 0,
+                "examTechniqueMarks": 0,
+                "knowledgeGapMarks": 3,
                 "lastSeen": "2026-10-20",
                 "marksLost": 11,
                 "name": "Fundamental Theorem of Arithmetic",
                 "trend": "improving",
+                "wonBackMarks": 2,
               },
               {
                 "attempts": 4,
+                "carelessMarks": 0,
+                "examTechniqueMarks": 2,
+                "knowledgeGapMarks": 1,
                 "lastSeen": "2026-10-18",
-                "marksLost": 6,
+                "marksLost": 4,
                 "name": "Irrationality Proofs",
+                "wonBackMarks": 1,
               },
             ],
             "marksLost": 15,
@@ -406,6 +417,12 @@ describe("Tutor brief (assembleTutorBrief — the tutor's MI context)", () => {
             ],
             "topGroup": "knowledge",
           },
+          "graded": {
+            "answers": 18,
+            "belowGate": false,
+            "lastGradedOn": "2026-10-20",
+            "tests": 0,
+          },
           "hasData": true,
           "mistakes": {
             "marksLostRecent": 25,
@@ -451,15 +468,23 @@ describe("Tutor brief (assembleTutorBrief — the tutor's MI context)", () => {
             "concepts": [
               {
                 "attempts": 5,
+                "carelessMarks": 1,
+                "examTechniqueMarks": 1,
+                "knowledgeGapMarks": 2,
                 "lastSeen": "2026-10-20",
                 "marksLost": 5,
                 "name": "Mirror / Lens Formula & Ray Diagrams",
+                "wonBackMarks": 0,
               },
               {
                 "attempts": 3,
+                "carelessMarks": 1,
+                "examTechniqueMarks": 1,
+                "knowledgeGapMarks": 0,
                 "lastSeen": "2026-10-20",
                 "marksLost": 3,
                 "name": "Refraction through Glass Slab / Prism",
+                "wonBackMarks": 0,
               },
             ],
             "marksLost": 8,
@@ -513,6 +538,12 @@ describe("Tutor brief (assembleTutorBrief — the tutor's MI context)", () => {
               },
             ],
             "topGroup": "knowledge",
+          },
+          "graded": {
+            "answers": 14,
+            "belowGate": false,
+            "lastGradedOn": "2026-10-20",
+            "tests": 1,
           },
           "hasData": true,
           "mistakes": {

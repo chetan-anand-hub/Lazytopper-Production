@@ -192,12 +192,13 @@ describe("TUTOR-MIND-1 · the richer brief", () => {
     expect(thin.chapter?.progress).toEqual(PROGRESS);
   });
 
-  it("a hasData:false brief carries no activity", () => {
+  it("MI-FIX-1 (tutor audit T1): a hasData:false brief STILL carries the activity counts, so the tutor never says 'no graded work'", () => {
     const m = subjectModel({ gated: false });
     m.progress.topics = [];
     const empty = briefFromModel(m, "", null, {});
     expect(empty.hasData).toBe(false);
-    expect(empty.activity).toBeUndefined();
+    expect(empty.activity?.questionsAnswered).toBeGreaterThan(0);
+    expect(empty.topic.weakConcepts).toBeUndefined(); // still no weakness named below the gate
   });
 });
 
