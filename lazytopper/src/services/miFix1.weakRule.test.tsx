@@ -69,6 +69,7 @@ import { weakMarksOf } from "./meSplit";
 import { briefFromModel } from "../pages/tutor/tutorContextBrief";
 import { selectMiCard } from "../lib/mi/miCardSummary";
 import { lostAs } from "../test/miLossFixture";
+import { loadWorksheetWeakMarks } from "../components/worksheet/worksheetWeakAreas";
 
 const RN = "real-numbers";
 const PO = "polynomials";
@@ -361,5 +362,39 @@ describe("MI-FIX-1 · tutor audit T1-T3 — what the brief tells the tutor", () 
     expect(b.chapter?.topGroup).toBeUndefined();
     expect(b.chapter?.recent).toBeUndefined();
     expect(b.topic.weakConcepts).toEqual([FTA]); // the rung-based weakness does not depend on the log
+  });
+});
+
+describe("MI-FIX-1 · review fixes", () => {
+  const weakRN = async () => weakMarksOf((await read()).progress.topics.find((r) => r.key === RN)) ?? 0;
+  /** A fanned paper question (the id Worksheet / Chapter Test / Full Mock write), on Real Numbers. */
+  const slot = (id: string, msAfter: number, kind: Kind, lost = 3): PracticeAttempt => {
+    const a = answer("fta-1", 3, kind, lost);
+    return { ...a, id: `att-${id}`, questionId: id, timestamp: a.timestamp + msAfter } as PracticeAttempt;
+  };
+
+  it("★ (1) questions of the SAME paper never win each other back (Q1 wrong, Q5 right 1 ms later)", async () => {
+    // One 8-question worksheet: Q1-Q4 lose 3 knowledge-gap marks each, Q5-Q8 (same chapter) are right
+    // 1 ms later — same paper, so nothing is won back (the chapter's rung needs ≥ 6 answers).
+    H.attempts = [
+      ...eight("ci-1", "full"),
+      ...[1, 2, 3, 4].map((q) => slot(`ws:W1:q${q}`, 0, "conceptual", 3)),
+      ...[5, 6, 7, 8].map((q) => slot(`ws:W1:q${q}`, 1, "full")),
+    ];
+    expect(await weakRN()).toBe(12);
+    // CONTROL — a later, SEPARATE paper does win it back.
+    H.attempts.push(...[1, 2, 3].map((q) => slot(`ws:W2:q${q}`, 60_000, "full")));
+    expect(await weakRN()).toBe(0);
+  });
+
+  it.each([
+    ["calculation", false],
+    ["silly", false],
+    ["presentation", false],
+    ["conceptual", true],
+  ] as const)("★ (2) Worksheet: a chapter with only %s marks is named weak = %s (the shared rule)", async (kind, weak) => {
+    H.attempts = [...eight("fta-1", kind), ...eight("ci-1", "full")];
+    const marks = await loadWorksheetWeakMarks(UID, [{ key: RN, label: "Real Numbers" }, { key: CI, label: "Circles" }]);
+    expect([...marks.keys()]).toEqual(weak ? [RN] : []);
   });
 });

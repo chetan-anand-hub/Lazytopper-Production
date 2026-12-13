@@ -266,3 +266,22 @@ export function sectionBoostsFor(
   }
   return out;
 }
+
+/**
+ * MI-FIX-1 (owner rule: ONE weak rule everywhere) — the worksheet names and weights ONLY the chapters
+ * the shared weak-area rule names weak (services/weakAreas `weakAreasFromModel`, through
+ * ./worksheetWeakAreas, loaded on demand): a topic stays only when `weak` carries it, and its
+ * between-topic weight becomes its OPEN knowledge-gap marks. Careless, exam-technique and not-attempted
+ * marks never make a topic weak; won-back marks are already out of the figure. The device log keeps
+ * only the WITHIN-topic section shape (`sectionLoss`). `weak` null (not loaded yet / signed out) →
+ * nothing is named.
+ */
+export function restrictToWeakAreas(mi: WorksheetMi, weak: ReadonlyMap<string, number> | null): WorksheetMi {
+  if (!weak || weak.size === 0) return EMPTY_MI;
+  const byTopic = new Map<string, TopicMi>();
+  for (const [key, m] of mi.byTopic) {
+    const marks = weak.get(key);
+    if (marks && marks > 0) byTopic.set(key, { ...m, marksLost: marks });
+  }
+  return { hasData: byTopic.size > 0, byTopic };
+}

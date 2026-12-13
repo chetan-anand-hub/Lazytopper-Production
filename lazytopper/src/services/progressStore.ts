@@ -855,8 +855,9 @@ export type BankLookup = (id: string | null | undefined) => BankConcept | null;
  *  resolver over the ONE row-key rule). Loaded with the lookup, lazily. */
 export type ConceptRowOf = (c: BankConcept | null | undefined) => ConceptRowRef | null;
 
-/** Stands in for the bank when NEITHER builder can reach a lookup (see the two
- *  predicates below) — so it is never actually called, and no number can differ. */
+/** Stands in for the bank when NEITHER builder can reach a lookup (see the two predicates below).
+ *  The builders then never call it; the MI-FIX-1 loss ledger may, but only for points that carry no
+ *  bank id in that case (no attempts, no paper ids), so no number can differ. */
 const NO_BANK_LOOKUP: BankLookup = () => null;
 const NO_CONCEPT_ROW: ConceptRowOf = () => null;
 
@@ -982,7 +983,8 @@ function buildUnifiedGradedPoints(
       wrongObjective: a.mode === "mcq" && a.notAttempted !== true ? Math.max(0, aAvailable - aScored) : 0,
       qid,
       v2: entryMarksLost(a),
-      ref: `qp:${a.id || a.timestamp}`,
+      // A fanned paper question belongs to its paper (`{ws|ct|fm}:{id}`), like the record rows.
+      ref: /^((?:ws|ct|fm|ci):.+):q\d+(?:#\d+)?$/.exec(qid)?.[1] ?? `qp:${a.id || a.timestamp}`,
     });
   }
 
@@ -1440,8 +1442,14 @@ export async function getWindowedProgress(
   // MI-FIX-1 — the loss ledger (owner rulings R1-R5): each answer's attempted loss by owner group and
   // the knowledge marks later won back, summed onto the rungs. Loaded ON DEMAND (PERF-3: this store
   // is in the entry chunk; the ledger is not).
-  const { attachLossLedger } = await import("./miLossLedger");
-  return attachLossLedger(progress, unified, { mistakes, lookup: bankLookup, rowOf });
+  // A failed chunk load returns the read WITHOUT ledger fields: the weak-area rule then names nothing
+  // (`weakMarksOf` → null), and every other figure stands — the read never rejects for it.
+  try {
+    const { attachLossLedger } = await import("./miLossLedger");
+    return attachLossLedger(progress, unified, { mistakes, lookup: bankLookup, rowOf });
+  } catch {
+    return progress;
+  }
 }
 
 // ── The Topic Hub's cross-device per-topic read ([FU-PROG-TOPIC-KEY-MISMATCH] +

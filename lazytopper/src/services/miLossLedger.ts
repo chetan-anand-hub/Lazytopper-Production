@@ -117,7 +117,8 @@ export function entryForPoint(
   return bestGap <= 24 * 60 * 60 * 1000 ? best : null;
 }
 
-/** Index live mistake entries by question id (habits and re-grade-resolved entries are not live). */
+/** Index mistake entries by question id. No filtering here: the caller passes live entries
+ *  (progressStore passes `getMistakeLogs`, which leaves out habits and re-grade-resolved entries). */
 export function indexEntriesByQid(entries: readonly MistakeLogEntry[]): Map<string, MistakeLogEntry[]> {
   const out = new Map<string, MistakeLogEntry[]>();
   for (const e of entries) {
