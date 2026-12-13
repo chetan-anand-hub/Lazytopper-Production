@@ -105,24 +105,29 @@ describe("easy marks (summarizeCareless) — the entry's own marks, the SAME rul
   });
 });
 
-describe("a chapter's gap type (buildChapters) — from the entry's own marks", () => {
-  const rung = (lostAvail = 10): RungTrend[] => [{
+describe("a chapter's gap type (buildChapters) — MI-FIX-1: the ONE weak-area rule over the rung", () => {
+  // Owner rulings 13 Dec 2026 (R1-R3): ONLY open knowledge-gap marks tag a chapter. The rung carries
+  // the attempted loss by group (progressStore / miLossLedger — the grade's v2 marks, else the
+  // mistake-log entry's, as stored); the log entries passed here no longer decide the tag.
+  const rung = (g: Partial<RungTrend>): RungTrend[] => [{
     key: "real-numbers", label: "Real Numbers", before: 50, now: 50, delta: 0, sampleBefore: 3, sampleNow: 3, spanDays: 5,
-    marksScored: lostAvail / 2, marksAvailable: lostAvail,
+    marksScored: 5, marksAvailable: 10, ...g,
   }];
-  const gapOf = (entries: MistakeLogEntry[]) => buildChapters(rung(), "Maths", { "real-numbers": entries })[0].gapType;
+  const gapOf = (g: Partial<RungTrend>) => buildChapters(rung(g), "Maths", { "real-numbers": [entry({ calculation: 3 }, [["calculation", 3]])] })[0];
+  const full = { marksKnowledge: 0, marksTechnique: 0, marksCareless: 0, marksUnrecorded: 0, marksKnowledgeWonBack: 0 };
 
-  it("★ departure-zeroed concept gaps (typed steps carrying 0) tag the chapter 'conceptual'", () => {
-    expect(gapOf([entry({ conceptual: 2 }, [["conceptual", 0]]), entry({ conceptual: 1 }, [["conceptual", 0]])])).toBe("conceptual");
-  });
-
-  it("★ a consequential slip that outweighs the concept gap leaves the chapter untagged (slips never name a chapter)", () => {
-    // Steps alone say conceptual 2 vs calculation 1 (tagged); the v2 marks say calculation 3 dominates.
-    expect(gapOf([entry({ conceptual: 2 }, [["conceptual", 2]]), entry({ calculation: 3 }, [["calculation", 1]])])).toBeNull();
-  });
-
-  it("CONTROL — a count-only legacy chapter keeps today's rule (step deductions)", () => {
-    expect(gapOf([entry(null, [["conceptual", 2]]), entry(null, [["calculation", 1]])])).toBe("conceptual");
-    expect(gapOf([entry(null, [["conceptual", 1]]), entry(null, [["calculation", 2]])])).toBeNull();
+  it.each([
+    ["only careless (calculation + silly) marks", { ...full, marksCareless: 5 }, null, 0],
+    ["only exam-technique (presentation) marks", { ...full, marksTechnique: 5 }, null, 0],
+    ["only unrecorded marks (a wrong tap, no reason given)", { ...full, marksUnrecorded: 5 }, null, 0],
+    ["knowledge gap, even when careless marks outweigh it (R3)", { ...full, marksKnowledge: 2, marksCareless: 3 }, "conceptual", 2],
+    ["knowledge gap partly won back (R5)", { ...full, marksKnowledge: 4, marksKnowledgeWonBack: 3, marksCareless: 1 }, "conceptual", 1],
+    ["knowledge gap fully won back (R5)", { ...full, marksKnowledge: 4, marksKnowledgeWonBack: 4, marksCareless: 1 }, null, 0],
+    ["a rung with no by-group figure (not built by the cloud read): names nothing", {}, null, 0],
+  ] as const)("%s", (_name, g, tag, weak) => {
+    const c = gapOf(g as Partial<RungTrend>);
+    expect(c.gapType).toBe(tag);
+    expect(c.weakMarks).toBe(weak);
+    expect(c.lost).toBe(5); // Me's "marks on the table" figure is unchanged — only the tag reads the rule
   });
 });

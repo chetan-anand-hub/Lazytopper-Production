@@ -253,33 +253,15 @@ describe("MI-HOME-SYNC — MCQ-only (owner's live case): Home == sidebar == Me",
     }
   });
 
-  it("★★ B — Quick Practice 'My weak areas' is LIVE on Me's top concept, with Me's concept Practise href", async () => {
+  it("★★ B — MI-FIX-1 (R3): wrong MCQ taps carry no type, so Quick Practice 'My weak areas' names NO weak concept", async () => {
+    // Owner ruling 13 Dec 2026: ONLY knowledge-gap marks make a concept weak. A tap with no working
+    // has no mistake type (never auto-conceptual), so the MCQ-only student has marks on the table in
+    // Me's breakdown but no weak area anywhere — the card stays locked, honestly.
     const me = await renderMe();
+    expect(me.firstConcept).toBeTruthy(); // Me's "where the marks went" breakdown still lists the concept
     const rows = await loadMeConceptRows(H.uid, "Maths");
-    const card = weakAreasCardFrom(true, rows);
-    expect(card.kind).toBe("live");
-    if (card.kind !== "live") return;
-    expect(card.href).toBe(me.firstConcept!.practise);
-    expect(card.concepts[0].label).toBe(me.firstConcept!.label);
-    render(
-      <MemoryRouter>
-        <QuickPracticePresets
-          presets={QP_PRESETS}
-          selectedKey="board"
-          onSelect={() => {}}
-          competencyAvailable
-          onStart={() => {}}
-          onCustomise={() => {}}
-          timerEnabled={false}
-          onToggleTimer={() => {}}
-          weakAreas={card}
-        />
-      </MemoryRouter>,
-    );
-    const live = screen.getByTestId("qp-weak-live");
-    expect(live.getAttribute("href")).toBe(me.firstConcept!.practise);
-    expect(screen.getByTestId("qp-weak-top").textContent).toContain(me.firstConcept!.label);
-    expect(live.textContent).not.toMatch(/Soon/);
+    expect(rows).toEqual([]);
+    expect(weakAreasCardFrom(true, rows).kind).not.toBe("live");
   });
 });
 
@@ -395,7 +377,11 @@ describe("MI-HOME-SYNC — thin student (2 graded answers, below Me's gate): not
   });
 
   it("★ a concept row with marks lost is NOT named while the paper's rung is below Me's gate", async () => {
-    const concept = { key: "real-numbers::hcf", label: "HCF and LCM", marksAvailable: 4, marksScored: 1 };
+    // MI-FIX-1 — the row's loss is a knowledge gap (the rung's by-group figure), so it is weak.
+    const concept = {
+      key: "real-numbers::hcf", label: "HCF and LCM", marksAvailable: 4, marksScored: 1,
+      marksKnowledge: 3, marksTechnique: 0, marksCareless: 0, marksUnrecorded: 0, marksKnowledgeWonBack: 0,
+    };
     const model = (paperRung: Record<string, unknown>) =>
       ({ progress: { subjects: [paperRung], concepts: [concept], topics: [] } }) as unknown as StudyReadModel;
     // Below the gate: the subject rung carries no marks base (Me: "We will not name a weakness").
