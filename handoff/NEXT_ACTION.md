@@ -1,3 +1,17 @@
+## 2026-12-13 (daily; covers IST merges 12 Dec 09:46 to 13 Dec 05:55, i.e. 12 Dec 04:16 UTC to 13 Dec 00:25 UTC; written 13 Dec IST) - trunk #2074 to #2076, #2089, #2091, #2093, #2095, #2099, #2100, #2103, #2104, #2109, #2112 - dev/class12 #2072, #2078 to #2082, #2084 to #2088, #2090, #2092, #2094, #2096, #2101, #2102, #2105 to #2108, #2110, #2111, #2113 to #2116 (all in trunk via #2112)
+
+*(The owner items of every block below stand.)* Trunk at writing: **`353fd6d2`** (`#2112`, Class 12 launch).
+
+1. **Landing strip: verify live and close** (`[FU-C12-STRIP-LIVE-VERIFY]`). This was the owner's requested FIRST task; it shipped at launch (`#2114`, `#2116`, `VITE_C12_LANDING_STRIP=1`; entry 170,737 gz, 440 B under budget). Check on www.lazytopper.com, phone and laptop: the exact text "New · Class 12 Maths Test Series — Standard (041) & Applied (241)", the tap lands on `/class-12/pricing`, both Buy buttons open checkout. Then close it.
+2. **Ad rank and page speed of every page** (owner 13 Dec 04:03; `[FU-AD-RANK-PAGE-SPEED]`): measure a baseline first (no change before the numbers).
+3. **Indexing** (`[FU-C12-INDEXING-SUBMIT]`): request indexing in Google Search Console and Bing Webmaster for `/class-12`, `/class-12/maths`, `/class-12/maths/standard/test-series`, `/class-12/maths/applied/test-series`, `/class-12/maths/standard/exam-trends`, `/class-12/pricing`. searchPing / IndexNow miss these (they are only in the built sitemap).
+4. **LLM visibility** (`[FU-C12-LLM-VISIBILITY]`): prerendered body text for the 6 Class 12 pages; an Applied Maths (241) guide page from real research; llms.txt R2 (the Class 10 Test Series line still says 2 checks per paper) and R1 (Exam Trends exists only for Standard); outside mentions.
+5. **Smaller launch follow-ups:** `[FU-C12-OG-IMAGE]`; `[FU-C12-STALE-COMMENTS-2116]`; `[FU-ENV-OPTIONAL-CHAIN-REST]`; `[FU-PRICING-C12-LINE-390]`.
+6. **Review notes to work through:** `[FU-CHECKS-POLICY-NOTES-2109]`, `[FU-C12-CHECKS-NOTES-2111]`, `[FU-C12-ANNOUNCE-NOTES-2114]`, `[FU-C12-SEO-NOTES-2115]`, `[FU-C12-SERVER-FREE-CHECK-FLAG-OFF]`, `[FU-GRADER-FAC-FALSE-KEY-MATCH]`.
+7. **Owner:** a real purchase of a Class 12 pack (`[FU-C12-OWNER-PURCHASE-TEST]`); the `#2103` Android Facebook-app check; `#2076` and `#2109` live verifies.
+8. **Cleanup** (`[FU-C12-STAGING-CLEANUP]`): staging-only settings, the branch `lane/c12-staging-run`, stale worktrees.
+9. **Carried Class 12 items:** the serving prerequisites and surfaces of the 2026-12-12 block stand where the Test Series did not settle them (`[FU-C12-SURFACES-S2B-S6]` for practice, worksheets, Answer Checker; `[FU-C12-AMATH-TRENDS-PAGE]`; `[FU-C12-VERIFY-LATEX]` re-check against `#2101`'s `verify.cjs` change).
+
 ## 2026-12-12 (daily; covers IST merges 10 Dec 17:27 to 12 Dec 01:40, i.e. 10 Dec 11:57 UTC to 11 Dec 20:10 UTC; written 12 Dec IST) - #2013 to #2066 - #2068 to #2071
 
 *(The owner items of every block below stand.)* Trunk at writing: **`fb1ab40c`** (`#2071`).

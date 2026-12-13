@@ -1,3 +1,23 @@
+> **2026-12-13 (daily; covers IST merges 12 Dec 09:46 to 13 Dec 05:55, i.e. 12 Dec 04:16 UTC to 13 Dec 00:25 UTC; written 13 Dec IST) - trunk #2074 to #2076, #2089, #2091, #2093, #2095, #2099, #2100, #2103, #2104, #2109, #2112 - dev/class12 #2072, #2078 to #2082, #2084 to #2088, #2090, #2092, #2094, #2096, #2101, #2102, #2105 to #2108, #2110, #2111, #2113 to #2116 (all in trunk via #2112) (CLAUDE.md section 10).** Merge SHAs and times [git]. **Scope discovered: none new.** The Applied (241) scope of the 2026-12-12 block (section 2a) is now built into the Test Series; Class 12 price moved from Rs 1,999 to Rs 1,499 + GST per paper (DECISION_LOG). **Grading surfaces (CLAUDE.md section 4a):** `#2089` option B changes mark rules on every grading surface for new gradings, per its body; `#2099` adds a rescue call on the job path; `#2104` caches the prompt prefix with marks unchanged; `#2101` / `#2102` act on Class 12 questions only (`examClass === 12`, stamped by the server). `#2100` and `#2096` are display and intake only.
+
+| surface | what moved (PR) | state | owed |
+|---|---|---|---|
+| Class 12 Maths Test Series, Standard (041) and Applied (241) | server `#2078`; pages `#2079`, `#2094`; runner + `sessionRecordsC12` `#2088`; papers `#2077`(in `#2079`), `#2086`, `#2090`, `#2108`; price `#2106`; fair use `#2107`; checks `#2111`; launch `#2112` | **LIVE** (13 Dec 05:55 IST), indexable | `[FU-C12-OWNER-PURCHASE-TEST]`; `[FU-C12-CHECKS-NOTES-2111]`; `[FU-C12-SERVER-FREE-CHECK-FLAG-OFF]` |
+| `/class-12/pricing` (new) | both plan cards, working Buy (`#2114`) | **LIVE** | `[FU-C12-ANNOUNCE-NOTES-2114]` |
+| Landing page (`/`) Class 12 strip | strip behind `VITE_C12_LANDING_STRIP` (`#2114`, `#2116`) | **LIVE** (flag on) | `[FU-C12-STRIP-LIVE-VERIFY]`; `[FU-C12-STALE-COMMENTS-2116]` |
+| `/pricing` Class 12 line + checks wording | `#2114`, `#2109`, prerender `#2116` | **LIVE** | `[FU-PRICING-C12-LINE-390]` |
+| Class 12 SEO (6 pages, sitemap, llms.txt) | `#2115` | **LIVE**, indexable | `[FU-C12-INDEXING-SUBMIT]`; `[FU-C12-LLM-VISIBILITY]`; `[FU-C12-OG-IMAGE]` |
+| Class 12 grader (rules, consensus) | `#2101`, `#2102` | **LIVE** with the Test Series | `[FU-GRADER-FAC-FALSE-KEY-MATCH]` |
+| Page-photo quality warning | `#2096` (+ `#2098`) | **LIVE** for Class 12 Test Series; **off** for Class 10 | - |
+| Checks policy (Test Series, packs, Board Pass scorecards; Report a marking issue; admin Marking reports) | `#2109`; Class 12 `#2111` | **LIVE** for new buyers from 13 Dec 03:00 IST; existing Board Pass / Test Series buyers unchanged | `#2109` live verify; `[FU-CHECKS-POLICY-NOTES-2109]` |
+| Grading (all classes): option B | `#2089` | **merged, live** | B4 / B5 key-trigger switches off for Class 10 until a live eval |
+| Background grading rows | "So far" marks + time line (`#2100`); rescue call (`#2099`); interrupted job ends in a scorecard (`#2076`) | **merged, live**; 24-page upload on (`VITE_PAPER_24_PAGES=1`) | `#2076` live verify |
+| Grading cost | context cache on, page subsets off (`#2104`) | **merged, live** | - |
+| Downloaded PDFs (papers, free files, paid packs) | lighter watermark (`#2093`); all free PDFs (`#2095`) | **merged, live** | - |
+| Checkout in Facebook / Instagram (Android) | copy-first pay sheet; admin unpaid-order reason + browser (`#2103`) | **merged, live** | owner Android Facebook-app check |
+| Staging backend / dev-branch CI | `#2074`, `#2075`, `#2091` | **merged** | `[FU-C12-STAGING-CLEANUP]` |
+| Class 12 Applied (241) bank | `#2072`, `#2080`-`#2082`, `#2084`, `#2085` | **merged** | - |
+
 > **2026-12-12 (daily; covers IST merges 10 Dec 17:27 to 12 Dec 01:40, i.e. 10 Dec 11:57 UTC to 11 Dec 20:10 UTC; written 12 Dec IST) - #2013 to #2066 - #2068 to #2071 (CLAUDE.md section 10).** Merge SHAs and times [git]. **Scope discovered: YES (one item)**, logged in DECISION_LOG (2026-12-12 block) and in section 2a below: Applied Maths (241) added as a second Class 12 Maths paper; the Class 12 Maths Scope is set to **Settling**. **Grading surfaces (CLAUDE.md section 4a):** no prompt, mark rule, mistake type or clamp changed; `#2017` changes finalisation and display on all six surfaces (call sites per its body; live check owed on Quick Practice + Chapter Test + MI card); Class 12 banks reach no grading surface.
 
 | surface | what moved (PR) | state | owed |

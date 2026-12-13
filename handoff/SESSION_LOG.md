@@ -1,3 +1,16 @@
+## 2026-12-13 (daily; covers IST merges 12 Dec 09:46 to 13 Dec 05:55, i.e. 12 Dec 04:16 UTC to 13 Dec 00:25 UTC; written 13 Dec IST) - trunk #2074 to #2076, #2089, #2091, #2093, #2095, #2099, #2100, #2103, #2104, #2109, #2112 - dev/class12 #2072, #2078 to #2082, #2084 to #2088, #2090, #2092, #2094, #2096, #2101, #2102, #2105 to #2108, #2110, #2111, #2113 to #2116 (all in trunk via #2112) (trunk `353fd6d2`)
+
+**PROVENANCE.** Merge SHAs, times, titles and file counts [git: REST `pulls/<N>`]; ancestry of every dev/class12 merge in `353fd6d2` [git]. Production settings, the Firestore rules hash check, live checks and the owner's 12-13 Dec rulings [owner; coordinator]. Reviews [coordinator].
+
+- Merged into trunk: `#2074`, `#2075`, `#2076`, `#2091`, `#2093`, `#2095`, `#2099`, `#2100`, `#2103`, `#2104`, `#2089`, `#2109` (12 Dec 11:41 to 23:29 IST) and `#2112` LAUNCH (13 Dec 05:55 IST, merge `353fd6d2`).
+- Merged into dev/class12 and carried into trunk by `#2112`: `#2072`, `#2078`-`#2082`, `#2084`-`#2088`, `#2090`, `#2092`, `#2094`, `#2096`, `#2101`, `#2102`, `#2105`-`#2108`, `#2110`, `#2111`, `#2113`-`#2116`. Not merged: `#2077` (in `#2079`), `#2083` (superseded by `#2101`), `#2097` (closed); `#2098` reached dev via `#2096`.
+- `#2074`-`#2076`, `#2091` and `#2072`-`#2092` on dev/class12 were not in the coordinator's list for this PR; they are recorded here because no earlier block has them.
+- Themes: Class 12 Test Series build and launch (server, UI, runner, papers, Applied bank to completion, price Rs 1,499, checks, photo quality, grader rules and consensus, entry diet, announce, SEO, launch flags); checks policy for new buyers from 13 Dec 03:00 IST; grader option B; long papers and 24-page upload; "So far" marks; grading cost cache; Facebook / Instagram pay drop-off; lighter watermark on all PDFs; staging backend and dev-branch CI.
+- Launch sequence: final review of `#2112` HOLD on PERF-3 (171,468 > 171,177); budget not raised; `#2113` + `#2116` brought the entry to 170,737 with the strip on; Firestore rules verified by hash 01:57; production env set (CURRENT_STATE); merge 05:55.
+- A student account's phone number was updated by admin at the owner's request (no personal data recorded here).
+- Open PRs: none.
+- Docs PR: `docs/post-pr-2116-c12-launch-handoff` records all of the above.
+
 ## 2026-12-12 (daily; covers IST merges 10 Dec 17:27 to 12 Dec 01:40, i.e. 10 Dec 11:57 UTC to 11 Dec 20:10 UTC; written 12 Dec IST) - #2013 to #2066 - #2068 to #2071 (trunk `fb1ab40c`)
 
 **PROVENANCE.** Merge SHAs, times, titles and file counts [git: REST `pulls/<N>`]. Rulings: the owner's messages of 10-11 Dec as quoted in PR bodies and in `outputs/c12-amath/OWNER_RULINGS_2026-12-11.md` and `outputs/c12-analysis/RULING_SIMILAR_PRACTICE_2026-12-11.md` [owner]; coordinator syllabus rulings and bank counts [coordinator].
