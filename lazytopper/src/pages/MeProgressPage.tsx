@@ -914,7 +914,7 @@ export default function MeProgressPage() {
       {realUid && <PacksEntry kind="me-card" uid={realUid} />}
 
       <div className="lt-me__controls">
-        {showWork ? paperSwitch : null}
+        {hasAnyWork ? paperSwitch : null}
         <div className="lt-me__windows" role="group" aria-label="Progress window">
           {WINDOWS.map((w) => (
             <button
