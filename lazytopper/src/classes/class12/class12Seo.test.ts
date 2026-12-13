@@ -1,4 +1,6 @@
 // @vitest-environment node
+import { C12_CHECKS_SELLING_LINE } from "../../lib/testSeriesC12/c12ChecksCopy";
+import { RECHECK_BASE_INR } from "../../lib/checksPolicy/checksPolicy";
 import { createHash } from "node:crypto";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -21,6 +23,7 @@ import {
   C12_SEO_VALID_TILL,
   C12_SEO_PATHS,
   LLMS_C12_REWORDS,
+  C12_SEO_RECHECK_BASE_INR,
   c12RobotsFor,
   c12SeoHeadFor,
   c12SeoOn,
@@ -139,7 +142,8 @@ describe("C12-SEO-1 - Class 12 pages indexable at launch", () => {
     expect(c12).toContain("Is there a CBSE Class 12 Applied Maths test series?");
     expect(c12).toContain("Applied Mathematics 241 mock tests or sample papers with step marking");
     expect(c12).toContain("https://www.lazytopper.com/test-series");
-    expect(c12).toContain("1 check per full paper, 2 per chapter test; re-check a full paper for ₹29 + GST (₹34 total); pages we couldn't read re-uploaded free");
+    expect(c12).toContain(C12_CHECKS_SELLING_LINE);
+    expect(C12_SEO_RECHECK_BASE_INR).toBe(RECHECK_BASE_INR);
     expect(c12).toContain("Your first test is free, and its written answers are marked too.");
     expect(c12).toContain("Standard (041) or Applied (241): which should I buy? The one your school has registered you for.");
     expect(c12).toContain("Class 12 Maths 041 test series with step marking");
