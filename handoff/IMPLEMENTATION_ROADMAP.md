@@ -1,3 +1,16 @@
+## 2026-12-13 (daily; covers IST merges 12 Dec 09:46 to 13 Dec 05:55, i.e. 12 Dec 04:16 UTC to 13 Dec 00:25 UTC; written 13 Dec IST) - trunk #2074 to #2076, #2089, #2091, #2093, #2095, #2099, #2100, #2103, #2104, #2109, #2112 - dev/class12 #2072, #2078 to #2082, #2084 to #2088, #2090, #2092, #2094, #2096, #2101, #2102, #2105 to #2108, #2110, #2111, #2113 to #2116 (all in trunk via #2112) - MERGED
+
+- DONE, **Class 12 Maths Test Series LAUNCHED**: `#2112` (merge `353fd6d2`). Server `#2078`; UI `#2079` (+ `#2077` papers), `#2094`; runner and records `#2088`; manifests `#2086`, `#2090`; price `#2106`; fair use `#2107`; Q34 `#2108`; photo quality `#2096` (+ `#2098`); checks `#2111`; entry diet `#2113`; announce and `/class-12/pricing` `#2114`; SEO `#2115`; launch flags and prerender `#2116`; syncs `#2087`, `#2092`, `#2105`, `#2110`.
+- DONE, Class 12 grading: `#2101` C12-GRADER-RULES-2, `#2102` C12-GRADER-CONSENSUS-2.
+- DONE, Applied Maths (241) bank: `#2072`, `#2080`, `#2081`, `#2082` authored; `#2084`, `#2085` CBQ top-up.
+- DONE, grading (all classes): `#2089` GRADER-SETUP-B-1 (option B), `#2099` LONG-PAPER-TIME-1, `#2100` GRADING-SO-FAR-1, `#2104` GRADING-COST-1, `#2076` GRADE-INTERRUPT-1.
+- DONE, checks: `#2109` CHECKS-POLICY-1 (live from 13 Dec 03:00 IST).
+- DONE, PDFs: `#2093` WM-LIGHT-1, `#2095` WM-FREE-1.
+- DONE, payments: `#2103` PAY-DROPOFF-1.
+- DONE, infra: `#2074` STAGING-SWITCH-1, `#2075` dev-branch CI, `#2091` STAGING-API-ORIGIN-1.
+- OPEN (new): `[FU-C12-STRIP-LIVE-VERIFY]`, `[FU-AD-RANK-PAGE-SPEED]`, `[FU-C12-INDEXING-SUBMIT]`, `[FU-C12-LLM-VISIBILITY]`, `[FU-C12-OG-IMAGE]`, `[FU-C12-STALE-COMMENTS-2116]`, `[FU-ENV-OPTIONAL-CHAIN-REST]`, `[FU-PRICING-C12-LINE-390]`, `[FU-CHECKS-POLICY-NOTES-2109]`, `[FU-C12-CHECKS-NOTES-2111]`, `[FU-C12-ANNOUNCE-NOTES-2114]`, `[FU-C12-SEO-NOTES-2115]`, `[FU-C12-SERVER-FREE-CHECK-FLAG-OFF]`, `[FU-GRADER-FAC-FALSE-KEY-MATCH]`, `[FU-C12-OWNER-PURCHASE-TEST]`, `[FU-C12-STAGING-CLEANUP]`.
+- NEXT: verify the strip live and close; ad rank and page speed baseline; indexing; LLM visibility.
+
 ## 2026-12-12 (daily; covers IST merges 10 Dec 17:27 to 12 Dec 01:40, i.e. 10 Dec 11:57 UTC to 11 Dec 20:10 UTC; written 12 Dec IST) - #2013 to #2066 - #2068 to #2071 - MERGED
 
 - DONE, Class 10 safety: `#2013` C10-FREEZE-1, `#2065` C10-FREEZE-UPDATE (C12 S0).

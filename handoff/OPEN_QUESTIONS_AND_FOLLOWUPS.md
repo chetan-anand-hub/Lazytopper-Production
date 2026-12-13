@@ -24,6 +24,61 @@ The check is cheap and should be standing: for every `[FU-...]` referenced anywh
 
 
 
+## 2026-12-13 (daily; covers IST merges 12 Dec 09:46 to 13 Dec 05:55, i.e. 12 Dec 04:16 UTC to 13 Dec 00:25 UTC; written 13 Dec IST) - trunk #2074 to #2076, #2089, #2091, #2093, #2095, #2099, #2100, #2103, #2104, #2109, #2112 - dev/class12 #2072, #2078 to #2082, #2084 to #2088, #2090, #2092, #2094, #2096, #2101, #2102, #2105 to #2108, #2110, #2111, #2113 to #2116 (all in trunk via #2112) FOLLOW-UPS
+
+*(Sources: the owner's follow-up list for this launch, the coordinator's reviews of `#2109`, `#2111`, `#2114`, `#2115`, `#2116` and the final review of `#2112` [owner; coordinator]. No student names, emails or phone numbers are recorded on this board.)*
+
+### OPEN - [FU-C12-STRIP-LIVE-VERIFY] verify the landing strip live, then close
+The owner's requested FIRST task was the Class 12 landing strip. It shipped at launch (`#2114`, `#2116`; `VITE_C12_LANDING_STRIP=1` and `VITE_TS_C12_ENABLED=1` on Vercel production; entry 170,737 gz, 440 B under the 171,177 budget). Next session: on www.lazytopper.com (phone and laptop) confirm the exact text "New · Class 12 Maths Test Series — Standard (041) & Applied (241)", that the strip links to `/class-12/pricing`, that the prerendered `/` matches the hydrated page (no strip jump), and that both plan cards' Buy works. Then close [owner].
+
+### OPEN - [FU-AD-RANK-PAGE-SPEED] ad rank and page speed of every page
+Owner 13 Dec 04:03: improve ad rank and page speed of every page. Measure a baseline first (PageSpeed / Vercel real-user speed and the ads landing-page ratings, page by page), then plan changes from the numbers [owner].
+
+### OPEN - [FU-C12-INDEXING-SUBMIT] request indexing for the 6 Class 12 URLs
+Request indexing in Google Search Console and Bing Webmaster for `/class-12`, `/class-12/maths`, `/class-12/maths/standard/test-series`, `/class-12/maths/applied/test-series`, `/class-12/maths/standard/exam-trends`, `/class-12/pricing`. searchPing / IndexNow diff the committed `public/sitemap.xml`, so these built-only URLs are never pinged (`#2115` review N4). Either submit by hand or teach the ping about the built list [coordinator].
+
+### OPEN - [FU-C12-LLM-VISIBILITY] Class 12 visibility to search and LLMs
+(1) The 6 Class 12 static pages are the template with an empty body; Class 10 pages get prerendered body text, Class 12 does not (`#2115` review N2). Prerender them. (2) An Applied Maths (241) guide page written from real research. (3) llms.txt R2: the Class 10 Test Series line still says "2 checks per paper"; since the 13 Dec cutoff new buyers get 1 per full paper. R1: the coverage FAQ says Class 12 has "Exam Trends", which exists only for Standard (041). (4) Outside mentions of the Class 12 Test Series [owner; coordinator].
+
+### OPEN - [FU-C12-OG-IMAGE] Class 12 og:image
+The stamped Class 12 pages reuse the template's Class 10 og:image and Organization description (`#2115` review N3). Add a Class 12 og:image [coordinator].
+
+### OPEN - [FU-C12-STALE-COMMENTS-2116] stale comments after the strip went on
+`Welcome.tsx` still says Class 12 launches WITHOUT the strip and that the flag is not set in Production; the `prerender-capture.yml` comment says set it "ONLY together with Vercel Production". Both are now out of date (`#2116` review N2). Comment-only fix [coordinator].
+
+### OPEN - [FU-ENV-OPTIONAL-CHAIN-REST] remaining `import.meta.env?.` reads
+`#2116` (ENV-OBJECT-1) fixed two files whose `import.meta.env?.X` made Vite inline the whole env object (twice) into the entry; each new `VITE_` key grew the entry. The coordinator counts 35 reads left (the guard is a one-way ratchet over a known list). A grep of trunk `353fd6d2` finds 49 occurrences in 38 files under `lazytopper/src`, tests included [git]; re-count with the guard's list before the lane [coordinator].
+
+### OPEN - [FU-PRICING-C12-LINE-390] `/pricing` Class 12 line wraps its arrow at 390 px
+On a 390 px phone the line "Class 12? See the Class 12 Maths Test Series →" wraps the arrow onto its own line. Cosmetic [coordinator].
+
+### OPEN - [FU-CHECKS-POLICY-NOTES-2109] CHECKS-POLICY-1 review notes left open
+`#2109` body, "Follow-ups left as they are": N1, N2, N3, N6, N8, N9, N13; their wording is in the reviewer's notes, not in the repo. Low-severity points from the review to re-check while doing them: the unread list also holds not-uploaded questions; an interrupted unread re-mark may burn the cap; marking-report rows are client-supplied and any `fm-`/`ct-` id is reportable by a Premium student; the paper title is client free text in the Telegram message when the server cannot name the paper; the Telegram alert shows browser marks unlabelled [coordinator].
+
+### OPEN - [FU-C12-CHECKS-NOTES-2111] C12-CHECKS-2 review notes
+N1: no test drives a Class 12 re-check order to its grant end to end (`handleRecheckOrder` to `grantRecheck` on a `TS12S-FM` key). N3: the add-pages dialog on Class 12 papers shows no "unreadable pages re-upload free" line (the server does re-mark free). Copy gap. (N2, an extra harmless Firestore read, is noted only.) [coordinator]
+
+### OPEN - [FU-C12-ANNOUNCE-NOTES-2114] C12-ANNOUNCE-1 review notes
+N1: a signed-out Buy on `/class-12/pricing` returns after sign-in to that product's Test Series page, not to `/class-12/pricing`. N2: `landing_pricing_click` now includes strip taps (`where: "c12"`); split GA4 reports by `where`. N3: inline `=== "1"` gate vs `c12TestSeriesEnabled()` (trimmed) differ only for a padded env value. N4: two `/api/packs/mine?c12=1` reads on `/class-12/pricing` [coordinator].
+
+### OPEN - [FU-C12-SEO-NOTES-2115] C12-SEO-1 review notes
+N2 (body text), N3 (og:image) and N4 (ping) are carried by `[FU-C12-LLM-VISIBILITY]`, `[FU-C12-OG-IMAGE]` and `[FU-C12-INDEXING-SUBMIT]`. N5: the sitemap lastmod of the 6 Class 12 URLs is hard-coded 2026-12-13 (a hash-pinned test forces a bump on change) [coordinator].
+
+### OPEN - [FU-C12-SERVER-FREE-CHECK-FLAG-OFF] server loads Class 12 papers even when `TS_C12_ENABLED` is off
+Final pre-launch review N1: the server loads the Class 12 manifest whatever `TS_C12_ENABLED` says. With the server flag off, a hand-crafted grade request on a Class 12 paper still gets one free Class 12 check per family per account (`freeTestOn` depends only on the Class 10 free-test switches; `testSeriesChecks.cjs` about lines 1076-1095 and 1264 at `565a9fc1`). The UI cannot reach it. Cost exposure only; matters if the flag is ever turned off [coordinator].
+
+### OPEN - [FU-GRADER-FAC-FALSE-KEY-MATCH] -1/2 cap when `finalAnswerCorrect:false` but the key matches
+Pre-existing, Class 10 and Class 12: when the model states `finalAnswerCorrect: false` but the answer matches the key, the -1/2 cap still applies. Noted out of scope in `#2101` [coordinator].
+
+### OPEN - [FU-C12-OWNER-PURCHASE-TEST] owner's real purchase of a Class 12 pack
+The owner buys one Class 12 Test Series on production with a real payment and checks: order, Razorpay, grant of `<sku>:all`, receipt / GST invoice, ownership on the series page and `/class-12/pricing`, a first check on a paper [owner].
+
+### OPEN - [FU-C12-STAGING-CLEANUP] staging-only settings, branch and worktrees
+Remove or confirm: Railway staging `TS_C12_ENABLED=1` and `CHECKS_POLICY_CUTOFF_MS=2026-12-13T01:00:00+05:30`; the Vercel Preview env vars scoped to `dev/class12` (`VITE_CHECKS_POLICY_CUTOFF_MS`, the branch no longer exists) and to `lane/c12-staging-run` (3 vars); the branch `lane/c12-staging-run` (at `565a9fc1`); stale local worktrees from the launch lanes [coordinator].
+
+### NOTE - student account phone updated by admin
+A student account's phone number was updated by admin at the owner's request on 13 Dec. No personal data is recorded in repo docs [owner].
+
 ## 2026-12-12 (daily; covers IST merges 10 Dec 17:27 to 12 Dec 01:40, i.e. 10 Dec 11:57 UTC to 11 Dec 20:10 UTC; written 12 Dec IST) - #2013 to #2066 - #2068 to #2071 FOLLOW-UPS
 
 ### OPEN - [FU-C12-PALETTE-GRADE12] command palette builds grade-12 Class 10 links

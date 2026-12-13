@@ -1,3 +1,77 @@
+## [CURRENT - 2026-12-13 (daily; covers IST merges 12 Dec 09:46 to 13 Dec 05:55, i.e. 12 Dec 04:16 UTC to 13 Dec 00:25 UTC; written 13 Dec IST) - trunk #2074 to #2076, #2089, #2091, #2093, #2095, #2099, #2100, #2103, #2104, #2109, #2112 - dev/class12 #2072, #2078 to #2082, #2084 to #2088, #2090, #2092, #2094, #2096, #2101, #2102, #2105 to #2108, #2110, #2111, #2113 to #2116 (all in trunk via #2112): Class 12 Maths Test Series LAUNCHED (#2112), checks policy live from 13 Dec 03:00 IST, grader option B, lighter watermark on every PDF, staging backend] `#2072` to `#2116`
+
+*(Daily docs PR for 12 Dec morning to 13 Dec early IST under CLAUDE.md section 10. It records every PR merged after the `#2073` docs PR (12 Dec 04:47 IST). Trunk at writing: **`353fd6d2`** (`#2112`, 13 Dec 05:55 IST) [git: `git ls-remote origin base/approved-thru-437`]. Merge SHAs, times and file counts [git: REST `pulls/<N>`]; every dev/class12 merge SHA below is an ancestor of `353fd6d2` [git: `merge-base --is-ancestor`]. Production settings, the Firestore rules hash check and the owner's 12-13 Dec rulings [owner; coordinator]. Reviews: the coordinator's independent reviews of `#2089`, `#2109`, `#2110`, `#2111`, `#2113`-`#2116` and the final pre-launch review of `#2112` [coordinator]. Earlier `[CURRENT ...]` blocks are left as written.)*
+
+**Not in the coordinator's list, recorded here so nothing is lost.** Trunk merges `#2074` STAGING-SWITCH-1, `#2075` CI on dev/class12, `#2076` GRADE-INTERRUPT-1, `#2091` STAGING-API-ORIGIN-1, and the dev/class12 merges `#2072`, `#2078`-`#2082`, `#2084`-`#2088`, `#2090`, `#2092` were merged after `#2073` and are in no earlier block [git].
+
+**Not merged.** `#2077` C12-TS-PAPERS-1 (closed; its papers landed inside `#2079`); `#2083` C12-GRADER-RULES-1 (closed; superseded by `#2101`); `#2097` C12-GRADER-CONSENSUS-1 (closed; replaced by `#2102`); `#2098` merged into `lane/photo-quality-1` and reached dev/class12 through `#2096` [git].
+
+**Stage.** **Class 12 Maths Test Series is live** (Standard 041 and Applied 241, two separate purchases, Rs 1,499 + GST each = Rs 1,769, valid till 31 Mar 2027, 30 chapter tests + 50 full papers each). `dev/class12` was merged into trunk by `#2112` (merge `353fd6d2`, 246 files) and the branch `dev/class12` no longer exists on origin [git: `ls-remote`]. Class 12 pages are indexable (`#2115`); the landing strip and the `/pricing` line link to the new `/class-12/pricing` (`#2114`, `#2116`). The checks policy (`#2109`, `#2111`) is live for new buyers from 13 Dec 03:00 IST. Class 10 grading moved to option B (`#2089`).
+
+**Production settings at launch (keys and values only, no secrets) [owner; coordinator].**
+- Railway production: `CHECKS_POLICY_CUTOFF_MS=2026-12-13T03:00:00+05:30`, `TS_C12_ENABLED=1`.
+- Vercel production: `VITE_PAPER_24_PAGES=1`, `VITE_CHECKS_POLICY_CUTOFF_MS=2026-12-13T03:00:00+05:30`, `VITE_TS_C12_ENABLED=1`, `VITE_C12_LANDING_STRIP=1`.
+- Firestore rules: the live rules equal trunk, including the `sessionRecordsC12/{uid}` owner-only block (`#2088`), checked by hash on 13 Dec 01:57 IST.
+- Staging only: Railway staging `TS_C12_ENABLED=1`, `CHECKS_POLICY_CUTOFF_MS=2026-12-13T01:00:00+05:30`; Vercel Preview env vars scoped to the branch `dev/class12` (`VITE_CHECKS_POLICY_CUTOFF_MS` 01:00) and to `lane/c12-staging-run` (3 vars). The branch `lane/c12-staging-run` still exists (at `565a9fc1`) [git]; cleanup is `[FU-C12-STAGING-CLEANUP]`.
+
+**PERF-3 entry chunk.** Budget **171,177 gz, not raised** (owner: shrink first). The `#2112` merge first failed ui-e2e at 171,468 (291 B over). `#2113` moved Class 12 code out of the entry; `#2116` replaced `import.meta.env?.X` with `import.meta.env.X` in two files so Vite stops inlining the whole env object. Launch tree: **170,737 gz with the strip on** (440 B under), 170,572 with it off [coordinator: ui-e2e build method].
+
+**PR state.** Open: none [git: REST `pulls?state=open`].
+
+**Trunk merges.**
+
+| PR | merge SHA | merged (IST) | what it changed |
+|---|---|---|---|
+| `#2074` | `8e2d6ae6` | 12 Dec 11:41 | STAGING-SWITCH-1: `LT_STAGING` makes a backend safe beside production (every scheduler and sender guarded); unset = unchanged. 23 files [git]. |
+| `#2075` | `0abd09f0` | 12 Dec 11:41 | CI: quality-gate and lane-overlap also run on PRs into `dev/class12` (owner 12 Dec). 2 files [git]. |
+| `#2076` | `95224547` | 12 Dec 11:41 | GRADE-INTERRUPT-1 (owner 12 Dec 08:42): Railway drain 120 s to 600 s; an interrupted Worksheet / Chapter Test / Full Mock job still ends in a scorecard. 33 files [git]. |
+| `#2091` | `dbc2574d` | 12 Dec 14:42 | STAGING-API-ORIGIN-1: Vercel previews of `dev/class12` send `/api` to the staging Railway backend (cookie + `.vercel.app` host only); production unchanged. 5 files [git]. |
+| `#2093` | `ea3a7c42` | 12 Dec 17:03 | WM-LIGHT-1 (owner 12 Dec): about two faint watermarks per page instead of about 18; paid pack PDFs carry the watermark too. 7 files [git]. |
+| `#2095` | `293b0aad` | 12 Dec 17:05 | WM-FREE-1 (owner 12 Dec): every free PDF on the site carries the light watermark, drawn as glyph outlines so extracted text is unchanged (text-fingerprint guard). 75 files [git]. |
+| `#2099` | `8d69afae` | 12 Dec 18:28 | LONG-PAPER-TIME-1: one rescue call for a job question still not graded after its retry, so long papers no longer end "not marked in time". Prerequisite for `VITE_PAPER_24_PAGES=1`. 5 files [git]. |
+| `#2100` | `7a1bb863` | 12 Dec 18:58 | GRADING-SO-FAR-1 (owner 12 Dec 17:53): "So far: X / Y marks from N answers marked" (fully marked answers only), a time expectation and a you-can-leave-this-page line on background grading rows. 13 files [git]. |
+| `#2103` | `bef719d6` | 12 Dec 19:16 | PAY-DROPOFF-1 (owner 12 Dec 18:37): copy-first pay sheet in the Android Facebook / Instagram in-app browser (0 paid there in the data); failure reason and browser on admin unpaid orders. 16 files [git]. |
+| `#2104` | `c72a18ff` | 12 Dec 22:07 | GRADING-COST-1 (owner 12 Dec 19:35): explicit Gemini context cache of a paper's shared prefix (on); page subsets (off, `GRADING_PAGE_SUBSET_ENABLED`). Marks unchanged (golden gate changed=0). 8 files [git]. |
+| `#2089` | `d639be95` | 12 Dec 22:55 | GRADER-SETUP-B-1 + C10-FREEZE-UPDATE (owner 12 Dec, option B): B1 wrong set-up loses its own and dependent steps; B2 across parts; B3 a check on a carried wrong value earns nothing; B4 ticked-but-wrong downgrade behind `GRADER_SETUP_B_TICK=1` (off for Class 10, always on for Class 12); B5 wrong final answer with every step ticked: the answer step earns 0 (key-mismatch trigger behind `GRADER_SETUP_B_KEY_MISMATCH=1`, off). Kill switch `GRADER_SETUP_B_DISABLED`. 12 files [git]. |
+| `#2109` | `d1f6ae8d` | 12 Dec 23:29 | CHECKS-POLICY-1 (owner 12 Dec 19:35-19:39): new buyers from the cutoff get 1 check per full paper / 2 per chapter test; Rs 29 + GST (Rs 34) re-check; "Report a marking issue" (admin Marking reports card + Telegram alert); unread pages re-uploaded free. Dormant until `CHECKS_POLICY_CUTOFF_MS` is set. 60 files [git]. |
+| `#2112` | `353fd6d2` | 13 Dec 05:55 | **LAUNCH: Class 12 Maths Test Series** (`dev/class12` into trunk; 246 files). Carries every dev/class12 PR below [git]. |
+
+**dev/class12 merges (now in trunk via `#2112`).**
+
+| PR | merge SHA | merged (IST) | what it changed |
+|---|---|---|---|
+| `#2072` | `ab4c1ba3` | 12 Dec 09:46 | C12-AMATH-AUTHORED-2: 580 authored Applied rows (numerical problems, modulo, matrices, Poisson, probability distributions, DE). 17 files [git]. |
+| `#2079` | `ac8a70ea` | 12 Dec 10:43 | C12-TS-UI-1 (partial): Class 12 Test Series pages, paper view, C12 checkout and ownership (dark); includes the `#2077` papers (30 chapter tests + 50 full papers per paper, pinned manifests). 25 files [git]. |
+| `#2078` | `aa5dcb9a` | 12 Dec 11:11 | C12-TS-SERVER-1: Class 12 Test Series server (Standard / Applied SKUs, entitlement, manifests). 20 files [git]. |
+| `#2080` | `bfb601cc` | 12 Dec 11:11 | C12-AMATH-AUTHORED-3B: 457 authored Applied rows. 17 files [git]. |
+| `#2086` | `0d00aa8f` | 12 Dec 11:59 | C12-TS-MANIFEST-SPLIT-1: the Class 10 manifest stays at 210 papers. 3 files [git]. |
+| `#2087` | `e6da0f4d` | 12 Dec 12:08 | Merge trunk (through `#2076`) into dev/class12. 57 files [git]. |
+| `#2081` | `bcd6c185` | 12 Dec 13:26 | C12-AMATH-AUTHORED-3a: 368 authored Applied calculus rows. 11 files [git]. |
+| `#2082` | `17c3ba27` | 12 Dec 13:27 | C12-AMATH-AUTHORED-3 lane C: 304 authored Applied rows. 25 files [git]. |
+| `#2085` | `79d31a7d` | 12 Dec 13:27 | C12-AMATH-CBQ-TOPUP-1 D1: Unit I competency top-up (NP +167, MOD +174, NI +126). 31 files [git]. |
+| `#2084` | `87d85b99` | 12 Dec 13:39 | C12-AMATH-CBQ-TOPUP-1 D2: 295 CBQ rows. 39 files [git]. |
+| `#2090` | `4d43f3e9` | 12 Dec 14:03 | C12-TS-MANIFEST-REGEN-1: Class 12 Test Series manifests regenerated. 3 files [git]. |
+| `#2088` | `6f74d742` | 12 Dec 14:08 | C12-TS-RUNNER-1: Class 12 papers on the Class 10 runner, records apart (`sessionRecordsC12`, new `firestore.rules` block), C12 graded sheet + matrix PDF fix. 45 files [git]. |
+| `#2092` | `281a33bc` | 12 Dec 15:02 | Merge trunk (`#2091`) into dev/class12. 5 files [git]. |
+| `#2094` | `502c5f99` | 12 Dec 16:15 | C12-TS-UI-REVAMP-1 (owner 12 Dec 15:18): Class 12 Test Series page in the Class 10 `/test-series` grammar. 10 files [git]. |
+| `#2101` | `e164d9b7` | 12 Dec 22:12 | C12-GRADER-RULES-2: Class 12 conventions C1-C13 + owner rulings 12 Dec; MCQ / A-R always 1 or 0; named-value key comparison in `verify.cjs`; supersedes `#2083`. 24 files [git]. |
+| `#2102` | `1d772669` | 12 Dec 22:25 | C12-GRADER-CONSENSUS-2: Class 12 4- and 5-markers re-graded only when needed (page / key / legibility signal), median of 3; objective questions never. 9 files [git]. |
+| `#2105` | `24fa42ea` | 12 Dec 23:26 | C12-SYNC-TRUNK-1: trunk through `#2103` into dev/class12. 116 files [git]. |
+| `#2106` | `c71bc3b2` | 12 Dec 23:26 | C12-PRICE-1499: each Class 12 Test Series Rs 1,499 + GST (Rs 1,769). 124 files (stacked on `#2105`) [git]. |
+| `#2107` | `770e9ec0` | 12 Dec 23:27 | C12-FAIRUSE-1: tests pin that Class 12 grading meets the same fair-use caps. 117 files (stacked) [git]. |
+| `#2108` | `c0e015d9` | 12 Dec 23:27 | C12-Q34-FIGURE-1: FM-01 Q34 stem made self-contained; figure-stem guard for every C12 paper. 119 files (stacked) [git]. |
+| `#2096` | `00f54784` | 12 Dec 23:41 | PHOTO-QUALITY-1 (owner 12 Dec): ask for a retake when a page photo is too small or blurry; on for Class 12 Test Series, off for Class 10. Includes `#2098`. 18 files [git]. |
+| `#2110` | `e310f2ca` | 13 Dec 01:14 | SYNC-TRUNK-2: trunk `d1f6ae8d` into dev/class12. Grading parity: Class 10 = trunk, Class 12 = dev over 70,569 rows; prompts byte-identical (428 keys x 7 envs) [coordinator]. 76 files [git]. |
+| `#2111` | `565a9fc1` | 13 Dec 01:14 | C12-CHECKS-2: Class 12 on the checks policy for every buyer (1 per full paper, 2 per chapter test, Rs 29 + GST re-check); closes the `#2110` review blockers B1/B2. 87 files [git]. |
+| `#2113` | `ab544494` | 13 Dec 03:08 | C12-ENTRY-DIET-1: Class 12 code out of the entry chunk (PERF-3); Class 10 session-record reads byte-identical. 14 files [git]. |
+| `#2114` | `8ab4f06d` | 13 Dec 03:32 | C12-ANNOUNCE-1 (owner 13 Dec 02:07-02:15): landing strip and `/pricing` line to the new `/class-12/pricing` (both plan cards, working Buy). 27 files [git]. |
+| `#2115` | `8ea2ed19` | 13 Dec 04:16 | C12-SEO-1 (owner 13 Dec ~02:55, wording 03:52): 6 Class 12 pages indexable at launch (static heads, built sitemap, llms.txt Class 12 section). 6 files [git]. |
+| `#2116` | `db1e09e4` | 13 Dec 05:40 | C12-LAUNCH-FLAGS-1: capture / e2e mirror the production flags; strip behind its own flag `VITE_C12_LANDING_STRIP`; prerendered `/`, `/pricing`, `/board-pass`, `/packs`, `/test-series`, `/sample-paper` refreshed; ENV-OBJECT-1 `import.meta.env?.` fix. 29 files [git]. |
+
+**Live checks.** Done by Claude at launch: laptop and 390 px checks. Not possible: signed-in checks on staging (the preview domain is not in Firebase authorized domains). The owner skipped the phone check [owner]. Owed: the landing strip live (`[FU-C12-STRIP-LIVE-VERIFY]`); the owner's real purchase of a Class 12 pack (`[FU-C12-OWNER-PURCHASE-TEST]`); `#2103` on an Android phone in the Facebook app; `#2076` interrupted-job live verify; `#2109` live verify after the cutoff. No result for these three is recorded in this window.
+
+**Grading surface check (CLAUDE.md section 4a).** Moved: **`#2089`** (Class 10 and Class 12 mark rules, option B; kill switch `GRADER_SETUP_B_DISABLED`; B4 and the B5 key trigger off by default for Class 10); **`#2099`** (rescue call on the job path); **`#2104`** (context cache; marks unchanged, golden changed=0); **`#2101`/`#2102`** (Class 12 questions only: `examClass === 12` is stamped by the server from the manifest family, never from the request body; `#2110` parity confirmed Class 10 = trunk). `#2100` and `#2096` change display and intake only.
+
 ## [CURRENT - 2026-12-12 (daily; covers IST merges 10 Dec 17:27 to 12 Dec 01:40, i.e. 10 Dec 11:57 UTC to 11 Dec 20:10 UTC; written 12 Dec IST) - #2013 to #2066 - #2068 to #2071: Class 12 Maths banks (Standard 041 and Applied 241), Class 12 shell and Standard Exam Trends live, honest Not-attempted scorecards, Class 10 freeze] `#2013` to `#2066` `#2068` to `#2071`
 
 *(Daily docs PR for 10 Dec evening to 12 Dec early IST under CLAUDE.md section 10. It records every PR merged after the `#2012` docs PR (10 Dec 17:16 IST): `#2013` to `#2066` and `#2068` to `#2071`, 58 PRs. `#2067` is an issue, not a pull request (see `[FU-CLOCK-RUN-2067]`). The `#2013`-`#2027` merges of 10 Dec evening IST were in no earlier block, so they are recorded here. Trunk at writing: **`fb1ab40c`** (`#2071`) [git: `git ls-remote origin base/approved-thru-437`]. Merge SHAs, times and file counts [git: REST `pulls/<N>`]. Rulings: the owner's messages of 10-11 Dec, as quoted in PR bodies, in `outputs/c12-amath/OWNER_RULINGS_2026-12-11.md` and `outputs/c12-analysis/RULING_SIMILAR_PRACTICE_2026-12-11.md`, and by the coordinator [owner; coordinator]. Earlier `[CURRENT ...]` blocks are left as written.)*
