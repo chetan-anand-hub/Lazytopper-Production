@@ -134,3 +134,27 @@ describe("NAV-1 hidden on Home and on focused flows", () => {
     }
   });
 });
+
+describe("C12-TS-RUNNER-1 - a Class 12 Test Series paper goes back to its series page", () => {
+  it("…/test-series/fm/1 and …/ct/3 -> the series page, labelled Test series", () => {
+    expect(resolveBackTarget("/class-12/maths/standard/test-series/fm/1", null)).toMatchObject({ kind: "parent", to: "/class-12/maths/standard/test-series", label: "Test series" });
+    expect(resolveBackTarget("/class-12/maths/applied/test-series/ct/3", null)).toMatchObject({ to: "/class-12/maths/applied/test-series" });
+    expect(resolveBackTarget("/class-12/maths/standard/test-series", null)).toMatchObject({ to: "/class-12/maths/standard" });
+  });
+
+  it("C12-TS-UI-REVAMP-1: the series page itself shows Class 10's pill row - '← Class 12 Maths' + Home (the Class 12 home), with or without history", () => {
+    for (const idx of [null, 0, 4]) {
+      expect(resolveBackTarget("/class-12/maths/applied/test-series", idx)).toEqual({
+        kind: "parent",
+        to: "/class-12/maths/applied",
+        label: "Class 12 Maths",
+        showHome: true,
+        homeTo: "/class-12",
+      });
+    }
+    // its papers and every other Class 12 page are unchanged (no Home pill, Class 10's "/" never reached from Class 12)
+    expect(resolveBackTarget("/class-12/maths/applied/test-series/fm/2", null)).toMatchObject({ showHome: false });
+    expect(resolveBackTarget("/class-12/maths/standard/exam-trends", null)).toMatchObject({ label: "Standard", showHome: false });
+    expect(resolveBackTarget("/pricing/x", null)?.homeTo).toBeUndefined();
+  });
+});

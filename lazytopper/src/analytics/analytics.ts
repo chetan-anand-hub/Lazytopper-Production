@@ -1144,7 +1144,13 @@ export type NamedAnalyticsEvent =
   // CHECKOUT-SELF-2 - the signed-out Buy-for-yourself primary Pay tap (guest_pay_start fires too, with recipient self). Name only.
   | "guest_pay_self_start"
   | "guest_pay_paid"
-  | "guest_pay_claimed";
+  | "guest_pay_claimed"
+  // PHOTO-QUALITY-1 - a page photo flagged too blurry or small (Class 12 Test Series upload), the student's answer to it, and a
+  // grade sent with a flagged page. Bare names in the first-party log, to see later if flagged pages go with misreads.
+  | "photo_quality_warned"
+  | "photo_quality_retake"
+  | "photo_quality_used_anyway"
+  | "photo_quality_sent_flagged";
 
 /**
  * CHECKOUT-WHO-1 - an optional `recipient: "self" | "other"`, the ONLY param a named event may carry here (no data -> the call

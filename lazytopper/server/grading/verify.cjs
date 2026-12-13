@@ -453,7 +453,7 @@ function unitsIn(text) {
  * student's answer. Everything else is 'match' or 'skip' (a skip never costs a mark).
  * @returns {'match'|'mismatch'|'skip'}
  */
-function compareFinalAnswer(studentText, keyText) {
+function compareFinalAnswerBase(studentText, keyText) {
   const first = compareFinalAnswerRaw(studentText, keyText);
   if (first !== 'mismatch') return first;
   // GRADER-FIX (examiner gap): a "mismatch" read off the WRITTEN FORM is retried on the VALUE —
@@ -523,7 +523,7 @@ function valueForm(text, opts = {}) {
   });
   return t;
 }
-function compareFinalAnswerRaw(studentText, keyText) {
+function compareFinalAnswerRawBase(studentText, keyText) {
   const key = String(keyText == null ? '' : keyText);
   const stu = String(studentText == null ? '' : studentText);
   if (!key.trim() || !stu.trim()) return 'skip';
@@ -628,7 +628,7 @@ function workingGivesKey(studentText, k) {
  *   give the key's value too (workingGivesKey) — used for the step the guard gives back.
  * @returns {'equivalent'|'different'|'skip'}
  */
-function equivalentFinalValue(studentText, keyText, opts = {}) {
+function equivalentFinalValueBase(studentText, keyText, opts = {}) {
   // Review round 1 (item 4): a key of more than one line ("x = 4\nx = −4") is several values — never one.
   if (String(keyText == null ? '' : keyText).split(/\n/).filter((l) => l.trim()).length !== 1) return 'skip';
   const s = finalValueParsed(studentText);
@@ -653,4 +653,291 @@ function equivalentFinalValue(studentText, keyText, opts = {}) {
   return workingGivesKey(studentText, k);
 }
 
-module.exports = { normaliseExpr, evaluate, falseEqualities, compareFinalAnswer, numbersIn, fudgedFactorisation, parseQuadratic, parseFactorised, equivalentFinalValue };
+/* ── C12-TS-SERVER-1 · FU-C12-VERIFY-LATEX ─────────────────────────────────────────────────────────────
+   Class 12 keys are LaTeX (`\frac{1}{2}`, `x^{2}`, `\sqrt{3}`, `\begin{pmatrix}…`), which the Class 10 comparisons above cannot read (they
+   see "1", "2" inside braces, or skip a key with a backslash). `c12Plain` rewrites BOTH sides to one plain form, and ONLY a request graded as
+   Class 12 (`opts.examClass === 12`, set server-side from the manifest family - never from the client) goes through it. Every function
+   below is the old function untouched when `opts.examClass` is absent: Class 10 output is byte-identical. */
+const SIMPLE_TOKEN = /^[A-Za-z0-9.]+$/;
+const C12_SYMBOLS = Object.freeze({ times: '×', cdot: '·', div: '÷', pi: 'π', pm: '±', mp: '∓', infty: '∞', leq: '≤', le: '≤', geq: '≥', ge: '≥', neq: '≠', ne: '≠', circ: '°', theta: 'θ', rightarrow: '→', Rightarrow: '⇒', therefore: '∴' });
+function c12SuperscriptOf(run) {
+  const body = run.split('').map((c) => SUPERSCRIPT[c]).join('');
+  return /^-?\d$/.test(body) ? '^' + body : '^(' + body + ')';
+}
+/** PURE. LaTeX / unicode-math -> one plain form (see above). Idempotent. */
+function c12Plain(text) {
+  let t = String(text == null ? '' : text);
+  if (!t) return t;
+  t = t.replace(/\$+/g, '').replace(/\\[()[\]]/g, '').replace(/[−–]/g, '-');
+  // matrices / vectors: \begin{pmatrix} a & b \\ c & d \end{pmatrix} -> [a,b;c,d]; [[a,b],[c,d]] -> [a,b;c,d]
+  t = t.replace(/\\begin\{[pbvBV]?matrix\}([\s\S]*?)\\end\{[pbvBV]?matrix\}/g, (m, body) => '[' + body.trim().split(/\\\\/).map((r) => r.split('&').map((c) => c.trim()).join(',')).join(';') + ']');
+  t = t.replace(/\\left|\\right/g, '').replace(/\\(?:quad|qquad)/g, ' ').replace(/\\[,;:! ]/g, ' ');
+  t = t.replace(/\\(?:text|mathrm|mathbf|textbf|operatorname|mathit)\{([^{}]*)\}/g, '$1');
+  t = t.replace(/\\(?:vec|overrightarrow|hat|bar|overline)\{([^{}]*)\}/g, '$1');
+  t = t.replace(/\[\s*\[([^[\]]*(?:\]\s*,\s*\[[^[\]]*)*)\]\s*\]/g, (m, inner) => '[' + inner.replace(/\]\s*,\s*\[/g, ';') + ']');
+  // fractions (innermost first) and roots
+  for (let i = 0; i < 6; i += 1) {
+    const before = t;
+    t = t.replace(/\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, (m, a, b, off, whole) => {
+      const f = `${SIMPLE_TOKEN.test(a.trim()) ? a.trim() : '(' + a.trim() + ')'}/${SIMPLE_TOKEN.test(b.trim()) ? b.trim() : '(' + b.trim() + ')'}`;
+      // a coefficient fraction (`\\frac{1}{2}\\log|x|`, `\\frac{1}{2}x^{2}`) must stay ONE factor: "1/2log|x|" would read as 1/(2log|x|)
+      return /^\s*(?:[A-Za-z(|\\[]|\d)/.test(whole.slice(off + m.length)) ? '(' + f + ')' : f;
+    });
+    t = t.replace(/\\sqrt\s*\[([^\]]*)\]\s*\{([^{}]*)\}/g, (m, n, x) => `(${x.trim()})^(1/${n.trim()})`);
+    t = t.replace(/\\sqrt\s*\{([^{}]*)\}/g, (m, x) => (SIMPLE_TOKEN.test(x.trim()) ? '√' + x.trim() : '√(' + x.trim() + ')'));
+    t = t.replace(/\^\s*\{([^{}]*)\}/g, (m, e) => (SIMPLE_TOKEN.test(e.trim()) ? '^' + e.trim() : '^(' + e.trim() + ')'));
+    t = t.replace(/_\s*\{([^{}]*)\}/g, (m, e) => '_' + e.trim());
+    if (t === before) break;
+  }
+  t = t.replace(/\\%/g, '%').replace(/\\([A-Za-z]+)/g, (m, w) => (Object.prototype.hasOwnProperty.call(C12_SYMBOLS, w) ? C12_SYMBOLS[w] : w));
+  t = t.replace(/[{}]/g, '');
+  t = t.replace(SUPERSCRIPT_RUN, (run) => c12SuperscriptOf(run));
+  t = t.replace(/√\(\s*([A-Za-z0-9.]+)\s*\)/g, '√$1'); // √(3) = √3
+  t = t.replace(/\bRs\.?\s*/g, '₹').replace(/₹\s+/g, '₹').replace(/\s+%/g, '%');
+  return t.replace(/\s+/g, ' ').trim();
+}
+/* "When unsure, SKIP" - but keep the safety net. A Class 12 MISMATCH is reported when
+   (1) both plain forms are purely numeric and the base comparison says they differ; or
+   (2) the two forms have the SAME SKELETON (every number token replaced by #, simple numeric fractions folded to one value: `(1/2)log|x| + C` and
+       `(2/4)log|x|+C` are one number) and DIFFERENT numbers: `(1/2)log|x| + C` vs `(1/3)log|x| + C`, `x = 5` vs `x = 4`, `(2, -3)` vs `(2, 3)`.
+   Different skeletons are different-but-possibly-equal forms (`log|x|/2 + C`, `x²/2` vs `\frac{1}{2}x^{2}`): SKIP, never a mismatch. */
+const C12_LHS = /^\s*[A-Za-z][A-Za-z0-9_']*(?:\([^)]*\))?\s*=\s*/;
+const C12_NUMERIC = /^[\d\s.,+\-*×÷·/^()%₹√π±°=<>≤≥≠∞]*$/;
+const c12IsNumeric = (plain) => C12_NUMERIC.test(String(plain).replace(C12_LHS, ''));
+const C12_NUM = '(?:\\d{1,3}(?:,\\d{2,3})+(?:\\.\\d+)?|\\d+(?:\\.\\d+)?)';
+const c12Num = (x) => Number(String(x).replace(/,/g, ''));
+const c12Canon = (n) => String(Number(n.toPrecision(10)));
+/** { skeleton, nums } of a plain form; numbers are folded to values and a sign is part of the number only where it can not be an operator. */
+function c12Skeleton(plain) {
+  let t = String(plain).replace(/\s+/g, '').replace(/[−–]/g, '-');
+  t = t.replace(new RegExp(`\\((-?${C12_NUM})/(${C12_NUM})\\)`, 'g'), (m, a, b) => (c12Num(b) ? c12Canon(c12Num(a) / c12Num(b)) : m));
+  t = t.replace(new RegExp(`(^|[=(,;\\[])(-?${C12_NUM})/(${C12_NUM})(?![\\w.^/(√π])`, 'g'), (m, pre, a, b) => (c12Num(b) ? pre + c12Canon(c12Num(a) / c12Num(b)) : m));
+  // unreduced fractions and ratios compare in lowest terms: 4x/6 = 2x/3, 6:4 = 3:2
+  const gcd = (m, n) => (n ? gcd(n, m % n) : m);
+  t = t.replace(/(?<![\d.])(\d+)([A-Za-z√π]*)\/(\d+)(?![\d.^(])/g, (m, a, v, b) => { const g = gcd(Number(a), Number(b)); return g > 1 ? `${Number(a) / g}${v}/${Number(b) / g}` : m; });
+  t = t.replace(/(?<![\d.])(\d+):(\d+)(?![\d.])/g, (m, a, b) => { const g = gcd(Number(a), Number(b)); return g > 1 ? `${Number(a) / g}:${Number(b) / g}` : m; });
+  const nums = [];
+  const decs = [];
+  const skeleton = t.replace(new RegExp(`(^|[=(,;\\[<>^])(-?)(${C12_NUM})|(${C12_NUM})`, 'g'), (m, pre, neg, n1, n2) => {
+    const tok = n1 !== undefined && n1 !== '' ? n1 : n2;
+    nums.push((neg ? -1 : 1) * c12Num(tok));
+    decs.push((String(tok).split('.')[1] || '').length);
+    return (pre || '') + '#';
+  });
+  return { skeleton, nums, decs };
+}
+// the SAME numbers in any order (`x = 4, x = -2` vs `x = -2, x = 4`) are not a different answer. So are numbers that differ only by rounding: within 1% (relative)
+// or 1 unit in the last printed decimal place of a KEY that has decimals - applied finance / statistics keys accept rounded routes (₹2,82,800 vs ₹2,82,885; 0.2873 vs 0.2874).
+const c12Tol = (x, y, dec) => Math.max(0.01 * Math.max(Math.abs(x), Math.abs(y)), dec > 0 ? Math.pow(10, -dec) : 0, 0.5 * Math.pow(10, -dec)) + 1e-9; // also: 2 vs 1.97, 26 vs 25.7, 8% vs 7.9% (within half a unit of the key's last printed digit)
+const c12SameNums = (x, y, keyDecs) => {
+  if (x.length !== y.length) return false;
+  const idx = (arr) => arr.map((v, i) => i).sort((p, q) => arr[p] - arr[q]);
+  const xi = idx(x);
+  const yi = idx(y);
+  return xi.every((i, n) => {
+    const j = yi[n];
+    return Math.abs(x[i] - y[j]) <= c12Tol(x[i], y[j], keyDecs && keyDecs[j] !== undefined ? keyDecs[j] : 0);
+  });
+};
+/** Same shape, and the numbers that DIFFER are all in one ratio other than 1 (2,4,6 vs 1,2,3; `/4 /6 /8` vs `/2 /3 /4`; `6i + 8j` vs `3i + 4j`; `2x + 3y = 6` vs
+    `4x + 6y = 12`; a reversed direction is ratio -1). Two or more differing numbers are needed (or one plus two shared zeros): one number alone is just a different number. */
+const c12Proportional = (x, y, keyDecs) => {
+  if (x.length !== y.length) return false;
+  const diff = [];
+  for (let i = 0; i < x.length; i += 1) if (Math.abs(x[i] - y[i]) > c12Tol(x[i], y[i], keyDecs && keyDecs[i] !== undefined ? keyDecs[i] : 0)) diff.push(i);
+  // one differing number is proportional only inside a list that also holds zeros (direction ratios 0, 0, 1 vs 0, 0, 2); one number alone is just a different number
+  const zeros = x.filter((v, i) => v === 0 && y[i] === 0).length;
+  if (diff.length < 1 || (diff.length === 1 && zeros < 2) || diff.some((i) => !x[i] || !y[i])) return false;
+  const r0 = x[diff[0]] / y[diff[0]];
+  return diff.every((i) => Math.abs(x[i] / y[i] - r0) <= 0.01 * Math.abs(r0));
+};
+const c12Related = (a, b) => c12SameNums(a.nums, b.nums, b.decs) || c12Proportional(a.nums, b.nums, b.decs);
+const C12_NUM_PRODUCT = /(?:^|[=(,;])#(?:[×·*]#)+(?:$|[),;])/; // a pure product of numbers (`2 × 6`): other numbers can be the same value
+const C12_LISTLIKE = /^[#,()[\];=%₹°<>]*$/; // a point / tuple / list of numbers: no arithmetic between them
+function c12SkipIfSymbolic(verdict, s, k) {
+  if (verdict !== 'mismatch' && verdict !== 'skip') return verdict;
+  const numeric = c12IsNumeric(s) && c12IsNumeric(k);
+  const a = c12Skeleton(s);
+  const b = c12Skeleton(k);
+  if (verdict === 'mismatch' && numeric) return a.skeleton === b.skeleton && c12Related(a, b) ? 'skip' : verdict; // a rounding route or a scaled form is never capped
+  const sameShape = a.skeleton === b.skeleton && a.skeleton.includes('#') && !c12Related(a, b);
+  if (verdict === 'mismatch') return sameShape ? 'mismatch' : 'skip';
+  if (!sameShape) return 'skip';
+  // the base check could not read it (a tuple, a matrix, `2x + 3`): the same shape with other numbers is a different answer - except where different
+  // numbers can be equal values (`sin 30°` = `sin 150°`, `2 × 6` = `3 × 4`), which stay SKIP
+  const valueRisk = /(?:sin|cos|tan|cot|sec|csc)/i.test(a.skeleton) || C12_NUM_PRODUCT.test(a.skeleton) || C12_NUM_PRODUCT.test(b.skeleton);
+  return numeric ? (C12_LISTLIKE.test(a.skeleton) ? 'mismatch' : 'skip') : (valueRisk ? 'skip' : 'mismatch');
+}
+/** A bare quantity with a unit: `26%`, `45°`, `π/4`, `3π/4`, `(1/2)`, `0.5`. -> { v (in the unit's own scale), unit } or null. */
+function c12Quantity(plain) {
+  const t = String(plain).replace(/\s+/g, '').replace(/[−–]/g, '-').replace(/^[A-Za-z]\w*=/, '');
+  let m;
+  if ((m = new RegExp(`^(-?${C12_NUM})%$`).exec(t))) return { v: c12Num(m[1]), unit: '%' };
+  if ((m = new RegExp(`^(-?${C12_NUM})°$`).exec(t))) return { v: c12Num(m[1]), unit: 'deg' };
+  if ((m = new RegExp(`^\\(?(-?(?:${C12_NUM})?)π\\)?(?:/(${C12_NUM}))?$`).exec(t))) {
+    const k = m[1] === '' ? 1 : m[1] === '-' ? -1 : c12Num(m[1]);
+    const d = m[2] ? c12Num(m[2]) : 1;
+    return d ? { v: (k * Math.PI) / d, unit: 'rad' } : null;
+  }
+  if ((m = new RegExp(`^\\(?(-?${C12_NUM})(?:/(${C12_NUM}))?\\)?$`).exec(t))) {
+    const d = m[2] ? c12Num(m[2]) : 1;
+    return d ? { v: c12Num(m[1]) / d, unit: null } : null;
+  }
+  return null;
+}
+const c12Near = (x, y) => Math.abs(x - y) <= 1e-9 * Math.max(1, Math.abs(x), Math.abs(y)); // equal within float noise
+/** Percent <-> decimal and degrees <-> radians: equal when they convert equal; any other unit difference is SKIP. null = same unit / not a bare quantity. */
+function c12UnitVerdict(s, k) {
+  const a = c12Quantity(s);
+  const b = c12Quantity(k);
+  if (!a || !b || a.unit === b.unit) return null;
+  const rad = (q) => (q.unit === 'deg' ? (q.v * Math.PI) / 180 : q.unit === 'rad' ? q.v : null);
+  const frac = (q) => (q.unit === '%' ? q.v / 100 : q.unit === null ? q.v : null);
+  if (rad(a) !== null && rad(b) !== null) return c12Near(rad(a), rad(b)) ? 'match' : 'skip';
+  if (frac(a) !== null && frac(b) !== null) return c12Near(frac(a), frac(b)) ? 'match' : 'skip';
+  return 'skip';
+}
+const c12Squash = (t) => String(t).replace(/\s+/g, '').toLowerCase();
+const isC12 = (opts) => !!opts && opts.examClass === 12;
+
+function compareFinalAnswerRaw(studentText, keyText, opts) {
+  if (!isC12(opts)) return compareFinalAnswerRawBase(studentText, keyText);
+  const s = c12Plain(studentText);
+  const k = c12Plain(keyText);
+  if (s && k && c12Squash(s) === c12Squash(k)) return 'match'; // the same plain form on both sides (covers √, π, ±, matrices the numeric read skips)
+  const unit = c12UnitVerdict(s, k);
+  if (unit) return unit;
+  return c12SkipIfSymbolic(compareFinalAnswerRawBase(s, k), s, k);
+}
+/* C12-GRADER-RULES-1 (live r9 Q4, 12 Dec 2026): a key that NAMES its values ("A⁻¹ = [...]; x = 0, y = −5, z = −3") has more numbers
+   than the numeric read takes (≤ 3), so a wrong solution "x = 24, y = 44, z = −77" was 'skip'. Read the single-letter assignments
+   with a plain number (integer, decimal or a/b) on both sides: when the student assigns EVERY variable the key assigns, all equal ->
+   'match', any different -> 'mismatch'; anything else (a variable missing, an expression, a matrix) stays 'skip'. The student's LAST
+   assignment of a letter is the one read. Class 12 only, and only where the older comparison gave no verdict. */
+// (c12TestSeries regressions 27/28/31/32 fixed): a ratio side ("x : y = 6 : 4") is not an assignment — no ':' before the letter or after the number.
+// Review of #2083: a percent or a unit after the value is read with it ("i = 1%" = 0.01; "x = 2.5 km" = 2500 m) — never compared bare.
+const C12_ASSIGN = /(?<![A-Za-z0-9_^'′.]|:\s*)(d[a-z]\/d[a-z]|[a-zA-Z])\s*=\s*(-?\s*(?:\d{1,3}(?:,\d{2,3})+(?![\d,])|\d+)(?:\.\d+)?(?:\s*\/\s*\d+(?:\.\d+)?)?)(?:\s*(%)|\s*(lakhs?|crores?|years?|yrs?|months?|km|cm|mm|m|kg|mg|g|ml|mL|l|L|sec|s|min|hrs?|h)(?![A-Za-z0-9])|(?!\d|\.\d|[\/A-Za-z^(√]|\s*:))/g;
+const C12_UNITS = { '%': ['pct', 0.01], km: ['len', 1000], m: ['len', 1], cm: ['len', 0.01], mm: ['len', 0.001], kg: ['mass', 1000], g: ['mass', 1], mg: ['mass', 0.001],
+lakh: [null, 1e5], lakhs: [null, 1e5], crore: [null, 1e7], crores: [null, 1e7], year: ['period', 12], years: ['period', 12], yr: ['period', 12], yrs: ['period', 12], month: ['period', 1], months: ['period', 1],
+  l: ['vol', 1], L: ['vol', 1], ml: ['vol', 0.001], mL: ['vol', 0.001], s: ['time', 1], sec: ['time', 1], min: ['time', 60], h: ['time', 3600], hr: ['time', 3600], hrs: ['time', 3600] };
+function c12Assignments(text) {
+  const out = new Map();
+  const t = String(text == null ? '' : text);
+  for (const m of t.matchAll(C12_ASSIGN)) {
+    const raw = m[2].replace(/[\s,]+/g, '');
+    const parts = raw.split('/');
+    const v = parts.length === 2 ? Number(parts[0]) / Number(parts[1]) : Number(parts[0]);
+    const dec = parts.length === 2 ? 0 : (raw.split('.')[1] || '').length;
+    const u = C12_UNITS[m[3] || m[4]] || null;
+    if (Number.isFinite(v)) out.set(m[1], u && u[0] === null ? { v: v * u[1], dec: 0, dim: null, f: 1 } : { v, dec, dim: u ? u[0] : null, f: u ? u[1] : 1 }); // 1.5 lakh = 150000
+  }
+  return out;
+}
+/* The named values respect the older comparison's invariants (c12TestSeries tests 27, 28, 31, 32):
+   - a ROUNDED route is never a mismatch: values within c12Tol of the key (1%, or a unit / half a unit in the key's last printed place) are
+     not a different answer ("x = 100.5" vs "x = 100", "x = 11.01" vs "x = 11") — exact everywhere = 'match', else 'skip';
+   - a whole answer that is a PROPORTIONAL / same-number form of the key (same skeleton, c12Related) stays 'skip', as c12SkipIfSymbolic decided. */
+/** Every number of the answer is the key's times ONE factor other than 1 (all equations and values scaled together) — read digit runs plainly,
+ *  so a list separator is never taken for a thousands comma ("80, 10x"). Such a form stays 'skip' (the scaling invariant). */
+function c12WholeScaled(s, k) {
+  const nums = (t) => (String(t).replace(/[−–]/g, '-').match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+  const x = nums(s);
+  const y = nums(k);
+  if (x.length !== y.length || x.length < 2) return false;
+  let r = null;
+  for (let i = 0; i < x.length; i += 1) {
+    if (x[i] === 0 && y[i] === 0) continue;
+    if (!x[i] || !y[i]) return false;
+    const q = x[i] / y[i];
+    if (r === null) r = q;
+    else if (Math.abs(q - r) > 0.01 * Math.abs(r)) return false;
+  }
+  return r !== null && Math.abs(r - 1) > 0.01;
+}
+function c12NamedOnce(s, k) {
+  const count = (t) => { const c = new Map(); for (const m of String(t).matchAll(C12_ASSIGN)) c.set(m[1], (c.get(m[1]) || 0) + 1); return c; };
+  const kc = count(k);
+  const sc = count(s);
+  if (kc.size < 1) return false;
+  for (const [, n] of sc) if (n > 1) return false;
+  for (const [name, n] of kc) if (n !== 1 || sc.get(name) !== 1) return false;
+  return true;
+}
+function c12NamedValues(s, k) {
+  const kv = c12Assignments(k);
+  if (kv.size < 1) return 'skip';
+  const sv = c12Assignments(s);
+  for (const name of kv.keys()) if (!sv.has(name)) return 'skip';
+  const equationForm = kv.size < (String(k).match(/\d+(?:\.\d+)?/g) || []).length; // the key has numbers beside its named values
+  if (equationForm) {
+    const a = c12Skeleton(s);
+    const b = c12Skeleton(k);
+    if (a.skeleton === b.skeleton && c12Related(a, b)) return 'skip';
+    if (c12WholeScaled(s, k)) return 'skip'; // a scaled equation form, not bare values
+  }
+  // Re-review of #2101: three or more values all scaled by ONE common factor (−1 included) are a proportional form — direction ratios
+  // (a, b, c / l, m, n), plane coefficients (a, b, c, d) — never a mismatch; so is any common scaling of those names. Only a 2-value
+  // solution set under other names (x = 4, y = 6 for x = 2, y = 3) stays a mismatch.
+  {
+    const names = [...kv.keys()];
+    let r = null;
+    let scaled = names.length >= 2;
+    for (const n of names) {
+      const a = sv.get(n);
+      const b = kv.get(n);
+      if (a.dim !== b.dim) { scaled = false; break; }
+      if (a.v === 0 && b.v === 0) continue;
+      if (!a.v || !b.v) { scaled = false; break; }
+      const q = a.v / b.v;
+      if (r === null) r = q;
+      else if (Math.abs(q - r) > 0.01 * Math.abs(r)) { scaled = false; break; }
+    }
+    if (scaled && r !== null && Math.abs(r - 1) > 0.01 && (names.length >= 3 || names.some((n) => /^[abcdlmn]$/.test(n)))) return 'skip';
+  }
+  let exact = true;
+  let unsure = false;
+  for (const [name, key] of kv) {
+    const got = sv.get(name);
+    if (got.dim !== key.dim && (got.dim === 'pct' || key.dim === 'pct') && !(got.dim && key.dim)) {
+      const pv = got.dim === 'pct' ? got.v : key.v;
+      const bare = got.dim === 'pct' ? key.v : got.v;
+      if (c12Near(pv / 100, bare) || c12Near(pv, bare)) continue; // 1% = 0.01 (and "8%" for a key "8" in a percent context)
+    }
+    if (got.dim !== key.dim) {
+      // a unit on one side only, or two different units: equal after converting (1% = 0.01; 2.5 km = 2500 m) is not a different answer;
+      // anything else is not judged here (skip) — "r = 8%" against a key "r = 8" may be the same rate written two ways
+      exact = false;
+      unsure = true;
+      continue;
+    }
+    const gv = got.v * got.f;
+    const kvv = key.v * key.f;
+    if (c12Near(kvv, gv)) continue;
+    exact = false;
+    if (Math.abs(kvv - gv) > c12Tol(kvv, gv, key.dec)) return 'mismatch';
+  }
+  if (unsure) return 'skip';
+  return exact ? 'match' : 'skip';
+}
+function compareFinalAnswer(studentText, keyText, opts) {
+  if (!isC12(opts)) return compareFinalAnswerBase(studentText, keyText);
+  const s = c12Plain(studentText);
+  const k = c12Plain(keyText);
+  if (s && k && c12Squash(s) === c12Squash(k)) return 'match';
+  const unit = c12UnitVerdict(s, k);
+  if (unit) return unit;
+  const v = c12SkipIfSymbolic(compareFinalAnswerBase(s, k), s, k);
+  if (v === 'skip' && s && k) return c12NamedValues(s, k);
+  // Review of #2083: the older comparison matches the SAME numbers in any order, so swapped coordinates ("Z = 2300 at x = 40, y = 50"
+  // for "x = 50, y = 40") matched. When the key names its values and the student assigns every one of those names EXACTLY ONCE (and no
+  // name twice), a named value that differs is a mismatch. A name assigned more than once ("minimum at x = 1 …; maximum at x = −1") is
+  // never read here.
+  if (v === 'match' && s && k && c12NamedOnce(s, k) && c12NamedValues(s, k) === 'mismatch') return 'mismatch';
+  return v;
+}
+function equivalentFinalValue(studentText, keyText, opts = {}) {
+  if (!isC12(opts)) return equivalentFinalValueBase(studentText, keyText, opts);
+  return equivalentFinalValueBase(c12Plain(studentText), c12Plain(keyText), opts);
+}
+
+module.exports = { c12Plain, compareFinalAnswerRaw, normaliseExpr, evaluate, falseEqualities, compareFinalAnswer, numbersIn, fudgedFactorisation, parseQuadratic, parseFactorised, equivalentFinalValue };

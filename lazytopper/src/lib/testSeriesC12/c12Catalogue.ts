@@ -1,0 +1,221 @@
+/**
+ * C12-TS-PAPERS-1 - the Class 12 Maths Test Series CATALOGUE (owner rulings 12 Dec 2026): two SEPARATE products, Standard (041) and
+ * Applied (241), each 30 chapter tests + 50 full-length papers. Ids never collide with the Class 10 series (`ct-ts1-` / `fm-ts1-` /
+ * `fm-tsfs-`): keys `TS12S-CT-01` / `TS12A-FM-50`, worksheet-id prefixes `ct-c12s-01--` / `fm-c12a-50--`.
+ *
+ * Blueprints:
+ *   Chapter test - the Class 10 CT shape (chapterTestBlueprint.ts:63-68): A 6 x 1 (MCQ / A-R), B 4 x 2, C 3 x 3, D 2 x (5-mark long
+ *                  answer or 4-mark case study; Class 10's D admits 4..99, chapterTestBlueprint.ts:94).
+ *   Full length  - the 2026-27 board pattern: A 18 MCQ + 2 A-R (1 each), B 5 x 2, C 6 x 3, D 4 x 5, E 3 case studies x 4 = 80, 3 h,
+ *                  with marks per UNIT from the 2026-27 syllabus (Standard: src/curriculum/class12Maths.ts:21-52; Applied: the CBSE
+ *                  2026-27 241 curriculum, Applied_Mathematics_SecP2_2026-27.pdf: I 11, II 10, III 15, IV 10, V 5, VI 6, VII 15,
+ *                  VIII 8).
+ */
+import { CLASS12_MATHS } from "../../curriculum/class12Maths";
+import { C12_AMATH_CHAPTERS } from "../../data/questionBanks/class12/applied-maths/chapters";
+import type { C12Section } from "./c12Eligibility";
+
+export type C12Product = "standard" | "applied";
+export type C12Family = "c12-std" | "c12-app";
+
+export const C12_PRODUCTS: readonly C12Product[] = ["standard", "applied"];
+export const FAMILY_OF: Readonly<Record<C12Product, C12Family>> = { standard: "c12-std", applied: "c12-app" };
+/** Short tag inside keys / prefixes: S (041) / A (241). */
+const TAG: Readonly<Record<C12Product, "s" | "a">> = { standard: "s", applied: "a" };
+
+export const C12_CHAPTER_TESTS_PER_PRODUCT = 30;
+export const C12_FULL_PAPERS_PER_PRODUCT = 50;
+export const C12_FM_DURATION_MIN = 180;
+export const C12_FM_TOTAL_MARKS = 80;
+/** Owner ruling 12 Dec: at least 40 of 80 marks from `isCompetencyBased` rows. */
+export const C12_FM_MIN_CBQ_MARKS = 40;
+/** Spread rule: no row in more than ~25% of a product's full papers (when the pool allows). */
+export const C12_FM_MAX_PAPERS_PER_ROW = Math.floor(C12_FULL_PAPERS_PER_PRODUCT / 4); // 12 of 50
+
+/** One full-length slot kind: Section A splits into MCQ and A-R. */
+export type FmSlotKind = "MCQ" | "AR" | "B" | "C" | "D" | "E";
+export interface FmSectionSpec {
+  section: C12Section;
+  kind: FmSlotKind;
+  count: number;
+  marksEach: number;
+}
+/** Paper order: Q1-18 MCQ, Q19-20 A-R, then B, C, D, E (the 2026-27 SQP order). */
+export const C12_FM_BLUEPRINT: readonly FmSectionSpec[] = [
+  { section: "A", kind: "MCQ", count: 18, marksEach: 1 },
+  { section: "A", kind: "AR", count: 2, marksEach: 1 },
+  { section: "B", kind: "B", count: 5, marksEach: 2 },
+  { section: "C", kind: "C", count: 6, marksEach: 3 },
+  { section: "D", kind: "D", count: 4, marksEach: 5 },
+  { section: "E", kind: "E", count: 3, marksEach: 4 },
+];
+
+export interface CtSectionSpec {
+  section: "A" | "B" | "C" | "D";
+  count: number;
+  /** The bank sections a row may come from (D takes a 5-mark long answer or a 4-mark case study). */
+  from: readonly C12Section[];
+}
+export const C12_CT_BLUEPRINT: readonly CtSectionSpec[] = [
+  { section: "A", count: 6, from: ["A"] },
+  { section: "B", count: 4, from: ["B"] },
+  { section: "C", count: 3, from: ["C"] },
+  { section: "D", count: 2, from: ["D", "E"] },
+];
+
+export interface C12Unit {
+  unit: string;
+  name: string;
+  marks: number;
+}
+/** Standard (041) unit marks, read from the curriculum registry (not restated). */
+const STANDARD_UNITS: readonly C12Unit[] = CLASS12_MATHS.units.map((u) => ({ unit: u.unit, name: u.name, marks: u.marks }));
+/** Applied (241) 2026-27 unit marks (CBSE curriculum 2026-27, Applied_Mathematics_SecP2_2026-27.pdf, course structure, Class XII). */
+const APPLIED_UNITS: readonly C12Unit[] = [
+  { unit: "I", name: "Numbers, Quantification and Numerical Applications", marks: 11 },
+  { unit: "II", name: "Algebra", marks: 10 },
+  { unit: "III", name: "Calculus", marks: 15 },
+  { unit: "IV", name: "Probability Distributions", marks: 10 },
+  { unit: "V", name: "Inferential Statistics", marks: 5 },
+  { unit: "VI", name: "Time-based Data", marks: 6 },
+  { unit: "VII", name: "Financial Mathematics", marks: 15 },
+  { unit: "VIII", name: "Linear Programming", marks: 8 },
+];
+export const C12_UNITS: Readonly<Record<C12Product, readonly C12Unit[]>> = { standard: STANDARD_UNITS, applied: APPLIED_UNITS };
+
+export interface C12ChapterInfo {
+  key: string;
+  title: string;
+  unit: string;
+}
+/** Chapters in syllabus order. */
+export const C12_CHAPTERS: Readonly<Record<C12Product, readonly C12ChapterInfo[]>> = {
+  standard: CLASS12_MATHS.chapters.map((c) => ({ key: c.key, title: c.title, unit: c.unit })),
+  applied: Object.values(C12_AMATH_CHAPTERS).map((c) => ({ key: c.key, title: c.title, unit: c.unit })),
+};
+
+/** chapter key -> unit, for a product. */
+export function unitOfChapter(product: C12Product): Map<string, string> {
+  return new Map(C12_CHAPTERS[product].map((c) => [c.key, c.unit]));
+}
+
+const two = (n: number) => String(n).padStart(2, "0");
+
+export interface C12ChapterTestDef {
+  product: C12Product;
+  family: C12Family;
+  /** 1..30 in catalogue order. */
+  number: number;
+  key: string;
+  paperCode: string;
+  title: string;
+  /** The chapters whose rows the test draws (one, or unit siblings). */
+  topicKeys: readonly string[];
+  unit: string;
+  worksheetIdPrefix: string;
+}
+export interface C12FullPaperDef {
+  product: C12Product;
+  family: C12Family;
+  number: number;
+  key: string;
+  paperCode: string;
+  title: string;
+  worksheetIdPrefix: string;
+}
+
+/** Standard: every chapter twice, plus a third paper for the four heaviest chapters by board marks. */
+const STANDARD_THIRD_PAPER = new Set([
+  "c12-math-integrals",
+  "c12-math-continuity-and-differentiability",
+  "c12-math-applications-of-derivatives",
+  "c12-math-three-dimensional-geometry",
+]);
+
+/**
+ * Applied: 23 chapters into exactly 30 tests. A chapter (or chapter group) is used only where its own rows fill A 6 / B 4 / C 3 /
+ * D 2 with distinct families; thin chapters are grouped with unit siblings (bond valuation has only 3-mark rows; inferential
+ * statistics has no 4/5-mark rows; modulo arithmetic and matrices have no 5-mark rows). Count per unit follows the unit's marks.
+ */
+const A = (s: string) => `c12-amath-${s}`;
+const APPLIED_TESTS: ReadonlyArray<{ title: string; topics: string[] }> = [
+  { title: "Modulo Arithmetic and Numerical Inequalities", topics: [A("modulo-arithmetic"), A("numerical-inequalities")] },
+  { title: "Numerical Problems", topics: [A("numerical-problems")] },
+  { title: "Alligation and Mixture with Numerical Problems", topics: [A("alligation-and-mixture"), A("numerical-problems")] },
+  { title: "Unit I: Numbers, Quantification and Numerical Applications", topics: [A("modulo-arithmetic"), A("alligation-and-mixture"), A("numerical-problems"), A("numerical-inequalities")] },
+  { title: "Determinants", topics: [A("determinants")] },
+  { title: "Matrices and Determinants", topics: [A("matrices"), A("determinants")] },
+  { title: "Unit II: Algebra (Matrices and Determinants), Paper 2", topics: [A("matrices"), A("determinants")] },
+  { title: "Higher Order Derivatives, Applications of Derivatives and Integration", topics: [A("differentiation"), A("applications-of-derivatives"), A("integration")] },
+  { title: "Integration and Applications of Integration", topics: [A("integration"), A("applications-of-integration")] },
+  { title: "Applications of Integration and Differential Equations", topics: [A("applications-of-integration"), A("differential-equations")] },
+  { title: "Applications of Derivatives and Differential Equations", topics: [A("differentiation"), A("applications-of-derivatives"), A("differential-equations")] },
+  { title: "Unit III: Calculus", topics: [A("differentiation"), A("applications-of-derivatives"), A("integration"), A("applications-of-integration"), A("differential-equations")] },
+  { title: "Probability Distributions and Binomial Distribution", topics: [A("probability-distributions"), A("binomial-distribution")] },
+  { title: "Poisson and Normal Distributions", topics: [A("poisson-distribution"), A("normal-distribution")] },
+  { title: "Unit IV: Probability Distributions", topics: [A("probability-distributions"), A("binomial-distribution"), A("poisson-distribution"), A("normal-distribution")] },
+  { title: "Unit IV: Probability Distributions, Paper 2", topics: [A("probability-distributions"), A("binomial-distribution"), A("poisson-distribution"), A("normal-distribution")] },
+  { title: "Inferential Statistics and Time-Based Data", topics: [A("inferential-statistics"), A("time-series")] },
+  { title: "Inferential Statistics and Time-Based Data, Paper 2", topics: [A("inferential-statistics"), A("time-series")] },
+  { title: "Time-Based Data", topics: [A("time-series")] },
+  { title: "Time-Based Data, Paper 2", topics: [A("time-series")] },
+  { title: "Perpetuity and Sinking Fund", topics: [A("perpetuity-and-sinking-fund")] },
+  { title: "Perpetuity and Sinking Fund, Paper 2", topics: [A("perpetuity-and-sinking-fund")] },
+  { title: "Calculation of EMI", topics: [A("emi")] },
+  { title: "Calculation of EMI, Paper 2", topics: [A("emi")] },
+  { title: "Unit VII: CAGR, Depreciation and Bonds", topics: [A("cagr"), A("linear-depreciation"), A("bond-valuation")] },
+  { title: "Unit VII: Financial Mathematics", topics: [A("perpetuity-and-sinking-fund"), A("bond-valuation"), A("emi"), A("cagr"), A("linear-depreciation")] },
+  { title: "Unit VII: Financial Mathematics, Paper 2", topics: [A("perpetuity-and-sinking-fund"), A("bond-valuation"), A("emi"), A("cagr"), A("linear-depreciation")] },
+  { title: "Linear Programming", topics: [A("linear-programming")] },
+  { title: "Linear Programming, Paper 2", topics: [A("linear-programming")] },
+  { title: "Linear Programming, Paper 3", topics: [A("linear-programming")] },
+];
+
+function standardTests(): Array<{ title: string; topics: string[] }> {
+  const out: Array<{ title: string; topics: string[] }> = [];
+  for (const c of C12_CHAPTERS.standard) {
+    const n = STANDARD_THIRD_PAPER.has(c.key) ? 3 : 2;
+    for (let k = 1; k <= n; k += 1) out.push({ title: k === 1 ? c.title : `${c.title}, Paper ${k}`, topics: [c.key] });
+  }
+  return out;
+}
+
+/** The 30 chapter tests of a product, in catalogue order. */
+export function c12ChapterTests(product: C12Product): C12ChapterTestDef[] {
+  const list = product === "standard" ? standardTests() : APPLIED_TESTS;
+  const units = unitOfChapter(product);
+  const t = TAG[product];
+  return list.map((x, i) => {
+    const n = i + 1;
+    const unitSet = [...new Set(x.topics.map((k) => units.get(k) ?? "?"))];
+    return {
+      product,
+      family: FAMILY_OF[product],
+      number: n,
+      key: `TS12${t.toUpperCase()}-CT-${two(n)}`,
+      paperCode: `C12${t.toUpperCase()}-CT-${two(n)}`,
+      title: x.title,
+      topicKeys: [...x.topics],
+      unit: unitSet.join("+"),
+      worksheetIdPrefix: `ct-c12${t}-${two(n)}--`,
+    };
+  });
+}
+
+/** The 50 full-length papers of a product. */
+export function c12FullPapers(product: C12Product): C12FullPaperDef[] {
+  const t = TAG[product];
+  const label = product === "standard" ? "Mathematics (041)" : "Applied Mathematics (241)";
+  return Array.from({ length: C12_FULL_PAPERS_PER_PRODUCT }, (_, i) => {
+    const n = i + 1;
+    return {
+      product,
+      family: FAMILY_OF[product],
+      number: n,
+      key: `TS12${t.toUpperCase()}-FM-${two(n)}`,
+      paperCode: `C12${t.toUpperCase()}-FM-${two(n)}`,
+      title: `${label} Full-Length Paper ${n}`,
+      worksheetIdPrefix: `fm-c12${t}-${two(n)}--`,
+    };
+  });
+}

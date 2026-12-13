@@ -441,3 +441,28 @@ test('DURABLE-CI-1 · a single check that was NOT graded (could not read) saves 
   await settle();
   assert.equal(h.fs.docs.get(`sessionRecords/${UID}/records/CI-M-REAL-02`), undefined);
 });
+
+/* ── C12-TS-RUNNER-1: a Class 12 Test Series paper is recorded APART (sessionRecordsC12) and WITHOUT MI intake ── */
+test('C12-TS-RUNNER-1 · a Class 12 paper is written to sessionRecordsC12 with no MI intake; a Class 10 paper is unchanged', async () => {
+  const durable = durableLib.createDurableRecords({ now: () => T0 });
+  const c12Paper = { ...PAPER, worksheetId: 'ct-c12s-01--abc', grade: '12' };
+  const c12Plan = { ...PLAN, code: 'CT-C12S-01-S1', paper: c12Paper };
+  const body = JSON.parse(FINAL_BODY);
+  body.worksheetId = c12Paper.worksheetId;
+  const prepared = durable.prepare(UID, JSON.stringify(c12Plan), body);
+  assert.ok(prepared, 'the C12 plan is a valid plan');
+  assert.equal(prepared.record.miIntake, undefined);
+  assert.equal(prepared.record.miIntakeKey, undefined);
+  assert.equal(prepared.payload.miIntake, undefined);
+  const fs = fakeFirestore();
+  const writes = await fs.db.runTransaction((tx) => durable.readAndDecide(tx, fs.db, UID, prepared));
+  assert.deepEqual(writes.map((w) => w.ref.path), [`sessionRecordsC12/${UID}/records/CT-C12S-01-S1`, `sessionRecordsC12/${UID}/perQuestion/ct:CT-C12S-01-S1`]);
+  // Class 10: the same builder, the Class 10 root and the MI intake exactly as before
+  const c10 = durable.prepare(UID, JSON.stringify(PLAN), FINAL_BODY);
+  assert.equal(c10.record.miIntake, 'pending');
+  const w10 = await fs.db.runTransaction((tx) => durable.readAndDecide(tx, fs.db, UID, c10));
+  assert.deepEqual(w10.map((w) => w.ref.path), [RECORD, PAYLOAD]);
+  assert.equal(durableLib.recordsRootFor('fm-c12a-07--x'), 'sessionRecordsC12');
+  assert.equal(durableLib.recordsRootFor('fm-ts1-m3--x'), 'sessionRecords');
+  assert.equal(durableLib.recordsRootFor('ws-1'), 'sessionRecords');
+});

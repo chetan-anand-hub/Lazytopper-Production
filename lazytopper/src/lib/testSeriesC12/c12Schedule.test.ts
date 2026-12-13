@@ -1,0 +1,31 @@
+import { describe, expect, it } from "vitest";
+import { C12_MATHS_BOARD_DATE, c12CurrentRow, c12Schedule } from "./c12Schedule";
+
+describe("C12-TS-UI-REVAMP-1 - the Class 12 Maths pre-boards calendar", () => {
+  it("the board date is CBSE's 9 Mar 2027 (date sheet of 6 Nov 2026), the same for Standard and Applied", () => {
+    expect(C12_MATHS_BOARD_DATE).toBe("2027-03-09");
+    expect(c12Schedule("standard")).toEqual(c12Schedule("applied"));
+  });
+
+  it("four rows ending the day before the board, the 50 full-length papers split 17 / 17 / 16", () => {
+    const rows = c12Schedule("standard")!;
+    expect(rows.map((r) => r.id)).toEqual(["chapters", "round1", "round2", "final"]);
+    expect(rows[1]).toMatchObject({ when: "December 2026", body: "Full-length papers 1–17.", from: "2026-12-01", to: "2026-12-31" });
+    expect(rows[2]).toMatchObject({ when: "January 2027", body: "Full-length papers 18–34." });
+    expect(rows[3]).toMatchObject({ when: "1 Feb – 8 Mar 2027", from: "2027-02-01", to: "2027-03-08" });
+    expect(rows[3].body).toBe("Full-length papers 35–50, then re-attempt your two lowest. Board exam on 9 Mar 2027.");
+  });
+
+  it("marks Now by date, and no row after the board", () => {
+    const rows = c12Schedule("applied")!;
+    expect(c12CurrentRow(rows, "2026-11-10")).toBe("chapters");
+    expect(c12CurrentRow(rows, "2026-12-12")).toBe("round1");
+    expect(c12CurrentRow(rows, "2027-01-20")).toBe("round2");
+    expect(c12CurrentRow(rows, "2027-03-08")).toBe("final");
+    expect(c12CurrentRow(rows, "2027-03-09")).toBeNull();
+  });
+
+  it("an unreadable date gives no calendar (never an invented one)", () => {
+    expect(c12Schedule("standard", "9 March")).toBeNull();
+  });
+});

@@ -759,3 +759,22 @@ test("19b ME-ENGINE-1 PR-2 — another student or a signed-out visitor can neith
   await assertFails(setDoc(profileDoc(asSignedOut(), STUDENT), { wrongAnswerLog: WAL }, { mergeFields: ["wrongAnswerLog"] }));
   await assertFails(getDoc(profileDoc(asSignedOut(), STUDENT)));
 });
+
+// C12-TS-RUNNER-1 — Class 12 Test Series records (`sessionRecordsC12/{uid}/...`): the same owner-only rule as sessionRecords/{uid}.
+const c12RecordDoc = (db, uid) => doc(db, "sessionRecordsC12", uid, "records", "FM-C12S-01-S1");
+const c12PayloadDoc = (db, uid) => doc(db, "sessionRecordsC12", uid, "perQuestion", "fm:FM-C12S-01-S1");
+const C12_RECORD = { id: "FM-C12S-01-S1", surface: "full-mock", worksheetId: "fm-c12s-01--x", gradedAt: 1, topicKeys: [], questionIds: [] };
+
+test("20 C12-TS-RUNNER-1 — the OWNER writes and reads her Class 12 records and payloads", async () => {
+  await assertSucceeds(setDoc(c12RecordDoc(asStudent(STUDENT), STUDENT), C12_RECORD));
+  await assertSucceeds(setDoc(c12PayloadDoc(asStudent(STUDENT), STUDENT), { ref: "fm:FM-C12S-01-S1", worksheetId: "fm-c12s-01--x" }));
+  const snap = await assertSucceeds(getDoc(c12RecordDoc(asStudent(STUDENT), STUDENT)));
+  assert.equal(snap.data().id, "FM-C12S-01-S1");
+});
+
+test("20b C12-TS-RUNNER-1 — another student or a signed-out visitor can neither write nor read them", async () => {
+  await assertFails(setDoc(c12RecordDoc(asStudent(OTHER), STUDENT), C12_RECORD));
+  await assertFails(getDoc(c12RecordDoc(asStudent(OTHER), STUDENT)));
+  await assertFails(setDoc(c12RecordDoc(asSignedOut(), STUDENT), C12_RECORD));
+  await assertFails(getDoc(c12PayloadDoc(asSignedOut(), STUDENT)));
+});

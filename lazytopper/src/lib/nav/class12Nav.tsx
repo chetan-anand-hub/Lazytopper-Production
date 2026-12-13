@@ -20,6 +20,12 @@ export function class12TrendsPath(): string {
   return `/class-12/maths/${paper}/exam-trends`;
 }
 
+/** C12-TS-RUNNER-1: the Maths Test Series page of the student's remembered paper (Standard when none is remembered yet). */
+export function class12TestSeriesPath(): string {
+  return class12TrendsPath().replace(/\/exam-trends$/, "/test-series");
+}
+const onTestSeries = (current: string) => /\/test-series(\/|$)/.test(current);
+
 /**
  * C12 design parity (owner approval 11 Dec 2026, 18:46): the Class 10 shells (DesktopShell sidebar, mobile BottomNav)
  * serve Class 12 too. This module is the ONLY place the shells learn which class a page belongs to and what the
@@ -40,6 +46,7 @@ const svg = (children: ReactNode, size: number, sw: string) => (
 );
 const HOME = (s: number, w: string) => svg(<><path d="M3 11l9-8 9 8" /><path d="M5 10v10h14V10" /></>, s, w);
 const TRENDS = (s: number, w: string) => svg(<><path d="M3 3v18h18" /><path d="M7 16l4-4 4 4 4-4" /></>, s, w);
+const SERIES = (s: number, w: string) => svg(<><path d="M9 4h6v3H9z" /><path d="M7 5H5v15h14V5h-2" /><path d="M8 12l2.5 2.5L16 9" /></>, s, w);
 const SWITCH = (s: number, w: string) => svg(<><path d="M7 7h11l-3-3" /><path d="M17 17H6l3 3" /></>, s, w);
 
 /** One Class 12 destination, in the sidebar's link shape (DesktopShell NavLinkItem). */
@@ -61,6 +68,14 @@ export const CLASS12_NAV_ITEMS: readonly Class12NavItem[] = [
     label: "Exam Trends",
     icon: TRENDS(18, "2"),
   },
+  {
+    // C12-TS-RUNNER-1: the remembered paper's Test Series (a getter, like Exam Trends).
+    get to() {
+      return class12TestSeriesPath();
+    },
+    label: "Test Series",
+    icon: SERIES(18, "2"),
+  },
   // Class 10's own signed-out home (DesktopShell sends a signed-out "/" there too; a signed-in desktop /browse goes on
   // to "/"). The same target as the mobile tab.
   { to: "/browse", label: "Class 10", end: true, icon: SWITCH(18, "2") },
@@ -69,13 +84,20 @@ export const CLASS12_NAV_ITEMS: readonly Class12NavItem[] = [
 /** The Class 12 mobile tab bar, in BottomNav's item shape. `go` is BottomNav's own deferred navigation. */
 export function class12BottomTabs(current: string, go: (to: string) => void) {
   return [
-    { label: "Class 12", icon: HOME(24, "2.5"), to: "/class-12", active: isClass12Route(current) && !current.endsWith("/exam-trends"), onClick: () => go("/class-12") },
+    { label: "Class 12", icon: HOME(24, "2.5"), to: "/class-12", active: isClass12Route(current) && !current.endsWith("/exam-trends") && !onTestSeries(current), onClick: () => go("/class-12") },
     {
       label: "Exam Trends",
       icon: TRENDS(24, "2.5"),
       to: class12TrendsPath(),
       active: current.endsWith("/exam-trends"),
       onClick: () => go(class12TrendsPath()),
+    },
+    {
+      label: "Test Series",
+      icon: SERIES(24, "2.5"),
+      to: class12TestSeriesPath(),
+      active: isClass12Route(current) && onTestSeries(current),
+      onClick: () => go(class12TestSeriesPath()),
     },
     { label: "Class 10", icon: SWITCH(24, "2.5"), to: "/browse", active: false, onClick: () => go("/browse") },
   ];

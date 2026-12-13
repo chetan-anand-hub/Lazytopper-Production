@@ -74,6 +74,10 @@ export function hubTabPrice(key: HubCardKey, now: Date | number = Date.now()): s
 /** "4 options · tap or swipe · all prices + GST" - the count is the card list's own length. */
 export const HUB_TABS_CAPTION = `${HUB_CARD_ORDER.length} options · tap or swipe · all prices + GST`;
 export const HUB_TABS_LABEL = "Plans and packs";
+/** C12-ANNOUNCE-1 (owner, 13 Dec 2026): the one Class 12 line on the Class 10 /pricing page - no price here. Same gate as the
+ *  landing strip: shown only while VITE_TS_C12_ENABLED=1. Links to /class-12/pricing (both Test Series plans). */
+export const HUB_C12_PATH = "/class-12/pricing";
+export const HUB_C12_LINE = "Class 12? See the Class 12 Maths Test Series";
 /** "1 of 4 · next: Test Series →" (the last card names the first again, so the line never dead-ends). */
 export function hubPositionLine(index: number): string {
   const total = HUB_CARD_ORDER.length;

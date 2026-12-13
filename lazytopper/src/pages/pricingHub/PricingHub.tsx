@@ -100,6 +100,8 @@ import {
   HUB_PASS_TUTOR_STRONG,
   HUB_TAB_NAME,
   HUB_TABS_CAPTION,
+  HUB_C12_PATH,
+  HUB_C12_LINE,
   HUB_TABS_LABEL,
   HUB_TS_DETAILS_PATH,
   HUB_TS_BUY,
@@ -151,6 +153,7 @@ import {
 } from "./hubCopy";
 import { VALIDITY_LONG } from "../../config/validity";
 import { HUB_CSS } from "./pricingHubCss";
+import { c12TestSeriesEnabled } from "../../lib/testSeriesC12/c12Flag";
 import { seriesTotals } from "../../lib/testSeries/testSeries";
 
 /**
@@ -1502,6 +1505,14 @@ export default function PricingHub({ parts }: { parts: HubLegacyParts }) {
                     ))}
                   </div>
                   <p className="lt-ph-caption">{HUB_TABS_CAPTION}</p>
+                  {/* C12-ANNOUNCE-1 - one small Class 12 line under the plan selector; never competes with the Class 10 cards. */}
+                  {c12TestSeriesEnabled() ? (
+                    <p className="lt-ph-c12">
+                      <Link to={HUB_C12_PATH} data-testid="pricing-c12-link">
+                        {HUB_C12_LINE} &rarr;
+                      </Link>
+                    </p>
+                  ) : null}
 
                   <div className={ctaUp ? "lt-ph-cards lt-ph-cards--up" : "lt-ph-cards"} ref={trackRef} data-testid="hub-cards" data-cta-up={ctaUp ? "1" : undefined}>
                     {ctaUp ? passFace : passCard}

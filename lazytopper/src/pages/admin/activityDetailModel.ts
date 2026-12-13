@@ -237,6 +237,10 @@ const EVENT_LABELS: Record<string, string> = {
   guest_pay_self_start: "Tapped Pay on \"Buy for yourself\" (before signing in)",
   guest_pay_paid: "Paid with a phone number (before signing in)",
   guest_pay_claimed: "Signed in and got a purchase paid with a phone number",
+  photo_quality_warned: "Was told a page photo may be too blurry or small (Class 12 upload)",
+  photo_quality_retake: "Tapped Retake on a flagged page photo",
+  photo_quality_used_anyway: "Kept a flagged page photo (Use anyway)",
+  photo_quality_sent_flagged: "Sent an answer sheet with a flagged page photo",
 };
 
 /* ── GUIDE-1 — the Byte-guide A/B ──────────────────────────────────────────── */

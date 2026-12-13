@@ -471,7 +471,8 @@ export function PaidPlanHead() {
 /* LANDING-PRICING-1 — `landing_pricing_click` { where }. Vendor-only, like guide_public_arm_assigned: the name is
    deliberately NOT in NamedAnalyticsEvent, because that union must equal activityClient's and the server's
    ACTIVITY_EVENTS, and this page is for signed-out visitors, whom the first-party log never records. */
-function fireLandingPricingClick(where: "header" | "hero"): void {
+/* C12-ANNOUNCE-1: where "c12" = the Class 12 strip, which opens /class-12/pricing (the Class 12 plans). */
+function fireLandingPricingClick(where: "header" | "hero" | "c12"): void {
   try {
     const data = { where };
     sendAnalyticsHit("event", { name: "landing_pricing_click", data }, { ga4: data });
@@ -671,6 +672,25 @@ export default function Welcome() {
             Class 12
           </Link>
         </div>
+
+        {/* C12-ANNOUNCE-1 (owner rulings 13 Dec 2026, 02:07-02:15) — the Class 12 Maths Test Series, said plainly and
+            prominently above the hero (the "Class 12" pill alone was ignored): exactly the owner's words, no price, the whole
+            strip one tap to /class-12/pricing (both plans side by side). Gate: only while VITE_TS_C12_ENABLED=1 (Class 12
+            sales on; the same exact-"1" test as lib/testSeriesC12/c12Flag, inlined: no import, and a dark build drops it).
+            Reuses the hero's .btn styles, and its two CSS rules ship
+            inside the same gate, so a dark build carries none of it (PERF-3 entry budget).
+            C12-LAUNCH-FLAGS-1 (owner decision 13 Dec 04:0x): Class 12 launches WITHOUT the strip; it goes live later, once
+            entry bytes are won back (FU-C12-ANNOUNCE-ENTRY-BYTES). So it ALSO needs its own build flag,
+            VITE_C12_LANDING_STRIP === "1" (default off; not set in Production). Both tests are literal, so a build with
+            either one off drops the strip's JSX and CSS from the entry chunk. */}
+        {import.meta.env.VITE_TS_C12_ENABLED === "1" && import.meta.env.VITE_C12_LANDING_STRIP === "1" && (
+          <>
+            <style>{".lt-landing a.btn.lt-landing-c12{display:block;text-align:center;margin:12px var(--pad) 0;white-space:normal;background:var(--navy);border-color:var(--g)}.lt-landing-c12 b{color:var(--gl)}"}</style>
+            <Link className="btn solid lt-landing-c12" to="/class-12/pricing" onClick={() => fireLandingPricingClick("c12")} data-testid="landing-c12-strip">
+              <b>New</b> &middot; Class 12 Maths Test Series &mdash; Standard (041) &amp; Applied (241) &rarr;
+            </Link>
+          </>
+        )}
 
         {/* ADDENDUM-A A3 — the "BOARDS: FEBRUARY 2027" pill is REMOVED. It was a
             hardcoded month that would contradict the countdown the day CBSE

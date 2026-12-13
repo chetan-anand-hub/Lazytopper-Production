@@ -27,6 +27,15 @@ service cloud.firestore {
       }
     }
 
+    // C12-TS-RUNNER-1: Class 12 Test Series records live APART from Class 10's (records, perQuestion, chapterTestPapers,
+    // fullMockPapers), with the SAME owner-only rule as sessionRecords/{uid}. The owner deploys this block.
+    match /sessionRecordsC12/{uid} {
+      allow read, write: if isOwner(uid);
+      match /{document=**} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+
     match /learnerProfiles/{uid} {
       allow read, write: if isOwner(uid);
 

@@ -33,6 +33,7 @@ const revealedLib = require('../services/revealedAnswers.cjs');
 // PR-3 (C10): detection's rules + post-processing, and the typed-PDF text layer (no new deps).
 const D = require('../grading/detect.cjs');
 const SS = require('../grading/subjectScope.cjs');
+const c12Consensus = require('../grading/c12Consensus.cjs'); // C12-GRADER-CONSENSUS-1: the Class 12 tray's pageQuality whitelist
 const { normaliseQuestionResult } = require('../grading/postprocess.cjs');
 // UPLOAD-READ-1 PR-B (D138): the ONE file ceiling and the largest body that reaches the app (see mentorImageSupport.cjs).
 const { FILE_ROUTE_MAX_BODY_BYTES, MAX_MENTOR_PDF_BYTES, formatLimitMb } = require('../mentorImageSupport.cjs');
@@ -1357,7 +1358,7 @@ function createCheckSolutionRoute(deps) {
     return { ...graded, results: merged };
   }
 
-  async function gradeStructuredSetCore({ questions, imageBase64, imageMimeType, subject, uploads, acceptsV2, startedAt, jobTiming, onPartSettled, timingSink, modelSolution }) {
+  async function gradeStructuredSetCore({ questions, imageBase64, imageMimeType, subject, uploads, acceptsV2, startedAt, jobTiming, onPartSettled, timingSink, modelSolution, pageQuality }) {
     // STUB-503 · GRADING PATH: signalled with a flag the caller turns into the 503, kept
     // DISTINCT from `{ ok: false }` (an unparseable model reply keeps its 200 copy).
     if (isStubMode()) {
@@ -1378,6 +1379,8 @@ function createCheckSolutionRoute(deps) {
       ...(jobTiming ? { jobTiming } : {}),
       ...(onPartSettled ? { onPartSettled } : {}),
       ...(timingSink ? { timingSink } : {}),
+      // C12-GRADER-CONSENSUS-1: the Class 12 tray's flagged pages (background job only; absent everywhere else).
+      ...(jobTiming && pageQuality ? { pageQuality } : {}),
     });
   }
 
@@ -1419,6 +1422,8 @@ function createCheckSolutionRoute(deps) {
 
     // ⚠ THIS MAPPER IS A WHITELIST: a field emitted by the prompt builder but not copied
     // here is a silent no-op.
+    // C12-TS-SERVER-1: set ONLY by the series admission from the MANIFEST family (testSeriesChecks.decide) - never from the request body.
+    const examClass12 = !!(req && req.lazytopperTestSeriesCheck && req.lazytopperTestSeriesCheck.examClass === 12);
     const questions = (Array.isArray(payload.questions) ? payload.questions : [])
       .map((q) => ({
         qNumber: Number(q && q.qNumber) || 0,
@@ -1461,7 +1466,12 @@ function createCheckSolutionRoute(deps) {
       .map((q) => (q.objective !== true && printedOptionsUpgrade(q, q.questionText, q.marks) ? { ...q, objective: true } : q))
       // GRADE-MARKS-1 · §13: an MCQ sent with marks > 1 is graded as its 1 mark (see guardedObjectiveMarks).
       .map((q) => { const m = guardedObjectiveMarks(q, q.marks); return m === q.marks ? q : { ...q, marks: m }; })
+      // C12-TS-SERVER-1: a Class 12 series paper grades as Class 12 (wording + LaTeX-aware key comparison); Class 10 questions are untouched.
+      .map((q) => (examClass12 ? { ...q, examClass: 12 } : q))
       .filter((q) => q.qNumber > 0 && q.questionText);
+    // C12-GRADER-CONSENSUS-1 (owner ruling 12 Dec 2026 ~17:15 IST): the photo-quality check's flagged pages ([{ page, small, blurry }]),
+    // read ONLY on a Class 12 series paper (examClass12 comes from the manifest, never the body). Class 10: ignored, byte-identical.
+    const pageQuality = examClass12 ? c12Consensus.sanitisePageQuality(payload.pageQuality) : null;
 
     if (questions.length === 0) {
       return sendJson(res, 400, { ok: false, error: 'No worksheet questions supplied to grade against.' });
@@ -1600,6 +1610,7 @@ function createCheckSolutionRoute(deps) {
               ? (rows) => onPartSettled((rows || []).map((r) => ({ ...r, index: keptToSent[r.index] ?? r.index })))
               : onPartSettled,
             timingSink, modelSolution: isAnswerCheckerPaper(worksheetId),
+            ...(pageQuality ? { pageQuality } : {}),
             // The job budget (timing.cjs). `deps.jobTimingFor` is an EVAL/TEST seam only: the golden
             // 0-call job case replays stored replies, so it grades with the synchronous chunk plan.
             jobTiming: typeof deps.jobTimingFor === 'function' ? deps.jobTimingFor(questions.length) : timingLib.jobTiming(),

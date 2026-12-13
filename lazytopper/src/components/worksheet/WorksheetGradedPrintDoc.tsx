@@ -211,7 +211,7 @@ export function WorksheetGradedPrintDoc({ ws, response, name, code, coaching, re
           <img className="lt-gp__logo" src={BRAND_MARK_SRC} alt="" aria-hidden="true" />
           <span>
             <span className="lt-gp__nm">LazyTopper</span>
-            <span className="lt-gp__tg">CBSE · CLASS 10 · GRADED ANSWER SHEET</span>
+            <span className="lt-gp__tg">{ws.grade === "12" ? "CBSE · CLASS 12 · GRADED ANSWER SHEET" : "CBSE · CLASS 10 · GRADED ANSWER SHEET"}</span>
           </span>
         </div>
         <div className="lt-gp__meta">

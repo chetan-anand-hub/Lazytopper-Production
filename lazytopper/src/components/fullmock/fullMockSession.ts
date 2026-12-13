@@ -28,6 +28,7 @@ import type { PersistedWorksheet } from "../../services/worksheetSessionStore";
 import type { SessionFocusAggregates } from "../../services/sessionRecords";
 import type { ObjectiveScore } from "../../services/chapterTestGradeService";
 import { isStoredGradingJob, type GradingJobStore, type StoredGradingJob } from "../../ai/gradingJobs";
+import { recordsNamespaceOf, type RecordsNamespace } from "../../lib/testSeriesC12/c12RecordsNs";
 
 export type FullMockSessionPhase = "taking" | "awaiting-upload";
 
@@ -64,6 +65,8 @@ export interface FullMockSessionState {
 }
 
 const KEY_PREFIX = "lazytopper.fm.session.v1";
+// C12-TS-RUNNER-1: a Class 12 sitting (code `FM-C12S-01-S1`) is saved beside Class 10's, but every LIST read below is per class:
+// a Class 10 page never offers a Class 12 sitting as "in progress" (and vice versa). Default "c10" = today's lists exactly.
 /** Papers are ~50–100 KB; keep the safety net small and recent. */
 const MAX_SESSIONS_PER_UID = 3;
 
@@ -99,7 +102,7 @@ export function saveFullMockSession(uid: string | null | undefined, state: FullM
       storageKey(token, state.code),
       JSON.stringify({ ...state, updatedAt: Date.now() }),
     );
-    evictOldest(token);
+    evictOldest(token, recordsNamespaceOf(state.code));
   } catch {
     /* quota — best-effort */
   }
@@ -152,7 +155,7 @@ export function fullMockJobStore(uid: string | null | undefined, code: string): 
 }
 
 /** All of this device's saved mock sessions for a uid (newest first). */
-export function listFullMockSessions(uid: string | null | undefined): FullMockSessionState[] {
+export function listFullMockSessions(uid: string | null | undefined, ns: RecordsNamespace = "c10"): FullMockSessionState[] {
   if (typeof window === "undefined") return [];
   const prefix = `${KEY_PREFIX}.${uidToken(uid)}.`;
   const out: FullMockSessionState[] = [];
@@ -164,7 +167,7 @@ export function listFullMockSessions(uid: string | null | undefined): FullMockSe
       if (!raw) continue;
       try {
         const parsed = JSON.parse(raw);
-        if (isSessionState(parsed)) out.push(parsed);
+        if (isSessionState(parsed) && recordsNamespaceOf(parsed.code) === ns) out.push(parsed);
       } catch {
         /* skip an unreadable blob */
       }
@@ -180,8 +183,9 @@ export function findInProgressSession(
   uid: string | null | undefined,
   /** MISSING-PAGE-1: codes the account holds as submitted (submittedSittingCodes) — never "in progress". */
   submitted?: ReadonlySet<string>,
+  ns: RecordsNamespace = "c10",
 ): FullMockSessionState | null {
-  return listFullMockSessions(uid).find((s) => s.phase === "taking" && !submitted?.has(s.code)) ?? null;
+  return listFullMockSessions(uid, ns).find((s) => s.phase === "taking" && !submitted?.has(s.code)) ?? null;
 }
 
 /** Wall-clock remaining time — THE timer. ≤ 0 means the exam is over (the clock
@@ -200,8 +204,8 @@ export function formatRemaining(ms: number): string {
   return `${m}:${String(sec).padStart(2, "0")}`;
 }
 
-function evictOldest(token: string): void {
-  const all = listFullMockSessions(token);
+function evictOldest(token: string, ns: RecordsNamespace = "c10"): void {
+  const all = listFullMockSessions(token, ns);
   for (const s of all.slice(MAX_SESSIONS_PER_UID)) {
     try {
       window.localStorage.removeItem(storageKey(token, s.code));
@@ -221,11 +225,12 @@ function evictOldest(token: string): void {
 export function submittedSittingCodes(
   uid: string | null | undefined,
   records: ReadonlyArray<{ id: string; surface: string; worksheetId?: string }>,
+  ns: RecordsNamespace = "c10",
 ): Set<string> {
   const held = new Map<string, string | undefined>();
   for (const r of records) if (r.surface === "full-mock") held.set(r.id, r.worksheetId);
   const out = new Set<string>();
-  for (const s of listFullMockSessions(uid)) {
+  for (const s of listFullMockSessions(uid, ns)) {
     if (s.phase !== "taking" || !held.has(s.code)) continue;
     const wid = held.get(s.code);
     if (wid && s.paper?.worksheetId && wid !== s.paper.worksheetId) continue; // another paper under the code

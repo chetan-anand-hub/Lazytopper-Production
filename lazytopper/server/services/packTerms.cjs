@@ -63,14 +63,25 @@ const TEST_SERIES_SKU = 'test_series';
 const TEST_SERIES_ENDS_MS = VALIDITY_END_MS;
 const TEST_SERIES_UNTIL = VALIDITY_LABEL;
 
+/**
+ * C12-TS-SERVER-1 (owner ruling 12 Dec 2026): the two Class 12 Maths Test Series products (Standard 041 / Applied 241) are valid until
+ * 31 March 2027, end of day IST - ONE constant (the owner may change it here). Neither is a PDF pack and neither is the Class 10 series.
+ */
+const C12_TEST_SERIES_SKUS = Object.freeze(['test_series_c12_std', 'test_series_c12_app']);
+const C12_TEST_SERIES_ENDS_MS = Date.parse('2027-03-31T23:59:59.999+05:30');
+const C12_TEST_SERIES_UNTIL = '31 March 2027';
+const isC12SeriesSku = (sku) => C12_TEST_SERIES_SKUS.includes(sku);
+
 /** The last ms THIS owned pack is served (its sku decides for the Test Series Pack, its paidAt for a PDF pack). PURE. */
 function endsMsForPack(pack) {
   if (pack && pack.sku === TEST_SERIES_SKU) return TEST_SERIES_ENDS_MS;
+  if (pack && isC12SeriesSku(pack.sku)) return C12_TEST_SERIES_ENDS_MS;
   return redownloadEndsMsFor(pack && pack.paidAt);
 }
 
 function untilForPack(pack) {
   if (pack && pack.sku === TEST_SERIES_SKU) return TEST_SERIES_UNTIL;
+  if (pack && isC12SeriesSku(pack.sku)) return C12_TEST_SERIES_UNTIL;
   return redownloadUntilFor(pack && pack.paidAt);
 }
 
@@ -118,6 +129,10 @@ module.exports = {
   splitByRedownload,
   TEST_SERIES_ENDS_MS,
   TEST_SERIES_UNTIL,
+  C12_TEST_SERIES_SKUS,
+  C12_TEST_SERIES_ENDS_MS,
+  C12_TEST_SERIES_UNTIL,
+  isC12SeriesSku,
   endsMsForPack,
   untilForPack,
 };

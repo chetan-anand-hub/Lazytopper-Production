@@ -17,7 +17,7 @@ export type Class12SubjectKey = "maths" | "physics" | "chemistry" | "biology";
 export type SubjectStatus = "live" | "coming-soon" | "hidden";
 
 /** A page a subject can have under `/class-12/<subject>/<surface>`. */
-export type Class12SurfaceKey = "exam-trends";
+export type Class12SurfaceKey = "exam-trends" | "test-series";
 
 export interface Class12Surface {
   key: Class12SurfaceKey;
@@ -62,6 +62,13 @@ export const CLASS12_SURFACES: Readonly<Record<Class12SurfaceKey, Class12Surface
     label: "Exam Trends",
     blurb: "Every chapter ranked into three priority bands from ten CBSE board exams.",
   },
+  // C12-TS-UI-1: the Class 12 Maths Test Series (one per paper: Standard 041, Applied 241). Dark until VITE_TS_C12_ENABLED=1
+  // (the page then says "Coming soon").
+  "test-series": {
+    key: "test-series",
+    label: "Test Series",
+    blurb: "30 chapter tests and 50 full board papers, your written answers marked step by step like a CBSE examiner.",
+  },
 };
 
 export const CLASS_SUBJECTS: readonly ClassSubjectEntry[] = [
@@ -75,7 +82,7 @@ export const CLASS_SUBJECTS: readonly ClassSubjectEntry[] = [
     codeLine: "Standard Mathematics (041) or Applied Mathematics (241)",
     idPrefix: "C12M",
     topicKeyPrefix: "c12-math-",
-    surfaces: ["exam-trends"],
+    surfaces: ["exam-trends", "test-series"],
     papers: [
       { slug: "standard", label: "Standard Mathematics", shortLabel: "Standard", code: "041" },
       { slug: "applied", label: "Applied Mathematics", shortLabel: "Applied", code: "241" },

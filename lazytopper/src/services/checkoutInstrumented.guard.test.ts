@@ -34,6 +34,8 @@ describe("PAY-DROPOFF-1 · every Razorpay sheet is built from the instrumented c
       // CHECKS-POLICY-1: the Rs 29 + GST re-check (same pay-first pieces as the top-up; constructor from loadCheckoutScript()).
       "components/paperChecks/recheckBuy.ts",
       "components/topup/topupBuy.ts",
+      // dev/class12: the Class 12 Test Series checkout (checked by the next test: it takes loadCheckoutScript()).
+      "lib/testSeriesC12/c12Checkout.ts",
       "services/checkout.ts",
       "services/checkoutWho.ts",
       "services/guestPay.ts",

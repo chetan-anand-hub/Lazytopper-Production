@@ -18,6 +18,7 @@ import { parentPriceModel } from "../pages/ForParentsPage";
 import { predictCbseExamDate } from "../services/cbseExamDate";
 import { PACK_PRICE_INR, packBaseInr, packGstBreakdown, type PackSku } from "../services/packs";
 import { boardPassFoundingPriceLine, boardPassGstBreakdown, boardPassGstExclusive, displayPlusGst, GST_EXCLUSIVE_FROM_MS, payDisplay, buyDisplay } from "./pricing";
+import { RECHECK_PRICE_LABEL } from "../lib/checksPolicy/checksPolicy";
 
 const ROOT = resolve(__dirname, "../../prerendered");
 
@@ -137,6 +138,17 @@ export function scanSnapshot(file: string, html: string, now: Date, boardIso: st
       found.push({ file, product: `${sku ?? key} (GST breakup)`, shown: line, expected: (sku && packGstBreakdown(sku, now)) || "(unknown pack)" });
     }
   }
+  // C12-LAUNCH-FLAGS-1: the CHECKS-POLICY-1 re-check price ("₹29 + GST (₹34 total)"), in the post-cutoff checks wording the selling
+  // pages carry once VITE_CHECKS_POLICY_CUTOFF_MS is in the capture build (/board-pass and /test-series FAQ, /packs, /sample-paper).
+  // Both figures claimed; the whole label compared with the live RECHECK_PRICE_LABEL. Only on the pages this guard already scans as
+  // priced (claiming on /pricing or /test-series would make them "priced" here, and they are deliberately not scanned).
+  if (/(^|\/)(board-pass|packs|sample-paper-class-10)\.html$/.test(file)) {
+    take(
+      /(?:re-check it for |re-check a full paper for |after fixing your answers, it's )₹([\d,]+ \+ GST \(₹[\d,]+ total\))/,
+      () => "Re-check (CHECKS-POLICY-1)",
+      () => RECHECK_PRICE_LABEL,
+    );
+  }
   // PRICING-PAGES-1: the two dedicated sales pages (only there: /pricing carries the same Pay markup and is not a scanned page).
   if (/(^|\/)(board-pass|cbq-packs)\.html$/.test(file)) {
     take(/>Pay ₹([\d,]+) once · valid till 28 Feb 2027</, () => "Board Pass (Pay button)", () => model?.boardPassPayDisplay ?? null);
@@ -238,6 +250,12 @@ describe("PRERENDER-PRICE-GUARD-1 — saved snapshot prices match the live price
       expect(cq.filter((x) => x === "Maths CBQ Pack").length).toBeGreaterThanOrEqual(2);
     }
     expect(scan.found.length).toBeGreaterThanOrEqual(26); // PACKS-TIDY-1: 34 -> 28; PARENTS-V2-1: for-parents 7 -> 5 per variant
+  });
+
+  it("C12-LAUNCH-FLAGS-1: the re-check price in the checks wording is found and checked on /board-pass and /packs (both variants)", () => {
+    for (const f of ["board-pass.html", "__desktop/board-pass.html", "packs.html", "__desktop/packs.html"]) {
+      expect(scan.found.filter((x) => x.file === f && x.product === "Re-check (CHECKS-POLICY-1)").length).toBeGreaterThanOrEqual(1);
+    }
   });
 
   it("no rupee amount on a priced page is left unchecked", () => {

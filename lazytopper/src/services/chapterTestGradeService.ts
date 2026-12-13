@@ -29,6 +29,7 @@ import type { GradingJobOptions } from "../ai/gradingJobs";
 import { recordableInterruptedRows, recordedQNumbersOf } from "../ai/gradingJobRecords";
 import {
   gradeWorksheet,
+  type AnswerSheetUpload,
   type CheckSolutionResponse,
   type PaidCallOptions,
   type WorksheetGradeResponse,
@@ -48,6 +49,14 @@ import { chapterTestFinalResponse } from "./paperGradeResponse";
 import { contentPlanKey } from "./contentPlanKey";
 import { finalizeRecordPlan, interruptedBody, planIfFits, type ChapterTestRecordPlan, type ServerMiIntake } from "./durableRecordPlan";
 import { durablePlanWanted, noteGradeSaved, noteGradeSent, pageMiIntake, resumedPlanKey } from "./gradedWhileAway";
+// C12-TS-RUNNER-1: a Class 12 Test Series paper (worksheetId ct-c12s- / fm-c12a- ...) NEVER feeds Class 10 Mistake Intelligence,
+// practice attempts, the "graded while away" notice or the MI-intake claim. Every Class 10 worksheetId: unchanged.
+import { isC12WorksheetId } from "../lib/testSeriesC12/c12PaperView";
+
+/** pageMiIntake, except for a Class 12 paper: nothing is fed and nothing is kept pending. */
+function pageMiIntakeUnlessC12<T>(worksheetId: string, args: Parameters<typeof pageMiIntake<T>>[0]): Promise<{ keepPending: boolean }> {
+  return isC12WorksheetId(worksheetId) ? Promise.resolve({ keepPending: false }) : pageMiIntake(args);
+}
 import { recordRevealOnServer } from "./revealAnswerClient";
 import { adoptBankMark } from "./markOnPhoto";
 import { mergeMissingPageReply } from "../lib/missingPage";
@@ -231,6 +240,7 @@ export async function recordChapterTestQuestion(
   q: PersistedWorksheetQuestion | undefined,
   g: WorksheetQuestionGrade,
 ): Promise<ChapterTestMiOutcome | null> {
+  if (isC12WorksheetId(worksheetId)) return null; // C12-TS-RUNNER-1: never Class 10 MI / attempts
   // REVEAL-ANSWER-1 — a question the student chose to see the answer to is not a mistake and not an attempt: nothing is recorded
   // (the not-found / not-attempted rule). The server returns such a row on a later grade of the paper; it never reaches MI.
   if (g && g.revealedAnswer === true) return null;
@@ -290,7 +300,7 @@ export async function gradeChapterTestUpload(args: {
   topicKey: string;
   objective: ObjectiveScore;
   subjectiveQuestions: PersistedWorksheetQuestion[];
-  upload: { imageBase64: string; imageMimeType: string };
+  upload: AnswerSheetUpload;
   /** GRADING-JOBS-1 J2 — grade as a background job (rows land one by one; resume after a reload). */
   job?: GradingJobOptions;
   /** GRADE-RESULT-COPY-1 - the page's stage listener, so a slow grade shows "Taking a little longer
@@ -325,7 +335,7 @@ export async function gradeChapterTestUpload(args: {
   const intakeKey = recordPlan?.key ?? resumedPlanKey(args.job);
   const intakeItems = (body: WorksheetGradeResponse | null) =>
     user?.uid && body ? finalizeRecordPlan(planBody, body, user.uid)?.mi ?? null : null;
-  if (recordPlan) noteGradeSent(user, { code, surface: "chapter-test", title: paper.name ?? paper.title, subject, topicKey });
+  if (recordPlan && !isC12WorksheetId(paper.worksheetId)) noteGradeSent(user, { code, surface: "chapter-test", title: paper.name ?? paper.title, subject, topicKey });
   let subjectiveResponse: WorksheetGradeResponse;
   try {
     subjectiveResponse = await gradeWorksheet({
@@ -335,6 +345,8 @@ export async function gradeChapterTestUpload(args: {
     imageBase64: upload.imageBase64,
     imageMimeType: upload.imageMimeType,
     ...(recordPlan ? { recordPlan } : {}),
+    // C12-GRADER-CONSENSUS-1: the Class 12 tray's flagged pages (absent on every Class 10 upload).
+    ...(upload.pageQuality && upload.pageQuality.length > 0 ? { pageQuality: upload.pageQuality } : {}),
   }, { surface: "chapter-test", paperKey: paper.worksheetId, ...(args.onStage ? { onStage: args.onStage } : {}), ...(args.job ? { job: args.job } : {}) });
   } catch (err) {
     // J2b (D30-2) — an interrupted background grade: its FINAL graded rows are recorded now,
@@ -345,7 +357,7 @@ export async function gradeChapterTestUpload(args: {
       // page WINS the claim — otherwise another reader already did (or will), and feeding again would count twice.
       const rows = (err as { rows?: WorksheetQuestionGrade[] } | null)?.rows;
       const mi = Array.isArray(rows) ? intakeItems(interruptedBody(paper.worksheetId, rows)) : null;
-      await pageMiIntake({
+      await pageMiIntakeUnlessC12(paper.worksheetId, {
         user, code, job: args.job, key: intakeKey, sentPlan: !!recordPlan, items: mi?.items ?? null,
         feedOne: (it) => recordGraded(it.g),
         legacyFeed: async () => {
@@ -381,7 +393,7 @@ export async function gradeChapterTestUpload(args: {
   // DURABLE-RESULTS-1 (B1): exactly ONE reader feeds MI — this page only if it wins the claim on the server's record.
   // REVIEW R1: won → the plan's items with progress; error → nothing now, and the save below KEEPS the intake pending.
   const mi = intakeItems(subjectiveResponse);
-  const intake = await pageMiIntake({
+  const intake = await pageMiIntakeUnlessC12(paper.worksheetId, {
     user, code, job: args.job, key: intakeKey, sentPlan: !!recordPlan, items: mi?.items ?? null,
     feedOne: (it) => recordGraded(it.g),
     legacyFeed: async () => {
@@ -403,7 +415,7 @@ export async function gradeChapterTestUpload(args: {
       const record = buildChapterTestSessionRecord({ paper, code, subject, topicKey, response, uid });
       const written = await writeFullRecord(user, uid, record, paper.worksheetId, response, keepPending, intakeKey);
       savedCode = written.code;
-      noteGradeSaved(user, code);
+      if (!isC12WorksheetId(paper.worksheetId)) noteGradeSaved(user, code);
     }
   } catch (error) {
     console.warn("[chapterTestGradeService] full record write failed", error);
@@ -585,7 +597,7 @@ export async function gradeChapterTestMissingPage(args: {
   const changed = local.changed;
   saveWorksheetGrade(paper.worksheetId, merged);
   // MI exactly once: the server's record (if it saved one) is claimed; else the page feeds just the newly graded questions.
-  const intake = await pageMiIntake({
+  const intake = await pageMiIntakeUnlessC12(paper.worksheetId, {
     user, code: args.code, job: undefined, key: plan ? key : null, sentPlan: !!plan, items: built?.mi.items ?? null,
     feedOne: (it) => recordChapterTestQuestion(user, paper.worksheetId, paper.questions.find((x) => x.qNumber === it.g.qNumber), it.g),
     legacyFeed: async () => {

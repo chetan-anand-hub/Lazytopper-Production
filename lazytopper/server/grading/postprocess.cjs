@@ -28,6 +28,11 @@ const {
 } = require('../routes/objectiveScoring.cjs');
 const R = require('./rules.cjs');
 const { falseEqualities, compareFinalAnswer, fudgedFactorisation, equivalentFinalValue } = require('./verify.cjs');
+// C12-TS-SERVER-1 (FU-C12-VERIFY-LATEX): the key comparisons read LaTeX only for a request graded as Class 12 (q.examClass, stamped server-side
+// from the manifest family in routes/checkSolution.cjs). Absent (every Class 10 question) -> {} -> the old call, byte for byte.
+const c12Opt = (q) => (q && q.examClass === 12 ? { examClass: 12 } : {});
+// C12-GRADER-RULES-1: Class 12 output formatting and the status/comment contradiction check (Class 12 results only).
+const c12Format = require('./c12Format.cjs');
 const { readEquations, atomsOf } = require('./chemEquation.cjs');
 // GRADER-SETUP-B-1 (owner rulings 12 Dec 2026): the status/comment contradiction check, ported from Class 12 to every class.
 const { statusContradiction } = require('./statusContradiction.cjs');
@@ -1119,7 +1124,7 @@ function workingNotShown(steps, q, { preCap = false } = {}) {
   // right, so the cap never gives back marks for working not shown that 7d will then type; 7d re-decides on final state.
   const lastWorked = [...live].reverse().find((s) => String(s.studentWork || '').trim()) || null;
   const answerEqualsKey = Boolean(preCap && lastWorked && q && String(q.finalAnswer || '').trim()
-    && equivalentFinalValue(lastWorked.studentWork, q.finalAnswer, { requireWorking: true }) === 'equivalent');
+    && equivalentFinalValue(lastWorked.studentWork, q.finalAnswer, { requireWorking: true, ...c12Opt(q) }) === 'equivalent');
   for (const u of live) {
     // review (lower priority): a blank step the model judged "incorrect" is handled like missing / unattempted here —
     // a correct step after it shows the answer was reached, so it is not a bare wrong answer (§4.1).
@@ -1493,6 +1498,156 @@ const FUDGED_LATER_ANNOTATION = 'This follows from a factorisation that does not
 const FUDGED_NOTE = 'Your factorisation does not multiply out to your own quadratic (which has no real roots), so the roots and the answer that follow from it cannot earn marks, even though the final number looks right. Check a factorisation by expanding it.';
 const ECF_AFTER_FLAG_ANNOTATION = 'Worked correctly from your own earlier value (error carried forward), so no further mark is lost here.';
 
+/* C12-GRADER-RULES-1 · OWNER RULINGS 12 Dec 2026 (1)(3)(4)(5) · CLASS 12 ONLY (called from the examClass === 12 block).
+   Live r9 Q4 (C12M-PYQ-2026-33a, 3 runs 2.5 / 3.5 / 4 against ~2): the student solved X = A⁻¹B where the system is AᵀX = B; the model
+   charged the set-up step (0, "conceptual") and then ticked the solving step at full marks ("✓ Calculated from wrong matrix formula").
+   Within ONE part, once a step is a WRONG SET-UP (mistakeType "conceptual", no marks), a LATER step of that part that still holds marks
+   earns nothing when it depends on the set-up. Dependency is read from explicit signals only:
+     - its comment says it was carried / worked from the earlier or wrong work (ECF, "carried forward", "from student's …", "resulting
+       from", "due to using …"), or names a wrong formula / method / matrix / system (c12Format.SETUP_WRONG);
+     - it is a check / verification step (ruling 3: a check applied to a wrong value earns nothing);
+     - it is the answer step (the last step with working) and the final values are wrong — the key comparison says 'mismatch' or the
+       model itself said finalAnswerCorrect: false (ruling 5: a wrong answer from a wrong method does not lose only ½).
+   A pure statement / presentation step is left to its own merits (except as the answer step). The loss is charged ONCE, on the set-up
+   step (zeroedBy, as the departure and fudged-factorisation ledgers). Without a set-up error, an answer step at FULL marks whose final
+   values the key comparison finds wrong loses ½ — unless an earlier value slip in its part explains it (CBSE ECF: copied / performed
+   slips still carry forward in Class 12). */
+const C12_DEPENDS = /\b(?:ECF|carr(?:y|ies|ied|ying)\b[^.;]{0,20}\bforward|carried-forward|follows? (?:correctly )?from|(?:from|using|with|on|of|based on) (?:(?:the|your|this|that|their|his|her|student'?s|own)\s+){0,2}(?:earlier|previous|above|wrong|incorrect|carried|erroneous)\b|(?:from|using|with|on) (?:the )?(?:student'?s|your) (?:own )?\w+|(?:resulting|results?|arising|derived|obtained|computed|calculated) from|due to (?:the |using |solving |taking |applying )|because of (?:the )?(?:wrong|incorrect)|consistent with (?:your|the)|step \d+)/i;
+const C12_CHECK = /\b(?:verif\w*|check(?:s|ed|ing)?|cross-check\w*)\b/i;
+const C12_STATEMENT = /^\s*(?:stat(?:e|es|ed|ing|ement)|conclu\w*|final statement|writing the (?:final )?(?:answer|conclusion|result)|hence\b)/i;
+const C12_SETUP_LATER_ANNOTATION = (n) => 'Uses the wrong set-up from step ' + n + ', so no marks (CBSE: cumulative error from a wrong method earns nothing).';
+const C12_KEY_FINAL_ANNOTATION = 'Your final values do not match the correct answer — re-check this step.';
+const C12_ENDED = ['unattempted', 'missing', 'withdrawn'];
+/* Owner ruling 12 Dec 2026 (long-sheet eval TS12S-FM-01 Q35, both runs +2): a WRONG TECHNIQUE — a wrong integration / differentiation
+   (∫ dt/(20 + 2t) taken as log(20 + 2t), the ½ from the coefficient of t lost), a chain / product / quotient rule misapplied, a wrong
+   formula, rule or identity — is a wrong set-up ("conceptual"), never a "calculation" slip, whatever type the model gave it. Read from the
+   step's own comment; a comment that names an arithmetic / copying slip is left as the model typed it. */
+const C12_TECHNIQUE_CALC = /\bdivi(?:de|ded|ding|sion) by (?:the )?(?:coefficient|derivative)\b|\bcoefficient(?: of \w+)?(?: [^\s,.;:]+)? (?:omitted|missing|missed|dropped|ignored|forgotten|left out)\b|\b(?:missing|missed|omitt(?:ed|ing)|dropp(?:ed|ing)|forg(?:ot|otten|etting)|without)(?: (?:the|a))? (?:factor|coefficient|division)\b/i;
+const C12_CALCULUS = /integrat|differentiat|derivative|∫|\bd\/d[a-zθ]|\blog\b|\bln\b|chain rule/i;
+const C12_TECHNIQUE_ANY = /\b(?:misappl\w+|wrongly applied|incorrectly applied|not applied|ignored|forg(?:ot|otten|etting)|missing|missed|omitt(?:ed|ing)|without)\b[^.;]{0,30}?\b(?:chain|product|quotient) rule\b|\b(?:chain|product|quotient) rule\b[^.;]{0,30}?\b(?:misapplied|not applied|ignored|wrongly|incorrectly|missed|omitted|missing)\b|\b(?:wrong(?:ly)?|incorrect(?:ly)?) (?:integrat\w*|differentiat\w*|anti-?derivative|derivative|standard (?:integral|result|form)|formula|rule|identity)\b|\b(?:integration|differentiation|anti-?derivative|formula|rule|identity) (?:is |was )?(?:wrong|incorrect|misapplied)\b|\bmisappl\w+ (?:the )?(?:\w+ )?(?:rule|formula|identity)\b/i;
+/* Long-sheet Q29 (LPP): a wrong feasible region — region / shading / half-plane / inequality direction wrong, a corner point outside the
+   region, corner points taken from a wrong region — is a wrong set-up too ("correct corner points", "region correctly shaded" are not). */
+const C12_LPP_WRONG_REGION = /\b(?:wrong(?:ly)?|incorrect(?:ly)?|mistaken(?:ly)?)\s+(?:[\w-]+\s+){0,2}?(?:feasible region|region|shading|shaded|half-planes?|inequalit(?:y|ies)|corner points?)\b|\b(?:feasible region|region|shading|shaded region|half-planes?|inequalit(?:y|ies)|inequality signs?)\b(?:(?!\bbut\b|\bhowever\b|\byet\b)[^.;]){0,40}?\b(?:wrong(?:ly)?|incorrect(?:ly)?|mistaken(?:ly)?|violat\w*|revers\w*|flipped)\b|\b(?:not (?:in|inside|within)|outside) the feasible region\b|\binfeasible (?:point|corner|vertex)\b|\bwrong side of\b/i;
+const C12_ARITH_SLIP = /\b(?:arithmetic|copied|copying|miscop\w*|transcri\w*|misread|slip|written as)\b/i;
+// review of #2083: "Chain rule applied correctly, but 2·3 written as 5" names the technique only to say it was RIGHT — never a retype.
+const C12_TECHNIQUE_RIGHT = /\b(?:chain|product|quotient) rule (?:is |was )?(?:applied |used )?correctly\b|\bcorrect(?:ly)? (?:applied |used |application of )?(?:the )?(?:chain|product|quotient) rule\b|\b(?:set up|applied|used|method) correctly\b/i;
+function c12TechniqueError(s) {
+  const ann = String(s.teacherAnnotation || '');
+  if (C12_ARITH_SLIP.test(ann) || C12_TECHNIQUE_RIGHT.test(ann)) return false;
+  return C12_TECHNIQUE_ANY.test(ann) || C12_LPP_WRONG_REGION.test(ann) || (C12_TECHNIQUE_CALC.test(ann) && C12_CALCULUS.test(ann + ' ' + String(s.correctedWorking || '')));
+}
+/* Re-review of #2101 (see the status-contradiction block): the second signal that must back a verdict word before a ✓ step loses its marks. */
+const C12_OPENS_VERDICT = /^\s*[✓✔√]?\s*(?:×|incorrect(?:ly)?\b|wrong(?:ly)?\b|not correct\b|erroneous\b)/i;
+function c12VerdictBacked(s, i, { q, raw, steps }) {
+  if (s.mistakeType) return true;
+  if (typeof s.correctedWorking === 'string' && s.correctedWorking.trim()) return true;
+  const ann = String(s.teacherAnnotation || '');
+  const firstClause = ann.split(/[;.]/)[0];
+  if (C12_OPENS_VERDICT.test(ann) && !/\bcorrect(?:ly)?\b/i.test(firstClause)) return true; // not "Wrong options eliminated correctly"
+  let last = -1;
+  steps.forEach((t, j) => { if (!C12_ENDED.includes(t.status) && String(t.studentWork || '').trim()) last = j; });
+  if (i === last) {
+    // Third review of #2101 (Note A): the key comparison is preferred where a key exists; the model's finalAnswerCorrect: false counts only
+    // when the key does not MATCH (it is false on hundreds of ✓ full-marks last steps in the golden replies).
+    const kc = q && q.finalAnswer ? compareFinalAnswer(String((raw && raw.studentFinalAnswer) || '') || s.studentWork || '', q.finalAnswer, { examClass: 12 }) : 'skip';
+    if (kc === 'mismatch') return true;
+    if (kc !== 'match' && raw && (raw.finalAnswerCorrect === false || raw.finalAnswerCorrect === 'false')) return true;
+  }
+  return false;
+}
+/* Owner ruling 12 Dec 2026: a LATER PART that uses a wrong result of an earlier part loses those marks (no ECF across parts) unless the
+   earlier error is a copied / performed slip. Across parts only the model's explicit carried-forward signals are read (ECF, "carried",
+   "from the student's general solution", "using the result of part (ii)") — an independent later part is marked on its merits. */
+const C12_CROSS_PART = /\bcarried\b|\b(?:using|from|with|based on|uses?|on) (?:the )?(?:result|value|answer|solution|expression|equation|constant)s? (?:of|from|in|obtained in) (?:part|\(?[ivx]+\)|step)|\bstudent'?s (?:own )?(?:general solution|solution|result|value|answer|expression|equation|constant|integrated|K\b)/i;
+/* Review of #2083: a step typed "conceptual" for something NOT WRITTEN ("Did not state that A⁻¹ exists since |A| ≠ 0", "reason missing") is an
+   omission, not a wrong set-up: the later correct steps do not depend on it and keep their marks. */
+const C12_OMISSION = /\b(?:did not|didn't|does not|doesn't|not|forgot to|failed to) (?:state|write|mention|give|justify|explain|include|label|name)\b|\bnot (?:stated|written|mentioned|justified|labelled|labeled)\b|\b(?:statement|reason|justification|explanation|condition|conclusion|mention)s?\b[^.;]{0,40}?\b(?:is |was |are |were )?(?:missing|omitted|absent|not (?:given|written|stated))\b|\b(?:missing|omitted|no) (?:statement|reason|justification|explanation|mention|condition|conclusion)s?\b/i;
+const c12IsSetUp = (s) => s.mistakeType === 'conceptual' && String(s.studentWork || '').trim() && !C12_OMISSION.test(String(s.teacherAnnotation || '')) && (!(Number(s.marksAwarded) > 0) || s._c12Technique);
+/* Review of #2083: a later part that uses a result the QUESTION GIVES ("show that …", "prove that …", "using the given result") is never
+   zeroed for an error in the earlier part — the student may use the given result whatever they wrote above. */
+const C12_GIVEN_RESULT = /\bgiven\b|\b(?:show|prove|verify)(?:n|d)? that\b|\bas shown\b/i;
+const C12_CROSS_PART_ANNOTATION = (n) => 'Built on the wrong result of step ' + n + ' in an earlier part, so no marks (a later part using a wrong earlier result earns nothing).';
+function c12SetUpDependents(steps, { q, raw, zeroedBy, departures, onZero }) {
+  if (!steps.length || (departures && departures.length)) return null;
+  steps.forEach((s, i) => {
+    if (zeroedBy.has(i) || s._flagged || C12_ENDED.includes(s.status) || !(VALUE_SLIPS.has(s.mistakeType) || s.mistakeType === 'conceptual')) return;
+    if (!(Number(s.marksAwarded) < s._available || s.marksDeducted > 0)) return;
+    if (c12TechniqueError(s)) {
+      s.mistakeType = 'conceptual';
+      // a named wrong technique / region is a set-up even where the step kept part of its marks (Q29: the lines drawn earn ½)
+      Object.defineProperty(s, '_c12Technique', { value: true, enumerable: false, configurable: true, writable: true });
+    }
+  });
+  let fi = -1;
+  steps.forEach((s, i) => { if (!C12_ENDED.includes(s.status) && String(s.studentWork || '').trim()) fi = i; });
+  let keyCheck = 'skip';
+  if (q && q.finalAnswer && fi >= 0) keyCheck = compareFinalAnswer(String((raw && raw.studentFinalAnswer) || '') || steps[fi].studentWork || '', q.finalAnswer, { examClass: 12 });
+  const statedWrong = raw && (raw.finalAnswerCorrect === false || raw.finalAnswerCorrect === 'false');
+  const finalWrong = keyCheck === 'mismatch' || (statedWrong && keyCheck !== 'match');
+  const setUpOf = new Map(); // part -> index of its first wrong set-up
+  const zeroed = [];
+  let lastSetUp = -1; // the latest wrong set-up so far, any part (for a later part built on it)
+  steps.forEach((s, i) => {
+    if (zeroedBy.has(i) || C12_ENDED.includes(s.status)) return;
+    const k = partKey(s.part);
+    if (!setUpOf.has(k)) {
+      if (c12IsSetUp(s)) { setUpOf.set(k, i); lastSetUp = i; return; }
+      // a later part: a step credited only because it carries the earlier part's wrong result earns nothing
+      if (lastSetUp >= 0 && partKey(steps[lastSetUp].part) !== k && Number(s.marksAwarded) > 0) {
+        const ann = String(s.teacherAnnotation || '');
+        // (a "Stating the particular solution" step counts here: across parts only an explicit carried-forward signal is read)
+        const givenResult = C12_GIVEN_RESULT.test(ann) || C12_GIVEN_RESULT.test(String((q && q.questionText) || ''));
+        if (!s.mistakeType && !givenResult && (C12_DEPENDS.test(ann) || C12_CROSS_PART.test(ann) || c12Format.SETUP_WRONG.test(ann))) {
+          s.marksAwarded = 0;
+          s.status = 'incorrect';
+          s._ecf = false;
+          s._flagged = true;
+          s.teacherAnnotation = '× ' + C12_CROSS_PART_ANNOTATION(steps[lastSetUp].stepNumber != null ? steps[lastSetUp].stepNumber : lastSetUp + 1);
+          Object.defineProperty(s, '_c12SetUpOf', { value: lastSetUp, enumerable: false, configurable: true, writable: true });
+          zeroedBy.set(i, lastSetUp);
+          zeroed.push(i);
+        }
+      }
+      return;
+    }
+    if (!(Number(s.marksAwarded) > 0)) return;
+    const ann = String(s.teacherAnnotation || '');
+    const desc = String(s.description || '');
+    const statement = s.mistakeType === 'presentation' || C12_STATEMENT.test(desc);
+    const answerStep = i === fi && finalWrong;
+    // review of #2083: a check / verification step is zeroed only when it verifies the carried wrong value (its comment says so — C12_DEPENDS),
+    // (a dependent step of this set-up was already zeroed above it in the part), never merely for being a check after an unrelated wrong step
+    const checksCarried = (C12_CHECK.test(desc) || C12_CHECK.test(ann)) && zeroed.some((j) => j < i && partKey(steps[j].part) === k && steps[j]._c12SetUpOf === setUpOf.get(k));
+    const depends = answerStep || (!statement && (C12_DEPENDS.test(ann) || c12Format.SETUP_WRONG.test(ann) || checksCarried));
+    if (!depends) return;
+    const si = setUpOf.get(k);
+    s.marksAwarded = 0;
+    s.status = 'incorrect';
+    s.mistakeType = null;
+    s._ecf = false;
+    s._flagged = true;
+    s.teacherAnnotation = '× ' + C12_SETUP_LATER_ANNOTATION(steps[si].stepNumber != null ? steps[si].stepNumber : si + 1);
+    Object.defineProperty(s, '_c12SetUpOf', { value: si, enumerable: false, configurable: true, writable: true });
+    zeroedBy.set(i, si);
+    zeroed.push(i);
+  });
+  let keyHalf = null;
+  if (keyCheck === 'mismatch' && fi >= 0 && !zeroedBy.has(fi)) {
+    const f = steps[fi];
+    const k = partKey(f.part);
+    const slipBefore = steps.some((t, j) => j < fi && partKey(t.part) === k && VALUE_SLIPS.has(t.mistakeType) && (Number(t.marksAwarded) < t._available || t.marksDeducted > 0));
+    if (!setUpOf.has(k) && !slipBefore && f._available > 0 && Number(f.marksAwarded) >= f._available) {
+      f.marksAwarded = half(f.marksAwarded - 0.5);
+      f.status = f.marksAwarded > 0 ? 'partial' : 'incorrect';
+      f.teacherAnnotation = (f.marksAwarded > 0 ? '½ ' : '× ') + C12_KEY_FINAL_ANNOTATION;
+      f._flagged = true;
+      keyHalf = fi;
+    }
+  }
+  if (zeroed.length || keyHalf !== null) onZero();
+  return { zeroed, keyHalf, keyCheck };
+}
+
 /** PR-2b: a rubric point that states the very value the arithmetic check found WRONG was derived
  *  from the student's answer, not the question (GS-M12-a: "Evaluating R² − r² = 8 … (1)", where
  *  1232/308 is 4) — it is dropped rather than shown as the scheme. */
@@ -1567,9 +1722,9 @@ function restoreEquivalentFinalAnswer(steps, { q, raw, zeroedBy, finalAnswerCorr
   if (lostHere && (!VALUE_COMPLAINT.test(String(s.teacherAnnotation || '')) || NOT_A_VALUE_COMPLAINT.test(String(s.teacherAnnotation || '')))) return null;
   if ((s.mistakeType === 'calculation' || s.mistakeType === 'silly') && /\n/.test(String(s.studentWork).trim())) return null;
   if (falseEqualities(s.studentWork, { quoted: true, source: q.textAnswer }).length) return null;
-  if (equivalentFinalValue(s.studentWork, q.finalAnswer, { requireWorking: true }) !== 'equivalent') return null;
+  if (equivalentFinalValue(s.studentWork, q.finalAnswer, { requireWorking: true, ...c12Opt(q) }) !== 'equivalent') return null;
   const quoted = String((raw && raw.studentFinalAnswer) || '').trim();
-  if (quoted && equivalentFinalValue(quoted, q.finalAnswer) !== 'equivalent') return null;
+  if (quoted && equivalentFinalValue(quoted, q.finalAnswer, c12Opt(q)) !== 'equivalent') return null;
   if (lostHere) {
     s.marksAwarded = s._available;
     s.marksDeducted = 0;
@@ -1791,6 +1946,12 @@ function setupBWrongFinalAnswer(steps, { raw, zeroedBy, keyCheck, finalAnswerCor
 }
 
 function normaliseQuestionResult(q, raw, ctx = {}) {
+  // C12-GRADER-RULES-1 · Class 12 only: the model's \( \) delimiters come off before the checks and go back on at the end.
+  let c12Restore = null;
+  if (q && q.examClass === 12 && raw && typeof raw === 'object') ({ raw, restore: c12Restore } = c12Format.undelimitRaw(raw));
+  if (q && q.examClass === 12 && ctx && ctx.inventory && Array.isArray(ctx.inventory.firstLines)) {
+    ctx = { ...ctx, inventory: { ...ctx.inventory, firstLines: ctx.inventory.firstLines.map(c12Format.undelimit) } };
+  }
   const v2 = ctx.acceptsV2 === true;
   const totalMarks = Number(q.marks) > 0 ? Number(q.marks) : 1;
   const typed = String((q && q.textAnswer) || '').trim().length > 0;
@@ -2083,6 +2244,74 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
       s._flagged = true;
     });
     if (arithmeticFlags > 0) noFullMarks = true;
+    // C12-GRADER-RULES-1 (coordinator, live evals 12 Dec 2026) · CLASS 12 ONLY (q.examClass, stamped server-side). A step cannot be
+    // both ✓ and wrong (owner-facing). For a step marked "correct" (c12Format.statusContradiction):
+    //   - its OWN comment gives the verdict "wrong" (incorrect / error / mistake / slip …) and does not explain a carried-forward
+    //     value ⇒ the comment is believed: the value point is not earned (VALUE POINTS ARE EARNED OR NOT) — 0, "incorrect", ×.
+    //     Live df719ebb Q4 step 5: "✓ Incorrect final values due to solving AX = B instead of …" at 1.5/1.5.
+    //   - wrongness only implied ("should be …", "instead of …") AND a correctedWorking ⇒ −½, as the arithmetic flag above.
+    //   - a correction beside an otherwise correct step is dropped (COMMENTS_TRUTH: correctedWorking is for incorrect/partial steps).
+    //   - a genuine ECF tick ("correct working from your earlier value") keeps its marks; it is flagged only.
+    if (q && q.examClass === 12) {
+      // The OTHER direction (long-sheet TS12S-FM-01 Q24): a step at 0 / × whose own comment is a full positive judgement
+      // (c12Format.positiveComment) gets its marks back ONLY when nothing else says it is wrong: no mistake type, no correction, and —
+      // for the answer step — the key comparison does not find it wrong (nor the model's finalAnswerCorrect: false without a key match).
+      // Anything less is left as the model marked it and flagged "positive-comment" (logged, never a restore).
+      let lastWork = -1;
+      steps.forEach((s, i) => { if (!C12_ENDED.includes(s.status) && String(s.studentWork || '').trim()) lastWork = i; });
+      steps.forEach((s, i) => {
+        if (zeroedBy.has(i) || s._flagged || !(s._available > 0) || s.isDeparture || !String(s.studentWork || '').trim()) return;
+        const p = c12Format.positiveComment(s);
+        if (!p) return;
+        let blocked = !p.full || !!s.mistakeType || !!(s.correctedWorking && String(s.correctedWorking).trim());
+        if (!blocked && i === lastWork && q.finalAnswer) {
+          const kc = compareFinalAnswer(String((raw && raw.studentFinalAnswer) || '') || s.studentWork || '', q.finalAnswer, { examClass: 12 });
+          const saidWrong = raw && (raw.finalAnswerCorrect === false || raw.finalAnswerCorrect === 'false');
+          if (kc === 'mismatch' || (saidWrong && kc !== 'match')) blocked = true;
+        }
+        if (blocked) { s._statusContradiction = 'positive-comment'; return; }
+        s.marksAwarded = s._available;
+        s.marksDeducted = 0;
+        s.status = 'correct';
+        s.teacherAnnotation = '✓ ' + String(s.teacherAnnotation || '').replace(/^\s*[×✗✘xX]\s+/, '');
+        s._statusContradiction = 'restored';
+      });
+      steps.forEach((s, i) => {
+        if (zeroedBy.has(i) || s._flagged) return;
+        const c = c12Format.statusContradiction(s);
+        if (!c) return;
+        const text = String(s.teacherAnnotation || '').replace(/^\s*[✓✔√]\s*/, '');
+        // Re-review of #2101: in probability / statistics / finance "wrong", "incorrect", "invalid" are often the SUBJECT ("the probability that
+        // the result is incorrect", "3 correct and 2 wrong answers", "rejects the incorrect flat-rate method"). An explicit verdict downgrades
+        // a ✓ step only when a SECOND signal backs it: the model typed a mistake, gave a correction, the answer step's key comparison says
+        // mismatch (or the model's finalAnswerCorrect is false), or the comment OPENS with the verdict on the step itself. Else flag only.
+        if (c.explicit && !c.ecf && !c12VerdictBacked(s, i, { q, raw, steps })) {
+          s._statusContradiction = 'comment-says-wrong';
+          return;
+        }
+        if (c.explicit && !c.ecf) {
+          s.marksAwarded = 0;
+          s.status = 'incorrect';
+          s.teacherAnnotation = '× ' + text;
+          s._flagged = true;
+          s._statusContradiction = 'downgraded';
+          s._ecf = false; // the comment's own verdict stands: the CBSE 11 ECF restore below must not give these marks back (live r7 Q4)
+          noFullMarks = true;
+        } else if (c.weak && c.corrected && !c.ecf) {
+          s.marksAwarded = half(s.marksAwarded - 0.5);
+          s.status = s.marksAwarded > 0 ? 'partial' : 'incorrect';
+          s.teacherAnnotation = (s.marksAwarded > 0 ? '½ ' : '× ') + text;
+          s._flagged = true;
+          s._statusContradiction = 'downgraded';
+          s._ecf = false;
+          noFullMarks = true;
+        } else {
+          if (c.corrected) s.correctedWorking = null;
+          if (c.saysWrong) s._statusContradiction = c.ecf ? 'ecf-tick' : 'comment-says-wrong';
+        }
+      });
+      c12SetUpDependents(steps, { q, raw, zeroedBy, departures, onZero: () => { noFullMarks = true; } });
+    }
     // GRADER-SETUP-B-1 (B4; owner ruling 12 Dec 2026, CBSE marking instruction 6: no tick where no marks) — ported from
     // C12-GRADER-RULES-1's Class 12 block to EVERY class. A step cannot be both ✓ and wrong. For a step marked "correct"
     // (statusContradiction.cjs):
@@ -2092,7 +2321,8 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
     //   - a correction beside an otherwise correct step is dropped (COMMENTS_TRUTH: correctedWorking is for incorrect/partial steps).
     //   - a genuine ECF tick ("correct working from your earlier value") keeps its marks.
     // A downgraded step is not restored by the CBSE 11 follow-through below. Kill switch: GRADER_SETUP_B_DISABLED=1.
-    if (!setupBDisabled() && setupBTickEnabled(q)) {
+    // SYNC-TRUNK-2: a Class 12 question runs dev/class12's own block above (c12Format's two-signal detector, #2101) and never this one.
+    else if (!setupBDisabled() && setupBTickEnabled(q)) {
       steps.forEach((s, i) => {
         if (zeroedBy.has(i) || s._flagged) return;
         const c = statusContradiction(s);
@@ -2147,6 +2377,9 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
     // wrong set-up, not on a carried value — and a later copied / performed slip in that part does not re-open it.
     const setupB = !setupBDisabled();
     const setupInPart = new Set();
+    // SYNC-TRUNK-2: a Class 12 question (examClass 12, stamped server-side) keeps dev/class12's own option-B rules (C12-GRADER-RULES-1/2);
+    // trunk's SETUP-B B1/B3 below are Class 10's.
+    const c12Question = Boolean(q && q.examClass === 12);
     const mathsQuestion = isMathsSubject(ctx.subjectHint || raw.subject || q.subject);
     steps.forEach((s, i) => {
       if (zeroedBy.has(i) || ['withdrawn', 'unattempted', 'missing'].includes(s.status)) return;
@@ -2157,6 +2390,11 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
         // misconception, not a carried value (golden GS-SUP-01); presentation carries nothing.
         if (VALUE_SLIPS.has(s.mistakeType) && !depIdx.has(i) && (s.marksAwarded < s._available || s.marksDeducted > 0)) {
           if (!setupInPart.has(k)) slipInPart.add(k);
+        } else if (c12Question) {
+          // C12 · owner ruling 12 Dec 2026 (option B): a wrong set-up ("conceptual") closes follow-through for the rest of its part —
+          // the later working rests on the wrong set-up, not on a carried value. (SYNC-TRUNK-2: dev/class12's Class 12 rule, unchanged;
+          // setupInPart is never filled for a Class 12 question, so the slip line above is dev/class12's too.)
+          if (s.mistakeType === 'conceptual') slipInPart.delete(k);
         } else if (setupB && s.mistakeType === 'conceptual' && mathsQuestion && isValueSetUp(s)) {
           // ... and only when a LATER step of the part uses the value it produced (the set-up comes BEFORE what depends on it)
           const tokens = valueTokens(s.studentWork);
@@ -2165,7 +2403,12 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
         }
         return;
       }
-      if (setupB) {
+      if (c12Question) {
+        // Class 12: a step whose own comment says it is wrong (downgraded above) is not restored by follow-through.
+        if (s._statusContradiction === 'downgraded') return;
+        // Class 12 · owner ruling 12 Dec 2026 (3): a check / verification applied to a carried wrong value is not restored either.
+        if (C12_CHECK.test(String(s.description || '')) || C12_CHECK.test(String(s.teacherAnnotation || ''))) return;
+      } else if (setupB) {
         // B4: a step whose own comment says it is wrong (downgraded above) is not restored by follow-through.
         if (s._statusContradiction === 'downgraded') return;
         // B3: a verification / check step applied to a carried wrong value verifies nothing — it is not restored either.
@@ -2235,13 +2478,15 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
     // C4.2 · the stored final answer, compared before full marks are allowed.
     if (q.finalAnswer) {
       const last = [...steps].reverse().find((s) => s.studentWork) || null;
-      keyCheck = compareFinalAnswer(raw.studentFinalAnswer || (last && last.studentWork) || '', q.finalAnswer);
+      keyCheck = compareFinalAnswer(raw.studentFinalAnswer || (last && last.studentWork) || '', q.finalAnswer, c12Opt(q));
       if (keyCheck === 'mismatch') { noFullMarks = true; finalAnswerCorrect = false; }
     }
     if (finalAnswerCorrect === false) noFullMarks = true;
     // GRADER-SETUP-B-1 (B5, owner ruling 12 Dec 2026): a WRONG final answer that no recorded copied / performed slip explains
     // earns 0 on the step that states it (its answer marks), not only the −½ cap below.
-    if (!setupBDisabled()) setupBWrongFinalAnswer(steps, { raw, zeroedBy, keyCheck, finalAnswerCorrect, departures, fudged, arithmeticFlags });
+    // SYNC-TRUNK-2: not on a Class 12 question — dev/class12 has no B5 (its Note A rule reads finalAnswerCorrect:false only with a
+    // key comparison ≠ match); whether Class 12 adopts B5 is an open question in the PR.
+    if (!setupBDisabled() && !(q && q.examClass === 12)) setupBWrongFinalAnswer(steps, { raw, zeroedBy, keyCheck, finalAnswerCorrect, departures, fudged, arithmeticFlags });
     const cap = noFullMarks ? Math.max(0, totalMarks - 0.5) : totalMarks;
     // CBSE 11 · ECF steps earn what they could earn, within the room the question's cap leaves
     // (so an over-allocated model ledger is never inflated by the restoration).
@@ -2306,6 +2551,17 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
       let carried = 0;
       zeroedBy.forEach((src, j) => { if (src === fudged.index) carried += Math.max(0, steps[j]._available - steps[j].marksAwarded); });
       f.marksDeducted = half(half(Math.max(0, f._available - f.marksAwarded)) + carried);
+    }
+    // C12-GRADER-RULES-1: the steps zeroed below a wrong set-up (c12SetUpDependents) are charged ONCE, on the set-up step.
+    if (q && q.examClass === 12) {
+      const sources = new Set();
+      steps.forEach((t) => { if (t._c12SetUpOf != null) sources.add(t._c12SetUpOf); });
+      for (const si of sources) {
+        const f = steps[si];
+        let carried = 0;
+        steps.forEach((t) => { if (t._c12SetUpOf === si) carried += Math.max(0, t._available - t.marksAwarded); });
+        f.marksDeducted = half(half(Math.max(0, f._available - f.marksAwarded)) + carried);
+      }
     }
     if (departures.length === 0) {
       const lost = half(totalMarks - marksAwarded);
@@ -2529,6 +2785,12 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
       isDeparture: s.isDeparture,
       isReturn: s.isReturn,
     };
+    // C12-GRADER-RULES-1 · Class 12 only: maths in the text fields is delimited \( \) for the app's MathText (done here, deterministically — the prompt does not ask the model to), and a
+    // step whose comment contradicts its status carries the flag. A Class 10 step is emitted exactly as before.
+    if (q && q.examClass === 12) {
+      for (const k of ['studentWork', 'correctedWorking', 'teacherAnnotation']) base[k] = c12Format.display(base[k], c12Restore);
+      if (s._statusContradiction) base.statusContradiction = s._statusContradiction;
+    }
     if (v2) {
       base.part = s.part;
       base.marksAvailable = s.status === 'withdrawn' ? 0 : s._available;
@@ -2550,7 +2812,7 @@ function normaliseQuestionResult(q, raw, ctx = {}) {
     percentage: Math.round((marksAwarded / totalMarks) * 100),
     annotatedSteps: outSteps,
     mistakeSummary,
-    teacherNote: note,
+    teacherNote: q && q.examClass === 12 ? c12Format.display(note, c12Restore) : note,
     questionDepartureError: departures.length > 0,
     objective: questionIsObjective,
   };

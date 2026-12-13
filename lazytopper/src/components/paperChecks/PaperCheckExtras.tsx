@@ -19,6 +19,7 @@ import {
   type PaperChecksStatus,
 } from "../../lib/checksPolicy/checksPolicy";
 import { seriesPaperKeyOfWorksheetId } from "../../lib/testSeries/testSeries";
+import { c12PaperKeyOfWorksheetId } from "../../lib/testSeriesC12/c12Access";
 import type { BoardPassChecks, TestSeriesFreeTest, TestSeriesStatus } from "../../services/packs";
 import { fetchMyMarkingReports, reportStatusLine, type MarkingReportRow, type MyMarkingReport } from "./markingReportsClient";
 import ReportIssueSheet from "./ReportIssueSheet";
@@ -41,8 +42,10 @@ export interface MineChecks {
 /** Which status and key this student's checks on this paper are counted under (display only). PURE. */
 export function paperChecksView(mine: MineChecks | null, worksheetId: string, premium: boolean): { status: PaperChecksStatus; key: string; boardPass: boolean } | null {
   if (!mine) return null;
-  const seriesKey = seriesPaperKeyOfWorksheetId(worksheetId);
-  if (premium) {
+  // C12-CHECKS-1: a Class 12 paper is counted on its own Class 12 product (never the Board Pass, whatever the caller's tier).
+  const c12Key = c12PaperKeyOfWorksheetId(worksheetId);
+  const seriesKey = c12Key ?? seriesPaperKeyOfWorksheetId(worksheetId);
+  if (premium && !c12Key) {
     const key = boardPassKeyFor(worksheetId, seriesKey);
     return mine.boardPassChecks && key ? { status: mine.boardPassChecks, key, boardPass: true } : null;
   }
@@ -93,7 +96,15 @@ export default function PaperCheckExtras({
   const reload = useCallback(() => setBump((n) => n + 1), []);
   useEffect(() => {
     let live = true;
-    const read = loadMine ?? (async () => (await import("../../services/packs")).fetchMyPacks());
+    const c12Key = c12PaperKeyOfWorksheetId(worksheetId);
+    // C12-CHECKS-1: a Class 12 paper reads ITS product's state (GET /api/packs/mine?c12=1), never the Class 10 fetch.
+    const readC12 = async (): Promise<MineChecks | null> => {
+      const { readC12Ownership } = await import("../../lib/testSeriesC12/c12Ownership");
+      const o = await readC12Ownership(c12Key!.startsWith("TS12S-") ? "standard" : "applied");
+      if (!o) return null;
+      return { ...(o.owns && o.status ? { testSeries: o.status as TestSeriesStatus } : {}), ...(o.freeTest ? { freeTest: o.freeTest as TestSeriesFreeTest } : {}) };
+    };
+    const read = loadMine ?? (c12Key ? readC12 : async () => (await import("../../services/packs")).fetchMyPacks());
     read().then((m) => live && setMine(m), () => undefined);
     return () => {
       live = false;
@@ -104,7 +115,10 @@ export default function PaperCheckExtras({
   const counts = view ? checksOnPaper(view.status, view.key) : null;
   const offer = view ? recheckOffered(view.status, view.key) : false;
   // The report button: once the policy is live (the client's switch) or the server already speaks it for this student.
-  const reportOn = checksPolicyLive() || Boolean(view && view.status.policy);
+  // C12-CHECKS-2: on a Class 12 paper only when the student's OWN Class 12 state counts it (owned product / their free test) - the
+  // server accepts a Class 12 report only then (the Board Pass never covers a Class 12 paper).
+  const isC12 = c12PaperKeyOfWorksheetId(worksheetId) !== null;
+  const reportOn = isC12 ? Boolean(view) && (checksPolicyLive() || Boolean(view?.status.policy)) : checksPolicyLive() || Boolean(view && view.status.policy);
   // The student's reports are read ONLY when reporting is on: a dormant build (no cutoff) makes no new request at all.
   useEffect(() => {
     if (!reportOn) return undefined;

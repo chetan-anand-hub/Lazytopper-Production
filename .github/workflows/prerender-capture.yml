@@ -130,11 +130,21 @@ jobs:
       # a build-time flag (Welcome.tsx START_URL): unset, the captured page would link to
       # /sign-up while production links to /check-improve, and crawlers would read the
       # wrong CTA. `staticBodies.guard.test.ts` pins the committed landing's CTA.
+      #
+      # C12-LAUNCH-FLAGS-1 (13 Dec 2026) — two more production flags, mirrored here in the same PR as the Production
+      # change (OR-A1-5): VITE_CHECKS_POLICY_CUTOFF_MS (already set in Vercel Production; the selling pages' checks
+      # wording switches on it) and VITE_TS_C12_ENABLED (set in Production at the Class 12 launch merge; the /pricing
+      # Class 12 line). VITE_C12_LANDING_STRIP (the landing's Class 12 strip, measured to fit PERF-3 once ENV-OBJECT-1 freed
+      # the entry bytes) is set here ONLY together with Vercel Production; drop it from this list if Production does not set it.
+      # Keep this list in step with tests/e2e/buildEnv.json (its `_productionFlags` rule).
       - name: Build (no browser in this chain)
         if: steps.cls.outputs.docs_only != 'true'
         env:
           VITE_FREE_CHECK_ENABLED: "1"
           VITE_PAYMENTS_ENABLED: "1"
+          VITE_CHECKS_POLICY_CUTOFF_MS: "2026-12-13T03:00:00+05:30"
+          VITE_TS_C12_ENABLED: "1"
+          VITE_C12_LANDING_STRIP: "1"
         run: pnpm --filter lazytopper run build
 
       - name: Restore the date ledger
