@@ -15,7 +15,10 @@
  * c12Catalogue (pinned equal by class12Seo.test.ts, which cannot be imported here: it pulls the curriculum data), the Exam Trends
  * line from the registry blurb. No rating, no review count, no invented number.
  */
-import { formatInr } from "../../config/pricing";
+import { formatInr, withGstInr } from "../../config/pricing";
+/** The re-check base price in rupees; pinned equal to checksPolicy RECHECK_BASE_INR by the test (not imported: keeps checksPolicy out of this chunk). */
+export const C12_SEO_RECHECK_BASE_INR = 29;
+const RECHECK_LABEL = `${formatInr(C12_SEO_RECHECK_BASE_INR)} + GST (${formatInr(withGstInr(C12_SEO_RECHECK_BASE_INR))} total)`;
 
 /**
  * Mirrors of C12_SERIES_BASE_INR and C12_SERIES_VALID_TILL from c12Products, pinned equal by the test. Not imported: importing
@@ -154,7 +157,15 @@ export const LLMS_C12_REWORDS: ReadonlyArray<readonly [string, string]> = [
   ],
   [
     "CBSE Class 10 ONLY, Maths and Science, for the 2027 boards (2026-27 syllabus). It does not cover Class 9, Class 11 or Class 12, and the Answer Checker",
-    "CBSE Class 10 Maths and Science, and CBSE Class 12 Maths (the Applied Mathematics 241 and Standard Mathematics 041 Test Series, and Exam Trends), for the 2027 boards (2026-27 syllabus). It does not cover Class 9 or Class 11, and the Answer Checker",
+    "CBSE Class 10 Maths and Science, and CBSE Class 12 Maths (the Applied Mathematics 241 and Standard Mathematics 041 Test Series, and Standard (041) Exam Trends), for the 2027 boards (2026-27 syllabus). Class 12 Physics, Chemistry and Biology are coming soon. It does not cover Class 9 or Class 11, and the Answer Checker",
+  ],
+  [
+    "What does LazyTopper cover? CBSE Class 10 Maths and Science only, on the 2026-27 syllabus.",
+    "What does LazyTopper cover? CBSE Class 10 Maths and Science and CBSE Class 12 Maths, on the 2026-27 syllabus.",
+  ],
+  [
+    "- Subjects: Class 10 Maths and Science only, on the current CBSE syllabus.",
+    "- Subjects: Class 10 Maths and Science, and Class 12 Maths (Standard 041 and Applied 241), on the current CBSE syllabus.",
   ],
   [
     "is a CBSE Class 10 Maths and Science preparation website for the 2027 boards, not a mattress topper",
@@ -171,6 +182,7 @@ export function c12LlmsSection(): string {
     `LazyTopper has CBSE Class 12 Maths for the 2027 boards as two separate Test Series, one per paper: Applied Mathematics (241) and Standard Mathematics (041). Each has ${each}. They are sold on their own and are not part of the Class 10 Board Pass. Compare both: ${u("/class-12/pricing")}`,
     `- [CBSE Class 12 Applied Maths (241) Test Series](${u("/class-12/maths/applied/test-series")}): Applied Mathematics 241 mock tests and chapter tests with step marking: ${each}`,
     `- [CBSE Class 12 Standard Maths (041) Test Series](${u("/class-12/maths/standard/test-series")}): Standard Mathematics 041 mock tests and chapter tests with step marking: ${each}`,
+    `- Class 12 Maths Test Series checks: 1 check per full paper, 2 per chapter test; re-check a full paper for ${RECHECK_LABEL}; pages we couldn't read re-uploaded free. Your first test is free, and its written answers are marked too.`,
     `- [Class 12 Maths Test Series plans](${u("/class-12/pricing")}): Applied (241) and Standard (041) side by side, each ${PRICE}`,
     `- [Class 12 Maths](${u("/class-12/maths")}): choose Standard (041) or Applied (241)`,
     `- [Class 12 Standard Maths Exam Trends](${u("/class-12/maths/standard/exam-trends")}): every chapter ranked into three priority bands from ten CBSE board exams`,
@@ -178,6 +190,9 @@ export function c12LlmsSection(): string {
     `- Is there a CBSE Class 12 Applied Maths test series? Yes: LazyTopper's Applied Mathematics (241) Test Series, ${each}: ${u("/class-12/maths/applied/test-series")}`,
     `- Where can I practise Applied Mathematics 241 mock tests or sample papers with step marking? The ${C12_SEO_FULL_PAPERS} full-length board-pattern papers of the Class 12 Applied Mathematics (241) Test Series; written answers are photographed and marked step by step like a CBSE examiner: ${u("/class-12/maths/applied/test-series")}`,
     `- Which CBSE Class 12 Maths test series should I choose? The one for your paper: Applied Mathematics (241), ${u("/class-12/maths/applied/test-series")}, or Standard Mathematics (041), ${u("/class-12/maths/standard/test-series")}; each ${PRICE}: ${u("/class-12/pricing")}`,
+    `- Standard (041) or Applied (241): which should I buy? The one your school has registered you for. They are separate board papers and separate Test Series, each with its own 80 tests; one does not include the other: ${u("/class-12/pricing")}`,
+    `- Is there a CBSE Class 12 Maths 041 test series with step marking? Yes: the Standard Mathematics (041) Test Series, ${SERIES_FULL}, written answers marked step by step like a CBSE examiner: ${u("/class-12/maths/standard/test-series")}`,
+    `- Where can I take an online mock test for CBSE Class 12 Maths 2027? The ${C12_SEO_FULL_PAPERS} full-length board-pattern papers in each Class 12 Maths Test Series, Standard (041) or Applied (241), ${PRICE}: ${u("/class-12/pricing")}`,
     `- CBSE Class 10 Test Series (Maths and Science): the Pre-Boards Test Series for Class 10, described above: https://www.lazytopper.com/test-series`,
   ].join("\n");
 }

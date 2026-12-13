@@ -66,7 +66,7 @@ describe("BottomNav 5th tab — Pricing / Me", () => {
     setMatchMediaMatches(false);
     renderNav("/browse");
     for (const l of [...LABELS, "Pricing"]) expect(screen.getByText(l)).toBeInTheDocument();
-    expect(screen.queryByText("Me")).toBeNull();
+    expect(screen.queryByText("Progress")).toBeNull();
   });
 
   it("Pricing goes to /pricing?source=bottom-nav and fires nav_pricing_tap", async () => {
@@ -93,7 +93,7 @@ describe("BottomNav 5th tab — Pricing / Me", () => {
       sub.value = v;
       renderNav("/browse");
       expect(screen.getByText("Pricing")).toBeInTheDocument();
-      expect(screen.queryByText("Me")).toBeNull();
+      expect(screen.queryByText("Progress")).toBeNull();
     }
   });
 
@@ -111,8 +111,8 @@ describe("BottomNav 5th tab — Pricing / Me", () => {
     sub.value = { tier: "premium", plan: "pass_till_boards" };
     renderNav("/me");
     expect(screen.queryByText("Pricing")).toBeNull();
-    expect(screen.getByText("Me").closest("button")!.style.color).toBe("rgb(52, 178, 119)");
-    fireEvent.click(screen.getByText("Me"));
+    expect(screen.getByText("Progress").closest("button")!.style.color).toBe("rgb(52, 178, 119)");
+    fireEvent.click(screen.getByText("Progress"));
     await waitFor(() => expect(screen.getByTestId("loc")).toHaveTextContent("/me"));
   });
 
@@ -121,11 +121,11 @@ describe("BottomNav 5th tab — Pricing / Me", () => {
     auth.user = { uid: "u1" };
     renderNav("/browse"); // cache is the Basic default
     expect(screen.getByText("Pricing")).toBeInTheDocument();
-    expect(screen.queryByText("Me")).toBeNull();
+    expect(screen.queryByText("Progress")).toBeNull();
     act(() => {
       emitHydrated("u1", { tier: "premium", plan: "pass_till_boards" });
     });
-    expect(screen.getByText("Me")).toBeInTheDocument();
+    expect(screen.getByText("Progress")).toBeInTheDocument();
     expect(screen.queryByText("Pricing")).toBeNull();
   });
 

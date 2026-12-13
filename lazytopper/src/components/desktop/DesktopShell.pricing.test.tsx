@@ -50,7 +50,7 @@ describe("DesktopShell — Pricing in the left panel", () => {
     expect(link("Pricing")!.getAttribute("href")).toBe("/pricing?source=sidebar");
     const labels = Array.from(container.querySelectorAll("nav a, nav button")).map((el) => el.textContent);
     expect(labels.indexOf("Pricing")).toBe(labels.indexOf("Answer Checker") + 1);
-    expect(labels.indexOf("Me / Progress")).toBe(labels.indexOf("Pricing") + 1);
+    expect(labels.indexOf("Progress & results")).toBe(labels.indexOf("Pricing") + 1);
     fireEvent.click(link("Pricing")!);
     expect(track).toHaveBeenCalledWith("sidebar");
   });
@@ -60,7 +60,7 @@ describe("DesktopShell — Pricing in the left panel", () => {
     subState.value = TRIAL;
     renderShell("/");
     expect(link("Pricing")).not.toBeNull();
-    expect(link("Me / Progress")).not.toBeNull();
+    expect(link("Progress & results")).not.toBeNull();
   });
 
   it("Board Pass holder: no Pricing, Me / Progress stays", () => {
@@ -68,6 +68,6 @@ describe("DesktopShell — Pricing in the left panel", () => {
     subState.value = PASS;
     renderShell("/");
     expect(link("Pricing")).toBeNull();
-    expect(link("Me / Progress")).not.toBeNull();
+    expect(link("Progress & results")).not.toBeNull();
   });
 });
