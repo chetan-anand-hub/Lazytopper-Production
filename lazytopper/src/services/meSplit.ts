@@ -8,7 +8,7 @@
 import type { RungTrend } from "./progressStore";
 import type { MistakeLogEntry } from "./mistakeLogService";
 import { mistakeLossByGroup, rungNamesWeakness } from "./progressReadModel";
-import { weakMarksOf } from "./miLossLedger";
+import { weakMarksOf } from "./weakMarks";
 
 const round1 = (n: number): number => Math.round(n * 10) / 10;
 
@@ -42,7 +42,7 @@ export function attemptedLostMarksOf(rung: RungTrend): number | null {
 
 // MI-FIX-1 — THE ONE WEAK-AREA RULE lives in the leaf module services/miLossLedger (the read
 // model asks it too, without an import cycle); re-exported here, Me's derivations' home.
-export { weakMarksOf, isWeakRung } from "./miLossLedger";
+export { weakMarksOf, isWeakRung } from "./weakMarks";
 export interface PaperSplit {
   available: number;
   secured: number;

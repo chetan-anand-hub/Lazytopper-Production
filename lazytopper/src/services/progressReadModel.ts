@@ -62,7 +62,7 @@ import {
   type MistakeLogEntry,
 } from "./mistakeLogService";
 import { isSafeEntry } from "./mistakeInsightsService";
-import { weakMarksOf } from "./miLossLedger";
+import { weakMarksOf } from "./weakMarks";
 import { getTutorTurnsFromCloud, tutorSessionCount, type TutorTurnEvent } from "./tutorSessionStore";
 import { entryMarksLost, groupMarks, isHabitOnlyEntry, mistakeGroupOf, type MistakeGroupKey } from "../lib/mistakeDisplay";
 
