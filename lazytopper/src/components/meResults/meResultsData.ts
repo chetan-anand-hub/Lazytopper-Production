@@ -8,11 +8,10 @@
 //     the account could be read at all - getSessionRecordsFromCloud never throws (it falls back to this device), so without the
 //     probe a failed read would look like "no results";
 //   - loadIqChecks(uid): the Important Questions page's own saved checks (device first, then the account's newest).
-// Display only: records are shown as the surfaces show them (subject from the paper's code, stored partials read as today).
+// Display only: records are listed with the subject their paper code encodes, as the surfaces list them.
 import { cloudHasAnySessionRecord, getSessionRecordsFromCloud } from "../../services/sessionRecords";
 import { loadIqChecks, type IqCheckRecord } from "../../services/importantQuestionsResults";
 import { withPaperSubjects } from "../../lib/paperSubject";
-import { recordsForDisplay } from "../../services/recordsForDisplay";
 import { iqScorecardRecord } from "../importantQuestions/iqResultsModel";
 import { buildMeResults, type MeResultRow } from "./meResultsModel";
 
@@ -35,7 +34,11 @@ export function readMeResults(uid: string, opts: { fresh?: boolean } = {}): Prom
       cloudHasAnySessionRecord(uid).catch(() => null),
       loadIqChecks(uid).catch((): IqCheckRecord[] => []),
     ]);
-    const shown = recordsForDisplay(withPaperSubjects(records));
+    // PERF-3: shown with the subject its code encodes (REVEAL-SUBJECT-1), as every list does. NOT through recordsForDisplay:
+    // importing it here split it into its own chunk whose name landed in the entry's preload map (measured +56 B raw). A
+    // Chapter Test / Full Mock list reads its stored partials through it; here such a paper shows its saved status, and the
+    // surface's own card (where the row opens) shows today's reading.
+    const shown = withPaperSubjects(records);
     return { rows: buildMeResults(shown, iq, iqScorecardRecord), accountRead: probe !== null };
   })();
   memo.set(uid, run);
