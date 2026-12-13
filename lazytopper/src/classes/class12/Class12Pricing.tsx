@@ -33,7 +33,7 @@ function PlanCard({ product, uid, authLoading }: { product: C12Product; uid: str
   const items = useMemo(() => c12SeriesItems(product), [product]);
   const { state, refresh } = useC12Ownership(uid, product);
   // C12-PAYFIRST-1: signed out, the same pay-first sheet as the Test Series page; sign-in-first and `?buy=` come back to THIS page.
-  const { buying, onBuy, sheet } = useC12Buy(product, uid, refresh, { returnPath: C12_PRICING_PATH, surface: C12_PRICING_SURFACE, authLoading, state });
+  const { buying, onBuy, sheet, rescue } = useC12Buy(product, uid, refresh, { returnPath: C12_PRICING_PATH, surface: C12_PRICING_SURFACE, authLoading, state });
   const cardRef = useRef<HTMLDivElement | null>(null);
   const owns = state.phase === "ready" && state.owns;
   return (
@@ -44,7 +44,7 @@ function PlanCard({ product, uid, authLoading }: { product: C12Product; uid: str
         </Link>
       </h2>
       <p className="lt-c12p-card__valid">Valid till {C12_SERIES_VALID_TILL}</p>
-      <OfferCard product={product} items={items} state={state} refresh={refresh} buying={buying} onBuy={onBuy} cardRef={cardRef} signedOut={!authLoading && !uid} />
+      <OfferCard product={product} items={items} state={state} refresh={refresh} buying={buying} onBuy={onBuy} cardRef={cardRef} signedOut={!authLoading && !uid} rescue={rescue} />
       {sheet}
       <Link className="lt-c12p-card__more" to={c12SeriesPath(product)} data-testid={`c12-pricing-details-${product}`}>
         {owns ? "Open your tests" : "See details"} &rarr;

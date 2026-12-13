@@ -253,3 +253,16 @@ describe("useCheckoutSlow (the second line)", () => {
     expect(result.current).toBe(false);
   });
 });
+
+describe("C12-PAYFIRST-1 · checkoutSurface", () => {
+  it("the Class 12 selling pages have their own names; Class 10 and unknown paths unchanged", async () => {
+    const { checkoutSurface } = await import("./checkoutTiming");
+    expect(checkoutSurface("/class-12/maths/standard/test-series")).toBe("c12_test_series_std");
+    expect(checkoutSurface("/class-12/maths/applied/test-series/")).toBe("c12_test_series_app");
+    expect(checkoutSurface("/class-12/pricing")).toBe("c12_pricing");
+    expect(checkoutSurface("/test-series")).toBe("test_series");
+    expect(checkoutSurface("/pricing")).toBe("pricing");
+    expect(checkoutSurface("/packs")).toBe("packs");
+    expect(checkoutSurface("/class-12/maths/standard")).toBe("other");
+  });
+});

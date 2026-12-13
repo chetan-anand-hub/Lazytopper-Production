@@ -10,7 +10,7 @@ import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { setMatchMediaMatches } from "../../test/setup";
 
 const auth = vi.hoisted(() => ({ user: null as null | { uid: string } }));
-const buy = vi.hoisted(() => ({ calls: [] as string[] }));
+const buy = vi.hoisted(() => ({ calls: [] as string[], next: [] as Array<Record<string, unknown>> }));
 const sheets = vi.hoisted(() => ({ who: [] as Array<Record<string, unknown>>, phone: [] as Array<Record<string, unknown>> }));
 const analytics = vi.hoisted(() => ({ checkout: vi.fn(), purchase: vi.fn() }));
 vi.mock("../../context/AuthContext", () => ({ useAuth: () => ({ user: auth.user, loading: false }) }));
@@ -19,7 +19,7 @@ vi.mock("../../lib/testSeriesC12/c12Checkout", async (orig) => ({
   ...(await orig<typeof import("../../lib/testSeriesC12/c12Checkout")>()),
   buyC12Series: async (product: string) => {
     buy.calls.push(product);
-    return { status: "paid", orderId: "order_S1", amountInr: 1768.82 };
+    return buy.next.shift() ?? { status: "paid", orderId: "order_S1", amountInr: 1768.82 };
   },
 }));
 vi.mock("../../lib/packs/packAnalytics", async (orig) => ({
@@ -107,6 +107,7 @@ afterEach(() => {
   mine.packs = [];
   mine.c12 = undefined;
   buy.calls.length = 0;
+  buy.next.length = 0;
   sheets.who.length = 0;
   sheets.phone.length = 0;
   analytics.checkout.mockClear();
@@ -277,6 +278,32 @@ describe("signed in", () => {
     fireEvent.click(within(sheet).getByTestId("paid-sheet-close"));
     await waitFor(() => expect(screen.queryByTestId("paid-sheet")).toBeNull());
   });
+
+  for (const url of ["/class-12/maths/standard/test-series", "/class-12/pricing"]) {
+    it(`${url}: a payment that FAILED and closed the sheet shows Class 10's rescue (Try again -> Razorpay; parent link -> the Class 12 page); a plain close stays quiet`, async () => {
+      payFirstWho();
+      auth.user = { uid: "u1" };
+      mine.c12 = { std: { owns: false }, app: { owns: false } };
+      buy.next.push({ status: "dismissed" }, { status: "dismissed", afterFailure: true });
+      renderAt(url);
+      const scope = url === "/class-12/pricing" ? within(await screen.findByTestId("c12-pricing-card-standard")) : screen;
+      fireEvent.click(await scope.findByTestId("c12-ts-buy"));
+      await waitFor(() => expect(buy.calls).toEqual(["standard"]));
+      expect(scope.queryByTestId("pay-rescue")).toBeNull(); // a plain close: quiet, as on Class 10
+      fireEvent.click(scope.getByTestId("c12-ts-buy"));
+      const card = await scope.findByTestId("pay-rescue");
+      const shared: string[] = [];
+      vi.stubGlobal("navigator", { ...window.navigator, userAgent: window.navigator.userAgent, share: async (d: { text: string }) => void shared.push(d.text) });
+      fireEvent.click(within(card).getByTestId("pay-rescue-ask-pack"));
+      await waitFor(() => expect(shared).toHaveLength(1));
+      expect(shared[0]).toContain("Class 12 Maths Test Series · Standard (041)");
+      expect(shared[0]).toContain("/class-12/maths/standard/test-series?buy=test_series_c12_std");
+      expect(shared[0]).not.toMatch(/Class 10|\/pricing/);
+      fireEvent.click(within(card).getByTestId("pay-rescue-retry"));
+      await waitFor(() => expect(buy.calls).toEqual(["standard", "standard", "standard"]));
+      await waitFor(() => expect(scope.queryByTestId("pay-rescue")).toBeNull());
+    });
+  }
 
   it("back from sign-in with ?buy=: the checkout resumes once ownership is known; an owner is never charged", async () => {
     payFirstWho();

@@ -25,6 +25,7 @@ import { chargedValueInr } from "../../config/pricing";
 import { inAppPayFirstHop } from "../../utils/inAppPayFirst";
 import { inAppPayGuard } from "../../utils/inAppPayGuard";
 import InAppPayChoice from "../../components/payRescue/InAppPayChoice";
+import PayRescueCard from "../../components/payRescue/PayRescueCard";
 import InAppPayGuardHost from "../../components/payRescue/InAppPayGuardHost";
 import { isParentPayFirstDisabled } from "../../components/payRescue/parentForward";
 import PayReturnResume from "../../components/payReturn/PayReturnResume";
@@ -193,6 +194,8 @@ export function useC12Buy(product: C12Product, uid: string | null, refresh: () =
   const [guest, setGuest] = useState<{ tap: boolean; mode: Exclude<C12PayFirstMode, null> } | null>(null);
   // PAID-SHEET-1 (as Class 10): the signed-in buyer's "Payment received" pop-up, for the order just verified.
   const [paid, setPaid] = useState<{ orderId: string; moved?: boolean } | null>(null);
+  // Owner ruling 1 Dec 2026 (as Class 10): a payment that FAILED and closed the sheet shows the rescue (Try again + the parent hand-off).
+  const [rescue, setRescue] = useState(false);
   const details: PackCheckoutDetails = { sku: info.sku, itemName: c12PayName(info.sku) ?? info.shortLabel, valueInr: info.baseInr };
   const onBuyRef = useRef<(o?: { resumed?: boolean }) => Promise<void>>(async () => undefined);
   const onBuy = async (o: { resumed?: boolean } = {}) => {
@@ -213,6 +216,7 @@ export function useC12Buy(product: C12Product, uid: string | null, refresh: () =
       return;
     }
     setBuying("busy");
+    setRescue(false);
     const attemptId = newCheckoutAttemptId();
     trackPackCheckout(details, { signedIn: true, ...(resumed ? { resumed: true } : {}), attemptId });
     // GST-AFTER-PAY-1 (as PacksShop): with the paid pop-up on, nothing stands between the Buy and Razorpay; the state + PIN come after.
@@ -222,6 +226,7 @@ export function useC12Buy(product: C12Product, uid: string | null, refresh: () =
     // PURCHASE-EVENT-1 (as Class 10): a server-verified payment is a sale - GA4 + Meta + Ads, once per order id; value = charged.
     if (out.status === "paid") trackPackPurchase({ ...details, valueInr: chargedValueInr(out.amountInr, details.valueInr), transactionId: out.orderId || attemptId });
     setBuying(out.status);
+    if (out.status === "dismissed" && out.afterFailure) setRescue(true); // a plain close stays quiet, as on Class 10
     if (out.status === "paid" && sheetOn) setPaid({ orderId: out.orderId });
     if (out.status === "paid" || out.status === "already_owned" || out.status === "pending") refresh();
   };
@@ -312,7 +317,16 @@ export function useC12Buy(product: C12Product, uid: string | null, refresh: () =
     />
   ) : null;
   // While a signed-in `?buy=` arrival waits for the claim / ownership re-read, the Buy shows busy (no second order from a tap).
-  return { buying: resuming && buying === "idle" ? ("busy" as Buying) : buying, onBuy, sheet };
+  const rescueCard: ReactNode = rescue ? (
+    <PayRescueCard
+      kind="pack"
+      buy={{ kind: "pack", sku: info.sku }}
+      packLabel={name}
+      onRetry={() => void onBuyRef.current()}
+      onClose={() => setRescue(false)}
+    />
+  ) : null;
+  return { buying: resuming && buying === "idle" ? ("busy" as Buying) : buying, onBuy, sheet, rescue: rescueCard };
 }
 
 /**
@@ -372,6 +386,7 @@ export function OfferCard({
   onBuy,
   cardRef,
   signedOut = false,
+  rescue = null,
 }: {
   product: C12Product;
   items: C12SeriesItems;
@@ -382,6 +397,8 @@ export function OfferCard({
   cardRef: React.RefObject<HTMLDivElement | null>;
   /** C12-PAYFIRST-1: a resolved signed-out visitor (auth done, no account). Absent/false: the card exactly as before. */
   signedOut?: boolean;
+  /** C12-PAYFIRST-1: Class 10's PayRescueCard after a failed payment closed the sheet (useC12Buy's `rescue`). */
+  rescue?: ReactNode;
 }) {
   const info = C12_PRODUCT_INFO[product];
   const total = items.chapters.length + items.mocks.length;
@@ -495,6 +512,7 @@ export function OfferCard({
         </p>
       )}
       <BuyStatus buying={buying} />
+      {rescue}
     </div>
   );
 }
@@ -630,7 +648,7 @@ function SeriesBody({ product }: { product: C12Product }) {
   const uid = signedIn ? (user?.uid ?? null) : null;
   const items = useMemo(() => c12SeriesItems(product), [product]);
   const { state, refresh } = useC12Ownership(uid, product);
-  const { buying, onBuy, sheet } = useC12Buy(product, uid, refresh, { authLoading, state });
+  const { buying, onBuy, sheet, rescue } = useC12Buy(product, uid, refresh, { authLoading, state });
   const [progress, setProgress] = useState<SeriesProgress | null>(null);
   useEffect(() => {
     if (authLoading || !signedIn || !user?.uid) {
@@ -797,6 +815,7 @@ function SeriesBody({ product }: { product: C12Product }) {
                   onBuy={onBuy}
                   cardRef={cardRef}
                   signedOut={!authLoading && !signedIn}
+                  rescue={rescue}
                 />
               )}
               <div className="lt-ts-me" data-testid="c12-ts-progress">

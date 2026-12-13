@@ -237,4 +237,18 @@ describe("instrumentRazorpay - CHECKOUT-LEAK-1", () => {
     await vi.waitFor(() => expect(outcomes()).toEqual(["opened", "returned_unpaid", "paid"]));
     expect(readRecentUnpaidOrder()).toBeNull();
   });
+
+  // C12-PAYFIRST-1: the owner's failure rule (1 Dec 2026) on the Class 12 selling pages - and never the Class 10 unpaid-order note there.
+  for (const path of ["/class-12/maths/standard/test-series", "/class-12/maths/applied/test-series", "/class-12/pricing"]) {
+    it(`C12 ${path}: one failure keeps the sheet; the SECOND closes it (-> the page's rescue); no Class 10 unpaid note`, async () => {
+      const { rz, ondismiss } = openSheet(path);
+      rz.fail.forEach((cb) => cb({ error: { code: "BAD_REQUEST_ERROR" } }));
+      expect(rz.closed).toBe(0);
+      rz.fail.forEach((cb) => cb({ error: { code: "BAD_REQUEST_ERROR" } }));
+      expect(rz.closed).toBe(1);
+      expect(ondismiss).toHaveBeenCalledTimes(1);
+      await vi.waitFor(() => expect(outcomes()).toEqual(["opened", "failed", "dismissed"]));
+      expect(readRecentUnpaidOrder()).toBeNull();
+    });
+  }
 });
