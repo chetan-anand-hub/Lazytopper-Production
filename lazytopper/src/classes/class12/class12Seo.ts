@@ -154,7 +154,15 @@ export const LLMS_C12_REWORDS: ReadonlyArray<readonly [string, string]> = [
   ],
   [
     "CBSE Class 10 ONLY, Maths and Science, for the 2027 boards (2026-27 syllabus). It does not cover Class 9, Class 11 or Class 12, and the Answer Checker",
-    "CBSE Class 10 Maths and Science, and CBSE Class 12 Maths (the Applied Mathematics 241 and Standard Mathematics 041 Test Series, and Exam Trends), for the 2027 boards (2026-27 syllabus). Class 12 Physics, Chemistry and Biology are coming soon. It does not cover Class 9 or Class 11, and the Answer Checker",
+    "CBSE Class 10 Maths and Science, and CBSE Class 12 Maths (the Applied Mathematics 241 and Standard Mathematics 041 Test Series, and Standard (041) Exam Trends), for the 2027 boards (2026-27 syllabus). Class 12 Physics, Chemistry and Biology are coming soon. It does not cover Class 9 or Class 11, and the Answer Checker",
+  ],
+  [
+    "What does LazyTopper cover? CBSE Class 10 Maths and Science only, on the 2026-27 syllabus.",
+    "What does LazyTopper cover? CBSE Class 10 Maths and Science and CBSE Class 12 Maths, on the 2026-27 syllabus.",
+  ],
+  [
+    "- Subjects: Class 10 Maths and Science only, on the current CBSE syllabus.",
+    "- Subjects: Class 10 Maths and Science, and Class 12 Maths (Standard 041 and Applied 241), on the current CBSE syllabus.",
   ],
   [
     "is a CBSE Class 10 Maths and Science preparation website for the 2027 boards, not a mattress topper",

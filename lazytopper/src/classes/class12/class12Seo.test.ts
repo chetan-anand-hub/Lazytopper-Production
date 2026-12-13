@@ -121,6 +121,9 @@ describe("C12-SEO-1 - Class 12 pages indexable at launch", () => {
   it("built llms.txt: adds the Class 12 section and re-words every 'Class 10 only' sentence (review N1)", () => {
     const out = withC12Llms(LLMS);
     expect(out).not.toContain("Class 11 or Class 12");
+    // Review #2120: no "Class 10 ... only" sentence survives anywhere in the built text, except the Answer Checker's own scope (it IS Class 10 only).
+    const stale = out.split("\n").filter((l) => !/Answer Checker/i.test(l)).flatMap((l) => l.split(/(?<=[.:;?])\s+/)).filter((x) => /Class 10\b[^.\n]*\bonly\b/i.test(x));
+    expect(stale, stale.join(" | ")).toEqual([]);
     expect(out).not.toMatch(/Class 10 only \(Maths and Science\)|Class 10 ONLY/);
     // The opening paragraph names both classes.
     const opening = out.split("\n").find((l) => l.startsWith("> ")) ?? "";
