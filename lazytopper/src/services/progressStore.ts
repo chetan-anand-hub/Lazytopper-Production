@@ -50,6 +50,13 @@ import {
   type SessionPerQuestionPayload,
 } from "./sessionRecords";
 import { getMistakeLogs, type MistakeLogEntry } from "./mistakeLogService";
+import {
+  classifyPointLoss,
+  entryForPoint,
+  indexEntriesByQid,
+  wonBackByPoint,
+  type PointLoss,
+} from "./miLossLedger";
 import { getActiveProgressUser } from "./studentProgressStore";
 // BANK-LEAN-1 (C4): the pure shape + predicates come from the bank-free module. The
 // bank-backed `conceptForQuestionId` is NOT imported statically — it is loaded with
@@ -61,6 +68,7 @@ import { resolveCanonicalSlug } from "../data/syllabus/canonicalTopicSlug";
 import { isBoardChapterKey } from "../config/syllabusUnits2026-27";
 import {
   MISTAKE_TYPE_LABEL,
+  entryMarksLost,
   isGradedQuestion,
   isLossOnlyNotAttempted,
   questionMarksLost,
@@ -304,6 +312,55 @@ interface MarkPoint {
   /** MI-MODE-MARKS-1 — marks on this point lost to a WRONG objective pick recorded attempt-only
    *  (see `GradedPoint.wrongObjective`). 0 / absent when none, or unknown. */
   wrongObjective?: number;
+  /** MI-FIX-1 — the point's ATTEMPTED loss by owner group (miLossLedger.classifyPointLoss) and
+   *  the knowledge marks a later answer won back. Absent on a point the ledger did not classify
+   *  (the device-local quick-glance path): its rung then carries no by-group figure at all. */
+  loss?: PointLoss;
+  wonBack?: number;
+}
+
+/** MI-FIX-1 — the by-group sums of classified points (see RungTrend.marksKnowledge). */
+interface GroupSums {
+  knowledge: number;
+  technique: number;
+  careless: number;
+  unrecorded: number;
+  wonBack: number;
+  classified: number;
+}
+
+function groupSumsOf(points: MarkPoint[]): GroupSums {
+  const out: GroupSums = { knowledge: 0, technique: 0, careless: 0, unrecorded: 0, wonBack: 0, classified: 0 };
+  for (const p of points) {
+    if (!((Number(p.available) || 0) > 0) || !p.loss) continue;
+    out.classified += 1;
+    out.knowledge += p.loss.knowledge;
+    out.technique += p.loss.technique;
+    out.careless += p.loss.careless;
+    out.unrecorded += p.loss.unrecorded;
+    out.wonBack += Math.min(Number(p.wonBack) || 0, p.loss.knowledge);
+  }
+  return out;
+}
+
+const r2m = (n: number): number => Math.round(n * 100) / 100;
+
+/** MI-FIX-1 — the rung's by-group fields, present only when EVERY measurable point was classified
+ *  (a mixed or unclassified set carries none: absence, never an invented 0). */
+function groupFieldsOf(points: MarkPoint[]): Pick<
+  RungTrend,
+  "marksKnowledge" | "marksTechnique" | "marksCareless" | "marksUnrecorded" | "marksKnowledgeWonBack"
+> {
+  const usable = points.filter((p) => (Number(p.available) || 0) > 0);
+  const g = groupSumsOf(usable);
+  if (usable.length === 0 || g.classified !== usable.length) return {};
+  return {
+    marksKnowledge: r2m(g.knowledge),
+    marksTechnique: r2m(g.technique),
+    marksCareless: r2m(g.careless),
+    marksUnrecorded: r2m(g.unrecorded),
+    marksKnowledgeWonBack: r2m(g.wonBack),
+  };
 }
 
 /** Marks % over a set of MarkPoints. null when nothing measurable (marksAvailable≤0).
@@ -566,6 +623,20 @@ export interface RungTrend {
    *  type, never "not attempted": a blank pick stays in `marksNotAttempted`). A legacy attempt
    *  with no `mode` is UNKNOWN and never counted here. Absent = none. */
   marksWrongObjective?: number;
+  /** MI-FIX-1 (owner rulings 13 Dec 2026) — marks rungs built by the cloud read, ADDITIVE OPTIONAL,
+   *  derived at READ time (services/miLossLedger; no stored record changes): the window's ATTEMPTED
+   *  loss by owner group — knowledge gap (conceptual), exam technique (presentation), careless
+   *  (calculation + silly), and unrecorded (no type on record: a wrong tap, a grade with no reason,
+   *  an old answer whose type is unknown). They sum to `attemptedLostMarksOf`. Not-attempted marks
+   *  are in none of them. ABSENT (never 0) on a rung whose points were not all classified.
+   *  The ONE weak-area rule reads them: services/meSplit `weakMarksOf`. */
+  marksKnowledge?: number;
+  marksTechnique?: number;
+  marksCareless?: number;
+  marksUnrecorded?: number;
+  /** MI-FIX-1 (R5) — of `marksKnowledge`, the marks a LATER fully-correct answer on the same
+   *  concept (or, for a gap whose concept is unknowable, the same chapter) won back. */
+  marksKnowledgeWonBack?: number;
 }
 
 /** Deduped mistakeLog readout — ENRICHMENT ONLY. Never feeds a before→now rate
@@ -744,7 +815,7 @@ export interface WrongObjectivePick {
  *  marks-denominated (unlike the mistake-type share rung — see buildMistakeTypeRung). */
 function marksTrend(points: MarkPoint[], key: string, label: string): RungTrend | null {
   const t = splitTrendOf(points);
-  return t ? { key, label, ...t } : null;
+  return t ? { key, label, ...t, ...groupFieldsOf(points) } : null;
 }
 
 // ── The unified graded-attempt stream ([FU-PROG-DATA-COMPLETENESS]) ──────────
@@ -769,6 +840,57 @@ interface GradedPoint {
    *  `questionId`, or a session record's synthetic `{ws|ct|fm}:{worksheetId}:q{n}` (the id its
    *  mistake entry carries). Evidence only (WindowedProgress.wrongObjectiveEvidence). */
   qid: string;
+  /** MI-FIX-1 — the answer's identity (a paper slot's synthetic id, else `att:{attemptId}`), the
+   *  attempt it belongs to, its concept evidence key (null when unknowable), its classified loss and
+   *  the knowledge marks later won back. Set only when the read builds the ledger. */
+  pid?: string;
+  attemptRef?: string;
+  conceptKey?: string | null;
+  loss?: PointLoss;
+  wonBack?: number;
+}
+
+/** MI-FIX-1 — what the unified stream needs to build the loss ledger (the cloud read passes it). */
+interface LedgerInputs {
+  rowOf: ConceptRowOf;
+  /** Paper slot id → bank id (aligned records only). */
+  bankIdBySessionQid: Record<string, string>;
+  /** Live mistake entries by question id — the FALLBACK type source for an answer with no v2 marks. */
+  entriesByQid: ReadonlyMap<string, readonly MistakeLogEntry[]>;
+}
+
+const PAPER_SLOT_QID = /^(ws|ct|fm|ci):(.+):q\d+(?:#\d+)?$/;
+
+/** MI-FIX-1 — an attempt's identity in the ledger: its paper slot id when it is one (the SAME id a
+ *  record row of that paper carries, so the two streams name it once), else its own attempt id. */
+function attemptPid(a: PracticeAttempt): string {
+  const qid = String(a.questionId || "").trim();
+  return PAPER_SLOT_QID.test(qid) ? qid : `att:${a.id || a.timestamp}:${qid}`;
+}
+
+function attemptRefOf(a: PracticeAttempt): string {
+  const m = PAPER_SLOT_QID.exec(String(a.questionId || "").trim());
+  return m ? `${m[1]}:${m[2]}` : `qp:${a.id || a.timestamp}`;
+}
+
+/** MI-FIX-1 — the paper slot id → bank id map over aligned records (the concept builder's rule). */
+function sessionBankIds(records: SessionRecord[], payloads: SessionPerQuestionPayload[]): Record<string, string> {
+  const out: Record<string, string> = {};
+  const payloadByRef = new Map<string, SessionPerQuestionPayload>();
+  for (const p of payloads) payloadByRef.set(p.ref, p);
+  for (const r of records) {
+    const prefix = SURFACE_QID_PREFIX[r.surface];
+    if (!prefix || !Array.isArray(r.questionIds) || r.questionIds.length === 0) continue;
+    const results = payloadByRef.get(r.perQuestionRef)?.response?.results;
+    if (!Array.isArray(results) || results.length !== r.questionIds.length) continue;
+    for (const res of results) {
+      const idx = Number(res.qNumber) - 1;
+      if (idx < 0 || idx >= r.questionIds.length) continue;
+      const bankId = String(r.questionIds[idx] || "").trim();
+      if (bankId) out[`${prefix}:${r.worksheetId}:q${res.qNumber}`] = bankId;
+    }
+  }
+  return out;
 }
 
 /** The synthetic per-question id prefix each session surface fans through
@@ -923,8 +1045,14 @@ function buildUnifiedGradedPoints(
   payloads: SessionPerQuestionPayload[],
   conceptForQuestionId: BankLookup,
   topicFilter?: string,
+  ledger?: LedgerInputs,
 ): GradedPoint[] {
   const points: GradedPoint[] = [];
+  const conceptOf = (bankId: string | null | undefined): string | null => {
+    if (!ledger || !bankId) return null;
+    const ref = ledger.rowOf(conceptForQuestionId(bankId));
+    return ref ? conceptEvidenceKey(ref) : null;
+  };
 
   // (1) Attempts — QP/HPQ (real bank ids), C&I, and the sessions' fanned questions.
   //     The dedup set collects EVERY attempt qid (even topic-filtered-out ones) so a
@@ -950,6 +1078,20 @@ function buildUnifiedGradedPoints(
       // pick with no MI entry. Read from the stored `mode`; an attempt without one is unknown.
       wrongObjective: a.mode === "mcq" && a.notAttempted !== true ? Math.max(0, aAvailable - aScored) : 0,
       qid,
+      ...(ledger
+        ? {
+            pid: attemptPid(a),
+            attemptRef: attemptRefOf(a),
+            conceptKey: conceptOf(PAPER_SLOT_QID.test(qid) ? ledger.bankIdBySessionQid[qid] : qid),
+            loss: classifyPointLoss({
+              available: aAvailable,
+              scored: aScored,
+              notAttempted: a.notAttempted === true ? Math.max(0, aAvailable - aScored) : 0,
+              v2: entryMarksLost(a),
+              entry: entryForPoint(ledger.entriesByQid, qid, a.timestamp),
+            }),
+          }
+        : {}),
     });
   }
 
@@ -980,28 +1122,73 @@ function buildUnifiedGradedPoints(
       const topicKey = bank?.topicKey ? canonicalKey(bank.topicKey) : recordTopic;
       if (topicFilter && topicKey !== topicFilter) continue;
       const rScored = Number(res.marksAwarded) || 0;
+      const slot = `${prefix}:${r.worksheetId}:q${res.qNumber}`;
+      const rNotAttempted = isLossOnlyNotAttempted(res) ? Math.max(0, available - rScored) : 0;
       points.push({
+        ...(ledger
+          ? {
+              pid: slot,
+              attemptRef: `${prefix}:${r.worksheetId}`,
+              conceptKey: conceptOf(r.questionIds[idx]),
+              loss: classifyPointLoss({
+                available,
+                scored: rScored,
+                notAttempted: rNotAttempted,
+                v2: questionMarksLost(res),
+                entry: entryForPoint(ledger.entriesByQid, slot, r.gradedAt),
+              }),
+            }
+          : {}),
         ts: r.gradedAt,
         scored: rScored,
         available,
         // REVEAL-SUBJECT-1: a record saved under the wrong subject counts under the subject its own code encodes.
         subject: repairRecordSubject(r).subject === "science" ? "science" : "maths",
         topicKey,
-        notAttempted: isLossOnlyNotAttempted(res) ? Math.max(0, available - rScored) : 0,
+        notAttempted: rNotAttempted,
         wrongObjective: wrongObjectivePickMarks(r.surface, res, bank),
-        qid: `${prefix}:${r.worksheetId}:q${res.qNumber}`,
+        qid: slot,
       });
+    }
+  }
+
+  // MI-FIX-1 (R5) — knowledge marks won back, per losing answer (miLossLedger.wonBackByPoint).
+  if (ledger) {
+    const won = wonBackByPoint(
+      points.map((p) => ({
+        pid: p.pid ?? "",
+        ts: p.ts,
+        available: p.available,
+        scored: p.scored,
+        knowledge: p.loss?.knowledge ?? 0,
+        conceptKey: p.conceptKey ?? null,
+        topicKey: p.topicKey,
+        attemptRef: p.attemptRef ?? "",
+      })),
+    );
+    for (const p of points) {
+      const w = p.pid ? won.get(p.pid) : undefined;
+      if (w) p.wonBack = w;
     }
   }
 
   return points;
 }
 
+/** MI-FIX-1 — the ledger facts of each answer by identity, for the concept / section builder. */
+type LedgerInfo = ReadonlyMap<string, { loss: PointLoss; wonBack: number }>;
+
+function ledgerInfoOf(points: GradedPoint[]): Map<string, { loss: PointLoss; wonBack: number }> {
+  const out = new Map<string, { loss: PointLoss; wonBack: number }>();
+  for (const p of points) if (p.pid && p.loss) out.set(p.pid, { loss: p.loss, wonBack: p.wonBack ?? 0 });
+  return out;
+}
+
 function buildSubjectRung(points: GradedPoint[]): RungTrend[] {
   const groups = new Map<"maths" | "science", MarkPoint[]>();
   for (const p of points) {
     const arr = groups.get(p.subject) ?? [];
-    arr.push({ ts: p.ts, scored: p.scored, available: p.available, notAttempted: p.notAttempted, wrongObjective: p.wrongObjective });
+    arr.push({ ts: p.ts, scored: p.scored, available: p.available, notAttempted: p.notAttempted, wrongObjective: p.wrongObjective, loss: p.loss, wonBack: p.wonBack });
     groups.set(p.subject, arr);
   }
   const out: RungTrend[] = [];
@@ -1018,7 +1205,7 @@ function buildTopicRung(points: GradedPoint[]): RungTrend[] {
     if (!p.topicKey) continue; // unresolvable topic → subject rung only (honest)
     const g = groups.get(p.topicKey) ?? { label: "", pts: [] };
     if (!g.label && p.topicLabel) g.label = p.topicLabel;
-    g.pts.push({ ts: p.ts, scored: p.scored, available: p.available, notAttempted: p.notAttempted });
+    g.pts.push({ ts: p.ts, scored: p.scored, available: p.available, notAttempted: p.notAttempted, loss: p.loss, wonBack: p.wonBack });
     groups.set(p.topicKey, g);
   }
   const out: RungTrend[] = [];
@@ -1044,6 +1231,7 @@ function buildConceptSectionRungs(
   conceptForQuestionId: BankLookup,
   rowOf: ConceptRowOf,
   topicFilter?: string,
+  info?: LedgerInfo,
 ): {
   concepts: ConceptRung[];
   sections: RungTrend[];
@@ -1063,8 +1251,23 @@ function buildConceptSectionRungs(
     scored: number,
     available: number,
     answer: { questionId: string; attemptRef: string },
+    pid?: string,
+    notAttempted = 0,
   ): void => {
     if (!(Number(available) > 0)) return;
+    // MI-FIX-1 — the answer's ledger facts (the unified stream's, by the same identity); an answer
+    // the unified stream did not carry is classified alone (no fallback entry, nothing won back).
+    const facts = info ? (pid ? info.get(pid) : undefined) ?? {
+      loss: classifyPointLoss({ available, scored, notAttempted }),
+      wonBack: 0,
+    } : undefined;
+    const point: MarkPoint = {
+      ts,
+      scored,
+      available,
+      ...(notAttempted > 0 ? { notAttempted } : {}),
+      ...(facts ? { loss: facts.loss, wonBack: facts.wonBack } : {}),
+    };
     // Topic-scoped read (Topic Hub): keep the concept EXACT per question — never let
     // another topic's subtopic (e.g. from a multi-topic worksheet, same subject) leak
     // into a per-topic view. Canonical compare on BOTH sides (one vocabulary).
@@ -1075,7 +1278,7 @@ function buildConceptSectionRungs(
       lostMatched.concepts += lostHere;
       const g = conceptPts.get(ref.key) ?? { ref, chapters: new Set<string>(), pts: [] };
       g.chapters.add(canonicalKey(ref.chapter) || ref.chapter);
-      g.pts.push({ ts, scored, available });
+      g.pts.push(point);
       conceptPts.set(ref.key, g);
       const evKey = conceptEvidenceKey(ref);
       evidence.gradedCount![evKey] = (evidence.gradedCount![evKey] ?? 0) + 1;
@@ -1093,7 +1296,7 @@ function buildConceptSectionRungs(
     if (sec) {
       lostMatched.sections += lostHere;
       const arr = sectionPts.get(sec) ?? [];
-      arr.push({ ts, scored, available });
+      arr.push(point);
       sectionPts.set(sec, arr);
     }
   };
@@ -1104,10 +1307,20 @@ function buildConceptSectionRungs(
   for (const a of attempts) {
     const c = conceptForQuestionId(a.questionId);
     if (!c) continue;
-    add(c, a.timestamp, Number(a.marksScored) || 0, Number(a.marksAvailable) || 0, {
-      questionId: String(a.questionId || "").trim(),
-      attemptRef: `qp:${a.id || a.timestamp}`,
-    });
+    const aScored = Number(a.marksScored) || 0;
+    const aAvailable = Number(a.marksAvailable) || 0;
+    add(
+      c,
+      a.timestamp,
+      aScored,
+      aAvailable,
+      {
+        questionId: String(a.questionId || "").trim(),
+        attemptRef: `qp:${a.id || a.timestamp}`,
+      },
+      attemptPid(a),
+      a.notAttempted === true ? Math.max(0, aAvailable - aScored) : 0,
+    );
   }
 
   // (2) worksheet/CT/FM records: paper-order questionIds (bank ids) + payload marks.
@@ -1136,10 +1349,20 @@ function buildConceptSectionRungs(
       if (!isGradedQuestion(res)) continue;
       const c = conceptForQuestionId(r.questionIds[idx]);
       if (!c) continue;
-      add(c, r.gradedAt, Number(res.marksAwarded) || 0, Number(res.totalMarks) || 0, {
-        questionId: bankId,
-        attemptRef: `${prefix ?? r.surface}:${r.worksheetId}`,
-      });
+      const rScored = Number(res.marksAwarded) || 0;
+      const rAvailable = Number(res.totalMarks) || 0;
+      add(
+        c,
+        r.gradedAt,
+        rScored,
+        rAvailable,
+        {
+          questionId: bankId,
+          attemptRef: `${prefix ?? r.surface}:${r.worksheetId}`,
+        },
+        prefix ? `${prefix}:${r.worksheetId}:q${res.qNumber}` : undefined,
+        isLossOnlyNotAttempted(res) ? Math.max(0, rAvailable - rScored) : 0,
+      );
     }
   }
 
@@ -1349,7 +1572,14 @@ export async function getWindowedProgress(
     unifiedNeedsBank(winRecords) || conceptNeeded,
     conceptNeeded,
   );
-  const unified = buildUnifiedGradedPoints(winAttempts, winRecords, payloads, bankLookup, topicFilter);
+  // MI-FIX-1 — the loss ledger: each answer's attempted loss by owner group and the knowledge marks
+  // later won back. The fallback type source is the mistake log this read already holds.
+  const ledger: LedgerInputs = {
+    rowOf,
+    bankIdBySessionQid: sessionBankIds(winRecords, payloads),
+    entriesByQid: indexEntriesByQid(mistakes),
+  };
+  const unified = buildUnifiedGradedPoints(winAttempts, winRecords, payloads, bankLookup, topicFilter, ledger);
   const { concepts, sections, evidence, lostMatched } = buildConceptSectionRungs(
     winAttempts,
     winRecords,
@@ -1357,6 +1587,7 @@ export async function getWindowedProgress(
     bankLookup,
     rowOf,
     topicFilter,
+    ledgerInfoOf(unified),
   );
 
   const subjectTotals: WindowedProgress["subjectTotals"] = {};
