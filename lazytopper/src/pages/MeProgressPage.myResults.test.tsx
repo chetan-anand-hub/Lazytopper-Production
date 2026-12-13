@@ -1,5 +1,5 @@
 // ME-RESULTS-1 (owner ruling 13 Dec 2026) - Me / Progress carries "My results · N": every graded sheet and scorecard in one
-// place, near the top of the page (in the header, under the title) on phone and desktop. A row opens that surface's own saved
+// place, at the very top of the page (above the title) on phone and desktop. A row opens that surface's own saved
 // result with Me's back-nav (`?source=me&returnTo=/me` + state). Signed out / a local session: no key. The list and its read
 // are covered by components/meResults/MeResultsPanel.test.tsx; this file pins the MOUNT.
 import { describe, it, expect, vi, beforeEach } from "vitest";
@@ -117,11 +117,15 @@ beforeEach(() => {
 
 describe("Me / Progress - My results", () => {
   for (const desktop of [false, true]) {
-    it(`${desktop ? "desktop" : "phone"}: the key sits in the page header with the count`, async () => {
+    it(`${desktop ? "desktop" : "phone"}: the key is the first thing on the page, with the count`, async () => {
       mockIsDesktop = desktop;
       renderPage();
       const btn = await screen.findByTestId("me-results-button");
-      expect(btn.closest("header")).not.toBeNull();
+      // the FIRST thing on the page (parent feedback 13 Dec): before the header, the paper switch and the analysis
+      const page = btn.closest(".lt-me")!;
+      const first = Array.from(page.children).find((el) => el.tagName !== "STYLE")!;
+      expect(first.contains(btn)).toBe(true);
+      expect(btn.compareDocumentPosition(page.querySelector("header")!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       await waitFor(() => expect(btn.textContent).toContain("My results · 1"));
     });
   }

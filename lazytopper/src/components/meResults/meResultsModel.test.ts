@@ -129,6 +129,31 @@ describe("every surface's graded results, in one list", () => {
   });
 });
 
+describe("Full Mocks - Maths, Science and Test Series full papers (parent feedback 13 Dec 09:12)", () => {
+  const rows = buildMeResults(
+    [
+      rec("FM-M-03", "full-mock", { gradedAt: 3 }),
+      rec("FM-S-02", "full-mock", { subject: "science", gradedAt: 2 }),
+      // a Test Series full-length paper is a Full Mock record (its worksheetId names the series paper)
+      rec("FM-S-01", "full-mock", { subject: "science", worksheetId: "fm-ts1-s1--mz1abc-7f3", gradedAt: 1 }),
+    ],
+    [],
+    iqScorecardRecord,
+  );
+  it("every one is listed, each opening its own subject's Full Mock page on THAT paper (whose card offers the graded sheet)", () => {
+    expect(rows.map((r) => [r.record.id, pathOf(r.href), params(r.href).get(SCORECARD_REVIEW_PARAM)])).toEqual([
+      ["FM-M-03", "/full-mock/10/Maths", "FM-M-03"],
+      ["FM-S-02", "/full-mock/10/Science", "FM-S-02"],
+      ["FM-S-01", "/full-mock/10/Science", "FM-S-01"],
+    ]);
+    expect(rows.map((r) => meResultCodeLine(r))).toEqual(["Full Mock · FM-M-03", "Full Mock · FM-S-02", "Full Mock · FM-S-01"]);
+  });
+  it("a Science mock saved under the wrong subject still opens on the Science page once shown as the surfaces show it", () => {
+    // meResultsData applies withPaperSubjects first (REVEAL-SUBJECT-1); the model then routes by the record's subject.
+    expect(pathOf(meResultHref(rec("FM-S-04", "full-mock", { subject: "science" })))).toBe("/full-mock/10/Science");
+  });
+});
+
 describe("only graded Class 10 results", () => {
   it("Class 12 records never appear", () => {
     const c12 = rec("CT-C12S-01-S1", "chapter-test");

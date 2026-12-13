@@ -860,6 +860,13 @@ export default function MeProgressPage() {
     <div className={`lt-me${isDesktop ? " lt-me--desktop" : " lt-me--mobile"}`}>
       <style>{ME_CSS}</style>
 
+      {/* ME-RESULTS-1 (owner ruling 13 Dec 2026; parent feedback 09:12) - "My results · N", the FIRST thing on the page (phone and
+          desktop): every graded sheet and scorecard from every surface, one compact key whose panel lists them. The progress track
+          and Mistake Intelligence follow below. Signed-in only (renders nothing otherwise); a row opens that surface's own result. */}
+      <div className="lt-me__results">
+        <MeResultsEntry uid={realUid} onNavigate={(href) => navigate(href, { state: BACK_STATE })} />
+      </div>
+
       <header className="lt-me__header">
         <div className="lt-me__eyebrow">Me &middot; Progress</div>
         {booting ? (
@@ -883,11 +890,6 @@ export default function MeProgressPage() {
             <ShareWithParentsButton placement="me" />
           </div>
         )}
-        {/* ME-RESULTS-1 (owner ruling 13 Dec 2026) - every graded sheet and scorecard, from every surface, near the top so a
-            parent finds it on a phone. Signed-in only (renders nothing otherwise); a row opens that surface's own saved result. */}
-        <div className="lt-me__results">
-          <MeResultsEntry uid={realUid} onNavigate={(href) => navigate(href, { state: BACK_STATE })} />
-        </div>
       </header>
 
       {/* MY-PACKS-VISIBLE-1 — owners only; renders nothing otherwise. Lives in the lazy pack-entry chunk. */}
@@ -1742,7 +1744,7 @@ const ME_CSS = `
 .lt-me__lede { margin: 0; font-size: 14px; color: var(--me-muted); line-height: 1.55; }
 .lt-me__parents { margin-top: 12px; }
 .lt-me__parents:empty { display: none; }
-.lt-me__results { margin-top: 12px; }
+.lt-me__results { margin: 0 0 12px; }
 .lt-me__results:empty { display: none; }
 
 .lt-me__windows, .lt-me__tabs { display: flex; flex-wrap: wrap; gap: 8px; }
