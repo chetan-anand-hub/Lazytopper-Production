@@ -36,7 +36,8 @@ export const MI_CARD_COPY = {
   loading: "Looking for your mistake patterns…",
   error: "Couldn't load mistake patterns. Try Me / Progress.",
   gapsLead: "still to clear",
-  gapsNote: "All time · a gap clears when you answer that topic right",
+  // MI-FIX-1 (F5) — the count is now the chapters Weak Area Practice lists (same month read, same rule).
+  gapsNote: "Last 30 days · shrinks as you win those marks back",
   breakdown: "Full breakdown in Me / Progress →",
   tapNudge: "Add working to one and we'll tell you why",
 } as const;
@@ -117,7 +118,7 @@ export function MiCard({ variant, status, summary, scope, onScope, meHref, check
       {summary && state !== "error" && summary.conceptGaps > 0 ? (
         <p className="lt-micard__gaps" data-testid="mi-card-gaps">
           <b data-testid="mi-card-gaps-n">{summary.conceptGaps}</b>{" "}
-          {summary.conceptGaps === 1 ? "concept gap" : "concept gaps"} {MI_CARD_COPY.gapsLead}
+          {summary.conceptGaps === 1 ? "weak area" : "weak areas"} {MI_CARD_COPY.gapsLead}
           <span className="lt-micard__note">{MI_CARD_COPY.gapsNote}</span>
         </p>
       ) : null}

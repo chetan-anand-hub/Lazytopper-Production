@@ -36,8 +36,10 @@ vi.mock("firebase/firestore", () => ({
   getDocs: async () => ({ docs: [] }),
 }));
 const clearWrongAnswer = vi.fn();
+// MI-FIX-1 (F4) — the loop-closer drains the gap it PRACTISED; these submissions practise paper slots
+// whose concept is unknowable here, so the gap they drain is the chapter's topic-level gap.
 const getWrongConceptsForTopic = vi.fn((topicKey: string) => [
-  { topicKey, conceptKey: "euclid", count: 2, timestamp: 1 },
+  { topicKey, conceptKey: topicKey, questionId: `graded:${topicKey}`, count: 2, timestamp: 1 },
 ]);
 vi.mock("./adaptivePracticeEngine", () => ({
   clearWrongAnswer: (...a: unknown[]) => clearWrongAnswer(...a),

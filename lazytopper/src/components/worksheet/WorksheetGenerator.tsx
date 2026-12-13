@@ -48,6 +48,7 @@ import { getSurfaceHistory } from "../../services/progressStore";
 import { useBankChapters } from "../../data/bankChapters/useBankChapters";
 import {
   readWorksheetMi,
+  restrictToWeakAreas,
   weakestTopic,
   rankedInScopeWeakTopics,
   weakSections,
@@ -512,9 +513,29 @@ function WorksheetGeneratorInner() {
   // scope. `scopeHotspot` is the weakest topic among the in-scope topics; `globalHotspot`
   // is the weakest across the subject (used only to name the true weak area when the
   // chosen scope has none). `selectedTopicMi` powers single-topic section weighting.
+  // MI-FIX-1 — ONE weak rule everywhere: the topics named and weighted here are the chapters the
+  // shared weak-area rule names (knowledge gaps on attempted work, minus won back), loaded on demand.
+  const [weakMarks, setWeakMarks] = useState<Map<string, number> | null>(null);
+  useEffect(() => {
+    const uid = user?.uid;
+    setWeakMarks(null);
+    if (!uid) return;
+    let cancelled = false;
+    import("./worksheetWeakAreas")
+      .then(({ loadWorksheetWeakMarks }) => loadWorksheetWeakMarks(uid, topics))
+      .then((w) => {
+        if (!cancelled) setWeakMarks(w);
+      })
+      .catch(() => {
+        if (!cancelled) setWeakMarks(new Map());
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [user?.uid, topicKeysSig]); // eslint-disable-line react-hooks/exhaustive-deps
   const mi = useMemo(
-    () => readWorksheetMi(user?.uid, topics),
-    [user?.uid, topicKeysSig], // eslint-disable-line react-hooks/exhaustive-deps
+    () => restrictToWeakAreas(readWorksheetMi(user?.uid, topics), weakMarks),
+    [user?.uid, topicKeysSig, weakMarks], // eslint-disable-line react-hooks/exhaustive-deps
   );
   const scopeHotspot = useMemo(() => weakestTopic(mi, inScopeTopics), [mi, inScopeTopics]);
   const globalHotspot = useMemo(() => weakestTopic(mi, topics), [mi, topics]);

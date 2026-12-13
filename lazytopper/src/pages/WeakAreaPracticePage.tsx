@@ -4,17 +4,12 @@ import { useAuth } from "../context/AuthContext";
 import {
   ME_DEFAULT_WINDOW,
   boardChapterKey,
-  modelNamesWeakness,
   readStudyModel,
   rungNamesWeakness,
-  subjectRungOf,
   type StudyReadModel,
 } from "../services/progressReadModel";
-import type { RungTrend } from "../services/progressStore";
 import type { BankRowMeta } from "../data/bankChapters/bankIdIndex";
 import type { ConceptRowRef } from "../services/progressBankShape";
-import { desktopTopicForWeakAreaKey } from "../lib/desktop/topics";
-import { chapterUnit } from "../config/syllabus2026-27";
 import { getDueReviews, getSRStats, type SRConceptCard } from "../services/spacedRepetitionEngine";
 import {
   generateLearningPath,
@@ -24,6 +19,7 @@ import {
   type LearningPath,
   type LearningPathArea,
 } from "../services/learningPathGenerator";
+import { emptyListGateMet, weakAreasFromModel, type WeakArea } from "../services/weakAreas";
 import "./WeakAreaPracticePage.css";
 
 type ViewTab = "weak-areas" | "learning-path" | "reviews";
@@ -45,88 +41,9 @@ type ViewTab = "weak-areas" | "learning-path" | "reviews";
  * Learning Path is built or saved.
  */
 
-/** A weak area named from the shared read model (never device-local data). */
-export interface WeakArea {
-  /** Board chapter key (one of the 26). */
-  topicKey: string;
-  topicName: string;
-  subject: "Maths" | "Science";
-  /** The chapter's graded marks lost in the window (Me's "marks on the table"). Ordering only. */
-  marksLost: number;
-  /** The chapter's weakest Exam Trends concept rows (≤ 3), weakest first. Names only. */
-  weakConcepts: Array<{ key: string; label: string }>;
-}
-
-const round1 = (n: number): number => Math.round(n * 10) / 10;
-
-/** Marks lost on a marks rung, or null without a marks base — Me's `lostMarksOf` rule. */
-function rungMarksLost(rung: RungTrend): number | null {
-  const available = rung.marksAvailable;
-  const scored = rung.marksScored;
-  if (typeof available !== "number" || typeof scored !== "number") return null;
-  if (!Number.isFinite(available) || !Number.isFinite(scored)) return null;
-  // NOT-ATTEMPTED-1 (owner ruling 10 Dec 2026): marks of questions not attempted never make a chapter weak.
-  const notAttempted = Number(rung.marksNotAttempted) || 0;
-  return Math.max(0, round1(available - scored - (notAttempted > 0 ? notAttempted : 0)));
-}
-
-/** The paper of a board chapter key, or null when it resolves to none. */
-function chapterSubject(key: string): "Maths" | "Science" | null {
-  const meta = desktopTopicForWeakAreaKey(key);
-  if (meta?.subject) return meta.subject;
-  const unit = chapterUnit(key)?.subject;
-  return unit === "science" ? "Science" : unit === "maths" ? "Maths" : null;
-}
-
-/** At most this many weakest concepts are named per chapter (the Tutor brief's cap). */
-export const MAX_WEAK_CONCEPTS = 3;
-
-/**
- * ME-CONCEPT-1 PR-B — THE weak-area list, from the shared read model only:
- *   - nothing unless Me's gate for the paper on screen is met (`emptyListGateMet`) — below it the
- *     page shows its honest empty state;
- *   - a chapter is listed when its own paper's rung passes (`rungNamesWeakness`), it has a gated
- *     topic rung, and that rung lost marks — the chapters Me's chapter list shows, in Me's ORDER
- *     (marks lost, most first; the chapter key breaks a tie — `buildChapters`);
- *   - each chapter's weakest concepts are its EXAM TRENDS concept rows (`progress.concepts`, keyed
- *     through the one resolver in PR-A), by the marks they lost, most first (label breaks a tie). A
- *     kept, unmapped subtopic row is a bank label, never named here (as in the Tutor brief).
- * No mastery figure, no device-local input.
- */
-export function weakAreasFromModel(
-  model: StudyReadModel | null,
-  subjectFilter: "All" | "Maths" | "Science",
-): WeakArea[] {
-  if (!model || !emptyListGateMet(model, subjectFilter)) return [];
-  const progress = model.progress;
-  const out: WeakArea[] = [];
-  for (const rung of progress.topics ?? []) {
-    const key = boardChapterKey(rung.key);
-    if (!key) continue;
-    const subject = chapterSubject(key);
-    if (!subject) continue;
-    if (subjectFilter !== "All" && subject !== subjectFilter) continue;
-    if (!rungNamesWeakness(subjectRungOf(progress, subject === "Science" ? "science" : "maths"))) continue;
-    const lost = rungMarksLost(rung);
-    if (lost === null || lost <= 0) continue;
-    const weakConcepts = (progress.concepts ?? [])
-      .filter((c) => c.examConcept === true && boardChapterKey(c.chapter) === key)
-      .map((c) => ({ key: c.key, label: c.label, lost: rungMarksLost(c) ?? 0 }))
-      .filter((c) => c.lost > 0)
-      .sort((a, b) => b.lost - a.lost || a.label.localeCompare(b.label))
-      .slice(0, MAX_WEAK_CONCEPTS)
-      .map(({ key: k, label }) => ({ key: k, label }));
-    out.push({
-      topicKey: key,
-      topicName: desktopTopicForWeakAreaKey(key)?.name || rung.label || key,
-      subject,
-      marksLost: lost,
-      weakConcepts,
-    });
-  }
-  return out.sort((a, b) => (b.marksLost !== a.marksLost ? b.marksLost - a.marksLost : a.topicKey.localeCompare(b.topicKey)));
-}
-
+// MI-FIX-1 — the list, its gate and its type live in services/weakAreas (the MI card counts the
+// same chapters); re-exported here so every existing caller and test is unchanged.
+export { MAX_WEAK_CONCEPTS, emptyListGateMet, weakAreasFromModel, type WeakArea } from "../services/weakAreas";
 /** The Learning Path's input: each area with its MARKS-LOST difficulty (never a mastery %). */
 export function learningPathAreas(model: StudyReadModel | null, areas: readonly WeakArea[]): LearningPathArea[] {
   return areas.map((a) => ({
@@ -238,17 +155,6 @@ export function difficultyFromMarksLost(evidence: AreaEvidence | null): "Easy" |
   if (evidence.lostShare >= 0.6) return "Easy";
   if (evidence.lostShare >= 0.3) return "Medium";
   return "Hard";
-}
-
-/**
- * ME-ENGINE-1 PR-2c — Me's gate for the paper ON SCREEN. A one-paper tab asks that paper's own
- * rung (`rungNamesWeakness`); "All" asks `modelNamesWeakness` (every paper with graded answers
- * must pass; none → false). No model (loading, signed out, failed read) → false.
- */
-export function emptyListGateMet(model: StudyReadModel | null, subjectFilter: "All" | "Maths" | "Science"): boolean {
-  if (!model) return false;
-  if (subjectFilter === "All") return modelNamesWeakness(model);
-  return rungNamesWeakness(subjectRungOf(model.progress, subjectFilter === "Maths" ? "maths" : "science"));
 }
 
 export type AreaStatus = "Critical" | "Needs Work" | "Review";

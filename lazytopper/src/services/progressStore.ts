@@ -61,10 +61,12 @@ import { resolveCanonicalSlug } from "../data/syllabus/canonicalTopicSlug";
 import { isBoardChapterKey } from "../config/syllabusUnits2026-27";
 import {
   MISTAKE_TYPE_LABEL,
+  entryMarksLost,
   isGradedQuestion,
   isLossOnlyNotAttempted,
   questionMarksLost,
   type GradedQuestionLike,
+  type MarksLostByType,
 } from "../lib/mistakeDisplay";
 
 // ── Per-surface history (§3a) ────────────────────────────────────────────────
@@ -566,6 +568,20 @@ export interface RungTrend {
    *  type, never "not attempted": a blank pick stays in `marksNotAttempted`). A legacy attempt
    *  with no `mode` is UNKNOWN and never counted here. Absent = none. */
   marksWrongObjective?: number;
+  /** MI-FIX-1 (owner rulings 13 Dec 2026) — marks rungs built by the cloud read, ADDITIVE OPTIONAL,
+   *  derived at READ time (services/miLossLedger; no stored record changes): the window's ATTEMPTED
+   *  loss by owner group — knowledge gap (conceptual), exam technique (presentation), careless
+   *  (calculation + silly), and unrecorded (no type on record: a wrong tap, a grade with no reason,
+   *  an old answer whose type is unknown). They sum to `attemptedLostMarksOf`. Not-attempted marks
+   *  are in none of them. ABSENT (never 0) on a rung whose points were not all classified.
+   *  The ONE weak-area rule reads them: services/meSplit `weakMarksOf`. */
+  marksKnowledge?: number;
+  marksTechnique?: number;
+  marksCareless?: number;
+  marksUnrecorded?: number;
+  /** MI-FIX-1 (R5) — of `marksKnowledge`, the marks a LATER fully-correct answer on the same
+   *  concept (or, for a gap whose concept is unknowable, the same chapter) won back. */
+  marksKnowledgeWonBack?: number;
 }
 
 /** Deduped mistakeLog readout — ENRICHMENT ONLY. Never feeds a before→now rate
@@ -609,6 +625,10 @@ export interface ConceptMistakes {
   byType: Record<MistakeType, number>;
   /** Σ the entries' own `marksLost`, as stored. */
   marksLost: number;
+  /** MI-FIX-1 (T2) — ADDITIVE: the entries' marks by owner group (`mistakeLossByGroup`'s rule: v2
+   *  marks, legacy step deductions as stored) — knowledge gap vs careless vs exam technique, never a
+   *  not-attempted mark. Optional so a hand-built row stays valid; the read model always fills it. */
+  marksByGroup?: { knowledge: number; careless: number; technique: number };
   /** Of `live`, those WON BACK: the student LATER answered a DIFFERENT question of the same
    *  concept fully correct, in a separate attempt (computed on read; never writes resolvedAt). */
   wonBack: { count: number; marks: number };
@@ -659,6 +679,9 @@ export interface ConceptEvidence {
    *  from the same pass as `gradedCount`. Optional: absent on evidence built before this field existed, and a
    *  concept with no usable timestamp has no entry (nothing is invented). */
   lastTs?: Record<string, number>;
+  /** MI-FIX-1 (T2) — the same raw points' ATTEMPTED loss by owner group (miLossLedger), and the
+   *  knowledge marks later won back, per concept evidence key. Optional (absent on older evidence). */
+  gradedByGroup?: Record<string, { knowledge: number; careless: number; technique: number; wonBack: number }>;
 }
 
 /** The ONE cross-device windowed aggregation, read at altitudes. Every array is
@@ -696,6 +719,9 @@ export interface WindowedProgress {
   mistakeTypes: RungTrend[];
   /** Activity counts within the window. */
   activity: ActivitySummary;
+  /** MI-FIX-1 (T1) — the newest measurable graded answer's time (ms) in the read's scope, ungated.
+   *  Absent when there is none (and on an empty read). */
+  lastGradedAt?: number;
   /** Days between the first and last measurable graded point in the window (null when
    *  fewer than 2 points). When short relative to the window (isShortSpan), the arc
    *  labels the trends honestly as short-term ([FU-PROG-WINDOW-MODEL] honesty guard). */
@@ -752,7 +778,7 @@ function marksTrend(points: MarkPoint[], key: string, label: string): RungTrend 
 /** One graded question, whatever surface produced it — the shape the subject/topic
  *  rungs aggregate. `topicKey` is canonical ("" when genuinely unresolvable: the
  *  point then feeds the subject rung and stays honestly silent on the topic rung). */
-interface GradedPoint {
+export interface GradedPoint {
   ts: number;
   scored: number;
   available: number;
@@ -769,6 +795,11 @@ interface GradedPoint {
    *  `questionId`, or a session record's synthetic `{ws|ct|fm}:{worksheetId}:q{n}` (the id its
    *  mistake entry carries). Evidence only (WindowedProgress.wrongObjectiveEvidence). */
   qid: string;
+  /** MI-FIX-1 — the grade's own v2 marks (null when it carries none) and the attempt it belongs to
+   *  (`qp:{attemptId}` for one answer, `{ws|ct|fm}:{paperId}` for a paper): the loss ledger's inputs
+   *  (services/miLossLedger, loaded on demand by the cloud read). */
+  v2?: MarksLostByType | null;
+  ref?: string;
 }
 
 /** The synthetic per-question id prefix each session surface fans through
@@ -818,14 +849,15 @@ const PROGRESS_COUNTING_SURFACES: SessionSurface[] = [
 ];
 
 /** The bank-backed id → concept lookup, passed into the two builders that need it. */
-type BankLookup = (id: string | null | undefined) => BankConcept | null;
+export type BankLookup = (id: string | null | undefined) => BankConcept | null;
 
 /** ME-CONCEPT-1 — a bank row → its concept ROW (mistakeConcept.conceptRowOf: the ONE Exam Trends
  *  resolver over the ONE row-key rule). Loaded with the lookup, lazily. */
-type ConceptRowOf = (c: BankConcept | null | undefined) => ConceptRowRef | null;
+export type ConceptRowOf = (c: BankConcept | null | undefined) => ConceptRowRef | null;
 
-/** Stands in for the bank when NEITHER builder can reach a lookup (see the two
- *  predicates below) — so it is never actually called, and no number can differ. */
+/** Stands in for the bank when NEITHER builder can reach a lookup (see the two predicates below).
+ *  The builders then never call it; the MI-FIX-1 loss ledger may, but only for points that carry no
+ *  bank id in that case (no attempts, no paper ids), so no number can differ. */
 const NO_BANK_LOOKUP: BankLookup = () => null;
 const NO_CONCEPT_ROW: ConceptRowOf = () => null;
 
@@ -950,6 +982,9 @@ function buildUnifiedGradedPoints(
       // pick with no MI entry. Read from the stored `mode`; an attempt without one is unknown.
       wrongObjective: a.mode === "mcq" && a.notAttempted !== true ? Math.max(0, aAvailable - aScored) : 0,
       qid,
+      v2: entryMarksLost(a),
+      // A fanned paper question belongs to its paper (`{ws|ct|fm}:{id}`), like the record rows.
+      ref: /^((?:ws|ct|fm|ci):.+):q\d+(?:#\d+)?$/.exec(qid)?.[1] ?? `qp:${a.id || a.timestamp}`,
     });
   }
 
@@ -990,6 +1025,8 @@ function buildUnifiedGradedPoints(
         notAttempted: isLossOnlyNotAttempted(res) ? Math.max(0, available - rScored) : 0,
         wrongObjective: wrongObjectivePickMarks(r.surface, res, bank),
         qid: `${prefix}:${r.worksheetId}:q${res.qNumber}`,
+        v2: questionMarksLost(res),
+        ref: `${prefix}:${r.worksheetId}`,
       });
     }
   }
@@ -1257,6 +1294,13 @@ function wrongObjectiveEvidenceOf(points: GradedPoint[]): Pick<WindowedProgress,
   return Object.keys(out).length ? { wrongObjectiveEvidence: out } : {};
 }
 
+/** MI-FIX-1 (T1) — the newest measurable graded point's time, spread in only when there is one. */
+function lastGradedOf(points: GradedPoint[]): Pick<WindowedProgress, "lastGradedAt"> {
+  let max = -Infinity;
+  for (const p of points) if (p.available > 0 && Number.isFinite(p.ts) && p.ts > max) max = p.ts;
+  return Number.isFinite(max) ? { lastGradedAt: max } : {};
+}
+
 /** G4 — the ungated total over a set of graded points (null when none is measurable). The
  *  SAME `marksPercentOf` the gated split uses, so the two can never disagree on a sum. */
 function windowTotalOf(points: GradedPoint[]): WindowTotal | null {
@@ -1367,8 +1411,9 @@ export async function getWindowedProgress(
   // G10 — "tests taken" counts a test once it is GRADED (isTestTaken), never pending/partial.
   const takenRecords = winRecords.filter(isTestTaken);
 
-  return {
+  const progress: WindowedProgress = {
     window,
+    ...lastGradedOf(unified),
     totals: windowTotalOf(unified),
     subjectTotals,
     subjects: buildSubjectRung(unified),
@@ -1394,6 +1439,17 @@ export async function getWindowedProgress(
     activitySpanDays: activitySpanOf(unified),
     mistakeLog: { loggedInWindow: dedupMistakeLogCount(mistakes, start, now) },
   };
+  // MI-FIX-1 — the loss ledger (owner rulings R1-R5): each answer's attempted loss by owner group and
+  // the knowledge marks later won back, summed onto the rungs. Loaded ON DEMAND (PERF-3: this store
+  // is in the entry chunk; the ledger is not).
+  // A failed chunk load returns the read WITHOUT ledger fields: the weak-area rule then names nothing
+  // (`weakMarksOf` → null), and every other figure stands — the read never rejects for it.
+  try {
+    const { attachLossLedger } = await import("./miLossLedger");
+    return attachLossLedger(progress, unified, { mistakes, lookup: bankLookup, rowOf });
+  } catch {
+    return progress;
+  }
 }
 
 // ── The Topic Hub's cross-device per-topic read ([FU-PROG-TOPIC-KEY-MISMATCH] +

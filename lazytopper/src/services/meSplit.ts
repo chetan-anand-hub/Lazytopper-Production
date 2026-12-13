@@ -8,6 +8,7 @@
 import type { RungTrend } from "./progressStore";
 import type { MistakeLogEntry } from "./mistakeLogService";
 import { mistakeLossByGroup, rungNamesWeakness } from "./progressReadModel";
+import { weakMarksOf } from "./weakMarks";
 
 const round1 = (n: number): number => Math.round(n * 10) / 10;
 
@@ -39,6 +40,9 @@ export function attemptedLostMarksOf(rung: RungTrend): number | null {
   return Math.max(0, round1(lost - (notAttempted > 0 ? notAttempted : 0)));
 }
 
+// MI-FIX-1 — THE ONE WEAK-AREA RULE lives in the leaf module services/miLossLedger (the read
+// model asks it too, without an import cycle); re-exported here, Me's derivations' home.
+export { weakMarksOf, isWeakRung } from "./weakMarks";
 export interface PaperSplit {
   available: number;
   secured: number;
@@ -155,13 +159,27 @@ export interface ViewRow {
   lost: number;
 }
 
-/** A deeper-analysis view: rungs with real lost marks, worst first. */
+/** A deeper-analysis view ("where the marks went"): rungs with real ATTEMPTED lost marks, worst
+ *  first. MI-FIX-1 — not-attempted marks never rank a row (`attemptedLostMarksOf`, NOT-ATTEMPTED-1).
+ *  This is a marks breakdown, not a weak list: a surface that NAMES weak areas reads `weakRowsFrom`. */
 export function viewRowsFrom(rungs: RungTrend[]): ViewRow[] {
   const rows: ViewRow[] = [];
   for (const rung of rungs) {
-    const lost = lostMarksOf(rung);
+    const lost = attemptedLostMarksOf(rung);
     if (lost === null || lost <= 0) continue;
     rows.push({ key: rung.key, label: rung.label || rung.key, lost });
   }
   return rows.sort((a, b) => b.lost - a.lost);
+}
+
+/** MI-FIX-1 — the WEAK rows: rungs the ONE rule names weak (`weakMarksOf` > 0), by their open
+ *  knowledge-gap marks, worst first (key breaks a tie). `lost` is that weak-marks figure. */
+export function weakRowsFrom(rungs: readonly RungTrend[]): ViewRow[] {
+  const rows: ViewRow[] = [];
+  for (const rung of rungs) {
+    const weak = weakMarksOf(rung);
+    if (weak === null || weak <= 0) continue;
+    rows.push({ key: rung.key, label: rung.label || rung.key, lost: weak });
+  }
+  return rows.sort((a, b) => b.lost - a.lost || a.key.localeCompare(b.key));
 }

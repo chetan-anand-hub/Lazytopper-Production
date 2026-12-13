@@ -71,6 +71,9 @@ import { loadExamConceptResolvers, type ExamConceptResolvers } from "./mistakeCo
 import { CONCEPT_BY_LABEL } from "../data/concepts/conceptLabelMap";
 import { assembleTutorBrief, briefFromModel } from "../pages/tutor/tutorContextBrief";
 import { conceptMistakesNote, viewRowsFrom } from "../pages/MeProgressPage";
+import { weakRowsFrom } from "./meSplit";
+import { typedLoss } from "../test/miLossFixture";
+import type { MarksLostByType } from "../lib/mistakeDisplay";
 
 const UID = "u-concept";
 const RN = "real-numbers";
@@ -88,9 +91,19 @@ const MATHS_BANK = {
 let resolvers: ExamConceptResolvers;
 let seq = 0;
 
-function attempt(questionId: string, daysAgo: number, scored: number, available = 4, topicKey = RN, subject = "maths"): PracticeAttempt {
+/** MI-FIX-1 — a lost mark is a KNOWLEDGE GAP by default (only those make a concept weak); pass
+ *  another bucket (or null: no type on record) where a case means a different kind of loss. */
+function attempt(
+  questionId: string,
+  daysAgo: number,
+  scored: number,
+  available = 4,
+  topicKey = RN,
+  subject = "maths",
+  bucket: keyof MarksLostByType | null = "conceptual",
+): PracticeAttempt {
   seq += 1;
-  return {
+  const a = {
     id: `a${seq}`,
     timestamp: NOW - daysAgo * DAY,
     subject,
@@ -102,6 +115,7 @@ function attempt(questionId: string, daysAgo: number, scored: number, available 
     correct: scored >= available,
     mode: "graded",
   } as unknown as PracticeAttempt;
+  return bucket ? typedLoss(a, bucket) : a;
 }
 
 /** Six graded answers on one question, part marks only (1/4 early, 3/4 late): a gated row, no
@@ -232,12 +246,14 @@ const WON_BACK_CASES: WonBackCase[] = [
     wonBack: 0,
   },
   {
-    name: "★ Q — the SAME question later answered fully correct → not won back (question-level, unchanged)",
+    // MI-FIX-1 (F4, owner ruling R5) — was "not won back": a later, SEPARATE attempt that answers the
+    // same concept fully correct wins the gap back, whichever question of the concept it is.
+    name: "★ Q — the SAME question later answered fully correct in a new attempt → WON BACK (MI-FIX-1)",
     arrange: () => {
       H.attempts.push(attempt("fta-1", 2, 4));
       return mistake("qp-1", "fta-1", 20);
     },
-    wonBack: 0,
+    wonBack: 1,
   },
   {
     name: "★ W — a DIFFERENT question of the same concept, later, fully correct, separate attempt → WON BACK",
@@ -291,7 +307,7 @@ const WON_BACK_CASES: WonBackCase[] = [
   },
 ];
 
-describe("ME-CONCEPT-1 · WON BACK by concept (owner rule: a later, different question, a separate attempt; re-grades never count)", () => {
+describe("ME-CONCEPT-1 · WON BACK by concept (MI-FIX-1: a later, fully-correct answer on the concept in a separate attempt; re-grades never count)", () => {
   for (const c of WON_BACK_CASES) {
     it(c.name, async () => {
       const entry = c.arrange();
@@ -411,6 +427,9 @@ describe("ME-CONCEPT-1 · ONE gate (Me's): below it nothing is named; above it M
     ];
     // D61a (strict): each concept needs a Me row, i.e. enough graded answers on its bank question.
     labels.forEach((_, i) => H.attempts.push(...sixOn(`ap-${i}`, AP)));
+    // MI-FIX-1 — the ranking is the rung's OPEN knowledge-gap marks: concept 0 loses 2 more wrong
+    // answers, concept 1 one more, so the order is 0, 1, 2 (as the mistakes' marks above say too).
+    H.attempts.push(attempt("ap-0", 6, 0, 4, AP), attempt("ap-0", 5, 0, 4, AP), attempt("ap-1", 6, 0, 4, AP));
     const m = await mathsModel();
     const brief = briefFromModel(m, AP);
     const expected = labels.map((l) => picked.get(l)!);
@@ -420,28 +439,42 @@ describe("ME-CONCEPT-1 · ONE gate (Me's): below it nothing is named; above it M
     for (const k of Object.keys(brief.topic)) expect(["trend", "weakConcepts"]).toContain(k);
   });
 
-  it("★ B — the cap: of five weak Exam Trends concepts the brief's rule names the THREE that cost the most, by marks not won back", () => {
-    const row = (label: string, marksLost: number, won = 0) => ({
+  it("★ B — the cap: of five weak Exam Trends concepts the brief's rule names the THREE with the most OPEN knowledge-gap marks (MI-FIX-1)", () => {
+    const mk = (label: string, examConcept = true) => ({
       key: `${RN}|${label}`,
       label,
       chapter: RN,
-      examConcept: true,
+      examConcept,
       live: 2,
       byType: { conceptual: 2, calculation: 0, silly: 0, presentation: 0 },
-      marksLost,
-      wonBack: { count: won ? 1 : 0, marks: won },
+      marksLost: 4,
+      wonBack: { count: 0, marks: 0 },
     });
-    const byConcept = Object.fromEntries(
-      [row("A", 2), row("B", 6, 5), row("C", 4), row("D", 3), row("E", 5), { ...row("U", 9), examConcept: false }].map((r) => [r.key, r]),
-    );
-    // B lost 6 but won 5 back (1 open) → behind A (2); the unmapped U is never named.
-    expect(weakestExamConcepts({ byConcept }, RN)).toEqual(["E", "C", "D"]);
-    expect(weakestExamConcepts({ byConcept }, RN, 3)).toHaveLength(3);
-    expect(weakestExamConcepts({ byConcept }, "polynomials")).toEqual([]);
+    const rung = (label: string, knowledge: number, won = 0, careless = 0) => ({
+      key: `${RN}|${label}`, label, before: 0, now: 0, delta: 0, sampleBefore: 3, sampleNow: 3, spanDays: 5,
+      marksAvailable: 40, marksScored: 40 - knowledge - careless,
+      marksKnowledge: knowledge, marksKnowledgeWonBack: won, marksCareless: careless, marksTechnique: 0, marksUnrecorded: 0,
+    });
+    const byConcept = Object.fromEntries([mk("A"), mk("B"), mk("C"), mk("D"), mk("E"), mk("F"), mk("U", false)].map((r) => [r.key, r]));
+    const rows = [
+      rung("A", 2), rung("B", 6, 5), rung("C", 4), rung("D", 3), rung("E", 5),
+      rung("F", 0, 0, 9), // careless only — never named (R1)
+      rung("U", 9), // unmapped — never named
+    ];
+    // B lost 6 but won 5 back (1 open) → behind A (2); F's careless marks and the unmapped U are never named.
+    expect(weakestExamConcepts({ byConcept }, RN, 3, rows)).toEqual(["E", "C", "D"]);
+    expect(weakestExamConcepts({ byConcept }, RN, 5, rows)).toEqual(["E", "C", "D", "A", "B"]);
+    expect(weakestExamConcepts({ byConcept }, "polynomials", 3, rows)).toEqual([]);
+    expect(weakestExamConcepts({ byConcept }, RN)).toEqual([]); // no rows → the rule cannot name anything
   });
 
   it("★ Me == brief == the model — the rows carry the model's per-concept objects, Me's note prints them, the brief names the model's weakest", async () => {
     H.attempts.push(attempt("fta-2", 2, 4)); // wins back the FTA mistake below
+    // MI-FIX-1 — Irrationality Proofs' losses were SILLY slips (careless: never a weak area); FTA's are
+    // knowledge gaps (12 marks), of which the later full-mark fta-2 answer wins 4 back (8 open).
+    H.attempts = H.attempts.map((a) =>
+      a.questionId === "irr-1" ? typedLoss({ ...a, marksLostByType: undefined, marksLostByTypeVersion: undefined }, "silly") : a,
+    );
     H.mistakes = [
       mistake("qp-1", "fta-1", 20, { mistakeCounts: { conceptual: 1, calculation: 1, silly: 0, presentation: 0 } }),
       mistake("qp-2", "irr-1", 10, { marksLost: 3, mistakeCounts: { conceptual: 0, calculation: 0, silly: 2, presentation: 0 } }),
@@ -459,8 +492,9 @@ describe("ME-CONCEPT-1 · ONE gate (Me's): below it nothing is named; above it M
     expect(conceptMistakesNote(irr.mistakes)).toBe("Silly slip 2");
     expect(conceptMistakesNote(undefined)).toBeNull();
 
-    // The model's weakest by OPEN marks (FTA is fully won back, so only Irrationality Proofs remains).
-    expect(weakestExamConcepts(m.mistakes, RN, 3, m.progress.concepts)).toEqual([IRR]);
+    // The model's weakest by the ONE rule: FTA has 8 open knowledge-gap marks; Irrationality Proofs
+    // lost only careless marks, so it is NOT weak (MI-FIX-1, R1).
+    expect(weakestExamConcepts(m.mistakes, RN, 3, m.progress.concepts)).toEqual([FTA]);
     // TUTOR-FIX-2 (T2) — the brief now names Me's OPEN-CHAPTER concept rows (the chapter-scoped
     // read Me makes, top 3 by lost marks, with their marks) — exactly what Me prints for the chapter.
     const brief = await assembleTutorBrief({ uid: UID, topicKey: RN, subject: "maths", window: "month", nowMs: NOW });
@@ -471,9 +505,23 @@ describe("ME-CONCEPT-1 · ONE gate (Me's): below it nothing is named; above it M
     expect({ ...brief, chapter: undefined, activity: undefined }).toEqual({ ...core, chapter: undefined, activity: undefined });
     expect(brief.chapter?.marksLost).toEqual(core.chapter?.marksLost);
     expect(brief.chapter?.byGroup).toEqual(core.chapter?.byGroup);
-    const meRows = viewRowsFrom((await readStudyModel(UID, { window: "month", topicKey: RN, mistakes: false, nowMs: NOW })).progress.concepts).slice(0, 3);
+    const chapterConcepts = (await readStudyModel(UID, { window: "month", topicKey: RN, mistakes: false, nowMs: NOW })).progress.concepts;
+    // The tutor's weak concepts == the ONE rule's rows (never the careless-only Irrationality Proofs).
+    const weakRows = weakRowsFrom(chapterConcepts).slice(0, 3);
+    expect(weakRows.map((r) => r.label)).toContain(FTA);
+    expect(weakRows.map((r) => r.label)).not.toContain(IRR);
+    expect(brief.topic.weakConcepts).toEqual(weakRows.map((r) => r.label));
+    // The chapter's concept ACTIVITY (marks lost on attempted work, any kind) is Me's breakdown rows.
+    const meRows = viewRowsFrom(chapterConcepts).slice(0, 3);
     expect(meRows.map((r) => r.label)).toEqual(expect.arrayContaining([IRR]));
-    expect(brief.topic.weakConcepts).toEqual(meRows.map((r) => r.label));
-    expect((brief.chapter?.concepts ?? []).filter((c) => c.marksLost > 0).map((c) => ({ name: c.name, marksLost: c.marksLost }))).toEqual(meRows.map((r) => ({ name: r.label, marksLost: r.lost })));
+    // Same rows and marks; MI-FIX-1 (T2) orders the tutor's list weakness-first (open knowledge-gap
+    // marks), so compare as sets — and the weak FTA leads it.
+    const byName = (a: { name: string }, b: { name: string }) => a.name.localeCompare(b.name);
+    const tutorRows = (brief.chapter?.concepts ?? []).filter((c) => c.marksLost > 0);
+    expect(tutorRows.map((c) => ({ name: c.name, marksLost: c.marksLost })).sort(byName)).toEqual(meRows.map((r) => ({ name: r.label, marksLost: r.lost })).sort(byName));
+    const gap = (n: string) => tutorRows.find((c) => c.name === n)?.knowledgeGapMarks;
+    expect(tutorRows.map((c) => c.knowledgeGapMarks ?? 0)).toEqual([...tutorRows.map((c) => c.knowledgeGapMarks ?? 0)].sort((x, y) => y - x));
+    expect(gap(FTA)).toBe(8); // 12 knowledge-gap marks, 4 won back by the later fta-2 answer
+    expect(gap(IRR)).toBe(0); // careless only
   });
 });

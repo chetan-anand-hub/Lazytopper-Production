@@ -90,6 +90,10 @@ export interface TutorBrief {
   mistakes: {
     topType?: string;
     marksLostRecent?: number;
+    /** MI-FIX-1 (T3) — ADDITIVE: true when the mistake-history read failed or was cut short. The
+     *  brief then OMITS every mistake-type figure (topType, chapter.byGroup / topGroup, recent) rather
+     *  than sending the whole loss as "no type recorded". */
+    incomplete?: boolean;
   };
   /** TUTOR-FIX-2 (T2) — the window the figures cover, derived from the window read ("last 30 days"). */
   windowLabel?: string;
@@ -99,6 +103,12 @@ export interface TutorBrief {
   subject?: TutorBriefSubject;
   /** TUTOR-MIND-1 (B5) — counts from the SAME activity read Me shows, over `windowLabel`. */
   activity?: { questionsAnswered?: number; testsTaken?: number; checksDone?: number; tutorSessions?: number };
+  /** MI-FIX-1 (T1) — ADDITIVE, sent whenever the window holds ANY graded work, even below Me's naming
+   *  gate (when `hasData` may be false): `answers` = graded answers in the paper (the ungated total's
+   *  n), `tests` = graded tests taken, `belowGate` = true when Me does not yet name a weakness for the
+   *  paper (too little graded work), `lastGradedOn` = IST date (YYYY-MM-DD) of the newest graded
+   *  answer, when known. Lets the server say "a little graded work so far" instead of "none". */
+  graded?: { answers: number; tests: number; belowGate: boolean; lastGradedOn?: string };
 }
 
 /** TUTOR-MIND-1 (B4) — the subject block: the paper total + the chapters Me ranks. */
@@ -119,7 +129,23 @@ export interface TutorBriefChapter {
   topGroup?: "knowledge" | "careless" | "examTechnique" | "notAttempted";
   /** TUTOR-MIND-1 (B1) — up to 12 concepts with any graded activity, most marks lost first.
    *  `attempts` = graded questions; `trend` only when both halves have work. */
-  concepts?: Array<{ name: string; marksLost: number; attempts?: number; trend?: "improving" | "worsening" | "stable"; /** TUTOR-MEM-1 - IST date (YYYY-MM-DD) of the newest graded question on this concept; absent when unknown. */ lastSeen?: string }>;
+  concepts?: Array<{
+    name: string;
+    /** Marks lost on ATTEMPTED work (MI-FIX-1: not-attempted marks are never in it). */
+    marksLost: number;
+    attempts?: number;
+    trend?: "improving" | "worsening" | "stable";
+    /** TUTOR-MEM-1 - IST date (YYYY-MM-DD) of the newest graded question on this concept; absent when unknown. */
+    lastSeen?: string;
+    /** MI-FIX-1 (T2) — ADDITIVE: of `marksLost`, the OPEN knowledge-gap marks (the ONE weak-area rule:
+     *  conceptual marks minus those won back), the careless marks (calculation + silly), the exam-
+     *  technique marks (presentation) and the knowledge marks won back by a later correct answer.
+     *  Only a concept with `knowledgeGapMarks` > 0 is a weakness. Absent when unknown. */
+    knowledgeGapMarks?: number;
+    carelessMarks?: number;
+    examTechniqueMarks?: number;
+    wonBackMarks?: number;
+  }>;
   /** TUTOR-MIND-1 (B1) — Exam Trends concepts of this chapter with NO graded question in the window (names only). */
   untouched?: string[];
   /** TUTOR-MIND-1 (B2) — the Topic Hub's before→now figure for this chapter (same source, same numbers).

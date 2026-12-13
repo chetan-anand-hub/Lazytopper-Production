@@ -4,12 +4,12 @@
  * snapshot; the card hosts (Home, phone Home, the sidebar) all render THIS output.
  */
 import { describe, it, expect, beforeEach, beforeAll, afterAll, vi } from "vitest";
-import { selectMiCard, selectMiCards, conceptGapsIn, MI_ROW_LABEL, MI_PRESENTATION_TIP } from "./miCardSummary";
+import { selectMiCard, selectMiCards, weakAreasIn, MI_ROW_LABEL, MI_PRESENTATION_TIP } from "./miCardSummary";
+import { weakAreasFromModel } from "../../services/weakAreas";
 import { buildMistakeView, buildStudyActivity, type StudyReadModel } from "../../services/progressReadModel";
 import { emptyWindowed, type RungTrend } from "../../services/progressStore";
 import type { MistakeLogEntry } from "../../services/mistakeLogService";
-import { recordWrongAnswer, loadWrongAnswerLog } from "../../services/adaptivePracticeEngine";
-import { recordAttempt } from "../../services/practiceInsights";
+import { recordWrongAnswer } from "../../services/adaptivePracticeEngine";
 import { setActiveProgressUser } from "../../services/studentProgressStore";
 import { MISTAKE_TYPE_LABEL, zeroMarksLost, type MarksLostByType } from "../mistakeDisplay";
 
@@ -62,6 +62,17 @@ function model(papers: Partial<Record<"maths" | "science", Paper | { answers: nu
     window: "month", subject: null, topicKey: null, range: RANGE, progress,
     mistakes: buildMistakeView(entries, RANGE, true),
     activity: buildStudyActivity(progress, [], RANGE, true),
+  };
+}
+/** MI-FIX-1 — a chapter rung carrying the ledger's by-group marks (progressStore's cloud read). */
+function topicRung(key: string, g: { knowledge?: number; won?: number; careless?: number; technique?: number }): RungTrend {
+  const knowledge = g.knowledge ?? 0;
+  const careless = g.careless ?? 0;
+  const technique = g.technique ?? 0;
+  return {
+    key, label: key, before: 50, now: 50, delta: 0, sampleBefore: 3, sampleNow: 3, spanDays: 9,
+    marksAvailable: 20, marksScored: 20 - knowledge - careless - technique,
+    marksKnowledge: knowledge, marksKnowledgeWonBack: g.won ?? 0, marksCareless: careless, marksTechnique: technique, marksUnrecorded: 0,
   };
 }
 const sum = (rows: { marks: number }[]) => Math.round(rows.reduce((s, r) => s + r.marks, 0) * 10) / 10;
@@ -195,8 +206,10 @@ describe("wrong MCQ taps — clamped to Me's remainder (reviewer #1316)", () => 
 });
 
 describe("Biggest chance to gain — the type with the most marks, with Me's own action", () => {
-  it("★ concept gap → the chapter's targeted practice (Me's meChapterPractisePath)", () => {
-    const s = selectMiCard(model({ maths: { available: 20, scored: 10 } }, [entry("Maths", "Real Numbers", { conceptual: 4 }), entry("Maths", "Polynomials", { silly: 3 })]), "maths", CTX, 0);
+  it("★ concept gap → the TOP WEAK AREA's targeted practice (Me's meChapterPractisePath; MI-FIX-1: the ONE rule)", () => {
+    const m = model({ maths: { available: 20, scored: 10 } }, [entry("Maths", "Real Numbers", { conceptual: 4 }), entry("Maths", "Polynomials", { silly: 3 })]);
+    m.progress.topics = [topicRung("real-numbers", { knowledge: 4 }), topicRung("polynomials", { careless: 3 })];
+    const s = selectMiCard(m, "maths", CTX, 0);
     expect(s.chance).toMatchObject({ type: "conceptual", amount: "4 marks", group: "knowledge" });
     expect(s.chance?.action).toEqual({
       kind: "practise",
@@ -232,48 +245,40 @@ describe("Biggest chance to gain — the type with the most marks, with Me's own
   });
 });
 
-describe("Measure leg — concept gaps still to clear (all time, concept only, alias-proof)", () => {
-  it("★ in scope by the chapter's paper; a clean, fully correct drill clears one while marks lost stays", () => {
-    recordWrongAnswer("graded:real-numbers", "real-numbers", "real-numbers", "Medium", 2);
-    recordWrongAnswer("graded:real-numbers", "real-numbers", "real-numbers", "Medium", 2);
-    recordWrongAnswer("graded:light-reflection-and-refraction", "light-reflection-and-refraction", "light-reflection-and-refraction", "Medium");
-    const m = model({ maths: { available: 10, scored: 6 } }, [entry("Maths", "Real Numbers", { conceptual: 4 })]);
-    expect(conceptGapsIn("both", "u-card")).toBe(3);
-    expect(conceptGapsIn("maths", "u-card")).toBe(2);
-    expect(conceptGapsIn("science", "u-card")).toBe(1);
-    const before = selectMiCard(m, "maths", CTX, undefined, "u-card");
-    recordAttempt({ uid: "u-card" } as never, { subject: "Maths", topic: "Real Numbers", question: "clean drill", marksScored: 3, marksAvailable: 3, mode: "graded" });
-    const after = selectMiCard(m, "maths", CTX, undefined, "u-card");
-    expect([before.conceptGaps, after.conceptGaps]).toEqual([2, 1]);
-    expect(after.lost).toBe(before.lost);
+describe("MI-FIX-1 (F5) — the card's weak-area count == the Weak Area Practice list (same read, the ONE rule)", () => {
+  const fixture = () => {
+    const m = model({ maths: { available: 60, scored: 40 }, science: { available: 40, scored: 30 } }, []);
+    m.progress.topics = [
+      topicRung("real-numbers", { knowledge: 4, careless: 2 }), // weak (knowledge gap)
+      topicRung("polynomials", { careless: 6 }), // careless only — NOT weak (R1)
+      topicRung("triangles", { technique: 3 }), // exam technique only — NOT weak (R2)
+      topicRung("arithmetic-progression", { knowledge: 3, won: 3 }), // won back in full — NOT weak (R5)
+      topicRung("light-reflection-and-refraction", { knowledge: 2 }), // weak (Science)
+    ];
+    return m;
+  };
+
+  it.each([
+    ["both", "All", 2],
+    ["maths", "Maths", 1],
+    ["science", "Science", 1],
+  ] as const)("★ %s: the count is the list's length (%s tab)", (scope, tab, n) => {
+    const m = fixture();
+    expect(weakAreasFromModel(m, tab)).toHaveLength(n);
+    expect(weakAreasIn(m, scope)).toBe(n);
+    expect(selectMiCard(m, scope, CTX).conceptGaps).toBe(n);
   });
 
-  it("a slug the registry cannot place counts only under Both — never guessed into a paper", () => {
-    recordWrongAnswer("x", "not-a-chapter", "not-a-chapter", "Medium");
-    expect(Object.keys(loadWrongAnswerLog().entries)).toHaveLength(1);
-    expect([conceptGapsIn("both", "u-card"), conceptGapsIn("maths", "u-card"), conceptGapsIn("science", "u-card")]).toEqual([1, 0, 0]);
-  });
-});
-
-describe("MI-CARD-UID-1 — the gaps are the CARD'S account's, never the device's last active account", () => {
-  it("★ account A has 2 gaps; the device switches to B (empty): B's card shows 0, never A's 2", () => {
-    setActiveProgressUser("u-a");
-    recordWrongAnswer("graded:real-numbers", "real-numbers", "real-numbers", "Medium", 2);
+  it("★ the device's wrong-answer log no longer decides the count (it disagreed with Weak Areas)", () => {
     recordWrongAnswer("graded:polynomials", "polynomials", "polynomials", "Medium", 2);
-    const m = model({ maths: { available: 10, scored: 6 } }, []);
-    expect(selectMiCards(m, CTX, "u-a").both.conceptGaps).toBe(2);
-    // B signs in on the same phone. Even while the device's active marker still names A (the
-    // shared-phone case the reviewer reproduced), B's card reads B's log: empty.
-    expect(selectMiCards(m, CTX, "u-b").both.conceptGaps).toBe(0);
-    setActiveProgressUser("u-b");
-    expect(selectMiCards(m, CTX, "u-b").both.conceptGaps).toBe(0);
-    expect(selectMiCards(m, CTX, "u-a").both.conceptGaps).toBe(2);
+    recordWrongAnswer("graded:triangles", "triangles", "triangles", "Medium", 2);
+    expect(selectMiCards(fixture(), CTX, "u-card").maths.conceptGaps).toBe(1);
   });
 
-  it("no account → 0 gaps, never the unscoped signed-out log", () => {
-    setActiveProgressUser(null);
-    recordWrongAnswer("x", "real-numbers", "real-numbers", "Medium");
-    expect(conceptGapsIn("both", null)).toBe(0);
-    expect(selectMiCard(model({ maths: { available: 10, scored: 6 } }, []), "both", CTX, undefined, null).conceptGaps).toBe(0);
+  it("below Me's gate nothing is counted (the Weak Areas page shows none either)", () => {
+    const m = model({ maths: { answers: 2, belowGate: true } }, []);
+    m.progress.topics = [topicRung("real-numbers", { knowledge: 4 })];
+    expect(weakAreasFromModel(m, "Maths")).toEqual([]);
+    expect(selectMiCard(m, "maths", CTX).conceptGaps).toBe(0);
   });
 });
