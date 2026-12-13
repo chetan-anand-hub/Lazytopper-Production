@@ -75,6 +75,8 @@ import { PacksEntry } from "../lib/packs/packEntryLazy";
 import PassOwnerOfferLazy from "../components/passOwnerOffers/PassOwnerOfferLazy";
 import { requestOpenSettings } from "../components/account/settingsDoor";
 import ShareWithParentsButton from "../components/parentReport/ShareWithParentsButton";
+// ME-RESULTS-1 - "My results · N": every graded result in one place (the key only; its read and panel load lazily).
+import MeResultsEntry from "../components/meResults/MeResultsEntry";
 
 /**
  * MeProgressPage - ONE responsive Me / Progress surface for every width.
@@ -881,6 +883,11 @@ export default function MeProgressPage() {
             <ShareWithParentsButton placement="me" />
           </div>
         )}
+        {/* ME-RESULTS-1 (owner ruling 13 Dec 2026) - every graded sheet and scorecard, from every surface, near the top so a
+            parent finds it on a phone. Signed-in only (renders nothing otherwise); a row opens that surface's own saved result. */}
+        <div className="lt-me__results">
+          <MeResultsEntry uid={realUid} onNavigate={(href) => navigate(href, { state: BACK_STATE })} />
+        </div>
       </header>
 
       {/* MY-PACKS-VISIBLE-1 — owners only; renders nothing otherwise. Lives in the lazy pack-entry chunk. */}
@@ -1735,6 +1742,8 @@ const ME_CSS = `
 .lt-me__lede { margin: 0; font-size: 14px; color: var(--me-muted); line-height: 1.55; }
 .lt-me__parents { margin-top: 12px; }
 .lt-me__parents:empty { display: none; }
+.lt-me__results { margin-top: 12px; }
+.lt-me__results:empty { display: none; }
 
 .lt-me__windows, .lt-me__tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 .lt-me__chip {
