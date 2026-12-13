@@ -20,6 +20,8 @@ import {
   type MarksLostByType,
 } from "../lib/mistakeDisplay";
 import type { MistakeLogEntry } from "./mistakeLogService";
+import type { BankLookup, ConceptRowOf, GradedPoint, RungTrend, WindowedProgress } from "./progressStore";
+import { conceptEvidenceKey, normalizeSection } from "./progressBankShape";
 
 const r2 = (n: number): number => Math.round(n * 100) / 100;
 
@@ -195,4 +197,118 @@ export function wonBackByPoint(points: readonly WonBackPoint[]): Map<string, num
     }
   }
   return won;
+}
+
+const PAPER_SLOT = /^(ws|ct|fm|ci):(.+):q\d+(?:#\d+)?$/;
+type Sums = { knowledge: number; technique: number; careless: number; unrecorded: number; wonBack: number; na: number };
+const zeroSums = (): Sums => ({ knowledge: 0, technique: 0, careless: 0, unrecorded: 0, wonBack: 0, na: 0 });
+
+/**
+ * MI-FIX-1 — the ledger over the cloud read's unified graded points, attached to the read: each
+ * answer is classified (`classifyPointLoss`; the fallback is the live mistake entry of the same
+ * question), knowledge marks won back are drained (`wonBackByPoint`), and the sums land on the
+ * subject / topic / concept / section rungs that exist (`marksKnowledge` … `marksKnowledgeWonBack`),
+ * on the concept evidence (`gradedByGroup`, and `gradedLost` as ATTEMPTED marks only — R4). Pure:
+ * returns a new read; the input is not mutated.
+ */
+export function attachLossLedger(
+  progress: WindowedProgress,
+  points: readonly GradedPoint[],
+  ctx: { mistakes: readonly MistakeLogEntry[]; lookup: BankLookup; rowOf: ConceptRowOf },
+): WindowedProgress {
+  const byQid = indexEntriesByQid(ctx.mistakes);
+  const bankIds = progress.conceptEvidence?.bankIdBySessionQid ?? {};
+  const rows = points
+    .filter((p) => (Number(p.available) || 0) > 0)
+    .map((p, i) => {
+      const slot = PAPER_SLOT.test(p.qid);
+      const bankId = slot ? bankIds[p.qid] ?? null : p.qid || null;
+      const bank = bankId ? ctx.lookup(bankId) : null;
+      const ref = bank ? ctx.rowOf(bank) : null;
+      const loss = classifyPointLoss({
+        available: p.available,
+        scored: p.scored,
+        notAttempted: p.notAttempted,
+        v2: p.v2 ?? null,
+        entry: entryForPoint(byQid, p.qid, p.ts),
+      });
+      return { p, pid: slot ? p.qid : `pt:${i}`, bank, ref, loss };
+    });
+  const won = wonBackByPoint(
+    rows.map((r) => ({
+      pid: r.pid,
+      ts: r.p.ts,
+      available: r.p.available,
+      scored: r.p.scored,
+      knowledge: r.loss.knowledge,
+      conceptKey: r.ref ? conceptEvidenceKey(r.ref) : null,
+      chapterKey: r.p.topicKey,
+      attemptRef: r.p.ref ?? r.pid,
+    })),
+  );
+  const subj = new Map<string, Sums>();
+  const topic = new Map<string, Sums>();
+  const concept = new Map<string, Sums>();
+  const section = new Map<string, Sums>();
+  const evidence = new Map<string, Sums & { lost: number }>();
+  const add = <S extends Sums>(m: Map<string, S>, key: string, l: PointLoss, w: number, na = 0): void => {
+    if (!key) return;
+    const s = m.get(key) ?? (zeroSums() as S);
+    s.knowledge += l.knowledge;
+    s.technique += l.technique;
+    s.careless += l.careless;
+    s.unrecorded += l.unrecorded;
+    s.wonBack += w;
+    s.na += na;
+    m.set(key, s);
+  };
+  for (const r of rows) {
+    const w = Math.min(won.get(r.pid) ?? 0, r.loss.knowledge);
+    add(subj, r.p.subject, r.loss, w);
+    add(topic, r.p.topicKey, r.loss, w);
+    if (r.ref) {
+      add(concept, r.ref.key, r.loss, w, Number(r.p.notAttempted) || 0);
+      const ek = conceptEvidenceKey(r.ref);
+      if (!evidence.has(ek)) evidence.set(ek, { ...zeroSums(), lost: 0 });
+      add(evidence, ek, r.loss, w);
+      evidence.get(ek)!.lost += r.loss.knowledge + r.loss.technique + r.loss.careless + r.loss.unrecorded;
+    }
+    const sec = r.bank ? normalizeSection(r.bank.section) : null;
+    if (sec) add(section, sec, r.loss, w, Number(r.p.notAttempted) || 0);
+  }
+  const fields = (m: Map<string, Sums>, key: string): Partial<RungTrend> => {
+    const s = m.get(key);
+    if (!s) return {};
+    return {
+      marksKnowledge: r2(s.knowledge),
+      marksTechnique: r2(s.technique),
+      marksCareless: r2(s.careless),
+      marksUnrecorded: r2(s.unrecorded),
+      marksKnowledgeWonBack: r2(s.wonBack),
+      // The concept / section builders carry no not-attempted figure; the ledger supplies it (R4).
+      ...(s.na > 0 ? { marksNotAttempted: r2(s.na) } : {}),
+    };
+  };
+  const on = <R extends RungTrend>(list: readonly R[] | undefined, m: Map<string, Sums>, keyOf: (r: R) => string = (r) => r.key): R[] =>
+    // A rung that already carries its own not-attempted figure (subject / topic) keeps it.
+    (list ?? []).map((r) => ({ ...r, ...fields(m, keyOf(r)), ...(r.marksNotAttempted !== undefined ? { marksNotAttempted: r.marksNotAttempted } : {}) }));
+  const ev = progress.conceptEvidence;
+  return {
+    ...progress,
+    subjects: on(progress.subjects, subj, (r) => r.key.toLowerCase()),
+    topics: on(progress.topics, topic),
+    concepts: on(progress.concepts, concept),
+    sections: on(progress.sections, section),
+    ...(ev
+      ? {
+          conceptEvidence: {
+            ...ev,
+            gradedLost: Object.fromEntries(Object.keys(ev.gradedLost ?? {}).map((k) => [k, r2(evidence.get(k)?.lost ?? 0)])),
+            gradedByGroup: Object.fromEntries(
+              [...evidence].map(([k, s]) => [k, { knowledge: r2(s.knowledge), careless: r2(s.careless), technique: r2(s.technique), wonBack: r2(s.wonBack) }]),
+            ),
+          },
+        }
+      : {}),
+  };
 }
