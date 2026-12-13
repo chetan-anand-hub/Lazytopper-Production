@@ -12,6 +12,9 @@ vi.mock("../../services/sessionRecords", () => ({
   getSessionRecordsFromCloudIn: vi.fn(async () => (calls.push("c12-records"), [])),
 }));
 
+// The series calendar is pinned (no clock read), so the snapshot is the same on every day.
+vi.mock("./seriesCalendar", () => ({ seriesCalendarRows: () => null, currentIstDate: () => "2026-12-13" }));
+
 import TestAnalysisPanel from "./TestAnalysisPanel";
 
 const TRI = [...bankIndexEntries()].filter(([, m]) => m.topicKey === "triangles").slice(0, 3).map(([id]) => id);
