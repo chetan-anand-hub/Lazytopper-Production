@@ -81,6 +81,9 @@ export const CLASS12_NAV_ITEMS: readonly Class12NavItem[] = [
   { to: "/browse", label: "Class 10", end: true, icon: SWITCH(18, "2") },
 ];
 
+/** The Class 10 sidebar's way over to Class 12 (the mirror of the "Class 10" item above; same icon, same look). */
+export const CLASS10_TO_12_NAV_ITEM: Class12NavItem = { to: "/class-12", label: "Class 12", end: true, icon: SWITCH(18, "2") };
+
 /** The Class 12 mobile tab bar, in BottomNav's item shape. `go` is BottomNav's own deferred navigation. */
 export function class12BottomTabs(current: string, go: (to: string) => void) {
   return [

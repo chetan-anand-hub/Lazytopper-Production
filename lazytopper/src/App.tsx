@@ -666,7 +666,7 @@ export function BottomNav() {
     },
     holdsBoardPass
       ? {
-          label: "Me",
+          label: "Progress", // C12-NAV-SWITCH-1 (owner 13 Dec): was "Me"; route /me unchanged
           // User icon
           icon: (
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
