@@ -34,7 +34,16 @@ import type { ConceptRung, RungTrend } from "./progressStore";
 import { conceptSetPath, type ConceptSetContext, type ConceptSetRef } from "../lib/desktop/conceptSetPath";
 import type { MistakeLogEntry } from "./mistakeLogService";
 import { studyDataVersion } from "./studyDataSignal";
-import { attemptedLostMarksOf, lostMarksOf, splitPaperMarks, viewRowsFrom, type PaperSplit, type ViewRow } from "./meSplit";
+import {
+  attemptedLostMarksOf,
+  lostMarksOf,
+  splitPaperMarks,
+  viewRowsFrom,
+  weakMarksOf,
+  weakRowsFrom,
+  type PaperSplit,
+  type ViewRow,
+} from "./meSplit";
 import { entryMarksLost, isStoredMistakeType, type StoredMistakeType } from "../lib/mistakeDisplay";
 import { desktopTopicForWeakAreaKey } from "../lib/desktop/topics";
 import {
@@ -63,8 +72,12 @@ export interface Chapter {
   slug: string | null;
   subject: DesktopSubject | null;
   lost: number;
-  /** The dominant KNOWLEDGE-gap type for this chapter, or null. */
+  /** MI-FIX-1 — "conceptual" exactly when the ONE weak-area rule names the chapter weak
+   *  (`weakMarksOf` > 0); otherwise null (careless, technique, unrecorded or not-attempted marks
+   *  never tag a chapter). "calculation" is never set (R1: calculation is careless). */
   gapType: "conceptual" | "calculation" | null;
+  /** MI-FIX-1 — the chapter's open knowledge-gap marks (`weakMarksOf`), 0 when none. */
+  weakMarks: number;
   /** The most recent mistake-log entry for this chapter - the retry candidate. */
   retryEntry: MistakeLogEntry | null;
 }
@@ -101,17 +114,14 @@ export function buildChapters(
       .slice()
       .sort((a, b) => Date.parse(b.timestamp || "") - Date.parse(a.timestamp || ""));
 
-    // MI-CARELESS-1 — the chapter's marks per type by `mistakeLossByType` (below): a v2 entry by
-    // its OWN marks, a count-only legacy entry by its step deductions. The per-step deductions
-    // alone UNDER-state a v2 loss (departure-zeroed work, a consequential slip's inherited marks
-    // and objective steps carry 0 or less on the step), which left a concept-gap chapter untagged.
-    const { conceptual, calculation } = mistakeLossByType(entries);
-    // A chapter is tagged ONLY with a knowledge-gap type — owner ruling: that is
-    // `conceptual` alone. Calculation is careless ("you already know this"), so a
-    // calculation-dominant chapter carries no tag at all: naming a chapter after a slip
-    // would be the moat breaking in a different costume. `calculation` is still summed
-    // above only so the comparison stays honest about what dominated.
-    const gapType = conceptual > 0 && conceptual >= calculation ? "conceptual" : null;
+    // MI-FIX-1 (owner rulings 13 Dec 2026) — a chapter is tagged ONLY when the ONE weak-area rule
+    // names it weak: open knowledge-gap marks on the chapter's rung (`weakMarksOf` — conceptual
+    // marks on attempted work, minus those a later correct answer on the concept won back). The
+    // SAME rule Weak Area Practice, Quick Practice's weak-areas card, the tutor and the MI card read,
+    // so no surface tags a chapter another calls fine. Calculation / silly (careless) and
+    // presentation (exam technique) never tag a chapter.
+    const weakMarks = weakMarksOf(rung) ?? 0;
+    const gapType = weakMarks > 0 ? "conceptual" : null;
 
     rows.push({
       key: rung.key,
@@ -120,6 +130,7 @@ export function buildChapters(
       subject: meta?.subject ?? null,
       lost: attemptedLostMarksOf(rung) ?? 0, // NOT-ATTEMPTED-1: not-attempted marks never rank a chapter
       gapType,
+      weakMarks,
       retryEntry: entries[0] ?? null,
     });
   }
@@ -173,11 +184,23 @@ export function meConceptPractisePath(
   return conceptSetPath(paper, concept, ctx);
 }
 
-/** Me's "By concept" rows (`viewRowsFrom`, unchanged) with each row's chapter, so its Practise
- *  can open the concept's own set. A row without a chapter stays as it was. */
+/** Me's "By concept" rows (`viewRowsFrom` — Me's "where the marks went" breakdown, which adds up to
+ *  Me's hero) with each row's chapter, so its Practise can open the concept's own set. A row
+ *  without a chapter stays as it was. NOT a weak list: a surface that NAMES weak concepts reads
+ *  `meWeakConceptRowsFrom`. */
 export function meConceptRowsFrom(concepts: readonly ConceptRung[]): Array<ViewRow & { chapter?: string }> {
   const chapterByKey = new Map(concepts.map((c) => [c.key, c.chapter]));
   return viewRowsFrom(concepts as ConceptRung[]).map((r) => {
+    const chapter = chapterByKey.get(r.key);
+    return chapter ? { ...r, chapter } : r;
+  });
+}
+
+/** MI-FIX-1 — the WEAK concept rows (`weakRowsFrom`: the ONE rule, open knowledge-gap marks,
+ *  worst first), each with its chapter. Quick Practice's "My weak areas" card reads these. */
+export function meWeakConceptRowsFrom(concepts: readonly ConceptRung[]): Array<ViewRow & { chapter?: string }> {
+  const chapterByKey = new Map(concepts.map((c) => [c.key, c.chapter]));
+  return weakRowsFrom(concepts).map((r) => {
     const chapter = chapterByKey.get(r.key);
     return chapter ? { ...r, chapter } : r;
   });
@@ -362,7 +385,8 @@ export async function loadMeConceptRows(
 ): Promise<MeHomeRow[]> {
   const scoped = await readPaper(uid, gen, paper, reader);
   if (!rungNamesWeakness(subjectRungOf(scoped.progress, mePaperScopeKey(paper)))) return [];
-  return meConceptRowsFrom(scoped.progress.concepts ?? []).map((r) => ({
+  // MI-FIX-1 — "My weak areas": only concepts the ONE rule names weak (never careless marks).
+  return meWeakConceptRowsFrom(scoped.progress.concepts ?? []).map((r) => ({
     ...r,
     practisePath: meConceptPractisePath(paper, r),
   }));

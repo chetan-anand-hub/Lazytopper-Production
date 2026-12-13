@@ -51,7 +51,7 @@ import {
   type StudyReadModel,
 } from "../../services/progressReadModel";
 import { TOPIC_HUB_TREND_WINDOW, WINDOW_DAYS, getTopicTrendFromCloud, isShortSpan, type ConceptEvidence } from "../../services/progressStore";
-import { attemptedLostMarksOf, splitPaperMarks, viewRowsFrom } from "../../services/meSplit";
+import { attemptedLostMarksOf, splitPaperMarks, weakRowsFrom } from "../../services/meSplit";
 import { istDayKey } from "../../services/tutorSessionStore";
 import type { MistakeLogEntry } from "../../services/mistakeLogService";
 import type { TutorBrief, TutorBriefChapter, TutorBriefSubject } from "../../ai/tutorClient";
@@ -232,9 +232,10 @@ const CONTRACT_GROUP: Record<MistakeGroupKey, "knowledge" | "careless" | "examTe
   technique: "examTechnique",
 };
 
-/** Me's open-chapter concept rows (`viewRowsFrom` over the chapter-scoped read), top 3, with marks. */
+/** The open chapter's WEAK concept rows (MI-FIX-1: `weakRowsFrom` — the ONE weak-area rule over the
+ *  chapter-scoped read, never careless or exam-technique marks), top 3, with their open gap marks. */
 function chapterConceptRows(chapterModel: StudyReadModel): Array<{ name: string; marksLost: number }> {
-  return viewRowsFrom(chapterModel.progress.concepts ?? [])
+  return weakRowsFrom(chapterModel.progress.concepts ?? [])
     .slice(0, MAX_WEAK_CONCEPTS)
     .map((r) => ({ name: r.label, marksLost: r.lost }));
 }
