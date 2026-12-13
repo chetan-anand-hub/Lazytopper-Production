@@ -40,7 +40,7 @@ const TELEMETRY_KEY = "lazytopper.ux.telemetry.v1";
 const RN_FTA = ["RN-M02", "RN-M05", "RN-E02", "RN-E08", "RN-E12", "RN-E13", "RN-E17", "RN-M10"];
 const TRIG_IDENTITIES = ["TG3-004", "TG3-013", "TG3-017", "TG3-020", "TG3-026", "TG3-036", "TG3-037", "TG3-040"];
 
-/** Eight graded answers (1 of 3 marks each), four in each half of the last month. */
+/** Eight graded answers (1 of 3 marks each, the 2 lost marks a knowledge gap), four in each half of the last month. */
 async function seedGradedAttempts(student: TestStudent, ids: string[], topicKey: string) {
   const now = Date.now();
   for (const [i, id] of ids.entries()) {
@@ -48,6 +48,10 @@ async function seedGradedAttempts(student: TestStudent, ids: string[], topicKey:
     await seedDoc(`practiceInsights/${student.uid}/attempts/qpc-${id}`, {
       id: `qpc-${id}`, questionId: id, topicKey, subject: "maths", difficulty: "medium", correct: false,
       marksScored: 1, marksAvailable: 3, mode: "graded", timestamp: now - daysAgo * 86_400_000,
+      // MI-FIX-1 (owner rulings 13 Dec 2026): only KNOWLEDGE-GAP marks name a weak concept. A real
+      // graded answer records its loss by type (GRADER-CORE-1 v2), as these 2 conceptual marks do.
+      marksLostByType: { conceptual: 2, calculation: 0, silly: 0, presentation: 0, unattempted: 0, untyped: 0 },
+      marksLostByTypeVersion: 1,
     });
   }
 }
