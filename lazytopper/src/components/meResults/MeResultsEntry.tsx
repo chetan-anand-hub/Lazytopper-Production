@@ -72,7 +72,7 @@ const MeResultsPanel = lazySheet<MeResultsPanelProps>(() => import("./MeResultsP
 
 export type MeResultsState = { status: "loading" } | ({ status: "ready" } & MeResultsRead);
 
-/** The one read, on mount (memoised per tab inside meResultsData). `reload` re-reads (the panel's "Try again"). */
+/** The one read, on EVERY mount (so a test taken since the last visit is listed) and on `reload` (the panel's "Try again"). */
 export function useMeResults(uid: string | null): { state: MeResultsState; reload: () => void } {
   const [state, setState] = useState<MeResultsState>({ status: "loading" });
   const [nonce, setNonce] = useState(0);
@@ -81,7 +81,7 @@ export function useMeResults(uid: string | null): { state: MeResultsState; reloa
     let live = true;
     setState({ status: "loading" });
     import("./meResultsData")
-      .then((m) => m.readMeResults(uid, { fresh: nonce > 0 }))
+      .then((m) => m.readMeResults(uid))
       .then((read) => {
         if (live) setState({ status: "ready", ...read });
       })
@@ -113,7 +113,11 @@ export default function MeResultsEntry({ uid, onNavigate }: { uid: string | null
   return (
     <div className="lt-mer__row">
       <style>{SESSIONS_BTN_CSS}</style>
-      <button type="button" className={`lt-mer__btn ${SESSIONS_BTN}`} data-testid="me-results-button" onClick={() => setOpen(true)}>
+      <button type="button" className={`lt-mer__btn ${SESSIONS_BTN}`} data-testid="me-results-button" onClick={() => {
+          // Opening the list reads again, so it is current even if the page has been open a while.
+          reload();
+          setOpen(true);
+        }}>
         <span>My results</span>
         {count !== null && (
           <>

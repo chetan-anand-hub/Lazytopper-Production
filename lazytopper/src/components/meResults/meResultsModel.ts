@@ -67,10 +67,38 @@ function subjectSegment(s: SessionSubject): "Maths" | "Science" {
   return s === "science" ? "Science" : "Maths";
 }
 
+/** COPIES of testSeries.ts `CT_ID` / `FM_ID` (SERIES_TAG "ts1"): the Test Series paper a record's worksheet id names. Copied, not
+ *  imported, because testSeries.ts carries the series manifest helpers and would ride into this lazy chunk (PERF-3); pinned to
+ *  `seriesKeyOfWorksheetId` output-for-output by meResultsModel.test.ts (LOCK-STEP). */
+const SERIES_CT_ID = /^ct-ts1(?:p([2-9]))?-([a-z0-9-]+?)--/;
+const SERIES_FM_ID = /^fm-ts1-([ms])(\d{1,2})--/;
+
+/** The Test Series context a record's page needs to reopen it AS that paper (its access, its name): Full Mock `paper=<n>`,
+ *  Chapter Test `series=1` + `paper=<k>` (the params FullMockPage / ChapterTestPage read). Empty for any other paper. A focus set
+ *  (`fm-tsfs-…`) is left without one: it reopens through `review=` like any Full Mock record. PURE. */
+export function seriesParamsOf(r: Pick<SessionRecord, "surface" | "worksheetId">): Record<string, string> {
+  const id = String(r.worksheetId ?? "");
+  if (r.surface === "full-mock") {
+    const m = SERIES_FM_ID.exec(id);
+    return m ? { paper: String(Number(m[2])) } : {};
+  }
+  if (r.surface === "chapter-test") {
+    const m = SERIES_CT_ID.exec(id);
+    return m ? { series: "1", paper: m[1] ? String(Number(m[1])) : "1" } : {};
+  }
+  return {};
+}
+
 /** Where a session record's result opens (its surface's own entry). */
 export function meResultHref(r: SessionRecord): string {
   if (r.surface === "quick-practice") return withMeSource(buildQuickPracticeReviewHref(r));
-  return withMeSource(awayResultHref({ code: r.id, surface: r.surface, subject: r.subject, topicKeys: r.topicKeys }));
+  const href = awayResultHref({ code: r.id, surface: r.surface, subject: r.subject, topicKeys: r.topicKeys });
+  const extra = seriesParamsOf(r);
+  if (Object.keys(extra).length === 0 || !href.includes("?")) return withMeSource(href);
+  const [path, q] = href.split("?");
+  const sp = new URLSearchParams(q);
+  for (const [k, v] of Object.entries(extra)) sp.set(k, v);
+  return withMeSource(`${path}?${sp.toString()}`);
 }
 
 /** Where an Important Questions check opens: that page's own "My results" for its subject. */

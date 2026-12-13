@@ -6,12 +6,14 @@ import type { IqCheckRecord } from "../../services/importantQuestionsResults";
 import { awayResultHref } from "../../services/gradedWhileAway";
 import { buildQuickPracticeReviewHref, SCORECARD_REVIEW_PARAM } from "../../pages/tutor/scorecardReviewHref";
 import { sessionsPickerHref } from "../practice/SessionsPicker";
+import { seriesKeyOfWorksheetId } from "../../lib/testSeries/testSeries";
 import {
   buildMeResults,
   isMeGradedResult,
   meResultCodeLine,
   meResultHref,
   rowsForTab,
+  seriesParamsOf,
   withMeSource,
   ME_RESULT_LABEL,
 } from "./meResultsModel";
@@ -210,5 +212,44 @@ describe("withMeSource", () => {
     expect(params(h).get("review")).toBe("FM-M-01");
     expect(params(h).get("source")).toBe("me");
     expect(meResultHref(rec("FM-M-01", "full-mock"))).toBe(h);
+  });
+});
+
+describe("Test Series papers keep their series context (the page reopens the paper AS that series paper)", () => {
+  it("Full Mock: paper=<n> from the record's worksheet id", () => {
+    const h = meResultHref(rec("FM-S-02", "full-mock", { subject: "science", worksheetId: "fm-ts1-s7--mz1abc-7f3" }));
+    expect(pathOf(h)).toBe("/full-mock/10/Science");
+    expect(params(h).get("paper")).toBe("7");
+    expect(params(h).get(SCORECARD_REVIEW_PARAM)).toBe("FM-S-02");
+  });
+  it("Chapter Test: series=1 + paper=<k> (paper 1 when the id names none)", () => {
+    const p1 = meResultHref(rec("CT-M-RN-01", "chapter-test", { worksheetId: "ct-ts1-real-numbers--mz1-ab" }));
+    expect([params(p1).get("series"), params(p1).get("paper"), params(p1).get("review")]).toEqual(["1", "1", "CT-M-RN-01"]);
+    const p3 = meResultHref(rec("CT-M-RN-02", "chapter-test", { worksheetId: "ct-ts1p3-real-numbers--mz1-ab" }));
+    expect(params(p3).get("paper")).toBe("3");
+  });
+  it("an ordinary paper, a focus set, a custom mock: no series params", () => {
+    for (const r of [
+      rec("FM-M-01", "full-mock", { worksheetId: "fm-mz1abc-7f3" }),
+      rec("FM-M-02", "full-mock", { worksheetId: "fm-tsfs-mla1--mz1abc" }),
+      rec("FM-M-03", "full-mock", { worksheetId: "fm-cu1-m-abc--mz1" }),
+      rec("CT-M-01", "chapter-test", { worksheetId: "ct-mz1-ab" }),
+    ]) {
+      expect(seriesParamsOf(r)).toEqual({});
+      expect(params(meResultHref(r)).has("paper")).toBe(false);
+    }
+  });
+  it("LOCK-STEP: the copied id patterns read exactly what seriesKeyOfWorksheetId reads", () => {
+    const ids = [
+      "fm-ts1-m1--a", "fm-ts1-s12--a", "fm-ts1-m3-a", "fm-tsfs-mla1--a", "fm-a-b",
+      "ct-ts1-real-numbers--a", "ct-ts1p2-life-processes--a", "ct-ts1p9-x--a", "ct-a-b", "",
+    ];
+    for (const id of ids) {
+      const k = seriesKeyOfWorksheetId(id);
+      const fm = seriesParamsOf({ surface: "full-mock", worksheetId: id });
+      const ct = seriesParamsOf({ surface: "chapter-test", worksheetId: id });
+      expect(fm, id).toEqual(k && k.kind === "mock" ? { paper: String(k.n) } : {});
+      expect(ct, id).toEqual(k && k.kind === "chapter" ? { series: "1", paper: String(k.paper) } : {});
+    }
   });
 });

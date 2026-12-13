@@ -8,21 +8,28 @@ import type { SessionRecord, SessionSurface } from "../../services/sessionRecord
 vi.mock("../../services/firebaseClient", () => ({ firestoreDb: null }));
 
 const io = vi.hoisted(() => ({
+  /** The account's records (the cloud collection). */
   records: [] as unknown[],
-  probe: true as boolean | null,
+  /** This device's mirror. */
+  local: [] as unknown[],
+  /** The cloud read throws. */
+  fail: false,
+  /** The SDK answered from its offline cache. */
+  fromCache: false,
   iq: [] as unknown[],
   recordsCalls: 0,
 }));
+vi.mock("../../services/firestoreSdk", () => ({
+  isFirestoreEnabled: () => true,
+  withFirestore: async () => {
+    io.recordsCalls += 1;
+    if (io.fail) throw new Error("permission / network");
+    return { docs: io.records.map((r) => ({ data: () => r })), metadata: { fromCache: io.fromCache } };
+  },
+}));
 vi.mock("../../services/sessionRecords", async (orig) => {
   const real = await orig<typeof import("../../services/sessionRecords")>();
-  return {
-    ...real,
-    getSessionRecordsFromCloud: async () => {
-      io.recordsCalls += 1;
-      return io.records;
-    },
-    cloudHasAnySessionRecord: async () => io.probe,
-  };
+  return { ...real, loadLocalSessionRecords: () => io.local };
 });
 vi.mock("../../services/importantQuestionsResults", async (orig) => {
   const real = await orig<typeof import("../../services/importantQuestionsResults")>();
@@ -51,7 +58,9 @@ function rec(id: string, surface: SessionSurface, over: Partial<SessionRecord> =
 beforeEach(() => {
   __resetMeResultsMemo();
   io.records = [];
-  io.probe = true;
+  io.local = [];
+  io.fail = false;
+  io.fromCache = false;
   io.iq = [];
   io.recordsCalls = 0;
 });
@@ -82,8 +91,8 @@ describe("<MeResultsEntry> - the key", () => {
     fireEvent.click(screen.getByTestId("me-results-button"));
     const panel = await screen.findByTestId("me-results-panel");
     expect(panel.parentElement).toBe(document.body);
+    await waitFor(() => expect(panel.querySelectorAll(".lt-sh__row")).toHaveLength(2));
     const rows = panel.querySelectorAll(".lt-sh__row");
-    expect(rows).toHaveLength(2);
     expect(rows[0].querySelector(".lt-sh__rcode")?.textContent).toBe("Quick Practice · QP-M-01");
     expect(rows[1].querySelector(".lt-sh__rcode")?.textContent).toBe("Chapter Test · CT-M-RN-01");
     expect(rows[1].querySelector(".lt-sh__chip")?.textContent).toBe("7/10");
@@ -96,13 +105,26 @@ describe("<MeResultsEntry> - the key", () => {
     await waitFor(() => expect(screen.queryByTestId("me-results-panel")).toBeNull());
   });
 
+  it("a remount after a new result lists it and N goes up (come back to Me after a Science Full Mock)", async () => {
+    io.records = [rec("WS-M-01", "worksheet", { gradedAt: 1 })];
+    const first = render(<MeResultsEntry uid="u1" onNavigate={() => {}} />);
+    await waitFor(() => expect(screen.getByTestId("me-results-button").textContent).toContain("· 1"));
+    first.unmount();
+    io.records = [rec("WS-M-01", "worksheet", { gradedAt: 1 }), rec("FM-S-03", "full-mock", { subject: "science", gradedAt: 5 })];
+    render(<MeResultsEntry uid="u1" onNavigate={() => {}} />);
+    await waitFor(() => expect(screen.getByTestId("me-results-button").textContent).toContain("· 2"));
+    fireEvent.click(screen.getByTestId("me-results-button"));
+    const panel = await screen.findByTestId("me-results-panel");
+    await waitFor(() => expect(panel.querySelector(".lt-sh__rcode")?.textContent).toBe("Full Mock · FM-S-03"));
+  });
+
   it("signed out / local session: no key at all", () => {
     render(<MeResultsEntry uid={null} onNavigate={() => {}} />);
     expect(screen.queryByTestId("me-results-button")).toBeNull();
   });
 
   it("the account could not be read and nothing is on this device: no number (never a '0' that is not known)", async () => {
-    io.probe = null;
+    io.fail = true;
     render(<MeResultsEntry uid="u1" onNavigate={() => {}} />);
     await waitFor(() => expect(io.recordsCalls).toBe(1));
     await waitFor(() => expect(screen.getByTestId("me-results-button").querySelector(".lt-sesbtn__cnt")).toBeNull());
@@ -170,7 +192,7 @@ describe("<MeResultsPanel> - honest states", () => {
 });
 
 describe("readMeResults - the one read", () => {
-  it("Class 12 records never appear; Important Questions checks do; one read per tab unless asked again", async () => {
+  it("Class 12 records never appear; Important Questions checks do", async () => {
     io.records = [rec("CT-C12S-01-S1", "chapter-test"), rec("CI-M-01", "check-improve", { gradedAt: 2 })];
     io.iq = [
       {
@@ -185,17 +207,38 @@ describe("readMeResults - the one read", () => {
       ["important-questions", "IQ-M-1a2b3c4d"],
       ["check-improve", "CI-M-01"],
     ]);
-    await readMeResults("u1");
-    expect(io.recordsCalls).toBe(1);
-    await readMeResults("u1", { fresh: true });
-    expect(io.recordsCalls).toBe(2);
   });
 
-  it("the probe could not tell: accountRead false (the local list is not 'all of them')", async () => {
-    io.probe = null;
+  it("every call reads again once the last read has settled (never a stale list); two calls at once share one read", async () => {
+    await readMeResults("u1");
+    await readMeResults("u1");
+    expect(io.recordsCalls).toBe(2);
+    await Promise.all([readMeResults("u1"), readMeResults("u1")]);
+    expect(io.recordsCalls).toBe(3);
+  });
+
+  it("the account's list is merged over this device's; this device's new record shows even before the cloud has it", async () => {
+    io.records = [rec("WS-M-01", "worksheet", { gradedAt: 1, marksAwarded: 3 })];
+    io.local = [rec("WS-M-01", "worksheet", { gradedAt: 1, marksAwarded: 1 }), rec("FM-S-01", "full-mock", { subject: "science", gradedAt: 9 })];
+    const read = await readMeResults("u1");
+    expect(read.rows.map((r) => [r.record.id, r.record.marksAwarded])).toEqual([
+      ["FM-S-01", 7],
+      ["WS-M-01", 3],
+    ]);
+  });
+
+  it("the collection read FAILS: accountRead false, this device's list shown (never presented as all of them)", async () => {
+    io.fail = true;
+    io.local = [rec("WS-M-01", "worksheet")];
+    const read = await readMeResults("u1");
+    expect(read.accountRead).toBe(false);
+    expect(read.rows.map((r) => r.record.id)).toEqual(["WS-M-01"]);
+  });
+
+  it("an offline answer from the SDK's cache is not an account read", async () => {
+    io.fromCache = true;
     io.records = [rec("WS-M-01", "worksheet")];
     const read = await readMeResults("u1");
     expect(read.accountRead).toBe(false);
-    expect(read.rows).toHaveLength(1);
   });
 });
