@@ -76,7 +76,7 @@ describe("desktop account dropdown - My packs row", () => {
     openMenu();
     const row = await screen.findByRole("menuitem", { name: /^My packs/ });
     const menu = screen.getByRole("menu", { name: "Account menu" });
-    expect(Array.from(menu.querySelectorAll("[role='menuitem']")).map((n) => n.textContent)).toEqual(["Me / Progress", "My packs · 1", "Settings", "Log out"]);
+    expect(Array.from(menu.querySelectorAll("[role='menuitem']")).map((n) => n.textContent)).toEqual(["Progress & results", "My packs · 1", "Settings", "Log out"]);
     expect(row.className).toContain("lt-packs-row--desktop");
     expect(row.getAttribute("style")).toBeNull();
     fireEvent.click(row);

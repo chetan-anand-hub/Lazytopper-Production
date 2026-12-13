@@ -690,7 +690,7 @@ export function DesktopShell({ children }: DesktopShellProps) {
                             cursor: "pointer",
                           }}
                         >
-                          Me / Progress
+                          Progress & results
                         </button>
                         {/* MY-PACKS-VISIBLE-1 — only for a student who owns a pack (scoped addition). */}
                         {accountOpen && user && (
