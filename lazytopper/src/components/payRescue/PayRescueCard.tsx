@@ -27,6 +27,7 @@ import type { ParentPayPackProduct } from "../../services/parentPayPack";
 import PaywallActions from "../pricing/PaywallActions";
 import { PARENT_FORWARD_LABEL, PARENT_FORWARD_QR_LABEL, isParentPayFirstDisabled, trackParentForward } from "./parentForward";
 import { openWhatsAppLink, type ShareNavigator } from "../results/share/shareScore";
+import { c12PayPath } from "../../lib/testSeriesC12/c12PayNames";
 import "./payRescue.css";
 
 export const PAY_RESCUE_HEADING = "Can't pay yourself?";
@@ -47,6 +48,17 @@ export function buildPackAskMessage(url: string, packLabel?: string): string {
   return (
     `Hi! I'm preparing for my CBSE Class 10 boards on LazyTopper and I'd like ${what}. ` +
     `Can you help me pay for it? Open this on my phone and pay with your UPI or card:\n${url}`
+  );
+}
+
+/**
+ * C12-PAYFIRST-1: the same message for a Class 12 Maths Test Series - its own page (with `?buy=`), Class 12 boards. The parent pays on their
+ * phone (no sign-in), then enters the student's number so it opens on the student's account. No price typed (the page shows it).
+ */
+export function buildC12AskMessage(url: string, packLabel?: string): string {
+  return (
+    `Hi! I'm preparing for my CBSE Class 12 boards on LazyTopper and I'd like the ${packLabel || "Class 12 Maths Test Series"}. ` +
+    `Can you help me pay for it? Open this, pay with your UPI or card, then enter my mobile number so it opens on my account:\n${url}`
   );
 }
 
@@ -103,7 +115,12 @@ function PayRescueBody({ kind, onRetry, onClose, packLabel, nav, origin, openWin
     setNotice(null);
     const base = String(import.meta.env.BASE_URL || "/").replace(/\/$/, "");
     const where = origin ?? (typeof window !== "undefined" ? window.location.origin : "");
-    const text = buildPackAskMessage(`${where}${base}${PAY_RESCUE_PACKS_PATH}`, packLabel);
+    // C12-PAYFIRST-1: a Class 12 Test Series forwards ITS page (never Class 10's /pricing); every other pack: unchanged.
+    const c12Path = buy && buy.kind === "pack" ? c12PayPath(buy.sku) : null;
+    const text =
+      c12Path && buy && buy.kind === "pack"
+        ? buildC12AskMessage(`${where}${base}${c12Path}?buy=${buy.sku}`, packLabel)
+        : buildPackAskMessage(`${where}${base}${PAY_RESCUE_PACKS_PATH}`, packLabel);
     const n: ShareNavigator | undefined = nav ?? (typeof navigator !== "undefined" ? (navigator as unknown as ShareNavigator) : undefined);
     if (n && typeof n.share === "function") {
       try {

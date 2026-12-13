@@ -102,6 +102,16 @@ interface SurfaceHistoryProps {
     progress: string | null;
     error: string | null;
   };
+  /** ME-RESULTS-1: host-supplied rows - every surface's graded results in ONE list (Me / Progress "My results").
+   *  When given: the per-surface read (and `cloud`) is skipped and these records are listed as they are; every
+   *  row's tap goes to `onOpen` whatever its status (the host sends it to that surface's own saved-result entry);
+   *  `codeLine` is the small line above the title (the surface name, then the code); `label` names the list.
+   *  The host owns the loading / failed / empty states. Absent -> every existing mount is unchanged. */
+  rows?: {
+    records: SessionRecord[];
+    codeLine: (record: SessionRecord) => string;
+    label: string;
+  };
 }
 
 function formatDate(ms: number): string {
@@ -199,7 +209,9 @@ function TrendChip({ subject, trend }: { subject: SessionSubject; trend: Progres
 const cloudRefreshedUids = new Set<string>();
 const cloudRefreshInFlight = new Map<string, Promise<void>>();
 
-export default function SurfaceHistory({ surface, uid, embedded, pendingOnly, onUpload, onOpen, cloud, download }: SurfaceHistoryProps) {
+export default function SurfaceHistory({ surface, uid, embedded, pendingOnly, onUpload, onOpen, cloud, download, rows }: SurfaceHistoryProps) {
+  // ME-RESULTS-1: the host's list, when it supplies one (it has already read, filtered and ordered it).
+  const hostRecords = rows?.records;
   const [reopen, setReopen] = useState<SessionRecord | null>(null);
   // QP-HISTORY-1: which row's download the host's progress / failure line belongs to.
   const [dlRowId, setDlRowId] = useState<string | null>(null);
@@ -244,7 +256,7 @@ export default function SurfaceHistory({ surface, uid, embedded, pendingOnly, on
   // Bumped once the cloud read has refreshed the local mirror (`cloud` only).
   const [cloudNonce, setCloudNonce] = useState(0);
   useEffect(() => {
-    if (!cloud || !uid) return;
+    if (!cloud || !uid || hostRecords) return;
     // At most ONE cloud refresh per uid per tab session, across every SurfaceHistory mount:
     // later mounts skip the read and list from the local mirror that read already refreshed;
     // a mount that lands while the read is in flight waits on it instead of starting another.
@@ -266,16 +278,17 @@ export default function SurfaceHistory({ surface, uid, embedded, pendingOnly, on
     return () => {
       live = false;
     };
-  }, [cloud, uid]);
+  }, [cloud, uid, hostRecords]);
 
   const records = useMemo(() => {
+    if (hostRecords) return hostRecords;
     // uid-scoped: no uid (or the cloud mode's signed-in-only contract) lists nothing.
     if (cloud && !uid) return [];
     // REVEAL-SUBJECT-1: listed / grouped by the subject each paper's own code encodes (display only).
     const all = withPaperSubjects(getSurfaceHistory(surface, uid));
     return pendingOnly ? all.filter((r) => r.status !== "graded") : all;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [surface, uid, pendingOnly, cloud, cloudNonce]);
+  }, [surface, uid, pendingOnly, cloud, cloudNonce, hostRecords]);
 
   // C2 — honest "vs last time": one subject-level trend, attached to the newest row of
   // each subject (the freshest, peak-motivation moment). Honest-or-silent.
@@ -331,7 +344,7 @@ export default function SurfaceHistory({ surface, uid, embedded, pendingOnly, on
   const emptyText = pendingOnly ? "No worksheets are awaiting your answer sheet." : copy.empty;
 
   return (
-    <section className={`lt-sh${embedded ? " lt-sh--embedded" : ""}`} aria-label={copy.heading}>
+    <section className={`lt-sh${embedded ? " lt-sh--embedded" : ""}`} aria-label={rows ? rows.label : copy.heading}>
       <style>{SH_CSS}</style>
       {!embedded && (
         <div className="lt-sh__head">
@@ -355,6 +368,7 @@ export default function SurfaceHistory({ surface, uid, embedded, pendingOnly, on
                   type="button"
                   className="lt-sh__row"
                   onClick={() => {
+                    if (rows && onOpen) return onOpen(r);
                     if (r.status === "graded" && onOpen) return onOpen(r);
                     if (r.status === "graded" || !onUpload) return openReopen(r);
                     // The host returns false when it has no paper to upload against: the row then
@@ -366,7 +380,7 @@ export default function SurfaceHistory({ surface, uid, embedded, pendingOnly, on
                   aria-label={`Re-open the ${r.title} scorecard`}
                 >
                   <span className="lt-sh__rmain">
-                    <span className="lt-sh__rcode">{r.id}</span>
+                    <span className="lt-sh__rcode">{rows ? rows.codeLine(r) : r.id}</span>
                     <span className="lt-sh__rtitle">{r.title}</span>
                     <span className="lt-sh__rdate">{formatDate(r.gradedAt)}</span>
                   </span>

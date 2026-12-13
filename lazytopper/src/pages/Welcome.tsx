@@ -679,10 +679,10 @@ export default function Welcome() {
             sales on; the same exact-"1" test as lib/testSeriesC12/c12Flag, inlined: no import, and a dark build drops it).
             Reuses the hero's .btn styles, and its two CSS rules ship
             inside the same gate, so a dark build carries none of it (PERF-3 entry budget).
-            C12-LAUNCH-FLAGS-1 (owner decision 13 Dec 04:0x): Class 12 launches WITHOUT the strip; it goes live later, once
-            entry bytes are won back (FU-C12-ANNOUNCE-ENTRY-BYTES). So it ALSO needs its own build flag,
-            VITE_C12_LANDING_STRIP === "1" (default off; not set in Production). Both tests are literal, so a build with
-            either one off drops the strip's JSX and CSS from the entry chunk. */}
+            C12-LAUNCH-FLAGS-1 (owner decision 13 Dec 04:0x): the strip has its OWN build flag, VITE_C12_LANDING_STRIP === "1",
+            separate from VITE_TS_C12_ENABLED. It was first held back, then shipped at launch once ENV-OBJECT-1 freed the entry
+            bytes: the flag is "1" in Vercel Production and in prerender-capture.yml (default off elsewhere). Both tests are
+            literal, so a build with either one off drops the strip's JSX and CSS from the entry chunk. */}
         {import.meta.env.VITE_TS_C12_ENABLED === "1" && import.meta.env.VITE_C12_LANDING_STRIP === "1" && (
           <>
             <style>{".lt-landing a.btn.lt-landing-c12{display:block;text-align:center;margin:12px var(--pad) 0;white-space:normal;background:var(--navy);border-color:var(--g)}.lt-landing-c12 b{color:var(--gl)}"}</style>

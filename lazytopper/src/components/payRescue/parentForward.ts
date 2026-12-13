@@ -18,6 +18,7 @@
  */
 import { trackOnboardingEvent } from "../../analytics/analytics";
 import { inAppRescueUrl } from "../../utils/inAppPay";
+import { c12PayPath } from "../../lib/testSeriesC12/c12PayNames";
 
 declare module "../../analytics/analytics" {
   interface OnboardingEventParams {
@@ -66,6 +67,12 @@ export function forwardProductOf(item: ParentForwardItem): ParentForwardProduct 
 /** The page URL a guest's parent opens (this site; the same product; tagged). */
 export function parentForwardUrl(item: ParentForwardItem, origin: string, base = "/"): string {
   const b = base.replace(/\/+$/, "");
+  // C12-PAYFIRST-1: a Class 12 Test Series forwards ITS page with its own ?buy= (never Class 10's /pricing or /test-series).
+  const c12 = item.kind === "pack" ? c12PayPath(item.sku) : null;
+  if (c12) {
+    const c12Page = `${origin}${b}${c12}?${PARENT_FORWARD_UTM}`;
+    return inAppRescueUrl(c12Page, { kind: "pack", sku: item.sku }) ?? c12Page;
+  }
   const path = item.kind === "pack" && item.sku === "test_series" ? "/test-series" : "/pricing";
   const page = `${origin}${b}${path}?${PARENT_FORWARD_UTM}`;
   if (path === "/test-series") return page;

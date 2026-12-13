@@ -17,7 +17,7 @@
  */
 
 import { trackOnboardingEvent } from "../analytics/analytics";
-import { STUDENT_SELLING_SURFACES, isCheckoutLeakDisabled, reportSheetOutcome, type SheetOutcome } from "./checkoutLeak";
+import { C12_SELLING_SURFACES, STUDENT_SELLING_SURFACES, isCheckoutLeakDisabled, reportSheetOutcome, type SheetOutcome } from "./checkoutLeak";
 
 declare module "../analytics/analytics" {
   interface OnboardingEventParams {
@@ -36,6 +36,10 @@ const SURFACES: Readonly<Record<string, string>> = {
   "/board-pass": "board_pass",
   "/for-parents": "for_parents",
   "/pricing": "pricing",
+  // C12-PAYFIRST-1: the Class 12 Maths Test Series selling pages, each its own name (Class 10 entries above unchanged).
+  "/class-12/maths/standard/test-series": "c12_test_series_std",
+  "/class-12/maths/applied/test-series": "c12_test_series_app",
+  "/class-12/pricing": "c12_pricing",
 };
 
 export function checkoutSurface(pathname: string): string {
@@ -369,7 +373,8 @@ function createLeakWatch(orderId: string, surface: string): LeakWatch {
       report("failed"); // the outcome is sent once per sheet; every failure is still counted below
       failures += 1;
       // Owner ruling (1 Dec 2026): the FIRST failure keeps the sheet open (Razorpay's own retry); the SECOND closes it.
-      if (failures < CLOSE_AFTER_FAILURES || !STUDENT_SELLING_SURFACES.has(surface)) return;
+      // C12-PAYFIRST-1: the Class 12 selling pages follow the same second-failure close (owner ruling 1 Dec 2026).
+      if (failures < CLOSE_AFTER_FAILURES || !(STUDENT_SELLING_SURFACES.has(surface) || C12_SELLING_SURFACES.has(surface))) return;
       try {
         w.instance?.close?.();
       } catch {

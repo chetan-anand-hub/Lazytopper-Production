@@ -84,7 +84,7 @@ const { grantPass, isStaleFoundingOrder, PassGrantInputError, PAYMENT_SEGMENTS }
 const { grantPack, PackGrantInputError } = require('../services/packGrant.cjs');
 const { mergeAccount, hasOwnActivity } = require('../services/adminMergeAccount.cjs'); // PUT-ON-THIS-ACCOUNT-1
 const { MoveError } = require('../services/adminMovePurchase.cjs');
-const { packBaseInrAt, isPackProduct, isPackOnSale, validateTarget, packIdFor } = require('../services/packProducts.cjs');
+const { packBaseInrAt, isPackProduct, isPackOnSale, validateTarget, packIdFor, isC12SeriesSku, C12_SERIES } = require('../services/packProducts.cjs');
 const { createRateLimiter, ANONYMOUS_CLASS } = require('../services/rateLimiter.cjs');
 const { orderOptInField } = require('../services/waOptIn.cjs'); // WHATSAPP-OPTIN-1
 const { orderSourceField } = require('../services/orderSource.cjs'); // ORDER-SOURCE-1
@@ -2056,7 +2056,9 @@ function createGuestPayRoutes(deps = {}) {
     const emailMasked = typeof order.guestEmail === 'string' && order.guestEmail ? maskEmail(order.guestEmail) : '';
     const useEmail = !!emailMasked && (!phoneMasked || order.recipientFirst === 'email');
     const savedTo = useEmail ? emailMasked : phoneMasked;
-    const item = { kind: isPack ? 'pack' : 'pass', label: isPack ? 'PDF pack' : 'Board Pass', sku, target: isPack ? validateTarget(sku, order.packTarget) : null };
+    // C12-PAYFIRST-1: a Class 12 Test Series is named as itself in "Put it on this account?" (never "PDF pack"); every other sku unchanged.
+    const packLabel = isC12SeriesSku(sku) ? C12_SERIES[sku].label : 'PDF pack';
+    const item = { kind: isPack ? 'pack' : 'pass', label: isPack ? packLabel : 'Board Pass', sku, target: isPack ? validateTarget(sku, order.packTarget) : null };
     let mode = null;
     if (order.uid === uid && (order.status === GUEST_STATUS.paid || order.status === GUEST_STATUS.claimed)) {
       return sendJson(res, 200, { ok: true, state: 'yours', item });

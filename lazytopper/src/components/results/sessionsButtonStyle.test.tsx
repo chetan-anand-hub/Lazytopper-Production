@@ -96,6 +96,8 @@ describe("every surface's history control uses the shared key", () => {
     ["Practice hub", "pages/desktop/DesktopPracticePage.tsx", /className=\{`lt-hub-sesbtn \$\{SESSIONS_BTN\}`\}/],
     ["Chapter Test", "components/chaptertest/ChapterTestResultsPanel.tsx", /className=\{`lt-ctr__btn \$\{SESSIONS_BTN\}`\}/],
     ["Important Questions", "components/importantQuestions/IqResultsButton.tsx", /className=\{`lt-iqrb \$\{SESSIONS_BTN\}`\}/],
+    // ME-RESULTS-1 - Me / Progress "My results" (every surface's results in one place).
+    ["Me / Progress", "components/meResults/MeResultsEntry.tsx", /className=\{`lt-mer__btn \$\{SESSIONS_BTN\}`\}/],
   ];
   for (const [name, file, re] of HOSTS) {
     it(`${name}: the control carries the class`, () => {
@@ -112,6 +114,7 @@ describe("every surface's history control uses the shared key", () => {
       "pages/desktop/DesktopPracticePage.tsx",
       "components/chaptertest/ChapterTestResultsPanel.tsx",
       "components/importantQuestions/IqResultsButton.tsx",
+      "components/meResults/MeResultsEntry.tsx",
     ]) {
       const text = src(file);
       expect(text.includes(copy), `${file}: its SESSIONS_BTN_CSS copy differs from sessionsButtonStyle.ts`).toBe(true);
@@ -140,6 +143,7 @@ describe("every surface's history control uses the shared key", () => {
       ["pages/desktop/DesktopPracticePage.tsx", /<span>My results<\/span>/],
       ["components/chaptertest/ChapterTestResultsPanel.tsx", /<span>My results<\/span>/],
       ["components/importantQuestions/IqResultsButton.tsx", /<span>My results<\/span>/],
+      ["components/meResults/MeResultsEntry.tsx", /<span>My results<\/span>/],
     ];
     for (const [file, re] of LABELS) {
       const text = src(file);

@@ -16,10 +16,11 @@ import PayReturnHint from "../payReturn/PayReturnHint";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { newCheckoutAttemptId, trackNamedEvent, trackPurchase } from "../../analytics/analytics";
-import { trackPackPurchase, type PackSkuName } from "../../lib/packs/packAnalytics";
+import { trackPackPurchase, type C12PackSkuName, type PackSkuName } from "../../lib/packs/packAnalytics";
 import { inAppBrowser } from "../../utils/inAppBrowser";
 import { buyAsGuest, maskIndianMobile, normaliseIndianMobile, tenDigits, type GuestBuyOutcome, type GuestItem } from "../../services/guestPay";
-import { boardPassGstBreakdown } from "../../config/pricing";
+import { boardPassGstBreakdown, gstBreakdownFor } from "../../config/pricing";
+import { isC12PaySku } from "../../lib/testSeriesC12/c12PayNames";
 import { PACK_SKUS, packGstBreakdown, type PackSku } from "../../services/packs";
 import { useCheckoutSlow } from "../../hooks/useCheckoutSlow";
 import { CHECKOUT_OPENING_COPY, CHECKOUT_SLOW_COPY } from "../../services/checkoutTiming";
@@ -42,15 +43,30 @@ export const GUEST_PAY_BOUGHT_BEFORE = "Bought from LazyTopper before? Sign in w
 export const GUEST_PAY_UNAVAILABLE = "We couldn't start a payment for this number. If you have paid with it before, sign in with it to get your purchase.";
 
 /** "Now sign in with +91 98•••••948 to download it." / "... to switch on Premium." */
-export function guestPaidLine(kind: GuestItem["kind"], phoneMasked: string): string {
+export function guestPaidLine(kind: GuestItem["kind"], phoneMasked: string, sku?: string): string {
+  // C12-PAYFIRST-1: a Class 12 Test Series is started, not downloaded (no sku / a Class 10 sku: unchanged).
+  if (kind === "pack" && isC12PaySku(sku)) return `Now sign in with ${phoneMasked} to start your Test Series.`;
   return `Now sign in with ${phoneMasked} to ${kind === "pack" ? "download it" : "switch on Premium"}.`;
 }
+
+/** C12-PAYFIRST-1: the Class 12 Test Series base price (c12Products C12_SERIES_BASE_INR; lib/testSeriesC12/c12PayFirst.test.ts keeps them equal). */
+export const C12_GUEST_BASE_INR = 1499;
 
 export function formatRupees(inr: number | undefined): string {
   return typeof inr === "number" && Number.isFinite(inr) && inr > 0 ? `₹${inr.toLocaleString("en-IN")}` : "";
 }
 
-const PACK_SKU_NAMES: readonly PackSkuName[] = ["pack_chapter", "pack_mock", "pack_subject", "pack_bundle", "pack_cbq", "test_series"];
+const PACK_SKU_NAMES: readonly (PackSkuName | C12PackSkuName)[] = [
+  "pack_chapter",
+  "pack_mock",
+  "pack_subject",
+  "pack_bundle",
+  "pack_cbq",
+  "test_series",
+  // C12-PAYFIRST-1: a signed-out Class 12 Test Series purchase is a sale too (its own sku; Class 10 entries above unchanged).
+  "test_series_c12_std",
+  "test_series_c12_app",
+];
 
 /**
  * BUY-PATH-1 - a pay-by-phone purchase counts as a sale in the funnel, exactly like a signed-in one: `purchase` (Board Pass) or
@@ -238,7 +254,7 @@ export default function GuestPaySheet({ item, onSignInFirst, onSignInWithNumber,
         <p className="lt-gps__ok" role="status" data-testid="guest-pay-paid">
           Payment received ✓ {amount ? `${amount} · ` : ""}{item.label}
         </p>
-        <p className="lt-gps__line">{guestPaidLine(item.kind, step.phoneMasked)}</p>
+        <p className="lt-gps__line">{guestPaidLine(item.kind, step.phoneMasked, item.sku)}</p>
         {!step.confirmed && <p className="lt-gps__fine">We are still confirming it with the payment provider. It will be ready when you sign in.</p>}
         <button type="button" className="lt-gps__primary" onClick={() => onSignInWithNumber(tenDigits(step.phone))} data-testid="guest-pay-signin">
           {GUEST_PAY_SIGNIN_CTA}
@@ -272,7 +288,14 @@ export default function GuestPaySheet({ item, onSignInFirst, onSignInWithNumber,
 
   // GST-EXCL-1: the breakup before Razorpay opens ("₹1,917 + ₹345 GST (18%) = ₹2,262"); null before 7 Nov.
   // Review G4: packs too - the breakup of the pack the sheet is selling.
-  const gstBreakdown = item.kind === "pass" ? boardPassGstBreakdown() : (PACK_SKUS as readonly string[]).includes(item.sku) ? packGstBreakdown(item.sku as PackSku) : null;
+  const gstBreakdown =
+    item.kind === "pass"
+      ? boardPassGstBreakdown()
+      : (PACK_SKUS as readonly string[]).includes(item.sku)
+        ? packGstBreakdown(item.sku as PackSku)
+        : isC12PaySku(item.sku)
+          ? gstBreakdownFor(C12_GUEST_BASE_INR) // C12-PAYFIRST-1: the Class 12 series' own breakup (Rs 1,499 + GST)
+          : null;
   return createPortal(
     <div className="lt-gps" data-testid="guest-pay-sheet" onClick={(e) => e.target === e.currentTarget && !busy && onClose()}>
       <div className="lt-gps__panel" role="dialog" aria-modal="true" aria-labelledby="lt-gps-title" tabIndex={-1} ref={panelRef}>

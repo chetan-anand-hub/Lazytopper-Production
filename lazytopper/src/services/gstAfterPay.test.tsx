@@ -54,6 +54,8 @@ const POST_PAY_HOSTS: Array<[string, () => Promise<unknown>]> = [
   ["ParentPayPanel paid / pending screen: parent-pay pass link (createParentOrder)", () => createParentOrder("tok123", "till_boards" as never)],
   ["ParentPayPanel paid / pending screen: parent-pay pack link (createParentPackOrder)", () => createParentPackOrder("tok123")],
   ["PaidSheet with an order id: pack (createPackOrder postPay)", () => createPackOrder("pack_bundle", undefined, { postPay: true })],
+  // C12-PAYFIRST-1: the Class 12 Test Series' signed-in Buy (lib/testSeriesC12/c12Checkout) mounts the SAME PaidSheet with the order id.
+  ["PaidSheet with an order id: Class 12 Test Series (createPackOrder postPay)", () => createPackOrder("test_series_c12_std", undefined, { postPay: true })],
 ];
 const PRE_PAY_HOSTS: Array<[string, () => Promise<unknown>]> = [
   ["GuestPaySheet pay-by-phone (createGuestOrder)", () => createGuestOrder({ kind: "pass", sku: "till_boards", target: null } as never, "9876543210")],
@@ -95,6 +97,7 @@ describe("GST caller table: post-pay only from a host that mounts the block (fla
     expect(Object.keys(hits).sort()).toEqual([
       "components/packs/PacksShop.tsx",
       "components/pricing/PassCheckout.tsx",
+      "lib/testSeriesC12/c12Checkout.ts",
       "services/checkoutWho.ts",
       "services/parentPay.ts",
       "services/parentPayPack.ts",

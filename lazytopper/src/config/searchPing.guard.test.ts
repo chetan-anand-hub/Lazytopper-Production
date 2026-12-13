@@ -5,10 +5,14 @@ import { resolve } from "node:path";
 import { parse as parseYaml } from "yaml";
 
 import {
+  C12_PING_MARKER,
   INDEXNOW_KEY,
   PING_STEP_NAME,
   REQUIRED_CONSECUTIVE_READS,
   ROLLOUT_TIMEOUT_MS,
+  c12LastmodsFromSource,
+  c12PingAfter,
+  c12PingBefore,
   changedUrls,
   gscSubmitUrl,
   indexNowAccepted,
@@ -20,6 +24,7 @@ import {
   type PingRun,
   type RolloutDeps,
 } from "../../scripts/seo/searchPing";
+import { C12_SEO_HEADS, C12_SEO_PATHS, c12SeoUrl } from "../classes/class12/class12Seo";
 import { verdictForFiles } from "../../scripts/ops/vercel_ignore_build.mjs";
 import { SKIP_LINE, classifyLiveRead, decideInertSkip } from "../../scripts/ops/searchping_inert_skip.mjs";
 
@@ -687,5 +692,57 @@ describe("search-ping — S3 reads the pinged SHA of a past run (SEARCHPING-2b)"
   it("an untitled (pre-2b) run pinged its headSha", () => {
     expect(pingRunSha({ headSha: HEAD, displayTitle: "search-ping" })).toBe(HEAD);
     expect(pingRunSha({ headSha: HEAD })).toBe(HEAD);
+  });
+});
+
+describe("FU-C12-INDEXING-SUBMIT: the Class 12 URLs reach the ping diff", () => {
+  const SEO_SRC = readFileSync(resolve(process.cwd(), "src", "classes", "class12", "class12Seo.ts"), "utf8");
+  const PING_SRC = readFileSync(resolve(process.cwd(), "scripts", "seo", "searchPing.ts"), "utf8");
+  const c12Urls = C12_SEO_PATHS.map(c12SeoUrl);
+
+  it("flag on: all six Class 12 pages are announced when no ping ever knew them (no before / an older searchPing)", () => {
+    const after = c12PingAfter(SITEMAP_BEFORE, "1");
+    expect(changedUrls(SITEMAP_BEFORE, after)).toEqual(c12Urls);
+    expect(c12Urls).toHaveLength(6);
+    // the previous ping ran an older searchPing.ts (no marker): Class 12 was never announced, so all six are new
+    expect(changedUrls(c12PingBefore(SITEMAP_BEFORE, "1", SEO_SRC, "old script"), after)).toEqual(c12Urls);
+    expect(changedUrls(c12PingBefore(SITEMAP_BEFORE, "1", null, PING_SRC), after)).toEqual(c12Urls);
+    expect(changedUrls(null, after)).toEqual(expect.arrayContaining(c12Urls));
+  });
+
+  it("flag on: a later ping announces only a Class 12 page whose <lastmod> moved", () => {
+    const after = c12PingAfter(SITEMAP_BEFORE, "1");
+    expect(PING_SRC).toContain(C12_PING_MARKER);
+    expect(changedUrls(c12PingBefore(SITEMAP_BEFORE, "1", SEO_SRC, PING_SRC), after)).toEqual([]);
+    const moved = SEO_SRC.replace(/("\/class-12\/pricing":[\s\S]*?lastmod: ")2026-12-13/, "$12026-12-01");
+    expect(moved).not.toBe(SEO_SRC);
+    expect(changedUrls(c12PingBefore(SITEMAP_BEFORE, "1", moved, PING_SRC), after)).toEqual([c12SeoUrl("/class-12/pricing")]);
+    const seriesMoved = SEO_SRC.replace(/(function seriesHead[\s\S]*?lastmod: ")2026-12-13/, "$12026-12-01");
+    expect(changedUrls(c12PingBefore(SITEMAP_BEFORE, "1", seriesMoved, PING_SRC), after)).toEqual([
+      c12SeoUrl("/class-12/maths/standard/test-series"),
+      c12SeoUrl("/class-12/maths/applied/test-series"),
+    ]);
+  });
+
+  it("parses every current head's lastmod from source, equal to the live table", () => {
+    const parsed = c12LastmodsFromSource(SEO_SRC);
+    expect([...parsed.keys()]).toEqual([...C12_SEO_PATHS]);
+    for (const path of C12_SEO_PATHS) expect(parsed.get(path), path).toBe(C12_SEO_HEADS[path].lastmod);
+  });
+
+  it("flag off: the sitemap is untouched on both sides (Class 10 behaviour unchanged)", () => {
+    expect(c12PingAfter(SITEMAP_BEFORE, undefined)).toBe(SITEMAP_BEFORE);
+    expect(c12PingAfter(SITEMAP_BEFORE, "0")).toBe(SITEMAP_BEFORE);
+    expect(c12PingBefore(SITEMAP_BEFORE, "", SEO_SRC, PING_SRC)).toBe(SITEMAP_BEFORE);
+    expect(changedUrls(SITEMAP_BEFORE, c12PingAfter(SITEMAP_BEFORE, undefined))).toEqual([]);
+  });
+
+  it("every Class 12 URL goes in one IndexNow body on the www host, and the ping step sets the flag", () => {
+    const body = indexNowBody(changedUrls(SITEMAP_BEFORE, c12PingAfter(SITEMAP_BEFORE, "1")));
+    expect(body.host).toBe("www.lazytopper.com");
+    expect(body.urlList).toEqual(c12Urls);
+    const wf = parseYaml(readFileSync(WORKFLOW, "utf8")) as { jobs: Record<string, { steps: Array<{ name?: string; env?: Record<string, string> }> }> };
+    const step = Object.values(wf.jobs).flatMap((j) => j.steps).find((st) => st.name === PING_STEP_NAME);
+    expect(step?.env?.VITE_TS_C12_ENABLED).toBe("1");
   });
 });

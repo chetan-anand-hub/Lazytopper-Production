@@ -1509,7 +1509,7 @@ export default function PricingHub({ parts }: { parts: HubLegacyParts }) {
                   {c12TestSeriesEnabled() ? (
                     <p className="lt-ph-c12">
                       <Link to={HUB_C12_PATH} data-testid="pricing-c12-link">
-                        {HUB_C12_LINE} &rarr;
+                        {HUB_C12_LINE}&nbsp;&rarr;
                       </Link>
                     </p>
                   ) : null}

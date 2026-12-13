@@ -218,3 +218,28 @@ describe("weakSections + sectionBoostsFor — weight toward weak sections, no no
     expect(sectionBoostsFor(null)).toEqual({});
   });
 });
+
+describe("aggregateMistakeLog — MI-FIX-2: entries a re-grade cleared are not live mistakes", () => {
+  it("drops re-grade and re-grade-not-attempted entries; keeps later-correct-attempt and unresolved", () => {
+    const mi = aggregateMistakeLog(
+      [
+        entry({ topic: "Circles", totalMarks: 3, marksLost: 3, resolvedBy: "re-grade", resolvedAt: iso(0) }),
+        entry({ topic: "Circles", totalMarks: 3, marksLost: 2, resolvedBy: "re-grade-not-attempted", resolvedAt: iso(0) }),
+        entry({ topic: "Circles", totalMarks: 3, marksLost: 1, resolvedBy: "later-correct-attempt", resolvedAt: iso(0) }),
+        entry({ topic: "Circles", totalMarks: 3, marksLost: 4 }),
+      ],
+      TOPICS,
+      NOW,
+    );
+    expect(mi.byTopic.get("circles")?.marksLost).toBe(5);
+  });
+  it("a topic whose only entries were cleared has no data", () => {
+    const mi = aggregateMistakeLog(
+      [entry({ topic: "Circles", marksLost: 3, resolvedBy: "re-grade", resolvedAt: iso(0) })],
+      TOPICS,
+      NOW,
+    );
+    expect(mi.hasData).toBe(false);
+    expect(mi.byTopic.has("circles")).toBe(false);
+  });
+});

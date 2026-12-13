@@ -74,7 +74,7 @@ import { seoPageHeadForPath, seoPageJsonLd } from "../../src/components/seoPages
 import { faqJsonLdForPath } from "../../src/components/seo/faqContent";
 import { packsAnswerJsonLd } from "../../src/components/seo/packsProductLd";
 import { testimonialVideoJsonLdFor } from "./testimonialVideoJsonLd";
-import { C12_SEO_HEADS, c12SeoOn, c12SeoUrl, withC12Llms, withC12Sitemap } from "../../src/classes/class12/class12Seo";
+import { C12_SEO_HEADS, C12_SEO_OG_IMAGE, c12SeoOn, c12SeoUrl, withC12Llms, withC12Sitemap } from "../../src/classes/class12/class12Seo";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const LAZYTOPPER_ROOT = resolve(here, "..", "..");
@@ -750,6 +750,8 @@ const DESCRIPTION_TAG = /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/gi;
  * which is the designed outcome, but the tight pattern is the correct one. */
 const OG_TITLE_TAG = /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/gi;
 const OG_DESCRIPTION_TAG = /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/gi;
+const OG_IMAGE_TAG = /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/gi;
+const TWITTER_IMAGE_TAG = /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/gi;
 const TWITTER_TITLE_TAG = /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/gi;
 const TWITTER_DESCRIPTION_TAG = /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/gi;
 
@@ -923,7 +925,10 @@ export function writeClass12Seo(outDir: string, template: string, flag: string |
   }
   const written: string[] = [];
   for (const [path, head] of Object.entries(C12_SEO_HEADS)) {
-    const html = applyHead(template, { path, url: c12SeoUrl(path), title: head.title, description: head.description });
+    // FU-C12-OG-IMAGE: the Class 12 share card replaces the Class 10 og:image / twitter:image (exactly one of each in the shell).
+    let html = applyHead(template, { path, url: c12SeoUrl(path), title: head.title, description: head.description });
+    html = replaceExactlyOnce(html, OG_IMAGE_TAG, `<meta property="og:image" content="${C12_SEO_OG_IMAGE}" />`, "<meta property=og:image>", path);
+    html = replaceExactlyOnce(html, TWITTER_IMAGE_TAG, `<meta name="twitter:image" content="${C12_SEO_OG_IMAGE}" />`, "<meta name=twitter:image>", path);
     const relative = path.replace(/^\//, "");
     for (const target of [`${relative}.html`, join(relative, "index.html")]) {
       const file = join(outDir, target);
