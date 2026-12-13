@@ -29,13 +29,13 @@ import InAppPayGuardHost from "../../components/payRescue/InAppPayGuardHost";
 import { isParentPayFirstDisabled } from "../../components/payRescue/parentForward";
 import PayReturnResume from "../../components/payReturn/PayReturnResume";
 import { readPendingOrders } from "../../services/payReturn";
-import { GUEST_CLAIMED_EVENT, type GuestClaimedDetail } from "../../services/guestPay";
+import { GUEST_CLAIMED_EVENT, claimOncePerSession, type GuestClaimedDetail } from "../../services/guestPay";
 // Class 10's signed-in "Payment received" pop-up (its own lazy chunk), with the after-payment GST state + PIN (PostPayGst) inside it.
 import PaidSheetLazy, { paidSheetEnabled, preloadPaidSheet } from "../../components/checkoutWho/PaidSheetLazy";
 import { isSelfAttachClientEnabled } from "../../services/checkoutWho";
 import { c12PayName, isC12PaySku } from "../../lib/testSeriesC12/c12PayNames";
 import { C12_PAPER_DIFFICULTY } from "../../lib/testSeriesC12/c12Difficulty";
-import { useC12Ownership, type C12OwnershipState } from "../../lib/testSeriesC12/c12Ownership";
+import { readC12Ownership, useC12Ownership, type C12OwnershipState } from "../../lib/testSeriesC12/c12Ownership";
 import {
   C12_PRODUCT_INFO,
   C12_SERIES_VALID_TILL,
@@ -229,6 +229,14 @@ export function useC12Buy(product: C12Product, uid: string | null, refresh: () =
 
   // A `?buy=<this sku>` arrival: strip it first (a reload never re-triggers), then resume once.
   const resumeDone = useRef(false);
+  const [resuming, setResuming] = useState(false);
+  const aliveRef = useRef(true);
+  useEffect(() => {
+    aliveRef.current = true;
+    return () => {
+      aliveRef.current = false;
+    };
+  }, []);
   const state = opts.state;
   useEffect(() => {
     if (resumeDone.current || opts.authLoading || !readC12BuyParam(location.search, product)) return;
@@ -238,7 +246,32 @@ export function useC12Buy(product: C12Product, uid: string | null, refresh: () =
     rest.delete("buy");
     const search = rest.toString();
     navigate({ pathname: location.pathname, search: search ? `?${search}` : "", hash: location.hash }, { replace: true });
-    if (uid ? state?.phase === "ready" && !state.owns : c12PayFirstMode() !== null) void onBuyRef.current({ resumed: true });
+    if (!uid) {
+      if (c12PayFirstMode() !== null) void onBuyRef.current({ resumed: true });
+      return;
+    }
+    if (state?.phase !== "ready" || state.owns) return;
+    // Review fix 1 (money): a signed-in arrival never auto-charges a POSSIBLE owner. A guest purchase of this product may still be
+    // attaching (the sign-in claim in flight): wait for that claim to settle (claimOncePerSession joins the running one, or runs it
+    // once), re-read ownership from the server, and only then open the checkout - an owner sees "You own ..." instead. A failed
+    // re-read starts nothing. The student's own Buy tap is unchanged (one tap, Razorpay at once).
+    const buyer = uid;
+    setResuming(true);
+    void (async () => {
+      try {
+        await claimOncePerSession(buyer).catch(() => null);
+        const fresh = await readC12Ownership(product).catch(() => null);
+        if (!aliveRef.current) return;
+        if (fresh === null) return;
+        if (fresh.owns) {
+          refresh();
+          return;
+        }
+        await onBuyRef.current({ resumed: true });
+      } finally {
+        if (aliveRef.current) setResuming(false);
+      }
+    })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [opts.authLoading, uid, state, location.search, location.pathname, location.hash, product, navigate]);
 
@@ -278,7 +311,8 @@ export function useC12Buy(product: C12Product, uid: string | null, refresh: () =
       move={{ orderId: paid.orderId, item: name }}
     />
   ) : null;
-  return { buying, onBuy, sheet };
+  // While a signed-in `?buy=` arrival waits for the claim / ownership re-read, the Buy shows busy (no second order from a tap).
+  return { buying: resuming && buying === "idle" ? ("busy" as Buying) : buying, onBuy, sheet };
 }
 
 /**

@@ -21,6 +21,8 @@ import {
   receiptPackTitle,
   receiptSavedTo,
   receiptSavedToPending,
+  receiptSavedToC12,
+  receiptSavedToPendingC12,
   type AttachProof,
   type ReceiptOutcome,
 } from "../../services/checkoutWho";
@@ -203,7 +205,9 @@ export default function PurchaseCard({ proof, onHide, hidePaymentLine = false, f
     );
   }
   const fileCount = files.phase === "ready" ? files.groups.reduce((n, g) => n + g.files.length, 0) : 0;
-  const saved = ok && ok.savedTo ? (ok.attached ? receiptSavedTo(ok.savedTo) : receiptSavedToPending(ok.savedTo)) : "";
+  // C12-PAYFIRST-1: a Class 12 Test Series is started, not downloaded (Class 10: unchanged).
+  const c12Saved = !!pack && !!c12PayPath(pack.sku);
+  const saved = ok && ok.savedTo ? (ok.attached ? (c12Saved ? receiptSavedToC12 : receiptSavedTo)(ok.savedTo) : (c12Saved ? receiptSavedToPendingC12 : receiptSavedToPending)(ok.savedTo)) : "";
   if (ok && ok.kind === "pass") {
     return (
       <section className="lt-rcpt" data-testid="purchase-card">

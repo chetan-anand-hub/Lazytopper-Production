@@ -23,6 +23,7 @@ import AccountReadyPanel from "./AccountReadyPanel";
 import PurchaseCard from "./PurchaseCard";
 import type { ReceiptOutcome } from "../../services/checkoutWho";
 import { guestPaidLine, trackGuestPurchase } from "../guestPay/GuestPaySheet";
+import { paidLine, receiptSavedTo, receiptSavedToPending } from "../../services/checkoutWho";
 
 const RECIPIENT = { phone: "+919876543210", first: "phone" as const };
 const C12 = { kind: "pack" as const, sku: "test_series_c12_std", label: "Class 12 Maths Test Series · Standard (041)", description: "x" };
@@ -111,5 +112,23 @@ describe("GuestPaySheet helpers", () => {
     expect(guestPaidLine("pack", "+91 98•••••210")).toBe("Now sign in with +91 98•••••210 to download it.");
     expect(guestPaidLine("pack", "+91 98•••••210", "test_series")).toBe("Now sign in with +91 98•••••210 to download it.");
     expect(guestPaidLine("pass", "+91 98•••••210")).toBe("Now sign in with +91 98•••••210 to switch on Premium.");
+  });
+});
+
+describe("review fix 2: unconfirmed-payment and 'saved to' lines", () => {
+  it("paidLine: Class 12 'start your Class 12 Test Series'; Class 10 / no sku byte-identical", () => {
+    expect(paidLine("pack", ["+91 98•••••210"], "test_series_c12_app")).toBe("Sign in with +91 98•••••210 and start your Class 12 Test Series.");
+    expect(paidLine("pack", ["+91 98•••••210"])).toBe("Sign in with +91 98•••••210 and open My packs to download.");
+    expect(paidLine("pack", ["+91 98•••••210"], "test_series")).toBe("Sign in with +91 98•••••210 and open My packs to download.");
+    expect(paidLine("pass", ["a••••@gmail.com"], "till_boards")).toBe("Sign in with a••••@gmail.com — the Board Pass is already there.");
+  });
+  it("the receipt's saved line: Class 12 says start, never download; Class 10 unchanged", async () => {
+    render(<PurchaseCard proof={PROOF} fetchReceiptImpl={vi.fn(async () => receiptOf("test_series_c12_std"))} />);
+    expect((await screen.findByTestId("receipt-saved")).textContent).toBe("Saved to +91 98•••••210. Sign in with it any time to start your Test Series.");
+    cleanup();
+    render(<PurchaseCard proof={PROOF} fetchReceiptImpl={vi.fn(async () => ({ ...receiptOf("test_series_c12_std"), attached: false }))} />);
+    expect((await screen.findByTestId("receipt-saved")).textContent).not.toMatch(/download/);
+    expect(receiptSavedTo("X")).toBe("Saved to X. Sign in with it any time to download again.");
+    expect(receiptSavedToPending("X")).toBe("For now it's saved to X, the one you paid with. If you choose someone else below, it moves to them. Sign in with it any time to download again.");
   });
 });

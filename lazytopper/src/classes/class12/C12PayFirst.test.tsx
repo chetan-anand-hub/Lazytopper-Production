@@ -42,6 +42,15 @@ vi.mock("../../components/guestPay/GuestPaySheet", async (orig) => ({
   },
 }));
 
+// Review fix 1: the sign-in claim a signed-in ?buy= arrival waits for (deferred per test; default: settles at once, nothing claimed).
+const claimCtl = vi.hoisted(() => ({ calls: 0, next: null as null | Promise<unknown> }));
+vi.mock("../../services/guestPay", async (orig) => ({
+  ...(await orig<typeof import("../../services/guestPay")>()),
+  claimOncePerSession: () => {
+    claimCtl.calls += 1;
+    return claimCtl.next ?? Promise.resolve([]);
+  },
+}));
 vi.mock("../../components/signinLink/SigninLinkCardLazy", () => ({ default: () => <div data-testid="stub-signin-link-card" /> }));
 vi.mock("../../components/gstInvoice/PostPayGstLazy", () => ({ default: ({ orderId }: { orderId: string }) => <div data-testid="stub-postpay-gst" data-order={orderId} /> }));
 
@@ -104,6 +113,8 @@ afterEach(() => {
   analytics.purchase.mockClear();
   localStorage.clear();
   sessionStorage.clear();
+  claimCtl.calls = 0;
+  claimCtl.next = null;
 });
 
 describe("signed out: every Class 12 Buy opens the pay-first sheet (not /login)", () => {
@@ -281,6 +292,35 @@ describe("signed in", () => {
     await screen.findByTestId("c12-ts-owner-box");
     await waitFor(() => expect(screen.getByTestId("here").getAttribute("data-search")).toBe(""));
     expect(buy.calls).toEqual([]);
+  });
+
+  it("review fix 1 (money): ?buy= while the sign-in claim is still attaching a guest purchase -> no Razorpay; the owner sees 'You own'", async () => {
+    payFirstWho();
+    auth.user = { uid: "u1" };
+    mine.c12 = { std: { owns: false }, app: { owns: false } };
+    let settle: (v: unknown) => void = () => undefined;
+    claimCtl.next = new Promise((r) => (settle = r));
+    renderAt("/class-12/maths/standard/test-series?buy=test_series_c12_std");
+    await waitFor(() => expect(claimCtl.calls).toBe(1));
+    // The first ownership read said "not owned" - still no payment while the claim runs; the Buy is busy (no second order from a tap).
+    await waitFor(() => expect(screen.getByTestId("c12-ts-buy").hasAttribute("disabled")).toBe(true));
+    expect(buy.calls).toEqual([]);
+    // The claim attaches the guest purchase; the server now says owned.
+    mine.packs = [{ packId: "test_series_c12_std:all", sku: "test_series_c12_std" }];
+    mine.c12 = { std: { owns: true }, app: { owns: false } };
+    await act(async () => settle([{ orderId: "o", kind: "pack", sku: "test_series_c12_std", target: "all" }]));
+    const owned = await screen.findByTestId("c12-ts-owner-box");
+    expect(owned.textContent).toContain("You own the Standard (041) Test Series, valid till 31 Mar 2027.");
+    expect(buy.calls).toEqual([]);
+  });
+
+  it("review fix 1: ?buy= and the claim settles with nothing -> the checkout opens once (resumed)", async () => {
+    payFirstWho();
+    auth.user = { uid: "u1" };
+    mine.c12 = { std: { owns: false }, app: { owns: false } };
+    renderAt("/class-12/maths/standard/test-series?buy=test_series_c12_std");
+    await waitFor(() => expect(buy.calls).toEqual(["standard"]));
+    expect(claimCtl.calls).toBe(1);
   });
 
   it("a claim that attached THIS product re-reads ownership: 'You own the Standard (041) Test Series, valid till 31 Mar 2027'", async () => {

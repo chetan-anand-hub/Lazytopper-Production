@@ -49,7 +49,7 @@ export function guestPaidLine(kind: GuestItem["kind"], phoneMasked: string, sku?
   return `Now sign in with ${phoneMasked} to ${kind === "pack" ? "download it" : "switch on Premium"}.`;
 }
 
-/** C12-PAYFIRST-1: the Class 12 Test Series base price (c12Products C12_SERIES_BASE_INR; c12PayNames.test.ts keeps them equal). */
+/** C12-PAYFIRST-1: the Class 12 Test Series base price (c12Products C12_SERIES_BASE_INR; lib/testSeriesC12/c12PayFirst.test.ts keeps them equal). */
 export const C12_GUEST_BASE_INR = 1499;
 
 export function formatRupees(inr: number | undefined): string {

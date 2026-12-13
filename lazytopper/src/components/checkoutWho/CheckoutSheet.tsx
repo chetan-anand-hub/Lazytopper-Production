@@ -513,7 +513,7 @@ export default function CheckoutSheet({
     body = (
       <>
         <p className="lt-gps__ok" role="status" data-testid="who-paid">Payment received ✓ {item.label}</p>
-        <p className="lt-gps__line" data-testid="who-paid-line">{paidLine(item.kind, ids)}</p>
+        <p className="lt-gps__line" data-testid="who-paid-line">{paidLine(item.kind, ids, item.sku)}</p>
         {r.email && <p className="lt-gps__fine">{WHO_EMAILED}</p>}
         {!step.confirmed && <p className="lt-gps__fine">We are still confirming it with the payment provider. It will be ready when they sign in.</p>}
         {signedIn ? (
