@@ -31,6 +31,9 @@ export const C12_SEO_ORIGIN = "https://www.lazytopper.com";
 export const C12_SEO_CHAPTER_TESTS = 30;
 export const C12_SEO_FULL_PAPERS = 50;
 
+/** FU-C12-OG-IMAGE: the Class 12 share card (1200x630, public/og-image-class-12.png), used for og:image + twitter:image on every indexable Class 12 page. */
+export const C12_SEO_OG_IMAGE = `${C12_SEO_ORIGIN}/og-image-class-12.png`;
+
 export interface C12SeoHead {
   title: string;
   description: string;
