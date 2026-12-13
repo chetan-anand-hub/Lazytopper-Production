@@ -75,6 +75,8 @@ import { PacksEntry } from "../lib/packs/packEntryLazy";
 import PassOwnerOfferLazy from "../components/passOwnerOffers/PassOwnerOfferLazy";
 import { requestOpenSettings } from "../components/account/settingsDoor";
 import ShareWithParentsButton from "../components/parentReport/ShareWithParentsButton";
+// ME-RESULTS-1 - "My results · N": every graded result in one place (the key only; its read and panel load lazily).
+import MeResultsEntry from "../components/meResults/MeResultsEntry";
 
 /**
  * MeProgressPage - ONE responsive Me / Progress surface for every width.
@@ -857,6 +859,13 @@ export default function MeProgressPage() {
   return (
     <div className={`lt-me${isDesktop ? " lt-me--desktop" : " lt-me--mobile"}`}>
       <style>{ME_CSS}</style>
+
+      {/* ME-RESULTS-1 (owner ruling 13 Dec 2026; parent feedback 09:12) - "My results · N", the FIRST thing on the page (phone and
+          desktop): every graded sheet and scorecard from every surface, one compact key whose panel lists them. The progress track
+          and Mistake Intelligence follow below. Signed-in only (renders nothing otherwise); a row opens that surface's own result. */}
+      <div className="lt-me__results">
+        <MeResultsEntry uid={realUid} onNavigate={(href) => navigate(href, { state: BACK_STATE })} />
+      </div>
 
       <header className="lt-me__header">
         <div className="lt-me__eyebrow">Me &middot; Progress</div>
@@ -1735,6 +1744,8 @@ const ME_CSS = `
 .lt-me__lede { margin: 0; font-size: 14px; color: var(--me-muted); line-height: 1.55; }
 .lt-me__parents { margin-top: 12px; }
 .lt-me__parents:empty { display: none; }
+.lt-me__results { margin: 0 0 12px; }
+.lt-me__results:empty { display: none; }
 
 .lt-me__windows, .lt-me__tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 .lt-me__chip {
