@@ -74,7 +74,12 @@ export const ENTRY_GZ_RAISE_2026_12_01 = 400;
  *  170,426 -> branch 170,549 (+123); CI e2e build 171,059 vs 171,027. The page's own text is NOT in the entry (lazy route).
  *  Win it back with [FU-PERF3-TRIM-400]. */
 export const ENTRY_GZ_RAISE_2026_12_02 = 150;
-export const ENTRY_GZ_BUDGET = Math.floor(MEASURED_ENTRY_GZ * 1.1) + ENTRY_GZ_RAISE_2026_12_01 + ENTRY_GZ_RAISE_2026_12_02;
+/** OWNER RULING 13 Dec 2026 ~18:45 IST ("Raise the limit by 1 KB"): +1,023 B gz (budget 171,177 -> 172,200) for MI-FIX-1 (#2124,
+ *  one weak rule; ledger already moved behind a dynamic import, 59 B left) + C12-SIGNIN-1 (#2127, Login is eager; ~+360 B).
+ *  Owner accepted ~1 ms on a slow phone to save a trim lane this week. Win it back with [FU-PERF3-TRIM-400]. */
+export const ENTRY_GZ_RAISE_2026_12_13 = 1023;
+export const ENTRY_GZ_BUDGET =
+  Math.floor(MEASURED_ENTRY_GZ * 1.1) + ENTRY_GZ_RAISE_2026_12_01 + ENTRY_GZ_RAISE_2026_12_02 + ENTRY_GZ_RAISE_2026_12_13;
 
 /** SPEED-ISLANDS-1 (tighten only): the no-React island content pages load instead of the entry.
  *  Measured 8.47 kB gz at its first build (7 Nov 2026); the lane's target is <= 15 KB gz, enforced
