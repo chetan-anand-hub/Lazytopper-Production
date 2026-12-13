@@ -394,7 +394,12 @@ describe("MI-FIX-1 · review fixes", () => {
     ["conceptual", true],
   ] as const)("★ (2) Worksheet: a chapter with only %s marks is named weak = %s (the shared rule)", async (kind, weak) => {
     H.attempts = [...eight("fta-1", kind), ...eight("ci-1", "full")];
+    // The worksheet's loader reads at "now" (it takes no clock): pin now to the fixture's NOW so the
+    // test is clock-safe (CI runs it at 2030 and at IST midnight).
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(NOW);
     const marks = await loadWorksheetWeakMarks(UID, [{ key: RN, label: "Real Numbers" }, { key: CI, label: "Circles" }]);
     expect([...marks.keys()]).toEqual(weak ? [RN] : []);
+    vi.useRealTimers();
   });
 });
