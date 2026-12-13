@@ -135,6 +135,7 @@ import { mistakeGroupByKey } from "../lib/mistakeDisplay";
 import { zeroMarksLost } from "../lib/mistakeDisplay";
 import { loadExamConceptResolvers, type ExamConceptResolvers } from "./mistakeConcept";
 import { __resetProgressBankIndexForTest } from "./progressBankIndex";
+import { typedLoss } from "../test/miLossFixture";
 
 const UID = "u-g3";
 
@@ -143,7 +144,10 @@ const UID = "u-g3";
 let n = 0;
 function attempt(agoMs: number, subject: "maths" | "science", topicKey: string, scored: number, available: number, mode = "graded"): PracticeAttempt {
   n += 1;
-  return { id: `a${n}`, timestamp: NOW - agoMs, subject, topicKey, topicName: topicKey, questionId: `q${n}`, marksScored: scored, marksAvailable: available, mode } as unknown as PracticeAttempt;
+  const a = { id: `a${n}`, timestamp: NOW - agoMs, subject, topicKey, topicName: topicKey, questionId: `q${n}`, marksScored: scored, marksAvailable: available, mode } as unknown as PracticeAttempt;
+  // MI-FIX-1 — a checked answer's loss is a knowledge gap here (only those make a concept weak); an
+  // MCQ click carries no type (never auto-conceptual).
+  return mode === "graded" ? typedLoss(a) : a;
 }
 function mistake(id: string, agoMs: number, over: Partial<MistakeLogEntry>): MistakeLogEntry {
   return {

@@ -33,6 +33,10 @@ export interface DesktopWorksheetPathInput extends DesktopRouteContext {
   stream?: DesktopStream;
   topic?: string;
   topics?: string[];
+  /** Informational marker only (`mistakeAware=1`): NOTHING reads it. The worksheet
+   *  generator always reads the student's mistake log and personalises by default
+   *  (`miEnrich` starts on), so the param changes no behaviour. Kept because call sites
+   *  and tests in files outside this lane still pass it (MI-FIX-2). */
   mistakeAware?: boolean;
 }
 

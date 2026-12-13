@@ -19,9 +19,11 @@ import type { MistakeLogEntry } from "../services/mistakeLogService";
 // and its one mistake group split.
 import {
   ME_DEFAULT_WINDOW,
+  boardChapterKey,
   readStudyModel,
   rungNamesWeakness,
   type MistakeView,
+  type StudyReadModel,
 } from "../services/progressReadModel";
 // TUTOR-FIX-2 (T2) — Me's pure marks derivations live in services/meSplit (moved verbatim so the
 // Tutor brief applies the SAME functions); re-exported so every existing import is unchanged.
@@ -43,6 +45,7 @@ import {
 } from "../services/meHomeSummary";
 // eslint-disable-next-line react-refresh/only-export-components
 export { buildChapters };
+import { weakAreasFromModel } from "../services/weakAreas";
 import { summarizeCareless } from "../services/mistakeInsightsService";
 import {
   MISTAKES_BY_KIND_HEADING,
@@ -549,6 +552,8 @@ export default function MeProgressPage() {
   // (the has-data decision) and the chosen paper (the split, chapters, retry candidates).
   const [mistakeLogs, setMistakeLogs] = useState<MistakeLogEntry[]>([]);
   const [paperMistakes, setPaperMistakes] = useState<MistakeView | null>(null);
+  // ME-PROGRESS-2 (MI-FIX-1) - the chosen paper's whole read model, so "weak" is asked of the ONE shared rule (services/weakAreas).
+  const [paperModel, setPaperModel] = useState<StudyReadModel | null>(null);
   const [premiumBlock, setPremiumBlock] = useState<string | null>(null);
 
   const openPremium = useCallback((feature: string) => {
@@ -591,11 +596,13 @@ export default function MeProgressPage() {
         if (!cancelled) {
           setData(next.progress);
           setPaperMistakes(next.mistakes);
+          setPaperModel(next);
         }
       } catch {
         if (!cancelled) {
           setData(null);
           setPaperMistakes(null);
+          setPaperModel(null);
         }
       } finally {
         if (!cancelled) setDataLoading(false);
@@ -681,6 +688,15 @@ export default function MeProgressPage() {
     [data, paper, paperByChapter],
   );
 
+  // MI-FIX-1 - the chapters the ONE weak-area rule names (open knowledge-gap marks, most first): what "Fix next" and "Start here" list.
+  // Careless, exam-technique and not-attempted marks never make a chapter weak. Not re-derived here: `weakAreasFromModel` decides.
+  const weakChapters = useMemo(() => {
+    const order = new Map(weakAreasFromModel(paperModel, paper).map((w, i) => [w.topicKey, i]));
+    return chapters
+      .filter((c) => order.has(boardChapterKey(c.key)))
+      .sort((a, b) => order.get(boardChapterKey(a.key))! - order.get(boardChapterKey(b.key))!);
+  }, [paperModel, paper, chapters]);
+
   const mistakeRungs = useMemo(() => data?.mistakeTypes ?? [], [data]);
   // SCORECARD-MI-1 — the mix, grouped by lib/mistakeDisplay in the owner's order.
   const mixGroups = useMemo(
@@ -748,7 +764,7 @@ export default function MeProgressPage() {
      knowledge gap, never a slip); the next step is the easy-marks picker when slips are on record, else the top chapter's Practise. */
   const showWork = hasAnyWork && !booting;
   const easyMarksShown = rungNamesWeakness(paperRung) && careless.hasData && careless.marksLost > 0;
-  const topChapters = chapters.filter((c) => c.lost > 0).slice(0, 3);
+  const topChapters = weakChapters.slice(0, 3);
   const fixNext = topChapters.map((c) => c.label);
   const nextStep = easyMarksShown
     ? { label: "Take these marks back", onClick: () => setPickerOpen(true) }

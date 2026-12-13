@@ -32,6 +32,7 @@
 // `readWorksheetMi` wrapper only supplies the localStorage read + the clock.
 
 import type { WorksheetTopic } from "./worksheetModel";
+import { isSupersededByRegrade, type MistakeResolution } from "../../services/mistakeLogService";
 
 export type MistakeSection = "A" | "B" | "C" | "D" | "E";
 
@@ -46,6 +47,10 @@ export interface RawMistakeEntry {
   timestamp?: string;
   marksLost?: number;
   totalMarks?: number;
+  /** Set when a re-grade of the same submission cleared this entry (mistakeLogService
+   *  `MistakeResolution`). Such an entry is history, not a live mistake. */
+  resolvedBy?: MistakeResolution;
+  resolvedAt?: string;
   mistakeCounts?: {
     conceptual?: number;
     calculation?: number;
@@ -134,6 +139,9 @@ export function aggregateMistakeLog(
   }
   const acc = new Map<string, TopicMi>();
   for (const e of entries) {
+    // MI-FIX-2: the raw device log still holds entries a re-grade cleared; every other
+    // reader leaves them out (`isSupersededByRegrade`), so the worksheet must too.
+    if (isSupersededByRegrade(e)) continue;
     const ts = e.timestamp ? new Date(e.timestamp).getTime() : NaN;
     if (Number.isFinite(ts) && ts < cutoff) continue;
     const topic = byNorm.get(normalizeMiLabel(String(e.topic || "")));
@@ -257,4 +265,23 @@ export function sectionBoostsFor(
     out[s] = 1 + share * (SECTION_BOOST_STRENGTH - 1);
   }
   return out;
+}
+
+/**
+ * MI-FIX-1 (owner rule: ONE weak rule everywhere) — the worksheet names and weights ONLY the chapters
+ * the shared weak-area rule names weak (services/weakAreas `weakAreasFromModel`, through
+ * ./worksheetWeakAreas, loaded on demand): a topic stays only when `weak` carries it, and its
+ * between-topic weight becomes its OPEN knowledge-gap marks. Careless, exam-technique and not-attempted
+ * marks never make a topic weak; won-back marks are already out of the figure. The device log keeps
+ * only the WITHIN-topic section shape (`sectionLoss`). `weak` null (not loaded yet / signed out) →
+ * nothing is named.
+ */
+export function restrictToWeakAreas(mi: WorksheetMi, weak: ReadonlyMap<string, number> | null): WorksheetMi {
+  if (!weak || weak.size === 0) return EMPTY_MI;
+  const byTopic = new Map<string, TopicMi>();
+  for (const [key, m] of mi.byTopic) {
+    const marks = weak.get(key);
+    if (marks && marks > 0) byTopic.set(key, { ...m, marksLost: marks });
+  }
+  return { hasData: byTopic.size > 0, byTopic };
 }

@@ -34,3 +34,8 @@ thead .lt-tsa__c { font-size: 11px; font-weight: 700; letter-spacing: 0.05em; te
 .lt-tsa--section .lt-ct__btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 14px; border-radius: 10px; font: inherit; font-size: 13.5px; font-weight: 700; text-decoration: none; background: #fff; color: #0f1f3d; border: 1px solid #d5dce6; cursor: pointer; }
 .lt-tsa--section .lt-ct__btn:hover { border-color: #6b7a90; }
 .lt-tsa__more { margin-top: 8px; min-height: 40px; }
+/* C12-ANALYSIS-1 — a Class 12 notebook row opens its question and model answer in place. */
+.lt-tsa__open { flex-basis: 100%; min-width: 0; }
+.lt-tsa__open > summary { list-style: none; cursor: pointer; display: inline-block; }
+.lt-tsa__openbody { margin-top: 10px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--ct-ink, #0f1f3d); }
+.lt-tsa__row:has(> .lt-tsa__open) { flex-wrap: wrap; }

@@ -62,6 +62,7 @@ import {
   type MistakeLogEntry,
 } from "./mistakeLogService";
 import { isSafeEntry } from "./mistakeInsightsService";
+import { weakMarksOf } from "./weakMarks";
 import { getTutorTurnsFromCloud, tutorSessionCount, type TutorTurnEvent } from "./tutorSessionStore";
 import { entryMarksLost, groupMarks, isHabitOnlyEntry, mistakeGroupOf, type MistakeGroupKey } from "../lib/mistakeDisplay";
 
@@ -446,9 +447,15 @@ export function buildConceptMistakes(
       live: 0,
       byType: { conceptual: 0, calculation: 0, silly: 0, presentation: 0 },
       marksLost: 0,
+      marksByGroup: { knowledge: 0, careless: 0, technique: 0 },
       wonBack: { count: 0, marks: 0 },
     });
     const marks = Math.max(0, Number(e.marksLost) || 0);
+    const g = mistakeLossByGroup([e]);
+    const mg = (row.marksByGroup ??= { knowledge: 0, careless: 0, technique: 0 });
+    mg.knowledge = round1(mg.knowledge + g.knowledge);
+    mg.careless = round1(mg.careless + g.careless);
+    mg.technique = round1(mg.technique + g.technique);
     row.live += 1;
     row.marksLost += marks;
     for (const t of ["conceptual", "calculation", "silly", "presentation"] as const) {
@@ -456,11 +463,15 @@ export function buildConceptMistakes(
     }
     const at = Date.parse(e.timestamp);
     const ownAttempt = attemptRefOfMistake(e);
+    // MI-FIX-1 (F4, R5) — won back when the question itself was later answered right (G7,
+    // `isWonBack`), OR the student LATER answered ANY question of the SAME concept fully correct in
+    // a SEPARATE attempt — including this very question in a new attempt, so a paper slot mistake
+    // (`ws:/ct:/fm:/ci:` ids, which G7 cannot join) recovers too. A re-grade of the same paper is
+    // never a new attempt.
     const wonBack =
-      Number.isFinite(at) &&
-      (evidence?.fullyCorrect[conceptEvidenceKey(ref)] ?? []).some(
-        (c) => c.ts > at && c.questionId !== bankId && c.attemptRef !== ownAttempt,
-      );
+      isWonBack(e) ||
+      (Number.isFinite(at) &&
+        (evidence?.fullyCorrect[conceptEvidenceKey(ref)] ?? []).some((c) => c.ts > at && c.attemptRef !== ownAttempt));
     if (wonBack) {
       row.wonBack.count += 1;
       row.wonBack.marks += marks;
@@ -474,27 +485,27 @@ export function buildConceptMistakes(
 }
 
 /**
- * ME-CONCEPT-1 — the chapter's WEAKEST Exam Trends concepts (≤ `max`), the Tutor brief's list:
- * by the marks their live mistakes cost and have NOT been won back, most first (label breaks a
- * tie). Only Exam Trends concepts (a kept subtopic row is never named to the Tutor), only what
- * the model filled — which is nothing below Me's weakness gate. Names only, never a figure.
- * STRICT (COFOUNDER DECISION 61a): when `rows` (Me's concept rows for the same subject and window) is given, only a concept
- * that HAS a row there is named; a concept too thin for a Me row is below that row's gate, so Me == brief == model.
+ * ME-CONCEPT-1 — the chapter's WEAKEST Exam Trends concepts (≤ `max`), the Tutor brief's list.
+ * MI-FIX-1 — ranked by the ONE weak-area rule (`weakMarksOf` over the concept rows — open
+ * knowledge-gap marks, never careless or exam-technique marks), most first (label breaks a tie).
+ * Only Exam Trends concepts of the chapter that the model's per-concept mistakes name (nothing
+ * below Me's weakness gate — `byConcept` is empty there) AND that have a row in `rows` (Me's concept
+ * rows for the same subject and window, COFOUNDER DECISION 61a). No `rows` → none (the rule needs
+ * them). Names only, never a figure.
  */
 export function weakestExamConcepts(
   view: Pick<MistakeView, "byConcept">,
   chapterKey: string,
   max = 3,
-  rows?: ReadonlyArray<{ key: string }>,
+  rows?: ReadonlyArray<RungTrend & { key: string }>,
 ): string[] {
-  if (!chapterKey) return [];
-  const rowKeys = rows ? new Set(rows.map((r) => r.key)) : null;
+  if (!chapterKey || !rows) return [];
+  const rowByKey = new Map(rows.map((r) => [r.key, r]));
   return Object.entries(view.byConcept)
-    .filter(([key, r]) => r.examConcept && r.chapter === chapterKey && (!rowKeys || rowKeys.has(key)))
-    .map(([, r]) => r)
-    .map((r) => ({ label: r.label, open: round1(r.marksLost - r.wonBack.marks), live: r.live - r.wonBack.count }))
-    .filter((r) => r.live > 0 && r.open > 0)
-    .sort((a, b) => b.open - a.open || a.label.localeCompare(b.label))
+    .filter(([key, r]) => r.examConcept && r.chapter === chapterKey && rowByKey.has(key))
+    .map(([key, r]) => ({ label: r.label, weak: weakMarksOf(rowByKey.get(key)) ?? 0 }))
+    .filter((r) => r.weak > 0)
+    .sort((a, b) => b.weak - a.weak || a.label.localeCompare(b.label))
     .slice(0, max)
     .map((r) => r.label);
 }

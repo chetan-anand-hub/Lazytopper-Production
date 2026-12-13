@@ -40,7 +40,7 @@
 import { buildMistakeView, subjectRungOf, type ReadSubject, type StudyReadModel } from "../../services/progressReadModel";
 import { splitPaperMarks } from "../../services/meSplit";
 import { meChapterPractisePath, mistakeLossByType } from "../../services/meHomeSummary";
-import { loadWrongAnswerLogFor } from "../../services/adaptivePracticeEngine";
+import { weakAreasFromModel, type WeakAreaFilter } from "../../services/weakAreas";
 import { desktopTopicForWeakAreaKey } from "../desktop/topics";
 import {
   buildDesktopWorksheetPath,
@@ -109,7 +109,8 @@ export interface MiCardSummary {
   /** True when Me withholds a counted paper's split (the log names more than the graded stream
    *  lost): that paper's loss is all "no reason recorded", and the card says why, as Me does. */
   splitWithheld: boolean;
-  /** Concept gaps still open (the wrong-answer log: all time, concept only — NOT the 30-day window). */
+  /** MI-FIX-1 (F5) — weak areas still open: the chapters Weak Area Practice lists for this scope
+   *  (`weakAreasIn` — the ONE weak-area rule over the same month read). */
   conceptGaps: number;
 }
 
@@ -117,30 +118,18 @@ const PAPER_OF: Record<ReadSubject, DesktopSubject> = { maths: "Maths", science:
 const papersOf = (scope: MiScope): ReadSubject[] => (scope === "both" ? ["maths", "science"] : [scope]);
 const tenths = (n: number): number => Math.round((Number(n) || 0) * 10);
 
-/** The open concept gaps on THE CARD'S OWN account's wrong-answer log, in scope (MI-CARD-UID-1:
- *  never the device's "active" account, which on a shared phone can be someone else). Every entry
- *  is a concept gap (the MI front door bridges conceptual mistakes only); a chapter the registry
- *  cannot place counts only under Both — never guessed into a paper. */
-export function conceptGapsIn(
-  scope: MiScope,
-  uid: string | null | undefined,
-  entries = Object.values(loadWrongAnswerLogFor(uid).entries),
-): number {
-  let n = 0;
-  for (const e of entries) {
-    const count = Math.max(0, Math.floor(Number(e?.count) || 0));
-    if (!count) continue;
-    if (scope !== "both") {
-      const subject = desktopTopicForWeakAreaKey(String(e.topicKey ?? ""))?.subject;
-      if (subject !== PAPER_OF[scope]) continue;
-    }
-    n += count;
-  }
-  return n;
+/** MI-FIX-1 (F5) — the weak areas still open for a scope: EXACTLY the chapters Weak Area Practice
+ *  lists for the same model and tab (`weakAreasFromModel` — the ONE weak-area rule, Me's gate).
+ *  It used to be the device's wrong-answer log (all time, drained by any right answer in the
+ *  chapter), so the card and the Weak Areas page could disagree. */
+export function weakAreasIn(model: Pick<StudyReadModel, "progress">, scope: MiScope): number {
+  return weakAreasFromModel({ progress: model.progress, subject: null }, TAB_OF[scope]).length;
 }
 
-/** The card for ONE scope, from the unscoped month read of `uid`. Pure (the gap count reads that
- *  account's synced wrong-answer log unless `gaps` is passed; no uid → 0, never another account's). */
+const TAB_OF: Record<MiScope, WeakAreaFilter> = { both: "All", maths: "Maths", science: "Science" };
+
+/** The card for ONE scope, from the unscoped month read of `uid`. Pure. `gaps` overrides the weak-area
+ *  count (a test seam); `uid` is kept for the callers' signature and no longer read. */
 export function selectMiCard(
   model: Pick<StudyReadModel, "progress" | "mistakes" | "range">,
   scope: MiScope,
@@ -148,6 +137,7 @@ export function selectMiCard(
   gaps?: number,
   uid?: string | null,
 ): MiCardSummary {
+  void uid;
   const typeT: Record<StoredMistakeType, number> = { conceptual: 0, calculation: 0, silly: 0, presentation: 0 };
   let lostT = 0;
   let tapT = 0;
@@ -220,7 +210,7 @@ export function selectMiCard(
       label: MISTAKE_TYPE_LABEL[best],
       marks,
       amount: marksText(marks),
-      action: actionFor(best, counted, byPaperEntries, ctx),
+      action: actionFor(best, counted, byPaperEntries, ctx, model),
     };
   }
 
@@ -236,7 +226,7 @@ export function selectMiCard(
     chance,
     withheld,
     splitWithheld,
-    conceptGaps: typeof gaps === "number" ? gaps : conceptGapsIn(scope, uid),
+    conceptGaps: typeof gaps === "number" ? gaps : weakAreasIn(model, scope),
   };
 }
 
@@ -285,19 +275,19 @@ function actionFor(
   counted: ReadSubject[],
   views: Partial<Record<ReadSubject, ReturnType<typeof buildMistakeView>>>,
   ctx: DesktopRouteContext,
+  model: Pick<StudyReadModel, "progress">,
 ): MiAction {
   if (type === "presentation") return { kind: "tip", text: MI_PRESENTATION_TIP };
   if (type === "conceptual") {
-    // The chapter with the most concept-gap marks (chapter key breaks a tie), Me's practise href.
+    // MI-FIX-1 — the counted papers' TOP weak area (the ONE rule: the chapter Weak Area Practice
+    // lists first; chapter key breaks a tie), Me's practise href.
     let bestKey: string | null = null;
     let bestMarks = 0;
     for (const p of counted) {
-      const chapters = Object.entries(views[p]?.byChapter ?? {}).sort((a, b) => a[0].localeCompare(b[0]));
-      for (const [key, entries] of chapters) {
-        const m = mistakeLossByType(entries).conceptual;
-        if (m > bestMarks) {
-          bestKey = key;
-          bestMarks = m;
+      for (const a of weakAreasFromModel({ progress: model.progress, subject: null }, PAPER_OF[p])) {
+        if (a.marksLost > bestMarks || (a.marksLost === bestMarks && bestKey !== null && a.topicKey < bestKey)) {
+          bestKey = a.topicKey;
+          bestMarks = a.marksLost;
         }
       }
     }

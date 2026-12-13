@@ -37,7 +37,9 @@ vi.mock("../services/progressReadModel", async (importOriginal) => ({
       subjects: [{ key: "maths", label: "Maths", marksAvailable: 16, marksScored: 8 }],
       subjectTotals: { maths: { answers: 8 } },
       topics: [
-        { key: "quadratic-equations", label: "Quadratic Equations", marksAvailable: 16, marksScored: 8, sampleBefore: 4, sampleNow: 4 },
+        // MI-FIX-1 — the chapter's loss is a knowledge gap (the cloud read's ledger fields), so it is a weak area.
+        { key: "quadratic-equations", label: "Quadratic Equations", marksAvailable: 16, marksScored: 8, sampleBefore: 4, sampleNow: 4,
+          marksKnowledge: 8, marksTechnique: 0, marksCareless: 0, marksUnrecorded: 0, marksKnowledgeWonBack: 0 },
       ],
       concepts: [],
     },

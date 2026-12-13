@@ -628,6 +628,16 @@ describe("F · a chapter's tag and its sentence describe the SAME mistake type",
 
   it("a conceptual chapter is tagged as a concept gap and says so", async () => {
     mockGetMistakeLogs.mockResolvedValue(chapterLog("conceptual"));
+    // MI-FIX-1 — the tag reads the ONE weak-area rule over the chapter's rung (its open knowledge-gap
+    // marks, as the cloud read's loss ledger fills them).
+    mockGetWindowedProgress.mockResolvedValue({
+      ...RECONCILE,
+      topics: RECONCILE.topics.map((t) =>
+        t.key === "real-numbers"
+          ? { ...t, marksKnowledge: 3, marksTechnique: 0, marksCareless: 0, marksUnrecorded: 9, marksKnowledgeWonBack: 0 }
+          : t,
+      ),
+    });
     renderPage();
     const card = (await screen.findByTestId("me-drill-topics")).querySelector(
       ".lt-me__chapter",

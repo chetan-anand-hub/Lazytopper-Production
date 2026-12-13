@@ -50,8 +50,8 @@ import {
   type ReadWindow,
   type StudyReadModel,
 } from "../../services/progressReadModel";
-import { TOPIC_HUB_TREND_WINDOW, WINDOW_DAYS, getTopicTrendFromCloud, isShortSpan, type ConceptEvidence } from "../../services/progressStore";
-import { attemptedLostMarksOf, splitPaperMarks, viewRowsFrom } from "../../services/meSplit";
+import { TOPIC_HUB_TREND_WINDOW, WINDOW_DAYS, getTopicTrendFromCloud, isShortSpan, type ConceptEvidence, type RungTrend } from "../../services/progressStore";
+import { attemptedLostMarksOf, splitPaperMarks, weakMarksOf, weakRowsFrom } from "../../services/meSplit";
 import { istDayKey } from "../../services/tutorSessionStore";
 import type { MistakeLogEntry } from "../../services/mistakeLogService";
 import type { TutorBrief, TutorBriefChapter, TutorBriefSubject } from "../../ai/tutorClient";
@@ -177,7 +177,8 @@ export function briefFromModel(
       const more = subjectBlockOf(model);
       if (more.chapters) brief.subject.chapters = more.chapters;
       if (more.improved) brief.subject.improved = more.improved;
-      const top = topLossGroup(model.mistakes.byGroup);
+      // MI-FIX-1 (T3) — a failed / partial mistake read names no type (never "all unrecorded").
+      const top = model.mistakes.complete ? topLossGroup(model.mistakes.byGroup) : null;
       if (top) brief.mistakes.topType = mistakeGroupByKey(top).label.toLowerCase();
     }
   }
@@ -204,9 +205,37 @@ export function briefFromModel(
     testsTaken: act.tests.total,
     checksDone: act.checks,
   };
-  if (brief.hasData && activity.questionsAnswered + activity.testsTaken + activity.checksDone > 0) brief.activity = activity;
+  // MI-FIX-1 (T1) — the activity counts are sent whenever there IS activity, even below Me's naming
+  // gate, so the tutor never hears "no graded work" right after a graded question.
+  if (activity.questionsAnswered + activity.testsTaken + activity.checksDone > 0) brief.activity = activity;
+  const graded = gradedBlockOf(model, Boolean(namingRung));
+  if (graded) brief.graded = graded;
+  // MI-FIX-1 (T3) — say so when the mistake history could not be read in full.
+  if (!model.mistakes.complete) brief.mistakes.incomplete = true;
 
   return brief;
+}
+
+/**
+ * MI-FIX-1 (T1) — what graded work exists in the window for the paper, ungated: the graded answers
+ * (the ungated total's n), graded tests taken, whether Me's naming gate is still unmet, and the IST
+ * date of the newest graded answer. Null when there is no graded work at all.
+ */
+export function gradedBlockOf(
+  model: Pick<StudyReadModel, "progress" | "activity" | "subject">,
+  names: boolean,
+): NonNullable<TutorBrief["graded"]> | null {
+  const totals = model.subject ? model.progress.subjectTotals?.[model.subject] ?? model.progress.totals : model.progress.totals;
+  const answers = Math.max(0, Number(totals?.answers) || 0);
+  const tests = Math.max(0, Number(model.activity?.tests?.total) || 0);
+  if (answers + tests <= 0) return null;
+  const last = model.progress.lastGradedAt;
+  return {
+    answers,
+    tests,
+    belowGate: !names,
+    ...(typeof last === "number" && Number.isFinite(last) && last > 0 ? { lastGradedOn: istDayKey(last) } : {}),
+  };
 }
 
 /* ───────────────────────── TUTOR-FIX-2 (T2) — the chapter block ───────────────────────── */
@@ -232,9 +261,10 @@ const CONTRACT_GROUP: Record<MistakeGroupKey, "knowledge" | "careless" | "examTe
   technique: "examTechnique",
 };
 
-/** Me's open-chapter concept rows (`viewRowsFrom` over the chapter-scoped read), top 3, with marks. */
+/** The open chapter's WEAK concept rows (MI-FIX-1: `weakRowsFrom` — the ONE weak-area rule over the
+ *  chapter-scoped read, never careless or exam-technique marks), top 3, with their open gap marks. */
 function chapterConceptRows(chapterModel: StudyReadModel): Array<{ name: string; marksLost: number }> {
-  return viewRowsFrom(chapterModel.progress.concepts ?? [])
+  return weakRowsFrom(chapterModel.progress.concepts ?? [])
     .slice(0, MAX_WEAK_CONCEPTS)
     .map((r) => ({ name: r.label, marksLost: r.lost }));
 }
@@ -304,8 +334,11 @@ export function chapterBlockOf(
   if (lost !== null) chapter.marksLost = lost;
 
   const entries = model.mistakes.byChapter[chapterKey] ?? [];
+  // MI-FIX-1 (T3) — a failed / partial mistake read: no group split and no recent list (the
+  // missing entries would otherwise read as "no type recorded" for every lost mark).
+  const typesKnown = model.mistakes.complete !== false;
   if (names) {
-    const split = splitPaperMarks(rung, entries);
+    const split = typesKnown ? splitPaperMarks(rung, entries) : null;
     // Me refuses to say WHY when the log names more marks than were lost (splitKnown false).
     if (split && split.splitKnown) {
       chapter.byGroup = {
@@ -321,7 +354,7 @@ export function chapterBlockOf(
     const { worked, untouched } = chapterConceptActivity(model, chapterKey, chapterModel, extras.examConcepts);
     if (worked.length) chapter.concepts = worked;
     if (untouched.length) chapter.untouched = untouched;
-    const recent = entries
+    const recent = (typesKnown ? entries : [])
       .filter((e) => (Number(e.marksLost) || 0) > 0)
       .slice(0, MAX_RECENT)
       .map((e, i) => recentOf(e, i, extras.questionTextById, model.progress.conceptEvidence));
@@ -384,7 +417,7 @@ function chapterConceptActivity(
     // TUTOR-MEM-1 - the newest graded point of this concept, as an IST date; unknown -> no field.
     const lastTs = ev?.lastTs?.[key];
     const lastSeen = typeof lastTs === "number" && Number.isFinite(lastTs) && lastTs > 0 ? istDayKey(lastTs) : undefined;
-    rows.push({ name, marksLost: lost, attempts, ...(trend ? { trend } : {}), ...(lastSeen ? { lastSeen } : {}) });
+    rows.push({ name, marksLost: lost, attempts, ...(trend ? { trend } : {}), ...(lastSeen ? { lastSeen } : {}), ...conceptGroupsOf(rung, ev?.gradedByGroup?.[key]) });
     return true;
   };
   for (const r of chapterModel.progress.concepts ?? []) add(r.key, r.label || r.key);
@@ -392,8 +425,42 @@ function chapterConceptActivity(
   for (const name of examConcepts ?? []) {
     if (!add(`${chapterKey}|${name}`, name)) untouched.push(name);
   }
-  rows.sort((a, b) => b.marksLost - a.marksLost || (b.attempts ?? 0) - (a.attempts ?? 0));
+  // MI-FIX-1 (T2) — a real weakness (open knowledge-gap marks, the ONE rule) leads; then marks lost.
+  rows.sort(
+    (a, b) =>
+      (b.knowledgeGapMarks ?? 0) - (a.knowledgeGapMarks ?? 0) ||
+      b.marksLost - a.marksLost ||
+      (b.attempts ?? 0) - (a.attempts ?? 0),
+  );
   return { worked: rows.slice(0, MAX_CHAPTER_CONCEPTS), untouched: untouched.slice(0, MAX_CHAPTER_CONCEPTS) };
+}
+
+/**
+ * MI-FIX-1 (T2) — a concept's marks by owner group for the tutor: from its rung (the ONE weak-area
+ * rule, `weakMarksOf`) when it has one, else from the raw graded points of the same pass (below the
+ * rung's 6-point gate). Nothing known → no fields (never an invented 0).
+ */
+function conceptGroupsOf(
+  rung: RungTrend | undefined,
+  raw: { knowledge: number; careless: number; technique: number; wonBack: number } | undefined,
+): Pick<NonNullable<TutorBriefChapter["concepts"]>[number], "knowledgeGapMarks" | "carelessMarks" | "examTechniqueMarks" | "wonBackMarks"> {
+  const r1 = (n: number): number => Math.round(n * 10) / 10;
+  const weak = rung ? weakMarksOf(rung) : null;
+  if (rung && weak !== null) {
+    return {
+      knowledgeGapMarks: weak,
+      carelessMarks: r1(Number(rung.marksCareless) || 0),
+      examTechniqueMarks: r1(Number(rung.marksTechnique) || 0),
+      wonBackMarks: r1(Number(rung.marksKnowledgeWonBack) || 0),
+    };
+  }
+  if (!raw) return {};
+  return {
+    knowledgeGapMarks: Math.max(0, r1(raw.knowledge - raw.wonBack)),
+    carelessMarks: r1(raw.careless),
+    examTechniqueMarks: r1(raw.technique),
+    wonBackMarks: r1(raw.wonBack),
+  };
 }
 
 /**

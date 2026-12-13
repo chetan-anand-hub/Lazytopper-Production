@@ -133,7 +133,13 @@ describe("ruling 6 + ME-ENGINE-1 PR-2 — no mastery or percentage field reaches
     const brief = await assembleTutorBrief({ uid: "u-1", topicKey: "real-numbers", subject: "maths", window: "week", nowMs: NOW });
     // TUTOR-FIX-2 (T2) — the window the (empty) read covered is said, so the tutor can say
     // "I don't see graded work ... in the last 7 days"; no figure, no chapter block.
-    expect(brief).toEqual({ hasData: false, topic: {}, mistakes: {}, windowLabel: "last 7 days" });
+    // MI-FIX-1 (tutor audit T1) — still no weakness figure, but the brief now SAYS graded work exists
+    // (one answer, below Me's gate), so the tutor never hears "no graded work" after a graded question.
+    expect(brief).toEqual({
+      hasData: false, topic: {}, mistakes: {}, windowLabel: "last 7 days",
+      activity: { questionsAnswered: 1, testsTaken: 0, checksDone: 0 },
+      graded: { answers: 1, tests: 0, belowGate: true, lastGradedOn: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/) },
+    });
   });
 
   it("signed out → the empty brief, nothing read", async () => {

@@ -21,6 +21,19 @@ vi.mock("../auth/RequireAuth", () => ({
   RequireAuth: ({ children }: { children: React.ReactNode }) => children,
 }));
 
+// MI-FIX-1 — the worksheet's weak topics now come from the SHARED weak-area rule (loaded on demand);
+// here every seeded loss stands for a knowledge gap, so the shared list names the seeded topics.
+vi.mock("./worksheetWeakAreas", () => ({
+  loadWorksheetWeakMarks: async (_uid: string, topics: Array<{ key: string }>) => {
+    const raw = JSON.parse(localStorage.getItem("lazytopper.mistakeLogs.v1:u1") || "[]") as Array<{ topic: string; marksLost: number }>;
+    const out = new Map<string, number>();
+    for (const e of raw) if (topics.some((t) => t.key === e.topic)) out.set(e.topic, (out.get(e.topic) ?? 0) + e.marksLost);
+    return out;
+  },
+}));
+import { act } from "react";
+/** Let the lazily-loaded weak areas land (MI-FIX-1). */
+const flush = () => act(async () => { await new Promise((r) => setTimeout(r, 0)); });
 import WorksheetGenerator from "./WorksheetGenerator";
 // BANK-SPLIT-1 PR-2: this suite calls the bank's sync APIs directly, so it preloads every chapter.
 import "../../test/preloadBankChapters";
@@ -111,7 +124,7 @@ describe("WorksheetGenerator — smart-default hero + honest MI toggle", () => {
 });
 
 describe("WorksheetGenerator — FIX A: scope-relative MI with split honest states", () => {
-  it("single topic IS a weak area (with section signal): shows the section-skew toggle", () => {
+  it("single topic IS a weak area (with section signal): shows the section-skew toggle", async () => {
     useAuthMock.mockReturnValue(signedIn);
     // Default single-topic scope selects the first Maths topic (Real Numbers).
     seedMistakes([
@@ -123,6 +136,7 @@ describe("WorksheetGenerator — FIX A: scope-relative MI with split honest stat
         <WorksheetGenerator />
       </MemoryRouter>,
     );
+    await flush();
     const mi = getByTestId("mi-enrich-box");
     expect(mi.className).not.toContain("locked");
     expect(mi.querySelector('[role="switch"]')).not.toBeNull(); // a real, live toggle
@@ -131,7 +145,7 @@ describe("WorksheetGenerator — FIX A: scope-relative MI with split honest stat
     expect(mi.textContent).toContain("Real Numbers");
   });
 
-  it("single topic is NOT the weak area: names the TRUE weak topic + one-tap remedy (never 'grade a worksheet first')", () => {
+  it("single topic is NOT the weak area: names the TRUE weak topic + one-tap remedy (never 'grade a worksheet first')", async () => {
     useAuthMock.mockReturnValue(signedIn);
     // The weak area is Circles, but the default selected topic is Real Numbers.
     seedMistakes([{ topic: "circles", subject: "Maths", totalMarks: 3, marksLost: 6 }]);
@@ -140,6 +154,7 @@ describe("WorksheetGenerator — FIX A: scope-relative MI with split honest stat
         <WorksheetGenerator />
       </MemoryRouter>,
     );
+    await flush();
     const mi = getByTestId("mi-enrich-box");
     // It must NAME the real weak area, not falsely claim the student has no MI data.
     expect(mi.textContent).toMatch(/your weak area is/i);
@@ -152,7 +167,7 @@ describe("WorksheetGenerator — FIX A: scope-relative MI with split honest stat
     expect(mi.querySelector('[role="switch"]')).toBeNull();
   });
 
-  it("the one-tap remedy focuses the worksheet on the real weak topic", () => {
+  it("the one-tap remedy focuses the worksheet on the real weak topic", async () => {
     useAuthMock.mockReturnValue(signedIn);
     seedMistakes([{ topic: "circles", subject: "Maths", totalMarks: 3, marksLost: 6 }]);
     const { getByTestId } = render(
@@ -160,6 +175,7 @@ describe("WorksheetGenerator — FIX A: scope-relative MI with split honest stat
         <WorksheetGenerator />
       </MemoryRouter>,
     );
+    await flush();
     const mi = getByTestId("mi-enrich-box");
     fireEvent.click(mi.querySelector("button.lt-ws__mi-cta")!);
     // After switching to Circles it becomes the selected topic → its own weak area.
@@ -167,7 +183,7 @@ describe("WorksheetGenerator — FIX A: scope-relative MI with split honest stat
     expect(after.textContent).not.toMatch(/your weak area is/i);
   });
 
-  it("(2b) topic IS a weak area but only unknown-band loss: 'already targets it', locked, no toggle", () => {
+  it("(2b) topic IS a weak area but only unknown-band loss: 'already targets it', locked, no toggle", async () => {
     useAuthMock.mockReturnValue(signedIn);
     // Real Numbers (default topic) has loss, but from a non-band totalMarks (unknown section).
     seedMistakes([{ topic: "real-numbers", subject: "Maths", totalMarks: 0, marksLost: 4 }]);
@@ -176,6 +192,7 @@ describe("WorksheetGenerator — FIX A: scope-relative MI with split honest stat
         <WorksheetGenerator />
       </MemoryRouter>,
     );
+    await flush();
     const mi = getByTestId("mi-enrich-box");
     expect(mi.className).toContain("locked");
     expect(mi.textContent).toMatch(/already targets it/i);
@@ -183,7 +200,7 @@ describe("WorksheetGenerator — FIX A: scope-relative MI with split honest stat
     expect(mi.querySelector('[role="switch"]')).toBeNull(); // never a section toggle with no signal
   });
 
-  it("(3a) multi-topic: the cross-topic toggle names the weakest IN-SCOPE topic (scope-relative)", () => {
+  it("(3a) multi-topic: the cross-topic toggle names the weakest IN-SCOPE topic (scope-relative)", async () => {
     useAuthMock.mockReturnValue(signedIn);
     seedMistakes([{ topic: "circles", subject: "Maths", totalMarks: 3, marksLost: 5 }]);
     const { getAllByText, getByText, getByTestId } = render(
@@ -191,6 +208,7 @@ describe("WorksheetGenerator — FIX A: scope-relative MI with split honest stat
         <WorksheetGenerator />
       </MemoryRouter>,
     );
+    await flush();
     fireEvent.click(getByText("Customise")); // open the drawer (unified topic picker lives there)
     // Ticking a 2nd topic DERIVES multi-topic scope — no separate Scope control anymore.
     // (Click the drawer CHIP, not the MI-box mention of "Circles".)
@@ -202,7 +220,7 @@ describe("WorksheetGenerator — FIX A: scope-relative MI with split honest stat
     expect(mi.textContent).toContain("Circles");
   });
 
-  it("(3b) multi-topic excluding the weak area: names it + one-tap 'Add {topic}', then it enriches", () => {
+  it("(3b) multi-topic excluding the weak area: names it + one-tap 'Add {topic}', then it enriches", async () => {
     useAuthMock.mockReturnValue(signedIn);
     seedMistakes([{ topic: "triangles", subject: "Maths", totalMarks: 3, marksLost: 5 }]);
     const { getByText, getAllByText, getByTestId } = render(
@@ -210,6 +228,7 @@ describe("WorksheetGenerator — FIX A: scope-relative MI with split honest stat
         <WorksheetGenerator />
       </MemoryRouter>,
     );
+    await flush();
     fireEvent.click(getByText("Customise"));
     // Tick a NON-weak 2nd topic → derives multi-topic scope, weak area (Triangles) out of scope.
     fireEvent.click(getAllByText("Polynomials").find((el) => el.classList.contains("lt-ws__chip"))!);
@@ -285,7 +304,7 @@ describe("WorksheetGenerator — FIX-1 context-aware entry (the invariant)", () 
 });
 
 describe("WorksheetGenerator — FIX-3 multi-topic MI names the FULL weak set", () => {
-  it("names every in-scope weak topic (not just the single weakest)", () => {
+  it("names every in-scope weak topic (not just the single weakest)", async () => {
     useAuthMock.mockReturnValue(signedIn);
     seedMistakes([
       { topic: "real-numbers", subject: "Maths", totalMarks: 3, marksLost: 6 },
@@ -296,6 +315,7 @@ describe("WorksheetGenerator — FIX-3 multi-topic MI names the FULL weak set", 
         <WorksheetGenerator />
       </MemoryRouter>,
     );
+    await flush();
     fireEvent.click(getByText("Customise"));
     // Tick a 2nd topic → multi-topic scope derived from the selection (both topics in scope).
     fireEvent.click(getAllByText("Circles").find((el) => el.classList.contains("lt-ws__chip"))!);

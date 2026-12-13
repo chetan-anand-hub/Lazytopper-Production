@@ -66,7 +66,7 @@ export interface AccountStatusView {
 /** The account chip on Class 12 pages: neutral, informational, never a call to action. */
 export const CLASS12_NEUTRAL_STATUS: AccountStatusView = Object.freeze({
   label: "Class 12",
-  detail: "You are signed in. Class 12 is being built.",
+  detail: "You are signed in to your LazyTopper account.",
   color: "hsl(220, 15%, 45%)",
   bg: "hsl(215, 28%, 95%)",
   border: "hsl(215, 25%, 90%)",

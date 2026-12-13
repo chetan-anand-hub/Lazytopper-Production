@@ -826,6 +826,9 @@ describe("T6 · intake predicate — type admits, deduction does not gate", () =
         // consumer - MI-HOME-SYNC: Me's buildChapters + the per-type tile split MOVED here so Home
         // and the sidebar read Me's numbers; both loops guarded `!Number.isFinite(marks) || marks <= 0 continue`
         "services/meHomeSummary.ts",
+        // MI-FIX-1 — the loss ledger's FALLBACK type source for an answer with no v2 marks: a legacy
+        // entry's typed step deductions, as stored, guarded `!Number.isFinite(marks) || marks <= 0 continue`
+        "services/miLossLedger.ts",
         // the producer this lane changed
         "services/mistakeIntelligence.ts",
         // the type declaration

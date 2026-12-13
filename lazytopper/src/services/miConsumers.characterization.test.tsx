@@ -5,6 +5,16 @@
  * after the lane: a lane that changes what the read model RECORDS must not change what any
  * consumer SHOWS. A figure that moves here is a HOLD, never a test to "fix".
  *
+ * MI-FIX-1 (owner rulings 13 Dec 2026, R1-R5 — a DELIBERATE behaviour change, re-recorded): weak
+ * areas and weak concepts are now KNOWLEDGE-GAP marks only, minus marks won back. Three snapshots
+ * moved, each for that reason alone: Me's Science chapter row (lost 5 → 4: its by-concept breakdown
+ * no longer counts not-attempted marks), Quick Practice's "My weak areas" rows (careless-only
+ * Chemical Reactions & Equations — calculation slips — is no longer a weak concept) and the Weak
+ * Area list (Chemical Reactions dropped; Maths / Light ranked by knowledge-gap marks only).
+ * The tutor-brief snapshot moved too (coordinator-relayed tutor audit T1/T2): the brief gains the
+ * `graded` block and per-concept knowledgeGap / careless / examTechnique / wonBack marks, and a
+ * concept's `marksLost` is attempted-only (Light's 6 → 4: 2 not-attempted marks left it).
+ *
  * Consumers pinned (each with the exact figures, labels, selected weak areas and action targets
  * it produces today):
  *   Me / Progress (hero split, chapters + their Practise target, concept rows, easy marks) ·
@@ -192,7 +202,7 @@ describe("Me / Progress", () => {
         "concepts": [
           {
             "label": "Balancing Equations & Types of Reactions",
-            "lost": 5,
+            "lost": 4,
             "practise": "/practice/10/Science?scope=full-subject&backLabel=Back+to+Progress&source=me&returnTo=%2Fme",
           },
         ],
@@ -302,19 +312,11 @@ describe("Practice hub — 'My weak areas' entry (loadMeConceptRows)", () => {
             "chapter": "real-numbers",
             "key": "real-numbers|Fundamental Theorem of Arithmetic",
             "label": "Fundamental Theorem of Arithmetic",
-            "lost": 11,
+            "lost": 3,
             "practisePath": "/practice/10/Maths?scope=full-subject&backLabel=Back+to+Progress&source=me&returnTo=%2Fme",
           },
         ],
-        "science": [
-          {
-            "chapter": "chemical-reactions-and-equations",
-            "key": "chemical-reactions-and-equations|Balancing Equations & Types of Reactions",
-            "label": "Balancing Equations & Types of Reactions",
-            "lost": 5,
-            "practisePath": "/practice/10/Science?scope=full-subject&backLabel=Back+to+Progress&source=me&returnTo=%2Fme",
-          },
-        ],
+        "science": [],
       }
     `);
   });
@@ -343,16 +345,24 @@ describe("Tutor brief (assembleTutorBrief — the tutor's MI context)", () => {
             "concepts": [
               {
                 "attempts": 10,
+                "carelessMarks": 0,
+                "examTechniqueMarks": 0,
+                "knowledgeGapMarks": 3,
                 "lastSeen": "2026-10-20",
                 "marksLost": 11,
                 "name": "Fundamental Theorem of Arithmetic",
                 "trend": "improving",
+                "wonBackMarks": 2,
               },
               {
                 "attempts": 4,
+                "carelessMarks": 0,
+                "examTechniqueMarks": 2,
+                "knowledgeGapMarks": 1,
                 "lastSeen": "2026-10-18",
-                "marksLost": 6,
+                "marksLost": 4,
                 "name": "Irrationality Proofs",
+                "wonBackMarks": 1,
               },
             ],
             "marksLost": 15,
@@ -407,6 +417,12 @@ describe("Tutor brief (assembleTutorBrief — the tutor's MI context)", () => {
             ],
             "topGroup": "knowledge",
           },
+          "graded": {
+            "answers": 18,
+            "belowGate": false,
+            "lastGradedOn": "2026-10-20",
+            "tests": 0,
+          },
           "hasData": true,
           "mistakes": {
             "marksLostRecent": 25,
@@ -452,15 +468,23 @@ describe("Tutor brief (assembleTutorBrief — the tutor's MI context)", () => {
             "concepts": [
               {
                 "attempts": 5,
+                "carelessMarks": 1,
+                "examTechniqueMarks": 1,
+                "knowledgeGapMarks": 2,
                 "lastSeen": "2026-10-20",
                 "marksLost": 5,
                 "name": "Mirror / Lens Formula & Ray Diagrams",
+                "wonBackMarks": 0,
               },
               {
                 "attempts": 3,
+                "carelessMarks": 1,
+                "examTechniqueMarks": 1,
+                "knowledgeGapMarks": 0,
                 "lastSeen": "2026-10-20",
                 "marksLost": 3,
                 "name": "Refraction through Glass Slab / Prism",
+                "wonBackMarks": 0,
               },
             ],
             "marksLost": 8,
@@ -515,6 +539,12 @@ describe("Tutor brief (assembleTutorBrief — the tutor's MI context)", () => {
             ],
             "topGroup": "knowledge",
           },
+          "graded": {
+            "answers": 14,
+            "belowGate": false,
+            "lastGradedOn": "2026-10-20",
+            "tests": 1,
+          },
           "hasData": true,
           "mistakes": {
             "marksLostRecent": 13,
@@ -559,7 +589,7 @@ describe("Weak-area practice (selection + evidence)", () => {
       {
         "all": [
           {
-            "marksLost": 15,
+            "marksLost": 4,
             "subject": "Maths",
             "topicKey": "real-numbers",
             "topicName": "Real Numbers",
@@ -571,23 +601,11 @@ describe("Weak-area practice (selection + evidence)", () => {
             ],
           },
           {
-            "marksLost": 8,
+            "marksLost": 2,
             "subject": "Science",
             "topicKey": "light-reflection-and-refraction",
             "topicName": "Light - Reflection & Refraction",
             "weakConcepts": [],
-          },
-          {
-            "marksLost": 4,
-            "subject": "Science",
-            "topicKey": "chemical-reactions-and-equations",
-            "topicName": "Chemical Reactions & Equations",
-            "weakConcepts": [
-              {
-                "key": "chemical-reactions-and-equations|Balancing Equations & Types of Reactions",
-                "label": "Balancing Equations & Types of Reactions",
-              },
-            ],
           },
         ],
         "evidence": [
@@ -609,16 +627,6 @@ describe("Weak-area practice (selection + evidence)", () => {
               "marksLost": 8,
             },
             "key": "light-reflection-and-refraction",
-            "status": "Needs Work",
-          },
-          {
-            "evidence": {
-              "accuracy": 50,
-              "attempts": 6,
-              "lostShare": 0.5,
-              "marksLost": 5,
-            },
-            "key": "chemical-reactions-and-equations",
             "status": "Needs Work",
           },
         ],
@@ -647,19 +655,9 @@ describe("Weak-area practice (selection + evidence)", () => {
             "topicKey": "light-reflection-and-refraction",
             "topicName": "Light - Reflection & Refraction",
           },
-          {
-            "difficulty": "Medium",
-            "focusConcepts": [
-              "Balancing Equations & Types of Reactions",
-            ],
-            "subject": "Science",
-            "topicKey": "chemical-reactions-and-equations",
-            "topicName": "Chemical Reactions & Equations",
-          },
         ],
         "science": [
           "light-reflection-and-refraction",
-          "chemical-reactions-and-equations",
         ],
       }
     `);

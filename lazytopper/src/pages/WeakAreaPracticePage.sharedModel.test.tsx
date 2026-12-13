@@ -27,6 +27,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, waitFor, cleanup, fireEvent } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import type { PracticeAttempt } from "../services/practiceInsights";
+import { lostAs } from "../test/miLossFixture";
 
 const HOUR = 60 * 60 * 1000;
 const NOW = Date.now();
@@ -106,6 +107,10 @@ function attempt(agoMs: number, scored: number, available: number): PracticeAtte
     marksScored: scored,
     marksAvailable: available,
     mode: "graded",
+    // MI-FIX-1 — the loss is a knowledge gap (only conceptual marks make a chapter weak).
+    ...(scored < available
+      ? { marksLostByType: lostAs(available - scored), marksLostByTypeVersion: 1 }
+      : {}),
   } as unknown as PracticeAttempt;
 }
 
@@ -354,7 +359,10 @@ describe("Weak Area Practice — nothing named, counted or labelled before there
     H.attempts = [0.2, 0.4, 20, 30, 50, 70, 100, 130].map((h, i) => attempt(h * HOUR, i % 2 ? 2 : 0, 2));
     const above = await readStudyModel("u-wa", { window: ME_DEFAULT_WINDOW });
     expect(weakAreasFromModel(above, "All")).toEqual([
-      { topicKey: "arithmetic-progression", topicName: "Arithmetic Progression", subject: "Maths", marksLost: 8, weakConcepts: [] },
+      // MI-FIX-1 (R5) — 8 marks lost to knowledge gaps, alternating with full-mark answers in the SAME
+      // chapter: each later right answer wins an earlier gap back (these ids are not bank ids, so the
+      // concept is unknowable and the chapter is the join). Only the newest wrong (2) stays open.
+      { topicKey: "arithmetic-progression", topicName: "Arithmetic Progression", subject: "Maths", marksLost: 2, weakConcepts: [] },
     ]);
     // …the Science tab names nothing (no Science answer: its own rung is below the gate)
     expect(weakAreasFromModel(above, "Science")).toEqual([]);
