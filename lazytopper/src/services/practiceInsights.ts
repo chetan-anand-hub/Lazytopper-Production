@@ -467,7 +467,7 @@ export function recordAttempt(
 /** A topic-level gap: the bridge's entry for a free-typed check (no question id — its concept is
  *  unknowable, so it is keyed on the topic itself). */
 function isTopicLevelGap(g: { topicKey: string; conceptKey: string; questionId: string }): boolean {
-  return g.conceptKey === g.topicKey || g.questionId.startsWith("graded:");
+  return g.conceptKey === g.topicKey || String(g.questionId ?? "").startsWith("graded:");
 }
 
 /**
@@ -493,7 +493,7 @@ function drainPractisedGap(topicKey: string, questionId: string): void {
     }
   }
   const topicLevel = gaps.filter(isTopicLevelGap);
-  const bankGaps = gaps.filter((g) => !isTopicLevelGap(g) && g.questionId && !g.questionId.includes(":"));
+  const bankGaps = gaps.filter((g) => !isTopicLevelGap(g) && !!g.questionId && !String(g.questionId).includes(":"));
   if (!questionId || questionId.includes(":") || bankGaps.length === 0) {
     if (topicLevel.length) {
       const t = byCount(topicLevel);

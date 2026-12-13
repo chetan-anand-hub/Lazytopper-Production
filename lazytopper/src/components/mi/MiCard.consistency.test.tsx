@@ -52,6 +52,7 @@ import { resetMeHomeMemo } from "../../services/meHomeSummary";
 import { MI_SCOPE_STORAGE_KEY, resetMiScopeForTests, type MiScope } from "../../lib/mi/miScope";
 import { selectMiCards, type MiCardSummary } from "../../lib/mi/miCardSummary";
 import { readStudyModel } from "../../services/progressReadModel";
+import { weakAreasFromModel } from "../../services/weakAreas";
 import { recordAttempt, type PracticeAttempt } from "../../services/practiceInsights";
 import { recordWrongAnswer } from "../../services/adaptivePracticeEngine";
 import { setActiveProgressUser } from "../../services/studentProgressStore";
@@ -193,17 +194,15 @@ const lostOf = (card: HTMLElement) => within(card).getByTestId("mi-card-lost").t
 const gapsOf = (card: HTMLElement) => within(card).queryByTestId("mi-card-gaps-n")?.textContent ?? null;
 
 describe("the always-mounted sidebar and Home never disagree on one screen (no reload)", () => {
-  it("★ a clean drill clears a concept gap on BOTH cards at once", async () => {
-    recordWrongAnswer("graded:real-numbers", "real-numbers", "real-numbers", "Medium", 2);
-    recordWrongAnswer("graded:real-numbers", "real-numbers", "real-numbers", "Medium", 2);
+  it("★ MI-FIX-1 (F5): BOTH cards print the weak-area count Weak Area Practice lists for the same read", async () => {
+    const model = await readStudyModel(MI_FIXTURE_UID, { window: "month", tutor: false });
+    const expected = weakAreasFromModel(model, "All").length;
+    expect(expected).toBeGreaterThan(0); // precondition: the fixture student has weak areas (the pin is not vacuous)
     renderBoth();
     const home = () => screen.getByTestId("home-mi-card");
     const side = () => screen.getByTestId("sidebar-mi-card");
-    await waitFor(() => expect([gapsOf(home()), gapsOf(side())]).toEqual(["2", "2"]));
-    act(() => {
-      recordAttempt({ uid: MI_FIXTURE_UID } as never, { subject: "Maths", topic: "Real Numbers", question: "clean drill", marksScored: 3, marksAvailable: 3, mode: "graded" });
-    });
-    await waitFor(() => expect([gapsOf(home()), gapsOf(side())]).toEqual(["1", "1"]));
+    await waitFor(() => expect([gapsOf(home()), gapsOf(side())]).toEqual([String(expected), String(expected)]));
+    expect(within(home()).getByTestId("mi-card-gaps").textContent).toContain(expected === 1 ? "weak area" : "weak areas");
   });
 
   it("★ a new attempt moves the 30-day headline on BOTH cards at once (no 60 s stale read)", async () => {
@@ -316,23 +315,12 @@ describe("the signal never blanks a card and never storms the read (re-review of
   });
 });
 
-describe("MI-CARD-UID-1 — a shared phone: the new account never sees the previous account's gaps", () => {
-  it("★ A has 2 gaps; B signs in on the same device (active marker still A) → both of B's cards show no gaps", async () => {
-    recordWrongAnswer("graded:real-numbers", "real-numbers", "real-numbers", "Medium", 2);
-    recordWrongAnswer("graded:real-numbers", "real-numbers", "real-numbers", "Medium", 2);
-    const a = renderBoth();
-    await waitFor(() => expect(gapsOf(screen.getByTestId("sidebar-mi-card"))).toBe("2"));
-    a.unmount();
-    H.user = { uid: "u-b" };
-    render(
-      <MemoryRouter>
-        <MiCardHost uid="u-b" gen={1} returnTo="/" />
-        <MistakeIntelCard />
-      </MemoryRouter>,
-    );
-    const home = () => screen.getByTestId("home-mi-card");
-    const side = () => screen.getByTestId("sidebar-mi-card");
-    await waitFor(() => expect([home().getAttribute("data-state"), side().getAttribute("data-state")]).toEqual(["ready", "ready"]));
-    expect([gapsOf(home()), gapsOf(side())]).toEqual([null, null]);
+describe("MI-CARD-UID-1 / MI-FIX-1 — the device's wrong-answer log never reaches the card", () => {
+  it("★ gaps logged on THIS device (any account) do not change the count: it is the synced read's weak areas", async () => {
+    const model = await readStudyModel(MI_FIXTURE_UID, { window: "month", tutor: false });
+    const expected = String(weakAreasFromModel(model, "All").length);
+    for (let i = 0; i < 5; i += 1) recordWrongAnswer("graded:polynomials", "polynomials", "polynomials", "Medium", 2);
+    renderBoth();
+    await waitFor(() => expect([gapsOf(screen.getByTestId("home-mi-card")), gapsOf(screen.getByTestId("sidebar-mi-card"))]).toEqual([expected, expected]));
   });
 });
