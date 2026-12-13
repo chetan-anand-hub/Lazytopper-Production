@@ -112,7 +112,7 @@ export default function UsageWarning({ scope, snapshot, selfRead = false, refres
           data-testid="usage-warning-link"
           onClick={() => {
             // No shell took the request (no avatar menu on this screen): the old address still
-            // lands on Me / Progress, which opens Settings at the limits itself.
+            // lands on Progress, which opens Settings at the limits itself.
             if (!requestOpenSettings("usage")) navigate("/me#usage");
           }}
         >

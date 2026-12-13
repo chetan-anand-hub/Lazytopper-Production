@@ -71,7 +71,7 @@ export const FREE_FEATURES = [
   // written answers marked (FREE_TESTS_ALLOWED = 1, owner ruling 23 Nov 2026) - is its own row.
   { label: BASIC_PAPERS_ROW, included: true },
   { label: FIRST_TEST_FREE_LINE, included: true },
-  { label: "Richer Me / Progress recommendations", included: false },
+  { label: "Richer Progress recommendations", included: false },
 ];
 
 /** Only what Basic really includes — a lock lists what is FREE, never what is not. */

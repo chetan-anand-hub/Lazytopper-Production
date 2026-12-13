@@ -306,7 +306,7 @@ export function QuickPracticePresets({
                   ))}
                 </div>
                 <div className="qp-cbse">
-                  One concept per set: your top one, from Me / Progress.
+                  One concept per set: your top one, from Progress.
                 </div>
                 <span className="qp-p-go" aria-hidden="true">Start →</span>
               </WeakAreasLink>

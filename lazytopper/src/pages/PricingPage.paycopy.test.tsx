@@ -246,7 +246,7 @@ describe("SEO-PAGES-1 (D) — the free check (PRICING-B-1: the Basic card is gon
       // GUEST-WALL (owner ruling 26 Nov 2026, 22:43 IST): opens only, then the one free test.
       { label: BASIC_PAPERS_ROW, included: true },
       { label: "Your first test is free, marking included.", included: true },
-      { label: "Richer Me / Progress recommendations", included: false },
+      { label: "Richer Progress recommendations", included: false },
     ]);
     expect(BASIC_FREE_LABELS).toEqual(FREE_FEATURES.filter((f) => f.included).map((f) => f.label));
     expect(BASIC_FREE_LABELS.some((l) => /free check|answer check/i.test(l))).toBe(false);

@@ -47,7 +47,7 @@ import {
 /** Me/Progress's route context — every Practise href Me builds carries it (Me imports it). */
 export const ME_ROUTE_CTX: DesktopRouteContext = { source: "me", returnTo: "/me" };
 /** WEAK-AREA-DIRECT: Me's concept Practise also names its Back (`?backLabel=`, as the Topic Hub does). */
-export const ME_CONCEPT_CTX: ConceptSetContext = { ...ME_ROUTE_CTX, backLabel: "Back to Me / Progress" };
+export const ME_CONCEPT_CTX: ConceptSetContext = { ...ME_ROUTE_CTX, backLabel: "Back to Progress" };
 
 /** The two papers, in Me's order (Maths first breaks a tie). */
 export const ME_PAPERS: DesktopSubject[] = ["Maths", "Science"];

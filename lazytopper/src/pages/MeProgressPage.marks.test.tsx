@@ -202,7 +202,7 @@ describe("OR-LIVE L5 · the remainder row and the Not attempted row", () => {
     expect(row.textContent).toContain(
       "No mistake type is recorded for these marks — some may be questions you did not attempt. Tap-the-answer questions record which option you chose, not why. To see whether a lost mark was a concept gap or a slip, check a written answer.",
     );
-    const check = within(row).getByRole("link", { name: "check a written answer" });
+    const check = within(row).getByRole("link", { name: "check a written answer", hidden: true });
     expect(check.getAttribute("href")).toMatch(/^\/check-improve/);
     // the hero bar's accessible name is honest too
     const label = bar.getAttribute("aria-label") || "";

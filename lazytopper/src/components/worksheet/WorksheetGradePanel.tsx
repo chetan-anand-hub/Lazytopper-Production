@@ -1090,7 +1090,7 @@ export default function WorksheetGradePanel({
           {!fromCache && miBanner !== "none" && (
             <div className={`lt-wg__mi lt-wg__mi--${miBanner}`}>
               {miBanner === "saved"
-                ? "✓ Saved to your Mistake Intelligence — these feed your Me / Progress and personalise your next worksheet."
+                ? "✓ Saved to your Mistake Intelligence — these feed your Progress and personalise your next worksheet."
                 : miBanner === "no-mistakes"
                   ? "✓ Graded — no mistakes to save on the questions we could read. Well done."
                   : "○ Graded on this device — sign in to save these to your Mistake Intelligence."}

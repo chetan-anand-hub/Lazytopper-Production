@@ -145,7 +145,7 @@ describe("Me / Progress", () => {
           {
             "label": "Fundamental Theorem of Arithmetic",
             "lost": 11,
-            "practise": "/practice/10/Maths?scope=full-subject&backLabel=Back+to+Me+%2F+Progress&source=me&returnTo=%2Fme",
+            "practise": "/practice/10/Maths?scope=full-subject&backLabel=Back+to+Progress&source=me&returnTo=%2Fme",
           },
         ],
         "remainder": "No mistake type is recorded for these marks — some may be questions you did not attempt. Tap-the-answer questions record which option you chose, not why. To see whether a lost mark was a concept gap or a slip, check a written answer.",
@@ -193,7 +193,7 @@ describe("Me / Progress", () => {
           {
             "label": "Balancing Equations & Types of Reactions",
             "lost": 5,
-            "practise": "/practice/10/Science?scope=full-subject&backLabel=Back+to+Me+%2F+Progress&source=me&returnTo=%2Fme",
+            "practise": "/practice/10/Science?scope=full-subject&backLabel=Back+to+Progress&source=me&returnTo=%2Fme",
           },
         ],
         "remainder": "No mistake type is recorded for these marks — some may be questions you did not attempt. Tap-the-answer questions record which option you chose, not why. To see whether a lost mark was a concept gap or a slip, check a written answer.",
@@ -224,7 +224,7 @@ describe("Home's MI card (meHomeSummary) and the sidebar card", () => {
             "key": "real-numbers|Fundamental Theorem of Arithmetic",
             "label": "Fundamental Theorem of Arithmetic",
             "lost": 11,
-            "practisePath": "/practice/10/Maths?scope=full-subject&backLabel=Back+to+Me+%2F+Progress&source=me&returnTo=%2Fme",
+            "practisePath": "/practice/10/Maths?scope=full-subject&backLabel=Back+to+Progress&source=me&returnTo=%2Fme",
           },
         ],
         "hasTyped": true,
@@ -303,7 +303,7 @@ describe("Practice hub — 'My weak areas' entry (loadMeConceptRows)", () => {
             "key": "real-numbers|Fundamental Theorem of Arithmetic",
             "label": "Fundamental Theorem of Arithmetic",
             "lost": 11,
-            "practisePath": "/practice/10/Maths?scope=full-subject&backLabel=Back+to+Me+%2F+Progress&source=me&returnTo=%2Fme",
+            "practisePath": "/practice/10/Maths?scope=full-subject&backLabel=Back+to+Progress&source=me&returnTo=%2Fme",
           },
         ],
         "science": [
@@ -312,7 +312,7 @@ describe("Practice hub — 'My weak areas' entry (loadMeConceptRows)", () => {
             "key": "chemical-reactions-and-equations|Balancing Equations & Types of Reactions",
             "label": "Balancing Equations & Types of Reactions",
             "lost": 5,
-            "practisePath": "/practice/10/Science?scope=full-subject&backLabel=Back+to+Me+%2F+Progress&source=me&returnTo=%2Fme",
+            "practisePath": "/practice/10/Science?scope=full-subject&backLabel=Back+to+Progress&source=me&returnTo=%2Fme",
           },
         ],
       }
