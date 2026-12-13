@@ -4089,3 +4089,165 @@ test('STAGING-SWITCH-1 · claim and claim-with-proof refuse a non-allow-listed u
     console.log = orig;
   }
 });
+
+/* ══ C12-PAYFIRST-1 (13 Dec 2026): the Class 12 Maths Test Series (Standard 041 / Applied 241) bought SIGNED OUT ═══════════════
+ *
+ * The guest routes were built for every pack SKU (isPackOnSale / validateTarget / packIdFor / grantPack); these tests prove the two
+ * Class 12 SKUs go through each step end to end: order (gated on TS_C12_ENABLED and its per-SKU kill switches), verify, the attach "Me",
+ * the sign-in claim, the old pay-by-phone order, the receipt, "Put it on this account" (named as itself), and the server Purchase event.
+ * The grant is `<sku>:all`, valid till 31 Mar 2027 (packTerms decides validity from the SKU, as on the signed-in path).
+ *
+ * ★ MUTATION (run against THIS file only, shown red, restored):
+ *   M-C12 guestPay.cjs handleClaimWithProof labels every pack 'PDF pack' again -> "C12 · put on this account names the Class 12 series" red
+ */
+const { endsMsForPack, C12_TEST_SERIES_ENDS_MS } = require('../services/packTerms.cjs');
+const C12_ON = { TS_C12_ENABLED: '1' };
+const C12_SKUS = ['test_series_c12_std', 'test_series_c12_app'];
+
+test('C12 · off until TS_C12_ENABLED=1: a guest / self order for either Class 12 SKU is a 400 and Razorpay is never called', async (t) => {
+  const { srv } = await autoRoutes({ env: SELF_ENV });
+  t.after(srv.close);
+  for (const sku of C12_SKUS) {
+    assert.equal((await selfOrder(srv, { sku })).status, 400, sku);
+    assert.equal((await guestOrder(srv, { sku, phone: PHONE })).status, 404, 'pay-by-phone is off in SELF_ENV');
+  }
+  const phone = await startRoutes({ env: ENV_ON });
+  t.after(phone.close);
+  for (const sku of C12_SKUS) assert.equal((await guestOrder(phone, { sku, phone: PHONE })).status, 400, sku);
+  assert.equal(srv.rzp.calls.length + phone.rzp.calls.length, 0);
+});
+
+test('C12 · per-SKU kill switches: TS_C12_STD_DISABLED stops Standard only, TS_C12_APP_DISABLED Applied only', async (t) => {
+  const { srv } = await autoRoutes({ env: { ...SELF_ENV, ...C12_ON, TS_C12_STD_DISABLED: '1' } });
+  t.after(srv.close);
+  assert.equal((await selfOrder(srv, { sku: 'test_series_c12_std' })).status, 400);
+  assert.equal((await selfOrder(srv, { sku: 'test_series_c12_app' })).status, 200);
+  const b = await autoRoutes({ env: { ...SELF_ENV, ...C12_ON, TS_C12_APP_DISABLED: 'yes' } });
+  t.after(b.srv.close);
+  assert.equal((await selfOrder(b.srv, { sku: 'test_series_c12_app' })).status, 400);
+  assert.equal((await selfOrder(b.srv, { sku: 'test_series_c12_std' })).status, 200);
+});
+
+for (const sku of C12_SKUS) {
+  test(`C12 · ${sku}: pay first (self + attach) -> server price, hold, "Me" -> <sku>:all on the paid-with account, valid till 31 Mar 2027`, async (t) => {
+    const { srv, auth } = await autoRoutes({ env: { ...SELF_ENV, ...C12_ON } });
+    t.after(srv.close);
+    const o = await attachSelf(srv, { sku, target: 'ignored', amountPaise: 1 });
+    assert.equal(o.status, 200, o.text);
+    assert.equal(srv.rzp.orders.get(o.json.orderId).amount, o.json.amountPaise, 'Razorpay carries the SERVER amount');
+    assert.ok(o.json.amountPaise >= 149900, `the Class 12 price (Rs 1,499 base), got ${o.json.amountPaise}`);
+    const stored = srv.db.read(`payOrders/${o.json.orderId}`);
+    assert.equal(stored.passType, sku);
+    assert.equal(stored.packTarget, 'all');
+    assert.equal(stored.attachFlow, true);
+    const p = srv.rzp.pay(o.json.orderId, { contact: '+919876543948' });
+    const v = await guestVerify(srv, o.json.orderId, p.id);
+    assert.equal(v.status, 200, v.text);
+    assert.equal(v.json.attach.attached, false, 'held until the payer chooses');
+    await srv.idle();
+    assert.deepEqual(packDocs(srv.db), [], 'nothing granted before the choice');
+    const r = await doAttach(srv, { orderId: o.json.orderId, paymentId: p.id }, { choice: 'me' });
+    assert.equal(r.status, 200, r.text);
+    await srv.idle();
+    const uid = autoAccountUid(o.json.orderId);
+    assert.equal(auth.created[0].phoneNumber, PHONE);
+    const pack = srv.db.read(`packEntitlements/${uid}/packs/${sku}:all`);
+    assert.ok(pack, 'granted <sku>:all');
+    assert.equal(pack.sku, sku);
+    assert.equal(endsMsForPack(pack), C12_TEST_SERIES_ENDS_MS, 'valid till 31 Mar 2027 (the signed-in path\'s rule)');
+    assert.equal(endsMsForPack(pack), Date.parse('2027-03-31T23:59:59.999+05:30'));
+    const other = C12_SKUS.find((s) => s !== sku);
+    assert.equal(srv.db.read(`packEntitlements/${uid}/packs/${other}:all`), undefined, 'one Class 12 product never unlocks the other');
+    assert.equal(srv.db.read(`packEntitlements/${uid}/packs/test_series:all`), undefined, 'nor the Class 10 series');
+  });
+}
+
+test('C12 · no auto-account: the self order waits paid_unclaimed and the buyer\'s verified phone sign-in CLAIMS test_series_c12_app:all', async (t) => {
+  const { srv } = await autoRoutes({ env: { ...WHO_ENV, ...C12_ON } });
+  t.after(srv.close);
+  const { orderId, verify } = await paidSelfOrder(srv, { contact: '+919876543948' }, { sku: 'test_series_c12_app' });
+  assert.equal(verify.status, 200, verify.text);
+  await srv.idle();
+  assert.equal(srv.db.read(`payOrders/${orderId}`).status, 'paid_unclaimed');
+  const c = await claim(srv, whoAuth('uBuyer', { phone: PHONE }));
+  assert.equal(c.status, 200, c.text);
+  assert.deepEqual(c.json.claimed.map((x) => [x.kind, x.sku, x.target]), [['pack', 'test_series_c12_app', 'all']]);
+  assert.ok(srv.db.read('packEntitlements/uBuyer/packs/test_series_c12_app:all'));
+  assert.equal((await claim(srv, whoAuth('uBuyer', { phone: PHONE }))).json.claimed.length, 0, 'idempotent');
+});
+
+test('C12 · the old pay-by-phone order: claim grants test_series_c12_std:all to the number\'s account; a duplicate is refused (409)', async (t) => {
+  const srv = await startRoutes({ env: { ...ENV_ON, ...C12_ON } });
+  t.after(srv.close);
+  await paidGuestOrder(srv, { sku: 'test_series_c12_std', phone: PHONE });
+  assert.equal((await guestOrder(srv, { sku: 'test_series_c12_std', phone: PHONE })).status, 409, 'already paid with this number');
+  const c = await claim(srv, signedIn('uC12', PHONE));
+  assert.equal(c.json.claimed.length, 1);
+  assert.ok(srv.db.read('packEntitlements/uC12/packs/test_series_c12_std:all'));
+});
+
+test('C12 · the receipt (purchase card) answers the Class 12 pack with its own SKU', async (t) => {
+  const { srv } = await autoRoutes({ env: { ...SELF_ENV, ...C12_ON } });
+  t.after(srv.close);
+  const paid = await paidAttach(srv, { contact: '+919876543948' }, { sku: 'test_series_c12_std' });
+  const r = await receipt(srv, paid);
+  assert.equal(r.status, 200, r.text);
+  assert.deepEqual(r.json.pack && [r.json.pack.packId, r.json.pack.sku, r.json.pack.target], ['test_series_c12_std:all', 'test_series_c12_std', 'all']);
+});
+
+test('C12 · put on this account names the Class 12 series (not "PDF pack") and grants it to THIS account; Class 10 labels unchanged', async (t) => {
+  const db = memoryFirestore();
+  const { srv } = await autoRoutes({ env: { ...SELF_ENV, ...C12_ON }, db });
+  t.after(srv.close);
+  const paid = await paidAttach(srv, { contact: '+919876543948' }, { sku: 'test_series_c12_app' });
+  const later = await startRoutes({ env: { ...SELF_ENV, ...C12_ON }, db, nowMs: AFTER_HOLD });
+  t.after(later.close);
+  const pv = await proofClaim(later, paid, GOOGLE(), { preview: true });
+  assert.deepEqual(pv.json.item, { kind: 'pack', label: 'Class 12 Maths Test Series — Applied', sku: 'test_series_c12_app', target: 'all' });
+  const r = await proofClaim(later, paid, GOOGLE());
+  assert.equal(r.json.state, 'put');
+  assert.ok(db.read('packEntitlements/uGoogle/packs/test_series_c12_app:all'));
+});
+
+test('C12 · a verified guest Class 12 payment sends ONE server Purchase (Meta) with the Class 12 SKU as its product', async (t) => {
+  const { createServerEvents } = require('../services/serverEvents.cjs');
+  const calls = [];
+  const fetchImpl = async (url, init) => { calls.push({ url: String(url), body: JSON.parse(init.body) }); return { ok: true, status: 200 }; };
+  const db = memoryFirestore();
+  const serverEvents = createServerEvents({ firestore: db, env: { META_CAPI_ACCESS_TOKEN: 't' }, fetchImpl, now: () => NOW });
+  const srv = await startRoutes({ db, env: { ...ENV_ON, ...C12_ON }, serverEvents });
+  t.after(srv.close);
+  const o = await guestOrder(srv, { sku: 'test_series_c12_std', phone: PHONE });
+  assert.equal(o.status, 200, o.text);
+  const p = srv.rzp.pay(o.json.orderId);
+  assert.equal((await guestVerify(srv, o.json.orderId, p.id)).status, 200);
+  assert.equal((await guestVerify(srv, o.json.orderId, p.id)).status, 200);
+  await new Promise((r) => setTimeout(r, 60));
+  const purchases = calls.filter((c) => c.body && c.body.data && c.body.data[0] && c.body.data[0].event_name === 'Purchase');
+  assert.equal(purchases.length, 1);
+  assert.deepEqual(purchases[0].body.data[0].custom_data.content_ids, ['test_series_c12_std']);
+  assert.equal(purchases[0].body.data[0].custom_data.value, o.json.amountPaise / 100);
+});
+
+test('C12 · ONE account, two classes: Class 10 purchases paid signed out (Test Series, Board Pass, a bundle) attach to the account and NEVER grant Class 12', async (t) => {
+  const { isAlreadyOwned } = require('../services/packProducts.cjs');
+  const db = memoryFirestore();
+  const { srv } = await autoRoutes({ env: { ...WHO_ENV, ...C12_ON }, db });
+  t.after(srv.close);
+  for (const body of [{ sku: 'test_series' }, { sku: 'till_boards' }, { sku: 'pack_bundle' }]) {
+    const paid = await paidAttach(srv, { contact: '+919876543948' }, body);
+    assert.equal((await doAttach(srv, paid, { choice: 'me' })).status, 200);
+  }
+  await srv.idle();
+  const c = await claim(srv, whoAuth('uOne', { phone: PHONE }));
+  assert.equal(c.status, 200, c.text);
+  const owned = db.keys('packEntitlements/').filter((k) => k.includes('/packs/'));
+  assert.ok(owned.some((k) => k.endsWith('/test_series:all')), 'the Class 10 series is granted');
+  assert.ok(owned.some((k) => k.endsWith('/pack_bundle:all')));
+  assert.equal(owned.filter((k) => /test_series_c12_(std|app)/.test(k)).length, 0, 'no Class 12 entitlement from a Class 10 purchase');
+  const packs = owned.map((k) => ({ packId: k.split('/packs/')[1] }));
+  for (const sku of C12_SKUS) assert.equal(isAlreadyOwned(packs, sku, 'all'), false, `${sku} is not owned`);
+  // ...and the Class 12 order is still sold to that same number (one account, both classes).
+  const o = await attachSelf(srv, { sku: 'test_series_c12_std' });
+  assert.equal(o.status, 200, o.text);
+});

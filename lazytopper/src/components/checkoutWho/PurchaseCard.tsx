@@ -21,6 +21,8 @@ import {
   receiptPackTitle,
   receiptSavedTo,
   receiptSavedToPending,
+  receiptSavedToC12,
+  receiptSavedToPendingC12,
   type AttachProof,
   type ReceiptOutcome,
 } from "../../services/checkoutWho";
@@ -30,6 +32,7 @@ import { meCardPackTitle } from "../../lib/packs/packTitle";
 import { trackPackEvent } from "../../lib/packs/packAnalytics";
 import { recoverFromChunkError } from "../../lib/chunkReload";
 import { GUEST_ZIP_PER_GROUP, isServerPdfDisabled } from "../../lib/packs/serverPdfLinks";
+import { C12_PAY_VALID_TILL, c12PayName, c12PayPath } from "../../lib/testSeriesC12/c12PayNames";
 import "./purchaseCard.css";
 
 type Files = { phase: "idle" } | { phase: "loading" } | { phase: "ready"; groups: Array<{ group: string; files: PackFile[] }> } | { phase: "error" };
@@ -112,7 +115,8 @@ export default function PurchaseCard({ proof, onHide, hidePaymentLine = false, f
     }
   }, [pack, licensee]);
   useEffect(() => {
-    if (pack && pack.sku !== "test_series" && licensee && files.phase === "idle") void buildFiles();
+    // C12-PAYFIRST-1: a Class 12 Test Series is online too - no files (c12PayPath is null for every Class 10 sku).
+    if (pack && pack.sku !== "test_series" && !c12PayPath(pack.sku) && licensee && files.phase === "idle") void buildFiles();
   }, [pack, licensee, files.phase, buildFiles]);
 
   async function download(file: PackFile) {
@@ -201,7 +205,9 @@ export default function PurchaseCard({ proof, onHide, hidePaymentLine = false, f
     );
   }
   const fileCount = files.phase === "ready" ? files.groups.reduce((n, g) => n + g.files.length, 0) : 0;
-  const saved = ok && ok.savedTo ? (ok.attached ? receiptSavedTo(ok.savedTo) : receiptSavedToPending(ok.savedTo)) : "";
+  // C12-PAYFIRST-1: a Class 12 Test Series is started, not downloaded (Class 10: unchanged).
+  const c12Saved = !!pack && !!c12PayPath(pack.sku);
+  const saved = ok && ok.savedTo ? (ok.attached ? (c12Saved ? receiptSavedToC12 : receiptSavedTo)(ok.savedTo) : (c12Saved ? receiptSavedToPendingC12 : receiptSavedToPending)(ok.savedTo)) : "";
   if (ok && ok.kind === "pass") {
     return (
       <section className="lt-rcpt" data-testid="purchase-card">
@@ -219,6 +225,20 @@ export default function PurchaseCard({ proof, onHide, hidePaymentLine = false, f
         <p className="lt-rcpt__title" data-testid="receipt-title">{receiptPackTitle(meCardPackTitle(pack))}</p>
         <p className="lt-rcpt__line" data-testid="receipt-series-line">Your Test Series is ready. Sign in with the number or email you paid with to start.</p>
         <p className="lt-rcpt__line"><a href="/test-series" data-testid="receipt-series-start">Start your Test Series &rarr;</a></p>
+        {saved && licensee ? <p className="lt-rcpt__fine" data-testid="receipt-saved">{saved}</p> : null}
+        {hide}
+      </section>
+    );
+  }
+  // C12-PAYFIRST-1: a Class 12 Maths Test Series - online, its own page and validity (never Class 10's /test-series or My packs).
+  const c12Path = ok && pack ? c12PayPath(pack.sku) : null;
+  if (ok && pack && c12Path) {
+    return (
+      <section className="lt-rcpt" data-testid="purchase-card">
+        {payLine}
+        <p className="lt-rcpt__title" data-testid="receipt-title">{receiptPackTitle(c12PayName(pack.sku) ?? "Test Series")}</p>
+        <p className="lt-rcpt__line" data-testid="receipt-series-line">{`Your Test Series is ready, valid till ${C12_PAY_VALID_TILL}. Sign in with the number or email you paid with to start.`}</p>
+        <p className="lt-rcpt__line"><a href={c12Path} data-testid="receipt-series-start">Start your Test Series &rarr;</a></p>
         {saved && licensee ? <p className="lt-rcpt__fine" data-testid="receipt-saved">{saved}</p> : null}
         {hide}
       </section>

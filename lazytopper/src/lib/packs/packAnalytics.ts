@@ -46,8 +46,14 @@ import { reportPackSampleSeen, signedInHint } from "./packSampleSeen";
 
 export type PackSkuName = "pack_chapter" | "pack_mock" | "pack_subject" | "pack_bundle" | "pack_cbq" | "test_series";
 
+/**
+ * C12-PAYFIRST-1: the Class 12 Maths Test Series SKUs report through the SAME checkout / purchase events as a Class 10 pack (their own
+ * sku as the item / content id). Additive: a Class 10 sku's payload is unchanged.
+ */
+export type C12PackSkuName = "test_series_c12_std" | "test_series_c12_app";
+
 export interface PackCheckoutDetails {
-  sku: PackSkuName;
+  sku: PackSkuName | C12PackSkuName;
   itemName: string;
   /** Rupees. null when unknown: the event is sent without a value. */
   valueInr: number | null;

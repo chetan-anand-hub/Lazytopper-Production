@@ -33,7 +33,8 @@ function deps(result: "pay" | "dismiss", grantId = "test_series_c12_std:all") {
 describe("buyC12Series", () => {
   it("Standard: orders test_series_c12_std at the server's amount and is paid only on its own grant", async () => {
     const { d, created, opened } = deps("pay");
-    expect(await buyC12Series("standard", d)).toEqual({ status: "paid", orderId: "o1" });
+    // C12-PAYFIRST-1: the SERVER order's charged rupees ride along (the purchase event's value).
+    expect(await buyC12Series("standard", d)).toEqual({ status: "paid", orderId: "o1", amountInr: 1178.82 });
     expect(created).toEqual(["test_series_c12_std"]);
     expect(opened[0].amount).toBe(117882);
     expect(opened[0].description).toContain("Standard (041)");
@@ -55,5 +56,19 @@ describe("buyC12Series", () => {
       throw new Error("x");
     });
     expect((await buyC12Series("standard", bad)).status).toBe("failed");
+  });
+});
+
+describe("C12-PAYFIRST-1 · GST state + PIN come AFTER payment (owner ruling 13 Nov 2026): nothing between Buy and Razorpay", () => {
+  it("default: the order is created post-pay; only with the paid pop-up off (postPay false) is it the pre-pay order", async () => {
+    const { d } = deps("pay");
+    const seen: unknown[] = [];
+    d.createOrder = async (_sku, opts) => {
+      seen.push(opts);
+      return { orderId: "o1", keyId: "k", amountPaise: 176882 };
+    };
+    await buyC12Series("applied", d);
+    await buyC12Series("applied", d, { postPay: false });
+    expect(seen).toEqual([{ postPay: true }, undefined]);
   });
 });

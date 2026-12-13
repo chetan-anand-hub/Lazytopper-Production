@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
 
 import TestSeriesPaperPicker from "../../components/testSeries/TestSeriesPaperPicker";
 import SalesFaq from "../../components/salesPages/SalesFaq";
@@ -16,9 +16,27 @@ import { testSeriesChecksExplainer } from "../../lib/packs/packLabels";
 import { checksPolicyLive, CHECKS_FAQ_A } from "../../lib/checksPolicy/checksPolicy";
 import { freeWrittenCheckDisabled } from "../../lib/testSeries/seriesAccess";
 import { C12_FM_MIN_CBQ_MARKS, type C12Product } from "../../lib/testSeriesC12/c12Catalogue";
-import { buyC12Series, type C12BuyOutcome } from "../../lib/testSeriesC12/c12Checkout";
+import { buyC12Series, c12PayFirstMode, readC12BuyParam, type C12BuyOutcome, type C12PayFirstMode } from "../../lib/testSeriesC12/c12Checkout";
+// C12-PAYFIRST-1: Class 10's own signed-out pay-first pieces (in-app hop / guard, the up-front "Pay in Chrome" option, the parent panel,
+// the page-reset resume), each reused as is. This page is a lazy route, so none of it reaches the entry chunk.
+import { newCheckoutAttemptId } from "../../analytics/analytics";
+import { trackPackCheckout, trackPackPurchase, type PackCheckoutDetails } from "../../lib/packs/packAnalytics";
+import { chargedValueInr } from "../../config/pricing";
+import { inAppPayFirstHop } from "../../utils/inAppPayFirst";
+import { inAppPayGuard } from "../../utils/inAppPayGuard";
+import InAppPayChoice from "../../components/payRescue/InAppPayChoice";
+import PayRescueCard from "../../components/payRescue/PayRescueCard";
+import InAppPayGuardHost from "../../components/payRescue/InAppPayGuardHost";
+import { isParentPayFirstDisabled } from "../../components/payRescue/parentForward";
+import PayReturnResume from "../../components/payReturn/PayReturnResume";
+import { readPendingOrders } from "../../services/payReturn";
+import { GUEST_CLAIMED_EVENT, claimOncePerSession, type GuestClaimedDetail } from "../../services/guestPay";
+// Class 10's signed-in "Payment received" pop-up (its own lazy chunk), with the after-payment GST state + PIN (PostPayGst) inside it.
+import PaidSheetLazy, { paidSheetEnabled, preloadPaidSheet } from "../../components/checkoutWho/PaidSheetLazy";
+import { isSelfAttachClientEnabled } from "../../services/checkoutWho";
+import { c12PayName, isC12PaySku } from "../../lib/testSeriesC12/c12PayNames";
 import { C12_PAPER_DIFFICULTY } from "../../lib/testSeriesC12/c12Difficulty";
-import { useC12Ownership, type C12OwnershipState } from "../../lib/testSeriesC12/c12Ownership";
+import { readC12Ownership, useC12Ownership, type C12OwnershipState } from "../../lib/testSeriesC12/c12Ownership";
 import {
   C12_PRODUCT_INFO,
   C12_SERIES_VALID_TILL,
@@ -130,21 +148,199 @@ function ComingSoon({ product }: { product: C12Product }) {
 
 type Buying = "idle" | "busy" | C12BuyOutcome["status"];
 
-/** The Buy, shared by the plan card and the phone's sticky bar: one purchase, one status. */
-export function useC12Buy(product: C12Product, uid: string | null, refresh: () => void) {
+/** C12-PAYFIRST-1: the pay-first sheets (Class 10's CheckoutSheet / GuestPaySheet with a Class 12 item) - their own lazy chunk. */
+const C12PayFirst = lazy(() => import("./C12PayFirst"));
+// The parent hand-off panel (WhatsApp first, then a QR) - Class 10's ParentForwardGuest, lazy as on its Test Series page.
+const ParentForwardGuest = lazy(() => import("../../components/payRescue/ParentForwardGuest"));
+
+/** The analytics surface of a Class 12 Buy (the in-app guard / hop events and the Buy's own events). */
+export const C12_TS_SURFACE = "c12_test_series";
+
+export interface C12BuyOptions {
+  /** The page the Buy is on (sign-in-first and `?buy=` return here). Default: this product's Test Series page. */
+  returnPath?: string;
+  /** The in-app hop / guard analytics surface. */
+  surface?: string;
+  /** Auth still resolving: a `?buy=` arrival waits. */
+  authLoading?: boolean;
+  /** The server's ownership state: a signed-in `?buy=` arrival waits for it and never charges an owner. */
+  state?: C12OwnershipState;
+}
+
+/** C12-PAYFIRST-1: is a Class 12 order of THIS device still pending (a page that reset under a UPI app)? Only then the resume mounts. */
+function hasC12PendingOrder(): boolean {
+  try {
+    return readPendingOrders().some((e) => e.buy?.kind === "pack" && isC12PaySku(e.buy.sku));
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The Buy, shared by the plan card and the phone's sticky bar: one purchase, one status.
+ * Signed in: unchanged (buyC12Series - the existing order / Razorpay / verify), plus the Class 10 checkout + purchase events.
+ * C12-PAYFIRST-1 - signed OUT, Class 10's flow (PacksShop.handleBuy's signed-out branch, step for step): the Instagram / Facebook hop or the
+ * in-app guard first, then the checkout event, then the pay-first sheet (`sheet`, rendered by the caller) - pay first, sign in after. With
+ * the Class 10 switches off (or VITE_C12_PAYFIRST_DISABLED=1), the old sign-in redirect exactly. A `?buy=<this sku>` arrival resumes: signed
+ * out -> the sheet's Pay step; signed in -> the signed-in checkout once ownership is known (never for an owner).
+ */
+export function useC12Buy(product: C12Product, uid: string | null, refresh: () => void, opts: C12BuyOptions = {}) {
   const navigate = useNavigate();
+  const location = useLocation();
+  const info = C12_PRODUCT_INFO[product];
+  const returnPath = opts.returnPath ?? c12SeriesPath(product);
+  const surface = opts.surface ?? C12_TS_SURFACE;
   const [buying, setBuying] = useState<Buying>("idle");
-  const onBuy = async () => {
+  const [guest, setGuest] = useState<{ tap: boolean; mode: Exclude<C12PayFirstMode, null> } | null>(null);
+  // PAID-SHEET-1 (as Class 10): the signed-in buyer's "Payment received" pop-up, for the order just verified.
+  const [paid, setPaid] = useState<{ orderId: string; moved?: boolean } | null>(null);
+  // Owner ruling 1 Dec 2026 (as Class 10): a payment that FAILED and closed the sheet shows the rescue (Try again + the parent hand-off).
+  const [rescue, setRescue] = useState(false);
+  const details: PackCheckoutDetails = { sku: info.sku, itemName: c12PayName(info.sku) ?? info.shortLabel, valueInr: info.baseInr };
+  const onBuyRef = useRef<(o?: { resumed?: boolean }) => Promise<void>>(async () => undefined);
+  const onBuy = async (o: { resumed?: boolean } = {}) => {
+    const resumed = o.resumed === true;
     if (!uid) {
-      navigate(`/login?redirect=${encodeURIComponent(c12SeriesPath(product))}`);
+      const mode = c12PayFirstMode();
+      if (!mode) {
+        navigate(`/login?redirect=${encodeURIComponent(c12SeriesPath(product))}`);
+        return;
+      }
+      const buy = { kind: "pack" as const, sku: info.sku };
+      // INAPP-PAY-FIRST-1 / PAY-DROPOFF-1 (#2103): Instagram / Facebook - the hop, or the copy-first guard sheet. Never for a ?buy= arrival.
+      if (inAppPayFirstHop({ automatic: resumed, signedIn: false, surface, sku: info.sku, buy })) return;
+      if (inAppPayGuard({ automatic: resumed, signedIn: false, surface, buy, proceed: () => void onBuyRef.current(o) })) return;
+      // BUY-PATH-1: the funnel's checkout event at the TAP (a ?buy= arrival sends none, as on Class 10).
+      if (!resumed) trackPackCheckout(details, { signedIn: false });
+      setGuest({ tap: !resumed, mode });
       return;
     }
     setBuying("busy");
-    const out = await buyC12Series(product);
+    setRescue(false);
+    const attemptId = newCheckoutAttemptId();
+    trackPackCheckout(details, { signedIn: true, ...(resumed ? { resumed: true } : {}), attemptId });
+    // GST-AFTER-PAY-1 (as PacksShop): with the paid pop-up on, nothing stands between the Buy and Razorpay; the state + PIN come after.
+    const sheetOn = paidSheetEnabled();
+    if (sheetOn) preloadPaidSheet();
+    const out = await buyC12Series(product, undefined, { postPay: sheetOn });
+    // PURCHASE-EVENT-1 (as Class 10): a server-verified payment is a sale - GA4 + Meta + Ads, once per order id; value = charged.
+    if (out.status === "paid") trackPackPurchase({ ...details, valueInr: chargedValueInr(out.amountInr, details.valueInr), transactionId: out.orderId || attemptId });
     setBuying(out.status);
+    if (out.status === "dismissed" && out.afterFailure) setRescue(true); // a plain close stays quiet, as on Class 10
+    if (out.status === "paid" && sheetOn) setPaid({ orderId: out.orderId });
     if (out.status === "paid" || out.status === "already_owned" || out.status === "pending") refresh();
   };
-  return { buying, onBuy };
+  onBuyRef.current = onBuy;
+
+  // A `?buy=<this sku>` arrival: strip it first (a reload never re-triggers), then resume once.
+  const resumeDone = useRef(false);
+  const [resuming, setResuming] = useState(false);
+  const aliveRef = useRef(true);
+  useEffect(() => {
+    aliveRef.current = true;
+    return () => {
+      aliveRef.current = false;
+    };
+  }, []);
+  const state = opts.state;
+  useEffect(() => {
+    if (resumeDone.current || opts.authLoading || !readC12BuyParam(location.search, product)) return;
+    if (uid && (!state || state.phase === "loading" || state.phase === "signed-out")) return; // ownership first
+    resumeDone.current = true;
+    const rest = new URLSearchParams(location.search);
+    rest.delete("buy");
+    const search = rest.toString();
+    navigate({ pathname: location.pathname, search: search ? `?${search}` : "", hash: location.hash }, { replace: true });
+    if (!uid) {
+      if (c12PayFirstMode() !== null) void onBuyRef.current({ resumed: true });
+      return;
+    }
+    if (state?.phase !== "ready" || state.owns) return;
+    // Review fix 1 (money): a signed-in arrival never auto-charges a POSSIBLE owner. A guest purchase of this product may still be
+    // attaching (the sign-in claim in flight): wait for that claim to settle (claimOncePerSession joins the running one, or runs it
+    // once), re-read ownership from the server, and only then open the checkout - an owner sees "You own ..." instead. A failed
+    // re-read starts nothing. The student's own Buy tap is unchanged (one tap, Razorpay at once).
+    const buyer = uid;
+    setResuming(true);
+    void (async () => {
+      try {
+        await claimOncePerSession(buyer).catch(() => null);
+        const fresh = await readC12Ownership(product).catch(() => null);
+        if (!aliveRef.current) return;
+        if (fresh === null) return;
+        if (fresh.owns) {
+          refresh();
+          return;
+        }
+        await onBuyRef.current({ resumed: true });
+      } finally {
+        if (aliveRef.current) setResuming(false);
+      }
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [opts.authLoading, uid, state, location.search, location.pathname, location.hash, product, navigate]);
+
+  // A sign-in claim (or "Put it on this account") attached THIS product: re-read ownership so the page says "You own".
+  useEffect(() => {
+    const onClaimed = (e: Event) => {
+      const d = (e as CustomEvent<GuestClaimedDetail>).detail;
+      if (d && Array.isArray(d.items) && d.items.some((i) => i.sku === info.sku)) refresh();
+    };
+    window.addEventListener(GUEST_CLAIMED_EVENT, onClaimed);
+    return () => window.removeEventListener(GUEST_CLAIMED_EVENT, onClaimed);
+  }, [info.sku, refresh]);
+
+  const name = c12PayName(info.sku) ?? info.shortLabel;
+  const sheet: ReactNode = guest ? (
+    <Suspense fallback={null}>
+      <C12PayFirst product={product} mode={guest.mode} tap={guest.tap} returnPath={returnPath} onClose={() => setGuest(null)} />
+    </Suspense>
+  ) : paid ? (
+    <PaidSheetLazy
+      surface={surface}
+      itemKind="pack"
+      itemName={name}
+      bought={null}
+      primaryLabel={"Start your Test Series \u2192"}
+      onFail={() => setPaid(null)}
+      onPrimary={() => {
+        setPaid(null);
+        navigate(`${c12SeriesPath(product)}#c12-ts-tests`);
+      }}
+      onClose={() => setPaid(null)}
+      moved={Boolean(paid.moved)}
+      onMoved={() => {
+        setPaid((p) => (p ? { ...p, moved: true } : p));
+        refresh();
+      }}
+      move={{ orderId: paid.orderId, item: name }}
+    />
+  ) : null;
+  // While a signed-in `?buy=` arrival waits for the claim / ownership re-read, the Buy shows busy (no second order from a tap).
+  const rescueCard: ReactNode = rescue ? (
+    <PayRescueCard
+      kind="pack"
+      buy={{ kind: "pack", sku: info.sku }}
+      packLabel={name}
+      onRetry={() => void onBuyRef.current()}
+      onClose={() => setRescue(false)}
+    />
+  ) : null;
+  return { buying: resuming && buying === "idle" ? ("busy" as Buying) : buying, onBuy, sheet, rescue: rescueCard };
+}
+
+/**
+ * C12-PAYFIRST-1: Class 10's page-level hosts for a signed-out pay-first Buy - the in-app guard sheet (#2103 copy-first) and, only while a
+ * Class 12 order of this device is pending, the page-reset resume (PAY-RETURN-1). Nothing when pay-first is off.
+ */
+export function C12PayFirstHosts() {
+  if (c12PayFirstMode() === null) return null;
+  return (
+    <>
+      <InAppPayGuardHost />
+      {hasC12PendingOrder() && <PayReturnResume />}
+    </>
+  );
 }
 
 function BuyStatus({ buying }: { buying: Buying }) {
@@ -189,6 +385,8 @@ export function OfferCard({
   buying,
   onBuy,
   cardRef,
+  signedOut = false,
+  rescue = null,
 }: {
   product: C12Product;
   items: C12SeriesItems;
@@ -197,10 +395,21 @@ export function OfferCard({
   buying: Buying;
   onBuy: () => void;
   cardRef: React.RefObject<HTMLDivElement | null>;
+  /** C12-PAYFIRST-1: a resolved signed-out visitor (auth done, no account). Absent/false: the card exactly as before. */
+  signedOut?: boolean;
+  /** C12-PAYFIRST-1: Class 10's PayRescueCard after a failed payment closed the sheet (useC12Buy's `rescue`). */
+  rescue?: ReactNode;
 }) {
   const info = C12_PRODUCT_INFO[product];
   const total = items.chapters.length + items.mocks.length;
   const [shareFallback, setShareFallback] = useState<string | null>(null);
+  // C12-PAYFIRST-1: signed out with pay-first on -> Class 10's signed-out pieces: the up-front "Pay in Chrome / Safari" option under the
+  // Buy (in-app browsers only) and, with "pay, then who uses it" on, "Forward link to parents" opens the parent panel (WhatsApp, then a
+  // QR; the parent pays signed out, then puts it on the child's number). The old share message ("pay on my phone while I'm signed in")
+  // stays for a signed-in student and whenever pay-first is off.
+  const payFirst = signedOut ? c12PayFirstMode() : null;
+  const parentPanelOn = payFirst === "who" && isSelfAttachClientEnabled() && !isParentPayFirstDisabled();
+  const [parentPanel, setParentPanel] = useState(false);
   const forward = async () => {
     setShareFallback(null);
     const text = c12ParentMessage(product, `${window.location.origin}${c12SeriesPath(product)}`);
@@ -260,10 +469,24 @@ export function OfferCard({
           >
             <span>{buying === "busy" ? "Opening payment…" : `Get the Test Series · ${buyDisplay(info.baseInr)}`}</span>
           </button>
+          {payFirst && <InAppPayChoice buy={{ kind: "pack", sku: info.sku }} surface={C12_TS_SURFACE} onPayHere={() => void onBuy()} />}
           <div className="lt-ts-forward">
-            <button type="button" className="lt-ts-btn lt-ts-forward__btn" onClick={() => void forward()} data-testid="c12-ts-forward">
+            <button
+              type="button"
+              className="lt-ts-btn lt-ts-forward__btn"
+              onClick={() => (parentPanelOn ? setParentPanel((v) => !v) : void forward())}
+              {...(parentPanelOn ? { "aria-expanded": parentPanel } : {})}
+              data-testid="c12-ts-forward"
+            >
               {C12_TS_PARENT_LABEL}
             </button>
+            {parentPanelOn && parentPanel && (
+              <div className="lt-ts-forward__panel" data-testid="c12-ts-parent-panel">
+                <Suspense fallback={null}>
+                  <ParentForwardGuest item={{ kind: "pack", sku: info.sku, label: c12PayName(info.sku) ?? info.shortLabel }} flow="attach" surface={C12_TS_SURFACE} />
+                </Suspense>
+              </div>
+            )}
             {shareFallback && (
               <a
                 className="lt-ts-forward__wa"
@@ -289,6 +512,7 @@ export function OfferCard({
         </p>
       )}
       <BuyStatus buying={buying} />
+      {rescue}
     </div>
   );
 }
@@ -424,7 +648,7 @@ function SeriesBody({ product }: { product: C12Product }) {
   const uid = signedIn ? (user?.uid ?? null) : null;
   const items = useMemo(() => c12SeriesItems(product), [product]);
   const { state, refresh } = useC12Ownership(uid, product);
-  const { buying, onBuy } = useC12Buy(product, uid, refresh);
+  const { buying, onBuy, sheet, rescue } = useC12Buy(product, uid, refresh, { authLoading, state });
   const [progress, setProgress] = useState<SeriesProgress | null>(null);
   useEffect(() => {
     if (authLoading || !signedIn || !user?.uid) {
@@ -590,6 +814,8 @@ function SeriesBody({ product }: { product: C12Product }) {
                   buying={buying}
                   onBuy={onBuy}
                   cardRef={cardRef}
+                  signedOut={!authLoading && !signedIn}
+                  rescue={rescue}
                 />
               )}
               <div className="lt-ts-me" data-testid="c12-ts-progress">
@@ -720,6 +946,8 @@ function SeriesBody({ product }: { product: C12Product }) {
       <div className="lt-ts-foot lt-c12-ts-footwrap">
         <Class12Footer paperSlug={info.paperSlug} />
       </div>
+      {sheet}
+      <C12PayFirstHosts />
       {/* In <body>: the phone shell's <main> animates with a transform, which would pin a fixed bar to it instead of the screen. */}
       {typeof document !== "undefined" &&
         createPortal(

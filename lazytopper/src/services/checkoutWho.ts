@@ -26,6 +26,7 @@ import { waOptInOrderFields } from "./waOptIn";
 import { adClickBody, hasAdClick, orderSourceFields } from "../analytics/visitSource";
 import { adSignalFields, metaIcAfterOrder } from "../analytics/adSignals";
 import { dedupeInFlight } from "./orderInFlight";
+import { isC12PaySku } from "../lib/testSeriesC12/c12PayNames";
 
 export { isCheckoutWhoClientEnabled, isPayAutoAccountClientEnabled, isCheckoutSelfClientEnabled } from "./checkoutWhoFlag";
 
@@ -81,8 +82,10 @@ export function payReadBack(priceDisplay: string, typed: string): string {
 }
 
 /** The success line (owner wording). `ids` are MASKED. */
-export function paidLine(kind: GuestItem["kind"], ids: readonly string[]): string {
+export function paidLine(kind: GuestItem["kind"], ids: readonly string[], sku?: string): string {
   const who = ids.filter(Boolean).join(" or ");
+  // C12-PAYFIRST-1: a Class 12 Test Series is started on its own page, not downloaded from My packs (no sku / Class 10: unchanged).
+  if (kind === "pack" && isC12PaySku(sku)) return `Sign in with ${who} and start your Class 12 Test Series.`;
   return kind === "pack" ? `Sign in with ${who} and open My packs to download.` : `Sign in with ${who} — the Board Pass is already there.`;
 }
 
@@ -280,6 +283,10 @@ export const receiptSavedTo = (masked: string): string => `Saved to ${masked}. S
 /** The attach choice is still open: the files name the paid-with contact for now. */
 export const receiptSavedToPending = (masked: string): string =>
   `For now it's saved to ${masked}, the one you paid with. If you choose someone else below, it moves to them. Sign in with it any time to download again.`;
+/** C12-PAYFIRST-1: the same two lines for a Class 12 Test Series (online - started, never downloaded). */
+export const receiptSavedToC12 = (masked: string): string => `Saved to ${masked}. Sign in with it any time to start your Test Series.`;
+export const receiptSavedToPendingC12 = (masked: string): string =>
+  `For now it's saved to ${masked}, the one you paid with. If you choose someone else below, it moves to them. Sign in with it to start your Test Series.`;
 export const receiptExpired = (masked: string): string => (masked ? `Sign in with ${masked} to download.` : "Sign in with the number or email you paid with to download.");
 
 export interface ReceiptPack {

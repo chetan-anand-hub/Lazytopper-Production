@@ -32,6 +32,12 @@ export type BrowserFamily = (typeof BROWSER_FAMILIES)[number];
 
 /** The student selling pages: only here is an unpaid order remembered, and only here does a failed payment close the sheet. */
 export const STUDENT_SELLING_SURFACES: ReadonlySet<string> = new Set(["packs", "cbq_packs", "board_pass", "pricing", "test_series"]);
+/**
+ * C12-PAYFIRST-1: the Class 12 Maths Test Series selling pages (checkoutTiming SURFACES). A failed payment closes the sheet on the second
+ * failure there too (owner ruling 1 Dec 2026), but they are deliberately NOT in STUDENT_SELLING_SURFACES: that set also writes the
+ * next-visit "unpaid order" note, whose nudge is shown on Class 10 pages with Class 10 names - Class 10 and Class 12 never mix.
+ */
+export const C12_SELLING_SURFACES: ReadonlySet<string> = new Set(["c12_test_series_std", "c12_test_series_app", "c12_pricing"]);
 
 declare module "../analytics/analytics" {
   interface OnboardingEventParams {
