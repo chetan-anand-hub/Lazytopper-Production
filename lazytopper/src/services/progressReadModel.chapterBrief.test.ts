@@ -65,6 +65,7 @@ import { buildChapters, splitPaperMarks, viewRowsFrom } from "../pages/MeProgres
 import { assembleTutorBrief } from "../pages/tutor/tutorContextBrief";
 import { zeroMarksLost } from "../lib/mistakeDisplay";
 import { createRequire } from "node:module";
+import { lostAs } from "../test/miLossFixture";
 
 // TUTOR-FIX-2 integration (BRIEF CONTRACT): lane A's server sanitiser + prompt, fed lane B's REAL brief.
 const requireCjs = createRequire(import.meta.url);
@@ -93,6 +94,8 @@ function attempt(agoH: number, topicKey: string, scored: number, available: numb
     marksScored: scored,
     marksAvailable: available,
     mode: "graded",
+    // MI-FIX-1 — the fixture's losses are knowledge gaps (only those make a concept weak).
+    ...(scored < available ? { marksLostByType: lostAs(available - scored), marksLostByTypeVersion: 1 } : {}),
   } as unknown as PracticeAttempt;
 }
 function mistake(id: string, agoH: number, topic: string, marksLost: number, byType: Partial<ReturnType<typeof zeroMarksLost>>, questionId?: string): MistakeLogEntry {
