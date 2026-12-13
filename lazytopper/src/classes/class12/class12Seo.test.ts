@@ -1,4 +1,6 @@
 // @vitest-environment node
+import { C12_CHECKS_SELLING_LINE } from "../../lib/testSeriesC12/c12ChecksCopy";
+import { RECHECK_BASE_INR } from "../../lib/checksPolicy/checksPolicy";
 import { createHash } from "node:crypto";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -17,10 +19,12 @@ import {
   C12_SEO_HEADS,
   C12_SEO_BASE_INR,
   C12_SEO_ORIGIN,
+  C12_SEO_OG_IMAGE,
   C12_SEO_PRICE,
   C12_SEO_VALID_TILL,
   C12_SEO_PATHS,
   LLMS_C12_REWORDS,
+  C12_SEO_RECHECK_BASE_INR,
   c12RobotsFor,
   c12SeoHeadFor,
   c12SeoOn,
@@ -121,6 +125,9 @@ describe("C12-SEO-1 - Class 12 pages indexable at launch", () => {
   it("built llms.txt: adds the Class 12 section and re-words every 'Class 10 only' sentence (review N1)", () => {
     const out = withC12Llms(LLMS);
     expect(out).not.toContain("Class 11 or Class 12");
+    // Review #2120: no "Class 10 ... only" sentence survives anywhere in the built text, except the Answer Checker's own scope (it IS Class 10 only).
+    const stale = out.split("\n").filter((l) => !/Answer Checker/i.test(l)).flatMap((l) => l.split(/(?<=[.:;?])\s+/)).filter((x) => /Class 10\b[^.\n]*\bonly\b/i.test(x));
+    expect(stale, stale.join(" | ")).toEqual([]);
     expect(out).not.toMatch(/Class 10 only \(Maths and Science\)|Class 10 ONLY/);
     // The opening paragraph names both classes.
     const opening = out.split("\n").find((l) => l.startsWith("> ")) ?? "";
@@ -136,6 +143,13 @@ describe("C12-SEO-1 - Class 12 pages indexable at launch", () => {
     expect(c12).toContain("Is there a CBSE Class 12 Applied Maths test series?");
     expect(c12).toContain("Applied Mathematics 241 mock tests or sample papers with step marking");
     expect(c12).toContain("https://www.lazytopper.com/test-series");
+    expect(c12).toContain(C12_CHECKS_SELLING_LINE);
+    expect(C12_SEO_RECHECK_BASE_INR).toBe(RECHECK_BASE_INR);
+    expect(c12).toContain("Your first test is free, and its written answers are marked too.");
+    expect(c12).toContain("Standard (041) or Applied (241): which should I buy? The one your school has registered you for.");
+    expect(c12).toContain("Class 12 Maths 041 test series with step marking");
+    expect(c12).toContain("online mock test for CBSE Class 12 Maths 2027");
+    expect(out).toContain("Class 12 Physics, Chemistry and Biology are coming soon");
     expect(`${opening}\n${c12}`).not.toMatch(/\b(only provider|the only|best|leading|#1|top-rated|guarantee)/i);
     for (const [, to] of LLMS_C12_REWORDS) expect(out.split(to).length - 1, to).toBe(1);
     expect(out).toContain("## Class 12 Maths (CBSE 2026-27)");
@@ -170,6 +184,10 @@ describe("C12-SEO-1 - Class 12 pages indexable at launch", () => {
         expect(a).toContain(`<link rel="canonical" href="${url}" />`);
         expect(a).toContain(`<meta property="og:url" content="${url}" />`);
         expect(a).toContain(`<title>${C12_SEO_HEADS[path].title.replace(/&/g, "&amp;")}</title>`);
+        // FU-C12-OG-IMAGE: the Class 12 card, exactly once each, never the Class 10 one.
+        expect(a.match(/<meta property="og:image" content="[^"]*" \/>/g)).toEqual([`<meta property="og:image" content="${C12_SEO_OG_IMAGE}" />`]);
+        expect(a.match(/<meta name="twitter:image" content="[^"]*" \/>/g)).toEqual([`<meta name="twitter:image" content="${C12_SEO_OG_IMAGE}" />`]);
+        expect(a).not.toContain("/og-image.png");
         const robots = a.match(/<meta\b[^>]*name="robots"[^>]*>/gi) ?? [];
         expect(robots).toHaveLength(1);
         expect(robots[0]).not.toMatch(/noindex/);
@@ -179,5 +197,14 @@ describe("C12-SEO-1 - Class 12 pages indexable at launch", () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+
+  it("FU-C12-OG-IMAGE: the share card is a 1200x630 PNG under 120 KB at the URL the heads name", () => {
+    expect(C12_SEO_OG_IMAGE).toBe("https://www.lazytopper.com/og-image-class-12.png");
+    const png = readFileSync(join(ROOT, "public", "og-image-class-12.png"));
+    expect(png.subarray(1, 4).toString("latin1")).toBe("PNG");
+    expect(png.readUInt32BE(16)).toBe(1200);
+    expect(png.readUInt32BE(20)).toBe(630);
+    expect(png.length).toBeLessThan(120 * 1024);
   });
 });

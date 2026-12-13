@@ -16,7 +16,7 @@ import PendingBell from "../home/PendingBell";
 import TrialAsk from "../trial/TrialAsk";
 import { BRAND_MARK_SRC } from "../../config/brandMark";
 import { PacksEntry } from "../../lib/packs/packEntryLazy";
-import { CLASS12_NAV_ITEMS, classForPath } from "../../lib/nav/class12Nav"; // C12 parity: the one class-aware switch
+import { CLASS12_NAV_ITEMS, CLASS10_TO_12_NAV_ITEM, classForPath } from "../../lib/nav/class12Nav"; // C12 parity: the one class-aware switch
 
 
 /**
@@ -209,7 +209,7 @@ const NAV_ITEMS: NavItem[] = [
   },
   {
     to: "/me",
-    label: "Me / Progress",
+    label: "Progress & results", // C12-NAV-SWITCH-1 (owner 13 Dec): was "Me / Progress"; route /me unchanged
     // User
     icon: (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -218,6 +218,8 @@ const NAV_ITEMS: NavItem[] = [
       </svg>
     ),
   },
+  // C12-NAV-SWITCH-1: the way over to Class 12 (the Class 12 sidebar already has its "Class 10" item).
+  CLASS10_TO_12_NAV_ITEM as NavItem,
 ];
 
 /**
@@ -688,7 +690,7 @@ export function DesktopShell({ children }: DesktopShellProps) {
                             cursor: "pointer",
                           }}
                         >
-                          Me / Progress
+                          Progress & results
                         </button>
                         {/* MY-PACKS-VISIBLE-1 — only for a student who owns a pack (scoped addition). */}
                         {accountOpen && user && (

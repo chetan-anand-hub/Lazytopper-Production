@@ -180,6 +180,9 @@ jobs:
           DEPLOY_SHA: ${{ github.event.deployment.sha || inputs.sha || github.sha }}
           GSC_SERVICE_ACCOUNT: ${{ secrets.GSC_SERVICE_ACCOUNT }}
           GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+          # FU-C12-INDEXING-SUBMIT: mirrors Vercel Production (prerender-capture.yml does the same). On, the Class 12 pages count
+          # as part of the sitemap being diffed (they are added to the BUILT sitemap only); keep in step with Production.
+          VITE_TS_C12_ENABLED: "1"
         run: |
           echo "Deployment ${{ github.event.deployment.id }} (${{ github.event.deployment.environment }}) state=${{ github.event.deployment_status.state }} sha=$DEPLOY_SHA gsc_configured=$HAS_GSC"
           pnpm --filter lazytopper exec tsx scripts/seo/searchPing.ts --sha="$DEPLOY_SHA"

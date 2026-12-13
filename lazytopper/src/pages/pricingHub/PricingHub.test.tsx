@@ -1489,7 +1489,7 @@ describe("C12-ANNOUNCE-1 · the one Class 12 line on /pricing", () => {
       await renderAt("/pricing");
       const link = screen.getByTestId("pricing-c12-link");
       expect(link.getAttribute("href")).toBe("/class-12/pricing");
-      expect(link.textContent?.trim()).toBe("Class 12? See the Class 12 Maths Test Series →");
+      expect(link.textContent?.trim()).toBe("Class 12? See the Class 12 Maths Test Series\u00a0→");
       expect(link.closest("p")?.className).toBe("lt-ph-c12");
       // under the selector, above the cards
       const cards = screen.getByTestId("hub-cards");
