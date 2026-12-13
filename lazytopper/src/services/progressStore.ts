@@ -680,6 +680,10 @@ export interface ConceptMistakes {
   byType: Record<MistakeType, number>;
   /** Σ the entries' own `marksLost`, as stored. */
   marksLost: number;
+  /** MI-FIX-1 (T2) — ADDITIVE: the entries' marks by owner group (`mistakeLossByGroup`'s rule: v2
+   *  marks, legacy step deductions as stored) — knowledge gap vs careless vs exam technique, never a
+   *  not-attempted mark. Optional so a hand-built row stays valid; the read model always fills it. */
+  marksByGroup?: { knowledge: number; careless: number; technique: number };
   /** Of `live`, those WON BACK: the student LATER answered a DIFFERENT question of the same
    *  concept fully correct, in a separate attempt (computed on read; never writes resolvedAt). */
   wonBack: { count: number; marks: number };
@@ -730,6 +734,9 @@ export interface ConceptEvidence {
    *  from the same pass as `gradedCount`. Optional: absent on evidence built before this field existed, and a
    *  concept with no usable timestamp has no entry (nothing is invented). */
   lastTs?: Record<string, number>;
+  /** MI-FIX-1 (T2) — the same raw points' ATTEMPTED loss by owner group (miLossLedger), and the
+   *  knowledge marks later won back, per concept evidence key. Optional (absent on older evidence). */
+  gradedByGroup?: Record<string, { knowledge: number; careless: number; technique: number; wonBack: number }>;
 }
 
 /** The ONE cross-device windowed aggregation, read at altitudes. Every array is
@@ -767,6 +774,9 @@ export interface WindowedProgress {
   mistakeTypes: RungTrend[];
   /** Activity counts within the window. */
   activity: ActivitySummary;
+  /** MI-FIX-1 (T1) — the newest measurable graded answer's time (ms) in the read's scope, ungated.
+   *  Absent when there is none (and on an empty read). */
+  lastGradedAt?: number;
   /** Days between the first and last measurable graded point in the window (null when
    *  fewer than 2 points). When short relative to the window (isShortSpan), the arc
    *  labels the trends honestly as short-term ([FU-PROG-WINDOW-MODEL] honesty guard). */
@@ -1282,7 +1292,15 @@ function buildConceptSectionRungs(
       conceptPts.set(ref.key, g);
       const evKey = conceptEvidenceKey(ref);
       evidence.gradedCount![evKey] = (evidence.gradedCount![evKey] ?? 0) + 1;
-      evidence.gradedLost![evKey] = (evidence.gradedLost![evKey] ?? 0) + lostHere;
+      // MI-FIX-1 — attempted marks only: a not-attempted loss is no mistake (R4).
+      evidence.gradedLost![evKey] = (evidence.gradedLost![evKey] ?? 0) + Math.max(0, lostHere - notAttempted);
+      if (facts) {
+        const g = ((evidence.gradedByGroup ??= {})[evKey] ??= { knowledge: 0, careless: 0, technique: 0, wonBack: 0 });
+        g.knowledge = r2m(g.knowledge + facts.loss.knowledge);
+        g.careless = r2m(g.careless + facts.loss.careless);
+        g.technique = r2m(g.technique + facts.loss.technique);
+        g.wonBack = r2m(g.wonBack + Math.min(facts.wonBack, facts.loss.knowledge));
+      }
       if (Number.isFinite(ts) && ts > 0) {
         const lastTs = (evidence.lastTs ??= {});
         lastTs[evKey] = Math.max(lastTs[evKey] ?? 0, ts);
@@ -1480,6 +1498,13 @@ function wrongObjectiveEvidenceOf(points: GradedPoint[]): Pick<WindowedProgress,
   return Object.keys(out).length ? { wrongObjectiveEvidence: out } : {};
 }
 
+/** MI-FIX-1 (T1) — the newest measurable graded point's time, spread in only when there is one. */
+function lastGradedOf(points: GradedPoint[]): Pick<WindowedProgress, "lastGradedAt"> {
+  let max = -Infinity;
+  for (const p of points) if (p.available > 0 && Number.isFinite(p.ts) && p.ts > max) max = p.ts;
+  return Number.isFinite(max) ? { lastGradedAt: max } : {};
+}
+
 /** G4 — the ungated total over a set of graded points (null when none is measurable). The
  *  SAME `marksPercentOf` the gated split uses, so the two can never disagree on a sum. */
 function windowTotalOf(points: GradedPoint[]): WindowTotal | null {
@@ -1600,6 +1625,7 @@ export async function getWindowedProgress(
 
   return {
     window,
+    ...lastGradedOf(unified),
     totals: windowTotalOf(unified),
     subjectTotals,
     subjects: buildSubjectRung(unified),

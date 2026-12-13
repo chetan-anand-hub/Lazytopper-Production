@@ -447,9 +447,15 @@ export function buildConceptMistakes(
       live: 0,
       byType: { conceptual: 0, calculation: 0, silly: 0, presentation: 0 },
       marksLost: 0,
+      marksByGroup: { knowledge: 0, careless: 0, technique: 0 },
       wonBack: { count: 0, marks: 0 },
     });
     const marks = Math.max(0, Number(e.marksLost) || 0);
+    const g = mistakeLossByGroup([e]);
+    const mg = (row.marksByGroup ??= { knowledge: 0, careless: 0, technique: 0 });
+    mg.knowledge = round1(mg.knowledge + g.knowledge);
+    mg.careless = round1(mg.careless + g.careless);
+    mg.technique = round1(mg.technique + g.technique);
     row.live += 1;
     row.marksLost += marks;
     for (const t of ["conceptual", "calculation", "silly", "presentation"] as const) {

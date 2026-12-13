@@ -31,6 +31,7 @@ const H = vi.hoisted(() => ({
   attempts: [] as PracticeAttempt[],
   bank: {} as Record<string, { subtopic: string; section: string; topicKey: string }>,
   mistakes: [] as MistakeLogEntry[],
+  historyComplete: true,
 }));
 
 vi.mock("./practiceInsights", async (importOriginal) => ({
@@ -47,7 +48,7 @@ vi.mock("./mistakeLogService", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./mistakeLogService")>()),
   // The MI log the front door writes for each typed loss (the same cloud collection both reads use).
   getMistakeLogs: async () => H.mistakes,
-  getMistakeLogHistoryFromCloud: async () => ({ entries: H.mistakes, complete: true }),
+  getMistakeLogHistoryFromCloud: async () => ({ entries: H.mistakes, complete: H.historyComplete }),
 }));
 vi.mock("./tutorSessionStore", async (importOriginal) => ({
   ...(await importOriginal<typeof import("./tutorSessionStore")>()),
@@ -160,6 +161,7 @@ beforeEach(() => {
   H.bank = { ...BANK };
   H.attempts = [];
   H.mistakes = [];
+  H.historyComplete = true;
 });
 
 describe("MI-FIX-1 · R1-R4 — what makes a chapter weak, asked of EVERY surface on one fixture", () => {
@@ -291,5 +293,73 @@ describe("MI-FIX-1 · THE TUTOR (owner, 13 Dec 12:47: \"the tutor knows your mis
     expect((await brief()).topic.weakConcepts).toEqual([FTA]);
     H.attempts.push(...[3, 2.5].map((d) => answer("fta-2", d, "full")));
     expect((await brief()).topic.weakConcepts).toBeUndefined();
+  });
+});
+
+describe("MI-FIX-1 · tutor audit T1-T3 — what the brief tells the tutor", () => {
+  const brief = async () => {
+    const model = await read();
+    const chapterModel = await read({ topicKey: RN, mistakes: false });
+    return briefFromModel(model, RN, chapterModel);
+  };
+
+  it("★ T1 — right after a graded question (below Me's gate) the brief still says graded work EXISTS", async () => {
+    H.attempts = [answer("fta-1", 1, "conceptual"), answer("fta-2", 0.5, "full")];
+    const b = await brief();
+    expect(b.graded).toEqual({ answers: 2, tests: 0, belowGate: true, lastGradedOn: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/) });
+    expect(b.activity?.questionsAnswered).toBe(2);
+    expect(b.topic.weakConcepts).toBeUndefined(); // still names no weakness below the gate
+    // CONTROL — above the gate the same block says so.
+    H.attempts.push(...eight("ci-1", "full"));
+    expect((await brief()).graded?.belowGate).toBe(false);
+    // and with no graded work at all there is no block (never an invented 0).
+    H.attempts = [];
+    expect((await brief()).graded).toBeUndefined();
+  });
+
+  it.each([
+    ["conceptual", { knowledgeGapMarks: 24, carelessMarks: 0, examTechniqueMarks: 0, marksLost: 24 }],
+    ["calculation", { knowledgeGapMarks: 0, carelessMarks: 24, examTechniqueMarks: 0, marksLost: 24 }],
+    ["presentation", { knowledgeGapMarks: 0, carelessMarks: 0, examTechniqueMarks: 24, marksLost: 24 }],
+    ["not-attempted", null],
+  ] as const)("★ T2 — %s: the concept's marks reach the tutor by group, attempted only", async (kind, want) => {
+    H.attempts = [...eight("fta-1", kind as Kind), ...eight("ci-1", "full")];
+    const fta = (await brief()).chapter?.concepts?.find((c) => c.name === FTA);
+    if (!want) {
+      expect(fta?.marksLost ?? 0).toBe(0); // a not-attempted question is no lost mark for teaching
+      expect(fta?.knowledgeGapMarks ?? 0).toBe(0);
+      return;
+    }
+    expect(fta).toMatchObject(want);
+  });
+
+  it("★ T2 — a weakness leads the tutor's concept list even when a careless concept lost more", async () => {
+    H.attempts = [...eight("fta-1", "conceptual", 1), ...eight("irr-1", "calculation", 3), ...eight("ci-1", "full")];
+    const concepts = (await brief()).chapter?.concepts ?? [];
+    expect(concepts.map((c) => [c.name, c.knowledgeGapMarks, c.carelessMarks])).toEqual([
+      [FTA, 8, 0],
+      ["Irrationality Proofs", 0, 24],
+    ]);
+  });
+
+  it("★ T2 + R5 — won-back marks reach the tutor's concept row", async () => {
+    H.attempts = [...eight("fta-1", "conceptual", 3), ...eight("ci-1", "full"), answer("fta-2", 1, "full")];
+    const fta = (await brief()).chapter?.concepts?.find((c) => c.name === FTA);
+    expect(fta).toMatchObject({ knowledgeGapMarks: 20, wonBackMarks: 4 });
+  });
+
+  it("★ T3 — an incomplete mistake read sends NO type figures (never 'all unrecorded'), and says it is incomplete", async () => {
+    H.attempts = [...eight("fta-1", "conceptual"), ...eight("ci-1", "full")];
+    const full = await brief();
+    expect(full.chapter?.byGroup).toBeDefined(); // CONTROL — a complete read carries them
+    expect(full.mistakes.incomplete).toBeUndefined();
+    H.historyComplete = false;
+    const b = await brief();
+    expect(b.mistakes.incomplete).toBe(true);
+    expect(b.mistakes.topType).toBeUndefined();
+    expect(b.chapter?.byGroup).toBeUndefined();
+    expect(b.chapter?.topGroup).toBeUndefined();
+    expect(b.chapter?.recent).toBeUndefined();
+    expect(b.topic.weakConcepts).toEqual([FTA]); // the rung-based weakness does not depend on the log
   });
 });
