@@ -24,6 +24,8 @@ import OfferStrip from "../components/auth/OfferStrip";
 import SigningInScreen from "../components/auth/SigningInScreen";
 import VerifyEmailGate from "../components/auth/VerifyEmailGate";
 import { isSafeInternalPath } from "../utils/safeInternalPath";
+import { isClass12Route } from "../lib/nav/class12Route";
+import { safeSigninRedirect, withSigninRedirect } from "../services/freeCheckClient";
 import { chromeSigninHandoffUrl, currentIsAndroidInAppBrowser } from "../utils/inAppBrowserLinks";
 import { handoffSourceParams } from "../analytics/visitSource";
 import { createLoginAbandonTracker, type LoginAbandonTracker } from "../utils/loginAbandon";
@@ -1477,6 +1479,20 @@ const EMAIL_TAKEN_MESSAGE =
   "That address is already registered here. Switch to \"Already have an " +
   'account" to sign in, or reset your password.';
 
+/** C12-SIGNIN-1 - the same "already registered" outcome, in Class 12 context: says it plainly and hands over the sign-in action. */
+const CLASS12_EXISTING_ACCOUNT_MESSAGE =
+  "You already have a LazyTopper account \u2014 sign in to continue to Class 12.";
+
+/** C12-SIGNIN-1 - how long the SMS code step waits before it offers the email route. */
+const PHONE_CODE_STALL_MS = 30_000;
+
+/** C12-SIGNIN-1 - reCAPTCHA failures (the puzzle stalling or erroring) count as a stalled code. */
+function isRecaptchaFailure(err: unknown): boolean {
+  const code = authErrorCode(err);
+  const msg = err instanceof Error ? err.message : "";
+  return /captcha/i.test(code) || /captcha/i.test(msg);
+}
+
 /**
  * Does this student have to verify their address before entering?
  *
@@ -1561,6 +1577,15 @@ export type AuthDoorProps = {
    */
   recaptchaContainerId: string;
 };
+
+/** C12-SIGNIN-1 - the Class 12 stand-in for the Class 10 offer block: no price, no Class 10 plan. */
+function Class12SigninNote() {
+  return (
+    <p className="lt-login-note" data-testid="c12-signin-note">
+      One LazyTopper account works for Class 10 and Class 12.
+    </p>
+  );
+}
 
 export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
   const navigate = useNavigate();
@@ -1719,6 +1744,14 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
   }, [user, abandon]);
   const [error, setError] = useState<string | null>(null);
   const [offerReset, setOfferReset] = useState(false);
+  // C12-SIGNIN-1 - the phone code never came (30 s) or reCAPTCHA failed: offer the email route.
+  const [phoneStalled, setPhoneStalled] = useState(false);
+  // C12-SIGNIN-1 - Class 12 framing comes ONLY from the safe ?redirect= param pointing under /class-12.
+  const isClass12Login = useMemo(() => {
+    const raw = searchParams.get("redirect");
+    if (!isUsableSigninTarget(raw)) return false;
+    return isClass12Route(raw.split(/[?#]/)[0]);
+  }, [searchParams]);
 
   /**
    * ★★ THE UNLOCK — the page no longer GUESSES who is new. The student says so.
@@ -1950,6 +1983,7 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
 
   const goToStep = (next: DoorStep) => {
     setError(null);
+    setPhoneStalled(false);
     setOfferReset(false);
     setPhoneStep("number");
     setOtp("");
@@ -2180,7 +2214,7 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
           // reach here, including the try-then-create this replaces, so it is
           // inherent rather than introduced. The copy invites a switch instead
           // of announcing a finding.
-          setError(EMAIL_TAKEN_MESSAGE);
+          setError(isClass12Login ? CLASS12_EXISTING_ACCOUNT_MESSAGE : EMAIL_TAKEN_MESSAGE);
           setOfferReset(true);
         } else {
           setError(describeAuthError(err));
@@ -2294,6 +2328,7 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
         abandon.step("phone_otp_sent");
         setPhoneStep("otp");
       } catch (err) {
+        if (isRecaptchaFailure(err)) setPhoneStalled(true);
         loginMethodRef.current = null;
         loginError("phone", err, undefined, "send");
         setError(describePhoneError(err));
@@ -2342,12 +2377,20 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
     try {
       await sendPhoneOtp(`+91${phone}`, recaptchaContainerId);
     } catch (err) {
+      if (isRecaptchaFailure(err)) setPhoneStalled(true);
       loginError("phone", err, undefined, "resend");
       setError(describePhoneError(err));
     } finally {
       setBusy(false);
     }
   };
+
+  // C12-SIGNIN-1 - no code after ~30 s on the code step: offer "Use email instead".
+  useEffect(() => {
+    if (phoneStep !== "otp") return;
+    const t = window.setTimeout(() => setPhoneStalled(true), PHONE_CODE_STALL_MS);
+    return () => window.clearTimeout(t);
+  }, [phoneStep]);
 
   const handleChangeNumber = () => {
     if (busy) return;
@@ -2483,7 +2526,7 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
         </Link>
 
         <div className="lt-login-promise">
-          <span className="lt-login-kicker">CBSE Class 10 study cockpit</span>
+          <span className="lt-login-kicker">{isClass12Login ? "CBSE Class 12 study cockpit" : "CBSE Class 10 study cockpit"}</span>
           <h1 className="lt-login-title">Sign in when your work needs saving.</h1>
           <p className="lt-login-lede">
             LazyTopper can keep attempts, checked answers, progress, and Mistake
@@ -2515,7 +2558,7 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
               is left for the act of signing in. A compact mirror without the
               price renders inside the gate below 1024px, where this whole panel
               is display:none — see OfferStrip's two variants. */}
-          <OfferStrip variant="panel" />
+          {isClass12Login ? <Class12SigninNote /> : <OfferStrip variant="panel" />}
         </div>
 
         {/*
@@ -2539,7 +2582,7 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
             {mark(42)}
             <span>
               <span className="lt-login-wordmark">LazyTopper</span>
-              <span className="lt-login-mobile-brand-sub">CBSE Class 10 Board Exam Prep</span>
+              <span className="lt-login-mobile-brand-sub">{isClass12Login ? "CBSE Class 12 Board Exam Prep" : "CBSE Class 10 Board Exam Prep"}</span>
             </span>
           </Link>
 
@@ -2891,6 +2934,27 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
                       <span className="lt-continue-echo">{continueLabel}</span>
                       <span aria-hidden="true">{"→"}</span>
                     </button>
+                    {error === CLASS12_EXISTING_ACCOUNT_MESSAGE && creatingAccount ? (
+                      isCreate ? (
+                        <Link
+                          className="lt-continue"
+                          data-testid="c12-existing-signin"
+                          to={withSigninRedirect("/login", safeSigninRedirect(searchParams.get("redirect")))}
+                        >
+                          Sign in to continue
+                        </Link>
+                      ) : (
+                        <button
+                          type="button"
+                          className="lt-continue"
+                          data-testid="c12-existing-signin"
+                          onClick={() => switchEmailMode("returning")}
+                          disabled={busy}
+                        >
+                          Sign in to continue
+                        </button>
+                      )
+                    ) : null}
                     {offerReset ? (
                       <button
                         type="button"
@@ -3020,6 +3084,17 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
                           {error}
                         </p>
                       ) : null}
+{phoneStalled ? (
+                        <button
+                          type="button"
+                          className="lt-login-linkbtn"
+                          data-testid="phone-use-email"
+                          onClick={() => goToStep("choose")}
+                          disabled={busy}
+                        >
+                          Use email instead
+                        </button>
+                      ) : null}
                       <button className="lt-continue" type="submit" disabled={busy}>
                         {busy ? "Sending code..." : "Send OTP"}{" "}
                         <span aria-hidden="true">{"→"}</span>
@@ -3058,6 +3133,17 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
                           {error}
                         </p>
                       ) : null}
+{phoneStalled ? (
+                        <button
+                          type="button"
+                          className="lt-login-linkbtn"
+                          data-testid="phone-use-email"
+                          onClick={() => goToStep("choose")}
+                          disabled={busy}
+                        >
+                          Use email instead
+                        </button>
+                      ) : null}
                       <button className="lt-continue" type="submit" disabled={busy}>
                         {busy ? "Verifying..." : "Verify & continue"}{" "}
                         <span aria-hidden="true">{"→"}</span>
@@ -3084,7 +3170,7 @@ export function AuthDoor({ intent, recaptchaContainerId }: AuthDoorProps) {
               block with the founding rate lives in the brand panel, which does
               not exist at this width. Both variants read src/config/pricing.ts;
               neither ever renders a remaining-seats count. */}
-          <OfferStrip variant="mobile" />
+          {isClass12Login ? <Class12SigninNote /> : <OfferStrip variant="mobile" />}
 
           {/*
             Invisible reCAPTCHA host — always mounted (NOT inside the phone
