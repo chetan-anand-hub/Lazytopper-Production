@@ -136,6 +136,12 @@ describe("C12-SEO-1 - Class 12 pages indexable at launch", () => {
     expect(c12).toContain("Is there a CBSE Class 12 Applied Maths test series?");
     expect(c12).toContain("Applied Mathematics 241 mock tests or sample papers with step marking");
     expect(c12).toContain("https://www.lazytopper.com/test-series");
+    expect(c12).toContain("1 check per full paper, 2 per chapter test; re-check a full paper for ₹29 + GST (₹34 total); pages we couldn't read re-uploaded free");
+    expect(c12).toContain("Your first test is free, and its written answers are marked too.");
+    expect(c12).toContain("Standard (041) or Applied (241): which should I buy? The one your school has registered you for.");
+    expect(c12).toContain("Class 12 Maths 041 test series with step marking");
+    expect(c12).toContain("online mock test for CBSE Class 12 Maths 2027");
+    expect(out).toContain("Class 12 Physics, Chemistry and Biology are coming soon");
     expect(`${opening}\n${c12}`).not.toMatch(/\b(only provider|the only|best|leading|#1|top-rated|guarantee)/i);
     for (const [, to] of LLMS_C12_REWORDS) expect(out.split(to).length - 1, to).toBe(1);
     expect(out).toContain("## Class 12 Maths (CBSE 2026-27)");
