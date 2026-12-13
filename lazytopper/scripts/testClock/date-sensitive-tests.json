@@ -832,6 +832,7 @@
     "src/components/subscription/UpgradeSheet.feedback.test.tsx",
     "src/components/subscription/UpgradeSheet.offers.test.tsx",
     "src/components/subscription/UpgradeSheet.test.tsx",
+    "src/components/testAnalysis/TestAnalysisPanel.c10Snapshot.test.tsx",
     "src/components/testAnalysis/TestAnalysisPanel.test.tsx",
     "src/components/testAnalysis/testAnalysisModel.test.ts",
     "src/components/testSeries/SeriesChooser.difficulty.test.tsx",
