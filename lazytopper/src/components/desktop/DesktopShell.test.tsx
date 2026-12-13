@@ -81,7 +81,7 @@ describe("DesktopShell rail — the routed destinations (anti-regression)", () =
       ["NCERT Hub", "/ncert-class-10"],
       ["Answer Checker", "/check-improve"],
       ["Pricing", "/pricing?source=sidebar"], // NAV-PRICING-1
-      ["Me / Progress", "/me"],
+      ["Progress & results", "/me"],
       ["Class 12", "/class-12"], // C12-NAV-SWITCH-1
     ]);
   });

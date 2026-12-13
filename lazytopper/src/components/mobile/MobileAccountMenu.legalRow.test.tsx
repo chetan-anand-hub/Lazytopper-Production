@@ -85,7 +85,7 @@ describe("MobileAccountMenu account dropdown — SETTINGS-1 · one Settings entr
     signInAndOpenMenu();
     const menu = screen.getByRole("menu", { name: "Account menu" });
     const names = Array.from(menu.querySelectorAll("[role='menuitem']")).map((n) => n.textContent);
-    expect(names).toEqual(["Me / Progress", "Switch to Class 12", "Settings", "Log out"]);
+    expect(names).toEqual(["Progress & results", "Switch to Class 12", "Settings", "Log out"]);
     expect(menu.textContent).not.toMatch(/subscription/i);
   });
 
@@ -125,7 +125,7 @@ describe("MobileAccountMenu account dropdown — SETTINGS-1 · one Settings entr
 
   it("Me / Progress, Settings and Log out are each at least 44 px tall", () => {
     signInAndOpenMenu();
-    for (const name of ["Me / Progress", "Settings", "Log out"]) {
+    for (const name of ["Progress & results", "Settings", "Log out"]) {
       const item = screen.getByRole("menuitem", { name });
       expect(item.style.minHeight).toBe("44px");
       expect(item.style.boxSizing).toBe("border-box");

@@ -256,7 +256,7 @@ export function MobileAccountMenu() {
                 border: "1px solid var(--mob-card-border)",
               }}
             >
-              <span>Me / Progress</span>
+              <span>Progress & results</span>
               {unseenGraded && (
                 <span style={{ fontSize: 11, fontWeight: 800, color: "#fff", background: "hsl(0, 78%, 55%)", borderRadius: 999, padding: "2px 8px" }}>
                   New

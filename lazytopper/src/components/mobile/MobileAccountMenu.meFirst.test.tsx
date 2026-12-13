@@ -33,7 +33,7 @@ describe("MobileAccountMenu — Me / Progress first", () => {
     mount();
     fireEvent.click(screen.getByRole("button", { name: "Open account menu" }));
     const items = screen.getAllByRole("menuitem");
-    expect(items[0]).toHaveTextContent("Me / Progress");
+    expect(items[0]).toHaveTextContent("Progress & results");
   });
 
   it("no graded record -> no dot (nothing is invented)", () => {

@@ -78,7 +78,7 @@ const C10_SIDEBAR = [
   ["NCERT Hub", "/ncert-class-10"],
   ["Answer Checker", "/check-improve"],
   ["Pricing", "/pricing?source=sidebar"],
-  ["Me / Progress", "/me"],
+  ["Progress & results", "/me"],
   ["Class 12", "/class-12"], // C12-NAV-SWITCH-1: the only addition
 ];
 const C10_TABS = [
@@ -89,8 +89,8 @@ const C10_TABS = [
   ["Pricing", "/pricing?source=bottom-nav"],
 ];
 // NAV-PRICING-1: a Board Pass holder gets "Me" for the 5th tab and no Pricing in the sidebar.
-const C10_TABS_PASS = [...C10_TABS.slice(0, 4), ["Me", "/me"]];
-const C10_SIDEBAR_PASS_LABELS = ["Home", "Tutor", "Exam Trends", "Practice", "NCERT Hub", "Answer Checker", "Me / Progress", "Class 12"];
+const C10_TABS_PASS = [...C10_TABS.slice(0, 4), ["Progress", "/me"]];
+const C10_SIDEBAR_PASS_LABELS = ["Home", "Tutor", "Exam Trends", "Practice", "NCERT Hub", "Answer Checker", "Progress & results", "Class 12"];
 
 describe("C10-FREEZE Part F · DesktopShell on Class 10 pages", () => {
   for (const path of ["/", "/exam-trends", "/practice-hub", "/me", "/topic-hub/triangles"]) {
